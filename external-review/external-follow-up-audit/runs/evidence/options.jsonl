@@ -1,0 +1,106 @@
+Linux-6.1.0-58-cloud-amd64-x86_64-with-glibc2.36 3.13.18 {'numpy': '2.5.4', 'pandas': '3.1.1', 'scipy': '1.18.1', 'scikit-learn': '1.9.1', 'cleverly': '0.2.11'}
+rank check 3 span 2 of 4 inside on equally spaced grid 2
+rank check 20 span 19 of 21 inside on equally spaced grid 19
+rank check 200 span 199 of 201 inside on equally spaced grid 189
+('bootstrap', 3, 'ate') expect experimental, count warning or refusal
+point 0.28 (0.21922121236705294, 0.33757811558342465) Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=())
+bootstrap percentile 3 0 False Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) CI (0.2474516202299107, 0.29156544775511056) range 0.24622145436406934 0.29265706228533234 first [0.24622145436406934, 0.2708247716808968, 0.29265706228533234]
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of A on   Rows:                            1,000
+               Y (1 compared with 0)    Treated share:                   0.430
+Outcome:       Y (binary)               Out-of-fold predictions:            no
+Adjusted for:  W                        Outcome model:               CellMeans
+Method:        targeted maximum         Treatment model:             CellMeans
+               likelihood (TMLE)        Probability limits:  [0.02289, 0.9771]
+==============================================================================
+      estimate   std. error           95% CI    p-value
+------------------------------------------------------------------------------
+ate      0.280        0.030   [0.219, 0.338]    <0.0001
+==============================================================================
+Bootstrap (iid resampling, 3 usable replicates)
+      bootstrap SE   percentile 95% CI
+------------------------------------------------------------------------------
+ate          0.023      [0.247, 0.292]
+==============================================================================
+Warnings:
+[1] The models were fitted and evaluated on the same rows. With flexible
+    learners this can make the interval too narrow; cross-fitting
+    (cross_fit=True, or CrossFitting() in a study method) gives out-of-fold
+    predictions.
+Notes:
+[2] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+warnings []
+('bootstrap', 20, 'ate') expect experimental, count warning or refusal
+point 0.28 (0.21922121236705294, 0.33757811558342465) Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=())
+bootstrap percentile 20 0 False Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) CI (0.2252576538063901, 0.344118674579092) range 0.21263916773965663 0.3571698025508732 first [0.24622145436406934, 0.2708247716808968, 0.29265706228533234]
+warnings []
+('bootstrap', 200, 'ate') expect supported
+point 0.28 (0.21922121236705294, 0.33757811558342465) Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=())
+bootstrap percentile 200 0 False Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) CI (0.22251413473210782, 0.3428071648239391) range 0.21263916773965663 0.3571698025508732 first [0.24622145436406934, 0.2708247716808968, 0.29265706228533234]
+warnings []
+('bootstrap', 3, 'rr') expect experimental, count warning or refusal
+point 1.7368421052631577 (1.5355882353880297, 1.964472264827351) Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=())
+bootstrap percentile 3 0 False Support(label='experimental', reason='Row T01.binary licenses the bootstrap interval for the families P1 only.', evidence=(), row='T01.binary', limits=()) CI (1.6447273854461157, 1.788899888908225) range 1.642048766458438 1.793809296418553 first [1.642048766458438, 1.6956211462119921, 1.793809296418553]
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      risk ratio of Y for A    Rows:                            1,000
+               (1 compared with 0)      Treated share:                   0.430
+Outcome:       Y (binary)               Out-of-fold predictions:            no
+Adjusted for:  W                        Outcome model:               CellMeans
+Method:        targeted maximum         Treatment model:             CellMeans
+               likelihood (TMLE)        Probability limits:  [0.02289, 0.9771]
+==============================================================================
+     estimate   std. error           95% CI    p-value
+------------------------------------------------------------------------------
+rr      1.737        0.063   [1.536, 1.964]    <0.0001
+==============================================================================
+Bootstrap (iid resampling, 3 usable replicates)
+     bootstrap SE   percentile 95% CI
+------------------------------------------------------------------------------
+rr          0.077      [1.645, 1.789]
+==============================================================================
+Warnings:
+[1] The models were fitted and evaluated on the same rows. With flexible
+    learners this can make the interval too narrow; cross-fitting
+    (cross_fit=True, or CrossFitting() in a study method) gives out-of-fold
+    predictions.
+Notes:
+[2] The std. error of rr is on the log scale, where the interval is computed
+    before it is turned back to the scale of the estimate.
+[3] No validation study covers the bootstrap interval of rr for this kind of
+    fit, so cleverly marks it experimental.
+warnings []
+(Shift(delta=0.5, cap=3.0, name='rule', target=None), 320) expect supported for measured +.5 cap 3 at 320 bins, check scope elsewhere
+ey_policy[natural course] 2.8170628523100874 (2.7112983993369824, 2.923652598327137) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ey_policy[rule] 3.1514261510885664 (3.048121745650111, 3.25539680096903) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ate_policy[rule vs natural course] 0.33436329877847926 (0.31178022234206615, 0.35673555745969265) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+warnings []
+(Shift(delta=1.0, cap=3.0, name='rule', target=None), 320) expect supported for measured +.5 cap 3 at 320 bins, check scope elsewhere
+ey_policy[natural course] 2.817062852309931 (2.711298399336826, 2.9236525983269805) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ey_policy[rule] 3.3071808814009955 (3.2074427040285878, 3.4075262586569974) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ate_policy[rule vs natural course] 0.4901180290910656 (0.4542893385689623, 0.5258906632569631) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+warnings []
+(Shift(delta=2.0, cap=3.0, name='rule', target=None), 320) expect supported for measured +.5 cap 3 at 320 bins, check scope elsewhere
+ey_policy[natural course] 2.817062852309931 (2.711298399336826, 2.9236525983269805) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ey_policy[rule] 3.201795614904057 (3.1050334293857027, 3.2994029477540545) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ate_policy[rule vs natural course] 0.38473276259412675 (0.34300561872588886, 0.42722700588754337) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+warnings []
+(Shift(delta=0.5, cap=3.0, name='rule', target=None), 20) expect supported for measured +.5 cap 3 at 320 bins, check scope elsewhere
+ey_policy[natural course] 2.817062852310084 (2.711298399336979, 2.9236525983271333) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ey_policy[rule] 3.151371509390657 (3.048060093333262, 3.255348823235009) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ate_policy[rule vs natural course] 0.33430865708057406 (0.31172222099004304, 0.3566841391215873) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+warnings []
+(Shift(delta=0.5, cap=3.0, name='rule', target=None), 4) expect supported for measured +.5 cap 3 at 320 bins, check scope elsewhere
+ey_policy[natural course] 2.817062852310098 (2.711298399336993, 2.9236525983271475) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ey_policy[rule] 3.1514649309957115 (3.0479150179625014, 3.255685752996996) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ate_policy[rule vs natural course] 0.334402078685614 (0.3112612856325774, 0.35733555871198064) Support(label='supported', reason='Row T21 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('shift-policies',), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+warnings []
+(Scale(factor=1.1, cap=None, name='rule', target=None), 320) expect supported for measured +.5 cap 3 at 320 bins, check scope elsewhere
+ey_policy[natural course] 2.817062852309931 (2.711298399336826, 2.9236525983269805) Support(label='experimental', reason="The policy map is outside this row's studies: the policy 'rule' uses a scale map, which no cell of them fitted, so the Jacobian term of its density ratio is not measured here. Fit additive shifts in a fit of their own, or fit this policy on a composition whose row measured it. The condition is fit-wide, so every estimate of this fit reads experimental.", evidence=(), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ey_policy[rule] 3.095120587510891 (2.9801240616120106, 3.2113391649807457) Support(label='experimental', reason="The policy map is outside this row's studies: the policy 'rule' uses a scale map, which no cell of them fitted, so the Jacobian term of its density ratio is not measured here. Fit additive shifts in a fit of their own, or fit this policy on a composition whose row measured it. The condition is fit-wide, so every estimate of this fit reads experimental.", evidence=(), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+ate_policy[rule vs natural course] 0.2780577352009585 (0.2641043261609684, 0.2926813383461828) Support(label='experimental', reason="The policy map is outside this row's studies: the policy 'rule' uses a scale map, which no cell of them fitted, so the Jacobian term of its density ratio is not measured here. Fit additive shifts in a fit of their own, or fit this policy on a composition whose row measured it. The condition is fit-wide, so every estimate of this fit reads experimental.", evidence=(), row='T21', limits=('Its studies fitted additive shifts only, so a Shift with any cap or the natural course keeps the label, and a fit with a Scale, Piecewise or declared ModifiedPolicy reads experimental.',))
+warnings [('PositivityWarning', "policy 'rule' assigns 0.1% of rows a dose below the smallest one observed (-2.18). An upper cap cannot prevent lower-support excursions. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this."), ('PositivityWarning', "policy 'rule' has cap=None, and 0.6% of rows are assigned a dose above the largest one observed (5.99). The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.")]
