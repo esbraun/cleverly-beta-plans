@@ -18,7 +18,7 @@ git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
 if [[ $job == a-availability || $job == a-availability-recovery ]]; then paths+=(docs/user-guide); fi
-if [[ $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
+if [[ $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == rmain-gband-* || $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
 if [[ $job == verify-sampling ]]; then paths+=(tests/unit tests/studies); fi
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
 if [[ $job == a-narration ]]; then paths+=(tests/canonical/tmle3); fi
@@ -119,7 +119,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-recovery || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == postfit || $job == postfit-panel || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-recovery || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == contrast-review || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -159,6 +159,14 @@ case "$job" in
         one g-density-review runs/evidence/g-density-review 900 probes/G/density_review.py
         test "$(cat runs/evidence/g-density-review.status)" = 0
         test -z "$(git -C "$root" status --porcelain)" ;;
+    rmain-gband-*)
+        export R_DEST="$dest" PYTHONPATH="$root:$root/src" VECLIB_MAXIMUM_THREADS=1
+        exec "$py" -B -u probes/G/band_worker.py "$root" "$SECONDS" "$@" ;;
+    g-band-read-*)
+        export PYTHONPATH="$root:$root/src" VECLIB_MAXIMUM_THREADS=1 G_BAND_ROOT="$root"
+        mkdir -p runs/G-band-read
+        one "$job" "runs/G-band-read/$job" 600 probes/G/band_read.py "${@:2}"
+        test "$(cat "runs/G-band-read/$job.status")" = 0 ;;
     g-band-pilot)
         test -f "$root/tests/parallel.py"
         test -f "$root/tests/studies/refuter_calibration_band.py"
@@ -248,6 +256,11 @@ case "$job" in
         mkdir runs/F-public-memory
         one f-memory runs/F-public-memory/check 480 probes/F/public_memory.py
         test "$(cat runs/F-public-memory/check.status)" = 0
+        test -z "$(git -C "$root" status --porcelain)" ;;
+    contrast-review)
+        test -d runs/C
+        one contrast-review runs/C/contrast-review 480 -I probes/C/contrast_review.py "$2"
+        test "$(cat runs/C/contrast-review.status)" = 0
         test -z "$(git -C "$root" status --porcelain)" ;;
     postfit-panel)
         test -d runs/C
