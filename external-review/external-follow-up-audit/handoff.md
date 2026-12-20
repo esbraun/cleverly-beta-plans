@@ -1268,6 +1268,10 @@ Remaining retrospective checks include X163/X168, X173–183 partial,
 R mid, complements, solver cold and availability. R-128 under review.
 Next free EFA-120, X303. Preserve every start, timeout and warning.
 
+## 08:59 Pacific, December 20
+
+Plans #1781 and #1782 merged through X305. The [threshold review](reviews/R-threshold-rendering.md) distinguishes correct decisions from display defects. EFA-120–122 indexed at b258b30e40d. Total 122, including 26 critical and eight major. #36 Twins both streams, #66 joint L1 and #135 refutation remain active. Preserve prefixes. #181 H2 final is released at 4be041379c16faae41df02788242d03fdb5db824 for first vacancy. #182 L1 summary still held for all 70. These reader assignments supersede provisional numbering in remaining-dispatch. Independent report and protocol checks underway.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
