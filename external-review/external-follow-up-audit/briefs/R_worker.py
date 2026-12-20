@@ -155,6 +155,8 @@ def restore(cells):
             i = int(index)
             require(cell in cells and i<SIZES[cell] and (cell,i) not in entries,
                     "unassigned, duplicate or invalid restored chunk")
+            start,end = cells[cell]
+            require(start==end or start<=i<end,"restored chunk outside assigned range")
             file = folder/name
             require(file.is_file() and not file.is_symlink() and digest(file.read_bytes())==checksum,
                     "restore file digest mismatch")

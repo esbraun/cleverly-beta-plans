@@ -15,12 +15,14 @@ import time
 
 # No real driver, plans tree access by the worker, git, network or cloud binaries.
 BOOT = """
-import sys
+import sys,os
 sys.path.insert(0,sys.argv[1])
 import R_worker as w
 w.git_clean = lambda root: None
 w.memory = lambda: 12*1024**2
 w.LIVE,w.SEND,w.POLL = .45,1.8,.03
+if os.environ["TEST_MODE"]=="stall":
+    w.LIVE,w.SEND = 1.5,1.0
 sys.exit(w.main(sys.argv[2:]))
 """
 FAKE = """
@@ -131,6 +133,8 @@ def attempt(tag,mode,expected,specs,restore=None,sig=None,limit=7200):
             proc.terminate()
             proc.wait(timeout=6)
     check(proc.returncode==expected,f"{tag} rc {proc.returncode}, expected {expected}. {output}")
+    if mode=="stall":
+        check("snapshot deadline exceeded" in output,"wrong watchdog branch")
     if (base/"ready").exists():
         check(gone(base/"ready"),"worker survived cancellation")
     log=(base/"calls").read_text().splitlines() if (base/"calls").exists() else []
@@ -181,6 +185,8 @@ with tempfile.TemporaryDirectory(prefix="fake-r-") as temp:
     clean=emergency(pkts)
     check(clean[path]==b"giant90-0","failed end upload marked sent")
     snapshot=restore_set("restored",{"giant90-00000.json.gz":clean[path]})
+    check(not attempt("outsider","ok",65,["giant90:1:2"],restore=snapshot)[1],
+          "chunk outside assignment")
     pkts,log,_=attempt("recovered","ok",0,["giant90:0:2"],restore=snapshot)
     check(log==["verify giant90 0 1","fit giant90 0 2","published giant90 1","verify giant90 0 2"],
           "resume did not skip exactly the verified file")
