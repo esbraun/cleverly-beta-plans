@@ -10,7 +10,7 @@
 
 ## Summary
 
-I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. The percentile bootstrap can also label a 95% interval supported after three usable refits, where the cited study used 200. Other supported intervals extend beyond the measured dose shifts, grid resolutions, effect scales and survival targets. Those checks establish gaps in the evidence for the label. In a mediation design without an intermediate confounder, identical natural and interventional ratios got different labels. The study measured neither ratio in that design. The actual coverage of the unmeasured configurations remains unknown. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. In a sparse two-decision experiment with correctly specified nuisance models, nominal 95% intervals covered 93.29% and 93.20% among the roughly seven fits in ten thousand that would issue them. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
+I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. The percentile bootstrap can also label a 95% interval supported after three usable refits, where the cited study used 200. Other supported intervals extend beyond the measured dose shifts, grid resolutions, effect scales and survival targets. Those checks establish gaps in the evidence for the label. In a mediation design without an intermediate confounder, identical natural and interventional ratios got different labels. The study measured neither ratio in that design. The actual coverage of the unmeasured configurations remains unknown. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. In a sparse two-decision experiment with correctly specified nuisance models, nominal 95% intervals covered 93.29% and 93.20% among the roughly seven fits in ten thousand that would issue them. Two additional randomized studies exposed different problems. With 250 covariates and 500 rows, coverage was 74.38%. The printed summary warns that the interval can be too narrow, while the exported table retains support without that warning. With 26 unequal sites and treatment benefits concentrated in a few of them, coverage was 90.04%. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -27,6 +27,8 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-037 | S1 | confirmed | validity | SUPPORT | A visit-5 RMST check also licenses the visit-4 difference |
 | EFA-038 | S1 | confirmed | validity | SUPPORT | A weighted risk-difference study licenses a single arm's absolute risk |
 | EFA-041 | S1 | confirmed | validity | MED | Interventional risk ratios without an intermediate confounder inherit calibration from a different design |
+| EFA-054 | S1 | confirmed | validity | POINT | A supported in-sample ridge ATE interval covers 74.38% at 250 covariates and 500 rows |
+| EFA-055 | S1 | confirmed | validity | POINT | Supported intervals cover 90.04% when treatment benefits are concentrated in a few sites |
 | EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
@@ -70,7 +72,7 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055
 
 ## Confidence scorecard
 
@@ -78,11 +80,11 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
-| Point TMLE, continuous ATE | no | nominal .95 covered .640 and .740 on two skewed laws | both supported without an inference warning | partial, 300k × 100 and 100k × 300 L0 | EFA-001 |
+| Point TMLE, continuous ATE | no | coverage .640 and .740 with skew, .7438 at p/n=.5 | width warning absent from export | partial, 300k × 100 and 100k × 300 L0 | EFA-001, EFA-054 |
 | Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
-| ATT, ATC and clustered point fits | no | supported ATT covered .92875 and .93719 in two steep-tail settings | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, X151-F16 |
+| ATT, ATC and clustered point fits | no | ATT .92875 and .93719 in steep tails, ATE .9004 with 26 unequal sites | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, EFA-055, X151-F16 |
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
 | Two-phase, case-control and replicate designs | no | targeted regression checks only | no journey | no | R |
 | Collaborative TMLE | no | no independent coverage | search warning correct, categorical width misdescribed | partial | EFA-047 |
@@ -742,6 +744,69 @@ Preserve the measured block labels.
 
 **Related.** X162-F1. Its original result-method reproductions now behave correctly.
 This variant affects even the fit’s own reported ratios.
+
+---
+
+### EFA-054: A supported in-sample ridge ATE interval covers 74.38% at 250 covariates and 500 rows
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** POINT
+- **Component:** T01.continuous, unbounded continuous outcome, estimated propensity, in-sample ATE
+- **Location:** `src/cleverly/_support.py:1317–1363,1396–1415,1696–1711` checks `all(donsker(learner) for learner in gated)`. `src/cleverly/_support_rows.py:342–345` supplies the evidence row.
+
+**What is wrong.** The same support decision covers a narrow adjustment set and one with as many predictors as half the sample size. In the latter case 1,281 of 5,000 supported nominal 95% intervals missed. A user relying on the exported table gets a supported interval without the printed warning.
+
+**Why it is wrong.** The [quickstart](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#L297-L305) directs users with no known outcome range to in-sample fitting. The learner classification invokes fixed dimension. It does not assess the uncertainty of using many regressors relative to the number of rows. The [cited experiment](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/canonical-point-treatment-tmle.md#what-was-compared) uses a bounded continuous outcome. Here every individual effect equals .25, assignment is independent with probability .5, and outcomes have Gaussian errors. Ridge fits the correct linear form. This isolates a different risk from the rare tails in EFA-001.
+
+**Reproduction.** The [frozen law and sampling rule](external-follow-up-audit/E-stress-plus.md) and [runner](external-follow-up-audit/briefs/E-stress-plus-main.md) specify 5,000 attempts per cell with paired random streams, stage 1, block 0 for w250. One public call from the audit directory under the pinned environment is
+
+```python
+from probes.E.plus_pilot import generate, solve
+fit = solve(generate("w250", 1, 0))
+print(fit["ate"].support, fit["ate"].ci)
+print(fit.summary(), fit.to_frame())
+```
+
+**Observed and expected.** At n=500 and p=250, 3,719/5,000 covered (.7438, MCSE .00617, exact 99% interval .72757–.75956). The root mean square reported SE was .5752 times the empirical SD. Reducing p to 125 gave .8714 (.00473). Doubling n at p=250 gave .8682 (.00478). The stronger penalty gave .9208 (.00382) and bias −.01220 (.00124). All four crossed the declared coverage threshold. The 25-variable comparison alone requires fresh confirmation. All 5,000 intervals in each width cell were issued and supported with no Python fit warning. These checks establish finite-sample behavior on these laws. They do not determine a safe dimension cutoff.
+
+**What a user sees.** On [separate fixed examples](external-follow-up-audit/runs/E-plus-display/display.jsonl#L2-L6), both printed summaries warn of overly narrow intervals and suggest cross-fitting. Without known outcome bounds this alternative is unavailable. The exported estimates retain support without the caution. The estimate's rate condition does not describe this width effect. The S1 assessment concerns the supported interval and its unqualified export. The summary does warn.
+
+**Impact and suggested fix.** A user can exclude scientifically important values too often. Qualify support by the evidence for high-dimensional in-sample inference and carry the caution through exported results. Recommend only alternatives available for the outcome scale.
+
+**Review.** [Complete measurements](external-follow-up-audit/E-stress-plus-main-results.md), [independent challenge](external-follow-up-audit/reviews/E-plus-challenge.md) and [no-fit recount](external-follow-up-audit/runs/E-plus-main/recount.jsonl). The recount agreed on all 251 records, including all controls. The confirmation for w25 cannot change the four direct decisions.
+
+---
+
+### EFA-055: Supported intervals cover 90.04% when treatment benefits are concentrated in a few sites
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** POINT
+- **Component:** T11.in_sample, binary ATE with clustered inference and independent patient randomization
+- **Location:** `src/cleverly/_support_rows.py:483–503,3344–3346,3388–3390` assigns `dependence="t"`. The cluster and arm checks in `_inference_status.py:289–297,707–749` admit the 26-site example.
+
+**What is wrong.** All 5,000 intervals received support. Only 4,502 contained the population effect .06. The current count and imbalance checks allow a sample with relatively few independent opportunities to observe a treatment response.
+
+**Why it is wrong.** A site independently has a 10% chance of responding. A patient's risk under control is .10 and under treatment is .70 at responsive sites and .10 elsewhere. Site type is independent of the fixed site sizes, so the patient-average population effect is .10 × .60 = .06. Conditioning on sampled site types changes the estimand. In 350 of the 5,000 samples, no responsive site appeared. Only 61 of those 350 intervals covered. With at least one responsive site, 4,441/4,650 covered. These are descriptive subgroups. The overall root mean square SE exceeded the empirical SD, so uniform SE underestimation cannot explain the result.
+
+**Reproduction.** Use the [predeclared site law](external-follow-up-audit/E-stress-plus.md) and [stage-one command](external-follow-up-audit/briefs/E-stress-plus-main.md). Stage 1 block 3 uses 26 sites with 1,092 patients, fixed sizes 30–140, independently randomized treatment and logistic nuisance models.
+
+```python
+from probes.E.plus_pilot import generate, solve
+fit = solve(generate("sites26", 1, 0))
+print(fit["ate"].support, fit["ate"].ci, fit.summary())
+```
+
+**Observed and expected.** At nominal .95, coverage was .9004 (MCSE .00424, exact 99% interval .88901–.91102). No fit warning, refusal, convergence hold or experimental label explains the deficit. The 13-site cell gave 4,602/4,998 (.92077, .00382). Its one convergence warning on a covered interval remains in the denominator and blocks a favorable bias conclusion. The constant-effect comparison also has a convergence hold. Neither cell supplies clearance.
+
+**What a user sees.** The [fixed site rendering](external-follow-up-audit/runs/E-plus-display/display.jsonl#L9) explains t widening. The limits disclose that the [licensing study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/clustered-few-cluster-tmle.md) used 2–18 rows per site and a rerun is pending. The [technical reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L793-L820) emphasizes imbalance. Those limits do not warn that rare response patterns may be entirely absent even with over 1,000 patients.
+
+**Impact and suggested fix.** Analysts may overstate precision for the effect across a population of sites. Qualify the support claim and validate the interval across distributions of site-level effect heterogeneity. Preserve the existing size caveats. These experiments identify no replacement numerical floor.
+
+**Review.** The [study report](external-follow-up-audit/E-stress-plus-main-results.md), [independent challenge](external-follow-up-audit/reviews/E-plus-challenge.md) and [recount](external-follow-up-audit/runs/E-plus-main/recount.jsonl) distinguish this failure from cluster-level treatment assignment and dominant-cluster defects. No additional site sample was triggered.
 
 ---
 
@@ -2588,7 +2653,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | support row | dimensions the label conditions on | grid its study measured | unmeasured dimensions a user can vary | probed? | finding |
 | --- | --- | --- | --- | --- | --- |
 | T01.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · in_sample · iid · - · O1 · band/bootstrap/derived/point/wald restricted bootstrap=P1 band=mammen/logit/t draws=10000 | canonical-tmle (500/700/1000/2000/8000 · exact 1000), full-refit-bootstrap-and-derived-contrasts (1000/1500/2000), band-t-reference (1000/2000/8000) · binary, boot_ate_point_tmle | W L P N A B | fit and three usable refits | EFA-002, EFA-024 |
-| T01.continuous | tmle · P1/P2/P3/P4 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O1 · derived/point/wald | canonical-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A Y | fit | EFA-001 |
+| T01.continuous | tmle · P1/P2/P3/P4 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O1 · derived/point/wald | canonical-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A Y | fit, high dimension | EFA-001, EFA-054 |
 | T02.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · stacked · iid · - · O1 · band/derived/point/wald band=mammen/logit/normal draws=10000 | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000), default-simultaneous-bands (1000/2000/2500/3000/4000 · exact 1000) · binary, continuous, default_fit | W L P N A F | fit | — |
 | T02.continuous | tmle · P1/P2/P3/P4 · gaussian/bounded · complete · binary · none · stacked · iid · - · O1 · derived/point/wald | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F Y | key | — |
 | T03.binary | tmle · P1/P3 · binomial · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | fold-evaluated-cvtmle (500/700/1000/2000/8000 · exact 1000), fold-targeted-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary | W L P N A F | pooled vs fold targeting | EFA-049 |
@@ -2602,7 +2667,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | T10.unweighted | tmle · P1 · binomial · complete · binary · none · stacked · clustered · - · O3 · point/wald | clustered-tmle (2000 · exact 2000), clustered-unequal-cvtmle (2000 · exact 2000) · clustered_binary, unequal_noninformative, unequal_informative | W L P N A F C | key | — |
 | T10.cluster_average | tmle · P1 · binomial · complete · binary · fixed · stacked · clustered · - · O4 · point/wald | clustered-unequal-cvtmle (2000 · exact 2000) · unequal_noninformative, unequal_informative | W L P N A F C D | key | — |
 | T10.fold_evaluated | tmle · P1 · binomial · complete · binary · none · fold_evaluated · clustered · - · O5 · point/wald_t | clustered-unequal-cvtmle (2000 · exact 2000) · cluster_robust_fold_evaluated_cluster_covariate | W L P N A F C | key | — |
-| T11.in_sample | tmle · P1 · binomial · complete · binary · none · in_sample · t · - · O6 · point/wald_t | clustered-few-cluster-tmle (100/200/300 · exact 100/200/300) · few_cluster_reference | W L P N A C | key | — |
+| T11.in_sample | tmle · P1 · binomial · complete · binary · none · in_sample · t · - · O6 · point/wald_t | clustered-few-cluster-tmle (100/200/300 · exact 100/200/300) · few_cluster_reference | W L P N A C | unequal sites and rare response | EFA-055 |
 | T11.stacked | tmle · P1 · binomial · complete · binary · none · stacked · t · - · O6 · point/wald_t | clustered-few-cluster-tmle (100/200/300 · exact 100/200/300) · few_cluster_reference | W L P N A F C | key | — |
 | T11.fold_evaluated | tmle · P1 · binomial · complete · binary · none · fold_evaluated · t · - · O7 · point/wald_t | clustered-few-cluster-tmle (100/200/300 · exact 100/200/300) · few_cluster_reference | W L P N A F C | key | — |
 | T12 | tmle · P1/P2 · binomial · complete · binary · none · in_sample · clustered · - · O8 · derived/point/wald | clustered-in-sample-tmle (400/600/1000 · exact 400/600/1000) · few_cluster_reference | W L P N A C | key | — |
