@@ -121,6 +121,7 @@ case "$job" in
     scope) source briefs/scope.sh ;;
     evidence) source briefs/evidence.sh ;;
     historical-*) source briefs/historical.sh ;;
+    recovered-*) source probes/R/recovered.sh ;;
     scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
     scale1)
         mkdir runs/review1
