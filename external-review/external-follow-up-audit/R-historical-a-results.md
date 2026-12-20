@@ -421,3 +421,12 @@ T21 route. Here the in-sample adaptive fits also omit bin count but all
 are experimental. The cross-fitted learned-density row explicitly keys
 40 bins and every 20-bin control loses it. I recommend no additional
 finding for the learned-density cases. No coverage or wrong-number conclusion follows from these inputs.
+
+## Coordinator decision on learned shifts
+
+The [independent challenge](reviews/R-learned-density-scope.md) and
+[second review](reviews/R-learned-shift-adjudication.md) supersede the
+earlier recommendation to treat this as background. The listed positive
+shifts omit the numeric cap and the shared rule accepts any cap.
+Include both rows under EFA-033 and X216. Keep the 40-bin controls
+separate from EFA-035. No coverage conclusion follows.

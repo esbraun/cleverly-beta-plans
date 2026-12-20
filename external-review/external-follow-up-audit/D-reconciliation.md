@@ -129,3 +129,12 @@ Expected the failed interval only on the three-arm row. The inventory at lines 2
 **Suggested fix.** Move the cross-fitted disposition and numeric limits to G17.three_arm and check agreement with both treatment arity and target visit.
 
 **Related.** D-004 affects a separate entry and the weighting dimension. Both belong to the existing X13 finite-sample investigation for the underlying statistical results. The misattributions are new.
+
+## Coordinator decision on learned shifts
+
+The [independent challenge](reviews/R-learned-density-scope.md) and
+[second review](reviews/R-learned-shift-adjudication.md) supersede the
+earlier recommendation to treat this as background. The listed positive
+shifts omit the numeric cap and the shared rule accepts any cap.
+Include both rows under EFA-033 and X216. Keep the 40-bin controls
+separate from EFA-035. No coverage conclusion follows.

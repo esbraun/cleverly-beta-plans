@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: about 1.5 hours for the initial pass, then 14 hours 48 minutes through 06:55 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 15 hours 1 minutes through 07:08 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
@@ -155,7 +155,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | 600 × 20 cold, path lengths overstated | EFA-008, EFA-015, EFA-018, EFA-086, EFA-109 |
 | Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | linear contrast 1M × 100 and 100k × 1,000 L0, EP 1M × 300, interaction costs at 10k × 100 | B2, EFA-115, EFA-116 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | 10k × 100 cold, 8.91 designs retained on a separate 1k case | EFA-007, EFA-072, EFA-113, EFA-114 |
-| Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | shift and incremental 1M × 100 and 100k × 1,000 L0 | EFA-033, EFA-035 |
+| Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | shift range on both density routes, bin count on T21 | shift and incremental 1M × 100 and 100k × 1,000 L0 | EFA-033, EFA-035 |
 | Exposure ranking | with stated caveats | order and retention checks only | budget note lacks candidate scope | 3,000 × 100 cold, 2,000 fits | EFA-110 |
 | Learned rules, ranking and targeting curves | no | fold value and score checks, gain uncertainty invalid through 300k | candidate order changes adjusted p-values | 1M × 300 | EFA-017, B2 |
 | Dose-response and continuous MSM | no | [Fresh confirmation](external-follow-up-audit/R-dose-F6-results.md) 93.28% and 94.01% coverage of supported pointwise 95% intervals | warnings name other points, band labels and historical figures can mislead | 100k guard, misleading remedy | EFA-021–023, EFA-031, EFA-032, EFA-107, EFA-111 |
@@ -509,7 +509,7 @@ See the [independent review](external-follow-up-audit/reviews/D-bootstrap.md) an
 - **Confidence:** confirmed
 - **Lens:** validity
 - **Area:** SUPPORT
-- **Component:** In-sample point TMLE with an additive shift and a known treatment density
+- **Component:** Point TMLE with an additive shift under known or learned treatment density
 - **Location:** `src/cleverly/_support_rows.py:695–705,3270–3288,3318–3323` (`cells=["continuous_modified_policy"]`), `src/cleverly/_support.py:4319–4320` (`if isinstance(policy, Shift) or is_identity_policy(policy): return "shift"`).
 
 **What is wrong.** On the study's own dose scale, doubling the positive shift from 0.5 to 1 at the same upper cap of 3 leaves both the shifted mean and its contrast with the natural course supported. The limit discusses the type of map and says any cap keeps the label. It omits the tested shift sizes.
@@ -536,13 +536,49 @@ for d in (0.5, 1.0):
 
 Expected a qualification or experimental label at +1. Observed T21 supported with influence-curve inference throughout. At +0.5 the contrast was 0.303217 [0.279587, 0.326608]. At +1 it was 0.454578 [0.417234, 0.491658] and the mean was 3.261205 [3.160422, 3.362351]. The warning concerned the separate uncapped +0.25 policy (`runs/evidence/independent.jsonl`). In `python -B probes/D/resolve_options.py "$LIB"`, removing that additional policy and drawing seed 712 left +1 and +2 supported without warnings. A scale map correctly read experimental (`runs/evidence/options.jsonl`).
 
+**Learned-density application.** The same map check governs
+`T-point-shift-learned-density` (`_support_rows.py:719–747,3281–3288`,
+`_support.py:4449–4466`). Its limits give the positive shifts, three
+folds and 40 bins. They omit the numeric cap while explicitly retaining
+“a Shift with any cap”. The [study law](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/_point_shift_learned_density_law.py#L68-L125)
+used cap 5. The [primary means](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/point_shift_learned_density/summary.csv#L5-L8)
+include +0.5 capped there (coverage 0.95417 over 1,200, reported
+Monte Carlo SE 0.00604). The 19,600-draw checks concern contrasts.
+
+Use the [historical A command](external-follow-up-audit/R-historical-a-results.md)
+at plans `67c7414a7e3162917920186228e28b691654cf0f`, part `shift`.
+With the [driver's](external-follow-up-audit/probes/R/primary_policy.py#L75-L107)
+seed-8 frame of 3,000 rows, quadratic outcome model, regularized
+density classifier and padded bounds, the essential comparison is
+
+~~~python
+for d, cap, folds in [(.5, 1.5, 10), (.5, None, 3), (-.5, None, 3), (3., None, 3)]:
+    r = study.estimate(ModifiedTreatmentPolicy([Shift(d, cap=cap)]), **learn,
+                       q_bounds=bounds, random_state=4, ratio="density",
+                       density_bins=40, n_folds=folds)
+    print(next(iter(r.estimates.values())).support)
+~~~
+
+The [recorded reasons](external-follow-up-audit/runs/R-fixed/shift.jsonl)
+say the row covers the configuration, subject to learner convergence.
+At cap 1.5 the policy mean was 0.220874 (SE 0.032442) without a warning.
+That case used ten folds and a different law. It demonstrates reachability.
+At three folds, changing only the uncapped shift from +0.5 to −0.5
+or +3 preserved support. The +3 extrapolation warning flagged 13.5%
+of rows. No warning addressed study scope. Expect an explicit
+qualification or demotion outside the measured interventions.
+The [independent challenge](external-follow-up-audit/reviews/R-learned-density-scope.md)
+and [adjudication](external-follow-up-audit/reviews/R-learned-shift-adjudication.md)
+supersede the initial narrower reading. No matched cap-5 estimate on
+this frame or conclusion about actual coverage follows.
+
 **Impact.** An analyst deciding how far to increase a dose can mistake validation for the smaller intervention for validation of a larger one.
 
 **Suggested fix.** State the tested policy grid at use and qualify departures unless a validated range accounts for treatment scale and support.
 
 See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit log](external-follow-up-audit/runs/evidence/independent.jsonl).
 
-**Related.** X156-F8 closed a gap for non-shift maps and mentioned a negative learned-density shift. That map restriction works. This witness changes positive magnitude at fixed cap on the known-density row. EFA-035 holds the shift fixed.
+**Related.** X156-F8 closed a gap for non-shift maps and mentioned a negative learned-density shift. That map restriction works. The first witness changes positive magnitude at fixed cap on T21. The second extends the same finding to learned density. EFA-035 holds the shift fixed.
 
 ---
 
@@ -5477,7 +5513,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | T20 | tmle · P6 · binomial · complete · binary · none · in_sample · iid · - · O1 · point/wald | stochastic-regimes (500/2000/4000/8000 · exact 2000) · binary_known_stochastic | W L P N A I | key | — |
 | T21 | tmle · P7 · gaussian/unbounded · complete · continuous · none · in_sample · iid · - · O10 · point/wald | shift-policies (500/2000/4000/8000 · exact 2000) · continuous_modified_policy | W L P N A Y I | capped shift and density bins | EFA-033, EFA-035 |
 | T22 | tmle · P7 · binomial · complete · continuous · none · in_sample · iid · - · O10 · point/wald | policy-point-mtp (500/2000/4000/8000 · exact 2000) · policy_point | W L P N A I | key | — |
-| T-point-shift-learned-density | tmle · P7 · gaussian/bounded · complete · continuous · none · stacked · iid · - · O11 · point/wald | point-shift-learned-density (3000) · crossfit_learned_capped, crossfit_learned_uncapped, crossfit_learned_one | W L P N A F Y I | key | — |
+| T-point-shift-learned-density | tmle · P7 · gaussian/bounded · complete · continuous · none · stacked · iid · - · O11 · point/wald | point-shift-learned-density (3000) · crossfit_learned_capped, crossfit_learned_uncapped, crossfit_learned_one | W L P N A F Y I | shift, cap, fold count and bin controls | EFA-033 |
 | T-point-mtp-tuning | tmle · P7 · gaussian/bounded · complete · continuous · none · in_sample · iid · - · O12 · point/wald | point-mtp-tuning (2000/6000 · exact 2000) · interval_calibration/population_quantile_tau2__correctly_specified | W L P N A Y I | key | — |
 | T-point-mtp-tuning.strata | tmle · P7 · gaussian/bounded · complete · continuous · none · in_sample · iid · strata · O12 · point/wald | point-mtp-tuning (2000/6000 · exact 6000) · 4 cells starting interval_calibration/population_quantile_stratum0_tau2__correctly… | W L P Z N A Y I | key | — |
 | T-point-mtp-tuning.missing | tmle · P7 · gaussian/bounded · outcome · continuous · none · in_sample · iid · - · O12 · point/wald | point-mtp-tuning (2000/6000 · exact 2000) · interval_calibration/population_quantile_missing_tau2__correctly_specified | W L P N A M Y I | key | — |
@@ -6136,7 +6172,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X155-F5 | [Light pilot](external-follow-up-audit/R-res-early-light.md) At 10k × 100 the declared Riesz bases retained no joint category tuples | Codes and categories both checked. Larger replay open. Continuous storage differs from the historical issue | EFA-113, EFA-114 |
 | X156-F1 | Single shift refused with both references | Single scale policy refused. Two shifts fitted | — |
 | X156-F6 | Classifier refused bounded continuous outcome in all five cases | Pipeline refused too. Binary controls fitted | — |
-| X156-F8 | [All three non-shifts lost support](external-follow-up-audit/R-historical-a-results.md) in the 28-call grid | All 18 B controls experimental. Three-fold −0.5 and +3 shifts kept support with positivity warnings | EFA-033 (related) |
+| X156-F8 | [All three non-shifts lost support](external-follow-up-audit/R-historical-a-results.md) in the 28-call grid | All 18 supplemental controls experimental. Cap 1.5 supported silently. −0.5 and +3 retain support with extrapolation warnings | EFA-033 |
 | X157-F1 | [One intervention refused](external-follow-up-audit/R-odds-results.md) at construction | Also refused with horizon. Both suggested alternatives fitted | — |
 | X157-F2 | Column labels restored positional psi and SE | Three arms also matched. Reversed arrays changed both, bad labels refused | — |
 | X157-F3 | Both overlaps demoted the out-of-range grid on repetition zero | Six supported means at endpoints. All 26 mean labels in out-of-range fits experimental. No coverage replay | — |
