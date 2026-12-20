@@ -1,0 +1,57 @@
+wide rr available GiB 30.55
+n, observed, events, hospitals, K0 before arm gate 200000 170144 4570.0 120 37.54335140672105
+weak rows, realized treatment shares weak/other (law .04/.5) 36012 0.04131956014661779 0.4999451179354587
+fitted rr 1.629831124114441 experimental elapsed 3.890994362000015
+expect 60, at most 180 learner fits PlannedRefits(refits=60, learner fits=at most 180, upper bound)
+elapsed 195.38766855800003
+                               Refutation tests
+==============================================================================
+Estimate tested:  rr = 1.62983          Repeats per test:                   20
+Tests run:        3                     Result:                no pass or fail
+==============================================================================
+test                   mean       SD  expected              result
+------------------------------------------------------------------------------
+shuffled treatment  0.98699  0.03569  about 1               no pass or fail
+added noise column  1.62981  0.00012  about 1.63            no pass or fail
+random subsamples   1.62438  0.02439  log SD about 0.02452  no pass or fail
+==============================================================================
+Test statistics
+test                 statistic                                value   p-value
+------------------------------------------------------------------------------
+shuffled treatment   t of the refits against 1               -1.623    0.1210
+shuffled treatment   mean std. error / refit SD               0.900         -
+added noise column   shift, in std. errors                    0.000         -
+added noise column   SD of the shifts, in std. errors         0.002         -
+random subsamples    spread ratio (refit SD / expected SD)    0.995    0.9402
+==============================================================================
+No test failed, and none of the three tests gives a pass or fail for this kind
+of fit, so compare each mean with the expected column.
+Notes:
+[1] Shuffled treatment: cleverly replaces the treatment with a shuffled or
+    independently drawn copy, so the treatment has no effect and the estimate
+    should be about 1. This reads whether the estimator returns the null when
+    treatment is independent of covariates and outcome. It does not test the
+    effect, and it says nothing about confounding in your data. For this kind
+    of fit the test gives a description only, with no pass or fail.
+[2] Added noise column: cleverly adds a column of pure noise to the adjustment
+    set, so the estimate should barely move. The target does not change when
+    an irrelevant column joins the adjustment set. The paired shift describes
+    how far the learners move at this sample size, and no reference law gives
+    it a verdict. For this kind of fit the test gives a description only, with
+    no pass or fail.
+[3] Random subsamples: cleverly refits on random subsamples of the rows. If
+    the standard error is right, the refits spread about as much as the
+    expected SD. This compares the scatter of subsample refits with the
+    sampling reference for your standard error. It cannot indicate bias. For
+    this kind of fit the test is studied, but gives no pass or fail here
+    because the subset test is a reading on this fit and gives no verdict
+    (pilots on other laws).
+[4] For a ratio, the mean of the shuffled treatment and added noise column
+    tests is the geometric mean of the refits, and the SD of the random
+    subsamples test is on the log scale.
+expected rr full cohort, seed 419. Observed rr None 419
+placebo draws 20 failures 0 rung L0 verdict descriptive p 0.12098782172542252 mean 0.9876053953725012
+random_common_cause draws 20 failures 0 rung L0 verdict descriptive p None mean 1.6298093824767537
+subset draws 20 failures 0 rung L0 verdict descriptive p 0.9401805500695819 mean 1.624384819222015
+expected 3 x 20 and changed count detected [20, 20, 20] True
+source unchanged True
