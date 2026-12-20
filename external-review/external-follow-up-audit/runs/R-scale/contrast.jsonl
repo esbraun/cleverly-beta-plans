@@ -1,0 +1,7 @@
+{"case": "contrast", "stage": "start", "address_limit": 6000000000}
+{"case": "contrast", "stage": "expected", "observation": "named R-D4 oversize refusal at both plan and fit, no raw MemoryError"}
+planned_fits CapabilityError the default dictionary for stage member 'always' at stage 0 (paper stage 3) has 1073741825 columns at this training size, above the 4,096 the minimum-distance solver accepts; a sparse-grid or interaction-order sieve that would scale has no reviewed rate. R2 in docs/roadmap.md tracks this. Declare a smaller history, pass DirectRiesz(dictionary=...) (a non-dense dictionary withholds the interval), or use representer=AnalyticRepresenter().
+  0.1s maxrss 0.26 GB
+estimate CapabilityError the default dictionary for stage member 'always' at stage 0 (paper stage 3) has 1073741825 columns at this training size, above the 4,096 the minimum-distance solver accepts; a sparse-grid or interaction-order sieve that would scale has no reviewed rate. R2 in docs/roadmap.md tracks this. Declare a smaller history, pass DirectRiesz(dictionary=...) (a non-dense dictionary withholds the interval), or use representer=AnalyticRepresenter().
+  0.0s maxrss 0.26 GB
+{"case": "contrast", "stage": "resources", "sampled_tree_rss": 269148160, "max_children": 0, "peak_self_bytes": 269348864}
