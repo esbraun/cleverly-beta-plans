@@ -1284,6 +1284,15 @@ Plans #1781 and #1782 merged through X305. The [threshold review](reviews/R-thre
 
 #49 original learned2 preview refused. [Reviewed continuation](reviews/R-panel-resume.md) released untouched ipw5 and ipw3 only on original worker at 251857bbd2d5599d0267abddac1e5afbc23a1aac with elapsed charged from #48 launch, new environment file, original interpreter, no install. Subset completed 278a6139e40. Thirteen verified receipts. #48 eight and #50 seven verified with clean exits. All three VMs and disks confirmed removed. #51 CatBoost and #52 hazard are active. #52 initial checkout failed before PID, installer or probe. Completed checkout from verified FETCH_HEAD on same worker, lease rechecked, dispatched once. #66 last survival running, 69/70 L1 checked. Thirteen hours remaining after #52 for #53–54, #59, #67, #130, #142, #174, #176–177 and #182.
 
+## 10:51 Pacific, December 20
+
+GCP execution has ended. The launcher reserved its last VM-hour for #142. The final fleet check returned zero instances and zero disks. The last delayed billing display was $3.65 against $50, not a final bill. Preserve all immutable private snapshots. The local temporary transfer copies remain because automatic approval review blocked their deletion.
+
+- #66 joint L1, eight verified packets including the matched long prefix. All 70 L1 records terminal with counts matched, including eight original pilots. #182 reader at 79be410aeaa732e1a1aabc5a5cae603805dc44d4 verified 88 lines. See [L1](H-L1-results.md). #174 at 797fdd36643ec836e791cc39135fe9f7f470b32f followed fresh prefix and numeric price reconciliation with synthetic gates, two refusals, four grouped timings, 22 verified packets. [Grouped scope](H-grouped-results.md).
+- #51 six, #52 twelve, #53 seven and #54 eleven verified transfers, including expected walk progress on stderr and prespecified stops. [Visits](R-mid-visits-results.md) records both width controls. #130 four terminal complements and environment verified. #176 then #177 had two verified packets each, with the coded arm reconciled before categorical launch. [Solver conclusions](R-solver-cold-results.md).
+- #59 four packets. #67 eight packets including the failed LightGBM loader. No light1 or light2 retry. A continuation shell selected an incorrect setup line and stopped before any case. Corrected that selection, verified syntax and absence of starts, then executed the untouched four CatBoost controls under the [reviewed conditions](reviews/H-threads-resume.md). Preserve all negative statuses. #142 three packets, both 13-line streams and manifests matched. Earlier overlength label preview refused before reservation, then original brief label used.
+- #1783, #1785 and #1786 merged through X308, covering EFA-123–125. Reconcile the final BRR guidance review before report closure.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
