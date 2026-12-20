@@ -12,17 +12,19 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/7db3afd380d6fa727f3b20e4e43b1dba0d921b18/external-review/external-follow-up-audit-findings.md)
-has 71 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/3d5a2fa0d6aae24840e94b0d85949c673f588178/external-review/external-follow-up-audit-findings.md)
+has 78 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
-| priority | rows in order | work |
-| --- | --- | --- |
-| S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets, mediation ratios, sparse SNMM intervals, high-dimensional in-sample inference, rare site responses, composite targets and case-control odds ratios |
-| S2 major | X187–X190, X202–X203 | Clustered inference, sensitivity guidance, assessment cost, pipeline routing and survival replay |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width, CV-TMLE citations, SNMM assessment guidance, DR-TMLE evidence reporting, case-control verdicts and weights, six-level policy caveats and study description, auxiliary method labels, adaptive IPTW settings, cross-fitting and missing adjustment guidance |
-| S4 minor | X198, X227, X248–X250, X252–X254 | Example and dose threshold rounding, assessment counts, method tables, trial defaults, input column names and split-plan messages |
+All rows in this table are priority audit work. Each open row lists severity, finding ID, action and status.
+
+| priority | rows in order |
+| --- | --- |
+| S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240 |
+| S2 major | X187–X190, X202–X203 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260 |
+| S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261 |
 
 Confirm each finding against current main before changing anything. Follow the
 [row process](guide/process.md) and [study rules](guide/studies.md). Close each row with its
@@ -148,77 +150,84 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 121 | X140 Collaborative covariate searches (C-TMLE, survival C-TMLE) at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X140/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | take the audit's 100k x 100 evidence (`audit-evidence-<ID>.md` from X153, X169) per chokepoint, or start at once with the X145 harness; then confirm at 1M x 500 and write the comparison plan (audit plan section 7) |
 | 125 | X144 Opt-in double cross-fitting for point TMLE: each nuisance on its own split, targeting on a third, roles rotated; other routes refuse; scope `rows/X144/scope.md` | queued: Eric approved 2026-12-04 (decision card in thread "Assess paper for nuisance handling") to start after the no-new-rows pause lifts | none | when rows reopen: read McClean et al. (arXiv 2403.15175) and Newey and Robins (arXiv 1801.09138) first-hand via the local research thread, then the plan |
 | 132 | X151 Point sampling designs (wave 3) | #1152 and #1154 merged, v0.2.11 published, row open | X151 | Twelve records rerun at post-release main (`rows/X151/fixes/regen/post-release.md`, Q1-Q5, no runner started; awaits Eric's go on the large runs). 0.2.12 F5 validation and D13/T13 support stay paused (Eric 12-10). See `rows/X151/progress.md`. |
-| 167 | X184 [Preserve distinct survival horizons](rows/X184/scope.md) | priority audit · S1 · EFA-014 · fix · queued | none | Compare the two fitted relapse risks before and after lookup. |
-| 168 | X185 [Qualify point ATE intervals for rare costs](rows/X185/scope.md) | priority audit · S1 · EFA-001 · fix · queued | none | Compare T01.continuous with the measured outcome laws. |
-| 169 | X186 [Condition binary TMLE support on the logistic bound](rows/X186/scope.md) | priority audit · S1 · EFA-002 · fix · queued | none | Trace submodel_alpha into the T01.binary decision. |
-| 170 | X187 [Make clustered point inference invariant to arm labels](rows/X187/scope.md) | priority audit · S2 · EFA-003 · fix · queued | none | Replay text ATE and numeric ATT and ATC relabelling. |
-| 171 | X188 [Correct the E-value decision rule](rows/X188/scope.md) | priority audit · S2 · EFA-004 · fix · queued | none | Check the asymmetric pair against the quickstart curve. |
-| 172 | X189 [Correct the omitted-variable benchmark denominator](rows/X189/scope.md) | priority audit · S2 · EFA-005 · docs · queued | none | Recompute both fractions from the guide’s residual variances. |
-| 173 | X190 [Expose and bound first-assessment redraw costs](rows/X190/scope.md) | priority audit · S2 · EFA-006 · fix · queued | none | Separate calibration redraw time from cache reads and refits. |
-| 174 | X191 [Report degenerate negative controls accurately](rows/X191/scope.md) | priority audit · S3 · EFA-012 · fix · queued | none | Compare the adjustment-only and treatment-linked controls. |
-| 175 | X192 [Describe adaptive trial models without a pass verdict](rows/X192/scope.md) | priority audit · S3 · EFA-008 · fix · queued | none | Inspect the model inventory status and rendered assessment. |
-| 176 | X193 [Reconcile external-control trial evidence](rows/X193/scope.md) | priority audit · S3 · EFA-015 · docs · queued | none | Read the 16 gated scenarios and the selective-enrollment exception. |
-| 177 | X194 [Explain the final Riesz ATE support label](rows/X194/scope.md) | priority audit · S3 · EFA-007 · docs · queued | none | Compare RZ01 with the unmodified runtime leverage check. |
-| 178 | X195 [Offer valid risk pairs for survival E-values](rows/X195/scope.md) | priority audit · S3 · EFA-009 · fix · queued | none | Contrast a difference-only fit with a two-mean fit. |
-| 179 | X196 [Give actionable continuous-dose mediation refusals](rows/X196/scope.md) | priority audit · S3 · EFA-010 · fix · queued | none | Follow the proposed keyword on MediatedTreatment. |
-| 180 | X197 [Validate unused non-string column names](rows/X197/scope.md) | priority audit · S3 · EFA-011 · fix · queued | none | Add an unused integer label while keeping all role names fixed. |
-| 181 | X198 [Align quickstart confidence limit rounding](rows/X198/scope.md) | priority audit · S4 · EFA-013 · docs · queued | none | Compare the README and reading guide with the seeded summary. |
-| 182 | X199 [Refuse unidentified blips under equivalent binary coding](rows/X199/scope.md) | priority audit · S1 · EFA-016 · fix · queued | none | Compare a shifted indicator with the original in full data and training folds. |
-| 183 | X200 [Stabilize mutual adjustment in exposure ranking](rows/X200/scope.md) | priority audit · S3 · EFA-017 · fix · queued | none | Reverse three candidates with a seeded column-sensitive learner. |
-| 184 | X201 [Correct the selective trial outcome solver record](rows/X201/scope.md) | priority audit · S3 · EFA-018 · docs · queued | none | Resolve the automatic regression combiner at the S6 rerun commit. |
-| 185 | X202 [Route treatment weights through screened and nested pipelines](rows/X202/scope.md) | priority audit · S2 · EFA-019 · fix · queued | none | Compare a flat pipeline with the same pipeline behind the screener. |
-| 186 | X203 [Bound latent tie sampling in continuous survival sensitivity](rows/X203/scope.md) | priority audit · S2 · EFA-020 · fix · queued | none | Separate positive jumps at each recorded time from globally observed causes. |
-| 187 | X204 [Report dose band status in plot notes](rows/X204/scope.md) | priority audit · S3 · EFA-021 · fix · queued | none | Compare supported points with an experimental simultaneous band. |
-| 188 | X205 [Keep dose band support with exported bounds](rows/X205/scope.md) | priority audit · S3 · EFA-022 · fix · queued | none | Round-trip a mixed-support dose table without the fit object. |
-| 189 | X206 [Attribute dose band evidence to the joint calibration cell](rows/X206/scope.md) | priority audit · S3 · EFA-023 · fix · queued | none | Trace the joint coverage property to its declared law and sample size. |
-| 190 | X207 [Condition percentile bootstrap support on usable refits](rows/X207/scope.md) | priority audit · S1 · EFA-024 · fix · queued | none | Compare three and 200 successful refits on the registered binary ATE law. |
-| 191 | X208 [Show effect size and absolute tolerance beside the survival verdict](rows/X208/scope.md) | priority audit · S3 · EFA-025 · docs · queued | none | Trace the held survival relapse contrast at visit four through both gates. |
-| 192 | X209 [Correct unused calibration claims on four survival pages](rows/X209/scope.md) | priority audit · S3 · EFA-026 · docs · queued | none | Compare the measured-value notes with the active rule on the weighted time-five row. |
-| 193 | X210 [Check that the joint band control can distinguish zero gain](rows/X210/scope.md) | priority audit · S3 · EFA-027 · fix · queued | none | Substitute the band coverage record for its pointwise control. |
-| 194 | X211 [Attach the weighted survival caveat to the fixed-weight row](rows/X211/scope.md) | priority audit · S3 · EFA-028 · fix · queued | none | Compare the X13 fixed-weight disposition with G14.survival and G15. |
-| 195 | X212 [Attach the three-arm efficiency caveat to the correct cross-fitted row](rows/X212/scope.md) | priority audit · S3 · EFA-029 · fix · queued | none | Compare binary five-visit and three-arm three-visit survival evidence. |
-| 196 | X213 [Correct the account of clustered ATT evidence](rows/X213/scope.md) | priority audit · S3 · EFA-030 · docs · queued | none | Check the primary unequal-share ATT measurement and the sparse-arm study against the inference pages. |
-| 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | priority audit · S3 · EFA-031 · docs · queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
-| 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | priority audit · S3 · EFA-032 · fix · queued | none | Trace low_dose_support_plugin through _pair_support to the actual result. |
-| 199 | X216 [Check the actual capped shift before citing T21](rows/X216/scope.md) | priority audit · S1 · EFA-033 · fix · queued | none | Compare capped shifts of 0.5 and 1 with 320 bins. |
-| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | priority audit · S1 · EFA-034 · fix · queued | none | Compare T53 binary ratio requests with its ATE study. |
-| 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | priority audit · S1 · EFA-035 · fix · queued | none | Compare three bins with 320 at the same capped shift. |
-| 202 | X219 [Check relative effects with restricted treatment adjustment](rows/X219/scope.md) | priority audit · S1 · EFA-036 · fix · queued | none | Compare T54 binary ratio requests with its ATE study. |
-| 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | priority audit · S1 · EFA-037 · fix · queued | none | Change only the restriction from visit 5 to visit 4. |
-| 204 | X221 [Distinguish weighted arm risk from a weighted contrast](rows/X221/scope.md) | priority audit · S1 · EFA-038 · fix · queued | none | Compare the G15 arm-0 risk with its same-fit risk difference. |
-| 205 | X222 [Require positive evidence for G46 learned treatment rows](rows/X222/scope.md) | priority audit · S3 · EFA-039 · fix · queued | none | Trace both point classifications to the third-arm complement control. |
-| 206 | X223 [Resolve the remaining G30 iterative hazard citation](rows/X223/scope.md) | priority audit · S3 · EFA-040 · fix · queued | none | Check the secondary curve study for the unweighted iterative case. |
-| 207 | X224 [Match interventional mediation ratios to the confounder design](rows/X224/scope.md) | priority audit · S1 · EFA-041 · fix · queued | none | Compare ratio coverage cells for S and S0 with the public labels. |
-| 208 | X225 [Preserve mediation support through contrast helpers](rows/X225/scope.md) | priority audit · S3 · EFA-042 · fix · queued | none | Compare ratio_contrast and smooth_contrast with their result methods. |
-| 209 | X226 [Correct the switched-variance contrast references](rows/X226/scope.md) | priority audit · S3 · EFA-043 · docs · queued | none | Verify the imports named by the continuous-time survival guide. |
-| 210 | X227 [Distinguish adjacent dose support thresholds in reasons](rows/X227/scope.md) | priority audit · S4 · EFA-044 · fix · queued | none | Compare the value immediately below 60 with 60 itself. |
-| 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | priority audit · S3 · EFA-045 · fix · queued | none | Repeat one leverage-corrected family unchanged with the same seed. |
-| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | priority audit · S3 · EFA-046 · fix · queued | none | Replay a G44 fit using the t reference through median_bands. |
-| 213 | X230 [Correct categorical width in C-TMLE cost guidance](rows/X230/scope.md) | priority audit · S3 · EFA-047 · docs · queued | none | Reconcile the encoded search width in the cost guide with the reference-level encoder. |
-| 214 | X231 [Qualify SNMM intervals near the information floor](rows/X231/scope.md) | priority audit · S1 · EFA-048 · fix · queued | none | Trace how a sparse second decision affects both the first blip and the second treatment interaction. |
-| 215 | X232 [Match CV-TMLE citations to the targeting scheme](rows/X232/scope.md) | priority audit · S3 · EFA-049 · fix · queued | none | Separate pooled targeting with fold evaluation from targeting within each fold. |
-| 216 | X233 [Give structural model users accurate learner guidance](rows/X233/scope.md) | priority audit · S3 · EFA-050 · fix · queued | none | Match the SNMM rate caveat to the diagnostics actually recorded for that learner. |
-| 217 | X234 [Separate bias controls from passing DR-TMLE evidence](rows/X234/scope.md) | priority audit · S3 · EFA-051 · fix · queued | none | Keep the verified D08 citation and explain the role of its auxiliary study. |
-| 218 | X235 [Attach the failed high-arm limit to its three-arm fit](rows/X235/scope.md) | priority audit · S3 · EFA-052 · fix · queued | none | Correct the destination and value of the composite high-arm warning. |
-| 219 | X236 [Reconcile DR-TMLE result tables with the registered values](rows/X236/scope.md) | priority audit · S3 · EFA-053 · fix · queued | none | Make the overview and measured values agree on the same committed cells. |
-| 220 | X237 [Protect in-sample ATE inference with many covariates](rows/X237/scope.md) | priority audit · S1 · EFA-054 · fix · queued | none | Address supported coverage of 74.38% with 250 predictors at n=500 and preserve the warning on export. |
-| 221 | X238 [Protect population ATE inference when few sites respond](rows/X238/scope.md) | priority audit · S1 · EFA-055 · fix · queued | none | Check site response heterogeneity beyond the existing effective-count and imbalance rules. |
-| 222 | X239 [Limit composite TMLE support to measured targets](rows/X239/scope.md) | priority audit · S1 · EFA-056 · fix · queued | none | Separate ordinary and guarded fits for arm levels, ratios and the additional three-arm difference. |
-| 223 | X240 [Restrict case-control ratio support by reported target](rows/X240/scope.md) | priority audit · S1 · EFA-057 · fix · queued | none | Keep Design I risk-ratio evidence separate from the odds ratio. |
-| 224 | X241 [Update case-control results from current evidence](rows/X241/scope.md) | priority audit · S3 · EFA-058 · fix · queued | none | Correct stale pass counts, ranges and extrema for the large and small studies. |
-| 225 | X242 [State case and control weights on one scale](rows/X242/scope.md) | priority audit · S3 · EFA-059 · fix · queued | none | Correct the per-control convention and explain how normalization affects the displayed weights. |
-| 226 | X243 [Attach the six-level efficiency caveat to categorical policies](rows/X243/scope.md) | priority audit · S3 · EFA-060 · fix · queued | none | Correct the G10 disposition and public limit while preserving unrelated diagnostics. |
-| 227 | X244 [Describe the fitted six-level policy nuisance models accurately](rows/X244/scope.md) | priority audit · S3 · EFA-061 · fix · queued | none | Correct the treatment probabilities and both outcome regression descriptions. |
-| 228 | X245 [Preserve longitudinal estimator names in forest plots](rows/X245/scope.md) | priority audit · S3 · EFA-062 · fix · queued | none | Show the actual reference method on every row when callers leave labels to the plot. |
-| 229 | X246 [Describe the initial propensity in the one-step IPTW adjustment report](rows/X246/scope.md) | priority audit · S3 · EFA-063 · fix · queued | none | Explain the mechanism used for each form in the full adjustment summary. |
-| 230 | X247 [State the outcome-bound requirement in cross-fitting advice](rows/X247/scope.md) | priority audit · S3 · EFA-064 · fix · queued | none | Keep the interval warning and suggest only options available on the fitted scale. |
-| 231 | X248 [Include the deferred learner check in the assessment walkthrough](rows/X248/scope.md) | priority audit · S4 · EFA-065 · docs · queued | none | Explain why learners need an explicit choice and update the counts. |
-| 232 | X249 [Place the settings indicator in the correct methods table](rows/X249/scope.md) | priority audit · S4 · EFA-066 · docs · queued | none | Show how to print the identified question and find the fits column. |
-| 233 | X250 [Qualify the method default for trials with external data](rows/X250/scope.md) | priority audit · S4 · EFA-067 · docs · queued | none | Distinguish the default for trials with external data from the usual TMLE default. |
-| 234 | X251 [Give workable advice for a missing adjustment](rows/X251/scope.md) | priority audit · S3 · EFA-068 · fix · queued | none | Tell users why a missingness indicator alone leaves the original gap invalid. |
-| 235 | X252 [Name the invalid mapped assignment probability](rows/X252/scope.md) | priority audit · S4 · EFA-069 · fix · queued | none | Identify the declared probability column and treatment level when available. |
-| 236 | X253 [Name both columns in a duplicate panel key](rows/X253/scope.md) | priority audit · S4 · EFA-070 · fix · queued | none | Help analysts locate a repeated person and visit when identifiers are local to a site. |
-| 237 | X254 [Describe what a changed split-plan fingerprint establishes](rows/X254/scope.md) | priority audit · S4 · EFA-071 · fix · queued | none | State that row correspondence is uncertain without claiming every unit changed. |
+| 167 | X184 [Preserve distinct survival horizons](rows/X184/scope.md) | S1 EFA-014 fix queued | none | Compare the two fitted relapse risks before and after lookup. |
+| 168 | X185 [Qualify point ATE intervals for rare costs](rows/X185/scope.md) | S1 EFA-001 fix queued | none | Compare T01.continuous with the measured outcome laws. |
+| 169 | X186 [Condition binary TMLE support on the logistic bound](rows/X186/scope.md) | S1 EFA-002 fix queued | none | Trace submodel_alpha into the T01.binary decision. |
+| 170 | X187 [Make clustered point inference invariant to arm labels](rows/X187/scope.md) | S2 EFA-003 fix queued | none | Replay text ATE and numeric ATT and ATC relabelling. |
+| 171 | X188 [Correct the E-value decision rule](rows/X188/scope.md) | S2 EFA-004 fix queued | none | Check the asymmetric pair against the quickstart curve. |
+| 172 | X189 [Correct the omitted-variable benchmark denominator](rows/X189/scope.md) | S2 EFA-005 docs queued | none | Recompute both fractions from the guide’s residual variances. |
+| 173 | X190 [Expose and bound first-assessment redraw costs](rows/X190/scope.md) | S2 EFA-006 fix queued | none | Separate calibration redraw time from cache reads and refits. |
+| 174 | X191 [Report degenerate negative controls accurately](rows/X191/scope.md) | S3 EFA-012 fix queued | none | Compare the adjustment-only and treatment-linked controls. |
+| 175 | X192 [Describe adaptive trial models without a pass verdict](rows/X192/scope.md) | S3 EFA-008 fix queued | none | Inspect the model inventory status and rendered assessment. |
+| 176 | X193 [Reconcile external-control trial evidence](rows/X193/scope.md) | S3 EFA-015 docs queued | none | Read the 16 gated scenarios and the selective-enrollment exception. |
+| 177 | X194 [Explain the final Riesz ATE support label](rows/X194/scope.md) | S3 EFA-007 docs queued | none | Compare RZ01 with the unmodified runtime leverage check. |
+| 178 | X195 [Offer valid risk pairs for survival E-values](rows/X195/scope.md) | S3 EFA-009 fix queued | none | Contrast a difference-only fit with a two-mean fit. |
+| 179 | X196 [Give actionable continuous-dose mediation refusals](rows/X196/scope.md) | S3 EFA-010 fix queued | none | Follow the proposed keyword on MediatedTreatment. |
+| 180 | X197 [Validate unused non-string column names](rows/X197/scope.md) | S3 EFA-011 fix queued | none | Add an unused integer label while keeping all role names fixed. |
+| 181 | X198 [Align quickstart confidence limit rounding](rows/X198/scope.md) | S4 EFA-013 docs queued | none | Compare the README and reading guide with the seeded summary. |
+| 182 | X199 [Refuse unidentified blips under equivalent binary coding](rows/X199/scope.md) | S1 EFA-016 fix queued | none | Compare a shifted indicator with the original in full data and training folds. |
+| 183 | X200 [Stabilize mutual adjustment in exposure ranking](rows/X200/scope.md) | S3 EFA-017 fix queued | none | Reverse three candidates with a seeded column-sensitive learner. |
+| 184 | X201 [Correct the selective trial outcome solver record](rows/X201/scope.md) | S3 EFA-018 docs queued | none | Resolve the automatic regression combiner at the S6 rerun commit. |
+| 185 | X202 [Route treatment weights through screened and nested pipelines](rows/X202/scope.md) | S2 EFA-019 fix queued | none | Compare a flat pipeline with the same pipeline behind the screener. |
+| 186 | X203 [Bound latent tie sampling in continuous survival sensitivity](rows/X203/scope.md) | S2 EFA-020 fix queued | none | Separate positive jumps at each recorded time from globally observed causes. |
+| 187 | X204 [Report dose band status in plot notes](rows/X204/scope.md) | S3 EFA-021 fix queued | none | Compare supported points with an experimental simultaneous band. |
+| 188 | X205 [Keep dose band support with exported bounds](rows/X205/scope.md) | S3 EFA-022 fix queued | none | Round-trip a mixed-support dose table without the fit object. |
+| 189 | X206 [Attribute dose band evidence to the joint calibration cell](rows/X206/scope.md) | S3 EFA-023 fix queued | none | Trace the joint coverage property to its declared law and sample size. |
+| 190 | X207 [Condition percentile bootstrap support on usable refits](rows/X207/scope.md) | S1 EFA-024 fix queued | none | Compare three and 200 successful refits on the registered binary ATE law. |
+| 191 | X208 [Show effect size and absolute tolerance beside the survival verdict](rows/X208/scope.md) | S3 EFA-025 docs queued | none | Trace the held survival relapse contrast at visit four through both gates. |
+| 192 | X209 [Correct unused calibration claims on four survival pages](rows/X209/scope.md) | S3 EFA-026 docs queued | none | Compare the measured-value notes with the active rule on the weighted time-five row. |
+| 193 | X210 [Check that the joint band control can distinguish zero gain](rows/X210/scope.md) | S3 EFA-027 fix queued | none | Substitute the band coverage record for its pointwise control. |
+| 194 | X211 [Attach the weighted survival caveat to the fixed-weight row](rows/X211/scope.md) | S3 EFA-028 fix queued | none | Compare the X13 fixed-weight disposition with G14.survival and G15. |
+| 195 | X212 [Attach the three-arm efficiency caveat to the correct cross-fitted row](rows/X212/scope.md) | S3 EFA-029 fix queued | none | Compare binary five-visit and three-arm three-visit survival evidence. |
+| 196 | X213 [Correct the account of clustered ATT evidence](rows/X213/scope.md) | S3 EFA-030 docs queued | none | Check the primary unequal-share ATT measurement and the sparse-arm study against the inference pages. |
+| 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | S3 EFA-031 docs queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
+| 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low_dose_support_plugin through _pair_support to the actual result. |
+| 199 | X216 [Check the actual capped shift before citing T21](rows/X216/scope.md) | S1 EFA-033 fix queued | none | Compare capped shifts of 0.5 and 1 with 320 bins. |
+| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 fix queued | none | Compare T53 binary ratio requests with its ATE study. |
+| 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 fix queued | none | Compare three bins with 320 at the same capped shift. |
+| 202 | X219 [Check relative effects with restricted treatment adjustment](rows/X219/scope.md) | S1 EFA-036 fix queued | none | Compare T54 binary ratio requests with its ATE study. |
+| 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Change only the restriction from visit 5 to visit 4. |
+| 204 | X221 [Distinguish weighted arm risk from a weighted contrast](rows/X221/scope.md) | S1 EFA-038 fix queued | none | Compare the G15 arm-0 risk with its same-fit risk difference. |
+| 205 | X222 [Require positive evidence for G46 learned treatment rows](rows/X222/scope.md) | S3 EFA-039 fix queued | none | Trace both point classifications to the third-arm complement control. |
+| 206 | X223 [Resolve the remaining G30 iterative hazard citation](rows/X223/scope.md) | S3 EFA-040 fix queued | none | Check the secondary curve study for the unweighted iterative case. |
+| 207 | X224 [Match interventional mediation ratios to the confounder design](rows/X224/scope.md) | S1 EFA-041 fix queued | none | Compare ratio coverage cells for S and S0 with the public labels. |
+| 208 | X225 [Preserve mediation support through contrast helpers](rows/X225/scope.md) | S3 EFA-042 fix queued | none | Compare ratio_contrast and smooth_contrast with their result methods. |
+| 209 | X226 [Correct the switched-variance contrast references](rows/X226/scope.md) | S3 EFA-043 docs queued | none | Verify the imports named by the continuous-time survival guide. |
+| 210 | X227 [Distinguish adjacent dose support thresholds in reasons](rows/X227/scope.md) | S4 EFA-044 fix queued | none | Compare the value immediately below 60 with 60 itself. |
+| 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | S3 EFA-045 fix queued | none | Repeat one leverage-corrected family unchanged with the same seed. |
+| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 fix queued | none | Replay a G44 fit using the t reference through median_bands. |
+| 213 | X230 [Correct categorical width in C-TMLE cost guidance](rows/X230/scope.md) | S3 EFA-047 docs queued | none | Reconcile the encoded search width in the cost guide with the reference-level encoder. |
+| 214 | X231 [Qualify SNMM intervals near the information floor](rows/X231/scope.md) | S1 EFA-048 fix queued | none | Trace how a sparse second decision affects both the first blip and the second treatment interaction. |
+| 215 | X232 [Match CV-TMLE citations to the targeting scheme](rows/X232/scope.md) | S3 EFA-049 fix queued | none | Separate pooled targeting with fold evaluation from targeting within each fold. |
+| 216 | X233 [Give structural model users accurate learner guidance](rows/X233/scope.md) | S3 EFA-050 fix queued | none | Match the SNMM rate caveat to the diagnostics actually recorded for that learner. |
+| 217 | X234 [Separate bias controls from passing DR-TMLE evidence](rows/X234/scope.md) | S3 EFA-051 fix queued | none | Keep the verified D08 citation and explain the role of its auxiliary study. |
+| 218 | X235 [Attach the failed high-arm limit to its three-arm fit](rows/X235/scope.md) | S3 EFA-052 fix queued | none | Correct the destination and value of the composite high-arm warning. |
+| 219 | X236 [Reconcile DR-TMLE result tables with the registered values](rows/X236/scope.md) | S3 EFA-053 fix queued | none | Make the overview and measured values agree on the same committed cells. |
+| 220 | X237 [Protect in-sample ATE inference with many covariates](rows/X237/scope.md) | S1 EFA-054 fix queued | none | Address supported coverage of 74.38% with 250 predictors at n=500 and preserve the warning on export. |
+| 221 | X238 [Protect population ATE inference when few sites respond](rows/X238/scope.md) | S1 EFA-055 fix queued | none | Check site response heterogeneity beyond the existing effective-count and imbalance rules. |
+| 222 | X239 [Limit composite TMLE support to measured targets](rows/X239/scope.md) | S1 EFA-056 fix queued | none | Separate ordinary and guarded fits for arm levels, ratios and the additional three-arm difference. |
+| 223 | X240 [Restrict case-control ratio support by reported target](rows/X240/scope.md) | S1 EFA-057 fix queued | none | Keep Design I risk-ratio evidence separate from the odds ratio. |
+| 224 | X241 [Update case-control results from current evidence](rows/X241/scope.md) | S3 EFA-058 fix queued | none | Correct stale pass counts, ranges and extrema for the large and small studies. |
+| 225 | X242 [State case and control weights on one scale](rows/X242/scope.md) | S3 EFA-059 fix queued | none | Correct the per-control convention and explain how normalization affects the displayed weights. |
+| 226 | X243 [Attach the six-level efficiency caveat to categorical policies](rows/X243/scope.md) | S3 EFA-060 fix queued | none | Correct the G10 disposition and public limit while preserving unrelated diagnostics. |
+| 227 | X244 [Describe the fitted six-level policy nuisance models accurately](rows/X244/scope.md) | S3 EFA-061 fix queued | none | Correct the treatment probabilities and both outcome regression descriptions. |
+| 228 | X245 [Preserve longitudinal estimator names in forest plots](rows/X245/scope.md) | S3 EFA-062 fix queued | none | Show the actual reference method on every row when callers leave labels to the plot. |
+| 229 | X246 [Describe the initial propensity in the one-step IPTW adjustment report](rows/X246/scope.md) | S3 EFA-063 fix queued | none | Explain the mechanism used for each form in the full adjustment summary. |
+| 230 | X247 [State the outcome-bound requirement in cross-fitting advice](rows/X247/scope.md) | S3 EFA-064 fix queued | none | Keep the interval warning and suggest only options available on the fitted scale. |
+| 231 | X248 [Include the deferred learner check in the assessment walkthrough](rows/X248/scope.md) | S4 EFA-065 docs queued | none | Explain why learners need an explicit choice and update the counts. |
+| 232 | X249 [Place the settings indicator in the correct methods table](rows/X249/scope.md) | S4 EFA-066 docs queued | none | Show how to print the identified question and find the fits column. |
+| 233 | X250 [Qualify the method default for trials with external data](rows/X250/scope.md) | S4 EFA-067 docs queued | none | Distinguish the default for trials with external data from the usual TMLE default. |
+| 234 | X251 [Give workable advice for a missing adjustment](rows/X251/scope.md) | S3 EFA-068 fix queued | none | Tell users why a missingness indicator alone leaves the original gap invalid. |
+| 235 | X252 [Name the invalid mapped assignment probability](rows/X252/scope.md) | S4 EFA-069 fix queued | none | Identify the declared probability column and treatment level when available. |
+| 236 | X253 [Name both columns in a duplicate panel key](rows/X253/scope.md) | S4 EFA-070 fix queued | none | Help analysts locate a repeated person and visit when identifiers are local to a site. |
+| 237 | X254 [Describe what a changed split-plan fingerprint establishes](rows/X254/scope.md) | S4 EFA-071 fix queued | none | State that row correspondence is uncertain without claiming every unit changed. |
+| 238 | X255 [Reject an incompatible Riesz targeting group by name](rows/X255/scope.md) | S3 EFA-072 fix queued | none | Explain the special group and keep both valid planning paths. |
+| 239 | X256 [Include exact-time results in the identified-effect return type](rows/X256/scope.md) | S4 EFA-073 fix queued | none | Align overloads, implementation annotation and the Returns section. |
+| 240 | X257 [Reconcile the quickstart symmetric coverage count](rows/X257/scope.md) | S4 EFA-074 docs queued | none | Tie the percentage to the interval construction and cited draws. |
+| 241 | X258 [Refresh measurements for still-failing DR-TMLE properties](rows/X258/scope.md) | S3 EFA-075 fix queued | none | Reconcile eleven live decisions on D01, D02 and D03. |
+| 242 | X259 [Remove obsolete current limits after study decisions retire](rows/X259/scope.md) | S3 EFA-076 fix queued | none | Check for orphaned limits on D03, D09, C02.greedy and C10.in_sample. |
+| 243 | X260 [Align five method narratives with current tables](rows/X260/scope.md) | S3 EFA-077 docs queued | none | Verify the interpretation outside the generated evidence blocks. |
+| 244 | X261 [Correct the foldwise pilot citation](rows/X261/scope.md) | S4 EFA-078 docs queued | none | Point to the sizing pilot separately from the registered ladder. |
 
 ## Study queue
 
@@ -235,7 +244,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X255**, **F44**, **Fix-22**, queue **84**, row order **238**. Take the next one and bump
+Next free: **X262**, **F44**, **Fix-22**, queue **84**, row order **245**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -267,3 +276,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X247 (order 230) for EFA-064 and added the independently recounted 25-variable confirmation to X237.
 - 2026-12-20: Queued X248–X250 (orders 231–233) for EFA-065–067 on assessment, reading output and trial defaults.
 - 2026-12-20: Queued X251–X254 (orders 234–237) for EFA-068–071 on adjustment, probability, panel and split-plan diagnostics.
+- 2026-12-20: Queued X255–X261 (orders 238–244) for EFA-072–078 on targeting, return types and evidence.
