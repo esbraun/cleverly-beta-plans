@@ -675,6 +675,7 @@ case "$job" in
     scale-summary)
         one h-release runs/H-ladder-2/release-early 120 probes/H1/axis_release.py
         test "$(cat runs/H-ladder-2/release-early.status)" = 0 ;;
+    scale-post-main-*) source briefs/H-post-main.sh ;;
     scale-post-*) limit_s=$3; source briefs/H-post.sh ;;
     scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
     scale1)
