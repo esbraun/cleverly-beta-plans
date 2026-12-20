@@ -180,7 +180,10 @@ Next X231, order 214. Check current plans main first.
   [F2 review](R-dose-F2-results.md) found no recurrence. No unresolved flags.
   Confirmed no other stages in private storage. Main started at 21:03 Pacific,
   five hours on rmain-dose-main-a at the same SHA. Require review on any
-  nonzero status or unresolved flags. Retain all screening and 4R triggers.
+  nonzero status or unresolved flags. [Independent a2 review](reviews/X158-a2.md)
+  at a339b0341b1 requires one fresh 4R for index 5. Four-hour allowance, same
+  frozen worker SHA, no dispatch without separate confirmation release.
+  Keep 3,741/3,980 and U=.949244 as first look. Check other cells when complete.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - See the [primary-source estimator derivations](H-theory.md). The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
@@ -199,7 +202,14 @@ Next X231, order 214. Check current plans main first.
   [Untimed owner checks](briefs/H-buffer.md) independently approved at
   d02d989859b7b47ea657a43d3c1d84b41554a38a. Inspect incremental fold events.
   Learn-mid 16 of 16 verified at 91ef45d2c54, 17 verified backups. Worker and disk removed.
-  Midpoint reader assigned scale-mid-summary from this SHA.
+  Midpoint reader scale-mid-summary from this SHA completed at
+  7e0267e083acc398bddefe60ebeedbb06c3ce54e. Two verified packets, worker
+  and disk removed. All counts matched. Independent review released edge-n,
+  edge-p and joint at this revision. Elapsed ratios up to 1.496 justify
+  a 1.5 scheduling multiplier only, retaining all cell gates and same-route
+  joint predecessors. Allow 4, 5 and 5 hours respectively and deduct setup
+  and dispatch margin. [Thread controls](briefs/H-threads.md) cleared at
+  6cc1456ff2aea886c9188cd53705f36ab82b5ecc including prediction windows.
   See [scale decisions](H-ladder-results.md). No edge or joint release
   without the [midpoint check](briefs/H-ladder-mid-review.md) and review.
 - [Longitudinal pilot](briefs/R-long-sampling-pilot.md) approved at
@@ -229,7 +239,12 @@ Next X231, order 214. Check current plans main first.
   short.sh blob 3c7f1567b64e0c7beace84d6b43bdeed2d688069. Hold another hour for
   the subsequent reader on a fresh worker, conditional on complete verification.
   The namespace contained only the first X165 assignment before this release.
-  X164 remains queued after review. [Readout](briefs/R-long-read164.md) cleared
+  Completed all 320 chunks of 50, dual hashes and 18 packets verified.
+  Reader assigned long-confirm-read165 at 6284121a22d22dea27841d4446852b2cfca3a3f6.
+  Inspect three refusal flags before interpretation. No further r04b study.
+  Separate [correct-nuisance pilot](briefs/R-sn-pilot.md) approved at
+  97078bd7fa8a7ff34dea9854fade22b388ddc5b1 for 64 excluded attempts only.
+  X164 q05-a started at 21:22 Pacific after independent review. [Readout](briefs/R-long-read164.md) cleared
   at 9485887b67f only after all eight deposits. Check component controls independently.
   Inspect X164 q05-a throughput before its next range.
   Separate interpretation, confirmation and recovery review.
