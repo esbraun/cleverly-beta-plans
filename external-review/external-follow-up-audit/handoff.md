@@ -104,7 +104,10 @@ Next X231, order 214. Check current plans main first.
   Worker and disk removed. [Wide release plan](briefs/B2-wide-release.md)
   at 2bbaab2796f4018b433ac92851690a381ac25c86 cleared review for the
   100k rung only. Started b2-wide-a at 20:45 Pacific, four-hour lease.
-  Check gates, labels, warnings and outputs before any advancement.
+  Completed at e361e53f09ee309c9b4c13d8a29b254eccbd5e5a. All 17 packets verified,
+  worker and disk removed. [Checkpoint review](B2-wide-results.md) cleared b2-wide-b
+  at that SHA, four hours, all five primary stages at 300k subject to each precheck.
+  No sampled refutation until the ATE ladder finishes.
 - X151 [main release](briefs/R-main-a.md) after independent acceptance of
   [the 54-fit excluded pilot](runs/R-primary-sampling/pilot) and both synthetic
   checks. Use the same frozen SHA as the evidence wave for all 70,100 attempts,
@@ -189,6 +192,8 @@ Next X231, order 214. Check current plans main first.
   with all 70 L0 statuses zero. All 88 records at 5eb56819fba, both backups
   verified, worker and disk removed. [Results](H-L0-results.md) include two
   narrow mediation memory signals requiring buffer evidence.
+  [Untimed owner checks](briefs/H-buffer.md) independently approved at
+  d02d989859b7b47ea657a43d3c1d84b41554a38a. Inspect incremental fold events.
   Learn-mid 14 of 16 verified at 20:46 Pacific.
   See [scale decisions](H-ladder-results.md). No edge or joint release
   without the [midpoint check](briefs/H-ladder-mid-review.md) and review.
@@ -199,7 +204,9 @@ Next X231, order 214. Check current plans main first.
   supported main alarm. The eight conditional examples cannot check tail mass.
   [X165](briefs/R-long-sampling-x165.md) and [X164](briefs/R-long-sampling-x164.md)
   independently approved for collection only at 89e12e53d3abb79a8ae1d79d8271e8552b6fa438.
-  Start X165 first and inspect X164 q05-a throughput before its next range.
+  No prior production prefix. X165 started at 20:58 Pacific, two hours,
+  rmain-x165-a, 204 chunks. Require separate reviewed postprocessing.
+  Inspect X164 q05-a throughput before its next range.
   Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
   at 0390efa74a0c731b1832f2aefd92ae5638c79467.
@@ -232,7 +239,9 @@ Next X231, order 214. Check current plans main first.
   Two lower endpoint and two lower limit gaps exceed one basis point.
   [Independent arithmetic](briefs/G-rhc-diagnostic.md) released at
   f5593da698fc5a1009d344cf93c531c8b312389f. Inspect the switch and mutation
-  controls even on zero exit. A distinct pension example is in design.
+  controls even on zero exit. A [distinct pension example](briefs/G-pension-fixed.md) cleared at
+  382b3d0c7dc49e8041a4b9dd02f85e8fd19c887e. Keep in-sample TMLE arithmetic
+  separate from the five-split reference and the retained refusal.
 - [Post-fit smoke](briefs/H-post-pilot.md) independently approved at
   2b1df93d1b2ecfddcb53a351298dcab71af63505, two hours. Only five cold
   cells. Review before the 66 pilot cells or heavy L1 refutations. The remaining fixed replays, notebook and
