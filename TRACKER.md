@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/5c9ce2a4dc246d5686493922d33abfa9f6726c1d/external-review/external-follow-up-audit-findings.md)
-has 106 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/2590e0aadc6ee2c14d2c197816674bb0d6314ff9/external-review/external-follow-up-audit-findings.md)
+has 107 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -21,7 +21,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 
 | priority | rows in order |
 | --- | --- |
-| S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288 |
+| S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
 | S2 major | X187–X190, X202–X203 |
 | S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280, X283 |
@@ -256,6 +256,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 270 | X287 [Check the target of percentile bootstrap support](rows/X287/scope.md) | S1 EFA-104 fix queued | none | Audit T01.binary at 200 draws. |
 | 271 | X288 [Bind simultaneous support to the scored target set](rows/X288/scope.md) | S1 EFA-105 fix queued | none | Compare the seven and ten members. |
 | 272 | X289 [Identify the variance behind the historical clustered SE range](rows/X289/scope.md) | S3 EFA-106 docs queued | none | Check the X151-F6 variance. |
+| 273 | X290 [Address supported dose interval undercoverage](rows/X290/scope.md) | S1 EFA-107 fix queued | none | Reconcile the near-floor points. |
 
 ## Study queue
 
@@ -272,7 +273,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X290**, **F44**, **Fix-22**, queue **84**, row order **273**. Take the next one and bump
+Next free: **X291**, **F44**, **Fix-22**, queue **84**, row order **274**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -287,3 +288,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X284–X285 (267–268) for EFA-101–102. Extended X221 to four survival rows.
 - 2026-12-20: Queued X286–X288 (269–271) for EFA-103–105.
 - 2026-12-20: Queued X289 (272) for EFA-106.
+- 2026-12-20: Queued X290 (273) for EFA-107.
