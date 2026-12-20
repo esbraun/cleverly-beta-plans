@@ -42,7 +42,7 @@ the decided cards.
   written as `~`. The script gzips a unit to `.jsonl.gz` when its 25 draws are in. A `.gz` file is
   a complete unit and is skipped on resume. A `.jsonl` file is an unfinished unit: it resumes from
   its last whole line, and a torn last line from a kill is dropped.
-- **Storage:** about 600 MB of gzip a shard (S 73, W 13, H 4, C 512), in about 3,960 files of at
+- **Storage:** about 0.5 GB of gzip a shard (see Storage below; the pre-slimming figure was 600 MB: S 73, W 13, H 4, C 512), in about 3,960 files of at
   most 0.35 MB each. A single hourly push adds about 40-50 MB. The in-progress `.jsonl` files never
   hold more than about 8 units at once (under 50 MB). See [Storage](#storage).
 - **Model:** Sonnet 5.5, medium effort.
@@ -97,7 +97,7 @@ S=/tmp/claude-0; mkdir -p $S; ENVF=$S/x151-f5.env
 cat > $ENVF <<EOF
 S=$S; ENVF=$ENVF; SHARD=$SHARD; export S
 RUN=0419733615182989efbbd3327f440ea5576bfa83
-D2_REV=85688a32f19ce04e01af3fb7af901fd2fff3139d
+D2_REV=36a770df8c2c479e26ef67a43289ab1646fe7eb9
 CTMLE=/home/user/cleverly-tmle; PLANS=/home/user/cleverly-beta-plans
 PBR=claude/x151-f5-v0212-out-$SHARD; BASEREF=main
 P=rows/X151/fixes/F5/v0212; P1=rows/X151/fixes/F18/d1

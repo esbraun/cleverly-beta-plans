@@ -153,7 +153,7 @@ Block C by part: C-a 10.4, C-b 8.9, C-c 50.5, C-d 0.8, C-e 3.1, C-f 0.2. C-c run
   run descoped by step 1, or raise C's cap.
 - `runner-brief.md` is now a **DRAFT** that assumes the card raises C's cap to 76 core-h at full
   size. It is pending that card and the implementation review. At finalization, `CAPS["C"]`
-  becomes 76 (this commit still holds 70), and `RUN` and `D2_REV` are filled in.
+  is 76 (set in 85688a3), and `RUN` and `D2_REV` are filled in. Implementation review 2 passed (ready to run); D2_REV re-pinned to 36a770df for its P1 (block C keeps max_w and shift).
 
 Checks:
 

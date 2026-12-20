@@ -316,3 +316,13 @@ No other field is missing. Every switch toggles, and every parity holds.
 - **After the run, in `select`:** R1-R3.
 - **Library, before 5e or the library PR:** NM1, the arm identity without the stratum, which is a
   major; and m-new-1.
+
+## Remediation (row thread)
+
+| finding | disposition |
+| --- | --- |
+| P1 block C drops max_w, shift | fixed before the run: `compact` keeps them (36a770df); brief's D2_REV re-pinned |
+| m-new-2, m-new-3 | fixed: impl-notes cap line, brief storage header |
+| R1, R2, R3 | `select` post-processing; fixed before the selection is read (after the run) |
+| NM1 contrast key without stratum/regime | library; fixed with witness + mutation before step 5e / library PR (no record in this run affected) |
+| m-new-1 nan guard two-draw witness | library; fixed with NM1 |
