@@ -36,7 +36,7 @@ test "$(git -C library rev-parse HEAD)" = "$pin"
 export UV_PROJECT_ENVIRONMENT=$PWD/env
 py=$PWD/env/bin/python
 extras=(--extra dev)
-if [[ $job == scale* || $job == b2-* || $job == long-* || $job == rmain-x16[45]-* || $job == rmid-cat-* ]]; then extras+=(--extra study); fi
+if [[ $job == scale* || $job == b2-* || $job == long-* || $job == rmain-x16[45]-* || $job == rmid-cat-* || $job == res-early-* ]]; then extras+=(--extra study); fi
 uv sync --project library --locked --python 3.13 "${extras[@]}"
 timer=/usr/bin/time
 if ! test -x "$timer"; then
@@ -110,7 +110,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == rmid-* ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == rmid-* || $job == res-early-* ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -190,6 +190,7 @@ case "$job" in
     long-sampling-*) source briefs/R-long-sampling.sh ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
+    rmid-*) source probes/R/res_mid.sh ;;
     rsearch-*) source probes/R/search_warning.sh ;;
     rscale-*) source probes/R/scale.sh ;;
     odds-*) source probes/R/odds.sh ;;
