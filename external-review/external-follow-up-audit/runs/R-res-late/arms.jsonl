@@ -1,0 +1,8 @@
+{"task": "arms", "event": "start", "elapsed": 0.0032390329999998357, "ceiling": 12884901888}
+{"task": "arms", "event": "archive", "elapsed": 1.7736702299999934, "name": "arms", "args": [], "edits": ["print(f\"K={K}"]}
+{"task": "arms", "event": "draws", "elapsed": 4.741752990000009, "rows": 50000, "arms": 3, "draws": 1000, "seconds_priced": 0.981831703}
+reference=randomization seconds=0.5522826399999872 K=3 p=2 rows m=6 B=1000 t=0.55s ns/(B n)=11.0 real/counted=0.61  default B would be 4800
+{"task": "arms", "event": "draws", "elapsed": 7.716277674999986, "rows": 50000, "arms": 5, "draws": 1000, "seconds_priced": 1.633517482}
+reference=randomization seconds=0.8728048620000095 K=5 p=2 rows m=10 B=1000 t=0.87s ns/(B n)=17.5 real/counted=0.58  default B would be 8000
+{"task": "arms", "event": "metrics", "elapsed": 7.721920718999996, "rss": 517636096, "counts": {"_smd_null_draws": 2}, "seconds": {"_smd_null_draws": 1.2226343199999974}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "arms", "event": "end", "elapsed": 7.721962118999983}
