@@ -12,7 +12,7 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/bc6193ff2b94b786393f312e3ec29c17be8f3dee/external-review/external-follow-up-audit-findings.md)
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/a03c237b338234c5730b5cbfbfc9b6f473a3a2c6/external-review/external-follow-up-audit-findings.md)
 has 117 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
@@ -182,7 +182,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 196 | X213 [Correct the account of clustered ATT evidence](rows/X213/scope.md) | S3 EFA-030 docs queued | none | Check the primary unequal-share ATT measurement and the sparse-arm study against the inference pages. |
 | 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | S3 EFA-031 docs queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
 | 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low-dose support. |
-| 199 | X216 [Check the actual capped shift before citing T21](rows/X216/scope.md) | S1 EFA-033 fix queued | none | Compare 0.5 and 1 at 320 bins. |
+| 199 | X216 [Check the shift and cap for both density routes](rows/X216/scope.md) | S1 EFA-033 fix queued | none | Trace both policy checks. |
 | 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 fix queued | none | Compare T53 ratios and ATE. |
 | 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 fix queued | none | Compare 3 and 320 bins. |
 | 202 | X219 [Check relative effects with restricted treatment adjustment](rows/X219/scope.md) | S1 EFA-036 fix queued | none | Compare T54 ratios and ATE. |
@@ -305,3 +305,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X295 (278) for EFA-112.
 - 2026-12-20: Queued X296–X297 (279–280) for EFA-113–114.
 - 2026-12-20: Queued X298–X300 (281–283) for EFA-115–117.
+- 2026-12-20: Extended X216 to learned density under EFA-033.
