@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/a03c237b338234c5730b5cbfbfc9b6f473a3a2c6/external-review/external-follow-up-audit-findings.md)
-has 117 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/f90d060db027464970a986ca9edc2da1ee8de954/external-review/external-follow-up-audit-findings.md)
+has 119 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -23,7 +23,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
 | S2 major | X187–X190, X202–X203, X296, X299 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295, X297, X298, X300 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295, X297, X298, X300, X301, X302 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280, X283, X293 |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -203,11 +203,11 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 217 | X234 [Separate bias controls from passing DR-TMLE evidence](rows/X234/scope.md) | S3 EFA-051 fix queued | none | Distinguish auxiliary evidence on D08. |
 | 218 | X235 [Attach the failed high-arm limit to its three-arm fit](rows/X235/scope.md) | S3 EFA-052 fix queued | none | Trace the composite arm warning. |
 | 219 | X236 [Reconcile DR-TMLE result tables with the registered values](rows/X236/scope.md) | S3 EFA-053 fix queued | none | Reconcile the overview with committed cells. |
-| 220 | X237 [Protect in-sample ATE inference with many covariates](rows/X237/scope.md) | S1 EFA-054 fix queued | none | Address supported coverage of 74.38% with 250 predictors at n=500 and preserve the warning on export. |
-| 221 | X238 [Protect population ATE inference when few sites respond](rows/X238/scope.md) | S1 EFA-055 fix queued | none | Check site response heterogeneity beyond the existing effective-count and imbalance rules. |
-| 222 | X239 [Limit composite TMLE support to measured targets](rows/X239/scope.md) | S1 EFA-056 fix queued | none | Separate ordinary and guarded fits for arm levels, ratios and the additional three-arm difference. |
-| 223 | X240 [Restrict case-control ratio support by reported target](rows/X240/scope.md) | S1 EFA-057 fix queued | none | Keep Design I risk-ratio evidence separate from the odds ratio. |
-| 224 | X241 [Update case-control results from current evidence](rows/X241/scope.md) | S3 EFA-058 fix queued | none | Correct stale pass counts, ranges and extrema for the large and small studies. |
+| 220 | X237 [Protect in-sample ATE inference with many covariates](rows/X237/scope.md) | S1 EFA-054 fix queued | none | Check n=500, p=250 and export. |
+| 221 | X238 [Protect population ATE inference when few sites respond](rows/X238/scope.md) | S1 EFA-055 fix queued | none | Compare site response rates. |
+| 222 | X239 [Limit composite TMLE support to measured targets](rows/X239/scope.md) | S1 EFA-056 fix queued | none | Separate ordinary and guarded fits. |
+| 223 | X240 [Restrict case-control ratio support by reported target](rows/X240/scope.md) | S1 EFA-057 fix queued | none | Compare RR and OR evidence. |
+| 224 | X241 [Update case-control results from current evidence](rows/X241/scope.md) | S3 EFA-058 fix queued | none | Reconcile both studies. |
 | 225 | X242 [State case and control weights on one scale](rows/X242/scope.md) | S3 EFA-059 fix queued | none | Correct the per-control convention and explain how normalization affects the displayed weights. |
 | 226 | X243 [Attach the six-level efficiency caveat to categorical policies](rows/X243/scope.md) | S3 EFA-060 fix queued | none | Correct the G10 disposition and public limit while preserving unrelated diagnostics. |
 | 227 | X244 [Describe the fitted six-level policy nuisance models accurately](rows/X244/scope.md) | S3 EFA-061 fix queued | none | Check propensity and outcome descriptions. |
@@ -267,6 +267,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 281 | X298 [Budget for projection width](rows/X298/scope.md) | S3 EFA-115 fix queued | none | Trace term counts. |
 | 282 | X299 [Scan intercepts once per Wald test](rows/X299/scope.md) | S2 EFA-116 fix queued | none | Trace tuple reads. |
 | 283 | X300 [Explain a Fay pattern mismatch](rows/X300/scope.md) | S3 EFA-117 fix queued | none | Trace the refusal. |
+| 284 | X301 [Verify Riesz sieve growth](rows/X301/scope.md) | S3 EFA-118 fix queued | none | Compare schedules. |
+| 285 | X302 [Explain missing Riesz arm counts](rows/X302/scope.md) | S3 EFA-119 fix queued | none | Trace the reason. |
 
 ## Study queue
 
@@ -283,7 +285,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X301**, **F44**, **Fix-22**, queue **84**, row order **284**. Take the next one and bump
+Next free: **X303**, **F44**, **Fix-22**, queue **84**, row order **286**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -306,3 +308,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X296–X297 (279–280) for EFA-113–114.
 - 2026-12-20: Queued X298–X300 (281–283) for EFA-115–117.
 - 2026-12-20: Extended X216 to learned density under EFA-033.
+- 2026-12-20: Queued X301–X302 (284–285) for EFA-118–119.
