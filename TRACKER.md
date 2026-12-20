@@ -12,14 +12,14 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/b17aff86b41247dddaf0c0351bcb18cc262b97e8/external-review/external-follow-up-audit-findings.md)
-has 47 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/b578c944de663590b3aa0c4e39979758e35871bf/external-review/external-follow-up-audit-findings.md)
+has 48 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
 | priority | rows in order | work |
 | --- | --- | --- |
-| S1 critical | X184–X186, X199, X207, X216–X221, X224 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets and mediation ratios |
+| S1 critical | X184–X186, X199, X207, X216–X221, X224, X231 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets, mediation ratios and sparse SNMM intervals |
 | S2 major | X187–X190, X202–X203 | Clustered inference, sensitivity guidance, assessment cost, pipeline routing and survival replay |
 | S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands and C-TMLE search width |
 | S4 minor | X198, X227 | Example and dose threshold rounding |
@@ -195,6 +195,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | priority audit · S3 · EFA-045 · fix · queued | none | Repeat one leverage-corrected family unchanged with the same seed. |
 | 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | priority audit · S3 · EFA-046 · fix · queued | none | Replay a G44 fit using the t reference through median_bands. |
 | 213 | X230 [Correct categorical width in C-TMLE cost guidance](rows/X230/scope.md) | priority audit · S3 · EFA-047 · docs · queued | none | Reconcile the encoded search width in the cost guide with the reference-level encoder. |
+| 214 | X231 [Qualify SNMM intervals near the information floor](rows/X231/scope.md) | priority audit · S1 · EFA-048 · fix · queued | none | Trace how a sparse second decision affects both the first blip and the second treatment interaction. |
 
 ## Study queue
 
@@ -211,7 +212,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X231**, **F44**, **Fix-22**, queue **84**, row order **214**. Take the next one and bump
+Next free: **X232**, **F44**, **Fix-22**, queue **84**, row order **215**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -239,3 +240,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X222–X227 (orders 205–210) for EFA-039 through EFA-044, provenance, mediation, imports and dose threshold display.
 - 2026-12-19: Queued X228 and X229 (orders 211 and 212) for EFA-045 and EFA-046, repeated-band standardization and support.
 - 2026-12-19: Queued X230 (order 213) for EFA-047, categorical width in the C-TMLE cost guide.
+- 2026-12-19: Queued X231 (order 214) for EFA-048, supported SNMM intervals near the information floor.
