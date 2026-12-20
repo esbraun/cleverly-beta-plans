@@ -1,9 +1,9 @@
-# F continuation
+# F continuation and optional examples
 
 Use the sole coordinator, GCP only via the private budget launcher. Pin the audited
 source at e42b72ba6b8aea7dde178f4c02ab8eb85654a62e and a clean pushed audit commit.
 Run `bash briefs/short.sh evidence "$sha"` once in the audit directory. Preserve
-all earlier results. Estimated time under 20 minutes, including setup. No new study
+all earlier results. The F checks should take under 20 minutes including setup. No new study
 draws, registered study reruns, calibration judgments or estimator modifications.
 
 1. Run [eight law and control checks](../probes/F/evidence_laws.py). Independent
@@ -25,3 +25,18 @@ snapshots with SHA-256, file paths, pin, versions, control status and exits.
 Push each checkpoint to external/follow-up-audit-2026-12-19. Preserve partials,
 check live state and inspect all snapshots before any recovery. Resume unstarted
 work only. Confirm clean source, worker and disk removal after backup.
+
+## A-2 optional example checks
+
+After the evidence probes the same worker creates separate Python 3.13 environments
+using the wave's source and wheel recipes, plus the CPU torch wheels used in
+the library's CI. Run [supplement.py](../probes/A/supplement.py) once in each,
+allowing 900 seconds per environment. Only the three unexecuted torch fences
+from page 13 are included. Page 47's display cell gets a separate diagnostic
+comparing the original display with all columns visible and a deliberately
+changed value. Keep the original transcripts unchanged. Require three explicit
+completion records, install paths, and a detected mutation before interpreting
+the supplemental result. Check for text differences in both display modes.
+
+Reserve two hours including package setup, the F checks and snapshot transfer.
+This is a set of short deterministic checks. No statistical or timing study.
