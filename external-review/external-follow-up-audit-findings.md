@@ -6,7 +6,8 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: about 1.5 hours for the initial pass, then 16 hours 54 minutes through 09:01 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Workstreams: A, B1–B6, C–G, H1, H2 and R. The coordinator and in-session reviewers used GCP workers for the continuation. See [coverage](#coverage) for departures from the original assignments.
+- Time spent: about 1.5 hours for the initial pass, then 16 hours 56 minutes through 09:03 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
@@ -155,30 +156,30 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
 | ATT, ATC and clustered point fits | no | ATT .92875 and .93719 in steep tails, ATE .9004 with 26 unequal sites. [att6 without cluster ID](external-follow-up-audit/R-primary-results.md) .90143 experimental and .93257 supported | text reference can crash, historical SE range lacks context | no | EFA-003, EFA-030, EFA-055, EFA-106, X151-F16 |
 | Missing outcomes and sampling weights | no | B1 experimental, X151 risk remains | ordinary composite support exceeds measured targets | 200k × 150 core fits | B1, EFA-056 |
-| Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support and two evidence-page defects | no | R, EFA-057, EFA-058, EFA-059 |
+| Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support, two evidence-page defects and misleading jackknife weight explanation | no | R, EFA-057, EFA-058, EFA-059, EFA-117 |
 | Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077, EFA-090 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | 600 × 20 cold, path lengths overstated | EFA-008, EFA-015, EFA-018, EFA-086, EFA-109 |
 | Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | linear contrast 1M × 100 and 100k × 1,000 L0, EP 1M × 300, interaction costs at 10k × 100 | B2, EFA-115, EFA-116 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | 10k × 100 cold, 8.91 designs retained on a separate 1k case | EFA-007, EFA-072, EFA-113, EFA-114, EFA-118, EFA-119 |
 | Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | shift range on both density routes, bin count on T21 | shift and incremental 1M × 100 and 100k × 1,000 L0 | EFA-033, EFA-035 |
-| Exposure ranking | with stated caveats | order and retention checks only | budget note lacks candidate scope | 3,000 × 100 cold, 2,000 fits | EFA-110 |
-| Learned rules, ranking and targeting curves | no | fold value and score checks, gain uncertainty invalid through 300k | candidate order changes adjusted p-values | 1M × 300 | EFA-017, B2 |
+| Exposure ranking | no | candidate order changes CatBoost estimates and adjusted p-values | budget note lacks candidate scope | 3,000 × 100 cold, 2,000 fits | EFA-017, EFA-110 |
+| Learned rules and targeting curves | no | fold value and score checks, earlier gain uncertainty excluded through 300k | experimental rule and gain results, unresolved nuisance flags | 1M × 300 | [B2](external-follow-up-audit/B2-wide-1M-results.md) |
 | Dose-response and continuous MSM | no | [Fresh confirmation](external-follow-up-audit/R-dose-F6-results.md) 93.28% and 94.01% coverage of supported pointwise 95% intervals | warnings name other points, band labels and historical figures can mislead | 100k guard, misleading remedy | EFA-021–023, EFA-031, EFA-032, EFA-107, EFA-111 |
 | Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | 1M × 100 and 100k × 1,000 L0 | EFA-010, EFA-041, EFA-042 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 truncation, experimental five-node intervals | memory refusal worked, study learners misidentified | 50k × 6 visits, LTMLE 1M × 300 L0 at two visits | B4, EFA-083 |
 | Longitudinal MSM, blip and structural methods | no | unidentified blip and conditional undercoverage | recoding bypasses refusal, sparse risk absent at fit | no | EFA-016, EFA-048, EFA-050, B4 |
 | Longitudinal policies, pooled and deep models | no | fixed policy contrasts and scope table | misplaced efficiency warning, learner description and worker formula | 10k IPSI | D, EFA-060, EFA-061, EFA-112 |
 | Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | 1M × 300 numeric L0 at two times | EFA-009, EFA-037, EFA-038, EFA-093 |
-| Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014, EFA-073 |
+| Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys and unnamed text covariate on direct fit failure | 100k × 1, four event times | EFA-014, EFA-073, EFA-120 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | fixed comparisons only | incorrect forest labels and one-step explanation | no | A, EFA-062, EFA-063 |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures, misleading refusals and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019, EFA-068–071 |
 | Registered evidence, eight studies | with stated caveats | 92 primary values agree within numerical precision, 61 of 62 controls distinguish the matched positive | survival table omissions and stale threshold notes | outside this check | EFA-025, EFA-026, EFA-027 |
-| Support and interval status | no | misses outcome tails, correction setting, bootstrap count and target or level restrictions | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029, EFA-033–040, EFA-044, EFA-103–105, EFA-107 |
+| Support and interval status | no | misses outcome tails, correction setting, bootstrap count and target or level restrictions | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) and rounded missingness floor | no | EFA-122, EFA-001, EFA-002, EFA-024, EFA-028, EFA-029, EFA-033–040, EFA-044, EFA-103–105, EFA-107 |
 | Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate, learner checks repeat extrapolation warnings | exceeded fit | EFA-008, EFA-006, EFA-108 |
 | Balance, positivity and influence | with stated caveats | descriptive in pilots | check effective sizes | no | B1 |
 | E-value | with stated caveats | worked examples agree | equal-strength claim misleading | cached reads only | EFA-004, EFA-009 |
 | Omitted-variable benchmarking | with stated caveats | exact center, grid and 401(k) point bounds agree within fit | wrong denominator in guide | no | EFA-005 |
-| Marginal sensitivity | with stated caveats | exact examples and catheterization crossings | neutral settings agree | no | G |
+| Marginal sensitivity | with stated caveats | exact examples and catheterization crossings | neutral settings agree, printed gamma can hide the boundary, consult the frame and warning | no | G, EFA-121 |
 | Missingness tilts | no | validation extends beyond measured signed shifts and levels | descriptive warning lost in export and docstring misstates interval spread | no | EFA-098, EFA-099, EFA-103 |
 | Simulated confounding, tipping and other sensitivity | no | incomplete coverage | impossible tie sets | exponential table before refits | EFA-020 |
 | Refutation and negative controls | no | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments. [Band placebos](external-follow-up-audit/G-band-main-results.md) .0528 and .0552 clean rejection rates | density route gets a calibrated pass, conflicting null explanations | hospital default draws completed | EFA-012, EFA-079–082 |
@@ -461,7 +462,8 @@ The [fixed public replay](external-follow-up-audit/reviews/R-serious-result.md) 
 ### EFA-024: Three refits suffice for a supported percentile 95% interval
 
 - **Severity:** S1
-- **Confidence:** confirmed for the label
+- **Confidence:** confirmed
+- **Scope:** label only.
 - **Lens:** validity
 - **Area:** SUPPORT
 - **Component:** Point TMLE, binary ATE, full-refit percentile bootstrap
@@ -754,6 +756,7 @@ See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit lo
 - **Area:** SUPPORT
 - **Component:** Held baseline treatment, fixed weights, five-visit iterated-mean LTMLE G15 and hazard fits G31.weighted and G31.weighted_per_horizon
 - **Location:** `src/cleverly/_support_rows.py:5033,5134,5590–5599` (`weighting="fixed"` and `cells=["weighted_t5"]`), `src/cleverly/longitudinal/estimator.py:5927–5941` (`support_for(classification, status, reference_df, policy=policy)`).
+- **Frozen check for the weighted hazards:** From the audit directory in the [GCP environment](external-follow-up-audit/runs/wave-support-new-targets.txt), set LIB to the pinned checkout with its src directory on PYTHONPATH and run `python -u -B probes/D/new_targets.py "$LIB"` at [plans 555cbe5](external-follow-up-audit/D-new-targets-results.md#deposit-and-decision-rule).
 
 **What is wrong.** The arm-0 risk at visit 5 is labelled supported by G15. Its one cited weighted cell evaluates only the difference between arm risks at that visit. G15 does state a finite-sample shortfall, but never says the arm-level interval was unmeasured.
 
@@ -993,6 +996,7 @@ The [fixed replay](external-follow-up-audit/reviews/R-serious-result.md) matched
 - **Area:** SUPPORT
 - **Component:** Ordinary in-sample TMLE with missing outcome and treatment, D10.tmle_outcome_treatment and D10.tmle_three_arm
 - **Location:** `src/cleverly/_support_rows.py:2248–2262` gives each row `families=("P1", "P2")`. `src/cleverly/_support.py:1902–1909` groups levels with ATE and puts both ratios in P2.
+- **Frozen check:** From the audit directory in the [GCP environment](external-follow-up-audit/runs/wave-support-new-targets.txt), set LIB to the pinned checkout with its src directory on PYTHONPATH and run `python -u -B probes/D/new_targets.py "$LIB"` at [plans 555cbe5](external-follow-up-audit/D-new-targets-results.md#deposit-and-decision-rule).
 
 **What is wrong.** The two ordinary TMLE rows support every returned level, risk ratio and odds ratio, plus the low versus high difference. Both cite only `composite-missing-drtmle` and give empty limits. The study evaluated two ordinary arm contrasts across these laws. A user reading the remaining results can easily attribute the guarded estimator's evidence to the ordinary fit.
 
@@ -1046,6 +1050,7 @@ All five binary and nine indexed ordinary estimates were supported, including bi
 - **Area:** SUPPORT
 - **Component:** TMLE with independent cases and controls and exactly declared prevalence, T-case-control.design-i
 - **Location:** `src/cleverly/_support_rows.py:4880–4918` lists `targets = ("ey1", "ey0", "ate", "rr")` but grants `families=("P1", "P2")`. `src/cleverly/_support.py:1908–1909` assigns both RR and OR to P2.
+- **Frozen check:** From the audit directory in the [GCP environment](external-follow-up-audit/runs/wave-support-new-targets.txt), set LIB to the pinned checkout with its src directory on PYTHONPATH and run `python -u -B probes/D/new_targets.py "$LIB"` at [plans 555cbe5](external-follow-up-audit/D-new-targets-results.md#deposit-and-decision-rule).
 
 **What is wrong.** A direct odds ratio receives `supported` and the reason “Row T-case-control.design-i covers this configuration.” The attached limit accurately lists the targets measured “for the arm means, the ATE and the risk ratio”. A careful reader can spot the omission. The limit never identifies the requested OR as unmeasured. It explicitly excludes an estimated prevalence, which this fit did not use.
 
@@ -1088,7 +1093,8 @@ Expected the RR alone to read supported. Both ratios cited `case-control-known-p
 ### EFA-081: Band placebo checks can pass using a density method excluded by their calibration study
 
 - **Severity:** S1
-- **Confidence:** confirmed by independent reproduction
+- **Confidence:** confirmed
+- **Basis:** independent reproduction.
 - **Lens:** seam
 - **Area:** REFUTE
 - **Component:** Band-rank placebo verdict, point and three-node longitudinal shifts
@@ -3794,7 +3800,8 @@ print(report["placebo"].conditions, report.summary().as_text())
 ### EFA-083: The cumulative-bound page misidentifies the learners tested
 
 - **Severity:** S3
-- **Confidence:** confirmed by source and committed manifest
+- **Confidence:** confirmed
+- **Basis:** source and committed manifest.
 - **Lens:** seam
 - **Area:** DOCS
 - **Component:** LTMLE and SDR, evidence for `g_bounds="auto"`
@@ -5348,7 +5355,8 @@ metadata only after confirming adjusted Fay and name any missing fields.
 ### EFA-118: Two sample sizes decide whether a declared Riesz sieve qualifies for an interval
 
 - **Severity:** S3
-- **Confidence:** confirmed by exact derivation of the dictionary decision
+- **Confidence:** confirmed
+- **Basis:** exact derivation of the dictionary decision.
 - **Lens:** validity
 - **Area:** POINT
 - **Component:** `DirectRiesz(dictionary=Sieve(...))`
@@ -5653,9 +5661,9 @@ Peaks are sampled process RSS in decimal GB including inputs. The separate plan 
 
 ## Support-label scope table
 
-The [row and target index](external-follow-up-audit/D-coverage-final.md#row-and-target-index) links all 459 individual keys to the measured settings, exclusions, controls and unresolved choices for their inference kind. The [complete option ledger](external-follow-up-audit/D-ledger-results.md) relates 459 IDs and 157 cited studies to 202 option profiles. All 17 controls passed. The 454 rows with candidate checks still require target, design and inference comparisons. The ledger explains the two transfers and three rows without retained candidates separately.
+The [row and target index](external-follow-up-audit/D-coverage-final.md#row-and-target-index) links all 459 individual keys to the measured settings, exclusions, controls and unresolved choices for their inference kind. The [complete option ledger](external-follow-up-audit/D-ledger-results.md) relates 459 IDs and 157 cited studies to 202 constructor profiles (V). All 17 controls passed. The 454 rows with candidate checks still require target, design and inference comparisons. The ledger explains the two transfers and three rows without retained candidates separately.
 
-The six-column table below enumerates every expanded row at `src/cleverly/_support_rows.py:5007-5033,8711-8739`, as returned by `src/cleverly/_support.py:3215-3226`. It covers 459 unique IDs and 123 option profiles. The independent unit count, the actual number of folds and the repeat count appear together only on G42.repeated and G42.repeated_covariate_feature (minimum 500 units). Among 224 out-of-sample rows that leaves 222 without an explicit outer-fold count option. All 31 clustered or t-tier rows carry cluster count and size options. Another 16 rows use replicate designs. Of the 459 rows, 57 list point only. Five have at least one shortfall. None of these counts measures statistical performance.
+The six-column table below enumerates every expanded row at `src/cleverly/_support_rows.py:5007-5033,8711-8739`, as returned by `src/cleverly/_support.py:3215-3226`. It covers 459 unique IDs and 123 printed option profiles (O). The independent unit count, the actual number of folds and the repeat count appear together only on G42.repeated and G42.repeated_covariate_feature (minimum 500 units). Among 224 out-of-sample rows that leaves 222 without an explicit outer-fold count option. All 31 clustered or t-tier rows carry cluster count and size options. Another 16 rows use replicate designs. Of the 459 rows, 57 list point only. Five have at least one shortfall. None of these counts measures statistical performance.
 
 **Reading a row.** Column two lists engine, target families, outcome, missingness, treatment arity or sequence, weighting, splits, dependence, qualifiers, option profile and kinds of inference. Slash-separated values preserve the members on each axis. A dash means an empty set. The O numbers expand below the table. Point families P1–P4 respectively group means and differences, ratios, effects among treated or untreated people, and population summaries. P5–P14 group regimes, policies, incremental interventions and projections (mapping in `_support.py:1903-1987`). A key match alone cannot warrant inference. Check kind restrictions, shortfalls, status, adaptive-learner conditions, the score and truncation conditions, and effective arm support before interpreting the label (`_support.py:3387-3511,5002-5159`). A family or option absent from the row may also be refused upstream. Numeric cluster counts and units are minima, cluster imbalances and tilt ratios are maxima, rr_delta is an enclosing range and repeated structural splits have an odd minimum (`_support.py:1004-1093`).
 
@@ -6443,7 +6451,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X179-F4 | [100k point](external-follow-up-audit/R-res-late-pilot-results.md) preview used synthetic calibration only. Execution added 542 MB | One projection and 22 of 399 redraws. No matched fit wall | — |
 | X179-F7 | [5k × 100](external-follow-up-audit/R-res-late-pilot-results.md) previews used no analyst-data projection | Three and five nodes below stated bounds but exceeded fit cost cold. No warm verdict | — |
 | X181-F4 | [10k × 100](external-follow-up-audit/R-res-late-pilot-results.md) balance 3.304 s vs fit 1.093 s. Original 100k unresolved | Calibration 14.024 s. Sequence cold only, no isolated warm conclusion | — |
-| X182-F5 | [Replay](external-follow-up-audit/R-final-slice-results.md) No on p12. The p13 coverage question remains untested. | Truncation reasons distinguish all added settings. | EFA-122 related derivation |
+| X182-F5 | [Replay](external-follow-up-audit/R-final-slice-results.md) No on p12. [Fresh p13 draws](external-follow-up-audit/R-bounds-next-main-results.md) crossed the coverage alarm in three of five settings. All 20,000 intervals were experimental, so coverage conditional on support remains unknown. | Truncation reasons distinguish all added settings. | EFA-122 related derivation |
 | X182-F7 | [Replay](external-follow-up-audit/R-final-slice-results.md) No false support. The reason changes above 0.01. | 0.010001 displays as 0.01 in both reasons. | EFA-122 |
 | X182-F10 | [Replay](external-follow-up-audit/R-final-slice-results.md) No. All three estimates lost support on the short walk. | No when halving the bound. | — |
 | X182-F13 | [Replay](external-follow-up-audit/R-final-slice-results.md) Neither reconstructed extreme read supported. Other guards intervened. | Size effect isolated at 200 clusters. Ten-cluster control inconclusive. | — |
