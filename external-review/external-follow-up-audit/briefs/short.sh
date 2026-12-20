@@ -1,0 +1,115 @@
+#!/bin/bash
+# Run from the audit directory in a pinned plans checkout on an unused worker.
+set -euo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 POLARS_MAX_THREADS=1
+export MPLBACKEND=Agg PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
+pin=e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
+base=$PWD
+job=$1
+test "$(git rev-parse HEAD)" = "$2"
+test -z "$(git status --porcelain)"
+mkdir "$HOME/work"
+cd "$HOME/work"
+root=$PWD/library
+git init -q library
+git -C library remote add origin https://github.com/esbraun/cleverly-tmle.git
+git -C library config remote.origin.promisor true
+git -C library config remote.origin.partialclonefilter blob:none
+paths=(src)
+if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
+git -C library sparse-checkout set "${paths[@]}"
+git -C library fetch -q --depth 1 --filter=blob:none origin "$pin"
+git -C library checkout -q --detach FETCH_HEAD
+test "$(git -C library rev-parse HEAD)" = "$pin"
+export UV_PROJECT_ENVIRONMENT=$PWD/env
+py=$PWD/env/bin/python
+extras=(--extra dev)
+if [[ $job == scale* ]]; then extras+=(--extra study); fi
+uv sync --project library --locked --python 3.13 "${extras[@]}"
+timer=/usr/bin/time
+if ! test -x "$timer"; then
+    apt-get download time
+    dpkg-deb -x time_*.deb clock
+    timer="$PWD/clock/usr/bin/time"
+fi
+"$timer" --version
+timeout --version
+"$py" -c 'import cleverly; assert "/library/src/" in cleverly.__file__'
+bucket=$(curl -fsS -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/attributes/study-artifacts)
+dest="$bucket/$(hostname -s)"
+cd "$base"
+save_part() {
+    local name=$1
+    shift
+    tar czf "$HOME/$name.tgz" "$@"
+    (cd "$HOME" && sha256sum "$name.tgz" > "$name.sha256" &&
+      gcloud storage cp "$name.tgz" "$name.sha256" "$dest/$name/" --if-generation-match=0)
+    echo "verified-upload $name"
+}
+envfile=runs/wave-$job.txt
+{
+    echo "$pin $2"
+    uname -sm
+    grep '^PRETTY_NAME=' /etc/os-release
+    nproc --all
+    free -g
+    "$py" -B - <<'PY'
+import platform, importlib.metadata as m
+import os, cleverly
+from pathlib import Path
+print(platform.python_version(), *Path(cleverly.__file__).parts[-4:])
+for key in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","BLIS_NUM_THREADS","NUMEXPR_NUM_THREADS","POLARS_MAX_THREADS"):
+    print(key,os.environ[key])
+for name in ("cleverly", "numpy", "scipy", "pandas", "scikit-learn", "psutil", "polars", "matplotlib","catboost"):
+    try: print(name, m.version(name))
+    except m.PackageNotFoundError: print(name, "absent")
+PY
+} > "$envfile"
+save_part environment "$envfile"
+
+one() {
+    local part=$1 prefix=$2 limit=$3
+    shift 3
+    test -z "$(find "$(dirname "$prefix")" -name "$(basename "$prefix").*" -print -quit)" || exit 75
+    awk '/MemAvailable/ {exit ($2<3145728)}' /proc/meminfo || exit 77
+    local rc=0
+    echo "starting $part"
+    setsid "$timer" -v -o "$prefix.time" timeout --foreground -k 10 "$limit" "$py" -u -B "$@" > "$prefix.jsonl" 2> "$prefix.stderr" &
+    local child=$!
+    while kill -0 "$child" 2>/dev/null; do
+        if ! awk '/MemAvailable/ {exit ($2<3145728)}' /proc/meminfo; then
+            kill -KILL -- "-$child" || true
+            rc=77
+            break
+        fi
+        sleep 0.25
+    done
+    wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
+    for file in "$prefix".{time,jsonl,stderr}; do
+        sed -i "s|$HOME|<worker>|g" "$file"
+    done
+    printf '%s\n' "$rc" > "$prefix.status"
+    save_part "$part" "$prefix".{jsonl,status,stderr,time}
+}
+case "$job" in
+    seams)
+        mkdir runs/seams
+        for j in 2 6 10 18 24; do
+            one "ties-$j" "runs/seams/ties-$j" 150 probes/H2/continuation_ties.py "$j"
+        done
+        one dose runs/seams/dose 240 probes/B6/program_dose.py
+        one routes runs/seams/routes 180 probes/R/continuation_routes.py "$root"
+        ;;
+    gpilot)
+        mkdir runs/G-pilot-v2
+        for cell in continuous binary panel descriptive dummy_outcome simulated_outcome plasmode reassignment survival; do
+            limit=90
+            case "$cell" in reassignment) limit=180 ;; survival) limit=600 ;; esac
+            one "${cell//_/-}" "runs/G-pilot-v2/$cell" "$limit" probes/G/calibration.py "$cell"
+        done
+        ;;
+    *) exit 1 ;;
+esac
+test -z "$(git -C "$root" status --porcelain)"
+echo "finished $job"
