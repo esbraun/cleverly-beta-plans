@@ -6,11 +6,11 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 11 hours 2 minutes of continuation through 03:09 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 11 hours 45 minutes of continuation through 03:52 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
-I would not rely on a `supported` label alone for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered 64% and 74% of the time, with no inference warning on any miss. Coverage on a Gaussian comparison was 95.6%. Other randomized examples exposed undercoverage with many predictors (74.38%) and with treatment benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. A survival analysis reported 12% relapse where its own fitted risk was 8%, and an equivalent recoding could give a supported effect modifier to a subgroup with no treatment variation. Across several methods, support extends beyond measured targets or settings, including bootstrap intervals based on three usable refits. Custom functions of two measured risks also inherited support for intervals the cited studies never evaluated. Both point and longitudinal placebo tests passed on a density method excluded by the cited calibration study. Two sensitivity explanations can make confounding look less plausible than the calculations justify. On the checked examples, the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. The remaining scale, historical and option checks limit conclusions about other configurations.
+I would not rely on a `supported` label alone for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered 64% and 74% of the time, with no inference warning on any miss. Coverage on a Gaussian comparison was 95.6%. Other randomized examples exposed undercoverage with many predictors (74.38%) and with treatment benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. A survival analysis reported 12% relapse where its own fitted risk was 8%, and an equivalent recoding could give a supported effect modifier to a subgroup with no treatment variation. Across several methods, support extends beyond measured targets or settings, including bootstrap intervals based on three usable refits. At 200 usable refits, individual risks also inherit the evidence for a difference. A simultaneous band retains support after its seven-target family expands to ten. The missing-outcome sensitivity tool reports a positive validation reading outside the tested shifts. Custom functions of two measured risks also inherited support for intervals the cited studies never evaluated. Both point and longitudinal placebo tests passed on a density method excluded by the cited calibration study. Two sensitivity explanations can make confounding look less plausible than the calculations justify. On the checked examples, the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. The remaining scale, historical and option checks limit conclusions about other configurations.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -36,6 +36,9 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-090 | S1 | confirmed | validity | SUPPORT | Derivative C-TMLE grants ATE evidence to arm means and direct ratios |
 | EFA-091 | S1 | confirmed | validity | SUPPORT | Fold-targeted CV-TMLE grants both arm means the ATE study's support |
 | EFA-093 | S1 | confirmed | validity | SUPPORT | Empty survival guard gives ordinary hazard risks the corrected engine's validation |
+| EFA-103 | S1 | confirmed | validity | SENS | Missingness tilt licenses intervals beyond the measured γ values and confidence level |
+| EFA-104 | S1 | confirmed | validity | SUPPORT | The point ATE's bootstrap evidence is applied to both arm risks |
+| EFA-105 | S1 | confirmed | validity | SUPPORT | The seven-target cross-fitted band grants support to larger joint families |
 | EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
@@ -119,7 +122,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105
 
 ## Confidence scorecard
 
@@ -128,8 +131,8 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
 | Point TMLE, continuous ATE | no | coverage .640 and .740 with skew, .7438 at p/n=.5 | printed guidance omits bound requirement, width warning absent from export | partial, 300k × 100 and 100k × 300 L0 | EFA-001, EFA-054, EFA-064 |
-| Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning, [X182-F5](external-follow-up-audit/R-bounds-next-main-results.md) .83900–.96650 entirely experimental | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
-| Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053, EFA-075–078, EFA-091–092 |
+| Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning, [X182-F5](external-follow-up-audit/R-bounds-next-main-results.md) .83900–.96650 entirely experimental | verify correction bound and percentile refit count | partial | EFA-002, EFA-024, EFA-104 |
+| Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053, EFA-075–078, EFA-091–092, EFA-105 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
 | ATT, ATC and clustered point fits | no | ATT .92875 and .93719 in steep tails, ATE .9004 with 26 unequal sites | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, EFA-055, X151-F16 |
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | ordinary composite support exceeds measured targets | 200k × 150 core fits | B1, EFA-056 |
@@ -4486,6 +4489,182 @@ Expected the scoring targets and split counts in the rendered rows. Both use the
 
 ---
 
+### EFA-103: Missingness tilt licenses intervals beyond the measured γ values and confidence level
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SENS
+- **Component:** `result.sensitivity.missingness()`, `MissingnessTilt.readings` and `descriptive`
+- **Location:** `src/cleverly/sensitivity/missingness.py:566–601,637–700`, `src/cleverly/validation/_interpretation.py:2754–2811,3062–3079`, `src/cleverly/sensitivity/_objects.py:435–437,521–524` and `src/cleverly/sensitivity/_summaries.py:1354–1369`.
+
+**What is wrong.** Ask for only γ = 5. The returned ATE interval is [0.030320, 0.094461]. Its reading says `licensed=True`, rung `L2`, with an empty `descriptive` tuple. Every cited primary cell concerns γ = −1, 1 or 2. The extra calibration cell concerns γ = 2. The same positive reading appears when asking for only γ = −2, and when asking for only an 80% interval at the measured γ = 1. Even the default sweep includes −2 and −1.5 below the smallest measured value.
+
+**Why it is wrong.** The [method page, What was tested](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/missingness-tilt.md#L3-L28) says “Each interval resolves through the evidence registry” and defines a separate target at each γ. The [technical reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/validation-methods.md#L3908-L3915) states the three measured γ values. Changing γ changes the functional of the missing outcomes. Changing the confidence level changes the limits whose coverage needs evidence. The [committed 4,000-row results](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/missingness_tilt_inference/summary.csv#L44-L46) cover the three stated targets. The [interval calibration positive](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/missingness_tilt_inference/properties.csv#L2) supplies no additional γ or confidence level. The [asymmetric interval check](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/asymmetric-refit/missingness-tilt-inference/scope.csv#L44-L46) also names precisely these three ATEs at α = 0.05.
+
+The [constructor](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/missingness.py#L581-L601) stores `level=1.0 - float(result.config.alpha_sig)` and resolves `_tilt_reading(result, targets[name], declared is not None)` once per estimand. The [scope rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L2754-L2811) uses γ to build evidence citations. Neither the requested γ nor the confidence level enters the eligibility conditions. The [object](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/_objects.py#L521-L524) defines `descriptive` as the estimands whose nonzero interval lacks validation.
+
+**Reproduction.** The [predeclared check](external-follow-up-audit/briefs/G-tilt-scope.md) ran with `bash briefs/short.sh g-tilt-scope 9bd50598e52c88960664671684a48a7d90ee7f85`. From the audit directory, with the pinned library installed from its checkout, the isolated command is `python -u -B -I probes/G/tilt_scope.py "$root"` where `root` is the library checkout. The central calls in an ordinary Python session use the [seeded sample and fitting helper](external-follow-up-audit/probes/G/tilt_scope.py#L74-L98).
+
+```python
+from probes.G.tilt_scope import sample, fit, figure
+
+df = sample()  # seed 48937, 4000 rows
+r95, r80 = fit(df, .05), fit(df, .20)
+for r, gamma, direction in [
+    (r95, (1.,), None), (r95, (5.,), None), (r95, (-2.,), None),
+    (r95, (1.,), {0: 1., 1: 1.}), (r80, (1.,), None)
+]:
+    t = r.sensitivity.missingness(estimands=("ate",), gamma=gamma, arm_gamma=direction)
+    a = dict(t.readings)["ate"]
+    print(a.rung, a.licensed, t.descriptive, t.to_frame().to_dict("records"))
+    print(t.summary(), t.summary(detail="full"), figure(t)["notes"])
+```
+
+Expected an interval-specific qualification outside the evidence, with measured cells still identified in mixed sweeps. The observed singleton results were as follows.
+
+| Request | ATE | SE | Interval | Reading | Short warning and figure note about validation |
+| --- | ---: | ---: | --- | --- | --- |
+| [95%, γ = 1](external-follow-up-audit/runs/G/tilt-scope.jsonl#L6-L14) | 0.153908 | 0.015728 | [0.122587, 0.184348] | L2, licensed | absent |
+| [95%, γ = 5](external-follow-up-audit/runs/G/tilt-scope.jsonl#L15-L23) | 0.062482 | 0.016350 | [0.030320, 0.094461] | L2, licensed | absent |
+| [95%, γ = −2](external-follow-up-audit/runs/G/tilt-scope.jsonl#L24-L32) | 0.155789 | 0.012288 | [0.131388, 0.179681] | L2, licensed | absent |
+| [95%, γ = 1, explicit equal factors](external-follow-up-audit/runs/G/tilt-scope.jsonl#L51-L59) | 0.153908 | 0.015728 | [0.122587, 0.184348] | L0, descriptive | present |
+| [95%, γ = 1, treated arm only](external-follow-up-audit/runs/G/tilt-scope.jsonl#L60-L68) | 0.192608 | 0.014645 | [0.163488, 0.221014] | L0, descriptive | present |
+| [80%, γ = 1](external-follow-up-audit/runs/G/tilt-scope.jsonl#L69-L77) | 0.153908 | 0.015728 | [0.133545, 0.173894] | L2, licensed | absent |
+
+The [unsorted sweep](external-follow-up-audit/runs/G/tilt-scope.jsonl#L33-L41) and [default sweep](external-follow-up-audit/runs/G/tilt-scope.jsonl#L42-L50) each returned a single L2 reading. Seven of the ten nonzero default γ values lack a directly measured cell. Even allowing interpolation within the studied range would leave the two lowest default values and γ = 5 outside it. The γ = 0 row reproduced the parent and is excluded from this count.
+
+**Impact.** A report using the public reading to select validated intervals can include an interval with no matching evidence, even when the user supplied no γ grid. The [user guide, When outcomes are missing](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/sensitivity.md#L471-L476) directs readers to the summary and figure for the descriptive distinction. The different outputs matter for severity.
+
+- **Metadata.** The positive license is on the tilt object. [Both parent estimates](external-follow-up-audit/runs/G/tilt-scope.jsonl#L2-L5) read `experimental` with influence-curve inference. The [support catalog](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L8944-L8948) assigns tilt eligibility to its own instrument. The exported frames have empty attributes and no license column.
+- **Summary.** The short summary reports the correct confidence level and explains the missingness assumption. It gives no evidence warning on the implicit common-direction requests. The full summary correctly says the study assessed 95% intervals at γ = −1, 1 and 2 at n = 1,000 and qualifies other learners, laws and compositions. It also shows the 80% setting when requested. A careful reader can detect the mismatch. Neither summary literally prints “supported” for these tilted ATEs.
+- **Figure.** The interval artist labels record the requested confidence level and the plotted endpoints agree with the table. `plotting.notes(fig)` is empty for the six implicit common-direction calls. For both direction controls it contains a descriptive warning. These are [stored notes](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/plotting/_core.py#L842-L883), separate from text drawn on the canvas.
+
+**Severity judgment.** The strongest counterargument is that L2 describes evidence for a family of fits, with the measured cells available in the full summary. The [reading's documented subject](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/_objects.py#L435-L437) is the target's interval. In a singleton request outside the range, there is no measured interval in the result to which the positive license could apply. That affirmative answer and its effect on the default warning justify proposed S1 under audit §9. The γ extrapolation alone supports the proposal. The 80% comparison shows another unchecked dimension of the same rule. No failure of numerical coverage, mistaken confidence level, positive parent support or Boolean refutation decision is claimed.
+
+**Suggested fix.** Resolve evidence per estimand, γ and confidence level, retaining the parent at zero. Mark unmeasured intervals descriptive unless an explicit extension justifies their scope, and identify the affected rows in summaries and figure notes.
+
+**Related.** [X176-F1](library-audit-2026-12-06/findings/X176-F1.md) treated the same type of overbroad positive license as a blocker for marginal sensitivity bounds. Its per-row fix concerns a different method. [CDR-001](codex-deep-review-triage.md#L14) concerned using the wrong spread. [EFA-098 and EFA-099](external-follow-up-audit/C-journey-results.md#findings) concern stale API text and losing an already descriptive reading in the export.
+
+The [independent challenge](external-follow-up-audit/reviews/G-tilt-scope-challenge.md) and [fixed replay](external-follow-up-audit/runs/target-review/tilt.jsonl) checked all 89 records. The [comparison](external-follow-up-audit/DG-reproduction.md) concerns eligibility, with no new coverage study.
+
+---
+
+### EFA-104: The point ATE's bootstrap evidence is applied to both arm risks
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** T01.binary, in-sample TMLE, 95% full-refit percentile bootstrap for `ey0` and `ey1`
+- **Location** `src/cleverly/_support_rows.py:346–355` sets `kind_families=(("bootstrap", frozenset({"P1"})),)`. In `src/cleverly/_support.py:1903–1907,3015–3032,3463–3477`, P1 includes both arm means and their difference. `src/cleverly/inference/results.py:2001–2037` reads the draws by name but assigns eligibility with `support_for(classification, estimate.inference, estimate.reference_df, kind=kind)`.
+
+**What is wrong.** Each arm's percentile interval and its separate `bootstrap_support` export read `supported`. Both reasons say “Row T01.binary covers this configuration.” They mention the learner-rate condition and have empty limits. The only point-treatment bootstrap measurement for the row is the ATE. This happens with all 200 refits usable, the count the study used.
+
+**Why it is wrong.** The [bootstrap reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L1397-L1405) ties the label to a percentile measurement for the configuration. The [declaration](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/canonical_full_refit_bootstrap.py#L81-L91) distinguishes the point cell from the longitudinal cells. The [point branch](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/full_refit_bootstrap_properties.py#L268-L298) explicitly requests `estimands=("ate",)`. Its [committed cell](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/full_refit_bootstrap/properties.csv#L6) reports coverage 0.93775 in 4,000 samples of n = 1,000. A common additive error in the two arm means would cancel in the ATE. Measuring the difference alone cannot detect that error.
+
+The other two citations do not fill the gap. [Canonical TMLE](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/tmle3/summary.csv#L5-L6) measures both risks with analytic intervals. `band-t-reference` concerns a multiplier band (`_support_rows.py:3100–3101`). See the [earlier inventory of the three citations](external-follow-up-audit/runs/C-derived-review/probe.jsonl#L1-L5). The classifier tests at `tests/unit/test_support_review_fixes.py:252–283` demonstrate exclusion of other families. They omit the two other binary P1 targets.
+
+**Reproduction.** `python -u -B -I probes/D/boot_targets.py "$root"` via `bash briefs/short.sh support-boot-targets "$REV"`. [Full probe](external-follow-up-audit/probes/D/boot_targets.py) and [observed requests](external-follow-up-audit/runs/evidence/boot-targets.jsonl#L2-L5).
+
+~~~python
+import numpy as np
+import pandas as pd
+from cleverly.estimators import TMLE
+from tests.discrete_law import PROBS, SUPPORT
+from tests.discrete_law_longitudinal import CellMeans
+
+i = np.random.default_rng(78035).choice(len(SUPPORT), 1000, p=PROBS.ravel())
+f = pd.DataFrame(np.asarray(SUPPORT, float)[i], columns=["W", "A", "Y"])
+for name in ("ate", "ey0", "ey1", "rr"):
+    r = TMLE(outcome_learner=CellMeans(), treatment_learner=CellMeans(),
+             cross_fit=False, estimands=(name,), simultaneous=False, alpha_sig=.05,
+             n_bootstrap=200, n_jobs=1, random_state=78036).fit(
+                 f.copy(), outcome="Y", treatment="A", covariates=["W"]).single()
+    e = r[name]
+    print(name, e.psi, e.bootstrap.ci, e.bootstrap.support, e.to_dict()["bootstrap_support"])
+~~~
+
+| Request | Point | Percentile 95% interval | Expected bootstrap reading | Object and export |
+|---|---:|---|---|---|
+| ATE | 0.271440 | [0.220584, 0.332434] | Supported anchor | Supported |
+| Risk under arm 0 | 0.369995 | [0.335800, 0.404100] | Experimental, withheld, diagnostic or explicitly qualified | Supported |
+| Risk under arm 1 | 0.641435 | [0.598733, 0.687186] | Experimental, withheld, diagnostic or explicitly qualified | Supported |
+| Risk ratio | 1.733630 | [1.555356, 1.964134] | Experimental, outside P1 | Experimental |
+
+**Controls and warnings.** Each request returned its one named estimate, supported analytic inference on T01.binary, `influence_curve` and alpha .05. Standardizing the observed within-arm cell means over the empirical W frequencies gave point errors of zero in all four cases, within 1e−8. Reversing arm labels in the comparator gave absolute errors 0.542880, 0.271440, 0.271440 and 1.156806, all above 1e−5. Each interval had 200 usable draws, zero failures, finite ordered endpoints and false diagnostic, boundary-node and below-floor flags. Object and exported labels and endpoints agreed. The RR reason named the P1 restriction. Both summaries explicitly marked the RR bootstrap experimental. On all four requests the summaries warned that in-sample evaluation can narrow intervals with flexible learners. Neither summary identified a gap for either arm risk. No Python warning was captured.
+
+**Impact.** An analyst reporting the absolute risks under treatment and control can cite a positive bootstrap label for each when the registered experiment measured only the effect difference.
+
+**Suggested fix.** Check the named target when attaching percentile support. Keep unmeasured arm intervals experimental until their own refit checks exist.
+
+**Related.** [EFA-024](external-follow-up-audit/reviews/D-bootstrap.md) varies the refit count for ATE. A draw floor would leave both 200-refit arm claims unchanged. EFA-088 concerns a post-fit function. Here each mean was requested directly.
+
+The [independent challenge](external-follow-up-audit/reviews/D-targets-challenge.md) and [fixed replay](external-follow-up-audit/runs/target-review/boot.jsonl) checked all 6 records. The [comparison](external-follow-up-audit/DG-reproduction.md) concerns eligibility, with no new coverage study.
+
+---
+
+### EFA-105: The seven-target cross-fitted band grants support to larger joint families
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** T02.binary, ten-fold pooled TMLE, 95% simultaneous multiplier bands
+- **Location** `src/cleverly/_support_rows.py:366–374,9344–9348` maps `"T02.binary": (_band("default_bands", "default_fit"),)`. `src/cleverly/estimators/tmle.py:5151–5181` builds the requested band then passes `(estimate.support for estimate in banded.values())` to `band_support`. `src/cleverly/_support.py:1903–1915,4757–4809` checks the fit, member support, options, draws and shape without comparing the joint membership to the registered seven.
+
+**What is wrong.** Adding the natural-course mean (`ey_obs`), population attributable risk (`par`) or population attributable fraction (`paf`), separately or together, preserves the band's own `supported` label. All four band records cite `canonical-cvtmle` and `default-simultaneous-bands`, state that T02.binary covers the configuration and give the learner-rate condition with empty limits. For the ten-member request both summaries say “The bands cover all 10 rows at once with 95% probability”. Neither mentions that the study's joint check included only seven.
+
+**Why it is wrong.** The [user guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/inference.md#L264-L272) directs the reader to `result.simultaneous.support` and conditions support on a simulation measuring that band. The default study [names seven members](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/default_bands.py#L57-L59) and [checks the returned names](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/default_bands.py#L345-L365). Its [joint result and pointwise control](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/default_bands/properties.csv#L14-L15) record coverage of 0.951667 and 0.866250 over 2,400 samples of n = 1,000.
+
+There are two plausible alternative readings. [The separate ten-member band](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/default_bands/properties.csv#L36-L37) uses the **in-sample** `ordinary_binary` source (`tests/studies/default_bands.py:97–104`, `default_band_properties.py:187–198`, `canonical_tmle.py:239–260`). The [ten cross-fitted targets](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/tmle3_cvtmle/summary.csv#L2-L11) have individual interval readings with fixed propensity bounds and simultaneous intervals off (`canonical_cvtmle.py:47–48,134–139,177,203–221`). Neither measures the enlarged cross-fitted maximum. Joint coverage depends on the member estimates together, and adding a member can change even the original seven intervals.
+
+**Reproduction.** `python -u -B -I probes/D/band_targets.py "$root"` via `bash briefs/short.sh support-band-targets "$REV"`. [Full probe](external-follow-up-audit/probes/D/band_targets.py) and [six observations](external-follow-up-audit/runs/evidence/band-targets.jsonl#L2-L7).
+
+~~~python
+from sklearn.linear_model import LogisticRegression
+from cleverly.estimators import TMLE
+from tests.studies import default_bands as s
+
+f, _ = s.draw_from_seed(s.SCENARIO, 1000, 78037)
+def learner():
+    return LogisticRegression(C=1e6, max_iter=2000, solver="lbfgs")
+
+base = s.fit_cleverly(f.copy()).simultaneous
+print(base.critical_value, base.bands, base.support)
+for add in [("ey_obs",), ("par",), ("paf",), ("ey_obs", "par", "paf"), ()]:
+    opts = dict(estimands=s.ESTIMANDS + add) if add else dict(n_multiplier=9999)
+    b = TMLE(outcome_learner=learner(), treatment_learner=learner(),
+             random_state=0, **opts).fit(f.copy(), outcome="Y", treatment="A",
+             covariates=[c for c in f if c.startswith("W")]).single().simultaneous
+    print(add, b.n_replicates, b.critical_value, b.bands, b.support)
+~~~
+
+The seven defaults are `ate`, `att`, `atc`, `ey1`, `ey0`, `rr` and `or`. Expected a supported anchor and an experimental, withheld or explicitly qualified joint reading for each expansion. The last row separately tests the [10,000-draw requirement](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L1331-L1335).
+
+| Family | Draws | Critical value | Largest absolute endpoint change among original seven | Joint support |
+|---|---:|---:|---:|---|
+| Default seven | 10,000 | 2.372622 | Reference | Supported |
+| Add ey_obs | 10,000 | 2.455609 | 0.027766 | Supported |
+| Add par | 10,000 | 2.381025 | 0.002798 | Supported |
+| Add paf | 10,000 | 2.380388 | 0.002586 | Supported |
+| Add all three | 10,000 | 2.460021 | 0.029250 | Supported |
+| Default seven, draw control | 9,999 | 2.372635 | 0.00000433 | Experimental |
+
+**Controls and warnings.** All six fits had ten folds of 100 with complementary training sets. Assignments matched the anchor row by row and the check detected cyclically shifted labels in all five comparisons. The original seven estimates, SEs and pointwise limits matched exactly, within 1e−10. Every individual record had `influence_curve` status and T02.binary support. Point and band members matched the requested sets. Removing the last requested name from the comparator's band set failed all six membership checks. Every band had a positive finite critical value, finite ordered endpoints, Mammen multipliers, logit band setting, normal reference and alpha .05. The PAF component used the identity scale under the unchanged global setting.
+
+All four expansions exceeded the preassigned 1e−8 endpoint-change threshold. For example, the odds-ratio band moved from [1.445443, 2.633187] to [1.429563, 2.662437] with all three additions. Widening is consistent with taking a larger maximum. The evidence claim is the concern. Only the draw control withdrew support, explicitly citing 9,999 versus 10,000. Both summaries marked that band experimental. There were no stored fit warnings or emitted Python warnings.
+
+**Impact.** A reader deciding which of several risks and effects to report can treat joint protection for an enlarged set as empirically checked, including the new attributable measures and the changed limits on the original seven.
+
+**Suggested fix.** Record the measured joint members for each band configuration and check the actual set before granting band support. Preserve separate pointwise labels.
+
+**Related.** [EFA-088 and EFA-089](external-follow-up-audit/C-contrast-results.md) cover a custom function and loss of a band label on export. Here the fitted object's joint label itself is affirmative. [EFA-045 and EFA-046](external-follow-up-audit/Band-results.md) use the direct repeated-band helper. EFA-027 concerns the sensitivity of a registered control. The present comparison uses a single split plan and the fitted estimator's default band settings for every membership change.
+
+The [independent challenge](external-follow-up-audit/reviews/D-targets-challenge.md) and [fixed replay](external-follow-up-audit/runs/target-review/band.jsonl) checked all 8 records. The [comparison](external-follow-up-audit/DG-reproduction.md) concerns eligibility, with no new coverage study.
+
+---
+
 ## Scale-envelope table
 
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. The [post-fit derivations](external-follow-up-audit/H-post-theory.md) distinguish reading cached summaries, making fresh calculations, refitting and drawing figures. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
@@ -4591,7 +4770,7 @@ Peaks are sampled process RSS in decimal GB including inputs. The separate plan 
 
 ## Support-label scope table
 
-The [complete option ledger](external-follow-up-audit/D-ledger-results.md) relates 459 IDs and 157 cited studies to 202 option profiles. All 17 controls passed. The 454 rows with candidate checks still require target, design and inference comparisons. The ledger explains the two transfers and three rows without retained candidates separately.
+The [row and target index](external-follow-up-audit/D-coverage-final.md#row-and-target-index) links all 459 individual keys to the measured settings, exclusions, controls and unresolved choices for their inference kind. The [complete option ledger](external-follow-up-audit/D-ledger-results.md) relates 459 IDs and 157 cited studies to 202 option profiles. All 17 controls passed. The 454 rows with candidate checks still require target, design and inference comparisons. The ledger explains the two transfers and three rows without retained candidates separately.
 
 The six-column table below enumerates every expanded row at `src/cleverly/_support_rows.py:5007-5033,8711-8739`, as returned by `src/cleverly/_support.py:3215-3226`. It covers 459 unique IDs and 123 option profiles. The independent unit count, the actual number of folds and the repeat count appear together only on G42.repeated and G42.repeated_covariate_feature (minimum 500 units). Among 224 out-of-sample rows that leaves 222 without an explicit outer-fold count option. All 31 clustered or t-tier rows carry cluster count and size options. Another 16 rows use replicate designs. Of the 459 rows, 57 list point only. Five have at least one shortfall. None of these counts measures statistical performance.
 
@@ -4616,9 +4795,9 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 
 | support row | dimensions the label conditions on | grid its study measured | unmeasured dimensions a user can vary | probed? | finding |
 | --- | --- | --- | --- | --- | --- |
-| T01.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · in_sample · iid · - · O1 · band/bootstrap/derived/point/wald restricted bootstrap=P1 band=mammen/logit/t draws=10000 | canonical-tmle (500/700/1000/2000/8000 · exact 1000), full-refit-bootstrap-and-derived-contrasts (1000/1500/2000), band-t-reference (1000/2000/8000) · binary, boot_ate_point_tmle | W L P N A B | fit and three usable refits | EFA-002, EFA-024 |
+| T01.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · in_sample · iid · - · O1 · band/bootstrap/derived/point/wald restricted bootstrap=P1 band=mammen/logit/t draws=10000 | canonical-tmle (500/700/1000/2000/8000 · exact 1000), full-refit-bootstrap-and-derived-contrasts (1000/1500/2000), band-t-reference (1000/2000/8000) · binary, boot_ate_point_tmle | W L P N A B | fit and three usable refits, arm bootstrap | EFA-002, EFA-024, EFA-104 |
 | T01.continuous | tmle · P1/P2/P3/P4 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O1 · derived/point/wald | canonical-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A Y | fit, high dimension and fixed guidance controls | EFA-001, EFA-054, EFA-064 |
-| T02.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · stacked · iid · - · O1 · band/derived/point/wald band=mammen/logit/normal draws=10000 | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000), default-simultaneous-bands (1000/2000/2500/3000/4000 · exact 1000) · binary, continuous, default_fit | W L P N A F | fit | — |
+| T02.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · stacked · iid · - · O1 · band/derived/point/wald band=mammen/logit/normal draws=10000 | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000), default-simultaneous-bands (1000/2000/2500/3000/4000 · exact 1000) · binary, continuous, default_fit | W L P N A F | fit, joint family expansion | EFA-105 |
 | T02.continuous | tmle · P1/P2/P3/P4 · gaussian/bounded · complete · binary · none · stacked · iid · - · O1 · derived/point/wald | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F Y | key | — |
 | T03.binary | tmle · P1/P3 · binomial · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | fold-evaluated-cvtmle (500/700/1000/2000/8000 · exact 1000), fold-targeted-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary | W L P N A F | pooled vs fold targeting | EFA-049 |
 | T03.continuous | tmle · P1/P3 · gaussian/bounded · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | fold-evaluated-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F Y | key | — |

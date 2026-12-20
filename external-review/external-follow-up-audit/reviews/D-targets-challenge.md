@@ -56,3 +56,16 @@ The closest counterexample is the same study's ten-member `ordinary_binary` band
 X182-F2 concerned stale citations. Its p03 probe asked whether each inference kind had any passing cell. Both kinds here do. X182-F5 varied propensity truncation. X149-F1/F2/F4 concern helper arguments and clustered resampling, X150-F3 a repeated-fit refusal, and X164-F1/F3 longitudinal bootstrap replay. EFA-024 varies refit count for ATE. It can be fixed independently of the P1 grant at 200 draws. EFA-023 concerns dose, EFA-027 a control's power, EFA-045/046 repeated-band helpers, and EFA-088/089 derived contrasts and table export. No earlier deep or scaling finding located addresses these grants.
 
 The §4 scope, hard-stop, natural-extension, evidence and runtime pages supply no applicable exemption. F2 concerns adaptive or cross-fitted bootstrap nuisances. The T01 exceptions at `tests/studies/evidence/support_dispositions.py:1144–1173,1542–1546` concern cross-fitted or clustered resampling. The mapping checks in `tests/unit/test_band_cell_mapping.py:1–11,100–140` require a positive cited cell for the row. They do not require every requested family to be in it.
+
+## Final decision after independent GCP reproduction
+
+**Retain D-034 and D-035 as separate S1 confirmed validity findings in SUPPORT.** I checked the coordinator's [GCP environment](../runs/wave-support-target-review.txt) at plans revision `d3ad7db8981` and the results committed at `dae27763d33` against the originals through `d07929fd5a2`. The library pin, package versions and single-thread settings match. Both scripts are unchanged. Both reruns exited zero with empty stderr, all expected records and no caught exceptions. The committed JSONL files are byte-for-byte identical to the originals, including both summaries, controls, warnings and full-precision limits.
+
+| Finding | Independent output | Records | Shared Git blob of original and repeat |
+| --- | --- | ---: | --- |
+| D-034 | [Bootstrap](../runs/target-review/boot.jsonl) | 6 | `1a3ec4510ea74b178db4d1b9e2a15dee40c04d36` |
+| D-035 | [Band](../runs/target-review/band.jsonl) | 8 | `093e8d56aa503d6bea0355ea91ddb52a325ea6a8` |
+
+D-034 reproduced unqualified support for both arm intervals at 200 usable refits, alongside a supported ATE bootstrap and experimental RR bootstrap. D-035 reproduced support for each of the four expanded bands, unchanged folds and marginal results, and changed common band limits. Only the 9,999-draw control withdrew band support.
+
+The tables, evidence distinctions and interpretation in [D-targets-results.md](../D-targets-results.md) agree with both runs. The pending-review language can be retired. These fixed-seed repetitions establish reproducibility of the support claims. They supply no independent coverage estimate.
