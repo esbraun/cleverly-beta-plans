@@ -1,4 +1,5 @@
 """X146, X147, X149. Fixed-data comparisons, no estimated coverage. Run with -B."""
+import sys
 import warnings
 from pathlib import Path
 import numpy as np
@@ -227,8 +228,8 @@ def bands():
     f = pd.DataFrame(dict(W=w,A=a,Y=y,cl=c))
     fit = TMLE(outcome_learner=LR(),treatment_learner=LR(),estimands=["ey","ate"],
                random_state=0,n_multiplier=10000,multiplier_kind="mammen").fit(
-                   f,outcome="Y",treatment="A",covariates=["W"],id="cl")
-    fam = fit.estimates
+                   f,outcome="Y",treatment="A",covariates=["W"],id="cl").single()
+    fam = {k:fit.estimates[k] for k in fit.simultaneous.bands}
     print("X149-F1 fitted",list(fam),getattr(fit.simultaneous,"critical_value",None))
     for name,codes in [("none",None),("collapsed",c//2),("rows",np.arange(len(c))),("valid",c)]:
         for method,fn in [("direct",lambda: simultaneous_bands(fam,cluster=codes,random_state=0)),
@@ -243,5 +244,10 @@ def bands():
 if __name__=="__main__":
     np.random.seed(146)
     print("source",Path(cv.__file__).resolve().parts[-3:])
+    if sys.argv[1:]==["--bands-only"]:
+        bands()
+        raise SystemExit(0)
+    if sys.argv[1:]:
+        raise ValueError(sys.argv[1:])
     for part in (pipeline,learners,duplicates,ctmle,clusters,bands,gformula):
         see(part.__name__,"section complete (None)",part)

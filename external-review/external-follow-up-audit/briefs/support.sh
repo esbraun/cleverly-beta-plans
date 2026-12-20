@@ -3,10 +3,10 @@
 set -euo pipefail
 assign=$3
 [[ $job =~ ^support-[a-z0-9-]+$ ]] || exit 64
-[[ $assign =~ ^(aliases|point-scope)(,(aliases|point-scope))*$ ]] || exit 64
+[[ $assign =~ ^(aliases|point-scope|bands-only)(,(aliases|point-scope|bands-only))*$ ]] || exit 64
 out=runs/evidence
 mkdir -p "$out"
-for part in aliases point-scope; do
+for part in aliases point-scope bands-only; do
     if [[ ,$assign, != *",$part,"* ]]; then continue; fi
     case "$part" in
         aliases)
@@ -15,6 +15,8 @@ for part in aliases point-scope; do
             shopt -s nullglob
             files=(runs/D-3/*)
             if (( ${#files[@]} )); then save_part d3-tables "${files[@]}"; fi ;;
+        bands-only)
+            one "$part" "$out/$part" 360 probes/R/primary_data.py --bands-only ;;
         point-scope)
             one "$part" "$out/$part" 480 probes/D/point_scope.py "$root" ;;
     esac
