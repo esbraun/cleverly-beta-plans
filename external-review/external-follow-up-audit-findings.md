@@ -6136,7 +6136,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X155-F5 | [Light pilot](external-follow-up-audit/R-res-early-light.md) At 10k × 100 the declared Riesz bases retained no joint category tuples | Codes and categories both checked. Larger replay open. Continuous storage differs from the historical issue | EFA-113, EFA-114 |
 | X156-F1 | Single shift refused with both references | Single scale policy refused. Two shifts fitted | — |
 | X156-F6 | Classifier refused bounded continuous outcome in all five cases | Pipeline refused too. Binary controls fitted | — |
-| X156-F8 | [Three non-shifts lost support](external-follow-up-audit/R-historical-a-results.md) | −0.5 and +3 shifts kept support with positivity warnings. B pending | EFA-033 (related) |
+| X156-F8 | [All three non-shifts lost support](external-follow-up-audit/R-historical-a-results.md) in the 28-call grid | All 18 B controls experimental. Three-fold −0.5 and +3 shifts kept support with positivity warnings | EFA-033 (related) |
 | X157-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X157-F2 | Related checks 4 passed, full replay unverified | No failure in related checked string or boolean labels and missing-label refusal | — |
 | X157-F3 | Related checks 21 passed, full replay unverified | Unverified | — |
