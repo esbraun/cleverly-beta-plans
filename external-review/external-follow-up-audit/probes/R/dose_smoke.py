@@ -86,10 +86,11 @@ def fixtures():
         tiny.append(row)
     truth = d.checked_truth("a2")
     full = [dict(base,i=i) for i in range(4000)]
-    st.summarize("main","a2",full,targets("main","a2",""),truth,collect)
+    st.summarize("main","a2",full,targets("main","a2",""),truth,collect,0)
+    assert all(not x["validity_holds"] and x["screen_only"] for x in tiny if x["event"]=="pair")
     assert sum(bool(x.get("primary")) for x in tiny)==4
     assert sum(x.get("label")=="experimental" and x["coverage"]["m"]==0 for x in tiny)==8
-    fails(st.summarize,"main","a2",full[:-1],(),truth,collect)
+    fails(st.summarize,"main","a2",full[:-1],(),truth,collect,0)
     return records
 
 

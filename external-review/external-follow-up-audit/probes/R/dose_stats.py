@@ -154,7 +154,7 @@ def validity_holds(anomaly_count,gates,mutation):
     return holds
 
 
-def summarize(stage,cell,records,selected,truth,log,*,anomaly_count):
+def summarize(stage,cell,records,selected,truth,log,anomaly_count):
     R = TOTAL[stage][cell]
     check([r["i"] for r in records]==list(range(R)),"incomplete cell")
     ok = [r for r in records if r["state"]=="fit"]
