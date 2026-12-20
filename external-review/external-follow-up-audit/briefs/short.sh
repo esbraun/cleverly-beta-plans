@@ -17,6 +17,9 @@ git -C library remote add origin https://github.com/esbraun/cleverly-tmle.git
 git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
+if [[ $job == derived-review ]]; then
+    paths+=(tests/canonical/tmle3 tests/canonical/full_refit_bootstrap tests/canonical/band_t_reference)
+fi
 if [[ $job == a-availability || $job == a-availability-recovery ]]; then paths+=(docs/user-guide); fi
 if [[ $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == rmain-gband-* || $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
 if [[ $job == verify-sampling ]]; then paths+=(tests/unit tests/studies); fi
@@ -119,7 +122,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-recovery || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == contrast-review || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-recovery || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == contrast-review || $job == derived-review || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -256,6 +259,11 @@ case "$job" in
         mkdir runs/F-public-memory
         one f-memory runs/F-public-memory/check 480 probes/F/public_memory.py
         test "$(cat runs/F-public-memory/check.status)" = 0
+        test -z "$(git -C "$root" status --porcelain)" ;;
+    derived-review)
+        mkdir runs/C-derived-review
+        one derived-review runs/C-derived-review/probe 180 -I probes/C/derived_review.py "$root"
+        test "$(cat runs/C-derived-review/probe.status)" = 0
         test -z "$(git -C "$root" status --porcelain)" ;;
     contrast-review)
         test -d runs/C

@@ -16,3 +16,15 @@ This is a short independent reproduction, no simulation. Expect under five minut
 * On default and capped point fits compare the supplied contrast with its value and derivative computed directly from the arm risks and curves. Read actual labels, evidence, limits and rendered descriptions. Compare the subtraction, native ratio and explicit ratio scale with the guide's default-gradient log construction and the same log construction with analytic gradient. Use the same gradient and null 1 for numerical interchangeability of the two scale constructions, and check a distinct null 1.5. A domain refusal at the default null is expected on the log transform. For the plots distinguish an incorrect automatic label from an incorrect number.
 * The two additional smooth functions are the reciprocal difference of risks and the excess fraction relative to the intervention risk. They differ from the original difference and ratio. Their derivative identities require a nonzero risk difference and positive risks, verifiable in the raw point records. Check whether the label distinguishes validation of the function's interval from that of its inputs. Compare any positive claim with the actual support row, the registered targets and any stated extension by the delta method. A fitted value and curve matching the formula provide no evidence of coverage. Capped inputs should make all derived records experimental.
 * Seed 19 gives 200 trial members and 2,000 external controls. Both CV and pooled estimation target the trial population. Identity preserves the target, doubling multiplies the point, curve, SE and endpoints by two, reversal negates the point and curve and reverses the negated interval. Compare the frame reason and forest note with the stated target, including the explicitly named reversal. Keep working-model and experimental caveats. No test of empirical coverage, simultaneous calibration or method validity is intended.
+
+## Coordinator handoff
+
+Use one fresh eight-vCPU, 32 GiB worker with a one-hour lease. Check
+the budget, fleet and unused prefix and run from the reviewed release.
+Retain the clean-library check. Keep a foreground sleep-and-check loop
+every few minutes through the final transfer, verification and cleanup.
+Push each verified partial and terminal checkpoint on the audit branch.
+After interruption inventory private receipts and committed records before
+considering any unstarted work. Preserve all attempts, including a failed
+control. Do not change the probe, law or reading after launch. Confirm
+worker and disk removal.
