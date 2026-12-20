@@ -4,12 +4,11 @@ import json
 import math
 import os
 from pathlib import Path
-import re
 import signal
 import sys
 
 import post_main_plan as plan
-from post_main_plan import (BATCH, CAP, GIB, KEYS, LABEL, POSITIONS, dependencies,
+from post_main_plan import (CAP, GIB, KEYS, LABEL, POSITIONS, dependencies,
                             floor_bytes, group, p, pilot, require)
 import axis
 import axis_release
@@ -128,7 +127,7 @@ def prior(key):
     label = LABEL(key)
     file = pilot.path(key)
     exists = file.exists() or Path(str(file) + ".status").exists()
-    previous = []
+    previous, receipts = [], []
     for path in sorted(ROOT.glob("*/decisions/" + label + ".json")):
         rec = load(path)
         require(rec["label"] == label and rec["pin"] == PIN, "wrong decision")
@@ -139,6 +138,7 @@ def prior(key):
                     and rec["action"] == "start", "unmatched no-start")
             continue
         previous.append(rec["action"])
+        receipts.append(path.parent.parent / "logs" / (label + ".verified"))
     require(len(previous) <= 1, ("duplicate decision", label))
     if previous and previous != ["start"]:
         require(not exists and previous[0] in ("hold", "blocked"), "contradictory hold")
@@ -146,7 +146,10 @@ def prior(key):
     if exists:
         require(key in pilot.SMOKE or key in pilot.PILOT or previous == ["start"],
                 ("missing decision", label))
-        return "measured", verified(key)
+        data = verified(key)
+        if receipts:
+            require(dump(load(receipts[0])) == dump(data), ("verification receipt", label))
+        return "measured", data
     return ("uncertain" if previous else "pending"), None
 
 
@@ -177,9 +180,10 @@ def inventory():
     return states, records, problems
 
 
-def proposal(spec, checkpoint, total):
+def proposal(spec, checkpoint, total, snapshot):
     keys = plan.select(spec)
-    states, data, errors = inventory()
+    states, data, errors = snapshot
+    states = states.copy()
     require(not errors and "uncertain" not in states.values(), ("reconcile first", errors))
     base = [*pilot.SMOKE, *pilot.PILOT]
     require(all(states[k] == "measured" for k in base), "smoke/pilot pending")
@@ -197,10 +201,11 @@ def proposal(spec, checkpoint, total):
             row["reservation"] = cost
             times.append(cost["seconds"])
         items.append(row)
-    budget = plan.lease(times, checkpoint)
+    budget = plan.lease(times, checkpoint, len(items) - len(times))
     # Include the driver and all frozen pilot inputs in the reviewed fingerprint.
     files = [Path(__file__), Path(plan.__file__), Path(p.__file__), Path(pilot.__file__),
              Path(p.h.__file__), Path(axis.__file__), Path(axis_release.__file__),
+             Path(__file__).with_name("post_main_checks.py"),
              Path("briefs/H-post-main.sh"), Path("briefs/short.sh")]
     return dict(schema=1, pin=PIN, spec=spec, checkpoint=checkpoint, total=total,
                 scripts={f.name: sha(f.read_bytes()) for f in files},
@@ -234,7 +239,12 @@ def decision(key, folder, total):
 def execute(action, folder, key, total):
     label = LABEL(key)
     path = folder / "decisions" / (label + ".json")
-    require(label in (folder / "order").read_text().splitlines(), "outside order")
+    sheet = load(folder / "reviewed.json")
+    require(fingerprint(sheet) == os.environ["MAIN_PRICE"] and sheet["total"] == total,
+            "unreviewed or changed order")
+    labels = [c["label"] for c in sheet["cells"]]
+    require(label in labels and labels == (folder / "order").read_text().splitlines(),
+            "outside order")
     if action == "decide":
         rec = decision(key, folder, total)
         write(path, rec)
@@ -281,10 +291,15 @@ def main(args):
         require(not errors and "uncertain" not in states.values(), "inspect inventory")
     elif action in ("price", "order"):
         spec, t, *release = rest
-        sheet = proposal(spec, float(t), total)
+        snapshot = inventory()
         if action == "price":
-            print(dump(dict(sha256=fingerprint(sheet), sheet=sheet)))
+            pieces = spec.split("+")
+            require(len(pieces) <= 64 and len(set(pieces)) == len(pieces), "price list")
+            for piece in pieces:
+                sheet = proposal(piece, float(t), total, snapshot)
+                print(dump(dict(sha256=fingerprint(sheet), sheet=sheet)))
         else:
+            sheet = proposal(spec, float(t), total, snapshot)
             approval, hours = release
             validate_sheet(sheet, approval, int(hours))
             write(folder / "reviewed.json", sheet)

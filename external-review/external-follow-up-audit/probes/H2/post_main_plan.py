@@ -1,7 +1,6 @@
 """Post-fit manifest, admission and lease estimates. No estimator entry point."""
 import math
 import re
-from pathlib import Path
 
 import post as p
 import post_cells as pilot
@@ -207,11 +206,13 @@ def allowance(key, read, proxy, gate):
     return dict(seconds=max(d["seconds"] for d in paths), paths=paths, route=route(key))
 
 
-def lease(times, t):
+def lease(times, t, other=0):
     require(math.isfinite(t) and t >= 8, "checkpoint allowance")
     if not times:
         return dict(hours=0, keys=0)
-    m, S = len(times), sum(times)
+    # Hold and blocked decisions also need a durable checkpoint.
+    m, S = len(times) + other, sum(times)
     start = 300 + 120 + S - times[-1] + (m - 1) * t + 3500
     hours = max(1 + math.ceil((S + m * t) / 3600), math.ceil(start / 3600))
-    return dict(hours=hours, keys=m, seconds=S, last_start=start, split=hours > 12)
+    return dict(hours=hours, keys=len(times), decisions=m, seconds=S,
+                last_start=start, split=hours > 12)
