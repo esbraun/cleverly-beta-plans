@@ -1,5 +1,10 @@
 # X148-F7 clustered fold challenge
 
+**Close the clustered arithmetic challenge.** The X148-F7 variance mismatch
+did not reproduce on the V=4 reconstruction or its V=5 variant. The initial
+comparison omitted the documented X151-F5 arm leverage correction. No new
+finding. Exact replay of historical p4 remains unverified.
+
 Library pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. This review addresses
 only the promoted clustered case of [X148-F7](../../library-audit-2026-12-06/findings/X148-F7.md).
 The earlier repeat and learned-rule questions and the adaptive TMLE degrees of
@@ -81,4 +86,35 @@ ATE and arm difference by +16.87% at V=4 and +6.98% at V=5. Applying the same
 factor to both global and fold references preserves these relative gaps.
 The challenge also tests omission of scaling and the clustered allowance.
 
-Pending the independent worker records, withhold final arithmetic clearance.
+## Worker results and decisions
+
+The [worker environment](../runs/wave-r-fold-challenge.txt) records the library
+pin above and plans `d1af8c7e379ab27ce97a11060549e178813dd3ad`. The coordinator
+verified the three packets preserved at `e1dea86a510`. Both parts exited zero,
+with empty stderr, no warnings and two ordered records each. The
+[literal repeat](../runs/R/fold-repeat.jsonl) matches the original file byte
+for byte (SHA-256 `4cf8b678040df97a23b52a5b402637857f083a1cd369adc72725727887ff57e9`).
+It reproduces the three failed raw comparisons and all original labels.
+
+The [independent results](../runs/R/fold-challenge.jsonl) pass all ten checks
+and all four controls in each case. Both raw matrices match the original pair
+calculation. With the independently reconstructed multipliers, every entry of
+the public three-name matrix and its two-mean selection, each reported
+diagonal and the direct difference variance agree to the declared tolerance
+of 1e−15 + 1e−12 times the absolute reference.
+
+| Case | ATE and difference multiplier | Expected difference variance | Observed difference variance | Global-centering control variance | Decision |
+| --- | --- | --- | --- | --- | --- |
+| V=4 reconstruction | 1.1277347003 | 0.00211308970001 | 0.00211308970001 | 0.00246953290326 | No recurrence |
+| V=5 variant | 1.1279240889 | 0.00223314765657 | 0.00223314765657 | 0.00238901324531 | No recurrence |
+
+Both the global ATE and global arm difference miss by the percentages above.
+Omitting the correction or its within-cluster allowance alone moves every
+tested variance beyond the 0.1% control threshold. For both V values, the
+control arm has the smaller effective cluster and row counts and sets the
+two-arm factor. The treated arm factors are 1.1228071055 and 1.1224405541.
+Consequently the manual public-matrix calculation yields 0.99819348 and
+0.99823360 times the direct contrast variance. The quadratic form for
+ATE − EY1 + EY0 is zero to rounding on B and 9.91e−9 and 1.18e−8 on D B D.
+These are the documented consequences of individual versus shared scaling.
+They do not change the direct ATE and contrast agreement.
