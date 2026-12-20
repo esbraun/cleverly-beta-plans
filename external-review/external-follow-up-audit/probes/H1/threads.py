@@ -175,12 +175,15 @@ def summarize(rows):
                 caller=sum(r["caller"] for r in rows) / union)
 
 
-def common_cpu(fits, samples):
-    """CPU in observed simultaneous fit windows, conservative for CPU tick rounding."""
+def common_cpu(rows, samples, op):
+    """Conservative CPU rates while two distinct workers execute the same operation."""
     tick = 1 / os.sysconf("SC_CLK_TCK")
+    calls = [r for r in rows if r["op"] == op]
     out = []
-    for i, a in enumerate(fits):
-        for b in fits[:i]:
+    for i, a in enumerate(calls):
+        for b in calls[:i]:
+            if a["pid"] == b["pid"]:
+                continue
             start, end = max(a["start"], b["start"]), min(a["end"], b["end"])
             if end - start < 150_000_000:
                 continue
@@ -241,15 +244,29 @@ def main():
     env = os.environ.copy()
     if cell.startswith("blas"):
         env["OPENBLAS_NUM_THREADS"] = "2"
-    synthetic = [dict(start=0, end=10**9, pid=i, cpu=10**9, caller=10**9) for i in (1, 2)]
+    synthetic = [dict(start=0, end=10**9, pid=i, cpu=10**9, caller=10**9, op="fit")
+                 for i in (1, 2)]
     check = summarize(synthetic)
     assert check["effective"] == check["peak"] == 2 and check["overlap_s"] == 1
     planted = [(0, 0, {1: 0, 2: 0}), (10**9, 10**9, {1: 1, 2: 1})]
-    assert common_cpu(synthetic, planted)[0]["total"] > 1.8
+    assert common_cpu(synthetic, planted, "fit")[0]["total"] > 1.8
+    predictions = [dict(r, op="predict") for r in synthetic]
+    fast = [(0, 0, {1: 0, 2: 0}), (10**9, 10**9, {1: 2, 2: 2})]
+    assert common_cpu(predictions, fast, "predict")[0]["total"] > 2.25
+    for other in (synthetic[1], dict(predictions[1], op="replay"), dict(predictions[1], pid=1)):
+        assert not common_cpu([predictions[0], other], fast, "predict")
+    inside = [(0, 0, {1: 0, 2: 0}), (149_000_000, 149_000_000, {1: .2, 2: .2})]
+    assert not common_cpu([predictions[0], dict(predictions[1], end=149_000_000)],
+                          inside, "predict")
+    assert not common_cpu(predictions, [fast[0], (119_000_000, 119_000_000, {1: .2, 2: .2})],
+                          "predict")
+    assert not common_cpu(predictions, [fast[0], (10**9, 10**9 + 1, fast[1][2])], "predict")
     planted[1][2][2] = 0
-    assert common_cpu(synthetic, planted)[0]["total"] < 1
+    assert common_cpu(synthetic, planted, "fit")[0]["total"] < 1
+    assert common_cpu(predictions, planted, "predict")[0]["total"] < 1
     synthetic[1].update(start=10**9, end=2*10**9)
     assert summarize(synthetic)["peak"] == summarize(synthetic)["effective"] == 1
+    assert not common_cpu(synthetic, planted, "fit")
 
     emit("design", cell=cell, pin=PIN, seed=SEED, n=n, p=p, jobs=jobs, folds=4,
          threads_per_fit=limit, expected_fit_ceiling=count, expected_fits=8,
@@ -275,7 +292,8 @@ def main():
     by_op = {op: summarize(subset) for op in ("fit", "predict", "replay")
              if (subset := [r for r in rows if r["op"] == op])}
     emit("summary", cell=cell, parent=parent, workers=by_worker, aggregate=by_op,
-         common=common_cpu(fits, samples))
+         common=common_cpu(rows, samples, "fit"),
+         common_predict=common_cpu(rows, samples, "predict"))
     assert len(fits) == 8 and len(workers) == jobs and "predict" in by_op
     assert (parent["pid"] in workers) == (jobs == 1)
     assert all("fit" in ops and "predict" in ops for ops in by_worker.values())
