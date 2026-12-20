@@ -54,9 +54,9 @@ save_part() {
     echo "verified-upload $name"
 }
 envfile=runs/wave-$job.txt
-if [[ $job == evidence && -n ${4:-} ]]; then
+if [[ ( $job == evidence || $job == scale2-* ) && -n ${4:-} ]]; then
     [[ $4 =~ ^[a-z0-9-]+$ ]] || exit 64
-    envfile="runs/wave-evidence-$4.txt"
+    envfile="runs/wave-$job-$4.txt"
 fi
 test ! -e "$envfile"
 {

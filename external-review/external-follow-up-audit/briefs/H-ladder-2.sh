@@ -17,24 +17,34 @@ if [[ $job == scale2-early && ! -f "$out/controls.jsonl" ]]; then
     test "$(cat "$out/controls.status")" = 0
     test "$(wc -l < "$out/controls.jsonl")" = 15
     test -z "$(git -C "$root" status --porcelain)"
+else
+    git ls-files --error-unmatch -- "$out/controls.jsonl" "$out/controls.status" >/dev/null
+    test "$(cat "$out/controls.status")" = 0
+    test "$(wc -l < "$out/controls.jsonl")" = 15
+fi
+if [[ $job == scale2-early ]]; then
     echo "awaiting controls"
     for _ in {1..180}; do
         if test -e "$HOME/checked"; then break; fi
         sleep 5
     done
     test -e "$HOME/checked" || exit 75
-else
-    git ls-files --error-unmatch -- "$out/controls.jsonl" "$out/controls.status" >/dev/null
-    test "$(cat "$out/controls.status")" = 0
-    test "$(wc -l < "$out/controls.jsonl")" = 15
 fi
 validate() {
     "$py" -B - "$@" <<'PY'
-import sys
+import sys, json
 sys.path.insert(0,"probes/H1")
 import axis
 family, level, n, p = sys.argv[1:]
-axis.read(family, level, (int(n) // 1000, int(p)))
+coord = (int(n) // 1000, int(p))
+value = axis.read(family, level, coord)
+if value is not None:
+    file = axis.path(family, level, coord)
+    rows = list(map(json.loads, file.read_text().splitlines()))
+    pilot = json.loads(axis.path(family, level, axis.PILOT).read_text().splitlines()[0])
+    for field in ("versions","seed","cat","threads","affinity","n_jobs","n_folds","python","os"):
+        assert pilot[field] == rows[0][field], field
+    assert all(row["peak"] >= row["base"] for row in rows[1:-1])
 PY
 }
 for batch in "${batches[@]}"; do

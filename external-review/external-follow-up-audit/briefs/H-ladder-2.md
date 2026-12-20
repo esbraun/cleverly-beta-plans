@@ -210,7 +210,10 @@ coordinator checks all 15 control rows and both status and warning logs,
 release with `touch "$HOME/checked"` within 15 minutes. On a new worker
 use a pushed SHA with the identical frozen drivers and reviewed records.
 Continue past an existing failure only with explicit coordinator disposition.
-Check all existing records before dispatch. For follow-up assignments use
+Check all existing records before dispatch. For a replacement worker on the
+same assignment pass a new lowercase attempt tag as the fourth argument to
+short.sh to retain separate environment records. Require the same manual
+handshake before resuming an early batch with committed controls. For follow-up assignments use
 scale2-light-wide, scale2-learn-mid, scale2-learn-edge-n (first eight),
 scale2-learn-edge-p (last eight), or scale2-learn-joint. Any in-progress
 cell lasting 1,650 seconds also receives its own immutable snapshot in
