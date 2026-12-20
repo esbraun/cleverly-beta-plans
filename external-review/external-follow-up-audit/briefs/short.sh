@@ -122,7 +122,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-recovery || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-recovery || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -260,6 +260,7 @@ case "$job" in
         one f-memory runs/F-public-memory/check 480 probes/F/public_memory.py
         test "$(cat runs/F-public-memory/check.status)" = 0
         test -z "$(git -C "$root" status --porcelain)" ;;
+    rcomp-*) source probes/R/complements/run.sh ;;
     r-cluster-fold)
         one r-cluster-fold runs/R/cluster-fold 180 -I probes/R/cluster_fold.py
         test "$(cat runs/R/cluster-fold.status)" = 0
