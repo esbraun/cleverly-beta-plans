@@ -15,7 +15,9 @@ def measure(family, level, coord):
     k, p = coord
     if data is None:
         terminal = rows[-1]
-        emit("incomplete", file=file.name, n=1000*k, p=p, status=terminal.get("status"),
+        require(rows[0]["pin"] == axis.ladder.PIN, file)
+        status = "hold" if terminal["stage"]=="hold" else terminal["status"]
+        emit("incomplete", file=file.name, n=1000*k, p=p, status=status,
              reason=terminal.get("reason"), family=family, level=level)
         return None
     info = verify(cell)
@@ -25,6 +27,8 @@ def measure(family, level, coord):
     emit("cell", family=family, level=level, n=1000*k, p=p, **info,
          planned=[plan["min"],plan["max"]], exact=plan["exact"],
          made=[r["actual"] for r in reps], cold_s=summary["cold"],
+         increments=[r["delta"] for r in reps],
+         cold_learner_s=reps[0]["learner"], cold_overhead_s=reps[0]["overhead"],
          warm=summary["warm"], warm_overhead_s=[r["overhead"] for r in reps[1:]],
          max_delta=summary["max_delta"], peak_input=peak["input_equiv"],
          peak_baseline=peak["base"], peak_design_bytes=peak["design_bytes"],

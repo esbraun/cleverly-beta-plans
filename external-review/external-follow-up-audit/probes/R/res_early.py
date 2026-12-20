@@ -141,20 +141,22 @@ def log(stage, **values):
 
 def sample():
     with lock:
-        rss = pss = threads = children = 0
+        rss = pss = threads = children = max_vms = 0
         for p in [proc, *proc.children(recursive=True)]:
             try:
-                rss += p.memory_info().rss
+                info = p.memory_info()
+                rss += info.rss
+                max_vms = max(max_vms, info.vms)
                 threads += p.num_threads()
                 children += p.pid != proc.pid
                 with open(f"/proc/{p.pid}/smaps_rollup") as f:
                     pss += 1024 * next(int(v.split()[1]) for v in f if v.startswith("Pss:"))
             except (psutil.NoSuchProcess, FileNotFoundError, ProcessLookupError, StopIteration):
                 continue
-            except OSError as exc:
+            except OSError:
                 if p.is_running():
                     raise
-        values = dict(rss=rss, pss=pss, children=children, threads=threads,
+        values = dict(rss=rss, pss=pss, max_process_vms=max_vms, children=children, threads=threads,
                       shm=psutil.disk_usage("/dev/shm").used, available=psutil.virtual_memory().available)
         for key in (phase, "whole"):
             record = peaks.setdefault(key, values.copy())
@@ -475,13 +477,17 @@ def route():
             raise RuntimeError("missed stop")
         calls = learners.read_logs(str(logs))
         summary = learners.summarize_calls(calls, start, end)
-        log("fit", index=index, workers=len({v["pid"] for v in calls if start <= v["t0"] <= end}),
+        window = [v for v in calls if start <= v["t0"] <= end]
+        log("fit", index=index, workers=len({v["pid"] for v in window}), wall=end-start,
+            largest_learner_matrix=max((8*v["rows"]*v["cols"] for v in window), default=0),
+            widest_learner_input=max((v["cols"] for v in window), default=0),
             held=sample(), **summary)
         if not summary["fit_calls"]:
             raise RuntimeError("missing fit log")
         with stage(f"report{index}"):
             report = workload.report(result)
-        log("report", index=index, rows=len(report), text=str(report)[:3000])
+        log("report", index=index, rows=len(report), text=str(report)[:3000],
+            estimates=report.to_dict("records") if row in (150, 157) else None)
         if row == 160:
             log("rank", count=len(result.kept_fits),
                 entries=[(r.candidate, r.estimate.psi, r.adjusted_pvalue) for r in result.entries])
@@ -489,7 +495,7 @@ def route():
             raise RuntimeError("dictionary hook not reached")
         if row == 154 and not solves:
             raise RuntimeError("lasso hook not reached")
-        del result, report, calls
+        del result, report, calls, window
         learners.CALLS.clear()
         gc.collect()
 
