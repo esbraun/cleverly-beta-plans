@@ -1,0 +1,12 @@
+begin blip aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X165-F2 expect finite intervals, experimental support, bands starting at 40 clusters.
+source p04_blip_basics bd35a0a57c7ff4abe1cbbe4ba6df1795d1ae680b ((1, 14), (45, 50), (70, 70))
+band False finite SE True support ['experimental']
+clusters 10                                        FIT (0.1s) experimental
+band False finite SE True support ['experimental']
+39 simultaneous=True                               FIT (0.1s) experimental
+band True finite SE True support ['experimental']
+40 simultaneous=True                               FIT (0.1s) experimental
+band False finite SE True support ['experimental']
+40 simultaneous=False                              FIT (0.0s) experimental
+finished blip
