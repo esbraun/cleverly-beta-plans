@@ -1,0 +1,43 @@
+begin trim aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X164-F1 expect no trimmed replicate. Default and Markov gaps <=1e-10. At B=60 expect identical percentile results and retained draws.
+source p01_fast_bootstrap b1cfda3b3e9a90f9ddba891d08309fa31f6aea5b ((1, 16), (18, 21), (25, 115))
+source discrete_law_longitudinal_horizon bfba69c5c9d46b4ad6049e87b0d41046ea2e6740 all
+source longitudinal_horizon_plans 1139df6ad90b5f7e8395de9777d7ef5dd4cea350 all
+SDR control max |fast - refit| over 4 draws: 3.331e-16
+SDR ratio_trim=0.9 fast path not taken
+SDR markov_order=1 max |fast - refit| over 4 draws: 3.331e-16
+LTMLE control max |fast - refit| over 4 draws: 3.331e-16
+LTMLE ratio_trim=0.9 fast path not taken
+LTMLE markov_order=1 max |fast - refit| over 4 draws: 1.110e-16
+SDR ratio_trim=0.9, n_bootstrap=60: fast path
+                   estimand       psi  bootstrap_sd  bootstrap_range_lower  bootstrap_range_upper bootstrap_support bootstrap_interval
+0           ey_regimen[low]  0.597012      0.035440               0.541320               0.664882      experimental         percentile
+1          ey_regimen[high]  0.701433      0.048757               0.612398               0.797476      experimental         percentile
+2        ey_regimen[switch]  0.646926      0.063085               0.515254               0.745249      experimental         percentile
+3       ey_regimen[respond]  0.626420      0.032105               0.557560               0.672222      experimental         percentile
+4           ey_regimen[mix]  0.643938      0.016129               0.620441               0.677297      experimental         percentile
+5  ate_regimen[high vs low]  0.104421      0.057448              -0.003453               0.206268      experimental         percentile
+SDR materialized refit
+                   estimand       psi  bootstrap_sd  bootstrap_range_lower  bootstrap_range_upper bootstrap_support bootstrap_interval
+0           ey_regimen[low]  0.597012      0.035440               0.541320               0.664882      experimental         percentile
+1          ey_regimen[high]  0.701433      0.048757               0.612398               0.797476      experimental         percentile
+2        ey_regimen[switch]  0.646926      0.063085               0.515254               0.745249      experimental         percentile
+3       ey_regimen[respond]  0.626420      0.032105               0.557560               0.672222      experimental         percentile
+4           ey_regimen[mix]  0.643938      0.016129               0.620441               0.677297      experimental         percentile
+5  ate_regimen[high vs low]  0.104421      0.057448              -0.003453               0.206268      experimental         percentile
+n_failed 0 0
+draws max difference 0.0 keys 9 lengths [60]
+std_errors max difference 0.0 keys 9 lengths [60]
+SDR 0.9 fast False expected False
+mutation dropping trim, expect gap >1e-6 0.05643519601090852
+point gap 0.02845003011465619
+SDR 0.8 fast False expected False
+mutation dropping trim, expect gap >1e-6 0.06646366303003709
+point gap 0.027592226555839705
+LTMLE 0.9 fast False expected False
+mutation dropping trim, expect gap >1e-6 0.0513518758542878
+point gap 0.02807613548627441
+LTMLE 0.8 fast False expected False
+mutation dropping trim, expect gap >1e-6 0.0669565398291082
+point gap 0.029759830574330626
+finished trim
