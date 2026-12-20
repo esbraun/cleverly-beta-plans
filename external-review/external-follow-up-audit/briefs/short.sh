@@ -20,6 +20,7 @@ paths=(src)
 if [[ $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
 if [[ $job == verify-sampling ]]; then paths+=(tests/unit tests/studies); fi
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
+if [[ $job == a-narration ]]; then paths+=(tests/canonical/tmle3); fi
 if [[ $job == scope || $job == evidence || $job == support-* ]]; then
     git -C library sparse-checkout set --no-cone '/*' '!/*/' '/src/' '/docs/' '/tests/' \
         '!/tests/canonical/**/*.parquet' '!/tests/canonical/**/*.gz' \
@@ -37,7 +38,14 @@ export UV_PROJECT_ENVIRONMENT=$PWD/env
 py=$PWD/env/bin/python
 extras=(--extra dev)
 if [[ $job == scale* || $job == b2-* || $job == long-* || $job == rmain-x16[45]-* || $job == rmid-cat-* || $job == res-early-* ]]; then extras+=(--extra study); fi
-uv sync --project library --locked --python 3.13 "${extras[@]}"
+if [[ $job == a-narration ]]; then
+    uv venv --python 3.13 env
+    uv pip install -p "$py" -e 'library[dev,docs]' catboost lightgbm pyarrow polars
+    uv venv --python 3.13 wheel
+    uv pip install -p "$PWD/wheel/bin/python" 'cleverly[all]==0.2.11'
+else
+    uv sync --project library --locked --python 3.13 "${extras[@]}"
+fi
 timer=/usr/bin/time
 if ! test -x "$timer"; then
     apt-get download time
@@ -110,7 +118,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -142,6 +150,15 @@ case "$job" in
         one bounds-next-smoke runs/R-bounds/next-smoke 150 probes/R/bounds_next.py smoke "$2"
         test "$(cat runs/R-bounds/next-smoke.status)" = 0 ;;
     rmain-boundsnext-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/bounds_next_worker.py "$root" "$SECONDS" "$@" ;;
+    a-narration)
+        mkdir runs/A-narration
+        one narration-source runs/A-narration/source 360 -I probes/A/narration.py source "$2" "$root"
+        test -z "$(git -C "$root" status --porcelain)"
+        py="$HOME/work/wheel/bin/python"
+        one narration-wheel runs/A-narration/wheel 360 -I probes/A/narration.py wheel "$2" "$root"
+        test "$(cat runs/A-narration/source.status)" = 0
+        test "$(cat runs/A-narration/wheel.status)" = 0
+        test -z "$(git -C "$root" status --porcelain)" ;;
     f-node)
         mkdir runs/F-node
         one f-node runs/F-node/check 240 -I probes/F/node_check.py
