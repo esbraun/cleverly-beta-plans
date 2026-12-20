@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability_recovery.py", line 168, in <module>
+    a.main()
+    ~~~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 666, in main
+    preflight()
+    ~~~~~~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 135, in preflight
+    emit("identity", revision=REV, mode=MODE, pin=PIN, install=KIND, package=PKG.parts[-2:],
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         checkout_guides=guides,
+         ^^^^^^^^^^^^^^^^^^^^^^^
+         source_files=files, guard="tripped on sentinel", threads=threads, seed=SEED,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         hash=BASE_HASH, changed_hash=identity(changed), n=len(BASE), python=platform.python_version(),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         versions={k: metadata.version(k) for k in ("cleverly", "numpy", "pandas", "scipy", "scikit-learn")})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability_recovery.py", line 147, in emit
+    assert data[key] == prior[0][key]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
