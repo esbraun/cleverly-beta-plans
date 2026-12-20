@@ -273,6 +273,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 287 | X304 [Distinguish gamma values in summaries](rows/X304/scope.md) | S3 EFA-121 fix queued | none | Compare boundary rows. |
 | 288 | X305 [Show distinct support bounds](rows/X305/scope.md) | S4 EFA-122 fix queued | none | Check rounding. |
 | 289 | X306 [Correct the LTMLE cost promise](rows/X306/scope.md) | S3 EFA-123 docs queued | none | Check pricing. |
+| 290 | RELEASE-0.2.12 PyPI release | holds for X151 | release thread | see progress.md |
 
 ## Study queue
 
@@ -289,7 +290,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X307**, **F44**, **Fix-22**, queue **84**, row order **290**. Take the next one and bump
+Next free: **X307**, **F44**, **Fix-22**, queue **84**, row order **291**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
