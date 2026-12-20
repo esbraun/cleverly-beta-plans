@@ -10,6 +10,16 @@ refutation and plotting ladders. Do not re-enter these build times there, repeat
 H cells here or use a related unit test as a historical result. No registered
 studies, PyPI run, or library writes.
 
+## Review amendments
+
+The X176 p02 fits now supply `Runtime(random_state=0)` for the otherwise
+unseeded cross-fitting. Both X178 sensitivity variants use random_state=0
+and retain the original unmodified default assessment separately.
+Inspect every item status. X177 f4k reports each call's full wall time
+and reference. Its internal hook times accumulate across calls.
+Use the distinct late_measure hook in X181 to avoid the archived helper's
+own measure function. These amendments precede all collection.
+
 ## GCP assignment
 
 Use one unused private Linux worker with 8 vCPUs, 32 GiB RAM and a two-hour

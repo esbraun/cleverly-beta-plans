@@ -129,7 +129,7 @@ def run(name, args=(), changes=()):
     for old, new in changes:
         source = adapt(source, old, new)
     sys.argv = [file, *map(str, args)]
-    namespace = dict(__name__="__main__", __file__=file, measure=measure, log=log)
+    namespace = dict(__name__="__main__", __file__=file, measure=measure, late_measure=measure, log=log)
     log("archive", name=name, args=args, edits=[a for a, _ in changes])
     exec(compile(source, file, "exec"), namespace)
     return namespace
@@ -247,12 +247,14 @@ def dr():
         # Only the sensitivity portion of the battery. An unrestricted diagnostics
         # battery would introduce independent default-library and drift replays.
         flag = task == "drplus"
-        edits = [('rep = res.assess()', f'rep = measure("sensitivity", lambda: res.sensitivity.run_all(include_refits={flag}))'),
+        edits = [('rep = res.assess()', f'rep = measure("sensitivity", lambda: res.sensitivity.run_all(include_refits={flag}, random_state=0))'),
                  ("assess() with no flags made", f"sensitivity.run_all(include_refits={flag}) made"),
                  ('print("assess header:", str(rep.summary()).splitlines()[2:4])', ''),
                  ('r2 = compositions.fit(base, learners.learner_set("L0"), n=1500)', ''),
                  ('b = len(fits()); r2.sensitivity.evalue(); print("TMLE fit: E-value made", len(fits()) - b, "fit calls")', '')]
     env = run("dr", changes=edits)
+    if task != "dr":
+        log("items", statuses=[(x.name, x.status, x.detail) for x in env["rep"].items])
     log("cache", entries=[(e.operation, e.evictable) for e in env["res"].assessment_cache.info()
                           if "evalue" in e.operation])
 
@@ -318,7 +320,10 @@ def sensitivity():
         run("lp", ("2000x" + task[2:],))
         return
     raw_l0()
-    edits = [('out = fn()', 'out = measure(name, fn)')]
+    edits = [('out = fn()', 'out = measure(name, fn)'),
+             ('from cleverly.methods import CrossFitting, ModelSpec, TMLEMethod, Targeting',
+              'from cleverly.methods import CrossFitting, ModelSpec, TMLEMethod, Targeting, Runtime'),
+             ('TMLEMethod(models=models,', 'TMLEMethod(runtime=Runtime(random_state=0), models=models,')]
     if task == "complete":
         edits.append(("missing_outcome=missing", "missing_outcome=False"))
     args = (3000, 100, "continuous", "L0", "marginal_g2") if task == "gamma" else (
@@ -337,6 +342,7 @@ def redraw():
         run("redraw", (1,), [("100_000, 11", "10_000, 11"), ("range(3)", "range(1)")])
     else:
         changes = [] if task == "arms" else [("((3,2),(5,2))", "((5,2),)")]
+        changes.append(('print(f"K={K}', 'print(f"reference={b.reference} seconds={dt} K={K}'))
         run("arms", changes=changes)
 
 
@@ -372,7 +378,7 @@ def main():
     elif task in ("long", "split"):
         raw_l0()
         run("plot", ("long" if task == "long" else "long_balance_split", 10000, 100),
-            [('fig = fn()', 'fig = measure(tag, fn)'), ('r = fn()', 'r = measure("fit", fn)')])
+            [('fig = fn()', 'fig = late_measure(tag, fn)'), ('r = fn()', 'r = late_measure("fit", fn)')])
     else:
         raise ValueError(task)
 
