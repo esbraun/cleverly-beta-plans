@@ -196,7 +196,11 @@ All 50 queued. Next X234, order 217. Check current plans main first.
   [Independent challenge](reviews/X158-refute.md) retains one candidate issue,
   historical W1 violates the uniform density bound. Require independent
   recount and separate appraisal of [the bounded design](R-dose-support.md).
-  No new study released.
+  No pilot released. [Deterministic plan](briefs/R-dose-support-plan.md)
+  cleared at 7bcea8c444b22f48fb22ebd8922e0d855a116f6a. Require 37 events.
+  [Contrast](reviews/X158-contrast.md) at bee4651aa5d has a direct alarm
+  at index 10, 3,750/4,000, and requires targets=7,12 in one 4R only after
+  separate release. Milder underway. Check full main before release.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - See the [primary-source estimator derivations](H-theory.md). The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
@@ -287,8 +291,10 @@ All 50 queued. Next X234, order 217. Check current plans main first.
   Released q05-b only, same SHA, 200:400, two hours, started 21:49 Pacific.
   Completed 2ba51d4e1fd, 200 matched hashes, zero flags, peak 3,266,384
   KiB, 664 and 659 s fit windows, 37 packets verified, worker removed.
-  Released q05-c, 400:600, same SHA, started 22:15 Pacific. Hold q05-d
-  and all twin ranges until the previous range verifies.
+  q05-c 400:600 completed at 1b1b4a7acf9 with 200 matched hashes, no flags,
+  32 packets, peak 3,329,264 KiB and windows 573 and 553 s. VM and disk removed.
+  q05-d 600:800 started 22:37 Pacific at the same SHA. Hold all twin
+  ranges until the previous range verifies.
   Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
   at 0390efa74a0c731b1832f2aefd92ae5638c79467.
@@ -306,9 +312,11 @@ All 50 queued. Next X234, order 217. Check current plans main first.
   passed, zero supported issues. Cleared for separate no-fit smoke only
   at 3f6a1982935a95c7089f04b625dfbce7946704ca.
   Smoke c754b87f68f passed, fits=0, released=false, both packets
-  verified and worker and disk removed. No production release.
-  Require independent gate review and a separate JSON approval with
-  verified transcript and revision pins per [protocol](briefs/R-bounds-prospective.md).
+  verified and worker and disk removed. Independent gate review approved history and main. Frozen
+  [release](briefs/R-bounds-next-release.json) 079cee0bfbed8764e76a25c87eb3ca2b9b3052aa
+  pins both packets and retains the failed original gate. Two hours each,
+  6700 84 per [protocol](briefs/R-bounds-prospective.md). No confirmation
+  without a separately verified and approved trigger.
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
   Two verified backups, worker and disk removed. Keep both variance misses
@@ -354,8 +362,11 @@ released as support-scope-next at 2bef0129a72411107793d8d12c3645bf6ee461e7.
 Failed in the synthetic size check before writing tables. Both backups at
 ee179628445 verified, VM and disk removed. The reviewed support-scope-fixed
 recovery at 6df5cb86f5bd5524dc311610e3286f25187f3208 changes only the missing R
-in that fixture. Fresh execution paths. Inspect all five tables, join exceptions
-and controls. [New E pilot](briefs/E-stress-plus-pilot.md)
+in that fixture. Recovery d8460910cf8 delivered all five tables, passed 15 controls, three
+packets verified, VM and disk removed. Resolve the 72 missing declaration
+interfaces, 77 rows without a linked fit or case and five unmatched
+studies before interpreting the tables. [C auxiliary checks](briefs/C-auxiliary.md)
+at fe5f6d034ebe9c42f833c966f98e786886b1ca2c pending independent review. [New E pilot](briefs/E-stress-plus-pilot.md)
 released at fecf373d55ba5f71f7bef21ad6962b082fc4e462. Result a0c4be4215c,
 75 records, all 64 regular and seven boundary checks completed. Both packets
 verified, worker and disk removed. Independent review cleared the
