@@ -395,9 +395,9 @@ Run `../efa-env/Scripts/python.exe -B external-review/external-follow-up-audit/p
 
 **What is wrong.** When very few people decline the second treatment after taking the first, the model can give overly precise intervals for both the first treatment's effect and its interaction with the second. The shortfall persists in a separate experiment in which all nuisance means have the specified form. Every issued interval read `supported` with a learner-rate caveat. No fit warned about the weak cell. Only about 7 in 10,000 ordinary samples under either extreme law would issue an interval.
 
-**Why it is wrong.** The fit checks a residual identification ratio for its warning. A rare cell can pass that check and barely clear the information minimum. The published [five-fold results](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/structural-dynamic-effects.md#L302-L325) already include coverage as low as .934. Their decision rule allowed a 99% interval inside [.92,.98]. The closest cases tested one second-node coefficient with the opposite rare level or a different stratum. This residual risk extends to the first blip and is missing beside the issued intervals.
+**Why it is wrong.** The fit checks a residual identification ratio for its warning. Line 3461 computes `ratio = np.where(denominator > 0.0, numerator / denominator, np.nan)`. A rare cell can pass that check and barely clear the information minimum. The published [five-fold results](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/structural-dynamic-effects.md#L302-L325) already include coverage as low as .934. Their decision rule allowed a 99% interval inside [.92,.98]. The closest cases tested one second-node coefficient with the opposite rare level or a different stratum. This residual risk extends to the first blip and is missing beside the issued intervals.
 
-**Reproduction with correctly specified nuisance means.** The [prospective design](external-follow-up-audit/R-sn-correct.md) uses binary W, treatment probabilities .25 or .75 by W at the first decision and .5 or .998971699 at the second by first treatment. For n=2,000 the sampler draws from the original law conditional on at least six people taking the first treatment and declining the second. Issuance requires this event, so conditional coverage among issued intervals needs no reweighting. [Derivation, truth and seeds](external-follow-up-audit/R-sn-main-results.md) and [worker commands](external-follow-up-audit/briefs/R-sn-main.md) specify separate checkouts.
+**Reproduction.** With correctly specified nuisance means, the [prospective design](external-follow-up-audit/R-sn-correct.md) uses binary W, treatment probabilities .25 or .75 by W at the first decision and .5 or .998971699 at the second by first treatment. For n=2,000 the sampler draws from the original law conditional on at least six people taking the first treatment and declining the second. Issuance requires this event, so conditional coverage among issued intervals needs no reweighting. [Derivation, truth and seeds](external-follow-up-audit/R-sn-main-results.md) and [worker commands](external-follow-up-audit/briefs/R-sn-main.md) specify separate checkouts.
 
 The first tail draw illustrates the call in [the worker](external-follow-up-audit/probes/R/sn_main.py#L37-L86). The remaining draws increment both seeds by the trial index. Only the full experiment estimates coverage.
 
@@ -884,13 +884,17 @@ print(fit.summary(), fit.to_frame())
 
 **What a user sees.** On [separate fixed examples](external-follow-up-audit/runs/E-plus-display/display.jsonl#L2-L6), both printed summaries warn of overly narrow intervals and suggest cross-fitting. Without known outcome bounds this alternative is unavailable. The exported estimates retain support without the caution. The estimate's rate condition does not describe this width effect. The S1 assessment concerns the supported interval and its unqualified export. The summary does warn.
 
-**Impact and suggested fix.** A user can exclude scientifically important values too often. Qualify support by the evidence for high-dimensional in-sample inference and carry the caution through exported results. Recommend only alternatives available for the outcome scale.
+**Impact.** A user can exclude scientifically important values too often.
+
+**Suggested fix.** Qualify support by the evidence for high-dimensional in-sample inference and carry the caution through exported results. Recommend only alternatives available for the outcome scale.
 
 **Review.** [Complete measurements](external-follow-up-audit/E-stress-plus-main-results.md), [independent challenge](external-follow-up-audit/reviews/E-plus-challenge.md) and [no-fit recount](external-follow-up-audit/runs/E-plus-main/recount.jsonl). The recount agreed on all 251 records, including all controls. Only the 25-covariate comparison triggered a fresh sample.
 
 **Separate confirmation at 25 covariates.** At the first stage, 4,704/5,000 covered (.9408, MCSE .00334). Its lower-tail probability .001970 met the [confirmation rule](external-follow-up-audit/briefs/E-plus-confirm.md). On the [independent sample](external-follow-up-audit/runs/E-plus-confirm/read.jsonl) 18,798/20,000 covered (.9399, MCSE .00168, exact 99% interval .93544–.94415). All 20,000 were supported and issued. No Python warning was recorded. The exact lower-tail probability under .95 was 1.0753 × 10⁻¹⁰, below .001. The RMS reported SE was .9593 times the empirical SD. The [review](external-follow-up-audit/reviews/E-plus-confirm-challenge.md) keeps this smaller shortfall separate from the four direct alarms. An [independent GCP recount](external-follow-up-audit/runs/E-plus-confirm/recount.jsonl) matched all 16 reader records and checked both sides of the 18,902-hit decision cutoff. The stages were kept separate and the bias decision was confined to stage one.
 
 The [fixed replay](external-follow-up-audit/reviews/R-serious-result.md) matched the archived first draw and confirmed the distinction between the printed warning and the export.
+
+**Related.** None in the earlier audits for this width comparison. EFA-001 concerns rare outcomes. EFA-064 covers the printed advice.
 
 ---
 
@@ -919,11 +923,15 @@ print(fit["ate"].support, fit["ate"].ci, fit.summary())
 
 **What a user sees.** The [fixed site rendering](external-follow-up-audit/runs/E-plus-display/display.jsonl#L9) explains t widening. The limits disclose that the [licensing study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/clustered-few-cluster-tmle.md) used 2–18 rows per site and a rerun is pending. The [technical reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L793-L820) emphasizes imbalance. Those limits do not warn that rare response patterns may be entirely absent even with over 1,000 patients.
 
-**Impact and suggested fix.** Analysts may overstate precision for the effect across a population of sites. Qualify the support claim and validate the interval across distributions of site-level effect heterogeneity. Preserve the existing size caveats. These experiments identify no replacement numerical floor.
+**Impact.** Analysts may overstate precision for the effect across a population of sites.
+
+**Suggested fix.** Qualify the support claim and validate the interval across distributions of site-level effect heterogeneity. Preserve the existing size caveats. These experiments identify no replacement numerical floor.
 
 **Review.** The [study report](external-follow-up-audit/E-stress-plus-main-results.md), [independent challenge](external-follow-up-audit/reviews/E-plus-challenge.md) and [recount](external-follow-up-audit/runs/E-plus-main/recount.jsonl) distinguish this failure from cluster-level treatment assignment and dominant-cluster defects. No additional site sample was triggered.
 
 The [fixed replay](external-follow-up-audit/reviews/R-serious-result.md) matched the first draw, including the few-cluster explanation. Its interval covers .06. The coverage decision uses the registered study.
+
+**Related.** X182-F13 and X182-F14 concern cluster size and count. X150-F5 concerns a dominant cluster and X151-F6 concerns cluster-level assignment. Here treatment was randomized by patient.
 
 ---
 
@@ -2643,6 +2651,8 @@ git grep -n 'mar_q_wrong_pi_slow' -- tests/canonical/drtmle_one_wrong/properties
 
 **Suggested fix.** Keep the positive citation and describe the other study separately with its control and diagnostic roles.
 
+**Related.** X182-F2 concerned missing study cells. Here the cited cells exist, but their roles differ.
+
 ---
 
 ### EFA-052: A binary missing-outcome result inherits the wrong three-arm coverage figure
@@ -2671,6 +2681,8 @@ git show HEAD:tests/canonical/drtmle_composite/performance-tests.csv | sed -n '1
 
 **Suggested fix.** Key the disposition and numerical limit to the measured scenario and arm, keep the failure visible and check the displayed numbers against that artifact.
 
+**Related.** X182-F2 concerned missing study cells. Here the measurement exists and appears on the wrong row. See also EFA-060.
+
 ---
 
 ### EFA-053: The DR-TMLE results table disagrees with the measurements it cites
@@ -2684,6 +2696,8 @@ git show HEAD:tests/canonical/drtmle_composite/performance-tests.csv | sed -n '1
 
 **What is wrong.** The page says the second table checks the numbers in the first against committed results. The two tables give different coverage and standard error diagnostics for the same studies.
 
+**Why it is wrong.** The committed [property cells](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle_one_wrong/properties.csv) agree with the detailed table, including the [arm-0 value](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance.md#L186). Rounding at the printed precision cannot reconcile these differences. This compares the same archived draws across surfaces, with no new simulation.
+
 **Reproduction.** Compare the two sections at the pinned source with
 
 ```bash
@@ -2696,11 +2710,11 @@ git grep -nE 'q_wrong_g_(known__ate__valid|glm_cf__ate__conservative)|mar_q_wron
 | Cross-fitted GLM, ATE, 3,000 draws | SE ratio 1.1908, 99% limits 1.1537–1.2304, coverage .9820 | 1.1822, 1.1457–1.2217, .9813 |
 | Missing outcome control, arm 0, 1,000 draws | coverage .920 | .922 |
 
-**Why it is wrong.** The committed [property cells](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle_one_wrong/properties.csv) agree with the detailed table, including the [arm-0 value](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance.md#L186). Rounding at the printed precision cannot reconcile these differences. This compares the same archived draws across surfaces, with no new simulation.
-
 **Impact.** Readers quoting the effect of estimating the treatment mechanism get different numerical results depending on which table they use. The conservative interpretation and the failed-model control's direction survive these corrections.
 
 **Suggested fix.** Source both displays from the same keyed properties and verify each quoted number at its displayed precision.
+
+**Related.** None in the earlier audits. EFA-051 concerns how the same study is cited.
 
 ---
 
@@ -2711,9 +2725,11 @@ git grep -nE 'q_wrong_g_(known__ate__valid|glm_cf__ate__conservative)|mar_q_wron
 - **Lens:** seam
 - **Area:** DOCS
 - **Component:** Case-control TMLE with known prevalence
-- **Location:** Under docs/technical-reference, see evidence.md:105–108, point-treatment-tmle.md:834–838 and method-evidence/case-control-known-prevalence.md:137–150,198–206 and its -small.md companion:41–45,74–76.
+- **Location:** In `docs/technical-reference/`, see “Where the repeated-sampling evidence lives” in `evidence.md:105–108`, “Two-phase and case-control samples” in `point-treatment-tmle.md:834–838` and “Result” and “Measured values” in `method-evidence/case-control-known-prevalence.md:137–150,198–206` and its `-small.md` companion at lines 41–45 and 74–76.
 
-**What is wrong.** The overview says the studies “pass every primary row and property cell”. The reference gives 52 property passes. The small study reports 12 primary passes. Those counts describe earlier runs. Several rows labeled as extrema also refer to the wrong cells.
+**What is wrong.** The overview says the studies “pass every primary row and property cell”. The reference gives 52 property passes. The small study reports 12 primary passes.
+
+**Why it is wrong.** Those counts describe earlier runs. The current artifacts record exceptions in both studies. Several rows labeled as extrema also refer to the wrong cells.
 
 **Reproduction.** At the library root run the [full deterministic recount and history check](external-follow-up-audit/reviews/case-control-docs.md) or the following minimal check.
 
@@ -2727,7 +2743,11 @@ for suffix, table in [("", "performance-tests"), ("", "properties"), ("_small", 
 
 **Observed and expected.** All 12 large primary checks passed. Only 49/52 scored properties passed, including all 40 controls. The eight additional diagnostics have no gate. In Design II the SE-ratio upper limits for ATE, treated mean and log RR were 1.0805, 1.0710 and 1.0828 against 1.07. Their point estimates were inside the band. At 500 cases, 11/12 passed. The log RR upper limit of 1.2149 exceeded 1.20. The registered exceptions and limits correctly describe conservative inference. The 500-case study licenses no configuration.
 
-**Impact and suggested fix.** Readers may miss known precision limitations. Regenerate the summary, companion, extrema and parallel study descriptions from all current rows by role. Date any retained historical results. X151-F5 addresses the intervals themselves.
+**Impact.** Readers may miss known precision limitations.
+
+**Suggested fix.** Regenerate the summary, companion, extrema and parallel study descriptions from all current rows by role. Date any retained historical results.
+
+**Related.** The registry assigns the conservative intervals after the sparse-arm correction to X151-F5.
 
 ---
 
@@ -2738,9 +2758,11 @@ for suffix, table in [("", "performance-tests"), ("", "properties"), ("_small", 
 - **Lens:** seam
 - **Area:** DOCS
 - **Component:** Case-control TMLE with known prevalence
-- **Location:** docs/technical-reference/method-evidence/case-control-known-prevalence.md:3–9 compared with point-treatment-tmle.md:746–749,765–768 and src/cleverly/estimators/two_phase.py:594–628.
+- **Location:** Introduction to “The case-control TMLE with a known prevalence” in `docs/technical-reference/method-evidence/case-control-known-prevalence.md:3–9`, compared with “Two-phase and case-control samples” in `point-treatment-tmle.md:746–749,765–768`. For matched controls, `src/cleverly/estimators/two_phase.py:594–628` uses `(1.0 - q) / (q * controls[sets])` before normalization.
 
-**What is wrong.** The study describes the weight of each control and omits the case weight. In the convention of [van der Laan (2008), Definition 1](https://www.degruyterbrill.com/document/doi/10.2202/1557-4679.1114/pdf?licenseType=free#page=12), write q for prevalence, p for prevalence within the matching stratum and J for controls per case. With case weight q, the per-control weight is (1−q)/J for independent controls and q(1−p)/(pJ) for matched controls. The introduction prints q/((1−q)J) and q(1−p)/p respectively.
+**What is wrong.** The study describes the weight of each control and omits the case weight.
+
+**Why it is wrong.** In the convention of [van der Laan (2008), Definition 1](https://www.degruyterbrill.com/document/doi/10.2202/1557-4679.1114/pdf?licenseType=free#page=12), write q for prevalence, p for prevalence within the matching stratum and J for controls per case. With case weight q, the per-control weight is (1−q)/J for independent controls and q(1−p)/(pJ) for matched controls. The introduction prints q/((1−q)J) and q(1−p)/p respectively.
 
 **Reproduction.** Compare the weighted case share at the same normalization.
 
@@ -2753,7 +2775,11 @@ for J, expected, printed in [(3, (1-q)/3, q/((1-q)*3)), (2, q*(1-p)/(p*2), q*(1-
 
 **Observed and expected.** The reference gives 1/10 and 1/5. The introduction gives 9/19 and 1/9. A common rescaling preserves the shares. For fixed J one could choose different case weights to recover them, but those weights appear neither here nor in the cited convention. The [independent source and implementation check](external-follow-up-audit/reviews/case-control-docs.md) verifies the package calculation and the matched-set interpretation.
 
-**Impact and suggested fix.** A reader reproducing the method by hand can change the implied population. Give both case and per-control weights on one scale and explain the final mean-one normalization. The package constructs its own weights. This finding concerns the written recipe.
+**Impact.** A reader reproducing the method by hand can change the implied population. The package constructs its own weights. This finding concerns the written recipe.
+
+**Suggested fix.** Give both case and per-control weights on one scale and explain the final mean-one normalization.
+
+**Related.** None in the earlier audits. EFA-058 concerns the reported study results.
 
 ---
 
@@ -2778,7 +2804,11 @@ for J, expected, printed in [(3, (1-q)/3, q/((1-q)*3)), (2, q*(1-p)/(p*2), q*(1-
 | Continuous property | 0.098924 [0.082437, 0.115167] | Absent | Present |
 | Continuous primary | 0.098785 [0.082359, 0.114968] | Absent | Present |
 
-**Impact and suggested fix.** Analysts can miss a limitation in six-level analyses or attribute it to a different intervention. Route both the disposition and the numerical limit to the categorical configuration. Test both keys while preserving the independent continuous policy-variance caveat. These observations establish a labeling error only.
+**Impact.** Analysts can miss a limitation in six-level analyses or attribute it to a different intervention. These observations establish a labeling error only.
+
+**Suggested fix.** Route both the disposition and the numerical limit to the categorical configuration. Test both keys while preserving the independent continuous policy-variance caveat.
+
+**Related.** X182-F2 concerned missing study cells. Here the categorical measurement exists. EFA-052 describes a similar mapping error.
 
 ---
 
@@ -2950,13 +2980,19 @@ The adjusted arm means round to 0.542 and 0.595 in both printed adjustment summa
 - **Component:** Continuous point TMLE in-sample summaries, short and full
 - **Location:** `src/cleverly/estimators/_point_summary.py:773–783` adds `in_sample_flexible`. The [message](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_summary/vocabulary.py#L648-L652) suggests “cross-fitting (cross_fit=True, or CrossFitting() in a study method)” without the requirement in `estimators/tmle.py:6051–6089`.
 
-**What is wrong.** The printed advice follows a useful warning about narrow intervals. On this unbounded Gaussian outcome, the option named in the warning cannot be used. The [quickstart](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#L297-L306) explains the need for known support. Taking extrema from all observed outcomes would use held-out rows to set each fold's scale.
+**What is wrong.** The printed advice follows a useful warning about narrow intervals. On this unbounded Gaussian outcome, the option named in the warning cannot be used.
+
+**Why it is wrong.** The [quickstart](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#L297-L306) explains the need for known support. Taking extrema from all observed outcomes would use held-out rows to set each fold's scale.
 
 **Reproduction.** Run `python -B -I probes/E/plus_guide.py d3d163d4713a3d089aa17b710da72e0d8d433e53` at that audit revision with the library installed. The [minimal public calls](external-follow-up-audit/E-plus-guide-results.md#reproduction-and-integrity) use the w25 fixture at stage zero, index 712713, with fit seed 3971449926, 500 observations and 25 predictors.
 
 **Expected and observed.** The message should state the bound requirement when suggesting this option. On the [same original data](external-follow-up-audit/runs/E-plus-guide/guide.jsonl#L2-L3) the in-sample result reads supported, with the advice in both summaries. Changing only `cross_fit` raises `CapabilityError` naming `q_bounds`. The refusal correctly directs a user without known support back to in-sample fitting. For a [bounded control](external-follow-up-audit/runs/E-plus-guide/guide.jsonl#L4-L6) with outcome 0.5 + arctan(Y)/π and declared bounds (0,1), the in-sample result is experimental and switching to cross-fitting succeeds with ten folds. Omitting only the declaration restores the refusal. This control changes the estimand and tests the prerequisite only.
 
-**Impact and suggested fix.** A user acting on the interval warning can end up back at the fit that prompted it. Keep the warning and explain when cross-fitting is available. Distinguish bounds known in advance from empirical extrema. X150-F7 concerned the pre-fit methods table, and EFA-054 concerns coverage and the exported interval.
+**Impact.** A user acting on the interval warning can end up back at the fit that prompted it.
+
+**Suggested fix.** Keep the warning and explain when cross-fitting is available. Distinguish bounds known in advance from empirical extrema.
+
+**Related.** X150-F7 concerned the pre-fit methods table, and EFA-054 concerns coverage and the exported interval.
 
 ---
 
@@ -4243,14 +4279,24 @@ The [independent comparison](external-follow-up-audit/reviews/D-guard-review.md)
 - **Confidence:** confirmed
 - **Lens:** seam
 - **Area:** LONG
+- **Component:** Longitudinal treatment, fixed continuous regimens
+- **Location:** [Methods, learners, and cross-fitting](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/methods-learners.md#L11-L13) promises a reason for each method that cannot fit. [Capabilities, Why a request can be refused](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/capabilities.md#L193-L209) says the record is available before fitting. `src/cleverly/study.py:8529–8556,8562–8566,8581–8608` uses `return True, None, True, None, ipsi, ipsi_reason` for ordinary non-tilt regimens without checking the fixed continuous assignment. `longitudinal/regimen.py:1964–2007,2051–2063` later rejects it.
 
-[Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+**What is wrong.** The catalog offers five methods that refuse the declared fixed continuous regimen.
 
-- **Location** [Methods, learners, and cross-fitting](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/methods-learners.md#L11-L13) promises a reason for each method that cannot fit. [Capabilities, Why a request can be refused](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/capabilities.md#L193-L209) says the record is available before fitting. `src/cleverly/study.py:8529–8556,8562–8566,8581–8608` returns `True, None` for ordinary non-tilt regimens without checking the fixed continuous assignment. `longitudinal/regimen.py:1964–2007,2051–2063` later rejects it.
-- **Reproduction** Map 56. Use `LongitudinalTreatment(outcome="Y", treatment=("d","d2"), continuous_treatment=("d","d2"), baseline=("u","v"), time_varying=((),("L",)))` and `RegimeContrast({"low": (1.4,1.4), "high": (2.6,2.6)}, reference="low")`. TMLE, SDR, IPSI, g-computation and IPW each list true, no condition, no refusal. All five then raise `CapabilityError(different_estimand)` naming low and d. Parametric g-formula gives four fits as described at `longitudinal-estimators.md:473–477`. The binary fixed contrast at 51 is a positive control.
-- **Why and impact** The same declaration already rules these five routes out. Switching to a modified policy changes the question, as the error itself says. A reader choosing a method from the table can miss the usable fixed-dose option. The refusal is appropriate. No silent change or wrong fitted answer was observed.
-- **Other design gates** Lines 42–43 report all five ordinary arm methods on two-phase and case-control ATE. Only TMLE plans, 70 and 20 fits respectively, or 7 and 2 in sample. The other four raise `implementation_gap`, X7, at `estimators/two_phase.py:140–145` as documented in `scope-and-refusals.md:107`. [X147-F8](library-audit-2026-12-06/findings/X147-F8.md) already records six of these cases, across C-TMLE, DR and adaptive IPTW. Riesz extends the same problem to two more. Line 49 adds adaptive IPTW under BRR. `study.py:8485–8506` accepts the arm target and `inference/replicate.py:222` redirects to a TMLE. These are related availability failures. They have no connection to the X151 sparse-arm coverage problem.
-- **Suggested fix** Reuse the deterministic design and regimen gates in the catalog, retaining the method that accepts a fixed dose and exposing the other methods' existing records. Keep X147-F8's old sampling cases as residuals.
+**Why it is wrong.** The same declaration already rules these five routes out. Switching to a modified policy changes the question, as the error itself says.
+
+**Reproduction.** [Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+
+Map 56. Use `LongitudinalTreatment(outcome="Y", treatment=("d","d2"), continuous_treatment=("d","d2"), baseline=("u","v"), time_varying=((),("L",)))` and `RegimeContrast({"low": (1.4,1.4), "high": (2.6,2.6)}, reference="low")`. TMLE, SDR, IPSI, g-computation and IPW each list true, no condition, no refusal. All five then raise `CapabilityError(different_estimand)` naming low and d. Parametric g-formula gives four fits as described at `longitudinal-estimators.md:473–477`. The binary fixed contrast at 51 is a positive control.
+
+**Impact.** A reader choosing a method from the table can miss the usable fixed-dose option. The refusal is appropriate. No silent change or wrong fitted answer was observed.
+
+**Other design gates.** Lines 42–43 report all five ordinary arm methods on two-phase and case-control ATE. Only TMLE plans, 70 and 20 fits respectively, or 7 and 2 in sample. The other four raise `implementation_gap`, X7, at `estimators/two_phase.py:140–145` as documented in `scope-and-refusals.md:107`. [X147-F8](library-audit-2026-12-06/findings/X147-F8.md) already records six of these cases, across C-TMLE, DR and adaptive IPTW. Riesz extends the same problem to two more. Line 49 adds adaptive IPTW under BRR. `study.py:8485–8506` accepts the arm target and `inference/replicate.py:222` redirects to a TMLE. These are related availability failures. They have no connection to the X151 sparse-arm coverage problem.
+
+**Suggested fix.** Reuse the deterministic design and regimen gates in the catalog, retaining the method that accepts a fixed dose and exposing the other methods' existing records.
+
+**Related.** The sampling cases from X147-F8 remain unresolved for the three methods listed above.
 
 ---
 
@@ -4260,15 +4306,28 @@ The [independent comparison](external-follow-up-audit/reviews/D-guard-review.md)
 - **Confidence:** confirmed
 - **Lens:** seam
 - **Area:** RESULT
+- **Component:** MethodAvailability.only and default planning
+- **Location:** [MethodAvailability](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/methods.py#L340-L358) defines `only` as the needed setting and says “None when the default fits.” `study.py:7934–7939` allows a particular configuration to refuse. The gap here concerns the default and an already declared condition. `study.py:8043–8059,8073–8116` handles separable competitors and scale for three point engines, then constructs `MethodAvailability("tmle", tmle, tmle_reason, only=scale_needed if tmle else None)`. It omits the separable requirement.
 
-[Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+**What is wrong.** The catalog leaves `only` empty for methods whose defaults refuse.
 
-- **Location** [MethodAvailability](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/methods.py#L340-L358) defines `only` as the needed setting and says “None when the default fits.” `study.py:7934–7939` allows a particular configuration to refuse. The gap here concerns the default and an already declared condition. `study.py:8043–8059,8073–8116` handles separable competitors and scale for three point engines, then constructs `MethodAvailability("tmle", tmle, tmle_reason, only=scale_needed if tmle else None)`. It omits the separable requirement.
-- **Reproduction** Line 66 uses `TimeToEvent(time="t", event="event", treatment="A", baseline=("u","v"), grid=(1,2,3,4), causes={1:"relapse",2:"death"})` and a contrast between never (0) and `cleverly.longitudinal.Separable(arms={"relapse":1,"death":0}, first="death")` at horizon 4. Only TMLE is listed available, with no setting. Its default redirects to hazard targeting. The same effect with `survival_model="hazard", targeting="one_step"` returns an exact 90-fit plan. [Separable effects](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/survival-competing-events.md#L91-L96) and `longitudinal/separable.py:136–153` name this route.
-- **Second paired example** Line 45 on the frame with Y missing when D is zero, continuous d and `missingness="D"`, uses `ModifiedTreatmentPolicyEffect((Shift(0.,cap=None), Shift(.17,cap=2.7)))`. TMLE lists no condition and refuses under X53. `cross_fit=False` plans four fits. Both Riesz paths plan, 40 analytic and 730 direct. This confirms the actual X53 boundary in `capabilities.md:180–185` and `estimators/tmle.py:6022–6023`. The issue is the missing hint.
-- **Additional flags** Line 44 missing binary ATE defaults refuse for C-TMLE (X51) and DR (F21), without the per-arm OAT or in-sample guidance in the catalog. See `estimators/tmle.py:6141–6152` and `estimators/drtmle.py:1824`. Line 47 Riesz on a continuous outcome refuses for missing bounds but `riesz/adapters.py:445–447` returns `MethodAvailability("riesz_tmle", True, None)`. [X150-F7](library-audit-2026-12-06/findings/X150-F7.md) concerned the other three methods. Their bounds and no-split fixes now work. Do not transfer the no-split remedy to direct Riesz, which refuses it. The generic targeting issue is already EFA-072. These three specific remedies were not tested here.
-- **BRR qualification** Line 49 foldwise DR fails the leave-two-out check at `estimators/_strata.py:421–438`. The realized two folds are consistent with the BRR cap at `data-design.md:665–667`. Foldwise DR needs three (`estimators/drtmle.py:891–898`). More observations in the same two PSUs per stratum cannot restore a third fold. Verify the suggested pooled alternative before promising it. Retain this as a conditional case, without extrapolating ordinary random fold failures to a catalog defect.
-- **Impact and suggested fix** Analysts cannot tell which available path will actually start. Add the applicable method-specific restrictions to `only` and require each suggested configuration to preview on the same design. EFA-066 concerns the placement of an existing indicator, a separate problem.
+**Why it is wrong.** The paired examples require a specific setting to plan the same identified effect. The empty field tells readers the default fits.
+
+**Reproduction.** [Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+
+Line 66 uses `TimeToEvent(time="t", event="event", treatment="A", baseline=("u","v"), grid=(1,2,3,4), causes={1:"relapse",2:"death"})` and a contrast between never (0) and `cleverly.longitudinal.Separable(arms={"relapse":1,"death":0}, first="death")` at horizon 4. Only TMLE is listed available, with no setting. Its default redirects to hazard targeting. The same effect with `survival_model="hazard", targeting="one_step"` returns an exact 90-fit plan. [Separable effects](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/survival-competing-events.md#L91-L96) and `longitudinal/separable.py:136–153` name this route.
+
+**Second paired example.** Line 45 on the frame with Y missing when D is zero, continuous d and `missingness="D"`, uses `ModifiedTreatmentPolicyEffect((Shift(0.,cap=None), Shift(.17,cap=2.7)))`. TMLE lists no condition and refuses under X53. `cross_fit=False` plans four fits. Both Riesz paths plan, 40 analytic and 730 direct. This confirms the actual X53 boundary in `capabilities.md:180–185` and `estimators/tmle.py:6022–6023`. The issue is the missing hint.
+
+**Additional flags.** Line 44 missing binary ATE defaults refuse for C-TMLE (X51) and DR (F21), without the per-arm OAT or in-sample guidance in the catalog. See `estimators/tmle.py:6141–6152` and `estimators/drtmle.py:1824`. Line 47 Riesz on a continuous outcome refuses for missing bounds but `riesz/adapters.py:445–447` returns `MethodAvailability("riesz_tmle", True, None)`. [X150-F7](library-audit-2026-12-06/findings/X150-F7.md) concerned the other three methods. Their bounds and no-split fixes now work. Do not transfer the no-split remedy to direct Riesz, which refuses it. The generic targeting issue is already EFA-072. These three specific remedies were not tested here.
+
+**BRR qualification.** Line 49 foldwise DR fails the leave-two-out check at `estimators/_strata.py:421–438`. The realized two folds are consistent with the BRR cap at `data-design.md:665–667`. Foldwise DR needs three (`estimators/drtmle.py:891–898`). More observations in the same two PSUs per stratum cannot restore a third fold. Verify the suggested pooled alternative before promising it. Retain this as a conditional case, without extrapolating ordinary random fold failures to a catalog defect.
+
+**Impact.** Analysts cannot tell which available path will actually start.
+
+**Suggested fix.** Add the applicable method-specific restrictions to `only` and require each suggested configuration to preview on the same design.
+
+**Related.** X147-F8 covers missing default restrictions and X150-F7 covers continuous outcome bounds. EFA-066 concerns the placement of an existing indicator, a separate problem.
 
 ---
 
@@ -4278,13 +4337,22 @@ The [independent comparison](external-follow-up-audit/reviews/D-guard-review.md)
 - **Confidence:** confirmed
 - **Lens:** seam
 - **Area:** POINT
+- **Component:** Clustered collaborative TMLE, strategy selection
+- **Location:** [Cluster guard](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/ctmle.py#L4470-L4493) only fires for `self.strategy != "derivative"` but begins “C-TMLE has no clustered result.” It advises dropping the cluster or switching to ordinary TMLE. `study.py:8089–8096` and [Methods, two fold layers](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/methods-learners.md#L1151-L1155) name the exception.
 
-[Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+**What is wrong.** The refusal rules out clustered C-TMLE as a whole.
 
-- **Location** [Cluster guard](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/ctmle.py#L4470-L4493) only fires for `self.strategy != "derivative"` but begins “C-TMLE has no clustered result.” It advises dropping the cluster or switching to ordinary TMLE. `study.py:8089–8096` and [Methods, two fold layers](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/methods-learners.md#L1151-L1155) name the exception.
-- **Reproduction** Line 48. `PointTreatment(outcome="Y", treatment="A", adjustment=("u","v"), cluster="psu")`, ATE, `method="collaborative_tmle"`. The table correctly says derivative only. Default planning raises the quoted error, then describes selection. Passing `CollaborativeTMLEMethod(strategy="derivative", lambdas=(.027,.014))` keeps the cluster and plans ten fits. With BRR line 49 it plans two.
-- **Impact** The first sentence and suggested alternatives may lead users to discard their cluster structure or overlook the advertised derivative option. This is a misleading refusal. The selector itself should still refuse. No interval was tested.
-- **Suggested fix** Name the selected strategy and offer the derivative route where eligible. Retain the ordinary clustered TMLE alternative. Related to the cluster condition implemented in X147-F8's catalog family, independent of EFA-003.
+**Why it is wrong.** The refusal applies only to non-derivative strategies. The methods table explicitly offers the derivative strategy for clustered data.
+
+**Reproduction.** [Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+
+Line 48. `PointTreatment(outcome="Y", treatment="A", adjustment=("u","v"), cluster="psu")`, ATE, `method="collaborative_tmle"`. The table correctly says derivative only. Default planning raises the quoted error, then describes selection. Passing `CollaborativeTMLEMethod(strategy="derivative", lambdas=(.027,.014))` keeps the cluster and plans ten fits. With BRR line 49 it plans two.
+
+**Impact.** The first sentence and suggested alternatives may lead users to discard their cluster structure or overlook the advertised derivative option. This is a misleading refusal. The selector itself should still refuse. No interval was tested.
+
+**Suggested fix.** Name the selected strategy and offer the derivative route where eligible. Retain the ordinary clustered TMLE alternative.
+
+**Related.** X147-F8 concerned the methods catalog. Here the catalog gives the correct condition. EFA-003 is separate.
 
 ---
 
@@ -4294,11 +4362,20 @@ The [independent comparison](external-follow-up-audit/reviews/D-guard-review.md)
 - **Confidence:** confirmed
 - **Lens:** seam
 - **Area:** DOCS
+- **Component:** Scope and refusals, available_methods()
+- **Location:** [How to read a refusal](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/scope-and-refusals.md#L35-L39) and “X62. Other DR-TMLE and C-TMLE compositions” in `docs/roadmap.md:1397` name `CausalStudy.available_methods()`.
 
-[Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation).
+**What is wrong.** Both pages direct readers to the study object for the method list.
 
-- **Location and reproduction** [How to read a refusal](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/scope-and-refusals.md#L35-L39) and `docs/roadmap.md:1397` name `CausalStudy.available_methods()`. At the pin, `git grep -n 'def available_methods' e42b72ba6b8aea7dde178f4c02ab8eb85654a62e -- src/cleverly/study.py` locates the sole definition at 7919 under `IdentifiedEffect` (7402), outside `CausalStudy` (7121). The 62 catalogs used that identified object. The wrong receiver was not executed.
-- **Impact and suggested fix** Readers looking up a refusal before identification have no such method on the study. Show `study.identify(target).available_methods()` and note that an error can prefix the method and target to the condition (`study.py:5531–5559`). Related to EFA-066 only by subject.
+**Why it is wrong.** The identified effect owns the method. The study must first identify the target.
+
+**Reproduction.** [Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). At the pin, `git grep -n 'def available_methods' e42b72ba6b8aea7dde178f4c02ab8eb85654a62e -- src/cleverly/study.py` locates the sole definition, `def available_methods(self) -> MethodAvailabilities:`, at 7919 under `IdentifiedEffect` (7402), outside `CausalStudy` (7121). The 62 catalogs used that identified object. The wrong receiver was not executed.
+
+**Impact.** Readers looking up a refusal before identification have no such method on the study.
+
+**Suggested fix.** Show `study.identify(target).available_methods()` and note that an error can prefix the method and target to the condition (`study.py:5531–5559`).
+
+**Related.** None in the earlier audits for the receiver. EFA-066 concerns the same method.
 
 ---
 
@@ -4689,7 +4766,7 @@ The [independent challenge](external-follow-up-audit/reviews/D-targets-challenge
 
 **What is wrong.** The page says that at about 40 clusters “the SE is 7% to 17% too large”. It cites X151-F6 without identifying the earlier variance rule. A reader comparing the standard errors returned by the current estimator with the spread of estimates can encounter substantially greater excess on the cited designs.
 
-**Why it matters.** The [original comparison](library-audit-2026-12-06/findings/X151-F6.md) used a different calculation. The [same page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L281-L288) separately describes a widening factor. The median widening of an interval and the ratio of root mean estimated variance to empirical standard deviation answer different questions. The earlier range is a historical measurement, with no guarantee across laws. The distinction matters to analysts assessing precision or planning a cluster study. All estimates in the joint request here were experimental. The comparison cannot establish a coverage or support failure.
+**Why it is wrong.** The [original comparison](library-audit-2026-12-06/findings/X151-F6.md) used a different calculation. The [same page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L281-L288) separately describes a widening factor. The median widening of an interval and the ratio of root mean estimated variance to empirical standard deviation answer different questions. The earlier range is a historical measurement, with no guarantee across laws.
 
 **Reproduction.** At plans `f169cff412f7ee04363610fc7d7d4dee1651fcdd`, from the audit directory, the [frozen assignment](external-follow-up-audit/briefs/R-F6-worker.md) used `bash briefs/short.sh rmain-f6-main-a f169cff412f7ee04363610fc7d7d4dee1651fcdd 6600 30 pilot=bd67a5e4c0f4ffcfcfdfbf7a1f16d7b0844a2982 fixed cond`. See the [independent arithmetic and seeds](external-follow-up-audit/R-F6-results.md) for the read-only check. For each design there were 1,500 draws of 40 clusters of 50. We reconstructed the older equal-mass statistic on the same fits, replacing only a discarded count read after the old helper requested a removed field.
 
@@ -4699,6 +4776,8 @@ The [independent challenge](external-follow-up-audit/reviews/D-targets-challenge
 | [Conditional on a cluster covariate](external-follow-up-audit/runs/R-F6/main/logs/rmain-f6-main-a/cond-summary.jsonl#L12-L14) | 1.03788 (.02444) | 1.35613 (.03354) | [1.27435, 1.44694] |
 
 Only the historical fixed-allocation ATT ratio was primary. Its 99% interval was [1.09076, 1.20456]. The public ratios are descriptive. Uncertainty uses 20,000 whole-attempt bootstrap resamples per design on previously studied seeds.
+
+**Impact.** The distinction matters to analysts assessing precision or planning a cluster study. All estimates in the joint request here were experimental. The comparison cannot establish a coverage or support failure.
 
 **Suggested fix.** Identify the old variance, estimand and design beside the historical range and distinguish the current correction, with a link to current measurements.
 
@@ -4715,13 +4794,15 @@ Only the historical fixed-allocation ATT ratio was primary. Its 99% interval was
 - **Component:** DoseResponseTMLE, pointwise 95% intervals and support near the boundary
 - **Location:** [Pair support](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/dose_response.py#L1274-L1290) and [interval construction](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/dose_response.py#L2011-L2040), `src/cleverly/estimators/dose_response.py:1274–1290,1327–1331,2011–2040`. The code assigns `support=_pair_support(configured, below)`.
 
-**What is wrong.** At dose 0.1 and bandwidth 1, the 95% pointwise interval covered the true smoothed mean in 14,925 of 16,000 fresh samples (93.281%, MCSE 0.198 percentage points, exact 99% limits 92.755–93.781%). Every interval was issued as `supported`. The upper endpoint fell below truth 743 times (4.64%) and the lower endpoint exceeded it 332 times (2.08%). An analyst using the upper endpoint to rule out an unacceptable risk faces the larger error. At dose 0.25 and bandwidth 0.5 the corresponding coverage was 15,041/16,000 (94.006%, MCSE 0.188 points, exact 99% limits 93.507–94.480%). These are two prespecified points on the same samples.
+**What is wrong.** At dose 0.1 and bandwidth 1, the 95% pointwise interval covered the true smoothed mean in 14,925 of 16,000 fresh samples (93.281%, MCSE 0.198 percentage points, exact 99% limits 92.755–93.781%). Every interval was issued as `supported`. The upper endpoint fell below truth 743 times (4.64%) and the lower endpoint exceeded it 332 times (2.08%). At dose 0.25 and bandwidth 0.5 the corresponding coverage was 15,041/16,000 (94.006%, MCSE 0.188 points, exact 99% limits 93.507–94.480%). These are two prespecified points on the same samples.
 
 **What users see.** The [guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/policies.md#L343-L365) directs readers to the individual intervals and flags. The point says “The registered dose-response study measures this configuration (scenario binary, tail).” The frame says `supported` and `low_support=False`. Both retain general learner and sample-size limits. The short summary prints an ordinary interval. Every fit warned about four **other** pairs below the floor. The separate experimental band also carries a caution. Neither qualifies the two points above. For example, the [public replay at seed 8240000](external-follow-up-audit/runs/R-dose/witness.jsonl#L10) shows 251 rows in the window and node Kish 74.15 for dose 0.1 at bandwidth 1.
 
-**Why the evidence matters.** The [technical reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/dose-response.md#L327-L334) discloses pooled .936 coverage and asymmetric .925–.94 coverage near the floor under heavy tails. The [earlier acceptance study](library-audit-2026-12-06/evidence/X158/fixes/F6/acceptance/results-reading.txt#L321-L338) saw similar results on this contrast. The gap persists with a conditional density bounded away from zero on the declared dose interval. All 32,000 point readings had node Kish between 60 and 80 with no capped rows. The finite-sample risk is missing where the point is reported. The [registered scenarios](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/dose_response.py#L12-L43) used different sizes and learners. Their acceptance criteria differ from this audit's nominal screen. These results leave the earlier improvement and registered verdict intact.
+**Why it is wrong.** The [technical reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/dose-response.md#L327-L334) discloses pooled .936 coverage and asymmetric .925–.94 coverage near the floor under heavy tails. The [earlier acceptance study](library-audit-2026-12-06/evidence/X158/fixes/F6/acceptance/results-reading.txt#L321-L338) saw similar results on this contrast. The gap persists with a conditional density bounded away from zero on the declared dose interval. All 32,000 point readings had node Kish between 60 and 80 with no capped rows. The finite-sample risk is missing where the point is reported. The [registered scenarios](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/dose_response.py#L12-L43) used different sizes and learners. Their acceptance criteria differ from this audit's nominal screen. These results leave the earlier improvement and registered verdict intact.
 
 **Reproduction.** Use [the frozen commands and full result table](external-follow-up-audit/R-dose-F6-results.md) with n = 2,000, the bounded-mean normal contrast law, oracle outcome and binned near-oracle density. Of 4,000 historical draws starting at 60,000, the respective hit counts were 3,762 and 3,768. Both triggered the single declared fourfold confirmation at 8,240,000–8,255,999. Both fresh upper limits were below .948 and the quarter-width controls covered only 5,819 and 5,921 of 16,000. Keep stages separate. [Independent recount](external-follow-up-audit/runs/R-dose/recount.jsonl#L25-L28), [public replay](external-follow-up-audit/reviews/X158-witness-results.md) and [independent challenge](external-follow-up-audit/reviews/X158-final-challenge.md) checked the targets, controls and scope. The other alarm laws lack uniform overlap and do not support the central claim.
+
+**Impact.** An analyst using the upper endpoint to rule out an unacceptable risk faces the larger error.
 
 **Suggested fix.** Match the support explanation to the measured scenario and carry the near-floor pointwise risk into the estimate, summary and export. Reassess the support decision against prespecified pointwise checks before broadening it. The experiment does not select a new floor.
 
@@ -4738,9 +4819,13 @@ Only the historical fixed-allocation ATT ratio was primary. Its 99% interval was
 - **Component:** Modified treatment policies, `result.diagnostics.learners()`
 - **Location:** [Shared refitter](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_learner_assessment.py#L694-L708), `src/cleverly/validation/_learner_assessment.py:694–708,1529–1541,1994–2005`. Both loops reach `refitted = estimator.refit(` on the original data.
 
-**What is wrong.** Under the ordinary warning settings, an uncapped shift by 0.5 correctly warns that two of 500 doses exceed the observed maximum. A single drift check emits that identical `PositivityWarning` 20 more times. A swap check adds six more copies, all pointing to `estimators/tmle.py:7799`. Repetition can hide a new caution or suggest additional support problems. The [package warning helper](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_warnings.py#L271-L286) anticipates repeated internal work. These loops let the individual warnings through.
+**What is wrong.** Under the ordinary warning settings, an uncapped shift by 0.5 correctly warns that two of 500 doses exceed the observed maximum. A single drift check emits that identical `PositivityWarning` 20 more times. A swap check adds six more copies, all pointing to `estimators/tmle.py:7799`.
+
+**Why it is wrong.** The [package warning helper](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_warnings.py#L271-L286) anticipates repeated internal work. These loops let the individual warnings through.
 
 **Reproduction.** From the audit directory with the pinned source installed, run `python -I probes/R/swap_warnings.py uncapped` and `python -I probes/R/swap_warnings.py capped` separately. The [fixed probe](external-follow-up-audit/probes/R/swap_warnings.py) uses seeds 21 for the data, 2 for the fit and 0 for diagnostics, with one explicit GLM alternative. Count native headers between stage markers. Expect one useful notice of extrapolation with a count for repeated work. Both checks returned readings. The [uncapped log](external-follow-up-audit/runs/R-swap-warning/uncapped.stderr#L1-L60) contains 20 and six messages, matching the [reported attempts](external-follow-up-audit/runs/R-swap-warning/uncapped.jsonl#L5-L6). Neither preview nor calibration emitted any. With the first cap set to 1, the [control](external-follow-up-audit/runs/R-swap-warning/capped.jsonl#L5-L6) ran 10 and six refits with [no such warning](external-follow-up-audit/runs/R-swap-warning/capped.stderr). The control changes the intervention. It does not establish conditional support. See the [full comparison and recovery record](external-follow-up-audit/R-swap-warning-results.md).
+
+**Impact.** Repetition can hide a new caution or suggest additional support problems.
 
 **Suggested fix.** Preserve the original warning and collect distinct refit warnings with counts. Show one concise summary per check and retain new warnings that arise only during refitting.
 
