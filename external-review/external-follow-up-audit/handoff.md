@@ -1018,6 +1018,25 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   categorical operations last. No live diagnostic until their receipts
   pass and the reviewed suite is frozen again.
 
+## December 20 · 04:50 Pacific
+
+- Pilot 07708115a8ee4c866ef43016eab284a173b6fb48 completed and
+  pushed all 66 original pairs. Verified all 67 packets including
+  environment, zero gate errors, no survivors. No main attempts or
+  exceptional notes. Independent review verified the final delta
+  including all 133 new files and the earlier shell and Python controls.
+  Only unrelated R changes to dispatcher since 626d265f779. Authorize
+  [pilot diagnostic](briefs/H-post-routes.md) on fresh
+  study-efa-scale-routes-pilot-s1-of-1 after worker/disk cleanup.
+  One hour. Same private prefix and audit branch. Use full pilot
+  deposit SHA as REV, [combined syntax](reviews/H-post-routes-remediation.md)
+  then scale-routes-pilot with argument pilot. Expect two packets and
+  680 lines, no slopes, 66 measured, 478 pending. Keep price and timing held.
+  Continue all budget, single assignment, custody and supervision checks.
+- R late pilot through lp355 at 449895f1eac. X158 through 1,176 with
+  retained partials. No launch until spare capacity. Next F6 pilot
+  and CatBoost p edge.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
