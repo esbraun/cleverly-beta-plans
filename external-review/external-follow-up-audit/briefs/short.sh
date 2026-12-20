@@ -34,7 +34,7 @@ test "$(git -C library rev-parse HEAD)" = "$pin"
 export UV_PROJECT_ENVIRONMENT=$PWD/env
 py=$PWD/env/bin/python
 extras=(--extra dev)
-if [[ $job == scale* ]]; then extras+=(--extra study); fi
+if [[ $job == scale* || $job == b2-* ]]; then extras+=(--extra study); fi
 uv sync --project library --locked --python 3.13 "${extras[@]}"
 timer=/usr/bin/time
 if ! test -x "$timer"; then
@@ -119,6 +119,7 @@ case "$job" in
     gsummary) source briefs/G-summary.sh ;;
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
+    b2-pilot-*) source briefs/B2-supervisor.sh ;;
     evidence) source briefs/evidence.sh ;;
     support-*) source briefs/support.sh ;;
     historical-*) source briefs/historical.sh ;;
