@@ -71,12 +71,14 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-053 | S3 | confirmed | seam | DOCS | The DR-TMLE results table disagrees with the measurements it cites |
 | EFA-058 | S3 | confirmed | seam | DOCS | The case-control evidence summary still reports all checks passing |
 | EFA-059 | S3 | confirmed | seam | DOCS | The case-control study gives inconsistent per-control weights |
+| EFA-060 | S3 | confirmed | seam | SUPPORT | The six-level policy efficiency warning appears on continuous treatment |
+| EFA-061 | S3 | confirmed | seam | DOCS | The six-level longitudinal policy study misstates the nuisance models it tested |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061
 
 ## Confidence scorecard
 
@@ -101,7 +103,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | no | EFA-010, EFA-041, EFA-042 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
 | Longitudinal MSM, blip and structural methods | no | unidentified blip and conditional undercoverage | recoding bypasses refusal, sparse risk absent at fit | no | EFA-016, EFA-048, EFA-050, B4 |
-| Longitudinal policies, pooled and deep models | no | scope table only for many routes | incomplete | no | D |
+| Longitudinal policies, pooled and deep models | no | fixed policy contrasts and scope table | misplaced efficiency warning and contradictory learner description | no | D, EFA-060, EFA-061 |
 | Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | pilot 10k × 100 | EFA-009, EFA-037, EFA-038 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
@@ -2618,6 +2620,81 @@ for J, expected, printed in [(3, (1-q)/3, q/((1-q)*3)), (2, q*(1-p)/(p*2), q*(1-
 
 ---
 
+### EFA-060: The six-level policy efficiency warning appears on continuous treatment
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** In-sample longitudinal TMLE, modified treatment policies, G10.categorical and G10.continuous
+- **Location:** `tests/studies/evidence/support_dispositions.py:552–560` assigns `categorical_mtp__correctly_specified` to `G10.continuous`. The same assignment appears in `src/cleverly/_support_rows.py:2973–2979` with “empirical efficiency ratio 1.0746 to 1.1643”.
+
+**What is wrong.** The categorical fit omits a measured efficiency limitation that two continuous fits display. Both routes share a study citation. Only one route supplied these measurements.
+
+**Why it is wrong.** The [study explanation](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/longitudinal-modified-treatment-policies.md#L177-L188) identifies the six-level minus-one policy. At n = 2,000 with 2,000 replicates, its empirical and reported efficiency intervals reached 1.1643 and 1.1006 against 1.10. Coverage was .9430 and passed. All four pairs of bounds on the continuous result match [the categorical row at line 8](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/longitudinal_mtp/properties.csv#L8-L23). The continuous up contrast passed at line 23 with efficiency upper endpoints 1.0213 and 1.0041. See the [independent challenge](external-follow-up-audit/reviews/D-g10-refute.md).
+
+**Reproduction.** Run `python -B probes/D/scope_g10.py "$LIB"` in the audit tree with the pinned checkout as LIB and its src on the import path. The [probe](external-follow-up-audit/probes/D/scope_g10.py) uses n = 2,000, data seed 712 and fit seed 0. All [three results](external-follow-up-audit/runs/evidence/scope-g10.jsonl) returned supported. The categorical fit separately emitted a `SparseInfluenceWarning` including the minus-one contrast. The continuous primary emitted that warning for other estimates, and the continuous property fit emitted none. These sample diagnostics do not identify the registered efficiency result. The two continuous calls use the same draw.
+
+| Fit | Estimate and 95% interval | Expected categorical efficiency limit | Observed |
+| --- | --- | --- | --- |
+| Six-level primary and property | -0.086980 [-0.108771, -0.064863] | Present | Absent |
+| Continuous property | 0.098924 [0.082437, 0.115167] | Absent | Present |
+| Continuous primary | 0.098785 [0.082359, 0.114968] | Absent | Present |
+
+**Impact and suggested fix.** Analysts can miss a limitation in six-level analyses or attribute it to a different intervention. Route both the disposition and the numerical limit to the categorical configuration. Test both keys while preserving the independent continuous policy-variance caveat. These observations establish a labeling error only.
+
+---
+
+### EFA-061: The six-level longitudinal policy study misstates the nuisance models it tested
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Longitudinal modified treatment policies, six-level categorical minus-one contrast, one fold
+- **Location:** [Theory properties](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/longitudinal-modified-treatment-policies.md#L114-L127) at line 125, [What was compared](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/longitudinal-modified-treatment-policies.md#L21-L26) at line 24, and `tests/studies/evidence/descriptions.py:260,5550–5568,5573–5584,5623–5625` (`tested = "both nuisances are correctly specified"`).
+
+**What is wrong.** The “what was tested” column says “both nuisances are correctly specified.” Lines 121–124 use those two categories for the outcome regression and treatment mechanism. Line 24 says the categorical fit uses “the generating probabilities.” In fact the fit estimates treatment probabilities from sample counts within histories. Its two initial outcome regressions cannot represent the corresponding conditional means. The [diagnostic explanation](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/longitudinal-modified-treatment-policies.md#L177-L189) correctly distinguishes the stream name from the misspecified regressions.
+
+**Why it is wrong.** The property declaration does carry `both_correct` at `tests/studies/longitudinal_mtp_properties.py:498–507`. But the categorical branch at lines 735–736 and 776–779 calls `categorical_fit(frame)`, which calls `fit(frame, CATEGORICAL)` at lines 298–299. That branch uses the primary learners. The configuration-specific continuous fit at line 824 never runs for this cell.
+
+* `tests/studies/canonical_longitudinal_mtp.py:24–36,373–379,394–420` supplies `QuasiBinomialGLM(), LinearRegression(), CellProbabilities()`. The last learner calculates weighted sample fractions for each distinct history (`tests/discrete_law_longitudinal_multivalue.py:194–223`). Saturated treatment models can represent the law. The categorical fit still estimates their probabilities. Giving R the same fitted ratio does not supply either implementation with the true probabilities.
+* `src/cleverly/longitudinal/sequential.py:3867–3877,3978–3979,4116–4122` concatenates history and categorical arm indicators and selects the outcome and pseudo-outcome learners by node. The quasi-binomial learner adds an intercept and predicts with the logistic link (`tests/studies/fractional_glm.py:291–305,370–375`). Neither design adds interactions. The witnesses below allow a different main effect for every treatment level.
+
+**Reproduction.** From the pinned library root with `src` on the import path, read the law and deterministic policy using `python -B -` with the following input. No random draw or model fit is involved. The law, finite-sum truth and policy are at `tests/studies/longitudinal_mtp_common.py:304–330,337–359,399–413`.
+
+~~~python
+from tests.studies.longitudinal_mtp_common import CATEGORICAL_LAW as d, _minus_one
+
+def odds(w, l):
+    p = d.q[w, 0, l, 0]
+    return p / (1 - p)
+
+def continuation(w, a):
+    p = d.p_l2[w, a]
+    return sum(prob * d.g2[w, a, l, b] * d.q[w, a, l, _minus_one(b)]
+               for l, prob in enumerate((1 - p, p)) for b in range(6))
+
+print(round(odds(0, 0)*odds(1, 1)/(odds(0, 1)*odds(1, 0)), 8))
+x, y, z, t = (continuation(w, a) for w in range(2) for a in range(2))
+print([round(v, 5) for v in (x, y, z, t)], round(t-z-y+x, 5))
+~~~
+
+| Test on positive-probability histories | Required by fitted model | Value from law |
+| --- | --- | --- |
+| Node 2, fix A1 = A2 = 0 and vary W and L2. An additive logit requires equal W odds ratios across L2. | Cross-product of odds equals 1 | Probabilities 0.15, 0.20, 0.20, 0.25 give (3/17 × 1/3)/(1/4 × 1/4) = 16/17 = 0.94117647 |
+| Node 1, conditional mean under the node-2 minus-one policy, varying W and first treatment across 0 and 1. Additive least squares requires equal W differences. | Difference of differences equals 0 | Means 0.335, 0.38775, 0.39775, 0.45150 give 0.00100 |
+
+The first-treatment values used here both survive the minus-one rule unchanged. The second-node sum uses the mapped second treatment and averages over the intervening covariate and natural second treatment conditional on the first. These are restrictions on the initial regression classes. A successful targeting step or agreement of marginal estimates cannot make the classes contain these conditional means.
+
+**Impact.** An analyst could read the efficiency failure as evidence from a fully correctly specified fit with known treatment probabilities. The actual study uses a fitted six-level mechanism with sparse histories. The later explanation mitigates the inconsistency. There is no demonstrated estimator failure or new coverage alarm. In `tests/canonical/longitudinal_mtp/properties.csv:8`, 2,000 draws at n = 2,000 gave coverage 0.9430. Coverage and SE calibration passed, and the upper limits of the empirical and reported efficiency intervals exceeded 1.10. The [red-cell ledger](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/red-cells.md#L222) records the failure under `mtp-longitudinal-limits`. The diagnostic uses the same nuisance classes (`tests/diagnostics/longitudinal_mtp_categorical_efficiency/run.py:17–22`). The discrepancy does not identify a new cause for the efficiency result.
+
+**Suggested fix.** Give this study and categorical arm a specific description through `STUDY_ARM_CELLS` at `descriptions.py:5560–5584`. Say that it estimates saturated treatment probabilities and uses misspecified logistic and least-squares outcome regressions. Correct line 24 to describe fitted cell proportions. Retain the existing cell identifier, independent efficiency-bound description, numerical results and verdict.
+
+**Related.** No earlier finding found for these statements in the deep review, scaling reviews, X145–X183 findings or consolidated follow-up. X157-F10 concerns a binary tilt range and X166-F8 concerns memory. The G10 limit error at `tests/studies/evidence/support_dispositions.py:552–560` affects the public row receiving the numbers. It does not generate this method table.
+
+---
+
 ### EFA-044: Rounding makes a dose support floor appear smaller than itself
 
 - **Severity:** S4
@@ -3096,9 +3173,9 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | G07 | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · t · - · O66 · point/wald_t | few-cluster-cross-fitted-ltmle (800/1200) · few_cluster_reference/ltmle_crossfit | W N A F C M H | key | — |
 | G08.in_sample | tmle · end_of_study/regimens/static/stochastic · binomial · complete · 3/3 · none · in_sample · iid · - · O62 · band/point/wald (shortfall band) band=mammen/logit/normal,mammen/logit/t draws=10000/10000 | canonical-categorical-ltmle (500/2000/4000/8000 · exact 2000), stochastic-categorical-ltmle (500/1000/2000/4000/8000/10000 · exact 2000), default-simultaneous-bands (1000/2000/2500/3000/4000), band-t-reference (1000/2000/8000) · interval_calibration | W N A H | key | — |
 | G08.cross_fitted | tmle · end_of_study/regimens/static/stochastic · binomial · complete · 3/3 · none · cross_fitted · iid · - · O62 · band/point/wald band=mammen/logit/t draws=10000 | canonical-categorical-ltmle-crossfit (500/1000/2000/4000/8000 · exact 2000), stochastic-categorical-ltmle (500/1000/2000/4000/8000/10000 · exact 2000), band-t-reference (1000/2000/8000) · interval_calibration | W N A F H | key | — |
-| G10.continuous | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O67 · band/point/wald/wald_policy band=mammen/logit/normal draws=10000 | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000), mtp-boundaries (2000/4000/5000 · exact 2000/4000), mtp-policy-variance (4000/5000/5600/6400/72800/73600/104400 · exact 4000/6400/104400) · 4 cells starting interval_calibration, mtp-policy-variance:policy_calibration/p4_l… | W N A H | key | — |
+| G10.continuous | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O67 · band/point/wald/wald_policy band=mammen/logit/normal draws=10000 | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000), mtp-boundaries (2000/4000/5000 · exact 2000/4000), mtp-policy-variance (4000/5000/5600/6400/72800/73600/104400 · exact 4000/6400/104400) · 4 cells starting interval_calibration, mtp-policy-variance:policy_calibration/p4_l… | W N A H | primary and property up contrasts, misplaced limit | EFA-060 |
 | G10.continuous_cross_fitted | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · cross_fitted · iid · - · O68 · point/wald | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A F H | key | — |
-| G10.categorical | tmle · end_of_study/mtp/regimens · binomial · complete · 6/6 · none · in_sample · iid · - · O62 · point/wald | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A H | key | — |
+| G10.categorical | tmle · end_of_study/mtp/regimens · binomial · complete · 6/6 · none · in_sample · iid · - · O62 · point/wald | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A H | minus-one contrast, missing limit and model description | EFA-060, EFA-061 |
 | G10.rr_tilt | tmle · end_of_study/mtp/regimens · binomial · complete · 2/2 · none · in_sample · iid · - · O69 · point/wald | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A H | key | — |
 | G10.continuous_atoms | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O70 · point/wald | mtp-boundaries (2000/4000/5000 · exact 2000/4000) · interval_calibration | W N A H | key | — |
 | G11 | tmle · regimens/static/survival · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | canonical-ltmle-survival (1000/2000/4000/8000 · exact 2000) · interval_calibration, simultaneous_coverage | W N A M H | key | — |
