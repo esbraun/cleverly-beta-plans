@@ -32,7 +32,9 @@ The original 15 findings have priority rows X184–X198 via plans PR #1734. The
 through 018. [PR #1736](https://github.com/esbraun/cleverly-beta-plans/pull/1736)
 merged X199 (S1 shifted blip), X200 (candidate order) and X201 (S6 combiner)
 and extended X193 for the same trial reporting cause. Keep all IDs stable.
-X202 and order 185 were next at that merge. Check current plans main first.
+[PR #1737](https://github.com/esbraun/cleverly-beta-plans/pull/1737) merged
+X202–X206 at 8e673e74022 for EFA-019 through 023 in report 81ea74adeb7.
+X207 and order 190 were next. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -40,24 +42,34 @@ X202 and order 185 were next at that merge. Check current plans main first.
 - [Wave 1](briefs/wave.md), commit 452c5628e54. The hospital worker completed
   both [B1-1](runs/B1-1/) targets and was removed with its disk. A-1 pages are
   still assigned to one Sol-supervised worker. Never start a duplicate. Original
-  prefix 0–7 stands. Both installs now have 8–44 and 66 verified and pushed.
+  prefix 0–7 stands. Both installs now have 8–53 and 66 verified and pushed.
   Three optional PyTorch examples on page 13 per install lack that documented extra.
   Check live progress and reconcile later snapshots against runs/A-1 before reassignment.
 - [Short checks](briefs/short.md), commit 3130715f5da. Both workers completed,
   all snapshots verified and pushed and workers and disks removed. See
   [ties, dose and routes](runs/seams/). G pilot v1 held on design review, v2
   cleared after remediation. [Nine pilot records](runs/G-pilot-v2/) are for
-  wiring and cost only. Main needs a frozen declaration and independent review.
+  wiring and cost only. Main cleared independent design review, see below.
 - [Scale and independent checks](briefs/reviews-scale.md), d081a9d2850.
-  One assigned worker for the C pipeline, H2 tie table, B6 band witnesses and
-  16 small timing cells. Check for partials before dispatching anything further.
+  Independent witnesses in [review1](runs/review1/) support the five findings.
+  All 16 [timing cells](runs/H-ladder-pilot/) completed on the scale worker.
+  Compare the learner and baseline before interpreting incremental RSS.
+- [G production release](briefs/G-release.md) at ed86922e4edc870d7fae8cd3433071b3adc75621.
+  The first eight non-survival cells at indices 0–6 are verified at e046f0c94cd.
+  The initial survival request exceeded the regional family CPU quota. No worker or
+  disk was created. The launcher charged its reservation. Keep concurrent workers
+  to three unless quota changes. Verify the replacement and both live assignments.
+  Sol monitors, coordinator verifies and pushes incremental private snapshots.
+  Check the exact per-index files and remote partials before any restart.
+- F evidence review ongoing. [Fixed-record probe](probes/F/evidence_replay.py)
+  committed at 6b5e97c51cc, still pending on GCP. No registered study reruns.
 
 ## Outstanding
 
 Reconcile independent results, review each new serious finding to closure, and
 add a separate priority roadmap row per new confirmed cause via a plans PR.
-Check the absorbing panel MSM interval against the underlying contrast. Complete
-the G study design and run with a Sol runner, accounting for survival time.
+The B4 MSM distinction is documented. Finish G and review all endpoints against
+the frozen gates. Resolve any confirmation requirement under separate review.
 Continue [coverage](../external-follow-up-audit-findings.md#coverage), including
 per-ID historical reproductions and variants, supported-setting stress and
 evidence checks, remaining journeys, post-fit checks and scale ladders. Related
