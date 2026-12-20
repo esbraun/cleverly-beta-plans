@@ -19,5 +19,5 @@ Trace the foldwise refusal through estimators/_strata.py:421–438 and the gener
 
 ## Acceptance criteria
 
-- Explain the structural two-fold limitation before recommending collection. Preserve the refusal and the warning against selecting seeds. Explain how pooled reduction changes the training relationship.
+- Explain the structural two-fold limitation. Omit rare-level collection advice when only two folds can be realized. Retain it where genuine arm sparsity can be remedied. Preserve the refusal and the warning against selecting seeds. Explain how pooled reduction changes the training relationship.
 - Test the paired design, additional rows in the same PSUs, a feasible three-fold design and genuine rare-arm failures independently. Verify error text and structured guidance. Keep valid pooled alternatives distinct from inference guarantees.
