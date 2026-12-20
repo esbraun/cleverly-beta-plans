@@ -4,6 +4,7 @@ import json
 import math
 import os
 import platform
+import signal
 import subprocess
 import sys
 import warnings
@@ -321,8 +322,9 @@ def paired(fit, result, plan, preview):
         problems.append("fit_count")
     if result["refits"] != REFITS.get(op, 0) or result["failed"]:
         problems.append("refit_count")
-    if result["actual"] != sum(result["fits_by_refit"]) or (result["refits"] and
-            (min(result["fits_by_refit"]) <= 0 or result["learner"] <= 0)):
+    if (len(result["fits_by_refit"]) != result["refits"]
+            or result["actual"] != sum(result["fits_by_refit"])
+            or (result["refits"] and (min(result["fits_by_refit"]) <= 0 or result["learner"] <= 0))):
         problems.append("learner_count")
     if op == "refute":
         expected = [[test, 20, 0, True] for test in TESTS]
@@ -336,7 +338,9 @@ def paired(fit, result, plan, preview):
                 problems.append("test_count")
     if op == "simulate" and (result["cells"] != 4 or result["failures"]):
         problems.append("grid")
-    if any(not any(item[2] for item in group) for group in result.get("reports", [])):
+    if (op in ("assess", "diagnostics", "sensitivity")
+            and (len(result.get("reports", [])) != (2 if op == "assess" else 1)
+                 or any(not any(item[2] for item in group) for group in result["reports"]))):
         problems.append("empty_report")
     if (result.get("rows", 1) < 1 or result.get("drawn", 1) < 1
             or (result["returned"] == "NoneType" and op != "tipping_gamma")):
@@ -381,7 +385,8 @@ def summary(env, rows, peak, elapsed):
                                             max=preview["expected_refits"], exact=True),
                                        result["refits"]))
         checks.append(check)
-        ratios.append(result["wall"] / max(1, result["refits"]) / fit["wall"])
+        ratios.append(result["wall"] / max(1, result["refits"]) / fit["wall"]
+                      if fit["wall"] > 0 else None)
     stages = {}
     for stage in layout:
         vals = [r for r in rows if r["stage"] == stage]
@@ -393,7 +398,7 @@ def summary(env, rows, peak, elapsed):
                              warm={k: median(v[k] for v in vals[1:]) for k in keys} if reps == 4 else None)
     return dict(stage="summary", status="review" if bad else "completed", problems=sorted(set(bad)),
                 stages=stages, elapsed=elapsed, peak=peak, checks=checks, paired_ratios=ratios,
-                warm_ratio=median(ratios[1:]) if reps == 4 else None)
+                warm_ratio=median(ratios[1:]) if reps == 4 and None not in ratios else None)
 
 
 def run(cell, repeats, emit):
