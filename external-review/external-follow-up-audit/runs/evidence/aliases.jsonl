@@ -1,0 +1,55 @@
+Declaration exceptions 285
+6 deep-ltmle-stack ['not_declared'] interval_calibration control True
+12 deep-ltmle-stack ['not_declared'] interval_calibration diagnostic True
+29 riesz-direct ['not_declared'] c1_edges diagnostic True
+5 riesz-direct ['not_declared'] oracle_condition positive True
+12 riesz-direct ['not_declared'] outcome_limit diagnostic True
+2 riesz-direct ['not_declared'] representer_level control True
+2 riesz-direct ['not_declared'] representer_level positive True
+8 riesz-direct ['not_declared'] representer_rate diagnostic True
+6 riesz-direct ['not_declared'] root_n_rate positive True
+68 riesz-point ['not_declared'] c1_edges diagnostic True
+20 riesz-point ['not_declared'] direct_analytic_se diagnostic True
+5 riesz-point ['not_declared'] oracle_condition positive True
+27 riesz-regimen ['not_declared'] c1_edges diagnostic True
+12 riesz-regimen ['not_declared'] direct_analytic_se diagnostic True
+7 riesz-regimen ['not_declared'] oracle_condition positive True
+58 riesz-regimen ['not_declared'] unsolved_fits diagnostic True
+4 riesz-weak-overlap ['not_declared'] diagnostic_response positive True
+2 riesz-weak-overlap ['not_declared'] oracle_condition positive True
+No candidate T10.fold_evaluated ['point', 'wald_t'] ['positive failed']
+No candidate C05.binary_stacked ['point'] ['control exclude', 'positive failed']
+No candidate C05.three_arm_stacked ['point'] ['control exclude', 'positive failed']
+No candidate C05.weighted_stacked ['point'] ['positive failed']
+No candidate C05.repeated ['point'] ['positive failed']
+No candidate T-case-control.design-ii ['derived', 'point', 'wald'] ['control exclude', 'positive failed']
+No candidate G15 ['point', 'wald'] ['control exclude', 'positive failed']
+Unresolved G30.survival point-survival-curve survival_t5_per_horizon
+No candidate G34.competing ['point', 'wald'] ['control exclude', 'positive failed']
+No candidate G40.tau2 ['point', 'wald'] ['positive failed']
+No candidate G40.tau3 ['point', 'wald'] ['positive failed']
+No candidate G46.tmle.categorical_k5_learned ['point'] ['control exclude']
+No candidate G46.sdr.sdr_categorical_k5_learned ['point'] ['control exclude']
+All rows Counter({'literal': 295, 'stem': 95, 'mapped': 57, 'no candidate': 12}) of 164 Counter({'stem': 95, 'mapped': 57, 'no candidate': 12})
+Failed positive C05.binary_stacked C05.binary withheld (status) 4 ['drtmle_oat_per_arm/properties:11', 'drtmle_oat_per_arm/properties:12']
+Failed positive C05.repeated C05.binary withheld (status) 1 ['drtmle_oat_per_arm/properties:11']
+Failed positive C05.three_arm_stacked C05.binary withheld (status) 1 ['drtmle_oat_per_arm/properties:25']
+Failed positive C05.weighted_stacked C05.binary withheld (status) 1 ['drtmle_oat_per_arm/properties:12']
+Failed positive G02 T01.binary experimental 2 ['full_refit_bootstrap/properties:3', 'full_refit_bootstrap/properties:8']
+Failed positive G05.in_sample T01.binary experimental 1 ['full_refit_bootstrap/properties:2']
+Failed positive G08.in_sample G08.in_sample experimental 1 ['default_bands/properties:3']
+Failed positive G15 G14.survival supported with a stated limit 1 ['point_survival/properties:26']
+Failed positive G29.g1 G29.g1 supported with a stated limit 1 ['parametric_gformula_study/properties:24']
+Failed positive G34.competing G34.competing supported with a stated limit 1 ['longitudinal_incremental_dropout/properties:5']
+Failed positive G40.tau2 G40.tau2 supported with a stated limit 1 ['mtp_pricing/properties:22']
+Failed positive G40.tau3 G40.tau3 supported with a stated limit 1 ['mtp_pricing/properties:25']
+Failed positive G68 G68 supported with a stated limit 1 ['deep_ltmle_stack/properties:36']
+Failed positive T-case-control.design-ii T-case-control.design-ii supported with a stated limit 1 ['case_control_known_prevalence/properties:38']
+Failed positive T10.fold_evaluated T10.fold_evaluated supported with a stated limit 1 ['clustered_unequal_cvtmle/properties:6']
+Failed positive T16.logit_binary T16.logit_binary experimental 1 ['npcausal_stratified_incremental/properties:185']
+Failed positive T26.three_arm T26.three_arm supported with a stated limit 2 ['tmle_mar_arm_indexed_cvtmle/properties:26', 'tmle_mar_arm_indexed_cvtmle/properties:40']
+Failed positive T30 T30 experimental 1 ['default_bands/properties:7']
+G14.survival none ['X13-finite-sample: coverage 0.9421 to 0.9689, SE ratio 0.9807 to 1.0762, empirical efficiency ratio 0.9300 to 1.0204, reported efficiency ratio 1.0000 to 1.0015']
+G15 fixed ['The fixed-weight cell reads a finite-sample shortfall.']
+survival_t5__correctly_specified 0.941578167604023 0.953389513918244 0.9774484683065512 1.014439964850911 True
+weighted_t5__correctly_specified 0.9420584804034866 0.9688921326273621 0.9807446865017582 1.0762489609712835 False
