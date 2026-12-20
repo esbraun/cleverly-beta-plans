@@ -698,6 +698,28 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
 - Dose a4 through 1,848 verified, in progress. L1 million-row
   longitudinal median 214.666 s at a1eb2594245. Survival started.
 
+## December 20 · 02:21 Pacific
+
+- EFA-088 S1 and EFA-089 S3 at a4034f5d74e have X271–X272 through
+  [PR #1765](https://github.com/esbraun/cleverly-beta-plans/pull/1765)
+  merged 386ca60ac60. 89 confirmed with 19 S1 and six S2. Next X273 order
+  256. TRACKER has 665 bytes remaining. Keep dated log history and
+  severity order intact when shortening our own entries.
+- Independent point review at 426fb078ef7. Raw gradient SE diagnostic
+  failed. The documented leverage rule accounts for it. See
+  [challenge](reviews/C-derived-review.md). Postfit panel at 88374d98ba1
+  matched all fields. Both workers had two verified uploads each, zero
+  stderr, clean exits, no survivors and confirmed instance and disk removal.
+- Availability attempt at aa475430008 stopped at identity comparison
+  before any case. Both deposits at 45bc356f168 checked including empty
+  output, stderr and no survivors, VM and disk removed. Retire that job.
+  [Resume](briefs/A-availability-recovery.md) on launcher efa-a-availability-resume
+  with job a-availability-resume at 9c50a48bd218f18bf150519512e48953f9def45e
+  for one hour. [Independent clearance](reviews/A-resume-preflight.md).
+  Fix JSON identity only, preserve original 15 exclusions.
+- Dose a4 through 2,016 with both receipts at 4cb82fec2d9. L1 survival
+  171.39 s at 72be1a1e768, six of eight million-row cells. Both active.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
