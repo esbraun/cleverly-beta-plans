@@ -1226,6 +1226,31 @@ Run `python -B external-review/external-follow-up-audit/probes/H2/panel.py 10000
 
 For a fixed number of regimes, a backwards recursion evaluates conditional means at each at-risk row and visit, with design width growing with history. With tied discrete times the risk set has at most n rows at each time. For exact event times, the maximum size of a fully evaluated subject-by-event-time grid is n times the distinct time count. These are dimension counts for planning. They do not show the actual peak memory of a blocked implementation.
 
+### Dedicated Linux timing cells at 10,000 × 100
+
+Each [pilot cell](external-follow-up-audit/briefs/H-ladder-pilot.md) ran in isolation with two folds. L0 uses five predictors. L1 fits 500 depth-six CatBoost iterations on eight threads. Each warm column is the median of three repetitions, so learner and overhead medians need not sum to the wall median. The learner fit counts matched the preview on all 64 estimates. Each link includes the raw plan, estimates, versions and warnings.
+
+| Route | Learner | Cold s | Warm s | Learner s | Overhead s | Tree peak MiB | Increment at peak in design sizes | Fits |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Point ATE](external-follow-up-audit/runs/H-ladder-pilot/point-L0-10000-100.jsonl) | L0 | 0.195 | 0.060 | 0.007 | 0.053 | 286.9 | 3.23 | 4 |
+| [Point ATE](external-follow-up-audit/runs/H-ladder-pilot/point-L1-10000-100.jsonl) | L1 | 9.955 | 9.686 | 9.625 | 0.061 | 485.8 | 3.61 | 4 |
+| [Conditional contrast](external-follow-up-audit/runs/H-ladder-pilot/cond-L0-10000-100.jsonl) | L0 | 0.474 | 0.344 | 0.013 | 0.331 | 311.0 | 2.56 | 6 |
+| [Conditional contrast](external-follow-up-audit/runs/H-ladder-pilot/cond-L1-10000-100.jsonl) | L1 | 14.725 | 14.471 | 14.135 | 0.336 | 511.7 | 2.97 | 6 |
+| [Incremental effect](external-follow-up-audit/runs/H-ladder-pilot/tilt-L0-10000-100.jsonl) | L0 | 0.511 | 0.375 | 0.012 | 0.363 | 312.8 | 2.56 | 4 |
+| [Incremental effect](external-follow-up-audit/runs/H-ladder-pilot/tilt-L1-10000-100.jsonl) | L1 | 10.806 | 10.609 | 10.078 | 0.531 | 504.6 | 1.11 | 4 |
+| [Continuous shift](external-follow-up-audit/runs/H-ladder-pilot/shift-L0-10000-100.jsonl) | L0 | 0.537 | 0.410 | 0.040 | 0.370 | 311.3 | 2.47 | 8 |
+| [Continuous shift](external-follow-up-audit/runs/H-ladder-pilot/shift-L1-10000-100.jsonl) | L1 | 23.791 | 23.635 | 23.253 | 0.395 | 555.6 | 0.80 | 8 |
+| [Two decisions](external-follow-up-audit/runs/H-ladder-pilot/long-L0-10000-100.jsonl) | L0 | 0.558 | 0.421 | 0.021 | 0.401 | 317.3 | 2.76 | 12 |
+| [Two decisions](external-follow-up-audit/runs/H-ladder-pilot/long-L1-10000-100.jsonl) | L1 | 27.861 | 27.861 | 27.433 | 0.426 | 500.9 | 6.04 | 12 |
+| [Discrete survival](external-follow-up-audit/runs/H-ladder-pilot/surv-L0-10000-100.jsonl) | L0 | 0.538 | 0.394 | 0.015 | 0.378 | 317.0 | 5.82 | 10 |
+| [Discrete survival](external-follow-up-audit/runs/H-ladder-pilot/surv-L1-10000-100.jsonl) | L1 | 22.631 | 22.622 | 22.215 | 0.409 | 505.3 | 7.45 | 10 |
+| [Interventional mediation](external-follow-up-audit/runs/H-ladder-pilot/med-L0-10000-100.jsonl) | L0 | 0.281 | 0.146 | 0.045 | 0.101 | 295.4 | 0.34 | 20 |
+| [Interventional mediation](external-follow-up-audit/runs/H-ladder-pilot/med-L1-10000-100.jsonl) | L1 | 48.921 | 48.554 | 48.432 | 0.122 | 560.5 | 31.12 | 20 |
+| [Incremental mediation](external-follow-up-audit/runs/H-ladder-pilot/imed-L0-10000-100.jsonl) | L0 | 0.459 | 0.324 | 0.044 | 0.280 | 301.0 | 0.53 | 20 |
+| [Incremental mediation](external-follow-up-audit/runs/H-ladder-pilot/imed-L1-10000-100.jsonl) | L1 | 48.716 | 48.928 | 48.523 | 0.405 | 557.3 | 14.30 | 20 |
+
+The last memory column divides incremental RSS by the size of a design matrix. It includes native learner memory and scratch space. The two mediation routes exceed eight on that measure. Establishing excessive copying requires evidence of distinct live buffers. A single size cannot establish an exponent or a largest feasible input.
+
 ## Support-label scope table
 
 The six-column table below enumerates every expanded row at `src/cleverly/_support_rows.py:5007-5033,8711-8739`, as returned by `src/cleverly/_support.py:3215-3226`. It covers 459 unique IDs and 123 option profiles. The independent unit count, the actual number of folds and the repeat count appear together only on G42.repeated and G42.repeated_covariate_feature (minimum 500 units). Among 224 out-of-sample rows that leaves 222 without an explicit outer-fold count option. All 31 clustered or t-tier rows carry cluster count and size options. Another 16 rows use replicate designs. Of the 459 rows, 57 list point only. Five have at least one shortfall. None of these counts measures statistical performance.
