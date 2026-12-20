@@ -2,6 +2,7 @@
 from collections import Counter
 import json
 import math
+import re
 from pathlib import Path
 from statistics import mean
 import sys
@@ -44,13 +45,19 @@ def failed(key, folders, note):
     status = Path(str(path)+".status")
     require(key not in BASE and note["state"] in {*FAILURES.values(), "invalid_or_partial"},
             "failure review")
+    raw = path.read_bytes() if path.exists() else b""
+    code = status.read_text().strip() if status.exists() else None
+    require(note["sha256"] == main.sha(raw) and note["exit"] == code, "failure digest")
+    require(code is None or (re.fullmatch("[1-9][0-9]{0,2}", code) and int(code)<=255),
+            "malformed or successful exit in failure packet")
     active = []
     for folder, items in folders.items():
         require("decisions" in items, "orphan failure")
         decision, = items["decisions"]
         rec = main.load(decision)
         require(rec["label"] == name and rec["attempt"] == folder.name and rec["action"] == "start"
-                and rec["pin"] == main.PIN and "verified" not in items, "failed identity")
+                and rec["pin"] == main.PIN and re.fullmatch("[0-9a-f]{40}", rec["rev"])
+                and "verified" not in items and "verify-error" not in items, "failed identity")
         sheet = main.authorized(folder, name, rec["price"])
         main.bind(key, sheet, rec)
         require(sheet["total"] == rec["total"], "failure RAM")
@@ -60,26 +67,46 @@ def failed(key, folders, note):
                     "failed no-start")
             continue
         main.validate_start(folder, decision)
+        require(rec["rev"] == note["rev"], "reviewed launch revision")
+        for snap in items.get("inflight", []):
+            prefix = snap.read_bytes()
+            require(prefix and raw.startswith(prefix), ("orphan or changed inflight", snap))
         active.append(rec)
     require(len(active)==1 and note["attempt"]==active[0]["attempt"], "missing or duplicate failed start")
-    raw = path.read_bytes() if path.exists() else b""
-    require(note["sha256"] == main.sha(raw) and
-            note["exit"] == (status.read_text().strip() if status.exists() else None), "failure digest")
     lines = raw.splitlines()
+    op = key[0]
+    layout = ["fit"] + ([plan.p.PREP[op]] if op in plan.p.PREP else []) + [op]
+    order = [("plan",0)] + [(s,i) for i in range(4) for s in layout]
     final = {}
-    if lines:
-        env = json.loads(lines[0])
-        require(all(env[k]==v for k,v in plan.p.configure(*key).items()), "failure key")
+    torn = False
+    for j, line in enumerate(lines):
         try:
-            final = json.loads(lines[-1])
-        except json.JSONDecodeError:
-            pass
-    if final.get("stage")=="summary":
-        require(final["status"] != "completed" and
+            row = json.loads(line)
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            require(j == len(lines)-1 and j>0 and not raw.endswith((b"\r",b"\n"))
+                    and line.lstrip().startswith(b"{") and getattr(exc,"msg","")!="Extra data",
+                    "malformed failure record")
+            torn = True
+            break
+        require(isinstance(row,dict), "invalid failure row")
+        if j == 0:
+            require(row.get("stage")=="environment" and row.get("repeats")==4
+                    and row.get("total")==active[0]["total"]
+                    and all(row.get(k)==v for k,v in plan.p.configure(*key).items()), "failure key")
+        elif row.get("stage")=="summary":
+            require(j==len(lines)-1 and row.get("status") in {
+                *FAILURES, "review", "wrong_machine", "unexpected_learner_in_plan", "instrument_error"
+            }, "completed, unknown or misplaced failure summary")
+            final = row
+        else:
+            require(j<=len(order) and (row.get("stage"),row.get("i"))==order[j-1],
+                    "unexpected partial stage")
+    if final:
+        require(code in (None,"1") and
                 note["state"] == FAILURES.get(final["status"], "invalid_or_partial"), "failure status")
     else:
         require(note["state"] in {"invalid_or_partial","external_stop"}, "incomplete failure")
-    return dict(state=note["state"], review=note, final=final)
+    return dict(state=note["state"], review=note, final=final, retained_lines=len(lines), torn=torn)
 
 
 def ledger(mode):
@@ -151,6 +178,13 @@ def ledger(mode):
 def point(key, cell, axis):
     result = dict(label=LABEL(key), size=key[axis], state=cell["state"], **cell["operation"])
     if cell["state"]=="measured":
+        if key[0] in ("plot_sensitivity", "plot_confounding"):
+            prep = cell.get("preparation")
+            result["preparation"] = prep
+            if not prep or prep["regime"] is None:
+                result.update(regime=None, reasons=result["reasons"]+["unresolved preparation"])
+            elif result["regime"] is not None:
+                result["regime"] = dict(render=result["regime"], prepared=prep["regime"])
         stats = cell["stages"][key[0]]
         result.update(overhead=stats["warm"]["overhead"], rise=stats["max_delta"])
     return result

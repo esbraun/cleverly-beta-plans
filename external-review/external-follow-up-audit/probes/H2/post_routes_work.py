@@ -49,7 +49,13 @@ SENSITIVITY = ("omitted_confounding robustness_value elements benchmark simulate
 GROUPS = {"diagnostics": [DIAGNOSTICS], "sensitivity": [SENSITIVITY],
           "assess": [DIAGNOSTICS, SENSITIVITY]}
 TABLE = {"contour", "missingness", "truncation_curve", "marginal_bounds", "balance"}
+OMITTED_SOLVE = ("sensitivity/omitted_variable.py:3684-3686,3951-3989 "
+                 "omitted-variable robustness limit early return or Brent solve")
 UNKNOWN = {
+    "omitted": OMITTED_SOLVE,
+    "omitted_confounding": OMITTED_SOLVE,
+    "plot_sensitivity": "plotting/_sensitivity.py:188-217 selected grid and interval availability absent",
+    "plot_confounding": "plotting/_evalue.py:250-273 EValue limit above one and curve count unknown",
     "nuisance_models": "tested members, omissions, slopes, work rows and calibration solves absent",
     "balance": "eligible comparisons and actual redraw reference absent",
     "robustness_value": "sensitivity/omitted_variable.py:_robustness_values early return or Brent solve",
@@ -223,7 +229,15 @@ def inspect(key, env, rows, end):
         if kind != "raw":
             require(r["status"] == "completed" and r["returned"] and
                     (stage == "tipping_gamma" or r["returned"] != "NoneType"), "result")
-            routes.append(route(key, r))
+            evidence = route(key, r)
+            if stage in ("plot_sensitivity", "plot_confounding"):
+                prepared = routes[-1]
+                require(prepared["stage"] == p.PREP[stage] and prepared["i"] == r["i"],
+                        "unpaired drawing input")
+                # Include the upstream payload in the signature, without adding its time.
+                evidence["observed"]["prepared"] = prepared["observed"]
+                evidence["reasons"].extend("input: " + why for why in prepared["reasons"])
+            routes.append(evidence)
     result = dict(environment=env, observed=rows, elapsed=end["elapsed"], peak=end["peak"],
                   routes=routes, alerts=alerts)
     if kind == "raw":
