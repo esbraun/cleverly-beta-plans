@@ -1,0 +1,38 @@
+{"task": "point", "event": "start", "elapsed": 0.003234938000005627, "ceiling": 12884901888}
+{"task": "point", "event": "archive", "elapsed": 1.7842469499999964, "name": "point", "args": [100000, 100, "history"], "edits": ["r.diagnostics.learners(checks=(call,), random_state=0)"]}
+{"task": "point", "event": "enter", "elapsed": 4.985377765999999, "phase": "history", "rss": 465698816}
+{"task": "point", "event": "basis", "elapsed": 5.052224312000007, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.0545474609999985, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.064112567000009, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.073440882, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.083166788, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.092085933000007, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.100946710000002, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.109825905000008, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.118675151000005, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.1276037669999965, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.136766033000001, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.146458339000006, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.1555238739999965, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.164374550000005, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.17318301600001, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.1820945520000095, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.190922778000001, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.200189363000007, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.209989109000006, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.2191868339999985, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.228102450000009, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.236924995999999, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.245762842000005, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.254598338000008, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.263810723000006, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.273933849000002, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.283250723999998, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.292094840000004, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 5.30098712600001, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "point", "event": "basis", "elapsed": 6.171097545000009, "phase": "history", "rows": 100000, "columns": 401, "form": "additive cubic splines"}
+{"task": "point", "event": "leave", "elapsed": 11.842967041999998, "phase": "history", "wall": 6.853810196999987, "rss_peak": 1007976448, "delta": 542277632, "counts": {"coverage_basis": 30, "projection": 1}, "seconds": {"coverage_basis": 0.12337276400002395, "projection": 4.958731084000007}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+n=100000 p=100 history: 6.9s, peak RSS 961 MB (+452 over the fit's 510)
+{"task": "point", "event": "check", "elapsed": 11.843081232000003, "name": "history", "status": "ran", "refits": 0, "reading": "Bonferroni over 1 mechanism(s), 399 redraws at most per mechanism: propensity: S = 0.0008173, adjusted p = 0.909 (sequential, plug-in redraw). p-values above the family threshold are sequential estimates where marked. The history test keeps its own 5% family. A flag on a mechanism says it misses structure in its declared covariates. Its error enters the estimate's remainder only multiplied by the outcome regression's error; drift and the swaps read the estimate's response.", "detail": "('Estimated history time at most 13 s (the basis, its QR and 399 redraws per mechanism, 1 mechanisms).', 'propensity: 100000 rows, basis additive cubic splines (401 columns), 22 of 399 redraws, S / mean S* = 0.895.')"}
+{"task": "point", "event": "metrics", "elapsed": 11.84581645099999, "rss": 1007976448, "counts": {"coverage_basis": 30, "projection": 1}, "seconds": {"coverage_basis": 0.12337276400002395, "projection": 4.958731084000007}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "point", "event": "end", "elapsed": 11.845850920999993}
