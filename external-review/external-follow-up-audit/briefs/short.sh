@@ -152,6 +152,10 @@ case "$job" in
         export PYTHONPATH="$root:$root/src"
         one repeat-band runs/R-verify/repeat-band 420 reviews/band-repeat.py
         test "$(cat runs/R-verify/repeat-band.status)" = 0 ;;
+    core-check)
+        mkdir runs/F-core
+        one f-core runs/F-core/check 300 probes/F/core_check.py
+        test "$(cat runs/F-core/check.status)" = 0 ;;
     dose-summary)
         one dose-check runs/R-dose/check 120 probes/R/dose_check.py
         test "$(cat runs/R-dose/check.status)" = 0 ;;
