@@ -1,0 +1,2648 @@
+{
+  "AdaptiveIPTW": {
+    "form": [
+      "'targeted'",
+      "src/cleverly/estimators/iptw.py:1028"
+    ],
+    "reduced_outcome_learner": [
+      "None",
+      "src/cleverly/estimators/iptw.py:1029"
+    ]
+  },
+  "AdaptiveIPTWMethod": {
+    "form": [
+      "'targeted'",
+      "src/cleverly/methods.py:2703"
+    ],
+    "name": [
+      "'adaptive_iptw'",
+      "src/cleverly/methods.py:2705"
+    ],
+    "reduced_outcome_learner": [
+      "None",
+      "src/cleverly/methods.py:2704"
+    ]
+  },
+  "BlipProjection": {
+    "alpha": [
+      "0.9995",
+      "src/cleverly/longitudinal/blip.py:949"
+    ],
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/longitudinal/blip.py:952"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/longitudinal/blip.py:957"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/longitudinal/blip.py:956"
+    ],
+    "censoring_learner": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:943"
+    ],
+    "competing_learner": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:944"
+    ],
+    "features": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:935"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/longitudinal/blip.py:947"
+    ],
+    "horizons": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:939"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/longitudinal/blip.py:946"
+    ],
+    "max_iter": [
+      "20",
+      "src/cleverly/longitudinal/blip.py:950"
+    ],
+    "max_memory_bytes": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:962"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/longitudinal/blip.py:955"
+    ],
+    "n_folds": [
+      "10",
+      "src/cleverly/longitudinal/blip.py:945"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/longitudinal/blip.py:960"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/longitudinal/blip.py:954"
+    ],
+    "nodes": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:933"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:940"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:941"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:948"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:958"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:938"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:959"
+    ],
+    "simultaneous": [
+      "True",
+      "src/cleverly/longitudinal/blip.py:953"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:961"
+    ],
+    "tol": [
+      "1e-10",
+      "src/cleverly/longitudinal/blip.py:951"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:942"
+    ],
+    "weights": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:936"
+    ],
+    "weights_kind": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:937"
+    ]
+  },
+  "BlipProjection.fit": {
+    "baseline": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1038"
+    ],
+    "censoring": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1040"
+    ],
+    "censoring_probabilities": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1048"
+    ],
+    "continuous_treatment": [
+      "()",
+      "src/cleverly/longitudinal/blip.py:1046"
+    ],
+    "eliminate": [
+      "()",
+      "src/cleverly/longitudinal/blip.py:1050"
+    ],
+    "family": [
+      "'auto'",
+      "src/cleverly/longitudinal/blip.py:1045"
+    ],
+    "id": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1041"
+    ],
+    "mechanism_law": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1049"
+    ],
+    "outcome": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1036"
+    ],
+    "time_varying": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1039"
+    ],
+    "treatment": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1037"
+    ],
+    "treatment_probabilities": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1047"
+    ],
+    "weights": [
+      "None",
+      "src/cleverly/longitudinal/blip.py:1042"
+    ],
+    "weights_estimated": [
+      "False",
+      "src/cleverly/longitudinal/blip.py:1044"
+    ],
+    "weights_type": [
+      "'probability'",
+      "src/cleverly/longitudinal/blip.py:1043"
+    ]
+  },
+  "CTMLE": {
+    "candidates": [
+      "None",
+      "src/cleverly/estimators/ctmle.py:2613"
+    ],
+    "lambdas": [
+      "None",
+      "src/cleverly/estimators/ctmle.py:2620"
+    ],
+    "loss": [
+      "'auto'",
+      "src/cleverly/estimators/ctmle.py:2616"
+    ],
+    "oat_design": [
+      "None",
+      "src/cleverly/estimators/ctmle.py:2619"
+    ],
+    "ordering": [
+      "None",
+      "src/cleverly/estimators/ctmle.py:2612"
+    ],
+    "patience": [
+      "None",
+      "src/cleverly/estimators/ctmle.py:2623"
+    ],
+    "penalty": [
+      "True",
+      "src/cleverly/estimators/ctmle.py:2617"
+    ],
+    "preorder": [
+      "None",
+      "src/cleverly/estimators/ctmle.py:2611"
+    ],
+    "selection_estimand": [
+      "'ate'",
+      "src/cleverly/estimators/ctmle.py:2618"
+    ],
+    "selection_folds": [
+      "5",
+      "src/cleverly/estimators/ctmle.py:2614"
+    ],
+    "selection_inner_folds": [
+      "2",
+      "src/cleverly/estimators/ctmle.py:2615"
+    ],
+    "selection_split": [
+      "None",
+      "src/cleverly/estimators/ctmle.py:2622"
+    ],
+    "strategy": [
+      "'greedy'",
+      "src/cleverly/estimators/ctmle.py:2610"
+    ],
+    "treatment_candidates": [
+      "None",
+      "src/cleverly/estimators/ctmle.py:2621"
+    ]
+  },
+  "CollaborativeTMLEMethod": {
+    "candidates": [
+      "None",
+      "src/cleverly/methods.py:2385"
+    ],
+    "lambdas": [
+      "None",
+      "src/cleverly/methods.py:2392"
+    ],
+    "loss": [
+      "'auto'",
+      "src/cleverly/methods.py:2388"
+    ],
+    "name": [
+      "'collaborative_tmle'",
+      "src/cleverly/methods.py:2396"
+    ],
+    "oat_design": [
+      "None",
+      "src/cleverly/methods.py:2391"
+    ],
+    "ordering": [
+      "None",
+      "src/cleverly/methods.py:2384"
+    ],
+    "patience": [
+      "None",
+      "src/cleverly/methods.py:2395"
+    ],
+    "penalty": [
+      "True",
+      "src/cleverly/methods.py:2389"
+    ],
+    "preorder": [
+      "None",
+      "src/cleverly/methods.py:2383"
+    ],
+    "selection_estimand": [
+      "None",
+      "src/cleverly/methods.py:2390"
+    ],
+    "selection_folds": [
+      "5",
+      "src/cleverly/methods.py:2386"
+    ],
+    "selection_inner_folds": [
+      "2",
+      "src/cleverly/methods.py:2387"
+    ],
+    "selection_split": [
+      "None",
+      "src/cleverly/methods.py:2394"
+    ],
+    "strategy": [
+      "'greedy'",
+      "src/cleverly/methods.py:2382"
+    ],
+    "treatment_candidates": [
+      "None",
+      "src/cleverly/methods.py:2393"
+    ]
+  },
+  "CrossFitting": {
+    "enabled": [
+      "True",
+      "src/cleverly/methods.py:729"
+    ],
+    "fold_evaluation": [
+      "False",
+      "src/cleverly/methods.py:735"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/methods.py:731"
+    ],
+    "n_folds": [
+      "10",
+      "src/cleverly/methods.py:730"
+    ],
+    "repeats": [
+      "1",
+      "src/cleverly/methods.py:732"
+    ],
+    "split_plan": [
+      "None",
+      "src/cleverly/methods.py:736"
+    ],
+    "stratify_by": [
+      "'none'",
+      "src/cleverly/methods.py:733"
+    ],
+    "targeting_scheme": [
+      "'pooled'",
+      "src/cleverly/methods.py:734"
+    ]
+  },
+  "DRTMLE": {
+    "evaluation": [
+      "None",
+      "src/cleverly/estimators/drtmle.py:789"
+    ],
+    "guard": [
+      "GUARDS",
+      "src/cleverly/estimators/drtmle.py:782"
+    ],
+    "max_outer": [
+      "DEFAULT_MAX_OUTER",
+      "src/cleverly/estimators/drtmle.py:791"
+    ],
+    "randomized": [
+      "False",
+      "src/cleverly/estimators/drtmle.py:790"
+    ],
+    "reduced_crossfit": [
+      "'foldwise'",
+      "src/cleverly/estimators/drtmle.py:787"
+    ],
+    "reduced_mechanism_residual_learner": [
+      "None",
+      "src/cleverly/estimators/drtmle.py:786"
+    ],
+    "reduced_outcome_learner": [
+      "None",
+      "src/cleverly/estimators/drtmle.py:784"
+    ],
+    "reduced_treatment_learner": [
+      "None",
+      "src/cleverly/estimators/drtmle.py:785"
+    ],
+    "reduction": [
+      "'univariate'",
+      "src/cleverly/estimators/drtmle.py:783"
+    ],
+    "update_order": [
+      "'drtmle'",
+      "src/cleverly/estimators/drtmle.py:788"
+    ]
+  },
+  "DRTMLEMethod": {
+    "evaluation": [
+      "None",
+      "src/cleverly/methods.py:2563"
+    ],
+    "guard": [
+      "('Q', 'g')",
+      "src/cleverly/methods.py:2556"
+    ],
+    "name": [
+      "'drtmle'",
+      "src/cleverly/methods.py:2565"
+    ],
+    "randomized": [
+      "False",
+      "src/cleverly/methods.py:2564"
+    ],
+    "reduced_crossfit": [
+      "'foldwise'",
+      "src/cleverly/methods.py:2561"
+    ],
+    "reduced_mechanism_residual_learner": [
+      "None",
+      "src/cleverly/methods.py:2560"
+    ],
+    "reduced_outcome_learner": [
+      "None",
+      "src/cleverly/methods.py:2558"
+    ],
+    "reduced_treatment_learner": [
+      "None",
+      "src/cleverly/methods.py:2559"
+    ],
+    "reduction": [
+      "'univariate'",
+      "src/cleverly/methods.py:2557"
+    ],
+    "update_order": [
+      "'drtmle'",
+      "src/cleverly/methods.py:2562"
+    ]
+  },
+  "DirectRiesz": {
+    "c2": [
+      "0.1",
+      "src/cleverly/riesz/representers.py:136"
+    ],
+    "c3": [
+      "None",
+      "src/cleverly/riesz/representers.py:139"
+    ],
+    "dictionary": [
+      "None",
+      "src/cleverly/riesz/representers.py:133"
+    ],
+    "inner_folds": [
+      "5",
+      "src/cleverly/riesz/representers.py:137"
+    ],
+    "max_iter": [
+      "None",
+      "src/cleverly/riesz/representers.py:140"
+    ],
+    "penalty": [
+      "'cv'",
+      "src/cleverly/riesz/representers.py:134"
+    ],
+    "target": [
+      "'stage'",
+      "src/cleverly/riesz/representers.py:138"
+    ],
+    "tuning": [
+      "'theorem'",
+      "src/cleverly/riesz/representers.py:135"
+    ]
+  },
+  "GComputationMethod": {
+    "name": [
+      "'gcomp'",
+      "src/cleverly/methods.py:3607"
+    ]
+  },
+  "IPSI": {
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/longitudinal/estimator.py:12568"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/longitudinal/estimator.py:12573"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/longitudinal/estimator.py:12572"
+    ],
+    "bootstrap_interval": [
+      "'percentile'",
+      "src/cleverly/longitudinal/estimator.py:12581"
+    ],
+    "bootstrap_resampling": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:12580"
+    ],
+    "censoring_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12562"
+    ],
+    "competing_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12563"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:12566"
+    ],
+    "hazard_pooling": [
+      "'node'",
+      "src/cleverly/longitudinal/estimator.py:12582"
+    ],
+    "horizons": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12557"
+    ],
+    "keep_learners": [
+      "False",
+      "src/cleverly/longitudinal/estimator.py:12578"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/longitudinal/estimator.py:12565"
+    ],
+    "max_memory_bytes": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12585"
+    ],
+    "msm": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12558"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/longitudinal/estimator.py:12571"
+    ],
+    "n_bootstrap": [
+      "0",
+      "src/cleverly/longitudinal/estimator.py:12579"
+    ],
+    "n_folds": [
+      "10",
+      "src/cleverly/longitudinal/estimator.py:12564"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:12576"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/longitudinal/estimator.py:12570"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12559"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12560"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12567"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12574"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12556"
+    ],
+    "repeats": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:12583"
+    ],
+    "replicate_variance": [
+      "'linearized'",
+      "src/cleverly/longitudinal/estimator.py:12586"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12575"
+    ],
+    "simultaneous": [
+      "True",
+      "src/cleverly/longitudinal/estimator.py:12569"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12577"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12561"
+    ],
+    "variance": [
+      "'influence_curve'",
+      "src/cleverly/longitudinal/estimator.py:12584"
+    ]
+  },
+  "IPSIMethod": {
+    "name": [
+      "'ipsi'",
+      "src/cleverly/methods.py:3851"
+    ]
+  },
+  "IPWMethod": {
+    "name": [
+      "'ipw'",
+      "src/cleverly/methods.py:3662"
+    ],
+    "normalization": [
+      "'hajek'",
+      "src/cleverly/methods.py:3663"
+    ]
+  },
+  "Inference": {
+    "alpha": [
+      "0.05",
+      "src/cleverly/methods.py:1086"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/methods.py:1094"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/methods.py:1093"
+    ],
+    "bootstrap_interval": [
+      "'percentile'",
+      "src/cleverly/methods.py:1095"
+    ],
+    "bootstrap_resampling": [
+      "'auto'",
+      "src/cleverly/methods.py:1088"
+    ],
+    "cluster_variance": [
+      "'influence_curve'",
+      "src/cleverly/methods.py:1097"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/methods.py:1092"
+    ],
+    "n_bootstrap": [
+      "0",
+      "src/cleverly/methods.py:1087"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/methods.py:1091"
+    ],
+    "replicate_variance": [
+      "'linearized'",
+      "src/cleverly/methods.py:1098"
+    ],
+    "simultaneous": [
+      "None",
+      "src/cleverly/methods.py:1089"
+    ],
+    "variance": [
+      "None",
+      "src/cleverly/methods.py:1096"
+    ]
+  },
+  "LTMLE": {
+    "alpha": [
+      "0.9995",
+      "src/cleverly/longitudinal/estimator.py:11900"
+    ],
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/longitudinal/estimator.py:11901"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/longitudinal/estimator.py:11906"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/longitudinal/estimator.py:11905"
+    ],
+    "bootstrap_interval": [
+      "'percentile'",
+      "src/cleverly/longitudinal/estimator.py:11916"
+    ],
+    "bootstrap_resampling": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:11915"
+    ],
+    "censoring_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11892"
+    ],
+    "cluster_variance": [
+      "'influence_curve'",
+      "src/cleverly/longitudinal/estimator.py:11932"
+    ],
+    "competing_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11893"
+    ],
+    "density_bins": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11917"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:11898"
+    ],
+    "hazard_pooling": [
+      "'node'",
+      "src/cleverly/longitudinal/estimator.py:11929"
+    ],
+    "horizons": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11887"
+    ],
+    "isotonic": [
+      "False",
+      "src/cleverly/longitudinal/estimator.py:11927"
+    ],
+    "iterate": [
+      "'last'",
+      "src/cleverly/longitudinal/estimator.py:11923"
+    ],
+    "joint_initial": [
+      "'network'",
+      "src/cleverly/longitudinal/estimator.py:11895"
+    ],
+    "joint_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11894"
+    ],
+    "keep_learners": [
+      "False",
+      "src/cleverly/longitudinal/estimator.py:11913"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/longitudinal/estimator.py:11897"
+    ],
+    "max_iter": [
+      "20",
+      "src/cleverly/longitudinal/estimator.py:11907"
+    ],
+    "max_memory_bytes": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11934"
+    ],
+    "msm": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11888"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/longitudinal/estimator.py:11904"
+    ],
+    "n_bootstrap": [
+      "0",
+      "src/cleverly/longitudinal/estimator.py:11914"
+    ],
+    "n_folds": [
+      "10",
+      "src/cleverly/longitudinal/estimator.py:11896"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:11911"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/longitudinal/estimator.py:11903"
+    ],
+    "node_bounds": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11930"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11889"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11890"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11899"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11909"
+    ],
+    "ratio": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11918"
+    ],
+    "ratio_trim": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11928"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11886"
+    ],
+    "repeats": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:11919"
+    ],
+    "replicate_variance": [
+      "'linearized'",
+      "src/cleverly/longitudinal/estimator.py:11933"
+    ],
+    "restricted_horizons": [
+      "()",
+      "src/cleverly/longitudinal/estimator.py:11935"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11910"
+    ],
+    "simultaneous": [
+      "True",
+      "src/cleverly/longitudinal/estimator.py:11902"
+    ],
+    "step_bound": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11921"
+    ],
+    "step_search": [
+      "True",
+      "src/cleverly/longitudinal/estimator.py:11922"
+    ],
+    "step_size": [
+      "0.001",
+      "src/cleverly/longitudinal/estimator.py:11926"
+    ],
+    "stopping": [
+      "'relative'",
+      "src/cleverly/longitudinal/estimator.py:11920"
+    ],
+    "survival_model": [
+      "'iterated_mean'",
+      "src/cleverly/longitudinal/estimator.py:11924"
+    ],
+    "targeting": [
+      "'iterative'",
+      "src/cleverly/longitudinal/estimator.py:11925"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11912"
+    ],
+    "tol": [
+      "1e-10",
+      "src/cleverly/longitudinal/estimator.py:11908"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:11891"
+    ],
+    "variance": [
+      "'influence_curve'",
+      "src/cleverly/longitudinal/estimator.py:11931"
+    ]
+  },
+  "ModelSpec": {
+    "censoring_learner": [
+      "None",
+      "src/cleverly/methods.py:616"
+    ],
+    "censoring_library": [
+      "None",
+      "src/cleverly/methods.py:628"
+    ],
+    "competing_learner": [
+      "None",
+      "src/cleverly/methods.py:617"
+    ],
+    "density_bins": [
+      "None",
+      "src/cleverly/methods.py:620"
+    ],
+    "hazard_library": [
+      "None",
+      "src/cleverly/methods.py:627"
+    ],
+    "hazard_pooling": [
+      "'node'",
+      "src/cleverly/methods.py:624"
+    ],
+    "intermediate_learner": [
+      "None",
+      "src/cleverly/methods.py:612"
+    ],
+    "mediated_intermediate_learner": [
+      "None",
+      "src/cleverly/methods.py:615"
+    ],
+    "mediated_treatment_learner": [
+      "None",
+      "src/cleverly/methods.py:614"
+    ],
+    "min_retain": [
+      "None",
+      "src/cleverly/methods.py:623"
+    ],
+    "missingness_learner": [
+      "None",
+      "src/cleverly/methods.py:611"
+    ],
+    "outcome_by_arm": [
+      "False",
+      "src/cleverly/methods.py:625"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/methods.py:609"
+    ],
+    "phase_one_learner": [
+      "None",
+      "src/cleverly/methods.py:619"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/methods.py:613"
+    ],
+    "ratio": [
+      "None",
+      "src/cleverly/methods.py:621"
+    ],
+    "sampling_learner": [
+      "None",
+      "src/cleverly/methods.py:618"
+    ],
+    "screen_treatment": [
+      "False",
+      "src/cleverly/methods.py:622"
+    ],
+    "survival_model": [
+      "None",
+      "src/cleverly/methods.py:626"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/methods.py:610"
+    ]
+  },
+  "ParametricGFormula": {
+    "covariate_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:13626"
+    ],
+    "covariate_types": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:13625"
+    ],
+    "hazard_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:13628"
+    ],
+    "n_derivative_draws": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:13624"
+    ],
+    "n_draws": [
+      "10",
+      "src/cleverly/longitudinal/estimator.py:13623"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:13627"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:13629"
+    ]
+  },
+  "ParametricGFormulaMethod": {
+    "covariate_learner": [
+      "None",
+      "src/cleverly/methods.py:3749"
+    ],
+    "covariate_types": [
+      "None",
+      "src/cleverly/methods.py:3748"
+    ],
+    "hazard_learner": [
+      "None",
+      "src/cleverly/methods.py:3750"
+    ],
+    "n_derivative_draws": [
+      "None",
+      "src/cleverly/methods.py:3747"
+    ],
+    "n_draws": [
+      "10",
+      "src/cleverly/methods.py:3746"
+    ],
+    "name": [
+      "'parametric_gformula'",
+      "src/cleverly/methods.py:3745"
+    ]
+  },
+  "RieszTMLE": {
+    "submodel": [
+      "'covariate'",
+      "src/cleverly/riesz/engine.py:239"
+    ]
+  },
+  "RieszTMLEMethod": {
+    "cross_fitting": [
+      "CrossFitting()",
+      "src/cleverly/methods.py:4120"
+    ],
+    "inference": [
+      "Inference()",
+      "src/cleverly/methods.py:4122"
+    ],
+    "models": [
+      "ModelSpec()",
+      "src/cleverly/methods.py:4119"
+    ],
+    "name": [
+      "'riesz_tmle'",
+      "src/cleverly/methods.py:4125"
+    ],
+    "representer": [
+      "field(default_factory=DirectRiesz)",
+      "src/cleverly/methods.py:4124"
+    ],
+    "runtime": [
+      "Runtime()",
+      "src/cleverly/methods.py:4123"
+    ],
+    "targeting": [
+      "RieszTargeting()",
+      "src/cleverly/methods.py:4121"
+    ]
+  },
+  "RieszTargeting": {
+    "kind": [
+      "'logistic'",
+      "src/cleverly/methods.py:3959"
+    ],
+    "max_iter": [
+      "20",
+      "src/cleverly/methods.py:3961"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/methods.py:3963"
+    ],
+    "submodel": [
+      "'covariate'",
+      "src/cleverly/methods.py:3958"
+    ],
+    "submodel_alpha": [
+      "0.9995",
+      "src/cleverly/methods.py:3960"
+    ],
+    "tol": [
+      "1e-10",
+      "src/cleverly/methods.py:3962"
+    ]
+  },
+  "Runtime": {
+    "keep_learners": [
+      "False",
+      "src/cleverly/methods.py:1228"
+    ],
+    "max_memory_bytes": [
+      "None",
+      "src/cleverly/methods.py:1227"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/methods.py:1225"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/methods.py:1223"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/methods.py:1224"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/methods.py:1226"
+    ]
+  },
+  "SDR": {
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/longitudinal/estimator.py:12241"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/longitudinal/estimator.py:12246"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/longitudinal/estimator.py:12245"
+    ],
+    "bootstrap_interval": [
+      "'percentile'",
+      "src/cleverly/longitudinal/estimator.py:12254"
+    ],
+    "bootstrap_resampling": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:12253"
+    ],
+    "censoring_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12235"
+    ],
+    "competing_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12236"
+    ],
+    "density_bins": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12255"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:12239"
+    ],
+    "hazard_pooling": [
+      "'node'",
+      "src/cleverly/longitudinal/estimator.py:12258"
+    ],
+    "horizons": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12230"
+    ],
+    "keep_learners": [
+      "False",
+      "src/cleverly/longitudinal/estimator.py:12251"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/longitudinal/estimator.py:12238"
+    ],
+    "max_memory_bytes": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12261"
+    ],
+    "msm": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12231"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/longitudinal/estimator.py:12244"
+    ],
+    "n_bootstrap": [
+      "0",
+      "src/cleverly/longitudinal/estimator.py:12252"
+    ],
+    "n_folds": [
+      "10",
+      "src/cleverly/longitudinal/estimator.py:12237"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:12249"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/longitudinal/estimator.py:12243"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12232"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12233"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12240"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12247"
+    ],
+    "ratio": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12256"
+    ],
+    "ratio_trim": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12257"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12229"
+    ],
+    "repeats": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:12259"
+    ],
+    "replicate_variance": [
+      "'linearized'",
+      "src/cleverly/longitudinal/estimator.py:12263"
+    ],
+    "restricted_horizons": [
+      "()",
+      "src/cleverly/longitudinal/estimator.py:12262"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12248"
+    ],
+    "simultaneous": [
+      "True",
+      "src/cleverly/longitudinal/estimator.py:12242"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12250"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12234"
+    ],
+    "variance": [
+      "'influence_curve'",
+      "src/cleverly/longitudinal/estimator.py:12260"
+    ]
+  },
+  "SDRMethod": {
+    "name": [
+      "'sdr'",
+      "src/cleverly/methods.py:3392"
+    ]
+  },
+  "SequentialIPW": {
+    "normalization": [
+      "'hajek'",
+      "src/cleverly/longitudinal/estimator.py:13334"
+    ]
+  },
+  "StructuralNestedMean": {
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/longitudinal/structural.py:1481"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/longitudinal/structural.py:1486"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/longitudinal/structural.py:1485"
+    ],
+    "blip_features": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1472"
+    ],
+    "censoring_learner": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1495"
+    ],
+    "horizons": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1496"
+    ],
+    "keep_learners": [
+      "False",
+      "src/cleverly/longitudinal/structural.py:1491"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/longitudinal/structural.py:1478"
+    ],
+    "max_memory_bytes": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1492"
+    ],
+    "min_eigenvalue": [
+      "DEFAULT_MIN_EIGENVALUE",
+      "src/cleverly/longitudinal/structural.py:1480"
+    ],
+    "msm": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1493"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/longitudinal/structural.py:1484"
+    ],
+    "n_folds": [
+      "10",
+      "src/cleverly/longitudinal/structural.py:1476"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/longitudinal/structural.py:1489"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/longitudinal/structural.py:1483"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1473"
+    ],
+    "positivity_margin": [
+      "0.01",
+      "src/cleverly/longitudinal/structural.py:1479"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1494"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1487"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1471"
+    ],
+    "regimens": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1469"
+    ],
+    "regression_learner": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1475"
+    ],
+    "repeats": [
+      "1",
+      "src/cleverly/longitudinal/structural.py:1477"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1488"
+    ],
+    "simultaneous": [
+      "True",
+      "src/cleverly/longitudinal/structural.py:1482"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1490"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1474"
+    ]
+  },
+  "StructuralNestedMean.fit": {
+    "baseline": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1573"
+    ],
+    "censoring": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1575"
+    ],
+    "continuous_treatment": [
+      "()",
+      "src/cleverly/longitudinal/structural.py:1581"
+    ],
+    "family": [
+      "'auto'",
+      "src/cleverly/longitudinal/structural.py:1580"
+    ],
+    "id": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1576"
+    ],
+    "outcome": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1571"
+    ],
+    "time_varying": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1574"
+    ],
+    "treatment": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1572"
+    ],
+    "weights": [
+      "None",
+      "src/cleverly/longitudinal/structural.py:1577"
+    ],
+    "weights_estimated": [
+      "False",
+      "src/cleverly/longitudinal/structural.py:1579"
+    ],
+    "weights_type": [
+      "'probability'",
+      "src/cleverly/longitudinal/structural.py:1578"
+    ]
+  },
+  "SurvivalCTMLE": {
+    "alpha": [
+      "0.9995",
+      "src/cleverly/longitudinal/collaborative.py:1947"
+    ],
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/longitudinal/collaborative.py:1948"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/longitudinal/collaborative.py:1966"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/longitudinal/collaborative.py:1965"
+    ],
+    "bootstrap_interval": [
+      "'percentile'",
+      "src/cleverly/longitudinal/collaborative.py:1970"
+    ],
+    "bootstrap_resampling": [
+      "'auto'",
+      "src/cleverly/longitudinal/collaborative.py:1969"
+    ],
+    "candidates": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1989"
+    ],
+    "censoring_learner": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1983"
+    ],
+    "competing_learner": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1984"
+    ],
+    "density_bins": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1985"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/longitudinal/collaborative.py:1946"
+    ],
+    "hazard_pooling": [
+      "'node'",
+      "src/cleverly/longitudinal/collaborative.py:1954"
+    ],
+    "horizons": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1942"
+    ],
+    "isotonic": [
+      "False",
+      "src/cleverly/longitudinal/collaborative.py:1980"
+    ],
+    "iterate": [
+      "'last'",
+      "src/cleverly/longitudinal/collaborative.py:1974"
+    ],
+    "keep_learners": [
+      "False",
+      "src/cleverly/longitudinal/collaborative.py:1959"
+    ],
+    "lambdas": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1992"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/longitudinal/collaborative.py:1945"
+    ],
+    "loss": [
+      "'auto'",
+      "src/cleverly/longitudinal/collaborative.py:1997"
+    ],
+    "max_iter": [
+      "20",
+      "src/cleverly/longitudinal/collaborative.py:1949"
+    ],
+    "max_memory_bytes": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1998"
+    ],
+    "msm": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1977"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/longitudinal/collaborative.py:1964"
+    ],
+    "n_bootstrap": [
+      "0",
+      "src/cleverly/longitudinal/collaborative.py:1968"
+    ],
+    "n_folds": [
+      "1",
+      "src/cleverly/longitudinal/collaborative.py:1944"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/longitudinal/collaborative.py:1957"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/longitudinal/collaborative.py:1963"
+    ],
+    "node_bounds": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1978"
+    ],
+    "oat_design": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1994"
+    ],
+    "ordering": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1990"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1943"
+    ],
+    "patience": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1988"
+    ],
+    "penalty": [
+      "True",
+      "src/cleverly/longitudinal/collaborative.py:1953"
+    ],
+    "preorder": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1991"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1981"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1976"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1955"
+    ],
+    "ratio": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1986"
+    ],
+    "ratio_trim": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1979"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1941"
+    ],
+    "repeats": [
+      "1",
+      "src/cleverly/longitudinal/collaborative.py:1967"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1956"
+    ],
+    "selection_estimand": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1996"
+    ],
+    "selection_folds": [
+      "5",
+      "src/cleverly/longitudinal/collaborative.py:1951"
+    ],
+    "selection_inner_folds": [
+      "2",
+      "src/cleverly/longitudinal/collaborative.py:1995"
+    ],
+    "selection_split": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1952"
+    ],
+    "simultaneous": [
+      "False",
+      "src/cleverly/longitudinal/collaborative.py:1962"
+    ],
+    "step_bound": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1972"
+    ],
+    "step_search": [
+      "True",
+      "src/cleverly/longitudinal/collaborative.py:1973"
+    ],
+    "step_size": [
+      "0.001",
+      "src/cleverly/longitudinal/collaborative.py:1975"
+    ],
+    "stopping": [
+      "'relative'",
+      "src/cleverly/longitudinal/collaborative.py:1971"
+    ],
+    "strategy": [
+      "'greedy'",
+      "src/cleverly/longitudinal/collaborative.py:1987"
+    ],
+    "survival_model": [
+      "'hazard'",
+      "src/cleverly/longitudinal/collaborative.py:1960"
+    ],
+    "targeting": [
+      "'iterative'",
+      "src/cleverly/longitudinal/collaborative.py:1961"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1958"
+    ],
+    "tol": [
+      "1e-10",
+      "src/cleverly/longitudinal/collaborative.py:1950"
+    ],
+    "treatment_candidates": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1993"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/collaborative.py:1982"
+    ]
+  },
+  "SurvivalDRTMLE": {
+    "alpha": [
+      "0.9995",
+      "src/cleverly/longitudinal/drift.py:1686"
+    ],
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/longitudinal/drift.py:1687"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/longitudinal/drift.py:1702"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/longitudinal/drift.py:1701"
+    ],
+    "bootstrap_interval": [
+      "'percentile'",
+      "src/cleverly/longitudinal/drift.py:1706"
+    ],
+    "bootstrap_resampling": [
+      "'auto'",
+      "src/cleverly/longitudinal/drift.py:1705"
+    ],
+    "censoring_learner": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1682"
+    ],
+    "competing_learner": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1719"
+    ],
+    "density_bins": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1720"
+    ],
+    "evaluation": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1728"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/longitudinal/drift.py:1685"
+    ],
+    "guard": [
+      "('Q', 'g')",
+      "src/cleverly/longitudinal/drift.py:1688"
+    ],
+    "hazard_pooling": [
+      "'node'",
+      "src/cleverly/longitudinal/drift.py:1690"
+    ],
+    "horizons": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1679"
+    ],
+    "isotonic": [
+      "False",
+      "src/cleverly/longitudinal/drift.py:1717"
+    ],
+    "iterate": [
+      "'last'",
+      "src/cleverly/longitudinal/drift.py:1710"
+    ],
+    "keep_learners": [
+      "False",
+      "src/cleverly/longitudinal/drift.py:1695"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/longitudinal/drift.py:1684"
+    ],
+    "max_iter": [
+      "200",
+      "src/cleverly/longitudinal/drift.py:1689"
+    ],
+    "msm": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1714"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/longitudinal/drift.py:1700"
+    ],
+    "n_bootstrap": [
+      "0",
+      "src/cleverly/longitudinal/drift.py:1704"
+    ],
+    "n_folds": [
+      "10",
+      "src/cleverly/longitudinal/drift.py:1683"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/longitudinal/drift.py:1693"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/longitudinal/drift.py:1699"
+    ],
+    "node_bounds": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1715"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1680"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1718"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1713"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1691"
+    ],
+    "randomized": [
+      "False",
+      "src/cleverly/longitudinal/drift.py:1729"
+    ],
+    "ratio": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1721"
+    ],
+    "ratio_trim": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1716"
+    ],
+    "reduced_crossfit": [
+      "'foldwise'",
+      "src/cleverly/longitudinal/drift.py:1726"
+    ],
+    "reduced_mechanism_residual_learner": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1725"
+    ],
+    "reduced_outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1723"
+    ],
+    "reduced_treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1724"
+    ],
+    "reduction": [
+      "'univariate'",
+      "src/cleverly/longitudinal/drift.py:1722"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1678"
+    ],
+    "repeats": [
+      "1",
+      "src/cleverly/longitudinal/drift.py:1703"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1692"
+    ],
+    "simultaneous": [
+      "False",
+      "src/cleverly/longitudinal/drift.py:1698"
+    ],
+    "step_bound": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1708"
+    ],
+    "step_search": [
+      "True",
+      "src/cleverly/longitudinal/drift.py:1709"
+    ],
+    "step_size": [
+      "0.001",
+      "src/cleverly/longitudinal/drift.py:1711"
+    ],
+    "stopping": [
+      "'relative'",
+      "src/cleverly/longitudinal/drift.py:1707"
+    ],
+    "survival_model": [
+      "'hazard'",
+      "src/cleverly/longitudinal/drift.py:1696"
+    ],
+    "targeting": [
+      "'iterative'",
+      "src/cleverly/longitudinal/drift.py:1697"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1694"
+    ],
+    "tol": [
+      "1e-10",
+      "src/cleverly/longitudinal/drift.py:1712"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/drift.py:1681"
+    ],
+    "update_order": [
+      "'drtmle'",
+      "src/cleverly/longitudinal/drift.py:1727"
+    ]
+  },
+  "TMLE": {
+    "alpha": [
+      "0.9995",
+      "src/cleverly/estimators/tmle.py:1806"
+    ],
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/estimators/tmle.py:1823"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/estimators/tmle.py:1830"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/estimators/tmle.py:1829"
+    ],
+    "bootstrap_resampling": [
+      "'auto'",
+      "src/cleverly/estimators/tmle.py:1825"
+    ],
+    "cluster_variance": [
+      "'influence_curve'",
+      "src/cleverly/estimators/tmle.py:1842"
+    ],
+    "conditional_form": [
+      "'arm_mean'",
+      "src/cleverly/estimators/tmle.py:1812"
+    ],
+    "cross_fit": [
+      "True",
+      "src/cleverly/estimators/tmle.py:1796"
+    ],
+    "cv_evaluation": [
+      "False",
+      "src/cleverly/estimators/tmle.py:1798"
+    ],
+    "density_bins": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1820"
+    ],
+    "effect_modification": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1818"
+    ],
+    "estimands": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1813"
+    ],
+    "family": [
+      "'auto'",
+      "src/cleverly/estimators/tmle.py:1793"
+    ],
+    "fluctuation": [
+      "'logistic'",
+      "src/cleverly/estimators/tmle.py:1794"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/estimators/tmle.py:1804"
+    ],
+    "incremental": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1816"
+    ],
+    "intermediate_learner": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1792"
+    ],
+    "interventions": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1814"
+    ],
+    "iterate": [
+      "'last'",
+      "src/cleverly/estimators/tmle.py:1837"
+    ],
+    "keep_learners": [
+      "False",
+      "src/cleverly/estimators/tmle.py:1847"
+    ],
+    "learned_rule": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1819"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/estimators/tmle.py:1800"
+    ],
+    "max_iter": [
+      "20",
+      "src/cleverly/estimators/tmle.py:1832"
+    ],
+    "max_memory_bytes": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1848"
+    ],
+    "min_retain": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1810"
+    ],
+    "missingness_learner": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1791"
+    ],
+    "msm": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1817"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/estimators/tmle.py:1828"
+    ],
+    "n_bootstrap": [
+      "0",
+      "src/cleverly/estimators/tmle.py:1824"
+    ],
+    "n_folds": [
+      "10",
+      "src/cleverly/estimators/tmle.py:1799"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/estimators/tmle.py:1840"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/estimators/tmle.py:1827"
+    ],
+    "nuisance_bound": [
+      "DEFAULT_NUISANCE_BOUND",
+      "src/cleverly/estimators/tmle.py:1807"
+    ],
+    "outcome_by_arm": [
+      "False",
+      "src/cleverly/estimators/tmle.py:1811"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1789"
+    ],
+    "phase_one_learner": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1845"
+    ],
+    "policies": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1815"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1805"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1838"
+    ],
+    "ratio": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1821"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1822"
+    ],
+    "repeats": [
+      "1",
+      "src/cleverly/estimators/tmle.py:1801"
+    ],
+    "replicate_variance": [
+      "'linearized'",
+      "src/cleverly/estimators/tmle.py:1843"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1839"
+    ],
+    "sampling_bounds": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1846"
+    ],
+    "sampling_learner": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1844"
+    ],
+    "screen_treatment": [
+      "False",
+      "src/cleverly/estimators/tmle.py:1809"
+    ],
+    "simultaneous": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1826"
+    ],
+    "split_plan": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1803"
+    ],
+    "step_bound": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1835"
+    ],
+    "step_search": [
+      "True",
+      "src/cleverly/estimators/tmle.py:1836"
+    ],
+    "step_size": [
+      "0.001",
+      "src/cleverly/estimators/tmle.py:1831"
+    ],
+    "stopping": [
+      "'relative'",
+      "src/cleverly/estimators/tmle.py:1834"
+    ],
+    "stratify_folds": [
+      "'none'",
+      "src/cleverly/estimators/tmle.py:1802"
+    ],
+    "target_weights": [
+      "False",
+      "src/cleverly/estimators/tmle.py:1808"
+    ],
+    "targeting": [
+      "'iterative'",
+      "src/cleverly/estimators/tmle.py:1795"
+    ],
+    "targeting_scheme": [
+      "'pooled'",
+      "src/cleverly/estimators/tmle.py:1797"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1841"
+    ],
+    "tol": [
+      "1e-10",
+      "src/cleverly/estimators/tmle.py:1833"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/estimators/tmle.py:1790"
+    ]
+  },
+  "TMLE.fit": {
+    "case_control": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2445"
+    ],
+    "certain": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2444"
+    ],
+    "continuous_treatment": [
+      "()",
+      "src/cleverly/estimators/tmle.py:2438"
+    ],
+    "covariates": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2425"
+    ],
+    "delta": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2426"
+    ],
+    "dose_atoms": [
+      "()",
+      "src/cleverly/estimators/tmle.py:2440"
+    ],
+    "id": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2430"
+    ],
+    "intermediate": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2431"
+    ],
+    "mechanism_law": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2436"
+    ],
+    "outcome": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2423"
+    ],
+    "phase_one": [
+      "()",
+      "src/cleverly/estimators/tmle.py:2442"
+    ],
+    "phase_two": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2441"
+    ],
+    "sampling_probability": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2443"
+    ],
+    "strata": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2432"
+    ],
+    "treatment": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2424"
+    ],
+    "treatment_covariates": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2437"
+    ],
+    "treatment_delta": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2434"
+    ],
+    "treatment_kind": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2433"
+    ],
+    "treatment_probabilities": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2435"
+    ],
+    "treatment_support": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2439"
+    ],
+    "weights": [
+      "None",
+      "src/cleverly/estimators/tmle.py:2427"
+    ],
+    "weights_estimated": [
+      "False",
+      "src/cleverly/estimators/tmle.py:2429"
+    ],
+    "weights_type": [
+      "'probability'",
+      "src/cleverly/estimators/tmle.py:2428"
+    ]
+  },
+  "TMLEMethod": {
+    "cross_fitting": [
+      "CrossFitting()",
+      "src/cleverly/methods.py:1794"
+    ],
+    "inference": [
+      "Inference()",
+      "src/cleverly/methods.py:1796"
+    ],
+    "models": [
+      "ModelSpec()",
+      "src/cleverly/methods.py:1793"
+    ],
+    "name": [
+      "'tmle'",
+      "src/cleverly/methods.py:1798"
+    ],
+    "runtime": [
+      "Runtime()",
+      "src/cleverly/methods.py:1797"
+    ],
+    "targeting": [
+      "Targeting()",
+      "src/cleverly/methods.py:1795"
+    ]
+  },
+  "Targeting": {
+    "algorithm": [
+      "'iterative'",
+      "src/cleverly/methods.py:957"
+    ],
+    "conditional_form": [
+      "'arm_mean'",
+      "src/cleverly/methods.py:970"
+    ],
+    "fluctuation": [
+      "'logistic'",
+      "src/cleverly/methods.py:956"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/methods.py:958"
+    ],
+    "isotonic": [
+      "False",
+      "src/cleverly/methods.py:971"
+    ],
+    "iterate": [
+      "'last'",
+      "src/cleverly/methods.py:969"
+    ],
+    "max_iter": [
+      "20",
+      "src/cleverly/methods.py:964"
+    ],
+    "node_bounds": [
+      "None",
+      "src/cleverly/methods.py:973"
+    ],
+    "norm": [
+      "None",
+      "src/cleverly/methods.py:974"
+    ],
+    "nuisance_bound": [
+      "0.01",
+      "src/cleverly/methods.py:960"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/methods.py:959"
+    ],
+    "ratio_trim": [
+      "None",
+      "src/cleverly/methods.py:972"
+    ],
+    "sampling_bounds": [
+      "None",
+      "src/cleverly/methods.py:975"
+    ],
+    "step_bound": [
+      "None",
+      "src/cleverly/methods.py:967"
+    ],
+    "step_search": [
+      "True",
+      "src/cleverly/methods.py:968"
+    ],
+    "step_size": [
+      "0.001",
+      "src/cleverly/methods.py:963"
+    ],
+    "stopping": [
+      "'relative'",
+      "src/cleverly/methods.py:966"
+    ],
+    "submodel_alpha": [
+      "0.9995",
+      "src/cleverly/methods.py:961"
+    ],
+    "target_weights": [
+      "False",
+      "src/cleverly/methods.py:962"
+    ],
+    "tol": [
+      "1e-10",
+      "src/cleverly/methods.py:965"
+    ]
+  },
+  "_Baseline": {
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/longitudinal/estimator.py:12856"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/longitudinal/estimator.py:12861"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/longitudinal/estimator.py:12860"
+    ],
+    "bootstrap_resampling": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:12868"
+    ],
+    "censoring_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12851"
+    ],
+    "competing_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12852"
+    ],
+    "density_bins": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12869"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:12854"
+    ],
+    "horizons": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12847"
+    ],
+    "keep_learners": [
+      "False",
+      "src/cleverly/longitudinal/estimator.py:12866"
+    ],
+    "msm": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12871"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/longitudinal/estimator.py:12859"
+    ],
+    "n_bootstrap": [
+      "0",
+      "src/cleverly/longitudinal/estimator.py:12867"
+    ],
+    "n_folds": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:12853"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:12864"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/longitudinal/estimator.py:12858"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12848"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12849"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12855"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12862"
+    ],
+    "ratio": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12870"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12846"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12863"
+    ],
+    "simultaneous": [
+      "True",
+      "src/cleverly/longitudinal/estimator.py:12857"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12865"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:12850"
+    ]
+  },
+  "_SequentialEstimator": {
+    "alpha_sig": [
+      "0.05",
+      "src/cleverly/longitudinal/estimator.py:6547"
+    ],
+    "band_reference": [
+      "DEFAULT_BAND_REFERENCE",
+      "src/cleverly/longitudinal/estimator.py:6552"
+    ],
+    "band_scale": [
+      "DEFAULT_BAND_SCALE",
+      "src/cleverly/longitudinal/estimator.py:6551"
+    ],
+    "bootstrap_interval": [
+      "'percentile'",
+      "src/cleverly/longitudinal/estimator.py:6559"
+    ],
+    "bootstrap_resampling": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:6558"
+    ],
+    "censoring_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6541"
+    ],
+    "cluster_variance": [
+      "'influence_curve'",
+      "src/cleverly/longitudinal/estimator.py:6475"
+    ],
+    "competing_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6542"
+    ],
+    "density_bins": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6560"
+    ],
+    "g_bounds": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:6545"
+    ],
+    "hazard_pooling": [
+      "'node'",
+      "src/cleverly/longitudinal/estimator.py:6563"
+    ],
+    "horizons": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6536"
+    ],
+    "isotonic": [
+      "False",
+      "src/cleverly/longitudinal/estimator.py:6466"
+    ],
+    "joint_initial": [
+      "'network'",
+      "src/cleverly/longitudinal/estimator.py:6472"
+    ],
+    "joint_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6470"
+    ],
+    "keep_learners": [
+      "False",
+      "src/cleverly/longitudinal/estimator.py:6566"
+    ],
+    "learner_folds": [
+      "5",
+      "src/cleverly/longitudinal/estimator.py:6544"
+    ],
+    "max_memory_bytes": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6483"
+    ],
+    "msm": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6537"
+    ],
+    "multiplier_kind": [
+      "DEFAULT_KIND",
+      "src/cleverly/longitudinal/estimator.py:6550"
+    ],
+    "n_bootstrap": [
+      "0",
+      "src/cleverly/longitudinal/estimator.py:6557"
+    ],
+    "n_folds": [
+      "10",
+      "src/cleverly/longitudinal/estimator.py:6543"
+    ],
+    "n_jobs": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:6555"
+    ],
+    "n_multiplier": [
+      "DEFAULT_N_REPLICATES",
+      "src/cleverly/longitudinal/estimator.py:6549"
+    ],
+    "node_bounds": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6468"
+    ],
+    "outcome_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6538"
+    ],
+    "pseudo_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6539"
+    ],
+    "q_bounds": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6546"
+    ],
+    "random_state": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6553"
+    ],
+    "ratio": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6561"
+    ],
+    "ratio_trim": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6562"
+    ],
+    "reference": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6535"
+    ],
+    "repeats": [
+      "1",
+      "src/cleverly/longitudinal/estimator.py:6564"
+    ],
+    "replicate_variance": [
+      "'linearized'",
+      "src/cleverly/longitudinal/estimator.py:6479"
+    ],
+    "restricted_horizons": [
+      "()",
+      "src/cleverly/longitudinal/estimator.py:6501"
+    ],
+    "run_id": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6554"
+    ],
+    "simultaneous": [
+      "True",
+      "src/cleverly/longitudinal/estimator.py:6548"
+    ],
+    "step_size": [
+      "0.001",
+      "src/cleverly/longitudinal/estimator.py:6465"
+    ],
+    "survival_model": [
+      "'iterated_mean'",
+      "src/cleverly/longitudinal/estimator.py:6463"
+    ],
+    "targeting": [
+      "'iterative'",
+      "src/cleverly/longitudinal/estimator.py:6464"
+    ],
+    "threads_per_fit": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6556"
+    ],
+    "treatment_learner": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:6540"
+    ],
+    "variance": [
+      "'influence_curve'",
+      "src/cleverly/longitudinal/estimator.py:6565"
+    ]
+  },
+  "_SequentialEstimator.fit": {
+    "baseline": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7701"
+    ],
+    "censoring": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7703"
+    ],
+    "censoring_probabilities": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7711"
+    ],
+    "continuous_treatment": [
+      "()",
+      "src/cleverly/longitudinal/estimator.py:7709"
+    ],
+    "dose_atoms": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7713"
+    ],
+    "eliminate": [
+      "()",
+      "src/cleverly/longitudinal/estimator.py:7714"
+    ],
+    "family": [
+      "'auto'",
+      "src/cleverly/longitudinal/estimator.py:7708"
+    ],
+    "id": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7704"
+    ],
+    "mechanism_law": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7712"
+    ],
+    "outcome": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7699"
+    ],
+    "time_varying": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7702"
+    ],
+    "treatment": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7700"
+    ],
+    "treatment_probabilities": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7710"
+    ],
+    "weights": [
+      "None",
+      "src/cleverly/longitudinal/estimator.py:7705"
+    ],
+    "weights_estimated": [
+      "False",
+      "src/cleverly/longitudinal/estimator.py:7707"
+    ],
+    "weights_type": [
+      "'probability'",
+      "src/cleverly/longitudinal/estimator.py:7706"
+    ]
+  }
+}
