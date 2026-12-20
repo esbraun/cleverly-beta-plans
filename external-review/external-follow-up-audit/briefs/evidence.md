@@ -43,7 +43,7 @@ This is a set of short deterministic checks. No statistical or timing study.
 
 On interruption reconcile both the private snapshots and every existing file.
 On a fresh assignment pass only unstarted part names as the third argument
-to short.sh, a single comma-separated list drawn from laws, verdicts, resolve,
+to short.sh, a single comma-separated list drawn from laws, verdicts, resolve, options,
 primary-data, rpilot, rsmoke, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
 clean checkout with the same probe versions. If the environment record already
 exists use the unique attempt tag as the fourth argument. Verify the new
@@ -84,3 +84,8 @@ manifests and tables. Check all 459 row IDs against 157 study slugs and the
 individual case declarations. Keep all mismatches for investigation. A
 candidate match by name does not establish calibration. Preserve both the
 transcript and tables. No fitting or new sampling is permitted in this part.
+
+Then run [the fixed option checks](D-2.md) on the same pin. For both D
+commands this supervisor routes stdout to runs/evidence/{resolve,options}.jsonl
+as plain text and saves stderr, status and time separately. Reserve runs/D-2
+for the four generated tables. Inspect every warning and exception.

@@ -2,7 +2,7 @@
 # Source from briefs/short.sh only after checking out the committed run SHA.
 set -euo pipefail
 mkdir -p runs/evidence
-assign=${3:-laws,verdicts,resolve,primary-data,rpilot,rsmoke,optional-source,optional-wheel,hospital-ate,hospital-rr}
+assign=${3:-laws,verdicts,resolve,options,primary-data,rpilot,rsmoke,optional-source,optional-wheel,hospital-ate,hospital-rr}
 selected() { [[ ,$assign, == *",$1,"* ]]; }
 
 if selected laws; then one laws runs/evidence/laws 150 probes/F/evidence_laws.py "$root"; fi
@@ -14,6 +14,10 @@ if selected resolve; then
     shopt -s nullglob
     tables=(runs/D-2/*)
     if (( ${#tables[@]} )); then save_part resolve-tables "${tables[@]}"; fi
+    test -z "$(git -C "$root" status --porcelain)"
+fi
+if selected options; then
+    one options runs/evidence/options 600 probes/D/resolve_options.py "$root"
     test -z "$(git -C "$root" status --porcelain)"
 fi
 if selected primary-data; then
