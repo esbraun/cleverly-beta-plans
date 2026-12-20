@@ -89,7 +89,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
 | Point TMLE, continuous ATE | no | coverage .640 and .740 with skew, .7438 at p/n=.5 | width warning absent from export | partial, 300k × 100 and 100k × 300 L0 | EFA-001, EFA-054 |
-| Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
+| Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning, [X182-F5](external-follow-up-audit/R-bounds-next-main-results.md) .83900–.96650 entirely experimental | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
 | ATT, ATC and clustered point fits | no | ATT .92875 and .93719 in steep tails, ATE .9004 with 26 unequal sites | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, EFA-055, X151-F16 |
@@ -3777,7 +3777,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X179-F4 | Unrun | Unverified | — |
 | X179-F7 | Unrun | Unverified | — |
 | X181-F4 | Related checks 101 passed, full replay unverified | Unverified | — |
-| X182-F5 | [Three historical p13 replays](external-follow-up-audit/R-bounds-next-history-results.md), all experimental. Both fixed-bound numerical summaries matched. Auto coverage changed from .920 to .960 on 200 draws. | Original support label absent on each call. New sampling assessed separately. | — |
+| X182-F5 | [Three historical p13 replays](external-follow-up-audit/R-bounds-next-history-results.md), all experimental. Both fixed-bound numerical summaries matched. Auto coverage changed from .920 to .960 on 200 draws. | Original support label absent. [New draws](external-follow-up-audit/R-bounds-next-main-results.md) gave 0/4,000 supported per setting, three all-experimental coverage alarms and no confirmation trigger. | — |
 | X182-F7 | Related checks 5 passed, full replay unverified | Unverified | — |
 | X182-F10 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X182-F13 | Related checks 32 passed, full replay unverified | Unverified | — |
