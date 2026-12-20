@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/1bcf10c90e615d7f2ff52c36f16a39be00e0c188/external-review/external-follow-up-audit-findings.md)
-has 123 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/a153a6dc46388219e8361e9e0797736f12ed0ecc/external-review/external-follow-up-audit-findings.md)
+has 125 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -23,7 +23,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
 | S2 major | X187–X190, X202–X203, X296, X299 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295, X297, X298, X300, X301, X302, X303, X304, X306 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295, X297, X298, X300, X301, X302, X303, X304, X306, X307, X308 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280, X283, X293, X305 |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -233,17 +233,17 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 247 | X264 [Withhold uncalibrated density placebo verdicts](rows/X264/scope.md) | S1 EFA-081 fix queued | none | Trace both band rows. |
 | 248 | X265 [Describe dependence in banded placebo reports](rows/X265/scope.md) | S3 EFA-082 fix queued | none | Trace dose labels. |
 | 249 | X266 [Identify the learners in the cumulative-bound study](rows/X266/scope.md) | S3 EFA-083 docs queued | none | Check all four learners. |
-| 250 | X267 [Label custom contrasts accurately on forests](rows/X267/scope.md) | S3 EFA-084 fix queued | none | Compare the guide quotient, subtraction and native ratio. |
-| 251 | X268 [Specify the common null for log-contrast tests](rows/X268/scope.md) | S4 EFA-085 docs queued | none | Check the two defaults in the inference reference. |
-| 252 | X269 [Describe the target of transformed trial intervals](rows/X269/scope.md) | S3 EFA-086 fix queued | none | Trace the inherited projection wording for a doubled effect. |
-| 253 | X270 [Export longitudinal simultaneous limits](rows/X270/scope.md) | S3 EFA-087 fix queued | none | Compare point and three-plan table exports. |
-| 254 | X271 [Limit point contrast support to measured questions](rows/X271/scope.md) | S1 EFA-088 fix queued | none | Trace which functions receive derived support. |
-| 255 | X272 [Keep point band status beside exported bounds](rows/X272/scope.md) | S3 EFA-089 fix queued | none | Compare band and individual support in point frames. |
-| 256 | X273 [Match derivative C-TMLE support to each target](rows/X273/scope.md) | S1 EFA-090 fix queued | none | Check the C10 selector for each issued interval. |
-| 257 | X274 [Check arm evidence for fold-targeted CV-TMLE](rows/X274/scope.md) | S1 EFA-091 fix queued | none | Compare T04 levels with the two-fold ATE check. |
-| 258 | X275 [Identify the arm-mean evidence for few clusters](rows/X275/scope.md) | S3 EFA-092 fix queued | none | Reconcile T11 citations with both floor studies. |
-| 259 | X276 [Match survival guard evidence to the fitted engine](rows/X276/scope.md) | S1 EFA-093 fix queued | none | Compare empty guard with native hazard LTMLE. |
-| 260 | X277 [Exclude incompatible designs in available_methods](rows/X277/scope.md) | S3 EFA-094 fix queued | none | Check fixed doses before listing methods. |
+| 250 | X267 [Label custom contrasts accurately on forests](rows/X267/scope.md) | S3 EFA-084 fix queued | none | Compare three contrasts. |
+| 251 | X268 [Specify the common null for log-contrast tests](rows/X268/scope.md) | S4 EFA-085 docs queued | none | Check both defaults. |
+| 252 | X269 [Describe the target of transformed trial intervals](rows/X269/scope.md) | S3 EFA-086 fix queued | none | Trace the doubled effect. |
+| 253 | X270 [Export longitudinal simultaneous limits](rows/X270/scope.md) | S3 EFA-087 fix queued | none | Compare table exports. |
+| 254 | X271 [Limit point contrast support to measured questions](rows/X271/scope.md) | S1 EFA-088 fix queued | none | Trace derived support. |
+| 255 | X272 [Keep point band status beside exported bounds](rows/X272/scope.md) | S3 EFA-089 fix queued | none | Compare support fields. |
+| 256 | X273 [Match derivative C-TMLE support to each target](rows/X273/scope.md) | S1 EFA-090 fix queued | none | Trace C10 selection. |
+| 257 | X274 [Check arm evidence for fold-targeted CV-TMLE](rows/X274/scope.md) | S1 EFA-091 fix queued | none | Compare T04 targets. |
+| 258 | X275 [Identify the arm-mean evidence for few clusters](rows/X275/scope.md) | S3 EFA-092 fix queued | none | Verify T11 citations. |
+| 259 | X276 [Match survival guard evidence to the fitted engine](rows/X276/scope.md) | S1 EFA-093 fix queued | none | Check hazard guards. |
+| 260 | X277 [Exclude incompatible designs in available_methods](rows/X277/scope.md) | S3 EFA-094 fix queued | none | Trace fixed doses. |
 | 261 | X278 [List required settings for feasible methods](rows/X278/scope.md) | S3 EFA-095 fix queued | none | Compare only with default plans. |
 | 262 | X279 [Qualify the clustered C-TMLE refusal](rows/X279/scope.md) | S3 EFA-096 fix queued | none | Trace the strategy guard. |
 | 263 | X280 [Use the identified effect in the refusal guide](rows/X280/scope.md) | S4 EFA-097 docs queued | none | Locate the public receiver. |
@@ -273,7 +273,9 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 287 | X304 [Distinguish gamma values in summaries](rows/X304/scope.md) | S3 EFA-121 fix queued | none | Compare boundary rows. |
 | 288 | X305 [Show distinct support bounds](rows/X305/scope.md) | S4 EFA-122 fix queued | none | Check rounding. |
 | 289 | X306 [Correct the LTMLE cost promise](rows/X306/scope.md) | S3 EFA-123 docs queued | none | Check pricing. |
-| 290 | RELEASE-0.2.12 PyPI release | holds for X151 | release thread | see progress.md |
+| 290 | X307 [Qualify survival walk growth](rows/X307/scope.md) | S3 EFA-124 fix queued | none | Check tied times. |
+| 291 | X308 [Explain CatBoost prediction threads](rows/X308/scope.md) | S3 EFA-125 docs queued | none | Trace prediction. |
+| 292 | RELEASE-0.2.12 PyPI release | holds for X151 | release thread | see progress.md |
 
 ## Study queue
 
@@ -290,7 +292,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X307**, **F44**, **Fix-22**, queue **84**, row order **291**. Take the next one and bump
+Next free: **X309**, **F44**, **Fix-22**, queue **84**, row order **293**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -301,18 +303,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X184–X247 (167–230) for EFA-001–064. X184 first. No study launched. X193 retained trial figures and attribution. X221 extended to both weighted hazard routes. X237 gained independently recounted 25-variable confirmation.
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
 - 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
-- 2026-12-20: Queued X281–X283 (264–266) for EFA-098–100.
-- 2026-12-20: Queued X284–X285 (267–268) for EFA-101–102. Extended X221 to four survival rows.
-- 2026-12-20: Queued X286–X288 (269–271) for EFA-103–105.
-- 2026-12-20: Queued X289 (272) for EFA-106.
-- 2026-12-20: Queued X290 (273) for EFA-107.
-- 2026-12-20: Queued X291 (274) for EFA-108.
-- 2026-12-20: Queued X292–X293 (275–276) for EFA-109–110.
-- 2026-12-20: Queued X294 (277) for EFA-111.
-- 2026-12-20: Queued X295 (278) for EFA-112.
-- 2026-12-20: Queued X296–X297 (279–280) for EFA-113–114.
-- 2026-12-20: Queued X298–X300 (281–283) for EFA-115–117.
-- 2026-12-20: Extended X216 to learned density under EFA-033.
-- 2026-12-20: Queued X301–X302 (284–285) for EFA-118–119.
-- 2026-12-20: Queued X303–X305 (286–288) for EFA-120–122.
-- 2026-12-20: Queued X306 (289) for EFA-123.
+- 2026-12-20: Queued X281–X308 (264–291) for EFA-098–125 (lines merged for the byte budget). X221 covers four survival rows; X216 covers learned density (EFA-033).

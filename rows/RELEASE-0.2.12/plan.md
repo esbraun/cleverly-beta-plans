@@ -26,7 +26,7 @@ and anything else outside the audit. What has merged at the cut ships, with its 
 
 2026-12-20 18:40Z: **hold**. X151 is running the F5 re-selection (two Sonnet runners, about
 105 core-h, from 16:35Z), then the registered run, review and library PR. G2 waits on Eric's card.
-Main is at `e42b72ba6` (#1227, 12-19 19:21Z); 67 PRs merged since v0.2.11 (#1155-#1230).
+Docs build (`-W`) passes on the draft branch. Main is at `e42b72ba6` (#1227, 12-19 19:21Z); 67 PRs merged since v0.2.11 (#1155-#1230).
 Four rerun-pending rows remain (`two_phase_tmle`, `ltmle_few_cluster`, `adaptive_iptw_pairing`,
 `few_cluster_adaptive_learners`: X151 Q4/Q5, laptop).
 
@@ -55,7 +55,10 @@ bullet is rechecked against the merged diff (template step 7), and PRs merged af
 
 1. Ask the coordinator for a merge freeze on cleverly-tmle `main` until the release merges.
 2. Rebase the branch onto the cut SHA (or recreate it: version, notes, releases.md).
-3. Re-execute all 28 notebooks from that commit, one at a time, committing and pushing each.
+3. Re-execute all 28 notebooks from that commit, one at a time, committing and pushing each,
+   in an environment synced from `uv.lock` (`uv sync --extra all`; scikit-learn 1.9.1 at
+   12-20). Under a floating install, scikit-learn 1.10 prints a `C` FutureWarning into six
+   notebooks (dry run 12-20; see section 2).
    Read every changed output; fix prose quoting a moved number.
 4. Targeted checks only (no full suite in the cloud): notebook stamp and tutorial tests,
    `pytest -q tests/unit/test_documentation_runtime.py -k <stem> -m slow` per notebook,
