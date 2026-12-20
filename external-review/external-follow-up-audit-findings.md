@@ -7,7 +7,7 @@
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
 - Workstreams: A, B1–B6, C–G, H1, H2 and R. The coordinator and in-session reviewers used GCP workers for the continuation. See [coverage](#coverage) for departures from the original assignments.
-- Time spent: about 1.5 hours for the initial pass, then 18 hours 0 minutes through 10:07 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 18 hours 6 minutes through 10:13 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
@@ -6627,13 +6627,13 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X166-F1 | [Fixed replay](external-follow-up-audit/R-mid-fixed-results.md) No projection accumulation at five nodes. | Three nodes also used at most two live curve blocks. | — |
 | X166-F8 | [Fixed replay](external-follow-up-audit/R-mid-fixed-results.md) GLM prediction covered traced peak at 1.39×. | Logistic covered it at 1.43×. Archived warnings suppressed. | — |
 | X166-F9 | [Panel](external-follow-up-audit/R-mid-panel-results.md) No at 100k × 100 cold, five nodes. Peak 2.472 GB, no large pair in direct fields. | Three nodes also below eight design increments. Nested retention unverified. | — |
-| X167-F1 | Unrun | Unverified | — |
+| X167-F1 | [Deep](external-follow-up-audit/R-mid-deep-results.md) Low budgets refused, 4 GiB fitted. | One and four jobs matched estimates and variance fields. Larger networks open. | — |
 | X168-F4 | One-step hazard flagged both separated arms | Ten folds retained detection. Unmodified control quiet | — |
 | X168-F5 | Unrun | Unverified | — |
 | X168-F6 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X168-F7 | [Fixed replay](external-follow-up-audit/R-mid-fixed-results.md) Packed coefficients, targeting increments below eight designs, whole-fit rises above. Copy count unresolved. | 25 intervals with horizons unchanged, outside calibration. No guard prediction measured. | — |
-| X169-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X169-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X169-F1 | [Choice](external-follow-up-audit/R-mid-choice-results.md) 100k warning before training. At horizon 10 the 10,344 pairs and 10,763 solves reconcile. | Horizon 5 gave 10,812 solves. Horizon count unchanged. | — |
+| X169-F2 | [Choice](external-follow-up-audit/R-mid-choice-results.md) At 100k the largest g2 candidate added 382,779,392 bytes over entry. | 10k and 30k also measured. No whole-call guard verdict. | — |
 | X170-F3 | Related checks 2 passed, full replay unverified | No failure in related canonical and no-retention block checks | — |
 | X170-F4 | Unrun | Unverified | — |
 | X171-F5 | Unrun | Unverified | — |

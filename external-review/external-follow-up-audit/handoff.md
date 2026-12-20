@@ -1280,6 +1280,10 @@ Plans #1781 and #1782 merged through X305. The [threshold review](reviews/R-thre
 
 #181 H2 final 1599b1eaf28 two packets verified, complete with 420 unmeasured. [Independent review](reviews/H-post-final-challenge.md) and documented §7 exceptions in report. #36 both Twins streams c4383b184f6 each 22 cells with setup drift only, all 56 prefixes matched, 59 verified transfers. #47 79ed71547cd fixed six replays plus control, eight verified packets. All three workers and disks removed. #48 choice and #49 panel dispatched from approved 251857bbd2d5599d0267abddac1e5afbc23a1aac. #66 active. Remaining 17 VM-hours for #50–54, #59, #67, #130, #142, #174, #176 then #177 and #182. No discretionary reruns.
 
+## 10:13 Pacific, December 20
+
+#49 original learned2 preview refused. [Reviewed continuation](reviews/R-panel-resume.md) released untouched ipw5 and ipw3 only on original worker at 251857bbd2d5599d0267abddac1e5afbc23a1aac with elapsed charged from #48 launch, new environment file, original interpreter, no install. Subset completed 278a6139e40. Thirteen verified receipts. #48 eight and #50 seven verified with clean exits. All three VMs and disks confirmed removed. #51 CatBoost and #52 hazard are active. #52 initial checkout failed before PID, installer or probe. Completed checkout from verified FETCH_HEAD on same worker, lease rechecked, dispatched once. #66 last survival running, 69/70 L1 checked. Thirteen hours remaining after #52 for #53–54, #59, #67, #130, #142, #174, #176–177 and #182.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
