@@ -34,3 +34,39 @@ plug-in MCSE 0 and exact 99% interval [.99121, 1]. Under the
 [.99472, 1]. None of those intervals was supported. The supported-coverage
 comparison is inconclusive. No supported coverage rate can be inferred from
 the pooled descriptive result.
+
+## X151 ATT comparisons
+
+Completed main comparisons follow the [frozen criteria](briefs/R-primary-main.md).
+Coverage and its Monte Carlo SE use the indicated denominator. Limits are two-sided
+exact 99%. Short counts hits after shrinking each endpoint's distance to the estimate
+by 75%. Every shortened comparison triggered the alarm and lost at least five
+percentage points. Warned counts fits with one or more recorded warnings. The
+links give every status and denominator, below-floor groups, unconditional issuance
+and yield, and bias and SE diagnostics. No fit errors or invalids were reported here.
+
+| Cell | Denominator | Hits / issued | Coverage (MCSE) | Exact 99% | Short | Warned | Decision |
+| --- | --- | ---: | ---: | --- | ---: | ---: | --- |
+| [mix6att](runs/R-primary-main/logs/rmain-a/mix6att-summary.jsonl) | pooled | 1143/1200 | 0.95250 (0.00614) | [0.93438, 0.96691] | 536 | 1200 | No alarm |
+| [att6](runs/R-primary-main/logs/rmain-a/att6-summary.jsonl) | pooled | 9036/10000 | 0.90360 (0.00295) | [0.89575, 0.91106] | 3582 | 9994 | Clear alarm |
+| [att6](runs/R-primary-main/logs/rmain-a/att6-summary.jsonl) | supported | 650/697 | 0.93257 (0.00950) | [0.90430, 0.95472] | 239 | 696 | No alarm |
+| [att6](runs/R-primary-main/logs/rmain-a/att6-summary.jsonl) | supported in [24,32) | 567/607 | 0.93410 (0.01007) | [0.90377, 0.95737] | 214 | 606 | No alarm |
+| [att15](runs/R-primary-main/logs/rmain-a/att15-summary.jsonl) | supported | 1235/1306 | 0.94564 (0.00627) | [0.92740, 0.96053] | 470 | 1305 | No alarm |
+| [tail10](runs/R-primary-main/logs/rmain-a/tail10-summary.jsonl) | supported | 2229/2400 | 0.92875 (0.00525) | [0.91415, 0.94162] | 873 | 2399 | Clear alarm |
+| [tail15](runs/R-primary-main/logs/rmain-a/tail15-summary.jsonl) | supported | 3755/4000 | 0.93875 (0.00379) | [0.92833, 0.94811] | 1457 | 3824 | Confirm at 4R |
+
+The clustered X151-F4 witness did not reproduce the old miss in the pooled
+comparison. Omitting ID under the same mixture gave 9,303 experimental intervals,
+of which 8,386 covered (descriptive .90143, MCSE .00309). The three att6 rows
+overlap. Their difference does not establish a causal effect of assigning a label,
+and the non-alarm among supported intervals does not establish calibration for
+[X151-F15](../library-audit-2026-12-06/findings/X151-F15.md).
+
+The steep-tail alarm is on supported estimates. The first tail10 and tail15
+records both warn about propensity truncation. Tail10's RMS estimated SE divided
+by empirical SD was .90735 and its mean error was -.00328 (MCSE .00114).
+This is new evidence on [X151-F16](../library-audit-2026-12-06/findings/X151-F16.md),
+an acknowledged limitation in the [inference reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L324-L328).
+It adds no new cause. For tail15 the unrounded exact upper bound .948113426371765
+triggers [one independent confirmation](briefs/R-confirm.md). Keep the main result
+and its warnings visible alongside the confirmation.
