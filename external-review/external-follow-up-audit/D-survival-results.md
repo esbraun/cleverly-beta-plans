@@ -1,6 +1,6 @@
 # D · Survival support on seven fixed public fits
 
-**Disposition.** Extend EFA-038 / X221 to four additional rows, subject to independent reproduction. The fixed visit-4 comparisons show 16 issued Wald intervals with a support claim outside the corresponding checks. The three clustered routes all returned experimental intervals. They refute the proposed overclaim on those paths. Two narrower S3 candidates concern the explanation for the experimental status and the generated evidence descriptions. Neither calls for upgrading a label.
+**Disposition.** Extend EFA-038 / X221 to four additional rows, confirmed by [independent reproduction](reviews/D-survival-challenge.md) and [the second seven outputs](runs/evidence/survival-scope-review.jsonl). The fixed visit-4 comparisons show 16 issued Wald intervals with a support claim outside the corresponding checks. The three clustered routes all returned experimental intervals. They refute the proposed overclaim on those paths. Two confirmed S3 findings concern the explanation for the experimental status and the generated evidence descriptions. Neither calls for upgrading a label.
 
 | Records | Fixed comparison | Result |
 |---|---|---|
@@ -107,7 +107,7 @@ The two studies' primary levels belong to the single-cause survival law (`canoni
 
 The [floor table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_inference_status.py#L646-L658) has no corresponding survival floor. Lines 856–875 use a conservative threshold when a design or kind lacks an applicable floor. This distinction matters. A recorded assessment at one cluster count does not determine a floor across counts, or guarantee that every subsequent variance revision has been tested. The claim of no registered measurement goes further than the floor lookup supports.
 
-The [reference rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L833-L850) uses the effective df count with a lower bound of one on the resulting df. The result takes account of which regimens the estimate reads, even on equal-size clusters. `longitudinal/estimator.py:5277–5333,5699–5711` and `inference/influence.py:949–968` set the individual value before the support callback. The static reason is unchanged.
+The [reference rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L833-L850) uses the effective df count with a lower bound of one on the resulting df. The result takes account of which regimens the estimate reads, even on equal-size clusters. `longitudinal/estimator.py:5277–5333,5699–5711` and `inference/influence.py:949–968` set the individual value before the support callback. The static reason is unchanged. The [definition of J and the arm-specific reductions](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L726-L771) explain why the effective count can decrease even with equally sized clusters.
 
 **Reproduction.** Same command, [records 3–5](runs/evidence/survival-scope.jsonl#L3-L5), seed 78025.
 
