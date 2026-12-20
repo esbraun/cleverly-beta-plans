@@ -17,4 +17,4 @@ Follow the band fields through the dose result frame builder and documented expo
 
 ## Acceptance criteria
 
-- Whenever joint bounds are exported, preserve separately named band support. Test mixed and concordant labels against the fit and summary, including the absence of a band. Verify a standalone tabular round trip and update the schema documentation.
+- Whenever joint bounds are exported, preserve separately named band support. Test mixed and concordant labels against the fit and summary, including the absence of a band. After a standalone table round trip, require the band label, reason and limits to match `result.band.support`, including the draw-count caveat. Verify the numerical bounds against the fitted band and update the schema documentation.
