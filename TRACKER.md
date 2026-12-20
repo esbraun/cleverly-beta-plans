@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/bd840998e6cc8094998c8c310df29826ff2b576a/external-review/external-follow-up-audit-findings.md)
-has 64 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/92fe604701ccc607b61669f1312a78d8a6aa480d/external-review/external-follow-up-audit-findings.md)
+has 67 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -22,7 +22,7 @@ Independent rows can proceed in parallel. Keep X151's existing assignment and st
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets, mediation ratios, sparse SNMM intervals, high-dimensional in-sample inference, rare site responses, composite targets and case-control odds ratios |
 | S2 major | X187–X190, X202–X203 | Clustered inference, sensitivity guidance, assessment cost, pipeline routing and survival replay |
 | S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width, CV-TMLE citations, SNMM assessment guidance, DR-TMLE evidence reporting, case-control verdicts and weights, six-level policy caveats and study description, auxiliary method labels, adaptive IPTW settings and cross-fitting guidance |
-| S4 minor | X198, X227 | Example and dose threshold rounding |
+| S4 minor | X198, X227, X248–X250 | Example and dose threshold rounding, assessment counts, method tables and trial defaults |
 
 Confirm each finding against current main before changing anything. Follow the
 [row process](guide/process.md) and [study rules](guide/studies.md). Close each row with its
@@ -212,6 +212,9 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 228 | X245 [Preserve longitudinal estimator names in forest plots](rows/X245/scope.md) | priority audit · S3 · EFA-062 · fix · queued | none | Show the actual reference method on every row when callers leave labels to the plot. |
 | 229 | X246 [Describe the initial propensity in the one-step IPTW adjustment report](rows/X246/scope.md) | priority audit · S3 · EFA-063 · fix · queued | none | Explain the mechanism used for each form in the full adjustment summary. |
 | 230 | X247 [State the outcome-bound requirement in cross-fitting advice](rows/X247/scope.md) | priority audit · S3 · EFA-064 · fix · queued | none | Keep the interval warning and suggest only options available on the fitted scale. |
+| 231 | X248 [Include the deferred learner check in the assessment walkthrough](rows/X248/scope.md) | priority audit · S4 · EFA-065 · docs · queued | none | Explain why learners need an explicit choice and update the counts. |
+| 232 | X249 [Place the settings indicator in the correct methods table](rows/X249/scope.md) | priority audit · S4 · EFA-066 · docs · queued | none | Show how to print the identified question and find the fits column. |
+| 233 | X250 [Qualify the method default for trials with external data](rows/X250/scope.md) | priority audit · S4 · EFA-067 · docs · queued | none | Distinguish the default for trials with external data from the usual TMLE default. |
 
 ## Study queue
 
@@ -228,7 +231,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X248**, **F44**, **Fix-22**, queue **84**, row order **231**. Take the next one and bump
+Next free: **X251**, **F44**, **Fix-22**, queue **84**, row order **234**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -266,3 +269,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X243–X244 (orders 226–227) for EFA-060 and EFA-061, six-level policy limit attribution and study description.
 - 2026-12-19: Queued X245–X246 (orders 228–229) for EFA-062 and EFA-063, forest labels and one-step settings.
 - 2026-12-19: Queued X247 (order 230) for EFA-064 and added the independently recounted 25-variable confirmation to X237.
+- 2026-12-20: Queued X248–X250 (orders 231–233) for EFA-065–067 on assessment, reading output and trial defaults.
