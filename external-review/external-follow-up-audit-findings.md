@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 10 hours 51 minutes of continuation through 02:58 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 10 hours 58 minutes of continuation through 03:05 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -98,6 +98,8 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-094 | S3 | confirmed | seam | LONG | The method list offers five incompatible estimators for a fixed continuous regimen |
 | EFA-095 | S3 | confirmed | seam | RESULT | The methods table omits settings needed to start a valid plan |
 | EFA-096 | S3 | confirmed | seam | POINT | A clustered C-TMLE refusal overlooks the derivative strategy |
+| EFA-098 | S3 | confirmed | seam | DOCS | The public tilt docstring still says every nonzero tilt reuses the original spread |
+| EFA-099 | S3 | confirmed | seam | SENS | An exported tilt interval loses its descriptive qualification |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -111,10 +113,11 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-078 | S4 | confirmed | seam | DOCS | The foldwise DR-TMLE guide points to a retired pilot note on the pooled row |
 | EFA-085 | S4 | confirmed | seam | DOCS | The technical reference omits the explicit null needed to match log-transform p-values |
 | EFA-097 | S4 | confirmed | seam | DOCS | The refusal reference sends readers to the wrong object |
+| EFA-100 | S4 | confirmed | seam | REFUTE | The longitudinal noise summary omits the added visit columns |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100
 
 ## Confidence scorecard
 
@@ -4279,6 +4282,126 @@ The [independent comparison](external-follow-up-audit/reviews/D-guard-review.md)
 
 ---
 
+### EFA-098: The public tilt docstring still says every nonzero tilt reuses the original spread
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** `cleverly.sensitivity.missingness_tilt` and the result's `sensitivity.missingness` facade
+- **Location:** `src/cleverly/sensitivity/missingness.py:52–64,523–530,758–780`, `src/cleverly/assessment.py:8233–8251`, `docs/api/sensitivity-validation.md:49` under Sensitivity.
+
+**What is wrong.** The [public function](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/missingness.py#L523-L530) says “At ``gamma != 0`` every parameter reports its spread under ``plugin_std_err``” and describes the original spread centered on the tilted point. This fails for the ordinary TMLE arm contrast in the hospital check.
+
+**Why it is wrong.** The [user guide, When outcomes are missing](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/sensitivity.md#L454-L483) distinguishes independently targeted intervals from diagnostic spreads. The [targeted branch](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/missingness.py#L758-L780) writes `"std_err": tilted.std_error` and the tilted interval. Whether a study licenses that interval is a separate question.
+
+**Reproduction.** Run `python -u -B -I probes/C/journey_hospital.py "$root"` from the audit directory with the pinned library installed and `root` its checkout. The [seeded fixture](external-follow-up-audit/probes/C/journey_hospital.py) primes 0 versus 1 before saving and then asks for 2 versus 1. The same setup in an ordinary Python session is
+
+```python
+from probes.C.journey_hospital import np, pd, cl, loaded, LogisticRegression
+n, g = 3600, np.random.default_rng(48001)
+site, x, a = g.integers(90, size=n), g.uniform(-1, 1, n), g.integers(3, size=n)
+m = g.binomial(1, .59 + .13*a - .12*x)
+y = g.binomial(1, .15 + .1*a + .08*x)
+df = pd.DataFrame(dict(site=site, w=(1+(site%4)/3)*(1+.6*x), x=x, a=a, m=m,
+                       y=np.where(m, y, np.nan)), index=55+g.permutation(n))
+design = cl.PointTreatment(treatment="a", outcome="y", adjustment=("x",),
+                           cluster="site", missingness="m", weights="w")
+model = LogisticRegression(max_iter=500)
+r = cl.CausalStudy(df, design=design).identify(cl.ATE(reference=1)).estimate(
+    outcome_learner=model, treatment_learner=model, missingness_learner=model,
+    random_state=48001, cross_fit=False, g_bounds=(.001, .999), nuisance_bound=.001, n_jobs=1)
+r.sensitivity.elements(estimand="ate[0.0 vs 1.0]", nu2_estimator="plugin")
+b = loaded(r)
+b.sensitivity.elements(estimand="ate[2.0 vs 1.0]", nu2_estimator="plugin")
+t = b.sensitivity.missingness(estimands=("ate[2.0 vs 1.0]",), gamma=(0., .7),
+                              arm_gamma={0: 0., 1: 0., 2: 1.})
+print(t.descriptive, t.to_frame().to_dict("records"))
+```
+
+[Loaded and live](external-follow-up-audit/runs/C/journey-hospital.jsonl#L36-L40) agree. The gamma-zero SE is 0.024341515. Following the function docstring would predict that same value under `plugin_std_err` at .7. Instead the row reports `std_err=0.023967378` with `ci_lower=0.064634947` and `ci_upper=0.158861671`. The opposite direction gives SE 0.024234162. There are no `plugin_` fields.
+
+**Impact.** An analyst following the API reference can look for absent columns or mistake a re-estimated spread for a fixed diagnostic. The observed numbers do not show the earlier numerical defect.
+
+**Suggested fix.** Mirror the module's distinction between targeted intervals, descriptive coverage status and diagnostic plug-in spread in the function docstring.
+
+**Related.** [CDR-001](codex-deep-review-triage.md#L14) changed the implementation in two stages. This text still describes the interim behavior.
+
+[Independent review](external-follow-up-audit/reviews/C-tilt-challenge.md) checked this conclusion against both the saved calls and the implementation.
+
+---
+
+### EFA-099: An exported tilt interval loses its descriptive qualification
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SENS
+- **Component:** `MissingnessTilt.to_frame()`
+- **Location:** `src/cleverly/sensitivity/missingness.py:576–601,815–836`, `src/cleverly/sensitivity/_objects.py:143–155,521–524`, `src/cleverly/sensitivity/_summaries.py:1354–1357`.
+
+**What is wrong.** The hospital tilt marks the selected contrast descriptive off zero. The exported table includes its interval without this qualification. Live and loaded results lose the same information at export.
+
+**Why it is wrong.** The [evidence page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/missingness-tilt.md#L177-L181) requires two arms. The [object](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/_objects.py#L521-L524) defines descriptive as “the estimands whose interval off ``gamma = 0`` no validation study licenses.” The summary reads this property. The frame uses `return emit_frame(self._payload(), backend=self.backend)`, which emits only stored row fields. The guide describes the summary and figure caveat correctly. The seam is the handoff of the same limits through a table.
+
+**Reproduction.** Use EFA-098's command and fixture. [Lines 36–40](external-follow-up-audit/runs/C/journey-hospital.jsonl#L36-L40) give the two sides of the comparison.
+
+```python
+print(t.descriptive)
+print(list(t.to_frame()))
+```
+
+The recorded property lists `ate[2.0 vs 1.0]`. The record keys are `gamma`, `estimand`, `psi`, `std_err`, `ci_lower`, `ci_upper`, `is_mar` and the three arm gammas. The .7 row should carry the descriptive qualification beside its bounds. `is_mar=False` says the assumption changed. It does not say whether coverage was measured.
+
+**Impact.** A recipient of the table alone can read the interval as having the same validation as a measured tilt. No row explicitly claims calibrated coverage. The object retains the caveat.
+
+**Suggested fix.** Export an interval-status field separating the original fit, licensed or descriptive targeted tilts, and diagnostic spreads. Derive it from the row and the existing reading.
+
+**Related.** CDR-001 concerns interval computation. EFA-022 has an analogous loss in a separate dose-response exporter.
+
+[Independent review](external-follow-up-audit/reviews/C-tilt-challenge.md) checked this conclusion against both the saved calls and the implementation.
+
+---
+
+### EFA-100: The longitudinal noise summary omits the added visit columns
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** REFUTE
+- **Component:** `random_common_cause` with `noise_nodes=True`
+- **Location:** `src/cleverly/_summary/vocabulary.py:1041,1062–1065`, `src/cleverly/validation/_refute_summary.py:93–104,127–136`, `src/cleverly/validation/refute.py:5103–5136,6010–6024,6505–6508,7266–7284,7310–7321`.
+
+**What is wrong.** The SDR and MSM summaries both say “cleverly adds a column of pure noise to the adjustment set.” The actual perturbation adds one baseline column and a column before each of two decisions. Neither summary identifies the selected option.
+
+**Why it is wrong.** [Longitudinal refutation](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/validation-methods.md#L4916-L4920) distinguishes the two perturbations. The [refit](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/refute.py#L6010-L6024) draws the extra matrix with `rng.normal(size=(data.n, data.n_times))`. The report's generic purpose is keyed by test name and the noise record carries no node option.
+
+**Reproduction.** Run `python -u -B -I probes/C/journey_visits.py "$root"`. The shortened [fixture](external-follow-up-audit/probes/C/journey_visits.py) comparison from the audit directory is
+
+```python
+from probes.C.journey_visits import fit, loaded, np, N, NOISE
+r = loaded(fit(False))
+name = "ey_regimen[both]"
+report = r.diagnostics.refute(estimand=name, tests=("random_common_cause",),
+    n_replicates=2, noise_nodes=True, random_state=NOISE)
+g = np.random.default_rng(NOISE)
+u, nodes = g.normal(size=N), g.normal(size=(N, 2))
+print(report.summary(), report.tests[0].values[0])
+print(fit(False, (u, nodes))[name].psi, fit(False, u)[name].psi)
+```
+
+[SDR](external-follow-up-audit/runs/C/journey-visits.jsonl#L14-L20) gives 0.483987164 for both the first reported draw and the three-column refit. One column gives 0.483501958. [MSM](external-follow-up-audit/runs/C/journey-visits.jsonl#L33-L38) gives 0.124838996 versus 0.124853449. Expect the note to identify both the baseline and per-visit columns.
+
+**Impact.** A reader reproducing the test from the note can choose the default perturbation and obtain different values. The result correctly gives no verdict.
+
+**Suggested fix.** Preserve the node option on the test and select a purpose sentence that describes both additions.
+
+**Related.** X174-F1 concerned checkpointing. EFA-082 concerns placebo interpretation. Neither addresses the noise summary.
+
+[Independent review](external-follow-up-audit/reviews/C-tilt-challenge.md) checked this conclusion against both the saved calls and the implementation.
+
+---
+
 ## Scale-envelope table
 
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. The [post-fit derivations](external-follow-up-audit/H-post-theory.md) distinguish reading cached summaries, making fresh calculations, refitting and drawing figures. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
@@ -4996,6 +5119,8 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 - O123 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, joint_initial=stack, joint_learner=deep_ltmle, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
 
 ## Journey reports
+
+The [five additional journey checks](external-follow-up-audit/C-journey-results.md) covered 49 attempted calls with ten expected refusals. All measured live and restored values agreed. Of 77 numerical controls intended to expose a mismatch, 76 did. Each five-customer action sequence read identically in reverse, so that control could not test order. An adjacent swap would change six stored actions, an observation made after the test. EFA-098–100 describe three reporting issues.
 
 ### B1. Hospital outcomes
 
