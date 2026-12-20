@@ -132,10 +132,16 @@ case "$job" in
         mkdir runs/R-bounds
         one bounds-pilot runs/R-bounds/pilot 180 probes/R/bounds.py pilot "$2"
         test "$(cat runs/R-bounds/pilot.status)" = 0 ;;
-    bounds-smoke)
-        one bounds-smoke runs/R-bounds/smoke 150 probes/R/bounds_main.py smoke "$2"
-        test "$(cat runs/R-bounds/smoke.status)" = 0 ;;
-    rmain-bounds-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/bounds_worker.py "$root" "$SECONDS" "$@" ;;
+    bounds-smoke|rmain-bounds-*)
+        echo "original X182 pilot failed support gate" >&2
+        exit 75 ;;
+    bounds-next-pilot)
+        one bounds-next-pilot runs/R-bounds/next-pilot 150 probes/R/bounds_next.py pilot "$2"
+        test "$(cat runs/R-bounds/next-pilot.status)" = 0 ;;
+    bounds-next-smoke)
+        one bounds-next-smoke runs/R-bounds/next-smoke 150 probes/R/bounds_next.py smoke "$2"
+        test "$(cat runs/R-bounds/next-smoke.status)" = 0 ;;
+    rmain-boundsnext-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/bounds_next_worker.py "$root" "$SECONDS" "$@" ;;
     dose-smoke)
         one dose-smoke runs/R-dose/smoke 150 probes/R/dose_smoke.py "$2"
         test "$(cat runs/R-dose/smoke.status)" = 0 ;;
