@@ -172,3 +172,16 @@ retains the **original seed 78021, 1 vs 0** example, section 2.1 still calls
 for a separate reviewer replay of that exact fixed example before describing
 it as independently rerun. Retain both F44 dispositions. Do not substitute
 seeds or repeat any of the 14 completed calls.
+
+## Final disposition after fixed-seed replay
+
+**S1 confirmed.** The coordinator's separate [replay](../runs/review-witness/arm.jsonl)
+at `9b8eba9cebe` exited 0 with empty stderr. Its complete output and the
+[original](../runs/evidence/arm-scope.jsonl) are byte-identical, Git blob
+`2638a4587f8b786b51e501b669067355f2d55f36`. The section 2.1 replay is complete.
+Seed 78021 reproduces support for 1 vs 0 on the measured ATE and on both
+unmeasured direct ratios, RR 1.388402 (95% CI 1.238520–1.556422) and OR
+1.914866 (1.524553–2.405106). F44 correctly flags 2 vs 0 on this seed.
+The independent seed 420613 retains the opposite arm pattern. The replay
+also reproduces all ten supported level intervals in the original C10 records,
+a separate within-P1 evidence gap. No further replay is needed.
