@@ -1,0 +1,8 @@
+{
+ "slug": "canonical-ctmle-sequences",
+ "primary": "raised RuntimeError: the R rows carry no ['best_k', 'n_candidates', 'adapter_used', 'path_min_lambda', 'path_min_lambda_fold_1', 'path_min_lambda_fold_2', 'path_min_lambda_fold_3', 'path_min_lambda_fold_4', 'path_min_lambda_fold_5', 'adapter_error_matched', 'rebuild_best_k', 'rebuild_agrees', 'q_coef', 'g_coef', 'r_accepted', 'cand_est', 'cand_loss', 'final_r_start', 'final_r_coef', 'final_r_loss'",
+ "primary_seconds": 2.6,
+ "property": "ok",
+ "property_seconds": 3.9,
+ "seconds": 6.4
+}

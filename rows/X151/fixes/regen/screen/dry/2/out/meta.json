@@ -1,0 +1,18 @@
+{
+ "cleverly_file": "/home/user/cleverly-tmle/src/cleverly/__init__.py",
+ "tree": "/home/user/cleverly-tmle",
+ "head": "e42b72ba6b8aea7dde178f4c02ab8eb85654a62e",
+ "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "untracked_src_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "python": "3.13.14",
+ "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+ "replicates": 2,
+ "jobs": 4,
+ "trace": false,
+ "uv_lock_sha256": "c1227e79523fea90cb7774f9137988d476041c6c4f3bb8fd41f8b600d98fdc7e"
+}

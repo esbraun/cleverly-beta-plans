@@ -1,0 +1,8 @@
+{
+ "slug": "learner-assessment-longitudinal",
+ "primary": "ok",
+ "primary_seconds": 1.9,
+ "property": "raised CapabilityError: .std_error is not defined here. An LTMLE or SDR estimate reports no confidence interval, no p-value and no standard error when its regimen's cumulative bound (g_bounds=) clips more than 5% of a scored node's rows, or when the resolved bound lies below 0.01, the regimen admits a cumulative probability below 0.01, and a few rows carry the influence curve (relative SD of the v",
+ "property_seconds": 172.8,
+ "seconds": 174.7
+}

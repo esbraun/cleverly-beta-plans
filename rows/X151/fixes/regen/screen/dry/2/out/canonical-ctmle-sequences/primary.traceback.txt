@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/screen_replay.py", line 257, in _one
+    status[stream] = fn(record, k, jobs, here)
+                     ~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/screen_replay.py", line 161, in _primary
+    for name, frame in module.extra_artifacts(hook_rows).items():
+                       ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/tests/studies/canonical_ctmle_sequences.py", line 1214, in extra_artifacts
+    selection = selection_rows(rows)
+  File "/home/user/cleverly-tmle/tests/studies/canonical_ctmle_sequences.py", line 1106, in selection_rows
+    raise RuntimeError(f"the R rows carry no {missing} columns for {SELECTION_FILE}")
+RuntimeError: the R rows carry no ['best_k', 'n_candidates', 'adapter_used', 'path_min_lambda', 'path_min_lambda_fold_1', 'path_min_lambda_fold_2', 'path_min_lambda_fold_3', 'path_min_lambda_fold_4', 'path_min_lambda_fold_5', 'adapter_error_matched', 'rebuild_best_k', 'rebuild_agrees', 'q_coef', 'g_coef', 'r_accepted', 'cand_est', 'cand_loss', 'final_r_start', 'final_r_coef', 'final_r_loss', 'final_r_index', 'final_r_est', 'final_pkg_start', 'final_pkg_coef', 'final_pkg_loss', 'final_pkg_index', 'final_pkg_est'] columns for r-selection.csv
