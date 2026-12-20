@@ -105,7 +105,7 @@ else
 fi
 
 one() {
-    local part=$1 prefix=$2 limit=$3
+    local part=$1 prefix=$2 limit=$3 file
     shift 3
     test -z "$(find "$(dirname "$prefix")" -name "$(basename "$prefix").*" -print -quit)" || exit 75
     awk '/MemAvailable/ {exit ($2<3145728)}' /proc/meminfo || exit 77
@@ -122,7 +122,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == dose-witness || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement || $job == tilt-iquit || $job == fg-cross-check || $job == g-tilt-scope || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == r-fold-challenge || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-target-review || $job == support-band-targets || $job == support-boot-targets || $job == support-surv-review || $job == support-survival || $job == support-witness || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads || $job == scale-routes-* || $job == historical-* ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == dose-witness || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement || $job == tilt-iquit || $job == fg-cross-check || $job == g-tilt-scope || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == r-fold-challenge || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-target-review || $job == support-band-targets || $job == support-boot-targets || $job == support-surv-review || $job == support-survival || $job == support-witness || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads || $job == scale-buffer || $job == scale-routes-* || $job == historical-* ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -685,6 +685,14 @@ case "$job" in
         test ! -s runs/R-sn-main/recount.stderr ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
+    res-late-warnings-capped)
+        test "$(git rev-parse HEAD:./runs/R-swap-warning)" = 26d86c94fb71f3587e8823883bfa24babf3ab811
+        test "$(git rev-parse HEAD:./runs/wave-res-late-warnings.txt)" = f3e1dcf801c8b9f657f7637d5408697ce44cba5e
+        git diff --quiet HEAD -- runs/R-swap-warning runs/wave-res-late-warnings.txt
+        one warn-capped runs/R-swap-warning/capped 90 -I probes/R/swap_warnings.py capped
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/R-swap-warning/capped.status)" = 0
+        test "$(wc -l < runs/R-swap-warning/capped.jsonl)" = 6 ;;
     res-late-warnings)
         mkdir runs/R-swap-warning
         for cell in uncapped capped; do

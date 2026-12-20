@@ -79,3 +79,30 @@ restart, reconcile the latest checkpoint, worker and private outputs with
 the coordinator. Stop for recovery instructions before resuming unstarted
 work on a new worker. Never overwrite or repeat a started observation,
 change code or thresholds, or launch follow-ups on this assignment.
+
+## Recovery for the unstarted capped control only
+
+The initial assignment is closed. At 107d54050cc1800a008ee54d758221a7ad0e40ea
+the uncapped process returned zero with all six records and final stderr marker.
+The supervisor exited 1 after the verified upload. Its helper reused the
+caller's shell variable file for sanitizing stderr and the caller tried
+to read uncapped.stderr.status. Environment and uncapped receipts at
+a3957a6817c967443a6508fa85d7f11e1d3374f0
+are verified and immutable. No capped start, packet, file or surviving
+process appeared. The library checkout remained clean. Keep the original
+uncapped evidence. Do not dispatch the initial arm again.
+
+After review and coordinator release only, use a fresh one-hour GCP lease
+and free private prefix with the same settings, library, probe, custody,
+checks and 90 s ceiling. Check both original deposits and declarations
+before dispatch. Only the dispatcher changes. It scopes the helper variable,
+pins the prior tree and environment and uses literal output paths.
+
+```bash
+bash briefs/short.sh res-late-warnings-capped "$REV"
+```
+
+Expect environment and warn-capped packets, wave-res-late-warnings-capped.txt
+and the four capped files under the same runs layout. Match package, CPU
+and thread records across leases. Keep native stderr. Hold on any difference
+or interruption, including an ambiguous start. Never replace a prior input.
