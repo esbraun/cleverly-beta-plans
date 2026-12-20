@@ -1244,6 +1244,30 @@ Verify retirement. Joint L1 #66 launched at original pin. Monitor
 through completion, six outcomes then reader. B2 d and remaining
 assignments retain reviewed pins. No spare budget.
 
+## 08:49 Pacific · H2 ledger and X301–302
+
+Confirmed EFA-118 and EFA-119 (R-126, R-127) at f90d060db02,
+119 findings. [X301 and X302](https://github.com/esbraun/cleverly-beta-plans/pull/1781)
+independently reviewed, merged at 87aaf255a00a68aa9a11b765e30fc4cd032dfeb3.
+X216 also merged. #35 gone with disk. All 11 packets verified.
+H2 [run-b](H-post-run-b-results.md) complete at c56c4023968 and
+[420 dispositions](H-post-disposition-review.md) independently reviewed.
+Approve the [final reader](briefs/H-post-final.md) only at the revision
+of this entry after confirming files pushed and bound scripts match.
+One hour, unique efa-hfinal-final-a, job scale-routes-hfinal-final-a
+with argument final. Require 680 lines, 124 measured, four holds,
+131 budget-deferred, 285 blocked, no pending. Interpret independently.
+
+Three live assignments verified dispatched once. #66 joint L1 after
+completed edge p, #135 B2 d on approved reference and #36 Twins fresh
+source and wheel. All environments saved. Work in foreground, refresh
+each every few minutes. [Dispatch list](reviews/remaining-dispatch.md)
+for outstanding workers, use #181 for H2 final and #182 for L1.
+24 reserved-purpose hours still available, no discretionary allowance.
+Remaining retrospective checks include X163/X168, X173–183 partial,
+R mid, complements, solver cold and availability. R-128 under review.
+Next free EFA-120, X303. Preserve every start, timeout and warning.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
