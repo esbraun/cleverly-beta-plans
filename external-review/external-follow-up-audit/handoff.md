@@ -72,8 +72,10 @@ EFA-081–082 at 51664f3963d have X264–265 via
 [PR #1762](https://github.com/esbraun/cleverly-beta-plans/pull/1762)
 at 821f19aefc0. EFA-083 at e5ab983fe24 has X266 via
 [PR #1763](https://github.com/esbraun/cleverly-beta-plans/pull/1763)
-at 429b1d80021. 83 confirmed, including 18 S1 and six S2.
-Next X267, order 250. Check main first.
+at 429b1d80021. EFA-084–087 at 3d4520eafd0
+have X267–X270 via [PR #1764](https://github.com/esbraun/cleverly-beta-plans/pull/1764)
+at 02e4bfebb86. 87 confirmed, including 18 S1 and six S2.
+Next X271, order 254. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -619,6 +621,29 @@ Next X267, order 250. Check main first.
   [field diagnostic](briefs/C-postfit-panel.md) at 85df8878423 needs
   preflight. Paired availability recovery ready on a future slot.
   The budgeted fleet remains at three eight-vCPU workers.
+
+## December 20 · 01:33 Pacific
+
+- The header-only count of 115 historical blockers and majors misses
+  X148-F7's clustered case upgraded in its body. Scope now 116. Preserve
+  all earlier TSV counts. Reconstruct the deterministic clustered
+  covariance check and change folds, under separate preflight.
+- [C review](reviews/C-postfit-challenge.md) cleared four reporting issues.
+  Postfit-panel and contrast-review cleared at 3b81765e9029ae4538904b7683f6dccc1543354f.
+  Use separate fresh one-hour workers per the preflight. Supplement the
+  contrast runner with the supervision rules at d39911d5f5c. Keep the
+  [independent reproduction](briefs/C-derived-review.md) at d39911d5f5c
+  separate, pending preflight. No unmeasured contrast finding yet.
+- [G implementation review](reviews/G-band-main-review.md) authorizes fresh
+  primary packets only at 83b6258843cb6f82e8f94d73522afc02c7c37b90.
+  [Brief](briefs/G-band-main.md) includes added mandatory recovery checks.
+  One PJ1 and two LJ1 commands, independent two-hour workers. Freeze
+  canonical receipts before separate short readouts. No confirmation
+  release without evidence and review.
+- B2 c [ATE](runs/B2-wide/release/b2-wide-c/ate-post.json) at 90e88765b81
+  1M × 300, estimates 0.399346 and 0.803396. All four calls, 504.63 seconds
+  and 11,589,824,512 bytes peak. EP started. A4 through 1,176 with both
+  receipts at 76a61d05bd4. L1 n through tilt at d1efb9522ef. All active.
 
 ## Outstanding
 

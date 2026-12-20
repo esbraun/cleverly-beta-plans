@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 9 hours 20 minutes of continuation through 01:27 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 9 hours 26 minutes of continuation through 01:33 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -4609,7 +4609,9 @@ On [800 records with a separate randomized program](external-follow-up-audit/run
 
 ## Regression of earlier fixes
 
-Across the 115 prior blockers and majors, 686 targeted pytest cases passed. The test-to-topic index links them to 85 IDs. The other 30 have no completed test in this index. Each ID is shown below, including the ones without evidence. These counts describe partial regression coverage.
+**116 earlier IDs require regression checks.** The original [header inventory](external-follow-up-audit/probes/R/inventory.py) counted 33 blockers and 82 majors. The 686 targeted pytest passes in the first index map to 85 of those 115 IDs. The other 30 have no completed test in that index. These counts remain unchanged. The [X148-F7 update](library-audit-2026-12-06/findings/X148-F7.md#L11-L14) raises the clustered component to major after a minor heading. Include that additional ID once in the audit scope. Its [review](https://github.com/esbraun/cleverly-beta-plans/blob/3fc1353fc3cf4f8e45a870898e4ce3a24f758929/rows/X148/fixes/F7/review-1.md) identifies a scratch probe. Only a reconstruction is available.
+
+The earlier findings directory contains 290 numbered reports plus a bibliography and README. [X150-F5](library-audit-2026-12-06/findings/X150-F5.md) points to the confirmation under X151-F1. Counting that alarm separately would duplicate it.
 
 R uses the original finding ID as the unit of accounting. [First batch](external-follow-up-audit/runs/R/witnesses.tsv), [continuation](external-follow-up-audit/runs/R/remaining.tsv), [additional cases](external-follow-up-audit/runs/R/focused.tsv) and [final selections](external-follow-up-audit/runs/R/tail.tsv) list the exact test selectors and outcomes. Each result can concern more than one ID. File-level associations include neighboring cases and measure test activity only. They do not establish that the historical scripts ran or all variants passed.
 
@@ -4627,6 +4629,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X147-F1 | [Reconstruction](external-follow-up-audit/R-primary-results.md) W1 and its twin K gave .079240. Removing both gave .371503. | With W2, the corresponding numbers were .078875 and .371010. | — |
 | X147-F2 | [Reconstruction](external-follow-up-audit/R-primary-results.md) Automatic and explicitly selected targets agreed for RR (1.18030), OR (1.45857) and the two arm means. | Each single-arm request agreed separately. A mismatched ATE selection was refused in planning and fitting. | — |
 | X147-F3 | [Reconstruction](external-follow-up-audit/R-primary-results.md) Both clean ID types recognized 200 clusters. Missing 20 or 600 IDs triggered the corresponding error count. | Nullable integers, arrays and the longitudinal container refused missing IDs. | — |
+| X148-F7 | Clustered fold-evaluated covariance raised to major in the update. Reconstruction pending. | Changed fold count pending | — |
 | X149-F1 | [Reconstructed guards](external-follow-up-audit/runs/evidence/bands-only.jsonl) refused absent or mis-sized codes. Archive pending | Repeated helper differs with leverage. G44 t label differs from fitted result | EFA-045, EFA-046 |
 | X150-F8 | Unrun | Unverified | — |
 | X151-F1 | 90% giant withheld SE and CI in 600/600 fits | 70% giant withheld all 600, equal groups issued all 1,000 as experimental | — |
