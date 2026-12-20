@@ -11,6 +11,7 @@ random.seed(712)
 root = Path(sys.argv[1]).resolve()
 sys.path[:0] = [str(root), str(root/"src")]
 from cleverly._support import registered_rows
+from cleverly._support_rows import POLICY_CELLS
 from tests.studies.evidence.registry import registered
 from tests.studies.evidence.support_dispositions import DISPOSITIONS, RedKey
 from tests import long_horizon_design as lh
@@ -103,6 +104,22 @@ def mismatch(d,cell):
     return ["declaration "+k for k in ("role","n","R") if d.get(k)!=cell[k]]
 
 
+def policy_declarations(props):
+    # This adapter has FIT_SETS rather than declared_cells(). Mirror only target
+    # selection in mtp_policy_variance_properties.py:450–469, never fit_rows().
+    for family,label,n in props.FIT_SETS:
+        config = props.config_of(family,label)
+        for cell,role in props.own_cells(family,label).items():
+            mean = family in ("policy_variance","tail_option") and cell.split("__")[1]=="ey"
+            d = dict(role=role,n=n,R=props.REPLICATES[label],target=config.names[0 if mean else 1],
+                     law=dict(kind=config.kind,tau=config.tau,plan=config.plan),
+                     kwargs=dict(setting=label,estimator=config.estimator,ratio=config.ratio,
+                                 outcome=config.outcome,pseudo=config.pseudo))
+            yield (family,cell),d
+            for derived in props.DERIVED_CELLS.get(family+"/"+cell,()):
+                yield tuple(derived.split("/",1)),d | {"role":"control"}
+
+
 def compare(slug, record, measured, lh_gates, issues, cfg):
     """D-2 locations are checked against live subjects. Preserve every failed or ungraded row."""
     folder = record.artifacts
@@ -113,13 +130,17 @@ def compare(slug, record, measured, lh_gates, issues, cfg):
     decls = defaultdict(list)
     try:
         props = record.properties()
-        for p in props.declared_cells():
-            decls[str(p.property),str(p.cell)].append(declaration(p))
+        if slug=="mtp-policy-variance":
+            for pair,d in policy_declarations(props):
+                decls[pair].append(d)
+        else:
+            for p in props.declared_cells():
+                decls[str(p.property),str(p.cell)].append(declaration(p))
     except Exception as exc:
         decls.clear()
         issues.append([slug,type(exc).__name__,str(exc)[:250]])
     cells = {}
-    # The output keeps only the selected records plus a residual index. See main().
+    # Retain every check record even when it has no row link. See main().
     for file in ("summary","properties"):
         summary = file=="summary"
         for i,v in table(folder/(file+".csv")):
@@ -174,6 +195,14 @@ def compare(slug, record, measured, lh_gates, issues, cfg):
                 dec = DISPOSITIONS[red]
                 cell["disposition"]=[dec.row,dec.disposition]
             cell["status"]=verdict(cell)
+            if cell["status"]=="check":
+                if cell["pass"] not in ("true","false"):
+                    flags.append("missing or invalid verdict")
+                if summary:
+                    cell["performance_matches"]=[dict(line=i,R=plain_number(t.get("replicates")),
+                                                       passed=t.get("passed")) for i,t in pairs]
+                else:
+                    cell["declarations"]=group
             cells[loc]=cell
     assert cells.keys()==measured.keys(),slug
     return cells
@@ -229,6 +258,8 @@ def join(row, studies, aliases, cites, sources, lg):
 def report(row, links, cells, opts):
     blocks = defaultdict(set)
     seen, names = set(), set()
+    required_policy=set(POLICY_CELLS.get(row["id"],()))
+    policy_hits=set()
     pending = []
     for group,locations in links["links"].items():
         if group=="excluded":
@@ -240,6 +271,8 @@ def report(row, links, cells, opts):
             name = c["target"] or "?"
             if kind in ("joint","bootstrap-band"):
                 name=c["b"]
+            if kind in ("policy_variance","policy_calibration"):
+                name += " ["+c["b"]+"]"
             blocks[group,state,kind,c["n"]].add(name)
             if group in ("case","fit") and state=="pass":
                 if kind not in ("joint","bootstrap-band","other-property"):
@@ -247,7 +280,9 @@ def report(row, links, cells, opts):
                 if kind in ("primary","calibration","few_cluster_reference","replicate_variance",
                             "conservative_coverage","clustered_inference","coverage_floor") and c["coverage"] is not None:
                     seen.add("marginal")
-                if kind in ("joint","bootstrap-band","bootstrap","BCa","policy_variance","policy_calibration"):
+                if kind in ("policy_variance","policy_calibration") and c["coverage"] is not None:
+                    policy_hits.add(c["slug"]+":"+c["a"]+"/"+c["b"])
+                if kind in ("joint","bootstrap-band","bootstrap","BCa"):
                     seen.add(kind)
     key=row["key"]
     if key["treatment"]==["binary"] and set(key["family"]) <= ARMS.keys():
@@ -255,10 +290,14 @@ def report(row, links, cells, opts):
         missing = wanted-names
         if missing:
             pending.append("inspect "+", ".join(sorted(missing)))
-    for kind,tag in {"wald":"marginal","wald_t":"marginal","band":"joint","bootstrap":"bootstrap",
+    if required_policy and required_policy <= policy_hits:
+        seen.add("policy")
+    for kind,tag in {"wald":"marginal","wald_t":"marginal","wald_policy":"policy",
+                     "band":"joint","bootstrap":"bootstrap",
                      "bootstrap_bca":"BCa","bootstrap_band":"bootstrap-band"}.items():
         if kind in row["kinds"] and tag not in seen:
-            pending.append("inspect "+kind)
+            detail = " "+", ".join(sorted(required_policy-policy_hits)) if kind=="wald_policy" else ""
+            pending.append("inspect "+kind+detail)
     if links["unmatched"]:
         pending.append("unmatched "+", ".join(links["unmatched"]))
     if opts["mutation_misses"]:
@@ -288,7 +327,21 @@ def controls(rows, links, cells, options):
     def accepts(r):
         return relation(r,"replicate-weight-tmle","replicate_variance","A15__linearized_brr",
                         False,{"stem"},{"exact"})=="fit"
+    def policy_screen(rid):
+        row = rows[rid]
+        def inspect(data):
+            return "inspect wald_policy" in report(row,links[rid],data,options[rid])
+        if inspect(cells):
+            return False
+        for loc in (x for k,ls in links[rid]["links"].items() if k in ("case","fit") for x in ls):
+            c = cells[loc]
+            if c["slug"]+":"+c["a"]+"/"+c["b"] in POLICY_CELLS[rid]:
+                return inspect(cells | {loc:c | {"coverage":None}})
+        return False
+    policy_rows={r for r,row in rows.items() if "wald_policy" in row["kinds"]}
     return {
+        "policy_screen":len(policy_rows)==6 and policy_rows==set(POLICY_CELLS)
+                        and all(policy_screen(r) for r in sorted(policy_rows)),
         "positive":verdict(a)=="pass",
         "control":verdict(a|{"role":"control"})=="excluded",
         "primary_failed":verdict(a|{"role":"primary","pass":"false"})=="failed",
@@ -341,8 +394,9 @@ def main():
     used = {loc for v in links.values() for g,ls in v["links"].items() if g!="excluded" for loc in ls}
     for slug,all_cells in studies.items():
         m=meta[slug]
-        m["records"]={k:{f:v for f,v in c.items() if f!="slug" and v not in (None,"",[],{})}
-                      for k,c in all_cells.items() if k in used}
+        m["records"]={k:{f:v for f,v in c.items() if f!="slug" and
+                         (c["status"]=="check" or v not in (None,"",[],{}))}
+                      for k,c in all_cells.items() if k in used or c["status"]=="check"}
         m["remaining"]=[k for k,c in all_cells.items() if k not in used and c["status"]!="excluded"]
         m["counts"]=Counter(c["status"] for c in all_cells.values())
     stats = dict(rows=len(rows),studies=len(studies),all_records=len(data),linked_records=len(used),

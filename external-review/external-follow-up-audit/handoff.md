@@ -49,8 +49,9 @@ X222 through X227 for EFA-039 through EFA-044 at report 2b5193422aa.
 [PR #1746](https://github.com/esbraun/cleverly-beta-plans/pull/1746) merged
 X228 and X229 for EFA-045 and EFA-046 at report f566821c734. [PR #1747](https://github.com/esbraun/cleverly-beta-plans/pull/1747)
 merged X230 for EFA-047 in report b17aff86b41. [PR #1749](https://github.com/esbraun/cleverly-beta-plans/pull/1749)
-merged X231 for EFA-048 in report b578c944de6. All 48 queued.
-Next X232, order 215. Check current plans main first.
+merged X231 for EFA-048 in report b578c944de6. [PR #1750](https://github.com/esbraun/cleverly-beta-plans/pull/1750)
+merged X232 and X233 for EFA-049 and EFA-050 at report 1f99fa71f55.
+All 50 queued. Next X234, order 217. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -184,7 +185,14 @@ Next X232, order 215. Check current plans main first.
   nonzero status or unresolved flags. [Independent a2 review](reviews/X158-a2.md)
   at a339b0341b1 requires one fresh 4R for index 5. Four-hour allowance, same
   frozen worker SHA, no dispatch without separate confirmation release.
-  Keep 3,741/3,980 and U=.949244 as first look. Check other cells when complete.
+  Keep 3,741/3,980 and U=.949244 as first look. [a4 review](reviews/X158-a4.md)
+  at deposit 54ca423f0ae requires index 5 only at U=.9499354 and retains direct
+  alarms at indices 2 and 6. Both primary cells passed independent release review
+  conditional on the remaining cells. Commands after full reconciliation
+  use the same REV. Assign rmain-dose-confirm-a2-a 13900 84 targets=5 a2
+  and rmain-dose-confirm-a4-a 24700 84 targets=5 a4. Four and seven hours,
+  shortened VM prefixes efa-rmain-dose-confirm-a2-a and efa-rmain-dose-confirm-a4-a.
+  Check private namespace with and without dec19. Review contrast and milder separately.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - See the [primary-source estimator derivations](H-theory.md). The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
@@ -256,12 +264,25 @@ Next X232, order 215. Check current plans main first.
   rmain-x165-glm-a released 21:56 Pacific, two hours, 6600 80 dense tail.
   Never pool these results with r04b. Verify all 12 commands and both controls
   and match dispatcher and hashes before assigning the separate reader.
+  Collection completed at 8930989cf6dc1cdca012b52daedde753d970ce64.
+  All 360 hashes matched and 22 packets verified. No problems, worker removed.
+  Reader at this deposit completed f520f184bff, both backups verified, worker
+  removed. [Both direct alarms](R-sn-main-results.md) support EFA-048, no 4R.
+  [Independent refutation](reviews/SN-glm-refute.md) agrees. Separate approved
+  [recount](briefs/R-sn-glm-recount.md) at 1f99fa71f551c401708311d358c95d78aa92973f.
+  Check four records, then update EFA-048 and X231 with this stronger witness.
+  [Structural assessment](R-sn-assess-results.md) completed 8f0d2dcf49b,
+  13 records, all controls pass, two packets verified and worker removed.
   X164 q05-a started at 21:22 Pacific after independent review. [Readout](briefs/R-long-read164.md) cleared
   at 9485887b67f only after all eight deposits. Check component controls independently.
   X164 q05-a complete at e135472af3d, 200 matched hashes, 2,400 returns,
   no inspection flags. About 23 min overall, peak 3,393,216 KiB, 1.5 MiB
   snapshot spool, 37 verified packets, worker and disk removed.
   Released q05-b only, same SHA, 200:400, two hours, started 21:49 Pacific.
+  Completed 2ba51d4e1fd, 200 matched hashes, zero flags, peak 3,266,384
+  KiB, 664 and 659 s fit windows, 37 packets verified, worker removed.
+  Released q05-c, 400:600, same SHA, started 22:15 Pacific. Hold q05-d
+  and all twin ranges until the previous range verifies.
   Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
   at 0390efa74a0c731b1832f2aefd92ae5638c79467.
@@ -319,7 +340,10 @@ Next X232, order 215. Check current plans main first.
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
 assigned work from outstanding checks. Review wording and known support
 table references refreshed after that pass. Additional scope reconciliation
-and supported stress designs assigned, no new E or D run authorized.
+assigned, revised D review in progress. [New E pilot](briefs/E-stress-plus-pilot.md)
+released at fecf373d55ba5f71f7bef21ad6962b082fc4e462. Result a0c4be4215c,
+75 records, all 64 regular and seven boundary checks completed. Both packets
+verified, worker and disk removed. No main release until reviewed worker and separate authorization.
 
 Reconcile independent results, review each new serious finding to closure, and
 add a separate priority roadmap row per new confirmed cause via a plans PR.
