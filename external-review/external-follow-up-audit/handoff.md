@@ -68,9 +68,12 @@ at 75b437986e2. EFA-072–078 at 3d5a2fa0d6a have priority rows X255–X261
 via [PR #1760](https://github.com/esbraun/cleverly-beta-plans/pull/1760) at 0812b48b301.
 EFA-079 and 080 at 3e9ee49be14 have X262 and X263 via
 [PR #1761](https://github.com/esbraun/cleverly-beta-plans/pull/1761) at b83dbe88d28.
-EFA-081–082 at 51664f3963d have X264–265 on external/verified-refutations-1220
-at ce8acad0470 for review. 82 confirmed, including 18 S1 and six S2.
-Next X266, order 249 after merge. Check main first.
+EFA-081–082 at 51664f3963d have X264–265 via
+[PR #1762](https://github.com/esbraun/cleverly-beta-plans/pull/1762)
+at 821f19aefc0. EFA-083 at e5ab983fe24 has X266 via
+[PR #1763](https://github.com/esbraun/cleverly-beta-plans/pull/1763)
+at 429b1d80021. 83 confirmed, including 18 S1 and six S2.
+Next X267, order 250. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -594,6 +597,28 @@ Next X266, order 249 after merge. Check main first.
   at 06c28e4d6f25a563613bf54394dd81fdb3116998. Verify 21 substitution
   rejections, two mask controls and all prospective stage gates. Hold d.
   Last budget read $0.82 and 133 unreserved VM-hours. Never share profiles.
+
+## December 20 · 01:23 Pacific
+
+- [X164-F5](R-long-X164-results.md) readout reconciled. Old bound
+  diagnostic reproduced at 32k, no supported verdict and no confirmation.
+  The RMSE objective is separate from C4's named checks. EFA-083 is
+  specific to the public learner wording.
+- [G pilot](G-band-pilot-results.md) at 9b41e14f030, eight verified packets,
+  setup 22 s, dispatcher total 156 s. All six plants signed and all
+  controls passed. Worker and disk removed. Pilot records stay excluded.
+  Production and readout still need independent implementation review.
+- B2 c started 01:18 at 06c28e4d6f25a563613bf54394dd81fdb3116998.
+  [Controls](runs/B2-wide/release/b2-wide-c/controls.json) at 2ea068334b9
+  reject 21 substitutions and separate 16 vs 9 bottom overlaps. ATE pre
+  admitted. Keep the earlier exclusions and review all stage decisions.
+  A4 1,008 chunks verified at e5a57600b1e. L1 n point and conditional
+  checkpoints at 7512de67d56. Last preview 129 VM-hours unreserved.
+- [C comparison](C-postfit-results.md) at 1c76af7b318 has four provisional
+  findings under challenge. Retain the trajectory error. Separate
+  [field diagnostic](briefs/C-postfit-panel.md) at 85df8878423 needs
+  preflight. Paired availability recovery ready on a future slot.
+  The budgeted fleet remains at three eight-vCPU workers.
 
 ## Outstanding
 
