@@ -1021,6 +1021,21 @@ selected by the study; each one's studies move only through step 7's regeneratio
 
 ## 9. Decision cards for Eric
 
+**Decided (Eric, 2026-12-20).** Every card below was answered with its recommended option:
+
+| card | decision |
+| --- | --- |
+| O-1 | Go at full size, about 113 core-h (cap 130) |
+| O-2 | Owned exception for J ≤ 6 over-width; those intervals stay wide |
+| O-3 | Gate scale_IS only if F_is falls to 20 |
+| O-4 | Gate scale_rigidQ at a sized N up to 6,000 |
+| O-5 | Fix b at 0, the jackknife level; b = −1, −0.5 and 1 are read and reported |
+| O-6 | Label sparse-arm longitudinal fits below the floor in 0.2.12 |
+
+The harness (`d2_select.py`) implements these, and `impl-notes.md` records the step 5a and 5b
+implementation and its departures. The timing smoke projects block C at about 74 core-h at full
+size, over its 70 cap, so the run brief waits on a decision (`impl-notes.md`, "Timing smoke").
+
 **O-1. Approve step 5c's development run at about 113 core-hours?**
 
 | option | consequence |
