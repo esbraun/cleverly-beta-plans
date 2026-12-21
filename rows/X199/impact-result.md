@@ -6,4 +6,4 @@ The runner pushed checkpoint/progress.json and checkpoint/summary.json at 8cefd1
 
 Of 1,173,104 declared draws, the verifier reconstructed 1,060,804 and discharged 112,300 by the design arguments. It checked 2,416,356 partitions. All sufficient conditions passed. These are checks on study inputs and decisions. They do not provide new calibration evidence. No historical unkeyed sizing pilot was replayed. No fitted artifact was regenerated.
 
-Read the coverage arguments, conditional tests and scope of each count in impact.md and impact.py. The result supports retaining the registered artifacts under the reviewed changes. Independent post-run review follows.
+Read the coverage arguments, conditional tests and scope of each count in impact.md and impact.py. The result supports retaining the registered artifacts under the reviewed changes. Independent post-run review passed. See impact-review.md for the scope and limits.

@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Repeat review cleared M1 and checked mutation controls. 176 module tests passed at the fix. Ruff, mypy (367 files), docs impact, prose, nox docs, build, strict Twine, archive and two isolated installs passed. No studies apply. Main full run 50835372733 lost its runner and attempt 2 is active.
-- Branches: plans `audit/x186` from d64173246078, library `audit/x186` @ 643b4ae11e6.
+- State: Ready for PR once local fast suite and main retry clear. No study needed. See handoffs/X186.md. Final seven modules passed 6357 tests and both package installs passed. Final paired audit replay confirms unchanged intervals and corrected estimate and summaries.
+- Branches: plans `audit/x186` from 3b2bdaae1096, library `audit/x186` @ 643b4ae11e6.
 - Open PRs: No library PR.
-- Running jobs: Windows eudaimonia four workers, PYTEST_XDIST_AUTO_NUM_WORKERS=4 python -m pytest -q -n auto --dist loadgroup --tb=short -rfE (session 53087 PID 19520, .venv/x186-fast.log). Combined checks session 87715 (.venv/x186-integrated.log). Both started at e45003a996b. No studies.
+- Running jobs: Windows eudaimonia four workers, PYTEST_XDIST_AUTO_NUM_WORKERS=4 python -m pytest -q -n auto --dist loadgroup --tb=short -rfE (session 53087 PID 19520, .venv/x186-fast.log). Started at e45003a996b. Main retry 50835372733. No study.
 - Scratch: %TEMP%/x186-probe and %TEMP%/x186-docs, plus library .venv/x186-m1-cache (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Verify suites and main CI.
+- Next step: Monitor verification.
 
 ## Reproduction
 
