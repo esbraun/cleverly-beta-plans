@@ -2,6 +2,10 @@
 
 ## Current state
 
+Plan rev 1 proposes experimental interval support and a tail warning.
+Review against the main commit of plans PR #1801. No coverage repair is claimed.
+Plans branch `audit/x185` @ 4ce2138b70b7 (plan commit).
+
 Reproduced EFA-001 on library `audit/x185` @ e42b72ba6b8 (main).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
 
@@ -26,4 +30,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Plan the support and warning changes.
+Next step: Review rev 1 on plans main.
