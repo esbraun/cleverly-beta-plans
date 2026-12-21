@@ -37,7 +37,7 @@ def with_reading(key: str, reading: dict, R: int) -> tuple[float, float]:
 def main() -> None:
     root, out = Path(sys.argv[1]), Path(sys.argv[2])
     held = json.loads((root / "out/held_inputs.json").read_text())["readings"]
-    lines = ["n-1: scale_rigidQ, R = %d" % s.BY_NAME["scale_rigidQ"].R]
+    lines = [f"n-1: scale_rigidQ, R = {s.BY_NAME['scale_rigidQ'].R}"]
     lines.append(f"  {'reading':22s} {'block':12s} {'n':>5s} {'cover':>6s} {'ratio':>6s} {'sd':>6s} pred   plug-in")
     R = s.BY_NAME["scale_rigidQ"].R
     for est in ("ey1", "ate"):
