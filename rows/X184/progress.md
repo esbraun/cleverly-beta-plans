@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Exact names now cover the result, datasets, calibration reader and plots. The seconds regression exposed a rounded E-value scope lookup, fixed in 8da8da15153. Six focused regression cases and 120 consumer tests pass.
-- Branches: cleverly-tmle `audit/x184` @ b0720eea6ec7.
+- State: Independent implementation review found one minor documentation issue, fixed and rechecked. All local gates passed. The draft body is in pr-body.md.
+- Branches: cleverly-tmle `audit/x184` @ 24f98342bdf3.
 - Open PRs: No library PR.
-- Running jobs: No library PR.
+- Running jobs: None.
 - Open decisions: None.
-- Next step: Finish witnesses, docs and implementation review.
+- Next step: Open the library PR, verify CI and merge.
 
 ## Evidence
 
@@ -21,3 +21,14 @@
   kept eight of sixteen objects including ratios. A ten-second gap kept all sixteen
   and all twelve curve rows matched. See survival/result.py:856-857 and 1091-1120.
 - Scratch: %TEMP%/X184-repro (cleanup denied by command policy).
+
+## Implementation checks
+
+- The four B5 association cases failed on e42b72ba6b and pass after the fix. See implementation-review.md for the independent mutation, control and shared-test audit.
+- Ran targeted pytest with --tb=short -rfE on test_continuous_survival and test_continuous_survival_bootstrap (113 passed), plotting_x100_curve, plotting_x100_continuous, survival_calibration_continuous_design and datasets_exact_times (120 passed), and the documentation checks (7697 passed).
+- Assessment, refute, E-value, plotting E-value, sweep coverage, plotting result matrix and refuter calibration design and registry passed 1940 with one skip. No exemptions were added.
+- Ruff check and format check over the tree, mypy, prose, docs impact, nox docs with warnings as errors, build, strict Twine checks, distribution checks and clean pandas wheel and Polars source installs passed. The truth docstring follow-up also passed nox docs and 21 dataset tests.
+- No study runs. Both independent reviews checked the exact law C column and stable record ID. No numerical study input changed.
+- Scratch: %TEMP%/X184-consumers (mypy cache, cleanup denied).
+- Scratch: %TEMP%/X184-witness (baseline check, cleanup denied).
+- Final head 24f98342bdf passed the full continuous longitudinal and survival functional modules (132), tree Ruff lint and format, mypy on 367 source files and docs impact.
