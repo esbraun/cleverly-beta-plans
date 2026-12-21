@@ -163,7 +163,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 179 | X196 [Give actionable continuous-dose mediation refusals](rows/X196/scope.md) | S3 EFA-010 fix queued | none | Follow the proposed keyword on MediatedTreatment. |
 | 180 | X197 [Validate unused non-string column names](rows/X197/scope.md) | S3 EFA-011 fix queued | none | Add an unused integer label while keeping all role names fixed. |
 | 181 | X198 [Align quickstart confidence limit rounding](rows/X198/scope.md) | S4 EFA-013 docs queued | none | Compare the README and reading guide with the seeded summary. |
-| 182 | X199 [Refuse unidentified blips under equivalent binary coding](rows/X199/scope.md) | S1 EFA-016 d2ea7d44900 | audit/x199 | Review code and evidence design. |
+| 182 | X199 [Refuse unidentified blips under equivalent binary coding](rows/X199/scope.md) | S1 EFA-016 288e517d16f | audit/x199 | Finish claims fixes and verify impact. |
 | 183 | X200 [Stabilize mutual adjustment in exposure ranking](rows/X200/scope.md) | S3 EFA-017 fix queued | none | Reverse three candidates with a seeded column-sensitive learner. |
 | 184 | X201 [Correct the selective trial outcome solver record](rows/X201/scope.md) | S3 EFA-018 docs queued | none | Resolve the automatic regression combiner at the S6 rerun commit. |
 | 185 | X202 [Route treatment weights through screened and nested pipelines](rows/X202/scope.md) | S2 EFA-019 fix queued | none | Compare a flat pipeline with the same pipeline behind the screener. |
@@ -321,14 +321,7 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-21: X185 Worker review red.
 - 2026-12-21: X185 Worker fix clear.
 - 2026-12-21: X185 Worker fix pushed.
-- 2026-12-21: X199 claimed.
-- 2026-12-21: X199 reproduced.
-- 2026-12-21: X199 Plan rev 1 ready.
-- 2026-12-21: X199 weight underflow.
-- 2026-12-21: X199 plan 2.
-- 2026-12-21: X199 Rev 2 review clean.
-- 2026-12-21: X199 5 red.
-- 2026-12-21: X199 Guard passed 42 checks.
 - 2026-12-21: X186 linear warning.
 - 2026-12-21: X199 185 passed, audit declared.
 - 2026-12-21: X199 tie test fixed.
+- 2026-12-21: X199 Code clear, claims in remediation.
