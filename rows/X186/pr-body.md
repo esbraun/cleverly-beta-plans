@@ -18,12 +18,12 @@ Docs-waiver: docs/technical-reference/index.md: The matrix links the same method
 
 ## Checks
 
-- [ ] `ruff check .` and `ruff format --check .`
-- [ ] `mypy`
+- [x] `ruff check .` and `ruff format --check .`
+- [x] `mypy`
 - [ ] `pytest -q -n auto --dist loadgroup`
-- [ ] `python -m tests.docs_impact`
-- [ ] `python -m tests.prose`
-- [ ] `nox -s docs`
-- [ ] Distribution build, strict Twine, archive checks and clean installs
+- [x] `python -m tests.docs_impact`
+- [x] `python -m tests.prose`
+- [x] `nox -s docs`
+- [x] Distribution build, strict Twine, archive checks and clean installs
 
 No evidence artifacts changed. This audit correction has no roadmap entry.
