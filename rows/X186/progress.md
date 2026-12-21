@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Claims review clean. Implementation review found a spurious bound reason on derivative linear C-TMLE. M1 remediation underway. Earlier gates are in PR #1844.
-- Branches: plans `audit/x186` from ca4b14c26f54, library `audit/x186` @ e45003a996b.
+- State: Repeat review cleared M1 and checked mutation controls. 176 module tests passed at the fix. Ruff, mypy (367 files), docs impact, prose, nox docs, build, strict Twine, archive and two isolated installs passed. No studies apply. Main full run 50835372733 lost its runner and attempt 2 is active.
+- Branches: plans `audit/x186` from d64173246078, library `audit/x186` @ 643b4ae11e6.
 - Open PRs: No library PR.
 - Running jobs: Windows eudaimonia four workers, PYTEST_XDIST_AUTO_NUM_WORKERS=4 python -m pytest -q -n auto --dist loadgroup --tb=short -rfE (session 53087 PID 19520, .venv/x186-fast.log). Combined checks session 87715 (.venv/x186-integrated.log). Both started at e45003a996b. No studies.
-- Scratch: %TEMP%/x186-probe and %TEMP%/x186-docs (cleanup denied by policy).
+- Scratch: %TEMP%/x186-probe and %TEMP%/x186-docs, plus library .venv/x186-m1-cache (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Fix M1 and recheck.
+- Next step: Verify suites and main CI.
 
 ## Reproduction
 
