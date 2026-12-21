@@ -390,3 +390,21 @@ n = 600.
 - `b1.py`: the B-1 recomputations and A3_ATT's pooled sizing (C-3, M-3).
 - `fam_pred.py`: the step 7 family, sized by the predictive form (M-3).
 - `chk1.py`: the t/z table, the stratum power and the stratum lower ends.
+
+## Remediation (2026-12-21, after Eric's "Corrected rule on the same draws")
+
+| id | disposition | where |
+| --- | --- | --- |
+| B-1 | **Open, routed to step 6.** A0 cannot fire under κ = 0. 5e keeps `CLUSTER_ARM_ALLOWANCE` (set to 0.0), so the replay table still runs. The step 6 declaration replaces A0 with a control picked by a cheap re-read of S′'s replayed variants, firing with probability at least 0.90 at the registered stratum n. Until then the step 7 forecast excludes the mutation gate | `diagnosis-5c.md` 8; `impl-notes.md` (5e) |
+| B-2 | **Fixed.** The verdict and section 4 list six post-hoc departures D-1 to D-6. They state that the corrected rule returned to review on F_att and chose F_is 40. Rule v3 declares F_att 24 and F_is 160 as inputs (`F_ATT_DECLARED`, `F_IS_DECLARED`) and prints the floor step's own output beside them (`floors_by_rule`) | `diagnosis-5c.md` verdict, 3.2, 4; `d2_select.py`; `results-v3.md` |
+| M-1 | **Fixed.** C-1 is restated as a redefinition (D-1), justified by the guard failing identically on every candidate. The registered width guard is reported per candidate (`width_guard_registered`). W_heavy_cl's quantile width is filed under the few-cluster df owner, and the SATT steep-tail width under X151-F18, as owned over-width reds | `diagnosis-5c.md` 2.1, 4 |
+| M-2 | **Fixed.** D-3 cites plan review 1's B-1, implementation review 2 and the `_plugin` docstring bug. Rule v3 moves the owned clauses to the plug-in (`clause_forecast`), and the pick is unchanged | `diagnosis-5c.md` 2.3, 4; `d2_select.py`; `results-v3.md` |
+| M-3 | **Fixed in the plan text; acted on in the pilots brief.** The predictive figure is the decision number. Step 6 sizes by the predictive form on held plus fresh draws to at least 0.95. The fresh pilots are read under both forms. A3_ATT is reported with its 3% shortfall (Eric, 2026-12-21 16:06Z), a stated limit for three-arm ATT contrasts | `diagnosis-5c.md` 2.3, 5, 6; `pilots-brief.md` |
+| S-1 | Fixed: the verdict leads with "the registered and corrected rules pick the same candidate". Every departure loosens or keeps today's claim, and the one tightening fix (`_att_pool`'s band clause) changes nothing here | `diagnosis-5c.md` verdict, 4 |
+| S-2 | Fixed: D-4 is restricted to readings where n plus the labelled fits reaches 200 (`unread_labelled`). `select` refuses to run on any H cap stop. I7's 459 of 600 labelled fits are stated | `d2_select.py` `_owned`, `select`; `diagnosis-5c.md` 2.4 |
+| S-3 | Fixed: the k re-read, D7 and (d) are re-read at F_is 160 in the official re-read | `results-v3.md` |
+| S-4 | Fixed: `probes/diag5c/fam2.py` is committed | `probes/diag5c/fam2.py` |
+| S-5 | Fixed: the width table is reported dev against held, with persistence called per reading | `diagnosis-5c.md` 2.1 |
+| S-6 | Fixed: the extension of S-6 to an under-width held failure is stated, with the IC-SE cause, the ATT gate's 0.997, and the 0.97 / 0.49 chance figures | `diagnosis-5c.md` 2.4 |
+| S-7 | Fixed: the 12 held C-c cells at about half their draws are listed. No held C band is wholly unread | `diagnosis-5c.md` 4 |
+| S-8 | Fixed: the scope rule's tie to "weighted fits only" and rule 3′ (b) are stated as required under D-1 | `diagnosis-5c.md` 2.1 |

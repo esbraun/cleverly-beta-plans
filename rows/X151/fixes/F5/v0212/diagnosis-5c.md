@@ -6,19 +6,40 @@ library default.
 It answers the step 5c read (`results.md`, plans `claude/x151-f5-v0212-read` at `db60fb8e`): no
 candidate was eligible, no floor passed, and the rule returned to review.
 
+**Amended after adversarial review 1** (`diagnosis-review-1.md`, `494c5004`). On 2026-12-21 at
+16:06Z Eric chose "Corrected rule on the same draws". The remediation table at the end of the
+review lists every change.
+
 **Verdict.**
 
-- All three failure classes are bar or design artefacts. Each one fails a correctly calibrated
-  interval at this R, and each departs from a definition the plan or the registered study already
-  holds.
-- Corrected to those definitions, the same dev draws give five eligible shapes. The rule then
-  picks **no clustered term, weighted scope, b = 0**: the read's fallback candidate.
-- F, F_att, F_is and k stay at 20, 24, 160 and 20.
-- The held block agrees. It shows one failure, and F5 cannot move that reading.
-- The registered step 7 run's forecast is the same under today's constants and under the
-  selected ones. Decoupling therefore buys no step 7 safety.
-- **Recommended route: (a), a disclosed post-hoc bar correction on the same draws.** The
-  independent checks are the fresh pilots and step 7's fresh seeds.
+- **The registered rule and the corrected rule pick the same candidate.** The registered rule
+  returned to review, and its step 5 fallback (fewest failures) was already **no clustered term,
+  weighted scope, b = 0** (`results.md`, step 1). Under the corrected bars the rule picks the same
+  candidate, on (ii) either way. It still picks it when the owned clauses take the plug-in. The
+  corrections decide only one thing: whether 0.2.12 ships that candidate or returns to review.
+- **There are six post-hoc departures**, each a judgement call made after the read, not rule
+  output (section 4):
+  - D-1 to D-4 are the bar corrections C-1 to C-4;
+  - D-5 declares F_att at 24;
+  - D-6 declares F_is at 160.
+- **Every departure loosens the rule or keeps today's claim, and none tightens it.** No threshold
+  moved. The one tightening fix found, `_att_pool`'s band clause, is now in the rule; it changes
+  nothing on these draws (`results-v3.md`).
+- **As corrected, the rule did not itself output the shipped floors.** Read with rule 3′ (a)
+  across the grid it returned to review on F_att (28 and 32 fail rule 3′ (a), so no value passes
+  the monotone check). Rule v3 reads rule 3′ at the shipped floors only, and its floor step then
+  outputs F 20, F_att 20 and F_is 40 (`results-v3.md`, `floors_by_rule`); rung 40 fails held.
+  F_att 24 and F_is 160 are D-5 and D-6.
+- **Not every failure was an artefact.** The width guard's failures hold on every candidate, so the
+  guard cannot rank them. Part of that width is real, though: W_heavy_cl's few-cluster quantile
+  and the SATT steep-tail readings. Both are filed as owned over-width reds (section 2.1), not as
+  artefacts. The stratum and B-1 failures are bar artefacts at this R.
+- **The held block agrees.** It shows one failure, and F5 cannot move that reading.
+- **Step 7's forecast does not depend on the choice.** It is the same under today's constants and
+  under the selected ones, so decoupling buys no step 7 safety.
+- **Recommended route: (a), a disclosed post-hoc correction on the same draws.** The independent
+  checks are the fresh pilots and step 7's fresh seeds. Rule v3 encodes the six departures by name
+  in `d2_select.py`; `results-v3.md` is its official re-read.
 
 ## 1. What was re-read
 
@@ -45,11 +66,11 @@ Every number below is dev unless marked held.
 
 | class | kind | key number |
 | --- | --- | --- |
-| width guard | **artefact**: the bar counts the designed t quantile | on SE/SD alone, 0 failures on every b = 0 candidate except K0 2.42 (L0.04_id ATE 1.144 ± 0.031). A perfectly calibrated t(11) interval reads a width of 1.123 |
+| width guard | **cannot rank**: every failure holds on all candidates, and the bar counts the designed t quantile; the persistent part is real width, filed as owned reds (2.1) | on SE/SD alone, 0 failures on every b = 0 candidate except K0 2.42 (L0.04_id ATE 1.144 ± 0.031). A perfectly calibrated t(11) interval reads a width of 1.123 |
 | clustered stratum | **artefact**: wrong population, and no power at that n | the harness reads n 366 of the registered study's 1,514. P(pass ∣ true 0.95) is 0.076 at n 366 and ≈ 1 at the registered run's n of about 17,000. On the right population every b = 0 candidate passes (99% lower end 0.937-0.952) |
 | B-1 | **artefact**: a predictive sizing rule at a 600-draw pilot | the plug-in of plan 6.2 gives 0 failures. The failing cells pool, dev and held, to coverage 0.942-0.956 (z −1.32 to +0.81 against 0.95) |
 
-### 2.1 Width guard: it counts the designed t widening
+### 2.1 Width guard: it counts the designed t widening (D-1 redefines it)
 
 The guard (plan 5.5) fails a reading when its width ratio less 1.28 SE exceeds 1.10. The width
 ratio is mean((hi − lo)/2)/(1.96 · sd ψ), so it includes the t quantile.
@@ -94,9 +115,43 @@ Notes on the table:
 - The harness then read 5.5's words, "the width the user receives", literally.
 - 5.5's example, K0's κ/c in the variance, sits in the SE, so an SE/SD guard sees it.
 
-**What is real.**
+**What is real.** Review 1 (M-1) showed that the dev table above lists extremes. Pooled with the
+held block, the width splits as follows (no term; held numbers from `forecast.json`):
 
-- SE/SD of 1.08-1.13 with coverage 0.964-0.983 on these cells is genuine conservative width.
+| reading | dev SE/SD, coverage | held SE/SD, coverage | width with t, dev / held | persistent? |
+| --- | --- | --- | --- | --- |
+| L0.04_id ATE | 1.100, 0.972 | 0.996, 0.942 | 1.141 / 1.033 | no: dev noise |
+| SATT0.01_3 ATE | 1.095, 0.975 | 1.027, 0.971 | 1.153 / 1.082 | yes, about 1.06 pooled |
+| SATT0.02_3 ATT | 1.128, 0.981 | 1.073, 0.959 | 1.169 / 1.112 | yes, about 1.10 pooled |
+| W_heavy_cl ATE | 1.077, 0.980 | 1.041, 0.975 | 1.248 / 1.212 | yes: the quantile |
+| W_heavy_cl EY0 | 1.097, 0.983 | 1.021, 0.970 | 1.273 / 1.190 | yes: the quantile |
+
+The persistent width is real width that users receive, and the registered guard was written to see
+it. It is filed as **owned over-width reds**, not called an artefact:
+
+- **W_heavy_cl:** the width comes from F1's few-cluster df (about 10.7) on a weighted cluster
+  design. Coverage is 0.97-0.98 on both blocks. It goes to the **few-cluster df owner**.
+- **SATT0.01_3 ATE and SATT0.02_3 ATT:** this is R1s's level calibration on the steep-tail laws
+  (base 0.951 → 1.073 on SATT0.01_3). It goes to **X151-F18**.
+
+None of this is a validity defect, and as a conservative cost it is acceptable for 0.2.12.
+
+**D-1 is a redefinition, not a restoration.** Plan 5.5's guard row says "It reads the width the
+user receives", in answer to plan review 1's M-1, and review 4's M4-1 defines that phrase as the
+width ratio. Only the exploratory `probes/sel2.py` divided the quantile out. The reason for the
+change is different: **every failure of the registered guard holds identically on all twelve
+candidates**, so the guard cannot rank F5's candidates, and its failures belong to their owners.
+The registered width-ratio guard is still reported per candidate (`width_guard_registered` in
+`select.json`).
+
+Under D-1 the guard is blind to width that sits in the quantile, which is M4-1's mechanism for the
+"every fit" scope. **The scope rule's tie to "weighted fits only" and rule 3′ (b) must therefore
+stay**, because the guard no longer backs them (review 1, S-8).
+
+The rest of what is real:
+
+- SE/SD of 1.08-1.13 with coverage 0.964-0.983 on the dev extremes is conservative width; held
+  regresses L0.04_id to 1.00.
 - R1s's level calibration adds most of it on the steep-tail and ATT laws (SATT0.01_3 ATE: base
   0.951 → 1.073).
 - F5's b = 0 factor adds 3-8% of SE, and K0's κ adds about 4% more.
@@ -165,6 +220,19 @@ the 99% lower end:
 
 Every b = 0 candidate passes on dev and held. The b < 0 rows fail on dev, which supports O-5.
 
+Three further points (review 1, C-2):
+
+- **The pass is narrow.** No term passes the dev stratum by **0.0023** (lower end 0.9373). At n
+  1,514 a true 0.95 still fails this bar more than half the time (P(pass) 0.451). This is a narrow
+  margin, not a demonstration. K1 2.42 (dev 0.9395) is the recorded fallback if a fresh reading of
+  the stratum comes in short.
+- **Implementation review 1's M3 did ask for a restriction:** "clustered, non-control, cross-fit bar
+  cells … as `sel2.py` does". The harness narrowed further than that, to `d1.bar_readings()` pairs,
+  which drops L0.03_id and the three ATT30 cells. The control exclusion is immaterial here:
+  iid_equal100 adds 1 fit of 1,514.
+- **D-2's reason is the registered definition alone.** An earlier draft added "kept because it
+  keeps F at 20", which was an outcome-aware reason and is withdrawn.
+
 ### 2.3 B-1: a predictive sizing rule cannot be met from a 600-draw pilot
 
 `_plugin` uses `sparse_arm_support.p_coverage` (Jeffreys beta-binomial over the pilot) and
@@ -199,12 +267,44 @@ The fallback's seven B-1 failures:
 Neither the dev nor the pooled coverage is significantly below 0.95. With the pooled pilot of
 821-1,200 draws, the harness's own predictive form sizes every reading within N_max.
 
+**The texts point both ways (review 1, C-3 and M-2).**
+
+- **For the plug-in:**
+  - Plan 6.2 writes its formula.
+  - Plan 5.6 (b) says "dev plug-in pass probability".
+  - The guide's Sizing section says "plug-in".
+  - The harness's own `_plugin` docstring states the plug-in formula while the code called the
+    predictive `p_coverage` and `p_ratio`. That is a plain code-against-docstring bug, and it is the
+    strongest support for D-3.
+- **For the predictive form, both written before the outcome:**
+  - Plan review 1, B-1, which created the clause: "a dev **predictive** pass probability of at
+    least 0.90 … (`p_coverage`, `p_ratio`)".
+  - Implementation review 2 accepted the predictive form for the owned clauses as "the formula
+    plan 5.5 asks for ('the same formula as the gated readings')".
+- **D-3 is applied evenly.** Plan 5.5 asks the owned clauses to use "the same formula as the gated
+  readings (6.2)", so rule v3 moves them to the plug-in too. Review 1 recomputed them, and the pick
+  does not change:
+  - I6's minimum clause rises from 0.683 to 0.896, still under 0.90.
+  - I9 falls from 0.252 to 0.153.
+  - I7 stays cleared.
+  - On block C, K0 1.21 now also clears I1 at J 21-39. It ties no term on (i), and no term wins
+    on (ii).
+- **D-3 leaves pilot uncertainty unpriced.** 5.7 re-pilots only a reading whose held plug-in is
+  under 0.90. A reading that clears the plug-in on dev and held carries its pilot uncertainty
+  straight into step 7, which is why the predictive family reads 0.43. The pilots brief therefore
+  reads the fresh pilots under the predictive form as well, and step 6 sizes by it (review 1, M-3).
+
 **The one real item is A3_ATT ATT[1 vs 0].** Its SE/SD is 0.970 on both blocks, so it needs about
 3,600-8,400 registered draws against the declared 2,000.
 
 - It reads the same under every candidate.
 - It is an F18 step 7 cell (multi-arm ATT, D9), so it is a sizing item for the declaration, not a
   candidate failure.
+- Pooled dev and held, SE/SD reads 0.970 ± 0.020: a consistent 3% SE shortfall. The predictive
+  form reaches 0.95 only at 17,200 draws, past N_max.
+- **Eric chose "Report it with its 3% shortfall"** (2026-12-21 16:06Z). A3_ATT's ATT contrasts are
+  reported, not gated, in the step 6 declaration, and the shortfall is filed as a stated limit for
+  three-arm ATT contrasts. The fresh pilots still read it.
 
 ### 2.4 The other return reasons
 
@@ -212,10 +312,17 @@ Neither the dev nor the pooled coverage is significantly below 0.95. With the po
   oat_kappa_cubic ATE and EY0):
   - They have 0, 141 and 42 supported fits of 600, because the shipped I10 label covers those
     fits at F_is 160.
-  - The unread-validity rule (implementation review 1 M2, plan review 4 m4-1) was written for cap
-    stops, where the draws are missing. Here the draws exist. The claim on those fits is the label.
+  - Plan review 4's m4-1 was written for cap stops, where the draws are missing. Implementation
+    review 1's M2 was wider: it collected "every validity band with n < 200", and plan 5.4 says a
+    reading under 200 supported fits is unread. D-4 therefore narrows M2. Its argument is that here
+    the draws exist, and the claim on those fits is the label: there is no interval to validate.
+  - Rule v3 restricts D-4 to readings whose shortfall comes from the label: n plus the labelled
+    fits reaches 200. It also refuses to run if any block H unit is cap-stopped.
   - The owned clauses (I6, I7, I9) read all 600 fits.
   - So they are listed, not counted as a reason to return.
+  - **I7 counts as cleared on all 600 fits, but 459 of them ship labelled at F_is 160** (141
+    supported). Every candidate shares this, so the ranking holds. But "I7 cleared in 0.2.12" is a
+    claim about intervals that most users of that design will not receive.
   - Case-control design II j2 fits will ship labelled. That is a claim change for step 7's
     regeneration to read.
 - **Held failure ATT30_0.6_noid EY0 (SE/SD 0.927; dev 1.040).** F5 does not move it:
@@ -227,7 +334,17 @@ Neither the dev nor the pooled coverage is significantly below 0.95. With the po
   - The dev-held gap is z ≈ 2.7. Among about 140 dev-held pairs, about 0.8 such gaps are expected
     by chance.
   - The registered study does not gate this reading. It gates the ATT, which reads 0.997 on held.
-  - D-F18-2 already listed it at coverage 0.932. Route it to X151-F18's held forecast.
+  - D-F18-2 already listed it at coverage 0.932. Route it to X151-F18's held forecast, as a
+    reported reading.
+  - The S-6 rule was written for over-width reds. Here it is extended to an under-width held
+    failure.
+  - Known g also under-covers (0.926), so the cause is the IC SE on that law, not R1s. F18 owns it
+    only as the study's owner.
+  - It does not threaten F18's registered run. The study gates only this cell's ATT
+    (`CALIBRATION`), which reads 0.997 on held. Rule 4′ files EY0 only if its point is below 0.92,
+    and held reads 0.932.
+  - Among about 140 pairs, the chance of at least one gap this size is 0.97 two-sided (0.49
+    one-sided).
 - **The floors.** In the read, the floors failed on the same three bars. Under the corrected bars,
   section 3 gives the outcome.
 
@@ -254,7 +371,9 @@ Ranking:
 
 The rest of the corrected run:
 
-- The k re-read keeps 20. Failures by k: 1 has 2, 5 has 1, 10 has 0, 20 has 0.
+- The k re-read keeps 20. Failures by k: 1 has 2, 5 has 1, 10 has 0, 20 has 0. That run ended at
+  F_is 40; rule v3 re-reads the k re-read, D7 and (d) at F_is 160 (`results-v3.md`; review 1,
+  S-3).
 - D7 does not fire.
 - The J ≤ 6 forecast is 1.8e-11, so O-2's owned exception applies.
 - The sized sparse-arm-support run costs 1.03 times its declared size (8.8 core-h against 8.5 on
@@ -312,31 +431,40 @@ On F_att, the two passing values differ in margin:
 F_is 20 and the held failure at 40 are **true method shortfalls**: in-sample weighted and
 three-arm sparse arms under-cover below 160. So the in-sample floor stays.
 
-## 4. The corrections, and what must confirm them
+**These are not rule outputs (review 1, B-2).** The corrected rule returned to review on F_att, and
+it chose F_is 40 on dev; plan 5.7 sends a held failure of a dev-passed bar back to review. With the
+monotone fix that rule v3 adds (rule 3′ read at the shipped floors only), F_att's floor step selects
+**20**. F_att 24 then rests on the sub-band [20, 24), which is not a registered bar (99% lower ends
+0.909-0.911 at n ≈ 350). Both choices keep today's claim, because widening a claim needs positive
+evidence. They are post-hoc departures D-5 and D-6, declared as inputs in rule v3, which prints the
+floor step's own output beside them (`floors_by_rule`).
 
-All four corrections are post hoc: they were made after the read. Each one moves the harness to a
-definition that existed before any draw was read. None moves a validity threshold: the coverage
-bar at 0.94 and the SE/SD floor at 0.97 are untouched.
+## 4. The six departures, and what must confirm them
 
-| # | correction | the definition it restores |
-| --- | --- | --- |
-| C-1 | The width guard reads SE/SD (`se_ratio`, t divided out) − 1.28 SE > 1.10. The width ratio is reported | `probes/sel2.py`, on which the plan's feasibility (6.4) rests. Plan review 1's M-1 aim was over-width in the variance, not the reference |
-| C-2 | The stratum reads `sparse_arm_support`'s `STRATUM_CELLS` (ATE for contrasts; EY1 and EY0 for arm means), at the same 99% lower end ≥ 0.935 | the registered study's own band. It is the stricter of the plan's forms, and it is kept because it keeps F at 20 |
-| C-3 | B-1 uses plan 6.2's plug-in (the dev point as truth). The pilot's uncertainty is answered by 5.7's extended pilot | plan 6.2's formula and `guide/studies.md` "Sizing". Owned clauses keep the predictive form, as implementation review 2 agreed |
-| C-4 | An H reading unread only because the shipped label covers its fits is listed, not counted as unread validity | the purpose of M2/m4-1 (cap stops) |
+All six are post hoc: they were made after the read, and each is a judgement call, not rule
+output. None moves a validity threshold: the coverage bar at 0.94, the SE/SD floor at 0.97, the
+stratum's 0.935 and B-1's 0.90 are untouched. Each loosens the rule or keeps today's claim; none
+tightens it. Rule v3 (`d2_select.py`, `DEPARTURES`) names each one.
 
-The rule v3 harness also needs two further fixes:
+| # | departure | its basis | the texts against it |
+| --- | --- | --- | --- |
+| D-1 (C-1) | **Redefines** the width guard as SE/SD (`se_ratio`, t divided out) − 1.28 SE > 1.10. The registered width-ratio guard is reported, not gated | every registered-guard failure holds identically on all twelve candidates, so the guard cannot rank them; t_ν/1.96 alone fails a correct interval at ν ≤ 12. Persistent width is filed as owned reds (2.1) | plan 5.5 ("the width the user receives"), review 4 M4-1, implementation review 1 m7 |
+| D-2 (C-2) | The stratum reads `sparse_arm_support`'s `STRATUM_CELLS` (ATE for contrasts; EY1 and EY0 for arm means), at the same 99% lower end ≥ 0.935 | the registered study's own band, which step 7 gates | implementation review 1 M3 asked for a restriction (bar cells, as `sel2.py`); the harness narrowed further |
+| D-3 (C-3) | B-1 **and the owned clauses** use plan 6.2's plug-in (the dev point as truth) | plan 6.2, 5.6 (b), the guide's Sizing, and `_plugin`'s own docstring | plan review 1 B-1 and implementation review 2 wrote the predictive form |
+| D-4 (C-4) | An H reading unread only because the shipped label covers its fits is listed, not counted as unread validity; restricted to label-caused shortfalls, with no H cap stop allowed | the claim on a labelled fit is the label | implementation review 1 M2 and plan 5.4 count every reading under 200 |
+| D-5 | F_att declared at 24 | today's claim; [20, 24) reads 99% lower ends 0.909-0.911 | the corrected monotone rule selects 20 (with rule 3′ read only at the shipped floors) |
+| D-6 | F_is declared at 160 | today's claim; rung 40 fails held (A3 in-sample SE/SD 0.874), rung 20 fails dev | the corrected rule chose 40 on dev |
 
-- `_att_pool` must read D7 rule 2′'s band clause, "or a band's 99% lower end < 0.92". It now runs
-  Holm only.
-- The F_att monotone check should read the bars restricted to fits at or above each value. Rule 3′
-  is a whole-study upper guard, so it belongs at the chosen value only.
+Rule v3 adds two further fixes, neither of which changes the outcome here (`results-v3.md`):
 
-Neither fix changes the outcome here.
+- `_att_pool` reads D7 rule 2′'s band clause, "or a band's 99% lower end < 0.92". Before, it ran
+  Holm only. This one tightens the rule.
+- The floors' monotone checks read the bars restricted to fits at or above each value, with rule 3′
+  read only at the shipped floors.
 
-**Disclosure.** The selection is a post-hoc correction: four reading changes made after seeing the
+**Disclosure.** The selection is a post-hoc correction: six departures made after seeing the
 result. The dev numbers chose them only in the sense that the read exposed them. No threshold was
-tuned.
+tuned. **The registered rule's own fallback picked the same candidate.**
 
 **What must confirm it independently:**
 
@@ -344,7 +472,12 @@ tuned.
    (`diag_held.json`): one failure, the F5-unreachable ATT30_0.6_noid EY0; the stratum reads
    0.946/0.944; B-1 has 0 plug-in failures.
    - The held block has now been read four times, so this check is weak.
-   - Held block C is partial: 144 C-c units from `equal10_share:plain:j8` on were cap-stopped.
+   - Held block C is partial: 144 C-c units from `equal10_share:plain:j8` on were cap-stopped
+     (review 1, S-7). They are shard 1's half of 12 cells, so those cells read about 300 of 600
+     held draws: equal10_share plain J8 (8 of its 12 units partial); unequal_share plain J6, J8, J10,
+     J15, J20, J30 and J39; and equal10_strata and unequal_strata, stratum_cluster and stratum_row,
+     at J39. No held C band is wholly unread, but "the held block agrees" covers those cells at half
+     their draws.
 2. **5.7's fresh pilots** on seeds `[18, 7, ...]`:
    - 1,200 draws on each of the five scale cells;
    - 2,400 each on A3_ATT, ladder_n4000 and IS_S0.03_3 ATT.
@@ -369,6 +502,12 @@ At the bare 0.90 sizing the products are 0.815 and about 0.35. On the held pilot
 0.87 and 0.04-0.05. The binding readings are A3_ATT, ladder_n4000, scale_rigidQ and IS_S0.03_3 ATT:
 F18's cells and R1s's level, not F5. The fresh pilots sharpen the predictive figure.
 
+**The decision number is the predictive figure** (review 1, M-3): 0.434 pooled, and 0.035 on the
+held pilot alone. The plug-in 0.934 assumes the pilot points are true. Sized by the predictive form
+to 0.95 per reading, the family rises to 0.64, at 27,600 added draws (`probes/review1/fam_pred.py`);
+A3_ATT ATT[1 vs 0] tops out at 0.931 at N_max. These figures still leave out the study's other
+gates: mutations (A0 cannot fire, section 8), rule 3′, the bands, the ATT pool and implementation.
+
 | | (a) corrected rule, same draws | (b) decouple: R1s now with today's F5, F5 in 0.2.13 | (c) new selection study with fresh draws |
 | --- | --- | --- | --- |
 | statistical case | every failure is an artefact (section 2). The corrected rule's choice is valid on dev and held, and narrower where it matters (block C J 7-10: median 1.266 → 1.118). The claim rests on step 7's fresh seeds | today's constants are also valid on these draws. They are wider (fail the SE/SD guard at L0.04_id ATE; keep all 540 F5 reds and the I6/I8/I9 bounds). D10's reason was that a separate F18 run would be invalidated by F5's re-selection. That still holds: step 7 and the F5-moved studies would run twice | a clean pre-registration. But the existing draws already settle the only material comparison (block C), and the same bars would need the same corrections. New draws buy process, not information |
@@ -380,10 +519,13 @@ F18's cells and R1s's level, not F5. The fresh pilots sharpen the predictive fig
 
 ## 6. Recommendation
 
-1. Treat the width, stratum and B-1 failures as artefacts. Correct them to the plan's and the
-   registered study's own definitions (C-1 to C-4). Disclose the correction as post hoc.
-2. On the same draws the rule then selects **no clustered term, weighted scope, b = 0**, with
-   F 20, F_att 24, F_is 160 and k 20 kept. The held block agrees.
+1. Redefine the width guard (D-1) and correct the stratum, B-1 and the labelled H readings to the
+   plan's and the registered study's own definitions (D-2 to D-4). Declare F_att 24 and F_is 160
+   (D-5, D-6). Disclose all six as post hoc, and file the persistent width as owned over-width
+   reds.
+2. On the same draws the rule then selects **no clustered term, weighted scope, b = 0**, as the
+   registered rule's fallback already did. F 20 is the rule's output; F_att 24 and F_is 160 are
+   D-5 and D-6; k stays 20. The held block agrees.
 3. Do not decouple. Step 7's forecast is identical under today's constants. Decoupling saves about
    a day now and costs a second registered run and a second F5 pass over the few-cluster studies.
 4. Next steps:
@@ -408,10 +550,13 @@ F18's cells and R1s's level, not F5. The fresh pilots sharpen the predictive fig
   - A claim widening needs positive evidence, and these draws do not give it.
 - **F_is stays at 160.** Rung 40 passes dev but fails held on in-sample three-arm arms. Rung 20
   fails dev on weighted in-sample arms. Both are true shortfalls.
-- **The six labelled H readings** are listed, not counted as a reason to return (C-4).
+- **The six labelled H readings** are listed, not counted as a reason to return (D-4).
 - **ATT30_0.6_noid EY0's held reading** is routed to X151-F18 (S-6: F5's share 0.0013).
-- **Step 7 sizing target.** Size each gated reading to 0.98 rather than 0.90. That adds about
-  2,400 draws and lifts the plug-in family from 0.815 to 0.934, within 5.6 (d).
+- **Step 7 sizing target** (amended per review 1, M-3). After the fresh pilots, size each gated
+  reading by the **predictive** form on held plus fresh draws, to at least 0.95, capped at N_max,
+  and cost the result against 5.6 (d)'s 2× bound before declaring. File the plug-in as the guide's
+  standard and the predictive figure as the decision number. A3_ATT is reported, not gated (Eric,
+  2026-12-21), so it leaves the gated family.
 
 ## 7. Decision card for Eric
 
@@ -422,6 +567,8 @@ F18's cells and R1s's level, not F5. The fresh pilots sharpen the predictive fig
 | Corrected rule on the same draws | 0.2.12 ships no clustered term with b and every floor unchanged, disclosed as a post-hoc bar correction that the fresh pilots and step 7 must confirm. |
 | Decouple: F18 now, F5 in 0.2.13 | 0.2.12 ships R1s with today's wider F5 constants and all 540 F5 reds, and 0.2.13 needs a second step 7 run and a re-run of the F5-moved studies. |
 | New selection study, fresh draws | A pre-registered repeat of the selection costs about 60-110 core-h and a week before step 7, and should land on the same candidate. |
+
+**Decided 2026-12-21 16:06Z: "Corrected rule on the same draws".**
 
 Recommend **Corrected rule on the same draws**: Every failure is a bar no valid interval passes at
 this R. Fixed to the plan's own definitions, the rule picks no clustered term, held agrees, and
@@ -438,8 +585,13 @@ No other choice here is goal-level. O-2 to O-6 stand as decided:
 
 - **The predictive step 7 family figure, about 0.43-0.45.** Several F18 cells sit near their bars.
   The fresh pilots decide whether any is a confirmed departure, and O-4's rule then applies.
-  A3_ATT has no owner card if it is confirmed at 0.970. F18 step 7 says "gated if multi-arm ATT is
-  supported, else reported".
+  A3_ATT now has its card: Eric chose to report it with its 3% shortfall (2.3).
+- **The A0 mutation control cannot fire under κ = 0** (review 1, B-1). A0 replays
+  `CLUSTER_ARM_ALLOWANCE = 0`, which is now the shipped shape. The step 6 declaration must replace it
+  with a control that can still fail under the shipped rule (the `raw` replay, or m = 1 on stratum
+  fits). Pick it by a cheap re-read of S′'s replayed variants, with a firing probability of at
+  least 0.90 at the registered stratum n. 5e keeps the constant (at 0.0) so that the replay table
+  still runs; the step 7 forecast leaves this gate out until then.
 - **W_heavy_cl covers 0.98.** This is F1's few-cluster t at df ≈ 11 on top of C2. The weighted
   cluster form is unverified (plan section 10). It is reported, not selected on.
 - **The I6, I9 and I5 clearances.** Their points moved toward 1 (I6 1.04 → 0.99-1.02, I9 1.068 →
@@ -461,7 +613,9 @@ No other choice here is goal-level. O-2 to O-6 stand as decided:
 - `decomp.py`: splits each width failure into base SE, factor and t quantile.
 - `strat.py`: the stratum's population per reading.
 - `att06.py`: ATT30_0.6_noid EY0, dev against held, raw, known and k20.
-- `fam.py`: the step 7 family forecast, plug-in and predictive, at sized N.
+- `fam.py`: the step 7 family forecast, plug-in and predictive, at sized N (0.90 target).
+- `fam2.py`: the same with the sizing target read from `TGT` (0.98 gives the 0.934 / 0.43 above;
+  review 1, S-4).
 - `fatt.py`, `heldc.py`, `fis.py`, `d7att.py`, `attband.py`: the floors under the corrected bars,
   on dev and held; the newly supported in-sample band; D7 and the ATT bands at F_att 20 and 24.
 - `d2c_select.diff`: the four hunks C-1 to C-4 against `d2_select.py` at `66ac5ecad7b`. The full
