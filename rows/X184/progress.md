@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Independent implementation review found one minor documentation issue, fixed and rechecked. All local gates passed. The draft body is in pr-body.md.
+- State: Implementation and docs review are complete. The library PR is mergeable and checks are running.
 - Branches: cleverly-tmle `audit/x184` @ 24f98342bdf3.
-- Open PRs: No library PR.
-- Running jobs: None.
+- Open PRs: cleverly-tmle #1231, checks in progress.
+- Running jobs: GitHub Actions runs 50709912863, 50709912961 and 50709912878 for PR #1231. No studies.
 - Open decisions: None.
-- Next step: Open the library PR, verify CI and merge.
+- Next step: Check PR #1231 jobs and merge when green.
 
 ## Evidence
 
