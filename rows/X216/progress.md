@@ -2,13 +2,20 @@
 
 ## Current state
 
-State: Implementation in progress. Public tests exposed nine unsupported claims and eight stale limits before the fix. The source and documentation changes are in progress.
-Branches: TMLE `audit/x216` @ 7be23843e5d pushed. Plans audit/x216.
+State: Source, tests and five docs pages pushed. All 17 public witnesses and all 151 edited-module tests passed. Docs impact passed on the draft. Integration checks are running.
+Branches: TMLE `audit/x216` @ bc61228c6f7 pushed. Plans audit/x216.
 Open PRs: No library PR.
-Running jobs: None.
+Running jobs: Local targeted integration, sweep, plot matrix and docs gates in .venv/x216-integration and .venv/x216-check. No studies. Fast suite must follow X199 and X207 on the local machine.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees.
 Open decisions: None pending Eric.
-Next step: Implement rev 2 and rerun the public matrix plus shared tests.
+Next step: Review implementation independently and remediate findings before the local fast suite.
+
+## Implementation
+
+7be23843e5d public failures, 0c75a4b4f44 shared tests, 9577221bbc0 code, bc61228c6f7 docs. The resolved estimands travel through three reclassification calls because the key stores only the family. See pr-body.md for study classifications, shared tests and the docs waiver.
+
+Run .venv/Scripts/python.exe -m pytest -q -n 3 tests/unit/test_policy_map_label.py tests/unit/test_point_shift_learned_density_design.py tests/unit/test_point_tuned_cap_support.py --tb=short -rfE. All 151 passed in 139.45 s. Docs impact --worktree --body-file ../cleverly-beta-plans-x216/rows/X216/pr-body.md passed.
+Scratch: .venv/x216-impl/mypy automatic deletion denial. Do not retry.
 
 ## Regression baseline
 
