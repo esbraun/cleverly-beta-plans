@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: 33de61fd839 recovered missing targets with 31 passing tests. 38e09a96a92 qualified support and exports. The direct and study controls now pass. Reporting and matrix checks continue.
-- Branches: TMLE `audit/x207` @ 2f146b1c29b pushed. Plans audit/x207 via PRs.
+- State: Source, tests and docs pushed. Independent statistical review 4d077d88f792 cleared the evidence decision. A shared mutation now targets attached support and all 22 surface checks passed.
+- Branches: TMLE `audit/x207` @ 9e9a7e6ceaf pushed. Plans audit/x207 via PRs.
 - Open PRs: No library PR.
 - Running jobs: None. No study queued.
 - Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees. %TEMP%/x207-repro holds the probe helper and cloudpickle. Cleanup denied, do not retry.
 - Open decisions: None pending Eric.
-- Next step: Finish reporting and boundary checks. Verify shared longitudinal and plotting controls, then review docs and the full diff.
+- Next step: Review fbfcb13694e...9e9a7e6ceaf, including shared test changes and docs waivers. Complete local checks before PR.
 
 ## Reproduction
 
