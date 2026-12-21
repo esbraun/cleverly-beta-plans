@@ -2,13 +2,13 @@
 
 ## Current state
 
-Library `audit/x185` @ 83eda3346f6. Plans `audit/x185` @ b1d180f9d7f1 before final-review.md. Independent review reconciled 77 files and cleared all stages. No library PR. Integration tests passed 4,316. The nox docs build, docs impact without waivers, and diff checks passed at this head. Final lint, typecheck, prose, tutorial runtime, fast suite, PR and main CI remain. Check new main for conflicts, especially X151 disclosures.
-Local TWINS execution started 2026-12-20 18:34 Pacific, session 77524 in tutorials. In %TEMP%/X185tutorial, run.ps1 ranking-exposures twins-causal-inference runs scripts/execute_notebook.py --timeout 7200 and --check serially in tree @ 1fc0d9a4983. Check run.log, live kernel and git before resuming. First TWINS execution passed and is pushed. Verification started at 19:25 Pacific (kernel 28520). Nine other notebooks passed both commands. Recheck population-impact with ca751d56f99 after TWINS. Then run test.ps1 for the affected fast and slow tutorial cases, one at a time. No study or pending user decision. Run the local fast suite separately with PYTHONUTF8=1 and MPLBACKEND=Agg.
+Library `audit/x185` @ 83eda3346f6. Plans `audit/x185` @ 56fc14baa060 before this checkpoint. All stage reviews clean through final-review.md. All 11 notebooks re-executed and verified. Production docs, docs impact without waivers, Ruff, mypy, prose, 4,316 integration checks, 102 fast tutorial tests and all 9 eligible slow tutorial tests passed. No study, user decision or library PR pending.
+Local fast suite started 20:23 Pacific, 2026-12-20. Session 12481, `python -m pytest -q -n auto --dist loadgroup --tb=short -rfE --durations=25`, PYTEST_XDIST_AUTO_NUM_WORKERS=4, PYTHONUTF8=1, MPLBACKEND=Agg, OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1. Check process and %TEMP%/X185-fast.log. Resolve any failures, finish pr-body.md and check docs impact. Then PR, green CI, merge, check main CI, archive. Check concurrent X151 and X184 changes.
 Scratch: %TEMP%/X185tutorial
 Scratch: %TEMP%/X185grid
 Scratch: %TEMP%/X185source
 Scratch: %TEMP%/X185witness
-Automatic review denied the three agents' temporary grid, source and witness cleanup commands. Do not retry denied actions.
+Automatic review denied these temporary cleanup commands including the detached tutorial worktree. Do not retry denied actions.
 
 Reproduced EFA-001 at e42b72ba6b8 (base).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
@@ -34,4 +34,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Check TWINS.
+Next step: Check run.
