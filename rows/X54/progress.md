@@ -11,17 +11,18 @@
   fits) is open on branch `claude/project-thread-ndapxd`; implementation review then merge on green.
 - Timing (5.6): pilots now; declaration and property runs after X187, X151 F5 0.2.12 and X238.
 - Step 6 in progress on cleverly-tmle `claude/x54-l23-code` (built on #1236's branch), head
-  `7c8c9416`: `clustered_panel_laws.py` (30 designs, draws, counterfactual draws, quadrature
+  `1868f8ae`: `clustered_panel_laws.py` (30 designs, draws, counterfactual draws, quadrature
   truths, `PanelKnownMechanism`), tests 10 and 11 (`tests/unit/test_clustered_panel_laws.py`;
   truths within 5 cluster SEs of a 2,000-cluster Monte Carlo, worst |z| 2.1; mechanism to 1e-12
   on the package's history design), and `few_cluster_longitudinal_designs.py` (regimens as
   `LTMLE` plans, the four subjects; fits run on end, survival and competing designs).
-- **Design issue for the step-6 design review**: on deep designs at few clusters a regimen that
-  no unit in a training fold follows (the adverse rule on `k3_l3_censored_survival` at 10
-  clusters) raises `LongitudinalError` for the **whole fit**, so one sparse regimen loses every
-  regimen's draw. 5.2's adverse-rule clause assumes per-regimen losses. Options: fit the adverse
-  rule (or every rule and stochastic regimen) in its own fit at its own cost, or catch per
-  regimen if the package can drop one. Decide before the pilot.
+- **Whole-fit refusal, handled** (`fit_draw`, `1868f8ae`): `LTMLE` refuses the whole fit when
+  one regimen has no follower in a fold or at a node (the adverse rule on
+  `k3_l3_censored_survival` at 10 clusters). Each regimen's estimate is exactly independent of
+  the other regimens in the fit (max difference 0.0 on four subjects, two designs), so the draw
+  is refitted without the refused regimen; only its cells lose the draw. A refused `never` (it
+  happens there too) loses the whole draw. The design review should confirm this reading of
+  5.2's adverse-rule clause; the pilot measures the lost shares per regimen.
 - Next in step 6: the continuous designs' shifts (classifier ratio route), the cells and truths
   per estimate (names `ey_regimen[...]`, `ate_regimen[... vs never]`; curve names per horizon),
   the `always` compositions (test 14), the S-l3 module (5.3), the sequential driver (5.8, test
@@ -123,3 +124,4 @@ One dated entry per step, newest last.
 - 2026-12-21 23:xx: re-review 7b (Opus) of rev 7.1: amend then implement, 2 majors (M-a clause bounds from moments, M-b loss allowance per look), 1 minor (factor 1.45), 3 nits. Rev 7.2 adopts all; no further review needed before step 6 (no blocker; the majors are wording and a declared clause form, checked by test 18 and the study design review). #1236 review blocker (stale cache under patched matching functions) fixed.
 - 2026-12-22 00:xx: step 6 started: panel laws and test 10 on cleverly-tmle `claude/x54-l23-code` `b3ae0614`.
 - 2026-12-22 00:4x: step 6: `PanelKnownMechanism` (test 11) and the S-l2 subjects at `7c8c9416`; found the whole-fit loss from one unfollowed regimen (Current state).
+- 2026-12-22 01:0x: step 6: `fit_draw` refits without an unfollowed regimen (`1868f8ae`).
