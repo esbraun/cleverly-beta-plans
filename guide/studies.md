@@ -239,9 +239,36 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
 - Any other red row is a defect suspect: an SE-ratio interval wholly above 1.07, one wholly below
   1 (the anti-conservative side keeps the full band test), or a conservative interval whose
   coverage is below the floor.
-- Be choosy about reruns. Before rerunning, state the designed chance of a red row, run a cheap
-  targeted diagnosis (paired arms on fresh seeds), and rerun at most the affected cell, only when
-  the diagnosis points at a code defect.
+- Be choosy about reruns of a red cell. Before rerunning, state the designed chance of a red row,
+  run a cheap targeted diagnosis (paired arms on fresh seeds), and rerun at most the affected
+  cell, only when the diagnosis points at a code defect.
+
+## When a study reruns
+
+A registered study keeps its result until there is a reason to rerun it (Eric, 2026-12-21,
+[decisions](decisions.md)). cleverly-tmle `docs/development/method-benchmarking.md`, "When a study
+reruns", holds the rule; in short there are two reasons, and only two:
+
+1. **Fix.** The change is meant to fix the study: a red cell, an owner row, a failed comparator
+   check, or a withheld or experimental label the rerun's evidence would lift.
+2. **Invalidated.** Strong reason to believe a passing result is false for the code that ships now:
+   a defect in what the study measured that its verdict could depend on, a change whose effect on
+   the gated statistic is comparable to the verdict's margin (argued from theory), or a paired
+   probe (a few hundred replicates, about 2 core-h at most, base against head) that projects a
+   failed verdict.
+
+"The change can move it" is not a reason, and neither is a byte that differs on replay. A study the
+change moves without a reason stands: it gets a row in cleverly-tmle
+`tests/canonical/recorded-before.md` and a **Recorded before** note, and its labels do not change.
+A refused or withheld route is not measured again: its support rows drop the claim. With no evidence
+either way, the result stands.
+
+- The row that makes the change classifies each registered study on its changed path as *rerun*
+  (with the reason), *stands* (with the judgement) or *unaffected*, in its plan and in its PR body.
+  The implementation review checks every classification and may ask for a probe.
+- A rerun's declaration commit, its brief header and its registration PR name the reason.
+- Only `rerun pending` rows (cleverly-tmle `tests/canonical/reruns-pending.md`) enter a run or a
+  consolidated re-run. A `stands` row never does.
 
 ## Sizing
 
@@ -278,7 +305,7 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
   LTMLE uses [1e-5, 1 − 1e-5]).
 - Commit every file a declared run writes; `declared_run` copies `property_artifacts` too. Commit
   or stash between two studies' runs.
-- Run a long regeneration once, last, after every row that could move its inputs has landed.
+- Run a long regeneration once, last, after every row that gives it a reason to rerun has landed.
 - Refitting inherited phases after source changes can shift floats by about 1e-15; use a
   tolerance.
 - Near-zero comparisons never use `atol=0`; use a small named absolute floor and keep mutation
