@@ -2,6 +2,23 @@
 
 ## Current state
 
+### 2026-12-21 19:45Z (handoff note)
+
+- **Step 6 done.** The ATT input read (two Claude Cloud shards, `claude/x151-f18-att-read-0`/`-1`,
+  1.75 core-h, no errors) found no shortfall under declaration 5.1's filed rule: rule 1′ rejects
+  no band, `L0.01_noid` `[F_att, 2F_att)` 756/791 = 0.956 (fresh alone 0.964), rule 3′ (a) ATT
+  law share 0.9943. Refiled on tmle `claude/x151-f5-v0212` @ `0d99f070` (`PENDING` empty). ATT
+  rule 1′ 0.914 predictive / 0.990 plug-in (dev + held + fresh 0.948); rule 3′ (a) ATT 0.9999.
+  Family 0.525 predictive / 0.982 plug-in (0.575 without the ATT gates). Design review 2's
+  minors n-1 to n-4 are in (`fixes/F18/step6/declaration.md` revision 3, `out/card_figures.txt`,
+  `guide/studies.md`).
+- **Waiting on Eric's go/no-go card** (declaration section 7.5: the read, both family forms,
+  `scale_rigidQ` by block, departures D-7 to D-12, a counted null or not, cost).
+- **Then step 7 on GCP** through a Remote Control session on Eric's laptop:
+  `fixes/F18/step6/gcp-runner-brief.md` (RUN `0d99f070`, 4 Spot VMs, `--shard i/4` per block,
+  28 VM-hours reserved, about USD 3, about 4.5-7 h). The record-pins test stays red until the
+  step 7 record lands.
+
 ### 2026-12-21 18:30Z (handoff note)
 
 - Step 5c ran (93 core-h; outputs `claude/x151-f5-v0212-out-0/1`). Rule v2 returned to review;
