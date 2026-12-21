@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Independent review of rev 1 at b48af9ebd774 found the C10 evidence mismatch and scalar aliasing. Remediation is underway.
-- Branches: plans `audit/x186` from 0b96425aaccd, library `audit/x186` @ fbfcb13694e.
+- State: Rev 2 addresses the C10 and scalar precision findings. Repeat review required.
+- Branches: plans `audit/x186` from 578095d7c2d3, library `audit/x186` @ fbfcb13694e.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Scratch: %TEMP%/x186-probe (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Pin C10 at 0.995 and prevent narrow scalar aliases in rev 2.
+- Next step: Review rev 2.
 
 ## Reproduction
 
