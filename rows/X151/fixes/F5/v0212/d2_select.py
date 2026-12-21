@@ -37,6 +37,8 @@ are found from this file's path)::
     PYTHONPATH=src:. python d2_select.py select <out.json> <shard root> ...
     PYTHONPATH=src:. python d2_select.py selftest
     PYTHONPATH=src:. python d2_select.py forecast <constants.json> <out.json> <shard root> ...
+    PYTHONPATH=src:. python d2_select.py pilot <1|2> <shard> <shards> <jobs> <out_dir>
+    PYTHONPATH=src:. python d2_select.py pilot-read <constants.json> <out.json> <held root> ... -- <fresh root> ...
 
 ``run`` writes one JSON line per draw to ``<out_dir>/<dev|held>/<cell>.<a>-<b>.jsonl``, one file per
 unit, skips draws already there (a restarted run resumes), runs the shard's dev units before its
@@ -2931,6 +2933,165 @@ def selftest() -> dict[str, Any]:
     return out
 
 
+# ---------------------------------------------------------------------------------------------
+# Fresh pilots (plan 5.7; ``pilots-brief.md``). Run at the 5e library commit after the selection,
+# on a seed stream no selection read; nothing here reselects.
+
+#: The fresh stream ``[18, 7, root, rep]`` (plan 5.7), beside ``dev`` (5) and ``held`` (6).
+FRESH_SEED: int = 7
+BLOCK_SEEDS.setdefault("fresh", FRESH_SEED)
+d1.BLOCKS.setdefault("fresh", FRESH_SEED)
+
+#: Wave 1, ``cell: draws``: the five scale cells at 1,200 (their filed forecast reads these
+#: draws alone); at 2,400, ``ladder_n4000`` and ``A3_ATT`` (held plug-in under 0.90 at the
+#: declared R, plan 5.7), ``IS_S0.03_3`` (the step 5c read), and ``L0.04_id`` and
+#: ``ATT30_0.6_noid``, whose held predictive pass cannot reach 0.95 by N_max (step 7 sizes on the
+#: predictive form, ``diagnosis-5c.md`` section 6; ``results-v3.md``). Their forecasts read held
+#: and fresh draws together.
+PILOT_WAVE1: dict[str, int] = {
+    "S:scale_L0.0065_id": 1200,
+    "S:scale_L0.0065_noid": 1200,
+    "S:scale_IS": 1200,
+    "S:scale_rigidQ": 1200,
+    "S:scale_noise30": 1200,
+    "W:ladder_n4000": 2400,
+    "W:A3_ATT": 2400,
+    "S:IS_S0.03_3": 2400,
+    "S:L0.04_id": 2400,
+    "S:ATT30_0.6_noid": 2400,
+}
+#: Wave 2 adds draws 1,200-2,399 to each flagged scale cell (``pilot-read``'s ``wave2``, committed
+#: as ``pilots-wave2.json``), at most
+#: three cells (plan 5.8).
+PILOT_WAVE2_FROM, PILOT_WAVE2_TO, PILOT_WAVE2_MAX = 1200, 2400, 3
+#: Each wave's cap in core-hours over every shard (``pilots-brief.md``): about 1.25 times the
+#: planning cost, 14.4 for wave 1 and at most 4.6 for wave 2 (three of the costliest scale cells).
+PILOT_CAPS: dict[str, float] = {"1": 18.0, "2": 6.0}
+SCALE_CELLS: tuple[str, ...] = tuple(f"S:{c}" for c in d1.SCALE_COST)
+
+
+def pilot_units(out_dir: str, wave: str) -> list[tuple[tuple[Any, ...], float, int]]:
+    """The fresh units of a wave, 25 draws each: wave 1 every cell of :data:`PILOT_WAVE1` from
+    draw 0; wave 2 the flagged scale cells of ``pilots-wave2.json`` in this folder (the row thread
+    commits it from ``pilot-read``'s ``wave2``), draws 1,200-2,399, so
+    the two waves never share a unit and each shard keeps its wave-1 split."""
+    if wave == "1":
+        spans = {name: (0, n) for name, n in PILOT_WAVE1.items()}
+    else:
+        flagged = json.loads((HERE / "pilots-wave2.json").read_text())
+        if len(flagged) > PILOT_WAVE2_MAX or not set(flagged) <= set(SCALE_CELLS):
+            raise SystemExit(f"pilots-wave2.json must list at most {PILOT_WAVE2_MAX} scale cells: {flagged}")
+        spans = {name: (PILOT_WAVE2_FROM, PILOT_WAVE2_TO) for name in flagged}
+    out = []
+    for name, (lo, hi) in spans.items():
+        cell = by_name(name)
+        for a in range(lo, hi, UNIT):
+            b = min(hi, a + UNIT)
+            out.append((("fresh", name, a, b, out_dir, 0), cell.cost * (b - a), 0))
+    return out
+
+
+def pilot(wave: str, i: int, k: int, jobs: int, out_dir: str) -> None:
+    """Shard ``i`` of ``k`` of a pilot wave, as ``run`` runs a block, stopping at the wave's cap
+    share (:data:`PILOT_CAPS`)."""
+    tasks = [task for task, _, _ in shard(pilot_units(out_dir, wave), i, k)]
+    cap = PILOT_CAPS[wave] * 3600.0 / k
+    used = spent(out_dir, tasks)
+    print(f"pilot wave {wave} shard {i}/{k}: {len(tasks)} units, cap share {cap / 3600:.1f} core-h, spent {used / 3600:.2f}", flush=True)
+    stopped: list[str] = []
+    with ProcessPoolExecutor(jobs) as ex:
+        pending = list(tasks)
+        while pending and used < cap:
+            batch, pending = pending[: jobs * 2], pending[jobs * 2 :]
+            share = (cap - used) / max(len(batch), 1)
+            for name, sub, a, b, secs, cost, complete in ex.map(_unit, [(*t, share) for t in batch]):
+                used += cost
+                print(f"pilot {sub} {name} [{a},{b}) {secs:.0f}s; spent {used / 3600:.2f} core-h", flush=True)
+                if not complete:
+                    stopped.append(f"{sub}:{name}[{a},{b}) partial")
+        stopped += [f"{t[0]}:{t[1]}[{t[2]},{t[3]})" for t in pending]
+    if stopped:
+        print(f"CAP STOP pilot wave {wave} shard {i}: {len(stopped)} units unread", flush=True)
+        Path(out_dir, f"cap-stop-pilot-{wave}-{i}.json").write_text(json.dumps(stopped, indent=1))
+
+
+def _predictive(r: Reading, N: float, ratio_gated: bool) -> float:
+    """The predictive form (``sparse_arm_support.p_coverage`` x ``p_ratio``) at ``N``."""
+    s = d1._study()
+    if r.n < MIN_READ or not np.isfinite(r.ratio):
+        return math.nan
+    Ns = max(int(round(N * r.supported_share)), 1)
+    p = s.p_coverage(r.covered, r.n, Ns)
+    if ratio_gated:
+        p *= s.p_ratio(r.ratio, r.ratio_se, r.n, Ns)
+    return float(p)
+
+
+def _pilot_readings(data: dict[str, list[dict[str, Any]]], key: str, f: float, f_att: float, f_is: float, k: int) -> dict[str, Reading]:
+    """The pilot cells' readings, built as :func:`evaluate` builds its S' and W readings."""
+    s = d1._study()
+    variant = f"k{k}"
+    tally: dict[str, int] = {}
+    out: dict[str, Reading] = {}
+    for name, rows in data.items():
+        if name not in PILOT_WAVE1:
+            continue
+        truth = _sas_truth(name)
+        cf = _cross_fit(name)
+        for est in sorted({e for r in rows for e in r["variants"].get(variant, {})}):
+            if est not in truth:
+                continue
+            recs = _candidate_records(_records_of(rows, variant, est), key, tally)
+            z = arrays(recs, float(truth[est]), floor_of(cf, est, f, f_att, f_is))
+            out[f"{name}:{est}"] = reading(z, s.boot_seed(name, est))
+    return out
+
+
+def pilot_read(constants_: dict[str, Any], held: list[str], fresh: list[str]) -> dict[str, Any]:
+    """Every pilot reading at the shipped constants (plan 5.7): a scale cell on fresh draws
+    alone, every other reading on held and fresh together. Each reports its plug-in (B-1, plan
+    6.2) and predictive pass at the declared R, the N the plug-in sizes to 0.90 and the N the
+    predictive form sizes to 0.95 (step 7's sizing, ``diagnosis-5c.md`` section 6), both up to
+    the reading's N_max. A scale reading whose plug-in at its declared R is under 0.90 is
+    flagged; ``wave2`` lists at most three flagged cells, the lowest first."""
+    key = ckey((constants_["shape"], constants_["scope"], float(constants_.get("b", 0.0))))
+    args = (key, constants_["F"], constants_["F_att"], constants_["F_is"], int(constants_.get("k", 20)))
+    fresh_only = load(fresh, ["fresh"])
+    pooled = load([*held, *fresh], ["held", "fresh"])
+    out: dict[str, Any] = {"key": key, "readings": [], "flagged": [], "wave2": []}
+    reads = {label: _pilot_readings(data, *args) for label, data in (("fresh", fresh_only), ("pooled", pooled))}
+    flagged = []
+    for cell, est, gated, declared, n_max in gated_readings():
+        if cell not in PILOT_WAVE1:
+            continue
+        source = "fresh" if cell in SCALE_CELLS else "pooled"
+        rd = reads[source].get(f"{cell}:{est}")
+        row: dict[str, Any] = {"reading": f"{cell}:{est}", "source": source, "declared": declared, "N_max": n_max}
+        if rd is None or rd.n < MIN_READ:
+            row["unread"] = True
+            out["readings"].append(row)
+            continue
+        plug = _plugin(rd, declared, gated)
+        sized = _sized_n(rd, declared, gated, n_max)
+        pred_n = next((N for N in range(declared, n_max + 1, 400) if _predictive(rd, N, gated) >= 0.95), None)
+        row.update(
+            n=rd.n, coverage=rd.coverage, ratio=rd.ratio, ratio_se=rd.ratio_se, supported_share=rd.supported_share,
+            plugin_at_declared=plug, predictive_at_declared=_predictive(rd, declared, gated),
+            plugin_sized_N=sized, predictive_sized_N_95=pred_n,
+        )
+        if cell in SCALE_CELLS and plug < B1_PASS:
+            flagged.append((plug, cell))
+            out["flagged"].append(row["reading"])
+        out["readings"].append(row)
+    cells_ = []
+    for _, cell in sorted(flagged):
+        if cell not in cells_:
+            cells_.append(cell)
+    out["wave2"] = cells_[:PILOT_WAVE2_MAX]
+    out["wave2_overflow"] = cells_[PILOT_WAVE2_MAX:]
+    return out
+
+
 def main(argv: list[str]) -> None:
     cmd = argv[0]
     if cmd == "cells":
@@ -2979,6 +3140,14 @@ def main(argv: list[str]) -> None:
         res["held_cap_stops"] = [s for s in cap_stops(argv[3:]) if ": held:" in s]
         Path(argv[2]).write_text(json.dumps(res, indent=1, default=str))
         print(f"{len(res['fails'])} held failures; {len(res['unread'])} unread")
+    elif cmd == "pilot":
+        pilot(argv[1], int(argv[2]), int(argv[3]), int(argv[4]), argv[5])
+    elif cmd == "pilot-read":
+        constants_ = json.loads(Path(argv[1]).read_text())
+        sep = argv.index("--")
+        res = pilot_read(constants_, argv[3:sep], argv[sep + 1 :])
+        Path(argv[2]).write_text(json.dumps(res, indent=1, default=str))
+        print(json.dumps({k: res[k] for k in ("flagged", "wave2", "wave2_overflow")}, indent=1))
     else:
         raise SystemExit(__doc__)
 
