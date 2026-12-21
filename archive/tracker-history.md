@@ -460,6 +460,31 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X184 (closed 2026-12-20)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 167 | X184 Preserve distinct survival horizons | S1 EFA-014 closed, #1231 merged at dc4701487b40 | audit/x184 | Verified on main. |
+
+| Priority | Row | Finding | Resolution | Owner |
+| --- | --- | --- | --- | --- |
+| S1.1 | X184 | EFA-014 · Preserve distinct survival horizons | [Acceptance checks](https://github.com/esbraun/cleverly-beta-plans/blob/9ecd3ab2fac49c900d1a2174b2075bc7a292f338/rows/X184/scope.md#acceptance-criteria) passed in [#1231](https://github.com/esbraun/cleverly-tmle/pull/1231) | audit/x184 |
+
+- 2026-12-19: X184 queued first in the external follow-up audit for EFA-014.
+- 2026-12-20: X184 claimed.
+- 2026-12-20: X184 reproduced.
+- 2026-12-20: X184 plan 1.
+- 2026-12-20: X184 review 1 red.
+- 2026-12-20: X184 plan 2.
+- 2026-12-20: X184 review 2 clean.
+- 2026-12-20: X184 B5 lookup passed.
+- 2026-12-20: X184 fixed scope lookup at b0720eea6ec7.
+- 2026-12-20: X184 review cleared at 24f98342bdf3.
+- 2026-12-20: X184 opened #1231 at 24f98342bdf3.
+- 2026-12-20: X184 CI docs fix.
+- 2026-12-20: X184 CI retry at cfb7262ebf3e.
+- 2026-12-20: X184 EFA-014 merged in cleverly-tmle #1231 at dc4701487b40 after 32 green checks. Both variance routes preserve all 12 curve identities, limits and singleton selections and all 16 estimates including ratios through export and reload. No study inputs changed. The merged tree matched the reviewed head. Nine targeted regressions and B5 observe.py passed on main, including the two treated relapse risks 0.080032048 and 0.119964236. Main push 50728452937 and full 50728470844 passed. No PR jobs left running.
+
 ### X142 (closed 2026-12-19)
 
 | order | row | status | owner | next step |
