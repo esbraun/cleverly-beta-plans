@@ -1,0 +1,12 @@
+rule1 fresh 1200/cell, truth pooled: mean pred 0.792 q10/50/90 [0.603 0.822 0.919] P(pred>=.9) 0.23
+rule1 fresh 1200/cell, truth held: mean pred 0.681 q10/50/90 [0.473 0.694 0.858] P(pred>=.9) 0.03
+rule1 fresh 1200/cell, truth pooled but L0.01 [F,2F)=0.917: mean pred 0.716 q10/50/90 [0.502 0.75  0.893] P(pred>=.9) 0.09
+rule1 fresh 2400/cell, truth pooled: mean pred 0.872 q10/50/90 [0.707 0.908 0.975] P(pred>=.9) 0.55
+rule1 fresh 2400/cell, truth held: mean pred 0.759 q10/50/90 [0.535 0.789 0.915] P(pred>=.9) 0.15
+rule1 fresh 2400/cell, truth pooled but L0.01 [F,2F)=0.917: mean pred 0.817 q10/50/90 [0.636 0.847 0.96 ] P(pred>=.9) 0.31
+rule3a fresh 1200/cell truth pooled: mean 0.970 q10/50/90 [0.918 0.988 0.999] P(>=.9) 0.94
+rule3a fresh 1200/cell truth held: mean 0.848 q10/50/90 [0.628 0.893 0.986] P(>=.9) 0.48
+rule3a fresh 2400/cell truth pooled: mean 0.992 q10/50/90 [0.98  0.997 1.   ] P(>=.9) 0.99
+rule3a fresh 2400/cell truth held: mean 0.903 q10/50/90 [0.758 0.947 0.993] P(>=.9) 0.67
+
+[exited with code 0]
