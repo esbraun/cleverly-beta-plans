@@ -2,14 +2,13 @@
 
 ## Current state
 
-Library `audit/x185` @ 1fc0d9a4983. Plans `audit/x185` @ 86a97cdf5966 before review. The repeat source review passed both mutation checks. Address docs-review.md findings on bootstrap eligibility and the family for 0/1 cost samples. Recheck before PR. Inspect remaining notebooks then run the full local checks, docs review and all CI. No library PR or pending user decision.
-The first eight execute and --check pairs passed. Population-impact and ranking-exposures follow. Local serial notebook execution from 7ca5b95464c via $env:TEMP/X185tutorial/run.ps1 sampling-weights plots trial-with-external-data randomized-pilot collaborative-tmle cross-fitting point-treatment-tmle survey-nonresponse. See run.log there. Verify imports, outputs and each --check before copying and pushing to audit/x185. TWINS follows with --timeout 7200. Run fast and slow semantic checks after each affected tutorial. One heavy job at a time. No study job.
-Scratch: %TEMP%/X185grid
+Library `audit/x185` @ 357700856b0. Plans `audit/x185` @ b8bf4cbdee95 before docs remediation. Review the table in docs-review.md and the shared checker fix in ca751d56f99. No library PR. Source review clean. Remaining gates include tutorial and docs review, final local checks, PR and main CI.
+Local TWINS execution started 2026-12-20 18:34 Pacific, session 77524 in tutorials. In %TEMP%/X185tutorial, run.ps1 ranking-exposures twins-causal-inference runs scripts/execute_notebook.py --timeout 7200 and --check serially in tree @ 1fc0d9a4983. Check run.log, live kernel and git before resuming. Push verified notebook changes to audit/x185. Nine other notebooks passed both commands. Recheck population-impact with ca751d56f99 after TWINS. Then run test.ps1 for the affected fast and slow tutorial cases, one at a time. No study or pending user decision. Run the local fast suite separately with PYTHONUTF8=1 and MPLBACKEND=Agg.
 Scratch: %TEMP%/X185tutorial
-Scratch: %TEMP%/X185witness
+Scratch: %TEMP%/X185grid
 Scratch: %TEMP%/X185source
-The temporary witness cache and source cleanup were denied by automatic review. Do not retry denied actions.
-
+Scratch: %TEMP%/X185witness
+Automatic review denied the three agents' temporary grid, source and witness cleanup commands. Do not retry denied actions.
 
 Reproduced EFA-001 at e42b72ba6b8 (base).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
@@ -35,4 +34,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Fix guide.
+Next step: Recheck guide.
