@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import platform
 import subprocess
 import sys
 from collections import Counter
@@ -518,6 +519,9 @@ def needed(u):
 
 
 def audit(out, workers, commit):
+    import pyarrow
+    import scipy
+    import sklearn
     from cleverly.longitudinal import structural as s
 
     require(
@@ -552,21 +556,28 @@ def audit(out, workers, commit):
         if needed(u)
         for i in range(u.start, u.start + u.count, 1000)
     ]
+    environment = {
+        "platform": platform.platform(),
+        "python": sys.version,
+        "numpy": np.__version__,
+        "pandas": pd.__version__,
+        "pyarrow": pyarrow.__version__,
+        "scipy": scipy.__version__,
+        "sklearn": sklearn.__version__,
+    }
     fingerprint = sha256(
         Path(__file__).read_bytes()
         + repr(
             (
                 git("rev-parse", "HEAD"),
                 units,
-                np.__version__,
-                pd.__version__,
-                sys.version,
+                environment,
             )
         ).encode()
     ).hexdigest()
     out.mkdir(exist_ok=True, parents=True)
     path = out / "progress.json"
-    state = {"fingerprint": fingerprint, "completed": {}}
+    state = {"fingerprint": fingerprint, "environment": environment, "completed": {}}
     if path.exists():
         state = json.loads(path.read_text())
     require(state["fingerprint"] == fingerprint, "checkpoint drift")
@@ -610,6 +621,7 @@ def audit(out, workers, commit):
         json.dumps(
             {
                 "fingerprint": fingerprint,
+                "environment": environment,
                 "commit": git("rev-parse", "HEAD"),
                 "totals": total,
                 "units": summary,

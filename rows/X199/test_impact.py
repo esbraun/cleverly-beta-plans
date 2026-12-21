@@ -64,3 +64,29 @@ def test_seed_pool():
     # Synthetic seed, no study draw or split.
     seeds = impact.candidates(2, 11, 834728, False)
     assert len(seeds) == len(set(seeds)) == 33
+
+
+@pytest.mark.parametrize("package", ["scipy", "sklearn", "pyarrow"])
+def test_resume_version(tmp_path, package):
+    import json
+    from importlib import import_module
+
+    module = import_module(package)
+    unit = impact.Unit("few", "synthetic", "additive", 6, 1)
+    with (
+        patch.object(impact, "six", return_value=[unit]),
+        patch.object(impact, "structural", return_value=[]),
+        patch.object(impact, "ProcessPoolExecutor") as executor,
+    ):
+        pool = executor.return_value.__enter__.return_value
+        pool.map.side_effect = lambda _, tasks: [Counter(draws=1) for task in tasks]
+        impact.audit(tmp_path, 1, "HEAD")
+        impact.audit(tmp_path, 1, "HEAD")
+        assert pool.map.call_args.args[1] == []
+        with (
+            patch.object(module, "__version__", "changed"),
+            pytest.raises(ValueError, match="checkpoint drift"),
+        ):
+            impact.audit(tmp_path, 1, "HEAD")
+        summary = json.loads((tmp_path / "summary.json").read_text())
+        assert summary["environment"][package] == module.__version__

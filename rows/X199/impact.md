@@ -1,8 +1,9 @@
-# X199 deterministic evidence audit, revision 1
+# X199 deterministic evidence audit
+Rev 2, 2026-12-21
 
 PRIORITY: fix study
 
-Status pending independent design review. This implements section 5 of the approved plan at 37f5e6e36c0e. Its output is an impact check for the library PR. No learner, estimate, outcome reading, verdict update, sampling claim or new calibration. Study compute stays zero. Allow 1.5 CPU hours for verification, three workers on an isolated checkout. Do not start until review clears both the design and any remediation.
+Awaiting independent repeat design review. This implements section 5 of the approved plan at 37f5e6e36c0e. Its output is an impact check for the library PR. No learner, estimate, outcome reading, verdict update, sampling claim or new calibration. Study compute stays zero. Allow 1.5 CPU hours for verification, three workers on an isolated checkout. Do not start until review clears both the design and any remediation.
 
 ## Decision
 
@@ -32,27 +33,107 @@ In the floor-off panels verify the helper separately. Positive counts everywhere
 
 Run test_impact.py from the library root with its venv. It uses synthetic cases only. A last-replacement loss, an equality at fold capacity, a changed helper and an altered floor decision must all be caught. A supported capacity case, an exact tie, a deficient helper and the distinct seed-pool size must pass. No sampling power, ladder or false-red calculation applies to a census.
 
-The independent reviewer records the exact library and plans commits in design-review.md. The runner receives those two SHAs as LIB and PLAN. Use only those revisions on clean isolated checkouts. No fits, code edits, smoke, thresholds or output changes. Run once after sign-off and report the two SHAs, exit code, totals or first error to the row owner. Only the owner interprets discrepancies. Use the designated medium run-only thread. Commands below use Bash, with P the private plans checkout and the current directory the library checkout, both on the same machine. The library venv must import this exact source tree. Use the project's installed environment. No public output branch.
+Synthetic resume also must reuse a completed batch only on the same stack. The checkpoint and summary record platform, Python, NumPy, pandas, PyArrow, SciPy and scikit-learn. The fingerprint combines these with the script bytes, library commit and unit list. Stop on drift. Do not install, pin or change packages.
 
-~~~bash
-set -eu
-export LIB=47393417cc9bdc690abc7b8f79da4bee347ff203
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-export PYTHONDONTWRITEBYTECODE=1
-test "$(git rev-parse HEAD)" = "$LIB"
-test "$(git -C "$P" rev-parse HEAD)" = "$PLAN"
-test -z "$(git status --porcelain)"
-test -z "$(git -C "$P" status --porcelain)"
-export O="$HOME/x199-impact" C="$HOME/x199-impact-ckpt"
-mkdir -p "$O"
-git -C "$P" worktree add -b audit/x199-ckpt "$C" "$PLAN"
-( .venv/bin/python -u "$P/rows/X199/impact.py" "$O" "$LIB" --workers 3 && touch "$O.done" ) >"$O.log" 2>&1 &
-pid=$!
-export save='test -f "$O/progress.json" || exit 0
-cd "$C" && mkdir -p rows/X199/checkpoint && cp "$O"/*.json rows/X199/checkpoint/ &&
-git add rows/X199/checkpoint && (git diff --cached --quiet || git commit -m "X199 save impact checkpoint") &&
-git push origin HEAD:audit/x199-ckpt'
-python "$P/tools/wait_run.py" --pid "$pid" --log "$O.log" --done-file "$O.done" --max-minutes 3 --progress-cmd 'wc -c "$O/progress.json"' --checkpoint-cmd "$save"
+### Local Windows runner brief
+
+After independent clearance, the owner supplies the approved plans SHA in $PLAN and absolute path of its clean detached checkout in $P. Use the isolated library worktree below. Dedicated run-only thread, all panels above once, no fits, smoke, study, edits or public output. Only the owner interprets discrepancies. Set $Resume to $false first time, $true only after an infrastructure interruption and confirmation the original process and workers have stopped. Never retry a discrepancy. Keep the original output and checkpoint worktree on resume. If the worktree was lost, the owner first clears stale Git worktree registration and restores a clean worktree at the last pushed checkpoint branch tip. If only output was lost the commands restore the pushed progress. A lost exit status or existing summary requires owner reconciliation before relaunch.
+
+Run the following block in one native PowerShell session with the three inputs set. Keep the session active until exit, polling its command session in the foreground at most 180 seconds apart using write_stdin if it yields. Idle cloud machines can restart and kill jobs. Stay local. Each bounded wait pushes changed progress, and the last push includes the summary only on success. Batch size is at most 1,000. The snapshot allows Windows to replace the open file atomically. Separate logs and exit records survive each attempt.
+
+~~~powershell
+$ErrorActionPreference = 'Stop'
+if ($PLAN -notmatch '^[0-9a-f]{40}$' -or !$P -or $Resume -isnot [bool]) { throw 'Missing runner inputs' }
+$LIB = '47393417cc9bdc690abc7b8f79da4bee347ff203'
+$L = 'C:\Users\erics\Documents\Projects\cleverly-tmle-x199-impact'
+$P = (Resolve-Path -LiteralPath $P).Path
+$C = Join-Path $HOME 'x199-impact-checkpoint'
+$O = Join-Path $HOME 'x199-impact'
+$branch = 'audit/x199-checkpoint'
+$rel = 'rows/X199/checkpoint'
+$D = Join-Path $C $rel
+$python = Join-Path $L '.venv\Scripts\python.exe'
+$scriptPath = Join-Path $P 'rows\X199\impact.py'
+Set-Location -LiteralPath $L
+function Invoke-AuditGit($repo) {
+    $lines = & git -C $repo @args
+    if ($LASTEXITCODE -ne 0) { throw "Git failed $LASTEXITCODE $args" }
+    $lines
+}
+function Get-CheckpointTip {
+    $line = Invoke-AuditGit $P ls-remote --heads origin "refs/heads/$branch"
+    if ($line) { ($line -split '\s+')[0] }
+}
+function Confirm-AuditTree($repo, $sha) {
+    if ((Invoke-AuditGit $repo rev-parse HEAD) -ne $sha -or
+        (Invoke-AuditGit $repo status --porcelain)) { throw "Wrong or dirty tree $repo" }
+}
+Confirm-AuditTree $L $LIB
+Confirm-AuditTree $P $PLAN
+$tip = Get-CheckpointTip
+if (!$Resume) {
+    if ($tip -or (Test-Path $C) -or (Test-Path $O)) { throw 'Existing run' }
+    Invoke-AuditGit $P worktree add -b $branch $C $PLAN
+}
+if ((Invoke-AuditGit $C branch --show-current) -ne $branch -or
+    (Invoke-AuditGit $C rev-parse --show-toplevel).Replace('/','\') -ne $C) { throw 'Checkpoint path or branch' }
+Invoke-AuditGit $C merge-base --is-ancestor $PLAN HEAD
+if (!$tip) { $tip = $PLAN }
+Confirm-AuditTree $C $tip
+if ((Test-Path "$D/summary.json") -or (Test-Path "$O/summary.json")) { throw 'Reconcile summary' }
+if (!(Test-Path $O)) { New-Item -ItemType Directory -Path $O | Out-Null }
+if ($Resume -and !(Test-Path "$O/progress.json") -and (Test-Path "$D/progress.json")) {
+    Copy-Item -LiteralPath "$D/progress.json" -Destination $O
+}
+New-Item -ItemType Directory -Path $D -Force | Out-Null
+function Save-AuditCheckpoint([bool]$success) {
+    if (!(Test-Path "$O/progress.json")) {
+        if ($success) { throw 'Missing progress' }
+        return
+    }
+    $source = [IO.File]::Open("$O/progress.json",'Open','Read','ReadWrite, Delete')
+    try {
+        $dest = [IO.File]::Create("$D/progress.json")
+        try { $source.CopyTo($dest) } finally { $dest.Dispose() }
+    } finally { $source.Dispose() }
+    Invoke-AuditGit $C add -- "$rel/progress.json"
+    if ($success) {
+        Copy-Item -LiteralPath "$O/summary.json" -Destination $D
+        Invoke-AuditGit $C add -- "$rel/summary.json"
+    }
+    if (Invoke-AuditGit $C diff --cached --name-only) {
+        Invoke-AuditGit $C commit -m 'X199 save impact checkpoint' -- $rel
+        Invoke-AuditGit $C push origin "HEAD:refs/heads/$branch"
+    }
+    $head = Invoke-AuditGit $C rev-parse HEAD
+    Confirm-AuditTree $C $head
+    if ((Get-CheckpointTip) -ne $head) { throw 'Remote checkpoint mismatch' }
+    "Verified $head"
+}
+$env:OMP_NUM_THREADS = $env:OPENBLAS_NUM_THREADS = $env:MKL_NUM_THREADS = '1'
+$env:VECLIB_MAXIMUM_THREADS = $env:NUMEXPR_NUM_THREADS = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$log = "$O.$([guid]::NewGuid())"
+[Environment]::ProcessorCount
+$job = Start-Process -FilePath $python -WorkingDirectory $L -WindowStyle Hidden -PassThru `
+    -ArgumentList "-u `"$scriptPath`" `"$O`" $LIB --workers 3" `
+    -RedirectStandardOutput "$log.stdout.log" -RedirectStandardError "$log.stderr.log"
+"PID $($job.Id) logs $log"
+while (!$job.WaitForExit(150000)) {
+    Get-Content -LiteralPath "$log.stdout.log" -Tail 1
+    Save-AuditCheckpoint $false
+}
+$code = $job.ExitCode
+if ($null -eq $code) { throw 'Missing exit status' }
+Set-Content -LiteralPath "$log.exit" -Value $code
+"Exit $code"
+Save-AuditCheckpoint ($code -eq 0)
+if ($code -ne 0) { throw "Report first error from $log.stderr.log" }
+Confirm-AuditTree $L $LIB
+Confirm-AuditTree $P $PLAN
+Get-Content -LiteralPath "$log.stdout.log" -Tail 1
 ~~~
 
-Repeat the foreground wait command every three minutes while running. Keep the session active until completion. Cloud restarts kill background jobs. Checkpoint at least hourly and on completion in the second private worktree. Confirm the final push and the done file, inspect the exit status with wait, and report the checkpoint branch to the owner for incorporation through a plans PR. If push fails with commit_refs use the Git data API per guide/environment.md. Stop and report any permission denial. On interruption reuse the same private checkpoint branch, restore progress.json from rows/X199/checkpoint to O if lost, and repeat the launch and polling commands. Never mix fingerprints. Batch size at most 1,000. Atomic replacement permits a restart with only uncommitted batches outstanding. Scratch: O, C, O.log, O.log.ckpt.log, O.log.ckpt.stamp and O.done. Remove those exact scratch paths and the checkpoint worktree after confirming results are pushed. Leave the remote checkpoint until the owner has registered the report.
+On permission denial stop and report immediately. On other checkpoint failures keep monitoring any live process in the original session using the bounded wait above and retain logs, exit and output. For server commit_refs failure use the Git data API in guide/environment.md and verify the remote files before any further push. Reconcile a dirty or unpushed checkpoint with the owner before resume. On resume check the first stdout count for reuse of the recorded batches. Report both approved SHAs, checkpoint tip, PID, logs, exit, fingerprint and totals or first error to the owner. Never dump data. Only the owner incorporates results through a plans PR.
+
+Scratch: $O, $C and the exact $log.stdout.log, $log.stderr.log and $log.exit paths for each attempt. After verified final push and handoff the owner removes the checkpoint worktree with git worktree remove from the plans checkout, checks its exit, removes only those recorded scratch files and output directory after verifying resolved paths, then retires both isolated source worktrees. Leave the remote checkpoint until registration.
