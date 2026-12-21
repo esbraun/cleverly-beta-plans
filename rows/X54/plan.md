@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7, 2026-12-21
+Rev 7.1, 2026-12-21
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1043,8 +1043,21 @@ catches it.
     (artifact tier, measured time added to `tests/ci-budget.json`), and their unit witnesses on
     constructed cells and on whole cells of part (k)'s `few-cluster-floor-tmle` (six light cells read
     through `read_row_columns`; a sample of a cell's rows cannot reproduce its bootstrap, m4).
-18. **Sequential looks** (rev 7, 5.8): the boundaries and error levels; the coverage-0.85 and
-    coverage-0.95 mutation witnesses; resume mid-look; decisions recomputed from a smoke key's rows.
+18. **Sequential looks** (rev 7.1, 5.8). (a) The boundaries (interim 3.89, fail 3.29 from 3,000,
+    final 2.584) and the pass error 0.005 at the threshold, by numerical integration. (b)
+    Deterministic witnesses on constructed per-look moments, each of which a named wrong
+    implementation fails (plan review 7, M6): a G1 statistic between 2.576 and 2.584 at the final
+    look reads red (catches the fixed-R level); a cell that passes at 2,000 and whose 8,000
+    reading is red stays green (the lock); a configuration with one undecided cell continues and
+    its decided cells keep their verdicts (stopping on some cells); a clause-2 failure at 2,000
+    does not fail before 3,000 and fails at 3,000 (early fails); G2 at +0.30 SD and at -0.30 SD each
+    fail, from 3,000 only (a sign error in either half); a clause-1 failure fails on a licensed
+    law and is reported only on an unlicensed one; a configuration past its loss allowance is red
+    from 3,000 and not before, and its imputation legs read at the look's level; a cell at 0.95
+    with fixed counts passes at 1,000. (c) The clause bounds are the normal bound on the log ratio
+    from the bootstrap SE. (d) A process killed between the decision write and the checkpoint
+    resumes with the same decisions. (e) A smoke key's decisions equal a recomputation from its
+    rows.
 
 ## 5. Studies
 
@@ -1523,11 +1536,18 @@ catches it.
   continuous designs' three shifts over 1 + 2 nodes at three times the rate), both mechanisms
   (1 + 1.15) and 2 size laws: 645 CPU s per replicate over both ladders, 1,434 CPU-h at R = 8,000
   (in-sample 456, cross-fitted 977; without the adverse rule 1,209). The test-1 witnesses add no
-  regimen. Those rates were measured at `69f2ff1e7`; at `fbfcb1369` the same subject fits in
-  0.97 to 0.85 of that time cross-fitted and 0.81 to 0.83 in sample (`diag/l-seq/time_fits.txt`),
-  and 0.90 is used. With the sequential looks of 5.8 at 0.60 of the fixed-R cost (the S-l1 replay
-  reads 0.563): property 1,434 x 0.90 x 0.60 = 774 CPU-h. Pilot at every count 65, primary 2.
-  **Declared 850 CPU-h**, re-projected from the smoke and pilot, returning above 1,060.
+  regimen. Those rates under-price a runner: S-l1's runners recorded 901 CPU-h against 581
+  planned from rates of the same kind (1.55), and on one machine the subject fits 1.29 to 1.79
+  times slower at `fbfcb1369` than at `69f2ff1e7` (plan review 7, B1). cleverly-tmle #1236
+  (stored support classifications, result-neutral) takes about 10% to 25% off a fit at
+  `fbfcb1369` (`diag/l-seq/time_fits_cache.txt`; this machine's timings are noisy, three
+  alternating runs), and step 6 builds on it. Factor 1.3 on the planning rates (1.55 x 0.85),
+  until the smoke measures the runner rate at the run commit. With the
+  sequential looks of 5.8 at 0.80 of the fixed-R cost for S-l2 (about 36 gated cells per fit
+  configuration; the S-l1 replay at 30.8 cells per configuration reads 0.798 at interim z 3.89,
+  plan review 7, M2): property 1,434 x 1.3 x 0.80 = 1,491 CPU-h (fixed R at the same rate:
+  1,864). Pilot at every count 94, primary 3. **Declared 1,590 CPU-h**, re-projected from the
+  smoke and pilot, returning above 1,990.
 
 ### 5.3 S-l3: `few-cluster-longitudinal-msm`
 
@@ -1558,9 +1578,10 @@ catches it.
   0.038 against 0.038, `time_rev2_one_thread.txt`), so S-l3 is priced at S-l2's rates per count:
   three links over the 318 categorical units, both mechanisms, 2 size laws, 1,505 CPU s per
   replicate over both ladders, 3,344 CPU-h at R = 8,000 (in-sample 1,065, cross-fitted 2,280).
-  At the rates and the sequential fraction of S-l2's budget: property 3,344 x 0.90 x 0.60 = 1,806
-  CPU-h. Pilot at every count 150. **Declared 1,960 CPU-h**, re-projected from the smoke and
-  pilot, returning above 2,450.
+  At S-l2's factor 1.3 and the sequential fraction 0.61 (5.6 gated cells per configuration, as
+  S-l1's 6.8, whose replay reads 0.587 at interim z 3.89): property 3,344 x 1.3 x 0.61 = 2,652
+  CPU-h (fixed R at the same rate: 4,347). Pilot at every count 217. **Declared 2,870 CPU-h**,
+  re-projected from the smoke and pilot, returning above 3,590.
 - **Replications**: the sequential looks of 5.8, capped at R = 8,000; the stopping unit is one
   link's fit configuration.
 
@@ -1689,71 +1710,99 @@ brief's branch at least hourly.
 **Not changed.** Laws, cells, seeds, R, thresholds, sizing, keys, floors and every rule. The
 S-l2 and S-l3 modules use the same layout.
 
-### 5.8 Sequential looks for S-l2 and S-l3 (rev 7)
+### 5.8 Sequential looks for S-l2 and S-l3 (rev 7.1)
 
-Eric (2026-12-05) asked for S-l2 and S-l3 to take less time without weakening them. Rev 7 keeps
+Eric (2026-12-05) asked for S-l2 and S-l3 to take less time without weakening them. Rev 7.1 keeps
 every law, design, mechanism, family, link, count and gate of 5.2 and 5.3, and every error level
-of 5.0, and stops a fit configuration once its cells are decided.
+of 5.0, and stops a fit configuration once its cells are decided. The boundaries are chosen so
+that every cell's chance of passing, at every true value, stays within 0.2 points of the
+fixed-R study's (table below); the cheaper boundary that loses up to 3 points of power was
+rejected (plan review 7, M1).
 
 - **Stopping unit.** A *fit configuration*: one family, mechanism, design, size law and count
   (on S-l3 also one link). Every estimate of a configuration comes from the same fit, so it runs
   until each gated cell it feeds is decided. A cell with no gated component (reported arms,
   diagnostics, `t_j_minus_1_reference`, `normal_reference`) never holds a configuration.
 - **Looks** at 1,000, 2,000, 3,000, 5,000 and 8,000 replicates of the configuration, on the
-  property stream in replicate order, so a look's draws are the first n of the fixed-R run.
-- **Components.** Each gated component of 5.0's cell rule is a one-sided statistic against its
-  threshold: G1 all-draw coverage against 0.90 (exact Clopper-Pearson at the look's level), G2
-  each one-sided half of the equivalence test against the 0.25 SD margin, clause 1 the paired
-  ratio against 0.80 (licensed laws only), clause 2 the shown-only SE ratio against 1.20, and the
-  configuration's lost-fit share against the failure bound 0.01.
+  property stream in replicate order, so a look's draws are the first n of the fixed-R run. Each
+  look boundary is a multiple of the 200-replicate checkpoint.
+- **Components and their statistics.** G1: all-draw coverage against 0.90, the exact
+  Clopper-Pearson bound at the look's level. G2: each one-sided half of the equivalence test of
+  the bias against the 0.25 SD margin, the normal bound of the registered bias SE. Clause 1 (the
+  paired ratio against 0.80, licensed laws only) and clause 2 (the shown-only SE ratio against
+  1.20): a normal bound on the log ratio from the registered bootstrap's SE of the log ratio
+  (B = 10,000), not a percentile, because a one-sided percentile at level 0.00005 would rest on
+  under one resample (plan review 7, M4). At the final look the same normal bound is used, so the
+  two clauses read a normal bound at every look; test 18 pins the construction.
+- **Lost fits** keep the registered accounting (`tests/studies/evidence/failures.py`): the
+  allowance `floor(0.01 n)` at the look's n, and every verdict leg must pass with the failed
+  values imputed over the unfavourable candidates, each leg at the look's level. A configuration
+  past its allowance at a look is red from the 3,000 look on, never before; below 3,000 it
+  continues (plan review 7, M3).
 - **Pass boundary.** At looks 1 to 4 a cell passes when every component's one-sided bound at
-  level 0.0005 (z 3.29) clears its threshold at the same look. At the final look each
-  component's level is set so that its total probability of a pass at its threshold, over all
-  five looks, is 0.005, the registered level: one-sided 0.0037 (z 2.678; `diag/l-seq/boundaries.py`,
-  4 million Brownian paths; the design test computes it by numerical integration and pins it).
-  So the error of passing a cell at its threshold stays at the fixed-R study's 0.005.
+  level 0.00005 (z 3.89) clears its threshold at the same look. At the final look each
+  component's level is set so that its total probability of a pass at its threshold, over the
+  five looks, is 0.005, the registered level: z 2.584 (one-sided about 0.0049), computed by the
+  design test by numerical integration of the five-look path and pinned.
 - **Fail boundary.** From the 3,000 look on (guide/studies.md "Coverage readings": an
   under-coverage reading rests on at least 3,000 disjoint draws), a cell fails when any
-  component's one-sided bound at level 0.0005 lies wholly on the failing side of its threshold.
-  At looks 1 and 2 no cell fails.
-- **Verdict lock.** A cell's verdict is the one decided at its first deciding look. Draws its
-  configuration adds later for other cells are kept in the moments and the audit block, but do
-  not change the verdict, because reading again at a later count would be a further look outside
-  the error control. Published figures are at the deciding look, and the evidence page states the
-  look of each cell and that a stopped estimate is a sequential estimate (slightly biased toward
-  the boundary it crossed; only verdicts gate). A cell undecided at 8,000 takes the final look's
+  component's one-sided bound at level 0.0005 (z 3.29) lies wholly on the failing side of its
+  threshold. At looks 1 and 2 no cell fails. The fail boundary only lowers the pass error.
+- **Operating characteristic of G1** (plan review 7, M1, grid integration of the five-look path):
+
+  | true coverage | fixed R = 8,000 pass | rev 7.1 (interim 3.89, final 2.584) |
+  | --- | --- | --- |
+  | 0.895 | 0.000027 | 0.000034 |
+  | 0.900 | 0.004998 | 0.005003 |
+  | 0.905 | 0.1467 | 0.1456 |
+  | 0.910 | 0.7086 | 0.7067 |
+  | 0.915 | 0.9873 | 0.9871 |
+
+- **Verdict lock.** A cell's verdict is the one decided at its first deciding look; draws its
+  configuration adds later do not change it, because reading again at a later count would be a
+  further look outside the error control. A cell undecided at 8,000 takes the final look's
   verdict.
+- **Published figures** (plan review 7, M7). A figure read at the deciding look is biased away
+  from the threshold it crossed: a cell at true coverage 0.925 that passes at 1,000 reads +0.010
+  on average (1.2 of its Monte Carlo SE), against +0.0001 at 0.95. So the evidence page publishes
+  each cell's figures at its configuration's final count, with both counts and their Monte Carlo
+  SEs, and the verdict as decided at the deciding look; the deciding-look figures stay in the
+  audit block. The page carries this bias table and states that only verdicts gate.
 - **Sizing (5.0) under the rule.** A boundary-adequate cell (coverage 0.925, bias 0.10 SD,
-  paired ratio 0.70, SE ratio 1.10) can now also fail at a fail look, and its final level is
-  0.0037 in place of 0.005. Both move its fail chance by orders of magnitude less than the
-  per-key target needs (G1 at the boundary sits 8.5 SD above 0.90 at 8,000 and 5.2 SD at 3,000,
-  so the fail line at -3.29 is 8.5 SD away), but the design test recomputes
-  `family_pass_probability` per key under the sequential rule by numerical integration of the
-  five-look path and checks the 0.5 expected chance raises over the 740 keys of 5.0. If a key
-  misses, R's cap rises by 2,000 as 5.0 says. The at-cap pooled rerun of 5.0 applies to cells red
-  at the final look of a listed key, unchanged.
-- **Expected saving.** Replayed on S-l1's 22,680 gated cells (`diag/l-seq/replay_sl1.py`, simulated
-  paths from each cell's final moments, cost per configuration from `property-timing.csv`): 0.563
-  of the fixed-R CPU with these looks (0.598 with looks at 1,000, 2,000, 4,000, 8,000; 0.51 if
-  cells could fail at 1,000, which the 3,000-draw rule forbids). Components and cells are
-  simulated independently, which overstates how often a configuration continues; S-l2 may hold
-  more boundary cells than S-l1. The budgets of 5.2 and 5.3 use 0.60.
-- **Rejected levers** (rev 7 research, `diag/l-seq/`): caching the support classification of a
-  repeated key saves under 10% of a fit (`time_fits.py` with a memoized `classify_key`), as the
-  fit's cost is spread over many small steps; stopping counts below a decided red of every key a
+  paired ratio 0.70, SE ratio 1.10) can now also fail at a fail look, and its final level differs
+  slightly from 0.005. The design test recomputes `family_pass_probability` per key under the
+  sequential rule by numerical integration of the five-look path and checks the 0.5 expected
+  chance raises over the 740 keys of 5.0. If a key misses, R's cap rises by 2,000 as 5.0 says.
+- **At the cap** (5.0; plan review 7, m1): a red in a listed key, decided at whichever look, is
+  rerun once on the `rerun` stream at 8,000 draws, and its verdict is G1 and G2 on the first run's
+  draws up to its deciding look pooled with the fresh 8,000. The two-stage error stays at most
+  0.01 (Bonferroni over the two stages).
+- **Expected saving.** Replayed on S-l1's gated cells (`diag/l-seq/replay_sl1.py`, simulated paths
+  from each cell's final moments, cost per configuration from `property-timing.csv`): 0.587 of
+  the fixed-R CPU with these looks and boundaries (0.563 at interim z 3.29; 0.533 if cells could
+  fail at 1,000, which the 3,000-draw rule forbids). The fraction grows with the gated cells a
+  configuration feeds: S-l1 has 6.8 per configuration, S-l2 about 36 and S-l3 5.6; S-l1's cells
+  grouped to 30.8 per configuration read 0.798 (plan review 7, M2). Components and cells are
+  simulated independently: across cells this overstates how often a configuration continues,
+  within a cell (G1 against clause 2) the direction is unknown. The pilot's moments re-project
+  both fractions before the declaration.
+- **Rejected levers** (`diag/l-seq/`): stopping counts below a decided red of every key a
   configuration feeds saves 0.01 to 0.02 more; sharing the estimated mechanism's fits across the
   S-l3 links and S-l2's fit saves about 5% and needs a caching learner the studies do not have.
-  Narrowing designs, mechanisms or links changes the claim (plan review 1) and is not done.
+  Narrowing designs, mechanisms or links changes the claim (plan review 1) and is not done. The
+  support-classification cache (#1236) is adopted, in the library, for every fit.
 - **Code** (step 6): the shard runs each draw key look by look; at each look it runs the
-  registered summary and verdict code on the rows so far for each configuration still open,
-  writes the look's decisions (`property-looks.csv`: cell, look, decision, statistics) and drops
-  the decided configurations from the key's fit list. The 200-replicate checkpoints of S-l1
-  (`566d898a0`) carry the open set, so a restart resumes mid-key. The moments record gains the
-  cell's deciding look and replicate count. **Test 18**: the boundaries match their pinned values
-  and the stated error levels by numerical integration; a mutation witness, an injected estimate
-  at coverage 0.85 on an otherwise calibrated configuration, fails at the 3,000 look and never
-  before, and one at 0.95 passes at the 1,000 look; resume after a mid-look restart gives the
-  same decisions; the decisions of a smoke key equal a recomputation from its rows.
+  registered summary and verdict code on the rows so far for each configuration still open and
+  drops the decided configurations from the key's fit list. The look's decisions
+  (`property-looks.csv`: cell, look, decision, statistics) and the checkpoint that carries the
+  open set are written in one atomic step (one file renamed into place), so a restart between
+  them cannot resume with a stale open set (plan review 7, m5). The moments record holds one
+  block per look interval (0-1,000, 1,000-2,000, 2,000-3,000, 3,000-5,000, 5,000-8,000) per cell
+  (plan review 7, M5), so the fast suite can recompute every look's statistics; 5.7's storage
+  estimate grows by the extra blocks (about 2.5 times S-l1's two blocks per cell).
+- **Tests.** Test 18 (section 4) and the record test of each study, which replays the sequential
+  rule over every look of every gated cell from the committed per-look moments and asserts that the
+  stored deciding look is the first that decides and that the stored verdict is that look's.
 
 ### 5.4 Declared consequences (fixed before the runs)
 
@@ -1813,24 +1862,26 @@ rate. Cloud runners have about 4 cores, so about 4 CPU-h per wall hour.
   runner; eight runners (the coordinator agreed, 2026-12-02), five waves of about 6 h, about 30 h. Cloud. The pilot
   (42 CPU-h, 16 shards packed by the module's per-key timing estimate) runs first on two runners,
   about 6 h.
-- **S-l2** (850 CPU-h, rev 7): sharded by draw key as S-l1 (5.7), each shard running its keys
-  look by look (5.8); eight cloud runners, about 27 h. Cloud.
-- **S-l3** (1,960 CPU-h, rev 7): the same layout; eight cloud runners, about 61 h, or GCP spot
+- **S-l2** (1,590 CPU-h, rev 7.1): sharded by draw key as S-l1 (5.7), each shard running its
+  keys look by look (5.8); eight cloud runners, about 50 h. Cloud.
+- **S-l3** (2,870 CPU-h, rev 7.1): the same layout; eight cloud runners, about 90 h, or GCP spot
   if the cloud runners cannot hold that long (Eric 12-18: cloud runners first, GCP when a study
   would take too long there). The brief decides from the smoke.
 - No R phase in any of them.
-- **Timing against the consolidated re-run** (Eric 2026-12-20: no study is paid for twice; rev 7
-  decision). The audit map (`rows/X151/fixes/regen/screen/audit-map.md`, 2026-12-20) lists no
-  M- or C-class fix on the `LTMLE` fit or its cluster interval path: X187 changes the clustered
-  point path (`estimators/tmle.py`), and X151 F5's 0.2.12 change touches `LTMLE` only through card
-  O-6's sparse-history label, a status that withholds no interval and moves no estimate, SE or
-  draw. So S-l2 and S-l3 run when they are ready, on spot or cloud runners with streamed,
-  resumable results, and are not held for the consolidated window. Two guards: their modules are
-  declared at a cleverly-tmle commit that already holds X151 F5 (0.2.12) and X187, if either
-  touches `inference/cluster.py` (the shared cluster variance code), so the run reads the final
-  status set and variance; and the brief's smoke replays three draw keys against the declared
-  commit's rows, so any later move is caught by the consolidated replay as for every other
-  record. The pilots run now: they set designs and licensing, not floors.
+- **Timing against the consolidated re-run** (Eric 2026-12-20: no study is paid for twice). The
+  audit map (`rows/X151/fixes/regen/screen/audit-map.md`, 2026-12-20) lists three pending rows
+  whose fixes can reach a module `LTMLE` reads for its interval (`inference/cluster.py`, which
+  `longitudinal/estimator.py:195-203` imports, `inference/cluster_jackknife.py`,
+  `longitudinal/estimator.py`): X187 (M, the shared clustered variance code), X238 (C, it traces
+  `_effective_on` behind `effective_clusters`) and X151 F5's 0.2.12 change (card O-6's
+  sparse-history label withholds no interval and leaves S-l2's rows unchanged, plan review 7, but
+  its branch also edits the shared cluster code). X184 (M) is already in `fbfcb1369`. So: the
+  pilots run now (they set designs, licensing and the budget, not floors); S-l2 and S-l3 are
+  declared, and their property runs start, at a cleverly-tmle commit that holds X187, F5 0.2.12
+  and X238 (or X238's plan choosing the label remedy). If the property runs would otherwise wait
+  on one of them for more than a week, the row asks Eric on a card whether to run and replay the
+  brief's three smoke keys bit-identically at that row's merge commit. They run on spot or cloud
+  runners with streamed, resumable results, as the consolidated run does.
 
 ## 6. Plots and assessment
 

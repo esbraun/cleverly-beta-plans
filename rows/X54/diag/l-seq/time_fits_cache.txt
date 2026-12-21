@@ -1,0 +1,30 @@
+# run 1 fbfcb1369 (main)
+base 10 x 0.0521
+base 10 i 0.0397
+base 39 x 0.1049
+base 39 i 0.0573
+# run 1 679efc10 (#1236)
+base 10 x 0.0494
+base 10 i 0.0238
+base 39 x 0.075
+base 39 i 0.0442
+# run 2 fbfcb1369 (main)
+base 10 x 0.0534
+base 10 i 0.0288
+base 39 x 0.0764
+base 39 i 0.0372
+# run 2 679efc10 (#1236)
+base 10 x 0.075
+base 10 i 0.0273
+base 39 x 0.0657
+base 39 i 0.0432
+# run 3 fbfcb1369 (main)
+base 10 x 0.0638
+base 10 i 0.0309
+base 39 x 0.0684
+base 39 i 0.0384
+# run 3 679efc10 (#1236)
+base 10 x 0.0477
+base 10 i 0.0242
+base 39 x 0.0688
+base 39 i 0.0401

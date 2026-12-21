@@ -1,14 +1,16 @@
 # X54 progress
 
-## Current state (2026-12-21, thread "Redesign X54 S-l2 and S-l3 studies")
+## Current state (2026-12-21 21:xx, thread "Redesign X54 S-l2 and S-l3 studies")
 
 - Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). Open: S-l2 and S-l3.
-- Plan rev 7 (this PR) shortens them by sequential looks (plan 5.8): declared 850 + 1,960 CPU-h
-  against 1,520 + 3,520. Evidence in `diag/l-seq/`. No code for S-l2 or S-l3 exists yet on
-  cleverly-tmle (no `clustered_panel_laws`); plan step 6 is next after the review.
-- Next: Opus plan review of rev 7 (5.2, 5.3, 5.6, 5.8, test 18), remediation; then step 6 code on
-  cleverly-tmle branch `claude/project-thread-ndapxd`, pilots (runner threads), design review.
-- Timing (plan 5.6): property runs go when ready, not held for the consolidated re-run (no M/C audit fix touches the LTMLE path); declare after X151 F5 0.2.12 and X187 if they touch `inference/cluster.py`. Pilots run now.
+- Plan rev 7.1 (plan review 7 remediated, table in `plan-review-7.md`): sequential looks (5.8,
+  interim z 3.89, fails from 3,000), budgets S-l2 1,590 and S-l3 2,870 CPU-h (fixed R at today's
+  rate would be about 1,860 and 4,350; rev 6.1's 1,520 and 3,520 were priced 1.5 times too low).
+- cleverly-tmle #1236 (stored support classifications, result-neutral, about 10-25% off small
+  fits) is open on branch `claude/project-thread-ndapxd`; implementation review then merge on green.
+- Timing (5.6): pilots now; declaration and property runs after X187, X151 F5 0.2.12 and X238.
+- Next: re-review of rev 7.1 (short), then step 6 code (panel law, `PanelKnownMechanism`, the
+  two modules, the sequential driver, test 18) on a branch from main after #1236, then pilots.
 - No runs in flight. Open decisions: none.
 
 One dated entry per step, newest last.
@@ -102,3 +104,4 @@ One dated entry per step, newest last.
 - 2026-12-05 03:4x: S-l1 merged: cleverly-tmle #1001, squash `b8c8a337`. CI fixes after the PR opened: status tests read the new floors (learned-rule 40, stratum plugin), seed roots declared (20261131 shared with the isotonic and learned-rule pilots, disjoint streams), the audit check tolerates last-bit moment rounding, and the moments witness reads under the memory gate. The red-main mtp mirror test was fixed separately (#1002). Next in part (l): S-l2 `few-cluster-longitudinal-designs` (plan 5.2, about 1,520 CPU-h) and S-l3 `few-cluster-longitudinal-msm` (5.3, about 3,520 CPU-h). These wait on Eric's go-ahead because of the usage hold (2026-12-03). The raw runner outputs (`diag/l-pilot2`, `diag/l-steps`, `diag/l-property`, about 375 MB) stay on plans branch `claude/project-thread-9k5z58` and are not merged; cleverly-tmle commits the tables and moments record built from them.
 - 2026-12-05 15:2x: Eric asked to redesign S-l2 and S-l3 to take less time; then paused all work but in-flight studies (usage nearly exhausted). Findings so far in `study-shortening-l2-l3.md`: sequential looks with per-fit stopping would cut about 45% on S-l1's replay; per-fit overhead not yet profiled. PAUSED: no runs; resume with the next step there.
 - 2026-12-21 19:xx: resumed in thread "Redesign X54 S-l2 and S-l3 studies". Profiled the LTMLE subject at `fbfcb1369` (fits 0.81 to 0.97 of the planning time; a support-classification cache saves under 10%, not adopted) and replayed sequential looks on S-l1's gated cells (0.563 of the CPU with fails only from 3,000 draws). Plan rev 7: 5.8 sequential looks, test 18, budgets S-l2 850 and S-l3 1,960 CPU-h. `study-shortening-l2-l3.md` folded into the plan and deleted. Plan review next.
+- 2026-12-21 21:xx: plan review 7 (Opus): amend then implement, 1 blocker (B1 cross-machine timing), 8 majors, 5 minors, 2 nits. Found an LTMLE slowdown since `69f2ff1e7`; opened cleverly-tmle #1236 (stored support classifications). Rev 7.1 remediates all but n2 (header rule).

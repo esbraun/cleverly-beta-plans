@@ -63,5 +63,7 @@ def run(cp,cf,seed,prune,minfail,lk):
     # floors: key floor = 1+max fail J (by final result)
     return frac
 
-for lk in ([1000,2000,4000,8000],[1000,3000,8000],[1000,2000,3000,8000],[1000,3000,5000,8000],[1000,2000,3000,5000,8000]):
-    print(lk, f"{run(3.29,3.29,0,False,3000,lk):.3f}", flush=True)
+
+L5=[1000,2000,3000,5000,8000]
+for cp,mf in ((3.89,3000),(3.29,3000),(3.29,1000)):
+    print("looks",L5,"interim pass z",cp,"fails from",mf,f"CPU fraction {run(cp,3.29,0,False,mf,L5):.3f}",flush=True)
