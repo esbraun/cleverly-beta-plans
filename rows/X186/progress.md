@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Rev 2 addresses the C10 and scalar precision findings. Repeat review required.
-- Branches: plans `audit/x186` from 578095d7c2d3, library `audit/x186` @ fbfcb13694e.
+- State: Plan rev 2 at b333ba907810 passed independent repeat review. No study regeneration applies to support-only changes.
+- Branches: plans `audit/x186` from b333ba907810, library `audit/x186` @ fbfcb13694e.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Scratch: %TEMP%/x186-probe (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Review rev 2.
+- Next step: Implement rev 2.
 
 ## Reproduction
 
