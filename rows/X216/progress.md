@@ -2,14 +2,19 @@
 
 ## Current state
 
-State: Rev 2 independently cleared. No study rerun indicated. Implementation starts with failing regression tests.
-Branches: TMLE base e016075d85e. Plans and library branches audit/x216.
+State: Implementation in progress. Public tests exposed nine unsupported claims and eight stale limits before the fix. The source and documentation changes are in progress.
+Branches: TMLE `audit/x216` @ 7be23843e5d pushed. Plans audit/x216.
 Open PRs: No library PR.
 Running jobs: None.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees.
 Open decisions: None pending Eric.
-Next step: Implement the reviewed plan, starting with public paired controls and identity comparisons.
+Next step: Implement rev 2 and rerun the public matrix plus shared tests.
 
+## Regression baseline
+
+At 7be23843e5d (unchanged library e016075d85e) run
+`.venv/Scripts/python.exe -m pytest -q -n 3 tests/unit/test_policy_map_label.py -k "density_shift_and_cap or coverage_follows_each_emitted_comparison or known_shift_mixed" --tb=short -rfE`.
+All 17 failed as intended in 85.67 s. Nine failed at the label and eight at the limits. See .venv/x216-tests/red.log.
 
 ## Reproduction at e016075d85e
 
