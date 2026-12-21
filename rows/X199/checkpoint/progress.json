@@ -2585,21 +2585,255 @@
    "draws": 40,
    "partitions": 1360
   },
+  "1515": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1516": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1517": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1518": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1519": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
   "152": {
    "bounded": 200,
    "draws": 200
+  },
+  "1520": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1521": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1522": {
+   "bounded": 880,
+   "capacity": 1760,
+   "draws": 880,
+   "partitions": 29920
+  },
+  "1523": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1524": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1525": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1526": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1527": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1528": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1529": {
+   "bounded": 200,
+   "capacity": 400,
+   "draws": 200,
+   "partitions": 6600
   },
   "153": {
    "bounded": 200,
    "draws": 200
   },
+  "1530": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1531": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1532": {
+   "bounded": 999,
+   "capacity": 2000,
+   "draws": 1000,
+   "helper": 1,
+   "partitions": 33000
+  },
+  "1533": {
+   "bounded": 998,
+   "capacity": 2000,
+   "draws": 1000,
+   "helper": 2,
+   "partitions": 33000
+  },
+  "1534": {
+   "bounded": 999,
+   "capacity": 2000,
+   "draws": 1000,
+   "helper": 1,
+   "partitions": 33000
+  },
+  "1535": {
+   "bounded": 997,
+   "capacity": 2000,
+   "draws": 1000,
+   "helper": 3,
+   "partitions": 33000
+  },
+  "1536": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1537": {
+   "bounded": 998,
+   "capacity": 2000,
+   "draws": 1000,
+   "helper": 2,
+   "partitions": 33000
+  },
+  "1538": {
+   "bounded": 999,
+   "capacity": 2000,
+   "draws": 1000,
+   "helper": 1,
+   "partitions": 33000
+  },
+  "1539": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
   "154": {
    "bounded": 200,
    "draws": 200
   },
+  "1540": {
+   "bounded": 280,
+   "capacity": 560,
+   "draws": 280,
+   "partitions": 9240
+  },
+  "1541": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1542": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1543": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1544": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1545": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1546": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1547": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1548": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1549": {
+   "bounded": 760,
+   "capacity": 1520,
+   "draws": 760,
+   "partitions": 25080
+  },
   "155": {
    "bounded": 200,
    "draws": 200
+  },
+  "1550": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1551": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
+  },
+  "1552": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 33000
   },
   "156": {
    "bounded": 200,
