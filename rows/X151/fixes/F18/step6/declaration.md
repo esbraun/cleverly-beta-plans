@@ -685,6 +685,25 @@ On two Claude Cloud runners (8 cores), the same work takes about 14-17 h of wall
 `cloud-runner-brief.md` is an equivalent route: the same four shards at `0d99f070`, two a runner,
 pushed to the same branches, so it gives the identical registered record.
 
+### 8.1 Step 7 run log (operational departures)
+
+Eric approved step 7 on his go/no-go card (12-21 20:03Z, "Run as declared, forecast stated"). The
+GCP launcher first refused on the monthly VM-hour reservation; Eric then raised the project's
+limit to USD 50 a month of real spend (plans #1879). The run started 12-21 20:34:43Z at RUN
+`0d99f070`, in the `uv.lock` environment (scikit-learn 1.9.1), VM label `x151f18-s7-a`. Two
+departures from `gcp-runner-brief.md`, neither touching cells, R, seeds, shard split, commit or
+any gate:
+
+- **Shard order.** The region's 24-vCPU quota holds three `c3d-standard-8` VMs, so shards 2/4,
+  3/4 and 4/4 started together and shard 1/4 starts on a fresh VM (fresh label) when the first of
+  them finishes. Same k = 4, seeds and commit; the expected finish moves to about 8-13 h after the
+  start.
+- **Timing gate VM.** The SL_scale timing gate ran on VM 2, not VM 1. It read 332.8 s cpu a
+  replicate (0 errors) against the 700 s stop, at 4 jobs; fits at `--jobs 8` may run slower per
+  replicate.
+
+Snapshots go to private storage every 25 minutes (the brief said 30).
+
 ## 9. Implementation notes
 
 **Shared-test edits** (pre-approved), in `tests/unit/test_sparse_arm_support.py`:
