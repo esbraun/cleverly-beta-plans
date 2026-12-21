@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Plan cleared in #1863. Baseline failed both regression checks, now pinned on the library branch. Source implementation and additional tests underway.
-- Branches: TMLE `audit/x207` @ 5de6b39e24b pushed. Plans audit/x207 via PRs.
+- State: 33de61fd839 recovered missing targets with 31 passing tests. 38e09a96a92 qualified support and exports. The direct and study controls now pass. Reporting and matrix checks continue.
+- Branches: TMLE `audit/x207` @ 2f146b1c29b pushed. Plans audit/x207 via PRs.
 - Open PRs: No library PR.
 - Running jobs: None. No study queued.
 - Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees. %TEMP%/x207-repro holds the probe helper and cloudpickle. Cleanup denied, do not retry.
 - Open decisions: None pending Eric.
-- Next step: Complete sections 3 and 4 of plan rev 2 and check the direct, study and derived outputs.
+- Next step: Finish reporting and boundary checks. Verify shared longitudinal and plotting controls, then review docs and the full diff.
 
 ## Reproduction
 
