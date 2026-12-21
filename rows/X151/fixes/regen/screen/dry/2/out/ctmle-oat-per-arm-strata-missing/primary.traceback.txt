@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/user/screen_replay.py", line 257, in _one
+    status[stream] = fn(record, k, jobs, here)
+                     ~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/screen_replay.py", line 161, in _primary
+    for name, frame in module.extra_artifacts(hook_rows).items():
+                       ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/tests/studies/canonical_ctmle_oat_per_arm_strata_missing.py", line 744, in extra_artifacts
+    mechanism = reference.groupby(keys)["gn_max_abs_diff"].max()
+                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/pandas/core/groupby/generic.py", line 3002, in __getitem__
+    return super().__getitem__(key)
+           ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/pandas/core/base.py", line 241, in __getitem__
+    raise KeyError(f"Column not found: {key}")
+KeyError: 'Column not found: gn_max_abs_diff'

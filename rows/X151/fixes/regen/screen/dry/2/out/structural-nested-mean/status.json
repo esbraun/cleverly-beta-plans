@@ -1,0 +1,8 @@
+{
+ "slug": "structural-nested-mean",
+ "primary": "ok",
+ "primary_seconds": 5.5,
+ "property": "raised MethodConfigurationError: the fit cross-fits one split of 2 folds. A split with few folds adds variance that the influence-curve standard error and the Satterthwaite degrees of freedom do not see, and its intervals under-cover; Chernozhukov et al. (2018, Remark 3.1) find that few folds do worse than a moderate number. The library's coverage measurements set the floor of one split at 5 folds",
+ "property_seconds": 13.5,
+ "seconds": 19.1
+}

@@ -1,0 +1,8 @@
+{
+ "slug": "ctmle-oat-per-arm-strata-missing",
+ "primary": "raised KeyError: 'Column not found: gn_max_abs_diff'",
+ "primary_seconds": 2.2,
+ "property": "ok",
+ "property_seconds": 3.0,
+ "seconds": 5.3
+}

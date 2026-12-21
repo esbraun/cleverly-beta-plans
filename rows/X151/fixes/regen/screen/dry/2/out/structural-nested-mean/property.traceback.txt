@@ -1,0 +1,127 @@
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/_warnings.py", line 243, in run_recorded
+    value = func(*args)
+  File "/home/user/cleverly-tmle/src/cleverly/utils/parallel.py", line 252, in _with_threads
+    return func(*args)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 441, in _work
+    return _fit(plan, task)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 386, in _fit
+    value = plan.fit_one(task.key, drawn)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 1060, in __call__
+    value = self.fit_one(key, drawn)
+  File "/home/user/cleverly-tmle/tests/studies/structural_nested_mean_properties.py", line 603, in _fit_key
+    return fit_set_rows(key[0], key[1], frame)
+  File "/home/user/cleverly-tmle/tests/studies/structural_nested_mean_properties.py", line 415, in fit_set_rows
+    result = study.fit(spec.setup, frame, folds=spec.folds, order=study.CHECK_INTERACTIONS)
+  File "/home/user/cleverly-tmle/tests/studies/canonical_structural_nested_mean.py", line 404, in fit
+    return estimator.fit(
+           ~~~~~~~~~~~~~^
+        frame,
+        ^^^^^^
+    ...<7 lines>...
+        continuous_treatment=list(law.doses),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/cleverly-tmle/src/cleverly/_warnings.py", line 386, in wrapper
+    result = func(*args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/learners/_keeping.py", line 259, in fit
+    return method(self, *args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/learners/_threads.py", line 468, in carried
+    return method(self, *args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/_cost_check.py", line 441, in wrapper
+    return fit(self, *args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/structural.py", line 1660, in fit
+    draws, replacements, available = self._draws(prepared, nodes)
+                                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/structural.py", line 2114, in _draws
+    _refuse_few_fold_split(folds, count)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/structural.py", line 3138, in _refuse_few_fold_split
+    raise MethodConfigurationError(
+    ...<13 lines>...
+    )
+cleverly.exceptions.MethodConfigurationError: the fit cross-fits one split of 2 folds. A split with few folds adds variance that the influence-curve standard error and the Satterthwaite degrees of freedom do not see, and its intervals under-cover; Chernozhukov et al. (2018, Remark 3.1) find that few folds do worse than a moderate number. The library's coverage measurements set the floor of one split at 5 folds: a structural fit needs at least 5 realized folds, or at least 11 combined splits, whose median-rule variance carries the spread between splits. The row count and the cluster count cap the folds a request realizes. Pass n_folds >= 5 with at least 5 clusters, repeats >= 11, or n_folds=1 to fit in sample.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/screen_replay.py", line 257, in _one
+    status[stream] = fn(record, k, jobs, here)
+                     ~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/screen_replay.py", line 191, in _property
+    rows = module.generate_property_rows(n_jobs=jobs)
+  File "/home/user/cleverly-tmle/tests/studies/structural_nested_mean_properties.py", line 662, in generate_property_rows
+    [run_fit_set(name, n_jobs=n_jobs, replicates=budget) for name in names],
+     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/tests/studies/structural_nested_mean_properties.py", line 638, in run_fit_set
+    outcomes = fit_properties(
+        [(fit_set, replicate) for replicate in range(count)],
+    ...<8 lines>...
+        seed_of=lambda key: sample_seed(key[0], key[1]),
+    )
+  File "/home/user/screen_replay.py", line 180, in limited
+    return original(kept, *args, replicate_of=replicate_of, **kwargs)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 1487, in fit_properties
+    return _property_loop(
+           ~~~~~~~~~~~~~~^
+        keys,
+        ^^^^^
+    ...<11 lines>...
+        checkpoint=checkpoint,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ).values
+    ^
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 1615, in _property_loop
+    outcomes = fit_replicates(
+        keys,
+    ...<11 lines>...
+        collector=collector,
+    )
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 637, in fit_replicates
+    done = _run(plan, [task for cell in by_cell.values() for task in cell[:prefix]], n_jobs, keep)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 517, in _run
+    outcomes: list[_Outcome | None] = map_parallel(
+                                      ~~~~~~~~~~~~^
+        _work, [(plan, task) for task in tasks], n_jobs=n_jobs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/cleverly-tmle/src/cleverly/utils/parallel.py", line 191, in map_parallel
+    runner(
+    ~~~~~~^
+        delayed(run_recorded)(func, *item)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        for item in items
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+cleverly.exceptions.MethodConfigurationError: the fit cross-fits one split of 2 folds. A split with few folds adds variance that the influence-curve standard error and the Satterthwaite degrees of freedom do not see, and its intervals under-cover; Chernozhukov et al. (2018, Remark 3.1) find that few folds do worse than a moderate number. The library's coverage measurements set the floor of one split at 5 folds: a structural fit needs at least 5 realized folds, or at least 11 combined splits, whose median-rule variance carries the spread between splits. The row count and the cluster count cap the folds a request realizes. Pass n_folds >= 5 with at least 5 clusters, repeats >= 11, or n_folds=1 to fit in sample.
