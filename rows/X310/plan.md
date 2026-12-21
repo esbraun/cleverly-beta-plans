@@ -1,6 +1,6 @@
 # X310 plan: two-fold single-split coverage at n = 500
 
-Rev 4, 2026-12-21
+Rev 5, 2026-12-21
 
 Base: cleverly-tmle main `fbfcb136`. Origin: X165-F10b decision D7
 (`external-review/library-audit-2026-12-06/evidence/X165/fixes/F10b/plan.md`, sections 1 and 6).
@@ -49,19 +49,21 @@ folds. Scope:
 - the point fold-targeted scheme (`targeting_scheme="fold"`, `cv_evaluation=False`,
   `_support.py:2108-2110`) also takes `evaluation_folds` (exact); this narrows the
   `cv_evaluation=True` rows measured at 10 folds (`support_cases.py:491`, `:602`) to 10-fold fits,
-  listed as a narrowing in the rev 5 enumeration;
+  listed as a narrowing in the rev 6 enumeration;
 - repeated sequential keys (`("cross_fitted", "repeated")`, `_support.py:2683-2686`) take
   `OUTER_FOLDS` (exact) and `REPEATS` (at least, odd: the median needs a central split) as the
-  structural key does; repeated point keys (`(scheme, "repeated")`, `_support.py:2196-2198`)
-  combine by the mean (`src/cleverly/estimators/tmle.py:1338`), so they take `OUTER_FOLDS` and a
-  new `mean_repeats` option read at-least with no parity clause (options dispatch by name); the
-  existing repeated rows key at the values their studies fitted (K = 5, `repeats=3`).
+  structural key does, and so do repeated point keys (`(scheme, "repeated")`,
+  `_support.py:2196-2198`), whose estimates are medians too (`src/cleverly/estimators/tmle.py:5828`,
+  `:9252-9253`); a learned-rule repeated value, the one mean-combined point estimate (`:5829`), gets
+  an at-least repeats reading without parity under its own option name if the rev 6 enumeration
+  finds such a row; the existing repeated rows key at the values their studies fitted (K = 5,
+  `repeats=3`).
 
 The license for "at least K" is the training-size argument for pooled targeting: each nuisance
 trains on n(K-1)/K rows, which increases in K, so the second-order remainder and its split noise
 do not grow with K. The study's r ordering (r_2, r_5, r_10) checks it with a stated power
 (section 5.2); it is not the license. Each existing row takes the fold count its registered study
-fitted (enumerated in plan rev 5 from the declarations). A fit below every measured K reads
+fitted (enumerated in plan rev 6 from the declarations). A fit below every measured K reads
 `experimental`. The fold count is a property of the estimator's split, not of a learner, so the
 nuisance standard (guide/science.md point 2) is not engaged. Point keys hold no unit count, so
 the limits of a row extended by this study say that n = 500 is the smallest n measured and that
@@ -73,16 +75,22 @@ The outcome is a partition, read on the *deciding* arms of the estimator: an ada
 when it reaches the rate (section 5); a correctly specified arm always decides. The *K gates* on
 k2 are G-r, its robust twin, the blow-up clause, G-shift and G1-relative (section 5.2).
 
-- *Undetermined* (no arm decides): no row extends, so two-fold fits read `experimental` through
+- *Undetermined* (no arm decides; it cannot occur while every estimator keeps a correctly
+  specified arm, and is kept for completeness): no row extends, so two-fold fits read `experimental` through
   the axis; the arm is fixed (stronger library, re-piloted) and rerun under a new declaration
   before the row closes.
 - *K defect* (any K gate fails on a deciding arm, with the split-noise mechanism diagnosed rather
   than a design bug): the refusal branch below.
-- *n defect, no K defect* (every K gate passes and G0 fails on a deciding arm): as below.
-- *No defect* (every K gate and G0 pass on every deciding arm): its rows extend to
+- *Design bug* (a gate fails because the study measures the wrong thing): fixed within the row
+  and rerun under a new declaration that records what changed and why.
+- *n defect, no K defect* (every K gate passes, and G0, or G1 on the k2 or k5 cells, fails on a
+  deciding arm): as below.
+- *No defect* (every K gate, G0, and G1 on the k2 and k5 cells pass on every deciding arm): its
+  rows extend to
   `single_split_folds >= 2` with this study as evidence, and their limits name the law, the arms,
-  the fold counts and n = 500 as the smallest n measured.
-- *n defect, no K defect*: K adds no measured split noise. The rows take `single_split_folds >= 2` at their own registered n and do not claim
+  the fold counts and n = 500 as the smallest n measured; an adaptive arm that did not decide is
+  named there as off-rate.
+- *n defect, no K defect*: K adds no measured split noise beyond what k10 shows. The rows take `single_split_folds >= 2` at their own registered n and do not claim
   n = 500; G1 on k2 is read relative to k10. The k10 failure is diagnosed in this row: a defect is
   fixed here (project rule: fix within the row); a finite-sample red with no defect follows the
   red-cell rule of `guide/studies.md` (owner in the roadmap's Red-cell owners table).
@@ -102,7 +110,7 @@ study {slug}; Chernozhukov et al. 2018, Remark 3.1). Pass n_folds >= 5, or repea
 n_folds >= 2, or n_folds=1 for in-sample nuisances." `BlipProjection`'s text omits the repeats
 alternative.
 
-**Reach of a refusal** (built in plan rev 5 from a grep of every fold-resolution site; the
+**Reach of a refusal** (built in plan rev 6 from a grep of every fold-resolution site; the
 starting list at `fbfcb136`):
 
 | class or route | reached how | treatment |
@@ -165,7 +173,7 @@ If a refusal ships: refusal at realized folds 2, 3 and 4 in `fit`, `refit(frozen
 per-split refits of a valid fit never tripped (check_model, placebo, generated refuters, planned
 refits, learner assessment), one test per caller; mutation controls (refusal removed; floor at 3).
 Every call site with 2 to 4 folds and one split for a refused estimator migrates (grep list in
-rev 5).
+rev 6).
 
 ## 5. Studies
 
@@ -192,13 +200,15 @@ same library at every node and for the pseudo-outcome regressions.
 RMSE of g (and censoring) and of Q against the exact conditionals, at 250 and 450 training rows.
 The arm "reaches the rate" when its remainder bound at 250 training rows is at most a fifth of an
 SE, B <= 0.2 sigma_hat / sqrt(n) (sigma_hat the k10 fits' influence-curve SD), and the ratio of
-each RMSE at 250 to 450 rows is at least (450/250)^(1/4) = 1.16. B is the product of the g and Q
-RMSEs for `TMLE`; for the sequential estimators and `BlipProjection` it is the sum over nodes of
-the RMSE of the cumulative treatment-and-censoring factor up to the node times that node's Q
-RMSE. An arm that misses is off-rate: it does not decide (section 1). Plan rev 5 then picks a
+each RMSE at 250 to 450 rows is at least (450/250)^(1/4) = 1.16. B uses the weighted error of the
+doubly robust remainder: for `TMLE`, the RMSE of (g_hat - g) / g_hat at the target arm times the Q
+RMSE; for the sequential estimators and `BlipProjection`, the sum over nodes of the RMSE of
+(G_hat - G) / G_hat, G the cumulative treatment-and-censoring factor of the regimen up to the node,
+times that node's Q RMSE; for `IPSI`, the RMSE of the tilted ratio q_hat / g_hat - q / g in place
+of the inverse factor. An arm that misses is off-rate: it does not decide (section 1). Plan rev 6 then picks a
 stronger library for it, and that arm is re-piloted before the gated run.
 
-The rev 5 smoke checks each correctly specified arm reproduces its truth with exact nuisances at
+The rev 6 smoke checks each correctly specified arm reproduces its truth with exact nuisances at
 large n.
 
 ### Fits per draw (common data, separate partitions)
@@ -215,29 +225,34 @@ Scratch driver in `rows/X310/pilot/` at a pinned cleverly-tmle commit, run by a 
 R = 300 draws per estimator x arm at n = 500. It reports, per estimator x arm x estimand:
 
 1. k10 calibration first: SE ratio (error SD over RMS SE) with a bootstrap 99% interval and
-   shipped coverage, so the design review sees the n = 500 reference before sizing.
+   shipped coverage, so the design review sees the n = 500 reference before sizing; the same for
+   k2 and k5 beside it.
 2. r_2, r_5 and r_10 with bootstrap 95% intervals over draws (r_K: mean within-draw split variance
    of the K-fold estimates over mean squared SE of those fits), and the robust companion rr_K
    (below) for each.
 3. The paired mean shift mean(psi_k2 - psi_k10) / mean SE with a 95% interval.
 4. Blow-ups (|psi_hat - truth| / SE > 5) on k2 s0 and k10 s0, paired by draw, with the
-   discordant-pair counts. Its baseline rate is coarse at R = 300; rev 5 sizes the clause at the
-   pilot's 95% upper bound of that rate.
+   discordant-pair counts, and the k10 baseline rate pooled over s0 and s1. The baseline is
+   coarse at R = 300; rev 6 sizes the clause at the pilot's 95% upper bound of that rate.
 5. The rate reading, the empty-cell and truncation shares per K (per draw for `IPSI`), fit
    failures and refusals.
 6. Seconds per fit per arm; discordance of k2 s0 against k10 s0 coverage (reported only).
 7. The empirical distribution of standardized k2 split deviations ((psi_k2,s - mean_s) / SE),
    saved for the controls of the gated study.
 
+The pilot saves one record per draw x fit x estimand (draw seed, K, split, psi, SE, df, interval,
+truth, label, realized folds, nuisance RMSE ingredients per node), so rev 6's whole-family
+simulation can resample from it.
+
 Robust companion rr_K: with m splits per draw, the median within each draw of the pairwise
 squared differences (psi_i - psi_j)^2 / 2, scaled by a constant c_m (calibrated by simulation for
 Gaussian splits so it estimates the split variance there), averaged across draws by a 10%
 trimmed mean, over the mean of SE^2; the same construction for K = 2, 5 and 10. The trimmed mean
 is close to linear across draws, so heterogeneous split variance moves rr_2 and rr_10 alike; the
-design test checks that rr_2 - rr_10 is about 0 when both arms share the pilot's distribution of
-per-draw variance.
+design test checks that |E(rr_2 - rr_10)| <= 0.005 when both arms share the pilot's distribution of
+per-draw variance; on a miss, rr is reported only and G-r alone gates.
 
-### 5.2 Gated study G (declared in plan rev 5, after the pilot)
+### 5.2 Gated study G (declared in plan rev 6, after the pilot)
 
 A registered study, working slug `two-fold-single-split`, one record per estimator family at
 n = 500. Arms k10, k5, k2 and k2_r11 on both arms of every estimator, common draws.
@@ -248,10 +263,13 @@ n = 500. Arms k10, k5, k2 and k2_r11 on both arms of every estimator, common dra
   of r_2 - r_10 is at most 0.04 (Wald coverage loss at most 0.005), with the family read as the
   maximum over estimands and its bound from a draw-level bootstrap of that maximum. The same with
   rr in place of r. The same pair of gates on r_5 - r_10 for the k5 arm.
-- **Blow-up clause.** Paired per draw (k2 s0 against k10 s0): an exact test on the discordant
-  pairs (conditional binomial, McNemar-type); pass when the 99% upper bound of the rate
-  difference, from the exact interval of the discordant split converted with the discordant
-  count, is at most 0.005 (the same coverage budget as G-r).
+- **Blow-up clause.** Paired per draw (k2 s0 against k10 s0): pass when the upper end of the
+  Newcombe paired score 99% interval of the difference in blow-up rates (Newcombe 1998, Stat Med
+  17:2635, method 10; unconditional, so it does not treat the discordant rate as known) is at most
+  0.005 (the same coverage budget as G-r). The design test checks its level at the margin by
+  simulation, including the worst case of a k10 rate near 0, and keeps it at most 0.01. If the R
+  this clause needs exceeds 1.5 times the R the other gates need, the clause becomes a reported
+  reading and the robust twin carries the tail.
 - **G-shift (per estimand).** The 99% interval of mean(psi_k2 - psi_k10) / SE lies inside
   [-0.1, 0.1].
 - **G1 (calibration of the shipped interval).** On every k2, k5 and r11 cell: the SE-ratio rule
@@ -267,13 +285,14 @@ n = 500. Arms k10, k5, k2 and k2_r11 on both arms of every estimator, common dra
   estimator x arm, a one-sided test at level 0.01 of "the larger K has the larger r"; the design
   test states each test's power at a reversal of 0.02. A rejection makes that estimator's axis
   exact-match.
-- **Outcome per estimator.** The partition of section 1. In the K-defect branch the k5 and r11
-  arms must pass the K gates (r11 against k10) and G1 to be the named alternatives.
+- **Outcome per estimator.** The partition of section 1. In the K-defect branch the k5 arm must
+  pass the K gates and G1, and the r11 arm (one fit a draw, so no r) the blow-up clause, G-shift,
+  G1-relative (each against k10) and G1, to be the named alternatives.
 - **Controls, on their own seed streams, built from the k10 s0 fit plus constructed noise drawn
   from the pilot's standardized k2 split-deviation distribution (item 7), five pseudo-splits a
   draw.**
-  - Noise is injected at r_10_hat + delta, r_10_hat the arm's measured r_10, so the gated
-    difference is delta.
+  - The controls fit k10 s0 and s1 on their own draws and inject noise at r_10_c + delta, r_10_c
+    the r_10 measured on that control draw set, so the gated difference is delta.
   - *Can pass:* delta = 0.02, no shift: must pass G-r, the robust twin and G-shift, each with power
     at least 0.95 at the declared R. The blow-up clause's pass control is the A/A pair k10 s1
     against k10 s0 (real fits, the k10 tail rate on both sides).
@@ -290,10 +309,10 @@ n = 500. Arms k10, k5, k2 and k2_r11 on both arms of every estimator, common dra
   value in the n-defect case), the probability that every gate of the family passes is at least
   0.95. The design test computes it by simulating the whole family from the pilot's dispersion,
   including the bootstrap of the maximum over estimands (biased upward when estimands share r),
-  with each can-fail control's power at that R. Plan rev 5 states R and CPU-hours.
+  with each can-fail control's power at that R. Plan rev 6 states R and CPU-hours.
 - **Seeds.** A named stream per estimator, arm and control.
 
-Design review (Opus, `guide/step-prompts.md` section 7) runs on plan rev 5 before any gated run.
+Design review (Opus, `guide/step-prompts.md` section 7) runs on plan rev 6 before any gated run.
 Placement follows `guide/studies.md` "Where a study runs".
 
 ## 6. Plots and assessment
@@ -321,10 +340,10 @@ separable-effects notebooks), and the release notes. `python -m tests.docs_impac
 
 ## 8. Order of work
 
-1. Plan review 4 (narrow) of this revision; remediate until clean.
+1. Plan review 5 (narrow) of this revision; remediate until clean.
 2. Pilot driver in `rows/X310/pilot/`, smoked here with two draws per cell; runner brief; the
    coordinator starts a Sonnet runner.
-3. Read the pilot; plan rev 5 with the gated study's declaration, sizing, rows' fold counts and
+3. Read the pilot; plan rev 6 with the gated study's declaration, sizing, rows' fold counts and
    the reach grep.
 4. Study design review (Opus); remediate until clean.
 5. cleverly-tmle `claude/x310-two-fold`: declaration, design test, key axis; implementation
