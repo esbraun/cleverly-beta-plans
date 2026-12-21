@@ -1,7 +1,7 @@
 # Records already stale on main (dry pass, D = e42b72ba)
 
-Found while reading dry pass shard 1/2 (`claude/x151-screen-dry-out-1` @ fd62fa112e2,
-`dry/1/out/classified.json`). Shard 2 is still running; this file grows when it lands.
+From dry pass shards 1/2 (`claude/x151-screen-dry-out-1` @ fd62fa112e2) and 2/2
+(`claude/x151-screen-dry-out-2` @ ab6fcd36477). Both shards combined: `combined-classified.json`.
 
 ## S1. Identity Wald intervals in records; main builds range-logit / MOVER / skew-t intervals
 
@@ -32,19 +32,52 @@ longitudinal-repeated-ipsi, long-horizon-ltmle, long-horizon-sdr, option-ratio-t
 boundary-node-ltmle, point-treatment-survival-crossfit, point-survival-curve,
 point-treatment-survival-policies, known-node-mechanisms, sequential-baselines.
 
+Shard 2 adds: canonical-categorical-ltmle-crossfit, canonical-ltmle-competing,
+canonical-ltmle-crossfit, canonical-ltmle-survival-crossfit, deterministic-regimes,
+hazard-time-varying, incremental-interventions, learned-rule-cvtmle-boundary,
+learned-rule-in-sample, learned-rule-intermediate, learned-rule-split-mean, learned-rule-strata,
+long-horizon-categorical-ltmle, longitudinal-incremental-dropout, longitudinal-repeated-outcome,
+longitudinal-repeated-sdr, option-markov-order, option-stopping-ltmle,
+point-survival-curve-crossfit, point-survival-hazard, point-treatment-survival,
+separable-effects, stacked-mar-natural-course-cvtmle, structural-nested-mean, survival-dr-tmle,
+survival-node-bounds. About 57 studies in all.
+
 ## S2. Refusal added after the record
 
 `long-horizon-ltmle` and `long-horizon-sdr`: the property stream raises
 `CapabilityError: .std_error is not defined here` at D (an LTMLE/SDR regimen estimate now
 withholds inference), while the committed property rows carry standard errors and coverage.
+Shard 2 adds `learner-assessment-longitudinal` and `long-horizon-categorical-ltmle` (same
+refusal) and `structural-nested-mean` (property stream: `MethodConfigurationError`, the
+one-split two-fold refusal added after the record).
+
+## S2b. Other result columns that moved at D with no recorded regeneration
+
+- `shift-policies`, `point-shift-learned-density`: `truth` differs in both streams.
+- `small-sample-wald`: `withheld` differs (primary-shipped.csv and property rows).
+- `canonical-ctmle-sequences`: primary raises `RuntimeError` (the R rows lack the
+  selector-path columns the runner now expects).
+- `ctmle-oat-per-arm-strata-missing`: same `KeyError 'gn_max_abs_diff'` as
+  `ctmle-oat-per-arm`.
 
 ## S3. Replay failures to settle before the final replay
 
 - `ctmle-oat-per-arm`: `KeyError 'gn_max_abs_diff'` (committed schema vs runner).
 - `deep-ltmle-stack`: needs torch on the replay host.
-- `few-cluster-arm-means-cross-fitted-ltmle`, `survival-ctmle`: per-study timeout.
+- `few-cluster-arm-means-cross-fitted-ltmle`, `survival-ctmle`, `continuous-time-survival`,
+  `refuter-calibration-continuous-survival`: timeout or crash at the 1,800 s limit.
 - Five streams not replayable by the tool (e.g. `two-phase-tmle-small`); need adapters or stay
   in the re-run.
 
 All of S1 and S2 are already in the re-run set; routing them gives each an owner for the
 stale evidence on main and for the label fix before the run.
+
+## Tool follow-ups (before the final replay; need a review)
+
+- Wall-time columns (`seconds`, `record_seconds`, `read_seconds`) are compared as results and
+  send `drtmle-one-wrong`, `inverse-weight-calibration`, `longitudinal-calibration`,
+  `survival-calibration-continuous`, `band-t-reference` and `cumulative-bound-rate` to the
+  re-run. They should be excluded by a declared list, with the review confirming each is timing.
+- About 20 studies are unscreenable only because an extra file aggregates over all replicates
+  ("not comparable at K"). Either rebuild those extras from the replayed replicates, or accept
+  that they re-run.
