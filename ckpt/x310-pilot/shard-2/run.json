@@ -1,0 +1,104 @@
+{
+  "plan": "rows/X310/plan.md rev 5, section 5.1",
+  "seed": 20261221310,
+  "n": 500,
+  "draws": 300,
+  "cells": [
+    "tmle:cs",
+    "tmle:ad",
+    "ltmle:cs",
+    "ltmle:ad",
+    "sdr:cs",
+    "sdr:ad",
+    "ipsi:cs",
+    "ipsi:ad",
+    "blip:cs",
+    "blip:ad"
+  ],
+  "shard": "2/3",
+  "smoke": false,
+  "fits": [
+    [
+      "k10",
+      10,
+      0,
+      1
+    ],
+    [
+      "k10",
+      10,
+      1,
+      1
+    ],
+    [
+      "k5",
+      5,
+      0,
+      1
+    ],
+    [
+      "k5",
+      5,
+      1,
+      1
+    ],
+    [
+      "k2",
+      2,
+      0,
+      1
+    ],
+    [
+      "k2",
+      2,
+      1,
+      1
+    ],
+    [
+      "k2",
+      2,
+      2,
+      1
+    ],
+    [
+      "k2",
+      2,
+      3,
+      1
+    ],
+    [
+      "k2",
+      2,
+      4,
+      1
+    ]
+  ],
+  "r11": {
+    "fit": [
+      "k2r11",
+      2,
+      0,
+      11
+    ],
+    "draws": 20
+  },
+  "environment": {
+    "cleverly_commit": "fbfcb13694e7ea7b97a41133b30e1a111b7b2ddd",
+    "cleverly_tree_clean": true,
+    "cleverly_file": "/home/user/cleverly-tmle/src/cleverly/__init__.py",
+    "versions": {
+      "python": "3.13.14",
+      "cleverly": "0.2.11",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.1"
+    },
+    "nproc": 4,
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  }
+}
