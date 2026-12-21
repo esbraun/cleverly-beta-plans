@@ -2,11 +2,9 @@
 
 ## Current state
 
-Library PR #1233 still at 5ffb24d4bb4. Fix ready on `audit/x185-workers` @ fcc4b2ba633 and local audit/x185. Plans `audit/x185` @ f672215dcc53 before review. Worker startup peak now included, fit growth independently checked. Fresh review clean. On Linux all 18 tests passed on both 3.11 and 3.13. On Windows 14 passed, four Linux-only checks skipped. Ruff, typecheck, prose, docs-impact and diff checks green. Monitor first CI for other failures to batch, update PR body and push audit/x185. Require green full CI on new head, then admin merge, post-merge verification and close.
+Library `audit/x185` @ fcc4b2ba633, PR #1233. Plans `audit/x185` @ 302c34c015c5 before CI update. The initial PR worker failure was the only independent red. The reviewed fix from audit/x185-workers is now included. The new head runs full CI 50820245452, verification 50820245527 and docs impact 50820245529. Check live GitHub results; merge only on finished green, verify main, cancel leftover PR runs and archive.
+Linux 3.11 and 3.13 passed 18 worker tests each, Windows 14 plus four /proc skips. Earlier full Windows suite at 5ffb24d4bb4 and all other gates passed. The only subsequent edit is that Linux worker test, independently reviewed in worker-review-2.md. Ruff, formatting, types, prose and docs impact rechecked on fcc4b2ba633. No user decision, local run or study outstanding.
 Scratch: /home/esbraun/x185-py311
-All local gates passed including the Windows fast suite (81,692 passed, 2,827 skipped, 11 xfailed, %TEMP%/X185-fast2.log) and nox docs. The reviews and final body are in this directory. Monitor PR and full workflow_dispatch on the head, verification and docs impact. Merge only after all applicable jobs finish green. Check post-merge CI, cancel leftover PR runs, notify coordinator and archive. No study, user decision or local job outstanding.
-Previous failures were corrected on targeted runs. Windows and Linux passed all 281 numerical module tests each. Four-worker memory tests passed 167. Earlier portability checks passed 107 on Windows and 108 on Linux including SIGKILL, plus 260 surface checks on Windows. Rerun the allocation and mutation witnesses from the library root with its Python and the two check_*.py scripts here. No registered study change. All independent reviews clean. Ruff, types, prose, docs impact (five reviewed waivers), diff checks passed.
-
 Scratch: %TEMP%/X185alloc
 Scratch: %TEMP%/X185oracle
 Scratch: /home/esbraun/x185-verify
@@ -40,4 +38,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Push reviewed fix.
+Next step: Check full CI.
