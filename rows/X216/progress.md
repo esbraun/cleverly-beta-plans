@@ -2,13 +2,22 @@
 
 ## Current state
 
-State: Independent review cleared after one minor constructor correction. Final docs impact passed. Integrated tests and docs checks continue.
+State: Implementation and docs independently reviewed. The three edited modules passed 151 tests and separate integration runs passed 2,691. All static, prose, docs and impact checks passed. Waiting for the local fast suite.
 Branches: TMLE `audit/x216` @ 8c56abdf06c pushed. Plans audit/x216.
 Open PRs: No library PR.
 Running jobs: Windows fast suite queued behind X207 PID 19064 and X199. This row owns session 68098 PID 15364. See handoffs/X216.md. No studies.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees.
 Open decisions: None pending Eric.
-Next step: Verify integrated gates and monitor the queued Windows fast suite. See handoffs/X216.md.
+Next step: Monitor session 68098 and verify the local gate before opening the library PR.
+
+## Integrated verification
+
+At bc61228c6f7 with only a subsequent docs edit to 8c56abdf06c. Run .venv/Scripts/python.exe -m pytest -q -n 0 --tb=short -rfE --durations=12 on these paths (brace notation, native pools set to one).
+
+- tests/unit/test_{point_density_learner_support,support_rows,shift_fit,sweep_coverage,plotting_result_matrix}.py passed 2,372 with 84 warnings in 560.63 s.
+- tests/unit/test_{support_key,support_review_fixes,support_surfaces,support_label,support_classify_cache,support_row_citations,mtp_declared_support,serialization,band_defaults,test_tiers}.py and tests/unit/test_band_reference.py::TestTheSupport passed 319 with 78 warnings in 60.74 s.
+- Logs in .venv/x216-integration. No tier or timing exemptions needed.
+- ruff check . and ruff format --check . passed. mypy passed 367 source files. python -m tests.prose matched the ledger, 24 unrelated accepted findings. nox -s docs and nox -R -s docs passed, corrected constructors present in rendered HTML. python -m tests.docs_impact --worktree --body-file ../cleverly-beta-plans-x216/rows/X216/pr-body.md passed. See .venv/x216-check.
 
 ## Review
 
