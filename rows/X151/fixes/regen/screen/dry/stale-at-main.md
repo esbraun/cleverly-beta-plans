@@ -15,7 +15,8 @@ So the committed records were not regenerated when `interval_scale` (`range_logi
 `skew_t`) shipped. The `canonical-ltmle` record was written by cleverly 0.1.2 (c283b55d), and
 no row of `tests/canonical/reruns-pending.md` or `provenance-revisions.md` covers it.
 
-Second defect, which the re-run would carry: 118 study modules under `tests/studies/` write
+Not a defect (settled by the owner thread, cleverly-tmle #1232): `inference_scale` names the
+SE scale, so the literal is correct. Original note: 118 study modules under `tests/studies/` write
 `"inference_scale": "identity"` as a literal, while `estimate.ci` is now formed on
 `estimate.interval_scale`. A regenerated row would label a logit interval "identity". The column
 should be read from `estimate.interval_scale` (and `inference_estimate` checked against it)
