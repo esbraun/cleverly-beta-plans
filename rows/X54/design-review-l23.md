@@ -283,3 +283,233 @@ refusals separately from interval failures, so a floor raised only by them can b
 | n2 duplicate t = 1 levels | Kept as their own cells (plan 5.9); they cost sizing only. |
 | n3 continuous designs in S-l3 | Probe: `msm=` composes with a node `Shift`, so S-l3 now covers them with the five-term shift model (plan 5.3's condition, 5.9). |
 | n4 one-draw z of 4 | Noted; the pilot's moments read it. |
+
+## Re-review of the remediation (Opus, 2026-12-21)
+
+Reviewed: cleverly-tmle at `bf7e132d9f3` (the four fix commits after `a55df93f`); plan rev 7.3
+section 5.9. **The fix commits are not on the remote.** `origin/claude/x54-l23-code` is still
+`a55df93f`, and `bf7e132d9f3` exists only in the local clone at `/home/user/cleverly-tmle`, so
+the branch must be pushed before a pilot runner can check it out. Probes ran on one core with
+`PYTHONPATH=.`, on the `probe` stream or ad hoc seeds. The scripts are in `/tmp/rr/` and are not
+committed.
+
+### Verdict: fix first
+
+There is one new blocker, R1. It predates the remediation: it sits in `compose_always`, which
+became `compose`. Neither the first review nor test 14 caught it. It loses whole fits the way B3
+did. There is also one major, R2, which concerns S-l3 availability and needs a declaration, not
+a code change. Every other fix is correct. Once R1 is fixed with its test, the pilot may run
+without a further re-review.
+
+### What checks out
+
+- **B1.** `key_rows` draws with `spec.seed`. S-l2's failure records use the default
+  `SEED = 20261230`, and S-l3's records pass `study.SEED = 20261232`. Both match the draws.
+- **B2.** `agrees()` removes exactly the zero-by-construction set. That set is `rule` and `first`
+  against `always` at $t = 1$, on the curve designs with $K \ge 2$, for each cause: 24 + 12 = 36
+  estimates. No other declared pair agrees:
+  - At $t \ge 2$, `rule` is history-dependent (`None`), and `first` assigns 0 at node 2.
+  - On the end designs the only horizon is $K$, so the pairs differ at node 2. With $K = 1$, the
+    `rule` (`W1 > 0`) and `adverse` rules are not constant, and `first` does not exist.
+  - `stochastic` and `middle` never agree with `always`.
+
+  A probe of 12 cross-fitted estimated draws of `k3_l3_censored_survival` at J4 found no
+  zero-SE reading.
+- **B3.** The `reference=None` refit is correct. `LTMLE._reference` takes `regimens[0]`. With
+  `never` dropped, that is `always`, so the fit reports every `X vs always` itself and
+  `fit_rows` takes the package's estimate. `compose` only runs while `never` is still the
+  reference, so its base is always `always`. Its generalisation to another base is therefore
+  never exercised, and it would be correct if it were. The kind and follow share come from the
+  package's own `contrast_kind` on the same fits.
+
+  The regex is not too broad. It sits behind `except LongitudinalError`, and `DataError` is not a
+  subclass of `LongitudinalError`. It needs "no unit", and its match must be a regimen of the
+  current fit. The only `LongitudinalError`s that say "no unit" are the three refusals at
+  `sequential.py:3760` and `:3791-3796`, and each names its regimen first. The missing-level
+  refusal (`sequential.py:1456`) does not say "no unit", so it still loses the fit, which is
+  correct. `_unidentified_message` says "No unit", capitalised, raises `DataError`, and cannot
+  fire with the known mechanism's positive probabilities. On `k3_l3_censored_competing` J4
+  cross-fitted known, 3 of 15 draws refused `never` and kept every other regimen.
+- **B4.** `ParametricMultinomialLogit` works in the package's protocol, checked with sklearn
+  1.9.1:
+  - `clone` and `get_params` return `{C, max_iter}`, and the clone keeps the class.
+  - `nuisance_class` reads `"parametric"` through the class marker. The exact-class rule would
+    not have matched a subclass.
+  - A binary node goes through `predict_mean`, which reads column 1. A three-level node goes
+    through `predict_probabilities`, which maps columns by `classes_`.
+  - A separated binary and a separated three-level target both fit.
+
+  In 12 draws of `k3_l3_censored_survival` at J4 cross-fitted estimated, no fit was lost to the
+  learner. The first review's GLM lost 17 of 40 there. The cost is that near-separated fits now
+  reach `g_bounds = 1e-8`: 48 reference rows of those 12 draws have SE > 1. That is the honest
+  MLE limit, and it shows up as interval width, not as a loss.
+- **M1.** `draw_follow` equals the package's `_follow` to 0 on 18 draws. The draws cover
+  `k3_l3_censored_competing`, `k1_l2_censored_end`, `k1_l3_none_end`, `k3_l2_censored_end`,
+  `k2_l2_censored_survival` and `k3_l2_none_competing`, cross-fitted known, J8, with dropped
+  regimens. The frame already blanks treatment after an event, which `_reached` removes
+  separately. The shift ratio is $|\delta|_{\max}/\min_k \mathrm{sd}(A_k)$ over the rows that
+  reach node $k$, with `ddof=1`. Since $\delta$ is the same at every node, that equals
+  $\max_k |\delta_k|/\mathrm{sd}(A_k)$. It matches the point convention
+  (`estimators/_estimand_kinds.py:162`). The package has no longitudinal policy ratio yet, so
+  there is nothing to test it against. When the package gains one, it must use this definition.
+  The per-configuration timing in `key.csv`, the timing of lost fits and the pilot policy kinds
+  are present.
+- **m5.** The package maps the known learner's columns by `classes_`
+  (`learners/_fitting.py:821-827`), so declared classes keep the law's probabilities. A class
+  missing from a fold is never reached with the learner. At three levels the fold refuses first
+  (`sequential.py:1456`, which loses the fit for both mechanisms). At two levels a single-class
+  fold is predicted as its constant before the learner is called. The docstring note that the
+  first review asked for, that such folds take the empirical constant, is still missing (n-a
+  below).
+- **m6.** S-l3 records `msm_<link>` at 5 terms on the end designs, the continuous ones included,
+  and at 6 on the curves. That equals `estimator.py:6390-6393`, and probes on
+  `k2_lc_censored_end` J6 and `k1_lc_none_end` J4 read `msm_<link>` on every configuration.
+- **Item 6, continuous S-l3.** The working model is identified: three shifts give full rank in
+  $(1, \delta, \delta^2)$, and $W_1$ and $W_1\delta$ are independent. `_continuous_grid`
+  matches the law: the shifted natural dose, $L_2$ on the shifted $s_1$, no censoring under the
+  regimen, and the latent at mean zero. An independent Monte Carlo check drew counterfactuals at
+  6,000 clusters × 40 rows per shift and fitted the identity and logit GLM with cluster-robust
+  SEs. It reproduces `coefficient_truths` on both continuous designs with |z| ≤ 2.13. The level
+  truths agree within 0.003.
+
+### Blocker
+
+#### R1. `compose` refuses when the two levels carry different statuses, and the whole fit is lost
+
+`compose` builds a composed contrast with `result.contrast(...)`, which runs
+`inference_status` (`inference/results.py:216-222`). That function refuses a selection whose
+fit-level statuses differ. After the restamp, one level can read
+`no_cluster_variance_plugin` when its own follow arms span fewer than 3 clusters, while the
+other reads `few_cluster_plugin`. Then `compose` raises `ValueError`, and `fit_rows` has no
+handler. `key_rows` records **a lost fit for every cell of every regimen and kind** of that
+configuration on that draw.
+
+The package does not refuse here. `_estimates` (`estimator.py:5636-5710`) builds each contrast
+from the levels' fit-level statuses (`_parameter_status(inference, read)`), not from their
+restamped statuses, and then restamps the contrast with its own arms. On the failing draws, a
+`reference="always"` fit reports every one of these contrasts. Some come back as
+`no_cluster_variance_plugin` (withheld) and the rest as `few_cluster_plugin` with finite df.
+
+Measured with `/tmp/rr/mixed.py` and `/tmp/rr/lost.py`, `unequal40`:
+
+| design, J, configuration | whole fits lost to R1 |
+| --- | --- |
+| `k3_l2_censored_survival`, 6, in-sample known | 2/15 |
+| `k3_l2_censored_survival`, 6, in-sample estimated | 2/15 |
+| `k3_l3_censored_survival`, 4, cross-fitted estimated | 2/12 |
+| `k3_l3_censored_competing` 4 CF known; `k3_l3_censored_survival` 10 CF estimated; `k2_l3_censored_end` 4 CF known; `k3_l2_censored_competing` 6 CF estimated | 0 |
+
+Draws to reproduce: `k3_l2_censored_survival`, J6, `unequal40`, in-sample known,
+`draw_seed(name, "unequal40", 6, r, "probe", 4242)` with r = 9 and 10. On r = 9 the levels are
+`first @ t=3` (no cluster variance) and `always @ t=3`. On r = 10 they are `rule @ t=3` and
+`always @ t=3` (no cluster variance).
+
+This loss is like B3's, and it does the same damage. It raises the lost share of every kind on
+the deep curve designs at the small counts, including `contrast_always_never` and the levels,
+because one composed contrast cannot be built. Test 14 and the B3 test only use draws on which
+the statuses agree.
+
+**Fix.** Build the composed contrast as `_estimates` does. Give both level estimates the fit's
+status for the composition, for example with `dataclasses.replace(level, inference=<the fit-level
+status the package reads>)`, keeping any parameter status of `PARAMETER_STATUSES`. Then compose,
+and restamp with the contrast's own reference, as `compose` already does. The alternative is to
+call the package's contrast builder directly. Extend test 14 with one of the draws above, and
+compare psi, SE, df and trigger with the `reference="always"` fit. That test is the witness: it
+fails on today's code. If the owner prefers a stopgap, `fit_rows` should at least catch the
+refusal for each composed estimate and record a lost draw of that one cell. That still
+mis-scores the cell, since the package reports it, so it is not acceptable for the pilot.
+
+### Major
+
+#### R2. S-l3 loses most curve-design fits to a package refusal that is not declared
+
+`msm=` refuses the whole fit with a `CapabilityError` when every follower of a regimen holds one
+outcome value at a node: "every follower of regimen(s) [...] holds one outcome value, 0 or 1, at
+time t ... Fit without msm=" (`longitudinal/msm.py:692`). On a curve design with
+$K = 3$, few rows reach node 3 still following `middle`, `never` or `rule`, and those rows often
+have no event of a cause. Measured with `/tmp/rr/msmlost.py`, in-sample known identity on the
+S-l3 seed, `probe` stream, `unequal40`:
+
+| design, J | lost to this refusal |
+| --- | --- |
+| `k3_l3_none_competing`, 10 | 20/20 |
+| `k3_l2_censored_survival`, 6 | 13/20 (and 1 unfollowed) |
+| `k3_l2_censored_survival`, 10 | 9/20 |
+| `k2_l2_none_survival`, 6 | 6/20 |
+| `k3_l2_censored_end`, 6 | 1/20 |
+
+A rough count for `k3_l3_*_competing` at 39 clusters gives about 20 `middle` followers still at
+risk at node 3, each with a cause-specific event probability near 0.1. The fit then refuses on
+roughly 10% of draws, far above the failure bound of 0.01.
+
+This does not make the pilot's numbers wrong. The refusal is the package's real behaviour, the
+5.4 row "a design or kind whose cells lose more than the failure bound at 39" gives entry 40, and
+5.5's `below floor (availability)` reading names it. But nothing in 5.3, 5.9 or `diag/` declares
+it. It means S-l3's curve keys will mostly read entry 40 by availability, and a large part of
+S-l3's 3,200 CPU-h property budget would go to fits that refuse.
+
+**Fix (plan, before the pilot is read).** Add an S-l3 bullet to 5.9 that names the refusal and
+its expected effect. The pilot must tabulate S-l3's lost fits by cause, separating this refusal
+from unfollowed regimens and other errors, per design and count. Declare now that a design
+whose pilot loss at 39 clusters is clearly above the bound has its property run cut to what the
+availability reading needs, so the budget is re-estimated from the pilot. Whether to report
+`msm=` horizons or regimens that the followers support is a separate estimand, and it is not in
+scope.
+
+### Minors and nits
+
+- **R3 (minor), test 14's B1 witness.** `test_each_study_draws_from_its_own_seed` collects `seen`
+  for each spec and never asserts on it. The other asserts compare two `law.draw` calls with
+  different seeds, and those would pass even if `key_rows` ignored `spec.seed`. Assert that the
+  two specs' `t_reference` estimates differ. Better, assert that the key's frame equals
+  `law.draw(..., draw_seed(..., spec.seed))`. B1 also asked for a check that the four seeds
+  differ from every registered study's seeds, and none was added.
+- **R4 (minor), the step pilot's seeds.** `--latent step` does not change the draw seed or the
+  cell names, and the failure record does not carry the latent. If the step pilot runs on
+  `--stream pilot`, it reuses the scaled pilot's draws, with the same signs and rows, and writes
+  the same cell names. A replay from a failure record with the default latent would not
+  reproduce the draw. Refuse `latent="step"` on any stream but `step` in `run_shard`, or put the
+  latent into `draw_seed`'s labels.
+- **R5 (minor), the adverse-rule clause.** Posterior probability ≥ 0.5 on a share above 0.01 is
+  the Jeffreys posterior median. With 400 draws that is about 4 or more losses, which is the
+  same point-estimate rule that m3 called a coin flip near the bound. It is declared before the
+  pilot, which was the main ask. If the owner wants the rule to resist noise, use a one-sided
+  level such as 0.8 or 0.9. Otherwise say in 5.9 that the median rule is intended.
+- **n-a.** The m5 docstring note is missing. State in `PanelKnownMechanism` that a fold holding a
+  single censoring or binary-treatment class takes the package's empirical constant, not the
+  law's probability.
+- **n-b.** The S-l3 `package_kind` is recomputed from `KIND_RANGES`, so it cannot disagree with
+  the declared kind. Read it from the fit instead: `msm_<link>` unless the estimate's
+  `floor_reason` is "outside the measured magnitudes".
+
+### Disposition of the first review's findings
+
+| finding | re-review |
+| --- | --- |
+| B1 | correct; the test is weak (R3) |
+| B2 | correct and complete; the removed set is exactly the 36 zero-by-construction estimates |
+| B3 | correct; `compose` is only reached with base `always`; the regex is not too broad |
+| B4 | correct for binary and three-level nodes; parametric; clone-safe |
+| M1 | correct; `draw_follow` equals the package on six designs; the ratio is as 1.2 item 3 |
+| m1, m2 | tests present |
+| m3 | declared; it is a median rule (R5) |
+| m4 | present; stream not enforced (R4) |
+| m5 | correct; docstring note missing (n-a) |
+| m6 | correct; recomputed rather than read (n-b) |
+| m7 | 5.9 present; add R2 |
+| n3 | continuous S-l3 truths verified independently |
+| new | **R1 blocker**, R2 major |
+
+### Remediation of the re-review (row thread, cleverly-tmle `claude/x54-l23-code` at `109b7231`)
+
+| finding | disposition |
+| --- | --- |
+| R1 mixed-status composition | Fixed: `compose` calls the package's own `_estimates` again on the fit's recorded arguments with `always` as the reference. New test on the two witness draws (r = 9, 10) checks status, psi, trigger, SE and df against the `reference="always"` fit; the probe now reads 15/15 and 12/12 fits ok. Plan 5.9. |
+| R2 S-l3 curve availability | Declared in plan 5.9: shipped behaviour, floors go to 40 by availability; the pilot tabulates lost fits; the looks stop a configuration once availability is decided red. |
+| R3 seed test | Fixed: the runner's S-l3 estimates equal a direct fit of the S-l3-seeded draw and differ from the S-l2-seeded one; no other study module declares any of the four seeds. |
+| R4 step latent stream | Fixed: `run_shard` refuses a step latent off the `step` stream and the `step` stream on the scaled latent (test). |
+| R5 adverse removal level | Plan 5.9: posterior probability at least 0.9. |
+| n-a | Docstring added to `PanelKnownMechanism`. |
+| n-b | S-l3 reads the package kind from the coefficient's floor reason. |
+
+The re-review said the pilot may run once R1 is fixed with its test, without a further re-review.

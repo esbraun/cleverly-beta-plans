@@ -1847,8 +1847,20 @@ Each is declared here, before the pilot.
   The draw is refitted without that regimen. Each estimate does not read the other regimens
   (tested exactly), so only the cells that read the refused regimen lose the draw. When the
   refused regimen is the reference, the refit takes `reference=None` and the declared contrasts
-  are composed from the levels, as test 14 checks. **S-l3**: a refusal loses the whole fit,
+  are not reported by the fit and are rebuilt by the package's own contrast builder, called
+  again on the fit's recorded arguments with `always` as the reference, so levels whose
+  restamped statuses differ compose exactly as a `reference="always"` fit reports them
+  (re-review R1; test 14 with its witness draws). **S-l3**: a refusal loses the whole fit,
   because dropping a regimen changes the projection.
+- **S-l3 availability on the curve designs** (re-review R2). `msm=` also refuses a whole fit
+  when every follower of a regimen has one outcome value at a node: 20/20 fits on
+  `k3_l3_none_competing` at 10 clusters, about half on `k3_l2_censored_survival` at 6 and 10,
+  and on a rough projection near 10% still at 39. This is the shipped behaviour, so those
+  configurations' floors go to 40 by availability, which is a correct reading. The pilot
+  tabulates lost fits by design, count and error class (`property-lost.csv`). In the property
+  run, the looks of 5.8 stop such a configuration at the first look at which its availability
+  clause is decided red (from 3,000 draws), rather than spending its full sequence on fits that
+  refuse; the design test prices S-l3 with the pilot's lost shares.
 - **Declared pairs.** A contrast of two plans that assign the same level at every node through
   its horizon is identically 0 with standard error 0. On the curve designs these are `rule` and
   `first` against `always` at $t = 1$: 5,184 cells that would read red by construction. They
@@ -1868,8 +1880,10 @@ Each is declared here, before the pilot.
 - **Removing the adverse rule** (5.2, "What the pilot must show"), stated as a probability. On a
   design and family, the adverse rule leaves the rule kinds when, at 39 clusters, the Jeffreys
   posterior of its cells' lost-plus-withheld share, from the pilot's 400 draws, puts probability
-  at least 0.5 on a share above the failure bound 0.01. The design test reports that probability
-  per design, so a design near the bound is visible.
+  at least 0.9 on a share above the failure bound 0.01. A median rule (0.5) would decide on the
+  point estimate, a coin flip at the bound (re-review R5); at 0.9 the rule is removed only on
+  evidence, and a kept rule's availability is then the property run's to read. The design test
+  reports that probability per design, so a design near the bound is visible.
 - **Clause-1 step pilot.** The runner takes `--latent step` on the `step` stream. It runs only
   for a kind and size type that the design test finds unlicensed.
 - **Seeds.** S-l2 20261230 and 20261231; S-l3 20261232 and 20261233. Each study draws from
