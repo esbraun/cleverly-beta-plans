@@ -682,6 +682,8 @@ under `tests/canonical/sparse_arm_support/`, which clears
 `test_the_committed_record_passes_every_gate_at_the_library_pins`.
 
 On two Claude Cloud runners (8 cores), the same work takes about 14-17 h of wall time.
+`cloud-runner-brief.md` is an equivalent route: the same four shards at `0d99f070`, two a runner,
+pushed to the same branches, so it gives the identical registered record.
 
 ## 9. Implementation notes
 
