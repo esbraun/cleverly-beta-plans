@@ -4,9 +4,9 @@ Align missing keys even when the first successful refit lacks a target. Report f
 
 The registered full_refit_bootstrap, known_mechanism and projection_compositions studies have fixed refit keys. Their numerical outputs and verdicts do not depend on the new reporting labels. No regeneration or artifact edit is needed. Restoring missing keys can change available results for callers with varying keys.
 
-Shared checks now isolate the interval kind and parent at 200 draws, mutate the attached support label after qualification, and distinguish requested and failed counts in summary fixtures. The new runtime test uses the every-interpreter tier for study imports. No floor or exemption changed.
+Shared checks now isolate the interval kind and parent at 200 draws, mutate the attached support label after qualification in both the weighted and clustered checks, and distinguish requested and failed counts in summary fixtures. The new runtime test uses the every-interpreter tier for study imports. No floor or exemption changed.
 
-Local checks include the 3 and 200 direct and study controls, missing-key and failure cases, aligned derived estimates, plots, evidence settings and documentation tests.
+Local checks include the 3 and 200 direct and study controls, missing-key and failure cases, aligned derived estimates, plots, evidence settings and documentation tests. The clustered module passed 42 tests, the sweep and plot matrix passed 1,653, and the integration, inference, summary and adjacent checks passed 1,105. Ruff, mypy, prose, docs impact and the warnings-as-errors docs build passed.
 
 Docs-waiver: docs/development/pull-requests.md: registering a test in the existing every tier leaves CI jobs and commands unchanged
 Docs-waiver: docs/development/testing-strategy.md: the new test follows the existing rule for runtime tests with study imports

@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Review of 9e9a7e6ceaf clean. Sweep and plot matrix 1653 passed, integration 314 and inference 592 passed. Ruff and mypy passed. Checking an additional clustered mutation.
-- Branches: TMLE `audit/x207` @ 9e9a7e6ceaf pushed. Plans audit/x207 via PRs.
+- State: Cluster mutation fixed and independently cleared. Module 42 passed, integrated checks 1105 passed, sweep and plot matrix 1653 passed. Ruff, mypy, prose, docs impact and nox docs passed.
+- Branches: TMLE `audit/x207` @ 654fd89979e pushed. Plans audit/x207 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Local nox -s docs session 95757, .venv/x207-nox.log. Verification logs in .venv/x207-verify. No study queued.
+- Running jobs: Local fast suite queued behind X199 PID 20232, session 88858 PID 19064 on Windows. See handoffs/X207.md. No study queued.
 - Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees, including .venv/x207-core (cache cleanup denied). %TEMP%/x207-repro holds the probe helper and cloudpickle. Cleanup denied, do not retry.
 - Open decisions: None pending Eric.
-- Next step: Check clustered mutation and docs build, then queue local fast suite behind X186 and X199 before the PR.
+- Next step: Monitor session 88858 behind X199, then verify results and finalize the PR body.
 
 ## Reproduction
 
