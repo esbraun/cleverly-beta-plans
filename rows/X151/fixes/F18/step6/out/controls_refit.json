@@ -1,0 +1,34 @@
+{
+ "att_weight": {
+  "cell": "mix6_noid",
+  "coverage": 0.8770642201834863,
+  "est": "att",
+  "expected_registered": 3270.0,
+  "labelled_share_mutated": 0.028333333333333332,
+  "labelled_share_shipped": 0.9366666666666666,
+  "lower99": 0.836578731947829,
+  "n": 545,
+  "p_fire_registered": 0.999989069106083
+ },
+ "errors": [],
+ "n_errors": 0,
+ "reps": 600,
+ "weights_ignored": {
+  "cell": "C4",
+  "est": "ey1",
+  "fires": true,
+  "median_width_ratio": 1.0937802470931015,
+  "share_drop": 0.7916666666666666
+ },
+ "wrong_arm": {
+  "cell": "L0.02_id",
+  "coverage": 0.9439252336448598,
+  "est": "ey1",
+  "expected_registered": 1854.6666666666667,
+  "labelled_share_mutated": 0.0016666666666666668,
+  "labelled_share_shipped": 0.17833333333333334,
+  "lower99": 0.8601433589688782,
+  "n": 107,
+  "p_fire_registered": 0.3926322137334455
+ }
+}
