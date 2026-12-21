@@ -2,11 +2,32 @@
 
 ## Current state
 
-Claimed EFA-001 on 2026-12-20. Library branch `audit/x185` @ e42b72ba6b8.
-Plans branch `audit/x185` starts at ce03dfb96f11. X184 remains separately owned.
+Plan rev 1 proposes experimental interval support and a tail warning.
+Review against the main commit of plans PR #1801. No coverage repair is claimed.
+Plans branch `audit/x185` @ 4ce2138b70b7 (plan commit).
 
-## Handoff
+Reproduced EFA-001 on library `audit/x185` @ e42b72ba6b8 (main).
+Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
 
-Reproduce against the existing audit cells 0, 1 and 10 and a sample without
-a treated shock. Trace the support decision and interval correction before planning.
-No studies running or queued. No user decision pending.
+## Reproduction
+
+Read external-review/external-follow-up-audit/probes/E/main-{0,1,10}.json.
+Coverage out of 500 was 478 Gaussian, 370 lognormal and 320 rare costs.
+All carried support. None of the 180 samples without a treated shock covered +0.25.
+
+Single regression witnesses using stress.fit(20261219, cell, rep) on main
+
+| Cell, rep | Estimate | 95% interval |
+| --- | --- | --- |
+| 0, 0 | 0.255582 | [0.246553, 0.264620] |
+| 1, 4 | -0.324767 | [-0.489481, -0.120827] |
+| 10, 0 | -0.748260 | [-0.756970, -0.739552] |
+
+All three returned T01.continuous support without inference warnings or limits.
+The last has no treated shock and empirical curve skew -0.022.
+The skew correction (inference/influence.py:2080-2096) cannot see the absent cost.
+The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
+was fitted without declared bounds. The key (_support_rows.py:72,342)
+also matches unbounded costs. No coverage experiment was rerun.
+
+Next step: Review rev 1 on plans main.
