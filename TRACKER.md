@@ -68,7 +68,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | ---: | --- | --- | --- | --- |
 | S1.3 | X186 | EFA-002 · Binary TMLE logistic bound | [acceptance checks](rows/X186/scope.md#acceptance-criteria) and merge | audit/x186 |
 | S1.4 | X199 | EFA-016 · Preserve blip identification checks under recoding | [acceptance checks](rows/X199/scope.md#acceptance-criteria) and merge | audit/x199 |
-| S1.5 | X207 | EFA-024 · Check percentile interval support against usable refits | [acceptance checks](rows/X207/scope.md#acceptance-criteria) and merge | none |
+| S1.5 | X207 | EFA-024 · Check percentile interval support against usable refits | [acceptance checks](rows/X207/scope.md#acceptance-criteria) and merge | audit/x207 |
 | S2.1 | X187 | EFA-003 · Make clustered point inference invariant to arm labels | [acceptance checks](rows/X187/scope.md#acceptance-criteria) and merge | none |
 | S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance checks](rows/X188/scope.md#acceptance-criteria) and merge | none |
 | S2.3 | X189 | EFA-005 · Correct the omitted-variable benchmark denominator | [acceptance checks](rows/X189/scope.md#acceptance-criteria) and merge | none |
@@ -169,7 +169,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 187 | X204 [Report dose band status in plot notes](rows/X204/scope.md) | S3 EFA-021 fix queued | none | Compare supported points with an experimental simultaneous band. |
 | 188 | X205 [Keep dose band support with exported bounds](rows/X205/scope.md) | S3 EFA-022 fix queued | none | Round-trip a mixed-support dose table without the fit object. |
 | 189 | X206 [Attribute dose band evidence to the joint calibration cell](rows/X206/scope.md) | S3 EFA-023 fix queued | none | Trace the joint coverage property to its declared law and sample size. |
-| 190 | X207 [Condition percentile bootstrap support on usable refits](rows/X207/scope.md) | S1 EFA-024 fix queued | none | Compare three and 200 successful refits on the registered binary ATE law. |
+| 190 | X207 [Condition percentile bootstrap support on usable refits](rows/X207/scope.md) | S1 EFA-024 reproduction | audit/x207 | Compare 3 and 200 usable refits. |
 | 191 | X208 [Show effect size and absolute tolerance beside the survival verdict](rows/X208/scope.md) | S3 EFA-025 docs queued | none | Trace the held survival relapse contrast at visit four through both gates. |
 | 192 | X209 [Correct unused calibration claims on four survival pages](rows/X209/scope.md) | S3 EFA-026 docs queued | none | Compare the measured-value notes with the active rule on the weighted time-five row. |
 | 193 | X210 [Check that the joint band control can distinguish zero gain](rows/X210/scope.md) | S3 EFA-027 fix queued | none | Substitute the band coverage record for its pointwise control. |
@@ -307,3 +307,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-21: X186 6357 passed.
 - 2026-12-21: X199 2066 complete, review clear.
 - 2026-12-21: X199 suite queued.
+- 2026-12-21: X207 claimed.
