@@ -15,10 +15,11 @@
   fixed (R1 composition through the package's builder, R3, R4, R5, n-a, n-b; R2 declared). The
   re-review cleared the pilot once R1 was fixed with its test, which it is.
 - Timing (5.6): pilots now; declaration and property runs after X187, X151 F5 0.2.12 and X238.
-- Next: the pilot runner brief (about 105 + 242 CPU-h at 400 draws) to the coordinator for
-  Sonnet runners, then the sequential driver (5.8, test 18) and the pilot-reading design test
-  while the pilots run.
-- No runs in flight. Open decisions: none.
+- Pilot brief `pilot-l23-brief.md`: eight Sonnet runners (A to C S-l2, D to H S-l3), about
+  120 + 180-250 CPU-h, raw outputs on plans branches `claude/x54-l23-pilot-<letter>` (not
+  merged). Asked the coordinator for the runners. While they run: the sequential driver (5.8,
+  test 18) and the pilot-reading design test.
+- Open decisions: none.
 
 One dated entry per step, newest last.
 
@@ -118,3 +119,4 @@ One dated entry per step, newest last.
 - 2026-12-22 01:0x: step 6: `fit_draw` refits without an unfollowed regimen (`1868f8ae`).
 - 2026-12-21 22:4x: step 6 for the pilots done on `claude/x54-l23-code` (`a55df93f`): S-l2 cells, truths, composed `always` contrasts (test 14), continuous shifts, `SeparationTolerantLogit` for estimated censoring (`diag/l-step6`), the shared shard runner; S-l3 module and truths. Opus design review next.
 - 2026-12-21 late: step 6 done (`109b7231`); design review of the pilots and its re-review remediated (`design-review-l23.md`); plan rev 7.3 adds 5.9. S-l3 now covers the two continuous designs (`msm=` composes with a node `Shift`). Pilot brief next.
+- 2026-12-21 late: pilot runner brief written (`pilot-l23-brief.md`; CLI smoke on both studies passed, rates measured S-l2 about 1.2x and S-l3 about 0.7x the planning rates); coordinator asked for eight runners.
