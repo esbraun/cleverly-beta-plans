@@ -90,3 +90,12 @@ All margins gave 0.05. Point ATE positive only, 0.0. End-of-study ATE and mean e
 positive and shrunken control, 7.5e-06. Survival risks and RMST positive,
 0.0025162500000000003. Both in-sample projection groups positive across all terms,
 0.0. Known-mechanism percentile positive, None.
+
+## Remediation
+
+| Finding | Decision | Plan sections changed |
+| --- | --- | --- |
+| 1 | Adopted | §§3.2, 4, 5. Collect fitted keys from the first draw onward, distinguish absence from failure and verify study inventories before ruling out reruns. |
+| 2 | Adopted | §§1, 3.1, 3.3, 3.5, 4. Attribute input restrictions separately and check derived counts and loss reasons across all reporting surfaces. |
+| 3 | Adopted | §5. Attribute the shrunken controls to the two G01 end-of-study cells only. |
+| 4 | Adopted | §7. Cover both projection rows and the binary ATE example. |
