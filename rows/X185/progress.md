@@ -2,8 +2,8 @@
 
 ## Current state
 
-Staged `audit/x185-workers` @ 235c2b49d6d reproduced and stabilized loky restarts. Linux 3.11 and 3.13 passed the module, but worker-review.md requires charging transient import peaks. Fix and re-review before updating the library PR. Plans `audit/x185` @ e7c3575c4c73 before review. Scratch: /home/esbraun/x185-py311
-Library PR #1233 head `audit/x185` @ 5ffb24d4bb4. Plans `audit/x185` @ 14a6cbb9e2cb before this update. CI run 50805474058 job 156790967847 failed on Linux Python 3.11. A worker shut down during the ATMLE many-row memory test, invalidating /proc sampling. Verify stable import and PID coverage on Linux, independently review the worker tests, preserve every peak bound. Stage fixes on audit/x185-workers before one push to the open PR. Inspect all outstanding current jobs (including full run 50805500570) and require green on the updated head. No study, new library API or user decision.
+Library PR #1233 still at 5ffb24d4bb4. Fix ready on `audit/x185-workers` @ fcc4b2ba633 and local audit/x185. Plans `audit/x185` @ f672215dcc53 before review. Worker startup peak now included, fit growth independently checked. Fresh review clean. On Linux all 18 tests passed on both 3.11 and 3.13. On Windows 14 passed, four Linux-only checks skipped. Ruff, typecheck, prose, docs-impact and diff checks green. Monitor first CI for other failures to batch, update PR body and push audit/x185. Require green full CI on new head, then admin merge, post-merge verification and close.
+Scratch: /home/esbraun/x185-py311
 All local gates passed including the Windows fast suite (81,692 passed, 2,827 skipped, 11 xfailed, %TEMP%/X185-fast2.log) and nox docs. The reviews and final body are in this directory. Monitor PR and full workflow_dispatch on the head, verification and docs impact. Merge only after all applicable jobs finish green. Check post-merge CI, cancel leftover PR runs, notify coordinator and archive. No study, user decision or local job outstanding.
 Previous failures were corrected on targeted runs. Windows and Linux passed all 281 numerical module tests each. Four-worker memory tests passed 167. Earlier portability checks passed 107 on Windows and 108 on Linux including SIGKILL, plus 260 surface checks on Windows. Rerun the allocation and mutation witnesses from the library root with its Python and the two check_*.py scripts here. No registered study change. All independent reviews clean. Ruff, types, prose, docs impact (five reviewed waivers), diff checks passed.
 
@@ -40,4 +40,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Preserve worker peaks.
+Next step: Push reviewed fix.

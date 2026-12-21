@@ -15,3 +15,9 @@ Review of 5ffb24d4bb4..235c2b49d6d only. The sole change is in tests/unit/test_a
 ## Finding
 
 **Major** — tests/unit/test_atmle_parallel.py:262–286. Moving import into ready before resetting worker VmHWM shortens the measurement window in all three tests. Resident package pages still count in full, but any import allocation released before the reset vanishes. Previously a PID-only warmup left package import inside the window. For example, a transient import high of 450 MiB followed by a resting 220 MiB and a solve high of 280 MiB now charges only 280 MiB. The separate worker-base check reads resident memory after import and cannot catch this. Preserve each fresh worker's pre-reset high and charge the larger of that and the final high per PID. Keep the growth assertion against the post-reset baseline using the final reading alone. Verify with a synthetic pre-reset high above a growing final high and a no-growth negative control.
+
+## Remediation
+
+| Finding | Disposition | Verification |
+| --- | --- | --- |
+| 1 | Fixed in fcc4b2ba633 | Store the pre-reset worker highs. Charge the larger of startup and final highs for each PID, after independently checking fit growth. The synthetic high-startup pair charged 930 plus 20 parent. A larger second phase of 1040 still won. Flat fit readings failed despite high startup. The full module passed 18 tests on Linux 3.11 and 3.13. |
