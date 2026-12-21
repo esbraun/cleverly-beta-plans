@@ -3952,6 +3952,30 @@
    "bounded": 120,
    "draws": 120
   },
+  "1794": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1795": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1796": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1797": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1798": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1799": {
+   "bounded": 1000,
+   "draws": 1000
+  },
   "18": {
    "bounded": 18,
    "draws": 200,
@@ -3961,47 +3985,453 @@
    "bounded": 200,
    "draws": 200
   },
+  "1800": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1801": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1802": {
+   "bounded": 360,
+   "draws": 360
+  },
+  "1803": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1804": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1805": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1806": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1807": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1808": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1809": {
+   "bounded": 240,
+   "draws": 240
+  },
   "181": {
    "bounded": 200,
    "draws": 200
+  },
+  "1810": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1811": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1812": {
+   "bounded": 999,
+   "draws": 1000,
+   "helper": 1
+  },
+  "1813": {
+   "bounded": 999,
+   "draws": 1000,
+   "helper": 1
+  },
+  "1814": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1815": {
+   "bounded": 999,
+   "draws": 1000,
+   "helper": 1
+  },
+  "1816": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1817": {
+   "bounded": 999,
+   "draws": 1000,
+   "helper": 1
+  },
+  "1818": {
+   "bounded": 999,
+   "draws": 1000,
+   "helper": 1
+  },
+  "1819": {
+   "bounded": 920,
+   "draws": 920
   },
   "182": {
    "bounded": 147,
    "draws": 200,
    "helper": 53
   },
+  "1820": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1821": {
+   "bounded": 999,
+   "draws": 1000,
+   "helper": 1
+  },
+  "1822": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1823": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1824": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1825": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1826": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1827": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1828": {
+   "bounded": 640,
+   "draws": 640
+  },
+  "1829": {
+   "bounded": 1000,
+   "draws": 1000
+  },
   "183": {
    "bounded": 179,
    "draws": 200,
    "helper": 21
+  },
+  "1830": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1831": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1832": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1833": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1834": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1835": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1836": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1837": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1838": {
+   "bounded": 200,
+   "draws": 200
+  },
+  "1839": {
+   "bounded": 1000,
+   "draws": 1000
   },
   "184": {
    "bounded": 196,
    "draws": 200,
    "helper": 4
   },
+  "1840": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1841": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1842": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1843": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1844": {
+   "bounded": 880,
+   "draws": 880
+  },
+  "1845": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1846": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1847": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1848": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1849": {
+   "bounded": 1000,
+   "draws": 1000
+  },
   "185": {
    "bounded": 198,
    "draws": 200,
    "helper": 2
+  },
+  "1850": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1851": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1852": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1853": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1854": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1855": {
+   "bounded": 80,
+   "draws": 80
+  },
+  "1856": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1857": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1858": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1859": {
+   "bounded": 1000,
+   "draws": 1000
   },
   "186": {
    "bounded": 199,
    "draws": 200,
    "helper": 1
   },
+  "1860": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1861": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1862": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1863": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1864": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1865": {
+   "bounded": 320,
+   "draws": 320
+  },
+  "1866": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1867": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1868": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1869": {
+   "bounded": 1000,
+   "draws": 1000
+  },
   "187": {
    "bounded": 199,
    "draws": 200,
    "helper": 1
   },
+  "1870": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1871": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1872": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1873": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1874": {
+   "bounded": 760,
+   "draws": 760
+  },
+  "1875": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1876": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1877": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1878": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1879": {
+   "bounded": 1000,
+   "draws": 1000
+  },
   "188": {
    "bounded": 200,
    "draws": 200
   },
+  "1880": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1881": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1882": {
+   "bounded": 240,
+   "draws": 240
+  },
+  "1883": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1884": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1885": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1886": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1887": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1888": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1889": {
+   "bounded": 1000,
+   "draws": 1000
+  },
   "189": {
    "bounded": 200,
    "draws": 200
+  },
+  "1890": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1891": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1892": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1893": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1894": {
+   "bounded": 480,
+   "draws": 480
+  },
+  "1895": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1896": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1897": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1898": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1899": {
+   "bounded": 1000,
+   "draws": 1000
   },
   "19": {
    "bounded": 15,
@@ -4012,41 +4442,489 @@
    "bounded": 200,
    "draws": 200
   },
+  "1900": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1901": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1902": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1903": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1904": {
+   "bounded": 640,
+   "draws": 640
+  },
+  "1905": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1906": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1907": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1908": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1909": {
+   "bounded": 1000,
+   "draws": 1000
+  },
   "191": {
    "bounded": 200,
    "draws": 200
+  },
+  "1910": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1911": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1912": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1913": {
+   "bounded": 800,
+   "draws": 800
+  },
+  "1914": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1915": {
+   "bounded": 1200,
+   "capacity": 600,
+   "draws": 600
+  },
+  "1916": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1917": {
+   "bounded": 1200,
+   "draws": 600
+  },
+  "1918": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1919": {
+   "bounded": 1000,
+   "draws": 500
   },
   "192": {
    "bounded": 200,
    "draws": 200
   },
+  "1920": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1921": {
+   "bounded": 600,
+   "capacity": 600,
+   "draws": 600
+  },
+  "1922": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1923": {
+   "bounded": 600,
+   "draws": 600
+  },
+  "1924": {
+   "draws": 1000,
+   "weighted": 2000
+  },
+  "1925": {
+   "draws": 600,
+   "weighted": 1200
+  },
+  "1926": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1927": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1928": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1929": {
+   "bounded": 2000,
+   "draws": 1000
+  },
   "193": {
    "bounded": 200,
    "draws": 200
+  },
+  "1930": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1931": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1932": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1933": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1934": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1935": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1936": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1937": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1938": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1939": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
   },
   "194": {
    "bounded": 200,
    "draws": 200
   },
+  "1940": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1941": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1942": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1943": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1944": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1945": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1946": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1947": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1948": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1949": {
+   "bounded": 1000,
+   "draws": 1000
+  },
   "195": {
    "bounded": 200,
    "draws": 200
+  },
+  "1950": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1951": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1952": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1953": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1954": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1955": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1956": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1957": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1958": {
+   "draws": 1000,
+   "weighted": 2000
+  },
+  "1959": {
+   "draws": 1000,
+   "weighted": 2000
   },
   "196": {
    "bounded": 200,
    "draws": 200
   },
+  "1960": {
+   "draws": 1000,
+   "weighted": 2000
+  },
+  "1961": {
+   "draws": 1000,
+   "weighted": 2000
+  },
+  "1962": {
+   "draws": 1000,
+   "weighted": 2000
+  },
+  "1963": {
+   "draws": 1000,
+   "weighted": 2000
+  },
+  "1964": {
+   "draws": 1000,
+   "weighted": 2000
+  },
+  "1965": {
+   "draws": 1000,
+   "weighted": 2000
+  },
+  "1966": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1967": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1968": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1969": {
+   "bounded": 2000,
+   "draws": 1000
+  },
   "197": {
    "bounded": 200,
    "draws": 200
+  },
+  "1970": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1971": {
+   "bounded": 2000,
+   "draws": 1000
+  },
+  "1972": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1973": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1974": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1975": {
+   "bounded": 1200,
+   "capacity": 3000,
+   "draws": 600
+  },
+  "1976": {
+   "bounded": 1200,
+   "capacity": 3000,
+   "draws": 600
+  },
+  "1977": {
+   "bounded": 1200,
+   "capacity": 3000,
+   "draws": 600
+  },
+  "1978": {
+   "bounded": 1200,
+   "capacity": 3000,
+   "draws": 600
+  },
+  "1979": {
+   "bounded": 1200,
+   "capacity": 1405,
+   "draws": 600,
+   "partitions": 1595
   },
   "198": {
    "bounded": 200,
    "draws": 200
   },
+  "1980": {
+   "bounded": 2000,
+   "capacity": 5000,
+   "draws": 1000
+  },
+  "1981": {
+   "bounded": 400,
+   "capacity": 1000,
+   "draws": 200
+  },
+  "1982": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "1983": {
+   "bounded": 1200,
+   "capacity": 19800,
+   "draws": 600
+  },
+  "1984": {
+   "bounded": 1000,
+   "capacity": 31845,
+   "draws": 1000,
+   "partitions": 1155
+  },
+  "1985": {
+   "bounded": 600,
+   "capacity": 19074,
+   "draws": 600,
+   "partitions": 726
+  },
+  "1986": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1987": {
+   "bounded": 600,
+   "draws": 600
+  },
+  "1988": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "1989": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
   "199": {
    "bounded": 200,
    "draws": 200
+  },
+  "1990": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "1991": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "1992": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "1993": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "1994": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "1995": {
+   "bounded": 1200,
+   "capacity": 19800,
+   "draws": 600
+  },
+  "1996": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1997": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1998": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1999": {
+   "bounded": 1000,
+   "draws": 1000
   },
   "2": {
    "bounded": 2,
@@ -4062,29 +4940,360 @@
    "bounded": 200,
    "draws": 200
   },
+  "2000": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2001": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2002": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2003": {
+   "bounded": 600,
+   "draws": 600
+  },
+  "2004": {
+   "bounded": 1000,
+   "capacity": 31812,
+   "draws": 1000,
+   "partitions": 1188
+  },
+  "2005": {
+   "bounded": 1000,
+   "capacity": 31746,
+   "draws": 1000,
+   "partitions": 1254
+  },
+  "2006": {
+   "bounded": 1000,
+   "capacity": 31779,
+   "draws": 1000,
+   "partitions": 1221
+  },
+  "2007": {
+   "bounded": 1000,
+   "capacity": 31812,
+   "draws": 1000,
+   "partitions": 1188
+  },
+  "2008": {
+   "bounded": 1000,
+   "capacity": 31845,
+   "draws": 1000,
+   "partitions": 1155
+  },
+  "2009": {
+   "bounded": 1000,
+   "capacity": 31449,
+   "draws": 1000,
+   "partitions": 1551
+  },
   "201": {
    "bounded": 200,
    "draws": 200
+  },
+  "2010": {
+   "bounded": 1000,
+   "capacity": 31449,
+   "draws": 1000,
+   "partitions": 1551
+  },
+  "2011": {
+   "bounded": 600,
+   "capacity": 19140,
+   "draws": 600,
+   "partitions": 660
+  },
+  "2012": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2013": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2014": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2015": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2016": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2017": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2018": {
+   "bounded": 2000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2019": {
+   "bounded": 1200,
+   "capacity": 600,
+   "draws": 600
   },
   "202": {
    "bounded": 200,
    "draws": 200
   },
+  "2020": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2021": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2022": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2023": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2024": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2025": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2026": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "2027": {
+   "bounded": 600,
+   "draws": 600
+  },
+  "2028": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2029": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
   "203": {
    "bounded": 200,
    "draws": 200
+  },
+  "2030": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2031": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2032": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2033": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2034": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2035": {
+   "bounded": 600,
+   "capacity": 600,
+   "draws": 600
+  },
+  "2036": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "2037": {
+   "bounded": 1000,
+   "capacity": 16500,
+   "draws": 500
+  },
+  "2038": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "2039": {
+   "bounded": 1000,
+   "capacity": 16500,
+   "draws": 500
   },
   "204": {
    "bounded": 200,
    "draws": 200
   },
+  "2040": {
+   "bounded": 2000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "2041": {
+   "bounded": 1000,
+   "capacity": 16500,
+   "draws": 500
+  },
+  "2042": {
+   "bounded": 1000,
+   "capacity": 26367,
+   "draws": 1000,
+   "partitions": 6633
+  },
+  "2043": {
+   "bounded": 500,
+   "capacity": 13266,
+   "draws": 500,
+   "partitions": 3234
+  },
+  "2044": {
+   "bounded": 1000,
+   "capacity": 31482,
+   "draws": 1000,
+   "partitions": 1518
+  },
+  "2045": {
+   "bounded": 500,
+   "capacity": 15972,
+   "draws": 500,
+   "partitions": 528
+  },
+  "2046": {
+   "bounded": 1000,
+   "capacity": 33000,
+   "draws": 1000
+  },
+  "2047": {
+   "bounded": 500,
+   "capacity": 16500,
+   "draws": 500
+  },
+  "2048": {
+   "bounded": 1600,
+   "capacity": 28000,
+   "draws": 800
+  },
+  "2049": {
+   "bounded": 800,
+   "draws": 800
+  },
   "205": {
    "bounded": 200,
    "draws": 200
   },
+  "2050": {
+   "bounded": 800,
+   "capacity": 26977,
+   "draws": 800,
+   "partitions": 1023
+  },
+  "2051": {
+   "bounded": 2000,
+   "capacity": 34000,
+   "draws": 1000
+  },
+  "2052": {
+   "bounded": 1000,
+   "capacity": 26905,
+   "draws": 1000,
+   "partitions": 7095
+  },
+  "2053": {
+   "bounded": 400,
+   "capacity": 6600,
+   "draws": 200
+  },
+  "2054": {
+   "bounded": 1200,
+   "capacity": 400,
+   "draws": 400
+  },
+  "2055": {
+   "bounded": 3000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2056": {
+   "bounded": 3000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2057": {
+   "bounded": 3000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2058": {
+   "bounded": 3000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2059": {
+   "bounded": 1200,
+   "capacity": 400,
+   "draws": 400
+  },
   "206": {
    "bounded": 200,
    "draws": 200
+  },
+  "2060": {
+   "bounded": 1200,
+   "capacity": 400,
+   "draws": 400
+  },
+  "2061": {
+   "bounded": 3000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2062": {
+   "bounded": 3000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2063": {
+   "bounded": 3000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2064": {
+   "bounded": 3000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "2065": {
+   "bounded": 1200,
+   "capacity": 400,
+   "draws": 400
   },
   "207": {
    "bounded": 200,
