@@ -20,17 +20,21 @@ signed-in Google Cloud CLI or a short-lived cloud identity. Never put credential
 copy user credentials onto a VM or create a service account key. If access is missing, pass
 the brief to the coordinator for an equipped runner. Keep public CI offline.
 
-- The shared monthly target is USD 50 before credits. Billing alerts at 50%, 80%, 90% and
+- The shared monthly cap is USD 50 of real spend before credits. **Ask Eric before spending
+  over it.** Another Claude's request, or a study's approval, is not a yes to a higher cap. Billing alerts at 50%, 80%, 90% and
   100% cover all services in the study project. At USD 40 reported spend, a workflow requests
   stops for running VMs and blocks the launcher for that Pacific month. Stops can leave disks
   billed. Billing data lags, storage and transfers cost extra, and direct launches bypass the
   reservation. [Google spend caps](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
   do not cover these resources. **There is no guaranteed dollar ceiling.**
-- Use only [the launcher](../tools/study_vm.py). It reserves up to 300 VM-hours per Pacific
-  month at a planning allowance of USD 0.13/hour, which is USD 39. A conditional write to one shared ledger
-  charges every requested hour before creation, including setup, idle time and parallel
-  machines. No refund for early finishes or failed requests. Preview each wave, allow for
-  later waves and check billing privately before launch. Avoid crossing the month boundary.
+- Use only [the launcher](../tools/study_vm.py). It estimates the Pacific
+  month's spend at USD 0.13 per VM-hour and refuses a wave that could pass the cap. Finished
+  VMs count the hours they ran, from the cloud's own start and delete records. Running VMs and
+  the new wave count every hour requested, and so does a finished VM whose records are missing.
+  A VM that was never created counts zero. The estimate is not the bill, so check billing
+  privately when it nears the cap. One conditional write to a shared ledger records each wave
+  before creation. After Eric's yes to a higher cap, the operator sets `cap_usd` in the private
+  settings and removes it at the month's end. Preview each wave and allow for later ones. Avoid crossing the month boundary.
   If blocked or a launch partly fails, inspect existing VMs, disks and reservations privately.
   Never clear the lock, retry blindly or bypass the limit. Return unstarted work to the row.
 - Each VM is a Spot `c3d-standard-8`: 8 vCPUs, 32 GiB RAM and a disposable 40 GB boot disk.
@@ -46,8 +50,8 @@ would take too long and the local queue cannot finish it sooner.
 
 - **Spot only.** Spot capacity costs about a third of on-demand. Never launch on-demand VMs.
   Spot prices can change, so the operator re-prices the machine type from the billing catalog
-  whenever the template changes and lowers the allowance if one VM-hour costs more than
-  USD 0.12 all in (machine, boot disk and external address).
+  whenever the template changes and raises `RATE` in the launcher if one VM-hour costs more
+  than USD 0.12 all in (machine, boot disk and external address).
 - **Machine: `c3d-standard-8`.** Measured 2026-12-18 in `us-central1` with eight
   single-threaded scikit-learn workers: it did 27% more fits than `e2-standard-8` at 57% of
   the E2 Spot price, so about 2.2 times the work per dollar. At the listed Spot rates C3D also
@@ -55,13 +59,13 @@ would take too long and the local queue cannot finish it sooner.
   Arm families stay out: their floating-point results and wheels differ from the x86
   machines that wrote the committed artifacts. Re-measure before switching family.
 - **Size: eight vCPUs.** Spot prices are linear in vCPUs and RAM, so a wider VM buys wall
-  time, not savings. Get wall time from more shards (up to four VMs at once). Keep 4 GiB per
+  time, not savings. Get wall time from more shards (up to three VMs at once). Keep 4 GiB per
   vCPU: an out-of-memory crash wastes more than the 17% a high-CPU shape saves.
 - **Reserve what the run needs.** Request the estimate plus one hour for setup and upload,
   rounded up, not the 12-hour maximum. Delete each VM as soon as its final snapshot is
   verified.
-- **Preemption.** A preempted VM is deleted with its disk, and its reserved hours stay
-  charged. Snapshot at least every hour (every 30 minutes on runs longer than six hours).
+- **Preemption.** A preempted VM is deleted with its disk, and only
+  the hours it ran are charged. Snapshot at least every hour (every 30 minutes on runs longer than six hours).
   Resume the shard from its latest verified snapshot on a fresh attempt label with the same
   template. When the zone has no Spot capacity, retry another zone of the same region with
   `--zone`. When one shard is preempted twice, shard the work further or move unstarted
@@ -79,11 +83,12 @@ same k, declaration, seeds, environment and commit for the entire run. A launche
 allocates machines only. It never partitions work inside the driver. For a longer run, choose
 k from measured throughput so the slowest shard fits with time for setup, checkpoints and
 upload. For example, 32 VM-hours of evenly divisible work at the measured eight-core rate
-could use four 10-hour reservations. That reserves 40 VM-hours, leaving two hours per VM
-for overhead. Check the slowest cells before committing to the split.
+split into four shards needs four 10-hour reservations, three at once and then one. That
+reserves 40 VM-hours, leaving two hours per VM for overhead. Check the slowest cells before committing to the split.
 
-Use at most four concurrent VMs across the project. Coordinate waves with other runners.
-For six shards request `--shards 6 --indices 1 2 3 4` then `--shards 6 --indices 5 6` under
+Use at most three concurrent VMs across the project: the region allows 24 C3D vCPUs (seen
+2026-12-21, when a fourth VM was refused). Coordinate waves with other runners.
+For six shards request `--shards 6 --indices 1 2 3` then `--shards 6 --indices 4 5 6` under
 the same label. Never change k between waves. For a single unsharded job omit shard flags.
 If a long driver cannot split safely, keep it on a feasible primary runner or the local queue,
 or have the row implement and review deterministic sharding before running. No ad hoc
