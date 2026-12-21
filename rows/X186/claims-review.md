@@ -12,3 +12,17 @@ X186 statistical claims, plan rev 2, fbfcb13694e...9bbb86c60cc.
 ## Finding
 
 **Major M1.** docs/user-guide/settings.md:35, docs/technical-reference/collaborative-tmle.md:185 and docs/technical-reference/point-treatment-tmle.md:16 describe nuisance choices without telling users they choose and validate their learners. The general learner link in settings and the product-rate caveat in the point reference leave that responsibility implicit. This predates the patch, but guide/process.md step 6 requires checking each touched page under guide/science.md nuisance standard point 4. Add a sentence on each page assigning that responsibility and linking to methods-learners.md#choosing-and-checking-learners. The evidence table records a fixed study configuration and makes no learner recommendation.
+
+## Remediation
+
+| Finding | Resolution | Reason |
+| --- | --- | --- |
+| M1 | Fixed in `e45003a996b` | Settings, point-treatment TMLE and collaborative TMLE now assign learner selection and validation to the user and link to the validation tools. The point-treatment introduction leaves interval validity to the conditions in the adjacent table. |
+
+Checks on the three pages
+
+- `git grep -c 'methods-learners.md#choosing-and-checking-learners'` found no links at `9bbb86c60cc` and one per page after the edit.
+- `python -m tests.prose` and `python -m tests.prose --update` passed with 24 accepted findings, none undecided and no ledger change.
+- `ruff format --check` on the three files and `git diff --check -- docs` passed.
+- `python -m pytest -q tests/unit/test_documentation_links.py tests/unit/test_documentation_settings.py tests/unit/test_documentation_prose.py` passed all 7700 tests.
+- `nox -s docs` passed. No estimator, theory or study changed.

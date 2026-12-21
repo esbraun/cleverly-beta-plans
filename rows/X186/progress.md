@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Initial code, tests and docs pushed. Claims verified, learner guidance needs remediation and fresh review. Draft PR body prepared.
-- Branches: plans `audit/x186` from 5f10b8569a0e, library `audit/x186` @ d0d8e921700.
+- State: Claims M1 fixed and cleared by repeat review. Implementation review and local fast suite in progress. All 25 new targeted tests passed. Ruff, mypy, prose, nox docs, docs impact, distributions, Twine, archive and both isolated installs passed.
+- Branches: plans `audit/x186` from 0acf87f256a7, library `audit/x186` @ e45003a996b.
 - Open PRs: No library PR.
-- Running jobs: Targeted local tests, plot matrix and docs checks. No studies.
+- Running jobs: Windows eudaimonia, four workers. PYTEST_XDIST_AUTO_NUM_WORKERS=4 python -m pytest -q -n auto --dist loadgroup --tb=short -rfE (session 53087 PID 19520, .venv/x186-fast.log). Combined sweeps, plot matrix and five changed modules session 87715 (.venv/x186-integrated.log), after the first sweep imported files mid-edit. No studies.
 - Scratch: %TEMP%/x186-probe and %TEMP%/x186-docs (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Fix M1 and review.
+- Next step: Check tests and review.
 
 ## Reproduction
 
