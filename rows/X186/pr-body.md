@@ -20,6 +20,8 @@ Docs-waiver: docs/technical-reference/index.md: The matrix links the same method
 
 The local four-worker fast suite started on e45003a996b and passed 81,717 tests, with 2,827 skips and 11 expected failures. Review identified a spurious explanation for linear derivative fits during that run. The corrected head 643b4ae11e6 passed all 6,357 tests in the five changed modules, the assessment sweep and the plotting matrix. The linear controls fail under a mutation that forces the bound comparison. Full CI covers the final head across interpreter versions.
 
+After #1236 merged, the cache wrapper and the bound-aware nearest-row rule conflicted in the support module. Merge 93f6b6c0441 keeps the rule in the underlying classifier. The merged tree passed 1,017 support and cache tests plus 5,498 plot, sweep, summary and natural course checks. Independent review compared warm cache hits with fresh classifications. Ruff, mypy, prose, docs impact and the warning-strict docs build passed again.
+
 - [x] `ruff check .` and `ruff format --check .`
 - [x] `mypy`
 - [x] `pytest -q -n auto --dist loadgroup`
