@@ -1,0 +1,988 @@
+{
+ "_gate_problems": [],
+ "canonical-tmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "weighted-tmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "learned-weighted-tmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-multi-arm-tmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "canonical-stratified-tmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-stratified-incremental-msm": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['failed_replicates', 'quadrature_shift']"
+  ]
+ },
+ "canonical-stratified-msm-identity": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-cvtmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "clustered-tmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "clustered-in-sample-tmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "clustered-cross-fitted-ltmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "few-cluster-cross-fitted-ltmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "fold-evaluated-cvtmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "fold-evaluated-strata": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "fold-targeted-cvtmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "repeated-crossfit-tmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "longitudinal-repeated-crossfit": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-ctmle-selector": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "canonical-multi-arm-ctmle-selector": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-ctmle-sequences": {
+  "class": "rerun",
+  "reasons": [
+   "primary: raised RuntimeError: the R rows carry no ['best_k', 'n_candidates', 'adapter_used', 'path_min_lambda', 'path_min_lambda_fold_1', 'path_min_lambda_fold_2', 'path_min_lambda_fold_3', 'path_min_lambda_fold_4', 'path_min_lambda_fold_5', 'adapter_error_matched', 'rebuild_best_k', 'rebuild_agrees', 'q_coef', 'g_coef', 'r_accepted', 'cand_est', 'cand_loss', 'final_r_start', 'final_r_coef', 'final_r_loss'"
+  ]
+ },
+ "ctmle-derivative": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-ctmle-oat": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "canonical-multi-arm-ctmle-oat": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-drtmle": {
+  "class": "rerun",
+  "reasons": [
+   "extra fit-diagnostics.csv: differs in ['score_max', 'solver_passed']"
+  ]
+ },
+ "canonical-multi-arm-drtmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "mar-tmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "mar-natural-course-tmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "stacked-mar-natural-course-cvtmle": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']"
+  ]
+ },
+ "mar-attributable-tmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "cde-tmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "mediation-static": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "mediation-incremental": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['failed_replicates']"
+  ]
+ },
+ "mediation-incremental-slow-g": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "mar-drtmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "multi-arm-mar-drtmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "composite-missing-drtmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "point-msm": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "deterministic-regimes": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: differs in ['std_error']"
+  ]
+ },
+ "learned-rule-cvtmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-rule-cvtmle-boundary": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "extra reading.csv: aggregate over replicates: not comparable at K",
+   "property: not replayable (no fit_properties call)"
+  ]
+ },
+ "learned-rule-compositions": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-rule-split-mean": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']"
+  ]
+ },
+ "learned-rule-learners": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-rule-strata": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: differs in ['covered']"
+  ]
+ },
+ "learned-rule-stacked": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-rule-in-sample": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']"
+  ]
+ },
+ "learned-rule-contrast": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-rule-arms": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "learned-rule-optimal-value": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-rule-intermediate": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']"
+  ]
+ },
+ "learned-rule-optimal-compositions": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-rule-contrast-comparators": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "learned-regimen-ltmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-regimen-ltmle-three-node": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "learned-regimen-ltmle-three-node-adaptive": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "conditional-projection": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['estimate', 'std_error']"
+  ]
+ },
+ "projection-compositions": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "projection-evidence": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "projection-methods": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "ep-cate": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "ep-crr": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "ep-outcome-types": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "ep-assessment": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learner-assessment-dose": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "learner-assessment-families": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learner-assessment-longitudinal": {
+  "class": "rerun",
+  "reasons": [
+   "property: raised CapabilityError: .std_error is not defined here. An LTMLE or SDR estimate reports no confidence interval, no p-value and no standard error when its regimen's cumulative bound (g_bounds=) clips more than 5% of a scored node's rows, or when the resolved bound lies below 0.01, the regimen admits a cumulative probability below 0.01, and a few rows carry the influence curve (relative SD of the v"
+  ]
+ },
+ "learned-rule-ep": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-rule-ep-declared": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "eliminated-competing-events": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "separable-effects": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper', 'covered']",
+   "extra convergence.csv: differs in ['failure', 'relative_score']",
+   "property: differs in ['estimate', 'std_error', 'relative_score', 'failure']"
+  ]
+ },
+ "survival-ctmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "survival-dr-tmle": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper', 'covered']",
+   "extra drift-readings.csv: aggregate over replicates: not comparable at K",
+   "extra paired-difference.csv: aggregate over replicates: not comparable at K",
+   "extra reported-cells.csv: aggregate over replicates: not comparable at K",
+   "extra reported-replicates.csv: differs in ['failure']"
+  ]
+ },
+ "hazard-msm": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "hazard-mtp": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "hazard-multinode": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "hazard-time-varying": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper', 'covered']",
+   "property: differs in ['estimate', 'final_score', 'smallest_kish', 'largest_edgeworth_loss']"
+  ]
+ },
+ "hazard-time-varying-multinode": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "continuous-time-survival": {
+  "class": "rerun",
+  "reasons": [
+   "primary: timeout or crash",
+   "property: timeout or crash"
+  ]
+ },
+ "continuous-survival-functionals": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "continuous-survival-variance": {
+  "class": "rerun",
+  "reasons": [
+   "extra candidate-readings.csv: aggregate over replicates: not comparable at K",
+   "extra floors.csv: aggregate over replicates: not comparable at K",
+   "extra ship-rule.csv: aggregate over replicates: not comparable at K",
+   "extra targeting-readings.csv: aggregate over replicates: not comparable at K",
+   "property: not replayable (no fit_properties call)"
+  ]
+ },
+ "continuous-survival-early-interval": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "continuous-survival-causes": {
+  "class": "rerun",
+  "reasons": [
+   "extra early-time.csv: aggregate over replicates: not comparable at K",
+   "extra targeting-readings.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "continuous-survival-bootstrap": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "continuous-survival-bootstrap-cross-fitted": {
+  "class": "rerun",
+  "reasons": [
+   "extra calibration.csv: aggregate over replicates: not comparable at K",
+   "extra targeting-readings.csv: aggregate over replicates: not comparable at K",
+   "property: not replayable (no fit_properties call)"
+  ]
+ },
+ "continuous-time-longitudinal": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "targeting-curves": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "score-assessment": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "score-assessment-compositions": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "option-stopping-point": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "option-treatment-adjustment": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "option-outcome-by-arm": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "option-patience": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "isotonic-binding": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "small-sample-wald": {
+  "class": "rerun",
+  "reasons": [
+   "extra primary-shipped.csv: differs in ['withheld']",
+   "property: differs in ['failed_replicates', 'withheld']",
+   "extra falsifiers.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "asymmetric-wald": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "dose-response": {
+  "class": "rerun",
+  "reasons": [
+   "extra pair-support.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "missingness-tilt-inference": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "dose-response-npcausal": {
+  "class": "rerun",
+  "reasons": [
+   "property: not replayable (no fit_properties call)"
+  ]
+ },
+ "stochastic-regimes": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "shift-policies": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['truth']",
+   "property: differs in ['truth']"
+  ]
+ },
+ "policy-point-mtp": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "point-shift-learned-density": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['truth']",
+   "property: differs in ['truth']"
+  ]
+ },
+ "mtp-density-tails": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "incremental-interventions": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']"
+  ]
+ },
+ "canonical-ltmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "weighted-ltmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "canonical-categorical-ltmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "stochastic-categorical-ltmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "longitudinal-mtp": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "vector-mtp": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "mtp-boundaries": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "mtp-pricing": {
+  "class": "rerun",
+  "reasons": [
+   "extra exactness.csv: aggregate over replicates: not comparable at K",
+   "property: differs in ['estimate', 'std_error']"
+  ]
+ },
+ "mtp-pricing-censored": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "mtp-tuning": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "mtp-tuning-extensions": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "point-mtp-tuning": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "mtp-policy-variance": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "longitudinal-sdr": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "longitudinal-incremental": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "longitudinal-incremental-dropout": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: differs in ['estimate']"
+  ]
+ },
+ "categorical-incremental": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "longitudinal-msm": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "cross-fitted-longitudinal-msm": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-ltmle-crossfit": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']"
+  ]
+ },
+ "weighted-ltmle-crossfit": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-categorical-ltmle-crossfit": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']"
+  ]
+ },
+ "canonical-ltmle-survival": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-ltmle-survival-crossfit": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: differs in ['covered']"
+  ]
+ },
+ "deep-ltmle-stack": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "canonical-ltmle-competing": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: differs in ['estimate']"
+  ]
+ },
+ "canonical-ltmle-competing-crossfit": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "longitudinal-repeated-outcome": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: differs in ['estimate']"
+  ]
+ },
+ "longitudinal-repeated-ipsi": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "longitudinal-repeated-sdr": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: differs in ['estimate', 'covered']"
+  ]
+ },
+ "long-horizon-ltmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "long-horizon-categorical-ltmle": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: raised CapabilityError: .std_error is not defined here. An LTMLE or SDR estimate reports no confidence interval, no p-value and no standard error when its regimen's cumulative bound (g_bounds=) clips more than 5% of a scored node's rows, or when the resolved bound lies below 0.01, the regimen admits a cumulative probability below 0.01, and a few rows carry the influence curve (relative SD of the v"
+  ]
+ },
+ "long-horizon-sdr": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "option-stopping-ltmle": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']"
+  ]
+ },
+ "option-ratio-trim": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "option-markov-order": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']"
+  ]
+ },
+ "boundary-node-ltmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "few-cluster-floor-cross-fitted-ltmle": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['failed_replicates', 'trigger', 'jackknife_error', 'package_glm_error']"
+  ]
+ },
+ "few-cluster-arm-means-cross-fitted-ltmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "point-treatment-survival": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper', 'covered']",
+   "property: differs in ['estimate']"
+  ]
+ },
+ "point-treatment-survival-crossfit": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "point-survival-hazard": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: differs in ['estimate']"
+  ]
+ },
+ "point-survival-curve": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "point-survival-curve-crossfit": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper', 'covered']",
+   "property: differs in ['estimate', 'covered', 'rejected']"
+  ]
+ },
+ "point-treatment-survival-policies": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "survival-node-bounds": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "property: differs in ['covered']"
+  ]
+ },
+ "adaptive-iptw": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "adaptive-iptw-regime-missing-crossfit": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "adaptive-iptw-repeats": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "adaptive-tmle-trial": {
+  "class": "rerun",
+  "reasons": [
+   "extra controls.csv: aggregate over replicates: not comparable at K",
+   "extra reported.csv: aggregate over replicates: not comparable at K",
+   "property: not replayable (no fit_properties call)"
+  ]
+ },
+ "adaptive-tmle-selective": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "riesz-point": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "riesz-direct": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "riesz-regimen": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "known-treatment-mechanism": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "known-treatment-mechanism-drtmle": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "known-score-att": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "drtmle-one-wrong": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['seconds']"
+  ]
+ },
+ "drtmle-foldwise": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "drtmle-foldwise-n1500": {
+  "class": "rerun",
+  "reasons": [
+   "extra pooled-displacement.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "multi-arm-drtmle-foldwise": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "stratified-drtmle-foldwise": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "known-node-mechanisms": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "known-mechanism-sample-weights": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "sequential-baselines": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "structural-nested-mean": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['ci_lower', 'ci_upper']",
+   "extra exactness.csv: aggregate over replicates: not comparable at K",
+   "property: raised MethodConfigurationError: the fit cross-fits one split of 2 folds. A split with few folds adds variance that the influence-curve standard error and the Satterthwaite degrees of freedom do not see, and its intervals under-cover; Chernozhukov et al. (2018, Remark 3.1) find that few folds do worse than a moderate number. The library's coverage measurements set the floor of one split at 5 folds"
+  ]
+ },
+ "blip-projection": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "blip-projection-ladder": {
+  "class": "rerun",
+  "reasons": [
+   "primary: differs in ['estimate', 'inference_estimate', 'std_error', 'ci_lower', 'ci_upper']",
+   "property: differs in ['estimate', 'std_error', 'rmse_g1_n1', 'rmse_g2_n1', 'rmse_retention_n1', 'rmse_outcome_n1_a0', 'rmse_g2_n2', 'rmse_outcome_n2_a1', 'rmse_outcome_n2_a0', 'rmse_stage_b_n2_b', 'rmse_stage_b_n2_m']"
+  ]
+ },
+ "parametric-gformula": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "cumulative-bound-rate": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['record_seconds', 'record_trigger']",
+   "extra gates.csv: aggregate over replicates: not comparable at K",
+   "extra readings.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "ctmle-oat-per-arm": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "ctmle-oat-per-arm-parametric-crossfit": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "ctmle-oat-per-arm-parametric-extensions": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "ctmle-oat-per-arm-strata-missing": {
+  "class": "rerun",
+  "reasons": [
+   "primary: raised KeyError: 'Column not found: gn_max_abs_diff'"
+  ]
+ },
+ "ovb-limit-coverage": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "evalue-limit-coverage": {
+  "class": "rerun",
+  "reasons": [
+   "extra cells.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "marginal-bound-limit-coverage": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "learned-rule-ovb-limits": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['refusal']"
+  ]
+ },
+ "calibration-slope-warning": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "inverse-weight-calibration": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['record_seconds']",
+   "extra gates.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "inverse-weight-calibration-longitudinal": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "inverse-weight-calibration-families": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['record_family', 'record_chi_square', 'record_seconds']",
+   "extra gates.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "refuter-calibration-longitudinal": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "refuter-calibration-point": {
+  "class": "rerun",
+  "reasons": [
+   "extra cells.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "refuter-calibration-band": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "refuter-calibration-continuous-survival": {
+  "class": "rerun",
+  "reasons": [
+   "primary: timeout or crash",
+   "property: timeout or crash"
+  ]
+ },
+ "refuter-sampled": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "survival-calibration-continuous": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['record_seconds']",
+   "extra gates.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "survival-calibration-local": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "longitudinal-calibration": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['record_seconds']",
+   "extra gates.csv: aggregate over replicates: not comparable at K"
+  ]
+ },
+ "default-simultaneous-bands": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "band-t-reference": {
+  "class": "rerun",
+  "reasons": [
+   "extra t-band-replicates.csv: differs in ['constant_cells', 'floor_bound', 'read_seconds']"
+  ]
+ },
+ "band-t-reference-held-out": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "full-refit-bootstrap-and-derived-contrasts": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "variable-importance": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "option-ratio-trim-hazard": {
+  "class": "unchanged",
+  "reasons": []
+ },
+ "replicate-weight-tmle": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "replicate-weight-ltmle": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['trigger']"
+  ]
+ },
+ "two-phase-tmle-small": {
+  "class": "rerun",
+  "why": "absent from the replay"
+ },
+ "structural-nested-mean-repeated": {
+  "class": "rerun",
+  "reasons": [
+   "property: differs in ['failed_replicates']",
+   "extra paired-readings.csv: aggregate over replicates: not comparable at K",
+   "extra split-redraws.csv: aggregate over replicates: not comparable at K",
+   "extra split-spread.csv: aggregate over replicates: not comparable at K"
+  ]
+ }
+}
