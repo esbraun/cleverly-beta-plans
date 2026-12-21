@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Review found ambiguous reverse contrasts and duplicate normalized reference labels. Implementation awaits a clean review.
+- State: Revision 2 addresses both review findings. Implementation awaits fresh review.
 - Branches: cleverly-tmle `audit/x184` starts at e42b72ba6b. No code changes yet.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Open decisions: None.
-- Next step: Revise the plan and repeat review.
+- Next step: Review both remediations against the revision diff.
 
 ## Evidence
 
