@@ -1,9 +1,9 @@
 # X199
 ## Current state
 
-- State: Five red cases and seven passing in tests/unit/test_structural_nested_mean.py -k recoded_subgroup at the original implementation. The shifted modifier bypasses fit and placebo checks. Revision 2 approved at ed83b5388bd8.
-- Branches: Library `audit/x199` @ 31497ccba7d, plans main ed83b5388bd8 for approval.
+- State: Guard and regression cases pushed. 32 recoding and prior identification tests passed at edd0e8faa5c. At a4a7ca100c6 the 42 selected recoding, information and rank tests passed. Review of helper neutrality, further tests and docs remain.
+- Branches: Library `audit/x199` @ a4a7ca100c6. Plans main 37f5e6e36c0e for the approved plan.
 - Open PRs: No library PR.
-- Running jobs: Source and test implementation and evidence audit design underway. No studies running.
+- Running jobs: Implementation and audit design active. No studies running.
 - Open decisions: none for Eric.
-- Next step: Fix guards.
+- Next step: Verify ranks and evidence.
