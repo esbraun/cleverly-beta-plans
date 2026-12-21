@@ -1,0 +1,135 @@
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/user/cleverly-tmle/src/cleverly/learners/torch/_core.py", line 104, in require_torch
+    import torch
+ModuleNotFoundError: No module named 'torch'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/_warnings.py", line 243, in run_recorded
+    value = func(*args)
+  File "/home/user/cleverly-tmle/src/cleverly/utils/parallel.py", line 252, in _with_threads
+    return func(*args)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 441, in _work
+    return _fit(plan, task)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 386, in _fit
+    value = plan.fit_one(task.key, drawn)
+  File "/home/user/cleverly-tmle/tests/studies/deep_ltmle_stack.py", line 609, in _replicate
+    result = fit_arm("JS", frame, fit_seed(replicate))
+  File "/home/user/cleverly-tmle/tests/studies/deep_ltmle_stack.py", line 439, in fit_arm
+    result = estimator.fit(data, **COLUMNS, **declared)
+  File "/home/user/cleverly-tmle/src/cleverly/_warnings.py", line 386, in wrapper
+    result = func(*args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/learners/_keeping.py", line 259, in fit
+    return method(self, *args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/learners/_threads.py", line 468, in carried
+    return method(self, *args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/_cost_check.py", line 441, in wrapper
+    return fit(self, *args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 7847, in fit
+    return state.estimator._fit_preflighted(state)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 7921, in _fit_preflighted
+    outcome = self._fit_draw(
+        prepared,
+    ...<21 lines>...
+        ),
+    )
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/_fit_cache.py", line 102, in run
+    return method(*args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 9805, in _fit_draw
+    joint = joint_fold_fits(
+        prepared,
+    ...<18 lines>...
+        ),
+    )
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/joint.py", line 527, in joint_fold_fits
+    fitted = fit_networks(
+        data,
+    ...<6 lines>...
+        n_jobs=n_jobs,
+    )
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/joint.py", line 470, in fit_networks
+    outcomes = map_parallel(_fit_fold, jobs, n_jobs=n_jobs)
+  File "/home/user/cleverly-tmle/src/cleverly/utils/parallel.py", line 185, in map_parallel
+    run_recorded(func, *item) if isinstance(item, tuple) else run_recorded(func, item)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/_warnings.py", line 243, in run_recorded
+    value = func(*args)
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/joint.py", line 412, in _fit_fold
+    fitted = clone(learner).fit_panel(
+        tokens, followers[:, train], arms[:, train], horizons, weights[train], rows=train
+    )
+  File "/home/user/cleverly-tmle/src/cleverly/learners/torch/transformer.py", line 933, in fit_panel
+    torch = require_torch(type(self).__name__)
+  File "/home/user/cleverly-tmle/src/cleverly/learners/torch/_core.py", line 106, in require_torch
+    raise ImportError(f"{owner} needs PyTorch. {_INSTALL}") from exc
+ImportError: TDTransformer needs PyTorch. Install it with `pip install cleverly[torch]`, or install the CPU wheel first with `pip install torch --index-url https://download.pytorch.org/whl/cpu` and then `pip install cleverly[torch]`.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/screen_replay.py", line 257, in _one
+    status[stream] = fn(record, k, jobs, here)
+                     ~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/screen_replay.py", line 154, in _primary
+    result = module.draw_and_fit(replicates=k, n=record.n, n_jobs=jobs)
+  File "/home/user/cleverly-tmle/tests/studies/deep_ltmle_stack.py", line 627, in draw_and_fit
+    outcomes = replication.fit_primary(
+        [(SCENARIO, replicate, n) for replicate in chosen],
+    ...<4 lines>...
+        seed_of=lambda key: replicate_seed(STUDY, key[0], key[1]),
+    )
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 706, in fit_primary
+    outcomes = fit_replicates(
+        keys,
+    ...<9 lines>...
+        seed_of=seed_of,
+    )
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 637, in fit_replicates
+    done = _run(plan, [task for cell in by_cell.values() for task in cell[:prefix]], n_jobs, keep)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 517, in _run
+    outcomes: list[_Outcome | None] = map_parallel(
+                                      ~~~~~~~~~~~~^
+        _work, [(plan, task) for task in tasks], n_jobs=n_jobs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/cleverly-tmle/src/cleverly/utils/parallel.py", line 191, in map_parallel
+    runner(
+    ~~~~~~^
+        delayed(run_recorded)(func, *item)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        for item in items
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+ImportError: TDTransformer needs PyTorch. Install it with `pip install cleverly[torch]`, or install the CPU wheel first with `pip install torch --index-url https://download.pytorch.org/whl/cpu` and then `pip install cleverly[torch]`.

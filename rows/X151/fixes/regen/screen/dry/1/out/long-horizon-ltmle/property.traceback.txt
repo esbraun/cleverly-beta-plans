@@ -1,0 +1,106 @@
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/_warnings.py", line 243, in run_recorded
+    value = func(*args)
+  File "/home/user/cleverly-tmle/src/cleverly/utils/parallel.py", line 252, in _with_threads
+    return func(*args)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 441, in _work
+    return _fit(plan, task)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 386, in _fit
+    value = plan.fit_one(task.key, drawn)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 1060, in __call__
+    value = self.fit_one(key, drawn)
+  File "/home/user/cleverly-tmle/tests/studies/long_horizon_properties.py", line 821, in fit_key
+    fitted, result = estimate(arm, sample)
+                     ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/tests/studies/long_horizon_properties.py", line 656, in estimate
+    return _of(result[f"ey_regimen[{config.first}]"]), result
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/tests/studies/long_horizon_properties.py", line 635, in _of
+    return Fitted(float(estimate.psi), float(estimate.std_error))
+                                             ^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/inference/influence.py", line 2527, in std_error
+    refuse_inference(self.inference, operation=".std_error")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/exceptions.py", line 374, in refuse_inference
+    raise CapabilityError.from_refusal(inference_refusal(operation, status))
+cleverly.exceptions.CapabilityError: .std_error is not defined here. An LTMLE or SDR estimate reports no confidence interval, no p-value and no standard error when its regimen's cumulative bound (g_bounds=) clips more than 5% of a scored node's rows, or when the resolved bound lies below 0.01, the regimen admits a cumulative probability below 0.01, and a few rows carry the influence curve (relative SD of the variance above 0.125). A binding bound leaves the term (1 - g/g_b)(Q* - Q0) on the clipped rows, of the size of the error of the outcome regressions, and the plug-in curve omits it; large admitted weights make the plug-in standard error run low. No result read here gives an interval for either fit. The point estimate stands. The plug-in standard error of the efficient influence curve at the bounded mechanism remains as a diagnostic under plugin_std_error and plugin_interval. F33 in docs/roadmap.md reopens this with a bound-selection rule that carries interval theory. When the bound clips, lower it (g_bounds='auto' or a smaller lower limit); when a few rows dominate, add data. The opt-in full-refit bootstrap (n_bootstrap=) is a sensitivity check, not an interval.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/screen_replay.py", line 257, in _one
+    status[stream] = fn(record, k, jobs, here)
+                     ~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/screen_replay.py", line 191, in _property
+    rows = module.generate_property_rows(n_jobs=jobs)
+  File "/home/user/cleverly-tmle/tests/studies/long_horizon_ltmle_properties.py", line 182, in generate_property_rows
+    return shared.run_loops(TAG, REPLICATES, fit_properties, n_jobs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/tests/studies/long_horizon_properties.py", line 879, in run_loops
+    for value in fit(loop.keys, fit_key, **loop.options(n_jobs))
+                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/screen_replay.py", line 180, in limited
+    return original(kept, *args, replicate_of=replicate_of, **kwargs)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 1487, in fit_properties
+    return _property_loop(
+           ~~~~~~~~~~~~~~^
+        keys,
+        ^^^^^
+    ...<11 lines>...
+        checkpoint=checkpoint,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ).values
+    ^
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 1615, in _property_loop
+    outcomes = fit_replicates(
+        keys,
+    ...<11 lines>...
+        collector=collector,
+    )
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 637, in fit_replicates
+    done = _run(plan, [task for cell in by_cell.values() for task in cell[:prefix]], n_jobs, keep)
+  File "/home/user/cleverly-tmle/tests/studies/evidence/replication.py", line 517, in _run
+    outcomes: list[_Outcome | None] = map_parallel(
+                                      ~~~~~~~~~~~~^
+        _work, [(plan, task) for task in tasks], n_jobs=n_jobs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/cleverly-tmle/src/cleverly/utils/parallel.py", line 191, in map_parallel
+    runner(
+    ~~~~~~^
+        delayed(run_recorded)(func, *item)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        for item in items
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+cleverly.exceptions.CapabilityError: .std_error is not defined here. An LTMLE or SDR estimate reports no confidence interval, no p-value and no standard error when its regimen's cumulative bound (g_bounds=) clips more than 5% of a scored node's rows, or when the resolved bound lies below 0.01, the regimen admits a cumulative probability below 0.01, and a few rows carry the influence curve (relative SD of the variance above 0.125). A binding bound leaves the term (1 - g/g_b)(Q* - Q0) on the clipped rows, of the size of the error of the outcome regressions, and the plug-in curve omits it; large admitted weights make the plug-in standard error run low. No result read here gives an interval for either fit. The point estimate stands. The plug-in standard error of the efficient influence curve at the bounded mechanism remains as a diagnostic under plugin_std_error and plugin_interval. F33 in docs/roadmap.md reopens this with a bound-selection rule that carries interval theory. When the bound clips, lower it (g_bounds='auto' or a smaller lower limit); when a few rows dominate, add data. The opt-in full-refit bootstrap (n_bootstrap=) is a sensitivity check, not an interval.

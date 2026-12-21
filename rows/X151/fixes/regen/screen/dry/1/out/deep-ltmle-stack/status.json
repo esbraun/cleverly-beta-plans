@@ -1,0 +1,8 @@
+{
+ "slug": "deep-ltmle-stack",
+ "primary": "raised ImportError: TDTransformer needs PyTorch. Install it with `pip install cleverly[torch]`, or install the CPU wheel first with `pip install torch --index-url https://download.pytorch.org/whl/cpu` and then `pip install cleverly[torch]`.",
+ "primary_seconds": 1.5,
+ "property": "raised ImportError: TDTransformer needs PyTorch. Install it with `pip install cleverly[torch]`, or install the CPU wheel first with `pip install torch --index-url https://download.pytorch.org/whl/cpu` and then `pip install cleverly[torch]`.",
+ "property_seconds": 2.5,
+ "seconds": 4.0
+}
