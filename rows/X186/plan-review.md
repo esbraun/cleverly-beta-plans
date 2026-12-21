@@ -26,3 +26,10 @@ X186 rev 1 at plans main `b48af9ebd774abe13f902ad163441d5e5d26ac58`, library `fb
    ```
 
    Normalize narrow scalars losslessly before equality and option formation. Keep higher precision values distinct when narrowing would alias a measured value. Pin a float32 near each measured value and an equivalent float64 through actual construction, checking the numeric key and classification. Leave solver inputs untouched.
+
+## Remediation for rev 2
+
+| Finding | Decision | Plan sections changed | Reason for rejection |
+| --- | --- | --- | --- |
+| 1 (blocker) | Adopted | 0, 3-5, 7. Key all five C10 rows at 0.995, distinguish C09, preserve evidence and test both mismatch directions through the summary. | — |
+| 2 (major) | Adopted | 3, 4, 6. Normalize accepted scalars exactly for matching and test numeric keys around both measured values. | — |

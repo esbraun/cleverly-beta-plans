@@ -150,7 +150,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 125 | X144 Opt-in double cross-fitting for point TMLE: each nuisance on its own split, targeting on a third, roles rotated; other routes refuse; scope `rows/X144/scope.md` | queued: Eric approved 2026-12-04 (decision card in thread "Assess paper for nuisance handling") to start after the no-new-rows pause lifts | none | when rows reopen: read McClean et al. (arXiv 2403.15175) and Newey and Robins (arXiv 1801.09138) first-hand via the local research thread, then the plan |
 | 132 | X151 Point sampling designs (wave 3) | #1152 and #1154 merged, v0.2.11 published, row open | X151 | Twelve records rerun at post-release main (`rows/X151/fixes/regen/post-release.md`, Q1-Q5, no runner started; awaits Eric's go on the large runs). 0.2.12 F5 validation and D13/T13 support stay paused (Eric 12-10). See `rows/X151/progress.md`. |
 | 168 | X185 [Rare-cost ATE intervals](rows/X185/scope.md) | S1 EFA-001 PR #1233 @ fcc4b2ba633 | audit/x185 | Check full CI. |
-| 169 | X186 [Binary TMLE logistic bound](rows/X186/scope.md) | S1 EFA-002 review 1 red | audit/x186 | Revise plan. |
+| 169 | X186 [Binary TMLE logistic bound](rows/X186/scope.md) | S1 EFA-002 plan 2 | audit/x186 | Review rev 2. |
 | 170 | X187 [Make clustered point inference invariant to arm labels](rows/X187/scope.md) | S2 EFA-003 fix queued | none | Replay text ATE and numeric ATT and ATC relabelling. |
 | 171 | X188 [Correct the E-value decision rule](rows/X188/scope.md) | S2 EFA-004 fix queued | none | Check the asymmetric pair against the quickstart curve. |
 | 172 | X189 [Correct the omitted-variable benchmark denominator](rows/X189/scope.md) | S2 EFA-005 docs queued | none | Recompute both fractions from the guide’s residual variances. |
@@ -327,5 +327,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-21: X186 reproduced, plan 1.
 - 2026-12-21: X199 Plan rev 1 ready.
 - 2026-12-21: X186 review 1 red.
+- 2026-12-21: X186 plan 2.
 - 2026-12-21: X199 Plan review found weight underflow.
 - 2026-12-21: X199 Plan rev 2 addresses both findings.
