@@ -43,3 +43,7 @@ Docs-waiver: docs/technical-reference/adaptive-tmle.md: Earlier matrix release p
 Docs-waiver: docs/technical-reference/continuous-time-survival.md: Reusing the gathered tail copy preserves the deep-pair recurrence, ordinary quotient and block memory budget.
 Docs-waiver: docs/user-guide/survival-exact-times.md: The temporary product uses less space inside a block. Group sizes, caching and memory checks are unchanged.
 Docs-waiver: docs/user-guide/trial-with-external-data.md: Earlier matrix release leaves the candidate terms, memory checks and worker limits unchanged.
+
+## Final local gate
+
+The first Windows run exposed stale support expectations and portability failures. On the repaired head, the full local fast suite passed with 81,692 passed, 2,827 skipped and 11 expected failures (`python -m pytest -v -n auto --dist loadgroup` with four workers). The four numerical modules passed all 281 tests on Windows and Linux. The portability selection passed 107 on Windows with the fork-only skip and all 108 on Linux. The docs build and impact check passed, including the five page-specific waivers above.
