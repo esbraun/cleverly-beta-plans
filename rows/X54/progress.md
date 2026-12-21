@@ -8,6 +8,7 @@
   cleverly-tmle (no `clustered_panel_laws`); plan step 6 is next after the review.
 - Next: Opus plan review of rev 7 (5.2, 5.3, 5.6, 5.8, test 18), remediation; then step 6 code on
   cleverly-tmle branch `claude/project-thread-ndapxd`, pilots (runner threads), design review.
+- Timing (plan 5.6): property runs go when ready, not held for the consolidated re-run (no M/C audit fix touches the LTMLE path); declare after X151 F5 0.2.12 and X187 if they touch `inference/cluster.py`. Pilots run now.
 - No runs in flight. Open decisions: none.
 
 One dated entry per step, newest last.

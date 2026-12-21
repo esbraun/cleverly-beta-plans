@@ -1819,6 +1819,18 @@ rate. Cloud runners have about 4 cores, so about 4 CPU-h per wall hour.
   if the cloud runners cannot hold that long (Eric 12-18: cloud runners first, GCP when a study
   would take too long there). The brief decides from the smoke.
 - No R phase in any of them.
+- **Timing against the consolidated re-run** (Eric 2026-12-20: no study is paid for twice; rev 7
+  decision). The audit map (`rows/X151/fixes/regen/screen/audit-map.md`, 2026-12-20) lists no
+  M- or C-class fix on the `LTMLE` fit or its cluster interval path: X187 changes the clustered
+  point path (`estimators/tmle.py`), and X151 F5's 0.2.12 change touches `LTMLE` only through card
+  O-6's sparse-history label, a status that withholds no interval and moves no estimate, SE or
+  draw. So S-l2 and S-l3 run when they are ready, on spot or cloud runners with streamed,
+  resumable results, and are not held for the consolidated window. Two guards: their modules are
+  declared at a cleverly-tmle commit that already holds X151 F5 (0.2.12) and X187, if either
+  touches `inference/cluster.py` (the shared cluster variance code), so the run reads the final
+  status set and variance; and the brief's smoke replays three draw keys against the declared
+  commit's rows, so any later move is caught by the consolidated replay as for every other
+  record. The pilots run now: they set designs and licensing, not floors.
 
 ## 6. Plots and assessment
 
