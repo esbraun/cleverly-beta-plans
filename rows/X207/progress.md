@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Source, tests and docs pushed. Independent statistical review 4d077d88f792 cleared the evidence decision. A shared mutation now targets attached support and all 22 surface checks passed.
+- State: Review of 9e9a7e6ceaf clean. Sweep and plot matrix 1653 passed, integration 314 and inference 592 passed. Ruff and mypy passed. Checking an additional clustered mutation.
 - Branches: TMLE `audit/x207` @ 9e9a7e6ceaf pushed. Plans audit/x207 via PRs.
 - Open PRs: No library PR.
-- Running jobs: None. No study queued.
-- Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees. %TEMP%/x207-repro holds the probe helper and cloudpickle. Cleanup denied, do not retry.
+- Running jobs: Local nox -s docs session 95757, .venv/x207-nox.log. Verification logs in .venv/x207-verify. No study queued.
+- Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees, including .venv/x207-core (cache cleanup denied). %TEMP%/x207-repro holds the probe helper and cloudpickle. Cleanup denied, do not retry.
 - Open decisions: None pending Eric.
-- Next step: Review fbfcb13694e...9e9a7e6ceaf, including shared test changes and docs waivers. Complete local checks before PR.
+- Next step: Check clustered mutation and docs build, then queue local fast suite behind X186 and X199 before the PR.
 
 ## Reproduction
 
