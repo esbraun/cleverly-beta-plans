@@ -2,15 +2,14 @@
 
 ## Current state
 
-Library `audit/x185` @ b9a9088cd1e addresses all four findings from #1809. Plans `audit/x185` @ 1c723a23d309 before the remediation table. Review 23b552ed81c and b9a9088cd1e against implementation-review.md. Also review docs and tutorials. No library PR yet. No registered results moved. No user decisions pending.
-The nine remediation modules passed 419 tests. The earlier provenance, support disposition, citation, measurement, sweep and plot matrix group passed 1,967 tests. Recheck the final diff. Verify docs impact against pr-body.md, prose, nox, lint, types, fast and affected slow tests before PR.
-Local serial notebook execution from 7ca5b95464c via $env:TEMP/X185tutorial/run.ps1 sampling-weights plots trial-with-external-data randomized-pilot collaborative-tmle cross-fitting point-treatment-tmle survey-nonresponse. See run.log there. Verify imports, outputs and each --check before copying and pushing to audit/x185. TWINS follows with --timeout 7200. Run fast and slow semantic checks after each affected tutorial. One heavy job at a time. No study job.
+Library `audit/x185` @ 1fc0d9a4983. Plans `audit/x185` @ 86a97cdf5966 before review. The repeat source review passed both mutation checks. Address docs-review.md findings on bootstrap eligibility and the family for 0/1 cost samples. Recheck before PR. Inspect remaining notebooks then run the full local checks, docs review and all CI. No library PR or pending user decision.
+The first eight execute and --check pairs passed. Population-impact and ranking-exposures follow. Local serial notebook execution from 7ca5b95464c via $env:TEMP/X185tutorial/run.ps1 sampling-weights plots trial-with-external-data randomized-pilot collaborative-tmle cross-fitting point-treatment-tmle survey-nonresponse. See run.log there. Verify imports, outputs and each --check before copying and pushing to audit/x185. TWINS follows with --timeout 7200. Run fast and slow semantic checks after each affected tutorial. One heavy job at a time. No study job.
+Scratch: %TEMP%/X185grid
 Scratch: %TEMP%/X185tutorial
 Scratch: %TEMP%/X185witness
 Scratch: %TEMP%/X185source
 The temporary witness cache and source cleanup were denied by automatic review. Do not retry denied actions.
-Scratch: %TEMP%/X185grid
-Automatic review denied grid scratch cleanup as well. The first nine X185 log entries moved verbatim to archive/tracker-history.md for tracker space.
+
 
 Reproduced EFA-001 at e42b72ba6b8 (base).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
@@ -36,4 +35,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Recheck fixes.
+Next step: Fix guide.
