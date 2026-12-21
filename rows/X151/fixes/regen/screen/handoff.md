@@ -1,6 +1,6 @@
 # Handoff: consolidated re-run (thread "Plan one consolidated study re-run")
 
-State 2026-12-21 02:45Z:
+State 2026-12-21 18:30Z:
 
 - Eric chose "Replay check only" (21:56Z) and "After every study-moving fix lands" (22:17Z).
 - Done and reviewed:
@@ -15,8 +15,14 @@ State 2026-12-21 02:45Z:
   not a selection: the final replay at C decides.
 - About 57 studies are stale on main already (`dry/stale-at-main.md`): records hold identity
   Wald intervals while main builds range-logit / MOVER intervals, and 118 study modules write
-  `inference_scale` "identity" as a literal. Sent to the coordinator for an owner 12-21 02:20Z;
-  the label fix must land before the re-run.
+  `inference_scale` "identity" as a literal. Owner: cleverly-tmle #1232 marks the 62 stale
+  studies Rerun pending under roadmap fix 7, which this re-run owns. No label fix is needed:
+  `inference_scale` names the SE scale, not the interval shape (schema and a test say so).
+- X151 F5 0.2.12 constants selected (Eric 12-21 16:06Z, plans #1856,
+  rows/X151/fixes/F5/v0212/results-v3.md): kappa 0 (no clustered term), weighted df-cap scope,
+  b 0, F 20, F_att 24, F_is 160, propensity calibration k_min 20, ARM_LEVERAGE_EXACT on. On tmle
+  claude/x151-f5-v0212 @ 96d25cc5, not final: X151 sends the library PR merge commit and the
+  reruns-pending list after step 7.
 - Next:
   1. Tool follow-ups in `dry/stale-at-main.md` (timing columns, aggregate extras), with a review.
   2. Adapters for the streams that are not replayable, and settle the S3 failures.
