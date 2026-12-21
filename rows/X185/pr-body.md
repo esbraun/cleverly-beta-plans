@@ -32,3 +32,14 @@ The warning is pinned in the public exports. Natural-course frames and band cont
 Reassignment files now hash in the recorded case-sensitive order on both platforms. The tamper test uses a directory junction if Windows denies a symlink. The band fixture writes the exact LF bytes it hashes, and source scanners compare portable paths. Importing longitudinal designs no longer loads the Unix peak-memory module until a pilot needs it. Only the worker-kill test requires fork. It passes on Linux. A separate test forces the serial fallback and checks the caller process, thread and result order on both systems.
 
 Docs-waiver: docs/user-guide/refutation.md: The reassignment test still uses the same inputs, defaults and verdicts. The ordering change concerns the filenames used to verify saved validation records.
+
+## Numerical checks and memory
+
+The Windows run also exposed allocation peaks and platform-specific reference calculations. The R-loss assembly releases the original matrix before forming the Schur correction. The deep survival path multiplies into an independent gather. The old allocation sequence failed four existing memory checks and the new sequence passed with unchanged bounds. Comparisons with the original functions matched bit for bit in 90 assemblies and paths, 15 selections and 36 conditional-risk calls. The registered fits and results do not move.
+
+The test for adaptive IPTW compares each solver with matching array strides and reconstructs the propensities. A 60-digit Decimal calculation replaces the platform-dependent long-double reference, checked against 80 digits. The fold tie mutation moves the minimum by exactly one representable step. The hazard test checks each cause against the normalized logits, a zero no-event probability and an exact equal-logit control. The original adverse controls remain.
+
+Docs-waiver: docs/technical-reference/adaptive-tmle.md: Earlier matrix release preserves the R-loss calculation, packed fold moments and memory bounds.
+Docs-waiver: docs/technical-reference/continuous-time-survival.md: Reusing the gathered tail copy preserves the deep-pair recurrence, ordinary quotient and block memory budget.
+Docs-waiver: docs/user-guide/survival-exact-times.md: The temporary product uses less space inside a block. Group sizes, caching and memory checks are unchanged.
+Docs-waiver: docs/user-guide/trial-with-external-data.md: Earlier matrix release leaves the candidate terms, memory checks and worker limits unchanged.
