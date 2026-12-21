@@ -2,6 +2,19 @@
 
 ## Current state
 
+### 2026-12-21 18:30Z (handoff note)
+
+- Step 5c ran (93 core-h; outputs `claude/x151-f5-v0212-out-0/1`). Rule v2 returned to review;
+  diagnosis + review (`fixes/F5/v0212/diagnosis-5c.md`, `diagnosis-review-1.md`): bar artefacts.
+  Eric 12-21 16:06Z chose "Corrected rule on the same draws" and "Report [A3_ATT] with its 3%
+  shortfall". Rule v3 (`results-v3.md`, six declared departures D-1..D-6) selects: no clustered
+  term (kappa 0), weighted df-cap scope, b 0, F 20, F_att 24, F_is 160, k_min 20.
+- Step 5e on tmle `claude/x151-f5-v0212` @ 96d25cc5 (targeted tests pass except the record-pins
+  test, expected until step 7).
+- Next: fresh pilots (`pilots-brief.md`, two Sonnet runners, ~7 core-h), then step 6 declaration
+  (replace the A0 mutation control, which cannot fire at kappa 0; size by the predictive form;
+  A3_ATT reported) + Opus design review, then step 7 on GCP.
+
 ### 2026-12-20 07:00Z (handoff note)
 
 - Eric 12-20 16:32Z raised block C's cap to 76 (card); brief is final, two runners requested.

@@ -1,4 +1,4 @@
-# X151-F5 0.2.12: implementation notes for steps 5a and 5b
+# X151-F5 0.2.12: implementation notes for steps 5a, 5b and 5e
 
 2026-12-20. These notes go with `plan.md` (rev 4.1, section 9 decided). They record what the library branch
 holds for step 5a, what the harness `d2_select.py` does for step 5b, every shared test that
@@ -225,6 +225,71 @@ These change `cap_stops`, `sas_run_hours`, `evaluate` and `select` only. Compare
 - **R3.** `b_reported` reads k20 whatever k is.
 - The smoke `select` runs end to end ("return to review: 710 unread validity readings", as on
   smoke data), and `selftest` passes.
+
+## Step 5e: library constants (2026-12-21)
+
+Eric chose "Corrected rule on the same draws" at 16:06Z. Rule v3 (`results-v3.md`) chose no
+clustered term, the weighted scope and b = 0, with F 20, F_att 24 (D-5) and F_is 160 (D-6) and
+k_min 20. Library `claude/x151-f5-v0212` at `96d25cc5a922a92cb3005d010d42cfc53523874d` ships them.
+
+- **`_inference_status.py`:** `ARM_LEVERAGE_EXACT = True`; `CLUSTER_ARM_ALLOWANCE = 0.0`. Unchanged
+  values: `CLUSTER_ARM_SHAPE` `"bracket"` (inert at κ 0, kept so the shapes replay),
+  `ARM_DF_CAP_SCOPE` `"weighted"`, `ARM_LEVERAGE_ALLOWANCE` 0.0, the floors 20, 24 and 160. Each
+  constant's comment states where it came from. D-5 and D-6 are named as declared post-hoc calls,
+  and the disclosure is `diagnosis-5c.md`.
+- **Docs:** `docs/technical-reference/inference.md` ("Arm leverage correction") states that the
+  derived factor ships, that κ = 0, why, and the disclosure. `docs/user-guide/inference.md` says
+  the few-cluster widening still reads wide at six or fewer clusters (O-2). Roadmap F44 records
+  the 0.2.12 selection. Three paragraphs on the calibrated variance propensity, flagged by
+  `tests.prose`, were split; one in `point-treatment-tmle.md` is accepted in the ledger.
+  `sphinx-build -W` is clean.
+
+### Shared tests edited (5e)
+
+| test | change | why |
+| --- | --- | --- |
+| `tests/unit/test_arm_leverage.py::test_the_constants_are_the_d5_selection` | pins κ 0.0 and `ARM_LEVERAGE_EXACT is True` | the shipped constants |
+| `tests/unit/test_arm_leverage.py::test_the_cluster_arm_term_reads_its_shape_and_the_within_cluster_treatment` | the default-reads-the-constant check monkeypatches κ to 4.0 (bracket) and checks the transfer too | at κ 0 the check was vacuous; a nonzero witness |
+| `tests/unit/test_arm_leverage.py::test_a_fit_corrects_each_arm_estimate_at_its_weights_count` | the reported multiplier is the derived factor written out from w and h, the first-order factor its mutation, and `cap_count` is c_S | the derived factor ships; a weighted fit is inside the cap scope |
+| `tests/unit/test_arm_leverage_derived.py::test_one_t_penalty_inside_the_cap_scope` | sets κ to the D6 value explicitly | the test compares the shapes at a nonzero κ |
+| `tests/unit/test_arm_leverage_derived.py::_half_width` (the 40-cluster continuity test) | sets κ to the D6 value explicitly | same |
+| `tests/unit/test_sparse_arm_support.py::test_pins_are_the_library_constants` | κ pin 0.0; `ARM_LEVERAGE_EXACT` True | the study follows the library |
+| `tests/studies/sparse_arm_support.py` | `PINS["CLUSTER_ARM_ALLOWANCE"]` 0.0; `SWITCHES["ARM_LEVERAGE_EXACT"]` True; docstring | same |
+| `tests/unit/test_few_cluster_arm_means_design.py:684`, `tests/unit/test_few_cluster_floor_stacked_design.py:289` | strict xfail reasons re-declared (plan I4) | below |
+
+**The two live witnesses (plan I4).** Re-run at 5e on both modules (same witness draw): the
+declared-auto-bounds side reads **2.32 SD** (under the 3 SD bound; 2.71 under the old constants),
+but the exact-bounds side reads **1.48 SD**, not above 10 (1.98 under the old constants). With the
+calibrated variance propensity off (`TMLE._calibrates_variance = False`) the exact side reads 905
+SD and the declared side 3.11. So the draw no longer witnesses the bounds under the shipped
+calibration, and the old reasons ("3.63 SD") were already stale at `RUN`. The xfails stay strict
+and are re-declared with these values; the witness is re-chosen with the step 7 regeneration.
+
+**Expected failure until step 7.**
+`tests/unit/test_sparse_arm_support.py::test_the_committed_record_passes_every_gate_at_the_library_pins`
+fails: the committed record ran at κ 2.4207 and the first-order factor, and the pins now read 0.0
+(`{'CLUSTER_ARM_ALLOWANCE': 2.4207294103470627} != {'CLUSTER_ARM_ALLOWANCE': 0.0}`). Step 7
+regenerates the record at the new pins; no threshold or pin was relaxed to pass it.
+
+**The A0 mutation (diagnosis review 1, B-1).** `MUTATIONS["A0"]` replays κ = 0.0, now the shipped
+value, so it cannot fire. 5e leaves it in place; the step 6 declaration replaces it
+(`diagnosis-5c.md` section 8).
+
+### Checks run (5e, targeted only)
+
+- `test_arm_leverage`, `test_arm_leverage_derived`, `test_arm_leverage_compositions`,
+  `test_sparse_arm_support`, `test_support_label`, `test_composite_missing_data`,
+  `test_few_cluster_arm_means_design`, `test_few_cluster_floor_stacked_design`, `test_contrasts`,
+  `test_learned_rule_contrast`, `test_inference_status_registry`, `test_inference_status_reach`:
+  903 passed, 2 xfailed (the witnesses), 1 failed (the record-pins test above).
+- Neighbours: `test_cluster_interval_floors`, `test_cluster_status`, `test_few_cluster_reference`,
+  `test_interval_reference`, `test_replicate_weights`, `test_weighted_estimand`,
+  `test_rule_and_intervention_declarations`, `test_longitudinal_msm`, `test_estimand_floors`,
+  `test_support_rows`, `test_learned_rule_arms`, `test_learned_rule_compositions`,
+  `test_case_control`, `test_rule_widened_interval`, `test_summary_contract`,
+  `test_known_score_att`, `test_cluster_limits`: 5,536 passed.
+- `test_documentation_prose`: 25 passed. Ruff check and format clean on the changed files;
+  `sphinx-build -W --keep-going` clean.
 
 ## Departures from the plan
 

@@ -37,6 +37,8 @@ are found from this file's path)::
     PYTHONPATH=src:. python d2_select.py select <out.json> <shard root> ...
     PYTHONPATH=src:. python d2_select.py selftest
     PYTHONPATH=src:. python d2_select.py forecast <constants.json> <out.json> <shard root> ...
+    PYTHONPATH=src:. python d2_select.py pilot <1|2> <shard> <shards> <jobs> <out_dir>
+    PYTHONPATH=src:. python d2_select.py pilot-read <constants.json> <out.json> <held root> ... -- <fresh root> ...
 
 ``run`` writes one JSON line per draw to ``<out_dir>/<dev|held>/<cell>.<a>-<b>.jsonl``, one file per
 unit, skips draws already there (a restarted run resumes), runs the shard's dev units before its
@@ -1519,7 +1521,27 @@ def _checks(rows: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
 # ---------------------------------------------------------------------------------------------
 # Reading the output. The rule (plan 5.6) is fixed here before any new draw is read.
 
-RULE_VERSION: str = "2 (plan rev 4.1 section 5.6; implementation review 1 B1, B2, M1-M3, S5-S8, m5-m10; Eric 2026-12-20 O-1..O-6)"
+RULE_VERSION: str = (
+    "3 (plan rev 4.1 section 5.6; implementation review 1 B1, B2, M1-M3, S5-S8, m5-m10; Eric 2026-12-20 O-1..O-6; "
+    "post-hoc departures D-1..D-6 of diagnosis-5c.md, Eric 2026-12-21 16:06Z 'Corrected rule on the same draws')"
+)
+#: Rule v3's six post-hoc departures from rule v2 (``diagnosis-5c.md`` section 4, review 1 B-2).
+#: Each was made after the step 5c read and is a judgement call, not rule output.
+DEPARTURES: dict[str, str] = {
+    "D-1 (C-1)": "width guard redefined: SE/SD (t quantile divided out) - 1.28 SE > 1.10; the registered "
+    "width-ratio guard fails identically on every candidate, so it cannot rank them; it is still reported",
+    "D-2 (C-2)": "clustered stratum read on sparse_arm_support.STRATUM_CELLS (ATE for contrasts; EY1, EY0 for "
+    "arm means), the registered study's band, not the bar-reading subset",
+    "D-3 (C-3)": "B-1 and the owned clauses use plan 6.2's plug-in (the dev point as truth), not the predictive "
+    "form; plan review 1 B-1 and implementation review 2 had written the predictive form",
+    "D-4 (C-4)": "an H reading unread only because the shipped label covers its fits is listed, not counted as "
+    "unread validity",
+    "D-5 (F_att)": "F_att declared at 24 (today's): the corrected monotone rule would select 20, which the "
+    "[20, 24) sub-band (99% lower end 0.909-0.911) does not support",
+    "D-6 (F_is)": "F_is declared at 160 (today's): rung 40 passes dev but fails held (A3 in-sample SE/SD 0.874)",
+}
+#: D-5, D-6: the floors rule v3 ships, whatever its floor step prints (it prints that too).
+F_ATT_DECLARED, F_IS_DECLARED = 24.0, 160.0
 Z99: float = 2.5758
 CELL_COVERAGE, POOLED_COVERAGE, RATIO_FLOOR = 0.940, 0.945, 0.97
 UNAFFECTED_GAP, UNAFFECTED_RISE, WIDTH_GUARD = 0.03, 0.03, 1.10
@@ -1576,16 +1598,17 @@ CLAUSE_TWO: tuple[Clause, ...] = (Clause("ratio", "upper", 1.20),)
 
 
 def clause_forecast(clause: Clause, *, ratio: float, ratio_sd: float, n: int, covered: int, n_reg: float) -> float:
-    """Plan 5.5's plug-in pass probability of one clause at the owning study's registered draws.
+    """Plan 6.2's plug-in pass probability of one clause at the owning study's registered draws
+    (rule v3, D-3: the dev point is taken as truth, as 5.5's "same formula as the gated
+    readings (6.2)" asks).
 
     ``n_reg`` is the registered R times the dev share of fits the clause reads. A ratio clause
-    is ``sparse_arm_support.p_ratio``'s formula (dev ratio ``ratio`` with bootstrap SD
-    ``ratio_sd`` at ``n``), mirrored for an upper clause:
-    ``Phi((bound - r - Z sf) / sqrt(sd^2 + sf^2))`` with ``sf = sd sqrt(n / n_reg)``. A coverage
-    clause is ``p_coverage`` (Jeffreys beta-binomial on the 99% Clopper-Pearson end); its upper
-    side reads the uncovered count against ``1 - bound``, the same end by symmetry.
+    is ``Phi(gap / sf - Z)`` with ``sf = sd sqrt(n / n_reg)`` and ``gap`` the distance of the dev
+    ratio from the bound on the clause's side. A coverage clause is the binomial probability, at
+    the dev coverage, that the 99% Clopper-Pearson end at ``n_reg`` clears the bound; its upper
+    side reads the uncovered count against ``1 - bound``.
     """
-    from scipy.stats import norm
+    from scipy.stats import binom, norm
 
     s = d1._study()
     if n < 3 or n_reg < 1:
@@ -1594,27 +1617,87 @@ def clause_forecast(clause: Clause, *, ratio: float, ratio_sd: float, n: int, co
         if not (np.isfinite(ratio) and np.isfinite(ratio_sd)):
             return math.nan
         sf = ratio_sd * math.sqrt(n / n_reg)
-        den = math.sqrt(ratio_sd**2 + sf**2)
         gap = ratio - clause.bound if clause.side == "lower" else clause.bound - ratio
-        if den == 0:
+        if sf == 0:
             return float(gap >= 0)
-        return float(norm.cdf((gap - s.Z_CONF * sf) / den))
+        return float(norm.cdf(gap / sf - s.Z_CONF))
+    N = max(int(round(n_reg)), 1)
+    cov = covered / n
     if clause.side == "lower":
-        return float(s.p_coverage(covered, n, n_reg, bar=clause.bound))
-    return float(s.p_coverage(n - covered, n, n_reg, bar=1.0 - clause.bound))
+        return float(binom.sf(s.xstar(N, clause.bound) - 1, N, cov))
+    return float(binom.sf(s.xstar(N, 1.0 - clause.bound) - 1, N, 1.0 - cov))
 
 
-def load(dirs: list[str], subs: list[str]) -> dict[str, list[dict[str, Any]]]:
-    """Every draw under the shard roots, by cell, deduplicated by (sub-block, rep)."""
+def _timing_free(value: Any) -> Any:
+    """``value`` without its timing fields (any key ``seconds`` or ending ``_seconds``), with
+    every NaN replaced by one marker, so two copies of a draw compare equal on content."""
+    if isinstance(value, dict):
+        return {k: _timing_free(v) for k, v in value.items() if not (k == "seconds" or k.endswith("_seconds"))}
+    if isinstance(value, np.ndarray):
+        value = value.tolist()
+    if isinstance(value, (list, tuple)):
+        return [_timing_free(v) for v in value]
+    if isinstance(value, float) and math.isnan(value):
+        return "nan"
+    return value
+
+
+def _slim(value: Any) -> Any:
+    """``value`` in less memory: keys and strings interned, every list of scalars a tuple, and
+    a compact record's ``u`` rows (``[hw, covered, labelled, concentrated]``) one float array.
+    The full dev read of both shards is about 3.1 GB of JSON, which as plain objects does not
+    fit in 15 GB; slimmed it takes about 2.7 bytes a byte. ``select`` reads ``u`` rows only by
+    unpacking them into floats, and mutates no loaded record."""
+    if isinstance(value, dict):
+        return {sys.intern(k): (np.asarray(v, dtype=float) if k == "u" and isinstance(v, list) else _slim(v)) for k, v in value.items()}
+    if isinstance(value, list):
+        items = [_slim(v) for v in value]
+        return tuple(items) if all(not isinstance(v, (dict, list, tuple)) for v in items) else items
+    if isinstance(value, str):
+        return sys.intern(value)
+    return value
+
+
+class DuplicateDrawMismatch(ValueError):
+    """Two records of one draw differ beyond their timing: the read refuses."""
+
+
+def load(dirs: list[str], subs: list[str], *, report: dict[str, Any] | None = None) -> dict[str, list[dict[str, Any]]]:
+    """Every draw under the shard roots, by cell, deduplicated by (sub-block, rep).
+
+    A unit's ``.jsonl`` is skipped when its ``.jsonl.gz`` checkpoint exists (a stale partial
+    file left beside the complete unit). A draw recorded twice (a second driver on the same
+    unit) keeps its first record; every later copy must equal it on every field but the
+    timing (``seconds`` and ``*_seconds``), with NaN equal to NaN, or the read raises
+    :class:`DuplicateDrawMismatch`. ``report``, when given, receives the counts of skipped
+    files and dropped copies.
+    """
     seen: dict[str, dict[tuple[str, int], dict[str, Any]]] = {}
+    stale: list[str] = []
+    dropped = 0
+    units_with_copies: set[str] = set()
     for root_ in dirs:
         for sub in subs:
             folder = Path(root_) / sub
             for path in sorted([*folder.glob("*.jsonl"), *folder.glob("*.jsonl.gz")]):
+                if path.suffix == ".jsonl" and path.with_suffix(".jsonl.gz").exists():
+                    stale.append(f"{sub}/{path.name}")
+                    continue
                 stem = path.name.rsplit(".", 3 if path.suffix == ".gz" else 2)[0]
                 name = stem.replace("~", ":")
-                for row in read_lines(path):
-                    seen.setdefault(name, {})[(sub, row["rep"])] = row
+                rows = seen.setdefault(name, {})
+                for row in map(_slim, read_lines(path)):
+                    key = (sub, row["rep"])
+                    first = rows.get(key)
+                    if first is None:
+                        rows[key] = row
+                        continue
+                    if _timing_free(first) != _timing_free(row):
+                        raise DuplicateDrawMismatch(f"{sub}:{name} rep {row['rep']}: two records differ beyond their timing ({path})")
+                    dropped += 1
+                    units_with_copies.add(f"{sub}/{path.name}")
+    if report is not None:
+        report.update(stale_jsonl=sorted(stale), duplicate_copies=dropped, units_with_copies=sorted(units_with_copies))
     return {name: [rows[k] for k in sorted(rows)] for name, rows in seen.items()}
 
 
@@ -1762,14 +1845,19 @@ def _cp99(k: int, n: int) -> tuple[float, float]:
 
 
 def _plugin(r: Reading, N: float, ratio_gated: bool) -> float:
-    """B-1's plug-in: P(CP99 lower >= 0.92 | coverage) x P(ratio lower end clears) at N (6.2)."""
+    """B-1's plug-in (plan 6.2; rule v3, D-3): P(CP99 lower >= 0.92 | coverage) x
+    Phi((r - 0.92) / (sd sqrt(n / N)) - 2.576) at N, the dev point taken as truth. Rule v2 called
+    the predictive ``p_coverage`` and ``p_ratio`` here, against this docstring."""
+    from scipy.stats import binom, norm
+
     s = d1._study()
     if r.n < MIN_READ or not np.isfinite(r.ratio):
         return math.nan
-    Ns = N * r.supported_share
-    p = s.p_coverage(r.covered, r.n, Ns)
+    Ns = max(int(round(N * r.supported_share)), 1)
+    p = float(binom.sf(s.xstar(Ns) - 1, Ns, r.coverage))
     if ratio_gated:
-        p *= s.p_ratio(r.ratio, r.ratio_se, r.n, Ns)
+        sf = r.ratio_se * math.sqrt(r.n / Ns)
+        p *= float(norm.cdf((r.ratio - s.RATIO_BAR) / sf - s.Z_CONF)) if sf > 0 else float(r.ratio >= s.RATIO_BAR)
     return float(p)
 
 
@@ -1908,6 +1996,8 @@ def evaluate(
     band_groups: dict[str, list[int]] = {}
     stratum: dict[str, list[int]] = {}
     att_rows: list[tuple[str, int, int]] = []
+    att_bands: dict[str, list[int]] = {}
+    res["width_guard_registered"] = []
     readings: dict[str, Reading] = {}
     bars = d1.bar_readings()
     unaffected: list[tuple[float, float]] = []
@@ -1942,8 +2032,11 @@ def evaluate(
             res["fails"] += cell_fails
             if bar or name.startswith("W:"):
                 res["dff2_fails"] += cell_fails
+            # D-1: the guard reads SE/SD; the registered width-ratio guard is reported only.
+            if rd.ratio - 1.2816 * rd.ratio_se > WIDTH_GUARD:
+                res["fails"].append(f"{name}:{est} SE/SD width {rd.ratio:.3f}")
             if rd.width_ratio - 1.2816 * rd.width_se > WIDTH_GUARD:
-                res["fails"].append(f"{name}:{est} width {rd.width_ratio:.3f}")
+                res["width_guard_registered"].append(f"{name}:{est} width {rd.width_ratio:.3f}")
             ratios.append(rd.ratio)
             pooled_n += rd.n
             pooled_k += rd.covered
@@ -1953,6 +2046,13 @@ def evaluate(
                 g[1] += rd.covered
             if s.group(est) == "att":
                 att_rows.append((f"{name}:{est}", rd.n, rd.covered))
+                if cf:
+                    # D7 rule 2''s band clause: the ATT near-floor bands at F_att.
+                    for tag, top in (("4/3", 4 * fl / 3), ("2", 2 * fl)):
+                        m = rd.mask & (rd.c_lab >= fl) & (rd.c_lab < top)
+                        g = att_bands.setdefault(f"att:{tag}", [0, 0])
+                        g[0] += int(m.sum())
+                        g[1] += int((m & rd.covers).sum())
             grp = _bar_group(est)
             if bar and cf and grp is not None:
                 near = rd.mask & (rd.c_lab >= fl) & (rd.c_lab < 4 * fl / 3)
@@ -1961,12 +2061,13 @@ def evaluate(
                     g = band_groups.setdefault(f"{grp}:{tag}", [0, 0])
                     g[0] += int(m.sum())
                     g[1] += int((m & rd.covers).sum())
-                if _stratum_cell(name[2:]):
-                    fac = np.array([float(r["c_fac"]) for r in recs])
-                    strat = rd.mask & (np.nan_to_num(fac, nan=np.inf) < fl) & (rd.c_lab >= fl)
-                    st = stratum.setdefault(grp, [0, 0])
-                    st[0] += int(strat.sum())
-                    st[1] += int((strat & rd.covers).sum())
+            if name.startswith("S:") and cf and name[2:] in s.STRATUM_CELLS and est in ("ate", "ey1", "ey0"):
+                # D-2: the registered study's stratum (sparse_arm_support.BANDS["stratum"]).
+                fac = np.array([float(r["c_fac"]) for r in recs])
+                strat = rd.mask & (np.nan_to_num(fac, nan=np.inf) < fl) & (rd.c_lab >= fl)
+                st = stratum.setdefault("con" if est == "ate" else "arm", [0, 0])
+                st[0] += int(strat.sum())
+                st[1] += int((strat & rd.covers).sum())
             if bar:
                 # The unaffected readings (D-F18-2): raw SE/SD within 0.03 of known g.
                 rr = _variant_ratio(rows, "raw", est, key, truth[est], fl, name)
@@ -1985,7 +2086,7 @@ def evaluate(
             res["fails"].append(f"stratum {g}: {kk}/{n}")
     res["in_sample"] = in_sample.get("is", [0, 0])
     if "S" in blocks:
-        res["att_pool"] = _att_pool(att_rows)
+        res["att_pool"] = _att_pool(att_rows, att_bands)
         if not res["att_pool"]["pass"]:
             res["fails"].append("ATT pool (rule 2')")
         res["pooled_coverage"] = pooled_k / pooled_n if pooled_n else math.nan
@@ -2024,6 +2125,7 @@ def evaluate(
         res["owned"] = cache[hk] if cache is not None else value
         res["fails"] += res["owned"]["validity_fails"]
         res["unread_validity"] += res["owned"]["unread"]
+        res["unread_labelled"] = res["owned"]["unread_labelled"]
     if "S" in blocks:
         b1 = []
         sized: dict[str, int | None] = {}
@@ -2096,12 +2198,16 @@ def _rule3(
     return out
 
 
-def _att_pool(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
-    """D7's rule 2': Holm against 0.945 over the ATT readings, one-sided binomial."""
+def _att_pool(rows: list[tuple[str, int, int]], bands: dict[str, list[int]] | None = None) -> dict[str, Any]:
+    """D7's rule 2': Holm against 0.945 over the ATT readings, one-sided binomial, or an ATT
+    near-floor band's 99% lower end under 0.92 (rule v3 adds the band clause; diagnosis 5c)."""
     from scipy.stats import binom
 
+    band_fails = [
+        f"{g}: {k}/{n}" for g, (n, k) in sorted((bands or {}).items()) if n >= MIN_READ and _cp99(k, n)[0] < BAND_BAR
+    ]
     if not rows:
-        return {"pass": True, "rejected": []}
+        return {"pass": not band_fails, "rejected": [], "bands": bands or {}, "band_fails": band_fails}
     p = [(name, float(binom.cdf(k, n, ATT_POOL_NULL))) for name, n, k in rows if n]
     p.sort(key=lambda t: t[1])
     rejected = []
@@ -2111,7 +2217,7 @@ def _att_pool(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
             rejected.append(name)
         else:
             break
-    return {"pass": not rejected, "rejected": rejected}
+    return {"pass": not rejected and not band_fails, "rejected": rejected, "bands": bands or {}, "band_fails": band_fails}
 
 
 def _band_of(j: int) -> str | None:
@@ -2449,7 +2555,7 @@ def _owned(data: dict[str, list[dict[str, Any]]], key: str, k: int) -> dict[str,
     reads. A risk ratio is read on the interval's own scale, as ``sparse_arm_support`` reads it.
     """
     variant = f"k{k}"
-    out: dict[str, Any] = {"reds": {}, "validity_fails": [], "unread": [], "readings": {}, "tally": {}}
+    out: dict[str, Any] = {"reds": {}, "validity_fails": [], "unread": [], "unread_labelled": [], "readings": {}, "tally": {}}
     tally = out["tally"]
     table = owned_table()
     for name, rows in data.items():
@@ -2465,9 +2571,14 @@ def _owned(data: dict[str, list[dict[str, Any]]], key: str, k: int) -> dict[str,
                 z = arrays(recs, float(truth[est]), None)
                 rd = reading(z, zlib.crc32(f"{name}|{fam}|{est}".encode()))
                 label = f"{name}:{fam}:{est}"
-                out["readings"][label] = {"n": rd.n, "coverage": rd.coverage, "ratio": rd.ratio, "ratio_se": rd.ratio_se}
+                n_lab = int(np.sum((z["lab"] == 1) & np.isfinite(z["lo"]) & np.isfinite(z["hi"])))
+                out["readings"][label] = {"n": rd.n, "coverage": rd.coverage, "ratio": rd.ratio, "ratio_se": rd.ratio_se, "labelled": n_lab}
                 if rd.n < MIN_READ:
-                    out["unread"].append(f"H {label} n={rd.n}")
+                    # D-4: unread only because the shipped label covers the fits: listed apart.
+                    if rd.n + n_lab >= MIN_READ:
+                        out["unread_labelled"].append(f"H {label} n={rd.n} labelled={n_lab}")
+                    else:
+                        out["unread"].append(f"H {label} n={rd.n}")
                     continue
                 if rd.upper95 < CELL_COVERAGE:
                     out["validity_fails"].append(f"H {label} coverage {rd.coverage:.3f} (upper {rd.upper95:.3f})")
@@ -2675,7 +2786,10 @@ def _steps_1_2(data: dict[str, list[dict[str, Any]]], k: int, cache: dict[Any, A
     notes: list[str] = []
 
     def passes(ff: float, fa: float, fi: float) -> bool:
-        return not evaluate(data, key, ff, fa, fi, k, blocks=sw, cache=cache)["fails"]
+        # Rule v3: the monotone checks read the bars restricted to fits at or above each value;
+        # rule 3' is a whole-study upper guard and is read at the shipped floors only.
+        fails = evaluate(data, key, ff, fa, fi, k, blocks=sw, cache=cache)["fails"]
+        return not [x for x in fails if not x.startswith("rule 3'")]
 
     f = next((x for x in F_GRID if all(passes(y, F_ATT_SHIPPED, F_IS_SHIPPED) for y in F_GRID if y >= x)), None)
     if f is None:
@@ -2700,10 +2814,20 @@ def _steps_1_2(data: dict[str, list[dict[str, Any]]], k: int, cache: dict[Any, A
     if f_is is None:
         notes.append("F_is: no read rung passes")
         f_is = F_IS_SHIPPED
-    out.update(F=f, F_att=f_att, F_is=f_is)
+    # D-5, D-6: the floor step's own output is recorded, and the declared floors ship.
+    out["floors_by_rule"] = {"F": f, "F_att": f_att, "F_is": f_is, "notes": list(notes)}
+    notes = [x for x in notes if not x.startswith(("F_att", "F_is"))]
+    out.update(F=f, F_att=F_ATT_DECLARED, F_is=F_IS_DECLARED)
+    out["departures"] = DEPARTURES
+    shipped = evaluate(data, key, f, F_ATT_DECLARED, F_IS_DECLARED, k, blocks=sw, cache=cache)
+    out["fails_at_shipped_floors"] = shipped["fails"]
+    if shipped["fails"]:
+        notes.append(f"{len(shipped['fails'])} failures at the shipped floors")
     out["floor_notes"] = notes
     if notes:
         out["chosen_by"] = f"return to review: {'; '.join(notes)} (review 1, S8)"
+    elif out["chosen_by"] == "rule":
+        out["chosen_by"] = "rule v3 (departures D-1..D-6 declared)"
     return out
 
 
@@ -2711,7 +2835,11 @@ def select(data: dict[str, list[dict[str, Any]]], stops: list[str] | None = None
     """Plan 5.6 on the dev block: steps 1-2, the k re-read (repeating 1-2 once if k moves), the
     D7 witness rule, and the unread and cap-stop checks (review 1, M2)."""
     cache: dict[Any, Any] = {}
-    out: dict[str, Any] = {"rule_version": RULE_VERSION, "cap_stops": stops or []}
+    out: dict[str, Any] = {"rule_version": RULE_VERSION, "departures": DEPARTURES, "cap_stops": stops or []}
+    # D-4 holds only where the draws exist: no block H unit may be cap-stopped.
+    h_stops = [x for x in out["cap_stops"] if ":H:" in x]
+    if h_stops:
+        raise SystemExit(f"rule v3: block H cap stops {h_stops}; D-4 does not apply")
     first = _steps_1_2(data, 20, cache)
     out["steps_1_2"] = {kk: v for kk, v in first.items() if kk != "readings"}
     out["readings_k20"] = first["readings"]
@@ -2759,6 +2887,8 @@ def select(data: dict[str, list[dict[str, Any]]], stops: list[str] | None = None
     out["final"]["cleared"] = owned_cleared(res)
     out["final"]["owned"] = res["owned"]
     out["final"]["block_c"] = {kk: v for kk, v in res["block_c"].items()}
+    if res["fails"]:
+        out["chosen_by"] = f"return to review: {len(res['fails'])} failures at the final constants"
     # Step 6 (card O-2): the few-cluster clause 2 at J <= 6.
     j6 = res["block_c"]["j_le_6_forecast_min"]
     out["o2_trigger"] = {"j_le_6_forecast_min": j6, "fires": not (np.isfinite(j6) and j6 >= OWNED_FORECAST)}
@@ -2772,33 +2902,206 @@ def select(data: dict[str, list[dict[str, Any]]], stops: list[str] | None = None
         # its band, so nothing is chosen by the rule.
         out["chosen_by"] = f"return to review: {len(unread)} unread validity readings, {len(out['cap_stops'])} cap-stopped units"
     out["unread_validity"] = unread
+    out["unread_labelled"] = res.get("unread_labelled", [])
     return out
 
 
 def selftest() -> dict[str, Any]:
-    """Synthetic witnesses of the clause forecasts (review 1, B1): a calibration ratio at 1.05
-    with bootstrap SD 0.01 is not cleared at I6's registered R; a coverage of 0.985 fails I6's
-    upper coverage side; a reading at ratio 1.00 and coverage 0.95 clears every I6 clause; and
-    the upper ratio clause is the lower one mirrored."""
+    """Synthetic witnesses of the clause forecasts (review 1, B1; rule v3's plug-in, D-3): a
+    calibration ratio at 1.06 with bootstrap SD 0.03 is not cleared at I6's registered R; a
+    coverage of 0.985 fails I6's upper coverage side; a reading at ratio 1.00 and coverage 0.95
+    clears every I6 clause; and the upper ratio clause is the lower one mirrored."""
     R = owned_table()["I6"][2]
     n = 600
 
     def p(clause: Clause, ratio: float, covered: int) -> float:
-        return clause_forecast(clause, ratio=ratio, ratio_sd=0.01, n=n, covered=covered, n_reg=R)
+        return clause_forecast(clause, ratio=ratio, ratio_sd=0.03, n=n, covered=covered, n_reg=R)
 
     lo, up = CALIBRATION_CLAUSES[0], CALIBRATION_CLAUSES[1]
     cov_up = CALIBRATION_CLAUSES[3]
     out = {
-        "ratio_1.05_upper": p(up, 1.05, 570),
+        "ratio_1.06_upper": p(up, 1.06, 570),
         "coverage_0.985_upper": p(cov_up, 1.00, round(0.985 * n)),
         "clean_min": min(p(c, 1.00, 570) for c in CALIBRATION_CLAUSES),
         "upper_at_1.03": p(up, 1.03, 570),
     }
-    assert out["ratio_1.05_upper"] < OWNED_FORECAST, out
+    assert out["ratio_1.06_upper"] < OWNED_FORECAST, out
     assert out["coverage_0.985_upper"] < OWNED_FORECAST, out
     assert out["clean_min"] >= OWNED_FORECAST, out
     # 1.03 sits 0.04 under the upper bound 1.07, as 0.97 sits 0.04 over the lower bound 0.93.
     assert abs(p(lo, 0.97, 570) - out["upper_at_1.03"]) < 1e-12, out
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# Fresh pilots (plan 5.7; ``pilots-brief.md``). Run at the 5e library commit after the selection,
+# on a seed stream no selection read; nothing here reselects.
+
+#: The fresh stream ``[18, 7, root, rep]`` (plan 5.7), beside ``dev`` (5) and ``held`` (6).
+FRESH_SEED: int = 7
+BLOCK_SEEDS.setdefault("fresh", FRESH_SEED)
+d1.BLOCKS.setdefault("fresh", FRESH_SEED)
+
+#: Wave 1, ``cell: draws``: the five scale cells at 1,200 (their filed forecast reads these
+#: draws alone); at 2,400, ``ladder_n4000`` and ``A3_ATT`` (held plug-in under 0.90 at the
+#: declared R, plan 5.7), ``IS_S0.03_3`` (the step 5c read), and ``L0.04_id`` and
+#: ``ATT30_0.6_noid``, whose held predictive pass cannot reach 0.95 by N_max (step 7 sizes on the
+#: predictive form, ``diagnosis-5c.md`` section 6; ``results-v3.md``). Their forecasts read held
+#: and fresh draws together.
+PILOT_WAVE1: dict[str, int] = {
+    "S:scale_L0.0065_id": 1200,
+    "S:scale_L0.0065_noid": 1200,
+    "S:scale_IS": 1200,
+    "S:scale_rigidQ": 1200,
+    "S:scale_noise30": 1200,
+    "W:ladder_n4000": 2400,
+    "W:A3_ATT": 2400,
+    "S:IS_S0.03_3": 2400,
+    "S:L0.04_id": 2400,
+    "S:ATT30_0.6_noid": 2400,
+}
+#: Wave 2 adds draws 1,200-2,399 to each flagged scale cell (``pilot-read``'s ``wave2``, committed
+#: as ``pilots-wave2.json``), at most
+#: three cells (plan 5.8).
+PILOT_WAVE2_FROM, PILOT_WAVE2_TO, PILOT_WAVE2_MAX = 1200, 2400, 3
+#: Each wave's cap in core-hours over every shard (``pilots-brief.md``): about 1.25 times the
+#: planning cost, 14.4 for wave 1 and at most 4.6 for wave 2 (three of the costliest scale cells).
+PILOT_CAPS: dict[str, float] = {"1": 18.0, "2": 6.0}
+SCALE_CELLS: tuple[str, ...] = tuple(f"S:{c}" for c in d1.SCALE_COST)
+
+
+def pilot_units(out_dir: str, wave: str) -> list[tuple[tuple[Any, ...], float, int]]:
+    """The fresh units of a wave, 25 draws each: wave 1 every cell of :data:`PILOT_WAVE1` from
+    draw 0; wave 2 the flagged scale cells of ``pilots-wave2.json`` in this folder (the row thread
+    commits it from ``pilot-read``'s ``wave2``), draws 1,200-2,399, so
+    the two waves never share a unit and each shard keeps its wave-1 split."""
+    if wave == "1":
+        spans = {name: (0, n) for name, n in PILOT_WAVE1.items()}
+    else:
+        flagged = json.loads((HERE / "pilots-wave2.json").read_text())
+        if len(flagged) > PILOT_WAVE2_MAX or not set(flagged) <= set(SCALE_CELLS):
+            raise SystemExit(f"pilots-wave2.json must list at most {PILOT_WAVE2_MAX} scale cells: {flagged}")
+        spans = {name: (PILOT_WAVE2_FROM, PILOT_WAVE2_TO) for name in flagged}
+    out = []
+    for name, (lo, hi) in spans.items():
+        cell = by_name(name)
+        for a in range(lo, hi, UNIT):
+            b = min(hi, a + UNIT)
+            out.append((("fresh", name, a, b, out_dir, 0), cell.cost * (b - a), 0))
+    return out
+
+
+def pilot(wave: str, i: int, k: int, jobs: int, out_dir: str) -> None:
+    """Shard ``i`` of ``k`` of a pilot wave, as ``run`` runs a block, stopping at the wave's cap
+    share (:data:`PILOT_CAPS`)."""
+    tasks = [task for task, _, _ in shard(pilot_units(out_dir, wave), i, k)]
+    cap = PILOT_CAPS[wave] * 3600.0 / k
+    used = spent(out_dir, tasks)
+    print(f"pilot wave {wave} shard {i}/{k}: {len(tasks)} units, cap share {cap / 3600:.1f} core-h, spent {used / 3600:.2f}", flush=True)
+    stopped: list[str] = []
+    with ProcessPoolExecutor(jobs) as ex:
+        pending = list(tasks)
+        while pending and used < cap:
+            batch, pending = pending[: jobs * 2], pending[jobs * 2 :]
+            share = (cap - used) / max(len(batch), 1)
+            for name, sub, a, b, secs, cost, complete in ex.map(_unit, [(*t, share) for t in batch]):
+                used += cost
+                print(f"pilot {sub} {name} [{a},{b}) {secs:.0f}s; spent {used / 3600:.2f} core-h", flush=True)
+                if not complete:
+                    stopped.append(f"{sub}:{name}[{a},{b}) partial")
+        stopped += [f"{t[0]}:{t[1]}[{t[2]},{t[3]})" for t in pending]
+    if stopped:
+        print(f"CAP STOP pilot wave {wave} shard {i}: {len(stopped)} units unread", flush=True)
+        Path(out_dir, f"cap-stop-pilot-{wave}-{i}.json").write_text(json.dumps(stopped, indent=1))
+
+
+def _predictive(r: Reading, N: float, ratio_gated: bool) -> float:
+    """The predictive form (``sparse_arm_support.p_coverage`` x ``p_ratio``) at ``N``."""
+    s = d1._study()
+    if r.n < MIN_READ or not np.isfinite(r.ratio):
+        return math.nan
+    Ns = max(int(round(N * r.supported_share)), 1)
+    p = s.p_coverage(r.covered, r.n, Ns)
+    if ratio_gated:
+        p *= s.p_ratio(r.ratio, r.ratio_se, r.n, Ns)
+    return float(p)
+
+
+def _pilot_readings(data: dict[str, list[dict[str, Any]]], key: str, f: float, f_att: float, f_is: float, k: int) -> dict[str, Reading]:
+    """The pilot cells' readings, built as :func:`evaluate` builds its S' and W readings."""
+    s = d1._study()
+    variant = f"k{k}"
+    tally: dict[str, int] = {}
+    out: dict[str, Reading] = {}
+    for name, rows in data.items():
+        if name not in PILOT_WAVE1:
+            continue
+        truth = _sas_truth(name)
+        cf = _cross_fit(name)
+        for est in sorted({e for r in rows for e in r["variants"].get(variant, {})}):
+            if est not in truth:
+                continue
+            recs = _candidate_records(_records_of(rows, variant, est), key, tally)
+            z = arrays(recs, float(truth[est]), floor_of(cf, est, f, f_att, f_is))
+            out[f"{name}:{est}"] = reading(z, s.boot_seed(name, est))
+    return out
+
+
+def pilot_read(constants_: dict[str, Any], held: list[str], fresh: list[str]) -> dict[str, Any]:
+    """Every pilot reading at the shipped constants (plan 5.7): a scale cell on fresh draws
+    alone, every other reading on held and fresh together. Each reports its plug-in (B-1, plan
+    6.2) and predictive pass at the declared R, the N the plug-in sizes to 0.90 and the N the
+    predictive form sizes to 0.95 (step 7's sizing, ``diagnosis-5c.md`` section 6), both up to
+    the reading's N_max. A scale reading whose plug-in at its declared R is under 0.90 is
+    flagged; ``wave2`` lists at most three flagged cells, the lowest first."""
+    key = ckey((constants_["shape"], constants_["scope"], float(constants_.get("b", 0.0))))
+    args = (key, constants_["F"], constants_["F_att"], constants_["F_is"], int(constants_.get("k", 20)))
+    # Only the pilot cells' units are loaded: a full held load holds block C too (several GB).
+    import tempfile
+
+    scratch = Path(tempfile.mkdtemp(prefix="pilot-read-"))
+    roots = []
+    for i, (root_, subs) in enumerate([*((r, ("held",)) for r in held), *((r, ("fresh",)) for r in fresh)]):
+        for sub in subs:
+            (scratch / str(i) / sub).mkdir(parents=True, exist_ok=True)
+            for path in (Path(root_) / sub).glob("*.jsonl*"):
+                stem = path.name.rsplit(".", 3 if path.suffix == ".gz" else 2)[0]
+                if stem.replace("~", ":") in PILOT_WAVE1:
+                    (scratch / str(i) / sub / path.name).symlink_to(path.resolve())
+        roots.append(str(scratch / str(i)))
+    fresh_only = load(roots[len(held):], ["fresh"])
+    pooled = load(roots, ["held", "fresh"])
+    out: dict[str, Any] = {"key": key, "readings": [], "flagged": [], "wave2": []}
+    reads = {label: _pilot_readings(data, *args) for label, data in (("fresh", fresh_only), ("pooled", pooled))}
+    flagged = []
+    for cell, est, gated, declared, n_max in gated_readings():
+        if cell not in PILOT_WAVE1:
+            continue
+        source = "fresh" if cell in SCALE_CELLS else "pooled"
+        rd = reads[source].get(f"{cell}:{est}")
+        row: dict[str, Any] = {"reading": f"{cell}:{est}", "source": source, "declared": declared, "N_max": n_max}
+        if rd is None or rd.n < MIN_READ:
+            row["unread"] = True
+            out["readings"].append(row)
+            continue
+        plug = _plugin(rd, declared, gated)
+        sized = _sized_n(rd, declared, gated, n_max)
+        pred_n = next((N for N in range(declared, n_max + 1, 400) if _predictive(rd, N, gated) >= 0.95), None)
+        row.update(
+            n=rd.n, coverage=rd.coverage, ratio=rd.ratio, ratio_se=rd.ratio_se, supported_share=rd.supported_share,
+            plugin_at_declared=plug, predictive_at_declared=_predictive(rd, declared, gated),
+            plugin_sized_N=sized, predictive_sized_N_95=pred_n,
+        )
+        if cell in SCALE_CELLS and plug < B1_PASS:
+            flagged.append((plug, cell))
+            out["flagged"].append(row["reading"])
+        out["readings"].append(row)
+    cells_ = []
+    for _, cell in sorted(flagged):
+        if cell not in cells_:
+            cells_.append(cell)
+    out["wave2"] = cells_[:PILOT_WAVE2_MAX]
+    out["wave2_overflow"] = cells_[PILOT_WAVE2_MAX:]
     return out
 
 
@@ -2828,17 +3131,36 @@ def main(argv: list[str]) -> None:
     elif cmd == "selftest":
         print(json.dumps(selftest(), indent=1))
     elif cmd == "select":
-        data = load(argv[2:], ["dev"])
-        verdict = select(data, cap_stops(argv[2:]))
+        # Selection reads dev only, so only a dev unit's cap stop makes it ineligible; held
+        # stops are listed for the held read (step 5c read).
+        stops = cap_stops(argv[2:])
+        report: dict[str, Any] = {}
+        data = load(argv[2:], ["dev"], report=report)
+        verdict = select(data, [s for s in stops if ": dev:" in s])
+        verdict["load"] = report
+        verdict["held_cap_stops"] = [s for s in stops if ": held:" in s]
         Path(argv[1]).write_text(json.dumps(verdict, indent=1, default=str))
+        Path(argv[1]).with_name("d7.json").write_text(json.dumps(verdict["d7"], indent=1, default=str))
         print(json.dumps({k: verdict[k] for k in ("shape", "scope", "b", "F", "F_att", "F_is", "k", "chosen_by")}, indent=1))
     elif cmd == "forecast":
         constants_ = json.loads(Path(argv[1]).read_text())
-        data = load(argv[3:], ["held"])
+        report = {}
+        data = load(argv[3:], ["held"], report=report)
         key = ckey((constants_["shape"], constants_["scope"], float(constants_.get("b", 0.0))))
         res = evaluate(data, key, constants_["F"], constants_["F_att"], constants_["F_is"], int(constants_.get("k", 20)))
+        res["load"] = report
+        # The held units a cap stop left unread: the held read covers what is present.
+        res["held_cap_stops"] = [s for s in cap_stops(argv[3:]) if ": held:" in s]
         Path(argv[2]).write_text(json.dumps(res, indent=1, default=str))
         print(f"{len(res['fails'])} held failures; {len(res['unread'])} unread")
+    elif cmd == "pilot":
+        pilot(argv[1], int(argv[2]), int(argv[3]), int(argv[4]), argv[5])
+    elif cmd == "pilot-read":
+        constants_ = json.loads(Path(argv[1]).read_text())
+        sep = argv.index("--")
+        res = pilot_read(constants_, argv[3:sep], argv[sep + 1 :])
+        Path(argv[2]).write_text(json.dumps(res, indent=1, default=str))
+        print(json.dumps({k: res[k] for k in ("flagged", "wave2", "wave2_overflow")}, indent=1))
     else:
         raise SystemExit(__doc__)
 

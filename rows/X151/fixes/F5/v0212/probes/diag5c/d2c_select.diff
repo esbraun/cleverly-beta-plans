@@ -1,0 +1,69 @@
+--- <scratch>/wt-read/rows/X151/fixes/F5/v0212/d2_select.py	2026-12-21 05:18:10.687492490 +0000
++++ d2c_select.py	2026-12-21 06:38:22.552209665 +0000
+@@ -66,7 +66,7 @@
+ 
+ import numpy as np
+ 
+-HERE = Path(__file__).resolve().parent
++HERE = Path("<scratch>/wt-read/rows/X151/fixes/F5/v0212")
+ sys.path.insert(0, str(HERE.parents[1] / "F18" / "d1"))
+ import d1_select as d1  # noqa: E402
+ 
+@@ -1825,10 +1825,12 @@
+     s = d1._study()
+     if r.n < MIN_READ or not np.isfinite(r.ratio):
+         return math.nan
+-    Ns = N * r.supported_share
+-    p = s.p_coverage(r.covered, r.n, Ns)
++    from scipy import stats as _st
++    Ns = int(round(N * r.supported_share))
++    p = float(_st.binom.sf(s.xstar(Ns) - 1, Ns, r.coverage))  # diag 5c C-3: plan 6.2 plug-in
+     if ratio_gated:
+-        p *= s.p_ratio(r.ratio, r.ratio_se, r.n, Ns)
++        sf = r.ratio_se * math.sqrt(r.n / Ns)
++        p *= float(_st.norm.cdf((r.ratio - s.RATIO_BAR) / sf - s.Z_CONF))
+     return float(p)
+ 
+ 
+@@ -2001,8 +2003,8 @@
+             res["fails"] += cell_fails
+             if bar or name.startswith("W:"):
+                 res["dff2_fails"] += cell_fails
+-            if rd.width_ratio - 1.2816 * rd.width_se > WIDTH_GUARD:
+-                res["fails"].append(f"{name}:{est} width {rd.width_ratio:.3f}")
++            if rd.ratio - 1.2816 * rd.ratio_se > WIDTH_GUARD:  # diag 5c C-1: the guard reads SE/SD
++                res["fails"].append(f"{name}:{est} SE/SD width {rd.ratio:.3f}")
+             ratios.append(rd.ratio)
+             pooled_n += rd.n
+             pooled_k += rd.covered
+@@ -2020,12 +2022,19 @@
+                     g = band_groups.setdefault(f"{grp}:{tag}", [0, 0])
+                     g[0] += int(m.sum())
+                     g[1] += int((m & rd.covers).sum())
+-                if _stratum_cell(name[2:]):
++                if False:
+                     fac = np.array([float(r["c_fac"]) for r in recs])
+                     strat = rd.mask & (np.nan_to_num(fac, nan=np.inf) < fl) & (rd.c_lab >= fl)
+                     st = stratum.setdefault(grp, [0, 0])
+                     st[0] += int(strat.sum())
+                     st[1] += int((strat & rd.covers).sum())
++            if name.startswith("S:") and cf and name[2:] in s.STRATUM_CELLS and est in ("ate", "ey1", "ey0"):
++                # diag 5c C-2: the registered study's stratum (sparse_arm_support.BANDS "stratum")
++                fac = np.array([float(r["c_fac"]) for r in recs])
++                strat = rd.mask & (np.nan_to_num(fac, nan=np.inf) < fl) & (rd.c_lab >= fl)
++                st = stratum.setdefault("con" if est == "ate" else "arm", [0, 0])
++                st[0] += int(strat.sum())
++                st[1] += int((strat & rd.covers).sum())
+             if bar:
+                 # The unaffected readings (D-F18-2): raw SE/SD within 0.03 of known g.
+                 rr = _variant_ratio(rows, "raw", est, key, truth[est], fl, name)
+@@ -2825,7 +2834,8 @@
+     if out["d7"]["fired"]:
+         out["chosen_by"] = f"return to review: D7 fired on {out['d7']['fired']}"
+     out["diagnostics"] = diagnostics(data)
+-    unread = res["unread_validity"]
++    unread = [u for u in res["unread_validity"] if not u.startswith("H ")]  # diag 5c C-4
++    out["unread_labelled"] = [u for u in res["unread_validity"] if u.startswith("H ")]
+     if unread or out["cap_stops"]:
+         # Review 1, M2: an unread validity cell or a cap stop makes every candidate ineligible on
+         # its band, so nothing is chosen by the rule.
