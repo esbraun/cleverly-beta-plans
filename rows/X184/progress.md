@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Revision 2 passed independent review with no findings. No study run is warranted for the unchanged registered numeric inputs.
-- Branches: cleverly-tmle `audit/x184` starts at e42b72ba6b. No code changes yet.
+- State: The B5 observe.py replay now returns each treated relapse object and both of its limits at the correct second. Other acceptance checks remain in progress.
+- Branches: cleverly-tmle `audit/x184` @ c9b4e8797277.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Open decisions: None.
-- Next step: Implement revision 2 on audit/x184 and pin regression witnesses.
+- Next step: Complete the identity guards, consumer checks and regression tests.
 
 ## Evidence
 
