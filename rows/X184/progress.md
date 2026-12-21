@@ -2,9 +2,22 @@
 
 ## Current state
 
-- State: Claimed for reproduction and planning. The audited source is still main.
+- State: Reproduced on the audited main commit with both variance routes. Planning is underway.
 - Branches: cleverly-tmle `audit/x184` starts at e42b72ba6b. No code changes yet.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Open decisions: None.
-- Next step: Run the B5 adjacent-horizon probe from scope.md and compare all fitted and selected values. Write plan.md and land it before independent review.
+- Next step: Land plan revision 1 for independent review.
+
+## Evidence
+
+- 2026-12-20, e42b72ba6b, locked Python 3.13.18. Ran the B5 journey.py 1000,
+  adjacent_status.py and reviews/B5-adjacent/observe.py probes with Python -B.
+  Extended the make_estimate capture to all objects for patients(2000), seed 51219,
+  cross_fit=False, switched and influence_curve. With times 1209600 and 1209601,
+  six of twelve rows retained their own estimate and interval, including when filtered
+  alone. The treated relapse risk changed from 0.080032048 to 0.119964236 and the
+  relapse difference from -0.079952750 to -0.120045435. Storage, export and reload
+  kept eight of sixteen objects including ratios. A ten-second gap kept all sixteen
+  and all twelve curve rows matched. See survival/result.py:856-857 and 1091-1120.
+- Scratch: %TEMP%/X184-repro (cleanup denied by command policy).
