@@ -59,8 +59,8 @@ the library no longer ships. No compute is spent measuring a route that no longe
 **The probe**, when theory does not settle it: fit the gated cell paired at the old and new code on
 the study's own law, n and seeds, at most about 2 core-h (a few hundred replicates). Add the paired
 shift to the committed statistic. Rerun when the projected value fails the study's declared
-reading, or when the shift is significant and larger than half the committed distance to the
-reading's edge. Otherwise the result stands. The probe and its reading go in the PR body.
+reading. Otherwise the result stands (review: the half-distance clause read weaker than "strong
+reason", so it was dropped). The probe and its reading go in the PR body.
 
 **Who decides.** The row that makes the change classifies each registered study on its changed path
 as *rerun* (with its reason), *stands* (with the judgement: theory, probe, or no label), or

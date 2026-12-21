@@ -71,8 +71,9 @@ test.
 ## Defects found along the way
 
 A defect is fixed in the row that finds it. When the fix gives a registered study a reason to
-rerun ([studies](studies.md#when-a-study-reruns)), the study is regenerated in the same row; a study
-the fix only moves stands, with a **Recorded before** row. Do not defer it to a new roadmap item. Fix issues within the row rather than opening new
+rerun ([studies](studies.md#when-a-study-reruns)), the study is regenerated in the same row. A
+study the fix only moves stands, with a **Recorded before** row. Do not defer it to a new roadmap
+item. Fix issues within the row rather than opening new
 rows for them.
 
 ## Citations and sources
