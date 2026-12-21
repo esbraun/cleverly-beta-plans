@@ -2,13 +2,17 @@
 
 ## Current state
 
-Library `audit/x185` @ 83eda3346f6. Plans `audit/x185` @ 56fc14baa060 before this checkpoint. All stage reviews clean through final-review.md. All 11 notebooks re-executed and verified. Production docs, docs impact without waivers, Ruff, mypy, prose, 4,316 integration checks, 102 fast tutorial tests and all 9 eligible slow tutorial tests passed. No study, user decision or library PR pending.
-Local fast suite started 20:23 Pacific, 2026-12-20. Session 12481, `python -m pytest -q -n auto --dist loadgroup --tb=short -rfE --durations=25`, PYTEST_XDIST_AUTO_NUM_WORKERS=4, PYTHONUTF8=1, MPLBACKEND=Agg, OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1. Check process and %TEMP%/X185-fast.log. Resolve any failures, finish pr-body.md and check docs impact. Then PR, green CI, merge, check main CI, archive. Check concurrent X151 and X184 changes.
+Library `audit/x185` @ fcc4b2ba633, PR #1233. Plans `audit/x185` @ 302c34c015c5 before CI update. The initial PR worker failure was the only independent red. The reviewed fix from audit/x185-workers is now included. The new head runs full CI 50820245452, verification 50820245527 and docs impact 50820245529. Check live GitHub results; merge only on finished green, verify main, cancel leftover PR runs and archive.
+Linux 3.11 and 3.13 passed 18 worker tests each, Windows 14 plus four /proc skips. Earlier full Windows suite at 5ffb24d4bb4 and all other gates passed. The only subsequent edit is that Linux worker test, independently reviewed in worker-review-2.md. Ruff, formatting, types, prose and docs impact rechecked on fcc4b2ba633. No user decision, local run or study outstanding.
+Scratch: /home/esbraun/x185-py311
+Scratch: %TEMP%/X185alloc
+Scratch: %TEMP%/X185oracle
+Scratch: /home/esbraun/x185-verify
 Scratch: %TEMP%/X185tutorial
 Scratch: %TEMP%/X185grid
 Scratch: %TEMP%/X185source
 Scratch: %TEMP%/X185witness
-Automatic review denied these temporary cleanup commands including the detached tutorial worktree. Do not retry denied actions.
+Automatic review denied the three agents' temporary grid, source and witness cleanup commands. Do not retry denied actions.
 
 Reproduced EFA-001 at e42b72ba6b8 (base).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
@@ -34,4 +38,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Check run.
+Next step: Check full CI.
