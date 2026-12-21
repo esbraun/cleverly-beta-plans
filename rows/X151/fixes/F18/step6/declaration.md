@@ -245,6 +245,66 @@ for a scale reading whose fresh plug-in at R 2,000 is under 0.90, which the held
 for `scale_rigidQ` and possibly `scale_L0.0065_noid`. The forecast section is refiled from
 `pilot-read` ([below](#filling-the-pilot-sizes)).
 
+### 5.1 The ATT input read (design review 1, B-1), filed before any draw
+
+The ATT gates' held forecasts (rule 1′ 0.462, rule 3′ (a) on the ATT 0.731) come from one
+600-draw block, read five or more times. Design review 1 (B-1) found them to be an artefact of
+those inputs, not a measured shortfall. This read replaces the inputs with fresh draws. It is
+filed here, with its decision rule, before any of its draws is fitted. The library commit that
+holds the rule's code is the one `att-read-brief.md` names; the smoke fitted only replicates the
+read never reads (from 100,000 on).
+
+**What is drawn.**
+
+- **Stream:** `SeedSequence([18, 8, root, rep])`, spawned into two children (the draw's
+  generator and the fit's `random_state`, as the study's `replicate_seeds` spawns them), `root`
+  the study's `seed_root(cell)`. Dev is 5, held 6 and the pilots 7; no selection, forecast or
+  pilot read stream 8.
+- **Cells:** the eight E1 cells of `ATT_POOL` (`SATT0.02_3`, `SATT0.03_3`, `ATT30_0.9_noid`,
+  `ATT15_0.85_noid`, `ATT15_0.8_noid`, `L0.01_noid`, `L0.02_noid`, `L0.03_noid`) and the three
+  rule 3′ cells (`iid_equal100`, `iid_equal100_noid`, `ct_equal100`).
+- **Draws:** replicates 0 to 2,399 of each, 26,400 in all, fitted through the step 6 study's
+  `one_rep` (`run_unit`) at the brief's library commit, on two shards.
+- **Driver:** `probes/att_read.py` (`run`, `status`, `smoke`, `read`).
+
+**What is read, and nothing else.** From the fresh draws, per cell:
+
+- each E1 cell's ATT, supported and covered counts in rule 1′'s four bands and in the ATT pool's
+  two bands (`att_pool_counts`, as `summarize` reads them);
+- each rule 3′ cell's share with `c_lab` at its floor on every estimand of `ATT4`, over the
+  replicates that did not error (as `_rule3` reads it).
+
+No other reading of these draws is taken. The calibration, coverage and band readings of the
+eleven cells are not read, and rule 3′ (b)'s multiplier stays on held.
+
+**What is refiled.** `inputs()["att_pool"]` (the eight E1 entries), `["att_rule1"]` and
+`["rule3"]["shares"]` become held + fresh: counts summed, `N` 600 + 2,400. D7's four filed cells
+keep their held entries. The development block (`probes/review1/devatt.json`) was the selecting
+block; it is read as a sensitivity only, never pooled into the filed inputs.
+
+**Decision rule** (on held + fresh, 3,000 draws a cell):
+
+1. **Card to Eric**, on a confirmed shortfall, if any of these holds:
+   - rule 1′ itself rejects a band: each band of at least `ATT_RULE1_MIN` (200) supported fits
+     tests `binom.cdf(x, n, 0.935)`, one Holm family at 0.01 over every tested band of the eight
+     cells, as `att_rule1` reads the run;
+   - `L0.01_noid`'s `[F_att, 2F_att)` band reads a point coverage under 0.92;
+   - rule 3′ (a)'s law share, `((iid_equal100 + iid_equal100_noid) / 2 + ct_equal100) / 2`, is
+     under 0.99 on any estimand (the ATT is the one at issue).
+
+   Only then is a stated limit consistent with A3_ATT's on the table. The card carries the
+   reading, its 99% interval, the predictive and the plug-in, and the dev sensitivity.
+2. **Otherwise, run at E1's R** (and the rule 3′ cells at their R), under the 12-16 precedent,
+   with both forecasts stated for both gates: the predictive and the plug-in on held + fresh,
+   and dev + held + fresh beside them as a sensitivity.
+
+A replicate that errors is counted in no band and in no share. A cell with more than 0.5%
+errored replicates (`ERROR_FLAG`) is reported to the row thread for diagnosis before the refile;
+that alone does not route to Eric.
+
+The read moves no `R`, no floor, no threshold and no bar. Larger R is not an option (B-1:
+it lowers rule 1′'s forecast), nor is a higher F_att or moving the ATT gates to reported.
+
 ## 6. Stated limits
 
 - **A3_ATT** (Eric, "Report it with its 3% shortfall", 12-21 16:06Z): the three-arm ATT contrasts
