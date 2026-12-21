@@ -132,7 +132,7 @@ EOF
 git -C $CTMLE fetch -q origin claude/x151-f5-v0212 && git -C $CTMLE worktree prune
 [ -d $R ] || git -C $CTMLE worktree add -q --detach $R $LIB
 [ "$(git -C $R rev-parse HEAD)" = "$LIB" ] && [ -z "$(git -C $R status --porcelain)" ] || { echo "tmle worktree not clean at LIB: stop and report"; exit 1; }
-git -C $PLANS fetch -q origin $DIAG; git -C $PLANS cat-file -e $PREV || { echo "PREV missing: stop and report"; exit 1; }
+git -C $PLANS fetch -q origin main; git -C $PLANS fetch -q origin $DIAG 2>/dev/null; git -C $PLANS cat-file -e $PREV || { echo "PREV missing: stop and report"; exit 1; }
 mkdir -p $S/x151-f5p-script/$P $S/x151-f5p-script/$P1
 git -C $PLANS show $PREV:$P/d2_select.py > $SCRIPT || { echo "copy failed: stop and report"; exit 1; }
 git -C $PLANS show $PREV:$P1/d1_select.py > $S/x151-f5p-script/$P1/d1_select.py || { echo "copy failed: stop and report"; exit 1; }
