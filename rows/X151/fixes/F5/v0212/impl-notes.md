@@ -291,6 +291,15 @@ value, so it cannot fire. 5e leaves it in place; the step 6 declaration replaces
 - `test_documentation_prose`: 25 passed. Ruff check and format clean on the changed files;
   `sphinx-build -W --keep-going` clean.
 
+## Step 6: the revision F18 declaration (draft, 2026-12-21)
+
+The library commits `c6cacf52` to `51c2c10e` on `claude/x151-f5-v0212` amend the
+`sparse-arm-support` study to revision F18 and change nothing under `src/`. The shared-test edits
+(pre-approved) are listed in `../../F18/step6/declaration.md` section 9: six tests updated, one
+replaced (`wrong_arm`'s coverage reading by its labelled-share drop) and seven added. The record
+test stays red until step 7, as at 5e. The A0, raw and wrong_arm replacements and their re-reads
+are in that declaration's section 4.
+
 ## Departures from the plan
 
 - **The heavy C2 witness.** The plan's heavy design (A ≈ 0.36) falls under the count floor
