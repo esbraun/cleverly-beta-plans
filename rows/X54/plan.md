@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.1, 2026-12-21
+Rev 7.2, 2026-12-21
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1043,8 +1043,9 @@ catches it.
     (artifact tier, measured time added to `tests/ci-budget.json`), and their unit witnesses on
     constructed cells and on whole cells of part (k)'s `few-cluster-floor-tmle` (six light cells read
     through `read_row_columns`; a sample of a cell's rows cannot reproduce its bootstrap, m4).
-18. **Sequential looks** (rev 7.1, 5.8). (a) The boundaries (interim 3.89, fail 3.29 from 3,000,
-    final 2.584) and the pass error 0.005 at the threshold, by numerical integration. (b)
+18. **Sequential looks** (rev 7.2, 5.8). (a) The boundaries (interim 3.89, fail 3.29 from 3,000,
+    final 2.584 within 0.002) and the pass error 0.005 within 0.0002 at the threshold, by
+    numerical integration on a grid of 0.001. (b)
     Deterministic witnesses on constructed per-look moments, each of which a named wrong
     implementation fails (plan review 7, M6): a G1 statistic between 2.576 and 2.584 at the final
     look reads red (catches the fixed-R level); a cell that passes at 2,000 and whose 8,000
@@ -1052,10 +1053,11 @@ catches it.
     its decided cells keep their verdicts (stopping on some cells); a clause-2 failure at 2,000
     does not fail before 3,000 and fails at 3,000 (early fails); G2 at +0.30 SD and at -0.30 SD each
     fail, from 3,000 only (a sign error in either half); a clause-1 failure fails on a licensed
-    law and is reported only on an unlicensed one; a configuration past its loss allowance is red
-    from 3,000 and not before, and its imputation legs read at the look's level; a cell at 0.95
+    law and is reported only on an unlicensed one; a configuration with 11 losses at 1,000 and 25 at
+    3,000 is not red at 3,000, one with 31 at 3,000 is, and the imputation legs read at the
+    look's level; a cell at 0.95
     with fixed counts passes at 1,000. (c) The clause bounds are the normal bound on the log ratio
-    from the bootstrap SE. (d) A process killed between the decision write and the checkpoint
+    with the moments' delta-method SE, recomputed from the per-look blocks. (d) A process killed between the decision write and the checkpoint
     resumes with the same decisions. (e) A smoke key's decisions equal a recomputation from its
     rows.
 
@@ -1109,6 +1111,11 @@ catches it.
   - Registration gates clause 1 on the committed `pilot-clause-one.csv` licensing plus the
     joining step cells (`clause_one_licensing`, M4); a key with no licensed estimate gates
     clause 1 nowhere (an explicit empty entry), never everywhere.
+- **S-l2 and S-l3** read clauses 1 and 2 as a normal bound on the log ratio with the
+  delta-method SE from the cell moments, at every look of 5.8, not the percentile bootstrap
+  (rev 7.2: a percentile at the interim levels rests on under one resample of 10,000, and the
+  per-look record can recompute only the moments' SE). Every other rule of this section holds for
+  them as stated.
 - **Positives gate on every law** the fit reads (a floor must hold where the dependence is weak).
 - **Sizing**, declared before any pilot (`sizing_rev5.py`, output `sizing_rev5.txt`). A key's
   floor is raised by any red at or above it, so with many cells per key a calibrated interval can
@@ -1539,15 +1546,16 @@ catches it.
   regimen. Those rates under-price a runner: S-l1's runners recorded 901 CPU-h against 581
   planned from rates of the same kind (1.55), and on one machine the subject fits 1.29 to 1.79
   times slower at `fbfcb1369` than at `69f2ff1e7` (plan review 7, B1). cleverly-tmle #1236
-  (stored support classifications, result-neutral) takes about 10% to 25% off a fit at
+  (stored support classifications, result-neutral) takes a median 0 to 20% off a fit at
   `fbfcb1369` (`diag/l-seq/time_fits_cache.txt`; this machine's timings are noisy, three
-  alternating runs), and step 6 builds on it. Factor 1.3 on the planning rates (1.55 x 0.85),
-  until the smoke measures the runner rate at the run commit. With the
+  alternating runs; plan review 7b m-a), and step 6 builds on it. Factor 1.45 on the planning
+  rates (1.55 x 0.93; S-l1 ran at `9029c60e`, which fits this subject no faster than
+  `fbfcb1369`), until the smoke measures the runner rate at the run commit. With the
   sequential looks of 5.8 at 0.80 of the fixed-R cost for S-l2 (about 36 gated cells per fit
   configuration; the S-l1 replay at 30.8 cells per configuration reads 0.798 at interim z 3.89,
-  plan review 7, M2): property 1,434 x 1.3 x 0.80 = 1,491 CPU-h (fixed R at the same rate:
-  1,864). Pilot at every count 94, primary 3. **Declared 1,590 CPU-h**, re-projected from the
-  smoke and pilot, returning above 1,990.
+  plan review 7, M2): property 1,434 x 1.45 x 0.80 = 1,663 CPU-h (fixed R at the same rate:
+  2,079). Pilot at every count 105, primary 3. **Declared 1,770 CPU-h**, re-projected from the
+  smoke and pilot, returning above 2,210.
 
 ### 5.3 S-l3: `few-cluster-longitudinal-msm`
 
@@ -1578,10 +1586,10 @@ catches it.
   0.038 against 0.038, `time_rev2_one_thread.txt`), so S-l3 is priced at S-l2's rates per count:
   three links over the 318 categorical units, both mechanisms, 2 size laws, 1,505 CPU s per
   replicate over both ladders, 3,344 CPU-h at R = 8,000 (in-sample 1,065, cross-fitted 2,280).
-  At S-l2's factor 1.3 and the sequential fraction 0.61 (5.6 gated cells per configuration, as
-  S-l1's 6.8, whose replay reads 0.587 at interim z 3.89): property 3,344 x 1.3 x 0.61 = 2,652
-  CPU-h (fixed R at the same rate: 4,347). Pilot at every count 217. **Declared 2,870 CPU-h**,
-  re-projected from the smoke and pilot, returning above 3,590.
+  At S-l2's factor 1.45 and the sequential fraction 0.61 (5.6 gated cells per configuration, as
+  S-l1's 6.8, whose replay reads 0.587 at interim z 3.89): property 3,344 x 1.45 x 0.61 = 2,958
+  CPU-h (fixed R at the same rate: 4,849). Pilot at every count 242. **Declared 3,200 CPU-h**,
+  re-projected from the smoke and pilot, returning above 4,000.
 - **Replications**: the sequential looks of 5.8, capped at R = 8,000; the stopping unit is one
   link's fit configuration.
 
@@ -1708,11 +1716,17 @@ per-draw rows every 1,000 replicates to local disk. Runners push finished keys' 
 brief's branch at least hourly.
 
 **Not changed.** Laws, cells, seeds, R, thresholds, sizing, keys, floors and every rule. The
-S-l2 and S-l3 modules use the same layout.
+S-l2 and S-l3 modules use the same layout, with two declared changes (5.8): they run the cell
+rule look by look, and their clauses 1 and 2 read the delta-method SE from the moments
+(`few_cluster_moments.se_ratio`, `paired_ratio`) in place of the percentile bootstrap, under a
+clause form of their own registered in `PROPERTY_RULES`. Their record tests recompute those
+clauses exactly from the per-look moment blocks, in place of test 17 check 2's bootstrap
+comparison; 5.7's heavy-tailed-SE mark ("control clause readings unreliable") stays on such
+cells.
 
-### 5.8 Sequential looks for S-l2 and S-l3 (rev 7.1)
+### 5.8 Sequential looks for S-l2 and S-l3 (rev 7.2)
 
-Eric (2026-12-05) asked for S-l2 and S-l3 to take less time without weakening them. Rev 7.1 keeps
+Eric (2026-12-05) asked for S-l2 and S-l3 to take less time without weakening them. Rev 7.2 keeps
 every law, design, mechanism, family, link, count and gate of 5.2 and 5.3, and every error level
 of 5.0, and stops a fit configuration once its cells are decided. The boundaries are chosen so
 that every cell's chance of passing, at every true value, stays within 0.2 points of the
@@ -1730,15 +1744,18 @@ rejected (plan review 7, M1).
   Clopper-Pearson bound at the look's level. G2: each one-sided half of the equivalence test of
   the bias against the 0.25 SD margin, the normal bound of the registered bias SE. Clause 1 (the
   paired ratio against 0.80, licensed laws only) and clause 2 (the shown-only SE ratio against
-  1.20): a normal bound on the log ratio from the registered bootstrap's SE of the log ratio
-  (B = 10,000), not a percentile, because a one-sided percentile at level 0.00005 would rest on
-  under one resample (plan review 7, M4). At the final look the same normal bound is used, so the
-  two clauses read a normal bound at every look; test 18 pins the construction.
+  1.20): a normal bound on the log ratio with the delta-method SE from the cell moments
+  (`few_cluster_moments.se_ratio`, `paired_ratio`), at every look including the final one (plan
+  reviews 7 M4 and 7b M-a). A one-sided percentile of a 10,000-resample bootstrap at level
+  0.00005 would rest on under one resample, and only the moments' SE can be recomputed from the
+  per-look record; the normal bound is also what the boundaries' Brownian calibration assumes.
+  This is a declared change of the clause form for these two studies (5.0, 5.7); test 18 pins it.
 - **Lost fits** keep the registered accounting (`tests/studies/evidence/failures.py`): the
   allowance `floor(0.01 n)` at the look's n, and every verdict leg must pass with the failed
-  values imputed over the unfavourable candidates, each leg at the look's level. A configuration
-  past its allowance at a look is red from the 3,000 look on, never before; below 3,000 it
-  continues (plan review 7, M3).
+  values imputed over the unfavourable candidates, each leg at the look's level. A pass at a look
+  needs the accounting to pass at that look's n. A red is decided only at a fail look (n of 3,000
+  or more), by that look's own accounting; an exceedance at 1,000 or 2,000 decides nothing (plan
+  reviews 7 M3 and 7b M-b).
 - **Pass boundary.** At looks 1 to 4 a cell passes when every component's one-sided bound at
   level 0.00005 (z 3.89) clears its threshold at the same look. At the final look each
   component's level is set so that its total probability of a pass at its threshold, over the
@@ -1862,9 +1879,9 @@ rate. Cloud runners have about 4 cores, so about 4 CPU-h per wall hour.
   runner; eight runners (the coordinator agreed, 2026-12-02), five waves of about 6 h, about 30 h. Cloud. The pilot
   (42 CPU-h, 16 shards packed by the module's per-key timing estimate) runs first on two runners,
   about 6 h.
-- **S-l2** (1,590 CPU-h, rev 7.1): sharded by draw key as S-l1 (5.7), each shard running its
-  keys look by look (5.8); eight cloud runners, about 50 h. Cloud.
-- **S-l3** (2,870 CPU-h, rev 7.1): the same layout; eight cloud runners, about 90 h, or GCP spot
+- **S-l2** (1,770 CPU-h, rev 7.2): sharded by draw key as S-l1 (5.7), each shard running its
+  keys look by look (5.8); eight cloud runners, about 55 h. Cloud.
+- **S-l3** (3,200 CPU-h, rev 7.2): the same layout; eight cloud runners, about 100 h, or GCP spot
   if the cloud runners cannot hold that long (Eric 12-18: cloud runners first, GCP when a study
   would take too long there). The brief decides from the smoke.
 - No R phase in any of them.

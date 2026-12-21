@@ -3,13 +3,14 @@
 ## Current state (2026-12-21 21:xx, thread "Redesign X54 S-l2 and S-l3 studies")
 
 - Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). Open: S-l2 and S-l3.
-- Plan rev 7.1 (plan review 7 remediated, table in `plan-review-7.md`): sequential looks (5.8,
-  interim z 3.89, fails from 3,000), budgets S-l2 1,590 and S-l3 2,870 CPU-h (fixed R at today's
-  rate would be about 1,860 and 4,350; rev 6.1's 1,520 and 3,520 were priced 1.5 times too low).
+- Plan rev 7.2 (reviews 7 and 7b remediated, tables in `plan-review-7.md`, `plan-review-7b.md`):
+  sequential looks (5.8, interim z 3.89, fails from 3,000, delta-method clause bounds), budgets
+  S-l2 1,770 and S-l3 3,200 CPU-h (fixed R at today's rate about 2,080 and 4,850; rev 6.1's
+  1,520 and 3,520 were priced at rates about 1.45 times too fast).
 - cleverly-tmle #1236 (stored support classifications, result-neutral, about 10-25% off small
   fits) is open on branch `claude/project-thread-ndapxd`; implementation review then merge on green.
 - Timing (5.6): pilots now; declaration and property runs after X187, X151 F5 0.2.12 and X238.
-- Next: re-review of rev 7.1 (short), then step 6 code (panel law, `PanelKnownMechanism`, the
+- Next: step 6 code (panel law, `PanelKnownMechanism`, the
   two modules, the sequential driver, test 18) on a branch from main after #1236, then pilots.
 - No runs in flight. Open decisions: none.
 
@@ -105,3 +106,4 @@ One dated entry per step, newest last.
 - 2026-12-05 15:2x: Eric asked to redesign S-l2 and S-l3 to take less time; then paused all work but in-flight studies (usage nearly exhausted). Findings so far in `study-shortening-l2-l3.md`: sequential looks with per-fit stopping would cut about 45% on S-l1's replay; per-fit overhead not yet profiled. PAUSED: no runs; resume with the next step there.
 - 2026-12-21 19:xx: resumed in thread "Redesign X54 S-l2 and S-l3 studies". Profiled the LTMLE subject at `fbfcb1369` (fits 0.81 to 0.97 of the planning time; a support-classification cache saves under 10%, not adopted) and replayed sequential looks on S-l1's gated cells (0.563 of the CPU with fails only from 3,000 draws). Plan rev 7: 5.8 sequential looks, test 18, budgets S-l2 850 and S-l3 1,960 CPU-h. `study-shortening-l2-l3.md` folded into the plan and deleted. Plan review next.
 - 2026-12-21 21:xx: plan review 7 (Opus): amend then implement, 1 blocker (B1 cross-machine timing), 8 majors, 5 minors, 2 nits. Found an LTMLE slowdown since `69f2ff1e7`; opened cleverly-tmle #1236 (stored support classifications). Rev 7.1 remediates all but n2 (header rule).
+- 2026-12-21 23:xx: re-review 7b (Opus) of rev 7.1: amend then implement, 2 majors (M-a clause bounds from moments, M-b loss allowance per look), 1 minor (factor 1.45), 3 nits. Rev 7.2 adopts all; no further review needed before step 6 (no blocker; the majors are wording and a declared clause form, checked by test 18 and the study design review). #1236 review blocker (stale cache under patched matching functions) fixed.
