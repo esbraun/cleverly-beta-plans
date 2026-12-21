@@ -2,10 +2,18 @@
 
 ## Current state
 
-State: Claimed for reproduction and planning. Both density routes need separate mean and contrast checks.
-Branches: TMLE base e016075d85e, worktree audit/x216. Plans changes go through audit/x216.
+State: Both routes reproduced. Rev 1 awaits independent review.
+Branches: TMLE base e016075d85e. Plans and library branches audit/x216.
 Open PRs: No library PR.
 Running jobs: None.
-Scratch: none
-Open decisions: None.
-Next step: Replay the policy controls in scope.md on the base and trace the licensing grids.
+Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees.
+Open decisions: None pending Eric.
+Next step: Review rev 1.
+
+## Reproduction at e016075d85e
+
+Thirteen single fits, no study runs. Use continuous A, Y, the law's covariates and Shift(0, cap=None) as reference. Each changed policy below retained support for its mean and difference with intervals, unchanged reason and limits, unless noted. These checks concern labels only.
+
+- canonical_shift_policies.shift_dgp at PRIMARY_CURVATURE, pandas sample 1400, seed 248899, QuadraticShiftOutcome and OracleShiftDensity with 320 bins, in-sample, simultaneous=False, max_iter=100, tol=1e-10, random_state=0. Mean and difference at +0.5 cap 3 were 3.140254 and 0.311313. At +1 cap 3 they were 3.306344 [3.190511, 3.423002] and 0.477403 [0.435179, 0.519513]. At +0.5 cap 1.5 they were 2.892164 and 0.063223. No warnings. Uncapped +0.25 and +0.5 warned about 0.1% and 0.2% above maximum. Adding Scale(1.2, cap=None) to the measured capped fit made all five outputs experimental with intervals and warnings. The three-bin control belongs to X218.
+- _point_shift_learned_density_law.draw(3000, 248899), estimator('crossfit_learned', frame, 42, policies=...), three folds, 40 bins. At +0.5 cap 5 mean and difference were 4.178642 and 0.784360. At cap 1.5 they were 3.482753 [3.380724, 3.585665] and 0.088470 [0.076296, 0.100762]. Neither fit warned. Uncapped +0.5, +1, -0.5 and +3 warned respectively about 0.5%, 1.3%, 0.2% and 27.1% outside observed dose bounds.
+- Scratch: %TEMP%/X216-repro (probe.py and cloudpickle, automatic cleanup denial, do not retry). Row-local .venv now installed from the lock with dev and docs.
