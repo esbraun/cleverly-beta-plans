@@ -2,7 +2,7 @@
 
 ## Current state
 
-Library `audit/x185` @ 357700856b0. Plans `audit/x185` @ b8bf4cbdee95 before docs remediation. Review the table in docs-review.md and the shared checker fix in ca751d56f99. No library PR. Source review clean. Remaining gates include tutorial and docs review, final local checks, PR and main CI.
+Library `audit/x185` @ d48bf3ebd6a. Plans `audit/x185` @ f1a29d7d79c5 before review files. Independent source, non-notebook docs, checker and first ten tutorial reviews clean. Review TWINS and any later diffs. No library PR. The prose ledger removes the resolved bootstrap paragraph. Local integration checks in session 42218, %TEMP%/X185-integration.log. Finish tutorial verification, lint, typecheck, nox docs, prose, docs impact with pr-body.md, fast tests, final review, PR and main CI.
 Local TWINS execution started 2026-12-20 18:34 Pacific, session 77524 in tutorials. In %TEMP%/X185tutorial, run.ps1 ranking-exposures twins-causal-inference runs scripts/execute_notebook.py --timeout 7200 and --check serially in tree @ 1fc0d9a4983. Check run.log, live kernel and git before resuming. Push verified notebook changes to audit/x185. Nine other notebooks passed both commands. Recheck population-impact with ca751d56f99 after TWINS. Then run test.ps1 for the affected fast and slow tutorial cases, one at a time. No study or pending user decision. Run the local fast suite separately with PYTHONUTF8=1 and MPLBACKEND=Agg.
 Scratch: %TEMP%/X185tutorial
 Scratch: %TEMP%/X185grid
@@ -34,4 +34,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Recheck guide.
+Next step: Check TWINS.

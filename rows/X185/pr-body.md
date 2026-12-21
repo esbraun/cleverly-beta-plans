@@ -20,3 +20,5 @@ The option, arm-specific outcome, support-key and support-label tests distinguis
 ## Local verification
 
 Fixed-sample regressions failed on the original labels and passed after the change. Targeted checks include the support grid, replay, retargeting, assessment, plots, simulation, E-values, provenance and the capability sweep.
+
+The population-impact notebook exposed a timing issue in the output comparison. A warning split identical printed text at different positions. The checker now moves stderr aside before it merges adjacent text chunks. Tests retain display boundaries, stream content and order within each stream. The prose ledger drops a resolved paragraph-length finding.
