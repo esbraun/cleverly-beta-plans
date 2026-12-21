@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import warnings
 from pathlib import Path
 from typing import Any
 
@@ -206,6 +207,7 @@ def blowups(sub: pd.DataFrame) -> dict[str, Any]:
     """Item 4: |psi - truth| / SE > 5 on k2 s0 against k10 s0, paired by draw; the k10
     baseline pooled over s0 and s1 with a Wilson 95% upper bound.  A fit with no SE is
     counted apart."""
+
     def z(part: pd.DataFrame) -> pd.Series:
         part = part.set_index("draw")
         return (part["psi"] - part["truth"]).abs() / part["se"]
@@ -224,8 +226,12 @@ def blowups(sub: pd.DataFrame) -> dict[str, Any]:
         "both": int((b2 & b10).sum()),
         "k2_rate": float(b2.mean()) if len(both) else math.nan,
         "k10_rate": float(b10.mean()) if len(both) else math.nan,
-        "k10_baseline": {"hits": hits, "fits": int(len(pz)), "rate": hits / len(pz) if len(pz) else math.nan,
-                         "upper95": _wilson_upper(hits, int(len(pz)))},
+        "k10_baseline": {
+            "hits": hits,
+            "fits": int(len(pz)),
+            "rate": hits / len(pz) if len(pz) else math.nan,
+            "upper95": _wilson_upper(hits, int(len(pz))),
+        },
         "max_z_k2": float(k2.max()) if k2.notna().any() else math.nan,
         "max_z_k10": float(k10.max()) if k10.notna().any() else math.nan,
     }
@@ -233,6 +239,7 @@ def blowups(sub: pd.DataFrame) -> dict[str, Any]:
 
 def discordance(sub: pd.DataFrame) -> dict[str, int]:
     """Item 6: coverage of k2 s0 against k10 s0, paired by draw (reported only)."""
+
     def cov(part: pd.DataFrame) -> pd.Series:
         part = part.set_index("draw").dropna(subset=["lo", "hi"])
         return (part["lo"] <= part["truth"]) & (part["truth"] <= part["hi"])
@@ -302,17 +309,27 @@ def rate_reading(cell: str, fits: pd.DataFrame, rows: pd.DataFrame) -> dict[str,
         for k in (10, 2):
             table = []
             for _, f in s0[s0["K"] == k].dropna(subset=["nuisance"]).iterrows():
-                se = cell_rows[(cell_rows["fit"] == "k10") & (cell_rows["split"] == 0)
-                               & (cell_rows["draw"] == f["draw"])].set_index("estimand")["se"]
-                table.append({"fit": "n_sl", "error": "", "seconds": f["seconds"], **f["nuisance"],
-                              **{f"se:{name}": se.get(name, np.nan) for name in se10.index}})
+                se = cell_rows[
+                    (cell_rows["fit"] == "k10")
+                    & (cell_rows["split"] == 0)
+                    & (cell_rows["draw"] == f["draw"])
+                ].set_index("estimand")["se"]
+                table.append(
+                    {
+                        "fit": "n_sl",
+                        "error": "",
+                        "seconds": f["seconds"],
+                        **f["nuisance"],
+                        **{f"se:{name}": se.get(name, np.nan) for name in se10.index},
+                    }
+                )
             got = bp.learned_bound(pd.DataFrame(table))
             bounds[f"k{k}"] = {name: v for name, v in got["bound_sd"].items()}
         out["bound_over_se"] = bounds
-        out["reaches_rate"] = bool(
-            out["ratios_pass"] and max(bounds["k2"].values()) <= RATE_SHARE
+        out["reaches_rate"] = bool(out["ratios_pass"] and max(bounds["k2"].values()) <= RATE_SHARE)
+        out["bound_note"] = (
+            "blip: learned_bound's conservative B (positivity floor), in k10 SE units"
         )
-        out["bound_note"] = "blip: learned_bound's conservative B (positivity floor), in k10 SE units"
         return out
     for name, se in se10.items():
         bounds[name] = {f"k{k}": _bound(cell, means[k], name) / se for k in (10, 2)}
@@ -339,6 +356,7 @@ def shares(cell: str, fits: pd.DataFrame) -> dict[str, Any]:
 
 
 def main() -> None:
+    warnings.simplefilter("ignore", RuntimeWarning)
     parser = argparse.ArgumentParser()
     parser.add_argument("--inputs", nargs="+", required=True)
     parser.add_argument("--output", required=True)
@@ -354,10 +372,17 @@ def main() -> None:
         cfit = fits[fits["cell"] == cell]
         entry: dict[str, Any] = {
             "draws": int(crow["draw"].nunique()),
-            "failed_fits": cfit.groupby("fit")["error"].apply(lambda s: int(s.notna().sum())).to_dict(),
+            "failed_fits": cfit.groupby("fit")["error"]
+            .apply(lambda s: int(s.notna().sum()))
+            .to_dict(),
             "errors": sorted({str(e)[:200] for e in cfit["error"].dropna()})[:10],
-            "seconds": cfit.groupby("fit")["seconds"].describe(percentiles=[0.9])[["mean", "90%", "max"]].round(2).to_dict("index"),
-            "realized_folds": cfit.groupby("fit")["realized_folds"].apply(lambda s: sorted({int(x) for x in s.dropna()})).to_dict(),
+            "seconds": cfit.groupby("fit")["seconds"]
+            .describe(percentiles=[0.9])[["mean", "90%", "max"]]
+            .round(2)
+            .to_dict("index"),
+            "realized_folds": cfit.groupby("fit")["realized_folds"]
+            .apply(lambda s: sorted({int(x) for x in s.dropna()}))
+            .to_dict(),
             "estimands": {},
         }
         if cell.endswith(":ad"):
@@ -374,8 +399,14 @@ def main() -> None:
                 "split_noise": r_stats(sub, seed),
                 "blowups": blowups(sub),
                 "discordance": discordance(sub),
-                "support": sub.groupby("fit")["support"].value_counts().unstack(fill_value=0).to_dict("index"),
-                "inference": sub.groupby("fit")["inference"].value_counts().unstack(fill_value=0).to_dict("index"),
+                "support": sub.groupby("fit")["support"]
+                .value_counts()
+                .unstack(fill_value=0)
+                .to_dict("index"),
+                "inference": sub.groupby("fit")["inference"]
+                .value_counts()
+                .unstack(fill_value=0)
+                .to_dict("index"),
             }
             r11 = sub[sub["repeats"] == 11]
             if not r11.empty:
@@ -416,8 +447,10 @@ def main() -> None:
             md.append("")
         summary["cells"][cell] = entry
         if "rate" in entry and entry["rate"].get("available"):
-            md.append(f"Rate reading {cell}: reaches rate {entry['rate']['reaches_rate']}, "
-                      f"ratios pass {entry['rate']['ratios_pass']}")
+            md.append(
+                f"Rate reading {cell}: reaches rate {entry['rate']['reaches_rate']}, "
+                f"ratios pass {entry['rate']['ratios_pass']}"
+            )
             md.append("")
     if devs:
         pd.concat(devs).to_csv(out / "k2_deviations.csv.gz", index=False)

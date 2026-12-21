@@ -48,12 +48,10 @@ Usage::
 from __future__ import annotations
 
 import argparse
-import itertools
 import json
 import os
 import platform
 import subprocess
-import sys
 import time
 import traceback
 import warnings
@@ -82,18 +80,19 @@ FITS = (
     *(("k2", 2, s, 1) for s in range(5)),
 )
 R11_FIT = ("k2r11", 2, 0, 11)
-#: Relative cost of a draw, from the smoke on a 4-core cloud session (for ordering only).
+#: Seconds per draw (no k2r11) from the 2026-12-21 smoke on a 4-core cloud session, 4 jobs;
+#: used to order the pool (heaviest first) and in the brief's estimate.
 COST = {
-    "tmle:cs": 1,
-    "tmle:ad": 100,
-    "ltmle:cs": 1,
-    "ltmle:ad": 30,
-    "sdr:cs": 1,
-    "sdr:ad": 30,
-    "ipsi:cs": 1,
-    "ipsi:ad": 30,
-    "blip:cs": 2,
-    "blip:ad": 130,
+    "tmle:cs": 0.2,
+    "tmle:ad": 44,
+    "ltmle:cs": 0.6,
+    "ltmle:ad": 122,
+    "sdr:cs": 0.8,
+    "sdr:ad": 170,
+    "ipsi:cs": 1.2,
+    "ipsi:ad": 187,
+    "blip:cs": 1.4,
+    "blip:ad": 196,
 }
 
 SEQ_COLUMNS_FINITE = {
@@ -144,6 +143,7 @@ def _booster(kind: str, seed: int) -> Any:
         "early_stopping": True,
         "validation_fraction": 0.2,
         "n_iter_no_change": 20,
+        "max_bins": 32,
         "random_state": seed,
     }
     if kind == "classifier":
@@ -155,7 +155,10 @@ def library(kind: str, seed: int) -> Any:
     """L-pt and L-long: main-terms GLM, degree-2 (pairwise products and squares), a cubic
     spline in every column (knots at the quartiles) and the shallow early-stopped booster.
 
-    The degree-2 and spline members are ridge-penalized (``C = 1`` logistic, ``alpha = 1``
+    The booster bins every column at 32 quantile bins: with the default 255 bins, a 250-row
+    training fold bins at its distinct values while a 450-row fold bins at weighted quantiles,
+    so the learner would change with K (and the weighted-quantile binning cost 5-10x the
+    time). The degree-2 and spline members are ridge-penalized (``C = 1`` logistic, ``alpha = 1``
     least squares, standardized columns): the unpenalized degree-2 and spline logistic GLMs
     separated at 250 training rows in the probe and were dropped from the ensemble.
     """
@@ -390,9 +393,7 @@ def regimens(est: str) -> tuple[dict[str, Any], str]:
     return {"never": 0, "always": 1}, "never"
 
 
-def fit_sequential(
-    est: str, arm: str, frame: pd.DataFrame, k: int, repeats: int, seed: int
-) -> Any:
+def fit_sequential(est: str, arm: str, frame: pd.DataFrame, k: int, repeats: int, seed: int) -> Any:
     from cleverly.longitudinal import IPSI, LTMLE, SDR
 
     cls = {"ltmle": LTMLE, "sdr": SDR, "ipsi": IPSI}[est]
@@ -473,9 +474,7 @@ def sequential_nuisance(est: str, result: Any, frame: pd.DataFrame) -> dict[str,
             by1 = np.asarray(s1.initial_by_arm, dtype=float)
             by2 = np.asarray(s2.initial_by_arm, dtype=float)
             q1_true = np.column_stack([long_q1(w1, w2, np.full_like(w1, a), plan) for a in (0, 1)])
-            q2_true = np.column_stack(
-                [_long_q2(w1, w2, l2f, a1, float(a)) for a in (0, 1)]
-            )
+            q2_true = np.column_stack([_long_q2(w1, w2, l2f, a1, float(a)) for a in (0, 1)])
             out[f"{label}_rmse_q1"] = _rmse(by1, q1_true)
             out[f"{label}_rmse_q2"] = _rmse(by2[c1_obs], q2_true[c1_obs])
         else:
@@ -502,7 +501,8 @@ def finite_shares(est: str, result: Any, frame: pd.DataFrame) -> dict[str, float
     scored rows whose cumulative factor ``g_bounds`` truncated, per regimen and node."""
     folds = np.asarray(result.folds.assignment)
     w, a1, c1, l2, a2, c2 = (
-        np.nan_to_num(frame[c].to_numpy(float), nan=-1.0) for c in ("W", "A1", "C1", "L2", "A2", "C2")
+        np.nan_to_num(frame[c].to_numpy(float), nan=-1.0)
+        for c in ("W", "A1", "C1", "L2", "A2", "C2")
     )
     at1 = c1 == 1.0
     observed_y = at1 & (c2 == 1.0)
@@ -511,7 +511,9 @@ def finite_shares(est: str, result: Any, frame: pd.DataFrame) -> dict[str, float
 
     reads: dict[str, list[int]] = {}
 
-    def count(name: str, train_rows: Any, train_cells: Any, read_rows: Any, read_cells: Any) -> None:
+    def count(
+        name: str, train_rows: Any, train_cells: Any, read_rows: Any, read_cells: Any
+    ) -> None:
         total = reads.setdefault(name, [0, 0])
         for f in np.unique(folds):
             held = (folds == f) & read_rows
@@ -610,6 +612,8 @@ def truths_of(cell: str) -> dict[str, float]:
 
 
 def _realized_folds(result: Any) -> int | None:
+    if hasattr(result, "single"):
+        result = result.single()
     plan = getattr(result, "split_plan", None)
     if plan is not None:
         return int(plan.n_folds)
@@ -794,7 +798,10 @@ def _environment() -> dict[str, Any]:
             "pandas": pd.__version__,
         },
         "nproc": os.cpu_count(),
-        "threads": {k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")},
+        "threads": {
+            k: os.environ.get(k)
+            for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")
+        },
     }
 
 
@@ -844,16 +851,22 @@ def cmd_run(args: argparse.Namespace) -> None:
             cell, draw, seconds = future.result()
             if seconds > 0:
                 done += 1
-                print(f"{time.strftime('%H:%M:%S')} {cell} draw {draw} {seconds:.1f}s "
-                      f"[{done}/{len(todo)}]", flush=True)
+                print(
+                    f"{time.strftime('%H:%M:%S')} {cell} draw {draw} {seconds:.1f}s "
+                    f"[{done}/{len(todo)}]",
+                    flush=True,
+                )
     missing = [
-        (c, d) for c, d in todo
+        (c, d)
+        for c, d in todo
         if not (out / "records" / c.replace(":", "_") / f"{d:04d}.json").exists()
     ]
     if missing:
         raise SystemExit(f"{len(missing)} tasks missing after the pool finished")
     (out / "done.json").write_text(
-        json.dumps({"tasks": len(todo), "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        json.dumps(
+            {"tasks": len(todo), "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        )
     )
     print("done", flush=True)
 
@@ -874,7 +887,7 @@ def cmd_truths(args: argparse.Namespace) -> None:
     out_mc = {}
     for delta in (1.0, DELTA):
         rng2 = np.random.default_rng(2)
-        u1, e, u2, u3 = (rng2.random(m), rng2.standard_normal(m), rng2.random(m), rng2.random(m))
+        u1, e, u2 = (rng2.random(m), rng2.standard_normal(m), rng2.random(m))
         a1 = (u1 < _tilt(long_g1(w1, w2), delta)).astype(float)
         l2 = _long_l2_mean(w1, a1) + e
         a2 = (u2 < _tilt(long_g2(w2, a1, l2), delta)).astype(float)
