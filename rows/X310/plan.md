@@ -90,7 +90,8 @@ k2 are G-r, its robust twin, the blow-up clause, G-shift and G1-relative (sectio
   `single_split_folds >= 2` with this study as evidence, and their limits name the law, the arms,
   the fold counts and n = 500 as the smallest n measured; an adaptive arm that did not decide is
   named there as off-rate.
-- *n defect, no K defect*: K adds no measured split noise beyond what k10 shows. The rows take `single_split_folds >= 2` at their own registered n and do not claim
+- *n defect, no K defect*: K adds no measured split noise beyond what k10 shows, but the
+  interval at n = 500 is not calibrated (G0 on k10, or G1 on k2 or k5, fails). The rows take `single_split_folds >= 2` at their own registered n and do not claim
   n = 500; G1 on k2 is read relative to k10. The k10 failure is diagnosed in this row: a defect is
   fixed here (project rule: fix within the row); a finite-sample red with no defect follows the
   red-cell rule of `guide/studies.md` (owner in the roadmap's Red-cell owners table).
@@ -263,19 +264,22 @@ n = 500. Arms k10, k5, k2 and k2_r11 on both arms of every estimator, common dra
   of r_2 - r_10 is at most 0.04 (Wald coverage loss at most 0.005), with the family read as the
   maximum over estimands and its bound from a draw-level bootstrap of that maximum. The same with
   rr in place of r. The same pair of gates on r_5 - r_10 for the k5 arm.
-- **Blow-up clause.** Paired per draw (k2 s0 against k10 s0): pass when the upper end of the
-  Newcombe paired score 99% interval of the difference in blow-up rates (Newcombe 1998, Stat Med
+- **Blow-up clause.** Paired per draw (k2 s0 against k10 s0): pass when the one-sided 99% upper
+  bound (no continuity correction) from the Newcombe paired score interval of the difference in blow-up rates (Newcombe 1998, Stat Med
   17:2635, method 10; unconditional, so it does not treat the discordant rate as known) is at most
   0.005 (the same coverage budget as G-r). The design test checks its level at the margin by
-  simulation, including the worst case of a k10 rate near 0, and keeps it at most 0.01. If the R
-  this clause needs exceeds 1.5 times the R the other gates need, the clause becomes a reported
-  reading and the robust twin carries the tail.
+  simulation, including the worst case of a k10 rate near 0, and keeps it at most 0.01; if the
+  check fails, the exact unconditional bound (Berger-Boos style, maximised over the nuisance
+  discordant rate) replaces it. "The R this clause needs" is the smallest R at which it passes
+  with probability at least 0.95 at a zero difference and the pilot's upper baseline rate. If it exceeds 1.5 times the R the other gates need, the clause becomes a reported
+  reading and G-r (not the robust twin, which ignores tails) carries the tail; the blow-up
+  can-fail control must then also fail G-r.
 - **G-shift (per estimand).** The 99% interval of mean(psi_k2 - psi_k10) / SE lies inside
   [-0.1, 0.1].
 - **G1 (calibration of the shipped interval).** On every k2, k5 and r11 cell: the SE-ratio rule
   (99% bootstrap interval inside [0.93, 1.07]) and the coverage clauses of `guide/studies.md`
   "Red cells", declared before the run; the conservative reading applies to r11 cells only, as in
-  X165. Reported in every branch.
+  X165. Part of the no-defect condition (section 1).
 - **G1-relative (a K gate).** Per estimand, the paired draw-level bootstrap 99% interval of the
   ratio of the k2 SE ratio to the k10 SE ratio lies inside [0.93, 1.07]: the k2 interval is as
   well calibrated as the k10 one, whatever n does to both.

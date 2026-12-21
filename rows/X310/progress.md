@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 5 (after plan review 4: 0 blockers, 2 majors, adopted); plan review 5 next.
+- State: plan rev 5 reviewed clean (plan review 5: implement, minors folded). Pilot driver next.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: narrow plan review 5 of rev 5, then write and smoke the pilot driver (plan 5.1).
+- Next step: write and smoke the pilot driver in rows/X310/pilot/ (plan 5.1), then the runner brief.
 
 ## Log
 
@@ -19,3 +19,4 @@ One dated entry per step, newest last.
 - 2026-12-21: plan review 2 (revise); plan rev 3.
 - 2026-12-21: plan review 3 (revise); plan rev 4.
 - 2026-12-21: plan review 4 (revise); plan rev 5.
+- 2026-12-21: plan review 5 clean (implement); minors folded.
