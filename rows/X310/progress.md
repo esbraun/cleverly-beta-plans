@@ -2,22 +2,46 @@
 
 ## Current state
 
-- State: plan phase done. Plan rev 5 (`rows/X310/plan.md`) passed plan review 5 clean after four
-  remediated rounds (reviews 1-5 beside it, each with its remediation table). Next phase: the
-  pilot (plan section 5.1), which is descriptive and gates nothing.
-- Branches: plans `claude/project-thread-u9am08` (plans PR #1870, merged with the plan). No
-  cleverly-tmle branch yet; the declaration branch will be `claude/x310-two-fold`.
-- Open PRs: none after #1870 merges.
-- Running jobs: none. Scratch: none.
-- Open decisions: none for Eric yet. A card goes to him only if the gated study finds a K defect
-  (plan section 1, Q2: recommend X165's option B).
-- Next step: write the pilot driver in `rows/X310/pilot/` against cleverly-tmle main (pin the
-  commit), covering plan 5 "Laws and arms", "Libraries", "Rate reading", "Fits per draw" (pilot
-  column) and 5.1 items 1-7 plus the per-record output; smoke it here with two draws per
-  estimator x arm (time each fit, including k2_r11 on a few draws); then write a mechanical
-  Sonnet runner brief (guide/studies.md "Runner briefs": keepalive with tools/wait_run.py,
-  checkpoint pushes to a `-ckpt` branch, Scratch line) with placement from the smoke's rate, and
-  ask the coordinator for the runner(s). R = 300 draws per estimator x arm at n = 500.
+- State: pilot phase. The scratch driver `rows/X310/pilot/x310_pilot.py` (plan 5.1, items 1-7 and
+  the per-record output) and its reader `x310_read.py` are written and smoked here (two draws per
+  estimator x arm, and six on the finite-law cells; every fit ran, none failed; the resume path
+  works). The runner brief is `rows/X310/pilot/runner-brief.md`: three Claude Cloud Sonnet
+  runners, shards 1/3-3/3, about 21 CPU-h each, about 7-8 h to a pushed result.
+- Pins: cleverly-tmle `fbfcb136` (main); driver at plans `95591cf0` (sha256 in the brief).
+- Branches: plans `claude/project-thread-cb7r4n` (this phase's plans PR); checkpoint branch plans
+  `claude/x310-pilot-ckpt` (records land in `ckpt/x310-pilot/shard-<i>/`). No cleverly-tmle branch
+  yet; the declaration branch will be `claude/x310-two-fold`.
+- Running jobs: the three pilot runners once the coordinator starts them. Scratch (on each
+  runner): `/home/user/x310-run`, `/home/user/x310-ckpt`; the brief deletes both.
+- How to read: when all three shards report, pull the checkpoint branch and run
+  `PYTHONPATH=<tmle>/src:<tmle> python rows/X310/pilot/x310_read.py --inputs
+  <ckpt>/ckpt/x310-pilot/shard-1 <ckpt>/ckpt/x310-pilot/shard-2 <ckpt>/ckpt/x310-pilot/shard-3
+  --output <scratch>` at the pin, then commit `summary.md` and `summary.json` to
+  `rows/X310/pilot/results/`.
+- Design notes for rev 6 (from the probes and the smoke; the pilot measures them):
+  - Library choices the plan left open, made in the driver: L-pt and L-long's degree-2 and
+    spline members are ridge-penalized (the unpenalized logistic GLMs separated at 250 rows and
+    were dropped from the ensemble); the booster is scikit-learn's early-stopped
+    `HistGradientBoosting` at 32 bins (at the default 255 bins a 250-row fold bins at distinct
+    values and a 450-row fold at weighted quantiles, so the learner changed with K). Law N keeps
+    `study_super_learner()` (CatBoost).
+  - The IPSI adaptive truths are a product Gauss-Hermite rule (48 nodes per axis) instead of plan
+    5's Monte Carlo: it reproduces `make_longitudinal`'s static truths exactly and matches a
+    2e6-unit Monte Carlo of the tilted law within one MC SE.
+  - On the finite law, `CellMeans` at 250 training rows can estimate a cumulative factor of 0,
+    and when `g_bounds` truncates more than 5% of a node's scored rows LTMLE and SDR withhold the
+    SE (`truncated_cumulative_plugin`); IPSI and SDR also report `out_of_range_plugin`. The
+    smoke saw both, mostly at k2 and k2r11. The reader counts withheld SEs per K: rev 6 must say
+    how G1 and G-r treat a draw whose fit withholds its SE.
+  - The rate criterion B <= 0.2 SE looks out of reach at n = 500 for every adaptive arm on the
+    smoke's two draws (TMLE B about 2 SE; LTMLE 0.5-1; SDR and IPSI 0.3-2.4; law N's conservative
+    bound far above 1). If the pilot confirms it, no adaptive arm decides, and rev 6 must either
+    find a library that reaches it or restate the criterion; that is a design-review question.
+  - IPSI fits on both laws read `experimental` (the support key); the reader tabulates labels
+    per K.
+- Open decisions: none for Eric yet.
+- Next step: when the runners report, read the pilot (items 1-7) and write plan rev 6 (plan 8,
+  step 3).
 
 ## Log
 
@@ -30,3 +54,4 @@ One dated entry per step, newest last.
 - 2026-12-21: plan review 3 (revise); plan rev 4.
 - 2026-12-21: plan review 4 (revise); plan rev 5.
 - 2026-12-21: plan review 5 clean (implement); minors folded.
+- 2026-12-21: pilot driver and reader written and smoked; runner brief (3 shards); checkpoint branch `claude/x310-pilot-ckpt`.
