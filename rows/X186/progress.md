@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Ready for PR once the local fast suite clears. Base runs 50835337664 and 50835372733 passed, issue #1234 closed. Final seven modules passed 6357 tests. No study needed. See handoffs/X186.md.
-- Branches: plans `audit/x186` from 7aa84dc11e34, library `audit/x186` @ 643b4ae11e6.
-- Open PRs: No library PR.
-- Running jobs: Windows eudaimonia four workers, PYTEST_XDIST_AUTO_NUM_WORKERS=4 python -m pytest -q -n auto --dist loadgroup --tb=short -rfE (session 53087 PID 19520, .venv/x186-fast.log). Started at e45003a996b. X199 queued behind PID 19520. No studies.
+- State: Local suite passed 81717 tests plus 2827 skips and 11 expected failures. See handoffs/X186.md for final tests and clean reviews. No studies needed.
+- Branches: plans `audit/x186` from 1447fe783daa, library `audit/x186` @ 643b4ae11e6.
+- Open PRs: Library #1237 mergeable, full CI pending.
+- Running jobs: Actions PR full 50901056857 and full dispatch 50901126056, verification 50901056866 and docs 50901056845.
 - Scratch: %TEMP%/x186-probe and %TEMP%/x186-docs, plus library .venv/x186-m1-cache (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Check local suite, then docs impact and PR.
+- Next step: Verify checks and merge.
 
 ## Reproduction
 
