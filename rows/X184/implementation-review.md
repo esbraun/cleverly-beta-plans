@@ -25,3 +25,10 @@ Reviewed X184 revision 2 against e42b72ba6b...b66b949934d on audit/x184, includi
 | Finding | Disposition | Verification |
 | --- | --- | --- |
 | 1 | Fixed at 24f98342bdf. The truth helper documents exact time keys and using the curve parameter. | Only three docstring lines changed. All 21 dataset tests, prose review, docs impact and the strict docs rebuild passed. No statistical claim or study changed. |
+
+## CI remediation and independent review
+
+- Job 156478226108 in 50709912878 caught an unregistered Python block in the continuous-time survival technical reference. The 7697 local documentation tests had not included that registration check.
+- Fixed in `audit/x184-runtime` @ 01411db47ea. The new PRELUDES entry executes the unchanged example on a fit with events at both times. Four targeted checks, Ruff lint and formatting passed.
+- Coordinator record of the fresh focused review of 24f98342bdf...01411db47ea. Verdict merge after fixes, no findings or outstanding fixes. Removing the registration in memory reproduced the failure. The example selected three later estimates, the two times had distinct risks, and two runs produced identical curve frames. Three targeted checks and docs impact passed. The change increases shared coverage with no exemption, threshold or claim change.
+- Automatic review denied the reviewer's combined scratch cleanup and report command. The reviewer returned the verdict directly. The scratch subdirectories are inside the row's local virtual environment.
