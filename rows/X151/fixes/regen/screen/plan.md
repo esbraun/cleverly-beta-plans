@@ -1,8 +1,34 @@
 # One consolidated study re-run for X151 and the external audit fixes
 
-Rev 3, 2026-12-20. Answers design review 1 (`review-1.md`) and confirming review 2
-(`review-2.md`). Owner: thread "Plan one consolidated study re-run". Plan only: no study
-runs from this file until its design review passes and the steps below say so.
+Rev 4, 2026-12-21: rescoped to Eric's rerun rule (22:02Z). Rev 3 answered design review 1
+(`review-1.md`) and confirming review 2 (`review-2.md`). Owner: thread "Plan one consolidated
+study re-run". Plan only: no study runs from this file until the brief's design review passes.
+
+## 0. Rev 4: the rerun rule replaces the replay selector
+
+Eric 2026-12-21 22:02Z (plans `guide/studies.md` "When a study reruns", #1884; cleverly-tmle
+#1238): a registered study reruns only when a change is meant to fix it, or when there is strong
+reason to believe its passing result is false. A change that can move a study, or a byte that
+differs on replay, is no reason; such a study stands with a "Recorded before" row. The
+classification of this run is `rows/RERUN-RULE/r3-consolidated.md` (#1887). So:
+
+- **Run list** = the `CLAIMS["X151-F5"]` red-key studies of section 2 (about 1,260 core-h), plus
+  `two_phase_tmle` and `ltmle_few_cluster`, plus any X151 F1-only few-cluster study or
+  `continuous_time_longitudinal` that X151's library PR names as fixed, plus any study X151
+  promotes with a first-order move or a projected fail, plus the studies each audit row's own PR
+  classes as rerun. About 1,300-1,500 core-h.
+- **Stand, with "Recorded before" rows (written by their owners):** the OVB pair, the Riesz
+  studies, `few_cluster_adaptive_learners` (reporting; licenses no label), the other about 60 X151 directories, and the about 57 studies stale
+  at main (`dry/stale-at-main.md`).
+- **Dropped:** the final replay at C (section 3, section 4's selector role, step 4), the `hunks`
+  audit, the A/A replay and the mutation controls, and the wait for every M-class audit row
+  (section 7). `screen_replay.py` and the dry pass stay on record; the replay can still serve an
+  owner as a witness, never as a selector.
+- **Start:** once X151's library PR merges (its merge commit is C). Audit rows that land later
+  with a reason to rerun own their own reruns or join a later wave.
+- Sections 1-4 and 7 below are rev 3 history except where this section keeps them. Section 5
+  (spot compute, frozen environment, streaming and resume, resume smoke, R references, design
+  review, registration by owners) still holds, with the smaller scope.
 
 ## 1. Decisions
 
@@ -268,10 +294,10 @@ their published numbers after this registration, not before.
 | --- | --- | --- | --- |
 | 1 | this plan and `audit-map.md`; Opus medium design review; plans PR | this thread | 0 |
 | 2 | dry pass at main (section 4); adapters for unreplayable streams; stale-on-main findings routed | Sonnet runner, then this thread | a few core-h |
-| 3 | wait for C: X151 library PR, the M rows, and the C rows that chose a numerical remedy (the audit rows' threads report their class when their plan settles it) | coordinator, row threads | 0 |
-| 4 | final replay at C (`--trace`), `committed`, `hunks --base D`, `controls`, A/A `compare`; `result.md` with the classified list | Sonnet runner, then this thread | ~2× step 2 |
-| 5 | re-run brief (GCP spot plus cloud split), design review, budget preview | this thread | 0 |
-| 6 | re-run waves | Sonnet runners (GCP-equipped where needed) | ~1,700–2,100+ core-h |
+| 3 | wait for C = X151's library PR merge commit and its list of fixed or promoted studies; collect the audit rows' own rerun classes that have landed | X151, coordinator | 0 |
+| 4 | (rev 4: dropped; no final replay) | | 0 |
+| 5 | re-run brief for the section 0 run list (GCP spot plus cloud split), design review, budget preview, resume smoke | this thread | a few core-h |
+| 6 | re-run waves | Sonnet runners (GCP-equipped where needed) | ~1,300–1,500 core-h |
 | 7 | registration by owners; pending notes removed | X151, audit rows | 0 |
 
 ## 7. Rows that land after C

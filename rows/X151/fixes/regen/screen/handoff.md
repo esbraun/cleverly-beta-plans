@@ -1,6 +1,11 @@
 # Handoff: consolidated re-run (thread "Plan one consolidated study re-run")
 
-State 2026-12-21 18:30Z:
+State 2026-12-21 22:30Z:
+
+- Rev 4 (Eric's rerun rule, 22:02Z): no final replay. The run is the red-key and fix targets
+  of `plan.md` section 0 (`rows/RERUN-RULE/r3-consolidated.md`), about 1,300-1,500 core-h,
+  starting once X151's library PR merges. The items below about the replay are history.
+
 
 - Eric chose "Replay check only" (21:56Z) and "After every study-moving fix lands" (22:17Z).
 - Done and reviewed:
