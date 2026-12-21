@@ -178,7 +178,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 196 | X213 [Correct the account of clustered ATT evidence](rows/X213/scope.md) | S3 EFA-030 docs queued | none | Check the primary unequal-share ATT measurement and the sparse-arm study against the inference pages. |
 | 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | S3 EFA-031 docs queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
 | 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low-dose support. |
-| 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 reviewed | audit/x216 | Verify. |
+| 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 fast queued | audit/x216 | Monitor. |
 | 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 fix queued | none | Compare T53 ratios and ATE. |
 | 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 fix queued | none | Compare 3 and 320 bins. |
 | 202 | X219 [Check relative effects with restricted treatment adjustment](rows/X219/scope.md) | S1 EFA-036 fix queued | none | Compare T54 ratios and ATE. |
@@ -327,3 +327,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-21: X216 17 red.
 - 2026-12-21: X216 151 passed.
 - 2026-12-21: X216 Review fixed, fast suite queued.
+- 2026-12-21: X216 Integration green.

@@ -12,6 +12,10 @@ On the base, 17 public cases exposed nine incorrect labels and eight stale limit
 - `test_point_shift_learned_density_design.py` checks the new limit alongside the original study declaration and verdicts.
 - `test_point_tuned_cap_support.py` uses the measured known cap 3 for the fixed positive and retains the tuned negative. No threshold or exemption changes.
 
+## Validation
+
+The separate support, shift, sweep, plotting, band, serialization and tier checks passed 2,691 tests. Ruff lint and formatting, mypy, prose, docs impact and the strict nox docs build passed. Both identity constructor examples ran after the review correction.
+
 ## Study classification
 
 The studies `shift-policies`, `point-shift-learned-density`, `mtp-density-tails` and `policy-point-mtp` are unaffected. The calculations, inputs and verdicts stay unchanged. The uncapped wrong-policy control reads the estimates and standard errors. It supplies no interval license. The learned primary study used 1,200 draws for means and contrasts, and the 19,600-draw checks covered contrasts only. No additional support is claimed, no evidence artifact changed and no rerun is indicated.
