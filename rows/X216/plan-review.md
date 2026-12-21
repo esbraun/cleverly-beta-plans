@@ -32,3 +32,9 @@ print(r.psi,r.std_error,r.support.label)
 Output for estimate, SE and label was `0.0 0.0 supported`.
 
 Require exactly one natural side and one measured active side per emitted difference on either row. Fold identity against identity into the same fit-wide condition, name the comparison, preserve the numeric output and document the rule. Test the witness on both rows and keep means alone eligible. Keep positive identity tests by substituting each identity for the original reference. Appending it as in `tests/unit/test_policy_map_label.py:158–166,253–258` can itself create this negative case. With the active map as explicit reference, both reversed contrasts should remain eligible.
+
+## Remediation for rev 2
+
+| Finding | Decision | Sections changed | Reason for rejection |
+| --- | --- | --- | --- |
+| B1 (F1) | Adopted | §§1–3 require one identity and one measured active policy per emitted difference on both rows. §4 covers both failure cases, reversals, means and identity substitutions. §7 documents the rule and limits. | — |

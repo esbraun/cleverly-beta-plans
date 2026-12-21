@@ -2,13 +2,13 @@
 
 ## Current state
 
-State: Rev 1 review found B1. Two named identities produced a supported zero-SE contrast.
+State: Rev 2 adopts B1. Identity pairs no longer qualify for a supported contrast in the plan.
 Branches: TMLE base e016075d85e. Plans and library branches audit/x216.
 Open PRs: No library PR.
 Running jobs: None.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees.
 Open decisions: None pending Eric.
-Next step: Amend plan for identity pairs, then obtain fresh review.
+Next step: Review B1 remediation against rev 1 and its witnesses.
 
 
 ## Reproduction at e016075d85e
