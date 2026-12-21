@@ -59,3 +59,10 @@ Observed output
     ['1', '1', 'z'] [0, 2]
     rr_regimen[a vs b vs a @ t=2]
     rr_regimen[a vs b vs a @ t=2]
+
+## Remediation
+
+| Finding | Decision | Sections changed | Reason for rejection |
+| --- | --- | --- | --- |
+| 1 (blocker) | Adopted | §3 items 3–5, §4 and §7 separate reference support from naming and distinguish colliding derived coordinates. | — |
+| 2 (major) | Adopted | §3 item 2, §4 and §7 require unique string labels before ordering and test initial slots under permutation. | — |

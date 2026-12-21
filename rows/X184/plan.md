@@ -1,5 +1,5 @@
 # X184 Preserve distinct survival horizons
-Rev 1, 2026-12-20
+Rev 2, 2026-12-20
 
 ## 0. Sources read
 
@@ -61,7 +61,13 @@ interval. H1/H2 restrictions and new withholding decisions do not arise.
    or pair, applicable cause and exact time. Keep the single-cause convention. Build forward
    from these fields. The regex at 824 and reconstruction at 1265–1279 diagnose untargeted
    risks only. Display formatting never determines an index.
-2. At `survival/result.py:1039–1196` guard generated names before any write to gradients or
+2. In `survival/longitudinal.py:571–592,805–812`, immediately after reading regimes,
+   check uniqueness of their string labels before choosing even the default reference.
+   Raise `MethodConfigurationError` naming the duplicate and requiring distinct labels
+   after conversion to strings. Preserve input order. Otherwise the reference permutation
+   at `survival/longitudinal_result.py:1040–1044` can drop a regime while the initial slot
+   map at 481–488 keeps the last occurrence from `longitudinal.py:2376`.
+3. At `survival/result.py:1039–1196` guard generated names before any write to gradients or
    estimates, including the restricted levels and differences. Validate covariance target
    uniqueness too. Apply the same guard in `survival/longitudinal_result.py:1079–1144`
    before storing levels, differences and positive-risk ratios. A shared check at the start
@@ -70,7 +76,33 @@ interval. H1/H2 restrictions and new withholding decisions do not arise.
    `ValueError` with “Duplicate survival parameter {name!r}. Choose distinct arm and cause
    labels that give unique parameter names.” Allow punctuation when unambiguous. This is
    input validation, with no refusal of a valid close horizon or new capability status.
-3. Keep the existing name producers shared by `survival/engine.py:1293–1305,2417,3233`
+4. In `survival/result.py:1488–1514` separate support from naming. For risk RR only, if
+   one validated arm is `self.arms[0]`, look up exactly the other arm over that reference
+   at the validated cause and time regardless of requested order or custom name. Copy
+   its support in either direction when present. Never probe the opposite spelling.
+   Forward RR keys are unique even allowing for omitted ratios because the stored
+   differences check every such inner string. With no entry, two non-reference arms,
+   odds or complements, keep the combination of ratio support and both actual inputs.
+   Always derive values and uncertainty in requested order. Pair-specific reasons depend
+   on followers and visit caps (`survival/longitudinal_result.py:354–362,1060–1077`).
+5. Reserve the ordinary spelling for forward risk RR against the reference and stored
+   restricted levels and differences. For every other ratio and each reversed restricted
+   difference (1946–1963), check the ordinary default on demand against all other
+   coordinates of that head at that time. Generate candidates forward with `contrast_name`
+   or `restricted_name` across all applicable causes (None for single cause and RMST),
+   all ordered pairs of distinct arms and, for restricted heads, every level. Include
+   non-reference pairs regardless of positivity. Apply this rule to RR and OR in both
+   risk and survival views where defined. Distinct heads and final time tokens cannot
+   collide. Compare original fields, keeping both arms separate. Stream the candidates.
+
+   Keep unambiguous punctuation unchanged. On a match to a different coordinate use
+   `derived:` followed by the Python repr of (head, first arm, second arm, cause or None,
+   exact time token), a tuple of strings or None. The prefix is disjoint from ordinary
+   heads and quoted fields preserve delimiters and order. Two colliding derived outputs
+   thus both get distinct names. Keep derived outputs outside the stored mapping.
+   Explicit ratio names are display text only. Reject a name masking a different stored
+   estimate with `ValueError`, allowing the exact forward risk RR its own key.
+6. Keep the existing name producers shared by `survival/engine.py:1293–1305,2417,3233`
    (multiplier bands, targeting output, bootstrap draws), `survival/result.py:741–802`
    (bootstrap attachment), `survival/diagnostics.py:598` and
    `survival/longitudinal_diagnostics.py:225`. Check the inverse risk index and derived
@@ -81,10 +113,10 @@ interval. H1/H2 restrictions and new withholding decisions do not arise.
    Preserve the order of matrix columns, iteration and rows. No serialization change is
    needed at `survival/result.py:1522,2106,2255,2340`,
    `survival/longitudinal_result.py:756,766,987` or `estimators/serialize.py:77–93`.
-4. `datasets/exact_times.py:122–203` promises fit keys for arbitrary horizons. Use the same
+7. `datasets/exact_times.py:122–203` promises fit keys for arbitrary horizons. Use the same
    exact token in every truth write and read, including death prevention and restricted
    contrasts. Keep the truth calculations independent. Update the study reader in §5.
-5. Keep summary and plot text separate from indexing. Use distinguishable time text in
+8. Keep summary and plot text separate from indexing. Use distinguishable time text in
    `_summary/_continuous_survival.py:17–18,126` (also used at
    `_summary/_continuous_longitudinal.py:50`), `plotting/_continuous_curve.py:344,397–422`
    and target labels in `plotting/_continuous.py:134,204,219,351,758,776`. Reuse the
@@ -120,6 +152,24 @@ interval. H1/H2 restrictions and new withholding decisions do not arise.
   synthetic per-key bootstrap draws and verify attachment and band endpoints. Check
   multiplier coverage of exactly the curve names. Force duplicate names in both builders
   and assert the guard fires. Include a real delimiter collision and an unambiguous control.
+- Reject `{1: 0, "1": 1, "z": 0}` at construction with default reference and with
+  reference "z". For three unique regimes and a non-first reference, give the record
+  unequal initial risks. Check every level and signed initial difference by original
+  slot, result order and targeted values after permutation.
+- With reference "a" and regimes "b vs a" and "a vs b", use distinct positive risks and
+  different follower or cap reasons. Check both orders of each risk RR with default and
+  custom names against the correct stored support including its reason and the requested
+  quotient. The reverse of the first must have a distinct name from the forward second.
+  Assert the latter still resolves to its own object. Reject a masking custom name.
+  Repeat with an unrelated reference "z" added so both colliding pairs are derived.
+  Check distinct labels and combined input support, including OR and survival views.
+  With reference "a" and other arms "b", "b vs a" and "a vs a", the non-reference
+  ratio of "b" over "a vs a" spells like the stored "b vs a" over "a". Verify the
+  non-reference fallback even with a custom label and a distinct stored reason.
+- For binary arms "a" and "a vs a", check both ratio orders and both RMTL and RMST
+  differences at a targeted tau. Require distinct names, nonzero opposite differences,
+  negated influence, reflected limits and identical support. Include a punctuation
+  control with no collision and assert the ordinary literal names.
 - Test adjacent representable floats, a small exponent, ordinary integer and fractional
   days, and an untargeted neighbor. Assert token round trips and stable single-fit names.
   In `tests/unit/test_datasets_exact_times.py` compare both close horizons with separate
@@ -173,7 +223,9 @@ Update `docs/technical-reference/continuous-time-survival.md:29–30,565` and
 `continuous-time-longitudinal.md:3–11` in that directory, both result docstrings and the
 truth helper docstring. Show how to select by numeric time and reuse the returned
 `parameter` for direct lookup, with 1209600 and 1209601 as the example. Explain label
-uniqueness and exact overlap selection. Check `docs/api/datasets.md` and the plotting API
+uniqueness after string conversion, exact overlap selection and when derived ratios or
+reversed restricted differences receive distinct labels. Document the custom name guard
+and which names index stored estimates. Check `docs/api/datasets.md` and the plotting API
 through docs impact. No X184 entry exists in the pinned public roadmap.
 
 ## 8. Order and dependencies
