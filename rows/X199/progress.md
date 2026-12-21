@@ -1,10 +1,10 @@
 # X199
 ## Current state
 
-- State: Guard, 59 new checks, G42 prose and guide changes pushed. All 185 structural module tests passed at cafeaf9023e. Original recoding.py now refuses both codings at 0 and 3 and returns 0.572939 (SE 0.083805) at 200. Exact rational fallback protects uncertain comparisons. No-fit impact verifier declared with five synthetic checks.
-- Branches: Library `audit/x199` @ d2ea7d44900. Plans `audit/x199` @ 7674c0a6049a for verifier.
-- Open PRs: No library PR. Plans #1845 checks pending.
-- Running jobs: Local targeted pytest across structural, SNMM, support, sweep and plot tests. No studies running.
-- Scratch: %TEMP%/x199-targeted.log
+- State: The new near-tie check kills the weight mutation. Code re-review clean. Claims review found four corrections. Calibration sample counts, pilot attribution and the Kish proxy definition updated. Transfer wording underway.
+- Branches: Library `audit/x199` @ 288e517d16f. Plans declaration on main at 2c39c10a848e.
+- Open PRs: No library PR.
+- Running jobs: Targeted pytest across 17 modules active locally. Impact design in independent review. No study runs.
+- Scratch: %TEMP%/x199-targeted.log, %TEMP%/x199-body.md and sibling cleverly-tmle-x199-impact.
 - Open decisions: none for Eric.
-- Next step: Re-review the new weight mutation witness and review the impact design independently. Resolve findings before replay. Recheck docs, prose, lint, types and tests at the final head.
+- Next step: Finish claims fixes and verify impact.
