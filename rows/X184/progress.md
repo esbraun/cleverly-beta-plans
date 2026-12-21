@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: CI caught a missing runtime registration. Independent review cleared the fix on `audit/x184-runtime` @ 01411db47ea.
-- Branches: cleverly-tmle `audit/x184` @ 24f98342bdf3.
-- Open PRs: cleverly-tmle #1231, one test shard failed.
-- Running jobs: GitHub Actions 50709912878, plus local pytest on test_documentation_runtime.py in .venv/x184-runtime-all.log.
+- State: Both CI failures were fixed and independently reviewed. GitHub is testing the combined commit.
+- Branches: cleverly-tmle `audit/x184` @ cfb7262ebf3e.
+- Open PRs: cleverly-tmle #1231 in CI.
+- Running jobs: Actions 50719289979, 50719290052 and 50719289988. No studies.
 - Open decisions: None.
-- Next step: Finish CI triage and apply 01411db47ea.
+- Next step: Verify #1231, then merge.
 
 ## Evidence
 
@@ -32,3 +32,5 @@
 - Scratch: %TEMP%/X184-consumers (mypy cache, cleanup denied).
 - Scratch: %TEMP%/X184-witness (baseline check, cleanup denied).
 - Final head 24f98342bdf passed the full continuous longitudinal and survival functional modules (132), tree Ruff lint and format, mypy on 367 source files and docs impact.
+- CI run 50709912878 had two failing shards. The runtime fix at 01411db47ea passed the full test_documentation_runtime module with MPLBACKEND=Agg (323 passed, after the Windows Tk backend failed to start in three plotting examples). The independent review is recorded in implementation-review.md.
+- The shared fixture memory fix at cfb7262ebf3 removed a heavy-test exemption, preserving every draw and statistical check. See memory-review.md. Both commits came from `audit/x184-runtime` @ cfb7262ebf3. Tree Ruff and post-push docs impact passed with the updated PR body.
