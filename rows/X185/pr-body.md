@@ -47,3 +47,7 @@ Docs-waiver: docs/user-guide/trial-with-external-data.md: Earlier matrix release
 ## Final local gate
 
 The first Windows run exposed stale support expectations and portability failures. On the repaired head, the full local fast suite passed with 81,692 passed, 2,827 skipped and 11 expected failures (`python -m pytest -v -n auto --dist loadgroup` with four workers). The four numerical modules passed all 281 tests on Windows and Linux. The portability selection passed 107 on Windows with the fork-only skip and all 108 on Linux. The docs build and impact check passed, including the five page-specific waivers above.
+
+## Linux worker memory check
+
+CI exposed a process-pool race in the adaptive TMLE memory test. Importing the library after a lightweight first task could trigger worker retirement. Both workers now load the estimator at startup. The test charges each worker’s higher startup or fit peak, checks growth separately and fails on a lost process. The memory limits and production code are unchanged. The 18 tests in the module passed on Linux 3.11 and 3.13. A forced retirement reproduced the earlier failure, and the missing-worker and undersized-budget controls failed as required.
