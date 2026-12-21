@@ -273,6 +273,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 291 | X308 [Explain CatBoost prediction threads](rows/X308/scope.md) | S3 EFA-125 docs queued | none | Trace prediction. |
 | 292 | RELEASE-0.2.12 PyPI release | holds for X151 | release thread | see progress.md |
 | 293 | X309 [Explain the BRR fold cap](rows/X309/scope.md) | S3 EFA-126 fix queued | none | Trace the cap. |
+| 294 | X310 [Audit two-fold single-split coverage](rows/X310/scope.md) | X165-F10b D7 audit; plan rev 5 reviewed clean | thread "Check two-fold coverage at n=500" | Pilot (plan 5.1). |
 
 ## Study queue
 
@@ -289,7 +290,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X310**, **F44**, **Fix-22**, queue **84**, row order **294**. Take the next one and bump
+Next free: **X311**, **F44**, **Fix-22**, queue **84**, row order **295**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -318,3 +319,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-21: X207 Evidence review clean.
 - 2026-12-21: X207 Implementation review clean.
 - 2026-12-21: X207 Queued behind X199.
+- 2026-12-21: X310 opened from X165-F10b D7.
