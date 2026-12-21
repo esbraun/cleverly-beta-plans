@@ -2,9 +2,9 @@
 
 ## Current state
 
-Plans `audit/x185` @ 468542e4ad21 clears rev 2 (#1804, 4fb2c7e4b74c). See plan-review-2.md. Start with red regression witnesses, then implement the support conditions and warning. No study required unless the writer checks show changed records.
+Library `audit/x185` @ 337dcc6a3bd pins the three witnesses. Each passed numerical assertions and failed on supported versus experimental. Source and support tests underway on this branch. Plans `audit/x185` @ bf39438e84d9, rev 2 approved in #1805. No open library PR. Check support surfaces, evidence consumers, tutorials and docs after implementation.
 
-Reproduced EFA-001 on library `audit/x185` @ e42b72ba6b8 (main).
+Reproduced EFA-001 at e42b72ba6b8 (base).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
 
 ## Reproduction
@@ -28,4 +28,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Implement rev 2.
+Next step: Implement.
