@@ -2,13 +2,15 @@
 
 ## Current state
 
-Library `audit/x185` @ 83eda3346f6. Plans `audit/x185` @ 56fc14baa060 before this checkpoint. All stage reviews clean through final-review.md. All 11 notebooks re-executed and verified. Production docs, docs impact without waivers, Ruff, mypy, prose, 4,316 integration checks, 102 fast tutorial tests and all 9 eligible slow tutorial tests passed. No study, user decision or library PR pending.
-Local fast suite started 20:23 Pacific, 2026-12-20. Session 12481, `python -m pytest -q -n auto --dist loadgroup --tb=short -rfE --durations=25`, PYTEST_XDIST_AUTO_NUM_WORKERS=4, PYTHONUTF8=1, MPLBACKEND=Agg, OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1. Check process and %TEMP%/X185-fast.log. Resolve any failures, finish pr-body.md and check docs impact. Then PR, green CI, merge, check main CI, archive. Check concurrent X151 and X184 changes.
+Library `audit/x185` @ ff7b47c71a6. Plans `audit/x185` @ 10d24c6bbe2f. Comparing non-surface failures in WSL Ubuntu at 83eda3346f6, session 9323, /tmp/x185-baseline.log. Windows remediation in progress.
+Local Windows fast run at 83eda3346f6 on Dec 20–21 (log %TEMP%/X185-fast.log) had 81,586 passes, 2,826 skips, 11 expected failures, 30 failures and 9 errors. Twelve failing expectations in four test modules addressed in 4f67d566e23. X184 merged via ff7b47c71a6 to get the SIGALRM fix, verified on Windows. Other failures include native path ordering, newline, resource and fork assumptions, numerical witnesses and allocation checks. Correct the root causes under project upkeep, preserve validation strength and independently review every change. No study or user decision pending. No library PR.
+Previous stage reviews clean through 83eda3346f6. All 11 notebooks and eligible runtime checks, nox docs, lint, types, prose, docs impact and 4,316 integration tests passed there. Complete targeted Windows and Linux rechecks, current docs review, final gates and PR, CI, merge, main verification, archive.
+Scratch: /home/esbraun/x185-verify
 Scratch: %TEMP%/X185tutorial
 Scratch: %TEMP%/X185grid
 Scratch: %TEMP%/X185source
 Scratch: %TEMP%/X185witness
-Automatic review denied these temporary cleanup commands including the detached tutorial worktree. Do not retry denied actions.
+Automatic review denied the three agents' temporary grid, source and witness cleanup commands. Do not retry denied actions.
 
 Reproduced EFA-001 at e42b72ba6b8 (base).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
@@ -34,4 +36,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Check run.
+Next step: Verify Windows failures.
