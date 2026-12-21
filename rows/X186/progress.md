@@ -2,10 +2,14 @@
 
 ## Current state
 
-- State: Claimed EFA-002. Reproducing the support decision on current library main.
-- Branches: plans `audit/x186` from 1409382e0860, library `audit/x186` @ fbfcb13694e (unchanged main).
+- State: Confirmed the incorrect label on main. Plan rev 1 is ready for independent review.
+- Branches: plans `audit/x186` from 0bc11225916b, library `audit/x186` @ fbfcb13694e.
 - Open PRs: No library PR.
-- Running jobs: Local reproduction only, no study or checkpoints.
-- Scratch: %TEMP%/x186-probe
+- Running jobs: None.
+- Scratch: %TEMP%/x186-probe (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Check estimate and summary against the T01.binary declaration, then write the plan.
+- Next step: Review plan rev 1 at its plans main commit.
+
+## Reproduction
+
+At fbfcb13694e the audit D grid fit (seed 712, n=1000, p=2) gave the same supported T01.binary and empty limits for the default, explicit 0.9995 and 0.65. The interval changed from (0.04378624, 0.16498872) to (0.04356685, 0.16517895) without a summary warning. The independent g_bounds=(0.35, 0.65) control was experimental. This tests attribution only, with no coverage claim.
