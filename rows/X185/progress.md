@@ -2,7 +2,13 @@
 
 ## Current state
 
-Library `audit/x185` @ 9aec37b3190 includes the red witnesses, support correction, first grid changes and summary/export rendering. Initial stress and binary controls passed. Expand grid, replay and summary tests, regenerate affected tutorials and review docs. Check study record neutrality before PR. Plans `audit/x185` @ 99565b77f0e3 has the red baseline. No library PR or study running.
+Library `audit/x185` @ 83219102720 includes support, summary, plot, sensitivity and regression changes. 16 witnesses and 1,001 shared/grid checks passed. Original probe verified with one warning and experimental at all three fixed inputs. Check truncation summaries, docs and tutorial updates, then final lint, types, tests, nox, docs review and implementation review. Plans `audit/x185` @ 895cc0075810. No library PR yet.
+Local serial notebook execution from 7ca5b95464c via $env:TEMP/X185tutorial/run.ps1 sampling-weights plots trial-with-external-data randomized-pilot collaborative-tmle cross-fitting point-treatment-tmle survey-nonresponse. See run.log there. Verify imports, outputs and each --check before copying and pushing to audit/x185. TWINS follows with --timeout 7200. Run fast and slow semantic checks after each affected tutorial. One heavy job at a time. No study job.
+Scratch: %TEMP%/X185tutorial
+Scratch: %TEMP%/X185witness
+Scratch: %TEMP%/X185source
+The temporary witness cache and source cleanup were denied by automatic review. Do not retry denied actions.
+
 
 Reproduced EFA-001 at e42b72ba6b8 (base).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
@@ -28,4 +34,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Test.
+Next step: Verify.
