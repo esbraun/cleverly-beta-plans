@@ -2,13 +2,17 @@
 
 ## Current state
 
-State: Source, tests and five docs pages pushed. All 17 public witnesses and all 151 edited-module tests passed. Docs impact passed on the draft. Integration checks are running.
-Branches: TMLE `audit/x216` @ bc61228c6f7 pushed. Plans audit/x216.
+State: Independent review cleared after one minor constructor correction. Final docs impact passed. Integrated tests and docs checks continue.
+Branches: TMLE `audit/x216` @ 8c56abdf06c pushed. Plans audit/x216.
 Open PRs: No library PR.
-Running jobs: Local targeted integration, sweep, plot matrix and docs gates in .venv/x216-integration and .venv/x216-check. No studies. Fast suite must follow X199 and X207 on the local machine.
+Running jobs: Windows fast suite queued behind X207 PID 19064 and X199. This row owns session 68098 PID 15364. See handoffs/X216.md. No studies.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees.
 Open decisions: None pending Eric.
-Next step: Review implementation independently and remediate findings before the local fast suite.
+Next step: Verify integrated gates and monitor the queued Windows fast suite. See handoffs/X216.md.
+
+## Review
+
+See implementation-review.md and its remediation. Examples constructed with distinct names after 8c56abdf06c. No theory, statistical claim, study or executable code changed in remediation. Docs impact passed again on that head. Ruff and mypy passed before the minor edit.
 
 ## Implementation
 
