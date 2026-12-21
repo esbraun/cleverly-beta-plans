@@ -2,7 +2,7 @@
 
 ## Current state
 
-Library `audit/x185` @ ff7b47c71a6. Plans `audit/x185` @ 10d24c6bbe2f. Comparing non-surface failures in WSL Ubuntu at 83eda3346f6, session 9323, /tmp/x185-baseline.log. Windows remediation in progress.
+Audit library `audit/x185` @ 0702408acf6, plans `audit/x185` @ 3c0f850567e8 (windows-plan.md). Get fresh numerical and memory plan review. Surface fixes passed 260 native tests. Before changes, Linux passed the remaining 27 selections (64 tests), confirming a platform-sensitive problem. WSL recheck 5792 uses /tmp/x185-portable.log. Review the surface and portability fixes, then complete all local and CI gates.
 Local Windows fast run at 83eda3346f6 on Dec 20–21 (log %TEMP%/X185-fast.log) had 81,586 passes, 2,826 skips, 11 expected failures, 30 failures and 9 errors. Twelve failing expectations in four test modules addressed in 4f67d566e23. X184 merged via ff7b47c71a6 to get the SIGALRM fix, verified on Windows. Other failures include native path ordering, newline, resource and fork assumptions, numerical witnesses and allocation checks. Correct the root causes under project upkeep, preserve validation strength and independently review every change. No study or user decision pending. No library PR.
 Previous stage reviews clean through 83eda3346f6. All 11 notebooks and eligible runtime checks, nox docs, lint, types, prose, docs impact and 4,316 integration tests passed there. Complete targeted Windows and Linux rechecks, current docs review, final gates and PR, CI, merge, main verification, archive.
 Scratch: /home/esbraun/x185-verify
@@ -36,4 +36,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Verify Windows failures.
+Next step: Review memory plan.
