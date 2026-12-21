@@ -269,6 +269,9 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
 
 - Studies use distinct named seed streams. Check and control cases get their own cells with
   distinct seeds, or the method cannot get a validation-grid row.
+- `SeedSequence` pads its entropy with zeros, so `[a, b]` seeds exactly as `[a, b, 0, 0]`. A
+  stream key must never equal another stream's key followed by zeros (X151-F18 design review 2,
+  n-4): give every key of a study the same length, and never use a root of 0.
 - Declared smoke and exactness gates must be read by code, not by eye.
 - Influence-curve centring must match the comparator.
 - Any R comparator `stop()` sits inside `study_stage`. Match the package's prediction bounds (lmtp

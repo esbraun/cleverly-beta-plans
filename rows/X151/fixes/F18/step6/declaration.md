@@ -1,18 +1,21 @@
-# sparse-arm-support, revision F18: the step 6 declaration (DRAFT, revision 2)
+# sparse-arm-support, revision F18: the step 6 declaration (revision 3)
 
-**Status: draft revision 2, after the Opus design review 1 (`design-review-1.md`).** This is F18
-plan step 6, which also carries X151-F5 0.2.12 plan sections 6 and 7. The fresh pilots' wave 1
-sized every pilot cell at its base `R` ([section 7](#7-filling-the-pilot-sizes)). The registered
-run still waits on the ATT input read ([section 5.1](#51-the-att-input-read-design-review-1-b-1-filed-before-any-draw)):
-the study's `PENDING` names it, and `run` refuses a registered run until it is refiled. Then
-Eric's go/no-go card ([section 7](#7-filling-the-pilot-sizes), last step). Nothing here has read a
-registered draw.
+**Status: revision 3, step 6 done. Waiting on Eric's go/no-go card
+([section 7.5](#75-erics-gono-go-card)).** This is F18 plan step 6, which also carries X151-F5
+0.2.12 plan sections 6 and 7. The fresh pilots' wave 1 sized every pilot cell at its base `R`
+([section 7](#7-filling-the-pilot-sizes)). Design review 2 (`design-review-2.md`) found no
+blocker. The ATT input read ([section 5.1](#51-the-att-input-read-design-review-1-b-1-filed-before-any-draw))
+found no shortfall under its filed rule, so the ATT gates are refiled from held + fresh, the
+study's `PENDING` is empty, and the run goes ahead at E1's `R` with both forecasts stated
+([section 5.2](#52-the-att-read-result)). Step 7 runs on GCP through `gcp-runner-brief.md` once
+Eric says go. Nothing here has read a registered draw.
 
 - **Library:** cleverly-tmle branch `claude/x151-f5-v0212`.
-  - Step 6 commits: `c6cacf52`, `9dc0d0e1`, `effed359`, `51c2c10e`, and the pilot fill and
-    review 1 remediation `0a17f259e0d2a0a20c4463d41791393c83eb3261` (head).
+  - Step 6 commits: `c6cacf52`, `9dc0d0e1`, `effed359`, `51c2c10e`, the pilot fill and
+    review 1 remediation `0a17f259`, and the ATT refile
+    `0d99f0708cb29cd344fc5cd0d58c24dec888008a` (head, the commit step 7 runs).
   - All of them sit on top of step 5e at `96d25cc5`.
-  - Nothing under `src/` changed. The pilots ran at `96d25cc5`.
+  - Nothing under `src/` changed. The pilots ran at `96d25cc5`, the ATT read at `0a17f259`.
 - **Study files:**
   - `tests/studies/sparse_arm_support.py`
   - `tests/studies/sparse_arm_support_laws.py`
@@ -22,6 +25,16 @@ registered draw.
 - **Pilot read:** `../../F5/v0212/pilots/pilots-read-wave1.json`, read at the pilots' library
   `96d25cc5`. The step 6 study adds the scale cells to `CELLS` and `CALIBRATION`, and the pilot
   harness's `gated_readings()` adds them as well, so it was not read at the step 6 head.
+
+## Changes since revision 2 (the ATT read and design review 2)
+
+| item | resolution | where |
+| --- | --- | --- |
+| ATT input read | Read at library `0a17f259` (132 + 132 units, no errors); no shortfall; the E1 cells' `att_pool`, `att_rule1` and the rule 3′ shares refiled from held + fresh; `PENDING` emptied; `STATED` holds `att_rule1` alone; the family restated in both forms | 5, 5.2, `att-read/att-read.json`, library `0d99f070` |
+| n-1 | `scale_rigidQ`'s held + fresh predictive beside the fresh-only one, on the card | 6, 7.5, `out/card_figures.txt` |
+| n-2 | `L0.01_noid`'s fresh-only `[F_att, 2F_att)` point and interval beside held + fresh, on the card | 5.2, 7.5, `out/card_figures.txt` |
+| n-3 | The `factor` witness reports the share of near-floor fits with multiplier ≤ 1 + 1e-9 (reads 0 when the factor works), with a nonzero witness in the unit test | 4, 9 |
+| n-4 | One sentence on `SeedSequence`'s zero padding in `guide/studies.md`'s design rules | `guide/studies.md` |
 
 ## Changes since revision 1 (design review 1)
 
@@ -190,7 +203,7 @@ gated):
 
 | witness | what it reports | dev | why reported |
 | --- | --- | --- | --- |
-| `factor` (M-1) | near-floor band under the uncorrected interval (the shipped one less the factor, calibrated variance kept), per group, and the median width multiplier, shipped over uncorrected | con 0.931 (713), arm 0.933 (712); P(fail) at registered n 0.535 near-floor, 0.08 boundary | the factor alone no longer fires a coverage gate |
+| `factor` (M-1) | near-floor band under the uncorrected interval (the shipped one less the factor, calibrated variance kept), per group; the median width multiplier, shipped over uncorrected; and the share of the band's fits with multiplier ≤ 1 + 1e-9 (review 2, n-3: 0 when the factor works, near 1 when it is zeroed) | con 0.931 (713), arm 0.933 (712); P(fail) at registered n 0.535 near-floor, 0.08 boundary | the factor alone no longer fires a coverage gate |
 | M2 (ĝ ranks shuffled) | paired width ratio, SE ratio, coverage, mean √shift | 0.931, 0.933; SE ratio 1.036 | M-3 |
 | M3 (level sets fitted against 1(A ≠ a); rescaled on the true indicator) | as M2 | 0.942, 0.943 (bootstrap SD 0.0015); coverage 0.963 | M-3 |
 | null (correct parametric g, R 2,400) | SE ratio point and its 99% interval against [0.95, 1.10]; mean √shift; paired width ratio | 1.110, 1.110 (300; shipped 1.113, 1.110 on the same draws) | M-4 |
@@ -302,8 +315,9 @@ by step 1 (`out/family_forms.txt`).
 - D-F18-2's held block at the shipped constants (`probes/held_inputs.py`, `out/held_inputs.json`);
 - the fresh pilots' readings in place of the eight pilot cells' (section 7): a scale cell's
   1,200 fresh draws alone (plan 5.7), every other pilot cell's held and fresh draws together;
-- the ATT gates' inputs (`att_pool`, `att_rule1`, `rule3`'s shares) stay on held until the ATT
-  input read refiles them (5.1).
+- the ATT gates' inputs (`att_pool`'s eight E1 entries, `att_rule1`, `rule3`'s shares) on held
+  + fresh, 3,000 draws a cell: the ATT input read's refile (5.1, 5.2). D7's four filed cells keep
+  their held `att_pool` entries, and rule 3′ (b)'s multiplier stays on held.
 
 **The filed pilot readings** (`../../F5/v0212/pilots/pilots-read-wave1.json`; every one sizes at
 its base R):
@@ -321,8 +335,9 @@ its base R):
 | `scale_IS` EY1 / ATE (reported) | fresh | 0 supported at F_is 160 | — | — | 2,000 | — | — |
 | `A3_ATT` att[1 vs 0] / att[2 vs 0] (reported) | held + fresh | 3,000 | 0.944 / 0.950 | 0.976 (0.012) / 1.003 | 2,000 | (0.764 / 0.966) | (0.865 / 0.994) |
 
-**Every gated forecast** (`out/family_forms.txt`, the predictive beside the plug-in). Every gated
-reading but the two ATT gates forecasts at least 0.95 at its R. The lowest of the rest, with each
+**Every gated forecast** (`out/family_forms_att.txt` after the ATT refile, `out/family_forms.txt`
+before it; the predictive beside the plug-in). Every gated reading but ATT rule 1′ forecasts at
+least 0.95 at its R; the refile moved only the ATT gates. The lowest of the rest, with each
 one's R → ∞ predictive (m-3), so a refile that tips one is not a surprise:
 
 | reading | R | predictive at R | R → ∞ | plug-in at R |
@@ -340,21 +355,32 @@ The `iid_equal100`, `A3` and `ATT30_0.9_noid` sizes sit on a flat curve: their p
 input-limited near the target and the plug-in is 1.0, so R is barely the lever there (m-3). The
 extra draws cost about 15 core-min.
 
-**Family** (`family()`, every gated reading and counted mutation), as filed after the pilot fill:
+**Family** (`family()`, every gated reading and counted mutation), restated after the ATT refile
+(library `0d99f070`, `out/family_forms_att.txt`; the unit test pins both forms):
 
 | | predictive | plug-in |
 | --- | --- | --- |
-| every gated reading and counted mutation | **0.191** | 0.927 |
-| without ATT rule 1′ and rule 3′ (a) on the ATT | 0.564 | 0.991 |
-| ATT rule 1′ | 0.462 | 0.939 |
-| rule 3′ (a) on the ATT | 0.731 | 0.996 |
+| every gated reading and counted mutation | **0.525** | **0.982** |
+| without ATT rule 1′ and rule 3′ (a) on the ATT | 0.575 | 0.991 |
+| ATT rule 1′ | 0.914 | 0.991 |
+| rule 3′ (a) on the ATT | 0.9999 | 1.000 |
+| sensitivity: the ATT gates on dev + held + fresh | 0.545 | — |
+| before the refile (held ATT inputs, revision 2) | 0.191 | 0.927 |
 
-Revision 1 stated 0.006 with the pilot cells at placeholders and 0.217 over the rest. The
-difference: the pilot cells now read their fresh draws, and the null (0.944), M2 and M3 left the
-count (M-3, M-4).
+**Readings below the target** (0.95), after the refile: **ATT rule 1′ alone**, at 0.914 predictive
+(0.990-0.991 plug-in; 0.948 on dev + held + fresh). Nothing else is under 0.95; the lowest of the
+rest are in the table above (0.951-0.965). The family sits at 0.525 because it multiplies about 60
+readings, a dozen of them at 0.95-0.98: without the ATT gates it is 0.575. Design review 2
+expected about 0.49 (0.564 × 0.87 × 0.99); the read came in above that, at rule 1′ 0.914 and rule
+3′ (a) 0.9999, and the refile also lifted the ATT pool from 0.982 to 1.000. No reading sits at
+N_max: every gated cell sizes at its base R (`out/family_forms_att.txt`).
 
-**The two ATT gates** (B-1). Both read D-F18-2's held block, 600 draws a cell, read five or more
-times.
+Revision 1 stated 0.006 with the pilot cells at placeholders and 0.217 over the rest. Revision 2
+stated 0.191, with the pilot cells on their fresh draws, the null (0.944), M2 and M3 out of the
+count (M-3, M-4), and the ATT gates on held.
+
+**The two ATT gates on held, before the read** (B-1; revision 2's account, kept as filed). Both
+read D-F18-2's held block, 600 draws a cell, read five or more times.
 
 - **ATT rule 1′: 0.462 predictive, 0.939 plug-in.** On held, `L0.01_noid` reads 132 of 144 =
   0.917 on its `[F_att, 2F_att)` band; dev reads 135 of 144 = 0.938, and D7 (pre-R1s, 2,400
@@ -380,7 +406,7 @@ times.
 - **Expected after the read** (review 1's `q4c.txt`, truth at the dev + held points): rule 1′
   predictive about 0.87 (q10-q90 0.71-0.98), rule 3′ (a) about 0.99. Rule 1′ will stay in the
   0.8s with good data, because it is a minimum over 20 small Holm bands: that is the forecast's
-  limit, not evidence against the run.
+  limit, not evidence against the run. **Read:** 0.914 and 0.9999 (5.2).
 
 ### 5.1 The ATT input read (design review 1, B-1), filed before any draw
 
@@ -449,6 +475,63 @@ about 2.3 core-h on this container and under 3.5 on the runners. The row thread 
 afterwards (the brief's last section): it prints the decision and both forecasts, and with
 `--write-inputs` refiles the inputs in the library.
 
+### 5.2 The ATT read: result
+
+**Run.** Two Claude Cloud shards (plans branches `claude/x151-f18-att-read-0` at `197b7375` and
+`-1` at `f60bba42`), 132 of 132 units each, 26,400 draws, at library `0a17f259` and script
+`PREV` `a0dc89cb`, scikit-learn 1.9.1, no errored replicate in any cell and no cap stop. The row
+thread ran `read` as the brief's last section says; its output is `att-read/att-read.json`
+beside this file, and `read --write-inputs` refiled the library (`0d99f070`).
+
+**Fresh counts** (2,400 draws a cell). `L0.01_noid`'s `[F_att, 2F_att)` band reads 624 of 647.
+Rule 3′'s shares at the floor on the ATT read 2,370, 2,383 and 2,399 of 2,400
+(`iid_equal100`, `iid_equal100_noid`, `ct_equal100`). Every count is in `att-read.json`'s `fresh`.
+
+**The filed rule, clause by clause** (held + fresh, 3,000 draws a cell):
+
+| clause | card to Eric when | read | |
+| --- | --- | --- | --- |
+| rule 1′'s own Holm verdict | any band rejected | 20 of 32 bands tested (≥ 200 fits), **none rejected**; smallest p 0.230 (`ATT15_0.8_noid` `[F_att, 2F_att)`, 197 of 214 = 0.921) | no |
+| `L0.01_noid` `[F_att, 2F_att)` point | under 0.92 | **756 of 791 = 0.956**, 99% CP [0.933, 0.972] | no |
+| rule 3′ (a)'s law share | under 0.99 on any estimand | ATT **0.9943**; ATE 0.9982, EY1 0.9993, EY0 0.9989 | no |
+
+`decision.shortfall` is false, so the route is **"run at E1's R with both forecasts stated"**,
+under the 12-16 precedent. Nothing routes to a card on the rule; Eric's go/no-go card (7.5) carries
+the result.
+
+**`L0.01_noid` by block** (design review 2, n-2; `out/card_figures.txt`). The pooled point leans
+toward the held block that started B-1, so each block is shown:
+
+| block | covered / supported | point | 99% CP |
+| --- | --- | --- | --- |
+| held (600 draws) | 132 / 144 | 0.917 | [0.839, 0.965] |
+| fresh (2,400 draws) | 624 / 647 | **0.964** | [0.941, 0.981] |
+| held + fresh (the filed reading) | 756 / 791 | 0.956 | [0.933, 0.972] |
+
+The fresh block alone reads above the pooled point, and its 99% lower end (0.941) clears the
+0.92 trigger; held alone had read under it. The pooled point is the filed reading.
+
+**Both forecasts, both gates:**
+
+| | ATT rule 1′ predictive | plug-in | rule 3′ (a) on the ATT predictive | plug-in | family predictive |
+| --- | --- | --- | --- | --- | --- |
+| held (revision 2) | 0.462 | 0.938 | 0.731 | 0.996 | 0.191 |
+| **held + fresh (filed)** | **0.914** | **0.990** | **0.9999** | **1.000** | **0.525** |
+| dev + held + fresh (sensitivity) | 0.948 | 0.996 | 1.000 | 1.000 | 0.545 |
+
+The plug-ins here are the reader's (`plugins()`); `family_forms.py`'s own stream gives rule 1′
+0.991. Rule 1′'s binding band is now `ATT15_0.8_noid`'s `[F_att, 2F_att)` (0.921 on 214 fits, at
+E1's R about 340 fits), not `L0.01_noid`'s. Its point is under the null 0.935 but far from a
+rejection (p 0.23 against the Holm bar 0.01/20); the forecast's shortfall from 0.95 is the
+Jeffreys tail over 20 small bands that review 1 expected (5, "Expected after the read").
+
+**Refiled** (library `0d99f070`): `att_pool`'s eight E1 entries, `att_rule1` and `rule3`'s shares,
+each held + fresh with `N` 3,000. The held sums the unit test pins became `[F_att, 2F_att)` 8,806
+of 9,201 over the E1 eight and 9,717 of 10,157 over D7's twelve. `STATED` holds `att_rule1` 0.914
+alone (rule 3′ (a) on the ATT left it at 0.9999), `STATED_FAMILY` is predictive 0.525 and
+plug-in 0.982, and `PENDING` is empty; the guard's test still checks that `run` refuses while an
+item is pending. No `R`, floor, threshold or bar moved.
+
 ## 6. Stated limits
 
 - **A3_ATT** (Eric, "Report it with its 3% shortfall", 12-21 16:06Z): the three-arm ATT contrasts
@@ -460,7 +543,22 @@ afterwards (the brief's last section): it prints the decision and both forecasts
 - **I9** stays red (section 1).
 - **`scale_rigidQ`** (card O-4) is gated: its fresh pilot sizes it at 2,000 (predictive 1.000 on
   both readings), within O-4's bound of 6,000. The held block had read 0.961 / 0.968 SE ratios on
-  600 draws; the 1,200 fresh draws read 1.070 / 1.077.
+  600 draws; the 1,200 fresh draws read 1.070 / 1.077, a move of about +0.11, 2.8 combined SDs,
+  on both estimands: the largest block-to-block move among the gated readings (design review 2,
+  n-1). By block, at R 2,000 (`out/card_figures.txt`, predictive / plug-in):
+
+  | reading | held (600) | fresh (1,200; filed) | held + fresh (1,800) |
+  | --- | --- | --- | --- |
+  | EY1: SE ratio, coverage | 0.961, 0.950 | 1.070, 0.971 | 1.034, 0.964 |
+  | EY1: pass at 2,000 | 0.431 / 0.447 | 1.000 / 1.000 | **0.996** / 1.000 |
+  | ATE: SE ratio, coverage | 0.968, 0.950 | 1.077, 0.965 | 1.041, 0.960 |
+  | ATE: pass at 2,000 | 0.484 / 0.567 | 1.000 / 1.000 | **0.998** / 1.000 |
+
+  Held + fresh is approximate: `pilot-read` reports no draws, so its SE ratio is the
+  draw-weighted mean of the blocks and its SD combines theirs as independent, which ignores the
+  move between them. The filed reading (plan 5.7: a scale cell's fresh draws alone) stands. The
+  cell's risk is part of the go/no-go: had the truth been held's 0.96, the cell would pass the
+  0.92 lower end with probability under 0.5.
 - **The factor alone** no longer fires a coverage gate under R1s (section 4); its witnesses are
   the library's leverage tests.
 
@@ -486,20 +584,67 @@ flagged, so there was no wave 2.
    `ladder_n4000` 2,000, `L0.04_id` and `ATT30_0.6_noid` 4,000, `IS_S0.03_3` 8,800. No `None`, so
    no cell moves to reported (had `scale_rigidQ` done so, it would also have left `CALIBRATION`
    and `DECLARED_R`; m-4).
-3. **Emptied the pilot list** (`PILOT_PENDING` is gone; `PENDING` now names only the ATT read),
+3. **Emptied the pilot list** (`PILOT_PENDING` is gone; `PENDING` then named only the ATT read),
    restated the family in the module docstring (0.191, pinned by the unit test) and filled
-   sections 5 and 8.
+   sections 5 and 8. The ATT refile (5.2) has since emptied `PENDING` and restated the family
+   (0.525 predictive, 0.982 plug-in).
 4. **M-6: the go/no-go.** With the pilots sized at their base R, M-6's concern falls away: **no
    gated cell registers at N_max** under B-1's plug-in fallback, and every gated reading but the
    two ATT gates forecasts at least 0.95 (section 5). The go/no-go point stays:
    1. after the ATT read (5.1), refile and restate the family in both forms (predictive and
-      plug-in), and list any reading at N_max with its predictive (today: none);
-   2. bring Eric the go/no-go card **before the GCP brief is finalized**. It carries: the ATT
-      read's outcome and route; the family in both forms with and without the ATT gates; the
-      declared departures D-7 to D-12 (section 4); whether he wants a counted null (only a
-      √`shift` bar fixed from theory); the cost; and that **the gated verdict's risk sits in the
-      core block** (about 17 core-h), while the SL block (about 96-114 core-h) is reported only
-      and gates nothing (m-6).
+      plug-in), and list any reading at N_max with its predictive. **Done** (5.2): no reading
+      is at N_max;
+   2. bring Eric the go/no-go card (7.5). It carries: the ATT read's outcome and route; the
+      family in both forms with and without the ATT gates; the declared departures D-7 to D-12
+      (section 4); whether he wants a counted null (only a √`shift` bar fixed from theory); the
+      cost; and that **the gated verdict's risk sits in the core block** (about 17 core-h),
+      while the SL block (about 96-114 core-h) is reported only and gates nothing (m-6). The
+      GCP brief is finalized at the run commit, and its launch waits on his go.
+
+### 7.5 Eric's go/no-go card
+
+**Question:** run step 7, the one registered run, at the sized R on GCP (4 Spot VMs, through a
+Remote Control session on Eric's laptop)?
+
+1. **The ATT read** (5.2): no shortfall under the filed rule. Rule 1′ rejects no band;
+   `L0.01_noid`'s `[F_att, 2F_att)` reads 756/791 = 0.956 (99% CP 0.933-0.972) on held + fresh,
+   and 624/647 = 0.964 (0.941-0.981) on the fresh 2,400 draws alone (n-2); rule 3′ (a)'s law share
+   on the ATT is 0.9943. Route: run at E1's R with both forecasts stated (the 12-16 precedent).
+2. **The two ATT gates**, held + fresh (dev + held + fresh beside): ATT rule 1′ **0.914**
+   predictive, 0.990 plug-in (0.948); rule 3′ (a) on the ATT 0.9999, 1.000 (1.000).
+3. **The family:**
+
+   | | predictive | plug-in |
+   | --- | --- | --- |
+   | every gated reading and counted mutation | **0.525** | **0.982** |
+   | without the two ATT gates | 0.575 | 0.991 |
+   | dev + held + fresh on the ATT gates (sensitivity) | 0.545 | — |
+
+   Below 0.95: ATT rule 1′ alone. No reading sits at N_max. The predictive family is well under
+   0.95 because it multiplies about 60 readings, a dozen near 0.95; the plug-in says the run's
+   own sampling noise alone fails it about 2% of the time. Design review 2 expected about 0.49.
+4. **`scale_rigidQ`** (O-4; n-1): fresh-only (filed) predictive 1.000 / 1.000 on EY1 / ATE; held
+   + fresh 0.996 / 0.998; held alone (600 draws) 0.43 / 0.48. The blocks differ by 2.8 SDs on
+   both estimands (section 6).
+5. **The declared departures** (section 4), each re-specified after a read showed its
+   registered form could not fire, each making its control easier to pass:
+   - **D-7** `raw` → `bare`: the 0.2.11 interval (both fixes removed) on the near-floor band,
+     either group; the registered form read P 0.001. The factor's counted witnesses are the
+     library's leverage tests; the study reports it, now with the share of multipliers ≤ 1.
+   - **D-8** `wrong_arm`: the labelled-share drop ≥ 0.10 (a wiring witness), in place of the
+     newly supported fits' coverage (0.944 on 107, P 0.39).
+   - **D-9** M1: paired width ratio ≤ 0.95, in place of SE/SD ≤ 0.93 (a coin flip on dev).
+   - **D-10** M2 and **D-11** M3: paired width ratio ≤ 0.95, **reported**, in place of SE/SD ≤
+     0.90 and coverage ≤ 0.90 (read 1.036 and 0.963).
+   - **D-12** the null: reported at R 2,400 with its 99% interval and mean √shift, in place of a
+     counted SE-ratio point in [0.95, 1.10] (read 1.110 / 1.110 post-R1s).
+6. **A counted null?** Only as a √`shift` bar fixed from theory before any read; the SE-ratio
+   point is not counted (D-12). Default: no counted null.
+7. **Cost and time** (section 8): about 17 core-h core and 96-114 core-h SL; on 4 Spot VMs about
+   4.5-7 h of wall time, 28 VM-hours reserved, about USD 3. The gated verdict's risk sits in the
+   core block; the SL block is reported only.
+8. **Stated limits** carried to step 8's docs: A3_ATT's 3% SE shortfall, `scale_IS` at F_is 160,
+   I9 red, and the factor alone no longer firing a coverage gate (section 6).
 
 ## 8. Cost and placement
 
@@ -509,18 +654,32 @@ On the study's `COST` basis (`plan --shards 4 --sl-shards 4`):
 | --- | --- | --- |
 | core (every cell but the default learners) | 11.4 | revision 1's 10.6 at the same R, plus `DRTMLE_scale` at 800 (+0.5), the null at 2,400 (+0.15) and `att3` at the runners' 0.72 s (+0.2) |
 | sl (SL_L0.02_noid 2,000 at 114 s; SL_scale 400) | 114 | SL_scale at 456 s a fit is **scaled**, 4 × the 12-10 smoke's single 114 s SL fit. F18 probe P04's arm a10 (default library, g and Q cross-fitted, n 8,000, the same law) **measured** 296 s of wall time a fit (276-323 s over 120 fits; threading not recorded), which puts SL_scale at about 33 core-h, not 51, and the block at about 96 |
-| ATT input read (5.1) | about 2.3 (smoke) | 26,400 draws at about 0.31 s; planned under 3.5 on the runners |
+| ATT input read (5.1) | **1.75 measured** (0.87 + 0.88) | 26,400 draws at about 0.24 s on the runners (the smoke's 0.31 planned 2.3); about 14 minutes of compute a shard |
 
 `COST` comes from the 12-10 smoke, and today's single-draw times run about 1.5 times it on scale
 cells. Plan on about 17 core-h core and 96-114 sl. **5.6 (d)**: the sized core block is 11.4
 against the declared 8.5, a ratio of 1.34, under the bound of 2. **The SL block gates nothing**:
 every SL cell is reported, so the run's pass/fail risk costs the core block only.
 
-**On 4 GCP Spot `c3d-standard-8` VMs (32 vCPUs):** about 0.5 h of core work and 3.0-3.6 h of SL
-work a VM. With an hour for set-up and upload, reserve 4 × 6 = 24 VM-hours, about USD 3
-(`guide/study-vm.md`). The driver supports any `--shard i/k` per block. Use k = 4 for both blocks,
-one VM per index, `--jobs 8`. `gcp-runner-brief.md` gives the steps. It is a **DRAFT**: it needs
-a privately provisioned runner, a laptop Remote Control session and Eric's go/no-go.
+**On 4 GCP Spot `c3d-standard-8` VMs (32 vCPUs):** about 0.5 h of core work (2.9 core-h a shard
+on the `COST` basis, about 4.4 planned) and 3.0-5.3 h of SL work a VM (24 core-h a shard at a10's
+measured rate, 28.5 on the `COST` basis, up to 43 planned). With an hour for set-up and upload,
+reserve 7 hours a VM, 4 × 7 = 28 VM-hours: USD 3.64 at the launcher's planning allowance of USD
+0.13 an hour, about USD 3 at the typical USD 0.10 (`guide/study-vm.md`). Expected wall time is
+about 4.5-7 hours end to end. The driver supports any `--shard i/k` per block. Use k = 4 for both
+blocks, one VM per index, `--jobs 8`. `gcp-runner-brief.md` gives the steps, at the run commit
+`0d99f070`. It needs a privately provisioned runner, a laptop Remote Control session and Eric's
+go (7.5).
+
+**Where the results go.** Each VM's verified `final` snapshot, extracted, goes to the plans branch
+`claude/x151-f18-step7-out-<i>` (i = 1-4) under `rows/X151/fixes/F18/step7/out/`, the unit
+checkpoints added with `git add -f` as the step 5c outputs were (`claude/x151-f5-v0212-out-*`), so
+the record can be re-read after the bucket's 30-day expiry. The merged `summary.json` and the
+report text go to the plans branch `claude/x151-f18-step7-results`, under
+`rows/X151/fixes/F18/step7/`. The row thread reviews them and then commits the record
+(`summary.json`, `report.txt`, `provenance.json`) to the library branch `claude/x151-f5-v0212`
+under `tests/canonical/sparse_arm_support/`, which clears
+`test_the_committed_record_passes_every_gate_at_the_library_pins`.
 
 On two Claude Cloud runners (8 cores), the same work takes about 14-17 h of wall time.
 
@@ -531,16 +690,19 @@ On two Claude Cloud runners (8 cores), the same work takes about 14-17 h of wall
 - **Updated** for revision F18:
   - `test_cells_and_sizes_are_declared`: the added reported R (`DRTMLE_scale` 800, the null
     2,400); `DECLARED_R` covers the gated cells. The 172,400 total is gone; R is now 194,000.
-  - `test_att_pool_mirrors_d7s_gated_cells`: the held inputs, with no D7 sums, and **the held
-    sums pinned** (m-10): `[F_att, 2F_att)` reads 1,734 of 1,821 over the E1 eight and 2,645 of
-    2,777 over D7's twelve. The ATT read's refile restates the pin.
+  - `test_att_pool_mirrors_d7s_gated_cells`: the filed inputs, with no D7 sums, and **the sums
+    pinned** (m-10). Revision 2 pinned the held block (`[F_att, 2F_att)` 1,734 of 1,821 over the
+    E1 eight, 2,645 of 2,777 over D7's twelve); the ATT refile pins held + fresh (8,806 of 9,201
+    and 9,717 of 10,157) and each cell's `N` (3,000 on the E1 eight, 600 on D7's four filed
+    cells).
   - `test_primaries_are_over_the_minimum_and_likely_to_pass` (M-5): every primary has its
     expected count over `MIN_SUPPORTED`; **every forecast** (calibration, coverage, bands, the ATT
     pool, rule 1′, rule 3′ and the counted mutations) reaches `SIZING_TARGET` except those in a
     named `STATED` dict, each held to its declared value to 3 dp with the decision it rests on:
-    `att_rule1` 0.462 and `rule3a att` 0.731 (B-1, the ATT read pending).
-  - `test_the_family_forecast_is_the_stated_one` (M-5): the family equals `STATED_FAMILY`
-    (0.191) to 3 dp, sits under `FAMILY_BAR`, and the docstring states it.
+    after the ATT refile, `att_rule1` 0.914 alone (revision 2: 0.462 and `rule3a att` 0.731).
+  - `test_the_family_forecast_is_the_stated_one` (M-5): `STATED_FAMILY` holds both forms,
+    predictive 0.525 and plug-in 0.982. `family()` equals the predictive to 3 dp and sits under
+    `FAMILY_BAR`, and the docstring states both.
   - `test_coverage_readings_are_the_in_sample_and_mostly_supported_rows`: `forecast_reading`.
   - `test_mutation_controls_have_power`: every counted mutation, **with no exemption**; M2, M3
     and the null are in `REPORTED_CONTROLS` and not in `MUTATIONS`.
@@ -548,8 +710,9 @@ On two Claude Cloud runners (8 cores), the same work takes about 14-17 h of wall
   `test_wrong_arm_reads_the_labelled_share_drop`.
 - **Added:**
   - `test_each_gated_cell_registers_at_its_predictive_size` (every gated cell, none pending)
-  - `test_run_guard_refuses_a_registered_run_while_inputs_are_pending` (`PENDING` is the ATT
-    read)
+  - `test_nothing_is_pending`, which replaced
+    `test_run_guard_refuses_a_registered_run_while_inputs_are_pending` at the ATT refile:
+    `PENDING` is empty, and `run` still refuses a registered run when an item is patched in
   - `test_the_derived_intervals_read_the_raw_propensity_variance` (nonzero witness at shift 1.44)
   - `test_the_stratum_and_near_floor_controls_fire_on_their_derived_intervals` (a group-wise
     witness for `uncal` and `bare`)
@@ -557,13 +720,14 @@ On two Claude Cloud runners (8 cores), the same work takes about 14-17 h of wall
     and the shipped fit unchanged)
   - `test_the_paired_controls_read_their_width_ratio`
   - `test_the_reported_witnesses_read_the_factor_and_the_null` (the factor's median multiplier
-    at 1.1 and the null's mean √shift at 1.1; neither fires)
+    at 1.1 with a multiplier-≤-1 share of 0, and at 1.0 with a share of 1 (n-3); the null's mean
+    √shift at 1.1; neither fires)
   - `test_the_f18_laws_draw_and_fit`
 
 `test_the_committed_record_passes_every_gate_at_the_library_pins` stays red until step 7, as at
-5e. The rest of the module passes (34 of 35), as do `test_study_seed_roots`,
-`test_study_provenance`, `test_test_tiers` and `test_docs_map`. Ruff is clean. Mypy reports no
-errors beyond the files' existing ones.
+5e. At the ATT refile (`0d99f070`) the rest of the module passes (34 of 35), as do
+`test_study_seed_roots`, `test_study_provenance`, `test_test_tiers` and `test_docs_map`. Ruff is
+clean. Mypy reports no errors beyond the files' existing ones.
 
 **Library code changes:** none. The study reads `PropensityCalibration.shift` and patches
 `TMLE._calibrates_variance` and `_propensity_calibration.calibrate` from the test side, for M1-M3.
@@ -584,5 +748,7 @@ Each probe is under `probes/` and writes to `out/`:
 | `controls_cells.py` | 300 dev draws of the scale cell and M1-M3 and the null, paired, through the step 6 study | `controls_cells.json` |
 | `held_inputs.py` | the held block at the shipped key: the study's `inputs()` | `held_inputs.json`, `forecast_table.txt` |
 | `family_forms.py` | the filed inputs after the pilot fill: every gated forecast, predictive and plug-in, both families, and each cell's R against N_max | `family_forms.txt` |
-| `att_read.py` | the ATT input read (5.1): `run`, `status`, `smoke`, `read` | the read's JSON (the brief) |
+| `att_read.py` | the ATT input read (5.1): `run`, `status`, `smoke`, `read` | `../att-read/att-read.json` (5.2) |
+| `family_forms.py`, rerun at `0d99f070` | the same, after the ATT refile | `family_forms_att.txt` |
+| `card_figures.py` | design review 2, n-1 and n-2: `scale_rigidQ` by block, `L0.01_noid`'s band by block | `card_figures.txt` |
 | `review1/` | design review 1's reruns | `review1/*.txt`, `devatt.json` |
