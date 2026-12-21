@@ -2,7 +2,7 @@
 
 ## Current state
 
-Review 1 at plans `audit/x185` @ 7eb497aef971 found a binary-family bypass and missing support consumers. Plan rev 1 landed in #1801 at e178ffe5ccea. Review #1803 is in CI. No implementation yet.
+Rev 2 at plans `audit/x185` @ c7d5e9d2b133 answers review #1803 in plan-review.md. Compare against e178ffe5ccea. Verify propagated conditions, affected rows, study writers and tutorial callbacks. No implementation yet.
 
 Reproduced EFA-001 on library `audit/x185` @ e42b72ba6b8 (main).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
@@ -28,4 +28,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Revise the binary assumption and affected rows.
+Next step: Independently recheck both fixes.
