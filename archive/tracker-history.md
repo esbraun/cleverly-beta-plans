@@ -1826,3 +1826,6 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-12-21: X186 review 1 red.
 - 2026-12-21: X186 plan 2.
 - 2026-12-21: X186 plan clear.
+- 2026-12-21: X186 core pushed.
+- 2026-12-21: X186 claims reviewed.
+- 2026-12-21: X186 local fast suite.

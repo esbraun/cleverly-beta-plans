@@ -19,3 +19,15 @@ X199 stage 1, plan rev 2 at 37f5e6e36c0e. Reviewed fbfcb13694e...cafeaf9023e on 
 `tests/unit/test_structural_nested_mean.py:2624–2633`. The 1e−9 perturbation already yields floating Kish 9.999999999999995 and information 4.999999999999998 here. Replacing `_exact_information(t)` in memory with the same function applied to `dataclasses.replace(t, groups=None)` passed all 59 recoded tests. That loses the original weights. At 1e−8 the floating count was 10.000000000000002 and the statistic was 5, so this mutation would accept a strictly subfloor contrast. No sibling test covers this exact-weight path.
 
 Keep the public test. Add a portable witness with the same unequal-weight table from `_recoded_table(data)`. Use `replace(table, counts=table.counts.round())` to force the ambiguous rounded 10 per arm while preserving the original groups. Assert `module._cell_measure(rounded, decide=True)[0] < 5` directly. Verified this is true in production and false after dropping the groups. This avoids depending on the sign of floating-point error on any platform.
+
+## Remediation
+
+| Finding | Fixed in commit | Reason |
+| --- | --- | --- |
+| Major 1 | d2ea7d44900 | The public refusal can succeed on rounded counts alone. The test now also forces a 10 per arm tie in the smaller cell and requires information strictly below five from the original unequal weights. Only the test changed. |
+
+Checks with `.venv/Scripts/python.exe` on Windows
+
+* `-m pytest -q tests/unit/test_structural_nested_mean.py` passed all 185 tests with six data warnings.
+* `-m ruff check tests/unit/test_structural_nested_mean.py` and `-m ruff format --check tests/unit/test_structural_nested_mean.py` both passed.
+* In a fresh process before and after the edit, saved `original = module._exact_information`, set `module._exact_information = lambda t: original(dataclasses.replace(t, groups=None))` in memory and called `pytest.main(['-q', 'tests/unit/test_structural_nested_mean.py::test_recoded_kish_floor_distinguishes_a_tie_from_roundoff'])`. The mutant passed before the edit and failed afterward at the added assertion with `Fraction(5, 1) < 5`.
