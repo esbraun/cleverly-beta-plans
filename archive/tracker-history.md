@@ -1784,3 +1784,15 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-12-16 08:3x: X153 closed: F1 fixed (cleverly-tmle #1165), F3-F7 (#1170), F8 and F2 (#1171); R0 evidence in plans #1626, archived with the row.
 - 2026-12-18 00:1x: X169 closed: F1 items 2-3 merged (cleverly-tmle #1205: the survival C-TMLE selection priced as serial work from calibrated solve, build and Newton terms, CostWarning before the selection with any learner; R0 about 12,000 core-hours); fix-table 9p removed; probes moved to rows/X140/X169-probes/.
 - 2026-12-18 11:xx: X165 closed: F1-F2 (cleverly-tmle #1090), minors F3-F5, F7, F9 (#1096), F10 floor (#1138), F10b (#1142, #1199, #1201; `G42.repeated` rows and the 2 x 11 study in #1214, 11329cf3); F6 fixed by X182 (#1106), F8 by X183 (#1116), F11 by X137 (#1140) with the SNMM guard at X141; fix-table 9g, 9i, 9n, 9o removed; evidence, plans and Eric's decisions kept in `external-review/library-audit-2026-12-06/evidence/X165/`. Open, non-blocking: #1216 (SNMM honors `n_jobs`), owned by the X165 thread.
+
+## Log lines of open rows moved for TRACKER space (2026-12-20)
+
+- 2026-12-20: X185 claimed.
+- 2026-12-20: X185 reproduced.
+- 2026-12-20: X185 plan 1.
+- 2026-12-20: X185 review 1 red.
+- 2026-12-20: X185 plan 2.
+- 2026-12-20: X185 Review 2 clean.
+- 2026-12-20: X185 Tests red.
+- 2026-12-20: X185 Core pushed.
+- 2026-12-20: X185 Docs.

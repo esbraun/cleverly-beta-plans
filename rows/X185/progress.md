@@ -2,16 +2,15 @@
 
 ## Current state
 
-Library `audit/x185` @ 4d650fb9234. Plans `audit/x185` @ 15b64d3e1c35 before this review.
-The first source/test review of b74d0b604a8 found three major issues and one minor. See implementation-review.md. Fix zipper replication conditions and tests, bootstrap notes and full E-value duplication. Parent independently reproduced the zipper test failure with 51 companion tests passing. The provenance, support disposition, citation, measurement, capability sweep and plot matrix group passed 1,967 tests. Numerical and shared results in #1808.
-No library PR. Fresh repeat review is required, plus docs, tutorial and complete change review. No study or decision pending.
+Library `audit/x185` @ b9a9088cd1e addresses all four findings from #1809. Plans `audit/x185` @ 1c723a23d309 before the remediation table. Review 23b552ed81c and b9a9088cd1e against implementation-review.md. Also review docs and tutorials. No library PR yet. No registered results moved. No user decisions pending.
+The nine remediation modules passed 419 tests. The earlier provenance, support disposition, citation, measurement, sweep and plot matrix group passed 1,967 tests. Recheck the final diff. Verify docs impact against pr-body.md, prose, nox, lint, types, fast and affected slow tests before PR.
 Local serial notebook execution from 7ca5b95464c via $env:TEMP/X185tutorial/run.ps1 sampling-weights plots trial-with-external-data randomized-pilot collaborative-tmle cross-fitting point-treatment-tmle survey-nonresponse. See run.log there. Verify imports, outputs and each --check before copying and pushing to audit/x185. TWINS follows with --timeout 7200. Run fast and slow semantic checks after each affected tutorial. One heavy job at a time. No study job.
 Scratch: %TEMP%/X185tutorial
 Scratch: %TEMP%/X185witness
 Scratch: %TEMP%/X185source
 The temporary witness cache and source cleanup were denied by automatic review. Do not retry denied actions.
 Scratch: %TEMP%/X185grid
-Grid scratch cleanup also denied by automatic review.
+Automatic review denied grid scratch cleanup as well. The first nine X185 log entries moved verbatim to archive/tracker-history.md for tracker space.
 
 Reproduced EFA-001 at e42b72ba6b8 (base).
 Plans claim #1800 merged at 91f8272e3571. No library PR, running studies or pending decisions.
@@ -37,4 +36,4 @@ The canonical Beta outcome (tests/studies/canonical_tmle.py:122-160,247-261)
 was fitted without declared bounds. The key (_support_rows.py:72,342)
 also matches unbounded costs. No coverage experiment was rerun.
 
-Next step: Fix plots.
+Next step: Recheck fixes.
