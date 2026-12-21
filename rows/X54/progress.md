@@ -1,35 +1,24 @@
 # X54 progress
 
-## Current state (2026-12-21 22:4x, thread "Redesign X54 S-l2 and S-l3 studies")
+## Current state (2026-12-21 late, thread "Redesign X54 S-l2 and S-l3 studies")
 
 - Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). Open: S-l2 and S-l3.
-- Plan rev 7.2 (reviews 7 and 7b remediated, tables in `plan-review-7.md`, `plan-review-7b.md`):
-  sequential looks (5.8, interim z 3.89, fails from 3,000, delta-method clause bounds), budgets
-  S-l2 1,770 and S-l3 3,200 CPU-h (fixed R at today's rate about 2,080 and 4,850; rev 6.1's
-  1,520 and 3,520 were priced at rates about 1.45 times too fast).
-- cleverly-tmle #1236 (stored support classifications, result-neutral) merged 12-21 (`e016075d`).
+- Plan rev 7.3: sequential looks (5.8), budgets S-l2 1,770 and S-l3 3,200 CPU-h, and the step-6
+  declarations in 5.9 (estimated mechanism learners, continuous designs on the estimated
+  configuration and in S-l3, unfollowed regimens, declared pairs, unreadable cells, pilot
+  outputs, adverse-rule removal at posterior 0.9, step pilot stream, seeds, S-l3 curve
+  availability).
+- Step 6 is done on cleverly-tmle `claude/x54-l23-code`, head `109b7231`: panel law, S-l2 and
+  S-l3 modules with the shared runner, properties modules, 36 tests in
+  `tests/unit/test_few_cluster_longitudinal_designs.py` (tier once).
+- Study-design review (`design-review-l23.md`): first review fixed (B1-B4, M1, m1-m7); re-review
+  fixed (R1 composition through the package's builder, R3, R4, R5, n-a, n-b; R2 declared). The
+  re-review cleared the pilot once R1 was fixed with its test, which it is.
 - Timing (5.6): pilots now; declaration and property runs after X187, X151 F5 0.2.12 and X238.
-- Step 6 on cleverly-tmle `claude/x54-l23-code` (main merged in), head `a55df93f`:
-  - `clustered_panel_laws.py`: 30 designs, draws, grid truths (`grid_values`), tests 10 and 11.
-  - `few_cluster_longitudinal_designs.py` (S-l2): four configurations (continuous designs:
-    estimated only, as S-l1's shift option, since the classifier is the ratio estimator); one
-    fit per draw; declared estimates with exact truths and kinds (1,084 per design set, 155,376
-    estimate cells); contrasts against `always` composed from the fit's levels with the
-    package's own contrast machinery (test 14: estimate, SE, df and trigger equal a
-    `reference="always"` fit); estimated censoring by `SeparationTolerantLogit` (the package GLM
-    refused 20-90% of censored curve fits at 10 clusters, `diag/l-step6`); unfollowed regimens
-    dropped and refitted (their cells lose the draw; a refused `never` loses the draw).
-  - Shared runner (`Spec`, `run_shard`, `combine`): whole keys, 200-replicate checkpoints, the
-    registered summary per key, moments, unreadable-cell list, compact pilot draws, per-fit CPU.
-  - `few_cluster_longitudinal_msm.py` (S-l3): working model (1, s, r, q, W1 s) plus horizon,
-    three links, truths from the population normal equations; a refused regimen loses the
-    whole fit (dropping it would change the projection). 88,128 estimate cells.
-  - `tests/unit/test_few_cluster_longitudinal_designs.py` (18 tests, tier once).
-- Next: the Opus study-design review of the pilot (laws, cells, the censoring learner and
-  continuous-design choices, the drop handling, unreadable cells), then the pilot runner brief
-  (about 105 + 242 CPU-h) and the coordinator's Sonnet runners. The sequential driver (5.8, test
-  18) is written while the pilots run; it is needed only by the property runs, which wait.
-- No runs in flight. Open decisions: none (the design review decides the step-6 choices above).
+- Next: the pilot runner brief (about 105 + 242 CPU-h at 400 draws) to the coordinator for
+  Sonnet runners, then the sequential driver (5.8, test 18) and the pilot-reading design test
+  while the pilots run.
+- No runs in flight. Open decisions: none.
 
 One dated entry per step, newest last.
 
@@ -128,3 +117,4 @@ One dated entry per step, newest last.
 - 2026-12-22 00:4x: step 6: `PanelKnownMechanism` (test 11) and the S-l2 subjects at `7c8c9416`; found the whole-fit loss from one unfollowed regimen (Current state).
 - 2026-12-22 01:0x: step 6: `fit_draw` refits without an unfollowed regimen (`1868f8ae`).
 - 2026-12-21 22:4x: step 6 for the pilots done on `claude/x54-l23-code` (`a55df93f`): S-l2 cells, truths, composed `always` contrasts (test 14), continuous shifts, `SeparationTolerantLogit` for estimated censoring (`diag/l-step6`), the shared shard runner; S-l3 module and truths. Opus design review next.
+- 2026-12-21 late: step 6 done (`109b7231`); design review of the pilots and its re-review remediated (`design-review-l23.md`); plan rev 7.3 adds 5.9. S-l3 now covers the two continuous designs (`msm=` composes with a node `Shift`). Pilot brief next.

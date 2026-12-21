@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.2, 2026-12-21
+Rev 7.3, 2026-12-21
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1820,6 +1820,74 @@ rejected (plan review 7, M1).
 - **Tests.** Test 18 (section 4) and the record test of each study, which replays the sequential
   rule over every look of every gated cell from the committed per-look moments and asserts that the
   stored deciding look is the first that decides and that the stored verdict is that look's.
+
+### 5.9 Step-6 declarations for S-l2 and S-l3 (rev 7.3)
+
+The study design review of the pilot code (`design-review-l23.md`, cleverly-tmle
+`claude/x54-l23-code`) found where the code had to fill gaps in 5.2 and 5.3 or depart from them.
+Each is declared here, before the pilot.
+
+- **Estimated mechanisms.** Treatment: a near-unpenalized main-effects multinomial logit
+  (`ParametricMultinomialLogit`, `C = 1e6`). Censoring: the study's quasibinomial IRLS with
+  `numerical_separation=True` (`SeparationTolerantLogit`). Both are correctly specified for the
+  law and declared parametric. The package `GLM` that 5.2 named refuses at separation: on
+  20-90% of the censored curve fits at 10 clusters (censoring, `diag/l-step6`), and on up to 17
+  of 40 three-level fits at 4 clusters (treatment, review B4). That is a learner refusing, not
+  an interval failing, and the library leaves the learner to the user (X129). It would raise
+  floors through lost fits.
+- **Continuous designs** run the estimated configuration only (the classifier ratio route,
+  whose classifier is the ratio estimator; there is no known-mechanism input), as S-l1's shift
+  option does. Their `policy_*` keys gate on that configuration alone, not on two mechanisms
+  "gated together". `msm=` composes with a node `Shift` (probe at `e98db350`), so 5.3's
+  condition holds and S-l3 covers the two continuous designs too, estimated configuration only,
+  with the five-term model $(1, \delta, \delta^2, W_1, W_1\delta)$ over the three shifts. That is
+  the measured end-of-study term count, which the three shifts and $W_1$ identify.
+- **Unfollowed regimens (S-l2).** `LTMLE` refuses the whole fit when one regimen has no
+  follower, or no unit of positive probability under a policy regimen, in a fold or at a node.
+  The draw is refitted without that regimen. Each estimate does not read the other regimens
+  (tested exactly), so only the cells that read the refused regimen lose the draw. When the
+  refused regimen is the reference, the refit takes `reference=None` and the declared contrasts
+  are not reported by the fit and are rebuilt by the package's own contrast builder, called
+  again on the fit's recorded arguments with `always` as the reference, so levels whose
+  restamped statuses differ compose exactly as a `reference="always"` fit reports them
+  (re-review R1; test 14 with its witness draws). **S-l3**: a refusal loses the whole fit,
+  because dropping a regimen changes the projection.
+- **S-l3 availability on the curve designs** (re-review R2). `msm=` also refuses a whole fit
+  when every follower of a regimen has one outcome value at a node: 20/20 fits on
+  `k3_l3_none_competing` at 10 clusters, about half on `k3_l2_censored_survival` at 6 and 10,
+  and on a rough projection near 10% still at 39. This is the shipped behaviour, so those
+  configurations' floors go to 40 by availability, which is a correct reading. The pilot
+  tabulates lost fits by design, count and error class (`property-lost.csv`). In the property
+  run, the looks of 5.8 stop such a configuration at the first look at which its availability
+  clause is decided red (from 3,000 draws), rather than spending its full sequence on fits that
+  refuse; the design test prices S-l3 with the pilot's lost shares.
+- **Declared pairs.** A contrast of two plans that assign the same level at every node through
+  its horizon is identically 0 with standard error 0. On the curve designs these are `rule` and
+  `first` against `always` at $t = 1$: 5,184 cells that would read red by construction. They
+  are not declared. The levels of those plans at $t = 1$, which equal `always`'s level, stay
+  declared as cells of their own kind.
+- **Unreadable cells.** A cell that keeps fewer than two draws is listed in
+  `property-unreadable.csv` and reads red in every role (a lost share above the failure bound).
+- **The pilot's summary** is the registered `few_cluster_rule(shown_only=True)` with its
+  bootstrap clauses, as S-l1's pilot. The property run reads the looks of 5.8 with the
+  delta-method clauses. The design test reads licensing ratios from the pilot's moments.
+- **The pilot writes**, per key: the summary, accounting, lost records, unreadable cells,
+  moments, compact per-draw rows of the rule, stochastic and policy cells, and
+  `pilot-follow.csv`. That file holds each rule and stochastic regimen's follow share on every
+  draw, read from the frame whatever the fit did, and the continuous designs' shift ratio
+  $\max_k |\delta| / \mathrm{sd}(A_k)$. Also `key.csv`, the CPU of every configuration with
+  lost fits included. $f_{min}$ and $b_{policy}$ read `pilot-follow.csv`.
+- **Removing the adverse rule** (5.2, "What the pilot must show"), stated as a probability. On a
+  design and family, the adverse rule leaves the rule kinds when, at 39 clusters, the Jeffreys
+  posterior of its cells' lost-plus-withheld share, from the pilot's 400 draws, puts probability
+  at least 0.9 on a share above the failure bound 0.01. A median rule (0.5) would decide on the
+  point estimate, a coin flip at the bound (re-review R5); at 0.9 the rule is removed only on
+  evidence, and a kept rule's availability is then the property run's to read. The design test
+  reports that probability per design, so a design near the bound is visible.
+- **Clause-1 step pilot.** The runner takes `--latent step` on the `step` stream. It runs only
+  for a kind and size type that the design test finds unlicensed.
+- **Seeds.** S-l2 20261230 and 20261231; S-l3 20261232 and 20261233. Each study draws from
+  its own seed (tested).
 
 ### 5.4 Declared consequences (fixed before the runs)
 
