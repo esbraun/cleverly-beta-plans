@@ -1,0 +1,284 @@
+{
+ "key": "none|weighted|+0.0",
+ "reference": "t(99)",
+ "stratum_bar": 0.935,
+ "registered_stratum_N": {
+  "con": 17194.879999999997,
+  "arm": 17578.960000000003
+ },
+ "shipped": {
+  "groups": {
+   "con": {
+    "n": 1514,
+    "x": 1443,
+    "coverage": 0.9531043593130779,
+    "lower99": 0.9372902009725655,
+    "pass_dev": true,
+    "p_fail_registered": 0.0156938274680376
+   },
+   "arm": {
+    "n": 1546,
+    "x": 1477,
+    "coverage": 0.9553686934023286,
+    "lower99": 0.9400509437935968,
+    "pass_dev": true,
+    "p_fail_registered": 0.004996585306877606
+   }
+  },
+  "p_fire_registered": 0.020611997227179768
+ },
+ "raw_stratum": {
+  "groups": {
+   "con": {
+    "n": 1514,
+    "x": 1414,
+    "coverage": 0.9339498018494056,
+    "lower99": 0.9157693910485325,
+    "pass_dev": false,
+    "p_fail_registered": 0.8218572410085121
+   },
+   "arm": {
+    "n": 1546,
+    "x": 1452,
+    "coverage": 0.9391979301423027,
+    "lower99": 0.9218202908773447,
+    "pass_dev": false,
+    "p_fail_registered": 0.5425040273187357
+   }
+  },
+  "p_fire_registered": 0.9185004051990652
+ },
+ "A0": {
+  "note": "kappa = 0 is shipped: the replay is the shipped interval",
+  "p_fire_registered": 0.020611997227179768
+ },
+ "raw": {
+  "groups": {
+   "con": {
+    "n": 988,
+    "x": 926,
+    "coverage": 0.937246963562753,
+    "lower99": 0.9146735182993664,
+    "p_fail_registered": 0.09234142356165542,
+    "registered_N": 13499.52
+   },
+   "arm": {
+    "n": 990,
+    "x": 930,
+    "coverage": 0.9393939393939394,
+    "lower99": 0.9171523497242254,
+    "p_fail_registered": 0.056255495984121565,
+    "registered_N": 13508.439999999999
+   }
+  },
+  "p_fire_registered": 0.005194712582340775
+ },
+ "wrong_arm": {
+  "n": 107,
+  "x": 101,
+  "coverage": 0.9439252336448598,
+  "lower99": 0.8601433589688782,
+  "expected_registered": 1854.6666666666667,
+  "p_fire_registered": 0.3926322137334455
+ },
+ "alternatives": {
+  "boundary|k20|uncorrected": {
+   "groups": {
+    "con": {
+     "n": 988,
+     "x": 926,
+     "coverage": 0.937246963562753,
+     "lower99": 0.9146735182993664,
+     "registered_N": 13499.52,
+     "p_fail_registered": 0.09234142356165542
+    },
+    "arm": {
+     "n": 990,
+     "x": 930,
+     "coverage": 0.9393939393939394,
+     "lower99": 0.9171523497242254,
+     "registered_N": 13508.439999999999,
+     "p_fail_registered": 0.056255495984121565
+    }
+   },
+   "p_fire_both": 0.005194712582340775,
+   "p_fire_either": 0.1434022069634362
+  },
+  "boundary|raw|shipped": {
+   "groups": {
+    "con": {
+     "n": 988,
+     "x": 929,
+     "coverage": 0.9402834008097166,
+     "lower99": 0.9181454478906436,
+     "registered_N": 13499.52,
+     "p_fail_registered": 0.04450715705519586
+    },
+    "arm": {
+     "n": 990,
+     "x": 927,
+     "coverage": 0.9363636363636364,
+     "lower99": 0.9136917054669579,
+     "registered_N": 13508.439999999999,
+     "p_fail_registered": 0.11219086634023946
+    }
+   },
+   "p_fire_both": 0.004993296508363524,
+   "p_fire_either": 0.1517047268870717
+  },
+  "boundary|raw|uncorrected": {
+   "groups": {
+    "con": {
+     "n": 988,
+     "x": 905,
+     "coverage": 0.9159919028340081,
+     "lower99": 0.8906922356868053,
+     "registered_N": 13499.52,
+     "p_fail_registered": 0.8741660522418192
+    },
+    "arm": {
+     "n": 990,
+     "x": 894,
+     "coverage": 0.9030303030303031,
+     "lower99": 0.876319273941885,
+     "registered_N": 13508.439999999999,
+     "p_fail_registered": 0.994765255157741
+    }
+   },
+   "p_fire_both": 0.8695900160085683,
+   "p_fire_either": 0.9993412913909918
+  },
+  "near-floor|k20|uncorrected": {
+   "groups": {
+    "con": {
+     "n": 713,
+     "x": 661,
+     "coverage": 0.9270687237026648,
+     "lower99": 0.898319455546397,
+     "registered_N": 9811.64,
+     "p_fail_registered": 0.5037187701449494
+    },
+    "arm": {
+     "n": 712,
+     "x": 661,
+     "coverage": 0.9283707865168539,
+     "lower99": 0.8997946115882434,
+     "registered_N": 9818.84,
+     "p_fail_registered": 0.45430083063285187
+    }
+   },
+   "p_fire_both": 0.22883985568220908,
+   "p_fire_either": 0.7291797450955921
+  },
+  "near-floor|raw|shipped": {
+   "groups": {
+    "con": {
+     "n": 713,
+     "x": 663,
+     "coverage": 0.9298737727910238,
+     "lower99": 0.9015491828446657,
+     "registered_N": 9811.64,
+     "p_fail_registered": 0.3934423592204839
+    },
+    "arm": {
+     "n": 712,
+     "x": 659,
+     "coverage": 0.925561797752809,
+     "lower99": 0.8965657844289971,
+     "registered_N": 9818.84,
+     "p_fail_registered": 0.5648267134594794
+    }
+   },
+   "p_fire_both": 0.22222675469424982,
+   "p_fire_either": 0.7360423179857135
+  },
+  "near-floor|raw|uncorrected": {
+   "groups": {
+    "con": {
+     "n": 713,
+     "x": 642,
+     "coverage": 0.9004207573632539,
+     "lower99": 0.8680970882914509,
+     "registered_N": 9811.64,
+     "p_fail_registered": 0.9939946510909635
+    },
+    "arm": {
+     "n": 712,
+     "x": 632,
+     "coverage": 0.8876404494382022,
+     "lower99": 0.8538153511898544,
+     "registered_N": 9818.84,
+     "p_fail_registered": 0.9998607040204808
+    }
+   },
+   "p_fire_both": 0.9938561916324029,
+   "p_fire_either": 0.9999991634790414
+  },
+  "stratum|k20|uncorrected": {
+   "groups": {
+    "con": {
+     "n": 1514,
+     "x": 1414,
+     "coverage": 0.9339498018494056,
+     "lower99": 0.9157693910485325,
+     "registered_N": 17194.879999999997,
+     "p_fail_registered": 0.8218572410085121
+    },
+    "arm": {
+     "n": 1546,
+     "x": 1452,
+     "coverage": 0.9391979301423027,
+     "lower99": 0.9218202908773447,
+     "registered_N": 17578.960000000003,
+     "p_fail_registered": 0.5425040273187357
+    }
+   },
+   "p_fire_both": 0.4458608631281826,
+   "p_fire_either": 0.9185004051990652
+  },
+  "stratum|raw|shipped": {
+   "groups": {
+    "con": {
+     "n": 1514,
+     "x": 1415,
+     "coverage": 0.9346103038309115,
+     "lower99": 0.9165038892013252,
+     "registered_N": 17194.879999999997,
+     "p_fail_registered": 0.7944439750674254
+    },
+    "arm": {
+     "n": 1546,
+     "x": 1448,
+     "coverage": 0.9366106080206986,
+     "lower99": 0.9189356354893431,
+     "registered_N": 17578.960000000003,
+     "p_fail_registered": 0.6958066709694767
+    }
+   },
+   "p_fire_both": 0.5527794175634232,
+   "p_fire_either": 0.9374712284734789
+  },
+  "stratum|raw|uncorrected": {
+   "groups": {
+    "con": {
+     "n": 1514,
+     "x": 1381,
+     "coverage": 0.9121532364597094,
+     "lower99": 0.8917594482523129,
+     "registered_N": 17194.879999999997,
+     "p_fail_registered": 0.9999765727724595
+    },
+    "arm": {
+     "n": 1546,
+     "x": 1405,
+     "coverage": 0.9087968952134541,
+     "lower99": 0.8883286457165729,
+     "registered_N": 17578.960000000003,
+     "p_fail_registered": 0.9999975537823186
+    }
+   },
+   "p_fire_both": 0.9999741266120862,
+   "p_fire_either": 0.999999999942692
+  }
+ }
+}

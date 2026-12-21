@@ -5,22 +5,23 @@
 > - a privately provisioned runner with the launcher's private settings and a signed-in gcloud
 >   (`guide/study-vm.md`, "Access and cost");
 > - a Remote Control session on Eric's laptop, which acts as the operator machine;
-> - the finished step 6. That means the pilot sizes are filled, `PILOT_PENDING` is empty, the
+> - the finished step 6. That means the ATT input read is refiled and `PENDING` is empty (the
+>   pilot sizes are filled: every pilot cell sized at its base R), the
 >   Opus design review has passed, and Eric has approved the run.
 >
 > The coordinator fills `RUN` and `LABEL` and removes this banner.
 
 This is F18 plan step 7, the one registered run, at the sized R of `declaration.md`.
 `guide/studies.md` ("Where a study runs") sends it to GCP because of wall time: two Claude Cloud
-runners would take about 17-24 hours (`declaration.md` section 8), and four Spot VMs take about
+runners would take about 14-17 hours (`declaration.md` section 8), and four Spot VMs take about
 7. Eric prefers Claude Cloud and keeps GCP as the fallback. The row thread records why it uses
 GCP here.
 
 - **Placement:** 4 Spot `c3d-standard-8` VMs at once (32 vCPUs, the launcher's limit), one per
   shard index. Use the launcher `tools/study_vm.py` and nothing else.
-- **Library:** cleverly-tmle `RUN` = the step 6 commit with the pilot sizes filled, on branch
+- **Library:** cleverly-tmle `RUN` = the step 6 commit with the ATT read refiled, on branch
   `claude/x151-f5-v0212`. It must be a clean checkout: `run` refuses a dirty tree, and it refuses
-  any cell still in `PILOT_PENDING`.
+  while `PENDING` names anything.
 - **Driver:** `python -m tests.studies.sparse_arm_support`. It has two blocks, each with its own
   `--shard i/k`, and k = 4 for both. A VM runs its core shard, then its sl shard. The driver skips
   every unit already written, so a resumed shard picks up where it stopped.
@@ -33,12 +34,12 @@ GCP here.
 ## Cost and reservation
 
 The study's `COST` basis comes from `plan --shards 4 --sl-shards 4`, with the sized R. The
-figures below are from the held-only sizing and get restated when the pilots fill R:
+figures below are at the R the pilots sized (`declaration.md` section 8):
 
 | block | core-hours (`COST` basis) | planning (× 1.5) | per VM at 8 vCPUs |
 | --- | --- | --- | --- |
-| core | about 13.7 | about 20 | about 0.7 h |
-| sl | 114 (SL_scale's 51 is scaled, not measured) | up to 170 | 3.6-5.3 h |
+| core | 11.4 | about 17 | about 0.5 h |
+| sl | 114 (SL_scale's 51 is scaled; P04 a10's measured 296 s a fit puts it at 33, the block at 96) | up to 170 | 3.0-5.3 h |
 
 - **Reserve 7 hours a VM:** about 6 hours of work plus 1 for set-up and upload, so 28 VM-hours,
   about USD 3 (`guide/study-vm.md`, "Cost policy").
