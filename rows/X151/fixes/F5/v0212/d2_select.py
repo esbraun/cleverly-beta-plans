@@ -3056,8 +3056,21 @@ def pilot_read(constants_: dict[str, Any], held: list[str], fresh: list[str]) ->
     flagged; ``wave2`` lists at most three flagged cells, the lowest first."""
     key = ckey((constants_["shape"], constants_["scope"], float(constants_.get("b", 0.0))))
     args = (key, constants_["F"], constants_["F_att"], constants_["F_is"], int(constants_.get("k", 20)))
-    fresh_only = load(fresh, ["fresh"])
-    pooled = load([*held, *fresh], ["held", "fresh"])
+    # Only the pilot cells' units are loaded: a full held load holds block C too (several GB).
+    import tempfile
+
+    scratch = Path(tempfile.mkdtemp(prefix="pilot-read-"))
+    roots = []
+    for i, (root_, subs) in enumerate([*((r, ("held",)) for r in held), *((r, ("fresh",)) for r in fresh)]):
+        for sub in subs:
+            (scratch / str(i) / sub).mkdir(parents=True, exist_ok=True)
+            for path in (Path(root_) / sub).glob("*.jsonl*"):
+                stem = path.name.rsplit(".", 3 if path.suffix == ".gz" else 2)[0]
+                if stem.replace("~", ":") in PILOT_WAVE1:
+                    (scratch / str(i) / sub / path.name).symlink_to(path.resolve())
+        roots.append(str(scratch / str(i)))
+    fresh_only = load(roots[len(held):], ["fresh"])
+    pooled = load(roots, ["held", "fresh"])
     out: dict[str, Any] = {"key": key, "readings": [], "flagged": [], "wave2": []}
     reads = {label: _pilot_readings(data, *args) for label, data in (("fresh", fresh_only), ("pooled", pooled))}
     flagged = []
