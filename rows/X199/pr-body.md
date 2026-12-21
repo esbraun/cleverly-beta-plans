@@ -4,6 +4,8 @@ The original 4,000-row example now refuses both codings at zero and three untrea
 
 The shared structural test module adds regression cases for support, training splits, weighted information, products and mapped estimates. No thresholds or exemptions changed.
 
-Evidence assessment in progress for structural nested means, repeated splits, SNMM cell floor and few folds, blip projection and longitudinal refuter calibration.
+The evidence review covers structural nested means and repeated splits, SNMM cell floor and few folds, blip projection and longitudinal refuter calibration. The registered laws use the original indicator designs, intercepts or unchanged continuous paths. We checked the additional training-span and floor decisions with a deterministic audit of 1,173,104 declared draws, including 1,060,804 reconstructed inputs and 112,300 covered by design. No registered fit requires regeneration. This check excludes historical sizing summaries without draw keys. No artifact changed.
+
+The 185 structural estimator checks, 50 support checks, lint, formatting, mypy, prose, Sphinx build, package metadata, archive and clean-install checks passed. A fresh run of the four structural mutation modules passed all 269 tests after concurrent source edits invalidated line numbers in an earlier run.
 
 Docs-waiver: docs/technical-reference/index.md: The structural row already lists the 21 paired comparisons and both reporting studies. The support checks change no reference, comparator result or study link in this index.
