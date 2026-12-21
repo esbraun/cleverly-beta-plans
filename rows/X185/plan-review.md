@@ -46,3 +46,10 @@ Output summarized in print order
    Separate a genuinely binary outcome assumption from an automatic empirical guess. Preserve support for genuinely declared binary outcomes. For auto-detected binary fits require an explicit population assumption or make support visibly conditional at the estimate on the outcome actually being binary and explicitly flag unseen costs. Pin the identical binary twin and cost sample through direct and workflow APIs, including the warning-suppressed reading. Recheck affected writers, controls and documentation.
 
 2. **Major — omitted claims for other rows the plan demotes.** _support_rows.py:424–430,4436–4452,4499–4509,4706–4716,4749–4764 also match continuous T07, T52, in-sample T53, in-sample T59 and in-sample T55. docs/technical-reference/replicate-weights.md:156–170 lists unbounded in-sample configurations as covered, docs/roadmap.md:722 and docs/technical-reference/natural-extension-verdicts.md:85 describe T59 support, point-treatment-tmle.md:1033,1262–1263 and scope-and-refusals.md:442–444 describe T52/T53. tests/unit/test_option_support.py:65–84 and test_option_outcome_by_arm_witness.py:266–282 explicitly require supported labels. Enumerate matching registered rows, distinguish measured results from current interval labels on all affected pages and pin each affected group with the original row and limits, explicit tail reason and unchanged binary or bounded neighbors. Retain option deletion controls and audit T07/T55 statements too. Preserve historical values and the disposition gate.
+
+## Remediation
+
+| Finding | Disposition | Sections and resolution |
+| --- | --- | --- |
+| 1 | Adopted | §§1–5, 7. Binary support visibly requires a population binary outcome even under automatic detection. Both APIs expose unseen costs and the paired no-shock witness. Declared bounds carry a separate condition. Rechecked writer scope. |
+| 2 | Adopted | §§3–5, 7. Enumerated the 15 affected rows, preserved row and deletion controls, and specified changes to support claims, tutorial outputs and semantic tests. |
