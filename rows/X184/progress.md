@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Reproduced on the audited main commit with both variance routes. Planning is underway.
+- State: Revision 1 covers fitted identities, exact selection and the study join. Awaiting independent review.
 - Branches: cleverly-tmle `audit/x184` starts at e42b72ba6b. No code changes yet.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Open decisions: None.
-- Next step: Land plan revision 1 for independent review.
+- Next step: Review revision 1 independently at its plans main commit.
 
 ## Evidence
 
