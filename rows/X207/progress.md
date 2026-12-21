@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Rev 1 merged in #1859. Review b38415045559 requires changes for missing first keys and stale derived counts.
+- State: Plan rev 2 at 3e62f23af844 addresses all four findings from #1861, including omitted targets and named parent restrictions.
 - Branches: TMLE `audit/x207` @ fbfcb13694e (main baseline). Plans audit/x207 from 633a19056c17.
 - Open PRs: No library PR.
 - Running jobs: None. No study queued.
 - Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees. %TEMP%/x207-repro holds the probe helper and cloudpickle. Cleanup denied, do not retry.
 - Open decisions: None pending Eric.
-- Next step: Remediate all findings in plan-review.md, merge rev 2 and repeat review.
+- Next step: Review the diff from 7aa84dc11e34 against the remediation table before implementation.
 
 ## Reproduction
 
