@@ -169,7 +169,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 187 | X204 [Report dose band status in plot notes](rows/X204/scope.md) | S3 EFA-021 fix queued | none | Compare supported points with an experimental simultaneous band. |
 | 188 | X205 [Keep dose band support with exported bounds](rows/X205/scope.md) | S3 EFA-022 fix queued | none | Round-trip a mixed-support dose table without the fit object. |
 | 189 | X206 [Attribute dose band evidence to the joint calibration cell](rows/X206/scope.md) | S3 EFA-023 fix queued | none | Trace the joint coverage property to its declared law and sample size. |
-| 190 | X207 [Condition percentile bootstrap support on usable refits](rows/X207/scope.md) | S1 EFA-024 reproduced | audit/x207 | Review plan rev 1. |
+| 190 | X207 [Condition percentile bootstrap support on usable refits](rows/X207/scope.md) | S1 EFA-024 plan review | audit/x207 | Resolve 2 major and 2 minor findings. |
 | 191 | X208 [Show effect size and absolute tolerance beside the survival verdict](rows/X208/scope.md) | S3 EFA-025 docs queued | none | Trace the held survival relapse contrast at visit four through both gates. |
 | 192 | X209 [Correct unused calibration claims on four survival pages](rows/X209/scope.md) | S3 EFA-026 docs queued | none | Compare the measured-value notes with the active rule on the weighted time-five row. |
 | 193 | X210 [Check that the joint band control can distinguish zero gain](rows/X210/scope.md) | S3 EFA-027 fix queued | none | Substitute the band coverage record for its pointwise control. |
@@ -310,3 +310,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-21: X207 claimed.
 - 2026-12-21: X207 Reproduced both labels.
 - 2026-12-21: X186 base CI green.
+- 2026-12-21: X207 Plan review requires revision.

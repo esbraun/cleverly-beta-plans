@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Claim merged in #1858. The same T01.binary fit at fbfcb13694e labels both 3 and 200 usable refits supported. No conclusion about coverage follows from one sample.
+- State: Rev 1 merged in #1859. Review b38415045559 requires changes for missing first keys and stale derived counts.
 - Branches: TMLE `audit/x207` @ fbfcb13694e (main baseline). Plans audit/x207 from 633a19056c17.
 - Open PRs: No library PR.
 - Running jobs: None. No study queued.
 - Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees. %TEMP%/x207-repro holds the probe helper and cloudpickle. Cleanup denied, do not retry.
 - Open decisions: None pending Eric.
-- Next step: Review plan rev 1 at its plans main merge commit against scope.md and the licensing cell.
+- Next step: Remediate all findings in plan-review.md, merge rev 2 and repeat review.
 
 ## Reproduction
 
