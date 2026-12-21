@@ -10,7 +10,8 @@ import subprocess
 import tempfile
 from zoneinfo import ZoneInfo
 
-LIMIT = 300  # VM-hours, including setup. Reserve $0.13/hour (Spot c3d-standard-8) against $40 of $50.
+CAP = 50  # USD a month of estimated real spend. Raise it (private `cap_usd`) only on Eric's own yes.
+RATE = 0.13  # USD per VM-hour, all in, with headroom over the Spot c3d-standard-8 price.
 SETTINGS = Path.home() / ".config" / "tmle-studies" / "settings.json"
 
 
@@ -20,23 +21,48 @@ def wave(run, shards, indices):
     if not 1 <= shards <= 999:
         raise ValueError("Invalid shard count")
     selected = list(range(1, shards + 1)) if indices is None else indices
-    if not 1 <= len(selected) <= 4 or len(set(selected)) != len(selected):
-        raise ValueError("Select one to four distinct shard indices for this wave")
+    if not 1 <= len(selected) <= 3 or len(set(selected)) != len(selected):
+        raise ValueError("Select one to three distinct shard indices for this wave")
     if not all(1 <= i <= shards for i in selected):
         raise ValueError("Shard index out of range")
     return [f"study-{run}-s{i}-of-{shards}" for i in selected]
 
 
-def reserve(ledger, month, names, hours):
+def settle(entries, operations, existing):
+    """Replace the reserved hours of finished VMs with the hours they ran."""
+    started, ended, failed = {}, {}, set()
+    for op in operations:
+        name = op["targetLink"].rsplit("/", 1)[-1]
+        when = datetime.fromisoformat(op["insertTime"])
+        kind = op["operationType"].lower()
+        if kind == "insert" and op.get("error"):
+            failed.add(name)
+        elif kind == "insert":
+            started[name] = when
+        elif (kind == "delete" or "preempted" in kind) and op.get("status") == "DONE" and not op.get("error"):
+            ended[name] = max(ended.get(name, when), datetime.fromisoformat(op.get("endTime", op["insertTime"])))
+    result = dict(entries)
+    for name in entries:
+        if name in existing:
+            continue
+        if name in started and name in ended:
+            result[name] = round((ended[name] - started[name]).total_seconds() / 3600, 2)
+        elif name in failed and name not in started:
+            result[name] = 0
+    return result
+
+
+def reserve(ledger, month, names, hours, cap=CAP):
     if not 1 <= hours <= 12:
         raise ValueError("Reserve 1 to 12 whole hours")
     entries = ledger.get(month, {})
     if any(name in entries for name in names):
         raise ValueError("Already reserved. Check partial launches before any recovery")
     total = sum(entries.values()) + hours * len(names)
-    if total > LIMIT:
-        raise ValueError("Monthly VM-hour allowance exceeded")
-    return {**ledger, month: {**entries, **dict.fromkeys(names, hours)}}, LIMIT - total
+    if total * RATE > cap:
+        raise ValueError(f"Estimated month spend would be ${total * RATE:.2f}, over the ${cap} cap. "
+                         "Ask Eric before spending more")
+    return {**ledger, month: {**entries, **dict.fromkeys(names, hours)}}, cap - total * RATE
 
 
 def period(hours):
@@ -96,8 +122,13 @@ def main():
     if not generation.isdigit():
         raise SystemExit("Missing reservation generation")
     old = json.loads(cloud("storage", "cat", ledger + "#" + generation))
-    new, left = reserve(old, month, names, args.hours)
-    print(f"{month} Pacific | {len(names) * args.hours} VM-hours | {left} left after reservation")
+    operations = json.loads(cloud("compute", "operations", "list", "--filter=targetLink~/instances/study-",
+                                  "--format=json(operationType,targetLink,insertTime,endTime,status,error)") or "[]")
+    existing = set(cloud("compute", "instances", "list", "--format=value(name)").split())
+    old[month] = settle(old.get(month, {}), operations, existing)
+    new, left = reserve(old, month, names, args.hours, cfg.get("cap_usd", CAP))
+    print(f"{month} Pacific | {len(names) * args.hours} VM-hours, up to ${len(names) * args.hours * RATE:.2f} | "
+          f"${left:.2f} left this month after this wave")
     for name in names:
         print(name)
     if not args.launch:

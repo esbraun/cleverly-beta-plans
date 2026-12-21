@@ -93,7 +93,7 @@ checkpoint and merge time. Compare feasible options within the following order.
    [cost policy](study-vm.md#cost-policy) for private access, the shared monthly limit,
    wave sizing, artifact review and cleanup. The coordinator assigns one operator to reserve
    the wave and one runner per shard. Never launch from public CI. When Google is over its
-   monthly allowance, fall back to the local queue.
+   monthly cap, ask Eric or fall back to the local queue.
 
 A sharded driver may split its unstarted shards between the local queue and Google when that
 finishes soonest; each shard still runs on one machine from start to finish.
@@ -118,7 +118,7 @@ finishes soonest; each shard still runs on one machine from start to finish.
   Eric's hands (auto mode refuses PowerShell steps, or the machine is asleep), count the time to
   his next morning, about 8 AM Pacific, and say in the brief which step needs him.
 - **Google estimate:** the wait for an operator, plus the slowest shard's work divided by one
-  VM's measured rate, plus an hour per VM for boot, setup and upload. At most four VMs run at
+  VM's measured rate, plus an hour per VM for boot, setup and upload. At most three VMs run at
   once, so later waves add their own time. Without a Google smoke, use the Claude Cloud rate
   for eight cores as a conservative stand-in.
 - **Check at the first checkpoint.** The runner or the queue thread compares its measured rate
