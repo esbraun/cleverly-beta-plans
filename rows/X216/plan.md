@@ -1,5 +1,5 @@
 # X216 Check the shift and cap for both density routes
-Rev 1, 2026-12-21
+Rev 2, 2026-12-21
 
 ## 0. Sources read
 
@@ -48,6 +48,12 @@ the natural mean and each listed policy minus natural course.
 | T21 | +0.25 | +0.5 at 3 | known density, in sample |
 | T-point-shift-learned-density | +0.5, +1 | +0.5 at 5 | learned density, stacked cross-fitting, 40 core bins |
 
+On both rows, each mean must describe the natural course or a listed active
+policy. Each emitted difference must pair exactly one natural policy with one
+listed active policy, in either order. Two identities or two active policies
+fail this comparison check even when each mean qualifies. One violation makes
+all outputs experimental. Means alone need no reference comparison.
+
 Keep existing outcome, bounds and other conditions. The known primary resolution
 and learned three folds are measured settings. Neither is a new key restriction.
 Do not transfer evidence between rows, infer a range between points or certify
@@ -56,8 +62,8 @@ appropriate registered interval evidence for the added policies and outputs.
 
 Refuse only the supported label. Example wording after the existing policy-map
 opening for T21 is “The policy 'up' shifts by +1 with cap 3. T21 measured +0.25
-uncapped and +0.5 with cap 3, each against the natural course. Fit only measured
-policies with the natural reference to stay within this evidence. Every estimate
+uncapped and +0.5 with cap 3, each against the natural course. Use measured
+policies and compare each shift only with the natural course. Every estimate
 in this fit reads experimental.” Name the actual pair including absence of a cap,
 use the learned list on that row, and identify an unmeasured comparison as such.
 Preserve estimates, intervals, inference statuses and diagnostics.
@@ -70,7 +76,11 @@ result exceeds the cap, in which case it retains A. Under consistency, condition
 exchangeability and conditional support, the mean is E[Q(d(A,W),W)].
 Its curve is H(A,W)(Y − Q(A,W)) + Q(d(A,W),W) − psi with H the induced
 density over the observed density, summing inverse branches. Subtract the
-natural mean and its curve for the contrast. Changing either parameter can change
+natural mean and its curve for the contrast. Reversal negates the estimate and
+curve, preserving SE and reflecting the interval with identical coverage
+(`targets/builtin.py:690–708,932–939`). Two named identities instead give a
+zero contrast and zero curve. Neither study measured that degenerate interval
+or differences between active shifts. Changing either parameter can change
 the branch contributions, overlap and variance. No universal raw-dose cutoff
 follows. The fixed-map drift pairs ratio and outcome errors via
 E[(H0 − Hhat)(Qhat − Q0)]. No estimated-index linear remainder or H1/H2
@@ -98,11 +108,13 @@ withholding rule arises. No change to estimation, assumptions or inference.
    unrelated conditions and the no-row path. Never rematch to T22.
 3. Read the resolved estimand stems and effective reference at classification
    (`_support.py:4779–4793`, `estimators/tmle.py:8126–8139`, first by default,
-   explicit name otherwise). When an actual ate_policy comparison would put
-   two active policies against each other, flag the whole fit even if both
-   means were measured. A reversal of a measured contrast is the same interval
-   reflected by sign, with identical coverage. Keep that case and mean-only
-   requests free of a spurious reference condition. Carry the same decision
+   explicit name otherwise). For ate_policy check each non-reference policy
+   against that reference only. Use step 2's identity and measured-shift
+   predicates on both sides. Accept only (identity, measured active) or
+   (measured active, identity). Name both policies of each failed comparison
+   in the same fit-wide condition, including identity against identity and
+   active against active. Skip this comparison check for ey_policy alone.
+   Carry the same decision
    through reclassification. In `_support.py:4597–4628` keep resolved map
    checks across all draws and folds without letting a fitted rule inherit
    fixed-policy evidence. Leave tuned, two-phase, classifier, longitudinal and
@@ -134,11 +146,23 @@ withholding rule arises. No change to estimation, assumptions or inference.
   row retained, one reason naming offending policy and measured alternatives,
   consistent limits without “any cap”, and no stale reason on reclassification.
   Exercise mixed good/bad policies, renamed policies, adjacent representable
-  deltas and caps, identities, active-vs-active contrast, explicit natural
-  reference, reversal and means alone. Keep the mutation test of map kinds.
-* In `tests/unit/test_policy_map_label.py:110–115,229–290,418–428` split
+  deltas and caps. Keep the mutation test of map kinds.
+* On both routes fit A = Shift(0, None), B = Scale(1, None) and C = Shift(+0.5,
+  cap) named distinctly, with cap 3 for known and 5 for learned. With A first
+  and default reference, require one condition naming B vs A, the retained
+  row and experimental labels even on C vs A and the means. Preserve zero
+  estimate and SE for B vs A and all other numeric outputs. With C as explicit
+  reference require both reversals supported, with negated values, equal SEs
+  and reflected endpoints relative to C vs A. Require all three means supported
+  when requested alone. Replace B with a second measured active shift (+0.25
+  uncapped for known, +1 uncapped for learned). Require support with explicit
+  natural reference or means alone, and fit-wide failure naming B vs C with C
+  as reference despite the eligible A vs C.
+* In `tests/unit/test_policy_map_label.py:110–115,158–166,229–290,418–428` split
   arbitrary-shift expectations by row and pin both exact grids independently
-  against the study tuples and the two special limits. Preserve coverage for
+  against the study tuples and the two special limits. On these rows substitute
+  each positive identity fixture for the original natural reference, keeping
+  it first. Appending it would test an unmeasured difference. Preserve coverage for
   every other row. In `test_point_shift_learned_density_design.py:329–390`
   keep declared-row equality and committed passes, assert the new attached
   limit and preserve the bin and learner tests. In `test_point_tuned_cap_support.py:27,78–79`
@@ -172,7 +196,11 @@ including the incorrect claim that policy kind is ignored, `index.md:35`,
 `nuisance-learners.md:692–719`, and `method-evidence/` pages
 `continuous-modified-treatment-policies.md:132–139` and
 `point-shift-learned-density.md:95–100,145–156,256–266` in that directory.
-Give both grids, scope of interval checks, design gates versus measured settings,
+Give both grids and the rule for means and emitted comparisons in section 1
+in the docs and attached limits. Explain why an active reference allows several
+reversed comparisons with identities, while two identities or two active maps
+compared directly make the whole fit experimental. Cover the scope of interval
+checks, design gates versus measured settings,
 fit-wide behavior, independent extrapolation warning and analyst responsibility
 for learner validation with links to tools. Keep generated evidence intact.
 No public roadmap row exists for this audit item.
