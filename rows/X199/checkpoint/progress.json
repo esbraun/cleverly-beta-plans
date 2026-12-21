@@ -1768,20 +1768,188 @@
    "bounded": 200,
    "draws": 200
   },
+  "1360": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1361": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1362": {
+   "bounded": 440,
+   "draws": 440
+  },
+  "1363": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1364": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1365": {
+   "bounded": 200,
+   "draws": 200
+  },
+  "1366": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1367": {
+   "bounded": 960,
+   "draws": 960
+  },
+  "1368": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1369": {
+   "bounded": 960,
+   "draws": 960
+  },
   "137": {
    "bounded": 199,
    "draws": 200,
    "helper": 1
+  },
+  "1370": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1371": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1372": {
+   "bounded": 40,
+   "draws": 40
+  },
+  "1373": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1374": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1375": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1376": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1377": {
+   "bounded": 340,
+   "draws": 340
+  },
+  "1378": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1379": {
+   "bounded": 1000,
+   "draws": 1000
   },
   "138": {
    "bounded": 198,
    "draws": 200,
    "helper": 2
   },
+  "1380": {
+   "bounded": 80,
+   "draws": 80
+  },
+  "1381": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1382": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1383": {
+   "bounded": 200,
+   "draws": 200
+  },
+  "1384": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1385": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1386": {
+   "bounded": 460,
+   "draws": 460
+  },
+  "1387": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1388": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1389": {
+   "bounded": 260,
+   "draws": 260
+  },
   "139": {
    "bounded": 198,
    "draws": 200,
    "helper": 2
+  },
+  "1390": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1391": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1392": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1393": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1394": {
+   "bounded": 320,
+   "draws": 320
+  },
+  "1395": {
+   "bounded": 959,
+   "draws": 1000,
+   "helper": 41
+  },
+  "1396": {
+   "bounded": 234,
+   "draws": 240,
+   "helper": 6
+  },
+  "1397": {
+   "bounded": 979,
+   "draws": 1000,
+   "helper": 21
+  },
+  "1398": {
+   "bounded": 527,
+   "draws": 540,
+   "helper": 13
+  },
+  "1399": {
+   "bounded": 1000,
+   "draws": 1000
   },
   "14": {
    "bounded": 8,
@@ -1792,41 +1960,526 @@
    "bounded": 200,
    "draws": 200
   },
+  "1400": {
+   "bounded": 360,
+   "draws": 360
+  },
+  "1401": {
+   "bounded": 985,
+   "draws": 1000,
+   "helper": 15
+  },
+  "1402": {
+   "bounded": 728,
+   "draws": 740,
+   "helper": 12
+  },
+  "1403": {
+   "bounded": 957,
+   "capacity": 1000,
+   "draws": 1000,
+   "helper": 43
+  },
+  "1404": {
+   "bounded": 266,
+   "capacity": 280,
+   "draws": 280,
+   "helper": 14
+  },
+  "1405": {
+   "bounded": 780,
+   "draws": 780
+  },
+  "1406": {
+   "bounded": 967,
+   "draws": 1000,
+   "helper": 33
+  },
+  "1407": {
+   "bounded": 367,
+   "draws": 380,
+   "helper": 13
+  },
+  "1408": {
+   "bounded": 959,
+   "draws": 1000,
+   "helper": 41
+  },
+  "1409": {
+   "bounded": 465,
+   "draws": 480,
+   "helper": 15
+  },
   "141": {
    "bounded": 200,
    "draws": 200
+  },
+  "1410": {
+   "bounded": 1000,
+   "draws": 1000
+  },
+  "1411": {
+   "bounded": 420,
+   "draws": 420
+  },
+  "1412": {
+   "bounded": 953,
+   "draws": 1000,
+   "helper": 47
+  },
+  "1413": {
+   "bounded": 328,
+   "draws": 340,
+   "helper": 12
+  },
+  "1414": {
+   "bounded": 981,
+   "capacity": 1000,
+   "draws": 1000,
+   "helper": 19
+  },
+  "1415": {
+   "bounded": 371,
+   "capacity": 380,
+   "draws": 380,
+   "helper": 9
+  },
+  "1416": {
+   "bounded": 820,
+   "draws": 820
+  },
+  "1417": {
+   "bounded": 997,
+   "capacity": 1000,
+   "draws": 1000,
+   "helper": 3
+  },
+  "1418": {
+   "bounded": 999,
+   "capacity": 1000,
+   "draws": 1000,
+   "helper": 1
+  },
+  "1419": {
+   "bounded": 999,
+   "capacity": 1000,
+   "draws": 1000,
+   "helper": 1
   },
   "142": {
    "bounded": 200,
    "draws": 200
   },
+  "1420": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1421": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1422": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1423": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1424": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1425": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1426": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1427": {
+   "bounded": 999,
+   "capacity": 1000,
+   "draws": 1000,
+   "helper": 1
+  },
+  "1428": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
+  "1429": {
+   "bounded": 1000,
+   "capacity": 1000,
+   "draws": 1000
+  },
   "143": {
    "bounded": 200,
    "draws": 200
+  },
+  "1430": {
+   "bounded": 718,
+   "capacity": 720,
+   "draws": 720,
+   "helper": 2
+  },
+  "1431": {
+   "bounded": 989,
+   "draws": 1000,
+   "helper": 11
+  },
+  "1432": {
+   "bounded": 985,
+   "draws": 1000,
+   "helper": 15
+  },
+  "1433": {
+   "bounded": 980,
+   "draws": 1000,
+   "helper": 20
+  },
+  "1434": {
+   "bounded": 985,
+   "draws": 1000,
+   "helper": 15
+  },
+  "1435": {
+   "bounded": 989,
+   "draws": 1000,
+   "helper": 11
+  },
+  "1436": {
+   "bounded": 984,
+   "draws": 1000,
+   "helper": 16
+  },
+  "1437": {
+   "bounded": 984,
+   "draws": 1000,
+   "helper": 16
+  },
+  "1438": {
+   "bounded": 978,
+   "draws": 1000,
+   "helper": 22
+  },
+  "1439": {
+   "bounded": 139,
+   "draws": 140,
+   "helper": 1
   },
   "144": {
    "bounded": 200,
    "draws": 200
   },
+  "1440": {
+   "bounded": 360,
+   "capacity": 733,
+   "draws": 360,
+   "partitions": 12947
+  },
+  "1441": {
+   "bounded": 560,
+   "capacity": 1139,
+   "draws": 560,
+   "partitions": 20141
+  },
+  "1442": {
+   "bounded": 520,
+   "capacity": 1069,
+   "draws": 520,
+   "partitions": 18691
+  },
+  "1443": {
+   "bounded": 440,
+   "capacity": 901,
+   "draws": 440,
+   "partitions": 15819
+  },
+  "1444": {
+   "bounded": 360,
+   "capacity": 720,
+   "draws": 360,
+   "partitions": 12960
+  },
+  "1445": {
+   "bounded": 600,
+   "capacity": 1201,
+   "draws": 600,
+   "partitions": 21599
+  },
+  "1446": {
+   "bounded": 520,
+   "capacity": 1040,
+   "draws": 520,
+   "partitions": 18720
+  },
+  "1447": {
+   "bounded": 480,
+   "capacity": 960,
+   "draws": 480,
+   "partitions": 17280
+  },
+  "1448": {
+   "bounded": 400,
+   "draws": 400
+  },
+  "1449": {
+   "bounded": 440,
+   "draws": 440
+  },
   "145": {
    "bounded": 200,
    "draws": 200
+  },
+  "1450": {
+   "bounded": 440,
+   "draws": 440
+  },
+  "1451": {
+   "bounded": 440,
+   "draws": 440
+  },
+  "1452": {
+   "bounded": 400,
+   "draws": 400
+  },
+  "1453": {
+   "bounded": 440,
+   "draws": 440
+  },
+  "1454": {
+   "bounded": 440,
+   "draws": 440
+  },
+  "1455": {
+   "bounded": 440,
+   "draws": 440
+  },
+  "1456": {
+   "bounded": 360,
+   "draws": 360
+  },
+  "1457": {
+   "bounded": 600,
+   "draws": 600
+  },
+  "1458": {
+   "bounded": 520,
+   "draws": 520
+  },
+  "1459": {
+   "bounded": 520,
+   "draws": 520
   },
   "146": {
    "bounded": 200,
    "draws": 200
   },
+  "1460": {
+   "bounded": 400,
+   "draws": 400
+  },
+  "1461": {
+   "bounded": 598,
+   "draws": 600,
+   "helper": 2
+  },
+  "1462": {
+   "bounded": 560,
+   "draws": 560
+  },
+  "1463": {
+   "bounded": 480,
+   "draws": 480
+  },
+  "1464": {
+   "bounded": 360,
+   "draws": 360
+  },
+  "1465": {
+   "bounded": 600,
+   "draws": 600
+  },
+  "1466": {
+   "bounded": 520,
+   "draws": 520
+  },
+  "1467": {
+   "bounded": 480,
+   "draws": 480
+  },
+  "1468": {
+   "bounded": 400,
+   "draws": 400
+  },
+  "1469": {
+   "bounded": 600,
+   "draws": 600
+  },
   "147": {
    "bounded": 200,
    "draws": 200
+  },
+  "1470": {
+   "bounded": 480,
+   "draws": 480
+  },
+  "1471": {
+   "bounded": 560,
+   "draws": 560
+  },
+  "1472": {
+   "bounded": 400,
+   "draws": 400
+  },
+  "1473": {
+   "bounded": 640,
+   "draws": 640
+  },
+  "1474": {
+   "bounded": 520,
+   "draws": 520
+  },
+  "1475": {
+   "bounded": 440,
+   "draws": 440
+  },
+  "1476": {
+   "bounded": 360,
+   "draws": 360
+  },
+  "1477": {
+   "bounded": 640,
+   "draws": 640
+  },
+  "1478": {
+   "bounded": 520,
+   "draws": 520
+  },
+  "1479": {
+   "bounded": 520,
+   "draws": 520
   },
   "148": {
    "bounded": 200,
    "draws": 200
   },
+  "1480": {
+   "bounded": 320,
+   "draws": 320
+  },
+  "1481": {
+   "bounded": 600,
+   "draws": 600
+  },
+  "1482": {
+   "bounded": 520,
+   "draws": 520
+  },
+  "1483": {
+   "bounded": 520,
+   "draws": 520
+  },
+  "1484": {
+   "bounded": 440,
+   "draws": 440
+  },
+  "1485": {
+   "bounded": 680,
+   "draws": 680
+  },
+  "1486": {
+   "bounded": 560,
+   "draws": 560
+  },
+  "1487": {
+   "bounded": 520,
+   "draws": 520
+  },
+  "1488": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1489": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
   "149": {
    "bounded": 200,
    "draws": 200
+  },
+  "1490": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1491": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1492": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1493": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1494": {
+   "bounded": 80,
+   "capacity": 160,
+   "draws": 80,
+   "partitions": 2720
+  },
+  "1495": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1496": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1497": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1498": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1499": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
   },
   "15": {
    "bounded": 12,
@@ -1837,9 +2490,100 @@
    "bounded": 200,
    "draws": 200
   },
+  "1500": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1501": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1502": {
+   "bounded": 999,
+   "capacity": 2000,
+   "draws": 1000,
+   "helper": 1,
+   "partitions": 34000
+  },
+  "1503": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1504": {
+   "bounded": 400,
+   "capacity": 800,
+   "draws": 400,
+   "partitions": 13600
+  },
+  "1505": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1506": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1507": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1508": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1509": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
   "151": {
    "bounded": 200,
    "draws": 200
+  },
+  "1510": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1511": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1512": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1513": {
+   "bounded": 1000,
+   "capacity": 2000,
+   "draws": 1000,
+   "partitions": 34000
+  },
+  "1514": {
+   "bounded": 40,
+   "capacity": 80,
+   "draws": 40,
+   "partitions": 1360
   },
   "152": {
    "bounded": 200,
