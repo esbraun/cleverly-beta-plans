@@ -460,6 +460,46 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X185 (closed 2026-12-21)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 168 | X185 [Rare-cost ATE intervals](https://github.com/esbraun/cleverly-beta-plans/blob/aa04c3406d035369ad690664f9a3e714b2c59f9f/rows/X185/scope.md) | S1 EFA-001 merged #1233 @ fbfcb13694e | audit/x185 | Verified on main. |
+
+| priority | row | finding | goal | owner |
+| --- | --- | --- | --- | --- |
+| S1.2 | X185 | EFA-001 · Rare-cost ATE intervals | [checks](https://github.com/esbraun/cleverly-beta-plans/blob/aa04c3406d035369ad690664f9a3e714b2c59f9f/rows/X185/scope.md#acceptance-criteria) and merge | audit/x185 |
+
+- 2026-12-19: X185 queued as row 168 for EFA-001.
+- 2026-12-20: X185 claimed.
+- 2026-12-20: X185 reproduced.
+- 2026-12-20: X185 plan 1.
+- 2026-12-20: X185 review 1 red.
+- 2026-12-20: X185 plan 2.
+- 2026-12-20: X185 Review 2 clean.
+- 2026-12-20: X185 Tests red.
+- 2026-12-20: X185 Core pushed.
+- 2026-12-20: X185 Docs.
+- 2026-12-20: X185 Review red.
+- 2026-12-20: X185 Four fixes.
+- 2026-12-20: X185 Code clean, guide red.
+- 2026-12-20: X185 Guide fixed.
+- 2026-12-20: X185 Reviews clean.
+- 2026-12-20: X185 Diff clean.
+- 2026-12-20: X185 11 verified.
+- 2026-12-21: X185 Fast suite red, surface checks fixed.
+- 2026-12-21: X185 Windows plan 1.
+- 2026-12-21: X185 Windows review clean.
+- 2026-12-21: X185 All red cases fixed.
+- 2026-12-21: X185 Local suite started.
+- 2026-12-21: X185 Local green, PR #1233.
+- 2026-12-21: X185 CI worker exit.
+- 2026-12-21: X185 Worker review red.
+- 2026-12-21: X185 Worker fix clear.
+- 2026-12-21: X185 Worker fix pushed.
+- 2026-12-21: X185 EFA-001 closed in cleverly-tmle #1233 (fbfcb13694e). Undeclared continuous tails now get experimental support and a warning even without treated shocks. Binary and bounded cases state population assumptions. Gaussian and stress intervals unchanged. No coverage improvement claimed or study rerun required. All 44 applicable PR checks and 41 post-merge regression tests passed. Main push 50835337664 and full 50835372733 green after a lost runner on the latter and a successful failed-job retry on identical code.
+- 2026-12-21: X185 local queue cleanup handoff for the next authorized sweep. Automatic approval review blocked policy-restricted removal of %TEMP%/X185tutorial (including its detached tree), %TEMP%/X185grid, %TEMP%/X185source and %TEMP%/X185witness. Leave in place pending clearance.
+
 ### X184 (closed 2026-12-20)
 
 | order | row | status | owner | next step |
@@ -1812,15 +1852,6 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 
 ## Log lines of open rows moved for TRACKER space (2026-12-20)
 
-- 2026-12-20: X185 claimed.
-- 2026-12-20: X185 reproduced.
-- 2026-12-20: X185 plan 1.
-- 2026-12-20: X185 review 1 red.
-- 2026-12-20: X185 plan 2.
-- 2026-12-20: X185 Review 2 clean.
-- 2026-12-20: X185 Tests red.
-- 2026-12-20: X185 Core pushed.
-- 2026-12-20: X185 Docs.
 - 2026-12-21: X186 claimed.
 - 2026-12-21: X186 reproduced, plan 1.
 - 2026-12-21: X186 review 1 red.

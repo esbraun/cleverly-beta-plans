@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-21 | X185 | Rare-cost ATE intervals | #1233 | aa04c34 |
 | 2026-12-20 | X184 | Preserve distinct survival horizons | #1231 | 9ecd3ab |
 | 2026-12-19 | X142 | Continuous-treatment densities and density checks at wide p (scaling review 2026-12-03) | #1184, #1187, #1189, #1190, #1192, #1193, #1194, #1195, #1197, #1198, #1210, #1211, #1213, #1219, #1226, #1228, #1230 | e1bc7d4 |
 | 2026-12-18 | X141 | Wide dictionaries: adaptive TMLE, Riesz representer, blip projection (scaling review 2026-12-03) | #1185, #1196, #1206, #1207, #1209, #1222, #1223 | d330888 |
