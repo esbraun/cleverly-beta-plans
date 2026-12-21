@@ -148,7 +148,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 121 | X140 Collaborative covariate searches (C-TMLE, survival C-TMLE) at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X140/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | take the audit's 100k x 100 evidence (`audit-evidence-<ID>.md` from X153, X169) per chokepoint, or start at once with the X145 harness; then confirm at 1M x 500 and write the comparison plan (audit plan section 7) |
 | 125 | X144 Opt-in double cross-fitting for point TMLE: each nuisance on its own split, targeting on a third, roles rotated; other routes refuse; scope `rows/X144/scope.md` | queued: Eric approved 2026-12-04 (decision card in thread "Assess paper for nuisance handling") to start after the no-new-rows pause lifts | none | when rows reopen: read McClean et al. (arXiv 2403.15175) and Newey and Robins (arXiv 1801.09138) first-hand via the local research thread, then the plan |
 | 132 | X151 Point sampling designs (wave 3) | #1152 and #1154 merged, v0.2.11 published, row open | X151 | Twelve records rerun at post-release main (`rows/X151/fixes/regen/post-release.md`, Q1-Q5, no runner started; awaits Eric's go on the large runs). 0.2.12 F5 validation and D13/T13 support stay paused (Eric 12-10). See `rows/X151/progress.md`. |
-| 169 | X186 [Binary TMLE logistic bound](rows/X186/scope.md) | S1 EFA-002 PR #1237 | audit/x186 | Verify checks and merge. |
+| 169 | X186 [Binary TMLE logistic bound](rows/X186/scope.md) | S1 EFA-002 PR #1237 synced | audit/x186 | Check full CI, merge and verify. |
 | 170 | X187 [Make clustered point inference invariant to arm labels](rows/X187/scope.md) | S2 EFA-003 fix queued | none | Replay text ATE and numeric ATT and ATC relabelling. |
 | 171 | X188 [Correct the E-value decision rule](rows/X188/scope.md) | S2 EFA-004 fix queued | none | Check the asymmetric pair against the quickstart curve. |
 | 172 | X189 [Correct the omitted-variable benchmark denominator](rows/X189/scope.md) | S2 EFA-005 docs queued | none | Recompute both fractions from the guide’s residual variances. |
@@ -178,7 +178,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 196 | X213 [Correct the account of clustered ATT evidence](rows/X213/scope.md) | S3 EFA-030 docs queued | none | Check the primary unequal-share ATT measurement and the sparse-arm study against the inference pages. |
 | 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | S3 EFA-031 docs queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
 | 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low-dose support. |
-| 199 | X216 Shift | S1 EFA-033 rev2 | audit/x216 | Review. |
+| 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 rev 2 | audit/x216 | Review. |
 | 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 fix queued | none | Compare T53 ratios and ATE. |
 | 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 fix queued | none | Compare 3 and 320 bins. |
 | 202 | X219 [Check relative effects with restricted treatment adjustment](rows/X219/scope.md) | S1 EFA-036 fix queued | none | Compare T54 ratios and ATE. |
@@ -304,14 +304,10 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
 - 2026-12-20: Queued X281–X308 (264–291) for EFA-098–125 (lines merged for the byte budget). X221 covers four survival rows; X216 covers learned density (EFA-033).
 - 2026-12-20: Queued X309 (293) for EFA-126.
-- 2026-12-21: X186 linear warning.
-- 2026-12-21: X186 review clear.
-- 2026-12-21: X186 6357 passed.
 - 2026-12-21: X199 2066 complete, review clear.
 - 2026-12-21: X199 suite queued.
 - 2026-12-21: X207 claimed.
 - 2026-12-21: X207 Reproduced both labels.
-- 2026-12-21: X186 base CI green.
 - 2026-12-21: X207 Plan review requires revision.
 - 2026-12-21: X207 Revised plan.
 - 2026-12-21: X207 Plan review clean.
@@ -321,9 +317,9 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-21: X207 Implementation review clean.
 - 2026-12-21: X207 Queued behind X199.
 - 2026-12-21: X310 opened from X165-F10b D7.
-- 2026-12-21: X186 PR #1237.
 - 2026-12-21: X199 Fast suite started.
 - 2026-12-21: X216 claimed.
 - 2026-12-21: X216 Plan.
 - 2026-12-21: X216 B1.
-- 2026-12-21: X216 Rev2.
+- 2026-12-21: X186 PR #1237 synced.
+- 2026-12-21: X216 Plan rev 2 adopts B1.

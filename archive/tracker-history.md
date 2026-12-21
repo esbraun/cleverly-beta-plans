@@ -1875,3 +1875,8 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-12-21: X199 Impact verification launched.
 - 2026-12-21: X199 1794 batches saved.
 - 2026-12-21: X199 Resumed at 1794.
+- 2026-12-21: X186 linear warning.
+- 2026-12-21: X186 review clear.
+- 2026-12-21: X186 6357 passed.
+- 2026-12-21: X186 base CI green.
+- 2026-12-21: X186 PR #1237.
