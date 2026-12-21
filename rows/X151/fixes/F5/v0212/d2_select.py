@@ -1604,17 +1604,76 @@ def clause_forecast(clause: Clause, *, ratio: float, ratio_sd: float, n: int, co
     return float(s.p_coverage(n - covered, n, n_reg, bar=1.0 - clause.bound))
 
 
-def load(dirs: list[str], subs: list[str]) -> dict[str, list[dict[str, Any]]]:
-    """Every draw under the shard roots, by cell, deduplicated by (sub-block, rep)."""
+def _timing_free(value: Any) -> Any:
+    """``value`` without its timing fields (any key ``seconds`` or ending ``_seconds``), with
+    every NaN replaced by one marker, so two copies of a draw compare equal on content."""
+    if isinstance(value, dict):
+        return {k: _timing_free(v) for k, v in value.items() if not (k == "seconds" or k.endswith("_seconds"))}
+    if isinstance(value, np.ndarray):
+        value = value.tolist()
+    if isinstance(value, (list, tuple)):
+        return [_timing_free(v) for v in value]
+    if isinstance(value, float) and math.isnan(value):
+        return "nan"
+    return value
+
+
+def _slim(value: Any) -> Any:
+    """``value`` in less memory: keys and strings interned, every list of scalars a tuple, and
+    a compact record's ``u`` rows (``[hw, covered, labelled, concentrated]``) one float array.
+    The full dev read of both shards is about 3.1 GB of JSON, which as plain objects does not
+    fit in 15 GB; slimmed it takes about 2.7 bytes a byte. ``select`` reads ``u`` rows only by
+    unpacking them into floats, and mutates no loaded record."""
+    if isinstance(value, dict):
+        return {sys.intern(k): (np.asarray(v, dtype=float) if k == "u" and isinstance(v, list) else _slim(v)) for k, v in value.items()}
+    if isinstance(value, list):
+        items = [_slim(v) for v in value]
+        return tuple(items) if all(not isinstance(v, (dict, list, tuple)) for v in items) else items
+    if isinstance(value, str):
+        return sys.intern(value)
+    return value
+
+
+class DuplicateDrawMismatch(ValueError):
+    """Two records of one draw differ beyond their timing: the read refuses."""
+
+
+def load(dirs: list[str], subs: list[str], *, report: dict[str, Any] | None = None) -> dict[str, list[dict[str, Any]]]:
+    """Every draw under the shard roots, by cell, deduplicated by (sub-block, rep).
+
+    A unit's ``.jsonl`` is skipped when its ``.jsonl.gz`` checkpoint exists (a stale partial
+    file left beside the complete unit). A draw recorded twice (a second driver on the same
+    unit) keeps its first record; every later copy must equal it on every field but the
+    timing (``seconds`` and ``*_seconds``), with NaN equal to NaN, or the read raises
+    :class:`DuplicateDrawMismatch`. ``report``, when given, receives the counts of skipped
+    files and dropped copies.
+    """
     seen: dict[str, dict[tuple[str, int], dict[str, Any]]] = {}
+    stale: list[str] = []
+    dropped = 0
+    units_with_copies: set[str] = set()
     for root_ in dirs:
         for sub in subs:
             folder = Path(root_) / sub
             for path in sorted([*folder.glob("*.jsonl"), *folder.glob("*.jsonl.gz")]):
+                if path.suffix == ".jsonl" and path.with_suffix(".jsonl.gz").exists():
+                    stale.append(f"{sub}/{path.name}")
+                    continue
                 stem = path.name.rsplit(".", 3 if path.suffix == ".gz" else 2)[0]
                 name = stem.replace("~", ":")
-                for row in read_lines(path):
-                    seen.setdefault(name, {})[(sub, row["rep"])] = row
+                rows = seen.setdefault(name, {})
+                for row in map(_slim, read_lines(path)):
+                    key = (sub, row["rep"])
+                    first = rows.get(key)
+                    if first is None:
+                        rows[key] = row
+                        continue
+                    if _timing_free(first) != _timing_free(row):
+                        raise DuplicateDrawMismatch(f"{sub}:{name} rep {row['rep']}: two records differ beyond their timing ({path})")
+                    dropped += 1
+                    units_with_copies.add(f"{sub}/{path.name}")
+    if report is not None:
+        report.update(stale_jsonl=sorted(stale), duplicate_copies=dropped, units_with_copies=sorted(units_with_copies))
     return {name: [rows[k] for k in sorted(rows)] for name, rows in seen.items()}
 
 
@@ -2828,15 +2887,26 @@ def main(argv: list[str]) -> None:
     elif cmd == "selftest":
         print(json.dumps(selftest(), indent=1))
     elif cmd == "select":
-        data = load(argv[2:], ["dev"])
-        verdict = select(data, cap_stops(argv[2:]))
+        # Selection reads dev only, so only a dev unit's cap stop makes it ineligible; held
+        # stops are listed for the held read (step 5c read).
+        stops = cap_stops(argv[2:])
+        report: dict[str, Any] = {}
+        data = load(argv[2:], ["dev"], report=report)
+        verdict = select(data, [s for s in stops if ": dev:" in s])
+        verdict["load"] = report
+        verdict["held_cap_stops"] = [s for s in stops if ": held:" in s]
         Path(argv[1]).write_text(json.dumps(verdict, indent=1, default=str))
+        Path(argv[1]).with_name("d7.json").write_text(json.dumps(verdict["d7"], indent=1, default=str))
         print(json.dumps({k: verdict[k] for k in ("shape", "scope", "b", "F", "F_att", "F_is", "k", "chosen_by")}, indent=1))
     elif cmd == "forecast":
         constants_ = json.loads(Path(argv[1]).read_text())
-        data = load(argv[3:], ["held"])
+        report = {}
+        data = load(argv[3:], ["held"], report=report)
         key = ckey((constants_["shape"], constants_["scope"], float(constants_.get("b", 0.0))))
         res = evaluate(data, key, constants_["F"], constants_["F_att"], constants_["F_is"], int(constants_.get("k", 20)))
+        res["load"] = report
+        # The held units a cap stop left unread: the held read covers what is present.
+        res["held_cap_stops"] = [s for s in cap_stops(argv[3:]) if ": held:" in s]
         Path(argv[2]).write_text(json.dumps(res, indent=1, default=str))
         print(f"{len(res['fails'])} held failures; {len(res['unread'])} unread")
     else:
