@@ -1,9 +1,10 @@
 # X199
 ## Current state
 
-- State: Guard and regression cases pushed. 32 recoding and prior identification tests passed at edd0e8faa5c. At a4a7ca100c6 the 42 selected recoding, information and rank tests passed. Review of helper neutrality, further tests and docs remain.
-- Branches: Library `audit/x199` @ a4a7ca100c6. Plans main 37f5e6e36c0e for the approved plan.
-- Open PRs: No library PR.
-- Running jobs: Implementation and audit design active. No studies running.
+- State: Guard, 59 new checks, G42 prose and guide changes pushed. All 185 structural module tests passed at cafeaf9023e. Original recoding.py now refuses both codings at 0 and 3 and returns 0.572939 (SE 0.083805) at 200. Exact rational fallback protects uncertain comparisons. No-fit impact verifier declared with five synthetic checks.
+- Branches: Library `audit/x199` @ d2ea7d44900. Plans `audit/x199` @ 7674c0a6049a for verifier.
+- Open PRs: No library PR. Plans #1845 checks pending.
+- Running jobs: Local targeted pytest across structural, SNMM, support, sweep and plot tests. No studies running.
+- Scratch: %TEMP%/x199-targeted.log
 - Open decisions: none for Eric.
-- Next step: Verify ranks and evidence.
+- Next step: Re-review the new weight mutation witness and review the impact design independently. Resolve findings before replay. Recheck docs, prose, lint, types and tests at the final head.
