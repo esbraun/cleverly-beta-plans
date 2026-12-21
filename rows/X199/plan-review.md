@@ -35,3 +35,10 @@ Blocker 0 · major 1 · minor 1 · nit 0. No accepted exceptions.
    Output summary — equal weights gave 40 40 1.0 {1: 10.000000000000002}. The tiny-weight case gave RuntimeWarning at 3057 then LinAlgError “SVD did not converge” at 3059. Each cell-level group has equal positive weights internally, so its Kish count must equal its row count in either case. Determine takes from positive membership. Rescale by each affected cell-level maximum before accumulating squares when underflow threatens. Test the helper and prefit rank under both codings, including a single tiny arm. Use original group weights for ambiguous floor comparisons. No promise about later weighted fitting is needed.
 
 2. **Minor — replay locator is stale.** Plan §0 points to rows/X199/progress.md, which now records state alone. Cite the historical summary via git show fce5132025f3:rows/X199/progress.md (reports original refusals and shifted supported fits at zero and three, agreement at 200), and recoding.txt for the external run. Round local results to the precision recorded or retain the local command and output.
+
+## Remediation for rev 2
+
+| Finding | Decision | Plan sections | Resolution |
+| --- | --- | --- | --- |
+| 1 | Adopted | §§2–5 | Separate takes from arithmetic. Scale only endangered pattern-level groups. Check tiny single arms, whole patterns, ordinary arithmetic and floor decisions independently. |
+| 2 | Adopted | §§0–1 | Pin the historical local replay, retain recorded precision and attribute external diagnostics separately. |
