@@ -68,7 +68,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | ---: | --- | --- | --- | --- |
 | S1.2 | X185 | EFA-001 · Rare-cost ATE intervals | [checks](rows/X185/scope.md#acceptance-criteria) and merge | audit/x185 |
 | S1.3 | X186 | EFA-002 · Condition binary TMLE support on the logistic bound | [acceptance checks](rows/X186/scope.md#acceptance-criteria) and merge | Codex X186 |
-| S1.4 | X199 | EFA-016 · Preserve blip identification checks under recoding | [acceptance checks](rows/X199/scope.md#acceptance-criteria) and merge | none |
+| S1.4 | X199 | EFA-016 · Preserve blip identification checks under recoding | [acceptance checks](rows/X199/scope.md#acceptance-criteria) and merge | audit/x199 |
 | S1.5 | X207 | EFA-024 · Check percentile interval support against usable refits | [acceptance checks](rows/X207/scope.md#acceptance-criteria) and merge | none |
 | S2.1 | X187 | EFA-003 · Make clustered point inference invariant to arm labels | [acceptance checks](rows/X187/scope.md#acceptance-criteria) and merge | none |
 | S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance checks](rows/X188/scope.md#acceptance-criteria) and merge | none |
@@ -163,7 +163,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 179 | X196 [Give actionable continuous-dose mediation refusals](rows/X196/scope.md) | S3 EFA-010 fix queued | none | Follow the proposed keyword on MediatedTreatment. |
 | 180 | X197 [Validate unused non-string column names](rows/X197/scope.md) | S3 EFA-011 fix queued | none | Add an unused integer label while keeping all role names fixed. |
 | 181 | X198 [Align quickstart confidence limit rounding](rows/X198/scope.md) | S4 EFA-013 docs queued | none | Compare the README and reading guide with the seeded summary. |
-| 182 | X199 [Refuse unidentified blips under equivalent binary coding](rows/X199/scope.md) | S1 EFA-016 fix queued | none | Compare a shifted indicator with the original in full data and training folds. |
+| 182 | X199 [Refuse unidentified blips under equivalent binary coding](rows/X199/scope.md) | S1 EFA-016 claimed | audit/x199 | Reproduce on fbfcb13694e and plan support checks. |
 | 183 | X200 [Stabilize mutual adjustment in exposure ranking](rows/X200/scope.md) | S3 EFA-017 fix queued | none | Reverse three candidates with a seeded column-sensitive learner. |
 | 184 | X201 [Correct the selective trial outcome solver record](rows/X201/scope.md) | S3 EFA-018 docs queued | none | Resolve the automatic regression combiner at the S6 rerun commit. |
 | 185 | X202 [Route treatment weights through screened and nested pipelines](rows/X202/scope.md) | S2 EFA-019 fix queued | none | Compare a flat pipeline with the same pipeline behind the screener. |
@@ -322,4 +322,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-21: X185 Worker fix clear.
 - 2026-12-21: X185 Worker fix pushed.
 - 2026-12-21: X186 claimed by Codex X186 after checking concurrent work.
+- 2026-12-21: X199 claimed after checking assignments.
 - 2026-12-21: X186 reproduced, plan rev 1 ready.
