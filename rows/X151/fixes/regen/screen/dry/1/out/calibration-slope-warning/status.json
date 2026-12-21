@@ -1,0 +1,8 @@
+{
+ "slug": "calibration-slope-warning",
+ "primary": "ok",
+ "primary_seconds": 1.7,
+ "property": "ok",
+ "property_seconds": 0.2,
+ "seconds": 1.9
+}

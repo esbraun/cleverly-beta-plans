@@ -1,0 +1,8 @@
+{
+ "slug": "ctmle-oat-per-arm",
+ "primary": "raised KeyError: 'Column not found: gn_max_abs_diff'",
+ "primary_seconds": 1.7,
+ "property": "ok",
+ "property_seconds": 1.3,
+ "seconds": 3.0
+}
