@@ -21,3 +21,9 @@ Reproduced with the public derivative test fixture, using CTMLE with estimands=[
 Suppress a row-only bound difference for a nonconsuming fit in the named options and the cross-engine fallback. Apply the same relevance check to tie selection. Preserve actual keyed EP exposure and the logistic C10 default mismatch. Add a linear derivative control for both bounds including the summaries. The five C10 rows are the only current point rows carrying this option. Both summary paths consume the same underlying reason, so a renderer-only patch would leave the saved reason wrong.
 
 Observed-law sibling check for M1. TMLE._plan_flags skips both learners on the complete observed-law-only route. Analytic Riesz delegates to it and uses the ordinary twin. The T01/T02 cases have no row-only bound. CTMLE._plan_flags (ctmle.py:3350) skips only the treatment fit, so a C10 ey_obs request does not qualify as no-learner. DR and direct Riesz also keep outcome fitting. No additional failing no-learner case identified. Avoid inferring use from ey_obs alone because the richer retarget does consume the bound.
+
+## Remediation
+
+| Finding | Decision | Change and verification |
+| --- | --- | --- |
+| M1 | Adopted | Library `643b4ae11e6` gates nearest-row explanations, ties and fallback on an applicable outcome bound. Linear derivative fits now give only the fluctuation reason. A live EP fit can still carry its own bound. Both derivative pages clarify the distinction. In test_support_key and test_support_label the new controls gave two failures and one pass before the fix. All 14 bound tests and all 176 module tests passed afterwards. Ruff and diff checks passed. No solver, study or evidence changed. |
