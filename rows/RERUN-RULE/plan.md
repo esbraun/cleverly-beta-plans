@@ -70,8 +70,10 @@ does not buy compute.
 
 ## 3. How a study is flagged
 
-Two flags, one ledger. `tests/canonical/reruns-pending.md` becomes `tests/canonical/dated-records.md`
-with a `status` column:
+Two flags, each with its own ledger. `tests/canonical/reruns-pending.md` keeps the `rerun pending`
+rows as today; a new `tests/canonical/recorded-before.md` (checked by
+`tests/unit/test_recorded_before.py`) holds the `stands` rows. Two files, not one renamed one, so
+open PRs that touch the pending ledger (#1232) do not conflict.
 
 | status | meaning | what a reader sees |
 | --- | --- | --- |
@@ -79,9 +81,13 @@ with a `status` column:
 | `stands` | a later change can move the record, but no reason to rerun holds | a one-line **Recorded before** *change*. note on the method-evidence section naming the change, what it can move, and why the verdict stands. Labels, verdicts and the grid row are unchanged |
 
 Both rows pin the manifest's sha256 and drop out when a regeneration writes a new manifest. A
-`stands` row names no owner and no fix, and never by itself puts a study in a run. When a study
-does rerun later for a real reason, its `stands` rows go too. A refit test of a listed study expects
-the refit to fail under either status, as `is_pending` does now (renamed `is_dated`).
+`stands` row names no owner and no fix, and never by itself puts a study in a run. A study is never
+in both ledgers: a rerun reason moves it to the pending ledger. A refit test of a listed study asks
+`is_dated` (true for either ledger) and expects the refit to differ.
+
+Draft: cleverly-tmle branch `claude/project-thread-s7rizi` (ledger, gate test with a checked
+witness both ways, dev docs, `CLAUDE.md`, `provenance-revisions.md`); plans branch of the same name
+(`guide/studies.md` "When a study reruns", `science.md`, `step-prompts.md`, `decisions.md`).
 
 ## 4. How a study is registered
 
@@ -120,7 +126,7 @@ Eric already chose constants for. The final replay and its audit go away.
 | # | step | repo |
 | --- | --- | --- |
 | R1 | this plan; Eric's decision card | plans |
-| R2 | cleverly-tmle PR: rename the ledger with `status`, `stands` notes and test, `is_dated`; reword `CLAUDE.md`, `testing-strategy.md` ("Choose affected studies", "Targeted reruns" intro), `method-benchmarking.md` ("What makes a study stale", "A rerun that follows the code"), `contributing.md`, `pull-requests.md` (the three classes) | cleverly-tmle |
+| R2 | cleverly-tmle PR: the `recorded-before.md` ledger, its gate test and `is_dated`; reword `CLAUDE.md`, `testing-strategy.md` ("Choose affected studies", "Targeted reruns" intro), `method-benchmarking.md` ("What makes a study stale", "A rerun that follows the code"), `contributing.md`, `pull-requests.md` (the three classes) | cleverly-tmle |
 | R3 | classify the 126 + 62 studies under the rule (theory first, probes only where margins are thin); hand the list to the consolidated re-run thread and to #1232's thread, which rewrites #1232 as `stands` rows | plans, then cleverly-tmle via #1232 |
 | R4 | plans PR: `guide/studies.md` (new section "When a study reruns", and "Be choosy about reruns" folded in), `guide/science.md` ("Defects found along the way"), `guide/step-prompts.md` (remediation and design-review prompts), `guide/decisions.md` (this decision), the consolidated plan's scope, `audit-map.md` classes | plans |
 | R5 | project instructions: the coordinator replaces the "Studies" sentence below once Eric approves | project settings |

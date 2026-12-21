@@ -366,8 +366,10 @@ End each commit message with these trailers: {TRAILERS}
 <approach>
 - Fix each blocker, major and minor finding. Fix a nit when it is plainly correct.
 - Reproduce a defect with a test that fails before the fix and passes after.
-- When the fix moves a registered study's results, regenerate that study in this row. Do not open
-  a roadmap item for it.
+- When the fix gives a registered study a reason to rerun (it fixes the study, or gives strong
+  reason its passing result is false; plans `guide/studies.md`, "When a study reruns"), regenerate
+  that study in this row. A study the fix only moves stands: add its `recorded-before.md` row.
+  Do not open a roadmap item for it.
 - Reject a finding only with a reason from code, theory or a measurement.
 </approach>
 
