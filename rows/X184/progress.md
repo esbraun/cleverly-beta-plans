@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Implementation and docs review are complete. The library PR is mergeable and checks are running.
+- State: CI caught a missing runtime registration. Independent review cleared the fix on `audit/x184-runtime` @ 01411db47ea.
 - Branches: cleverly-tmle `audit/x184` @ 24f98342bdf3.
-- Open PRs: cleverly-tmle #1231, checks in progress.
-- Running jobs: GitHub Actions runs 50709912863, 50709912961 and 50709912878 for PR #1231. No studies.
+- Open PRs: cleverly-tmle #1231, one test shard failed.
+- Running jobs: GitHub Actions 50709912878, plus local pytest on test_documentation_runtime.py in .venv/x184-runtime-all.log.
 - Open decisions: None.
-- Next step: Check PR #1231 jobs and merge when green.
+- Next step: Finish CI triage and apply 01411db47ea.
 
 ## Evidence
 
