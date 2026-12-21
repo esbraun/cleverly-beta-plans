@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Red regression reproduced against fbfcb13694e. Initial support logic fixes the primary label. Further controls, short summary and documentation underway.
-- Branches: plans `audit/x186` from ed83b5388bd8, library `audit/x186` @ bf308fd26bc.
+- State: Initial code, tests and docs pushed. Claims verified, learner guidance needs remediation and fresh review. Draft PR body prepared.
+- Branches: plans `audit/x186` from 5f10b8569a0e, library `audit/x186` @ d0d8e921700.
 - Open PRs: No library PR.
-- Running jobs: Local targeted checks and docs build, no studies.
-- Scratch: %TEMP%/x186-probe (cleanup denied by policy).
+- Running jobs: Targeted local tests, plot matrix and docs checks. No studies.
+- Scratch: %TEMP%/x186-probe and %TEMP%/x186-docs (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Verify routes.
+- Next step: Fix M1 and review.
 
 ## Reproduction
 
