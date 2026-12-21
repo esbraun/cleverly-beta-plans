@@ -1519,7 +1519,27 @@ def _checks(rows: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
 # ---------------------------------------------------------------------------------------------
 # Reading the output. The rule (plan 5.6) is fixed here before any new draw is read.
 
-RULE_VERSION: str = "2 (plan rev 4.1 section 5.6; implementation review 1 B1, B2, M1-M3, S5-S8, m5-m10; Eric 2026-12-20 O-1..O-6)"
+RULE_VERSION: str = (
+    "3 (plan rev 4.1 section 5.6; implementation review 1 B1, B2, M1-M3, S5-S8, m5-m10; Eric 2026-12-20 O-1..O-6; "
+    "post-hoc departures D-1..D-6 of diagnosis-5c.md, Eric 2026-12-21 16:06Z 'Corrected rule on the same draws')"
+)
+#: Rule v3's six post-hoc departures from rule v2 (``diagnosis-5c.md`` section 4, review 1 B-2).
+#: Each was made after the step 5c read and is a judgement call, not rule output.
+DEPARTURES: dict[str, str] = {
+    "D-1 (C-1)": "width guard redefined: SE/SD (t quantile divided out) - 1.28 SE > 1.10; the registered "
+    "width-ratio guard fails identically on every candidate, so it cannot rank them; it is still reported",
+    "D-2 (C-2)": "clustered stratum read on sparse_arm_support.STRATUM_CELLS (ATE for contrasts; EY1, EY0 for "
+    "arm means), the registered study's band, not the bar-reading subset",
+    "D-3 (C-3)": "B-1 and the owned clauses use plan 6.2's plug-in (the dev point as truth), not the predictive "
+    "form; plan review 1 B-1 and implementation review 2 had written the predictive form",
+    "D-4 (C-4)": "an H reading unread only because the shipped label covers its fits is listed, not counted as "
+    "unread validity",
+    "D-5 (F_att)": "F_att declared at 24 (today's): the corrected monotone rule would select 20, which the "
+    "[20, 24) sub-band (99% lower end 0.909-0.911) does not support",
+    "D-6 (F_is)": "F_is declared at 160 (today's): rung 40 passes dev but fails held (A3 in-sample SE/SD 0.874)",
+}
+#: D-5, D-6: the floors rule v3 ships, whatever its floor step prints (it prints that too).
+F_ATT_DECLARED, F_IS_DECLARED = 24.0, 160.0
 Z99: float = 2.5758
 CELL_COVERAGE, POOLED_COVERAGE, RATIO_FLOOR = 0.940, 0.945, 0.97
 UNAFFECTED_GAP, UNAFFECTED_RISE, WIDTH_GUARD = 0.03, 0.03, 1.10
@@ -1576,16 +1596,17 @@ CLAUSE_TWO: tuple[Clause, ...] = (Clause("ratio", "upper", 1.20),)
 
 
 def clause_forecast(clause: Clause, *, ratio: float, ratio_sd: float, n: int, covered: int, n_reg: float) -> float:
-    """Plan 5.5's plug-in pass probability of one clause at the owning study's registered draws.
+    """Plan 6.2's plug-in pass probability of one clause at the owning study's registered draws
+    (rule v3, D-3: the dev point is taken as truth, as 5.5's "same formula as the gated
+    readings (6.2)" asks).
 
     ``n_reg`` is the registered R times the dev share of fits the clause reads. A ratio clause
-    is ``sparse_arm_support.p_ratio``'s formula (dev ratio ``ratio`` with bootstrap SD
-    ``ratio_sd`` at ``n``), mirrored for an upper clause:
-    ``Phi((bound - r - Z sf) / sqrt(sd^2 + sf^2))`` with ``sf = sd sqrt(n / n_reg)``. A coverage
-    clause is ``p_coverage`` (Jeffreys beta-binomial on the 99% Clopper-Pearson end); its upper
-    side reads the uncovered count against ``1 - bound``, the same end by symmetry.
+    is ``Phi(gap / sf - Z)`` with ``sf = sd sqrt(n / n_reg)`` and ``gap`` the distance of the dev
+    ratio from the bound on the clause's side. A coverage clause is the binomial probability, at
+    the dev coverage, that the 99% Clopper-Pearson end at ``n_reg`` clears the bound; its upper
+    side reads the uncovered count against ``1 - bound``.
     """
-    from scipy.stats import norm
+    from scipy.stats import binom, norm
 
     s = d1._study()
     if n < 3 or n_reg < 1:
@@ -1594,14 +1615,15 @@ def clause_forecast(clause: Clause, *, ratio: float, ratio_sd: float, n: int, co
         if not (np.isfinite(ratio) and np.isfinite(ratio_sd)):
             return math.nan
         sf = ratio_sd * math.sqrt(n / n_reg)
-        den = math.sqrt(ratio_sd**2 + sf**2)
         gap = ratio - clause.bound if clause.side == "lower" else clause.bound - ratio
-        if den == 0:
+        if sf == 0:
             return float(gap >= 0)
-        return float(norm.cdf((gap - s.Z_CONF * sf) / den))
+        return float(norm.cdf(gap / sf - s.Z_CONF))
+    N = max(int(round(n_reg)), 1)
+    cov = covered / n
     if clause.side == "lower":
-        return float(s.p_coverage(covered, n, n_reg, bar=clause.bound))
-    return float(s.p_coverage(n - covered, n, n_reg, bar=1.0 - clause.bound))
+        return float(binom.sf(s.xstar(N, clause.bound) - 1, N, cov))
+    return float(binom.sf(s.xstar(N, 1.0 - clause.bound) - 1, N, 1.0 - cov))
 
 
 def _timing_free(value: Any) -> Any:
@@ -1821,14 +1843,19 @@ def _cp99(k: int, n: int) -> tuple[float, float]:
 
 
 def _plugin(r: Reading, N: float, ratio_gated: bool) -> float:
-    """B-1's plug-in: P(CP99 lower >= 0.92 | coverage) x P(ratio lower end clears) at N (6.2)."""
+    """B-1's plug-in (plan 6.2; rule v3, D-3): P(CP99 lower >= 0.92 | coverage) x
+    Phi((r - 0.92) / (sd sqrt(n / N)) - 2.576) at N, the dev point taken as truth. Rule v2 called
+    the predictive ``p_coverage`` and ``p_ratio`` here, against this docstring."""
+    from scipy.stats import binom, norm
+
     s = d1._study()
     if r.n < MIN_READ or not np.isfinite(r.ratio):
         return math.nan
-    Ns = N * r.supported_share
-    p = s.p_coverage(r.covered, r.n, Ns)
+    Ns = max(int(round(N * r.supported_share)), 1)
+    p = float(binom.sf(s.xstar(Ns) - 1, Ns, r.coverage))
     if ratio_gated:
-        p *= s.p_ratio(r.ratio, r.ratio_se, r.n, Ns)
+        sf = r.ratio_se * math.sqrt(r.n / Ns)
+        p *= float(norm.cdf((r.ratio - s.RATIO_BAR) / sf - s.Z_CONF)) if sf > 0 else float(r.ratio >= s.RATIO_BAR)
     return float(p)
 
 
@@ -1967,6 +1994,8 @@ def evaluate(
     band_groups: dict[str, list[int]] = {}
     stratum: dict[str, list[int]] = {}
     att_rows: list[tuple[str, int, int]] = []
+    att_bands: dict[str, list[int]] = {}
+    res["width_guard_registered"] = []
     readings: dict[str, Reading] = {}
     bars = d1.bar_readings()
     unaffected: list[tuple[float, float]] = []
@@ -2001,8 +2030,11 @@ def evaluate(
             res["fails"] += cell_fails
             if bar or name.startswith("W:"):
                 res["dff2_fails"] += cell_fails
+            # D-1: the guard reads SE/SD; the registered width-ratio guard is reported only.
+            if rd.ratio - 1.2816 * rd.ratio_se > WIDTH_GUARD:
+                res["fails"].append(f"{name}:{est} SE/SD width {rd.ratio:.3f}")
             if rd.width_ratio - 1.2816 * rd.width_se > WIDTH_GUARD:
-                res["fails"].append(f"{name}:{est} width {rd.width_ratio:.3f}")
+                res["width_guard_registered"].append(f"{name}:{est} width {rd.width_ratio:.3f}")
             ratios.append(rd.ratio)
             pooled_n += rd.n
             pooled_k += rd.covered
@@ -2012,6 +2044,13 @@ def evaluate(
                 g[1] += rd.covered
             if s.group(est) == "att":
                 att_rows.append((f"{name}:{est}", rd.n, rd.covered))
+                if cf:
+                    # D7 rule 2''s band clause: the ATT near-floor bands at F_att.
+                    for tag, top in (("4/3", 4 * fl / 3), ("2", 2 * fl)):
+                        m = rd.mask & (rd.c_lab >= fl) & (rd.c_lab < top)
+                        g = att_bands.setdefault(f"att:{tag}", [0, 0])
+                        g[0] += int(m.sum())
+                        g[1] += int((m & rd.covers).sum())
             grp = _bar_group(est)
             if bar and cf and grp is not None:
                 near = rd.mask & (rd.c_lab >= fl) & (rd.c_lab < 4 * fl / 3)
@@ -2020,12 +2059,13 @@ def evaluate(
                     g = band_groups.setdefault(f"{grp}:{tag}", [0, 0])
                     g[0] += int(m.sum())
                     g[1] += int((m & rd.covers).sum())
-                if _stratum_cell(name[2:]):
-                    fac = np.array([float(r["c_fac"]) for r in recs])
-                    strat = rd.mask & (np.nan_to_num(fac, nan=np.inf) < fl) & (rd.c_lab >= fl)
-                    st = stratum.setdefault(grp, [0, 0])
-                    st[0] += int(strat.sum())
-                    st[1] += int((strat & rd.covers).sum())
+            if name.startswith("S:") and cf and name[2:] in s.STRATUM_CELLS and est in ("ate", "ey1", "ey0"):
+                # D-2: the registered study's stratum (sparse_arm_support.BANDS["stratum"]).
+                fac = np.array([float(r["c_fac"]) for r in recs])
+                strat = rd.mask & (np.nan_to_num(fac, nan=np.inf) < fl) & (rd.c_lab >= fl)
+                st = stratum.setdefault("con" if est == "ate" else "arm", [0, 0])
+                st[0] += int(strat.sum())
+                st[1] += int((strat & rd.covers).sum())
             if bar:
                 # The unaffected readings (D-F18-2): raw SE/SD within 0.03 of known g.
                 rr = _variant_ratio(rows, "raw", est, key, truth[est], fl, name)
@@ -2044,7 +2084,7 @@ def evaluate(
             res["fails"].append(f"stratum {g}: {kk}/{n}")
     res["in_sample"] = in_sample.get("is", [0, 0])
     if "S" in blocks:
-        res["att_pool"] = _att_pool(att_rows)
+        res["att_pool"] = _att_pool(att_rows, att_bands)
         if not res["att_pool"]["pass"]:
             res["fails"].append("ATT pool (rule 2')")
         res["pooled_coverage"] = pooled_k / pooled_n if pooled_n else math.nan
@@ -2083,6 +2123,7 @@ def evaluate(
         res["owned"] = cache[hk] if cache is not None else value
         res["fails"] += res["owned"]["validity_fails"]
         res["unread_validity"] += res["owned"]["unread"]
+        res["unread_labelled"] = res["owned"]["unread_labelled"]
     if "S" in blocks:
         b1 = []
         sized: dict[str, int | None] = {}
@@ -2155,12 +2196,16 @@ def _rule3(
     return out
 
 
-def _att_pool(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
-    """D7's rule 2': Holm against 0.945 over the ATT readings, one-sided binomial."""
+def _att_pool(rows: list[tuple[str, int, int]], bands: dict[str, list[int]] | None = None) -> dict[str, Any]:
+    """D7's rule 2': Holm against 0.945 over the ATT readings, one-sided binomial, or an ATT
+    near-floor band's 99% lower end under 0.92 (rule v3 adds the band clause; diagnosis 5c)."""
     from scipy.stats import binom
 
+    band_fails = [
+        f"{g}: {k}/{n}" for g, (n, k) in sorted((bands or {}).items()) if n >= MIN_READ and _cp99(k, n)[0] < BAND_BAR
+    ]
     if not rows:
-        return {"pass": True, "rejected": []}
+        return {"pass": not band_fails, "rejected": [], "bands": bands or {}, "band_fails": band_fails}
     p = [(name, float(binom.cdf(k, n, ATT_POOL_NULL))) for name, n, k in rows if n]
     p.sort(key=lambda t: t[1])
     rejected = []
@@ -2170,7 +2215,7 @@ def _att_pool(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
             rejected.append(name)
         else:
             break
-    return {"pass": not rejected, "rejected": rejected}
+    return {"pass": not rejected and not band_fails, "rejected": rejected, "bands": bands or {}, "band_fails": band_fails}
 
 
 def _band_of(j: int) -> str | None:
@@ -2508,7 +2553,7 @@ def _owned(data: dict[str, list[dict[str, Any]]], key: str, k: int) -> dict[str,
     reads. A risk ratio is read on the interval's own scale, as ``sparse_arm_support`` reads it.
     """
     variant = f"k{k}"
-    out: dict[str, Any] = {"reds": {}, "validity_fails": [], "unread": [], "readings": {}, "tally": {}}
+    out: dict[str, Any] = {"reds": {}, "validity_fails": [], "unread": [], "unread_labelled": [], "readings": {}, "tally": {}}
     tally = out["tally"]
     table = owned_table()
     for name, rows in data.items():
@@ -2524,9 +2569,14 @@ def _owned(data: dict[str, list[dict[str, Any]]], key: str, k: int) -> dict[str,
                 z = arrays(recs, float(truth[est]), None)
                 rd = reading(z, zlib.crc32(f"{name}|{fam}|{est}".encode()))
                 label = f"{name}:{fam}:{est}"
-                out["readings"][label] = {"n": rd.n, "coverage": rd.coverage, "ratio": rd.ratio, "ratio_se": rd.ratio_se}
+                n_lab = int(np.sum((z["lab"] == 1) & np.isfinite(z["lo"]) & np.isfinite(z["hi"])))
+                out["readings"][label] = {"n": rd.n, "coverage": rd.coverage, "ratio": rd.ratio, "ratio_se": rd.ratio_se, "labelled": n_lab}
                 if rd.n < MIN_READ:
-                    out["unread"].append(f"H {label} n={rd.n}")
+                    # D-4: unread only because the shipped label covers the fits: listed apart.
+                    if rd.n + n_lab >= MIN_READ:
+                        out["unread_labelled"].append(f"H {label} n={rd.n} labelled={n_lab}")
+                    else:
+                        out["unread"].append(f"H {label} n={rd.n}")
                     continue
                 if rd.upper95 < CELL_COVERAGE:
                     out["validity_fails"].append(f"H {label} coverage {rd.coverage:.3f} (upper {rd.upper95:.3f})")
@@ -2734,7 +2784,10 @@ def _steps_1_2(data: dict[str, list[dict[str, Any]]], k: int, cache: dict[Any, A
     notes: list[str] = []
 
     def passes(ff: float, fa: float, fi: float) -> bool:
-        return not evaluate(data, key, ff, fa, fi, k, blocks=sw, cache=cache)["fails"]
+        # Rule v3: the monotone checks read the bars restricted to fits at or above each value;
+        # rule 3' is a whole-study upper guard and is read at the shipped floors only.
+        fails = evaluate(data, key, ff, fa, fi, k, blocks=sw, cache=cache)["fails"]
+        return not [x for x in fails if not x.startswith("rule 3'")]
 
     f = next((x for x in F_GRID if all(passes(y, F_ATT_SHIPPED, F_IS_SHIPPED) for y in F_GRID if y >= x)), None)
     if f is None:
@@ -2759,10 +2812,20 @@ def _steps_1_2(data: dict[str, list[dict[str, Any]]], k: int, cache: dict[Any, A
     if f_is is None:
         notes.append("F_is: no read rung passes")
         f_is = F_IS_SHIPPED
-    out.update(F=f, F_att=f_att, F_is=f_is)
+    # D-5, D-6: the floor step's own output is recorded, and the declared floors ship.
+    out["floors_by_rule"] = {"F": f, "F_att": f_att, "F_is": f_is, "notes": list(notes)}
+    notes = [x for x in notes if not x.startswith(("F_att", "F_is"))]
+    out.update(F=f, F_att=F_ATT_DECLARED, F_is=F_IS_DECLARED)
+    out["departures"] = DEPARTURES
+    shipped = evaluate(data, key, f, F_ATT_DECLARED, F_IS_DECLARED, k, blocks=sw, cache=cache)
+    out["fails_at_shipped_floors"] = shipped["fails"]
+    if shipped["fails"]:
+        notes.append(f"{len(shipped['fails'])} failures at the shipped floors")
     out["floor_notes"] = notes
     if notes:
         out["chosen_by"] = f"return to review: {'; '.join(notes)} (review 1, S8)"
+    elif out["chosen_by"] == "rule":
+        out["chosen_by"] = "rule v3 (departures D-1..D-6 declared)"
     return out
 
 
@@ -2770,7 +2833,11 @@ def select(data: dict[str, list[dict[str, Any]]], stops: list[str] | None = None
     """Plan 5.6 on the dev block: steps 1-2, the k re-read (repeating 1-2 once if k moves), the
     D7 witness rule, and the unread and cap-stop checks (review 1, M2)."""
     cache: dict[Any, Any] = {}
-    out: dict[str, Any] = {"rule_version": RULE_VERSION, "cap_stops": stops or []}
+    out: dict[str, Any] = {"rule_version": RULE_VERSION, "departures": DEPARTURES, "cap_stops": stops or []}
+    # D-4 holds only where the draws exist: no block H unit may be cap-stopped.
+    h_stops = [x for x in out["cap_stops"] if ":H:" in x]
+    if h_stops:
+        raise SystemExit(f"rule v3: block H cap stops {h_stops}; D-4 does not apply")
     first = _steps_1_2(data, 20, cache)
     out["steps_1_2"] = {kk: v for kk, v in first.items() if kk != "readings"}
     out["readings_k20"] = first["readings"]
@@ -2818,6 +2885,8 @@ def select(data: dict[str, list[dict[str, Any]]], stops: list[str] | None = None
     out["final"]["cleared"] = owned_cleared(res)
     out["final"]["owned"] = res["owned"]
     out["final"]["block_c"] = {kk: v for kk, v in res["block_c"].items()}
+    if res["fails"]:
+        out["chosen_by"] = f"return to review: {len(res['fails'])} failures at the final constants"
     # Step 6 (card O-2): the few-cluster clause 2 at J <= 6.
     j6 = res["block_c"]["j_le_6_forecast_min"]
     out["o2_trigger"] = {"j_le_6_forecast_min": j6, "fires": not (np.isfinite(j6) and j6 >= OWNED_FORECAST)}
@@ -2831,29 +2900,30 @@ def select(data: dict[str, list[dict[str, Any]]], stops: list[str] | None = None
         # its band, so nothing is chosen by the rule.
         out["chosen_by"] = f"return to review: {len(unread)} unread validity readings, {len(out['cap_stops'])} cap-stopped units"
     out["unread_validity"] = unread
+    out["unread_labelled"] = res.get("unread_labelled", [])
     return out
 
 
 def selftest() -> dict[str, Any]:
-    """Synthetic witnesses of the clause forecasts (review 1, B1): a calibration ratio at 1.05
-    with bootstrap SD 0.01 is not cleared at I6's registered R; a coverage of 0.985 fails I6's
-    upper coverage side; a reading at ratio 1.00 and coverage 0.95 clears every I6 clause; and
-    the upper ratio clause is the lower one mirrored."""
+    """Synthetic witnesses of the clause forecasts (review 1, B1; rule v3's plug-in, D-3): a
+    calibration ratio at 1.06 with bootstrap SD 0.03 is not cleared at I6's registered R; a
+    coverage of 0.985 fails I6's upper coverage side; a reading at ratio 1.00 and coverage 0.95
+    clears every I6 clause; and the upper ratio clause is the lower one mirrored."""
     R = owned_table()["I6"][2]
     n = 600
 
     def p(clause: Clause, ratio: float, covered: int) -> float:
-        return clause_forecast(clause, ratio=ratio, ratio_sd=0.01, n=n, covered=covered, n_reg=R)
+        return clause_forecast(clause, ratio=ratio, ratio_sd=0.03, n=n, covered=covered, n_reg=R)
 
     lo, up = CALIBRATION_CLAUSES[0], CALIBRATION_CLAUSES[1]
     cov_up = CALIBRATION_CLAUSES[3]
     out = {
-        "ratio_1.05_upper": p(up, 1.05, 570),
+        "ratio_1.06_upper": p(up, 1.06, 570),
         "coverage_0.985_upper": p(cov_up, 1.00, round(0.985 * n)),
         "clean_min": min(p(c, 1.00, 570) for c in CALIBRATION_CLAUSES),
         "upper_at_1.03": p(up, 1.03, 570),
     }
-    assert out["ratio_1.05_upper"] < OWNED_FORECAST, out
+    assert out["ratio_1.06_upper"] < OWNED_FORECAST, out
     assert out["coverage_0.985_upper"] < OWNED_FORECAST, out
     assert out["clean_min"] >= OWNED_FORECAST, out
     # 1.03 sits 0.04 under the upper bound 1.07, as 0.97 sits 0.04 over the lower bound 0.93.
