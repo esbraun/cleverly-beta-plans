@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Plan rev 2 at b333ba907810 passed independent repeat review. No study regeneration applies to support-only changes.
-- Branches: plans `audit/x186` from b333ba907810, library `audit/x186` @ fbfcb13694e.
+- State: Red regression reproduced against fbfcb13694e. Initial support logic fixes the primary label. Further controls, short summary and documentation underway.
+- Branches: plans `audit/x186` from ed83b5388bd8, library `audit/x186` @ bf308fd26bc.
 - Open PRs: No library PR.
-- Running jobs: None.
+- Running jobs: Local targeted checks and docs build, no studies.
 - Scratch: %TEMP%/x186-probe (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Implement rev 2.
+- Next step: Verify routes.
 
 ## Reproduction
 
