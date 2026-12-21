@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: The B5 observe.py replay now returns each treated relapse object and both of its limits at the correct second. Other acceptance checks remain in progress.
-- Branches: cleverly-tmle `audit/x184` @ c9b4e8797277.
+- State: Exact names now cover the result, datasets, calibration reader and plots. The seconds regression exposed a rounded E-value scope lookup, fixed in 8da8da15153. Six focused regression cases and 120 consumer tests pass.
+- Branches: cleverly-tmle `audit/x184` @ b0720eea6ec7.
 - Open PRs: No library PR.
-- Running jobs: None.
+- Running jobs: No library PR.
 - Open decisions: None.
-- Next step: Complete the identity guards, consumer checks and regression tests.
+- Next step: Finish witnesses, docs and implementation review.
 
 ## Evidence
 
