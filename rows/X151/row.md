@@ -3,7 +3,7 @@ order: 132
 title: Point sampling designs (wave 3)
 status: method work done: #1152, #1154 (0.2.11) and #1257 (0.2.12) merged. Open for the study re-run only, which Eric put after 0.2.12, so the row does not hold that release
 owner: X151
-next: register the re-run studies as the re-run thread reads them (`fixes/regen/screen/plan.md`), move `drtmle_stratified` from cleverly-tmle `reruns-pending.md` to `recorded-before.md` in the first such PR, then close. X313 owns the 0.2.12 exception and the df hold, X314 DR-TMLE in sparse regions.
+next: register the re-run studies as the re-run thread reads them (`fixes/regen/screen/plan.md`), move `drtmle_stratified` from cleverly-tmle `reruns-pending.md` to `recorded-before.md` in the first such PR, then close. X313 owns the 0.2.12 exception and the df hold, X314 DR-TMLE in sparse regions, X315 the re-run's slightly over-wide reds.
 fix: 1b | X151-F1, F5, F6 | blockers: short `supported` CIs (`findings/X151-F*`), X151; F2 fixed (#1012) | merged | none
 fix: 5 | X151-F11 | major: `keep_learners` crashes designs, X151; fixed (#1024) | tests, merged | none
 ---
@@ -13,3 +13,4 @@ fix: 5 | X151-F11 | major: `keep_learners` crashes designs, X151; fixed (#1024) 
 - 2026-12-22: F18 step 7 recorded as FAIL (#1983); Eric chose to ship with a stated exception; X313 opened for the df hold.
 - 2026-12-22: the pre-merge review found DR-TMLE's calibrated SE wrong; it ships without it, X314 opened. Library PR 1257 opened.
 - 2026-12-22: cleverly-tmle PR 1257 merged at `4940e26bc9f`. The row stays open for the re-run alone.
+- 2026-12-22: first three re-run studies read; estimates unchanged and every new red too wide. X315 opened to own the calibration's 1% to 2%; X313 owns `kappa_cubic` EY0, which is the held factor. The ledger move is on cleverly-tmle branch `claude/x151-rerun-ledger`, waiting for the 0.2.12 merge.
