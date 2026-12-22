@@ -2,9 +2,10 @@
 
 ## Current state
 
-Plans #1956, #1960, #1961 merged. Independent review 3101a410a62a cleared Rev 3. No calibration claim or change to study calculations.
-Library starts on X217 `audit/x217` @ d13835f3229. Merge X217 first.
-Both repos use `audit/x219`. No library PR or running job.
+Library `audit/x219` @ ba4338c0b8c pushed over X217 d13835f3229. Plans audit/x219. No library PR. Independent implementation and repeat claims reviews clear. Plans #1971 merged, check verified green.
+Witness 18 failures before, 49 passes after. Focused 850 passes. Evidence 2235 passed, 26 skipped, one X217 failure. All X219 evidence checks passed.
+X217 owner action before merge: tests/unit/test_method_evidence.py::TestTheMethodEvidenceGrid::test_the_limitations_cell_counts_what_the_page_declares[option-outcome-by-arm] fails on X217. Its validation-grid.md:205 must count the five declared limits. Take the fix from X217 when merged, then verify.
+Windows static checks and strict docs build in .venv/x219-static, focused logs .venv/x219-targeted. Draft docs review in progress. Check local suite queue behind X218.
 Scratch: Windows temporary directory x219-repro (cleanup denied), worktrees plans-x219 and tmle-x219.
 No studies or decisions for Eric.
-Next, Implement Rev 3.
+Next, Check X217 grid.

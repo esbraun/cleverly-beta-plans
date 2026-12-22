@@ -467,6 +467,87 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | 183 | X200 [Stabilize mutual adjustment in exposure ranking](rows/X200/scope.md) | S3 EFA-017 in progress (thread "Fix column-order effect in exposure ranking (X200)", claimed 2026-12-22); cleverly-tmle branch `claude/project-thread-c1zoai` | none | Merge cleverly-tmle #1242 when CI is green; no study run ([progress](rows/X200/progress.md)). |
 
 - 2026-12-22: X200 claimed.
+### X272 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 255 | X272 [Keep point band status beside exported bounds](rows/X272/scope.md) | S3 EFA-089 batch A, PR #1243 open | batch A | Merge on green CI. |
+
+### X270 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 253 | X270 [Export longitudinal simultaneous limits](rows/X270/scope.md) | S3 EFA-087 batch A, PR #1243 open | batch A | Merge on green CI. |
+
+### X206 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 189 | X206 [Attribute dose band evidence to the joint calibration cell](rows/X206/scope.md) | S3 EFA-023 batch A, PR #1243 open | batch A | Merge on green CI. |
+
+### X205 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 188 | X205 [Keep dose band support with exported bounds](rows/X205/scope.md) | S3 EFA-022 batch A, PR #1243 open | batch A | Merge on green CI. |
+
+### X204 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 187 | X204 [Report dose band status in plot notes](rows/X204/scope.md) | S3 EFA-021 batch A, PR #1243 open | batch A | Merge on green CI. |
+### X229 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 PR #1240 | X228 thread | Merge once CI is green, then close. |
+### X196 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 179 | X196 [Give actionable continuous-dose mediation refusals](rows/X196/scope.md) | S3 EFA-010 fix queued | none | Follow the proposed keyword on MediatedTreatment. |
+
+### X303 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 286 | X303 [Name invalid survival baselines](rows/X303/scope.md) | S3 EFA-120 fix queued | none | Trace direct input. |
+
+### X300 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 283 | X300 [Explain a Fay pattern mismatch](rows/X300/scope.md) | S3 EFA-117 fix queued | none | Trace the refusal. |
+
+### X253 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 236 | X253 [Name both columns in a duplicate panel key](rows/X253/scope.md) | S4 EFA-070 fix queued | none | Locate site-specific repeats. |
+
+### X252 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 235 | X252 [Name the invalid mapped assignment probability](rows/X252/scope.md) | S4 EFA-069 fix queued | none | Check level. |
+
+### X251 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 234 | X251 [Give workable advice for a missing adjustment](rows/X251/scope.md) | S3 EFA-068 fix queued | none | Trace missingness. |
+
+### X247 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 230 | X247 [State the outcome-bound requirement in cross-fitting advice](rows/X247/scope.md) | S3 EFA-064 fix queued | none | Check scale. |
+
+### X197 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 180 | X197 [Validate unused non-string column names](rows/X197/scope.md) | S3 EFA-011 fix queued | none | Add an unused integer label while keeping all role names fixed. |
 
 ### X199 (closed 2026-12-22)
 

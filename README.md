@@ -15,14 +15,16 @@ and GitHub are the final word on state.
 
 1. `git -C <plans clone> pull --rebase`. The container snapshot can be a week old.
 2. Read [guide/rules.md](guide/rules.md), the standing rules.
-3. Read the parts of `TRACKER.md` your task needs: a row thread reads its row's line, its Study
+3. With no coordinator, check for an open `Red main` issue in cleverly-tmle, which comes before other
+   work ([guide/process.md](guide/process.md#runs-on-main)).
+4. Read the parts of `TRACKER.md` your task needs: a row thread reads its row's line, its Study
    queue items and the IDs line; the coordinator reads everything but the log.
-4. Open the guide file your task needs (table below), and your row's files, by section when they
+5. Open the guide file your task needs (table below), and your row's files, by section when they
    are long ([guide/process.md](guide/process.md#reading-context)).
-5. In cleverly-tmle, build the venv ([guide/environment.md](guide/environment.md#cloud-sessions)).
+6. In cleverly-tmle, build the venv ([guide/environment.md](guide/environment.md#cloud-sessions)).
    Claude Code loads its `CLAUDE.md` into a cloud session on its own. Read the file only when it is
    not already in your context, as in a local session started in the plans clone.
-6. When resuming a row, start from its `progress.md` "Current state" and any handoff file, and
+7. When resuming a row, start from its `progress.md` "Current state" and any handoff file, and
    follow [guide/process.md](guide/process.md#handoffs).
 
 Runner threads and subagents skip these steps and read only their brief, so they carry no context
