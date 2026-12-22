@@ -1,6 +1,6 @@
 # X187 plan: read the reference arm by its label
 
-Rev 2, 2026-12-22
+Rev 3, 2026-12-22
 
 Code is cited at cleverly-tmle main `bd9cb302` (0.2.12). The finding is EFA-003 ([scope](scope.md)).
 
@@ -96,8 +96,9 @@ linear-remainder check does not apply.
 - `att` and `atc` with an explicit `reference=` whose number differs from its arm code (F1): the
   standard error, interval, p-value, df, dominance check, status and label can move, to what the 0/1
   spelling gives. Bands and derived contrasts that read them follow.
-- Every estimate of a categorical vector treatment (F4): the effective count, and through it the df,
-  status and label. The ATT and ATC standard errors too.
+- Every estimate of a categorical vector treatment (F4), with any `reference=`: the effective count, and
+  through it the df, interval, p-value, status and label. The ATT and ATC standard errors too.
+  `AdaptiveIPTW` and `rank_exposures` read the same count.
 - Newly available: text or date labels with an explicit reference, and named regime references, which
   raise today.
 
@@ -107,7 +108,8 @@ all call `_reference_arm`. An arm code passed as `reference=` raises.
 
 **Unchanged to the last bit.**
 
-- Every other clustered estimate, and every fit with scalar labels 0 to K-1 or with `reference=None`.
+- Every other clustered estimate, and every scalar-treatment fit with labels 0 to K-1 or with
+  `reference=None`.
 - **Every longitudinal number.** `centring_of` is filled in one place, `estimators/tmle.py:9500`. The
   longitudinal builder (`longitudinal/estimator.py:5617-5635`) passes only `arms_of`, and calls neither
   `treatment_arms` nor `_reference_arm`. X187 edits no line of `inference/cluster.py`,
@@ -126,9 +128,9 @@ all call `_reference_arm`. An arm code passed as `reference=` raises.
 | `src/cleverly/interventions/base.py:160-179` | `_code_for` delegates to it, so the two cannot diverge. Same message |
 | `src/cleverly/estimators/tmle.py:7852-7862` | `_reference_arm` returns `data.arm_code(self.reference)`, keeping its own message ("reference=... is not a level of ...") |
 | `src/cleverly/estimators/tmle.py:9500`, `:11408-11432` | `_conditional_centring(data, estimates, reference)` takes the code resolved at `:9059`. It returns `{}` before reading anything when no name has stem `att` or `atc`, or when `not data.has_arms` |
-| `src/cleverly/estimators/base.py:2267` | `treatment_arms` tests `not data.has_arms` |
+| `src/cleverly/estimators/base.py:2267` | `treatment_arms` tests `not data.has_arms`. Its docstring and the stand-ins of `test_effective_clusters.py:700-714` follow |
 | `src/cleverly/estimators/_point_summary.py:203-230` | `_fill` prints `key.value` and `key.reference` with `str`, and calls `arm_label` only for the two code sources, `_UNKEYED_ARM` and `config.reference_arm` |
-| `src/cleverly/validation/refute.py:2535-2566` | `_resolve_arm_code` calls `data.arm_code` and keeps its `CapabilityError`. Parameter keys hold labels (`study.py:9400-9425`). Three branches pass a code when `key.value` is `None`: `refute.py:3418`, `:3473` and `_reassignment.py:1202`. They use that code directly, without the lookup |
+| `src/cleverly/validation/refute.py:2535-2566` | `_resolve_arm_code` calls `data.arm_code` and keeps its `CapabilityError`. Parameter keys hold labels (`study.py:9400-9425`). Three branches pass a code when `key.value` is `None`: `refute.py:3418`, `:3473` and `_reassignment.py:1202`. The two arm means use their code directly. PAR and PAF use `config.reference_arm` |
 
 X238 (`claude/project-thread-kjbr9u`) adds a `reads=` argument on the line after `:9500`. The two
 edits are adjacent, not in conflict in meaning. Whoever merges second keeps both.
@@ -151,6 +153,8 @@ standard errors.
    the all-rows mask and the empty mask differ by more than 1e-6 relative.
 5. **Mutation controls.** Restoring `float(label)` as the code, and swapping the ATT and ATC masks, each
    fail test 1 or 3. Restoring `or code == reference` fails tests 1 and 6.
+   Restoring `is_vector_treatment` in either F4 function fails the tuple case of test 1, for which one arm
+   is concentrated in few clusters.
 6. **Direction.** On -1/0 with reference 0 the ATE is minus the ATE with reference -1, and its key reads
    `value=-1, reference=0`. Also ATT, RR and PAR, without clusters, and `_reference_arm`
    on `CTMLE`, `DRTMLE` and `AdaptiveIPTW`.
@@ -162,6 +166,7 @@ standard errors.
     `key.reference`. Today's `_arm_text` on labels is the mutation control.
 11. **Unkeyed branches.** On labels 1/2 with `key.value=None`, the three branches give the right arm.
 12. **Cross-fitted**: stacked and fold-evaluated reports on 10/20 equal 0/1 for the ATT and ATC, with fixed folds.
+    The fold-evaluated half uses balanced clusters, -1/0 and text, because it refuses unequal ones.
 
 Existing modules to run: those that name `reference=`, `test_multi_arm`, `test_few_cluster_*`, `test_cluster_status`,
 `test_generated_outcome_refutation`, `test_support_key`, the simulated-confounding modules and the
