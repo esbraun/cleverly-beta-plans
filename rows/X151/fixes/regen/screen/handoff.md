@@ -1,11 +1,21 @@
 # Handoff: consolidated re-run (thread "Plan one consolidated study re-run")
 
-State 2026-12-21 22:30Z:
+State 2026-12-22 01:15Z:
 
-- Rev 4 (Eric's rerun rule, 22:02Z): no final replay. The run is the red-key and fix targets
-  of `plan.md` section 0 (`rows/X151/fixes/regen/screen/rerun-rule-scope.md`), about 1,300-1,500 core-h,
-  starting once X151's library PR merges. The items below about the replay are history.
-
+- Rev 4 (Eric's rerun rule, 2026-12-21 22:02Z): no final replay. The run list is `plan.md`
+  section 0 (`rerun-rule-scope.md`), about 1,300-1,500 core-h. It starts once X151's library PR
+  merges.
+- Briefs drafted: `brief-rerun-gcp.md` (few-cluster-point-estimands, about 900 core-h, 15 Spot VMs
+  in five waves, about USD 15-20) and `brief-rerun-cloud.md` (four cloud runners and the laptop's
+  Docker rows), with tested scripts in `rerun/`. Design review and confirming review done
+  (`review-3.md`); every finding is answered.
+- The largest study's driver resumes exactly: 800 draws of two keys at main `570e28f6`, killed
+  after two blocks and resumed from a live snapshot, gave files equal to the uninterrupted run's
+  (`rerun/resume_check.py`; CPU time excepted).
+- Next, when X151 sends its merge commit and list: fill `RUN` and the plans commit in both briefs, settle runner H4's
+  rows, re-check the driver flags at `RUN`, ask the coordinator for the operator, the cap share
+  and `LABEL`, run the resume smoke, then launch.
+- Everything below is history of the replay screen, kept for its findings.
 
 - Eric chose "Replay check only" (21:56Z) and "After every study-moving fix lands" (22:17Z).
 - Done and reviewed:
@@ -28,7 +38,7 @@ State 2026-12-21 22:30Z:
   b 0, F 20, F_att 24, F_is 160, propensity calibration k_min 20, ARM_LEVERAGE_EXACT on. On tmle
   claude/x151-f5-v0212 @ 96d25cc5, not final: X151 sends the library PR merge commit and the
   reruns-pending list after step 7.
-- Next:
+- Next (dropped by rev 4):
   1. Tool follow-ups in `dry/stale-at-main.md` (timing columns, aggregate extras), with a review.
   2. Adapters for the streams that are not replayable, and settle the S3 failures.
 - Waiting on:
