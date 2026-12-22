@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Rev 3 passed independent review with no findings. Implementation starts on the integrated X216 base. No study changes planned.
-- Branches: Library `audit/x218` @ b933d94135b pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
+- State: Implementation and replay witnesses pushed. Independent statistical review clear. Density tests reported a failure under investigation.
+- Branches: Library `audit/x218` @ 3eb5db44fb5 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: None.
+- Running jobs: Local pytest -q -n 0 tests/unit/test_density{,_bins_consistency,_reconstruction,_projection}.py on ac082688fa2, .venv/x218-density.log and .exit. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Implement Rev 3. Merge after X216.
+- Next step: Diagnose density test failure. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
@@ -21,3 +21,7 @@ Run the compact shift property law at n=400, seed 0, curvature 0.15. Fit the nat
 | 320 | 320 | 2.856332 | 0.289437 | supported T21 |
 
 All three retained grids matched the supplied edges. The label limits mentioned policy maps only. A learned LogisticRegression(max_iter=1000) at 20 bins gave experimental on both outputs. The in-sample route in src/cleverly/_support.py lines 2331–2341 reads the density family alone. The original interpreter used cloudpickle from a sibling environment. The row now has its own locked dev environment.
+
+## Implementation
+
+The three-core-bin regression failed on b933d94135b as expected (one failure, 122 deselected). Commits e3142dee106 through 784b6ea1f54 add the witness, grid and policy diagnostics, positive fixtures and evidence pages. See pr-body.md for shared edits.
