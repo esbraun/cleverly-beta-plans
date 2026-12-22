@@ -1,7 +1,7 @@
 # Process
 
 How work moves from a roadmap item to a merged PR, who does what, and how this repo is kept in
-order. [rules.md](rules.md) holds the standing rules; this page does not repeat them.
+order. [rules.md](rules.md) holds the standing rules; this page gives the detail.
 
 ## Who does what
 
@@ -12,9 +12,9 @@ order. [rules.md](rules.md) holds the standing rules; this page does not repeat 
 | runner thread | runs one study brief and reports back to the row thread ([studies](studies.md)) |
 | local thread | on Eric's 16-core machine: runs the local Study queue, reads papers the cloud cannot reach (into `<row>-sources.md`, through a plans PR), publishes releases, and runs git steps the cloud is refused |
 
-These are roles, not tools. Where no coordinator exists, as for an agent outside the Claude
-project, the session does the coordinator's part for its own row, and asks Eric for what only his machine
-can do (a blocked paper, an R run, a release tag).
+These are roles, not tools. Where no coordinator exists, as for an agent outside the Claude project,
+the session does the coordinator's part for its own row, and asks Eric for what only his machine can
+do (a blocked paper, an R run, a release tag).
 
 ## A row's path
 
@@ -55,8 +55,8 @@ remediation until one finds nothing significant: no blocker or major, and no blo
 in a study design review. A review with only minor findings or nits ends the loop once they are
 fixed. A repeat reads only the previous review, its remediation table and the diff since, checks
 each fix and what the fixes touched, and does not re-review unchanged work. A fix that changed the
-theory, a study or a statistical claim gets that repeat whatever the severity of its finding. It runs in a fresh
-context, never the one that did the remediation.
+theory, the scope, a study or a statistical claim gets that repeat whatever the severity of its
+finding. It runs in a fresh context, never the one that did the remediation.
 
 ### Phase threads
 
@@ -271,10 +271,10 @@ The thread that owns a PR drives it to merged, in dependency order.
   that each side added, and keep a test only the other side removed out on purpose. Run the
   targeted tests for the files that conflicted, then push. Anyone may resolve an idle owner's
   conflict the same way and tell that owner.
-- **Merge only on a finished green run.** Every CI job on the current head finished green
-  (running, queued or cancelled is not green), and the PR shows no conflict. On 2026-12-07 about
-  fifteen PRs merged before their runs finished, and main went red. Eric sometimes merges a PR himself before CI finishes; its thread then checks main
-  CI and fixes what is red.
+- **Merge only on a finished green run.** Every CI job on the current head finished green (running,
+  queued or cancelled is not green), and the PR shows no conflict. On 2026-12-07 about fifteen PRs
+  merged before their runs finished, and main went red. Eric sometimes merges a PR himself before CI
+  finishes; its thread then checks main CI and fixes what is red.
 - **Merge commits.** Merge cleverly-tmle PRs with `merge_method=merge`. If a squash slips through,
   fetch `refs/pull/<n>/head` and land a no-diff `git merge -s ours` of it, as its own merge
   commit, so the commits that study records name are back in main's history.

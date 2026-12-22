@@ -139,7 +139,7 @@ finishes soonest; each shard still runs on one machine from start to finish.
 
 The local thread owns the local queue. A local item is a row in
 `TRACKER.md` under "Study queue" with: row and study; branch and commit; the full command with
-`--output` (a new empty directory outside the repo) and `--jobs` (declared runs refuse other flags such as `--cache` and `--reference-jobs`); the CPU-hour budget; where the declared reading lives;
+`--output` (a new empty directory outside the repo) and `--jobs` (a sharded driver's declared run refuses other flags such as `--cache` and `--reference-jobs`); the CPU-hour budget; where the declared reading lives;
 and the status (`queued`, `running <PID> <start>`, `done <artifact commit>`, `failed <reason>`).
 Python phases that gate a merge run before R comparator phases. An R comparator item reads
 `pending (not blocking)` until it runs. A finished item leaves the queue table in the PR that
