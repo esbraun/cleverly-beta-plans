@@ -36,7 +36,9 @@ step is in [rules.md](rules.md#models-and-effort).
 A brief is mechanical: a runner follows it without design judgment. It gives:
 
 - the branch and the exact commit (the run guard needs HEAD equal to a pushed upstream and a clean
-  tree);
+  tree), in a worktree of the machine's one clone, with the `git sparse-checkout add` line for this
+  study and for each other study the run reads
+  ([checkouts](environment.md#checkouts-and-disk-space));
 - the cells, the exact commands, and `nproc --all` for the job count;
 - `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS` and
   `NUMEXPR_NUM_THREADS` set to 1;
@@ -67,8 +69,8 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   (`<run branch>-ckpt`), from a second worktree, never into the running tree, whose hash the run
   key reads. The brief says where each checkpoint file is and how a successor restores it before
   relaunching. This repo's `.gitignore` drops `*.gz`, `*.parquet` and `*.npz`, so a checkpoint
-  push into a plans branch stages them with `git add -f`; without it the push silently carries
-  nothing. The runner does not message the row thread about checkpoints: whoever needs them
+  push into a plans branch stages them with `git add -f --sparse` (`--sparse` for a lean
+  checkout); without `-f` the push silently carries nothing. The runner does not message the row thread about checkpoints: whoever needs them
   reads the checkpoint branch. Each message wakes the row thread, which re-reads its whole context;
 - the relaunch trap: a regenerate run writes primary artifacts into `tests/canonical/<study>/`
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
@@ -207,6 +209,7 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
 | worktrees of cleverly-tmle and the plans repo | a worktree unchanged for 14 days whose `git status --ignored` shows only tool caches (`.venv`, `__pycache__` and the like) and whose HEAD is on a remote branch, through `git worktree remove` only | the main checkouts, locked worktrees, sessions' `.claude/worktrees`, the sweep's own checkouts, listed ones, anything modified, untracked, ignored but not a cache, or unpushed, and anything git cannot check (each listed with the reason) |
 | Docker | `tests.canonical.docker_hygiene --apply` from `~/local-queue/tmle-main` at `origin/main` | volumes, running containers, images a study names |
 | caches | `uv cache prune` | archives over 100 MB are listed only |
+| checkouts | nothing | lists full checkouts, second clones, and untracked entries over 100 MB in the main clones |
 
 - **Keep list.** `~/local-queue/keep.txt` holds `<path>  # why, until when` lines. Use it for a git
   worktree a queued job still needs (a `.keep-scratch` file there would dirty the tree the run
@@ -220,7 +223,9 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
   and outputs once its results are pushed and reported, and superseded runs' leftovers at once.
 - **Reading the log.** The local queue thread reads each Monday's log, deals with every `keep ...
   (uncommitted changes)` and `(HEAD is on no remote branch)` line older than a month (push, or
-  ask the owner), and mentions the freed space in its next report. Run it by hand with
+  ask the owner), and mentions the freed space in its next report. It also clears the
+  "checkouts" list: makes each full checkout lean, moves a second clone's work to a worktree, and
+  deletes the scratch of closed rows ([checkouts](environment.md#checkouts-and-disk-space)). Run it by hand with
   `python tools/local_sweep.py` (a dry run) before any large first sweep.
 
 ## Red cells
