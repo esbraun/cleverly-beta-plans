@@ -1,6 +1,6 @@
 # X231 plan: SNMM intervals near the information floor
 
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 Code is cited at cleverly-tmle `4940e26b`. `S` is `src/cleverly/longitudinal/structural.py`.
 Evidence: [scope.md](scope.md) and [pilot/results.md](pilot/results.md).
@@ -23,17 +23,22 @@ derives what it uses and needs none of them.
 fit toward itself, so its residual is too small by its own leverage. With K rare rows behind a
 coefficient the variance is low by about (K - 1)/K. At K = 6 that is a root-mean-square SE ratio of
 0.913; the pilot measured 0.909 and the audit's mean ratio of 0.871 equals 0.913 x 0.952 (the mean
-of a root chi-squared on 5 df). The nuisances play no part, which is why the audit saw it with
-correct nuisance classes.
+of a root chi-squared on 5 df). With the true nuisances
+plugged in, the shortfall remains (coverage 0.933 to 0.935) and the correction removes it (0.9475 to
+0.951, [review 1](plan-review-1.md)), so on the audit law and its mirror the cause is established.
+For r04b and for flexible learners it is only consistent with the data: a learner's own error can
+lower coverage further, and the correction does not address that.
 
 **Ships.**
 
 1. The leverage correction of section 2 in every SNMM influence curve that an estimate reports.
 2. The limiting cell in `structural_diagnostics`, and a `PositivityWarning` at the fit that names
    the cell, its rows, and the estimates that rest on it.
-3. A registered study, `snmm-near-floor`, and the docs.
+3. One new refusal: a unit (row or cluster) that alone identifies a direction of the blip, where the
+   correction does not exist (section 3).
+4. A registered study, `snmm-near-floor`, and the docs.
 
-**Unchanged.** `CELL_INFORMATION_FLOOR` (5), every identification and training-fold refusal, the
+**Unchanged.** `CELL_INFORMATION_FLOOR` (5), every existing refusal, the
 interval scale, the Satterthwaite degrees of freedom, the support keys. The learner-rate sentence of
 the support reason stays.
 
@@ -41,7 +46,7 @@ the support reason stays.
 
 - *A warning alone.* The interval would stay wrong for a known, derivable reason.
 - *A higher floor.* It refuses fits the correction calibrates.
-- *The jackknife power (I - M)^-1.* Conservative by design: 0.956 to 0.959 in the pilot.
+- *The jackknife power (I - M)^-1.* Conservative by design: 0.954 to 0.959 in the pilot.
 - *Design-based (Bell-McCaffrey) df on top.* Derived and checked against brute force
   (`pilot/chk.py`), but the skew-t rule already widens a thin interval: 0.957 to 0.962 with it.
 
@@ -65,9 +70,17 @@ The fitted curve is `IC^_i = IC_i - M_i sum_k IC_k`.
 `E[IC^_i IC^_i'] = V_i - V_i M_i' - M_i V_i + M_i V M_i'`. Where a coefficient rests on K
 exchangeable units, `M_i = 1/K` and the sum is `(1 - 1/K) V`.
 
-*Correction.* `IC*_i = (I - M_i)^{-1/2} IC^_i`. It is unbiased when `V_i = M_i V` (each unit's
-variance is proportional to its information, the homoskedastic case), since then the bracket is
-`(I - M_i) V_i` and `M_i V = V M_i'`. In general it removes the leading term.
+*Correction.* `IC*_i = (I - M_i)^{-1/2} IC^_i`. It is exactly unbiased when
+`V_i = M_i V`, since then the bracket is `(I - M_i) V_i` and `M_i V = V M_i'`. That holds for one
+node with equal weights and homoskedastic residuals. Elsewhere a term of the same order,
+`-(V_i M_i' + M_i V_i)/2 + M_i V M_i'`, remains:
+
+- *Several nodes.* A thin cell enters through the scores of its own node, which have mean zero given
+  `(H_t, A_t)`, and there `M_i` is close to 1/K, so equal-weight rows give a ratio of 1.000 on the
+  three audit-type designs. A dense small sample can read slightly high (1.021 at n = 60).
+- *Unequal weights.* The variance of a row grows as the weight squared and its information as the
+  weight. On 243 weighted thin cells the expected variance over truth rises from a mean of 0.766 to
+  0.943, lowest 0.845. The interval improves and stays low. The limits of `G42.weighted` say so.
 
 *Existence.* G is block upper triangular, so M_i is too, with diagonal blocks
 `G_tt^-1 w_i Z~_tt Z~_tt'/n`. Each is similar to a positive semidefinite matrix and they sum to I, so
@@ -82,22 +95,42 @@ not a new limit theorem.
 
 *Clusters.* The unit is the cluster: `M_g = sum_{i in g} M_i`, and each row's curve takes the matrix
 of its cluster, so the within-cluster sum is `(I - M_g)^{-1/2} IC^_g`.
+The clustered variance (`src/cleverly/inference/cluster.py:196-256`) is already a delete-one-cluster
+jackknife that divides cluster g by `1 - s_g`, its share of the rows. That share says nothing about
+a thin cell, and dividing twice over-corrects. So the row curve of cluster g also takes the factor
+`(1 - s_g) sqrt(J/(J - 1))`, which cancels the jackknife's own and leaves
+`sum_g IC*_g IC*_g' / n^2`. The variance, `influence_covariance` and the band terms divide by the
+same `s_g`, so one factor serves all three. `s_g` must be the shares those functions use: rows, not
+weights, because `_estimates` passes no centring. Expected variance over truth
+(`pilot/cl2.py`, Monte Carlo error at most 0.011):
+
+| design | shipped | corrected without the factor | with it |
+| --- | --- | --- | --- |
+| 20 equal clusters | 1.004 | 1.056 | 1.004 |
+| 16 clusters of 10, 4 of 60 | 1.058 | 1.191 | 0.993 |
+| 200 clusters of 5, 9 thin rows | 0.895 | 1.003 | 0.998 |
+| 200 unequal clusters, 9 thin rows | 0.898 | 1.004 | 0.998 |
 
 *Other functionals.* `mu_0`, levels and contrasts are linear in the psi curve plus their own terms
-(`S:720-734`, `S:770-789`). They read `IC*` in place of `IC^`; their own terms do not change.
+(`S:720-734`, `S:770-789`). They read `IC*` in place of `IC^`; their own terms do not
+change, except that on a clustered fit they keep the jackknife's `1/(1 - s_g)`: the factor multiplies
+the psi part only. Their own terms also read the fitted blips, so for them the correction is
+approximate (level of `a` with A2 = 1 rare: coverage 0.9501, ratio 1.003).
 
 ## 3. Code
 
 | where | change |
 | --- | --- |
-| `S:709-752` `_Solution`, `_solve` | add `reported_curve`, the corrected curve; `psi_curve` stays the pure one. `_solve` takes the cluster codes |
-| new `_leverage_root` beside `_scores` | unclustered: `I - H_i` with `H_i = D_i G^-1 A_i'/n` (T x T) is upper triangular, so its inverse root comes from the triangular square-root recurrence, vectorized over units. Then `IC*_i = G^-1 A_i'(I - H_i)^{-1/2} r_i`, which equals the P x P form (checked to 2e-13, `pilot/p2.py`). Clustered: the P x P form with a batched Denman-Beavers iteration. Never an eigendecomposition: `M_i` near 0 is close to defective |
+| `S:709-752` `_Solution`, `_solve` | add the corrected `reported_curve`, `reported_mu0_curve`; `psi_curve` and `mu0_curve` stay pure. `_solve` takes the cluster codes |
+| new `_leverage_root` beside `_scores` | unclustered: `I - H_i` with `H_i = D_i G^-1 A_i'/n` (T x T) is upper triangular, so its inverse root comes from the triangular square-root recurrence, vectorized over units. Then `IC*_i = G^-1 A_i'(I - H_i)^{-1/2} r_i`, which equals the P x P form (checked to 2e-13, `pilot/p2.py`). Clustered: the P x P form with a batched Denman-Beavers iteration, then the row-share factor of section 2, from `_centring_shares(cluster, None, J)`. Never an eigendecomposition: `M_i` near 0 is close to defective |
 | exact zeros | the df rule counts rows whose curve is exactly 0 (`influence.py` `_carrying_curve`). Correct the residuals, then apply the same `solve` as `S:747`, so a zero stays an exact zero |
-| `S:720-734`, `S:770-789`, `S:2619-2690` | the reference mean, levels, contrasts and blips read `reported_curve` |
+| `S:720-734`, `S:770-789`, `S:2619-2690` | the reported reference mean, levels, contrasts and blips read the corrected curves. `_level_curve` takes the curves as arguments, so tests can build the pure level curve |
+| `S:4169-4413` `check_model` | reads the pure curves of both fits, rebuilt from `psi_curve` and the pure `mu0` and level curves, which each `StructuralRepeat` keeps for the contrasts. Correcting one side adds a spurious 0.3% to 0.9% of variance to a difference that can be exactly zero, far above `RANK_FLOOR` |
+| `assessment.py:695` | the support redirect also names `limiting_cell` |
 | `StructuralRepeat.psi_curve`, `StructuralNestedMeanResult.psi_curve` (`S:1019`, `S:3789`) | stay the pure curve; `_median_coefficients` (`S:1124-1156`) reads the draws' `psi_curve`, not `estimate.influence_curve`. The docstrings say which is which |
 | `S:955-1016` `StructuralDiagnostics` | add `limiting_cell`: per discrete node with a cell table, the information `k_eff`, the cell text, the level and reference, the rows at the thinner level, and a mapping from estimate name to the share of its variance that those rows hold; and `largest_share`, the largest eigenvalue of any `M_i` per node. `_combined_diagnostics` (`S:1093`) keeps the draw with the largest shares |
 | new `_warn_thin_cell` beside `S:3656` | when `k_eff < THIN_CELL_INFORMATION = 10`, one `PositivityWarning` (text below). `_cell_measure` already returns the cell and level (`S:3204`) |
-| `S:2597-2617` `_check_positivity` | refuse a unit whose `M_i` has an eigenvalue above `1 - 1e-8`, with the text "one row (cluster) alone identifies the blip at node t" |
+| `S:2597-2617` `_check_positivity` | refuse a unit whose `M_i` has an eigenvalue above `1 - 1e-8`, as `DataError`, code `invalid_declaration`, text "one row (cluster) alone identifies a blip coefficient at node t, so its interval has no residual to read" |
 | `_record_summary.py`, `_structural_summary.py`, `_structural_memory.py` | print the limiting cell; count the new arrays |
 
 Warning text: "at node 2 (A2), only 6 rows with A1 = 1 take level 0, about 6.0 rows' worth of
@@ -122,7 +155,19 @@ the regimen contrast is not; with A2 = 1 rare it is the reverse (pilot).
 - Mutations that must fail: no correction; M_i transposed; the later node's leverage dropped (the
   first blip on the rare-A2 = 0 law sees it, a one-node law cannot); a row matrix in place of the
   cluster's.
-- W2 (EconML covariance) and W3 (derivative in the weights) read `psi_curve`, and stay exact.
+- Clustered: the expected reported variance equals `sum_g V_g` on equal and unequal clusters and on a
+  thin clustered cell; dropping the factor fails on the unequal ones; variance, covariance and band
+  terms agree.
+- Weighted thin cell: the expected variance rises toward the truth and is pinned at its computed
+  value, so the stated shortfall stays visible.
+- W2 (EconML covariance) reads reported covariances today (`test_structural_econml_parity.py:102-105,
+  173, 201`) and would fail: rebuild it from the pure curves. EconML parity then covers the
+  uncorrected sandwich, and the docs say so. W3 (derivative in the weights) keeps reading the pure
+  `psi_curve`, `mu0_curve` and level curve. W8 (`the_variance_sums_the_curve_within_a_cluster`)
+  asserts equal curves with and without `id=`; assert it on the pure curve. Keep M6's mutated source
+  line in step.
+- The new refusal: one row, and one cluster, that alone carries a feature.
+- `check_model` returns today's statistic bit for bit.
 - `contrast()` of blips equals the reported regimen contrast; `covariance()` diagonal equals the
   reported variances; bands and `check_model` read the corrected curves.
 - A constant-weight rescale and a relabelling of folds change nothing. A zero-weight row is inert.
@@ -145,20 +190,33 @@ audit's or the pilot's.
 
 - **Gates, fixed now.** First four cells: the exact 99% coverage interval lies inside
   [0.94, 0.97] (dense: [0.935, 0.965]), and the 99% bootstrap interval of the root-mean-square SE
-  ratio lies inside [0.93, 1.07]. `bands`: the cell-floor rule (exact 99% interval inside
-  [0.92, 0.98]) and the same SE-ratio gate.
+  ratio lies inside [0.93, 1.07]. `bands`, GLM arm: the cell-floor rule (exact 99% interval inside
+  [0.92, 0.98]) and the same SE-ratio gate. `bands`, spline arm: reported, not gated, because its
+  shortfall is learner error (projected ratio 0.952 against 1.007 with the GLM on the same draws).
+- **Reported cells.** `weighted` (`rare0` with lognormal weights) and `clustered` (`rare0` in 200
+  clusters, equal and unequal), 10,000 kept fits each. They support the limits of `G42.weighted` and
+  `G42.clustered`; no claim of nominal coverage rests on them.
 - **Mutation, paired on the same fits.** The uncorrected curve must fail the coverage gate in
   `rare0`, `rare1` and `r04b`.
 - **Dense guard.** The corrected width over the uncorrected is below 1.005 on average, and no dense
   fit warns.
 - **Reported apart from coverage.** Attempts; refusals by kind (missing level, floor, training
-  fold, learner separation); warnings; issuance, with the tail mass P(K >= 6); each with its Monte
-  Carlo error.
-- **Size.** At true coverage 0.947, R = 30,000 kept fits put the 99% interval above 0.94 with
-  probability above 0.995 per target; the uncorrected 0.932 passes with probability below 1e-6. The
-  design test computes the joint pass probability, which must reach 0.90. Pilot rate: about 14 fits a
-  second on 4 cores. `rare1` loses about 60% of attempts to learner separation, so it needs about
-  75,000 attempts. Budget: about 15 CPU-hours for the first four cells, about 10 for `bands`.
+  fold, learner separation); withheld intervals, zero or not; warnings; issuance, with the tail mass
+  P(K >= 6); each with its Monte Carlo error. Every cell also reports `ey_reference` and both levels.
+  `rare1` coverage is conditional on a fit that returns, and says so.
+- **Size.** Kept fits: 60,000 in each of `rare0`, `rare1` and `r04b`; 20,000 in `dense`; 6,000 in
+  each of the 12 GLM `bands` cells and 2,400 in each spline cell. For the six rare targets the joint
+  coverage pass probability at R = 60,000 is 0.927 at the pilot's pooled values (lowest 0.9439) and
+  0.978 if every target covers 0.945; the uncorrected 0.937 passes one target with probability 1e-8
+  (`pilot/size.py`). At 30,000 it is 0.54, and widening the gate would let the uncorrected interval
+  through. The pilot is too small to settle this: averaged over its own error the joint value is
+  0.45. So a second excluded pilot of 20,000 kept fits per rare cell runs first. The declaration then
+  sets R as the smallest multiple of 10,000, at least 60,000, whose joint pass probability over
+  **all** gated cells, `dense` and `bands` included, is at least 0.90 at the pooled pilot values. If a
+  target's pooled 99% interval lies wholly below 0.945, stop: that is a finding about the correction,
+  and the plan returns to review.
+- **Budget.** About 14 fits a second on 4 cores. `rare1` returns 39% of attempts, so 60,000 fits take
+  about 154,000. Second pilot about 7 CPU-hours, main cells about 24, `bands` about 9.
 - **Red reading.** A coverage red with a passing SE ratio points at the reference df or the skew
   term; a red SE ratio points at the correction or at nuisance error. Neither moves a threshold.
 - **Comparator.** None: EconML ships the uncorrected sandwich. The in-sample one-node HC2 identity
@@ -168,17 +226,22 @@ audit's or the pilot's.
 
 | study | call | reason |
 | --- | --- | --- |
-| `structural-nested-mean`, `structural-nested-mean-repeated` | stands | the variance rises by about P/n (under 0.5% at n = 2,000), and by about P/200 on the 200-cluster law; SE ratios read 0.947 to 1.046 |
-| `snmm_cell_floor`, `snmm_few_folds` (decision studies) | stands | on one-split arms thin-cell coverage rises toward 0.95. The risk is over-coverage on `spline_k2_r11`, which already reads 0.972 (99% upper end 0.977) in [10, 20), and a 3% to 4% wider SE could push that upper end past the study's 0.98. The probe before the ledger row reads that arm on its three highest cells (r04, complement and product, n = 500), paired. A projected failure changes the call: the repeated route is then conservative, which its page already says, and open question 2 is decided on it |
+| `structural-nested-mean`, `structural-nested-mean-repeated` | stands | the variance rises by about P/n (under 0.5% at n = 2,000), and by about P/200 on the 200-cluster law; the committed `cleverly` rows of its evidence page read SE ratios of 0.947 to 1.046, far from the gate edges at this shift |
+| `refuter_calibration_longitudinal` (cell SN1) | stands | dense, so the SE moves by about P/2n; paired probe of SN1's subset rule (14 of 200 against a limit of 17) |
+| `blip_projection` (`snm_s`, `snm_p0`) | stands | descriptive rows, dense |
+| `snmm_cell_floor`, `snmm_few_folds` (decision studies) | stands | one-split thin-cell coverage rises toward 0.95. `spline_k2_r11` already reads 0.972; projected 99% upper ends reach 0.983, and the study's own declared reading above 0.98 is then `conservative` when the width ratio is at most 1.10, not a failure. A paired probe reads that arm in [5, 10) and [10, 20) |
 
-Each gets its `recorded-before.md` row and note.
+The registered studies get a `recorded-before.md` row and note (`structural_nested_mean_study`
+extends its row). The two decision studies have no `manifest.json`, so their note goes on the docs
+page beside their results.
 
 ## 6. Plots and assessment
 
 No new estimator, engine, target, option, result class, method, estimand or support-key value. Every
 plot and every refutation, validation and sensitivity answer is unchanged: they read the estimate's
-interval, or refit through the same path. `check_model` reads the corrected structural curve. Only
-the summary and `structural_diagnostics` gain a line, and the summary snapshot tests move.
+interval, or refit through the same path. `check_model` keeps
+reading the pure curves, so its published size table stands. The support redirect, the summary and
+`structural_diagnostics` gain the limiting cell, and the summary snapshot tests move.
 
 ## 7. Docs
 
@@ -187,7 +250,11 @@ the summary and `structural_diagnostics` gain a line, and the summary snapshot t
 nominal coverage, and what the new gate is); the method-evidence page and grid row of the new study;
 `evidence.md`; `longitudinal-estimators.md`; the G42 `limits` in `_support_rows.py` (measured
 near-floor coverage, and that a warning names thin cells); the class docstring (`positivity_margin`,
-Notes); `recorded-before.md`; changelog of the next release. Run `python -m tests.docs_impact`.
+Notes); the refusal table; the Memory section and its constants; the EconML parity README; the
+`refuter-calibration-longitudinal` and `blip-projection` evidence pages;
+`docs/examples/model-based-over-time.ipynb` and its `tutorial_semantics` module (printed intervals
+move: run its slow cells); the summary fixtures; `recorded-before.md`; changelog of the next release. The page's "Sources" table cites Bell and McCaffrey for the model
+check; do not extend that citation to this correction. Run `python -m tests.docs_impact`.
 
 ## 8. Order of work
 
@@ -199,14 +266,12 @@ release PR is in. The change does not differ by interpreter; no `full-ci` label.
 X151's screen lists X231 as moving `structural-nested-mean*` if intervals change. Section 5 answers
 it: they stand.
 
-## 9. Open questions
+## 9. Decisions on the open questions (review 1 agrees)
 
-1. **Binary outcomes.** An unclustered SNMM of a binary outcome reads the normal reference, not the
-   skew-t (`influence.py`, `effective_df`), so near the floor it would still under-cover. No G42 row
-   covers a binary outcome, so it reads `experimental`. Recommended: set `curve_t_reference=True`
-   for these estimates in this row, after a probe confirms the shortfall, and check that the bands
-   still form (`has_t_reference` reads `reference_df` only).
-2. **Repeated splits.** Each split's curve is corrected before the median rule. Recommended: yes;
-   the bias is a property of each split's variance.
-3. **Dose nodes.** The correction applies; no study measures a dose node under weak positivity, and
-   the docs say so already. Recommended: apply it, add `largest_share` to the diagnostics, no claim.
+1. **Binary outcomes.** An unclustered SNMM of a binary outcome reads the normal reference, so near
+   the floor it may still under-cover. It reads `experimental`. Set `curve_t_reference=True` for these
+   estimates if a paired probe (4,000 fits) shows a shortfall after the correction, only on interval
+   scales that read it, with a test that the bands still form. No calibration claim.
+2. **Repeated splits.** Each split's curve is corrected before the median rule: the bias sits in each
+   split's variance. The route is described as conservative.
+3. **Dose nodes.** The correction applies and `largest_share` is reported. No calibration claim.

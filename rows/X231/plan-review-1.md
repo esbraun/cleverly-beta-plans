@@ -155,3 +155,23 @@ Run in `/tmp/x231-review` with the repo venv and one BLAS thread. Each script pr
 | `pytest -n 2` on ten structural and SNMM test files, unpatched | `585 passed` in 549 s, over the 5-minute limit |
 
 `bands.py` and `k2r11.py` are projections: they widen each committed interval by `(1 - 1/k_eff)^{-1/2}`. That is right for one thin level (r04, complement, product) and too much for the balanced law.
+
+## Remediation (plan rev 2, 2026-12-22)
+
+All adopted, none rejected.
+
+| finding | section changed |
+| --- | --- |
+| B1 | 2 (clusters: a factor that cancels the row-share jackknife, with measured table), 3, 4. The factor option was chosen over a plain sum because variance, covariance and bands then need no second rule |
+| B2 | 2 (exact case stated, two remaining cases quantified), 4, limits of `G42.weighted` |
+| M1 | 5: R = 60,000, a second excluded pilot, and a stop rule |
+| M2 | 5: GLM arm gated, spline reported, R stated, `bands` in the joint probability |
+| M3 | 3, 4 |
+| M4, m3, m4 | 5, study table |
+| M5 | 5, reported weighted and clustered cells |
+| m1, m5 | 1 |
+| m2 | 3, 4, 6 |
+| m6 | 2, 5 |
+| m7, m8 | 3, 6, 7 |
+| m9 | 5 |
+| nits | 1, 5 |
