@@ -28,7 +28,12 @@
   remediated; head `f79df70c`; plan rev 7.6. The pilots stay at `68f4c4af` (their fits are the same).
 - Record machinery (m8) done and merged into `claude/x54-l23-code`, head `b47e41b4`. All runners of a
   study need one commit and one set of library versions: the combine refuses a mix.
-- Next: read the pilots when the runners report; declare; property brief.
+- **S-l2 pilot read** (plan rev 7.7, `diag/l23-read/`). It returned to review on cost; the answer is
+  5.8's deferred cells. cleverly-tmle head `42b62b94` (`--only DESIGN:SIZES` on the pilot command).
+  S-l3's last pilot runner (D) ends about 00:30 UTC on 12-23.
+- Next: the S-l2 step pilot (`pilot-l2-step-brief.md`, two runners); Opus review of rev 7.7; code for
+  deferred cells (gates column, driver, record) and for the step cells (code review M2); read the
+  S-l3 pilot, and its step pilot if a key misses a size law; declare; property brief.
 - Open decisions: none.
 
 One dated entry per step, newest last.
