@@ -1,6 +1,6 @@
 # X238 plan: qualify clustered intervals for a population of clusters
 
-Rev 3, 2026-12-22
+Rev 4, 2026-12-22
 
 Code is cited at cleverly-tmle main `4940e26b`. The finding is EFA-055 ([scope](scope.md)).
 
@@ -132,7 +132,8 @@ practically the cluster count. With 26 clusters assigned whole it is 13, and `p*
 | `src/cleverly/_support.py:380-387` | `combine_support` restores the text when the new estimate has an interval, its row is clustered and its parents were point-only. The text joins the returned record's `reason`, before the rate sentence. It never enters the local `reasons` list, whose entries make a record experimental |
 | `src/cleverly/effect_curves.py:1278-1292` | `_score_support` takes whether the fit is clustered and adds the text: `score_assessment` builds its record outside `support_for`. The implementer checks `targeting_curves` and every other `Support(` constructor that a clustered fit reaches |
 | `src/cleverly/inference/cluster.py` | `sampled_clusters(cluster, weights, rows, arms)`, the `J` of section 2, separate from the Kish record: `fit_effective_clusters` takes the smallest value over every arm and stratum, which is not one estimate's count. `absent_cluster_share(n_clusters, level=0.05)`, which refuses `J < 1` and a level outside (0, 1) |
-| `src/cleverly/inference/influence.py:775-812`, `:2054` | `ClusterReference` calls the helper for each estimate, with that estimate's stratum rows (`_rows(name)`) and the arms it reads: one for `ey1` or `ey0`, two for a pairwise contrast, all for a natural-course or working-model estimate, none for a continuous treatment, and the follow indicators (`_follow_arms`) for a regimen. `ParameterEstimate.sampled_clusters: int \| None` holds it. A derived estimate takes the smallest of its inputs. `None` prints the condition without a number |
+| `src/cleverly/inference/influence.py:775-812`, `:2054` | `ClusterReference` calls the helper for each estimate, with that estimate's stratum rows (`_rows(name)`) and the arms it reads: one for `ey1` or `ey0`, two for a pairwise contrast, all for a natural-course or working-model estimate, none for a continuous treatment, and the follow indicators (`_follow_arms`) for a regimen. `ParameterEstimate.sampled_clusters: int \| None` holds it. A derived estimate takes the smallest of its inputs. `None` prints the condition without a number. The arms for this count live in their own mapping, never in `arms_of`: `effective()` and `reference_df` read that one (`:798`), so using it would move the df and the interval. The helper tells "no arms by design" (a continuous treatment: count every positive-mass cluster) from "arms not known" (`None`) |
+| `longitudinal/estimator.py:6097`, `:6625`, `structural.py:2686`, `blip.py:1604`, `effect_curves.py:2220`, and point regimes | these callers pass no arms today. `:6097` calls `_follow_arms`. Each other one supplies its arms or passes "arms not known", so no note counts every cluster when only some carry the arm |
 | `src/cleverly/_summary/_estimates.py:409-452`, `_summary/vocabulary.py` | a note `cluster_population`, separate from `outcome_assumption`, grouped by `sampled_clusters` |
 | `src/cleverly/inference/_summaries.py:211-249` | the marks become "binary only", "rare costs" and "see cluster note", and these condition marks are dropped before the interval is. The `experimental` mark is never dropped. The condition stays in `support.reason` and the summary |
 | `src/cleverly/inference/_summaries.py:555`, `:687`, `sensitivity/_summaries.py:1012` | the band, bootstrap and E-value summaries print the cluster text under `cluster_population`, not `outcome_assumption` |
@@ -171,7 +172,7 @@ clusters that follow the regimen".
 `CLUSTER_ROWS` limit of 18 on `T11.in_sample`, `T11.stacked` and `T12`, the largest cluster their
 licensing cells drew. `test_cluster_limits.py` recomputes it. The card names a mean of 18 rows, and this
 reading is stricter, so it is confirmed with Eric if he picks that option. The switch also changes the
-labels of every study cell to experimental, so the dispositions become "experimental", the supported
+labels of every study cell to experimental, so the dispositions become "experimental" (with the row shortfall or `NO_SHORTFALL` entries that needs), the supported
 counts in `composition.csv` and the row limits change, and tests that pin a supported label above
 18 rows move. The condition, the note with `{X}`, the study's laws, gates and replications do not
 change. The switch costs no rerun: labels are recomputed from the design.
@@ -196,7 +197,9 @@ New `tests/unit/test_cluster_population.py`, plus updates to the pinned texts in
 - **The count.** 26 clusters with 6 at zero weight read 20. Strata of 10 and 30 read 10 and 30, each on
   its own estimate, and 40 on the pooled one. With 8 clusters treated whole and 32 control, `ey1` and
   `ate` read 8 and `ey0` reads 32. A pairwise contrast of three arms ignores the third. A regimen
-  few clusters follow reads those.
+  few clusters follow reads those. A caller that passes no arms prints no number.
+- **The interval does not move.** On the 8 and 32 example, `reference_df`, status and `ci` of `ate`, `ey1` and
+  `ey0` equal those of `4940e26b`. The mutation that puts the arms in `arms_of` fails it.
 - **The number.** `absent_cluster_share` against `(1-p)^J = level` and against simulated absence. The
   note always holds "This is not a safe limit".
 - **Surfaces.** One fit each for in-sample, stacked, fold-evaluated and `LTMLE`: the condition appears
@@ -252,12 +255,14 @@ reading holds only if
 - the upper end of the cell's 99% SE-ratio interval is at least 1, so a standard error that is too small
   is a defect suspect and not this shortfall,
 - the coverage is not below the pilots' 99% predictive interval in the table, so a red far deeper than
-  predicted is a suspect (a .005 chance per cell when nothing is wrong, about .05 over the red cells),
+  predicted is a suspect (a .005 chance per cell when nothing is wrong, about .04 over the eight declared red),
 - the bias clause and both control clauses pass on the same cell, and
 - the common and constant cells of the same sizes, count and splitting pass.
 
-The design test applies the reading to a simulation with every standard error multiplied by .9, at 26
-equal and 52 unequal clusters. Without the SE clause the reading holds there. With it, it must fail.
+The design test applies the reading to simulations at 26 equal and 52 unequal clusters. It holds with
+the right standard error, and fails with every standard error multiplied by .9. The SE clause is also
+asserted alone, on `ate` at 52 unequal clusters with standard errors multiplied by .95, which no other
+clause catches.
 
 A cell marked "not predictable" takes the same reading if it is red. Any other red, a rare cell marked
 "green" included, is a defect suspect, and nothing is registered until it is diagnosed. No cell is
