@@ -86,3 +86,16 @@ check.
 | 5 | yes | section 4, test 1, the nonzero seed |
 | 6 | yes | section 3 |
 | 7 | no action | as the review says |
+
+## Review 2
+
+**Verdict: implement.** Rev 2, `0e98f840..af0c80b89`. Counts: blocker 0, major 0, minor 1, nit 0.
+
+Findings 1 to 6 are fixed where the remediation table says, and finding 7 needs no action. The new
+section 4 is sound: each of A, B and C has a test that fails without it (run on `304cd32d`, with the
+defect in its test file repaired in scratch), and the X160-F1 bounds are unchanged.
+
+1. **Minor. "Seeded learner" is not the whole condition.** Sections 1 and 7 limit the promise to a
+   seeded learner. The default `TMLE` cross-fits with `random_state=None`, so its fold split also
+   changes on every call. *Fix:* name the estimator's `random_state` beside the learner's seed. The
+   docs took the wording over: see finding 3 of [impl-review.md](impl-review.md).

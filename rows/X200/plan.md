@@ -1,6 +1,6 @@
 # X200 plan: exposure ranking free of the listing order
 
-Rev 2, 2026-12-22
+Rev 3, 2026-12-22
 
 Code is cited at cleverly-tmle `4b1b2f40`. Finding: EFA-017 (S3), [scope.md](scope.md).
 
@@ -39,7 +39,7 @@ there. The adjustment sets, as sets, are the same. `facts.candidates`, `fits`, t
 the header facts of the first fit keep the listing order: they report what was run, not a ranking.
 
 **Out of scope.** Invariance to the order of `covariates=`, to renaming a column, or to an
-unseeded learner. No refusal is added.
+unseeded learner or fold split. No refusal is added.
 
 ## 2. Theory
 
@@ -114,7 +114,7 @@ candidate's stored fit and adjustment set, which hold the same names. All unchan
 
 ## 7. Docs
 
-- `docs/user-guide/rank-exposures.md`: what the order promise covers (a seeded learner), and the
+- `docs/user-guide/rank-exposures.md`: what the order promise covers (seeded learners and a seeded fold split), and the
   order of the added columns and of tied rows.
 - `docs/technical-reference/validation-methods.md`, "Exposure ranking": the same, for the
   whole call and not only the draws.
