@@ -21,6 +21,9 @@ variance moved.
 - The calibration is the cause. On 40 refitted draws of each study
   (`../X151/fixes/regen/registration/isolate_*.py`) the fit with the calibration off returns the
   old standard error to 0.1%, and with it on the new one exactly.
+- The excess shrinks with n. At n = 4,000, with 5,000 fresh draws under the study's own red-cell
+  policy, the two `binary_unbalanced` ATC bounds read 1.017 and 1.016 and pass (cleverly-tmle
+  `tests/diagnostics/x26_red_cells/binary_unbalanced-rerun-reading.csv`).
 - Likely mechanism, not checked: a pooled block holds as few as 20 arm rows, and the mean of
   `1/ĝ` over noisy block rates is above `1/g`, by about `(1 - g)/20` in variance at that size.
 
