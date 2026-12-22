@@ -232,7 +232,7 @@ audit's or the pilot's.
   fit warns.
 - **Reported apart from coverage.** Attempts; refusals by kind (missing level, floor, training
   fold, learner separation); withheld intervals, zero or not; warnings; issuance, with the tail mass
-  P(K >= 6); each with its Monte Carlo error. Every cell also reports `ey_reference` and both levels.
+  P(K >= 6); each with its Monte Carlo error. Every cell but `bands` also reports `ey_reference` and both levels; a band reports its law's target alone, and the error of its treatment probabilities.
   `rare1` coverage is conditional on a fit that returns, and says so.
 - **Size.** Kept fits: 60,000 in each of `rare0`, `rare1` and `r04b`; 20,000 in `dense`; 10,000 in
   each of the 12 GLM `bands` cells and 2,400 in each spline cell. For the six rare targets the joint
@@ -249,6 +249,11 @@ audit's or the pilot's.
   values that gives R of about 70,000. Above R = 120,000 the plan returns to review. If a
   target's pooled 99% interval lies wholly below 0.945, stop: that is a finding about the correction,
   and the plan returns to review.
+- **Set by the declaration** ([size](study/size.txt), [bands](study/joint.txt), [review 1](design-review.md)).
+  R = 60,000 per rare law. The two `balanced` GLM bands take 40,000 kept fits: both their levels are thin,
+  so the correction widens by 1.03 and not by the 1.08 the projection above assumed, and the projected SE
+  ratio at n = 2,000 is 0.961. All gated cells pass together with probability above 0.999 at the projected
+  values, and 0.98 averaged over the projection's own error. A spline band draws the samples of its GLM band.
 - **Budget.** About 14 fits a second on 4 cores. `rare1` returns 39% of attempts, so 60,000 fits take
   about 154,000. Second pilot about 7 CPU-hours, main cells about 28 at R = 70,000, `bands` about 12.
 - **Red reading.** A coverage red with a passing SE ratio points at the reference df or the skew
