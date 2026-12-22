@@ -60,3 +60,12 @@ Summary output in file order
 - Correctly specified and shrunken control gave 0.949 and 0.82025. Both used 4000 and passed their respective criteria.
 - Grid sizes [7, 31, 320].
 - ey_policy[n], ey_policy[a] and ate_policy[a vs n] each returned experimental, supported, True.
+
+## Rev 2 remediation
+
+| Finding | Decision | Plan sections changed | Reason for rejection |
+| --- | --- | --- | --- |
+| 1 | Adopted | §§1, 3–4, 7–8. Verify fit-time maps on both grids and test replay substitutions and valid reversals. | — |
+| 2 | Adopted | §4. Separate cap 3 map failures from cap 5 stacked grid checks. | — |
+| 3 | Adopted | §4. Check oracle edge counts and require refinement at 20. | — |
+| 4 | Adopted | §§0, 3. Correct control and nearest-row locators. | — |
