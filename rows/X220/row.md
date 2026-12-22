@@ -2,9 +2,9 @@
 order: 203
 priority: S1
 title: [Match restricted mean support to the requested horizon](scope.md)
-status: S1 EFA-037 merged, main verification pending
+status: Closed EFA-037 in cleverly-tmle #1253
 owner: Codex audit/x220
-next: Verify main run 51044813705 before archival.
+next: None. Acceptance verified.
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: Verify main run 51044813705 before archival.
 - 2026-12-22 After #1249 merged, X220 synced without conflicts and passed targeted checks. Library [#1253](https://github.com/esbraun/cleverly-tmle/pull/1253) is in CI.
 - 2026-12-22 CI found the missing treatment-level reader entry. Independent review cleared the exact pin and four direct policy controls in 51b9faddf9a.
 - 2026-12-22 [Library #1253](https://github.com/esbraun/cleverly-tmle/pull/1253) merged as 9da9cde1316 after all three workflows passed on 51b9faddf9a. The 1,807 mixed-node, restricted mean, sweep and plot checks passed together. Post-merge verification confirmed unchanged estimates and intervals on the seed 191214 fit. Only the visit-5 contrast retained G14.survival. The visit-4 contrast and both single-arm reads were experimental. All 15 unweighted risk and band records were unchanged. No study result changed or required a rerun.
+- 2026-12-22 Closed after [main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51044813705) passed on 9da9cde1316. The reviewed and merged trees are identical. No open findings or jobs.

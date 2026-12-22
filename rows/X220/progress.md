@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Library #1253 merged at 9da9cde1316. The reviewed and merged trees match. Post-merge probe passed.
+- State: Library #1253 merged at 9da9cde1316. The reviewed and merged trees match. Post-merge probe and main CI passed.
 - Branches: Library `audit/x220` @ 51b9faddf9a (merged), plans `audit/x220-archive` based on 752e19914c70.
 - Open PRs: none for the library row.
-- Running jobs: [main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51044813705).
+- Running jobs: none. Passed [main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51044813705).
 - Open decisions: none.
-- Next step: Check the main run and close X220 through the archival PR.
+- Next step: Archive X220. No open findings.
 
 ## Reproduction on 2026-12-22
 
