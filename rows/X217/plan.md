@@ -1,5 +1,5 @@
 # X217 Check relative effects with per-arm outcome models
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 ## 0. Sources read
 
@@ -75,8 +75,13 @@ Paths in this section are under `src/cleverly/`.
 
 1. In `_support_rows.py:4496–4544` narrow all four T53 rows to P1 only.
    Keep IDs, options, matching axes, point and Wald kinds. Give each row
-   only its own positive calibration cell, with the treatment-correct LB
-   robustness cell only on in_sample.binary. State the target and mode in
+   its own positive ATE calibration cell. Only T53.in_sample.binary also
+   cites `double_robustness/treatment_correct` for ATE and the primary
+   truth rows `ey1` and `ey0` for the means. LB is the study’s sole primary
+   scenario (`canonical_option_outcome_by_arm.py:57–63,91`). Cite each
+   mean by estimand name as the registry resolves scenario and estimand
+   separately (`tests/unit/test_support_row_citations.py:27–39`).
+   State the target and mode in
    limits, retaining the pooled caveat and exact witness. Preserve the
    row builder rule at lines 214–216. Removing P2 removes its automatic
    derived grant. Leave T54, pooled rows, projections and T59 alone.
@@ -132,7 +137,10 @@ No exclusion or lower threshold.
   support with no derived license. Check the original parents after each
   operation. Test assembled reasons and outcome text once. Exercise pooled
   T01 as a control. Pin all four T53 keys, exact cells, kinds and stacked
-  restrictions so reconnecting P2, restoring derived alone or dropping
+  restrictions. Require exactly `interval_calibration/in_sample_binary__correctly_specified`,
+  `double_robustness/treatment_correct`, `ey1` and `ey0` on T53.in_sample.binary.
+  Exclude both mean citations from the other three rows. Check that
+  reconnecting P2, restoring derived alone or dropping
   the name check each fails independently.
 - Keep the exact-law wrong-mechanism witness, pooled discrepancy, deliberate
   mutations and arm-training spy at lines 138–252 and the four-site training
