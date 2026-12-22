@@ -2,20 +2,20 @@
 
 ## Current state
 
-- **State:** implementation phase done. The correction, the thin-cell warning and diagnostics, the
-  memory refit, the docs, the tutorial and the ledger rows are on the branch, and two implementation
-  reviews are resolved ([1](implementation-review-1.md), [2](implementation-review-2.md)). The
-  studies phase waits on the second excluded pilot.
-- **Branches:** cleverly-tmle `claude/project-thread-6hjp2d` @ 27ca206ba3f7ecee22fe46bf3535c0487090c3c2.
-- **Open PRs:** none in cleverly-tmle. Do not open one until the coordinator says the 0.2.12 release PR
-  is in and the study has passed. The draft body is [pr-body.md](pr-body.md).
-- **Running jobs:** the second pilot, once the coordinator starts it from
-  [pilot2/brief.md](pilot2/brief.md): one cloud runner, about 7 CPU-hours, checkpoints on plans branch
-  `claude/x231-pilot2`. Scratch: the runner's own, named in the brief.
+- **State:** studies phase. The implementation is done and reviewed twice. `snmm-near-floor` is declared, its
+  driver smoked end to end, and its design reviewed twice ([1](design-review.md), [2](design-review-2.md)):
+  no blocker, and the second review found nothing to fix before the run.
+- **Branches:** cleverly-tmle `claude/project-thread-n14xya` @ `2ab5edb8`, which holds `claude/project-thread-6hjp2d` @ 27ca206b
+  and main at 0.2.12.
+- **Open PRs:** none in cleverly-tmle. Open one once the study has passed. The draft body is [pr-body.md](pr-body.md).
+- **Running jobs:** the declared run, about 4 hours on one 4-core cloud runner ([brief](study/brief.md)). Results go
+  to cleverly-tmle `claude/x231-near-floor`, checkpoints to plans `claude/x231-near-floor-ckpt`. The second
+  pilot's rows stay on plans `claude/x231-pilot2` @ `87f3c7ba`.
 - **Open decisions:** none waiting on Eric.
-- **Next step:** read `summary.txt` of the pilot. Set R by plan section 5 (stop if a target's pooled 99%
-  interval lies wholly below 0.945), declare `snmm-near-floor`, have its design reviewed, then write the
-  runner brief (about 40 CPU-hours).
+- **Next step:** when the runner reports, read `gates.csv` against the red reading in the study module's docstring.
+  Then merge the results branch, register the study (registry, descriptions, document, evidence page, grid,
+  support-row limits, `recorded-before.md`), re-execute `docs/examples/model-based-over-time.ipynb` (its outputs
+  still name 0.2.11), and open the PR.
 
 ## For the PR
 
@@ -38,6 +38,10 @@
   ([probe/results.md](probe/results.md)). Binary outcomes needed the t reference.
 - 2026-12-22: Implementation review 1: 0 blockers, 4 majors, all fixed; the weighted whole-fit mutation
   (G1) fails as it must. Review 2, on the fixes: 0 blockers, 0 majors, 5 minors, all fixed.
+- 2026-12-22: Second pilot, 20,000 kept fits per rare law at `27ca206b`: gated coverage 0.9483 to 0.9503, SE
+  ratios 0.994 to 1.010 corrected against 0.913 to 0.928 first-order.
+- 2026-12-22: Study declared. R = 60,000 per rare law, 40,000 for the two `balanced` GLM bands. Design review 1:
+  0 blockers, 2 should-fix, both fixed; review 2: none.
 
 ## Traps
 
