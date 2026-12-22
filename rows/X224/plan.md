@@ -1,6 +1,6 @@
 # X224 plan: mediation support reads the confounder design
 
-Rev 1, 2026-12-22. Code at cleverly-tmle `4940e26b`.
+Rev 2, 2026-12-22. Code at cleverly-tmle `4940e26b`.
 
 ## 0. Sources read
 
@@ -33,14 +33,15 @@ The evidence table reads whether the design declares Z. What each static law mea
 Labels that change, all `supported` to `experimental`:
 
 1. `ide_rr`, `iie_rr`, `ite_rr` with no Z, a binary outcome;
-2. `result.ratio()` of two blocks of such a fit, on either fit scale, and `ratio_contrast` and
-   `smooth_contrast` of those blocks (through `Support.derives`);
+2. `result.ratio()` of two blocks of such a fit, on either fit scale, and `ratio_contrast` of those
+   blocks (through `Support.derives`);
 3. every estimate of an interventional fit with no Z and a continuous outcome.
 
 Labels that stay: everything with Z; interventional blocks and differences with no Z and a binary
 outcome (law S0 ran this computation: without Z the two functionals share every nuisance fit, tilt
 and influence curve, and differ only in the causal reading); natural and incremental labels
-(`mediation-incremental` ran S and S0).
+(`mediation-incremental` ran S and S0). `smooth_contrast` and `result.contrast()` read
+`experimental` on every mediation fit, before and after.
 
 No estimate, standard error, interval, influence curve, name or refusal changes.
 
@@ -66,32 +67,41 @@ linear-remainder question does not arise. No label reads a learner (nuisance sta
   omit the design. Reasons:
   - no entry: "No registered study measures {functional} mediation effects of a {outcome} outcome
     {with|without} a mediator-outcome confounder yet."
-  - entry, unmeasured scale: "No registered study measures {functional} mediation effects on the
-    {scale} scale {with|without} a mediator-outcome confounder: the study's laws of that design
-    have no {scale} calibration row."
-  - For an unmeasured configuration only the first reason is given on the difference scale; on the
-    ratio scale both are.
+  - scale not in the entry, or no entry and the ratio scale: "No registered study measures
+    {functional} mediation effects of a {outcome} outcome on the {scale} scale {with|without} a
+    mediator-outcome confounder: no registered law of that configuration has a {scale} calibration
+    row." It names the outcome, because law S has ratio rows for a binary outcome only.
+  - With no entry the difference scale gives the first sentence alone, and the ratio scale both.
   - `derives=("risk ratio",)` only when the entry's scales hold `ratio`.
 - `_result` (:1411-1440) passes `confounder=data.has_confounder`.
 - `MediationResult.ratio` (:584-608) looks the same entry up with `self.data.has_confounder` and
-  uses the same scale reason, from one shared helper. The odds-ratio branch stays first.
+  adds the scale sentence only, from one shared helper: the blocks already carry the configuration
+  sentence. The odds-ratio branch stays first. The continuous-outcome branch (:601-607) goes, since
+  the table covers it.
 - Module docstring (:36-41), comments and the `ratio` docstring state the design.
 
 ## 4. Tests
 
 - `tests/unit/test_mediation_refusals.py`: `mediation_support` over the full grid
   functional x confounder x outcome x scale against a literal expected set, so any widened entry
-  fails; reason text for the two new gaps; existing callers pass `confounder=`.
-- A tie from table to study: the table's static entries, scale by scale, equal what
-  `mediation_static.CALIBRATION_LABELS` and the laws' `has_z` and `continuous` declare. Adding a
-  ratio entry with no calibration label fails. Place it with the existing registry tests that
-  already import study code, or in the tier list the module needs.
+  fails; reason text for the two new gaps. `:284` checks a two-part key, which would pass for any
+  table: check `("natural", False, "continuous")`. `:303` here and `test_mediation_result.py:143`
+  pin the old wording; both take the new one, which keeps the phrase "ratio calibration row".
+- A tie from table to study in `tests/unit/test_mediation_registry.py`, both studies. The rule is
+  stated in the test: a law with Z licenses `interventional`; a law without Z licenses `natural` and
+  `interventional`, because the two fits are equal (the equality test below is the ground); each
+  incremental law licenses `incremental` at its `has_z`. The scales come from the calibration
+  labels. The table must equal the result.
 - `tests/unit/test_mediation_result.py`: one no-Z binary frame fitted as natural and as
   interventional on the ratio scale. All three ratios: equal estimate, standard error, interval and
   influence curve; both `experimental`. Blocks `supported` in both. The wrong-pairing control: the
   reversed order of the three ratios differs by more than 1e-5. `result.ratio()` on a
-  difference-scale interventional fit is `experimental` for each pair and its reciprocal, the
-  differences stay `supported`, and `ratio_contrast` and `smooth_contrast` agree.
+  difference-scale interventional fit is `experimental` for each pair and its reciprocal, and the
+  fit's own differences stay `supported`.
+- `tests/unit/test_support_reason_text.py`, `TestMediationDerived`: a no-Z interventional case in
+  `test_a_ratio_helper_agrees_with_the_result`. It checks that `result.ratio()` gives the scale
+  sentence once, not `NO_ROW_DERIVED_REASON`, with evidence `("X5",)`, and that `ratio_contrast`
+  reads `experimental`. The label alone cannot see a wrong design in `ratio`.
 - The measured Z case: the three ratios and `result.ratio()` stay `supported`.
 - Continuous outcome without Z: every interventional estimate `experimental`; with Z `supported`.
 - The route through `CausalStudy` with `InterventionalMediation(scale="ratio")` and no
@@ -99,7 +109,7 @@ linear-remainder question does not arise. No label reads a learner (nuisance sta
 - Mutation controls, run by hand and recorded in progress.md: pass `confounder=True` always in
   `_result`; the same in `ratio`; keep `derives` unconditional. Each must fail a test.
 - Other callers to update: `test_incremental_tilt_range_support.py`, `test_truncation_label.py`,
-  `test_support_reason_text.py`.
+  `test_support_reason_text.py`, and the doctest of `mediation_support`.
 
 ## 5. Studies
 
@@ -110,16 +120,20 @@ whose labels do not change.
 ## 6. Plots and assessment
 
 Unchanged: no new engine, target, option, result class or support-key value. Plots, summaries and
-assessments print the label an estimate carries and read neither table.
+assessments print the label an estimate carries and read neither table. A result saved before the
+fix keeps its old labels; the version warning on load covers it.
 
 ## 7. Docs
 
-- `docs/technical-reference/mediation.md`: status table (:17-24), support section (:372-391).
+- `docs/technical-reference/mediation.md`: a status row for the interventional effects without Z
+  (:17-24) that cites law S0 and the shared computation; the ratio row; the support table (:378-383)
+  split by Z; `MEDIATION_MEASURED_SCALES` (:376) and the `result.ratio()` rule (:385-392).
 - `docs/user-guide/mediation.md`: the label section (:168-185).
-- `docs/technical-reference/evidence.md`: the mediation table (:663-666).
+- `docs/technical-reference/evidence.md:663-666`: S0 for the interventional blocks and differences
+  without Z, and both gaps under "not covered".
 - `docs/technical-reference/natural-extension-verdicts.md` (aw), line 83.
-- `docs/technical-reference/method-evidence/mediation-effects.md`: the limitations, if a statement
-  there lets S's ratios cover a design without Z.
+- `docs/technical-reference/method-evidence/mediation-effects.md`: the Limits row that lists the
+  experimental configurations gains both.
 - `docs/roadmap.md` X5 part (b): add the interventional ratios without Z and the interventional
   effects of a bounded continuous outcome without Z.
 - Then `python -m tests.docs_impact --worktree`.
