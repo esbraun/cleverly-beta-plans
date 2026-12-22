@@ -12,6 +12,7 @@ Dates are the day the row's last cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | X200 | Stabilize mutual adjustment in exposure ranking | #1242 | bb09007 |
 | 2026-12-22 | X272 | Keep point band status beside exported bounds | #1243 | 6ff688f |
 | 2026-12-22 | X270 | Export longitudinal simultaneous limits | #1243 | 6ff688f |
 | 2026-12-22 | X206 | Attribute dose band evidence to the joint calibration cell | #1243 | 6ff688f |

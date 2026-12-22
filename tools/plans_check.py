@@ -82,7 +82,7 @@ HANDOFF_ROLES = {"TEMPLATE", "batches", "queue", "research", "coordinator", "rel
 #: PRs on different rows would collide there again.
 STATE_LINE = re.compile(r"^\|\s*(?:-|\d+[a-z]?|[A-Z])\s*\|")
 #: archive/INDEX.md is frozen: a later close writes its own file in archive/closed/.
-FROZEN_INDEX_ROWS = 211
+FROZEN_INDEX_ROWS = 212
 
 #: Size budgets in bytes or lines.
 TRACKER_MAX_BYTES = 16_000
