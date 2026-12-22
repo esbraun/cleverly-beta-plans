@@ -26,8 +26,9 @@
   removal, follow bounds, primary, sizing; no unit tests yet).
 - Property-run code reviewed (`code-review-l23-property.md`) and re-reviewed and
   remediated; head `f79df70c`; plan rev 7.6. The pilots stay at `68f4c4af` (their fits are the same).
-- Next: read the pilots when the runners report; declare; property brief; then the record-time items
-  (m8).
+- Record machinery (m8) done and merged into `claude/x54-l23-code`, head `b47e41b4`. All runners of a
+  study need one commit and one set of library versions: the combine refuses a mix.
+- Next: read the pilots when the runners report; declare; property brief.
 - Open decisions: none.
 
 One dated entry per step, newest last.
@@ -135,3 +136,4 @@ One dated entry per step, newest last.
 - 2026-12-22: property-run code review (Opus medium): fix first; all but M2 (conditional) and m8 (record time) fixed; plan rev 7.5 (lost-share bounds, heavy-tail rule, gates table, checkpoint stamps). First 84 pilot keys at the new bound: largest SE ratio 1.14, one heavy-tailed cell.
 - 2026-12-22: re-review of the fixes: one hole in the restart protection and three small points, all fixed at `72727724`. The property-run code is ready; it waits for the pilots and for X187, X151 F5 and X238.
 - 2026-12-22 04:0xZ: Eric's whole-study 90% rule applied (plan rev 7.6, `f79df70c`): primaries at 8,000 replications and predictive pass 0.95; property keys add at most 0.0003 under the sequential rule, so the 8,000 cap stands. Pilots 501 of 2,280 keys done.
+- 2026-12-22 08:45Z: record machinery (m8) taken in. Pilots 1,138 of 2,280 keys; projected ends about 6 to 10 h from now, runner D (the costliest keys) about 17 h.
