@@ -2,11 +2,11 @@
 
 ## Current state
 
-- **State:** all eight rows are implemented, one commit each. The plan (rev 3) is reviewed. The
-  implementation review is running; the docs review and the PR follow.
-- **Branches:** cleverly-tmle `claude/project-thread-1g6v3h` @ dd1ecaa8d; plans branch of the same name.
-- **Open PRs:** none in cleverly-tmle.
+- **State:** all eight rows are implemented and reviewed three times; the last review says merge.
+  cleverly-tmle PR #1241 is open and waits on CI.
+- **Branches:** cleverly-tmle `claude/project-thread-1g6v3h` @ 70f9941c8; plans branch of the same name.
+- **Open PRs:** cleverly-tmle #1241, CI running.
 - **Running jobs:** none.
 - **Open decisions:** none.
-- **Next step:** read `rows/X196/impl-review.md`, fix its findings, open the PR, merge on green CI,
-  then close the eight rows in one plans PR.
+- **Next step:** merge #1241 once every CI job is green, check main CI, then close the eight rows in one
+  plans PR.

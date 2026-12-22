@@ -94,3 +94,106 @@ levels, or keep the order and correct the docstring to say that only a treatment
 | minor, X303 complex objects | fixed | the object test admits real numbers, `Decimal` and booleans; a complex case added |
 | minor, X196 missing value above 20 levels | fixed | the count returns early on a gap; the test covers 20 and 1,250 levels |
 | sibling casts of time, event and score columns | filed | outside X303, whose scope keeps the other error types; a new TRACKER row holds them |
+
+## Repeat review (d1e71fb27)
+
+**Verdict: merge after fixes.** One major (X196) to fix with a test; no further review round needed.
+
+Diff read: `dd1ecaa8d..d1e71fb27`. Probes ran in detached worktrees of `d1e71fb27` and `4b1b2f40b`, with
+`cleverly.__file__` checked. The two edited test modules pass (113 tests); ruff check passes on `src` and those modules;
+mypy passes on the two source files. `nox -s docs` was not run.
+
+Counts: 0 blockers, 1 major, 1 minor, 1 nit.
+
+Earlier findings:
+
+- **Major, X303 sparse columns: fixed.** Sparse float, integer, unsigned and boolean columns, and `longdouble`, build on
+  both routes; the values equal the base direct route. Sparse with `NaN` or infinity gets the missing-value refusal. Interval, Period, complex,
+  category, date and duration columns are refused by name. New finding 2 is what is left of this.
+- **Minor, X303 complex objects: fixed.** Python and NumPy complex objects are refused by name (pandas; Python complex in polars).
+  Objects of NumPy scalars, `Decimal` and `Fraction` still build.
+- **Minor, X196 missing value above 20 levels: fixed** for null, `NaN` and both infinities in float, `Int64`, `Float64` and
+  arrow-backed pandas columns, and in polars and pyarrow frames, at 20, 21 and 300 levels. Integer columns count as before.
+  The unhashable-value `TypeError` that finding 3 also named is not fixed; new finding 1 covers it.
+
+### 1. Major: X196, a polars `Object` treatment no longer builds a mediation design
+
+`src/cleverly/data/mediation_data.py:44` (`column.n_unique()`).
+
+Input: `MediatedTreatment` on a polars frame whose binary treatment is
+`pl.Series([0, 1, ...], dtype=pl.Object)`. At `4b1b2f40b` it builds and a natural-effects fit runs. At `d1e71fb27`
+it raises polars' own "InvalidOperationError: `arg_unique` operation not supported for dtype `object`", for any number of
+levels. `dd1ecaa8d` fails the same way, so the first review missed it; the remediation did not add it. A pandas column of lists with 20 levels
+also built before and now raises "TypeError: unhashable type". Rated major because a valid fit is lost, as for the sparse columns.
+
+**Fix.** Count as `encode_treatment` does, on the NumPy values:
+`values = column.to_numpy()`; test the gap with `values.dtype.kind == "f" and not np.isfinite(values).all()`;
+`distinct = np.unique(values).size`. Tried: both inputs build again, sparse and `longdouble` infinities get the missing-value
+refusal back, and the two test modules pass. Add a polars `Object` binary treatment as a test.
+
+### 2. Minor: X303, numbers of an unknown dtype that NumPy reads as objects are still refused
+
+`src/cleverly/survival/data.py:193-195` (`_untyped_numbers`).
+
+Input: a pyarrow `decimal256` baseline, or a pandas sparse column of object dtype that holds floats. The direct route fits both at
+`4b1b2f40b`; now both are refused as "Unknown" with the indicator remedy. An all-null pyarrow column also gets that remedy, where the
+direct route said "finite numbers".
+
+**Fix.** For an `Unknown` column whose NumPy kind is `"O"`, continue to the object test instead of returning `None`. Tried:
+both build, the all-null column gets the missing-value refusal, and Interval, Period, complex and sparse text stay refused by name.
+
+### 3. Nit: X303, two object values raise a raw error on the study route
+
+`src/cleverly/survival/data.py:202`. An object column holding `10**400` raises `OverflowError`, and one holding `Decimal("sNaN")` raises
+`decimal.InvalidOperation`. The study route raised a `DataError` before; for `Decimal("sNaN")` the direct route already raised a raw error. Optional.
+
+## Third review
+
+**Verdict: merge.** The three findings of the repeat review are fixed. Two optional nits are left; neither needs another round.
+
+Commit read: `2c79baf80` (diff `d1e71fb27..2c79baf80`, two commits). Counts: 0 blockers, 0 major, 0 minor, 2 nits.
+
+Checks: 476 build probes (pandas, polars and pyarrow; treatments with 2, 3, 20 and 21 levels; baselines on the direct and
+study routes) ran in detached worktrees of `4b1b2f40b` and `2c79baf80`, with `cleverly.__file__` checked, and were compared
+case by case. The probes built containers; they did not run fits. The two edited test modules pass (119 tests); ruff check
+and format pass on `src` and both modules; mypy passes on the two source files. The full fast suite and `nox -s docs` were not run.
+
+Earlier findings:
+
+- **Major, X196 polars `Object` treatment: fixed.** It builds with 2, 3 and 20 levels, and so do pandas columns of lists. Labels that do not
+  sort give the base errors again.
+- **Minor, X303 unknown dtypes read as objects: fixed.** `decimal256`, `decimal32` and sparse object columns build on both
+  routes with the base values; all-null columns get the missing-value refusal.
+- **Nit, X303 raw errors: fixed** for `10**400` in pandas and polars and `Decimal("sNaN")` in polars. Not fixed for `Decimal("sNaN")` in pandas (nit 1).
+
+Inputs that built at `4b1b2f40b` and are now refused:
+
+- Treatment: only the one in nit 2.
+- Baseline, direct route: text, category and date columns, as planned. Also duration columns, `complex128` columns
+  (the base dropped the imaginary part), and object columns that mix numbers with numeric text or hold a 0-d array. The
+  study route refused all of these at the base, and the first two were accepted by the repeat review, so none is counted as a finding.
+
+### 1. Nit: X303, `Decimal("sNaN")` in a pandas object column still raises a raw error
+
+`src/cleverly/survival/data.py:201`. pandas' own null test raises `decimal.InvalidOperation` before the `try` at line 204, so both
+routes raise it; the comment at line 206 says the case is caught. The input never built.
+
+**Fix.** Start the `try` before line 201 and catch `(ArithmeticError, ValueError)`. Tried: the column is refused by name and
+`test_longitudinal_text_covariates.py` passes (68 tests). Optional.
+
+### 2. Nit: X196, numeric labels that differ only past float precision are now counted apart
+
+`src/cleverly/data/mediation_data.py:47`. A treatment `2**53 + (i % 21)` has 21 distinct integers, which
+`encode_treatment` merges into 11 levels when it casts to float. It built at the base and is now refused as 21 levels; `longdouble` labels
+that differ by `1e-17` do the same. The base result merged distinct arms silently, so the refusal is the safer answer.
+
+**Fix.** None recommended. To match the base exactly, count `values.astype(float)` when `values.dtype.kind in "fiu"`.
+
+### Remediation (second and third reviews)
+
+| finding | result | reason |
+| --- | --- | --- |
+| second review, major, X196 polars object treatment | fixed | the count reads the NumPy values, as the container does |
+| second review, minor, X303 `decimal256` and sparse objects | fixed | both reach the object test |
+| second review nit and third review nit 1 | fixed | a value past the float range or a signalling NaN is refused by name |
+| third review nit 2 | rejected | the 21 labels it names were silently merged to 11 before; refusing is right |
