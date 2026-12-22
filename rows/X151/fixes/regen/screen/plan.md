@@ -41,6 +41,16 @@ X151 F1-only LTMLE studies stand.
   The run does not wait for it: X313 is S3 with no owner and no derivation yet, and the rerun rule
   asks its own PR to classify these studies.
 
+**`drtmle_stratified` is out** (final review, 2026-12-22). The change does not fix it: see the brief.
+X151 moves its ledger row to `recorded-before.md`, with its red owned as today.
+
+**The largest study is on hold.** `few_cluster_point_estimands` is 901 of the 1,350 core-h. Projecting
+its committed 99% upper ends by the new over old standard error (2 or 3 refitted draws a cell, a
+sample of laws and counts, 60 keys) turns 1,386 red cells into 266, but a key passes only when all its
+cells do: 17 of 60 keys would clear, and 31 of the other 43 stay above 1.25 against a bound of 1.20. The held
+forecast draws give the same share, 16 of 56. The study would come back red, and a later fix for
+the remaining keys would need it again. These are rescalings, not a rerun.
+
 ## 1. Decisions
 
 - **Eric 2026-12-20 21:56Z (card), "Replay check only".** Studies leave the re-run only if their

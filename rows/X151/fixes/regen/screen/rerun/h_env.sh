@@ -19,7 +19,8 @@ esac
 SHARED= FLAGS=
 case $DIR in
   multi_arm_tmle3) SHARED=1 FLAGS=--skip-reference ;;      # reuses its committed R rows
-  omitted_variable_bound_plugin | tmle_mar_arm_indexed_cvtmle) SHARED=1 ;;
+  omitted_variable_bound_plugin) SHARED=1 FLAGS=--keep-cache ;;   # so a restart during x26 reuses the study
+  tmle_mar_arm_indexed_cvtmle) SHARED=1 ;;
 esac
 X26=tests/diagnostics/x26_crossfit_bias                    # reruns with omitted_variable_bound_plugin
 export UV_PROJECT_ENVIRONMENT=${VENV:-/tmp/claude-0/x151-rerun/venv}

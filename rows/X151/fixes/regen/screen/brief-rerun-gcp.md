@@ -1,12 +1,11 @@
 # Runner brief G: `few-cluster-point-estimands` property record, on Google Spot VMs
 
-> **Final at `RUN` = `4940e26bc9fcdb626c9f03544899c95fdf31a680`** (cleverly-tmle main, the merge of X151's library PR #1257). Launch wave 1
-> only after the coordinator has named `LABEL`, checked the month's spend, and the resume smoke
-> below has passed. The plans commit to check out is in your task message.
+> **ON HOLD, do not launch.** The commands are final at `RUN` =
+> `4940e26bc9fcdb626c9f03544899c95fdf31a680`, but the forecast says most of the study's red keys would
+> stay red (`plan.md`, section 0, "The largest study is on hold"). Eric decides whether it runs.
 
 **Reason for the rerun (rule: fix).** X151 F5's 0.2.12 constants are meant to clear this study's
-`CLAIMS["X151-F5"]` red keys. Keys at 6 clusters or fewer are expected to stay wide, an exception Eric
-accepted (2026-12-20), so some red rows are no surprise. The change moves every fit's interval, so a targeted rerun of the
+`CLAIMS["X151-F5"]` red keys. Most are forecast to stay red, at 9 to 20 clusters. The change moves every fit's interval, so a targeted rerun of the
 red keys alone is not allowed (cleverly-tmle `testing-strategy.md`, "Targeted reruns").
 
 Run-only, Sonnet at medium effort (the version the project instructions name at launch). Do not change code, seeds, draws, keys or the shard count,
