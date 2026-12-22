@@ -325,7 +325,7 @@ Write the review to {OUTPUT_FILE}.
 6. Pattern: for each defect, search sibling modules for the same pattern and list every instance.
 7. Plots and assessment: the kinds and plot matrix entries the plan names exist, and
    tests/unit/test_sweep_coverage.py and the plot matrix pass with no new exemption. List each
-   exemption the diff adds; each names a reason and an owning row that exists in TRACKER.md. Each refusal the plan names is what the
+   exemption the diff adds; each names a reason and an owning row that is open (rows/<ID>/row.md). Each refusal the plan names is what the
    capability row or the plot raises, with the same text.
 8. Docs impact: run python -m tests.docs_impact --worktree --body-file rows/{ROW}/pr-body.md. Each
    edited page now says what the code does. Each waiver's reason is true: read the page. An `all`
@@ -466,13 +466,20 @@ Before you add the row, confirm each of these:
 - git ls-files --eol shows every hashed input as LF.
 - The red-cell reading is declared in the study module or the plan.
 
-Then add one row to TRACKER.md "## Study queue":
-| {N} | {ROW} / {STUDY} | {BRANCH} @ {SHA} | {FULL COMMAND with --output, --jobs, any --reference-* and --cache flags an R comparator run needs, and the thread env vars} | {CPU-HOURS} | {WHERE THE READING LIVES}; design review: rows/{ROW}/design-review.md | queued |
+Then add queue/{N}.md ({N}: the number `python tools/tracker.py` prints), one line per key:
+---
+study: {ROW} / {STUDY}
+branch: {BRANCH} @ {SHA}
+command: {FULL COMMAND with --output, --jobs, any --reference-* and --cache flags an R comparator run needs, and the thread env vars}
+budget: {CPU-HOURS}
+reading: {WHERE THE READING LIVES}; design review: rows/{ROW}/design-review.md
+status: queued
+---
 
 Name the run's folders outside the repo (--output, --cache, the driver's run scratch) in a
 "Scratch:" line in rows/{ROW}/progress.md, so the queue thread and close-row can delete them.
-In the command cell, say what the local queue thread does on failure: stop, record the error and log
-path in the status cell, and do not edit artifacts or ledgers by hand.
+In `command:`, say what the local queue thread does on failure: stop, record the error and log
+path in `status:`, and do not edit artifacts or ledgers by hand.
 ```
 
 ## 9. Post-run review and red-cell diagnosis
@@ -588,7 +595,7 @@ After the merge:
 - Tell the coordinator, and cancel CI runs left on merged or closed PRs.
 - Check main CI on the merge commit and fix any red.
 - Close the row in this repo (guide/process.md, "Closing a row") through a plans PR, and merge it.
-- Reply with the merge, and name the next unblocked row from TRACKER.md.
+- Reply with the merge, and name the next free row (python tools/tracker.py --free).
 ```
 
 ## 12. Coordinator brief for a new row thread
@@ -597,13 +604,13 @@ When: The coordinator starts a thread on an unblocked, unclaimed row, or on a ro
 after its phase handoff.
 
 ```text
-Row {ROW} ({ROW_TITLE}), TRACKER order {ORDER}, is ready for its {PHASE} phase
+Row {ROW} ({ROW_TITLE}) is ready for its {PHASE} phase
 (plan | implementation | studies | PR; guide/process.md, "Phase threads").
 Deliver this phase, then hand off as that section says. Start with cleverly-beta-plans README.md. Use guide/step-prompts.md for each
 subagent step, and guide/rules.md for gates and merges.
 Where it stands: {STATE}  (plan revision and review files, branch, which dependencies are merged)
 Default I'm picking: {FORK_AND_CHOICE}
-Shared files: {OWNERSHIP}  (who owns any TRACKER queue item or plans file this row touches)
-Stay handoff-ready: push after each meaningful step, and keep the plan, the TRACKER row and
+Shared files: {OWNERSHIP}  (who owns any queue item or plans file this row touches)
+Stay handoff-ready: push after each meaningful step, and keep the plan, row.md and
 progress.md "Current state" current through plans PRs (guide/process.md, "Handoffs").
 ```

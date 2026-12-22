@@ -5,8 +5,8 @@
 Each top-level entry of each folder is judged on its own:
 
 - **row**: its name starts with a row ID (``x41``, ``X54-l``, ``fix-18``, ``r1``). An entry of an
-  open row (TRACKER "Open rows" or "In flight") is kept; an entry of a closed row (a line in
-  ``archive/INDEX.md``) is deleted. A row ID that is neither is only listed.
+  open row (it has a ``rows/<ID>/row.md``) is kept; an entry of a closed row (it is in
+  the archive index) is deleted. A row ID that is neither is only listed.
 - **untied**: no row ID in its name. It is listed when nothing in it changed for ``--idle-days``,
   and deleted only with ``--delete-idle``. Pass that for folders that hold nothing but run scratch
   (cleverly-tmle's ``%LOCALAPPDATA%/cleverly/runs`` or ``~/.cache/cleverly/runs``, a local
@@ -30,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import plans_check  # noqa: E402
+import tracker  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ALWAYS_KEEP = {"coordinator", "uploads", ".git"}
@@ -39,7 +39,7 @@ ROW_PREFIX = re.compile(r"^(x|fix-?|r|p)(\d+)(?![0-9])", re.IGNORECASE)
 
 
 def row_of(name: str) -> str | None:
-    """The row ID a folder name starts with, in TRACKER's spelling, if any."""
+    """The row ID a folder name starts with, in the row folder's spelling, if any."""
     m = ROW_PREFIX.match(name)
     if not m:
         return None
@@ -54,14 +54,9 @@ def base_id(row_id: str) -> str:
 
 
 def row_sets(root: Path = ROOT) -> tuple[set[str], set[str]]:
-    """(open row base IDs, closed row base IDs) from TRACKER.md and archive/INDEX.md."""
-    tracker = (root / "TRACKER.md").read_text(encoding="utf-8")
-    open_ids = {base_id(i) for i in plans_check.open_row_ids(tracker)}
-    closed: set[str] = set()
-    for line in (root / "archive" / "INDEX.md").read_text(encoding="utf-8").splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if line.startswith("|") and len(cells) > 1 and not cells[1].startswith("---"):
-            closed.add(base_id(cells[1]))
+    """(open row base IDs, closed row base IDs) from the row files and the archive."""
+    open_ids = {base_id(i) for i in tracker.open_ids(root)}
+    closed = {base_id(cells[1]) for cells in tracker.closed(root)}
     return open_ids, closed - open_ids
 
 
@@ -106,7 +101,7 @@ def judge(path: Path, open_ids: set[str], closed: set[str], *, idle_days: float,
             return Entry(path, files, idle, "keep", f"{row} is open")
         if row in closed:
             return Entry(path, files, idle, "delete", f"{row} is closed")
-        return Entry(path, files, idle, "list", f"{row} is not in TRACKER or the archive")
+        return Entry(path, files, idle, "list", f"{row} is neither an open row nor in the archive")
     if idle >= idle_days:
         verdict = "delete" if delete_idle else "list"
         return Entry(path, files, idle, verdict, f"no row; unchanged for {idle:.0f} days")

@@ -1,0 +1,10 @@
+---
+order: 194
+priority: S3
+title: [Attach the weighted survival caveat to the fixed-weight row](scope.md)
+status: S3 EFA-028 fix queued
+owner: none
+next: Compare the X13 fixed-weight disposition with G14.survival and G15.
+---
+
+## Log

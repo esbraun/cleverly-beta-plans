@@ -20,7 +20,7 @@ step is in [rules.md](rules.md#models-and-effort).
    committing the full run.
 4. **Place and brief.** The row thread decides where the run goes
    ([below](#where-a-study-runs)), writes a mechanical runner brief, and asks the coordinator to
-   start the assigned runner threads or files a local queue item in `TRACKER.md`.
+   start the assigned runner threads or files a local queue item (`queue/<n>.md`).
 5. **Run.** A runner thread runs exactly the brief. It may commit the files the
    declared run writes, push them to the named branch and open a results PR, without a further OK.
    It never changes code, thresholds, seeds, tests or artifacts, and never reruns to change a
@@ -142,13 +142,13 @@ finishes soonest; each shard still runs on one machine from start to finish.
 
 ## The local Study queue
 
-The local thread owns the local queue. A local item is a row in
-`TRACKER.md` under "Study queue" with: row and study; branch and commit; the full command with
+The local thread owns the local queue. A local item is a file,
+`queue/<n>.md`, with: row and study; branch and commit; the full command with
 `--output` (a new empty directory outside the repo) and `--jobs` (a sharded driver's declared run refuses other flags such as `--cache` and `--reference-jobs`); the CPU-hour budget; where the declared reading lives;
 and the status (`queued`, `running <PID> <start>`, `done <artifact commit>`, `failed <reason>`).
 Python phases that gate a merge run before R comparator phases. An R comparator item reads
-`pending (not blocking)` until it runs. A finished item leaves the queue table in the PR that
-registers its result and joins `archive/tracker-history.md`.
+`pending (not blocking)` until it runs. The PR that registers an item's result
+deletes its file and adds a line to its row's log.
 
 Docker hygiene on the local machine. Study drivers run their containers with `--rm`; a brief
 that calls `docker run` itself does the same, and a reference image is tagged

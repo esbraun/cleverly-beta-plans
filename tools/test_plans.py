@@ -18,6 +18,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import plans  # noqa: E402
+import tracker  # noqa: E402
 
 
 class Untrack(unittest.TestCase):
@@ -53,7 +54,7 @@ class Untrack(unittest.TestCase):
         with mock.patch.object(plans, "ROOT", self.root):
             files = plans.row_files("X1")
             self.assertIn(self.root / "rows/X1/run.jsonl.gz", files)
-            self.assertEqual(plans.still_cited(files, ""),
+            self.assertEqual(plans.still_cited(files),
                              {"rows/X1/run.jsonl.gz": ["rows/X2/plan.md"]})
 
     def test_more_names_than_a_windows_command_line_holds(self) -> None:
@@ -63,20 +64,9 @@ class Untrack(unittest.TestCase):
         self.assertNotIn("rows/X1/", self.git("ls-files"))
 
     def test_close_row_leaves_nothing_tracked(self) -> None:
-        (self.root / "archive").mkdir()
-        table = "| order | item | status | owner | next |\n| --- | --- | --- | --- | --- |\n"
-        tracker = "".join(f"{heading}\n\n" + (table + "| 1 | X1 A row | done | t | none |\n\n"
-                                              if heading == "## Open rows" else "")
-                          for heading in plans.plans_check.TRACKER_HEADINGS)
-        files = {"TRACKER": tracker, "HISTORY": f"# History\n{plans.HISTORY_TAIL}\n\n\n",
-                 "INDEX": "| date | id | title | prs | commit |\n| --- | --- | --- | --- | --- |\n"}
-        with contextlib.ExitStack() as stack:
-            stack.enter_context(mock.patch.object(plans, "ROOT", self.root))
-            stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
-            for name, text in files.items():
-                path = self.root / "archive" / f"{name}.md"
-                path.write_text(text, encoding="utf-8")
-                stack.enter_context(mock.patch.object(plans, name, path))
+        fields = {"title": ["A row"], "status": ["running"], "owner": ["t"], "next": ["none"]}
+        (self.root / "rows/X1/row.md").write_text(tracker.dump(fields, "## Log"), encoding="utf-8")
+        with mock.patch.object(plans, "ROOT", self.root), contextlib.redirect_stdout(io.StringIO()):
             plans.close_row("X1", "", "2026-12-22", dry_run=False, force=True)
         self.assertNotIn("rows/X1/", self.git("ls-files"))
 
