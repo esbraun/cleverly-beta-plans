@@ -9,20 +9,22 @@ constants are meant to clear. Rows marked *invalidated* are the two pending rows
 cluster corrections are first-order (`rerun-rule-scope.md`). No other study runs: a study that the
 change only moves stands.
 
-Run-only, Sonnet 5.5 at medium effort. Do not change code, seeds, thresholds, tests or replicate
+Run-only, Sonnet at medium effort (the version the project instructions name at launch). Do not change code, seeds, thresholds, tests or replicate
 counts, and do not rerun to change a result. Each runner reports once, at the finish or on a
 failure, to the thread "Plan one consolidated study re-run"
 (`cmsg_013CscbJrJhves7imeu355zq8XQNyGfm2nikdfntLahcTy`).
 
 ## Runners
 
-Core-hours are from `../inventory.md`, at Claude Cloud rates for the cloud rows.
+Core-hours are from `../inventory.md`, except `learner_assessment_point`: the inventory says 0, but
+its 2026-12-18 run pushed checkpoints for 5.3 hours on 4 cores. The H1 and H2 figures are
+estimates; report a rate that points past 24 hours.
 
 | runner | where | directories, in this order | core-h | wall |
 | --- | --- | --- | --- | --- |
 | H1 | cloud, 4 cores | `few_cluster_arm_means` (fix) | 64 | about 16 h |
 | H2 | cloud, 4 cores | `few_cluster_floor_tmle` (fix) | 61 | about 15.5 h |
-| H3 | cloud, 4 cores | `ctmle_oat_per_arm_parametric`, `few_cluster_floor_stacked`, `few_cluster_fold_variance`, `clustered_unequal_cvtmle`, `learner_assessment_reassignment`, `learner_assessment_point`, `case_control_known_prevalence`, `case_control_known_prevalence_small` (all fix) | 12 | about 3.5 h |
+| H3 | cloud, 4 cores | `ctmle_oat_per_arm_parametric`, `few_cluster_floor_stacked`, `few_cluster_fold_variance`, `clustered_unequal_cvtmle`, `learner_assessment_reassignment`, `case_control_known_prevalence`, `case_control_known_prevalence_small`, `learner_assessment_point` (all fix) | 12, plus at least 21 for the last | 9 h or more |
 | H4 | cloud, 4 cores, **only the rows X151's library PR names** | `few_cluster_floor_ltmle` 19, `few_cluster_arm_means_ltmle` 4.8, `few_cluster_crossfit_ltmle` 0.9, `continuous_time_longitudinal` 16, `few-cluster-confirm` 1.5 | 0 to 42 | up to 11 h |
 | L | laptop, Docker | `two_phase_tmle` 43 (invalidated), `ltmle_few_cluster` 12 (invalidated), `drtmle_stratified` 51 (fix), `tmle_mar_arm_indexed_cvtmle` 3 (fix), `adaptive_iptw_pairing` 154 (fix) | 262 | about 16 h at 16 full cores, longer if throttled |
 
@@ -30,114 +32,76 @@ The laptop rows need R images, which do not build in the cloud. `few_cluster_poi
 its own brief, `brief-rerun-gcp.md`. Studies that X151 promotes, or that an audit row classes as
 rerun before launch, are added to H4 by the row thread.
 
-## Set-up (cloud, once per directory, and again after a restart)
+## Commands (cloud)
+
+The scripts are in `rerun/` (this folder) and were tested on 2026-12-22 with a stand-in driver: a
+killed run, a lost machine and a failed push. For each directory in turn, one at a time:
 
 ```bash
-SLUG=<directory>; S=/tmp/claude-0; mkdir -p $S; ENVF=$S/x151-rerun-$SLUG.env
-cat > $ENVF <<ENVFILE
-SLUG=$SLUG; DIR=$SLUG; S=$S; ENVF=$ENVF
-RUN=<C, filled in by the row thread>
-CTMLE=/home/user/cleverly-tmle; PLANS=/home/user/cleverly-beta-plans
-BR=claude/x151-rerun-$SLUG
-R=$S/x151-rerun-$SLUG
-O=$S/x151-rerun-$SLUG-out
-LOG=$S/x151-rerun-$SLUG.log; PIDF=$S/x151-rerun-$SLUG.pid; DONE=$S/x151-rerun-$SLUG.rc
-P=$S/x151-rerun-push-$SLUG; Q=rows/X151/fixes/regen/screen/run/$SLUG
-RSLUG=$(awk -F'\t' -v d=$SLUG '$1==d{print $2}' /home/user/cleverly-beta-plans/rows/X151/fixes/regen/slugs.tsv)
-J=$(nproc --all)
-export UV_PROJECT_ENVIRONMENT=$S/x151-rerun-venv PY=$S/x151-rerun-venv/bin/python
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-export PYTHONPATH=$S/x151-rerun-$SLUG/src:$S/x151-rerun-$SLUG
+cd /home/user/cleverly-beta-plans && git fetch -q origin && git checkout -q --detach <plans commit, filled in by the row thread>
+cat > /tmp/claude-0/rerun.env <<'ENVFILE'
+export DIR=<directory> RUN=<C, filled in by the row thread>
+S=/home/user/cleverly-beta-plans/rows/X151/fixes/regen/screen/rerun
 ENVFILE
-echo "CK=\$HOME/.cache/cleverly/runs/\$RSLUG" >> $ENVF
-. $ENVF; [ -n "$RSLUG" ] || echo "no record slug: stop and report (few-cluster-confirm excepted)"
-git -C $CTMLE fetch origin; git -C $CTMLE worktree prune
-git -C $CTMLE ls-remote --exit-code --heads origin $BR >/dev/null || git -C $CTMLE push origin $RUN:refs/heads/$BR
-git -C $CTMLE fetch origin $BR
-[ -d $R ] || git -C $CTMLE worktree add -B x151-rerun-$SLUG --track $R origin/$BR
-[ "$(git -C $R rev-parse HEAD)" = "$RUN" ] && [ "$(git -C $R rev-parse @{u})" = "$RUN" ] || echo "NOT AT RUN: stop and report"
-(cd $R && uv sync --frozen --extra dev)
-git -C $PLANS fetch origin; git -C $PLANS worktree prune
-[ -d $P ] || { git -C $PLANS ls-remote --exit-code --heads origin $BR >/dev/null \
-  && git -C $PLANS worktree add -B $BR $P origin/$BR || git -C $PLANS worktree add -B $BR $P origin/main; }
-mkdir -p $O $P/$Q
-if [ -n "$RSLUG" ] && [ -d $P/$Q/runs ]; then mkdir -p $CK && cp -rn $P/$Q/runs/. $CK/ && rm -f $CK/*/_lock; fi
-[ -z "$(git -C $R status --porcelain)" ] || echo "DIRTY: see Restart"
-(cd $R && $PY -c "import cleverly, os; assert cleverly.__file__.startswith(os.getcwd()), cleverly.__file__")
+. /tmp/claude-0/rerun.env; bash $S/h_setup.sh      # must end with "set-up ok"
 ```
 
-The last lines also restore the checkpoints after a restart.
-
-## Smoke, run, checkpoints
-
-Smoke first, one or two minutes, never into the repository:
-`. $ENVF; cd $R; $PY -m tests.canonical.$DIR.regenerate --replicates 2 --output $S/x151-rerun-smoke-$SLUG --jobs $J`.
+Smoke, a minute or two, never into the repository (not for `few-cluster-confirm`):
 
 ```bash
-. $ENVF
-cat > $S/x151-rerun-$SLUG.run.sh <<RUNFILE
-#!/bin/bash
-. $ENVF; cd \$R; rm -f \$DONE
-\$PY -u -m tests.canonical.\$DIR.regenerate --output \$O --jobs \$J >> \$LOG 2>&1
-echo \$? > \$DONE
-RUNFILE
-cat > $S/x151-rerun-$SLUG.push.sh <<PUSHFILE
-#!/bin/bash
-. $ENVF
-[ -d "\$CK" ] && mkdir -p \$P/\$Q/runs && tar -C \$CK --exclude=_lock -cf - . | tar -C \$P/\$Q/runs -xf -
-cp \$LOG \$P/\$Q/; cd \$P && git add -f \$Q && { git diff --cached --quiet || git commit -q -m "X151 rerun \$SLUG: checkpoint"; }
-for t in 1 2 3 4; do git push -q -u origin HEAD:\$BR && exit 0; sleep \$((t*15)); done; exit 1
-PUSHFILE
-chmod +x $S/x151-rerun-$SLUG.*.sh
-nohup setsid $S/x151-rerun-$SLUG.run.sh > /dev/null 2>&1 & echo $! > $PIDF
+. /tmp/claude-0/rerun.env; . $S/h_env.sh; cd $R
+$PY -m tests.canonical.$DIR.regenerate --replicates 2 --output $W/smoke --jobs $JOBS
+git -C $R status -s      # must print nothing
 ```
 
-**Keep the session active for the whole run; never end the turn mid-run.** Cloud machines restart
-when a session sits idle, and that kills the run. Check with this call, repeated until the done
-file exists (Bash timeout 600000):
+Start it, then check with the second line until it prints `finished rc=…` (Bash timeout 600000):
 
 ```bash
-. $ENVF; python3 $PLANS/tools/wait_run.py --pid $(cat $PIDF) --log $LOG --done-file $DONE \
-  --max-minutes 9 --checkpoint-every 40 --checkpoint-cmd "$S/x151-rerun-$SLUG.push.sh"
+. /tmp/claude-0/rerun.env; bash $S/h_start.sh
+. /tmp/claude-0/rerun.env; bash $S/h_wait.sh
 ```
 
-The run is finished only when `$DONE` exists. If four pushes fail, push through the REST git data
-API (`guide/environment.md`) and say so in the report.
+- **Keep the session active for the whole run; never end the turn mid-run.** Cloud machines restart
+  when a session sits idle, and that kills the run.
+- **Checkpoints** are pushed every 40 minutes by a loop beside the run, as tar parts on the plans branch
+  `claude/x151-rerun-<directory>`. `h_wait.sh` prints the age of the last push the remote confirmed.
+  Over 60 minutes: run `bash $S/h_push.sh` by hand (timeout 600000). If that fails too, push the parts
+  through the REST git data API (`guide/environment.md`) and say so in the report.
+- **`stopped`** in the output: the process died. Run `h_start.sh` again. Finished replicates are reused.
+- **After a machine restart:** write `rerun.env` again, run `h_setup.sh` (it restores the pushed
+  checkpoints), then `h_start.sh`. Never pass `--fresh`.
 
-**Restart.** Run the set-up again (it restores the checkpoints), then relaunch `run.sh`. If the
-worktree is dirty, the run had begun to copy its artifacts: move the untracked files out of `$R`,
-`git -C $R checkout -- tests/canonical/$DIR`, check that `git -C $R status -s` is empty, empty `$O`,
-and relaunch. The log must say that finished replicates were reused. Never pass `--fresh`.
+## Finish
 
-**Special rows.** `continuous_time_longitudinal` runs three shards one after another, each with
-`--shard i/3` and its own `$O-i`, then `--output $O-merged --merge $O-1 $O-2 $O-3`; the push script
-also copies the shard folders. `few-cluster-confirm` runs
-`$PY -m tests.studies.few_cluster_confirm run --output $O --jobs $J`, then `summarize --output $O`;
-it has no smoke, no checkpoint and no record slug.
+```bash
+. /tmp/claude-0/rerun.env; bash $S/h_finish.sh <fix or invalidated>
+```
+
+It pushes the record to the cleverly-tmle branch `claude/x151-rerun-<directory>`. A non-zero `rc` with a
+manifest is a red verdict: it is committed as it is, and you report its rows. A non-zero `rc`
+without a manifest is a failed run: nothing is committed, and you report the end of the log. Open no
+pull request: X151 reviews and registers, and removes the pending rows.
+
+**Report:** per directory, the branch and last commit, the verdict lines of `run.log`, `stack.txt`, core
+count, wall time and restarts.
+
+**Scratch:** `/tmp/claude-0/x151-rerun` and the run caches `~/.cache/cleverly/runs/<slug>` of this brief's
+studies. Delete the first once the row thread confirms receipt, and a cache when its study's
+registration PR merges.
 
 ## Laptop rows
 
 The local Remote Control thread runs these one at a time through its Study queue, in the table's
-order, following `../runner-brief.md`, "The local machine", with this brief's `RUN`, `BR` and `Q`,
-and `uv sync --frozen --extra dev` in place of its `uv pip install` line. Every row is the declared
-command above. `tmle_mar_arm_indexed_cvtmle` is the shared form: copy `$O` into
-`$R/tests/canonical/$DIR/` before committing. If an image does not build, stop and report. Do not
-drop the reference.
+order. Follow `../runner-brief.md`, "The local machine", and its blocks, not the scripts above, with
+these values:
 
-## Finish
+- `RUN` and the branch `claude/x151-rerun-<directory>` of this brief; `J=16`;
+- the environment in the worktree itself: `uv sync --frozen --extra dev --python 3.13`, with
+  `UV_PROJECT_ENVIRONMENT` unset and `PY=$R/.venv/Scripts/python.exe`. Then run
+  `rerun/stack_check.py $R`;
+- no `windows_map_release.py` wrapper: its fix is in main;
+- never `wait_run.py`: on Windows its liveness check would interrupt the run;
+- a fresh empty `$O` before every relaunch, because the driver refuses a used one.
 
-A declared run has already copied its artifacts into `$R/tests/canonical/$DIR/`.
-
-```bash
-. $ENVF; $S/x151-rerun-$SLUG.push.sh
-git -C $R add -A tests/canonical/$DIR && git -C $R commit -m "Regenerate $SLUG at $RUN (X151 F5: <fix or invalidated>)" && git -C $R push origin HEAD:$BR
-```
-
-Commit a red verdict exactly as produced and report its rows. Open no pull request: X151 reviews
-and registers, and removes the pending rows.
-
-**Report:** per directory, the branch and last commit, the verdict lines of `run.log`, core count,
-wall time and restarts.
-
-**Scratch:** `$R`, `$P`, `$O*`, `$S/x151-rerun-*`, and `$CK`. Delete all but `$CK` once the row thread
-confirms receipt; delete `$CK` when the row's registration PR merges.
+`tmle_mar_arm_indexed_cvtmle` is the shared form: copy `$O` into `$R/tests/canonical/$DIR/` before
+committing. If an image does not build, stop and report. Do not drop the reference.

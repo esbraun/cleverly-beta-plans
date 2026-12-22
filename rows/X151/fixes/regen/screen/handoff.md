@@ -10,7 +10,7 @@ State 2026-12-22 01:15Z:
   Docker rows). Design review: `review-3.md`.
 - The largest study's driver resumes exactly: 800 draws of two keys at main `570e28f6`, killed
   after two blocks and resumed from a live snapshot, gave files equal to the uninterrupted run's
-  (`resume_check.py`; CPU time excepted).
+  (`rerun/resume_check.py`; CPU time excepted).
 - Next, when X151 sends its merge commit and list: fill `RUN` in both briefs, settle runner H4's
   rows, re-check the driver flags at `RUN`, ask the coordinator for the operator, the cap share
   and `LABEL`, run the resume smoke, then launch.

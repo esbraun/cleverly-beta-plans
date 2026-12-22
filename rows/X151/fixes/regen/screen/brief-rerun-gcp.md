@@ -11,7 +11,7 @@
 `CLAIMS["X151-F5"]` red keys. The change moves every fit's interval, so a targeted rerun of the
 red keys alone is not allowed (cleverly-tmle `testing-strategy.md`, "Targeted reruns").
 
-Run-only, Sonnet 5.5 at medium effort. Do not change code, seeds, draws, keys or the shard count,
+Run-only, Sonnet at medium effort (the version the project instructions name at launch). Do not change code, seeds, draws, keys or the shard count,
 and do not rerun to change a result. Report once, at the finish or on a failure, to the thread
 "Plan one consolidated study re-run" (`cmsg_013CscbJrJhves7imeu355zq8XQNyGfm2nikdfntLahcTy`).
 
@@ -20,8 +20,9 @@ and do not rerun to change a result. Report once, at the finish or on a failure,
 - **Work:** 736 draw keys at 8,000 draws, 901 CPU-h of fits by the committed
   `property-timing.csv`, measured on Claude Cloud cores.
 - **Why Google:** four Claude Cloud runners at 3 processes each need about 75 hours a runner,
-  over the 24-hour line. The laptop has the five Docker studies of `brief-rerun-cloud.md` (about
-  262 core-h) first, so it would finish later.
+  over the 24-hour line. Google needs about 47 hours of fits plus 5 of set-up, 52 in all, and the wait
+  for an operator. The laptop must first run the five Docker studies of `brief-rerun-cloud.md`, so it
+  needs (262 + 901) / 16 = 73 hours at full speed. The gap is over the guide's 12 hours.
 - **Split:** `--shards 120`, zero-based in this driver. VM `v` of 15 (`v` = 1 to 15) runs the eight
   shards `v-1, v+14, v+29, ..., v+104`, all eight at once. By the committed timing the slowest VM
   takes 9.7 hours, the fastest 7.8, and the longest single key 7.5.
@@ -34,168 +35,136 @@ and do not rerun to change a result. Report once, at the finish or on a failure,
   launcher counts each running wave at its full 36 hours. The shared cap is USD 50 a Pacific
   month. **Do not start a wave that would cross the month boundary.**
 
-## Resume smoke (once, before wave 1)
+## The scripts
 
-Two VMs, one after the other, `--hours 1` each, labels `LABEL-sm-a` and `LABEL-sm-b`. Set each up
-as below, then on the first:
+Every step is a script in `rerun/` (this folder), so nothing is typed from memory. They were tested
+on 2026-12-22 in a Claude Cloud container with the real driver at main `570e28f6`: a run killed after
+two blocks, restored from a live snapshot into an empty home folder, reused its blocks and gave
+files identical to an uninterrupted run (CPU time excepted).
 
-```bash
-. $HOME/env.sh; cd $HOME/tmle
-printf 'law,option,clusters\nequal10,projection_difference,6\nequal10_share,projection_difference,7\n' > $HOME/keys.csv
-smoke() { python -m tests.studies.few_cluster_point_estimands --stream property --replicates 800 \
-  --keys $HOME/keys.csv --shard 0 --shards 1 --output "$1" --scratch "$2"; }
-time smoke $HOME/full $HOME/full-scratch        # the uninterrupted run, about 3 minutes
-nohup bash -c "$(declare -f smoke); smoke $O $SCRATCH" > $HOME/smoke.log 2>&1 &
-until [ "$(find $SCRATCH -name 'chunk-*.parquet' | wc -l)" -ge 2 ]; do sleep 1; done
-bash $HOME/snap.sh smoke
-tar -C $HOME -czf $HOME/full.tgz full && gcloud storage cp $HOME/full.tgz "$BUCKET/$(hostname -s)/" --if-generation-match=0
-```
+| script | what it does |
+| --- | --- |
+| `g_setup.sh` | swap file, the library at `RUN`, the locked Python 3.13 environment; refuses another stack |
+| `g_start.sh` | starts, or restarts, this VM's eight shards and the snapshot loop; safe to repeat |
+| `g_status.sh` | one look: finished keys, age of the last good snapshot, memory, failures |
+| `g_snap.sh NAME` | one snapshot by hand; the loop takes one every 30 minutes, on a preemption notice, and at the end |
+| `g_restore.sh OLD_VM SNAPSHOT` | unpacks another VM's snapshot into this VM's empty folders |
+| `g_witness.py`, `resume_check.py` | the resume smoke's two checks |
+| `g_merge.sh RUN KEYS` | the combine, the run-commit edit and the primary, on Claude Cloud |
 
-Delete the first VM while its second run is still going. On the second VM, restore the `smoke`
-snapshot (Restore, below), run `smoke $O $SCRATCH`, fetch and unpack `full.tgz` in `$HOME`, copy
-`resume_check.py` (this folder) to the VM and run `python resume_check.py $HOME/full $O`. It must
-print `identical: 15 files`. Anything else: stop and report. The same test passed in a
-Claude Cloud container on 2026-12-22 at main `570e28f6`, with the process killed instead of the VM.
-If the file count differs only because C changes how many fits are lost, the comparison itself
-still decides.
+A snapshot is a folder with `scratch.tgz` (blocks in flight), `out.tgz` (finished keys and logs) and
+`sums.sha256`. The checksum file is written last, so a snapshot without it is incomplete: never use
+it.
 
 ## Set-up (every VM)
 
-Launch from the operator machine as `guide/study-vm.md` "Operator steps" says, previewing first:
+From the operator machine, as `guide/study-vm.md` "Operator steps" says, previewing first:
 
 ```powershell
 python tools/study_vm.py LABEL --shards 15 --indices 1 2 3 --hours 12
 python tools/study_vm.py LABEL --shards 15 --indices 1 2 3 --hours 12 --launch
 ```
 
-Wait for the VM's ready file. In the VM shell, with `V` set to the VM's index:
+Wait for the VM's ready file. In the VM shell, with `V` the VM's index:
 
 ```bash
-V=<1..15>; RUN=<C, filled in by the row thread>
-sudo fallocate -l 12G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
-git clone https://github.com/esbraun/cleverly-tmle.git $HOME/tmle && cd $HOME/tmle && git checkout --detach $RUN
-test "$(git rev-parse HEAD)" = "$RUN" && test -z "$(git status --porcelain)" || echo "NOT CLEAN AT RUN: stop"
-uv sync --frozen --extra dev
-cat > $HOME/env.sh <<ENVFILE
-V=$V; RUN=$RUN; O=$HOME/out; SCRATCH=$HOME/scratch; LOGS=$HOME/logs
-BUCKET=$(curl -fsS -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/attributes/study-artifacts)
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-. $HOME/tmle/.venv/bin/activate
-ENVFILE
-cat > $HOME/snap.sh <<'SNAPFILE'
-#!/bin/bash
-# snap.sh NAME: scratch first, then finished keys, so a key that ends in between is in one of them
-. $HOME/env.sh; set -u; T=$HOME/$1.tar
-tar -C $HOME --exclude='*.partial' --warning=no-file-changed --warning=no-file-removed -cf $T scratch; [ $? -le 1 ] || exit 1
-tar -C $HOME --warning=no-file-changed --warning=no-file-removed -rf $T out logs; [ $? -le 1 ] || exit 1
-tar -tf $T > /dev/null && gzip -1 -c $T > $HOME/$1.tgz && rm $T || exit 1
-cd $HOME && sha256sum $1.tgz > $1.sha256
-gcloud storage cp $1.tgz $1.sha256 "$BUCKET/$(hostname -s)/$1/" --if-generation-match=0 && rm $1.tgz
-SNAPFILE
-. $HOME/env.sh; mkdir -p $O $SCRATCH $LOGS
-python -c "import cleverly, sklearn, os; assert cleverly.__file__.startswith(os.getcwd()); print(sklearn.__version__)"
+echo "V=<1..15> RUN=<C, filled in by the row thread>" > $HOME/vm.env
+git clone -q https://github.com/esbraun/cleverly-beta-plans.git $HOME/plans
+git -C $HOME/plans checkout -q --detach <plans commit, filled in by the row thread>
+ln -s $HOME/plans/rows/X151/fixes/regen/screen/rerun $HOME/rerun
+bash $HOME/rerun/g_setup.sh
 ```
+
+Go on only if the last line is `set-up ok`. Otherwise stop and report.
+
+## Resume smoke (once, before wave 1)
+
+Two VMs, one after the other, with `--hours 1` and labels `LABEL-sm-a` and `LABEL-sm-b`. Set each up
+as above, but with ` SMOKE=1` added to the `vm.env` line.
+
+1. **First VM.** Make the uninterrupted copy (about 3 minutes) and store it, then start a second
+   run with a snapshot every 20 seconds:
+
+   ```bash
+   bash $HOME/rerun/g_shard.sh 0 && mv $HOME/out $HOME/full && . $HOME/rerun/g_env.sh
+   tar -C $HOME -czf $HOME/full.tgz full && gcloud storage cp $HOME/full.tgz "$BUCKET/$(hostname -s)/"
+   EVERY=20 bash $HOME/rerun/g_start.sh
+   until [ "$(find $SCRATCH -name 'chunk-*.parquet' | wc -l)" -ge 2 ]; do sleep 1; done; sleep 40; tail -n 2 $HOME/snap.log
+   ```
+
+   Delete the VM at once from the operator machine, while the run is still going. The last snapshot
+   must hold two blocks of an unfinished key. If step 2 says it does not, repeat step 1.
+2. **Second VM.** Restore the newest complete snapshot, mark a restored block, finish and compare:
+
+   ```bash
+   . $HOME/rerun/g_env.sh; OLD=<first VM's name>; PY=$HOME/tmle/.venv/bin/python
+   bash $HOME/rerun/g_restore.sh $OLD <snapshot name>
+   $PY $HOME/rerun/g_witness.py mark $SCRATCH
+   bash $HOME/rerun/g_start.sh; until [ -f $HOME/done.rc ]; do sleep 5; done
+   gcloud storage cp "$BUCKET/$OLD/full.tgz" $HOME/ && tar -C $HOME -xzf $HOME/full.tgz
+   $PY $HOME/rerun/g_witness.py check $O && $PY $HOME/rerun/resume_check.py $HOME/full $O
+   ```
+
+It passes when the last two lines start with `reused` and `identical`. Anything else: stop and
+report. **Delete both smoke VMs.** Their 800-draw keys must never reach a real run.
 
 ## Run
 
 ```bash
-. $HOME/env.sh; cd $HOME/tmle
-cat > $HOME/run.sh <<'RUNFILE'
-#!/bin/bash
-. $HOME/env.sh; cd $HOME/tmle; rm -f $HOME/done.rc
-seq $((V-1)) 15 119 | xargs -P 8 -I{} sh -c \
-  "python -u -m tests.studies.few_cluster_point_estimands --stream property --replicates 8000 --shard {} --shards 120 --output $O --scratch $SCRATCH >> $LOGS/shard-{}.log 2>&1"
-echo $? > $HOME/done.rc
-RUNFILE
-cat > $HOME/loop.sh <<'LOOPFILE'
-#!/bin/bash
-# a snapshot every 30 minutes, and one within 5 seconds of a Spot preemption notice
-. $HOME/env.sh; n=0
-while [ ! -f $HOME/done.rc ]; do
-  for k in $(seq 360); do sleep 5; [ -f $HOME/done.rc ] && exit 0
-    [ "$(curl -fsS -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/preempted)" = TRUE ] \
-      && { bash $HOME/snap.sh preempt; exit 0; }; done
-  n=$((n+1)); bash $HOME/snap.sh $(printf 'c%03d' $n); done
-LOOPFILE
-nohup bash $HOME/run.sh > /dev/null 2>&1 &
-nohup bash $HOME/loop.sh > $HOME/snap.log 2>&1 &
+bash $HOME/rerun/g_start.sh
 ```
 
-A preemption gives about 30 seconds, so the `preempt` snapshot may be incomplete. Use it only if
-its checksum verifies.
+**Check** every 5 to 10 minutes in the foreground from the operator session, which must stay
+active for the whole wave: `bash $HOME/rerun/g_status.sh`.
 
-**Poll** every 5 to 10 minutes in the foreground from the operator session, which must stay
-active for the whole wave:
+- **Last good snapshot over 45 minutes old:** run `bash $HOME/rerun/g_snap.sh hand-$(date -u +%m%dT%H%M%S)`
+  once. If that fails too, report.
+- **A log listed (`FAILED TWICE`):** the other shards carry on. A shard retries once by itself, from
+  its blocks, so a kill for memory needs no action. Once `finished` shows, run `g_start.sh` again: it
+  skips finished keys. If a shard still fails, keep the final snapshot, delete the VM and report.
+- **Rate, on wave 1 two hours in:** `committed CPU-hours covered` should be about 16. Under 14, the
+  slowest VM may not finish inside its 12 hours: let wave 1 run on, and report before wave 2.
+- **Memory:** the largest key peaks at 5.2 GB and the median at 1.1 GB, so eight at once fit in
+  32 GB unless several large keys end together. The 12 GB swap file covers that.
 
-```bash
-. $HOME/env.sh; ls $O/*/done 2>/dev/null | wc -l; tail -n 2 $HOME/snap.log; free -g | sed -n 2,3p
-grep -l Traceback $LOGS/*.log; [ -f $HOME/done.rc ] && echo "finished rc=$(cat $HOME/done.rc)"
-```
-
-**Rate check on wave 1, two hours in.** Compare the finished 200-draw blocks with the committed
-timing:
-
-```bash
-. $HOME/env.sh; python - "$SCRATCH" "$O" <<'PYEOF'
-import sys, pathlib, pandas as pd
-t = pd.read_csv("tests/canonical/few_cluster_point_estimands/property-timing.csv")
-hours = {f"{a}__{b}__j{int(c)}": s / 3600 for a, b, c, s in zip(t.law, t.option, t.clusters, t.cpu_seconds)}
-spent = sum(hours[p.parent.name] for p in pathlib.Path(sys.argv[2]).glob("*/done"))
-spent += sum(hours[p.parent.name[:-7]] / 40 for p in pathlib.Path(sys.argv[1]).glob("*.chunks/chunk-*.parquet"))
-print("committed CPU-hours done:", round(spent, 2))
-PYEOF
-```
-
-Eight processes for two hours should show about 16. **Under 13** means the slowest VM would not
-finish in its 12 hours: let wave 1 run on (it resumes from its snapshot), and report before
-launching wave 2.
-
-**Memory.** The largest key peaks at 5.2 GB and the median at 1.1 GB, so eight at once fit in 32 GB
-unless several large keys end together. The 12 GB swap file covers that. If the kernel kills a
-process, its shard stops: rerun `run.sh` once `done.rc` exists. It skips finished keys.
+**Push** at least hourly from the operator machine: download only `out.tgz` and `sums.sha256` of each
+VM's newest snapshot, check the sum, and push the unpacked key folders to the plans branch
+`claude/x151-rerun-fcpe-<V>` under `rows/X151/fixes/regen/screen/run/fcpe/`, with `git add -f`.
+`scratch.tgz` stays in the bucket.
 
 ## Finish, and preemption
 
-- **Finished** means `done.rc` holds 0 and no log has a traceback. Run `bash $HOME/snap.sh final`,
-  verify the checksum from the operator machine, then delete the VM and check for leftover disks.
-- **Shard failure:** rerun `run.sh` once. If the same shard fails again, take the `final` snapshot,
-  delete the VM and report.
-- **Preempted, or out of hours:** launch the same index under a fresh label (`LABEL-r1`), with the
-  remaining hours plus one. Set it up, then **Restore**, then Run. A VM preempted twice is
-  reported before a third try. Without Spot capacity, retry another zone with `--zone`.
-- **Restore:** list the old VM's snapshots, take the newest whose checksum verifies, and unpack it
-  into the empty home folder:
+- **Finished** means `g_status.sh` prints `finished rc=0` and `snap.log` ends with a `final-…  ok` line.
+  Verify that snapshot from the operator machine, push it, then delete the VM and check for
+  leftover disks.
+- **Preempted, or out of hours:** launch the same index under a fresh label (`LABEL-r1`) with the
+  remaining hours plus one, set it up with the same `V`, restore the newest complete snapshot
+  (`g_restore.sh`), then start. A `preempt-…` snapshot counts only if it has its checksum file.
+  Report before a third try. Without Spot capacity, retry another zone with `--zone`.
+
+## Merge (a Claude Cloud runner the row names, after all 15)
+
+Check out the 15 `claude/x151-rerun-fcpe-<V>` branches' `run/fcpe/` folders into one empty folder `M`
+(`git archive origin/claude/x151-rerun-fcpe-$V rows/X151/fixes/regen/screen/run/fcpe | tar -x
+--strip-components=7 -C $M`), then:
 
 ```bash
-. $HOME/env.sh; OLD=<old VM name>; SNAP=<snapshot name>; cd $HOME
-gcloud storage cp "$BUCKET/$OLD/$SNAP/*" . && sha256sum -c $SNAP.sha256 && tar -xzf $SNAP.tgz && rm $SNAP.tgz
+bash /home/user/cleverly-beta-plans/rows/X151/fixes/regen/screen/rerun/g_merge.sh <RUN> $M
 ```
 
-- **Push** at least hourly from the operator machine's plans checkout, as `guide/study-vm.md` says:
-  the finished keys (the `out/` part only) of each VM's newest verified snapshot go to the plans
-  branch `claude/x151-rerun-fcpe-<V>` under `rows/X151/fixes/regen/screen/run/fcpe/`, with
-  `git add -f`. Do not push `scratch/`; the bucket holds it.
+It refuses unless 736 keys are finished at 8,000 draws. It then combines them, and makes the one source
+edit this brief authorises: `PROPERTY_RUN_COMMIT` in `tests/studies/few_cluster_point_estimands.py`
+becomes `RUN`, because the manifest copies it. It pushes that, runs the declared primary and
+pushes the record to `claude/x151-rerun-few_cluster_point_estimands`. Run it in the background and
+keep the session active with foreground checks of at most 9 minutes. Do not run it on a VM or the
+laptop: `run.log` records paths, and a home folder there can name an account.
 
-## Merge (operator or a cloud runner the row names, after all 15)
+A red verdict is committed and reported as it is. Open no pull request: X151 reviews and registers,
+and declares the `RUN`-to-primary difference in `provenance-revisions.md`.
 
-Unpack the `out/` part of all 15 `final` snapshots into one empty folder `M`. No key appears twice.
-Then, in a clean cleverly-tmle worktree at `RUN` on the results branch
-`claude/x151-rerun-few_cluster_point_estimands`, with the environment above:
+**Scratch:** the VMs' disks, the operator's snapshot folders, `M` and `/tmp/claude-0/x151-rerun-fcpe*`.
+Delete the local ones once the row thread confirms receipt.
 
-```bash
-python -m tests.studies.few_cluster_point_estimands --combine --output "$M"
-git add -A tests/canonical/few_cluster_point_estimands && git commit -m "Regenerate the few-cluster-point-estimands property record at $RUN (X151 F5, fix)"
-git push -u origin HEAD:claude/x151-rerun-few_cluster_point_estimands
-python -u -m tests.canonical.few_cluster_point_estimands.regenerate --output "$HOME/fcpe-primary" --jobs "$(nproc --all)"
-git add -A tests/canonical/few_cluster_point_estimands && git commit -m "Regenerate the few-cluster-point-estimands primary at $RUN (X151 F5, fix)" && git push
-```
-
-`--combine` refuses a missing, repeated or unknown key. A red gate is committed and reported as it
-is. Open no pull request: X151 reviews and registers.
-
-**Scratch:** the VMs' disks, the operator's snapshot folders, `M` and `$HOME/fcpe-primary`. Delete
-the local ones once the row thread confirms receipt.
-
-**Report:** `RUN`; the branches and last commits; per VM its hours, preemptions and the snapshot it
-resumed from; the sum of `cpu_seconds`; keys with `lost` above 0; the smoke's line; the verdict lines
-of the primary's `run.log`. No cloud identifiers.
+**Report:** `RUN`; the branches and last commits; per VM its hours, `stack-<V>.txt`, preemptions and the
+snapshot it resumed from; the sum of `cpu_seconds`; keys with `lost` above 0; the smoke's last two
+lines; the primary's verdict lines. No cloud identifiers, and never quote `gcloud.log`.
