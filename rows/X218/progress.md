@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Integration is running. X216 resolved a shared documentation failure on its branch. X217 now follows X218 in the local queue.
-- Branches: Library `audit/x218` @ 45de5214264 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
+- State: Both limitation checks passed on the repaired branch. Independent review cleared the merge with one wording nit. The local suite is queued.
+- Branches: Library `audit/x218` @ 2884ebb3c01 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Integration session 65253 PID 14732 and fast suite waiter 13925 PID 15400 waiting for integration on Windows. See handoffs/X218.md. No studies.
-- Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
+- Running jobs: Windows fast suite waiter session 9541 PID 13580 behind X217 PID 18104. See handoffs/X218.md. No studies.
+- Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout needed for the local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify the shared study page after X216. Check X216 dependency.
+- Next step: Check final gates behind X217. Check X216 dependency.
 
 ## Reproduction on e88577adc2a
 
@@ -20,7 +20,7 @@ Run the compact shift property law at n=400, seed 0, curvature 0.15. Fit the nat
 | 20 | 20 | 2.856839 | 0.289945 | supported T21 |
 | 320 | 320 | 2.856332 | 0.289437 | supported T21 |
 
-All three retained grids matched the supplied edges. The label limits mentioned policy maps only. A learned LogisticRegression(max_iter=1000) at 20 bins gave experimental on both outputs. The in-sample route in src/cleverly/_support.py lines 2331–2341 reads the density family alone. The original interpreter used cloudpickle from a sibling environment. The row now has its own locked dev environment.
+All three retained grids matched the supplied edges. The label limits mentioned policy maps only. A learned LogisticRegression(max_iter=1000) at 20 bins gave experimental on both outputs. The in-sample route in src/cleverly/_support.py lines 2331â€“2341 reads the density family alone. The original interpreter used cloudpickle from a sibling environment. The row now has its own locked dev environment.
 
 ## Implementation
 
@@ -46,3 +46,5 @@ At 52b84c262ed nox -s docs, build, strict Twine, archive checks, clean Python 3.
 Repeat implementation review passed. Distribution checks on 45de5214264 passed for both clean Python 3.12 environments. See handoffs/X218.md for recovery and evidence.
 
 X216 finished its local run and fixed the shared limitation list in b6f35780b30. Integrate via X216 after the live artifact checks and verify the combined study page. X217 waiter 18104 now follows X218. Main push and full CI passed on 88b48c4a05f.
+
+Integration session 65253 finished with 16,308 passed, 2,751 skipped and one shift-policies count failure. X216 restored the eighth limitation. Merged its correction at 23fc15a5312 and the main repairs at 2884ebb3c01. Both shift limitations checks now pass. Conflict resolutions preserve the T21 grid limits, X216 ordinary targeting and cap removal, and main’s separate SNMM rate sentence.
