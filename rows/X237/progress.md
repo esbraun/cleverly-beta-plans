@@ -13,7 +13,7 @@
   `canonical_in_sample_design_width.py`, `in_sample_design_width_properties.py`, `_pilot.py`,
   `tests/unit/test_in_sample_design_width_design.py`). How it differs from section 5 of the plan is
   [below](#the-study-against-section-5).
-- **Next steps, in order:** finish the pilot (its summary CSV is committed by `summarize`), the design review, the
+- **Next steps, in order:** the design review, the
   declaration commit, the [run](run-brief.md), the reading; then the docs, whose main text is drafted on the branch; the PR.
 - **Moved labels:** [moved-labels.md](moved-labels.md), for the reviewer.
 - **Differences from the plan's text:** the learned-rule sentence names its studied design ("at most 6 columns on at least
@@ -40,3 +40,6 @@ Each change was made before the declaration and keeps every threshold.
 - **Cell 11** has 31 columns, not 30: 31 is the widest that keeps 99.5% of draws inside the limit.
 - **Shares** are read by the lower end of their exact 99% interval against .99, which is stricter than the observed share.
 - **Learners** are unpenalized (`GLM`), not scikit-learn's penalized default: the harder case for the formula.
+- **Replications** are 20,000 a cell at the limit and 8,000 for each control, not 8,000 and 10,400. In the pilot (4,000 draws a
+  design, 2,000 at 8,000 rows) the SE ratios of the 21 gated cells run from .963 to 1.030, a real spread. At 8,000 the pooled rule gives
+  the whole study a pass probability of .69, at 16,000 .89, at 20,000 .91.
