@@ -51,6 +51,15 @@ cells do: 17 of 60 keys would clear, and 31 of the other 43 stay above 1.25 agai
 forecast draws give the same share, 16 of 56. The study would come back red, and a later fix for
 the remaining keys would need it again. These are rescalings, not a rerun.
 
+- **Decision:** hold it (the project coordinator, 2026-12-22, not Eric; he can reverse it at any
+  time). Its row in `reruns-pending.md` and its "Rerun pending" note stay.
+- **What triggers the run:** a library fix that narrows clustered intervals at 9 to 20 clusters, where
+  the remaining failures sit. X313 is the candidate. No one has checked that its rule reaches these
+  cells.
+- **Check before launching:** repeat the projection at that fix's commit, with at least 30 of the
+  committed audit draws per key (about 4 core-h). Launch when it forecasts that the keys clear, and
+  re-pin `RUN` in `brief-rerun-gcp.md`.
+
 ## 1. Decisions
 
 - **Eric 2026-12-20 21:56Z (card), "Replay check only".** Studies leave the re-run only if their
