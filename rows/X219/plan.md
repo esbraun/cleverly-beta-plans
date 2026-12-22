@@ -1,5 +1,5 @@
 # X219 Check relative effects with restricted treatment adjustment
-Rev 2, 2026-12-21
+Rev 3, 2026-12-21
 
 ## 0. Sources read
 
@@ -55,7 +55,11 @@ No new estimator, result class, engine, method, target, option, family or key va
 
 ## 7. Documentation
 
-Update `docs/technical-reference/point-treatment-tmle.md:1441–1451`, `method-evidence/option-treatment-adjustment.md:3–12,23,166–179`, `method-evidence/validation-grid.md:210` and `scope-and-refusals.md:449` under that reference. Distinguish requested means from in-sample primary coverage, ATE calibration in each mode, joint requests and derived support. Preserve generated results and LDB failures. Align `evidence.md:486–490` and `docs/user-guide/methods-learners.md:1262–1271` with X217's split paragraphs. Check `docs/user-guide/data-design.md:305` for consistency. Keep the existing comparator scope. No roadmap entry.
+Update `docs/technical-reference/point-treatment-tmle.md:1441–1451`, `method-evidence/option-treatment-adjustment.md:3–12,23,166–179`, `method-evidence/validation-grid.md:210` and `scope-and-refusals.md:449` under that reference. Distinguish requested means from in-sample primary coverage, ATE calibration in each mode, joint requests and derived support. Preserve generated results and LDB failures. Align `evidence.md:486–490` and the X217 passage `docs/user-guide/methods-learners.md:1261–1278` with X217's split paragraphs. Check `docs/user-guide/data-design.md:305` for consistency. Keep the existing comparator scope. No roadmap entry.
+
+At `option-treatment-adjustment.md:173–175`, replace the blanket claim that flexible learners read experimental. The study measured only logistic GLMs for both nuisances, including controlled omissions and perturbations (`tests/studies/_option_adjustment_laws.py:199–221,307–329`). Keep the other outcome and method exclusions separate. For independent observations, a learner outside the recognized Donsker classes makes the in-sample Wald interval experimental. That condition does not apply to stacked fitting or point-only support (X217 `src/cleverly/_support.py:1758–1774,3743–3753`). The review's random forest example checks routing only. Leave the estimator and learner gates unchanged.
+
+Follow `guide/science.md` (The nuisance standard) and X217's `option-outcome-by-arm.md:167–169`. Tell readers they choose and validate their learners for their data. A supported interval certifies no learner. Link to `../../user-guide/methods-learners.md#choosing-and-checking-learners` and point to `result.assess()` for diagnostics. Preserve the corresponding user-guide link when editing the option paragraphs. Check that guidance on each affected page that discusses learner choice.
 
 Correct the current support description in `tests/canonical/option_treatment_adjustment/README.md:19–23`. For binary outcomes, T54 covers the ATE in both modes and the arm means only in sample. Requests that include the risk ratio or odds ratio are experimental. Leave the recorded run and artifacts unchanged.
 
