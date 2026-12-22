@@ -2,9 +2,9 @@
 order: 221
 priority: S1
 title: [Protect population ATE inference when few sites respond](scope.md)
-status: S1 EFA-055 plan rev 3 in review 3
+status: S1 EFA-055 plan rev 4 reviewed clean, ready to implement
 owner: Claude thread "Fix ATE inference with few responding sites"
-next: Third review of [plan rev 3](plan.md), limited to the fixes.
+next: Implement [plan rev 4](plan.md). Library PR waits for the 0.2.12 release PR and for Eric on the label question.
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: Third review of [plan rev 3](plan.md), limited to the fixes.
 - 2026-12-22 Confirmed on cleverly-tmle 4940e26b: 88.5% coverage in 1,000 fresh draws, all supported. Equal sizes and T12 fail too. Plan rev 1 written.
 - 2026-12-22 [Plan review 1](plan-review.md): 2 blockers, 9 majors, 5 minors. All adopted in rev 2. Whether large clusters should read experimental is an open question to Eric. Work assumes no, and the library PR waits for the answer.
 - 2026-12-22 [Plan review 2](plan-review-2.md): no blocker, 4 majors, 5 minors. All adopted in rev 3.
+- 2026-12-22 [Plan review 3](plan-review-3.md): implement, 3 minors folded into rev 4. The plan phase is done.
