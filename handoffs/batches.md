@@ -9,7 +9,7 @@ Each row's scope is `rows/<ID>/scope.md`.
 | A | Dose and simultaneous bands | X204, X205, X206, X270, X272 | none | none | free |
 | B | Support reasons and derived labels | X214, X215, X225, X227, X233, X284, X302, X305 | `_support.py`, `_inference_status.py` | none | free |
 | C | Support rows and their caveats | X211, X212, X222, X223, X232, X234, X235, X243 | `_support_rows.py`, `support_dispositions.py`, which S1 rows also edit: sync first | none | free |
-| D | Refusals and input checks | X196, X197, X247, X251, X252, X253, X300, X303 | none | claude/project-thread-1g6v3h | claimed 2026-12-22, plan next |
+| D | Refusals and input checks | X196, X197, X247, X251, X252, X253, X300, X303 | none | claude/project-thread-1g6v3h | plan rev 1 in `rows/X196/plan.md`, plan review next |
 | E | Available methods and the study API | X248, X249, X254, X256, X277, X278, X279, X280 | `study.py` | none | free |
 | F | Refuters, learner checks and sensitivity | X191, X195, X262, X263, X265, X283, X291, X304 | none | batch F thread | claimed 2026-12-22, on `claude/project-thread-gm5ola`; plan next |
 | G | Riesz fits | X194, X255, X297, X298 | none | none | free |
