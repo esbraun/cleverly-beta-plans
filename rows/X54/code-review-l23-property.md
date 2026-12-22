@@ -66,3 +66,16 @@ Caught: no G1 at fail looks, no lock, G2- imputation removed, boundary_pass unli
 | m2 replay | Id sums and the audit file checked; an independent refit sample goes in the property brief. |
 | m3, m4, m5, m6, m7 | Fixed (start over on a missing file; memory and I/O errors raise; flags validated; 752 keys; packing by expected draws). |
 | m8 record-time items | Open, before registration: clause rule in `PROPERTY_RULES`, module lists, unreadable cells. |
+
+## Re-review (2026-12-22, Opus medium) and its remediation (cleverly-tmle `72727724`)
+
+Fixes confirmed, lost-share characteristic reproduced to 0.000005, neither rule anti-conservative,
+and removing a regimen changes no other estimate (four designs, 1e-9). Verdict: fix first, for one
+hole, then ready.
+
+| finding | disposition |
+| --- | --- |
+| major: row checkpoints inside a first slice carried no stamp | Fixed: the declaration's digest is in the checkpoint's name; test. |
+| minor: the driver's use of `exclude` untested | Fixed: driver test. |
+| minor: the heavy-tail flag is weak at the largest counts | Pooled over size laws and mechanisms; the limit is stated in plan 5.8. |
+| nit: two changed checkouts share a stamp | A property shard refuses a changed checkout. |
