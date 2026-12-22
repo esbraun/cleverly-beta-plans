@@ -282,8 +282,8 @@ A finished item leaves this table in the PR that registers its result.
 
 | # | row / study | branch @ commit | command | budget | reading | status |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 82 | X2 R `survey` 4.5 comparator of the replicate variance arithmetic, `replicate-weight-tmle` (S1) and `replicate-weight-ltmle` (S2) | driver not written | X2 plan rev 6.1, S1 and S2 "Comparator" | small (variance arithmetic only) | next free thread | needs driver |
-| 83 | X5 R `medshift` comparator for `mediation-incremental` | driver not written (placeholder reference on main) | X5 plan rev 9.0 | to size | next free thread | needs driver |
+| 82 | X2 R `survey` 4.5 comparator of the replicate variance arithmetic, `replicate-weight-tmle` (S1) and `replicate-weight-ltmle` (S2) | driver not written | X2 plan rev 6.1, S1 and S2 "Comparator" | small (variance arithmetic only) | next free thread | needs driver, checked 2026-12-22 |
+| 83 | X5 R `medshift` comparator for `mediation-incremental` | driver not written (placeholder reference on main) | X5 plan rev 9.0 | to size | next free thread | needs driver, checked 2026-12-22 |
 
 Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Python evidence
 (2026-12-09); each needs its driver written first (plans at the archived row files, `archive/INDEX.md`).

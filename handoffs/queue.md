@@ -47,7 +47,6 @@ All are paused. Resume them in this order, one at a time, through the queue scri
 | 3 | L-A2R (rerun-3) | adaptive_iptw_pairing-r3 | daf64b25 | claude/x151-regen-adaptive_iptw_pairing-r3 | not started. Report must quote failure-accounting.csv's agreement line and agreement.csv's pd_known_arms_one_step rows. Once it starts cleanly, delete L-A2's scratch `adaptive-iptw-pairing/d4b3bda2e8f5` and worktree `x151-regen-adaptive_iptw_pairing` |
 | 4 | L-A1 (rerun-4) | few_cluster_adaptive_learners-r4 | daf64b25 | claude/x151-regen-few_cluster_adaptive_learners-r4 | not started |
 | 5 | X138 | p02c calibration, attempt 4 | tmle d59c86c8, plans 4eaad5da | claude/x138-calibrate-g | brief `rows/X138/brief-calibrate-laptop.md` on claude/x138-plan. Needs the laptop to itself for 15-20 h and `~/local-queue/HOLD`. Eric has paused Windows Update and set Best performance. Turning off Automatic Maintenance (HKLM) needs his elevated step |
-| 6 | X141 C1 | selective resume | 874e935c | plans claude/x141-c1-results / -records | first point the uv junction `%APPDATA%/uv/python/cpython-3.13-windows-x86_64-none` at cpython-3.13.16 (Eric approved). Relaunch without `--fresh` and check that it reuses about 1,186 replicates in `adaptive-tmle-selective/90e9dd9345e8` |
 
 To relaunch rows 1-4, make a copy of `queue2.sh` (as `queue3.sh`). Drop its first-line wait for
 `f6/status.log`, set `ROWS="adaptive_iptw_pairing:declared:-r3

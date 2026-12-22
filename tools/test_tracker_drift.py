@@ -277,6 +277,7 @@ class DriftTests(unittest.TestCase):
         self.assertEqual([m for m, p, _ in plans.posts], ["POST", "POST"])  # label, then issue
         plans.issues = [{"number": 4, "title": td.ISSUE_TITLE, "body": "## old head\nbody", "labels": []}]
         self.assertEqual(td.sync_issue(plans, "## new head\nbody", clean=False), "updated #4")
+        self.assertEqual(plans.posts[-1], ("PATCH", "/issues/4", {"body": "## new head\nbody"}))
         self.assertEqual(td.sync_issue(plans, "## new head\nother", clean=False), "updated #4")
         self.assertEqual(td.sync_issue(plans, "clean", clean=True), "closed 1 issue(s)")
         self.assertEqual(plans.posts[-1], ("PATCH", "/issues/4", {"state": "closed", "state_reason": "completed"}))
@@ -337,6 +338,18 @@ class PlansGitTests(unittest.TestCase):
         since = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
         self.assertEqual(g.unlanded("feat", since), ["rows/X6/progress.md"])
         self.assertIsNone(g.unlanded("missing", since))
+
+    def test_run_folder_at_the_top_belongs_to_its_row(self):
+        self.git("checkout", "-q", "-b", "runs", "main")
+        for path in ("x70-c1/s1/rows.csv", "x6-c1/s1/rows.csv", "tools/x70.py"):
+            self.write(path, path)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "runs")
+        self.git("update-ref", "refs/remotes/origin/runs", "runs")
+        since = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
+        # X70 is closed, X6 open; a shared file always counts.
+        self.assertEqual(td.PlansGit(self.root, {"X6"}).unlanded("runs", since),
+                         ["tools/x70.py", "x6-c1/s1/rows.csv"])
 
     def test_reads_only_the_branch_commits(self):
         """Merging main in adds no finding, and main's own commits are not read again."""

@@ -543,9 +543,10 @@ class PlansGit:
             if mine == theirs or mine in main.blobs:
                 continue  # the same content is in main, here or at another path
             if theirs is None:
-                m = re.match(r"rows/([^/]+)/", path)
-                if m and norm_id(m.group(1)) not in self.open_ids:
-                    continue  # its row closed; close-row deleted its files
+                # ``rows/X141/...``, or a run branch's own top folder ``x141-c1/...``
+                m = re.match(r"rows/([^/]+)/|(?i:(x\d+)(?:-[^/]*)?/)", path)
+                if m and norm_id(m.group(1) or m.group(2)) not in self.open_ids:
+                    continue  # its row closed: a leftover for branch-hygiene
                 if path in main.deleted:
                     continue  # main deleted it on purpose
             elif main.touched.get(path, 0) >= branch.touched[path]:
