@@ -2,6 +2,33 @@
 
 ## Current state
 
+### 2026-12-22 02:15Z (handoff note)
+
+- **Step 7 is running on GCP** at RUN `0d99f070`, after Eric's go on 12-21 20:03Z. Shards 2, 3 and
+  4 are in the SL block with no errors, and shard 1 follows them; the result is expected about
+  07:15Z. Run log: `fixes/F18/step6/declaration.md` section 8.1.
+- **Implementation review of the library change:** `fixes/F18/step8/impl-review-1.md`, one blocker
+  (calibration in the first pass of a cross-fitted two-phase fit moves the estimate) and one major
+  (stratum support counts). Neither touches a study cell. The fixes, the merge of main and the
+  docs go on tmle `claude/x151-f18-pr`; the run branch stays at `0d99f070`.
+- **Next:** register the step 7 record, open the library PR from `claude/x151-f18-pr`, then send
+  the merge commit and the reruns-pending list to the release and re-run threads.
+
+### 2026-12-22 02:15Z (settled records from the TRACKER drift check)
+
+- **The rerun-9 run of `few_cluster_floor_tmle` is superseded; do not resume it.** Its HANDOFF.md
+  (plans `claude/x151-regen-few_cluster_floor_tmle-r9-ck`, 12-14) stopped at RUN `7b31d2e0`. The
+  study was then regenerated in full at `08a5e5ac`, a descendant of that RUN, and the record is on
+  tmle main (`8b1ce291`, 12-18; its `manifest.json` names `08a5e5ac`). Any later re-run belongs to
+  the consolidated one (`fixes/regen/screen/plan.md`), at a new commit, so the old checkpoints
+  cannot serve it.
+- **X151-F12 is fixed by cleverly-tmle #1102** (merged 12-09, `7bdd28ea`): a two-phase fit with
+  non-constant user weights matches no support row and reads experimental. It is a label change,
+  and no study moved.
+- **`claude/x151-f1-regen-few-cluster-adaptive-learners` can be deleted.** It holds partial
+  checkpoints of the stopped G11 run and its SUPERSEDED.md. Before this note, no Markdown, Python,
+  CSV, JSON, text or log file on plans main named it.
+
 ### 2026-12-21 19:45Z (handoff note)
 
 - **Step 6 done.** The ATT input read (two Claude Cloud shards, `claude/x151-f18-att-read-0`/`-1`,
