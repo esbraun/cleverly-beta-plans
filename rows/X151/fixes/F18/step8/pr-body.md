@@ -193,11 +193,17 @@ Two rows hold expected failures, marked **expected failure**.
 | `test_few_cluster_fold_variance_design` | two checks fit without the calibration | they compare the estimate's curve with the pooled record of the same fit, and a declared mechanism with a fitted one |
 | `test_omitted_variable_bound_harness` **(expected failure)** | the refit of the committed rows is split: the estimates are still asserted, and the standard errors, limits and coverage are a non-strict expected failure while the ledger dates the study | the committed standard errors predate this change. X151-F18 owns it |
 | `test_rm18_boundary_diagnostic`, `test_rm19_one_sided_increment_diagnostic` **(expected failure)** | the refits of committed DR-TMLE rows are split: the estimates and the R rows are still asserted to 1e-9, and the `cleverly` standard errors are a non-strict expected failure while the ledger dates the studies. RM18 also holds every standard error within 1e-3, and holds the one undated study in full | the committed standard errors predate the smaller leverage factor, and move by at most 8e-5. X151-F5 owns it |
+| `test_sensitivity_limit_coverage_design`, `test_x26_crossfit_bias_reading` **(expected failure)** | the refits of committed rows are split: the estimates (and the `nu2` errors) are still asserted, and the exact standard errors are an expected failure while the ledger lists the study | the committed standard errors predate this change. X151-F18 owns the first, and roadmap fix 6 the second. The rerun of `omitted_variable_bound_plugin` must rerun the diagnostic too |
+| `test_weighted_tmle_method_study` | divides the committed standard errors by the factor they were recorded under, and checks that against a refit to 1e-9 | the factor changed; the exact bounds are asserted at the same tolerance |
+| `test_msm`, `test_cde_projection`, `test_longitudinal_msm`, `test_learned_rule_optimal_compositions_harness` | the arm report of a saturated model is fitted without the calibration; the small fits run with the floors lifted | a working-model coefficient reads the fitted propensity; the sparse-arm label hides the row under test. At the study's 2,000 rows the learned-rule fits keep their label |
+| `canonical_hazard_time_varying`, `canonical_hazard_multinode`, `canonical_survival_node_bounds` (study code) | admit the sparse-arm label, which keeps the curve and the interval | their exact samples have few rows. In the draws checked at the registered sizes the smallest count is 36, over the floor of 20 |
+| `test_support_reason_text` | the case of the cluster label is gone, and one for the uncorrected note is new | that label was removed. Both notes print a count just under the floor as #1252 asks |
+| `test_replay_committed` | replays `shift-policies`, not `weighted-tmle` | the standard errors of `weighted-tmle` moved; the test is about the tool |
 | `test_outcome_tail`, `test_bootstrap_intervals` | four recorded intervals follow the new standard errors, by at most 4e-4; the estimates are unchanged | they pin the shipped default |
 | `test_riesz_mar` | two parity checks leave out the calibration | `RieszTMLE` reads the fitted propensity |
 | `test_refutation_gate`, `test_capability_row_sweep` | one check in each runs with the floors lifted | the first fit's label withholds the verdict under test; the second replays fits that were cached with the floors lifted |
 | `test_missingness_tilt_targeted`, `test_two_phase`, `test_longitudinal_truncation_refit` | new tests only | each fails without its fix above |
-| `tests/unit/tutorial_semantics/` (12 modules) | recorded numbers, labels and one hand rebuild follow the new standard errors | the pages were executed again; `cross_fitting` rebuilds the curve at the calibrated propensity, and `msm_projections` compares a saturated model with a fit without the calibration |
+| `tests/unit/tutorial_semantics/` (13 modules) | recorded numbers, labels and one hand rebuild follow the new standard errors | the pages were executed again; `cross_fitting` rebuilds the curve at the calibrated propensity, and `msm_projections` compares a saturated model with a fit without the calibration |
 | `tutorial_semantics/msm_projections.py` **(looser bound)** | each arm interval may be up to 1.2 times as wide as the matching coefficient's, up from 1.1. It must now be strictly wider | the arm intervals take the calibration and the leverage factor, and the working-model coefficients take neither |
 | `test_arm_leverage_compositions`, `test_arm_leverage_derived`, `test_propensity_calibration` | new modules | the two changes and the review findings |
 | `test_method_engine_options` | a longitudinal fit refuses `calibrate_propensity` | new setting |
@@ -220,6 +226,8 @@ Targeted runs only. The full suite was not run; CI runs it.
 - `test_interval_audit` ran in part, because it did not finish in 25 minutes. None of the checks that
   ran failed.
 - `test_method_evidence` ran in part: about 2,600 of its 16,418 checks, none failed.
+- The first CI run failed 4 notebook refits and 11 modules, all on recorded standard errors, labels or test set-ups that this
+  change moves. They are fixed as the table says, and each passes here.
 - `ruff`, `mypy`, `sphinx -W` and `tests.docs_impact` are clean.
 
 ## Docs
