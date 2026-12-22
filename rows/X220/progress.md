@@ -5,7 +5,7 @@
 - State: Independent reviews cleared the implementation at 508e3cd0c9e after the learner guidance fix. Main repair #1249 owns #1250.
 - Branches: Plans `audit/x220-validation` @ 4b8ca4607c0c. Library `audit/x220` @ 508e3cd0c9e.
 - Open PRs: none for the library row.
-- Running jobs: Local confirmation of the combined sweep and plotting modules with the default environment. No studies or checkpoints.
+- Running jobs: None.
 - Scratch: Windows temporary directory files X220matrix.log, X220pair.log, X220links.log, X220plot.log, X220nox.log and X220nox2.log.
 - Open decisions: none.
 - Next step: Check the combined plot run and library repair #1249 before opening the library PR.
@@ -44,7 +44,7 @@ The study inputs, estimates, draws and verdicts remain unchanged. No rerun appli
 - The links module passed 7,676 checks across runs after restoring 123 tracked paths.
 - Sweep and plot matrix ran 1,653 tests. The first invocation failed 83 plot cases, which passed
   under MPLBACKEND=Agg. The original sweep plus the first failing case passed together on the
-  default backend. The original failure's cause is unconfirmed.
+  default backend. The exact original command then passed all 1,653 tests in 402.72 seconds. The initial cause is unconfirmed.
 - Ruff lint and format, mypy, prose, docs impact with the draft body, nox docs and the
   incremental rebuild after learner guidance passed. The additional notebooks contain no
   restricted mean claims. Scope and refusals describes unchanged input checks. Reading output
