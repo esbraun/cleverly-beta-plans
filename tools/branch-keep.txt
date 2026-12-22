@@ -1,5 +1,5 @@
 # Branches tools/branches.py never deletes, beyond its built-in rules (default branch, open pull
-# requests, commits in the last 14 days, names in TRACKER.md, rows/ and handoffs/).
+# requests, commits in the last 14 days, names in rows/, handoffs/ and queue/).
 #
 # One line each: <repo name or *> <branch glob> <reason>. Prefer naming the branch in the row's
 # files instead: that protection ends by itself when the row closes. Add a line here only for a
@@ -10,3 +10,4 @@
 cleverly-tmle  claude/pgf-rule-rerun-hold  X119 (closed 2026-11-26) part (e): parametric g-formula rule-cell rerun outputs held and not adopted (existing rows' intervals differ from base); kept for audit until 2026-12-12, then delete this line
 cleverly-tmle  claude/x165-few-folds-ckpt  X165-F10b (closed 2026-12-18): raw chunks and reps of the snmm_few_folds study, cited by sha256 in tests/canonical/snmm_few_folds/primary/{sizing,decision}.json on main
 cleverly-tmle  claude/x165-repeated-ckpt  X165-F10b (closed 2026-12-18): shard checkpoints and support records of the structural-nested-mean-repeated run (#1214)
+cleverly-beta-plans  tracker-view  the generated tracker, rebuilt by .github/workflows/tracker-view.yml

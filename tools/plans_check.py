@@ -25,6 +25,9 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tracker  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 
 #: Files allowed at the root.
@@ -44,6 +47,7 @@ ROOT_DIRS = {
     "archive",
     "external-review",
     "handoffs",
+    "queue",
     "tools",
     ".claude",
     ".github",
@@ -75,11 +79,16 @@ GUIDE_FILES = (
 #: Handoff names that are thread roles or shared lists rather than row ids.
 HANDOFF_ROLES = {"TEMPLATE", "batches", "queue", "research", "coordinator", "release"}
 
-#: Headings TRACKER.md must keep, in order.
-TRACKER_HEADINGS = ("## Priority", "## In flight", "## Open rows", "## Study queue", "## IDs", "## Log")
+#: A table row about a row, queue item or batch. TRACKER.md and handoffs/batches.md hold none, or
+#: PRs on different rows would collide there again.
+STATE_LINE = re.compile(r"^\|\s*(?:-|S?\d+(?:\.\d+)?[a-z]?|[A-Z]|(?:X|F|Fix-)\d+.*?)\s*\||^[-*] \d{4}-\d\d-\d\d|^Next free:|^[<=>]{7}")
+ROW_ID = re.compile(r"(?:X|F|Fix-|[A-Z]+-?)\d[\w.]*")
+#: archive/INDEX.md is frozen: a later close writes its own file in archive/closed/.
+FROZEN_INDEX_ROWS = 220
 
 #: Size budgets in bytes or lines.
-TRACKER_MAX_BYTES = 40_000
+TRACKER_MAX_BYTES = 16_000
+ROW_MAX_BYTES = 8_000
 README_MAX_LINES = 200
 #: Every session pays for what it reads here on each later turn, so a guide file that outgrows its
 #: budget is tightened or split, not raised.
@@ -90,7 +99,7 @@ GUIDE_MAX_BYTES = 32_000
 FINISHED = re.compile(r"^\s*\**\s*(DONE|MERGED|FOLDED|WITHDRAWN|REGISTERED|done|merged|registered)\b")
 
 #: Superseded rules that must not come back into the forward-looking files. Each pattern names
-#: why it is wrong. Lines of the TRACKER log are exempt (they record history).
+#: why it is wrong.
 BANNED = (
     (re.compile(r"gh pr (merge|create|view)"), "GraphQL porcelain is refused; use `gh api` REST (guide/environment.md)"),
     (re.compile(r"GitHub MCP tools for|`(push_files|get_job_logs)` tool"), "the GitHub MCP tools are retired (2026-11-30); use `gh api` REST (guide/environment.md)"),
@@ -171,18 +180,6 @@ def table_rows(text: str, heading: str) -> list[list[str]]:
     return rows[1:] if rows else []
 
 
-def open_row_ids(tracker: str) -> set[str]:
-    """Ids of TRACKER's open rows and in-flight work, from the first word of each row cell."""
-    ids: set[str] = set()
-    for cells in table_rows(tracker, "## Open rows"):
-        if len(cells) > 1 and cells[1]:
-            ids.add(cells[1].split()[0])
-    for cells in table_rows(tracker, "## In flight"):
-        if cells and cells[0]:
-            ids.add(cells[0].split()[0].rstrip(":"))
-    return ids
-
-
 def legacy_owner(name: str) -> str | None:
     """The legacy row whose root prefix ``name`` uses, if any."""
     for row, prefixes in LEGACY_ROWS.items():
@@ -210,7 +207,7 @@ def root_name_allowed(name: str, open_ids: set[str], today: dt.date) -> Finding 
         return Finding(bare, f"row {owner} is no longer open; close it with "
                              f"`python tools/plans.py close-row {owner}`, which deletes its root files")
     return Finding(bare, "not allowed at the root; a row's files go in rows/<ID>/ "
-                         "(`python tools/plans.py new-row <ID>`)")
+                         "(open the row with `python tools/plans.py new-row`)")
 
 
 def check_root(files: list[str], open_ids: set[str], today: dt.date) -> list[Finding]:
@@ -231,18 +228,20 @@ def check_folders(root: Path, files: list[str], open_ids: set[str]) -> list[Find
     row_dirs = {f.split("/")[1] for f in files if f.startswith("rows/") and f.count("/") >= 2}
     for row in sorted(row_dirs):
         if row not in open_ids:
-            findings.append(Finding(f"rows/{row}/", "no open TRACKER row has this id; close it with "
-                                                    f"`python tools/plans.py close-row {row}` or add its row"))
+            findings.append(Finding(f"rows/{row}/", "has no row.md, so the row is not open; open it with "
+                                                    f"`python tools/plans.py new-row {row} --title ... --owner ...`, or "
+                                                    "delete the folder if the row closed"))
     for f in files:
         if f.startswith("rows/") and f.count("/") == 1:
             findings.append(Finding(f, "rows/ holds one folder per open row, rows/<ID>/, and no loose files"))
-        if f.startswith("handoffs/") and f.endswith(".md"):
+        if f.startswith("handoffs/") and f.count("/") == 1 and f.endswith(".md"):
             stem = Path(f).stem
             if stem not in HANDOFF_ROLES and stem not in open_ids:
                 findings.append(Finding(f, "handoff of a row that is not open; delete it"))
-        if f.startswith("archive/") and f not in ("archive/INDEX.md", "archive/tracker-history.md"):
-            findings.append(Finding(f, "archive/ holds only INDEX.md and tracker-history.md; "
-                                       "finished files leave the tree and INDEX.md names their commit"))
+        if (f.startswith("archive/") and f not in ("archive/INDEX.md", "archive/tracker-history.md")
+                and not re.fullmatch(r"archive/closed/\d{4}-\d\d-\d\d-[^/]+\.md", f)):
+            findings.append(Finding(f, "archive/ holds INDEX.md, tracker-history.md and "
+                                       "closed/<date>-<ID>.md, which close-row writes"))
     for name in GUIDE_FILES:
         if f"guide/{name}" not in files:
             findings.append(Finding(f"guide/{name}", "missing guide file"))
@@ -256,47 +255,47 @@ def check_folders(root: Path, files: list[str], open_ids: set[str]) -> list[Find
 
 
 def check_tracker(root: Path) -> list[Finding]:
+    """TRACKER.md and batches.md hold no row state, and every row, queue and batch file parses."""
+    findings: list[Finding] = []
     path = root / "TRACKER.md"
     if not path.exists():
-        return [Finding("TRACKER.md", "missing")]
-    text = path.read_text(encoding="utf-8")
-    findings: list[Finding] = []
-    size = len(text.encode("utf-8"))
-    if size > TRACKER_MAX_BYTES:
-        findings.append(Finding("TRACKER.md", f"{size:,} bytes, over the {TRACKER_MAX_BYTES:,} budget; "
-                                              "close finished rows and move old log lines to the archive"))
-    positions = []
-    for heading in TRACKER_HEADINGS:
-        idx = text.find("\n" + heading + "\n")
-        if idx < 0:
-            findings.append(Finding("TRACKER.md", f"missing heading `{heading}`"))
-        positions.append(idx)
-    present = [p for p in positions if p >= 0]
-    if present != sorted(present):
-        findings.append(Finding("TRACKER.md", "headings out of order; keep " + ", ".join(TRACKER_HEADINGS)))
-    for cells in table_rows(text, "## Open rows"):
-        if len(cells) > 2 and FINISHED.match(cells[2]):
-            findings.append(Finding("TRACKER.md", f"open row {cells[0]} ({cells[1][:40]}) reads finished; "
-                                                  f"close it with `python tools/plans.py close-row "
-                                                  f"{cells[1].split()[0]}`"))
-    for cells in table_rows(text, "## Study queue"):
-        if cells and FINISHED.match(cells[-1]):
-            findings.append(Finding("TRACKER.md", f"queue item {cells[0]} reads finished; move it to "
-                                                  "archive/tracker-history.md with its row's registration"))
-    if not re.search(r"Next free: \*\*X\d+\*\*", text):
-        findings.append(Finding("TRACKER.md", "the IDs section lost its `Next free: **X<n>**` line"))
-    today = dt.date.today()
-    log = text.split("\n## Log\n", 1)[1] if "\n## Log\n" in text else ""
-    for line in log.splitlines():
-        if line.startswith("- "):
-            m = DATE.search(line)
-            if not m:
-                findings.append(Finding("TRACKER.md", f"log line without a date: {line[:60]}", "warning"))
-            else:
-                age = (today - dt.date.fromisoformat(m.group(1))).days
-                if age > 30:
-                    findings.append(Finding("TRACKER.md", f"log line {age} days old; move it to the archive "
-                                                          f"unless its row is still open: {line[:60]}", "warning"))
+        findings.append(Finding("TRACKER.md", "missing"))
+    elif (size := path.stat().st_size) > TRACKER_MAX_BYTES:
+        findings.append(Finding("TRACKER.md", f"{size:,} bytes, over the {TRACKER_MAX_BYTES:,} budget"))
+    for name in ("TRACKER.md", "handoffs/batches.md"):
+        if not (root / name).exists():
+            continue
+        for number, line in enumerate((root / name).read_text(encoding="utf-8").splitlines(), 1):
+            if STATE_LINE.match(line):
+                findings.append(Finding(f"{name}:{number}", "no row state or log here since 2026-12-22: keep main's "
+                                        "version of this file and put your change in rows/<ID>/row.md, "
+                                        "queue/<n>.md or handoffs/batches/<letter>.md (guide/process.md, "
+                                        "\"Row files\")"))
+    rows = tracker.rows(root)
+    for record in [*rows, *tracker.queue(root), *tracker.batches(root),
+                   *tracker.load(root, "archive/closed/*.md", tracker.CLOSED_KEYS)]:
+        findings += [Finding(record.path, p) for p in record.problems]
+    recent = {c.get("row") for c in tracker.load(root, "archive/closed/*.md", tracker.CLOSED_KEYS)}
+    for r in rows:
+        if not ROW_ID.fullmatch(r.id):
+            findings.append(Finding(r.path, f"{r.id!r} is not a row ID; name the folder X313, F44, Fix-22 or RELEASE-0.2.13"))
+        if FINISHED.match(r.get("status")):
+            findings.append(Finding(r.path, f"reads finished; close it with `python tools/plans.py close-row {r.id}`"))
+        if not re.fullmatch(r"(S[1-4](\.\d+)?)?", r.get("priority")):
+            findings.append(Finding(r.path, "`priority:` is S1 to S4, or S3.1 to go before a plain S3, or absent"))
+        if r.id in recent and "reopened" not in "\n".join(tracker.log_lines(r)):
+            findings.append(Finding(r.path, f"{r.id} belongs to a closed row (archive/closed/); take a free number with "
+                                            f"`python tools/plans.py renumber {r.id}`, or log that the row reopened"))
+        size = (root / r.path).stat().st_size
+        if size > ROW_MAX_BYTES:
+            findings.append(Finding(r.path, f"{size:,} bytes, over the {ROW_MAX_BYTES:,} budget; it holds the current "
+                                            "state and one log line per claim, decision, merge or close. Move "
+                                            "detail to progress.md"))
+    for q in tracker.queue(root):
+        if not q.id.isdigit():
+            findings.append(Finding(q.path, "name a queue item queue/<number>.md"))
+        if FINISHED.match(q.get("status")):
+            findings.append(Finding(q.path, "reads finished; delete the file in the PR that registers its result"))
     return findings
 
 
@@ -313,8 +312,13 @@ def check_index(root: Path) -> list[Finding]:
             dates.append(cells[0])
             if len(cells) >= 5 and re.fullmatch(r"[0-9a-f]{7,40}", cells[-1]):
                 commits.add(cells[-1])
-    if dates != sorted(dates, reverse=True):
-        findings.append(Finding("archive/INDEX.md", "rows must run newest first by completion date"))
+    if len(dates) != FROZEN_INDEX_ROWS:
+        findings.append(Finding("archive/INDEX.md", f"has {len(dates)} rows, not the {FROZEN_INDEX_ROWS} it was frozen "
+                                                    "with; keep main's version, and close a row with "
+                                                    "`python tools/plans.py close-row <ID>`, which writes its "
+                                                    "own file in archive/closed/"))
+    commits |= {r.get("commit") for r in tracker.load(root, "archive/closed/*.md", tracker.CLOSED_KEYS)
+                if re.fullmatch(r"[0-9a-f]{7,40}", r.get("commit"))}
     for commit in sorted(commits):
         try:
             ok = subprocess.run(["git", "-C", str(root), "cat-file", "-e", f"{commit}^{{commit}}"],
@@ -340,7 +344,8 @@ def heading_slugs(text: str) -> set[str]:
 def check_links(root: Path, files: list[str]) -> list[Finding]:
     findings: list[Finding] = []
     scope = [f for f in files if f.endswith(".md") and (
-        f in ("README.md", "TRACKER.md") or f.startswith(("guide/", "archive/INDEX")))]
+        f in ("README.md", "TRACKER.md") or f.startswith(("guide/", "archive/INDEX", "handoffs/batches", "queue/"))
+        or re.fullmatch(r"rows/[^/]+/row\.md", f))]
     for f in scope:
         text = (root / f).read_text(encoding="utf-8")
         for target in LINK.findall(text):
@@ -363,12 +368,7 @@ def check_banned(root: Path) -> list[Finding]:
         path = root / f
         if not path.exists():
             continue
-        in_log = False
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if f == "TRACKER.md" and line.startswith("## "):
-                in_log = line.strip() == "## Log"
-            if in_log:
-                continue
             for pattern, why in BANNED:
                 if pattern.search(line):
                     findings.append(Finding(f"{f}:{number}", f"superseded wording `{pattern.pattern}`: {why}"))
@@ -390,8 +390,7 @@ def run(root: Path = ROOT, today: dt.date | None = None) -> list[Finding]:
     """Every finding for the tree at ``root``."""
     today = today or dt.date.today()
     files = tracked_or_present(root)
-    tracker = (root / "TRACKER.md").read_text(encoding="utf-8") if (root / "TRACKER.md").exists() else ""
-    open_ids = open_row_ids(tracker)
+    open_ids = tracker.open_ids(root)
     findings: list[Finding] = []
     findings += check_root(files, open_ids, today)
     findings += check_folders(root, files, open_ids)

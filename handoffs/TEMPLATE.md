@@ -27,7 +27,7 @@ what is done, and what the row waits on.>
 | where | what | command or queue row | branch@commit | output goes to | who relays the result |
 | --- | --- | --- | --- | --- | --- |
 | cloud | <study part> | `<command>` (resumable: yes/no) | <branch@sha> | <path or branch> | this thread |
-| local queue | <TRACKER queue row> | <row number> | <branch@sha> | <plans path> | queue thread via coordinator |
+| local queue | <study> | <queue/n.md> | <branch@sha> | <plans path> | queue thread via coordinator |
 
 ## Waiting on the user
 

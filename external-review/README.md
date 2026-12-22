@@ -59,4 +59,4 @@ A later review run writes new files with a suffix (`codex-deep-review-2.md`,
   X145 to X183. Unlike the reviews above, the audit runs as TRACKER rows
   (its plan, section 8).
 - External follow-up audit, 2026-12-19: its 126 confirmed findings run as TRACKER rows from X186
-  on, listed under "Priority" in [TRACKER.md](../TRACKER.md).
+  on, ordered under "Priority" in [TRACKER.md](../TRACKER.md).
