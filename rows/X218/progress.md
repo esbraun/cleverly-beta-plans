@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Independent review of the red main plan cleared the narrow lock change with no findings. Four-worker pre-sync run passed the old stall point. Integrated package gates passed.
+- State: Red main PR 1270 at a22a1306ad1 on audit/x218-red-1268 serializes RM18 refits with measured peaks. All 37 targeted checks passed after five red controls. Review clear. No exemptions changed.
 - Branches: Library `audit/x218` @ 4524f51cffe pushed, includes X216 #1256 and X217 #1259. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Full CI 51183032440 at 4524f51cffe. Pre-sync full CI 51090125212 passed. Dedicated four-worker GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Implement and verify the scheduling change on audit/x218-red-1268.
+- Next step: Monitor Linux memory checks in 1270 and X218 full CI. Merge the red main fix first.
 
 ## Reproduction on e88577adc2a
 
