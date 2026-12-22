@@ -1,0 +1,24 @@
+cf-n1000-p100      m=1000 p/n=0.1000 cover=0.952(0.007) SE/SD=0.985 bias/SD=+0.01 supported=1.00 T02.binary {'influence_curve': 1000} fail=0
+   18s
+cf-n1000-p250      m=1000 p/n=0.2500 cover=0.959(0.006) SE/SD=1.004 bias/SD=-0.04 supported=1.00 T02.binary {'influence_curve': 1000} fail=0
+   33s
+mis-n2000-p40      m=1000 p/n=0.0200 cover=0.955(0.007) SE/SD=1.006 bias/SD=+0.01 supported=1.00 T01.binary {'influence_curve': 999, 'sparse_arm_plugin': 1} fail=0
+   11s
+mis-n8000-p160     m=1000 p/n=0.0200 cover=0.951(0.007) SE/SD=0.980 bias/SD=-0.00 supported=1.00 T01.binary {'influence_curve': 1000} fail=0
+   54s
+mis-n2000-p200     m=1000 p/n=0.1000 cover=0.945(0.007) SE/SD=0.956 bias/SD=+0.05 supported=0.59 T01.binary {'influence_curve': 594, 'sparse_arm_plugin': 406} fail=0
+   22s
+wt-n1000-p20       m=1000 p/n=0.0200 cover=0.946(0.007) SE/SD=0.942 bias/SD=-0.06 supported=0.00 T06 {'sparse_arm_plugin': 1000} fail=0
+   5s
+wt-n1000-p50       m=1000 p/n=0.0500 cover=0.932(0.008) SE/SD=0.889 bias/SD=-0.03 supported=0.00 T06 {'sparse_arm_plugin': 1000} fail=0
+   6s
+wt-n1000-p100      m=1000 p/n=0.1000 cover=0.899(0.010) SE/SD=0.805 bias/SD=-0.03 supported=0.00 T06 {'sparse_arm_plugin': 1000} fail=0
+   9s
+ols-n1000-p20      m=1000 p/n=0.0200 cover=0.938(0.008) SE/SD=0.962 bias/SD=+0.01 supported=0.00 T01.continuous {'influence_curve': 1000} fail=0
+   4s
+ols-n400-p7        m=1000 p/n=0.0175 cover=0.953(0.007) SE/SD=1.010 bias/SD=+0.04 supported=0.00 T01.continuous {'influence_curve': 1000} fail=0
+   3s
+bin-n1000-p20      m=1000 p/n=0.0200 cover=0.957(0.006) SE/SD=1.011 bias/SD=-0.04 supported=1.00 T01.binary {'influence_curve': 1000} fail=0
+   5s
+mar-n1000-p100 ALL FAILED DataError: Y has 317 missing value(s) but no missingness indicator was supplied. Declare one (1 = outcome observed) with missingness=<column> on PointTreatment, or delta=<column> on fit() or CausalData, so the missingness mechanism is estimated and enters the clever covariate.
+   4s
