@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Full CI passed. The eight-worker GCP run lost a worker to an OOM kill. No laptop retest. PyPI 0.2.12 not yet published.
+- State: Full CI passed. First GCP instance and disk removed after confirmed worker OOM. Same tree assigned to four workers on a new instance. No laptop retest. Main green on retry. PyPI publication pending.
 - Branches: Library `audit/x218` @ adcc87b0008 pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Full CI 51090125212 passed. Dedicated GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Keep the PyPI hold. Verify cleanup and repeat the GCP gate at lower concurrency.
+- Next step: Verify GCP and PyPI completion before merging any PR.
 
 ## Reproduction on e88577adc2a
 
