@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Full CI passed. First GCP instance and disk removed after confirmed worker OOM. Same tree assigned to four workers on a new instance. No laptop retest. Main green on retry. PyPI publication pending.
+- State: PyPI 0.2.12 publication verified. The release hold ended. X217 merged via PR 1259 and conflicts in influence.py. The pre-sync GCP four-worker suite is running.
 - Branches: Library `audit/x218` @ adcc87b0008 pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Full CI 51090125212 passed. Dedicated GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
+- Running jobs: Pre-sync full CI 51090125212 passed. Dedicated four-worker GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify GCP and PyPI completion before merging any PR.
+- Next step: Review integration and repeat checks after the support keyword conflict.
 
 ## Reproduction on e88577adc2a
 
