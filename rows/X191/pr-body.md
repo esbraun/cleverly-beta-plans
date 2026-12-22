@@ -12,7 +12,7 @@ Eight fixes to what the refuters, the learner checks and the sensitivity analyse
 - **X283.** With `noise_nodes=True` the report described one added column. It now names the columns added at baseline and at each visit.
 - **X195.** A survival E-value called with no estimand listed names that no pair could use. The prompt and each refusal now name pairs of that fit, and a contrast-only fit is told to request `RegimeMean`.
 - **X304.** Gamma 1.5 and 1.500001 printed alike, one licensed and one not. Distinct values, and a value above the studied limit, now print apart.
-- **X291.** The refits of `diagnostics.learners()` showed each warning once per refit. The call now shows one per distinct issue, with its count, and each check keeps the records.
+- **X291.** The refits of `diagnostics.learners()` showed each warning once per refit. The call now shows one per distinct issue, with its count, and each check keeps the records. `refute()` with `n_jobs=2` also stops printing its refits' warnings from the workers, and the time warning of the history test is shown but not recorded.
 
 New public fields: `RefutationTest.perturbation`, `MarginalSensitivityBounds.studied_gamma` and `LearnerCheck.refit_warnings`.
 
@@ -22,7 +22,7 @@ New public fields: `RefutationTest.perturbation`, `MarginalSensitivityBounds.stu
 | --- | --- | --- |
 | X262 | `test_the_study_page_quotes_the_recorded_rejections` recomputes the counts from the committed artifact | |
 | X263 | the evidence sentence names the measured classifier for a fit that used another | the same fit with four refits stays unlicensed |
-| X191 | `2W + 3A` in sample withholds z and prints +3, on point and panel fits | a control the covariates determine keeps the reading at the no-effect value |
+| X191 | `2W + 3A` in sample withholds z and prints +3, on point and panel fits | a control the covariates determine, fitted exactly, keeps the reading at the no-effect value |
 | X265 | six draws: shuffle, random draw, two doses, panel, mixed panel, clustered panel | an unbanded placebo keeps its sentence |
 | X283 | SDR and MSM fits, both settings | the default summary is unchanged |
 | X195 | every offered pair runs, on discrete and continuous-time fits | cross-cause, cross-horizon, contrast, dynamic, refused-ratio and withheld-inference requests stay refused |
