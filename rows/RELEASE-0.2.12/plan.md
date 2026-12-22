@@ -16,7 +16,7 @@ GitHub, not from TRACKER alone.
 | G1 | X151's last library PR is merged: calibrated variance propensity (F18), the reselected sparse-arm multiplier (F5) and the registered `sparse-arm-support` revision. Eric (card, 2026-12-20 21:44Z): X151's library-wide regeneration (about 2,000-2,400 core-h) runs **after** 0.2.12, so X151 stays open; the records it moves ship as reruns pending (as in 0.2.11), listed from that PR's body under Known limitations | the PR merged on main (X151 thread messages this thread) |
 | G2 | External follow-up audit rows (X184 onward, 2026-12-19) do **not** hold 0.2.12 (Eric's card, 2026-12-20 18:52Z, "Ship after X151 closes"). Their open S1/S2 findings are listed under Known limitations; fixes merged before the cut ship | TRACKER's external-audit table at the cut |
 | G3 | Every December audit blocker and major has its fix merged or a named owner (unchanged from 0.2.11 G2/G8; the rows other than X151 closed with this checked) | archive entries X145-X183 |
-| G4 | `tests/canonical/reruns-pending.md`: every row either removed by its registration or disclosed in Known limitations | the file at the cut |
+| G4 | Every row of `tests/canonical/reruns-pending.md` and `tests/canonical/recorded-before.md` (cleverly-tmle #1238) is either cleared or disclosed in Known limitations | both files at the cut |
 | G5 | `main` green at the cut SHA (every job of the push run `success`; none cancelled) | `actions/runs/<id>/jobs` |
 
 Does not gate: scaling rows (X137, X138, X140), X54 (l), X133, X144, X11, R comparator runs,
