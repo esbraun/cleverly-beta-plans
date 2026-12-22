@@ -2,9 +2,9 @@
 order: 201
 priority: S1
 title: [Check density grid resolution on T21](scope.md)
-status: S1 EFA-035 CI fixes reviewed 90669682cfb
+status: S1 EFA-035 Worker fix reviewed dfc67c7f42a
 owner: audit/x218
-next: Check replacement full run and local suite.
+next: Verify Linux CI and local suite.
 ---
 
 ## Log
