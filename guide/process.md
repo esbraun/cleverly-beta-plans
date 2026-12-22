@@ -103,7 +103,7 @@ the file carries no "Rev N changes" sections, struck-out text or superseded para
 ### Batches of small audit rows
 
 S3 and S4 rows of the external follow-up audit run in batches of up to 8 rows from one area (Eric,
-2026-12-22). A batch shares one thread, cleverly-tmle branch, review and PR. [rows/batches.md](../rows/batches.md)
+2026-12-22). A batch shares one thread, cleverly-tmle branch, review and PR. [handoffs/batches.md](../handoffs/batches.md)
 lists the batches in order, with each one's owner and status; claim one there, not row by row in
 `TRACKER.md`.
 
