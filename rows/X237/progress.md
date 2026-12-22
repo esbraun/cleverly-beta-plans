@@ -8,8 +8,13 @@
 - **Done:** `src/cleverly/_design_width.py` (count, units, texts), the limits in `_support_rows.py`, the
   condition in `_support.py`, the summary note `wide_design`, `tests/unit/test_design_width.py` and
   `test_design_width_studies.py`, and the existing tests whose small fits moved.
-- **Next steps, in order:** second implementation review (the [first](implementation-review.md) is remediated); the pilot of cell 7's
-  exact design, then the study `in-sample-design-width` (plan section 5); docs (section 7); the PR.
+- **Reviews:** [two implementation reviews](implementation-review.md), the second clean. All findings fixed.
+- **Study:** `in-sample-design-width` is written on the branch (`tests/studies/_design_width_law.py`,
+  `canonical_in_sample_design_width.py`, `in_sample_design_width_properties.py`, `_pilot.py`,
+  `tests/unit/test_in_sample_design_width_design.py`). How it differs from section 5 of the plan is
+  [below](#the-study-against-section-5).
+- **Next steps, in order:** finish the pilot (its summary CSV is committed by `summarize`), the design review, the
+  declaration commit, the [run](run-brief.md), the reading; then the docs, whose main text is drafted on the branch; the PR.
 - **Moved labels:** [moved-labels.md](moved-labels.md), for the reviewer.
 - **Differences from the plan's text:** the learned-rule sentence names its studied design ("at most 6 columns on at least
   2,000 rows"). The advice is in the reason and in the summary note, in the same words.
@@ -23,3 +28,15 @@
 - **Overlap:** X238 also edits `support_for` and the reason texts. Whichever lands second merges main.
 - **Useful scripts:** `pilot/pilot5.py` to `pilot7.py` (coverage at the limits), `pilot/review4/spline.py` and
   `pilot/review5/arms.py` (the registered cells of the evidence test).
+
+## The study against section 5
+
+Each change was made before the declaration and keeps every threshold.
+
+- **Cell 21** redraws until the library's gate is silent, so all 8,000 of its draws answer the calibration gate. That is
+  the same conditional law as 10,400 draws with the others dropped, with a fixed count.
+- **Cells 7 and 8** use `A ~ expit(.5 S)`, not `.7 S`. At `.7` the first 1,000 pilot draws of cell 7 were 99.4% supported, so
+  its eligibility gate would pass with probability about .90. Section 5 asks for a milder law in that case.
+- **Cell 11** has 31 columns, not 30: 31 is the widest that keeps 99.5% of draws inside the limit.
+- **Shares** are read by the lower end of their exact 99% interval against .99, which is stricter than the observed share.
+- **Learners** are unpenalized (`GLM`), not scikit-learn's penalized default: the harder case for the formula.
