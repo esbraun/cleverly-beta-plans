@@ -24,7 +24,7 @@ Docs-waiver: docs/technical-reference/index.md: The index links to the same T54 
 
 - [x] `ruff check .` and `ruff format --check .` pass
 - [x] `mypy` passes
-- [ ] CI verifies the fast suite in a full checkout. The lean checkout passed 362 targeted checks with 13 skips after integration.
+- [ ] CI verifies the fast suite in a full checkout. After the variance changes the lean checkout passed 298 targeted checks with 13 skips, plus 25 prose checks.
 - [ ] `python -m tests.docs_impact` passes against main with this body
 - [x] `python -m tests.prose` findings are resolved or recorded
 - [x] Strict Sphinx HTML build passed with warnings treated as errors (equivalent to `nox -s docs`)
