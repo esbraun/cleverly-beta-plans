@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.4, 2026-12-22
+Rev 7.5, 2026-12-22
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1147,7 +1147,8 @@ catches it.
     over 4% at 0.925 and 9% at 0.92, review 3 E4; G1 dominates the product to eight places.)
 
   - *Target and R.* At most 0.5 expected chance raises over all keys of the three studies: with
-    $K = 740$ keys (S-l1 124, S-l2 448, S-l3 168), the per-key target is $1 - 0.5/K = 0.99932$.
+    $K = 752$ keys (S-l1 124, S-l2 448, S-l3 180: rev 7.3 added S-l3's two continuous designs), the
+    per-key target is $1 - 0.5/K = 0.99934$ (S-l1 was sized at 740 keys, 0.99932).
     **Every study runs at R = 8,000**, the smallest R in steps of 2,000 from 4,000 at which each
     study's largest key reaches the target on the boundary (1,800, 1,824 and 456 cells: 0.999945,
     0.999944 and 0.999986 at 8,000, against 0.9858, 0.9856 and 0.9964 at 6,000). With every cell of
@@ -1751,12 +1752,28 @@ rejected (plan review 7, M1).
   0.00005 would rest on under one resample, and only the moments' SE can be recomputed from the
   per-look record; the normal bound is also what the boundaries' Brownian calibration assumes.
   This is a declared change of the clause form for these two studies (5.0, 5.7); test 18 pins it.
-- **Lost fits** keep the registered accounting (`tests/studies/evidence/failures.py`): the
-  allowance `floor(0.01 n)` at the look's n, and every verdict leg must pass with the failed
-  values imputed over the unfavourable candidates, each leg at the look's level. A pass at a look
-  needs the accounting to pass at that look's n. A red is decided only at a fail look (n of 3,000
-  or more), by that look's own accounting; an exceedance at 1,000 or 2,000 decides nothing (plan
-  reviews 7 M3 and 7b M-b).
+- **Lost fits** (rev 7.5). At the final look the registered accounting
+  (`tests/studies/evidence/failures.py`) holds unchanged: at most `floor(0.01 n)` lost draws, and
+  every verdict leg passes with the failed values imputed over the unfavourable candidates. At
+  every look the legs are imputed the same way, each at the look's level. At the interim looks the
+  lost share is itself read with error control: a pass needs its exact upper bound at z 3.89 to be
+  at most 0.01 (at most 0, 4, 10 and 24 losses at the four looks), and a fail, from 3,000 draws,
+  needs its exact lower bound at z 3.29 to exceed 0.01 (50 losses at 3,000, 76 at 5,000). Rev 7.2
+  applied the point allowance at each look, which reddened a cell at a true lost share of 0.008
+  with probability 0.118 against the fixed-R study's 0.022, and at 0.011 let 0.59 through one of
+  the first three looks against 0.21 (code review m1). The new rule's chance of a red equals the
+  fixed-R study's to 0.0001 at every true share from 0.001 to 0.012 (exact recursion). It costs
+  draws only where fits are lost.
+- **Heavy-tailed standard errors** (rev 7.5, code review M3). A rare very large SE (200 times the
+  usual, 1 draw in 1,000) is mostly absent at 1,000 draws, so clause 2 at a true ratio of 1.3
+  passed with probability 0.29 under the looks against 0.001 at fixed R, unmarked. So a cell
+  passes at an interim look only if its own SE kurtosis is at most 20 and the pilot did not flag
+  it; otherwise it can fail early but passes at the final look only, where it reads as the fixed-R
+  study does. The pilot flags a cell when a pilot cell of the same estimate, fit and size law at
+  its count, any larger count or at most two ladder steps below has a kurtosis above 20 or a
+  largest SE above 10 means. 5.7's mark goes on every flagged cell. In the first 84 finished
+  pilot keys one cell of 3,942 is flagged by its own draws; the 99.9th percentile of the largest
+  over the mean SE is 5.
 - **Pass boundary.** At looks 1 to 4 a cell passes when every component's one-sided bound at
   level 0.00005 (z 3.89) clears its threshold at the same look. At the final look each
   component's level is set so that its total probability of a pass at its threshold, over the
@@ -1790,7 +1807,7 @@ rejected (plan review 7, M1).
   paired ratio 0.70, SE ratio 1.10) can now also fail at a fail look, and its final level differs
   slightly from 0.005. The design test recomputes `family_pass_probability` per key under the
   sequential rule by numerical integration of the five-look path and checks the 0.5 expected
-  chance raises over the 740 keys of 5.0. If a key misses, R's cap rises by 2,000 as 5.0 says.
+  chance raises over the 752 keys of 5.0 (rev 7.5). If a key misses, R's cap rises by 2,000 as 5.0 says.
 - **At the cap** (5.0; plan review 7, m1): a red in a listed key, decided at whichever look, is
   rerun once on the `rerun` stream at 8,000 draws, and its verdict is G1 and G2 on the first run's
   draws up to its deciding look pooled with the fresh 8,000. The two-stage error stays at most
@@ -1822,7 +1839,7 @@ rejected (plan review 7, M1).
   rule over every look of every gated cell from the committed per-look moments and asserts that the
   stored deciding look is the first that decides and that the stored verdict is that look's.
 
-### 5.9 Step-6 declarations for S-l2 and S-l3 (rev 7.4)
+### 5.9 Step-6 declarations for S-l2 and S-l3 (rev 7.5)
 
 The study design review of the pilot code (`design-review-l23.md`, cleverly-tmle
 `claude/x54-l23-code`) found where the code had to fill gaps in 5.2 and 5.3 or depart from them.
@@ -1840,12 +1857,12 @@ after the first pilot keys had been read.
   launch is discarded and the pilot reruns in full on the same seeds, so the known cells must
   repeat the first launch exactly (a check). The pilot sets designs and budget, never a floor.
 - **Withheld by truncation.** Under `"auto"` an estimate whose scored node clips more than 5% of
-  its rows is stamped `truncated_cumulative_plugin` and its interval is withheld, which the
-  availability clause counts. At 39 clusters (20 draws a design, cross-fitted) this is 3 to 40% of
+  its rows is stamped `truncated_cumulative_plugin` and its interval is withheld, which G1
+  counts as a miss (5.0). At 39 clusters (20 draws a design, cross-fitted) this is 3 to 40% of
   the other regimens' estimates and 23 to 95% of the adverse rule's on the six three-level
   three-node designs, 3% of the adverse rule's on (2, 3, censored, competing), and none elsewhere.
   So the adverse-rule removal below is expected on those designs, and their other kinds are
-  expected at 40. The cause is positivity: under the known law too, 9 to 12% of the adverse rule's
+  expected to be raised, to 40 where the share stays above about 3%. The cause is positivity: under the known law too, 9 to 12% of the adverse rule's
   rows at a node lie below 0.01 on two of them. The docs name that reading "withheld by truncation
   (positivity)", apart from low coverage. The design test tabulates withheld shares by mechanism
   and reports the floors the known mechanism alone would give, as an ungated reading. **S-l3**:
@@ -1911,8 +1928,22 @@ after the first pilot keys had been read.
   point estimate, a coin flip at the bound (re-review R5); at 0.9 the rule is removed only on
   evidence, and a kept rule's availability is then the property run's to read. The design test
   reports that probability per design, so a design near the bound is visible.
+  A removed rule leaves the fit as well as the gated cells of that family and design (rev 7.5);
+  no other estimate reads it (tested exactly).
+- **The gates table** (rev 7.5). The pilot reading writes one row per estimate cell: in the study
+  or not, clause 1 licensed or not, heavy-tailed or not. The property command reads that table and
+  no other source; a missing, repeated or malformed row is refused.
+- **Checkpoints carry the declaration** (rev 7.5, code review B1): a digest of the key's gates, the
+  bounds, looks, stream, commit and library versions. A restart, or a finished key, under another
+  one is refused. At every look each gated cell's kept and lost draws must add up to the look.
+- **Replay.** The record test reads every verdict again from the per-look moments, the lost
+  records and the gates. It shares the decision function with the run, so the property brief also
+  refits a random sample of keys on another machine and judges them at their deciding looks with
+  the registered G1 and G2 code and separately written ratio bounds.
 - **Clause-1 step pilot.** The runner takes `--latent step` on the `step` stream. It runs only
-  for a kind and size type that the design test finds unlicensed.
+  for a kind and size type that the design test finds unlicensed. If it licenses one, the property
+  driver gains the step latent (its key, stream and gates) before the declaration; today it runs
+  the scaled law only (code review M2).
 - **Seeds.** S-l2 20261230 and 20261231; S-l3 20261232 and 20261233. Each study draws from
   its own seed (tested).
 

@@ -24,8 +24,10 @@
   `few_cluster_longitudinal_looks.py` (per-key driver and property shard command, resumable from
   pushed slices), `few_cluster_longitudinal_pilot.py` (pilot reading: compact, licensing, adverse
   removal, follow bounds, primary, sizing; no unit tests yet).
-- Next: tests of the pilot reading; verdict replay from the committed moments; Opus review of the
-  property-run code; read the pilots; declare; property brief.
+- Property-run code reviewed (`code-review-l23-property.md`) and remediated at `1a3f6510`; plan rev
+  7.5. The pilots stay at `68f4c4af` (their fits are the same).
+- Next: re-review of the fixes; read the pilots; declare; property brief; then the record-time items
+  (m8).
 - Open decisions: none.
 
 One dated entry per step, newest last.
@@ -130,3 +132,4 @@ One dated entry per step, newest last.
 - 2026-12-21 late: sequential rule and per-key driver with test 18 (a)-(e) (`912b6e6d`); the property CLI and design test wait for the pilot outputs.
 - 2026-12-22: first 55 pilot keys read; estimated mechanism's weight bound wrong (1e-8), changed to `"auto"` after an Opus review (`design-review-l23.md`, review 3); plan rev 7.4; pilots restarted at `68f4c4af`.
 - 2026-12-22: runner E found the per-key summary taking up to 45 minutes; the pilot reads only moments, so it is dropped (`68f4c4af`, post-fit step 265 s to 1 s on a 60-draw key). Relaunch commit moved there.
+- 2026-12-22: property-run code review (Opus medium): fix first; all but M2 (conditional) and m8 (record time) fixed; plan rev 7.5 (lost-share bounds, heavy-tail rule, gates table, checkpoint stamps). First 84 pilot keys at the new bound: largest SE ratio 1.14, one heavy-tailed cell.
