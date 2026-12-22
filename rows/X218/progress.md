@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: All 47 applicable full CI jobs succeeded including Linux RSS and the property differential. Dedicated GCP suite started on the same commit. No change to the study disposition.
+- State: All PR merges held by user request pending PyPI release 0.2.12. Full CI passed. GCP fast suite in progress.
 - Branches: Library `audit/x218` @ adcc87b0008 pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Full CI 51090125212 passed. Dedicated GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify GCP fast suite and final docs impact before PR.
+- Next step: Verify PyPI 0.2.12 is released before any PR merge. Monitor GCP.
 
 ## Reproduction on e88577adc2a
 
