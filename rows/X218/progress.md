@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: The fresh worker memory test retains both bounds and passed independent review. Linux measurements require the new full CI run.
+- State: Full CI also found an underestimated ATMLE parallel memory requirement. No concurrent fix found. The existing Linux peak assertion stays unchanged. See memory-plan.md.
 - Branches: Library `audit/x218` @ dfc67c7f42a pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Windows fast suite waiter session 93907 PID 29692 behind X217 PID 18104. GitHub full CI 51063236661. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout needed for the local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify Linux CI and local suite. Check X216 dependency.
+- Next step: Review retained-array accounting. Check X216 dependency.
 
 ## Reproduction on e88577adc2a
 
