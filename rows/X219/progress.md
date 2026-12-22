@@ -2,6 +2,8 @@
 
 ## Current state
 
-Claimed for reproduction on cleverly-tmle main e88577adc2a. The T54 evidence and P2 assignment need comparison in both fitting modes.
+Reproduced on e88577adc2a in both modes. Rev 1 awaits independent review.
+Library work will build on X217 `audit/x217` @ d13835f3229 for its Wald guard. Merge X217 first.
 Both repositories use `audit/x219`. No library changes, open library PRs, running studies or decisions for Eric.
-Next, run the scope witness and plan the effect-specific checks.
+Scratch: Windows temporary directory x219-repro (cleanup denied), worktrees plans-x219 and tmle-x219.
+Next, review plan.md against scope.md and registered evidence.
