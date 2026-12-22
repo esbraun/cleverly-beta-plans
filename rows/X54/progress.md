@@ -32,8 +32,12 @@
   5.8's deferred cells. cleverly-tmle head `42b62b94` (`--only DESIGN:SIZES` on the pilot command).
   S-l3's last pilot runner (D) ends about 00:30 UTC on 12-23.
 - **Rev 7.8**: design review 4 adopted (deferred cells: rule, resolution, record; step cells).
-- Running: the S-l2 step pilot (`pilot-l2-step-brief.md`, branches `claude/x54-l2-step-a`, `-b`) and
-  the code (`impl-l23-deferral-brief.md`, branch `claude/x54-l23-deferral`).
+- **Deferral code done** (`impl-l23-deferral-brief.md`): cleverly-tmle `claude/x54-l23-deferral`,
+  head `d402d96f`, five commits on `42b62b94`, two reviews, the second ready
+  (`code-review-l23-property.md`). The S-l2 reading prices at 2,195 CPU-h without step cells.
+  `claude/x54-l23-code` is still at `42b62b94`; the row thread fast-forwards it. The step pilots read
+  with `few_cluster_longitudinal_pilot s-l2 PILOT --step STEP --output DIR`.
+- Running: the S-l2 step pilot (`pilot-l2-step-brief.md`, branches `claude/x54-l2-step-a`, `-b`).
 - Next: read the S-l3 pilot, and its step pilot if a key misses a size law; read the step pilots with
   the new code; declare budgets and gates; property brief.
 - Open decisions: none.
