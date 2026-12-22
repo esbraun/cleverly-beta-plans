@@ -2,9 +2,9 @@
 order: 220
 priority: S1
 title: [Protect in-sample ATE inference with many covariates](scope.md)
-status: S1 EFA-054 fix confirmed; [plan](plan.md) rev 1 in review
+status: S1 EFA-054 fix confirmed; [plan](plan.md) rev 2 in review 2
 owner: Claude project thread "X237"
-next: Plan review 1, then remediation.
+next: Plan review 2, limited to the fixes.
 ---
 
 ## Log
@@ -12,3 +12,4 @@ next: Plan review 1, then remediation.
 - 2026-12-22: claimed by the Claude project thread "X237"; plan phase.
 - 2026-12-22: confirmed on cleverly-tmle 4940e26b, 1,000 fresh draws a cell ([pilot](pilot/pilot1.txt)). A binary outcome with 500 rows and 125 covariates covers .858 (SE/SD .745), all supported. The audited unbounded continuous fit is now experimental for its undeclared bounds (X185), but its reason does not name the width.
 - 2026-12-22: plan rev 1 written after four pilots. The ratio of fitted columns to effective rows governs the loss.
+- 2026-12-22: [plan review 1](plan-review.md): 4 blockers, 5 majors, 5 minors. All adopted in rev 2. It found that in-sample learned rules (`T43`) read supported at .589 coverage with 19 covariates; the fix is in this row.
