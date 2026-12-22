@@ -18,6 +18,14 @@ cleverly-tmle PR merged (UTC).
 | 2026-12-22 | X263 | Explain when a different classifier can receive a placebo verdict | #1245 | 6ff688f |
 | 2026-12-22 | X262 | Reconcile the longitudinal placebo rejection count | #1245 | 6ff688f |
 | 2026-12-22 | X195 | Offer valid risk pairs for survival E-values | #1245 | 6ff688f |
+| 2026-12-22 | X196 | Give actionable continuous-dose mediation refusals | #1241 | 6ff688f |
+| 2026-12-22 | X303 | Name invalid survival baselines | #1241 | 6ff688f |
+| 2026-12-22 | X300 | Explain a Fay pattern mismatch | #1241 | 6ff688f |
+| 2026-12-22 | X253 | Name both columns in a duplicate panel key | #1241 | 6ff688f |
+| 2026-12-22 | X252 | Name the invalid mapped assignment probability | #1241 | 6ff688f |
+| 2026-12-22 | X251 | Give workable advice for a missing adjustment | #1241 | 6ff688f |
+| 2026-12-22 | X247 | State the outcome-bound requirement in cross-fitting advice | #1241 | 6ff688f |
+| 2026-12-22 | X197 | Validate unused non-string column names | #1241 | 6ff688f |
 | 2026-12-22 | X199 | Refuse unidentified blips under equivalent binary coding | #1239 | 1fdd329 |
 | 2026-12-22 | X186 | Binary TMLE logistic bound | #1237 | 3860842 |
 | 2026-12-22 | RERUN-RULE | Rerun studies only to fix them or when likely false | none | d9b0e74 |
