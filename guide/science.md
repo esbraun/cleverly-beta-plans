@@ -6,9 +6,8 @@ rules; read them too.
 
 ## TMLE first
 
-The point of the library is TMLE estimators and the related EP learner; users expect the
-methods to be TMLE-related. When a row chooses an estimator, prefer a TMLE or EP form.
-Non-TMLE estimators (IPW, g-computation, one-step or pseudo-outcome regressions, comparators)
+The point of the library is TMLE estimators and the related EP learner, and users expect that.
+When a row chooses an estimator, prefer a TMLE or EP form. Non-TMLE estimators (IPW, g-computation, one-step or pseudo-outcome regressions, comparators)
 enter only as utilities or auxiliaries a TMLE method needs: baselines, nuisances, diagnostics or
 comparators. The plan says which role each one plays.
 
@@ -46,8 +45,8 @@ and docs review checks a row against these four points, and a breach is at least
 2. **No nuisance tracking.** No support key, row, label, qualifier, reason, failure list or
    exemption reads a nuisance learner's class or settings, the default library included. What
    may read a learner: a theory condition of the estimator (the Donsker marker, a stacked
-   parametric score), the few-cluster regime gate, which treats every adaptive learner alike, and
-   an estimator part.
+   parametric score), the few-cluster regime gate, which treats every adaptive learner alike,
+   an estimator part, and an estimator that takes only fixed nuisances (the parametric g-formula).
 3. **No learner certification in studies.** Studies follow "Nuisances in estimator studies" in
    [studies](studies.md). A learner's measured behavior goes into `limits` or docs as
    information, never into a gate.
@@ -73,13 +72,12 @@ test.
 A defect is fixed in the row that finds it. When the fix gives a registered study a reason to
 rerun ([studies](studies.md#when-a-study-reruns)), the study is regenerated in the same row. A
 study the fix only moves stands, with a **Recorded before** row. Do not defer it to a new roadmap
-item. Fix issues within the row rather than opening new
-rows for them.
+item.
 
 ## Citations and sources
 
 - Read sources first-hand. When a paper is blocked in the cloud, the coordinator sends the
-  reading to the local research thread, which writes a sources file through a plans PR. Do not
+  reading to the local thread, which writes a sources file through a plans PR. Do not
   work from memory or abstracts.
 - Cite the published (DOI) version at a locator someone read. Preprint and published numbering
   and substance differ. Example: Díaz, Williams, Hoffman and Schenck (2023), *JASA* 118(542):

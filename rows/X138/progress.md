@@ -64,6 +64,10 @@
   laptop as the calibration machine), Opus implementation review of 26c5603b + COSTS commit,
   docs_impact waivers in the PR body, re-execute learner-choice notebook, witnesses
   p04/p06/p08, results plans PR, merge #1098.
+- Two facts from closed audit rows for part A. At R0 (100k x 100, point law)
+  `PlannedFits.default_core_hours` is None for `TMLE`, C-TMLE and DR-TMLE, so the priced
+  `CostWarning` cannot fire there; X153-F2 added a count-based warning instead. X179-F1's time
+  statement stays inert until `learners/_cost.py` `COSTS` has entries.
 
 ## Log
 

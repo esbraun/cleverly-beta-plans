@@ -2,7 +2,7 @@
 
 This folder holds independent, whole-library reviews of `esbraun/cleverly-tmle` by reviewers
 outside the Claude project (for example OpenAI Codex). It sits outside the roadmap: nothing here
-is a TRACKER row (except the library audit, below), and a review does not block any row, merge,
+is a TRACKER row (except the library audits, below), and a review does not block any row, merge,
 or release.
 
 It is separate from a row's own plan, design and implementation reviews, which live in
@@ -33,7 +33,7 @@ what not to touch, and where to write the findings. A prompt such as this is eno
    reviewer marks `S1` or `S2` gets a probe or a deliberate-mutation check before it is called
    "not a defect".
 2. Confirmed defects are fixed in cleverly-tmle PRs under the usual rules (CLAUDE.md, `guide/`):
-   a defect whose fix moves a registered study regenerates that study in the same PR; nothing is
+   a study reruns only for a reason in `guide/studies.md`, "When a study reruns"; nothing is
    deferred to a new roadmap row unless the fix needs new theory.
 3. Each triage line names the PR that fixed it. The review is closed when every confirmed finding
    has a merged PR or a recorded reason it stays open.
@@ -58,3 +58,5 @@ A later review run writes new files with a suffix (`codex-deep-review-2.md`,
   by method type, scale thresholds at 100,000 rows x 100+ features, and the roster of audit rows
   X145 to X183. Unlike the reviews above, the audit runs as TRACKER rows
   (its plan, section 8).
+- External follow-up audit, 2026-12-19: its 126 confirmed findings run as TRACKER rows from X186
+  on, listed under "Priority" in [TRACKER.md](../TRACKER.md).

@@ -116,7 +116,8 @@ Wait for each VM's own ready file. Boot installs Git and uv. In the VM shell clo
 public code repository at the assigned upstream branch, verify the exact commit, LF inputs
 and clean tree, and use the brief's locked Python environment per
 [environment](environment.md#cloud-sessions). Set all five thread limits to 1. Keep the
-runner session active with foreground polling every few minutes. The brief must give the
+runner session active with the blocking check of the
+[keepalive rule](studies.md#runner-briefs). The brief must give the
 driver's exact command for **each** VM. For the example, VM 1 gets `--shard 1/4` and its own
 empty output directory outside the checkout, VM 2 gets `--shard 2/4` and so on. Keep stdout
 and logs outside output. Never start the same shard twice.
