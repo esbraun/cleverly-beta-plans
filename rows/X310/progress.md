@@ -2,49 +2,23 @@
 
 ## Current state
 
-- State: pilot phase. The scratch driver `rows/X310/pilot/x310_pilot.py` (plan 5.1, items 1-7 and
-  the per-record output) and its reader `x310_read.py` are written and smoked here (two draws per
-  estimator x arm, and six on the finite-law cells; every fit ran, none failed; the resume path
-  works). The runner brief is `rows/X310/pilot/runner-brief.md`: three Claude Cloud Sonnet
-  runners, shards 1/3-3/3, about 21 CPU-h each, about 7-8 h to a pushed result.
-- Pins: cleverly-tmle `fbfcb136` (main); driver at plans `95591cf0` (sha256 in the brief).
-- Branches: plans `claude/project-thread-cb7r4n` (this phase's plans PR); checkpoint branch plans
-  `claude/x310-pilot-ckpt` (records land in `ckpt/x310-pilot/shard-<i>/`). No cleverly-tmle branch
-  yet; the declaration branch will be `claude/x310-two-fold`.
-- Running jobs: none.
-- How to read: when all three shards report, pull the checkpoint branch and run
-  `PYTHONPATH=<tmle>/src:<tmle> python rows/X310/pilot/x310_read.py --inputs
-  <ckpt>/ckpt/x310-pilot/shard-1 <ckpt>/ckpt/x310-pilot/shard-2 <ckpt>/ckpt/x310-pilot/shard-3
-  --output <scratch>` at the pin, then commit `summary.md` and `summary.json` to
-  `rows/X310/pilot/results/`.
-- Design notes for rev 6 (from the probes and the smoke; the pilot measures them):
-  - Library choices the plan left open, made in the driver: L-pt and L-long's degree-2 and
-    spline members are ridge-penalized (the unpenalized logistic GLMs separated at 250 rows and
-    were dropped from the ensemble); the booster is scikit-learn's early-stopped
-    `HistGradientBoosting` at 32 bins (at the default 255 bins a 250-row fold bins at distinct
-    values and a 450-row fold at weighted quantiles, so the learner changed with K). Law N keeps
-    `study_super_learner()` (CatBoost).
-  - The IPSI adaptive truths are a product Gauss-Hermite rule (48 nodes per axis) instead of plan
-    5's Monte Carlo: it reproduces `make_longitudinal`'s static truths exactly and matches a
-    2e6-unit Monte Carlo of the tilted law within one MC SE.
-  - On the finite law, `CellMeans` at 250 training rows can estimate a cumulative factor of 0,
-    and when `g_bounds` truncates more than 5% of a node's scored rows LTMLE and SDR withhold the
-    SE (`truncated_cumulative_plugin`); IPSI and SDR also report `out_of_range_plugin`. The
-    smoke saw both, mostly at k2 and k2r11. The reader counts withheld SEs per K: rev 6 must say
-    how G1 and G-r treat a draw whose fit withholds its SE.
-  - The rate criterion B <= 0.2 SE looks out of reach at n = 500 for every adaptive arm on the
-    smoke's two draws (TMLE B about 2 SE; LTMLE 0.5-1; SDR and IPSI 0.3-2.4; law N's conservative
-    bound far above 1). If the pilot confirms it, no adaptive arm decides, and rev 6 must either
-    find a library that reaches it or restate the criterion; that is a design-review question.
-  - IPSI fits on both laws read `experimental` (the support key); the reader tabulates labels
-    per K.
-- Pilot status: complete, 3,000 of 3,000 records on the checkpoint branch; read into
-  `rows/X310/pilot/results/`. No runner is running.
-- Rev 6 draft: `rows/X310/plan-rev6-draft.md` (unreviewed), from the full pilot. It replaces the r gate, the rate criterion and the
-  finite law, and lists what remains.
-- Open decisions: none for Eric yet.
-- Next step: run the R2_hat supplement, choose the better-supported finite law, and finish the
-  draft's "Still to do" list; then the Opus design review.
+- State: planning phase done. Plan rev 8 is ready to implement (reviews 6 and 7 and a confirmation
+  review folded in). No runner is running and nothing is open for Eric.
+- Pilot: complete (3,000 records), read into `pilot/results/`. Raw records are on plans branch
+  `claude/x310-pilot-ckpt` (`ckpt/x310-pilot/shard-<i>/`); keep it until the gated study's design
+  test has read them.
+- To reread: `PYTHONPATH=src:.` at cleverly-tmle `fbfcb136`, `pilot/x310_read.py --inputs
+  <shard dirs> --output <dir>`, then `x310_excess.py`, `x310_split_noise.py` and `x310_allocate.py`
+  on its `rows.csv.gz`; `x310_bias.py <ckpt/x310-pilot>` reads the records directly.
+- Settled: G-v on Var(z) (`pilot/x310_zvar.py`); all ten cells decide; finite law S; two looks; row values from
+  `fold-counts.md`.
+- cleverly-tmle branch: none yet; the declaration branch will be `claude/x310-two-fold`.
+- Next step (implementation thread, fresh context), plan section 8 item 5: on `claude/x310-two-fold`
+  from cleverly-tmle main, (a) state why the `blip:ad` SE runs 8% above the exact curve's SD; (b) the study
+  declaration for section 5.2, law S as a study law (tables in `pilot/x310_law_screen.py`), the arms from
+  `pilot/x310_pilot.py`, the oracle curves from `pilot/x310_bias.py`; (c) the design test, with the state
+  enumeration and the two-look simulation; (d) the `single_split_folds` key axis with each row's count
+  from `fold-counts.md`; (e) design review of the declaration, then the runner brief. `cs` cells run first.
 
 ## Log
 
@@ -60,3 +34,6 @@ One dated entry per step, newest last.
 - 2026-12-21: pilot driver and reader written and smoked; runner brief (3 shards); checkpoint branch `claude/x310-pilot-ckpt`.
 - 2026-12-22: partial pilot read (three adaptive cells); plan rev 6 drafted.
 - 2026-12-22: full pilot read (ten cells); results committed; rev 6 draft updated.
+- 2026-12-22: bias read without refits (`x310_bias.py`), finite law S chosen blind, allocation, fold counts of 224 rows; plan rev 6 written, draft deleted.
+- 2026-12-22: design review 6 (revise); plan rev 7; `blip:cs` A1 coverage diagnosed (fades with n, no K effect).
+- 2026-12-22: design review 7 (revise, no blocker); plan rev 8; confirmation review (one clause, fixed); planning phase closed.
