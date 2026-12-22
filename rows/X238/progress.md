@@ -8,11 +8,13 @@
 - **Branches:** cleverly-tmle `claude/project-thread-kjbr9u`, from main 4940e26b.
 - **Open PRs:** none in cleverly-tmle. None may open until the coordinator says the 0.2.12 release PR
   is in.
-- **Running jobs:** none.
+- **Running jobs:** the declared study run, from [the runner brief](runner-brief.md), once its thread starts.
 - **Open decisions:** none. Eric decided the label question on 2026-12-22: "Keep supported, state the
   limit". The size gate of plan section 3, "Switching the label rule", is not built.
-- **Next step:** clear round 3, write the runner brief, run the study in its own thread, then register
-  it and replace the placeholder reading. The draft PR body is [pr-body.md](pr-body.md).
+- **Next step:** when the runner reports, merge its branch, read `readings.csv` and `composition.csv`, then
+  register the study and replace the placeholder reading. The draft PR body is [pr-body.md](pr-body.md).
+  [Review round 3](impl-review-3.md) found no blocker and asked for no further round. Its one major (the
+  brief's checkpoint script), 6 minors and 3 nits are fixed.
 
 ## Remediation of the first reviews
 
