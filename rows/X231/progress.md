@@ -5,17 +5,17 @@
 - **State:** implementation phase done. The correction, the thin-cell warning and diagnostics, the
   memory refit, the docs, the tutorial and the ledger rows are on the branch, and two implementation
   reviews are resolved ([1](implementation-review-1.md), [2](implementation-review-2.md)). The
-  studies phase waits on the second excluded pilot.
+  second excluded pilot is done ([summary](pilot2/summary.txt)); the studies phase is next.
 - **Branches:** cleverly-tmle `claude/project-thread-6hjp2d` @ 27ca206ba3f7ecee22fe46bf3535c0487090c3c2.
 - **Open PRs:** none in cleverly-tmle. Do not open one until the coordinator says the 0.2.12 release PR
   is in and the study has passed. The draft body is [pr-body.md](pr-body.md).
-- **Running jobs:** the second pilot, once the coordinator starts it from
-  [pilot2/brief.md](pilot2/brief.md): one cloud runner, about 7 CPU-hours, checkpoints on plans branch
-  `claude/x231-pilot2`. Scratch: the runner's own, named in the brief.
+- **Running jobs:** none. The pilot's rows stay on plans branch `claude/x231-pilot2` @ `87f3c7ba`.
 - **Open decisions:** none waiting on Eric.
-- **Next step:** read `summary.txt` of the pilot. Set R by plan section 5 (stop if a target's pooled 99%
-  interval lies wholly below 0.945), declare `snmm-near-floor`, have its design reviewed, then write the
-  runner brief (about 40 CPU-hours).
+- **Next step:** set R by plan section 5. The pilot's six gated targets cover 0.9483 to 0.9503 and their
+  joint coverage pass is 1.0000 at R = 60,000, the least R the plan allows. No target meets the stop rule.
+  That figure leaves out the SE-ratio gates, `dense` and `bands`, so compute the joint pass over all
+  gated cells. Then declare `snmm-near-floor`, have its design reviewed, and write the runner brief. The
+  pilot took 26 minutes on 4 cores, faster than the plan's rate, so re-estimate the budget.
 
 ## For the PR
 
@@ -38,6 +38,8 @@
   ([probe/results.md](probe/results.md)). Binary outcomes needed the t reference.
 - 2026-12-22: Implementation review 1: 0 blockers, 4 majors, all fixed; the weighted whole-fit mutation
   (G1) fails as it must. Review 2, on the fixes: 0 blockers, 0 majors, 5 minors, all fixed.
+- 2026-12-22: Second pilot, 20,000 kept fits per rare law at `27ca206b`: gated coverage 0.9483 to 0.9503, SE
+  ratios 0.994 to 1.010 corrected against 0.913 to 0.928 first-order.
 
 ## Traps
 
