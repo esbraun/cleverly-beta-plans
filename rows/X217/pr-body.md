@@ -56,7 +56,7 @@ Docs-waiver: docs/technical-reference/inference.md: The inference statuses, spar
 - X217 is an audit correction with no entry in `docs/roadmap.md`.
 
 The witness module had 22 failures and 31 passes before the fix.
-The documentation links, settings, roadmap and layout checks passed.
+The documentation links, settings, roadmap and layout checks passed. The evidence grid now counts all five declared limits. The affected grid, prose and link checks passed after this correction.
 
 pytest: 1081 passed across nine modules including all 53 witnesses, 7721 passed in the documentation checks, 1653 passed in the capability sweep and plot matrix.
 

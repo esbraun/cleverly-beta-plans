@@ -4,7 +4,7 @@ priority: S1
 title: [Restricted treatment ratios](scope.md)
 status: S1 EFA-036 Reviewed ba4338c0b8c
 owner: audit/x219
-next: Await X217 grid fix.
+next: Await X217 merge.
 ---
 
 ## Log

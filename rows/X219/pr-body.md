@@ -25,7 +25,7 @@ Docs-waiver: docs/technical-reference/index.md: The index links to the same T54 
 - [ ] `pytest -q -n auto --dist loadgroup` passes
 - [ ] `python -m tests.docs_impact` passes against main with this body
 - [x] `python -m tests.prose` findings are resolved or recorded
-- [ ] `nox -s docs` passes
+- [x] Strict Sphinx HTML build passed with warnings treated as errors (equivalent to `nox -s docs`)
 - [ ] Build, strict Twine validation, archive and clean install checks pass
 - Artifact and roadmap checks do not apply. No regenerated artifacts or roadmap changes.
 
