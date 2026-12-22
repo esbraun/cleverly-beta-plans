@@ -1,6 +1,6 @@
 # X238 plan: qualify clustered intervals for a population of clusters
 
-Rev 4, 2026-12-22
+Rev 5, 2026-12-22
 
 Code is cited at cleverly-tmle main `4940e26b`. The finding is EFA-055 ([scope](scope.md)).
 
