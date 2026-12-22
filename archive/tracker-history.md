@@ -2020,3 +2020,5 @@ Newest first, to 2026-12-22. Rows closed later each have a file in `archive/clos
 - 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
 - 2026-12-20: Queued X281–X308 (264–291) for EFA-098–125 (lines merged for the byte budget). X221 covers four survival rows; X216 covers learned density (EFA-033).
 - 2026-12-20: Queued X309 (293) for EFA-126.
+| A | Dose and simultaneous bands | X204, X205, X206, X270, X272 | none | Claude batch A thread, 2026-12-22 | closed 2026-12-22, cleverly-tmle PR #1243 |
+| D | Refusals and input checks | X196, X197, X247, X251, X252, X253, X300, X303 | none | claude/project-thread-1g6v3h | done: merged as cleverly-tmle PR #1241 on 2026-12-22, all eight rows closed |
