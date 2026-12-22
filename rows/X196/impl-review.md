@@ -93,7 +93,7 @@ levels, or keep the order and correct the docstring to say that only a treatment
 | major, X303 sparse columns | fixed | a column of a dtype narwhals does not know, that NumPy reads as numbers, is cast; sparse float and boolean cases added |
 | minor, X303 complex objects | fixed | the object test admits real numbers, `Decimal` and booleans; a complex case added |
 | minor, X196 missing value above 20 levels | fixed | the count returns early on a gap; the test covers 20 and 1,250 levels |
-| sibling casts of time, event and score columns | filed | outside X303, whose scope keeps the other error types; a new TRACKER row holds them |
+| sibling casts of time, event and score columns | filed | outside X303, whose scope keeps the other error types; row X312 holds them |
 
 ## Repeat review (d1e71fb27)
 
