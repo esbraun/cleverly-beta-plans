@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Plans #1988 landed rev 1. Independent review found two minors. Rev 2 requires a populated band and a precise index entry. Both fixes preserve the scope and study decisions.
-- Branches: Plans `audit/x220-review` @ c39f466dfc0d. Library `audit/x220` @ 67e12827d41.
+- State: Plans #1989 landed rev 2. The calibration table and G14 regression are pushed. The baseline failed the visit-4 assertion after the populated band and visit-5 checks passed.
+- Branches: Plans `audit/x220-implementation` @ 04b4183f67f1. Library `audit/x220` @ 0ee6e07562f.
 - Open PRs: none for the library row.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: Implement rev 2 on audit/x220 and run the targeted checks.
+- Next step: Finish all three estimate paths and verify the new regression tests against the fix.
 
 ## Reproduction on 2026-12-22
 
