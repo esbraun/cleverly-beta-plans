@@ -45,6 +45,15 @@ Updated: `docs/user-guide/rank-exposures.md`, `docs/technical-reference/validati
 the re-executed `docs/examples/ranking-exposures.ipynb`, where two tied rows swap and no number
 changes.
 
+## Checks
+
+- [x] `ruff check .` and `ruff format --check .` pass
+- [x] `mypy` passes on the changed module
+- [ ] `pytest -q -n auto --dist loadgroup` passes (left to CI)
+- [x] `python -m tests.docs_impact` passes
+- [x] `python -m tests.prose` findings are fixed or judged
+- [x] the documentation builds with `-W`
+
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 https://claude.ai/code/session_01Ln1E4bNTLfKffgADx23nbY

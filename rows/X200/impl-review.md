@@ -66,3 +66,27 @@ worktree at `304cd32dc`. "Repaired" means the same tree with finding 1's duplica
 | 3 | yes | "and a `random_state`" added in the guide, the method reference, the docstring and the PR body; plan rev 3 |
 | 4 | yes | the comment names what follows the sorted names |
 | 5 | yes | `covariates` in `rank_exposures` and `adjust_for_other_candidates` in `rank_exposures_plan` |
+
+## Review 2
+
+**Verdict: merge.** All five findings of review 1 are fixed at the committed HEAD, and the fixes add no new one.
+
+Commit read: `6727c533` (diff `304cd32dc..6727c533`), with the current [pr-body.md](pr-body.md).
+
+Counts: blocker 0, major 0, minor 0, nit 0.
+
+| finding | state at HEAD | check |
+| --- | --- | --- |
+| 1 | fixed | one import, one copy of each frame helper and one `TestTheListingOrder` (10 tests) remain. The module gives 77 passed. `ruff check` and `ruff format --check` pass on the whole tree |
+| 2 | fixed | `test_documentation_prose.py` passes |
+| 3 | fixed | the seeded-learner and `random_state` conditions are in the guide, the method reference, the `rank_exposures` docstring and the PR body |
+| 4 | fixed | the comment names the correlation, the adjustment and the entries, which do follow the sorted names |
+| 5 | fixed | both docstrings state the column order, and the code does what they say |
+
+- **Mutation.** In a detached worktree, the entry sort without the own p-value fails
+  `test_equal_adjusted_p_values_are_ordered_by_their_own` (`['X', 'N1', 'N2']` against `['X', 'N2', 'N1']`) and no other
+  test of the class. The class passes without the mutation. The worktree is removed.
+- **PR body numbers.** The gate's five modules collect 233 tests, and all passed, in one run with the 25 prose tests
+  (258 passed). `repro.py tree` gives a largest move of 1.035 at `4b1b2f40` and 0.0 at HEAD. `docs_impact` passes with this body.
+- **Not rerun.** The `variable_importance` replays rest on review 1, and the tutorial's 8e-16 on the plan review.
+  The fast suite and the docs build were not run.
