@@ -289,3 +289,16 @@ equals the file exactly. Ruff passes.
   say that the K gates are the diagnosis, and that a *k_effect* in a cell whose K gates all pass is looked at.
 
 Probes: `/tmp/x310/rev-design3/`.
+
+## Driver failures (2026-12-22)
+
+The first launch of stage 1 stopped on control draw 2746 of `blip:cs`, before any verdict was read: a `CapabilityError` ended the run. A fresh
+review of the fix found no blocker or major and four should-fix findings. A repeat found all four fixed: run as is.
+
+| finding | done |
+| --- | --- |
+| S1 an unexpected error made a finished run unreadable, unseen until `read` | `draw` prints it; `read --accept-error` takes a diagnosed one and records it |
+| S2 a machine fault was stored as a result | `MemoryError` and `OSError` stop the chunk, and a relaunch fits it |
+| S3 controls hid refused samples | failed share and counts reported; above 1% the control fails |
+| S4 the conditional stage ignored the 1% rule | withheld shares reported; above 1% it is not clean |
+| nits | dead check removed; failures counted by draw; tests on the counts; a stale `--accept-error` is refused |
