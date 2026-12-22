@@ -178,15 +178,14 @@ printed output changes are re-executed: `msm-projections`, `collaborative-tmle` 
 `schedules-and-intensity` print the sparse-arm sentence. After X151 merges, merge main, rerun the affected tests, open the
 PR.
 
-## State after the split (2026-12-22)
+## State (2026-12-22)
 
-The other seven rows merged in cleverly-tmle #1252 (`12764c199`). X302 stays open because it rewrites
-arm-leverage notes that exist only on X151's branch.
+The other seven rows merged in cleverly-tmle #1252 (`12764c199`), and X151 in #1257 (`4940e26bc`).
+X302 is applied on that main: cleverly-tmle `claude/project-thread-6fas3o`, reviewed
+([review 3](implementation-review-3.md)) with every finding fixed.
 
-- Code: cleverly-tmle `claude/project-thread-6fas3o` @ `346508c85`, all eight rows on X151's branch
-  tip `54729ba69`. X302 is in `4750ce094`, with review fixes in `e82398f4b` and `346508c85`.
-- Next, once X151's library PR is on main: carry only X302's part to main, and keep main's version of
-  everything #1252 changed. Rerun the affected tests, mypy, ruff and `docs_impact`, and the
-  tutorials msm-projections, collaborative-tmle and schedules-and-intensity. Then review and PR.
-- Check in the same PR: `ParameterEstimate.effective_df` (`influence.py`) seems to contradict its
-  docstring for a fit with one row per cluster.
+- The PR waits until release 0.2.12 is in: X302 goes into 0.2.13. Then take main, execute again the
+  tutorials msm-projections, schedules-and-intensity and collaborative-tmle if the release changed
+  them, open the PR and merge it when green.
+- Not part of X302: `ParameterEstimate.effective_df` (`influence.py`) seems to contradict its
+  docstring for a fit with one row per cluster. Check it before the row closes.
