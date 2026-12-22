@@ -1,0 +1,13 @@
+fit,design,sizes,clusters,replicate,error,estimand
+ltmle_cross_fitted_known,k3_l3_none_end,equal40,12,149,NotReported: the fit did not report ate_regimen[adverse vs always],ate_regimen[adverse vs always]
+ltmle_cross_fitted_known,k3_l3_none_end,equal40,12,149,NotReported: the fit did not report ate_regimen[adverse vs never],ate_regimen[adverse vs never]
+ltmle_cross_fitted_known,k3_l3_none_end,equal40,12,149,NotReported: the fit did not report ey_regimen[adverse],ey_regimen[adverse]
+ltmle_cross_fitted_estimated,k3_l3_none_end,equal40,12,149,NotReported: the fit did not report ate_regimen[adverse vs always],ate_regimen[adverse vs always]
+ltmle_cross_fitted_estimated,k3_l3_none_end,equal40,12,149,NotReported: the fit did not report ate_regimen[adverse vs never],ate_regimen[adverse vs never]
+ltmle_cross_fitted_estimated,k3_l3_none_end,equal40,12,149,NotReported: the fit did not report ey_regimen[adverse],ey_regimen[adverse]
+ltmle_cross_fitted_known,k3_l3_none_end,equal40,12,325,NotReported: the fit did not report ate_regimen[adverse vs always],ate_regimen[adverse vs always]
+ltmle_cross_fitted_known,k3_l3_none_end,equal40,12,325,NotReported: the fit did not report ate_regimen[adverse vs never],ate_regimen[adverse vs never]
+ltmle_cross_fitted_known,k3_l3_none_end,equal40,12,325,NotReported: the fit did not report ey_regimen[adverse],ey_regimen[adverse]
+ltmle_cross_fitted_estimated,k3_l3_none_end,equal40,12,325,NotReported: the fit did not report ate_regimen[adverse vs always],ate_regimen[adverse vs always]
+ltmle_cross_fitted_estimated,k3_l3_none_end,equal40,12,325,NotReported: the fit did not report ate_regimen[adverse vs never],ate_regimen[adverse vs never]
+ltmle_cross_fitted_estimated,k3_l3_none_end,equal40,12,325,NotReported: the fit did not report ey_regimen[adverse],ey_regimen[adverse]
