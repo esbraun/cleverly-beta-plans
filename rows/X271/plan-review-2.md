@@ -21,3 +21,9 @@ X271 rev 2 at plans 6dbcb429ef060d61daead0377bc03d0c6b3966e9 against library bde
    ~~~
 
    The roles are control, positive and diagnostic. The corresponding pairs in the file are P83–85 and P110–112.
+
+## Remediation at rev 3
+
+| Finding | Decision | Plan sections changed |
+| --- | --- | --- |
+| 1 | Adopted | §§1 and 4 restrict T12 evidence to the reported positive interval, distinguish calibration gates from descriptive bands and require a differing-df regression plus diagnostic-only and control-only exclusions. |
