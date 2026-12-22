@@ -18,7 +18,7 @@ End-of-study rows with several decisions declare no targets yet. Their label sti
 
 ## Evidence
 
-- `tests/unit/test_measured_target_inventory.py` (new) reads every scored cell of each study's committed artifacts and requires that the declarations match in both directions.
+- `tests/unit/test_measured_target_inventory.py` (new) reads the primary scenarios and every calibration cell of each study's committed artifacts. The declarations must match in both directions, each cell must be placed on exactly one target or named as evidence for another row, and a row must state the shortfall of each red cell it rests on.
 - `tests/unit/test_measured_targets.py` (new) refits the studies' own draws, pins which estimates read `supported`, checks that no number moves, and turns off each part of the rule in turn; every mutation moves a pinned label.
 - No study was rerun and no artifact changed. No label enters a registered verdict.
 
