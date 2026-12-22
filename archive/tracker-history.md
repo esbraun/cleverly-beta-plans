@@ -507,6 +507,13 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | order | row | status | owner | next step |
 | ---: | --- | --- | --- | --- |
 | 178 | X195 [Offer valid risk pairs for survival E-values](rows/X195/scope.md) | S3 EFA-009 in batch F, PR #1245 open | none | Contrast a difference-only fit with a two-mean fit. |
+### X200 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 183 | X200 [Stabilize mutual adjustment in exposure ranking](rows/X200/scope.md) | S3 EFA-017 in progress (thread "Fix column-order effect in exposure ranking (X200)", claimed 2026-12-22); cleverly-tmle branch `claude/project-thread-c1zoai` | none | Merge cleverly-tmle #1242 when CI is green; no study run ([progress](rows/X200/progress.md)). |
+
+- 2026-12-22: X200 claimed.
 ### X272 (closed 2026-12-22)
 
 | order | row | status | owner | next step |

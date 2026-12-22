@@ -18,6 +18,7 @@ cleverly-tmle PR merged (UTC).
 | 2026-12-22 | X263 | Explain when a different classifier can receive a placebo verdict | #1245 | 6ff688f |
 | 2026-12-22 | X262 | Reconcile the longitudinal placebo rejection count | #1245 | 6ff688f |
 | 2026-12-22 | X195 | Offer valid risk pairs for survival E-values | #1245 | 6ff688f |
+| 2026-12-22 | X200 | Stabilize mutual adjustment in exposure ranking | #1242 | bb09007 |
 | 2026-12-22 | X272 | Keep point band status beside exported bounds | #1243 | 6ff688f |
 | 2026-12-22 | X270 | Export longitudinal simultaneous limits | #1243 | 6ff688f |
 | 2026-12-22 | X206 | Attribute dose band evidence to the joint calibration cell | #1243 | 6ff688f |

@@ -29,6 +29,5 @@ On their own, before the batches, because they may change a fitted result, a lab
 statistical rule. Claim these in `TRACKER.md`.
 
 1. X228 (critical value of repeated bands; X151 carries the fix).
-2. X200 (order of the adjustment columns in exposure ranking).
-3. X301 (Riesz sieve growth, which can change when an interval is withheld).
-4. X210 (the joint band control).
+2. X301 (Riesz sieve growth, which can change when an interval is withheld).
+3. X210 (the joint band control).
