@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Source and regression changes are pushed. Both statistical reviews cleared. Integration and site build running.
+- State: Implementation review found two false support upgrades when replay changes the density learner or grid. Address both and repeat review.
 - Branches: Library `audit/x218` @ 52b84c262ed pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Local integration pytest -q -n 0, session 65253. See .venv/x218-integration.log and .exit. Regression and static checks in .venv/x218-tests and .venv/x218-src. No studies. Docs build session 35827, nox -s docs in library, .venv/x218-docs.log and .exit.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Verify tests and review findings. Merge after X216.
+- Next step: Verify fitted routes on replay. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
@@ -33,3 +33,8 @@ Integration selection with one native thread per pool, --tb=short -rfE --duratio
     python -m pytest -q -n 0 tests/unit/test_support_rows.py tests/unit/test_support_classify_cache.py tests/unit/test_support_key.py tests/unit/test_support_label.py tests/unit/test_support_surfaces.py tests/unit/test_support_review_fixes.py tests/unit/test_shift_fit.py tests/unit/test_point_shift_learned_density_design.py tests/unit/test_documentation_settings.py tests/unit/test_method_evidence.py tests/unit/test_sweep_coverage.py tests/unit/test_plotting_result_matrix.py
 
 The follow-up claims review cleared the new density diagnostic and tie explanations. Library 762fb5313e5 includes all-draw checks in reconstructed bands. Commit 52b84c262ed pins band and reference behavior. Implementation review underway against b933d94135b.
+## Review disposition
+
+Implementation review on 52b84c262ed reproduced two incorrect support upgrades during retargeting. The row therefore includes the fitted provenance check for both known and learned shift rows. The learned row keeps its own eligibility criteria. This corrects the original assumption that a separate positive control alone would suffice. No estimator, numerical study or interval change.
+
+At this head, 169 tests passed in the three edited support modules. The tier checks passed and both targeted density reconstruction tests passed. Ruff lint, format and mypy passed. The integration, build and site jobs are recorded separately.
