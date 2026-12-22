@@ -23,3 +23,9 @@ Blocker 0 · major 0 · minor 1 · nit 0.
 ## Findings
 
 1. **Minor** — Correct the source of the route in the study page's Result section. Plan §7 specifies the limitations edit, but `docs/technical-reference/method-evidence/refuter-calibration-band.md:81–85` attributes the entire scope to `cells.csv`. The committed file lacks a route column. In the library checkout, `((Import-Csv tests/canonical/refuter_calibration_band/cells.csv)[0].PSObject.Properties.Name -match 'ratio|route' | Measure-Object).Count` returned `0`. Amend §7 to state there that the registry check combines the recorded cell configuration with the classifier setting fixed by the study declaration (`tests/studies/refuter_calibration_band.py:565,577`). This documents the evidence source for the new axis without implying that historical files recorded individual refit routes. No change to the proposed check or artifacts.
+
+## Rev 2 remediation
+
+| Finding | Decision | Section changed | Reason |
+| --- | --- | --- | --- |
+| 1 (minor) | Adopted | §7 Documentation | The study declaration fixes the classifier ratio. The historical cell table omits the route and cannot establish individual refit routes. |

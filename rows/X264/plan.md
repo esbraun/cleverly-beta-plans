@@ -1,5 +1,5 @@
 # X264 Withhold uncalibrated density placebo verdicts
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 ## 0. Sources read
 
@@ -45,11 +45,11 @@ Only the two existing placebo readings change eligibility. No new result class, 
 
 ## 7. Documentation
 
-Clarify automatic resolution, required verification and continued descriptive output in both technical-reference pages above (limitations line 152 and band paragraph/table lines 4049 and 5432). Preserve X263's learner language when integrating. No X264 entry exists in the library roadmap. Close via the plans tracker.
+Clarify automatic resolution, required verification and continued descriptive output in both technical-reference pages above (limitations line 152 and band paragraph/table lines 4049 and 5432). In the Result section of `docs/technical-reference/method-evidence/refuter-calibration-band.md:81–85`, explain that the registry check combines the configuration recorded in `cells.csv` with the classifier ratio fixed by the study declaration in `tests/studies/refuter_calibration_band.py:565,577`. The historical table has no ratio column and records no individual refit routes. Preserve the learner wording delivered by X263. No X264 entry exists in the library roadmap. Close via the plans tracker.
 
 ## 8. Sequence
 
-Confirm the fixed base trace, obtain plan review and resolve findings. Coordinate shared registry and prose edits with X263, building on its branch if touching the same lines. The ratio criterion is independent. Pin failing controls, implement provenance and containment, then reporting and docs. Compare matched traces, review implementation including shared test changes, remediate and run targeted checks before a merge-ready PR and green CI. X218 owns the existing main repair.
+Confirm the fixed base trace, obtain plan review and resolve findings. Build on main including X263 (`43e9bc039e3`). The ratio criterion is independent. Pin failing controls, implement provenance and containment, then reporting and docs. Compare matched traces, review implementation including shared test changes, remediate and run targeted checks before a merge-ready PR and green CI. X218 owns the existing main repair.
 
 ## 9. Open questions
 
