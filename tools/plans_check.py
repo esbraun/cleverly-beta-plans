@@ -37,6 +37,7 @@ ROOT_FILES = {
     "cloud-setup.sh",
     ".gitignore",
     ".gitattributes",
+    ".lean-checkout",
 }
 
 #: Folders allowed at the root.

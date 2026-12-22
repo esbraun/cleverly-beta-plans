@@ -46,6 +46,21 @@ def git(*args: str) -> str:
                           check=True).stdout.strip()
 
 
+def untrack(paths: list[Path]) -> None:
+    """Stage the deletion of ``paths``, the files a lean checkout never had on disk included.
+
+    Deleting a folder on disk leaves its left-out files tracked, and git reports nothing, so a
+    closed row's data would stay on ``main`` unseen.
+    """
+    if paths:
+        # Through stdin: a large row's names pass the command-line limit of Windows.
+        subprocess.run(
+            ["git", "-C", str(ROOT), "rm", "-r", "-q", "--cached", "--sparse", "--ignore-unmatch",
+             "--pathspec-from-file=-", "--pathspec-file-nul"],
+            input="\0".join(p.relative_to(ROOT).as_posix() for p in paths), encoding="utf-8",
+            check=True, capture_output=True)
+
+
 def ids_in_open_prs() -> set[str]:
     """Row IDs that open plans pull requests add. Needs ``gh``; without it, a clash shows as a conflict."""
     def api(path: str) -> list[dict]:
@@ -191,10 +206,11 @@ def citation_pattern(rel: str) -> re.Pattern[str]:
 
 
 def row_files(row_id: str) -> list[Path]:
-    """Every tracked path that belongs to ``row_id``."""
+    """Every path that belongs to ``row_id``, the tracked files a lean checkout leaves out included."""
     prefixes = plans_check.LEGACY_ROWS.get(row_id, ())
     out: list[Path] = []
-    for name in plans_check.tracked_or_present(ROOT):
+    tracked = git("ls-files", "-z").split("\0")
+    for name in sorted({*plans_check.tracked_or_present(ROOT), *filter(None, tracked)}):
         first = name.split("/")[0]
         if name.startswith(f"rows/{row_id}/") or name == f"handoffs/{row_id}.md":
             out.append(ROOT / name)
@@ -275,7 +291,8 @@ def close_row(row_id: str, prs: str, date: str, dry_run: bool, force: bool = Fal
             f.unlink()
     if (ROOT / "rows" / row_id).exists():
         shutil.rmtree(ROOT / "rows" / row_id)
-    print(f"wrote {record.relative_to(ROOT)}; review `git diff --stat`, run `python tools/plans_check.py`, "
+    untrack([*files, ROOT / "rows" / row_id])
+    print(f"wrote {record.relative_to(ROOT)}; review `git diff --stat HEAD`, run `python tools/plans_check.py`, "
           "then commit")
 
 

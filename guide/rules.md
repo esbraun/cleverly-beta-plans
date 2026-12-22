@@ -79,6 +79,8 @@ details, and send none to an external service.
 - Keep going without being asked, in parallel where rows allow it. Use waits for other work the
   row allows. When a row ends, name the next one from
   `python tools/tracker.py --free`.
+- One lean clone of each repo per machine, and a worktree per branch, never a second clone or a
+  full checkout ([checkouts](environment.md#checkouts-and-disk-space)).
 - Delete worktrees, scratch and caches of finished rows without asking, after checking that a
   worktree is clean and its HEAD pushed ([studies](studies.md#scratch-and-caches)).
 - Save tokens on context and repetition, never on quality: do not thin a review, a source, a

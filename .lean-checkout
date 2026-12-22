@@ -1,0 +1,10 @@
+# The sparse-checkout patterns of a lean checkout: about 0.13 GB of files instead of 1.5 GB. It
+# leaves out the raw run records under rows/ and external-review/, never a plan, note, brief or
+# script. guide/environment.md ("Checkouts and disk space") says how to use it.
+/*
+!*.gz
+!*.npz
+!*.parquet
+!/external-review/**/*.jsonl
+!/external-review/**/evidence/**/*.json
+!/rows/**/*.jsonl
