@@ -112,8 +112,8 @@ lists the batches in order, with each one's owner and status; claim one there, n
 - Every row keeps its ID, its own commit and its own acceptance checks. The review reads each row
   against its scope, and the PR body lists every row with its evidence.
 - S1 and S2 rows never join a batch. A row that turns out to need a study, a changed statistical
-  rule a rerun or a changed fitted result leaves the batch, gets its own thread, and does not hold up
-  the rest.
+  rule, a rerun or a changed fitted result leaves the batch, gets its own thread, and does not
+  hold up the rest.
 - Close all rows of the batch in one plans PR, right after the merge.
 
 ## Roadmap items and IDs

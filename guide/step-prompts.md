@@ -420,6 +420,8 @@ For every cell of the study:
 4. Pass probability: for each gated cell, the probability it passes when the estimator is correct
    (at least 0.90 for calibration cells), and the probability that all gated cells pass together
    (at least 0.90, `guide/studies.md`, "Sizing"). Compute them; never copy R from a sibling study.
+   Approve or reject the diagnosis of each cell declared as an expected red, and check the
+   false-pass rate of a sequential rule over all its looks.
 5. Something to measure: no check is vacuous on this law. Look for saturated regressions under
    binary covariates, a projection that never binds, a contrast that is zero by construction,
    weights that do not vary, and a reference equal to its plug-in. If the remainder has the

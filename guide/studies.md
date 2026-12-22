@@ -295,9 +295,10 @@ either way, the result stands.
   cell probabilities when cells share no draws, and otherwise a joint simulation or the bound that
   the misses sum to at most 0.10. A power or control cell passes when it clears its gate.
   A cell whose pilot predicts a real finite-sample shortfall stays gated: the design review must
-  approve its diagnosis and owner, and the declaration gives the probability with and without it.
-  Reach the target with more replications or a sequential rule whose false-pass rate is computed
-  over all its looks. Redundant cells may be dropped before the declaration if no claim loses its
+  approve its diagnosis and owner, and the declaration gives the probability with it and without
+  it; the one without must reach 0.90.
+  Reach the target with more replications or a sequential rule whose false-pass rate, computed
+  over all its looks, is no higher than the fixed-size rule's. Redundant cells may be dropped before the declaration if no claim loses its
   evidence. Never loosen a threshold. The per-cell and per-family targets here are minimums under
   this one. It binds every study whose declaration was not committed by 2026-12-22; a rerun of a
   registered study keeps its declared sizes.

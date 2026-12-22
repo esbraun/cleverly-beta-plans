@@ -19,9 +19,12 @@ Each row's scope is `rows/<ID>/scope.md`.
 | K | Clustered and survival evidence pages | X208, X209, X213, X244, X266, X275, X285, X289 | `evidence/document.py`, `descriptions.py` | none | free |
 | L | DR-TMLE, case-control and hazard evidence pages | X226, X236, X241, X242, X258, X259, X260, X261 | none | none | free |
 
-Batches that edit the same file run one after the other, in this order: `_support_rows.py` and
-`support_dispositions.py` C, K, L; `_support.py` B, J; `study.py` and `ctmle.py` E, H;
-`crossfit.py` E, H.
+Batches that share a file, by their scopes, merge in letter order, and the later one builds on the
+earlier one's branch: `_support_rows.py` and `support_dispositions.py` C, K, L; `_support.py` and
+`inference/results.py` B, I, J; `study.py` D, E, J; `assessment.py` B, E, J; `methods.py` E, G;
+`ctmle.py` and `crossfit.py` E, H; `causal_data.py` and `survival/engine.py` D, H;
+`dose_response.py` B, H; `tmle.py` D, G; `estimators/base.py` A, I. A, B, D and F share none with
+each other, so they can start together.
 
 On their own, before the batches, because they may change a fitted result, a label's rule or a
 statistical rule. Claim these in `TRACKER.md`.
