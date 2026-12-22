@@ -1,0 +1,54 @@
++ tests.canonical.ctmle_oat_per_arm_parametric.regenerate --output /tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/out --jobs 4
+run scratch: /root/.cache/cleverly/runs/ctmle-oat-per-arm-parametric/b6978852027e
+regenerating outcome-adaptive per-arm C-TMLE with a parametric outcome: 800 x n=1500
+kept the host scratch /root/.cache/cleverly/runs/ctmle-oat-per-arm-parametric/b6978852027e for audit
+copied 8 files from /tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/out to /tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/tmle/tests/canonical/ctmle_oat_per_arm_parametric
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/tmle/tests/canonical/ctmle_oat_per_arm_parametric/regenerate.py", line 19, in <module>
+    run(
+    ~~~^
+        canonical_ctmle_oat_per_arm_parametric,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ctmle_oat_per_arm_parametric_properties,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        here=Path(__file__).resolve().parent,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/tmle/tests/canonical/declared_run.py", line 231, in run
+    declared(study, properties, here=here, arguments=[*rest, *forwarded], reference=reference)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/tmle/tests/canonical/declared_run.py", line 200, in declared
+    publish_run(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<11 lines>...
+        warnings=warnings,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/tmle/tests/canonical/declared_run.py", line 153, in publish_run
+    raise failure
+  File "/tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/tmle/tests/canonical/declared_run.py", line 123, in publish_run
+    regenerate(study, properties, here=here, reference=reference)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/tmle/tests/canonical/regenerate.py", line 2478, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-rerun/ctmle_oat_per_arm_parametric/tmle/tests/canonical/regenerate.py", line 2825, in _regenerate
+    raise RuntimeError(
+    ...<4 lines>...
+    )
+RuntimeError: statistical property gates failed:
+            property                        cell     role    n  replicates  failed_replicates    truth  mean_estimate      bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size  rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  sparse_arm_replicates  sparse_arm_coverage  supported_coverage  se_ratio_deficit_lower  se_ratio_deficit_upper  psi0_coverage  psi0_coverage_ci_lower  psi0_coverage_ci_upper  covariance_mc  covariance_reported  covariance_ratio  covariance_ratio_ci_lower  covariance_ratio_ci_upper  sqrt_n_empirical_sd  sqrt_n_reported_se  quadrature_sd  clipped_share  passed  property_passed
+interval_calibration kappa_cubic__ey0__corrected positive 1500       19600                  0 0.458571       0.458463 -0.000108 0.000138      -0.000463       0.000246     0.004815          -0.005615             True               False    -0.004188      0.019259        0.020636  1.071497  0.960663           0.956948           0.964153             1.0             0.99973                 1.0          0.05         NaN    NaN             NaN             NaN           1.057202           1.086212                18243.0             0.961684            0.946942                     NaN                     NaN            NaN                     NaN                     NaN            NaN                  NaN               NaN                        NaN                        NaN                  NaN                 NaN            NaN            NaN   False            False
