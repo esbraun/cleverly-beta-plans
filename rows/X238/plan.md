@@ -1,6 +1,6 @@
 # X238 plan: qualify clustered intervals for a population of clusters
 
-Rev 5, 2026-12-22
+Rev 6, 2026-12-22
 
 Code is cited at cleverly-tmle main `4940e26b`. The finding is EFA-055 ([scope](scope.md)).
 
@@ -116,7 +116,9 @@ describes absence only. A more common type can still be drawn too few times: at 
 
 **Which `J`.** A type that responds to treatment shows only in clusters that hold rows of that arm. So
 `J` is the smallest, over the arms the estimate reads, number of positive-mass clusters with at least
-one row in the arm, within the estimate's stratum. With treatment assigned by row this is
+one row in the arm that has an observed outcome, within the estimate's stratum. (Rev 6: the
+observed outcome was missing. A cluster whose outcomes in the arm are all missing or censored shows no
+response.) A longitudinal regimen counts clusters with a row that follows it to an observed outcome. With treatment assigned by row this is
 practically the cluster count. With 26 clusters assigned whole it is 13, and `p*` is 20.6%.
 
 **Linear-remainder check.** Not applicable: no estimator, nuisance or interval changes.
@@ -258,7 +260,12 @@ reading holds only if
   to .1 lower with a right variance, so a clause on the mean would fail a correct standard error.)
 - the coverage is not below the pilots' 99% predictive interval in the table, so a red far deeper than
   predicted is a suspect (a .005 chance per cell when nothing is wrong, about .04 over the eight declared red),
-- the bias clause and both control clauses pass on the same cell, and
+- the bias clause and both control clauses pass on the same cell,
+- the absolute standardized bias plus its 99% Monte Carlo margin is at most .10 (rev 6, design
+  review S2: the gate's .25 would let a wrong target pass as this shortfall),
+- the mean leverage multiplier is within .012 of the value worked out by hand for the design, and every
+  row reads the design's reference degrees of freedom (rev 6, S1: a lost correction or a normal
+  reference would look like the shortfall). A row with a wrong SE or reference stops the run, and
 - the common and constant cells of the same sizes, count and splitting pass.
 
 The design test applies the reading to simulations at 26 equal and 52 unequal clusters. It holds with
@@ -293,7 +300,10 @@ quote every rare-cell coverage, green or red.
 **Reported beside the gates**, in `composition.csv` per cell: attempts, failed fits, issued,
 supported and experimental intervals, warnings by class, convergence holds, and coverage with its
 exact 99% interval overall, among supported, and by number of responsive clusters. The conditional
-rows are descriptive.
+rows are descriptive. A cell is flagged for a convergence hold only when over 1% of its draws warn
+(rev 6, S3), and the flag means that no conclusion on its bias is drawn.
+
+**Primary scenario.** The plan named none. It is `common_unequal_j52` at 2,000 replicates.
 
 **13 clusters.** The audit's 13-site cells keep their convergence holds: no conclusion on bias, and no
 clearance of the interval. This study has no 13-cluster cell and does not lift them. The study page and

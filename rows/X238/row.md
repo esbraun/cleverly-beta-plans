@@ -2,9 +2,9 @@
 order: 221
 priority: S1
 title: [Protect population ATE inference when few sites respond](scope.md)
-status: S1 EFA-055 library change and tests pushed, study module and docs in progress
+status: S1 EFA-055 library change and tests pushed, study declared and docs written, reviews in round 2
 owner: Claude thread "Implement few-responding-sites limit"
-next: Study module and design review, docs, implementation review ([progress](progress.md)). Library PR waits for the 0.2.12 release PR.
+next: Round 2 of both reviews, then the study run ([progress](progress.md)). Library PR waits for the 0.2.12 release PR.
 ---
 
 ## Log

@@ -2,16 +2,24 @@
 
 ## Current state
 
-- **State:** implementation. The library change (plan section 3) and its tests (section 4) are pushed.
-  The study module, the docs and the implementation review are open.
+- **State:** implementation. The library change, its tests, the study (declared, not run) and the docs
+  are pushed. [Implementation review 1](impl-review.md) and [design review 1](design-review.md) are
+  remediated, and round 2 of both is running.
 - **Branches:** cleverly-tmle `claude/project-thread-kjbr9u`, from main 4940e26b.
 - **Open PRs:** none in cleverly-tmle. None may open until the coordinator says the 0.2.12 release PR
   is in.
 - **Running jobs:** none.
 - **Open decisions:** none. Eric decided the label question on 2026-12-22: "Keep supported, state the
   limit". The size gate of plan section 3, "Switching the label rule", is not built.
-- **Next step:** the study module, its design test and the design review (plan section 5), the docs
-  (section 7), and the implementation review (`guide/step-prompts.md` section 5).
+- **Next step:** clear round 2, write the runner brief, run the study in its own thread, then register
+  it and replace the placeholder reading. The draft PR body is [pr-body.md](pr-body.md).
+
+## Remediation of the first reviews
+
+- Implementation review: both majors, minors 3 and 4 and the nit are fixed. Minor 5 (structural, blip
+  and effect-curve notes print no number) stays, as the plan allows it.
+- Design review: S1 to S3 and N2 to N5 are fixed. N1 stays: two cells declared "red" may be "not
+  predictable" on pooled draws, and both labels take the same reading.
 
 ## Choices made while implementing
 
