@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: X216 merged. Both conflict resolutions cleared review. Full CI on the final branch and the local fast suite queue are active.
+- State: Full CI found exact-grid failures and a parallel worker test failure. See ci-remediation.md. Replace the local test waiter on the corrected tree.
 - Branches: Library `audit/x218` @ 1ad20d9507b pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Windows fast suite waiter session 17199 PID 17164 behind X217 PID 18104. GitHub full CI 51063236661. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout needed for the local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify local and GitHub runs. Check X216 dependency.
+- Next step: Restore grid overrides and verify worker checks. Check X216 dependency.
 
 ## Reproduction on e88577adc2a
 
