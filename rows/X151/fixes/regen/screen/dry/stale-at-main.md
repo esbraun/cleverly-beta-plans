@@ -15,12 +15,10 @@ So the committed records were not regenerated when `interval_scale` (`range_logi
 `skew_t`) shipped. The `canonical-ltmle` record was written by cleverly 0.1.2 (c283b55d), and
 no row of `tests/canonical/reruns-pending.md` or `provenance-revisions.md` covers it.
 
-Not a defect (settled by the owner thread, cleverly-tmle #1232): `inference_scale` names the
-SE scale, so the literal is correct. Original note: 118 study modules under `tests/studies/` write
-`"inference_scale": "identity"` as a literal, while `estimate.ci` is now formed on
-`estimate.interval_scale`. A regenerated row would label a logit interval "identity". The column
-should be read from `estimate.interval_scale` (and `inference_estimate` checked against it)
-before the consolidated re-run starts.
+**No label fix is needed, before a re-run or after.** The studies write `"inference_scale": "identity"`
+as a literal, and that is correct: the column is the scale of `std_error` and `inference_estimate`,
+not the interval rule. `validate_replicates` rejects `range_logit`, `mover` and `skew_t` there
+(cleverly-tmle #1232). An earlier version of this page called it a defect.
 
 Shard-1 studies with interval-only or interval-led differences:
 canonical-stratified-msm-identity, longitudinal-repeated-crossfit, mar-natural-course-tmle,
@@ -55,7 +53,9 @@ one-split two-fold refusal added after the record).
 ## S2b. Other result columns that moved at D with no recorded regeneration
 
 - `shift-policies`, `point-shift-learned-density`: `truth` differs in both streams.
-- `small-sample-wald`: `withheld` differs (primary-shipped.csv and property rows).
+- `small-sample-wald`: not a move. The tool compared a missing value in the committed parquet with
+  an empty string in the replay. With the two read as equal, 12 replicates of every group match
+  on all 936 rows (the #1232 thread's check). Normalise this before any further use of the tool.
 - `canonical-ctmle-sequences`: primary raises `RuntimeError` (the R rows lack the
   selector-path columns the runner now expects).
 - `ctmle-oat-per-arm-strata-missing`: same `KeyError 'gn_max_abs_diff'` as
@@ -70,8 +70,10 @@ one-split two-fold refusal added after the record).
 - Five streams not replayable by the tool (e.g. `two-phase-tmle-small`); need adapters or stay
   in the re-run.
 
-All of S1 and S2 are already in the re-run set; routing them gives each an owner for the
-stale evidence on main and for the label fix before the run.
+**Outcome (2026-12-22).** Under the rerun rule these studies stand: cleverly-tmle #1232 (`4b1b2f40`)
+lists all 62, with `few-cluster-adaptive-learners`, in `tests/canonical/recorded-before.md`. None
+re-runs. On S2, over 40 draws of each long-horizon cell at n = 4,000 only the `support_loss`
+cells withhold inference.
 
 ## Tool follow-ups (before the final replay; need a review)
 

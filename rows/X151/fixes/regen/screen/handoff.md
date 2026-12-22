@@ -30,8 +30,9 @@ State 2026-12-22 01:15Z:
   not a selection: the final replay at C decides.
 - About 57 studies are stale on main already (`dry/stale-at-main.md`): records hold identity
   Wald intervals while main builds range-logit / MOVER intervals, and 118 study modules write
-  `inference_scale` "identity" as a literal. Owner: cleverly-tmle #1232 marks the 62 stale
-  studies Rerun pending under roadmap fix 7, which this re-run owns. No label fix is needed:
+  `inference_scale` "identity" as a literal. cleverly-tmle #1232 (merged, `4b1b2f40`) lists
+  the 62 stale studies in `recorded-before.md`: none re-runs. `reruns-pending.md` keeps
+  `two_phase_tmle`, `ltmle_few_cluster` and `adaptive_iptw_pairing`, all in the run list. No label fix is needed:
   `inference_scale` names the SE scale, not the interval shape (schema and a test say so).
 - X151 F5 0.2.12 constants selected (Eric 12-21 16:06Z, plans #1856,
   rows/X151/fixes/F5/v0212/results-v3.md): kappa 0 (no clustered term), weighted df-cap scope,
