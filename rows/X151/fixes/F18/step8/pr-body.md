@@ -206,7 +206,8 @@ Two rows hold expected failures, marked **expected failure**.
 
 Targeted runs only. The full suite was not run; CI runs it.
 
-- After the last merge of `main`: 34 modules (longitudinal labels, truncation curves, restricted
+- After the last merge of `main`, which brought tooling only: 7 modules, 8,337 checks, all passed.
+- After the merge before it, which touched the longitudinal engine: 34 modules (longitudinal labels, truncation curves, restricted
   means, support rows, arm leverage, both ledgers, prose, links, provenance, tiers and study
   designs), all passed.
 - After DR-TMLE stopped calibrating: 30 modules that fit it or read a label, 14,313 checks, all
@@ -215,7 +216,8 @@ Targeted runs only. The full suite was not run; CI runs it.
   standard errors, and are now the expected failures in the table above.
 - `test_band_rerun` could not be checked in full here: 117 checks passed, and 55 need commits that a
   shallow clone does not hold.
-- `test_interval_audit` ran in part, because it did not finish in 25 minutes.
+- `test_interval_audit` ran in part, because it did not finish in 25 minutes. None of the checks that
+  ran failed.
 - `test_method_evidence` ran in part: about 2,600 of its 16,418 checks, none failed.
 - `ruff`, `mypy`, `sphinx -W` and `tests.docs_impact` are clean.
 
