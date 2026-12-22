@@ -704,6 +704,11 @@ any gate:
 
 Snapshots go to private storage every 25 minutes (the brief said 30).
 
+Shard 3's VM was preempted at 12-21 23:31:43Z and resumed on the same seeds from its snapshot; that
+VM's logs are lost and its units are complete. `cleverly_path` is redacted in the committed units;
+`summarize` prints the same output on the originals. **Result: FAIL on the safety check.** See
+[`../step7/result.md`](../step7/result.md).
+
 ## 9. Implementation notes
 
 **Shared-test edits** (pre-approved), in `tests/unit/test_sparse_arm_support.py`:
