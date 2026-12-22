@@ -2,13 +2,13 @@
 
 ## Current state
 
-State: Implementation and docs independently reviewed. The three edited modules passed 151 tests and separate integration runs passed 2,691. All static, prose, docs and impact checks passed. Waiting for the local fast suite.
+State: Implementation and integration verified. Windows fast suite started 22:04 Pacific on the clean pushed head after X207 exited.
 Branches: TMLE `audit/x216` @ 8c56abdf06c pushed. Plans audit/x216.
 Open PRs: No library PR.
-Running jobs: Windows fast suite queued behind X207 PID 19064 running pytest PID 16128. This row owns session 30446 PID 27656. See handoffs/X216.md. No studies.
+Running jobs: Windows session 30446, shell PID 27656, pytest PID 9780. Private TEMP, TMP and PYTEST_DEBUG_TEMPROOT under $HOME/x216-fast-tmp. See handoffs/X216.md. No studies.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees. Private temporary root $HOME/x216-fast-tmp on suite start.
 Open decisions: None pending Eric.
-Next step: Monitor session 30446 and verify the local gate before opening the library PR.
+Next step: Verify local tests. Check session 30446 and .venv/x216-fast.exit before opening the PR.
 
 ## Integrated verification
 
