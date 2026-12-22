@@ -174,7 +174,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 fast suite | audit/x216 | Verify local tests. |
 | 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 next in queue | audit/x217 | Monitor local suite. |
 | 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 Reviewed 45de5214264 | audit/x218 | Monitor tests behind X217. |
-| 202 | X219 [Restricted treatment ratios](rows/X219/scope.md) | S1 EFA-036 Fix ba4338c0b8c | audit/x219 | Check reviews. |
+| 202 | X219 [Restricted treatment ratios](rows/X219/scope.md) | S1 EFA-036 Reviewed ba4338c0b8c | audit/x219 | Check X217 grid. |
 | 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Compare visits 5 and 4. |
 | 204 | X221 [Distinguish weighted arm risk from a weighted contrast](rows/X221/scope.md) | S1 EFA-038 fix queued | none | Compare G15 risk and difference. |
 | 205 | X222 [Require positive evidence for G46 learned treatment rows](rows/X222/scope.md) | S3 EFA-039 fix queued | none | Trace the third-arm control. |
