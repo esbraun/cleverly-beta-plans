@@ -80,6 +80,10 @@ TRACKER_HEADINGS = ("## Priority", "## In flight", "## Open rows", "## Study que
 #: Size budgets in bytes or lines.
 TRACKER_MAX_BYTES = 40_000
 README_MAX_LINES = 200
+#: Every session pays for what it reads here on each later turn, so a guide file that outgrows its
+#: budget is tightened or split, not raised.
+RULES_MAX_BYTES = 6_000
+GUIDE_MAX_BYTES = 32_000
 
 #: A status that means the row or queue item is finished and belongs in the archive.
 FINISHED = re.compile(r"^\s*\**\s*(DONE|MERGED|FOLDED|WITHDRAWN|REGISTERED|done|merged|registered)\b")
@@ -221,7 +225,7 @@ def check_root(files: list[str], open_ids: set[str], today: dt.date) -> list[Fin
     return findings
 
 
-def check_folders(files: list[str], open_ids: set[str]) -> list[Finding]:
+def check_folders(root: Path, files: list[str], open_ids: set[str]) -> list[Finding]:
     findings: list[Finding] = []
     row_dirs = {f.split("/")[1] for f in files if f.startswith("rows/") and f.count("/") >= 2}
     for row in sorted(row_dirs):
@@ -241,6 +245,12 @@ def check_folders(files: list[str], open_ids: set[str]) -> list[Finding]:
     for name in GUIDE_FILES:
         if f"guide/{name}" not in files:
             findings.append(Finding(f"guide/{name}", "missing guide file"))
+    for page in sorted((root / "guide").glob("*.md")):
+        size = page.stat().st_size
+        budget = RULES_MAX_BYTES if page.name == "rules.md" else GUIDE_MAX_BYTES
+        if size > budget:
+            findings.append(Finding(f"guide/{page.name}", f"{size:,} bytes, over the {budget:,} budget; "
+                                                     "tighten it or split off a narrower page"))
     return findings
 
 
@@ -383,7 +393,7 @@ def run(root: Path = ROOT, today: dt.date | None = None) -> list[Finding]:
     open_ids = open_row_ids(tracker)
     findings: list[Finding] = []
     findings += check_root(files, open_ids, today)
-    findings += check_folders(files, open_ids)
+    findings += check_folders(root, files, open_ids)
     findings += check_tracker(root)
     findings += check_index(root)
     findings += check_readme(root)

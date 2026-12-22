@@ -31,17 +31,21 @@ concurrency:
 jobs:
   drift:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
+      # Blobless: the check reads commits and trees only, and full history is about 8 GB.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          filter: blob:none
       - name: Fetch every plans branch, so branches are judged by content
         run: git fetch --no-tags --quiet origin '+refs/heads/*:refs/remotes/origin/*'
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # A step timeout fails the run, which emails the owner; a job timeout only reads "cancelled".
       - name: Compare TRACKER with git and GitHub
+        timeout-minutes: 8
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event_name != 'pull_request' && '--issue' || '' }}

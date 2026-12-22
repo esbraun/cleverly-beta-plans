@@ -115,10 +115,11 @@ the file carries no "Rev N changes" sections, struck-out text or superseded para
 
 - Every change goes through a plans PR from your branch, merged by you when `plans-check` is green.
 - Pull before editing. Keep commits small. Edit only your own row's lines, and add to your own
-  section rather than a shared spot, so parallel PRs do not conflict.
+  section rather than a shared spot, so parallel PRs do not conflict. When two
+  PRs must touch the same lines, build the later one on the earlier one's branch.
 - New row files go in `rows/<ID>/` (`python tools/plans.py new-row <ID>` makes it).
-- A TRACKER row's status and next step show the current state. History goes in the log, one dated
-  line per event.
+- A TRACKER row's status and next step show the current state. History goes in the log: one dated
+  line for a claim, a decision, a merge or a close. Smaller steps go in `progress.md`.
 
 ### Where a fact goes
 
@@ -162,6 +163,7 @@ every pause, not only at the end of a row.
 The `tracker-drift` workflow runs `tools/tracker_drift.py` every three hours, checks each rule
 above against git and GitHub in both repos, ignores anything younger than six hours, and keeps one
 open issue titled "TRACKER drift" with a line per finding; the issue closes itself on a clean run.
+An open issue dated more than a day ago means the workflow itself is broken: fix that first.
 The coordinator sends each finding to the thread that owns the row, or fixes it in a plans PR when
 none does. A finding that is not drift is fixed in the script, with a test, not waived in TRACKER.
 The plans session hooks also stop a turn that ends with plans changes uncommitted or unpushed,
