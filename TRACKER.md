@@ -295,7 +295,7 @@ this line in the same plans PR.
 
 ## Log
 
-Newest last. One dated line per event of an open row; lines of closed rows move to the archive, and open rows' lines older than five days move there when TRACKER nears its byte budget.
+Newest last. One dated line per claim, decision, merge or close of an open row; lines of closed rows move to the archive, and open rows' lines older than five days move there when TRACKER nears its byte budget.
 
 
 - 2026-12-19: Queued X186–X247 (169–230) for EFA-002–013 and EFA-015–064. No study launched. X193 retained trial figures and attribution. X221 extended to both weighted hazard routes. X237 gained independently recounted 25-variable confirmation.

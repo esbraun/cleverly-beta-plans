@@ -245,11 +245,11 @@ def check_folders(root: Path, files: list[str], open_ids: set[str]) -> list[Find
     for name in GUIDE_FILES:
         if f"guide/{name}" not in files:
             findings.append(Finding(f"guide/{name}", "missing guide file"))
-            continue
-        size = (root / "guide" / name).stat().st_size
-        budget = RULES_MAX_BYTES if name == "rules.md" else GUIDE_MAX_BYTES
+    for page in sorted((root / "guide").glob("*.md")):
+        size = page.stat().st_size
+        budget = RULES_MAX_BYTES if page.name == "rules.md" else GUIDE_MAX_BYTES
         if size > budget:
-            findings.append(Finding(f"guide/{name}", f"{size:,} bytes, over the {budget:,} budget; "
+            findings.append(Finding(f"guide/{page.name}", f"{size:,} bytes, over the {budget:,} budget; "
                                                      "tighten it or split off a narrower page"))
     return findings
 

@@ -74,6 +74,9 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
   untracked files out of the tree, check `git status -s` is empty, and confirm the log reuses the
   cached phase;
+- the runner's authority: it may commit the files the declared run writes, push them to the named
+  branch, and open or update the results PR. It never changes code, thresholds, seeds, tests or
+  artifacts, and never reruns to change a result;
 - a `Scratch:` line naming every folder the run writes outside the repo (`--output`, `--cache`,
   the driver's run scratch, logs), and a last step that deletes each one once the results are
   pushed ([scratch and caches](#scratch-and-caches));
