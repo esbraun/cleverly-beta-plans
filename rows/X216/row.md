@@ -2,9 +2,9 @@
 order: 199
 priority: S1
 title: [Shift and cap](scope.md)
-status: S1 EFA-033 fast suite
+status: S1 EFA-033 local checks resolved
 owner: audit/x216
-next: Verify local tests.
+next: Sync the repair from main.
 ---
 
 ## Log
