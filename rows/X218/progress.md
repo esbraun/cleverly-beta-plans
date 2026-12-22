@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Retained ATMLE arrays counted once on both parallel routes. Seven controls red before and green after. Independent review clear including 1653 sweep and plot checks. Linux RSS pending.
+- State: Long tests moved off the laptop at user direction. Dedicated GCP runner assigned to the reviewed commit. Linux and CI results pending.
 - Branches: Library `audit/x218` @ adcc87b0008 pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Windows fast suite session 7299 PID 1964 queued behind X217 PID 18104. GitHub full CI 51090125212 on adcc87b0008. See handoffs/X218.md. No studies.
-- Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout needed for the local fast suite.
+- Running jobs: Full CI 51090125212 and dedicated GCP fast suite assigned on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
+- Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify full CI 51090125212 and Windows fast suite before PR.
+- Next step: Verify full CI 51090125212 and GCP fast suite before PR.
 
 ## Reproduction on e88577adc2a
 
