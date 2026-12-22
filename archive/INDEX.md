@@ -10,6 +10,14 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | X191 | Report degenerate negative controls accurately | #1245 | 6ff688f |
+| 2026-12-22 | X304 | Distinguish gamma values in summaries | #1245 | 6ff688f |
+| 2026-12-22 | X291 | Summarize warnings from learner-check refits | #1245 | 6ff688f |
+| 2026-12-22 | X283 | Describe noise added at each visit | #1245 | 6ff688f |
+| 2026-12-22 | X265 | Describe dependence in banded placebo reports | #1245 | 6ff688f |
+| 2026-12-22 | X263 | Explain when a different classifier can receive a placebo verdict | #1245 | 6ff688f |
+| 2026-12-22 | X262 | Reconcile the longitudinal placebo rejection count | #1245 | 6ff688f |
+| 2026-12-22 | X195 | Offer valid risk pairs for survival E-values | #1245 | 6ff688f |
 | 2026-12-22 | X199 | Refuse unidentified blips under equivalent binary coding | #1239 | 1fdd329 |
 | 2026-12-22 | X186 | Binary TMLE logistic bound | #1237 | 3860842 |
 | 2026-12-22 | RERUN-RULE | Rerun studies only to fix them or when likely false | none | d9b0e74 |
