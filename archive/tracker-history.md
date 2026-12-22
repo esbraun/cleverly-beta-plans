@@ -460,6 +460,24 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X199 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 182 | X199 [Refuse unidentified blips under equivalent binary coding](https://github.com/esbraun/cleverly-beta-plans/blob/1fdd329353163b098c8ce97e8af71320a96f6216/rows/X199/scope.md) | S1 EFA-016 merged in #1239 at e88577adc2a | audit/x199 | Closed after green main checks. |
+
+| priority | row | finding | gate | owner |
+| --- | --- | --- | --- | --- |
+| S1.4 | X199 | EFA-016 · Preserve blip identification checks under recoding | [acceptance checks](https://github.com/esbraun/cleverly-beta-plans/blob/1fdd329353163b098c8ce97e8af71320a96f6216/rows/X199/scope.md#acceptance-criteria) and merge | audit/x199 |
+
+- 2026-12-21: X199 2066 complete, review clear.
+- 2026-12-21: X199 suite queued.
+- 2026-12-21: X199 Fast suite started.
+- 2026-12-21: X199 Windows source readers fixed.
+- 2026-12-21: X199 PR #1239.
+- 2026-12-22: X199 merged in [#1239](https://github.com/esbraun/cleverly-tmle/pull/1239) at e88577adc2a. PR, full matrix and all-cell verification passed.
+- 2026-12-22: X199 closed after [main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/50972499133) and 237 post-merge tests passed. Replaying recoding.py refused both codings at 0 and 3. At 200 both gave slope 0.572939 and SE 0.083805. Fold-loss, mapped blip, additive and weighted checks passed. G42 distinguishes the floor from coverage and the diagnostic warning from identification. The reviewed 2,066-batch audit found no affected registered result.
+
 ### X186 (closed 2026-12-22)
 
 | order | row | status | owner | next step |
