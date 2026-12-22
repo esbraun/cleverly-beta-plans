@@ -32,3 +32,11 @@ X271 rev 1 at plans b9b1358c92050a345d8cdb42e2d715bc6fe23135, library bdeda56624
 2. **Major. Separate citations on successful matches too.** Plan:40,43,52 clears evidence for unmatched results but preserves tests/unit/test_support_label.py:772–773 requiring the whole supported record to equal the parent's. _support.py:3946 uses row.evidence. _support_rows.py:365–374 includes full-refit-bootstrap-and-derived-contrasts for T01.binary even though its point cell is ATE only. An analytic RR could still cite that study as result evidence. Build supported result evidence from the matched studies only. Preserve parent records and conditions independently. Replace the equality with positive label, row, conditions and exact relevant evidence assertions, including exclusion of the ATE-only study. Keep the experimental control and disclose the shared edit.
 
 3. **Minor. Specify the probability used by the independent correction.** Plan:54's fitted probabilities are ambiguous. estimators/_arm_leverage.py:433–441,461–468 reads variance.mean when supplied, falling back to bounded probabilities otherwise. estimators/tmle.py:609–617 identifies the stored mechanism. Use the draw's variance probabilities and targeted mean-group residuals for the independent count and share sums. Distinguish targeting probabilities from variance probabilities where they differ. Check the final reference using inference/influence.py:2148–2180 in addition to the leverage cap. This keeps a valid stacked correction from failing the proposed oracle.
+
+## Remediation at rev 2
+
+| Finding | Decision | Plan sections changed |
+| --- | --- | --- |
+| 1 | Adopted | §§1, 3–4 specify the procedure and coverage inventory, standing evidence policy, weighted and arm-pair controls. |
+| 2 | Adopted | §§1, 3–4 separate matched result citations from input provenance and replace the shared equality assertion. |
+| 3 | Adopted | §4 identifies the stored variance mechanism, fallback, targeted residuals and independent final reference check. |
