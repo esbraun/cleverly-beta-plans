@@ -21,3 +21,10 @@ Blockers 0, majors 0, minors 2, nits 0.
 2. **Minor. Qualify the index entry.** Searching docs and tests with rg for X220, G14.survival, G11.nodes4 and rmst_5 also finds docs/technical-reference/index.md:56. That row says the cell licenses the restricted mean difference without specifying its restriction. Add the static binary contrast at visit 5 on the unit grid to the index wording alongside §7's other pages.
 
 Static review only. Numerical facts are source locators or direct readings of the cited declarations and verdict tables. No simulation, rerun or empirical calculation.
+
+## Remediation
+
+| Finding | Decision | Rev 2 section | Reason for rejection |
+| --- | --- | --- | --- |
+| 1 | Adopted | §4. Require a populated G14 band and compare reads and storage against the same baseline. | N/A |
+| 2 | Adopted | §7. Specify the static binary contrast, restriction and grid in the technical reference index. | N/A |
