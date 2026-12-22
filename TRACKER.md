@@ -176,7 +176,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | S3 EFA-031 docs queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
 | 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low-dose support. |
 | 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 behind X207 | audit/x216 | Monitor. |
-| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 plan rev 1 | audit/x217 | Review rev 1. |
+| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 rev 2 cleared | audit/x217 | Implement reviewed plan. |
 | 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 fix queued | none | Compare 3 and 320 bins. |
 | 202 | X219 [Check relative effects with restricted treatment adjustment](rows/X219/scope.md) | S1 EFA-036 fix queued | none | Compare T54 ratios and ATE. |
 | 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Compare visits 5 and 4. |
@@ -331,3 +331,4 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-22: X228 and X229 claimed by one thread.
 - 2026-12-22: X200 claimed.
 - 2026-12-22: X217 claimed.
+- 2026-12-22: X217 Rev 2 cleared.
