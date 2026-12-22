@@ -3,9 +3,10 @@
 ## Current state
 
 - **State:** Part A of [plan.md](plan.md) rev 4 merged as cleverly-tmle PR #1264 (`2d05ab21`, 2026-12-22).
-  Its reviews are `impl-review.md` and `impl-review-2.md`. Part B has not started.
+  Its reviews are `impl-review.md` and `impl-review-2.md`. Part B is under way.
+- **Part B:** [plan-b.md](plan-b.md) rev 2, reviewed in [plan-b-review.md](plan-b-review.md) (0 blockers, 2 majors, built in).
 - **Open PRs:** none. **Running jobs:** none.
-- **Next step:** Part B, below, on a new branch from cleverly-tmle main.
+- **Next step:** implement plan-b.md on cleverly-tmle branch `claude/project-thread-5lwwfq`.
 - **Other work:** row X316 owns the study of the risks that Part A marks experimental.
 
 ## Differences from the plan
