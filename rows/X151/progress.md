@@ -853,5 +853,5 @@ One dated entry per step, newest last.
 ### 2026-12-22: F18 step 7 read, verdict FAIL
 
 - The registered run failed its safety check only. Cause, review and options: `fixes/F18/step7/result.md`.
-- The library PR branch is `claude/x151-f18-pr`. It stays unopened until Eric answers the card on the way forward.
-- When that PR merges, message the release, re-run and batch B ("Fix support reasons and labels (batch B)") threads: each waits on it.
+- The library PR branch is `claude/x151-f18-pr`. Eric chose to ship with a stated exception, with no rerun; X313 owns it. The branch registers the FAIL and needs a review of its new code before the PR opens.
+- When that PR merges, message the release, re-run, batch B ("Fix support reasons and labels (batch B)") and "Fix repeated-band critical values (X228, X229)" threads: each waits on it. The PR body names X228 (EFA-045), which its `median_bands` fix closes.

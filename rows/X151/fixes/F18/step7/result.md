@@ -122,3 +122,7 @@ rerunning the study unchanged (it would miss rule 3′ (a) again).
 A is recommended because the miss is over-labelling of intervals that are too wide, not too narrow;
 supported fits in the same cell cover 0.952 to 0.955; and 0.2.11 ships the short standard errors
 this release fixes.
+
+**Eric chose A** (2026-12-22, decision card, "Ship with a stated exception"). The follow-up on the df
+hold is [X313](../../../../X313/scope.md), which owns the exception. The record is registered with
+verdict FAIL and the post hoc readings beside it.
