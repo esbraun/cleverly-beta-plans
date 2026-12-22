@@ -2,9 +2,9 @@
 order: 204
 priority: S1
 title: [Distinguish weighted arm risk from a weighted contrast](scope.md)
-status: S1 EFA-038 confirmed; Part A implemented on cleverly-tmle branch claude/project-thread-q1n3cw; implementation review in progress ([progress](progress.md))
-owner: X221 (implementation thread, cloud)
-next: Finish the implementation review, then open PR A once the 0.2.12 release PR is in. Part B (end-of-study rows) follows as a second PR.
+status: S1 EFA-038 confirmed; Part A merged as cleverly-tmle PR #1264 (`2d05ab21`); Part B not started ([progress](progress.md))
+owner: none
+next: Part B, the end-of-study rows (progress.md, Part B): inventory first, then declarations and PR B.
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: Finish the implementation review, then open PR A once the 0.2.12 release P
 - 2026-12-22: third plan review found no blocker and 3 majors, all adopted in rev 4.
 - 2026-12-22: fourth plan review clean, no finding. Plan phase closed.
 - 2026-12-22: claimed for implementation; Part A code, tests, docs and three re-executed tutorials pushed at 2d731b44. The label moves from supported to experimental only.
+- 2026-12-22: two implementation reviews, no blocker left. Part A merged as cleverly-tmle PR #1264. The study of the unmeasured risks is row X316.
