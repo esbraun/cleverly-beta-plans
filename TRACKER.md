@@ -273,7 +273,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 291 | X308 [Explain CatBoost prediction threads](rows/X308/scope.md) | S3 EFA-125 docs queued | none | Trace prediction. |
 | 292 | RELEASE-0.2.12 PyPI release | holds for X151 | release thread | see progress.md |
 | 293 | X309 [Explain the BRR fold cap](rows/X309/scope.md) | S3 EFA-126 fix queued | none | Trace the cap. |
-| 294 | X310 [Audit two-fold single-split coverage](rows/X310/scope.md) | X165-F10b D7 audit; plan rev 5 reviewed clean; pilot complete and read, `rows/X310/pilot/results/`; rev 6 draft | thread "Pilot two-fold coverage check" | Finish plan rev 6 (remainder supplement, better-supported finite law, sizing), then design review. |
+| 294 | X310 [Audit two-fold single-split coverage](rows/X310/scope.md) | X165-F10b D7 audit; plan rev 5 reviewed clean; pilot complete and read, `rows/X310/pilot/results/`; plan rev 6 written | thread "Pilot two-fold coverage check" | Design review of plan rev 6; then the declaration. |
 
 ## Study queue
 
