@@ -2,9 +2,9 @@
 order: 201
 priority: S1
 title: [Check density grid resolution on T21](scope.md)
-status: S1 EFA-035 Memory plan dfc67c7f42a
+status: S1 EFA-035 Memory plan reviewed dfc67c7f42a
 owner: audit/x218
-next: Review retained-array accounting.
+next: Implement retained-array accounting and verify route controls.
 ---
 
 ## Log

@@ -1,5 +1,5 @@
 # X218 follow-up for the ATMLE parallel selection memory estimate
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 ## 0. Sources and evidence
 
@@ -55,7 +55,7 @@ In `docs/technical-reference/adaptive-tmle.md:213–226` distinguish retained ma
 
 ## 8. Order
 
-Review this plan, demonstrate failure with independent controls, implement accounting and documentation, verify targeted checks, review the implementation and obtain green Linux jobs. Coordinate with X218's existing PR.
+On the X218 library branch `audit/x218`, demonstrate failure with independent controls, implement accounting and documentation, verify targeted checks and review the implementation. Open the X218 library PR when ready to merge and require green Linux jobs before merging.
 
 ## 9. Decisions
 
