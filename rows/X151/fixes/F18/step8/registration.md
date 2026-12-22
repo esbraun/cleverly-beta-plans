@@ -62,9 +62,8 @@ lists it.
 The 0.2.12 release notes do not exist yet. They must say what the first section of `pr-body.md`
 says: the FAIL, the missed label share on the ATE and the ATT, and the wide intervals.
 
-## A patch that waits for a decision
+## DR-TMLE does not calibrate
 
-`plain-reason.patch` rewords the short reason of the `sparse_arm_plugin` label. The shipped sentence
-says that cleverly widens the interval, which is false for the estimates that are only labelled.
-Drop the patch if the branch that rewords the support texts lands first. It changes printed notes, so
-`schedules-and-intensity` and `msm-projections` must be executed again with it.
+`DRTMLE_scale` ran with the calibration, which `DRTMLE` does not ship. The record's
+`provenance.json` (`not_shipped`) and the inference page say so. A diagnostic refit of its 800 draws
+without the calibration is run apart from this record.

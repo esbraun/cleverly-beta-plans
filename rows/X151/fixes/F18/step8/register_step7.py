@@ -118,6 +118,12 @@ def register(a: argparse.Namespace) -> None:
             "registered-report.txt) are the run commit's. The later module fitted nothing: it "
             "read the saved units and added the post_hoc block.",
         },
+        "not_shipped": {
+            "cells": ["DRTMLE_scale"],
+            "note": "This reported cell gates nothing. It ran at the run commit, where DRTMLE "
+            "read its curve and counts at the calibrated propensity. The shipped DRTMLE reads its "
+            "own propensity, so these readings do not describe it.",
+        },
         "replicates": sum(c.R for c in sas.CELLS),
         "errored_replicates": errored,
         "units": {

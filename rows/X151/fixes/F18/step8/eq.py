@@ -15,7 +15,11 @@ import cleverly
 
 def job(t):
     warnings.simplefilter("ignore")
-    name, rep = t
+    name, rep, off = t
+    if off:  # the run commit's DRTMLE with the calibration off
+        from cleverly.estimators import DRTMLE
+
+        DRTMLE._calibrates_variance = False
     cell = s.BY_NAME[name]
     probe = s.Probe()
     keep = {}
@@ -53,12 +57,13 @@ def job(t):
 if __name__ == "__main__":
     print(cleverly.__file__, flush=True)
     jobs = [
-        (c.name, r)
+        (c.name, r, off)
         for c in s.CELLS
         if c.block == "core"
-        for r in range(1 if c.kind in ("scale32", "drtmle") else 3)
+        for r in range(1 if c.kind == "scale32" else 3)
+        for off in ((False, True) if c.kind == "drtmle" else (False,))
     ]
-    with get_context("fork").Pool(4) as p:
+    with get_context("fork").Pool(int(sys.argv[2]), maxtasksperchild=1) as p:
         out = dict(p.imap_unordered(job, jobs, chunksize=1))
     pickle.dump(out, open(sys.argv[1], "wb"))
     print(len(out), sum(isinstance(v, str) for v in out.values()))
