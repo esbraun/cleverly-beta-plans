@@ -85,7 +85,7 @@ The registered cells do not cover these.
 - **Noisy propensities, `TMLE`.** On an unregistered law with n = 600 and 30 covariates, 28 of them
   noise, the SE over the SD goes from 1.22 to 0.95 with a logistic propensity and from 2.01 to 0.93
   with boosting. Coverage goes from 0.975 to 0.934 and from 1.000 to 0.921.
-- **The cross-fitting tutorial's probe.** Two boosted fits with 20 noise covariates hold the truth
+- **The learner-choice tutorial's probe.** Two boosted fits with 20 noise covariates hold the truth
   in 187 of 200 draws, from 192 and 193. Their mean standard error is about 8% smaller, at 0.92 and
   0.93 of the spread of the estimates. The page's declared ensemble stays at 190.
 
@@ -96,8 +96,8 @@ So a shortfall of about 2% to 8% remains on such designs. No registered study me
 - **`DRTMLE` no longer calibrates.** Review found that the calibration repairs the level of a wrong
   propensity a second time. On an exact law with a wrong propensity and a right outcome model, the
   SD of the curve over that of the efficient influence function is 1.000 without the calibration. It
-  was 1.010, 0.884 and 0.956 with it (treated mean, control mean, ATE). At n = 2,000 on that law,
-  coverage was 0.914 with it and 0.945 without. `test_influence_gateaux_drtmle` now runs at the
+  was 1.010, 0.884 and 0.956 with it (treated mean, control mean, ATE). On another law with a wrong
+  propensity, at n = 2,000, the treated mean's coverage was 0.914 with it and 0.945 without. `test_influence_gateaux_drtmle` now runs at the
   library default, so it fails if the calibration returns.
 - The calibrated propensity reached the sampling weights of a cross-fitted two-phase fit, and so
   its estimate (by up to 0.04 standard errors on the test's draws). The first pass now reads the
@@ -151,7 +151,7 @@ probe of the old and the new code, 1 to 25 draws a study, gives the factors, and
 turns red when the committed rows are rescaled by them. The last, `few-cluster-adaptive-learners`,
 licenses no label. A one-draw probe is weak evidence for a verdict near its bound, so each row states
 its draws. The 11 `DRTMLE` rows now name the leverage factor alone. Seven of them were probed again
-without the calibration. Six move by less than 0.1%, and the stratified foldwise study by at most
+without the calibration. Six move by less than 0.15%, and the stratified foldwise study by at most
 0.5%.
 
 **Unaffected.** Every other registered study.
@@ -192,7 +192,7 @@ Two rows hold expected failures, marked **expected failure**.
 | `test_option_support`, one check each in `test_adaptive_iptw_refute`, `test_adaptive_iptw_status` and `test_plotting_diagnostics` | run with the floors lifted | the sparse-arm label hides the option's own reason, or the status under test, on their small fits |
 | `test_few_cluster_fold_variance_design` | two checks fit without the calibration | they compare the estimate's curve with the pooled record of the same fit, and a declared mechanism with a fitted one |
 | `test_omitted_variable_bound_harness` **(expected failure)** | the refit of the committed rows is split: the estimates are still asserted, and the standard errors, limits and coverage are a non-strict expected failure while the ledger dates the study | the committed standard errors predate this change. X151-F18 owns it |
-| `test_rm18_boundary_diagnostic`, `test_rm19_one_sided_increment_diagnostic` **(expected failure)** | the refits of committed DR-TMLE rows are split: the estimates and the R rows are still asserted to 1e-9, and the `cleverly` standard errors are a non-strict expected failure while the ledger dates the studies | the committed standard errors predate the smaller leverage factor, and move by at most 8e-5. X151-F5 owns it |
+| `test_rm18_boundary_diagnostic`, `test_rm19_one_sided_increment_diagnostic` **(expected failure)** | the refits of committed DR-TMLE rows are split: the estimates and the R rows are still asserted to 1e-9, and the `cleverly` standard errors are a non-strict expected failure while the ledger dates the studies. RM18 also holds every standard error within 1e-3, and holds the one undated study in full | the committed standard errors predate the smaller leverage factor, and move by at most 8e-5. X151-F5 owns it |
 | `test_outcome_tail`, `test_bootstrap_intervals` | four recorded intervals follow the new standard errors, by at most 4e-4; the estimates are unchanged | they pin the shipped default |
 | `test_riesz_mar` | two parity checks leave out the calibration | `RieszTMLE` reads the fitted propensity |
 | `test_refutation_gate`, `test_capability_row_sweep` | one check in each runs with the floors lifted | the first fit's label withholds the verdict under test; the second replays fits that were cached with the floors lifted |
