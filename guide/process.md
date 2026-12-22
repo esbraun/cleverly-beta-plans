@@ -296,10 +296,10 @@ The thread that owns a PR drives it to merged, in dependency order.
 - **Merge commits.** Merge cleverly-tmle PRs with `merge_method=merge`. If a squash slips through,
   fetch `refs/pull/<n>/head` and land a no-diff `git merge -s ours` of it, as its own merge
   commit, so the commits that study records name are back in main's history.
-- **Red main comes first.** A red `push` or `full` run on main opens a `Red main: ci <profile>
-  run` issue in cleverly-tmle, and the next green run of that profile closes it. The thread that
-  sees it opens one small fix PR (taking an owner's fix commit when one exists) and tells the
-  coordinator; other threads hold their merges until it lands, then merge main into their branch.
+- **Red main comes first.** A failed run on main opens a `Red main: ...` issue in cleverly-tmle.
+  [Runs on main](#runs-on-main) says who picks it up. The thread that takes it opens one small fix
+  PR (taking an owner's fix commit when one exists) and tells the coordinator; other threads hold
+  their merges until it lands, then merge main into their branch.
 - **TRACKER budget.** When a merge leaves TRACKER over its byte budget, take out the finished
   fix-table entries and rows that the merge's own row closes, or wait for the pending close-row
   PRs; never shorten another row's live text to fit.
@@ -311,6 +311,33 @@ The thread that owns a PR drives it to merged, in dependency order.
 - **Refused merges.** If a permission check refuses a merge, do not retry a variant. Say so once
   and ask the coordinator, which has the local thread run the exact `gh api` command; an agent
   without a coordinator asks Eric.
+
+## Runs on main
+
+A PR verifies the library and the studies it changes. The rest runs on main (cleverly-tmle #1244):
+
+| run | when | issue it opens when it fails or times out |
+| --- | --- | --- |
+| `ci push` | each merge | `Red main: ci push run` |
+| `ci full`: every interpreter, the newest releases, the whole property differential | daily | `Red main: ci full run` |
+| `verification`: every cell of the largest studies | weekly, Sunday, when something it reads changed | `Red main: verification run` |
+
+- **Who looks.** The coordinator lists these issues in its hourly check. An agent with no
+  coordinator lists them when a session starts, and before it merges:
+  `gh api "repos/esbraun/cleverly-tmle/issues?state=open&per_page=100" --jq '.[] | select(.title | startswith("Red main")) | [.number, .title, .updated_at] | @tsv'`.
+- **Who fixes.** The thread whose merge caused it. When that is unclear or the thread is gone, the
+  coordinator starts one; with no coordinator, the agent that saw the issue takes it. Comment on
+  the issue to claim it, so that two agents do not fix one failure.
+- **How.** Open the run the issue links and read the failed job. Find the cause among the merges
+  since the last green run of that kind, and fix it in one small PR. Rerun the failed kind on main
+  after the merge (`gh workflow run ci.yml --ref main -f profile=full`, or `gh workflow run
+  verification.yml --ref main`). The green run closes the issue; do not close it by hand. A study
+  whose verdict moved follows [studies](studies.md): never change a threshold to get green.
+- **A run that never ran.** A dropped schedule reports nothing. So a merge starts a `full` run when
+  main has had none for 26 hours, and each `ci` run on main opens the `verification` issue when none
+  has passed in 8 days. With no merges, neither check runs: an agent that resumes work after a
+  quiet week starts both runs by hand.
+- **Releases.** The tagged commit needs a green `full` run and a green `verification` run.
 
 ## Handoffs
 
