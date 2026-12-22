@@ -1,6 +1,6 @@
 # Batch D plan: refusals and input checks
 
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 Rows X196, X197, X247, X251, X252, X253, X300 and X303, one section each. Code is cited at
 cleverly-tmle `4b1b2f40b`. Each finding was confirmed by reading that code. Every change is a message,
@@ -13,19 +13,21 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
 - **Now.** `MediationData.from_design` (`data/mediation_data.py:123`) calls `CausalData.from_frame`,
   which reaches `encode_treatment` with its default remedy (`data/validate.py:446`,
   `causal_data.py:1088`). That remedy names `treatment_kind=`, which `MediatedTreatment` has not.
-- **Change.** `from_design` counts the distinct non-missing treatment values before it builds the
-  base container, beside its existing count of the confounder. Above `MAX_TREATMENT_LEVELS` it
+- **Change.** `from_design` counts the distinct finite treatment values before it builds the
+  base container, beside its existing count of the confounder, and only when the treatment is a
+  string that names a column. Above `MAX_TREATMENT_LEVELS` it
   raises one `DataError` (`invalid_declaration`) that names the column, the count and the limit, says a mediation
   design needs a discrete treatment, and says the package does not group a dose by itself. The
-  way on: an exposure with at most 20 levels defined before the analysis, or
-  `PointTreatment(treatment_kind='continuous')`, which gives effects of the dose with no split into
-  direct and indirect parts.
+  way on: an exposure with at most 20 levels defined before the analysis. For a numeric column
+  only, it also names `PointTreatment(treatment_kind='continuous')`, which gives effects of the dose
+  with no split into direct and indirect parts; a text column would be refused there.
 - **Unchanged.** `CONTINUOUS_REMEDY` for designs that take the keyword. A missing column, a
   missing value and a thin arm keep their own refusals.
 - **Tests.** The audit's 1,250-row frame refuses once, names `a`, and does not offer the keyword on
   this design; the caller's frame is unchanged; a two-level control builds; the recommended point
-  design builds on the same frame; pandas and polars; exactly 20 levels plus a NaN gets the
-  missing-value refusal.
+  design builds on the same frame; pandas and polars; exactly 20 levels plus a NaN (a true NaN in
+  polars) gets the missing-value refusal; 25 text levels refuse without the point design; an absent
+  treatment keeps its `DataError`.
 
 ## X197 Unused column with a non-string label
 
@@ -33,12 +35,15 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
   label that is not a string.
 - **Change.** Keep the column, by position: `frame[:, positions]`. A role label must be a string,
   as the user guide says; an unused label is not a role, every other design already ignores one,
-  and position is lossless where renaming can collide (`7` and `"7"`).
+  and position is lossless where renaming can collide (`7` and `"7"`). `assess_score`, the one
+  reader of the kept columns, refuses a `column=` or `compare=` that is not a string: narwhals reads
+  an integer key as a row.
 - **Unchanged.** The X147-F5 refusal of a role label, and of unclaimed columns that
   `CausalData.from_frame(covariates=None)` would read as covariates.
 - **Tests.** Integer, tuple and string unused labels build and give the same prepared arrays; the kept frame holds the
   labels `7` and `"7"` with their own values, and `assess_score` on `"7"` reads the string-labelled
-  column; the caller's frame is unchanged after success and after a refusal.
+  column; `assess_score` refuses `7` and a tuple by name; the caller's frame is unchanged after
+  success and after a refusal.
 - **Docs.** `user-guide/data-design.md`, "Column names and text columns": only a column with a
   role needs a string name.
 
@@ -55,16 +60,22 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
   nothing declared it holds the padded observed range, and with `(0, 1)` declared it is `None` (the identity).
   Both read the wrong way round. The condition is therefore `data.family != "binomial"` and
   `result.estimator.q_bounds is None`, the engine's own test. `AdaptiveIPTW` has no outcome
-  scale and never refuses, so its note stays as it is.
+  scale and never refuses, so its note stays as it is. A result with no estimator record reads
+  `result.method.targeting.q_bounds`.
 - **Same defect, longitudinal.** `LTMLE` refuses the same way
-  (`longitudinal/estimator.py:11351`), and the longitudinal, blip and structural summaries print
-  the same advice (`_summary.py:753`, `_blip_summary.py:185`, `_structural_summary.py:230`). They
-  get the same sentence under the same condition.
+  (`longitudinal/estimator.py:11351`), `BlipProjection` through it, and their summaries print the
+  same advice (`_summary.py:753`, `_blip_summary.py:185`). They get the same sentence under the same
+  condition. A blip hands each node fit the padded observed range as `q_bounds` when none was
+  declared (`blip.py:1518`), so the inner estimator carries a private flag that its scale was read
+  from the data, and the node fit's note reads it. The inner scale does not change.
+- **Structural nested means are left alone.** `StructuralNestedMean` has no `q_bounds` and
+  cross-fits an undeclared continuous outcome, so the sentence would be false there.
 - **Tests.** The five recorded cases (undeclared in sample and cross-fitted; declared `(0, 1)` in
   sample and cross-fitted; undeclared bounded), short and full summaries. A parametrized test
   asserts the sentence appears exactly when the same fit with `cross_fit=True` refuses: continuous
-  undeclared, continuous declared at `(0, 1)` and at a wider range, binary, adaptive IPTW. One
-  longitudinal, one blip and one structural case each way.
+  undeclared, continuous declared at `(0, 1)` and at a wider range, binary, CTMLE, DRTMLE,
+  adaptive IPTW, LTMLE, SDR and a blip. The node fits of an undeclared and a declared blip; a result
+  with `estimator=None`; a cross-fitted structural fit of an undeclared continuous outcome runs.
 - **X237** owns interval performance. The note makes no coverage claim about the bounded route.
 - **Notebooks.** `cross-fitting.ipynb` declares `q_bounds`, and `sequential-pricing.ipynb` has a yes/no outcome,
   so neither printed note moves.
@@ -73,12 +84,12 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
 
 - **Now.** `check_covariates` (`data/validate.py:681`) offers a missingness indicator as an
   alternative to imputing. The original column still fails.
-- **Change.** The message keeps "contain missing or non-finite values", then says: every numeric
-  adjustment column needs a finite value on every row, the package fills none in, and a missingness
-  indicator does not replace the missing value. It says how to handle the gap is a choice to make
-  before the fit, and recommends no strategy.
+- **Change.** The message keeps "contain missing or non-finite values", then says: the fit needs a finite value there, the package does not impute the named columns, and
+  adding a missingness indicator leaves those values as they are. It says how to handle them is a
+  choice to make before the fit, and recommends no strategy. It makes no claim about every row: a two-phase design
+  admits a gap outside phase two (`two_phase.py:888`).
 - **Tests.** One gap with and without a new indicator in the adjustment set: both name `age_z` and
-  neither names the indicator; the complete control builds; the frame is unchanged; outcome and
+  neither names the indicator; an infinite value; the complete control builds; the frame is unchanged; outcome and
   treatment gaps keep their own refusals.
 
 ## X252 Invalid assignment probability
@@ -86,14 +97,17 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
 - **Now.** `known_mechanism` (`data/known_mechanism.py:835`) reports the rule and no column.
 - **Change.** The rule stays, followed by each offending arm in level order with its row count:
   the column name and arm for a column mapping, the arm for an array mapping or an `(n, K)` array,
-  and `P(A = 1 | W)` alone for an `(n,)` vector, whose complement the caller never wrote.
+  and `P(A = 1 | W)` alone for an `(n,)` vector, whose complement the caller never wrote. A
+  vector's row counts when either arm fails, since a value such as 1e-17 fails only through its
+  rounded complement.
 - **Same defect, longitudinal.** `_node_matrix` (`:1181`) names the node only. It gets the same
-  arm list, with column names when they were declared. Its closed interval and its rule that a row
+  arm list, with column names when they were declared, and an `(n, T)` array names the second
+  level only. The partial-NaN count reads only rows where another arm is given. Its closed interval and its rule that a row
   is NaN in every arm or none stay.
 - **Unchanged.** The open interval, the finite rule, the sum check and its text.
 - **Tests.** A gap in each column; both columns; 0 and 1 as values; the mapping in reverse order;
-  three arms; the array forms; the clean control; the frame unchanged; the sum refusal; the node
-  forms.
+  three arms; the array forms; 1e-17 in a vector; the clean control; the frame unchanged; the sum refusal; the node
+  forms, the `(n, T)` array and a row not at risk among them.
 
 ## X253 Duplicate panel key
 
@@ -115,7 +129,8 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
   the agency's documentation. Then, only if the agency documents Fay weights adjusted within the
   replicate, it asks for what is missing: `id=`, `degf=`, or both.
 - **Unchanged.** `fay_adjusted`, the condition that refuses, and every estimate.
-- **Tests.** JK1 columns declared Fay at 16 and 32 PSUs, with and without `id=`, name the
+- **Tests.** JK1 columns declared Fay at 16 and 32 PSUs, with and without `id=`, and through
+  the study route with cross-fitting on and off, name the
   mismatch and do not assert an adjustment; the wording for a missing `id=`, a missing `degf=` and both; adjusted Fay
   with both builds; the existing BRR, JK1 and unadjusted Fay tests pass unedited apart from the
   matched phrase.
@@ -127,15 +142,21 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
   NumPy, so a text column raises a plain `ValueError` and numeric-looking labels fit as numbers.
   `ContinuousSurvivalData.from_frame` (`survival/data.py:114`) refuses both.
 - **Change.** One helper in `survival/data.py` builds the baseline matrix for both routes: it
-  runs `refuse_non_numeric`, casts, and names the columns that hold a missing or non-finite value,
+  refuses text, categories and dates with `refuse_non_numeric`, casts with `column_array`, which
+  reads a nullable null as NaN where the old cast raised `TypeError`, and names the columns that hold a missing or non-finite value,
   which both routes report without a name today. The type check runs before the time and event casts on both
   routes. Planning uses the same `_container`.
+- **Object columns.** `refuse_non_numeric` refuses every object column, and the direct route fits
+  one that holds numbers or booleans today. The helper admits an object column whose non-null values are all
+  numbers or booleans, so no direct fit is lost and the study route gains the same columns.
+  `refuse_non_numeric` itself, which `ContinuousLongitudinalTMLE` also uses, does not change.
 - **Unchanged.** Numeric and boolean baselines, `ValueError` for an empty `baseline`, and the
   discrete-time encoding.
 - **Tests.** Text, numeric-looking text, a pandas category of numbers and a polars string, in
   `fit`, `planned_fits` and the study route: `DataError` naming the column. The indicator remedy
-  fits. The matrix equals the old cast bit for bit on float, float32, integer and boolean columns. A
-  NaN and a nullable null are named.
+  fits. The matrix equals the old cast bit for bit on float, float32, integer, boolean and object
+  columns of floats, booleans and `Decimal`. A NaN and a null in nullable `Float64`, `Int64` and
+  `boolean` columns are named.
 - **Docs.** `continuous-time-survival.md`, the paragraph after the refusal table: add the text
   covariate to the `DataError` list.
 
