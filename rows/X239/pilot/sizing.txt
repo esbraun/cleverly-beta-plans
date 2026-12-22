@@ -1,0 +1,14 @@
+# sizing.py on the n = 4,000 pilot
+2400 calibrated 0.69 [(('binar', 'ey0'), np.float64(0.892499999999992)), (('three', 'ate[low vs high]'), np.float64(0.939999999999991)), (('three', 'or[low vs high]'), np.float64(0.939999999999991))]
+2400 pilot plug-in 0.3925 [(('three', 'rr[low vs high]'), np.float64(0.7399999999999952)), (('three', 'ey[mid]'), np.float64(0.8199999999999935)), (('three', 'ate[low vs high]'), np.float64(0.8299999999999933))]
+4000 calibrated 0.9925 [(('three', 'ey[low]'), np.float64(0.9949999999999898)), (('binar', 'ey1'), np.float64(0.9974999999999897)), (('binar', 'ate'), np.float64(0.9999999999999897))]
+4000 pilot plug-in 0.92 [(('three', 'rr[low vs high]'), np.float64(0.9624999999999905)), (('three', 'ey[mid]'), np.float64(0.9799999999999901)), (('three', 'ate[low vs high]'), np.float64(0.9874999999999899))]
+6000 calibrated 1.0 [(('binar', 'ate'), np.float64(0.9999999999999897)), (('binar', 'ey0'), np.float64(0.9999999999999897)), (('binar', 'ey1'), np.float64(0.9999999999999897))]
+6000 pilot plug-in 0.9975 [(('three', 'rr[low vs high]'), np.float64(0.9974999999999897)), (('binar', 'ate'), np.float64(0.9999999999999897)), (('binar', 'ey0'), np.float64(0.9999999999999897))]
+8000 calibrated 1.0 [(('binar', 'ate'), np.float64(0.9999999999999897)), (('binar', 'ey0'), np.float64(0.9999999999999897)), (('binar', 'ey1'), np.float64(0.9999999999999897))]
+8000 pilot plug-in 1.0 [(('binar', 'ate'), np.float64(0.9999999999999897)), (('binar', 'ey0'), np.float64(0.9999999999999897)), (('binar', 'ey1'), np.float64(0.9999999999999897))]
+# sizing.py on the n = 3,000 pilot
+6000 calibrated 1.0 [(('binar', 'ate'), np.float64(0.9999999999999897)), (('binar', 'ey0'), np.float64(0.9999999999999897)), (('binar', 'ey1'), np.float64(0.9999999999999897))]
+6000 pilot plug-in 1.0 [(('binar', 'ate'), np.float64(0.9999999999999897)), (('binar', 'ey0'), np.float64(0.9999999999999897)), (('binar', 'ey1'), np.float64(0.9999999999999897))]
+8000 calibrated 1.0 [(('binar', 'ate'), np.float64(0.9999999999999897)), (('binar', 'ey0'), np.float64(0.9999999999999897)), (('binar', 'ey1'), np.float64(0.9999999999999897))]
+8000 pilot plug-in 1.0 [(('binar', 'ate'), np.float64(0.9999999999999897)), (('binar', 'ey0'), np.float64(0.9999999999999897)), (('binar', 'ey1'), np.float64(0.9999999999999897))]
