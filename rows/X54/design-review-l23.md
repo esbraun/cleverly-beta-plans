@@ -529,3 +529,17 @@ probes. **Verdict: switch now, with changes.**
 | 5 known fits stay valid; rerun every estimated fit | Whole keys rerun, since a key's files hold both mechanisms; the known cells are a repeat check. |
 | 6 plan text | Rev 7.4. |
 | 7 S-l3 bound untested | Tests for both studies' declared bounds and for the refusal. |
+
+## Review 4 (2026-12-22, fresh Opus context): plan rev 7.7, deferred cells and the pilot reading
+
+No blocker, four majors. Confirmed: no cell feeds two keys; floors, transfer floors and the study
+error are unchanged; the price is reproduced. All findings are adopted in rev 7.8.
+
+| finding | remedy (rev 7.8) |
+| --- | --- |
+| M1 "red" undefined: an unlicensed clause-1 fail publishes as not passed but moves no floor; reds removed by a defect repair not covered | red is what `kind_floor` counts; every undecided cell needs a standing red after reruns and repairs |
+| M2 the driver cannot resume one configuration after its key is done; `gated=False` would drop the regimen | a `deferred` flag in the gates table and digest; resolution runs from replicate 0 in its own directory |
+| M3 the record would publish undecided cells as red, refuse them, or read a blank as a pass | their own table, passed to the floor code, which refuses an unresolved cell |
+| M4 what a step licence does was not stated | 5.2 "Step cells in the property run"; also a new stream, since the step pilot's draws select the cells |
+| minors: page text, loose 0.03, S-l3 price | page text and S-l3 stated; the 0.0125 threshold is gone |
+| cheaper: defer the clear-red count too, thresholds at the gate values with posterior 0.95 | adopted: 2,195 CPU-h against 2,421 |
