@@ -10,7 +10,7 @@ Eric 2026-12-21 22:02Z (plans `guide/studies.md` "When a study reruns", #1884; c
 #1238): a registered study reruns only when a change is meant to fix it, or when there is strong
 reason to believe its passing result is false. A change that can move a study, or a byte that
 differs on replay, is no reason; such a study stands with a "Recorded before" row. The
-classification of this run is `rows/RERUN-RULE/r3-consolidated.md` (#1887). So:
+classification of this run is `rows/X151/fixes/regen/screen/rerun-rule-scope.md` (#1887). So:
 
 - **Run list** = the `CLAIMS["X151-F5"]` red-key studies of section 2 (about 1,260 core-h), plus
   `two_phase_tmle` and `ltmle_few_cluster`, plus any X151 F1-only few-cluster study or
