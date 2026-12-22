@@ -17,3 +17,9 @@ Blocker 0 · Major 0 · Minor 1 · Nit 0
 | Open decisions | None. |
 
 1. **Minor.** Section 7 omits `tests/canonical/option_treatment_adjustment/README.md:19–23`. Its current-state paragraph explicitly says both T54 rows cover risk and odds ratios and does not distinguish the means by mode. Add this README to the documentation edits. Give the binary ATE scope in both modes, arm means in sample only and experimental ratio requests. Leave the recorded run and artifacts unchanged. The example in test_roadmap_layout.py 293 is a synthetic parser input and needs no change.
+
+## Remediation
+
+| Finding | Disposition | Section changed |
+| --- | --- | --- |
+| Minor 1 | Adopted | §7 adds the canonical README correction for binary ATE, arm means by mode and experimental ratio requests. |
