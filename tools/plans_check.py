@@ -71,8 +71,8 @@ GUIDE_FILES = (
     "decisions.md",
 )
 
-#: Handoff names that are thread roles rather than row ids.
-HANDOFF_ROLES = {"TEMPLATE", "queue", "research", "coordinator", "release"}
+#: Handoff names that are thread roles or shared lists rather than row ids.
+HANDOFF_ROLES = {"TEMPLATE", "batches", "queue", "research", "coordinator", "release"}
 
 #: Headings TRACKER.md must keep, in order.
 TRACKER_HEADINGS = ("## Priority", "## In flight", "## Open rows", "## Study queue", "## IDs", "## Log")
