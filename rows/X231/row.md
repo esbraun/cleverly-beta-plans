@@ -2,9 +2,9 @@
 order: 214
 priority: S1
 title: [Qualify SNMM intervals near the information floor](scope.md)
-status: S1 EFA-048 fix, implemented and reviewed, waiting on the second pilot
+status: S1 EFA-048 fix, implemented and reviewed, second pilot done, study next
 owner: thread "Fix serious audit finding X231"
-next: Run pilot2/brief.md, then declare the study from progress.md.
+next: Declare snmm-near-floor from progress.md.
 ---
 
 ## Log
