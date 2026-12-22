@@ -2,9 +2,9 @@
 order: 201
 priority: S1
 title: [Check density grid resolution on T21](scope.md)
-status: S1 EFA-035 Full CI 1ad20d9507b
+status: S1 EFA-035 CI remediation 1ad20d9507b
 owner: audit/x218
-next: Verify local and GitHub runs.
+next: Restore grid overrides and verify worker checks.
 ---
 
 ## Log
