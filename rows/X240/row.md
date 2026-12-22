@@ -2,9 +2,9 @@
 order: 223
 priority: S1
 title: [Restrict case-control ratio support by reported target](scope.md)
-status: S1 EFA-057 planning
+status: S1 EFA-057 plan rev 1 in review
 owner: audit/x240
-next: Review target-specific evidence and plan.
+next: Resolve the independent plan review and land the plan.
 ---
 
 ## Log
