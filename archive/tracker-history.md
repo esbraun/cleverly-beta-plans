@@ -507,6 +507,11 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | order | row | status | owner | next step |
 | ---: | --- | --- | --- | --- |
 | 178 | X195 [Offer valid risk pairs for survival E-values](rows/X195/scope.md) | S3 EFA-009 in batch F, PR #1245 open | none | Contrast a difference-only fit with a two-mean fit. |
+### X229 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 PR #1240 | X228 thread | Merge once CI is green, then close. |
 ### X196 (closed 2026-12-22)
 
 | order | row | status | owner | next step |

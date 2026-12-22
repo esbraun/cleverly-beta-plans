@@ -23,7 +23,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
 | S2 major | X187–X190, X202–X203, X296, X299 |
-| S3 moderate, S4 minor | X228 with X229, X200, X301, X210, then the batches of [handoffs/batches.md](handoffs/batches.md) in order |
+| S3 moderate, S4 minor | X228, X200, X301, X210, then the batches of [handoffs/batches.md](handoffs/batches.md) in order |
 
 Confirm each finding against current main before changing anything. Follow the
 [row process](guide/process.md) and [study rules](guide/studies.md). Close each row with its
@@ -182,7 +182,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 209 | X226 [Correct the switched-variance contrast references](rows/X226/scope.md) | S3 EFA-043 docs queued | none | Verify guide imports. |
 | 210 | X227 [Distinguish adjacent dose support thresholds in reasons](rows/X227/scope.md) | S4 EFA-044 fix queued | none | Compare below 60 with 60. |
 | 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | S3 EFA-045 fixed as X151's I11 | X228 thread | Close when X151's PR merges. |
-| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 PR #1240 | X228 thread | Merge once CI is green, then close. |
 | 213 | X230 [Correct categorical width in C-TMLE cost guidance](rows/X230/scope.md) | S3 EFA-047 docs queued | none | Compare guide and encoder widths. |
 | 214 | X231 [Qualify SNMM intervals near the information floor](rows/X231/scope.md) | S1 EFA-048 fix queued | none | Trace sparsity to both blips. |
 | 215 | X232 [Match CV-TMLE citations to the targeting scheme](rows/X232/scope.md) | S3 EFA-049 fix queued | none | Separate pooled and fold-specific targeting. |
@@ -306,7 +305,7 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-21: X216 Integration green.
 - 2026-12-21: X207 Fast suite started.
 - 2026-12-22: X216 isolated the queued suite temporary path.
-- 2026-12-22: X228 and X229 claimed by one thread.
+- 2026-12-22: X228 claimed; its fix is on X151's branch.
 - 2026-12-22: X200 claimed.
 - 2026-12-22: X217 claimed.
 - 2026-12-22: X217 Rev 2 cleared.
