@@ -32,7 +32,7 @@ the docs.
 - **`DRTMLE` does not calibrate.** Its mechanism correction already repairs the propensity's level.
   It takes the new leverage factor and labels only, and still runs short on a law like the one
   above, almost always without a label. In 800 unregistered draws its interval covered 0.929 for the
-  ATE and 0.944 for the treated mean. Before the factor, 0.915 and 0.938. Roadmap F44 (f) holds this.
+  ATE and 0.944 for the treated mean. Without the factor it covers 0.915 and 0.938. Roadmap F44 (f) holds this.
 - **`marginal_bounds()` refuses some fits it used to answer.** The calibration can lower an arm's
   effective count under the floor. The estimate then carries the `sparse_arm_plugin` label, and the
   marginal sensitivity bounds stop with an error on a labelled estimate. Two existing tests met this
