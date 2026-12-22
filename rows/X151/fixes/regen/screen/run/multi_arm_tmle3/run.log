@@ -1,0 +1,36 @@
++ tests.canonical.multi_arm_tmle3.regenerate --output /tmp/claude-0/x151-rerun/multi_arm_tmle3/out --jobs 4 --skip-reference
+run scratch: /root/.cache/cleverly/runs/canonical-multi-arm-tmle/b9f77b6de1b6
+regenerating ordinary multi-arm point-treatment TMLE: 800 x n=1500
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/x151-rerun/multi_arm_tmle3/tmle/tests/canonical/multi_arm_tmle3/regenerate.py", line 10, in <module>
+    main(
+    ~~~~^
+        canonical_multi_arm_tmle,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "/tmp/claude-0/x151-rerun/multi_arm_tmle3/tmle/tests/canonical/regenerate.py", line 2478, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-rerun/multi_arm_tmle3/tmle/tests/canonical/regenerate.py", line 2825, in _regenerate
+    raise RuntimeError(
+    ...<4 lines>...
+    )
+RuntimeError: independent performance gates failed:
+         implementation         scenario            estimand  replicates  confidence_level inference_scale      bias  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  coverage  coverage_ci_lower  coverage_ci_upper  coverage_floor  coverage_valid  over_covered  se_ratio  se_ratio_ci_lower  se_ratio_ci_upper  se_ratio_resolution  se_ratio_margin_lower  se_ratio_margin_upper  se_calibrated  passed
+cleverly-multi-arm-tmle multi_arm_binary ate[medium vs high]         800              0.99        identity -0.000477      -0.003252       0.002297     0.007598          -0.015699             True   0.96875           0.949262           0.982395             0.9            True         False  1.126122           1.059540           1.202932             0.202932                    0.8                    1.2          False   False
+cleverly-multi-arm-tmle multi_arm_binary  or[medium vs high]         800              0.99             log  0.000288      -0.011711       0.012288     0.032862           0.002192             True   0.97125           0.952360           0.984255             0.9            True         False  1.124643           1.058692           1.203056             0.203056                    0.8                    1.2          False   False
+cleverly-multi-arm-tmle multi_arm_binary     rr[low vs high]         800              0.99             log  0.002448      -0.003791       0.008687     0.017087           0.035818             True   0.97125           0.952360           0.984255             0.9            True         False  1.119029           1.050537           1.200416             0.200416                    0.8                    1.2          False   False
+cleverly-multi-arm-tmle multi_arm_binary  rr[medium vs high]         800              0.99             log  0.000641      -0.005288       0.006570     0.016238           0.009869             True   0.96625           0.946190           0.980508             0.9            True         False  1.120611           1.050215           1.203125             0.203125                    0.8                    1.2          False   False
