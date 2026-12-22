@@ -189,8 +189,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 208 | X225 [Preserve mediation support through contrast helpers](rows/X225/scope.md) | S3 EFA-042 fix queued | none | Check both contrast helpers. |
 | 209 | X226 [Correct the switched-variance contrast references](rows/X226/scope.md) | S3 EFA-043 docs queued | none | Verify guide imports. |
 | 210 | X227 [Distinguish adjacent dose support thresholds in reasons](rows/X227/scope.md) | S4 EFA-044 fix queued | none | Compare below 60 with 60. |
-| 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | S3 EFA-045 fix queued | none | Repeat a corrected family, seed fixed. |
-| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 fix queued | none | Trace G44 t through median_bands. |
+| 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | S3 EFA-045 fix planning | X228 thread | Repeat a corrected family, seed fixed. |
+| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 fix behind X228 | X228 thread | Trace G44 t through median_bands. |
 | 213 | X230 [Correct categorical width in C-TMLE cost guidance](rows/X230/scope.md) | S3 EFA-047 docs queued | none | Compare guide and encoder widths. |
 | 214 | X231 [Qualify SNMM intervals near the information floor](rows/X231/scope.md) | S1 EFA-048 fix queued | none | Trace sparsity to both blips. |
 | 215 | X232 [Match CV-TMLE citations to the targeting scheme](rows/X232/scope.md) | S3 EFA-049 fix queued | none | Separate pooled and fold-specific targeting. |
@@ -331,3 +331,4 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-21: X199 Windows source readers fixed.
 - 2026-12-22: X216 isolated the queued suite temporary path.
 - 2026-12-21: X199 PR #1239.
+- 2026-12-22: X228 and X229 claimed by one thread.
