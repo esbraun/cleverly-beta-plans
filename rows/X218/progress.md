@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: PyPI 0.2.12 publication verified. The release hold ended. X217 merged via PR 1259 and conflicts in influence.py. The pre-sync GCP four-worker suite is running.
-- Branches: Library `audit/x218` @ adcc87b0008 pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
+- State: Integrated X217 and preserved both support checks with one estimand argument. Independent review clear. Updated PR body passes documentation impact.
+- Branches: Library `audit/x218` @ 4524f51cffe pushed, includes X216 #1256 and X217 #1259. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Pre-sync full CI 51090125212 passed. Dedicated four-worker GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
+- Running jobs: Full CI 51183032440 at 4524f51cffe. Pre-sync full CI 51090125212 passed. Dedicated four-worker GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Review integration and repeat checks after the support keyword conflict.
+- Next step: Check CI 51183032440 and dedicated GCP tests.
 
 ## Reproduction on e88577adc2a
 
