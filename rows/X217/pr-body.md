@@ -20,10 +20,10 @@ Its primary accuracy checks measured both means only on the in-sample binary
 law. The R stratify fixture checks training parity. Users still choose and
 validate their learners.
 
-All registered studies on the changed paths, including `option-outcome-by-arm`,
+For this diff against main, all studies on the changed paths, including `option-outcome-by-arm`,
 are **unaffected**. Only the support metadata changes. The fit, standard
 errors, interval endpoints, inference statuses and study verdicts use the same
-calculations. No study required a rerun. All study artifacts are byte-identical.
+calculations. No study required a rerun. All study artifacts are byte-identical. The recorded-before note for the earlier variance and leverage changes remains in place.
 
 In `tests/unit/test_option_outcome_by_arm_witness.py`, the shared assertion
 that every estimate on a setting had the same label now checks each estimate
@@ -54,6 +54,8 @@ Docs-waiver: docs/technical-reference/inference.md: The inference statuses, spar
 - [ ] Build, strict Twine validation, archive and clean install checks pass
 - Artifact hashes and line endings do not apply because no artifacts changed.
 - X217 is an audit correction with no entry in `docs/roadmap.md`.
+
+The local Windows suite stopped after seven scratch-path failures. The temp directory was inside the checkout. All seven reproduced there. The cloud suite uses an external temporary directory.
 
 The witness module had 22 failures and 31 passes before the fix.
 The documentation links, settings, roadmap and layout checks passed. The evidence grid now counts all five declared limits. The grid, prose and link checks passed after this correction. The combined evidence, docs, design and witness run finished with 21,462 passed and 2,751 skipped.
