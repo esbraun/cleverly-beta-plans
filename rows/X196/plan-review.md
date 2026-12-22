@@ -169,3 +169,72 @@ any split, so the risk is low. **Remedy.** Run the JK1-as-Fay case once through 
 | 10 | yes | X196: finite values, only when the treatment names a column |
 | 11 | yes | X247: the `estimator=None` case and three more estimators |
 | 12 | yes | X300: the study route with cross-fitting on and off |
+
+## Repeat review (plan rev 2, 35927cd66)
+
+**Verdict: amend then implement.** Three one-sentence amendments; no replan and no further review.
+
+New counts: 0 blockers, 0 majors, 3 minors, 1 nit. Code and probes: cleverly-tmle `4b1b2f40b` in a
+detached worktree (`cleverly.__file__` checked). Only the sections the fixes touched were read.
+
+### Earlier findings
+
+| finding | state |
+| --- | --- |
+| 1 | resolved: structural nested means are out, with the reason and a test |
+| 2 | resolved: the scale is derived exactly when the blip's own `q_bounds` is `None`, which `_node_estimator` can see; the flag follows the existing private-attribute pattern (`_record_support`) |
+| 3 | resolved for pandas object columns; the chosen cast loses polars `Object` columns (new finding 13) |
+| 4 | resolved for text; "numeric column" needs a definition (new finding 14) |
+| 5 | resolved |
+| 6 | resolved: both counting rules match the checks in `known_mechanism` and `_node_matrix` |
+| 7 | resolved for nullable dtypes: `column_array` maps the null to NaN |
+| 8 | resolved: the new wording stays true on a two-phase design and for an infinite value |
+| 9 | resolved for `assess_score`; `targeting_curve` has the same defect (new finding 15) |
+| 10 | resolved: a non-string treatment label is refused by the design before `from_design` |
+| 11 | resolved: every method class whose summary uses this note has `targeting.q_bounds` |
+| 12 | resolved in substance; the added test cannot vary the split (new finding 16) |
+
+### 13. Minor: X303, `column_array` refuses a polars `Object` column that fits today
+
+The plan says "no direct fit is lost". Probe: a polars frame whose baseline has dtype `pl.Object` and
+holds floats fits today through `ContinuousSurvivalTMLE.fit`, with the same estimates as the float
+column. `column_array` refuses it: "cannot cast 'Object' type". Object floats and booleans both fail.
+Pandas object columns of floats, booleans, `Decimal` and mixed values equal the old cast bit for bit,
+as do polars `Decimal`, `Float32` and `Boolean`. A pandas object column holding `pd.NA` is
+also refused by the cast, with "holds values that are not [numbers]" and not the missing-value message.
+
+**Remedy.** For an admitted object column, set nulls to NaN and cast the NumPy array to float; use
+`column_array` for every other dtype. Add a polars `Object` column of floats and an object column with `pd.NA`.
+
+### 14. Minor: X196, a polars `Decimal` dose counts as numeric but the point design refuses it
+
+narwhals reports `is_numeric()` as `True` for `Decimal`. Probe on 25 levels:
+`PointTreatment(treatment_kind='continuous')` raises "a is not numeric (object)". A dtype test
+would therefore still recommend a design that refuses. Integer, nullable `Int64`, pyarrow integer and
+polars integer columns all build. A pandas object column of numbers is refused there too.
+
+**Remedy.** Define numeric as the point design does: the column's `to_numpy()` dtype kind is `f`, `i` or
+`u`. Add the `Decimal` case to the test beside the 25 text levels.
+
+### 15. Minor: X197, `targeting_curve` also reads the kept columns
+
+The plan calls `assess_score` "the one reader of the kept columns". `targeting_curve`
+(`study.py:7861`) and the effect curve's `compare=` (`_curve_assessment.py:1137`) read them through the same
+`_external_score`. Probe: `targeting_curve(7, ...)` gives the same false message, "the score column
+7 must hold one finite value per study row". A check placed in `assess_score` alone leaves it.
+
+**Remedy.** Put the check in `_external_score`, correct the sentence, and test `targeting_curve(7)`.
+
+### 16. Nit: X300, the study-route test cannot vary cross-fitting
+
+`CausalStudy.__init__` calls `design.prepare(data)`, so the refusal is raised before a method is named.
+**Remedy.** Test the construction once and say in the plan that no split setting can reach the refusal.
+
+### Remediation (plan rev 3)
+
+| finding | adopted | plan section changed |
+| --- | --- | --- |
+| 13 | yes | X303: object columns are cast through NumPy, nulls as NaN |
+| 14 | yes | X196: numeric means the dtype kinds the point design reads |
+| 15 | yes | X197: the check sits in `_external_score`, tested through both callers |
+| 16 | yes | X300: construction is tested once, with the reason |
