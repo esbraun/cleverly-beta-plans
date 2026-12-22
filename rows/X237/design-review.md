@@ -159,3 +159,15 @@ were run, more than the few hundred the brief allowed. No fit of the full design
 | N3, N4, N7 | For the evidence page's limits, at registration |
 | N5 | The policy is now `gated` |
 | N6 | At registration |
+
+# Design review 2 (fresh context, at `98b54476`)
+
+Verdict: queue after fixes. No blocker, 2 should-fix, 3 nits, all text or instructions. Every finding of review 1 is confirmed
+fixed. The reviewer's own TMLE, 20,000 draws a cell with a normal reference, supports the (3, 40) pair for `T12` below
+80 clusters: SE/SD .996 to 1.004 and coverage .945 to .947 at 50 and 60 clusters, with a fitted and a prior mechanism.
+
+| finding | done, at `d80d4309` |
+| --- | --- |
+| S1: no consequence for a miscalibrated reported arm mean | `regenerate.py` withholds the limit's claim for that arm mean until it is diagnosed |
+| S2: the brief does not recover on a replaced machine | `checkpoint-setup.sh` and `checkpoint-restore.sh`, dry-run through a replacement; the package list is pushed; the runner uses its own branch |
+| N1 to N3 | the test reads the written row; the docstring is exact; the page lists a declared mechanism with clusters as unmeasured |

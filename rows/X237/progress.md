@@ -13,8 +13,8 @@
   `canonical_in_sample_design_width.py`, `in_sample_design_width_properties.py`, `_pilot.py`,
   `tests/unit/test_in_sample_design_width_design.py`). How it differs from section 5 of the plan is
   [below](#the-study-against-section-5).
-- **Design review:** [first review and its remediation](design-review.md), all findings fixed. The second is next.
-- **Next steps, in order:** the second design review, the declaration commit, the [run](run-brief.md), the reading; then the
+- **Design reviews:** [two, with their remediation](design-review.md). The second says queue, and its text fixes are made.
+- **Next steps, in order:** the [run](run-brief.md), the reading; then the
   docs, whose main text is drafted on the branch; the PR.
 - **Moved labels:** [moved-labels.md](moved-labels.md), for the reviewer.
 - **Differences from the plan's text:** the learned-rule sentence names its studied design ("at most 6 columns on at least
