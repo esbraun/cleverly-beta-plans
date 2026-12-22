@@ -77,7 +77,10 @@ def main() -> None:
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
     laws = [tuple(float(x) for x in pair.split(",")) for pair in args.laws.split(";")]
-    grid = [(*g[0], *g[1:]) for g in itertools.product(laws, ("ltmle", "sdr", "ipsi"), range(args.draws))]
+    grid = [
+        (*g[0], *g[1:])
+        for g in itertools.product(laws, ("ltmle", "sdr", "ipsi"), range(args.draws))
+    ]
     total: dict = {}
     with ProcessPoolExecutor(args.jobs) as pool:
         for key, count in pool.map(task, grid, chunksize=8):
