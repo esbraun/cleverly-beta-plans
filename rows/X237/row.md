@@ -2,9 +2,9 @@
 order: 220
 priority: S1
 title: [Protect in-sample ATE inference with many covariates](scope.md)
-status: S1 EFA-054 fix confirmed; [plan](plan.md) rev 6 reviewed, ready to implement
-owner: Claude project thread "X237"
-next: Implementation of Part A ([progress](progress.md)). Eric's .02 card is open and holds the library PR.
+status: S1 EFA-054 fix confirmed; Part A of [plan](plan.md) rev 6 coded and tested, before its implementation review
+owner: Claude project thread "Implement wide-data ATE interval labels [X237]"
+next: Implementation review of Part A, then the study `in-sample-design-width` ([progress](progress.md)).
 ---
 
 ## Log
@@ -17,3 +17,5 @@ next: Implementation of Part A ([progress](progress.md)). Eric's .02 card is ope
 - 2026-12-22: [plan review 3](plan-review-3.md): no blocker, 2 majors, 5 minors. All adopted in rev 4.
 - 2026-12-22: [plan review 4](plan-review-4.md): no blocker, 1 major (splines counted one column too many per input), 5 minors. All adopted in rev 5.
 - 2026-12-22: [plan review 5](plan-review-5.md): ready, 3 minors and a nit, fixed in rev 6. The plan phase is done.
+- 2026-12-22: Eric chose 1 column per 50 units (.02) on the decision card "How wide may an in-sample fit be and still read 'supported'?". Plan rev 6 stands.
+- 2026-12-22: Part A's code and tests are on cleverly-tmle branch `claude/project-thread-ci8r2m`. No docs, study or PR yet.
