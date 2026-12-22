@@ -460,6 +460,20 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X186 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 169 | X186 [Binary TMLE logistic bound](rows/X186/scope.md) | S1 EFA-002 PR #1237 evidence | audit/x186 | Merged #1237 at 3122f6d1ab6; post-merge checks green. |
+
+| priority | rows in order |
+| --- | --- |
+| S1.3 | X186 | EFA-002 · Binary TMLE logistic bound | [acceptance checks](rows/X186/scope.md#acceptance-criteria) and merge | audit/x186 |
+
+- 2026-12-21: X186 PR #1237 synced.
+- 2026-12-21: X186 PR #1237 evidence.
+- 2026-12-22: X186 #1237 merged at 3122f6d1ab6 UTC. All 46 applicable checks green; 34 post-merge tests passed. Main runs 50938662852 and 50951759169 green.
+
 ### RERUN-RULE (closed 2026-12-22)
 
 | order | row | status | owner | next step |

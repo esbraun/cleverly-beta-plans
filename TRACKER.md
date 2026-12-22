@@ -21,7 +21,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 
 | priority | rows in order |
 | --- | --- |
-| S1 critical | X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
+| S1 critical | X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
 | S2 major | X187–X190, X202–X203, X296, X299 |
 | S3 moderate, S4 minor | X228 with X229, X200, X301, X210, then the batches of [handoffs/batches.md](handoffs/batches.md) in order |
 
@@ -65,7 +65,6 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 
 | rank | row | what it covers | closes when | depends on |
 | ---: | --- | --- | --- | --- |
-| S1.3 | X186 | EFA-002 · Binary TMLE logistic bound | [acceptance checks](rows/X186/scope.md#acceptance-criteria) and merge | audit/x186 |
 | S1.4 | X199 | EFA-016 · Preserve blip identification checks under recoding | [acceptance checks](rows/X199/scope.md#acceptance-criteria) and merge | audit/x199 |
 | S1.5 | X207 | EFA-024 · Check percentile interval support against usable refits | [acceptance checks](rows/X207/scope.md#acceptance-criteria) and merge | audit/x207 |
 | S2.1 | X187 | EFA-003 · Make clustered point inference invariant to arm labels | [acceptance checks](rows/X187/scope.md#acceptance-criteria) and merge | none |
@@ -147,7 +146,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 121 | X140 Collaborative covariate searches (C-TMLE, survival C-TMLE) at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X140/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | take the audit's 100k x 100 evidence (`audit-evidence-<ID>.md` from X153, X169) per chokepoint, or start at once with the X145 harness; then confirm at 1M x 500 and write the comparison plan (audit plan section 7) |
 | 125 | X144 Opt-in double cross-fitting for point TMLE: each nuisance on its own split, targeting on a third, roles rotated; other routes refuse; scope `rows/X144/scope.md` | queued: Eric approved 2026-12-04 (decision card in thread "Assess paper for nuisance handling") to start after the no-new-rows pause lifts | none | when rows reopen: read McClean et al. (arXiv 2403.15175) and Newey and Robins (arXiv 1801.09138) first-hand via the local research thread, then the plan |
 | 132 | X151 Point sampling designs (wave 3) | #1152 and #1154 merged, v0.2.11 published, row open | X151 | The twelve post-release reruns and D13/T13 support are merged. F5 and F18 for 0.2.12: registered run (step 7) running at `0d99f070` since 12-21; library PR from cleverly-tmle `claude/x151-f18-pr` follows. RELEASE-0.2.12 waits on it. See `rows/X151/progress.md`. |
-| 169 | X186 [Binary TMLE logistic bound](rows/X186/scope.md) | S1 EFA-002 PR #1237 evidence | audit/x186 | Verify green and merge. |
 | 170 | X187 [Make clustered point inference invariant to arm labels](rows/X187/scope.md) | S2 EFA-003 fix queued | none | Replay text ATE and numeric ATT and ATC relabelling. |
 | 171 | X188 [Correct the E-value decision rule](rows/X188/scope.md) | S2 EFA-004 fix queued | none | Check the asymmetric pair against the quickstart curve. |
 | 172 | X189 [Correct the omitted-variable benchmark denominator](rows/X189/scope.md) | S2 EFA-005 docs queued | none | Recompute both fractions from the guide’s residual variances. |
@@ -297,7 +295,7 @@ this line in the same plans PR.
 Newest last. One dated line per claim, decision, merge or close of an open row; lines of closed rows move to the archive, and open rows' lines older than five days move there when TRACKER nears its byte budget.
 
 
-- 2026-12-19: Queued X186–X247 (169–230) for EFA-002–013 and EFA-015–064. No study launched. X193 retained trial figures and attribution. X221 extended to both weighted hazard routes. X237 gained independently recounted 25-variable confirmation.
+- 2026-12-19: Queued X187–X247 (170–230) for EFA-002–013 and EFA-015–064. No study launched. X193 retained trial figures and attribution. X221 extended to both weighted hazard routes. X237 gained independently recounted 25-variable confirmation.
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
 - 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
 - 2026-12-20: Queued X281–X308 (264–291) for EFA-098–125 (lines merged for the byte budget). X221 covers four survival rows; X216 covers learned density (EFA-033).
@@ -319,14 +317,12 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-21: X216 claimed.
 - 2026-12-21: X216 Plan.
 - 2026-12-21: X216 B1.
-- 2026-12-21: X186 PR #1237 synced.
 - 2026-12-21: X216 Plan rev 2 adopts B1.
 - 2026-12-21: X216 Rev 2 cleared.
 - 2026-12-21: X216 17 red.
 - 2026-12-21: X216 151 passed.
 - 2026-12-21: X216 Review fixed, fast suite queued.
 - 2026-12-21: X216 Integration green.
-- 2026-12-21: X186 PR #1237 evidence.
 - 2026-12-21: X207 Fast suite started.
 - 2026-12-21: X199 Windows source readers fixed.
 - 2026-12-22: X216 isolated the queued suite temporary path.
