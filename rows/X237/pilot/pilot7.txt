@@ -1,0 +1,9 @@
+gate fires 0.0005  rows-J100-p19      m=4000 p/n=0.1900 cover=0.948(0.004) SE/SD=1.019 bias/SD=-0.01 supported=1.00 T12 {'influence_curve': 4000} fail=0
+gate fires 0.2285  narrow-J100-p19    m=4000 p/n=0.1900 cover=0.949(0.003) SE/SD=1.011 bias/SD=+0.01 supported=1.00 T12 {'influence_curve': 4000} fail=0
+gate fires 0.00125  rows-J50-p9        m=4000 p/n=0.1800 cover=0.949(0.003) SE/SD=1.016 bias/SD=-0.00 supported=1.00 T12 {'influence_curve': 4000} fail=0
+gate fires 0.08275  narrow-J50-p9      m=4000 p/n=0.1800 cover=0.946(0.004) SE/SD=0.995 bias/SD=+0.01 supported=1.00 T12 {'influence_curve': 4000} fail=0
+draws the gate leaves on rows:
+rows-J100-p19      m=3998 p/n=0.1900 cover=0.948(0.004) SE/SD=1.019 bias/SD=-0.01 supported=1.00 T12 {'influence_curve': 3998} fail=0
+narrow-J100-p19    m=3086 p/n=0.1900 cover=0.948(0.004) SE/SD=1.008 bias/SD=-0.00 supported=1.00 T12 {'influence_curve': 3086} fail=0
+rows-J50-p9        m=3995 p/n=0.1800 cover=0.949(0.003) SE/SD=1.016 bias/SD=-0.00 supported=1.00 T12 {'influence_curve': 3995} fail=0
+narrow-J50-p9      m=3669 p/n=0.1800 cover=0.948(0.004) SE/SD=1.000 bias/SD=+0.01 supported=1.00 T12 {'influence_curve': 3669} fail=0

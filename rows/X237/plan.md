@@ -1,6 +1,6 @@
 # X237 plan: read the width of an in-sample fit
 
-Rev 3, 2026-12-22
+Rev 4, 2026-12-22
 
 Code is cited at cleverly-tmle main `4940e26b`. The finding is EFA-054 ([scope](scope.md)).
 
@@ -14,6 +14,7 @@ Code is cited at cleverly-tmle main `4940e26b`. The finding is EFA-054 ([scope](
 | Pilots [1](pilot/pilot1.txt), [2](pilot/pilot2.txt), [3](pilot/pilot3.txt) and [4](pilot/pilot4.txt), 1,000 draws a cell on `4940e26b`, fresh seeds | the finding on main, and what governs it |
 | [Pilot 5](pilot/pilot5.txt), 2,000 draws a cell | the rule of section 2 at its limit, on the routes review 1 broke |
 | [Pilot 6](pilot/pilot6.txt), 1,500 draws a cell | the cluster gate of section 2, under whole, mixed, switched, site-varying and row-level assignment |
+| [Pilot 7](pilot/pilot7.txt), 4,000 draws a cell | clustered fits that the gate leaves on rows, at one column per five clusters |
 | [Plan review 1](plan-review.md) and [2](plan-review-2.md), with their [scripts](pilot/review1) and [scripts](pilot/review2) | cluster-randomized, rare-arm and learned-rule failures inside a single `d/n` limit, and one mixed cluster undoing an all-or-none rule |
 
 Only the arXiv versions were read. The docs review checks the published locators, or cites arXiv.
@@ -116,9 +117,9 @@ comes from the formula, not from where a pilot cell failed. A limit of .05 would
 | fit | `m` |
 | --- | --- |
 | independent rows | the Kish size `(Σw)²/Σw²` of the rows the regression is fitted on: observed outcomes only |
-| clusters, and treatment shares do not differ between them | the same row count. The pilots show no loss beyond it |
-| clusters, and treatment shares differ between them | the Kish size of the cluster weights. 60 clusters and 11 columns give `1 - 11/60 = .82`, the SE/SD of the pilot with a constant mechanism. A fitted mechanism hides part of the loss (.95) |
-| replicate weights | rows with identical replicate multipliers are one primary sampling unit, and the two cluster lines above apply to those units |
+| clusters, and treatment shares do not differ between them | the same row count, and at most .20 columns per cluster (Kish size) as well |
+| clusters, and treatment shares differ between them | the Kish size of the cluster weights, and for a smallest arm that of its own cluster weights. 60 clusters and 11 columns give `1 - 11/60 = .82`, the SE/SD of the pilot with a constant mechanism. A fitted mechanism hides part of the loss (.95) |
+| replicate weights | the two cluster lines above, on the sampling units of `data.replicates.groups` (`data/replicates.py:420`) |
 | `outcome_by_arm=True`, or a basis with a product of the treatment and a covariate | also the smallest arm's `m`, against the columns that vary within an arm. The larger of the two ratios counts. A continuous dose has no arms, so its pooled count governs |
 
 *Whether the shares differ* is read by the library's own gate, `_arms_vary_by_cluster`
@@ -128,6 +129,13 @@ all-or-none reading would fail: with 99 of 100 clusters treated whole and one mi
 20% of rows switched, in 98% or more with site-varying probabilities, and in .3% or fewer when rows are randomized
 independently. A clustered dose has no shares to test and always reads clusters.
 
+*The cap when the gate is silent.* The row count alone would allow 39 cluster-level covariates on 100
+clusters of 20. Review 3 ran that limit: .934 and .946 with treatment by row, and .928 (.008) where sites'
+treatment probabilities run from .38 to .62 and the gate stays silent in 77% of draws. No clear failure, and
+no demonstrated calibration. At .20 columns per cluster, pilot 7 covers .946 to .949 with SE/SD 1.00 to 1.02
+on 50 and 100 clusters, for both ways of treating and also among the draws the gate leaves on rows. The cap is what the
+study gates, not a derived number, and the rows' limits say so.
+
 This is strict on a clustered observational fit: 200 clusters allow 4 columns even when site-varying
 assignment shows little loss (.941 at 21 columns on 100 clusters). That follows the standing decision that
 cluster support goes no further than what was measured. A later study can widen it.
@@ -136,7 +144,7 @@ At the limit counted this way, pilot 6 covers .943 to .955 with 4 columns on 200
 .949 (products, 5% and 10% treated) and .947 (additive, 5% treated).
 
 **The columns `d`.** Encoded covariates and treatment columns, after a fixed basis is expanded. The
-pilot with 9 covariates and 54 columns covers .902, so counting covariates would miss it.
+pilot with 9 covariates and 65 columns covers .902, so counting covariates would miss it.
 
 **What a study already ran.** A row stays supported past .02 when the fit has no more columns and no
 fewer units, of the same kind, than a licensing cell that passed. Both bounds are needed: a ratio
@@ -147,7 +155,9 @@ one gated cell and names its unit (rows, clusters or arm rows).
   cluster-randomized draws of `clustered-in-sample-tmle` mostly read `T11.in_sample`, because the effective
   count decides the row. Its 60- and 100-cluster draws have Kish sizes above 40 and stay supported. Its 40-cluster
   draws (Kish size about 31) turn experimental: that study reported them and did not gate them.
-- `T59.refit_*` gets the 4 columns per arm of its cell `A15`, whose smaller arm averages 142 rows.
+- No other row gets a pair. The `T59` cells and `T11.in_sample`'s own cells at 10 clusters are past the
+  limits (4 columns per arm on 50 units, 3 columns on 10 clusters). Their fits already read experimental on main, for the
+  sparse-arm floor and, on `T59`, undeclared bounds, so no label moves. They gain the width reason.
 
 **Mechanisms are not counted.** The argument is about outcome residuals. A 200-column mechanism with a
 constant outcome model covers .947 (SE/SD .99), and review 1 reads .948 at 100 columns on 1,000 rows. A
@@ -183,12 +193,13 @@ writes the sentence for the kind it is given, as `adaptive_nuisance_shortfall` (
 
 | file | change |
 | --- | --- |
-| `_support.py`, after `donsker` | `design_columns(learner, columns, treatment_columns)` returns the total width, the width that varies within an arm, and whether a treatment product exists |
-| `_support.py`, beside `point_truncation` (`:4246`) | `design_width(estimator, data)` returns a frozen `DesignWidth`: the governing `d`, `m`, unit, ratio, limit or studied pair, and whether `d` is only a lower bound. It returns nothing when the engine fits no outcome regression on the covariates. `Classification.design_width` holds it on an in-sample key. An outcome learner outside the Donsker classes is skipped: `IN_SAMPLE_ADAPTIVE_REASON` covers it |
-| `inference/cluster.py:1130` | the gate gets a public name and a caller on the fit's treatment, clusters and weights. Its few-cluster use does not change |
+| `_support.py`, after `donsker` | `design_columns(learner, columns, treatment_columns)` returns the total width, the width that varies within an arm, and whether a treatment product exists. Within an arm it counts distinct columns: `A × W` repeats `W` there |
+| `_support.py`, beside `point_truncation` (`:4246`) | `design_width(estimator, data, fits_outcome)` returns a frozen `DesignWidth`: the governing `d`, `m`, unit, ratio, limit or studied pair, and whether `d` is only a lower bound. It returns nothing when the engine, or a retarget, fits no outcome regression on the covariates. `Classification.design_width` holds it on an in-sample key. An outcome learner outside the Donsker classes is skipped: `IN_SAMPLE_ADAPTIVE_REASON` covers it |
+| `inference/cluster.py:1130` | the gate gets a public name and a second caller. It reads the rows the outcome regression is fitted on (positive weight, outcome and treatment observed), with contiguous cluster codes. Its few-cluster use does not change |
 | `_support.py:4970` | `classify` calls the reader, so a retarget, a saved result and a replay recompute it |
 | `_support.py:3649` | `support_for` calls `design_width_reason(classification, kind)`, which picks the influence-curve, refit or learned-rule text. It returns nothing for `kind == "point"` on an ordinary fit: the width moves the interval, not the estimate. On a learned rule it applies to the point too, because the point is biased |
-| `_support_rows.py`, beside `STUDIED_G_BOUNDS` (`:9283`) | `DESIGN_WIDTH_LIMIT = 0.02`, and `STUDIED_DESIGNS`, pairs of (most columns, fewest units, unit) per row. A test recomputes each pair from the study's cells |
+| `_support.py:5156` | `band_support` clears `design_width` where it clears `conditions`, because each estimate already carries the reason |
+| `_support_rows.py`, beside `STUDIED_G_BOUNDS` (`:9283`) | `DESIGN_WIDTH_LIMIT = 0.02`, `CLUSTER_WIDTH_CAP = 0.20`, and `STUDIED_DESIGNS`, pairs of (most columns, fewest units, unit) per row. A test recomputes each pair from the study's cells |
 | `_summary/vocabulary.py:657`, `estimators/_point_summary.py:808` | when the condition holds, a `wide_design` note replaces `in_sample_flexible`, so the summary gives one piece of advice |
 
 **Counting each learner the Donsker gate accepts**
@@ -252,7 +263,10 @@ New `tests/unit/test_design_width.py`:
   products included. A degree-2 basis on 250 columns is counted without being built.
 - **The units.** Missing outcomes, zero and unequal weights, `outcome_by_arm`, a rare arm with and
   without products, a dose, replicate multipliers, and clusters treated whole, by row, with one mixed cluster and
-  with 5% of rows switched. The last two read clusters.
+  with 5% of rows switched. The last two read clusters. Also the smallest arm on clusters treated whole, a
+  replicate file with weights rounded to two decimals, and zero-weight rows that alone would make the
+  gate fire.
+- **The cluster cap.** With treatment by row, 20 columns on 100 clusters are supported and 21 are not.
 - **The edge.** Exactly .02 is supported and one more column is not.
 - **Studied pairs.** 3 columns on 40 equal whole-treated clusters are supported. One more column, or one
   cluster fewer, is not, and 15 columns on 200 are not. The 100-cluster draws of
@@ -263,16 +277,19 @@ New `tests/unit/test_design_width.py`:
 - **Not counted:** mechanisms, reduced regressions, `AdaptiveIPTW`, cross-fitted, stacked and
   fold-evaluated fits, and the ordinary point kind.
 - **Routes.** From one fit, the influence-curve interval says "narrow" and the bootstrap interval does
-  not. BCa and refit-replicate intervals carry the neutral text.
+  not. BCa and refit-replicate intervals carry the neutral text. A
+  multiplier band and a bootstrap band state the width once.
 - **Failures.** A transform that rejects the synthetic matrix keeps the row and adds its condition.
-- **Rows keep their evidence.** Every gated cell that licenses an in-sample point row stays supported.
+- **Rows keep their evidence.** Every gated cell of an in-sample point row whose fits are supported on
+  `4940e26b` stays supported. `T11.in_sample` at 10 clusters and the `T59` cells are listed as already
+  experimental, with their reasons.
 - **Surfaces.** The reason appears once in both summaries, exported rows, the assessment, the interval
   plot, a derived contrast, a band's members, a save and load, and a retarget. The advice matches the
   scale.
 - **The audited draws.** Stage 1, indices 0 to 19, of `w250`, `w125`, `strong` and `larger` name the
   width. This is regression evidence, separate from the study.
 - **Mutations**, each of which must fail a test: covariates for columns, `n` for the Kish size, rows for
-  clusters, "constant within every cluster" for the gate, inputs for declared columns, all rows for the smallest arm, no treatment columns, missing outcomes counted,
+  clusters, "constant within every cluster" for the gate, no cluster cap, inputs for declared columns, all rows for the smallest arm, no treatment columns, missing outcomes counted,
   a studied ratio for a studied pair, the .02 allowance on a learned rule, and no condition at all.
 
 Before the review the implementer lists every existing test, notebook and doc example whose label moves,
@@ -285,7 +302,7 @@ Python only, no comparator: no implementation claims this label.
 **Gated cells, at the limit.** Each must be calibrated under the registered rule: the 99% interval of
 SE/SD inside .93 to 1.07, the exact 99% coverage interval inside .92 to .98, and bias inside .25 SD.
 Where the units are random, the columns are the most for which at least 99.5% of draws stay inside .02.
-The design test recomputes them.
+The design test recomputes them, with lognormal weights for cell 11.
 
 | cells | design | units | columns | mechanism |
 | --- | --- | --- | --- | --- |
@@ -303,6 +320,8 @@ The design test recomputes them.
 | 16 | constant outcome model, wide mechanism | 4,000 rows | 200 in the mechanism | logit |
 | 17, 18 | low-dimensional control, OLS and logistic | 1,000 | 3 | prior |
 | 19 | logistic, equal clusters of 20 treated whole, covariates by cluster | 40 clusters | 3 | logit |
+| 20 | logistic, clusters of 20, treated by row, covariates by cluster | 100 clusters | 20 | logit |
+| 21 | the same, with site treatment probabilities from .38 to .62 | 100 clusters | 20 | logit |
 
 **Controls, past the limit.** Every draw of every control must carry the width condition by its text, not
 only an experimental label, because unbounded fits are experimental for another reason.
@@ -321,7 +340,9 @@ shows the penalty contrast.
 **Eligibility.** Per cell: attempts, failures, issued and supported intervals and warnings. In cells 4 to
 8, 10 to 15 at least 99% of the intervals must be supported. The unbounded cells are experimental for
 their undeclared bounds and must not carry the width condition. Cell 16 reports its supported share and must not carry the width condition. Cell 19 reports its share, because the
-sparse-arm floor holds back about 7% of its draws, and must not carry it either.
+sparse-arm floor holds back about 7% of its draws, and must not carry it either. Cell 20 must be supported in at least 99% of draws. In cell 21 the gate
+fires in about 23% of draws, which then read experimental for the width. Its calibration gate reads the other draws, and the
+share on each side is reported.
 
 **Pass probability.** At the formula's SE/SD of .98 and 8,000 replications a cell passes calibration with
 probability .99995, and at .97 with .996. The design test computes the whole study's probability from the
@@ -330,7 +351,7 @@ and 100 covariates read 995 of 1,000 supported, close to the 99% gate, so cell 7
 exact design first. If a cell cannot meet the eligibility gate because of the sparse-arm floor, its law
 is made less confounded before the declaration, never after a run.
 
-**Replications: 8,000 a cell.** **Budget.** About 210,000 fits. Most take under 15 ms, and the widest
+**Replications: 8,000 a cell.** **Budget.** About 240,000 fits. Most take under 15 ms, and the widest
 about .2 to .35 s. One to two hours on one 4-core cloud session.
 
 **Red reading.** None is predicted. A red cell at the limit means that the limit or the formula is
