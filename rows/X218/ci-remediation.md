@@ -15,3 +15,9 @@ Job 157666800121 on Python 3.13 failed test_threads_per_fit.py:272 for loky. The
 ## Gates
 
 Run focused before and after checks. Repeat independent implementation review on the diff against 1ad20d9507b. Recheck docs, static gates, local fast suite and full CI on the corrected branch.
+
+## Results
+
+- d4808a3e535 and 90669682cfb restore override behavior and document the provenance limit. On the broken code the two new tests and restored W1 control failed. 84 density cases across the three modules above plus test_influence_gateaux_longitudinal_mtp.py passed after the fix. The pre-fix study design control and density_reconstruction, density, density_bins_consistency and density_long_design modules passed all 232 tests. Six Liblinear convergence warnings. No study regeneration.
+- 0d2feb1f2b7 keeps both original assertions. With a 12-second second-worker delay all 18 calls originally ran on one worker. After the fix both loky workers ran with the requested count of 3. The forced serialization control failed after 30.23 seconds as expected. All three focused cases and all 53 module tests passed.
+- Independent review in ci-review.md passed. Ruff lint and formatting, mypy on 367 files, prose, docs impact and strict site build passed.

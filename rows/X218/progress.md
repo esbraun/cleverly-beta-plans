@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Full CI found exact-grid failures and a parallel worker test failure. See ci-remediation.md. Replace the local test waiter on the corrected tree.
-- Branches: Library `audit/x218` @ 1ad20d9507b pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
+- State: Grid override and concurrency fixes passed independent review. GitHub full profile must pass on the corrected head. Local suite queued.
+- Branches: Library `audit/x218` @ 90669682cfb pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Windows fast suite waiter session 17199 PID 17164 behind X217 PID 18104. GitHub full CI 51063236661. See handoffs/X218.md. No studies.
+- Running jobs: Windows fast suite waiter session 75600 PID 11620 behind X217 PID 18104. GitHub full CI 51063236661. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout needed for the local fast suite.
 - Open decisions: None for Eric.
-- Next step: Restore grid overrides and verify worker checks. Check X216 dependency.
+- Next step: Check replacement full run and local suite. Check X216 dependency.
 
 ## Reproduction on e88577adc2a
 
@@ -52,3 +52,5 @@ Integration session 65253 finished with 16,308 passed, 2,751 skipped and one shi
 The merged code passed Ruff lint and formatting, mypy, prose and nox -R -s docs. The rendered point TMLE page includes the explicit contrast corrected in 6b0c0f5a517. Build, Twine strict, archive checks and both clean installs passed again. See .venv/x218-*3.log.
 
 X216 merged via #1256. Recorded 65769113ae6 at 1ad20d9507b to give GitHub one merge base. Exact tree unchanged from 6b0c0f5a517. 387 targeted tests passed after sync, in addition to the two limitation checks. Impact against origin/main passed with six waivers. Full profile dispatched because support measurement reads shared fixtures.
+
+Full CI remediation and fresh review passed locally. See ci-remediation.md and ci-review.md. New suite waiter bound to tree 512960005e8e3f87574fcf70129ee43f67f80674.

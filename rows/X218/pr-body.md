@@ -6,11 +6,13 @@ Read src/cleverly/_support.py first. T21 matched a known density without checkin
 
 After integration with #1256, all 387 targeted checks and both shift limitation checks passed. At 45e778060d3 the policy module passed all 157 tests, including both fitted-route regressions. A focused rerun passed 12 cases. The new route witnesses had four failures before the fix.
 
+After restoring the shared grid builder, 84 exact-law density tests, 232 density and study-design tests and 53 thread tests passed.
+
 The primary shift-policies study covers five targets at 320 core bins. The 20-bin Python property evidence covers only the capped shift against natural course with both nuisances correct. Refinement preserves core boundaries. Lost quantiles, unavailable provenance and other grid sizes cannot establish these claims. The separate learned-density route retains its own grid and policies. On replay, changing a declaration cannot make a learned fit count as known or confer the 40-bin label on another resolution.
 
 The shift-policies and point-shift-learned-density results stand. No numerical fitting, targeting or interval computation changes. Other density studies are unaffected because the extra diagnostic reports a count from existing quantiles. No artifact or study declaration was regenerated.
 
-Shared test changes align the T21 positive in tests/studies/support_cases.py with the primary grid. The point density and tuned cap tests use a real matching oracle, retain the coarse negative and isolate the tuned-cap difference. Their entries in tests/tiers.py preserve every-interpreter coverage when importing that oracle. The unrefined-grid mutation in test_density_reconstruction.py disables refinement for both the oracle and the fit. The two-draw 0.05 gap threshold remains unchanged. No thresholds or floors changed.
+Shared test changes align the T21 positive in tests/studies/support_cases.py with the primary grid. The point density and tuned cap tests use a real matching oracle, retain the coarse negative and isolate the tuned-cap difference. Their entries in tests/tiers.py preserve every-interpreter coverage when importing that oracle. test_density_reconstruction.py checks replacement grids and the existing unrefined negative control. The original two-draw 0.05 gap threshold remains unchanged. In test_threads_per_fit.py a bounded wait for the second worker prevents the first worker from consuming every small fold at startup. Both original assertions remain. A forced serial run fails the new wait as intended. No thresholds or floors changed.
 
 ## Docs
 
