@@ -1,0 +1,17 @@
+diff --git a/src/cleverly/_inference_status.py b/src/cleverly/_inference_status.py
+index 638e9dfc50d..d245d809cc1 100644
+--- a/src/cleverly/_inference_status.py
++++ b/src/cleverly/_inference_status.py
+@@ -1701,9 +1701,9 @@ STATUS_RECORDS: Mapping[str, StatusRecord] = MappingProxyType(
+         "sparse_arm_plugin": StatusRecord(
+             plain_reason=(
+                 "The inverse-propensity weights behind this estimate sit on few effective rows of "
+-                "one treatment arm, so cleverly widens its interval for the leverage of those rows "
+-                "and still marks it experimental: no validation study measures the widened "
+-                "interval at so few rows."
++                "one treatment arm, and no validation study measures its interval at so few rows. "
++                "cleverly widens the interval of an arm mean, or of a contrast of arm means, for "
++                "the leverage of those rows. It only marks the interval of any other estimate."
+             ),
+             reason=(
+                 "An inverse-propensity arm estimate of a point-treatment TMLE-family fit (an arm "
