@@ -46,7 +46,7 @@ Docs-waiver: docs/technical-reference/inference.md: The inference statuses, spar
 ## Checks
 
 - [x] `ruff check .` and `ruff format --check .` pass
-- [ ] `mypy` passes
+- [x] `mypy` passes
 - [ ] `pytest -q -n auto --dist loadgroup` passes
 - [x] `python -m tests.docs_impact --worktree --body-file` passes with the waivers above
 - [x] `python -m tests.prose` findings are fixed or justified in `tests/prose-report.md`
@@ -58,6 +58,6 @@ Docs-waiver: docs/technical-reference/inference.md: The inference statuses, spar
 The witness module had 22 failures and 31 passes before the fix.
 The documentation links, settings, roadmap and layout checks passed.
 
-pytest: 1081 passed across nine modules including all 53 witnesses, 7721 passed in the documentation checks.
+pytest: 1081 passed across nine modules including all 53 witnesses, 7721 passed in the documentation checks, 1653 passed in the capability sweep and plot matrix.
 
 Co-Authored-By: OpenAI Codex
