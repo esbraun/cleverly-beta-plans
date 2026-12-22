@@ -272,6 +272,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 293 | X309 [Explain the BRR fold cap](rows/X309/scope.md) | S3 EFA-126 fix queued | none | Trace the cap. |
 | 294 | X310 [Audit two-fold single-split coverage](rows/X310/scope.md) | X165-F10b D7 audit; plan rev 5 reviewed clean; pilot complete and read, `rows/X310/pilot/results/`; plan rev 8 reviewed | thread "Pilot two-fold coverage check" | Implementation: study declaration, design test and fold-count key axis on `claude/x310-two-fold`. |
 | 296 | X311 [Label the band of a targeting curve](rows/X311/scope.md) | S3, found by X270 plan review; free | none | Decide the rule for the band's label. |
+| 297 | X312 [Name text time, event and score columns](rows/X312/scope.md) | S4, found in batch D | none | Read `column_array`. |
 
 ## Study queue
 
@@ -288,7 +289,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X312**, **F44**, **Fix-22**, queue **84**, row order **297**. Take the next one and bump
+Next free: **X313**, **F44**, **Fix-22**, queue **84**, row order **298**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
