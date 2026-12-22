@@ -258,6 +258,8 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
 - **Comparator.** None. R `drtmle`'s `out$tmle` already agrees with this fit on both scored contrasts, and its
   fluctuation is armwise. Section 4 test 6 checks levels and ratios independently. An R phase for the levels can
   follow through the local queue and never blocks.
+- **Declared reading.** The docstring of `tests/canonical/composite_tmle_targets/regenerate.py` is the declared reading and
+  wins over this summary. It adds the primary rows, the failure accounting and the robustness reading.
 - **Red-cell reading** (`publication_policy="reporting"`, and guide/studies.md, "Red cells"). Every red cell is
   diagnosed first. A defect is fixed and the study rerun under a fresh declaration. A calibration cell is a
   finite-sample red only when the 99% interval of its SE ratio contains 1, its upper coverage limit is at or above
