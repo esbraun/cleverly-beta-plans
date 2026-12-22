@@ -2,16 +2,14 @@
 
 ## Current state
 
-Plans `audit/x240` @ df9c8350b has the claim and rev 2. Library worktree
-`audit/x240` starts at main bd9cb302d16, with no library changes yet.
-Direct RR and OR share a family and ratios derived from means inherit parent
-support. Only RR has ratio interval evidence. Preserve the Design II limits.
+Plans `audit/x240` @ cda926cba cleared rev 2 after plans #2084.
+Library `audit/x240` starts at bdeda5662. Implementation covers tests,
+target restrictions and documentation. Keep the matched calibration
+limitations and rerun notices. No study or decision for Eric.
 
-Rev 2 addresses the preliminary review at 132c8e951. No open X240 PRs, running jobs or
-decisions for Eric. The GCP preview succeeded. Use GCP for expensive tests.
-No study planned because no evidence or estimation procedure changes.
-
+No X240 library PR or running job. The one-hour GCP preview succeeded.
 Scratch: TEMP/x240-checks (private test helpers), efa240-tmle and efa-coord-plans worktrees.
 
-Next, land the plan and repeat the review in a fresh context after the main CI incident
-(cleverly-tmle #1268, X218 repair). Verify both repo heads before opening.
+Next, verify the new tests against bdeda5662 and the corrected source on GCP.
+Obtain fresh implementation and statistical claim reviews and run docs impact.
+Check the repair of cleverly-tmle #1268 by X218 before a library PR.
