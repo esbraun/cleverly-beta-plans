@@ -157,9 +157,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 184 | X201 [Correct the selective trial outcome solver record](rows/X201/scope.md) | S3 EFA-018 docs queued | none | Resolve the automatic regression combiner at the S6 rerun commit. |
 | 185 | X202 [Route treatment weights through screened and nested pipelines](rows/X202/scope.md) | S2 EFA-019 fix queued | none | Compare a flat pipeline with the same pipeline behind the screener. |
 | 186 | X203 [Bound latent tie sampling in continuous survival sensitivity](rows/X203/scope.md) | S2 EFA-020 fix queued | none | Separate positive jumps at each recorded time from globally observed causes. |
-| 187 | X204 [Report dose band status in plot notes](rows/X204/scope.md) | S3 EFA-021 batch A, PR #1243 open | batch A | Merge on green CI. |
-| 188 | X205 [Keep dose band support with exported bounds](rows/X205/scope.md) | S3 EFA-022 batch A, PR #1243 open | batch A | Merge on green CI. |
-| 189 | X206 [Attribute dose band evidence to the joint calibration cell](rows/X206/scope.md) | S3 EFA-023 batch A, PR #1243 open | batch A | Merge on green CI. |
 | 190 | X207 [Condition percentile bootstrap support on usable refits](rows/X207/scope.md) | S1 EFA-024 PR #1246 @ d77b4f02ce5 | audit/x207 | Monitor CI. |
 | 191 | X208 [Show effect size and absolute tolerance beside the survival verdict](rows/X208/scope.md) | S3 EFA-025 docs queued | none | Trace the held survival relapse contrast at visit four through both gates. |
 | 192 | X209 [Correct unused calibration claims on four survival pages](rows/X209/scope.md) | S3 EFA-026 docs queued | none | Compare the measured-value notes with the active rule on the weighted time-five row. |
@@ -172,7 +169,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 fast suite | audit/x216 | Verify local tests. |
 | 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 next in queue | audit/x217 | Monitor local suite. |
 | 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 Reviewed 45de5214264 | audit/x218 | Monitor tests behind X217. |
-| 202 | X219 [Restricted treatment ratios](rows/X219/scope.md) | S1 EFA-036 Fix ba4338c0b8c | audit/x219 | Check reviews. |
+| 202 | X219 [Restricted treatment ratios](rows/X219/scope.md) | S1 EFA-036 Reviewed ba4338c0b8c | audit/x219 | Check X217 grid. |
 | 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Compare visits 5 and 4. |
 | 204 | X221 [Distinguish weighted arm risk from a weighted contrast](rows/X221/scope.md) | S1 EFA-038 fix queued | none | Compare G15 risk and difference. |
 | 205 | X222 [Require positive evidence for G46 learned treatment rows](rows/X222/scope.md) | S3 EFA-039 fix queued | none | Trace the third-arm control. |
@@ -215,9 +212,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 250 | X267 [Label custom contrasts accurately on forests](rows/X267/scope.md) | S3 EFA-084 fix queued | none | Compare three contrasts. |
 | 251 | X268 [Specify the common null for log-contrast tests](rows/X268/scope.md) | S4 EFA-085 docs queued | none | Check both defaults. |
 | 252 | X269 [Describe the target of transformed trial intervals](rows/X269/scope.md) | S3 EFA-086 fix queued | none | Trace the doubled effect. |
-| 253 | X270 [Export longitudinal simultaneous limits](rows/X270/scope.md) | S3 EFA-087 batch A, PR #1243 open | batch A | Merge on green CI. |
 | 254 | X271 [Limit point contrast support to measured questions](rows/X271/scope.md) | S1 EFA-088 fix queued | none | Trace derived support. |
-| 255 | X272 [Keep point band status beside exported bounds](rows/X272/scope.md) | S3 EFA-089 batch A, PR #1243 open | batch A | Merge on green CI. |
 | 256 | X273 [Match derivative C-TMLE support to each target](rows/X273/scope.md) | S1 EFA-090 fix queued | none | Trace C10 selection. |
 | 257 | X274 [Check arm evidence for fold-targeted CV-TMLE](rows/X274/scope.md) | S1 EFA-091 fix queued | none | Compare T04 targets. |
 | 258 | X275 [Identify the arm-mean evidence for few clusters](rows/X275/scope.md) | S3 EFA-092 fix queued | none | Verify T11 citations. |
