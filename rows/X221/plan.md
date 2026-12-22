@@ -1,6 +1,6 @@
 # X221 plan: support a survival estimate only where its own target was measured
 
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 Code read at cleverly-tmle `4940e26b`. Audit finding EFA-038 (S1). X220 (#1253) fixed the same fault
 for restricted means, and this plan extends its rule to the risks, incidences and differences.
@@ -45,8 +45,9 @@ standard errors and intervals do not change.
   of section 4, test 1, run over those rows. It does not hold Part A.
 
 **Out of scope.** Point-treatment rows (X239, X240, X271, X273, X287, X288); the guarded engine (X276);
-where the G15 shortfall is quoted (X211); clustered reasons (X284); working-model, blip, structural
-and parametric g-formula rows, whose parameters are not regimen risks. No label is upgraded.
+where the G15 shortfall is quoted (X211); clustered reasons (X284); working-model, blip and structural
+rows, whose parameters are not regimen risks. No label is upgraded. After PR A the user guide says that
+end-of-study fits other than the held design are not yet checked by target; PR B removes the sentence.
 
 **No refusal is added.** An unmeasured target is still computed and reported.
 
@@ -56,59 +57,91 @@ Estimand, identification, influence curve and remainder are unchanged, so the li
 does not apply. What changes is the evidence claim.
 
 A target is (statistic, regimens, cause, visit, interval type). It is **measured** when a gated,
-passing cell or primary test of a study the row cites scored it on the row's own configuration, or
-when a red cell did and the row already states that shortfall. Each part matters:
+passing cell or primary test of a study the row cites scored it **on a fit that reaches this row**, or
+when a red one did and the row already states that shortfall. Each part matters:
 
 - **Level against difference.** An error common to both arms cancels in the difference, so a calibrated
   difference says nothing about either level. Two calibrated levels do not calibrate the difference
   either, because its variance reads their covariance.
-- **Regimens.** Static arms compare by treatment code, never by label. A difference may be reversed:
-  this flips the sign of the estimate and the curve and mirrors the interval. Arm 1 does not stand
-  for arm 0, whose follow-up weights and risk differ. X220 applies the same rule.
+- **Regimens.** Each plan gets a descriptor, never its label:
+
+  | plan | descriptor |
+  | --- | --- |
+  | one treatment code at every decision | the code: `0`, `1`, `2` |
+  | any other deterministic known plan: a rule, or a static plan that switches | `rule` |
+  | identity policy, or a tilt with factor 1 | `natural` |
+  | odds tilt | its factor |
+  | known stochastic policy | `stochastic` |
+  | shift or other modified treatment policy | `mtp` |
+
+  A switching static plan is a rule that ignores the history, so a study of a rule covers it. The last
+  two classes say that the row's key, not this check, limits the policy inside the class. A
+  difference needs its own pair of descriptors. It may be reversed: this flips the sign of the
+  estimate and the curve and mirrors the interval. Arm 1 does not stand for arm 0, whose follow-up
+  weights and risk differ. X220 applies the same rule.
 - **Cause.** Position in the data's cause order, since that order sets the sequential risk sets.
 - **Visit.** The node index. The row key fixes the number of nodes, so an index means the same thing
   in the fit and the study.
 
 **Visits between two measured visits count as measured** for the same statistic, regimens and cause.
-Lengthening the recursion or the walk is the only thing that changes along the curve, and a study that
-passes at both ends brackets it. The package already reads `rr_delta` and `tilt_ratio` as ranges between
-measured ends (`option_covered`, `_support.py:1098`). Visits outside the range are not measured: one
-cell at visit 5 says nothing about visit 4. A passing joint-band cell over all reported names
-also measures each name in it.
+This is interpolation, and the declaration and the docs say so. Its basis is the committed record: in the
+ten studies whose primaries scored a name at three or more visits, all 145 interior readings passed, and
+coverage fell at most 0.009 below the lower end visit (plan review, m2). Visits outside the range are not
+measured: one cell at visit 5 says nothing about visit 4.
 
-**Which kinds.** The rule applies when the estimate shows an interval (`wald`, `wald_t`, `bootstrap`,
-`derived`). An estimate whose status already withholds the interval keeps its `point` reading.
+A passing joint band is **not** evidence for each member. Its critical value is far above 1.96, so it
+dilutes one member's error.
+
+**Every kind is checked, `point` included.** A bias common to both arms is a fault of the point estimate
+too, and an exemption would call an arm risk supported exactly when its interval is withheld. A `point`
+reading matches a declared target of any interval type, since each of them scored the same estimate.
 
 ## 3. Targets per row (Part A)
 
-"All" means both statistics, every regimen and every cause the study declared. The implementer checks
-every line against the artifacts through test 1 before relying on it; the artifact wins.
+"Study plans" lists the descriptors whose levels were scored; the differences are each against the
+study's reference. The implementer checks every line against the artifacts through test 1; the artifact
+wins, and any change to this table is listed in the implementation review.
 
 | row | targets |
 | --- | --- |
-| G11, G12, G13.*, G14.survival, G17.survival, G30.survival, G31.survival, G32.survival, G27, G37.in_sample, G38.in_sample, G44.law_s, G48.*, G49.*, G61.levels, G61.density, G61.classifier, G61.vector, G62.three_node, G62.four_node, G63.held.in_sample, G63.held.competing, G63.held.mtp, G63.multinode.in_sample, G24.survival.*, G34.survival.* | all, every visit |
-| G18.stochastic, G18.policy | all, visits 1 to 5 |
-| G14.competing, G30.competing | all, visits 2 to 4 |
-| G45.mean_model, G45.hazard_model, G68 | all, visits 3 to 5 |
-| G51.estimated, G51.declared | all, visit 5 |
+| G11, G12, G13.*, G24.survival.in_sample, G48.in_sample, G48.cross_fitted | levels of 0, 1 and rule; 1 vs 0 and rule vs 0; every cause; visits 1 to 2 (rule: visit 2) |
+| G27, G37.*, G38.* | study plans and their differences. In sample and cross-fitted: visits 1 to 3 (rule from visit 2). G37.bounded and G38.continuous: visit 3 |
+| G14.survival, G17.survival, G30.survival, G31.survival, G32.survival, G63.held.in_sample | levels of 0 and 1, and 1 vs 0, visits 1 to 5 |
+| G44.law_s | levels of 0 and 1, and 1 vs 0, visits 1 to 3 |
+| G48.hazard | levels of 0, 1 and 2; 1 vs 0 and 2 vs 0; visits 1 to 3 |
+| G49.* | every separable and static component its primary scored, both causes, visits 1 to 3 |
+| G34.survival.* | natural, x0.5 and x2, and both differences against natural, visits 1 to 3 |
+| G61.levels, G61.density, G61.classifier | natural and mtp, and their difference, visits 1 to 5 |
+| G61.vector | natural and mtp, and their difference, visit 1 |
+| G62.three_node, G62.four_node, G63.multinode.in_sample | study plans and their differences against 0, every visit of the study |
+| G63.held.competing | levels of 0 and 1, and 1 vs 0, both causes, visits 1 to 4 |
+| G63.held.mtp | natural and mtp, and their difference, visits 1 to 5 |
+| G18.stochastic, G18.policy | natural and the study's policy, and their difference, visits 1 to 5 |
+| G14.competing, G30.competing | levels of 0 and 1, and 1 vs 0, both causes, visits 2 to 4 |
+| G45.mean_model, G45.hazard_model, G68 | levels of 0 and 1, and 1 vs 0, visits 3 to 5 |
+| G51.estimated, G51.declared | levels of 0 and 1, and 1 vs 0, visit 5 |
+| G24.survival.cross_fitted | difference 1 vs 0, visit 2 |
 | G15, G31.weighted, G31.weighted_per_horizon, G32.survival_per_horizon | difference 1 vs 0, visit 5 |
-| G55.*.survival | difference 1 vs 0, visit 5; the arm-1 risk only if a gated check scores it under the rule |
+| G55.scaled_var.survival | difference 1 vs 0 and level of arm 1, visit 5 |
+| G55.sample_size.survival | difference 1 vs 0, visit 5 (its risk reading is a diagnostic) |
 | G31.competing, G32.competing | difference 1 vs 0 for the second cause, visit 4 |
 | G14.three_arm | difference 2 vs 0, visit 3 |
 | G17.three_arm | differences 1 vs 0 and 2 vs 0, levels of arms 0 and 2, visits 1 to 3 |
 | G14.continuous_time | difference 1 vs 0, visit 4 |
 | G14.end_of_study | difference 1 vs 0 |
 | G16, G31.clustered, G31.clustered_per_horizon | level of arm 0, visit 5 (their labels are experimental already, by status) |
-| G31.three_arm | difference of a known rule vs arm 0, and of a known stochastic policy vs arm 0, visit 3 |
+| G31.three_arm | rule vs 0, and stochastic vs 0, visit 3 |
 | G31.isotonic | level of arm 1 at visit 2; level of arm 0 at visit 1 |
 | G11.nodes4 | Wald: none. Percentile: level of arm 1, visits 2 to 4. Ratio at visit 4, 1 vs 0: risk ratio and survival ratio |
 | G12.nodes4 | none. Its restricted means keep their own table |
 | G24.competing | difference 1 vs 0 for the second cause, visit 2 |
-| G34.competing | difference of the odds-doubling tilt vs the natural course, first cause, visit 3 |
-| G61.cross_fitted, G63.held.cross_fitted | difference and the level of the intervened regimen, visit 5 |
-| G63.multinode.cross_fitted | differences of always, rule and policy vs never and the level of always, visit 3, each only if its cell is gated |
-| G37.cross_fitted, G37.bounded, G38.cross_fitted, G38.continuous | the declared labels, visit 3 |
-| G50.*, G65.* | point kind only, so the rule does not apply; declared as such |
+| G34.competing | x2 vs natural, first cause, visit 3 |
+| G61.cross_fitted | mtp vs natural and the level of mtp, visit 5 |
+| G63.held.cross_fitted | difference 1 vs 0 and the level of arm 1, visit 5 |
+| G63.multinode.cross_fitted | 1 vs 0, and stochastic vs 0, visit 3 |
+| G29.g3 | level of 1 for relapse at visits 2 to 4 and for death at visit 4; difference 1 vs 0 for relapse at visit 4 |
+| G50.* (point only) | level of arm 1 and difference 1 vs 0 at visit 2, where a gated cell scored them |
+| G65.* (point only) | levels of 1 and stochastic, visit 3 |
 
 G11.nodes4's percentile visit-3 level follows from the bracket of visits 2 and 4.
 
@@ -116,29 +149,33 @@ G11.nodes4's percentile visit-3 level follows from the bracket of visits 2 and 4
 
 1. **`_support.py`.** Add a frozen `MeasuredTarget(statistic, regimens, visits, causes, interval, cell)`
    and a field `SupportRow.targets: tuple[MeasuredTarget, ...] | None = None` (`SupportRow` at `:3128`).
-   `None` means the whole curve was measured. `cell` names the artifact row that measured it.
+   `None` means "not declared". Every Part A row declares its targets, so a new curve row that forgets
+   them fails test 1. Part B's rows sit on a pinned list of undeclared rows that PR B empties.
 2. **`Support` (`:193`).** Add `row_record: Support | None = None` (`repr=False`): the record before the
-   target check, set only when that check made the estimate experimental.
+   target check, set only when that check made the estimate experimental. Every later condition
+   (`replay_support`, the sparse-history note, any `replace` of the label) applies to `row_record` too, so
+   a reader of it never regains support past a truncation or sparse label.
 3. **`qualify_target(record, target, interval)` in `_support.py`.** Returns the record unchanged when the
    label is already experimental, the row has no `targets`, or a target matches. Otherwise returns an
-   experimental record that keeps the row and its limits, carries the original as `row_record`, keeps the
-   outcome conditions (as `_qualify_restricted` does), and reads, for example:
-   "Row G15 did not measure this risk of static arm 0 at visit 5. It measured the difference between
-   static arms 1 and 0 at visit 5." The evidence is empty.
+   experimental record that keeps the row and its limits, carries the original as `row_record`, and keeps
+   the outcome conditions (as `_qualify_restricted` does). The reason is one sentence per row and
+   interval type, so `_summary.py:1230` groups the names under it: "Row G15 measured only the difference
+   between static arms 1 and 0 at visit 5, not this estimate." The evidence is empty.
 4. **`longitudinal/estimator.py`.** One method maps a reported name to its target through
-   `parameter_index`, never by parsing the name. Arms read the generalized `_static_arm` (`:3243`),
-   extended from binary to any level code; other plans read their regimen kind.
-   Apply the check once, after the last step that stamps a label (`sparse_history_labels`, `:8287`) and
-   before the bands, to `estimates`, each draw's estimates, `unprojected`, and both
-   `components` of a contrast. Components are levels, so they take the level's target.
-   `_attach_bootstrap` (`:10220`) checks each percentile record with `interval="percentile"`.
-   Replays carry the fitted record through `_with_support_of` (`:14579`); `replay_support` must keep
-   `row_record`. `_replayed_history_labels` (`:14528`) rebuilds a label, so it applies the check again.
-5. **Derived estimates.** `combine_support` (`_support.py:320`) reads `row_record` in place of a checked
-   input only for the two restricted-mean kinds and for `LongitudinalResult.ratio()`, whose own target is
-   then checked (X220's table for restricted means, `targets` for ratios). An odds ratio has no cell on
-   the four-node rows. Every other derived estimate (`contrast()`, `incidence_total`, E-values)
-   combines the checked labels, so an unmeasured input makes it experimental.
+   `parameter_index` and the plan's descriptor, never by parsing the name. It extends `_static_arm`
+   (`:3243`) from binary to any level code. Apply the check once, after the last step that stamps a
+   label (`sparse_history_labels`, `:8287`) and before the bands, to `estimates`, each draw's estimates,
+   `unprojected`, and both `components` of a contrast. Components are levels, so they take the level's
+   target. `_attach_bootstrap` (`:10220`) checks each percentile record with `interval="percentile"`.
+   Replays carry the fitted record through `_with_support_of` (`:14579`) and need no second check.
+5. **Derived estimates.** `linear_functional`, `ratio_contrast` and `derived_bootstrap`
+   (`inference/results.py`) take an explicit argument that says to combine the `row_record` of each
+   checked input. Only the restricted means and `LongitudinalResult.ratio()` pass it, for the Wald and
+   the percentile record. Their own target is then checked: X220's table for restricted means, `targets`
+   for ratios. No percentile ratio and no odds ratio is measured on the four-node rows. On a row with
+   `targets`, an arbitrary `contrast()` reads experimental for both records, even when each input is
+   measured, because no cell scored the combination. `incidence_total` combines the checked labels. The
+   E-value of a curve reads `ratio()` (`evalue.py:1200`), so it takes the ratio's label.
 6. **`_support_rows.py`.** Declare section 3. X220's `RESTRICTED_CALIBRATIONS` stays as it is.
 
 No support key, learner, option or saved-result compatibility path changes.
@@ -147,27 +184,33 @@ No support key, learner, option or saved-result compatibility path changes.
 
 New module `tests/unit/test_measured_targets.py`; it joins its CI tier and an area of `tests/docs_map.py`.
 
-1. **Inventory from artifacts.** For every row in Part A, read the cited studies' `performance-tests.csv`
-   and `properties.csv` and the studies' own estimand maps. Every declared target must point to a gated
-   check that scored it. Every row with `targets=None` must have a scored check for each statistic,
-   regimen and cause at its first and last visit, or a joint-band cell. A new curve row that
-   declares neither fails.
+1. **Inventory from artifacts.** Each scenario and cell is mapped to the support row its fit reaches, by
+   running one small fit per scenario and reading the classification (55 s for every study in the plan
+   review). The mapping is committed, and a cheap subset is recomputed in CI. A declared target passes
+   only when a gated check that reaches the declaring row scored it, at both ends of a visit range.
+   Every curve row must declare targets. The undeclared list for Part B is pinned.
 2. **Public fits** with the study helpers, fixed seeds, checking every reported name against section 3:
    G15, both weighted G31 rows, G32.survival_per_horizon beside G32.survival (iterative against one-step),
-   G31.competing and G32.competing, G11.nodes4 and G12.nodes4, G14.three_arm, G31.three_arm.
+   G31.competing and G32.competing, G11.nodes4 and G12.nodes4, G14.three_arm, G31.three_arm,
+   G61.cross_fitted (the natural level is experimental), G34.competing (x0.5 is experimental), G29.g3, and
+   G11 with a switching plan (a rule) and with rule vs rule (experimental).
    Controls: G14.survival, G30.survival and G31.survival keep all 15 labels; G11.nodes4 and G12.nodes4
-   keep both restricted means; G11.nodes4 keeps its two ratios and its percentile level.
+   keep both restricted means; G11.nodes4 keeps its two ratios, its percentile levels at visits 2 to 4
+   and its percentile restricted mean.
 3. **Identity.** Estimates, standard errors, intervals and influence curves are equal, bit for bit, with
    the check switched off.
 4. **Variants that must not leak:** regimen labels swapped (`arm0` naming code 1); the reference arm
    reversed (still supported); cause order reversed (the death difference becomes the first cause, so
    experimental); a subset of `horizons`; `result.contrast()` rebuilding a measured difference;
-   components; `curve()`, `to_frame()`, `summary()` and the plots; a truncation replay; a repeated fit;
+   a `contrast()` of the measured percentile risks at visits 2 and 4 (experimental); the E-value of the
+   measured ratio; a truncated G15 arm risk (experimental, `point` reading); components; `curve()`, `to_frame()`, `summary()` and the plots; a replay of G15 past its bound (both
+   reasons shown); a repeated fit with patched `targets`;
    save and load.
 5. **Mutations, each of which must fail a test:** drop the statistic from the match; drop the cause; drop
-   the visit; compare labels instead of codes; let `combine_support` ignore `row_record` for restricted
-   means (they lose support); let it use `row_record` for `contrast()` (it gains support); skip the
-   bootstrap check; widen the visit bracket to every visit.
+   the visit; compare labels instead of codes; compare the regimen kind instead of the descriptor; exempt
+   `point`; let the restricted means ignore `row_record`; let `contrast()` read it; skip the bootstrap check;
+   skip `components`; skip the draws; skip `unprojected`; widen the visit range to every visit; declare
+   G24.survival.cross_fitted as its in-sample twin.
 
 Existing tests that pin `supported` on these outputs are updated to the new label, each listed in the PR.
 
@@ -190,13 +233,21 @@ the curve and the forest. `test_sweep_coverage.py` and `test_plotting_result_mat
 ## 8. Docs
 
 - `docs/user-guide/reading-output.md`, "Read the support label": a difference can be supported while the
-  two risks behind it are experimental, and why.
+  two risks behind it are experimental, and why; "a setup like your fit" becomes "this estimate in a setup
+  like your fit"; a visit between two measured visits is covered by interpolation.
 - `docs/user-guide/survival.md`, `survival-fitting.md`, `survival-competing-events.md`: any claim about
   labels on absolute risks.
 - `docs/technical-reference/inference.md` and `longitudinal-tmle.md` (the four-decision table, `:2371`).
-- Method-evidence pages for each gated row: `point-treatment-survival`, its cross-fit page,
-  `point-survival-curve`, its cross-fit page, `full-refit-bootstrap-and-derived-contrasts`.
-- Notebooks whose printed labels move, `longitudinal-survival` first; then the slow notebook cells.
+  The text after that table says a restricted mean "requires eligible input risks" and a percentile
+  interval "supported input intervals"; both sentences change.
+- `docs/user-guide/plots.md`, `assessment.md`, `inference.md` and `capabilities.md`, read for label claims.
+- Method-evidence pages for each gated row: `point-treatment-survival` and `point-survival-curve` with
+  their cross-fit pages, `full-refit-bootstrap-and-derived-contrasts`, `hazard-mtp`,
+  `hazard-time-varying`, `hazard-time-varying-multinode`,
+  `longitudinal-incremental-interventions-dropout`, `option-stopping-ltmle`, `isotonic-binding`, and the
+  sequentially doubly robust and parametric g-formula pages.
+- Notebooks whose printed labels move: `longitudinal-survival`, `weekly-outcomes`, `separable-effects`
+  and `plots` first; then the slow notebook cells.
 - `docs/roadmap.md`: nothing to remove. `tests.docs_impact` gives the final list.
 
 ## 9. Order of work and open questions
