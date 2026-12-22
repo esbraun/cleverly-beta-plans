@@ -15,3 +15,15 @@ split, cost and Google placement were found right.
 | M6. G's merge was not mechanical | `g_merge.sh` |
 | M7. H4's two special rows did not work | handled in `h_env.sh`, `h_run.sh`, `h_push.sh` and `h_finish.sh` |
 | minors 1-8 | separate `out` and `scratch` archives; rate bar 14; placement comparison stated; empty bucket and wrong commit stop the script; primary on Claude Cloud; laptop values listed; runner version left to the project instructions |
+
+## Confirming review (2026-12-22, Opus, medium)
+
+The answers above hold, except where this table says otherwise.
+
+| finding | answer |
+| --- | --- |
+| B1. The smoke restored the newest snapshot, which often holds no unfinished key | one named snapshot at the second block, restored by name; a repeat takes a fresh label |
+| M1. Full clones nearly fill the VM's 40 GB disk | one-commit fetches of both repositories, plans as the script folder only |
+| M2. A backlog push of all checkpoints takes 20 minutes | `core.bigFileThreshold=1m` (about 3.5 minutes measured), and the hand push runs in the background |
+| M3. The sharded study cannot restart a killed merge | `--fresh` on the merge only |
+| minors 1-6 | `g_merge.sh` can be repeated; `continuous_time_longitudinal` leaves H4 unless X151 names it; snapshot lock; stack file per VM; swap test; merge loop written out |

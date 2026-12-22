@@ -6,11 +6,11 @@ from ``CHECKOUT/src``, and each package must be a version ``uv.lock`` holds.
 
 import platform
 import sys
-import tomllib
 from importlib.metadata import version
 from pathlib import Path
 
 import cleverly
+import tomllib
 
 checkout = Path(sys.argv[1]).resolve()
 lock = tomllib.loads((checkout / "uv.lock").read_text())["package"]

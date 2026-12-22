@@ -69,8 +69,10 @@ Wait for the VM's ready file. In the VM shell, with `V` the VM's index:
 
 ```bash
 echo "V=<1..15> RUN=<C, filled in by the row thread>" > $HOME/vm.env
-git clone -q https://github.com/esbraun/cleverly-beta-plans.git $HOME/plans
-git -C $HOME/plans checkout -q --detach <plans commit, filled in by the row thread>
+git init -q $HOME/plans && cd $HOME/plans      # the scripts only: a full clone would fill the disk
+git remote add origin https://github.com/esbraun/cleverly-beta-plans.git
+git sparse-checkout set rows/X151/fixes/regen/screen/rerun
+git fetch -q --depth 1 --filter=blob:none origin <plans commit, filled in by the row thread> && git checkout -q --detach FETCH_HEAD
 ln -s $HOME/plans/rows/X151/fixes/regen/screen/rerun $HOME/rerun
 bash $HOME/rerun/g_setup.sh
 ```
@@ -83,22 +85,24 @@ Two VMs, one after the other, with `--hours 1` and labels `LABEL-sm-a` and `LABE
 as above, but with ` SMOKE=1` added to the `vm.env` line.
 
 1. **First VM.** Make the uninterrupted copy (about 3 minutes) and store it, then start a second
-   run with a snapshot every 20 seconds:
+   run and take one named snapshot when its second block exists:
 
    ```bash
    bash $HOME/rerun/g_shard.sh 0 && mv $HOME/out $HOME/full && . $HOME/rerun/g_env.sh
    tar -C $HOME -czf $HOME/full.tgz full && gcloud storage cp $HOME/full.tgz "$BUCKET/$(hostname -s)/"
-   EVERY=20 bash $HOME/rerun/g_start.sh
-   until [ "$(find $SCRATCH -name 'chunk-*.parquet' | wc -l)" -ge 2 ]; do sleep 1; done; sleep 40; tail -n 2 $HOME/snap.log
+   bash $HOME/rerun/g_start.sh
+   until [ "$(find $SCRATCH -name 'chunk-*.parquet' | wc -l)" -ge 2 ]; do sleep 0.5; done
+   bash $HOME/rerun/g_snap.sh smoke-1      # must print "smoke-1 ok"
    ```
 
-   Delete the VM at once from the operator machine, while the run is still going. The last snapshot
-   must hold two blocks of an unfinished key. If step 2 says it does not, repeat step 1.
-2. **Second VM.** Restore the newest complete snapshot, mark a restored block, finish and compare:
+   Then delete the VM from the operator machine. The snapshot holds two blocks of an unfinished key,
+   so it does not matter how soon the VM goes. A repeat of this step needs a fresh label
+   (`LABEL-sm-a2`), because the launcher refuses a used one.
+2. **Second VM.** Restore `smoke-1`, mark a restored block, finish and compare:
 
    ```bash
    . $HOME/rerun/g_env.sh; OLD=<first VM's name>; PY=$HOME/tmle/.venv/bin/python
-   bash $HOME/rerun/g_restore.sh $OLD <snapshot name>
+   bash $HOME/rerun/g_restore.sh $OLD smoke-1
    $PY $HOME/rerun/g_witness.py mark $SCRATCH
    bash $HOME/rerun/g_start.sh; until [ -f $HOME/done.rc ]; do sleep 5; done
    gcloud storage cp "$BUCKET/$OLD/full.tgz" $HOME/ && tar -C $HOME -xzf $HOME/full.tgz
@@ -134,7 +138,7 @@ VM's newest snapshot, check the sum, and push the unpacked key folders to the pl
 
 ## Finish, and preemption
 
-- **Finished** means `g_status.sh` prints `finished rc=0` and `snap.log` ends with a `final-…  ok` line.
+- **Finished** means `g_status.sh` prints `finished rc=0` and `snap.log` ends with a `final-… ok` line.
   Verify that snapshot from the operator machine, push it, then delete the VM and check for
   leftover disks.
 - **Preempted, or out of hours:** launch the same index under a fresh label (`LABEL-r1`) with the
@@ -144,18 +148,20 @@ VM's newest snapshot, check the sum, and push the unpacked key folders to the pl
 
 ## Merge (a Claude Cloud runner the row names, after all 15)
 
-Check out the 15 `claude/x151-rerun-fcpe-<V>` branches' `run/fcpe/` folders into one empty folder `M`
-(`git archive origin/claude/x151-rerun-fcpe-$V rows/X151/fixes/regen/screen/run/fcpe | tar -x
---strip-components=7 -C $M`), then:
-
 ```bash
+cd /home/user/cleverly-beta-plans && git fetch -q origin
+M=/tmp/claude-0/x151-rerun-fcpe-keys; rm -rf $M; mkdir -p $M
+for V in $(seq 15); do
+  git archive origin/claude/x151-rerun-fcpe-$V rows/X151/fixes/regen/screen/run/fcpe | tar -x --strip-components=7 -C $M
+done
 bash /home/user/cleverly-beta-plans/rows/X151/fixes/regen/screen/rerun/g_merge.sh <RUN> $M
 ```
 
 It refuses unless 736 keys are finished at 8,000 draws. It then combines them, and makes the one source
 edit this brief authorises: `PROPERTY_RUN_COMMIT` in `tests/studies/few_cluster_point_estimands.py`
 becomes `RUN`, because the manifest copies it. It pushes that, runs the declared primary and
-pushes the record to `claude/x151-rerun-few_cluster_point_estimands`. Run it in the background and
+pushes the record to `claude/x151-rerun-few_cluster_point_estimands`. If it stops, run it again: it carries
+on from what it pushed. Run it in the background and
 keep the session active with foreground checks of at most 9 minutes. Do not run it on a VM or the
 laptop: `run.log` records paths, and a home folder there can name an account.
 
@@ -165,6 +171,6 @@ and declares the `RUN`-to-primary difference in `provenance-revisions.md`.
 **Scratch:** the VMs' disks, the operator's snapshot folders, `M` and `/tmp/claude-0/x151-rerun-fcpe*`.
 Delete the local ones once the row thread confirms receipt.
 
-**Report:** `RUN`; the branches and last commits; per VM its hours, `stack-<V>.txt`, preemptions and the
+**Report:** `RUN`; the branches and last commits; per VM its hours, its `stack-*.txt`, preemptions and the
 snapshot it resumed from; the sum of `cpu_seconds`; keys with `lost` above 0; the smoke's last two
 lines; the primary's verdict lines. No cloud identifiers, and never quote `gcloud.log`.

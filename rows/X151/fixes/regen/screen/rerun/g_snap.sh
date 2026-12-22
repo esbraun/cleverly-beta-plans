@@ -3,6 +3,7 @@
 # Scratch goes first, so a key that finishes in between is in at least one of them.
 . "$(dirname "$0")/g_env.sh"
 set -u
+exec 9> "$HOME/snap.lock"; flock 9    # the loop and a hand snapshot never share the archives
 name=$1
 dest="$BUCKET/$(hostname -s)/$name"
 cd "$SNAPS" || exit 1

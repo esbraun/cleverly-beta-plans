@@ -13,8 +13,9 @@ case $DIR in
       drive $M --output "$O/$i" --jobs "$JOBS" --shard $i/3 && touch "$O/$i.done" || { rc=1; break; }
     done
     if [ $rc = 0 ]; then
+      # --fresh clears only the joined copy a killed merge left, which the driver refuses otherwise
       rm -rf "$W/merged"; mkdir -p "$W/merged"
-      drive $M --output "$W/merged" --jobs "$JOBS" --merge "$O/1" "$O/2" "$O/3"; rc=$?
+      drive $M --output "$W/merged" --jobs "$JOBS" --fresh --merge "$O/1" "$O/2" "$O/3"; rc=$?
     fi ;;
   few-cluster-confirm)
     rm -rf "$O"; mkdir -p "$O"

@@ -3,6 +3,7 @@
 # The parts are tar files because a run writes up to two million checkpoint files.
 . "$(dirname "$0")/h_env.sh"
 set -euo pipefail
+git() { command git -c core.bigFileThreshold=1m "$@"; }   # no delta search on tar parts: minutes, not twenty
 exec 9> "$W/push.lock"; flock 9
 trap 'echo "$(date -u +%FT%TZ) push FAILED" >> "$PUSHLOG"' ERR
 mkdir -p "$P/$Q/parts"

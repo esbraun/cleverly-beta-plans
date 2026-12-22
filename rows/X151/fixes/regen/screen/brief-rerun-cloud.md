@@ -25,11 +25,13 @@ estimates; report a rate that points past 24 hours.
 | H1 | cloud, 4 cores | `few_cluster_arm_means` (fix) | 64 | about 16 h |
 | H2 | cloud, 4 cores | `few_cluster_floor_tmle` (fix) | 61 | about 15.5 h |
 | H3 | cloud, 4 cores | `ctmle_oat_per_arm_parametric`, `few_cluster_floor_stacked`, `few_cluster_fold_variance`, `clustered_unequal_cvtmle`, `learner_assessment_reassignment`, `case_control_known_prevalence`, `case_control_known_prevalence_small`, `learner_assessment_point` (all fix) | 12, plus at least 21 for the last | 9 h or more |
-| H4 | cloud, 4 cores, **only the rows X151's library PR names** | `few_cluster_floor_ltmle` 19, `few_cluster_arm_means_ltmle` 4.8, `few_cluster_crossfit_ltmle` 0.9, `continuous_time_longitudinal` 16, `few-cluster-confirm` 1.5 | 0 to 42 | up to 11 h |
+| H4 | cloud, 4 cores, **only the rows X151's library PR names** | `few_cluster_floor_ltmle` 19, `few_cluster_arm_means_ltmle` 4.8, `few_cluster_crossfit_ltmle` 0.9, `few-cluster-confirm` 1.5 | 0 to 26 | up to 7 h |
 | L | laptop, Docker | `two_phase_tmle` 43 (invalidated), `ltmle_few_cluster` 12 (invalidated), `drtmle_stratified` 51 (fix), `tmle_mar_arm_indexed_cvtmle` 3 (fix), `adaptive_iptw_pairing` 154 (fix) | 262 | about 16 h at 16 full cores, longer if throttled |
 
 The laptop rows need R images, which do not build in the cloud. `few_cluster_point_estimands` has
-its own brief, `brief-rerun-gcp.md`. Studies that X151 promotes, or that an audit row classes as
+its own brief, `brief-rerun-gcp.md`.
+`continuous_time_longitudinal` (16 core-h) is out: X151's last re-run list dropped it (`../rerun-9.md`),
+and main holds no pending row for it. It joins H4 only if X151's PR names it; the scripts handle it. Studies that X151 promotes, or that an audit row classes as
 rerun before launch, are added to H4 by the row thread.
 
 ## Commands (cloud)
@@ -65,7 +67,8 @@ Start it, then check with the second line until it prints `finished rc=…` (Bas
   when a session sits idle, and that kills the run.
 - **Checkpoints** are pushed every 40 minutes by a loop beside the run, as tar parts on the plans branch
   `claude/x151-rerun-<directory>`. `h_wait.sh` prints the age of the last push the remote confirmed.
-  Over 60 minutes: run `bash $S/h_push.sh` by hand (timeout 600000). If that fails too, push the parts
+  Over 60 minutes: run `bash $S/h_push.sh` by hand as a background task, because a backlog
+  can take longer than one foreground call. If that fails too, push the parts
   through the REST git data API (`guide/environment.md`) and say so in the report.
 - **`stopped`** in the output: the process died. Run `h_start.sh` again. Finished replicates are reused.
 - **After a machine restart:** write `rerun.env` again, run `h_setup.sh` (it restores the pushed
