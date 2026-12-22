@@ -57,8 +57,6 @@ adaptive_iptw_pairing-r3 while `~/x151-regen/ld3r.done` is absent. Then L-A1 run
 ## Waiting on the user
 
 - Eric's elevated step for X138 (Automatic Maintenance off), at launch time.
-- Approval to delete the old X141 launch folders `x141-c1-discarded-run2` (Documents and
-  Projects) and run scratch `adaptive-tmle-trial/cbb2acb82e21`. The classifier blocked these.
 
 ## Expected relays
 
@@ -69,7 +67,8 @@ orders.
 
 - 2026-12-13: Eric asked for regular local cleanup. The weekly scheduled task "cleverly local
   sweep" (`tools/local_sweep.py`, guide/studies.md) runs Mondays at 06:00. `~/local-queue/keep.txt`
-  protects the X141 checkouts and the two_phase_tmle-r10 resume state.
+  protects the two_phase_tmle-r10 resume state. The X141 laptop records are superseded: its
+  cloud runs completed both studies (row X141 closed 2026-12-18), so they are scratch.
 - push.sh pushes logs only. A checkpoint copy needs `PUSH_CK=1`, because L-A2's checkpoints
   came to 3.9 GB.
 
