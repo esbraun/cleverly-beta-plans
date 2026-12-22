@@ -1,14 +1,12 @@
 # Runner brief G: `few-cluster-point-estimands` property record, on Google Spot VMs
 
-> **DRAFT. Do not launch.** It launches only when all of these hold:
->
-> - `RUN` below is filled in: C, the merge commit of X151's library PR (row thread);
-> - the Opus design review of this brief is answered;
-> - the coordinator has agreed the share of the monthly cap and named `LABEL`;
-> - the resume smoke below has passed on the same VM template.
+> **Final at `RUN` = `4940e26bc9fcdb626c9f03544899c95fdf31a680`** (cleverly-tmle main, the merge of X151's library PR #1257). Launch wave 1
+> only after the coordinator has named `LABEL`, checked the month's spend, and the resume smoke
+> below has passed. The plans commit to check out is in your task message.
 
 **Reason for the rerun (rule: fix).** X151 F5's 0.2.12 constants are meant to clear this study's
-`CLAIMS["X151-F5"]` red keys. The change moves every fit's interval, so a targeted rerun of the
+`CLAIMS["X151-F5"]` red keys. Keys at 6 clusters or fewer are expected to stay wide, an exception Eric
+accepted (2026-12-20), so some red rows are no surprise. The change moves every fit's interval, so a targeted rerun of the
 red keys alone is not allowed (cleverly-tmle `testing-strategy.md`, "Targeted reruns").
 
 Run-only, Sonnet at medium effort (the version the project instructions name at launch). Do not change code, seeds, draws, keys or the shard count,
@@ -68,11 +66,11 @@ python tools/study_vm.py LABEL --shards 15 --indices 1 2 3 --hours 12 --launch
 Wait for the VM's ready file. In the VM shell, with `V` the VM's index:
 
 ```bash
-echo "V=<1..15> RUN=<C, filled in by the row thread>" > $HOME/vm.env
+echo "V=<1..15> RUN=4940e26bc9fcdb626c9f03544899c95fdf31a680" > $HOME/vm.env
 git init -q $HOME/plans && cd $HOME/plans      # the scripts only: a full clone would fill the disk
 git remote add origin https://github.com/esbraun/cleverly-beta-plans.git
 git sparse-checkout set rows/X151/fixes/regen/screen/rerun
-git fetch -q --depth 1 --filter=blob:none origin <plans commit, filled in by the row thread> && git checkout -q --detach FETCH_HEAD
+git fetch -q --depth 1 --filter=blob:none origin <plans commit> && git checkout -q --detach FETCH_HEAD
 ln -s $HOME/plans/rows/X151/fixes/regen/screen/rerun $HOME/rerun
 bash $HOME/rerun/g_setup.sh
 ```
@@ -154,7 +152,7 @@ M=/tmp/claude-0/x151-rerun-fcpe-keys; rm -rf $M; mkdir -p $M
 for V in $(seq 15); do
   git archive origin/claude/x151-rerun-fcpe-$V rows/X151/fixes/regen/screen/run/fcpe | tar -x --strip-components=7 -C $M
 done
-bash /home/user/cleverly-beta-plans/rows/X151/fixes/regen/screen/rerun/g_merge.sh <RUN> $M
+bash /home/user/cleverly-beta-plans/rows/X151/fixes/regen/screen/rerun/g_merge.sh 4940e26bc9fcdb626c9f03544899c95fdf31a680 $M
 ```
 
 It refuses unless 736 keys are finished at 8,000 draws. It then combines them, and makes the one source

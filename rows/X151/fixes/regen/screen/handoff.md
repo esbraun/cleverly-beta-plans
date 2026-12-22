@@ -1,20 +1,15 @@
 # Handoff: consolidated re-run (thread "Plan one consolidated study re-run")
 
-State 2026-12-22 01:15Z:
+State 2026-12-22 15:45Z:
 
-- Rev 4 (Eric's rerun rule, 2026-12-21 22:02Z): no final replay. The run list is `plan.md`
-  section 0 (`rerun-rule-scope.md`), about 1,300-1,500 core-h. It starts once X151's library PR
-  merges.
-- Briefs drafted: `brief-rerun-gcp.md` (few-cluster-point-estimands, about 900 core-h, 15 Spot VMs
-  in five waves, about USD 15-20) and `brief-rerun-cloud.md` (four cloud runners and the laptop's
-  Docker rows), with tested scripts in `rerun/`. Design review and confirming review done
-  (`review-3.md`); every finding is answered.
-- The largest study's driver resumes exactly: 800 draws of two keys at main `570e28f6`, killed
-  after two blocks and resumed from a live snapshot, gave files equal to the uninterrupted run's
-  (`rerun/resume_check.py`; CPU time excepted).
-- Next, when X151 sends its merge commit and list: fill `RUN` and the plans commit in both briefs, settle runner H4's
-  rows, re-check the driver flags at `RUN`, ask the coordinator for the operator, the cap share
-  and `LABEL`, run the resume smoke, then launch.
+- C is cleverly-tmle `4940e26b` (#1257, X151's library PR). Run list: its `reruns-pending.md`, 18
+  studies, about 1,350 core-h (`plan.md` section 0).
+- Both briefs are final: `brief-rerun-gcp.md` (few-cluster-point-estimands, 15 Spot VMs in five waves,
+  about USD 15-20) and `brief-rerun-cloud.md` (runners H1 to H4, and the laptop's Docker rows).
+  Scripts in `rerun/`, reviews in `review-3.md`.
+- Next: the coordinator starts H1 to H4, an operator for brief G (resume smoke first), and the laptop
+  queue. Results land on cleverly-tmle branches `claude/x151-rerun-<directory>`, checkpoints on plans
+  branches of the same name. This thread reads them and hands registration to X151-F5's owner.
 - Everything below is history of the replay screen, kept for its findings.
 
 - Eric chose "Replay check only" (21:56Z) and "After every study-moving fix lands" (22:17Z).

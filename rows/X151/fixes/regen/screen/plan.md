@@ -30,6 +30,17 @@ classification of this run is `rows/X151/fixes/regen/screen/rerun-rule-scope.md`
   (spot compute, frozen environment, streaming and resume, resume smoke, R references, design
   review, registration by owners) still holds, with the smaller scope.
 
+**Fixed 2026-12-22.** C is `4940e26bc9fcdb626c9f03544899c95fdf31a680` (cleverly-tmle #1257). The run list is its `reruns-pending.md`: the 14
+red-key studies, `two_phase_tmle`, `ltmle_few_cluster`, `multi_arm_tmle3` and
+`omitted_variable_bound_plugin` (with the `x26_crossfit_bias` diagnostic), about 1,350 core-h. The
+X151 F1-only LTMLE studies stand.
+
+- The strict expected failures in the arm-means and stacked design tests need a new witness draw. The
+  draw is read by the tests alone, so it does not hold the run; X151-F5 picks it at registration.
+- X313 (a softer degrees-of-freedom rule at the count floor) may later move the clustered studies.
+  The run does not wait for it: X313 is S3 with no owner and no derivation yet, and the rerun rule
+  asks its own PR to classify these studies.
+
 ## 1. Decisions
 
 - **Eric 2026-12-20 21:56Z (card), "Replay check only".** Studies leave the re-run only if their
