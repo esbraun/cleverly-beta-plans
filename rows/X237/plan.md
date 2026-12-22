@@ -1,6 +1,6 @@
 # X237 plan: read the width of an in-sample fit
 
-Rev 5, 2026-12-22
+Rev 6, 2026-12-22
 
 Code is cited at cleverly-tmle main `4940e26b`. The finding is EFA-054 ([scope](scope.md)).
 
@@ -123,8 +123,9 @@ comes from the formula, not from where a pilot cell failed. A limit of .05 would
 | `outcome_by_arm=True`, or a basis with a product of the treatment and a covariate | also the smallest arm's `m`, against the columns that vary within an arm. A continuous dose has no arms, so its pooled count governs |
 
 *Which count governs.* Each ratio is compared with its own limit: .02 for rows, for clusters whose shares
-differ, and for a smallest arm, and .20 for the cap. The one largest relative to its limit governs, is
-printed with that limit, and decides the label. When the gate is silent, a smallest arm takes both the row count
+differ, and for a smallest arm, and .20 for the cap. A studied pair first
+removes the ratio it answers. The largest of the ratios that remain, relative to its limit, governs and is printed with that
+limit. The fit is supported only when none of them is past its limit. When the gate is silent, a smallest arm takes both the row count
 and the cap, the cap on that arm's cluster weights.
 
 *Whether the shares differ* is read by the library's own gate, `_arms_vary_by_cluster`
@@ -247,13 +248,15 @@ test pins both.
 > count is of columns offered to the learner, not of those a penalty keeps.
 
 "clusters", or "effective rows in the smallest treatment group", replaces "effective rows" when they
-govern. When the cap governs, nothing shows a narrow interval, so the text is:
+govern. "Clusters in the smallest treatment group" is the fourth unit. When the cap governs, nothing shows a narrow
+interval, so the text is as follows, with "or to 3 columns on 10 clusters" added on a row with that pair:
 
-> The outcome model fits 25 columns to 100 clusters (0.250 per cluster). No study measured this interval
-> above 0.20 per cluster.
+> The outcome model fits 25 columns to 100 clusters (0.250 per cluster). This label extends to 0.20
+> per cluster.
 
 For a refit route past the .02 limit the second sentence is: "This row's study ran at most {d} columns on {m} {units}.", from
-the pair, or "No study measured this kind of interval above 0.02." when the row has none. Past the cap it keeps the cap's text.
+the pair, or "This label extends to 0.02 for this kind of interval." when the row has none. The texts state how far the label
+extends, not what studies ran: the `T59` refit cells ran past .02. Past the cap it keeps the cap's text.
 For a learned rule:
 
 > The rule was learned and evaluated on the same rows with 39 columns. Its study ran at most 6 columns on
@@ -279,7 +282,7 @@ New `tests/unit/test_design_width.py`:
   reported standard error of a `TMLE` fit equals the hat-matrix form on one draw. The control replaces
   training residuals by true errors, and the match must fail at the wide design.
 - **The count.** Each learner of the table against the column count of its fitted model, treatment
-  products included. A degree-2 basis on 250 columns is counted without being built. A spline's count is
+  products included. A degree-2 basis on 250 columns is counted without being built. On continuous covariates a spline's count is
   the rank of its design beside the intercept.
 - **The units.** Missing outcomes, zero and unequal weights, `outcome_by_arm`, a rare arm with and
   without products, a dose, replicate multipliers, and clusters treated whole, by row, with one mixed cluster and
@@ -287,12 +290,15 @@ New `tests/unit/test_design_width.py`:
   replicate file with weights rounded to two decimals, and zero-weight rows that alone would make the
   gate fire.
 - **The cluster cap.** With treatment by row, 20 columns on 100 clusters are supported and 21 are not, with the
-  cap's own text. 3 columns on 10 clusters are supported, and 4 are not, nor are 3 on 10 clusters treated whole.
-  A fit past both limits prints the one that governs.
+  cap's own text. 3 columns on 10 clusters of 40 are supported, and 4 are not, nor are 3 on 10 clusters treated whole.
+  A fit past both limits prints the one that governs. A `T11.in_sample` fit past the cap and a `T59` refit
+  fit pin their texts.
 - **The edge.** Exactly .02 is supported and one more column is not.
 - **Studied pairs.** 3 columns on 40 equal whole-treated clusters are supported. One more column, or one
   cluster fewer, is not, and 15 columns on 200 are not. The 100-cluster draws of
-  `clustered-in-sample-tmle` stay supported, whichever row they read. A row pair never answers for clusters.
+  `clustered-in-sample-tmle` stay supported, whichever row they read. A row pair never answers for clusters. Products of the
+  treatment and one covariate on 40 whole-treated clusters are experimental: the pair answers 3/40, but the smallest arm
+  is at 1/20.
 - **Learned rules.** The licensing design is supported as the study's class and as the equal `Pipeline`.
   19 covariates on 2,000 rows are not, nor is the same class without its declaration, nor 5 covariates
   with it, for the interval and the point.
@@ -303,7 +309,8 @@ New `tests/unit/test_design_width.py`:
   multiplier band and a bootstrap band state the width once.
 - **Failures.** A transform that rejects the synthetic matrix keeps the row and adds its condition.
 - **Rows keep their evidence.** Every gated cell of an in-sample point row whose fits are supported on
-  `4940e26b`, with the study's own fit, stays supported. By name it includes `insample_2k` (`T49`), `insample_crr_2k` (`T50`) and
+  `4940e26b`, with the study's own fit, stays supported: at least 99.5% of its registered draws are inside the
+  limit, the rule of section 5 for random units (`mtreat_both_4k` has 9 of 20,400 outside). By name it includes `insample_2k` (`T49`), `insample_crr_2k` (`T50`) and
   `mtreat_both_4k` (`T49.in_sample.missing_both`), their bootstrap intervals, the `T33` vector rows and
   the full-refit bootstrap study, whose learners build their own columns. Already experimental on main, for other
   reasons: `T59`, and `T11.in_sample` at 10 clusters and in the unequal 20-cluster draws past the cap. The one

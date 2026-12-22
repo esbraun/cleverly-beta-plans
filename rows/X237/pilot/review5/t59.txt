@@ -1,0 +1,4 @@
+A15 PSUs 30 gate fires 0.790 4/arm rows mean 0.0287 max 0.0434 4/arm PSUs mean 0.167
+A31 PSUs 62 gate fires 0.975 4/arm rows mean 0.0139 max 0.0219 4/arm PSUs mean 0.080
+A63 PSUs 126 gate fires 1.000 4/arm rows mean 0.0068 max 0.0110 4/arm PSUs mean 0.039
+A31m PSUs 62 gate fires 0.975 4/arm rows mean 0.0139 max 0.0211 4/arm PSUs mean 0.079
