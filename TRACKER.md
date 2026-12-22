@@ -166,7 +166,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | S3 EFA-031 docs queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
 | 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low-dose support. |
 | 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 fast suite | audit/x216 | Verify local tests. |
-| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 next in queue | audit/x217 | Monitor local suite. |
+| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 grid fixed | audit/x217 | Monitor suite after X218. |
 | 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 Reviewed 45de5214264 | audit/x218 | Monitor tests behind X217. |
 | 202 | X219 [Restricted treatment ratios](rows/X219/scope.md) | S1 EFA-036 Reviewed ba4338c0b8c | audit/x219 | Await X217 grid fix. |
 | 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Compare visits 5 and 4. |
@@ -305,3 +305,4 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-22: X217 Reviews clear. Local tests queued.
 - 2026-12-22: X218 claimed.
 - 2026-12-21: X207 PR #1246 opened.
+- 2026-12-22: X217 Corrected grid count and queued d0b4feaac9c.
