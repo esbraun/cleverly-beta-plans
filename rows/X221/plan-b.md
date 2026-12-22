@@ -1,18 +1,21 @@
 # X221 plan, Part B: end-of-study rows
 
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 Code read at cleverly-tmle `bd9cb302`. [plan.md](plan.md) section 2 is the rule and stays as it is.
 This page holds what Part B adds: the inventory's result and the cases that rule left open.
 
 ## 1. Inventory
 
-Every primary scenario and calibration cell of the 40 studies that the 98 undeclared regimen rows cite
+Every primary scenario and calibration cell of the 43 studies that the 98 undeclared regimen rows cite
 was mapped to the row its fit reaches, and each plan was read by `plan_descriptors`. 91 rows declare
 their targets. The seven `G42.*` rows stay undeclared (section 3).
 
 "All" below means each study plan's level and its difference from the reference, at the last visit.
 Tuples are plans that change by node.
+
+The six rows of `POLICY_CELLS` also declare the level of mtp and the difference mtp vs natural with the
+interval kind `policy` (case 10).
 
 | rows | targets (Wald unless named) |
 | --- | --- |
@@ -61,18 +64,24 @@ implementation review.
 2. **Tuned and fitted caps (G41).** Two parameters exist and are named apart in the report: the value
    at the population tuner and the fold average. New node descriptors `tuned`, `tuned_fold_average` and
    `fitted_fold_average`, from `Plan.tuning` and `Plan.fold_average`. They are classes, as `mtp` is, and
-   the row's limit names the tuners studied (the dose quantile and the linear quantile regression). A cross-fitted row
+   each row's limit names only the tuners its own cells fitted. A cross-fitted row
    declares the fold average only where a cell scored it, so it is experimental on
    `G41.ltmle_cross_fitted_classifier`. A difference from the natural course was never scored.
+   The tuners have different influence functions, so the class `tuned` must not carry one to another. The
+   policy-map check reads a tuned node's declared policy (`NodeTuning.policy`, a `Shift`) in place of the
+   resolved cap, and a new condition allows the regression only where a cell fitted it: the population target
+   on `G41.ltmle` and `G41.ltmle_atoms`, the fold average on `G41.ltmle_cross_fitted`. The first two read
+   experimental before this change although their cells pass (`population_quantile_regression_tau2`,
+   `population_regression_atoms`), so their label is corrected upwards. It is the only such change.
 3. **Risk-ratio tilts.** `rr0.25`, from `RiskRatioTilt.delta`. It is a number, so it must equal the
    scored one, as an odds factor must. A tilt inside a `JointPolicy` still matches nothing.
 4. **Fixed doses at a continuous node (g-formula only).** `dose` for one number, `dose_rule` for a rule.
    They are classes with a limit that names the member studied. Doses carry units, so equality of the
-   number across data sets would mean nothing.
+   number across data sets would mean nothing. Doses that differ by node read as a tuple of `dose`
+   words that no row declares, because no study changed the dose over time.
 5. **Rules on simulated histories (the parametric g-formula).** A callable node is `rule` (or
    `dose_rule`) whatever it assigns on the observed rows, because the simulated histories may differ.
    The estimator class says so (`_simulated_rules`); `reported_targets` takes it from the config's estimator.
-   This also covers `G29.g3`, where Part A read the observed rows.
 6. **Interval kinds.** The `__bca` primaries score `bca`. In the three long-horizon studies most truth
    rows report and do not gate, so only the design's gated rows count. A quantity gated by BCa alone
    gets an experimental Wald record and keeps a supported BCa record. `mtp-policy-variance` rows marked
@@ -85,12 +94,24 @@ implementation review.
    `G10.categorical` states none, so it gains the limit (efficiency ratios 1.120 and 1.098; coverage 0.943 and
    SE ratio 0.980 pass). The percentile difference of `G05.in_sample` (coverage 0.924) and both percentile
    cells of `G02` (SE ratio 1.27 and 1.23; the row licenses no bootstrap) are not declared.
+   The other red targets stay, because their rows state the reading: `G03` and `G04` static, `G24.mtp.in_sample`
+   p4_sdr, `G29.g1` treat_all, the price_down difference of `G39.*.tau5`, and `G40.tau2` and `G40.tau3`, where the
+   red cell is the only evidence for the declared level.
 9. **Bands.** A band needs every member supported. That would turn off bands whose own gated cell passed:
    the six regimens of `G23.cross_fitted` (one plan, (1, 0), has no cell alone) and the five-node
    bands of `G46.tmle.binary_k5` and `categorical_k5` (some members gate by BCa only). New field
    `SupportRow.measured_bands`: the exact set of targets a passing band cell scored. A band whose targets
    equal such a set reads its members' records from before the target check. Any other band keeps the
    Part A rule. A member's own label never reads it: a joint band is no evidence for one member.
+   A set holds levels and differences and is compared after equal descriptors collapse. `band_support` gets
+   the members' targets from both call sites. The other licensed bands scored only declared targets. The
+   nine-tilt band of `G33.cross_fitted` is experimental through `tilt_ratio` already, so it gets no set.
+10. **The policy-weighted interval.** `variance="policy_weighted"` reports another variance, and its gated cells
+   scored one level and one difference per row. New interval kind `policy`, sent for every estimate that the
+   option changes. The natural level keeps `wald`, because the option leaves its variance alone.
+11. **Paired differences of G46.** `coin vs coinlast`, `mix vs mixlast` and `taper vs mix` were computed with
+   `result.contrast`, which these rows do not license. They are declared, and the limit says that a fit reaches
+   them with `reference=`.
 
 ## 3. Out of scope
 
@@ -98,11 +119,12 @@ implementation review.
 fitted blips. What a coefficient cell says about such a mean is a different question, so a new row takes
 it. `UNDECLARED` in the inventory test becomes that list, and the test names the row.
 
-No study, estimate, standard error or interval changes. No label is upgraded.
+No study, estimate, standard error or interval changes. Case 2 names the only label that rises.
 
 ## 4. Tests
 
-- The inventory test covers all 40 studies in both directions. Cells of families outside
+- The inventory test covers all 41 studies of the declaring rows in both directions. Plans are resolved per study
+  cell, and a label that two cases read differently fails. Cells of families outside
   `CALIBRATION_FAMILIES` that carry a declaration are named in `CELLS`.
 - `test_measured_targets.py`: study fits of G05.in_sample, G08.cross_fitted, G24.policy.cross_fitted, G25,
   G29.g1, G29.g4, G33.cross_fitted, G34.weighted, G41.ltmle, G47, G56.ltmle.in_sample and both learned G46 rows,
@@ -113,10 +135,14 @@ No study, estimate, standard error or interval changes. No label is upgraded.
 - Bands: the studied set keeps its band, and a subset holding (1, 0) loses it.
 - Mutations that must fail: fold average read as `tuned`; a simulated rule read as its code; the band
   exemption applied to any set; the band exemption applied to a member; a reporting long-horizon row
-  counted as gated.
+  counted as gated; a policy-weighted interval read as Wald; a BCa target read as Wald; `rr0.25` without its
+  number; `learned` returned to `unrecognized`; the regression cap allowed on every tuned row. The rule is probed
+  through its difference from 0 on G29.g1, and the fold average on `G41.ltmle_cross_fitted_classifier`.
 
 ## 5. Docs
 
 `longitudinal-tmle.md` ("Which estimates a support row covers"), `reading-output.md` and every page
 `tests.docs_impact` lists. The sentences that say end-of-study fits are not checked by target go.
 The G46 limit "a fit on another quantity reads as this row" becomes false and changes.
+`ratio()` on `G02`, `G55.*.end_of_study`, `RZ04` and `RZ05` becomes experimental, since only `G01` and `G44.law_d.*` have a
+ratio cell. The docs name that, and the sentence on `contrast` is corrected.
