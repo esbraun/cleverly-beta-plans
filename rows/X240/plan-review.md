@@ -28,3 +28,10 @@ Blockers 0, majors 1, minors 0, nits 0. Static review only.
    in docs/technical-reference/point-treatment-tmle.md lines 795–799 to the
    measured targets. Preserve the rerun notices and X151-F5. Leave the recorded
    evidence unchanged.
+
+## Remediation for rev 2
+
+| Finding | Decision | Sections | Resolution |
+| --- | --- | --- | --- |
+| 1 | Adopted | 7, 8 | Reconcile the reading, controls, captions and cross-page claims against the recorded primary and property tables. Name measured targets and OR exclusion, retain X151-F5 and pending notices, and require separate statistical-claim review. |
+| Derived witness suggestion | Adopted | 4 | Include a non-arm transform displayed as rr. |

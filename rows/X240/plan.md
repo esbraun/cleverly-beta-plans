@@ -1,5 +1,5 @@
 # X240 Case-control support by reported target
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 ## 0. Sources read
 
@@ -77,7 +77,7 @@ run its targeted support tests plus relevant case-control and support-row tests.
    Require supported measured siblings, experimental OR and finite unchanged
    estimates, SEs and intervals across requests. Check each reason, row,
    evidence and limits, summary, to_frame and serialized round trip. Verify
-   derived RR and OR from means, including OR renamed rr and labelled arms.
+   derived RR and OR from means, including OR renamed rr, labelled arms and a non-arm transform named rr.
    The current shared P2 path must fail the OR assertions. Removing RR from
    the allowed set must fail the positive controls.
 2. For both registered rows assert exact whitelist and correspondence with
@@ -106,17 +106,46 @@ Consumers of support must reflect the corrected record. No sweep exemption.
 
 ## 7. Documentation
 
-In docs/technical-reference update point-treatment-tmle.md:835-843 and
-evidence.md:109-112, which incorrectly say every property passed. Align
-index.md:35 with the explicit OR exclusion. Keep 12 primary passes, 49/52
-gated property passes and the three named Design II exceptions, plus any
-applicable pending notices. Check docs impact and generated evidence links.
-No X240 roadmap entry to remove. Retain X7 and X151-F5 (docs/roadmap.md:646,858).
+Use the recorded run at the library commit in section 0 while the rerun is
+pending. In tests/canonical/case_control_known_prevalence, performance-tests.csv
+gives 12/12 primary passes, coverage 0.9375-0.9642 and SE ratios 0.9860-1.0444.
+In properties.csv, separate 52 gated cells (49 pass) from eight diagnostics.
+For positive calibration cells only, the point ranges are
+
+| Design | Cells | SE ratio | Coverage |
+| --- | --- | --- | --- |
+| I | 8 | 0.9935-1.0161 | 0.9422-0.9525 |
+| II | 4 | 1.0192-1.0481 | 0.9522-0.9642 |
+
+Distinguish these point ranges from confidence bounds used for verdicts.
+Preserve X151-F5 for the three matched failures and every rerun notice.
+
+- In docs/technical-reference/method-evidence/case-control-known-prevalence.md
+  reconcile the reading and range table (144-153), control prose (155-169)
+  and numeric source captions (189 onward) against both CSVs. Recompute
+  extrema and their actual cell keys by group. For example, matched ey0
+  gives the minimum calibration SE ratio. Verify shrunken and noise SE
+  ratios (0.6954-0.7337 and 0.7032-0.7473), confidence endpoints, iid-row
+  and own-weight diagnostics, bias scales and failure counts separately.
+  Do not call an ungated witness a detection. Add OR to exclusions at 171.
+  Correct stale prose or its generating source and corresponding prose
+  pins without changing any recorded evidence, thresholds or exceptions.
+- In docs/technical-reference/point-treatment-tmle.md:795-799,835-843 name
+  arm means, ATE and RR explicitly and exclude OR. Correct the blanket
+  pass claims there and in evidence.md:109-112. Align index.md:35 including
+  primary coverage and the OR exclusion. Replace the stale 52/52 in
+  docs/roadmap-delivered.md:14 with the current reporting record.
+  No X240 roadmap entry to remove. Retain X7 and X151-F5
+  (docs/roadmap.md:646,858).
+- Run targeted documentation and prose checks and docs impact. Require a
+  separate fresh statistical-claim review of revised claims against the
+  recorded artifacts, including every bound, control interpretation,
+  support limitation and pending notice. Resolve and repeat per process.
 
 ## 8. Order
 
 Fresh plan review, regression witnesses, implementation and targeted checks,
-fresh implementation review, docs impact and CI. Coordinate shared support
+fresh implementation review, section 7 checks and statistical-claim review, then CI. Coordinate shared support
 edits against current main. Hold PRs during the main CI incident.
 
 ## 9. Open questions
