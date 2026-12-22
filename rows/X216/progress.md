@@ -2,13 +2,19 @@
 
 ## Current state
 
-State: The sole local failure is resolved. Main push and full CI passed after #1249. The repaired base merged cleanly at 62ae6e3fb06.
+State: All pre-PR gates resolved. After #1249, 3,244 targeted tests passed and all static checks, strict docs build and docs impact passed. No studies required.
 Branches: TMLE `audit/x216` @ 62ae6e3fb06 pushed. Plans audit/x216.
-Open PRs: No library PR.
-Running jobs: Local targeted tests and docs checks after sync, in .venv/x216-integration and .venv/x216-check. No studies.
+Open PRs: cleverly-tmle #1256 mergeable, head 62ae6e3fb06, CI pending.
+Running jobs: GitHub Actions for cleverly-tmle #1256. No local jobs.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees. Private temporary root $HOME/x216-fast-tmp on suite start.
 Open decisions: None pending Eric.
-Next step: Verify the combined tests and docs. Refresh the PR body and docs impact before opening the library PR.
+Next step: Monitor #1256. Admin merge once all required checks finish green and main is healthy, then verify the push and close.
+
+## After the repair through #1249
+
+On 62ae6e3fb06, ruff check ., ruff format --check ., mypy (367 files), python -m tests.prose, nox -s docs and python -m tests.docs_impact --worktree --body-file ../cleverly-beta-plans-x216/rows/X216/pr-body.md passed. The waiver matches the unchanged persistence and export behavior. The five rendered pages include the fixes. Logs in .venv/x216-check.
+
+With one native thread and private temp, .venv/Scripts/python.exe -m pytest -q -n 0 --tb=short -rfE --durations=15 on tests/unit/test_{policy_map_label,point_shift_learned_density_design,point_tuned_cap_support,bootstrap_percentile_support,outcome_tail_grid,support_key,support_label,support_rows,support_surfaces,mtp_declared_support,point_density_learner_support,shift_fit,support_classify_cache,support_review_fixes,bootstrap_resolved_estimands,bootstrap_intervals,observed_law_natural_course,band_exports,sweep_coverage,plotting_result_matrix}.py and tests/unit/test_summary_contract.py::test_submodel_alpha_survives_translation_of_the_saved_reason passed 3,244 with 177 warnings in 905.57 s.
 
 ## Local fast gate
 
