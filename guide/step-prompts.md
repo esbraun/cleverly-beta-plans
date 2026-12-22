@@ -464,7 +464,7 @@ Before you add the row, confirm each of these:
 - The red-cell reading is declared in the study module or the plan.
 
 Then add one row to TRACKER.md "## Study queue":
-| {N} | {ROW} / {STUDY} | {BRANCH} @ {SHA} | {FULL COMMAND with --jobs, --reference-jobs, --cache, and thread env vars} | {CPU-HOURS} | {WHERE THE READING LIVES}; design review: rows/{ROW}/design-review.md | queued |
+| {N} | {ROW} / {STUDY} | {BRANCH} @ {SHA} | {FULL COMMAND with --output, --jobs and the thread env vars} | {CPU-HOURS} | {WHERE THE READING LIVES}; design review: rows/{ROW}/design-review.md | queued |
 
 Name the run's folders outside the repo (--output, --cache, the driver's run scratch) in a
 "Scratch:" line in rows/{ROW}/progress.md, so the queue thread and close-row can delete them.

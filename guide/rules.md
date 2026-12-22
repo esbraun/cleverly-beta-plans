@@ -1,8 +1,9 @@
 # Standing rules
 
 Eric's rules for every agent that works on cleverly, on any account, tool or vendor. Read this
-page once per session. Each rule is stated here or in the guide file it links, never in both.
-Eric's words in a thread win over it, and a brief or plan written earlier does not.
+page once per session; the linked guide files hold the detail. Eric's words in a thread win over
+this page. It wins over an earlier brief or plan, and over cleverly-tmle's docs on how this
+project works.
 
 Runners and subagents read only their brief, so a brief carries each rule its step needs.
 
@@ -19,7 +20,7 @@ Set both explicitly on every thread and subagent.
 | planning a fix after at least two different solutions failed | Fable 5.2, medium, never higher; the usual Opus session then reviews and implements it |
 
 In Codex Cloud, Astra 6.3 at high effort audits and reviews, and Sol 6.2 runs studies (Eric,
-2026-12-19).
+2026-12-19). For other work, another vendor's agent picks its closest equivalent.
 
 ## Quality
 

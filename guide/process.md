@@ -13,8 +13,8 @@ order. [rules.md](rules.md) holds the standing rules; this page does not repeat 
 | local thread | on Eric's 16-core machine: runs the local Study queue, reads papers the cloud cannot reach (into `<row>-sources.md`, through a plans PR), publishes releases, and runs git steps the cloud is refused |
 
 These are roles, not tools. Where no coordinator exists, as for an agent outside the Claude
-project, the session does the coordinator's part for its own row, and tells Eric only what needs
-him.
+project, the session does the coordinator's part for its own row, and asks Eric for what only his machine
+can do (a blocked paper, an R run, a release tag).
 
 ## A row's path
 
@@ -54,7 +54,8 @@ Every review (plan, implementation, study design, statistical claims) is repeate
 remediation until one finds nothing significant: no blocker or major, and no blocker or should-fix
 in a study design review. A review with only minor findings or nits ends the loop once they are
 fixed. A repeat reads only the previous review, its remediation table and the diff since, checks
-each fix and what the fixes touched, and does not re-review unchanged work. It runs in a fresh
+each fix and what the fixes touched, and does not re-review unchanged work. A fix that changed the
+theory, a study or a statistical claim gets that repeat whatever the severity of its finding. It runs in a fresh
 context, never the one that did the remediation.
 
 ### Phase threads
@@ -272,9 +273,7 @@ The thread that owns a PR drives it to merged, in dependency order.
   conflict the same way and tell that owner.
 - **Merge only on a finished green run.** Every CI job on the current head finished green
   (running, queued or cancelled is not green), and the PR shows no conflict. On 2026-12-07 about
-  fifteen PRs merged before their runs finished, and main went red. A plans PR may also merge on a
-  local `python tools/plans_check.py` pass while `plans-check` waits in the queue; cancel its
-  queued run. Eric sometimes merges a PR himself before CI finishes; its thread then checks main
+  fifteen PRs merged before their runs finished, and main went red. Eric sometimes merges a PR himself before CI finishes; its thread then checks main
   CI and fixes what is red.
 - **Merge commits.** Merge cleverly-tmle PRs with `merge_method=merge`. If a squash slips through,
   fetch `refs/pull/<n>/head` and land a no-diff `git merge -s ours` of it, as its own merge
@@ -289,7 +288,8 @@ The thread that owns a PR drives it to merged, in dependency order.
 - **CI capacity.** Both repositories share one account's pool of about twenty Actions jobs, so
   `plans-check` waits behind cleverly-tmle CI. Push to an open PR in batches. "CI profiles and the
   runner budget" in cleverly-tmle's `docs/development/testing-strategy.md` is the policy: what a
-  PR runs, when to label it `full-ci`, and why a pending main run shows as cancelled.
+  PR runs and when to label it `full-ci`. A main run shown as cancelled was replaced by a newer
+  merge; it is not stuck.
 - **Refused merges.** If a permission check refuses a merge, do not retry a variant. Say so once
   and ask the coordinator, which has the local thread run the exact `gh api` command; an agent
   without a coordinator asks Eric.
