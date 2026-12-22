@@ -19,3 +19,13 @@ Reviewed audit/x220 at 6b001f9b320 against 67e12827d41 and X220 rev 2 at 04b4183
 
 1. **Major. Explain learner validation.** Same issue as docs-review.md, counted once here. At the pinned head, docs/user-guide/survival.md:58–65 discusses fitted and default models without directing users to validate them. docs/technical-reference/longitudinal-tmle.md:226–231 describes diagnostics without explaining who chooses and validates learners. The method-evidence pages full-refit-bootstrap-and-derived-contrasts.md:23,194 and point-treatment-survival.md:60 describe study learners. Under guide/science.md point 4, tell readers that they choose and validate learners, including defaults, and link each page to the relevant validation tools. The label cannot establish a learner’s suitability for new data. Check those links after remediation.
 
+## Remediation
+
+| Finding | Fixed in library commit | Reason |
+| --- | --- | --- |
+| 1 (major, shared by both reviews) | `508e3cd0c9e` | Under the nuisance standard, readers choose and validate their learners, including defaults. The survival guide gives a cross-fitted calibration check. The longitudinal reference and both study pages distinguish interval evidence from learner validation. The index and evidence manifest make that distinction when interpreting study results. All six link to the learner checks. |
+
+Documentation only. No change to theory, statistical claims, support criteria, estimates,
+study design or recorded results. No study rerun or provenance change is warranted. A repeat
+review is required because the finding was major. See [documentation checks](docs-review.md#remediation)
+for the focused verification. The combined checks remain with the coordinator.
