@@ -1,0 +1,25 @@
+additive      500 raw10 0.9480 (m=5929, se 0.0097) widen 1.0486 shift 0.9954 -> ratio 0.9896 cov 0.9472 | R=10k pass 1.0000 predictive 0.9995 | 40k 1.0000 1.0000 | direct 0.991 m=120, cov 0.9417
+additive     2000 raw10 0.9357 (m=6215, se 0.0096) widen 1.0650 shift 0.9938 -> ratio 0.9904 cov 0.9504 | R=10k pass 1.0000 predictive 0.9996 | 40k 1.0000 1.0000 | direct 0.943 m=120, cov 0.9583
+balanced      500 raw10 0.9600 (m=5647, se 0.0095) widen 1.0255 shift 0.9903 -> ratio 0.9749 cov 0.9463 | R=10k pass 0.9999 predictive 0.9867 | 40k 1.0000 0.9998 | direct 1.039 m=1020, cov 0.9657
+balanced     2000 raw10 0.9443 (m=5707, se 0.0094) widen 1.0267 shift 0.9914 -> ratio 0.9612 cov 0.9485 | R=10k pass 0.9655 predictive 0.8635 | 40k 1.0000 0.9859 | direct 0.970 m=1620, cov 0.9549
+complement    500 raw10 0.9369 (m=5975, se 0.0099) widen 1.0686 shift 0.9943 -> ratio 0.9955 cov 0.9546 | R=10k pass 1.0000 predictive 0.9999 | 40k 1.0000 1.0000 | direct 1.029 m=120, cov 0.9500
+complement   2000 raw10 0.9336 (m=6079, se 0.0100) widen 1.0758 shift 0.9985 -> ratio 1.0030 cov 0.9554 | R=10k pass 1.0000 predictive 0.9999 | 40k 1.0000 1.0000 | direct 1.077 m=120, cov 0.9750
+product       500 raw10 0.9491 (m=6205, se 0.0096) widen 1.0547 shift 1.0025 -> ratio 1.0035 cov 0.9526 | R=10k pass 1.0000 predictive 0.9999 | 40k 1.0000 1.0000 | direct 1.036 m=120, cov 0.9500
+product      2000 raw10 0.9439 (m=6280, se 0.0096) widen 1.0702 shift 1.0023 -> ratio 1.0125 cov 0.9575 | R=10k pass 1.0000 predictive 0.9989 | 40k 1.0000 1.0000 | direct 0.949 m=120, cov 0.9167
+r04           500 raw10 0.9351 (m=6055, se 0.0095) widen 1.0614 shift 0.9995 -> ratio 0.9921 cov 0.9534 | R=10k pass 1.0000 predictive 0.9998 | 40k 1.0000 1.0000 | direct 0.996 m=120, cov 0.9417
+r04          2000 raw10 0.9316 (m=6209, se 0.0095) widen 1.0705 shift 1.0019 -> ratio 0.9991 cov 0.9560 | R=10k pass 1.0000 predictive 1.0000 | 40k 1.0000 1.0000 | direct 1.174 m=120, cov 0.9667
+three_level   500 raw10 0.9302 (m=5989, se 0.0098) widen 1.0678 shift 0.9937 -> ratio 0.9870 cov 0.9527 | R=10k pass 1.0000 predictive 0.9988 | 40k 1.0000 1.0000 | direct 1.047 m=120, cov 0.9750
+three_level  2000 raw10 0.9178 (m=6317, se 0.0093) widen 1.0773 shift 0.9952 -> ratio 0.9841 cov 0.9538 | R=10k pass 1.0000 predictive 0.9983 | 40k 1.0000 1.0000 | direct 0.939 m=120, cov 0.9500
+product {'plug10': 0.9653785965815379, 'pred10': 0.8473904137184073, 'plug40': 0.9999999997390603, 'pred40': 0.9856851956605217}
+rare0 first 1.000000 at .945 0.9963 mutation power at .930/.937/.940 [1.0, 0.9999999900007337, 0.9951221272042474]
+rare0 mod 1.000000 at .945 0.9963 mutation power at .930/.937/.940 [1.0, 0.9999999900007337, 0.9951221272042474]
+rare1 mod 1.000000 at .945 0.9963 mutation power at .930/.937/.940 [1.0, 0.9999999900007337, 0.9951221272042474]
+rare1 con 1.000000 at .945 0.9963 mutation power at .930/.937/.940 [1.0, 0.9999999900007337, 0.9951221272042474]
+r04b first 1.000000 at .945 0.9963 mutation power at .930/.937/.940 [1.0, 0.9999999900007337, 0.9951221272042474]
+r04b mod 1.000000 at .945 0.9963 mutation power at .930/.937/.940 [1.0, 0.9999999900007337, 0.9951221272042474]
+rare 0.9999999996640833
+dense 0.9999977960836433
+dense 0.9999999999826737
+dense 0.9999999987402791
+dense 0.9999983765340755
+P(primary cov lower>=.90) at .94 0.9999772311654099
