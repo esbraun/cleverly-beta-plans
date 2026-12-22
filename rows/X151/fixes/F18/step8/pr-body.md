@@ -1,9 +1,26 @@
 <!-- claude-projects-attribution: {"github_login":"esbraun"} -->
 _Requested by **Eric** · [project thread](https://claude.ai/code/project/chan_013CscbJrJhves7imeu355zq?thread=cmsg_013CscbJrJhves7imeu355zqK4qysP7NHDfcEpbg2dn886)_
 
+**The registered study behind this change has the verdict FAIL.** Eric chose to ship 0.2.12 with that
+as a stated exception (2026-12-22). `X313` owns the exception. The verdict stays in the record and in
+the docs.
+
+- **Why it failed.** The study's safety check states one of the library's two label rules. It
+  leaves out the count floor, which labels an estimate when one row or cluster holds more than half
+  of an arm's variance share. The check read 488 of 710,000 labels as wrong, all on one law that
+  assigns the treatment by cluster. Every other gate passed as declared.
+- **The corrected reading is not a pass.** On both rules every label matches. But the study also asks
+  that 99% of control fits carry no label. Read on the shipped label, that share is 98.3% for the ATE
+  and 96.5% for the ATT.
+- **What a user sees there.** On that law 3.0% of ATE, 1.4% of treated-mean, 1.8% of control-mean and
+  6.2% of ATT estimates are labelled. Their intervals are 7 to 11 times the uncorrected width,
+  because the degrees of freedom fall from about 38 to 1. The other fits there cover 0.952 to 0.955.
+- **Next.** A softer rule for the degrees of freedom needs its own fresh draws (roadmap F45). The
+  ATT floor was selected on a share that left this label out.
+
 ## What changes for a user
 
-- **Intervals no longer run short when few treated rows sit in a large low-probability group.** At
+- **Intervals run less short when few treated rows sit in a large low-probability group.** At
   n = 8,000 on a law with 120 sparse strata, supported intervals of the shipped release covered
   0.913 to 0.919. `TMLE` and `DRTMLE` now read the standard error at a calibrated treatment
   probability. The estimate does not move. The setting is `calibrate_propensity`, on by default.
@@ -20,13 +37,21 @@ variance propensity"), then `src/cleverly/estimators/_propensity_calibration.py`
 ## Evidence
 
 The registered `sparse-arm-support` study, revision F18, ran at `0d99f070`: 51 cells, 194,000
-replicates.
+replicates, no errors.
 
-- Verdict and gates: <<VERDICT: every gate passed, or stop. Do not open this pull request on a fail>>
-- Supported coverage and SE ratio: <<READINGS printed by register_step7.py>>
-- Units: <<UNITS: branches and commits, as in provenance.json>>
+- **Verdict: FAIL**, as declared. Only the `implementation` gate fails, and only on its safety check.
+  No gate, bar, cell or check was changed after the run.
+- **Supported intervals.** The gated calibration cells cover 0.951 to 0.971, with an SE ratio of
+  1.006 to 1.079. On the 120-stratum law that ran short they cover 0.953 to 0.971 (1.011 to 1.055).
+- **Post hoc readings.** `summary["post_hoc"]` holds the readings on both label rules, outside the
+  gates. The run's own summary and report stay beside it as `registered-summary.json` and
+  `registered-report.txt`, and a test holds that only the post hoc block was added. The later study
+  code read the saved units and fitted nothing.
+- **Reproduced.** On this machine the run commit's study code and the present one give the same
+  declared readings from the saved units, bit for bit. Another CPU moves 94 of them in the last bits
+  (at most 2e-14 relative), so the committed declared part is the run's own file.
 
-The study code and the constants are those of the run. `src/` changed after it, through four merges
+The constants are those of the run. `src/` changed after it, through four merges
 of `main` and the fixes below, so the registered cells were fitted again at both commits: on
 143 fits over the 51 cells, every estimate, standard error, interval and count is exactly equal.
 
@@ -61,10 +86,17 @@ The registered cells do not cover these. The probes behind the tutorial pages we
   bound that moves a count across the floor adds or removes the label. The run commit `0d99f070` has
   this fault. The registered cells fit `TMLE` and `DRTMLE` only, so none reaches that code, and no
   estimate or standard error changes.
+- Closes X228 (EFA-045): `median_bands` divided each draw's curve by a standard error that already
+  held the leverage factor, so the simultaneous bands of a repeated fit came out too narrow. It now reads
+  the curve's own standard error, as the bands of one draw do. Over two identical draws the two
+  bands are equal, and a new test in `test_arm_leverage_derived` holds that.
+- The note of a fit whose arm rests on one row or cluster printed a reciprocal that is not a count.
+  It now prints the effective count by leverage of the most concentrated arm, and says that the row
+  or cluster holds more than half the arm's variance share, which is true at any weights.
 
 ## Registered studies
 
-The registered study above is the only one this change reruns now.
+The study above is the only one this change reruns now.
 
 **Rerun, later.** The code merges first, as the owner decided, and `tests/canonical/reruns-pending.md`
 lists each study. Fix 6 of the roadmap owns the runs. This change adds 15 rows. Thirteen are
@@ -99,7 +131,7 @@ that they move a verdict.
 ## Shared tests edited
 
 No coverage bar, tolerance or floor of an existing test is lowered, except in the row marked
-**lower floor**. One check becomes a strict expected failure, marked **expected failure**.
+**lower floor**. One release guard now states an accepted failure, marked **exception**. One check becomes a strict expected failure, marked **expected failure**.
 
 | test | change | why |
 | --- | --- | --- |
@@ -117,14 +149,17 @@ No coverage bar, tolerance or floor of an existing test is lowered, except in th
 | `test_few_cluster_arm_means_design`, `test_few_cluster_floor_stacked_design` **(expected failure)** | the declared-bounds half runs live (2.32 SD, under 3); the exact-bounds half is a strict expected failure owned by X151-F5 | with the calibration the draw no longer shows the exact bounds losing the interval (1.48 SD, not above 10); fix 6's rerun chooses a new draw |
 | `test_arm_leverage` | the shipped constants and the derived factor; the test of the removed cluster label is gone | the constants changed |
 | `test_sparse_arm_support`, `tests/studies/sparse_arm_support.py`, `_laws.py`, `_inputs.json` | revision F18 of the study: cells, sizes, controls and forecasts, fixed before the run. The per-reading sizing target is 0.95 (was 0.98, and 0.97 for four readings) | the registered declaration (`rows/X151/fixes/F18/step6/declaration.md`) |
+| `test_sparse_arm_support`, the record test **(exception)** | `test_the_committed_record_passes_every_gate_at_the_library_pins` becomes `test_the_committed_record_fails_only_as_the_stated_exception` | Eric accepted the FAIL on 2026-12-22; `X313` owns it. The test pins that failure: only the safety check, exactly 488 fits, 0 on both rules, the label share missed by exactly the ATE and the ATT, the constants equal to the library's, all replicates present. It goes red if anything else fails or if the exception stops being needed |
+| `tests/studies/sparse_arm_support.py`, after the run | a post hoc block outside the gates; later runs also save whether a fit is at the count floor | no declared gate, bar, cell or check changes. Two tests show that dropping the count-floor label fails the two-rule check |
 | `test_influence_gateaux_drtmle` | the fits leave out the calibration | with a wrong propensity model the calibrated curve is not the derivative of the estimate, which is what the check compares |
 | `test_drtmle_projection`, `test_learned_rule_strata` | one check in each runs with the floors lifted | the sparse-arm label hides the status, or the unlabelled average, under test |
-| `test_option_support`, one check each in `test_adaptive_iptw_refute` and `test_adaptive_iptw_status` | run with the floors lifted | the sparse-arm label hides the option's own reason, or the status under test, on their small fits |
+| `test_option_support`, one check each in `test_adaptive_iptw_refute`, `test_adaptive_iptw_status` and `test_plotting_diagnostics` | run with the floors lifted | the sparse-arm label hides the option's own reason, or the status under test, on their small fits |
 | `test_few_cluster_fold_variance_design` | two checks fit without the calibration | they compare the estimate's curve with the pooled record of the same fit, and a declared mechanism with a fitted one |
 | `test_omitted_variable_bound_harness` | the refit of the committed rows is a non-strict expected failure while the ledger dates the study | the committed standard errors predate this change |
 | `test_missingness_tilt_targeted`, `test_two_phase`, `test_longitudinal_truncation_refit` | new tests only | each fails without its fix above |
 | `tests/unit/tutorial_semantics/` (12 modules) | recorded numbers, labels and one hand rebuild follow the new standard errors | the pages were executed again; `cross_fitting` rebuilds the curve at the calibrated propensity, and `msm_projections` compares a saturated model with a fit without the calibration |
 | `test_arm_leverage_compositions`, `test_arm_leverage_derived`, `test_propensity_calibration` | new modules | the two changes and the review findings |
+| `test_continuous_survival` | two message pins follow the present wording of the E-value's refusal | `main` reworded the refusal, and the pins still read the old text |
 | `test_method_engine_options` | a longitudinal fit refuses `calibrate_propensity` | new setting |
 | `test_documentation_settings`, `test_dose_response_study`, `tests/docs_map.py` | the new field and module are listed | new names |
 
