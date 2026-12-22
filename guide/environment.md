@@ -33,23 +33,29 @@ The following cloud session limits and preinstalled paths apply to hosted agent 
   repos/<owner>/<repo>/commits/<sha>/check-runs`, and job logs with `gh api
   repos/<owner>/<repo>/actions/jobs/<id>/logs`. GraphQL and the `gh pr` and `gh issue` porcelain
   are refused. Page with `per_page=100&page=N`, because `--paginate` can stop after one page.
-  Cloud sessions cannot push tags, create releases or delete remote branches (the git proxy
-  returns 403); the repos delete merged branches automatically. When a push fails server-side
+  Cloud sessions cannot push tags, create releases, change rulesets or delete remote branches (403);
+  the repos delete merged branches automatically, and the local thread does the rest. When a push fails server-side
   ("commit_refs"), push the files through the REST git data API: `git/blobs`, then `git/trees`,
   then `git/commits`, then `-X PATCH git/refs/heads/<branch>`.
-- **Limits.** About 4 cores and 16 GB. A foreground command stops at the timeout you give it, at most 60 minutes (`BASH_MAX_TIMEOUT_MS`
-  on the Default environment since 2026-12-09; 10 minutes in a session started before that). Never run the full
-  test suite in the cloud (about 6 hours on 4 cores); run the targeted tests and let CI run the
-  rest. A container restarts after its session sits idle; see the keepalive rule in
+- **Limits.** About 4 cores and 16 GB. A foreground command stops at the timeout you give it, at
+  most 60 minutes (`BASH_MAX_TIMEOUT_MS` on Eric's Claude environment; other environments may
+  allow less). The full test suite would take about 6 hours, so CI runs it
+  ([rules](rules.md#tests-and-dependencies)). A container restarts after its session sits idle; see the keepalive rule in
   [studies](studies.md#runner-briefs).
 - **Network.** Journals and PMC are blocked. arXiv is reachable on some days and not others, so
-  try it first; when it or a journal is blocked, first-hand reads go to the local research
-  thread. R package downloads are blocked.
+  try it first; when it or a journal is blocked, first-hand reads go to the local thread. R package
+  downloads are blocked.
+- **Plans clone.** The full history of every plans branch is about 8 GB of study records. Fetch
+  one branch by name, clone with `--filter=blob:none`, and read a study branch with `git show` or
+  `git archive <branch> <path>` rather than checking it out.
 - **Docker** works: start `dockerd` by hand with `--registry-mirror https://mirror.gcr.io`, and
   build with `--secret pip_cert=/root/.ccr/ca-bundle.crt`.
 - **Project files.** `/mnt/project-files` holds at most 50,000 files and silently drops new files
   once full. Keep handoffs and shared notes in this repo. Copy only finished deliverables there,
   never checkpoints or other scratch ([scratch and caches](studies.md#scratch-and-caches)).
+- **Blocked installs.** Tools that rewrite commands or model traffic to save tokens (rtk,
+  headroom) were assessed on 2026-11-28 and are not used: they miss most of the context here, and
+  their lossy filtering can hide what a review needs.
 - Never `pkill -f` a pattern that also matches your own command line.
 
 ## The local machine
@@ -58,6 +64,10 @@ The local Windows machine (eudaimonia) has 16 cores, 34 GB and a 24 GB Docker VM
 through Remote Control. The clones are `C:/Users/erics/Documents/Projects/cleverly-tmle` and
 `C:/Users/erics/Documents/Projects/cleverly-beta-plans`.
 
+- Claude's auto mode there refuses some steps, PowerShell launches among them, and an approval
+  relayed from a cloud session does not count. It reads plain-English rules under `autoMode.allow`
+  in the user's Claude settings, not `permissions.allow`. Give Eric the exact command, or the
+  sentence to add, and start a fresh session after he saves it.
 - One heavy job at a time: a study, a determinism check, Docker smoke tests or a full suite.
 - The clone uses `autocrlf=true`. Verify `git ls-files --eol` before committing hashed artifacts.
 - Each worktree has its own `.venv` (`.venv/Scripts/python.exe`). The main checkout's venv imports
@@ -88,7 +98,10 @@ through Remote Control. The clones are `C:/Users/erics/Documents/Projects/clever
   status and hides a traceback. Redirect to a file and check `$?`.
 - **Notebooks.** Execute them with `python scripts/execute_notebook.py <path>`; `jupyter
   nbconvert` exits 0 without running anything. The notebook gate hashes only code cells, so stale
-  outputs pass CI; re-execute every notebook whose code or library behaviour changed.
+  outputs pass CI; re-execute every notebook whose code or library behaviour changed. Run them
+  from a `uv.lock` environment: scikit-learn 1.10 prints a `C` FutureWarning into the notebooks
+  that pass `C=`. A page that refits for long needs a larger `--timeout` than the default 900 s
+  (cleverly-tmle `docs/development/example-notebooks.md`).
 - **Hashed reference files.** `manifest.json` hashes each study's `Dockerfile` and `run_*.R`. An
   edit keeps LF bytes and rewrites the manifest by rerunning the study's `regenerate`
   (`--skip-r --skip-properties` is enough). Verify the digest against the staged blob

@@ -2,22 +2,22 @@
 
 How a registered study is designed, reviewed, run and read. The cleverly-tmle pages
 `docs/development/method-benchmarking.md` and `docs/development/testing-strategy.md` hold the
-harness rules; this file holds the project's working rules on top of them. Eric's project
-instructions ("Studies", "Local runs") say who runs what on which model and win over this file;
-where a run goes is decided here ([Where a study runs](#where-a-study-runs)).
+harness rules; this file holds the project's working rules on top of them. The model for each
+step is in [rules.md](rules.md#models-and-effort).
 
 ## The path of a study
 
 1. **Declare.** The row thread writes the study, its design test and the declaration commit.
    Decide before the first run whether the study is `reporting` or gated, and declare the red-cell
    reading (below).
-2. **Design review.** A review on the review model of the project instructions checks the design before any run or rerun: the law,
+2. **Design review.** A review checks the design before any run or rerun: the law,
    whether each control can show its failure, the ladder and cell sizes, replication counts and
    pass probability, and whether every check has something to measure. Fix findings first, and
    repeat the review until it is clean ([process](process.md#repeating-a-review)).
    `step-prompts.md` section 7 is the review template.
 3. **Smoke.** Smoke the shared driver on cheap cells before briefing a runner, with at least two
-   replicates per group.
+   replicates per group. When a long study may well fail, pilot it first and read the pilot before
+   committing the full run.
 4. **Place and brief.** The row thread decides where the run goes
    ([below](#where-a-study-runs)), writes a mechanical runner brief, and asks the coordinator to
    start the assigned runner threads or files a local queue item in `TRACKER.md`.
@@ -27,7 +27,8 @@ where a run goes is decided here ([Where a study runs](#where-a-study-runs)).
    result.
 6. **Read and register.** The runner sends the row thread one message, when its run finishes or
    fails, and nothing before that. The row thread reads the gates, routes red cells, fixes defects
-   and registers the result. With several shards it acts once the last shard reports, and ends its
+   and registers the result. A support row can cite only a registered study, not the study behind
+   a decision file, so run a cell that must license a row as a registered study. With several shards it acts once the last shard reports, and ends its
    turn without a reply on the earlier reports.
 
 ## Runner briefs
@@ -58,12 +59,16 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   set a runner's token cost. If the long timeout is refused, or the session paused during a long
   check, the runner uses `--max-minutes 9` with timeout `600000` instead and says so in its
   report;
+- an env file that every command block starts by sourcing, because shell variables do not carry
+  from one Bash call to the next;
 - checkpoint pushes: the runner pushes the driver's checkpoints and each finished part or cell's
   files as the run goes, at least hourly and after each finished part, so a successor can resume
   from them if the runner's session stops. It pushes them to the checkpoint branch the brief names
   (`<run branch>-ckpt`), from a second worktree, never into the running tree, whose hash the run
   key reads. The brief says where each checkpoint file is and how a successor restores it before
-  relaunching. The runner does not message the row thread about checkpoints: whoever needs them
+  relaunching. This repo's `.gitignore` drops `*.gz`, `*.parquet` and `*.npz`, so a checkpoint
+  push into a plans branch stages them with `git add -f`; without it the push silently carries
+  nothing. The runner does not message the row thread about checkpoints: whoever needs them
   reads the checkpoint branch. Each message wakes the row thread, which re-reads its whole context;
 - the relaunch trap: a regenerate run writes primary artifacts into `tests/canonical/<study>/`
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
@@ -121,6 +126,9 @@ finishes soonest; each shard still runs on one machine from start to finish.
   VM's measured rate, plus an hour per VM for boot, setup and upload. At most three VMs run at
   once, so later waves add their own time. Without a Google smoke, use the Claude Cloud rate
   for eight cores as a conservative stand-in.
+- **Budget from a smoke, not from `run.log`.** The wall time in a committed `run.log` can come from
+  a resumed run and then omits the phase it reused (look for "resumed" or "reused"). Time a few
+  property trials and multiply by the trial count.
 - **Check at the first checkpoint.** The runner or the queue thread compares its measured rate
   with the brief's. When the run is on track to finish more than 50% later than estimated
   (throttling, a sleeping laptop, repeated restarts), it tells the row thread, which re-estimates.
@@ -129,7 +137,7 @@ finishes soonest; each shard still runs on one machine from start to finish.
 
 ## The local Study queue
 
-The "Run the local Study queue" thread owns the local queue. A local item is a row in
+The local thread owns the local queue. A local item is a row in
 `TRACKER.md` under "Study queue" with: row and study; branch and commit; the full command with
 `--output` (a new empty directory outside the repo) and `--jobs` (declared runs refuse other flags such as `--cache` and `--reference-jobs`); the CPU-hour budget; where the declared reading lives;
 and the status (`queued`, `running <PID> <start>`, `done <artifact commit>`, `failed <reason>`).
@@ -219,7 +227,8 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
   fix it and rerun under a fresh declaration that records what changed and why.
 - Never game: no change whose effect is to make a test less meaningful or easier to pass (moving
   margins, buying replications, weakening the law, dropping or relabelling cells, substituting an
-  oracle).
+  oracle). A registry floor or threshold changes only when a review finds it wrong on its own
+  terms, never to pass a draw.
 - A red calibration row is a finite-sample red only when the 99% interval of its SE ratio
   contains 1, the upper end of its coverage interval is at or above 0.95 (over-coverage alone is
   no defect), and the diagnosis finds no defect. It then goes to `reporting` with an owner in the
@@ -239,14 +248,14 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
 - Any other red row is a defect suspect: an SE-ratio interval wholly above 1.07, one wholly below
   1 (the anti-conservative side keeps the full band test), or a conservative interval whose
   coverage is below the floor.
-- Be choosy about reruns of a red cell. Before rerunning, state the designed chance of a red row,
+- Be choosy about reruns of a red cell. One red row in a family of about 20 gated rows has a
+  designed chance of a few percent. Before rerunning, state the designed chance of a red row,
   run a cheap targeted diagnosis (paired arms on fresh seeds), and rerun at most the affected
   cell, only when the diagnosis points at a code defect.
 
 ## When a study reruns
 
-A registered study keeps its result until there is a reason to rerun it (Eric, 2026-12-21,
-[decisions](decisions.md)). cleverly-tmle `docs/development/method-benchmarking.md`, "When a study
+A registered study keeps its result until there is a reason to rerun it. cleverly-tmle `docs/development/method-benchmarking.md`, "When a study
 reruns", holds the rule; in short there are two reasons, and only two:
 
 1. **Fix.** The change is meant to fix the study: a red cell, an owner row, a failed comparator
@@ -316,8 +325,8 @@ either way, the result stands.
 
 ## Nuisances in estimator studies
 
-A study validates an estimator, never a nuisance learner ([decisions](decisions.md), 2026-11-30:
-users bring their own nuisance estimator, own its validation, and use the library's tools).
+A study validates an estimator, never a nuisance learner
+([the nuisance standard](science.md#the-nuisance-standard)).
 
 - Fit a correctly specified arm. It isolates the estimator, and its cells gate.
 - Where the claim covers adaptive fits, add an adaptive arm. Its job is to show the estimator in

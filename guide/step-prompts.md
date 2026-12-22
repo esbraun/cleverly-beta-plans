@@ -4,10 +4,8 @@ Templates for the subagent prompts each step of a row uses. Fill every `{BRACE}`
 `{PREAMBLE}` and `{SEVERITY}` stand for the two shared blocks in section 0. Delete a slot
 line that does not apply instead of leaving it empty.
 
-Authority: Eric's project instructions win over this file, then the other `guide/` files.
-These templates restate those rules for the step; they add none. The
-rationale for each template, and the prompts they replace, are on the comparison page
-linked from the plans PR that added this file.
+These templates restate the rules of [rules.md](rules.md) and the other `guide/` files for the
+step; they add none, and those files win.
 
 Sources: Anthropic's [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices),
 [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system),
@@ -16,9 +14,8 @@ Sources: Anthropic's [prompting best practices](https://platform.claude.com/docs
 
 ## Model and effort per step
 
-Eric's project instructions name the model and effort for each kind of step (planning,
-implementation, reviews, study runs, exploration, rote work, and the Fable exception). Set
-`model` and `effort` on every Agent call from there; this file does not repeat them.
+Set `model` and `effort` on every subagent call from
+[rules.md](rules.md#models-and-effort).
 
 ## How to write the slots
 
@@ -40,7 +37,7 @@ When: Prepended to every subagent prompt below, with the braces filled in.
 ```text
 <environment>
 Repo: /home/user/cleverly-tmle, branch {BRANCH}. It holds `cleverly`, a TMLE library.
-Venv: .venv/bin/python. Plans repo (private): /home/user/cleverly-beta-plans.
+Venv: .venv/bin/python. Plans repo: /home/user/cleverly-beta-plans.
 The repo's CLAUDE.md is already in your context; read the guide/ file this step names, by
 section when it is long. They hold the working rules; this prompt adds only the step.
 Never print a data file (.jsonl, .csv, .parquet, .gz): summarize it with a script. Report the
@@ -58,8 +55,7 @@ unless your report cites them.
 <boundaries>
 You report only to the session that started you, so do not call mcp__hearthbot__ tools: the
 parent thread is the single voice the user reads.
-Plan, review and progress files stay in the plans repo. Never add them to a cleverly-tmle commit,
-because that repo is public and the plans are private.
+Plan, review and progress files stay in the plans repo. Never add them to a cleverly-tmle commit.
 If the permission check denies a command, stop and report it. Do not retry a variant.
 </boundaries>
 ```
@@ -568,15 +564,15 @@ Open the PR only when every item holds:
    is closed with a one-line note and reopened once the results are in.
 2. The implementation review is remediated, and any re-review it triggered is done.
 3. When the diff adds or changes a statistical claim in theory or method-property docs, those
-   claims had a review on the review model of the project instructions. Otherwise this item does
+   claims had their own review. Otherwise this item does
    not apply.
 4. The targeted tests pass on the branch (CI runs the full suite), and GitHub shows no conflict
    with main.
 5. The docs review is done (guide/process.md step 6): `python -m tests.docs_impact` passes with
    the PR body you will open with, and that body carries the waiver lines.
 
-Open the PR with the repo's template (docs/development/pull-requests.md) and assign Eric. Do not
-request his review: Claude's PRs merge on the merge rules below. Watch it.
+Open the PR with the repo's template (docs/development/pull-requests.md), assign Eric without
+requesting his review, and watch it.
 
 Merge when every item holds:
 1. Every CI job on the current head finished green (running or cancelled is not green).
@@ -601,7 +597,7 @@ after its phase handoff.
 Row {ROW} ({ROW_TITLE}), TRACKER order {ORDER}, is ready for its {PHASE} phase
 (plan | implementation | studies | PR; guide/process.md, "Phase threads").
 Deliver this phase, then hand off as that section says. Start with cleverly-beta-plans README.md. Use guide/step-prompts.md for each
-subagent step, and Eric's project instructions for gates and merges.
+subagent step, and guide/rules.md for gates and merges.
 Where it stands: {STATE}  (plan revision and review files, branch, which dependencies are merged)
 Default I'm picking: {FORK_AND_CHOICE}
 Shared files: {OWNERSHIP}  (who owns any TRACKER queue item or plans file this row touches)

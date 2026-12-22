@@ -62,6 +62,7 @@ LEGACY_ROWS = {
 
 #: Files the guide needs.
 GUIDE_FILES = (
+    "rules.md",
     "process.md",
     "studies.md",
     "science.md",
@@ -89,17 +90,17 @@ BANNED = (
     (re.compile(r"gh pr (merge|create|view)"), "GraphQL porcelain is refused; use `gh api` REST (guide/environment.md)"),
     (re.compile(r"GitHub MCP tools for|`(push_files|get_job_logs)` tool"), "the GitHub MCP tools are retired (2026-11-30); use `gh api` REST (guide/environment.md)"),
     (re.compile(r"agent/beta-"), "branches are the harness branches, not agent/beta-<id>"),
-    (re.compile(r"never Fable", re.I), "the project instructions allow Fable at medium for a problem two fixes failed on"),
-    (re.compile(r"Opus,? high", re.I), "the project instructions put reviews on Opus medium; never name an effort here"),
+    (re.compile(r"never Fable", re.I), "Fable at medium is allowed for a problem two fixes failed on (guide/rules.md)"),
+    (re.compile(r"Opus,? high", re.I), "reviews run on Opus medium; guide/rules.md is the one home for models and effort"),
     (re.compile(r"\b(AGENT-BRIEF|HANDOFF|STEP-PROMPTS|PRIORITIES)\.md\b"), "replaced on 2026-11-11; link README.md or guide/ instead"),
-    (re.compile(r"fast suite[^.]*in the background", re.I), "never the full or fast suite in a cloud session; CI runs it (project instructions)"),
+    (re.compile(r"fast suite[^.]*in the background", re.I), "never the full or fast suite in a cloud session; CI runs it (guide/rules.md)"),
     (re.compile(r"push before going idle", re.I), "push after each meaningful step, not only before idling (Eric, 2026-11-30; guide/process.md \"Handoffs\")"),
     (re.compile(r"\bbeta milestone|\bB0 to B5\b|first beta", re.I), "no beta framing (Eric, 2026-11-04)"),
 )
 
 #: Files the banned-phrase check reads. History (archive/), external reports, row files and the
 #: linear-remainder audit (a dated report) are exempt.
-BANNED_SCOPE = ("README.md", "TRACKER.md", "guide/process.md", "guide/studies.md", "guide/science.md",
+BANNED_SCOPE = ("README.md", "TRACKER.md", "guide/rules.md", "guide/process.md", "guide/studies.md", "guide/science.md",
                 "guide/environment.md", "guide/step-prompts.md", "guide/decisions.md")
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
