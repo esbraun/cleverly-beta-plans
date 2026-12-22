@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Long tests moved off the laptop at user direction. Dedicated GCP runner assigned to the reviewed commit. Linux and CI results pending.
+- State: All 47 applicable full CI jobs succeeded including Linux RSS and the property differential. Dedicated GCP suite started on the same commit. No change to the study disposition.
 - Branches: Library `audit/x218` @ adcc87b0008 pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Full CI 51090125212 and dedicated GCP fast suite assigned on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
+- Running jobs: Full CI 51090125212 passed. Dedicated GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify full CI 51090125212 and GCP fast suite before PR.
+- Next step: Verify GCP fast suite and final docs impact before PR.
 
 ## Reproduction on e88577adc2a
 

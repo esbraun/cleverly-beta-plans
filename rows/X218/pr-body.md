@@ -6,6 +6,8 @@ The same branch fixes an ATMLE memory underestimate found by the full CI run. Th
 
 ## Evidence
 
+[Full CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51090125212) on adcc87b0008 passed all 47 applicable jobs, including all interpreter shards and the property differential. The independent review also passed 1,653 sweep and plot checks.
+
 After integration with #1256, all 387 targeted checks and both shift limitation checks passed. At 45e778060d3 the policy module passed all 157 tests, including both fitted-route regressions. A focused rerun passed 12 cases. The new route witnesses had four failures before the fix.
 
 After restoring the shared grid builder, 84 exact-law density tests, 232 density and study-design tests and 53 thread tests passed.
