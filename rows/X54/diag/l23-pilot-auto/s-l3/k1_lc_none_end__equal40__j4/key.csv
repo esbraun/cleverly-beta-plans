@@ -1,0 +1,4 @@
+design,sizes,clusters,fit,replicates,lost_fits,cpu_seconds,g_bounds
+k1_lc_none_end,equal40,4,ltmle_cross_fitted_estimated_identity,400,0,28.42922152299934,auto
+k1_lc_none_end,equal40,4,ltmle_cross_fitted_estimated_log,400,0,29.451036776997626,auto
+k1_lc_none_end,equal40,4,ltmle_cross_fitted_estimated_logit,400,0,29.22316145100001,auto
