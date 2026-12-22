@@ -21,7 +21,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 
 | priority | rows in order |
 | --- | --- |
-| S1 critical | X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
+| S1 critical | X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
 | S2 major | X187–X190, X202–X203, X296, X299 |
 | S3 moderate, S4 minor | X228 with X229, X200, X301, X210, then the batches of [handoffs/batches.md](handoffs/batches.md) in order |
 
@@ -65,7 +65,6 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 
 | rank | row | what it covers | closes when | depends on |
 | ---: | --- | --- | --- | --- |
-| S1.4 | X199 | EFA-016 · Preserve blip identification checks under recoding | [acceptance checks](rows/X199/scope.md#acceptance-criteria) and merge | audit/x199 |
 | S1.5 | X207 | EFA-024 · Check percentile interval support against usable refits | [acceptance checks](rows/X207/scope.md#acceptance-criteria) and merge | audit/x207 |
 | S2.1 | X187 | EFA-003 · Make clustered point inference invariant to arm labels | [acceptance checks](rows/X187/scope.md#acceptance-criteria) and merge | none |
 | S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance checks](rows/X188/scope.md#acceptance-criteria) and merge | none |
@@ -158,7 +157,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 179 | X196 [Give actionable continuous-dose mediation refusals](rows/X196/scope.md) | S3 EFA-010 fix queued | none | Follow the proposed keyword on MediatedTreatment. |
 | 180 | X197 [Validate unused non-string column names](rows/X197/scope.md) | S3 EFA-011 fix queued | none | Add an unused integer label while keeping all role names fixed. |
 | 181 | X198 [Align quickstart confidence limit rounding](rows/X198/scope.md) | S4 EFA-013 docs queued | none | Compare the README and reading guide with the seeded summary. |
-| 182 | X199 [Refuse unidentified blips under equivalent binary coding](rows/X199/scope.md) | S1 EFA-016 PR #1239 34c16f2e5e6 | audit/x199 | Check full CI. |
 | 183 | X200 [Stabilize mutual adjustment in exposure ranking](rows/X200/scope.md) | S3 EFA-017 in progress (thread "Fix column-order effect in exposure ranking (X200)", claimed 2026-12-22); cleverly-tmle branch `claude/project-thread-c1zoai` | none | Merge cleverly-tmle #1242 when CI is green; no study run ([progress](rows/X200/progress.md)). |
 | 184 | X201 [Correct the selective trial outcome solver record](rows/X201/scope.md) | S3 EFA-018 docs queued | none | Resolve the automatic regression combiner at the S6 rerun commit. |
 | 185 | X202 [Route treatment weights through screened and nested pipelines](rows/X202/scope.md) | S2 EFA-019 fix queued | none | Compare a flat pipeline with the same pipeline behind the screener. |
@@ -302,8 +300,6 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
 - 2026-12-20: Queued X281–X308 (264–291) for EFA-098–125 (lines merged for the byte budget). X221 covers four survival rows; X216 covers learned density (EFA-033).
 - 2026-12-20: Queued X309 (293) for EFA-126.
-- 2026-12-21: X199 2066 complete, review clear.
-- 2026-12-21: X199 suite queued.
 - 2026-12-21: X207 claimed.
 - 2026-12-21: X207 Reproduced both labels.
 - 2026-12-21: X207 Plan review requires revision.
@@ -315,7 +311,6 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-21: X207 Implementation review clean.
 - 2026-12-21: X207 Queued behind X199.
 - 2026-12-21: X310 opened from X165-F10b D7.
-- 2026-12-21: X199 Fast suite started.
 - 2026-12-21: X216 claimed.
 - 2026-12-21: X216 Plan.
 - 2026-12-21: X216 B1.
@@ -326,9 +321,7 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-21: X216 Review fixed, fast suite queued.
 - 2026-12-21: X216 Integration green.
 - 2026-12-21: X207 Fast suite started.
-- 2026-12-21: X199 Windows source readers fixed.
 - 2026-12-22: X216 isolated the queued suite temporary path.
-- 2026-12-21: X199 PR #1239.
 - 2026-12-22: X228 and X229 claimed by one thread.
 - 2026-12-22: X200 claimed.
 - 2026-12-22: X217 claimed.
