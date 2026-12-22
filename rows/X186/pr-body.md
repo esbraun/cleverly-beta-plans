@@ -6,7 +6,7 @@ Start with `point_key` in `src/cleverly/_support.py`. Point TMLE used to cite th
 
 On the seed 712 binary ATE example, the omitted and explicit 0.9995 fits give (0.04378624, 0.16498872). Tightening the bound to 0.65 gives (0.04356685, 0.16517895). The same intervals are available before and after the change. Only the last fit loses its T01.binary citation. This comparison measures a change in the reported interval and makes no claim about coverage loss.
 
-No study was regenerated. The classifier reads settings after the estimator is configured and changes no nuisance fit, update, interval computation, study statistic or artifact. The canonical TMLE, full-refit bootstrap, t-reference band, collaborative sequence and derivative studies retain their measured configurations. No new public option or evidence row ships.
+**Study disposition — unaffected.** This applies to every registered study on the point support path, including `canonical-tmle`, `full-refit-bootstrap-and-derived-contrasts`, `band-t-reference`, `canonical-ctmle-sequences` and `ctmle-derivative`. The classifier reads settings after the estimator is configured and changes no nuisance fit, update, interval computation, study statistic or artifact. The canonical TMLE, full-refit bootstrap, t-reference band, collaborative sequence and derivative studies retain their measured configurations. No new public option or evidence row ships.
 
 Shared tests in test_support_label, test_support_rows, test_support_key, test_summary_contract and test_observed_law_natural_course check public reports, exact numeric matching, study constructors, support propagation and paths that skip the bound. No threshold, floor or exemption changed.
 
