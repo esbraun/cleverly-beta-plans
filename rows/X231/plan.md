@@ -1,6 +1,6 @@
 # X231 plan: SNMM intervals near the information floor
 
-Rev 4, 2026-12-22
+Rev 5, 2026-12-22
 
 Code is cited at cleverly-tmle `4940e26b`. `S` is `src/cleverly/longitudinal/structural.py`.
 Evidence: [scope.md](scope.md) and [pilot/results.md](pilot/results.md).
@@ -135,22 +135,23 @@ approximate (level of `a` with A2 = 1 rare: coverage 0.9501, ratio 1.003).
 | where | change |
 | --- | --- |
 | `S:709-752` `_Solution`, `_solve` | add the corrected `reported_curve`, `reported_mu0_curve`; `psi_curve` and `mu0_curve` stay pure. `_solve` takes the cluster codes |
-| new `_leverage_root` beside `_scores` | unclustered: `I - H_i` with `H_i = D_i G^-1 A_i'/n` (T x T) is upper triangular, so its inverse root comes from the triangular square-root recurrence, vectorized over units. Then `IC*_i = G^-1 A_i'(I - H_i)^{-1/2} r_i`, which equals the P x P form (checked to 2e-13, `pilot/p2.py`). Clustered: the P x P form with a batched Denman-Beavers iteration, then the centring-share factor of section 2, from `_centring_shares(cluster, data.weights if data.is_weighted else None, J)`, the mass `ClusterReference.centring` returns. Never an eigendecomposition: `M_i` near 0 is close to defective |
+| new module `_structural_leverage.py` | unclustered: `I - H_i` with `H_i = D_i G^-1 A_i'/n` (T x T) is upper triangular, so its inverse root comes from the triangular square-root recurrence, vectorized over units. Then `IC*_i = G^-1 A_i'(I - H_i)^{-1/2} r_i`, which equals the P x P form (checked to 2e-13, `pilot/p2.py`). Clustered: each diagonal block of `I - M_g` is whitened by the Cholesky factor of `G_tt`, which makes it symmetric; its eigendecomposition gives the block roots, and the block triangular recurrence fills in the rest (equal to a Denman-Beavers root to 3e-14, and faster). Then the centring-share factor of section 2, with the mass `ClusterReference.centring` returns. Never an eigendecomposition of `M_g` itself: near 0 it is close to defective |
 | exact zeros | the df rule counts rows whose curve is exactly 0 (`influence.py` `_carrying_curve`). Correct the residuals, then apply the same `solve` as `S:747`, so a zero stays an exact zero |
 | `S:720-734`, `S:770-789`, `S:2619-2690` | the reported reference mean, levels, contrasts and blips read the corrected curves. `_level_curve` takes the curves as arguments, so tests can build the pure level curve |
 | `S:4169-4413` `check_model` | `StructuralRepeat` gains `pure_curves`, a mapping from each `ate_regimen` name to its uncorrected curve. Both read sites use it: the difference (`S:4327-4334`) and the scale of the rank rule (`S:4341-4350`). A further split takes it from `self._refit(folds).repeats[0]`. Correcting one side adds a spurious 0.3% to 0.9% of variance to a difference that can be exactly zero, far above `RANK_FLOOR` |
 | `assessment.py:695` | the support redirect also names `limiting_cell` |
 | `StructuralRepeat.psi_curve`, `StructuralNestedMeanResult.psi_curve` (`S:1019`, `S:3789`) | stay the pure curve; `_median_coefficients` (`S:1124-1156`) reads the draws' `psi_curve`, not `estimate.influence_curve`. The docstrings say which is which |
-| `S:955-1016` `StructuralDiagnostics` | add `limiting_cell`: per discrete node with a cell table, the information `k_eff`, the cell text, the level and reference, the rows at the thinner level, and a mapping from estimate name to the share of its variance that those rows hold; and `largest_share`, the largest eigenvalue of any `M_i` per node. `_combined_diagnostics` (`S:1093`) keeps the draw with the largest shares |
+| `S:955-1016` `StructuralDiagnostics` | add `limiting_cell`: per discrete node with a cell table, the information `k_eff`, the cell text, the level and reference, the rows that decide the contrast (`decided_by`: the fewest groups of one cell at one level that hold three quarters of its variance by count, which can lie in another cell of an additive design), and a mapping from estimate name to the share of its variance that those rows hold; and `largest_share`, the largest eigenvalue of any `M_i` per node. `_combined_diagnostics` (`S:1093`) keeps the draw with the largest shares |
 | new `_warn_thin_cell` beside `S:3656` | when `k_eff < THIN_CELL_INFORMATION = 10`, one `PositivityWarning` (text below). `_cell_measure` already returns the cell and level (`S:3204`) |
 | `S:2597-2617` `_check_positivity` | when the status supplies an interval, refuse a unit whose `M_i` has an eigenvalue above `1 - 1e-8`. A status that withholds the interval keeps the point estimate and the uncorrected curve as its diagnostic, so `_status` moves above `_check_positivity` and `_solve` (`S:1849-1852`). The refusal is a `DataError`, code `invalid_declaration`, text "one row (cluster) alone identifies a blip coefficient at node t, so its interval has no residual to read" |
 | `_record_summary.py`, `_structural_summary.py`, `_structural_memory.py` | print the limiting cell; memory below |
 | memory | the root is computed in blocks of at most 64 MB of matrices, over rows (T x T) and over clusters (P x P), so its peak does not grow with n or J. `M_g` is accumulated per block of clusters, never as one `J x P x P` array (9.7 GB at P = 90, n = 300,000 and two-row clusters, against a guard prediction of 2.1 GB). Both `kept` terms of the guard count the corrected and the pure curves. Rerun `structural_run.py` and `structural_fit.py` with clustered records added, and refit `DRAW` and `BAND` |
 
-Warning text: "at node 2 (A2), only 6 rows with A1 = 1 take level 0, about 6.0 rows' worth of
-information. These estimates rest on them for more than half of their variance: blip[A1:1:intercept],
-blip[A2:1:A1]. Their intervals carry a small-sample correction, but a few rows decide them and the
-learners see few examples there. Check positivity on those rows, or drop the feature."
+Warning text: "at node 2 (A2), the contrast of level 1 against level 0 where A1 = 1 holds about 6.0
+rows' worth of information. It rests on 6 rows with A1 = 1 at level 0. These estimates take more than
+half of their variance from those rows: blip[A1:1:intercept], blip[A2:1:A1]. The intervals there carry
+a small-sample correction, but a few rows decide them and the learners see few examples there. Check
+positivity on those rows, or drop the feature."
 
 A fit whose status withholds the interval gets the warning without the sentence on the correction.
 
@@ -302,9 +303,9 @@ it: they stand.
 ## 9. Decisions on the open questions (review 1 agrees)
 
 1. **Binary outcomes.** An unclustered SNMM of a binary outcome reads the normal reference, so near
-   the floor it may still under-cover. It reads `experimental`. Set `curve_t_reference=True` for these
-   estimates if a paired probe (4,000 fits) shows a shortfall after the correction, only on interval
-   scales that read it, with a test that the bands still form. No calibration claim.
+   the floor it may still under-cover. It reads `experimental`. The probe showed a shortfall after the correction (0.912 of
+   3,998 fits, 0.932 with the t; [probe/results.md](probe/results.md)), so these estimates set
+   `curve_t_reference=True`. No calibration claim.
 2. **Repeated splits.** Each split's curve is corrected before the median rule: the bias sits in each
    split's variance. The route is described as conservative.
 3. **Dose nodes.** The correction applies and `largest_share` is reported. No calibration claim.
