@@ -11,7 +11,8 @@ for job, rows in a.items():
     assert not isinstance(rows, str), (job, rows)
     assert rows.keys() == b[job].keys()
     for name, row in rows.items():
-        assert row.keys() == b[job][name].keys()
+        # the study saves `concentrated` since the registration; the run commit does not
+        assert row.keys() == b[job][name].keys() - {"concentrated"}
         for field, value in row.items():
             values += 1
             if repr(value) != repr(b[job][name][field]):

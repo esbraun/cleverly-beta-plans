@@ -51,7 +51,7 @@ replicates, no errors.
   declared readings from the saved units, bit for bit. Another CPU moves 94 of them in the last bits
   (at most 2e-14 relative), so the committed declared part is the run's own file.
 
-The constants are those of the run. `src/` changed after it, through four merges
+The constants are those of the run. `src/` changed after it, through five merges
 of `main` and the fixes below, so the registered cells were fitted again at both commits: on
 143 fits over the 51 cells, every estimate, standard error, interval and count is exactly equal.
 
@@ -156,16 +156,27 @@ No coverage bar, tolerance or floor of an existing test is lowered, except in th
 | `test_option_support`, one check each in `test_adaptive_iptw_refute`, `test_adaptive_iptw_status` and `test_plotting_diagnostics` | run with the floors lifted | the sparse-arm label hides the option's own reason, or the status under test, on their small fits |
 | `test_few_cluster_fold_variance_design` | two checks fit without the calibration | they compare the estimate's curve with the pooled record of the same fit, and a declared mechanism with a fitted one |
 | `test_omitted_variable_bound_harness` | the refit of the committed rows is a non-strict expected failure while the ledger dates the study | the committed standard errors predate this change |
+| `test_outcome_tail`, `test_bootstrap_intervals` | four recorded intervals follow the new standard errors, by at most 4e-4; the estimates are unchanged | they pin the shipped default |
+| `test_riesz_mar` | two parity checks leave out the calibration | `RieszTMLE` reads the fitted propensity |
+| `test_refutation_gate`, `test_capability_row_sweep` | one check in each runs with the floors lifted | the first fit's label withholds the verdict under test; the second replays fits that were cached with the floors lifted |
 | `test_missingness_tilt_targeted`, `test_two_phase`, `test_longitudinal_truncation_refit` | new tests only | each fails without its fix above |
 | `tests/unit/tutorial_semantics/` (12 modules) | recorded numbers, labels and one hand rebuild follow the new standard errors | the pages were executed again; `cross_fitting` rebuilds the curve at the calibrated propensity, and `msm_projections` compares a saturated model with a fit without the calibration |
 | `test_arm_leverage_compositions`, `test_arm_leverage_derived`, `test_propensity_calibration` | new modules | the two changes and the review findings |
-| `test_continuous_survival` | two message pins follow the present wording of the E-value's refusal | `main` reworded the refusal, and the pins still read the old text |
 | `test_method_engine_options` | a longitudinal fit refuses `calibrate_propensity` | new setting |
 | `test_documentation_settings`, `test_dose_response_study`, `tests/docs_map.py` | the new field and module are listed | new names |
 
 ## Checks
 
-@@CHECKS@@
+Targeted runs only. The full suite was not run; CI runs it.
+
+- The record, ledger, prose, link, provenance, tier, docs-map, roadmap and leverage tests: 8,725
+  passed.
+- 233 further modules that fit a changed path: 15,383 passed and 31 failed. The 31 were recorded
+  numbers, parities and small fits that the new standard errors or label move. They are updated in the
+  table above, and pass.
+- The tests that the last merge of `main` touches: 403 passed.
+- `test_method_evidence` was run in part only: about 2,600 of its 16,418 checks, none failed.
+- `ruff`, `mypy`, `sphinx -W` and `tests.docs_impact` are clean.
 
 ## Docs
 
