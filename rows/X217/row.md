@@ -2,9 +2,9 @@
 order: 200
 priority: S1
 title: [Check relative effects with per-arm outcome models](scope.md)
-status: S1 EFA-034 fast running
+status: S1 EFA-034 evidence green
 owner: audit/x217
-next: Monitor both local jobs.
+next: Monitor fast suite.
 ---
 
 ## Log

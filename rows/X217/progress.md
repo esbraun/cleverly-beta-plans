@@ -2,16 +2,17 @@
 
 ## Current state
 
-- State. The Windows fast suite started at 12:41 UTC on the corrected head. Both main repair PRs have merged. Sync after both test jobs finish.
+- State. Evidence checks finished successfully. The Windows fast suite remains active on the reviewed commit.
 - Branches. Code `audit/x217` @ d0b4feaac9c. Plans audit/x217.
 - Open library PRs. None.
-- Running jobs. Windows session 97058 PID 18104 running pytest PID 15240. Method evidence PID 16152. See handoffs/X217.md. No studies.
+- Running jobs. Local session 97058 PID 18104 running pytest PID 15240, output .venv/x217-fast.log. See handoffs/X217.md. No studies.
 - Scratch: Local worktrees cleverly-beta-plans-x217 and cleverly-tmle-x217.
 - Open decisions. None pending.
-- Next step. Monitor both local jobs.
+- Next step. Monitor fast suite.
 
 ## Verification
 
+pytest -q -n 0 on test_method_evidence, test_documentation_links, test_documentation_prose, test_option_outcome_by_arm_design and test_option_outcome_by_arm_witness exited 0. 21462 passed, 2751 skipped and 15 warnings. Final grid wording also passed its separate checks.
 Verified session 97058 started the scoped Windows fast gate on a clean, pushed d0b4feaac9c after X218 released its slot.
 A read-only merge simulation with 88b48c4a05f found no conflict. Main touched bootstrap reporting and separate guidance in two shared pages. Recheck after sync.
 X219 reported a missing count in validation-grid.md. Reproduced on d13835f3229. Commit d0b4feaac9c names five declared limits, with no code or test changes. Focused grid checks passed 10 tests and grid, prose and links passed 9823. See grid-review.md. Strict Sphinx, prose and docs impact passed again. The original waiter never started a test and was retired because its commit pin was obsolete.
