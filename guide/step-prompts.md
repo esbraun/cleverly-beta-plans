@@ -119,8 +119,8 @@ a source records as open, is refused explicitly, with the refusal text in the pl
 4. Tests: exact-law witnesses. For each sign, mask, guard or counterfactual block that can vanish
    at the truth, a nonzero witness or a mutation control that fails when it is wrong.
 5. Studies: per study, the law; each control and the failure it targets; the ladder and per-fit
-   cell sizes; replications with computed pass probability (at least 0.90 for calibration cells)
-   and control power; the comparator and its pinned version; the declared red-cell reading; the
+   cell sizes; replications with computed pass probability (at least 0.90 per calibration cell and
+   for all gated cells together) and control power; the comparator and its pinned version; the declared red-cell reading; the
    CPU-hour budget.
 6. Plots and assessment: for each new estimator, engine, target or option, every public plot
    (cleverly.plotting) and every refutation, validation and sensitivity operation, each marked
@@ -418,8 +418,8 @@ For every cell of the study:
    each control's power.
 3. Ladder: the smallest rung is large enough for the learners and for each per-fit cell.
 4. Pass probability: for each gated cell, the probability it passes when the estimator is correct
-   (at least 0.90 for calibration cells), and across all gated cells the probability of at least
-   one false red. Compute them; never copy R from a sibling study.
+   (at least 0.90 for calibration cells), and the probability that all gated cells pass together
+   (at least 0.90, `guide/studies.md`, "Sizing"). Compute them; never copy R from a sibling study.
 5. Something to measure: no check is vacuous on this law. Look for saturated regressions under
    binary covariates, a projection that never binds, a contrast that is zero by construction,
    weights that do not vary, and a reference equal to its plug-in. If the remainder has the

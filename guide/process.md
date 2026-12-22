@@ -100,6 +100,22 @@ the file carries no "Rev N changes" sections, struck-out text or superseded para
   touches, deletes the superseded text, then deletes the table. Deleting a table without that
   fold leaves stale text that reads as current.
 
+### Batches of small audit rows
+
+S3 and S4 rows of the external follow-up audit run in batches of up to 8 rows from one area (Eric,
+2026-12-22). A batch shares one thread, cleverly-tmle branch, review and PR. [rows/batches.md](../rows/batches.md)
+lists the batches in order, with each one's owner and status; claim one there, not row by row in
+`TRACKER.md`.
+
+- Confirm each finding against current main first. The rows' `scope.md` files are the plan; a
+  code fix whose approach is not settled there gets a short plan section and a plan review.
+- Every row keeps its ID, its own commit and its own acceptance checks. The review reads each row
+  against its scope, and the PR body lists every row with its evidence.
+- S1 and S2 rows never join a batch. A row that turns out to need a study, a changed statistical
+  rule or more than a contained fix leaves the batch, gets its own thread, and does not hold up
+  the rest.
+- Close all rows of the batch in one plans PR.
+
 ## Roadmap items and IDs
 
 - An open item has a section in cleverly-tmle `docs/roadmap.md`; its ID and anchor never change.

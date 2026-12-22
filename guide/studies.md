@@ -288,6 +288,17 @@ either way, the result stands.
   [0.93, 1.07]. A perfectly calibrated cell passes with probability about 0.16 at R = 800, 0.80 at
   R = 1,600 and 0.95 at R = 2,400. Size R so the pass probability under perfect calibration is at
   least 0.90, computed in the design test. Never copy R from a sibling study.
+- **The whole study passes at least 90% of the time** (Eric, 2026-12-22). When the method is right,
+  all gated cells together must pass with probability at least 0.90: calibration, coverage, power,
+  controls and primaries, at every rung. At 0.90 per cell, 20 independent cells would show a false
+  red 88% of the time; they need about 0.995 each. The design test computes it: the product of the
+  cell probabilities when cells share no draws, and otherwise a joint simulation or the bound that
+  the misses sum to at most 0.10. A finite-sample shortfall the pilot predicts is declared as an
+  expected red with its owner, and leaves the calculation. Reach the target with more
+  replications, a declared sequential rule or fewer redundant gated cells, never a looser
+  threshold. The per-cell and per-family targets here are minimums under it. It binds every study
+  whose declaration was not committed by 2026-12-22; a rerun of a registered study keeps its
+  declared sizes.
 - **Calibration budgets across arms.** Use the arm-pooled predictive rule: the smallest multiple
   of 400 with a family-wise pass probability of at least 0.95. It applies when the pilots are
   large enough that the predictive SD of each arm's SE ratio is well inside the band. When pilots of
