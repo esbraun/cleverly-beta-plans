@@ -855,3 +855,9 @@ One dated entry per step, newest last.
 - The registered run failed its safety check only. Cause, review and options: `fixes/F18/step7/result.md`.
 - The library PR branch is `claude/x151-f18-pr`. Eric chose to ship with a stated exception, with no rerun; X313 owns it. The branch registers the FAIL and needs a review of its new code before the PR opens.
 - When that PR merges, message the release, re-run, batch B ("Fix support reasons and labels (batch B)") and "Fix repeated-band critical values (X228, X229)" threads: each waits on it. The PR body names X228 (EFA-045), which its `median_bands` fix closes.
+
+### 2026-12-22: library PR 1257 opened
+
+- Reviews: the record is sound. One blocker: the calibration repairs a wrong propensity twice in `DRTMLE`. It is off there now, and a re-check of the code found no blocker.
+- `DRTMLE_scale` refitted at the shipped setting: `fixes/F18/step8/drtmle-raw/README.md`. It runs short (ATE 0.929), almost always without a label. X314 owns it.
+- `fixes/F18/step8/` holds the PR body, the registration scripts and the paired probes behind the ledgers.
