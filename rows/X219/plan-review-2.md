@@ -45,3 +45,9 @@ print(r["ate"].support.label, r["ate"].support.row)
 ```
 
 Primary names were ate, ey0, ey1. Selected properties were double_robustness/treatment_correct and interval_calibration/{in_sample,stacked}__correctly_specified. Both modes supported every listed direct estimate except ATT. The joint fit supported RR and OR at 1.21798491 and 1.47367133 in sample and 1.21654625 and 1.46955517 stacked. The forest control returned supported T54.stacked. These are routing witnesses only.
+
+## Remediation
+
+| Finding | Disposition | Section changed | Basis |
+| --- | --- | --- | --- |
+| 1 (Major) | Adopted | §7 Documentation | The study measured logistic GLMs only. With the same random forest, the ATE interval was experimental in sample and supported stacked. Explain the in-sample Donsker condition and direct users to learner checks and `result.assess()`. |
