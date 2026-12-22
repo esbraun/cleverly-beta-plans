@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Reproduced EFA-035 on library main. Planning the evidence boundary. X216 handles the policy on the same route, so integrate in dependency order.
-- Branches: Library `audit/x218` @ b933d94135b pushed, combining main e88577adc2a and X216 8c56abdf06c. Plans audit/x218 from f02be1babccd.
+- State: Fitted-route checks now cover both shift rows. Regression and integration checks are running. No study changes.
+- Branches: Library `audit/x218` @ 45de5214264 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: None.
+- Running jobs: Local integration pytest -q -n 0, session 65253. See .venv/x218-integration.log and .exit. Regression and static checks in .venv/x218-tests and .venv/x218-src. No studies. Initial site build passed. See .venv/x218-docs.log and .exit.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Review the plan independently against each target and actual grid. Wait for X216 to merge before opening the library PR.
+- Next step: Repeat implementation review. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
@@ -21,3 +21,22 @@ Run the compact shift property law at n=400, seed 0, curvature 0.15. Fit the nat
 | 320 | 320 | 2.856332 | 0.289437 | supported T21 |
 
 All three retained grids matched the supplied edges. The label limits mentioned policy maps only. A learned LogisticRegression(max_iter=1000) at 20 bins gave experimental on both outputs. The in-sample route in src/cleverly/_support.py lines 2331–2341 reads the density family alone. The original interpreter used cloudpickle from a sibling environment. The row now has its own locked dev environment.
+
+## Implementation
+
+The three-core-bin regression failed on b933d94135b as expected (one failure, 122 deselected). Commits e3142dee106 through 784b6ea1f54 add the witness, grid and policy diagnostics, positive fixtures and evidence pages. See pr-body.md for shared edits.
+
+Density suite at ac082688fa2 had 129 passes and one failure. The mutation patched only the oracle after the refactor. f15edf5b305 moved the mutation to the shared refinement step. The failed test and extended diagnostic test passed. Docs impact passed against b933d94135b after review of 10 routed and 15 advisory pages. Check again on final head.
+
+Integration selection with one native thread per pool, --tb=short -rfE --durations=8
+
+    python -m pytest -q -n 0 tests/unit/test_support_rows.py tests/unit/test_support_classify_cache.py tests/unit/test_support_key.py tests/unit/test_support_label.py tests/unit/test_support_surfaces.py tests/unit/test_support_review_fixes.py tests/unit/test_shift_fit.py tests/unit/test_point_shift_learned_density_design.py tests/unit/test_documentation_settings.py tests/unit/test_method_evidence.py tests/unit/test_sweep_coverage.py tests/unit/test_plotting_result_matrix.py
+
+The follow-up claims review cleared the new density diagnostic and tie explanations. Library 762fb5313e5 includes all-draw checks in reconstructed bands. Commit 52b84c262ed pins band and reference behavior. Implementation review underway against b933d94135b.
+## Review disposition
+
+Implementation review on 52b84c262ed reproduced two incorrect support upgrades during retargeting. The row therefore includes the fitted provenance check for both known and learned shift rows. The learned row keeps its own eligibility criteria. This corrects the original assumption that a separate positive control alone would suffice. No estimator, numerical study or interval change.
+
+At this head, 169 tests passed in the three edited support modules. The tier checks passed and both targeted density reconstruction tests passed. Ruff lint, format and mypy passed. The integration, build and site jobs are recorded separately.
+
+At 52b84c262ed nox -s docs, build, strict Twine, archive checks, clean Python 3.12 wheel with pandas and sdist with polars passed. Replay witnesses at 51eae599092 produced four expected failures. Route fix 45e778060d3 and related documentation are under test. Check package and site again after remediation.

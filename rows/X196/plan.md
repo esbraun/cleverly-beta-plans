@@ -1,6 +1,6 @@
 # Batch D plan: refusals and input checks
 
-Rev 2, 2026-12-22
+Rev 3, 2026-12-22
 
 Rows X196, X197, X247, X251, X252, X253, X300 and X303, one section each. Code is cited at
 cleverly-tmle `4b1b2f40b`. Each finding was confirmed by reading that code. Every change is a message,
@@ -18,8 +18,8 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
   string that names a column. Above `MAX_TREATMENT_LEVELS` it
   raises one `DataError` (`invalid_declaration`) that names the column, the count and the limit, says a mediation
   design needs a discrete treatment, and says the package does not group a dose by itself. The
-  way on: an exposure with at most 20 levels defined before the analysis. For a numeric column
-  only, it also names `PointTreatment(treatment_kind='continuous')`, which gives effects of the dose
+  way on: an exposure with at most 20 levels defined before the analysis. For a column NumPy
+  reads as integers or floats only (not `Decimal`, which the point design refuses), it also names `PointTreatment(treatment_kind='continuous')`, which gives effects of the dose
   with no split into direct and indirect parts; a text column would be refused there.
 - **Unchanged.** `CONTINUOUS_REMEDY` for designs that take the keyword. A missing column, a
   missing value and a thin arm keep their own refusals.
@@ -35,14 +35,14 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
   label that is not a string.
 - **Change.** Keep the column, by position: `frame[:, positions]`. A role label must be a string,
   as the user guide says; an unused label is not a role, every other design already ignores one,
-  and position is lossless where renaming can collide (`7` and `"7"`). `assess_score`, the one
-  reader of the kept columns, refuses a `column=` or `compare=` that is not a string: narwhals reads
-  an integer key as a row.
+  and position is lossless where renaming can collide (`7` and `"7"`). `_external_score`, through
+  which `assess_score`, `targeting_curve` and their `compare=` read the kept columns, refuses a
+  label that is not a string: narwhals reads an integer key as a row.
 - **Unchanged.** The X147-F5 refusal of a role label, and of unclaimed columns that
   `CausalData.from_frame(covariates=None)` would read as covariates.
 - **Tests.** Integer, tuple and string unused labels build and give the same prepared arrays; the kept frame holds the
   labels `7` and `"7"` with their own values, and `assess_score` on `"7"` reads the string-labelled
-  column; `assess_score` refuses `7` and a tuple by name; the caller's frame is unchanged after
+  column; `assess_score` and `targeting_curve` refuse `7`, and a tuple, by name; the caller's frame is unchanged after
   success and after a refusal.
 - **Docs.** `user-guide/data-design.md`, "Column names and text columns": only a column with a
   role needs a string name.
@@ -130,7 +130,7 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
   replicate, it asks for what is missing: `id=`, `degf=`, or both.
 - **Unchanged.** `fay_adjusted`, the condition that refuses, and every estimate.
 - **Tests.** JK1 columns declared Fay at 16 and 32 PSUs, with and without `id=`, and through
-  the study route with cross-fitting on and off, name the
+  `CausalStudy`, which refuses while it prepares the data, before a method says whether to split, name the
   mismatch and do not assert an adjustment; the wording for a missing `id=`, a missing `degf=` and both; adjusted Fay
   with both builds; the existing BRR, JK1 and unadjusted Fay tests pass unedited apart from the
   matched phrase.
@@ -148,7 +148,8 @@ Each row is its own commit with its own tests, on branch `claude/project-thread-
   routes. Planning uses the same `_container`.
 - **Object columns.** `refuse_non_numeric` refuses every object column, and the direct route fits
   one that holds numbers or booleans today. The helper admits an object column whose non-null values are all
-  numbers or booleans, so no direct fit is lost and the study route gains the same columns.
+  numbers or booleans, and casts it through NumPy with nulls read as NaN (polars has no cast
+  from an object column), so no direct fit is lost and the study route gains the same columns.
   `refuse_non_numeric` itself, which `ContinuousLongitudinalTMLE` also uses, does not change.
 - **Unchanged.** Numeric and boolean baselines, `ValueError` for an empty `baseline`, and the
   discrete-time encoding.
