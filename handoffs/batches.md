@@ -31,6 +31,5 @@ statistical rule. Claim these in `TRACKER.md`.
 
 1. X228 (critical value of repeated bands; classify the registered studies it moves), then X229 in
    the same thread, since both edit `median_bands`.
-2. X200 (order of the adjustment columns in exposure ranking).
-3. X301 (Riesz sieve growth, which can change when an interval is withheld).
-4. X210 (the joint band control).
+2. X301 (Riesz sieve growth, which can change when an interval is withheld).
+3. X210 (the joint band control).
