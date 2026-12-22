@@ -1,0 +1,4 @@
+spline columns 21 rank beside the intercept 18
+insample_2k smallest arm min/mean/max 939 983 1000 21 columns past .02: 1.000 18 columns: 0.000
+mtreat_both_4k smallest arm min/mean/max 921 988 1086 21 columns past .02: 0.986 18 columns: 0.000
+mtreat_4k smallest arm min/mean/max 1141 1227 1307 21 columns past .02: 0.000 18 columns: 0.000
