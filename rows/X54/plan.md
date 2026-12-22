@@ -1769,9 +1769,12 @@ rejected (plan review 7, M1).
   passed with probability 0.29 under the looks against 0.001 at fixed R, unmarked. So a cell
   passes at an interim look only if its own SE kurtosis is at most 20 and the pilot did not flag
   it; otherwise it can fail early but passes at the final look only, where it reads as the fixed-R
-  study does. The pilot flags a cell when a pilot cell of the same estimate, fit and size law at
-  its count, any larger count or at most two ladder steps below has a kurtosis above 20 or a
-  largest SE above 10 means. 5.7's mark goes on every flagged cell. In the first 84 finished
+  study does. The pilot flags a cell when a pilot cell of the same estimate and family, on either
+  size law and under either mechanism, at its count, any larger count or at most two ladder steps below has a kurtosis above 20 or a
+  largest SE above 10 means. 5.7's mark goes on every flagged cell. The pilot flag does the
+  work, since the tail is absent from the draws that would pass early; it is weakest at the largest
+  counts, where few pilot cells speak for a count (re-review: 0.10 against 0.003 at 39 clusters in
+  the case above before the pooling over size laws and mechanisms). In the first 84 finished
   pilot keys one cell of 3,942 is flagged by its own draws; the 99.9th percentile of the largest
   over the mean SE is 5.
 - **Pass boundary.** At looks 1 to 4 a cell passes when every component's one-sided bound at
