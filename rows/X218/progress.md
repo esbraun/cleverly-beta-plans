@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Review found that cached reference selection can differ from the receiving estimator. Amend the comparison checks and test replay.
+- State: Rev 3 uses the fitted reference when checking comparison eligibility. Repeat review pending.
 - Branches: Library `audit/x218` @ b933d94135b pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Verify cached reference. Merge after X216.
+- Next step: Review cached comparisons. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
