@@ -23,7 +23,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
 | S2 major | X187–X190, X202–X203, X296, X299 |
-| S3 moderate, S4 minor | X228, X200, X301, X210, then the batches of [handoffs/batches.md](handoffs/batches.md) in order |
+| S3 moderate, S4 minor | X228, X301, X210, then the batches of [handoffs/batches.md](handoffs/batches.md) in order |
 
 Confirm each finding against current main before changing anything. Follow the
 [row process](guide/process.md) and [study rules](guide/studies.md). Close each row with its
@@ -155,7 +155,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 177 | X194 [Explain the final Riesz ATE support label](rows/X194/scope.md) | S3 EFA-007 docs queued | none | Compare RZ01 with the unmodified runtime leverage check. |
 | 178 | X195 [Offer valid risk pairs for survival E-values](rows/X195/scope.md) | S3 EFA-009 in batch F, PR #1245 open | none | Contrast a difference-only fit with a two-mean fit. |
 | 181 | X198 [Align quickstart confidence limit rounding](rows/X198/scope.md) | S4 EFA-013 docs queued | none | Compare the README and reading guide with the seeded summary. |
-| 183 | X200 [Stabilize mutual adjustment in exposure ranking](rows/X200/scope.md) | S3 EFA-017 in progress (thread "Fix column-order effect in exposure ranking (X200)", claimed 2026-12-22); cleverly-tmle branch `claude/project-thread-c1zoai` | none | Merge cleverly-tmle #1242 when CI is green; no study run ([progress](rows/X200/progress.md)). |
 | 184 | X201 [Correct the selective trial outcome solver record](rows/X201/scope.md) | S3 EFA-018 docs queued | none | Resolve the automatic regression combiner at the S6 rerun commit. |
 | 185 | X202 [Route treatment weights through screened and nested pipelines](rows/X202/scope.md) | S2 EFA-019 fix queued | none | Compare a flat pipeline with the same pipeline behind the screener. |
 | 186 | X203 [Bound latent tie sampling in continuous survival sensitivity](rows/X203/scope.md) | S2 EFA-020 fix queued | none | Separate positive jumps at each recorded time from globally observed causes. |
@@ -309,7 +308,6 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-21: X207 Fast suite started.
 - 2026-12-22: X216 isolated the queued suite temporary path.
 - 2026-12-22: X228 claimed; its fix is on X151's branch.
-- 2026-12-22: X200 claimed.
 - 2026-12-22: X217 claimed.
 - 2026-12-22: X217 Rev 2 cleared.
 - 2026-12-22: X217 Reviews clear. Local tests queued.
