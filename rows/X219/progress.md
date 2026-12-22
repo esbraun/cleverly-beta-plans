@@ -2,9 +2,9 @@
 
 ## Current state
 
-Review of Rev 2 (plans #1960) found an incorrect flexible learner claim. Rev 3 addresses it. Repeat the review after landing using the disposition and diff from 367e2f2d1a72.
-Library will build on X217 `audit/x217` @ d13835f3229. Merge X217 first.
-Both repos use `audit/x219`. No library changes, open library PRs or jobs.
+Plans #1956, #1960, #1961 merged. Independent review 3101a410a62a cleared Rev 3. No calibration claim or change to study calculations.
+Library starts on X217 `audit/x217` @ d13835f3229. Merge X217 first.
+Both repos use `audit/x219`. No library PR or running job.
 Scratch: Windows temporary directory x219-repro (cleanup denied), worktrees plans-x219 and tmle-x219.
 No studies or decisions for Eric.
-Next, Review §7.
+Next, Implement Rev 3.
