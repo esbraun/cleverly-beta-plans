@@ -2,13 +2,14 @@
 
 ## Current state
 
-Plans `audit/x240` follows #2087. Library `audit/x240` @ 311c6a928 is pushed.
-Implementation review through 4edd4d4af found no issue. Two claims corrected
-in the last docs commit await repeat review. Changed Python files passed Ruff.
-No study or decision for Eric. No X240 library PR, VM or running test.
-The GCP fleet was full. The one-hour preview succeeded.
+Plans `audit/x240` @ e91ac8fac clears the statistical claims. Library
+`audit/x240` @ e2600091b is pushed. All reviews clear. Changed-file Ruff
+and docs impact passed with pr-body.md. No study or decision for Eric.
+No library PR, VM or running test. All three slots occupied at last check.
+
 Scratch: TEMP/x240-checks (private helpers), efa240-tmle and efa-coord-plans worktrees.
 
-Next, verify the test witnesses against bdeda5662 and the corrected source
-on GCP. Check the two required docs impact pages and repeat the command with
-the final body. Check the X218 repair of #1268 before opening the library PR.
+Next, check fleet capacity, run the one-hour launcher wave per guide/study-vm.md
+and use invoke.ps1 with targeted.sh at the library head. Verify new tests against
+bdeda5662 then corrected source. Collect results and delete VM and disk. Update
+the draft body, repeat docs impact and check the X218 repair of #1268 before PR.

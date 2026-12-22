@@ -19,3 +19,18 @@ Static review only by assignment. GCP tests, mutation checks, sweep and docs imp
 ## Findings
 
 None.
+
+## Documentation impact review
+
+The required inference and results-assessment pages describe unchanged
+variance, status and export behavior. The body waives both with these
+reasons. The reference index changed. The four advisory pages need no
+correction. The review found one major omission under the nuisance standard.
+
+| Finding | Remediation |
+| --- | --- |
+| The evidence page describes logistic learners without explaining who must validate them. | Adopted at e2600091b. Both evidence pages and the delivered roadmap now direct users to learner validation tools. |
+
+A fresh review verified the three links, the model descriptions and the
+guidance at e2600091b with no findings. Docs impact passed with the draft
+body. Repeat after finalizing the body or pushing more changes.
