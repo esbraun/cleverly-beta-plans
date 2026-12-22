@@ -19,7 +19,7 @@ do (a blocked paper, an R run, a release tag).
 ## A row's path
 
 1. **Claim.** Take a free row from `TRACKER.md`, by priority, and set its owner and status in a
-   plans PR.
+   plans PR. S3 and S4 audit rows are claimed [by batch](#batches-of-small-audit-rows).
 2. **Plan.** `rows/<ID>/plan.md`, from the template in [step-prompts.md](step-prompts.md)
    section 1. Sources read first-hand, code cited as `file:line` at a commit. Every new
    estimator, engine, target or option answers for each plot and each refutation, validation
@@ -107,14 +107,14 @@ S3 and S4 rows of the external follow-up audit run in batches of up to 8 rows fr
 lists the batches in order, with each one's owner and status; claim one there, not row by row in
 `TRACKER.md`.
 
-- Confirm each finding against current main first. The rows' `scope.md` files are the plan; a
-  code fix whose approach is not settled there gets a short plan section and a plan review.
+- Confirm each finding against current main first. Docs rows skip the plan as
+  usual. The batch's fix rows share one short plan, a section per row, with one plan review.
 - Every row keeps its ID, its own commit and its own acceptance checks. The review reads each row
   against its scope, and the PR body lists every row with its evidence.
 - S1 and S2 rows never join a batch. A row that turns out to need a study, a changed statistical
-  rule or more than a contained fix leaves the batch, gets its own thread, and does not hold up
+  rule a rerun or a changed fitted result leaves the batch, gets its own thread, and does not hold up
   the rest.
-- Close all rows of the batch in one plans PR.
+- Close all rows of the batch in one plans PR, right after the merge.
 
 ## Roadmap items and IDs
 

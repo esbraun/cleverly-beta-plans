@@ -293,12 +293,14 @@ either way, the result stands.
   controls and primaries, at every rung. At 0.90 per cell, 20 independent cells would show a false
   red 88% of the time; they need about 0.995 each. The design test computes it: the product of the
   cell probabilities when cells share no draws, and otherwise a joint simulation or the bound that
-  the misses sum to at most 0.10. A finite-sample shortfall the pilot predicts is declared as an
-  expected red with its owner, and leaves the calculation. Reach the target with more
-  replications, a declared sequential rule or fewer redundant gated cells, never a looser
-  threshold. The per-cell and per-family targets here are minimums under it. It binds every study
-  whose declaration was not committed by 2026-12-22; a rerun of a registered study keeps its
-  declared sizes.
+  the misses sum to at most 0.10. A power or control cell passes when it clears its gate.
+  A cell whose pilot predicts a real finite-sample shortfall stays gated: the design review must
+  approve its diagnosis and owner, and the declaration gives the probability with and without it.
+  Reach the target with more replications or a sequential rule whose false-pass rate is computed
+  over all its looks. Redundant cells may be dropped before the declaration if no claim loses its
+  evidence. Never loosen a threshold. The per-cell and per-family targets here are minimums under
+  this one. It binds every study whose declaration was not committed by 2026-12-22; a rerun of a
+  registered study keeps its declared sizes.
 - **Calibration budgets across arms.** Use the arm-pooled predictive rule: the smallest multiple
   of 400 with a family-wise pass probability of at least 0.95. It applies when the pilots are
   large enough that the predictive SD of each arm's SE ratio is well inside the band. When pilots of

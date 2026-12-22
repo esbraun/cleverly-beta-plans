@@ -443,7 +443,8 @@ after the fixes while it finds a blocker or should-fix (guide/process.md, "Repea
 <output>
 Write the report to {SCRATCH}/design-review.md; the parent commits it to the plans repo as
 rows/{ROW}/design-review.md. Start with a verdict: queue as is / queue after fixes / redesign. Then a
-table with one row per gated cell: pass probability, control power, smallest cell size. Then
+table with one row per gated cell (pass probability, control power, smallest cell size) and the
+probability that all pass together. Then
 findings with evidence (file:line and computed numbers) and the smallest fix.
 Return at most 25 lines: the verdict, the counts, and each blocker in one line.
 </output>
