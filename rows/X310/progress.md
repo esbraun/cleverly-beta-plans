@@ -2,16 +2,19 @@
 
 ## Current state
 
-- State: the study is declared and reviewed, and stage 1 runs under brief 1 rev 2. Nothing is open for Eric.
+- State: the study is declared and reviewed, and stage 1 is done. Nothing is open for Eric.
 - cleverly-tmle branch `claude/x310-two-fold` at `feec0717` (no PR: it waits for the study). It holds the
   declaration, driver, sizing and design test ([declaration.md](declaration.md)), and the merged
   fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)), whose own branch was
   `claude/x310-fold-axis`. `claude/x310-run-2` pins the run commit: do not push to it.
 - `claude/x310-run-1` and its checkpoint branch hold the first launch, which stopped unread. Nothing in them is used.
-- Next: four runners on [runner-brief-1.md](runner-brief-1.md) (controls, `cs` first looks, reported cells).
-  Then check out the pinned commit and run
-  `python -m tests.studies.two_fold_run read --inputs <every shard's control, cs-1 and reported> --output <dir>`.
-  If the controls hold, brief stage 2: adaptive first looks (about 940 CPU-h) and the `cs` second looks.
+- Stage 1 is read: [readings/stage-1.md](readings/stage-1.md). Its rows are on plans `claude/x310-run-2-ckpt`; keep that branch
+  until the study registers.
+- Next: stage 2 on [runner-brief-2.md](runner-brief-2.md) (cloud) and [runner-brief-3.md](runner-brief-3.md) (Google), rows on plans
+  `claude/x310-stage-2-ckpt`. Then check out the pinned commit and run
+  `python -m tests.studies.two_fold_run read --inputs <every shard's control, cs-1, reported, cs-2 and ad-1> --output <dir>`
+  (stage 1 took about 12 minutes), and brief stage 3, the adaptive second looks: at most about 2,500 CPU-h, so about USD 45 on Google. State the
+  month's spend first, and ask Eric if it could pass the cap.
 - `read` works only on the commit that drew the rows. Later stages must keep `src`, `tests/studies`,
   `tests/discrete_law*.py` and the pilot rows unchanged, so run them from `claude/x310-run-2`.
 - Pilot records stay on plans branch `claude/x310-pilot-ckpt`; the rows the sizing reads are committed in
@@ -54,3 +57,4 @@ One dated entry per step, newest last.
 - 2026-12-22: sizing at 400 simulations: whole study with controls 0.983, 0.975 and 0.930 at true excess 0, 0.01 and 0.02.
 - 2026-12-22: design review 1 (1 blocker in the driver, 8 should-fix), repeat (2 should-fix), confirmation (run as is); runner brief 1.
 - 2026-12-22: shard 3 stopped on a `CapabilityError`. Driver fixed, reviewed, repeated clean; run commit `feec0717`; brief 1 rev 2.
+- 2026-12-22: stage 1 read; controls hold; briefs 2 and 3 written.

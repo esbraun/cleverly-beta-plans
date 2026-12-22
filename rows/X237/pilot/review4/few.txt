@@ -1,0 +1,15 @@
+J10x40-p2      cols/J=0.30 ate m=1999 cover=0.967(0.004) SE/SD=1.107 supp=1.00 {'T11.in_sample': 1999}
+J10x40-p2      cols/J=0.30 ey1 m=1999 cover=0.956(0.005) SE/SD=1.101 supp=0.00 {'T11.in_sample': 1999}
+J10x40-p2      cols/J=0.30 ey0 m=1999 cover=0.965(0.004) SE/SD=1.106 supp=0.00 {'T11.in_sample': 1999}
+J12x100-p2     cols/J=0.25 ate m=1999 cover=0.963(0.004) SE/SD=1.085 supp=1.00 {'T11.in_sample': 1999}
+J12x100-p2     cols/J=0.25 ey1 m=1999 cover=0.955(0.005) SE/SD=1.074 supp=0.00 {'T11.in_sample': 1999}
+J12x100-p2     cols/J=0.25 ey0 m=1999 cover=0.961(0.004) SE/SD=1.091 supp=0.00 {'T11.in_sample': 1999}
+J20x40-p3      cols/J=0.20 ate m=1998 cover=0.961(0.004) SE/SD=1.081 supp=1.00 {'T11.in_sample': 1998}
+J20x40-p3      cols/J=0.20 ey1 m=1998 cover=0.953(0.005) SE/SD=1.054 supp=1.00 {'T11.in_sample': 1998}
+J20x40-p3      cols/J=0.20 ey0 m=1998 cover=0.955(0.005) SE/SD=1.073 supp=1.00 {'T11.in_sample': 1998}
+J30x20-p5      cols/J=0.20 ate m=1998 cover=0.956(0.005) SE/SD=1.033 supp=1.00 {'T11.in_sample': 1998}
+J30x20-p5      cols/J=0.20 ey1 m=1998 cover=0.955(0.005) SE/SD=1.029 supp=1.00 {'T11.in_sample': 1998}
+J30x20-p5      cols/J=0.20 ey0 m=1998 cover=0.953(0.005) SE/SD=1.020 supp=1.00 {'T11.in_sample': 1998}
+add-J20x40-p3  cols/J=0.20 ate m=1996 cover=0.955(0.005) SE/SD=1.032 supp=1.00 {'T11.in_sample': 1996}
+add-J20x40-p3  cols/J=0.20 ey1 m=1996 cover=0.959(0.004) SE/SD=1.062 supp=1.00 {'T11.in_sample': 1996}
+add-J20x40-p3  cols/J=0.20 ey0 m=1996 cover=0.961(0.004) SE/SD=1.055 supp=1.00 {'T11.in_sample': 1996}
