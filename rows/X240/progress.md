@@ -2,14 +2,13 @@
 
 ## Current state
 
-Plans `audit/x240` @ cda926cba cleared rev 2 after plans #2084.
-Library `audit/x240` starts at bdeda5662. Implementation covers tests,
-target restrictions and documentation. Keep the matched calibration
-limitations and rerun notices. No study or decision for Eric.
+Plans `audit/x240` follows #2087. Library `audit/x240` @ 311c6a928 is pushed.
+Implementation review through 4edd4d4af found no issue. Two claims corrected
+in the last docs commit await repeat review. Changed Python files passed Ruff.
+No study or decision for Eric. No X240 library PR, VM or running test.
+The GCP fleet was full. The one-hour preview succeeded.
+Scratch: TEMP/x240-checks (private helpers), efa240-tmle and efa-coord-plans worktrees.
 
-No X240 library PR or running job. The one-hour GCP preview succeeded.
-Scratch: TEMP/x240-checks (private test helpers), efa240-tmle and efa-coord-plans worktrees.
-
-Next, verify the new tests against bdeda5662 and the corrected source on GCP.
-Obtain fresh implementation and statistical claim reviews and run docs impact.
-Check the repair of cleverly-tmle #1268 by X218 before a library PR.
+Next, verify the test witnesses against bdeda5662 and the corrected source
+on GCP. Check the two required docs impact pages and repeat the command with
+the final body. Check the X218 repair of #1268 before opening the library PR.
