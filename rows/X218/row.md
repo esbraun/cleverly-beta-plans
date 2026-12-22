@@ -2,9 +2,9 @@
 order: 201
 priority: S1
 title: [Check density grid resolution on T21](scope.md)
-status: S1 EFA-035 Red main repair plan 4524f51cffe
+status: S1 EFA-035 Red main plan reviewed 4524f51cffe
 owner: audit/x218
-next: Review red1268-plan.md before implementation.
+next: Implement and verify the scheduling change on audit/x218-red-1268.
 ---
 
 ## Log
