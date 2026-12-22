@@ -1,0 +1,56 @@
+name: tracker-view
+
+# Publishes the generated tracker on the `tracker-view` branch after each merge that changes it, so
+# it can be read on GitHub without a clone. The branch holds one commit, is never merged, and is
+# rebuilt from the row files each time. Nothing generated is committed to main, where every pull
+# request would conflict on it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - rows/*/row.md
+      - queue/**
+      - handoffs/batches/**
+      - archive/closed/**
+      - archive/INDEX.md
+      - tools/tracker.py
+      - .github/workflows/tracker-view.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer merge replaces a waiting run; the running one finishes, and the newest always runs last.
+concurrency:
+  group: tracker-view
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/tracker.py
+            /rows/*/row.md
+            /queue/
+            /handoffs/batches/
+            /archive/
+      - name: Build the view and replace the branch
+        run: |
+          set -euo pipefail
+          python3 tools/tracker.py --out "$RUNNER_TEMP/view"
+          cd "$RUNNER_TEMP/view"
+          git init -q -b tracker-view
+          git add TRACKER.md ARCHIVE.md
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit -q -m "Tracker at ${GITHUB_SHA::9}"
+          auth=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)
+          git -c "http.https://github.com/.extraheader=$auth" push -q --force \
+            "https://github.com/$GITHUB_REPOSITORY" tracker-view

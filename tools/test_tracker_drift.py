@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import tracker as view  # noqa: E402
 import tracker_drift as td  # noqa: E402
 
 NOW = dt.datetime(2026, 11, 28, 12, 0, tzinfo=dt.timezone.utc)
@@ -26,37 +27,30 @@ def iso(hours_ago: float) -> str:
     return (NOW - dt.timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-TRACKER = """# Tracker
+ROWS = {
+    "X6": {"title": "survival", "owner": "t", "next": "register",
+           "status": "merged #10; open: bootstrap on `claude/x6-runs` @ aaaaaaa1; draft cleverly-tmle #12; "
+                     "results in plans #5 (open)"},
+    "P1": {"title": "compositions", "owner": "t", "next": "run", "status": "code on `claude/p1-pr4b` (bbbbbbb2)"},
+}
+QUEUE = {
+    "1": ("X6 boot", "`claude/x6-runs` @ aaaaaaa1", "running since 2026-11-20 (checked 2026-11-27)"),
+    "2": ("X6 other", "b", "not started, checked 2026-11-20"),
+    "3": ("P1 hte3", "b", "not started"),
+}
 
-## Priority
 
-## In flight
-
-None.
-
-## Open rows
-
-| order | row | status | owner | next step |
-| ---: | --- | --- | --- | --- |
-| 1 | X6 survival | merged #10; open: bootstrap on `claude/x6-runs` @ aaaaaaa1; draft cleverly-tmle #12; results in plans #5 (open) | t | register |
-| 2 | P1 compositions | code on `claude/p1-pr4b` (bbbbbbb2) | t | run |
-
-## Study queue
-
-| # | row / study | branch @ commit | command | budget | reading | status |
-| ---: | --- | --- | --- | --- | --- | --- |
-| 1 | X6 boot | `claude/x6-runs` @ aaaaaaa1 | c | b | r | running since 2026-11-20 (checked 2026-11-27) |
-| 2 | X6 other | b | c | b | r | not started, checked 2026-11-20 |
-| 3 | P1 hte3 | b | c | b | r | not started |
-
-## IDs
-
-Next free: **X9**.
-
-## Log
-
-- 2026-11-27: something.
-"""
+def write_state(root: Path, rows=ROWS) -> None:
+    """The row and queue files the checks read."""
+    for row_id, fields in rows.items():
+        (root / "rows" / row_id).mkdir(parents=True, exist_ok=True)
+        (root / "rows" / row_id / "row.md").write_text(
+            view.dump({k: [v] for k, v in fields.items()}, "## Log\n\n- 2026-11-27: something."), encoding="utf-8")
+    (root / "queue").mkdir(exist_ok=True)
+    for number, (study, branch, status) in QUEUE.items():
+        (root / "queue" / f"{number}.md").write_text(view.dump(
+            {"study": [study], "branch": [branch], "command": ["c"], "budget": ["b"], "reading": ["r"],
+             "status": [status]}), encoding="utf-8")
 
 
 class FakeGitHub:
@@ -129,8 +123,7 @@ class DriftTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        (self.root / "TRACKER.md").write_text(TRACKER, encoding="utf-8")
-        (self.root / "rows" / "X6").mkdir(parents=True)
+        write_state(self.root)
         (self.root / "rows" / "X6" / "progress.md").write_text(
             "Merged #11. Shards on `claude/x6-shard-1`. Runners push to `claude/x6-sd-run-<k>`;\n"
             "the early shards were `claude/x6-a2-shard-1..4`. A template that names no row,\n"
@@ -202,8 +195,7 @@ class DriftTests(unittest.TestCase):
             p["head"]["repo"]["full_name"] = td.TMLE
         return plans, tmle
 
-    def findings(self, tracker=TRACKER):
-        (self.root / "TRACKER.md").write_text(tracker, encoding="utf-8")
+    def findings(self):
         plans, tmle = self.fakes()
         import branches
 
@@ -238,8 +230,8 @@ class DriftTests(unittest.TestCase):
     def test_row_filter_and_keep_list(self):
         (self.root / "tools" / "branch-keep.txt").write_text("cleverly-tmle claude/loose kept\n",
                                                             encoding="utf-8")
-        extra = TRACKER.replace("| 2 | P1 compositions", "| 3 | band-finite-sample wave | x | t | y |\n| 2 | P1 compositions")
-        got = self.findings(extra)
+        write_state(self.root, {"band-finite-sample": {"title": "wave", "status": "x", "owner": "t", "next": "y"}})
+        got = self.findings()
         self.assertNotIn(("unrecorded-branch", "`claude/loose`"), got)
         self.assertIn(("unrecorded-merge", "cleverly-tmle #15"), got)
 
@@ -248,13 +240,13 @@ class DriftTests(unittest.TestCase):
         index.write_text(index.read_text(encoding="utf-8")
                          + "| 2026-11-10 | X6 | earlier parts | #15 | abc1234 |\n", encoding="utf-8")
         self.assertNotIn(("unrecorded-merge", "cleverly-tmle #15"), self.findings())
-        self.assertIn(15, td.tmle_pr_numbers(td.row_text(self.root, TRACKER, "X6")))
+        self.assertIn(15, td.tmle_pr_numbers(td.row_text(self.root, view.render(self.root), "X6")))
 
     def test_queue_running_limit_is_half(self):
         later = (NOW + dt.timedelta(days=2)).date()  # item 1 last checked 2026-11-27: 3 days
-        subjects = {f.subject for f in td.queue_findings(TRACKER, later, 4)}
+        subjects = {f.subject for f in td.queue_findings(view.render(self.root), later, 4)}
         self.assertIn("queue item 1", subjects)
-        self.assertNotIn("queue item 1", {f.subject for f in td.queue_findings(TRACKER, NOW.date(), 4)})
+        self.assertNotIn("queue item 1", {f.subject for f in td.queue_findings(view.render(self.root), NOW.date(), 4)})
 
     def test_parsers(self):
         self.assertEqual(td.tmle_pr_numbers("plans #870, cleverly-tmle #875, (#12), plans PR #3"), {875, 12})

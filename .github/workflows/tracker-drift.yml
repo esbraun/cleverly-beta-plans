@@ -6,7 +6,7 @@ name: tracker-drift
 # Scheduled and manual runs keep one open "TRACKER drift" issue in this repo up to date and close
 # it on the first clean run. Pull request runs only print the report. There is no push trigger: a
 # run makes a few hundred API calls, and GITHUB_TOKEN allows 1,000 an hour for this repo. The rules are in
-# guide/process.md, "Keeping TRACKER current".
+# guide/process.md, "Keeping row files current".
 
 on:
   schedule:

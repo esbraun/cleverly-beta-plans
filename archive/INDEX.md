@@ -5,8 +5,10 @@ tree when it closed; read them with `git show <commit>:<path>` at the commit in 
 (`git ls-tree -r --name-only <commit> | grep -i <id>` lists them). The old TRACKER rows, study
 queue items and log lines are in [tracker-history.md](tracker-history.md).
 
-`tools/plans.py close-row <ID>` adds a line at the top. Dates are the day the row's last
-cleverly-tmle PR merged (UTC).
+This list is frozen at 2026-12-22. `tools/plans.py close-row <ID>` now writes one file per closed row,
+`closed/<date>-<ID>.md`, so rows that close at the same time do not conflict. The whole index is
+`python tools/tracker.py --closed`, or [on the web](https://github.com/esbraun/cleverly-beta-plans/blob/tracker-view/ARCHIVE.md).
+Dates are the day the row's last cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |

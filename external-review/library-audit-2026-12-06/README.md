@@ -405,7 +405,7 @@ Every other copy is still cut and judged.
 - **Models.** The audit thread runs on the review model and effort of the project instructions:
   an audit is a review. Measurement cells over an hour go to a run-only runner under a brief, on
   the runner model, as studies do; shorter cells run in the audit thread.
-- **Start.** Read `README.md`, the row's TRACKER line, its roster entry, sections 1 to 7 here, the
+- **Start.** Read `README.md`, the row's `row.md`, its roster entry, sections 1 to 7 here, the
   X136 to X143 scopes the roster names, the area reports and clean passes of the
   [2026-12-03 scaling review](../scaling-review-2026-12-03/README.md), the
   [2026-11-14 scaling assessment](../scaling-assessment-2026-11-14.md) (its ladders at p = 4 and
@@ -449,7 +449,7 @@ collide.
 
 | finding | goes to |
 | --- | --- |
-| a confirmed blocker or major | a fix-table entry in TRACKER ("Fixes first"), id `<ID>-F<n>` (a finding of an audit row, not an F investigation), ranked by the table's rules; owned by a fix thread, by default the audit thread once its audit phase ends, earlier when the coordinator starts one for a blocker. Its plan, reviews and progress live in `rows/<ID>/fixes/F<n>/` of the still-open audit row. Each fix follows the normal path: a short plan and plan review when not mechanical, implementation review, targeted tests with a regression test or deliberate-mutation witness, the docs-impact step, a study regenerated when the fix moves its result, admin merge on green CI. The PR body states `study moved: none` or `study moved: <study> regenerated in #N`; the release gate reads it ([archived release plan](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/plan.md#1-the-gate) G5) |
+| a confirmed blocker or major | a `fix:` line in `rows/<ID>/row.md` ("Fixes first" in TRACKER.md), id `<ID>-F<n>` (a finding of an audit row, not an F investigation), ranked by the table's rules; owned by a fix thread, by default the audit thread once its audit phase ends, earlier when the coordinator starts one for a blocker. Its plan, reviews and progress live in `rows/<ID>/fixes/F<n>/` of the still-open audit row. Each fix follows the normal path: a short plan and plan review when not mechanical, implementation review, targeted tests with a regression test or deliberate-mutation witness, the docs-impact step, a study regenerated when the fix moves its result, admin merge on green CI. The PR body states `study moved: none` or `study moved: <study> regenerated in #N`; the release gate reads it ([archived release plan](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/plan.md#1-the-gate) G5) |
 | minors and nits | batched into one cleverly-tmle PR per audit row after its majors, same path |
 | a chokepoint inside an X136 to X143 scope | that scaling row's evidence file (section 7) |
 | a new chokepoint outside those scopes | a fix-table entry like any major; a fix that is not exact and small becomes a scaling row under the review procedure, opened through the coordinator |

@@ -458,7 +458,7 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 ## Rows archived after 2026-11-11
 
-Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
+Newest first, to 2026-12-22. Rows closed later each have a file in `archive/closed/`.
 
 ### X272 (closed 2026-12-22)
 
@@ -2000,3 +2000,17 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-12-21: X186 6357 passed.
 - 2026-12-21: X186 base CI green.
 - 2026-12-21: X186 PR #1237.
+
+## TRACKER lines of no open row, moved when the row files replaced it (2026-12-22)
+
+| 1 | X147-F1 | blocker: `treatment_adjustment` naming a column dropped as a duplicate empties the treatment model; biased estimate reads `supported` (`findings/X147-F1.md`) | fix merged with a regression witness | none |
+| 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
+| 9f | X163-F10 | major: LTMLE with its default learners does not finish in 5 h at 100k x 100, and nothing states the cost before the fit ([finding](external-review/library-audit-2026-12-06/findings/X163-F10.md)). Owner: X138 | cost statement before the fit naming a cheaper option (or a cheaper validated default), longitudinal guide cost note, merged | none |
+| 9h | X157-F7 | major: guard refuses parallel IPSI. Owner: X157 | IPSI and SDR shares refit with a fixed fold term; audit cell 3.4x to 1.80-1.97x; fixed (cleverly-tmle #1149; X157 archived, `archive/INDEX.md`) | none |
+| 1j | X167-F1 | blocker: a Deep LTMLE fit (`LTMLE(joint_learner=TDTransformer())`) pads every token to the baseline width in float64 and copies the panel whole several times: about 120 designs above the input, 0.39 GB per 1,000 units (about 39 GB at R0), about 540 designs at `n_jobs=4`; the memory guard has no joint term ([finding](external-review/library-audit-2026-12-06/findings/X167-F1.md)). Owner: X167 thread | compact token storage with padded batches built on demand (inputs bit-identical), guard joint term within 1-2x of measured, R0/R1/`n_jobs=4` under 8 designs and 3 GB, fixed (cleverly-tmle #1141; plan archived with X167, `archive/INDEX.md`) | none |
+| 1l | X153-F1 | blocker: default greedy C-TMLE caches every candidate's propensity; 12.2 GB at R0 at 2.4% of its fits ([finding](external-review/library-audit-2026-12-06/findings/X153-F1.md)). Owner: X153 | cache eviction and lazy fold scoring, fixed (cleverly-tmle #1165; R0 greedy 1.35 GB flat at 30 min) | none |
+| 9x | X153-F2, F8 | major: default greedy C-TMLE about 20 h at R0 with no cost statement; a selector path keeps every candidate's arrays, 3.1 GB at R0 ([F2](external-review/library-audit-2026-12-06/findings/X153-F2.md), [F8](external-review/library-audit-2026-12-06/findings/X153-F8.md)). Owner: X153 | count-based CostWarning before the search (fires at R0 with 1,579,750 fits) and slim path with rebuilt selection (R0 ordered 11.43 to 2.65 GB, same estimate), fixed (cleverly-tmle #1171; minors F3-F7 #1170) | X153-F1 |
+- 2026-12-19: Queued X187–X247 (170–230) for EFA-003–013 and EFA-015–064. No study launched. X193 retained trial figures and attribution. X221 extended to both weighted hazard routes. X237 gained independently recounted 25-variable confirmation.
+- 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
+- 2026-12-20: Queued X281–X308 (264–291) for EFA-098–125 (lines merged for the byte budget). X221 covers four survival rows; X216 covers learned density (EFA-033).
+- 2026-12-20: Queued X309 (293) for EFA-126.

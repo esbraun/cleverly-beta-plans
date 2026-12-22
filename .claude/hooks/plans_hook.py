@@ -13,7 +13,7 @@ Three events, one script (``run.sh <event>`` calls it):
     When the session changed the plans repo, runs the checker and, if a finding touches a changed
     path, asks Claude to fix it before ending the turn. Otherwise, if plans changes are uncommitted
     or unpushed, asks Claude to land them through a plans PR (``guide/process.md``, "Keeping
-    TRACKER current"); the ``tracker-drift`` workflow catches what a session leaves anyway.
+    row files current"); the ``tracker-drift`` workflow catches what a session leaves anyway.
 
 A hook is a guard, not a boundary: a shell command can still write a file. The ``plans-check``
 CI job is the backstop. Every unexpected error exits 0, so a broken hook never blocks work.
@@ -44,6 +44,7 @@ def read_input() -> dict:
 
 def session_start() -> int:
     import plans_check
+    import tracker
 
     try:
         git("fetch", "-q", "origin", "main", timeout=20)
@@ -52,20 +53,18 @@ def session_start() -> int:
         behind = "unknown"
     findings = plans_check.run(ROOT)
     errors = [f for f in findings if f.level == "error"]
-    tracker = (ROOT / "TRACKER.md").read_text(encoding="utf-8") if (ROOT / "TRACKER.md").exists() else ""
-    ids = next((line for line in tracker.splitlines() if line.startswith("Next free:")), "")
     note = [
         f"The cleverly plans repo is checked out at {ROOT}.",
-        "Its entry point is README.md, then TRACKER.md; the working rules are in guide/.",
+        "Its entry point is README.md; `python tools/tracker.py` prints the open work; the rules are in guide/.",
     ]
     if behind not in ("0", "unknown"):
         note.append(f"This checkout is {behind} commit(s) behind plans main; pull before reading it.")
     note.append(f"plans-check on this checkout: {len(errors)} error(s).")
     note.append("Before working on a row, read the open \"TRACKER drift\" issue in esbraun/cleverly-beta-plans "
-                "and fix what it lists for that row; land every TRACKER or row-file change through a plans "
-                "PR before going idle (guide/process.md, \"Keeping TRACKER current\").")
-    if ids:
-        note.append(ids.split(". ")[0] + ".")
+                "and fix what it lists for that row; land every row-file change through a plans "
+                "PR before going idle (guide/process.md, \"Keeping row files current\").")
+    note.append("Next free IDs: " + ", ".join(tracker.next_ids(ROOT).values())
+                + " (`python tools/plans.py new-row` takes one).")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                              "additionalContext": " ".join(note)}}))
     return 0
@@ -75,6 +74,7 @@ def pre_write() -> int:
     import datetime as dt
 
     import plans_check
+    import tracker
 
     data = read_input()
     tool_input = data.get("tool_input") or {}
@@ -91,19 +91,18 @@ def pre_write() -> int:
     if path.exists():
         return 0  # edits of existing files are judged by the checker at the end of the turn
     parts = rel.parts
-    tracker = (ROOT / "TRACKER.md").read_text(encoding="utf-8") if (ROOT / "TRACKER.md").exists() else ""
-    open_ids = plans_check.open_row_ids(tracker)
+    open_ids = tracker.open_ids(ROOT)
     reason = None
     if len(parts) == 1:
         finding = plans_check.root_name_allowed(parts[0], open_ids, dt.date.today())
         reason = finding.message if finding else None
     elif parts[0] == "archive":
-        reason = ("archive/ holds only INDEX.md and tracker-history.md; close a row with "
+        reason = ("archive/ is written by the tools; close a row with "
                   "`python tools/plans.py close-row <ID>`")
     elif parts[0] == "rows" and len(parts) == 2:
         reason = "rows/ holds one folder per open row, rows/<ID>/, and no loose files"
     elif parts[0] == "rows" and parts[1] not in open_ids:
-        reason = (f"rows/{parts[1]}/ has no open TRACKER row; open it with "
+        reason = (f"rows/{parts[1]}/ has no row.md, so it is not an open row; open it with "
                   f"`python tools/plans.py new-row {parts[1]} --title ...` first")
     elif parts[0] not in plans_check.ROOT_DIRS and not (ROOT / parts[0]).exists():
         finding = plans_check.root_name_allowed(parts[0] + "/", open_ids, dt.date.today())
@@ -161,7 +160,7 @@ def stop() -> int:
             print(json.dumps({"decision": "block", "reason": (
                 f"The plans checkout at {ROOT} has {unlanded}. Another session sees only what is merged: "
                 "commit, push, open the plans PR and merge it once plans-check is green "
-                "(guide/process.md, 'Keeping TRACKER current'), or say why it must wait.")}))
+                "(guide/process.md, 'Keeping row files current'), or say why it must wait.")}))
         return 0
     lines = "; ".join(f"{f.path}: {f.message}" for f in findings[:8])
     print(json.dumps({"decision": "block", "reason": (

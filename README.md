@@ -17,8 +17,8 @@ and GitHub are the final word on state.
 2. Read [guide/rules.md](guide/rules.md), the standing rules.
 3. With no coordinator, check for an open `Red main` issue in cleverly-tmle, which comes before other
    work ([guide/process.md](guide/process.md#runs-on-main)).
-4. Read the parts of `TRACKER.md` your task needs: a row thread reads its row's line, its Study
-   queue items and the IDs line; the coordinator reads everything but the log.
+4. Read the open work: a row thread runs `python tools/tracker.py <ID>` for its row and queue items;
+   the coordinator reads [TRACKER.md](TRACKER.md) and runs `python tools/tracker.py`.
 5. Open the guide file your task needs (table below), and your row's files, by section when they
    are long ([guide/process.md](guide/process.md#reading-context)).
 6. In cleverly-tmle, build the venv ([guide/environment.md](guide/environment.md#cloud-sessions)).
@@ -35,7 +35,7 @@ their step does not use.
 | question | file |
 | --- | --- |
 | What are the standing rules? Which model and effort for this step? | [guide/rules.md](guide/rules.md) |
-| What is open, who owns it, what is next, in what order? | [TRACKER.md](TRACKER.md) |
+| What is open, who owns it, what is next, in what order? | [TRACKER.md](TRACKER.md) (priorities) and `python tools/tracker.py` (rows, [web copy](https://github.com/esbraun/cleverly-beta-plans/blob/tracker-view/TRACKER.md)) |
 | How does a row move from plan to merge? Who does what? How do I close a row? | [guide/process.md](guide/process.md) |
 | How do I design, review, brief, run or read a study? What do I do with a red cell? | [guide/studies.md](guide/studies.md) |
 | Where should Python studies run? How do I use the Google VM fallback? | [Placement](guide/studies.md#where-a-study-runs) and [VM instructions](guide/study-vm.md) |
@@ -45,42 +45,40 @@ their step does not use.
 | What did Eric decide about X? | [guide/decisions.md](guide/decisions.md) |
 | How do I keep token use down? What is on trial? | [guide/tokens.md](guide/tokens.md) |
 | What is the spec of an open roadmap item? | cleverly-tmle `docs/roadmap.md` |
-| What happened to a finished row, and where are its files? | [archive/INDEX.md](archive/INDEX.md) |
+| What happened to a finished row, and where are its files? | `python tools/tracker.py --closed` |
 | What did an external reviewer find? | [external-review/](external-review/README.md) |
 
 ## Layout
 
 ```text
 README.md            this page
-TRACKER.md           open work only
+TRACKER.md           priorities, and how to see and change the open work
 guide/               the working rules, one topic per file
-rows/<ID>/           plan, reviews, progress, briefs and sources of a row
-handoffs/            TEMPLATE.md and handoffs of open threads
-archive/             INDEX.md (finished rows, newest first) and tracker-history.md
+rows/<ID>/           row.md (the row's state and log), plan, reviews, progress, briefs and sources of a row
+handoffs/            TEMPLATE.md, handoffs of open threads, batches/<letter>.md
+queue/<n>.md         one item of the local Study queue
+archive/             closed/<date>-<ID>.md, one per closed row; INDEX.md and tracker-history.md
+                     (rows closed before 2026-12-22)
 external-review/     whole-library reviews from outside the project and their triage
-tools/               plans_check.py (layout checker), plans.py (new-row, close-row),
+tools/               tracker.py (prints the open and closed rows),
+                     plans_check.py (layout checker), plans.py (new-row, renumber, close-row),
                      branches.py and branch-keep.txt (weekly stale-branch cleanup),
                      scratch.py (weekly leftover-scratch sweep),
-                     tracker_drift.py (TRACKER against git and GitHub, every three hours)
+                     tracker_drift.py (row files against git and GitHub, every three hours)
                      wait_run.py (a runner's hour-long blocking check)
 .claude/             Claude Code hooks that run the checker during a session
 cloud-setup.sh       the cloud environment's setup script
 ```
-
-Rows open before 2026-11-11 keep their files at the root until they close: the `X91-*` files,
-`x91-d-stall/`, a `separable-fallback/` folder if the separable thread adds one. `tools/plans_check.py`
-lists them and accepts no new ones.
 
 ## Keeping this repo in order
 
 These rules are enforced: `tools/plans_check.py` runs in the `plans-check` CI job on every PR, in
 the session hooks, and in a weekly hygiene check.
 
-- New row files go in `rows/<ID>/` (`python tools/plans.py new-row <ID>`), never at the root.
-- The PR that finishes a row closes it: `python tools/plans.py close-row <ID>` moves its TRACKER
-  row and log lines to the archive, adds its `archive/INDEX.md` line and deletes its files.
-- `TRACKER.md` holds open work only. A row's status and next step show the current state; history
-  goes in the log.
+- A row's state, claim and log are in `rows/<ID>/row.md`, never in a shared file, so PRs on
+  different rows do not conflict ([row files](guide/process.md#row-files)).
+- `python tools/plans.py new-row X --title "..."` opens a row; its other files join that folder.
+- The PR that finishes a row closes it: `python tools/plans.py close-row <ID>`.
 - Every change lands through a plans PR, merged by its author once `plans-check` is green.
-- The `tracker-drift` workflow lists where TRACKER fell behind git in an open "TRACKER drift"
-  issue; the rules it checks are in [guide/process.md](guide/process.md#keeping-tracker-current).
+- The `tracker-drift` workflow lists where row files fell behind git in an open "TRACKER drift"
+  issue; the rules it checks are in [guide/process.md](guide/process.md#keeping-row-files-current).
