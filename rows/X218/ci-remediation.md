@@ -21,3 +21,9 @@ Run focused before and after checks. Repeat independent implementation review on
 - d4808a3e535 and 90669682cfb restore override behavior and document the provenance limit. On the broken code the two new tests and restored W1 control failed. 84 density cases across the three modules above plus test_influence_gateaux_longitudinal_mtp.py passed after the fix. The pre-fix study design control and density_reconstruction, density, density_bins_consistency and density_long_design modules passed all 232 tests. Six Liblinear convergence warnings. No study regeneration.
 - 0d2feb1f2b7 keeps both original assertions. With a 12-second second-worker delay all 18 calls originally ran on one worker. After the fix both loky workers ran with the requested count of 3. The forced serialization control failed after 30.23 seconds as expected. All three focused cases and all 53 module tests passed.
 - Independent review in ci-review.md passed. Ruff lint and formatting, mypy on 367 files, prose, docs impact and strict site build passed.
+
+- The additional 14 modules that use exact_bins passed 583 tests. Final archive and clean installs passed after the grid correction.
+
+## Fresh worker size
+
+Job 157666800227 also failed test_the_worker_base_is_at_least_a_fresh_worker on Linux Python 3.13, 381984768 bytes against the 335544320-byte base. Independent Windows probes reproduced reuse of already busy workers. Commit dfc67c7f42a uses the existing _pool_pids(2) shutdown and rendezvous to get two fresh workers and read resident size for each after import. Both original inequalities and the transient peak tests are unchanged. Windows ran 14 cases and skipped four Linux checks. Verify real /proc measurements in full CI.
