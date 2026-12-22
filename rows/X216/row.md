@@ -2,9 +2,9 @@
 order: 199
 priority: S1
 title: [Shift and cap](scope.md)
-status: S1 EFA-033 post-sync checks
+status: S1 EFA-033 PR #1256
 owner: audit/x216
-next: Verify the combined tests and docs.
+next: Monitor #1256.
 ---
 
 ## Log
