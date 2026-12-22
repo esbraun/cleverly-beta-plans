@@ -117,8 +117,8 @@ the file carries no "Rev N changes" sections, struck-out text or superseded para
 - Pull before editing. Keep commits small. Edit only your own row's lines, and add to your own
   section rather than a shared spot, so parallel PRs do not conflict.
 - New row files go in `rows/<ID>/` (`python tools/plans.py new-row <ID>` makes it).
-- A TRACKER row's status and next step show the current state. History goes in the log, one dated
-  line per event.
+- A TRACKER row's status and next step show the current state. History goes in the log: one dated
+  line for a claim, a decision, a merge or a close. Smaller steps go in `progress.md`.
 
 ### Where a fact goes
 

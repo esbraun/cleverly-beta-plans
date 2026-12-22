@@ -371,7 +371,7 @@ draws or candidates are user choices, not fixes.
 | peak memory above the input on any ladder fit | > 8 copies of the largest design (X, the widest history design or the pooled stack); or > 3 GB at R0/R1; or a ladder extrapolation > 8 GB at n = 1M, p = 100 | out of memory or > 12 GB at R0 or R1 |
 | growth of library code with n, where the algorithm is linear | fitted exponent > 1.3 | |
 | growth of library code with p (learner excluded) | fitted exponent > 1.5 | |
-| a diagnostic or sensitivity analysis with no refit | > max(60 s, 0.5 x the fit's wall time) | > 30 min |
+| a diagnostic or sensitivity analysis with no refit (Eric's exceptions: plug-in nu² bounds use 1.0 x the fit; the learner history check may take 3 to 4 x when it prints its bound first and names how to skip it) | > max(60 s, 0.5 x the fit's wall time) | > 30 min |
 | an analysis with refits | per-refit cost > 1.3 x the fit's cost, or refits differ from `planned_refits` | |
 | a plot from a fitted result | > 30 s or > 1 GB, or a silent refit | > 10 min |
 | guards | a guard that lets a fit die, or refuses a fit that completes in 15 GB with an explicit `max_memory_bytes` | |
