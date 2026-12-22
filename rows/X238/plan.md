@@ -1,6 +1,6 @@
 # X238 plan: qualify clustered intervals for a population of clusters
 
-Rev 2, 2026-12-22
+Rev 3, 2026-12-22
 
 Code is cited at cleverly-tmle main `4940e26b`. The finding is EFA-055 ([scope](scope.md)).
 
@@ -34,7 +34,8 @@ experimental.
 | 60 equal clusters of 42 | T12 | 3% respond, effect .60 | .931 (.008) | 15.2%, .697 |
 
 Pilot 2 adds stacked cross-fitted TMLE (`T11.stacked`) on the EFA-055 design. It fails too.
-[Pilot 3](pilot/extend.txt) extends the cells that pilot 2 left unsettled or did not run.
+[Pilot 3](pilot/extend.txt) extends the cells that pilot 2 left unsettled or did not run, and a
+[6,000-draw run](pilot/un26.txt) settles the EFA-055 design: `ate` .898, `ey1` .879.
 
 ## 1. Scope
 
@@ -128,19 +129,19 @@ practically the cluster count. With 26 clusters assigned whole it is 13, and `p*
 | `src/cleverly/_support.py:289` | add `_cluster_condition(key, kind)`: the text when `key.dependence` is `"clustered"`, `"t"` or `"below_floor"` and `kind != "point"`, for every engine |
 | `src/cleverly/_support.py:3774-3800` | `support_for` appends it after the outcome condition and before the rate sentence, on supported and experimental records. It is never a reason for the experimental label |
 | `src/cleverly/_support.py:409-440` | `_combine` compares records with the cluster text removed, as it does for the rate sentence, so a point-only and an interval record of one row still combine as supported |
-| `src/cleverly/_support.py:380-387` | `combine_support` restores the text when the new estimate has an interval, its row is clustered and its parents were point-only |
+| `src/cleverly/_support.py:380-387` | `combine_support` restores the text when the new estimate has an interval, its row is clustered and its parents were point-only. The text joins the returned record's `reason`, before the rate sentence. It never enters the local `reasons` list, whose entries make a record experimental |
 | `src/cleverly/effect_curves.py:1278-1292` | `_score_support` takes whether the fit is clustered and adds the text: `score_assessment` builds its record outside `support_for`. The implementer checks `targeting_curves` and every other `Support(` constructor that a clustered fit reaches |
-| `src/cleverly/inference/cluster.py` | `EffectiveClusters.sampled`, the `J` of section 2, computed in `_effective_on` from the codes and arms it already holds. `absent_cluster_share(n_clusters, level=0.05)`, which refuses `J < 1` and a level outside (0, 1) |
-| `src/cleverly/inference/influence.py:2054` | `ParameterEstimate.sampled_clusters: int \| None`, stored where `effective_clusters` is (`estimators/tmle.py:11401`, `longitudinal/estimator.py:5930`). A derived estimate takes the smallest of its inputs. `None` prints the condition without a number |
+| `src/cleverly/inference/cluster.py` | `sampled_clusters(cluster, weights, rows, arms)`, the `J` of section 2, separate from the Kish record: `fit_effective_clusters` takes the smallest value over every arm and stratum, which is not one estimate's count. `absent_cluster_share(n_clusters, level=0.05)`, which refuses `J < 1` and a level outside (0, 1) |
+| `src/cleverly/inference/influence.py:775-812`, `:2054` | `ClusterReference` calls the helper for each estimate, with that estimate's stratum rows (`_rows(name)`) and the arms it reads: one for `ey1` or `ey0`, two for a pairwise contrast, all for a natural-course or working-model estimate, none for a continuous treatment, and the follow indicators (`_follow_arms`) for a regimen. `ParameterEstimate.sampled_clusters: int \| None` holds it. A derived estimate takes the smallest of its inputs. `None` prints the condition without a number |
 | `src/cleverly/_summary/_estimates.py:409-452`, `_summary/vocabulary.py` | a note `cluster_population`, separate from `outcome_assumption`, grouped by `sampled_clusters` |
-| `src/cleverly/inference/_summaries.py:211-249` | the marks become short enough that the confidence interval stays in a repr with both conditions: "binary only" and "clusters: see note" |
+| `src/cleverly/inference/_summaries.py:211-249` | the marks become "binary only", "rare costs" and "see cluster note", and these condition marks are dropped before the interval is. The `experimental` mark is never dropped. The condition stays in `support.reason` and the summary |
 | `src/cleverly/inference/_summaries.py:555`, `:687`, `sensitivity/_summaries.py:1012` | the band, bootstrap and E-value summaries print the cluster text under `cluster_population`, not `outcome_assumption` |
 | `src/cleverly/_summary/_estimates.py:133` | `additional_support_reason` strips the text only where the estimates note carries it |
 | `src/cleverly/estimators/tmle.py:851` | keeps `outcome_conditions`, so no Python warning is added |
 | exported rows, rebuilt reasons, assessment, simulation and plots (the callers that review 1 marks "right") | read `support_conditions` |
 | `src/cleverly/_support_rows.py:2912` | `MEASURED_LIMITS` for `T11.in_sample`, `T11.stacked` and `T12`, from the committed study: every rare-cell coverage, and that 13 clusters are not cleared |
 | `src/cleverly/_support_rows.py:8888` | `EXEMPT_STUDIES` entry: the study qualifies rows and licenses none |
-| `tests/studies/evidence/support_dispositions.py:53,1497,1574`, `red_cells.py` | `ROW_STUDY` maps a study to one or more studies, here `clustered-few-cluster-tmle` and `clustered-in-sample-tmle`. Each red gets a `DISPOSITIONS` entry, "supported with a stated limit", and the owner joins `LIMIT_OWNERS` and `red_cells.OWNERS` |
+| `tests/studies/evidence/support_dispositions.py:53,1497,1574`, `red_cells.py`, `tests/unit/test_support_dispositions.py:380,440` | `ROW_STUDY` maps a study to one or more studies, here `clustered-few-cluster-tmle` and `clustered-in-sample-tmle`, and the test reads it so. Each red gets a `DISPOSITIONS` entry, "supported with a stated limit", and the owner joins `LIMIT_OWNERS` and `red_cells.OWNERS`. A red cell that matches no support row (the 104 unequal cells) is exempt from the disposition rule by a named reason, and stays in the owner ledger |
 
 Condition text:
 
@@ -153,20 +154,27 @@ Note text (26 clusters, treatment assigned by row):
 > ate: this interval describes a population of clusters from 26 sampled ones. A kind of cluster that
 > makes up 10.9% of the clusters in the population is absent from 1 in 20 such samples. This is not a
 > safe limit. A more common kind can be drawn too few times, and the interval can still miss too
-> often: in simulations where 10% of clusters responded, 95% intervals covered as little as {X}%.
-> More rows in the same clusters do not help.
+> often: in simulations where 10% of clusters responded, 95% intervals covered as little as {X}%
+> (26 clusters of unequal size). More rows in the same clusters do not help.
 
-`{X}` is the lowest `ate` coverage of a supported rare cell in the committed study, and a test reads it
-from the artifact. With treatment assigned by cluster the note says "from 13 sampled clusters in the
-smaller treatment group".
+`{X}` is the lowest coverage over `ate` and `ey1` of every issued interval in the rare cells of the
+committed study, whatever its label. A test reads the value and its design from the artifact. With
+treatment assigned by cluster the note says "from 13 sampled clusters in the smaller treatment group",
+for one arm "from 32 sampled clusters in that treatment group", and for a regimen "from 13 sampled
+clusters that follow the regimen".
 
 **No Python warning.** `BOUNDS_ASSUMPTION` is the precedent: a standing assumption stays silent
 (`estimators/tmle.py:852`), and nothing the user does would clear this one.
 
-**Switching the label rule.** If Eric chooses the size gate, it is one more design option beside
-`CLUSTER_SIZE` and `CLUSTER_COUNT`: the mean rows per positive-mass cluster, with a `CLUSTER_ROWS` limit
-of 18 on the in-sample rows, a range reason and the recomputing test in `test_cluster_limits.py`. The
-condition, the note, the study and its gates stay as they are.
+**Switching the label rule.** If Eric chooses the size gate, one design option is added beside
+`CLUSTER_SIZE` and `CLUSTER_COUNT`: the rows of the largest positive-mass cluster, with a
+`CLUSTER_ROWS` limit of 18 on `T11.in_sample`, `T11.stacked` and `T12`, the largest cluster their
+licensing cells drew. `test_cluster_limits.py` recomputes it. The card names a mean of 18 rows, and this
+reading is stricter, so it is confirmed with Eric if he picks that option. The switch also changes the
+labels of every study cell to experimental, so the dispositions become "experimental", the supported
+counts in `composition.csv` and the row limits change, and tests that pin a supported label above
+18 rows move. The condition, the note with `{X}`, the study's laws, gates and replications do not
+change. The switch costs no rerun: labels are recomputed from the design.
 
 ## 4. Tests
 
@@ -179,19 +187,23 @@ New `tests/unit/test_cluster_population.py`, plus updates to the pinned texts in
   `_cluster_condition` patched to return nothing.
 - **Combinations.** For every clustered row, a point-only and an interval record combine as supported
   and keep the text once, and a derived interval of point-only parents carries it. One mutation removes
-  each step, and the test fails on it.
+  each step, and the test fails on it. The derived record's label, row, evidence and limits equal those of
+  `4940e26b` on every clustered row with a derived kind.
 - **Entry points.** A walk over the public estimators and functions that accept clusters
   (`score_assessment` and `targeting_curves` included) finds the condition on every clustered interval.
 - **No outcome reading.** A sample with no responsive cluster and one with some carry the same
   condition and note.
 - **The count.** 26 clusters with 6 at zero weight read 20. Strata of 10 and 30 read 10 and 30, each on
-  its own estimate. 26 clusters assigned whole read 13. A regimen few clusters follow reads those.
+  its own estimate, and 40 on the pooled one. With 8 clusters treated whole and 32 control, `ey1` and
+  `ate` read 8 and `ey0` reads 32. A pairwise contrast of three arms ignores the third. A regimen
+  few clusters follow reads those.
 - **The number.** `absent_cluster_share` against `(1-p)^J = level` and against simulated absence. The
   note always holds "This is not a safe limit".
 - **Surfaces.** One fit each for in-sample, stacked, fold-evaluated and `LTMLE`: the condition appears
   once in the summary, exported row, assessment, interval plot and E-value, and again after a derived
   contrast, a save and load, a cluster bootstrap and a retarget. With a binary outcome both
-  conditions show once, under their own notes, and the repr keeps its interval.
+  conditions show once, under their own notes. The repr keeps its interval in the binary, unbounded continuous,
+  experimental and stratum-named cases.
 - **Distinct checks.** Treatment assigned by cluster, one arm in few clusters, and one dominant cluster
   each give the label and reason they give on `4940e26b`, with the condition beside them.
 - **Silence control.** With `_cluster_condition` patched, the EFA-055 fit is supported and says nothing,
@@ -237,25 +249,32 @@ reading holds only if
 
 - coverage among draws with fewer responsive clusters than expected (`J × p`) is below coverage among
   the other draws, with disjoint exact 99% intervals, and the other draws reach .95,
+- the upper end of the cell's 99% SE-ratio interval is at least 1, so a standard error that is too small
+  is a defect suspect and not this shortfall,
+- the coverage is not below the pilots' 99% predictive interval in the table, so a red far deeper than
+  predicted is a suspect (a .005 chance per cell when nothing is wrong, about .05 over the red cells),
 - the bias clause and both control clauses pass on the same cell, and
 - the common and constant cells of the same sizes, count and splitting pass.
+
+The design test applies the reading to a simulation with every standard error multiplied by .9, at 26
+equal and 52 unequal clusters. Without the SE clause the reading holds there. With it, it must fail.
 
 A cell marked "not predictable" takes the same reading if it is red. Any other red, a rare cell marked
 "green" included, is a defect suspect, and nothing is registered until it is diagnosed. No cell is
 re-sized, dropped or relabelled after a verdict.
 
-Predictions pool every draw of pilots 2 and 3 and the split pilot, with the pilot's own error counted (a beta predictive draw).
+Predictions pool every draw of the same law over all the pilots, with the pilot's own error counted (a beta predictive draw).
 A cell is "red" below a .10 chance of passing, "green" above .95, and otherwise "not predictable".
 
-| rare cell | draws | `ate` coverage, chance to pass | `ey1` coverage, chance to pass | declared |
+| rare cell | draws | `ate`: coverage, chance to pass, predictive interval | `ey1`: the same | declared |
 | --- | --- | --- | --- | --- |
-| 26 unequal, in-sample | 2,000 | .901, .17 | .880, .00 | `ate` not predictable, `ey1` red |
-| 26 unequal, stacked | 2,000 | .886, .00 | .866, .00 | both red |
-| 26 equal, in-sample | 5,000 | .915, .92 | .899, .05 | `ate` not predictable, `ey1` red |
-| 26 equal, stacked | 2,000 | .910, .59 | .897, .06 | `ate` not predictable, `ey1` red |
-| 52 unequal | 2,000 | .897, .07 | .890, .01 | both red |
+| 26 unequal, in-sample | 9,000 and 8,000 | .897, .01, .886 to .908 | .879, .00, .866 to .892 | both red |
+| 26 unequal, stacked | 2,000 | .886, .00, .864 to .904 | .866, .00, .844 to .886 | both red |
+| 26 equal, in-sample | 5,000 | .915, .92, .902 to .927 | .899, .05, .886 to .912 | `ate` not predictable, `ey1` red |
+| 26 equal, stacked | 2,000 | .910, .59, .890 to .926 | .897, .06, .876 to .915 | `ate` not predictable, `ey1` red |
+| 52 unequal | 2,000 | .897, .07, .877 to .915 | .890, .01, .869 to .908 | both red |
 | 52 equal | 1,000 | .938, 1.00 | .931, .99 | both green |
-| 104 unequal | 6,000 | .924, 1.00 | .914, .92 | `ate` green, `ey1` not predictable |
+| 104 unequal | 6,000 | .924, 1.00 | .914, .92, .902 to .926 | `ate` green, `ey1` not predictable |
 | 104 equal, with the band | 5,000 | .943, 1.00 | .936, 1.00 | both green |
 
 The [split pilot](pilot/split.txt) checks that the declared reading can hold: over five rare designs
@@ -276,11 +295,13 @@ the row limits say so.
 **Replications.** 10,000 per draw cell, and 20,000 for the three at 104 equal clusters, where the band is
 gated. A positive passes the coverage gate at 9,078 hits of 10,000, or 18,110 of 20,000.
 
-**Pass probability.** Outside the red and not-predictable cells, the misses over every gated positive
-and control sum to at most .06 at the pilot readings, so those cells all pass with probability at
-least .94. The largest term is the band of `ey0` at 104 equal clusters of the constant type (.043). At
-an SE ratio of 1 and coverage .95 the sum is below .001. With the declared shortfall the chance that
-every cell is green is 0. The design test recomputes these numbers from the committed pilots
+**Pass probability.** Over every cell declared green, rare ones included, the misses of the coverage
+gate, the band and the control ceiling sum to .055 at the pilot readings, so those cells all pass
+with probability at least .94. The largest term is the band of `ey0` at 104 equal clusters of the
+constant type (.043). At an SE ratio of 1 and coverage .95 the sum is below .001. With the declared
+shortfall the chance that every cell is green is 0. The bias clause and the paired IID ratio are far
+from their limits (largest bias .08 SD against .25, largest ratio .51 against .80), and the design test
+computes both. It recomputes every number here from the committed pilots
 ([the script](pilot/predict.py)).
 
 **Budget.** 270,000 fits, 60,000 of them cross-fitted. Pilot 3 ran 25,000 fits in 362 s on 4 cores,
