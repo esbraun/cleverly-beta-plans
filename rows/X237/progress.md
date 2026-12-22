@@ -13,17 +13,18 @@
   `canonical_in_sample_design_width.py`, `in_sample_design_width_properties.py`, `_pilot.py`,
   `tests/unit/test_in_sample_design_width_design.py`). How it differs from section 5 of the plan is
   [below](#the-study-against-section-5).
-- **Next steps, in order:** the design review, the
-  declaration commit, the [run](run-brief.md), the reading; then the docs, whose main text is drafted on the branch; the PR.
+- **Design review:** [first review and its remediation](design-review.md), all findings fixed. The second is next.
+- **Next steps, in order:** the second design review, the declaration commit, the [run](run-brief.md), the reading; then the
+  docs, whose main text is drafted on the branch; the PR.
 - **Moved labels:** [moved-labels.md](moved-labels.md), for the reviewer.
 - **Differences from the plan's text:** the learned-rule sentence names its studied design ("at most 6 columns on at least
   2,000 rows"). The advice is in the reason and in the summary note, in the same words.
-- **The 3-on-40 pair** of `T11.in_sample` and `T12` rests on cell 19 of the new study. Its design test must
-  recompute the pair, and the pair goes if the cell fails. The PR waits for it.
+- **The 3-on-40 pair** of `T11.in_sample` and `T12` rests on `whole_40`, which reads `T11.in_sample`, and `whole_80`, which
+  reads `T12`. The pair goes from a row whose cell fails. The PR waits for both.
 - **Count differs from the plan's words** where the plan counted a fitted model's columns: products and powers of arm
   indicators, and all but one spline basis of an indicator, are left out because they are zero or repeats (review F7).
 - **Open decisions:** none. Eric chose .02 on 2026-12-22.
-- **Hold:** no cleverly-tmle PR until the coordinator says that the 0.2.12 freeze is over.
+- **Hold:** none. The 0.2.12 freeze is over, and main at `fb3f84be` is merged into the branch (2026-12-22).
 - **Stop rule:** if a registered cell moves label and section 4 does not name it, revise the plan. Never raise the limit.
 - **Overlap:** X238 also edits `support_for` and the reason texts. Whichever lands second merges main.
 - **Useful scripts:** `pilot/pilot5.py` to `pilot7.py` (coverage at the limits), `pilot/review4/spline.py` and
@@ -40,6 +41,9 @@ Each change was made before the declaration and keeps every threshold.
 - **Cell 11** has 31 columns, not 30: 31 is the widest that keeps 99.5% of draws inside the limit.
 - **Shares** are read by the lower end of their exact 99% interval against .99, which is stricter than the observed share.
 - **Learners** are unpenalized (`GLM`), not scikit-learn's penalized default: the harder case for the formula.
-- **Replications** are 20,000 a cell at the limit and 8,000 for each control, not 8,000 and 10,400. In the pilot (4,000 draws a
-  design, 2,000 at 8,000 rows) the SE ratios of the 21 gated cells run from .963 to 1.030, a real spread. At 8,000 the pooled rule gives
-  the whole study a pass probability of .69, at 16,000 .89, at 20,000 .91.
+- **Added** `whole_80`, the 3-column design on 80 whole-treated clusters, because every `whole_40` fit reads `T11.in_sample`.
+- **Arm means** of every design at a limit are reported from the same fits (family `arm_means`).
+- **Replications** are 20,000 a cell at the limit and 8,000 for each control, not 8,000 and 10,400. The SE ratios of the 22
+  gated cells run from .974 to 1.022 in the pilot (4,000 draws a design, 12,000 for the six closest to a margin, 2,000 for
+  `confounded_8k`). At 20,000 the pooled rule gives the whole study a pass probability of .983, and the product of each
+  cell's own predictive chance is .992. At 8,000 the pooled rule gives .915.
