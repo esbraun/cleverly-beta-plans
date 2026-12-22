@@ -7,7 +7,7 @@ Each row's scope is `rows/<ID>/scope.md`.
 | batch | area | rows | shared files and order | owner | status |
 | --- | --- | --- | --- | --- | --- |
 | A | Dose and simultaneous bands | X204, X205, X206, X270, X272 | none | none | free |
-| B | Support reasons and derived labels | X214, X215, X225, X227, X233, X284, X302, X305 | `_support.py`, `_inference_status.py` | none | free |
+| B | Support reasons and derived labels | X214, X215, X225, X227, X233, X284, X302, X305 | `_support.py`, `_inference_status.py` | Claude batch B thread, 2026-12-22 | plan; cleverly-tmle branch `claude/project-thread-6fas3o`, built on `claude/x151-f18-pr`, which merges first |
 | C | Support rows and their caveats | X211, X212, X222, X223, X232, X234, X235, X243 | `_support_rows.py`, `support_dispositions.py`, which S1 rows also edit: sync first | none | free |
 | D | Refusals and input checks | X196, X197, X247, X251, X252, X253, X300, X303 | none | none | free |
 | E | Available methods and the study API | X248, X249, X254, X256, X277, X278, X279, X280 | `study.py` | none | free |
