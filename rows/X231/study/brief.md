@@ -35,7 +35,7 @@ Start every later command block with `source ~/x231.env`. Then check, in `$TMLE`
 - `git status --short` is empty, and `git rev-parse HEAD @{u}` prints the commit above twice;
 - `.venv/bin/python -c "import cleverly; print(cleverly.__file__)"` prints a path in `$TMLE/src`;
 - `.venv/bin/python -m pytest -q tests/unit/test_snmm_near_floor_design.py` passes (31 tests);
-- `$PLANS/rows/X231/study/ckpt.py` exists (from plans `main`).
+- `$CKPT/rows/X231/study/ckpt.py` exists.
 
 ## Run
 
@@ -54,7 +54,7 @@ source ~/x231.env; cd $PLANS
 python3 tools/wait_run.py --pid $(cat ~/x231.pid) --log $LOG --done-file $DONE \
   --progress-cmd "find ~/.cache/cleverly/runs/snmm-near-floor -name '*.pkl.gz' | wc -l" \
   --checkpoint-every 45 --max-minutes 50 \
-  --checkpoint-cmd "python3 $PLANS/rows/X231/study/ckpt.py pack $PACKS && cd $CKPT && git add -f rows/X231/study/checkpoints && (git diff --cached --quiet || git commit -qm 'X231 near-floor checkpoint') && git push -q -u origin claude/x231-near-floor-ckpt"
+  --checkpoint-cmd "python3 $CKPT/rows/X231/study/ckpt.py pack $PACKS && cd $CKPT && git add -f rows/X231/study/checkpoints && (git diff --cached --quiet || git commit -qm 'X231 near-floor checkpoint') && git push -q -u origin claude/x231-near-floor-ckpt"
 ```
 
 If the long timeout is refused, use `--max-minutes 9` with timeout `600000`. About 446,800 checkpoint files
@@ -65,7 +65,7 @@ going: the run key hashes the tree.
 
 After a stop, set up as above on the same commit. If `~/.cache/cleverly/runs/snmm-near-floor` is gone,
 check out `claude/x231-near-floor-ckpt` in `$CKPT` (instead of `origin/main`) and run
-`python3 $PLANS/rows/X231/study/ckpt.py restore $PACKS`. If `git status --short` in `$TMLE` lists files under
+`python3 $CKPT/rows/X231/study/ckpt.py restore $PACKS`. If `git status --short` in `$TMLE` lists files under
 `tests/canonical/snmm_near_floor/`, move them out of the tree. Empty `$OUT`, run the same command, and check
 that the log says it is reusing checkpointed replicates. Every fit's seed depends on its key alone, so a
 resumed run gives the same rows.
