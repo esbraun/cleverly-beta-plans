@@ -1,7 +1,7 @@
 # X310 plan: two-fold single-split coverage at n = 500
 
-Rev 6, 2026-12-22 (rev 5 was reviewed clean before the pilot; section 5.1 says what the pilot
-changed)
+Rev 7, 2026-12-22 (rev 5 was reviewed clean before the pilot; section 5.1 says what the pilot and
+`plan-review-6.md` changed)
 
 Base: cleverly-tmle main `fbfcb136`. Origin: X165-F10b decision D7
 (`external-review/library-audit-2026-12-06/evidence/X165/fixes/F10b/plan.md`, sections 1 and 6).
@@ -62,14 +62,16 @@ folds. Scope:
 
 The license for "at least K" is the training-size argument for pooled targeting: each nuisance
 trains on n(K-1)/K rows, which increases in K, so the second-order remainder and its split noise
-do not grow with K. The fold-ordering check (section 5.2) tests it; it is not the license. **Each
-existing row takes the smallest realized fold count among the passing cells it cites**
-(`fold-counts.md`, 224 rows, traced from the declarations): cited cells rather than the whole
-study, because the row's evidence is its cells; the smallest, because an at-least reading needs
-the floor; realized rather than requested, because design strata cap T59's five requested folds at
-two or three. The declaration branch checks each value against the committed artifact. Rows below
-five: T04, T03.binary, G48, G49, G50 (points only), T-point-shift-learned-density and the
-replicate-weight T59 rows. A fit below every measured K reads
+do not grow with K. The fold-ordering check (section 5.2) tests it; it is not the license. **The fold
+count of an existing row** is read claim by claim: for each claim its label makes (at least the
+interval calibration), the smallest realized count among the passing cells that carry that claim;
+the row takes the largest of these over its claims, so no claim is licensed below where it was
+measured. A cell's count is the one realized in at least 99% of its fits, not the one requested,
+because design strata cap T59's five requested folds at two or three. `fold-counts.md` lists the
+counts of all 224 cross-fitted rows from the declarations; the declaration branch traces which claim
+each cell of a mixed row carries (T03.binary, T59) and checks each value against the committed
+artifact. Rows with cells below five: T04, T03.binary, G48, G49, G50 (points only),
+T-point-shift-learned-density and the replicate-weight T59 rows. A fit below every measured K reads
 `experimental`. The fold count is a property of the estimator's split, not of a learner, so the
 nuisance standard (guide/science.md point 2) is not engaged. Point keys hold no unit count, so
 the limits of a row extended by this study say that n = 500 is the smallest n measured and that
@@ -77,37 +79,42 @@ smaller n carries a larger split term (X165: r fell from about 0.05 at 500 to 0.
 
 **Then, per estimator, by the gated study (section 5.2):**
 
-The outcome is a partition, read on the *deciding* cells of the estimator (section 5, frozen
-there). The *K gates* are G-v, the blow-up clause and G-shift. Each returns *pass*, *defect* or
-*undetermined* (section 5.2), so a noisy cell is never read as a defect and a defect is never read
-as noise.
+The gates return *pass*, *defect* or *undetermined* (section 5.2). k2 and k5 are read separately, and
+calibration at k10 is a third, separate reading, so every state has exactly one outcome. A design
+test enumerates all states and asserts that.
 
-- *Design bug* (a gate fails because the study measures the wrong thing): fixed within the row and
-  rerun under a new declaration that records what changed and why.
-- *No defect* (every K gate passes, and G0 and G1 on k2 and k5 pass, on every deciding cell): the
-  rows extend to `single_split_folds >= 2` with this study as evidence. Their limits name the law,
-  the arms, the fold counts and n = 500 as the smallest n measured.
-- *n defect, no K defect* (every K gate passes; G0, or G1 on k2 or k5, fails): the rows take
-  `single_split_folds >= 2` at their own registered n and do not claim n = 500. The miss is
-  diagnosed in this row: a defect is fixed here; a finite-sample red with no defect follows the
-  red-cell rule of `guide/studies.md` (owner in the roadmap's table).
-- *K sensitivity without under-coverage* (G-v or G-shift returns defect on some deciding cell, but
-  no blow-up defect, and on every deciding cell the k2 interval passes G1's coverage clause): the
-  relative loss is real, but the two-fold interval still covers. No refusal. The rows stay at the
-  fold counts they were measured at, two-fold fits read `experimental`, and the limits state the
-  measured `excess`.
-- *Undetermined* (no K gate returns defect, and at least one is undetermined at the last look): as
-  the line above, with the limits saying that the study could not settle it.
-- *K defect* (a K gate returns defect and some deciding cell's k2 interval fails G1's coverage
-  clause, or the blow-up clause returns defect): the composition is refused, following X165's shape so the library
-  keeps one rule. One split with 2 to 4 realized folds refuses, in `fit` and in
-  `refit(frozen_folds=...)`, through a shared helper that also carries X165's distinct-split rule
-  (`structural.py:3235`, `_too_few_partitions`). The alternatives the message names are measured
-  by the same study: 5 folds with one split, and, in the conditional stage of section 5.2, 2 folds with 11 repeats where the estimator offers
-  repeats. Refusing versus extending rows is a goal choice that went to Eric as a card for the
-  SNMM, so it goes to him again with the study's numbers, recommending X165's option B.
-- *A defect on the adaptive arm only*: the same refusal. No label may read the learner class
-  (nuisance standard point 2), so one rule covers every learner.
+**Two-fold outcome of an estimator: the first line that holds, over its cells.**
+
+| # | condition at k2 | outcome |
+| --- | --- | --- |
+| 1 | the study measured the wrong thing (diagnosed) | *Design bug*: fix in the row, rerun under a new declaration that records what changed and why |
+| 2 | blow-up defect in some cell, or a G-v or G-shift defect in a cell whose coverage clause reads *under-covers* | *K defect*: Eric's card, recommending refusal |
+| 3 | a G-v or G-shift defect in a cell whose clause reads *undetermined* after the last look | *Not shown to cover*: Eric's card, recommending refusal |
+| 4 | a G-v or G-shift defect, and the clause reads *covers* in every such cell | *K sensitivity*: Eric's card, recommending no refusal; the rows stay at their measured counts and two-fold fits read `experimental` |
+| 5 | any gate undetermined, or a cell withholds too many SEs (section 5) | *Undetermined*: no refusal, rows stay, two-fold fits read `experimental` |
+| 6 | every K gate passes in every cell | *No K defect*: the rows extend to `single_split_folds >= 2`, subject to the two readings below |
+
+- **k5 reading.** The same gates on k5. A defect means the refusal message does not name five folds,
+  the estimator's rows measured at five folds go on Eric's card, and line 6 extends nothing (an
+  at-least-2 reading would cover five folds).
+- **Calibration reading (G0 on k10, G1 on k2 and k5), carried by every outcome.** Calibrated, or
+  conservative under the declared reading: the limits name n = 500 as the smallest n measured, with
+  the size of any conservatism. An anti-conservative miss is an *n defect*: line 6 then extends the
+  rows at their own registered n and does not claim n = 500. The miss is diagnosed in this row: a
+  code defect is fixed here; a finite-sample red with none follows the red-cell rule of
+  `guide/studies.md` (owner in the roadmap's table).
+- **Refusal shape, if Eric chooses it.** X165's option B, so the library keeps one rule: one split
+  with 2 to 4 realized folds refuses, in `fit` and in `refit(frozen_folds=...)`, through a shared
+  helper that also carries X165's distinct-split rule (`structural.py:3235`,
+  `_too_few_partitions`). It names only alternatives this study measured clean. Rows whose own
+  passing evidence is at two to four folds (listed above) go on the same card: T59's two folds are a
+  cap set by the design strata, so the recommendation exempts a count capped by the design and keeps
+  those rows.
+- One rule covers every learner, whichever arm shows the defect: no label may read the learner class
+  (nuisance standard point 2).
+- **Limits of every extended row, and the user-guide passage on fold counts,** state r_2 (how far the
+  answer moves with the seed) and the k2 to k10 error-variance ratio, and recommend ten folds or
+  repeats. Neither breaks validity, so neither is gated.
 
 **Refusal text (if needed).** "A single cross-fitted split with {k} folds under-covers at small n:
 its interval cannot see the split-to-split noise of nuisances fitted on fewer rows (measured in
@@ -139,14 +146,16 @@ and the influence-curve SE estimates its variance at the fitted nuisances. Worse
 that variance and the SE together, so part of the split noise is already in the SE. What is not is
 the movement of the remainder's conditional mean from split to split and the dependence between
 folds. The split variance r_K = E[Var_split(psi_hat_K | data)] / E[SE_K^2] counts both parts, so it
-overstates the loss (pilot: `blip:ad` has r_2 of 0.11 to 0.21 and no excess). The quantity that sets
-relative coverage is
+overstates the loss (pilot: `blip:ad` has r_2 of 0.11 to 0.21 and no loss of calibration).
+Coverage is a statement about z = (psi_hat - psi) / SE, so the measure is
 
-    excess_K = (Var(err_K) / E SE_K^2) / (Var(err_10) / E SE_10^2) - 1.
+    excess^z_K = Var(z_K) / Var(z_10) - 1.
 
-A Wald interval calibrated at k10 covers about 2 Phi(1.96 / sqrt(1 + excess)) - 1 at K: 0.945 at
-0.04, 0.943 at 0.06, 0.938 at 0.10. The shipped intervals are not all Wald (t or skew-t
-references), so the formula guides the margin and shipped coverage is read directly as well.
+A Wald interval calibrated at k10 covers about 2 Phi(1.96 / sqrt(1 + excess^z)) - 1 at K: 0.945 at
+0.04, 0.943 at 0.06, 0.938 at 0.10. A ratio of error variance to mean SE^2 is not a substitute: a few
+exploding SEs lower it while coverage falls (`IPSI` on law S: -0.48 against an excess^z of +0.18). The
+shipped intervals are not all Wald (t or skew-t references), so the formula guides the margin and
+shipped coverage is read directly as well.
 
 *Bias.* For the curve D_0 at the exact nuisances, P_n D_0 - psi has mean zero and needs only the
 data, so the mean of (psi_hat - psi) - (P_n D_0 - psi) is an unbiased, low-noise estimate of the
@@ -209,7 +218,9 @@ are study declarations and reach no key or label.
 (so 0.4 to 0.6), its retention tables to 1 - 0.4 (1 - p) (0.8 and 0.9) and the outcome table kept.
 On the present law LTMLE and SDR withhold the SE of 12% to 23% of k10 fits and 44% to 58% of k2 fits,
 so coverage across K is conditional on an event that depends on K. S is the least supported of six
-candidates whose withheld share is at most 1% at every K. The screen read the withheld share and
+candidates whose withheld share is at most 1% at every K. It tests split noise and sparse cells more
+than confounding, which is weak on it (unadjusted contrast 0.126 against 0.1375); its smallest outcome
+cell expects 7 rows in a 250-row fold. The screen read the withheld share and
 nothing else (`pilot/x310_law_screen.py`, `pilot/results/law-screen.md`). The present law stays as
 a reported stress cell; its withheld shares go into the rows' limits.
 
@@ -232,8 +243,10 @@ the pilot (`pilot/results/bias.md`; the widest reach is 0.133 SE), so **all ten 
   calibration is what G-v reads. The RMSE ratios between 250 and 450 rows are reported only.
 - An arm easy at 450 rows is likely easy at 250, so the verdict covers such laws and learners, and
   the limits say so.
-- A cell with more than 1% of SEs withheld at any compared K does not decide. Withheld shares are
-  always reported.
+- The criterion was chosen after B had failed on the same pilot. The gated draws report the same
+  reading again.
+- A cell whose withheld share is above 1% at any compared K (the 99% lower bound at its last look)
+  is undetermined. Withheld shares are always reported.
 
 ### Fits per draw (common data, separate partitions)
 
@@ -241,7 +254,7 @@ the pilot (`pilot/results/bias.md`; the widest reach is 0.133 SE), so **all ten 
 named seed, so arms share the draw's data and not a partition. The pairing is by draw. The pilot
 fitted k10 and k5 at two splits and k2 at five. The gated study fits k10 at one split (s0), k5 at one
 and k2 at five: per CPU-hour this is within a few percent of the best allocation for `excess` in
-every adaptive cell but `blip:ad`, where two k2 splits are 8% better (`pilot/results/allocation.md`).
+every adaptive cell but `blip:ad`, where two k2 splits are 8% better, on rev 6's error-variance measure (`pilot/results/allocation.md`).
 A cell with k10 s1 as an A/A arm is named under Controls.
 
 ### 5.1 Pilot P (done; descriptive, gated nothing)
@@ -259,89 +272,118 @@ A cell with k10 s1 as an A/A arm is named under Controls.
 | blip:cs | 0.297 to 0.352 | +0.011 (0.138) | -0.050 [-0.112, +0.011] | 0.883 to 0.953 |
 | blip:ad | 0.114 to 0.210 | +0.001 (0.076) | -0.026 [-0.066, +0.013] | 0.942 to 0.960 |
 
-It changed five things: the variance gate reads `excess` and not r (section 2); deciding cells read
-measured bias and not B; the finite law; three-way verdicts with planned looks; and the outcome *K
-sensitivity without under-coverage*. The first, fourth and fifth were chosen after seeing pilot
-data. The margins did not move, and the gated run uses new seeds.
+The table's `excess` is rev 6's measure, on error variance over mean SE^2. On excess^z
+(`pilot/results/zvar.md`) the k2 values are +0.037 `tmle:ad`, +0.034 `ltmle:ad`, +0.118 `sdr:ad`, +0.090
+`ipsi:ad`, +0.032 `blip:ad` and +0.005 or less in `tmle:cs` and `blip:cs` (worst estimand, SE 0.02 to
+0.05).
 
-`blip:cs` covers the A1 intercept at 0.883 [0.838, 0.927] at k10 and 0.901 at k2: no K effect, and a
-likely n defect. It is diagnosed on scratch draws (its fits take 0.2 s) before the declaration.
+What changed after the pilot, all of it with pilot data seen: the variance gate reads excess^z and not
+r (rev 6 used `excess`; its review showed that `excess` hides a loss); deciding cells read measured bias
+and not B; the finite law; three-way verdicts with two looks; the coverage clause; the outcome table.
+No margin moved. The gated run uses new seeds.
+
+*Law S has been read.* Review 6 ran 300 scratch draws on it (own seeds, `results/law-s-probe-rows.csv.gz`)
+after it was frozen: k2 excess^z is +0.16 to +0.20 for `LTMLE`, +0.26 to +0.32 for `SDR` and +0.10 to +0.18
+for `IPSI`, with coverage 0.01 to 0.02 lower than at k10. The law does not change because of this.
+
+*Calibration at k10.* `blip:cs` covered the A1 intercept at 0.883 in the pilot. On 700 new draws it covers
+0.924 at n = 500, 0.930 at 1,000 (400 draws) and 0.952 at 2,000 (250), with no bias, an SE ratio near 1
+and misses on both sides alike: a small-sample tail effect that fades with n, not a K effect and
+no sign of a code defect. `ipsi:ad` and two `blip:ad` coefficients are conservative (SE over SD 1.06 to
+1.11). They are diagnosed on scratch draws before the declaration; without a diagnosis that finds no
+defect, the conservative reading is not declared.
 
 ### 5.2 Gated study G
 
 A registered study, working slug `two-fold-single-split`, one record per estimator family at
-n = 500, on new seeds. Ten deciding cells, and the three present-law stress
-cells, reported only.
+n = 500, on new seeds. Ten deciding cells, and the three present-law stress cells, reported only.
 
-**Verdicts and looks.** Each cell is read at up to three looks, at R_max/16, R_max/4 and R_max
-draws. One-sided levels are 0.001, 0.001 and 0.008 (sum 0.01, a Bonferroni split, so no assumption
-on the correlation of looks; in the manner of Haybittle and Peto). At a look, a gate with margin m
-returns *pass* when its upper bound at that level is at most m, *defect* when its lower bound at
-that level is above m, and otherwise goes on; after the last look it is *undetermined*. Each gate
-splits these levels for pass and defect separately. A cell stops when every K gate has passed or any
-returns defect, and G0 and G1 are then read on the draws it has. No other stop, extension or
-peek is allowed; every look is written to the record.
+**Verdicts and looks.** Each cell is read at R_max/4 and at R_max draws, at one-sided levels 0.002 and
+0.008 (sum 0.01, a Bonferroni split, so no assumption on the correlation of looks). A gate with
+margin m returns *pass* when its upper bound at the look's level is at most m, *defect* when its lower
+bound is above m, and otherwise goes on; after the last look it is *undetermined*. A verdict once
+given is kept. A cell stops at the first look when every gate has a verdict and, if G-v or G-shift
+returned defect, the coverage clause has one too. Calibration is read on the draws the cell has, at least 2,500.
+Error bound: 0.01 per gate and side, so up to about 0.05 in a cell with several gates at their
+margins. A true excess^z between about 0.03 and 0.05 mostly ends undetermined at the full cost, by design. No
+other stop, extension or peek is allowed; every look is written to the record.
 
-- **G-v (primary).** `excess_2`, the maximum over the cell's estimands, margin 0.04 (rev 5's
-  coverage budget of 0.005). Bounds from a draw-level bootstrap of that maximum, the within-draw
-  splits averaged; for the defect side, the lower bound is per estimand with a Holm correction over
-  estimands, since the bootstrap maximum is biased upward. The same gate on `excess_5` for k5.
-- **Blow-up clause.** Paired per draw, k2 s0 against k10 s0, |z| > 5: the bounds are the Newcombe
-  paired score bounds (Newcombe 1998, Stat Med 17:2635, method 10, no continuity correction),
-  margin 0.005. The design test checks its level at the margin, including a k10 rate near 0; if it
-  exceeds the nominal level, an exact unconditional bound replaces it. With no discordant pair it
-  can pass from about 1,900 draws at level 0.001, so a small cell passes at look 2 at the earliest.
-- **G-shift (per estimand).** mean(psi_k2 - psi_k10) / SE, margins -0.1 and 0.1: pass when the
-  interval is inside, defect when it is wholly outside.
-- **G0 and G1 (calibration of the shipped interval), on k10 and on k2, k5.** The SE-ratio rule (99%
-  bootstrap interval inside [0.93, 1.07]) and the coverage clauses of `guide/studies.md`, "Red
-  cells", declared before the run.
-- **Reported only.** r_2 and its robust twin; the ratio of SE ratios; the paired coverage
-  difference; the bias of every K (P_n D_0 stored per draw); the RMSE ratios; empty-cell, truncated
-  and withheld shares; both present-law stress cells.
-- **Fold ordering.** Per cell, a one-sided test at 0.01 at the last draw read that `excess_5`
-  exceeds `excess_2`. A rejection makes that estimator's axis exact-match. The design test states
-  its power at a reversal of 0.04.
-- **Conditional stage.** For an estimator that ends in *K defect*, k2_r11 (one fit, `repeats=11`;
-  not `BlipProjection`) runs on the draws of the cell's first two looks, read once at 0.01 on the
-  K gates against k10 and on G1. It exists to name the refusal's alternative, so it runs only then.
-  k5 must pass its K gates and G1 to be named.
+- **G-v (primary).** excess^z_2, the maximum over the cell's estimands, margin 0.04 (rev 5's coverage
+  budget of 0.005). Draw-level bootstrap with a fixed seed, the within-draw splits averaged. Pass bound: the
+  percentile of the bootstrap maximum at 50,000 resamples. Defect bound: per estimand on the log
+  ratio, estimate less z times the bootstrap SE, Holm over estimands (the percentile bound runs at up
+  to 3.7 times its level on that side). The design test checks both levels on a law with rare extreme
+  SEs. The same gate on excess^z_5 for k5.
+- **Blow-up clause.** |z| > 5, k2 (the indicator averaged over its five splits) less k10, margin 0.005.
+  Bounds: a cluster-robust paired score interval by draw. Its design test checks the level at the
+  margin, including a k10 rate near 0, and replaces it with an exact unconditional bound on k2 s0 against
+  k10 s0 if it exceeds the nominal level. No event at all passes from about 1,650 draws at level 0.002.
+- **G-shift (per estimand).** mean(psi_k2 - psi_k10) / SE, margins -0.1 and 0.1: pass when every interval is
+  inside, defect when one is wholly outside (Holm over estimands).
+- **Coverage clause.** Read in the cell that has the G-v or G-shift defect, per estimand, k2 averaged
+  over its splits, bootstrap by draw at the look's level. *Covers*: the lower bound of cov(k2) - cov(k10) is
+  at least -0.01 and that of cov(k2) at least 0.93, for every estimand. *Under-covers*: either upper
+  bound is below its limit for some estimand (Holm). Otherwise undetermined. The -0.01 is the loss at an
+  excess^z of about 0.085; 0.93 is one point above the guide's floor. Both only set which recommendation Eric's
+  card carries, since every such defect goes to him with the coverage numbers.
+- **G0 and G1 (calibration of the shipped interval), on k10 and on k2, k5.** The SE ratio is mean SE
+  over error SD, the repo's orientation: 99% bootstrap interval inside [0.93, 1.07]; and the coverage
+  clauses of `guide/studies.md`, "Red cells", declared before the run, with the conservative reading for all
+  calibration cells of an arm alike once the diagnosis above allows it.
+- **Reported only.** r_2 and its robust twin; rev 6's `excess` with the mean and median SE^2 ratios; the bias of
+  every K (P_n D_0 stored per draw) and the remainder's SD; the RMSE ratios; empty-cell, truncated and
+  withheld shares; the present-law stress cells.
+- **Fold ordering.** Per cell and estimand (Holm), a one-sided test at 0.01 at the cell's last look that
+  excess^z_5 exceeds excess^z_2, and that zero (k10) exceeds excess^z_5 by more than 0.04. A rejection makes that estimator's
+  axis exact-match. The design test states its power at a reversal of 0.04.
+- **Conditional stage.** For an estimator on outcome lines 2 or 3, k2_r11 (one fit, `repeats=11`; not
+  `BlipProjection`) runs on its cells' first-look draws and is read once at 0.01 on the K gates against
+  k10 and on G1. It exists to name the refusal's alternative, so it runs only then.
+- **Run order.** The `cs` cells first (a few CPU-hours each). An adaptive cell of an estimator
+  already on line 2 stops at its first look, with its coverage reported.
 
-**Controls**, on their own seed streams, at 2,000 draws, on `tmle:cs`, `ltmle:cs` (law S), `blip:cs`
-and `tmle:ad`, read once at level 0.01:
+**Controls**, on their own seed streams, read once at level 0.01. A constructed control is built from the
+*k10 s1* fit, so its noise against k10 s0 is that of two real fits, with its SE as measured.
 
-- *Can pass, real fits:* the A/A pair k10 s1 against k10 s0 must pass the blow-up clause and G-shift
-  and must not return a G-v defect.
-- *Can pass, constructed:* k10 s0 plus five pseudo-splits of noise with variance 0.02 SE^2, drawn
-  from the pilot's standardized k2 deviations: must pass G-v.
-- *Can fail, G-v:* the same at 0.08 SE^2: must return defect.
-- *Can fail, blow-up:* 2% of pseudo-splits at 8 SE: must return defect.
-- *Can fail, G-shift:* 0.15 SE added: must return defect.
-- Each with a design-test power of at least 0.95. *Known-g arm* (reported G1 control): as rev 5,
-  `fit(treatment_probabilities=...)` and `LongitudinalData.known_mechanisms`.
+| control | cells | draws | must return |
+| --- | --- | --- | --- |
+| A/A pair, k10 s1 against k10 s0 | `tmle:cs`, `ltmle:cs`, `sdr:cs`, `ipsi:cs` (law S), `blip:cs`, `tmle:ad` | 14,000 | pass on G-v, blow-up and G-shift |
+| pseudo-splits with added noise that raises Var(z) by 0.08, drawn from the pilot's standardized k2 deviations | the same | 14,000 | defect on G-v |
+| the same at 0.10 with the SE of 0.2% of fits multiplied by 30 | `ipsi:cs`, `tmle:cs` | 14,000 | defect on G-v |
+| real can-fail: `sdr:cs` on the present law, k2 against k10, on reported SEs | `sdr:cs` | 14,000 | defect on G-v |
+| 2% of pseudo-splits moved by 8 SE | `tmle:cs` | 14,000 | defect on the blow-up clause |
+| 0.15 SE added | `tmle:cs`, `ltmle:cs` | 14,000 | defect on G-shift |
 
-**Sizing.** R_max gives each cell's worst estimand a pass with probability at least 0.95 at a true
-`excess` of 0.02 (level 0.008), plus about a quarter for the family. The pilot's SE of `excess` at
-300 draws is from the allocation table.
+The design test states each control's power, at least 0.95, and raises a control's draws before the run
+if it falls short. `tmle:ad`'s controls need two k10 fits a draw, about 100 CPU-hours; the others a few.
+*Known-g arm* (reported G1 control): as rev 5, `fit(treatment_probabilities=...)` and
+`LongitudinalData.known_mechanisms`.
 
-| cell | SE at 300 draws | looks (draws) | CPU-s a draw | CPU-hours at each look, cumulative |
+**Sizing.** R_max passes G-v on a cell's worst estimand with probability at least 0.95 at a true excess^z of
+0.02 (level 0.008), rounded up for the family (`results/zvar.md`, last column).
+
+| cell | draws needed, worst estimand | looks (draws) | CPU-s a draw | CPU-hours, first look / both |
 | --- | --- | --- | --- | --- |
-| tmle:ad | 0.036 | 1,250 / 5,000 / 20,000 | 31 | 11 / 43 / 172 |
-| ltmle:ad | 0.037 | 1,250 / 5,000 / 20,000 | 79 | 27 / 110 / 439 |
-| sdr:ad | 0.046 | 2,000 / 8,000 / 32,000 | 110 | 61 / 244 / 978 |
-| ipsi:ad | 0.027 | 750 / 3,000 / 12,000 | 126 | 26 / 105 / 420 |
-| blip:ad | 0.041 | 1,625 / 6,500 / 26,000 | 124 | 56 / 224 / 896 |
-| every `cs` cell | 0.017 to 0.052 | 2,500 / 10,000 / 40,000 | under 1 | under 11 each |
+| tmle:ad | 17,100 | 5,000 / 20,000 | 31 | 43 / 172 |
+| ltmle:ad | 11,700 | 4,000 / 16,000 | 79 | 88 / 351 |
+| sdr:ad | 16,900 | 5,000 / 20,000 | 110 | 153 / 611 |
+| ipsi:ad | 7,800 | 2,500 / 10,000 | 126 | 88 / 350 |
+| blip:ad | 19,100 | 6,000 / 24,000 | 124 | 207 / 827 |
+| every `cs` cell | 3,600 to 39,600 | 12,000 / 48,000 | under 1 | under 3 / 13 |
 
-Look 1 costs about 180 CPU-hours over the five adaptive cells, look 2 about 730 in all, and the
-worst case about 2,900. At the pilot's point estimates `sdr:ad` would stop at look 1 and `ipsi:ad`
-and `ltmle:ad` at look 1 or 2; only a cell whose true `excess` lies near the margin reaches look 3. The
-design test simulates the whole family with its looks from the pilot's records and reports, per
-cell, the probability of each verdict at a true `excess` of 0, 0.02, 0.04 and 0.08.
+First looks cost about 580 CPU-hours over the five adaptive cells, the worst case about 2,310. If `LTMLE`,
+`SDR` and `IPSI` land on line 2 from their `cs` cells, as the law S probe suggests, their second looks fall away and
+the worst case is about 1,330.
+
+*Chance of each verdict.* Known before the run: `tmle:ad`'s pilot shift is -0.095 SE, so at 20,000 draws its G-shift
+is predicted to pass with probability about 0.51, return defect 0.27 and stay undetermined 0.22. The
+margin stays. A shift of 0.1 SE costs about 0.001 of coverage, so a defect there should reach line 4. The design
+test simulates every cell's whole family with both looks from the pilot's and the probe's records, and reports the
+probability of each outcome line at a true excess^z of 0, 0.02, 0.04 and 0.08 and at the pilot's values.
 
 **Seeds.** A named stream per estimator, arm and control; a look continues the same stream.
 
-Design review (Opus, `guide/step-prompts.md` section 7) runs on plan rev 6 before any gated run.
+Design review (Opus, `guide/step-prompts.md` section 7) runs on this plan before any gated run (review 6: revise; its findings are folded into rev 7).
 Placement follows `guide/studies.md` "Where a study runs".
 
 ## 6. Plots and assessment
@@ -373,7 +415,7 @@ separable-effects notebooks), and the release notes. `python -m tests.docs_impac
 2. Done: pilot driver, runners, shards.
 3. Done: pilot read; this revision; `fold-counts.md`.
 4. Study design review (Opus); remediate until clean.
-5. cleverly-tmle `claude/x310-two-fold`: diagnose `blip:cs` A1;
+5. cleverly-tmle `claude/x310-two-fold`: diagnose the conservative `ipsi:ad` and `blip:ad` cells;
    declaration, design test, key axis; implementation review.
 6. Gated runs, one look at a time (runner threads); read; card to Eric if any estimator has a defect; refusal if
    chosen; register; docs review; PR; merge.
