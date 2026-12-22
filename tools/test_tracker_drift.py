@@ -276,7 +276,7 @@ class DriftTests(unittest.TestCase):
         self.assertEqual(td.sync_issue(plans, "## head\nbody", clean=False), "opened #99")
         self.assertEqual([m for m, p, _ in plans.posts], ["POST", "POST"])  # label, then issue
         plans.issues = [{"number": 4, "title": td.ISSUE_TITLE, "body": "## old head\nbody", "labels": []}]
-        self.assertEqual(td.sync_issue(plans, "## new head\nbody", clean=False), "#4 unchanged")
+        self.assertEqual(td.sync_issue(plans, "## new head\nbody", clean=False), "updated #4")
         self.assertEqual(td.sync_issue(plans, "## new head\nother", clean=False), "updated #4")
         self.assertEqual(td.sync_issue(plans, "clean", clean=True), "closed 1 issue(s)")
         self.assertEqual(plans.posts[-1], ("PATCH", "/issues/4", {"state": "closed", "state_reason": "completed"}))
@@ -337,6 +337,27 @@ class PlansGitTests(unittest.TestCase):
         since = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
         self.assertEqual(g.unlanded("feat", since), ["rows/X6/progress.md"])
         self.assertIsNone(g.unlanded("missing", since))
+
+    def test_reads_only_the_branch_commits(self):
+        """Merging main in adds no finding, and main's own commits are not read again."""
+        self.git("checkout", "-q", "feat")
+        self.git("merge", "-q", "-m", "sync", "main")
+        self.git("update-ref", "refs/remotes/origin/feat", "feat")
+        g = td.PlansGit(self.root, {"X6"})
+        logs, real = [], g.git
+        g.git = lambda *a: (logs.append(a) if a[0] == "log" else None, real(*a))[1]
+        since = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
+        self.assertEqual(g.unlanded("feat", since), ["rows/X6/progress.md"])
+        self.assertIn("^origin/main", logs[0])
+
+    def test_a_failed_read_is_an_error(self):
+        since = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
+        for broken in ("log", "ls-tree"):
+            g = td.PlansGit(self.root, {"X6"})
+            real = g.git
+            g.git = lambda *a, b=broken, r=real: None if a[0] == b else r(*a)
+            with self.assertRaises(RuntimeError):
+                g.unlanded("feat", since)
 
     def test_main_deleted_or_changed_later(self):
         self.git("checkout", "-q", "feat")

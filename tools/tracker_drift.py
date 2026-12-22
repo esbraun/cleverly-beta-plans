@@ -478,7 +478,7 @@ class PlansGit:
                 "--format=%x00%ct"]
         if since is not None:
             args.append(f"--since={since.isoformat()}")
-        return History.parse(self.git(*args) or "")
+        return History.parse(self.must(*args))
 
     def main_history(self) -> History:
         if self._main is None:
@@ -494,9 +494,16 @@ class PlansGit:
     def tree(self, ref: str) -> dict[str, str]:
         """``path -> blob`` of every file at ``ref``, read from trees so a blobless clone suffices."""
         out = {}
-        for line in (self.git("ls-tree", "-r", ref) or "").splitlines():
+        for line in self.must("ls-tree", "-r", ref).splitlines():
             meta, path = line.split("\t", 1)
             out[path] = meta.split()[2]
+        return out
+
+    def must(self, *args: str) -> str:
+        """``git`` output, or an error: a failed read must fail the run, not read as "no drift"."""
+        out = self.git(*args)
+        if out is None:
+            raise RuntimeError(f"git {' '.join(args)} failed or timed out")
         return out
 
     def git(self, *args: str) -> str | None:
@@ -523,7 +530,7 @@ class PlansGit:
                 "rev-parse", "--verify", "-q", "origin/main") is None:
             return None
         # Only the branch's own commits: main's last two weeks touch tens of thousands of files, and
-        # reading them again for every branch overran the timeout from 2026-12-11 on.
+        # reading them again for every branch, then looking up each blob, overran the timeout.
         branch = self.history(ref, "^origin/main", since=since)
         main = self.main_history()
         out = []
@@ -695,10 +702,9 @@ def sync_issue(gh: GitHub, body: str, clean: bool) -> str:
         return f"closed {len(issues)} issue(s)" if issues else "no issue open"
     if issues:
         number = issues[0]["number"]
-        if (issues[0].get("body") or "").split("\n", 1)[-1] != body.split("\n", 1)[-1]:
-            gh.call("PATCH", f"/issues/{number}", {"body": body})
-            return f"updated #{number}"
-        return f"#{number} unchanged"
+        # Even when no finding changed: the date in the body shows that the check still runs.
+        gh.call("PATCH", f"/issues/{number}", {"body": body})
+        return f"updated #{number}"
     try:
         gh.call("POST", "/labels", {"name": ISSUE_LABEL, "color": "d93f0b",
                                     "description": "opened by tools/tracker_drift.py"})
