@@ -107,6 +107,12 @@ at least 0.90 for a right method and about 0 with these shortfalls.
 The gates are frozen in the declaration. A support row can cite only a registered study, so the results
 are packaged as a registered study after the run, with these gates and no new ones, under the
 `reporting` policy. A cell whose share of withheld or failed fits is above 1%, by its 99% lower bound, licenses no row.
+A control, and the repeated fit of the conditional stage, must also keep failed fits within that bound. A control counts
+failed fits only, because `sdr:present` withholds the standard error of 58% of its two-fold fits.
+
+A failed fit is a sample that the library refuses. One is known: when every follower of a regimen holds one
+outcome value, `BlipProjection` refuses, on 1 of 12,000 draws of `blip:cs` and at every fold count alike. Any other error is kept in the
+rows, and `read` refuses it until a diagnosis puts it down to the sample.
 
 ## Design review 1 (`design-review.md`) and what was done
 
