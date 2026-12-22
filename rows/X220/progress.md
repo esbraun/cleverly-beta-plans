@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Independent reviews cleared the implementation at 508e3cd0c9e after the learner guidance fix. Main repair #1249 owns #1250.
-- Branches: Plans `audit/x220-validation` @ 4b8ca4607c0c. Library `audit/x220` @ 508e3cd0c9e.
-- Open PRs: none for the library row.
-- Running jobs: None.
+- State: After #1249 merged, X220 synced without conflicts and passed targeted checks. Library [#1253](https://github.com/esbraun/cleverly-tmle/pull/1253) is in CI.
+- Branches: Plans `audit/x220-pr` @ 0b9c940afe08. Library `audit/x220` @ d918454e429.
+- Open PRs: [cleverly-tmle #1253](https://github.com/esbraun/cleverly-tmle/pull/1253), CI pending.
+- Running jobs: GitHub Actions on #1253. No studies.
 - Scratch: Windows temporary directory files X220matrix.log, X220pair.log, X220links.log, X220plot.log, X220nox.log and X220nox2.log.
 - Open decisions: none.
-- Next step: Check the combined plot run and library repair #1249 before opening the library PR.
+- Next step: Verify all head jobs and mergeability before admin-merging #1253, then check main and close X220.
 
 ## Reproduction on 2026-12-22
 
@@ -51,3 +51,10 @@ The study inputs, estimates, draws and verdicts remain unchanged. No rerun appli
   explains the necessary distinction between level and contrast.
 - The claim review found no statistical issue. The implementation and docs reviews found one
   shared major. The repeat review cleared all six learner guidance edits at 508e3cd0c9e.
+
+## Sync and PR on 2026-12-22
+
+Main repair #1249 merged at 88b48c4a05f. The merge into audit/x220 left all nine reviewed
+files unchanged. Ruff, mypy, docs impact on the submitted body and 1,645 targeted tests
+passed across runs. Two C09 checks needed the tracked folds included again after the merge.
+The restored file matched the Git blob. No failing tests remain locally.
