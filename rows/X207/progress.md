@@ -2,13 +2,19 @@
 
 ## Current state
 
-- State: Local suite passed 82032 with two failures, both cleared in targeted reruns. The plot control was expanded and independently reviewed. Final locked run 469 passed. Library PR #1246 open.
-- Branches: TMLE `audit/x207` @ d77b4f02ce5 pushed. Plans audit/x207 via PRs.
-- Open PRs: cleverly-tmle #1246 mergeable, checks pending.
-- Running jobs: GitHub Actions 50987869636, 50987869668 and 50987869813. Local suite finished. See handoffs/X207.md. No study queued.
-- Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees, including .venv/x207-core (cache cleanup denied). %TEMP%/x207-repro holds the probe helper and cloudpickle. Also %TEMP%/x207-package/654fd89979e. Cleanup denied, do not retry.
-- Open decisions: None pending Eric.
-- Next step: Check every head job on #1246, resolve any failure or conflict and admin merge only when green.
+- State: Closed. See row.md for merges and verification.
+- Branches: Merged library audit/x207 at d77b4f02ce5 and fix/x207-history-time at 2227e1d5c83. Plans audit/x207.
+- Open PRs: None in the library.
+- Running jobs: None.
+- Scratch: Projects/cleverly-{tmle,beta-plans}-x207 worktrees. Automatic review denied cleanup of .venv/x207-core and %TEMP%/{x207-repro,x207-package/654fd89979e,x207-time-package}. Do not retry denied operations.
+- Open decisions: None.
+- Next step: None.
+
+## Verification
+
+Both failures from the 82,032-pass local run cleared. Disk exhaustion interrupted a save, then all 13 tests in that module passed. The outcome plot test now checks both five and 200 draws, 26 passed. The final locked run passed 469. See pr-body.md and the review files.
+
+The main timing repair addressed job 157493792294. The measured CI spline call exceeded its estimates in all three trials. The original probe passed locally, so the CI cause cannot be identified from timing alone. The new benchmark measures fresh full blocks with the production projection and merge. Independent planning review caught high startup cost under unequal phase speeds and a lifetime issue. The approved revision finishes each phase independently after one reaches 0.25 s. Deterministic controls caught both an omitted merge and early release. Implementation review corrected the callable-basis startup explanation. No statistical result, margin or existing timing assertion changed. Branch full runs 51025928815 and 51026969217 passed.
 
 ## Reproduction
 
