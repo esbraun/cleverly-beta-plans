@@ -2,9 +2,9 @@
 order: 200
 priority: S1
 title: [Check relative effects with per-arm outcome models](scope.md)
-status: S1 EFA-034 grid fixed
+status: S1 EFA-034 d0b4feaac9c checked
 owner: audit/x217
-next: Monitor suite after X218.
+next: Sync repaired main after evidence checks.
 ---
 
 ## Log

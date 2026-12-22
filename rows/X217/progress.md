@@ -2,16 +2,17 @@
 
 ## Current state
 
-- State. The missing grid count is corrected and independently reviewed. The queued head includes the fix.
+- State. X216 released its test slot. The X218 waiter is still live. Main repair 1249 landed and repair 1254 is in CI.
 - Branches. Code `audit/x217` @ d0b4feaac9c. Plans audit/x217.
 - Open library PRs. None.
-- Running jobs. Windows session 97058 PID 18104 waits for X218 PID 15400 behind X216 PID 27656. See handoffs/X217.md for the command, local output and recovery. No studies. Additional method evidence checks running.
+- Running jobs. Local X217 method evidence PID 16152 and session 97058 PID 18104 waiting for X218 PID 15400. See handoffs/X217.md. No studies.
 - Scratch: Local worktrees cleverly-beta-plans-x217 and cleverly-tmle-x217.
 - Open decisions. None pending.
-- Next step. Monitor suite after X218.
+- Next step. Sync repaired main after evidence checks.
 
 ## Verification
 
+A read-only merge simulation with 88b48c4a05f found no conflict. Main touched bootstrap reporting and separate guidance in two shared pages. Recheck after sync.
 X219 reported a missing count in validation-grid.md. Reproduced on d13835f3229. Commit d0b4feaac9c names five declared limits, with no code or test changes. Focused grid checks passed 10 tests and grid, prose and links passed 9823. See grid-review.md. Strict Sphinx, prose and docs impact passed again. The original waiter never started a test and was retired because its commit pin was obsolete.
 Verified live queue at 06:06 UTC on 2026-12-22. X207 released its slot and X216 started.
 At d13835f3229 mypy --cache-dir=nul passed on 367 files, Ruff format covered 3640 files, and pytest -q -n 0 on test_sweep_coverage.py and test_plotting_result_matrix.py passed 1653 tests with 76 warnings. Library worktree clean.
