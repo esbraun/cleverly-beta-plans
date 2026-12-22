@@ -2,17 +2,22 @@
 
 ## Current state
 
-- **State:** the plan phase is done. [plan.md](plan.md) rev 4 is reviewed: review 3 found no blocker or major. No library
-  code is written.
-- **Branches:** none with commits in cleverly-tmle. Implementation starts from a merge of X221
-  (`claude/project-thread-q1n3cw` @ 16e88466) and X217 (`audit/x217` @ 7c274e0354b), which merge without a conflict, or
-  from main once both are in.
+- **State:** the library change, its tests and docs are done, and the study is declared and not run. Implementation
+  [review 1](impl-review.md) and [review 2](impl-review-2.md) are remediated; review 3 and the study design review are next.
+- **Branches:** cleverly-tmle `claude/project-thread-mj4wt2`, on a merge of X221 (PR #1264) and X217 (PR #1259).
 - **Open PRs:** none.
 - **Running jobs:** none. `Scratch:` none.
-- **Hold:** open no cleverly-tmle PR until the 0.2.12 release PR (#1260), #1259 and X221's PR A are in main.
+- **Hold:** open no cleverly-tmle PR until #1259 and #1264 are in main and the coordinator says that the 0.2.12 release
+  checks are green.
 - **Open decisions:** none.
-- **Next step:** section 8 of the plan, step 1: merge the two branches, then write the failing tests of section 4.
-  The study needs a design review, then a brief for a run-only session (about 4.5 CPU-hours).
+- **Next step:** finish both reviews, write `brief-run.md` for a run-only session (about 6.5 CPU-hours) and ask the
+  coordinator for the runner. After the run, declare each passed target on its D10 row, register the study and write its
+  evidence page (plan section 5).
+- **For the PR body:** shared edits are `SE_CONTROL_SIDES["untargeted_control"]` in `property_verdicts.py`, its pin in
+  `test_evidence_framework.py`, and two entries in `tests/tiers.py`. Every estimate, standard error and interval is
+  bit-identical to the base on 116 outputs (review 1).
+  Docs waivers: `technical-reference/replicate-weights.md`, `user-guide/longitudinal.md`, `longitudinal-plans.md`,
+  `longitudinal-estimators.md` and `user-guide/results-assessment.md`.
 
 ## Notes for the implementer
 

@@ -2,7 +2,7 @@
 order: 222
 priority: S1
 title: [Limit composite TMLE support to measured targets](scope.md)
-status: S1 EFA-056 confirmed on main 4940e26b; [plan](plan.md) rev 4 reviewed, implementation in progress
+status: S1 EFA-056 confirmed on main 4940e26b; [plan](plan.md) rev 4 reviewed; code and study declared, reviews in progress
 owner: thread "Implement measured-target limits for composite TMLE [X239]"
 next: Implementation phase, from [progress](progress.md).
 ---
@@ -14,3 +14,5 @@ next: Implementation phase, from [progress](progress.md).
 - 2026-12-22: [plan review 2](plan-review-2.md): no blocker, 2 majors, 3 minors, 1 nit. All adopted in rev 3.
 - 2026-12-22: [plan review 3](plan-review-3.md): no blocker or major, 3 minors and a nit, fixed in rev 4. The plan phase is done.
 - 2026-12-22: claimed for implementation, on cleverly-tmle `claude/project-thread-mj4wt2` (main + X221 + X217).
+- 2026-12-22: labels limited, tested and documented on `claude/project-thread-mj4wt2`. [Implementation review 1](impl-review.md): 2 majors, 4 minors; [review 2](impl-review-2.md): 2 majors, 2 minors, 1 nit. All fixed.
+- 2026-12-22: `composite-tmle-targets` declared. A new pilot raised its calibration size from 6,000 to 10,000 (pass probability 0.71 to 0.97).

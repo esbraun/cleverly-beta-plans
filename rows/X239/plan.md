@@ -207,7 +207,7 @@ The saturated pipeline declares `cleverly_learner_family = "donsker"`: a logisti
 finite-dimensional basis is a Donsker class. Without the marker the fit reads experimental for its learner.
 
 - **Primaries.** Truth gate for each target on the `tables` and `guarded` arms, 2,000 replications a law.
-- **Calibration.** `interval_calibration/<arm>__<law>__<target>__correctly_specified`, R = 6,000 per arm and law, on
+- **Calibration.** `interval_calibration/<arm>__<law>__<target>__correctly_specified`, R = 10,000 per arm and law, on
   seed streams of their own: 54 cells. Bands are the registry's: SE ratio in [0.93, 1.07] and coverage in
   [0.92, 0.98], each by its 99% interval. A target is declared only if it passes in every arm.
   (`drift` is not a correctly specified fit; its cells take the suffix `__outcome_drift`.)
@@ -250,6 +250,11 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
   fresh draws of `tables` and `drift` give 1.00 and 0.955. The bias family adds nothing: the largest pilot bias is 0.08 SD
   against 0.25, with a half-width of 0.033 SD at R = 6,000. The design test recomputes it with the
   primaries, the controls and the nine guarded wrong-nuisance cells included, and must reach 0.90.
+  **Raised to R = 10,000 before the run (2026-12-22).** The pilot that the design test reads is a new one on the study's
+  own code (seed 20267853, 2,400 draws a setting). By the union bound at its plug-in values the study passes with
+  probability 0.71 at R = 6,000, 0.93 at 8,000 and 0.97 at 10,000. Under calibration it is above 0.999 at 6,000. The low
+  SE ratios are the `tables` cells of `mid` (0.968 to 0.969, about 2.2 Monte Carlo SDs below 1, on shared draws).
+  The first pilot read 0.984 to 1.013 on that setting, so this reads as noise and not as a shortfall.
 - **Comparator.** None. R `drtmle`'s `out$tmle` already agrees with this fit on both scored contrasts, and its
   fluctuation is armwise. Section 4 test 6 checks levels and ratios independently. An R phase for the levels can
   follow through the local queue and never blocks.
@@ -259,7 +264,7 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
   0.95, and the diagnosis finds no defect; only then does it get an owner row. Any red target stays undeclared, so
   it reads experimental. No threshold, seed or size moves after the run. A control row with
   `passed=False` means that the instrument missed a known fault, and nothing is declared until that is diagnosed.
-- **Budget.** About 4.5 CPU-hours: 0.85 CPU-seconds a guarded fit (1.55 with a wrong nuisance), 0.03 to 0.09 a replicate and law elsewhere. It runs in a run-only session.
+- **Budget.** About 6.5 CPU-hours: 0.85 CPU-seconds a guarded fit (1.55 with a wrong nuisance), 0.03 to 0.09 a replicate and law elsewhere. It runs in a run-only session.
 
 The recorded study `composite-missing-drtmle` is not rerun or edited.
 
