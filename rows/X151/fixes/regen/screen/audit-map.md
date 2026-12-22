@@ -27,7 +27,7 @@ Classes:
 | --- | --- | --- | --- |
 | X184 | S1 | survival estimates keyed by distinct arm, cause, contrast and horizon | survival studies that read several horizons or causes from one result (point-treatment-survival*, continuous-survival-*, survival-*, continuous-time-survival) if a study reads through the colliding lookup |
 | X187 | S2 | clustered conditional centring invariant to arm labels, ATT/ATC masks | clustered point fits: clustered-tmle, clustered-unequal-cvtmle, few-cluster-*, case-control (shares X151's variance code; coordinate) |
-| X200 | S3 | stable mutual-adjustment order in exposure ranking | variable-importance (ranking) studies |
+| X200 | S3 | stable mutual-adjustment order in exposure ranking | none: merged in #1242, and the ranking study already lists its candidates in the new order (8 replays identical) |
 | X202 | S2 | treatment weights routed through screened and nested pipelines | weighted studies whose learners are pipelines (weighted-tmle, learned-weighted-tmle, replicate-weight-tmle, known-mechanism-sample-weights, two-phase) |
 | X203 | S2 | exact latent tie sampler in continuous-survival sensitivity | refuter-calibration-continuous-survival and any study of `simulated_confounding` on continuous survival with ties (seeded draws can change) |
 | X228 | S3 | one variance for standardizing repeated multiplier draws | repeated-band studies: band-t-reference, band-t-reference-held-out, default-simultaneous-bands, repeated-crossfit-tmle, refuter-calibration-band (overlaps X151 I11) |

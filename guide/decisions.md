@@ -8,6 +8,7 @@ same plans PR.
 
 | date | decision |
 | --- | --- |
+| 2026-12-22 | CI must stay under 1.5 hours, and its checks must stay meaningful. A PR re-verifies only the studies it changes (Eric, decision card). Heavy checks of the rest run on main, and not more often than a library needs, since it is not an app in production: the full matrix daily, every cell of the largest studies weekly and before a release ([runs on main](process.md#runs-on-main)). |
 | 2026-12-21 | A study reruns only when a change is meant to fix it, or on strong reason to believe its passing result is false ("we dont rerun just if a change might move it"). In doubt, the result stands. A seeding-only change is the usual case of one that stands. Rule: [studies](studies.md#when-a-study-reruns). |
 | 2026-12-21 | Compute: hosted cloud sessions first ("cloud compute > gcp"); when they take too long, the local queue, or Google Spot VMs where local would finish much later. Google is limited to USD 50 a month of real spend, and Eric is asked before any spend over it. Rules: [placement](studies.md#where-a-study-runs), [VM guide](study-vm.md#access-and-cost). |
 | 2026-12-20 | Do not pay twice for a study: when several open fixes move the same study, it runs once, after they have all landed. |
@@ -26,7 +27,6 @@ same plans PR.
 | 2026-11-12 | Pointwise Wald intervals for every unclustered binary-outcome mean and difference default to the range-logit scale (the default band's map), library-wide, not only in small strata (Fix-3 decision E1; `git show 6019021:rows/Fix-3/plan.md` 8.9). |
 | 2026-11-11 | From the causaltune review (X97): adopt none of its selection scores (energy distance, CODEC, Frobenius, BITE, policy risk; ERUPT, Qini and the R-score are already covered by TMLE forms), and do not add cross-validated selection of CATE learners by a DR or EP risk: no published theorem covers it and benchmarks find it unreliable (`rows/X97/sources.md`, now archived: see `archive/INDEX.md`). |
 | 2026-11-09 | One thread per new tutorial. New tutorials follow "Which checks a page runs" in `docs/development/example-notebooks.md`. |
-| 2026-11-08 | CI must stay under 1.5 hours, and its checks must stay meaningful. |
 | 2026-11-07 | Deep-learning methods use PyTorch through the optional extra `cleverly[torch]`, imported lazily; no lightning, pycox or optuna. |
 | 2026-11-05 | HAL is out of scope for this repo. No basis-learner row; the `hapc` requirement is dropped. |
 | 2026-11-05 | Eric does not want a local copy of the JCI PDF; do not ask again. |

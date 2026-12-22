@@ -132,7 +132,7 @@ through Remote Control. The clones are `C:/Users/erics/Documents/Projects/clever
 - **Line endings.** Hashed artifacts must be LF. `.gitattributes` and the evidence `write_csv` and
   `write_lines` keep them so; a CRLF hash passes on Windows and fails on Linux CI.
 - **Floats.** CI runs Linux on Python 3.11, 3.12 and 3.13 (a PR runs 3.11 and 3.13; 3.12 runs in
-  the scheduled full run on main). Pin with `rtol` (1e-12), never
+  the daily full run on main). Pin with `rtol` (1e-12), never
   `float.hex()` or exact equality. Read committed CSVs with
   `pd.read_csv(path, float_precision="round_trip")`.
 - **Python versions.** Stdlib errors differ (`dataclasses.replace` raises `ValueError` before 3.13,
