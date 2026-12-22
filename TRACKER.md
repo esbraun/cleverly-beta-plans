@@ -154,8 +154,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 176 | X193 [Reconcile external-control trial evidence](rows/X193/scope.md) | S3 EFA-015 docs queued | none | Read the 16 gated scenarios and the selective-enrollment exception. |
 | 177 | X194 [Explain the final Riesz ATE support label](rows/X194/scope.md) | S3 EFA-007 docs queued | none | Compare RZ01 with the unmodified runtime leverage check. |
 | 178 | X195 [Offer valid risk pairs for survival E-values](rows/X195/scope.md) | S3 EFA-009 in batch F, PR #1245 open | none | Contrast a difference-only fit with a two-mean fit. |
-| 179 | X196 [Give actionable continuous-dose mediation refusals](rows/X196/scope.md) | S3 EFA-010 fix queued | none | Follow the proposed keyword on MediatedTreatment. |
-| 180 | X197 [Validate unused non-string column names](rows/X197/scope.md) | S3 EFA-011 fix queued | none | Add an unused integer label while keeping all role names fixed. |
 | 181 | X198 [Align quickstart confidence limit rounding](rows/X198/scope.md) | S4 EFA-013 docs queued | none | Compare the README and reading guide with the seeded summary. |
 | 183 | X200 [Stabilize mutual adjustment in exposure ranking](rows/X200/scope.md) | S3 EFA-017 in progress (thread "Fix column-order effect in exposure ranking (X200)", claimed 2026-12-22); cleverly-tmle branch `claude/project-thread-c1zoai` | none | Merge cleverly-tmle #1242 when CI is green; no study run ([progress](rows/X200/progress.md)). |
 | 184 | X201 [Correct the selective trial outcome solver record](rows/X201/scope.md) | S3 EFA-018 docs queued | none | Resolve the automatic regression combiner at the S6 rerun commit. |
@@ -164,7 +162,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 187 | X204 [Report dose band status in plot notes](rows/X204/scope.md) | S3 EFA-021 batch A, PR #1243 open | batch A | Merge on green CI. |
 | 188 | X205 [Keep dose band support with exported bounds](rows/X205/scope.md) | S3 EFA-022 batch A, PR #1243 open | batch A | Merge on green CI. |
 | 189 | X206 [Attribute dose band evidence to the joint calibration cell](rows/X206/scope.md) | S3 EFA-023 batch A, PR #1243 open | batch A | Merge on green CI. |
-| 190 | X207 [Condition percentile bootstrap support on usable refits](rows/X207/scope.md) | S1 EFA-024 654fd89979e | audit/x207 | Verify local fast suite. |
+| 190 | X207 [Condition percentile bootstrap support on usable refits](rows/X207/scope.md) | S1 EFA-024 PR #1246 @ d77b4f02ce5 | audit/x207 | Monitor CI. |
 | 191 | X208 [Show effect size and absolute tolerance beside the survival verdict](rows/X208/scope.md) | S3 EFA-025 docs queued | none | Trace the held survival relapse contrast at visit four through both gates. |
 | 192 | X209 [Correct unused calibration claims on four survival pages](rows/X209/scope.md) | S3 EFA-026 docs queued | none | Compare the measured-value notes with the active rule on the weighted time-five row. |
 | 193 | X210 [Check that the joint band control can distinguish zero gain](rows/X210/scope.md) | S3 EFA-027 fix queued | none | Substitute the band coverage record for its pointwise control. |
@@ -173,10 +171,10 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 196 | X213 [Correct the account of clustered ATT evidence](rows/X213/scope.md) | S3 EFA-030 docs queued | none | Check the primary unequal-share ATT measurement and the sparse-arm study against the inference pages. |
 | 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | S3 EFA-031 docs queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
 | 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low-dose support. |
-| 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 behind X207 | audit/x216 | Monitor. |
+| 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 fast suite | audit/x216 | Verify local tests. |
 | 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 next in queue | audit/x217 | Monitor local suite. |
 | 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 Reviewed 45de5214264 | audit/x218 | Monitor tests behind X217. |
-| 202 | X219 [Restricted treatment ratios](rows/X219/scope.md) | S1 EFA-036 Plan clear | audit/x219 | Implement Rev 3. |
+| 202 | X219 [Restricted treatment ratios](rows/X219/scope.md) | S1 EFA-036 Fix ba4338c0b8c | audit/x219 | Check reviews. |
 | 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Compare visits 5 and 4. |
 | 204 | X221 [Distinguish weighted arm risk from a weighted contrast](rows/X221/scope.md) | S1 EFA-038 fix queued | none | Compare G15 risk and difference. |
 | 205 | X222 [Require positive evidence for G46 learned treatment rows](rows/X222/scope.md) | S3 EFA-039 fix queued | none | Trace the third-arm control. |
@@ -203,13 +201,9 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 227 | X244 [Describe the fitted six-level policy nuisance models accurately](rows/X244/scope.md) | S3 EFA-061 fix queued | none | Check both learners. |
 | 228 | X245 [Preserve longitudinal estimator names in forest plots](rows/X245/scope.md) | S3 EFA-062 fix queued | none | Trace plot refs. |
 | 229 | X246 [Describe the initial propensity in the one-step IPTW adjustment report](rows/X246/scope.md) | S3 EFA-063 fix queued | none | Trace adjustments. |
-| 230 | X247 [State the outcome-bound requirement in cross-fitting advice](rows/X247/scope.md) | S3 EFA-064 fix queued | none | Check scale. |
 | 231 | X248 [Include the deferred learner check in the assessment walkthrough](rows/X248/scope.md) | S4 EFA-065 docs queued | none | Check learners. |
 | 232 | X249 [Place the settings indicator in the correct methods table](rows/X249/scope.md) | S4 EFA-066 docs queued | none | Locate the fits column. |
 | 233 | X250 [Qualify the method default for trials with external data](rows/X250/scope.md) | S4 EFA-067 docs queued | none | Check trial default. |
-| 234 | X251 [Give workable advice for a missing adjustment](rows/X251/scope.md) | S3 EFA-068 fix queued | none | Trace missingness. |
-| 235 | X252 [Name the invalid mapped assignment probability](rows/X252/scope.md) | S4 EFA-069 fix queued | none | Check level. |
-| 236 | X253 [Name both columns in a duplicate panel key](rows/X253/scope.md) | S4 EFA-070 fix queued | none | Locate site-specific repeats. |
 | 237 | X254 [Describe what a changed split-plan fingerprint establishes](rows/X254/scope.md) | S4 EFA-071 fix queued | none | Qualify row correspondence. |
 | 238 | X255 [Reject an incompatible Riesz targeting group by name](rows/X255/scope.md) | S3 EFA-072 fix queued | none | Trace both paths. |
 | 239 | X256 [Include exact-time results in the identified-effect return type](rows/X256/scope.md) | S4 EFA-073 fix queued | none | Check annotations. |
@@ -256,10 +250,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 280 | X297 [Qualify exact Riesz solve counts](rows/X297/scope.md) | S3 EFA-114 fix queued | none | Trace skipped penalties. |
 | 281 | X298 [Budget for projection width](rows/X298/scope.md) | S3 EFA-115 fix queued | none | Trace term counts. |
 | 282 | X299 [Scan intercepts once per Wald test](rows/X299/scope.md) | S2 EFA-116 fix queued | none | Trace tuple reads. |
-| 283 | X300 [Explain a Fay pattern mismatch](rows/X300/scope.md) | S3 EFA-117 fix queued | none | Trace the refusal. |
 | 284 | X301 [Verify Riesz sieve growth](rows/X301/scope.md) | S3 EFA-118 fix queued | none | Compare schedules. |
 | 285 | X302 [Explain missing Riesz arm counts](rows/X302/scope.md) | S3 EFA-119 fix queued | none | Trace the reason. |
-| 286 | X303 [Name invalid survival baselines](rows/X303/scope.md) | S3 EFA-120 fix queued | none | Trace direct input. |
 | 287 | X304 [Distinguish gamma values in summaries](rows/X304/scope.md) | S3 EFA-121 in batch F, PR #1245 open | none | Compare boundary rows. |
 | 288 | X305 [Show distinct support bounds](rows/X305/scope.md) | S4 EFA-122 fix queued | none | Check rounding. |
 | 289 | X306 [Correct the LTMLE cost promise](rows/X306/scope.md) | S3 EFA-123 docs queued | none | Check pricing. |
@@ -327,3 +319,4 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-22: X217 Rev 2 cleared.
 - 2026-12-22: X217 Reviews clear. Local tests queued.
 - 2026-12-22: X218 claimed.
+- 2026-12-21: X207 PR #1246 opened.
