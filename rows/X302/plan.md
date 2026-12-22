@@ -177,3 +177,16 @@ Targeted tests per row, then the modules that read these texts; `ruff`, `mypy`, 
 printed output changes are re-executed: `msm-projections`, `collaborative-tmle` and
 `schedules-and-intensity` print the sparse-arm sentence. After X151 merges, merge main, rerun the affected tests, open the
 PR.
+
+## State after the split (2026-12-22)
+
+The other seven rows merged in cleverly-tmle #1252 (`12764c199`). X302 stays open because it rewrites
+arm-leverage notes that exist only on X151's branch.
+
+- Code: cleverly-tmle `claude/project-thread-6fas3o` @ `346508c85`, all eight rows on X151's branch
+  tip `54729ba69`. X302 is in `4750ce094`, with review fixes in `e82398f4b` and `346508c85`.
+- Next, once X151's library PR is on main: carry only X302's part to main, and keep main's version of
+  everything #1252 changed. Rerun the affected tests, mypy, ruff and `docs_impact`, and the
+  tutorials msm-projections, collaborative-tmle and schedules-and-intensity. Then review and PR.
+- Check in the same PR: `ParameterEstimate.effective_df` (`influence.py`) seems to contradict its
+  docstring for a fit with one row per cluster.
