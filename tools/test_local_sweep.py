@@ -244,30 +244,43 @@ class Worktrees(Base):
         self.assertTrue(dirty.path.exists())
         self.assertTrue((self.repo / ".git").exists())
 
-    def listed(self) -> str:
+    def listed(self, big: int = 1) -> list[str]:
         out = io.StringIO()
-        with mock.patch.object(ls, "BIG", 1), contextlib.redirect_stdout(out):
+        with mock.patch.object(ls, "BIG", big), contextlib.redirect_stdout(out):
             ls.list_checkouts([self.repo], [self.root])
-        return out.getvalue()
+        return out.getvalue().splitlines()
 
     def test_a_full_worktree_is_listed_and_a_lean_one_is_not(self) -> None:
-        full, lean = self.tree("wt-full"), self.tree("wt-lean")
+        self.tree("wt-full")
+        lean = self.tree("wt-lean")
         self.sh("git", "-C", str(lean.path), "sparse-checkout", "set", "--no-cone", "/*", "!*.gz")
-        text = self.listed()
-        self.assertIn(full.path.name, text)
-        self.assertNotIn(lean.path.name, text)
+        full = [line for line in self.listed() if line.startswith("full")]
+        self.assertTrue(any("wt-full" in line for line in full))
+        self.assertFalse(any("wt-lean" in line for line in full))
 
-    def test_an_extra_clone_and_untracked_scratch_are_listed(self) -> None:
-        clone = self.root / "work" / "second"
-        self.sh("git", "clone", "-q", str(self.remote), str(clone))
-        self.sh("git", "-C", str(clone), "remote", "set-url", "origin",
-                f"https://github.com/o/{self.repo.name}.git")
-        (self.repo / "_cache").mkdir()
-        (self.repo / "_cache" / "draws.pkl").write_text("x" * 100, encoding="utf-8")
-        text = self.listed()
-        self.assertRegex(text, r"clone .*second")
+    def test_only_extra_clones_of_the_repos_are_listed(self) -> None:
+        for rel, name in (("second", "repo"), ("work/third", "repo"), ("work/other", "unrelated")):
+            self.sh("git", "clone", "-q", str(self.remote), str(self.root / rel))
+            self.sh("git", "-C", str(self.root / rel), "remote", "set-url", "origin",
+                    f"https://github.com/o/{name}.git")
+        self.git("remote", "set-url", "origin", "https://github.com/o/repo.git")
+        clones = [line.split("  ")[-2] for line in self.listed() if line.startswith("clone")]
+        self.assertEqual(sorted(Path(c).name for c in clones), ["second", "third"])
+
+    def test_large_untracked_and_ignored_entries_and_history_are_listed(self) -> None:
+        for name, size in (("_cache", 5000), ("results", 5000), ("small", 10)):
+            (self.repo / name).mkdir()
+            (self.repo / name / "a.pkl").write_text("x" * size, encoding="utf-8")
+        text = "\n".join(self.listed(big=4000))
         self.assertRegex(text, r"untracked .*_cache")
-        self.assertTrue(clone.exists() and (self.repo / "_cache").exists())
+        self.assertRegex(text, r"untracked .*results")
+        self.assertRegex(text, r"history .*\.git")
+        self.assertNotIn("small", text)
+        self.assertTrue((self.repo / "_cache" / "a.pkl").exists())
+
+    def test_an_unreadable_repo_is_named_and_skipped(self) -> None:
+        (self.repo / ".git" / "HEAD").unlink()
+        self.assertIn("git cannot read", self.listed()[0])
 
     def test_parse_marks_main_first_and_flags(self) -> None:
         porcelain = ("worktree C:/a b/main\nHEAD 1\nbranch refs/heads/main\n\n"
@@ -276,6 +289,15 @@ class Worktrees(Base):
         trees = ls.parse_worktrees(porcelain)
         self.assertEqual([t.path for t in trees], [Path("C:/a b/main"), Path("C:/x"), Path("C:/y")])
         self.assertEqual([(t.locked, t.prunable) for t in trees], [(False, False), (True, False), (False, True)])
+
+
+class Steps(unittest.TestCase):
+    def test_the_sweep_runs_the_checkouts_step(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with (mock.patch.object(ls, "HOLD", Path(tmp) / "HOLD"),
+                  mock.patch.object(ls, "step") as step):
+                ls.main([])
+        self.assertIn("checkouts", [call.args[0] for call in step.call_args_list])
 
 
 class Hold(unittest.TestCase):

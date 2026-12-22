@@ -70,26 +70,33 @@ checkouts and second clones filled the local disk in 2026-12: a full cleverly-tm
 
   ```bash
   git clone --filter=blob:none --no-checkout <repo url> <folder> && cd <folder>
-  git show origin/main:.lean-checkout | git sparse-checkout set --no-cone --stdin
+  lean=$(git show origin/main:./.lean-checkout) &&
+    printf '%s\n' "$lean" | git sparse-checkout set --no-cone --stdin
   git checkout main
   ```
 
+  Keep the `./` (Git Bash rewrites the name without it) and the `&&`: patterns read from a failed
+  `git show` would empty the checkout, and git reports that as clean.
+
 - **A worktree is lean by itself.** `git worktree add` copies the patterns of the checkout it runs
   in, so worktrees that Claude Code or Codex make on their own are lean too. If one is not,
-  run the `git show` line in it.
+  run `git fetch origin main` and the `lean=...` command in its top folder. That shrinks the files,
+  not a full clone's `.git`; only a new clone in its place does.
 - **Bring back the data a step reads**, in that worktree only:
   `git sparse-checkout add 'tests/canonical/<study>/**'` in cleverly-tmle, `'rows/<ID>/**'` here.
   Keep the quotes and the `/**`. A brief for a study run or an evidence review names these lines
   for its study and for each other study it reads. The cleverly-tmle driver refuses a study whose
   data is partly absent. Its other tests do not all refuse, so a pass of an artifact test in a
   lean checkout is not evidence; CI's full checkout is.
-- **Adding left-out files.** `git add` exits 1 on a new `.gz`, `.parquet` or `.jsonl` file that the
-  patterns leave out, and stages the rest. Bring the folder back first, then check `git status`
-  before you commit results.
+- **Adding row data.** Here `git add` skips `.gz`, `.parquet` and `.npz` files silently, because
+  `.gitignore` drops them: use `git add -f --sparse <path>`. In cleverly-tmle it exits 1 on a new
+  file that the patterns leave out and stages the rest: bring the study back, then add again. In
+  both, read `git status --ignored` before you commit results.
 - **Reading old data.** `git show <commit>:<path>` fetches one file. Never run `git ls-tree -l`,
   or `git log -p` without a path: they fetch every left-out file, one at a time.
-- **Remove the worktree when its branch merges or its job ends**: check that it is clean and its
-  HEAD pushed, then `git worktree remove <path>`, never a plain folder delete.
+- **Remove the worktree when its branch merges or its job ends**: check that `git status
+  --ignored` shows only tool caches and that its HEAD is pushed, then `git worktree remove <path>`.
+  That command deletes ignored files without a warning, uncommitted `.gz` results included.
 - **No caches or scratch inside a clone.** They go to a folder that a `Scratch:` line names
   ([scratch and caches](studies.md#scratch-and-caches)), or the weekly sweep cannot clear them.
 - **Environments.** Build each worktree's `.venv` with `uv` on the same drive as the uv cache: the
