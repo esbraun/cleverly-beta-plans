@@ -1,4 +1,4 @@
-# Review: audit batch B plan (X215/plan.md, Rev 1)
+# Review: audit batch B plan (X302/plan.md, Rev 1)
 
 Code read at cleverly-tmle `6afacaede`. Read-only. Probes: `/tmp/planrev/probe*.py`, `rowless_plugin.py`.
 

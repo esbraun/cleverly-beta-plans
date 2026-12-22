@@ -1,4 +1,4 @@
-# Review 2: audit batch B plan (X215/plan.md, Rev 2)
+# Review 2: audit batch B plan (X302/plan.md, Rev 2)
 
 Code at cleverly-tmle 6afacaede. Probes: /tmp/planrev/r2.py, r3.py, r4.py, run on an export of that commit.
 
