@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Clean reviewed 654fd89979e. Full local fast suite started 17:34 Pacific after X199 released the slot. Earlier targeted gates are in handoffs/X207.md and the reviews.
-- Branches: TMLE `audit/x207` @ 654fd89979e pushed. Plans audit/x207 via PRs.
-- Open PRs: No library PR.
-- Running jobs: Local fast suite running in session 88858, shell 19064, Python 23512 on Windows. See handoffs/X207.md. No study queued.
-- Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees, including .venv/x207-core (cache cleanup denied). %TEMP%/x207-repro holds the probe helper and cloudpickle. Cleanup denied, do not retry.
+- State: Local suite passed 82032 with two failures, both cleared in targeted reruns. The plot control was expanded and independently reviewed. Final locked run 469 passed. Library PR #1246 open.
+- Branches: TMLE `audit/x207` @ d77b4f02ce5 pushed. Plans audit/x207 via PRs.
+- Open PRs: cleverly-tmle #1246 mergeable, checks pending.
+- Running jobs: GitHub Actions 50987869636, 50987869668 and 50987869813. Local suite finished. See handoffs/X207.md. No study queued.
+- Scratch: Windows Projects/cleverly-{beta-plans,tmle}-x207 worktrees, including .venv/x207-core (cache cleanup denied). %TEMP%/x207-repro holds the probe helper and cloudpickle. Also %TEMP%/x207-package/654fd89979e. Cleanup denied, do not retry.
 - Open decisions: None pending Eric.
-- Next step: Monitor session 88858 and verify the exit and failure summary. Finish docs impact and PR when green.
+- Next step: Check every head job on #1246, resolve any failure or conflict and admin merge only when green.
 
 ## Reproduction
 
