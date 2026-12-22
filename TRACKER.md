@@ -176,8 +176,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | S3 EFA-031 docs queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
 | 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low-dose support. |
 | 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 behind X207 | audit/x216 | Monitor. |
-| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 fix queued | none | Compare T53 ratios and ATE. |
-| 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 fix queued | none | Compare 3 and 320 bins. |
+| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 fast queued | audit/x217 | Monitor local suite. |
+| 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 Rev 2 b933d94135b | audit/x218 | Review fitted policy checks. |
 | 202 | X219 [Check relative effects with restricted treatment adjustment](rows/X219/scope.md) | S1 EFA-036 fix queued | none | Compare T54 ratios and ATE. |
 | 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Compare visits 5 and 4. |
 | 204 | X221 [Distinguish weighted arm risk from a weighted contrast](rows/X221/scope.md) | S1 EFA-038 fix queued | none | Compare G15 risk and difference. |
@@ -187,8 +187,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 208 | X225 [Preserve mediation support through contrast helpers](rows/X225/scope.md) | S3 EFA-042 fix queued | none | Check both contrast helpers. |
 | 209 | X226 [Correct the switched-variance contrast references](rows/X226/scope.md) | S3 EFA-043 docs queued | none | Verify guide imports. |
 | 210 | X227 [Distinguish adjacent dose support thresholds in reasons](rows/X227/scope.md) | S4 EFA-044 fix queued | none | Compare below 60 with 60. |
-| 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | S3 EFA-045 fix queued | none | Repeat a corrected family, seed fixed. |
-| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 fix queued | none | Trace G44 t through median_bands. |
+| 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | S3 EFA-045 fixed as X151's I11 | X228 thread | Close when X151's PR merges. |
+| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 PR #1240 | X228 thread | Merge once CI is green, then close. |
 | 213 | X230 [Correct categorical width in C-TMLE cost guidance](rows/X230/scope.md) | S3 EFA-047 docs queued | none | Compare guide and encoder widths. |
 | 214 | X231 [Qualify SNMM intervals near the information floor](rows/X231/scope.md) | S1 EFA-048 fix queued | none | Trace sparsity to both blips. |
 | 215 | X232 [Match CV-TMLE citations to the targeting scheme](rows/X232/scope.md) | S3 EFA-049 fix queued | none | Separate pooled and fold-specific targeting. |
@@ -271,6 +271,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 292 | RELEASE-0.2.12 PyPI release | holds for X151 | release thread | see progress.md |
 | 293 | X309 [Explain the BRR fold cap](rows/X309/scope.md) | S3 EFA-126 fix queued | none | Trace the cap. |
 | 294 | X310 [Audit two-fold single-split coverage](rows/X310/scope.md) | X165-F10b D7 audit; plan rev 5 reviewed clean; pilot complete and read, `rows/X310/pilot/results/`; plan rev 8 reviewed | thread "Pilot two-fold coverage check" | Implementation: study declaration, design test and fold-count key axis on `claude/x310-two-fold`. |
+| 296 | X311 [Label the band of a targeting curve](rows/X311/scope.md) | S3, found by X270 plan review; free | none | Decide the rule for the band's label. |
+| 297 | X312 [Name text time, event and score columns](rows/X312/scope.md) | S4, found in batch D | none | Read `column_array`. |
 
 ## Study queue
 
@@ -287,7 +289,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X311**, **F44**, **Fix-22**, queue **84**, row order **296**. Take the next one and bump
+Next free: **X313**, **F44**, **Fix-22**, queue **84**, row order **298**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -327,4 +329,9 @@ Newest last. One dated line per claim, decision, merge or close of an open row; 
 - 2026-12-21: X199 Windows source readers fixed.
 - 2026-12-22: X216 isolated the queued suite temporary path.
 - 2026-12-21: X199 PR #1239.
+- 2026-12-22: X228 and X229 claimed by one thread.
 - 2026-12-22: X200 claimed.
+- 2026-12-22: X217 claimed.
+- 2026-12-22: X217 Rev 2 cleared.
+- 2026-12-22: X217 Reviews clear. Local tests queued.
+- 2026-12-22: X218 claimed.
