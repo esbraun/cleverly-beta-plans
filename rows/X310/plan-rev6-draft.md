@@ -5,25 +5,30 @@ this draft is folded into it. Only the sections that change are here.
 
 ## Evidence so far
 
-- **Pilot (declared seeds, partial):** `blip:ad` and `ipsi:ad` complete at 300 draws, `sdr:ad` at
-  248. `ltmle:ad`, `tmle:ad` and every correctly specified (`cs`) cell are still running.
-- **`cs` preview:** 300 draws a cell on the smoke seed streams, run in the row thread. It is not
-  the pilot; the pilot's own `cs` cells replace it.
-- Scripts: `pilot/x310_read.py`, `pilot/x310_excess.py`, `pilot/x310_split_noise.py`. Intervals are
-  99% draw-level bootstraps. The pilot is descriptive, so nothing below is a verdict.
+- **Pilot (declared seeds, complete):** ten cells at 300 draws, 3,000 of 3,000 records. Three fits
+  refused: two `blip:ad` k2 fits (a class with one member) and one `blip:cs` k2 fit (separation in
+  the node-3 censoring model).
+- Numbers: `pilot/results/` (`<cell>.json`, `excess.txt`, `split-noise.txt`), made by
+  `pilot/x310_read.py`, `x310_excess.py` and `x310_split_noise.py`. Intervals are 99% draw-level
+  bootstraps. The pilot is descriptive, so nothing below is a verdict.
 
 ## Finding 1: r does not measure what the SE misses (changes section 2 and G-r)
 
 Rev 5 says the split variance adds to the estimator's variance and is invisible to the SE, so a
 Wald interval covers about 2 Phi(1.96 / sqrt(1 + r)) - 1. The data contradict this:
 
-| cell, estimand | r_2 - r_10 | error variance, k2 / k10 | mean SE^2, k2 / k10 | excess |
+| cell, estimand | r_2 - r_10 | error variance, k2 / k10 | mean SE^2, k2 / k10 | excess (UB99) |
 | --- | --- | --- | --- | --- |
-| tmle:cs ATE (preview) | 0.067 | 1.077 | 1.050 | +0.026 |
-| blip:ad A1 intercept | 0.174 | 1.161 | 1.173 | -0.019 |
-| ipsi:ad contrast | 0.096 | 1.137 | 1.037 | +0.097 |
-| sdr:ad always | 0.217 | 1.292 | 1.133 | +0.141 |
-| sdr:ad contrast | 0.242 | 1.199 | 1.190 | +0.007 |
+| tmle:cs ATE | 0.064 | 1.061 | 1.049 | +0.011 (0.053) |
+| tmle:ad ATE | 0.114 | 1.131 | 1.075 | +0.052 (0.141) |
+| ltmle:ad always | 0.164 | 1.223 | 1.132 | +0.080 (0.168) |
+| ltmle:ad contrast | 0.168 | 1.204 | 1.157 | +0.041 (0.129) |
+| sdr:ad always | 0.210 | 1.293 | 1.128 | +0.146 (0.255) |
+| sdr:ad contrast | 0.248 | 1.224 | 1.191 | +0.028 (0.123) |
+| ipsi:ad double | 0.029 | 1.042 | 1.016 | +0.026 (0.060) |
+| ipsi:ad contrast | 0.096 | 1.137 | 1.037 | +0.097 (0.158) |
+| blip:ad, five coefficients | 0.088 to 0.174 | 1.036 to 1.161 | 1.124 to 1.173 | -0.077 to +0.001 (0.076) |
+| blip:cs, five coefficients | 0.214 to 0.269 | 1.092 to 1.249 | 1.213 to 1.236 | -0.105 to +0.011 (0.138) |
 
 `excess` is (Var(err_k2) / E SE_k2^2) / (Var(err_k10) / E SE_k10^2) - 1.
 
@@ -40,23 +45,27 @@ estimands. The budget is rev 5's own (a variance ratio of 1.04, a Wald coverage 
 0.005), applied to the quantity that sets coverage. G-v also replaces G1-relative, whose
 [0.93, 1.07] band on the SE ratio allows a variance ratio of 1.14.
 
-This is not a looser test. On present estimates `sdr:ad` and the IPSI contrast would be at risk of
-failing it, and X165's spline case (error SD 0.650 against 0.367 at the same SE) fails it by far.
+This is not a looser test. On the pilot the 99% interval of `excess` excludes zero for
+`sdr:ad` always and the IPSI contrast, so both would probably fail it, and X165's spline case (error SD 0.650 against 0.367 at the same SE) fails it by far.
 Rev 5's controls carry over: injected noise of variance delta x SE^2 raises `excess` by about
 delta. The fold-ordering check is restated on `excess`. The choice was made after seeing pilot
 data, so the design review must judge it, and the gated run uses new seeds.
 
 ## Finding 2: the rate criterion cannot be met (question 1 of the smoke)
 
-B <= 0.2 SE at 250 training rows fails in every adaptive arm read, by a wide margin, although every
-RMSE falls fast enough (all k2 / k10 ratios are at least 1.20, floor 1.16):
+B <= 0.2 SE at 250 training rows fails in every adaptive arm, by a wide margin. Every RMSE falls fast enough (k2 / k10 ratios
+at least 1.20, floor 1.16) except in `tmle:ad`, whose smallest ratio is 1.14:
 
-| arm | B / SE at 250 rows | B / SE at 450 rows | largest observed k2 - k10 shift / SE |
+| arm | B / SE at 250 rows | B / SE at 450 rows | largest observed k2 - k10 shift / SE [99%] |
 | --- | --- | --- | --- |
-| ipsi:ad | 0.78 to 3.34 | 0.42 to 1.82 | 0.061 |
-| sdr:ad | 1.02 to 1.53 | 0.55 to 0.80 | 0.078 |
-| blip:ad (`learned_bound`) | 157 to 210 | 97 to 142 | 0.026 |
-| tmle:ad (smoke, 2 draws) | 2.9 | 2.1 | not read |
+| tmle:ad | 2.74 | 1.87 | -0.095 [-0.135, -0.058] |
+| ltmle:ad | 0.95 to 1.47 | 0.50 to 0.75 | -0.061 [-0.099, -0.026] |
+| sdr:ad | 1.02 to 1.54 | 0.54 to 0.80 | -0.067 [-0.108, -0.023] |
+| ipsi:ad | 0.78 to 3.34 | 0.42 to 1.82 | +0.061 [+0.037, +0.087] |
+| blip:ad (`learned_bound`) | 157 to 210 | 97 to 142 | -0.026 [-0.066, +0.013] |
+
+The shifts are real in the first four arms, and `tmle:ad` is at risk of failing G-shift's
+[-0.1, 0.1].
 
 B is a Cauchy-Schwarz bound: it multiplies two error norms and ignores that the errors are nearly
 uncorrelated. It is an upper limit on the remainder, not an estimate of it. The criterion also reads
@@ -77,14 +86,13 @@ to excuse an arm. B is reported.
 
 ## Finding 3: withheld SEs (question 2 of the smoke)
 
-The finite law loses its interval far more often than the smoke suggested (`cs` preview, first
-estimand):
+The finite law loses its interval far more often than the smoke suggested (first estimand):
 
 | cell | k10 | k5 | k2 | k2_r11 |
 | --- | --- | --- | --- | --- |
-| ltmle:cs | 111 / 600 | 173 / 600 | 730 / 1500 | 18 / 20 |
-| sdr:cs | 105 / 600 | 149 / 600 | 767 / 1500 | 20 / 20 |
-| ipsi:cs | 10 / 600 | 26 / 600 | 136 / 1500 | 9 / 20 |
+| ltmle:cs | 74 / 600 | 119 / 600 | 660 / 1500 | 17 / 20 |
+| sdr:cs | 140 / 600 | 190 / 600 | 821 / 1500 | 20 / 20 |
+| ipsi:cs | 5 / 600 | 16 / 600 | 139 / 1500 | 11 / 20 |
 
 LTMLE and SDR withhold mostly for truncation over 5% of rows, IPSI for an estimate outside its
 range. Coverage among the fits that do report is conditional on an event that depends on K, so on
@@ -104,14 +112,15 @@ alternative, which almost never reports an interval here.
 
 ## Finding 4: relative against absolute calibration (open)
 
-The k10 interval is itself conservative on some cells (`ltmle:cs` SE ratio 0.82 against 0.97 at k2).
+The k10 interval is itself conservative on some cells (`ltmle:cs` SE ratio 0.84 against 0.95 at k2).
 G-v would then fail while the k2 interval is close to nominal. Rev 5's G1-relative had the same
 property. Recommendation: keep G-v relative, and add an outcome, *K sensitivity without
 under-coverage* (G-v fails, G1 passes on k2), which narrows the row to the measured K and does not
 refuse. The design review decides.
 
-Also to diagnose under the *n defect* branch: `blip:cs` coverage is 0.907 [0.865, 0.942] for the A1
-intercept at k10 with an SE ratio of 1.01, so its miss is not a K effect.
+Also to diagnose under the *n defect* branch: `blip:cs` coverage of the A1 intercept is 0.883
+[0.838, 0.927] at k10, 0.902 at k5 and 0.901 [0.864, 0.933] at k2, with an SE ratio of 1.08 at k10.
+It misses at every K, so it is not a K effect.
 
 ## Sizing (first look)
 
@@ -120,24 +129,28 @@ family maximum and the other gates will raise it.
 
 | cell (worst estimand) | SE of `excess` at 300 draws | R, true excess 0 | R, true excess 0.02 |
 | --- | --- | --- | --- |
-| tmle:cs (preview) | 0.016 | 730 | 2,900 |
-| ipsi:ad | 0.025 | 1,900 | 7,500 |
-| blip:ad | 0.035 | 3,600 | 14,400 |
-| sdr:ad (248 draws) | 0.046 | 5,300 | 21,100 |
-| blip:cs (preview) | 0.052 | 7,900 | 31,600 |
+| tmle:cs | 0.017 | 850 | 3,400 |
+| ipsi:ad | 0.025 | 1,900 | 7,700 |
+| blip:ad | 0.035 | 3,500 | 14,100 |
+| tmle:ad | 0.035 | 3,500 | 14,200 |
+| ltmle:ad | 0.036 | 3,800 | 15,000 |
+| sdr:ad | 0.044 | 5,600 | 22,400 |
+| blip:cs | 0.048 | 6,800 | 27,100 |
+
+The finite-law `cs` cells are left out: their `excess` is conditional on the fits that report an SE,
+and that law stops deciding (finding 3).
 
 The adaptive cells cost 160 to 230 CPU-seconds a draw at nine fits, so R = 5,000 for `sdr:ad` alone
 is about 240 CPU-hours. Before fixing R, compare allocations (one or two splits of k10, fewer of k2)
 for the variance of `excess` per CPU-hour. A fold-count margin of 0.04 may not be affordable at a
-true excess of 0.02; that trade-off goes to the design review with the full pilot's numbers.
+true excess of 0.02; that trade-off goes to the design review.
 
 ## Still to do before rev 6 is final
 
-1. Read the full pilot (all ten cells) and replace every preview number.
+1. Done: full pilot read.
 2. Run the R2_hat supplement; settle which adaptive arms decide.
 3. Choose the better-supported finite law, blind as above.
-4. Final sizing with the whole family, the blow-up clause (no blow-up so far: 0 of 600 k10 fits,
-   95% upper bound 0.0064) and the controls.
+4. Final sizing with the whole family, the blow-up clause (one k10 fit in 6,000, `blip:cs` A1 intercept; none on the k2 s0 fits) and the controls.
 5. Enumerate each existing row's fitted fold count, and the fold-resolution sites. Constructors that
    take `n_folds` at `fbfcb136`, beyond the five in the study: `SurvivalDRTMLE` (`drift.py:1683`),
    `SurvivalCTMLE` (`collaborative.py:1944`, default 1), `survival/engine.py:794`,
