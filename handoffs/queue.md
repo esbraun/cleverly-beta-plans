@@ -17,7 +17,7 @@ running. Docker is idle. Neither the X138 calibration nor the X141 selective res
 ## Branches and commits
 
 Every result below is pushed. Each `claude/x151-regen-<slug>-<suffix>` branch in cleverly-tmle has
-a log copy on the same-named plans branch under `rows/X151/fixes/regen/<key>/`.
+a log copy on the same-named plans branch in its X151 `fixes/regen/<key>/` folder.
 
 | repo | branch | head | notes |
 | --- | --- | --- | --- |
