@@ -6,7 +6,7 @@ Audit follow-up row · S4 · found by the implementation review of batch D (X303
 
 At cleverly-tmle `4b1b2f40b`, a text column in these roles raises a plain `ValueError` that names a
 value and no column. Each was read from the code, or run, by the review
-([impl-review](../X196/impl-review.md), archived when batch D closes).
+(`impl-review.md` in X196's folder at plans commit `6ff688fa8`; `archive/INDEX.md` lists it).
 
 - The time and event casts in `survival/engine.py` (`ContinuousSurvivalTMLE._container`) and
   `survival/data.py` (`ContinuousSurvivalData.from_frame`).
