@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | X229 | Check the reference distribution on repeated bands | #1240 | 6ff688f |
 | 2026-12-22 | X196 | Give actionable continuous-dose mediation refusals | #1241 | 6ff688f |
 | 2026-12-22 | X303 | Name invalid survival baselines | #1241 | 6ff688f |
 | 2026-12-22 | X300 | Explain a Fay pattern mismatch | #1241 | 6ff688f |
