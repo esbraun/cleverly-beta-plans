@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Merged #1236 after GitHub confirmed the conflict. Independent review passed. Cache, support, sweep, plot, summary and natural course checks passed, 1017 plus 5498. See handoffs/X186.md.
-- Branches: plans `audit/x186` from 12a092862809, library `audit/x186` @ 93f6b6c0441.
-- Open PRs: Library #1237 mergeable with full checks in progress.
-- Running jobs: Actions 50914214730, 50914214466, 50914260214 and 50914214373 on 93f6b6c0441. No studies.
+- State: Main #1238 clarified study dispositions. All registered study paths are unaffected. See implementation-review.md and sync-review.md. PR body and local docs impact updated. Full checks pending.
+- Branches: plans `audit/x186` from d9b0e7466950, library `audit/x186` @ 93f6b6c0441.
+- Open PRs: Library #1237 mergeable, 93f6b6c0441.
+- Running jobs: Actions full 50914214730 and docs 50931097912. Earlier verification and both prior docs checks on this head passed. No studies.
 - Scratch: %TEMP%/x186-probe and %TEMP%/x186-docs, plus library .venv/x186-m1-cache (cleanup denied by policy).
 - Open decisions: None.
-- Next step: Check full CI, merge and verify.
+- Next step: Verify green and merge.
 
 ## Reproduction
 
