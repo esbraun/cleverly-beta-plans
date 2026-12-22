@@ -81,8 +81,8 @@ smaller n carries a larger split term (X165: r fell from about 0.05 at 500 to 0.
 
 The gates return *pass*, *defect* or *undetermined* (section 5.2). k2 and k5 are read separately, and
 calibration is a third, separate reading, so every state has exactly one outcome. A design test
-enumerates every state of the k2 gates, the clause, the k5 gates, withheld shares, calibration and
-early stops, and asserts that.
+enumerates every state of the k2 gates, the clause, the k5 gates, withheld shares, calibration, fold
+ordering and early stops, and asserts that.
 
 **Two-fold outcome of an estimator: the first line that holds, over its cells.**
 
@@ -98,28 +98,34 @@ early stops, and asserts that.
 - **What line 6 extends.** Keys whose interval kind is the pointwise Wald, t or skew-t interval this
   study reads. Bootstrap and simultaneous-band kinds keep the count they were measured at (for
   example `G02`, full-refit bootstrap at 5; `T02.binary`, bands at 10); a row that mixes kinds is
-  split or carries the value per kind. The declaration-time enumeration lists them.
+  split or carries the value per kind. The declaration-time enumeration lists them. If the fold-ordering
+  check rejects, the extension is to the measured counts only (2, 5 and 10, exact).
 - **Withheld SEs.** A share above 1% at K (99% lower bound at the cell's last look; k10 counts for
   both K) turns a pass at that K into undetermined and never cancels a defect. The card states the
   share.
-- **k5 reading.** The same gates on k5. *Pass*: a refusal message may name five folds. *Defect*: it does
-  not, and the estimator's rows measured at five folds go on Eric's card. *Undetermined*: it does not, and
-  the five-fold rows stay as they are.
+- **k5 reading.** The same gates on k5, over the estimator's cells, first that holds. *Defect*, any gate in
+  any cell: a refusal message does not name five folds, and the estimator's rows measured at five folds go on
+  Eric's card. *Undetermined*, any gate in any cell: the message does not name five folds, and those rows stay
+  as they are. *Pass*, every gate in every cell: the message may name five folds.
 - **Calibration reading (G0 on k10, G1 on k2 and k5), carried by every outcome.** Per estimand and K, the
-  first line that holds; a cell takes its worst:
-  1. *Calibrated*: SE ratio interval inside [0.93, 1.07], and the 99% coverage interval has its lower end
-     at or above 0.92 and its upper end at or above 0.95.
+  first line that holds; a cell, and then the estimator, takes its worst, in the order calibrated,
+  conservative, over-conservative, K effect, n defect:
+  1. *Calibrated*: SE ratio interval inside [0.93, 1.07], and the 99% coverage interval's lower end at or above
+     0.92 (over-coverage alone is no defect).
   2. *Conservative*: the guide's conservative reading, if declared.
   3. *Over-conservative*: any other miss whose SE ratio interval ends above 1.07, with the coverage
      interval's lower end at or above 0.92. Diagnosed; not an n defect.
-  4. At k10, anything else: *n defect*. Diagnosed in this row, and a code defect is fixed here.
+  4. At k10, anything else: *n defect*. Diagnosed in this row, and a code defect is fixed here. One that meets
+     the guide's finite-sample-red rule with no defect found gets its owner row.
   5. At k2 or k5, anything else: *K effect* if the same estimand's k10 is on lines 1 to 3, reported beside
      the gates and never as an n defect; otherwise part of the *n defect*.
 
   Lines 1 and 2: the limits name n = 500 as the smallest n measured, with the size of any conservatism.
   Lines 3 to 5: outcome line 6 extends the rows at their own registered n and does not claim n = 500.
-  `blip:cs` A1 is expected on line 4 (0.924 at k10, 0.952 at n = 2,000); it takes that route and claims no
-  finite-sample-red owner row, whose coverage condition it does not meet. Over-conservative is the
+  `blip:cs` A1 (0.924 at k10, 0.952 at n = 2,000) is expected on line 4 if the cell stops at 12,000 draws
+  (chance about 0.8 at a true 0.924) and on line 1 at 48,000 (about 0.76). On line 4 it claims no
+  finite-sample-red owner row unless it meets that rule's coverage condition; on line 1 the limits state
+  its coverage. Over-conservative is the
   likeliest k10 reading of some `ipsi:ad` (0.75) and `blip:ad` (0.87) estimand; the declaration states each
   reading's chance per cell.
 - **Refusal shape, if Eric chooses it.** X165's option B, so the library keeps one rule: one split
@@ -138,7 +144,7 @@ early stops, and asserts that.
 **Refusal text (if needed).** "A single cross-fitted split with {k} folds under-covers at small n:
 its interval cannot see the split-to-split noise of nuisances fitted on fewer rows (measured in
 study {slug}; Chernozhukov et al. 2018, Remark 3.1). Pass {measured_folds}, or {measured_repeats}, or n_folds=1 for in-sample nuisances." (`n_folds >= 5` on a k5
-pass, else `n_folds >= 10`; `repeats >= 11 with n_folds >= 2` when k2_r11 reads clean.) `BlipProjection`'s text omits the repeats
+pass, else `n_folds >= 10`; `repeats >= 11 with n_folds >= 2` when k2_r11 reads clean, else that alternative is omitted.) `BlipProjection`'s text omits the repeats
 alternative.
 
 **Reach of a refusal** (every fold-resolution site at `fbfcb136` is in `fold-counts.md`, table 2;
@@ -308,8 +314,10 @@ for `IPSI`, with coverage 0.01 to 0.02 lower than at k10. The law does not chang
 0.924 at n = 500, 0.930 at 1,000 (400 draws) and 0.952 at 2,000 (250), with no bias, an SE ratio near 1
 and misses on both sides alike: a small-sample tail effect that fades with n, not a K effect and
 no sign of a code defect. `ipsi:ad` and two `blip:ad` coefficients are conservative (SE over SD 1.06 to
-1.11). They are diagnosed on scratch draws before the declaration; without a diagnosis that finds no
-defect, the conservative reading is not declared.
+1.11). Against the exact-nuisance curve's SD (6,000 draws, `x310_bias.py`'s curves), the k10
+mean SE is 1.00 and 1.01 times it for `ipsi:ad`, so that SE is right and the pilot's low error SD is chance;
+for `blip:ad` it is 1.08 to 1.09 on all five coefficients, a real, mild conservatism. The declaration states
+its cause before it declares the conservative reading for that arm; `ipsi:ad` does not get one.
 
 ### 5.2 Gated study G
 
@@ -341,18 +349,20 @@ other stop, extension or peek is allowed; every look is written to the record.
 - **Coverage clause.** Read in the cell that has the G-v or G-shift defect, per estimand, k2 averaged
   over its splits, bootstrap by draw at the look's level. *Covers*: the lower bound of cov(k2) - cov(k10) is
   at least -0.01 and that of cov(k2) at least 0.93, for every estimand. *Under-covers*: either upper
-  bound is below its limit for some estimand (Holm); if only the 0.93 part misses while the paired part
-  covers, the clause reads undetermined, since k10 may be as low. Otherwise undetermined. The -0.01 is the loss at an
+  bound is below its limit for some estimand (Holm); a miss of the
+  0.93 part counts only if that same estimand's paired part does not cover, since k10 may be as low. If no miss
+  counts and the clause does not read *covers*, it is undetermined. The -0.01 is the loss at an
   excess^z of about 0.085; 0.93 is one point above the guide's floor. Both only set which recommendation Eric's
   card carries, since every such defect goes to him with the coverage numbers.
 - **G0 and G1 (calibration of the shipped interval), on k10 and on k2, k5.** The SE ratio is mean SE
   over error SD, the repo's orientation: 99% bootstrap interval inside [0.93, 1.07]; and the coverage
-  clauses of `guide/studies.md`, "Red cells", declared before the run, with the conservative reading for all
+  clause of the calibration reading in section 1, with the conservative reading for all
   calibration cells of an arm alike once the diagnosis above allows it.
 - **Reported only.** r_2 and its robust twin; rev 6's `excess` with the mean and median SE^2 ratios; the bias of
   every K (P_n D_0 stored per draw) and the remainder's SD; the RMSE ratios; empty-cell, truncated and
   withheld shares; the present-law stress cells.
-- **Fold ordering.** Per cell and estimand (Holm), a one-sided test at 0.01 at the cell's last look that
+- **Fold ordering.** Per cell and estimand (Holm), a one-sided test at 0.01 at the cell's last look, on the draws
+  where both arms were fitted, that
   excess^z_5 exceeds excess^z_2, and that zero (k10) exceeds excess^z_5 by more than 0.04. A rejection makes that estimator's
   axis exact-match. The design test states its power at a reversal of 0.04.
 - **Conditional stage.** For an estimator on outcome lines 2 or 3, k2_r11 (one fit, `repeats=11`; not
@@ -410,7 +420,7 @@ probability of each outcome line at a true excess^z of 0, 0.02, 0.04 and 0.08 an
 
 **Seeds.** A named stream per estimator, arm and control; a look continues the same stream.
 
-Design review (Opus, `guide/step-prompts.md` section 7) runs on this plan before any gated run (review 6: revise; its findings are folded into rev 7).
+Design review (Opus, `guide/step-prompts.md` section 7) runs on this plan before any gated run (review 6: revise; folded into rev 7; review 7: revise, folded into rev 8; a confirmation review of rev 8 left one clause, fixed as it prescribed. The declaration gets its own review).
 Placement follows `guide/studies.md` "Where a study runs".
 
 ## 6. Plots and assessment
