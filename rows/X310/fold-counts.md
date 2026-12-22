@@ -1,5 +1,10 @@
 # X310 fold counts of the existing support rows (cleverly-tmle fbfcb136)
 
+**Corrected 2026-12-22** (`fold-axis-report.md`, `fold-axis-review.md`). T49 and T50 rows ran 10 folds, the
+default, except T49.weighted, T49.intermediate and T50.intermediate at 5: this table took the Super
+Learner's inner folds. T03.binary ran 10 only; its two-fold fits target by fold and belong to T04.
+The shipped values are in `src/cleverly/_support_folds.py`.
+
 Read-only trace from source; no test or study was run. Row lines are `src/cleverly/_support_rows.py`; declarations are under `tests/studies/`.
 "Folds" = outer folds fitted with one split by the study behind the row. `R=` marks repeats. A row is in scope if `key.splitting != ("in_sample",)`:
 **224 rows (136 point, 88 longitudinal)**, including AdaptiveIPTW, RieszTMLE, SNMM and BlipProjection. Only `G42.repeated*` carry a fold axis (`outer_folds=2`, `repeats=11`, `_support_rows.py:6880`).
