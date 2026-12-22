@@ -2,13 +2,12 @@
 
 ## Current state
 
-- State: CI found the missing treatment-level reader entry. Independent review cleared the exact pin and four direct policy controls in 51b9faddf9a.
-- Branches: Plans `audit/x220-ci` @ 4922c93544b4. Library `audit/x220` @ 51b9faddf9a.
-- Open PRs: [cleverly-tmle #1253](https://github.com/esbraun/cleverly-tmle/pull/1253), CI pending.
-- Running jobs: GitHub Actions 51028041884 on #1253 and local mixed-node regression tests. No studies.
-- Scratch: Windows temporary directory files X220matrix.log, X220pair.log, X220links.log, X220plot.log, X220nox.log and X220nox2.log.
+- State: Library #1253 merged at 9da9cde1316. The reviewed and merged trees match. Post-merge probe passed.
+- Branches: Library `audit/x220` @ 51b9faddf9a (merged), plans `audit/x220-archive` based on 752e19914c70.
+- Open PRs: none for the library row.
+- Running jobs: [main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51044813705).
 - Open decisions: none.
-- Next step: Verify green jobs on 51b9faddf9a and merge #1253 before checking main.
+- Next step: Check the main run and close X220 through the archival PR.
 
 ## Reproduction on 2026-12-22
 
@@ -68,3 +67,22 @@ The restored file matched the Git blob. No failing tests remain locally.
 The failing inventory test and three neighboring controls passed after the change. No production
 code, threshold, theory or study changed. PR #1253 names both shared test changes. The original
 run was superseded. Gate the merge on the replacement head only.
+
+## Post-merge verification
+
+The 1,807 mixed-node, restricted mean, sweep and plot checks passed together after the CI repair.
+CI, verification and docs impact passed on 51b9faddf9a. The merge tree and reviewed tree both
+have hash 9a2fbdc7c593c6e283a3f20939f122bfed775e83. No PR test jobs remained.
+
+The independent check repeated the reproduction with custom estimate names on the merge tree.
+The coordinator compared the original probe output to the post-merge values. Each estimate
+and interval below was identical. A separate baseline extraction was unavailable.
+
+| Request | Estimate | Interval | Merged support |
+| --- | --- | --- | --- |
+| Visit 5 difference | 0.26118778067042325 | (0.12754105387255896, 0.3948345074682875) | G14.survival |
+| Visit 4 difference | 0.15170574834465894 | (0.055150862213146454, 0.24826063447617142) | experimental |
+| Visit 5 arm 1 | 4.037766836693386 | (3.943129333563644, 4.132404339823128) | experimental |
+
+Visit 4 arm 1 was also experimental. No experimental read cited a row or evidence. All 15
+parent risks and simultaneous bands retained their values and G14.survival support.
