@@ -39,9 +39,15 @@
     find a library that reaches it or restate the criterion; that is a design-review question.
   - IPSI fits on both laws read `experimental` (the support key); the reader tabulates labels
     per K.
+- Pilot status, 2026-12-22 00:47Z: on schedule, no change to shards. Pushed: `blip:ad` and `ipsi:ad`
+  300 of 300, `sdr:ad` 248 of 300. Two of 1,500 `blip:ad` k2 fits refused (a class with one member). `ltmle:ad` and `tmle:ad` follow, then the
+  `cs` cells in minutes. Expected finish about 01:40Z (shards 1, 3) and 02:20Z (shard 2).
+- Rev 6 draft: `rows/X310/plan-rev6-draft.md` (unreviewed), from the partial pilot and a 300-draw
+  preview of the `cs` cells on the smoke seeds. It replaces the r gate, the rate criterion and the
+  finite law, and lists what remains.
 - Open decisions: none for Eric yet.
-- Next step: when the runners report, read the pilot (items 1-7) and write plan rev 6 (plan 8,
-  step 3).
+- Next step: when the runners report, read the full pilot, run the R2_hat supplement, and finish the
+  draft's "Still to do" list; then the Opus design review.
 
 ## Log
 
@@ -55,3 +61,4 @@ One dated entry per step, newest last.
 - 2026-12-21: plan review 4 (revise); plan rev 5.
 - 2026-12-21: plan review 5 clean (implement); minors folded.
 - 2026-12-21: pilot driver and reader written and smoked; runner brief (3 shards); checkpoint branch `claude/x310-pilot-ckpt`.
+- 2026-12-22: partial pilot read (three adaptive cells); plan rev 6 drafted.
