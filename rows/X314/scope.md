@@ -4,7 +4,7 @@ Follow-up to X151-F18 · S3 · method and study · library roadmap F44 (f)
 
 ## Evidence
 
-`drtmle-raw/README.md` and cleverly-tmle PR 1257.
+`../X151/fixes/F18/step8/drtmle-raw/README.md` and cleverly-tmle PR 1257.
 
 - X151-F18 reads the variance of `TMLE` at a calibrated propensity. `DRTMLE` cannot take that. Its
   mechanism correction already repairs the propensity's level (`1/g - g_r2/g_r1 = 1/g_r1`), so
