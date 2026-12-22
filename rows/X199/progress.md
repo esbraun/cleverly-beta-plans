@@ -1,10 +1,10 @@
 # X199
 ## Current state
 
-- State: Windows suite finished at 6eedadca783. Two Windows decoding failures fixed, both passed and fresh review clear. 576 setup errors all point to vanished worker directories. See handoffs/X199.md. Study verification and other reviews clean.
+- State: All reviews, no-fit verification and local checks complete. All 576 interrupted setups reran in isolation with 575 passes and one Windows skip. Both encoding checks passed on the fix. See handoffs/X199.md.
 - Branches: Library `audit/x199` @ 34c16f2e5e6. Plans `audit/x199-checkpoint` @ 8cefd1ab26be.
-- Open PRs: No library PR.
-- Running jobs: Local session 45577 PID 29192 runs 576 cases on private temp path. See .venv/x199-retest.log.
+- Open PRs: Library #1239 mergeable, CI pending.
+- Running jobs: Actions full 50949595922 and PR 50949568366, docs-impact, verification and label jobs. No local runs.
 - Scratch: %TEMP%/x199-{targeted,mutations,docs,lint,format,mypy,collect}.log, %TEMP%/x199-body.md, %TEMP%/x199-pkg (cleanup denied), $HOME/x199-rt.
 - Open decisions: none for Eric.
-- Next step: Check 576 interrupted cases.
+- Next step: Check full CI.

@@ -8,4 +8,6 @@ The evidence review covers structural nested means and repeated splits, SNMM cel
 
 The 185 structural estimator checks, 50 support checks, lint, formatting, mypy, prose, Sphinx build, package metadata, archive and clean-install checks passed. A fresh run of the four structural mutation modules passed all 269 tests after concurrent source edits invalidated line numbers in an earlier run.
 
+Windows fast suite (`pytest -q -n auto --dist loadgroup`, four workers) recorded 81,174 passes, 2,826 skips and 11 expected failures. Two source checks failed on the native encoding and passed after the UTF-8 fix. Temporary worker directories disappeared during the run. All 576 affected node IDs ran again with a private base directory, with 575 passes and one platform skip for sysconf.
+
 Docs-waiver: docs/technical-reference/index.md: The structural row already lists the 21 paired comparisons and both reporting studies. The support checks change no reference, comparator result or study link in this index.
