@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Both limitation checks passed on the repaired branch. Independent review cleared the merge with one wording nit. The local suite is queued.
-- Branches: Library `audit/x218` @ 2884ebb3c01 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
+- State: Sync review cleared and wording nit addressed. Final clean installs and site build passed. Local suite queued.
+- Branches: Library `audit/x218` @ 6b0c0f5a517 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Windows fast suite waiter session 9541 PID 13580 behind X217 PID 18104. See handoffs/X218.md. No studies.
+- Running jobs: Windows fast suite waiter session 49109 PID 27220 behind X217 PID 18104. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout needed for the local fast suite.
 - Open decisions: None for Eric.
-- Next step: Check final gates behind X217. Check X216 dependency.
+- Next step: Monitor fast suite after X217. Check X216 dependency.
 
 ## Reproduction on e88577adc2a
 
@@ -48,3 +48,5 @@ Repeat implementation review passed. Distribution checks on 45de5214264 passed f
 X216 finished its local run and fixed the shared limitation list in b6f35780b30. Integrate via X216 after the live artifact checks and verify the combined study page. X217 waiter 18104 now follows X218. Main push and full CI passed on 88b48c4a05f.
 
 Integration session 65253 finished with 16,308 passed, 2,751 skipped and one shift-policies count failure. X216 restored the eighth limitation. Merged its correction at 23fc15a5312 and the main repairs at 2884ebb3c01. Both shift limitations checks now pass. Conflict resolutions preserve the T21 grid limits, X216 ordinary targeting and cap removal, and main’s separate SNMM rate sentence.
+
+The merged code passed Ruff lint and formatting, mypy, prose and nox -R -s docs. The rendered point TMLE page includes the explicit contrast corrected in 6b0c0f5a517. Build, Twine strict, archive checks and both clean installs passed again. See .venv/x218-*3.log.
