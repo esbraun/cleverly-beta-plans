@@ -1817,8 +1817,8 @@ rejected (plan review 7, M1).
 - **Sizing (5.0) under the rule.** A boundary-adequate cell (coverage 0.925, bias 0.10 SD,
   paired ratio 0.70, SE ratio 1.10) can now also fail at a fail look, and its final level differs
   slightly from 0.005. The design test recomputes `family_pass_probability` per key under the
-  sequential rule by numerical integration of the five-look path and checks the 0.5 expected
-  study error of 5.0 (rev 7.6). If a key misses, R's cap rises by 2,000 as 5.0 says.
+  sequential rule by numerical integration of the five-look path and checks the study
+  error of 5.0 (at most 0.10 a study, rev 7.6). If a key misses, R's cap rises by 2,000 as 5.0 says.
 - **At the cap** (5.0; plan review 7, m1): a red in a listed key, decided at whichever look, is
   rerun once on the `rerun` stream at 8,000 draws, and its verdict is G1 and G2 on the first run's
   draws up to its deciding look pooled with the fresh 8,000. The two-stage error stays at most
