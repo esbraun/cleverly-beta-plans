@@ -177,7 +177,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low-dose support. |
 | 199 | X216 [Shift and cap](rows/X216/scope.md) | S1 EFA-033 behind X207 | audit/x216 | Monitor. |
 | 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 fast queued | audit/x217 | Monitor local suite. |
-| 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 Replay fix 45de5214264 | audit/x218 | Repeat implementation review. |
+| 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 Re-review 45de5214264 | audit/x218 | Check repeat review and gates. |
 | 202 | X219 [Restricted treatment ratios](rows/X219/scope.md) | S1 EFA-036 Rev 2 | audit/x219 | Review Rev 2. |
 | 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Compare visits 5 and 4. |
 | 204 | X221 [Distinguish weighted arm risk from a weighted contrast](rows/X221/scope.md) | S1 EFA-038 fix queued | none | Compare G15 risk and difference. |

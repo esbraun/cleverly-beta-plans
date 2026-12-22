@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Fitted-route checks now cover both shift rows. Regression and integration checks are running. No study changes.
+- State: Both replay blockers have regression witnesses and fixes. Updated policy tests and site build pass. Independent repeat review pending.
 - Branches: Library `audit/x218` @ 45de5214264 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Local integration pytest -q -n 0, session 65253. See .venv/x218-integration.log and .exit. Regression and static checks in .venv/x218-tests and .venv/x218-src. No studies. Initial site build passed. See .venv/x218-docs.log and .exit.
+- Running jobs: Local integration pytest -q -n 0, session 65253. See .venv/x218-integration.log and .exit. Regression and static checks in .venv/x218-tests and .venv/x218-src. No studies. Site builds passed. Python 3.12 package rechecks in session 52759, .venv/x218-*2.log. See .venv/x218-docs.log and .exit.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Repeat implementation review. Merge after X216.
+- Next step: Check repeat review and gates. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
@@ -40,3 +40,5 @@ Implementation review on 52b84c262ed reproduced two incorrect support upgrades d
 At this head, 169 tests passed in the three edited support modules. The tier checks passed and both targeted density reconstruction tests passed. Ruff lint, format and mypy passed. The integration, build and site jobs are recorded separately.
 
 At 52b84c262ed nox -s docs, build, strict Twine, archive checks, clean Python 3.12 wheel with pandas and sdist with polars passed. Replay witnesses at 51eae599092 produced four expected failures. Route fix 45e778060d3 and related documentation are under test. Check package and site again after remediation.
+
+45de5214264. Both review blockers addressed, see implementation-review.md. All three statistical reviews passed. Updated site built with nox -R -s docs and impact passed against b933d94135b. Run against main after X216. No studies.

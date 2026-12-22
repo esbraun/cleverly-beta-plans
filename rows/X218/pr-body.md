@@ -4,7 +4,9 @@ Read src/cleverly/_support.py first. T21 matched a known density without checkin
 
 ## Evidence
 
-The primary shift-policies study covers five targets at 320 core bins. The 20-bin Python property evidence covers only the capped shift against natural course with both nuisances correct. Refinement preserves core boundaries. Lost quantiles, unavailable provenance and other grid sizes cannot establish these claims. The separate learned-density route retains its own grid and policies.
+At 45e778060d3 the policy module passed all 157 tests, including both fitted-route regressions. A focused rerun passed 12 cases. The new route witnesses had four failures before the fix.
+
+The primary shift-policies study covers five targets at 320 core bins. The 20-bin Python property evidence covers only the capped shift against natural course with both nuisances correct. Refinement preserves core boundaries. Lost quantiles, unavailable provenance and other grid sizes cannot establish these claims. The separate learned-density route retains its own grid and policies. On replay, changing a declaration cannot make a learned fit count as known or confer the 40-bin label on another resolution.
 
 The shift-policies and point-shift-learned-density results stand. No numerical fitting, targeting or interval computation changes. Other density studies are unaffected because the extra diagnostic reports a count from existing quantiles. No artifact or study declaration was regenerated.
 
