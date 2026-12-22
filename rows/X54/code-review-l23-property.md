@@ -65,7 +65,7 @@ Caught: no G1 at fail looks, no lock, G2- imputation removed, boundary_pass unli
 | m1 availability | Fixed: exact bounds at interim looks. Plan 5.8. |
 | m2 replay | Id sums and the audit file checked; an independent refit sample goes in the property brief. |
 | m3, m4, m5, m6, m7 | Fixed (start over on a missing file; memory and I/O errors raise; flags validated; 752 keys; packing by expected draws). |
-| m8 record-time items | Open, before registration: clause rule in `PROPERTY_RULES`, module lists, unreadable cells. |
+| m8 record-time items | Fixed at `b47e41b4` (own thread, two Opus medium reviews): clause rule, combine, floors, record check and module lists in `few_cluster_longitudinal_record.py`. `properties.csv` publishes the positive and control rows; the diagnostic arms stay in the moments. Looks and lost draws are Parquet in the record. A control row's `passed` reads clause 1 on every law, with the licence in `gated_decision` and the floors. `point-floors.csv` counts cells left undecided beside a red row, which the evidence page states. The combine takes the property stream only: the `rerun` stage of 5.0 is needed only if the design test lists a key at the cap. Left for registration: registry entry, `regenerate.py`, `MOMENT_RECORD_FILES`, `red_cells.py`, `document.py` and the page. |
 
 ## Re-review (2026-12-22, Opus medium) and its remediation (cleverly-tmle `72727724`)
 

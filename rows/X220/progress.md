@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Independent reviews cleared the implementation at 508e3cd0c9e after the learner guidance fix. Main repair #1249 owns #1250.
-- Branches: Plans `audit/x220-validation` @ 4b8ca4607c0c. Library `audit/x220` @ 508e3cd0c9e.
-- Open PRs: none for the library row.
-- Running jobs: Local confirmation of the combined sweep and plotting modules with the default environment. No studies or checkpoints.
+- State: CI found the missing treatment-level reader entry. Independent review cleared the exact pin and four direct policy controls in 51b9faddf9a.
+- Branches: Plans `audit/x220-ci` @ 4922c93544b4. Library `audit/x220` @ 51b9faddf9a.
+- Open PRs: [cleverly-tmle #1253](https://github.com/esbraun/cleverly-tmle/pull/1253), CI pending.
+- Running jobs: GitHub Actions 51028041884 on #1253 and local mixed-node regression tests. No studies.
 - Scratch: Windows temporary directory files X220matrix.log, X220pair.log, X220links.log, X220plot.log, X220nox.log and X220nox2.log.
 - Open decisions: none.
-- Next step: Check the combined plot run and library repair #1249 before opening the library PR.
+- Next step: Verify green jobs on 51b9faddf9a and merge #1253 before checking main.
 
 ## Reproduction on 2026-12-22
 
@@ -44,10 +44,27 @@ The study inputs, estimates, draws and verdicts remain unchanged. No rerun appli
 - The links module passed 7,676 checks across runs after restoring 123 tracked paths.
 - Sweep and plot matrix ran 1,653 tests. The first invocation failed 83 plot cases, which passed
   under MPLBACKEND=Agg. The original sweep plus the first failing case passed together on the
-  default backend. The original failure's cause is unconfirmed.
+  default backend. The exact original command then passed all 1,653 tests in 402.72 seconds. The initial cause is unconfirmed.
 - Ruff lint and format, mypy, prose, docs impact with the draft body, nox docs and the
   incremental rebuild after learner guidance passed. The additional notebooks contain no
   restricted mean claims. Scope and refusals describes unchanged input checks. Reading output
   explains the necessary distinction between level and contrast.
 - The claim review found no statistical issue. The implementation and docs reviews found one
   shared major. The repeat review cleared all six learner guidance edits at 508e3cd0c9e.
+
+## Sync and PR on 2026-12-22
+
+Main repair #1249 merged at 88b48c4a05f. The merge into audit/x220 left all nine reviewed
+files unchanged. Ruff, mypy, docs impact on the submitted body and 1,645 targeted tests
+passed across runs. Two C09 checks needed the tracked folds included again after the merge.
+The restored file matched the Git blob. No failing tests remain locally.
+
+## Mixed-node review
+
+| Finding | Decision | Evidence |
+| --- | --- | --- |
+| CI job 157504357044 flagged an unreviewed level reader | Fixed in 51b9faddf9a | Static Regimen check precedes level access. Mixed nodes require JointPolicy. Four mixed policies directly exercise the early return. The two-sided inventory rejects a stale entry. See [review](ci-review.md). |
+
+The failing inventory test and three neighboring controls passed after the change. No production
+code, threshold, theory or study changed. PR #1253 names both shared test changes. The original
+run was superseded. Gate the merge on the replacement head only.

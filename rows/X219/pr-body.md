@@ -16,6 +16,8 @@ Only support metadata and its presentation change. Estimates, standard errors, i
 
 Updated the point TMLE reference, scope and refusals, evidence overview, treatment adjustment evidence page, validation grid, data design guide and learner guide. The guides distinguish learner validation from interval support. The general explanation of per-estimate labels in `reading-output.md` still applies.
 
+Docs-waiver: docs/technical-reference/inference.md: Passing the estimate name changes the evidence label only. The inference status, arm leverage correction and interval calculation are unchanged.
+
 Docs-waiver: docs/technical-reference/index.md: The index links to the same T54 study without listing targets or fitting modes.
 
 ## Checks

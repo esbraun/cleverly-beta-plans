@@ -8,9 +8,9 @@ On a single fit, the visit-4 difference was 0.151706 and the visit-5 difference 
 
 The registered point-treatment survival and full-refit bootstrap and derived contrasts studies are unaffected. The change classifies sums after estimation. It preserves the fitted arrays, bootstrap draws, study targets and verdicts. No study or artifact changed.
 
-The shared restricted mean test module now checks both horizons on one fit and passes integer nodes to its wide-grid helper. No exemption or threshold changed. An in-memory substitution of design length for the requested horizon failed the new witness.
+The shared restricted mean test module now checks both horizons on one fit and passes integer nodes to its wide-grid helper. The mixed-node test registers the new treatment-level reader `LongitudinalResult._static_arm`. This helper requires a static regimen before reading levels. Mixed nodes require a joint policy. Four mixed survival policies now exercise the rejection directly. The existing check rejects a stale registry entry. No threshold changed. An in-memory substitution of design length for the requested horizon failed the new witness.
 
-Local pytest checks covered 1,462 estimator and support cases, 1,653 sweep and plot cases and 7,676 documentation link cases across runs. Missing tracked fixtures were restored in the lean checkout. The 83 plot cases that failed on the first combined run passed in isolation with MPLBACKEND=Agg. CI covers the broader suite and packaging.
+Local pytest checks covered 1,462 estimator and support cases, 1,653 sweep and plot cases and 7,676 documentation link cases across runs. Missing tracked fixtures were restored in the lean checkout. The first combined sweep and plot run failed 83 plot cases. All 83 passed separately, and the original combined command then passed all 1,653 cases without changes to the tests or plotting code. CI covers the broader suite and packaging.
 
 ## Docs
 
