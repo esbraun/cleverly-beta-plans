@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.8, 2026-12-22
+Rev 7.9, 2026-12-22
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1594,9 +1594,20 @@ catches it.
   - Only the licensed estimates gate there; the others of the same fit are not read. Every regimen
     stays in the fit unless its adverse rule left the design (5.9).
   - Their heavy-tail flags, predicted floors and clear reds come from the step pilot. Deferral pools
-    both latents, so a key clearly red at 39 clusters runs no step cell.
+    both latents, so in a key clearly red at 39 clusters only step cells that are themselves clear
+    reds there run (5.8).
   - The sizing table is made again with these cells and checked against the 0.10 study error.
     Combinations the step does not license take the terminal rule of 5.0 and are listed on the page.
+- **Step reading** (rev 7.9; 380 keys, 29 CPU-h; `diag/l23-read/s-l2/`).
+  - The step licenses 31 of the 192 missing combinations. The other 161, on 84 keys, take the
+    terminal rule: clause 1 is reported only, and the docs name the keys
+    (`terminal_size_types` in `pilot-sizing.csv`).
+  - 1,402 step cells on 247 draw keys join the run, 161 of them deferred. Three in-sample keys'
+    predicted floors rise: `k2_l3_censored_end` `arm_mean_static` 7 to 8, and `k3_l2_none_end`
+    `arm_mean_always_never` 7 to 15 and `arm_mean_static` 6 to 11.
+  - The primary stays at 10 clusters (0.980), and the chance of any false red at 0.020.
+  - Expected cost 2,310 CPU-h (3,714 at the cap). **S-l2 is declared again at 2,500 CPU-h**, which
+    covers the primary, the resolution run and reruns, returning above 3,100.
 
 ### 5.3 S-l3: `few-cluster-longitudinal-msm`
 
