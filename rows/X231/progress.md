@@ -6,9 +6,9 @@
   memory refit, the docs, the tutorial and the ledger rows are on the branch, and two implementation
   reviews are resolved ([1](implementation-review-1.md), [2](implementation-review-2.md)). The
   second excluded pilot is done ([summary](pilot2/summary.txt)); the studies phase is next.
-- **Branches:** cleverly-tmle `claude/project-thread-6hjp2d` @ 27ca206ba3f7ecee22fe46bf3535c0487090c3c2.
-- **Open PRs:** none in cleverly-tmle. Do not open one until the coordinator says the 0.2.12 release PR
-  is in and the study has passed. The draft body is [pr-body.md](pr-body.md).
+- **Branches:** cleverly-tmle `claude/project-thread-n14xya`, which holds `claude/project-thread-6hjp2d` @ 27ca206b and
+  main at 0.2.12.
+- **Open PRs:** none in cleverly-tmle. PR #1260 (0.2.12) has merged; open one once the study has passed. The draft body is [pr-body.md](pr-body.md).
 - **Running jobs:** none. The pilot's rows stay on plans branch `claude/x231-pilot2` @ `87f3c7ba`.
 - **Open decisions:** none waiting on Eric.
 - **Next step:** set R by plan section 5. The pilot's six gated targets cover 0.9483 to 0.9503 and their

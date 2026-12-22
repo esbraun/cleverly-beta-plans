@@ -3,7 +3,7 @@ order: 214
 priority: S1
 title: [Qualify SNMM intervals near the information floor](scope.md)
 status: S1 EFA-048 fix, implemented and reviewed, second pilot done, study next
-owner: thread "Fix serious audit finding X231"
+owner: thread "Prepare sparse-data SNMM interval study [X231]"
 next: Declare snmm-near-floor from progress.md.
 ---
 
