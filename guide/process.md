@@ -163,6 +163,7 @@ every pause, not only at the end of a row.
 The `tracker-drift` workflow runs `tools/tracker_drift.py` every three hours, checks each rule
 above against git and GitHub in both repos, ignores anything younger than six hours, and keeps one
 open issue titled "TRACKER drift" with a line per finding; the issue closes itself on a clean run.
+An open issue dated more than a day ago means the workflow itself is broken: fix that first.
 The coordinator sends each finding to the thread that owns the row, or fixes it in a plans PR when
 none does. A finding that is not drift is fixed in the script, with a test, not waived in TRACKER.
 The plans session hooks also stop a turn that ends with plans changes uncommitted or unpushed,

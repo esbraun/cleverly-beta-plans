@@ -463,9 +463,10 @@ class PlansGit:
         self.root = root
         self.open_ids = {norm_id(i) for i in open_ids}
         self._main: History | None = None
+        self._main_tree: dict[str, str] = {}
 
-    def history(self, ref: str, since: dt.datetime | None = None) -> History:
-        """What ``ref``'s history did to each path, read in one ``git log`` pass.
+    def history(self, *refs: str, since: dt.datetime | None = None) -> History:
+        """What the commits ``refs`` select did to each path, read in one ``git log`` pass.
 
         One pass per ref, never one per path: main has thousands of commits and a study branch
         touches hundreds of files, and a ``git log -- <path>`` per file is what made the workflow
@@ -473,35 +474,30 @@ class PlansGit:
         a log limited to one path sees it.
         """
         # A merge shows its change against the first parent, so a conflict resolution counts.
-        args = ["log", ref, "--raw", "--no-abbrev", "--no-renames", "--diff-merges=first-parent",
+        args = ["log", *refs, "--raw", "--no-abbrev", "--no-renames", "--diff-merges=first-parent",
                 "--format=%x00%ct"]
         if since is not None:
-            args.insert(2, f"--since={since.isoformat()}")
+            args.append(f"--since={since.isoformat()}")
         return History.parse(self.git(*args) or "")
 
     def main_history(self) -> History:
         if self._main is None:
             self._main = self.history("origin/main")
-            tree = self.git("ls-tree", "-r", "origin/main") or ""
-            self._main.blobs.update(line.split()[2] for line in tree.splitlines()
-                                    if len(line.split()) >= 3)
+            self._main_tree = self.tree("origin/main")
+            self._main.blobs.update(self._main_tree.values())
         return self._main
 
     def main_blobs(self) -> set[str]:
         """Every blob main ever held, so a file moved, then deleted by close-row, counts as landed."""
         return self.main_history().blobs
 
-    def blobs(self, ref: str, paths: list[str]) -> dict[str, str]:
-        """``path -> blob`` at ``ref`` for the paths that exist there, in one call."""
-        if not paths:
-            return {}
-        try:
-            out = subprocess.run(["git", "-C", str(self.root), "cat-file", "--batch-check"],
-                                 input="".join(f"{ref}:{p}\n" for p in paths), capture_output=True,
-                                 text=True, errors="surrogateescape", timeout=60).stdout.splitlines()
-        except (OSError, subprocess.SubprocessError):
-            return {}
-        return {p: line.split()[0] for p, line in zip(paths, out) if not line.endswith("missing")}
+    def tree(self, ref: str) -> dict[str, str]:
+        """``path -> blob`` of every file at ``ref``, read from trees so a blobless clone suffices."""
+        out = {}
+        for line in (self.git("ls-tree", "-r", ref) or "").splitlines():
+            meta, path = line.split("\t", 1)
+            out[path] = meta.split()[2]
+        return out
 
     def git(self, *args: str) -> str | None:
         try:
@@ -526,11 +522,13 @@ class PlansGit:
         if self.git("rev-parse", "--verify", "-q", ref) is None or self.git(
                 "rev-parse", "--verify", "-q", "origin/main") is None:
             return None
-        branch = self.history(ref, since)
+        # Only the branch's own commits: main's last two weeks touch tens of thousands of files, and
+        # reading them again for every branch overran the timeout from 2026-12-11 on.
+        branch = self.history(ref, "^origin/main", since=since)
         main = self.main_history()
         out = []
         paths = sorted(branch.touched)
-        mine_all, theirs_all = self.blobs(ref, paths), self.blobs("origin/main", paths)
+        mine_all, theirs_all = self.tree(ref) if paths else {}, self._main_tree
         for path in paths:
             mine, theirs = mine_all.get(path), theirs_all.get(path)
             if mine is None:
