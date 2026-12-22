@@ -220,5 +220,5 @@ costs memory for nothing except where a later step needs the matrix.
 | 9 | adopted. The sentence is gone, the assumptions and the cited table row are stated, and a heteroskedastic cell is gated | 0, 2, cell 9 |
 | 10 to 14 | adopted | 7; 5; 3; 2; 3 |
 
-[Pilot 5](pilot/pilot5.txt) runs the amended count at its limit: coverage .946 to .964 in the ten cells
-within it. The one cell past it, 20 columns on 200 whole-treated clusters, reads .932.
+[Pilot 5](pilot/pilot5.txt) runs the amended count at its limit: coverage .946 to .960 in the cells within
+it. Two are past it: 3 columns on 40 whole-treated clusters reads .964, and 20 on 200 reads .932.
