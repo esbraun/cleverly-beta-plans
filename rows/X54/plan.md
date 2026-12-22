@@ -1840,7 +1840,7 @@ rejected (plan review 7, M1).
 - **Code** (step 6): the shard runs each draw key look by look; at each look it runs the
   registered summary and verdict code on the rows so far for each configuration still open and
   drops the decided configurations from the key's fit list. The look's decisions
-  (`property-looks.csv`: cell, look, decision, statistics) and the checkpoint that carries the
+  (`property-looks`, a CSV per key and one Parquet file in the record, rev 7.6: cell, look, decision, statistics) and the checkpoint that carries the
   open set are written in one atomic step (one file renamed into place), so a restart between
   them cannot resume with a stale open set (plan review 7, m5). The moments record holds one
   block per look interval (0-1,000, 1,000-2,000, 2,000-3,000, 3,000-5,000, 5,000-8,000) per cell
