@@ -1,6 +1,6 @@
 # X311 Label the band of a targeting curve
 
-S3 · found by the plan review of audit batch A (`rows/X204/plan-review.md`, finding 2) · fix
+S3 · found by the plan review of audit batch A (finding 2 of the X204 plan review, archived at 6ff688fa8) · fix
 
 ## Evidence
 

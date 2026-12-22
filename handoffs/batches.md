@@ -6,7 +6,7 @@ Each row's scope is `rows/<ID>/scope.md`.
 
 | batch | area | rows | shared files and order | owner | status |
 | --- | --- | --- | --- | --- | --- |
-| A | Dose and simultaneous bands | X204, X205, X206, X270, X272 | none | Claude batch A thread, 2026-12-22 | cleverly-tmle PR #1243 open, reviewed clean ([review](../rows/X204/impl-review.md)); merges on green CI, then all five rows close; branch `claude/project-thread-3cds16` |
+| A | Dose and simultaneous bands | X204, X205, X206, X270, X272 | none | Claude batch A thread, 2026-12-22 | closed 2026-12-22, cleverly-tmle PR #1243 |
 | B | Support reasons and derived labels | X214, X215, X225, X227, X233, X284, X302, X305 | `_support.py`, `_inference_status.py` | Claude batch B thread, 2026-12-22 | [plan](../rows/X215/plan.md); implemented and [reviewed](../rows/X215/implementation-review-1.md) on cleverly-tmle `claude/project-thread-6fas3o` @ `e82398f4b`, built on `claude/x151-f18-pr`. Next: when X151 merges, merge main, rerun the affected tests, open the PR |
 | C | Support rows and their caveats | X211, X212, X222, X223, X232, X234, X235, X243 | `_support_rows.py`, `support_dispositions.py`, which S1 rows also edit: sync first | none | free |
 | D | Refusals and input checks | X196, X197, X247, X251, X252, X253, X300, X303 | none | claude/project-thread-1g6v3h | PR #1241, `claude/project-thread-1g6v3h` @ 70f9941c8, CI running (`rows/X196/progress.md`) |

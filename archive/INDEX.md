@@ -10,6 +10,11 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | X272 | Keep point band status beside exported bounds | #1243 | 6ff688f |
+| 2026-12-22 | X270 | Export longitudinal simultaneous limits | #1243 | 6ff688f |
+| 2026-12-22 | X206 | Attribute dose band evidence to the joint calibration cell | #1243 | 6ff688f |
+| 2026-12-22 | X205 | Keep dose band support with exported bounds | #1243 | 6ff688f |
+| 2026-12-22 | X204 | Report dose band status in plot notes | #1243 | 6ff688f |
 | 2026-12-22 | X199 | Refuse unidentified blips under equivalent binary coding | #1239 | 1fdd329 |
 | 2026-12-22 | X186 | Binary TMLE logistic bound | #1237 | 3860842 |
 | 2026-12-22 | RERUN-RULE | Rerun studies only to fix them or when likely false | none | d9b0e74 |

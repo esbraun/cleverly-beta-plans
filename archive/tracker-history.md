@@ -460,6 +460,36 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X272 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 255 | X272 [Keep point band status beside exported bounds](rows/X272/scope.md) | S3 EFA-089 batch A, PR #1243 open | batch A | Merge on green CI. |
+
+### X270 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 253 | X270 [Export longitudinal simultaneous limits](rows/X270/scope.md) | S3 EFA-087 batch A, PR #1243 open | batch A | Merge on green CI. |
+
+### X206 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 189 | X206 [Attribute dose band evidence to the joint calibration cell](rows/X206/scope.md) | S3 EFA-023 batch A, PR #1243 open | batch A | Merge on green CI. |
+
+### X205 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 188 | X205 [Keep dose band support with exported bounds](rows/X205/scope.md) | S3 EFA-022 batch A, PR #1243 open | batch A | Merge on green CI. |
+
+### X204 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 187 | X204 [Report dose band status in plot notes](rows/X204/scope.md) | S3 EFA-021 batch A, PR #1243 open | batch A | Merge on green CI. |
+
 ### X199 (closed 2026-12-22)
 
 | order | row | status | owner | next step |
