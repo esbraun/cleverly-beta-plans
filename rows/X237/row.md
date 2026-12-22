@@ -2,9 +2,9 @@
 order: 220
 priority: S1
 title: [Protect in-sample ATE inference with many covariates](scope.md)
-status: S1 EFA-054 fix confirmed; [plan](plan.md) rev 3 in review 3
+status: S1 EFA-054 fix confirmed; [plan](plan.md) rev 4 in review 4
 owner: Claude project thread "X237"
-next: Plan review 3, limited to the fixes.
+next: Plan review 4, limited to the fixes.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Plan review 3, limited to the fixes.
 - 2026-12-22: plan rev 1 written after four pilots. The ratio of fitted columns to effective rows governs the loss.
 - 2026-12-22: [plan review 1](plan-review.md): 4 blockers, 5 majors, 5 minors. All adopted in rev 2. It found that in-sample learned rules (`T43`) read supported at .589 coverage with 19 covariates; the fix is in this row.
 - 2026-12-22: [plan review 2](plan-review-2.md): 2 blockers, 2 majors, 7 minors. All adopted in rev 3. The .02 tolerance is on a decision card to Eric.
+- 2026-12-22: [plan review 3](plan-review-3.md): no blocker, 2 majors, 5 minors. All adopted in rev 4.
