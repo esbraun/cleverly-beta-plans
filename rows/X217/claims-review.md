@@ -1,0 +1,18 @@
+Merge after fixes. The statistical claims and documentation need no fixes.
+
+Blockers 0 · Majors 0 · Minors 0 · Nits 0
+
+## Verified, no finding
+
+Reviewed audit/x217 at d13835f3229 against e88577adc2a and X217 scope and plan §7. This is the separate statistical review for step 11. No studies or test suites ran.
+
+- In tests/studies/_option_by_arm_law.py:75,179,341–364 the fit asks for both means and their difference. Stacked fits use five folds. LB-b declares (0, 1). The calibration law uses the two correct treatment slopes of 0.4. The intercept-only mechanism belongs to the both-wrong control. canonical_option_outcome_by_arm.py:63,175 takes all three primary outputs while option_outcome_by_arm_properties.py:76,229 reads only ate. Covariance between estimated means matters even for their difference. Coverage of the difference alone cannot establish coverage of either component or a nonlinear ratio.
+- Summarized tests/canonical/option_outcome_by_arm/{summary,performance-tests,properties,equivalence}.csv. At n = 2,000 the three in-sample LB checks pass at 99% confidence on 2,800 draws. Coverage and SE ratio are 0.9489 and 0.9927 for ate, 0.9475 and 0.9952 for ey0, 0.9464 and 0.9898 for ey1. Largest absolute standardized bias 0.02657045 rounds to 0.0266. Four calibration positives and eight controls use 6,400 draws each. The two robustness cells use 1,600 each. All 14 pass. The four pooled diagnostics do not enter that count. Equivalence has zero rows. This verifies the revised option page and validation-grid.md:205 including the distinction between a measured normal-outcome interval and eligibility for support.
+- _support.py:1966–1971 and _support_rows.py:4506–4541 separate P1 from P2 on all four T53 rows. Adding either ratio loses the whole match. On a stacked P1 joint fit only ate passes the Wald name check at _support.py:3669. The key survives inference/influence.py:1053 and estimators/_arm_leverage.py:332. Missing names fail closed there. The continuous in-sample rule still applies. test_option_outcome_by_arm_witness.py:316–449 checks direct requests, ATT and ATC, retargeting, separate labels, missing names, sparse reporting and post-fit operations including preservation of parent labels. These agree with point-treatment-tmle.md:1270, scope-and-refusals.md:447 and methods-learners.md:1261.
+- evidence.md:489,512 distinguishes fitting from interval performance. test_outcome_by_arm.py checks hand predictions at 1e-12 and deliberate mutations. The exact-law witness at test_option_outcome_by_arm_witness.py:145–249 uses a wrong mechanism, 1e-10 accuracy and a pooled error exceeding 1e-3. The stratify fixture tests arm regression parity in test_option_fixtures.py, with no external interval claim. Pooled diagnostics provide no test of superiority.
+- No new learner implementation, class or settings check, certification gate or exemption. The diff has no learner_family, nuisance_class, learners= or default_library read. The method and option pages point to methods-learners.md:484 for user choice, responsibility and validation tools. The grid, evidence and refusal entries inventory study settings, witnesses and scope without recommending a learner. T52 uses P1 only, T54 has its own study and the remaining patience paragraph distinguishes fixed orders from greedy selection.
+- The docs impact command passed with rows/X217/pr-body.md. Both waivers hold. technical-reference/index.md:21,72 retains the continuous caveat and both links. inference.md:16–18,323–351 describes unchanged interval calculations and sparse status. The two stamping changes only pass an estimate name to support classification. No artifact or verdict calculation changed.
+
+## Findings
+
+None.

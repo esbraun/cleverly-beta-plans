@@ -45,12 +45,12 @@ Docs-waiver: docs/technical-reference/inference.md: The inference statuses, spar
 
 ## Checks
 
-- [ ] `ruff check .` and `ruff format --check .` pass
+- [x] `ruff check .` and `ruff format --check .` pass
 - [ ] `mypy` passes
 - [ ] `pytest -q -n auto --dist loadgroup` passes
 - [x] `python -m tests.docs_impact --worktree --body-file` passes with the waivers above
-- [ ] `python -m tests.prose` findings are fixed or justified in `tests/prose-report.md`
-- [ ] `nox -s docs` passes
+- [x] `python -m tests.prose` findings are fixed or justified in `tests/prose-report.md`
+- [x] Strict Sphinx passed with the same flags as `nox -s docs`
 - [ ] Build, strict Twine validation, archive and clean install checks pass
 - Artifact hashes and line endings do not apply because no artifacts changed.
 - X217 is an audit correction with no entry in `docs/roadmap.md`.
@@ -58,6 +58,6 @@ Docs-waiver: docs/technical-reference/inference.md: The inference statuses, spar
 The witness module had 22 failures and 31 passes before the fix.
 The documentation links, settings, roadmap and layout checks passed.
 
-pytest: 53 passed in the witness module after the fix, 7721 passed in the documentation checks.
+pytest: 1081 passed across nine modules including all 53 witnesses, 7721 passed in the documentation checks.
 
 Co-Authored-By: OpenAI Codex
