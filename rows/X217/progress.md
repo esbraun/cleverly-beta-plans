@@ -2,16 +2,17 @@
 
 ## Current state
 
-- State. The fix and six documentation pages are pushed. Targeted regression checks and docs impact passed.
+- State. Independent implementation and statistical reviews clear. The Windows fast suite is queued.
 - Branches. Code `audit/x217` @ d13835f3229. Plans audit/x217.
 - Open library PRs. None.
-- Running jobs. Local strict Sphinx build, static analysis, sweep and plot checks. No study jobs.
+- Running jobs. Windows session 23201 PID 13508 waits on X216 PID 27656 behind X207 PID 19064. See handoffs/X217.md for command, local output and recovery. No studies. Type and sweep checks in progress.
 - Scratch: Local worktrees cleverly-beta-plans-x217 and cleverly-tmle-x217.
 - Open decisions. None pending.
-- Next step. Review code and claims.
+- Next step. Verify local gates.
 
 ## Verification
 
+No findings in impl-review.md or claims-review.md. Ruff check and format passed across the tree. Prose passed with zero undecided and no change to the ledger. Strict sphinx-build -W --keep-going -b html docs docs/_build/html passed on d13835f3229, 814 sources, no warnings. The first attempt during edits stopped in numpydoc. See handoffs/X217.md.
 Targeted pytest -q -n 0 --tb=short on test_{option_outcome_by_arm_witness,outcome_by_arm,option_outcome_by_arm_design,option_support,support_rows,support_key,support_label,outcome_tail_grid,support_row_citations}.py passed 1081 tests, including all 53 witnesses. Restoring P2, derived or unrestricted stacked Wald alone each broke the corresponding assertion. No exemptions. At dd7d38dca41 the documentation links, settings and roadmap tests passed 7721 checks. Generated tables unchanged. Docs impact passed with the two waivers in pr-body.md. Prose has no undecided finding or ledger diff.
 At f3482101950 the witness module ran with pytest -q -n 0 --tb=line. 22 expected failures and 31 passes. Rev 2 approved in plans #1940.
 Plan #1939 reviewed with one minor and no major or blocker. Rev 2 d9ba1e276dfb adds ey1 and ey0 truth references and a test pin. No scope, theory, study or claim change. No study rerun under the recorded evidence rule.
