@@ -1,6 +1,6 @@
 # X221 plan: support a survival estimate only where its own target was measured
 
-Rev 3, 2026-12-22
+Rev 4, 2026-12-22
 
 Code read at cleverly-tmle `4940e26b`. Audit finding EFA-038 (S1). X220 (#1253) fixed the same fault
 for restricted means, and this plan extends its rule to the risks, incidences and differences.
@@ -42,7 +42,9 @@ standard errors and intervals do not change.
   and `G14.end_of_study`.
 - **Part B (second PR, same mechanism):** the other end-of-study regimen rows. Several rest on one
   contrast (for example `G24.policy.*`, `G34.weighted`, `G40.*`). Part B starts from the inventory
-  of section 4, test 1, run over those rows. It does not hold Part A.
+  of section 4, test 1, run over those rows. It does not hold Part A. Where a
+  fit evaluates rules on simulated histories (`simulated_rules`), a plan with a rule node stays `rule`,
+  whatever it assigns on the observed rows.
 
 **Out of scope.** Point-treatment rows (X239, X240, X271, X273, X287, X288); the guarded engine (X276);
 where the G15 shortfall is quoted (X211); clustered reasons (X284); working-model, blip and structural
@@ -63,18 +65,28 @@ when a red one did and the row already states that shortfall. Each part matters:
 - **Level against difference.** An error common to both arms cancels in the difference, so a calibrated
   difference says nothing about either level. Two calibrated levels do not calibrate the difference
   either, because its variance reads their covariance.
-- **Regimens.** Each plan gets a descriptor for each visit t, never its label. It reads nodes 1 to t only,
-  because the target at t depends on nothing later. The rules apply in this order:
+- **Regimens.** Each plan gets a descriptor for each visit t, never its label. The descriptor reads the
+  decision nodes 1 to min(t, `data.n_decisions`), because the target at t depends on nothing later and a
+  held node stores the observed decision, not the plan. At node k it reads only the rows still in the
+  study, `uncensored_through(k-1) & event_free_through(k-1)`, because the others hold a filler code.
 
-  | the plan through visit t | descriptor |
+  Each node is described first, on the plan after `resolve_plans` has collapsed one-hot densities:
+
+  | node | descriptor |
   | --- | --- |
-  | assigns one code to every row at each node, however it was declared (static, constant rule, one-hot density) | the code when all nodes agree (`0`, `1`, `2`); otherwise the tuple of codes |
-  | assigns every row its observed treatment, or is an identity policy, or a `ModifiedPolicy` whose pieces are all the identity, or a tilt with factor 1 | `natural` |
-  | known deterministic plan that assigns different codes to different rows | `rule` |
-  | same kind at every node: odds tilt, known stochastic, or modified treatment policy | the factor of the tilt, `stochastic`, or `mtp` |
-  | separable arms (`config.separable`) | `separable(code for each cause by position, first cause)` |
-  | a mix of kinds, or tilts with different factors | the tuple of node descriptors |
-  | anything else, such as learned, tuned or fitted plans | a value that matches nothing |
+  | not drawn, one code on every row read | the code: `0`, `1`, `2` |
+  | not drawn, several codes | `rule` |
+  | drawn (`is_policy_node`, `is_mtp_node`, `is_tilt_node`), and an identity policy, a `ModifiedPolicy` whose pieces are all the identity, a modified policy whose target equals the observed dose on every row, or a tilt that leaves the odds unchanged | `natural` |
+  | odds tilt | its factors divided by the first level's, compared to rounding; on two levels, one odds ratio (`x2`) |
+  | known stochastic policy; modified treatment policy | `stochastic`; `mtp` |
+  | learned, tuned, fitted or unrecognized | a value that matches nothing |
+
+  Then the nodes combine. Equal descriptors collapse to one. Codes and rules together give `rule`.
+  Everything else, unequal codes included, is the tuple of node descriptors. A drawn node takes its kind
+  from the plan and never from `Plan.values`, which stores the observed arm there. A plan in
+  `config.separable` reads `separable(code for each cause by position, first cause)`.
+
+  A tuple changes with the visit, so a tuple target is declared one visit at a time and never interpolated.
 
   So a studied rule that treats everyone first reads `1` at visit 1, where it is the always plan. A plan
   such as (1, 0) matches only if a study scored that tuple: its weights differ from both constant plans
@@ -83,8 +95,8 @@ when a red one did and the row already states that shortfall. Each part matters:
 
   **Class judgement.** `rule`, `stochastic` and `mtp` each name a class of which the study scored one
   member or a few. The estimator, influence curve and key treat the members alike, and no check compares
-  the user's function with the study's. The row's limits name the plan that was studied, and the user
-  guide says the same. A tilt factor is a number, so it must equal a scored factor: x1.5 becomes
+  the user's function with the study's. Each row that declares one of them gets a limit naming the
+  plan that was studied (section 4.6), and the user guide says the same. A tilt factor is a number, so it must equal a scored factor: x1.5 becomes
   experimental between the scored x0.5 and x2. Interpolating visits has 145 readings behind it; nothing
   comparable exists for factors.
 
@@ -125,7 +137,8 @@ wins, and any change to this table is listed in the implementation review.
 | G34.survival.* | natural, x0.5 and x2, and both differences against natural, visits 1 to 3 |
 | G61.levels, G61.density, G61.classifier | natural and mtp, and their difference, visits 1 to 5 |
 | G61.vector | natural and mtp, and their difference, visit 1 |
-| G62.three_node, G62.four_node, G63.multinode.in_sample | study plans and their differences against 0, every visit of the study |
+| G62.three_node | levels of 0, 1, rule and stochastic, and each against 0, visits 1 to 3. Also `stay`, level and against 0: (stochastic, rule) at visit 2 and (stochastic, rule, rule) at visit 3 |
+| G62.four_node, G63.multinode.in_sample | study plans and their differences against 0, every visit of the study |
 | G63.held.competing | levels of 0 and 1, and 1 vs 0, both causes, visits 1 to 4 |
 | G63.held.mtp | natural and mtp, and their difference, visits 1 to 5 |
 | G18.stochastic, G18.policy | natural and the study's policy, and their difference, visits 1 to 5 |
@@ -192,6 +205,10 @@ G11.nodes4's percentile visit-3 level follows from the bracket of visits 2 and 4
    this to its result. `incidence_total` combines the checked labels. The
    E-value of a curve reads `ratio()` (`evalue.py:1200`), so it takes the ratio's label.
 6. **`_support_rows.py`.** Declare section 3. X220's `RESTRICTED_CALIBRATIONS` stays as it is.
+   Each row that declares `rule`, `stochastic` or `mtp` gets a limit that names the studied plan, for G11
+   "The rule studied treats at the first decision, then continues if L2 is positive." Today `limits` is
+   empty on G11, G12, G13.in_sample, G18.*, G24.survival.in_sample, G27 and G31.three_arm. The new limits
+   show in `support.limits` and are listed in the PR as changed output.
 
 No support key, learner, option or saved-result compatibility path changes.
 
@@ -204,16 +221,19 @@ New module `tests/unit/test_measured_targets.py`; it joins its CI tier and an ar
    review). The mapping is committed, and a cheap subset is recomputed in CI. A declared target passes
    only when a gated check that reaches the declaring row scored it, at both ends of a visit range.
    Every curve row with the `regimens` family must declare targets. The undeclared list for Part B is pinned.
+   A row that declares `rule`, `stochastic` or `mtp` fails when no limit names its studied plan.
 2. **Public fits** with the study helpers, fixed seeds, checking every reported name against section 3:
    G15, both weighted G31 rows, G32.survival_per_horizon beside G32.survival (iterative against one-step),
    G31.competing and G32.competing, G11.nodes4 and G12.nodes4, G14.three_arm, G31.three_arm,
    G61.cross_fitted (only the natural level is experimental), G34.competing (x0.5 is experimental), G29.g3, and
    G11 with plans (1, 0) and (0, 1) (experimental from visit 2; (1, 0) reads `1` at visit 1), G31.three_arm
    with arm 1 declared as a code, a constant rule and a one-hot density (all experimental), G49 with an
-   unscored separable arm (experimental), and G34.survival with x1.5, tilts (2, 0.5, 2) and a tilt followed
-   by codes (all experimental). The natural level and the difference are checked with the studies' own
+   unscored separable arm (experimental), and G34.survival with x1.5 (experimental at every visit), with tilts (2, 0.5, 2) and a tilt of 2 followed by
+   codes (both read x2 at visit 1 and are experimental from visit 2), and with the mapping
+   `{1: 4, 0: 2}` (reads x2). The natural level and the difference are checked with the studies' own
    declarations on G61.levels, G61.cross_fitted and G63.held.mtp. Every row that licenses `band` keeps a
-   supported band on its study fit where it has one today, with G11, G13.in_sample and G27 named.
+   supported band on its study fit where it has one today, with G11, G13.in_sample, G27 and G62.three_node
+   (its `stay` plan included) named.
    Controls: G14.survival, G30.survival and G31.survival keep all 15 labels; G11.nodes4 and G12.nodes4
    keep both restricted means; G11.nodes4 keeps its two ratios, its percentile levels at visits 2 to 4
    and its percentile restricted mean.
@@ -229,7 +249,8 @@ New module `tests/unit/test_measured_targets.py`; it joins its CI tier and an ar
    save and load.
 5. **Mutations, each of which must fail a test:** drop the statistic from the match; drop the cause; drop
    the visit; compare labels instead of codes; compare the regimen kind instead of the descriptor;
-   read the whole plan at every visit; read the declaration instead of the assignment; give (1, 0) the
+   read the whole plan at every visit; read every row, or the held
+   nodes; read the declaration instead of the assignment; give (1, 0) the
    descriptor `rule`; test `not row.targets` instead of `is None`; exempt
    `point`; let the restricted means ignore `row_record`; let `contrast()` read it; skip the bootstrap check;
    skip `components`; skip the draws; skip `unprojected`; widen the visit range to every visit; declare
