@@ -42,7 +42,7 @@ over-claim is live, and no scored fit of the ordinary estimator lies where the l
 3. A new Python study, `composite-tmle-targets`, scores every arm functional of the ordinary fit where the
    label applies. The rows declare what it passes.
 
-**Why the study is in this row.** The label must rest on evidence, and the missing evidence costs about 20
+**Why the study is in this row.** The label must rest on evidence, and the missing evidence costs about 25
 CPU-minutes. Relabelling alone would also leave a label that depends on the alphabet: with only `mid vs
 high` declared, renaming the arms moves support between two estimates that are equal up to solver
 tolerance. Scoring all three pairs removes that. The declarations state only what passed, whatever the
@@ -182,7 +182,7 @@ the label applies?
 - **Red-cell reading.** `publication_policy="reporting"`. A red target is not declared, so it reads
   experimental, and the cell gets an owner row. No threshold, seed or size moves after the run. A
   control that passes means that the instrument failed: nothing is declared until it is diagnosed.
-- **Budget.** About 0.06 CPU-seconds a replicate and law, so under 1 CPU-hour in all. It runs in a
+- **Budget.** About 0.09 CPU-seconds a replicate and law, so about 25 CPU-minutes in all. It runs in a
   run-only session.
 
 The recorded study `composite-missing-drtmle` is not rerun or edited.
