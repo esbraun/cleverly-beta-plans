@@ -20,3 +20,15 @@ moves beyond the one the plan names. One major, seven minors, two nits.
 
 **Checked and found sound** by the reviewer: every branch that `donsker` accepts, all units, the governing ratio, every
 route, failure modes, the 14 mutations, each shared-test edit.
+
+# Implementation review 2 (repeat)
+
+Fresh context, Opus 5.6 at medium, on `ba6e4d0a`. F1 and F3 to F10 are fixed; F2 is done apart from its gate. No blocker, no
+major, so the loop ends here ([process](../../guide/process.md#repeating-a-review)).
+
+| finding | severity | what | remedy |
+| --- | --- | --- | --- |
+| G1 | minor | After a `StandardScaler` or a spline, the arm-indicator rule could count below the rank. | A product step after a basis counts the full polynomial of its top degree. After a scaler, it does so when it leaves out low degrees. A second spline counts all its bases. |
+| G2 | minor, older | A coarse spline followed by pairwise products counted below its rank (6 against 7). | The same rule. The tests hold five chained pipelines at or above their rank, for a dose, two arms and five arms. |
+| G3 | nit | The study check passed silently for eight studies that read no width. | They are pinned by name. |
+| G4 | nit | No test that the flexible-learner note is absent when the outcome alone is flexible. | Added. |
