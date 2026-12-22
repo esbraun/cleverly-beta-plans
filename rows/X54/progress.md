@@ -17,10 +17,10 @@
 - Timing (5.6): pilots now; declaration and property runs after X187, X151 F5 0.2.12 and X238.
 - **Pilots relaunched** (plan rev 7.4, 5.9 "Weight bounds"): the first launch at `109b7231` ran the
   estimated mechanism at a 1e-8 bound; it now takes `"auto"` as S-l1 does. Eight Sonnet runners
-  (A to C S-l2, D to H S-l3) follow `pilot-l23-brief.md` at `79506eda`; outputs in
+  (A to C S-l2, D to H S-l3) follow `pilot-l23-brief.md` at `68f4c4af`; outputs in
   `diag/l23-pilot-auto/` on unmerged plans branches `claude/x54-l23-pilot-<letter>`. The old
   `diag/l23-pilot/` there serves only to check that known cells repeat.
-- Code on cleverly-tmle `claude/x54-l23-code` (`79506eda`): `few_cluster_sequential.py` (looks),
+- Code on cleverly-tmle `claude/x54-l23-code` (`68f4c4af`): `few_cluster_sequential.py` (looks),
   `few_cluster_longitudinal_looks.py` (per-key driver and property shard command, resumable from
   pushed slices), `few_cluster_longitudinal_pilot.py` (pilot reading: compact, licensing, adverse
   removal, follow bounds, primary, sizing; no unit tests yet).
@@ -128,4 +128,5 @@ One dated entry per step, newest last.
 - 2026-12-21 late: step 6 done (`109b7231`); design review of the pilots and its re-review remediated (`design-review-l23.md`); plan rev 7.3 adds 5.9. S-l3 now covers the two continuous designs (`msm=` composes with a node `Shift`). Pilot brief next.
 - 2026-12-21 late: pilot runner brief written (`pilot-l23-brief.md`; CLI smoke on both studies passed, rates measured S-l2 about 1.2x and S-l3 about 0.7x the planning rates); coordinator asked for eight runners.
 - 2026-12-21 late: sequential rule and per-key driver with test 18 (a)-(e) (`912b6e6d`); the property CLI and design test wait for the pilot outputs.
-- 2026-12-22: first 55 pilot keys read; estimated mechanism's weight bound wrong (1e-8), changed to `"auto"` after an Opus review (`design-review-l23.md`, review 3); plan rev 7.4; pilots restarted at `79506eda`.
+- 2026-12-22: first 55 pilot keys read; estimated mechanism's weight bound wrong (1e-8), changed to `"auto"` after an Opus review (`design-review-l23.md`, review 3); plan rev 7.4; pilots restarted at `68f4c4af`.
+- 2026-12-22: runner E found the per-key summary taking up to 45 minutes; the pilot reads only moments, so it is dropped (`68f4c4af`, post-fit step 265 s to 1 s on a 60-draw key). Relaunch commit moved there.

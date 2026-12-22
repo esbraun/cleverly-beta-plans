@@ -1893,10 +1893,12 @@ after the first pilot keys had been read.
   declared as cells of their own kind.
 - **Unreadable cells.** A cell that keeps fewer than two draws is listed in
   `property-unreadable.csv` and reads red in every role (a lost share above the failure bound).
-- **The pilot's summary** is the registered `few_cluster_rule(shown_only=True)` with its
-  bootstrap clauses, as S-l1's pilot. The property run reads the looks of 5.8 with the
+- **The pilot computes no summary** (rev 7.4; rev 7.3 declared S-l1's, with its bootstrap
+  clauses). Every reading of the pilot comes from the moments, and the summary with its imputed
+  accounting cost up to 45 minutes a key with many lost fits. The rows are still checked against
+  the lost records. The property run reads the looks of 5.8 with the
   delta-method clauses. The design test reads licensing ratios from the pilot's moments.
-- **The pilot writes**, per key: the summary, accounting, lost records, unreadable cells,
+- **The pilot writes**, per key: the lost records, unreadable cells,
   moments, compact per-draw rows of the rule, stochastic and policy cells, and
   `pilot-follow.csv`. That file holds each rule and stochastic regimen's follow share on every
   draw, read from the frame whatever the fit did, and the continuous designs' shift ratio

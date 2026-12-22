@@ -1,7 +1,7 @@
 # Runner brief: X54 (l) S-l2 and S-l3 pilots (stream `pilot`, 400 draws)
 
 **Relaunch, 2026-12-22 (plan rev 7.4).** The first launch, at `109b7231`, ran the estimated
-mechanism at the wrong weight bound. Stop it and start over at `79506eda`, in the new output
+mechanism at the wrong weight bound. Stop it and start over at `68f4c4af`, in the new output
 directory `l23-pilot-auto` and a new scratch directory. Never copy or resume anything from the old
 ones. A runner that ran the first launch follows "Switching from the first launch" below.
 
@@ -11,7 +11,7 @@ result. Report to the X54 row thread ("Redesign X54 S-l2 and S-l3 studies") when
 **What:** the pilots of plan 5.0 and 5.9 for S-l2 (`few-cluster-longitudinal-designs`) and S-l3
 (`few-cluster-longitudinal-msm`). Every draw key of each study gets 400 draws on the `pilot`
 stream. S-l2 is packed into 36 shards and S-l3 into 60, by planned cost. Each shard fits whole
-keys and writes the registered summary for each key. The planned cost is about 120 CPU-h for
+keys and writes each key's moments, lost records and timing. The planned cost is about 120 CPU-h for
 S-l2 and 180 to 250 CPU-h for S-l3 (smoke-measured rates). That is about 3 to 4 CPU-h per shard.
 
 **Runners:** eight cloud runners, each running 12 shards, four at a time (one process each).
@@ -33,7 +33,7 @@ that many at a time.
 
 ```bash
 git clone https://github.com/esbraun/cleverly-tmle && cd cleverly-tmle
-git checkout 79506eda   # branch claude/x54-l23-code
+git checkout 68f4c4af   # branch claude/x54-l23-code
 uv sync --extra dev
 git clone https://github.com/esbraun/cleverly-beta-plans ../plans
 cd ../plans && git checkout -B claude/x54-l23-pilot-<letter> origin/main && cd ../cleverly-tmle
@@ -46,13 +46,19 @@ SCRATCH=$HOME/x54-l23-scratch-auto   # per-draw rows; never committed
 export MODULE OF OUT SCRATCH
 ```
 
+## If you already relaunched at 79506eda
+
+That commit has the right weight bound, but computes a summary nothing reads, at up to 45 minutes
+a key. Stop your processes, `git checkout 68f4c4af`, and run the same command again with the same
+`l23-pilot-auto` output and scratch directories. It resumes; finished keys stay valid.
+
 ## Switching from the first launch
 
 1. Stop the processes of your own first launch (the `xargs` and its Python children), by their ids.
 2. Push the keys that are finished under `l23-pilot`, once. The row thread compares their known
    mechanism cells with the new run. Do not add to them.
 3. Delete `$HOME/x54-l23-scratch`. In cleverly-tmle, `git fetch origin claude/x54-l23-code` and
-   `git checkout 79506eda`, then `rm -rf logs`.
+   `git checkout 68f4c4af`, then `rm -rf logs`.
 4. Set the variables again from the Setup block (the new `OUT` and `SCRATCH`) and run as below.
    The first finished `key.csv` must show `g_bounds` `auto` on every `estimated` row and
    `(1e-08, 1.0)` on every `known` row. If not, stop and report.
