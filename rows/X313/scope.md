@@ -18,6 +18,17 @@ Follow-up to X151-F18 · S3 · owns the exception Eric accepted for 0.2.12 (2026
 - The review's approximation, a factor of 3 with 31 degrees of freedom, covers 0.975 to 0.986 on
   these fits. The draws suggested it, so they cannot support it.
 
+## Readings inherited from X151
+
+X151 closes with these seen and not fixed. Read them on this row's fresh draws; none gates it.
+
+- `W_heavy_cl` (few clusters, heavy known weights) stays wide: ATE coverage 0.980. The few-cluster
+  reference (median df 10.7) gives the width, not the leverage factor
+  (`../X151/fixes/F5/v0212/diagnosis-5c.md`). Library roadmap F28 is the limit.
+- ATT intervals of the `SATT` cells run 6% to 10% wide, and `ATT30_0.6_noid` reads SE/SD 0.927 on EY0.
+- X151-F15, F16 and F17 (ATT just above the floor on mixture laws, steep tails, cells at the floor)
+  were accepted by Eric as limits. Library roadmap F44 states them.
+
 ## First step
 
 Derive a degrees-of-freedom rule that is continuous across the floor for clustered fits, and plan its
