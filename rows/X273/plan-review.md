@@ -24,3 +24,11 @@ X273 rev 1 at plans `2291db9520aed1c45950f87a50b9471ec6e66339`, library `bdeda56
 2. **Major — distinguish final support from early stamping.** Section 3 requires final procedure identity but the two named stamp points cannot establish it. tmle.py:4949–4962,9565–9583 and influence.py:1049–1064 stamp before tmle.py:5105–5108,5167–5180 corrects only the headline. Dense _arm_leverage.py:920–949 applies the correction without rebuilding support. Direct retarget explicitly returns before leverage (tmle.py:8896–8898), and repeats and CV reports can be restamped (tmle.py:1402–1412, base.py:446–455). Approving the early interval can leak a positive to an uncorrected report. Requiring correction there alone loses the dense positive. Specify a final qualification after leverage and before bands, retaining sparse reasons and conditions, with provisional records ineligible for interval credit. For sweeps tmle.py:5405–5414 passes tuple(estimates) to classification, which can be rendered keys instead of stems. Carry resolved native context through that step. Test dense uncorrected retarget and draw against corrected headline, equivalent corrected sweep at fitted bounds, and sparse sweep with both target and F44 reasons where applicable. Assert no F44 solely for a missing correction stage. Preserve the numerical retarget contract.
 
 3. **Minor — current evidence locator.** The §7 evidence page references at 127 and 133 now point to control prose and a table divider. Cite method-evidence/ctmle-derivative.md:145 for calibration and :139 for the bias check. Keep the generated page unchanged.
+
+## Remediation in rev 2
+
+| Finding | Decision | Sections changed | Resolution |
+| --- | --- | --- | --- |
+| 1 | Adopted | 1, 3, 4 | Match mixed binary native ATE requests through a temporary P1 lookup, preserve actual families and conditions, and test ATE stability across designs. |
+| 2 | Adopted | 1, 3, 4 | Reserve interval credit for completed leverage correction, carry native requests through sweeps, and distinguish sparse diagnostics from provisional records. |
+| 3 | Adopted | 7 | Cite the current calibration and bias rows separately. |
