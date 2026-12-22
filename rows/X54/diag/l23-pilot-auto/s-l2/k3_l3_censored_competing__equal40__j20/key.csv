@@ -1,0 +1,5 @@
+design,sizes,clusters,fit,replicates,lost_fits,cpu_seconds,g_bounds
+k3_l3_censored_competing,equal40,20,ltmle_in_sample_known,400,0,310.71857887999613,"(1e-08, 1.0)"
+k3_l3_censored_competing,equal40,20,ltmle_in_sample_estimated,400,0,315.9830110849871,auto
+k3_l3_censored_competing,equal40,20,ltmle_cross_fitted_known,400,0,699.9344725749725,"(1e-08, 1.0)"
+k3_l3_censored_competing,equal40,20,ltmle_cross_fitted_estimated,400,0,735.9934159669847,auto
