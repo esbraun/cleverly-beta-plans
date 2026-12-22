@@ -4,7 +4,7 @@ Read src/cleverly/_support.py first. T21 matched a known density without checkin
 
 ## Evidence
 
-At 45e778060d3 the policy module passed all 157 tests, including both fitted-route regressions. A focused rerun passed 12 cases. The new route witnesses had four failures before the fix.
+After integration with #1256, all 387 targeted checks and both shift limitation checks passed. At 45e778060d3 the policy module passed all 157 tests, including both fitted-route regressions. A focused rerun passed 12 cases. The new route witnesses had four failures before the fix.
 
 The primary shift-policies study covers five targets at 320 core bins. The 20-bin Python property evidence covers only the capped shift against natural course with both nuisances correct. Refinement preserves core boundaries. Lost quantiles, unavailable provenance and other grid sizes cannot establish these claims. The separate learned-density route retains its own grid and policies. On replay, changing a declaration cannot make a learned fit count as known or confer the 40-bin label on another resolution.
 
@@ -14,7 +14,7 @@ Shared test changes align the T21 positive in tests/studies/support_cases.py wit
 
 ## Docs
 
-Updated the technical index, point-treatment TMLE, nuisance learners and the continuous modified treatment policy evidence page. Corrected the grid description in longitudinal TMLE and the policies and settings guides. DensityDiagnostics distinguishes requested, surviving and refined bin counts.
+Updated the learned-density evidence page, the technical index, point-treatment TMLE, nuisance learners and the continuous modified treatment policy evidence page. Corrected the grid description in longitudinal TMLE and the policies and settings guides. DensityDiagnostics distinguishes requested, surviving and refined bin counts.
 
 Docs-waiver: docs/development/pull-requests.md: The two oracle imports preserve the existing test tiers and change no CI jobs or PR requirements.
 Docs-waiver: docs/development/testing-strategy.md: Two library tests using study fixtures join EVERY_WITH_STUDY_IMPORTS exactly as the existing tier rule requires.
@@ -28,7 +28,7 @@ Docs-waiver: docs/user-guide/results-assessment.md: Rebuilding support by estima
 - [x] `ruff check .` and `ruff format --check .` pass
 - [x] `mypy` passes
 - [ ] `pytest -q -n auto --dist loadgroup` passes
-- [ ] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
+- [x] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
 - [x] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md`
 - [x] `nox -s docs` passes, if a document or a docstring changed
 - [x] `python -m build`, strict Twine validation, archive checks, and clean install checks pass

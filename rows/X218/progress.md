@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Sync review cleared and wording nit addressed. Final clean installs and site build passed. Local suite queued.
-- Branches: Library `audit/x218` @ 6b0c0f5a517 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
+- State: X216 merged. Both conflict resolutions cleared review. Full CI on the final branch and the local fast suite queue are active.
+- Branches: Library `audit/x218` @ 1ad20d9507b pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Windows fast suite waiter session 49109 PID 27220 behind X217 PID 18104. See handoffs/X218.md. No studies.
+- Running jobs: Windows fast suite waiter session 17199 PID 17164 behind X217 PID 18104. GitHub full CI 51063236661. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout needed for the local fast suite.
 - Open decisions: None for Eric.
-- Next step: Monitor fast suite after X217. Check X216 dependency.
+- Next step: Verify local and GitHub runs. Check X216 dependency.
 
 ## Reproduction on e88577adc2a
 
@@ -50,3 +50,5 @@ X216 finished its local run and fixed the shared limitation list in b6f35780b30.
 Integration session 65253 finished with 16,308 passed, 2,751 skipped and one shift-policies count failure. X216 restored the eighth limitation. Merged its correction at 23fc15a5312 and the main repairs at 2884ebb3c01. Both shift limitations checks now pass. Conflict resolutions preserve the T21 grid limits, X216 ordinary targeting and cap removal, and main’s separate SNMM rate sentence.
 
 The merged code passed Ruff lint and formatting, mypy, prose and nox -R -s docs. The rendered point TMLE page includes the explicit contrast corrected in 6b0c0f5a517. Build, Twine strict, archive checks and both clean installs passed again. See .venv/x218-*3.log.
+
+X216 merged via #1256. Recorded 65769113ae6 at 1ad20d9507b to give GitHub one merge base. Exact tree unchanged from 6b0c0f5a517. 387 targeted tests passed after sync, in addition to the two limitation checks. Impact against origin/main passed with six waivers. Full profile dispatched because support measurement reads shared fixtures.
