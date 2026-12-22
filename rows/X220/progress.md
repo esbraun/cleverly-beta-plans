@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: After #1249 merged, X220 synced without conflicts and passed targeted checks. Library [#1253](https://github.com/esbraun/cleverly-tmle/pull/1253) is in CI.
-- Branches: Plans `audit/x220-pr` @ 0b9c940afe08. Library `audit/x220` @ d918454e429.
+- State: CI found the missing treatment-level reader entry. Independent review cleared the exact pin and four direct policy controls in 51b9faddf9a.
+- Branches: Plans `audit/x220-ci` @ 4922c93544b4. Library `audit/x220` @ 51b9faddf9a.
 - Open PRs: [cleverly-tmle #1253](https://github.com/esbraun/cleverly-tmle/pull/1253), CI pending.
-- Running jobs: GitHub Actions on #1253. No studies.
+- Running jobs: GitHub Actions 51028041884 on #1253 and local mixed-node regression tests. No studies.
 - Scratch: Windows temporary directory files X220matrix.log, X220pair.log, X220links.log, X220plot.log, X220nox.log and X220nox2.log.
 - Open decisions: none.
-- Next step: Verify all head jobs and mergeability before admin-merging #1253, then check main and close X220.
+- Next step: Verify green jobs on 51b9faddf9a and merge #1253 before checking main.
 
 ## Reproduction on 2026-12-22
 
@@ -58,3 +58,13 @@ Main repair #1249 merged at 88b48c4a05f. The merge into audit/x220 left all nine
 files unchanged. Ruff, mypy, docs impact on the submitted body and 1,645 targeted tests
 passed across runs. Two C09 checks needed the tracked folds included again after the merge.
 The restored file matched the Git blob. No failing tests remain locally.
+
+## Mixed-node review
+
+| Finding | Decision | Evidence |
+| --- | --- | --- |
+| CI job 157504357044 flagged an unreviewed level reader | Fixed in 51b9faddf9a | Static Regimen check precedes level access. Mixed nodes require JointPolicy. Four mixed policies directly exercise the early return. The two-sided inventory rejects a stale entry. See [review](ci-review.md). |
+
+The failing inventory test and three neighboring controls passed after the change. No production
+code, threshold, theory or study changed. PR #1253 names both shared test changes. The original
+run was superseded. Gate the merge on the replacement head only.
