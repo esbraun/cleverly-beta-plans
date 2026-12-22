@@ -8,11 +8,18 @@ The primary shift-policies study covers five targets at 320 core bins. The 20-bi
 
 The shift-policies and point-shift-learned-density results stand. No numerical fitting, targeting or interval computation changes. Other density studies are unaffected because the extra diagnostic reports a count from existing quantiles. No artifact or study declaration was regenerated.
 
-Shared test changes align the T21 positive in tests/studies/support_cases.py with the primary grid. The point density and tuned cap tests use a real matching oracle, retain the coarse negative and isolate the tuned-cap difference. Their entries in tests/tiers.py preserve every-interpreter coverage when importing that oracle. No thresholds or floors changed.
+Shared test changes align the T21 positive in tests/studies/support_cases.py with the primary grid. The point density and tuned cap tests use a real matching oracle, retain the coarse negative and isolate the tuned-cap difference. Their entries in tests/tiers.py preserve every-interpreter coverage when importing that oracle. The unrefined-grid mutation in test_density_reconstruction.py disables refinement for both the oracle and the fit. The two-draw 0.05 gap threshold remains unchanged. No thresholds or floors changed.
 
 ## Docs
 
-Updated the technical index, point-treatment TMLE, nuisance learners and the continuous modified treatment policy evidence page.
+Updated the technical index, point-treatment TMLE, nuisance learners and the continuous modified treatment policy evidence page. Corrected the grid description in longitudinal TMLE and the policies and settings guides. DensityDiagnostics distinguishes requested, surviving and refined bin counts.
+
+Docs-waiver: docs/development/pull-requests.md: The two oracle imports preserve the existing test tiers and change no CI jobs or PR requirements.
+Docs-waiver: docs/development/testing-strategy.md: Two library tests using study fixtures join EVERY_WITH_STUDY_IMPORTS exactly as the existing tier rule requires.
+Docs-waiver: docs/technical-reference/inference.md: Passing the estimate name to the support check leaves inference statuses, interval construction and standard errors unchanged.
+Docs-waiver: docs/user-guide/estimands.md: The private policy record verifies cached arms without changing any policy definition, target or contrast.
+Docs-waiver: docs/user-guide/methods-learners.md: The grid check changes no learner selection or validation advice and the examples make no T21 coverage claim.
+Docs-waiver: docs/user-guide/results-assessment.md: Rebuilding support by estimate name preserves the existing per-estimate reason, result interface and saving instructions.
 
 ## Checks
 
