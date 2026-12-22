@@ -513,3 +513,19 @@ scope.
 | n-b | S-l3 reads the package kind from the coefficient's floor reason. |
 
 The re-review said the pilot may run once R1 is fixed with its test, without a further re-review.
+
+## Review 3: the weight bound of the estimated mechanism (2026-12-22, Opus medium)
+
+Question: known at 1e-8 and estimated at `"auto"`, as S-l1, in place of 1e-8 in both. Evidence: the
+first 55 pilot keys, 20 draws a design at 39 clusters under both bounds, and the reviewer's own
+probes. **Verdict: switch now, with changes.**
+
+| finding | disposition |
+| --- | --- |
+| 1 (blocking) a restart in place would mix bounds | Fixed (`79506eda`): `key.csv` records the bound, a shard and the pilot reading refuse a key at another bound or with none, and the relaunch uses new directories. |
+| 2 the 1e-8 reading measures separation (SE ratios 24 to 4,127 against at most 1.31 known), and corrupts clause-1 licensing | The reason for the change; plan 5.9. |
+| 3 `"auto"` withholds on the deep three-level designs | Declared in plan 5.9. `"auto"` in both would truncate a correct mechanism; a smaller fixed bound is nobody's default and would be picked after seeing data. |
+| 4 S-l3 needs no other bound, but has no truncation status | Plan 5.9; the docs must say it. |
+| 5 known fits stay valid; rerun every estimated fit | Whole keys rerun, since a key's files hold both mechanisms; the known cells are a repeat check. |
+| 6 plan text | Rev 7.4. |
+| 7 S-l3 bound untested | Tests for both studies' declared bounds and for the refusal. |

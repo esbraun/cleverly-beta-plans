@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.3, 2026-12-21
+Rev 7.4, 2026-12-22
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1520,7 +1520,8 @@ catches it.
 
 - **What the pilot must show**: three-level, three-node designs follow `always` with probability
   about $(0.36)^3 \approx 0.05$, about 2 rows of 40 per cluster, so fits at few clusters may fail
-  and withhold. The pilot measures the lost and withheld (`constant_node_plugin`) shares per design,
+  and withhold. The pilot measures the lost and withheld (`constant_node_plugin`, and
+  `truncated_cumulative_plugin` in the estimated configuration, 5.9) shares per design,
   kind and count, and a design whose cells cannot be read at 39 clusters takes 40 (labelled below
   40), which the docs state. That is a measurement, not a reason to drop the design. The adverse
   rule follows still less often on the deep end-of-study designs (population 0.014 to 0.018 on
@@ -1821,11 +1822,35 @@ rejected (plan review 7, M1).
   rule over every look of every gated cell from the committed per-look moments and asserts that the
   stored deciding look is the first that decides and that the stored verdict is that look's.
 
-### 5.9 Step-6 declarations for S-l2 and S-l3 (rev 7.3)
+### 5.9 Step-6 declarations for S-l2 and S-l3 (rev 7.4)
 
 The study design review of the pilot code (`design-review-l23.md`, cleverly-tmle
 `claude/x54-l23-code`) found where the code had to fill gaps in 5.2 and 5.3 or depart from them.
-Each is declared here, before the pilot.
+Each is declared here, before the pilot, except the weight bound (rev 7.4), which was declared
+after the first pilot keys had been read.
+
+- **Weight bounds** (rev 7.4). As in S-l1 (5.1), the known mechanism takes
+  `g_bounds=(1e-8, 1.0)`, which never binds on these laws, and the estimated mechanism takes the
+  package default `"auto"`: a cumulative bound of 0.01 at every row count here (it is exactly 0.01
+  up to 3,702 rows). Rev 7.3 stated no bound, and the first pilot launch (`109b7231`) ran both at
+  1e-8. The first 55 finished keys showed the fault: near separation of the censoring model an
+  estimated cumulative probability goes to 0, a weight reaches about 1e8, and cross-fitted
+  estimated cells read standard error ratios up to 4,127 where the known mechanism reads 1.02.
+  That is a setting no default user has, and it hid behind normal coverage. Every estimated fit of that
+  launch is discarded and the pilot reruns in full on the same seeds, so the known cells must
+  repeat the first launch exactly (a check). The pilot sets designs and budget, never a floor.
+- **Withheld by truncation.** Under `"auto"` an estimate whose scored node clips more than 5% of
+  its rows is stamped `truncated_cumulative_plugin` and its interval is withheld, which the
+  availability clause counts. At 39 clusters (20 draws a design, cross-fitted) this is 3 to 40% of
+  the other regimens' estimates and 23 to 95% of the adverse rule's on the six three-level
+  three-node designs, 3% of the adverse rule's on (2, 3, censored, competing), and none elsewhere.
+  So the adverse-rule removal below is expected on those designs, and their other kinds are
+  expected at 40. The cause is positivity: under the known law too, 9 to 12% of the adverse rule's
+  rows at a node lie below 0.01 on two of them. The docs name that reading "withheld by truncation
+  (positivity)", apart from low coverage. The design test tabulates withheld shares by mechanism
+  and reports the floors the known mechanism alone would give, as an ungated reading. **S-l3**:
+  `msm=` carries no truncation status, so clipping bias must show in its coverage and bias
+  clauses, and the docs say that its coefficients carry no truncation warning.
 
 - **Estimated mechanisms.** Treatment: a near-unpenalized main-effects multinomial logit
   (`ParametricMultinomialLogit`, `C = 1e6`). Censoring: the study's quasibinomial IRLS with
