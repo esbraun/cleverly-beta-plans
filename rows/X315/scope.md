@@ -13,23 +13,21 @@ variance moved.
 | `multi_arm_tmle3`, four red contrasts | 1.016 to 1.023 | 1.096 to 1.101 | 1.119 to 1.126 | 0.966 to 0.971 |
 | `omitted_variable_bound_plugin`, `binary_unbalanced` ATC bounds | 1.014 | 1.035, 1.037 | 1.049, 1.051 | 0.958, 0.959 |
 | the same study's other ATT and ATC bounds | 1.013 | 0.994 to 1.024 | 1.006 to 1.038 | 0.950 to 0.957 |
-| `ctmle_oat_per_arm_parametric`, `kappa_cubic` EY0 | 1.022 mean, 1.001 median, 1.215 at the 99th percentile | 1.044 | 1.071 | 0.961 |
 
-- In the first two studies more than 87% of fits widen, by a similar 1% to 2%. That is a shift, not a
-  few sparse fits. In `kappa_cubic` EY0 it is a few fits.
+- More than 87% of fits widen, by a similar 1% to 2%. That is a shift, not a few sparse fits.
 - In `multi_arm_tmle3` R `tmle3` reads SE/SD 1.093 to 1.098 on the same four contrasts. Most of the
   over-width there is not ours, and the extra 2% crosses the bar (upper end 1.200 to 1.203 against
   1.2).
-- X151-F18 also re-selected the leverage factor, which can only be smaller than before. So the
-  widening should come from the calibrated propensity. This was not isolated.
+- The calibration is the cause. On 40 refitted draws of each study
+  (`../X151/fixes/regen/registration/isolate_*.py`) the fit with the calibration off returns the
+  old standard error to 0.1%, and with it on the new one exactly.
 - Likely mechanism, not checked: a pooled block holds as few as 20 arm rows, and the mean of
   `1/ĝ` over noisy block rates is above `1/g`, by about `(1 - g)/20` in variance at that size.
 
 ## First step
 
-Refit a few draws of each cell with the calibration off to isolate the cause. If the mechanism holds,
-derive a correction for the noise of the block rates, or a larger minimum block, that keeps the level
-F18 repaired.
+Check the mechanism by varying the minimum block on these laws. If it holds, derive a correction for
+the noise of the block rates, or a larger minimum block, that keeps the level F18 repaired.
 
 ## Acceptance criteria
 

@@ -13,4 +13,4 @@ fix: 5 | X151-F11 | major: `keep_learners` crashes designs, X151; fixed (#1024) 
 - 2026-12-22: F18 step 7 recorded as FAIL (#1983); Eric chose to ship with a stated exception; X313 opened for the df hold.
 - 2026-12-22: the pre-merge review found DR-TMLE's calibrated SE wrong; it ships without it, X314 opened. Library PR 1257 opened.
 - 2026-12-22: cleverly-tmle PR 1257 merged at `4940e26bc9f`. The row stays open for the re-run alone.
-- 2026-12-22: first three re-run studies read; their new reds are 1% to 2% over-wide with estimates unchanged. X315 opened to own them. The ledger move is on cleverly-tmle branch `claude/x151-rerun-ledger`, waiting for the 0.2.12 merge.
+- 2026-12-22: first three re-run studies read; estimates unchanged and every new red too wide. X315 opened to own the calibration's 1% to 2%; X313 owns `kappa_cubic` EY0, which is the held factor. The ledger move is on cleverly-tmle branch `claude/x151-rerun-ledger`, waiting for the 0.2.12 merge.
