@@ -1,5 +1,5 @@
 # X239 plan: limit composite TMLE support to measured targets
-Rev 2, 2026-12-22
+Rev 3, 2026-12-22
 
 Code is cited at cleverly-tmle main `4940e26b` unless a branch is named.
 
@@ -45,7 +45,7 @@ over-claim is live, and no scored fit of the ordinary estimator lies where the l
 4. A new Python study, `composite-tmle-targets`, scores every arm functional of the ordinary fit where the
    label applies, and the guarded `low vs mid` pair. The rows declare what it passes.
 
-**Why the study is in this row.** The label must rest on evidence, and the missing evidence costs about 2.5
+**Why the study is in this row.** The label must rest on evidence, and the missing evidence costs about 4.5
 CPU-hours. Relabelling alone would also leave a label that depends on the alphabet: with only `mid vs
 high` declared, renaming the arms moves support between two estimates that are equal up to solver
 tolerance. Scoring all three pairs removes that. The declarations state only what passed, whatever the
@@ -97,7 +97,9 @@ branches, and open no PR.
 3. **Where the check runs.** `classify_point_fit` puts the map and the labels on a new field of
    `Classification`, filled only when the matched row declares targets. The check is part of `support_for`,
    which X217 already gives the `estimand`. `support_for` first builds the record as today, from the row, the
-   conditions and the status. When the row declares targets and the estimate's target is not among them, it
+   conditions and the status. **The check runs only when the matched row is a point row** (`row.key.kind ==
+   "point"`): the longitudinal builders call `support_for` without a name, and X221 checks them later. When such a
+   row declares targets and the estimate's target is not among them, it
    returns that record with the target reason placed first among its reasons, the label experimental, and the
    first record as `row_record`, **whatever that record's label is**. So a sparse or score-restamped estimate
    shows both reasons, and X217's pinned sparse reason survives. `qualify_target` keeps its early return on the
@@ -105,7 +107,9 @@ branches, and open no PR.
    - The interval is `"point"` when the status withholds it, else the interval of the kind.
    - A missing or unknown name on a declaring row reads experimental, so an unthreaded caller fails closed. The
      five callers that pass no name today (`estimators/tmle.py:4969`, `:5692`, `:5780`, `:8927` and
-     `inference/results.py:2197`) are given it, so that the next row to declare targets is read correctly.
+     `inference/results.py:2197`) are given it, so that the next row to declare targets is read correctly. The
+     first four sit in `support_of=` callbacks, so the name also goes through `inference/replicate.py` and
+     `inference/cluster_jackknife.py`; the longitudinal callers of those callbacks ignore it.
    - The joint kinds `band` and `bootstrap_band` skip the check: a band's evidence is joint (X288).
    - `_sparse_support` (`_arm_leverage.py:787`) appends its note to `row_record` too, as X221's `_noted` does.
 4. **Derived estimates** (`estimators/base.py`, `contrast` and `ratio`). `ratio()` passes `own_target=True`
@@ -113,6 +117,8 @@ branches, and open no PR.
    the result's name: `ratio("ey0", "ey1")` and a custom `name=` have names outside the map. It does so on the
    single-draw and the median paths. `contrast()` is experimental on a row that declares targets, since an
    arbitrary function was never scored. This matches X221. The reason tells the user to request the ATE directly.
+   On the point path the target reason is added to a derived record that is already experimental too, so a ratio of
+   sparse levels shows both reasons.
 5. **One mechanism.** Replace X217's `SupportRow.wald_estimands` by `targets` on the two stacked `T53` rows
    (the difference of codes 1 and 0), and delete the field. Labels of shown intervals do not change. A
    withheld interval of a stacked arm mean becomes experimental too, because an error common to both arms
@@ -151,17 +157,20 @@ Fits use the study's laws at n = 4,000, above the floor.
    in `support.reason` and `summary()`; `to_frame()`; the exported table; a plot; the E-value from an ATE, which
    combines the ATE's and the ratio's records; save and load. A repeated fit, a CV report and a band reach no
    declaring row, so those tests patch a matching row, and first assert that the unpatched label is supported.
+   `support_for` without a name returns today's record on a declaring longitudinal row.
    `G11.nodes4`: the reversed risk and survival ratios are supported, the odds ratio is not.
 4. **Identity.** Estimates, standard errors, intervals and curves equal main's, bit for bit.
-5. **Inventory.** Extend `test_measured_target_inventory.py` to point rows that declare targets: a declared
-   target needs a gated passing cell on a fit that reaches the row, and every scored target must be
-   declared. Pin the point rows that declare (`D10.*`, `T53.stacked.*`).
+5. **Inventory.** Extend `test_measured_target_inventory.py` to point rows that declare targets. A target is
+   declared exactly when a study of the row scored it and all its gated cells pass. The one exception is pinned: a
+   red target whose shortfall the row states, `ey[high]` of `D10.three_arm`, as X221's `RED` map does. A target
+   with any other red cell must be undeclared. Pin the point rows that declare (`D10.*`, `T53.stacked.*`).
 6. **Independent arithmetic.** On the exact-law frame, a test-side solver of the armwise score reproduces
    the levels, all differences and both ratios with their curves to 1e-8. A wrong outcome regression
    gives a nonzero update, so a dropped fluctuation fails.
 7. **Mutations, each of which must fail a test:** ignore the statistic; ignore the arm pair; compare labels
    instead of codes; accept an unknown name; drop the target reason when a condition or a shown
-   status exists; look a ratio up by its name; skip `ratio()`; let `contrast()` read
+   status exists; look a ratio up by its name; skip `ratio()`; drop the point-row
+   condition; let `contrast()` read
    `row_record`; apply the check to a band; drop the reversal; match `None` visits to a longitudinal
    target.
 
@@ -198,17 +207,30 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
 - **Primaries.** Truth gate for each target on the `tables` and `guarded` arms, 2,000 replications a law.
 - **Calibration.** `interval_calibration/<arm>__<law>__<target>__correctly_specified`, R = 6,000 per arm and law, on
   seed streams of their own: 54 cells. Bands are the registry's: SE ratio in [0.93, 1.07] and coverage in
-  [0.92, 0.98], each by its 99% interval, plus the bias rule. A target is declared only if it passes in every arm.
+  [0.92, 0.98], each by its 99% interval. A target is declared only if it passes in every arm.
   (`drift` is not a correctly specified fit; its cells take the suffix `__outcome_drift`.)
+- **Bias.** `calibration_verdicts` reads no bias, so a family of its own, `target_bias`, reads it on the same draws for
+  the same 54 cells, through `bias_role_verdicts`: the 99% interval of the bias lies within 0.25 SD.
+- **Guarded pair with a wrong nuisance.** `corrected_mar_inference` for `low vs mid` in three statistics, as the parent
+  study has for the other two pairs: `outcome_drift` and `mechanism_drift` as positives and `both_wrong` as the control,
+  with the parent's shared drift tables, R = 1,600 per configuration. `robustness_verdicts` reads the bias, and its
+  SE-ratio band is only 0.1 to 10. So the positives must also meet the parent's `ordinary_targeting` rule: the 99% lower
+  limit of coverage at or above 0.90, and the SE ratio in [0.80, 1.20]. It needs
+  no drift of its own: the shared one moves this pair by 2.3 to 2.6 SD, and the one-wrong pilots read a bias of at most 0.03 SD
+  and an SE ratio of 1.05 to 1.11 (300 draws each).
 - **Controls**, on the calibration draws.
-  - `untargeted`: the plug-in of the same fit with the targeted standard error, for all 17 targets on `tables` and
-    `drift`. On `tables` it must fail the SE-ratio band (pilot 5.1 to 11.4). On `drift` it must fail the bias rule
-    (pilot bias -0.04 at the smallest, 1.6 targeted SDs). These are the cells that fail if targeting is removed.
+  - `untargeted`: the plug-in of the same fit, for all 17 targets. These are the cells that fail if targeting is
+    removed. On `tables` it is a standard-error control read with the targeted standard error, a new kind
+    `untargeted_control` in `SE_CONTROL_SIDES` with side `above`: its SE-ratio interval must lie above 1.07 (pilot 5.1
+    to 11.4). On `drift` it is a control of `target_bias`. There the plug-in is a constant, so its own SD is 0 and any
+    bias would count; its bias is therefore read against 0.25 of the **targeted** SD
+    (`standardized_bias_verdict(scale=...)`). The smallest is `ey[mid]`, 0.040 against a margin of 0.0064.
   - A standard error shrunk by 0.70, and normal noise with the SD of the targeted estimate (SE ratio near
     0.71), for one level and one ratio a law.
   - An illustration, not a gate: one SD added to both arm levels leaves the difference untouched and takes each
     level's coverage to 0.83. That is why evidence on the difference could not support the levels.
 - **Design test.** The median |targeted - plug-in| / SE exceeds 0.3 on `tables` and 1 on `drift` for every target.
+  A constant plug-in with a bias of 0.1 targeted SD does not pass as a control.
 - **Pilot** ([results](pilot/results.txt), `pilot/pilot_arms.py`), 2,400 draws per arm and law at n = 3,000:
 
   | arm | coverage | SE ratio |
@@ -220,7 +242,9 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
 
 - **Pass probability** ([sizing](pilot/sizing.txt)): all calibration cells jointly, resampling the pilot's
   replicates with their correlation. At R = 6,000 it is 1.00 for a calibrated method and 0.995 at the pilot's own
-  values. At R = 4,000 the ordinary arms alone reach 0.98 and 0.93. The design test recomputes it with the
+  values. At R = 4,000 the ordinary arms alone reach 0.98 and 0.93. The reviewer's
+  fresh draws of `tables` and `drift` give 1.00 and 0.955. The bias family adds nothing: the largest pilot bias is 0.08 SD
+  against 0.25, with a half-width of 0.033 SD at R = 6,000. The design test recomputes it with the
   primaries and controls included, and must reach 0.90.
 - **Comparator.** None. R `drtmle`'s `out$tmle` already agrees with this fit on both scored contrasts, and its
   fluctuation is armwise. Section 4 test 6 checks levels and ratios independently. An R phase for the levels can
@@ -231,7 +255,7 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
   0.95, and the diagnosis finds no defect; only then does it get an owner row. Any red target stays undeclared, so
   it reads experimental. No threshold, seed or size moves after the run. A control that passes means the
   instrument failed, and nothing is declared until that is diagnosed.
-- **Budget.** About 2.5 CPU-hours: 0.85 CPU-seconds a guarded fit, 0.03 to 0.09 a replicate and law elsewhere. It runs in a run-only session.
+- **Budget.** About 4.5 CPU-hours: 0.85 CPU-seconds a guarded fit (1.55 with a wrong nuisance), 0.03 to 0.09 a replicate and law elsewhere. It runs in a run-only session.
 
 The recorded study `composite-missing-drtmle` is not rerun or edited.
 
