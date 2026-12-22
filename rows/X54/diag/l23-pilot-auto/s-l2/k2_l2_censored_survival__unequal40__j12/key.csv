@@ -1,0 +1,5 @@
+design,sizes,clusters,fit,replicates,lost_fits,cpu_seconds,g_bounds
+k2_l2_censored_survival,unequal40,12,ltmle_in_sample_known,400,0,67.89027305999298,"(1e-08, 1.0)"
+k2_l2_censored_survival,unequal40,12,ltmle_in_sample_estimated,400,0,71.23443668200753,auto
+k2_l2_censored_survival,unequal40,12,ltmle_cross_fitted_known,400,0,125.10316569800216,"(1e-08, 1.0)"
+k2_l2_censored_survival,unequal40,12,ltmle_cross_fitted_estimated,400,0,141.94830867400697,auto
