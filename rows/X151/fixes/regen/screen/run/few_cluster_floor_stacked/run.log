@@ -1,0 +1,3 @@
++ tests.canonical.few_cluster_floor_stacked.regenerate --output /tmp/claude-0/x151-rerun/few_cluster_floor_stacked/out --jobs 4
+run scratch: /root/.cache/cleverly/runs/few-cluster-floor-stacked/ce6526d6c4bf
+regenerating the clustered interval floor of stacked cross-fitted TMLE: 1000 x n=100
