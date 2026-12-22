@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Rev 3 uses the fitted reference when checking comparison eligibility. Repeat review pending.
+- State: Rev 3 passed independent review with no findings. Implementation starts on the integrated X216 base. No study changes planned.
 - Branches: Library `audit/x218` @ b933d94135b pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Review cached comparisons. Merge after X216.
+- Next step: Implement Rev 3. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
