@@ -2,9 +2,9 @@
 
 ## Current state
 
-- State — Planning. EFA-088 confirmed on library bdeda566241. The derived kind alone cannot distinguish a scored interval from an arbitrary callback. First free S1 at plans c4a7cc0274e4.
-- Branches — Plans `audit/x271` @ b9b1358c9205 pushed. No library changes.
-- Open PRs — No library PR for X271. Library issue #1268 has repair PR #1270. Hold library PRs during the incident.
-- Running jobs — None. No study or rerun proposed for this label correction.
-- Open decisions — None for Eric. Check the native controls against the scored cells.
-- Next step — Resolve the independent [plan](plan.md) review before implementation.
+- State — Planning complete. EFA-088 confirmed on library bdeda566241. [Revision 3](plan.md) passed [independent review](plan-review-3.md) after [citation and arithmetic fixes](plan-review-1.md) and [cluster reference correction](plan-review-2.md).
+- Branches — Plans `audit/x271` @ 8c6fafd15669 pushed. No library changes yet.
+- Open PRs — No library PR for X271. Check issue #1268 and successor repair #1271 before opening one.
+- Running jobs — None. Targeted tests and builds on GCP. No study or rerun for this metadata correction.
+- Open decisions — None for Eric.
+- Next step — Implement the measured procedure map, point result qualification, tests and guide on library `audit/x271`. Verify independent arithmetic and review the branch in a fresh session.
