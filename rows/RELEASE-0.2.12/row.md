@@ -1,7 +1,7 @@
 ---
 order: 292
 title: PyPI release
-status: holds for X151
+status: release PR merged (#1260); waits for the two gate runs, then the tag
 owner: release thread
 next: see progress.md
 ---
