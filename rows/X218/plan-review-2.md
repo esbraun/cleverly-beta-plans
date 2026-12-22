@@ -65,3 +65,9 @@ Output excluding the uncapped extrapolation warning
 [('ate_policy[n vs a]', 'experimental'), ('ate_policy[b vs a]', 'experimental')]
 [('ate_policy[n vs a]', 'supported'), ('ate_policy[b vs a]', 'supported')]
 ```
+
+## Rev 3 remediation
+
+| Finding | Decision | Plan sections changed | Reason for rejection |
+| --- | --- | --- | --- |
+| 1 | Adopted | §§1, 3–4, 7. Rebuild comparisons and eligible names from the validated cached reference and actual target request. Separate receiver changes from genuine reversal and test the three-arm veto. | — |
