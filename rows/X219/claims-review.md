@@ -14,3 +14,11 @@ Reviewed all eight files in `d13835f3229..1db9dfe4872` against X219 Rev 3 and sc
 ## Finding
 
 - **Minor** at `docs/technical-reference/method-evidence/option-treatment-adjustment.md:25` (existing adjacent text). The trailing ladder appears to include the correct-outcome LDB fit. Only the two perturbed fits ran at 1,000, 4,000 and 16,000. Attach those sizes to the perturbed pair and give the unperturbed declared fit n = 2,000, matching `instrument_parametric/n2000`. Its 0.9258 coverage is diagnostic. The increasing magnitude of standardized bias belongs to the perturbed restricted ladder.
+
+## Remediation
+
+| Finding | Disposition | Reason |
+| --- | --- | --- |
+| Minor 1, LDB sample sizes | Fixed in `ba4338c0b8c` | The declaration and canonical `properties.csv` agree. Both perturbed fits used n = 1,000, 4,000 and 16,000. The unperturbed declared fit used only n = 2,000. The table now separates them. No change to theory, scope, study or inference. |
+
+A Python assertion comparing the sample sizes in the LDB fits cell with the recorded groups failed before the edit and passed afterwards. `python -m tests.prose` and `python -m tests.prose --update` left the ledger unchanged with zero undecided findings. `python -m pytest -q tests/unit/test_documentation_prose.py` passed all 25 tests. `git diff --check` passed for the edited page.
