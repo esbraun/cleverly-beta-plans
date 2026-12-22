@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.5, 2026-12-22
+Rev 7.6, 2026-12-22
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1146,6 +1146,13 @@ catches it.
     400-draw pilot leaves from under 0.1% of posterior mass below 0.90, at a reading of 0.95, to
     over 4% at 0.925 and 9% at 0.92, review 3 E4; G1 dominates the product to eight places.)
 
+  - *S-l2 and S-l3* (rev 7.6; Eric, 2026-12-22: all gated cells of a new study together pass at
+    least 90% of the time when the method is right). Each study's chance of any false red, its
+    primary and every property key together, is at most 0.10, by a union bound: 0.05 for the
+    primary and 0.05 over the keys, with every cell on the adequacy boundary. The design test
+    checks it under the sequential rule. With every cell on the boundary the keys add 0.00026 for
+    S-l2 (448 keys) and 0.00016 for S-l3 (180), so the cap stays at 8,000. This replaces the 0.5
+    target below, which stays S-l1's record.
   - *Target and R.* At most 0.5 expected chance raises over all keys of the three studies: with
     $K = 752$ keys (S-l1 124, S-l2 448, S-l3 180: rev 7.3 added S-l3's two continuous designs), the
     per-key target is $1 - 0.5/K = 0.99934$ (S-l1 was sized at 740 keys, 0.99932).
@@ -1166,7 +1173,8 @@ catches it.
   - The planning figures of 5.1 to 5.3 are at R = 8,000; the pilot re-projects them.
 - **Primaries** at 3,000 replications, `failure_bound=0.01`, no comparator (no pinned R package
   cross-fits with cluster sums; `docs/development/method-benchmarking.md`). Rule per study: the
-  first listed cell whose pilot predictive G1 pass probability at 3,000 reaches 0.90. A primary red
+  first listed cell whose pilot predictive G1 pass probability at 3,000 reaches 0.90; for S-l2 and
+  S-l3 (rev 7.6), 8,000 replications and 0.95. A primary red
   below its kind's floor is held by `X54-estimand-floor`; one at or above it is a defect suspect.
 - **Policy** `reporting`, declared before any run. Pilots: 400 draws per cell on the `pilot`
   stream, at every ladder count, before the declaration; a pilot cell's figures feed the design
@@ -1534,8 +1542,8 @@ catches it.
   at least as often followed as the measured favourable rule"). The design test lists such
   designs. Otherwise a single unreadable regimen would put the whole rule kind of the design at 40.
 - **Primary**: the first of cross-fitted rule against never on (2, 2, censored, end), `equal40`,
-  known mechanism, at 10, 20 and 39 clusters whose pilot predictive G1 pass probability at 3,000
-  reaches 0.90.
+  known mechanism, at 10, 20 and 39 clusters whose pilot predictive G1 pass probability at 8,000
+  reaches 0.95 (rev 7.6).
 - **Replications**: the sequential looks of 5.8, capped at 5.0's R = 8,000.
 - **Budget** (`sizing_rev5.py`): CPU s per node-regimen unit at 10 clusters of 40 rows with one
   BLAS thread, 0.012 cross-fitted and 0.0063 in sample (`time_l.py`, `time_rev2_one_thread.txt`),
@@ -1810,7 +1818,7 @@ rejected (plan review 7, M1).
   paired ratio 0.70, SE ratio 1.10) can now also fail at a fail look, and its final level differs
   slightly from 0.005. The design test recomputes `family_pass_probability` per key under the
   sequential rule by numerical integration of the five-look path and checks the 0.5 expected
-  chance raises over the 752 keys of 5.0 (rev 7.5). If a key misses, R's cap rises by 2,000 as 5.0 says.
+  study error of 5.0 (rev 7.6). If a key misses, R's cap rises by 2,000 as 5.0 says.
 - **At the cap** (5.0; plan review 7, m1): a red in a listed key, decided at whichever look, is
   rerun once on the `rerun` stream at 8,000 draws, and its verdict is G1 and G2 on the first run's
   draws up to its deciding look pooled with the fresh 8,000. The two-stage error stays at most
