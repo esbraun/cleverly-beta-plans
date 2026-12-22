@@ -2,12 +2,13 @@
 
 ## Current state
 
-- State: Plans #1989 landed rev 2. The calibration table and G14 regression are pushed. The baseline failed the visit-4 assertion after the populated band and visit-5 checks passed.
-- Branches: Plans `audit/x220-implementation` @ 04b4183f67f1. Library `audit/x220` @ 0ee6e07562f.
+- State: Independent reviews cleared the implementation at 508e3cd0c9e after the learner guidance fix. Main repair #1249 owns #1250.
+- Branches: Plans `audit/x220-validation` @ 4b8ca4607c0c. Library `audit/x220` @ 508e3cd0c9e.
 - Open PRs: none for the library row.
-- Running jobs: none.
+- Running jobs: Local confirmation of the combined sweep and plotting modules with the default environment. No studies or checkpoints.
+- Scratch: Windows temporary directory files X220matrix.log, X220pair.log, X220links.log, X220plot.log, X220nox.log and X220nox2.log.
 - Open decisions: none.
-- Next step: Finish all three estimate paths and verify the new regression tests against the fix.
+- Next step: Check the combined plot run and library repair #1249 before opening the library PR.
 
 ## Reproduction on 2026-12-22
 
@@ -30,3 +31,23 @@ Only the first contrast matches tests/studies/point_survival_properties.py:125â€
 arm1 risks from arm0 risks at visits 1 through 4. The second stops at visit 3. The single arm
 subtracts arm1 risks at visits 1 through 4 from 5. The estimates matched these sums within
 1.2e-16. The defect concerns the evidence label. This probe used one fit and no study rerun.
+
+## Implementation and checks on 2026-12-22
+
+Plans #1990 checkpointed the first failing witness. Library 508e3cd0c9e checks each interval
+against its actual signed weights and static arms. Replay uses the individual fit's support.
+The study inputs, estimates, draws and verdicts remain unchanged. No rerun applies.
+
+- The 83 restricted mean tests passed. A design-length substitution in memory made the visit-4 test fail.
+- Another 1,379 checks across the ten modules for contrasts, repeats, support, percentile intervals,
+  study designs, truncation and bounds passed across runs after restoring the tracked C09 folds.
+- The links module passed 7,676 checks across runs after restoring 123 tracked paths.
+- Sweep and plot matrix ran 1,653 tests. The first invocation failed 83 plot cases, which passed
+  under MPLBACKEND=Agg. The original sweep plus the first failing case passed together on the
+  default backend. The original failure's cause is unconfirmed.
+- Ruff lint and format, mypy, prose, docs impact with the draft body, nox docs and the
+  incremental rebuild after learner guidance passed. The additional notebooks contain no
+  restricted mean claims. Scope and refusals describes unchanged input checks. Reading output
+  explains the necessary distinction between level and contrast.
+- The claim review found no statistical issue. The implementation and docs reviews found one
+  shared major. The repeat review cleared all six learner guidance edits at 508e3cd0c9e.
