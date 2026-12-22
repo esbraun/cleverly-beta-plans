@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Reproduced EFA-037 at library 67e12827d41. The plan goes to independent review on plans main. Library #1249 owns the main repair for #1250.
-- Branches: plans `audit/x220-plan` based on `audit/x220` @ 4175e45f02ef (merged in #1987). Library `audit/x220` starts at 67e12827d41.
+- State: Plans #1988 landed rev 1. Independent review found two minors. Rev 2 requires a populated band and a precise index entry. Both fixes preserve the scope and study decisions.
+- Branches: Plans `audit/x220-review` @ c39f466dfc0d. Library `audit/x220` @ 67e12827d41.
 - Open PRs: none for the library row.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: Review the plan against the registered contrast, including stored and replayed estimates.
+- Next step: Implement rev 2 on audit/x220 and run the targeted checks.
 
 ## Reproduction on 2026-12-22
 

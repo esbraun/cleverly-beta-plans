@@ -1,5 +1,5 @@
 # X220 Match restricted mean support to the requested horizon
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 ## 0. Sources read
 
@@ -40,7 +40,7 @@ For arm 1 minus 0, visit 4 uses (−1,−1,−1,0,0) on risk differences and vis
 
 Extend tests/unit/test_restricted_mean_estimand.py:575–703 using its G14 fixtures. Run the visit-4 regression first against base. Require the intended reason so a broken parent cannot make a negative test pass.
 
-- On one unweighted five-visit engine fit request 5, 4, 5 again and 6. Only 5 supports the difference. Check single arms at 4 and 5, both directions, renamed outputs and renamed plans, RMST and reflected RMTL. Check risk support and simultaneous band records against the fit before the reads. Preserve the separate ratio negative. Mutating the matcher to use design length must fail.
+- Use the unweighted five-visit survival_t5 setup from tests/studies/point_survival_properties.py:268-294 with simultaneous=True. Before any restricted mean reads, require a populated all_reported band and G14.survival support for both the risks and the band. Snapshot the risk and band records, including family membership and support. On this fit request 5, 4, 5 again and 6. Only 5 supports the difference. Check single arms at 4 and 5, both directions, renamed outputs and renamed plans, RMST and reflected RMTL. Compare the snapshot with the records after the reads and with those from an otherwise identical fit using the same data and seed and storing restricted_horizons=(4,5). Require unchanged records in both comparisons. Preserve the separate ratio negative. Mutating the matcher to use design length must fail.
 - Independently add arm-specific risks and curves for visits 1–3 and 1–4. Check psi, influence curve, its SE and symmetric limits. Require nonzero fourth risk difference and nonzero curve increment, using a deterministic perturbed input if needed. The signed increment must reverse with versus. Retain exact-law, unequal-grid, cause and sign controls. A grid with node 5 and different spacings or tau 5 at another node fails matching even with an otherwise eligible row.
 - Repeat on RegimeContrast with restricted_horizons=(4,5) and RegimeMean, direct stored reads, renamed access and engine storage, checking filtered study reports, individual support records and serialization round trip. Compare stored and computed numbers on the same fit. Exercise repeat rebuilding and bound replay at fitted and unmeasured settings, with mixed supported risks and experimental means. Verify the truncation reason survives on eligible siblings. Preserve tests at 382–403 and 975–977.
 - Extend the two four-node fixtures at 645–658 with visit 4 negatives, visit 5 positives, never level negative, reverse positive and switched-plan and duplicate-assignment negatives. Pin each cell to its study declaration and actual target. Mutate away the kind, cell and horizon independently. Keep existing unrelated reasons exact. Test the percentile branch with compact controlled parent summaries meeting the 200-draw, 95% settings and a failed-parent control. Only G11's measured level and reflection can pass. Check stored and computed paths and verify that the supported Wald contrast still has experimental bootstrap support.
@@ -56,7 +56,7 @@ No new result class, fitted method, engine, family, estimand, option, support-ke
 
 ## 7. Documentation
 
-Clarify the paired visit-4 and visit-5 example in docs/user-guide/survival.md:144–161. Update docs/technical-reference/longitudinal-tmle.md:2351–2365,2399, evidence.md:674 and method-evidence/{point-treatment-survival.md:212–217,full-refit-bootstrap-and-derived-contrasts.md:100–106} under that reference directory. Distinguish design, horizon, plans, reflection and interval type. Preserve measured tables. Update estimator.py:3137 and 11895–11902 docstrings. Check docs impact for other affected claims and follow both .claude/rules files. X220 lives in scope.md, with no docs/roadmap.md entry to remove.
+Clarify the paired visit-4 and visit-5 example in docs/user-guide/survival.md:144–161. Update docs/technical-reference/longitudinal-tmle.md:2351–2365,2399, evidence.md:674 and method-evidence/{point-treatment-survival.md:212–217,full-refit-bootstrap-and-derived-contrasts.md:100–106} under that reference directory. In docs/technical-reference/index.md:56 specify that rmst_5 measured the Wald restricted mean difference between static binary arms (1 minus 0) at visit 5 on the unit grid. Distinguish design, horizon, plans, reflection and interval type. Preserve measured tables. Update estimator.py:3137 and 11895–11902 docstrings. Check docs impact for other affected claims and follow both .claude/rules files. X220 lives in scope.md, with no docs/roadmap.md entry to remove.
 
 ## 8. Order and dependencies
 
