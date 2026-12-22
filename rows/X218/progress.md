@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Red main PR 1270 at a22a1306ad1 on audit/x218-red-1268 serializes RM18 refits with measured peaks. All 37 targeted checks passed after five red controls. Review clear. No exemptions changed.
+- State: PR 1270 closed without merge because 1271 addresses the interval audit peak directly. Dedicated GCP run finished with one Riesz sweep mismatch. Plan conditional on paired traces.
 - Branches: Library `audit/x218` @ 4524f51cffe pushed, includes X216 #1256 and X217 #1259. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Full CI 51183032440 at 4524f51cffe. Pre-sync full CI 51090125212 passed. Dedicated four-worker GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
+- Running jobs: Full CI 51183032440 at 4524f51cffe. Dedicated four-worker GCP suite on adcc87b0008 finished with 82726 passes, 2821 skips, 11 expected failures and one policy-theorem sweep mismatch. Separate diagnostic assigned. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Monitor Linux memory checks in 1270 and X218 full CI. Merge the red main fix first.
+- Next step: Obtain paired trace before plan review. Follow the owner of 1271 for red main.
 
 ## Reproduction on e88577adc2a
 
