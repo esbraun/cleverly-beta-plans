@@ -25,12 +25,12 @@ Docs-waiver: docs/user-guide/results-assessment.md: Rebuilding support by estima
 
 ## Checks
 
-- [ ] `ruff check .` and `ruff format --check .` pass
-- [ ] `mypy` passes
+- [x] `ruff check .` and `ruff format --check .` pass
+- [x] `mypy` passes
 - [ ] `pytest -q -n auto --dist loadgroup` passes
 - [ ] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
-- [ ] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md`
-- [ ] `nox -s docs` passes, if a document or a docstring changed
-- [ ] `python -m build`, strict Twine validation, archive checks, and clean install checks pass
-- [ ] regenerated artifacts carry matching manifest hashes and line-feed endings
-- [ ] `docs/roadmap.md` is updated: a delivered item leaves it with a row in `docs/roadmap-delivered.md`, and a new item takes a topic row and a tier
+- [x] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md`
+- [x] `nox -s docs` passes, if a document or a docstring changed
+- [x] `python -m build`, strict Twine validation, archive checks, and clean install checks pass
+- No artifacts regenerated.
+- X218 is an external audit correction with no roadmap entry.
