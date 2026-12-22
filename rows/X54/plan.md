@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.6, 2026-12-22
+Rev 7.8, 2026-12-22
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1566,6 +1566,37 @@ catches it.
   plan review 7, M2): property 1,434 x 1.45 x 0.80 = 1,663 CPU-h (fixed R at the same rate:
   2,079). Pilot at every count 105, primary 3. **Declared 1,770 CPU-h**, re-projected from the
   smoke and pilot, returning above 2,210.
+- **Pilot reading** (rev 7.7, `diag/l23-read/`; 1,140 keys, 400 draws).
+  - *Error.* Primary at 10 clusters, pass probability 0.980; property keys add 0.0002; chance of
+    any false red 0.020 against the 0.10 allowed. 8,000 replications stand.
+  - *Predicted floors.* 5 to 13 for most cross-fitted keys and 6 to 18 for most in-sample ones. On
+    the three-level, three-node designs most keys read 30 to 40, the sparse support this section
+    expected; the adverse rule leaves all six of those designs in both families.
+  - *Cost.* The pilot's measured rate gives 3,513 CPU-h at the cap, against 2,079 planned: the
+    factor 1.45 was too low on the runners. The expected cost is 3,271 CPU-h, above the 2,210
+    return line, so the study returned to review; the deferral of 5.8 brings it to 2,195. The
+    budget is declared again after the step pilot.
+  - *Licensing.* 192 of 896 (family, design, kind, size law) combinations, on 100 of 448 keys,
+    license clause 1 on no estimate. All are end-of-study designs, and the paired ratio rises with
+    the count (median 0.70 at 4 clusters, 0.80 at 39). So the declared step pilot runs, on the 20
+    affected (design, size law) pairs at every count: 380 keys, about 28 CPU-h
+    (`pilot-l2-step-brief.md`). A 200-draw probe at 20 clusters on four of the designs lowered the
+    median ratio by 0.04 to 0.12.
+- **Step cells in the property run** (rev 7.8, design review 4 M4).
+  - A step reading licenses only a (family, design, kind, size law) that the scaled pilot left with
+    no licensed estimate. Other step readings are ignored. The rule is 5.0's, unchanged: the largest
+    ratio over the family's counts and both mechanisms at most 0.70.
+  - The licensed estimates of such a combination join the run under both mechanisms at **every**
+    ladder count of the family. They gate G1, G2 and both clauses, and count in the key's floor. For
+    a transfer key that means the shipped entry.
+  - They are separate draw keys, with size-law names `equal40_step` and `unequal40_step`, on their
+    own stream `property-step`. The `step` stream belongs to the step pilot, whose draws chose them.
+  - Only the licensed estimates gate there; the others of the same fit are not read. Every regimen
+    stays in the fit unless its adverse rule left the design (5.9).
+  - Their heavy-tail flags, predicted floors and clear reds come from the step pilot. Deferral pools
+    both latents, so a key clearly red at 39 clusters runs no step cell.
+  - The sizing table is made again with these cells and checked against the 0.10 study error.
+    Combinations the step does not license take the terminal rule of 5.0 and are listed on the page.
 
 ### 5.3 S-l3: `few-cluster-longitudinal-msm`
 
@@ -1832,8 +1863,40 @@ rejected (plan review 7, M1).
   simulated independently: across cells this overstates how often a configuration continues,
   within a cell (G1 against clause 2) the direction is unknown. The pilot's moments re-project
   both fractions before the declaration.
+- **Deferred cells** (rev 7.7; rule and record fixed in rev 7.8, design review 4). A key's floor is
+  the smallest count above its highest red (`kind_floor`), so a cell at or below a red count of its
+  own key cannot move the floor, whatever it reads.
+  - *A red* is a gated cell that `kind_floor` counts: its sequential decision is a fail on its
+    gated components. A control failing only an unlicensed clause 1 is not a red.
+  - *Which cells.* A pilot cell is a *clear red* when its Jeffreys posterior is at least 0.95 that
+    its coverage is below 0.90, or that its lost share is above 0.01. For each (family, design,
+    kind), let $T$ be the largest count with a clear red. Every gated cell of the key at a count of
+    at most $T$ is deferred, except the clear reds at $T$. Both size laws, both mechanisms and both
+    latents are pooled, as in the floor.
+  - *In the run.* A deferred cell does not hold its configuration open. It is read at every look its
+    configuration reaches, by the same rule. A configuration with only deferred cells does not run.
+    A deferred cell stays gated, and its regimen stays in the fit.
+  - *Resolution.* After reruns (5.0) and defect repairs (5.4), every gated cell without a verdict
+    needs a standing red of its key at its own or a larger count. Deferred cells' own reds count.
+    A cell with one is *not decided*. For a cell without one, the resolution run fits its
+    configuration again from replicate 0 on the same stream and looks, into a directory of its own,
+    until the cell is decided. The draws are seeded by replicate, so the verdict is the one an
+    undeferred run gives, and the configuration's records replace the first run's. This repeats
+    until no cell is left. At these thresholds about 0.6 of 448 keys are expected to need it.
+  - *Error.* Deferral cannot change a floor. Fewer cells are read, so the chance of a false red only
+    falls. Which cells below a floor carry a verdict does depend on the pilot.
+  - *Record.* A cell that is not decided is neither a pass nor a red. It leaves `properties.csv` and
+    goes to its own table (cell, draws, the deciding red cell and its count). The floor code takes
+    that table as an argument and refuses a cell with no standing red at or above it, and any gated
+    cell in neither table. `replay` reads a configuration to the look it stopped at.
+  - *Page.* It gives, per key, how many cells were not decided and which red decided the key. It
+    says that a reader does not learn which size law or mechanism fails below the floor there, and
+    that figures of such cells come from a data-dependent stop.
+  - *Price* on the S-l2 pilot: the expected cost falls from 3,271 to 2,195 CPU-h. S-l3's waits for
+    its pilot.
 - **Rejected levers** (`diag/l-seq/`): stopping counts below a decided red of every key a
-  configuration feeds saves 0.01 to 0.02 more; sharing the estimated mechanism's fits across the
+  configuration feeds saves 0.01 to 0.02 more on S-l1 (rev 7.7 adopts it cell by cell, above,
+  because an S-l2 configuration feeds about 36 cells); sharing the estimated mechanism's fits across the
   S-l3 links and S-l2's fit saves about 5% and needs a caching learner the studies do not have.
   Narrowing designs, mechanisms or links changes the claim (plan review 1) and is not done. The
   support-classification cache (#1236) is adopted, in the library, for every fit.

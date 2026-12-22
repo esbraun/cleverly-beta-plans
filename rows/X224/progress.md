@@ -2,15 +2,15 @@
 
 ## Current state
 
-- **State:** implemented and reviewed on the branch. No study is needed. The row waits for the
-  0.2.12 release PR, because no cleverly-tmle PR may open while the release is cut from `4940e26b`.
-- **Branches:** cleverly-tmle `claude/project-thread-eddb6i` @ 9b66fb215f0bf354af49459f2c9ce461142fdae3.
-- **Open PRs:** none in cleverly-tmle.
+- **State:** implemented and reviewed, with main at the 0.2.12 release merged in. No study is
+  needed. The merge waits for the release checks on cleverly-tmle `f45f5479`: if they find a
+  defect, its fix lands on main first.
+- **Branches:** cleverly-tmle `claude/project-thread-eddb6i` @ 9d77f3db5386ee4c25e1805bc11c54985f725bdb.
+- **Open PRs:** cleverly-tmle #1262, CI running.
 - **Running jobs:** none.
 - **Open decisions:** none.
-- **Next step:** once the release PR is in, open the PR (title and evidence below), without the
-  `full-ci` label: nothing in the change differs by interpreter or dependency version. Merge main
-  only on a conflict. Merge on green, then close the row.
+- **Next step:** when the release checks pass and #1262 is green, merge it as a merge commit, check
+  main CI, and close the row.
 
 ## Evidence for the PR body
 
