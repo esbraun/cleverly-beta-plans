@@ -2,9 +2,9 @@
 order: 203
 priority: S1
 title: [Match restricted mean support to the requested horizon](scope.md)
-status: S1 EFA-037 plan reviewed
+status: S1 EFA-037 implementation underway
 owner: Codex audit/x220
-next: Implement rev 2 on audit/x220 and run the targeted checks.
+next: Finish all three estimate paths and verify the new regression tests against the fix.
 ---
 
 ## Log
@@ -12,3 +12,4 @@ next: Implement rev 2 on audit/x220 and run the targeted checks.
 - 2026-12-22 Codex claimed X220 after checking free rows, branches and open PRs.
 - 2026-12-22 Claim merged in plans #1987. One fit reproduced the unsupported transfer at visit 4. See [progress](progress.md).
 - 2026-12-22 Plans #1988 landed rev 1. Independent review found two minors. Rev 2 requires a populated band and a precise index entry. Both fixes preserve the scope and study decisions.
+- 2026-12-22 Plans #1989 landed rev 2. The calibration table and G14 regression are pushed. The baseline failed the visit-4 assertion after the populated band and visit-5 checks passed.
