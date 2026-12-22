@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Reproduced EFA-035 on library main. Planning the evidence boundary. X216 handles the policy on the same route, so integrate in dependency order.
-- Branches: Library `audit/x218` @ b933d94135b pushed, combining main e88577adc2a and X216 8c56abdf06c. Plans audit/x218 from f02be1babccd.
+- State: Rev 2 addresses all four findings including same-name retargeting and the learned cap control. Independent repeat review pending.
+- Branches: Library `audit/x218` @ b933d94135b pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Review the plan independently against each target and actual grid. Wait for X216 to merge before opening the library PR.
+- Next step: Review fitted policy checks. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
