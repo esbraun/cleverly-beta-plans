@@ -213,9 +213,11 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
   the same 54 cells, through `bias_role_verdicts`: the 99% interval of the bias lies within 0.25 SD.
 - **Guarded pair with a wrong nuisance.** `corrected_mar_inference` for `low vs mid` in three statistics, as the parent
   study has for the other two pairs: `outcome_drift` and `mechanism_drift` as positives and `both_wrong` as the control,
-  with the parent's shared drift tables and its rule (`robustness_verdicts`), R = 1,600 per configuration. It needs
+  with the parent's shared drift tables, R = 1,600 per configuration. `robustness_verdicts` reads the bias, and its
+  SE-ratio band is only 0.1 to 10. So the positives must also meet the parent's `ordinary_targeting` rule: the 99% lower
+  limit of coverage at or above 0.90, and the SE ratio in [0.80, 1.20]. It needs
   no drift of its own: the shared one moves this pair by 2.3 to 2.6 SD, and the one-wrong pilots read a bias of at most 0.03 SD
-  and an SE ratio of 1.05 to 1.11 (300 draws each; the rule's band is 0.80 to 1.20).
+  and an SE ratio of 1.05 to 1.11 (300 draws each).
 - **Controls**, on the calibration draws.
   - `untargeted`: the plug-in of the same fit, for all 17 targets. These are the cells that fail if targeting is
     removed. On `tables` it is a standard-error control read with the targeted standard error, a new kind
