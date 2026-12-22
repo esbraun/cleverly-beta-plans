@@ -1,6 +1,6 @@
 # Audit batch B: support reasons and derived labels
 
-Rev 2, 2026-12-22. One plan for X214, X215, X225, X227, X233, X284, X302 and X305
+Rev 3, 2026-12-22. One plan for X214, X215, X225, X227, X233, X284, X302 and X305
 ([handoffs/batches.md](../../handoffs/batches.md)). Each row's evidence and acceptance checks are in
 `rows/<ID>/scope.md`. Code is cited at cleverly-tmle `claude/x151-f18-pr` @ 6afacaede, which the
 batch branch `claude/project-thread-6fas3o` builds on and which merges first. All eight findings
@@ -33,7 +33,7 @@ of 4,000 fits above the floor, coverage 0.927, SE ratio 0.96; `tail` pair, 2,354
 floor covering 0.937 and 1,646 below covering 0.933. Keep the limitation that one pair near the
 floor validates nothing elsewhere.
 
-Test over both pages: read the counts and rates out of the text, assert how many were found, and
+Test over both pages, on the passage about the current run: read the counts and rates out of the text, assert how many were found, and
 compare them with the CSV row keyed by scenario, pair, stratum and floor group. Negative control:
 the same check fails on the previous paragraph's text.
 
@@ -56,7 +56,7 @@ of 200 reads true; the CSV has below-floor fits.
 row, or with a row id the registry does not hold, passes unchallenged. Change: with a `kind`, such
 a `supported` input makes the result experimental, unless the record licenses the quantity itself.
 The reason does not deny evidence, since a study may measure a quantity the helper cannot
-recognize: "This estimate's inputs carry no support row, so their record does not establish that a
+recognize: "This estimate's inputs name no registered support row, so their record does not establish that a
 study measured this derived quantity." `Support` gains `derives: tuple[str, ...] = ()`, the derived
 quantities a rowless record licenses, and `combine_support` gains `quantity=None`.
 `ratio_contrast` passes `quantity="risk ratio"` for `kind="rr"` without `complement`.
@@ -74,7 +74,7 @@ Tests: one seeded binary fit with and without `Z`; natural ratio, odds ratio, a 
 and the measured interventional ratio, helper against result method: equal numbers, equal labels,
 the helper's reason states the missing evidence and the method keeps its specific reason once. The
 label of every fit-reported effect (static difference, static ratio, continuous, incremental) is
-unchanged. A row-carrying estimate is unchanged. Mutation control: without the rowless branch the
+unchanged. A row-carrying estimate is unchanged, and an unknown row id reads as no row. Mutation control: without the rowless branch the
 natural ratio reads supported.
 
 ## X227 and X305 (formatting)
@@ -82,7 +82,8 @@ natural ratio reads supported.
 Use `distinct_texts` in each reason that prints a configured value beside the limit it failed:
 `dose_response_support` (support floor), `truncation_reason` (each endpoint with the studied one,
 point and longitudinal), `nuisance_floor_reason`, `range_reason` (tilt ratio and tilt deltas),
-`mediation_support` (tilt ratio and bound), and the sparse-arm notes (count and floor, `.0f`).
+`mediation_support` (tilt ratio and bound), the sparse-arm notes (count and floor, `.0f`) and
+the concentrated-leverage note (`.2f`). A text that prints `:g` today passes `spec="g"`.
 
 Tests: dose floor at both adjacent floats, 60 itself and 45, in the pair and band reasons;
 `nuisance_bound` exact, inside the 1e-9 tolerance and 0.010001, both splitting choices; the
@@ -97,9 +98,10 @@ for this method; `result.structural_diagnostics.learner_diagnostics` holds a Sup
 cross-validated risks, of the first split when the fit repeats, and is empty for a plain learner;
 compare learners on held-out rows yourself; no such check proves a rate. `_combine` strips either
 sentence in both places it strips one now. The structural `nuisance_models` refusal in
-`assessment.py` says the same, and that `n_constant_fits` counts one-class folds and does not check
-the outcome fits. `nuisance-learners.md` and `structural-dynamic-effects.md` follow. Blip fits hold
-a held-out report, so they and every other method keep the general sentence.
+`assessment.py` says the same, and that `n_constant_fits` counts classification regressions
+with a one-class fold, the largest count over splits, and does not check the outcome fits. `nuisance-learners.md` and `structural-dynamic-effects.md` follow. Blip fits hold
+a held-out report of their first stage, so they and every other method keep the general sentence;
+the docs say that a blip fit's second stage keeps only the Super Learner record.
 
 Tests: a plain and a wrapped SNMM fit (reason, `nuisance_models` status, record counts of 0 and
 more than 0); an SNMM interval and point-only pair combine to one supported record; an LTMLE fit
@@ -107,10 +109,11 @@ keeps `result.assess()` in the reason and returns held-out losses.
 
 ## X284 (text)
 
-Two records say "J - 2 degrees of freedom". The df an interval uses is `effective_df`, the
-summary's df column: the leverage cap can put it below `reference_df`. Both now name that field and
-column, "at most J - 2". They name no number, because a cap or a contrast can change it after the
-reason is written. The rest differs by record.
+Two records say "J - 2 degrees of freedom". The df an interval uses is `reference_df` capped by the
+arm leverage: the summary's df column, and in a frame the smaller of `reference_df` and
+`leverage_df`. Both records now name those, "at most J - 2". They do not name `effective_df`, and
+no number, because a cap or a contrast can change it after the reason is written. The rest differs
+by record.
 
 - `unmeasured_estimand_plugin`: no registered study sets an interval floor for this estimate below
   40 clusters; a study at one cluster count does not set one; the floor reason says which case it
@@ -124,23 +127,26 @@ reason is written. The rest differs by record.
 No floor and no status moves. Tests: the three audited paths (iterated mean, one-step hazard,
 iterative hazard) at J = 25, each arm and contrast: status and interval as before, and the df the
 text names equals the displayed one and rebuilds the interval, while J - 2 does not. The arm-0 risk
-is the measured target and arm 1 the unmeasured one. A leverage-capped point contrast, where
-`reference_df` differs from `effective_df`. The reason, summary and frame of each record hold its
+is the measured target and arm 1 the unmeasured one. A leverage-capped point contrast, whose
+interval df is below its `reference_df`, and a fit with one row per cluster. The reason, summary and frame of each record hold its
 own sentence and no denial.
 
 ## X302 (text)
 
-`sparse_arm_plugin` is stamped in four cases, and its text claims a measured shortfall and a
+`sparse_arm_plugin` is stamped in five cases, and its text claims a measured shortfall and a
 widened interval in all of them.
 
 | case | count | variance widened | texts after the change |
 | --- | --- | --- | --- |
 | arm estimate | below floor | yes | few rows, widened |
+| arm estimate with one dominant row or cluster | above floor | yes | concentrated, widened |
 | arm estimate, replicate weights or cluster jackknife | below floor | no | few rows, not widened |
 | composition, regime or longitudinal fit (`label_sparse_arms`) | below floor | no | few rows, not widened |
 | direct Riesz, or a `nan` count | none | no | no count |
 
-- `shown_reason` ends "where no registered study supports the interval", true in each measured case.
+- `shown_reason` says that the weights of an arm sit on few effective rows, or mostly on one row or
+  cluster, where no registered study supports the interval. That is true in each measured case, and
+  the note after it gives the count.
 - With no count, `_sparse_support` writes `ARM_COUNT_UNAVAILABLE_REASON` (no count of effective rows
   is available, so the floor cannot be checked and the variance has no leverage correction; F44)
   in place of the record's `shown_reason`: by a `shown=` override of `support_for` when the sparse
@@ -151,13 +157,17 @@ widened interval in all of them.
   `ARM_COUNT_UNAVAILABLE_REASON` is in `support.reason`, which derived estimates inherit; widened,
   when `leverage` is set and scales the variance; else few rows, not widened. The record's
   `plain_reason`, `reason` and `assessment_note`, which readers of a status alone print, are true
-  in all four cases.
+  in all five cases. An estimate built outside a classified fit prints the record's `plain_reason`.
+- `band_support` and the bootstrap summaries call `support_for` themselves. They use the no-count
+  text when an estimate they cover holds it.
 - `docs/technical-reference/inference.md` on the Riesz representer follows.
 
 Tests: direct Riesz ATE and RR and a contrast of its means; `with_arm_leverage` below, at and above
-the floor, and concentrated; a composition below its floor; a replicate-weight fit; a no-count
+the floor, and concentrated with a count above it; the band of two Riesz
+means; a composition below its floor; a replicate-weight fit; a no-count
 estimate under an outranking status. Each checks the reason, summary and frame. Variance, status,
-label and evidence are compared with values stored from the commit before the change.
+label and evidence are compared with values stored from the commit before the change, with a
+relative tolerance.
 
 ## Order, checks and handoff
 
