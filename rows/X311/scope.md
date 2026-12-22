@@ -1,23 +1,27 @@
-# X311 Label the band of a targeting curve
+# X311 Name text time, event and score columns
 
-S3 · found by the plan review of audit batch A (`rows/X204/plan-review.md`, finding 2) · fix
+Audit follow-up row · S4 · found by the implementation review of batch D (X303) · fix
 
 ## Evidence
 
-`TargetingCurve` prints `band_lower` and `band_upper` on every row beside a `status` that describes
-the row alone (`src/cleverly/targeting_curves.py:1602-1650` at cleverly-tmle 4b1b2f40b). The band is
-one sup-t statistic over the whole grid (`:1695-1712`). On the summary fixture's law at n = 1,000,
-the share 0.1 reads `experimental` and the shares 0.2 to 0.9 read `supported` with an empty reason,
-beside finite limits of that same band. Nothing in the table says what the band's evidence is.
+At cleverly-tmle `4b1b2f40b`, a text column in these roles raises a plain `ValueError` that names a
+value and no column. Each was read from the code, or run, by the review
+([impl-review](../X196/impl-review.md), archived when batch D closes).
+
+- The time and event casts in `survival/engine.py` (`ContinuousSurvivalTMLE._container`) and
+  `survival/data.py` (`ContinuousSurvivalData.from_frame`).
+- The same casts in `survival/_longitudinal_data.py:287-289`. Lines 291-306 there also do not name a
+  missing covariate column.
+- The score column in `study.py` (`IdentifiedEffect._external_score`).
+
+X303 kept these on purpose: its scope keeps the other error types as they are.
 
 ## First step
 
-Read what the targeting-curve study measured for the band, and decide the rule for its label. This
-is a new label rule, so the row cannot join a batch.
+Read `column_array` in `utils/frames.py`, which names a text column, and what each cast accepts today.
 
 ## Acceptance criteria
 
-- The table, summary and plot state the band's own label and reason, under the column names of
-  `band_columns` in `cleverly.inference.multiplier` (prefix `band`).
-- A curve with one experimental share gives the band the label its evidence supports.
-- No limit changes.
+- Each route raises a `DataError` that names the column and its role before any fit.
+- A column that holds numbers in an object, nullable, sparse or arrow dtype keeps its values.
+- Numeric-looking text is refused, as in every other numeric role.
