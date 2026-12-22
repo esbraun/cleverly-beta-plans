@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Independent review cleared memory-plan.md. Rev 2 corrects the library PR sequence. No design changes. Linux RSS gate pending.
-- Branches: Library `audit/x218` @ dfc67c7f42a pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
+- State: Retained ATMLE arrays counted once on both parallel routes. Seven controls red before and green after. Independent review clear including 1653 sweep and plot checks. Linux RSS pending.
+- Branches: Library `audit/x218` @ adcc87b0008 pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Windows fast suite waiter session 93907 PID 29692 behind X217 PID 18104. GitHub full CI 51063236661 failed. See handoffs/X218.md. No studies.
+- Running jobs: Windows fast suite session 7299 PID 1964 queued behind X217 PID 18104. GitHub full CI 51090125212 on adcc87b0008. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout needed for the local fast suite.
 - Open decisions: None for Eric.
-- Next step: Implement retained-array accounting and verify route controls.
+- Next step: Verify full CI 51090125212 and Windows fast suite before PR.
 
 ## Reproduction on e88577adc2a
 
