@@ -3,7 +3,7 @@
 State 2026-12-21 22:30Z:
 
 - Rev 4 (Eric's rerun rule, 22:02Z): no final replay. The run is the red-key and fix targets
-  of `plan.md` section 0 (`rows/RERUN-RULE/r3-consolidated.md`), about 1,300-1,500 core-h,
+  of `plan.md` section 0 (`rows/X151/fixes/regen/screen/rerun-rule-scope.md`), about 1,300-1,500 core-h,
   starting once X151's library PR merges. The items below about the replay are history.
 
 

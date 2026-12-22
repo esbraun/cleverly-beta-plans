@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### RERUN-RULE (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 295 | RERUN-RULE Rerun studies only to fix them or when likely false | plan written, awaiting Eric | thread "Tighten when studies get rerun" | see progress.md |
+
 ### X185 (closed 2026-12-21)
 
 | order | row | status | owner | next step |
