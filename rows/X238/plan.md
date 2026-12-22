@@ -53,8 +53,8 @@ Pilot 2 adds stacked cross-fitted TMLE (`T11.stacked`) on the EFA-055 design. It
 
 **Does not change:** any estimate, standard error, interval, reference, floor, imbalance limit,
 cluster count limit, convergence hold, or the arm checks. The label stays `"supported"` where it is
-now (section 2 gives the reason). That is the working assumption on the open card to Eric
-(section 9, question 1), and the pull request does not merge before the answer.
+now (section 2 gives the reason). Eric decided this on 2026-12-22: "Keep supported, state the limit"
+(section 9, question 1).
 
 **Out of scope:** replicate-weight fits (their design, not a cluster sample, defines the
 population), unclustered fits, and a new interval construction.
@@ -107,7 +107,7 @@ at 52 unequal and none at 104.
   covers .944, .936, .928 and .905 at 5, 10, 18 and 42 rows. The gate reads the design only, so it
   would not select on the outcome. It narrows the failure and does not remove it, and the new study
   measures sites of 30 to 140 rows, where the common and constant types pass. Not recommended.
-  This is the choice on Eric's card.
+  Eric chose against it on 2026-12-22.
 
 **The number.** `p* = 1 - .05^(1/J)` solves `(1-p)^J = .05`: 25.9% at `J = 10`, 10.9% at 26,
 7.2% at 40, 4.9% at 60, 3.0% at 100, 1.5% at 200. `p` is a share of clusters, not of patients. It
@@ -167,11 +167,11 @@ clusters that follow the regimen".
 **No Python warning.** `BOUNDS_ASSUMPTION` is the precedent: a standing assumption stays silent
 (`estimators/tmle.py:852`), and nothing the user does would clear this one.
 
-**Switching the label rule.** If Eric chooses the size gate, one design option is added beside
+**Switching the label rule (not needed: Eric kept the label, 2026-12-22).** With the size gate, one design option is added beside
 `CLUSTER_SIZE` and `CLUSTER_COUNT`: the rows of the largest positive-mass cluster, with a
 `CLUSTER_ROWS` limit of 18 on `T11.in_sample`, `T11.stacked` and `T12`, the largest cluster their
 licensing cells drew. `test_cluster_limits.py` recomputes it. The card names a mean of 18 rows, and this
-reading is stricter, so it is confirmed with Eric if he picks that option. The switch also changes the
+reading is stricter, so it would need Eric's confirmation. The switch also changes the
 labels of every study cell to experimental, so the dispositions become "experimental" (with the row shortfall or `NO_SHORTFALL` entries that needs), the supported
 counts in `composition.csv` and the row limits change, and tests that pin a supported label above
 18 rows move. The condition, the note with `{X}`, the study's laws, gates and replications do not
@@ -352,9 +352,8 @@ main and reuses `support_conditions`.
 ## 9. Open questions
 
 1. *Should a clustered interval read experimental above the 18 rows a cluster that the licensing cells
-   drew?* Recommended: no, for the reasons in section 2. The label is Eric's call. The card is open
-   (2026-12-22), the plan proceeds on the recommendation, section 3 says how to switch, and the pull
-   request does not merge before his answer.
+   drew?* No. Eric chose "Keep supported, state the limit" on the decision card, 2026-12-22, for the
+   reasons in section 2.
 2. *Should the label fall below some cluster count?* No. No count removes the failure.
 3. *Should the fit raise a Python warning?* No, for the reason in section 3.
 4. *Should every clustered row carry the condition?* Yes. The argument uses only independent clusters,

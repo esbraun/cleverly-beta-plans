@@ -2,17 +2,29 @@
 
 ## Current state
 
-- **State:** the plan phase is done. Plan rev 4 passed its third review with the verdict "implement".
-  Implementation has not started.
-- **Branches:** none in cleverly-tmle with commits.
+- **State:** implementation. The library change (plan section 3) and its tests (section 4) are pushed.
+  The study module, the docs and the implementation review are open.
+- **Branches:** cleverly-tmle `claude/project-thread-kjbr9u`, from main 4940e26b.
 - **Open PRs:** none in cleverly-tmle. None may open until the coordinator says the 0.2.12 release PR
   is in.
 - **Running jobs:** none.
-- **Open decisions:** Eric: should in-sample clustered fits above 18 rows a cluster read experimental?
-  Default: no, state the limit (plan section 9). The library PR does not merge before his answer. Plan
-  section 3, "Switching the label rule", says what changes if he chooses yes.
-- **Next step:** implement plan sections 3 and 4 on a cleverly-tmle branch from main, then the
-  implementation review (`guide/step-prompts.md` section 5). The study (section 5) follows.
+- **Open decisions:** none. Eric decided the label question on 2026-12-22: "Keep supported, state the
+  limit". The size gate of plan section 3, "Switching the label rule", is not built.
+- **Next step:** the study module, its design test and the design review (plan section 5), the docs
+  (section 7), and the implementation review (`guide/step-prompts.md` section 5).
+
+## Choices made while implementing
+
+- `sampled_clusters` is a small record, the count with the group it counts, because the note words
+  the group. A derived estimate has no count when any input's count is unknown.
+- Stochastic and policy regimens on categorical nodes print the condition without a number.
+- The score assessment adds the condition after its reference is restamped, and only where an interval
+  is shown. The plan had an argument of `_score_support`.
+- Summaries of numbered rows print the note in place of the condition text.
+- The condition also joins exposure-ranking p-value claims, targeting curves and curve plots.
+- `RARE_CLUSTER_READING` in `_summary/vocabulary.py` quotes 87%, a placeholder from pilot 2. After the
+  study it is the lowest coverage over `ate` and `ey1` in the rare cells, and a test reads it from
+  the artifact.
 
 ## Notes for the implementer
 
