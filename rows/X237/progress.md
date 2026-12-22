@@ -14,8 +14,12 @@
   `tests/unit/test_in_sample_design_width_design.py`). How it differs from section 5 of the plan is
   [below](#the-study-against-section-5).
 - **Design reviews:** [two, with their remediation](design-review.md). The second says queue, and its text fixes are made.
-- **Next steps, in order:** the [run](run-brief.md), the reading; then the
-  docs, whose main text is drafted on the branch; the PR.
+- **Run:** started 2026-12-22 22:09 UTC at `d80d4309`, about 6 hours, by a runner on `claude/project-thread-836c2o` in both
+  repos (checkpoints in plans, the record in cleverly-tmle).
+- **Next steps, in order:** merge the runner's record commit into the branch; read it by the red-cell rules in
+  `regenerate.py`; register (`registry.py`, `support_cases.py` if a row cites it, the [page draft](evidence-page-draft.md),
+  the validation grid and toctree under point-treatment TMLE, `index.md`, `evidence.md`, row limits); the descriptions and
+  table text are already on the branch. Then the docs review, `docs_impact`, and the PR.
 - **Moved labels:** [moved-labels.md](moved-labels.md), for the reviewer.
 - **Differences from the plan's text:** the learned-rule sentence names its studied design ("at most 6 columns on at least
   2,000 rows"). The advice is in the reason and in the summary note, in the same words.
