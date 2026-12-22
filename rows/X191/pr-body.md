@@ -12,7 +12,7 @@ Eight fixes to what the refuters, the learner checks and the sensitivity analyse
 - **X283.** With `noise_nodes=True` the report described one added column. It now names the columns added at baseline and at each visit.
 - **X195.** A survival E-value called with no estimand listed names that no pair could use. The prompt and each refusal now name pairs of that fit, and a contrast-only fit is told to request `RegimeMean`.
 - **X304.** Gamma 1.5 and 1.500001 printed alike, one licensed and one not. Distinct values, and a value above the studied limit, now print apart.
-- **X291.** The refits of `diagnostics.learners()` showed each warning once per refit. The call now shows one per distinct issue, with its count, and each check keeps the records. `refute()` with `n_jobs=2` also stops printing its refits' warnings from the workers, and the time warning of the history test is shown but not recorded.
+- **X291.** The refits of `diagnostics.learners()` showed each warning once per refit. The call now shows one per distinct issue, with its count, and each check keeps the records. `refute()` with `n_jobs=2` also stops printing its refits' warnings from the workers, and the time warning of the history test is shown but not recorded. The Cox jump warning prints `pair(s)`, so its count makes no second issue.
 
 New public fields: `RefutationTest.perturbation`, `MarginalSensitivityBounds.studied_gamma` and `LearnerCheck.refit_warnings`.
 
@@ -33,7 +33,7 @@ Compared with the base commit `4b1b2f40`, on seven placebo fits, a five-value ga
 
 **Validation studies.** None is affected or rerun. The changes reach report text, warnings and records only.
 
-**Shared tests edited.** `tests/unit/test_evalue_part_g.py`, `tests/unit/test_continuous_survival_assessment.py`, `tests/unit/test_marginal_sensitivity.py`, `tests/unit/test_sensitivity_summaries.py`, `tests/unit/test_plotting_core.py`, `tests/unit/test_band_placebo.py`, `tests/unit/test_longitudinal_refutation.py`, `tests/unit/test_negative_control_degenerate.py` and `tests/unit/test_refuter_calibration_band_registry.py`. Three pins moved with the text they check: one refusal message on the continuous-time E-value, and the wording of the gamma note in two files. The rest are new tests.
+**Shared tests edited.** `tests/unit/test_evalue_part_g.py`, `tests/unit/test_continuous_survival_assessment.py`, `tests/unit/test_continuous_survival_jump_bound.py`, `tests/unit/test_marginal_sensitivity.py`, `tests/unit/test_sensitivity_summaries.py`, `tests/unit/test_plotting_core.py`, `tests/unit/test_band_placebo.py`, `tests/unit/test_longitudinal_refutation.py`, `tests/unit/test_negative_control_degenerate.py` and `tests/unit/test_refuter_calibration_band_registry.py`. Four pins moved with the text they check: one refusal message on the continuous-time E-value, the wording of the gamma note in two files, and `pair(s)` in the Cox jump warning. The rest are new tests.
 
 ## Docs
 
@@ -49,6 +49,15 @@ Docs-waiver: docs/user-guide/run-time-and-memory.md: a worker now follows its ca
 
 ## Checks
 
+- [x] `ruff check .` and `ruff format --check .` pass
+- [x] `mypy` passes on `src`
+- [ ] `pytest -q -n auto --dist loadgroup` passes: only the targeted modules ran locally, and CI runs the suite
+- [x] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
+- [x] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md`
+- [ ] `nox -s docs` passes, if a document or a docstring changed: it passed before the last wording edits, and CI builds the final text
+- [ ] `python -m build`, strict Twine validation, archive checks, and clean install checks pass: left to CI
+- [x] regenerated artifacts carry matching manifest hashes and line-feed endings: none was regenerated
+- [x] `docs/roadmap.md` is updated: no roadmap item covers these rows
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
