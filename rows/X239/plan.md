@@ -1,5 +1,5 @@
 # X239 plan: limit composite TMLE support to measured targets
-Rev 3, 2026-12-22
+Rev 4, 2026-12-22
 
 Code is cited at cleverly-tmle main `4940e26b` unless a branch is named.
 
@@ -118,7 +118,9 @@ branches, and open no PR.
    single-draw and the median paths. `contrast()` is experimental on a row that declares targets, since an
    arbitrary function was never scored. This matches X221. The reason tells the user to request the ATE directly.
    On the point path the target reason is added to a derived record that is already experimental too, so a ratio of
-   sparse levels shows both reasons.
+   sparse levels shows both reasons. `combine_support` returns such a record with `row=None`, so the declaring row is
+   read from the input records before they are combined, and the sentence is added only when it is absent:
+   `test_derived_intervals[binary_stacked]` requires it exactly once.
 5. **One mechanism.** Replace X217's `SupportRow.wald_estimands` by `targets` on the two stacked `T53` rows
    (the difference of codes 1 and 0), and delete the field. Labels of shown intervals do not change. A
    withheld interval of a stacked arm mean becomes experimental too, because an error common to both arms
@@ -213,24 +215,26 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
   the same 54 cells, through `bias_role_verdicts`: the 99% interval of the bias lies within 0.25 SD.
 - **Guarded pair with a wrong nuisance.** `corrected_mar_inference` for `low vs mid` in three statistics, as the parent
   study has for the other two pairs: `outcome_drift` and `mechanism_drift` as positives and `both_wrong` as the control,
-  with the parent's shared drift tables, R = 1,600 per configuration. `robustness_verdicts` reads the bias, and its
+  with the parent's shared drift tables, n = 3,000 and R = 1,600 per configuration. `robustness_verdicts` reads the bias, and its
   SE-ratio band is only 0.1 to 10. So the positives must also meet the parent's `ordinary_targeting` rule: the 99% lower
   limit of coverage at or above 0.90, and the SE ratio in [0.80, 1.20]. It needs
   no drift of its own: the shared one moves this pair by 2.3 to 2.6 SD, and the one-wrong pilots read a bias of at most 0.03 SD
   and an SE ratio of 1.05 to 1.11 (300 draws each).
 - **Controls**, on the calibration draws.
-  - `untargeted`: the plug-in of the same fit, for all 17 targets. These are the cells that fail if targeting is
-    removed. On `tables` it is a standard-error control read with the targeted standard error, a new kind
+  - `untargeted`: the plug-in of the same fit, for all 17 targets. They show what the
+    positives would read without targeting. On `tables` it is a standard-error control read with the targeted standard error, a new kind
     `untargeted_control` in `SE_CONTROL_SIDES` with side `above`: its SE-ratio interval must lie above 1.07 (pilot 5.1
     to 11.4). On `drift` it is a control of `target_bias`. There the plug-in is a constant, so its own SD is 0 and any
     bias would count; its bias is therefore read against 0.25 of the **targeted** SD
-    (`standardized_bias_verdict(scale=...)`). The smallest is `ey[mid]`, 0.040 against a margin of 0.0064.
+    (`standardized_bias_verdict(scale=...)`). `bias_role_verdicts` takes no scale, so `summarize_properties` first
+    overwrites `bias_margin`, `standardized_bias`, `bias_equivalent` and `bias_discriminated` on these controls. The smallest is `ey[mid]`, 0.040 against a margin of 0.0064.
   - A standard error shrunk by 0.70, and normal noise with the SD of the targeted estimate (SE ratio near
     0.71), for one level and one ratio a law.
   - An illustration, not a gate: one SD added to both arm levels leaves the difference untouched and takes each
     level's coverage to 0.83. That is why evidence on the difference could not support the levels.
 - **Design test.** The median |targeted - plug-in| / SE exceeds 0.3 on `tables` and 1 on `drift` for every target.
-  A constant plug-in with a bias of 0.1 targeted SD does not pass as a control.
+  A constant plug-in with a bias of 0.1 targeted SD does not pass as a control,
+  read through `summarize_properties`.
 - **Pilot** ([results](pilot/results.txt), `pilot/pilot_arms.py`), 2,400 draws per arm and law at n = 3,000:
 
   | arm | coverage | SE ratio |
@@ -245,7 +249,7 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
   values. At R = 4,000 the ordinary arms alone reach 0.98 and 0.93. The reviewer's
   fresh draws of `tables` and `drift` give 1.00 and 0.955. The bias family adds nothing: the largest pilot bias is 0.08 SD
   against 0.25, with a half-width of 0.033 SD at R = 6,000. The design test recomputes it with the
-  primaries and controls included, and must reach 0.90.
+  primaries, the controls and the nine guarded wrong-nuisance cells included, and must reach 0.90.
 - **Comparator.** None. R `drtmle`'s `out$tmle` already agrees with this fit on both scored contrasts, and its
   fluctuation is armwise. Section 4 test 6 checks levels and ratios independently. An R phase for the levels can
   follow through the local queue and never blocks.
@@ -253,8 +257,8 @@ finite-dimensional basis is a Donsker class. Without the marker the fit reads ex
   diagnosed first. A defect is fixed and the study rerun under a fresh declaration. A calibration cell is a
   finite-sample red only when the 99% interval of its SE ratio contains 1, its upper coverage limit is at or above
   0.95, and the diagnosis finds no defect; only then does it get an owner row. Any red target stays undeclared, so
-  it reads experimental. No threshold, seed or size moves after the run. A control that passes means the
-  instrument failed, and nothing is declared until that is diagnosed.
+  it reads experimental. No threshold, seed or size moves after the run. A control row with
+  `passed=False` means that the instrument missed a known fault, and nothing is declared until that is diagnosed.
 - **Budget.** About 4.5 CPU-hours: 0.85 CPU-seconds a guarded fit (1.55 with a wrong nuisance), 0.03 to 0.09 a replicate and law elsewhere. It runs in a run-only session.
 
 The recorded study `composite-missing-drtmle` is not rerun or edited.
