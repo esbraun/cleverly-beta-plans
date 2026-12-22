@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Implementation review found two false support upgrades when replay changes the density learner or grid. Address both and repeat review.
-- Branches: Library `audit/x218` @ 52b84c262ed pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
+- State: Fitted-route checks now cover both shift rows. Regression and integration checks are running. No study changes.
+- Branches: Library `audit/x218` @ 45de5214264 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Local integration pytest -q -n 0, session 65253. See .venv/x218-integration.log and .exit. Regression and static checks in .venv/x218-tests and .venv/x218-src. No studies. Docs build session 35827, nox -s docs in library, .venv/x218-docs.log and .exit.
+- Running jobs: Local integration pytest -q -n 0, session 65253. See .venv/x218-integration.log and .exit. Regression and static checks in .venv/x218-tests and .venv/x218-src. No studies. Initial site build passed. See .venv/x218-docs.log and .exit.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Verify fitted routes on replay. Merge after X216.
+- Next step: Repeat implementation review. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
@@ -38,3 +38,5 @@ The follow-up claims review cleared the new density diagnostic and tie explanati
 Implementation review on 52b84c262ed reproduced two incorrect support upgrades during retargeting. The row therefore includes the fitted provenance check for both known and learned shift rows. The learned row keeps its own eligibility criteria. This corrects the original assumption that a separate positive control alone would suffice. No estimator, numerical study or interval change.
 
 At this head, 169 tests passed in the three edited support modules. The tier checks passed and both targeted density reconstruction tests passed. Ruff lint, format and mypy passed. The integration, build and site jobs are recorded separately.
+
+At 52b84c262ed nox -s docs, build, strict Twine, archive checks, clean Python 3.12 wheel with pandas and sdist with polars passed. Replay witnesses at 51eae599092 produced four expected failures. Route fix 45e778060d3 and related documentation are under test. Check package and site again after remediation.

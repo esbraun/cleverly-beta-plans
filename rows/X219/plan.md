@@ -1,5 +1,5 @@
 # X219 Check relative effects with restricted treatment adjustment
-Rev 1, 2026-12-21
+Rev 2, 2026-12-21
 
 ## 0. Sources read
 
@@ -56,6 +56,8 @@ No new estimator, result class, engine, method, target, option, family or key va
 ## 7. Documentation
 
 Update `docs/technical-reference/point-treatment-tmle.md:1441–1451`, `method-evidence/option-treatment-adjustment.md:3–12,23,166–179`, `method-evidence/validation-grid.md:210` and `scope-and-refusals.md:449` under that reference. Distinguish requested means from in-sample primary coverage, ATE calibration in each mode, joint requests and derived support. Preserve generated results and LDB failures. Align `evidence.md:486–490` and `docs/user-guide/methods-learners.md:1262–1271` with X217's split paragraphs. Check `docs/user-guide/data-design.md:305` for consistency. Keep the existing comparator scope. No roadmap entry.
+
+Correct the current support description in `tests/canonical/option_treatment_adjustment/README.md:19–23`. For binary outcomes, T54 covers the ATE in both modes and the arm means only in sample. Requests that include the risk ratio or odds ratio are experimental. Leave the recorded run and artifacts unchanged.
 
 ## 8. Order and dependencies
 
