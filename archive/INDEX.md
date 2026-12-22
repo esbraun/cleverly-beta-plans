@@ -5,11 +5,21 @@ tree when it closed; read them with `git show <commit>:<path>` at the commit in 
 (`git ls-tree -r --name-only <commit> | grep -i <id>` lists them). The old TRACKER rows, study
 queue items and log lines are in [tracker-history.md](tracker-history.md).
 
-`tools/plans.py close-row <ID>` adds a line at the top. Dates are the day the row's last
-cleverly-tmle PR merged (UTC).
+This list is frozen at 2026-12-22. `tools/plans.py close-row <ID>` now writes one file per closed row,
+`closed/<date>-<ID>.md`, so rows that close at the same time do not conflict. The whole index is
+`python tools/tracker.py --closed`, or [on the web](https://github.com/esbraun/cleverly-beta-plans/blob/tracker-view/ARCHIVE.md).
+Dates are the day the row's last cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | X191 | Report degenerate negative controls accurately | #1245 | 6ff688f |
+| 2026-12-22 | X304 | Distinguish gamma values in summaries | #1245 | 6ff688f |
+| 2026-12-22 | X291 | Summarize warnings from learner-check refits | #1245 | 6ff688f |
+| 2026-12-22 | X283 | Describe noise added at each visit | #1245 | 6ff688f |
+| 2026-12-22 | X265 | Describe dependence in banded placebo reports | #1245 | 6ff688f |
+| 2026-12-22 | X263 | Explain when a different classifier can receive a placebo verdict | #1245 | 6ff688f |
+| 2026-12-22 | X262 | Reconcile the longitudinal placebo rejection count | #1245 | 6ff688f |
+| 2026-12-22 | X195 | Offer valid risk pairs for survival E-values | #1245 | 6ff688f |
 | 2026-12-22 | X200 | Stabilize mutual adjustment in exposure ranking | #1242 | bb09007 |
 | 2026-12-22 | X272 | Keep point band status beside exported bounds | #1243 | 6ff688f |
 | 2026-12-22 | X270 | Export longitudinal simultaneous limits | #1243 | 6ff688f |

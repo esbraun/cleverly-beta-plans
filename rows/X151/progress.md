@@ -849,3 +849,9 @@ One dated entry per step, newest last.
 - Runner note: the few-cluster finalize spool needs about 6 GB of disk beside the checkpoints and about 9.7 GB of RAM.
 - 19:25Z S3R partial 3: learner_assessment_point resumed but made no progress in 2h (stuck at "reusing 16 checkpointed replicates"). Told S3R to run the 3 ctmle_oat_per_arm_parametric rows detached (nohup setsid, short polls), then relaunch learner_assessment_point detached with a CPU watch. If it hangs, it captures py-spy stacks and reports without retrying.
 - 22:43Z Eric chose "Own as X151-F5, fix in 0.2.12" for the unclustered over-width (case_control_known_prevalence j2 cells, learner-assessment-reassignment L1/ate). Register both as X151-F5 owned reds at the ledger step; they join the 0.2.12 F5 study.
+
+### 2026-12-22: F18 step 7 read, verdict FAIL
+
+- The registered run failed its safety check only. Cause, review and options: `fixes/F18/step7/result.md`.
+- The library PR branch is `claude/x151-f18-pr`. Eric chose to ship with a stated exception, with no rerun; X313 owns it. The branch registers the FAIL and needs a review of its new code before the PR opens.
+- When that PR merges, message the release, re-run, batch B ("Fix support reasons and labels (batch B)") and "Fix repeated-band critical values (X228, X229)" threads: each waits on it. The PR body names X228 (EFA-045), which its `median_bands` fix closes.

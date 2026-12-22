@@ -1,4 +1,4 @@
-"""Find where TRACKER.md and the row files have fallen behind git and GitHub.
+"""Find where the row files have fallen behind git and GitHub.
 
 Usage::
 
@@ -8,7 +8,7 @@ Usage::
                                                        # "TRACKER drift" issue in this repo
 
 The ``tracker-drift`` workflow runs it every three hours with ``--issue``. ``GH_TOKEN`` must read
-both repos and write issues in this one. ``guide/process.md`` ("Keeping TRACKER current") states
+both repos and write issues in this one. ``guide/process.md`` ("Keeping row files current") states
 the rules this script checks; this file is the single definition of what counts as drift.
 
 Each finding names the check, what is behind, and what to do:
@@ -30,14 +30,14 @@ Each finding names the check, what is behind, and what to do:
     row's id (a reopened row). A checkpoint branch
     (``<run branch>-ckpt``) counts as named when its run branch is.
 ``unrecorded-merge``
-    A cleverly-tmle PR merged in the last ``--window-days`` names an open TRACKER row (in its
-    title, body or branch), but neither TRACKER.md nor that row's files name the PR number.
+    A cleverly-tmle PR merged in the last ``--window-days`` names an open row (in its
+    title, body or branch), but that row's files do not name the PR number.
 ``untracked-pr``
     An open cleverly-tmle PR that no live plans file names.
 ``closed-pr-listed-open``
-    TRACKER.md calls a PR open or draft, but it is merged or closed.
+    A row or queue item calls a PR open or draft, but it is merged or closed.
 ``moved-pin``
-    TRACKER.md pins a branch at a commit (```branch` @ abc1234`` or ```branch` (abc1234``), but the
+    A row or queue item pins a branch at a commit (```branch` @ abc1234`` or ```branch` (abc1234``), but the
     branch tip is now another commit, or the branch is gone.
 ``stale-queue-status``
     A Study queue item's status carries no date in the last ``--queue-days`` days (half that for a
@@ -66,7 +66,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from branches import GitHub, keep_rules, live_files, live_names  # noqa: E402
-from plans_check import open_row_ids, table_rows  # noqa: E402
+import tracker as view  # noqa: E402
+from plans_check import table_rows  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PLANS = "esbraun/cleverly-beta-plans"
@@ -109,7 +110,7 @@ class Finding:
 
 
 def live_text(root: Path) -> str:
-    """The text of every live plans file, joined: TRACKER.md, rows/, handoffs/, legacy roots."""
+    """The text of every live plans file, joined: TRACKER.md, rows/, handoffs/, queue/, legacy roots."""
     parts = []
     for path in live_files(root):
         try:
@@ -175,7 +176,7 @@ def pr_rows(pr: dict, row_ids: set[str]) -> set[str]:
 
 
 def row_text(root: Path, tracker: str, row_id: str) -> str:
-    """The row's TRACKER line(s), log lines, and its files under rows/<ID>/ (or legacy roots)."""
+    """The generated lines that name the row, and its files under rows/<ID>/ (or legacy roots)."""
     pat = id_pattern(row_id)
     lines = [line for line in tracker.splitlines() if pat.search(line)]
     folder = root / "rows" / row_id
@@ -193,16 +194,14 @@ def row_text(root: Path, tracker: str, row_id: str) -> str:
     if handoff.is_file():
         lines.append(handoff.read_text(encoding="utf-8"))
     # A reopened row (X54, X94) recorded its earlier PRs when it last closed.
-    for name in ("INDEX.md", "tracker-history.md"):
-        path = root / "archive" / name
-        if path.is_file():
-            lines.extend(line for line in path.read_text(encoding="utf-8").splitlines()
-                         if pat.search(line))
+    archived = [view.render_closed(root)]
+    archived += [p.read_text(encoding="utf-8") for p in sorted((root / "archive").rglob("*.md"))]
+    lines.extend(line for text in archived for line in text.splitlines() if pat.search(line))
     return "\n".join(lines)
 
 
 def section(text: str, heading: str) -> str:
-    """The body of a ``## `` section of TRACKER.md."""
+    """The body of a ``## `` section of the generated tracker."""
     m = re.search(rf"^{re.escape(heading)}\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     return m.group(1) if m else ""
 
@@ -210,7 +209,7 @@ def section(text: str, heading: str) -> str:
 def pins(tracker: str) -> list[tuple[str, str, str]]:
     """``(branch, sha, repo_hint)`` for each branch pinned at a commit in the open sections."""
     out = []
-    for heading in ("## In flight", "## Open rows", "## Study queue"):
+    for heading in ("## Open rows", "## Study queue"):
         for line in section(tracker, heading).splitlines():
             for m in PIN.finditer(line):
                 before = line[max(0, m.start() - 20):m.start()]
@@ -222,7 +221,7 @@ def pins(tracker: str) -> list[tuple[str, str, str]]:
 def listed_open(tracker: str) -> list[tuple[str, int]]:
     """``(repo, number)`` for each PR the open sections call open or draft."""
     out = []
-    for heading in ("## In flight", "## Open rows", "## Study queue"):
+    for heading in ("## Open rows", "## Study queue"):
         for line in section(tracker, heading).splitlines():
             for repo, number, start, end in pr_refs(line):
                 before = line[max(0, start - 30):start]
@@ -394,22 +393,15 @@ def branch_row_ids(name: str) -> set[str]:
 def archive_names(root: Path) -> frozenset[str]:
     """Branch-like tokens in archive/, the records of closed rows."""
     names: set[str] = set()
-    for path in sorted((root / "archive").glob("*.md")):
+    for path in sorted((root / "archive").rglob("*.md")):
         for token in re.findall(r"`([A-Za-z0-9._/-]+/[A-Za-z0-9._/-]+)`", path.read_text(encoding="utf-8")):
             names.add(token)
     return frozenset(names)
 
 
 def archived_ids(root: Path) -> set[str]:
-    """Normalized ids of closed rows, from archive/INDEX.md."""
-    path = root / "archive" / "INDEX.md"
-    ids = set()
-    if path.is_file():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if line.startswith("|") and len(cells) > 1 and DATE.fullmatch(cells[0]):
-                ids.add(norm_id(cells[1].split()[0]))
-    return ids
+    """Normalized ids of closed rows, from the archive."""
+    return {norm_id(cells[1].split()[0]) for cells in view.closed(root)}
 
 
 @dataclass
@@ -608,7 +600,7 @@ def branch_findings(repo: Repo, label: str, now: dt.datetime, grace: dt.timedelt
             findings.append(Finding("unrecorded-branch", f"`{name}`",
                                     f"cleverly-tmle commits not in main, no open PR, and no live plans file "
                                     f"names it; last push {date:%Y-%m-%d %H:%MZ}. Name it in its row's files "
-                                    "(TRACKER row, progress.md or brief), or open its PR"))
+                                    "(row.md, progress.md or brief), or open its PR"))
     return findings
 
 
@@ -628,8 +620,8 @@ def merge_findings(tmle: Repo, root: Path, tracker: str, row_ids: set[str], now:
             if pr["number"] not in cache[row]:
                 findings.append(Finding("unrecorded-merge", f"cleverly-tmle #{pr['number']}",
                                         f"merged {merged:%Y-%m-%d %H:%MZ} for row {row} ({pr['title'][:70]}), "
-                                        f"but neither TRACKER.md nor rows/{row}/ names it. Add it to the "
-                                        "row's status, or close the row if this finished it"))
+                                        f"but nothing in rows/{row}/ names it. Add it to the "
+                                        "status in row.md, or close the row if this finished it"))
     return findings
 
 
@@ -642,7 +634,7 @@ def untracked_pr_findings(tmle: Repo, live: str, now: dt.datetime,
             continue
         findings.append(Finding("untracked-pr", f"cleverly-tmle #{pr['number']}",
                                 f"open ({pr['title'][:70]}) but no live plans file names it. Name it in its "
-                                "row's TRACKER status, or close it if it is not meant to merge"))
+                                "row's row.md status, or close it if it is not meant to merge"))
     return findings
 
 
@@ -653,7 +645,7 @@ def listed_open_findings(tracker: str, repos: dict[str, Repo]) -> list[Finding]:
         if state in ("merged", "closed"):
             where = "plans" if label == "plans" else "cleverly-tmle"
             findings.append(Finding("closed-pr-listed-open", f"{where} #{number}",
-                                    f"TRACKER.md calls it open or draft, but it is {state}. Update the row"))
+                                    f"a row or queue item calls it open or draft, but it is {state}. Update it"))
     return findings
 
 
@@ -664,7 +656,7 @@ def pin_findings(tracker: str, repos: dict[str, Repo]) -> list[Finding]:
         where = next((label for label in order if branch in repos[label].branches), None)
         if where is None:
             findings.append(Finding("moved-pin", f"`{branch}` @ {sha}",
-                                    "TRACKER.md pins this branch, but it exists in neither repo (merged and "
+                                    "a row or queue item pins this branch, but it exists in neither repo (merged and "
                                     "deleted, or pruned). Update the row to the PR or commit that holds it"))
             continue
         tip = repos[where].branches[branch]
@@ -683,9 +675,9 @@ def pin_findings(tracker: str, repos: dict[str, Repo]) -> list[Finding]:
 def report(findings: list[Finding], now: dt.datetime) -> str:
     head = f"## TRACKER drift ({now:%Y-%m-%d %H:%MZ})\n\n"
     if not findings:
-        return head + "No drift: TRACKER.md and the row files match git and GitHub.\n"
+        return head + "No drift: the row files match git and GitHub.\n"
     lines = [head, f"{len(findings)} finding(s). The rules are in `guide/process.md`, "
-                   "\"Keeping TRACKER current\". Fix each one in a plans PR; this issue closes by itself "
+                   "\"Keeping row files current\". Fix each one in a plans PR; this issue closes by itself "
                    "on the first clean run.\n", "| check | subject | what to do |", "| --- | --- | --- |"]
     for f in sorted(findings, key=lambda f: (f.check, f.subject)):
         lines.append(f"| {f.check} | {f.subject} | {f.message.replace('|', '/')} |")
@@ -720,7 +712,8 @@ def run(args: argparse.Namespace, now: dt.datetime,
         repos: dict[str, Repo] | None = None) -> tuple[list[Finding], dict[str, Repo]]:
     """Every finding; ``repos`` replaces the live GitHub repos in tests."""
     root = args.root
-    tracker = (root / "TRACKER.md").read_text(encoding="utf-8")
+    tracker = view.render(root)
+    open_ids = view.open_ids(root)
     if repos is None:
         token = os.environ.get("GH_TOKEN")
         repos = {"plans": Repo(GitHub(PLANS, token)), "tmle": Repo(GitHub(TMLE, token))}
@@ -728,15 +721,15 @@ def run(args: argparse.Namespace, now: dt.datetime,
     window = dt.timedelta(days=args.window_days)
     names, prefixes = live_names(root)
     live = live_text(root)
-    row_ids = {r for r in open_row_ids(tracker) if re.fullmatch(r"[A-Za-z]+-?\d+[a-z]?", r)}
+    row_ids = {r for r in open_ids if re.fullmatch(r"[A-Za-z]+-?\d+[a-z]?", r)}
     findings: list[Finding] = []
-    plans_git = PlansGit(root, open_row_ids(tracker)) if args.local_git else None
-    closed = frozenset(archived_ids(root) - {norm_id(i) for i in open_row_ids(tracker)})
+    plans_git = PlansGit(root, open_ids) if args.local_git else None
+    closed = frozenset(archived_ids(root) - {norm_id(i) for i in open_ids})
     findings += branch_findings(repos["plans"], "plans", now, grace, window, names, prefixes,
                                 plans_git=plans_git)
     findings += branch_findings(repos["tmle"], "tmle", now, grace, window, names, prefixes,
                                 closed_ids=closed, archived_names=archive_names(root),
-                                open_norm=frozenset(norm_id(i) for i in open_row_ids(tracker)))
+                                open_norm=frozenset(norm_id(i) for i in open_ids))
     findings += merge_findings(repos["tmle"], root, tracker, row_ids, now, grace, window)
     findings += untracked_pr_findings(repos["tmle"], live, now, grace)
     findings += listed_open_findings(tracker, repos)
@@ -760,8 +753,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--issue", action="store_true",
                         help="open, update or close the TRACKER drift issue in the plans repo")
     args = parser.parse_args(argv)
-    if not (args.root / "TRACKER.md").is_file():
-        print("TRACKER.md is missing: nothing to check against.")
+    if not view.open_ids(args.root):
+        print("no rows/<ID>/row.md found: nothing to check against.")
         return 2
     now = dt.datetime.now(dt.timezone.utc)
     findings, repos = run(args, now)

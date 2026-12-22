@@ -3,5 +3,3 @@
 # X138 p02c records: bytes exactly as written (their sha256 is recorded before unsealing).
 rows/X138/probes/p02c-records/** -text
 rows/X138/probes/p02c-attempt-*/** -text
-archive/INDEX.md merge=union
-archive/tracker-history.md merge=union

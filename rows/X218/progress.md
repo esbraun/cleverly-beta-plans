@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Independent repeat review cleared both fixes. The integration run is active and the Windows fast suite is queued. X216 must merge first.
+- State: Integration is running. X216 resolved a shared documentation failure on its branch. X217 now follows X218 in the local queue.
 - Branches: Library `audit/x218` @ 45de5214264 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Integration session 65253 PID 14732 and fast suite waiter 13925 PID 15400 behind X217 on Windows. See handoffs/X218.md. No studies.
+- Running jobs: Integration session 65253 PID 14732 and fast suite waiter 13925 PID 15400 waiting for integration on Windows. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Monitor tests behind X217. Merge after X216.
+- Next step: Verify the shared study page after X216. Check X216 dependency.
 
 ## Reproduction on e88577adc2a
 
@@ -44,3 +44,5 @@ At 52b84c262ed nox -s docs, build, strict Twine, archive checks, clean Python 3.
 45de5214264. Both review blockers addressed, see implementation-review.md. All three statistical reviews passed. Updated site built with nox -R -s docs and impact passed against b933d94135b. Run against main after X216. No studies.
 
 Repeat implementation review passed. Distribution checks on 45de5214264 passed for both clean Python 3.12 environments. See handoffs/X218.md for recovery and evidence.
+
+X216 finished its local run and fixed the shared limitation list in b6f35780b30. Integrate via X216 after the live artifact checks and verify the combined study page. X217 waiter 18104 now follows X218. Main push and full CI passed on 88b48c4a05f.

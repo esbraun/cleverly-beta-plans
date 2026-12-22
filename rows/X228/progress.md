@@ -8,7 +8,9 @@
 - **Open PRs:** none for this row.
 - **Running jobs:** none.
 - **Open decisions:** none.
-- **Next step:** after X151's PR merges, rerun the acceptance check below on main, then close.
+- **Next step:** after X151's PR merges, run [accept.py](accept.py) on main (`PYTHONPATH=src
+  .venv/bin/python <path>/accept.py`; every check but the leverage factors must read as in the
+  branch column), then close.
 
 ## Acceptance check, 2026-12-22
 

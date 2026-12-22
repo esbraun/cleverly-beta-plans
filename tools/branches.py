@@ -20,7 +20,7 @@ A branch is **stale**, and ``prune`` deletes it, only when every one of these ho
   closed pull request ended at it, or every file it changed since it left the default branch
   has the same content there (a runner's results copied into a row's PR), or else that activity
   is older than ``--grace-days`` (default 14);
-* no live plans file (``TRACKER.md``, ``rows/``, ``handoffs/``, legacy root files) names it, or a
+* no live plans file (``TRACKER.md``, ``rows/``, ``handoffs/``, ``queue/``, legacy root files) names it, or a
   template for it such as ``band-wave2/$SHARE`` or ``fix9/<part>``, so a branch an open row, a
   runner brief, a handoff or the local Study queue still needs is kept until that row closes;
 * it matches no line of ``tools/branch-keep.txt`` here, nor of ``.github/branch-keep.txt`` on the
@@ -67,7 +67,7 @@ RETRIES = 3
 RETRY_WAIT = 2.0
 #: Live plans files whose branch names protect a branch. Archived history does not. Files at the
 #: root (other than README.md) are the legacy files of rows open before 2026-11-11.
-LIVE_PATHS = ("TRACKER.md", "rows", "handoffs")
+LIVE_PATHS = ("TRACKER.md", "rows", "handoffs", "queue")
 NAME_TOKEN = re.compile(r"[A-Za-z0-9._/-]+")
 #: A branch-name template such as ``band-wave2/$SHARE`` or ``fix9/<part>`` protects its prefix.
 PREFIX_TOKEN = re.compile(r"([A-Za-z0-9._-][A-Za-z0-9._/-]*/)(?=[$<{])")

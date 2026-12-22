@@ -7,8 +7,8 @@ order. [rules.md](rules.md) holds the standing rules; this page gives the detail
 
 | role | does |
 | --- | --- |
-| coordinator | talks with Eric, starts threads on free rows, relays between threads and the local machine, checks hourly for stalled threads, open PRs and the "TRACKER drift" issue ([below](#keeping-tracker-current)) |
-| row thread | owns one row from plan to merge: plan, reviews, implementation, study declaration and runner briefs, reading results, the PRs, the TRACKER row |
+| coordinator | talks with Eric, starts threads on free rows, relays between threads and the local machine, checks hourly for stalled threads, open PRs and the "TRACKER drift" issue ([below](#keeping-row-files-current)) |
+| row thread | owns one row from plan to merge: plan, reviews, implementation, study declaration and runner briefs, reading results, the PRs, `row.md` |
 | runner thread | runs one study brief and reports back to the row thread ([studies](studies.md)) |
 | local thread | on Eric's 16-core machine: runs the local Study queue, reads papers the cloud cannot reach (into `<row>-sources.md`, through a plans PR), publishes releases, and runs git steps the cloud is refused |
 
@@ -18,14 +18,14 @@ do (a blocked paper, an R run, a release tag).
 
 ## A row's path
 
-1. **Claim.** Take a free row from `TRACKER.md`, by priority, and set its owner and status in a
-   plans PR. S3 and S4 audit rows are claimed [by batch](#batches-of-small-audit-rows).
+1. **Claim.** Take the first free row (`python tools/tracker.py --free`), and set `owner:` and
+   `status:` in its `row.md` in a plans PR. S3 and S4 audit rows are claimed [by batch](#batches-of-small-audit-rows).
 2. **Plan.** `rows/<ID>/plan.md`, from the template in [step-prompts.md](step-prompts.md)
    section 1. Sources read first-hand, code cited as `file:line` at a commit. Every new
    estimator, engine, target or option answers for each plot and each refutation, validation
    and sensitivity operation (section 6 of that template); `test_sweep_coverage.py` and the plot
    result matrix in cleverly-tmle enforce the coverage half.
-   A docs-only row (TRACKER kind `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
+   A docs-only row (its status says `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
    plan and the plan review: the scope is the plan. A docs row that adds code or a study takes the
    full path.
 3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean.
@@ -104,8 +104,8 @@ the file carries no "Rev N changes" sections, struck-out text or superseded para
 
 S3 and S4 rows of the external follow-up audit run in batches of up to 8 rows from one area (Eric,
 2026-12-22). A batch shares one thread, cleverly-tmle branch, review and PR. [handoffs/batches.md](../handoffs/batches.md)
-lists the batches in order, with each one's owner and status; claim one there, not row by row in
-`TRACKER.md`.
+says which batches share files. Claim one in its own file, `handoffs/batches/<letter>.md`, not row by
+row.
 
 - Confirm each finding against current main first. Docs rows skip the plan as
   usual. The batch's fix rows share one short plan, a section per row, with one plan review.
@@ -114,28 +114,49 @@ lists the batches in order, with each one's owner and status; claim one there, n
 - S1 and S2 rows never join a batch. A row that turns out to need a study, a changed statistical
   rule, a rerun or a changed fitted result leaves the batch, gets its own thread, and does not
   hold up the rest.
-- Close all rows of the batch in one plans PR, right after the merge.
+- Close all rows of the batch in one plans PR, right after the merge, and delete the batch's file in it.
 
 ## Roadmap items and IDs
 
 - An open item has a section in cleverly-tmle `docs/roadmap.md`; its ID and anchor never change.
   New items and edits go through a normal cleverly-tmle PR.
-- Reserve a new ID by taking the next free number in `TRACKER.md` ("IDs") and bumping it in the
-  same plans PR. X is a roadmap item, F a future investigation, Fix-N a fix row. `<ID>-F<n>` is
-  a confirmed finding of an audit row, fixed inside that row (`rows/<ID>/fixes/F<n>/`, which
-  also holds its progress and handoff).
+- `python tools/plans.py new-row X --title "..." --owner "..."` (or `F`, or `Fix`) opens a row under the next free
+  number. X is a roadmap item, F a future investigation, Fix-N a fix row.
+- Land that PR at once, before the plan. The number is yours when it merges; until then, use it
+  nowhere outside `rows/<ID>/`. If another PR took the number first, yours conflicts on `row.md`: on
+  your branch, outside a merge, run `python tools/plans.py renumber <ID>`, commit, then merge main.
+- `<ID>-F<n>` is a confirmed finding of an audit row, fixed inside that row (`rows/<ID>/fixes/F<n>/`,
+  which also holds its progress and handoff).
 - A delivered item leaves `docs/roadmap.md` in the PR that delivers it and joins the
   delivered-items page there.
 
 ## Working in this repo
 
 - Every change goes through a plans PR from your branch, merged by you when `plans-check` is green.
-- Pull before editing. Keep commits small. Edit only your own row's lines, and add to your own
-  section rather than a shared spot, so parallel PRs do not conflict. When two
-  PRs must touch the same lines, build the later one on the earlier one's branch.
-- New row files go in `rows/<ID>/` (`python tools/plans.py new-row <ID>` makes it).
-- A TRACKER row's status and next step show the current state. History goes in the log: one dated
-  line for a claim, a decision, a merge or a close. Smaller steps go in `progress.md`.
+- Pull before editing. Keep commits small.
+
+### Row files
+
+Each fact about a row has one file, so PRs on different rows never edit the same lines.
+`python tools/tracker.py` builds every shared list from them. Nothing generated is committed to
+`main`.
+
+| file | holds |
+| --- | --- |
+| `rows/<ID>/row.md` | `title`, `status`, `owner` (`none` when free), `next`, and a `## Log` |
+| `handoffs/batches/<letter>.md` | a batch's rows, shared files, owner and status |
+| `queue/<n>.md` | a local Study queue item; a new one takes the number `tracker.py` prints |
+| `archive/closed/<date>-<ID>.md` | a closed row, written by `close-row` |
+
+- Each header value stays on one line, and its links are relative to the file.
+- `status` and `next` show the current state. History goes in the log: one dated line for a claim, a
+  decision, a merge or a close, newest last. Smaller steps go in `progress.md`.
+- `priority: S1` to `S4` ranks an audit row (`S3.1` goes before a plain `S3`). A `fix:`, `scaling:` or `feature:` line is the row's
+  entry in that ranked table, its cells separated by ` | `; copy the shape from another row.
+- `order` is the number older notes use for a row. New rows have none.
+- An event that belongs to no row goes where [the next table](#where-a-fact-goes) says, not in a log.
+- Do not list row states in a shared page. When one page must hold entries from many rows, give each
+  entry its own file and generate the page.
 
 ### Where a fact goes
 
@@ -143,7 +164,7 @@ This repo is the shared memory of every agent. A fact another session needs is w
 
 | fact | home |
 | --- | --- |
-| state, decisions and next step of a row | its files under `rows/<ID>/`, and its TRACKER line |
+| state, decisions and next step of a row | its files under `rows/<ID>/`, `row.md` first |
 | a decision of Eric's that binds more than one row | [decisions.md](decisions.md), or the rule it changes |
 | a rule or a lesson about how to work | the guide file for that subject; edit the rule and delete the old text in the same PR |
 | a limit or trap of a machine or tool | [environment.md](environment.md) |
@@ -154,20 +175,20 @@ running that tool and means nothing to another agent, such as thread ids. It nev
 a decision, a finding or a row's state. Do not record what git history, a closed row's archive or
 a linked file already says.
 
-## Keeping TRACKER current
+## Keeping row files current
 
-`TRACKER.md` and the row files are the only state another session sees, so they must be current at
+The row files are the only state another session sees, so they must be current at
 every pause, not only at the end of a row.
 
-- **Same step.** The step that changes a row's state also lands its TRACKER line, in a plans PR
+- **Same step.** The step that changes a row's state also lands its `row.md`, in a plans PR
   the session merges before it goes idle: a claim, a PR opened or merged, a part or study
   finished, a run launched, stopped or relaunched, a queue status checked, a handoff written. A
-  commit that only exists on a branch has not updated TRACKER.
+  commit that only exists on a branch has not updated the row.
 - **No plans work parked on a branch.** A plans branch with commits not in `main` has an open
   plans PR, merged once `plans-check` is green, without waiting for the row to finish.
 - **Name what you push.** Every cleverly-tmle branch that holds work (code, results, a part
   branch, a runner's branch) is named in the row's files, and every open cleverly-tmle PR in the
-  row's TRACKER status. The PR's title, body or branch names the row ID, and the row's status
+  row's status. The PR's title, body or branch names the row ID, and the row's status
   names the PR number once it merges.
 - **Pin the commit.** Write a branch as `` `branch` @ <sha> `` (or `` `branch` (<sha> ``) when
   its state matters; when the branch moves, the row's status and the pin move with it.
@@ -181,7 +202,7 @@ above against git and GitHub in both repos, ignores anything younger than six ho
 open issue titled "TRACKER drift" with a line per finding; the issue closes itself on a clean run.
 An open issue dated more than a day ago means the workflow itself is broken: fix that first.
 The coordinator sends each finding to the thread that owns the row, or fixes it in a plans PR when
-none does. A finding that is not drift is fixed in the script, with a test, not waived in TRACKER.
+none does. A finding that is not drift is fixed in the script, with a test, not waived in the row.
 The plans session hooks also stop a turn that ends with plans changes uncommitted or unpushed,
 but only in sessions opened in the plans repo.
 
@@ -189,7 +210,7 @@ but only in sessions opened in the plans repo.
 
 - If a permission check denies a command, stop and report it. Never retry a variant, and never
   run the denied action for another agent or session.
-- No loose ends: finish, hand off in writing, or file a TRACKER item for what remains.
+- No loose ends: finish, hand off in writing, or open a row for what remains.
 - Put no model identifiers in cleverly-tmle code, docs, commit text or PR text beyond the trailers
   the harness requires.
 - After a push, check that `git ls-remote origin <branch>` shows your commit. On a detached HEAD
@@ -232,20 +253,19 @@ loses detail a later step may need. Read what the step uses, and leave the rest 
 The PR that finishes a row (or the first plans PR after its cleverly-tmle merge) runs
 `python tools/plans.py close-row <ID>`, which:
 
-1. moves the TRACKER row, its open queue items and its log lines to `archive/tracker-history.md`;
-2. adds a line to `archive/INDEX.md`: completion date, ID, title, cleverly-tmle PRs, and the plans
-   commit that last held the row's files;
-3. deletes the row's files (`rows/<ID>/`, or its legacy root files, and its handoff). It stops
-   first if a live file still names one of them. An audit row first moves the evidence its
-   findings cite to `external-review/library-audit-2026-12-06/evidence/<ID>/`;
-4. prints every `Scratch:` line in those files. The closing thread deletes each folder that still
+1. writes `archive/closed/<date>-<ID>.md`: completion date, title, cleverly-tmle PRs, the plans commit
+   that last held the row's files, and the row's state, queue items and log;
+2. deletes the row's files (`rows/<ID>/`, its queue items and its handoff). It stops first if a live
+   file still names one of them. An audit row first moves the evidence its findings cite to
+   `external-review/library-audit-2026-12-06/evidence/<ID>/`;
+3. prints every `Scratch:` line in those files. The closing thread deletes each folder that still
    exists, and the row's worktrees, or asks the local thread to for the local machine
    ([scratch and caches](studies.md#scratch-and-caches)).
 
-It closes the whole ID. When one part of an ID stays open (as X11's row 63b does), move the
-finished part's row by hand and keep the files. On a row with thousands of files it takes about 25
+It closes the whole ID. When one part of an ID stays open (as X11's row 63b does), edit
+`row.md` down to the open part and keep the files. On a row with thousands of files it takes about 25
 minutes, so run it detached. Read an archived file with `git show <commit>:<path>`, using the
-commit in `archive/INDEX.md`.
+commit `python tools/tracker.py --closed` lists.
 
 ## Branches
 
@@ -259,7 +279,7 @@ delete a pull request's branch when it merges. cleverly-tmle's `docs/development
 
 - While a branch is still needed and may sit idle (a runner's results branch, a part branch, a
   local Study queue branch, a branch a handoff resumes from), name it in the row's files: the
-  brief, `progress.md`, the TRACKER row or the handoff. The name protects it until `close-row`
+  brief, `progress.md`, `row.md` or the handoff. The name protects it until `close-row`
   deletes those files. A brief that lets the runner pick the name gives a template with a fixed
   prefix (`band-wave2/$SHARE`, `x6/<shard>`, or `claude/x94-sd-run-<k>` when the last segment
   names the row), which protects every branch under that prefix; a numbered run can be written
@@ -284,8 +304,9 @@ delete a pull request's branch when it merges. cleverly-tmle's `docs/development
 The thread that owns a PR drives it to merged, in dependency order.
 
 - **Conflicts.** Merge main into your branch when GitHub shows a conflict or a failing check needs
-  it, never just to refresh: that restarts CI. Keep both sides' intent: in TRACKER and fix tables
-  keep both rows; in code and docs combine the two changes rather than picking one, read the test
+  it, never just to refresh: that restarts CI. A conflict on `TRACKER.md`,
+  `handoffs/batches.md` or the frozen archive files means an old habit: take main's version and put
+  your change in the [row files](#row-files). Keep both sides' intent: combine the two changes rather than picking one, read the test
   that each side added, and keep a test only the other side removed out on purpose. Run the
   targeted tests for the files that conflicted, then push. Anyone may resolve an idle owner's
   conflict the same way and tell that owner.
@@ -300,9 +321,6 @@ The thread that owns a PR drives it to merged, in dependency order.
   [Runs on main](#runs-on-main) says who picks it up. The thread that takes it opens one small fix
   PR (taking an owner's fix commit when one exists) and tells the coordinator; other threads hold
   their merges until it lands, then merge main into their branch.
-- **TRACKER budget.** When a merge leaves TRACKER over its byte budget, take out the finished
-  fix-table entries and rows that the merge's own row closes, or wait for the pending close-row
-  PRs; never shorten another row's live text to fit.
 - **CI capacity.** Both repositories share one account's pool of about twenty Actions jobs, so
   `plans-check` waits behind cleverly-tmle CI. Push to an open PR in batches. "CI profiles and the
   runner budget" in cleverly-tmle's `docs/development/testing-strategy.md` is the policy: what a

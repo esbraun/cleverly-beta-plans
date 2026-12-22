@@ -2,13 +2,25 @@
 
 ## Current state
 
-State: Implementation and integration verified. Windows fast suite started 22:04 Pacific on the clean pushed head after X207 exited.
-Branches: TMLE `audit/x216` @ 8c56abdf06c pushed. Plans audit/x216.
-Open PRs: No library PR.
-Running jobs: Windows session 30446, shell PID 27656, pytest PID 9780. Private TEMP, TMP and PYTEST_DEBUG_TEMPROOT under $HOME/x216-fast-tmp. See handoffs/X216.md. No studies.
+State: All pre-PR gates resolved. After #1249, 3,244 targeted tests passed and all static checks, strict docs build and docs impact passed. No studies required.
+Branches: TMLE `audit/x216` @ 62ae6e3fb06 pushed. Plans audit/x216.
+Open PRs: cleverly-tmle #1256 mergeable, head 62ae6e3fb06, CI pending.
+Running jobs: GitHub Actions for cleverly-tmle #1256. No local jobs.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees. Private temporary root $HOME/x216-fast-tmp on suite start.
 Open decisions: None pending Eric.
-Next step: Verify local tests. Check session 30446 and .venv/x216-fast.exit before opening the PR.
+Next step: Monitor #1256. Admin merge once all required checks finish green and main is healthy, then verify the push and close.
+
+## After the repair through #1249
+
+On 62ae6e3fb06, ruff check ., ruff format --check ., mypy (367 files), python -m tests.prose, nox -s docs and python -m tests.docs_impact --worktree --body-file ../cleverly-beta-plans-x216/rows/X216/pr-body.md passed. The waiver matches the unchanged persistence and export behavior. The five rendered pages include the fixes. Logs in .venv/x216-check.
+
+With one native thread and private temp, .venv/Scripts/python.exe -m pytest -q -n 0 --tb=short -rfE --durations=15 on tests/unit/test_{policy_map_label,point_shift_learned_density_design,point_tuned_cap_support,bootstrap_percentile_support,outcome_tail_grid,support_key,support_label,support_rows,support_surfaces,mtp_declared_support,point_density_learner_support,shift_fit,support_classify_cache,support_review_fixes,bootstrap_resolved_estimands,bootstrap_intervals,observed_law_natural_course,band_exports,sweep_coverage,plotting_result_matrix}.py and tests/unit/test_summary_contract.py::test_submodel_alpha_survives_translation_of_the_saved_reason passed 3,244 with 177 warnings in 905.57 s.
+
+## Local fast gate
+
+The Windows fast suite at 8c56abdf06c had 81,727 passes, 2,827 skips, 11 expected failures and one failure. The T21 page listed seven limitations while the grid required eight. Restoring the targeting limitation and naming the oracle SE ratio brought both pages into agreement with the grid. The two studies' method-evidence tests then passed (125 passed, 21 skipped). The count test and thresholds are unchanged.
+
+Windows .venv/Scripts/python.exe -m pytest -q -n auto --dist loadgroup --tb=short -rfE with four workers took 18,660.79 s. See .venv/x216-fast.log. The count failure reproduced before the correction. Retested test_method_evidence.py -k "shift-policies or point-shift-learned-density". See claims-review.md and evidence-fix-review.md.
 
 ## Integrated verification
 
