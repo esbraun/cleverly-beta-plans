@@ -1,0 +1,22 @@
+# X237 implementation review 1
+
+Fresh context, Opus 5.6 at medium. Reviewed cleverly-tmle `0417da32` against `4940e26b` and [plan](plan.md) rev 6.
+
+**Verdict:** the rule follows the plan. No blocker. No matched fit with a wrong label, and no registered gated cell that
+moves beyond the one the plan names. One major, seven minors, two nits.
+
+| finding | severity | what | remedy |
+| --- | --- | --- | --- |
+| F1 | major | The check that rows keep their label was mostly vacuous: a captured support case never read its width, and only 8 of 133 cases did. With both limits at 1e-9, 676 of 683 tests of `test_support_rows.py` passed. | `support_cases.capture` records the width and `classification` reads it. `test_design_width_studies.py` fits one replicate of each primary (two slow studies through their rows' cases) and every row's own case, and requires `past` to be false except on `T59`. The `C11` cases draw their study's 1,500 rows. Named checks for `T33`, the full-refit study and the bootstrap intervals of `T49` and `T50`. |
+| F2 | minor, gates the merge | The 3-on-40 pair rests on cell 19, which has not run. | The comment names the cell. The PR waits for cell 19 to pass and for its design test to recompute the pair, or the pair is dropped. The learned-rule design now reads its studies' `n`. |
+| F3 | minor | The width note replaced the advice that a flexible mechanism still needs. | Both notes print when another learner is not parametric. |
+| F4 | minor | The note claimed too many columns for an unread width, and "no validation study" for `T59`. | An unread width has its own text. The other says that the support label does not extend to the interval. |
+| F5 | minor | An undeclared learned-rule learner read experimental without its reason. | The text says that the class does not declare its width. |
+| F6 | minor | "33.7 clusters" on a sample with 40. | "effective clusters" and "effective rows". |
+| F7 | minor | Products of two arm indicators, and their powers, were counted. They are zero or repeats. | Left out when the data has arms. The spline bases of an indicator count one. The count test compares ranks at 2, 3 and 5 arms. |
+| F8 | minor | The `T59` text and the refit variance were thinly tested. | Both are read from classified fits. No test reads a fitted BCa interval, because a point fit refuses one. |
+| F9 | nit | The jackknife branch is unreachable: every in-sample class refuses it. | Removed. |
+| F10 | nit | `moved-labels.md` understated the range of `T59` units. | Corrected to 24 to 100. |
+
+**Checked and found sound** by the reviewer: every branch that `donsker` accepts, all units, the governing ratio, every
+route, failure modes, the 14 mutations, each shared-test edit.
