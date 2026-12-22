@@ -252,8 +252,10 @@ reading holds only if
 
 - coverage among draws with fewer responsive clusters than expected (`J × p`) is below coverage among
   the other draws, with disjoint exact 99% intervals, and the other draws reach .95,
-- the upper end of the cell's 99% SE-ratio interval is at least 1, so a standard error that is too small
-  is a defect suspect and not this shortfall,
+- the upper end of the 99% interval of the root-mean-square SE over the empirical SD is at least 1, so a
+  standard error that is too small is a defect suspect and not this shortfall. (Rev 5: the gated SE
+  ratio reads the mean SE. The pilots read the root mean square, and in the rare cells the mean is up
+  to .1 lower with a right variance, so a clause on the mean would fail a correct standard error.)
 - the coverage is not below the pilots' 99% predictive interval in the table, so a red far deeper than
   predicted is a suspect (a .005 chance per cell when nothing is wrong, about .04 over the eight declared red),
 - the bias clause and both control clauses pass on the same cell, and
