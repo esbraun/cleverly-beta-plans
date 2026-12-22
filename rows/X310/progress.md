@@ -2,23 +2,34 @@
 
 ## Current state
 
-- State: planning phase done. Plan rev 8 is ready to implement (reviews 6 and 7 and a confirmation
-  review folded in). No runner is running and nothing is open for Eric.
-- Pilot: complete (3,000 records), read into `pilot/results/`. Raw records are on plans branch
-  `claude/x310-pilot-ckpt` (`ckpt/x310-pilot/shard-<i>/`); keep it until the gated study's design
-  test has read them.
-- To reread: `PYTHONPATH=src:.` at cleverly-tmle `fbfcb136`, `pilot/x310_read.py --inputs
-  <shard dirs> --output <dir>`, then `x310_excess.py`, `x310_split_noise.py` and `x310_allocate.py`
-  on its `rows.csv.gz`; `x310_bias.py <ckpt/x310-pilot>` reads the records directly.
-- Settled: G-v on Var(z) (`pilot/x310_zvar.py`); all ten cells decide; finite law S; two looks; row values from
-  `fold-counts.md`.
-- cleverly-tmle branch: none yet; the declaration branch will be `claude/x310-two-fold`.
-- Next step (implementation thread, fresh context), plan section 8 item 5: on `claude/x310-two-fold`
-  from cleverly-tmle main, (a) state why the `blip:ad` SE runs 8% above the exact curve's SD; (b) the study
-  declaration for section 5.2, law S as a study law (tables in `pilot/x310_law_screen.py`), the arms from
-  `pilot/x310_pilot.py`, the oracle curves from `pilot/x310_bias.py`; (c) the design test, with the state
-  enumeration and the two-look simulation; (d) the `single_split_folds` key axis with each row's count
-  from `fold-counts.md`; (e) design review of the declaration, then the runner brief. `cs` cells run first.
+- State: the study is declared, reviewed and ready to run. No runner is running and nothing is open for Eric.
+- cleverly-tmle branch `claude/x310-two-fold` at `5d568f94` (no PR: it waits for the study). It holds the
+  declaration, driver, sizing and design test ([declaration.md](declaration.md)), and the merged
+  fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)), whose own branch was
+  `claude/x310-fold-axis`. `claude/x310-run-1` pins the run commit: do not push to it.
+- Next: four runners on [runner-brief-1.md](runner-brief-1.md) (controls, `cs` first looks, reported cells).
+  Then check out the pinned commit and run
+  `python -m tests.studies.two_fold_run read --inputs <every shard's control, cs-1 and reported> --output <dir>`.
+  If the controls hold, brief stage 2: adaptive first looks (about 940 CPU-h) and the `cs` second looks.
+- `read` works only on the commit that drew the rows. Later stages must keep `src`, `tests/studies`,
+  `tests/discrete_law*.py` and the pilot rows unchanged, so run them from `claude/x310-run-1`.
+- Pilot records stay on plans branch `claude/x310-pilot-ckpt`; the rows the sizing reads are committed in
+  cleverly-tmle under `tests/canonical/two_fold/pilot/`.
+
+For the PR, once the study is read:
+
+- Merging main (`88b48c4a`) conflicts in six files: `docs/examples/ranking-exposures.ipynb` (re-execute),
+  `docs/technical-reference/structural-dynamic-effects.md`, `docs/user-guide/longitudinal-estimators.md`,
+  `docs/user-guide/reading-output.md`, `src/cleverly/_support_rows.py` and `tests/unit/test_dose_response.py`. The
+  run commit leaves main out: its changes to the five estimators' modules since the branch point touch reporting,
+  labels and input checks, not a fit. Check that again at the merge.
+- Register the study and name X310 in the roadmap's red-cell owners for each red calibration reading.
+- Until the study extends the rows, a five-fold ATE reads experimental (T02 ran ten folds only), and so does every
+  cross-fitted `rank_exposures` run. The outcome "no K defect" for `TMLE` lifts both. If it does not come, run
+  T02 at five folds before the merge.
+- List the shared-test edits of `fold-axis-report.md` in the PR body.
+- `test_plotting_x106.py::test_a_refusal_dropped_from_the_check_is_caught` failed once for a subagent on the base
+  commit. It passed in three later runs and was not reproduced.
 
 ## Log
 
@@ -37,3 +48,7 @@ One dated entry per step, newest last.
 - 2026-12-22: bias read without refits (`x310_bias.py`), finite law S chosen blind, allocation, fold counts of 224 rows; plan rev 6 written, draft deleted.
 - 2026-12-22: design review 6 (revise); plan rev 7; `blip:cs` A1 coverage diagnosed (fades with n, no K effect).
 - 2026-12-22: design review 7 (revise, no blocker); plan rev 8; confirmation review (one clause, fixed); planning phase closed.
+- 2026-12-22: implementation phase opened. Laws, learners, gates, controls, outcome table and driver written; blip SE diagnosed (no defect).
+- 2026-12-22: fold-count support key built, reviewed (4 majors, fixed), rechecked (3 minors, fixed), merged into the study branch.
+- 2026-12-22: sizing at 400 simulations: whole study with controls 0.983, 0.975 and 0.930 at true excess 0, 0.01 and 0.02.
+- 2026-12-22: design review 1 (1 blocker in the driver, 8 should-fix), repeat (2 should-fix), confirmation (run as is); runner brief 1.

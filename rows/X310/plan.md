@@ -1,5 +1,7 @@
 # X310 plan: two-fold single-split coverage at n = 500
 
+Where the study declaration departs from this plan: [declaration.md](declaration.md).
+
 Rev 8, 2026-12-22 (rev 5 was reviewed clean before the pilot; section 5.1 says what the pilot and
 `plan-review-6.md` changed; rev 8 folds `plan-review-7.md`)
 

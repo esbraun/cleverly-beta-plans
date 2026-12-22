@@ -177,3 +177,115 @@ B1, S1, S2 and S4 all pass the current test.
 | registration after the run | accept once S7 is declared |
 
 Probe scripts: `/tmp/x310/rev-design/`.
+
+# Repeat review
+
+Reviewed: `claude/x310-two-fold` at `974bef3a`, limited to the findings above, their fixes and what the fixes touched.
+
+**Verdict: run after fixes.** No blocker. Two should-fix (one of text, one of tests) and four nits. None changes a gate,
+margin, law, size or seed. The text fix has to be committed before the run, because the reading of a red cell must be
+declared first.
+
+## Earlier findings
+
+| finding | state | what I checked |
+| --- | --- | --- |
+| B1 | fixed | The test replays the pilot's draw and fails without the fix. The prefix matches one `raise` in `src`. A constant cause cannot hide: over 1% turns every pass into undetermined, and a fold count that never reports is refused |
+| S1 | fixed; test gap (R2) | Fabricated cells with a first-look defect, an open clause and a clean last look: `read_cell` returned clause `covers` and `k_sensitivity` on three seeds. The sizing has the same call. When two folds stop at look 1, that look's clause stands, as the plan asks |
+| S2 | fixed; test gap (R2) | Outcomes are empty, and look 2 and the conditional stage refuse. Look 1 and `read` of a partial run still work, so the documented order (controls first) is not blocked |
+| S3 | fixed | I listed the `tests` modules that the driver imports. Every one that decides a number is in the key. `read` works on the drawing commit, and committing `sizing.json` or results under `tests/canonical` leaves the key unchanged |
+| S4 | fixed | `_complete` took control (including `sdr:present`), gated, stopped, reported and conditional inputs, and refused a missing draw, split or fold count. Weakening it fails two tests |
+| S5 | fixed | No trace of the conservative reading is left in the code |
+| S6 | partly (R1) | Readings, chances and diagnoses are declared; the routes and owners are not complete |
+| S7 | partly (R1, R3) | Policy, bound and record contents are declared; the red reading contradicts the expected ones |
+| S8 | mostly (R2) | The whole path is tested; three mutations survive |
+| N1, N2 | fixed | |
+| N3 | fixed for `ey_regimen[always]` | R6 |
+| N4 | in progress | The code uses the full simulation count for each control; `sizing.json` is being recomputed |
+
+## New findings
+
+### Should-fix
+
+**R1. The declared red reading does not fit the readings that the same text expects.** `tests/studies/two_fold.py`, docstring,
+"Calibration expected", last paragraph.
+- *`blip:cs`.* A finite-sample red needs a coverage interval that reaches 0.95. At 12,000 or 48,000 draws and a true coverage of
+  0.883 to 0.924, that has probability 0 to six decimals. So the expected *n_defect* is always "any other", a defect suspect. The sentence that the
+  pilot's diagnosis "stands for a reading that agrees with it" then exempts it, without saying what agrees or where the cell goes.
+- *k_effect.* The text calls this "what the study is for", yet a real one has an SE-ratio interval below 1 and so becomes a
+  defect suspect that holds up registration. Plan section 1 only reports it beside the gates. In the committed sizing's pilot
+  scenario all three law S cells read *k_effect* in every simulation, so "may add" is too weak for them.
+- *over_conservative.* It is expected for `ltmle:cs` and `sdr:cs`, but no route is given. `guide/studies.md` calls an SE-ratio
+  interval wholly above 1.07 a defect suspect.
+- *Owner.* None is named, and the guide asks for one that the review can approve. The red-cell ledger test fails on a red row without
+  an owner.
+- *Smallest fix:* one line per reading in the docstring and in `declaration.md`. (a) *k_effect*: a finding, reported beside the
+  gates, no diagnosis needed to register. (b) *over_conservative* in `ltmle:cs`, `sdr:cs` and `tmle:ad`: already diagnosed, published
+  red under a named owner. (c) *n_defect* in `blip:cs`: already diagnosed if the SE ratio and coverage fall in a stated range (for
+  example an SE ratio in [0.93, 1.07] and coverage at least 0.88); published red under a named owner, and not called a
+  finite-sample red. (d) Anything else: a defect suspect. Also state that the chance of an all-calibrated study with the
+  predicted shortfalls is about 0, beside the 0.932 without them.
+
+**R2. Three fixes can be undone without a test failing.** `tests/unit/test_two_fold_design.py`. On a scratch copy, the driver tests
+still passed after each of these edits to `two_fold_run.py`:
+- `due=due` dropped from `read_cell` (line 345). The S1 test calls `study.read_look` itself and never runs the driver. The same
+  call in `two_fold_sizing.py:151` is not tested either.
+- `holds = not missing`, which ignores a control that returned the wrong verdict (line 503). The test comment says "or with one that
+  fails", but only a missing control is tried.
+- the `also` part of the run key emptied (line 217). Every test replaces `_environment`.
+
+The mutations that restored B1, wrote outcomes without controls, weakened `_complete` or changed `keep_first` were all caught.
+- *Smallest fix:* (a) a `read_cell` case with an excess of 0.11 in the first 3,000 draws and 0 in the next 9,000 (looks set to 3,000 and
+  12,000), asserting `defect`, `covers` and `k_sensitivity`; `/tmp/x310/rev-design2/s1.py` does this on seeds 21 to 23. (b) A
+  whole reading whose `sdr:present` control rows have an excess of 0, asserting that no outcome is written. (c) A direct check that
+  `_environment()` changes when what `git ls-files` returns for `_ALSO_READ` changes.
+
+### Nits
+
+- **R3.** `two_fold.py`, "Publication", and `declaration.md`: "more than 1% of fits withheld or failed licenses no row". The code
+  (`withheld`) and the plan act when the 99% lower bound of the share is above 1%, so about 1.3% can still pass at 4,000 draws. State the
+  lower bound.
+- **R4.** `two_fold_run.py:513`: `read` still writes the `conditional` block, with its `clean` flag, when the controls do not hold. Empty
+  it as `outcomes` is emptied.
+- **R5.** `two_fold_run.py:190`, `plan`: a look 2 drawn from a reading of another commit starts, and only `read` refuses it, after the
+  compute is spent. Compare the reading's `environment` code with `_environment()` in `draw`.
+- **R6.** The closed-form check covers the "always" mean only. The contrast and the `IPSI` curves on law S have only the zero-mean check. They
+  feed reported numbers and no gate.
+
+Probes: `/tmp/x310/rev-design2/`.
+
+# Confirmation
+
+Reviewed: `claude/x310-two-fold` at `05a0cfc5`, limited to R1 to R6, their fixes and what the fixes touched.
+
+**Verdict: run as is.** No blocker and no should-fix. Four nits. C1 can only be changed before the run.
+
+| finding | state | what I checked |
+| --- | --- | --- |
+| R1 | fixed | Every reading has a route, and the docstring and `declaration.md` give the same ones. They fit plan section 1: *k_effect* is reported beside the gates, and `blip:cs` claims no finite-sample red. They fit the guide's "Red cells": other departures are defect suspects, and an expected one is already diagnosed. Row X310 is the owner; it still needs its `id` in the roadmap's owner table when the study registers. See C1, C2 |
+| R2 | fixed | On a scratch copy the 82 design tests pass. Each of the three mutations, with the `due=due` one also made in the sizing, now fails exactly one test. See C3 |
+| R3 | fixed | Both texts state the 99% lower bound, as `withheld` computes it |
+| R4 | fixed | Undoing it fails `test_a_whole_reading_from_files` |
+| R5 | fixed | Undoing it fails `test_the_driver_plans_the_declared_draws`. No legitimate reading is refused: the guard compares only `code`, which `read` already requires to match the checkout, and a reading committed outside `src`, `tests/studies` and the pilot folder leaves it unchanged |
+| R6 | fixed | The "never" arm and the contrast are checked in closed form on both laws. The `IPSI` curves keep the zero-mean check only; they feed no gate |
+
+**Sizing.** `sizing.json` has the declared looks and controls, 400 simulations, and 0.983, 0.975 and 0.930 with controls, as
+`declaration.md` says. The docstring's "at least 0.90" and "about 0" agree with it, and so do the statements on 0.04, 0.08 and
+the pilot's outcomes. I recomputed three estimator scenarios and one control at this commit, and each
+equals the file exactly. Ruff passes.
+
+## Nits
+
+- **C1.** The `blip:cs` route starts at a coverage of 0.88, and the pilot has 0.883 (SE 0.017) at ten folds and 0.873 at five for the
+  A1 intercept (the plan's other 700 draws gave 0.924 for A1). So the expected reading can fall outside its own route and become a defect suspect. That errs on the
+  safe side and costs a diagnosis. The text also does not say whether the SE ratio and coverage are point estimates or
+  interval ends, or which fold counts count. State "point estimates, at every fold count", and choose the floor on purpose.
+- **C2.** "Every other cell should read *calibrated*" rests on ratios adjusted by the exact curve. The pilot scenario of `sizing.json`
+  uses the raw ones and reads `ltmle:ad`, `ipsi:ad` and `blip:ad` over-conservative in at least 99% of simulations. Say in
+  `declaration.md` why the two differ. If one of them does read so in the run, the declared route is a diagnosis.
+- **C3.** `test_the_run_key_reads_the_laws_and_the_pilot_rows` compares the paths with `run._ALSO_READ` itself, so replacing that
+  tuple with paths that match nothing passes. Assert that the real `git ls-files` lists a finite-law module and `readings.parquet`.
+- **C4.** "It needs no diagnosis" for *k_effect* departs from the guide's "diagnose every red cell first". The plan supports it;
+  say that the K gates are the diagnosis, and that a *k_effect* in a cell whose K gates all pass is looked at.
+
+Probes: `/tmp/x310/rev-design3/`.
