@@ -2,9 +2,9 @@
 order: 202
 priority: S1
 title: [Restricted treatment ratios](scope.md)
-status: S1 EFA-036 Reviewed 7ad3df43da6
+status: S1 EFA-036 Checks passed 7ad3df43da6
 owner: audit/x219
-next: Await X217 merge.
+next: Await X217, verify grid after merge.
 ---
 
 ## Log
