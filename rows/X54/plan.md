@@ -1852,8 +1852,9 @@ rejected (plan review 7, M1).
   (`kind_floor`), so a cell below a red count of its own key cannot move the floor. The pilot
   reading marks such a cell *deferred* when a gated cell of the same (family, design, kind) at a
   larger count is a clear red in the pilot: Jeffreys posterior at least 0.995 that its coverage is
-  below 0.895, or that its lost share is above 0.0125. Those are true values at which a cell passes
-  with probability under 0.0001 (coverage; table above) at 8,000 draws. A deferred cell does not
+  below 0.895, or that its lost share is above 0.0125. At those values a cell passes with
+  probability about 0.00003 (coverage 0.895, table above) and about 0.03 (lost share 0.0125, at most
+  80 lost draws of 8,000). A deferred cell does not
   hold its configuration open; it is still read at every look its configuration reaches, by the
   same rule. A configuration with only deferred cells does not run.
   After the run, each deferred cell without a verdict is resolved by the property verdicts alone:
