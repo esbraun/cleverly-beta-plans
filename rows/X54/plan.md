@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.6, 2026-12-22
+Rev 7.7, 2026-12-22
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1566,6 +1566,22 @@ catches it.
   plan review 7, M2): property 1,434 x 1.45 x 0.80 = 1,663 CPU-h (fixed R at the same rate:
   2,079). Pilot at every count 105, primary 3. **Declared 1,770 CPU-h**, re-projected from the
   smoke and pilot, returning above 2,210.
+- **Pilot reading** (rev 7.7, `diag/l23-read/`; 1,140 keys, 400 draws).
+  - *Error.* Primary at 10 clusters, pass probability 0.980; property keys add 0.0002; chance of
+    any false red 0.020 against the 0.10 allowed. 8,000 replications stand.
+  - *Predicted floors.* 5 to 13 for most cross-fitted keys and 6 to 18 for most in-sample ones. On
+    the three-level, three-node designs most keys read 30 to 40, the sparse support this section
+    expected; the adverse rule leaves all six of those designs in both families.
+  - *Cost.* The pilot's measured rate gives 3,513 CPU-h at the cap, against 2,079 planned: the
+    factor 1.45 was too low on the runners. The expected cost is 3,271 CPU-h, above the 2,210
+    return line, so the study returned to review; the deferral of 5.8 brings it to 2,421. The
+    budget is declared again after the step pilot.
+  - *Licensing.* 192 of 896 (family, design, kind, size law) combinations, on 100 of 448 keys,
+    license clause 1 on no estimate. All are end-of-study designs, and the paired ratio rises with
+    the count (median 0.70 at 4 clusters, 0.80 at 39). So the declared step pilot runs, on the 20
+    affected (design, size law) pairs at every count: 380 keys, about 28 CPU-h
+    (`pilot-l2-step-brief.md`). A 200-draw probe at 20 clusters on four of the designs lowered the
+    median ratio by 0.04 to 0.12.
 
 ### 5.3 S-l3: `few-cluster-longitudinal-msm`
 
@@ -1832,8 +1848,28 @@ rejected (plan review 7, M1).
   simulated independently: across cells this overstates how often a configuration continues,
   within a cell (G1 against clause 2) the direction is unknown. The pilot's moments re-project
   both fractions before the declaration.
+- **Deferred cells** (rev 7.7). A key's floor is the smallest count above its highest red
+  (`kind_floor`), so a cell below a red count of its own key cannot move the floor. The pilot
+  reading marks such a cell *deferred* when a gated cell of the same (family, design, kind) at a
+  larger count is a clear red in the pilot: Jeffreys posterior at least 0.995 that its coverage is
+  below 0.895, or that its lost share is above 0.0125. At those values a cell passes with
+  probability about 0.00003 (coverage 0.895, table above) and about 0.03 (lost share 0.0125, at most
+  80 lost draws of 8,000). A deferred cell does not
+  hold its configuration open; it is still read at every look its configuration reaches, by the
+  same rule. A configuration with only deferred cells does not run.
+  After the run, each deferred cell without a verdict is resolved by the property verdicts alone:
+  - its key has a red at a larger count: the cell is *not decided, below a red count*. It has no
+    pass or fail, and the page says so;
+  - its key has none, or that red is overturned on the `rerun` stream: its configuration resumes
+    where it stopped, on the same stream and looks, until the cell is decided. The draws are seeded
+    by replicate, so the verdict is the one an undeferred run gives.
+
+  The pilot therefore only orders the work. No floor and no published verdict depends on it.
+  Price on the S-l2 pilot: 270 of 448 keys have a clear red, 32% of the gated cells are deferred,
+  14% of the configurations do not run, and the expected cost falls from 3,271 to 2,421 CPU-h.
 - **Rejected levers** (`diag/l-seq/`): stopping counts below a decided red of every key a
-  configuration feeds saves 0.01 to 0.02 more; sharing the estimated mechanism's fits across the
+  configuration feeds saves 0.01 to 0.02 more on S-l1 (rev 7.7 adopts it cell by cell, above,
+  because an S-l2 configuration feeds about 36 cells); sharing the estimated mechanism's fits across the
   S-l3 links and S-l2's fit saves about 5% and needs a caching learner the studies do not have.
   Narrowing designs, mechanisms or links changes the claim (plan review 1) and is not done. The
   support-classification cache (#1236) is adopted, in the library, for every fit.
