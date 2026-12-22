@@ -15,3 +15,9 @@ Fresh repeat on audit/x218 from 45de5214264 to 2884ebb3c01 after implementation-
 ## Findings
 
 - Nit, docs/technical-reference/point-treatment-tmle.md:3267. The registered study reports both the +1.0 mean and its difference against current practice. The quoted ratios are correct for the difference. Name it explicitly as “the +1.0 shift against current practice” to distinguish the mean, whose cross-fitted ratio is 1.0092.
+
+## Remediation
+
+| Finding | Commit | Verification |
+| --- | --- | --- |
+| Contrast wording | 6b0c0f5a517 | The +1.0 shift is explicitly compared with current practice. The three numbers are unchanged. Rendered HTML checked after strict build. |
