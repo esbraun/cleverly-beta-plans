@@ -2,9 +2,9 @@
 order: 201
 priority: S1
 title: [Check density grid resolution on T21](scope.md)
-status: S1 EFA-035 Sync reviewed 4524f51cffe
+status: S1 EFA-035 Red main repair plan 4524f51cffe
 owner: audit/x218
-next: Check CI 51183032440 and dedicated GCP tests.
+next: Review red1268-plan.md before implementation.
 ---
 
 ## Log

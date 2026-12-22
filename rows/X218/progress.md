@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Integrated X217 and preserved both support checks with one estimand argument. Independent review clear. Updated PR body passes documentation impact.
+- State: Red main 1268 has an RM18 live memory refusal. Separate worktree cleverly-tmle-x218-red branch audit/x218-red-1268 based on bd9cb302d16. The plan keeps all memory gates. X218 full CI and GCP continue.
 - Branches: Library `audit/x218` @ 4524f51cffe pushed, includes X216 #1256 and X217 #1259. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Full CI 51183032440 at 4524f51cffe. Pre-sync full CI 51090125212 passed. Dedicated four-worker GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Check CI 51183032440 and dedicated GCP tests.
+- Next step: Review red1268-plan.md before implementation.
 
 ## Reproduction on e88577adc2a
 
