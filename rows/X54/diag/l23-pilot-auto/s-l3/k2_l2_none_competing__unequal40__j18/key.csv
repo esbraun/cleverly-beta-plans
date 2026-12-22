@@ -1,0 +1,13 @@
+design,sizes,clusters,fit,replicates,lost_fits,cpu_seconds,g_bounds
+k2_l2_none_competing,unequal40,18,ltmle_in_sample_known_identity,400,10,31.661173029003866,"(1e-08, 1.0)"
+k2_l2_none_competing,unequal40,18,ltmle_in_sample_known_log,400,10,32.34330504699811,"(1e-08, 1.0)"
+k2_l2_none_competing,unequal40,18,ltmle_in_sample_known_logit,400,10,32.32141724500058,"(1e-08, 1.0)"
+k2_l2_none_competing,unequal40,18,ltmle_in_sample_estimated_identity,400,10,33.55065482400187,auto
+k2_l2_none_competing,unequal40,18,ltmle_in_sample_estimated_log,400,10,34.13717750000498,auto
+k2_l2_none_competing,unequal40,18,ltmle_in_sample_estimated_logit,400,10,34.296154592003305,auto
+k2_l2_none_competing,unequal40,18,ltmle_cross_fitted_known_identity,400,10,92.32499108600827,"(1e-08, 1.0)"
+k2_l2_none_competing,unequal40,18,ltmle_cross_fitted_known_log,400,10,92.42310080700827,"(1e-08, 1.0)"
+k2_l2_none_competing,unequal40,18,ltmle_cross_fitted_known_logit,400,10,92.5133833700069,"(1e-08, 1.0)"
+k2_l2_none_competing,unequal40,18,ltmle_cross_fitted_estimated_identity,400,10,101.02811478599516,auto
+k2_l2_none_competing,unequal40,18,ltmle_cross_fitted_estimated_log,400,10,101.74230925200368,auto
+k2_l2_none_competing,unequal40,18,ltmle_cross_fitted_estimated_logit,400,10,101.73711632700608,auto
