@@ -4,12 +4,12 @@
 
 - **State:** Part A of [plan.md](plan.md) rev 4 is implemented (2026-12-22): the target check, the
   declarations of every curve row, tests, docs and three re-executed tutorials. The implementation review's
-  findings are fixed (`impl-review.md`, Remediation); a repeat review of the fixes follows.
-- **Branch:** cleverly-tmle `claude/project-thread-q1n3cw`, head `1518e838`, based on main `4940e26b`.
+  findings are fixed (`impl-review.md`, Remediation); the repeat review (`impl-review-2.md`) found no blocker or major, and its four minors are fixed.
+- **Branch:** cleverly-tmle `claude/project-thread-q1n3cw`, head `16e88466`, based on main `4940e26b`.
 - **Open PRs:** none. The draft body of PR A is [pr-body.md](pr-body.md).
 - **Running jobs:** none. No study run is needed (plan section 6).
 - **Hold:** open no cleverly-tmle PR until the coordinator says that the 0.2.12 release PR (#1260) is in.
-- **Next step:** finish the repeat review, wait for the coordinator to release the 0.2.12 hold, merge main if it moved, run the targeted tests, open PR A.
+- **Next step:** wait for the coordinator to release the 0.2.12 hold, merge main if it moved, run the targeted tests, open PR A.
 - **After PR A merges:** open a new row for a study that calibrates the risks this row marks experimental
   (plan section 9), then Part B.
 
