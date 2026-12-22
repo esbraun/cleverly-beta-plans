@@ -2,6 +2,8 @@
 
 Read src/cleverly/_support.py first. T21 matched a known density without checking its resolution. At +0.5 capped at 3, even three core bins gave the mean and contrast a supported label. X218 checks the fitted grid, original maps and actual reference when assigning support.
 
+After #1259, T21 and the per-arm check share the estimand keyword. Bootstrap stamping uses it too. Four direct calls in test_policy_map_label.py use that keyword with unchanged expectations.
+
 The same branch fixes an ATMLE memory underestimate found by the full CI run. The cost plan and fitted route now count task indices, nuisance predictions and stacked copies that the parent retains during parallel selection. A tight budget may select fewer workers. The serial guard is unchanged.
 
 ## Evidence
@@ -16,7 +18,7 @@ The primary shift-policies study covers five targets at 320 core bins. The 20-bi
 
 The shift-policies and point-shift-learned-density results stand. The density correction changes no numerical fitting, targeting or interval computation. Other density studies are unaffected because the extra diagnostic reports a count from existing quantiles. No artifact or study declaration was regenerated.
 
-Shared test changes align the T21 positive in tests/studies/support_cases.py with the primary grid. The point density and tuned cap tests use a real matching oracle, retain the coarse negative and isolate the tuned-cap difference. Their entries in tests/tiers.py preserve every-interpreter coverage when importing that oracle. test_density_reconstruction.py checks replacement grids and the existing unrefined negative control. The original two-draw 0.05 gap threshold remains unchanged. In test_threads_per_fit.py a bounded wait for the second worker prevents the first worker from consuming every small fold at startup. Both original assertions remain. A forced serial run fails the new wait as intended. In test_atmle_parallel.py the fresh-worker size check now starts two fresh processes using the existing pool helper. This keeps a busy worker from standing in for a newly imported worker. Both memory bounds are unchanged. No thresholds or floors changed.
+Shared test changes align the T21 positive in tests/studies/support_cases.py with the primary grid. The point density and tuned cap tests use a real matching oracle, retain the coarse negative and isolate the tuned-cap difference. Their entries in tests/tiers.py preserve every-interpreter coverage when importing that oracle. test_density_reconstruction.py checks replacement grids and the existing unrefined negative control. The original two-draw 0.05 gap threshold remains unchanged. In test_threads_per_fit.py a bounded wait for the second worker prevents the first worker from consuming every small fold at startup. Both original assertions remain. A forced serial run fails the new wait as intended. Main already includes the identical fresh-worker fixture repair from #1264. Both memory bounds are unchanged. No thresholds or floors changed.
 
 Seven new ATMLE checks failed on the old estimate. The targeted Windows run passed 26 tests and skipped the four Linux RSS checks. test_atmle_parallel.py measures retained bytes independently for pooled and CV fits, checks the one-byte budget boundary and preserves the worker ladder. test_atmle_streamed.py supplies the missingness flag for its existing budget check and compares the plan with a two-worker fit. The ATMLE study uses serial selection so its numerical evidence stands.
 
