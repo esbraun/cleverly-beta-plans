@@ -1,6 +1,6 @@
 name: tracker-view
 
-# Publishes the generated tracker on the `tracker-view` branch after each merge that changes it, so
+# Publishes the generated tracker on the `tracker-view` branch after each merge, so
 # it can be read on GitHub without a clone. The branch holds one commit, is never merged, and is
 # rebuilt from the row files each time. Nothing generated is committed to main, where every pull
 # request would conflict on it.
@@ -8,16 +8,9 @@ name: tracker-view
 on:
   push:
     branches: [main]
-    paths:
-      - rows/*/row.md
-      - queue/**
-      - handoffs/batches/**
-      - archive/closed/**
-      - archive/INDEX.md
-      - tools/tracker.py
-      - .github/workflows/tracker-view.yml
   workflow_dispatch:
 
+# No `paths:` filter: GitHub reads only the first 300 changed files, and a study merge has more.
 permissions:
   contents: write
 
@@ -50,7 +43,7 @@ jobs:
           git init -q -b tracker-view
           git add TRACKER.md ARCHIVE.md
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
-            commit -q -m "Tracker at ${GITHUB_SHA::9}"
+            commit -q -m "Tracker at $(git -C "$GITHUB_WORKSPACE" rev-parse --short=9 HEAD)"
           auth=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)
           git -c "http.https://github.com/.extraheader=$auth" push -q --force \
             "https://github.com/$GITHUB_REPOSITORY" tracker-view

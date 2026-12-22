@@ -98,11 +98,13 @@ class NoConflicts(Repo):
 
     def test_two_new_rows_with_one_number_conflict_and_renumber_resolves_it(self) -> None:
         def open_row(title: str):
-            return lambda: plans.new_row("X", title)
+            return lambda: plans.new_row("X", title, "t")
         with unittest.mock.patch("builtins.print"):
             result = self.merge_both(open_row("first"), open_row("second"))
             self.assertNotEqual(result.returncode, 0)  # never two rows under one number, silently
             self.assertIn("rows/X321/row.md", result.stdout)
+            with self.assertRaisesRegex(SystemExit, "merge --abort"):
+                plans.renumber("X321", None)
             self.git("merge", "--abort")
             self.git("checkout", "-q", "b")
             plans.renumber("X321", None)
@@ -123,7 +125,18 @@ class Views(Repo):
         self.assertLess(view.index("| 1 | X1"), view.index("| 1b | X2"))
         self.assertIn("[Row X10](rows/X10/scope.md)", view)
         self.assertIn(tracker.BLOB + "rows/X10/scope.md", tracker.absolute(view))
-        self.assertIn("- S1: X1 one, X10 Row X10", tracker.render_free(self.root))
+
+    def test_free_rows_in_priority_order(self) -> None:
+        self.write("rows/X1/row.md", row("one", status="S3 EFA-1 fix queued", priority="S3"))
+        self.write("rows/X2/row.md", row("two", status="found late", priority="S3.1", owner="none (queued)"))
+        self.write("rows/X10/row.md", row("ten", status="queued, waits for Eric"))
+        for name, extra in (("X11", {"status": "Parked"}), ("X12", {"owner": "me"}), ("X13", {})):
+            self.write(f"rows/{name}/row.md", row(name, **extra))
+        self.write("handoffs/batches/C.md", tracker.dump(
+            {"area": ["a"], "rows": ["X13"], "shared": ["none"], "owner": ["none"], "status": ["free"]}))
+        self.assertEqual(tracker.render_free(self.root).splitlines()[2:], [
+            "- S3: X2 two (found late)", "- S3: X1 one", "- Batch C (a): X13",
+            "- By the ranked tables: X10 ten (queued, waits for Eric)"])
 
     def test_move_links_round_trip(self) -> None:
         text = "[a](rows/X1/scope.md#x) [b](external-review/r.md) [c](https://e.org/x) [d](#y)"
@@ -145,6 +158,26 @@ class Views(Repo):
         self.assertFalse((self.root / "rows/X1").exists() or (self.root / "queue/84.md").exists())
 
 
+    def test_close_row_stops_at_a_relative_link(self) -> None:
+        self.write("handoffs/batches/B.md", "see [scope](../../rows/X1/scope.md#a)\n")
+        with unittest.mock.patch("builtins.print"), self.assertRaisesRegex(SystemExit, "stopped"):
+            plans.close_row("X1", "", "2026-12-05", dry_run=False)
+        self.assertTrue((self.root / "rows/X1/scope.md").exists())
+
+    def test_reopened_row_can_close_again_the_same_day(self) -> None:
+        with unittest.mock.patch("builtins.print"):
+            for _ in range(2):
+                plans.close_row("X2", "", "2026-12-05", dry_run=False)
+                plans.new_row("X2", "again", "t")
+        self.assertIn("X2 reopened", self.read("rows/X2/row.md"))
+        self.assertEqual([r[1] for r in tracker.closed(self.root)], ["X2", "X2", "X320"])
+
+    def test_odd_ids_are_refused(self) -> None:
+        for bad in ("x9", "X 9", "../X9", "X1"):
+            with self.assertRaises(SystemExit):
+                plans.new_row(bad, "t", "t")
+
+
 class Checker(Repo):
     def messages(self) -> str:
         return "\n".join(f"{f.path}: {f.message}" for f in plans_check.check_tracker(self.root)
@@ -162,7 +195,8 @@ class Checker(Repo):
 
     def test_old_style_edits_are_refused(self) -> None:
         for line in ("| 190 | X207 title | s | o | n |", "- 2026-12-22: X207 claimed.",
-                     "| 84 | X6 / boot | b | c | d | e | queued |"):
+                     "| 84 | X6 / boot | b | c | d | e | queued |", "| S1.5 | X207 | a |",
+                     "| X313 | t |", "Next free: **X9**.", "* 2026-12-22: X1 done", "<<<<<<< HEAD"):
             self.write("TRACKER.md", f"# Tracker\n\n{line}\n")
             self.assertIn("rows/<ID>/row.md", self.messages(), line)
         self.write("TRACKER.md", "# Tracker\n")
@@ -178,9 +212,19 @@ class Checker(Repo):
                            (row("t", stats="x"), "unknown key `stats:`"),
                            (row("t", fix="1 | X1 | a"), "needs 5 cells"),
                            (row("t", status="a | b"), "bare `|`"),
+                           (row("t") + "  more detail\n", "one entry"),
+                           (row("t") + "=======\n", "one entry"),
+                           (row("t", priority="high"), "S1 to S4"),
                            (row("t", status="merged #3"), "reads finished")):
             self.write("rows/X1/row.md", text)
             self.assertIn(want, self.messages())
+
+    def test_open_row_under_a_closed_number_is_refused(self) -> None:
+        self.write("archive/closed/2026-12-05-X1.md", tracker.dump(
+            {k: ["X1"] for k in tracker.CLOSED_KEYS[0]}))
+        self.assertIn("belongs to a closed row", self.messages())
+        self.write("rows/X1/row.md", row("t") + "- 2026-12-06: X1 reopened.\n")
+        self.assertEqual(self.messages(), "")
 
     def test_folder_without_row_file_is_refused(self) -> None:
         (self.root / "rows/X2/row.md").unlink()

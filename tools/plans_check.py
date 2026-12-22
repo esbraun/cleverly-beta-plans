@@ -80,7 +80,7 @@ HANDOFF_ROLES = {"TEMPLATE", "batches", "queue", "research", "coordinator", "rel
 
 #: A table row about a row, queue item or batch. TRACKER.md and handoffs/batches.md hold none, or
 #: PRs on different rows would collide there again.
-STATE_LINE = re.compile(r"^\|\s*(?:-|\d+[a-z]?|[A-Z])\s*\|")
+STATE_LINE = re.compile(r"^\|\s*(?:-|S?\d+(?:\.\d+)?[a-z]?|[A-Z]|X\d+.*?)\s*\||^[-*] \d{4}-\d\d-\d\d|^Next free:|^[<=>]{7}")
 #: archive/INDEX.md is frozen: a later close writes its own file in archive/closed/.
 FROZEN_INDEX_ROWS = 212
 
@@ -205,7 +205,7 @@ def root_name_allowed(name: str, open_ids: set[str], today: dt.date) -> Finding 
         return Finding(bare, f"row {owner} is no longer open; close it with "
                              f"`python tools/plans.py close-row {owner}`, which deletes its root files")
     return Finding(bare, "not allowed at the root; a row's files go in rows/<ID>/ "
-                         "(`python tools/plans.py new-row <ID>`)")
+                         "(open the row with `python tools/plans.py new-row`)")
 
 
 def check_root(files: list[str], open_ids: set[str], today: dt.date) -> list[Finding]:
@@ -264,7 +264,7 @@ def check_tracker(root: Path) -> list[Finding]:
         if not (root / name).exists():
             continue
         for number, line in enumerate((root / name).read_text(encoding="utf-8").splitlines(), 1):
-            if STATE_LINE.match(line) or re.match(r"- \d{4}-\d\d-\d\d", line):
+            if STATE_LINE.match(line):
                 findings.append(Finding(f"{name}:{number}", "no row state or log here since 2026-12-22: keep main's "
                                         "version of this file and put your change in rows/<ID>/row.md, "
                                         "queue/<n>.md or handoffs/batches/<letter>.md (guide/process.md, "
@@ -273,11 +273,15 @@ def check_tracker(root: Path) -> list[Finding]:
     for record in [*rows, *tracker.queue(root), *tracker.batches(root),
                    *tracker.load(root, "archive/closed/*.md", tracker.CLOSED_KEYS)]:
         findings += [Finding(record.path, p) for p in record.problems]
+    recent = {c.get("row") for c in tracker.load(root, "archive/closed/*.md", tracker.CLOSED_KEYS)}
     for r in rows:
         if FINISHED.match(r.get("status")):
             findings.append(Finding(r.path, f"reads finished; close it with `python tools/plans.py close-row {r.id}`"))
-        if r.get("priority") not in ("", "S1", "S2", "S3", "S4"):
-            findings.append(Finding(r.path, "`priority:` is S1, S2, S3 or S4, or absent"))
+        if not re.fullmatch(r"(S[1-4](\.\d+)?)?", r.get("priority")):
+            findings.append(Finding(r.path, "`priority:` is S1 to S4, or S3.1 to go before a plain S3, or absent"))
+        if r.id in recent and "reopened" not in "\n".join(tracker.log_lines(r)):
+            findings.append(Finding(r.path, f"{r.id} belongs to a closed row (archive/closed/); take a free number with "
+                                            f"`python tools/plans.py renumber {r.id}`, or log that the row reopened"))
         size = (root / r.path).stat().st_size
         if size > ROW_MAX_BYTES:
             findings.append(Finding(r.path, f"{size:,} bytes, over the {ROW_MAX_BYTES:,} budget; it holds the current "

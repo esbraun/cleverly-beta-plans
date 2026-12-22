@@ -114,17 +114,17 @@ row.
 - S1 and S2 rows never join a batch. A row that turns out to need a study, a changed statistical
   rule, a rerun or a changed fitted result leaves the batch, gets its own thread, and does not
   hold up the rest.
-- Close all rows of the batch in one plans PR, right after the merge.
+- Close all rows of the batch in one plans PR, right after the merge, and delete the batch's file in it.
 
 ## Roadmap items and IDs
 
 - An open item has a section in cleverly-tmle `docs/roadmap.md`; its ID and anchor never change.
   New items and edits go through a normal cleverly-tmle PR.
-- `python tools/plans.py new-row X --title "..."` (or `F`, or `Fix`) opens a row under the next free
+- `python tools/plans.py new-row X --title "..." --owner "..."` (or `F`, or `Fix`) opens a row under the next free
   number. X is a roadmap item, F a future investigation, Fix-N a fix row.
 - Land that PR at once, before the plan. The number is yours when it merges; until then, use it
-  nowhere outside `rows/<ID>/`. If another PR took the number first, yours conflicts on `row.md`: run
-  `python tools/plans.py renumber <ID>`, which moves your row to the next free one.
+  nowhere outside `rows/<ID>/`. If another PR took the number first, yours conflicts on `row.md`: on
+  your branch, outside a merge, run `python tools/plans.py renumber <ID>`, commit, then merge main.
 - `<ID>-F<n>` is a confirmed finding of an audit row, fixed inside that row (`rows/<ID>/fixes/F<n>/`,
   which also holds its progress and handoff).
 - A delivered item leaves `docs/roadmap.md` in the PR that delivers it and joins the
@@ -151,7 +151,7 @@ Each fact about a row has one file, so PRs on different rows never edit the same
 - Each header value stays on one line, and its links are relative to the file.
 - `status` and `next` show the current state. History goes in the log: one dated line for a claim, a
   decision, a merge or a close, newest last. Smaller steps go in `progress.md`.
-- `priority: S1` to `S4` ranks an audit row. A `fix:`, `scaling:` or `feature:` line is the row's
+- `priority: S1` to `S4` ranks an audit row (`S3.1` goes before a plain `S3`). A `fix:`, `scaling:` or `feature:` line is the row's
   entry in that ranked table, its cells separated by ` | `; copy the shape from another row.
 - `order` is the number older notes use for a row. New rows have none.
 - An event that belongs to no row goes where [the next table](#where-a-fact-goes) says, not in a log.
@@ -304,7 +304,9 @@ delete a pull request's branch when it merges. cleverly-tmle's `docs/development
 The thread that owns a PR drives it to merged, in dependency order.
 
 - **Conflicts.** Merge main into your branch when GitHub shows a conflict or a failing check needs
-  it, never just to refresh: that restarts CI. Keep both sides' intent: combine the two changes rather than picking one, read the test
+  it, never just to refresh: that restarts CI. A conflict on `TRACKER.md`,
+  `handoffs/batches.md` or the frozen archive files means an old habit: take main's version and put
+  your change in the [row files](#row-files). Keep both sides' intent: combine the two changes rather than picking one, read the test
   that each side added, and keep a test only the other side removed out on purpose. Run the
   targeted tests for the files that conflicted, then push. Anyone may resolve an idle owner's
   conflict the same way and tell that owner.

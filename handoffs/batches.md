@@ -15,10 +15,5 @@ earlier one's branch: `_support_rows.py` and `support_dispositions.py` C, K, L; 
 `dose_response.py` B, H; `tmle.py` D, G; `estimators/base.py` A, I. A, B, D and F share none with
 each other, so they can start together.
 
-On their own, before the batches, because they may change a fitted result, a label's rule or a
-statistical rule. Claim these in `rows/<ID>/row.md`.
-
-1. X228 (critical value of repeated bands; X151 carries the fix).
-2. X200 (order of the adjustment columns in exposure ranking).
-3. X301 (Riesz sieve growth, which can change when an interval is withheld).
-4. X210 (the joint band control).
+A row that may change a fitted result, a label's rule or a statistical rule stays outside the
+batches and goes before them. Claim it in `rows/<ID>/row.md`.

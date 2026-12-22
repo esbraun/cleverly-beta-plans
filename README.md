@@ -77,7 +77,7 @@ the session hooks, and in a weekly hygiene check.
 
 - A row's state, claim and log are in `rows/<ID>/row.md`, never in a shared file, so PRs on
   different rows do not conflict ([row files](guide/process.md#row-files)).
-- `python tools/plans.py new-row X --title "..."` opens a row; its other files join that folder.
+- `python tools/plans.py new-row X --title "..." --owner "..."` opens a row; its other files join that folder.
 - The PR that finishes a row closes it: `python tools/plans.py close-row <ID>`.
 - Every change lands through a plans PR, merged by its author once `plans-check` is green.
 - The `tracker-drift` workflow lists where row files fell behind git in an open "TRACKER drift"

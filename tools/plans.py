@@ -2,8 +2,8 @@
 
 Usage::
 
-    python tools/plans.py new-row X --title "Short title of the row"      # or F, or Fix
-    python tools/plans.py new-row RELEASE-0.2.13 --title "PyPI release"   # an ID you choose
+    python tools/plans.py new-row X --title "Short title" --owner "thread"   # or F, or Fix
+    python tools/plans.py new-row RELEASE-0.2.13 --title "PyPI release" --owner "thread"
     python tools/plans.py renumber X313
     python tools/plans.py close-row X91 --prs "#580, #585, #586" [--date 2026-11-20] [--dry-run] [--force]
 
@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import posixpath
 import re
 import shutil
 import subprocess
@@ -41,14 +42,14 @@ REPO = "esbraun/cleverly-beta-plans"
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True,
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, encoding="utf-8",
                           check=True).stdout.strip()
 
 
 def ids_in_open_prs() -> set[str]:
     """Row IDs that open plans pull requests add. Needs ``gh``; without it, a clash shows as a conflict."""
     def api(path: str) -> list[dict]:
-        out = subprocess.run(["gh", "api", f"repos/{REPO}/{path}"], capture_output=True, text=True,
+        out = subprocess.run(["gh", "api", f"repos/{REPO}/{path}"], capture_output=True, encoding="utf-8",
                              check=True, timeout=30).stdout
         return json.loads(out)
     found: set[str] = set()
@@ -76,23 +77,32 @@ def ids_on_main() -> set[str]:
         return set()
     found = {n.split("/")[1] for n in names if re.fullmatch(r"rows/[^/]+/row\.md", n)}
     return found | {m.group(1) for n in names
-                    if (m := re.fullmatch(r"archive/closed/\d{4}-\d\d-\d\d-(.+)\.md", n))}
+                    if (m := re.fullmatch(r"archive/closed/\d{4}-\d\d-\d\d-(.+?)(?:_\d+)?\.md", n))}
 
 
 def free_id(kind: str) -> str:
     return tracker.next_ids(ROOT, ids_on_main() | ids_in_open_prs())[kind]
 
 
-def new_row(row_id: str, title: str) -> None:
+def check_new_id(row_id: str) -> None:
+    if not re.fullmatch(r"(?:X|F|Fix-|[A-Z]+-?)\d[\w.]*", row_id):
+        raise SystemExit(f"{row_id!r} is not a row ID: use X, F or Fix for the next free number, or an ID "
+                         "like X313, Fix-22 or RELEASE-0.2.13")
+    if (ROOT / "rows" / row_id / "row.md").exists() or row_id in ids_on_main() - {r[1] for r in tracker.closed(ROOT)}:
+        raise SystemExit(f"{row_id} is already a row")
+
+
+def new_row(row_id: str, title: str, owner: str) -> None:
     kind = {"X": "X", "F": "F", "Fix": "Fix-"}.get(row_id)
     if kind:
         row_id = free_id(kind)
-    elif row_id in tracker.open_ids(ROOT):
-        raise SystemExit(f"{row_id} is already an open row")
+    else:
+        check_new_id(row_id)
+    word = "reopened" if row_id in {r[1] for r in tracker.closed(ROOT)} else "opened"
     folder = ROOT / "rows" / row_id
     folder.mkdir(parents=True, exist_ok=True)
-    fields = {"title": [title], "status": ["claimed"], "owner": ["(your thread)"], "next": ["plan"]}
-    (folder / "row.md").write_text(tracker.dump(fields, f"## Log\n\n- {dt.date.today()}: {row_id} opened."),
+    fields = {"title": [title], "status": ["claimed" if owner != "none" else "free"], "owner": [owner], "next": ["plan"]}
+    (folder / "row.md").write_text(tracker.dump(fields, f"## Log\n\n- {dt.date.today()}: {row_id} {word}."),
                                    encoding="utf-8")
     progress = folder / "progress.md"
     if not progress.exists():
@@ -111,6 +121,9 @@ def new_row(row_id: str, title: str) -> None:
 
 def renumber(old: str, new: str | None) -> None:
     """Move ``rows/<old>/`` to a free ID and rename the ID inside its files."""
+    if (ROOT / git("rev-parse", "--git-path", "MERGE_HEAD")).exists():
+        raise SystemExit("a merge is in progress and rows/" + old + "/ may mix two rows. Run `git merge --abort`, "
+                         "then renumber, commit, and merge main again")
     source = ROOT / "rows" / old
     if not source.is_dir():
         raise SystemExit(f"rows/{old}/ does not exist")
@@ -119,6 +132,8 @@ def renumber(old: str, new: str | None) -> None:
         if not m:
             raise SystemExit(f"{old} is not an X, F or Fix number; name the new ID with --to")
         new = free_id(m.group(1))
+    else:
+        check_new_id(new)
     target = ROOT / "rows" / new
     if target.exists():
         raise SystemExit(f"rows/{new}/ already exists")
@@ -128,8 +143,7 @@ def renumber(old: str, new: str | None) -> None:
         text = path.read_text(encoding="utf-8")
         if word.search(text):
             path.write_text(word.sub(new, text), encoding="utf-8")
-    print(f"moved rows/{old}/ to rows/{new}/. If main has its own rows/{old}/, restore it with "
-          f"`git checkout origin/main -- rows/{old}`. Rename {old} anywhere else you used it.")
+    print(f"moved rows/{old}/ to rows/{new}/. Commit, then merge main. Rename {old} anywhere else you used it.")
 
 
 def still_cited(files: list[Path]) -> dict[str, list[str]]:
@@ -149,12 +163,14 @@ def still_cited(files: list[Path]) -> dict[str, list[str]]:
             texts[reader] = (ROOT / reader).read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
+    linked = {reader: {posixpath.normpath(posixpath.join(posixpath.dirname(reader), m.group(2).partition("#")[0]))
+                       for m in tracker.LINK.finditer(text)} for reader, text in texts.items()}
     out: dict[str, list[str]] = {}
     for f in files:
         rel = f.relative_to(ROOT).as_posix()
         pattern = citation_pattern(rel)
         for reader, text in texts.items():
-            if pattern.search(text):
+            if pattern.search(text) or rel in linked[reader]:
                 out.setdefault(rel, []).append(reader)
     return out
 
@@ -243,8 +259,10 @@ def close_row(row_id: str, prs: str, date: str, dry_run: bool, force: bool = Fal
     fields = {"completed": [date], "row": [row_id], "title": [tracker.LINK_TEXT.sub(r"\1", row.get("title"))],
               "prs": [prs or "none"], "commit": [head]}
     record = folder / f"{date}-{row_id}.md"
-    if record.exists():
-        raise SystemExit(f"{record.relative_to(ROOT)} already exists")
+    count = 1
+    while record.exists():  # a reopened row that closes again the same day
+        count += 1
+        record = folder / f"{date}-{row_id}_{count}.md"
     text = tracker.move_links("\n".join(body), "", "archive/closed")
     record.write_text(tracker.dump(fields, text), encoding="utf-8")
 
@@ -265,22 +283,23 @@ def main(argv: list[str] | None = None) -> int:
     n = sub.add_parser("new-row", help="open a row")
     n.add_argument("row_id", help="X, F or Fix for the next free number, or a full ID")
     n.add_argument("--title", required=True)
+    n.add_argument("--owner", required=True, help="the thread or agent that claims it, or none")
     r = sub.add_parser("renumber", help="move a row whose number another PR took first")
     r.add_argument("row_id")
     r.add_argument("--to", help="the new ID (default: the next free number)")
     c = sub.add_parser("close-row", help="close a finished row")
     c.add_argument("row_id")
     c.add_argument("--prs", default="", help='cleverly-tmle PRs, for example "#580, #585"')
-    c.add_argument("--date", default=str(dt.date.today()))
+    c.add_argument("--date", default=dt.date.today(), type=dt.date.fromisoformat)
     c.add_argument("--dry-run", action="store_true")
     c.add_argument("--force", action="store_true", help="delete files that other files still name")
     args = parser.parse_args(argv)
     if args.command == "new-row":
-        new_row(args.row_id, args.title)
+        new_row(args.row_id, args.title, args.owner)
     elif args.command == "renumber":
         renumber(args.row_id, args.to)
     else:
-        close_row(args.row_id, args.prs, args.date, args.dry_run, args.force)
+        close_row(args.row_id, args.prs, str(args.date), args.dry_run, args.force)
     return 0
 
 

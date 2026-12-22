@@ -13,11 +13,15 @@ is generated, never edited:
 | a row's status, owner, next step or log | `rows/<ID>/row.md` |
 | a batch's owner or status | `handoffs/batches/<letter>.md` |
 | a Study queue item | `queue/<n>.md` |
-| open a row with a new number | `python tools/plans.py new-row X --title "..."` |
+| open a row with a new number | `python tools/plans.py new-row X --title "..." --owner "..."` |
 | close a row | `python tools/plans.py close-row <ID>` |
 
 [Row files](guide/process.md#row-files) has the rules. This page holds only Eric's priorities. It
 changes when he changes them, not when a row moves.
+
+**A branch from before 2026-12-22 conflicts on this page once.** Keep `main`'s `TRACKER.md`,
+`handoffs/batches.md`, `archive/INDEX.md` and `archive/tracker-history.md`, and make your change in the
+file the table names.
 
 ## Priority
 
@@ -31,6 +35,12 @@ Independent rows can proceed in parallel. Keep X151's existing assignment and st
 S1 rows come first, then S2, then the S3 and S4 rows outside a batch, then the batches of
 [handoffs/batches.md](handoffs/batches.md) in letter order. `python tools/tracker.py --free` applies
 this order.
+
+Confirm each finding against current main before changing anything. Close each row with its
+verification evidence and merged change, or document the existing fix and its regression check. The
+original audit remains read-only on the library. Additional confirmed findings from
+[the ongoing review](https://github.com/esbraun/cleverly-beta-plans/pull/1731) take new rows after
+checking for duplicate causes. Keep existing row numbers and EFA IDs stable.
 
 ### Adversarial audit (Eric, 2026-12-06, first priority)
 
@@ -74,7 +84,7 @@ takes the audit's 100k x 100 evidence for its chokepoints as it is filed (audit 
 confirms the 1M x 500 diagnoses, and writes a comparison plan under the scaling review procedure. Findings and clean passes:
 [external-review/scaling-review-2026-12-03/](external-review/scaling-review-2026-12-03/README.md).
 
-Order: X138, X137, X140.
+The `scaling:` line of a row gives its rank.
 
 ### Features after the fixes (Eric, 2026-11-05, updated 2026-11-11)
 
@@ -84,7 +94,7 @@ performance evaluation, and applied economics. Reach (0 to 4, counts twice), def
 published number jumps the queue; a missing comparator never lowers a score; readiness and cost
 order rows within a tier only.
 
-Order: X11's remaining parts, then X133. X144 waits for new rows to reopen. On demand, when a user or a
+The `feature:` line of a row gives its rank. On demand, when a user or a
 higher row needs one: X10, X28, X36, X50 to X53, X55, X57, X58, X60 to X66, X7 comparator and follow-ups, X78, X82 remaining parts, X85, X87, X92 remaining requests, X95, X98, X105.
 
 ### Proposed, waiting for new rows to reopen
