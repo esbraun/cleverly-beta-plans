@@ -85,7 +85,7 @@ def free_id(kind: str) -> str:
 
 
 def check_new_id(row_id: str) -> None:
-    if not re.fullmatch(r"(?:X|F|Fix-|[A-Z]+-?)\d[\w.]*", row_id):
+    if not plans_check.ROW_ID.fullmatch(row_id):
         raise SystemExit(f"{row_id!r} is not a row ID: use X, F or Fix for the next free number, or an ID "
                          "like X313, Fix-22 or RELEASE-0.2.13")
     if (ROOT / "rows" / row_id / "row.md").exists() or row_id in ids_on_main() - {r[1] for r in tracker.closed(ROOT)}:
@@ -121,9 +121,9 @@ def new_row(row_id: str, title: str, owner: str) -> None:
 
 def renumber(old: str, new: str | None) -> None:
     """Move ``rows/<old>/`` to a free ID and rename the ID inside its files."""
-    if (ROOT / git("rev-parse", "--git-path", "MERGE_HEAD")).exists():
-        raise SystemExit("a merge is in progress and rows/" + old + "/ may mix two rows. Run `git merge --abort`, "
-                         "then renumber, commit, and merge main again")
+    if (ROOT / git("rev-parse", "--git-path", "MERGE_HEAD")).exists() or git("ls-files", "-u", "--", f"rows/{old}"):
+        raise SystemExit("a merge or rebase is in progress and rows/" + old + "/ may mix two rows. Run "
+                         "`git merge --abort` (or `git rebase --abort`), then renumber, commit, and merge main again")
     source = ROOT / "rows" / old
     if not source.is_dir():
         raise SystemExit(f"rows/{old}/ does not exist")
@@ -134,6 +134,8 @@ def renumber(old: str, new: str | None) -> None:
         new = free_id(m.group(1))
     else:
         check_new_id(new)
+        if new in {r[1] for r in tracker.closed(ROOT)}:
+            raise SystemExit(f"{new} belongs to a closed row")
     target = ROOT / "rows" / new
     if target.exists():
         raise SystemExit(f"rows/{new}/ already exists")

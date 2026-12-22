@@ -80,7 +80,8 @@ HANDOFF_ROLES = {"TEMPLATE", "batches", "queue", "research", "coordinator", "rel
 
 #: A table row about a row, queue item or batch. TRACKER.md and handoffs/batches.md hold none, or
 #: PRs on different rows would collide there again.
-STATE_LINE = re.compile(r"^\|\s*(?:-|S?\d+(?:\.\d+)?[a-z]?|[A-Z]|X\d+.*?)\s*\||^[-*] \d{4}-\d\d-\d\d|^Next free:|^[<=>]{7}")
+STATE_LINE = re.compile(r"^\|\s*(?:-|S?\d+(?:\.\d+)?[a-z]?|[A-Z]|(?:X|F|Fix-)\d+.*?)\s*\||^[-*] \d{4}-\d\d-\d\d|^Next free:|^[<=>]{7}")
+ROW_ID = re.compile(r"(?:X|F|Fix-|[A-Z]+-?)\d[\w.]*")
 #: archive/INDEX.md is frozen: a later close writes its own file in archive/closed/.
 FROZEN_INDEX_ROWS = 212
 
@@ -227,7 +228,7 @@ def check_folders(root: Path, files: list[str], open_ids: set[str]) -> list[Find
     for row in sorted(row_dirs):
         if row not in open_ids:
             findings.append(Finding(f"rows/{row}/", "has no row.md, so the row is not open; open it with "
-                                                    f"`python tools/plans.py new-row {row} --title ...`, or "
+                                                    f"`python tools/plans.py new-row {row} --title ... --owner ...`, or "
                                                     "delete the folder if the row closed"))
     for f in files:
         if f.startswith("rows/") and f.count("/") == 1:
@@ -275,6 +276,8 @@ def check_tracker(root: Path) -> list[Finding]:
         findings += [Finding(record.path, p) for p in record.problems]
     recent = {c.get("row") for c in tracker.load(root, "archive/closed/*.md", tracker.CLOSED_KEYS)}
     for r in rows:
+        if not ROW_ID.fullmatch(r.id):
+            findings.append(Finding(r.path, f"{r.id!r} is not a row ID; name the folder X313, F44, Fix-22 or RELEASE-0.2.13"))
         if FINISHED.match(r.get("status")):
             findings.append(Finding(r.path, f"reads finished; close it with `python tools/plans.py close-row {r.id}`"))
         if not re.fullmatch(r"(S[1-4](\.\d+)?)?", r.get("priority")):

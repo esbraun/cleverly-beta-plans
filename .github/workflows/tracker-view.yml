@@ -5,12 +5,12 @@ name: tracker-view
 # rebuilt from the row files each time. Nothing generated is committed to main, where every pull
 # request would conflict on it.
 
+# No `paths:` filter: GitHub reads only the first 300 changed files, and a study merge has more.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-# No `paths:` filter: GitHub reads only the first 300 changed files, and a study merge has more.
 permissions:
   contents: write
 

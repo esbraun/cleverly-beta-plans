@@ -136,7 +136,7 @@ class Views(Repo):
             {"area": ["a"], "rows": ["X13"], "shared": ["none"], "owner": ["none"], "status": ["free"]}))
         self.assertEqual(tracker.render_free(self.root).splitlines()[2:], [
             "- S3: X2 two (found late)", "- S3: X1 one", "- Batch C (a): X13",
-            "- By the ranked tables: X10 ten (queued, waits for Eric)"])
+            "- By the ranked tables: X10 ten (queued, waits for Eric) Next: go"])
 
     def test_move_links_round_trip(self) -> None:
         text = "[a](rows/X1/scope.md#x) [b](external-review/r.md) [c](https://e.org/x) [d](#y)"
@@ -172,6 +172,10 @@ class Views(Repo):
         self.assertIn("X2 reopened", self.read("rows/X2/row.md"))
         self.assertEqual([r[1] for r in tracker.closed(self.root)], ["X2", "X2", "X320"])
 
+    def test_renumber_refuses_a_closed_number(self) -> None:
+        with self.assertRaisesRegex(SystemExit, "closed row"):
+            plans.renumber("X1", "X320")
+
     def test_odd_ids_are_refused(self) -> None:
         for bad in ("x9", "X 9", "../X9", "X1"):
             with self.assertRaises(SystemExit):
@@ -196,7 +200,7 @@ class Checker(Repo):
     def test_old_style_edits_are_refused(self) -> None:
         for line in ("| 190 | X207 title | s | o | n |", "- 2026-12-22: X207 claimed.",
                      "| 84 | X6 / boot | b | c | d | e | queued |", "| S1.5 | X207 | a |",
-                     "| X313 | t |", "Next free: **X9**.", "* 2026-12-22: X1 done", "<<<<<<< HEAD"):
+                     "| X313 | t |", "| Fix-22 | t |", "Next free: **X9**.", "* 2026-12-22: X1 done", "<<<<<<< HEAD"):
             self.write("TRACKER.md", f"# Tracker\n\n{line}\n")
             self.assertIn("rows/<ID>/row.md", self.messages(), line)
         self.write("TRACKER.md", "# Tracker\n")

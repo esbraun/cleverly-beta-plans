@@ -103,7 +103,7 @@ def pre_write() -> int:
         reason = "rows/ holds one folder per open row, rows/<ID>/, and no loose files"
     elif parts[0] == "rows" and parts[1] not in open_ids:
         reason = (f"rows/{parts[1]}/ has no row.md, so it is not an open row; open it with "
-                  f"`python tools/plans.py new-row {parts[1]} --title ...` first")
+                  f"`python tools/plans.py new-row {parts[1]} --title ... --owner ...` first")
     elif parts[0] not in plans_check.ROOT_DIRS and not (ROOT / parts[0]).exists():
         finding = plans_check.root_name_allowed(parts[0] + "/", open_ids, dt.date.today())
         reason = finding.message if finding else None

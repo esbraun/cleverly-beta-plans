@@ -12,8 +12,7 @@ Batches that share a file, by their scopes, merge in letter order, and the later
 earlier one's branch: `_support_rows.py` and `support_dispositions.py` C, K, L; `_support.py` and
 `inference/results.py` B, I, J; `study.py` D, E, J; `assessment.py` B, E, J; `methods.py` E, G;
 `ctmle.py` and `crossfit.py` E, H; `causal_data.py` and `survival/engine.py` D, H;
-`dose_response.py` B, H; `tmle.py` D, G; `estimators/base.py` A, I. A, B, D and F share none with
-each other, so they can start together.
+`dose_response.py` B, H; `tmle.py` D, G; `estimators/base.py` A, I.
 
 A row that may change a fitted result, a label's rule or a statistical rule stays outside the
 batches and goes before them. Claim it in `rows/<ID>/row.md`.

@@ -276,6 +276,14 @@ def free_line(r: Record) -> str:
     return text if re.fullmatch(r"S[1-4] \S+ (fix|docs) queued", status) else f"{text} ({status})"
 
 
+def table_rank(r: Record) -> tuple:
+    """Where the row stands in the fix table, then the scaling table, then the features."""
+    for place, key in enumerate(RANKED):
+        if r.get(key):
+            return (place, natural(cells(r.get(key))[0]))
+    return (len(RANKED), natural(r.id))
+
+
 def render_free(root: Path = ROOT) -> str:
     """What can be claimed now, in the order TRACKER.md's priority section sets."""
     found, groups = rows(root), batches(root)
@@ -289,7 +297,8 @@ def render_free(root: Path = ROOT) -> str:
         out += [f"- {level}: {free_line(r)}" for r in here]
     out += [f"- Batch {b.id} ({b.get('area')}): {b.get('rows')}" for b in groups
             if b.get("owner") == "none" and b.get("status") == "free"]
-    out += [f"- By the ranked tables: {free_line(r)}" for r in free if not r.get("priority")]
+    out += [f"- By the ranked tables: {free_line(r)} Next: {r.get('next')}"
+            for r in sorted(free, key=table_rank) if not r.get("priority")]
     return "\n".join(out) + "\n"
 
 
@@ -319,7 +328,7 @@ def render(root: Path = ROOT, only: set[str] | None = None) -> str:
     if only is None:
         ids = next_ids(root)
         out += ["## IDs", "", "Next free: " + ", ".join(f"**{i}**" for i in ids.values())
-                + f", queue **{next_queue(root)}**. `python tools/plans.py new-row X --title \"...\"` takes one.", ""]
+                + f", queue **{next_queue(root)}**. `python tools/plans.py new-row X --title \"...\" --owner \"...\"` takes one.", ""]
         if len(lines) > RECENT_LOG:
             lines = [f"The newest {RECENT_LOG} of {len(lines)} lines; the rest are in the row files.", ""] + lines[-RECENT_LOG:]
     out += ["## Log", "", *lines]

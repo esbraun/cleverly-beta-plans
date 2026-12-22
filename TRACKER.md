@@ -94,7 +94,7 @@ performance evaluation, and applied economics. Reach (0 to 4, counts twice), def
 published number jumps the queue; a missing comparator never lowers a score; readiness and cost
 order rows within a tier only.
 
-The `feature:` line of a row gives its rank. On demand, when a user or a
+The `feature:` line of a row gives its rank. X144 waits for new rows to reopen. On demand, when a user or a
 higher row needs one: X10, X28, X36, X50 to X53, X55, X57, X58, X60 to X66, X7 comparator and follow-ups, X78, X82 remaining parts, X85, X87, X92 remaining requests, X95, X98, X105.
 
 ### Proposed, waiting for new rows to reopen
