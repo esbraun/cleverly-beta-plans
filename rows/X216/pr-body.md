@@ -16,6 +16,8 @@ On the base, 17 public cases exposed nine incorrect labels and eight stale limit
 
 The separate support, shift, sweep, plotting, band, serialization and tier checks passed 2,691 tests. Ruff lint and formatting, mypy, prose, docs impact and the strict nox docs build passed. Both identity constructor examples ran after the review correction.
 
+The Windows fast suite at 8c56abdf06c had 81,727 passes, 2,827 skips, 11 expected failures and one failure. The T21 page listed seven limitations while the grid required eight. Restoring the targeting limitation and naming the oracle SE ratio brought both pages into agreement with the grid. The two studies' method-evidence tests then passed (125 passed, 21 skipped). The count test and thresholds are unchanged.
+
 ## Study classification
 
 The studies `shift-policies`, `point-shift-learned-density`, `mtp-density-tails` and `policy-point-mtp` are unaffected. The calculations, inputs and verdicts stay unchanged. The uncapped wrong-policy control reads the estimates and standard errors. It supplies no interval license. The learned primary study used 1,200 draws for means and contrasts, and the 19,600-draw checks covered contrasts only. No additional support is claimed, no evidence artifact changed and no rerun is indicated.

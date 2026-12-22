@@ -2,13 +2,19 @@
 
 ## Current state
 
-State: Implementation and integration verified. Windows fast suite started 22:04 Pacific on the clean pushed head after X207 exited.
-Branches: TMLE `audit/x216` @ 8c56abdf06c pushed. Plans audit/x216.
+State: The sole local failure is resolved. Main push and full CI passed after #1249. The repaired base merged cleanly at 62ae6e3fb06.
+Branches: TMLE `audit/x216` @ 62ae6e3fb06 pushed. Plans audit/x216.
 Open PRs: No library PR.
-Running jobs: Windows session 30446, shell PID 27656, pytest PID 9780. Private TEMP, TMP and PYTEST_DEBUG_TEMPROOT under $HOME/x216-fast-tmp. See handoffs/X216.md. No studies.
+Running jobs: Local targeted tests and docs checks after sync, in .venv/x216-integration and .venv/x216-check. No studies.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees. Private temporary root $HOME/x216-fast-tmp on suite start.
 Open decisions: None pending Eric.
-Next step: Verify local tests. Check session 30446 and .venv/x216-fast.exit before opening the PR.
+Next step: Verify the combined tests and docs. Refresh the PR body and docs impact before opening the library PR.
+
+## Local fast gate
+
+The Windows fast suite at 8c56abdf06c had 81,727 passes, 2,827 skips, 11 expected failures and one failure. The T21 page listed seven limitations while the grid required eight. Restoring the targeting limitation and naming the oracle SE ratio brought both pages into agreement with the grid. The two studies' method-evidence tests then passed (125 passed, 21 skipped). The count test and thresholds are unchanged.
+
+Windows .venv/Scripts/python.exe -m pytest -q -n auto --dist loadgroup --tb=short -rfE with four workers took 18,660.79 s. See .venv/x216-fast.log. The count failure reproduced before the correction. Retested test_method_evidence.py -k "shift-policies or point-shift-learned-density". See claims-review.md and evidence-fix-review.md.
 
 ## Integrated verification
 
