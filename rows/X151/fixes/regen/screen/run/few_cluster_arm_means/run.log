@@ -1,0 +1,3 @@
++ tests.canonical.few_cluster_arm_means.regenerate --output /tmp/claude-0/x151-rerun/few_cluster_arm_means/out --jobs 4
+run scratch: /root/.cache/cleverly/runs/few-cluster-arm-means/daa9c1ce3ec2
+regenerating the clustered interval floor of the arm means: 3000 x n=200
