@@ -29,6 +29,10 @@ X151 closes with these seen and not fixed. Read them on this row's fresh draws; 
 - X151-F15, F16 and F17 (ATT just above the floor on mixture laws, steep tails, cells at the floor)
   were accepted by Eric as limits. Library roadmap F44 states them.
 
+- The rerun of `few_cluster_point_estimands` waits for a fix that narrows clustered intervals at 9 to
+  20 clusters. Check whether this row's rule does, with the projection in
+  `../X151/fixes/regen/screen/plan.md`, section 0.
+
 ## First step
 
 Derive a degrees-of-freedom rule that is continuous across the floor for clustered fits, and plan its

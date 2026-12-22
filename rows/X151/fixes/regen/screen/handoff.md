@@ -4,12 +4,12 @@ State 2026-12-22 15:45Z:
 
 - C is cleverly-tmle `4940e26b` (#1257, X151's library PR). Run list: its `reruns-pending.md`, 18
   studies, about 1,350 core-h (`plan.md` section 0).
-- `drtmle_stratified` is out and `few_cluster_point_estimands` (brief G) is on hold for Eric's answer;
-  `plan.md` section 0 says why. The other 16 studies, about 400 core-h, launch now.
+- `drtmle_stratified` is out and `few_cluster_point_estimands` (brief G) is on hold (the
+  coordinator's call, 2026-12-22); `plan.md` section 0 has the forecast and the trigger. The other 16 studies, about 400 core-h, launch now.
 - Both briefs are written: `brief-rerun-gcp.md` (few-cluster-point-estimands, 15 Spot VMs in five waves,
   about USD 15-20) and `brief-rerun-cloud.md` (runners H1 to H4, and the laptop's Docker rows).
   Scripts in `rerun/`, reviews in `review-3.md`.
-- Next: the coordinator starts H1 to H4 and the laptop queue; brief G only on Eric's yes. Results land on cleverly-tmle branches `claude/x151-rerun-<directory>`, checkpoints on plans
+- Next: the coordinator starts H1 to H4 and the laptop queue; brief G waits for its trigger. Results land on cleverly-tmle branches `claude/x151-rerun-<directory>`, checkpoints on plans
   branches of the same name. This thread reads them and hands registration to X151-F5's owner.
 - Everything below is history of the replay screen, kept for its findings.
 
