@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: The coarse-grid witness failed on the integrated base as expected. Diagnostics and documentation pushed. Support logic and tests in progress.
-- Branches: Library `audit/x218` @ 784b6ea1f54 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
+- State: Implementation and replay witnesses pushed. Independent statistical review clear. Density tests reported a failure under investigation.
+- Branches: Library `audit/x218` @ 3eb5db44fb5 pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Local pytest -q -n 0 tests/unit/test_density{,_bins_consistency,_reconstruction,_projection}.py on ac082688fa2, .venv/x218-density.log and .exit. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Verify grid and replay labels. Merge after X216.
+- Next step: Diagnose density test failure. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
