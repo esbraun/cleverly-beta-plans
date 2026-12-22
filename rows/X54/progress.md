@@ -1,6 +1,6 @@
 # X54 progress
 
-## Current state (2026-12-21 late, thread "Redesign X54 S-l2 and S-l3 studies")
+## Current state (2026-12-22, thread "Redesign X54 S-l2 and S-l3 studies")
 
 - Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). Open: S-l2 and S-l3.
 - Plan rev 7.3: sequential looks (5.8), budgets S-l2 1,770 and S-l3 3,200 CPU-h, and the step-6
@@ -15,15 +15,17 @@
   fixed (R1 composition through the package's builder, R3, R4, R5, n-a, n-b; R2 declared). The
   re-review cleared the pilot once R1 was fixed with its test, which it is.
 - Timing (5.6): pilots now; declaration and property runs after X187, X151 F5 0.2.12 and X238.
-- Pilot brief `pilot-l23-brief.md`: eight Sonnet runners (A to C S-l2, D to H S-l3), about
-  120 + 180-250 CPU-h, raw outputs on plans branches `claude/x54-l23-pilot-<letter>` (not
-  merged). Asked the coordinator for the runners.
-- Sequential looks written (cleverly-tmle `912b6e6d`): `few_cluster_sequential.py` (boundaries,
-  final z 2.583 by grid integration against the plan's 2.584, components, imputation, lock) and
-  `few_cluster_longitudinal_looks.py` (`run_key`: per-look blocks, atomic state); test 18 (a)-(e)
-  in `tests/unit/test_few_cluster_sequential.py`. Still to write, from the pilot: the property
-  shard CLI (packing by pilot timings, licensing input), the pilot-reading design test, and the
-  delta-method clause rule in `PROPERTY_RULES` with the record test.
+- **Pilots relaunched** (plan rev 7.4, 5.9 "Weight bounds"): the first launch at `109b7231` ran the
+  estimated mechanism at a 1e-8 bound; it now takes `"auto"` as S-l1 does. Eight Sonnet runners
+  (A to C S-l2, D to H S-l3) follow `pilot-l23-brief.md` at `79506eda`; outputs in
+  `diag/l23-pilot-auto/` on unmerged plans branches `claude/x54-l23-pilot-<letter>`. The old
+  `diag/l23-pilot/` there serves only to check that known cells repeat.
+- Code on cleverly-tmle `claude/x54-l23-code` (`79506eda`): `few_cluster_sequential.py` (looks),
+  `few_cluster_longitudinal_looks.py` (per-key driver and property shard command, resumable from
+  pushed slices), `few_cluster_longitudinal_pilot.py` (pilot reading: compact, licensing, adverse
+  removal, follow bounds, primary, sizing; no unit tests yet).
+- Next: tests of the pilot reading; verdict replay from the committed moments; Opus review of the
+  property-run code; read the pilots; declare; property brief.
 - Open decisions: none.
 
 One dated entry per step, newest last.
@@ -126,3 +128,4 @@ One dated entry per step, newest last.
 - 2026-12-21 late: step 6 done (`109b7231`); design review of the pilots and its re-review remediated (`design-review-l23.md`); plan rev 7.3 adds 5.9. S-l3 now covers the two continuous designs (`msm=` composes with a node `Shift`). Pilot brief next.
 - 2026-12-21 late: pilot runner brief written (`pilot-l23-brief.md`; CLI smoke on both studies passed, rates measured S-l2 about 1.2x and S-l3 about 0.7x the planning rates); coordinator asked for eight runners.
 - 2026-12-21 late: sequential rule and per-key driver with test 18 (a)-(e) (`912b6e6d`); the property CLI and design test wait for the pilot outputs.
+- 2026-12-22: first 55 pilot keys read; estimated mechanism's weight bound wrong (1e-8), changed to `"auto"` after an Opus review (`design-review-l23.md`, review 3); plan rev 7.4; pilots restarted at `79506eda`.

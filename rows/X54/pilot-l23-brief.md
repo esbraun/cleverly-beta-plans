@@ -1,5 +1,10 @@
 # Runner brief: X54 (l) S-l2 and S-l3 pilots (stream `pilot`, 400 draws)
 
+**Relaunch, 2026-12-22 (plan rev 7.4).** The first launch, at `109b7231`, ran the estimated
+mechanism at the wrong weight bound. Stop it and start over at `79506eda`, in the new output
+directory `l23-pilot-auto` and a new scratch directory. Never copy or resume anything from the old
+ones. A runner that ran the first launch follows "Switching from the first launch" below.
+
 Run-only. Do not change code, seeds, thresholds, tests or outputs, and do not rerun to change a
 result. Report to the X54 row thread ("Redesign X54 S-l2 and S-l3 studies") when done or blocked.
 
@@ -28,7 +33,7 @@ that many at a time.
 
 ```bash
 git clone https://github.com/esbraun/cleverly-tmle && cd cleverly-tmle
-git checkout 109b7231   # branch claude/x54-l23-code
+git checkout 79506eda   # branch claude/x54-l23-code
 uv sync --extra dev
 git clone https://github.com/esbraun/cleverly-beta-plans ../plans
 cd ../plans && git checkout -B claude/x54-l23-pilot-<letter> origin/main && cd ../cleverly-tmle
@@ -36,10 +41,21 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.
 # MODULE, OF and SHARDS from the table, e.g. for runner D:
 MODULE=few_cluster_longitudinal_msm; OF=60; SHARDS="0 1 2 3 4 5 6 7 8 9 10 11"
 STUDY=$([ "$MODULE" = few_cluster_longitudinal_msm ] && echo s-l3 || echo s-l2)
-OUT=$(cd .. && pwd)/plans/rows/X54/diag/l23-pilot/$STUDY
-SCRATCH=$HOME/x54-l23-scratch   # per-draw rows; never committed
+OUT=$(cd .. && pwd)/plans/rows/X54/diag/l23-pilot-auto/$STUDY
+SCRATCH=$HOME/x54-l23-scratch-auto   # per-draw rows; never committed
 export MODULE OF OUT SCRATCH
 ```
+
+## Switching from the first launch
+
+1. Stop the processes of your own first launch (the `xargs` and its Python children), by their ids.
+2. Push the keys that are finished under `l23-pilot`, once. The row thread compares their known
+   mechanism cells with the new run. Do not add to them.
+3. Delete `$HOME/x54-l23-scratch`. In cleverly-tmle, `git fetch origin claude/x54-l23-code` and
+   `git checkout 79506eda`, then `rm -rf logs`.
+4. Set the variables again from the Setup block (the new `OUT` and `SCRATCH`) and run as below.
+   The first finished `key.csv` must show `g_bounds` `auto` on every `estimated` row and
+   `(1e-08, 1.0)` on every `known` row. If not, stop and report.
 
 ## Run
 
@@ -50,9 +66,11 @@ for s in $SHARDS; do echo $s; done | xargs -P 4 -I{} sh -c \
      --shard {} --shards $OF --output "$OUT" --scratch "$SCRATCH" > logs/shard-{}.log 2>&1'
 ```
 
-Start it in the background (`nohup ... &`). Then keep the session active for the whole run with
-a foreground loop: `sleep 240`, check the logs and the count of `done` files, repeat. Never end
-the turn while the run is going. Cloud machines restart when a session sits idle, and a restart
+Start it in the background (`nohup ... &`) and keep its process id. Then keep the session active
+for the whole run with `tools/wait_run.py` of the plans clone, one blocking call of up to 50
+minutes at a time (its docstring gives the arguments; pass the push below as `--checkpoint-cmd`).
+If that is refused or the machine pauses, use 9-minute calls. Never end the turn while the run is
+going. Cloud machines restart when a session sits idle, and a restart
 kills background jobs.
 
 ## Checkpoints and resume
@@ -63,7 +81,7 @@ kills background jobs.
   command again and it resumes.
 - Push finished keys at least hourly and at the end. Parquet files are git-ignored in plans, so
   add with `-f`:
-  `cd ../plans && git add -f rows/X54/diag/l23-pilot && git commit -m "X54 (l) S-l2/S-l3 pilot: runner <letter> checkpoint" && git push -u origin claude/x54-l23-pilot-<letter>`.
+  `cd ../plans && git add -f rows/X54/diag/l23-pilot-auto && git commit -m "X54 (l) S-l2/S-l3 pilot: runner <letter> checkpoint" && git push -u origin claude/x54-l23-pilot-<letter>`.
   Do not open a PR. These raw outputs (about 2 MB a key) stay on the runner branches, and the row
   thread reads them from there.
 
