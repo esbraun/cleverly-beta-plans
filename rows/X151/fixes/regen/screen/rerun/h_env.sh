@@ -15,6 +15,14 @@ case $DIR in
   *) [ -n "$SLUG" ] || { echo "$DIR has no slug: stop and report"; exit 1; }
      CK=${RUNS:-$HOME/.cache/cleverly/runs}/$SLUG ;;
 esac
+# The shared driver form copies nothing into the study directory, so h_finish.sh does.
+SHARED= FLAGS=
+case $DIR in
+  multi_arm_tmle3) SHARED=1 FLAGS=--skip-reference ;;      # reuses its committed R rows
+  omitted_variable_bound_plugin) SHARED=1 FLAGS=--keep-cache ;;   # so a restart during x26 reuses the study
+  tmle_mar_arm_indexed_cvtmle) SHARED=1 ;;
+esac
+X26=tests/diagnostics/x26_crossfit_bias                    # reruns with omitted_variable_bound_plugin
 export UV_PROJECT_ENVIRONMENT=${VENV:-/tmp/claude-0/x151-rerun/venv}
 PY=$UV_PROJECT_ENVIRONMENT/bin/python
 export PYTHONPATH=$R/src:$R

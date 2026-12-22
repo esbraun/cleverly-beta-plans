@@ -30,6 +30,27 @@ classification of this run is `rows/X151/fixes/regen/screen/rerun-rule-scope.md`
   (spot compute, frozen environment, streaming and resume, resume smoke, R references, design
   review, registration by owners) still holds, with the smaller scope.
 
+**Fixed 2026-12-22.** C is `4940e26bc9fcdb626c9f03544899c95fdf31a680` (cleverly-tmle #1257). The run list is its `reruns-pending.md`: the 14
+red-key studies, `two_phase_tmle`, `ltmle_few_cluster`, `multi_arm_tmle3` and
+`omitted_variable_bound_plugin` (with the `x26_crossfit_bias` diagnostic), about 1,350 core-h. The
+X151 F1-only LTMLE studies stand.
+
+- The strict expected failures in the arm-means and stacked design tests need a new witness draw. The
+  draw is read by the tests alone, so it does not hold the run; X151-F5 picks it at registration.
+- X313 (a softer degrees-of-freedom rule at the count floor) may later move the clustered studies.
+  The run does not wait for it: X313 is S3 with no owner and no derivation yet, and the rerun rule
+  asks its own PR to classify these studies.
+
+**`drtmle_stratified` is out** (final review, 2026-12-22). The change does not fix it: see the brief.
+X151 moves its ledger row to `recorded-before.md`, with its red owned as today.
+
+**The largest study is on hold.** `few_cluster_point_estimands` is 901 of the 1,350 core-h. Projecting
+its committed 99% upper ends by the new over old standard error (2 or 3 refitted draws a cell, a
+sample of laws and counts, 60 keys) turns 1,386 red cells into 266, but a key passes only when all its
+cells do: 17 of 60 keys would clear, and 31 of the other 43 stay above 1.25 against a bound of 1.20. The held
+forecast draws give the same share, 16 of 56. The study would come back red, and a later fix for
+the remaining keys would need it again. These are rescalings, not a rerun.
+
 ## 1. Decisions
 
 - **Eric 2026-12-20 21:56Z (card), "Replay check only".** Studies leave the re-run only if their
