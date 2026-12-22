@@ -4,7 +4,7 @@ priority: S1
 title: [Restrict case-control ratio support by reported target](scope.md)
 status: S1 EFA-057 verification
 owner: audit/x240
-next: Run the witnesses and targeted checks when a GCP slot opens.
+next: Run the witnesses and targeted checks on the active GCP wave.
 ---
 
 ## Log
