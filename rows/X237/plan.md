@@ -149,8 +149,8 @@ this at 1,000, 4,000 and 8,000 rows, and the row's limits name 8,000 as the larg
 
 **The nuisance standard.** The rule is a condition of the estimator's theorem, which
 [the standard](../../guide/science.md#the-nuisance-standard) allows: the dimension of the class. It
-reads the class, its fixed basis and a declared width, no penalty, coefficient or performance. A lasso with 250 columns reads experimental even though the
-sparse pilot covers .952, and the reason says that the count is of columns offered, not selected.
+reads the class, its fixed basis and a declared width, and no penalty, coefficient or performance. A
+lasso with 250 columns reads experimental even though the sparse pilot covers .952, and the reason says that the count is of columns offered, not selected.
 
 **Linear-remainder check.** Not applicable: no estimator or interval changes.
 
