@@ -23,6 +23,10 @@ case $DIR in
       && drive tests.studies.few_cluster_confirm summarize --output "$O"; rc=$? ;;
   *)                              # a declared run refuses a used --output; the checkpoints are in CK
     rm -rf "$O"; mkdir -p "$O"
-    drive $M --output "$O" --jobs "$JOBS"; rc=$? ;;
+    drive $M --output "$O" --jobs "$JOBS" $FLAGS; rc=$?
+    if [ "$DIR" = omitted_variable_bound_plugin ] && [ -f "$O/manifest.json" ]; then
+      rm -rf "$W/x26"; mkdir -p "$W/x26"
+      drive tests.diagnostics.x26_crossfit_bias.run --output "$W/x26" --jobs "$JOBS" || rc=26
+    fi ;;
 esac
 echo $rc > "$DONE"

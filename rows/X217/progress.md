@@ -2,16 +2,19 @@
 
 ## Current state
 
-- State. Evidence checks finished successfully. The Windows fast suite remains active on the reviewed commit.
-- Branches. Code `audit/x217` @ d0b4feaac9c. Plans audit/x217.
+- State. Stopped the Windows suite and reproduced seven scratch refusals. Full CI uses external scratch on the integrated head.
+- Branches. Library `audit/x217` @ 7c274e0354b, merged main 4940e26bc9f. Plans audit/x217.
 - Open library PRs. None.
-- Running jobs. Local session 97058 PID 18104 running pytest PID 15240, output .venv/x217-fast.log. See handoffs/X217.md. No studies.
+- Running jobs. GitHub Actions ci full 51098234903 on audit/x217 at 7c274e0354b. No studies.
 - Scratch: Local worktrees cleverly-beta-plans-x217 and cleverly-tmle-x217.
 - Open decisions. None pending.
-- Next step. Monitor fast suite.
+- Next step. Monitor 51098234903.
 
 ## Verification
 
+Stopped local session 97058 at 44% by request. Seven failure markers matched seven timestamped test directories. Reproduced all seven in 8.61 s with --basetemp .venv/x217-repro-inrepo. The guards at tests/canonical/declared_run.py:81 and continuous_survival_concrete/run_phase.py:371 require external scratch. Four longitudinal shard checks passed with the same base length outside the checkout. Both shard modules exercise byte-identical merge and gap/overlap/incomplete refusal. The longitudinal module also checks smoke refusal and machine warnings. The carry against another manifest and all 53 witnesses passed with an external base on 7c274e0354b in 4.49 s. Use full CI for the remaining two early-interval shard checks. No guard or test changed.
+
+The merge preserved the X151 recorded-before notice and the corrected scope. Repeat implementation and claim review clear in sync-review.md. Docs impact passed again with the draft body.
 pytest -q -n 0 on test_method_evidence, test_documentation_links, test_documentation_prose, test_option_outcome_by_arm_design and test_option_outcome_by_arm_witness exited 0. 21462 passed, 2751 skipped and 15 warnings. Final grid wording also passed its separate checks.
 Verified session 97058 started the scoped Windows fast gate on a clean, pushed d0b4feaac9c after X218 released its slot.
 A read-only merge simulation with 88b48c4a05f found no conflict. Main touched bootstrap reporting and separate guidance in two shared pages. Recheck after sync.

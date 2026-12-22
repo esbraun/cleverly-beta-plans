@@ -10,7 +10,17 @@ if [ "$DIR" = few-cluster-confirm ]; then echo "results pushed to $BR in the pla
 made=$O; [ "$DIR" = continuous_time_longitudinal ] && made=$W/merged
 [ -f "$made/manifest.json" ] || { echo "rc=$rc and no manifest: the run failed. Nothing committed. Report it"; exit 1; }
 cd "$R"
-if [ "$DIR" = tmle_mar_arm_indexed_cvtmle ]; then cp -r "$made/." "tests/canonical/$DIR/"; fi   # the shared form copies nothing itself
+if [ -n "$SHARED" ]; then
+  cp -r "$made/." "tests/canonical/$DIR/"
+  # a conditional file (failures.csv) that this run did not write stays from the old record: name it
+  for f in $(git ls-files "tests/canonical/$DIR"); do
+    case $f in *.csv | *.csv.gz | *.parquet) [ -f "$made/${f#tests/canonical/$DIR/}" ] || echo "not rewritten by this run, report it: $f" ;; esac
+  done
+fi
+if [ "$DIR" = omitted_variable_bound_plugin ]; then
+  [ "$rc" != 26 ] && [ -f "$W/x26/reading.csv" ] || { echo "the x26 diagnostic failed: nothing committed, report it"; exit 1; }
+  cp "$W/x26/rows.csv.gz" "$W/x26/reading.csv" "$X26/" && git add "$X26"
+fi
 git add -A "tests/canonical/$DIR"
 git diff --cached --quiet && { echo "the run copied nothing: report it"; exit 1; }
 git commit -qm "Regenerate $DIR at ${RUN:0:12} (X151 F5: $reason)"

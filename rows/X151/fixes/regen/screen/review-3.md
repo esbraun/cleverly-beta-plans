@@ -27,3 +27,18 @@ The answers above hold, except where this table says otherwise.
 | M2. A backlog push of all checkpoints takes 20 minutes | `core.bigFileThreshold=1m` (about 3.5 minutes measured), and the hand push runs in the background |
 | M3. The sharded study cannot restart a killed merge | `--fresh` on the merge only |
 | minors 1-6 | `g_merge.sh` can be repeated; `continuous_time_longitudinal` leaves H4 unless X151 names it; snapshot lock; stack file per VM; swap test; merge loop written out |
+
+## Final review of the launch briefs (Opus medium, 2026-12-22, at `4940e26b`)
+
+| finding | answer |
+| --- | --- |
+| blocker: brief G did not say that the forecast leaves most of its keys red | G is on hold; the numbers are in `plan.md` section 0 |
+| major: `drtmle_stratified` stays red under the change, so "fix" does not hold | dropped |
+| major: a restart during the x26 diagnostic repeated the bound study | `--keep-cache` for that study |
+| minor: likely reds not listed; the x26 draw count; the smoke never runs x26 | listed; corrected; the reviewer ran one x26 draw at each n at the run commit |
+
+Checked and right: the study list, `--skip-reference` for `multi_arm_tmle3`, seeds and laws of
+few-cluster-point-estimands (10,430 refitted rows match). `adaptive_iptw_pairing` is
+expected to clear: 12 replicates of all 24 scenarios refitted at `RUN` against the committed drtmle
+rows pass all 94 keys (largest exact-key standard-error gap 1.1e-7 against 1e-4). Not verified: real
+Spot VMs and the Docker images.
