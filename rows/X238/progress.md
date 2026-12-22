@@ -4,14 +4,14 @@
 
 - **State:** implementation. The library change, its tests, the study (declared, not run) and the docs
   are pushed. [Implementation review 1](impl-review.md) and [design review 1](design-review.md) are
-  remediated, and round 2 of both is running.
+  remediated, and so are [round 2](impl-review-2.md) and [design round 2](design-review-2.md).
 - **Branches:** cleverly-tmle `claude/project-thread-kjbr9u`, from main 4940e26b.
 - **Open PRs:** none in cleverly-tmle. None may open until the coordinator says the 0.2.12 release PR
   is in.
 - **Running jobs:** none.
 - **Open decisions:** none. Eric decided the label question on 2026-12-22: "Keep supported, state the
   limit". The size gate of plan section 3, "Switching the label rule", is not built.
-- **Next step:** clear round 2, write the runner brief, run the study in its own thread, then register
+- **Next step:** clear round 3, write the runner brief, run the study in its own thread, then register
   it and replace the placeholder reading. The draft PR body is [pr-body.md](pr-body.md).
 
 ## Remediation of the first reviews
@@ -33,6 +33,16 @@
 - `RARE_CLUSTER_READING` in `_summary/vocabulary.py` quotes 87%, a placeholder from pilot 2. After the
   study it is the lowest coverage over `ate` and `ey1` in the rare cells, and a test reads it from
   the artifact.
+
+## Remediation of the second reviews
+
+- Implementation: all 5 majors and 6 minors fixed. An outcome condition stays in the experimental
+  reason (`stated_support`), because it can be the only one. Only the cluster condition is stated apart.
+- The continuous-policy path has no mutation that changes the count: `followed_through` is true for every
+  row of such a plan. Its test fixes the count under censoring.
+- Design: S1 fixed. A row stops the run unless its interval is the SE times the t quantile at the
+  rule's degrees and the leverage cap, and the design test holds the rule to a hand Kish and
+  Bell-McCaffrey count on all 24 designs. N1 to N4 fixed.
 
 ## Notes for the implementer
 

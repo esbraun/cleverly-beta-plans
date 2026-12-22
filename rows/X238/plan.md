@@ -265,7 +265,8 @@ reading holds only if
   review S2: the gate's .25 would let a wrong target pass as this shortfall),
 - the mean leverage multiplier is within .012 of the value worked out by hand for the design, and every
   row reads the design's reference degrees of freedom (rev 6, S1: a lost correction or a normal
-  reference would look like the shortfall). A row with a wrong SE or reference stops the run, and
+  reference would look like the shortfall). A row with a wrong SE or reference, or an interval that
+  does not use that reference, stops the run, and
 - the common and constant cells of the same sizes, count and splitting pass.
 
 The design test applies the reading to simulations at 26 equal and 52 unequal clusters. It holds with
