@@ -23,7 +23,7 @@ Updated `docs/technical-reference/inference.md` and the docstrings of `Simultane
 - [ ] `pytest -q -n auto --dist loadgroup` passes (left to CI; the band modules pass locally)
 - [x] `python -m tests.docs_impact` passes
 - [x] `python -m tests.prose` findings are fixed or accepted
-- [ ] `nox -s docs` passes
+- [x] `nox -s docs` passes
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
