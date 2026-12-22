@@ -187,7 +187,7 @@ sparse reason, keeps its meaning and takes the new sentence.
 `low vs mid` pair, calibrated where the label applies?
 
 - **Laws.** The two missing-treatment laws of `composite-missing-drtmle`, unchanged.
-- **n = 3,000**, just above the arm floor. At least 95% of the pilot fits read supported there. Every fit is
+- **n = 3,000**, just above the arm floor. About 94% or more of the pilot fits read supported there. Every fit is
   scored, whatever its label, because conditioning on the label would select draws.
 - **Targets.** 17: `ey0`, `ey1`, `ate`, `rr`, `or`; three levels, and three pairs each as a difference, a risk
   ratio and an odds ratio. Three arms are fitted at `reference="high"` and `"mid"`. Ratios are read on the log scale.
