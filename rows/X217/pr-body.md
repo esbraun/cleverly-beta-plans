@@ -47,19 +47,17 @@ Docs-waiver: docs/technical-reference/inference.md: The inference statuses, spar
 
 - [x] `ruff check .` and `ruff format --check .` pass
 - [x] `mypy` passes
-- [ ] `pytest -q -n auto --dist loadgroup` passes
+- [x] The cloud fast suite passed on Python 3.11, 3.12 and 3.13
 - [x] `python -m tests.docs_impact --worktree --body-file` passes with the waivers above
 - [x] `python -m tests.prose` findings are fixed or justified in `tests/prose-report.md`
 - [x] Strict Sphinx passed with the same flags as `nox -s docs`
-- [ ] Build, strict Twine validation, archive and clean install checks pass
+- [x] Build, strict Twine validation, archive and clean install checks pass
 - Artifact hashes and line endings do not apply because no artifacts changed.
 - X217 is an audit correction with no entry in `docs/roadmap.md`.
 
-The local Windows suite stopped after seven scratch-path failures. The temp directory was inside the checkout. All seven reproduced there. The cloud suite uses an external temporary directory.
+The local Windows suite stopped after seven scratch-path failures. The temp directory was inside the checkout. All seven reproduced there. All seven passed with external scratch in the [cloud test jobs](https://github.com/esbraun/cleverly-tmle/actions/runs/51098234903) at `7c274e0354b`.
 
 The witness module had 22 failures and 31 passes before the fix.
 The documentation links, settings, roadmap and layout checks passed. The evidence grid now counts all five declared limits. The grid, prose and link checks passed after this correction. The combined evidence, docs, design and witness run finished with 21,462 passed and 2,751 skipped.
 
 pytest: 1081 passed across nine modules including all 53 witnesses, 7721 passed in the documentation checks, 1653 passed in the capability sweep and plot matrix.
-
-Co-Authored-By: OpenAI Codex

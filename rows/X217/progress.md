@@ -2,16 +2,17 @@
 
 ## Current state
 
-- State. Stopped the Windows suite and reproduced seven scratch refusals. Full CI uses external scratch on the integrated head.
+- State. The cloud fast suite and the seven affected cases passed. The merge-ready PR is in CI.
 - Branches. Library `audit/x217` @ 7c274e0354b, merged main 4940e26bc9f. Plans audit/x217.
-- Open library PRs. None.
-- Running jobs. GitHub Actions ci full 51098234903 on audit/x217 at 7c274e0354b. No studies.
+- Open library PRs. [#1259](https://github.com/esbraun/cleverly-tmle/pull/1259), CI pending.
+- Running jobs. Actions full 51098234903 and PR runs 51112255512, 51112255588, 51112255477. No local runners or studies.
 - Scratch: Local worktrees cleverly-beta-plans-x217 and cleverly-tmle-x217.
 - Open decisions. None pending.
-- Next step. Monitor 51098234903.
+- Next step. Check full and PR CI.
 
 ## Verification
 
+CI full 51098234903 on 7c274e0354b passed the fast test verdict. Inspected timings-tests-3.13-once shard artifacts and job conclusions. Shard 1 ran early-interval gap refusal and longitudinal byte identity, 2 longitudinal smoke refusal, 5 longitudinal gap refusal and concrete carry, 6 longitudinal machine warning, 7 early-interval byte identity. All were green with external runner scratch. Final docs impact passed against pr-body.md. Clean temporary sync worktree removed after verifying the pushed head.
 Stopped local session 97058 at 44% by request. Seven failure markers matched seven timestamped test directories. Reproduced all seven in 8.61 s with --basetemp .venv/x217-repro-inrepo. The guards at tests/canonical/declared_run.py:81 and continuous_survival_concrete/run_phase.py:371 require external scratch. Four longitudinal shard checks passed with the same base length outside the checkout. Both shard modules exercise byte-identical merge and gap/overlap/incomplete refusal. The longitudinal module also checks smoke refusal and machine warnings. The carry against another manifest and all 53 witnesses passed with an external base on 7c274e0354b in 4.49 s. Use full CI for the remaining two early-interval shard checks. No guard or test changed.
 
 The merge preserved the X151 recorded-before notice and the corrected scope. Repeat implementation and claim review clear in sync-review.md. Docs impact passed again with the draft body.
