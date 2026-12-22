@@ -1,11 +1,20 @@
 # Handoff: consolidated re-run (thread "Plan one consolidated study re-run")
 
-State 2026-12-21 22:30Z:
+State 2026-12-22 01:15Z:
 
-- Rev 4 (Eric's rerun rule, 22:02Z): no final replay. The run is the red-key and fix targets
-  of `plan.md` section 0 (`rows/X151/fixes/regen/screen/rerun-rule-scope.md`), about 1,300-1,500 core-h,
-  starting once X151's library PR merges. The items below about the replay are history.
-
+- Rev 4 (Eric's rerun rule, 2026-12-21 22:02Z): no final replay. The run list is `plan.md`
+  section 0 (`rerun-rule-scope.md`), about 1,300-1,500 core-h. It starts once X151's library PR
+  merges.
+- Briefs drafted: `brief-rerun-gcp.md` (few-cluster-point-estimands, about 900 core-h, 15 Spot VMs
+  in five waves, about USD 15-20) and `brief-rerun-cloud.md` (four cloud runners and the laptop's
+  Docker rows). Design review: `review-3.md`.
+- The largest study's driver resumes exactly: 800 draws of two keys at main `570e28f6`, killed
+  after two blocks and resumed from a live snapshot, gave files equal to the uninterrupted run's
+  (`resume_check.py`; CPU time excepted).
+- Next, when X151 sends its merge commit and list: fill `RUN` in both briefs, settle runner H4's
+  rows, re-check the driver flags at `RUN`, ask the coordinator for the operator, the cap share
+  and `LABEL`, run the resume smoke, then launch.
+- Everything below is history of the replay screen, kept for its findings.
 
 - Eric chose "Replay check only" (21:56Z) and "After every study-moving fix lands" (22:17Z).
 - Done and reviewed:

@@ -248,7 +248,7 @@ own seeds and counts. No targeted reruns: X151's change moves every fit of an
 estimated-propensity TMLE/DR-TMLE study.
 
 **Compute** follows the cost policy in `guide/study-vm.md`, as Eric asked: Spot `c3d-standard-8`
-through `tools/study_vm.py` only, at most four VMs at once.
+through `tools/study_vm.py` only, at most three VMs at once (the region's limit, seen 2026-12-21).
 
 - **One environment.** Every shard and every attempt installs from C's `uv.lock` with
   `uv sync --frozen`. The resume key includes the Python and package versions, and floating
@@ -260,10 +260,11 @@ through `tools/study_vm.py` only, at most four VMs at once.
   `guide/studies.md` puts cloud first, and Eric (12-18) prefers it where the wall time allows.
   Each reservation adds about an hour of setup, and preempted hours stay charged. The plan
   therefore carries 15–25% headroom, keeps reservations at 6 hours or less (that bounds what one
-  preemption loses), plans waves by Pacific month, and needs coordinator sign-off on the share of
+  preemption loses; replaced in `brief-rerun-gcp.md` by 12-hour reservations with 30-minute
+  snapshots), plans waves by Pacific month, and needs coordinator sign-off on the share of
   the monthly cap, which other rows share.
   The brief assigns each study to a place by its measured rate, with the long pole first:
-  few-cluster-point-estimands' 96 property shards and few-cluster-adaptive-learners.
+  few-cluster-point-estimands' property record.
 - **Streaming and resume.** Every driver checkpoints each replicate in its scratch
   (`regenerate.py` "Resume a study run"; the declared drivers' `--resume` key includes HEAD, so
   pinning C keeps checkpoints valid). Each VM snapshots its scratch and partial artifacts to the
@@ -296,7 +297,7 @@ their published numbers after this registration, not before.
 | 2 | dry pass at main (section 4); adapters for unreplayable streams; stale-on-main findings routed | Sonnet runner, then this thread | a few core-h |
 | 3 | wait for C = X151's library PR merge commit and its list of fixed or promoted studies; collect the audit rows' own rerun classes that have landed | X151, coordinator | 0 |
 | 4 | (rev 4: dropped; no final replay) | | 0 |
-| 5 | re-run brief for the section 0 run list (GCP spot plus cloud split), design review, budget preview, resume smoke | this thread | a few core-h |
+| 5 | re-run briefs (`brief-rerun-gcp.md`, `brief-rerun-cloud.md`, drafted 2026-12-22) for the section 0 run list (GCP spot plus cloud split), design review, budget preview, resume smoke | this thread | a few core-h |
 | 6 | re-run waves | Sonnet runners (GCP-equipped where needed) | ~1,300–1,500 core-h |
 | 7 | registration by owners; pending notes removed | X151, audit rows | 0 |
 
