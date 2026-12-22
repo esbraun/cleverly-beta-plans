@@ -1,6 +1,6 @@
 amend then implement
 
-X240 rev 1 at plans f96efc047 against cleverly-tmle bd9cb302d16ffbb8e61541a8710fbd8e29763fac.
+Preliminary branch review while the main CI incident delays landing the plan. Here the verdict applies to X240 rev 1 at plans f96efc047 against cleverly-tmle bd9cb302d16ffbb8e61541a8710fbd8e29763fac.
 Blockers 0, majors 1, minors 0, nits 0. Static review only.
 
 | Claim or check | Verdict |
