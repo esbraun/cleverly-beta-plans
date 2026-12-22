@@ -1,0 +1,51 @@
+equal10_arms J40 fires 0.00 past 0.00 past-by-cap 0.00 Kish min 40.0 mean 40.0
+      ('arms/ratio', 'T12', 'experimental', 'ok', 'silent') 119
+      ('arms/ratio', 'T12', 'supported', 'ok', 'silent') 1
+      ('ate', 'T12', 'experimental', 'ok', 'silent') 30
+equal10_arms J60 fires 0.00 past 0.00 past-by-cap 0.00 Kish min 60.0 mean 60.0
+      ('arms/ratio', 'T12', 'experimental', 'ok', 'silent') 79
+      ('arms/ratio', 'T12', 'supported', 'ok', 'silent') 41
+      ('ate', 'T12', 'experimental', 'ok', 'silent') 22
+      ('ate', 'T12', 'supported', 'ok', 'silent') 8
+equal10_arms J100 fires 0.00 past 0.00 past-by-cap 0.00 Kish min 100.0 mean 100.0
+      ('arms/ratio', 'T12', 'experimental', 'ok', 'silent') 12
+      ('arms/ratio', 'T12', 'supported', 'ok', 'silent') 108
+      ('ate', 'T12', 'experimental', 'ok', 'silent') 4
+      ('ate', 'T12', 'supported', 'ok', 'silent') 26
+unequal_informative J40 fires 0.00 past 0.00 past-by-cap 0.00 Kish min 29.0 mean 31.9
+      ('arms/ratio', None, 'experimental', 'ok', 'silent') 120
+      ('ate', None, 'experimental', 'ok', 'silent') 30
+unequal_informative J60 fires 0.00 past 0.00 past-by-cap 0.00 Kish min 44.5 mean 47.8
+      ('arms/ratio', 'T12', 'experimental', 'ok', 'silent') 110
+      ('arms/ratio', 'T12', 'supported', 'ok', 'silent') 10
+      ('ate', 'T12', 'experimental', 'ok', 'silent') 30
+unequal_informative J100 fires 0.00 past 0.00 past-by-cap 0.00 Kish min 75.8 mean 79.6
+      ('arms/ratio', 'T12', 'experimental', 'ok', 'silent') 13
+      ('arms/ratio', 'T12', 'supported', 'ok', 'silent') 107
+      ('ate', 'T12', 'experimental', 'ok', 'silent') 4
+      ('ate', 'T12', 'supported', 'ok', 'silent') 26
+unequal_crt J40 fires 1.00 past 1.00 past-by-cap 0.00 Kish min 29.0 mean 31.9
+      ('arms/ratio', None, 'experimental', 'PAST', 'fires') 120
+      ('ate', None, 'experimental', 'PAST', 'fires') 30
+unequal_crt J60 fires 1.00 past 0.00 past-by-cap 0.00 Kish min 44.5 mean 47.8
+      ('arms/ratio', None, 'experimental', 'ok', 'fires') 120
+      ('ate', None, 'experimental', 'ok', 'fires') 30
+unequal_crt J100 fires 1.00 past 0.00 past-by-cap 0.00 Kish min 75.8 mean 79.6
+      ('arms/ratio', 'T12', 'supported', 'ok', 'fires') 4
+      ('arms/ratio', None, 'experimental', 'ok', 'fires') 116
+      ('ate', 'T12', 'supported', 'ok', 'fires') 1
+      ('ate', None, 'experimental', 'ok', 'fires') 29
+few equal10 J10 fires 0.00 past 1.00 past-by-cap 1.00 Kish min 10.0 mean 10.0
+      ('ate', 'T11.in_sample', 'experimental', 'PAST', 'silent') 30
+few equal10 J20 fires 0.00 past 0.00 past-by-cap 0.00 Kish min 20.0 mean 20.0
+      ('ate', 'T11.in_sample', 'experimental', 'ok', 'silent') 30
+few equal10 J30 fires 0.00 past 0.00 past-by-cap 0.00 Kish min 30.0 mean 30.0
+      ('ate', 'T11.in_sample', 'experimental', 'ok', 'silent') 30
+few unequal_informative J10 fires 0.00 past 1.00 past-by-cap 1.00 Kish min 6.3 mean 8.1
+      ('ate', 'T11.in_sample', 'experimental', 'PAST', 'silent') 9
+      ('ate', None, 'experimental', 'PAST', 'silent') 21
+few unequal_informative J20 fires 0.00 past 0.13 past-by-cap 0.13 Kish min 13.8 mean 16.0
+      ('ate', 'T11.in_sample', 'experimental', 'PAST', 'silent') 4
+      ('ate', 'T11.in_sample', 'experimental', 'ok', 'silent') 26
+few unequal_informative J30 fires 0.00 past 0.00 past-by-cap 0.00 Kish min 22.1 mean 24.0
+      ('ate', 'T11.in_sample', 'experimental', 'ok', 'silent') 30
