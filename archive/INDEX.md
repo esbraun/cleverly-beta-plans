@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | X200 | Stabilize mutual adjustment in exposure ranking | #1242 | bb09007 |
 | 2026-12-22 | X199 | Refuse unidentified blips under equivalent binary coding | #1239 | 1fdd329 |
 | 2026-12-22 | X186 | Binary TMLE logistic bound | #1237 | 3860842 |
 | 2026-12-22 | RERUN-RULE | Rerun studies only to fix them or when likely false | none | d9b0e74 |
