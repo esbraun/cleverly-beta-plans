@@ -2,8 +2,9 @@
 
 ## Current state
 
-2026-12-22. Planning on audit/x271. First free S1 at plans c4a7cc0274e4.
-Trace EFA-088 against library bdeda566241 and check which interval procedures
-the studies scored. Next, review the plan independently. No study decisions yet.
-No compute running. Library issue #1268 has an owner and repair PR #1270.
-Hold PRs during the red main incident.
+- State — Planning. EFA-088 confirmed on library bdeda566241. The derived kind alone cannot distinguish a scored interval from an arbitrary callback. First free S1 at plans c4a7cc0274e4.
+- Branches — Plans `audit/x271` @ b9b1358c9205 pushed. No library changes.
+- Open PRs — No library PR for X271. Library issue #1268 has repair PR #1270. Hold library PRs during the incident.
+- Running jobs — None. No study or rerun proposed for this label correction.
+- Open decisions — None for Eric. Check the native controls against the scored cells.
+- Next step — Resolve the independent [plan](plan.md) review before implementation.

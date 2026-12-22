@@ -2,9 +2,9 @@
 order: 254
 priority: S1
 title: [Limit point contrast support to measured questions](scope.md)
-status: S1 EFA-088 source verification and planning
+status: S1 EFA-088 confirmed, [plan](plan.md) under review
 owner: Codex (audit/x271)
-next: Confirm support paths and scored controls, then independently review the plan.
+next: Complete independent review and resolve findings.
 ---
 
 ## Log
