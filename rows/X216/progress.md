@@ -2,13 +2,13 @@
 
 ## Current state
 
-State: Windows suite failure fixed and verified with targeted reruns and a clean fresh review.
-Branches: TMLE `audit/x216` @ b6f35780b30 pushed. Plans audit/x216.
+State: The sole local failure is resolved. Main push and full CI passed after #1249. The repaired base merged cleanly at 62ae6e3fb06.
+Branches: TMLE `audit/x216` @ 62ae6e3fb06 pushed. Plans audit/x216.
 Open PRs: No library PR.
-Running jobs: Local suite complete. No studies.
+Running jobs: Local targeted tests and docs checks after sync, in .venv/x216-integration and .venv/x216-check. No studies.
 Scratch: Windows Projects/cleverly-tmle-x216 and cleverly-beta-plans-x216 worktrees. Private temporary root $HOME/x216-fast-tmp on suite start.
 Open decisions: None pending Eric.
-Next step: Sync the repair from main. Verify affected paths and docs before opening the library PR.
+Next step: Verify the combined tests and docs. Refresh the PR body and docs impact before opening the library PR.
 
 ## Local fast gate
 
