@@ -10,9 +10,9 @@ No estimate, standard error, interval, reference, floor or support label changes
 ## Evidence
 
 - `tests/unit/test_cluster_population.py`: the condition appears once on each surface, and is absent from an unclustered or replicate-weight fit, moves no interval, and the count is right by arm, stratum, weight, missing outcome, regimen and censoring.
-- Study `clustered-site-composition` (new): TO FILL after the run.
+- Study `clustered-site-composition` (new, `reporting`, 270,000 property fits): where a tenth of the clusters respond to treatment, the 95% interval covers 0.876 to 0.939 of the time for the average effect and the treated mean at 26 to 104 clusters. In five of 104 cells the exact 99% lower end of coverage is below the 0.90 floor, each as declared before the run, and `X238-rare-clusters` owns them. Where half or all clusters respond, coverage is 0.947 or more. The readings are stated limits of `T11.in_sample`, `T11.stacked` and `T12`.
 
-Edits to shared tests: `test_support_label.py`, `test_support_surfaces.py`, `test_outcome_tail.py` and `test_outcome_tail_grid.py` pin the new texts, and `tests/tiers.py` lists the new design test. `test_support_surfaces.py` also gains a test that an outcome condition stays the reason of a label it alone caused.
+Edits to shared tests: `test_support_label.py`, `test_support_surfaces.py`, `test_outcome_tail.py` and `test_outcome_tail_grid.py` pin the new texts, and `tests/tiers.py` lists the new design test. `test_support_surfaces.py` also gains a test that an outcome condition stays the reason of a label it alone caused. `support_dispositions.ROW_STUDY` now maps a study to a tuple of studies, and `test_support_dispositions.py` reads it so.
 
 ## Docs
 

@@ -11,10 +11,17 @@
 - **Running jobs:** the declared study run, from [the runner brief](runner-brief.md), once its thread starts.
 - **Open decisions:** none. Eric decided the label question on 2026-12-22: "Keep supported, state the
   limit". The size gate of plan section 3, "Switching the label rule", is not built.
-- **Next step:** when the runner reports, merge its branch, read `readings.csv` and `composition.csv`, then
-  register the study and replace the placeholder reading. The draft PR body is [pr-body.md](pr-body.md).
-  [Review round 3](impl-review-3.md) found no blocker and asked for no further round. Its one major (the
-  brief's checkpoint script), 6 minors and 3 nits are fixed.
+- **Next step:** merge library PR 1269 once every CI job on its head is green, then delete the
+  runner's branch `claude/project-thread-w819mt-ckpt`.
+
+## Post-run
+
+- Review 1 (opus, fresh): the 52-cluster unequal cells were quoted on `T12`, but every draw reads
+  `T11.in_sample` (34 effective clusters). Fixed, and the design test now reads each cell's row from the
+  parquet. Copied margin notes, "below the floor" for a lower end, and the rounded 88% are fixed.
+- Review 2: three wrong sentences and minors, fixed. A swap of two pairs inside one limit is not tested.
+- The clause search was stopped at 177 of 913 kinds, when all six clauses had a witness. The PR's
+  differential job judges every kind.
 
 ## Remediation of the first reviews
 
@@ -32,9 +39,8 @@
   is shown. The plan had an argument of `_score_support`.
 - Summaries of numbered rows print the note in place of the condition text.
 - The condition also joins exposure-ranking p-value claims, targeting curves and curve plots.
-- `RARE_CLUSTER_READING` in `_summary/vocabulary.py` quotes 87%, a placeholder from pilot 2. After the
-  study it is the lowest coverage over `ate` and `ey1` in the rare cells, and a test reads it from
-  the artifact.
+- `RARE_CLUSTER_READING` in `_summary/vocabulary.py` quotes 87.6%, the lowest coverage over `ate` and
+  `ey1` in the rare cells, and a test reads it from the artifact.
 
 ## Remediation of the second reviews
 
