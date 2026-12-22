@@ -22,3 +22,9 @@ Blocker 0 · Major 0 · Minor 1 · Nit 0
 1. **Minor — identify the primary rows supporting the in-sample means.** Plan §3 step 1 lists only ATE property cells for the in-sample binary row. The registry describes `cells` as licensing cells or truth rows (`_support.py:3049–3053`). Both listed properties use `TARGET = "ate"`, while the means rely on the LB accuracy rows (`option-outcome-by-arm.md:45–47`). Include the LB primary truth references for ey1 and ey0 in the row and pin them in the exact-cell test. Keep the ATE calibration and robustness cells as planned. This makes the surviving evidence auditable without implying a dedicated calibration study for the means.
 
 Static review of the cited code, documents and published tables. No studies or test suite run.
+
+## Rev 2 remediation
+
+| Finding | Decision | Sections changed | Reason for rejection |
+| --- | --- | --- | --- |
+| 1 (minor) | Adopted | §3 step 1 and §4 pin the LB primary estimands `ey1` and `ey0` alongside both ATE properties only on T53.in_sample.binary. | — |
