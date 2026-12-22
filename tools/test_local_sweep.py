@@ -7,6 +7,8 @@ real git repositories in a temporary folder.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import subprocess
 import sys
@@ -241,6 +243,31 @@ class Worktrees(Base):
         self.assertFalse(clean.path.exists())
         self.assertTrue(dirty.path.exists())
         self.assertTrue((self.repo / ".git").exists())
+
+    def listed(self) -> str:
+        out = io.StringIO()
+        with mock.patch.object(ls, "BIG", 1), contextlib.redirect_stdout(out):
+            ls.list_checkouts([self.repo], [self.root])
+        return out.getvalue()
+
+    def test_a_full_worktree_is_listed_and_a_lean_one_is_not(self) -> None:
+        full, lean = self.tree("wt-full"), self.tree("wt-lean")
+        self.sh("git", "-C", str(lean.path), "sparse-checkout", "set", "--no-cone", "/*", "!*.gz")
+        text = self.listed()
+        self.assertIn(full.path.name, text)
+        self.assertNotIn(lean.path.name, text)
+
+    def test_an_extra_clone_and_untracked_scratch_are_listed(self) -> None:
+        clone = self.root / "work" / "second"
+        self.sh("git", "clone", "-q", str(self.remote), str(clone))
+        self.sh("git", "-C", str(clone), "remote", "set-url", "origin",
+                f"https://github.com/o/{self.repo.name}.git")
+        (self.repo / "_cache").mkdir()
+        (self.repo / "_cache" / "draws.pkl").write_text("x" * 100, encoding="utf-8")
+        text = self.listed()
+        self.assertRegex(text, r"clone .*second")
+        self.assertRegex(text, r"untracked .*_cache")
+        self.assertTrue(clone.exists() and (self.repo / "_cache").exists())
 
     def test_parse_marks_main_first_and_flags(self) -> None:
         porcelain = ("worktree C:/a b/main\nHEAD 1\nbranch refs/heads/main\n\n"

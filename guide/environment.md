@@ -47,7 +47,8 @@ The following cloud session limits and preinstalled paths apply to hosted agent 
   downloads are blocked.
 - **Plans clone.** The full history of every plans branch is about 8 GB of study records. Fetch
   one branch by name, clone with `--filter=blob:none`, and read a study branch with `git show` or
-  `git archive <branch> <path>` rather than checking it out.
+  `git archive <branch> <path>` rather than checking it out. When a pull of the preinstalled
+  clone hangs, make a [lean clone](#checkouts-and-disk-space) beside it, which takes seconds.
 - **Docker** works: start `dockerd` by hand with `--registry-mirror https://mirror.gcr.io`, and
   build with `--secret pip_cert=/root/.ccr/ca-bundle.crt`.
 - **Project files.** `/mnt/project-files` holds at most 50,000 files and silently drops new files
@@ -57,6 +58,42 @@ The following cloud session limits and preinstalled paths apply to hosted agent 
   headroom) were assessed on 2026-11-28 and are not used: they miss most of the context here, and
   their lossy filtering can hide what a review needs.
 - Never `pkill -f` a pattern that also matches your own command line.
+
+## Checkouts and disk space
+
+These rules hold on every machine that outlives a session, for every agent and tool. Full
+checkouts and second clones filled the local disk in 2026-12: a full cleverly-tmle checkout is
+3.9 GB and a full clone's history 8 to 14 GB, against 0.4 GB and 0.25 GB for lean ones.
+
+- **One clone of each repo per machine**, lean and blobless. A study, an audit, a queue or a probe
+  gets a worktree of it, never a clone of its own. To make the clone (Git Bash on Windows):
+
+  ```bash
+  git clone --filter=blob:none --no-checkout <repo url> <folder> && cd <folder>
+  git show origin/main:.lean-checkout | git sparse-checkout set --no-cone --stdin
+  git checkout main
+  ```
+
+- **A worktree is lean by itself.** `git worktree add` copies the patterns of the checkout it runs
+  in, so worktrees that Claude Code or Codex make on their own are lean too. If one is not,
+  run the `git show` line in it.
+- **Bring back the data a step reads**, in that worktree only:
+  `git sparse-checkout add 'tests/canonical/<study>/**'` in cleverly-tmle, `'rows/<ID>/**'` here.
+  Keep the quotes and the `/**`. A brief for a study run or an evidence review names these lines
+  for its study and for each other study it reads. The cleverly-tmle driver refuses a study whose
+  data is partly absent. Its other tests do not all refuse, so a pass of an artifact test in a
+  lean checkout is not evidence; CI's full checkout is.
+- **Adding left-out files.** `git add` exits 1 on a new `.gz`, `.parquet` or `.jsonl` file that the
+  patterns leave out, and stages the rest. Bring the folder back first, then check `git status`
+  before you commit results.
+- **Reading old data.** `git show <commit>:<path>` fetches one file. Never run `git ls-tree -l`,
+  or `git log -p` without a path: they fetch every left-out file, one at a time.
+- **Remove the worktree when its branch merges or its job ends**: check that it is clean and its
+  HEAD pushed, then `git worktree remove <path>`, never a plain folder delete.
+- **No caches or scratch inside a clone.** They go to a folder that a `Scratch:` line names
+  ([scratch and caches](studies.md#scratch-and-caches)), or the weekly sweep cannot clear them.
+- **Environments.** Build each worktree's `.venv` with `uv` on the same drive as the uv cache: the
+  files are hard links, so a new one costs about 0.1 GB. `pip` copies them instead.
 
 ## The local machine
 

@@ -22,6 +22,9 @@ is kept.
    ``origin/main`` (refreshed each run). Never a volume.
 5. **Caches**: ``uv cache prune``. Archives over 100 MB are listed only, since the sweep cannot
    tell whether they were pushed.
+6. **Listed only**, for the local queue thread to deal with: full (not lean) checkouts, clones of
+   either repo beside the one clone each needs, and untracked or ignored entries over 100 MB in a
+   main checkout, which no step above looks at.
 
 ``~/local-queue/HOLD`` (one line: why, until when) skips the whole sweep: a timing run such as
 X138's calibration writes it. ``--force`` ignores it. A failure in one entry or one step is
@@ -314,6 +317,46 @@ def list_archives(roots: list[Path]) -> None:
                         pass
 
 
+def is_lean(tree: Path) -> bool:
+    return git(tree, "config", "--type=bool", "core.sparseCheckout").stdout.strip() == "true"
+
+
+def extra_clones(places: list[Path], repos: list[Path]) -> list[Path]:
+    """Clones of either repo up to two folders below ``places``, other than ``repos``."""
+    found: list[Path] = []
+    for place in places:
+        for config in [*place.glob("*/.git/config"), *place.glob("*/*/.git/config")]:
+            clone = config.parent.parent
+            if any(same(clone, known) for known in [*repos, *found]):
+                continue
+            try:
+                text = config.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if any(f"/{repo.name}" in text for repo in repos):
+                found.append(clone)
+    return sorted(found)
+
+
+def list_checkouts(repos: list[Path], places: list[Path]) -> None:
+    for repo in repos:
+        if not repo.is_dir():
+            continue
+        for tree in parse_worktrees(git(repo, "worktree", "list", "--porcelain").stdout):
+            if tree.path.is_dir() and not is_lean(tree.path):
+                print(f"full    {size_mb(tree.path):9.0f} MB  {tree.path}  (listed only)")
+        status = git(repo, "status", "--porcelain", "-z", "--ignored")
+        for record in status.stdout.split("\0"):
+            entry = repo / record[3:]
+            if record[:2] not in ("??", "!!") or not entry.exists():
+                continue
+            mb = size_mb(entry) if entry.is_dir() else entry.stat().st_size / 2**20
+            if mb * 2**20 >= BIG:
+                print(f"untracked {mb:7.0f} MB  {entry}  (listed only)")
+    for clone in extra_clones(places, repos):
+        print(f"clone   {size_mb(clone):9.0f} MB  {clone}  (listed only)")
+
+
 def docker_hygiene(tmle_main: Path, *, apply: bool) -> None:
     if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
         print("docker is not running: skipped")
@@ -370,6 +413,7 @@ def main(argv: list[str] | None = None) -> int:
         list_archives([*roots, Path(os.environ.get("TEMP", LOCAL / "Temp"))])
 
     step("caches", caches)
+    step("checkouts", lambda: list_checkouts(list(REPOS), [HOME, PROJECTS, QUEUE, *roots]))
     print(f"\nfree {free_gb():.1f} GB (was {start:.1f} GB)")
     return 0
 

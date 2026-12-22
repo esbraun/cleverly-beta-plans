@@ -40,6 +40,17 @@ def git(*args: str) -> str:
                           check=True).stdout.strip()
 
 
+def untrack(paths: list[Path]) -> None:
+    """Stage the deletion of ``paths``, the files a lean checkout never had on disk included.
+
+    Deleting a folder on disk leaves its left-out files tracked, and git reports nothing, so a
+    closed row's data would stay on ``main`` unseen.
+    """
+    if paths:
+        git("rm", "-r", "-q", "--cached", "--sparse", "--ignore-unmatch", "--",
+            *(p.relative_to(ROOT).as_posix() for p in paths))
+
+
 def section_bounds(lines: list[str], heading: str) -> tuple[int, int]:
     start = lines.index(heading)
     end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
@@ -263,6 +274,7 @@ def close_row(row_id: str, prs: str, date: str, dry_run: bool, force: bool = Fal
     folder = ROOT / "rows" / row_id
     if folder.exists():
         shutil.rmtree(folder)
+    untrack([*files, folder])
     print("done; review `git diff --stat`, run `python tools/plans_check.py`, then commit")
 
 

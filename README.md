@@ -39,6 +39,7 @@ their step does not use.
 | Where should Python studies run? How do I use the Google VM fallback? | [Placement](guide/studies.md#where-a-study-runs) and [VM instructions](guide/study-vm.md) |
 | Is this extension allowed? Which estimator form? How do I cite? | [guide/science.md](guide/science.md) |
 | Why does this command fail here? What are the machine limits and traps? | [guide/environment.md](guide/environment.md) |
+| How do I check out either repo without filling the disk? | [Checkouts and disk space](guide/environment.md#checkouts-and-disk-space) |
 | What prompt do I give a subagent for this step? | [guide/step-prompts.md](guide/step-prompts.md) |
 | What did Eric decide about X? | [guide/decisions.md](guide/decisions.md) |
 | How do I keep token use down? What is on trial? | [guide/tokens.md](guide/tokens.md) |
