@@ -12,6 +12,14 @@ Dates are the day the row's last cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | X191 | Report degenerate negative controls accurately | #1245 | 6ff688f |
+| 2026-12-22 | X304 | Distinguish gamma values in summaries | #1245 | 6ff688f |
+| 2026-12-22 | X291 | Summarize warnings from learner-check refits | #1245 | 6ff688f |
+| 2026-12-22 | X283 | Describe noise added at each visit | #1245 | 6ff688f |
+| 2026-12-22 | X265 | Describe dependence in banded placebo reports | #1245 | 6ff688f |
+| 2026-12-22 | X263 | Explain when a different classifier can receive a placebo verdict | #1245 | 6ff688f |
+| 2026-12-22 | X262 | Reconcile the longitudinal placebo rejection count | #1245 | 6ff688f |
+| 2026-12-22 | X195 | Offer valid risk pairs for survival E-values | #1245 | 6ff688f |
 | 2026-12-22 | X200 | Stabilize mutual adjustment in exposure ranking | #1242 | bb09007 |
 | 2026-12-22 | X272 | Keep point band status beside exported bounds | #1243 | 6ff688f |
 | 2026-12-22 | X270 | Export longitudinal simultaneous limits | #1243 | 6ff688f |

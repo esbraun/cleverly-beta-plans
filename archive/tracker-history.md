@@ -460,6 +460,53 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first, to 2026-12-22. Rows closed later each have a file in `archive/closed/`.
 
+### X191 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 174 | X191 [Report degenerate negative controls accurately](rows/X191/scope.md) | S3 EFA-012 in batch F, PR #1245 open | none | Compare the adjustment-only and treatment-linked controls. |
+
+### X304 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 287 | X304 [Distinguish gamma values in summaries](rows/X304/scope.md) | S3 EFA-121 in batch F, PR #1245 open | none | Compare boundary rows. |
+
+### X291 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 274 | X291 [Summarize warnings from learner-check refits](rows/X291/scope.md) | S3 EFA-108 in batch F, PR #1245 open | none | Trace the shared refitter. |
+
+### X283 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 266 | X283 [Describe noise added at each visit](rows/X283/scope.md) | S4 EFA-100 in batch F, PR #1245 open | none | Check both longitudinal noise settings. |
+
+### X265 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 248 | X265 [Describe dependence in banded placebo reports](rows/X265/scope.md) | S3 EFA-082 in batch F, PR #1245 open | none | Trace dose labels. |
+
+### X263 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 246 | X263 [Explain when a different classifier can receive a placebo verdict](rows/X263/scope.md) | S3 EFA-080 docs queued | none | Trace eligibility. |
+
+### X262 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 245 | X262 [Reconcile the longitudinal placebo rejection count](rows/X262/scope.md) | S3 EFA-079 docs queued | none | Check LJ1 size. |
+
+### X195 (closed 2026-12-22)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 178 | X195 [Offer valid risk pairs for survival E-values](rows/X195/scope.md) | S3 EFA-009 in batch F, PR #1245 open | none | Contrast a difference-only fit with a two-mean fit. |
 ### X200 (closed 2026-12-22)
 
 | order | row | status | owner | next step |

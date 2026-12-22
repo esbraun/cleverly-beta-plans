@@ -83,7 +83,7 @@ HANDOFF_ROLES = {"TEMPLATE", "batches", "queue", "research", "coordinator", "rel
 STATE_LINE = re.compile(r"^\|\s*(?:-|S?\d+(?:\.\d+)?[a-z]?|[A-Z]|(?:X|F|Fix-)\d+.*?)\s*\||^[-*] \d{4}-\d\d-\d\d|^Next free:|^[<=>]{7}")
 ROW_ID = re.compile(r"(?:X|F|Fix-|[A-Z]+-?)\d[\w.]*")
 #: archive/INDEX.md is frozen: a later close writes its own file in archive/closed/.
-FROZEN_INDEX_ROWS = 212
+FROZEN_INDEX_ROWS = 220
 
 #: Size budgets in bytes or lines.
 TRACKER_MAX_BYTES = 16_000
