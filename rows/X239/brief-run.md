@@ -70,6 +70,7 @@ set -e
 source /home/user/x239-env.sh
 cd /home/user/x239-ckpt
 mkdir -p ckpt/x239
+rm -f ckpt/x239/cache.tgz*
 tar -C $CACHE --warning=no-file-changed -czf /home/user/x239-ckpt/ckpt/x239/cache.tgz . || [ $? -eq 1 ]
 split -b 40M -d ckpt/x239/cache.tgz ckpt/x239/cache.tgz.part-
 rm ckpt/x239/cache.tgz
@@ -146,8 +147,8 @@ python $PLANS/tools/wait_run.py --pid $(cat /home/user/x239-run.pid) \
 3. Report to the row thread: the commit, the wall time, the number of files, the last 5 log lines without warnings, and
    the count of failed fits if a failure file exists. Do not read the verdicts into the report.
 4. Then clean up: `git -C $PLANS worktree remove --force /home/user/x239-ckpt`,
-   `git -C $PLANS branch -D x239-run-ckpt`, and `rm -rf` of each scratch path named at the top. Leave the driver's cache
-   (`~/.cache/cleverly/runs/composite-tmle-targets`) on the checkpoint branch only.
+   `git -C $PLANS branch -D x239-run-ckpt`, and `rm -rf` of each scratch path named at the top. Run
+   `bash /home/user/x239-ckpt.sh` once more before that, so that the checkpoint branch keeps the driver's cache.
 
 ## What follows (row thread)
 
