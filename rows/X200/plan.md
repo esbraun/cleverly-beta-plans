@@ -1,6 +1,6 @@
 # X200 plan: exposure ranking free of the listing order
 
-Rev 1, 2026-12-22
+Rev 2, 2026-12-22
 
 Code is cited at cleverly-tmle `4b1b2f40`. Finding: EFA-017 (S3), [scope.md](scope.md).
 
@@ -29,8 +29,8 @@ booster, a penalized solver's stopping point.
 **Ships.**
 
 1. The other candidates join the adjustment set in canonical order (section 3, change A).
-2. Everything after the fits is computed on rows in canonical order (change B), so the correlation,
-   the draws and the adjusted p-values are bit-identical and not only equal to rounding.
+2. Everything after the fits is computed on rows in canonical order (change B). Two rows that tie
+   on both the adjusted and their own p-value then print in one order, whatever the listing order.
 3. Rows with equal adjusted p-values are ordered by their own p-value, then canonically (change C).
    Today they keep the listing order, so the printed ranking itself depends on it.
 
@@ -55,12 +55,12 @@ The canonical order reads names only, never data, so it adds no data-adaptive ch
 All in `src/cleverly/exposure_ranking.py`.
 
 - **A.** At `:1375`, extend `chosen` with the other candidates sorted by `_canonical_key`
-  (`:1125`, the X160-F1 key: digit runs as numbers, then the label, so distinct names never tie).
+  (`:1126`, the X160-F1 key: digit runs as numbers, then the label, so distinct names never tie).
   Sort once before the loop. `rank_exposures_plan` runs the same generator (`:1862`), so the plan
   prices the same designs.
 - **B.** After the fit loop (`:1651`), sort `raw` by the canonical key of its candidate. The sort is
   stable, so a candidate's parameters keep their fit order. `_canonical_step_down` stays as it is.
-- **C.** At `:1679`, the entry order sorts by `(adjusted, own p-value)`, stable on B's order.
+- **C.** At `:1678`, the entry order sorts by `(adjusted, own p-value)`, stable on B's order.
 - Docstrings: `rank_exposures` (`covariates`, `adjust_for_other_candidates`, `multiplier_seed`,
   Returns), `rank_exposures_plan`, `_canonical_step_down`.
 
@@ -71,23 +71,31 @@ move the estimates.
 
 ## 4. Tests
 
-In `tests/unit/test_rank_exposures_max_t.py`, beside the X160-F1 test, on a small frame with two
-binary candidates and one three-level candidate, seeded column-sensitive trees, cross-fitted:
+In `tests/unit/test_rank_exposures_max_t.py`, on a small frame with two binary candidates and one
+three-level candidate, seeded column-sensitive trees, cross-fitted:
 
 1. Every permutation of the candidates gives a `to_frame()` exactly equal to the reference, with
    no sorting by the test: estimates, SEs, intervals, raw and adjusted p-values, `adjustment_set`
-   and row order. Under `max_t` and `bh`. The `correlation` matrix is exactly equal.
+   and row order. The `correlation` matrix is exactly equal. Cases: `max_t`, `max_t` at a nonzero
+   `multiplier_seed`, `bh`, the other candidates named in a fixed non-canonical `covariates=` (the
+   fixed-order control), and `adjust_for_other_candidates=False`. Each case asserts the exact
+   adjustment sets.
 2. **Mutation control for A.** With `_canonical_key` patched to a constant, the stable sort keeps
    the listing order, and the estimates must move by more than 1e-3. This also shows that the
    learner reads the column order, without which test 1 is blind.
-3. Fixed-order control: the other candidates named in `covariates=` keep the user's order in
-   `adjustment_set`, and a reversed `covariates=` moves the estimates (the user's order is honoured).
-4. `adjust_for_other_candidates=False` is order-invariant, and its `adjustment_set` holds no other
-   candidate.
-5. `X2` joins before `X10`.
-6. Tie order: two rows with equal adjusted p-values sort by their own p-value in every listing
-   order. The test asserts that the tie occurs.
-7. The X160-F1 regression test stays unchanged and passes.
+3. The order of `covariates=` is the caller's: reversing it is kept in `adjustment_set` and moves
+   the estimates by more than 1e-3.
+4. `X2` joins before `X10`.
+5. **Witness for C.** Two rows tie on the adjusted p-value and the canonically later one has the
+   smaller own p-value, so it must come first. The test asserts the tie and that opposition.
+6. **Witness for B.** Two strong effects tie on both p-values (n = 4,000, both at the 1e-15 floor):
+   the rows follow their names in either listing order. The test asserts the double tie.
+7. **X160-F1 regression.** Its control replaced `_canonical_step_down` in the whole call, which B
+   makes blind because rows now arrive sorted. The comparison and its control move to
+   `_canonical_step_down` itself, permuting labels, p-values and correlation together, with the
+   same bounds (at most 1e-12 shipped, more than 1e-3 in the given order). Test 1 holds the whole-call half.
+
+Removing A, B or C from the source must each fail at least one test.
 
 ## 5. Studies: rerun classification
 
