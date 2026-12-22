@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Rev 2 addresses all four findings including same-name retargeting and the learned cap control. Independent repeat review pending.
+- State: Review found that cached reference selection can differ from the receiving estimator. Amend the comparison checks and test replay.
 - Branches: Library `audit/x218` @ b933d94135b pushed, based on b933d94135b with X216 8c56abdf06c. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees (plans sparse).
 - Open decisions: None for Eric.
-- Next step: Review fitted policy checks. Merge after X216.
+- Next step: Verify cached reference. Merge after X216.
 
 ## Reproduction on e88577adc2a
 
