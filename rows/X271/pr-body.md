@@ -10,6 +10,8 @@ On a point-treatment fit, custom contrasts now read experimental. A built-in pos
 - `test_outcome_tail_grid.py` checks that the unbounded-outcome condition appears once alongside the callback evidence gap. The retargeted ATE still agrees with its measured parent and the warning counts stay fixed.
 - `test_support_label.py` pins the binary ratio's row, label, condition, limits and exact study citation. The ATE bootstrap citation stays on the parent alone.
 
+- `tests/tiers.py` puts the new committed coverage inventory in `ONCE` and the fitted procedure comparisons in `EVERY_WITH_STUDY_IMPORTS` because they use study fixtures. The fitted checks run on every interpreter. No existing test moves.
+
 No threshold, floor or exemption changes.
 
 ## Studies and checks

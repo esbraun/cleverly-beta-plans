@@ -15,3 +15,7 @@ Static repeat review against X271 revision 3, library 870164a6ad3..f0ae5a4befc. 
 ## Finding
 
 - Minor — rows/X271/pr-body.md:7–13. At review time the shared-test disclosure lists only the three original modules. Add the two tests/tiers.py entries and their rationale above before opening the PR. The tier edits themselves are necessary and preserve validation.
+
+## Remediation
+
+Adopted the minor finding. The [draft](pr-body.md) now discloses both new tier entries and their reasons.
