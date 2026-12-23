@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: Claim and plan #2158, clean plan review #2159. Static implementation review found no issues. Fresh docs review passed after fixing learner validation guidance. No study changes.
-- Branches: library `audit/x287` @ 9a8e882c81d. Plans #2161 recorded implementation review. #2167 covered library #1269 and the latest sync incorporates #1276.
-- Open PRs: no library PR yet.
-- Running jobs: GCP targeted verification of the eight unit files in the validation log plus lint, type checks and the pre-fix alias controls. No study artifacts or checkpoints. Runner reports sanitized totals and verifies VM and disk deletion.
+- State: Review complete. GCP passed 549 tests, repository Ruff lint and formatting and mypy. The temporary VM and disk were deleted and absence verified. The optional Sphinx attempt lacked myst_nb, so verify the docs build in CI.
+- Branches: library `audit/x287` @ 9a8e882c81d. Plans #2158, #2159, #2161 and #2167 hold the plan and reviews.
+- Open PRs: cleverly-tmle #1286 awaiting GitHub Actions.
+- Running jobs: GitHub CI, verification and docs impact on #1286. No GCP work remains.
 - Scratch: none
-- Open decisions: none. Preserve count and family gates, actual point carriers and both ATE positive checks.
-- Next step: resolve GCP check findings before opening the library PR.
+- Open decisions: none. No studies required.
+- Next step: check all workflows on the current head and open Red main issues. Merge when green, check main CI and archive X287.

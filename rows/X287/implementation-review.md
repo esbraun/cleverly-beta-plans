@@ -34,3 +34,7 @@ GCP at c855db30b3b gave 12 failures and 4 passes in the target matrix. The first
 | Alias keys | Adopted | 9a8e882c81d checks ey[0] and ey[1]. Fresh review verified data/validate.py:197–199 and targets/builtin.py:625 through targets/base.py:147. Exact estimate and draw key equality remains. |
 | I001 | Adopted | Same commit sorts the three imports. |
 | Missing longitudinal fixture | Adopted | Restore canonical data on the VM without editing the fixture. |
+
+### Final branch verification
+
+At 9a8e882c81d the eight targeted files passed on GCP (549 passed, 84 warnings). Repository Ruff check and format check passed, as did mypy (369 source files). At 29ac96dbf48 with the corrected alias witness both alias requests passed key equality then failed on the unsupported attribution as intended. Docs impact passed without waivers. The prose check reported no new finding. No evidence changed. The optional Sphinx command lacked myst_nb on the VM and requires a green CI docs build.
