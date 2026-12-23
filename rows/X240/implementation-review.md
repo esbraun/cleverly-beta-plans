@@ -68,3 +68,15 @@ Sphinx HTML passed, prose had no new findings, and changed-file Ruff and
 docs impact passed. The initial broad check lacked replicate files. A
 separate complete-data all-study check on the earlier branch reached 31%
 before cleanup. It supplies no full-suite verdict. Use the PR CI shards.
+
+## Shared outcome-tail grid
+
+PR #1275, CI 51209178444, 3.11 every shard 4/6, job 158172582926
+failed test_registered_arm_keys_keep_their_rows_and_point_support. It asked
+for point support without a target. That must fail closed for case-control.
+At 51cec43b2 the shared test names RR for both measured controls. It also
+checks experimental unnamed point and Wald requests with no positive
+evidence, retained limits, one binary qualification and both exact row IDs.
+Fresh independent review found no issue. All 69 keys and the original
+coverage checks remain. Changed-file Ruff, formatting and docs impact pass.
+No source or study change. Require the replacement CI run to verify the grid.
