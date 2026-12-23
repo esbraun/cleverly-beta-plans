@@ -131,7 +131,7 @@ overlap failure. The docs must say so. $\nu$ and $a$ are read from the same samp
    laws the rule reaches every boundary pair, among them the registered study's lowest supported pair (strata V=1, dose 0.25,
    Kish 139, median df 64), and no interior pair. It also fires in the centre of the range when the outcome is rare or
    heavy-tailed, as it should.
-   **Order:** `_fit_prepared` combines the pairs' records for the band's label (`dose:1799`) **before** this limit is attached.
+   **Order:** `_fit_prepared` combines the pairs' records for the band's label (`dose:1795`) **before** this limit is attached.
    `combine_support` calls records with different limits two support rows, so the other order would turn a measured band
    `experimental` for a false reason.
 5. **Pair against band.** `DoseResponseResult` gains `band_shortfalls`: the names, in report order and below-floor pairs included,
