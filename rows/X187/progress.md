@@ -3,28 +3,23 @@
 ## Current state
 
 - **State:** part A (label invariance, the wrong reference arm) is on cleverly-tmle main at `0ebd1067c`
-  (#1272). Part B needs its plan.
+  (#1272). Part B's [plan](plan.md) rev 5 passed its fourth review with no blocker or major. No part B code
+  exists yet.
 - **Branches:** none with unmerged work.
 - **Open PRs:** none.
 - **Running jobs:** none.
 - **Open decisions:** none.
-- **Next step:** write part B's plan, replacing `plan.md`, from the facts below.
+- **Next step:** implement part B on a new cleverly-tmle branch from main, in the order of plan section 9,
+  then an implementation review.
 
-### Part B: what is known
+### What the implementer should know
 
-`_conditional_centring` (`src/cleverly/estimators/tmle.py`) gives every ATT of a clustered point fit the
-weights of all rows outside the reference arm, and every ATC those of the reference arm.
-
-- **More than two arms.** `att[b vs a]` is E[Y^b - Y^a | A = b] (`targets/builtin.py:1067` at `bd9cb302`),
-  so its curve is centred on arm b alone. Review 1 measured .027723 against .027568 for one contrast and
-  .022254 against .022570 for the other.
-- **Strata.** `att[s=1]` gets the treated rows of every stratum. SE .027143 against .027322 with the
-  stratum's own mass.
-- **To settle first.** Whether every stratum estimate has the same gap, the ATE and arm means included:
-  they read the whole fit's row or weight mass, and their curves are centred on the stratum. Compare
-  with `docs/technical-reference/inference.md`, "Clusters" (the row's centring coefficient c_i).
-- **Why it is separate.** It changes a stated convention and may move measured cells of the few-cluster
-  studies (kinds `stratum_*` and the three-arm ones). The plan lists each study it moves and applies
-  [when a study reruns](../../guide/studies.md#when-a-study-reruns).
-- **No longitudinal code** reads this mass, so X54 does not wait for part B.
-- X238 (cleverly-tmle #1269) edits the `ClusterReference` call beside this code.
+- **Studies.** Part B reruns nothing. It moves the `stratum_*` cells of `few_cluster_point_estimands` (S-l1),
+  whose rerun is already pending under fix 6 and waits for X313. Part B should merge before that rerun, and
+  X313's width projection must count the 1% to 4% wider whole-cluster strata intervals.
+- **X54 S-l2 and S-l3** read the same numbers before and after, so their runs do not wait.
+- **Open cleverly-tmle PRs on the same files:** X238 (#1269) adds an argument beside the `ClusterReference`
+  call and a method to that class. #1277 edits `longitudinal/structural.py`. Merge main before the PR.
+- **Most missed so far:** readers that recompute a clustered variance after the stamp. Reviews 1 to 3 each found
+  some. Write test 14 (the scan) first and let it list them.
+- **Probes** are in [probes/part-b](probes/part-b). Run them with cleverly-tmle's venv.

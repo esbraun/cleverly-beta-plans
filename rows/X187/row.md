@@ -2,10 +2,10 @@
 order: 170
 priority: S2
 title: [Make clustered point inference invariant to arm labels](scope.md)
-status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B, the stratum and three-arm ATT/ATC masses, is free for its plan phase
-owner: none
-next: Plan part B from [progress](progress.md) "Current state".
-fix: S2.1 | X187 | EFA-003 part B · Centre clustered stratum and three-arm ATT and ATC on their own arm | reviewed plan and merge | none
+status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B: [plan](plan.md) rev 5 reviewed clean, ready to implement
+owner: Claude thread "Correct clustered ATT standard errors [X187]"
+next: Implement part B from the plan, section 9 order, in a new thread.
+fix: S2.1 | X187 | EFA-003 part B · Centre each clustered variance on its own estimate (strata, three-arm and known-score ATT, contrasts, sensitivity limits) | implementation review and merge | none
 ---
 
 ## Log
@@ -15,3 +15,8 @@ fix: S2.1 | X187 | EFA-003 part B · Centre clustered stratum and three-arm ATT 
 - 2026-12-22: [plan review 2](plan-review-2.md): 5 minors, folded into rev 3. Part A code and tests pushed.
 - 2026-12-22: [implementation review](implementation-review.md): 1 major, 3 minors, 1 nit, fixed. PR 1272 opened.
 - 2026-12-23: PR 1272 merged with every CI job green. Part A is done, and the row stays open for part B at S2.
+- 2026-12-23: part B claimed. The gap covers every clustered stratum estimate, not only the ATT and ATC, and also the known-score ATT and mixed contrasts. No study reruns for it, and X54 S-l2 and S-l3 do not move.
+- 2026-12-23: [plan review b1](plan-review-b1.md): 1 blocker, 4 majors, 6 minors, all adopted in rev 2.
+- 2026-12-23: [plan review b2](plan-review-b2.md): 3 majors, 3 minors, all adopted in rev 3.
+- 2026-12-23: [plan review b3](plan-review-b3.md): 2 majors, 2 minors, all adopted in rev 4.
+- 2026-12-23: [plan review b4](plan-review-b4.md): 1 minor, folded into rev 5. The plan phase is done.
