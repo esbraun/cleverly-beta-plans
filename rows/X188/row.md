@@ -2,8 +2,8 @@
 order: 171
 priority: S2
 title: [Correct the E-value decision rule](scope.md)
-status: S2 EFA-004 confirmed on main; plan reviewed clean, ready for implementation
-owner: thread "Correct misleading E-value reading [X188]"
+status: S2 EFA-004 confirmed on main; plan reviewed clean, implementation in progress
+owner: thread "Reword E-value explanations [X188]"
 next: Implement [plan rev 4](plan.md) from [progress.md](progress.md).
 fix: S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance checks](scope.md#acceptance-criteria) and merge | none
 ---
@@ -15,3 +15,4 @@ fix: S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance ch
 - 2026-12-23: first plan review found 3 majors and 5 minors, all adopted in rev 2.
 - 2026-12-23: second plan review found 2 majors, 4 minors and 2 nits, all adopted in rev 3.
 - 2026-12-23: third plan review found one nit, fixed in rev 4. Plan phase closed.
+- 2026-12-23: implementation phase claimed.
