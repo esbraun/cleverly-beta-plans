@@ -2,14 +2,17 @@
 
 ## Current state
 
-Plans `audit/x240` @ e91ac8fac clears the statistical claims. Library
-`audit/x240` @ e2600091b is pushed. All reviews clear. Changed-file Ruff
-and docs impact passed with pr-body.md. No study or decision for Eric.
-No library PR, VM or running test. All three slots occupied at last check.
+Plans `audit/x240` follows #2089. Library `audit/x240` @ 8ee9169bd pushed.
+Code and claim reviews clear. GCP focused run passed 165 tests plus the
+corrected labelled test separately. All six witnesses fail on bdeda5662.
+Mypy passed on 369 source files. All 25 prose tests passed after the split.
 
-Scratch: TEMP/x240-checks (private helpers), efa240-tmle and efa-coord-plans worktrees.
+GCP wave x240-check-a (one hour). No study, library PR or decision for Eric.
+Scratch: TEMP/x240-checks, efa240-tmle and efa-coord-plans worktrees.
 
-Next, check fleet capacity, run the one-hour launcher wave per guide/study-vm.md
-and use invoke.ps1 with targeted.sh at the library head. Verify new tests against
-bdeda5662 then corrected source. Collect results and delete VM and disk. Update
-the draft body, repeat docs impact and check the X218 repair of #1268 before PR.
+Monitor evidence.ps1 with evidence.sh at 004908e7f (complete data, evidence.log),
+and fix.ps1 with docs.sh at 8ee9169bd (docs.log). The initial broad test
+attempt (resume.log) lacked replicate files. Use the complete run, with
+the newer prose gate for the only subsequent change. Verify results before
+deleting the VM and checking disks. Finish the body, repeat docs impact and
+check the main incident #1268 (repair #1271) before opening a library PR.
