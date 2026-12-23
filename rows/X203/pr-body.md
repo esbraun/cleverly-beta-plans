@@ -1,0 +1,21 @@
+## What this changes
+
+X203 addresses EFA-020. Start with `_tied_sets` in `src/cleverly/sensitivity/_simulated_confounding_continuous.py`. Replay allocated two tables over every subset of competing causes. With 24 observed causes and 200 people who had the first event type, each table alone requested 12.5 GiB even when event times were disjoint.
+
+The sampler now considers positive jumps for one person at a time. It groups subsets by the largest included competitor and accepts a proposal according to the recorded winner’s share. This preserves the conditional law. With d positive competitors the expected number of attempts is at most d for d ≥ 1. Preparation checks its numerical workspace against the fit’s memory budget before fitting replay models. No public parameter or result field changed. A seed reproduces the new draw, although draws with multiple competitors can differ from earlier versions.
+
+## Evidence
+
+The finite oracle enumerates small cases independently. Tests cover the original winner, conditioning near floating-point limits, retries, the 24-cause public surface, dense simultaneous jumps and memory refusal before drawing. Two new test modules add coverage without edits to shared exemptions or thresholds.
+
+No registered study runs continuous simulated confounding. Survival estimation, calibration and refutation drivers do not call the latent tie sampler. All registered studies are unaffected and their artifacts are unchanged.
+
+## Docs
+
+The sensitivity guide and the continuous survival and validation references explain preparation, the posterior and refit costs.
+
+Docs-waiver: docs/user-guide/survival-exact-times.md: The overview lists unchanged stress test inputs and links to the updated sensitivity guide for replay details.
+
+## Checks
+
+Targeted validation and the original guarded witnesses run on GCP. GitHub Actions covers the repository-wide checks.

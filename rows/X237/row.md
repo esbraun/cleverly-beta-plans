@@ -2,9 +2,9 @@
 order: 220
 priority: S1
 title: [Protect in-sample ATE inference with many covariates](scope.md)
-status: S1 EFA-054 fix confirmed; Part A of [plan](plan.md) rev 6 done, its study passed; cleverly-tmle #1280 merges in a batch PR
-owner: Claude project threads "Implement wide-data ATE interval labels [X237]" (Part A, until it merges) and "Limit wide-data longitudinal intervals [X237]" (Part B)
-next: Part B, longitudinal in-sample fits: plan phase under way since 2026-12-23 ([progress](progress.md)).
+status: S1 EFA-054 fix confirmed; Part A of [plan](plan.md) rev 6 merged (cleverly-tmle #1280, in #1285); Part B in progress
+owner: Claude project thread "Implement longitudinal width limit [X237]" (Part B)
+next: Part B, longitudinal in-sample fits: finish the count of registered cells, then the study's design review, run and PR. Start from [progress](progress.md).
 ---
 
 ## Log
@@ -21,3 +21,7 @@ next: Part B, longitudinal in-sample fits: plan phase under way since 2026-12-23
 - 2026-12-22: Part A's code and tests are on cleverly-tmle branch `claude/project-thread-ci8r2m`. No docs, study or PR yet.
 - 2026-12-23: the study `in-sample-design-width` passed all 73 gated cells and 3 primary tests. Registered, and the final review's findings are fixed.
 - 2026-12-23: Part B claimed by the thread "Limit wide-data longitudinal intervals [X237]"; plan phase.
+- 2026-12-23: Part B planned in [plan-b.md](plan-b.md), rev 1 to 7. Seven reviews: rev 1 to 3 had blockers or majors on rare events, closing sites and pairs; rev 4 to 6 on how labels combine. [Review 7](plan-b-review-7.md): implement, one nit, which the handoff carries. Whether events count is on a decision card to Eric.
+- 2026-12-23: Part B coded on cleverly-tmle `claude/project-thread-2p7gdd`. [Implementation review 1](impl-review-b1.md): no blocker, 5 majors. [Review 2](impl-review-b2.md): 4 minors. All fixed. The first 1,000 draws of every registered cell near a limit keep its label.
+- 2026-12-23: Part A merged into cleverly-tmle main as #1280, inside batch PR #1285 (`6a08da3d`).
+- 2026-12-23: Eric chose "Yes, point and longitudinal fits" on the card "Should rare events also count toward the 2% column limit?". Point fits of a binary outcome now need 12.5 events per column too, with a small study of their own ([plan-b.md](plan-b.md), section 11).
