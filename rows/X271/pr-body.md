@@ -14,6 +14,8 @@ On a point-treatment fit, custom contrasts now read experimental. A built-in pos
 - `test_option_outcome_by_arm_witness.py` separates the pooled native RR and OR from two opaque callbacks. It pins the native study citation, checks the callback evidence gap and retains the existing T53, arithmetic and parent controls.
 - `test_small_sample_scale.py` records the reconstructed ratio in the derived-builder inventory. Its outcome family comes from both arm inputs. The regression checks a shared family and a missing one.
 
+The point inventory also pins the derivative-only C10 multi-arm row. Its measured difference grants no ratio support. Both RR and OR refusals are checked.
+
 No threshold, floor or exemption changes.
 
 ## Studies and checks
@@ -25,6 +27,8 @@ The new subtraction regression failed on the original code at bdeda566241 becaus
 - 94 focused tests passed, covering the three functions, projections and leverage, result surfaces, registered routes, evidence records, callback kinds and shared controls.
 - 545 related tests passed, covering contrasts, leverage, target support, repeated fits, bootstrap, mediation, support reasons, test tiers and the docs map.
 - 12 documentation runtime examples passed. Ruff lint and formatting, mypy, prose review and the warning-strict docs build passed.
+
+After the derivative support merge, 958 targeted Python 3.11 checks passed, including both repaired CI checks and the point inventory. Two of the 958 passed on recheck after restoring the committed selection folds omitted by the lean checkout. The configured Python 3.12 type check passed on all 369 source files.
 
 Docs-waiver: docs/technical-reference/index.md: The table identifies fitted targets and their studies. No study entry, verdict or measured target changes.
 Docs-waiver: docs/user-guide/results-assessment.md: The guide explains how to read a support reason and save a result. Neither operation changes and it promises no inherited label for a derived ratio.
