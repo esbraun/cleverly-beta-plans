@@ -12,6 +12,8 @@ The shared reader test in `tests/unit/test_point_vector_treatment.py` now requir
 
 The six registered studies on the shared calibration path are unaffected. `calibration-slope-warning`, `learner-assessment-families` and `learner-assessment-longitudinal` keep the same eligible family and slope thresholds. `inverse-weight-calibration`, `inverse-weight-calibration-families` and `inverse-weight-calibration-longitudinal` keep the same groups, work counts, references, draws and seeded tests. None requests the preview or deferral. No registered study artifacts changed.
 
+An unrelated CI failure exposed an unseeded inner split in the shared competing-risks plotting fixture in `tests/unit/test_plotting_x100.py`. The split could give both causes identical weights. The fixture now fixes the Super Learner seed to 0. The test still requires different weights, correct bars for each cause and the same mutation control. The failing case passed headlessly. No production seeding changed.
+
 ## Docs
 
 Updated the assessment and results guides, workflow, sensitivity API, validation methods, point result docstrings and architecture invariants. This audit fix has no roadmap entry.
