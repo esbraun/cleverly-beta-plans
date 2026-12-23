@@ -28,6 +28,6 @@ Docs-waiver: docs/user-guide/results-assessment.md: Readers retrieve support rea
 - [x] CI test shards, packaging and installation on 51cec43b2 before the sync with #1267
 - [x] GCP after #1267 and #1278 on ed072c985, 1,511 passed and 32 skipped, including all seven declared case-control limitations and derivative support. Mypy passed on 369 files.
 - [x] GCP on 35779d531 after #1269 and #1276, 1,693 passed and 32 skipped. Mypy passed on 369 files. Prose and strict Sphinx passed.
-- [ ] Integrated CI after #1269 and #1276, covering cluster qualifications and reciprocal risk ratios
+- [x] Integrated CI after #1269 and #1276, covering cluster qualifications and reciprocal risk ratios
 
 The initial broad verification used a lean checkout missing replicate files. The targeted evidence checks used the complete data. The separate all-study check exceeded the available GCP window. CI verifies the full set of registered studies.
