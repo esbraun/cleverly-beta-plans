@@ -14,3 +14,4 @@ next: Runners draw stage 2 from `rows/X310/runner-brief-2.md` (cloud, 228 CPU-h)
 - 2026-12-22: design review clean after a repeat and a confirmation ([review](design-review.md)); [runner brief 1](runner-brief-1.md) written.
 - 2026-12-22: stage 1 stopped on a sample that the library refuses. The driver now counts it as a failed fit; reviewed twice, and restarted from the start at `feec0717` ([design review](design-review.md), "Driver failures").
 - 2026-12-22: stage 1 read ([reading](readings/stage-1.md)). All 18 controls hold. Two folds are a K defect for `LTMLE`, `SequentialDR` and `LongitudinalIPSI` on correct nuisances; `TMLE` passes; `BlipProjection` is open.
+- 2026-12-23: stage 2 runs. Google workers pinned to one CPU each after a thread slowdown in `blip:ad`; no number changes ([progress](progress.md)).
