@@ -56,6 +56,12 @@ the remaining keys would need it again. These are rescalings, not a rerun.
 - **What triggers the run:** a library fix that narrows clustered intervals at 9 to 20 clusters, where
   the remaining failures sit. X313 is the candidate. No one has checked that its rule reaches these
   cells.
+- **X187 part B does not release it** (checked 2026-12-23 at cleverly-tmle `6a08da3d`, #1285). Part B
+  had to land first, because it moves this study's `stratum_*` keys, but it widens their standard
+  errors: by 0.8% on average over the refitted draws common to both commits. Every other key's
+  standard error is unchanged to the bit on those draws. On the
+  same draws the projected red cells go from 243 to 252, and still 43 of the 60 sampled keys stay red,
+  31 of them above 1.25. 26 of the 43 are not stratum keys, so part B cannot reach them.
 - **Check before launching:** repeat the projection at that fix's commit, with at least 30 of the
   committed audit draws per key (about 4 core-h). Launch when it forecasts that the keys clear, and
   re-pin `RUN` in `brief-rerun-gcp.md`.
