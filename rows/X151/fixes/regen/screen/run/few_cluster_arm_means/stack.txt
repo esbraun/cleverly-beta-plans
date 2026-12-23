@@ -1,5 +1,5 @@
 python 3.13.14
-cpu Intel(R) Xeon(R) Processor @ 2.30GHz
+cpu Intel(R) Xeon(R) Processor @ 2.10GHz
 numpy 2.5.4
 scipy 1.18.1
 pandas 3.1.1
