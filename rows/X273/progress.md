@@ -2,6 +2,9 @@
 
 ## Current state
 
-Claimed for source confirmation. Hold PRs for the main failure tracked in cleverly-tmle #1268, owned by #1271. No jobs or open decisions.
+The [reviewed plan](plan.md) restricts evidence to measured differences after leverage. [Review](plan-review.md) and [repeat](plan-review-2.md) are complete. Claim merged in plans #2091.
 
-Next, compare the five C10 designs and the F44 gate at bdeda566241 against the registered targets. Keep X271 transformations separate. Plans and library branch name is audit/x273.
+- Plans `audit/x273` @ ca75b76ce6cc. Library `audit/x273` starts at bdeda566241. No library PR. Library issue #1268 has a fix in #1271.
+- No jobs or open decisions. No studies needed for attribution alone.
+- Scratch: none.
+- Next, implement sections 3 and 4. Check mixed binary families and finalization on fitted and swept results. Coordinate shared support files with X271.
