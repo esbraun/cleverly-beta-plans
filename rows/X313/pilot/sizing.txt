@@ -1,0 +1,96 @@
+site ate
+  U+dall: cov 0.964 SE/SD 1.001+-0.013 P(SE gate at 40000) 1.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 1.85 (n 236), just above: 1.71 (n 218); coverage c<2 0.984, c in [2,3) 0.972; share c<2 0.260
+  shipped: cov 0.968 SE/SD 1.127+-0.014 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 9.67 (n 236), just above: 1.50 (n 218); coverage c<2 1.000, c in [2,3) 0.965; share c<2 0.260
+  base: cov 0.906 SE/SD 0.870+-0.011 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 0.0000
+site att
+  U+dall: cov 0.929 SE/SD 0.991+-0.016 P(SE gate at 40000) 1.0000 P(cov lower>=.935) 0.0000
+     width/base just below 2: 1.56 (n 246), just above: 1.49 (n 260); coverage c<2 0.953, c in [2,3) 0.937; share c<2 0.264
+  shipped: cov 0.951 SE/SD 1.129+-0.019 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 10.09 (n 246), just above: 1.56 (n 260); coverage c<2 1.000, c in [2,3) 0.942; share c<2 0.264
+  base: cov 0.878 SE/SD 0.827+-0.012 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 0.0000
+site ey1
+  U+dall: cov 0.960 SE/SD 1.000+-0.013 P(SE gate at 40000) 1.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 2.54 (n 143), just above: 2.18 (n 136); coverage c<2 0.996, c in [2,3) 0.995; share c<2 0.141
+  shipped: cov 0.958 SE/SD 1.125+-0.015 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 11.23 (n 143), just above: 1.72 (n 136); coverage c<2 1.000, c in [2,3) 0.979; share c<2 0.141
+  base: cov 0.904 SE/SD 0.869+-0.011 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 0.0000
+site ey0
+  U+dall: cov 0.958 SE/SD 1.011+-0.014 P(SE gate at 40000) 1.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 2.53 (n 125), just above: 2.26 (n 135); coverage c<2 1.000, c in [2,3) 0.992; share c<2 0.142
+  shipped: cov 0.957 SE/SD 1.139+-0.016 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 11.23 (n 125), just above: 1.72 (n 135); coverage c<2 1.000, c in [2,3) 0.982; share c<2 0.142
+  base: cov 0.904 SE/SD 0.876+-0.011 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 0.0000
+site24 ate
+  U+dall: cov 0.972 SE/SD 1.038+-0.013 P(SE gate at 20000) 0.9977 P(cov lower>=.935) 1.0000
+     width/base just below 2: 1.81 (n 225), just above: 1.69 (n 224); coverage c<2 0.976, c in [2,3) 0.972; share c<2 0.337
+  shipped: cov 0.986 SE/SD 1.194+-0.015 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 9.68 (n 225), just above: 1.73 (n 224); coverage c<2 1.000, c in [2,3) 0.980; share c<2 0.337
+  base: cov 0.931 SE/SD 0.898+-0.011 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 0.0000
+site24 att
+  U+dall: cov 0.953 SE/SD 1.025+-0.015 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 1.50 (n 267), just above: 1.49 (n 252); coverage c<2 0.933, c in [2,3) 0.965; share c<2 0.352
+  shipped: cov 0.982 SE/SD 1.171+-0.018 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 9.44 (n 267), just above: 1.71 (n 252); coverage c<2 1.000, c in [2,3) 0.971; share c<2 0.352
+  base: cov 0.930 SE/SD 0.873+-0.012 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 0.0000
+site24 ey1
+  U+dall: cov 0.971 SE/SD 1.075+-0.014 P(SE gate at 20000) 0.0003 P(cov lower>=.935) 1.0000
+     width/base just below 2: 2.29 (n 147), just above: 2.15 (n 142); coverage c<2 0.988, c in [2,3) 0.984; share c<2 0.189
+  shipped: cov 0.981 SE/SD 1.239+-0.017 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 11.23 (n 147), just above: 1.95 (n 142); coverage c<2 1.000, c in [2,3) 0.991; share c<2 0.189
+  base: cov 0.936 SE/SD 0.926+-0.012 P(SE gate at 20000) 0.0004 P(cov lower>=.935) 0.0265
+site24 ey0
+  U+dall: cov 0.976 SE/SD 1.068+-0.014 P(SE gate at 20000) 0.0113 P(cov lower>=.935) 1.0000
+     width/base just below 2: 2.37 (n 140), just above: 2.06 (n 159); coverage c<2 0.989, c in [2,3) 0.988; share c<2 0.191
+  shipped: cov 0.983 SE/SD 1.230+-0.016 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
+     width/base just below 2: 11.23 (n 140), just above: 1.95 (n 159); coverage c<2 1.000, c in [2,3) 0.984; share c<2 0.191
+  base: cov 0.940 SE/SD 0.919+-0.012 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 0.6622
+within14 ate
+  U+dall: cov 0.953 SE/SD 0.997+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.968 SE/SD 1.098+-0.013 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
+  base: cov 0.952 SE/SD 0.992+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+within14 att
+  U+dall: cov 0.957 SE/SD 1.012+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.967 SE/SD 1.119+-0.013 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
+  base: cov 0.952 SE/SD 0.999+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+within14 ey1
+  U+dall: cov 0.946 SE/SD 1.000+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9999
+  shipped: cov 0.961 SE/SD 1.100+-0.013 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
+  base: cov 0.944 SE/SD 0.995+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9982
+within14 ey0
+  U+dall: cov 0.953 SE/SD 1.011+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.963 SE/SD 1.113+-0.013 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
+  base: cov 0.951 SE/SD 1.005+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+thin ate
+  U+dall: cov 0.948 SE/SD 1.002+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.950 SE/SD 1.023+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  base: cov 0.944 SE/SD 0.988+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9971
+thin att
+  U+dall: cov 0.951 SE/SD 1.004+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.951 SE/SD 1.033+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  base: cov 0.944 SE/SD 1.004+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9953
+thin ey1
+  U+dall: cov 0.952 SE/SD 1.014+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.954 SE/SD 1.035+-0.012 P(SE gate at 20000) 0.9999 P(cov lower>=.935) 1.0000
+  base: cov 0.945 SE/SD 0.998+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9996
+thin ey0
+  U+dall: cov 0.952 SE/SD 0.999+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.952 SE/SD 1.008+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  base: cov 0.950 SE/SD 0.997+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+weights ate
+  U+dall: cov 0.962 SE/SD 1.002+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.973 SE/SD 1.049+-0.012 P(SE gate at 20000) 0.9117 P(cov lower>=.935) 1.0000
+  base: cov 0.960 SE/SD 0.998+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+weights att
+  U+dall: cov 0.964 SE/SD 1.011+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.977 SE/SD 1.064+-0.012 P(SE gate at 20000) 0.0715 P(cov lower>=.935) 1.0000
+  base: cov 0.961 SE/SD 1.001+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+weights ey1
+  U+dall: cov 0.962 SE/SD 1.017+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.970 SE/SD 1.065+-0.012 P(SE gate at 20000) 0.0410 P(cov lower>=.935) 1.0000
+  base: cov 0.961 SE/SD 1.013+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+weights ey0
+  U+dall: cov 0.964 SE/SD 1.000+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+  shipped: cov 0.971 SE/SD 1.046+-0.012 P(SE gate at 20000) 0.9578 P(cov lower>=.935) 1.0000
+  base: cov 0.962 SE/SD 0.996+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
