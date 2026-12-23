@@ -2,9 +2,9 @@
 order: 201
 priority: S1
 title: [Check density grid resolution on T21](scope.md)
-status: S1 EFA-035 Integrated GCP run ad1c98f2e27
+status: S1 EFA-035 X238 sync reviewed 91fba57c472
 owner: audit/x218
-next: Verify four-worker run and full CI on ad1c98f2e27.
+next: Verify GCP suite, integration modules and CI 51285265477.
 ---
 
 ## Log
