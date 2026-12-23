@@ -34,3 +34,11 @@ correction. The review found one major omission under the nuisance standard.
 A fresh review verified the three links, the model descriptions and the
 guidance at e2600091b with no findings. Docs impact passed with the draft
 body. Repeat after finalizing the body or pushing more changes.
+
+## Test and documentation remediation
+
+| Finding | Fix and verification |
+| --- | --- |
+| The labelled-arm test classified expanded display names. Its bootstrap assertion required a shared warning to remain contiguous with each restriction. | At 86e60e139 use the resolved fit request and pin Design I. At 205c312a4 require both count and prohibition pairs and the exact shared qualification once. On GCP this test fails on bdeda5662 with a supported OR and passes on the branch. |
+| Matrix policy parsing carried a gated label into reporting studies. | At 004908e7f label the two smaller studies reporting. A fresh review of both fixes found no weakened tests, policy changes or incorrect claims. |
+| The prose gate flagged a long paragraph. | At 8ee9169bd separate the designs and keep the claims. All 25 prose checks passed on GCP. |
