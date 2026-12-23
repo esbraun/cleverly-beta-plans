@@ -4,7 +4,7 @@
 
 - State: the plan phase is done. [plan.md](plan.md) rev 3 is the plan to implement. Two reviews are closed
   ([1](plan-review.md), [2](plan-review-2.md)). No cleverly-tmle code is written.
-- Branches: none in cleverly-tmle. Start one from main (the plan cites `6a08da3d`).
+- Branches: the work goes on cleverly-tmle `claude/project-thread-h6frex`, started from main. The plan cites `6a08da3d`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
@@ -28,3 +28,4 @@ One dated entry per step, newest last.
 - 2026-12-23: finding rechecked at `6a08da3d` and plan rev 1 written.
 - 2026-12-23: review 1 fixed in plan rev 2; study D resized to 20,000 draws; X326 opened.
 - 2026-12-23: review 2 found no blocker or major; its minors are fixed in plan rev 3. Handoff written.
+- 2026-12-23: implementation phase claimed by its thread.
