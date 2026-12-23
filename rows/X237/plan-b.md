@@ -315,6 +315,10 @@ the most columns and the fewest units that **together** keep 99.5% of the draws,
 Where no pair is possible the label moves, and the PR lists it with its numbers. **Stop rule:** never raise a limit. For each interval kind of a row, count the row's measured targets, its restricted calibrations (`RESTRICTED_CALIBRATIONS`) and its measured bands at the `n` of their cells. A kind that
 loses all of them goes back to a plan revision, and the list goes to Eric before the code depends on it.
 
+**Result of the count (2026-12-23).** Every passed cell of every registered in-sample longitudinal study was counted: 10 draws each, then 2,000 draws of the cells near a limit, or all 1,600 of a study that has no more. 214 of 1,049 targets in
+26 studies are past a limit in more than .5% of draws. All of them get studied designs, 220 in total, that keep at least 99.5% of the draws together. So no scored target loses its label and the stop rule does not apply. The tables are
+`tests/studies/longitudinal_width_cells.csv` and `longitudinal_width_designs.csv` in cleverly-tmle, and `tests/unit/test_design_width_studies.py` checks both.
+
 Study learners that build their own columns (`CellMeans` and similar) are lower bounds. Those whose study needs a pair declare
 `cleverly_design_columns`, in the study's own module and with no refit. `MarkovCellMeans` needs it too: it is offered 5 columns and fits 2.
 

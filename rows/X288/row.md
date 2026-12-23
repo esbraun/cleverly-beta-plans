@@ -2,9 +2,9 @@
 order: 271
 priority: S1
 title: [Bind simultaneous support to the scored target set](scope.md)
-status: S1 EFA-105 GCP verification in progress
+status: S1 EFA-105 library #1296 CI fix under verification
 owner: Codex X288
-next: Inspect the witness and corrected runs, review notebook changes and resolve failures.
+next: Test 43f07b70b4e on GCP, then update the PR and verify every job.
 ---
 
 ## Log
@@ -14,3 +14,6 @@ next: Inspect the witness and corrected runs, review notebook changes and resolv
 - 2026-12-23 Record X288 regression witnesses and documentation changes. Library `codex/x288-family` @ 932f116cd30.
 - 2026-12-23 Record X288 implementation review and docstring correction. Library `codex/x288-family` @ 109c1d350d5.
 - 2026-12-23 Track X288 targeted validation and notebook execution. Library `codex/x288-family` @ 109c1d350d5.
+- 2026-12-23 Record X288 paired verification and repeat review. Library `codex/x288-family` @ 64f8af7b961.
+- 2026-12-23 Record X288 green targeted checks and library PR 1296. Library `codex/x288-family` @ 55c38b040a5.
+- 2026-12-23 Review X288 design width summary correction. Library `codex/x288-family` @ 55c38b040a5.

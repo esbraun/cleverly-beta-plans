@@ -35,3 +35,7 @@ The first `nox -s docs` run exposed three unresolved links. MyST indexes heading
 - `python -m tests.docs_impact --worktree --body-file <pr-body.md>` passed with the final PR body.
 
 The operator verified the private GCP snapshots by checksum and deleted the VM. Both the instance and disk inventories were clear for this run. No local queue item, study output or comparator remains.
+
+## Shared cache inventory
+
+The first PR run flagged an unclassified generator in the Python 3.11 fifth shard. Commit 1f637940ff6 changes only the shared cache audit. It records the seed source and requires exactly one matching call. See cache-inventory-review.md. The worktree docs check passed with the revised body. The local environment lacked cloudpickle for pytest collection. The isolated W9 source inventory passed, and deleting or duplicating the call in the in-memory list failed as required. The replacement CI run must pass on this head.

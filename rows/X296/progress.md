@@ -2,9 +2,9 @@
 
 ## Current state
 
-- **State** The branch passed focused repeat review and docs impact. Targeted checks and mutation controls are assigned to a GCP operator. No library PR until runtime verification clears.
-- **Branches** Library `codex/x296-histories` @ 8bdf35b659df364c51fd4b440340cf785a7e6fbe, pushed.
-- **Open PRs** None for implementation.
-- **Running jobs** Waiting for GCP capacity. Run the Riesz unit modules, plot matrix, sweep, inference registry, provenance and docs map with pytest, the three review mutations, Ruff, mypy, prose and nox docs. Keep logs private. No study results to register.
+- **State** GCP ran 23 targeted files with 2932 passes and one metadata keyword failure on 8bdf35b65. Only the saturated test fixture changed. The failed test passed on 1bab4a79a. The all-row, digest and budget mutations caused four, two and four intended failures. Ruff, mypy, prose, nox docs and docs impact passed. Both snapshots verified. No study reruns.
+- **Branches** Library `codex/x296-histories` @ 1bab4a79aef37bfc067cb51570abbf424ef1a819, pushed.
+- **Open PRs** [Library #1298](https://github.com/esbraun/cleverly-tmle/pull/1298) queued. See [body](pr-body.md).
+- **Running jobs** GitHub CI. All GCP machines and disks from this row are gone.
 - **Open decisions** None.
-- **Next step** Verify baseline results and deliberate mutation failures before finalizing the PR body.
+- **Next step** Verify all jobs on the PR head, merge, check main and archive X296.

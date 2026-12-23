@@ -4,7 +4,7 @@ priority: S2
 title: [Expose and bound first-assessment redraw costs](scope.md)
 status: S2 EFA-006 fix, cleverly-tmle PR #1293 open
 owner: Codex X190
-next: Watch CI for [#1293](https://github.com/esbraun/cleverly-tmle/pull/1293), `codex/x190-redraw` @ b3ea1bc8d4b. See [measurements](results.md) and [review](evidence-review.md). See [progress](progress.md).
+next: Watch CI for [#1293](https://github.com/esbraun/cleverly-tmle/pull/1293), `codex/x190-redraw` @ 2709488f488. See [measurements](results.md) and [review](evidence-review.md). See [progress](progress.md).
 fix: S2.4 | X190 | EFA-006 · Expose and bound first-assessment redraw costs | [acceptance checks](scope.md#acceptance-criteria) and merge | none
 ---
 
@@ -17,3 +17,4 @@ fix: S2.4 | X190 | EFA-006 · Expose and bound first-assessment redraw costs | [
 - 2026-12-23: #2222 merged. One GCP slot allocated for the paired run.
 - 2026-12-23: All 29 records verified, including the planted fault and both cache paths. Evidence review cleared.
 - 2026-12-23: #2245 merged. GCP checks passed, VM and disk deleted. Opened cleverly-tmle #1293.
+- 2026-12-23: The shared vector-reader check now pins the two legitimate declaration differences. [Review](vector-review.md) clear, both cases passed, #1293 CI restarted.
