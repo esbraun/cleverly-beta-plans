@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: plan rev 1 written; plan review running.
+- State: plan rev 2 written; second plan review running.
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
@@ -15,3 +15,4 @@ One dated entry per step, newest last.
 
 - 2026-12-23: row opened.
 - 2026-12-23: finding rechecked at `ceddc6a3`: confirmed for weights, and a policy, regime or working model borrows a verdict through its name. Plan rev 1.
+- 2026-12-23: plan review 1, all findings adopted in rev 2.
