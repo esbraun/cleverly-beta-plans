@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State — [Library PR 1276](https://github.com/esbraun/cleverly-tmle/pull/1276) in CI. Reviewed [plan](plan.md), [statistical claims](statistical-review-3.md) and [inventory correction](implementation-review-6.md).
-- Branches — Plans `audit/x271` @ 4b84150a92a4, library `audit/x271` @ 862775a3951 pushed. The temporary `audit/x271-check-b` has the same library tip.
-- Open PRs — Library 1276. CI on ffe79122c1b passed but PR 1269 created a conflict. Integrated 913b0c66feb and remediated [review 7](implementation-review-7.md). [Review 8](implementation-review-8.md) cleared the change. Check run 51281865551.
-- Running jobs — GitHub Actions only. Both GCP test instances deleted, zero matching instances and disks confirmed. No study or evidence regeneration.
-- Open decisions — None for Eric.
-- Next step — Verify all jobs on the current head and check conflicts. Merge when green, verify main CI, remove temporary branch and archive.
+- State — [PR 1276](https://github.com/esbraun/cleverly-tmle/pull/1276) merged. Verified parents 913b0c66feb and 862775a3951, unchanged tree on library main at dc95503af3f7. The original callback witness failed before the change. Scope, implementation and statistical reviews are complete.
+- Branches — Plans `audit/x271` @ b877602819f3. Library main contains the pushed head. No remaining library branch or temporary ref.
+- Open PRs — None for this row.
+- Running jobs — [Main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51300141043). No GCP resources remain from this row. No study runs or evidence updates.
+- Open decisions — None.
+- Next step — Check main, then archive with tools/plans.py close-row X271 --prs '#1276'.
 - Scratch: efa-x271-lib and efa-orch-2315 worktrees, temporary x271-primary.log and x271-reasons.log in their parent.
 
 ## Verification
