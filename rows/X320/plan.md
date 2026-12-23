@@ -1,5 +1,5 @@
 # X320 Match longitudinal verdicts to the survival model and treatment design their study measured
-Rev 3, 2026-12-23
+Rev 4, 2026-12-23
 
 Code anchors are cleverly-tmle `ac229ecbc` (main). `INT` is `src/cleverly/validation/_interpretation.py`.
 
@@ -102,7 +102,7 @@ new facts are the estimator's own algorithm and the data's design (nuisance stan
    `known_mechanism` becomes true when `result.mechanism.known_censoring_nodes` is not empty. Set that here and not in
    `_longitudinal_axes`, because the path builder has its own rule for each clock. `no_censoring_nodes` is not a
    declaration and does not count. The flag then speaks for two models, so its plain text becomes "a declared treatment or
-   censoring model" for `True` and "estimated treatment and censoring models" for `False`. Update the field's docstring.
+   censoring model" for `True` and "no declared treatment or censoring model" for `False`. Update the field's docstring.
 4. **`regimens`.** One helper, `regimen_kinds(regimens)`, in `INT`. Find the regimens by matching the index label
    against the labels `a` and `f"{a} vs {b}"` of `result.config.regimens`; never split the label, which is the user's text.
    No unique match gives `None`. The kind of one regimen is
@@ -121,9 +121,9 @@ new facts are the estimator's own algorithm and the data's design (nuisance stan
 5. **`procedure`.** `SequentialIPW`: `config.normalization`. `ParametricGFormula`: `draws=<n>`, from `estimator.n_draws`.
    `StructuralNestedMean`: `intercept blips` when `config.nodes[i].features` is empty at every decision, else `feature blips`.
    A hazard fit: `hazards by node` or `pooled hazards`, from `estimator.hazard_pooling`. `None` elsewhere.
-   `_longitudinal_configuration` then appends `isotonic` when `config.isotonic` and `node bounds` when `config.node_bounds` is not
-   empty, joined by ", ". The path readings do not see these two, because neither changes an initial hazard. Confirm that for
-   `node_bounds` before relying on it; if it does, append it in `_longitudinal_axes`.
+   `_longitudinal_configuration` then appends `isotonic` when `config.isotonic` and `node bounds` when an entry of
+   `config.node_bounds` differs from the full range (0, 1), joined by ", ". The path readings must not see these two:
+   neither changes an initial hazard (review 3 found them bit-identical, binding bounds and pooled hazards included).
 6. **`structural_configuration`.** `decisions=int(data.n_decisions)`, `horizon=int(data.n_times)` (one end-of-study
    outcome), `survival_model=None`, `targeting=None`, `weighted=bool(data.is_weighted)`, `procedure` from item 5, and
    `regimens` from the result's `static_regimens` (the class takes only static ones): `static` or `static and static`,
@@ -186,7 +186,8 @@ or above each row's floor, and one shared fixture per fit.
 - **T2, the controls, through the shipped calls.** The study fit of each of the seven cells keeps `L2` and a Boolean
   `passed` on its placebo, and the six end-of-study ones on their negative control. E4's limit at t = 5 is not
   descriptive. A path fit with `repeats=2` keeps the resolution of the same fit at `repeats=1`. A constant
-  `DynamicRegimen` keeps L1's verdict. I1's fit with no `reference=` keeps its verdict, with the p-value of the reversed contrast. If #1281 has merged, its empty-guard fit keeps its path resolution.
+  `DynamicRegimen` keeps L1's verdict. I1's fit with no `reference=` keeps its verdict, with the p-value of the reversed contrast. L1's fit with
+  `node_bounds` at the full range (0, 1) keeps its verdict. If #1281 has merged, its empty-guard fit keeps its path resolution.
 - **T3, containment.** In the three registry tests (`..._longitudinal_registry`, `test_longitudinal_calibration_registry`,
   `test_sensitivity_limit_coverage_registry`) fill the new facts, which `cells.csv` predates, from the
   study's declaration, and pin them with `fit_configuration` on one fresh study fit per cell. Never fill
