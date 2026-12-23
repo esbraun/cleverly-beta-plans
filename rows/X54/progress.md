@@ -42,10 +42,14 @@
 - **S-l2 is ready to declare** (plan rev 7.9): the step pilot is read and the budget is 2,500 CPU-h.
 - **S-l3 pilot read** (plan rev 7.10): 1,116 CPU-h expected. Its step pilot
   (`pilot-l3-step-brief.md`, two runners, branches `claude/x54-l3-step-a`, `-b`) is the last input.
-- X187 is on cleverly-tmle main (`0ebd1067c`) and moves no longitudinal number; F5 0.2.12 is merged.
-  X238's study still runs.
-- Next: read the S-l3 step pilot; a short review of `8addf6fb`; merge main (with X238) into the study
-  branch; declare both studies; property brief.
+- **S-l2 is declared** at cleverly-tmle `3d1c9e1f` (main merged; gates and sizing in
+  `tests/canonical/few_cluster_longitudinal_designs/`, recomputed by
+  `test_few_cluster_longitudinal_committed_record.py`). X187, F5 0.2.12 and X238 no longer hold the
+  runs (plan 5.6). Two property keys were smoked at the projected cost.
+- Next: review of `8addf6fb`, `3d1c9e1f` and `property-l2-brief.md`; then the coordinator starts
+  the S-l2 runners. Read the S-l3 step pilot, declare S-l3, write its brief. After S-l2: combine
+  (`few_cluster_longitudinal_record`), refit a random sample of keys on another machine and judge them
+  with separately written code, resolution run, reruns, registration.
 - Open decisions: none.
 
 One dated entry per step, newest last.

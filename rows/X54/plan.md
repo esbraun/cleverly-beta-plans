@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.10, 2026-12-23
+Rev 7.11, 2026-12-23
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -2123,6 +2123,13 @@ rate. Cloud runners have about 4 cores, so about 4 CPU-h per wall hour.
   on one of them for more than a week, the row asks Eric on a card whether to run and replay the
   brief's three smoke keys bit-identically at that row's merge commit. They run on spot or cloud
   runners with streamed, resumable results, as the consolidated run does.
+  *Settled 2026-12-23 (rev 7.11).* The condition holds. X187 is on main (`0ebd1067c`), F5 0.2.12 is
+  merged, and X238 took the label remedy (Eric: "Keep supported, state the limit"). Its library
+  change adds a count that only the summary reads. Six draws of four keys (two on each study, both
+  families and mechanisms) are identical on the study branch before main, with main merged, and with
+  X238's branch merged on top. The runs start from the study branch, which holds main.
+- **S-l2's placement** (rev 7.11): 28 assignments of eight shards, about 83 CPU-h and 23 h each,
+  fourteen runners at a time (`property-l2-brief.md`).
 
 ## 6. Plots and assessment
 
