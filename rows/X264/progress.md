@@ -2,13 +2,19 @@
 
 ## Current state
 
-- State: The unchanged probe reproduced both false passes. Implementation and docs pushed. The structural explanation fix passed [repeat review](implementation-review-2.md) and docs impact without waivers.
-- Branches: library `audit/x264` @ 75fbf84b9e6, plans `audit/x264-traces` @ 304f683e and `audit/x264-verification` for review and verification.
-- PRs: Plans #2080, #2085, #2099 and #2119 merged. Base evidence in #2124 and implementation review in #2125. No library PR yet.
-- Running jobs: No active row VM. Base VM and disk deleted and checked. Targeted checks and matched trace await free GCP capacity for 75fbf84b9e6. Use the same density_review.py as the base, on GCP only.
+- State: PJ1 and LJ1 fixed. The [repeat review](implementation-review-2.md), [claim review](claim-review.md), targeted GCP checks and [docs review](pr-body.md) passed. No waivers.
+- Branches: library `audit/x264` @ 75fbf84b9e6 and plans `audit/x264-results` @ 6b49a1a42a16 for fixed reports.
+- PRs: Library [#1284](https://github.com/esbraun/cleverly-tmle/pull/1284) open, PR and full CI requested for shared evidence code. Plans #2080, #2085, #2099, #2119, #2124 and #2125 merged.
+- Running jobs: GitHub Actions only. Deletion of both GCP workers and their disks verified. No registered study changed.
 - Scratch: Projects/efa-22p and Projects/efa-22t worktrees, ~/x264-trace and ~/x264-check.
 - Open decisions: None.
-- Next step: Verify matched trace, registry and checkpoint tests, sweep, plot matrix, lint, types, prose and strict docs on GCP. Finish [the PR body](pr-body.md).
+- Next step: Check every job at the pinned head, merge once green, check the main push and archive.
+
+## Verification at 75fbf84b9e6
+
+The fixed eight-case probe in external-review/external-follow-up-audit/probes/G/density_review.py (blob 27810a01f5f9995b35e6a30c7a94255527400900) produced [base](evidence/base.jsonl) and [head](evidence/head.jsonl) reports. Match on cell, requested route, published learner and count. All 158 numerical pairs, observed ratio calls, warnings, parent estimates and support, failure counts, t and p matched exactly. Each density report has L0, an undefined Boolean and a descriptive table. Both summaries state the classifier condition. Each classifier control kept its L2 pass. Head SHA256 03067347353f7c2765cd3a4fb545641e2bfac1959ca73efd3c03c711e1408f88.
+
+On GCP with locked dev and docs dependencies, Python 3.13 and four pytest workers, 45 band registry tests passed. The other 13 modules gave 2,089 passes and one skip. These covered the adjacent registries, band design and placebo, refutation gate and reference, draw replay, input reuse, checkpoints, longitudinal refutation, sweep and plot matrix. Ruff lint and format, mypy (369 files), prose and nox docs exited zero. Docs impact passed against the final PR body.
 
 ## Fixed base check
 

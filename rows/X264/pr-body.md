@@ -8,25 +8,22 @@ The tests in `tests/unit/test_refuter_calibration_band_registry.py` check both d
 
 The registered `refuter-calibration-band` study is unaffected. Its primary, size and power fits specify the classifier, and the additional configuration field changes no measured statistic or eligible decision. All other refuter studies and parent estimator studies are unaffected because only these two placebo rules changed eligibility. No studies reran. All committed study artifacts remain byte-identical.
 
+The companion change to `tests/unit/test_band_placebo.py` pins the structural regimen and other unmatched designs so they do not inherit a classifier warning. The implementation repeat review and statistical-claim review found no outstanding issues.
+
+On GCP, the same eight fixed reports at ba22c730a5d and 75fbf84b9e6 gave identical numerical results, refit call counts, warnings and parent support across all 158 refits. The two density passes at 20 draws became descriptive. Both density controls at 19 stayed descriptive and the four classifier controls retained their passes. For the excluded reports the verdict is undefined, the table is descriptive and both summaries explain why. This comparison measures no operating characteristics.
+
 ## Docs
 
 Updated `docs/user-guide/refutation.md`, `docs/technical-reference/validation-methods.md` and `docs/technical-reference/method-evidence/refuter-calibration-band.md`. The API index links to the conditions and lists unchanged calls. There is no corresponding library roadmap item.
 
 ## Checks
 
-- [ ] `ruff check .` and `ruff format --check .` pass
-- [ ] `mypy` passes
-- [ ] `pytest -q -n auto --dist loadgroup` passes
-- [ ] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
-- [ ] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md`
-- [ ] `nox -s docs` passes, if a document or a docstring changed
-- [ ] `python -m build`, strict Twine validation, archive checks, and clean install checks pass
-- [ ] regenerated artifacts carry matching manifest hashes and line-feed endings
-- [ ] `docs/roadmap.md` is updated: a delivered item leaves it with a row in `docs/roadmap-delivered.md`, and a new item takes a topic row and a tier
+- [x] `ruff check .` and `ruff format --check .`
+- [x] `mypy` (369 files)
+- [x] Targeted pytest on GCP (2,134 passed, one skipped, 279 warnings). Full repository checks run in CI.
+- [x] `python -m tests.docs_impact --worktree --body-file` without waivers
+- [x] `python -m tests.prose` with no undecided findings
+- [x] `nox -s docs`
+- [ ] Build, strict Twine validation, archive checks and clean install checks run in CI.
 
-<!-- If implementation behavior changed, name every affected validation study and its
-     regeneration command. State which artifacts moved and which stayed byte-identical. -->
-
-<!-- CI runs all of these except the prose report. Running them locally first saves a round trip,
-     and `nox -s docs` is the slowest one to learn about from a runner. -->
-
+No artifact regeneration or roadmap transfer applies.
