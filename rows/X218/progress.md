@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Resolved the X240 conflict by documenting both target restrictions. Independent review clear and all local gates passed after removal of one obsolete waiver. No scientific or testing thresholds changed.
+- State: Merged as dda41e90a21 via #1287. Acceptance review and post-merge tests passed.
 - Branches: Library `audit/x218` @ 6b030320ab9 pushed, includes X216 #1256, X217 #1259, X302 #1263 #1271, X219 #1265 and X221 #1274 X273 #1278 X238 #1269 X271 #1276, X264 #1284 and X240 #1275. Plans audit/x218 via PRs.
-- Open PRs: Library PR #1287.
-- Running jobs: PR 1287 checks and full profile 51322765895 at 6b030320ab9. GCP completed, all VMs and disks removed. No studies.
+- Open PRs: None.
+- Running jobs: main CI 51348600871.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify all current checks including full CI 51322765895 and docs-impact 51323045502.
+- Next step: Verify main CI and archive.
 
 ## Reproduction on e88577adc2a
 
