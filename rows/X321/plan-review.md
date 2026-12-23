@@ -514,7 +514,7 @@ Every finding was accepted. Sections are those of [plan.md](plan.md) rev 2.
 | --- | --- |
 | 1 blocker | `level_control` reads `level=0.85`. The table of section 5 gives the joint probability of all four families (.976 at 20,000 draws), and the design test adds primaries, refusals and the in-scope share. [evidence/size.py](evidence/size.py) was rewritten to match |
 | 2 major | `cde_z1` is a diagnostic only and leaves the `intermediate` row. Each draw records its status and scope, with a gated share of .90 per cell and the in-scope coverage published. The same fault was found in E3 `rr[V=2]` (99 of 100 draws `sparse_arm_plugin`), which leaves the `stratum` row |
-| 3 major | The width reaches the plain bound and the plain E-value (section 3, item 5). Its level stays unbound: no row claims coverage for it. The docs say so, and [X325](../X325/scope.md) holds the rest |
+| 3 major | The width reaches the plain bound and the plain E-value (section 3, item 5). Its level stays unbound: no row claims coverage for it. The docs say so, and [X326](../X326/scope.md) holds the rest |
 | 4 major | `LimitCauses` has levels, strength and width. All causes that hold print. Pairs and the triple are tested with controls |
 | 5 major | The .975 gate is a 99% lower end of at least .955, and the .85 control must fail it too |
 | 6 major | `also` is gone. `studies` is a tuple of records that every reader loops over, with tests for red, missing, misspelt and pending cells |

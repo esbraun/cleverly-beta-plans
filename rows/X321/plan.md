@@ -1,6 +1,6 @@
 # X321 plan: license a sensitivity limit only where its study measured it
 
-Rev 2, 2026-12-23
+Rev 3, 2026-12-23
 
 Code is cited at cleverly-tmle main `6a08da3d`. Short names: `interp` is `src/cleverly/validation/_interpretation.py`,
 `ovb` is `src/cleverly/sensitivity/omitted_variable.py`, `summ` is `src/cleverly/sensitivity/_summaries.py`.
@@ -47,7 +47,7 @@ which X237 Part B owns; `reassignment`, which has no level.
 
 **The plain bound's level** is not bound here. No row claims coverage for it, so there is no license to withdraw. Its two
 studies (`omitted-variable-bound-se` and `omitted-variable-bound-plugin-se`) also read 1.96 SE. A registry row for it would
-turn the limits of many ordinary fits descriptive, which is a design of its own: row [X325](../X325/scope.md). Until then the docs say that the
+turn the limits of many ordinary fits descriptive, which is a design of its own: row [X326](../X326/scope.md). Until then the docs say that the
 plain limits carry no reading of their level.
 
 ### Decision: the default level of the omitted-variable bound
@@ -58,7 +58,7 @@ Binding every `ovb_limit` row to .975 alone would make the default output descri
 | --- | --- |
 | name .975 only | true, but the default output loses a license that a study can test in hours |
 | recompute .95 coverage from the stored draws | rejected as the license. The stored rows hold a center and an SE, and the shipped limits follow MOVER or a range-logit rule, which moves a .95 limit by up to .085 SE (O1 `ey1`). The reading would also be chosen after the draws were seen |
-| **a new registered study on fresh seeds, declared first, of the shipped limits at the default level** | **chosen.** One fit gives every limit, so it costs about 25 CPU-hours |
+| **a new registered study on fresh seeds, declared first, of the shipped limits at the default level** | **chosen.** One fit gives every limit, so it costs about 40 CPU-hours |
 
 A row names .95 only when its cells pass (section 5). A row whose cells do not pass names .975 alone, and its default
 output is then descriptive. A row with no level left is deleted. The default level does not change. The stored draws serve
@@ -103,14 +103,18 @@ monotone in the strength, and the sentence keeps saying so.
    cross-fitted fit's label never states a width, so nothing changes there. Do not widen `cap_by_estimate`: the O2, O4
    and O5 estimates read experimental for other reasons, and their rows measured the limits themselves
    (`test_the_estimate_cap_leaves_the_shipped_intermediate_row_licensed`).
-6. **Say why.** `Resolution` gains `causes: LimitCauses | None` with three fields: `levels`, the measured levels when the
-   level is a fault; `strength`, the largest measured one when the strength is a fault; and `width`, a `WidthFault`. One
-   function, `limit_causes(instrument, rule, fit, support)`, finds the row that covers the fit apart from its level **and** its
+6. **Say why.** `Resolution` gains `causes: LimitCauses | None` with four fields: `levels`, the measured levels when the
+   level is a fault; `strength`, the largest measured one when the strength is a fault; `width`, a `WidthFault`; and
+   `estimate`, set when `cap_by_estimate` applies and no `width` stands beside it. One function,
+   `limit_causes(instrument, rule, fit, support)`, finds the row that covers the fit apart from its level **and** its
    strength, and returns every cause that holds. Each rule of these instruments has one row; a test holds that. With no such
-   row, only a `width` is returned, and the generic text covers the rest. All causes that hold print, for the limit and for
-   the robustness value, each under its own name. `RobustnessValue` (a dict) gets the causes as an attribute, not a key.
-   The strength cap moves nearly every robustness value of O1 `ey1`, O3 `coin` and both O5 parameters to descriptive, so the
-   strength cause is the common one, and the PR body says so.
+   row, only a `width` is returned, and the generic text covers the rest.
+   - When `causes` is not empty, `sentence` and `plain` are built from all of them, whichever check withdrew the license.
+     So `limit_sentence`, `to_dict()` and the "Evidence for" lines name the width also at an unmeasured level.
+   - The strength cap moves nearly every robustness value of O1 `ey1`, O3 `coin` and both O5 parameters to descriptive,
+     so the strength cause is the common one, and the PR body says so.
+   - `RobustnessValue` (a dict) gets the causes as an attribute, not a key, and `__reduce__` (`sensitivity/_objects.py`)
+     carries it. The docstrings of `limit_licensed` say that an absent value means "not assessed".
 7. **Every reader:**
 
 | place | today | after |
@@ -125,11 +129,14 @@ monotone in the strength, and the sentence keeps saying so.
 | combined report: `_omitted_item`, `_marginal_item` | print no limit | unchanged |
 
    `limits_descriptive_level` (`_summary/vocabulary.py:4941`) says "measured 95% intervals only". Add a slot so that the
-   omitted-variable bound says "one-sided 95% and 97.5% limits". On a marginal grid at an unmeasured level, print the
-   level note once and not the gamma note, because no gamma is licensed.
+   omitted-variable bound says "one-sided 95% and 97.5% limits". The marginal helper prints
+   the level note once, and its own `limits_descriptive_gamma` note for the gammas above the measured one, at any level. It never
+   prints the strength note.
 8. **Row sentences.** The SG and learned-rule sentences say "The 95% limits". In step 1 of section 8 they say one-sided
    97.5%, the strength .274, and for the SG rows that the study read normal limits. When study D is registered they name the
-   levels and both strengths, and the normal-limit caveat and the learned-rule sentence's zero-strength anchor go.
+   levels and both strengths, and the normal-limit caveat and the learned-rule sentence's zero-strength anchor go. The
+   `intermediate` sentence says "at level z = 0 of a binary intermediate", and that the other level was not measured above
+   the arm floor. The `stratum` sentence says two strata, not three.
 9. **Citing study D.** `VerdictEvidence.study` becomes `studies`, a tuple of (study id, cells) records, so every present
    reader loops over all of them: `resolve` (`interp:3523`, `pending_limits`), `_band_design`, `check_scope_containment`
    (`interp:4243`), `__post_init__` and the registry tests. No reader can then skip the second study. The first study keeps
@@ -151,15 +158,20 @@ Every positive case has a control that fails without the rule. New cases join th
 | the E-value's label | a wide source estimate inside a combined label is caught | read an empty reason |
 | unread width | a learner whose columns cannot be counted | treat `"unread"` as `None` |
 | cross-fitted fit with the same wide learner | its reading does not mention a width | |
-| each pair of faults, and all three | every cause prints, on the bound, the robustness value and the report | drop one cause at a time |
-| cited cells | every cell of every cited study exists and passed; .95 is named exactly when study D is cited; a pending study adds its limit | a red, a missing and a misspelt cell in the second study |
+| each pair of faults, and all three | every cause prints, on the bound, the robustness value and the report | drop one cause at a time; read the sentence from the first cause only |
+| causes of a saved robustness value | a pickle round trip keeps them | leave them out of `__reduce__` |
+| an experimental estimate on a learned rule | named, alone and with a level fault; left out beside a width | drop `estimate` |
+| cited cells | every cell of every cited study exists and passed; a rule names .95 exactly when all its `default_level_coverage` cells are cited and passed; a rule that keeps only .975 may still cite its `upper_level_coverage` cells; a pending study adds its limit | a red, a missing and a misspelt cell in the second study |
 | cited cells lie inside their row | the committed configurations, and a fresh draw per cell at the shipped code | put `cde_z1` back |
+| `rr[V=2]` | a sparse-arm stratum stays descriptive (`test_a_fresh_study_fit_reads_its_own_evalue_row[E3]`, whose branch changes) | put it back |
 | strength of the SG rows | licensed at .0305 and .274; descriptive just above, and for a robustness value past the cap | drop `strength_max` |
 | tilt text | byte-identical before and after the refactor | |
 | `level=0.5` | `ValueError` that names `(0.5, 1)` | |
 | no number changes | every estimate, limit and E-value of these fits equals main's | |
 
-`test_the_estimate_cap_leaves_...` builds a label with no `reason`, which would read as an unread width. Give its stub an
+Twenty test modules read `row.study` by position (`grep -lE "row\.study|item\.study" tests/unit/*.py`); each moves to the
+record it means. `test_omitted_variable_part_g.py`, `test_a_registered_row_licenses_exactly_its_configuration`, uses a small fit
+that is wide. It gets a narrower fit, not a weaker assertion. `test_the_estimate_cap_leaves_...` builds a label with no `reason`, which would read as an unread width. Give its stub an
 empty reason; its claim does not change. The tests that assert a license at an unmeasured strength on an SG rule, and
 the tutorials that print one, are updated and listed in the PR body.
 
@@ -177,7 +189,8 @@ the default level .95, at the default strengths and at the measured ones?
   studies: the closed-form end for O, and the fold-norm end for S. Coverage of the exact end is a diagnostic for S.
 - **In scope.** Every draw records its estimate's inference status and whether the row covers it, apart from the level and the
   strength, since step 3 of section 8 is what adds them. Each gated cell needs a share of at least .90 inside its row, by the
-  99% lower end. At main the shares of the O cells are .965 to 1.0 over 200 draws, and those of the S cells .96 to 1.0 in the review's smaller samples. The gates read all reported limits, and the
+  99% lower end. The share is over the draws whose limit was reported, because a refused limit licenses nothing and has its own
+  gate. At main the shares of the O cells are .965 to 1.0 over 200 draws, and those of the S cells .96 to 1.0 in the review's smaller samples. The gates read all reported limits, and the
   coverage of the draws inside the row is published beside them.
 - **Refusals.** S5 at z = 0 refuses about 5% of its limits. Coverage reads the reported limits, and the refusal rate is
   published and gated at the existing bounds (.12 for S5, .015 elsewhere).
@@ -189,7 +202,11 @@ the default level .95, at the default strengths and at the measured ones?
 | `level_control`, 44 cells at (.3, .2) | control | the limit read at `level=0.85`: upper end under .92, so it fails both gates above |
 | `wide_level_control`, 44 cells at (.3, .2) | control | the limit read at `level=0.995`: lower end over .98, so it fails the first gate |
 
-The controls target the fault of this row: a study that does not see which level it reads. The scale, mask and fold
+The controls target the fault of this row: a study that does not see which level it reads. Neither has the level that was
+confused, and a .975 limit read as .95 would pass the first gate in most single cells. Two checks close that, with no
+added draws. In each of the 88 cells, the share covered at .975 minus the share covered at .95, paired by draw, has a 99% lower
+end above zero (.019 to .033 in the stored draws). And a harness test holds the limit stored under each level equal to
+the package's call at that level, with a mutation that passes .975 for .95. The scale, mask and fold
 controls stay with the two existing studies. The .975 gate gets easier with more draws, as the other margins do. At 16,000 it
 rejects a true coverage of .95 with probability 1.000 and of .955 with .995. These rules need their own `PROPERTY_RULES`
 entries: the shared coverage rule has no band for a one-sided limit and no control above a ceiling.
@@ -204,7 +221,7 @@ entries: the shared coverage rule has no band for a one-sided limit and no contr
 
 The lowest cell is the upper end of S7 (.935 in the pilot, bias -.10 SD). The squares assume that the weaker strength
 behaves like the stronger one. The design test computes the joint probability over these families, the primary phase, the
-refusal gate and the in-scope share, and holds it to at least .90. The last three have wide margins: stored SE ratios are
+refusal gate, the paired check and the in-scope share, and holds it to at least .90. The added gates have wide margins: stored SE ratios are
 .96 to 1.02 against a .80 to 1.20 screen, and S5 refuses 5.2% against 12%.
 
 **Primary phase.** 4,000 draws per gated end outside S5, at the default strengths, under the shared performance tests. A row
@@ -216,16 +233,18 @@ streams and the existing studies'. Read the paired change in standardized bias a
 .011 there. The reviewer's 480 draws of S7 put the change near -.02 SD. Shift each cell's stored coverage by it, recompute the
 joint probability, and raise the draws if it is under .90. Never widen a band.
 
-**Red cells, declared now.** Diagnose first. A red `default_level_coverage` cell is a finite-sample red only when its
-99% interval contains .95 and no defect is found. Any other red cell is a defect suspect. In both cases the row of that
-rule names .975 only, for every estimand of the rule, until a fix and a fresh declaration pass. A red
+**Red cells, declared now.** Diagnose every red cell first. The guide's finite-sample reading needs an interval that reaches
+.95, and no red `default_level_coverage` cell can have one at this size, so every red cell is a defect suspect. The page
+reports its standardized bias and SE ratio, and says whether they explain the coverage. The rule names .975 only, for every
+estimand of the rule, until a fix and a fresh declaration pass. No reading of a red restores the license. A red
 `upper_level_coverage` cell removes the rule's .975 as well, because the registered study gated the pair and not the
-side; a row with no level is deleted. A red control is a harness defect. A cell under its in-scope share is a design defect,
+side; a row with no level is deleted. A red control or paired check is a harness defect. A cell under its in-scope share is a design defect,
 and its rule gains nothing from the study.
 
-**Cost.** Measured by the review: 4.0 s for the fit, the truth's refits and the four bound calls of all seven S cells, so about
-22 CPU-hours at 20,000 draws, and about 3 more for the O cells. Two 4-core cloud runners, one for S3 and S5 and one for
-the rest, finish in about 4 hours. Each smokes its rate first. No comparator: no maintained implementation computes these bounds.
+**Cost.** About 40 CPU-hours, measured in the second review on a few draws per cell: 31 for the S cells (fit, truth refits
+and six bound calls: .95 and .975 at two strengths, .85 and .995 at one), 5 for the O cells and 4 for the primary phase. Two
+4-core cloud runners, one for S3 and S5 and one for the rest, need 5 to 6 hours. Each smokes its rate first and rebalances the
+cells. Do not cut draws. No comparator: no maintained implementation computes these bounds.
 
 **Rows kept.** One row per draw, end and strength, with one coverage flag per level: 46 ends x 2 x 20,000 = 1.84 million
 rows. The summary expands them into the four families. At the 21 bytes a row of the learned-rule study this is about 39 MB,
