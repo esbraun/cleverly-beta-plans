@@ -2,9 +2,9 @@
 order: 247
 priority: S1
 title: [Withhold uncalibrated density placebo verdicts](scope.md)
-status: S1 EFA-081 reproduced, verified on GCP, cleverly-tmle PR #1284 merged, checking main
+status: S1 EFA-081 reproduced, verified on GCP, cleverly-tmle PR #1284 merged, main verified
 owner: audit/x264
-next: Check the push run at 3c03a639b12 and archive.
+next: Complete.
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: Check the push run at 3c03a639b12 and archive.
 - 2026-12-22: Matched all 158 refits on GCP. Targeted tests, docs and claim review passed. Opened [cleverly-tmle #1284](https://github.com/esbraun/cleverly-tmle/pull/1284).
 - 2026-12-22: Full CI exposed a missing mismatch mapping in the shared summary test. Fixed at a909f8bff3d. Independent review and 15 focused checks passed.
 - 2026-12-23: [PR #1284](https://github.com/esbraun/cleverly-tmle/pull/1284) merged as 3c03a639b12 after [full CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51270162315), verification and docs impact passed. Both density verdicts are descriptive, classifier controls retained, all 158 matched refit pairs unchanged.
+- 2026-12-23: [Main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51302178156) passed on the merge. GCP cleanup verified. Fixed traces, the plan and reviews remain at the archived commit.
