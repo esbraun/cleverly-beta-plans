@@ -3,7 +3,7 @@
     python ckpt.py pack DEST      # new checkpoints since the last pack, as DEST/pack-NNN.tar.xz
     python ckpt.py restore DEST   # every pack back into the run scratch
 
-The run keeps one small ``*.pkl.gz`` per kept fit (about 382,000). A pack holds the files no earlier
+The run keeps one small ``*.pkl.gz`` per kept fit (about 482,000). A pack holds the files no earlier
 pack holds, without their own gzip layer, so one xz stream compresses them together. ``restore`` writes
 the gzip layer again. The driver replaces each file whole, so a pack never reads a half-written one.
 """
@@ -24,7 +24,7 @@ def names(dest):
 def pack(dest):
     dest.mkdir(parents=True, exist_ok=True)
     held = names(dest)
-    fresh = [p for p in RUNS.rglob("*") if p.is_file() and p.name != "_lock" and not p.name.endswith(".tmp")]
+    fresh = [p for p in RUNS.rglob("*") if p.is_file() and p.name != "_lock" and not p.name.endswith((".tmp", ".started"))]
     # A checkpoint never changes; the few other files of the scratch may, so each pack takes them again.
     fresh = sorted(p for p in fresh if not p.name.endswith(".pkl.gz") or p.name.split(".")[0] not in held)
     checkpoints = [p.name.split(".")[0] for p in fresh if p.name.endswith(".pkl.gz")]

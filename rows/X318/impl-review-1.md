@@ -98,5 +98,5 @@ non-finite share, with a one-line test.
 | n1 | fixed: `pytest.approx(rel=1e-10)` |
 
 The memory guard was refitted after this review: 13 traced and 3 resident clustered records rerun, 6 records added. The fit
-now skips a band reading where the fit built no band (three "giant" cells), because those readings set the ratio
+now skips a band reading where the fit built no band (four "giant" cells), because those readings set the ratio
 that the linear program minimizes. `STRUCTURAL_FACTOR` moves from 1.75 to 2.0. The study's design review checks this delta.

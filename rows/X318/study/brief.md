@@ -4,11 +4,12 @@ PRIORITY: fix study. Run-only. Do not change code, seeds, thresholds, tests or o
 change a result. Report to the X318 row thread, or to the coordinator if that thread is closed, once: when the
 run is done or blocked.
 
-**What:** one declared run of `tests/canonical/snmm_clustered_thin/regenerate.py`: 370,000 kept fits of the shipped
+**What:** one declared run of `tests/canonical/snmm_clustered_thin/regenerate.py`: 470,000 kept fits of the shipped
 `StructuralNestedMean` in 11 cells, and 12,000 fits of the primary phase. Python only: no R, no Docker, no
 Google VM and no local machine.
 
-**Placement:** one Claude Cloud runner with 4 cores. @@COST@@ If the rate at the first checkpoint puts the finish more than 50% later,
+**Placement:** one Claude Cloud runner with 4 cores. A fit takes 0.09 to 0.14 CPU-seconds here, so the run is 12 to 18 CPU-hours: **4 to 5 hours
+of wall time on 4 cores**, plus about 30 minutes of setup and pushing. If the rate at the first checkpoint puts the finish more than 50% later,
 say so to the row thread and carry on.
 
 ## Setup
@@ -22,7 +23,7 @@ export PACKS=$CKPT/rows/X318/study/checkpoints
 ENV
 source ~/x318.env
 cd $TMLE && git fetch origin claude/project-thread-hp3eyb
-git checkout -B claude/x318-clustered-thin @@SHA@@
+git checkout -B claude/x318-clustered-thin e7b32838ba5284fd2f8db05d195ffd3d1d2c1c1c
 git push -u origin claude/x318-clustered-thin
 git sparse-checkout list 2>/dev/null   # if it prints folders: git sparse-checkout add 'tests/canonical/snmm_clustered_thin/**'
 uv sync --extra dev          # can take 15 minutes
@@ -33,7 +34,7 @@ Start every later command block with `source ~/x318.env`. Then check, in `$TMLE`
 
 - `git status --short` is empty, and `git rev-parse HEAD @{u}` prints the commit above twice;
 - `.venv/bin/python -c "import cleverly; print(cleverly.__file__)"` prints a path in `$TMLE/src`;
-- `.venv/bin/python -m pytest -q tests/unit/test_snmm_clustered_thin_design.py` passes (32 tests);
+- `.venv/bin/python -m pytest -q tests/unit/test_snmm_clustered_thin_design.py` passes (34 tests);
 - `$CKPT/rows/X318/study/ckpt.py` exists (if `$CKPT` is a lean checkout, `git -C $CKPT sparse-checkout add 'rows/X318/**'`).
 
 ## Run
@@ -56,14 +57,15 @@ python3 tools/wait_run.py --pid $(cat ~/x318.pid) --log $LOG --done-file $DONE \
   --checkpoint-cmd "python3 $CKPT/rows/X318/study/ckpt.py pack $PACKS && cd $CKPT && git add -f --sparse rows/X318/study/checkpoints && (git diff --cached --quiet || git commit -qm 'X318 clustered-thin checkpoint') && git push -q -u origin claude/x318-clustered-thin-ckpt"
 ```
 
-If the long timeout is refused, use `--max-minutes 9` with timeout `600000`. About 382,000 checkpoint files
-are expected, and all packs together are about 80 MB. Never commit anything in `$TMLE` while the run is
+If the long timeout is refused, use `--max-minutes 9` with timeout `600000`. About 482,000 checkpoint files
+are expected, and all packs together are about 100 MB. Never commit anything in `$TMLE` while the run is
 going: the run key hashes the tree.
 
 ## Resume
 
 After a stop, set up as above on the same commit. If `~/.cache/cleverly/runs/snmm-clustered-thin` is gone,
-check out `claude/x318-clustered-thin-ckpt` in `$CKPT` (instead of `origin/main`) and run
+run `cd $PLANS && git fetch origin claude/x318-clustered-thin-ckpt && git worktree add -B claude/x318-clustered-thin-ckpt $CKPT origin/claude/x318-clustered-thin-ckpt`
+(instead of the `origin/main` line of the setup), and then
 `python3 $CKPT/rows/X318/study/ckpt.py restore $PACKS`. If `git status --short` in `$TMLE` lists files under
 `tests/canonical/snmm_clustered_thin/`, move them out of the tree. Empty `$OUT`, run the same command, and check
 that the log says it is reusing checkpointed replicates. Every fit's seed depends on its key alone, so a
@@ -76,7 +78,7 @@ resumed run gives the same rows.
    verdict. Any other traceback is a failure: relaunch once from the checkpoints, and if it fails again push
    the checkpoints and report the text.
 2. The driver has copied its files into `tests/canonical/snmm_clustered_thin/`. In `$TMLE`:
-   `git add -f tests/canonical/snmm_clustered_thin`, check that `git status --short` lists nothing outside that
+   `git add tests/canonical/snmm_clustered_thin`, check that `git status --short` lists nothing outside that
    folder, commit as "snmm-clustered-thin: declared run" and push to `claude/x318-clustered-thin`. Open no PR: the row
    thread merges the branch.
 3. Run the checkpoint command once more by hand, so that the last pack is pushed.
