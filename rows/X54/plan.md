@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.9, 2026-12-22
+Rev 7.10, 2026-12-23
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1594,8 +1594,9 @@ catches it.
   - Only the licensed estimates gate there; the others of the same fit are not read. Every regimen
     stays in the fit unless its adverse rule left the design (5.9).
   - Their heavy-tail flags, predicted floors and clear reds come from the step pilot. Deferral pools
-    both latents, so in a key clearly red at 39 clusters only step cells that are themselves clear
-    reds there run (5.8).
+    both latents. A key whose scaled pilot has a clear red at 39 clusters takes no step (rev 7.10):
+    its floor reads 40, so a licence there decides nothing, and its missing size laws go to the
+    terminal rule.
   - The sizing table is made again with these cells and checked against the 0.10 study error.
     Combinations the step does not license take the terminal rule of 5.0 and are listed on the page.
 - **Step reading** (rev 7.9; 380 keys, 29 CPU-h; `diag/l23-read/s-l2/`).
@@ -1642,6 +1643,18 @@ catches it.
   S-l1's 6.8, whose replay reads 0.587 at interim z 3.89): property 3,344 x 1.45 x 0.61 = 2,958
   CPU-h (fixed R at the same rate: 4,849). Pilot at every count 242. **Declared 3,200 CPU-h**,
   re-projected from the smoke and pilot, returning above 4,000.
+- **Pilot reading** (rev 7.10, `diag/l23-read/s-l3/`; 1,140 keys, 400 draws, 304 CPU-h).
+  - *Error.* Primary at 10 clusters, pass probability 0.953; property keys add 0.0001; chance of any
+    false red 0.047 against the 0.10 allowed. 8,000 replications stand.
+  - *Predicted floors.* 5 to 18 on the end-of-study designs except the three-level, three-node ones.
+    12 to 30 on six survival designs and the two smallest competing-risk ones. 40 on the other ten
+    designs (60 of 180 keys): eight because `msm=` refuses the fit when every follower of a regimen
+    holds one outcome value, as 5.9 expected, and `k3_l3_*_end` on coverage (0.77 to 0.94 at 39).
+  - *Cost.* 6,072 CPU-h at the cap and 1,116 expected: deferral removes most of the low counts. Under
+    the 3,200 declared; declared again after the step reading.
+  - *Licensing.* 91 of 360 combinations, on 49 of 180 keys, license no estimate. Eleven (design, size
+    law) pairs belong to a key that is not clearly red at 39, so the step pilot runs on those: 209
+    keys, about 39 CPU-h (`pilot-l3-step-brief.md`).
 - **Replications**: the sequential looks of 5.8, capped at R = 8,000; the stopping unit is one
   link's fit configuration.
 
