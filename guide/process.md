@@ -263,8 +263,8 @@ The PR that finishes a row (or the first plans PR after its cleverly-tmle merge)
    ([scratch and caches](studies.md#scratch-and-caches)).
 
 It closes the whole ID. When one part of an ID stays open (as X11's row 63b does), edit
-`row.md` down to the open part and keep the files. On a row with thousands of files it takes about 25
-minutes, so run it detached. Read an archived file with `git show <commit>:<path>`, using the
+`row.md` down to the open part and keep the files. On a row with thousands of files it takes a minute
+or two. Read an archived file with `git show <commit>:<path>`, using the
 commit `python tools/tracker.py --closed` lists.
 
 ## Branches

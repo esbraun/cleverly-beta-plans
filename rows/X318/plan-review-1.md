@@ -28,7 +28,7 @@ Coverage uses the plan's rule on kept estimates.
 | claim | verdict |
 | --- | --- |
 | every cited `S`, `I`, `C`, `_inference_status`, `vocabulary`, `_support_rows` and docs line | right, except `S:3560-3580`, which is not `_warn_thin_cell`. That is at `S:4039` |
-| Imbens and Kolesár at `rows/X151/sources-1.md:13` | says what the plan says |
+| Imbens and Kolesár at `861e276f:rows/X151/sources-1.md`, line 13 | says what the plan says |
 | `B_gh`, `E v = 1`, the closed form, `K - 1` at equal shares, 1 at two clusters | right. Re-derived by hand. Against explicit matrices on 100 random share vectors (`ck.py`) the worst error is 1.2e-13 |
 | loadings `IC_i = H_i' x_i`, `h = G^-T l` | right against `_solve`, `_reference_curve` and `_level_curve` |
 | linear-remainder verdict | right. The audit table already has the `StructuralNestedMean` row: no nuisance is fitted on an estimated index |

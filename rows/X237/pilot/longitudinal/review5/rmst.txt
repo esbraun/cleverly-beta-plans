@@ -1,0 +1,14 @@
+== derived_survival n 2000 draws 400
+horizon 1 visit 1 d/m med 0.0050 past 0.00 | d/4E med 0.0114 past 0.00
+horizon 2 visit 2 d/m med 0.0073 past 0.00 | d/4E med 0.0125 past 0.00
+horizon 3 visit 3 d/m med 0.0113 past 0.00 | d/4E med 0.0179 past 0.28
+horizon 4 visit 4 d/m med 0.0172 past 0.04 | d/4E med 0.0263 past 0.88
+share of draws past: horizons 1-3 0.285, horizons 1-4 0.912
+label now: supported | members' records before the target check: ['experimental/True', 'experimental/True', 'experimental/True', 'experimental/True']
+== boot_survival n 1000 draws 400
+horizon 1 visit 1 d/m med 0.0101 past 0.00 | d/4E med 0.0227 past 0.72
+horizon 2 visit 2 d/m med 0.0147 past 0.00 | d/4E med 0.0250 past 0.86
+horizon 3 visit 3 d/m med 0.0225 past 0.88 | d/4E med 0.0357 past 0.99
+horizon 4 visit 4 d/m med 0.0345 past 1.00 | d/4E med 0.0556 past 1.00
+share of draws past: horizons 1-3 1.000, horizons 1-4 1.000
+label now: supported | members' records before the target check: ['experimental/True', 'experimental/True', 'experimental/True', 'experimental/True']

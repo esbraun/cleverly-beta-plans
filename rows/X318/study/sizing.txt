@@ -1,0 +1,46 @@
+Sizing pilot of snmm-clustered-thin: sizing.py at cleverly-tmle e0643751, 4,000 kept fits a gated cell, root 2026122335 (not the study's).
+
+spread0   first      deciding 0.9580 (0.9491, 0.9657)  fit_wide 0.9060 (0.8935, 0.9175)  width 1.2915  se 1.0202  K median 6.26 min 3.78 below3.8 0.0003  t 1.0000
+spread0   second     deciding 0.9503 (0.9407, 0.9587)  fit_wide 0.9503 (0.9407, 0.9587)  width 1.0000  se 1.0012  K median 217.27 min 207.33 below3.8 0.0000  t 0.0000
+spread0   modifier   deciding 0.9590 (0.9502, 0.9667)  fit_wide 0.9062 (0.8938, 0.9178)  width 1.2844  se 1.0197  K median 6.36 min 3.85 below3.8 0.0000  t 1.0000
+spread0   contrast   deciding 0.9457 (0.9359, 0.9546)  fit_wide 0.9457 (0.9359, 0.9546)  width 1.0000  se 0.9964  K median 222.88 min 211.74 below3.8 0.0000  t 0.0000
+spread0   level_n    deciding 0.9500 (0.9404, 0.9585)  se 0.9996  K median 200.72 min 185.01 below3.8 0.0000  t 0.0000
+spread0   level_a    deciding 0.9503 (0.9407, 0.9587)  se 1.0005  K median 222.75 min 211.91 below3.8 0.0000  t 0.0000
+spread1   first      deciding 0.9500 (0.9404, 0.9585)  fit_wide 0.9500 (0.9404, 0.9585)  width 1.0000  se 1.0129  K median 223.00 min 211.31 below3.8 0.0000  t 0.0000
+spread1   second     deciding 0.9460 (0.9361, 0.9548)  fit_wide 0.9460 (0.9361, 0.9548)  width 1.0000  se 1.0006  K median 217.45 min 205.55 below3.8 0.0000  t 0.0000
+spread1   modifier   deciding 0.9560 (0.9470, 0.9639)  fit_wide 0.9020 (0.8893, 0.9137)  width 1.2809  se 1.0052  K median 6.36 min 3.85 below3.8 0.0000  t 1.0000
+spread1   contrast   deciding 0.9513 (0.9418, 0.9596)  fit_wide 0.9000 (0.8872, 0.9119)  width 1.2880  se 1.0054  K median 6.26 min 3.79 below3.8 0.0003  t 1.0000
+spread1   level_n    deciding 0.9443 (0.9342, 0.9532)  se 0.9930  K median 200.80 min 186.99 below3.8 0.0000  t 0.0000
+spread1   level_a    deciding 0.9525 (0.9432, 0.9607)  fit_wide 0.8948 (0.8817, 0.9069)  width 1.3024  se 1.0051  K median 6.06 min 3.67 below3.8 0.0003  t 1.0000
+sizes     first      deciding 0.9587 (0.9500, 0.9664)  fit_wide 0.9045 (0.8919, 0.9161)  width 1.3051  se 1.0191  K median 6.25 min 3.40 below3.8 0.0047  t 1.0000
+sizes     second     deciding 0.9487 (0.9391, 0.9573)  fit_wide 0.9487 (0.9391, 0.9573)  width 1.0000  se 0.9908  K median 105.07 min 93.81 below3.8 0.0000  t 0.0000
+sizes     modifier   deciding 0.9567 (0.9478, 0.9646)  fit_wide 0.9015 (0.8888, 0.9133)  width 1.2976  se 1.0172  K median 6.35 min 3.45 below3.8 0.0020  t 1.0000
+sizes     contrast   deciding 0.9453 (0.9353, 0.9541)  fit_wide 0.9453 (0.9353, 0.9541)  width 1.0000  se 0.9838  K median 107.60 min 99.79 below3.8 0.0000  t 0.0000
+sizes     level_n    deciding 0.9460 (0.9361, 0.9548)  se 0.9912  K median 102.03 min 92.09 below3.8 0.0000  t 0.0000
+sizes     level_a    deciding 0.9433 (0.9332, 0.9523)  se 1.0038  K median 107.68 min 101.01 below3.8 0.0000  t 0.0000
+packed    first      deciding 0.9585 (0.9497, 0.9662)  fit_wide 0.8562 (0.8414, 0.8702)  moment 0.9153 (0.9033, 0.9262)  width 1.6568  se 0.9742  K median 3.90 min 3.85 below3.8 0.0000  t 1.0000
+packed    second     deciding 0.9467 (0.9369, 0.9555)  fit_wide 0.9467 (0.9369, 0.9555)  width 1.0000  se 0.9805  K median 177.76 min 166.77 below3.8 0.0000  t 0.0000
+packed    modifier   deciding 0.9570 (0.9481, 0.9648)  fit_wide 0.8628 (0.8482, 0.8765)  moment 0.9137 (0.9017, 0.9248)  width 1.6127  se 0.9744  K median 4.04 min 4.02 below3.8 0.0000  t 1.0000
+packed    contrast   deciding 0.9445 (0.9345, 0.9534)  fit_wide 0.9445 (0.9345, 0.9534)  width 1.0000  se 0.9907  K median 180.78 min 172.49 below3.8 0.0000  t 0.0000
+packed    level_n    deciding 0.9437 (0.9337, 0.9527)  se 0.9800  K median 163.34 min 149.39 below3.8 0.0000  t 0.0000
+packed    level_a    deciding 0.9495 (0.9399, 0.9580)  se 1.0047  K median 180.75 min 171.89 below3.8 0.0000  t 0.0000
+dense     first      deciding 0.9455 (0.9356, 0.9543)  fit_wide 0.9455 (0.9356, 0.9543)  width 1.0000  se 0.9939  K median 107.99 min 99.57 below3.8 0.0000  t 0.0000
+dense     second     deciding 0.9457 (0.9359, 0.9546)  fit_wide 0.9457 (0.9359, 0.9546)  width 1.0000  se 0.9976  K median 105.11 min 96.31 below3.8 0.0000  t 0.0000
+dense     modifier   deciding 0.9485 (0.9388, 0.9571)  fit_wide 0.9485 (0.9388, 0.9571)  width 1.0000  se 1.0080  K median 113.57 min 112.05 below3.8 0.0000  t 0.0000
+dense     contrast   deciding 0.9465 (0.9367, 0.9553)  fit_wide 0.9465 (0.9367, 0.9553)  width 1.0000  se 0.9957  K median 108.07 min 100.83 below3.8 0.0000  t 0.0000
+dense     level_n    deciding 0.9463 (0.9364, 0.9550)  se 1.0113  K median 102.16 min 90.18 below3.8 0.0000  t 0.0000
+dense     level_a    deciding 0.9513 (0.9418, 0.9596)  se 1.0158  K median 102.18 min 91.57 below3.8 0.0000  t 0.0000
+dense40   first      deciding 0.9487 (0.9391, 0.9573)  fit_wide 0.9405 (0.9302, 0.9497)  width 1.0306  se 0.9854  K median 39.28 min 38.34 below3.8 0.0000  t 0.9377
+dense40   second     deciding 0.9500 (0.9404, 0.9585)  fit_wide 0.9420 (0.9318, 0.9511)  width 1.0335  se 0.9930  K median 38.32 min 36.89 below3.8 0.0000  t 1.0000
+dense40   modifier   deciding 0.9400 (0.9297, 0.9493)  fit_wide 0.9400 (0.9297, 0.9493)  width 1.0000  se 0.9948  K median 39.99 min 39.86 below3.8 0.0000  t 0.0000
+dense40   contrast   deciding 0.9507 (0.9413, 0.9591)  fit_wide 0.9410 (0.9307, 0.9502)  width 1.0305  se 0.9913  K median 39.27 min 38.42 below3.8 0.0000  t 0.9337
+dense40   level_n    deciding 0.9447 (0.9348, 0.9536)  se 0.9924  K median 38.40 min 36.72 below3.8 0.0000  t 1.0000
+dense40   level_a    deciding 0.9447 (0.9348, 0.9536)  se 0.9976  K median 38.40 min 36.77 below3.8 0.0000  t 1.0000
+         attempts  withheld  unclassified  band_lost
+cell                                                
+spread0      4001         0             0       4000
+spread1      8241         0             0       4000
+sizes        4001         0             0       4000
+packed       4032         0             0       4000
+dense        4000         0             0          0
+dense40      4000         0             0       4000

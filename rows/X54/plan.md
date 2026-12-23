@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.11, 2026-12-23
+Rev 7.12, 2026-12-23
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1656,6 +1656,15 @@ catches it.
   - *Licensing.* 91 of 360 combinations, on 49 of 180 keys, license no estimate. Eleven (design, size
     law) pairs belong to a key that is not clearly red at 39, so the step pilot runs on those: 209
     keys, about 39 CPU-h (`pilot-l3-step-brief.md`).
+- **Step reading** (rev 7.12; 209 keys, 30 CPU-h).
+  - The step licenses 12 of the 91 missing combinations. The other 79, on 45 keys, take the terminal
+    rule: clause 1 is reported only, and the page names the keys.
+  - 930 step cells on 91 draw keys join the run, 204 of them deferred. The three cross-fitted keys of
+    `k2_l2_censored_end` move their predicted floor from 5 to 6.
+  - The primary stays at 10 clusters (0.953), and the chance of any false red at 0.047.
+  - Expected cost 1,171 CPU-h (6,178 at the cap). **S-l3 is declared again at 1,400 CPU-h**, which
+    covers the primary, the resolution run and reruns, returning above 1,750. It runs in 14
+    assignments (`property-l3-brief.md`).
 - **Replications**: the sequential looks of 5.8, capped at R = 8,000; the stopping unit is one
   link's fit configuration.
 
@@ -2111,7 +2120,7 @@ rate. Cloud runners have about 4 cores, so about 4 CPU-h per wall hour.
   would take too long there). The brief decides from the smoke.
 - No R phase in any of them.
 - **Timing against the consolidated re-run** (Eric 2026-12-20: no study is paid for twice). The
-  audit map (`rows/X151/fixes/regen/screen/audit-map.md`, 2026-12-20) lists three pending rows
+  audit map (`861e276f:rows/X151/fixes/regen/screen/audit-map.md`, 2026-12-20) lists three pending rows
   whose fixes can reach a module `LTMLE` reads for its interval (`inference/cluster.py`, which
   `longitudinal/estimator.py:195-203` imports, `inference/cluster_jackknife.py`,
   `longitudinal/estimator.py`): X187 (M, the shared clustered variance code), X238 (C, it traces
