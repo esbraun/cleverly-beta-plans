@@ -1,12 +1,13 @@
 ---
 priority: S1
-title: [Withhold two-node placebo verdicts from hazard LTMLE fits](scope.md)
+title: [Match longitudinal verdicts to the fits their studies measured](scope.md)
 status: S1 confirmed at `ac229ecbc`, plan rev 1 in review
-owner: none
+owner: Claude thread X320 plan
 next: Review the plan, then implement it.
 ---
 
 ## Log
 
 - 2026-12-23: X320 opened.
+- 2026-12-23: Claimed for the plan phase. Codex keeps X264 (`audit/x264`), which edits the same resolver.
 - 2026-12-23: Confirmed, and wider than the scope says: held treatments, other times, one-step targeting and weights borrow verdicts too, and iterated-mean fits borrow the hazard E-value evidence. Plan rev 1 written. Weights on point rows opened as X322.

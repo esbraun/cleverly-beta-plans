@@ -84,9 +84,8 @@ new facts are the estimator's own algorithm and the data's design (nuisance stan
    Update the field docstrings.
 3. **`_longitudinal_configuration` (INT:541)** sets `horizon`, since it knows the estimand.
 4. **`path_calibration_configuration` (INT:836).** The path readings read the fitted hazards and have no
-   estimand, so `horizon` stays `None`, and the function sets `targeting=None`. Before that, confirm in
-   `survival/_path_calibration.py` that the reading takes the initial and not the targeted hazards. If it takes the
-   targeted ones, keep the recorded targeting and restrict the rows to what the study ran.
+   estimand, so `horizon` stays `None`, and the function sets `targeting=None`: the readings take the
+   initial hazards (`survival/_path_calibration.py:217-218`), which targeting does not change.
    Keep `path_method` and the earlier check in `survival/diagnostics.py:1405`, whose reason is more specific.
 5. **`CalibrationScope` (INT:948).** Add `decisions`, `horizons` and `survival_models`, frozen in
    `__post_init__`. Add them after "node count" in `mismatches`, in the same place in `plain_mismatches`, and
