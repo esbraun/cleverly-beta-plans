@@ -21,7 +21,8 @@ Read by the rerun thread, registered by X151. Each record is on the cleverly-tml
 
 In every study above the mean estimates and biases are identical to the committed ones. In
 `learner_assessment_point` that holds for the effect estimates; the ladder and drift rows are
-readings in units of the standard error, so they move with it.
+readings in units of the standard error, so they move with it. The same holds for the
+`simultaneous_coverage` rows of `tmle_mar_arm_indexed_cvtmle`, which hold a band's largest t statistic.
 
 **Owners of the new reds** (X151, from refits): X315 for `multi_arm_tmle3` and
 `omitted_variable_bound_plugin` (the calibrated propensity); X313 for `kappa_cubic` EY0 (the leverage
