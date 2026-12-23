@@ -1,3 +1,9 @@
 + tests.canonical.few_cluster_floor_tmle.regenerate --output /tmp/claude-0/x151-rerun/few_cluster_floor_tmle/out --jobs 4
 run scratch: /root/.cache/cleverly/runs/few-cluster-floor-tmle/751ab14913d7
 regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
++ tests.canonical.few_cluster_floor_tmle.regenerate --output /tmp/claude-0/x151-rerun/few_cluster_floor_tmle/out --jobs 4
+run scratch: /root/.cache/cleverly/runs/few-cluster-floor-tmle/751ab14913d7
+removed the lock of a dead driver (pid 5105) on /root/.cache/cleverly/runs/few-cluster-floor-tmle/751ab14913d7/_lock
+regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
+reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-floor-tmle/751ab14913d7
+cleverly/properties: reusing 860792 checkpointed replicates
