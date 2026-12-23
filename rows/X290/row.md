@@ -4,7 +4,7 @@ priority: S1
 title: [Address supported dose interval undercoverage](scope.md)
 status: S1 EFA-107 implementation in progress
 owner: thread "Implement dose-response interval fix [X290]"
-next: Implement the [plan](plan.md), section 10, from [progress](progress.md).
+next: Run [runner brief 1](runner-brief-1.md), then read and register it ([progress](progress.md)).
 ---
 
 ## Log
