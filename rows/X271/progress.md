@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State — [PR 1276](https://github.com/esbraun/cleverly-tmle/pull/1276) merged. Verified parents 913b0c66feb and 862775a3951, unchanged tree on library main at dc95503af3f7. The original callback witness failed before the change. Scope, implementation and statistical reviews are complete.
-- Branches — Plans `audit/x271` @ b877602819f3. Library main contains the pushed head. No remaining library branch or temporary ref.
-- Open PRs — None for this row.
-- Running jobs — [Main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51300141043). No GCP resources remain from this row. No study runs or evidence updates.
-- Open decisions — None.
-- Next step — Check main, then archive with tools/plans.py close-row X271 --prs '#1276'.
+- State - [PR 1276](https://github.com/esbraun/cleverly-tmle/pull/1276) merged. Verified parents 913b0c66feb and 862775a3951, unchanged tree on library main at dc95503af3f7. The original callback witness failed before the change. Scope, implementation and statistical reviews are complete. [Main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51302178156) passed on 3c03a639b121, a verified descendant of dc95503af3f7. GitHub replaced the queued [merge run](https://github.com/esbraun/cleverly-tmle/actions/runs/51300141043) after PR 1284 merged. The successor had 26 successes and two skips.
+- Branches - Plans audit/x271 holds the final snapshot. The reviewed library head is on main.
+- Open PRs - None for this row.
+- Running jobs - None. Both GCP VMs and their disks are gone. No study or evidence update was needed.
+- Open decisions - None.
+- Next step - Archive X271 with PR 1276 and remove the listed scratch files and worktrees.
 - Scratch: efa-x271-lib and efa-orch-2315 worktrees, temporary x271-primary.log and x271-reasons.log in their parent.
 
 ## Verification
