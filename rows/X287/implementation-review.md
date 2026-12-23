@@ -22,3 +22,19 @@ No finding.
 ## Integration review
 
 Library #1269 changed the helper imported by results.py. The automatic merge would have left the new target restriction calling the old name. At b9cbcc29210 the restriction uses support_conditions like the count gate. A fresh review against both parents found no issues. The helper retains outcome and cluster conditions and the rate condition remains separate. Both documentation changes survive. Docs impact and prose passed after the sync. GCP checks remain pending.
+
+## Validation log
+
+The #1276 sync at 47650222b09 combined both paragraphs in the inference reference. Fresh review of both parents found no regression in derived reasons, draw diagnostics or the restriction on custom contrasts.
+
+GCP at c855db30b3b gave 12 failures and 4 passes in the target matrix. The first fixed run passed 501 cases and exposed two incorrect alias expectations, one missing canonical fixture in the lean checkout and unsorted imports. The validation set covers test_bootstrap_intervals, test_bootstrap_percentile_support, test_bootstrap_resolved_estimands, test_support_review_fixes, test_derived_scale_and_bootstrap, test_ltmle_bootstrap, test_full_refit_bootstrap_cell_design and test_point_contrast_support.
+
+| Finding | Decision | Evidence |
+| --- | --- | --- |
+| Alias keys | Adopted | 9a8e882c81d checks ey[0] and ey[1]. Fresh review verified data/validate.py:197–199 and targets/builtin.py:625 through targets/base.py:147. Exact estimate and draw key equality remains. |
+| I001 | Adopted | Same commit sorts the three imports. |
+| Missing longitudinal fixture | Adopted | Restore canonical data on the VM without editing the fixture. |
+
+### Final branch verification
+
+At 9a8e882c81d the eight targeted files passed on GCP (549 passed, 84 warnings). Repository Ruff check and format check passed, as did mypy (369 source files). At 29ac96dbf48 with the corrected alias witness both alias requests passed key equality then failed on the unsupported attribution as intended. Docs impact passed without waivers. The prose check reported no new finding. No evidence changed. The optional Sphinx command lacked myst_nb on the VM and requires a green CI docs build.

@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: Claim and plan #2158, clean plan review #2159. Static implementation review found no issues. Fresh docs review passed after fixing learner validation guidance. No study changes.
-- Branches: library `audit/x287` @ b9cbcc29210. Plans #2161 recorded implementation review. The sync follows library #1269.
-- Open PRs: no library PR yet.
-- Running jobs: GCP runner monitoring the three-slot limit. No row VM launched yet. First run the public target cases at c855db30b3b before the fix, then the focused pytest files listed in plan section 4 on the fixed branch, plus lint and type checks.
+- State: Review complete. GCP passed 549 tests, repository Ruff lint and formatting and mypy. The temporary VM and disk were deleted and absence verified. The optional Sphinx attempt lacked myst_nb, so verify the docs build in CI.
+- Branches: library `audit/x287` @ 9a8e882c81d. Plans #2158, #2159, #2161 and #2167 hold the plan and reviews.
+- Open PRs: cleverly-tmle #1286 awaiting GitHub Actions.
+- Running jobs: GitHub CI, verification and docs impact on #1286. No GCP work remains.
 - Scratch: none
-- Open decisions: none. Preserve count and family gates, actual point carriers and both ATE positive checks.
-- Next step: resolve GCP check findings before opening the library PR.
+- Open decisions: none. No studies required.
+- Next step: check all workflows on the current head and open Red main issues. Merge when green, check main CI and archive X287.
