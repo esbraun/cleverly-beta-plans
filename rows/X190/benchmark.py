@@ -223,6 +223,12 @@ def check_row(row, baseline, job):
             same(report, full)
 
 
+def checked_estimate(value):
+    estimate = float(value)
+    require(math.isfinite(estimate), f"invalid estimate {estimate!r}")
+    return estimate
+
+
 def measure(job, state, save, baseline):
     import cleverly as cl
     import numpy as np
@@ -426,7 +432,7 @@ def measure(job, state, save, baseline):
             row.update(
                 first_minus_fit=first - fit_time, first_over_fit=first / fit_time
             )
-        row["ate"] = float(result["ate"].psi)
+        row["ate"] = checked_estimate(result["ate"].psi)
         row["reports"] = {key: snapshot(value) for key, value in reports.items()}
         row["pools"] = pools()
         del result, reports
@@ -495,9 +501,7 @@ def verify(root, sha):
     )
 
 
-def worker():
-    job, pins = json.loads(sys.argv[2])
-    out = Path(sys.argv[3])
+def worker(job, pins, out):
     final = out / (job["name"] + ".json")
     partial = final.with_suffix(".partial.json")
     state = {"job": job, "pins": pins, "rows": []}
@@ -513,8 +517,29 @@ def worker():
         partial.replace(final)
     except Exception as error:
         state["error"] = type(error).__name__ + ": " + str(error)
-        write(partial, state)
+        try:
+            write(partial, state)
+        except (TypeError, ValueError, OverflowError, RecursionError):
+            # A malformed current row must not hide the original failure.
+            prior = (
+                read(partial)
+                if partial.exists()
+                else {"job": job, "pins": pins, "rows": []}
+            )
+            write(partial, {**prior, "error": state["error"]})
         raise
+
+
+def archive_interruption(final, pins):
+    partial = final.with_suffix(".partial.json")
+    if partial.exists():
+        prior = read(partial)
+        same(prior["pins"], pins)
+        require("error" not in prior, "stop for diagnosis")
+        index = 1
+        while (old := final.with_suffix(f".interrupted-{index}.json")).exists():
+            index += 1
+        partial.replace(old)
 
 
 def main():
@@ -541,19 +566,11 @@ def main():
     for job in schedule(args.stage):
         name = job["name"]
         final = out / (name + ".json")
-        partial = final.with_suffix(".partial.json")
         if not final.exists():
             require(
                 args.stage == "smoke" or name.startswith("full-"), "finish smoke first"
             )
-            if partial.exists():
-                prior = read(partial)
-                same(prior["pins"], pins)
-                require("error" not in prior, "stop for diagnosis")
-                index = 1
-                while (old := final.with_suffix(f".interrupted-{index}.json")).exists():
-                    index += 1
-                partial.replace(old)
+            archive_interruption(final, pins)
             source = getattr(args, job["revision"]).resolve() / "src"
             child_env = dict(
                 os.environ,
@@ -594,6 +611,6 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--worker"]:
-        worker()
+        worker(*json.loads(sys.argv[2]), Path(sys.argv[3]))
     else:
         main()

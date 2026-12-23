@@ -3,6 +3,9 @@
 import math
 import unittest
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import benchmark as b
 
@@ -120,6 +123,42 @@ class Design(unittest.TestCase):
         empty["calls"].append({"kind": b.DRAW, "rows": 2000, "draws": 2000})
         with self.assertRaises(ValueError):
             b.check_row(row, baseline, job)
+
+    def test_nonfinite_estimate_blocks_resume(self):
+        job = {"name": "fixture"}
+        pins = {"driver": "fixture"}
+        completed = {"ate": 0.5}
+
+        def inject(job, state, save, baseline):
+            state["rows"].append(completed)
+            save(state)
+            row = {}
+            state["rows"].append(row)
+            if corrupt:
+                row["bad_metric"] = math.nan
+            row["ate"] = b.checked_estimate(value)
+
+        for value, corrupt in ((math.nan, False), (math.inf, False), (-math.inf, True)):
+            with self.subTest(value=value), TemporaryDirectory() as directory:
+                out = Path(directory)
+                final = out / "fixture.json"
+                partial = out / "fixture.partial.json"
+                with (
+                    patch.object(b, "measure", inject),
+                    self.assertRaisesRegex(ValueError, "invalid estimate"),
+                ):
+                    b.worker(job, pins, out)
+                self.assertFalse(final.exists())
+                saved = b.read(partial)
+                self.assertEqual(
+                    saved["error"], f"ValueError: invalid estimate {value!r}"
+                )
+                self.assertEqual(
+                    saved["rows"], [completed] if corrupt else [completed, {}]
+                )
+                with self.assertRaisesRegex(ValueError, "stop for diagnosis"):
+                    b.archive_interruption(final, pins)
+                self.assertEqual(b.read(partial), saved)
 
     def test_comparison(self):
         b.same([0.0, 0.5], [1e-13, 0.5 + 1e-12])
