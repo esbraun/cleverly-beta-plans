@@ -10,7 +10,7 @@ A 12-row reproduction on the base revision raised a pipeline argument error for 
 
 **Registered studies** — Unaffected. No registered caller was found using treatment screening or enabling metadata routing. The weighted TMLE oracle names the weight argument. The learned weighted TMLE study uses bare logistic regression and a deliberate omission control. Conditional projection and sparse arm support use bare, flat or generated learners. Their existing fits retain the same arguments and scoring. The failing nested calls produced no estimates. No study needs a rerun or a recorded-before note. All committed study artifacts are unchanged.
 
-Use `full-ci` because scikit-learn metadata requests, cloning and cross-validation scoring can vary across dependency releases.
+The `full-ci` label requests the dependency matrix because scikit-learn metadata requests, cloning and cross-validation scoring can vary across dependency releases.
 
 ## Docs
 
@@ -20,12 +20,17 @@ Docs-waiver: docs/technical-reference/collaborative-tmle.md: C-TMLE forwards pri
 Docs-waiver: docs/user-guide/run-time-and-memory.md: Passing the routing setting to each task leaves worker counts, backend selection, fit counts and memory estimates unchanged.
 
 ## Checks
-- [ ] `ruff check .` and `ruff format --check .` pass
-- [ ] `mypy` passes
+
+GCP ran the 12 targeted modules at `5e81771c724` with 1,909 passes, including treatment and parallel routing, learner helpers, ensemble refits, known mechanisms, C-TMLE argument checks, sweep coverage and the plot result matrix. After mypy flagged an optional method, the final head retained the original exception boundary and added two descriptor cases. All 26 focused checks passed at `fa4324426d4`. The docs build passed before the guard adjustment. The final prose report identified no new findings on the edited pages.
+
+The full suite and package checks run in CI. This fix changes no registered artifacts or roadmap items.
+
+- [x] `ruff check .` and `ruff format --check .` pass
+- [x] `mypy` passes
 - [ ] `pytest -q -n auto --dist loadgroup` passes
-- [ ] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
-- [ ] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md`
-- [ ] `nox -s docs` passes, if a document or a docstring changed
+- [x] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
+- [x] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md`
+- [x] `nox -s docs` passes, if a document or a docstring changed
 - [ ] `python -m build`, strict Twine validation, archive checks, and clean install checks pass
 - [ ] regenerated artifacts carry matching manifest hashes and line-feed endings
 - [ ] `docs/roadmap.md` is updated: a delivered item leaves it with a row in `docs/roadmap-delivered.md`, and a new item takes a topic row and a tier
