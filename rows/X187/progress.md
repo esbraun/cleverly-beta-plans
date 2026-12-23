@@ -8,9 +8,10 @@
 - **Open PRs:** cleverly-tmle #1279, watched by the owner thread.
 - **Running jobs:** none.
 - **Open decisions:** none.
-- **Next step:** the coordinator orders the merges: #1273, #1269, #1277, then #1279. After #1277 merges, apply
-  [the CI fix](patches/part-b-ci-doubles.patch) (three test doubles take the new argument), merge main, push once,
-  merge as a merge commit once every CI job is green, then close the row.
+- **Next step:** #1279 merges inside a batch PR with #1273, #1277, #1280, #1281 and #1282, built by the thread
+  "Merge six waiting audit fixes together". The final commits, CI fixes included, are on
+  `claude/project-thread-4z6buu-batch` at `351d4155`. With #1277, `_centring_factor` must count only the
+  clusters with positive weight. Close the row once the batch has merged.
 
 ### Deviation from the plan
 

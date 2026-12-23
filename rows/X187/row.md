@@ -4,7 +4,7 @@ priority: S2
 title: [Make clustered point inference invariant to arm labels](scope.md)
 status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B is in #1279, reviewed clean, in CI
 owner: Claude thread "Implement clustered stratum standard errors [X187]"
-next: Merge #1279 once CI is green, tell X313's owner, then close the row.
+next: Merges in the batch PR with #1273, #1277, #1280, #1281 and #1282. Then close the row.
 fix: S2.1 | X187 | EFA-003 part B · Centre each clustered variance on its own estimate (strata, three-arm and known-score ATT, contrasts, sensitivity limits) | implementation review and merge | none
 ---
 
