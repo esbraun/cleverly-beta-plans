@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: PR 1270 closed without merge because 1271 addresses the interval audit peak directly. Dedicated GCP run finished with one Riesz sweep mismatch. Plan conditional on paired traces.
-- Branches: Library `audit/x218` @ 4524f51cffe pushed, includes X216 #1256 and X217 #1259. Plans audit/x218 via PRs.
+- State: A Linux change in summation order reproduced three versus four sweeps at an exact duplicate coordinate. Penalty choice and convergence unchanged. X302 and 1271 integrated.
+- Branches: Library `audit/x218` @ f702405c10e pushed, includes X216 #1256, X217 #1259, X302 #1263 and #1271. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Full CI 51183032440 at 4524f51cffe. Dedicated four-worker GCP suite on adcc87b0008 finished with 82726 passes, 2821 skips, 11 expected failures and one policy-theorem sweep mismatch. Separate diagnostic assigned. No studies.
+- Running jobs: Full CI 51183032440 passed at 4524f51cffe (47 applicable jobs). Dedicated four-worker GCP suite on adcc87b0008 finished with 82726 passes, 2821 skips, 11 expected failures and one policy-theorem sweep mismatch. Linux paired reduction reproduced. GCP slot awaited for same-platform check and final run. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Obtain paired trace before plan review. Follow the owner of 1271 for red main.
+- Next step: Review riesz-plan.md with riesz-trace.md before editing tests.
 
 ## Reproduction on e88577adc2a
 
