@@ -121754,3 +121754,11 @@ An ill-conditioned matrix detected: slice 0 has rcond = 1.0577331864481312e-22.
   return resolved._fit_prepared(prepared)
 <home>\x151-rerun\ltmle_few_cluster\tmle\src\cleverly\estimators\tmle.py:9214: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 50 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
   submodel, fluctuation, targeting_submodel = self._solve_reduction(
+reporting policy: published scientific failures:
+statistical property:
+             property                                         cell    role   n  replicates  failed_replicates    truth  mean_estimate      bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size  rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  paired_se_ratio  paired_se_ratio_ci_lower  paired_se_ratio_ci_upper  paired_positive_se_ratio_ci_upper  passed  property_passed
+few_cluster_reference drtmle_crossfit__equal10__j10__iid_t_control control 100        4000                  0 0.104049       0.103854 -0.000195 0.002349      -0.006249       0.005859     0.037144          -0.001312             True               False    -0.001949      0.148574        0.121695  0.819082   0.91375           0.901692            0.92481          0.1455            0.131444            0.160409          0.05         NaN    NaN             NaN             NaN           0.793554           0.847414         0.676436                  0.669944                  0.683147                           1.252488   False            False
+wrote 6 artefacts and a manifest to <home>\x151-rerun\ltmle_few_cluster\out1
+kept the volume key cleverly-cache:/cache/clustered-few-cluster-tmle/6cc6c22507b9 for audit
+kept the host scratch <home>\AppData\Local\cleverly\runs\clustered-few-cluster-tmle\7e11793a27db for audit
+copied 8 files from <home>\x151-rerun\ltmle_few_cluster\out1 to <home>\x151-rerun\ltmle_few_cluster\tmle\tests\canonical\ltmle_few_cluster
