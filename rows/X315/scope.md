@@ -21,6 +21,11 @@ variance moved.
   Evidence: cleverly-tmle `tests/diagnostics/x315_calibrated_variance` (PR 1267). That probe also
   clears the clustered covariate pair of `clustered_unequal_cvtmle` (0.1%), which is X313's.
 
+- `two_phase_tmle` (added 2026-12-23): the three augmented case-cohort cells read SE/SD 1.038 to
+  1.039, with 99% upper ends of 1.070 to 1.072 against 1.07 and coverage 0.970 to 0.973. The paired
+  SE ratio is 1.026: the calibration adds 1.4% and the leverage factor about 1%. The t quantile also
+  grew (median 2.05 to 2.08, against 1.97 before), which coverage sees and SE/SD does not. Eric
+  accepted the three as failing rows of a gated study until this row narrows them.
 - More than 87% of fits widen, by a similar 1% to 2%. That is a shift, not a few sparse fits.
 - In `multi_arm_tmle3` R `tmle3` reads SE/SD 1.093 to 1.098 on the same four contrasts. Most of the
   over-width there is not ours, and the extra 2% crosses the bar (upper end 1.200 to 1.203 against
