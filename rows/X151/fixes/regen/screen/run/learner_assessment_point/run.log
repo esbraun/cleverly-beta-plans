@@ -7,3 +7,4 @@ removed the lock of a dead driver (pid 17078) on /root/.cache/cleverly/runs/lear
 regenerating learner-assessment readings: 1000 x n=1000
 reusing the cached Python phase in /root/.cache/cleverly/runs/learner-assessment-point/3efeff6a29a4
 cleverly-learner-assessment/properties: reusing 256 checkpointed replicates
++ tests.canonical.learner_assessment_point.regenerate --output /tmp/claude-0/x151-rerun/learner_assessment_point/out --jobs 4
