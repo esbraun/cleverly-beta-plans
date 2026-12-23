@@ -2,9 +2,9 @@
 order: 220
 priority: S1
 title: [Protect in-sample ATE inference with many covariates](scope.md)
-status: S1 EFA-054 fix confirmed; Part A of [plan](plan.md) rev 6 coded, reviewed and its study passed; PR next
+status: S1 EFA-054 fix confirmed; Part A of [plan](plan.md) rev 6 coded, reviewed and its study passed; PR open
 owner: Claude project thread "Implement wide-data ATE interval labels [X237]"
-next: Open and merge the Part A PR, then Part B, longitudinal ([progress](progress.md)).
+next: Merge cleverly-tmle #1280 once CI is green, then Part B, longitudinal ([progress](progress.md)).
 ---
 
 ## Log

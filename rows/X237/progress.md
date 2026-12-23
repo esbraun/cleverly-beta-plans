@@ -4,7 +4,7 @@
 
 2026-12-23, implementation phase, Part A of [plan.md](plan.md) rev 6. Part B (longitudinal) comes after Part A ships.
 
-- **Branch:** cleverly-tmle `claude/project-thread-ci8r2m`, from main `4940e26b`. Open PRs: none.
+- **Branch:** cleverly-tmle `claude/project-thread-ci8r2m`, from main `4940e26b`. Open PR: cleverly-tmle #1280.
 - **Done:** `src/cleverly/_design_width.py` (count, units, texts), the limits in `_support_rows.py`, the
   condition in `_support.py`, the summary note `wide_design`, `tests/unit/test_design_width.py` and
   `test_design_width_studies.py`, and the existing tests whose small fits moved.
@@ -18,7 +18,7 @@
   red cell. SE ratios at the limits .976 to 1.010, coverage .945 to .957. The record is merged into the branch.
 - **Registered:** the page, registry, grid, `evidence.md`, `index.md` and the limits of `T11.in_sample` and `T12` are on the
   branch. The [final review](implementation-review.md#final-review-registration-docs-and-merged-code) has no open finding.
-- **Next steps, in order:** targeted tests and the docs build on the merged head, then the PR (merge commit once CI is
+- **Next steps, in order:** merge cleverly-tmle #1280 (merge commit once CI is
   green), then Part B. The `claude/project-thread-836c2o` branches stay until the PR merges.
 - **Moved labels:** [moved-labels.md](moved-labels.md), for the reviewer.
 - **Differences from the plan's text:** the learned-rule sentence names its studied design ("at most 6 columns on at least
