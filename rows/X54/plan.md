@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.10, 2026-12-23
+Rev 7.11, 2026-12-23
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -1596,14 +1596,15 @@ catches it.
   - Their heavy-tail flags, predicted floors and clear reds come from the step pilot. Deferral pools
     both latents. A key whose scaled pilot has a clear red at 39 clusters takes no step (rev 7.10):
     its floor reads 40, so a licence there decides nothing, and its missing size laws go to the
-    terminal rule.
+    terminal rule. The page names these keys as skipped, not as refused by the
+    step.
   - The sizing table is made again with these cells and checked against the 0.10 study error.
     Combinations the step does not license take the terminal rule of 5.0 and are listed on the page.
 - **Step reading** (rev 7.9; 380 keys, 29 CPU-h; `diag/l23-read/s-l2/`).
   - The step licenses 31 of the 192 missing combinations. The other 161, on 84 keys, take the
     terminal rule: clause 1 is reported only, and the docs name the keys
     (`terminal_size_types` in `pilot-sizing.csv`).
-  - 1,402 step cells on 247 draw keys join the run, 161 of them deferred. Three in-sample keys'
+  - 1,402 step cells on 239 draw keys join the run, 161 of them deferred. Three in-sample keys'
     predicted floors rise: `k2_l3_censored_end` `arm_mean_static` 7 to 8, and `k3_l2_none_end`
     `arm_mean_always_never` 7 to 15 and `arm_mean_static` 6 to 11.
   - The primary stays at 10 clusters (0.980), and the chance of any false red at 0.020.
@@ -2123,6 +2124,13 @@ rate. Cloud runners have about 4 cores, so about 4 CPU-h per wall hour.
   on one of them for more than a week, the row asks Eric on a card whether to run and replay the
   brief's three smoke keys bit-identically at that row's merge commit. They run on spot or cloud
   runners with streamed, resumable results, as the consolidated run does.
+  *Settled 2026-12-23 (rev 7.11).* The condition holds. X187 is on main (`0ebd1067c`), F5 0.2.12 is
+  merged, and X238 took the label remedy (Eric: "Keep supported, state the limit"). Its library
+  change adds a count that only the summary reads. Six draws of four keys (two on each study, both
+  families and mechanisms) are identical on the study branch before main, with main merged, and with
+  X238's branch merged on top. The runs start from the study branch, which holds main.
+- **S-l2's placement** (rev 7.11): 28 assignments of eight shards, about 83 CPU-h and 23 h each,
+  fourteen runners at a time (`property-l2-brief.md`).
 
 ## 6. Plots and assessment
 
