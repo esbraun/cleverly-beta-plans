@@ -14,7 +14,7 @@ Part B (longitudinal in-sample fits) is in its plan phase and does not need Part
 - **Running jobs:** none.
 - **Open decisions:** one, for Part B: whether rare events count (below). Eric chose .02 on 2026-12-22, and the constants are `DESIGN_WIDTH_LIMIT` and `CLUSTER_WIDTH_CAP`
   in `src/cleverly/_support_rows.py`.
-- **Part B, plan phase:** [plan-b.md](plan-b.md) rev 4 answers three reviews ([1](plan-b-review.md), [2](plan-b-review-2.md), [3](plan-b-review-3.md)) and waits for a fourth. Its thread is "Limit wide-data longitudinal intervals [X237]". The
+- **Part B, plan phase:** [plan-b.md](plan-b.md) rev 5 answers four reviews ([1](plan-b-review.md), [2](plan-b-review-2.md), [3](plan-b-review-3.md), [4](plan-b-review-4.md)) and waits for a fifth. Its thread is "Limit wide-data longitudinal intervals [X237]". The
   loss of an in-sample longitudinal fit is `d (1/m - 1/n)`, `m` the rows that follow the plan and stay observed at the last visit, and it does not compound over visits. So Eric's .02 holds on those rows. For a rare or
   uneven risk it must also hold on `4E`, `E` the effective events among them: one column per 12.5 events. **Open with Eric:** whether events count, and in Part A's point fits too. Pilots are in `pilot/longitudinal/`.
   Next: resolve the review, then implement in a new thread.

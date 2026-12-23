@@ -1,0 +1,26 @@
+[('boot_risk2_survival', 1000), ('boot_risk4_survival', 1000), ('boot_rmst_survival', 1000)]
+always 1 1 m med 202 E med 20.5 min 16.0 d/m med 0.0099 past 0.00 d/4E med 0.0244 past 0.65
+always 2 1 m med 202 E med 48.7 min 40.6 d/m med 0.0099 past 0.00 d/4E med 0.0103 past 0.00
+always 2 2 m med 133 E med 21.0 min 15.0 d/m med 0.0150 past 0.00 d/4E med 0.0238 past 0.85
+always 3 1 m med 202 E med 73.3 min 53.9 d/m med 0.0099 past 0.00 d/4E med 0.0068 past 0.00
+always 3 2 m med 133 E med 38.8 min 27.2 d/m med 0.0150 past 0.00 d/4E med 0.0129 past 0.00
+always 3 3 m med 88 E med 13.0 min 7.0 d/m med 0.0227 past 0.80 d/4E med 0.0387 past 1.00
+always 4 1 m med 202 E med 93.1 min 70.2 d/m med 0.0099 past 0.00 d/4E med 0.0054 past 0.00
+always 4 2 m med 133 E med 53.9 min 38.8 d/m med 0.0150 past 0.00 d/4E med 0.0093 past 0.00
+always 4 3 m med 88 E med 26.7 min 16.4 d/m med 0.0227 past 0.80 d/4E med 0.0187 past 0.30
+always 4 4 m med 56 E med 9.5 min 5.0 d/m med 0.0360 past 1.00 d/4E med 0.0528 past 1.00
+never 1 1 m med 724 E med 96.5 min 79.0 d/m med 0.0028 past 0.00 d/4E med 0.0052 past 0.00
+never 2 1 m med 724 E med 183.3 min 146.4 d/m med 0.0028 past 0.00 d/4E med 0.0027 past 0.00
+never 2 2 m med 464 E med 61.0 min 45.0 d/m med 0.0043 past 0.00 d/4E med 0.0082 past 0.00
+never 3 1 m med 724 E med 262.5 min 228.0 d/m med 0.0028 past 0.00 d/4E med 0.0019 past 0.00
+never 3 2 m med 464 E med 120.6 min 101.2 d/m med 0.0043 past 0.00 d/4E med 0.0041 past 0.00
+never 3 3 m med 308 E med 43.0 min 35.0 d/m med 0.0065 past 0.00 d/4E med 0.0116 past 0.00
+never 4 1 m med 724 E med 335.3 min 309.9 d/m med 0.0028 past 0.00 d/4E med 0.0015 past 0.00
+never 4 2 m med 464 E med 172.0 min 158.3 d/m med 0.0043 past 0.00 d/4E med 0.0029 past 0.00
+never 4 3 m med 308 E med 81.3 min 73.0 d/m med 0.0065 past 0.00 d/4E med 0.0062 past 0.00
+never 4 4 m med 198 E med 28.0 min 22.0 d/m med 0.0101 past 0.00 d/4E med 0.0179 past 0.15
+[('boot_risk2_survival', 1000), ('boot_risk4_survival', 1000), ('boot_rmst_survival', 1000)]
+always 1 1 draws 500 E median 22.0, 0.5% quantile 13.0, share below 2 events 0.0000; rows 0.5% quantile 165
+always 2 2 draws 500 E median 20.0, 0.5% quantile 10.0, share below 2 events 0.0000; rows 0.5% quantile 105
+always 3 3 draws 500 E median 14.0, 0.5% quantile 5.0, share below 2 events 0.0000; rows 0.5% quantile 67
+always 4 4 draws 500 E median 9.0, 0.5% quantile 3.0, share below 2 events 0.0020; rows 0.5% quantile 40
