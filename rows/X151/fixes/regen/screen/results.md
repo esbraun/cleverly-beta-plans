@@ -15,8 +15,11 @@ Read by the rerun thread, registered by X151. Each record is on the cleverly-tml
 | `case_control_known_prevalence` | `881d7f1f` | targets cleared, three new reds | The 3 red `design_ii_j2` rows clear. New, all too wide: `design_i_j1` EY0 (SE/SD 0.993 to 1.065, upper 1.097) and RR (1.000 to 1.044, upper 1.076), `design_i_j3` EY0 (1.016 to 1.051, upper 1.084); coverage 0.957 to 0.961. |
 | `case_control_known_prevalence_small` | `16d313a0` | target cleared | The red primary clears. No red left. |
 | `two_phase_tmle` | `662dc876` | newly red | Three augmented case-cohort rows (`augmented_booster`, `_declared`, `_parametric`) have SE/SD 1.038 to 1.039, upper 1.0702 to 1.0722 against 1.07 (before 1.010 to 1.013). Coverage 0.970 to 0.973. Too wide. 27 other property rows, all 10 primaries and both txshift comparisons pass. |
+| `learner_assessment_point` | `33ee71d8` | target cleared | The red primary clears (L1 ATE SE/SD 1.155 to 0.974, coverage 0.987 to 0.969). No red left. Ungated readings moved both ways: `P-ok__base` SE/SD 1.113 to 0.934, coverage 0.945 to 0.925 (200 draws); `P-slow` at n 4,000 0.797 to 1.203, coverage 0.794 to 0.935. |
 
-In every study above the mean estimates and biases are identical to the committed ones.
+In every study above the mean estimates and biases are identical to the committed ones. In
+`learner_assessment_point` that holds for the effect estimates; the ladder and drift rows are
+readings in units of the standard error, so they move with it.
 
 **Owners of the new reds** (X151, from refits): X315 for `multi_arm_tmle3` and
 `omitted_variable_bound_plugin` (the calibrated propensity); X313 for `kappa_cubic` EY0 (the leverage
