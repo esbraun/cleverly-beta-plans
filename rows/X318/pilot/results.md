@@ -49,6 +49,22 @@ Fresh seed, 3,000 fits a design. The hull of the unclustered rule, with the acce
 
 It recovers a third of the shortfall under strong skew and widens a calibrated interval, so it is not adopted.
 
+## The plan's own laws
+
+Rev 2 of the plan, section 5. [pilot_laws.py](pilot_laws.py), seed `[3183, s]`, read by [read_laws.py](read_laws.py). 3,000 fits a cell
+(`uneven` 2,843, `dense40` 2,704), the closed form of the plan with the switch at 40.
+
+| cell | estimate | today | moment df, floor 5 | the rule | SE ratio | median df |
+| --- | --- | --- | --- | --- | --- | --- |
+| `spread0` | first, modifier | .887, .891 | .934, .932 | .946, .947 | .988, .986 | 5.26, 5.36 |
+| `spread1` | modifier, contrast, level (1,1) | .904, .902, .900 | .943, .941, .942 | .955, .957, .955 | 1.009, 1.010, 1.011 | 5.35, 5.25, 5.06 |
+| `packed` | first, modifier | .850, .854 | .917, .914 | .957, .959 | .952, .956 | 2.90, 3.04 |
+| `uneven` | first, modifier | .844, .845 | .898, .902 | .957, .953 | .924, .927 | 3.02, 3.19 |
+| `dense40` | first, second, modifier, contrast | .941, .940, .938, .940 | .948, .947, .945, .947 | .949, .946, .938, .946 | .982, .989, 1.000, .994 | 38.3, 37.3, 39.0, 38.3 |
+
+The absolute bias is at most 0.05 SD, within Monte Carlo error. Dense estimates of `spread0`, `spread1`, `packed` and `uneven` kept the
+normal reference, at a median width ratio of 1.0000. `spread1` lost about as many attempts as it kept to `GLM` separation.
+
 ## Other clustered estimators
 
 See [X319](../../X319/scope.md).
