@@ -8,8 +8,7 @@
 - **Open PRs:** none.
 - **Running jobs:** none.
 - **Open decisions:** none.
-- **Next step:** docs (plan section 8), an implementation review in a fresh context, then merge main and open
-  the PR.
+- **Next step:** implementation review b2 of the fixes, then open the PR with [pr-body-b.md](pr-body-b.md).
 
 ### Deviation from the plan
 
@@ -17,8 +16,9 @@ The plan left fold-evaluated fits (`cv_evaluation=True`) unchanged, and review b
 covers them. It does not. Equal weight totals do not give equal row shares, and learned-rule fits are exempt
 from the refusal. `cross_validated_variance` read row shares while `fold_evaluated_covariance` only de-meaned,
 so the covariance diagonal differed from the stored variance at unequal rows (0.04387 against 0.03976 on a
-witness). Now both read one mass (`fold_centring`, `FoldPartition.centring`): the weights for a learned rule,
-and one equal mass per positive-weight cluster otherwise. The reviewer must judge this change.
+witness). Now each fold-evaluated estimate reads its own mass inside each fold and stores its per-cluster terms
+(`fold_cluster_terms`), which `covariance()` and contrasts share. The first version used one equal mass per
+cluster, which [implementation review b1](implementation-review-b1.md) found wrong for `targeting_scheme="fold"`.
 
 ### What the implementer should know
 
