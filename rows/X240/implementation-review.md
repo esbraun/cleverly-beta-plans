@@ -80,3 +80,22 @@ evidence, retained limits, one binary qualification and both exact row IDs.
 Fresh independent review found no issue. All 69 keys and the original
 coverage checks remain. Changed-file Ruff, formatting and docs impact pass.
 No source or study change. Require the replacement CI run to verify the grid.
+
+## Final sync verification
+
+The full-data GCP check at f5c4719c8 caught a missing row in the study
+limitations table. At dac0f128d all seven limitations appear, including the
+three Design I calibration exceptions. Fresh review checked their exact
+bounds, the original order and the untouched grid. 132 checks passed,
+32 skipped, and strict HTML passed.
+
+GitHub reported a conflict with #1278. At ed072c985 a fresh reviewer
+verified derivative checks, case-control aliases, additive reasons and
+sparse paths against both parents. The neighboring derivative method
+reference has a test inventory owned by X273. X240 changes none of it.
+Verified on GCP with the full canonical inputs, locked Python 3.13 and
+the same worker and thread settings as before. Add the outcome-tail grid,
+derivative support and prose modules and their selectors to the command above.
+1,511 passed, 32 skipped. Mypy passed on 369 files, prose and strict HTML
+passed. Ruff, formatting and docs impact passed. The VM was deleted and
+matching instance and disk counts were zero.

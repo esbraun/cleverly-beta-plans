@@ -12,7 +12,7 @@ The shared outcome-tail grid keeps all 69 keys. For both case-control rows it re
 
 ## Docs
 
-Correct the main and smaller study summaries, their READMEs, the point-treatment reference, evidence guide, reference index and delivered roadmap. The 0.2.12 records merged in #1267 supersede the earlier case-control reports. All matched calibration checks now pass. The untreated mean at both Design I counts and the log risk ratio at one control have over-wide intervals under X315-calibrated-variance. The two-phase rerun is still pending.
+Correct the main and smaller study summaries, their READMEs, the point-treatment and inference references, evidence guide, reference index and delivered roadmap. The 0.2.12 records merged in #1267 supersede the earlier case-control reports. All matched calibration checks now pass. The untreated mean at both Design I counts and the log risk ratio at one control have over-wide intervals under X315-calibrated-variance. The two-phase rerun is still pending.
 
 Docs-waiver: docs/user-guide/results-assessment.md: Readers retrieve support reasons through the same summary and export fields. The point-treatment reference explains which case-control targets qualify.
 
@@ -24,6 +24,7 @@ Docs-waiver: docs/user-guide/results-assessment.md: Readers retrieve support rea
 - [x] 25 prose checks passed, then six affected prose and rerun checks passed after linking both studies
 - [x] Docs impact, prose checks and strict Sphinx HTML
 - [x] CI test shards, packaging and installation on 51cec43b2 before the sync with #1267
+- [x] GCP after #1267 and #1278 on ed072c985, 1,511 passed and 32 skipped, including all seven declared case-control limitations and derivative support. Mypy passed on 369 files.
 - [ ] Integrated CI after the evidence sync
 
 The initial broad verification used a lean checkout missing replicate files. The targeted evidence checks used the complete data. The separate all-study check exceeded the available GCP window. CI verifies the full set of registered studies.
