@@ -2,4 +2,4 @@
 
 ## Current state
 
-Claimed EFA-020. Library 6a08da3dad96 still allocates two tables over all subsets. Next, plan exact conditional sampling, preparation costs and budget checks on codex/x203-ties. No runs or pending decisions.
+Claim #2208 merged. Plan rev 1 at 0b2515b8bba3 in fresh review against library 6a08da3dad96. Next, remediate findings before implementation on codex/x203-ties. No jobs running or decisions pending. No registered driver invokes continuous simulated confounding. Use GCP for targeted verification and guarded public witnesses.
