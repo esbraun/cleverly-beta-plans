@@ -1,3 +1,5 @@
+PRIORITY: fix study
+
 # X190 paired assessment runner
 
 Run only after coordinator release of these exact pins, independent design and
@@ -35,8 +37,12 @@ $helper = (Resolve-Path rows/X190/checkpoint.py).Path
 $ck = Join-Path $scratch ck
 $result = Join-Path $scratch result
 git fetch origin main
-git worktree add -b codex/x190-results-ckpt $ck origin/main
-git worktree add -b codex/x190-results $result origin/main
+git worktree add --no-checkout -b codex/x190-results-ckpt $ck origin/main
+git worktree add --no-checkout -b codex/x190-results $result origin/main
+foreach ($tree in @($ck, $result)) {
+    git -C $tree sparse-checkout set --no-cone '/rows/X190/'
+    git -C $tree checkout
+}
 $run = "x190-" + (Get-Date -Format yyyyMMddHHmmss)
 $vm = "study-$run-s1-of-1"
 python tools/study_vm.py $run --hours 2
