@@ -31,7 +31,7 @@ attempt("policyvar",lambda:fit(("ate","ey"),variance="policy_weighted"))
 attempt("pooled T03",lambda:fit(("ate","ey"),targeting_scheme="pooled"))
 attempt("fold,noCVeval",lambda:fit(("ate","ey"),cv_evaluation=False))
 r=fit(("ate","ey"))
-for nm,f in [("contrast",lambda:r.contrast(lambda m:m["ey1"]-m["ey0"],names=("ey1","ey0"))),("ratio",lambda:r.ratio("ey1","ey0"))]:
+for nm,f in [("contrast",lambda:r.contrast(lambda v:v[0]-v[1],names=("ey[1]","ey[0]"))),("ratio",lambda:r.ratio("ey[1]","ey[0]"))]:
     try:
         e=f(); print(nm,"|",e.support.label,e.support.row,e.support.reason[:300])
     except Exception as x: print(nm,"|",type(x).__name__,str(x)[:200])
