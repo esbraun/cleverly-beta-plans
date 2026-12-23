@@ -4,7 +4,7 @@ priority: S1
 title: [Restrict case-control ratio support by reported target](scope.md)
 status: S1 EFA-057 PR #1275 CI
 owner: audit/x240
-next: Finish the #1267 integration review, GCP checks and PR update.
+next: Verify integrated GCP checks and CI on f5c4719c8, then merge.
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: Finish the #1267 integration review, GCP checks and PR update.
 - 2026-12-23: Merged #1263 into the branch. GCP integration green, VM and disk removed. Opened library #1275 at 67cde0106.
 - 2026-12-23: All seven evidence shards passed. Fixed one synthetic grid failure in 51cec43b2. Replacement CI 51224855892.
 - 2026-12-23: #1267 replaced both studies. Three Design I misses under X315 supersede the prior matched misses. Sync in progress.
+- 2026-12-23: CI 51224855892 passed including the shared grid. Resolved the #1267 conflict at f5c4719c8 after repeat review. CI 51249327423.
