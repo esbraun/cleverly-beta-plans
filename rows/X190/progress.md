@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State. EFA-006 claimed for planning. Inspect the current calibration, refit and cache paths against the original probes. Review the benchmark design before running it on GCP.
-- Branches. Plans `codex/x190-claim` @ 46d4702780dc. Library base 6a08da3dad9, planned branch `codex/x190-redraw`.
-- Open PRs. Claim to enter plans-check. No library PR.
-- Running jobs. None.
-- Scratch: none.
+- State. The point assessment path on 6a08da3dad9 calls the same diagnostic through validation and diagnostics. The reviewed plan allows two readings under a finite cache budget. Full assessment stays the default.
+- Branches. Plans `codex/x190-plan` @ b02c5f3c1751. Library base 6a08da3dad9, planned branch `codex/x190-redraw`.
+- Open PRs. Plans claim #2203 precedes this plan. No library PR.
+- Running jobs. None. GCP only for all benchmarks, studies and expensive checks. Preview passed but the shared fleet was full at the first check.
+- Scratch: x190ops (private operator helper).
 - Open decisions. None for Eric.
-- Next step. Write and independently review the plan, including fixed-seed equivalence, a planted failure and paired cost measurements.
+- Next step. Implement sections 3 and 4 and prepare the section 5 benchmark separately. Review both before measurement. Run baseline attribution first on the same machine.
