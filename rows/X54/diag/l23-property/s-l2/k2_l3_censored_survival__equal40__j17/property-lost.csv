@@ -1,0 +1,5 @@
+fit,design,sizes,clusters,replicate,error,estimand
+ltmle_cross_fitted_known,k2_l3_censored_survival,equal40,17,4668,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k2_l3_censored_survival,equal40,17,4668,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known,k2_l3_censored_survival,equal40,17,7330,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k2_l3_censored_survival,equal40,17,7330,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
