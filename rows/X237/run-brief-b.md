@@ -1,13 +1,13 @@
 # X237 part B runner brief: `in-sample-design-width-longitudinal`
 
-Status: **not ready**: the commit is filled in once the pilot of the two changed controls is in.
+Status: **ready** at the commit below.
 
 PRIORITY: fix study. Model: Sonnet 5.6, medium. Placement: Claude Cloud, 4 cores, one runner, no shards (the driver has none).
 
-- **Commit:** cleverly-tmle `<COMMIT>`, on branch `claude/project-thread-2p7gdd`. The row thread keeps
+- **Commit:** cleverly-tmle `04bc4e2e5251be05604d6ba138943ffd202c4fa8`, on branch `claude/project-thread-2p7gdd`. The row thread keeps
   working on that branch, so you run on **your own session's cleverly-tmle branch**, started at that commit and pushed. The run
   guard needs HEAD equal to its pushed upstream and a clean tree, so push nothing to your branch until the run ends.
-- **Estimate:** 1,408,000 property fits (26 designs at 20,000, 20 at 40,000, 11 at 8,000) and 2,800
+- **Estimate:** 1,432,000 property fits (28 designs at 20,000, 20 at 40,000, 9 at 8,000) and 2,800
   primary fits. The pilot did 14,250 fits in 9.6 minutes on 4 cores, so about 16 hours, and up to 20 with the summaries and
   checkpoints. Tell the row thread if the first checkpoint projects more than 24 hours: it then moves the run.
 - **Authority:** you may commit the files the declared run writes, push them to your branch, and report. You never
@@ -22,7 +22,7 @@ no branch in one of them, tell the row thread before you start.
 
    ```bash
    cd <TMLE> && git fetch -q origin claude/project-thread-2p7gdd
-   git checkout -B <B> <COMMIT> && git push -u origin <B>
+   git checkout -B <B> 04bc4e2e5251be05604d6ba138943ffd202c4fa8 && git push -u origin <B>
    uv venv -p 3.13 .venv && uv pip install -p .venv/bin/python -e '.[dev]'
    uv pip freeze -p .venv/bin/python --exclude-editable > /tmp/x237b-freeze.txt
    ```
