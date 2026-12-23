@@ -86,3 +86,13 @@ No local tests, studies or artifact changes. See the PR body for execution resul
    Require a non-null mean fluctuation with targeted outcome and include this
    case beside the empty-map negative. Both ordinary public callers supply
    typed fluctuations.
+
+## Remediation
+
+| Finding | Decision | Commit and check |
+| --- | --- | --- |
+| 1 | Adopted | 2a3fe705f04 restores the three citations. The production diff has no remaining changes to non-ASCII text. |
+| 2 | Adopted | e33c2dac632 rejects widened intervals on the contrast and its component arms. The procedure test mutates each. |
+| 3 | Adopted | 2c7ec2eab7c requires a mean fluctuation with a targeted outcome. The completion test checks both missing inputs. |
+
+Merge 7e728dbbc71 retains X302's count explanations and the independent C10 completion check. The second review covers the resolution and the three fixes.
