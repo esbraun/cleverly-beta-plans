@@ -1,6 +1,6 @@
 # X318 plan: a reference for the clusters that decide each SNMM estimate
 
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
 
 Code is cited at cleverly-tmle `908fdb1e` (PR #1277, X231), on which this row builds. `S` is
 `src/cleverly/longitudinal/structural.py`, `I` is `src/cleverly/inference/influence.py`, `C` is
@@ -28,10 +28,12 @@ degrees of freedom, whatever the fit's count is.
 **Ships.**
 
 1. A design-based Bell-McCaffrey df for every estimate of a clustered `StructuralNestedMean` that shows an
-   interval: blips, reference mean, levels and regimen contrasts (section 2).
-2. An estimate decided by fewer than three effective clusters is withheld, with the existing status
-   `no_cluster_variance_plugin`.
-3. A registered study, `snmm-clustered-thin`, with the fit-wide reference as its failing control.
+   interval: blips, reference mean, levels, regimen contrasts, and what `result.contrast()` derives from them
+   (section 2).
+2. An estimate decided by fewer than three effective clusters is withheld, under a new parameter status
+   `few_deciding_clusters_plugin`. The fit's own status stands, so its dense estimates keep their intervals.
+3. A registered study, `snmm-clustered-thin`, with the fit-wide reference as its failing control. It licenses the
+   Student t on the support row `G42.clustered`, so a thin estimate of a fit that row covers stays `supported`.
 4. The limits and docs that state today's gap, rewritten with the result.
 
 **Unchanged.** Point estimates, curves, standard errors, every unclustered fit, every refusal, the few-cluster
@@ -39,9 +41,9 @@ floors and labels, and every estimate decided by 40 or more clusters.
 
 **Consequences to state in the docs.** A clustered fit with a thin estimate in its band family loses the
 simultaneous band, because `_bands` (`S:2963`) gives none when a member reads a t. That is right: the
-band's normal reference is the defect this row fixes. A fit of about 40 to 45 clusters can cross the switch at 40 for its
-dense estimates too, because random treatment makes their clusters slightly uneven. They then widen by about 3% and
-the band goes.
+band's normal reference is the defect this row fixes. A dense fit of 40 equal clusters can cross the switch too,
+because random treatment makes its clusters slightly uneven (`K_e` about 39). Its estimates then widen by 2% to 3%
+and the band goes. At 45 equal clusters no fit of 2,058 did ([review 1](plan-review-1.md)).
 
 **Rejected.**
 
@@ -110,8 +112,8 @@ Matching a scaled chi-square to these two moments gives
 
 | case | reference |
 | --- | --- |
-| `K_e < 3` (`MINIMUM_T_REFERENCE_CLUSTERS`) | withheld, `no_cluster_variance_plugin` |
-| `floor(K_e + 0.5) < 40` (`FEW_CLUSTER_THRESHOLD`) | Student t at `min(D, d)` |
+| `K_e < 3` (`MINIMUM_T_REFERENCE_CLUSTERS`) | withheld, `few_deciding_clusters_plugin` |
+| `d` finite and `floor(K_e + 0.5) < 40` (`FEW_CLUSTER_THRESHOLD`) | Student t at `min(D, d)` |
 | otherwise | `D`, unchanged |
 
 `d` is used as it is and not as `K_e - 2`. The `J - 2` of `cluster_reference_df` is a convention for a
@@ -128,10 +130,13 @@ moment rule gets wrong.
 *Weights.* `H_i` carries `w_i`, so a heavy cluster counts for more. A zero-weight row has `H_i = 0`, and the
 weighted second moment leaves it out of `Sigma`, so it stays inert. A constant rescale changes nothing.
 
-*User contrasts.* `result.contrast()` takes the smallest df of its inputs (`minimum_reference_df`, `I:1101`).
-That is conservative when an input is thin and the thin noise cancels. If every input is dense and the
-combination cancels the dense noise, it can be too short. Regimen contrasts do not go through it: their
-own gradient is used. The docs state the limit.
+*Derived contrasts.* The smallest df of the inputs is the wrong rule here. The difference of two levels cancels their
+dense own noise and keeps the thin noise. With a strong covariate such a contrast covered 0.906 over 1,914 fits, where
+the identical `ate_regimen` estimate covered 0.951 ([review 1](plan-review-1.md), finding 6). So `contrast()` computes
+its own `d`. Loadings are linear: with `a` the delta-method gradient, the derived estimate has `h = sum_e a_e h_e` and
+`o_i = sum_e a_e o_ie`, and the same formula applies. Its reference is `min(D, d)` with the fit's `D`, so a contrast of
+levels equals the regimen contrast in value, standard error and df. A contrast of thin estimates whose thin noise
+cancels is no longer needlessly wide.
 
 *Repeated splits.* Each split computes its own `d`. The median rule keeps the smallest, as it does today
 (`I:4462`).
@@ -140,15 +145,18 @@ own gradient is used. The docs state the limit.
 
 | where | change |
 | --- | --- |
-| `C`, beside `cluster_reference_df` | new public `deciding_clusters_df(shares) -> float`: the closed form. The off-diagonal sum is `sum_g c_g (C - c_g)` with the largest term's complement summed directly, because `C^2 - sum c^2` cancels when one share is near 1. It returns `inf` for no positive share and 0 for a single cluster (`K_e = 1`, withheld) |
-| `I:673` `ClusterReference` | new field `deciding_df: Mapping[str, float]`, default empty. `reference_df` (`I:818`) returns the minimum of today's value and `deciding_df[name]` when `rounded_clusters(d + 1) < FEW_CLUSTER_THRESHOLD` |
-| `I:900` `restamp_cluster_reference` | after `_own_cluster_status`, an estimate with `deciding_df + 1 < MINIMUM_T_REFERENCE_CLUSTERS` takes `no_cluster_variance_plugin` |
-| `S:735` area | new `_working_shares(stage, solution, gradient, own, cluster)`: `H_i' Sigma H_i` summed by cluster. O(n (T + P)) per estimate, no per-cluster matrices. The gradient and own term come from the functions that build the curve, so a curve and its loadings cannot drift: `_reference_curve` and `_level_curve` return their own term and gradient beside the curve |
-| `S:2933` | pass `replace(_cluster_reference(data), deciding_df=...)`. Only a clustered fit computes it |
-| `S:3560-3580` area, `_warn_thin_cell` | on a clustered fit the sentence on the correction also says that the interval reads a t with the df shown |
-| `src/cleverly/_inference_status.py:1033`, `:1493-1532`, `src/cleverly/_summary/vocabulary.py:715` | the texts say "fewer than 40 effective clusters, in the fit or in its stratum". Add "or among the clusters that decide the estimate" |
-| `src/cleverly/_support_rows.py:7100` | the `G42.clustered` limit, from the study's numbers |
-| `_structural_memory.py` | two float vectors of n and one of J at the peak, below the terms the guard already counts. Confirm with `structural_fit.py`, and change the prediction only if the measurement asks for it |
+| `C`, beside `cluster_reference_df` | new public `deciding_clusters_df(shares) -> float`: the closed form. The off-diagonal sum is `sum_g c_g (C - c_g)` with the largest term's complement summed directly, because `C^2 - sum c^2` cancels when one share is near 1. It returns `inf` for no positive share and 0 for a single cluster (`K_e = 1`, withheld). Callers test for a finite value first, because `rounded_clusters(inf)` is -1 (`C:1049`) |
+| `I:673` `ClusterReference` | new field `deciding_df: Mapping[str, float]`, default empty. `reference_df` (`I:818`) applies the rule of section 2 |
+| `I:900` `restamp_cluster_reference` | after `_own_cluster_status`, an estimate that still shows an interval with `deciding_df + 1 < MINIMUM_T_REFERENCE_CLUSTERS` takes `few_deciding_clusters_plugin` |
+| `src/cleverly/_inference_status.py` | the new status in `InferenceStatus`, `STATUS_RECORDS` (interval withheld), `PARAMETER_STATUSES` (`:2276`) and the order `precedent_status` reads. Its text says that fewer than three clusters decide this estimate, names the thin-cell check, and offers dropping the feature or merging levels. The current `no_cluster_variance_plugin` text speaks of the whole fit or a stratum, so it is not reused |
+| `S:735` area | new `_ReferenceDesign` on `StructuralRepeat`, clustered fits only: the own-node residual designs `Z~_tt` (n x P), the node residuals (n x T), weights, cluster codes, and for each estimate its `h` and its own term. Method `deciding_df(coefficients)` sums `H_i' Sigma H_i` by cluster. The gradient and own term come from the functions that build the curve, so a curve and its loadings cannot drift: `_reference_curve` and `_level_curve` return them beside the curve |
+| `S:2933` | pass `replace(_cluster_reference(data), deciding_df=...)` |
+| `S:4483` `contrast` | passes a callback to `smooth_contrast` (`src/cleverly/inference/results.py:812`). There, a new keyword `reference_of(slopes)` replaces `minimum_reference_df` when given, and returns the df or the withheld status. The slopes are the reported-scale gradient that function already computes. No other caller passes it. On a repeated fit each split uses its own record, and the median rule combines them as today |
+| `S:4673` `check_model` | the loop refuses when a regimen contrast it tests is withheld, or when the fit's status is. A withheld blip that it does not test no longer refuses the check |
+| `S:4039` `_warn_thin_cell` | on a clustered fit the sentence on the correction also says that the interval reads a t sized by the clusters that decide it |
+| `_inference_status.py:993` (`T_REFERENCE_NOTE`), `:1033`, `src/cleverly/_summary/vocabulary.py:715` | the texts name `K - 2` and "fewer than 40 effective clusters, in the fit or in its stratum". Add the deciding clusters and their `K_e - 1` |
+| `src/cleverly/_support_rows.py:7096` | `G42.clustered` licenses `wald_t` beside `point` and `wald`, with `snmm-clustered-thin` as evidence. The row covers 200 or more equal clusters, where the fit-wide count never gives a t, so the kind can only mean a deciding-cluster t. Its cells are the gated thin cells the key matches, `spread0` and `packed`. Its limits name the `K_e` they measured. If the study is red the kind is not added and thin estimates read `experimental` |
+| `_structural_memory.py` | the record adds n (P + T + 1 + levels) floats per split on a clustered fit. The guard counts it. Refit its constants with `structural_run.py` and `structural_fit.py` on clustered records |
 
 No nuisance learner is added, read or tracked, so the nuisance standard holds.
 
@@ -156,22 +164,30 @@ No nuisance learner is added, read or tracked, so the nuisance standard holds.
 
 - `deciding_clusters_df`: equals the brute-force matrix value on random shares to 1e-10; `K - 1` at K equal
   shares; exactly 1 at two clusters of any split; finite and at least 1 with a share of `1 - 1e-12`. Permutation and
-  zero-share clusters change nothing.
+  zero-share clusters change nothing. `inf` keeps the design reference.
 - Loadings: for every estimate of a three-node fit with weights, `sum_t H_it r_it + w_i o_i` equals the first-order
   curve to 1e-10. This is the witness for the own term and the gradient.
-- Exact law, no simulation: on a fixed design with K thin clusters, one row each, and homoskedastic noise, the variance of
-  the reported variance equals `2 / d` times its squared mean, computed from the quadratic form's matrix.
-- Mutations that must fail: `Sigma` taken as the identity; its cross-node terms dropped (the first blip under a rare
-  later level sees it); shares by row in place of cluster (the packed design sees it: 10 rows in 4 clusters);
-  weights dropped from `H`; the own term dropped (the level under a rare A2 = 1 sees it); `d - 1` in place of `d`.
+- `d` equals an independent computation, written in the test with explicit row loops, to 1e-10 for every estimate. The
+  mutations below are asserted against this value, on the estimate each one moves most, because they move a thin
+  `d` by little: `Sigma` as the identity, its cross-node terms dropped (first blip, rare A2 = 0), the own term dropped
+  (a dense level on a weighted fit, about 178 to 201), shares by row in place of cluster (`packed`), weights dropped, `d - 1`.
+- Exact law, no simulation: on a one-node design with one row in each thin cluster, equal weights and homoskedastic noise,
+  the variance of the plain sum of squared corrected totals equals `2 / d` times its squared mean, from the matrix of the
+  quadratic form. On the two-node designs the two agree within 3%.
+- Derived contrasts: `contrast(level a - level n)` equals `ate_regimen[a vs n]` in value, standard error, df and interval,
+  on a law with a strong covariate where the smallest input df is several times larger. The old rule must fail this.
+  A ratio and a transformed contrast read the df of their gradient. Repeats too.
 - Per-estimate witness: one fit holds a thin blip with a t near 5 df and a dense blip whose interval equals
   today's bit for bit.
-- Withholding: thin rows in two clusters give a finite estimate, `no_cluster_variance_plugin` for the thin
-  estimates only, and the dense ones keep their interval. One cluster is still refused by `_refuse_sole_unit`.
+- Withholding, on a mixed fit (thin rows in two clusters), with one split and with 11: the thin estimates are withheld with
+  a finite `psi`, and the dense ones keep their interval. `inference_status` is the fit's, both summary levels print, and
+  `assess()`, `to_frame()`, `save()` and `load()` work. `check_model()` runs when its contrasts are shown and refuses when one
+  is withheld. `contrast()` of a withheld input is withheld. One cluster is still refused by `_refuse_sole_unit`.
+- Support: on 200 equal clusters a thin and a dense estimate both read `supported`, with kinds `wald_t` and `wald`. On
+  150 uneven clusters both read `experimental`, as today.
 - A fit of 20 equal clusters reads the smaller of `J - 2` and `d`.
 - Unchanged: 20 committed `s2c` draws give every number bit for bit. Every unclustered test passes untouched.
-- A repeated clustered fit reads the smallest df of its splits. `contrast()` of a thin and a dense estimate reads
-  the thin df. `save()` and `load()` keep the df.
+- A repeated clustered fit reads the smallest df of its splits. `save()` and `load()` keep the df and the record.
 - The band is absent, with its reason, when a member of its family is thin, and present on a dense clustered fit.
 - A zero-weight row, a weight rescale and a relabelling of clusters change nothing.
 - Summary: the df column shows, the t note names the deciding clusters, and `wald_test` and `ci` agree at the
@@ -179,37 +195,46 @@ No nuisance learner is added, read or tracked, so the nuisance standard holds.
 
 ## 5. Study `snmm-clustered-thin` (registered)
 
-**Law.** New, and not the law or seeds of `snmm-near-floor` or of the pilot, which suggested the rule. Normal W
-with a cluster component (variance 0.36 between, 0.64 within). `A1 ~ Bern(expit(0.4 W))`.
-`L2 = 0.5 W + 0.5 A1 + N(0, 1)`. A2 follows `expit(0.3 L2)` where A1 = 0. Where A1 = 1 one level is rare. The rows
-at the rare level are fixed in number first, and are otherwise drawn independently of the history.
-`Y = W + 0.8 L2 + A1 + (0.4 + 0.6 A1) A2 + u_g + N(0, 1)`. The truths are first blip 1.4, second 0.4, modifier 0.6
-and contrast (1,1) against (0,0) 2.4. GLM learners, five folds, one split.
+**Law.** New, and not the law or seeds of `snmm-near-floor` or of the pilot, which suggested the rule.
 
-| cell | clusters | thin rows | gated estimates | kept fits |
-| --- | --- | --- | --- | --- |
-| `spread0` | 250 of 8, `u` SD 0.5 | A2 = 0, six or more (binomial given six), clusters at random | first, modifier | 60,000 |
-| `spread1` | 50 of 24 and 100 of 8, `u` SD 0.5 | A2 = 1, six or more, clusters at random | modifier, contrast | 60,000 |
-| `packed` | 200 of 10, `u` SD 1 | A2 = 0, 10 rows in four clusters (4, 2, 2, 2) | first, modifier | 60,000 |
-| `dense` | 50 of 24 and 100 of 8, `u` SD 0.5 | none, A2 balanced | all four | 20,000 |
-| `mid` | 250 of 8 | A2 = 0, 20 rows | reported | 10,000 |
-| `few` | 30 of 40 | A2 = 0, 10 rows | reported | 10,000 |
-| `weighted` | as `spread0`, lognormal weights, log SD 0.5 | as `spread0` | reported | 10,000 |
-| `skewed` | as `spread0`, centred exponential noise | as `spread0` | reported | 10,000 |
+1. Cluster g has `P(W = 1)` of 0.3 or 0.7 with equal chance. W is binary, so every regression on W is saturated.
+2. `A1 ~ Bern(0.3 + 0.4 W)`, `L2 = 0.5 W + 0.5 A1 + N(0, 1)`.
+3. A2 is Bern(0.5) where A1 = 0. Where A1 = 1 it is Bern(0.5) in the dense cells. In the thin cells it takes one level except
+   in the thin rows, which are drawn uniformly among the A1 = 1 rows after W, A1 and L2.
+4. `Y = W + 0.8 L2 + A1 + (0.4 + 0.6 A1) A2 + u_g + N(0, 1)`.
+
+So A2 depends on A1 alone and the main-effects `GLM` learners are correct at both nodes. The number of scattered thin rows
+is Binomial(2,000, 0.000514) given at least six. In a packed cell the clusters are drawn in random order, each given its count
+if it has that many A1 = 1 rows and passed over otherwise. The thin rows never depend on the noise, so the truths are exact:
+first blip 1.4, second 0.4, modifier 0.6, contrast (1,1) against (0,0) 2.4, levels 0.7 and 3.1. Five folds, one split.
+
+| cell | clusters | thin rows | gated thin estimates | gated dense width | kept fits |
+| --- | --- | --- | --- | --- | --- |
+| `spread0` | 250 of 8, `u` SD 0.5 | A2 = 0, six or more, scattered | first, modifier | second, contrast | 60,000 |
+| `spread1` | 50 of 24 and 100 of 8, `u` SD 0.5 | A2 = 1, six or more, scattered | modifier, contrast, level (1,1) | first, second | 60,000 |
+| `packed` | 200 of 10, `u` SD 1 | A2 = 0, 10 rows in four clusters (4, 2, 2, 2) | first, modifier | second, contrast | 60,000 |
+| `dense` | 50 of 24 and 100 of 8, `u` SD 0.5 | none | four targets, coverage | all four | 20,000 |
+| `dense40` | 40 of 50, `u` SD 0.5 | none | four targets, coverage | reported, with the t share and lost bands | 20,000 |
+| `uneven` | 200 of 10, `u` SD 1 | A2 = 0, 13 rows in five clusters (6, 2, 2, 2, 1) | reported | reported | 10,000 |
+| `mid` | 250 of 8, `u` SD 0.5 | A2 = 0, 20 rows, scattered | reported | reported | 10,000 |
+| `few` | 30 of 40, `u` SD 0.5 | A2 = 0, 10 rows, scattered | reported | reported | 10,000 |
+| `weighted` | as `spread0`, lognormal weights, log SD 0.5 | as `spread0` | reported | reported | 10,000 |
+| `skewed` | as `spread0`, centred exponential noise | as `spread0` | reported | reported | 10,000 |
 
 `packed` is the site case: a rare practice kept to a few sites. Its shares are uneven, so the count of rows
-(10), of thin clusters (4) and `K_e` all differ.
+(10), of thin clusters (4) and `K_e` all differ. `uneven` is harsher: the X231 standard error runs about 9% short there
+(review 1, finding 11), which this row does not fix and the docs state.
 
 **Gates.**
 
 | gate | rule |
 | --- | --- |
 | coverage, thin | the exact 99% interval lies in [0.94, 0.97] |
-| coverage, dense | the same in [0.935, 0.965] |
-| SE ratio, all gated | the 99% bootstrap interval of the root-mean-square SE over the SD lies in [0.93, 1.07] |
+| coverage, `dense` and `dense40` | the same in [0.935, 0.965] |
+| SE ratio, all gated coverage cells | the 99% bootstrap interval of the root-mean-square SE over the SD lies in [0.93, 1.07] |
 | control | on the same fits the fit-wide reference fails the thin coverage gate, with its interval wholly below 0.95 |
 | second control, `packed` | the moment df with its floor of 5 fails the thin coverage gate. This shows that the study can tell the shipped rule from the obvious alternative |
-| width, `dense` | the mean interval is less than 0.5% wider than under the fit-wide reference |
+| width | each gated dense width is on average less than 0.5% above the fit-wide reference's |
 | withheld | at most 1% of a gated cell's attempts are withheld or refused for an unnamed reason |
 
 **Size.** Pass probability of one thin coverage gate at 60,000 kept fits, computed from the binomial:
@@ -218,14 +243,28 @@ and contrast (1,1) against (0,0) 2.4. GLM learners, five folds, one split.
 | --- | --- | --- | --- | --- |
 | probability | 0.705 | 0.996 | 0.99999 | above 0.9999 |
 
-At 20,000, a dense gate passes with probability 0.9996 at a coverage of 0.945. The pilot's thin coverages are
-0.947 to 0.956. The bound that the misses sum over the ten coverage gates gives a pass probability of at least
-0.97 for all of them together if every true coverage is 0.945, and above 0.999 at the pilot's pooled
-0.950. A normal reference that covers 0.92 passes with probability below 1e-100. The design test
-recomputes all of it, the SE-ratio gates included.
+A prototype of the rule on these laws gives the readings below (3,000 fits a cell, seeds not the study's,
+[pilot/results.md](pilot/results.md)).
+
+| cell | today | the rule | SE ratio |
+| --- | --- | --- | --- |
+| `spread0`, first and modifier | 0.887, 0.891 | 0.946, 0.947 | 0.99, 0.99 |
+| `spread1`, modifier, contrast, level (1,1) | 0.904, 0.902, 0.900 | 0.955, 0.957, 0.955 | 1.01, 1.01, 1.01 |
+| `packed`, first and modifier | 0.850, 0.854 | 0.957, 0.959 | 0.95, 0.96 |
+| `dense40`, four targets | 0.938 to 0.941 | 0.938 to 0.949 | 0.98 to 1.00 |
+| `uneven`, reported | 0.844, 0.845 | 0.957, 0.953 | 0.92, 0.93 |
+
+The moment df covers 0.914 to 0.917 on `packed`. The SE ratio of `packed` is the gate nearest its edge.
+
+At 20,000 a dense gate passes with probability 0.9996 at a coverage of 0.945 and 0.936 at 0.942. The sizing pilot settles
+whether `dense40` needs more fits.
+If every true coverage is 0.945, the misses of the seven thin and eight dense gates sum to at most 0.03. At the pilot's
+coverages they sum to less than 0.001. A fit-wide reference that covers 0.92 passes with probability below 1e-100. The design
+test recomputes all of it, the SE-ratio gates included.
 
 Before the declaration, a sizing pilot of 4,000 kept fits for each gated cell runs on its own seed. It can
-change a size, never a law, a band or the rule. If it shows a gated coverage below 0.945, stop and diagnose.
+change a size, never a law, a band or the rule. If it shows a thin or `dense` coverage below 0.945 by more than its Monte
+Carlo error, stop and diagnose.
 
 **Comparator.** None. No package known here gives a per-coefficient clustered df for cross-fitted g-estimation. The
 brute-force matrix test of section 4 is the independent check of the df.
@@ -237,12 +276,17 @@ brute-force matrix test of section 4 is the independent check of the df.
 | thin coverage, SE ratio green | the df: the working model, or several directions in one estimate |
 | `packed` coverage only | within-cluster correlation of the thin rows. The next plan adds it to `gamma_g` |
 | SE ratio | X231's correction under correlation, not this row's rule |
-| dense coverage or width | the switch at 40 fires on dense estimates |
+| level (1,1) only | the own term of a level, which is not leverage-corrected |
+| a dense width | `d` reads thin noise in an estimate that does not rest on it |
+| `dense40` coverage | the clustered standard error at 40 clusters, or the switch |
 | a control passes | the study cannot see the defect |
 
 No red gate moves a band, a size, a law or a seed.
 
-**Cost.** 240,000 fits at about 0.12 seconds, so 8 CPU-hours, or 2 to 2.5 hours on one 4-core cloud runner. No
+About half the attempts of `spread1` are refused, because a fold's treatment `GLM` separates when a level is that rare. The
+refusal reads treatments and histories only, so it does not touch the noise. `attempts.csv` publishes it.
+
+**Cost.** 270,000 fits at about 0.12 seconds, so 9 CPU-hours, and up to 2 more for refused attempts: about 3 hours on one 4-core cloud runner. No
 Google Cloud. Checkpoints go to plans `claude/x318-clustered-thin-ckpt`, results to cleverly-tmle
 `claude/x318-clustered-thin`. A run-only thread runs it from a brief in `rows/X318/study/brief.md`.
 
@@ -253,23 +297,27 @@ one does, it takes a row too.
 
 ## 6. Plots and assessment
 
-No estimator, engine, target, option, result class, status, estimand or support-key value is added, so `KINDS` in
-`tests/unit/_capability_sweep_support.py` and the plot result matrix gain nothing.
+The row adds one inference status, `few_deciding_clusters_plugin`, and one licensed kind on an existing support row. It adds
+no estimator, engine, target, option, result class, estimand or support-key value, so `KINDS` in
+`tests/unit/_capability_sweep_support.py` and the plot result matrix gain no kind. `tests/unit/test_inference_status_registry.py`
+reads the status.
 
 | operation | answer |
 | --- | --- |
-| plots of estimates and intervals | supported, unchanged: they read `ci`. A withheld estimate already draws as a point |
+| plots of estimates and intervals | supported: they read `ci`. A withheld parameter status already draws as a point. The withholding test draws one mixed fit |
 | band plot | unchanged: it already handles a fit with no band |
-| `check_model` | unchanged: it has its own Hotelling reference and reads `pure_curves` |
-| refuters, coverage studies, sensitivity | unchanged: they refit or read `ci`, `pvalue` and `reference_df` |
-| assessment | unchanged: the thin-cell finding stands beside the longer interval |
+| `check_model` | supported: its own Hotelling reference and `pure_curves` do not change. Its refusal is narrowed (section 3) |
+| refuters, coverage studies, sensitivity | supported: they refit or read `ci`, `pvalue` and `reference_df`. A refit can now withhold one estimate, as other parameter statuses do; a test runs one refuter on a mixed fit |
+| assessment | supported: the thin-cell finding stands beside the longer interval, and a withheld estimate is reported as such |
 
 ## 7. Docs
 
 - `docs/technical-reference/structural-dynamic-effects.md`: "Clusters" (lines 249 to 263) and "The reference"
   (265 to 275), the status table (291, 292), the witness table, the study list.
-- `docs/technical-reference/inference.md`, "Few clusters": the SNMM exception.
-- `docs/user-guide/`: every page that says a thin clustered interval is too short (grep `cluster` with `thin`).
+- `docs/technical-reference/inference.md`: "Few clusters", and the `reference_df` and status tables (from line 801).
+- `docs/technical-reference/scope-and-refusals.md:154, 158` and `docs/architecture-invariants.md:325-341`.
+- `docs/user-guide/inference.md:225-240, 317`, and `docs/user-guide/longitudinal-estimators.md` where it links `snmm-near-floor`.
+- The limits: strong skew, very uneven packing, and the 40-cluster switch.
 - `method-evidence/snmm-near-floor.md` (recorded-before note), the new `method-evidence/snmm-clustered-thin.md`, the evidence
   page, the validation grid, the study registry and descriptions.
 - `docs/roadmap.md` holds no entry for this row. The next release notes take a line, because intervals change.
@@ -278,7 +326,7 @@ No estimator, engine, target, option, result class, status, estimand or support-
 ## 8. Order of work
 
 1. Base the branch on X231's merge (PR #1277). Do not start on code before it lands.
-2. The closed form with its tests, then the loadings, then the stamp and the texts. Implementation review.
+2. The closed form with its tests, then the loadings and the record, the stamp and status, `contrast()`, and the texts. Implementation review.
 3. The study module, its design test and the sizing pilot. Design review. The run, in a run-only thread.
 4. Registration, docs, docs review, PR.
 
@@ -292,4 +340,4 @@ X319 (the other clustered estimators) reuses `deciding_clusters_df` and waits fo
 | question | recommended answer |
 | --- | --- |
 | Is `K_e < 3` too strict for an SNMM estimate? | keep it. The library applies the same line to every clustered estimate, and at `d` near 1 the 95% t quantile is about 12 |
-| Should 3 to 5 deciding clusters carry the experimental label? | no, if `packed` passes: it measures about four, and the pilot covered 0.953 to 0.956 at three. If it is red, the label is the fallback, through a new plan revision |
+| Should 3 to 5 deciding clusters carry the experimental label? | no, if `packed` passes: it measures about four, and the pilot covered 0.953 to 0.956 at three. The support row licenses the t only then |
