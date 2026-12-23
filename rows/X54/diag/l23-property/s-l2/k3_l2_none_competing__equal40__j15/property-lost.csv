@@ -1,0 +1,13 @@
+fit,design,sizes,clusters,replicate,error,estimand
+ltmle_cross_fitted_known,k3_l2_none_competing,equal40,15,829,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k3_l2_none_competing,equal40,15,829,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known,k3_l2_none_competing,equal40,15,3879,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k3_l2_none_competing,equal40,15,3879,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_in_sample_known,k3_l2_none_competing,equal40,15,4007,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_in_sample_estimated,k3_l2_none_competing,equal40,15,4007,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known,k3_l2_none_competing,equal40,15,4950,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k3_l2_none_competing,equal40,15,4950,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known,k3_l2_none_competing,equal40,15,5307,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k3_l2_none_competing,equal40,15,5307,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known,k3_l2_none_competing,equal40,15,7075,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k3_l2_none_competing,equal40,15,7075,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
