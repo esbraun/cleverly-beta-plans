@@ -1,6 +1,6 @@
 # X274 Limit fold-targeted CV-TMLE support to the measured difference
 
-Rev 3, 2026-12-23
+Rev 4, 2026-12-23
 
 ## 0. Sources read
 
@@ -108,8 +108,10 @@ Nothing is estimated differently, so there is no new remainder. The linear-remai
    experimental. It changes `support` only. The copy's `inference` stays, because `CVTargeting.inference` refuses mixed statuses and
    the copy's interval is what it was. A copy that is experimental already keeps its own reason. The step runs before the band and the bootstrap.
    `ratio()` and `contrast()` on a repeated fit combine the per-draw records, so they read the same reasons, once each.
-4. `_method_summary.py:1000` `cv_summary`: one note that names the report that is not the result, by `report.headline`, and says that
-   no study scored it. It prints on every fit. The label notes come from the headline's report. `CVTargeting.to_frame`: columns
+4. `_method_summary.py:1000` `cv_summary`: one note that names the report that is not the result, by `report.headline`, and gives its
+   label: `The result reports the fold-averaged estimate. Its evidence label does not cover the whole-sample estimate, which is
+   experimental in this report.` The two names swap when the result is pooled. It prints on every fit. It never says that no study scored
+   the other report, because with fold targeting and a pooled result the other report is the estimate that T04's study scored. The label notes come from the headline's report. `CVTargeting.to_frame`: columns
    `fold_evaluated_support` and `pooled_support`.
 5. `_support.py:5388` and `:5417`: both callers hold the row, so one helper builds the advice from `row.targets`.
 6. Update the docstrings of `CVTargeting` and `stamped`, which should say that the label belongs to the result's construction.
@@ -133,7 +135,7 @@ The number that moves is a label, so every test pins a label with its reason, an
 | same file, restamp | `detail.stamped(...)` called again with the fit's passing classification leaves the pooled report experimental. After a failed score check the reason is the score's and the summary note still names the pooled report | applying B1 outside `stamped`, or reading the note from the labels |
 | same file, mirror | a patched `fold_targeted` row and `cv_evaluation=False`: the pooled report keeps the ATE's label and the fold-evaluated one reads experimental with the mirror reason. No shipped row has this key | a fixed headline |
 | same file, sparse arm | 20 treated of 1,000: the result's ATE is experimental, and so are each draw and the matching report, with the same reason, on T01, T02, T03, T04 (seed 1, which passes its score check) and a T05 fit with 3 repeats. On T03 the control arm's mean stays supported in the result, each draw and the matching report. The pooled report of T03 is pinned apart: all three estimates experimental with B1's reason. A `ratio()` on the repeated fit states each sentence once. With 400 treated the draws and the matching report read supported | removing the carry, dropping its condition on the copy, dropping both conditions, or giving every name the ATE's record |
-| same file, printed | `cv_targeting.summary()` notes the pooled report and `to_frame()` has both columns. Two `repeats=3` fold-targeted fits, with `cv_evaluation` true and false, name different reports although every label agrees | reading the note from the labels or from a fixed name, dropping a column |
+| same file, printed | `cv_targeting.summary()` notes the pooled report and `to_frame()` has both columns. Two `repeats=3` fold-targeted fits, with `cv_evaluation` true and false, name different reports although every label agrees. Both texts are pinned, and neither holds "no study" | reading the note from the labels or from a fixed name, dropping a column |
 | same file, numbers | psi, variance, interval and curve equal those of a fit whose row has `targets=None` and whose helper is the identity, bit for bit, copies included | any numeric change |
 
 Deliberate mutations, run once in the implementation review and kept as patched tests where cheap: `targets=None`; a level
