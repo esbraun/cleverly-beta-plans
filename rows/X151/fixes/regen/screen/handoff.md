@@ -1,12 +1,11 @@
 # Handoff: consolidated re-run (thread "Plan one consolidated study re-run")
 
-State 2026-12-23 18:15Z:
+State 2026-12-23 18:45Z:
 
-- C is cleverly-tmle `4940e26b` (#1257). Of the 17 studies kept in the run list, 15 have run and been
-  read: `results.md`. X151 registered nine in cleverly-tmle #1267; six more are in #1288.
-- `adaptive_iptw_pairing` is still running on the laptop. Checkpoints: plans branch
-  `claude/x151-rerun-adaptive_iptw_pairing`. Results land on the cleverly-tmle branch of the same name.
-  Next: read it, add its row to `results.md`, and tell the X151 thread.
+- C is cleverly-tmle `4940e26b` (#1257). All 16 studies that were released have run and been read:
+  `results.md`. X151 registered nine in cleverly-tmle #1267; six more are in #1288, and
+  `adaptive_iptw_pairing` (`a24e3cb0`) is with X151 to register.
+- One study is left, and it waits:
 - `few_cluster_point_estimands` (brief G) is on hold for a fix that narrows clustered intervals at 9 to
   20 clusters (X313 is the candidate). X187 part B merged 2026-12-23 and does not release it: `plan.md`
   section 0.
