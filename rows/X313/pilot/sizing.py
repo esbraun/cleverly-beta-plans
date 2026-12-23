@@ -29,8 +29,8 @@ def run(law):
                 out["below"] = tail(int(big * a.mean()), h[a].mean(), .935, "low"); out["above"] = tail(int(big * b.mean()), h[b].mean(), .935, "low"); out["jump"] = stats.norm.cdf((np.log(1.3) - 2.5758 * js - jm) / max(js, 1e-9))
                 pred["below"] = tail(int(big * a.mean()), (h[a].sum(), a.sum()), .935, "low"); pred["above"] = tail(int(big * b.mean()), (h[b].sum(), b.sum()), .935, "low")
                 pred["jump"] = stats.norm.cdf((np.log(1.3) - 2.5758 * js - jm) / np.sqrt(js ** 2 + boot.var()))
-                if rule == "no factor": out["warranted"] = tail(int(big * a.mean()), h[a].mean(), .935, "up")
-                extra = f" | c<2 {a.mean():.3f} of fits, cov {h[a].mean():.3f}; [2,3) {b.mean():.3f}, {h[b].mean():.3f}; jump {np.exp(jm):.2f}"
+                one = c < 1.3; two = a & ~one
+                extra = f" | c<1.3 {one.mean():.3f} of fits, cov {h[one].mean():.3f}; [1.3,2) {two.mean():.3f}, {h[two].mean():.3f}; <2 {a.mean():.3f}, {h[a].mean():.3f}; [2,3) {b.mean():.3f}, {h[b].mean():.3f}; jump {np.exp(jm):.2f}"
             lines.append(f"{law:10s} {name:4s} {rule:14s} n {n} cov {h.mean():.4f} SE/SD {np.exp(m):.3f}{extra} | P " + " ".join(f"{k_} {p:.4f}" for k_, p in out.items()) + (" | predictive " + " ".join(f"{k_} {p:.4f}" for k_, p in pred.items()) if rule == "plan" else ""))
     return f"== {law}: errors {dict(err)}\n" + "\n".join(lines)
 if __name__ == "__main__":
