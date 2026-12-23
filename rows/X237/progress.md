@@ -20,8 +20,10 @@ Part B (longitudinal in-sample fits) is coded and reviewed. Its count over regis
   - **Count** (section 9, step 1): over the first 1,000 draws of the cells near a limit, no interval that a study measured
     loses its label, so the stop rule does not apply. The rest of the 2,000 draws is running. Finish with
     `python -m tests.studies.longitudinal_width_counts derive`, then regenerate `src/cleverly/_studied_widths.py`.
-  - **Study pilot** ([brief](pilot-b-brief.md)): running in the thread "Run X237 longitudinal width pilot". Then write the
-    pilot CSV, run `TestThePilot`, get the design review and write the run brief (about 1.43 million fits, 80 CPU hours).
+  - **Study pilot** ([brief](pilot-b-brief.md)): done, 4,000 draws a design. Every design at a limit passes with room. Two controls
+    were not narrow enough and were widened (below); their 4,000 new draws are running in the row thread.
+  - **Design review** ([report](design-review-b1.md)): 1 blocker and 3 should-fix, fixed except the wait for those draws.
+  - **Study run:** [brief](run-brief-b.md), ready once those draws pass `TestThePilot`. It needs a run-only thread.
   - **Open with Eric** (decision card, 2026-12-23): whether events count, and in Part A's point fits too. Plan section 10 says
     what each answer drops. Only the point branch (cell 27) waits for it, and it is not coded.
   - **Then** the study page and grids, the tutorials whose labels move, the docs review and the PR.
@@ -74,3 +76,6 @@ Each change was made before the declaration and keeps every threshold.
 - **The study:** survival cells use intercept -1.0. The shift design uses a uniform dose with its marginal density. The
   three-visit designs have confounding .25, and the persistent law risk .93. The early-node cell has 9,000 rows.
   `label_supported` is gated for four cells and `inside_limit` for all. The control at the early horizon is a family of its own.
+- **Two controls were changed after the pilot and before the declaration**, because their SE ratios of .939 and .917 gave them
+  a chance of .27 and .87 to read below .95: `uneven_wide` has 8,000 people, not 13,000, and `rare_hazard_wide` has 64 columns
+  on 3,500 people, not 40 on 2,500. Smaller samples lost up to 15% of the fits to separation.
