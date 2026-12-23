@@ -15,5 +15,4 @@ checks include both docs-impact runs. Only main-specific reporting skipped.
 Verified 35779d531 on origin/main. The intervening refutation change edits
 no X240 files. No stale PR jobs. No additional study or comparator needed.
 
-Monitor main run 51320426391 and archive via tools/plans.py close-row
-and a plans PR. Report next eligible row without claiming it.
+Main run 51320426391 succeeded at abde7b74b. Verified ancestry again at cd05a8457 and confirmed no active PR jobs. EFA-057 complete.

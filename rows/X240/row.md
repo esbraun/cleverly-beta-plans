@@ -4,7 +4,7 @@ priority: S1
 title: [Restrict case-control ratio support by reported target](scope.md)
 status: S1 EFA-057 merged #1275
 owner: audit/x240
-next: Verify main CI 51320426391 and archive.
+next: Complete.
 ---
 
 ## Log
@@ -25,3 +25,4 @@ next: Verify main CI 51320426391 and archive.
 - 2026-12-23: Resolved #1276 conflict. Reciprocal RR checks and claims reviewed. Corrected control weights in evidence page and cleared repeat. CI 51302318071.
 - 2026-12-23: GCP passed on 35779d531 including reciprocal and cluster checks. Verified zero remaining X240 instances and disks after cleanup.
 - 2026-12-23: Library #1275 merged at abde7b74b. PR CI 51302318071 passed all 13 test shards. Confirmed ancestry and no live PR runs. Main CI 51320426391 queued.
+- 2026-12-23: Main CI 51320426391 passed on abde7b74b. All X240 checks and cleanup verified. Close EFA-057.
