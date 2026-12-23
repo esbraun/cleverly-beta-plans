@@ -18,3 +18,7 @@ No fixes required by this review. Static review of cleverly-tmle `29ac96dbf48..8
 ## Findings
 
 No finding.
+
+## Integration review
+
+Library #1269 changed the helper imported by results.py. The automatic merge would have left the new target restriction calling the old name. At b9cbcc29210 the restriction uses support_conditions like the count gate. A fresh review against both parents found no issues. The helper retains outcome and cluster conditions and the rate condition remains separate. Both documentation changes survive. Docs impact and prose passed after the sync. GCP checks remain pending.
