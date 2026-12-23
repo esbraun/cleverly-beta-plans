@@ -2,10 +2,14 @@
 
 ## Current state
 
-- State: Plan reviewed. Fixed reproduction dispatched. The PJ1 and LJ1 rows describe classifiers but omit the ratio route from their eligibility checks. Library issue #1268 closed.
-- Branches: plans `audit/x264-review` @ 2a155ace1fb2 (rev 2). Library and trace base refreshed to ba22c730a5d. The band verdict path is unchanged. No library changes yet.
-- Open PRs: Plans #2080, #2085 and #2099 merged. No library PR.
-- Running jobs: Runner on GCP with a two-hour deletion limit after two launch attempts created no VM or disk. Run the unchanged fixed regression probe in external-review/external-follow-up-audit/probes/G/density_review.py at plans 491a792b7933 (same blob on main) against the library base. Estimated three minutes of refits. Checkpoints to `audit/x264-traces` under rows/X264/evidence. These traces check verdict routing only.
-- Scratch: Projects/efa-22p and Projects/efa-22t worktrees and ~/x264-trace.
+- State: The unchanged probe reproduced both false passes. Implementation and docs pushed. Independent review found one major issue in the explanation shown to an unrelated structural estimator.
+- Branches: library `audit/x264` @ 8804673cbd8, plans `audit/x264-traces` @ 304f683e and `audit/x264-verification` for review and verification.
+- PRs: Plans #2080, #2085, #2099 and #2119 merged. Base evidence in #2124. No library PR yet.
+- Running jobs: No active row VM. Base VM and disk deleted and checked. Targeted checks and matched trace await the remediated commit and free capacity. Use the same density_review.py as the base, on GCP only.
+- Scratch: Projects/efa-22p and Projects/efa-22t worktrees, ~/x264-trace and ~/x264-check.
 - Open decisions: None.
-- Next step: Compare the eight fixed reports with their refit routes. Implement the reviewed rev 2 after confirming the base trace.
+- Next step: Address finding 1 of [the review](implementation-review.md), repeat review independently, verify on GCP and finish [the PR body](pr-body.md).
+
+## Fixed base check
+
+At ba22c730a5d both PJ1 and LJ1 gave an L2 pass for density at 20, and L0 descriptive at 19. All four classifier controls returned L2. The 78 density and 80 classifier refits agreed with the corresponding parent route and the selected target. No failures. This checks decisions on fixed data only. Evidence SHA256 984a7bd2a8f4dffa77d7b42cc7efdcaf0bdeba10bd1312ed27bfb18339215b7a.
