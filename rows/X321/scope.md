@@ -26,7 +26,7 @@ Added on 2026-12-23 from the review of cleverly-tmle PR 1285, because the same i
 X237 made an in-sample estimate experimental when its outcome model has too many columns for its rows. The five
 `ovb_limit` rows O1 to O5 and the `stratum` row of `evalue_limit` (`_sg_rows` in `validation/_interpretation.py`) cover
 in-sample fits and bound covariates per row, not fitted columns. A polynomial or spline basis therefore passes, and
-the limit stays licensed. Read at PR 1285 head `70bfde6b15cf`:
+the limit stays licensed. Run at `ce21a555907`, an earlier commit of PR 1285:
 
 - Missing outcomes, 2 covariates, a degree-7 polynomial, n = 4,000: `ate` is experimental for its width (0.021 columns
   per row) and `ovb_limit` reads L2. At 0.108 columns per row the printed bounds summary does not mention the width.
