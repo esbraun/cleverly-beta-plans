@@ -14,3 +14,9 @@ X264 implementation review against plan rev 2, ba22c730a5d...8804673cbd8. Static
 ## Finding
 
 1. **Major** — src/cleverly/validation/refute.py:7251 and _interpretation.py:3131–3139. Both select the study design by draw name alone. A structural nested mean fit with functional bands and an interior regimen passing preflight uses band_markov too. Its structural_configuration (_structural_refute.py:298) has no density ratio procedure to verify. Its descriptive report now attributes missing verification to both original and refits and prioritizes LJ1. This is a misleading explanation outside the two intended designs. Use a shared design match on method, estimand kind and draw for the route explanation and row preference. Keep the classifier axis mandatory for both rows even when another condition such as 19 draws fails. Pin an unrelated successful band placebo with no classifier warning.
+
+## Response
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| 1 | Adopted | At 75fbf84b9e6, match method, estimand and draw for the ratio explanation and nearest row. Keep eligibility strict. Preserve unrelated descriptions. Pin structural, other contrast and registry cases in the two band test modules. |
