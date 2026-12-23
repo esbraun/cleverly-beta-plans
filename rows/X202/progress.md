@@ -2,11 +2,14 @@
 
 ## Current state
 
-2026-12-23. Claim #2205, plan revisions #2206, #2216 and #2219, and review #2223 merged. [Rev 3](plan.md) implemented. [Repeat review](implementation-review2.md) found no remaining issues after [remediation](implementation-review.md). No open design decisions.
+2026-12-23. Claim #2205, plan revisions #2206, #2216 and #2219, review #2223 and implementation review #2227 merged. The [repeat](implementation-review2.md) cleared the scorer fix. The [last review](implementation-review3.md) found one minor issue in the type correction. Both descriptor tests failed before remediation and passed after. No open decisions.
 
-- Plans branch `codex/x202-verification` @ a58ebfaf4a02. Library `codex/x202-routing` @ 5e81771c724. No library PR yet.
-- All three project slots occupied at the first attempt. Quota refused the insert and the runner confirmed no VM or disk. GCP runner monitoring for a free slot. Check capacity and the launcher ledger before resuming. Never duplicate a live job. No study or local queue entry.
-- Next, verify the pushed library head on one Spot VM via guide/study-vm.md, using the locked 3.13 dev and docs environment. Run Ruff check and format across the tree, mypy, prose, nox docs, and the targeted modules below. Return exit codes and failures to the row, verify cleanup and rerun docs impact with the final [draft](pr-body.md). Request full-ci for dependency coverage. Wait for green checks before merge and check main before closure.
+- Plans branch `codex/x202-gates` @ 9de672e8894f. Library `codex/x202-routing` @ fa4324426d4. [PR 1297](https://github.com/esbraun/cleverly-tmle/pull/1297) assigned, full CI run 51420345771 queued. No study or cloud job remains.
+- Next, check every current-head job and Red main issues, fix failures, merge with a merge commit on green. Verify the merge and main CI. Close with tools/plans.py close-row X202.
+
+## GCP results
+
+At 5e81771c724 all 1,909 tests below passed with 376 warnings in 122.42 s. Ruff, prose and nox docs passed. Mypy found one optional attribute passed to signature. The final head fa4324426d4 passed both Ruff checks, mypy (371 files), prose and 26 focused tests in test_fit_routing.py and TestFittingHelpers. No new prose findings. Verified snapshots, deleted the VM and confirmed no row instances or disks. Docs impact passed locally on the [submitted body](pr-body.md).
 
 ## Verification
 
