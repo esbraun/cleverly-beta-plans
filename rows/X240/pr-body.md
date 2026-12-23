@@ -8,6 +8,8 @@ The registered `case-control-known-prevalence` and `case-control-known-prevalenc
 
 The shared design test now checks the two control counts, matched and sparse cases, estimated prevalence, labelled arms, inherited bootstrap restrictions, summaries, exports and serialization. Six regression witnesses failed on the original source. The bootstrap check attaches deterministic draws because this design does not offer a bootstrap fit.
 
+The shared outcome-tail grid keeps all 69 keys. For both case-control rows it requires RR support and checks that unnamed point and Wald requests preserve the binary qualification without claiming study evidence.
+
 ## Docs
 
 Correct the main and smaller study summaries, their READMEs, the point-treatment reference, evidence guide, reference index and delivered roadmap. Preserve the pending notices and the three matched calibration exceptions owned by X151-F5.
