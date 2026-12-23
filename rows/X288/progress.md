@@ -1,9 +1,13 @@
 # X288
 ## Current state
 
-- State. Static reproduction complete on 6a08da3dad9. Revision 1 passed independent review without findings.
-- Branches. Plans `codex/x288-plan` @ 421ae916bf3f. Library work will use `codex/x288-family`.
-- Open PRs. Claim #2199 and plan #2202 awaiting plans-check at drafting.
-- Running jobs. None. Use GCP for tests. No study rerun proposed.
-- Open decisions. None for Eric.
-- Next step. After the plans merge implement revision 1, including the two saved notebook checks in review-plan-1.md.
+- State. implementation underway. Claim #2199 and reviewed plan #2202 merged.
+- Branches. Library `codex/x288-family` @ 932f116cd30.
+- Open PRs. None in the library.
+- Running jobs. No X288 compute. Waiting for a shared GCP slot. No local queue.
+- Open decisions. None for Eric. No study inputs or estimates change.
+- Next step. Complete support and summary changes, then verify on GCP.
+
+Use test-only commit 932f116cd30 for the red witness in test_binary_band_family.py.
+Regenerate interventions and msm-projections via scripts/execute_notebook.py after
+the summary change on GCP, then verify their saved outputs and slow runtime checks.
