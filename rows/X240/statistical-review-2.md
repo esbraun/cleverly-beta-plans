@@ -1,9 +1,0 @@
-# X240 repeat statistical claims and documentation review
-
-**Clean.** Both blockers resolved. Zero blockers, majors, minors or nits.
-
-I reviewed only the remediation in cleverly-tmle `4edd4d4af..311c6a928` against the previous statistical and implementation reviews. The five files change documentation only. No tests, study runs or raw replicate reads.
-
-1. The roadmap, index, smaller evidence page and README agree with `tests/canonical/case_control_known_prevalence_small/performance-tests.csv`. Each of 12 rows has 1,200 replicates. Eleven pass. Only matched log RR fails, with a point SE ratio of 1.1523 and a bootstrap 99% upper endpoint of 1.2149 above 1.20. Its bias and coverage screens pass. All six revised measurement keys match at printed precision. Design I J1 untreated gives both minima (coverage 0.9475 and SE ratio 0.9862), matched RR both maxima (0.9867 and 1.1523), and I J1 treated the largest absolute standardized bias (0.1490).
-2. The smaller two-phase performance table has eight passes. In `two_phase_tmle/equivalence.csv` both shift rows pass against txshift with 1,200 pairs each and no drops, one declared and one parametric. The roadmap links to the correct comparison section and confines the result to two-phase sampling. The rerun ledger still lists the main two-phase record and both case-control sizes.
-3. The two case-control declarations use reporting policy. The smaller one inherits the primary design with separate seeds and no property cells. It adds no validation or support row. The matched minimum remains 2,000 sets. Neither record measures OR or prevalence uncertainty. The larger README matches its performance and properties tables. All 12 primary rows pass. Nine positive and 40 control passes give 49/52 after excluding eight diagnostics by role. The matched treated, ATE and log RR upper endpoints of 1.0710, 1.0805 and 1.0828 exceed 1.07, consistent with X151-F5.

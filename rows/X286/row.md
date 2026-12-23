@@ -2,9 +2,9 @@
 order: 269
 priority: S1
 title: [Limit missingness tilt validation to measured shifts](scope.md)
-status: S1 EFA-103 fix, implementation reviewed, cleverly-tmle PR 1282 in CI
+status: S1 EFA-103 fix, implementation reviewed, merging in the six-PR batch with cleverly-tmle PR 1282
 owner: Claude (X286 thread)
-next: Merge cleverly-tmle PR 1282 after PR 1281 has merged and CI is green, then close the row.
+next: Close the row once the batch PR that carries cleverly-tmle PR 1282 has merged.
 ---
 
 ## Log

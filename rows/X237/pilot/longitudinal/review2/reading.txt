@@ -1,0 +1,8 @@
+0.98 0.005
+0.975 0.058
+0.97 0.282
+0.965 0.664
+0.96 0.923
+0.95 1.0
+any of 31 cells flagged, all at .98: 0.144
+P(no event) at a Poisson mean of 4: 0.018

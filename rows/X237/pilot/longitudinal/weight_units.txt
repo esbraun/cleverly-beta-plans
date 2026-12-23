@@ -1,0 +1,10 @@
+equal                  d=80   d/Kish 0.020  d/third 0.020  SE/SD 0.980  narrow (d=1) 1.000
+equal                  d=400  d/Kish 0.100  d/third 0.100  SE/SD 0.900  narrow (d=1) 0.999
+lognormal, Kish .8 n   d=63   d/Kish 0.020  d/third 0.026  SE/SD 0.979  narrow (d=1) 0.999
+lognormal, Kish .8 n   d=316  d/Kish 0.100  d/third 0.127  SE/SD 0.902  narrow (d=1) 0.999
+lognormal, Kish .5 n   d=41   d/Kish 0.020  d/third 0.035  SE/SD 0.980  narrow (d=1) 0.999
+lognormal, Kish .5 n   d=198  d/Kish 0.100  d/third 0.195  SE/SD 0.903  narrow (d=1) 0.998
+5% weigh 10            d=28   d/Kish 0.020  d/third 0.042  SE/SD 0.981  narrow (d=1) 0.997
+5% weigh 10            d=141  d/Kish 0.099  d/third 0.209  SE/SD 0.911  narrow (d=1) 0.997
+5% weigh 5             d=51   d/Kish 0.020  d/third 0.035  SE/SD 0.984  narrow (d=1) 0.999
+5% weigh 5             d=259  d/Kish 0.100  d/third 0.178  SE/SD 0.910  narrow (d=1) 0.999

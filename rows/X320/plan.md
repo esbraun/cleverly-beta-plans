@@ -10,7 +10,7 @@ Code anchors are cleverly-tmle `ac229ecbc` (main). `INT` is `src/cleverly/valida
   L1, S1, I1, B1, B2, B3, SN1; columns at 473-487, estimators at 490-560) and
   `tests/studies/evalue_limit_coverage.py` (cell E4), which fits `canonical_point_survival_hazard.fit`.
   Their pages in `docs/technical-reference/method-evidence/`.
-- X264 (`rows/X264/plan.md` rev 2; library branch `audit/x264` @ 75fbf84b9e6) and the open X276 PR #1281.
+- X264 (rev 2 via `git show 8c03ea7b1def:rows/X264/plan.md`; library branch `audit/x264` @ 75fbf84b9e6) and the open X276 PR #1281.
 - No paper is invoked. The row corrects which fits a recorded result is allowed to speak for.
 
 **Confirmed on main** with [probes/probe.py](probes/probe.py) and [probes/edge.py](probes/edge.py); the last eight

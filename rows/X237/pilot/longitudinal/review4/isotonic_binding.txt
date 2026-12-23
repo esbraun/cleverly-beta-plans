@@ -1,0 +1,11 @@
+== isotonic-binding 2000
+('_categorical_node', 'LogisticRegression', None, 1, None, None) calls 20 d 1.0 m med 2000 E med 980.5 min 968.0 | d/4E med 0.000 share past 0.00 | d/m med 0.0005
+('_categorical_node', 'LogisticRegression', None, 2, None, None) calls 20 d 3.0 m med 1444 E med 685.0 min 635.0 | d/4E med 0.001 share past 0.00 | d/m med 0.0021
+('_fit_node_regression', 'LinearRegression', 'always', 1, 2, None) calls 20 d 1.0 m med 892 E med 259.2 min 239.0 | d/4E med 0.001 share past 0.00 | d/m med 0.0011
+('_fit_node_regression', 'LinearRegression', 'never', 1, 2, None) calls 20 d 1.0 m med 945 E med 140.9 min 119.2 | d/4E med 0.002 share past 0.00 | d/m med 0.0011
+('_fit_node_regression', 'LogisticRegression', 'always', 1, 1, None) calls 20 d 1.0 m med 892 E med 257.0 min 239.0 | d/4E med 0.001 share past 0.00 | d/m med 0.0011
+('_fit_node_regression', 'LogisticRegression', 'always', 2, 2, None) calls 13 d 2.0 m med 407 E med 2.0 min 1.0 | d/4E med 0.250 share past 1.00 | d/m med 0.0049
+('_fit_node_regression', 'LogisticRegression', 'never', 1, 1, None) calls 20 d 1.0 m med 945 E med 134.0 min 114.0 | d/4E med 0.002 share past 0.00 | d/m med 0.0011
+('_fit_node_regression', 'LogisticRegression', 'never', 2, 2, None) calls 19 d 2.0 m med 481 E med 3.0 min 1.0 | d/4E med 0.167 share past 1.00 | d/m med 0.0042
+('_retention_factor', 'LogisticRegression', None, 1, None, None) calls 20 d 2.0 m med 2000 E med 163.0 min 146.0 | d/4E med 0.003 share past 0.00 | d/m med 0.0010
+('_retention_factor', 'LogisticRegression', None, 2, None, None) calls 20 d 4.0 m med 1444 E med 133.5 min 111.0 | d/4E med 0.007 share past 0.00 | d/m med 0.0028
