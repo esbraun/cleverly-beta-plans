@@ -1,11 +1,11 @@
 ---
 order: 170
-priority: S1
+priority: S2
 title: [Make clustered point inference invariant to arm labels](scope.md)
-status: S1. Part A ([plan](plan.md) rev 3) reviewed, cleverly-tmle PR 1272 open from `claude/project-thread-pl36p1` @ 42408342d; part B not planned yet
-owner: Claude thread "Fix label-dependent clustered inference [X187]"
-next: Merge part A when CI is green and tell X54 part (l). Then plan part B, the stratum and three-arm ATT/ATC masses.
-fix: S1 | X187 | EFA-003 · Make clustered point inference invariant to arm labels | [acceptance checks](scope.md#acceptance-criteria) and merge | none
+status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B, the stratum and three-arm ATT/ATC masses, is free for its plan phase
+owner: none
+next: Plan part B from [progress](progress.md) "Current state".
+fix: S2.1 | X187 | EFA-003 part B · Centre clustered stratum and three-arm ATT and ATC on their own arm | reviewed plan and merge | none
 ---
 
 ## Log
@@ -14,3 +14,4 @@ fix: S1 | X187 | EFA-003 · Make clustered point inference invariant to arm labe
 - 2026-12-22: [plan review 1](plan-review.md): 2 blockers, 4 majors, 4 minors, all adopted in rev 2. Part B opened for the stratum and three-arm masses.
 - 2026-12-22: [plan review 2](plan-review-2.md): 5 minors, folded into rev 3. Part A code and tests pushed.
 - 2026-12-22: [implementation review](implementation-review.md): 1 major, 3 minors, 1 nit, fixed. PR 1272 opened.
+- 2026-12-23: PR 1272 merged with every CI job green. Part A is done, and the row stays open for part B at S2.
