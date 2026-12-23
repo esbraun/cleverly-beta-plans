@@ -2,4 +2,4 @@
 
 ## Current state
 
-Library `codex/x203-ties` @ e110671f952 from 6a08da3dad96. The production, implementation and claim reviews are complete. See verification.md for GCP results and the independently reviewed cached-anchor test correction. The validation runner owns the active two-hour reservation from 18:11 UTC and its cleanup. The remaining checks are the isolated anchor test, affected-file Ruff checks, and prose and docs after the whitespace-only paragraph split. Docs impact passed on e110671f952. No design decisions or studies pending. Verify the snapshots and resource deletion, then open the library PR with the final evidence in pr-body.md.
+[Library PR #1292](https://github.com/esbraun/cleverly-tmle/pull/1292) is open on `codex/x203-ties` @ b0a64f33cc4. See verification.md for 1,912 passing targeted tests, both guarded witnesses, reviewed fixes and cleanup. No VM, study, queue or design decision remains. Next, confirm the current PR head and every applicable check, merge with a merge commit, verify main CI and close with tools/plans.py. No sync unless a conflict or failing gate requires it.
