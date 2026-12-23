@@ -2,14 +2,27 @@
 
 ## Current state
 
-- **State:** plan phase finished. [plan.md](plan.md) rev 4 is ready to implement. [Review 3](plan-review-3.md) found no blocker
-  and no major, and its 4 minors and 2 nits are adopted. No library code is written.
-- **Handoff:** [handoffs/X318.md](../../handoffs/X318.md).
-- **Branches:** none in cleverly-tmle. The base is X231 (PR #1277), so implementation waits for its merge.
+- **State:** implemented, reviewed once ([review 1](impl-review-1.md): 0 blockers, 3 majors, 4 smaller, all fixed). The study
+  `snmm-clustered-thin` is declared and not run.
+- **Branches:** cleverly-tmle `claude/project-thread-hp3eyb` holds the code, tests and the study's declaration. It has no PR until the study
+  has passed, because a PR starts CI.
 - **Open PRs:** none in cleverly-tmle.
-- **Running jobs:** none.
+- **Next step:** the sizing pilot ([study/sizing.py](study/sizing.py)), the design review, then the run from `study/brief.md`.
+- **After the run:** the support row licenses `wald_t` (`_support_rows.py`, `cluster_limits.py`, `support_dispositions.py` and their
+  tests), study registration (registry, descriptions, pages, grid), `recorded-before.md` rows, the docs of plan section 7, F28 in the
+  roadmap, release notes, `docs_impact`, `nox -s docs`, PR.
 - **Open decisions:** none waiting on Eric.
-- **Next step:** implement plan rev 4 from cleverly-tmle main, once #1277 is in.
+
+## Decisions made in implementation
+
+- A fit whose clusters are all one row is an unclustered fit. It records no reference design and keeps the unclustered reference.
+- The per-estimate status and df come from `ClusterReference.withheld_status` and `reference_df`. `contrast()` reads them through a
+  `reference_of` callback.
+- The count is an approximation where several directions decide an estimate. On the two-node laws it reads 2% high with 6 thin rows of
+  400, and 5% high with 6 of 120. The tests and docs say so.
+- Until the study passes, a thin estimate reads `experimental`, because the support row licenses no `wald_t`.
+- The study adds a primary phase of 2,000 fits for each of its six gated cells, as every registered study has. The plan's count of 370,000 is
+  the property phase.
 
 ## Log
 
@@ -20,3 +33,4 @@ One dated entry per step, newest last.
 - 2026-12-23: Review 1: 1 blocker, 5 majors, 7 minors, all adopted in rev 2. The study's laws changed and were prototyped.
 - 2026-12-23: Review 2: 0 blockers, 3 majors, 4 minors, 1 nit, all adopted in rev 3.
 - 2026-12-23: Review 3: 0 blockers, 0 majors, 4 minors, 2 nits, all adopted in rev 4. Plan phase closed and handed off.
+- 2026-12-23: Implemented. Implementation review 1: 0 blockers, 3 majors, 3 minors, 1 nit, all fixed. Study declared.
