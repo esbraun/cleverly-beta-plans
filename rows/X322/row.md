@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Limit placebo and E-value verdicts to unweighted fits](scope.md)
-status: S1 fix, planning
+status: S1 fix, confirmed on main; [plan](plan.md) rev 1 in review
 owner: thread "Limit placebo and E-value verdicts to unweighted fits [X322]"
-next: List the rows whose scope leaves weights unset.
+next: Plan review, then implementation. No study is needed.
 ---
 
 ## Log
@@ -11,3 +11,4 @@ next: List the rows whose scope leaves weights unset.
 - 2026-12-23: X322 opened.
 - 2026-12-23: Three small points on longitudinal verdicts added to the scope, from the review of cleverly-tmle PR 1285.
 - 2026-12-23: Claimed for planning.
+- 2026-12-23: Confirmed on main `ceddc6a3`, and wider: policies, regimes and working models are matched by the name the user gives them. [Plan](plan.md) rev 1.
