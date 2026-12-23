@@ -13,3 +13,6 @@ removed the lock of a dead driver (pid 767) on /root/.cache/cleverly/runs/learne
 regenerating learner-assessment readings: 1000 x n=1000
 reusing the cached Python phase in /root/.cache/cleverly/runs/learner-assessment-point/3efeff6a29a4
 cleverly-learner-assessment/properties: reusing 828 checkpointed replicates
+wrote 6 artefacts and a manifest to /tmp/claude-0/x151-rerun/learner_assessment_point/out
+kept the host scratch /root/.cache/cleverly/runs/learner-assessment-point/3efeff6a29a4 for audit
+copied 8 files from /tmp/claude-0/x151-rerun/learner_assessment_point/out to /tmp/claude-0/x151-rerun/learner_assessment_point/tmle/tests/canonical/learner_assessment_point
