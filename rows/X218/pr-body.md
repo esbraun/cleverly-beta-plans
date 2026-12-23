@@ -8,7 +8,7 @@ The same branch fixes an ATMLE memory underestimate found by the full CI run. Th
 
 ## Evidence
 
-The dedicated Linux fast suite on ad1c98f2e27 passed with 84,094 passes, 2,818 skips and 15 expected failures. Both Riesz modules passed all 222 tests. After integrating #1269 and #1283, 945 tests in 17 affected modules passed on 91fba57c472. The only textual conflict was the pair of imports in tmle.py. Independent review verified both sets of changes across all shared files. Integrating #1276 then required keeping both sets of test-tier entries. The full profile is required on the current PR head before merge.
+The dedicated Linux fast suite on ad1c98f2e27 passed with 84,094 passes, 2,818 skips and 15 expected failures. Both Riesz modules passed all 222 tests. After integrating #1269 and #1283, 945 tests in 17 affected modules passed on 91fba57c472. The only textual conflict was the pair of imports in tmle.py. Independent review verified both sets of changes across all shared files. Integrating #1276 then required keeping both sets of test-tier entries. The subsequent X240 merge retained both target rules in the support_for docstring. The full profile is required on the current PR head before merge.
 
 [Full CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51090125212) on adcc87b0008 passed all 47 applicable jobs, including all interpreter shards and the property differential. The independent review also passed 1,653 sweep and plot checks.
 
@@ -33,7 +33,6 @@ Updated the learned-density evidence page, the technical index, point-treatment 
 Docs-waiver: docs/user-guide/trial-with-external-data.md: The fixed-thread example still uses up to four processes as memory allows and links to the updated accounting.
 Docs-waiver: docs/development/pull-requests.md: The two oracle imports preserve the existing test tiers and change no CI jobs or PR requirements.
 Docs-waiver: docs/development/testing-strategy.md: Two library tests using study fixtures join EVERY_WITH_STUDY_IMPORTS exactly as the existing tier rule requires.
-Docs-waiver: docs/technical-reference/inference.md: Passing the estimate name to the support check leaves inference statuses, interval construction and standard errors unchanged.
 Docs-waiver: docs/user-guide/estimands.md: The private policy record verifies cached arms without changing any policy definition, target or contrast.
 Docs-waiver: docs/user-guide/methods-learners.md: The grid check changes no learner selection or validation advice and the examples make no T21 coverage claim.
 Docs-waiver: docs/user-guide/results-assessment.md: Rebuilding support by estimate name preserves the existing per-estimate reason, result interface and saving instructions.
