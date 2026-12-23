@@ -24,3 +24,14 @@ Ruff lint and format passed over the tree (3,707 formatted files). Mypy passed o
 The second invocation, `python -m pytest -q -n 6 --dist loadgroup tests/unit/test_sweep_coverage.py tests/unit/test_plotting_result_matrix.py tests/unit/test_docs_map.py tests/unit/test_test_tiers.py`, passed all 1,670 tests with 380 warnings. No exemption changed.
 
 The full prose report flagged one new long paragraph in validation-methods.md. Commit e110671f952 separates coupling streams from the event rule without changing words. Worktree docs impact passed again.
+
+## Final checks and cleanup
+
+The first `nox -s docs` run exposed three unresolved links. MyST indexes headings through level three. Commit b0a64f33cc4 points to the indexed parent of the level-four replay section. At that exact head the runner verified the following checks.
+
+- `python -m pytest -q tests/unit/test_continuous_tie_resources.py::test_anchor_preparation_accepts_exact_or_unknown_budget` passed. That gives 1,912 distinct passing tests across the runs, including the 241 unchanged checks and the 1,670 coverage and routing tests.
+- Ruff lint and format checks on the corrected test passed. The production code did not change after mypy.
+- `python -m tests.prose --path docs/technical-reference/validation-methods.md` had no new finding. `nox -s docs` built the site successfully.
+- `python -m tests.docs_impact --worktree --body-file <pr-body.md>` passed with the final PR body.
+
+The operator verified the private GCP snapshots by checksum and deleted the VM. Both the instance and disk inventories were clear for this run. No local queue item, study output or comparator remains.
