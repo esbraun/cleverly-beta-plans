@@ -6,6 +6,8 @@ The sampler now considers positive jumps for one person at a time. It groups sub
 
 ## Evidence
 
+The original 24-cause witness completed its anchor and moved cell at the default and 256 MiB budgets. The separate guarded replay recorded zero legacy table requests and completed in 1.27 s. A 1 MiB budget refused the original fit as expected.
+
 The finite oracle enumerates small cases independently. Tests cover the original winner, conditioning near floating-point limits, retries, the 24-cause public surface, dense simultaneous jumps and memory refusal before drawing. Two new test modules add coverage without edits to shared exemptions or thresholds.
 
 No registered study runs continuous simulated confounding. Survival estimation, calibration and refutation drivers do not call the latent tie sampler. All registered studies are unaffected and their artifacts are unchanged.
