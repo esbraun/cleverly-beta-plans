@@ -15,3 +15,4 @@ fix: S2.6 | X203 | EFA-020 · Bound continuous survival tie replay | [acceptance
 - 2026-12-23: Plan #2210 merged at 41c087be9766. Adopted numerical test obligations and passed formal review.
 - 2026-12-23: Implemented sampler and guard, strengthened threshold tests after review and passed fresh repeat review. Docs impact passed.
 - 2026-12-23: Fixed all three documentation findings and passed independent repeat review and docs impact on c146f11ffe7. Waiting for shared GCP capacity.
+- 2026-12-23: Started GCP verification of c146f11ffe7. No study or local queue item.
