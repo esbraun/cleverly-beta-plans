@@ -1,0 +1,22 @@
+## Limit point contrast support to measured questions
+
+Start with `tests/unit/test_point_contrast_support.py`. Two supported risks previously transferred their label to arbitrary functions of the risks. Matching a value and gradient on one sample cannot identify the function a study measured.
+
+On a point-treatment fit, custom contrasts now read experimental. A built-in post-fit ratio needs eligible inputs and a measured arm comparison with the matching estimation and interval procedure. It cites only the matching evidence. A bootstrap interval needs separate evidence. Fitted estimands, arithmetic, inference availability and draw accounting stay unchanged. The arithmetic tests independently reconstruct the joint variance, leverage adjustment and interval endpoints.
+
+## Shared tests
+
+- `test_support_review_fixes.py` keeps the fitted ATE and native risk ratio as positive controls and checks that equal-valued callback subtraction remains experimental.
+- `test_outcome_tail_grid.py` checks that the unbounded-outcome condition appears once alongside the callback evidence gap. The retargeted ATE still agrees with its measured parent and the warning counts stay fixed.
+- `test_support_label.py` pins the binary ratio's row, label, condition, limits and exact study citation. The ATE bootstrap citation stays on the parent alone.
+
+No threshold, floor or exemption changes.
+
+## Studies and checks
+
+All registered studies on this path are unaffected, including canonical TMLE, stacked CV-TMLE, the other fitted ratio studies, full-refit bootstrap and derived contrasts, band t reference and default simultaneous bands. The change concerns evidence attached after fitting. No scored target, coverage indicator, draw or artifact changes.
+
+Targeted tests and documentation build pending.
+
+Docs-waiver: docs/technical-reference/index.md: The table identifies fitted targets and their studies. No study entry, verdict or measured target changes.
+Docs-waiver: docs/user-guide/results-assessment.md: The guide explains how to read a support reason and save a result. Neither operation changes and it promises no inherited label for a derived ratio.
