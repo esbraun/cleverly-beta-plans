@@ -2,9 +2,9 @@
 order: 247
 priority: S1
 title: [Withhold uncalibrated density placebo verdicts](scope.md)
-status: S1 EFA-081 reproduced, implementation reviewed, GCP verification pending
+status: S1 EFA-081 reproduced, verified on GCP, cleverly-tmle PR #1284 in CI
 owner: audit/x264
-next: Verify 75fbf84b9e6 on GCP, then finish the docs review and library PR.
+next: Verify PR and full CI, merge, check main and close.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Verify 75fbf84b9e6 on GCP, then finish the docs review and library PR.
 - 2026-12-22: Dispatched the unchanged eight-case regression trace at ba22c730a5d on GCP. See [progress](progress.md).
 - 2026-12-22: Both density verdicts reproduced. Implementation, shared regression tests and docs pushed. First review found one major issue.
 - 2026-12-22: Structural explanation fixed. Independent repeat review clean. Docs impact passed without waivers.
+- 2026-12-22: Matched all 158 refits on GCP. Targeted tests, docs and claim review passed. Opened [cleverly-tmle #1284](https://github.com/esbraun/cleverly-tmle/pull/1284).
