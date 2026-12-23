@@ -5,3 +5,8 @@ weights-sdr-r0.1                   d=50   m_K=    488 d/m=0.102 | lev cover=0.93
 stoch-r0.02                        d=18   m_K=   1000 d/m=0.018 | lev cover=0.949 SE/SD=0.989 bias/SD=-0.04 | ate cover=0.938 SE/SD=0.971 bias/SD=-0.04 | R=1000 fail=0 row=None 85s
 stoch-r0.1                         d=98   m_K=   1000 d/m=0.098 | lev cover=0.940 SE/SD=0.966 bias/SD=+0.00 | ate cover=0.915 SE/SD=0.891 bias/SD=-0.02 | R=1000 fail=0 row=None 136s
 stoch-sdr-r0.02                    d=18   m_K=   1000 d/m=0.018 | lev cover=0.956 SE/SD=1.001 bias/SD=+0.05 | ate cover=0.941 SE/SD=0.994 bias/SD=-0.03 | R=1000 fail=0 row=None 147s
+stoch-sdr-r0.1                     d=98   m_K=   1000 d/m=0.098 | lev cover=0.936 SE/SD=0.970 bias/SD=+0.04 | ate cover=0.922 SE/SD=0.906 bias/SD=+0.06 | R=1000 fail=0 row=None 4064s
+ipsi-r0.02                         d=18   m_K=   1000 d/m=0.018 | lev cover=0.954 SE/SD=1.013 bias/SD=+0.02 | ate cover=0.943 SE/SD=0.976 bias/SD=+0.04 | R=1000 fail=0 row=None 4075s
+ipsi-r0.1                          d=98   m_K=   1000 d/m=0.098 | lev cover=0.932 SE/SD=0.942 bias/SD=+0.00 | ate cover=0.906 SE/SD=0.851 bias/SD=-0.02 | R=1000 fail=0 row=None 4124s
+gform-r0.02                        d=18   m_K=   1000 d/m=0.018 | lev cover=0.947 SE/SD=0.992 bias/SD=-0.01 | ate cover=0.941 SE/SD=0.976 bias/SD=-0.00 | R=1000 fail=0 row=None 4135s
+gform-r0.1                         d=98   m_K=   1000 d/m=0.098 | lev cover=0.932 SE/SD=0.932 bias/SD=-0.03 | ate cover=0.930 SE/SD=0.916 bias/SD=-0.02 | R=1000 fail=0 row=None 4184s
