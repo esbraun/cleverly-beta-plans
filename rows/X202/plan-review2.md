@@ -32,3 +32,9 @@ Output
 UnsetMetadataPassedError
 {'sample_weight': [1, 2]}
 ```
+
+## Remediation
+
+| Finding | Decision | Plan sections |
+| --- | --- | --- |
+| 1 | Adopted | 0, 3 item 7, 4 and 7 specify a fresh generated scorer requesting validation weights, compare the full CV score grid and isolate unweighted scoring while preserving weighted training. |
