@@ -23,7 +23,7 @@
   `test_structural_econml_parity.py`, `test_structural_nested_mean.py` and
   `test_structural_nested_mean_design.py` (read the first-order curves), `test_structural_repeats.py` and
   `test_structural_refutation.py` (wording), `test_record_summaries.py` and its reader (second table).
-- No `full-ci` label: nothing here differs by interpreter or dependency version.
+- `full-ci` label set on #1277: the PR edits shared evidence code.
 - Checks on the branch: about 9,000 targeted tests over the SNMM, summary, planning, plotting, support,
   provenance and docs modules; mypy; ruff; `tests.docs_impact` passes with the draft body; the docs site
   builds with `-W`. The fast suite did not run; CI does that. The last commit re-ran only its own modules.
@@ -42,6 +42,7 @@
   ratios 0.994 to 1.010 corrected against 0.913 to 0.928 first-order.
 - 2026-12-22: Study declared. R = 60,000 per rare law, 40,000 for the two `balanced` GLM bands. Design review 1:
   0 blockers, 2 should-fix, both fixed; review 2: none.
+- 2026-12-23: Study read and registered, PR cleverly-tmle #1277 opened. Next: green CI, merge commit, close the row.
 
 ## Traps
 

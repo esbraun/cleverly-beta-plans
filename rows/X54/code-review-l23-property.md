@@ -79,3 +79,56 @@ hole, then ready.
 | minor: the driver's use of `exclude` untested | Fixed: driver test. |
 | minor: the heavy-tail flag is weak at the largest counts | Pooled over size laws and mechanisms; the limit is stated in plan 5.8. |
 | nit: two changed checkouts share a stamp | A property shard refuses a changed checkout. |
+
+## Deferred cells, step cells and the resolution run (2026-12-22, cleverly-tmle `claude/x54-l23-deferral`, `42b62b94..d402d96f`)
+
+Two fresh Opus 5.6 medium reviews. The first (at `3448a836`): fix first, no blocker, no statistical
+defect. The second (at `d9ab022d`): ready, two nits, both fixed after it.
+
+The first review ran five randomized studies (three S-l2, two S-l3; random reds, deferral at 30, 70
+or 95%, step cells, a resolution in three shards). Every floor, route, verdict, deciding look and
+bound equalled the undeferred run's. Its own code for the clear-red rule matched all 141,552 gated
+S-l2 cells: 57,617 are deferred, on 315 keys with a clear red.
+
+| finding | disposition |
+| --- | --- |
+| major: a new test compared a number with a list, and hid other mutations | Fixed; the mutations it had masked were run again. |
+| minor: the record check took a cell that is not deferred as "not decided" | Refused. |
+| minor: looks not compared with the summary, nor timing with the looks, on keys not replayed | Compared over the whole record. |
+| minor: a gates row that names no declared cell (a misspelled step size law) was ignored | Refused. |
+| minor: seven guards without a test; no S-l3 test | Tests added, one of them a whole S-l3 run, resolution and record. |
+| nits: text flags; timing coverage by configuration | Fixed. |
+| nits: a resolved configuration's first-run CPU is not in the record; the `rerun` stage of 5.0 is not read | Stated in the docstrings. |
+| second review, nits: a resolved cell listed as not decided on a key not replayed; a long line | Fixed. |
+
+**Mutations.** Each guard's mutation fails a test (60 tried). Two passed at first: an unlicensed
+clause-1 fail read as a red in the combine now has a witness, and a second blank-verdict guard in
+`routes`, which `kind_floor` already covers, was removed.
+
+**Edits to shared code and existing tests.** `few_cluster_floor.py`: `kind_floor` and `transfer_floor`
+take `undecided` (empty by default) and refuse a blank verdict; no threshold or floor changed. Existing
+tests changed only for the new `deferred` column, the moved `declared`, and the stamp's `streams`.
+
+**Choices the plan left to the code.**
+- One resolution is always enough: it decides every cell it is for and removes no red. The command is
+  `few_cluster_longitudinal_looks --resolve RUN`; the combine takes `--resolution`.
+- The resolution must run at the property run's commit and library versions; another is refused before
+  any draw.
+- A step size law has gates rows only when one of its estimates joins. The others are there with
+  `gated` false.
+- A step cell that is itself a clear red at the key's top count is not deferred, by 5.8's rule. So a
+  key clearly red at 39 on a step cell still runs that cell, against 5.2's "runs no step cell".
+- A removed adverse rule's licence does not count as a key's licence. No S-l2 combination depends on it.
+
+## Pre-run review of the S-l2 declaration (2026-12-23, fresh Opus context)
+
+Scope: `8addf6fb`, `3d1c9e1f` and `property-l2-brief.md`. No blocker, one major, five minors, all
+fixed. Recomputed: gates, step cells, primary, false-red chance 0.0204, cost, shard balance. A key
+stopped mid-look and restored without its per-draw rows gave identical state and moments.
+
+- M1: the checkpoint script reported success when `git add` or `git commit` failed. It now stops on an
+  error and clears a stale lock, and the runner compares pushed and local `done` counts.
+- Minors: 239 step keys, not 247; a blob-less plans clone; the page names keys whose step was skipped;
+  the brief merges to main before the launch. **Keep `claude/x54-l23-code` and commit `3d1c9e1f`
+  reachable until the record is written**: checkpoints, the resolution run and the record's stamp
+  check need that commit and the brief's library versions.

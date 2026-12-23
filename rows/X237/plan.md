@@ -430,7 +430,7 @@ X238 (EFA-055) also edits `support_for` and the reason texts. Whichever lands se
 1. *Is .02 the right tolerance?* Recommended: yes, for outcome regressions counted as in section 2. It moves in-sample fits with, for example, more than
    10 columns at 500 rows to experimental. A trial treated by cluster needs 200 clusters for 4 columns, and a clustered
    fit treated by row needs 5 clusters a column, however many rows it has. This is a visible change for users with small samples, so it
-   goes to Eric on a card. The work goes on with .02 meanwhile, and the library PR waits for the answer.
+   went to Eric on a card. **Answered 2026-12-22: 1 column per 50 units (.02).**
 2. *Should a penalty lower the count?* No. The degrees of freedom a penalty uses depend on the data and
    on the learner, and reading them would track the learner.
 3. *Should the interval be withheld at a very large ratio?* No. The experimental label with a reason

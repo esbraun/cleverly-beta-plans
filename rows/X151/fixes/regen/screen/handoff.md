@@ -9,6 +9,7 @@ State 2026-12-22 15:45Z:
 - Both briefs are written: `brief-rerun-gcp.md` (few-cluster-point-estimands, 15 Spot VMs in five waves,
   about USD 15-20) and `brief-rerun-cloud.md` (runners H1 to H4, and the laptop's Docker rows).
   Scripts in `rerun/`, reviews in `review-3.md`.
+- Runs started 2026-12-22 15:48Z. Results as they are read: `results.md`.
 - Next: the coordinator starts H1 to H4 and the laptop queue; brief G waits for its trigger. Results land on cleverly-tmle branches `claude/x151-rerun-<directory>`, checkpoints on plans
   branches of the same name. This thread reads them and hands registration to X151-F5's owner.
 - Everything below is history of the replay screen, kept for its findings.

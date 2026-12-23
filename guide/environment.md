@@ -34,7 +34,9 @@ The following cloud session limits and preinstalled paths apply to hosted agent 
   repos/<owner>/<repo>/actions/jobs/<id>/logs`. GraphQL and the `gh pr` and `gh issue` porcelain
   are refused. Page with `per_page=100&page=N`, because `--paginate` can stop after one page.
   Cloud sessions cannot push tags, create releases, change rulesets or delete remote branches (403);
-  the repos delete merged branches automatically, and the local thread does the rest. When a push fails server-side
+  the repos delete merged branches automatically, and the local thread does the rest. For a
+  release, get Eric's OK for the exact commit while the gate runs go: the local session won't tag or
+  publish on an approval that another session quotes. When a push fails server-side
   ("commit_refs"), push the files through the REST git data API: `git/blobs`, then `git/trees`,
   then `git/commits`, then `-X PATCH git/refs/heads/<branch>`.
 - **Limits.** About 4 cores and 16 GB. A foreground command stops at the timeout you give it, at

@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: All 47 applicable full CI jobs succeeded including Linux RSS and the property differential. Dedicated GCP suite started on the same commit. No change to the study disposition.
-- Branches: Library `audit/x218` @ adcc87b0008 pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
+- State: Actual Linux failure reproduced and isolated to input rounding at a duplicate column. No other checked field changed beyond tolerance. X273 resolution independently cleared. All static, docs and package gates passed.
+- Branches: Library `audit/x218` @ ad1c98f2e27 pushed, includes X216 #1256, X217 #1259, X302 #1263 #1271, X219 #1265 and X221 #1274 and X273 #1278. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Full CI 51090125212 passed. Dedicated GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
+- Running jobs: Full CI 51257272595 for integrated 8fe45cf8626. Full CI 51218048363 passed at 4faad1b3ba6. Full CI 51183032440 passed at 4524f51cffe (47 applicable jobs). Dedicated four-worker GCP suite on adcc87b0008 finished with 82726 passes, 2821 skips, 11 expected failures and one policy-theorem sweep mismatch. Linux paired reduction reproduced and corrected controls passed on both paths. Dedicated GCP original trace verified. Corrected run on ad1c98f2e27 active. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify GCP fast suite and final docs impact before PR.
+- Next step: Verify four-worker run and full CI on ad1c98f2e27.
 
 ## Reproduction on e88577adc2a
 

@@ -1,0 +1,11 @@
+---
+priority: S1
+title: [Limit placebo and E-value verdicts to unweighted fits](scope.md)
+status: S1 fix queued
+owner: none
+next: List the rows whose scope leaves weights unset.
+---
+
+## Log
+
+- 2026-12-23: X322 opened.
