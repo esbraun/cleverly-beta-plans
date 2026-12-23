@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **State:** implemented and reviewed ([review and two repeats](implementation-review.md), all findings fixed). The PR is open and waits
+- **State:** done, merged in #1295 (15fc8bdf).
   for CI. The review found the defect of B2 in the longitudinal engine too, and this row fixes it.
 - **Branches:** cleverly-tmle `claude/project-thread-qdpye1` @ 7fe29b58.
 - **Open PRs:** cleverly-tmle #1295, CI running. Its body is [pr-body.md](pr-body.md).
