@@ -1,5 +1,5 @@
-# X322 License a verdict only for the weights, declared targets and targeting settings its study ran
-Rev 2, 2026-12-23
+# X322 License a verdict only for the weights, declared targets and settings its study ran
+Rev 3, 2026-12-23
 
 Code is cited at cleverly-tmle main `ceddc6a3`. `INT` is `src/cleverly/validation/_interpretation.py`.
 
@@ -18,12 +18,12 @@ The finding holds, and it is wider than the scope says. [probes/borrow.py](probe
 | 2 | Any modified treatment policy reads LJ1 | +1.0 at each node (cell: +0.25), and +0.25 at node 1 only. Both kinds read `policy and policy` |
 | 3 | A measured **name** licenses another policy | PJ1's kind is `ate_policy[up vs natural course]`, and `up` is the user's text. A +1.5 shift named `up` reads `L2`, `passed=True` |
 | 4 | The same defect on three omitted-variable rows | O3: another density named `coin`, against a static 0 named `always`. O5: a +2 shift named `+1`. O4: `msm[W2]` of a model that also holds `W1` |
-| 5 | Another static plan reads the longitudinal rows | `SDR` of (1, 0) against (0, 0), (1, 1) against (1, 0), and (1, 0) against (0, 1): `L2`, `passed=True`. The cells ran (1, 1) against (0, 0) |
+| 5 | Another static plan reads the longitudinal rows | `SDR` of (1, 0) against (0, 0), and (1, 1) against (1, 0): `L2`, `passed=True`. The cells ran (1, 1) against (0, 0), which differ at both decisions |
 | 6 | O5 names no density ratio method | the same fit with the classifier ratio reads `L2`; the cells used the density route |
-| 7 | A point fit records no update rule | O1 with `targeting="one_step"`, `fluctuation="linear"` or `target_weights=True` reads `L2` |
+| 7 | A point fit does not record its settings | `L2` on O1 with `targeting="one_step"`, `fluctuation="linear"` or `target_weights=True`; on T1 with `targeting_scheme="fold"`, `cv_evaluation=True`, `repeats=3`, `outcome_by_arm=True`, or a walk that did not converge; on D2 with another `guard` or `reduced_crossfit`. `ContinuousSurvivalTMLE(max_iter=1)` moves the estimate by 0.19 SE and reads `L2` |
 | 8 | The three small points of the scope | section 3.7 |
 
-Findings 5 to 7 come from [plan-review.md](plan-review.md). Its scripts are in [probes/review/](probes/review/); `proto.py` is a working prototype of
+Findings 5 to 7 come from [plan-review.md](plan-review.md) and [plan-review-2.md](plan-review-2.md). Its scripts are in [probes/review/](probes/review/); `proto.py` is a working prototype of
 the policy text, and `patch.py` one of the axis.
 
 **Rows that leave `weighted` unset**, and what their cells ran:
@@ -41,7 +41,7 @@ the policy text, and `patch.py` one of the axis.
 ## 1. Scope
 
 Ships: `weighted` on every row that is not exact; a new axis, `targets`, that says what a declared policy, regime, plan or working
-model does; the update rule of a point fit on the `procedures` axis; the density ratio method on O5; LJ1 restricted on every longitudinal axis; the containment check made strict; the three small points. A fit
+model does; the settings of a point fit on the `procedures`, cross-fitting and targeting axes; the density ratio method on O5; LJ1 restricted on every longitudinal axis; the containment check made strict; the three small points. A fit
 outside keeps its numbers, reads `L0`, has `passed=None` (or a descriptive limit), and names the condition.
 
 Findings 4 to 7 are included, though the scope names only weights, PJ1 and LJ1: they are one defect, a declaration that the
@@ -50,6 +50,10 @@ configuration does not record, in the same rows, and a defect is fixed in the ro
 Out of scope: levels, strengths and model width (X321); hazard and held-treatment placebo cells (X324); any number the package
 prints; any new refusal. Stratum names such as `rr[V=0]` stay: the level of a modifier is part of the law, and no row checks the law.
 Declared propensity bounds stay off the axes, as in X320: a bound that binds changes the inference status, which is an axis.
+
+**The default `DRTMLE` loses its placebo verdict.** D1 and D2 ran `reduced_crossfit="pooled"`. The default is `"foldwise"`, which fits
+other reduced regressions, and D2 moves by 0.11 SE between them. No cell ran it, and no argument carries the size across. The PR body and the docs say so.
+A cell for the default is new evidence: propose it to the coordinator with the weighted placebo.
 
 ## 2. Theory
 
@@ -91,8 +95,10 @@ No interval ships, so the linear-remainder check does not apply. No nuisance lea
    - **Tolerance.** `(a + d) - a` is not `d` in floating point, so an exact comparison loses every measured fit. Sizes agree within
      `1e-9 * max(|d|, |a|)`, with `d` the median move. The held-row rule allows `1e-9 * max(1, |U|)`. With these scales PJ1, LJ1 and O5 keep
      one text on 1,000 draws each, and with doses placed on the knee.
-3. **A longitudinal regimen without such nodes.** A static plan reads `static (1, 1)`, one arm code per decision, with codes in the order of the
-   declared levels, so a user's labels do not matter. The structural static regimen reads the same. A plan of one scalar odds tilt
+3. **A longitudinal regimen without such nodes.** One static plan reads `one static plan`. A contrast of two reads
+   `static plans that differ at every decision`, or `static plans that differ at 1 of 2 decisions`. Which label of a two-level node comes first is
+   arbitrary and does not change the fit (the reviewer's relabelled S1 agrees to the last digit), so arm codes would withdraw a measured verdict for a renaming. By the
+   same argument (1, 0) against (0, 1) is the measured contrast with node 2 recoded, and it stays covered. The rows fix two levels, so nothing is claimed for more. A plan of one scalar odds tilt
    reads `incremental x2`, as `regimen_kinds` prints it. A rule, a density, a mix of kinds and a learned regimen read `UNNAMED`.
 4. **A point regime** (`interventions=`): from the evaluated table `nuisance.regimes.values`, shape `(n, K, R)`, not from its class.
    A column that is constant over rows reads `density (0.3, 0.7)`, in arm order; a static arm reads `density (0, 1)`. A table that varies
@@ -109,6 +115,8 @@ No interval ships, so the linear-remainder check does not apply. No nuisance lea
    | `UNNAMED` | `declared target 'unnamed'` | `a policy, plan or working model cleverly cannot describe` |
    | `None` | `declared target None` | `no declared policy, plan or working model` |
 
+   `StructuralNestedMean` returns early through `structural_configuration` (`validation/_structural_refute.py:248`), so that builder calls the helper too, with the
+   plans of `result.static_regimens`: its `config.regimens` holds plain tuples.
 7. **The small points.**
    - One name per fit. `path_method` (INT:1054) already calls `SurvivalDRTMLE(guard=())` `LTMLE`. `_longitudinal_axes` takes the same
      rule for that one case, so the identical fit keeps E4's limit (the estimate and its SE agree exactly in the probe).
@@ -118,13 +126,20 @@ No interval ships, so the linear-remainder check does not apply. No nuisance lea
    - `regimen_kinds` returns `None` both for an estimate with no plan and for an ambiguous label. The caller gives an
      ambiguous label `"unnamed"`. Plain text: `None` reads "an estimate of no single treatment plan", and `"unnamed"` keeps "treatment
      plans cleverly cannot name".
-8. **The update rule of a point fit.** `fit_configuration` sets `procedure` from `result.config.targeting_spec`, joined by ", ", and `None` at the defaults of
-   `TargetingSpec`: `one-step targeting`, `linear fluctuation`, `target weights`, `prediction bounds` (`alpha`), and
-   `looser targeting` by the rule of `_targeting_settings` (a larger `tol`, a smaller `max_iter`, another `stopping`, or a `step_bound` that did not converge). `iterate` and
-   `step_search` stay unrecorded: they reach the same solution. A method with no such spec records `None`. Every measured point cell reads `None` (E3
-   ran `max_iter=100`, which is not looser).
-9. **Rows.** `weighted` as in section 0. Every point, band-point, omitted-variable, stratum E-value, marginal, tilt, learned-rule and reassignment row takes
-   `procedures={None}`. O5 takes `ratio_routes={"density"}`. `targets`:
+8. **The settings of a fit**, in `fit_configuration` unless noted. `procedure` joins the texts by ", " and is `None` when none applies.
+   - From `result.config.targeting_spec`, against the defaults of `TargetingSpec`: `one-step targeting`, `linear fluctuation`, `target weights`,
+     `prediction bounds` (`alpha`), and `looser targeting` (a larger `tol`, a smaller `max_iter`, another `stopping`, or a walk that did not converge).
+     A point result has no `converged`: a fit converged when every fluctuation of every split did (`result.fluctuations`). `iterate`,
+     `step_search` and `step_bound` stay unrecorded, because a converged walk reaches the same solution under each.
+   - `cv evaluation` and `outcome by arm`.
+   - `DRTMLE`: always its guard, its `reduction` and its reduced cross-fitting, such as `guard Q and g, <reduction> reduction, pooled reduced regressions`. D1 and D2 name what they ran.
+   - `cross_fitting` through `_cross_fitting_axis(folds, repeats)` (INT:839), as the longitudinal builder does, so `repeats=3` reads `folds=5,repeats=3`.
+   - `continuous_survival_configuration` (INT:878): `looser targeting` for a `max_iter` below or a `tol` above the class's default.
+   - The PIT and path rows read hazards before targeting, so no targeting setting applies to them. `check_scope_containment` exempts them from `procedures` by estimand
+     kind (`_CENSORED_PIT_KINDS`, and the continuous-time `_PATH_KINDS` rows), with that reason in the code.
+9. **Rows.** `weighted` as in section 0. Every point, band-point, omitted-variable, stratum E-value, marginal, tilt, learned-rule, reassignment and
+   continuous-time refuter row names `procedures`, read from its cells' fits: `{None}` for most, `cv evaluation` for the tilt and learned-rule cells that ran it, and the `DRTMLE`
+   settings for D1 and D2. Every point-treatment row takes `targeting_schemes={"pooled"}`. A repeated row (S3) names its repeats. O5 takes `ratio_routes={"density"}`. `targets`:
 
    | rows | `targets` |
    | --- | --- |
@@ -134,17 +149,18 @@ No interval ships, so the linear-remainder check does not apply. No nuisance lea
    | O4 | {the text of item 5} |
    | O5 | {"shift +1 capped at 3", "natural course and shift +1 capped at 3"} |
    | S6 | {"density (1, 0)", "natural course"} |
-   | L1, S1, B1, B2, B3, SN1 | {"static (0, 0) and static (1, 1)"} |
+   | L1, S1, B1, B2, B3, SN1 | {"static plans that differ at every decision"} |
    | I1 | {"incremental x1 and incremental x2"} |
-   | E4 | {"static (0)", "static (1)"}: the log ratio of the reversed pair is the same estimate with its sign changed, so one cell measures both |
+   | E4 | {"one static plan"}. The reversed pair reads the reciprocal interval and the same limit (review 2, check 3), so the numerator's arm does not matter |
    | every other row that is not exact | {None} |
 
    LJ1 also takes decisions {3}, horizons {3}, survival_models {None}, regimens {"policy and policy"}, procedures {None} and
    targeting_schemes {None}. PJ1 takes the point values, as T1 does. Read each value from the study's fit, not from this table.
    Row sentences and `_BAND_CELLS` text say "unweighted" and name the shift.
-10. **`check_scope_containment`** (INT:4220). `weighted`, `targets` and `procedures` join the axes of every row, and `ratio_routes` those of every row with a continuous
+10. **`check_scope_containment`** (INT:4220). `weighted`, `targets`, `procedures` and `targeting_schemes` join the axes of every row (`procedures` with the exemption of item 8; `targeting_schemes` on point-treatment rows), and `ratio_routes` those of every row with a continuous
    treatment. The `_BAND_STUDY` exemption goes, so
-   LJ1 is checked on the seven longitudinal axes too. The function refuses `UNNAMED` in a row.
+   LJ1 is checked on the seven longitudinal axes too. The function refuses `UNNAMED` in a row. The plain text of a route mismatch
+   names a classifier: `a classifier density ratio`.
 11. **The rule and the axis must agree on weights.** `sensitivity/missingness.py:744` and `sensitivity/marginal.py:1671` add `weighted` when a
    weights column is *named*. With constant weights that gives the rule `level+weighted` and the axis `False`, which no row
    covers after item 9. Both read `data.is_weighted` instead. A constant-weight fit then takes the unweighted rule, which is the estimator it ran.
@@ -156,18 +172,19 @@ No interval ships, so the linear-remainder check does not apply. No nuisance lea
 | id | claim | mutation control |
 | --- | --- | --- |
 | T1 | every fit of findings 1 to 7 reads `L0` with `passed=None` or a descriptive limit, finite numbers, and its own condition in both texts. The band and one point case go through `refute()`, O1 and O5 through `omitted_variable_bounds` | red on main (commit it first) |
-| T2 | every measured cell reads on fixed seeds what it reads on main: T1, T2, C1, D1, D2, PJ1, LJ1, the seven longitudinal cells, O1 to O5, E3, E4, SH1, SH2, S1 to S7, each tilt scenario. All are licensed but two, which main withholds already as `sparse_arm_plugin`: O2 at `Z = 1` and E3 `rr[V=2]` | |
+| T2 | every measured cell reads on fixed seeds what it reads on main: T1, T2, C1, D1, D2, PJ1, LJ1, the seven longitudinal cells, O1 to O5, E3, E4, SH1, SH2, S1 to S7, each tilt scenario. All are licensed but two, which main withholds already as `sparse_arm_plugin`: O2 at `Z = 1` and E3 `rr[V=2]`. One real fit each of the continuous-time refuter, PIT, path and reassignment rows too, because their registry tests build configurations by hand | |
 | T3 | constant weights of 1 and of 3 keep the unweighted verdict on T1, SH2 and a tilt | restore `weights_name` in item 11 |
-| T4 | every row that is not exact names `weighted`, `targets` and `procedures`, and they equal what its cells ran | on the row: drop each, and widen each by an unmeasured value. **On the record, per study: set the recorded value to `True`, or to another text; the check must fail** |
+| T4 | every row that is not exact names `weighted`, `targets`, `procedures`, `targeting_schemes` and (continuous treatment) `ratio_routes`, and they equal what its cells ran | on the row: drop each, and widen each by an unmeasured value. **On the record, per study: change the `cells.csv` column, or what the study's fit returns, before the cell is built; the check must fail.** Changing the built cell proves nothing, because it hides a builder that omits the field |
 | T5 | from each measured configuration, changing only `weighted`, `target`, `procedure` or (O5) `ratio_route` loses the license and names that axis alone | |
 | T6 | the policy text: `Shift`, `Shift` with a cap, the same map as a `ModifiedPolicy`, a banded one, a shift applied to a subgroup, two shift sizes, doses exactly on the knee, a cap at 0, a scale, a randomized policy, a tuned cap, a no-op | a subgroup shift must read `UNNAMED`: drop the held-row check and it reads `band-capped` |
-| T7 | regimes: static, constant density, density that varies by row, natural course; models: with and without interactions, a log link, swapped `terms`, a hand-written design; plans: static of one and two decisions, string labels, a tilt, a rule | compare no `terms` |
+| T7 | regimes: static, constant density, density that varies by row, natural course; models: with and without interactions, a log link, swapped `terms`, a hand-written design; plans: static of one and two decisions, a tilt, a rule, and S1's measured contrast with labels that sort differently at each node | compare no `terms` |
 | T8 | swapping reference and policy on LJ1 keeps the verdict and the p-value; a label holding " vs " is matched whole | |
 | T9 | `SurvivalDRTMLE(guard=())` at `max_iter` 200, 100 and 20 licenses E4's limit; at 5 it reads "looser targeting"; a guarded fit never takes the name `LTMLE` | |
 | T10 | plain text for a blip coefficient, `ey_reference` and an ambiguous label | |
+| T11 | **every setting has a home.** For each class that a row names, every constructor parameter is listed as recorded on a named axis, a learner, read through the inference status, or without effect on the measured statistic, each with its reason. A parameter that is not listed fails | add a parameter to a stub class; delete one entry |
 
 - **A default must not stand in for a record.** `FitConfiguration.weighted` defaults to `False`, and `target` and `procedure` to `None`, which are the expected values of most
-  rows. Today no point, continuous-time or PIT registry test passes `weighted`, so a cell that ran weights would pass. Each registry test's cell builder passes all three
+  rows. Today no point, continuous-time or PIT registry test passes `weighted`, so a cell that ran weights would pass. Each registry test's cell builder passes every new field
   explicitly: `weighted` from the study's `cells.csv` column where it exists, everything else from a fresh study fit per cell. The record mutations of T4 prove it.
 - `check_scope_containment` cannot read a coverage row, which has no power cell. T4 reads those from the `weighted` column of the study's
   `cells.csv`, and for the tilt study, which has none, from `SCENARIOS[...].weighted`. A fresh study fit per cell supplies
@@ -200,14 +217,18 @@ marginal limits and the tilt intervals change eligibility as above. Their reader
 - `docs/user-guide/refutation.md`: it says that weighted rows put a longitudinal fit outside its study, and says nothing of a point or band fit.
 - `docs/examples/sampling-weights.ipynb`, `msm-projections.ipynb` and `plots.ipynb` use weights, and `sequential-pricing.ipynb` prints a band placebo's reasons:
   check their stored outputs.
-- `method-evidence/refuter-calibration-longitudinal.md`: name the two static plans.
+- `method-evidence/refuter-calibration-longitudinal.md`: the static plans differ at every decision.
+- `method-evidence/`: `refuter-calibration-point` (the default `DRTMLE` prints no verdict), `learned-rule-ovb-limits`, `learner-assessment-reassignment`,
+  `refuter-calibration-continuous-survival` (weights and the solver settings), `ovb-limit-coverage` (the density route), `evalue-limit-coverage`
+  (`SurvivalDRTMLE(guard=())` is the same fit as `LTMLE`).
+- `validation-methods.md` and the docstring of `FitConfiguration.procedure`: the axis is no longer longitudinal only.
 - `tests.docs_impact`, then `nox -s docs`. The roadmap has no X322 entry.
 
 ## 8. Order, and other rows
 
 1. T1 red; items 1 to 6; items 7 and 8; items 9 to 12; docs. One PR.
 2. **X321** edits `_sg_rows`, `_lr_rows`, `_sh_rows` and `_sg_scope`, and turns `VerdictEvidence.study` into `studies`. It has no code on a branch
-   yet. The changes combine without conflict of meaning: it adds `levels` and `strength_max`, this row adds `weighted`, `targets`, `procedures` and, on O5, `ratio_routes`. Whichever merges
+   yet. The changes combine without conflict of meaning: it adds `levels` and `strength_max`, this row adds `weighted`, `targets`, `procedures`, `targeting_schemes` and, on O5, `ratio_routes`. Whichever merges
    second merges main and reruns both rows' targeted tests. This row is smaller and needs no study, so it should merge first.
 3. X274 (`_support*.py`) and X318 (structural inference) touch none of these files.
 
@@ -215,6 +236,7 @@ marginal limits and the tilt intervals change eligibility as above. Their reader
 
 None that block. Choices a reviewer may contest:
 
+- *T11 lists every constructor parameter.* Two reviews in a row found settings that no axis records. A list that fails on an unknown parameter ends that.
 - *A separate axis, not a longer `regimens` text.* Point fits have no regimens, and `regimen_kinds` reads no data.
 - *Describe what the policy did to the recorded doses, not its declaration.* A `ModifiedPolicy` holds functions, which have no stable
   text (`describe_policy`), and a name is the user's.
