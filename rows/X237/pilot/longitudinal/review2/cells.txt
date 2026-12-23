@@ -1,0 +1,16 @@
+calibration_d2 n=2000 rows: median 0.0133 max 0.0159 share past .02 0.00; median draw d=3 m=226 E=84.6 GLM
+calibration_d2 n=2000 events: median 0.0076 max 0.0095 share past .02 0.00; median draw d=3 m=241 E=99.3 GLM
+calibration_g n=2000 rows: median 0.0285 max 0.0331 share past .02 1.00; median draw d=5 m=175 E=85.4 GLM
+calibration_g n=2000 events: median 0.0147 max 0.0169 share past .02 0.00; median draw d=8 m=1651 E=136.0 GLM
+calibration_d2s n=2000 rows: median 0.0162 max 0.0175 share past .02 0.00; median draw d=3 m=185 E=78.0 GLM
+calibration_d2s n=2000 events: median 0.0093 max 0.0112 share past .02 0.00; median draw d=3 m=174 E=81.0 GLM
+calibration_gm n=2000 rows: median 0.0025 max 0.0025 share past .02 0.00; median draw d=5 m=2000 E=999.6 GLM
+calibration_gm n=2000 events: median 0.0013 max 0.0013 share past .02 0.00; median draw d=5 m=2000 E=995.9 GLM
+boot_survival n=1000 rows: median 0.0901 max 0.1111 share past .02 1.00; median draw d=5 m=55 E=6.0 MarkovCellMeans
+boot_survival n=1000 events: median 0.1319 max 0.2500 share past .02 1.00; median draw d=5 m=54 E=9.0 MarkovCellMeans
+derived_survival n=2000 rows: median 0.0433 max 0.0510 share past .02 1.00; median draw d=5 m=115 E=19.0 MarkovCellMeans
+derived_survival n=2000 events: median 0.0694 max 0.1250 share past .02 1.00; median draw d=5 m=111 E=18.0 MarkovCellMeans
+boot_end_of_study n=1000 rows: median 0.0417 max 0.0556 share past .02 1.00; median draw d=2 m=48 E=23.0 CellMeans
+boot_end_of_study n=1000 events: median 0.0257 max 0.0556 share past .02 1.00; median draw d=2 m=42 E=19.0 CellMeans
+boot_clustered n=1500 rows: median 0.0262 max 0.0339 share past .02 1.00; median draw d=2 m=75 E=23.0 CellMeans
+boot_clustered n=1500 events: median 0.0164 max 0.0263 share past .02 0.30; median draw d=2 m=66 E=30.0 CellMeans
