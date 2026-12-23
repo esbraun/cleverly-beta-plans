@@ -1,10 +1,10 @@
 ---
 order: 200
 priority: S1
+title: [Check relative effects with per-arm outcome models](scope.md)
 status: S1 EFA-034 closed via cleverly-tmle #1259 at bd9cb302d16
-status: S1 EFA-034 PR #1259 hold for PyPI 0.2.12
+owner: audit/x217
 next: None. All acceptance checks passed.
-next: Verify production publication before merging.
 ---
 
 ## Log
