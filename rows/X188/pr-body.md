@@ -35,13 +35,16 @@ Updated: `README.md`, `docs/getting-started/quickstart.md`, `docs/user-guide/sen
 `docs/technical-reference/validation-methods.md`, `docs/development/writing-for-readers.md`, and the
 tutorials.
 
+Docs-waiver: docs/development/testing-strategy.md: it states the rule for the `once` tier and lists no module, and the new module follows that rule
+Docs-waiver: docs/development/pull-requests.md: it names no module of a tier, and this change moves no tier rule or CI job
+
 ## Checks
 
 - [x] `ruff check .` and `ruff format --check .` pass
 - [x] `mypy` passes
 - [ ] the fast suite: left to CI. The E-value, plotting, summary, assessment, prose and tier tests and
   the runtime tests of the edited pages and tutorials pass locally
-- [x] `python -m tests.docs_impact` passes with no waiver
+- [x] `python -m tests.docs_impact` passes, with the two waivers above
 - [x] `python -m tests.prose` has no undecided finding
 - [x] the docs build passes with `-W`
 - [x] no study artifact and no roadmap item changes
