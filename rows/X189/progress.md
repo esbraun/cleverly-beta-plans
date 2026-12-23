@@ -2,12 +2,14 @@
 
 ## Current state
 
-The docs-only scope is the plan. Review and remediation are complete. The row awaits CI.
+Cleverly-tmle #1289 merged at ceddc6a3db9 with the reviewed head as second parent.
+The guide on main matches the reviewed file. Plans #2201 and #2204 merged.
 
-- Branches: cleverly-tmle `codex/x189-benchmark` @ 2ba38b8cf54, pushed.
-- Open PRs: plans #2201 (claim, checks queued), cleverly-tmle #1289 (CI pending).
-- Running jobs: GitHub checks on those PRs. No study, cloud job or open decision.
-- Next step: merge the claim first. Merge #1289 on green, verify main CI and archive X189.
+- Branches: cleverly-tmle `codex/x189-benchmark` @ 2ba38b8cf54, merged.
+- Open library PRs and decisions: none.
+- Running jobs: [main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51403692484).
+  No studies or cloud resources.
+- Next step: confirm green main CI and close with `python tools/plans.py close-row X189 --prs "#1289"`.
 
 ## Reproduction and checks
 
