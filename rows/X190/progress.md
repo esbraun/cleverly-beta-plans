@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State. Claim #2203 and plan #2209 merged. The implementation review found one minor and one nit, both fixed. Repeat design review cleared the benchmark after the restart guard fix. Twenty focused cases passed across small checks, then three warm cases passed after strengthening the eviction assertion. Docs impact passed before the wording fix. GCP operator started the reviewed run procedure after a slot opened.
-- Branches. Library `codex/x190-redraw` @ 854900158a17539bb84bbca8910a3e4f5932b497, base 6a08da3dad963ac066f1ece5abcb7a0e8b53be9c. Frozen driver on `codex/x190-benchmark` @ e02e4b8d4ab0ba492c9652e57a4c81eb0d9f3c72. Reviews and [runner brief](runner.md) landed in #2222.
-- Open PRs. No library PR. Wait until evidence, final review and checks pass.
-- Running jobs. One two-hour GCP Spot allocation started about 18:35 UTC on 2026-12-23. The run-only operator follows [the brief](runner.md) for design check, smoke and full. Check `codex/x190-results-ckpt` for snapshots and `codex/x190-results` for the verified final set in rows/X190/evidence/. Do not duplicate the job.
-- Scratch: x190ops (private operator helpers), x190-impl-cloudpickle (temporary dependency, local deletion refused).
-- Open decisions. None for Eric.
-- Next step. Check operator status and the latest verified checkpoint. Run focused integration, plot matrix, sweep and static checks on GCP separately from timings. Publish measurements and residuals in the guide, review evidence and final docs, verify the draft PR body, then open the library PR.
+- State. Plans #2203, #2209, #2222 and #2242 merged. Implementation, design and evidence review findings resolved. The [measurements](results.md) show that the default still costs more than fitting and that deferral is explicit and reversible. No rerun indicated.
+- Branches. Library `codex/x190-redraw` @ 037f05ec0b0 with only guide changes beyond measured 854900158a1. Plans `codex/x190-evidence` @ 2ceef89aba47 contains `codex/x190-results` @ b3a681313d8b. Frozen driver `codex/x190-benchmark` @ e02e4b8d4ab0. Checkpoints `codex/x190-results-ckpt` @ bccde40fc53b.
+- Open PRs. No library PR yet.
+- Running jobs. Measurements done, 29 verified finals, no partials. The same GCP allocation is running separate targeted checks. No local queue.
+- Scratch: x190ops, x190-impl-cloudpickle (temporary dependency, local deletion refused).
+- Open decisions. None.
+- Next step. Check targeted tests and final documentation, fix any failures and delete the VM and disk after preserving results. Validate the PR body and open the library PR. Merge on green, check main and archive.

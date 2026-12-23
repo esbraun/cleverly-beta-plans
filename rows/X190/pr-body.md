@@ -4,11 +4,15 @@ Start with `docs/user-guide/assessment.md`. A point TMLE fit can spend more time
 
 ## Evidence
 
+[Paired measurements and raw records](https://github.com/esbraun/cleverly-beta-plans/blob/2ceef89aba478716e57539cdfba729a88f59d1c8/rows/X190/results.md) cover 100,000 rows and 100 features on GCP. Warm medians were 1.32 s to fit, 3.63 s for first assessment (3.20 s redraws), 2.9 ms cached, 0.141 s for the preview and 0.196 s for partial assessment. Full assessment stays on by default because it caught both planted errors after recovery. No learner refits occurred during assessment. This is a work control, with no general speed claim.
+
+Across 29 processes, the 121 complete reports agreed with their seeded baselines at absolute tolerance 1e-12 and relative tolerance 1e-11 for floats, with exact discrete checks. All 36 partial reports blocked a pass and preserved unrelated statuses. One new test module exercises both orders, eviction and design gates. No shared tests, exemptions, thresholds or support labels changed.
+
 The six registered studies on the shared calibration path are unaffected. `calibration-slope-warning`, `learner-assessment-families` and `learner-assessment-longitudinal` keep the same eligible family and slope thresholds. `inverse-weight-calibration`, `inverse-weight-calibration-families` and `inverse-weight-calibration-longitudinal` keep the same groups, work counts, references, draws and seeded tests. None requests the preview or deferral. No registered study artifacts changed.
 
 ## Docs
 
-Updated the assessment guide, workflow, validation methods, point result docstrings and architecture invariants.
+Updated the assessment and results guides, workflow, sensitivity API, validation methods, point result docstrings and architecture invariants. This audit fix has no roadmap entry.
 
 ## Checks
 
