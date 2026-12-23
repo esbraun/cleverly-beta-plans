@@ -1,0 +1,3 @@
++ tests.canonical.learner_assessment_point.regenerate --output /tmp/claude-0/x151-rerun/learner_assessment_point/out --jobs 4
+run scratch: /root/.cache/cleverly/runs/learner-assessment-point/3efeff6a29a4
+regenerating learner-assessment readings: 1000 x n=1000
