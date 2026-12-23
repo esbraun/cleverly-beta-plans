@@ -1,6 +1,6 @@
 # X290 Address supported dose interval undercoverage
 
-Rev 3, 2026-12-23
+Rev 3.1, 2026-12-23: ready to implement. Rev 3.1 folds in the three small findings of [review 3](plan-review-3.md).
 
 Code anchors are at cleverly-tmle `ba22c730a`. `dose` is `src/cleverly/estimators/dose_response.py`, `infl` is
 `src/cleverly/inference/influence.py`.
@@ -146,7 +146,10 @@ overlap failure. The docs must say so. $\nu$ and $a$ are read from the same samp
      give both causes, a large dose weight or an uncommon or extreme outcome. One note names the pairs of item 4 and one those
      of item 5. With one pair the summary prints no band note, and the shortfall note follows that rule; the field and the column
      stay exact.
-   - `cleverly.plotting.curve`: the same two notes. `diagnostics.support()`: `effective_df` per pair; its status does not change.
+   - `cleverly.plotting.curve`: the same two notes, for the pairs of the drawn stratum only, and the shortfall note only when the
+     band is drawn. Its existing sentence (`plotting/_curves.py`, about line 2114) says to read the band "and not a pointwise
+     interval". When a drawn pair is listed, reword it to include the further-limit rule, so that one figure gives one advice.
+   - `diagnostics.support()`: `effective_df` per pair; its status does not change.
    - The `DataWarning` stays for below-floor pairs only.
 
 No migration code. `test_the_band_is_not_range_bounded` stays, because the pairs still carry no range.
@@ -170,12 +173,14 @@ interval, which no longer holds in general; it is replaced by a test of `band_sh
 | the audited pairs | contrast seeds 60000, 62000 and 63999: estimates and SEs match values copied from the audit's replay, with a tolerance and the oracle learners in the test; both target pairs are `supported`, carry the limit and are wider than Wald; indices 0, 5, 6 and 11 stay experimental |
 | other points do not matter | each target pair alone and inside the 18-pair grid gives the same label, limits and interval to quadrature tolerance; only the band differs |
 | band shortfall | a one-pair fit lists its pair; an interior grid lists none; a pair that passes on one side only, with a slice wider overall, is listed; frame, notes and band limits agree |
-| surfaces agree | frame, short and full summary, plot notes, support report and a saved and loaded result name the same pairs |
+| surfaces agree | frame, short and full summary, support report and a saved and loaded result name the same pairs; the plot names those of its drawn stratum, and gives no shortfall note without a band |
 | study route equals direct fit | extend `test_dose_response_study.py` to the new fields |
 
 Update `tests/unit/summary_fixtures/dose_response.py`, the frame-column tests and the size-limit assertions
 (`test_dose_response.py:475, 498`). Line 483 compares a band's limits with the configuration's: compare the fixed
-limits there and test the shortfall sentence on its own. Lines 373 and 388 assert the evidence of `dose-response` alone. These shared edits go in the PR body.
+limits there and test the shortfall sentence on its own. Line 373 asserts that a
+pair's evidence is `dose-response` alone and changes. Line 388 asserts the same of the **band** and must stay: it guards the rule that
+the band never cites the new record. These shared edits go in the PR body.
 
 ## 7. Studies
 
@@ -195,7 +200,7 @@ outcome regression and the true hazard on the fit's bins, which isolates the int
 family `near_floor_coverage` with its own rule at 0.940; the descriptive arms are reported cells. The registry needs a primary:
 the binary arm at 4,000 draws on its own seeds, under the framework's default gates (coverage floor 0.90, bias, SE ratio). Its
 pass probability joins the joint figure in the design test; at the pilot's coverages and SE ratios (0.98 to 0.99) it is near
-one. The slug joins `EXEMPT_STUDIES` (`test_support_rows.py:258`). It is cited by the unstratified binary and the continuous pair
+one. The slug joins `EXEMPT_STUDIES` (`src/cleverly/_support_rows.py`, dose entry at line 9340; read by `test_support_rows.py:258`). It is cited by the unstratified binary and the continuous pair
 labels only, never by strata or the band.
 
 | arm | draws | role |
@@ -225,6 +230,9 @@ labels only, never by strata or the band.
   at or above 0.90. At 24,000 draws the joint figure is 0.95, and the larger size is kept for the margin.
 - **Controls, binary arm, same draws:** the Wald interval at both bandwidth-1 pairs has its exact 99% upper end below 0.945
   (predictive probability 0.9999 or more). The quarter-width interval fails the floor at all eight gated pairs.
+- **Stored per row:** `REPLICATE_COLUMNS` holds only truth, estimate, SE, covered and rejected. Each row also carries df, acceleration, a
+  below-floor flag and a past-band flag, in extra columns as `small_sample_columns` does, or in a file declared in
+  `property_artifacts`. The smoke checks that every reported number is recomputed from the committed files.
 - **Reported:** both miss directions with exact limits, coverage among supported fits and over all fits, df, acceleration, Wald
   coverage at every pair, and how often a pair passes its band slice.
 
