@@ -1,6 +1,6 @@
 # X286 plan: limit missingness tilt validation to the measured shifts and level
 
-Rev 3, 2026-12-23
+Rev 4, 2026-12-23
 
 Code is cited at cleverly-tmle main `8777b6397e22`. Finding: [scope.md](scope.md) (EFA-103).
 
@@ -141,7 +141,9 @@ which depends on the shape of the studentized estimate at other quantiles. The i
 - `studied`: per estimand whose fit a row covers apart from tilt and level, the row's measured gammas and
   levels and whether the estimate is supported; nothing for the other estimands. It is computed when the
   tilt is built, by asking the row's scope with the fit's tilt and level set to covered values, because
-  the summary holds the object and not the result. The summary derives each cause from it.
+  the summary holds the object and not the result. One function computes it for an estimand from the
+  result, and the tilt and the tipping row both call it. An axis the row leaves unrestricted keeps the
+  fit's own value. The summary derives each cause from it.
 - No compatibility code for old objects (CLAUDE.md, Compatibility).
 
 **`src/cleverly/sensitivity/_summaries.py`, `tilt_summary`** (`:1398-1413`). The causes of a descriptive
@@ -171,9 +173,12 @@ the summary uses, so a note about another estimand does not appear.
 - a zero prints no qualification on any fit, because it reads the fit's own interval (today an uncovered
   fit qualifies it);
 - a crossing or no crossing whose reading is licensed prints none;
-- any other prints one (today no crossing never does). A fit outside every row, and a directed search,
-  keep today's words. Otherwise the text says that the search read limits the study does not cover, and
-  names the causes from the helper above.
+- any other prints one (today no crossing never does). On a fit outside every row, and for a directed
+  search, a crossing keeps today's words, and no crossing says that "the confidence limits the search
+  read" are descriptive, for the same reason. Otherwise the text says that the search read limits the
+  study does not cover, names the span (never a probed gamma) and gives every cause that holds: the
+  level, if it was not measured; the range, if the span leaves [-1, 2]; between the cells, if the
+  estimate is not supported and the span holds an unmeasured nonzero gamma inside (-1, 2).
 `_missingness_item` states point movements and no limit, so it does not change.
 
 ## 4. Tests
@@ -226,7 +231,9 @@ Elsewhere:
   - Experimental: 0.5 qualified; a crossing at exactly 1 and no crossing over (-1, 2) qualified, the two
     controls that fail if only the ends of the span are read.
   - Zero silent on both, and on the 600-row fit. The point search stays the control without a reading.
-  - The report row: the text of each outcome in section 3, `None` and zero included.
+  - The report row: the text of each outcome in section 3, `None` and zero included. A crossing at 3 names
+    the range alone on the supported fit, and the range and the unmeasured interior on the experimental
+    one. At 80%, a crossing at 0.5 names the level, and the interior too on the experimental fit.
 - `test_sensitivity_summaries.py`: each new note's code and text; 80% at 1, 80% at 5, 95% at 5, 95% and 80%
   at 0.5 on both labels, and a continuous outcome at 80%; two estimands of different causes; short and full
   detail; the full detail prints a sentence once. Add the three codes to its `T4_CODES`, which does not fail
