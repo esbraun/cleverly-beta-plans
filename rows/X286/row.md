@@ -2,9 +2,9 @@
 order: 269
 priority: S1
 title: [Limit missingness tilt validation to measured shifts](scope.md)
-status: S1 EFA-103 fix, implementation in progress on cleverly-tmle `claude/project-thread-mfhln5`
+status: S1 EFA-103 fix, implementation reviewed, cleverly-tmle PR 1282 in CI
 owner: Claude (X286 thread)
-next: Implement [plan.md](plan.md) rev 4, starting from [progress.md](progress.md).
+next: Merge cleverly-tmle PR 1282 once CI is green, then close the row.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Implement [plan.md](plan.md) rev 4, starting from [progress.md](progress.m
 - 2026-12-23: plan rev 2 reviewed (0 blockers, 1 major); rev 3 answers it.
 - 2026-12-23: the third plan review found no blocker or major; rev 4 fixes its minor. Handed to an implementation thread.
 - 2026-12-23: claimed for the implementation phase.
+- 2026-12-23: implementation reviewed (0 blockers, 0 majors), findings fixed, cleverly-tmle PR 1282 opened.
