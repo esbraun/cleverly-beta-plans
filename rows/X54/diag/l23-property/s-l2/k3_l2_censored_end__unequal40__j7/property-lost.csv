@@ -1,0 +1,18 @@
+fit,design,sizes,clusters,replicate,error,estimand
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,873,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k3_l2_censored_end,unequal40,7,873,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,932,NotReported: the fit did not report ate_regimen[adverse vs always],ate_regimen[adverse vs always]
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,932,NotReported: the fit did not report ate_regimen[adverse vs never],ate_regimen[adverse vs never]
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,932,NotReported: the fit did not report ey_regimen[adverse],ey_regimen[adverse]
+ltmle_cross_fitted_estimated,k3_l2_censored_end,unequal40,7,932,NotReported: the fit did not report ate_regimen[adverse vs always],ate_regimen[adverse vs always]
+ltmle_cross_fitted_estimated,k3_l2_censored_end,unequal40,7,932,NotReported: the fit did not report ate_regimen[adverse vs never],ate_regimen[adverse vs never]
+ltmle_cross_fitted_estimated,k3_l2_censored_end,unequal40,7,932,NotReported: the fit did not report ey_regimen[adverse],ey_regimen[adverse]
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,3676,NotReported: the fit did not report ate_regimen[adverse vs always],ate_regimen[adverse vs always]
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,3676,NotReported: the fit did not report ate_regimen[adverse vs never],ate_regimen[adverse vs never]
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,3676,NotReported: the fit did not report ey_regimen[adverse],ey_regimen[adverse]
+ltmle_cross_fitted_estimated,k3_l2_censored_end,unequal40,7,3676,NotReported: the fit did not report ate_regimen[adverse vs always],ate_regimen[adverse vs always]
+ltmle_cross_fitted_estimated,k3_l2_censored_end,unequal40,7,3676,NotReported: the fit did not report ate_regimen[adverse vs never],ate_regimen[adverse vs never]
+ltmle_cross_fitted_estimated,k3_l2_censored_end,unequal40,7,3676,NotReported: the fit did not report ey_regimen[adverse],ey_regimen[adverse]
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,7960,NotReported: the fit did not report ate_regimen[adverse vs always],ate_regimen[adverse vs always]
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,7960,NotReported: the fit did not report ate_regimen[adverse vs never],ate_regimen[adverse vs never]
+ltmle_cross_fitted_known,k3_l2_censored_end,unequal40,7,7960,NotReported: the fit did not report ey_regimen[adverse],ey_regimen[adverse]
