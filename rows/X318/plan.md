@@ -1,6 +1,6 @@
 # X318 plan: a reference for the clusters that decide each SNMM estimate
 
-Rev 3, 2026-12-23
+Rev 4, 2026-12-23
 
 Code is cited at cleverly-tmle `908fdb1e` (PR #1277, X231), on which this row builds. `S` is
 `src/cleverly/longitudinal/structural.py`, `I` is `src/cleverly/inference/influence.py`, `C` is
@@ -137,7 +137,7 @@ the identical `ate_regimen` estimate covered 0.951 ([review 1](plan-review-1.md)
 its own `d`. Loadings are linear: with `a` the delta-method gradient, the derived estimate has `h = sum_e a_e h_e` and
 `o_i = sum_e a_e o_ie`, and the same formula applies. Its `D` is `ClusterReference.reference_df` read with the derived curve, the
 call every reported estimate makes: the design counts, and the within-cluster count where the derived curve is correlated within
-clusters. So a mean of two correlated levels keeps the t it reads today, and a contrast of levels equals the regimen contrast in value, standard error and df. A contrast of thin estimates whose thin noise
+clusters. So a mean of two correlated levels keeps a t reference (24.9 df against today's 27.6 on 110 clusters), and a contrast of levels equals the regimen contrast in value, standard error and df. A contrast of thin estimates whose thin noise
 cancels is no longer needlessly wide.
 
 *Repeated splits.* Each split computes its own `d`. The median rule keeps the smallest, as it does today
@@ -153,13 +153,14 @@ cancels is no longer needlessly wide.
 | `src/cleverly/_inference_status.py` | the new status in `InferenceStatus`, `STATUS_RECORDS` (interval withheld), `PARAMETER_STATUSES` (`:2276`) and the order `precedent_status` reads. It stands after `no_cluster_variance_plugin` in the records, the `PRECEDENCE` tuple of `tests/unit/test_inference_status_registry.py` and the status table of `inference.md`, has its own `diagnostic_noun`, and is `reopened_by` F28. Its text says that fewer than three clusters decide this estimate, names the thin-cell check, and offers dropping the feature or merging levels. The current `no_cluster_variance_plugin` text speaks of the whole fit or a stratum, so it is not reused |
 | `S:735` area | new `_ReferenceDesign` on `StructuralRepeat`, clustered fits only: the own-node residual designs `Z~_tt` (n x P), the node residuals (n x T), weights, cluster codes, and for each estimate its `h` and its own term. Method `deciding_df(coefficients)` sums `H_i' Sigma H_i` by cluster. The gradient and own term come from the functions that build the curve, so a curve and its loadings cannot drift: `_reference_curve` and `_level_curve` return them beside the curve |
 | `S:2933` | pass `replace(_cluster_reference(data), deciding_df=...)` |
-| `S:4483` `contrast` | passes a callback to `smooth_contrast` (`src/cleverly/inference/results.py:812`). There, a new keyword `reference_of(slopes, curve)` replaces `minimum_reference_df` when given, and returns the df or the withheld status. The slopes are the reported-scale gradient that function already computes. No other caller passes it. On a repeated fit `median_derived` (`:1136`) hands its callback the split's index with its estimates, because it may replace the estimates and they cannot identify the split. The callback takes that split's record, and the median rule combines the results as today |
+| `S:4483` `contrast` | passes a callback to `smooth_contrast` (`src/cleverly/inference/results.py:812`). There, a new keyword `reference_of(slopes, curve)` replaces `minimum_reference_df` when given, and returns the df or the withheld status. The slopes are the reported-scale gradient that function already computes. No other caller passes it. `smooth_contrast` calls it only when the combined status of the inputs supplies inference, because `reference_df` raises below three effective clusters and a fit-wide status must stand. On a repeated fit the callback needs the split's index, because `median_derived` (`:1136`) may replace the estimates and they cannot identify the split. `median_derived` gets a separate keyword for a callback that takes the index, and only the SNMM passes it. `function(estimates)` stays as it is, because five other closures take one argument: `src/cleverly/estimators/base.py:1132` and `:1246`, and `src/cleverly/longitudinal/estimator.py:2844`, `:3031` and `:3457`. The callback takes that split's record, and the median rule combines the results as today |
 | `S:4673` `check_model` | the loop refuses when a regimen contrast it tests is withheld, or when the fit's status is. A withheld blip that it does not test no longer refuses the check |
 | `S:4039` `_warn_thin_cell` | the sentence on the correction covers only affected estimates that show an interval. On a clustered fit it adds that the interval reads a t sized by the clusters that decide it. Withheld ones are named as withheld |
 | `S:4079` `_warn_statuses` | a parameter status names its estimates, as `_warn_parameter_statuses` in `longitudinal/estimator.py` does. Today's text says that the fit takes the status |
 | `_inference_status.py:993` (`T_REFERENCE_NOTE`), `:1033`, `src/cleverly/_summary/vocabulary.py:715` | the texts name `K - 2` and "fewer than 40 effective clusters, in the fit or in its stratum". Add the deciding clusters and their `K_e - 1` |
-| `src/cleverly/_support_rows.py:7096` | `G42.clustered` licenses `wald_t` beside `point` and `wald`, with `snmm-clustered-thin` as evidence. The row covers 200 or more equal clusters, where the fit-wide count never gives a t, so the kind can only mean a deciding-cluster t. Its cells are the gated thin cells the key matches: `spread0`, `spread1` and `packed`. They gate a thin blip, regimen contrast and level. The limits say that no gated cell has a `K_e` below about 3.8, although a t shows from 3 If the study is red the kind is not added and thin estimates read `experimental` |
+| `src/cleverly/_support_rows.py:7096` | `G42.clustered` licenses `wald_t` beside `point` and `wald`, with `snmm-clustered-thin` as evidence. The row covers 200 or more equal clusters, where the fit-wide count never gives a t, so the kind can only mean a deciding-cluster t. Its cells are the gated thin cells the key matches: `spread0`, `spread1` and `packed`. They gate a thin blip, regimen contrast and level. The limits say that the gated cells have a typical `K_e` of about 3.9 to 6.4, that at most about 0.2% of their fits fall below 3.8, and that the range from 3 to 3.8 is therefore shown and not measured on its own. The study publishes that share for each cell, and the row quotes the published values. If the study is red the kind is not added and thin estimates read `experimental` |
 | `tests/studies/evidence/cluster_limits.py:693` `_g42_clustered` | reads the draws of the three new licensing cells beside `s2c`, so `CLUSTER_LIMITS` and `CLUSTER_COUNTS` are recomputed over all of them |
+| `tests/studies/evidence/support_dispositions.py:1577` `kinds_of` | add the gated thin cells of `snmm-clustered-thin` to `T_REFERENCE_CELLS`, so a red one counts against `wald_t`. The dense cells and `s2c` stay `wald` |
 | `_structural_memory.py` | the record adds n (P + T + 1 + levels) floats per split on a clustered fit. The guard counts it. Refit its constants with `structural_run.py` and `structural_fit.py` on clustered records |
 
 No nuisance learner is added, read or tracked, so the nuisance standard holds.
@@ -190,10 +191,15 @@ No nuisance learner is added, read or tracked, so the nuisance standard holds.
   a finite `psi`, and the dense ones keep their interval. `inference_status` is the fit's, both summary levels print, and
   `assess()`, `to_frame()`, `save()` and `load()` work. `check_model()` runs when its contrasts are shown and refuses when one
   is withheld. `contrast()` of a withheld input is withheld. One cluster is still refused by `_refuse_sole_unit`.
+- A fit withheld as a whole: 51 clusters, one of 1,300 rows and 50 of 14, has the status `no_cluster_variance_plugin`.
+  `contrast()` of two of its levels raises nothing and keeps that status, not `few_deciding_clusters_plugin`.
+- The point and longitudinal repeat tests of `contrast()` and `ratio()` pass untouched (the callers of `median_derived`).
 - Warnings, on the same mixed fit: the status warning names the withheld estimates and does not speak of the fit, and the thin-cell
   warning claims a corrected interval only for estimates that show one.
 - Support: on 200 equal clusters a thin and a dense estimate both read `supported`, with kinds `wald_t` and `wald`. On
   150 uneven clusters both read `experimental`, as today.
+- `kinds_of` reads `wald_t` for each gated thin cell and `wald` for the dense cells and `s2c`. The two guards in
+  `tests/unit/test_support_dispositions.py` skip a row that licenses both kinds, so this needs its own test.
 - A fit of 20 equal clusters reads the smaller of `J - 2` and `d`.
 - Unchanged: 20 committed `s2c` draws give every number bit for bit. Every unclustered test passes untouched.
 - A repeated clustered fit reads the smallest df of its splits. `save()` and `load()` keep the df and the record.
@@ -299,6 +305,7 @@ No red gate moves a band, a size, a law or a seed.
 
 About half the attempts of `spread1` are refused, because a fold's treatment `GLM` separates when a level is that rare. The
 refusal reads treatments and histories only, so it does not touch the noise. `attempts.csv` publishes it.
+The metrics publish, for each gated thin cell, the share of fits with a `K_e` below 3.8 and the smallest `K_e`. The support row quotes them.
 
 **Cost.** 370,000 fits at about 0.12 seconds, so 12 to 13 CPU-hours, and up to 2 more for refused attempts: about 4 hours on one 4-core cloud runner. No
 Google Cloud. Checkpoints go to plans `claude/x318-clustered-thin-ckpt`, results to cleverly-tmle
