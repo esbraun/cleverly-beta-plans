@@ -1,13 +1,18 @@
 # X288
 ## Current state
 
-- State. repeat review clean, verification running. Claim #2199 and reviewed plan #2202 merged.
-- Branches. Library `codex/x288-family` @ 64f8af7b961.
-- Open PRs. None in the library.
-- Running jobs. GCP Spot VM. Five expansions incorrectly supported at 932f116cd30, all five corrected at 109c1d350d5. Two slow runtime checks passed. Notebook outputs pushed at 0354cad8d76. Rerunning MSM after removing repeated text. Targeted pytest in progress. No study or local queue.
+- State. library PR #1296 under CI. Claim #2199 and reviewed plan #2202 merged.
+- Branches. Library `codex/x288-family` @ 55c38b040a5.
+- Open PRs. Library #1296 mergeable, CI pending.
+- Running jobs. GitHub PR CI only. GCP VM deleted and verified zero matching instances, disks and artifact prefixes. No local queue.
 - Open decisions. None for Eric. No study inputs or estimates change.
-- Next step. Check targeted failures, MSM output and provenance, then final docs impact.
+- Next step. Check every head job and merge when green. Verify main and close X288.
 
-Use test-only commit 932f116cd30 for the red witness in test_binary_band_family.py.
-Regenerate interventions and msm-projections via scripts/execute_notebook.py after
-the summary change on GCP, then verify their saved outputs and slow runtime checks.
+Five expanded-family cases failed as expected at 932f116cd30 and passed at 109c1d350d5.
+The 13-module GCP run had 5,950 passes and two failures. Both resolved. The filter test now
+patches the module directly. Restoring canonical row files let the band-scale identity pass.
+After the note fix the weighted test now requires all distinct detail and exactly one opening
+removed. All 3,876 tests across the three affected modules passed at 55c38b040a5.
+Both notebooks regenerated and both slow runtime checks passed, including the refreshed MSM
+rerun. Ruff, mypy, prose, nox docs and final docs impact passed. See the three implementation
+reviews and review-docs.md. No study results changed.
