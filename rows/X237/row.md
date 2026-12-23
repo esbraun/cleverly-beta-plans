@@ -3,8 +3,8 @@ order: 220
 priority: S1
 title: [Protect in-sample ATE inference with many covariates](scope.md)
 status: S1 EFA-054 fix confirmed; Part A of [plan](plan.md) rev 6 done, its study passed; cleverly-tmle #1280 merges in a batch PR
-owner: Claude project thread "Implement wide-data ATE interval labels [X237]"
-next: Part B, longitudinal in-sample fits, plan phase ([progress](progress.md)).
+owner: Claude project threads "Implement wide-data ATE interval labels [X237]" (Part A, until it merges) and "Limit wide-data longitudinal intervals [X237]" (Part B)
+next: Part B, longitudinal in-sample fits: plan phase under way since 2026-12-23 ([progress](progress.md)).
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: Part B, longitudinal in-sample fits, plan phase ([progress](progress.md)).
 - 2026-12-22: Eric chose 1 column per 50 units (.02) on the decision card "How wide may an in-sample fit be and still read 'supported'?". Plan rev 6 stands.
 - 2026-12-22: Part A's code and tests are on cleverly-tmle branch `claude/project-thread-ci8r2m`. No docs, study or PR yet.
 - 2026-12-23: the study `in-sample-design-width` passed all 73 gated cells and 3 primary tests. Registered, and the final review's findings are fixed.
+- 2026-12-23: Part B claimed by the thread "Limit wide-data longitudinal intervals [X237]"; plan phase.
