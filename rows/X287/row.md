@@ -4,7 +4,7 @@ priority: S1
 title: [Check the target of percentile bootstrap support](scope.md)
 status: S1 EFA-104 fix, implementation reviewed, docs reviewed, GCP green, cleverly-tmle #1286 in CI
 owner: Codex X287
-next: Merge #1286 on green checks for `audit/x287` @ 9a8e882c81d and verify main.
+next: Merge #1286 on green checks for `audit/x287` @ de3bc7aa1c19 and verify main.
 ---
 
 ## Log
