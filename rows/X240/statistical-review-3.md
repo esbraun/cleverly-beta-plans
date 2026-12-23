@@ -21,3 +21,9 @@ Review used small summaries and declarations. Draw-level identity is inherited f
 Fresh review verified the ratios, policy wording, tests and merge against
 ac229ecbc. It flagged a stale inference reference to the prior study, which
 needs a correction instead of a waiver.
+
+At f5c4719c8 the inference page distinguishes the earlier X151-F5 reading
+from the current case-control records. The ledger introduction counts all
+nine X315 rows. Fresh re-review checked the current summaries, all nine
+entries, control scope, generated blocks and paragraph lengths. No findings.
+The inference waiver was removed. Docs impact passed on the sync branch.
