@@ -1,5 +1,5 @@
 # X188 Correct the E-value decision rule
-Rev 4, 2026-12-23
+Rev 5, 2026-12-23
 
 Library anchors are at cleverly-tmle `ac229ecb` (main on 2026-12-23), under `src/cleverly/` unless a
 path says otherwise. Write E for an E-value, RR for the risk ratio it was computed from (folded
@@ -176,8 +176,9 @@ Prose changes, only where the trade-off is missing or a decision rule repeats th
   with both", plus a short clause that one weaker link needs a stronger other, with as many words
   trimmed from the same cell.
 - `discharge-to-readmission`, after the E-value cell: the same for 2.15. Its worked factor, 2 and 2,
-  is right (B = 1.33, below 1/0.714 = 1.40 and above 1/0.784 = 1.28) and stays. This notebook prints
-  no reading, so only its markdown changes. In its conclusion (cell 35), "a risk
+  has the right size (B = 1.33, below 1/0.714 = 1.40 and above 1/0.784 = 1.28) but the wrong
+  direction: a cause of readmission explains a protective effect only when it is rarer among offered
+  patients, so "twice as common" becomes "half as common". This notebook prints no reading, so only its markdown changes. In its conclusion (cell 35), "a risk
   ratio of 2.15 with both" becomes "equal risk ratios of 2.15 with both".
 - `population-impact`, cell 56: "1.40 in each of four links" gains "if all four were equal" and the
   trade-off. In the conclusion (cell 37), "a hidden factor with a risk ratio of 1.40 in
@@ -191,7 +192,8 @@ them. Counts from `measure()` in `scripts/render_for_reader_review.py`: `dischar
 1,999 now and with the edit; `population-impact` 2,000 now, 1,997 with it; `separable-effects` 1,998
 now, and at most 2,000 after its trim. Measure again after merging main.
 
-`exact-event-times`, `point-treatment-tmle`, `randomized-pilot`, `survey-nonresponse` and the E-value
+`exact-event-times`, cell 25, asks about a pair of links, not about one tied to both "as strongly as
+that". `point-treatment-tmle`, `randomized-pilot`, `survey-nonresponse` and the E-value
 cell of `population-impact` (50) already state the trade-off, and `plots` draws it.
 
 ## 5. Tests
