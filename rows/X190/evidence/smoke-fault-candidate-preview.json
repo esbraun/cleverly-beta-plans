@@ -1,0 +1,265 @@
+{
+ "job": {
+  "name": "smoke-fault-candidate-preview",
+  "revision": "candidate",
+  "mode": "preview",
+  "n": 2000,
+  "planted": true,
+  "reps": 2,
+  "reference": "smoke-fault-base-default"
+ },
+ "pins": {
+  "base": "6a08da3dad963ac066f1ece5abcb7a0e8b53be9c",
+  "candidate": "854900158a17539bb84bbca8910a3e4f5932b497",
+  "driver": "c498ec208d68dd4ae3798282acec352d21ae5c42d4a4702e9e989ac9efe6e930"
+ },
+ "rows": [
+  {
+   "index": 0,
+   "phases": {
+    "fit": {
+     "fits": {
+      "Q": [
+       1000,
+       1000
+      ],
+      "G": [
+       1000,
+       1000
+      ]
+     },
+     "calls": [],
+     "seconds": 0.15229863700000124,
+     "redraw": 0,
+     "remaining": 0.15229863700000124,
+     "rss_start": 268795904,
+     "rss_end": 287600640,
+     "rss_peak": 287600640,
+     "samples": 4
+    },
+    "preview": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [],
+     "seconds": 0.007997627000008833,
+     "redraw": 0,
+     "remaining": 0.007997627000008833,
+     "rss_start": 287600640,
+     "rss_end": 287600640,
+     "rss_peak": 287600640,
+     "samples": 2
+    }
+   },
+   "reports": {},
+   "preview": {
+    "n": 2000,
+    "adjustment_width": 100,
+    "operation": "diagnostics.nuisance_models",
+    "available": true,
+    "reason": null,
+    "members": [
+     [
+      "propensity[0]",
+      2000
+     ],
+     [
+      "propensity[1]",
+      2000
+     ]
+    ],
+    "family_size": 3,
+    "reference": "redraw",
+    "draws_per_member": 2000,
+    "work_rows": 4000,
+    "unit": "indicator_draws",
+    "per_reading": 8000000,
+    "may_fit_augmentation": false,
+    "skip_call": "result.assess(include_redraws=False)",
+    "validation_cached": false,
+    "diagnostics_cached": false,
+    "nuisance_cached": false,
+    "cache_budget_bytes": null,
+    "reuse": "cold",
+    "per_assessment_upper_bound": 8000000
+   },
+   "ate": 0.5151306305864695,
+   "pools": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.34.106.0",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openmp",
+     "version": null,
+     "num_threads": 1
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "phases": {
+    "fit": {
+     "fits": {
+      "Q": [
+       1000,
+       1000
+      ],
+      "G": [
+       1000,
+       1000
+      ]
+     },
+     "calls": [],
+     "seconds": 0.0338277689999984,
+     "redraw": 0,
+     "remaining": 0.0338277689999984,
+     "rss_start": 290725888,
+     "rss_end": 290725888,
+     "rss_peak": 290725888,
+     "samples": 3
+    },
+    "preview": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [],
+     "seconds": 0.0038965730000199983,
+     "redraw": 0,
+     "remaining": 0.0038965730000199983,
+     "rss_start": 290725888,
+     "rss_end": 290725888,
+     "rss_peak": 290725888,
+     "samples": 2
+    }
+   },
+   "reports": {},
+   "preview": {
+    "n": 2000,
+    "adjustment_width": 100,
+    "operation": "diagnostics.nuisance_models",
+    "available": true,
+    "reason": null,
+    "members": [
+     [
+      "propensity[0]",
+      2000
+     ],
+     [
+      "propensity[1]",
+      2000
+     ]
+    ],
+    "family_size": 3,
+    "reference": "redraw",
+    "draws_per_member": 2000,
+    "work_rows": 4000,
+    "unit": "indicator_draws",
+    "per_reading": 8000000,
+    "may_fit_augmentation": false,
+    "skip_call": "result.assess(include_redraws=False)",
+    "validation_cached": false,
+    "diagnostics_cached": false,
+    "nuisance_cached": false,
+    "cache_budget_bytes": null,
+    "reuse": "cold",
+    "per_assessment_upper_bound": 8000000
+   },
+   "ate": 0.5151306305864695,
+   "pools": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.34.106.0",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openmp",
+     "version": null,
+     "num_threads": 1
+    }
+   ]
+  }
+ ],
+ "environment": {
+  "python": "3.13.18",
+  "arch": "x86_64",
+  "system": "Linux",
+  "cpus": 8,
+  "usable": 8,
+  "ram": 33664745472,
+  "limits": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "BLIS_NUM_THREADS": "1"
+  },
+  "pools": [
+   {
+    "internal_api": "openblas",
+    "version": "0.3.34.106.0",
+    "num_threads": 1
+   },
+   {
+    "internal_api": "openblas",
+    "version": "0.3.31.dev",
+    "num_threads": 1
+   },
+   {
+    "internal_api": "openmp",
+    "version": null,
+    "num_threads": 1
+   }
+  ],
+  "packages": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "threadpoolctl": "3.8.0",
+   "psutil": "7.2.2",
+   "joblib": "1.6.0"
+  }
+ },
+ "treated": 1008,
+ "summary": {
+  "cold": {
+   "fit_seconds": 0.15229863700000124,
+   "fit_redraw": 0,
+   "fit_remaining": 0.15229863700000124,
+   "fit_rss_start": 268795904,
+   "fit_rss_peak": 287600640,
+   "preview_seconds": 0.007997627000008833,
+   "preview_redraw": 0,
+   "preview_remaining": 0.007997627000008833,
+   "preview_rss_start": 287600640,
+   "preview_rss_peak": 287600640
+  },
+  "warm_median": {
+   "fit_seconds": 0.0338277689999984,
+   "fit_redraw": 0,
+   "fit_remaining": 0.0338277689999984,
+   "fit_rss_start": 290725888,
+   "fit_rss_peak": 290725888,
+   "preview_seconds": 0.0038965730000199983,
+   "preview_redraw": 0,
+   "preview_remaining": 0.0038965730000199983,
+   "preview_rss_start": 290725888,
+   "preview_rss_peak": 290725888
+  }
+ }
+}
