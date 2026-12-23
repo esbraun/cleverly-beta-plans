@@ -1,6 +1,6 @@
 # X187 part B plan: centre each clustered variance on its own estimate's mass
 
-Rev 3, 2026-12-23
+Rev 4, 2026-12-23
 
 Code is cited at cleverly-tmle main `0ebd1067c`. Part A (labels, #1272) is merged; its plan is in git
 history. Probes: [strata_probe.py](probes/part-b/strata_probe.py), [witnesses.py](probes/part-b/witnesses.py).
@@ -20,7 +20,7 @@ cited there). The code passes the wrong `c_i`, or the wrong number of clusters, 
 | B4 | the same stratum estimates | the clusters with a row in the stratum, `m_s` | `(m-1)/m` over every cluster of the data |
 | B5 | `contrast()`, `ratio()` and other derived estimates whose inputs have different masses | each input's own | the first input's mass for all (`_shared_centring`, `inference/results.py:796`) |
 | B6 | the sensitivity limits of B1 to B4 estimates and of the two-arm ATT and ATC | the estimate's | the fit's weights, always (`VarianceOperator`, `inference/replicate.py:1257`, read at `sensitivity/omitted_variable.py:3756` and `sensitivity/marginal.py:1820`) |
-| B7 | three readers that recompute a clustered variance or band after the stamp: the targeted MNAR tilt (`sensitivity/_tilt_targeting.py:739`, `:762`), the projection curve's band (`effect_curves.py:640-692`), and `AdaptiveIPTW`'s table of forms (`with_error`, `estimators/iptw.py:2067`) | the estimate's | one per row, always |
+| B7 | four readers that recompute a clustered variance or band after the stamp: the targeted MNAR tilt (`sensitivity/_tilt_targeting.py:739`, `:762`), the projection curve's band (`effect_curves.py:640-692`), `AdaptiveIPTW`'s table of forms (`with_error`, `estimators/iptw.py:2067`), and `check_model()` of a structural nested mean fit (`longitudinal/structural.py:1186-1188`, `:4344`, `:4354`) | the estimate's | one per row, always |
 
 B2 answers the question progress.md left open: the gap is not special to the ATT. The effective count,
 the inflation `I` and the df already read the stratum's rows and `m_s` clusters
@@ -37,19 +37,21 @@ are (.139690, .366832) against its interval (.139970, .366552). With B2 alone, e
 
 B7 is wrong today too. On a 60-cluster witness the clustered ATT's SE is .039231 in the report and .039307
 under a tilt of 1e-9; a weighted clustered ATE reads .035984 and .035899. A stratum projection band would
-stay 0.6% short after B2, because the SE rises and the critical value falls by the same factor.
+stay 0.6% short after B2, because the SE rises and the critical value falls by the same factor. On a weighted 60-cluster
+witness the `check_model` SEs are 0.7% to 0.8% short (.019208 against .019363).
 
 ## 1. Scope
 
 **Ships.** B1 to B4, B6 and B7 for every clustered point fit whose variance is the centred curve variance, and
 B5 for every derived estimate.
 
-**Unchanged**, except through B7 and the repeated weighted case of section 3. Marginal estimates of two-arm fits with `conditional_form="arm_mean"`; the ATC of any
+**Unchanged**, except through B7 and the repeated fits of section 3. Marginal estimates of two-arm fits with `conditional_form="arm_mean"`; the ATC of any
 marginal arm-mean fit; unclustered fits; fold-evaluated and replicate variances; floors, support rules
 and the t reference's formula. Clustered fold-evaluated fits refuse strata already.
 An estimate whose status withholds its interval keeps the diagnostic SE it was built with, as today: the
 stamp skips it, and every estimate derived from it is withheld too. The variance of the plug-in `nu^2`
 (`omitted_variable.py:2140`) keeps the weights: it is a guard on a correction, not an interval.
+`check_model`'s Satterthwaite df keeps its de-meaned term scale, as its docstring states.
 
 **Refused.** Nothing new.
 
@@ -114,19 +116,22 @@ families were not probed; the masses are design quantities, so their SE ratios h
 
 Three-arm witness (60 unequal clusters): the marginal ATT SEs move by under 0.1%, the stratum ones by 1.5% to 3.1%.
 
-**Repeated weighted fits.** `median_estimates` drops the mass today, so the `t` band of a weighted clustered
-fit with `repeats` above 1 reads row mass, with or without strata and in longitudinal fits too. Carrying the
-mass moves its `nu_j` slightly (44.99 to 44.86 on the reviewer's witness). Intervals do not move.
+**Repeated fits.** `median_estimates` drops every mass today. On a clustered fit with `repeats` above 1, each
+estimate whose draws carry a mass (any estimate of a weighted fit, longitudinal ones included, and the ATT and
+ATC of an unweighted one) therefore reads row mass in two places. Carrying the mass moves the `t` band's `nu_j`
+(ATT 12.91 to 13.05 on the reviewer's witness) and the correlation behind the adjusted p-values of
+`rank_exposures(adjustment="max_t")` (-.218372 to -.218256). Intervals do not move.
 
 **Longitudinal code.** `influence_variance`, `influence_covariance` and `band_scores` are shared. An
 unweighted longitudinal curve has mass 1 on every row, so `m` is every cluster and the result is the same
 to the last bit. A weighted one moves in two cases: a whole cluster has weight 0 (B4), or a contrast mixes an estimate with
 a node record, whose mass is one per row by the stated convention, with one that reads the weights (B5;
-.038192 to .038177 on the reviewer's witness). Its repeated `t` band is the case above. A
+.038192 to .038177 on the reviewer's witness). Its repeated `t` band is the case above,
+and `check_model` moves on a weighted clustered fit (B7). A
 weighted longitudinal fit is otherwise the same to the last bit.
 
 **X54 S-l2 and S-l3: not touched.** At `claude/x54-l23-code` @ `d402d96f` neither study passes weights or
-strata, both fit with `simultaneous=False`, and neither calls `contrast()` or `ratio()`. Their numbers are
+strata, both fit with `simultaneous=False`, and neither calls `contrast()`, `ratio()` or `check_model()`. Their numbers are
 bit-identical, so their runs do not wait for this part.
 
 ## 4. Registered studies
@@ -140,12 +145,13 @@ bit-identical, so their runs do not wait for this part.
 | `cluster_mass_concentration`, `few_cluster_confirm`, `few_cluster_arm_means`, `few_cluster_floor_*`, `few_cluster_adaptive_learners`, `clustered_in_sample_tmle`, `clustered_unequal_cvtmle` | none. Two arms, no strata | unaffected |
 | stratified studies (`tmle3_stratified*`, `drtmle_stratified`, `stratified_drtmle_foldwise`, `fold_evaluated_strata`, `learned_rule_strata`, the C-TMLE strata study) | none. No clusters | unaffected |
 | omitted-variable and marginal-bound studies | none. None passes `id=` (B6) | unaffected |
+| structural nested mean studies (`structural_nested_mean_*`, `snmm_*`) | none. The one clustered setup (`S2C`) is unweighted, so its mass is one per row either way (B7) | unaffected |
 | MNAR tilt studies (`missingness_tilt_*`) | none. The study declares clusters as not covered (B7) | unaffected |
 | replicate-weight studies | none. The replicate variance replaces the clustered one | unaffected |
 
 No study is rerun by this part. The S-l1 rerun waits for X313, so part B merges first and that rerun
 measures it; X313's width projection must count the 1% to 4% that whole-cluster strata gain. The implementer
-reruns the scan (clusters with strata, three-arm ATT, known score, contrasts, weight-0 clusters, and the B7 readers with clusters) over
+reruns the scan (clusters with strata, three-arm ATT, known score, contrasts, weight-0 clusters, the B7 readers with clusters, and repeated clustered fits) over
 `tests/studies` and puts the table in the PR body.
 
 ## 5. Code
@@ -162,7 +168,8 @@ reruns the scan (clusters with strata, three-arm ATT, known score, contrasts, we
 | `inference/replicate.py:1223-1300`, `sensitivity/omitted_variable.py:3729`, `:3874`, `sensitivity/marginal.py:1780-1821` | `VarianceOperator.variance` and `covariance` take `centring=`, default the weights. The omitted-variable limits pass the bounded estimate's stored mass. The marginal bound accepts targets the fit did not report, so it builds the mass from the target's stratum and arm, with the function `_conditional_centring` uses. It refuses multi-arm and known-score ATTs already |
 | `sensitivity/_tilt_targeting.py:739`, `:762` | pass the reported estimate's mass; the two arms take the parent's |
 | `effect_curves.py:640-692`, `estimators/base.py:1825-1862` | `ProjectionCurve` and `ProjectionDraw` store the coefficients' mass, one per curve, and the critical value reads it |
-| `estimators/iptw.py:2067` | pass the weights of a weighted fit |
+| `estimators/iptw.py:2067` | the table reads the mass the report reads: the weights where the status supplies inference, one per row where it is withheld (an estimated mechanism). `_record` runs before `_inference_status`, so the table is built after the status |
+| `longitudinal/structural.py:1172`, `:4338-4358` | `_split_covariance` takes `centring=`, and `check_model` passes the weights of a weighted fit to all five calls. #1277 edits this file; merge main first |
 | `plotting/_diagnostics.py:1802` | `_variance_gap` tries the estimate's own mass and terms first. Today a clustered ATT gets a false "not this curve's variance" note |
 
 X238 (#1269) adds an argument beside the `ClusterReference` call and does not change these functions.
@@ -188,7 +195,7 @@ New module `tests/unit/test_cluster_centring.py`; unequal clusters, treated shar
    strata have covariance exactly 0.
 7. **Bands.** A member's scores have sum of squares `(m-1)/m` times `n^2` its variance before the
    multiplier. A derived member's scores are the gradient combination of its inputs' scores. With
-   `repeats=3` and strata the t band's `nu_j` reads the stratum's mass.
+   `repeats=3` the t band's `nu_j` reads the stratum's mass, and the arm's for an unweighted ATT.
 8. **Bit identity.** The test holds a copy of today's three formulas. On random curves and on the stored
    curves of two-arm, stacked, longitudinal and MSM fits, with `None` and weight masses, equal and unequal
    clusters, all of them read, the new functions return exactly equal numbers. No fitted number is frozen.
@@ -197,17 +204,28 @@ New module `tests/unit/test_cluster_centring.py`; unequal clusters, treated shar
 11. **Sensitivity limits.** The omitted-variable limits at zero strength equal the interval of a clustered ATT,
     also with `repeats=3`. For the marginal bound, `lower_std_error**2 / multiplier` equals
     `influence_variance` of the end's curve (`_target_ends`) at the mass built from the user's columns, for a
-    stratum ATE reported and not reported, a stratum ratio and a two-arm ATT. Dropping `centring=` fails each.
+    stratum ATE reported and not reported, a stratum ratio and a two-arm ATT, at a relative tolerance of 1e-10 (the ATT gap is only 2e-4). Dropping `centring=` fails each.
 12. **B7.** A tilt of 1e-9 gives the reported SE for a clustered ATT and a weighted clustered ATE. The
     projection band's critical value is `multiplier_critical_value` at the stratum's mass and differs at row
-    mass. The weighted clustered IPTW forms read the weights. Each fails today.
+    mass. The IPTW table's row of the reported form equals the
+    report's `plugin_std_error` before the leverage factor, for a declared and for an estimated mechanism.
+    On a weighted clustered fit a one-split `check_model` covariance equals `influence_covariance` of the
+    difference curves at the weights. Each fails today, except the IPTW estimated case, which fails when the
+    weights are passed without reading the status.
 13. **Chained maps.** A contrast whose input is a `ratio()` of two strata, and one whose input carries a
     transform, equal the direct contrast in variance and in band scores. Omitting the factor on either
     stored vector fails.
-14. **No unlisted reader.** An AST scan of `src/cleverly` lists every call of `make_estimate`,
-    `influence_variance`, `influence_covariance`, `multiplier_critical_value` and `VarianceOperator.variance` that
-    passes a cluster and no centring. Each must be in a table that says it is stamped later, or centred on one
-    per row, with the reason. A new or a stale entry fails.
+14. **No unlisted reader.** An AST scan of `src/cleverly` reports:
+    - each call of `make_estimate`, `influence_variance`, `influence_covariance`, `band_scores` and
+      `multiplier_critical_value` that passes a cluster, by keyword or position, and no centring;
+    - each `variance` or `covariance` call on a `variance_operator(...)` result without `centring=`;
+    - each direct `ParameterEstimate(...)` that sets `n_clusters` and no `centring`;
+    - each of these calls that hides its arguments behind `**`.
+
+    Every hit needs an entry with one of three reasons: stamped later (naming the stamp), clusters refused
+    (naming the refusal), or a default mass, with why it is right on a **weighted** fit. "One per row" alone is no
+    reason. A new or a stale entry fails. Controls: the scan must report a source string that drops
+    `centring=` from an operator call, one with a positional cluster, and one with a bare `ParameterEstimate`.
 
 **Changed expectation.** `test_it_is_the_brute_force_jackknife[True-...]` draws clusters with no treated row
 and a zero curve, and its reference counts them in `J`. The reference counts the read clusters instead,
@@ -226,7 +244,7 @@ plots read the estimate's interval. The diagnostics note changes (test 10). `clu
 ## 8. Docs
 
 `inference.md`: "Unequal cluster sizes" (the per-target mass, the domain-convention paragraph), the path
-table's strata row, and the derived-estimate row, which also says that a contrast's leverage factor is its own.
+table's strata row, `structural-dynamic-effects.md` (`check_model`), and the derived-estimate row, which also says that a contrast's leverage factor is its own.
 The `smooth_contrast` docstring says the same. The S-l1 page's rerun note and `reruns-pending.md`.
 Docstrings of the functions above. Release notes of the next version: which SEs move and in which
 direction. Then what `python -m tests.docs_impact` lists.

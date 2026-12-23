@@ -2,7 +2,7 @@
 order: 170
 priority: S2
 title: [Make clustered point inference invariant to arm labels](scope.md)
-status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B claimed 2026-12-23, [plan](plan.md) rev 3 in review
+status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B claimed 2026-12-23, [plan](plan.md) rev 4 in review
 owner: Claude thread "Correct clustered ATT standard errors [X187]"
 next: Review the part B plan and fix its findings, then implement.
 fix: S2.1 | X187 | EFA-003 part B · Centre clustered stratum and three-arm ATT and ATC on their own arm | reviewed plan and merge | none
@@ -18,3 +18,4 @@ fix: S2.1 | X187 | EFA-003 part B · Centre clustered stratum and three-arm ATT 
 - 2026-12-23: part B claimed. The gap covers every clustered stratum estimate, not only the ATT and ATC, and also the known-score ATT and mixed contrasts. No study reruns for it, and X54 S-l2 and S-l3 do not move.
 - 2026-12-23: [plan review b1](plan-review-b1.md): 1 blocker, 4 majors, 6 minors, all adopted in rev 2.
 - 2026-12-23: [plan review b2](plan-review-b2.md): 3 majors, 3 minors, all adopted in rev 3.
+- 2026-12-23: [plan review b3](plan-review-b3.md): 2 majors, 2 minors, all adopted in rev 4.
