@@ -7,7 +7,7 @@
 - Open PRs: none. [Draft body](pr-body.md). It waits its turn in the merge order (after #1282).
 - Running jobs: none. No study runs.
 - Open decisions: none.
-- Next step: merge `main` in, open the PR in its turn, and merge it on green.
+- Next step: the batch PR takes this branch in (coordinator, 2026-12-23). Open an own PR only if it leaves X320 out. Then close the row.
 - Departures from the plan:
   - Section 3.5 says blip features are empty for intercept blips. Each node's features always hold the intercept, so the code
     tests that no feature has a factor.
