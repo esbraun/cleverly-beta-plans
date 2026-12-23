@@ -2,9 +2,9 @@
 order: 171
 priority: S2
 title: [Correct the E-value decision rule](scope.md)
-status: S2 EFA-004 confirmed on main; plan reviewed clean, implementation reviewed clean, waiting for its turn to open the PR
+status: done, merged in cleverly-tmle PR 1290
 owner: thread "Reword E-value explanations [X188]"
-next: Merge cleverly-tmle PR 1290 once CI is green and close the row ([progress.md](progress.md)).
+next: none; cleverly-tmle PR 1290 merged as `c7f4de51`.
 fix: S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance checks](scope.md#acceptance-criteria) and merge | none
 ---
 
@@ -19,3 +19,4 @@ fix: S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance ch
 - 2026-12-23: implemented on `claude/project-thread-zgv9ym`. The review found 1 major, 3 minors and 3 nits, all fixed; the repeat found nothing. Plan rev 5 corrects the direction of one worked factor.
 - 2026-12-23: main and the batch merged into the branch, and six notebooks re-executed. No number moved.
 - 2026-12-23: cleverly-tmle PR 1290 opened.
+- 2026-12-23: PR 1290 merged as `c7f4de51`, CI green. Its one CI fix: a Markdown link inside a test string failed the link checker.
