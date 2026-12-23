@@ -12,6 +12,10 @@ A 12-row reproduction on the base revision raised a pipeline argument error for 
 
 The `full-ci` label requests the dependency matrix because scikit-learn metadata requests, cloning and cross-validation scoring can vary across dependency releases.
 
+## Shared test changes
+
+The first full CI run exposed three failures in the known sample-law and replicate-weight checks. The test counters hid the original classifiers' named weight argument. The counting wrappers in `_planned_fits_support.py` and `test_planned_fits_refit.py` now preserve each wrapped signature with `functools.wraps`. The same three tests failed before this change and passed afterward. Their assertions, expected counts and production weight requirements are unchanged.
+
 ## Docs
 
 Updated the nuisance learner reference, the point-treatment TMLE weight discussion and the methods and learners guide, including a screened nested pipeline example.
@@ -21,7 +25,7 @@ Docs-waiver: docs/user-guide/run-time-and-memory.md: Passing the routing setting
 
 ## Checks
 
-GCP ran the 12 targeted modules at `5e81771c724` with 1,909 passes, including treatment and parallel routing, learner helpers, ensemble refits, known mechanisms, C-TMLE argument checks, sweep coverage and the plot result matrix. After mypy flagged an optional method, the final head retained the original exception boundary and added two descriptor cases. All 26 focused checks passed at `fa4324426d4`. The docs build passed before the guard adjustment. The final prose report identified no new findings on the edited pages.
+GCP ran the 12 targeted modules at `5e81771c724` with 1,909 passes, including treatment and parallel routing, learner helpers, ensemble refits, known mechanisms, C-TMLE argument checks, sweep coverage and the plot result matrix. After mypy flagged an optional method, the routing helper retained the original exception boundary and added two descriptor cases. All 26 focused checks passed at `fa4324426d4`. The docs build passed before the guard adjustment. The final prose report identified no new findings on the edited pages.
 
 The full suite and package checks run in CI. This fix changes no registered artifacts or roadmap items.
 
