@@ -1,0 +1,5 @@
+fit,replicates,cpu_seconds,design,sizes,clusters
+ltmle_cross_fitted_estimated,8000,4176.353181233966,k2_l2_censored_competing,equal40,13
+ltmle_cross_fitted_known,8000,3915.270995756917,k2_l2_censored_competing,equal40,13
+ltmle_in_sample_estimated,8000,2009.4501878559968,k2_l2_censored_competing,equal40,13
+ltmle_in_sample_known,8000,1949.908882733035,k2_l2_censored_competing,equal40,13
