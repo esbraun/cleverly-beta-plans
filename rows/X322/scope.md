@@ -11,7 +11,8 @@ calibration study, fitted no weights. `FitConfiguration.weighted` records the we
 the point, band and omitted-variable rows leave the scope's `weighted` axis unset, so it covers every value. No
 statement is made about the rule's real error rate on weighted fits.
 
-X320 restricts the longitudinal rows and the E-value row for survival fits. This row owns the rest.
+The band row LJ1 has the same gap for weights and for other regimens (`rows/X320/plan-review.md`, finding 9): its scope
+names neither. X320 restricts the longitudinal rows and the E-value row for survival fits. This row owns the rest.
 
 ## First step
 
@@ -22,5 +23,6 @@ weights. Check whether a decision to cover weighted fits is recorded anywhere.
 
 - A row covers weighted fits only if a passing cell ran them. Other weighted fits keep their numbers, with no verdict
   and the weights named as the reason.
+- LJ1 and PJ1 cover only the policies their cells ran, unless an exact argument covers more.
 - The containment check fails a row that leaves the axis unset.
 - Unweighted controls keep their verdicts. Coordinate the band rows with X264.
