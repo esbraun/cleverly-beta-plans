@@ -2,9 +2,9 @@
 
 ## Current state
 
-The [reviewed plan](plan.md) restricts evidence to measured differences after leverage. [Review](plan-review.md) and [repeat](plan-review-2.md) are complete. Claim merged in plans #2091.
+The [reviewed plan](plan.md) landed in #2093. Implementation is underway. The registry matches native targets, with correction and sweep integration still to finish.
 
-- Plans `audit/x273` @ ca75b76ce6cc. Library `audit/x273` starts at bdeda566241. No library PR. Library issue #1268 has a fix in #1271.
-- No jobs or open decisions. No studies needed for attribution alone.
-- Scratch: none.
-- Next, implement sections 3 and 4. Check mixed binary families and finalization on fitted and swept results. Coordinate shared support files with X271.
+- Plans `audit/x273` @ 9aa95c2f0ab5. Library `audit/x273` @ d970b9cd18a includes reader docs and shared registry checks. No library PR. Check library #1268 and #1271 before opening one.
+- No validation jobs launched. Shared GCP slots were full at last check. No studies or open decisions.
+- Scratch: efa-orch-dec22p and efa-x273t worktrees.
+- Next, finish the leverage and sweep paths and discriminating tests. Validate on GCP with the study inputs available. Check X271 overlap before the implementation review.
