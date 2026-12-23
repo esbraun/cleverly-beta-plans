@@ -4,11 +4,11 @@
 
 - State: PJ1 and LJ1 fixed. The [repeat review](implementation-review-2.md), [claim review](claim-review.md), targeted GCP checks and [docs review](pr-body.md) passed. No waivers.
 - Branches: library `audit/x264` @ a909f8bff3d and plans `audit/x264-results` @ 6b49a1a42a16 for fixed reports.
-- PRs: Library [#1284](https://github.com/esbraun/cleverly-tmle/pull/1284) open, full CI 51270162315 at a909f8bff3d. Plans #2080, #2085, #2099, #2119, #2124 #2125 and #2150 merged.
+- PRs: Library [#1284](https://github.com/esbraun/cleverly-tmle/pull/1284) merged as 3c03a639b12 after full CI 51270162315 passed at a909f8bff3d. Plans #2080, #2085, #2099, #2119, #2124 #2125, #2150 and #2160 merged.
 - Running jobs: GitHub Actions only. Deletion of both GCP workers and their disks verified. No registered study changed.
 - Scratch: Projects/efa-22p and Projects/efa-22t worktrees, ~/x264-trace and ~/x264-check.
 - Open decisions: None.
-- Next step: Check every job at the pinned head, merge once green, check the main push and archive.
+- Next step: Check push run 51302178156 on the merge, then archive with #1284.
 
 ## Verification at 75fbf84b9e6
 
