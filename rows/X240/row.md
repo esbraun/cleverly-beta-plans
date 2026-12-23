@@ -2,9 +2,9 @@
 order: 223
 priority: S1
 title: [Restrict case-control ratio support by reported target](scope.md)
-status: S1 EFA-057 verification
+status: S1 EFA-057 PR #1275 CI
 owner: audit/x240
-next: Finish the GCP evidence checks, verify cleanup and main health.
+next: Verify the PR head and all jobs, then merge and check main.
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: Finish the GCP evidence checks, verify cleanup and main health.
 - 2026-12-22: Plans #2087 merged. Implementation review clear. Corrected two statistical claims at 311c6a928.
 - 2026-12-22: Repeat claims and learner guidance reviews clear. Docs impact passed on e2600091b.
 - 2026-12-22: Six regression witnesses fail on the baseline. Focused checks clear after test fixes. Broader verification running.
+- 2026-12-23: Merged #1263 into the branch. GCP integration green, VM and disk removed. Opened library #1275 at 67cde0106.
