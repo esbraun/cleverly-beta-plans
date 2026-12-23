@@ -49,12 +49,14 @@ def rules(x):
     share = v / v.sum() if v.sum() > 0 else np.ones(len(v)) / len(v)
     m_u = 1 + (share * (np.clip(1 / np.maximum(e, 1e-12), 1, 2) - 1)).sum()
     # the factor on the arms' own share of the base variance (rev 3), not on the plug-in part
-    own = np.array([quad(R) for R in Rs]); m_r = 1 + (own * (np.clip(1 / np.maximum(e, 1e-12), 1, 2) - 1)).sum() / max(quad(S), 1e-300)
+    own = np.array([quad(R) for R in Rs]); m = np.clip(1 / np.maximum(e, 1e-12), 1, 2)
+    m_r = min(1 + (own * (m - 1)).sum() / max(quad(S), 1e-300), m.max())  # never above the largest arm factor (rev 4)
     lvl = v / np.maximum(hc, 0.5); t = s ** 2 / (s ** 2).sum()
     # the plug-in part: independent cluster totals of variance t, at the level its base variance reads
     Mt = M * t; vp = vq / max(np.trace(Mt), 1e-300)
-    A = sum(a * B for a, B in zip(lvl, MC)) + vp * Mt
-    exact = np.trace(A) ** 2 / max((A * A.T).sum(), 1e-300)  # the two-moment df of the reported form
+    W = [a * B for a, B in zip(lvl, MC)] + [vp * Mt]; N = np.append(m, 1.0)
+    # the two-moment df of the reported form: arm a's own block carries m_a, a cross block carries 1
+    exact = (N * [np.trace(a) for a in W]).sum() ** 2 / max(sum((N[i] ** 2 if i == j else 1) * (a * b.T).sum() for i, a in enumerate(W) for j, b in enumerate(W)), 1e-300)
     closed = bm(sum(a * q for a, (_, _, q, _) in zip(lvl, arms)) + vq * t)
     ref = math.inf if x["ref"] is None else float(x["ref"]); D = min(ref, max(x["label"] - 1, 1))
     minarm = min(bm(q) for _, _, q, _ in arms); b = x["base"]; mb = b * m_u

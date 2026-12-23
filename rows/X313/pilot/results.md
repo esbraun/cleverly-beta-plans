@@ -11,7 +11,8 @@ support a registered claim.
 | `read.py` | every candidate rule on the same saved fits |
 | `sizing.py`, `sizing.txt` | gate pass probabilities for the plan's rule and each control |
 | `cap.py`, `cap.txt` | other caps on the factor |
-| `att_floor.py` | the `site24` ATT below the floor, by count: SE, SD, bias and coverage |
+| `contrast.py`, `contrast.txt` | `att - ate`, whose inputs share rows: the sum of section 2 with and without its bound |
+| `att_floor.py`, `att_floor.txt` | the `site24` ATT below the floor, by count: SE, SD, bias and coverage |
 | `correlation.py`, `correlation.txt` | normal cluster totals with independent and with fully shared rows |
 | `table-study-laws.txt`, `table-wide.txt`, `table-fresh-laws.txt` | the readings |
 | `exact-check.txt` | the closed form of the level against the shipped base variance, by brute force |
@@ -25,7 +26,7 @@ cluster count of the arm, and today's floor is `c` = 2.
 | `base` | none | today's reference |
 | `U` | on the whole variance | today's reference |
 | `U+min` | on the whole variance | the smaller of the exact and the deciding-clusters df (revision 2 of the plan) |
-| `R` | on the arm's residual part | today's reference |
+| `R` | on the arm's residual part, never above the largest arm factor | today's reference |
 | `R+minarm` | as `R` | the smallest df over the arms |
 | `R+exact` | as `R` | the exact df alone |
 | `R+min` | as `R` | the smaller of the two (**the plan's rule**) |
@@ -35,7 +36,7 @@ cell differs by more than 1e-6 (a miss prints `AUDIT`).
 
 **Which draws chose the rule.** The form of the factor was chosen on laws of `few_cluster_point_estimands` and `sparse_arm_support`. Review 1 corrected the scale of the ATT, PAR and PAF residuals. The smaller of the two df was chosen on theory and
 `correlation.py`, before `siteu`, `fold15` and `insample14` were read. The factor moved to the residual part after review 2 read `site24`: that is where its `E` is derived, and `site24` showed the cost of doing
-otherwise. So no law of `fresh.py` is fresh for every choice. After that move 8,000 more fits each were drawn on `siteu` and `site24`, 4,000 on `fold15` and 2,000 on `site24k`, all counted in the tables. A cap of 3 or 5 was read then and rejected.
+otherwise. So no law of `fresh.py` is fresh for every choice. After that move 8,000 more fits each were drawn on `siteu` and `site24`, 4,000 on `fold15` and 2,000 on `site24k`, all counted in the tables. A cap of 3 or 5 was read then and rejected. Review 3 added the bound of the factor and the exact df of the reported form. No fitted estimate moved by more than 0.001 in coverage or 0.003 in SE over SD.
 The registered study draws everything again.
 
 A delete-one-cluster refit of the fluctuation was read in revision 1 and rejected. Its columns are in the table of commit `d7020ce6`.

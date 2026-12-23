@@ -1,6 +1,6 @@
 # X313 plan: price the leverage of a clustered arm once
 
-Rev 3, 2026-12-23
+Rev 4, 2026-12-23
 
 Code is cited at cleverly-tmle `fc29f27c`. `I` is `src/cleverly/inference/influence.py`, `C` is
 `src/cleverly/inference/cluster.py`, `L` is `src/cleverly/estimators/_arm_leverage.py` and `S` is
@@ -54,14 +54,15 @@ the estimates that take this factor. At 10 clusters the median SE ratio of a kin
 floors, every label, and every estimate without a derived count (learned rules, stochastic
 regimes, MSM coefficients, projections, `LTMLE`, the structural models). One status can change: `ratio()` after repeated splits is experimental today because its uncorrected interval differs from
 the registered ratio's (`_same_log_interval`, `base.py:172`). With item 5 the two agree, and it takes the registered ratio's own status, as it does on one split.
-The evidence is the registered ratio's: cell `T05.binary` of `repeated-crossfit-tmle` (`_support_rows.py:451`), because the two intervals are then the same numbers. A fit outside that cell stays experimental.
+The evidence is the registered ratio's, because the two intervals are then the same numbers. Three rows of `POINT_RATIOS` have repeated splits: `T05.binary` (`repeated-crossfit-tmle`), and `AI.known_arms.targeted.repeated` and
+`AI.known_arms.one_step.repeated` (`adaptive-iptw-repeats`). A fit outside them stays experimental.
 
 **Pilot.** Same fits, both rules ([tables](pilot/results.md)). TMLE differences, means and attributable
 effects, 220 cell-estimates of 1,000 to 12,000 fits:
 
 | reading | shipped | this plan |
 | --- | --- | --- |
-| SE over SD: smallest, median, largest | 1.01, 1.13, 1.47 | 0.94, 1.01, 1.09 |
+| SE over SD: smallest, median, largest | 1.01, 1.13, 1.47 | 0.94, 1.00, 1.09 |
 | coverage: smallest, median, largest | 0.933, 0.963, 0.990 | 0.919, 0.952, 0.975 |
 | width over the uncorrected, by-cluster law, ATE: count in [1.7, 2), then [2, 2.3) | 9.67, 1.50 | 1.84, 1.70 |
 | the same, treated mean | 11.23, 1.72 | 2.34, 2.01 |
@@ -79,7 +80,7 @@ many more fits, and they decide the floors.
 | keep `b = 0` and divide the double count out | adds a second-order allowance that the t reference already carries. X151 needed it with a df read on rows |
 | the delete-one-cluster refit of the fluctuation, in closed form | reads the outcome residual of the cluster that dominates. SE over SD reached 1.76 on the `site` ATE and 14.7 on the `site24` ATT |
 | the df of the arm with the fewest clusters (X151's "factor and df on vs_cl") | a bound, not the df of the contrast. It covered 0.978 to 0.986 on `ct_equal100`, which is why X151 rejected a cluster df, and 0.982 to 0.991 on the ATE and ATT of the `site` laws here. This plan's df covers 0.955 to 0.961 on `ct_equal100` |
-| the exact Bell-McCaffrey df alone | right under its working law, and short when rows in a cluster are correlated and clusters differ in size: it covers 0.925 on the `siteu` ATT, and 0.899 of the fits below the floor. In [correlation.py](pilot/correlation.py) it covers 0.877 to 0.943 when a cluster is fully shared |
+| the exact Bell-McCaffrey df alone | right under its working law, and short when rows in a cluster are correlated and clusters differ in size: it covers 0.932 on the `siteu` ATT, and 0.915 of the fits below the floor. In [correlation.py](pilot/correlation.py) it covers 0.877 to 0.943 when a cluster is fully shared |
 | the deciding-clusters df alone | one too large when a contrast reads only some of the arms: 0.941 for two of three arms at 3 clusters each, against 0.953 for the exact df |
 | the review's approximation, a factor of 3 with 31 df | suggested by the draws it would be judged on, with no derivation |
 | withhold below three deciding clusters, as X318 does for an SNMM estimate | the estimate is already labelled at the count floor, its interval covers there (0.98 to 1.00), and withholding would replace one cliff with another |
@@ -130,13 +131,16 @@ covariance block is needed. It has a closed form in the fold's sums of `q`, `l`,
 
 **The factor.** `m_a = min(max(1/E_a, 1), 2)`. With `V_0` the base variance and `B_a` the base variance of arm a's residual part alone (`T_a` below), the reported variance is
 
-    V = V_0 + sum_a (m_a - 1) B_a,
+    V = min( V_0 + sum_a (m_a - 1) B_a,  max_a m_a V_0 ),
 
-and the stored multiplier is `V / V_0`. `E_a` is the level of the arm's residual part, so it corrects that part and nothing else. The plug-in part is a plain
+and the stored multiplier is `V / V_0`, never above 2. `E_a` is the level of the arm's residual part, so it corrects that part and nothing else. The plug-in part is a plain
 mean of cluster totals, which the base already prices without bias.
 
 - *Floor 1.* Where `E_a > 1` the base is conservative for that arm. The correction never narrows the base variance, whose own
   evidence is the few-cluster and concentration studies.
+- *The bound `max_a m_a V_0`.* A guard, not a derivation. The sum treats the residual parts as independent. In a contrast whose inputs read the same rows (`att - ate`, or a stratum against the whole) those parts largely cancel in `V_0`,
+  and nothing cancels in the added term: without the bound `V / V_0` has a median of 4.2 and a maximum over 500 for `att - ate` on `site24`, and SE over SD is 1.67. With it the four laws read 0.96, 0.99, 1.09 and 1.04 and cover 0.961 to 0.995
+  ([pilot/contrast.txt](pilot/contrast.txt)). On a fitted estimate it moves almost nothing. The df of such a contrast ignores the shared rows, and no study covers it: the docs say so.
 - *Cap 2.* It binds where `E_a < 1/2`, which with small `s_g` is the count floor `1 - 2A + B < 1/2`. There one cluster holds more than half
   of the arm and `1/E_a` grows without bound. `m_a` is continuous at the cap.
 
@@ -146,25 +150,27 @@ mean of cluster totals, which the base already prices without bias.
 
 1. The outcome range of the scaler.
 2. `n / W`, with n the rows of the fit and W the total weight the estimate averages over: all rows, the stratum, the treated rows of an ATT, the reference rows of an ATC. A
-   fold-evaluated fit has one value a fold, `n / (V W_v)`. The fold's value goes into `T_a` and into that fold's rows of `q_a` and `l_a` in `C`, and `M` then carries no scale.
+   fold-evaluated fit has one value a fold, `n / (V W_v)`. `M` carries no scale.
 3. The arm's slope: 1 or -1, `1/mu_a` or `1/(mu_a (1 - mu_a))` on a log ratio, -1 for a PAR and `-1/E[Y]` for a PAF.
 
 Revision 1 left out the ATT mass and the PAR and PAF slopes. That put the ATT's residual into its plug-in part, and cost it 0.022 of coverage on `site`.
 
-The working covariance of the uncentred totals is
+Let `c_g` be that second term for the fold of cluster g, over its value for the whole fit: 1 for every cluster when the fit is not fold-evaluated. With `D_c = diag(c)`, the working covariance of the uncentred totals is `C = sum_a C_a + C_P`, with
 
-    C = sum_a V_a (diag(q_a) - q_a l_a' - l_a q_a' + l_a l_a') + V_P diag(t),
+    C_a = V_a D_c (diag(q_a) - q_a l_a' - l_a q_a' + l_a l_a') D_c,      C_P = V_P diag(t),
+    V_a = |T_a|^2 / max( sum_g c_g^2 (q_g (1 - 2 l_g) + l_g^2),  (1/2) sum_g c_g^2 q_g ).
 
-with `V_a = |T_a|^2 / max(1 - 2A + B, 1/2)`, `t` the squared averaging mass, summed to 1, and `V_P` set so that the base variance of a total with covariance
+`c` enters the diagonal squared. `t` is the squared averaging mass, summed to 1, and `V_P` is set so that the base variance of a total with covariance
 `V_P diag(t)` equals the base variance of `P`. The plug-in part may be fully shared in a cluster, so its
-variance goes with squared mass. With `M` the matrix of the reported base variance, fold blocks included, two degrees of freedom follow.
+variance goes with squared mass. With `M` the matrix of the base variance, fold blocks included, two degrees of freedom follow. The reported form gives arm a's own block the weight `m_a`, the plug-in block `m_P = 1`,
+and each cross block 1, so with i and j over the arms and P
 
-    d_1 = tr(M C)^2 / tr(M C M C)                                        (Bell-McCaffrey, the reported form)
-    d_2 = deciding_clusters_df( sum_a V_a q_a + V_P t )                   (the clusters that decide the estimate)
+    d_1 = (sum_i m_i tr(M C_i))^2 / ( sum_i m_i^2 tr(M C_i M C_i) + sum_{i != j} tr(M C_i M C_j) )   (Bell-McCaffrey, the reported form)
+    d_2 = deciding_clusters_df( sum_a V_a D_c^2 q_a + V_P t )                                     (the clusters that decide the estimate)
     df  = max(min(D, d_1, d_2), 1),
 
 with `D` the smaller of today's cluster reference (`cluster_reference_df`, `C:1942`, or `fold_evaluated_reference_df`, `C:2002`) and the row count less one. The
-row cap on weighted fits (`ARM_DF_CAP_SCOPE`) is dropped on a clustered fit, because both terms read the weights.
+bound on `V` does not enter the df. The row cap on weighted fits (`ARM_DF_CAP_SCOPE`) is dropped on a clustered fit, because both terms read the weights.
 
 - *Why `d_1`.* It is the two-moment match for the variance that is reported, under the working law. Each arm is centred on
   its own, so two arms of K clusters give `2K - 2`, where `d_2` gives `2K - 1`.
@@ -188,13 +194,15 @@ cluster, and the SE is short of the SD. The df makes up the coverage. The docs s
 theory is untouched.
 
 **Several centring masses.** A contrast of two strata, or of an ATT with an ATE, centres each input at its own mass (`_input_terms`, `results.py`). So the form is defined on
-pieces, and a fitted estimate is the case of one input. Input i has gradient `g_i`, centring shares `s_i` and `H_i = diag(1/(1 - s_i)) (I - s_i 1')`.
+pieces, and a fitted estimate is the case of one input. Input i reads `J_i` clusters, and has gradient `g_i`, centring shares `s_i` and `H_i = sqrt((J_i - 1)/J_i) diag(1/(1 - s_i)) (I - s_i 1')` on those clusters, 0 elsewhere.
 
-- The base variance is `V_0 = k |sum_i g_i H_i S_i|^2`, with `S_i` the input's cluster totals and `k = (J - 1)/J / n^2`, as today. A fold-evaluated fit has one such block a fold.
-- Arm a enters with `G_a = sum_i g_ia H_i`, `g_ia` its slope in input i times `g_i`. So `B_a = k |G_a T_a|^2` and `E_a = n^2 k tr(G_a C_a G_a') / (sum_i g_ia)^2`, where `C_a` is the bracket of
-  `C` above: the denominator is the variance that the arm adds to the estimate, in the same units. An arm whose slopes sum to 0 adds none, and its totals stay in the plug-in part. With one centring this is the `E_a` above.
-- The plug-in totals are what is left, `Z_P = sum_i g_i H_i S_i - sum_a G_a T_a`. Their working covariance is diagonal in the squared mass `(sum_i |g_i| s_i)^2`, scaled to `k |Z_P|^2`.
-- `d_1 = tr(W)^2 / tr(W^2)`, with W the sum of these covariances. `d_2` reads the summed shares as before.
+- The base variance is `V_0 = |sum_i g_i H_i S_i|^2 / n^2`, with `S_i` the input's cluster totals, as `cluster_terms` builds it today: each input has its own `(J_i - 1)/J_i`. A fold-evaluated fit has one such block a fold.
+- Arm a enters with `G_a = sum_i g_ia H_i`, `g_ia` its slope in input i times `g_i`. So `B_a = |G_a T_a|^2 / n^2` and `E_a = tr(G_a Q_a G_a') / (sum_i g_ia)^2`, with `T_a` at gradient 1 and `Q_a` the working covariance
+  `diag(q) - q l' - l q' + l l'`, with `D_c` on both sides in a fold-evaluated fit: the denominator is the variance that the arm adds to the estimate, in the same units. An arm whose slopes sum to 0 adds none, and its totals stay in the plug-in part. With one centring this is the `E_a` above.
+- The plug-in totals are what is left, `Z_P = sum_i g_i H_i S_i - sum_a G_a T_a`. Their working covariance is diagonal in the squared mass `(sum_i |g_i| s_i)^2`, scaled to `|Z_P|^2 / n^2`.
+- `d_1` is the formula above with `tr(M C_i M C_j)` read as `tr(W_i W_j)`, `W_a = V_a G_a Q_a G_a'` and `W_P` the plug-in covariance. `d_2` reads the summed shares as before.
+- *An input with no record* has no arm: its whole curve is plug-in. So `ey1 - ey_obs` corrects its treated arm alone. If a clustered input should have a record and its pieces cannot be read, the contrast takes no factor, the smallest df of its
+  inputs and the label of the worst one, and it is experimental. It never falls back to today's factor.
 
 **Post-fit contrasts.** The derived estimate merges arms by key as today (`_contrast_arms`, `I:3467`), at the sum of their gradients within each centring. So on one split `ey1 - ey0` equals the fitted ATE.
 
@@ -219,8 +227,8 @@ its df becomes `min(D, d_1, d_2)`.
 
 | where | change |
 | --- | --- |
-| `C`, beside `influence_variance` | `ClusterForm`: the base variance on pieces, each with its centring shares, gradient and fold blocks, held as diagonal plus low rank. `level(arm)` is `E_a`, `part(arm)` is `B_a` and `reference_df()` is `d_1`. `d_2` calls X318's `deciding_clusters_df` |
-| `I:1620` `ArmLeverage` | new read-only arrays over the estimate's clusters: `cluster_mass`, `cluster_share` and `cluster_total` (`T_a` at gradient 1) and `centring`, `None` when unclustered, and `level` (`nan` when unclustered). `factor()` returns `1/level` between 1 and 2 when it is finite, else today's form. `concentrated` stays |
+| `C`, beside `influence_variance` | `ClusterForm`: the base variance on pieces, each with its centring shares, gradient and fold blocks, held as diagonal plus low rank. `level(arm)` is `E_a`, `part(arm)` is `B_a`, `variance()` is the bounded V and `reference_df()` is `d_1`. `d_2` calls X318's `deciding_clusters_df` |
+| `I:1620` `ArmLeverage` | new read-only arrays over the estimate's clusters: `cluster_mass`, `cluster_share` and `cluster_total` (`T_a` at gradient 1) and `centring`, `None` when unclustered, and `level` (`nan` when unclustered). `factor()` returns `1/level` between 1 and 2 when it is finite. Today's form serves only a record with `cluster_mass` `None`, an unclustered one. `concentrated` stays |
 | `I:1700` `LeverageCorrection` | new fields `cluster_df` and `cluster_multiplier` (`V / V_0`), which `multiplier` returns when it is set. `df` returns `max(min(label_count - 1, cluster_df), 1)` when it is set, and ignores `cap_count` and the hold. The unclustered branch is unchanged |
 | `L:414` `arm_counts`, `L:525` `_piece`, `L:654` `regime_counts` | keep the per-cluster vectors, on one cluster coding per scope: the clusters the estimate reads (`_read_clusters`, `C:205`). `_piece` takes the scale of section 2 |
 | `L` `_gradient` | returns -1 for a PAR and `-1/E[Y]` for a PAF. A one-arm record's share does not change |
@@ -249,10 +257,14 @@ Memory is `4 J` floats an arm and estimate. No learner is added, read or tracked
   stratum with unequal rows, and a weighted fit. Mutations that must fail: PAR slope 1, PAF slope 1, the `1/P(A = 1)` of the ATT dropped, the range dropped.
 - `d_1` equals a dense trace built from the shipped variance function itself (its values on basis vectors) to 1e-10, on one block and on fold blocks, for the same cases and a three-arm contrast. Exact
   values: `K - 1` for one arm of K equal clusters, `2K - 2` for two arms of K among 3K clusters. Also `ate[S=0] - ate[S=1]` and `att - ate`, whose stored base variance the form must reproduce. Mutations: plug-in part dropped, the arms centred together (`2K - 1`), fold blocks read as one, shares by row, one centring for all inputs.
+  The dense `C` is taken from simulated residual totals (rows of one variance, fitted arm means removed), on folds of unequal size and mass, not from the plan's formula. Further mutations: `c` in place of `c^2` on the diagonal, the base form (every `m` 1) for `d_1`, one common
+  `(J - 1)/J` for two strata that split the clusters 8 and 16.
+- `att - ate` and `ate[S=0] - ate` on a by-cluster design with counts near 2: `V / V_0` is at most `max m_a`. The unbounded sum fails.
+- `ey1 - ey_obs` agrees with its dense build, and so does the PAR with its own. No clustered path returns today's factor. That is a mutation.
 - `d_2` equals `deciding_clusters_df` of the shares built by a row loop. The df is the smallest of the three terms, with a design where each one binds.
 - `contrast(ey1 - ey0)` equals the ATE in value, SE, df and interval on one split, on 3 and on 11, clustered and not. The contrast of two regime means equals the fitted `ate_regime` in the same cases. A
   case-control fit keeps the order of its map. A composed fit keeps no record. The mutation "no correction after the median", which is today's code, fails.
-- After repeated splits `ratio()` equals the registered ratio and takes its status, supported on a fit where that is supported and experimental where it is not. The longitudinal and structural
+- After repeated splits `ratio()` equals the registered ratio and takes its status, supported on a fit where that is supported and experimental where it is not: `T05.binary`, both repeated `AI.known_arms` forms, and one fit outside them. The longitudinal and structural
   callers of `median_derived` return the same bits as before.
 - The count-floor label is present below the floor and absent above it, on a by-cluster fit. The mutation that drops the label fails.
 - Jackknife and replicate fits keep their variance and take the df. A fold-evaluated fit never exceeds `J - V` df.
@@ -304,8 +316,7 @@ lower the coverages below by at most 0.007.
 | width | the interval of the root-mean-square SE over the SD lies in [0.93, 1.07] |
 | both sides of the floor, `site*` | coverage over fits with a count under 2, and over [2, 3), each has a lower end of at least 0.935 |
 | no jump, `site*` | the median width over the uncorrected in [1.7, 2), over that in [2, 2.3), has an upper end of at most 1.3 |
-| label warranted, `site*` | the interval with no factor and today's reference df, over fits with a count under 2, has an upper end of at most 0.935 |
-| label | the shipped label equals "row count under its floor, or count floor" in every fit |
+| label | the stored flags (`concentrated`, and the row count against its floor) equal "row count under its floor, or count floor" recomputed from the design, in every fit. The status is not read: on `site24`, `within14` and `insample14` the few-cluster status outranks this one. Those fits are counted, as `outranked_below_floor` does in 5.2 |
 
 The jump bound comes from the rule. In an arm with one dominant cluster among many small ones, the counts 1.85 and 2.15 at the middle of the two bins give t points of 4.66 and 4.03 on
 the deciding df and factors of 2 and 1.87: a ratio of 1.20 with no jump at all. The bound allows 8% more.
@@ -323,17 +334,17 @@ the deciding df and factors of 2 and 1.87: a ratio of 1.20 with no jump at all. 
 | `thin` | 0.948 to 0.952 | 0.950 | 1.00 to 1.01 | 1.01 to 1.04 | 0.99 to 1.00 |
 | `weights` | 0.962 to 0.964 | 0.966 | 1.00 to 1.02 | 1.05 to 1.07 | 1.00 to 1.01 |
 
-**One gate is expected to be red**: the coverage of the `site24` ATT over fits with a count under 2. It reads 0.938 on 4,212 fits, and passes with probability 0.36. *Diagnosis*
-([pilot/att_floor.py](pilot/att_floor.py)): the shortfall sits in the 2,304 fits with a count under 1.3, where one cluster holds over 87% of the reference arm. That cluster sets the arm's mean, so its residual is close to 0, the
-cap of 2 binds, and the SE is 0.86 of the SD. Counts in [1.3, 2) cover 0.966. There is no bias (0.0005, against an SD of 0.07). With 24 clusters more than half of the below-floor fits are of that kind. No rule that reads only
-the fitted residuals can price a reference arm of one cluster. *Owner*: F44 part d, a clustered ATT. The estimate carries the sparse-arm label and is experimental. The gate stays, and a red there is read under this
-reading only if the ATE and arm means pass the same gate.
+**One gate is expected to be red**: the coverage of the `site24` ATT over fits with a count under 2. It reads 0.939 on 4,212 fits, and passes with probability 0.43. *Diagnosis*
+([pilot/att_floor.txt](pilot/att_floor.txt)): the shortfall sits in the 2,304 fits with a count under 1.3, where one cluster holds over 87% of the reference arm. That cluster sets the arm's mean, so its residual is close to 0, the
+cap of 2 binds, and the SE is 0.86 of the SD. Counts in [1.3, 2) cover 0.966. There is no bias (0.0005, against an SD of 0.07). With 24 clusters more than half of the below-floor fits are of that kind. A cap of 5 would mend the bin (0.958), at an SE over SD of 1.13
+for the ATT as a whole, so the width gate rules it out. *Owner*: F44 part d, a clustered ATT. The estimate carries the sparse-arm label and is experimental. The gate stays. A red there is read under this diagnosis only if
+the ATE and arm means pass the same gate, the shortfall sits in counts under 1.3, and [1.3, 2) covers at least 0.935. Otherwise the row stops.
 
 **Pass probability.** Taking the pilot's readings as the truth, every other gate passes with probability above 0.9999 and all together above 0.99. That figure leaves out the pilot's own error. With it, the
-misses sum to 0.25. The largest are the coverage of the `insample14` ATE (0.05), the `site24` ATE width (0.05), the coverage of the `site` ATT over [2, 3) (0.03), and the `site` EY1 jump, the `site24` ATT width and the `within14` EY1 coverage (0.03 each). So
+misses sum to 0.24. The largest are the coverage of the `insample14` ATE (0.05), the `site24` ATE width (0.04), the coverage of the `site` ATT over [2, 3) (0.03), and the `site` EY1 jump, the `site24` ATT width and the `within14` EY1 coverage (0.03 each). So
 before the declaration a sizing pilot on its own seeds and on the implemented code runs 20,000 fits a cell, about 9 core-hours. The rule it must meet: the predictive misses of all gates but the expected red sum
 to at most 0.10. If they do not, the sizes grow, up to 200,000 fits a cell. A gate whose reading itself fails its bar gets a diagnosis and an owner before the run, approved by the design review, or the row returns to
-planning. A size may change, never a law, a gate or the rule. The declaration gives the joint figure with the expected red (about 0.36 times the rest) and without it.
+planning. A size may change, never a law, a gate or the rule. The declaration gives the joint figure with the expected red (about 0.43 times the rest) and without it.
 
 **Controls.** Each reads the same fits, and the study is red if one passes the gate that it must fail. Pass probabilities are the pilot's.
 
@@ -346,11 +357,11 @@ planning. A size may change, never a law, a gate or the rule. The declaration gi
 | the exact df `d_1` alone | coverage, low, on the `siteu` ATT | 0.0000 |
 | the smallest df over the arms | coverage, high, on the ATE and ATT of `site`, `siteu` and `site24` | 0.0000 |
 | half the df | coverage, high, on the ATE of `siteu` and `site24` | 0.0000 |
-| the count-floor label dropped | label | 0 by construction |
+| the count-floor flag dropped | label | 0 by construction |
 
 The study does not separate `d_2` alone from the plan's rule: they differ where a contrast reads some of the arms. The exact tests of section 4 do, with `2K - 2` against `2K - 1`.
 
-**Reported.** Coverage and width by count in [3, 5), [5, 8) and 8 or more, the median of each df term, and the label share by cell.
+**Reported.** Coverage and width by count in [1, 1.3), [1.3, 2), [3, 5), [5, 8) and 8 or more, the coverage with no factor in the bins under 2 and [2, 3), the median of each df term, and the label share by cell.
 
 **Cost.** 440,000 `TMLE` fits at 0.2 CPU-seconds and 4,000 `DRTMLE` fits at 5: about 30 core-hours, eight hours on one cloud runner of four cores.
 
@@ -375,10 +386,12 @@ rest. A cell that differs reruns whole.
 1. The safety check states both label rules.
 2. Rule 3′ (a) reads the shipped label. Its bar of 0.99 stays on the laws with treatment assigned within clusters or without clusters.
    On `ct_equal100`, where treatment is assigned by cluster, about 3% of ATE fits, 1% to 2% of arm means and 5% to 6% of ATT fits are labelled (F18 and this pilot). They are labelled because the *fitted* propensity
-   puts more than half of an arm's weight on one cluster. At the true propensity the shares are 0.0002 to 0.004. So the bar is replaced by two gates.
-   - *The label is stable.* The expected share comes from 40,000 fits of the shipped propensity route (learner, grouped folds, bounds, calibration, `arm_counts`) on its own seeds, with no outcome or coverage read. The observed share must agree within the
-     99.9% interval of the difference. This catches a dropped or an added label. It does not show that the label is right.
-   - *The label is warranted.* That comes from coverage: the gate "label warranted" of 5.1, and the pooled no-factor coverage of the labelled fits here, reported. F18 read 0.80 to 0.93 on 488 such fits.
+   puts more than half of an arm's weight on one cluster. At the true propensity the shares are 0.0002 to 0.004.
+   The label is a description: one cluster holds over half of the arm's weight. It does not say that the shipped interval fails, and 5.1 gates that interval on both sides of the floor. So on this law the bar is replaced by two gates.
+   - *The label is exact.* The gate "label" of 5.1, fit by fit.
+   - *The share is stable.* The expected share comes from 40,000 fits of the shipped propensity route (learner, grouped folds, bounds, calibration, `arm_counts`) on its own seeds, with no outcome or coverage read. The observed share must agree within the
+     99.9% interval of the difference. This catches a dropped or an added label. It does not show that a label is needed.
+   The coverage with no factor is reported, not gated. It is short below the floor and also just above it, so it shows that a correction is needed and not where the label should start.
 3. `ct_equal100` gains the gates on both sides of the floor and the mutation that drops the count-floor label.
 
 Point 2 replaces a bar that Eric's exception covers, so it is his to accept (open question 1).
@@ -422,13 +435,14 @@ The row adds no estimator, engine, target, estimand, option, support key, status
 | the influence-curve diagnostic plot (`plotting/_diagnostics.py:1789`), linearized replicate variances (`replicate.py:737`), the bands' uncorrected SE (`multiplier.py:1428`) | supported: each divides the reported variance by the stored factor. The tests of each gain a clustered case |
 | refutation tests, positivity and weight diagnostics | unchanged: they read the point estimate or the weights |
 | contrasts and ratios after repeated splits | supported, corrected from this row on (section 2). Tests in section 4 |
+| contrasts whose inputs share rows (`att - ate`), and those with an uncorrected input (`ey1 - ey_obs`) | supported as today, on section 2's bound and plug-in reading. Tests in section 4, no study |
 | truncation sweep | supported: it recomputes the counts at each bound. Witness in section 4 |
 
 ## 7. Docs
 
 - `docs/technical-reference/inference.md`: "Arm leverage correction" (rule, table at the floor, the "six or fewer clusters" and few-cluster-width limits),
   "Few clusters" and "Unequal cluster sizes" where they name the factor. The text that both terms price the same thing goes, and so does "A fit whose treatment is assigned by cluster already covers under the cluster rule".
-  New text: the short SE under strong within-cluster correlation and unequal sizes, the one-row-a-cluster difference, and the correction of a contrast after repeated splits (`:1381`).
+  New text: the short SE under strong within-cluster correlation and unequal sizes, the one-row-a-cluster difference, the short ATT interval where one cluster holds nearly all of the reference arm (counts under 1.3), the bound on a contrast whose inputs share rows, and the correction of a contrast after repeated splits (`:1381`).
 - `docs/roadmap.md`: F45 is delivered, except the unclustered held factor, which F45 is rewritten to hold. The F28 and F44 texts lose the over-width sentences, and
   F44 part (d) gains the ATT readings of 5.1. It also owns the expected red of `site24`, with its diagnosis.
 - `docs/technical-reference/cv-tmle.md`, and the support texts `_support_rows.py` (`:3237`, `:3258`, `:10120`), `support_dispositions.py` (`:1424`, `:1545`) and `S:351`.
@@ -436,6 +450,7 @@ The row adds no estimator, engine, target, estimand, option, support key, status
 - Method-evidence pages: a new one for 5.1, the validation grid, `red-cells.md`, and the pages of every study in 5.2 and 5.3.
 - Ledgers: `reruns-pending.md`, `recorded-before.md`, `cleverly._reruns_pending`, and `CLAIMS` in `red_cells.py`.
 - `docs/architecture-invariants.md`, if it states the factor. A new module joins `tests/docs_map.py`.
+- The `AdaptiveIPTW` docstring, which says that `contrast()` and `ratio()` are refused after repeats.
 - Release notes: clustered arm intervals get narrower.
 
 ## 8. Order of work
@@ -449,9 +464,9 @@ The row adds no estimator, engine, target, estimand, option, support key, status
 
 ## 9. Open questions
 
-1. *On a law with treatment assigned by cluster, do a stable share and a warranted label replace the 0.99 bar of rule 3′ (a), and so close the 0.2.12 exception?* For Eric. Recommended: yes. About 3% of ATE fits and
-   6% of ATT fits there are labelled, because the fitted propensity puts over half of an arm on one cluster. The label is true of those fits: without a correction their intervals cover 0.80 to 0.93. The 0.99 bar was
-   written for laws where a label would be a false alarm.
+1. *On a law with treatment assigned by cluster, is a descriptive label on 3% to 6% of fits acceptable in place of the 0.99 bar of rule 3′ (a), which closes the 0.2.12 exception?* For Eric. Recommended: yes. Three facts bear on it.
+   The share is stable and comes from the fitted propensity, which puts over half of an arm on one cluster in those fits. The label is true of each of them, and gated fit by fit. The corrected interval covers on both sides of the floor in the pilot,
+   except for an ATT whose count is under 1.3 (0.915 at 24 clusters, 0.926 at 80 unequal ones).
 2. *What happens to `X313-held-factor`?* Recommended: it stays red under the rewritten F45. The exclusion is by validation scope. A change to the unclustered hold would need the unclustered selection of X151 again, for one cell that is
    too wide on labelled fits.
 3. *Do the few-cluster floors move?* Not in this row's first PR. The reruns of 5.3 read them, and a floor that rises ships with the rerun that shows it.
