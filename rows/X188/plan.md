@@ -1,5 +1,5 @@
 # X188 Correct the E-value decision rule
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
 
 Library anchors are at cleverly-tmle `ac229ecb` (main on 2026-12-23), under `src/cleverly/` unless a
 path says otherwise. Write E for an E-value, RR for the risk ratio it was computed from (folded
@@ -39,14 +39,18 @@ The calculation, the curve and the standalone note (`assumption_evalue`,
   notes. So `assess()` and `run_all()` show neither the trade-off nor the fact that the risk ratio is
   an approximate conversion. Whatever the reader must see has to be in that first sentence.
 
-Pages with the same gap: `docs/user-guide/sensitivity.md` (32-37, 105-108, 189-192, 212-215),
+- `assessment.py:6786` and `:7741` (the capability rows' `interpretation`) and `:8217` (the facade's
+  Returns text) call the E-value the "minimum risk-ratio association". It is not a minimum for each
+  association. `evalue()`'s own Returns text (`sensitivity/evalue.py:1113`) omits the condition.
+
+Pages with the same gap: `docs/user-guide/sensitivity.md` (24-26, 32-37, 105-108, 189-192, 212-215, 670),
 `docs/user-guide/assessment.md` (135-139), `docs/user-guide/reading-output.md` (219-222),
 `docs/development/writing-for-readers.md:126` (the phrase authors are told to use), and the prose of
-three tutorials (section 4).
+four tutorials (section 4).
 
 ## 2. Scope
 
-**Ships.** Corrected reading text in both summary paths, the README, the quickstart and the pages
+**Ships.** Corrected reading text in both summary paths, the capability and docstring text, the README, the quickstart and the pages
 above, with regression tests that tie text, numbers and curve together.
 
 **Unchanged.** `EValue`, its numbers, `to_dict()`, its repr, `_evalue_item`'s detail string, the
@@ -68,11 +72,17 @@ B(E, E) = RR. Hence, on the scale the E-value uses:
 
 "Not that strong with both" is the negation of "both at least E". It leaves pairs with one link above
 E, which rule 3 may admit, so it does not license the quickstart's conclusion. The limit works the
-same way with its own RR. For a controlled direct effect the bias is at most a product of one B per
-arm, increasing in all four links, so rule 1 holds for "all four below E", and unequal links can trade
-off within and between arms. The plot draws only the pairs that both arms share.
+same way with its own RR and its own, smaller E. So a pair that leaves the estimate standing can still
+move the interval to the null: links of 3.45 each give B = 2.017, below 2.051 but above 1.965. Any
+page that gives rule 1 or 2 for the estimate says this too.
 
-The rules hold for the converted risk ratio. Where `approximate` is true the text keeps saying so.
+Rules 2 and 3 are for a single bounding factor. For a controlled direct effect the bias is at most a
+product of one B per arm, increasing in all four links. Rule 1 becomes "all four below E", and it is
+the only one that carries over: at RR = 4, links (1.5, 9) in one arm and (10, 10) in the other give
+7.48, although 1.5 is below both 4 and its square root. Unequal links can trade off within and between
+arms. The plot draws only the pairs that both arms share.
+
+The rules hold on the converted scale. Where `approximate` is true the text keeps saying so.
 
 ## 4. Changes
 
@@ -88,8 +98,8 @@ three. Each reading stays **one sentence**, joined by semicolons, so the battery
 | `evalue_limit_reached` | `and {limit} to move the interval to the null` |
 | `evalue_limit_covers` | `and the interval already includes the null` |
 | `evalue_approximate` | ` (approximate, because the effect was converted to a risk ratio)` |
-| `evalue_trade_off` | `; a weaker link to one needs a stronger link to the other, and the E-value's plot() draws the pairs` |
-| `evalue_trade_off_per_arm` | `; a weaker link needs a stronger one elsewhere, and the E-value's plot() draws the pairs that both arms can share` |
+| `evalue_trade_off` | `; a weaker link to one needs a stronger link to the other, and evalue().plot() draws the pairs` |
+| `evalue_trade_off_per_arm` | `; a weaker link needs a stronger one elsewhere, and evalue().plot() draws the pairs that both arms can share` |
 
 `evalue_summary` (`sensitivity/_summaries.py:958`) fills them:
 
@@ -99,8 +109,19 @@ three. Each reading stays **one sentence**, joined by semicolons, so the battery
 - `trade_off` is empty unless `1 < value.point < inf`. Outside that range `plot()` refuses
   (`plotting/_evalue.py`, `evalue_curves`), and there is no pair to trade.
 
-The notes stay. Note 1 defines the E-value and note 2 names the conversion, which the reading only
+The pointer names the call because a reader of `assess()` holds a report, not an E-value. The notes
+stay. Note 1 defines the E-value and note 2 names the conversion, which the reading only
 flags.
+
+### Capability rows and docstrings
+
+- Both `interpretation` strings: "equal-strength risk-ratio associations needed to explain away an
+  effect".
+- `SensitivityFacade.evalue`, Returns: "The risk ratio that a confounder's associations with the
+  treatment and with the outcome would each need, if equal, to explain the effect away. Unequal
+  associations can trade off."
+- `evalue()`, Returns: "The equal-strength associations needed to explain the estimate and the interval
+  away."
 
 ### Pages
 
@@ -117,20 +138,24 @@ Anyone who changes a number below recomputes it from the seeded fit. Match the p
   ([E-value](../technical-reference/validation-methods.md#e-value)). The ties can also be unequal: 3
   with one and about 4.3 with the other would do as well. So judge the pair, not each tie alone. On
   this scale, a factor with both ties below 3.5, or with either tie below 2.05, could not explain the
-  effect away. For any other pair, look at the curve that `result.sensitivity.evalue().plot()`
+  effect away. Slightly weaker ties, 3.34 each if equal, would already pull the interval's near end to
+  zero. For any other pair, look at the curve that `result.sensitivity.evalue().plot()`
   draws." Break it into two paragraphs. The "Sensitivity analysis covers the other checks" sentence
   stays, as its own paragraph. In the Details block, "The E-values" becomes "The equal-strength
   E-values".
 - **`sensitivity.md`**: in the comparison of the two one-number answers, add that each number assumes
   the confounder's two strengths are equal. In "Run the quick analyses" and "The E-value", state equal
   strength where 3.4 is read, and replace "Ask whether any factor ... about 3.4 times as likely" with
-  the pair rule: both links below 3.4, or either below 2.0, cannot; otherwise read the curve. Update
-  the printed battery block.
+  the pair rule: both links below 3.4, or either below 2.0, cannot; otherwise read the curve. Say that 3.17 each is enough
+  to move the interval. Add the equal-strength condition to the `evalue()` entry of the opening list and
+  to the time-to-event table. Update the printed battery block.
 - **`assessment.md`**: the same qualification in "Read the confounding rows", and the printed block.
 - **`reading-output.md`** and **`writing-for-readers.md:126`**: add "if the two links were equally
   strong" to the plain definition.
 - **`validation-methods.md`, "E-value"**: add rules 1 and 2 of section 3 in one or two sentences, with
-  the reason (B increases in each argument and is below both). The section is otherwise right.
+  the reason (B increases in each argument and is below both), for a single bounding factor. Beside
+  the per-arm table, say that only "all four below the E-value" rules confounding out. The section is
+  otherwise right.
 
 ### Notebooks
 
@@ -146,11 +171,17 @@ Prose changes, only where the trade-off is missing or a decision rule repeats th
   stronger other.
 - `discharge-to-readmission`, after the E-value cell: the same for 2.15. Its worked factor, 2 and 2,
   is right (B = 1.33, below 1/0.714 = 1.40 and above 1/0.784 = 1.28) and stays. This notebook prints
-  no reading, so only its markdown changes.
+  no reading, so only its markdown changes. Its conclusion (cell 35, "2.15 with both") gains "if both
+  were equal".
+- `population-impact`, cell 56: "1.40 in each of four links" gains "if all four were equal" and the
+  trade-off. The conclusion (cell 37) gains "if all four were equal".
 - `twins-causal-inference`, after the E-value cell: "Only subject experts can judge whether a hidden
   factor has risk ratios near 1.9 with both" becomes a question about the pair.
 
-The other tutorials already state the trade-off beside the number.
+The two conclusion cells count toward the gated word budget
+(`test_every_notebook_passes_the_gated_reader_measures`), so those edits stay that short.
+`exact-event-times`, `point-treatment-tmle`, `randomized-pilot`, `survey-nonresponse` and the E-value
+cell of `population-impact` (50) already state the trade-off, and `plots` draws it.
 
 ## 5. Tests
 
@@ -163,12 +194,13 @@ well under a second to fit):
 2. **Calculation preserved.** `point`, `limit` and `risk_ratio` equal 3.5202, 3.3414 and 2.0515 to
    1e-3.
 3. **Reading and battery.** The number parsed from the reading equals `number_text(point, 2)`. The
-   first-sentence cut that the battery table uses holds "equal links", "approximate" and "a weaker
-   link", read from the rendered `assess().summary()` and `run_all().summary()` text, not from the
+   first-sentence cut that the battery table uses holds "equal links", "approximate" and "stronger link to
+   the other", read from the E-value row alone of the rendered `assess().summary()` and `run_all().summary()` text, not from the
    template.
 4. **Pages.** The README and quickstart paragraphs hold the fit's own E at their printed precision,
-   and the quickstart's unequal pair is recomputed: `partner(RR, 3)` rounds to the 4.3 it prints and
-   RR rounds to its 2.05. "the conclusion stands" is absent.
+   and the quickstart's unequal pair is recomputed: `partner(RR, 3)` rounds to the 4.3 it prints,
+   RR rounds to its 2.05 and `limit` to its 3.34. B(3.45, 3.45) lies between the limit's RR and the
+   estimate's. "the conclusion stands" is absent.
 
 In `tests/unit/test_sensitivity_units.py` and `test_evalue_part_g.py`, update the two pinned openings
 and add the witnesses for each clause that can vanish:
@@ -176,12 +208,18 @@ and add the witnesses for each clause that can vanish:
 | clause | present | absent |
 | --- | --- | --- |
 | conversion | an odds-ratio, a risk-difference and a mean-difference row | a reported risk ratio |
-| trade-off | RR = 2 | RR = 1 and RR = 0 (E = 1 and infinity) |
+| trade-off | RR = 2, and RR = 0.5 with interval (0.4, 0.7) | RR = 1 and RR = 0 (E = 1 and infinity) |
 | limit reached / covers | interval (1.5, 2.5) | interval (0.9, 2.5) |
-| four associations | a controlled direct effect | a single-factor row |
+| four associations, and "the pairs that both arms can share" | a controlled direct effect | a single-factor row |
 
-**Mutation control.** Split the reading into two sentences at the trade-off (monkeypatch the
-template's semicolon to a period and capital) and assert that check 3's battery assertion fails. This
+One more assertion on the rows of section 3: at RR = 4 the per-arm product for (1.5, 9) and (10, 10)
+exceeds 4, so a page that extended rule 2 to that case would be wrong. No capability row's
+`interpretation` for `evalue` holds "minimum".
+
+**Mutation control.** Split the reading into two sentences at the trade-off (monkeypatch
+"; a weaker" to ". A weaker"). The mutant's standalone reading must still hold "stronger link to the
+other", and its battery E-value row must not. The searched text keeps its case under the mutation, so
+only the cut can remove it. This
 is the fault that let the short assessment lose its qualification.
 
 `population_impact.py:368` pins "each of four associations", which the new text keeps. No threshold,
@@ -203,7 +241,7 @@ not the text.
 | PR or row | shared file | effect |
 | --- | --- | --- |
 | #1269 | `vocabulary.py`, `sensitivity.md:10-14`, `reading-output.md:284-300`, `validation-methods.md:5774` | other passages; it also changes how `_summaries.py` prints conditions, next to but not inside the reading |
-| #1273 | `sensitivity/evalue.py:1271` (support), `reading-output.md` | this row does not edit `evalue.py` |
+| #1273 | `sensitivity/evalue.py` (support, 1271), `reading-output.md` | this row edits only the Returns text at 1113 |
 | #1280 | `README.md:123-126` (the paragraph above ours), quickstart 302, `vocabulary.py` | a textual conflict in the README paragraph is likely; keep both |
 | #1277, #1281 | `vocabulary.py`, other keys | none |
 | X194, X198 | README and quickstart, other sentences | none; they take main after this row |
@@ -212,7 +250,7 @@ Merge main before the notebooks run, so their stored output carries whatever has
 
 ## 8. Order of work
 
-1. Summary text and unit tests. 2. Pages. 3. Merge main, re-execute the six notebooks, edit the three
+1. Summary text and unit tests. 2. Pages. 3. Merge main, re-execute the six notebooks, edit the four
 tutorials' prose. 4. Implementation review. 5. Docs review and PR. 6. After the merge, close the row.
 
 ## 9. Open questions
