@@ -2,9 +2,9 @@
 order: 271
 priority: S1
 title: [Bind simultaneous support to the scored target set](scope.md)
-status: S1 EFA-105 repeat review clean, verification running
+status: S1 EFA-105 library PR #1296 under CI
 owner: Codex X288
-next: Check targeted failures, MSM output and provenance, then final docs impact.
+next: Check every head job and merge when green. Verify main and close X288.
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: Check targeted failures, MSM output and provenance, then final docs impact
 - 2026-12-23 Record X288 implementation review and docstring correction. Library `codex/x288-family` @ 109c1d350d5.
 - 2026-12-23 Track X288 targeted validation and notebook execution. Library `codex/x288-family` @ 109c1d350d5.
 - 2026-12-23 Record X288 paired verification and repeat review. Library `codex/x288-family` @ 64f8af7b961.
+- 2026-12-23 Record X288 green targeted checks and library PR 1296. Library `codex/x288-family` @ 55c38b040a5.
