@@ -1,5 +1,5 @@
 # X320 Match longitudinal verdicts to the survival model and treatment design their study measured
-Rev 2, 2026-12-23
+Rev 3, 2026-12-23
 
 Code anchors are cleverly-tmle `ac229ecbc` (main). `INT` is `src/cleverly/validation/_interpretation.py`.
 
@@ -13,8 +13,8 @@ Code anchors are cleverly-tmle `ac229ecbc` (main). `INT` is `src/cleverly/valida
 - X264 (`rows/X264/plan.md` rev 2; library branch `audit/x264` @ 75fbf84b9e6) and the open X276 PR #1281.
 - No paper is invoked. The row corrects which fits a recorded result is allowed to speak for.
 
-**Confirmed on main** with [probes/probe.py](probes/probe.py) and [probes/edge.py](probes/edge.py); the last seven
-lines are measured in [plan-review.md](plan-review.md), findings 1 to 3. Each
+**Confirmed on main** with [probes/probe.py](probes/probe.py) and [probes/edge.py](probes/edge.py); the last eight
+lines are measured in [plan-review.md](plan-review.md), findings 1 to 3, and [plan-review-2.md](plan-review-2.md), finding 7. Each
 fit below reads rung `L2`, and each placebo reads `passed=True`:
 
 | fit | borrows | what the cell ran |
@@ -35,6 +35,7 @@ fit below reads rung `L2`, and each placebo reads `passed=True`:
 | weighted `StructuralNestedMean`, placebo | SN1 | unweighted |
 | declared censoring probabilities | L1, E4 | estimated censoring |
 | hazard `LTMLE`, `hazard_pooling="pooled"`, E-value limit | E4 | a hazard per node |
+| `LTMLE(isotonic=True)` or `LTMLE(node_bounds=...)` | L1, E4 | neither |
 
 The measured controls also read `L2`: iterated-mean with 2 decisions at t = 2, and hazard with
 iterative targeting at t = 5.
@@ -61,6 +62,8 @@ Out of scope, each with its reason:
   not cover. `repeats` does borrow LJ1, and section 3.2 closes that with no edit to the row. **Weights and other
   regimens can still borrow LJ1. X322 owns both.**
 - **Weights on point-treatment and band rows: [X322](../X322/scope.md).**
+- `horizons=`, a further static regimen, `iterate`, `max_iter` and `alpha_sig` leave the contrast and its estimating equations
+  as they were, so no axis records them. Learners are not an axis by the X129 decision.
 - No study reruns and no estimate, standard error, interval or support label changes.
 
 No new refusal: nothing is refused that ran before.
@@ -88,49 +91,61 @@ new facts are the estimator's own algorithm and the data's design (nuisance stan
    | `horizon: int` | the node whose outcome the estimand reads: `(result.parameter_index or {}).get(estimand)`, third entry; `None` with no entry |
    | `survival_model: str` | `result.config.survival_model` on a survival or competing-risk outcome; `None` otherwise |
    | `regimens: str` | the kinds of the regimens the estimand reads, item 4 |
-   | `procedure: str` | the one setting of the method that changes its refits, item 5 |
+   | `procedure: str` | the settings of the method that change its refits, item 5 |
 
 2. **Fields that exist, in `_longitudinal_axes`.** `weighted=bool(data.is_weighted)`.
    `targeting=result.config.targeting` when `survival_model == "hazard"`, else `None`: `one_step` is refused on the
    iterated mean, and the other classes record a value they do not use. `cross_fitting` becomes
-   `folds=k,repeats=R` when `R > 1`, as the field's docstring says. Update the docstrings.
+   `folds=k,repeats=R` when `R > 1`, as the field's docstring says. `_plain_cross_fitting` (INT:3212) splits on the first `=`,
+   so teach it the form: "out-of-fold predictions in 5 folds, repeated 3 times". Update the docstrings.
 3. **Facts of one estimand, in `_longitudinal_configuration` (INT:541).** `horizon` and `regimens`. Also
    `known_mechanism` becomes true when `result.mechanism.known_censoring_nodes` is not empty. Set that here and not in
    `_longitudinal_axes`, because the path builder has its own rule for each clock. `no_censoring_nodes` is not a
-   declaration and does not count.
+   declaration and does not count. The flag then speaks for two models, so its plain text becomes "a declared treatment or
+   censoring model" for `True` and "estimated treatment and censoring models" for `False`. Update the field's docstring.
 4. **`regimens`.** One helper, `regimen_kinds(regimens)`, in `INT`. Find the regimens by matching the index label
    against the labels `a` and `f"{a} vs {b}"` of `result.config.regimens`; never split the label, which is the user's text.
    No unique match gives `None`. The kind of one regimen is
-   - `static`: every node a constant, whether declared as `Regimen` or as a constant `DynamicRegimen`;
-   - `incremental x<delta>`: the same scalar tilt at every decision; `x1` is the natural course;
-   - `dynamic`, `stochastic`, `policy` or `mixed` for a rule, a stochastic node, a modified treatment policy, or any other.
+   - `static`: a `Regimen`, or the structural `_StaticRegimen`. `_resolve_one` already stores a constant `DynamicRegimen` as a
+     `Regimen`;
+   - for a `DynamicRegimen`, by its predicates (`regimen.py:343-424`; no other class has them): `dynamic` for `is_rule`,
+     `stochastic` for `is_policy` (a known density), `policy` for `is_mtp` (a modified treatment policy), and
+     `incremental x<delta>` for `is_tilt` with the same scalar at every decision. Constants may stand beside a rule, a density or a
+     policy; two of those together are `mixed`;
+   - `mixed` for a tilt that differs by decision, a mapping tilt, and any other class, `LearnedRegimen` included.
 
-   Join the kinds in the order of the contrast with " vs ". Use the plan's own predicates (`is_rule`, `is_policy`,
-   `is_mtp`, `is_tilt`, `regimen.py:343-424`). A held design's later nodes are copies and do not count.
-5. **`procedure`.** `SequentialIPW`: `config.normalization`. `ParametricGFormula`: `draws=<n_draws>`.
-   `StructuralNestedMean`: `intercept blips` when no decision has a blip feature, else `feature blips`. A hazard fit:
-   `hazards by node` or `pooled hazards`, from `hazard_pooling`. `None` elsewhere.
+   `x1` is the natural course. Print a tilt so that 2 and 2.0 agree and 2.0000001 does not round to them.
+   **A contrast's value ignores its direction: sort the two kinds and join them with " and ".** Swapping the reference changes the
+   sign of the estimate and of every refit, and the `t` and `z` rules are two-sided, so the p-value is the same. `IPSI` without
+   `reference=` reports the reverse of I1's contrast. A held design's config holds one decision, so nothing is counted twice.
+5. **`procedure`.** `SequentialIPW`: `config.normalization`. `ParametricGFormula`: `draws=<n>`, from `estimator.n_draws`.
+   `StructuralNestedMean`: `intercept blips` when `config.nodes[i].features` is empty at every decision, else `feature blips`.
+   A hazard fit: `hazards by node` or `pooled hazards`, from `estimator.hazard_pooling`. `None` elsewhere.
+   `_longitudinal_configuration` then appends `isotonic` when `config.isotonic` and `node bounds` when `config.node_bounds` is not
+   empty, joined by ", ". The path readings do not see these two, because neither changes an initial hazard. Confirm that for
+   `node_bounds` before relying on it; if it does, append it in `_longitudinal_axes`.
 6. **`structural_configuration`.** `decisions=int(data.n_decisions)`, `horizon=int(data.n_times)` (one end-of-study
    outcome), `survival_model=None`, `targeting=None`, `weighted=bool(data.is_weighted)`, `procedure` from item 5, and
-   `regimens` from the result's `static_regimens` (the class takes only static ones): `static` or `static vs static`,
+   `regimens` from the result's `static_regimens` (the class takes only static ones): `static` or `static and static`,
    and `None` for a blip coefficient. This result has no `parameter_index` and its config no `survival_model`, so do not
    share the expressions of items 1 to 3. An error here is swallowed by `_read_configuration` (`refute.py:4579`).
 7. **`path_calibration_configuration` (INT:836).** The path readings take draw 1 of the initial hazards and have no
    estimand. So `horizon`, `regimens` and `targeting` are `None`, and `cross_fitting` stays `folds=k` with
    repeats. `procedure` stays, because pooling changes the initial hazards. Keep the clock rule for declared censoring,
    `path_method`, and the earlier check in `survival/diagnostics.py:1405`, whose reason is more specific.
-8. **The E-value reads two levels.** `_limit_reading` (`sensitivity/evalue.py:1373`) builds the configuration of the
-   numerator alone. Set `regimens` to the kinds of both levels, numerator first, when the selection names a denominator.
+8. **The E-value needs no edit.** `_limit_reading` (`sensitivity/evalue.py:1373`) reads the numerator alone, and that is enough:
+   `_select_survival` (`evalue.py:837`) refuses a pair that is not two static regimens.
 9. **`CalibrationScope` (INT:948).** Add `decisions`, `horizons`, `survival_models`, `regimens` and `procedures`,
    frozen in `__post_init__`. Add them after "node count" in `mismatches`, in the same place in `plain_mismatches`, and in
-   `describe` and `plain_scope`, so the "nearest fits studied" text shows what the fit is compared to.
+   `describe` and `plain_scope`, so the "nearest fits studied" text shows what the fit is compared to. Add node count, weights and targeting to those two as
+   well, which they omit today, and leave out an axis whose only covered value is `None`.
 
    | axis | `mismatches` | `plain_mismatches` | for `None` |
    | --- | --- | --- | --- |
    | `decisions` | `treatment decision count 1` | `1 treatment decision` (plural for others) | `no treatment decisions` |
    | `horizons` | `horizon 1` | `an estimate at another time (time point 1)` | `an estimate with no single time` |
    | `survival_models` | `survival model 'hazard'` | `another survival model (hazard)` | `no survival model` |
-   | `regimens` | `regimen kinds 'dynamic vs static'` | `other treatment plans (dynamic vs static)` | `treatment plans cleverly cannot name` |
+   | `regimens` | `regimen kinds 'dynamic and static'` | `other treatment plans (dynamic and static)` | `treatment plans cleverly cannot name` |
    | `procedures` | `procedure 'pooled hazards'` | `another setting (pooled hazards)` | `no such setting` |
 
    `iterated_mean` prints as "iterated mean". The existing targeting phrase gets words for `None`: "no hazard targeting".
@@ -138,13 +153,13 @@ new facts are the estimator's own algorithm and the data's design (nuisance stan
 
     | rows | decisions | horizons | survival_models | targeting_schemes | regimens | procedures |
     | --- | --- | --- | --- | --- | --- | --- |
-    | L1 | {2} | {2} | {"iterated_mean"} | {None} | {"static vs static"} | {None} |
-    | S1, B1 | {2} | {2} | {None} | {None} | {"static vs static"} | {None} |
-    | I1 | {2} | {2} | {None} | {None} | {"incremental x2 vs incremental x1"} | {None} |
-    | B2 | {2} | {2} | {None} | {None} | {"static vs static"} | {"hajek"} |
-    | B3 | {2} | {2} | {None} | {None} | {"static vs static"} | {"draws=10"} |
-    | SN1 | {2} | {2} | {None} | {None} | {"static vs static"} | {"intercept blips"} |
-    | E4 | {1} | {5} | {"hazard"} | {"iterative"} | {"static vs static"} | {"hazards by node"} |
+    | L1 | {2} | {2} | {"iterated_mean"} | {None} | {"static and static"} | {None} |
+    | S1, B1 | {2} | {2} | {None} | {None} | {"static and static"} | {None} |
+    | I1 | {2} | {2} | {None} | {None} | {"incremental x1 and incremental x2"} | {None} |
+    | B2 | {2} | {2} | {None} | {None} | {"static and static"} | {"hajek"} |
+    | B3 | {2} | {2} | {None} | {None} | {"static and static"} | {"draws=10"} |
+    | SN1 | {2} | {2} | {None} | {None} | {"static and static"} | {"intercept blips"} |
+    | E4 | {1} | {5} | {"hazard"} | {"iterative"} | {"static"} | {"hazards by node"} |
     | four `LTMLE` path rows | {1} | {None} | {"hazard"} | {None} | {None} | {"hazards by node"} |
 
     Read each value from the study's declaration, not from this table; T3 checks the two agree. The sentence of
@@ -155,7 +170,8 @@ new facts are the estimator's own algorithm and the data's design (nuisance stan
     X264 inserts after it.
 12. **The nearest row in `resolve` (INT:3110).** LJ1 leaves the new axes unset, so an unrelated fit can now lie nearer to it
     than to L1. Order candidates first by the mismatches on method, outcome family and treatment kind, then by all of them.
-    This changes the explanation only. X264 rewrites the same `min`; keep both keys when merging.
+    `fit` can be `None`, so give that a constant first key. Update the comment there and the docstring at
+    `test_refutation_gate.py:291`. This changes the explanation only. X264 rewrites the same `min`; keep both keys when merging.
 
 ## 4. Tests
 
@@ -164,13 +180,13 @@ or above each row's floor, and one shared fixture per fit.
 
 - **T1, the borrowers.** Every fit in the section 0 table gives `rung == "L0"`, `passed is None`, `bool(report)`
   raises `TypeError`, a finite statistic and p-value, and text that names its own unmet condition. For the E-value
-  fits, `limit_descriptive` is true, `limit` is unchanged, and the condition is named. Add an E-value whose denominator
-  alone is not static, and the text check of a weighted one-step hazard fit with 3 visits and n = 9,000, which must be
+  fits, `limit_descriptive` is true, `limit` is unchanged, and the condition is named. Assert that an E-value whose
+  denominator alone is not static is refused. Assert the declared-censoring text. Add the text check of a weighted one-step hazard fit with 3 visits and n = 9,000, which must be
   compared with L1 and not with LJ1.
 - **T2, the controls, through the shipped calls.** The study fit of each of the seven cells keeps `L2` and a Boolean
   `passed` on its placebo, and the six end-of-study ones on their negative control. E4's limit at t = 5 is not
   descriptive. A path fit with `repeats=2` keeps the resolution of the same fit at `repeats=1`. A constant
-  `DynamicRegimen` keeps L1's verdict. If #1281 has merged, its empty-guard fit keeps its path resolution.
+  `DynamicRegimen` keeps L1's verdict. I1's fit with no `reference=` keeps its verdict, with the p-value of the reversed contrast. If #1281 has merged, its empty-guard fit keeps its path resolution.
 - **T3, containment.** In the three registry tests (`..._longitudinal_registry`, `test_longitudinal_calibration_registry`,
   `test_sensitivity_limit_coverage_registry`) fill the new facts, which `cells.csv` predates, from the
   study's declaration, and pin them with `fit_configuration` on one fresh study fit per cell. Never fill
@@ -182,7 +198,8 @@ or above each row's floor, and one shared fixture per fit.
   show that the assertion fails on the dropped and on the widened row.
 - **T5, one axis at a time.** From the measured configuration of each edited row, changing only one value
   loses the licence, and `mismatches` names that axis alone.
-- **T6, plain text.** `test_check_summaries.py`: `AXIS_WORDS` entries and cases for the five axes, and the `None` phrases.
+- **T6, plain text.** `test_check_summaries.py`: `AXIS_WORDS` entries and cases for the five axes, the `None` phrases, the new
+  words for `known mechanism`, and a repeated cross-fit.
 - **T7, the band exemption.** `refute` refuses a placebo on a held dose with a covariate band. The band
   study's rows are the only ones the containment exemption skips. The test's docstring says that weights and regimens still
   borrow LJ1 until X322.
@@ -212,14 +229,15 @@ new axes unset. `plotting` marks a descriptive E-value limit already (`test_plot
 
 ## 7. Docs
 
-- `validation-methods.md`: the axis list ("A `CalibrationScope` has these axes"), which already omits node count, weights and
+- `validation-methods.md`: the sentence at line 5394 on the nearest row; the axis list ("A `CalibrationScope` has these axes"), which already omits node count, weights and
   targeting; the longitudinal placebo and negative-control table lines; the scope paragraph of "Structural nested mean
   refutation"; and the `time_to_event` line of the E-value table with its paragraph.
 - `method-evidence/refuter-calibration-longitudinal.md`: the Limitations lines on nodes, regimen kinds, blips and draws become
   true, so state the full scope once. The line that says another learner prints no verdict is wrong; correct it. Result says that the
   registry holds 20 rows, and it holds 13.
 - `method-evidence/evalue-limit-coverage.md`: the `time_to_event` line of "Result": iterative targeting, one
-  held baseline treatment, t = 5, a hazard per node, estimated censoring, unweighted.
+  held baseline treatment, t = 5, a hazard per node, estimated censoring, no monotone projection
+  or node bounds, unweighted.
 - Search the user guide and notebooks for text that promises a verdict on these fits. Check the stored outputs of
   `discharge-to-readmission`, `longitudinal-survival` and `separable-effects`. Then run
   `tests.docs_impact` and `nox -s docs`. The roadmap has no X320 entry.
