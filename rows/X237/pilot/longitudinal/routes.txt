@@ -20,3 +20,14 @@ ltmle-surv-multi-r0.1              d=36   m_K=    336 d/m=0.107 | lev cover=0.92
 sdr-surv-multi-r0.02               d=7    m_K=    336 d/m=0.021 | lev cover=0.947 SE/SD=0.996 bias/SD=-0.02 | ate cover=0.944 SE/SD=0.991 bias/SD=-0.03 | R=1000 fail=0 row=None 128s
 sdr-surv-multi-r0.1                d=36   m_K=    336 d/m=0.107 | lev cover=0.933 SE/SD=0.934 bias/SD=+0.18 | ate cover=0.929 SE/SD=0.940 bias/SD=-0.01 | R=1000 fail=0 row=None 200s
 hazard-surv-multi-r0.02            d=44   m_K=   2825 d/m=0.016 | lev cover=0.950 SE/SD=0.986 bias/SD=-0.01 | ate cover=0.954 SE/SD=1.007 bias/SD=+0.01 | R=1000 fail=0 row=G62.three_node 306s
+hazard-surv-multi-r0.1             d=220  m_K=   2825 d/m=0.078 | lev cover=0.932 SE/SD=0.914 bias/SD=+0.04 | ate cover=0.912 SE/SD=0.881 bias/SD=-0.02 | R=400 fail=0 row=G62.three_node 437s
+ltmle-conf-K2-r0.02                d=10   m_K=    506 d/m=0.020 | lev cover=0.942 SE/SD=0.983 bias/SD=+0.01 | ate cover=0.952 SE/SD=0.992 bias/SD=+0.04 | R=1000 fail=0 row=None 11s
+ltmle-conf-K2-r0.1                 d=50   m_K=    505 d/m=0.099 | lev cover=0.931 SE/SD=0.947 bias/SD=-0.04 | ate cover=0.934 SE/SD=0.937 bias/SD=-0.04 | R=1000 fail=0 row=None 38s
+ltmle-conf-K3-r0.02                d=10   m_K=    539 d/m=0.019 | lev cover=0.936 SE/SD=0.972 bias/SD=-0.02 | ate cover=0.944 SE/SD=1.000 bias/SD=-0.04 | R=927 fail=73 row=None 61s
+ltmle-conf-K3-r0.1                 d=50   m_K=    541 d/m=0.092 | lev cover=0.923 SE/SD=0.916 bias/SD=-0.02 | ate cover=0.925 SE/SD=0.912 bias/SD=-0.07 | R=898 fail=102 row=None 108s
+gcomp-K2-r0.02                     d=10   m_K=    488 d/m=0.021 | lev cover=0.929 SE/SD=0.916 bias/SD=-0.02 | ate cover=0.934 SE/SD=0.933 bias/SD=-0.00 | R=1000 fail=0 row=None 9s
+gcomp-K2-r0.1                      d=50   m_K=    488 d/m=0.103 | lev cover=0.948 SE/SD=0.966 bias/SD=-0.04 | ate cover=0.939 SE/SD=0.975 bias/SD=-0.09 | R=1000 fail=0 row=None 30s
+ladder-K2-n8000                    d=40   m_K=   2017 d/m=0.020 | lev cover=0.950 SE/SD=0.978 bias/SD=-0.07 | ate cover=0.944 SE/SD=1.003 bias/SD=-0.05 | R=1000 fail=0 row=None 51s
+ladder-K2-n32000                   d=160  m_K=   8123 d/m=0.020 | lev cover=0.928 SE/SD=0.949 bias/SD=-0.01 | ate cover=0.946 SE/SD=0.969 bias/SD=-0.02 | R=500 fail=0 row=None 806s
+ladder-K3-n16000                   d=40   m_K=   2100 d/m=0.019 | lev cover=0.945 SE/SD=0.976 bias/SD=-0.04 | ate cover=0.948 SE/SD=0.990 bias/SD=-0.06 | R=999 fail=1 row=None 992s
+ladder-K4-n32000                   d=40   m_K=   1972 d/m=0.020 | lev cover=0.968 SE/SD=1.034 bias/SD=-0.01 | ate cover=0.942 SE/SD=0.972 bias/SD=+0.04 | R=500 fail=0 row=None 1098s
