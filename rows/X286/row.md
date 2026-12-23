@@ -2,9 +2,9 @@
 order: 269
 priority: S1
 title: [Limit missingness tilt validation to measured shifts](scope.md)
-status: S1 EFA-103 fix, implementation reviewed, merging in the six-PR batch with cleverly-tmle PR 1282
+status: done, merged in cleverly-tmle PR 1285, which carries PR 1282
 owner: Claude (X286 thread)
-next: Close the row once the batch PR that carries cleverly-tmle PR 1282 has merged.
+next: nothing. X321 follows.
 ---
 
 ## Log
@@ -15,3 +15,5 @@ next: Close the row once the batch PR that carries cleverly-tmle PR 1282 has mer
 - 2026-12-23: the third plan review found no blocker or major; rev 4 fixes its minor. Handed to an implementation thread.
 - 2026-12-23: claimed for the implementation phase.
 - 2026-12-23: implementation reviewed (0 blockers, 0 majors), findings fixed, cleverly-tmle PR 1282 opened.
+- 2026-12-23: the batch review found that a fit past the outcome-model width limit kept its tilt licenses; fixed in `bcfd4141`.
+- 2026-12-23: merged into cleverly-tmle main in batch PR 1285 (`6a08da3d`).
