@@ -24,7 +24,9 @@ approximate conversion.
   (3.002, 4.321) and the equal-strength 3.52. A mutation control splits the reading into two
   sentences and shows that the battery then loses the trade-off.
 - Six notebooks are re-executed for the new reading. Only the reading and the line numbers in warnings
-  changed; no printed number moved.
+  changed; no printed number moved. Main has moved since, up to `6a08da3d`. The runtime tests replay
+  five of them on it. For the twins notebook, which takes 95 minutes, a small fit of the same
+  shape prints the same 649 lines on the code it ran on and on this branch.
 - Shared test lists: `tests/tiers.py` gains `evalue_pages`, the new module of page checks, in the
   `once` tier. No threshold, exemption or allow-list changes.
 

@@ -9,9 +9,7 @@ nothing. The branch already holds main at `913b0c66` and the batch of six waitin
 re-executed on top of both, from a clean tree: only the E-value reading and the line numbers in
 warnings differ, and no number moved.
 
-**Next: open the PR once the batch has merged.**
-
-1. Merge main. If the batch gained library changes after `70bfde6b`, check whether they reach the
-   twins notebook (a 95-minute run); the runtime tests catch the other five.
-2. Rerun `tests.docs_impact` with [pr-body.md](pr-body.md), and the tests of what the merge changed.
-3. Open the PR, merge it when CI is green, and close the row.
+**Next: merge cleverly-tmle PR #1290 once CI is green, then close the row** with
+`python tools/plans.py close-row X188`. The branch holds main at `6a08da3d`. The changes that landed
+after the notebook runs do not reach the twins notebook: a small fit of its shape prints the same
+649 lines on both versions, so it needs no new run.
