@@ -5,28 +5,29 @@
 2026-12-23. **State:** Part A of [plan.md](plan.md) rev 6 (point TMLE) is coded, reviewed twice and once more after
 registration, and its study passed. It merged into cleverly-tmle main on 2026-12-23 as #1280, inside batch PR #1285
 (`6a08da3d`).
-Part B (longitudinal in-sample fits) is coded and reviewed. Its count over registered cells and its study pilot are running.
+Part B (longitudinal in-sample fits, and events in point fits) is coded. Its count over registered cells and its main study are running.
 
 - **Branches:** Part B's is below. Part A's are all merged and need no keeping.
 - **Added by the batch to Part A:** `in-sample-design-width` has eight clause-binding witnesses, which the property
   differential needs of a registered study (Part B's study needs its own), and the `T21` shift docs name the width limit.
 - **Open PRs:** none.
-- **Running jobs:** the Part B pilot and count, below.
-- **Open decisions:** one, for Part B: whether rare events count (below). Eric chose .02 on 2026-12-22, and the constants are `DESIGN_WIDTH_LIMIT` and `CLUSTER_WIDTH_CAP`
+- **Running jobs:** the Part B count and study, below.
+- **Open decisions:** none. Eric chose on 2026-12-23 that events count in point and longitudinal fits. He chose .02 on 2026-12-22, and the constants are `DESIGN_WIDTH_LIMIT` and `CLUSTER_WIDTH_CAP`
   in `src/cleverly/_support_rows.py`.
 - **Part B, coded and reviewed twice:** [plan-b.md](plan-b.md) rev 7 on cleverly-tmle `claude/project-thread-2p7gdd`, in the
-  thread "Implement longitudinal width limit [X237]". It starts from an earlier head of the batch PR, which
-  has merged: merge main now. [Review 1](impl-review-b1.md) had 5 majors and [review 2](impl-review-b2.md) 4 minors, all fixed.
+  thread "Implement longitudinal width limit [X237]". Main with #1285 is merged in (`4c15890c`). [Review 1](impl-review-b1.md) had 5 majors and [review 2](impl-review-b2.md) 4 minors, all fixed.
   - **Count** (section 9, step 1): over the first 1,000 draws of the cells near a limit, no interval that a study measured
     loses its label, so the stop rule does not apply. The rest of the 2,000 draws is running. Finish with
     `python -m tests.studies.longitudinal_width_counts derive`, then regenerate `src/cleverly/_studied_widths.py`.
   - **Study pilot** ([brief](pilot-b-brief.md)): done, 4,000 draws a design. Every design at a limit passes with room. Two controls
     were not narrow enough, were widened (below) and have their own 4,000 draws.
   - **Design review** ([report](design-review-b1.md)): 1 blocker and 3 should-fix, all fixed. [Review 2](design-review-b2.md): queue as is.
-  - **Study run:** [brief](run-brief-b.md), ready. It needs a run-only thread. At registration `clause-binding-reasons.csv`
+  - **Study run:** [brief](run-brief-b.md), started 2026-12-23 15:43 UTC at `04bc4e2e` on `claude/project-thread-iwnu3o` (both
+    repos, checkpoints in `ckpt/x237b/`). The [page draft](evidence-page-b-draft.md) waits for its numbers. At registration `clause-binding-reasons.csv`
     needs two `implied by: every completed fit` rows (review 2, N6).
-  - **Open with Eric** (decision card, 2026-12-23): whether events count, and in Part A's point fits too. Plan section 10 says
-    what each answer drops. Only the point branch (cell 27) waits for it, and it is not coded.
+  - **Decided by Eric** (2026-12-23): events count in point fits too. The point branch is coded (`events` and `arm_events` in `_candidates`), and
+    its study is `in-sample-design-width-events` (plan section 11). No registered point cell has moved so far.
+    [Implementation review](impl-review-events.md) and [design review](design-review-events.md): all fixed. The run has a [brief](run-brief-events.md).
   - **Then** the study page and grids, the tutorials whose labels move, the docs review and the PR.
   - **Differences from the plan** are [below](#part-b-differences-from-the-plan).
 - **Study result, Part A:** run finished 2026-12-23 03:31 UTC at `d80d4309`. 73 of 73 gated cells and 3 of 3 primary tests
