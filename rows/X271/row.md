@@ -2,9 +2,9 @@
 order: 254
 priority: S1
 title: [Limit point contrast support to measured questions](scope.md)
-status: S1 EFA-088 implementation reviewed, GCP checks running
+status: S1 EFA-088 [library PR 1276](https://github.com/esbraun/cleverly-tmle/pull/1276) in CI
 owner: Codex (audit/x271)
-next: Inspect the [GCP gates](progress.md), fix failures and independently review any changes.
+next: Monitor CI, resolve any overlap, verify the merge and archive.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Inspect the [GCP gates](progress.md), fix failures and independently revie
 - 2026-12-22 [Plan PR](https://github.com/esbraun/cleverly-beta-plans/pull/2092) merged. Point qualification and independent arithmetic checks pushed.
 - 2026-12-22 [Implementation review](implementation-review-2.md) and [statistical review](statistical-review-2.md) cleared after remediation. Tier disclosure added.
 - 2026-12-22 [Reviews merged](https://github.com/esbraun/cleverly-beta-plans/pull/2101). Started GCP verification on f0ae5a4befc.
+- 2026-12-22 GCP gates passed and resources removed. [Implementation](implementation-review-3.md) and [statistical](statistical-review-3.md) reviews clear. Opened library PR 1276.
