@@ -10,21 +10,32 @@ support a registered claim.
 | `scales.py` | redraws each data set for the treated share and mean outcome that put a residual part on the curve's scale |
 | `read.py` | every candidate rule on the same saved fits |
 | `sizing.py`, `sizing.txt` | gate pass probabilities for the plan's rule and each control |
+| `cap.py`, `cap.txt` | other caps on the factor |
+| `att_floor.py` | the `site24` ATT below the floor, by count: SE, SD, bias and coverage |
 | `correlation.py`, `correlation.txt` | normal cluster totals with independent and with fully shared rows |
 | `table-study-laws.txt`, `table-wide.txt`, `table-fresh-laws.txt` | the readings |
 | `exact-check.txt` | the closed form of the level against the shipped base variance, by brute force |
 
-A table cell reads coverage / root-mean-square SE over the SD / median width over the uncorrected normal interval. The
-candidates are `base` (no factor), `U` (the plan's factor with today's reference df), `U+closed` (df of the deciding clusters), `U+exact`
-(Bell-McCaffrey df of the reported form), `U+min` (**the plan's rule**, the smaller of the two) and `U+minarm` (the smallest df over the arms). `c` is today's
+A table cell reads coverage / root-mean-square SE over the SD / median width over the uncorrected normal interval. `c` is today's
 cluster count of the arm, and today's floor is `c` = 2.
+
+| candidate | factor | df |
+| --- | --- | --- |
+| `shipped` | today's | today's |
+| `base` | none | today's reference |
+| `U` | on the whole variance | today's reference |
+| `U+min` | on the whole variance | the smaller of the exact and the deciding-clusters df (revision 2 of the plan) |
+| `R` | on the arm's residual part | today's reference |
+| `R+minarm` | as `R` | the smallest df over the arms |
+| `R+exact` | as `R` | the exact df alone |
+| `R+min` | as `R` | the smaller of the two (**the plan's rule**) |
 
 **Audit.** `read.py` rebuilds the shipped base variance from the saved pieces, fold-evaluated fits included. No
 cell differs by more than 1e-6 (a miss prints `AUDIT`).
 
-**Which draws chose the rule.** The factor was chosen on laws of `few_cluster_point_estimands` and `sparse_arm_support` and then read on the first five laws of
-`fresh.py`. Those five also corrected the df: review 1 found that the ATT, PAR and PAF residuals were not on the curve's scale. The smaller of the two df was chosen on theory and
-`correlation.py`, before `siteu`, `fold15` and `insample14` were read. So only those three laws are fresh for the final rule. The registered study draws
-everything again.
+**Which draws chose the rule.** The form of the factor was chosen on laws of `few_cluster_point_estimands` and `sparse_arm_support`. Review 1 corrected the scale of the ATT, PAR and PAF residuals. The smaller of the two df was chosen on theory and
+`correlation.py`, before `siteu`, `fold15` and `insample14` were read. The factor moved to the residual part after review 2 read `site24`: that is where its `E` is derived, and `site24` showed the cost of doing
+otherwise. So no law of `fresh.py` is fresh for every choice. After that move 8,000 more fits each were drawn on `siteu` and `site24`, 4,000 on `fold15` and 2,000 on `site24k`, all counted in the tables. A cap of 3 or 5 was read then and rejected.
+The registered study draws everything again.
 
 A delete-one-cluster refit of the fluctuation was read in revision 1 and rejected. Its columns are in the table of commit `d7020ce6`.
