@@ -1,96 +1,289 @@
-site ate
-  U+dall: cov 0.964 SE/SD 1.001+-0.013 P(SE gate at 40000) 1.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 1.85 (n 236), just above: 1.71 (n 218); coverage c<2 0.984, c in [2,3) 0.972; share c<2 0.260
-  shipped: cov 0.968 SE/SD 1.127+-0.014 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 9.67 (n 236), just above: 1.50 (n 218); coverage c<2 1.000, c in [2,3) 0.965; share c<2 0.260
-  base: cov 0.906 SE/SD 0.870+-0.011 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 0.0000
-site att
-  U+dall: cov 0.929 SE/SD 0.991+-0.016 P(SE gate at 40000) 1.0000 P(cov lower>=.935) 0.0000
-     width/base just below 2: 1.56 (n 246), just above: 1.49 (n 260); coverage c<2 0.953, c in [2,3) 0.937; share c<2 0.264
-  shipped: cov 0.951 SE/SD 1.129+-0.019 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 10.09 (n 246), just above: 1.56 (n 260); coverage c<2 1.000, c in [2,3) 0.942; share c<2 0.264
-  base: cov 0.878 SE/SD 0.827+-0.012 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 0.0000
-site ey1
-  U+dall: cov 0.960 SE/SD 1.000+-0.013 P(SE gate at 40000) 1.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 2.54 (n 143), just above: 2.18 (n 136); coverage c<2 0.996, c in [2,3) 0.995; share c<2 0.141
-  shipped: cov 0.958 SE/SD 1.125+-0.015 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 11.23 (n 143), just above: 1.72 (n 136); coverage c<2 1.000, c in [2,3) 0.979; share c<2 0.141
-  base: cov 0.904 SE/SD 0.869+-0.011 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 0.0000
-site ey0
-  U+dall: cov 0.958 SE/SD 1.011+-0.014 P(SE gate at 40000) 1.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 2.53 (n 125), just above: 2.26 (n 135); coverage c<2 1.000, c in [2,3) 0.992; share c<2 0.142
-  shipped: cov 0.957 SE/SD 1.139+-0.016 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 11.23 (n 125), just above: 1.72 (n 135); coverage c<2 1.000, c in [2,3) 0.982; share c<2 0.142
-  base: cov 0.904 SE/SD 0.876+-0.011 P(SE gate at 40000) 0.0000 P(cov lower>=.935) 0.0000
-site24 ate
-  U+dall: cov 0.972 SE/SD 1.038+-0.013 P(SE gate at 20000) 0.9977 P(cov lower>=.935) 1.0000
-     width/base just below 2: 1.81 (n 225), just above: 1.69 (n 224); coverage c<2 0.976, c in [2,3) 0.972; share c<2 0.337
-  shipped: cov 0.986 SE/SD 1.194+-0.015 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 9.68 (n 225), just above: 1.73 (n 224); coverage c<2 1.000, c in [2,3) 0.980; share c<2 0.337
-  base: cov 0.931 SE/SD 0.898+-0.011 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 0.0000
-site24 att
-  U+dall: cov 0.953 SE/SD 1.025+-0.015 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 1.50 (n 267), just above: 1.49 (n 252); coverage c<2 0.933, c in [2,3) 0.965; share c<2 0.352
-  shipped: cov 0.982 SE/SD 1.171+-0.018 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 9.44 (n 267), just above: 1.71 (n 252); coverage c<2 1.000, c in [2,3) 0.971; share c<2 0.352
-  base: cov 0.930 SE/SD 0.873+-0.012 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 0.0000
-site24 ey1
-  U+dall: cov 0.971 SE/SD 1.075+-0.014 P(SE gate at 20000) 0.0003 P(cov lower>=.935) 1.0000
-     width/base just below 2: 2.29 (n 147), just above: 2.15 (n 142); coverage c<2 0.988, c in [2,3) 0.984; share c<2 0.189
-  shipped: cov 0.981 SE/SD 1.239+-0.017 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 11.23 (n 147), just above: 1.95 (n 142); coverage c<2 1.000, c in [2,3) 0.991; share c<2 0.189
-  base: cov 0.936 SE/SD 0.926+-0.012 P(SE gate at 20000) 0.0004 P(cov lower>=.935) 0.0265
-site24 ey0
-  U+dall: cov 0.976 SE/SD 1.068+-0.014 P(SE gate at 20000) 0.0113 P(cov lower>=.935) 1.0000
-     width/base just below 2: 2.37 (n 140), just above: 2.06 (n 159); coverage c<2 0.989, c in [2,3) 0.988; share c<2 0.191
-  shipped: cov 0.983 SE/SD 1.230+-0.016 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
-     width/base just below 2: 11.23 (n 140), just above: 1.95 (n 159); coverage c<2 1.000, c in [2,3) 0.984; share c<2 0.191
-  base: cov 0.940 SE/SD 0.919+-0.012 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 0.6622
-within14 ate
-  U+dall: cov 0.953 SE/SD 0.997+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.968 SE/SD 1.098+-0.013 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
-  base: cov 0.952 SE/SD 0.992+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-within14 att
-  U+dall: cov 0.957 SE/SD 1.012+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.967 SE/SD 1.119+-0.013 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
-  base: cov 0.952 SE/SD 0.999+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-within14 ey1
-  U+dall: cov 0.946 SE/SD 1.000+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9999
-  shipped: cov 0.961 SE/SD 1.100+-0.013 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
-  base: cov 0.944 SE/SD 0.995+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9982
-within14 ey0
-  U+dall: cov 0.953 SE/SD 1.011+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.963 SE/SD 1.113+-0.013 P(SE gate at 20000) 0.0000 P(cov lower>=.935) 1.0000
-  base: cov 0.951 SE/SD 1.005+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-thin ate
-  U+dall: cov 0.948 SE/SD 1.002+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.950 SE/SD 1.023+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  base: cov 0.944 SE/SD 0.988+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9971
-thin att
-  U+dall: cov 0.951 SE/SD 1.004+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.951 SE/SD 1.033+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  base: cov 0.944 SE/SD 1.004+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9953
-thin ey1
-  U+dall: cov 0.952 SE/SD 1.014+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.954 SE/SD 1.035+-0.012 P(SE gate at 20000) 0.9999 P(cov lower>=.935) 1.0000
-  base: cov 0.945 SE/SD 0.998+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 0.9996
-thin ey0
-  U+dall: cov 0.952 SE/SD 0.999+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.952 SE/SD 1.008+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  base: cov 0.950 SE/SD 0.997+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-weights ate
-  U+dall: cov 0.962 SE/SD 1.002+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.973 SE/SD 1.049+-0.012 P(SE gate at 20000) 0.9117 P(cov lower>=.935) 1.0000
-  base: cov 0.960 SE/SD 0.998+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-weights att
-  U+dall: cov 0.964 SE/SD 1.011+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.977 SE/SD 1.064+-0.012 P(SE gate at 20000) 0.0715 P(cov lower>=.935) 1.0000
-  base: cov 0.961 SE/SD 1.001+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-weights ey1
-  U+dall: cov 0.962 SE/SD 1.017+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.970 SE/SD 1.065+-0.012 P(SE gate at 20000) 0.0410 P(cov lower>=.935) 1.0000
-  base: cov 0.961 SE/SD 1.013+-0.011 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-weights ey0
-  U+dall: cov 0.964 SE/SD 1.000+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
-  shipped: cov 0.971 SE/SD 1.046+-0.012 P(SE gate at 20000) 0.9578 P(cov lower>=.935) 1.0000
-  base: cov 0.962 SE/SD 0.996+-0.012 P(SE gate at 20000) 1.0000 P(cov lower>=.935) 1.0000
+== site: errors {'fresh-site': 0}
+site       ate  plan           n 4000 cov 0.9640 SE/SD 1.001 | c<2 0.260 of fits, cov 0.984; [2,3) 0.149, 0.972; jump 1.08 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ate  exact df       n 4000 cov 0.9535 SE/SD 1.001 | c<2 0.260 of fits, cov 0.958; [2,3) 0.149, 0.961; jump 1.01 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ate  closed df      n 4000 cov 0.9640 SE/SD 1.001 | c<2 0.260 of fits, cov 0.984; [2,3) 0.149, 0.972; jump 1.08 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ate  reference df   n 4000 cov 0.9420 SE/SD 1.001 | c<2 0.260 of fits, cov 0.943; [2,3) 0.149, 0.943; jump 1.02 | P cov>=.935 0.9994 cov<=.98 1.0000 SE 1.0000 below 0.8300 above 0.4922 jump 1.0000
+site       ate  min over arms  n 4000 cov 0.9860 SE/SD 1.001 | c<2 0.260 of fits, cov 1.000; [2,3) 0.149, 0.998; jump 1.15 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ate  half df        n 4000 cov 0.9805 SE/SD 1.001 | c<2 0.260 of fits, cov 0.999; [2,3) 0.149, 0.990; jump 1.17 | P cov>=.935 1.0000 cov<=.98 0.0004 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ate  no factor      n 4000 cov 0.9062 SE/SD 0.870 | c<2 0.260 of fits, cov 0.866; [2,3) 0.149, 0.906; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+site       ate  today          n 4000 cov 0.9683 SE/SD 1.127 | c<2 0.260 of fits, cov 1.000; [2,3) 0.149, 0.965; jump 6.43 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+site       att  plan           n 4000 cov 0.9513 SE/SD 0.991 | c<2 0.264 of fits, cov 0.980; [2,3) 0.189, 0.958; jump 1.13 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       att  exact df       n 4000 cov 0.9343 SE/SD 0.991 | c<2 0.264 of fits, cov 0.941; [2,3) 0.189, 0.942; jump 1.00 | P cov>=.935 0.0007 cov<=.98 1.0000 SE 1.0000 below 0.5436 above 0.4540 jump 1.0000
+site       att  closed df      n 4000 cov 0.9513 SE/SD 0.991 | c<2 0.264 of fits, cov 0.980; [2,3) 0.189, 0.958; jump 1.13 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       att  reference df   n 4000 cov 0.9173 SE/SD 0.991 | c<2 0.264 of fits, cov 0.930; [2,3) 0.189, 0.921; jump 1.02 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 1.0000 below 0.0000 above 0.0000 jump 1.0000
+site       att  min over arms  n 4000 cov 0.9815 SE/SD 0.991 | c<2 0.264 of fits, cov 1.000; [2,3) 0.189, 0.996; jump 1.14 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       att  half df        n 4000 cov 0.9695 SE/SD 0.991 | c<2 0.264 of fits, cov 0.992; [2,3) 0.189, 0.983; jump 1.32 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.0013
+site       att  no factor      n 4000 cov 0.8780 SE/SD 0.827 | c<2 0.264 of fits, cov 0.871; [2,3) 0.189, 0.857; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+site       att  today          n 4000 cov 0.9510 SE/SD 1.129 | c<2 0.264 of fits, cov 1.000; [2,3) 0.189, 0.942; jump 6.48 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 0.4540 jump 0.0000
+site       ey1  plan           n 4000 cov 0.9597 SE/SD 1.000 | c<2 0.141 of fits, cov 0.996; [2,3) 0.095, 0.995; jump 1.17 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ey1  exact df       n 4000 cov 0.9483 SE/SD 1.000 | c<2 0.141 of fits, cov 0.966; [2,3) 0.095, 0.966; jump 1.05 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ey1  closed df      n 4000 cov 0.9597 SE/SD 1.000 | c<2 0.141 of fits, cov 0.996; [2,3) 0.095, 0.995; jump 1.17 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ey1  reference df   n 4000 cov 0.9375 SE/SD 1.000 | c<2 0.141 of fits, cov 0.961; [2,3) 0.095, 0.942; jump 1.04 | P cov>=.935 0.2928 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 0.2133 jump 1.0000
+site       ey1  min over arms  n 4000 cov 0.9718 SE/SD 1.000 | c<2 0.141 of fits, cov 0.998; [2,3) 0.095, 0.997; jump 1.18 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ey1  half df        n 4000 cov 0.9762 SE/SD 1.000 | c<2 0.141 of fits, cov 1.000; [2,3) 0.095, 1.000; jump 1.41 | P cov>=.935 1.0000 cov<=.98 0.9945 SE 1.0000 below 1.0000 above 1.0000 jump 0.0000
+site       ey1  no factor      n 4000 cov 0.9040 SE/SD 0.869 | c<2 0.141 of fits, cov 0.865; [2,3) 0.095, 0.876; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+site       ey1  today          n 4000 cov 0.9580 SE/SD 1.125 | c<2 0.141 of fits, cov 1.000; [2,3) 0.095, 0.979; jump 6.52 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+site       ey0  plan           n 4000 cov 0.9575 SE/SD 1.011 | c<2 0.142 of fits, cov 1.000; [2,3) 0.098, 0.992; jump 1.12 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ey0  exact df       n 4000 cov 0.9477 SE/SD 1.011 | c<2 0.142 of fits, cov 0.967; [2,3) 0.098, 0.974; jump 1.02 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ey0  closed df      n 4000 cov 0.9575 SE/SD 1.011 | c<2 0.142 of fits, cov 1.000; [2,3) 0.098, 0.992; jump 1.12 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ey0  reference df   n 4000 cov 0.9380 SE/SD 1.011 | c<2 0.142 of fits, cov 0.961; [2,3) 0.098, 0.962; jump 1.04 | P cov>=.935 0.4476 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ey0  min over arms  n 4000 cov 0.9675 SE/SD 1.011 | c<2 0.142 of fits, cov 1.000; [2,3) 0.098, 1.000; jump 1.19 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site       ey0  half df        n 4000 cov 0.9725 SE/SD 1.011 | c<2 0.142 of fits, cov 1.000; [2,3) 0.098, 0.995; jump 1.27 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.0735
+site       ey0  no factor      n 4000 cov 0.9040 SE/SD 0.876 | c<2 0.142 of fits, cov 0.877; [2,3) 0.098, 0.892; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+site       ey0  today          n 4000 cov 0.9567 SE/SD 1.139 | c<2 0.142 of fits, cov 1.000; [2,3) 0.098, 0.982; jump 6.52 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+== site24: errors {'fresh-site24': 22}
+site24     ate  plan           n 3978 cov 0.9723 SE/SD 1.038 | c<2 0.337 of fits, cov 0.976; [2,3) 0.164, 0.972; jump 1.07 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24     ate  exact df       n 3978 cov 0.9620 SE/SD 1.038 | c<2 0.337 of fits, cov 0.951; [2,3) 0.164, 0.968; jump 1.02 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24     ate  closed df      n 3978 cov 0.9723 SE/SD 1.038 | c<2 0.337 of fits, cov 0.976; [2,3) 0.164, 0.972; jump 1.07 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24     ate  reference df   n 3978 cov 0.9590 SE/SD 1.038 | c<2 0.337 of fits, cov 0.944; [2,3) 0.164, 0.963; jump 1.03 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 0.9669 above 1.0000 jump 1.0000
+site24     ate  min over arms  n 3978 cov 0.9897 SE/SD 1.038 | c<2 0.337 of fits, cov 1.000; [2,3) 0.164, 1.000; jump 1.15 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24     ate  half df        n 3978 cov 0.9899 SE/SD 1.038 | c<2 0.337 of fits, cov 0.996; [2,3) 0.164, 0.994; jump 1.13 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.9935
+site24     ate  no factor      n 3978 cov 0.9309 SE/SD 0.898 | c<2 0.337 of fits, cov 0.881; [2,3) 0.164, 0.943; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.5552 jump 1.0000
+site24     ate  today          n 3978 cov 0.9857 SE/SD 1.194 | c<2 0.337 of fits, cov 1.000; [2,3) 0.164, 0.980; jump 5.61 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+site24     att  plan           n 3978 cov 0.9595 SE/SD 1.025 | c<2 0.352 of fits, cov 0.946; [2,3) 0.172, 0.974; jump 1.00 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 0.9993 above 1.0000 jump 1.0000
+site24     att  exact df       n 3978 cov 0.9522 SE/SD 1.025 | c<2 0.352 of fits, cov 0.930; [2,3) 0.172, 0.965; jump 0.99 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 0.0000 above 1.0000 jump 1.0000
+site24     att  closed df      n 3978 cov 0.9595 SE/SD 1.025 | c<2 0.352 of fits, cov 0.946; [2,3) 0.172, 0.974; jump 1.00 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 0.9993 above 1.0000 jump 1.0000
+site24     att  reference df   n 3978 cov 0.9517 SE/SD 1.025 | c<2 0.352 of fits, cov 0.930; [2,3) 0.172, 0.964; jump 0.99 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 0.0000 above 1.0000 jump 1.0000
+site24     att  min over arms  n 3978 cov 0.9910 SE/SD 1.025 | c<2 0.352 of fits, cov 1.000; [2,3) 0.172, 1.000; jump 1.14 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24     att  half df        n 3978 cov 0.9824 SE/SD 1.025 | c<2 0.352 of fits, cov 0.978; [2,3) 0.172, 0.988; jump 1.03 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24     att  no factor      n 3978 cov 0.9299 SE/SD 0.873 | c<2 0.352 of fits, cov 0.904; [2,3) 0.172, 0.928; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+site24     att  today          n 3978 cov 0.9822 SE/SD 1.171 | c<2 0.352 of fits, cov 1.000; [2,3) 0.172, 0.971; jump 5.53 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+site24     ey1  plan           n 3978 cov 0.9711 SE/SD 1.075 | c<2 0.189 of fits, cov 0.988; [2,3) 0.109, 0.984; jump 1.06 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0001 below 1.0000 above 1.0000 jump 1.0000
+site24     ey1  exact df       n 3978 cov 0.9638 SE/SD 1.075 | c<2 0.189 of fits, cov 0.956; [2,3) 0.109, 0.981; jump 1.02 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0001 below 1.0000 above 1.0000 jump 1.0000
+site24     ey1  closed df      n 3978 cov 0.9711 SE/SD 1.075 | c<2 0.189 of fits, cov 0.988; [2,3) 0.109, 0.984; jump 1.06 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0001 below 1.0000 above 1.0000 jump 1.0000
+site24     ey1  reference df   n 3978 cov 0.9610 SE/SD 1.075 | c<2 0.189 of fits, cov 0.953; [2,3) 0.109, 0.965; jump 1.06 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0001 below 1.0000 above 1.0000 jump 1.0000
+site24     ey1  min over arms  n 3978 cov 0.9791 SE/SD 1.075 | c<2 0.189 of fits, cov 1.000; [2,3) 0.109, 1.000; jump 1.19 | P cov>=.935 1.0000 cov<=.98 0.0875 SE 0.0001 below 1.0000 above 1.0000 jump 1.0000
+site24     ey1  half df        n 3978 cov 0.9884 SE/SD 1.075 | c<2 0.189 of fits, cov 0.997; [2,3) 0.109, 0.998; jump 1.07 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 0.0001 below 1.0000 above 1.0000 jump 0.9982
+site24     ey1  no factor      n 3978 cov 0.9361 SE/SD 0.926 | c<2 0.189 of fits, cov 0.879; [2,3) 0.109, 0.940; jump 1.00 | P cov>=.935 0.0492 cov<=.98 1.0000 SE 0.0001 below 0.0000 above 0.0901 jump 1.0000
+site24     ey1  today          n 3978 cov 0.9806 SE/SD 1.239 | c<2 0.189 of fits, cov 1.000; [2,3) 0.109, 0.991; jump 5.77 | P cov>=.935 1.0000 cov<=.98 0.0002 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+site24     ey0  plan           n 3978 cov 0.9756 SE/SD 1.068 | c<2 0.191 of fits, cov 0.989; [2,3) 0.108, 0.988; jump 1.15 | P cov>=.935 1.0000 cov<=.98 0.9996 SE 0.0153 below 1.0000 above 1.0000 jump 1.0000
+site24     ey0  exact df       n 3978 cov 0.9671 SE/SD 1.068 | c<2 0.191 of fits, cov 0.962; [2,3) 0.108, 0.977; jump 1.05 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0153 below 1.0000 above 1.0000 jump 1.0000
+site24     ey0  closed df      n 3978 cov 0.9756 SE/SD 1.068 | c<2 0.191 of fits, cov 0.989; [2,3) 0.108, 0.988; jump 1.15 | P cov>=.935 1.0000 cov<=.98 0.9996 SE 0.0153 below 1.0000 above 1.0000 jump 1.0000
+site24     ey0  reference df   n 3978 cov 0.9648 SE/SD 1.068 | c<2 0.191 of fits, cov 0.960; [2,3) 0.108, 0.970; jump 1.04 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0153 below 1.0000 above 1.0000 jump 1.0000
+site24     ey0  min over arms  n 3978 cov 0.9829 SE/SD 1.068 | c<2 0.191 of fits, cov 1.000; [2,3) 0.108, 1.000; jump 1.21 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 0.0153 below 1.0000 above 1.0000 jump 1.0000
+site24     ey0  half df        n 3978 cov 0.9912 SE/SD 1.068 | c<2 0.191 of fits, cov 0.997; [2,3) 0.108, 1.000; jump 1.33 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 0.0153 below 1.0000 above 1.0000 jump 0.0004
+site24     ey0  no factor      n 3978 cov 0.9402 SE/SD 0.919 | c<2 0.191 of fits, cov 0.893; [2,3) 0.108, 0.914; jump 1.00 | P cov>=.935 0.9543 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+site24     ey0  today          n 3978 cov 0.9829 SE/SD 1.230 | c<2 0.191 of fits, cov 1.000; [2,3) 0.108, 0.984; jump 5.76 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+== siteu: errors {'fresh-siteu': 0}
+siteu      ate  plan           n 4000 cov 0.9677 SE/SD 0.971 | c<2 0.353 of fits, cov 0.977; [2,3) 0.186, 0.972; jump 1.06 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ate  exact df       n 4000 cov 0.9513 SE/SD 0.971 | c<2 0.353 of fits, cov 0.943; [2,3) 0.186, 0.957; jump 1.01 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 0.9424 above 1.0000 jump 1.0000
+siteu      ate  closed df      n 4000 cov 0.9677 SE/SD 0.971 | c<2 0.353 of fits, cov 0.977; [2,3) 0.186, 0.972; jump 1.06 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ate  reference df   n 4000 cov 0.9400 SE/SD 0.971 | c<2 0.353 of fits, cov 0.927; [2,3) 0.186, 0.941; jump 1.02 | P cov>=.935 0.9386 cov<=.98 1.0000 SE 1.0000 below 0.0000 above 0.3223 jump 1.0000
+siteu      ate  min over arms  n 4000 cov 0.9890 SE/SD 0.971 | c<2 0.353 of fits, cov 0.999; [2,3) 0.186, 0.999; jump 1.18 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ate  half df        n 4000 cov 0.9840 SE/SD 0.971 | c<2 0.353 of fits, cov 0.993; [2,3) 0.186, 0.992; jump 1.12 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ate  no factor      n 4000 cov 0.8995 SE/SD 0.832 | c<2 0.353 of fits, cov 0.864; [2,3) 0.186, 0.882; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+siteu      ate  today          n 4000 cov 0.9795 SE/SD 1.112 | c<2 0.353 of fits, cov 1.000; [2,3) 0.186, 0.972; jump 6.12 | P cov>=.935 1.0000 cov<=.98 0.0305 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+siteu      att  plan           n 4000 cov 0.9467 SE/SD 0.959 | c<2 0.330 of fits, cov 0.947; [2,3) 0.199, 0.961; jump 1.13 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 0.9994 above 1.0000 jump 1.0000
+siteu      att  exact df       n 4000 cov 0.9260 SE/SD 0.959 | c<2 0.330 of fits, cov 0.900; [2,3) 0.199, 0.949; jump 1.05 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 1.0000 below 0.0000 above 0.9949 jump 1.0000
+siteu      att  closed df      n 4000 cov 0.9467 SE/SD 0.959 | c<2 0.330 of fits, cov 0.947; [2,3) 0.199, 0.961; jump 1.13 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 0.9994 above 1.0000 jump 1.0000
+siteu      att  reference df   n 4000 cov 0.9180 SE/SD 0.959 | c<2 0.330 of fits, cov 0.892; [2,3) 0.199, 0.934; jump 1.02 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 1.0000 below 0.0000 above 0.0008 jump 1.0000
+siteu      att  min over arms  n 4000 cov 0.9875 SE/SD 0.959 | c<2 0.330 of fits, cov 1.000; [2,3) 0.199, 0.999; jump 1.16 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      att  half df        n 4000 cov 0.9677 SE/SD 0.959 | c<2 0.330 of fits, cov 0.969; [2,3) 0.199, 0.976; jump 1.29 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.0072
+siteu      att  no factor      n 4000 cov 0.8758 SE/SD 0.805 | c<2 0.330 of fits, cov 0.826; [2,3) 0.199, 0.897; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+siteu      att  today          n 4000 cov 0.9680 SE/SD 1.096 | c<2 0.330 of fits, cov 1.000; [2,3) 0.199, 0.962; jump 6.21 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+siteu      ey1  plan           n 4000 cov 0.9613 SE/SD 1.002 | c<2 0.199 of fits, cov 0.997; [2,3) 0.123, 0.990; jump 1.14 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ey1  exact df       n 4000 cov 0.9485 SE/SD 1.002 | c<2 0.199 of fits, cov 0.958; [2,3) 0.123, 0.978; jump 1.02 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ey1  closed df      n 4000 cov 0.9613 SE/SD 1.002 | c<2 0.199 of fits, cov 0.997; [2,3) 0.123, 0.990; jump 1.14 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ey1  reference df   n 4000 cov 0.9323 SE/SD 1.002 | c<2 0.199 of fits, cov 0.941; [2,3) 0.123, 0.933; jump 1.04 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 1.0000 below 0.3106 above 0.0006 jump 1.0000
+siteu      ey1  min over arms  n 4000 cov 0.9692 SE/SD 1.002 | c<2 0.199 of fits, cov 1.000; [2,3) 0.123, 1.000; jump 1.18 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ey1  half df        n 4000 cov 0.9812 SE/SD 1.002 | c<2 0.199 of fits, cov 1.000; [2,3) 0.123, 0.998; jump 1.28 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.0365
+siteu      ey1  no factor      n 4000 cov 0.8918 SE/SD 0.855 | c<2 0.199 of fits, cov 0.836; [2,3) 0.123, 0.866; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+siteu      ey1  today          n 4000 cov 0.9610 SE/SD 1.149 | c<2 0.199 of fits, cov 1.000; [2,3) 0.123, 0.978; jump 6.26 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+siteu      ey0  plan           n 4000 cov 0.9677 SE/SD 1.000 | c<2 0.194 of fits, cov 0.995; [2,3) 0.130, 0.990; jump 1.20 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ey0  exact df       n 4000 cov 0.9527 SE/SD 1.000 | c<2 0.194 of fits, cov 0.957; [2,3) 0.130, 0.973; jump 1.04 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ey0  closed df      n 4000 cov 0.9677 SE/SD 1.000 | c<2 0.194 of fits, cov 0.995; [2,3) 0.130, 0.990; jump 1.20 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ey0  reference df   n 4000 cov 0.9360 SE/SD 1.000 | c<2 0.194 of fits, cov 0.934; [2,3) 0.130, 0.936; jump 1.04 | P cov>=.935 0.0381 cov<=.98 1.0000 SE 1.0000 below 0.0018 above 0.0131 jump 1.0000
+siteu      ey0  min over arms  n 4000 cov 0.9740 SE/SD 1.000 | c<2 0.194 of fits, cov 1.000; [2,3) 0.130, 0.998; jump 1.20 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+siteu      ey0  half df        n 4000 cov 0.9848 SE/SD 1.000 | c<2 0.194 of fits, cov 0.999; [2,3) 0.130, 0.998; jump 1.47 | P cov>=.935 1.0000 cov<=.98 0.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.0000
+siteu      ey0  no factor      n 4000 cov 0.8945 SE/SD 0.854 | c<2 0.194 of fits, cov 0.823; [2,3) 0.130, 0.876; jump 1.00 | P cov>=.935 0.0000 cov<=.98 1.0000 SE 0.0000 below 0.0000 above 0.0000 jump 1.0000
+siteu      ey0  today          n 4000 cov 0.9663 SE/SD 1.147 | c<2 0.194 of fits, cov 1.000; [2,3) 0.130, 0.975; jump 6.27 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+== within14: errors {'fresh-within14': 0}
+within14   ate  plan           n 4000 cov 0.9530 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ate  exact df       n 4000 cov 0.9530 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ate  closed df      n 4000 cov 0.9530 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ate  reference df   n 4000 cov 0.9530 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ate  min over arms  n 4000 cov 0.9585 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ate  half df        n 4000 cov 0.9740 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 0.9989 SE 1.0000
+within14   ate  no factor      n 4000 cov 0.9520 SE/SD 0.992 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ate  today          n 4000 cov 0.9680 SE/SD 1.098 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+within14   att  plan           n 4000 cov 0.9565 SE/SD 1.012 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   att  exact df       n 4000 cov 0.9560 SE/SD 1.012 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   att  closed df      n 4000 cov 0.9565 SE/SD 1.012 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   att  reference df   n 4000 cov 0.9545 SE/SD 1.012 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   att  min over arms  n 4000 cov 0.9640 SE/SD 1.012 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   att  half df        n 4000 cov 0.9735 SE/SD 1.012 | P cov>=.935 1.0000 cov<=.98 0.9998 SE 1.0000
+within14   att  no factor      n 4000 cov 0.9520 SE/SD 0.999 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   att  today          n 4000 cov 0.9673 SE/SD 1.119 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+within14   ey1  plan           n 4000 cov 0.9457 SE/SD 1.000 | P cov>=.935 0.9999 cov<=.98 1.0000 SE 1.0000
+within14   ey1  exact df       n 4000 cov 0.9450 SE/SD 1.000 | P cov>=.935 0.9996 cov<=.98 1.0000 SE 1.0000
+within14   ey1  closed df      n 4000 cov 0.9457 SE/SD 1.000 | P cov>=.935 0.9999 cov<=.98 1.0000 SE 1.0000
+within14   ey1  reference df   n 4000 cov 0.9445 SE/SD 1.000 | P cov>=.935 0.9989 cov<=.98 1.0000 SE 1.0000
+within14   ey1  min over arms  n 4000 cov 0.9463 SE/SD 1.000 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ey1  half df        n 4000 cov 0.9700 SE/SD 1.000 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ey1  no factor      n 4000 cov 0.9443 SE/SD 0.995 | P cov>=.935 0.9982 cov<=.98 1.0000 SE 1.0000
+within14   ey1  today          n 4000 cov 0.9605 SE/SD 1.100 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+within14   ey0  plan           n 4000 cov 0.9533 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ey0  exact df       n 4000 cov 0.9527 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ey0  closed df      n 4000 cov 0.9533 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ey0  reference df   n 4000 cov 0.9515 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ey0  min over arms  n 4000 cov 0.9537 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ey0  half df        n 4000 cov 0.9740 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 0.9989 SE 1.0000
+within14   ey0  no factor      n 4000 cov 0.9505 SE/SD 1.005 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+within14   ey0  today          n 4000 cov 0.9633 SE/SD 1.113 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+== thin: errors {'fresh-thin': 0}
+thin       ate  plan           n 4000 cov 0.9477 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ate  exact df       n 4000 cov 0.9477 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ate  closed df      n 4000 cov 0.9477 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ate  reference df   n 4000 cov 0.9473 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ate  min over arms  n 4000 cov 0.9493 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ate  half df        n 4000 cov 0.9560 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ate  no factor      n 4000 cov 0.9440 SE/SD 0.988 | P cov>=.935 0.9971 cov<=.98 1.0000 SE 1.0000
+thin       ate  today          n 4000 cov 0.9500 SE/SD 1.023 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       att  plan           n 4000 cov 0.9503 SE/SD 1.004 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       att  exact df       n 4000 cov 0.9503 SE/SD 1.004 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       att  closed df      n 4000 cov 0.9503 SE/SD 1.004 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       att  reference df   n 4000 cov 0.9437 SE/SD 1.004 | P cov>=.935 0.9953 cov<=.98 1.0000 SE 1.0000
+thin       att  min over arms  n 4000 cov 0.9525 SE/SD 1.004 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       att  half df        n 4000 cov 0.9567 SE/SD 1.004 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       att  no factor      n 4000 cov 0.9437 SE/SD 1.004 | P cov>=.935 0.9953 cov<=.98 1.0000 SE 1.0000
+thin       att  today          n 4000 cov 0.9505 SE/SD 1.033 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey1  plan           n 4000 cov 0.9517 SE/SD 1.014 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey1  exact df       n 4000 cov 0.9513 SE/SD 1.014 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey1  closed df      n 4000 cov 0.9517 SE/SD 1.014 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey1  reference df   n 4000 cov 0.9487 SE/SD 1.014 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey1  min over arms  n 4000 cov 0.9517 SE/SD 1.014 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey1  half df        n 4000 cov 0.9610 SE/SD 1.014 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey1  no factor      n 4000 cov 0.9450 SE/SD 0.998 | P cov>=.935 0.9996 cov<=.98 1.0000 SE 1.0000
+thin       ey1  today          n 4000 cov 0.9540 SE/SD 1.035 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.9998
+thin       ey0  plan           n 4000 cov 0.9520 SE/SD 0.999 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey0  exact df       n 4000 cov 0.9520 SE/SD 0.999 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey0  closed df      n 4000 cov 0.9520 SE/SD 0.999 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey0  reference df   n 4000 cov 0.9505 SE/SD 0.999 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey0  min over arms  n 4000 cov 0.9520 SE/SD 0.999 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey0  half df        n 4000 cov 0.9550 SE/SD 0.999 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey0  no factor      n 4000 cov 0.9503 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+thin       ey0  today          n 4000 cov 0.9515 SE/SD 1.008 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+== weights: errors {'fresh-weights': 0}
+weights    ate  plan           n 3974 cov 0.9620 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ate  exact df       n 3974 cov 0.9618 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ate  closed df      n 3974 cov 0.9620 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ate  reference df   n 3974 cov 0.9612 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ate  min over arms  n 3974 cov 0.9660 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ate  half df        n 3974 cov 0.9789 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 0.0730 SE 1.0000
+weights    ate  no factor      n 3974 cov 0.9602 SE/SD 0.998 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ate  today          n 3974 cov 0.9733 SE/SD 1.049 | P cov>=.935 1.0000 cov<=.98 0.9999 SE 0.9039
+weights    att  plan           n 3974 cov 0.9640 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    att  exact df       n 3974 cov 0.9633 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    att  closed df      n 3974 cov 0.9640 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    att  reference df   n 3974 cov 0.9628 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    att  min over arms  n 3974 cov 0.9690 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    att  half df        n 3974 cov 0.9809 SE/SD 1.011 | P cov>=.935 1.0000 cov<=.98 0.0002 SE 1.0000
+weights    att  no factor      n 3974 cov 0.9607 SE/SD 1.001 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    att  today          n 3974 cov 0.9766 SE/SD 1.064 | P cov>=.935 1.0000 cov<=.98 0.7653 SE 0.0703
+weights    ey1  plan           n 3974 cov 0.9618 SE/SD 1.017 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey1  exact df       n 3974 cov 0.9612 SE/SD 1.017 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey1  closed df      n 3974 cov 0.9618 SE/SD 1.017 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey1  reference df   n 3974 cov 0.9612 SE/SD 1.017 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey1  min over arms  n 3974 cov 0.9640 SE/SD 1.017 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey1  half df        n 3974 cov 0.9756 SE/SD 1.017 | P cov>=.935 1.0000 cov<=.98 0.9503 SE 1.0000
+weights    ey1  no factor      n 3974 cov 0.9610 SE/SD 1.013 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey1  today          n 3974 cov 0.9696 SE/SD 1.065 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0423
+weights    ey0  plan           n 3974 cov 0.9640 SE/SD 1.000 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey0  exact df       n 3974 cov 0.9638 SE/SD 1.000 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey0  closed df      n 3974 cov 0.9640 SE/SD 1.000 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey0  reference df   n 3974 cov 0.9628 SE/SD 1.000 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey0  min over arms  n 3974 cov 0.9645 SE/SD 1.000 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey0  half df        n 3974 cov 0.9784 SE/SD 1.000 | P cov>=.935 1.0000 cov<=.98 0.1692 SE 1.0000
+weights    ey0  no factor      n 3974 cov 0.9623 SE/SD 0.996 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+weights    ey0  today          n 3974 cov 0.9713 SE/SD 1.046 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.9714
+== fold15: errors {'fresh-fold15': 0}
+fold15     ate  plan           n 8000 cov 0.9486 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ate  exact df       n 8000 cov 0.9486 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ate  closed df      n 8000 cov 0.9473 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ate  reference df   n 8000 cov 0.9471 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ate  min over arms  n 8000 cov 0.9480 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ate  half df        n 8000 cov 0.9712 SE/SD 0.997 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ate  no factor      n 8000 cov 0.9457 SE/SD 0.990 | P cov>=.935 0.9999 cov<=.98 1.0000 SE 1.0000
+fold15     ate  today          n 8000 cov 0.9594 SE/SD 1.075 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0003
+fold15     ey1  plan           n 8000 cov 0.9523 SE/SD 1.016 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey1  exact df       n 8000 cov 0.9523 SE/SD 1.016 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey1  closed df      n 8000 cov 0.9506 SE/SD 1.016 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey1  reference df   n 8000 cov 0.9504 SE/SD 1.016 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey1  min over arms  n 8000 cov 0.9510 SE/SD 1.016 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey1  half df        n 8000 cov 0.9749 SE/SD 1.016 | P cov>=.935 1.0000 cov<=.98 0.9890 SE 1.0000
+fold15     ey1  no factor      n 8000 cov 0.9486 SE/SD 1.009 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey1  today          n 8000 cov 0.9641 SE/SD 1.095 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+fold15     ey0  plan           n 8000 cov 0.9519 SE/SD 1.009 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey0  exact df       n 8000 cov 0.9519 SE/SD 1.009 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey0  closed df      n 8000 cov 0.9504 SE/SD 1.009 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey0  reference df   n 8000 cov 0.9503 SE/SD 1.009 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey0  min over arms  n 8000 cov 0.9507 SE/SD 1.009 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey0  half df        n 8000 cov 0.9748 SE/SD 1.009 | P cov>=.935 1.0000 cov<=.98 0.9918 SE 1.0000
+fold15     ey0  no factor      n 8000 cov 0.9497 SE/SD 1.001 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+fold15     ey0  today          n 8000 cov 0.9629 SE/SD 1.087 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+== insample14: errors {'fresh-insample14': 0}
+insample14 ate  plan           n 4000 cov 0.9445 SE/SD 0.989 | P cov>=.935 0.9989 cov<=.98 1.0000 SE 1.0000
+insample14 ate  exact df       n 4000 cov 0.9445 SE/SD 0.989 | P cov>=.935 0.9989 cov<=.98 1.0000 SE 1.0000
+insample14 ate  closed df      n 4000 cov 0.9445 SE/SD 0.989 | P cov>=.935 0.9989 cov<=.98 1.0000 SE 1.0000
+insample14 ate  reference df   n 4000 cov 0.9445 SE/SD 0.989 | P cov>=.935 0.9989 cov<=.98 1.0000 SE 1.0000
+insample14 ate  min over arms  n 4000 cov 0.9467 SE/SD 0.989 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ate  half df        n 4000 cov 0.9698 SE/SD 0.989 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ate  no factor      n 4000 cov 0.9445 SE/SD 0.988 | P cov>=.935 0.9989 cov<=.98 1.0000 SE 1.0000
+insample14 ate  today          n 4000 cov 0.9633 SE/SD 1.083 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+insample14 att  plan           n 4000 cov 0.9495 SE/SD 0.994 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 att  exact df       n 4000 cov 0.9495 SE/SD 0.994 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 att  closed df      n 4000 cov 0.9495 SE/SD 0.994 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 att  reference df   n 4000 cov 0.9485 SE/SD 0.994 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 att  min over arms  n 4000 cov 0.9560 SE/SD 0.994 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 att  half df        n 4000 cov 0.9715 SE/SD 0.994 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 att  no factor      n 4000 cov 0.9473 SE/SD 0.989 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 att  today          n 4000 cov 0.9657 SE/SD 1.094 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+insample14 ey1  plan           n 4000 cov 0.9470 SE/SD 0.995 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey1  exact df       n 4000 cov 0.9465 SE/SD 0.995 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey1  closed df      n 4000 cov 0.9470 SE/SD 0.995 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey1  reference df   n 4000 cov 0.9460 SE/SD 0.995 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey1  min over arms  n 4000 cov 0.9470 SE/SD 0.995 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey1  half df        n 4000 cov 0.9665 SE/SD 0.995 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey1  no factor      n 4000 cov 0.9460 SE/SD 0.993 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey1  today          n 4000 cov 0.9580 SE/SD 1.089 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+insample14 ey0  plan           n 4000 cov 0.9503 SE/SD 1.003 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey0  exact df       n 4000 cov 0.9503 SE/SD 1.003 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey0  closed df      n 4000 cov 0.9500 SE/SD 1.003 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey0  reference df   n 4000 cov 0.9495 SE/SD 1.003 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey0  min over arms  n 4000 cov 0.9497 SE/SD 1.003 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey0  half df        n 4000 cov 0.9748 SE/SD 1.003 | P cov>=.935 1.0000 cov<=.98 0.9918 SE 1.0000
+insample14 ey0  no factor      n 4000 cov 0.9485 SE/SD 1.002 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000
+insample14 ey0  today          n 4000 cov 0.9643 SE/SD 1.099 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000
+== site24k: errors {'fresh-site24k': 0}
+site24k    ate  plan           n 2000 cov 0.9545 SE/SD 0.986 | c<2 0.005 of fits, cov 1.000; [2,3) 0.032, 1.000; jump 1.21 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.2449
+site24k    ate  exact df       n 2000 cov 0.9545 SE/SD 0.986 | c<2 0.005 of fits, cov 1.000; [2,3) 0.032, 1.000; jump 0.99 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24k    ate  closed df      n 2000 cov 0.9545 SE/SD 0.986 | c<2 0.005 of fits, cov 1.000; [2,3) 0.032, 1.000; jump 1.21 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.2232
+site24k    ate  reference df   n 2000 cov 0.9545 SE/SD 0.986 | c<2 0.005 of fits, cov 1.000; [2,3) 0.032, 1.000; jump 0.99 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24k    ate  min over arms  n 2000 cov 0.9630 SE/SD 0.986 | c<2 0.005 of fits, cov 1.000; [2,3) 0.032, 1.000; jump 1.31 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.0005
+site24k    ate  half df        n 2000 cov 0.9790 SE/SD 0.986 | c<2 0.005 of fits, cov 1.000; [2,3) 0.032, 1.000; jump 1.34 | P cov>=.935 1.0000 cov<=.98 0.1218 SE 1.0000 below 1.0000 above 1.0000 jump 0.0018
+site24k    ate  no factor      n 2000 cov 0.9420 SE/SD 0.933 | c<2 0.005 of fits, cov 1.000; [2,3) 0.032, 1.000; jump 0.94 | P cov>=.935 0.9994 cov<=.98 1.0000 SE 0.0351 below 1.0000 above 1.0000 jump 1.0000
+site24k    ate  today          n 2000 cov 0.9665 SE/SD 1.076 | c<2 0.005 of fits, cov 1.000; [2,3) 0.032, 1.000; jump 5.70 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+site24k    att  plan           n 2000 cov 0.9480 SE/SD 1.122 | c<2 0.043 of fits, cov 0.977; [2,3) 0.110, 0.923; jump 0.93 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 0.0000 jump 1.0000
+site24k    att  exact df       n 2000 cov 0.9475 SE/SD 1.122 | c<2 0.043 of fits, cov 0.966; [2,3) 0.110, 0.923; jump 0.93 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 0.9995 above 0.0000 jump 1.0000
+site24k    att  closed df      n 2000 cov 0.9480 SE/SD 1.122 | c<2 0.043 of fits, cov 0.977; [2,3) 0.110, 0.923; jump 0.93 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 0.0000 jump 1.0000
+site24k    att  reference df   n 2000 cov 0.9475 SE/SD 1.122 | c<2 0.043 of fits, cov 0.966; [2,3) 0.110, 0.923; jump 0.98 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 0.9995 above 0.0000 jump 1.0000
+site24k    att  min over arms  n 2000 cov 0.9730 SE/SD 1.122 | c<2 0.043 of fits, cov 1.000; [2,3) 0.110, 0.991; jump 1.08 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 1.0000
+site24k    att  half df        n 2000 cov 0.9730 SE/SD 1.122 | c<2 0.043 of fits, cov 1.000; [2,3) 0.110, 0.977; jump 0.85 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 1.0000
+site24k    att  no factor      n 2000 cov 0.9335 SE/SD 1.009 | c<2 0.043 of fits, cov 0.931; [2,3) 0.110, 0.886; jump 1.00 | P cov>=.935 0.0001 cov<=.98 1.0000 SE 1.0000 below 0.0005 above 0.0000 jump 1.0000
+site24k    att  today          n 2000 cov 0.9595 SE/SD 1.228 | c<2 0.043 of fits, cov 1.000; [2,3) 0.110, 0.941; jump 5.41 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 0.1609 jump 0.0000
+site24k    ey1  plan           n 2000 cov 0.9605 SE/SD 1.022 | c<2 0.003 of fits, cov 1.000; [2,3) 0.015, 1.000; jump 1.24 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.1379
+site24k    ey1  exact df       n 2000 cov 0.9605 SE/SD 1.022 | c<2 0.003 of fits, cov 1.000; [2,3) 0.015, 1.000; jump 1.04 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24k    ey1  closed df      n 2000 cov 0.9605 SE/SD 1.022 | c<2 0.003 of fits, cov 1.000; [2,3) 0.015, 1.000; jump 1.24 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.2628
+site24k    ey1  reference df   n 2000 cov 0.9595 SE/SD 1.022 | c<2 0.003 of fits, cov 1.000; [2,3) 0.015, 1.000; jump 1.04 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24k    ey1  min over arms  n 2000 cov 0.9635 SE/SD 1.022 | c<2 0.003 of fits, cov 1.000; [2,3) 0.015, 1.000; jump 1.35 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.0000
+site24k    ey1  half df        n 2000 cov 0.9800 SE/SD 1.022 | c<2 0.003 of fits, cov 1.000; [2,3) 0.015, 1.000; jump 1.56 | P cov>=.935 1.0000 cov<=.98 0.0048 SE 1.0000 below 1.0000 above 1.0000 jump 0.0000
+site24k    ey1  no factor      n 2000 cov 0.9490 SE/SD 0.965 | c<2 0.003 of fits, cov 0.833; [2,3) 0.015, 0.967; jump 0.99 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 0.0000 above 0.7909 jump 1.0000
+site24k    ey1  today          n 2000 cov 0.9685 SE/SD 1.118 | c<2 0.003 of fits, cov 1.000; [2,3) 0.015, 1.000; jump 5.77 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000
+site24k    ey0  plan           n 2000 cov 0.9590 SE/SD 1.024 | c<2 0.003 of fits, cov 1.000; [2,3) 0.017, 1.000; jump 0.93 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.9994
+site24k    ey0  exact df       n 2000 cov 0.9585 SE/SD 1.024 | c<2 0.003 of fits, cov 1.000; [2,3) 0.017, 1.000; jump 0.94 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24k    ey0  closed df      n 2000 cov 0.9590 SE/SD 1.024 | c<2 0.003 of fits, cov 1.000; [2,3) 0.017, 1.000; jump 0.93 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.9999
+site24k    ey0  reference df   n 2000 cov 0.9580 SE/SD 1.024 | c<2 0.003 of fits, cov 1.000; [2,3) 0.017, 1.000; jump 0.95 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 1.0000
+site24k    ey0  min over arms  n 2000 cov 0.9630 SE/SD 1.024 | c<2 0.003 of fits, cov 1.000; [2,3) 0.017, 1.000; jump 1.17 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 1.0000 jump 0.9848
+site24k    ey0  half df        n 2000 cov 0.9790 SE/SD 1.024 | c<2 0.003 of fits, cov 1.000; [2,3) 0.017, 1.000; jump 0.76 | P cov>=.935 1.0000 cov<=.98 0.1218 SE 1.0000 below 1.0000 above 1.0000 jump 0.9651
+site24k    ey0  no factor      n 2000 cov 0.9465 SE/SD 0.969 | c<2 0.003 of fits, cov 1.000; [2,3) 0.017, 0.909; jump 0.90 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 1.0000 below 1.0000 above 0.0000 jump 1.0000
+site24k    ey0  today          n 2000 cov 0.9690 SE/SD 1.116 | c<2 0.003 of fits, cov 1.000; [2,3) 0.017, 1.000; jump 5.22 | P cov>=.935 1.0000 cov<=.98 1.0000 SE 0.0000 below 1.0000 above 1.0000 jump 0.0000

@@ -1,0 +1,22 @@
+two of three arms, 3 equal clusters each    |size^1| SE/SD 1.01 | exact   4.0 0.953 | closed   5.0 0.941 | smaller 0.953 | J-2 0.926
+two of three arms, 4 equal clusters each    |size^1| SE/SD 1.00 | exact   6.0 0.951 | closed   7.0 0.945 | smaller 0.951 | J-2 0.934
+two of three arms, 5 equal clusters each    |size^1| SE/SD 1.00 | exact   8.0 0.950 | closed   9.0 0.947 | smaller 0.950 | J-2 0.938
+one arm, 15 equal of 30                     |size^1| SE/SD 1.00 | exact  14.0 0.951 | closed  14.0 0.951 | smaller 0.951 | J-2 0.941
+one arm, 15 of 30, log SD of size 0.7       |size^1| SE/SD 1.00 | exact   9.3 0.952 | closed   9.2 0.953 | smaller 0.953 | J-2 0.933
+both arms, 15 and 15, log SD 0.7            |size^1| SE/SD 1.00 | exact  18.5 0.951 | closed  19.3 0.950 | smaller 0.951 | J-2 0.945
+one arm, 10 of 60, log SD 1                 |size^1| SE/SD 1.00 | exact   5.0 0.956 | closed   4.4 0.962 | smaller 0.962 | J-2 0.904
+one arm, a cluster with 30%, 20 equal       |size^1| SE/SD 1.00 | exact   9.2 0.958 | closed   8.2 0.961 | smaller 0.961 | J-2 0.932
+one arm, a cluster with 45%, 20 equal       |size^1| SE/SD 1.00 | exact   5.5 0.965 | closed   4.4 0.975 | smaller 0.975 | J-2 0.921
+one arm, a cluster with 60%, 20 equal       |size^1| SE/SD 1.00 | exact   3.7 0.975 | closed   2.6 0.991 | smaller 0.991 | J-2 0.906
+one arm, a cluster with 80%, 20 equal       |size^1| SE/SD 1.00 | exact   2.5 0.987 | closed   1.5 1.000 | smaller 1.000 | J-2 0.888
+two of three arms, 3 equal clusters each    |size^2| SE/SD 1.00 | exact   4.0 0.951 | closed   5.0 0.939 | smaller 0.951 | J-2 0.923
+two of three arms, 4 equal clusters each    |size^2| SE/SD 1.00 | exact   6.0 0.950 | closed   7.0 0.945 | smaller 0.950 | J-2 0.933
+two of three arms, 5 equal clusters each    |size^2| SE/SD 1.00 | exact   8.0 0.950 | closed   9.0 0.946 | smaller 0.950 | J-2 0.936
+one arm, 15 equal of 30                     |size^2| SE/SD 1.00 | exact  14.0 0.950 | closed  14.0 0.950 | smaller 0.950 | J-2 0.941
+one arm, 15 of 30, log SD of size 0.7       |size^2| SE/SD 0.98 | exact   9.3 0.942 | closed   9.2 0.942 | smaller 0.942 | J-2 0.919
+both arms, 15 and 15, log SD 0.7            |size^2| SE/SD 0.98 | exact  18.5 0.944 | closed  19.3 0.943 | smaller 0.944 | J-2 0.938
+one arm, 10 of 60, log SD 1                 |size^2| SE/SD 0.91 | exact   5.0 0.932 | closed   4.4 0.940 | smaller 0.940 | J-2 0.865
+one arm, a cluster with 30%, 20 equal       |size^2| SE/SD 0.88 | exact   9.2 0.943 | closed   8.2 0.947 | smaller 0.947 | J-2 0.908
+one arm, a cluster with 45%, 20 equal       |size^2| SE/SD 0.75 | exact   5.5 0.937 | closed   4.4 0.953 | smaller 0.953 | J-2 0.860
+one arm, a cluster with 60%, 20 equal       |size^2| SE/SD 0.61 | exact   3.7 0.928 | closed   2.6 0.967 | smaller 0.967 | J-2 0.754
+one arm, a cluster with 80%, 20 equal       |size^2| SE/SD 0.41 | exact   2.5 0.877 | closed   1.5 0.982 | smaller 0.982 | J-2 0.351

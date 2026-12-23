@@ -12,59 +12,61 @@ def bm(p):
     c = p * p / comp; o = c[:-1]; t = o.sum()
     return 1 / ((p * p).sum() + 2 * c[-1] * t + (o * (t - o)).sum())
 
-def rules(x):
-    J = len(x["curve"]); S = x["curve"]; s = x["wmass"] / x["wmass"].sum()
-    if x["name"] == "att":  # the ATT is centred on the treated weights: the mass of its flat block
-        s = next(l for g, l, _, _ in x["arms"] if g > 0)
-    read = np.ones(J, bool)
-    if x["name"] == "att":  # a cluster with no treated mass and no control row is not read
-        read = (s > 0) | (np.abs(S) > 0)
-    Jr = read.sum(); k = (Jr - 1) / Jr / np.maximum(1 - s, 1e-9) ** 2
-    arms = x["arms"]; n = x["n"]
-    # arm curve totals: gradient * scale * R (binary outcomes: range 1; scale from the weights' mean)
-    scale = n / x["wmass"].sum()
-    Rs = [scale * g * R for g, l, q, R in arms]
-    v = np.array([(R ** 2).sum() for R in Rs])
-    Q = S - sum(Rs); vq = (k * (Q - s * Q.sum()) ** 2).sum()
-    # unbiased level of each arm's part, relative to the delete-one base
-    if x.get("fold") is None:
-        e = np.array([(k * (q * (1 - 2 * l) + l * l)).sum() for _, l, q, _ in arms])
-    else:  # the fold-evaluated base: trace of its quadratic form on Cov(U_g - l_g sum U)
-        f = x["fold"]; V = f.max() + 1; e = np.zeros(len(arms))
-        for v_ in range(V):
-            i = f == v_; Jv = i.sum(); sv = x["wmass"][i] / x["wmass"][i].sum(); w = n ** 2 / (V * x["wmass"][i].sum() * scale) ** 2
-            H = (np.eye(Jv) - np.outer(sv, np.ones(Jv))) / (1 - sv)[:, None]; M = w * (Jv - 1) / Jv * H.T @ H
-            for a, (_, l, q, _) in enumerate(arms):
-                C = np.diag(q[i]) - np.outer(q[i], l[i]) - np.outer(l[i], q[i]) + np.outer(l[i], l[i]); e[a] += np.trace(M @ C)
-    hc = np.array([((q * (1 - 2 * l) + l * l)).sum() for _, l, q, _ in arms])
-    share = v / v.sum() if v.sum() > 0 else np.ones(len(v)) / len(v)
-    mu = np.minimum(1 / np.maximum(e, 1e-12), 2.0)
-    m_u = 1 + (share * (np.maximum(mu, 1) - 1)).sum()
-    m_raw = 1 + (share * (mu - 1)).sum()
-    # working variance of each cluster total: arm parts (debiased level) + plug-in part
-    t = s ** 2 / (s ** 2).sum()  # the plug-in part is shared within a cluster
-    lvl = v / np.maximum(hc, 0.5)
-    p = sum(a * q for a, (_, l, q, _) in zip(lvl, arms)) + max(vq, 0) * t
-    d = bm(p); p0 = sum(a * q for a, (_, l, q, _) in zip(lvl, arms)); d0 = bm(p0)
-    # delete-one-cluster of the fluctuation itself
-    T = (Q - s * Q.sum()) / (1 - s) + sum(R / np.maximum(1 - l, 1e-3) for R, (_, l, _, _) in zip(Rs, arms))
-    loo = (Jr - 1) / Jr * (T ** 2).sum() / n ** 2
-    ref = math.inf if x["ref"] is None else float(x["ref"])
-    lab = max(x["label"] - 1, 1)
-    D = min(ref, lab)
-    dd = min(D, d) if (math.isfinite(d) and math.floor(d + 1.5) < 40) else D
-    dall = min(D, d)
-    rebuilt = (k * (S - s * S.sum()) ** 2).sum() / n ** 2 if x.get("fold") is None else x["base"]
-    out = {"shipped": (x["var"], float(x["df"]) if x["df"] is not None else math.inf),
-           "base": (x["base"], D), "base+d": (x["base"], dd), "U": (x["base"] * m_u, D), "U+d": (x["base"] * m_u, dd),
-           "U+dall": (x["base"] * m_u, dall), "loo+d": (loo, dd)}
-    return out, dict(d=d, d0=d0, m_u=m_u, m_raw=m_raw, c=min(1 / (2 * (l * q).sum() - (l * l).sum()) for _, l, q, _ in arms), conc=x["conc"], D=D, audit=abs(rebuilt / x["base"] - 1))
+def fold_forms(x, scale):
+    """The base variance as one matrix: V-hat = T' M T / n^2 of the uncentred cluster totals T."""
+    J = len(x["curve"]); s = centring(x); f = x.get("fold"); M = np.zeros((J, J))
+    if f is None:
+        i = read_clusters(x, s); Jr = i.sum(); H = (np.eye(Jr) - np.outer(s[i], np.ones(Jr))) / (1 - s[i])[:, None]
+        M[np.ix_(i, i)] = (Jr - 1) / Jr * H.T @ H; return M
+    V = f.max() + 1; n = x["n"]
+    for v in range(V):
+        i = f == v; Jv = i.sum(); m = x["wmass"][i]; sv = m / m.sum(); H = (np.eye(Jv) - np.outer(sv, np.ones(Jv))) / (1 - sv)[:, None]
+        M[np.ix_(i, i)] = (n / (V * m.sum() * scale)) ** 2 * (Jv - 1) / Jv * H.T @ H
+    return M
 
+def centring(x):
+    if x["name"] in ("att", "atc"):  # centred on the flat arm's weights
+        return next(l for g, l, _, _ in x["arms"] if (g > 0) == (x["name"] == "att"))
+    return x["wmass"] / x["wmass"].sum()
+
+def read_clusters(x, s):
+    return (s > 0) | (np.abs(x["curve"]) > 0) if x["name"] in ("att", "atc") else np.ones(len(s), bool)
+
+def arm_slopes(x):
+    """Each arm's gradient on the estimate's curve, mass included."""
+    p, y = x["py"]; n = x["name"]
+    c = {"att": 1 / p, "atc": 1 / (1 - p), "par": -1.0, "paf": -1 / y}.get(n, 1.0)
+    return [g * c for g, _, _, _ in x["arms"]]
+
+def rules(x):
+    J = len(x["curve"]); S = x["curve"]; s = centring(x); n = x["n"]; arms = x["arms"]; scale = n / x["wmass"].sum()
+    M = fold_forms(x, scale); quad = lambda T: float(T @ M @ T)
+    Rs = [scale * g * R for g, (_, l, q, R) in zip(arm_slopes(x), arms)]
+    v = np.array([(R ** 2).sum() for R in Rs]); Q = S - sum(Rs); vq = quad(Q)
+    cov = lambda l, q: np.diag(q) - np.outer(q, l) - np.outer(l, q) + np.outer(l, l)
+    MC = [M @ cov(l, q) for _, l, q, _ in arms]; e = np.array([np.trace(a) for a in MC])
+    hc = np.array([(q * (1 - 2 * l) + l * l).sum() for _, l, q, _ in arms])
+    share = v / v.sum() if v.sum() > 0 else np.ones(len(v)) / len(v)
+    m_u = 1 + (share * (np.clip(1 / np.maximum(e, 1e-12), 1, 2) - 1)).sum()
+    lvl = v / np.maximum(hc, 0.5); t = s ** 2 / (s ** 2).sum()
+    # the plug-in part: independent cluster totals of variance t, at the level its base variance reads
+    Mt = M * t; vp = vq / max(np.trace(Mt), 1e-300)
+    A = sum(a * B for a, B in zip(lvl, MC)) + vp * Mt
+    exact = np.trace(A) ** 2 / max((A * A.T).sum(), 1e-300)  # the two-moment df of the reported form
+    closed = bm(sum(a * q for a, (_, _, q, _) in zip(lvl, arms)) + vq * t)
+    ref = math.inf if x["ref"] is None else float(x["ref"]); D = min(ref, max(x["label"] - 1, 1))
+    minarm = min(bm(q) for _, _, q, _ in arms); b = x["base"]; mb = b * m_u
+    out = {"shipped": (x["var"], float(x["df"]) if x["df"] is not None else math.inf), "base": (b, D), "U": (mb, D),
+           "U+closed": (mb, min(D, closed)), "U+exact": (mb, min(D, exact)), "U+min": (mb, min(D, closed, exact)), "U+minarm": (mb, min(D, minarm))}
+    return out, dict(d=exact, closed=closed, m_u=m_u, c=min(1 / (2 * (l * q).sum() - (l * l).sum()) for _, l, q, _ in arms), conc=x["conc"], D=D,
+                     plug=vq / b / n ** 2, audit=abs(quad(S) / n ** 2 / b - 1))
+
+SCALES = pickle.load(open("/tmp/x313-scales.pkl", "rb"))
 def load(pattern):
     g = collections.defaultdict(list); err = collections.Counter()
     for f in sorted(glob.glob(pattern)):
         z = pickle.load(open(f, "rb")); key = f.split("/")[-1].rsplit("-", 1)[0]; err[key] += len(z["errors"])
-        for x in z["rows"]: g[key, x["name"]].append(x)
+        for x in z["rows"]: x["py"] = SCALES[f.split("/")[-1]][x["rep"]]; g[key, x["name"]].append(x)
     return g, err
 
 if __name__ == "__main__":
@@ -84,7 +86,7 @@ if __name__ == "__main__":
         E = np.array([x["err"] for x in rows]); R = [rules(x) for x in rows]
         sd = np.std([x['err'] for x in full], ddof=1); cells = []
         if names is None:
-            names = list(R[0][0]); print("cell | est | n | med d, m_u, c | " + " | ".join(names) + "   (coverage / rms SE over SD / mean width over base normal)")
+            names = list(R[0][0]); print("cell | est | n | med exact d, closed d, m_u, c | " + " | ".join(names) + "   (coverage / rms SE over SD / mean width over base normal)")
         for r in names:
             var = np.array([a[0][r][0] for a in R]); df = np.array([a[0][r][1] for a in R])
             crit = np.where(np.isinf(df), Z, stdtrit(np.where(np.isinf(df), 1, np.maximum(df, 1)), .975))
@@ -93,4 +95,4 @@ if __name__ == "__main__":
         worst = max(a[1]["audit"] for a in R)
         if worst > 1e-6: cells.append(f"AUDIT {worst:.1e}")
         q = lambda f: np.median([a[1][f] for a in R])
-        print(f"{key}|{name}|{len(E)}|{q('d'):.1f},{q('m_u'):.3f},{q('c'):.1f}|" + "|".join(cells))
+        print(f"{key}|{name}|{len(E)}|{q('d'):.1f},{q('closed'):.1f},{q('m_u'):.3f},{q('c'):.1f}|" + "|".join(cells))
