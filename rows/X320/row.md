@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Match longitudinal verdicts to the fits their studies measured](scope.md)
-status: implemented and reviewed at `533496d7` on `claude/project-thread-eoi4iy`, waiting for its turn in the merge order
+status: merged in cleverly-tmle PR 1285 (`6a08da3d`)
 owner: Claude project, thread "Implement placebo evidence limits [X320]"
-next: Merges in the batch PR of thread "Merge six waiting audit fixes together". Close the row once it is in `main`.
+next: none
 ---
 
 ## Log
@@ -15,3 +15,5 @@ next: Merges in the batch PR of thread "Merge six waiting audit fixes together".
 - 2026-12-23: Second plan review found 3 majors and 5 minors and no blocker, all answered in rev 3. Its prototype kept every measured verdict.
 - 2026-12-23: Third plan review found no blocker or major; its 2 minors are in rev 4. Plan phase closed.
 - 2026-12-23: Implemented. All 26 borrowed verdicts of the plan's table are red on main and descriptive on the branch.
+- 2026-12-23: Two implementation reviews; the second found no blocker or major. 37 borrowed verdicts are now descriptive.
+- 2026-12-23: Merged in the batch PR 1285 as `6a08da3d`. There `resolve` combines this row's nearest-row ranking with X264's preference for the band study's own design. Left over: weights and policies of the point and band rows (X322). Proposed to the coordinator as a feature: measure the hazard and held-treatment placebos, so they can read a verdict again.

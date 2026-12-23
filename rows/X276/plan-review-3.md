@@ -67,7 +67,7 @@ further review.
   constructed and not fitted. The placement is the finding above.
 - **(4) Contradictions elsewhere in the plan: no finding.** Section 2 ("No label is granted beyond
   measured evidence"), section 7 and T8 agree with the narrowed mapping.
-- **(5) `rows/X320/scope.md`: no finding.** The native verdict reproduces. Cell `L1` sets no
+- **(5) X320's scope: no finding.** The native verdict reproduces. Cell `L1` sets no
   `survival_model`, so it ran the default `iterated_mean` with treatments `A1` and `A2`. The anchors
   (512, 578, 812, near 1433, near 2420) are right. The first step also covers the reverse fault: the
   E-value row measured hazard fits, and its scope does not exclude an iterated-mean `LTMLE`.
