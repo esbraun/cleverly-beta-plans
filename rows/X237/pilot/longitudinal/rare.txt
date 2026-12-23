@@ -1,0 +1,11 @@
+rare-point-b-0.5                   d=40   m_K=   1975 d/m=0.020 | lev cover=0.938 SE/SD=0.953 bias/SD=+0.04 | ate cover=0.948 SE/SD=0.979 bias/SD=+0.01 | R=500 fail=0 row=experimental/None 13s
+rare-point-b-2.5                   d=40   m_K=   1975 d/m=0.020 | lev cover=0.942 SE/SD=0.943 bias/SD=-0.01 | ate cover=0.940 SE/SD=0.961 bias/SD=+0.02 | R=500 fail=0 row=experimental/None 23s
+rare-point-b-3.5                   d=40   m_K=   1975 d/m=0.020 | lev cover=0.938 SE/SD=0.974 bias/SD=+0.06 | ate cover=0.950 SE/SD=0.964 bias/SD=-0.01 | R=500 fail=0 row=experimental/None 34s
+rare-point-b-4.5                   d=40   m_K=   1975 d/m=0.020 | lev cover=0.952 SE/SD=0.995 bias/SD=+0.04 | ate cover=0.958 SE/SD=1.033 bias/SD=+0.02 | R=500 fail=0 row=experimental/None 44s
+rare-haz-b-2.0                     d=40   m_K=   2102 d/m=0.019 | lev cover=0.955 SE/SD=0.969 bias/SD=-0.02 | ate cover=0.948 SE/SD=1.005 bias/SD=-0.00 | R=400 fail=0 row=None 19s
+rare-haz-b-3.5                     d=40   m_K=   2032 d/m=0.020 | lev cover=0.963 SE/SD=1.046 bias/SD=+0.07 | ate cover=0.938 SE/SD=0.942 bias/SD=+0.02 | R=400 fail=0 row=None 36s
+rare-haz-b-4.5                     d=40   m_K=   2070 d/m=0.019 | lev cover=0.952 SE/SD=1.049 bias/SD=-0.03 | ate cover=0.922 SE/SD=0.906 bias/SD=-0.11 | R=399 fail=1 row=None 54s
+more-rarest-d3                     d=3    m_K=   2070 d/m=0.001 | lev cover=0.948 SE/SD=1.008 bias/SD=+0.02 | ate cover=0.950 SE/SD=1.007 bias/SD=+0.02 | R=3997 fail=3 row=None 93s
+more-rarest-d40                    d=40   m_K=   2070 d/m=0.019 | lev cover=0.939 SE/SD=0.951 bias/SD=+0.02 | ate cover=0.933 SE/SD=0.916 bias/SD=-0.08 | R=3993 fail=7 row=None 385s
+rare-two-b-3.5                     d=40   m_K=   1974 d/m=0.020 | lev cover=0.931 SE/SD=0.950 bias/SD=+0.04 | ate cover=0.940 SE/SD=0.951 bias/SD=-0.01 | R=1500 fail=0 row=experimental/None 103s
+rare-two-b-4.5                     d=40   m_K=   1975 d/m=0.020 | lev cover=0.943 SE/SD=0.972 bias/SD=+0.02 | ate cover=0.947 SE/SD=0.959 bias/SD=-0.07 | R=1500 fail=0 row=experimental/None 258s

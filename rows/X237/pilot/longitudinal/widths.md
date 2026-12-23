@@ -47,12 +47,12 @@ constant learner (`DummyClassifier`) counts none. Rows and persons are not told 
 | `point-survival-hazard` | 2000 | `fit_hazards`, `LogisticRegression` | 3 / 926 | 0.0032 | 0.0032 (n=2000) |
 | `point-survival-curve` | 2000 | `fit_hazards`, `LogisticRegression` | 3 / 909 | 0.0033 | 0.0033 (n=2000) |
 | `point-treatment-survival-policies` | 2000 | `_fit_node_regression`, `QuasiBinomialGLM` | 7 / 927 | 0.0076 | 0.0076 (n=2000) |
-| `survival-node-bounds` | | not scanned | | | |
-| `known-node-mechanisms` | | not scanned | | | |
-| `sequential-baselines` | | not scanned | | | |
-| `parametric-gformula` | | not scanned | | | |
-| `default-simultaneous-bands` | | not scanned | | | |
-| `band-t-reference` | | not scanned | | | |
-| `full-refit-bootstrap-and-derived-contrasts` | | not scanned | | | |
-| `option-ratio-trim-hazard` | | not scanned | | | |
-| `replicate-weight-ltmle` | | not scanned | | | |
+| `survival-node-bounds` | 2000 | `_fit_node_regression`, `QuasiBinomialGLM` | 2 / 566 | 0.0035 | 0.0035 (n=2000) |
+| `known-node-mechanisms` | 2000 | `_fit_node_regression`, `ColumnQuasiBinomial` | 2 / 359 | 0.0056 |  |
+| `sequential-baselines` | 8000 | `_fit_node_regression`, `GLM` | 5 / 672 | 0.0074 | 0.0296 (n=2000) |
+| `parametric-gformula` | 8000 | no counted regression  | | | |
+| `default-simultaneous-bands` | 1000 | no counted regression  | | | |
+| `band-t-reference` | 1000 | no counted regression  | | | |
+| `full-refit-bootstrap-and-derived-contrasts` | 2000 | `_fit_node_regression`, `CellMeans` | 2 / 118 | 0.0169 | 0.0338 (n=1000) |
+| `option-ratio-trim-hazard` | 2000 | `fit_hazards`, `Logistic` | 2 / 1531 | 0.0013 |  |
+| `replicate-weight-ltmle` | 2480 | `_fit_node_regression`, `BinaryCellLogistic` | 4 / 353 | 0.0113 |  |
