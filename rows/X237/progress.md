@@ -2,7 +2,7 @@
 
 ## Current state
 
-2026-12-22, implementation phase, Part A of [plan.md](plan.md) rev 6. Part B (longitudinal) comes after Part A ships.
+2026-12-23, implementation phase, Part A of [plan.md](plan.md) rev 6. Part B (longitudinal) comes after Part A ships.
 
 - **Branch:** cleverly-tmle `claude/project-thread-ci8r2m`, from main `4940e26b`. Open PRs: none.
 - **Done:** `src/cleverly/_design_width.py` (count, units, texts), the limits in `_support_rows.py`, the
@@ -14,21 +14,21 @@
   `tests/unit/test_in_sample_design_width_design.py`). How it differs from section 5 of the plan is
   [below](#the-study-against-section-5).
 - **Design reviews:** [two, with their remediation](design-review.md). The second says queue, and its text fixes are made.
-- **Run:** started 2026-12-22 22:09 UTC at `d80d4309`, about 6 hours, by a runner on `claude/project-thread-836c2o` in both
-  repos (checkpoints in plans, the record in cleverly-tmle).
-- **Next steps, in order:** merge the runner's record commit into the branch; read it by the red-cell rules in
-  `regenerate.py`; register (`registry.py`, `support_cases.py` if a row cites it, the [page draft](evidence-page-draft.md),
-  the validation grid and toctree under point-treatment TMLE, `index.md`, `evidence.md`, row limits); the descriptions and
-  table text are already on the branch. Then the docs review, `docs_impact`, and the PR.
+- **Run:** finished 2026-12-23 03:31 UTC at `d80d4309`. 73 of 73 gated cells and 3 of 3 primary tests pass, no fit failed, no
+  red cell. SE ratios at the limits .976 to 1.010, coverage .945 to .957. The record is merged into the branch.
+- **Registered:** the page, registry, grid, `evidence.md`, `index.md` and the limits of `T11.in_sample` and `T12` are on the
+  branch. The [final review](implementation-review.md#final-review-registration-docs-and-merged-code) has no open finding.
+- **Next steps, in order:** targeted tests and the docs build on the merged head, then the PR (merge commit once CI is
+  green), then Part B. The `claude/project-thread-836c2o` branches stay until the PR merges.
 - **Moved labels:** [moved-labels.md](moved-labels.md), for the reviewer.
 - **Differences from the plan's text:** the learned-rule sentence names its studied design ("at most 6 columns on at least
   2,000 rows"). The advice is in the reason and in the summary note, in the same words.
 - **The 3-on-40 pair** of `T11.in_sample` and `T12` rests on `whole_40`, which reads `T11.in_sample`, and `whole_80`, which
-  reads `T12`. The pair goes from a row whose cell fails. The PR waits for both.
+  reads `T12`. Both passed.
 - **Count differs from the plan's words** where the plan counted a fitted model's columns: products and powers of arm
   indicators, and all but one spline basis of an indicator, are left out because they are zero or repeats (review F7).
 - **Open decisions:** none. Eric chose .02 on 2026-12-22.
-- **Hold:** none. The 0.2.12 freeze is over, and main at `fb3f84be` is merged into the branch (2026-12-22).
+- **Hold:** none. The 0.2.12 freeze is over, and main at `ac229ecb` is merged into the branch (2026-12-23).
 - **Stop rule:** if a registered cell moves label and section 4 does not name it, revise the plan. Never raise the limit.
 - **Overlap:** X238 also edits `support_for` and the reason texts. Whichever lands second merges main.
 - **Useful scripts:** `pilot/pilot5.py` to `pilot7.py` (coverage at the limits), `pilot/review4/spline.py` and
