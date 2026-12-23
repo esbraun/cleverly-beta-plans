@@ -1,0 +1,5 @@
+fit,replicates,cpu_seconds,design,sizes,clusters
+ltmle_cross_fitted_estimated,1000,125.7026878149995,k1_l3_none_end,equal40,15
+ltmle_cross_fitted_known,1000,105.58932620200048,k1_l3_none_end,equal40,15
+ltmle_in_sample_estimated,1000,73.32630184999957,k1_l3_none_end,equal40,15
+ltmle_in_sample_known,1000,69.143378675,k1_l3_none_end,equal40,15
