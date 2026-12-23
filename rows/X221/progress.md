@@ -3,11 +3,11 @@
 ## Current state
 
 - **State:** Part A of [plan.md](plan.md) rev 4 merged as cleverly-tmle PR #1264 (`2d05ab21`, 2026-12-22).
-  Its reviews are `impl-review.md` and `impl-review-2.md`. Part B is under way.
-- **Part B:** [plan-b.md](plan-b.md) rev 2, reviewed in [plan-b-review.md](plan-b-review.md) (0 blockers, 2 majors, built in).
-- **Open PRs:** none. **Running jobs:** none.
-- **Next step:** implement plan-b.md on cleverly-tmle branch `claude/project-thread-5lwwfq`.
-- **Other work:** row X316 owns the study of the risks that Part A marks experimental.
+  Its reviews are `impl-review.md` and `impl-review-2.md`. Part B is open as PR #1274.
+- **Part B:** built from [plan-b.md](plan-b.md) rev 2 and reviewed twice in [impl-b-review.md](impl-b-review.md).
+- **Open PRs:** cleverly-tmle #1274 (Part B), and #1271 (the memory fix for issue #1268).
+- **Next step:** merge both when CI is green, check main's run, then `python tools/plans.py close-row X221`.
+- **Other work:** row X316 owns the study of the risks that Part A marks experimental, and X317 the `G42.*` rows.
 
 ## Differences from the plan
 
@@ -15,6 +15,11 @@
   declaration to the scored cells of the committed artifacts instead, in both directions.
 - The summary gained a reason kind, `target`, because the old sentence ("a feature the study does not
   cover") was false for these labels.
+- Part B: `G05.in_sample` declares the point estimate of always alone, because the difference cell of its
+  percentile interval is red. The red cell of the limit `mtp-longitudinal-limits` is `categorical_mtp`, so
+  the limit moved from `G10.continuous` to `G10.categorical`.
+- `docs/user-guide/longitudinal.md` called a 12-cluster fit `supported`. It read experimental before X221 too,
+  because `G07` measured no fewer than 20 clusters. The page is corrected in PR #1274.
 
 ## Part B
 
