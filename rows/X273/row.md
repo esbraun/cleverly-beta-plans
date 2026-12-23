@@ -2,9 +2,9 @@
 order: 256
 priority: S1
 title: [Match derivative C-TMLE support to each target](scope.md)
-status: S1 EFA-090 [library #1278](https://github.com/esbraun/cleverly-tmle/pull/1278) in CI after X221 sync
+status: S1 EFA-090 fixed in [#1278](https://github.com/esbraun/cleverly-tmle/pull/1278), merge 29ac96dbf481
 owner: Codex audit/x273
-next: Verify the merged support registry on GCP and watch the new CI run.
+next: Verify main CI and archive.
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: Verify the merged support registry on GCP and watch the new CI run.
 - 2026-12-22 Adopted all three findings. [Repeat review](implementation-review-2.md) verified the X302 merge and fixes.
 - 2026-12-22 GCP passed all 2,732 targeted checks with main 0ebd1067c77. Opened library #1278.
 - 2026-12-22 Resolved the X221 conflict and passed [sync review](sync-review.md) and docs impact.
+- 2026-12-22 Merged #1278 at 29ac96dbf481 with green PR checks. C10 covers only the measured differences and completed interval procedure. Verified the merged patch against 24f843ac2b4.
