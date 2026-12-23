@@ -6,7 +6,7 @@
   and docs. No study runs.
 - Implementation review done, 3 minors fixed ([review](implementation-review.md)).
 - Open PR: cleverly-tmle #1281, branch `claude/project-thread-kffe3v` @ b727ab179. Running jobs: none. Open decisions: none.
-- Next step: merge #1281 once every CI job is green, then close the row.
+- Next step: #1281 merges inside a batch PR with 1273, 1277, 1279, 1280 and 1282, built by another thread. Do not push to it. Close the row after that merge.
 
 ## Log
 
