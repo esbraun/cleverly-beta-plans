@@ -16,3 +16,12 @@ Reviewed library 6a08da3dad9...04e619f75a5 against X190 plan rev 2 and scope, in
 
 1. Minor — tests/unit/test_assessment_redraws.py 43–51. The preview guard misses a cache hit that changes eviction order. In an isolated in-memory mutation using the branch's AssessmentCache methods, calling _touch on a resident evictable key changed _used from empty to a timestamp while the guard still compared equal. __getstate__ stores only budget and evictable keys (_assessment_cache.py 556–557, 726, 736–738). The implementation itself uses membership correctly. Snapshot dict(cache._used) alongside the existing fields and compare after preview, or trap _touch in the existing warm-key tests. No other unit test uses this cache snapshot pattern.
 2. Nit — docs/user-guide/assessment.md 60–62. “You lose prediction accuracy” suggests the partial call changes predictions. Say “The report leaves out measures of prediction accuracy, checks across training splits, calibration slopes and the weight check.” The other edited pages describe omission correctly.
+
+## Remediation
+
+| Finding | Resolution | Verification |
+| --- | --- | --- |
+| Minor 1 | e3eb56c05b4 includes a copy of the eviction timestamps in the before and after snapshot. | Three focused warm-cache cases passed. A deliberate in-memory touch of a resident entry failed the new assertion. |
+| Nit 2 | 854900158a1 says the partial report omits prediction accuracy measures. | Read the edited passage against both modes. |
+
+No theory, scope, study or statistical claim changed. No repeat triggered.
