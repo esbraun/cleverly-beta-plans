@@ -1,0 +1,37 @@
+{
+ "complete": false,
+ "declared": true,
+ "head": "3c19a0c6840acda0aae25dc5499cfbdcece03092",
+ "index": 1,
+ "key": "840f266b9fca0133ad0063af4ea51d2250a03138f2f08974f755843190f0575b",
+ "keys": 120000,
+ "machine": {
+  "blas": [
+   "openblas 0.3.31.dev SkylakeX",
+   "openblas 0.3.34.106.0 SkylakeX"
+  ],
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+ },
+ "replicates": 4000,
+ "run_key": {
+  "declaration": "a0d56fe582120d24175e50f03562f6f34fbd11b9511402cbaa18d5f2c0a48ed6",
+  "git": {
+   "clean": true,
+   "head": "3c19a0c6840acda0aae25dc5499cfbdcece03092"
+  },
+  "n": 2000,
+  "replicates": 4000,
+  "versions": {
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "python": "3.13.18",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "runs": [],
+ "seconds": 0,
+ "shard": "1/2",
+ "slug": "ovb-limit-default-level",
+ "total": 2
+}
