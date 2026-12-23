@@ -2,9 +2,9 @@
 order: 204
 priority: S1
 title: [Distinguish weighted arm risk from a weighted contrast](scope.md)
-status: S1 EFA-038 confirmed; Part A merged as cleverly-tmle PR #1264 (`2d05ab21`); Part B claimed, inventory under way ([progress](progress.md))
+status: S1 EFA-038 confirmed; Part A merged as cleverly-tmle PR #1264 (`2d05ab21`); Part B reviewed and open as PR #1274 ([progress](progress.md))
 owner: cloud thread (Part B)
-next: Part B, the end-of-study rows (progress.md, Part B): inventory first, then declarations and PR B.
+next: Merge PR #1274 once its CI is green, check main, then close this row.
 ---
 
 ## Log
@@ -18,3 +18,5 @@ next: Part B, the end-of-study rows (progress.md, Part B): inventory first, then
 - 2026-12-22: claimed for implementation; Part A code, tests, docs and three re-executed tutorials pushed at 2d731b44. The label moves from supported to experimental only.
 - 2026-12-22: two implementation reviews, no blocker left. Part A merged as cleverly-tmle PR #1264. The study of the unmeasured risks is row X316.
 - 2026-12-22: Part B claimed by a cloud thread; inventory started.
+- 2026-12-23: Part B implemented. Review 1 found 3 majors and 5 minors, the repeat review 2 minors, all fixed ([impl-b-review.md](impl-b-review.md)). Opened as cleverly-tmle PR #1274. The `G42.*` rows are row X317.
+- 2026-12-23: main went red at #1264 (issue #1268) because an interval audit held 7.6 GB in the same shard as another fit. PR #1271 lowers it to 2.3 GB.
