@@ -6,7 +6,7 @@
 - **Settled:** skew-widened t on every dose pair through an opt-in `skew_interval` field; the band is unchanged; the registered `dose-response` study stands; the evidence is a new record `dose-response-near-floor`, gated at 0.940. Do not re-open these.
 - **Choices made while building:** a declaration is a grid, so one fit holds the four doses by two bandwidths and the study reads the four plan pairs; the band of a fit covers all eight. The band correction became part (f) of roadmap X95, not a new item. The recomputed joint pass probability is 0.985, primary gates and controls included. After the first design review, still before any run: one property family per gated arm, lost fits counted as misses in the published reading, a `not licensed` and a `void` reading, stored nuisance errors, and the sieve arm on the binary arm's first 4,000 samples. No threshold, pair or size moved.
 - **Branches:** cleverly-tmle and plans `claude/project-thread-khkd7t`. Main is merged through PRs 1269, 1272 and 1273. The runner's checkpoints are on plans branch `claude/project-thread-d0vibh`.
-- **Open PRs:** none. The PR body needs waivers for the pages `tests.docs_impact` lists that did not go stale (implementation review 1, check 8).
+- **Open PRs:** cleverly-tmle 1291, merging once every CI job is green.
 - **Running jobs:** none.
 - **Smoke:** seconds a fit on one core: binary and Gaussian 1.0, sieve 4.7, strata 35, heavy 1.1. The declared run is about 58 core-hours, two thirds of it the strata arm.
 - **Open decisions:** none for Eric.

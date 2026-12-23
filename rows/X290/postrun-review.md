@@ -164,3 +164,42 @@ and docs map, filtered to this study: 1,842 passed. Study route: 108 passed. Sum
 Interval and asymmetric audits: 240 filtered tests passed, then the run hit my time limit before the last few, so CI has to confirm those two modules.
 
 **Not checked:** mypy, the strict docs build, the `slow` refit cells, Python 3.11 and 3.12, and the tutorial's probe numbers beyond the test that ties them to their logs.
+
+## Second review
+
+**Verdict: ready to open.** Reviewed at cleverly-tmle `1168f5cb` (`git diff d3ca759e HEAD`) with the draft body. All 13 findings are fixed. One minor finding and two nits remain, and none blocks.
+
+| finding | status | check |
+| --- | --- | --- |
+| 1 copy test | fixed | `test_skew_interval.py` passes, and the exemption's reason is true |
+| 2 below-floor fits | fixed | all six rows of the new table, both `dose-response.md` figures and the alarm sentence match the CSV and my own count from the parquet |
+| 3 Gaussian width | fixed | recomputed at two pairs from the mean t quantile and the mean absolute acceleration: the skew part gives 38% and 39% of the extra width |
+| 4 stratified label | fixed | 0.940 (0.930 to 0.949) matches. The page and the comment now agree with the label |
+| 5 X95 | fixed | n, the true nuisances and the ungated figures are stated. See nit A |
+| 6 learned nuisances | fixed | differences 0.0153 and 0.0145 at the upper doses, -0.0025 and 0.0013 (SE 0.0030 each) at the lower |
+| 7 control wording | fixed | upper limits 0.9379 and 0.9378, below 0.945 |
+| 8 shared edits | fixed | the three lines are right |
+| 9 tutorial | fixed | names the earlier interval, the four points and the true models |
+| 10 label limits | fixed | |
+| 11 heavy misses | fixed | the truth is above in 86% and 90% of the misses, and the cause is now "consistent with" |
+| 12 waivers | fixed | |
+| 13 Docs list | fixed | |
+
+**No overclaim found.** The page, X95, the tutorial and the label each say that the gated arms use the true nuisances, and the page limits the gate to four pairs of one law.
+
+**The changed tests bite.** Changing a below-floor share, a coverage, a limit or a dose in the new page table fails the page test. Raising the label's stratified coverage or its lower limit by 0.001
+fails the label test. Raising the upper limit from 0.949 to 0.950 passes, because the measured value is 0.949499 and the tolerance is 0.000501. That is a rounding tie and needs no change.
+
+### Remaining
+
+- **A. Nit, `docs/roadmap.md:1958-1963`.** "Every coverage quoted below is that of the Wald interval" is followed at once by five coverages of the shipped interval.
+  Fix: move that sentence to the end of the paragraph, or write "Every coverage quoted from the next paragraph on is that of the Wald interval".
+- **B. Nit, `src/cleverly/estimators/dose_response.py:1319`.** "bandwidth 1 and dose 0.25" and "n = 8,000" are typed into the label, and no test ties them to the study. The coverage beside them is tied.
+  Fix: in `test_the_labels_quote_the_measured_coverage`, compare the `bandwidth`, `dose` and `n` of the `strata` row with the label's text. All three are right today.
+- **C. Minor, new, `/tmp/body.md` ("Docs").** The body does not mention `reviews/notebook-review/probes/dose-response/`, where this branch rewrites ten tutorial probe outputs and edits two scripts, most of the diff's lines.
+  Fix: add "The tutorial's probes are rerun with the new interval. Some estimates also move, because the old files came from an older engine", as the first review found.
+
+**Checks run.** Skew interval, near-floor design, dose-response intervals, documentation prose and documentation links: 7,928 passed. `tests.docs_impact` passes with the draft body. Ruff check and format are clean on the paths I ran
+(`src`, `tests/unit`, and `docs` for format).
+
+**Not checked:** mypy, the strict docs build, the slow refit cells, and the audit modules that the first review left to CI.
