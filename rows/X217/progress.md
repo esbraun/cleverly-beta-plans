@@ -2,15 +2,10 @@
 
 ## Current state
 
-- State. The user requested that we hold all merges until cleverly 0.2.12 publishes to PyPI. The full cloud run passed. Auto-merge is off.
-- Branches. Library `audit/x217` @ 7c274e0354b, merged main 4940e26bc9f. Plans audit/x217.
-- Open library PRs. [#1259](https://github.com/esbraun/cleverly-tmle/pull/1259), held for PyPI 0.2.12.
-- Running jobs. Monitor PR CI 51112255512 and release #1260 through production publish. No local jobs.
-- Scratch: Local worktrees cleverly-beta-plans-x217 and cleverly-tmle-x217.
-- Open decisions. None pending.
-- Next step. Verify production publication before merging.
+Closed by cleverly-tmle #1259, merge bd9cb302d16 after production publication of 0.2.12. Main CI 51178274967 passed. No open decisions, jobs or remaining steps. The 53 witnesses plus the grid-count check passed on the merge commit.
 
 ## Verification
+
 
 Full run 51098234903 passed with 47 successful jobs, including the property differential, and a main-only reporting skip. Release PR #1260 was open and the production JSON endpoint returned 404 at 17:22 UTC.
 CI full 51098234903 on 7c274e0354b passed the fast test verdict. Inspected timings-tests-3.13-once shard artifacts and job conclusions. Shard 1 ran early-interval gap refusal and longitudinal byte identity, 2 longitudinal smoke refusal, 5 longitudinal gap refusal and concrete carry, 6 longitudinal machine warning, 7 early-interval byte identity. All were green with external runner scratch. Final docs impact passed against pr-body.md. Clean temporary sync worktree removed after verifying the pushed head.
