@@ -1,0 +1,2 @@
+fit,replicates,cpu_seconds,design,sizes,clusters
+ltmle_in_sample_estimated,3000,917.2940424997723,k3_l3_none_survival,equal40,10
