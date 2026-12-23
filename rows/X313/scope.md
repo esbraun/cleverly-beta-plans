@@ -50,6 +50,10 @@ X151 closes with these seen and not fixed. Read them on this row's fresh draws; 
   20 clusters. Check whether this row's rule does, with the projection in
   `../X151/fixes/regen/screen/plan.md`, section 0.
 
+- Read widths on cleverly-tmle `6a08da3d` (#1285) or later. Clustered stratum standard errors now read
+  their own stratum's mass (X187 part B). In one draw of each combination of `few_cluster_point_estimands`,
+  strata that hold whole clusters have intervals 1% to 4% wider, so the projection must count that.
+
 ## First step
 
 Derive a degrees-of-freedom rule that is continuous across the floor for clustered fits, and plan its

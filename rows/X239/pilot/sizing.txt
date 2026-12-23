@@ -1,6 +1,0 @@
-# sizing.py 4000,6000 tables drift saturated (n = 3,000)
-4000 calibrated per arm [0.995 0.9925 0.995] joint 0.9826
-4000 pilot plug-in per arm [0.985 0.9525 0.99] joint 0.9288
-# sizing.py 6000 tables drift saturated guarded (n = 3,000)
-6000 calibrated per arm [1. 1. 1. 1.] joint 1.0
-6000 pilot plug-in per arm [1. 0.995 1. 1.] joint 0.995

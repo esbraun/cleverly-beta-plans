@@ -6,6 +6,8 @@ The sampler now considers positive jumps for one person at a time. It groups sub
 
 ## Evidence
 
+The original 24-cause witness completed its anchor and moved cell at the default and 256 MiB budgets. The separate guarded replay recorded zero legacy table requests and completed in 1.27 s. A 1 MiB budget refused the original fit as expected.
+
 The finite oracle enumerates small cases independently. Tests cover the original winner, conditioning near floating-point limits, retries, the 24-cause public surface, dense simultaneous jumps and memory refusal before drawing. Two new test modules add coverage without edits to shared exemptions or thresholds.
 
 No registered study runs continuous simulated confounding. Survival estimation, calibration and refutation drivers do not call the latent tie sampler. All registered studies are unaffected and their artifacts are unchanged.
@@ -18,4 +20,10 @@ Docs-waiver: docs/user-guide/survival-exact-times.md: The overview lists unchang
 
 ## Checks
 
-Targeted validation and the original guarded witnesses run on GCP. GitHub Actions covers the repository-wide checks.
+- [x] Ruff lint and formatting, mypy, docs impact, prose review and nox docs.
+- [x] Both original guarded replay probes and the targeted GCP checks. The first run exposed a cached anchor in a budget test. A separate fit per case now exercises every budget and the corrected test passed. Three links now point to the indexed parent heading.
+- [ ] Repository-wide package and test checks run in GitHub Actions.
+
+No roadmap entry, study artifact or shared test changed. The dense stress case intentionally exercises the zero replay with simultaneous jumps and emitted a positivity warning.
+
+pytest: 1,912 targeted tests passed across the GCP runs (241 unchanged, one corrected, 1,670 coverage and routing checks).
