@@ -1,6 +1,6 @@
 # X290 Address supported dose interval undercoverage
 
-Rev 2, 2026-12-23
+Rev 3, 2026-12-23
 
 Code anchors are at cleverly-tmle `ba22c730a`. `dose` is `src/cleverly/estimators/dose_response.py`, `infl` is
 `src/cleverly/inference/influence.py`.
@@ -34,7 +34,7 @@ The shared limit "Sample sizes 1,000 to 8,000" (`dose:1294`) also merges scenari
 Ships:
 
 1. Every pair's interval and test, binary and continuous, uses the skew-widened t from the pair's own influence curve.
-2. Labels name the scenario, size, pairs and learners that were measured. A supported pair whose interval rests on few effective
+2. Labels name the scenario, size, pairs and learners that were measured. A supported pair whose interval rests on few
    rows says so wherever it is reported.
 3. The result says when a pair's own interval reaches past its band slice, and the roadmap gains an item for the band.
 4. A new registered record, `dose-response-near-floor`, that measures the new interval near the floor.
@@ -98,8 +98,9 @@ overlap failure. The docs must say so. $\nu$ and $a$ are read from the same samp
    binary outcome would be false.
    - `_skew_reference` (`infl:2299`): the family test becomes `outcome_family != "gaussian" and not skew_interval`. The other
      exclusions stay, so a clustered, transformed, ratio, range-logit or `reference_df` estimate ignores the flag.
-   - `effective_df` (`infl:2155`): a flagged estimate returns the df only while `_skew_reference()` applies, so the frame never
-     prints a df that a flagged interval does not use. Continuous outcomes keep today's behavior.
+   - `effective_df` (`infl:2155`) and `_skew_reference` read one new predicate that holds those exclusions and reads no df, because
+     `_skew_reference` itself reads `effective_df` and a direct call would recurse. A flagged estimate returns the df only where the
+     predicate holds, so the frame never prints a df that its interval does not use. Continuous outcomes keep today's behavior.
    - **Copies.** Same-estimate copies keep the flag. A median or a smooth identity-scale contrast keeps it only when every input
      has it. A ratio or a transform drops it. The sites that copy `curve_t_reference` are `infl:4146, 4455`,
      `inference/results.py:917, 1094, 1726` and `survival/result.py:2066`.
@@ -120,21 +121,31 @@ overlap failure. The docs must say so. $\nu$ and $a$ are read from the same samp
    - continuous: five doses at one bandwidth at n = 4,000, sieve learners, the contained Wald interval, and the four near-floor
      Gaussian pairs of the new record.
    - all: "Another size or pair extrapolates from those cells." The label's reason names the cells, not only the configuration.
-4. **Few effective rows.** No Kish window and no new threshold. A supported pair whose `effective_df` is below
+4. **Few carrying rows.** No Kish window and no new threshold. A supported pair whose `effective_df` is below
    `DF_SHOWN_BELOW` (250, `_summary/_estimates.py:252`), the value under which the summary already prints the df, gets one
-   more limit. This is a display rule, and the text says so. It reads: "This interval rests on few effective rows (df {df}).
-   Near the support floor, coverage can stay below the nominal level, and the misses can fall mostly on one side. A wider bandwidth or
-   more rows near this dose helps." It names no side and quotes no coverage number. The measured numbers live in the binary and
-   continuous limits of item 3, tied to their cells, and a test compares them with the artifact. This rule reaches the registered
-   study's lowest supported pair (strata V=1, dose 0.25, Kish 139, median df 63 in the pilot), which a [60, 120) window missed.
-5. **Pair against band.** `DoseResponseResult` gains `band_shortfalls`: the names of the pairs whose interval passes its band slice on
-   either side. The review measured this in 46% of fits on the audited 18-pair grid and in every fit with one pair. The band's
-   `limits` gain: "The band carries no small-sample correction." When a pair is listed, the band also gets the sentence "It is
-   narrower than the pair's own interval at {names}; read the wider limits there."
+   more limit. This is a display rule, and the docs say so. The text: "A few rows carry most of this interval's uncertainty
+   (df {df}), because of a large dose weight or an uncommon or extreme outcome. Coverage can then stay below the nominal level, and
+   when the curve is skewed the misses fall mostly on one side. More rows near this dose help. A wider bandwidth can also
+   help, but it estimates a more smoothed mean." It names no side, floor or coverage number. The measured numbers live in the
+   binary and continuous limits of item 3, tied to their cells, and a test compares them with the artifact. On the registered
+   laws the rule reaches every boundary pair, among them the registered study's lowest supported pair (strata V=1, dose 0.25,
+   Kish 139, median df 64), and no interior pair. It also fires in the centre of the range when the outcome is rare or
+   heavy-tailed, as it should.
+   **Order:** `_fit_prepared` combines the pairs' records for the band's label (`dose:1799`) **before** this limit is attached.
+   `combine_support` calls records with different limits two support rows, so the other order would turn a measured band
+   `experimental` for a false reason.
+5. **Pair against band.** `DoseResponseResult` gains `band_shortfalls`: the names, in report order and below-floor pairs included,
+   of the pairs with `ci[0] < band_lower` or `ci[1] > band_upper`. The review measured this in 46% of fits on the audited
+   18-pair grid and in every fit with one pair. The band's `limits` always gain: "The band carries no small-sample correction."
+   When a pair is listed they also gain: "At {names} the pair's own interval reaches past this band on at least one side. For a
+   statement about all pairs, take the further limit on each side there. For one pair chosen before the fit, read its own
+   interval." The envelope contains the band, so its joint coverage is no lower than the band's; the text does not call it nominal.
 6. **Point of use.**
    - `to_frame()`: `effective_df` and `support_limits` already flow from `to_dict`. Add a boolean `past_band`.
    - `summary()`, short form too: the df column appears by itself. The skew note says "a skewed outcome"; for dose pairs it must
-     say that a few heavily weighted rows skew the estimate. One note names the pairs of item 4 and one those of item 5.
+     give both causes, a large dose weight or an uncommon or extreme outcome. One note names the pairs of item 4 and one those
+     of item 5. With one pair the summary prints no band note, and the shortfall note follows that rule; the field and the column
+     stay exact.
    - `cleverly.plotting.curve`: the same two notes. `diagnostics.support()`: `effective_df` per pair; its status does not change.
    - The `DataWarning` stays for below-floor pairs only.
 
@@ -154,15 +165,17 @@ interval, which no longer holds in general; it is replaced by a test of `band_sh
 | only opted-in estimates change | a binary mean without the flag keeps range-logit; clustered, ratio and transformed estimates ignore the flag and print no unused df |
 | copies and strip | the structural test, and a flagged withheld estimate through `bound_limits` |
 | test inverts interval | p is at most alpha exactly when the null is outside, on both sides |
-| few-rows limit | df just below and at 250; a below-floor pair keeps its own reason; the text names no side |
+| few-rows limit | df just below and at 250; a below-floor pair keeps its own reason; an interior pair with a rare outcome gets it; the text names no side or floor |
+| the band's label | a fit with few-rows pairs above the floor keeps the band's label, reason and evidence; one below-floor pair still makes it experimental |
 | the audited pairs | contrast seeds 60000, 62000 and 63999: estimates and SEs match values copied from the audit's replay, with a tolerance and the oracle learners in the test; both target pairs are `supported`, carry the limit and are wider than Wald; indices 0, 5, 6 and 11 stay experimental |
 | other points do not matter | each target pair alone and inside the 18-pair grid gives the same label, limits and interval to quadrature tolerance; only the band differs |
-| band shortfall | a one-pair fit lists its pair, an interior grid lists none, and the frame, notes and band limits agree |
+| band shortfall | a one-pair fit lists its pair; an interior grid lists none; a pair that passes on one side only, with a slice wider overall, is listed; frame, notes and band limits agree |
 | surfaces agree | frame, short and full summary, plot notes, support report and a saved and loaded result name the same pairs |
 | study route equals direct fit | extend `test_dose_response_study.py` to the new fields |
 
 Update `tests/unit/summary_fixtures/dose_response.py`, the frame-column tests and the size-limit assertions
-(`test_dose_response.py:475, 498`). These shared edits go in the PR body.
+(`test_dose_response.py:475, 498`). Line 483 compares a band's limits with the configuration's: compare the fixed
+limits there and test the shortfall sentence on its own. Lines 373 and 388 assert the evidence of `dose-response` alone. These shared edits go in the PR body.
 
 ## 7. Studies
 
@@ -177,6 +190,13 @@ never fits this estimator. The implementer greps for any other study that fits `
 makes one fit per draw of the pairs (1, 0.1), (1, 4.9), (0.5, 0.25) and (0.5, 4.75), written (bandwidth, dose), at n = 2,000 on the
 registered law. The expected Kish is 73 to 74 and the density is at least $\varphi(2.4)/1.5$ on $D$. The learners are the true
 outcome regression and the true hazard on the fit's bins, which isolates the interval.
+
+**Shape.** `StudyRecord.replicates` is one number for all primary scenarios, so the arms are property cells. The gated arms form a
+family `near_floor_coverage` with its own rule at 0.940; the descriptive arms are reported cells. The registry needs a primary:
+the binary arm at 4,000 draws on its own seeds, under the framework's default gates (coverage floor 0.90, bias, SE ratio). Its
+pass probability joins the joint figure in the design test; at the pilot's coverages and SE ratios (0.98 to 0.99) it is near
+one. The slug joins `EXEMPT_STUDIES` (`test_support_rows.py:258`). It is cited by the unstratified binary and the continuous pair
+labels only, never by strata or the band.
 
 | arm | draws | role |
 | --- | ---: | --- |
@@ -212,10 +232,11 @@ outcome regression and the true hazard on the fit's bins, which isolates the int
 
 | gate | alarm | reading |
 | --- | --- | --- |
-| pass | no | repaired at that pair |
+| pass | no | binary: repaired at that pair. Gaussian: measured near the floor at or near the nominal level |
 | pass | yes | improved, still below nominal. The label stays, its limit quotes the number, and EFA-107 closes at that pair as disclosed, not as repaired |
 | fail | either | not repaired. Pairs with the few-rows limit read `experimental` in that configuration, and the row returns to section 3 |
 
+The Gaussian gate shows adequate coverage, not a repair: the Wald interval can pass it too, so that arm has no Wald control.
 A Wald control that does not fall short means that the arm cannot see the defect, and its positives license nothing. No
 threshold, pair or size moves after the declaration.
 
