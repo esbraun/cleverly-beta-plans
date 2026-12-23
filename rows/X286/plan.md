@@ -156,11 +156,11 @@ interval, from `studied`:
    that lists the gammas and says why.
 
 Causes 2 and 3 both print when both apply, so 80% at gamma 5 does not suggest that 95% would license it.
-Cause 4 prints beside
-cause 2 as well, so 80% at gamma 0.5 with an `experimental` label does not either. One helper derives the
-causes from `studied`; the summary, the figure and the tipping row all use it. Estimands with the same cause and gammas share one note. Full
-detail prints each distinct evidence sentence once per estimand, with the gammas it applies to. The new
-codes and texts join `_summary/vocabulary.py` beside `limits_descriptive_gamma` (`:4501`, `:4868`).
+Cause 4 prints beside cause 2 as well, so 80% at gamma 0.5 with an `experimental` label does not either. One
+helper derives the causes from `studied`; the summary, the figure and the tipping row all use it. Estimands
+with the same cause and gammas share one note. Full detail prints each distinct evidence sentence once per
+estimand, with the gammas it applies to. The new codes and texts join `_summary/vocabulary.py` beside
+`limits_descriptive_gamma` (`:4501`, `:4868`).
 
 **`src/cleverly/plotting/_sensitivity.py`.** `_warnings(tilt)` (`:67-72`, used at `:500`) copies every
 warning of the summary. For a tilt, build the warnings for the drawn estimand only, from the same helper
@@ -227,12 +227,12 @@ Elsewhere:
     controls that fail if only the ends of the span are read.
   - Zero silent on both, and on the 600-row fit. The point search stays the control without a reading.
   - The report row: the text of each outcome in section 3, `None` and zero included.
-- `test_sensitivity_summaries.py`: each new note's code and text; 80% at 1, 80% at 5, 95% at 5, 95% and 80% at
-  0.5 on both labels, and a continuous outcome at 80%; two estimands of different causes; short and full
-  detail; the full detail prints a sentence once. Add the three codes to its `T4_CODES`, which does
-  not fail when a code is missing.
-- Figure notes for a gamma cause, a level cause, a covered grid (empty), an unmeasured gamma beside an `experimental` label, and a figure of a covered
-  estimand beside an uncovered one (no note).
+- `test_sensitivity_summaries.py`: each new note's code and text; 80% at 1, 80% at 5, 95% at 5, 95% and 80%
+  at 0.5 on both labels, and a continuous outcome at 80%; two estimands of different causes; short and full
+  detail; the full detail prints a sentence once. Add the three codes to its `T4_CODES`, which does not fail
+  when a code is missing.
+- Figure notes for a gamma cause, a level cause, a covered grid (empty), an unmeasured gamma beside an
+  `experimental` label, and a figure of a covered estimand beside an uncovered one (no note).
 - Save and load a result and pickle the tilt: readings and `descriptive` survive.
 
 ## 5. Studies
