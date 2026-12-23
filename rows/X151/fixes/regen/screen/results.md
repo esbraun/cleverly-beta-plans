@@ -14,6 +14,7 @@ Read by the rerun thread, registered by X151. Each record is on the cleverly-tml
 | `learner_assessment_reassignment` | `49d088b3` | target cleared | The red primary clears. No red left. |
 | `case_control_known_prevalence` | `881d7f1f` | targets cleared, three new reds | The 3 red `design_ii_j2` rows clear. New, all too wide: `design_i_j1` EY0 (SE/SD 0.993 to 1.065, upper 1.097) and RR (1.000 to 1.044, upper 1.076), `design_i_j3` EY0 (1.016 to 1.051, upper 1.084); coverage 0.957 to 0.961. |
 | `case_control_known_prevalence_small` | `16d313a0` | target cleared | The red primary clears. No red left. |
+| `two_phase_tmle` | `662dc876` | newly red | Three augmented case-cohort rows (`augmented_booster`, `_declared`, `_parametric`) have SE/SD 1.038 to 1.039, upper 1.0702 to 1.0722 against 1.07 (before 1.010 to 1.013). Coverage 0.970 to 0.973. Too wide. 27 other property rows, all 10 primaries and both txshift comparisons pass. |
 
 In every study above the mean estimates and biases are identical to the committed ones.
 
@@ -22,3 +23,20 @@ In every study above the mean estimates and biases are identical to the committe
 factor held at 3 on labelled fits). X151 assigns the others at registration. A red that is too short, or
 whose estimates moved, goes to the X151 thread at once. `../registration/paired_se.py` prints the paired
 comparison of a study branch.
+
+## Why coverage rose more than the standard error in `two_phase_tmle`
+
+The 0.2.12 interval changed twice on these weighted fits: the standard error rose 2.7%, and the critical
+value moved from the normal 1.96 to a t value. In 80 replicates refitted at the run commit (estimates and
+standard errors match the record), the critical value has median 2.06, 95th percentile 2.58 and maximum
+2.59. On the parametric arm's 3,600 committed rows:
+
+| interval | coverage |
+| --- | --- |
+| old SE, 1.96 | 0.954 |
+| new SE, 1.96 | 0.959 |
+| new SE, median new critical value | 0.969 |
+| new SE, each fit's own critical value (the record) | 0.970 |
+
+The calibrated propensity adds 1.5% of the 2.7% and the leverage factor 1.1%. The gate that fails reads
+SE/SD alone. Without the calibration's share its upper end would be about 1.055, inside the limit.
