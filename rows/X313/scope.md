@@ -36,6 +36,16 @@ X151 closes with these seen and not fixed. Read them on this row's fresh draws; 
   the hold and not X315. This row owns the red
   (`../X151/fixes/regen/registration/isolate_ovb_ctmle.py`).
 
+- The re-run few-cluster studies stay too wide, never short (cleverly-tmle PR 1267): the covariate pair
+  of `clustered_unequal_cvtmle` (SE/SD 1.048, 99% upper end 1.079 against 1.07) and, in
+  `few_cluster_floor_stacked`, 16 IID controls at 6 to 9 clusters whose paired interval ends above
+  1.20. PR 1288 adds one control of `ltmle_few_cluster` (cross-fitted DR-TMLE at 10 equal clusters,
+  1.2525) and the over-wide cells of `few_cluster_floor_tmle`, where only the DR-TMLE floor reads
+  above the shipped one (10 against 9), on controls of over-wide positives.
+- Their ledger owner is `X313-few-cluster-width`. The cause is the exact factor
+  `(1 + B)/(1 - 2A + B)` read on clusters, on top of a t reference that already prices the same
+  term. The owner closes with library roadmap F45, whose acceptance now covers this width.
+
 - The rerun of `few_cluster_point_estimands` waits for a fix that narrows clustered intervals at 9 to
   20 clusters. Check whether this row's rule does, with the projection in
   `../X151/fixes/regen/screen/plan.md`, section 0.

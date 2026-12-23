@@ -14,6 +14,18 @@ variance moved.
 | `omitted_variable_bound_plugin`, `binary_unbalanced` ATC bounds | 1.014 | 1.035, 1.037 | 1.049, 1.051 | 0.958, 0.959 |
 | the same study's other ATT and ATC bounds | 1.013 | 0.994 to 1.024 | 1.006 to 1.038 | 0.950 to 0.957 |
 
+- `case_control_known_prevalence` (added 2026-12-23): on 40 refitted draws the calibration widens the
+  design-I mean under no treatment by 6.3% at one control per case and 3.5% at three, and the log
+  risk ratio by 3.8% and 2.3%. The mean under treatment moves by under 1%. Three cells read SE/SD
+  1.044 to 1.065 with coverage 0.957 to 0.961. This is the largest effect seen, so start with it.
+  Evidence: cleverly-tmle `tests/diagnostics/x315_calibrated_variance` (PR 1267). That probe also
+  clears the clustered covariate pair of `clustered_unequal_cvtmle` (0.1%), which is X313's.
+
+- `two_phase_tmle` (added 2026-12-23): the three augmented case-cohort cells read SE/SD 1.038 to
+  1.039, with 99% upper ends of 1.070 to 1.072 against 1.07 and coverage 0.970 to 0.973. The paired
+  SE ratio is 1.026: the calibration adds 1.4% and the leverage factor about 1%. The t quantile also
+  grew (median 2.05 to 2.08, against 1.97 before), which coverage sees and SE/SD does not. Eric
+  accepted the three as failing rows of a gated study until this row narrows them.
 - More than 87% of fits widen, by a similar 1% to 2%. That is a shift, not a few sparse fits.
 - In `multi_arm_tmle3` R `tmle3` reads SE/SD 1.093 to 1.098 on the same four contrasts. Most of the
   over-width there is not ours, and the extra 2% crosses the bar (upper end 1.200 to 1.203 against

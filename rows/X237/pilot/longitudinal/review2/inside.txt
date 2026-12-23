@@ -1,0 +1,16 @@
+in-K2-n2000-b-0.8-sd4.0-d2: m=500 E=214 d/m=0.0040 d/(4E)=0.0023
+in-K2-n2000-b-0.8-sd4.0-d9: m=500 E=214 d/m=0.0180 d/(4E)=0.0105
+in-K2-n2000-b-0.8-sd4.0-d2         d=2    m_K=    487 d/m=0.004 | lev cover=0.953 SE/SD=1.000 bias/SD=-0.03 | ate cover=0.947 SE/SD=0.994 bias/SD=+0.00 | R=3000 fail=0 row=experimental/None 55s
+in-K2-n2000-b-0.8-sd4.0-d9         d=9    m_K=    487 d/m=0.018 | lev cover=0.938 SE/SD=0.977 bias/SD=+0.02 | ate cover=0.941 SE/SD=0.972 bias/SD=+0.02 | R=3000 fail=0 row=experimental/None 122s
+
+real	2m5.093s
+user	4m1.898s
+sys	0m1.471s
+in-K3-n4000-b-1.0-sd4.0-d2: m=500 E=205 d/m=0.0040 d/(4E)=0.0024
+in-K3-n4000-b-1.0-sd4.0-d9: m=500 E=205 d/m=0.0180 d/(4E)=0.0110
+in-K3-n4000-b-1.0-sd4.0-d2         d=2    m_K=    487 d/m=0.004 | lev cover=0.949 SE/SD=1.013 bias/SD=-0.01 | ate cover=0.947 SE/SD=1.000 bias/SD=-0.02 | R=2000 fail=0 row=experimental/None 67s
+in-K3-n4000-b-1.0-sd4.0-d9         d=9    m_K=    487 d/m=0.018 | lev cover=0.942 SE/SD=0.975 bias/SD=+0.05 | ate cover=0.946 SE/SD=0.973 bias/SD=+0.02 | R=2000 fail=0 row=experimental/None 154s
+
+real	2m37.022s
+user	4m46.448s
+sys	0m1.088s

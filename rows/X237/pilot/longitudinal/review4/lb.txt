@@ -1,0 +1,2 @@
+bound (.3,.9), 97% of targets at .30-.31, 3% at .9: E before 1291, after 151; most columns before 80 (rows bind at 80), after 12
+bound (0,.1), targets .01-.09: E before 200, after 1998; most columns before 16 (rows bind at 80), after 80

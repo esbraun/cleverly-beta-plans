@@ -12,7 +12,7 @@ if [ -f "$lock" ]; then rm -f "$lock"; fi      # only this script writes this wo
 if [ -n "$CK" ] && [ -d "$CK" ]; then
   touch -d '-2 minutes' "$W/mark"               # overlap: a file renamed into place late is taken again
   newer=(); if [ -f "$W/pushed" ]; then newer=(-newer "$W/pushed"); fi
-  (cd "$CK" && find . -type f "${newer[@]}" ! -name _lock ! -name '*.tmp' ! -name '*.started' ! -name '*.partial' -print0) > "$W/list" || true
+  (cd "$CK" && find . -type f "${newer[@]}" ! -name _lock ! -name '*.tmp' ! -name '*.started' ! -name '*.partial' ! -name '.rows-*' ! -name '.columns-*' -print0) > "$W/list" || true
   if [ -s "$W/list" ]; then
     name=$(date -u +%Y%m%dT%H%M%S)
     { tar -C "$CK" --null -T "$W/list" --ignore-failed-read -cf - 2>> "$W/tar.log" || [ $? -le 1 ]; } \
