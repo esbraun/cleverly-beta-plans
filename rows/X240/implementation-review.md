@@ -111,3 +111,12 @@ qualifications appear exactly once on each derived ratio. At 6d6e42470 the
 guide names the measured targets, transformations, matched requirements and
 the three Design I exceptions. Fresh review verified these assertions and
 claims and the unchanged thresholds. Changed-file Ruff and docs impact passed.
+
+## X271 integration repeat at f1d36e970
+
+Clean. Blocker 0, major 0, minor 0, nit 0. Static review against 6d6e42470 and dc95503af following the prior implementation review and remediation. No local test run.
+
+- The merge drops the old display-name proxy. Both combination steps resolve selected arms independently of the output name. The case-control restriction gives the unmeasured OR reason and preserves sparse diagnostics. The fitted procedure separately verifies the actual RR interval. Neither check substitutes for the other. The labelled-arm map is still needed for individual records.
+- A reverse RR requires signed log estimate and curve, matching variance and reference, and inverted endpoints. Missing requested reports fail closed. An unrequested native RR can be rebuilt from saved draws with leverage then case-control mapping. Arbitrary callbacks cannot borrow a target by name.
+- Bootstrap target selection survives the percentile reason rewrite. The final procedure check removes positive attribution while retaining input row names, limits, count diagnostics and the unmeasured OR reason.
+- Shared test changes are justified. The reciprocal check adds numerical invariants, the bootstrap and custom checks pin the absence of a claim, and the matched comparison supplies the actual operation and independently checks the OR restriction. The outcome grid retains both designs and negative unnamed controls. The inherited tier and scale entries cover the new evidence and fit tests and the builder carrying the shared family. No weakened floor, threshold, study change or new unpinned bypass in the integration.
