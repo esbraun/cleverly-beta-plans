@@ -2434,3 +2434,46 @@ completed 22420/24000 samples
 completed 22620/24000 samples
 completed 22500/24000 samples
 completed 22700/24000 samples
+completed 22580/24000 samples
+completed 22780/24000 samples
+completed 22660/24000 samples
+completed 22860/24000 samples
+completed 22740/24000 samples
+completed 22940/24000 samples
+completed 22820/24000 samples
+completed 23020/24000 samples
+completed 22900/24000 samples
+completed 23100/24000 samples
+completed 22980/24000 samples
+completed 23180/24000 samples
+completed 23060/24000 samples
+completed 23260/24000 samples
+completed 23140/24000 samples
+completed 23340/24000 samples
+completed 23220/24000 samples
+completed 23420/24000 samples
+completed 23300/24000 samples
+completed 23500/24000 samples
+completed 23380/24000 samples
+completed 23580/24000 samples
+completed 23460/24000 samples
+completed 23660/24000 samples
+completed 23540/24000 samples
+completed 23740/24000 samples
+completed 23620/24000 samples
+completed 23820/24000 samples
+completed 23900/24000 samples
+completed 23700/24000 samples
+completed 23980/24000 samples
+completed 23780/24000 samples
+completed 23860/24000 samples
+completed 23940/24000 samples
+retry loop: 24000 groups, workers 16, chunk 188
+drtmle 1.1.2
+commit 538a3a264c1ca984b6d88978ca7f96165f43152c
+R R version 4.5.2 (2025-10-31)
+recorded failure (1x): pd_regimes_insample/271/s1: a mechanism reached drtmle's trim [tolg, 1 - tolg]
+wrote 9 artefacts and a manifest to <home>\x151-rerun\adaptive_iptw_pairing\out1
+kept the volume key cleverly-cache:/cache/adaptive-iptw-pairing/c2702d501b22 for audit
+kept the host scratch <home>\AppData\Local\cleverly\runs\adaptive-iptw-pairing\9125bdb68d5a for audit
+copied 11 files from <home>\x151-rerun\adaptive_iptw_pairing\out1 to <home>\x151-rerun\adaptive_iptw_pairing\tmle\tests\canonical\adaptive_iptw_pairing
