@@ -4,11 +4,12 @@
 
 - **State:** code, study, registration, docs and all reviews are done. The study passed (159 of 159 gated cells).
 - **Branches:** cleverly-tmle `claude/project-thread-mj4wt2`, on main with X221 and X217.
-- **Open PRs:** the cleverly-tmle PR from that branch; its body is [pr-body.md](pr-body.md).
-- **Running jobs:** none. `Scratch:` branches `claude/x239-run` (cleverly-tmle) and `claude/x239-run-ckpt` (plans); delete both
+- **Open PRs:** cleverly-tmle 1273, body [pr-body.md](pr-body.md). It merges inside the batch PR, from `claude/x239-batch`
+  (1618e0de: the PR head plus main with 1278). Push nothing to 1273.
+- **Running jobs:** none. `Scratch:` branches `claude/x239-run` and `claude/x239-batch` (cleverly-tmle) and `claude/x239-run-ckpt` (plans); delete both
   after the merge.
 - **Open decisions:** none.
-- **Next step:** drive the PR's checks to green, merge it with a merge commit, then retire the row.
+- **Next step:** when the batch PR has merged, retire the row and delete the branches.
 
 ## Notes for the implementer
 

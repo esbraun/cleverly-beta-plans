@@ -2,9 +2,9 @@
 order: 222
 priority: S1
 title: [Limit composite TMLE support to measured targets](scope.md)
-status: S1 EFA-056 confirmed on main 4940e26b; [plan](plan.md) rev 4 reviewed; code and study declared and reviewed, the study passed and is registered; PR open
+status: S1 EFA-056 confirmed on main 4940e26b; [plan](plan.md) rev 4 reviewed; code and study declared and reviewed, the study passed and is registered; merging in the batch PR
 owner: thread "Implement measured-target limits for composite TMLE [X239]"
-next: Merge the cleverly-tmle PR once its checks are green, then retire the row.
+next: Retire the row once the batch PR merges.
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: Merge the cleverly-tmle PR once its checks are green, then retire the row.
 - 2026-12-22: `composite-tmle-targets` declared. A new pilot raised its calibration size from 6,000 to 10,000 (pass probability 0.71 to 0.97).
 - 2026-12-22: [implementation review 3](impl-review-3.md) and [design review 2](design-review-2.md): no blocker, major or should-fix. [Run brief](brief-run.md) written.
 - 2026-12-23: the study ran: all 159 gated cells and 20 truth rows pass, and no fit failed. Every arm functional is declared on `D10.tmle_*` and `D10.three_arm`. [Registration review](registration-review.md): 1 major, 6 minors, 3 nits, all fixed; a second review found no blocker or major.
+- 2026-12-23: PR 1273 goes into one batch PR with 1277, 1279, 1280, 1281 and 1282, built from `claude/x239-batch` (1618e0de).
