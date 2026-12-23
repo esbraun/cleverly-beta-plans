@@ -23,7 +23,7 @@ export PACKS=$CKPT/rows/X318/study/checkpoints
 ENV
 source ~/x318.env
 cd $TMLE && git fetch origin claude/project-thread-hp3eyb
-git checkout -B claude/x318-clustered-thin e7b32838ba5284fd2f8db05d195ffd3d1d2c1c1c
+git checkout -B claude/x318-clustered-thin b19edeba0a148320f9668ca875c38f24ce3ebf23
 git push -u origin claude/x318-clustered-thin
 git sparse-checkout list 2>/dev/null   # if it prints folders: git sparse-checkout add 'tests/canonical/snmm_clustered_thin/**'
 uv sync --extra dev          # can take 15 minutes
@@ -53,11 +53,11 @@ call with the Bash timeout at `3300000`:
 source ~/x318.env; cd $PLANS
 python3 tools/wait_run.py --pid $(cat ~/x318.pid) --log $LOG --done-file $DONE \
   --progress-cmd "find ~/.cache/cleverly/runs/snmm-clustered-thin -name '*.pkl.gz' | wc -l" \
-  --checkpoint-every 45 --max-minutes 50 \
+  --checkpoint-every 20 --max-minutes 50 \
   --checkpoint-cmd "python3 $CKPT/rows/X318/study/ckpt.py pack $PACKS && cd $CKPT && git add -f --sparse rows/X318/study/checkpoints && (git diff --cached --quiet || git commit -qm 'X318 clustered-thin checkpoint') && git push -q -u origin claude/x318-clustered-thin-ckpt"
 ```
 
-If the long timeout is refused, use `--max-minutes 9` with timeout `600000`. About 482,000 checkpoint files
+If the long timeout is refused, use `--max-minutes 9 --checkpoint-every 10` with timeout `600000`. About 482,000 checkpoint files
 are expected, and all packs together are about 100 MB. Never commit anything in `$TMLE` while the run is
 going: the run key hashes the tree.
 
@@ -70,6 +70,9 @@ run `cd $PLANS && git fetch origin claude/x318-clustered-thin-ckpt && git worktr
 `tests/canonical/snmm_clustered_thin/`, move them out of the tree. Empty `$OUT`, run the same command, and check
 that the log says it is reusing checkpointed replicates. Every fit's seed depends on its key alone, so a
 resumed run gives the same rows.
+
+On the same machine, skip the `git worktree add` line, because `$CKPT` already exists. If the log does not say that it reuses
+checkpoints (a different Python version or CPU library can change the run key), stop the run and report it to the row thread.
 
 ## Finish
 

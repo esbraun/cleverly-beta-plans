@@ -32,7 +32,7 @@ def pack(dest):
         return print("nothing new to pack")
     number = len(list(dest.glob("pack-*.txt")))
     part, final = dest / f"pack-{number:03d}.part", dest / f"pack-{number:03d}.tar.xz"
-    with tarfile.open(part, "w:xz", preset=6) as tar:
+    with tarfile.open(part, "w:xz", preset=1) as tar:
         for path in fresh:
             data = path.read_bytes()
             if path.name.endswith(".pkl.gz"):
