@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: One major review finding adopted. Independently check the first valid stopping sweep and pin duplicate columns and penalties. X302 integration review clear.
+- State: Rev 2 resolved the major finding. No new findings. No changes to production or to scientific tolerances are planned.
 - Branches: Library `audit/x218` @ f702405c10e pushed, includes X216 #1256, X217 #1259, X302 #1263 and #1271. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Full CI 51183032440 passed at 4524f51cffe (47 applicable jobs). Dedicated four-worker GCP suite on adcc87b0008 finished with 82726 passes, 2821 skips, 11 expected failures and one policy-theorem sweep mismatch. Linux paired reduction reproduced. GCP slot awaited for same-platform check and final run. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Repeat independent plan review and verify the original path on GCP.
+- Next step: Implement independent sweep checks and verify the GCP path.
 
 ## Reproduction on e88577adc2a
 
