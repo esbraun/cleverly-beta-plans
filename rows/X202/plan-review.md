@@ -42,3 +42,12 @@ Output
 True [False, False]
 [3 2 1]
 ```
+
+## Remediation
+
+| Finding | Decision | Plan sections |
+| --- | --- | --- |
+| 1 | Adopted | 1, 3.5, 4 and 7 protect routed vectors against transformations at each depth. |
+| 2 | Adopted | 1, 3.8, 4 and 7 carry the caller's mode through worker and recording paths and check restoration. |
+| 3 | Adopted | 1, 3.4 and 4 move validation ahead of draws and separate fit warnings from previews. |
+| 4 | Adopted | 1, 3.6–7, 4 and 7 validate resolved members before candidate fitting and configure generated steps at construction. |
