@@ -1,0 +1,1 @@
+strataV1 (1.0, 0.25) T=0.338 se_ratio=0.989 df median 64 q95 90 accel +0.008 | wald 9422/10000=0.9422 low 0.0322 high 0.0256 | skewt 9493/10000=0.9493 low 0.0275 high 0.0232

@@ -1,0 +1,62 @@
+binary (1.0, 0.1) draws 60000 wald 0.9340 skewt 0.9502
+binary (1.0, 4.9) draws 60000 wald 0.9352 skewt 0.9468
+binary (0.5, 0.25) draws 60000 wald 0.9381 skewt 0.9518
+binary (0.5, 4.75) draws 60000 wald 0.9387 skewt 0.9494
+gauss (1.0, 0.1) draws 30000 wald 0.9425 skewt 0.9569
+gauss (1.0, 4.9) draws 30000 wald 0.9443 skewt 0.9580
+gauss (0.5, 0.25) draws 30000 wald 0.9442 skewt 0.9572
+gauss (0.5, 4.75) draws 30000 wald 0.9460 skewt 0.9569
+R=16000 need 15118 (0.94488) joint binary 0.8277 gauss 1.0000 all 0.8277
+   binary(1.0, 0.1) pass 0.9968 pass&alarm 0.0000 waldctl 0.9981
+   binary(1.0, 4.9) pass 0.8392 pass&alarm 0.0000 waldctl 0.9905
+   binary(0.5, 0.25) pass 0.9998 pass&alarm 0.0000 waldctl 0.8521
+   binary(0.5, 4.75) pass 0.9896 pass&alarm 0.0000 waldctl 0.7754
+   gauss(1.0, 0.1) pass 1.0000 pass&alarm 0.0000 waldctl 0.1630
+   gauss(1.0, 4.9) pass 1.0000 pass&alarm 0.0000 waldctl 0.0387
+   gauss(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.0440
+   gauss(0.5, 4.75) pass 1.0000 pass&alarm 0.0000 waldctl 0.0057
+R=24000 need 22655 (0.94396) joint binary 0.9522 gauss 1.0000 all 0.9522
+   binary(1.0, 0.1) pass 0.9999 pass&alarm 0.0001 waldctl 0.9999
+   binary(1.0, 4.9) pass 0.9530 pass&alarm 0.0219 waldctl 0.9993
+   binary(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.9550
+   binary(0.5, 4.75) pass 0.9993 pass&alarm 0.0006 waldctl 0.9133
+   gauss(1.0, 0.1) pass 1.0000 pass&alarm 0.0000 waldctl 0.2470
+   gauss(1.0, 4.9) pass 1.0000 pass&alarm 0.0000 waldctl 0.0586
+   gauss(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.0667
+   gauss(0.5, 4.75) pass 1.0000 pass&alarm 0.0000 waldctl 0.0074
+R=32000 need 30190 (0.94344) joint binary 0.9848 gauss 1.0000 all 0.9848
+   binary(1.0, 0.1) pass 1.0000 pass&alarm 0.0002 waldctl 1.0000
+   binary(1.0, 4.9) pass 0.9848 pass&alarm 0.0783 waldctl 0.9999
+   binary(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.9859
+   binary(0.5, 4.75) pass 0.9999 pass&alarm 0.0012 waldctl 0.9660
+   gauss(1.0, 0.1) pass 1.0000 pass&alarm 0.0000 waldctl 0.3229
+   gauss(1.0, 4.9) pass 1.0000 pass&alarm 0.0000 waldctl 0.0791
+   gauss(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.0906
+   gauss(0.5, 4.75) pass 1.0000 pass&alarm 0.0000 waldctl 0.0098
+R=40000 need 37723 (0.94307) joint binary 0.9949 gauss 1.0000 all 0.9949
+   binary(1.0, 0.1) pass 1.0000 pass&alarm 0.0002 waldctl 1.0000
+   binary(1.0, 4.9) pass 0.9949 pass&alarm 0.1134 waldctl 1.0000
+   binary(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.9953
+   binary(0.5, 4.75) pass 1.0000 pass&alarm 0.0014 waldctl 0.9862
+   gauss(1.0, 0.1) pass 1.0000 pass&alarm 0.0000 waldctl 0.3898
+   gauss(1.0, 4.9) pass 1.0000 pass&alarm 0.0000 waldctl 0.1010
+   gauss(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.1144
+   gauss(0.5, 4.75) pass 1.0000 pass&alarm 0.0000 waldctl 0.0120
+R=48000 need 45254 (0.94279) joint binary 0.9982 gauss 1.0000 all 0.9982
+   binary(1.0, 0.1) pass 1.0000 pass&alarm 0.0002 waldctl 1.0000
+   binary(1.0, 4.9) pass 0.9982 pass&alarm 0.1420 waldctl 1.0000
+   binary(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.9983
+   binary(0.5, 4.75) pass 1.0000 pass&alarm 0.0015 waldctl 0.9939
+   gauss(1.0, 0.1) pass 1.0000 pass&alarm 0.0000 waldctl 0.4459
+   gauss(1.0, 4.9) pass 1.0000 pass&alarm 0.0000 waldctl 0.1195
+   gauss(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.1369
+   gauss(0.5, 4.75) pass 1.0000 pass&alarm 0.0000 waldctl 0.0144
+R=64000 need 60315 (0.94242) joint binary 0.9997 gauss 1.0000 all 0.9997
+   binary(1.0, 0.1) pass 1.0000 pass&alarm 0.0002 waldctl 1.0000
+   binary(1.0, 4.9) pass 0.9997 pass&alarm 0.1905 waldctl 1.0000
+   binary(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.9997
+   binary(0.5, 4.75) pass 1.0000 pass&alarm 0.0017 waldctl 0.9985
+   gauss(1.0, 0.1) pass 1.0000 pass&alarm 0.0000 waldctl 0.5329
+   gauss(1.0, 4.9) pass 1.0000 pass&alarm 0.0000 waldctl 0.1565
+   gauss(0.5, 0.25) pass 1.0000 pass&alarm 0.0000 waldctl 0.1779
+   gauss(0.5, 4.75) pass 1.0000 pass&alarm 0.0000 waldctl 0.0189

@@ -74,7 +74,8 @@ Rejected: raising the floor (X95 (a) shows that Kish does not separate good inte
 for no new floor), a label or caution alone (leaves a fixable interval wrong), and the one-step (changes the estimator).
 
 These cells pool draws below the floor and use the exact density. The pilots selected the rule, so they are not evidence for
-it. Section 7 tests it on fresh seeds.
+it. Section 7 tests it on fresh seeds. In the strata pair with the registered study's lowest coverage (V=1, dose 0.25,
+n = 8,000) the same pilot with true nuisances moves 0.942 to 0.949 (`strataV1.txt`, 10,000 draws).
 
 ## 4. Theory
 
@@ -165,48 +166,62 @@ Update `tests/unit/summary_fixtures/dose_response.py`, the frame-column tests an
 
 ## 7. Studies
 
-One declaration in the `dose-response` study, one run. **Reason for the rerun:** fix. The row changes the interval this
-study scores in order to repair measured under-coverage, and the label must rest on the shipped interval. The stored
-replicates hold no influence curves, so the new limits cannot be recomputed from them.
+**The registered `dose-response` study stands.** Its 27 primary rows and 7 property cells passed. The new interval contains the
+one it scored on every sample, so each coverage floor still holds, and `method-benchmarking.md` names skew-t in place of Wald as
+no reason to rerun. It gets a row in `tests/canonical/recorded-before.md` and a **Recorded before** note. Its
+`pointwise_joint_control` scored the narrower interval and shows only that the band differs from pointwise limits, so it stands too.
+`dose_response_npcausal`: *stands*, for the same reason, with its own row and note. `learner_assessment_dose`: *unaffected*; it
+never fits this estimator. The implementer greps for any other study that fits `DoseResponseTMLE` and adds it here.
 
-| part | change |
-| --- | --- |
-| primary cells | same laws, sizes, replicates (4,000), learners and gates; new intervals |
-| `simultaneous_coverage` | band unchanged. `pointwise_joint_control` now scores wider intervals; recompute its power against the 0.95 bar in the design test |
-| `interval_calibration` | same; interior pair, df in the thousands. The shrunken-SE and noise controls must apply the new rule |
-| `double_robustness` | same |
-| **new** `near_floor_coverage` | below |
+**New record `dose-response-near-floor`** (`tests/studies/dose_response_near_floor.py`, own seeds, artifacts and page). Each arm
+makes one fit per draw of the pairs (1, 0.1), (1, 4.9), (0.5, 0.25) and (0.5, 4.75), written (bandwidth, dose), at n = 2,000 on the
+registered law. The expected Kish is 73 to 74 and the density is at least $\varphi(2.4)/1.5$ on $D$. The learners are the true
+outcome regression and the true hazard on the fit's bins, which isolates the interval.
 
-**`near_floor_coverage`.** The registered binary law, n = 2,000, one fit of the four pairs (1, 0.1), (1, 4.9), (0.5, 0.25)
-and (0.5, 4.75), expected Kish 73 to 74, on a new stream. The dose density is at least $\varphi(2.4)/1.5$ on $D$, so the
-overlap condition holds. This arm uses the audit's oracle outcome regression and near-oracle binned hazard, which isolates
-the interval.
+| arm | draws | role |
+| --- | ---: | --- |
+| binary, logistic fluctuation | 32,000 | gated |
+| Gaussian, linear fluctuation, `q_bounds=(-15, 15)` | 8,000 | gated |
+| binary, the registered study's sieve learners | 4,000 | descriptive: what learned nuisances add |
+| strata V=1, h = 1, dose 0.25, n = 8,000, sieve learners | 4,000 | descriptive: the registered study's lowest supported pair |
+| heavy-tailed law `alarm-a-2000`, (0.8, 3.8) and (1.2, 3.8), true nuisances | 8,000 | descriptive: outside the overlap condition |
 
-- R = 32,000. **Gate per pair:** the lower end of the exact 99% interval is at least 0.940, stricter than the study's 0.90
-  floor. A pair needs 30,190 hits (0.9434).
-- **Pass probability** (`power.txt`): 0.979 at true coverage 0.946, 0.9977 at 0.947, 0.9999 at 0.948. At the pilot values
-  (0.948 to 0.954) the four cells miss with total probability below 0.001.
-- **Controls on the same draws:** the Wald interval at the two bandwidth-1 pairs must have its exact 99% upper end below
-  0.945 (probability above 0.999 at the pilot's 0.934 and 0.935), which shows that the cell detects the audited defect. The
-  quarter-width interval must fail the floor at all four pairs.
-- **Reported, not gated:** both miss directions with exact limits, the mean df and acceleration, the distance to 0.95 under
-  the audit's original rule (99% upper end below 0.948 is an alarm), and the Wald coverage at all four pairs.
-- **Sieve arm, descriptive:** the study's declared learners on the first 4,000 draws, which reports what learned nuisances
-  add. It cannot support a claim about them.
-- **Heavy-tailed arm, descriptive:** the acceptance law `alarm-a-2000`, pairs (0.8, 3.8) and (1.2, 3.8), 8,000 draws. Its
-  density has no uniform lower bound, so it lies outside the interval's conditions. It quotes the residual risk there.
+- **Gate per pair:** the lower end of the exact 99% interval is at least 0.940, against the 0.90 floor elsewhere. It tests the
+  repair, not exact nominal coverage: it rejects every binary Wald reading and cannot tell 0.945 from 0.950.
+- **Pilot** (`pilot/blk`, `size.txt`): 60,000 binary and 30,000 Gaussian draws. It uses the exact density. On four real fits with the
+  arm's learners it matched the estimates to 2e-4 and the SEs to 0.07%, because the library's reading of the near-oracle hazard
+  stays within 0.3% of the true density on $D$.
 
-**Red cells, declared now.** A near-floor positive that fails means that the new interval does not repair the pair. The
-pairs with `near_floor` then read `experimental` and the row goes back to section 3. No threshold, pair or replicate count
-moves. A Wald control that passes its floor means that the cell cannot see the defect, and its positives license nothing.
+| pair | Wald | skew-t | predictive pass | passes and alarms |
+| --- | ---: | ---: | ---: | ---: |
+| binary (1, 0.1) | 0.9340 | 0.9502 | 1.0000 | 0.0002 |
+| binary (1, 4.9) | 0.9352 | 0.9468 | 0.9848 | 0.078 |
+| binary (0.5, 0.25) | 0.9381 | 0.9518 | 1.0000 | 0.0000 |
+| binary (0.5, 4.75) | 0.9387 | 0.9494 | 0.9999 | 0.0012 |
+| Gaussian, four pairs | 0.942 to 0.946 | 0.957 to 0.958 | above 0.999 at 8,000 | about 0 |
 
-**Budget.** The registered run took 56 core-hours. Near-floor: about 3 s a fit for 18 to 24 pairs in the acceptance smoke, so
-at most 27 core-hours for 32,000 fits, plus about 15 for the two descriptive arms. About 100 core-hours in all, or 25 hours on one
-4-core session; four shards finish in about 7 hours. The driver needs a `--shard` option if it lacks one. Smoke first.
-Placement: cloud sessions, because Google Cloud is at its cap.
+- **Size:** the predictive probabilities integrate over the pilot's own error. All gated positives pass together with probability at
+  least 0.98, by the sum of the misses, since pairs share draws. The design test recomputes this with the controls and must stay
+  at or above 0.90. At 24,000 draws the joint figure is 0.95, and the larger size is kept for the margin.
+- **Controls, binary arm, same draws:** the Wald interval at both bandwidth-1 pairs has its exact 99% upper end below 0.945
+  (predictive probability 0.9999 or more). The quarter-width interval fails the floor at all eight gated pairs.
+- **Reported:** both miss directions with exact limits, coverage among supported fits and over all fits, df, acceleration, Wald
+  coverage at every pair, and how often a pair passes its band slice.
 
-**Other studies.** `dose_response_npcausal` and `learner_assessment_dose` also read pair intervals. The implementer classifies
-each as *rerun*, *stands* or *unaffected* with a reason. Expected: *stands*, by containment, for any gate that is a coverage floor.
+**Readings, declared now.** The audit's original alarm (99% upper end below 0.948) is published beside the gate.
+
+| gate | alarm | reading |
+| --- | --- | --- |
+| pass | no | repaired at that pair |
+| pass | yes | improved, still below nominal. The label stays, its limit quotes the number, and EFA-107 closes at that pair as disclosed, not as repaired |
+| fail | either | not repaired. Pairs with the few-rows limit read `experimental` in that configuration, and the row returns to section 3 |
+
+A Wald control that does not fall short means that the arm cannot see the defect, and its positives license nothing. No
+threshold, pair or size moves after the declaration.
+
+**Budget.** The review timed 0.8 s for a two-pair fit and 1.6 s for 18 pairs at n = 2,000 on one core. At 1.2 s the two gated arms
+take about 14 core-hours. The sieve and strata arms are not timed yet; the smoke sets the brief's budget. One 4-core cloud session,
+or two shards. Google Cloud is at its cap.
 
 ## 8. Plots and assessment
 
@@ -233,14 +248,15 @@ and `test_interval_reference.py`.
 
 ## 10. Order of work
 
-1. The field and its unit tests. 2. Dose wiring, near-floor flag, limits and surfaces. 3. Study declaration, design test and
-smoke. 4. Implementation review. 5. Study design review. 6. Run-only runners. 7. Read, fill in the quoted numbers, register,
-docs review, PR. X238 (#1269), X187 (#1272) and X239 (#1273) touch support text or clustered inference: merge main
-before step 4.
+1. The field, its copies and their tests. 2. Dose wiring, limits, band shortfall and surfaces. 3. Declaration, design test and
+smoke of the new record. 4. Implementation review. 5. Study design review. 6. A run-only runner. 7. Read, fill in the quoted
+numbers, register, docs review, PR. X238 (#1269), X187 (#1272) and X239 (#1273) touch support text or clustered inference:
+merge main before step 4.
 
 ## 11. Open questions
 
-1. **Label while the rerun is pending?** Nothing ships before the run is registered, because the PR waits for it.
-2. **Should the band use the same skew correction?** No. It has its own calibration and cell, and the row keeps it separate.
-3. **Is 0.940 the right floor?** Yes. It is the highest value that a correct interval at 0.947 passes with high probability at
-   an affordable size, and the Wald interval fails it at both bandwidth-1 pairs.
+1. **Label while the run is pending?** Nothing ships before the record is registered, because the PR waits for it.
+2. **Should the band take the correction here?** No. It needs its own calibration. This row shows where the band is too narrow and
+   opens the roadmap item.
+3. **Is 0.940 the right gate?** Yes. It rejects the audited defect and passes the new interval at an affordable size. The alarm covers
+   the zone it cannot resolve.

@@ -262,3 +262,19 @@ powered: 0.9997 at 0.937 and above 0.9999 at 0.934 and 0.935. The audit's 20,000
 **f. The near-floor range.** Not justified as "the range where the shortfall was measured". The acceptance declaration defines
 [60, 120) as a pooling stratum for the floor decision. The registered study's lowest supported coverage sits at Kish 139. It is
 a new threshold and needs the change in finding 2.
+
+## Remediation at rev 2
+
+All 14 findings adopted, none rejected.
+
+| Finding | Change |
+| --- | --- |
+| 1 | §5.3 and §5.4: the limit names no side and no number; measured numbers stay with their cells and learners. §6: the reflection test. |
+| 2 | §5.4: the Kish window is gone. The cut is the summary's existing `DF_SHOWN_BELOW`, stated as a display rule. The strata pair is piloted (§3) and has a descriptive arm (§7). |
+| 3 | §5.5, §5.6, §6, §9: `band_shortfalls`, notes, band limits, a replaced nesting test and a roadmap item. |
+| 4 | §7: a 60,000-draw pilot checked against real fits; joint predictive pass probability 0.98 at 32,000 draws. |
+| 5 | §7: the reading for "passes and alarms", with its probability. |
+| 6 | §7: the registered study stands; the near-floor cells are a separate record; the other studies are classified. |
+| 7 | §5.1: `_limits.py` clears the flag, and a structural test covers every copy. |
+| 8 | §5.1: a flagged estimate reports a df only while its interval uses it. |
+| 9 to 14 | §9, §6, §7 (budget, Gaussian arm, populations) and the corrected anchors. |
