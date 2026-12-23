@@ -1,0 +1,1317 @@
+{
+ "job": {
+  "name": "smoke-fault-candidate-default",
+  "revision": "candidate",
+  "mode": "default",
+  "n": 2000,
+  "planted": true,
+  "reps": 2,
+  "reference": "smoke-fault-base-default"
+ },
+ "pins": {
+  "base": "6a08da3dad963ac066f1ece5abcb7a0e8b53be9c",
+  "candidate": "854900158a17539bb84bbca8910a3e4f5932b497",
+  "driver": "c498ec208d68dd4ae3798282acec352d21ae5c42d4a4702e9e989ac9efe6e930"
+ },
+ "rows": [
+  {
+   "index": 0,
+   "phases": {
+    "fit": {
+     "fits": {
+      "Q": [
+       1000,
+       1000
+      ],
+      "G": [
+       1000,
+       1000
+      ]
+     },
+     "calls": [],
+     "seconds": 0.1600577569999757,
+     "redraw": 0,
+     "remaining": 0.1600577569999757,
+     "rss_start": 267776000,
+     "rss_end": 288350208,
+     "rss_peak": 288350208,
+     "samples": 4
+    },
+    "first": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [
+      {
+       "kind": "_member_draws",
+       "rows": 2000,
+       "draws": 2000,
+       "seconds": 0.02722700999999006
+      },
+      {
+       "kind": "_member_draws",
+       "rows": 2000,
+       "draws": 2000,
+       "seconds": 0.02206830599999421
+      }
+     ],
+     "seconds": 0.091011127999991,
+     "redraw": 0.04929531599998427,
+     "remaining": 0.041715812000006736,
+     "rss_start": 288350208,
+     "rss_end": 323084288,
+     "rss_peak": 323084288,
+     "samples": 5
+    },
+    "cached": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [],
+     "seconds": 0.0014013509999983853,
+     "redraw": 0,
+     "remaining": 0.0014013509999983853,
+     "rss_start": 323084288,
+     "rss_end": 323084288,
+     "rss_peak": 323084288,
+     "samples": 2
+    }
+   },
+   "reports": {
+    "first": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "unavailable"
+      ],
+      [
+       "robustness_value",
+       "unavailable"
+      ],
+      [
+       "elements",
+       "unavailable"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "unavailable"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": true,
+     "attention": [
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "omissions": [
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "omitted_confounding",
+       "unavailable"
+      ],
+      [
+       "robustness_value",
+       "unavailable"
+      ],
+      [
+       "elements",
+       "unavailable"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "unavailable"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": {
+      "reading": {
+       "tests": [
+        {
+         "name": "propensity[0]",
+         "mechanism": "propensity",
+         "level": "0",
+         "role": "estimated",
+         "statistic": 1155.2,
+         "df": 1,
+         "p_value": 0.0004997501249375312,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 0.1444,
+         "chi_square_error_null": 0.00012499999999999998,
+         "groups": [
+          {
+           "lower": 0.8,
+           "upper": 0.8,
+           "n": 2000,
+           "expected": 1600.0000000000002,
+           "observed": 992.0,
+           "moment": -760.0,
+           "z": -33.988233257996804,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.014709226893792438,
+          0.9852907731062076
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 0,
+         "node": null,
+         "work": null,
+         "design_df": null
+        },
+        {
+         "name": "propensity[1]",
+         "mechanism": "propensity",
+         "level": "1",
+         "role": "estimated",
+         "statistic": 1155.2,
+         "df": 1,
+         "p_value": 0.0004997501249375312,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 2.3104,
+         "chi_square_error_null": 0.002,
+         "groups": [
+          {
+           "lower": 0.2,
+           "upper": 0.2,
+           "n": 2000,
+           "expected": 400.00000000000006,
+           "observed": 1008.0,
+           "moment": 3040.0,
+           "z": 33.988233257996804,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.014709226893792438,
+          0.9852907731062076
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 0,
+         "node": null,
+         "work": null,
+         "design_df": null
+        }
+       ],
+       "omissions": [],
+       "n_repeats": 1,
+       "reported_repeat": 1,
+       "evaluation": "out_of_fold",
+       "floor": 10.0,
+       "cannot_show": [
+        "Balance on finitely many functions is a necessary condition only, and a calibrated weight can still be the wrong function of W.",
+        "The calibration test reads the calibration of the fitted score within groups of that score, and a coarsened score that is calibrated passes.",
+        "Out-of-fold readings pool the folds, so opposite miscalibrations in two folds can cancel.",
+        "A correct learner with many covariates relative to the sample size can fail the balance bands, and a reading's calibration test, because its out-of-fold predictions are noisier than the law; a correctly specified parametric learner fitted by maximum likelihood is conservative. A flexible learner's out-of-fold weights can fail them on most fits of a law it could represent; that describes those weights, not the law or the learner's quality.",
+        "A learned score nearly balances the functions it fits as terms, so on learned scores the balance bands are conservative there and informative mainly on other functions; declare them with functions=.",
+        "The p-values redraw each indicator from the score, which is exact for a declared mechanism; on an out-of-fold learned score the redraw holds the score fixed, and its size is the measured one in the docs."
+       ],
+       "family_size": 3,
+       "alpha": 0.05,
+       "reference": "redraw",
+       "draws": 2000,
+       "seed": 402,
+       "backend": "pandas"
+      },
+      "findings": [
+       "propensity[0]: the inverse weights are not calibrated within groups of the score (Wald 1155.2 on 1 groups, p 0.0005 by 2,000 redraws, below the family level 0.0167); the largest departure, z -33.99, is in the scores 0.8 to 0.8. Review the learner before you change the model",
+       "propensity[1]: the inverse weights are not calibrated within groups of the score (Wald 1155.2 on 1 groups, p 0.0005 by 2,000 redraws, below the family level 0.0167); the largest departure, z 33.99, is in the scores 0.2 to 0.2. Review the learner before you change the model"
+      ],
+      "codes": [
+       "inverse_weight_finding",
+       "inverse_weight_finding"
+      ]
+     }
+    },
+    "cached": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "unavailable"
+      ],
+      [
+       "robustness_value",
+       "unavailable"
+      ],
+      [
+       "elements",
+       "unavailable"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "unavailable"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": true,
+     "attention": [
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "omissions": [
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "omitted_confounding",
+       "unavailable"
+      ],
+      [
+       "robustness_value",
+       "unavailable"
+      ],
+      [
+       "elements",
+       "unavailable"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "unavailable"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": {
+      "reading": {
+       "tests": [
+        {
+         "name": "propensity[0]",
+         "mechanism": "propensity",
+         "level": "0",
+         "role": "estimated",
+         "statistic": 1155.2,
+         "df": 1,
+         "p_value": 0.0004997501249375312,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 0.1444,
+         "chi_square_error_null": 0.00012499999999999998,
+         "groups": [
+          {
+           "lower": 0.8,
+           "upper": 0.8,
+           "n": 2000,
+           "expected": 1600.0000000000002,
+           "observed": 992.0,
+           "moment": -760.0,
+           "z": -33.988233257996804,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.014709226893792438,
+          0.9852907731062076
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 0,
+         "node": null,
+         "work": null,
+         "design_df": null
+        },
+        {
+         "name": "propensity[1]",
+         "mechanism": "propensity",
+         "level": "1",
+         "role": "estimated",
+         "statistic": 1155.2,
+         "df": 1,
+         "p_value": 0.0004997501249375312,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 2.3104,
+         "chi_square_error_null": 0.002,
+         "groups": [
+          {
+           "lower": 0.2,
+           "upper": 0.2,
+           "n": 2000,
+           "expected": 400.00000000000006,
+           "observed": 1008.0,
+           "moment": 3040.0,
+           "z": 33.988233257996804,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.014709226893792438,
+          0.9852907731062076
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 0,
+         "node": null,
+         "work": null,
+         "design_df": null
+        }
+       ],
+       "omissions": [],
+       "n_repeats": 1,
+       "reported_repeat": 1,
+       "evaluation": "out_of_fold",
+       "floor": 10.0,
+       "cannot_show": [
+        "Balance on finitely many functions is a necessary condition only, and a calibrated weight can still be the wrong function of W.",
+        "The calibration test reads the calibration of the fitted score within groups of that score, and a coarsened score that is calibrated passes.",
+        "Out-of-fold readings pool the folds, so opposite miscalibrations in two folds can cancel.",
+        "A correct learner with many covariates relative to the sample size can fail the balance bands, and a reading's calibration test, because its out-of-fold predictions are noisier than the law; a correctly specified parametric learner fitted by maximum likelihood is conservative. A flexible learner's out-of-fold weights can fail them on most fits of a law it could represent; that describes those weights, not the law or the learner's quality.",
+        "A learned score nearly balances the functions it fits as terms, so on learned scores the balance bands are conservative there and informative mainly on other functions; declare them with functions=.",
+        "The p-values redraw each indicator from the score, which is exact for a declared mechanism; on an out-of-fold learned score the redraw holds the score fixed, and its size is the measured one in the docs."
+       ],
+       "family_size": 3,
+       "alpha": 0.05,
+       "reference": "redraw",
+       "draws": 2000,
+       "seed": 402,
+       "backend": "pandas"
+      },
+      "findings": [
+       "propensity[0]: the inverse weights are not calibrated within groups of the score (Wald 1155.2 on 1 groups, p 0.0005 by 2,000 redraws, below the family level 0.0167); the largest departure, z -33.99, is in the scores 0.8 to 0.8. Review the learner before you change the model",
+       "propensity[1]: the inverse weights are not calibrated within groups of the score (Wald 1155.2 on 1 groups, p 0.0005 by 2,000 redraws, below the family level 0.0167); the largest departure, z 33.99, is in the scores 0.2 to 0.2. Review the learner before you change the model"
+      ],
+      "codes": [
+       "inverse_weight_finding",
+       "inverse_weight_finding"
+      ]
+     }
+    }
+   },
+   "first_minus_fit": -0.0690466289999847,
+   "first_over_fit": 0.5686142909025322,
+   "ate": 0.5151306305864695,
+   "pools": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.34.106.0",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openmp",
+     "version": null,
+     "num_threads": 1
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "phases": {
+    "fit": {
+     "fits": {
+      "Q": [
+       1000,
+       1000
+      ],
+      "G": [
+       1000,
+       1000
+      ]
+     },
+     "calls": [],
+     "seconds": 0.03336703499999771,
+     "redraw": 0,
+     "remaining": 0.03336703499999771,
+     "rss_start": 323084288,
+     "rss_end": 323084288,
+     "rss_peak": 323084288,
+     "samples": 3
+    },
+    "first": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [
+      {
+       "kind": "_member_draws",
+       "rows": 2000,
+       "draws": 2000,
+       "seconds": 0.02267884699998035
+      },
+      {
+       "kind": "_member_draws",
+       "rows": 2000,
+       "draws": 2000,
+       "seconds": 0.020845996000019795
+      }
+     ],
+     "seconds": 0.058852104000010286,
+     "redraw": 0.043524843000000146,
+     "remaining": 0.01532726100001014,
+     "rss_start": 323084288,
+     "rss_end": 325013504,
+     "rss_peak": 325013504,
+     "samples": 4
+    },
+    "cached": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [],
+     "seconds": 0.0013980209999999715,
+     "redraw": 0,
+     "remaining": 0.0013980209999999715,
+     "rss_start": 325013504,
+     "rss_end": 325013504,
+     "rss_peak": 325013504,
+     "samples": 2
+    }
+   },
+   "reports": {
+    "first": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "unavailable"
+      ],
+      [
+       "robustness_value",
+       "unavailable"
+      ],
+      [
+       "elements",
+       "unavailable"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "unavailable"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": true,
+     "attention": [
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "omissions": [
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "omitted_confounding",
+       "unavailable"
+      ],
+      [
+       "robustness_value",
+       "unavailable"
+      ],
+      [
+       "elements",
+       "unavailable"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "unavailable"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": {
+      "reading": {
+       "tests": [
+        {
+         "name": "propensity[0]",
+         "mechanism": "propensity",
+         "level": "0",
+         "role": "estimated",
+         "statistic": 1155.2,
+         "df": 1,
+         "p_value": 0.0004997501249375312,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 0.1444,
+         "chi_square_error_null": 0.00012499999999999998,
+         "groups": [
+          {
+           "lower": 0.8,
+           "upper": 0.8,
+           "n": 2000,
+           "expected": 1600.0000000000002,
+           "observed": 992.0,
+           "moment": -760.0,
+           "z": -33.988233257996804,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.014709226893792438,
+          0.9852907731062076
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 0,
+         "node": null,
+         "work": null,
+         "design_df": null
+        },
+        {
+         "name": "propensity[1]",
+         "mechanism": "propensity",
+         "level": "1",
+         "role": "estimated",
+         "statistic": 1155.2,
+         "df": 1,
+         "p_value": 0.0004997501249375312,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 2.3104,
+         "chi_square_error_null": 0.002,
+         "groups": [
+          {
+           "lower": 0.2,
+           "upper": 0.2,
+           "n": 2000,
+           "expected": 400.00000000000006,
+           "observed": 1008.0,
+           "moment": 3040.0,
+           "z": 33.988233257996804,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.014709226893792438,
+          0.9852907731062076
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 0,
+         "node": null,
+         "work": null,
+         "design_df": null
+        }
+       ],
+       "omissions": [],
+       "n_repeats": 1,
+       "reported_repeat": 1,
+       "evaluation": "out_of_fold",
+       "floor": 10.0,
+       "cannot_show": [
+        "Balance on finitely many functions is a necessary condition only, and a calibrated weight can still be the wrong function of W.",
+        "The calibration test reads the calibration of the fitted score within groups of that score, and a coarsened score that is calibrated passes.",
+        "Out-of-fold readings pool the folds, so opposite miscalibrations in two folds can cancel.",
+        "A correct learner with many covariates relative to the sample size can fail the balance bands, and a reading's calibration test, because its out-of-fold predictions are noisier than the law; a correctly specified parametric learner fitted by maximum likelihood is conservative. A flexible learner's out-of-fold weights can fail them on most fits of a law it could represent; that describes those weights, not the law or the learner's quality.",
+        "A learned score nearly balances the functions it fits as terms, so on learned scores the balance bands are conservative there and informative mainly on other functions; declare them with functions=.",
+        "The p-values redraw each indicator from the score, which is exact for a declared mechanism; on an out-of-fold learned score the redraw holds the score fixed, and its size is the measured one in the docs."
+       ],
+       "family_size": 3,
+       "alpha": 0.05,
+       "reference": "redraw",
+       "draws": 2000,
+       "seed": 402,
+       "backend": "pandas"
+      },
+      "findings": [
+       "propensity[0]: the inverse weights are not calibrated within groups of the score (Wald 1155.2 on 1 groups, p 0.0005 by 2,000 redraws, below the family level 0.0167); the largest departure, z -33.99, is in the scores 0.8 to 0.8. Review the learner before you change the model",
+       "propensity[1]: the inverse weights are not calibrated within groups of the score (Wald 1155.2 on 1 groups, p 0.0005 by 2,000 redraws, below the family level 0.0167); the largest departure, z 33.99, is in the scores 0.2 to 0.2. Review the learner before you change the model"
+      ],
+      "codes": [
+       "inverse_weight_finding",
+       "inverse_weight_finding"
+      ]
+     }
+    },
+    "cached": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "unavailable"
+      ],
+      [
+       "robustness_value",
+       "unavailable"
+      ],
+      [
+       "elements",
+       "unavailable"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "unavailable"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": true,
+     "attention": [
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "omissions": [
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "omitted_confounding",
+       "unavailable"
+      ],
+      [
+       "robustness_value",
+       "unavailable"
+      ],
+      [
+       "elements",
+       "unavailable"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "unavailable"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": {
+      "reading": {
+       "tests": [
+        {
+         "name": "propensity[0]",
+         "mechanism": "propensity",
+         "level": "0",
+         "role": "estimated",
+         "statistic": 1155.2,
+         "df": 1,
+         "p_value": 0.0004997501249375312,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 0.1444,
+         "chi_square_error_null": 0.00012499999999999998,
+         "groups": [
+          {
+           "lower": 0.8,
+           "upper": 0.8,
+           "n": 2000,
+           "expected": 1600.0000000000002,
+           "observed": 992.0,
+           "moment": -760.0,
+           "z": -33.988233257996804,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.014709226893792438,
+          0.9852907731062076
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 0,
+         "node": null,
+         "work": null,
+         "design_df": null
+        },
+        {
+         "name": "propensity[1]",
+         "mechanism": "propensity",
+         "level": "1",
+         "role": "estimated",
+         "statistic": 1155.2,
+         "df": 1,
+         "p_value": 0.0004997501249375312,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 2.3104,
+         "chi_square_error_null": 0.002,
+         "groups": [
+          {
+           "lower": 0.2,
+           "upper": 0.2,
+           "n": 2000,
+           "expected": 400.00000000000006,
+           "observed": 1008.0,
+           "moment": 3040.0,
+           "z": 33.988233257996804,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.014709226893792438,
+          0.9852907731062076
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 0,
+         "node": null,
+         "work": null,
+         "design_df": null
+        }
+       ],
+       "omissions": [],
+       "n_repeats": 1,
+       "reported_repeat": 1,
+       "evaluation": "out_of_fold",
+       "floor": 10.0,
+       "cannot_show": [
+        "Balance on finitely many functions is a necessary condition only, and a calibrated weight can still be the wrong function of W.",
+        "The calibration test reads the calibration of the fitted score within groups of that score, and a coarsened score that is calibrated passes.",
+        "Out-of-fold readings pool the folds, so opposite miscalibrations in two folds can cancel.",
+        "A correct learner with many covariates relative to the sample size can fail the balance bands, and a reading's calibration test, because its out-of-fold predictions are noisier than the law; a correctly specified parametric learner fitted by maximum likelihood is conservative. A flexible learner's out-of-fold weights can fail them on most fits of a law it could represent; that describes those weights, not the law or the learner's quality.",
+        "A learned score nearly balances the functions it fits as terms, so on learned scores the balance bands are conservative there and informative mainly on other functions; declare them with functions=.",
+        "The p-values redraw each indicator from the score, which is exact for a declared mechanism; on an out-of-fold learned score the redraw holds the score fixed, and its size is the measured one in the docs."
+       ],
+       "family_size": 3,
+       "alpha": 0.05,
+       "reference": "redraw",
+       "draws": 2000,
+       "seed": 402,
+       "backend": "pandas"
+      },
+      "findings": [
+       "propensity[0]: the inverse weights are not calibrated within groups of the score (Wald 1155.2 on 1 groups, p 0.0005 by 2,000 redraws, below the family level 0.0167); the largest departure, z -33.99, is in the scores 0.8 to 0.8. Review the learner before you change the model",
+       "propensity[1]: the inverse weights are not calibrated within groups of the score (Wald 1155.2 on 1 groups, p 0.0005 by 2,000 redraws, below the family level 0.0167); the largest departure, z 33.99, is in the scores 0.2 to 0.2. Review the learner before you change the model"
+      ],
+      "codes": [
+       "inverse_weight_finding",
+       "inverse_weight_finding"
+      ]
+     }
+    }
+   },
+   "first_minus_fit": 0.025485069000012572,
+   "first_over_fit": 1.7637798503827002,
+   "ate": 0.5151306305864695,
+   "pools": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.34.106.0",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openmp",
+     "version": null,
+     "num_threads": 1
+    }
+   ]
+  }
+ ],
+ "environment": {
+  "python": "3.13.18",
+  "arch": "x86_64",
+  "system": "Linux",
+  "cpus": 8,
+  "usable": 8,
+  "ram": 33664745472,
+  "limits": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "BLIS_NUM_THREADS": "1"
+  },
+  "pools": [
+   {
+    "internal_api": "openblas",
+    "version": "0.3.34.106.0",
+    "num_threads": 1
+   },
+   {
+    "internal_api": "openblas",
+    "version": "0.3.31.dev",
+    "num_threads": 1
+   },
+   {
+    "internal_api": "openmp",
+    "version": null,
+    "num_threads": 1
+   }
+  ],
+  "packages": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "threadpoolctl": "3.8.0",
+   "psutil": "7.2.2",
+   "joblib": "1.6.0"
+  }
+ },
+ "treated": 1008,
+ "summary": {
+  "cold": {
+   "first_minus_fit": -0.0690466289999847,
+   "first_over_fit": 0.5686142909025322,
+   "fit_seconds": 0.1600577569999757,
+   "fit_redraw": 0,
+   "fit_remaining": 0.1600577569999757,
+   "fit_rss_start": 267776000,
+   "fit_rss_peak": 288350208,
+   "first_seconds": 0.091011127999991,
+   "first_redraw": 0.04929531599998427,
+   "first_remaining": 0.041715812000006736,
+   "first_rss_start": 288350208,
+   "first_rss_peak": 323084288,
+   "cached_seconds": 0.0014013509999983853,
+   "cached_redraw": 0,
+   "cached_remaining": 0.0014013509999983853,
+   "cached_rss_start": 323084288,
+   "cached_rss_peak": 323084288
+  },
+  "warm_median": {
+   "first_minus_fit": 0.025485069000012572,
+   "first_over_fit": 1.7637798503827002,
+   "fit_seconds": 0.03336703499999771,
+   "fit_redraw": 0,
+   "fit_remaining": 0.03336703499999771,
+   "fit_rss_start": 323084288,
+   "fit_rss_peak": 323084288,
+   "first_seconds": 0.058852104000010286,
+   "first_redraw": 0.043524843000000146,
+   "first_remaining": 0.01532726100001014,
+   "first_rss_start": 323084288,
+   "first_rss_peak": 325013504,
+   "cached_seconds": 0.0013980209999999715,
+   "cached_redraw": 0,
+   "cached_remaining": 0.0013980209999999715,
+   "cached_rss_start": 325013504,
+   "cached_rss_peak": 325013504
+  }
+ }
+}
