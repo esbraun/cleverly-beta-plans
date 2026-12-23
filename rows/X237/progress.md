@@ -4,7 +4,7 @@
 
 2026-12-23. **State:** Part A of [plan.md](plan.md) rev 6 (point TMLE) is coded, reviewed twice and once more after
 registration, and its study passed. It waits only for a batch PR in cleverly-tmle that merges six fixes with one CI run.
-Part B (longitudinal in-sample `LTMLE`) has not started and does not need Part A merged to be planned.
+Part B (longitudinal in-sample fits) is in its plan phase and does not need Part A merged to be planned.
 
 - **Branches:** cleverly-tmle `claude/x237-batch-head` @ `40bdbdc3`, the head the batch takes: PR #1280's head `10c120d3` on
   `claude/project-thread-ci8r2m` and one commit that adds the new `.fit` calls to two test lists. Runner branches
@@ -14,11 +14,9 @@ Part B (longitudinal in-sample `LTMLE`) has not started and does not need Part A
 - **Running jobs:** none.
 - **Open decisions:** none. Eric chose .02 on 2026-12-22, and the constants are `DESIGN_WIDTH_LIMIT` and `CLUSTER_WIDTH_CAP`
   in `src/cleverly/_support_rows.py`.
-- **Next step, Part B, plan phase:** read plan.md section 1 (Part B) and `pilot/`, derive how the training residuals of the
-  node regressions compound under a regimen (the point formula 1 - d/m understates it: two nodes, 1,000 rows and 100
-  covariates cover .787, and 25 covariates .933), pilot the ratio of columns to the rows that follow the regimen at each
-  node, then write the plan revision and have it reviewed. `src/cleverly/_design_width.py` counts the columns, and
-  `tests/studies/_design_width_law.py` holds the laws of Part A's study.
+- **Part B, plan phase:** [plan-b.md](plan-b.md) rev 1 is written and in review. Its thread is "Limit wide-data longitudinal intervals [X237]" (see [row.md](row.md)). The loss of an
+  in-sample longitudinal fit is `d (1/m - 1/n)`, `m` the rows that follow the plan and stay observed at the last visit, and it does not compound over visits. So Eric's
+  .02 holds, counted on those rows. Pilots and their output are in `pilot/longitudinal/`. Next: resolve the review, then implement in a new thread.
 - **Study result, Part A:** run finished 2026-12-23 03:31 UTC at `d80d4309`. 73 of 73 gated cells and 3 of 3 primary tests
   pass, with no failed fit. SE ratios at the limits .976 to 1.010, coverage .945 to .957.
 - **Reviews:** [implementation](implementation-review.md), [design](design-review.md). No open finding.
