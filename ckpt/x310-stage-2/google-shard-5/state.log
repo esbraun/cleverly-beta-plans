@@ -1,0 +1,10 @@
+2026-12-23T16:23:03Z restored 80 chunks
+2026-12-23T16:23:03Z setup ok 0.2.11 1.9.1 1.2.10
+2026-12-23T16:23:03Z draw start
+2026-12-23T16:23:18Z pinned workers 8
+2026-12-23T16:53:24Z snap m01 files=89
+2026-12-23T17:23:30Z snap m02 files=97
+2026-12-23T17:53:35Z snap m03 files=105
+2026-12-23T18:23:41Z snap m04 files=113
+2026-12-23T18:53:45Z snap m05 files=121
+2026-12-23T19:14:55Z draw exit rc=0
