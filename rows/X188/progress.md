@@ -2,25 +2,16 @@
 
 ## Current state
 
-2026-12-23. The implementation phase is closed: branch `claude/project-thread-zgv9ym` in cleverly-tmle,
-head `f5ad00ff`, built on main at `ac229ecb`. The [first review](impl-review.md) found one major and
-six smaller points, all fixed; the [repeat](impl-review-2.md) found nothing. No PR is open.
+2026-12-23. The change is finished on cleverly-tmle branch `claude/project-thread-zgv9ym`, head `22c06648`.
+The [first review](impl-review.md)'s findings are fixed and the [repeat](impl-review-2.md) found
+nothing. The branch already holds main at `913b0c66` and the batch of six waiting audit fixes
+(`claude/project-thread-vlew2g` at `70bfde6b`), merged without a conflict. All six notebooks were
+re-executed on top of both, from a clean tree: only the E-value reading and the line numbers in
+warnings differ, and no number moved.
 
-**Next: the PR, after #1273, #1269, #1277, #1279, #1280, #1281 and #1282 have merged.** This row shares
-`vocabulary.py`, `assessment.py`, `_summaries.py`, `README.md`, the quickstart and three guide pages
-with them, so it cannot go first.
+**Next: open the PR once the batch has merged.**
 
-1. Merge main. Keep both sides of the README and quickstart paragraphs (#1280).
-2. From a clean, committed tree, re-execute the six notebooks of plan section 4 with
-   `scripts/execute_notebook.py`. Five stored runs are correct but their stamps say
-   `cleverly_worktree_clean: false`. Three at a time, five take 1 to 11 minutes each, and
-   `twins-causal-inference` about 95 (it still stores the old reading). Start that one in a clean
-   worktree as soon as #1269, which changes printed notes, has merged. Only the E-value reading may differ, plus what the merged
-   PRs print.
-3. Check the word budget of the four edited tutorials: `separable-effects` is at exactly 2,000.
-4. Run the tests of plan section 5 and `tests/unit/test_evalue_pages.py`, `tests.prose`,
-   `tests.docs_impact`, ruff, mypy and the docs build.
-5. Fill in "Checks" in [pr-body.md](pr-body.md) and open the PR.
-
-Passed at `f7d86efa`: the E-value, summary, assessment, prose and tier tests, the runtime tests of the
-edited pages and offline notebooks, ruff, mypy and the docs build with `-W`.
+1. Merge main. If the batch gained library changes after `70bfde6b`, check whether they reach the
+   twins notebook (a 95-minute run); the runtime tests catch the other five.
+2. Rerun `tests.docs_impact` with [pr-body.md](pr-body.md), and the tests of what the merge changed.
+3. Open the PR, merge it when CI is green, and close the row.

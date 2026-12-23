@@ -23,7 +23,8 @@ approximate conversion.
 - Tests tie the reading, the curve and the pages to the quickstart's fit, including the pair
   (3.002, 4.321) and the equal-strength 3.52. A mutation control splits the reading into two
   sentences and shows that the battery then loses the trade-off.
-- Six notebooks are re-executed for the new reading. No printed number moved.
+- Six notebooks are re-executed for the new reading. Only the reading and the line numbers in warnings
+  changed; no printed number moved.
 - Shared test lists: `tests/tiers.py` gains `evalue_pages`, the new module of page checks, in the
   `once` tier. No threshold, exemption or allow-list changes.
 
@@ -36,7 +37,14 @@ tutorials.
 
 ## Checks
 
-FILL IN from the final run after merging main.
+- [x] `ruff check .` and `ruff format --check .` pass
+- [x] `mypy` passes
+- [ ] the fast suite: left to CI. The E-value, plotting, summary, assessment, prose and tier tests and
+  the runtime tests of the edited pages and tutorials pass locally
+- [x] `python -m tests.docs_impact` passes with no waiver
+- [x] `python -m tests.prose` has no undecided finding
+- [x] the docs build passes with `-W`
+- [x] no study artifact and no roadmap item changes
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 

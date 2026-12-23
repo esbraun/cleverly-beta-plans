@@ -4,7 +4,7 @@ priority: S2
 title: [Correct the E-value decision rule](scope.md)
 status: S2 EFA-004 confirmed on main; plan reviewed clean, implementation reviewed clean, waiting for its turn to open the PR
 owner: thread "Reword E-value explanations [X188]"
-next: After cleverly-tmle PR 1282 merges, merge main, re-execute six notebooks and open the PR ([progress.md](progress.md)).
+next: Open the PR once the batch of audit fixes on `claude/project-thread-vlew2g` has merged ([progress.md](progress.md)).
 fix: S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance checks](scope.md#acceptance-criteria) and merge | none
 ---
 
@@ -17,3 +17,4 @@ fix: S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance ch
 - 2026-12-23: third plan review found one nit, fixed in rev 4. Plan phase closed.
 - 2026-12-23: implementation phase claimed.
 - 2026-12-23: implemented on `claude/project-thread-zgv9ym`. The review found 1 major, 3 minors and 3 nits, all fixed; the repeat found nothing. Plan rev 5 corrects the direction of one worked factor.
+- 2026-12-23: main and the batch merged into the branch, and six notebooks re-executed. No number moved.
