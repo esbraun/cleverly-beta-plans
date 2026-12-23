@@ -48,9 +48,14 @@
   runs (plan 5.6). Two property keys were smoked at the projected cost.
 - Pre-run review done (`code-review-l23-property.md`): no blocker, findings fixed. Runs, resolution and
   record all use `3d1c9e1f`; keep the branch until the record is written.
-- Next: the S-l2 run (`property-l2-brief.md`, branches `claude/x54-l2-property-W0` to `-W27`). Read the S-l3 step pilot, declare S-l3, write its brief. After S-l2: combine
-  (`few_cluster_longitudinal_record`), refit a random sample of keys on another machine and judge them
-  with separately written code, resolution run, reruns, registration.
+- **S-l2 runs** (`property-l2-brief.md`, branches `claude/x54-l2-property-W0` to `-W27`, two waves;
+  W0 to W13 from 03:00 UTC on 12-23).
+- **S-l3 is declared** at cleverly-tmle `e5c227d3` (plan rev 7.12; gates and sizing in
+  `tests/canonical/few_cluster_longitudinal_msm/`). Its run follows `property-l3-brief.md`,
+  branches `claude/x54-l3-property-W0` to `-W13`.
+- Next, per study, when its runners finish: combine (`few_cluster_longitudinal_record`), refit a
+  random sample of keys on another machine and judge them with separately written code, resolution
+  run, reruns, registration. Each study's runs, resolution and record use its own declared commit.
 - Open decisions: none.
 
 One dated entry per step, newest last.
