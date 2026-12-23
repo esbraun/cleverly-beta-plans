@@ -224,6 +224,14 @@ behaves like the stronger one. The design test computes the joint probability ov
 refusal gate, the paired check and the in-scope share, and holds it to at least .90. The added gates have wide margins: stored SE ratios are
 .96 to 1.02 against a .80 to 1.20 screen, and S5 refuses 5.2% against 12%.
 
+**Amended after the pilot (2026-12-23), size unchanged.** The table above assumes normal limits. The shipped limits follow the
+interval rule of their estimate, and the logit rule of a value brings its upper limit closer where the estimate is low. With the real rules
+and the 400-draw pilot, the joint probability at 20,000 draws was about .7, because 4,000 stored draws leave the coverage
+of S7's upper end (.929 at .95 and .961 at .975, measured strength) too uncertain. So the pilot was extended to 8,000 draws of S7 and 4,000 of
+S5, on seeds of its own. S7's upper end covered .935 and .965 there. Pooled, the joint probability is **.978** (design test) and .981
+([design review](design-review.md), keeping the dependence between cells). No gate, draw count or law moved. S7 `optimal` upper
+(.933) and S5 `z0` upper (.938) are expected to pass below .95, and the declaration says how such a pass is reported.
+
 **Primary phase.** 4,000 draws per gated end outside S5, at the default strengths, under the shared performance tests. A row
 holds both .975 limits about **one end's center**, as `EndReading.interval` does. The far side is not a package output, and
 the page says so. The default strength has no such record now.
