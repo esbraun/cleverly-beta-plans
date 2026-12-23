@@ -1,0 +1,783 @@
+{
+ "job": {
+  "name": "smoke-H1-candidate-deferred",
+  "revision": "candidate",
+  "mode": "deferred",
+  "n": 2000,
+  "planted": false,
+  "reps": 2,
+  "reference": "smoke-H1-base-default"
+ },
+ "pins": {
+  "base": "6a08da3dad963ac066f1ece5abcb7a0e8b53be9c",
+  "candidate": "854900158a17539bb84bbca8910a3e4f5932b497",
+  "driver": "c498ec208d68dd4ae3798282acec352d21ae5c42d4a4702e9e989ac9efe6e930"
+ },
+ "rows": [
+  {
+   "index": 0,
+   "phases": {
+    "fit": {
+     "fits": {
+      "Q": [
+       1000,
+       1000
+      ],
+      "G": [
+       1000,
+       1000
+      ]
+     },
+     "calls": [],
+     "seconds": 0.17805931899999905,
+     "redraw": 0,
+     "remaining": 0.17805931899999905,
+     "rss_start": 269357056,
+     "rss_end": 288972800,
+     "rss_peak": 288972800,
+     "samples": 4
+    },
+    "first": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [],
+     "seconds": 0.03771971300000132,
+     "redraw": 0,
+     "remaining": 0.03771971300000132,
+     "rss_start": 288972800,
+     "rss_end": 289517568,
+     "rss_peak": 289517568,
+     "samples": 3
+    },
+    "cached": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [],
+     "seconds": 0.002420422000000144,
+     "redraw": 0,
+     "remaining": 0.002420422000000144,
+     "rss_start": 289517568,
+     "rss_end": 289517568,
+     "rss_peak": 289517568,
+     "samples": 2
+    }
+   },
+   "reports": {
+    "first": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "deferred"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "deferred"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "completed"
+      ],
+      [
+       "robustness_value",
+       "completed"
+      ],
+      [
+       "elements",
+       "completed"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "completed"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": false,
+     "attention": [],
+     "omissions": [
+      [
+       "nuisance_models",
+       "deferred"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": null
+    },
+    "cached": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "deferred"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "deferred"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "completed"
+      ],
+      [
+       "robustness_value",
+       "completed"
+      ],
+      [
+       "elements",
+       "completed"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "completed"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": false,
+     "attention": [],
+     "omissions": [
+      [
+       "nuisance_models",
+       "deferred"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": null
+    }
+   },
+   "first_minus_fit": -0.14033960599999773,
+   "first_over_fit": 0.2118379044233092,
+   "ate": 0.5138124500165197,
+   "pools": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.34.106.0",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openmp",
+     "version": null,
+     "num_threads": 1
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "phases": {
+    "fit": {
+     "fits": {
+      "Q": [
+       1000,
+       1000
+      ],
+      "G": [
+       1000,
+       1000
+      ]
+     },
+     "calls": [],
+     "seconds": 0.04742694899999833,
+     "redraw": 0,
+     "remaining": 0.04742694899999833,
+     "rss_start": 289517568,
+     "rss_end": 289517568,
+     "rss_peak": 289517568,
+     "samples": 3
+    },
+    "first": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [],
+     "seconds": 0.022271153999980697,
+     "redraw": 0,
+     "remaining": 0.022271153999980697,
+     "rss_start": 289517568,
+     "rss_end": 289517568,
+     "rss_peak": 289517568,
+     "samples": 3
+    },
+    "cached": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [],
+     "seconds": 0.002442972000011423,
+     "redraw": 0,
+     "remaining": 0.002442972000011423,
+     "rss_start": 289517568,
+     "rss_end": 289517568,
+     "rss_peak": 289517568,
+     "samples": 2
+    }
+   },
+   "reports": {
+    "first": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "deferred"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "deferred"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "completed"
+      ],
+      [
+       "robustness_value",
+       "completed"
+      ],
+      [
+       "elements",
+       "completed"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "completed"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": false,
+     "attention": [],
+     "omissions": [
+      [
+       "nuisance_models",
+       "deferred"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": null
+    },
+    "cached": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "deferred"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "deferred"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "completed"
+      ],
+      [
+       "robustness_value",
+       "completed"
+      ],
+      [
+       "elements",
+       "completed"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "completed"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": false,
+     "attention": [],
+     "omissions": [
+      [
+       "nuisance_models",
+       "deferred"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": null
+    }
+   },
+   "first_minus_fit": -0.025155795000017633,
+   "first_over_fit": 0.4695885877031955,
+   "ate": 0.5138124500165197,
+   "pools": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.34.106.0",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openmp",
+     "version": null,
+     "num_threads": 1
+    }
+   ]
+  }
+ ],
+ "environment": {
+  "python": "3.13.18",
+  "arch": "x86_64",
+  "system": "Linux",
+  "cpus": 8,
+  "usable": 8,
+  "ram": 33664745472,
+  "limits": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "BLIS_NUM_THREADS": "1"
+  },
+  "pools": [
+   {
+    "internal_api": "openblas",
+    "version": "0.3.34.106.0",
+    "num_threads": 1
+   },
+   {
+    "internal_api": "openblas",
+    "version": "0.3.31.dev",
+    "num_threads": 1
+   },
+   {
+    "internal_api": "openmp",
+    "version": null,
+    "num_threads": 1
+   }
+  ],
+  "packages": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "threadpoolctl": "3.8.0",
+   "psutil": "7.2.2",
+   "joblib": "1.6.0"
+  }
+ },
+ "treated": 1008,
+ "summary": {
+  "cold": {
+   "first_minus_fit": -0.14033960599999773,
+   "first_over_fit": 0.2118379044233092,
+   "fit_seconds": 0.17805931899999905,
+   "fit_redraw": 0,
+   "fit_remaining": 0.17805931899999905,
+   "fit_rss_start": 269357056,
+   "fit_rss_peak": 288972800,
+   "first_seconds": 0.03771971300000132,
+   "first_redraw": 0,
+   "first_remaining": 0.03771971300000132,
+   "first_rss_start": 288972800,
+   "first_rss_peak": 289517568,
+   "cached_seconds": 0.002420422000000144,
+   "cached_redraw": 0,
+   "cached_remaining": 0.002420422000000144,
+   "cached_rss_start": 289517568,
+   "cached_rss_peak": 289517568
+  },
+  "warm_median": {
+   "first_minus_fit": -0.025155795000017633,
+   "first_over_fit": 0.4695885877031955,
+   "fit_seconds": 0.04742694899999833,
+   "fit_redraw": 0,
+   "fit_remaining": 0.04742694899999833,
+   "fit_rss_start": 289517568,
+   "fit_rss_peak": 289517568,
+   "first_seconds": 0.022271153999980697,
+   "first_redraw": 0,
+   "first_remaining": 0.022271153999980697,
+   "first_rss_start": 289517568,
+   "first_rss_peak": 289517568,
+   "cached_seconds": 0.002442972000011423,
+   "cached_redraw": 0,
+   "cached_remaining": 0.002442972000011423,
+   "cached_rss_start": 289517568,
+   "cached_rss_peak": 289517568
+  }
+ }
+}
