@@ -2,9 +2,9 @@
 order: 279
 priority: S2
 title: [Avoid unused Riesz fold histories](scope.md)
-status: S2 EFA-113 implementation
+status: S2 EFA-113 GCP verification running
 owner: Codex X296
-next: Implement [revision 2](plan.md) and verify the storage and replay controls on GCP.
+next: Read the remote logs and verify positive checks and failures under all three deliberate mutations.
 ---
 
 ## Log
@@ -13,3 +13,6 @@ next: Implement [revision 2](plan.md) and verify the storage and replay controls
 - 2026-12-23: Planned on-demand support reconstruction and active-fold accounting. See [handoff](progress.md).
 - 2026-12-23: Adopted the replay protection and classification findings. Focused repeat review pending.
 - 2026-12-23: [Repeat review](plan-review-2.md) cleared both findings. Implementation started.
+- 2026-12-23: Pushed the implementation and regression controls. The draft passed docs impact.
+- 2026-12-23: [Implementation review](implementation-review.md) led to a stride-preserving weighted policy start and revised guard. [Repeat review](implementation-review-2.md) cleared both fixes.
+- 2026-12-23: The first launch lost a quota race and left no resources. The retry booted successfully for targeted checks.

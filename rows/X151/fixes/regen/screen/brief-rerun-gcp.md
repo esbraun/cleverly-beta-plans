@@ -3,7 +3,10 @@
 > **ON HOLD, do not launch.** The commands are final at `RUN` =
 > `4940e26bc9fcdb626c9f03544899c95fdf31a680`, but the forecast says most of the study's red keys would
 > stay red (`plan.md`, section 0, "The largest study is on hold"). That section names the fix
-> and the check that release it.
+> and the check that release it. X187 part B (`6a08da3d`, merged 2026-12-23) is in and does not release
+> it: the forecast is unchanged, 43 of 60 sampled keys still red. `RUN` must be re-pinned to the
+> narrowing fix's merge commit, no earlier than `6a08da3d`, and the driver and the resume smoke
+> checked again there.
 
 **Reason for the rerun (rule: fix).** X151 F5's 0.2.12 constants are meant to clear this study's
 `CLAIMS["X151-F5"]` red keys. Most are forecast to stay red, at 9 to 20 clusters. The change moves every fit's interval, so a targeted rerun of the

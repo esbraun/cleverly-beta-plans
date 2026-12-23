@@ -2,9 +2,9 @@
 
 ## Current state
 
-- **State** The [repeat review](plan-review-2.md) cleared [revision 2](plan.md). Implementation is split across fold support, phase accounting and regression witnesses. No study rerun is planned subject to identity checks.
-- **Branches** Library `codex/x296-histories` @ 6a08da3dad963ac066f1ece5abcb7a0e8b53be9c, pushed.
+- **State** Both implementation review findings are resolved on the pushed branch. The GCP operator is running the targeted gates. No registered studies were requested.
+- **Branches** Library `codex/x296-histories` @ 8bdf35b659df364c51fd4b440340cf785a7e6fbe, pushed.
 - **Open PRs** None for implementation.
-- **Running jobs** None.
+- **Running jobs** GCP, one hour limit. Run pytest on the Riesz unit modules, sweep, plot matrix, inference registry, provenance and docs map, then isolated in-memory mutations from [review](implementation-review.md), Ruff, mypy, prose and nox docs. Logs go to a private checksummed snapshot. No result artifacts enter Git.
 - **Open decisions** None.
-- **Next step** Implement [revision 2](plan.md) and verify the storage and replay controls on GCP.
+- **Next step** Read the remote logs and verify positive checks and failures under all three deliberate mutations.
