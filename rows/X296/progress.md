@@ -2,9 +2,9 @@
 
 ## Current state
 
-- **State** GCP ran 23 targeted files with 2932 passes and one metadata keyword failure on 8bdf35b65. Only the saturated test fixture changed. The failed test passed on 1bab4a79a. The all-row, digest and budget mutations caused four, two and four intended failures. Ruff, mypy, prose, nox docs and docs impact passed. Both snapshots verified. No study reruns.
+- **State** The merged library tree matches the reviewed Riesz paths. The [validation record](pr-body.md) covers the GCP baseline, focused fixture rerun and three negative controls. Both review loops closed cleanly and no study artifacts changed.
 - **Branches** Library `codex/x296-histories` @ 1bab4a79aef37bfc067cb51570abbf424ef1a819, pushed.
-- **Open PRs** [Library #1298](https://github.com/esbraun/cleverly-tmle/pull/1298) queued. See [body](pr-body.md).
-- **Running jobs** GitHub CI. All GCP machines and disks from this row are gone.
+- **Open PRs** None. Library [PR #1298](https://github.com/esbraun/cleverly-tmle/pull/1298) merged at 1c916e3c044cb2b269d7c88871008da6f9edcc21.
+- **Running jobs** [Main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51448514454) pending. No leftover PR test runs or GCP machines or disks.
 - **Open decisions** None.
-- **Next step** Verify all jobs on the PR head, merge, check main and archive X296.
+- **Next step** Verify the post-merge run and close X296 with the archive tool.
