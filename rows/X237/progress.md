@@ -3,20 +3,20 @@
 ## Current state
 
 2026-12-23. **State:** Part A of [plan.md](plan.md) rev 6 (point TMLE) is coded, reviewed twice and once more after
-registration, and its study passed. It waits only for a batch PR in cleverly-tmle that merges six fixes with one CI run.
+registration, and its study passed. It merged into cleverly-tmle main on 2026-12-23 as #1280, inside batch PR #1285
+(`6a08da3d`).
 Part B (longitudinal in-sample fits) is coded and reviewed. Its count over registered cells and its study pilot are running.
 
-- **Branches:** cleverly-tmle `claude/x237-batch-head` @ `40bdbdc3`, the head the batch takes: PR #1280's head `10c120d3` on
-  `claude/project-thread-ci8r2m` and one commit that adds the new `.fit` calls to two test lists. Runner branches
-  `claude/project-thread-836c2o` (both repos) stay until the batch has merged.
-- **Open PRs:** cleverly-tmle #1280, closed by the batch. Its CI was cancelled after its one failure was noted: most
-  "every" shards never ran on it, so the batch's CI is their first run.
+- **Branches:** Part B's is below. Part A's are all merged and need no keeping.
+- **Added by the batch to Part A:** `in-sample-design-width` has eight clause-binding witnesses, which the property
+  differential needs of a registered study (Part B's study needs its own), and the `T21` shift docs name the width limit.
+- **Open PRs:** none.
 - **Running jobs:** the Part B pilot and count, below.
 - **Open decisions:** one, for Part B: whether rare events count (below). Eric chose .02 on 2026-12-22, and the constants are `DESIGN_WIDTH_LIMIT` and `CLUSTER_WIDTH_CAP`
   in `src/cleverly/_support_rows.py`.
 - **Part B, coded and reviewed twice:** [plan-b.md](plan-b.md) rev 7 on cleverly-tmle `claude/project-thread-2p7gdd`, in the
-  thread "Implement longitudinal width limit [X237]". It starts from an earlier head of the batch PR, so merge main once
-  that PR has merged. [Review 1](impl-review-b1.md) had 5 majors and [review 2](impl-review-b2.md) 4 minors, all fixed.
+  thread "Implement longitudinal width limit [X237]". It starts from an earlier head of the batch PR, which
+  has merged: merge main now. [Review 1](impl-review-b1.md) had 5 majors and [review 2](impl-review-b2.md) 4 minors, all fixed.
   - **Count** (section 9, step 1): over the first 1,000 draws of the cells near a limit, no interval that a study measured
     loses its label, so the stop rule does not apply. The rest of the 2,000 draws is running. Finish with
     `python -m tests.studies.longitudinal_width_counts derive`, then regenerate `src/cleverly/_studied_widths.py`.
