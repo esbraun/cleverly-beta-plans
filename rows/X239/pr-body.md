@@ -16,7 +16,7 @@ What a user sees change:
 
 - `result.contrast(...)` on a `D10`, `T53.stacked` or `T54.stacked` fit reads `experimental`, because no study scores an arbitrary function. Request the difference as `ATE()` for its own label.
 - A direct call of `smooth_contrast`, `ratio_contrast`, `linear_functional` or `derived_bootstrap` in `cleverly.inference.results` reads `experimental` on a row that declares targets, point or longitudinal, because it cannot see what the estimate is. The result methods can, and check it.
-- A ratio in reversed order counts as the same evidence on every row, as a reversed difference already did. On `G11.nodes4` the reversed risk and survival ratios at visit 4 move from `experimental` to `supported`.
+- A ratio in reversed order counts as the same evidence on every row, as a reversed difference already did. On the longitudinal rows that declare a ratio, such as `G11.nodes4` at visit 4, the reversed ratio moves from `experimental` to `supported`.
 - An E-value that divides by a reference mean also reads that mean's label.
 
 Read `src/cleverly/_support.py` (`arm_targets`, `_qualify_point`, `unchecked_derived`) first, then the `D10` rows in `src/cleverly/_support_rows.py`.
