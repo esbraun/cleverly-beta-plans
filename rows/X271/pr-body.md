@@ -22,3 +22,5 @@ Targeted tests and documentation build pending.
 
 Docs-waiver: docs/technical-reference/index.md: The table identifies fitted targets and their studies. No study entry, verdict or measured target changes.
 Docs-waiver: docs/user-guide/results-assessment.md: The guide explains how to read a support reason and save a result. Neither operation changes and it promises no inherited label for a derived ratio.
+Docs-waiver: docs/development/pull-requests.md: Two modules join the existing test tiers. The CI matrix, shard counts and commands are unchanged.
+Docs-waiver: docs/development/testing-strategy.md: The inventory reads committed artifacts and the fitted checks borrow study fixtures. Both follow the documented tier rules without changing them.
