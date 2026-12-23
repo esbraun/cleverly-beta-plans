@@ -14,3 +14,4 @@ next: Implement plan rev 4 once X239 (cleverly-tmle #1273) is in main. Start fro
 - 2026-12-23: [Plan review 1](plan-review.md): no blocker, 3 majors, 5 minors. All adopted in rev 2, which also covers per-draw copies that stay supported when the result is experimental.
 - 2026-12-23: [Plan review 2](plan-review-2.md): no blocker, 1 major, 3 minors. All adopted in rev 3.
 - 2026-12-23: [Plan review 3](plan-review-3.md): one major, the wording of one note. Adopted in rev 4.
+- 2026-12-23: [Plan review 4](plan-review-4.md): no findings. The plan phase is done.
