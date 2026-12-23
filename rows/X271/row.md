@@ -17,3 +17,4 @@ next: Monitor CI, resolve any overlap, verify the merge and archive.
 - 2026-12-22 GCP gates passed and resources removed. [Implementation](implementation-review-3.md) and [statistical](statistical-review-3.md) reviews clear. Opened library PR 1276.
 - 2026-12-22 Integrated PR 1274, repaired two CI findings and verified [shared test](implementation-review-4.md) and [family](implementation-review-5.md) decisions. New head 2949063415f in CI.
 - 2026-12-22 Green PR run on 2949063415f, but the integration check caught a stale C10 inventory after PR 1278. [Review 6](implementation-review-6.md) cleared the fix at ffe79122c1b. All 958 targeted checks passed.
+- 2026-12-23 Resolved the PR 1269 conflict and preserved the restored cluster condition. [Repeat review](implementation-review-8.md) clean. CI on 862775a3951.
