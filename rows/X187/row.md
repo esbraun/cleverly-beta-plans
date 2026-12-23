@@ -2,9 +2,9 @@
 order: 170
 priority: S2
 title: [Make clustered point inference invariant to arm labels](scope.md)
-status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B: [plan](plan.md) rev 5 implemented on branch `claude/project-thread-4z6buu`, no PR yet
+status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B is in #1279, reviewed clean, in CI
 owner: Claude thread "Implement clustered stratum standard errors [X187]"
-next: Docs, implementation review, then the part B pull request.
+next: Merge #1279 once CI is green, tell X313's owner, then close the row.
 fix: S2.1 | X187 | EFA-003 part B · Centre each clustered variance on its own estimate (strata, three-arm and known-score ATT, contrasts, sensitivity limits) | implementation review and merge | none
 ---
 
@@ -21,3 +21,4 @@ fix: S2.1 | X187 | EFA-003 part B · Centre each clustered variance on its own e
 - 2026-12-23: [plan review b3](plan-review-b3.md): 2 majors, 2 minors, all adopted in rev 4.
 - 2026-12-23: [plan review b4](plan-review-b4.md): 1 minor, folded into rev 5. The plan phase is done.
 - 2026-12-23: part B implementation claimed. Library code and tests pushed. One deviation from the plan: a fold-evaluated clustered fit read row shares in its variance and none in its covariance, so both now read the estimate's mass per fold ([progress](progress.md)).
+- 2026-12-23: [implementation review b1](implementation-review-b1.md): 1 major, 4 minors, 4 nits, fixed. [Review b2](implementation-review-b2.md): 4 minors, 3 nits, fixed. PR 1279 opened.

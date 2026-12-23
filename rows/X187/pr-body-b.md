@@ -15,15 +15,19 @@ mass, or counted clusters they do not use. Each one now reads its own. No point 
 | ATT on three or more arms, marginal or in a stratum | the rows of every non-reference arm | the rows of its own arm, in the stratum if there is one |
 | ATT and ATC with `conditional_form="known_score"` | the arm's rows | the weight times the declared propensity |
 | a contrast of estimates with different masses | the first input's mass | each input's own mass, so its variance is the quadratic form of `covariance()` before the arm leverage factors |
-| sensitivity limits: omitted variable, marginal bounds, missingness tilt | one mass per row | the estimate's mass |
+| sensitivity limits: omitted variable, marginal bounds, missingness tilt | one mass per row | the estimate's mass, except the omitted-variable limits of a fold-evaluated estimate without a learned rule, which do not change |
 | projection bands, the IPTW table, `check_model`, the influence plot note, repeated-fit bands | one mass per row, or none | the estimate's mass |
 
 **Also fixed: fold-evaluated clustered fits.** The stored variance and `covariance()` could disagree when
 clusters differ in row count: 0.0439 against 0.0398 on a test case. Each fold-evaluated estimate now reads
 its own mass inside each validation fold, and carries the per-cluster terms that its variance,
 `covariance()` and contrasts share. This changes `cv_evaluation=True` fits with weights and unequal rows,
-with only the ATT or ATC, or with a learned rule. It also changes the ATT, ATC and weighted estimates in the
+with only the ATT or ATC, or with a weighted learned rule. An unweighted learned rule changes only in
+`covariance()`. It also changes the ATT, ATC and weighted estimates in the
 fold-evaluated report of a `targeting_scheme="fold"` fit. The refusal of unequal masses excludes none of these.
+These standard errors move either way, usually by a few percent, and by more at very uneven clusters: down
+23% in one sample with 2 to 38 rows a cluster. An ATT or ATC in that report reads `nan` when one cluster holds
+all of its arm in a fold.
 
 **How far intervals move.** In a paired probe of in-sample fits, the mean standard error rose by 1% to 4%
 where strata hold whole clusters (15 or 30 clusters a stratum), and by 0.0% where strata divide clusters.

@@ -4,11 +4,11 @@
 
 - **State:** part A (label invariance, the wrong reference arm) is on cleverly-tmle main at `0ebd1067c`
   (#1272). Part B's [plan](plan.md) rev 5 is implemented, code and tests.
-- **Branches:** cleverly-tmle `claude/project-thread-4z6buu`, from main at `0ebd1067c`. No PR.
-- **Open PRs:** none.
+- **Branches:** cleverly-tmle `claude/project-thread-4z6buu`, with main merged at `8777b639`.
+- **Open PRs:** cleverly-tmle #1279, watched by the owner thread.
 - **Running jobs:** none.
 - **Open decisions:** none.
-- **Next step:** implementation review b2 of the fixes, then open the PR with [pr-body-b.md](pr-body-b.md).
+- **Next step:** merge #1279 as a merge commit once every CI job is green, then close the row.
 
 ### Deviation from the plan
 
