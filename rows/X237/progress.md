@@ -4,25 +4,28 @@
 
 2026-12-23. **State:** Part A of [plan.md](plan.md) rev 6 (point TMLE) is coded, reviewed twice and once more after
 registration, and its study passed. It waits only for a batch PR in cleverly-tmle that merges six fixes with one CI run.
-Part B (longitudinal in-sample fits) has a reviewed plan and no code yet.
+Part B (longitudinal in-sample fits) is coded and reviewed. Its count over registered cells and its study pilot are running.
 
 - **Branches:** cleverly-tmle `claude/x237-batch-head` @ `40bdbdc3`, the head the batch takes: PR #1280's head `10c120d3` on
   `claude/project-thread-ci8r2m` and one commit that adds the new `.fit` calls to two test lists. Runner branches
   `claude/project-thread-836c2o` (both repos) stay until the batch has merged.
 - **Open PRs:** cleverly-tmle #1280, closed by the batch. Its CI was cancelled after its one failure was noted: most
   "every" shards never ran on it, so the batch's CI is their first run.
-- **Running jobs:** none.
+- **Running jobs:** the Part B pilot and count, below.
 - **Open decisions:** one, for Part B: whether rare events count (below). Eric chose .02 on 2026-12-22, and the constants are `DESIGN_WIDTH_LIMIT` and `CLUSTER_WIDTH_CAP`
   in `src/cleverly/_support_rows.py`.
-- **Part B, ready to implement:** [plan-b.md](plan-b.md) rev 7. [Review 7](plan-b-review-7.md) says implement, with no blocker, major or minor left (reviews [1](plan-b-review.md) to [6](plan-b-review-6.md) are answered). The planning thread is
-  "Limit wide-data longitudinal intervals [X237]". No library code is written.
-  - **Result:** Eric's .02 holds for longitudinal fits, counted on the rows each node regression is fitted on: those that follow the plan and stay observed. The loss is about `d (1/m - 1/n)` and does not compound over visits. A two-visit trial of 1,000 people
-    supports up to 5 columns at visit 2. For a rare outcome .02 must also hold on `4E`, `E` the effective events among those rows: one column per 12.5 events. The count of events is not a bound when few rows hold most of the residual variance (plan section 2).
-  - **Open with Eric** (decision card, 2026-12-23): whether events count, and in Part A's point fits too. Plan section 10 says what each answer drops. The work does not wait: only the point branch does.
-  - **Start with** section 9, step 1: `node_widths`, then the count over every registered cell (section 4), before any other code depends on it. That count can send a row back to a plan revision.
-  - **From review 7:** make `interval` a required keyword of `combine_support` wherever a kind is passed. Choose the refit wording by kind or interval, so that the studentized bootstrap band gets it. The total-risk frame and `_qualify_restricted` pass `"point"` for a withheld estimate.
-  - **Branch** from cleverly-tmle main once the batch with `claude/x237-batch-head` has merged, or from that head before.
-  - **Pilots and scans** are in `pilot/longitudinal/`, with the scripts of each review. All have finished.
+- **Part B, coded and reviewed twice:** [plan-b.md](plan-b.md) rev 7 on cleverly-tmle `claude/project-thread-2p7gdd`, in the
+  thread "Implement longitudinal width limit [X237]". It starts from an earlier head of the batch PR, so merge main once
+  that PR has merged. [Review 1](impl-review-b1.md) had 5 majors and [review 2](impl-review-b2.md) 4 minors, all fixed.
+  - **Count** (section 9, step 1): over the first 1,000 draws of the cells near a limit, no interval that a study measured
+    loses its label, so the stop rule does not apply. The rest of the 2,000 draws is running. Finish with
+    `python -m tests.studies.longitudinal_width_counts derive`, then regenerate `src/cleverly/_studied_widths.py`.
+  - **Study pilot** ([brief](pilot-b-brief.md)): running in the thread "Run X237 longitudinal width pilot". Then write the
+    pilot CSV, run `TestThePilot`, get the design review and write the run brief (about 1.43 million fits, 80 CPU hours).
+  - **Open with Eric** (decision card, 2026-12-23): whether events count, and in Part A's point fits too. Plan section 10 says
+    what each answer drops. Only the point branch (cell 27) waits for it, and it is not coded.
+  - **Then** the study page and grids, the tutorials whose labels move, the docs review and the PR.
+  - **Differences from the plan** are [below](#part-b-differences-from-the-plan).
 - **Study result, Part A:** run finished 2026-12-23 03:31 UTC at `d80d4309`. 73 of 73 gated cells and 3 of 3 primary tests
   pass, with no failed fit. SE ratios at the limits .976 to 1.010, coverage .945 to .957.
 - **Reviews:** [implementation](implementation-review.md), [design](design-review.md). No open finding.
@@ -58,3 +61,16 @@ Each change was made before the declaration and keeps every threshold.
   gated cells run from .974 to 1.022 in the pilot (4,000 draws a design, 12,000 for the six closest to a margin, 2,000 for
   `confounded_8k`). At 20,000 the pooled rule gives the whole study a pass probability of .983, and the product of each
   cell's own predictive chance is .992. At 8,000 the pooled rule gives .915.
+
+## Part B: differences from the plan
+
+- **Records:** one `width` layer on a support record holds what the plan split into `wide` and `base`. The fit functions
+  report each regression to a log as they fit, so a count is of what the learner was handed.
+- **Studied designs** are one per count of columns, because the plans of one fit can have models of different width. A
+  mixture gave a design below one event per column. The table is generated in `src/cleverly/_studied_widths.py`.
+- **The limit on concentrated variance** stands on every in-sample binomial row with an outcome model.
+- **The count** skips bootstrap refits, takes longer steps in the hazard walk, and reads the last node of the five-visit
+  categorical cells from the data alone (checked against a fit).
+- **The study:** survival cells use intercept -1.0. The shift design uses a uniform dose with its marginal density. The
+  three-visit designs have confounding .25, and the persistent law risk .93. The early-node cell has 9,000 rows.
+  `label_supported` is gated for four cells and `inside_limit` for all. The control at the early horizon is a family of its own.
