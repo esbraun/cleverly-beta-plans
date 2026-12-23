@@ -1,5 +1,5 @@
 # X188 Correct the E-value decision rule
-Rev 3, 2026-12-23
+Rev 4, 2026-12-23
 
 Library anchors are at cleverly-tmle `ac229ecb` (main on 2026-12-23), under `src/cleverly/` unless a
 path says otherwise. Write E for an E-value, RR for the risk ratio it was computed from (folded
@@ -141,7 +141,7 @@ Anyone who changes a number below recomputes it from the seeded fit. Match the p
   with one and about 4.3 with the other would do as well. So judge the pair, not each tie alone. On
   this scale, a factor with both ties below 3.5, or with either tie below 2.05, could not explain the
   effect away. For any other pair, look at the curve that `result.sensitivity.evalue().plot()` draws.
-  Slightly weaker ties, 3.34 each if equal, would already pull the interval's end nearest zero to
+  The interval gives way a little sooner: equal ties of 3.34 each would be enough to make it reach
   zero." Break it into two
   paragraphs. The "Sensitivity analysis covers the other checks" sentence
   stays, as its own paragraph. In the Details block, "The E-values" becomes "The equal-strength

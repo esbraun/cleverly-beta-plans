@@ -2,9 +2,9 @@
 order: 171
 priority: S2
 title: [Correct the E-value decision rule](scope.md)
-status: S2 EFA-004 confirmed on main; plan rev 3 in review
-owner: thread "Fix audit finding [X188]"
-next: Review plan rev 3.
+status: S2 EFA-004 confirmed on main; plan reviewed clean, ready for implementation
+owner: thread "Correct misleading E-value reading [X188]"
+next: Implement [plan rev 4](plan.md) from [progress.md](progress.md).
 fix: S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance checks](scope.md#acceptance-criteria) and merge | none
 ---
 
@@ -14,3 +14,4 @@ fix: S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance ch
 - 2026-12-23: confirmed at `ac229ecb`. The battery also prints only the first sentence of the reading, so it hides the trade-off and the approximation. Plan rev 1 written.
 - 2026-12-23: first plan review found 3 majors and 5 minors, all adopted in rev 2.
 - 2026-12-23: second plan review found 2 majors, 4 minors and 2 nits, all adopted in rev 3.
+- 2026-12-23: third plan review found one nit, fixed in rev 4. Plan phase closed.
