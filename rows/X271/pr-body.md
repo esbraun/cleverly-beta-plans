@@ -28,6 +28,8 @@ The new subtraction regression failed on the original code at bdeda566241 becaus
 - 545 related tests passed, covering contrasts, leverage, target support, repeated fits, bootstrap, mediation, support reasons, test tiers and the docs map.
 - 12 documentation runtime examples passed. Ruff lint and formatting, mypy, prose review and the warning-strict docs build passed.
 
+After the derivative support merge, 958 targeted Python 3.11 checks passed, including both repaired CI checks and the point inventory. Two of the 958 passed on recheck after restoring the committed selection folds omitted by the lean checkout. The configured Python 3.12 type check passed on all 369 source files.
+
 Docs-waiver: docs/technical-reference/index.md: The table identifies fitted targets and their studies. No study entry, verdict or measured target changes.
 Docs-waiver: docs/user-guide/results-assessment.md: The guide explains how to read a support reason and save a result. Neither operation changes and it promises no inherited label for a derived ratio.
 Docs-waiver: docs/development/pull-requests.md: Two modules join the existing test tiers. The CI matrix, shard counts and commands are unchanged.
