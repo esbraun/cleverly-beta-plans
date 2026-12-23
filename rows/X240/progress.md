@@ -11,8 +11,7 @@ See statistical-review-3.md. The updated evidence supersedes the prior
 counts and limitations. Both studies are reporting. The three conservative
 cells are Design I untreated means at both counts and RR at one, under X315.
 
-No X240 study or decision for Eric. First GCP wave cleaned up. Await fleet
-capacity for the integration check with TEMP/x240-checks/sync.ps1 and sync.sh.
+No X240 study or decision for Eric. First GCP wave cleaned up. GCP x240-check-b active (one hour), TEMP/x240-checks/sync.ps1 and sync.sh at f5c4719c8, output sync.log.
 Scratch: TEMP/x240-checks, efa240-grid, efa240-tmle and efa-coord-plans worktrees.
 
 Next, verify the integration and delete any launched VM and disks. Confirm
