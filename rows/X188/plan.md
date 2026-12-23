@@ -1,5 +1,5 @@
 # X188 Correct the E-value decision rule
-Rev 2, 2026-12-23
+Rev 3, 2026-12-23
 
 Library anchors are at cleverly-tmle `ac229ecb` (main on 2026-12-23), under `src/cleverly/` unless a
 path says otherwise. Write E for an E-value, RR for the risk ratio it was computed from (folded
@@ -98,8 +98,8 @@ three. Each reading stays **one sentence**, joined by semicolons, so the battery
 | `evalue_limit_reached` | `and {limit} to move the interval to the null` |
 | `evalue_limit_covers` | `and the interval already includes the null` |
 | `evalue_approximate` | ` (approximate, because the effect was converted to a risk ratio)` |
-| `evalue_trade_off` | `; a weaker link to one needs a stronger link to the other, and evalue().plot() draws the pairs` |
-| `evalue_trade_off_per_arm` | `; a weaker link needs a stronger one elsewhere, and evalue().plot() draws the pairs that both arms can share` |
+| `evalue_trade_off` | `; a weaker link to one needs a stronger link to the other, and sensitivity.evalue(...).plot() draws the pairs` |
+| `evalue_trade_off_per_arm` | `; a weaker link needs a stronger one elsewhere, and sensitivity.evalue(...).plot() draws the pairs that both arms can share` |
 
 `evalue_summary` (`sensitivity/_summaries.py:958`) fills them:
 
@@ -109,9 +109,11 @@ three. Each reading stays **one sentence**, joined by semicolons, so the battery
 - `trade_off` is empty unless `1 < value.point < inf`. Outside that range `plot()` refuses
   (`plotting/_evalue.py`, `evalue_curves`), and there is no pair to trade.
 
-The pointer names the call because a reader of `assess()` holds a report, not an E-value. The notes
-stay. Note 1 defines the E-value and note 2 names the conversion, which the reading only
-flags.
+The pointer names the call because a reader of `assess()` holds a report, not an E-value. The
+ellipsis stands for the arguments of the request: a bare `evalue()` refuses on a survival fit, which
+needs the pair of risks, and reads the ATE on a fit that also reports the ATT. `vocabulary.py:935`
+uses the same form. The notes stay. Note 1 defines the E-value and note 2 names the conversion, which
+the reading only flags.
 
 ### Capability rows and docstrings
 
@@ -138,9 +140,10 @@ Anyone who changes a number below recomputes it from the seeded fit. Match the p
   ([E-value](../technical-reference/validation-methods.md#e-value)). The ties can also be unequal: 3
   with one and about 4.3 with the other would do as well. So judge the pair, not each tie alone. On
   this scale, a factor with both ties below 3.5, or with either tie below 2.05, could not explain the
-  effect away. Slightly weaker ties, 3.34 each if equal, would already pull the interval's near end to
-  zero. For any other pair, look at the curve that `result.sensitivity.evalue().plot()`
-  draws." Break it into two paragraphs. The "Sensitivity analysis covers the other checks" sentence
+  effect away. For any other pair, look at the curve that `result.sensitivity.evalue().plot()` draws.
+  Slightly weaker ties, 3.34 each if equal, would already pull the interval's end nearest zero to
+  zero." Break it into two
+  paragraphs. The "Sensitivity analysis covers the other checks" sentence
   stays, as its own paragraph. In the Details block, "The E-values" becomes "The equal-strength
   E-values".
 - **`sensitivity.md`**: in the comparison of the two one-number answers, add that each number assumes
@@ -153,9 +156,11 @@ Anyone who changes a number below recomputes it from the seeded fit. Match the p
 - **`reading-output.md`** and **`writing-for-readers.md:126`**: add "if the two links were equally
   strong" to the plain definition.
 - **`validation-methods.md`, "E-value"**: add rules 1 and 2 of section 3 in one or two sentences, with
-  the reason (B increases in each argument and is below both), for a single bounding factor. Beside
-  the per-arm table, say that only "all four below the E-value" rules confounding out. The section is
-  otherwise right.
+  the reason (B increases in each argument and is below both), for a single bounding factor, and "The
+  confidence limit follows the same rules with its own ratio and E-value." Beside the per-arm table:
+  "With one factor per arm, a confounder with all four links below the E-value cannot explain the
+  estimate away. One link below the risk ratio is not enough to rule it out." The section is otherwise
+  right.
 
 ### Notebooks
 
@@ -167,19 +172,25 @@ that moves is a finding to explain, not to commit silently.
 
 Prose changes, only where the trade-off is missing or a decision rule repeats the fault:
 
-- `separable-effects`, after the E-value cell: 3.33 holds for equal links; one weaker link needs a
-  stronger other.
+- `separable-effects`, cell 26: "a risk ratio of 3.33 with both" becomes "equal risk ratios of 3.33
+  with both", plus a short clause that one weaker link needs a stronger other, with as many words
+  trimmed from the same cell.
 - `discharge-to-readmission`, after the E-value cell: the same for 2.15. Its worked factor, 2 and 2,
   is right (B = 1.33, below 1/0.714 = 1.40 and above 1/0.784 = 1.28) and stays. This notebook prints
-  no reading, so only its markdown changes. Its conclusion (cell 35, "2.15 with both") gains "if both
-  were equal".
+  no reading, so only its markdown changes. In its conclusion (cell 35), "a risk
+  ratio of 2.15 with both" becomes "equal risk ratios of 2.15 with both".
 - `population-impact`, cell 56: "1.40 in each of four links" gains "if all four were equal" and the
-  trade-off. The conclusion (cell 37) gains "if all four were equal".
+  trade-off. In the conclusion (cell 37), "a hidden factor with a risk ratio of 1.40 in
+  each of four links" becomes "a hidden factor with four equal links of risk ratio 1.40".
 - `twins-causal-inference`, after the E-value cell: "Only subject experts can judge whether a hidden
   factor has risk ratios near 1.9 with both" becomes a question about the pair.
 
-The two conclusion cells count toward the gated word budget
-(`test_every_notebook_passes_the_gated_reader_measures`), so those edits stay that short.
+Three edited cells count toward the 2,000-word budget that
+`test_every_notebook_passes_the_gated_reader_measures` gates, so they replace words rather than add
+them. Counts from `measure()` in `scripts/render_for_reader_review.py`: `discharge-to-readmission`
+1,999 now and with the edit; `population-impact` 2,000 now, 1,997 with it; `separable-effects` 1,998
+now, and at most 2,000 after its trim. Measure again after merging main.
+
 `exact-event-times`, `point-treatment-tmle`, `randomized-pilot`, `survey-nonresponse` and the E-value
 cell of `population-impact` (50) already state the trade-off, and `plots` draws it.
 
@@ -195,8 +206,9 @@ well under a second to fit):
    1e-3.
 3. **Reading and battery.** The number parsed from the reading equals `number_text(point, 2)`. The
    first-sentence cut that the battery table uses holds "equal links", "approximate" and "stronger link to
-   the other", read from the E-value row alone of the rendered `assess().summary()` and `run_all().summary()` text, not from the
-   template.
+   the other", read from the E-value row alone of the rendered `assess().summary()` and `run_all().summary()`
+   text, not from the template. One helper extracts the row and joins its wrapped lines on whitespace;
+   the mutation control uses the same helper. No reading holds a bare `evalue().plot()`.
 4. **Pages.** The README and quickstart paragraphs hold the fit's own E at their printed precision,
    and the quickstart's unequal pair is recomputed: `partner(RR, 3)` rounds to the 4.3 it prints,
    RR rounds to its 2.05 and `limit` to its 3.34. B(3.45, 3.45) lies between the limit's RR and the
@@ -212,12 +224,14 @@ and add the witnesses for each clause that can vanish:
 | limit reached / covers | interval (1.5, 2.5) | interval (0.9, 2.5) |
 | four associations, and "the pairs that both arms can share" | a controlled direct effect | a single-factor row |
 
-One more assertion on the rows of section 3: at RR = 4 the per-arm product for (1.5, 9) and (10, 10)
-exceeds 4, so a page that extended rule 2 to that case would be wrong. No capability row's
-`interpretation` for `evalue` holds "minimum".
+Both E-value capability rows are read, a fitted point result's (`assessment.py:7741`) and a structural
+fit's refused one (`:6786`): neither `interpretation` holds "minimum", and both hold "equal-strength".
+The page check also reads the "E-value" section of `validation-methods.md` and asserts that it limits
+rule 2 to a single bounding factor.
 
 **Mutation control.** Split the reading into two sentences at the trade-off (monkeypatch
-"; a weaker" to ". A weaker"). The mutant's standalone reading must still hold "stronger link to the
+"; a weaker" to ". A weaker"). The unmutated row must hold the searched
+text first. The mutant's standalone reading must still hold "stronger link to the
 other", and its battery E-value row must not. The searched text keeps its case under the mutation, so
 only the cut can remove it. This
 is the fault that let the short assessment lose its qualification.
@@ -240,10 +254,10 @@ not the text.
 
 | PR or row | shared file | effect |
 | --- | --- | --- |
-| #1269 | `vocabulary.py`, `sensitivity.md:10-14`, `reading-output.md:284-300`, `validation-methods.md:5774` | other passages; it also changes how `_summaries.py` prints conditions, next to but not inside the reading |
+| #1269 | `vocabulary.py`, `assessment.py:5416`, `sensitivity/evalue.py:73` and `:372`, `sensitivity.md:10-14`, `reading-output.md:284-300`, `validation-methods.md:5774` | other passages; it also changes how `_summaries.py` prints conditions, next to but not inside the reading |
 | #1273 | `sensitivity/evalue.py` (support, 1271), `reading-output.md` | this row edits only the Returns text at 1113 |
 | #1280 | `README.md:123-126` (the paragraph above ours), quickstart 302, `vocabulary.py` | a textual conflict in the README paragraph is likely; keep both |
-| #1277, #1281 | `vocabulary.py`, other keys | none |
+| #1277, #1281 | `vocabulary.py`, other keys; #1277 also `assessment.py:683` | none |
 | X194, X198 | README and quickstart, other sentences | none; they take main after this row |
 
 Merge main before the notebooks run, so their stored output carries whatever has landed.
