@@ -1,6 +1,6 @@
 # X237 Part B plan: read the width of an in-sample longitudinal fit
 
-Rev 5, 2026-12-23
+Rev 6, 2026-12-23
 
 Part A is [plan.md](plan.md): point fits, limit .02 column per effective unit, module `src/cleverly/_design_width.py`. Part B
 applies the rule to the in-sample fits of `LTMLE`, `SDR`, `IPSI`, `SurvivalCTMLE`, `SequentialGComputation` and `ParametricGFormula`.
@@ -160,7 +160,7 @@ pass the uneven laws at .96, and the reader cannot tell the two apart without fi
 These cells are unweighted, with a binary outcome at the last node or a hazard. `E` falls along a plan as `m` does, so an earlier node governs only when its learner is wider. Cell 34 covers that.
 
 **When a target counts events.** Only when the data say so, never from the range of the target: a binary outcome, a survival or competing outcome, a hazard, a continuation, and an earlier node's prediction of one of these. The parametric g-formula adds each binary or categorical model whose score
-enters its curve: the covariates' models and the natural treatment's. A categorical target takes its smallest class among those present, against the columns of one class. The last two are sums of a later fit's predictions, so
+enters its curve: the covariates' models and the natural treatment's. A categorical target takes its smallest class among those present, against the columns of one class. The targets of a continuation and of an earlier node are a later fit's predictions, so
 `E` reads fitted values there, as a count and not as a measure of fit.
 
 - A declared node bound rescales the target that the learner sees. `E` is read on the target before that scaling, so a declaration does not move the label. That is the smaller count for a bound that starts at 0. For a bound with a positive lower end
@@ -201,7 +201,7 @@ variance of `T`, a share of `d/n`. The events of a pooled hazard are counted onc
 **A node reads either learner.** Node `t` is fitted by `outcome_learner` at the estimate's own horizon and by `pseudo_learner` before it
 (`sequential.py:4120`), or by `pseudo_learner` at a bounded node, so the count uses the one that fitted. An estimate at horizon `h` reads nodes
 `1..h`. That holds for hazards and iterated-mean nodes. A continuation of node `k` holds the visits after `k`, so an estimate at horizon `h` reads the continuations of nodes `1..h - 1` only.
-A contrast reads both plans. A working-model coefficient reads every plan and horizon of its cause.
+A projected (isotonic) level takes the width of its own horizon: the projection moves the point, and the influence curve and its standard error stay those of that horizon. A contrast reads both plans. A working-model coefficient reads every plan and horizon of its cause.
 
 **Clusters.** Part A's rule per regression, with `m` the Kish size of the cluster weights of its rows. The gate `arms_vary_by_cluster` gets its own indicators, one for each node through `t`: the
 mask of the rows fitted there, tested over **all** rows of the data. `_follow_arms` (`estimator.py:5579`) reads retention only through `t - 1`, so it misses sites that close at the
@@ -225,22 +225,23 @@ cell that passed. Section 4 lists them. A lower bound never meets a pair.
 
 | file | change |
 | --- | --- |
-| `_design_width.py` | `node_widths(estimator, data, plans, horizons, *, engine, row) -> NodeWidths`: every regression keyed by plan, cause, horizon, visit and role, because the recursion runs once for each plan, cause and horizon (`longitudinal/estimator.py:4536`, `:4993`). A key part is `None` when several estimates share the fit: a hazard has no plan and no horizon. The `visit` of a continuation is the node that fits it. `NodeWidths.of(plans, causes, horizon, kind)` collects every ratio that the estimate reads, rows and events of each regression: one cause for an iterated-mean estimate, every cause for a hazard one, whose incidence reads them all. It drops each ratio that a pair of the row answers for this kind, role, visit and horizon, and **then** returns the largest excess of the rest, or `None`, as Part A does (`:666`). It is asked again for each kind that a record is combined, replayed or resampled under. It reads `plan.masks(data)`. The columns of an iterated-mean regression come from a new helper beside `outcome_design` (`sequential.py:3821`) that both call, so a count cannot drift from the design. `history_width` (`data.py:4212`) serves the hazard fits only, because it counts earlier treatments. New units: `plan_rows`, `plan_clusters`, `plan_equal_clusters`, `risk_rows`, `risk_clusters`, `risk_equal_clusters`, `persons`, `events`. `DesignWidth` gains `plan`, `cause`, `visit` and `role`, each optional, and the sentence names the cause when there are several |
+| `_design_width.py` | `node_widths(estimator, data, plans, horizons, *, engine, row) -> NodeWidths`: every regression keyed by plan, cause, horizon, visit and role, because the recursion runs once for each plan, cause and horizon (`longitudinal/estimator.py:4536`, `:4993`). A key part is `None` when several estimates share the fit: a hazard has no plan and no horizon. The `visit` of a continuation is the node that fits it. `NodeWidths.of(plans, causes, horizon)` returns **every** ratio past its limit that the estimate reads, rows and events of each regression, before any pair: one cause for an iterated-mean estimate, every cause for a hazard one, whose incidence reads them all. It reads `plan.masks(data)`. The columns of an iterated-mean regression come from a new helper beside `outcome_design` (`sequential.py:3821`) that both call, so a count cannot drift from the design. `history_width` (`data.py:4212`) serves the hazard fits only, because it counts earlier treatments. New units: `plan_rows`, `plan_clusters`, `plan_equal_clusters`, `risk_rows`, `risk_clusters`, `risk_equal_clusters`, `persons`, `events`. `DesignWidth` gains `plan`, `cause`, `visit`, `role` and the `horizon` of the estimate that reads it, each optional, and the sentence names the cause when there are several |
 | `_design_width.py` | split `_candidates` so that the point and the longitudinal reader share the unit logic: weights, rows, cluster codes and arms go in, ratios come out |
 | `longitudinal/estimator.py`, after the recursion | the events of an earlier node's or a continuation's target exist only after the later fit. So the masks and columns are read before the fits, and `E` is recorded by the fit functions (`_fit_node_regression`, `fit_hazards`, `_fit_pooled_hazards`, `fit_continuation`, and `_fit_response` of the g-formula, `gformula.py:999`) as `Σ wy` and `Σ w²y` for each class of the target: two for a binary one, one for each class of a categorical one. The intermediate records are not kept (`_NodeRegression` is dropped at `sequential.py:4457`, `sdr.py` and `ipsi.py` have a `_Node` of their own, `fit_continuation` returns a bare array), so the estimator passes one collector through the fit, and each fit function adds its sums under the key above. It is `None` when no width is read |
 | `_design_width.py`, `_candidates` | a point fit adds the candidate `events` with the limit .02 on `4E`, per arm when a regression is fitted per arm, if Eric agrees |
-| `_support.py:328` `_joined_reasons` | keep one width sentence, the one with the largest excess, and add "and N other estimates" to its count. `Support` gains `width: DesignWidth \| None` with `compare=False, repr=False`, so that two supported records of one row stay equal. Only a width past its limit is stored. `_combine` picks the largest excess. Every constructor that rebuilds a record carries it: `:417`, `:453`, `:459`, `:5249`, `:5415`, `:5436` there, and `longitudinal/estimator.py:3375` |
-| `_design_width.py:665`, `STUDIED_DESIGNS` | a pair gains the interval kind, role, visit and horizon, and a row can hold several for one unit. The reader iterates over them in place of a dictionary by unit. `test_design_width_studies.py:213` and `test_in_sample_design_width_design.py:246` follow |
+| `_support.py:207` `Support` | gains `wide: tuple[DesignWidth, ...]`, what `of` returned, and `before_width: Support \| None`, the record from before the width check, as `row_record` is for the target check. Both have `compare=False, repr=False`, so that two supported records of one row stay equal. Functions such as `smooth_contrast`, `ratio_contrast` and `linear_functional` (`inference/results.py:812`, `:1598`, `:2013`) receive only estimates, also from a loaded result, so the record holds all that a later kind needs. Every constructor that rebuilds a record carries both: `:417`, `:453`, `:459`, `:5249`, `:5415`, `:5436` there, and `longitudinal/estimator.py:3375` |
+| `_support.py:341` `combine_support`, `:5570` `band_support` | combine the members' records from **before** the width check, take the union of their `wide` ratios (also when the records compare equal), and then call `qualify_width` for the kind of the new estimate. So the sentence is written once, for the largest excess, with "and N other regressions". `_joined_reasons` (`:328`) needs no change. A point fit's record has neither field and combines as today |
+| `_design_width.py:665`, `STUDIED_DESIGNS` | a longitudinal pair names `Kind` (`_support.py:191`), interval, role, visit and horizon, all required, and a row can hold several for one unit. The interval is needed because `restricted_mean` has a Wald and a percentile cell. A point pair (`T11.in_sample`, `T12`) has `None` in all five, which answers every kind, so Part A keeps its labels. The reader iterates over the pairs in place of a dictionary by unit. `test_design_width_studies.py:213` and `test_in_sample_design_width_design.py:246` follow |
 | `_design_width.py` | `states_wide_design` also recognizes the longitudinal opening, so one function serves both summaries |
-| `_support.py`, beside `qualify_target` (`:5218`) | `qualify_width(record, width, kind, options)` takes what `of` returned for that kind and appends the sentence. A supported record becomes experimental with its row, limits and kept conditions. It leaves `row_record` empty. A withheld estimate keeps `width` with no sentence |
-| `longitudinal/estimator.py:8423` | after the last step that stamps a label and **before** the target check, apply `qualify_width` to the report, each draw, the components of each contrast and the unprojected levels. Before, because `before_target_check` hands a measured band the record from before that check, which must hold the width |
-| `longitudinal/estimator.py:10440` | the same for bootstrap records, at the place `with_bootstrap_target_check` runs, with the widths and events of the **original** fit and the bootstrap's kind. A replicate reads none |
+| `_support.py`, beside `qualify_target` (`:5218`) | `qualify_width(record, wide, kind, options)` starts from the record before the width check. It drops each ratio that a pair of the row answers for this kind, interval, role, visit and horizon, and **then** takes the largest excess of the rest, as Part A does (`_design_width.py:666`). If one remains, a supported record becomes experimental with the sentence, its row, limits and kept conditions. It stores `wide` and `before_width`, and leaves `row_record` empty. A withheld estimate stores them with no sentence |
+| `longitudinal/estimator.py:8423` | after the last step that stamps a label and **before** the target check, apply `qualify_width` to the report, each draw, the components of each contrast and the unprojected levels. Before, because `before_target_check` hands a measured band the record from before that check, which must hold the `wide` ratios |
+| `longitudinal/estimator.py:10440` | the same for bootstrap records, at the place `with_bootstrap_target_check` runs, with the `wide` ratios of the **original** fit and the bootstrap's kind. A replicate reads none |
 | `estimator.py:8190` | compute `node_widths` once after the classification, only for a single-fold fit that records support. Bootstrap replicates and refits of a refuter do not classify, and do not compute it |
 | `longitudinal/_summary.py:754`, `_gformula_summary.py`, `vocabulary.py` | a `wide_design` note, as `_point_summary.py:811`: one note that names the estimates. The flexible-learner note still prints when another learner is not parametric |
 
 A width that raises marks every estimate of the fit as unread, experimental, with Part A's sentence. It never fails the fit and never makes a label
-`UNCLASSIFIED`. `band_support`, `combine_support`, `contrast`, `rmst` and a saved result carry the record. A replay
-(`_with_support_of`, `:14746`) copies the source record and then applies `qualify_width` for its own kind, to the record and its `row_record`. The step replaces a width sentence that is there, as `replay_support` does for the truncation sentence, so a replay at the fitted bound returns the same record. It is needed because a withheld fit can be replayed to a shown interval. `support_for` and `Classification.design_width` do not change.
+`UNCLASSIFIED`. `band_support`, `combine_support`, `contrast`, `rmst` and a saved result carry the record and derive the label for their own kind. A replay
+(`_with_support_of`, `:14746`) copies the source record and then applies `qualify_width` for its own kind, to the record and its `row_record`. The step starts from `before_width`, so it never repeats a sentence, and a replay at the fitted bound returns the same record. It is needed because a withheld fit can be replayed to a shown interval. `support_for` and `Classification.design_width` do not change.
 
 **Text**
 
@@ -274,13 +275,14 @@ with the cell it comes from:
 | `G06` | `few_cluster_reference/ltmle_in_sample` at 20 clusters of 10 | 2 on about 108, .0185, near the edge. As clusters, 2 on about 20 where the gate fires | 2 on 40, .0125 |
 | `G11.nodes4`, percentile interval | `boot_risk2_survival`, n = 1,000 | 2 on 133, .015 | 2 on 20, .025. The .5% quantile of the events is 10 |
 | `G11.nodes4`, percentile interval | `boot_risk4_survival`, n = 1,000 | 2 on 55, .036, past in every draw (5 offered) | 2 on 9. The .5% quantile is 3, so the floor holds |
-| `G11.nodes4` | `rmst_survival`, n = 2,000 | 2 on 115, .017 (5 offered) | 2 on about 18, .03 |
+| `G11.nodes4`, restricted means | `rmst_survival`, `rmst_contrast_survival`, n = 2,000 | horizon 4: 2 on 115, .017 (5 offered), past in .04 | horizon 4: .026, past in .88. Horizon 3: .018, past in .28 |
+| `G11.nodes4`, restricted mean, percentile | `boot_rmst_survival`, n = 1,000 | horizons 3 and 4: .023 and .035, past in .88 and 1.00 | horizons 1 to 4: .023 to .056, past in .72 to 1.00 |
 | `G14.competing` | `competing_t4`, n = 2,000 | inside | cause death, visit 4 of horizon 4: 2 on 17.5, .029, past in .95. At horizon 3 past in .50, at 2 in .25, at 1 in .15. Relapse, `survival_t5` and `policy_t5` stay inside |
 | `G27` | `interval_calibration`, n = 3,000 | .0152 | .018, near the edge |
 | `G28.g.gcomp` | `g_ice`, n = 2,000 | 5 on 175, .0285, past in every draw | .015 |
 | `G29.*` | their calibration cells at n = 8,000 and `n_2000` | not read yet | not read yet |
 | `G31.isotonic` | `isotonic_t2` of `point-survival-curve` | 2 on about 60, .033, past in every draw | 2 on about 24, .020, past in half |
-| `G31.isotonic` | `projected_t1` of `isotonic-binding`, n = 2,000 | inside | inside, .002. The 4 events of the scan are its horizon 2, which no gate reads |
+| `G31.isotonic` | `projected_t1` of `isotonic-binding`, n = 2,000 | inside | inside, .002. The 4 events of the scan are its horizon 2, which the projection averages in and no gated standard error reads |
 | `G46.tmle.categorical_k3` | `categorical_k3`, n = 28,000 | inside at three visits, to confirm | to confirm |
 | `G46.sdr.sdr_categorical_k3`, `_k4` | their `known_mechanism` cells, n = 4,000 | 5 on about 207, .0242 | 5 on 31, .040 |
 | `G48.in_sample` | `ltmle_time_varying`, `tv_rule_t2`, `tv_never_t2`, `ltmle_always_t2`, n = 16,000 | 2 offered on about 91; `CellMeans` builds more | the same, on 33 |
@@ -289,15 +291,18 @@ with the cell it comes from:
 The table comes from the scans and from review 2's `cells.py` (20 draws). It may miss rows. **The count is the first deliverable of the implementation:** `node_widths` on every cell that every in-sample longitudinal row names, at that
 cell's own `n`, over 2,000 draws (masks and targets only where that suffices), with `parametric-gformula`, `canonical-ltmle-competing` and the two band studies read too. A row that the count finds joins this table.
 
-**Pairs.** If at least 99.5% of a cell's draws stay inside, nothing changes. Otherwise the row gets a pair for that unit, the most columns and the fewest units that 99.5% of the draws hold, under these conditions:
+**Pairs.** If at least 99.5% of a cell's draws keep every ratio of the estimate inside, nothing changes. Otherwise the row gets one pair for each regression and unit that is past, with
+the most columns and the fewest units that **together** keep 99.5% of the draws, under these conditions:
 
 - The cell passed its calibration, for the interval kind that the pair licenses, and its estimate reads that regression.
-- The pair names the interval kind, the role (outcome node, hazard, continuation), the visit and the horizon. It answers only the same kind and role, at that visit or later, for estimates at the cell's horizon or later. A visit that is a small part of a five-visit estimate says nothing about an estimate at that visit.
+- The pair names the `Kind` and the interval (Wald, percentile) of the cell's estimate, the role (outcome node, hazard, continuation), the visit and the horizon. It answers only the same kind and role, at that visit or later, for estimates at the cell's horizon or later. A visit that is a small part of a five-visit estimate says nothing about an estimate at that visit.
+- A restricted mean, a ratio, a contrast and a band have kinds of their own. Each of their ratios is matched at the horizon of the **member** that reads it, so the cell of a restricted mean gives pairs at its members' horizons. Such a pair answers that kind only: the evidence of an average does not
+  license its parts, and a Wald pair of a level does not license a band of it.
 - A pair for a continuation, or for a node before the last, rests on the calibration of the late estimate. The row's limits say so.
-- With **all** of the row's pairs together, 99.5% of the cell's draws keep their label. The evidence test checks this.
+- The evidence test checks the 99.5% with all of the row's pairs together.
 - The units have a floor of one event per column. A cell whose draws do not hold it gives no pair.
 
-Where no pair is possible the label moves, and the PR lists it with its numbers. **Stop rule:** never raise a limit. For each interval kind of a row, count the row's measured targets at the `n` of their cells. A kind that
+Where no pair is possible the label moves, and the PR lists it with its numbers. **Stop rule:** never raise a limit. For each interval kind of a row, count the row's measured targets, its restricted calibrations (`RESTRICTED_CALIBRATIONS`) and its measured bands at the `n` of their cells. A kind that
 loses all of them goes back to a plan revision, and the list goes to Eric before the code depends on it.
 
 Study learners that build their own columns (`CellMeans` and similar) are lower bounds. Those whose study needs a pair declare
@@ -335,11 +340,12 @@ New `tests/unit/test_design_width_longitudinal.py`:
 - **Surfaces.** Summary, `to_frame`, assessment, plot, `curve`, `contrast`, `rmst`, band, save and load, truncation replay: one width sentence each, with
   the advice of the estimator. A five-visit band past at every visit, a restricted mean and a contrast name the worst regression and the number of others. A withheld fit replayed to a shown
   interval
-  gets the sentence once, and a replay at the fitted bound returns the same record. A contrast and a band of two withheld levels of one row stay supported. `width` survives a contrast, a target check, a
+  gets the sentence once, and a replay at the fitted bound returns the same record. A contrast and a band of two withheld levels of one row stay supported. `wide` and `before_width` survive a contrast, a target check, a
   replay, save and load.
 - **Order.** A band over exactly the row's measured targets, with one member past its limit, is experimental. Applying the width after the target check must fail this.
 - **Failure.** A reader that raises leaves the fit intact, with the unread sentence.
-- **Pairs.** Two regressions past the limit with a pair for the larger one: the estimate is experimental and names the other. A percentile pair does not answer a Wald interval. A pair for rows does not answer events. A pair from horizon 5 does not answer horizon 1, a pair for a continuation does not answer an outcome node, two pairs of one row in one unit are both read, and a pair below one event per column cannot be registered.
+- **Pairs.** Two regressions past the limit with a pair for the larger one: the estimate is experimental and names the other. A percentile pair does not answer a Wald interval. A level answered by a Wald pair is supported, and its
+  band and its ratio are not. A restricted mean with a pair of its own kind is supported while a member level is not, and that pair does not answer the level. Each is tested on a loaded result too. A point pair answers every kind, and a longitudinal pair with a missing field cannot be registered. A pair for rows does not answer events. A pair from horizon 5 does not answer horizon 1, a pair for a continuation does not answer an outcome node, two pairs of one row in one unit are both read, and a pair below one event per column cannot be registered.
 - **Mutations**, each of which must fail a test: rows of the sample for followers, rows at risk for followers, the first node for the
   last, raw rows for the Kish size, events of the sample for events of the plan, events without non-events, current-visit covariates for the history, no policy blocks, one plan's width for all, no width at all.
 
