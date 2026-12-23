@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Independent stopping controls passed both three and four sweep paths in Linux. All seven mutations rejected. Minor wording fixed. GCP and CI verification pending.
-- Branches: Library `audit/x218` @ 4faad1b3ba6 pushed, includes X216 #1256, X217 #1259, X302 #1263 and #1271. Plans audit/x218 via PRs.
+- State: Integrated X221 after a support table conflict. Both T21 grid constants and G41 tuner restrictions retained. Independent review of eight overlaps clear. Static, docs and install gates green.
+- Branches: Library `audit/x218` @ 8fe45cf8626 pushed, includes X216 #1256, X217 #1259, X302 #1263 #1271, X219 #1265 and X221 #1274. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
 - Running jobs: Full CI 51218048363 at 4faad1b3ba6. Full CI 51183032440 passed at 4524f51cffe (47 applicable jobs). Dedicated four-worker GCP suite on adcc87b0008 finished with 82726 passes, 2821 skips, 11 expected failures and one policy-theorem sweep mismatch. Linux paired reduction reproduced and corrected controls passed on both paths. GCP slot awaited for same-platform check and final run. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify GCP path, four-worker fast suite and full CI 51218048363.
+- Next step: Verify the final integrated suite on dedicated GCP and full CI.
 
 ## Reproduction on e88577adc2a
 
