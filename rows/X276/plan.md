@@ -1,5 +1,5 @@
 # X276 Match survival guard evidence to the fitted engine
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
 
 Library anchors are at cleverly-tmle `8777b639` (main on 2026-12-23), under `src/cleverly/` unless a
 path says otherwise. "Native" is `LTMLE(survival_model="hazard")`, "empty" is
@@ -60,24 +60,30 @@ guard (`_memory_guard.py:2903`). Partial guards are refused (`drift.py:1832`) an
 | `("Q", "g")` | all estimated, or all declared | as now | as now (`"off"`) | as now (withheld) |
 | `("Q", "g")` | censoring declared at some visits and estimated at others | gains `estimated_censoring@t`, so no row matches | as now | as now |
 | `()` | at least one estimated | native's key exactly | native's | native's |
-| `()` | all declared | as now, `G51.declared` | native's | as now (withheld) |
+| `()` | all declared | as now, `G51.declared` | native's | native's |
 
 **The declared case keeps `G51.declared`.** With every mechanism held, the corrected loop fluctuates
 only the hazard with native's clever covariate and subtracts nothing, so both solve one score
 equation and differ only in stopping rule. The study scored both arms and the difference there. That
-is the documented equivalence the scope asks to preserve. It ends at a constant node: the corrected
-fit reports no interval there, so the study scored none, and an empty declared fit keeps withholding
-its interval instead of lending `G51.declared` to a boundary-supplement interval.
+is the documented equivalence the scope asks to preserve. Measured at n = 1,000, the two differ by at
+most 9.1e-6 standard errors ([review](plan-review.md), row check a).
+
+**Statuses always follow the guard.** An empty fit has native's truncation and constant-node statuses
+whether or not its mechanisms are declared. At a constant node it reports native's supplemented
+interval, and `docs/technical-reference/longitudinal-tmle.md`, "A node with no event", gives its
+label: "a supplemented estimate carries the support label its fit already has". The study
+`boundary-node-ltmle` measured that supplement on hazard `LTMLE`, the algorithm the fit runs.
 
 **No label is granted beyond measured evidence.** An empty in-sample fit gains `G30.survival`, and
 an empty cross-fitted fit's difference gains `G32.survival_per_horizon`. Both are the estimator those
 studies fitted, equal in every value (section 5, T1).
 
-**Unchanged.** Every estimate, influence curve and standard error. Every refusal, with its text:
+**Unchanged.** Every estimate, influence curve and plug-in standard error. What a fit refuses:
 `cluster_variance="jackknife"` and `replicate_variance="refit"` stay refused on every
 `SurvivalDRTMLE`, because the class accepts the other `LTMLE` settings only at their defaults and
 native accepts them. This is why `_support_engine` stays a class constant: the two refusals at
-`estimator.py:7097` and `7125` read it.
+`estimator.py:7097` and `7125` read it. Their text ("the drtmle construction is not" a smooth
+finite-dimensional fit) is false of an empty guard, so an empty fit gets its own text (section 4).
 
 **Out of scope.** Giving native a declared-mechanism row. Native reads experimental there, which
 understates and does not mislead. The default correction's own statuses are also out of scope.
@@ -115,7 +121,7 @@ def _truncation_mode(self) -> str:
     return "auto" if isinstance(self.g_bounds, str) else "fixed"
 
 def _boundary_reach(self, data, plans, **flags) -> str | None:
-    if self.guard or self._every_factor_declared(data):
+    if self.guard:
         return "drift"
     return super()._boundary_reach(data, plans, **flags)
 ```
@@ -129,13 +135,21 @@ def _boundary_reach(self, data, plans, **flags) -> str | None:
   It also returns nothing when no censoring is declared, so `G51.estimated` keys do not change.
 - `_boundary_kind` becomes `None` by inheritance, and the class line at `drift.py:1667` goes.
   `tests/unit/test_boundary_node_variance.py:583` reads it and moves to a behavior check.
+- `_settings_refusal` (`drift.py:1799`) gains, for an empty guard with `cluster_variance="jackknife"` or
+  `replicate_variance="refit"`, an `API_REDIRECTION` record `EMPTY_GUARD_VARIANCE_REFUSAL`:
+  "SurvivalDRTMLE with guard=() is hazard LTMLE, and this class takes no refitted variance.", with
+  the alternative "Fit LTMLE(survival_model='hazard'), which takes both settings." Any other value of
+  the two settings still reaches the base `ValueError`.
 - `_truncation_mode`'s base docstring (`estimator.py:10872`) names `SurvivalDRTMLE` as always `"off"`:
   correct it.
 
 `_support.py`, `longitudinal_key` (2702 to 2985): read `_key_engine(data)` when the estimator has it,
 else today's expression, and add `_key_qualifiers(data)` to the qualifiers. Document
-`estimated_censoring@t` beside `known_censoring@t` in the `SupportKey` docstring (557), and give it
-plain words in `_summary/vocabulary.py`, beside `known_censoring` and `tilted_mechanism` (540).
+`estimated_censoring@t` beside `known_censoring@t` in the `SupportKey` docstring (557) and the
+`long_row` docstring (`_support_rows.py:5350`). `SUPPORT_QUALIFIERS` gets no entry: it is looked up by
+exact name (`_summary/_estimates.py:197`), and the fallback `SUPPORT_KNOWN_FACTORS` already says
+"differs in which treatment and censoring mechanisms are declared known". Name the new qualifier in
+the comments at `_summary/vocabulary.py:560` and `_estimates.py:200`.
 
 `_support_rows.py`: no row changes. Rewrite the last sentence of `G51.declared`'s limit so that it says
 an empty-guard fit reads this row too. Its docstring says when an empty guard leaves `G51`.
@@ -144,13 +158,18 @@ Assessment notes that describe a correction that did not run: `validation/_weigh
 (`IW_SURVIVAL_DRTMLE`) and `validation/_learner_longitudinal.py:495` test the class name. Both add
 `and result.drift is not None`.
 
+`validation/_interpretation.py:578` and `:827` name the method by its class, so an empty fit misses
+verdict evidence scoped to `LTMLE`. Both read one new helper that returns `"LTMLE"` for a
+`SurvivalDRTMLE` whose guard is empty, and the class name otherwise.
+
 ## 5. Tests
 
 New module `tests/unit/test_survival_guard_support.py`, library tier. Shared fits are module fixtures.
 
 - **T1, native parity.** For an empty fit with estimated mechanisms: the whole
   `result.config.support_key` equals native's, and for each arm and the difference the estimate,
-  influence curve, status, interval, label, row, reason, evidence and limits are equal. Cases:
+  influence curve, status, interval, label, row, reason, evidence and limits are equal. `rmst()` is
+  equal too, on a fit of horizons 1 to 5. Cases:
   cross-fitted at n = 1,000 and 4,000, in sample, clustered, treatment declared with censoring
   estimated, a clipping bound, and a constant node. Assert the literal expectation as well (arms
   experimental, difference supported on `G32.survival_per_horizon`), so that a change to native
@@ -160,30 +179,34 @@ New module `tests/unit/test_survival_guard_support.py`, library tier. Shared fit
   shows that T1 separates two algorithms.
 - **T3, declared.** Empty and corrected both read `G51.declared` on all three targets at
   n = 1,000 and 4,000, with estimates within 1e-5 and standard errors within 1e-5. Native stays
-  experimental. At a constant node the empty declared fit reports no interval.
+  experimental. At a constant node the empty declared fit equals native on status, interval and
+  `variance_source`, and the corrected one reports no interval.
 - **T4, partly declared (F3).** The wide panel of section 1: the corrected fit is experimental with no
-  `G51` row, and its key holds `estimated_censoring@1`. Control: the same panel with nobody
+  `G51` row, its key holds `estimated_censoring@1`, and the summary prints the plain text of
+  section 4. Control: the same panel with nobody
   censored at visit 1 reads `G51.declared`. The empty fit equals native.
 - **T5, node agreement.** `_estimated_censoring` equals the visits the fitted drift records do not list
   as held, on the panels of T2, T3 and T4.
 - **T6, invalid guards.** `("Q",)`, `("g",)` and `("g", "Q")` raise `CapabilityError` with
-  `GUARD_REFUSAL`. The jackknife and refit refusals keep their text on both guards.
+  `GUARD_REFUSAL`. The jackknife and refit settings raise the present text on the corrected guard and
+  `EMPTY_GUARD_VARIANCE_REFUSAL` on the empty one.
 - **T7, replay.** `truncation_curve` of an empty fit equals native's in values and statuses, at the
   fitted bound and at a clipping bound. The corrected fit refuses it.
 - **T8, notes.** The weight-calibration and learner-assessment notes about the correction appear on the
-  corrected fit and not on the empty one.
+  corrected fit and not on the empty one. `path_method` and `fit_configuration(...).method` give
+  `LTMLE` on the empty fit and `SurvivalDRTMLE` on the corrected one.
 - **T9, study route.** `DRTMLEMethod(guard=())` on a `TimeToEvent` design gives the empty fit's labels.
 
 Mutation controls, each by monkeypatch inside a test that expects the check to fail: `_key_engine`
 returns the class constant (T1 labels fail); `_truncation_mode` returns `"off"` (T1 clipping case);
-`_boundary_reach` returns `"drift"` (T1 constant node); `_key_engine` always returns `("tmle",)` for
+`_boundary_reach` returns `"drift"` (T1 and T3 constant nodes); `_key_engine` always returns `("tmle",)` for
 an empty guard (T3 fails); `_key_qualifiers` returns `()` (T4 fails).
 
 Also run: `test_survival_drtmle.py`, `test_known_node_support_keys.py`, `test_support_rows.py`,
 `test_measured_targets.py`, `test_measured_target_inventory.py`, `test_boundary_node_variance.py`,
 `test_longitudinal_bounds.py`, `test_scope_survival_drtmle.py`, `test_sweep_coverage.py`,
 `test_plotting_result_matrix.py`, `test_weight_calibration_survival.py`,
-`test_learner_assessment_longitudinal.py`.
+`test_learner_assessment_longitudinal.py`, `test_summary_contract.py`, `test_support_key.py`.
 
 ## 6. Studies
 
@@ -206,6 +229,9 @@ simulated confounding depend on `result.drift`, which is `None` on an empty fit,
   mechanisms, and the partly declared case.
 - `docs/technical-reference/longitudinal-tmle.md` 168: a guarded `SurvivalDRTMLE` does not read the
   truncation status, and an empty guard does.
+- `longitudinal-tmle.md` near 2117, what the support key names: add `estimated_censoring@t`. The same
+  page, "A node with no event": the supplement also reaches an empty-guard `SurvivalDRTMLE`.
+- `docs/technical-reference/scope-and-refusals.md` 950 to 976: the new refusal's row.
 - `docs/technical-reference/inference.md`: the constant-node section, if it names the drift-corrected
   fit without its guard.
 - The `guard` parameter text of `SurvivalDRTMLE`, and of `DRTMLEMethod` where it describes a
