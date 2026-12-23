@@ -4,6 +4,10 @@ Read `src/cleverly/learners/_fitting.py` first. Screening a pipeline added an ou
 
 Before drawing folds, TMLE checks that every classifier needed to learn a discrete treatment mechanism with unequal weights explicitly accepts `sample_weight`. A classifier that only accepts arbitrary keywords can silently discard the weights. The generated lasso pipelines keep unweighted scaling and weighted fitting, including weighted validation log loss for classification.
 
+With routing off, the preflight check accepts the installed scikit-learn pipeline's own `transform_input` default. With routing on, an unset validation weight request on a logistic cross-validation scorer fails before the ensemble fits its other candidates. A deliberate opt-out remains valid.
+
+The assessment cache now keys the generated lasso scorer by its type, settings and score requests. Reading the requests separately avoids following the scorer's reference back to itself.
+
 ## Evidence
 
 A 12-row reproduction on the base revision raised a pipeline argument error for both screened and nested fits, even with unit weights. Supplying the complete step path matched the reference probabilities exactly. The new tests compare vectors and predictions with direct fits on the same training rows, check failures before fitting, compare generated models with the previous routing-off defaults and exercise reused workers.
@@ -16,16 +20,21 @@ The `full-ci` label requests the dependency matrix because scikit-learn metadata
 
 The first full CI run exposed three failures in the known sample-law and replicate-weight checks. The test counters hid the original classifiers' named weight argument. The counting wrappers in `_planned_fits_support.py` and `test_planned_fits_refit.py` now preserve each wrapped signature with `functools.wraps`. The same three tests failed before this change and passed afterward. Their assertions, expected counts and production weight requirements are unchanged.
 
+The fold tests use the installed logistic penalty parameter (`C` or its reciprocal `alpha`) for both the learner and the direct comparison. The refusal test explicitly leaves the scorer's weight request unset because named scorer defaults differ across releases.
+
+The new regression in `test_assessment_cache_exact_keys.py` requires independent defaults and clones to share a key. Changing the metric settings or the weight request must change the key. Unknown callable settings and an unmarked replacement scorer must still raise `NoExactKey`. The existing default learner check and all thresholds stay in place.
+
 ## Docs
 
-Updated the nuisance learner reference, the point-treatment TMLE weight discussion and the methods and learners guide, including a screened nested pipeline example.
+Updated the nuisance learner reference, the point-treatment TMLE weight discussion and the methods and learners guide, including a screened nested pipeline example and the distinction between routing errors and ordinary candidate failures.
 
 Docs-waiver: docs/technical-reference/collaborative-tmle.md: C-TMLE forwards private draw options and skips ordinary treatment fitting. Its candidate selection, screening restrictions and per-arm checks are unchanged.
+Docs-waiver: docs/user-guide/assessment.md: The generated scorer key preserves reuse for equivalent requests. The diagnostics calls, report contents and rules for including refits are unchanged.
 Docs-waiver: docs/user-guide/run-time-and-memory.md: Passing the routing setting to each task leaves worker counts, backend selection, fit counts and memory estimates unchanged.
 
 ## Checks
 
-GCP ran the 12 targeted modules at `5e81771c724` with 1,909 passes, including treatment and parallel routing, learner helpers, ensemble refits, known mechanisms, C-TMLE argument checks, sweep coverage and the plot result matrix. After mypy flagged an optional method, the routing helper retained the original exception boundary and added two descriptor cases. All 26 focused checks passed at `fa4324426d4`. The docs build passed before the guard adjustment. The final prose report identified no new findings on the edited pages.
+GCP ran the 12 targeted modules at `5e81771c724` with 1,909 passes, including treatment and parallel routing, learner helpers, ensemble refits, known mechanisms, C-TMLE argument checks, sweep coverage and the plot result matrix. After mypy flagged an optional method, the routing helper retained the original exception boundary and added two descriptor cases. All 26 focused checks passed at `fa4324426d4`. The docs build passed before the guard adjustment. The prose report identified no new findings on the edited pages.
 
 The full suite and package checks run in CI. This fix changes no registered artifacts or roadmap items.
 
