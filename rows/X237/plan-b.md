@@ -497,5 +497,7 @@ randomized treatment and the observed share as its mechanism, far inside the lim
 - Each width is the largest that keeps 99.5% of draws inside. Every design runs 20,000 replications, and the primary phase is `uneven_4k` at 2,800.
 - At a limit: the calibration bands and the bias margin of Part A, and the shares of supported and inside labels at or above .99. The arm means are reported.
 - Controls: the upper end of the SE-ratio interval below **.98**, the ratio that the limit itself allows by its formula, and every completed fit names the width. A ceiling of .95 as in Part A
-  would not hold for `uneven_wide`: its ratio is about .945, because at the limit on rows an uneven risk loses only a few percent.
+  is too near: the pilot's ratios are .922 and .931 (8,000 draws each, error .008), because at the limit on rows a rare or uneven risk loses only that much.
 - A red calibration cell withdraws the count of events for its branch. The limit does not move.
+- **Pilot** (4,000 to 8,000 draws a design, `tests/studies/in_sample_design_width_events_pilot.csv`): the ratios at a limit are .986 to .994, coverage .950 to .951, and no fit failed. The design test
+  puts the chance that every gated cell passes above .99.
