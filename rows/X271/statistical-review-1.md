@@ -18,3 +18,13 @@ Reviewed bdeda566241...b4819967775 against plan rev 3. Static review only. Targe
 2. **Major** — tests/unit/test_point_contrast_support.py lines 354–497 and estimators/base.py lines 1385–1416. Most retained procedures are exercised only with row.key and a hardcoded study slug. For example, replacing T31's binary_q_correct with its ATE-only percentile cell still satisfies membership and the test that deletes all cells. Neither this swap nor loss of the actual RR coverage field is detected. In a means-only report the native comparison is skipped, so matcher tests also cannot establish equivalence of that path for corrected stacks or repeated procedures. Pin each positive to independent expected cell, implementation, target, coverage field and role from §1. Remove just the relevant cell while retaining unrelated cells. Compare post-fit ratios from means-only fixtures against the corresponding registered fit for each distinct retained procedure, including per-draw and median results where applicable. Withhold any route whose equivalence cannot be established.
 
 3. **Minor** — docs/technical-reference/inference.md lines 518–525. The single-draw covariance recipe calls V a curve covariance for every case. inference/results.py lines 699–705 and 737–773 use a refit covariance for refitted replicate and jackknife designs and skip factors when scales_variance is false. Restrict this recipe to curve-based covariance with variance-scaling corrections, specify that the inputs and gradient must use compatible inference scales, and point readers to the refit rule for those designs.
+
+## Remediation at f0ae5a4befc
+
+All findings adopted. GCP verification pending.
+
+| Finding | Change |
+| --- | --- |
+| 1 | a405ed8efaf adds the finite raw reference and distinguishes the cap-only control. |
+| 2 | 8af33ab1e2b checks committed coverage and role. 18cd55f8add reconstructs native inference and 33e45bf4d53 and d2d1921c8bf test means-only routes and split versus median correction. |
+| 3 | 65dd63b5e54 restricts the curve recipe and explains refit covariance. |
