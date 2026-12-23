@@ -1,0 +1,557 @@
+{
+ "job": {
+  "name": "H2",
+  "revision": "base",
+  "mode": "profile",
+  "n": 10000,
+  "planted": false,
+  "reps": 1
+ },
+ "pins": {
+  "base": "6a08da3dad963ac066f1ece5abcb7a0e8b53be9c",
+  "candidate": "854900158a17539bb84bbca8910a3e4f5932b497",
+  "driver": "c498ec208d68dd4ae3798282acec352d21ae5c42d4a4702e9e989ac9efe6e930"
+ },
+ "rows": [
+  {
+   "index": 0,
+   "phases": {
+    "fit": {
+     "fits": {
+      "Q": [
+       5000,
+       5000
+      ],
+      "G": [
+       5000,
+       5000
+      ]
+     },
+     "calls": [],
+     "seconds": 0.27253418300000476,
+     "redraw": 0,
+     "remaining": 0.27253418300000476,
+     "rss_start": 265064448,
+     "rss_end": 305442816,
+     "rss_peak": 305442816,
+     "samples": 7
+    },
+    "first": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [
+      {
+       "kind": "_member_draws",
+       "rows": 10000,
+       "draws": 2000,
+       "seconds": 0.165127812999998
+      },
+      {
+       "kind": "_member_draws",
+       "rows": 10000,
+       "draws": 2000,
+       "seconds": 0.15995907100000295
+      }
+     ],
+     "seconds": 0.444539476999978,
+     "redraw": 0.32508688400000096,
+     "remaining": 0.11945259299997701,
+     "rss_start": 305442816,
+     "rss_end": 342495232,
+     "rss_peak": 383438848,
+     "samples": 20
+    }
+   },
+   "reports": {
+    "first": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "warning"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "completed"
+      ],
+      [
+       "robustness_value",
+       "completed"
+      ],
+      [
+       "elements",
+       "completed"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "completed"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": true,
+     "attention": [
+      [
+       "nuisance_models",
+       "warning"
+      ]
+     ],
+     "omissions": [
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": {
+      "reading": {
+       "tests": [
+        {
+         "name": "propensity[0]",
+         "mechanism": "propensity",
+         "level": "0",
+         "role": "estimated",
+         "statistic": 33.5391395019448,
+         "df": 10,
+         "p_value": 0.0004997501249375312,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 0.003424024532277155,
+         "chi_square_error_null": 0.0010248985676189256,
+         "groups": [
+          {
+           "lower": 0.4363945817820084,
+           "upper": 0.47710944078442685,
+           "n": 1000,
+           "expected": 469.76191551899706,
+           "observed": 520.0,
+           "moment": 107.19917859734917,
+           "z": 3.190227935825375,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4757787038909077,
+           "upper": 0.48444322870317347,
+           "n": 1000,
+           "expected": 479.8341151666092,
+           "observed": 518.0,
+           "moment": 79.54099137410871,
+           "z": 2.41577237313062,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.48058410982654276,
+           "upper": 0.4899582423268123,
+           "n": 1000,
+           "expected": 484.8265149996529,
+           "observed": 492.0,
+           "moment": 15.005292726526804,
+           "z": 0.4603061869464393,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4840076613552774,
+           "upper": 0.4943976050100306,
+           "n": 1000,
+           "expected": 488.88110986373135,
+           "observed": 485.0,
+           "moment": -7.624017065570288,
+           "z": -0.2357775256947282,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4870256278820111,
+           "upper": 0.4986382996720574,
+           "n": 1000,
+           "expected": 492.49259307133025,
+           "observed": 490.0,
+           "moment": -4.976867880903059,
+           "z": -0.15502577362001896,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.48995219673697643,
+           "upper": 0.502767799187997,
+           "n": 1000,
+           "expected": 496.01154340997306,
+           "observed": 496.0,
+           "moment": -0.13306547111637412,
+           "z": -0.00417407124841226,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49273851337967345,
+           "upper": 0.5074869368258996,
+           "n": 1000,
+           "expected": 499.5456616902921,
+           "observed": 506.0,
+           "moment": 13.758092871672886,
+           "z": 0.43461939209542294,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4955519833636608,
+           "upper": 0.5129846903655249,
+           "n": 1000,
+           "expected": 503.77913646910946,
+           "observed": 491.0,
+           "moment": -25.026412216850847,
+           "z": -0.7972717226597941,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4992898129995216,
+           "upper": 0.5206113410144553,
+           "n": 1000,
+           "expected": 508.9681783844302,
+           "observed": 487.0,
+           "moment": -42.68333858515237,
+           "z": -1.3738782046745515,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5041364584462131,
+           "upper": 0.5617050773386673,
+           "n": 1000,
+           "expected": 518.9241520195085,
+           "observed": 459.0,
+           "moment": -116.08732460959139,
+           "z": -3.8107779104670696,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.005428681023790648,
+          0.9945713189762093
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 0,
+         "node": null,
+         "work": null,
+         "design_df": null
+        },
+        {
+         "name": "propensity[1]",
+         "mechanism": "propensity",
+         "level": "1",
+         "role": "estimated",
+         "statistic": 33.24836087162022,
+         "df": 10,
+         "p_value": 0.0009995002498750624,
+         "tested": true,
+         "finding": true,
+         "chi_square_error": 0.003285236711658521,
+         "chi_square_error_null": 0.0009792253890490612,
+         "groups": [
+          {
+           "lower": 0.43829492266133274,
+           "upper": 0.49586354155378687,
+           "n": 1000,
+           "expected": 481.0758479804914,
+           "observed": 541.0,
+           "moment": 123.97955153985096,
+           "z": 3.7728179361643917,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4793886589855447,
+           "upper": 0.5007101870004784,
+           "n": 1000,
+           "expected": 491.0318216155698,
+           "observed": 513.0,
+           "moment": 45.28097374182643,
+           "z": 1.4061145318753059,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4870153096344752,
+           "upper": 0.5044480166363392,
+           "n": 1000,
+           "expected": 496.22086353089054,
+           "observed": 509.0,
+           "moment": 26.1130154975262,
+           "z": 0.8194046088574547,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49251306317410043,
+           "upper": 0.5072614866203266,
+           "n": 1000,
+           "expected": 500.45433830970796,
+           "observed": 494.0,
+           "moment": -12.059417609329902,
+           "z": -0.3816510875767145,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49723220081200303,
+           "upper": 0.5100478032630236,
+           "n": 1000,
+           "expected": 503.98845659002694,
+           "observed": 504.0,
+           "moment": -0.08426210796471345,
+           "z": -0.0026856920770600866,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5013617003279426,
+           "upper": 0.5129743721179889,
+           "n": 1000,
+           "expected": 507.50740692866975,
+           "observed": 510.0,
+           "moment": 4.994852228782785,
+           "z": 0.1603297078907269,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5056023949899694,
+           "upper": 0.5159923386447226,
+           "n": 1000,
+           "expected": 511.11889013626865,
+           "observed": 515.0,
+           "moment": 7.884081373173986,
+           "z": 0.25491139603865365,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5100417576731877,
+           "upper": 0.5194158901734572,
+           "n": 1000,
+           "expected": 515.1734850003472,
+           "observed": 508.0,
+           "moment": -13.738941265987165,
+           "z": -0.4478406790519126,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5155567712968265,
+           "upper": 0.5242212961090923,
+           "n": 1000,
+           "expected": 520.1658848333908,
+           "observed": 482.0,
+           "moment": -73.37419644871308,
+           "z": -2.4157936283455603,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5228905592155731,
+           "upper": 0.5636054182179916,
+           "n": 1000,
+           "expected": 530.2380844810029,
+           "observed": 480.0,
+           "moment": -94.57328693934025,
+           "z": -3.176893667277348,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.005428681023790648,
+          0.9945713189762093
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 1,
+         "node": null,
+         "work": null,
+         "design_df": null
+        }
+       ],
+       "omissions": [],
+       "n_repeats": 1,
+       "reported_repeat": 1,
+       "evaluation": "out_of_fold",
+       "floor": 10.0,
+       "cannot_show": [
+        "Balance on finitely many functions is a necessary condition only, and a calibrated weight can still be the wrong function of W.",
+        "The calibration test reads the calibration of the fitted score within groups of that score, and a coarsened score that is calibrated passes.",
+        "Out-of-fold readings pool the folds, so opposite miscalibrations in two folds can cancel.",
+        "A correct learner with many covariates relative to the sample size can fail the balance bands, and a reading's calibration test, because its out-of-fold predictions are noisier than the law; a correctly specified parametric learner fitted by maximum likelihood is conservative. A flexible learner's out-of-fold weights can fail them on most fits of a law it could represent; that describes those weights, not the law or the learner's quality.",
+        "A learned score nearly balances the functions it fits as terms, so on learned scores the balance bands are conservative there and informative mainly on other functions; declare them with functions=.",
+        "The p-values redraw each indicator from the score, which is exact for a declared mechanism; on an out-of-fold learned score the redraw holds the score fixed, and its size is the measured one in the docs."
+       ],
+       "family_size": 4,
+       "alpha": 0.05,
+       "reference": "redraw",
+       "draws": 2000,
+       "seed": 402,
+       "backend": "pandas"
+      },
+      "findings": [
+       "propensity[0]: the inverse weights are not calibrated within groups of the score (Wald 33.5 on 10 groups, p 0.0005 by 2,000 redraws, below the family level 0.0125); the largest departure, z -3.81, is in the scores 0.504 to 0.562. Review the learner before you change the model",
+       "propensity[1]: the inverse weights are not calibrated within groups of the score (Wald 33.2 on 10 groups, p 0.001 by 2,000 redraws, below the family level 0.0125); the largest departure, z 3.77, is in the scores 0.438 to 0.496. Review the learner before you change the model"
+      ],
+      "codes": [
+       "inverse_weight_finding",
+       "inverse_weight_finding"
+      ]
+     }
+    }
+   },
+   "profile": "         136444 function calls (130666 primitive calls) in 0.444 seconds\n\n   Ordered by: cumulative time\n   List reduced from 1354 to 32 due to restriction <32>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n      2/1    0.000    0.000    0.439    0.439 base.py:1710(assess)\n     14/3    0.000    0.000    0.439    0.146 _assessment_cache.py:389(_cached)\n        1    0.000    0.000    0.395    0.395 assessment.py:6584(validate_result)\n        1    0.000    0.000    0.391    0.391 assessment.py:6587(compute)\n        1    0.000    0.000    0.377    0.377 assessment.py:4880(_validation_items)\n       17    0.001    0.000    0.376    0.022 threading.py:641(wait)\n        2    0.000    0.000    0.363    0.181 assessment.py:4296(nuisance_models)\n        1    0.000    0.000    0.360    0.360 assessment.py:4312(compute)\n        1    0.000    0.000    0.360    0.360 nuisance.py:1121(nuisance_diagnostics)\n        1    0.000    0.000    0.360    0.360 nuisance.py:1140(_nuisance_diagnostics)\n        1    0.000    0.000    0.349    0.349 nuisance.py:1392(_with_weight_calibration)\n        1    0.000    0.000    0.348    0.348 _weight_calibration.py:1970(members)\n        1    0.000    0.000    0.348    0.348 _weight_calibration.py:2257(assemble)\n        3    0.000    0.000    0.343    0.114 _weight_calibration.py:2365(<genexpr>)\n       17    0.074    0.004    0.266    0.016 threading.py:327(wait)\n       69    0.170    0.002    0.183    0.003 {method 'acquire' of '_thread.lock' objects}\n        4    0.000    0.000    0.160    0.040 _weight_calibration.py:1507(member)\n        6    0.002    0.000    0.049    0.008 _assessment_cache.py:426(_detached)\n       17    0.000    0.000    0.048    0.003 benchmark.py:283(rss)\n       17    0.001    0.000    0.046    0.003 __init__.py:951(children)\n        2    0.000    0.000    0.044    0.022 assessment.py:3564(_run_all)\n       17    0.003    0.000    0.040    0.002 _pslinux.py:1562(ppid_map)\n      2/1    0.000    0.000    0.039    0.039 assessment.py:6594(assess_result)\n        6    0.023    0.004    0.035    0.006 _weight_calibration.py:1202(_drawn_statistics)\n        5    0.000    0.000    0.031    0.006 assessment.py:8332(_dispatch)\n        5    0.000    0.000    0.031    0.006 assessment.py:3790(_invoke)\n        4    0.000    0.000    0.028    0.007 assessment.py:3795(compute)\n     2508    0.019    0.000    0.028    0.000 {method 'read' of '_io.BufferedReader' objects}\n     2537    0.001    0.000    0.025    0.000 _common.py:681(open_binary)\n       48    0.000    0.000    0.023    0.000 <frozen importlib._bootstrap>:1358(_find_and_load)\n        2    0.000    0.000    0.023    0.012 omitted_variable.py:3920(_robustness_values)\n        6    0.000    0.000    0.023    0.004 <frozen importlib._bootstrap>:1306(_find_and_load_unlocked)\n\n\n",
+   "ate": 0.520133066455104,
+   "pools": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.34.106.0",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openmp",
+     "version": null,
+     "num_threads": 1
+    }
+   ]
+  }
+ ],
+ "environment": {
+  "python": "3.13.18",
+  "arch": "x86_64",
+  "system": "Linux",
+  "cpus": 8,
+  "usable": 8,
+  "ram": 33664745472,
+  "limits": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "BLIS_NUM_THREADS": "1"
+  },
+  "pools": [
+   {
+    "internal_api": "openblas",
+    "version": "0.3.34.106.0",
+    "num_threads": 1
+   },
+   {
+    "internal_api": "openblas",
+    "version": "0.3.31.dev",
+    "num_threads": 1
+   },
+   {
+    "internal_api": "openmp",
+    "version": null,
+    "num_threads": 1
+   }
+  ],
+  "packages": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "threadpoolctl": "3.8.0",
+   "psutil": "7.2.2",
+   "joblib": "1.6.0"
+  }
+ },
+ "treated": 5056
+}
