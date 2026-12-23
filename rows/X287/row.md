@@ -2,9 +2,9 @@
 order: 270
 priority: S1
 title: [Check the target of percentile bootstrap support](scope.md)
-status: S1 EFA-104 fix, implementation reviewed, docs remediation and GCP checks pending
+status: S1 EFA-104 fix, implementation reviewed, docs reviewed, GCP checks pending
 owner: Codex X287
-next: Verify `audit/x287` @ 8cbae45021a on GCP and recheck the learner guidance.
+next: Verify `audit/x287` @ ca5e7f46bbe on GCP before opening the library PR.
 ---
 
 ## Log
