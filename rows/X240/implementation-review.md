@@ -99,3 +99,15 @@ derivative support and prose modules and their selectors to the command above.
 1,511 passed, 32 skipped. Mypy passed on 369 files, prose and strict HTML
 passed. Ruff, formatting and docs impact passed. The VM was deleted and
 matching instance and disk counts were zero.
+
+## Cluster qualification integration
+
+CI 51262768930 passed at ed072c985. GitHub reported a conflict with #1269.
+At 3893eae5e the merge keeps the case-control shortfall and row, then adds
+the cluster condition to the combined support. Independent review verified
+both restrictions and identified broad contrast wording in the data design
+guide. At 5168257b6 a matched regression checks the binary and cluster
+qualifications appear exactly once on each derived ratio. At 6d6e42470 the
+guide names the measured targets, transformations, matched requirements and
+the three Design I exceptions. Fresh review verified these assertions and
+claims and the unchanged thresholds. Changed-file Ruff and docs impact passed.
