@@ -7,14 +7,14 @@ A `TMLE` with a missing treatment and outcome labelled all of its arm means, dif
 
 This change closes the gap from both sides:
 
-- **The label reads the estimate.** The point rows `D10.*` and `T53.stacked.*` declare the arm functionals their studies scored, by arm code. Any other estimate of such a fit reads `experimental`, with a reason that names the measured ones. Every variance route that rebuilds a label (replicate weights, refits, cluster jackknife, retarget) passes the name of the estimate.
+- **The label reads the estimate.** The point rows `D10.*`, `T53.stacked.*` and `T54.stacked` declare the arm functionals their studies scored, by arm code. Any other estimate of such a fit reads `experimental`, with a reason that names the measured ones. Every variance route that rebuilds a label (replicate weights, refits, cluster jackknife, retarget) passes the name of the estimate.
 - **A new study measures the rest.** `composite-tmle-targets` scores all 17 arm functionals of the composite TMLE under three nuisance settings, and the guarded `low` against `mid` pair, at n = 3,000. All 159 gated cells and all 20 truth rows pass, and no fit failed. On that evidence the two `TMLE` rows and the three-arm `DRTMLE` row declare every arm functional. The two-arm `DRTMLE` rows rest on the earlier study, which scored all five.
 
 **No estimate, standard error, interval or curve changes.** The implementation review compared 116 outputs with the base bit for bit.
 
 What a user sees change:
 
-- `result.contrast(...)` on a `D10` or `T53.stacked` fit reads `experimental`, because no study scores an arbitrary function. Request the difference as `ATE()` for its own label.
+- `result.contrast(...)` on a `D10`, `T53.stacked` or `T54.stacked` fit reads `experimental`, because no study scores an arbitrary function. Request the difference as `ATE()` for its own label.
 - A direct call of `smooth_contrast`, `ratio_contrast`, `linear_functional` or `derived_bootstrap` in `cleverly.inference.results` reads `experimental` on a row that declares targets, point or longitudinal, because it cannot see what the estimate is. The result methods can, and check it.
 - A ratio in reversed order counts as the same evidence on every row, as a reversed difference already did. On `G11.nodes4` the reversed risk and survival ratios at visit 4 move from `experimental` to `supported`.
 - An E-value that divides by a reference mean also reads that mean's label.
@@ -37,12 +37,12 @@ Shared tests and lists changed. Each new entry is for the new study, except wher
 | `test_method_evidence.py` | `target_bias` is bias-gated, `common_error` is reported, `untargeted_control` reads above the band, and the bias cells may share the calibration draws |
 | `evidence/asymmetric_audit.py`, the two audit screens, `clause-bindings.csv` | the row of the new study; its rows already hold the shipped intervals |
 | `evidence/registry.py`, `descriptions.py`, `document.py`, `support_cases.py` | registration, words, table rendering and one case for each row |
-| `test_option_outcome_by_arm_witness.py` | for the label rule: the withheld stacked means and a rebuilt difference now read `experimental` |
+| `test_option_outcome_by_arm_witness.py`, `test_option_adjustment_witness.py`, `test_outcome_tail_grid.py` | for the label rule: the withheld stacked means and a rebuilt difference now read `experimental` |
 | `test_measured_targets.py` | for the label rule: a direct bootstrap summary of a longitudinal fit |
 
 ## Docs
 
-Updated: `point-treatment-tmle.md` (new section "Which composite estimates a study scored"), `inference.md`, `reading-output.md`, `data-design.md`, `evidence.md`, `scope-and-refusals.md`, `supported-estimands.md`, `longitudinal-tmle.md`, `option-outcome-by-arm.md`, the parent study page, `red-cells.md`, the index and grid, and the new study page.
+Updated: `point-treatment-tmle.md` (new section "Which composite estimates a study scored"), `inference.md`, `reading-output.md`, `data-design.md`, `evidence.md`, `scope-and-refusals.md`, `supported-estimands.md`, `longitudinal-tmle.md`, `option-outcome-by-arm.md`, `option-treatment-adjustment.md`, the parent study page, `red-cells.md`, the index and grid, and the new study page.
 
 Docs-waiver: docs/development/pull-requests.md: only new test modules and one study join existing lists
 Docs-waiver: docs/development/testing-strategy.md: only new test modules and one study join existing lists
