@@ -2,9 +2,10 @@
 
 ## Current state
 
-- State — Planning complete. EFA-088 confirmed on library bdeda566241. [Revision 3](plan.md) passed [independent review](plan-review-3.md) after [citation and arithmetic fixes](plan-review-1.md) and [cluster reference correction](plan-review-2.md).
-- Branches — Plans `audit/x271` @ 8c6fafd15669 pushed. No library changes yet.
-- Open PRs — No library PR for X271. Check issue #1268 and successor repair #1271 before opening one.
-- Running jobs — None. Targeted tests and builds on GCP. No study or rerun for this metadata correction.
+- State — Implementation. [Revision 3](plan.md) passed [review](plan-review-3.md). Point ratio mapping, callback qualification, display tests and independent arithmetic checks are pushed. Documentation and test controls in progress.
+- Branches — Plans `audit/x271` @ e2b50f3a0bc0, library `audit/x271` @ f6f40dce9d2 pushed.
+- Open PRs — No X271 library PR. Check issue #1268 and repair #1271 before opening one.
+- Running jobs — Waiting for shared capacity. No VM started for X271. No studies or reruns required.
 - Open decisions — None for Eric.
-- Next step — Implement the measured procedure map, point result qualification, tests and guide on library `audit/x271`. Verify independent arithmetic and review the branch in a fresh session.
+- Next step — Use the approved launcher in guide/study-vm.md for the targeted tests in plan §8 and docs build. Run the new shared subtraction check against bdeda566241 as a negative control. Independently review implementation, shared edits and statistical claims.
+- Scratch: efa-x271-lib and efa-orch-2315 worktrees.
