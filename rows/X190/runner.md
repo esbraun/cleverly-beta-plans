@@ -59,7 +59,7 @@ lean worktrees and locked candidate Python 3.13 with psutil. No credentials on V
 
 ```bash
 export WORK_ROOT="$HOME/x190"
-export CANDIDATE_SHA=04e619f75a56976f45b47cba8dc9d33a855edc24
+export CANDIDATE_SHA=854900158a17539bb84bbca8910a3e4f5932b497
 export PLANS_SHA=e02e4b8d4ab0ba492c9652e57a4c81eb0d9f3c72
 ```
 
@@ -77,14 +77,14 @@ VM initialization once, then source the file in each new shell.
 ```bash
 set -euo pipefail
 cd "$HOME/x190"
-echo "ac34ee5d42549863d8ec08566ef2e1d9eabaa37bcec65e7c4d6ec8d46bb72dea  checkpoint.py" | sha256sum -c -
+echo "4582f15731de5fce74e39c6d6ea7181fbdf2519b500c3795200a6182bc9d28da  checkpoint.py" | sha256sum -c -
 mkdir out snapshots
 cat > env <<'EOF'
 set -euo pipefail
 export R="$HOME/x190"
 export BASE="$R/base" CAND="$R/library" O="$R/out"
 export PY="$CAND/.venv/bin/python" PYTHONDONTWRITEBYTECODE=1
-export CAND_SHA=04e619f75a56976f45b47cba8dc9d33a855edc24
+export CAND_SHA=854900158a17539bb84bbca8910a3e4f5932b497
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1
 unset PYTHONPATH

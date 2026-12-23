@@ -17,7 +17,7 @@ import benchmark as driver
 JOBS = {job["name"]: job for job in driver.schedule("full")}
 PINS = {
     "base": "6a08da3dad963ac066f1ece5abcb7a0e8b53be9c",
-    "candidate": "04e619f75a56976f45b47cba8dc9d33a855edc24",
+    "candidate": "854900158a17539bb84bbca8910a3e4f5932b497",
     "driver": "c498ec208d68dd4ae3798282acec352d21ae5c42d4a4702e9e989ac9efe6e930",
 }
 
