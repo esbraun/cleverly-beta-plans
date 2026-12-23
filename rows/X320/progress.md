@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: implemented, first review answered, second review running. [Plan](plan.md) rev 4.
-- Branches: cleverly-tmle `claude/project-thread-eoi4iy`, commits `161305e2` and `5ae2afee`.
+- State: ready for CI. Two reviews done, the second with no blocker or major. [Plan](plan.md) rev 4.
+- Branches: cleverly-tmle `claude/project-thread-eoi4iy`, commits `161305e2`, `5ae2afee` and `533496d7`.
 - Open PRs: none. [Draft body](pr-body.md). It waits its turn in the merge order (after #1282).
 - Running jobs: none. No study runs.
 - Open decisions: none.
-- Next step: answer the second review, trial-merge with `audit/x264` and #1281, open the PR.
+- Next step: merge `main` in, open the PR in its turn, and merge it on green.
 - Departures from the plan:
   - Section 3.5 says blip features are empty for intercept blips. Each node's features always hold the intercept, so the code
     tests that no feature has a factor.
@@ -24,3 +24,8 @@
 - 2026-12-23: three plan reviews, answered in revs 2, 3 and 4. The third found no blocker or major.
 - 2026-12-23: implemented at `161305e2`.
 - 2026-12-23: first implementation review, 0 blocker and 3 major, answered at `5ae2afee`.
+- 2026-12-23: second implementation review, 2 minor, fixed at `533496d7`.
+- 2026-12-23: trial merge with `main`, #1281 and `audit/x264`: #1281 is clean. X264 conflicts in `refutation.md` (keep both texts) and
+  twice in `_interpretation.py`: keep both helper functions, and in `resolve` keep X264's `scopes` with the key
+  `(_design_mismatches(candidate, fit), len(candidate.mismatches(fit)))`. The tests of both rows pass on that
+  merge at X264's `75fbf84b`. Its later head `a909f8bf` adds the words that `test_check_summaries.py` missed there.

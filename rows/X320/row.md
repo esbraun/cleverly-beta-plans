@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Match longitudinal verdicts to the fits their studies measured](scope.md)
-status: implemented at `161305e2` on `claude/project-thread-eoi4iy`, implementation review running
+status: implemented and reviewed at `533496d7` on `claude/project-thread-eoi4iy`, waiting for its turn in the merge order
 owner: Claude project, thread "Implement placebo evidence limits [X320]"
 next: Answer the implementation review, then open the PR in the merge order.
 ---

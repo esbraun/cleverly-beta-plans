@@ -119,7 +119,7 @@ second changes only the derivatives behind the standard error. The LJ1 row share
 | 2 | Fixed: `eliminated event`, with a `PLACEBO` case |
 | 3 | Fixed: `prediction bounds`, off the path readings, with a `PLACEBO` and an `EVALUE` case |
 | 4 | Fixed: `markov order <k>`, with a `PLACEBO` case |
-| 5 | Fixed: `looser targeting` when `tol` is above the default, `max_iter` below it, or `stopping` is not `"relative"`. `step_bound` and `iterate` change the path and not the equations, so they record nothing; a test holds a tighter solver to `L2` |
+| 5 | Fixed: `looser targeting` when `tol` is above the default, `max_iter` below it, or `stopping` is not `"relative"`. `step_bound` counts only where the fit did not converge (second review, minor 1), and `iterate` records nothing; a test holds a tighter solver to `L2` |
 | 6 | Fixed: `joint network`. One network replaces the backward regressions, so it is an algorithm and not a learner choice. Tested on a stand-in, because it needs `torch` |
 | 7 | Fixed: the `procedure` docstring and the study page list the settings, and the two sentences now promise recorded differences only |
 | 8 | No change, as the review says |
@@ -130,5 +130,6 @@ The nine new cases each read `L2` on `main`'s library.
 Two defects that the large targeted run found, and this review did not:
 
 - A `mechanism_law="sample"` declaration beside weights read `known_mechanism=True`, though the fit estimates that factor. The axis now
-  counts a censoring declaration only where the fit divides by it, and a retention of one at every row declares nothing.
+  counts a censoring declaration only where the fit divides by it, and a retention of one declares nothing at a node that
+  censors no row at risk (second review, minor 2).
 - The summary text printed the targeting scheme of point rows, whose value `pooled` is a banned word. Only longitudinal rows print it.

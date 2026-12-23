@@ -16,7 +16,7 @@ A fit outside the rows keeps every number, reads `L0` with `passed=None`, and na
 
 ## Evidence
 
-- 35 fits that read `L2` on `main` read `L0` here, each naming its own conditions (`tests/unit/test_longitudinal_verdict_scope.py`; I ran the same fits against `main`'s library to confirm that all 35 were red).
+- 37 fits that read `L2` on `main` read `L0` here, each naming its own conditions (`tests/unit/test_longitudinal_verdict_scope.py`; I ran the same fits against `main`'s library to confirm that all 37 were red).
 - The fits the studies measured keep their verdicts, through `refute` and `evalue`. So do a tighter solver, a constant dynamic regimen, a swapped reference and `node_bounds=` at the full range.
 - Each new axis has a mutation control: a row that drops it, or adds one unmeasured value, fails containment.
 - No estimate, standard error, interval or support label changes. Every registered study is unaffected: no fit, draw, statistic, threshold or cell verdict moves, and each row still covers its own cells. No artifact changed.
@@ -42,7 +42,11 @@ Docs-waiver: docs/user-guide/longitudinal-estimators.md: it promises no refutati
 
 ## Checks
 
-CHECKS
+Two implementation reviews; the second found no blocker or major. Targeted runs, not the fast suite (CI runs that):
+
+- `test_longitudinal_verdict_scope` (73 passed), the edited registry, summary and gate modules, and the summary contract cases that the targeting words had broken.
+- `ruff`, `mypy`, `tests.docs_impact` and `nox -s docs`.
+- A throwaway merge with #1281 and with #1284 (X264). #1281 merges cleanly. #1284 needs both sides kept in the nearest-row comparison of `resolve`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
