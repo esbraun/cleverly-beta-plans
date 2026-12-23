@@ -8,6 +8,8 @@ The same branch fixes an ATMLE memory underestimate found by the full CI run. Th
 
 ## Evidence
 
+The dedicated Linux fast suite on ad1c98f2e27 passed with 84,094 passes, 2,818 skips and 15 expected failures. Both Riesz modules passed all 222 tests. After integrating #1269 and #1283, 945 tests in 17 affected modules passed on 91fba57c472. The only textual conflict was the pair of imports in tmle.py. Independent review verified both sets of changes across all shared files. Integrating #1276 then required keeping both sets of test-tier entries. The full profile is required on the current PR head before merge.
+
 [Full CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51090125212) on adcc87b0008 passed all 47 applicable jobs, including all interpreter shards and the property differential. The independent review also passed 1,653 sweep and plot checks.
 
 After integration with #1256, all 387 targeted checks and both shift limitation checks passed. At 45e778060d3 the policy module passed all 157 tests, including both fitted-route regressions. A focused rerun passed 12 cases. The new route witnesses had four failures before the fix.
@@ -22,7 +24,7 @@ Shared test changes align the T21 positive in tests/studies/support_cases.py wit
 
 Seven new ATMLE checks failed on the old estimate. The targeted Windows run passed 26 tests and skipped the four Linux RSS checks. test_atmle_parallel.py measures retained bytes independently for pooled and CV fits, checks the one-byte budget boundary and preserves the worker ladder. test_atmle_streamed.py supplies the missingness flag for its existing budget check and compares the plan with a two-worker fit. The ATMLE study uses serial selection so its numerical evidence stands.
 
-The dedicated Linux fast suite on adcc87b0008 also found one Riesz sweep-count mismatch. The policy fixture has duplicate columns with equal penalties. Changing only the summation order on Linux reproduced a shift from three to four sweeps with the same tuning choice and convergence decisions. The new test pins the archive count, independently computes the first valid stop on the live inputs, checks the solution against the optimality conditions and replays both sides of the stopping boundary. All other sweep comparisons, scientific tolerances and the exact same-host isolation check remain. Seven mutations failed as intended, including a late finish that passed both capped replays. Both the original reduction and the 31-row reduction passed the revised controls. No production solver, golden archive or Riesz study changed.
+The first completed Linux fast suite on adcc87b0008 found one Riesz sweep-count mismatch. The policy fixture has duplicate columns with equal penalties. Changing only the summation order on Linux reproduced a shift from three to four sweeps with the same tuning choice and convergence decisions. The new test pins the archive count, independently computes the first valid stop on the live inputs, checks the solution against the optimality conditions and replays both sides of the stopping boundary. All other sweep comparisons, scientific tolerances and the exact same-host isolation check remain. Seven mutations failed as intended, including a late finish that passed both capped replays. Both the original reduction and the 31-row reduction passed the revised controls. No production solver, golden archive or Riesz study changed.
 
 ## Docs
 
@@ -40,7 +42,7 @@ Docs-waiver: docs/user-guide/results-assessment.md: Rebuilding support by estima
 
 - [x] `ruff check .` and `ruff format --check .` pass
 - [x] `mypy` passes
-- [ ] `pytest -q -n auto --dist loadgroup` passes
+- [x] `pytest -q -n auto --dist loadgroup` passes
 - [x] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
 - [x] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md`
 - [x] `nox -s docs` passes, if a document or a docstring changed

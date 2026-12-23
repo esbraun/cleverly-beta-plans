@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: X238 required retaining two imports in tmle.py. Independent comparison verified both sets of changes in full. GCP targeted Riesz checks passed 222 tests. Integrated static and package checks passed.
-- Branches: Library `audit/x218` @ 91fba57c472 pushed, includes X216 #1256, X217 #1259, X302 #1263 #1271, X219 #1265 and X221 #1274 X273 #1278 and X238 #1269. Plans audit/x218 via PRs.
-- Open PRs: No library PR.
-- Running jobs: Full CI 51285265477 on 91fba57c472. Full CI 51257272595 passed on 8fe45cf8626. Full CI 51218048363 passed at 4faad1b3ba6. Full CI 51183032440 passed at 4524f51cffe (47 applicable jobs). Dedicated four-worker GCP suite on adcc87b0008 finished with 82726 passes, 2821 skips, 11 expected failures and one policy-theorem sweep mismatch. Linux paired reduction reproduced and corrected controls passed on both paths. Dedicated GCP original trace verified. Corrected run on ad1c98f2e27 active. No studies.
+- State: GCP full suite green with 84094 passes. All 945 X238 and 16 X271 targeted checks passed. Original failure and corrected results verified. All dedicated VMs and disks removed. PR 1287 ready for CI.
+- Branches: Library `audit/x218` @ 170908ce93e pushed, includes X216 #1256, X217 #1259, X302 #1263 #1271, X219 #1265 and X221 #1274 X273 #1278 X238 #1269 and X271 #1276. Plans audit/x218 via PRs.
+- Open PRs: Library PR #1287.
+- Running jobs: PR 1287 checks and full profile 51285265477 on prior head. Full profile required at 170908ce93e. GCP completed, all VMs and disks removed. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify GCP suite, integration modules and CI 51285265477.
+- Next step: Verify full profile and all PR checks at current head, then merge and verify main.
 
 ## Reproduction on e88577adc2a
 
