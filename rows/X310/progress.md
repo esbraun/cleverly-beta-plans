@@ -60,5 +60,5 @@ One dated entry per step, newest last.
 - 2026-12-22: stage 1 read; controls hold; briefs 2 and 3 written.
 - 2026-12-23: `blip:ad` ran 4.5 times slower than planned on Google. `EarlyStoppedCatBoost.predict` and `predict_proba`
   (`tests/studies/blip_projection.py`) pass no `thread_count`, so every worker starts a thread per CPU. The run commit stays, because a new one would
-  make the rows drawn so far unreadable together; the workers are pinned instead (brief 3 rev 2). Pass `thread_count=1` there after the study is
-  registered: it is result-neutral. Any later `blip:ad` run on more than four CPUs needs the pinning too.
+  make the rows drawn so far unreadable together; the workers start with one allowed CPU each instead (brief 3 rev 3). Pass `thread_count=1` there after the study is
+  registered: it is result-neutral. Any later `blip:ad` run on more than four CPUs needs the same start.
