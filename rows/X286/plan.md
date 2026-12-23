@@ -1,6 +1,6 @@
 # X286 plan: limit missingness tilt validation to the measured shifts and level
 
-Rev 2, 2026-12-23
+Rev 3, 2026-12-23
 
 Code is cited at cleverly-tmle main `8777b6397e22`. Finding: [scope.md](scope.md) (EFA-103).
 
@@ -112,7 +112,8 @@ which depends on the shape of the studentized estimate at other quantiles. The i
   (above 2)".
 - `cap_between_cells(reading, support, gamma)`, beside `cap_by_estimate`: a licensed reading at a gamma
   that is not one of its row's `tilts` becomes `L0`, unlicensed, with its own sentence and plain text,
-  unless the estimate's label is `supported`. A label that cannot be read counts as not supported.
+  unless the estimate's label is `supported`. A label that cannot be read counts as not supported. A row
+  whose `tilts` is `None` is returned unchanged.
 - `_tilt_rows`: `tilts=frozenset(_TILT_GAMMAS)`, `levels=frozenset({0.95})`. The
   sentence keeps the three measured values and adds that the values between them rest on the pointwise
   theory, were not measured, and are covered only when the estimate itself is supported, and that a gamma
@@ -155,7 +156,9 @@ interval, from `studied`:
    that lists the gammas and says why.
 
 Causes 2 and 3 both print when both apply, so 80% at gamma 5 does not suggest that 95% would license it.
-Cause 4 prints at the studied level only. Estimands with the same cause and gammas share one note. Full
+Cause 4 prints beside
+cause 2 as well, so 80% at gamma 0.5 with an `experimental` label does not either. One helper derives the
+causes from `studied`; the summary, the figure and the tipping row all use it. Estimands with the same cause and gammas share one note. Full
 detail prints each distinct evidence sentence once per estimand, with the gammas it applies to. The new
 codes and texts join `_summary/vocabulary.py` beside `limits_descriptive_gamma` (`:4501`, `:4868`).
 
@@ -164,9 +167,13 @@ warning of the summary. For a tilt, build the warnings for the drawn estimand on
 the summary uses, so a note about another estimand does not appear.
 
 **`src/cleverly/assessment.py`, `_tipping_item`** (`:6024-6052`), with `use_ci=True`: pass the result
-(`None` included) and the search to `tipping_interval_reading`, and append the qualification when it is not
-licensed. A fit outside every row keeps today's text. Otherwise the text says that the search read limits
-the study does not cover, and gives the cause.
+(`None` included) and the search to `tipping_interval_reading`. The three outcomes:
+- a zero prints no qualification on any fit, because it reads the fit's own interval (today an uncovered
+  fit qualifies it);
+- a crossing or no crossing whose reading is licensed prints none;
+- any other prints one (today no crossing never does). A fit outside every row, and a directed search,
+  keep today's words. Otherwise the text says that the search read limits the study does not cover, and
+  names the causes from the helper above.
 `_missingness_item` states point movements and no limit, so it does not change.
 
 ## 4. Tests
@@ -183,8 +190,11 @@ In `tests/unit/test_missingness_tilt_interval_registry.py`, on the module's cach
 4. **Between the cells.** On `in_sample` (label `experimental`) 0.05, 0.5 and 1.5 are descriptive while -1,
    1 and 2 are licensed. On `natural_course` (label `supported`) all six are licensed. Assert the two
    labels first, so a change of labels fails here by name.
+   The out-of-range witnesses of 1 and 3 run on `natural_course` too, because on an `experimental` fit the
+   cap alone would make them descriptive.
 5. **Mutation controls.** Dropping `tilts`, dropping `levels`, replacing the range by its absolute value,
-   or removing the cap each makes a named assertion of 1, 3 or 4 fail.
+   or removing the cap each makes a named assertion of 1, 3 or 4 fail. The range mutations are asserted on
+   the supported fit.
 6. **Containment.** The registered tilts equal `study.GAMMAS`, the level equals one minus the manifest's
    `margins.alpha`, and every rule cites passing cells at each registered tilt.
 7. **Shape witness.** Put the exact calculation of `probes/drivers.py` in the test. Inside the range the
@@ -207,14 +217,20 @@ Existing tests that must change, and how:
 - `test_missingness_tilt_inference_design.py:346-371`: the readings carry gamma.
 
 Elsewhere:
-- `test_missingness_tilt_targeted.py:632`, the tipping reading on a supported fit: 0.5 and -0.9 licensed
-  with `search=(-8, 8)`; 1.5 qualified there and licensed with `search=(0, 8)`, the control that fails if
-  only the crossing is read; -1.5 and 3 qualified; no crossing licensed over (-1, 2) and qualified over
-  the default search; zero silent; a directed search qualified. On an `experimental` fit 0.5 is
-  qualified. The point search stays the control without a reading.
-- `test_sensitivity_summaries.py`: each new note's code and text; 80% at 1, 80% at 5, 95% at 5, 95% at 0.5
-  on both labels, and a continuous outcome at 80%; two estimands of different causes; short and full
-  detail; the full detail prints a sentence once.
+- `test_missingness_tilt_targeted.py:632`, the tipping reading. The module's fit has 600 rows, below the
+  row's 1,000, so use the study's `in_sample` scenario at n = 1,000: fitted for `ate` alone it reads
+  `supported`, and with its five targets `experimental`. Assert the labels first.
+  - Supported: 0.5 and -0.9 licensed with `search=(-8, 8)`; 1.5 qualified there and licensed with
+    `search=(0, 8)`, the control that fails if only the crossing is read; -1.5 and 3 qualified; no
+    crossing licensed over (-1, 2) and qualified over the default search; a directed search qualified.
+  - Experimental: 0.5 qualified; a crossing at exactly 1 and no crossing over (-1, 2) qualified, the two
+    controls that fail if only the ends of the span are read.
+  - Zero silent on both, and on the 600-row fit. The point search stays the control without a reading.
+  - The report row: the text of each outcome in section 3, `None` and zero included.
+- `test_sensitivity_summaries.py`: each new note's code and text; 80% at 1, 80% at 5, 95% at 5, 95% and 80% at
+  0.5 on both labels, and a continuous outcome at 80%; two estimands of different causes; short and full
+  detail; the full detail prints a sentence once. Add the three codes to its `T4_CODES`, which does
+  not fail when a code is missing.
 - Figure notes for a gamma cause, a level cause, a covered grid (empty), an unmeasured gamma beside an `experimental` label, and a figure of a covered
   estimand beside an uncovered one (no note).
 - Save and load a result and pickle the tilt: readings and `descriptive` survive.
