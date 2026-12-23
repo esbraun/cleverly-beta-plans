@@ -26,6 +26,6 @@
 - 2026-12-23: first implementation review, 0 blocker and 3 major, answered at `5ae2afee`.
 - 2026-12-23: second implementation review, 2 minor, fixed at `533496d7`.
 - 2026-12-23: trial merge with `main`, #1281 and `audit/x264`: #1281 is clean. X264 conflicts in `refutation.md` (keep both texts) and
-  twice in `_interpretation.py`: keep both helper functions, and in `resolve` keep X264's `scopes` with the key
+  in `test_check_summaries.py`, and twice in `_interpretation.py`: keep both helper functions, and in `resolve` keep X264's `scopes` with the key
   `(_design_mismatches(candidate, fit), len(candidate.mismatches(fit)))`. The tests of both rows pass on that
   merge at X264's `75fbf84b`. Its later head `a909f8bf` adds the words that `test_check_summaries.py` missed there.
