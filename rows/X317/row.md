@@ -8,4 +8,4 @@ next: Decide what a coefficient cell licenses, then plan (progress.md).
 
 ## Log
 
-- 2026-12-23: opened from X221 (plan-b.md section 3).
+- 2026-12-23: opened from X221.
