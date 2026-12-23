@@ -11,7 +11,7 @@ mass, or counted clusters they do not use. Each one now reads its own. No point 
 | clustered estimate | what it read before | what it reads now |
 | --- | --- | --- |
 | every baseline-stratum estimate | the whole sample's mass | the stratum's rows |
-| a stratum, or a fit with weight-0 clusters | the count of every cluster in the data | the count of the clusters the estimate reads |
+| a stratum, or a fit with weight-0 clusters (the calibration slope of `nuisance_models()` included) | the count of every cluster in the data | the count of the clusters the estimate reads |
 | ATT on three or more arms, marginal or in a stratum | the rows of every non-reference arm | the rows of its own arm, in the stratum if there is one |
 | ATT and ATC with `conditional_form="known_score"` | the arm's rows | the weight times the declared propensity |
 | a contrast of estimates with different masses | the first input's mass | each input's own mass, so its variance is the quadratic form of `covariance()` before the arm leverage factors |
@@ -60,9 +60,11 @@ and a stratum of a few very unequal clusters can move much more: one with 5 clus
 
 - Expected values follow the new rule: `test_effective_clusters.py` (counts the clusters read, with the old
   count as a mutation), `test_clustered_cross_fitted_ltmle.py`, `test_omitted_variable_standard_error.py`,
-  `test_omitted_variable_plugin_limits.py`, `test_projection_compositions.py`.
+  `test_omitted_variable_plugin_limits.py`, `test_projection_compositions.py`,
+  `test_calibration_slope_rule.py` (weight-0 clusters leave the count).
 - Test doubles take the new argument: `test_arm_label_invariance.py`, `test_structural_model_check.py`,
-  `test_fold_evaluated_cluster_variance.py`, `test_replicate_weights.py`, `test_learned_rule_bound_limits.py`.
+  `test_fold_evaluated_cluster_variance.py`, `test_replicate_weights.py`, `test_learned_rule_bound_limits.py`,
+  `test_band_t_reference_design.py`, `test_omitted_variable_plugin_design.py`.
 - `test_cluster_centring.py` adds its own allow-list of readers that need no mass, each with a reason.
 
 ## Docs
@@ -76,6 +78,7 @@ Docs-waiver: docs/technical-reference/adaptive-iptw.md: it states the cluster as
 Docs-waiver: docs/technical-reference/replicate-weights.md: a replicate variance takes no centring mass, so its numbers do not move
 Docs-waiver: docs/user-guide/conditional-effects.md: it describes the reference and labels of clustered fits, which do not change
 Docs-waiver: docs/user-guide/longitudinal-estimators.md: it does not describe the clustered variance of the model check
+Docs-waiver: docs/user-guide/assessment.md: it reads the calibration slope and does not describe its cluster count
 Docs-waiver: docs/user-guide/plots.md: it does not describe how the influence plot scales a clustered variance
 Docs-waiver: docs/user-guide/results-assessment.md: it does not describe the clustered variance or its new private terms
 Docs-waiver: docs/user-guide/sensitivity.md: it does not describe the standard error of a clustered limit

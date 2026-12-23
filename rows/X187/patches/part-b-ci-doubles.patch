@@ -1,3 +1,17 @@
+diff --git a/src/cleverly/validation/nuisance.py b/src/cleverly/validation/nuisance.py
+index 9104e6ca..770226ff 100644
+--- a/src/cleverly/validation/nuisance.py
++++ b/src/cleverly/validation/nuisance.py
+@@ -1782,7 +1782,8 @@ def _recalibration(
+ 
+     A weighted logistic regression of the label on one indicator per validation fold with positive
+     weight and on :math:`\operatorname{logit} p`, with no other intercept.  The last coefficient is
+-    the slope.  Rows with zero weight remain in the sandwich's row and cluster counts.
++    the slope.  Rows with zero weight remain in the sandwich's row count.  A cluster whose rows
++    all have zero weight leaves its cluster count, as in every clustered variance.
+     Each fold is then a fixed prediction rule scored on rows it never saw, which is the setting
+     of Cox (1958), and the folds share one slope.  One fold gives Cox's pooled recalibration.
+ 
 diff --git a/tests/unit/test_band_t_reference_design.py b/tests/unit/test_band_t_reference_design.py
 index 982db6ee..1b4fe420 100644
 --- a/tests/unit/test_band_t_reference_design.py
@@ -26,6 +40,46 @@ index 982db6ee..1b4fe420 100644
          return nus, np.full(len(values), critical)
  
      monkeypatch.setattr(multiplier, "t_critical_values", collapsed)
+diff --git a/tests/unit/test_calibration_slope_rule.py b/tests/unit/test_calibration_slope_rule.py
+index 9b35ec02..1c697bb4 100644
+--- a/tests/unit/test_calibration_slope_rule.py
++++ b/tests/unit/test_calibration_slope_rule.py
+@@ -292,19 +292,16 @@ class TestTheStatistic:
+     def test_a_fold_with_zero_weight_keeps_the_active_slope_and_full_sandwich(
+         self, clustered: bool, monkeypatch: pytest.MonkeyPatch
+     ) -> None:
+-        """An inactive fold adds no intercept, but its rows and clusters keep their count."""
++        """An inactive fold adds no intercept. Its rows keep their count, and its clusters do not:
++        a clustered variance counts the clusters that carry weight."""
+         monkeypatch.setattr(cluster_module, "_equal_shares", lambda shares: True)  # as in W3
+         sample = _sample()
+         weights = sample["weights"] * (sample["folds"] != 2)
+         cluster = sample["folds"] * 10 + np.arange(len(weights)) // 60 if clustered else None
+-        slope, se = _reference(
++        slope, every_unit_se = _reference(
+             sample["predicted"], sample["actual"], weights, sample["folds"], cluster
+         )
+         report = _report(sample, weights=weights, cluster=cluster)
+-
+-        assert report.calibration_omission is None
+-        assert report.metrics["calibration_slope"] == pytest.approx(slope, rel=1e-10)
+-        assert report.metrics["calibration_slope_se"] == pytest.approx(se, rel=1e-10)
+         active = weights > 0.0
+         _, subset_se = _reference(
+             sample["predicted"][active],
+@@ -313,7 +310,11 @@ class TestTheStatistic:
+             sample["folds"][active],
+             None if cluster is None else cluster[active],
+         )
+-        assert abs(se - subset_se) > 1e-5
++        read, other = (subset_se, every_unit_se) if clustered else (every_unit_se, subset_se)
++        assert report.calibration_omission is None
++        assert report.metrics["calibration_slope"] == pytest.approx(slope, rel=1e-10)
++        assert report.metrics["calibration_slope_se"] == pytest.approx(read, rel=1e-10)
++        assert abs(read - other) > 1e-5
+ 
+     def test_a_zero_weight_fold_preserves_the_public_calibration_finding(self) -> None:
+         frame = _law(600, 2, (1.0, -0.5), seed=0)
 diff --git a/tests/unit/test_omitted_variable_plugin_design.py b/tests/unit/test_omitted_variable_plugin_design.py
 index 82814c85..3a2380f3 100644
 --- a/tests/unit/test_omitted_variable_plugin_design.py
