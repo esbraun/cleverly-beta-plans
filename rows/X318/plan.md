@@ -10,7 +10,7 @@ Code is cited at cleverly-tmle `908fdb1e` (PR #1277, X231), on which this row bu
 
 | source | what it gives |
 | --- | --- |
-| `rows/X151/sources-1.md`, line 13 (Imbens and Kolesár 2012, NBER 18478, read first-hand 2026-12-07) | the Bell-McCaffrey df matches the first two moments of a bias-corrected clustered variance to a scaled chi-square under a working covariance |
+| `861e276f:rows/X151/sources-1.md`, line 13 (Imbens and Kolesár 2012, NBER 18478, read first-hand 2026-12-07) | the Bell-McCaffrey df matches the first two moments of a bias-corrected clustered variance to a scaled chi-square under a working covariance |
 | X231 plan section 2 and `docs/technical-reference/structural-dynamic-effects.md`, "The leverage correction" | the corrected curve, and the exact expansion this plan reuses |
 | `tests/canonical/snmm_near_floor/` | the finding: coverage 0.893 to 0.897 with a right-sized SE |
 

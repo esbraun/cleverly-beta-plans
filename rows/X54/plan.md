@@ -2120,7 +2120,7 @@ rate. Cloud runners have about 4 cores, so about 4 CPU-h per wall hour.
   would take too long there). The brief decides from the smoke.
 - No R phase in any of them.
 - **Timing against the consolidated re-run** (Eric 2026-12-20: no study is paid for twice). The
-  audit map (`rows/X151/fixes/regen/screen/audit-map.md`, 2026-12-20) lists three pending rows
+  audit map (`861e276f:rows/X151/fixes/regen/screen/audit-map.md`, 2026-12-20) lists three pending rows
   whose fixes can reach a module `LTMLE` reads for its interval (`inference/cluster.py`, which
   `longitudinal/estimator.py:195-203` imports, `inference/cluster_jackknife.py`,
   `longitudinal/estimator.py`): X187 (M, the shared clustered variance code), X238 (C, it traces
