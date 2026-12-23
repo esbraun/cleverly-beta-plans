@@ -3,14 +3,22 @@
 ## Current state
 
 - **State:** part A (label invariance, the wrong reference arm) is on cleverly-tmle main at `0ebd1067c`
-  (#1272). Part B's [plan](plan.md) rev 5 passed its fourth review with no blocker or major. No part B code
-  exists yet.
-- **Branches:** none with unmerged work.
+  (#1272). Part B's [plan](plan.md) rev 5 is implemented, code and tests.
+- **Branches:** cleverly-tmle `claude/project-thread-4z6buu`, from main at `0ebd1067c`. No PR.
 - **Open PRs:** none.
 - **Running jobs:** none.
 - **Open decisions:** none.
-- **Next step:** implement part B on a new cleverly-tmle branch from main, in the order of plan section 9,
-  then an implementation review.
+- **Next step:** docs (plan section 8), an implementation review in a fresh context, then merge main and open
+  the PR.
+
+### Deviation from the plan
+
+The plan left fold-evaluated fits (`cv_evaluation=True`) unchanged, and review b4 said the equal-mass refusal
+covers them. It does not. Equal weight totals do not give equal row shares, and learned-rule fits are exempt
+from the refusal. `cross_validated_variance` read row shares while `fold_evaluated_covariance` only de-meaned,
+so the covariance diagonal differed from the stored variance at unequal rows (0.04387 against 0.03976 on a
+witness). Now both read one mass (`fold_centring`, `FoldPartition.centring`): the weights for a learned rule,
+and one equal mass per positive-weight cluster otherwise. The reviewer must judge this change.
 
 ### What the implementer should know
 
