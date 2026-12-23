@@ -18,7 +18,11 @@ No threshold, floor or exemption changes.
 
 All registered studies on this path are unaffected, including canonical TMLE, stacked CV-TMLE, the other fitted ratio studies, full-refit bootstrap and derived contrasts, band t reference and default simultaneous bands. The change concerns evidence attached after fitting. No scored target, coverage indicator, draw or artifact changes.
 
-Targeted tests and documentation build pending.
+The new subtraction regression failed on the original code at bdeda566241 because it returned supported. On the branch, a custom callback stays experimental even if its fitted value and local slope match a registered target. Both means-only and full reports check the interval procedure. Matched case-control inputs below the arm floor and direct representers without an effective count retain their restrictions.
+
+- 94 focused tests passed, covering the three functions, projections and leverage, result surfaces, registered routes, evidence records, callback kinds and shared controls.
+- 545 related tests passed, covering contrasts, leverage, target support, repeated fits, bootstrap, mediation, support reasons, test tiers and the docs map.
+- 12 documentation runtime examples passed. Ruff lint and formatting, mypy, prose review and the warning-strict docs build passed.
 
 Docs-waiver: docs/technical-reference/index.md: The table identifies fitted targets and their studies. No study entry, verdict or measured target changes.
 Docs-waiver: docs/user-guide/results-assessment.md: The guide explains how to read a support reason and save a result. Neither operation changes and it promises no inherited label for a derived ratio.
