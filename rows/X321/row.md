@@ -4,7 +4,7 @@ priority: S1
 title: [Bind the sensitivity limits of the bounds and the E-value to the measured confidence level and model width](scope.md)
 status: S1 fix, free for its plan phase
 owner: none
-next: Confirm the finding, then plan (scope.md). Reuse the `levels` axis X286 adds to the evidence scope.
+next: Confirm the finding, then plan (scope.md). Reuse the `levels` axis of the evidence scope, in cleverly-tmle main since PR 1285 (X286).
 ---
 
 ## Log

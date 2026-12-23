@@ -6,13 +6,15 @@ X320, because the harm is the same: a verdict that rests on evidence from anothe
 ## Evidence
 
 A five-fold `TMLE` of a Gaussian outcome with random row weights (n = 2,500, `edge.py pointw` in
-`rows/X320/probes/`) reads placebo rung `L2` and `passed=True`. The cell behind the row, T1 of the point refuter
+`probes/`) reads placebo rung `L2` and `passed=True`. The cell behind the row, T1 of the point refuter
 calibration study, fitted no weights. `FitConfiguration.weighted` records the weights correctly on a point fit, but
 the point, band and omitted-variable rows leave the scope's `weighted` axis unset, so it covers every value. No
 statement is made about the rule's real error rate on weighted fits.
 
-The band row LJ1 has the same gap for weights and for other regimens (`rows/X320/plan-review.md`, finding 9): its scope
-names neither. X320 restricts the longitudinal rows and the E-value row for survival fits. This row owns the rest.
+The band row LJ1 has the same gap for weights and for other regimens: its scope
+names neither. X320 (cleverly-tmle PR 1285) restricted the longitudinal rows and the E-value row for survival fits. It
+exempts the band study's rows from the containment check on those axes (`_BAND_STUDY` in `check_scope_containment`), and
+this row removes the exemption. This row owns the rest.
 
 ## First step
 
