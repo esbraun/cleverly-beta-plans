@@ -2,9 +2,9 @@
 
 ## Current state
 
-The [reviewed plan](plan.md) landed in #2093. Implementation is underway. The registry matches native targets, with correction and sweep integration still to finish.
+Production, tests and docs are pushed. Plans #2091, #2093 and #2096 merged. The [implementation review](implementation-review.md) and [repeat](implementation-review-2.md) are complete. The [PR draft](pr-body.md) still needs execution results.
 
-- Plans `audit/x273` @ 9aa95c2f0ab5. Library `audit/x273` @ d970b9cd18a includes reader docs and shared registry checks. No library PR. Check library #1268 and #1271 before opening one.
-- No validation jobs launched. Shared GCP slots were full at last check. No studies or open decisions.
+- Library `audit/x273` @ 2c7ec2eab7c includes X302 via 7e728dbbc71. Plans `audit/x273` @ 962c42e3ef5a. No library PR.
+- No open decisions or studies. Waiting for GCP capacity for a single one-hour check VM. Check fleet before launching or resuming. Do not duplicate a running check.
 - Scratch: efa-orch-dec22p and efa-x273t worktrees.
-- Next, finish the leverage and sweep paths and discriminating tests. Validate on GCP with the study inputs available. Check X271 overlap before the implementation review.
+- Next, run the new derivative cases, support, arm leverage, sweep and plot checks, lint, types, prose and strict docs on GCP. Mutate the reference and procedure gates separately. Recheck docs impact, main CI and X271 overlap before opening the PR.
