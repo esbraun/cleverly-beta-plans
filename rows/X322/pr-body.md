@@ -26,20 +26,23 @@ What a user sees change:
 - `ContinuousSurvivalTMLE` keeps its refuter verdicts only with three target times and no
   restricted horizon, so the exact-event-times tutorial now prints no pass or fail.
 - The learned-rule limit averaged over splits covers `repeats=5` only, the count its cell ran.
-- A weighted fit loses every verdict except on the four `+weighted` missingness-tilt rows.
+- A weighted fit loses every verdict that rests on a simulation study, except on the four
+  `+weighted` missingness-tilt rows. The known-answer tests keep theirs.
 
 No estimate, interval or study artifact changes.
 
 ## Evidence
 
-- `test_verdict_limits.py`: 53 fits that no study covers. Each gets no verdict, with a covered
-  twin that keeps it.
-- `test_verdict_settings.py`: every study cell refitted keeps its verdict, and each changed setting
-  loses it.
+- `test_verdict_limits.py`: 53 cases outside every study, each of which gets no verdict and names
+  the difference.
+- `test_verdict_settings.py`: the cells of the refutation, limit, tilt and reassignment studies are
+  refitted and keep their verdict (the two sparse-arm cells with their inference status replaced).
+  Each setting changed on the record loses it.
 - `test_fit_record.py`: the texts of targets and settings, the unnamed cases, and why the
   path and PIT rows name no targeting setting.
 - `test_verdict_setting_homes.py`: every constructor and `fit` argument of the 13 classes is an
-  axis, a learner, or has a real fit which shows that the reading does not depend on it. A new
+  axis, a learner, or has a real fit which shows that the reading does not depend on it. Seeds,
+  resources, band settings and data columns carry a reason instead. A new
   argument fails the test until it is listed. One gap is stated there: the rows of
   the sensitivity limits do not restrict the confidence level, which row X321 closes.
 - No validation study was regenerated; none needs to be.

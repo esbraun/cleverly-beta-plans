@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: code, tests and docs written and pushed; implementation review 1 running.
+- State: implementation reviewed twice (no blocker; every finding fixed). PR 1299 waits for CI, then merges as a merge commit.
 - Branches: cleverly-tmle `claude/project-thread-dp3vk8`.
-- Open PRs: none. The draft body is `pr-body.md`.
+- Open PRs: cleverly-tmle 1299.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: fix the review's findings, then one cleverly-tmle PR (merge commit). Tell the X321 thread when it merges.
+- Next step: merge PR 1299 on green CI, tell the X321 thread, close the row.
 
 ## Log
 
@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-23: plan review 5: ready to implement; its minor and its nit are fixed in rev 5.1. Handoff written.
 - 2026-12-23: implemented plan items 1 to 12 and tests T1 to T11. The exact-event-times tutorial has two target times and a restricted horizon, so its placebo and subset checks lose their verdict: prose, callback and stored outputs follow.
 - 2026-12-23: a replicate-weight design needs no axis: its PSU groups are clusters, and no measured row covers a clustered fit (T11 holds the witness).
+- 2026-12-23: implementation reviews 1 (3 majors) and 2 (1 major, wording only), all fixed. X321 closes the level gap that `test_the_level_gap_is_open` pins, and then edits that test.
