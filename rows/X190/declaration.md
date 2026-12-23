@@ -112,10 +112,9 @@ claim about learned-score calibration or general program reliability.
   nuisance payload, both statuses deferred, blocked validation, one visible
   nuisance omission, no nuisance attention and unchanged unrelated statuses,
   attention and omissions. See the design test's negative controls.
-- Publish every iteration, pairing by index. Report cold and three-warm medians
+- Publish every iteration, pairing by index. Report the cold iteration and the median of three warm iterations
   separately, first minus fit and first divided by fit computed within iteration,
   redraw seconds, remaining wall time after subtraction, cached, deferred and
   preview time, fit counts, RSS and any residual excess even if unfavorable.
   H2 and smoke are excluded from headline timings. No extrapolation to other
   sizes, hardware, workloads or finite cache budgets.
-
