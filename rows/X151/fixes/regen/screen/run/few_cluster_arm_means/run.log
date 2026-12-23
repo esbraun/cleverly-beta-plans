@@ -12,3 +12,4 @@ run scratch: /root/.cache/cleverly/runs/few-cluster-arm-means/daa9c1ce3ec2
 removed the lock of a dead driver (pid 755) on /root/.cache/cleverly/runs/few-cluster-arm-means/daa9c1ce3ec2/_lock
 regenerating the clustered interval floor of the arm means: 3000 x n=200
 reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-arm-means/daa9c1ce3ec2
+cleverly/properties: reusing 1220279 checkpointed replicates
