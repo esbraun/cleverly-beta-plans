@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: All 47 applicable full CI jobs succeeded including Linux RSS and the property differential. Dedicated GCP suite started on the same commit. No change to the study disposition.
-- Branches: Library `audit/x218` @ adcc87b0008 pushed, includes merged X216 #1256. Plans audit/x218 via PRs.
+- State: Integrated X221 after a support table conflict. Both T21 grid constants and G41 tuner restrictions retained. Independent review of eight overlaps clear. Static, docs and install gates green.
+- Branches: Library `audit/x218` @ 8fe45cf8626 pushed, includes X216 #1256, X217 #1259, X302 #1263 #1271, X219 #1265 and X221 #1274. Plans audit/x218 via PRs.
 - Open PRs: No library PR.
-- Running jobs: Full CI 51090125212 passed. Dedicated GCP fast suite running on adcc87b0008. Laptop stopped at user request. See handoffs/X218.md. No studies.
+- Running jobs: Full CI 51218048363 at 4faad1b3ba6. Full CI 51183032440 passed at 4524f51cffe (47 applicable jobs). Dedicated four-worker GCP suite on adcc87b0008 finished with 82726 passes, 2821 skips, 11 expected failures and one policy-theorem sweep mismatch. Linux paired reduction reproduced and corrected controls passed on both paths. GCP slot awaited for same-platform check and final run. No studies.
 - Scratch: Projects/cleverly-tmle-x218 and Projects/cleverly-beta-plans-x218 worktrees and $HOME/x218-fast-temp. Full library checkout from the earlier local fast suite.
 - Open decisions: None for Eric.
-- Next step: Verify GCP fast suite and final docs impact before PR.
+- Next step: Verify the final integrated suite on dedicated GCP and full CI.
 
 ## Reproduction on e88577adc2a
 

@@ -2,9 +2,9 @@
 order: 221
 priority: S1
 title: [Protect population ATE inference when few sites respond](scope.md)
-status: S1 EFA-055 plan rev 4 reviewed clean, ready to implement
-owner: Claude thread "Fix ATE inference with few responding sites"
-next: Implement [plan rev 4](plan.md). Library PR waits for the 0.2.12 release PR and for Eric on the label question.
+status: S1 EFA-055 library change and tests pushed, study declared, docs written, reviews clear, study run next
+owner: Claude thread "Implement few-responding-sites limit"
+next: The study run ([brief](runner-brief.md)), then registration ([progress](progress.md)). Library PR waits for the 0.2.12 release PR.
 ---
 
 ## Log
@@ -14,3 +14,5 @@ next: Implement [plan rev 4](plan.md). Library PR waits for the 0.2.12 release P
 - 2026-12-22 [Plan review 1](plan-review.md): 2 blockers, 9 majors, 5 minors. All adopted in rev 2. Whether large clusters should read experimental is an open question to Eric. Work assumes no, and the library PR waits for the answer.
 - 2026-12-22 [Plan review 2](plan-review-2.md): no blocker, 4 majors, 5 minors. All adopted in rev 3.
 - 2026-12-22 [Plan review 3](plan-review-3.md): implement, 3 minors folded into rev 4. The plan phase is done.
+- 2026-12-22 Library change and tests pushed on `claude/project-thread-kjbr9u`.
+- 2026-12-22 Eric on the label question: "Keep supported, state the limit". The plan already builds that.

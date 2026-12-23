@@ -1,6 +1,6 @@
-import sys; sys.argv=["x","4000","0","1"]
+import pathlib
 import warnings; warnings.simplefilter("ignore")
-src=open("/tmp/x239/pilot2.py").read().split("n=int(sys.argv")[0]; exec(src)
+src=open(pathlib.Path(__file__).with_name("pilot.py")).read().split("n=int(sys.argv")[0]; exec(src)
 f,_=c.draw_from_seed(c.THREE_ARM,4000,5)
 r=fit(f,c.LAWS[c.THREE_ARM],None,"sat"); e=list(r.estimates.values())[0]; print(e.inference,e.support.reason)
 # request invariance of the guarded and ordinary fits, reference change, ratio() vs direct rr, contrast vs direct ate

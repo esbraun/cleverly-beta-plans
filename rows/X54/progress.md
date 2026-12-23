@@ -32,10 +32,25 @@
   5.8's deferred cells. cleverly-tmle head `42b62b94` (`--only DESIGN:SIZES` on the pilot command).
   S-l3's last pilot runner (D) ends about 00:30 UTC on 12-23.
 - **Rev 7.8**: design review 4 adopted (deferred cells: rule, resolution, record; step cells).
-- Running: the S-l2 step pilot (`pilot-l2-step-brief.md`, branches `claude/x54-l2-step-a`, `-b`) and
-  the code (`impl-l23-deferral-brief.md`, branch `claude/x54-l23-deferral`).
-- Next: read the S-l3 pilot, and its step pilot if a key misses a size law; read the step pilots with
-  the new code; declare budgets and gates; property brief.
+- **Deferral code done** (`impl-l23-deferral-brief.md`): cleverly-tmle `claude/x54-l23-deferral`,
+  head `d402d96f`, five commits on `42b62b94`, two reviews, the second ready
+  (`code-review-l23-property.md`). The S-l2 reading prices at 2,195 CPU-h without step cells.
+  The step pilots read
+  with `few_cluster_longitudinal_pilot s-l2 PILOT --step STEP --output DIR`.
+- cleverly-tmle `claude/x54-l23-code` is at `8addf6fb`, with deferral, step cells and resolution
+  (reviewed twice, `code-review-l23-property.md`).
+- **S-l2 is ready to declare** (plan rev 7.9): the step pilot is read and the budget is 2,500 CPU-h.
+- **S-l3 pilot read** (plan rev 7.10): 1,116 CPU-h expected. Its step pilot
+  (`pilot-l3-step-brief.md`, two runners, branches `claude/x54-l3-step-a`, `-b`) is the last input.
+- **S-l2 is declared** at cleverly-tmle `3d1c9e1f` (main merged; gates and sizing in
+  `tests/canonical/few_cluster_longitudinal_designs/`, recomputed by
+  `test_few_cluster_longitudinal_committed_record.py`). X187, F5 0.2.12 and X238 no longer hold the
+  runs (plan 5.6). Two property keys were smoked at the projected cost.
+- Pre-run review done (`code-review-l23-property.md`): no blocker, findings fixed. Runs, resolution and
+  record all use `3d1c9e1f`; keep the branch until the record is written.
+- Next: the S-l2 run (`property-l2-brief.md`, branches `claude/x54-l2-property-W0` to `-W27`). Read the S-l3 step pilot, declare S-l3, write its brief. After S-l2: combine
+  (`few_cluster_longitudinal_record`), refit a random sample of keys on another machine and judge them
+  with separately written code, resolution run, reruns, registration.
 - Open decisions: none.
 
 One dated entry per step, newest last.

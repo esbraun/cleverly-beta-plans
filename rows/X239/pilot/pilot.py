@@ -35,11 +35,10 @@ def one(key,n,rep):
             seen.add(nme); lo,hi=e.ci; t=truth[nme]; lg=nme.startswith(("rr","or"))
             out.append((key,nme,np.log(e.psi/t) if lg else e.psi-t,e.std_error,bool(lo<=t<=hi),e.support.label))
     return out
-if __name__!='__main__': sys.exit
 n=int(sys.argv[1]);R=int(sys.argv[2]);J=int(sys.argv[3]);t0=time.time()
 o=Parallel(J,batch_size=20)(delayed(one)(k,n,i) for k in (c.BINARY,c.THREE_ARM) for i in range(R))
 d=pd.DataFrame([x for y in o for x in y],columns=["law","name","err","se","cov","lab"])
 g=d.groupby(["law","name"]).agg(n=("err","size"),bias=("err","mean"),sd=("err","std"),se=("se","mean"),cov=("cov","mean"),sup=("lab",lambda s:(s=="supported").mean()))
 g["se_ratio"]=g.se/g.sd; print("n",n,"R",R,"wall",round(time.time()-t0,1)); print(g.round(4).to_string())
 
-d.to_csv('/tmp/x239/pilot2_%d.csv'%n,index=False)
+d.to_csv(sys.argv[4],index=False)  # N R JOBS OUT.csv
