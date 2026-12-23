@@ -1,0 +1,15 @@
+clus-byrow-J100-d20                d=20   m_K=    982 d/m=0.020 | lev cover=0.952 SE/SD=1.009 bias/SD=+0.04 | ate cover=0.930 SE/SD=0.972 bias/SD=+0.02 | R=1000 fail=0 row=None 25s
+clus-byrow-J50-d10                 d=10   m_K=    488 d/m=0.020 | lev cover=0.938 SE/SD=0.973 bias/SD=-0.01 | ate cover=0.939 SE/SD=0.976 bias/SD=-0.01 | R=1000 fail=0 row=None 40s
+clus-whole-J400-d2                 d=2    m_K=   1880 d/m=0.001 | lev cover=0.944 SE/SD=0.975 bias/SD=-0.04 | ate cover=0.927 SE/SD=0.968 bias/SD=-0.03 | R=1000 fail=0 row=None 64s
+clus-whole-J200-d2                 d=2    m_K=    922 d/m=0.002 | lev cover=0.945 SE/SD=0.999 bias/SD=-0.04 | ate cover=0.945 SE/SD=0.969 bias/SD=-0.03 | R=1000 fail=0 row=None 81s
+clus-whole-J200-d8                 d=8    m_K=    922 d/m=0.009 | lev cover=0.914 SE/SD=0.889 bias/SD=+0.01 | ate cover=0.891 SE/SD=0.839 bias/SD=+0.03 | R=1000 fail=0 row=None 100s
+sdr-conf-K2-r0.02                  d=10   m_K=    506 d/m=0.020 | lev cover=0.942 SE/SD=0.988 bias/SD=-0.01 | ate cover=0.936 SE/SD=0.967 bias/SD=+0.00 | R=1000 fail=0 row=None 12s
+sdr-conf-K2-r0.1                   d=50   m_K=    505 d/m=0.099 | lev cover=0.919 SE/SD=0.919 bias/SD=+0.01 | ate cover=0.925 SE/SD=0.925 bias/SD=-0.02 | R=1000 fail=0 row=None 41s
+sdr-conf-K3-r0.02                  d=10   m_K=    540 d/m=0.019 | lev cover=0.928 SE/SD=0.942 bias/SD=-0.04 | ate cover=0.943 SE/SD=0.964 bias/SD=-0.05 | R=930 fail=70 row=None 69s
+sdr-conf-K3-r0.1                   d=50   m_K=    539 d/m=0.093 | lev cover=0.919 SE/SD=0.915 bias/SD=-0.06 | ate cover=0.933 SE/SD=0.943 bias/SD=-0.06 | R=905 fail=95 row=None 138s
+ltmle-surv-held-r0.02              d=11   m_K=    563 d/m=0.020 | lev cover=0.948 SE/SD=0.999 bias/SD=-0.01 | ate cover=0.942 SE/SD=0.997 bias/SD=-0.04 | R=1000 fail=0 row=G14.continuous_time 20s
+ltmle-surv-held-r0.1               d=54   m_K=    564 d/m=0.096 | lev cover=0.951 SE/SD=0.963 bias/SD=+0.08 | ate cover=0.955 SE/SD=0.983 bias/SD=+0.07 | R=1000 fail=0 row=G14.continuous_time 70s
+sdr-surv-held-r0.02                d=11   m_K=    563 d/m=0.020 | lev cover=0.946 SE/SD=0.989 bias/SD=+0.06 | ate cover=0.952 SE/SD=1.023 bias/SD=+0.02 | R=1000 fail=0 row=None 87s
+sdr-surv-held-r0.1                 d=54   m_K=    564 d/m=0.096 | lev cover=0.942 SE/SD=0.948 bias/SD=+0.02 | ate cover=0.945 SE/SD=0.952 bias/SD=+0.02 | R=1000 fail=0 row=None 137s
+hazard-surv-held-r0.02             d=22   m_K=   1200 d/m=0.018 | lev cover=0.951 SE/SD=0.991 bias/SD=+0.02 | ate cover=0.951 SE/SD=1.004 bias/SD=+0.02 | R=1000 fail=0 row=None 168s
+hazard-surv-held-r0.1              d=110  m_K=   1201 d/m=0.092 | lev cover=0.938 SE/SD=0.951 bias/SD=-0.02 | ate cover=0.914 SE/SD=0.866 bias/SD=-0.09 | R=1000 fail=0 row=None 336s

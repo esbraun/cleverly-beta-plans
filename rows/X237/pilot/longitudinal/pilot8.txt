@@ -13,3 +13,4 @@ tv-K3-r0.05                        d=25   m_K=    487 d/m=0.051 | lev cover=0.95
 base-K3-r0.1                       d=50   m_K=    487 d/m=0.103 | lev cover=0.921 SE/SD=0.913 bias/SD=-0.06 | ate cover=0.909 SE/SD=0.881 bias/SD=-0.06 | R=1500 fail=0 row=None 759s
 tv-K3-r0.1                         d=50   m_K=    487 d/m=0.103 | lev cover=0.929 SE/SD=0.927 bias/SD=+0.00 | ate cover=0.929 SE/SD=0.943 bias/SD=-0.04 | R=1500 fail=0 row=None 876s
 base-K3-r0.2                       d=100  m_K=    488 d/m=0.205 | lev cover=0.893 SE/SD=0.829 bias/SD=-0.19 | ate cover=0.873 SE/SD=0.809 bias/SD=-0.21 | R=1500 fail=0 row=None 1189s
+tv-K3-r0.2                         d=100  m_K=    488 d/m=0.205 | lev cover=0.910 SE/SD=0.872 bias/SD=-0.13 | ate cover=0.901 SE/SD=0.849 bias/SD=-0.15 | R=1500 fail=0 row=None 1307s
