@@ -1,6 +1,6 @@
 # X286 plan: limit missingness tilt validation to the measured shifts and level
 
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
 
 Code is cited at cleverly-tmle main `8777b6397e22`. Finding: [scope.md](scope.md) (EFA-103).
 
@@ -24,16 +24,16 @@ Cause: `missingness_tilt` resolves one reading per estimand (`sensitivity/missin
 
 ## 1. Scope
 
-**Ships.** One reading per (estimand, nonzero gamma) at the fit's confidence level. A tilted interval is
-licensed only when the fit is covered as today, gamma lies in [-1, 2], and the level is 95%. Everything
-else keeps its numbers and reads descriptive, by name, in the short and full summary, the figure's notes
-and the combined report's tipping row.
+**Ships.** One reading per (estimand, nonzero gamma) at the fit's confidence level, on a fit the rows
+cover today. Everything not licensed keeps its numbers and reads descriptive, by name, in the short and
+full summary, the figure's notes and the combined report's tipping row.
 
 | request | reading |
 | --- | --- |
 | gamma = 0 | none: the row is the fit's own estimate, and its support label applies |
-| -1, 1, 2 at 95% | licensed (measured) |
-| other nonzero gamma in (-1, 2) at 95% | licensed by interpolation (section 2) |
+| -1, 1, 2 at 95% | licensed: the study measured these intervals themselves |
+| another nonzero gamma in (-1, 2) at 95%, the estimate's label `supported` | licensed by interpolation (section 2) |
+| the same gamma, the estimate's label not `supported` | descriptive |
 | below -1 or above 2, so -2 and -1.5 of the default grid | descriptive |
 | any nonzero gamma at another level | descriptive |
 | any `arm_gamma`, equal multipliers included | descriptive, as today (`+arm_direction` has no row) |
@@ -44,32 +44,47 @@ and the combined report's tipping row.
 - The status column in exports is X282's. This row gives X282 the per-row reading to export, and
   records that in X282's scope.
 - The level fault in the sibling instruments (`msm_bound_limit`, `ovb_limit`, `evalue_limit`), which also
-  resolve without the level. It is a confirmed defect outside this row's cells, so it takes its own row
-  (section 8). It is not folded in because the studies measured different levels: the learned-rule
-  `ovb_limit` cells read each one-sided limit at 0.975 (`_learned_rule_ovb_limits_law.py:123-125`) while
-  the package default is 0.95, so binding them changes licensed output at default settings and needs its
-  own decision.
+  resolve without the level. TRACKER.md, "Fixes first", sends a defect found outside a row's own cells to
+  the fix table at the rank its harm sets, so it has its own row, X321. The
+  learned-rule `ovb_limit` cells read each one-sided limit at 0.975
+  (`_learned_rule_ovb_limits_law.py:126`, `:1107`) while the package default is 0.95, so binding them
+  changes licensed output at default settings and needs its own decision. The `msm_bound_limit` study
+  used the 95% default.
 
 ## 2. Theory
 
 The estimand, influence curve and estimator do not change. The linear-remainder check is unaffected:
 no interval is added, and no reduced regression on an estimated index is involved.
 
-**Why the range between the cells is licensed.** At each fixed gamma the targeted tilt solves the
+**Why values between the cells can be licensed.** At each fixed gamma the targeted tilt solves the
 efficient influence curve of its own functional, so the interval is pointwise valid under the row's
-nuisance conditions at every gamma. That argument holds outside the range too, so it cannot choose the
-range. What the range needs is evidence that the finite-sample approximation is no worse between the
-cells than at them. On the study law this is computable without simulation. The influence curve is
-analytic in gamma, and `probes/drivers.py` enumerates its skewness and excess kurtosis exactly, for all
-seven targets, unweighted and weighted, on a grid of 0.05 over [-1, 2]:
+nuisance conditions. The curve, the update and the interval are smooth in gamma, and cells measured both
+ends and one interior value. No registered cell measured another interior value. Two probes looked for a
+reason to doubt them and found none:
 
-- the excess kurtosis never exceeds its largest value at -1, 1 and 2;
-- the absolute skewness exceeds that value for two targets only, by under 5%: `att` (0.611 at 0.05
+- *Shape of the influence curve* (`probes/drivers.py`, exact on the study law, all seven targets, both
+  weightings, steps of 0.05). Inside the range the excess kurtosis never exceeds its largest value at -1,
+  1 and 2. The absolute skewness exceeds it for two unweighted targets, slightly: `att` (0.611 at 0.05
   against 0.585) and `par` (0.582 at 0.55 against 0.571).
+- *Coverage and SE ratio on paired draws* (`probes/paired.py`, output in `probes/paired.txt`). The shape
+  check cannot see the nuisance remainder, the estimated standard error or the solver, so this probe
+  refits: `in_sample` and `natural_course` (1,500 fits each, n = 1,000), `cross_fit` (900, n = 1,000) and
+  `weighted` (900, n = 4,000), each read at -1, -0.5, -0.25, 0.25, 0.5, 1, 1.5 and 2 off the same fit.
+  Across the 18 scenario and target pairs, no interior coverage falls more than 0.002 below the lowest
+  of the pair's three cells or rises more than 0.008 above the highest, and no interior SE ratio leaves
+  their range by more than 0.001. `cv_evaluation` was not probed.
 
-So the measured cells hold the worst cases of the range, including the values next to zero, where the
-interval tends to the fit's own. This mirrors the marginal bounds, whose row covers the values between
-its two anchors (`validation-methods.md`, "Confidence limits").
+Both use the study's one law. They support the interpolation and are not registered evidence, and the
+row's sentence says that the interior was not measured. This is the rule the marginal bounds follow
+between their two anchors (`validation-methods.md`, "Confidence limits").
+
+**Why the interior also needs a supported estimate.** As gamma tends to zero the tilted interval tends to
+the fit's own. The study has no cell at zero, so that interval's evidence is the estimate's support
+label. The label can withhold support: the study's five-target `in_sample` and `cross_fit` fits read
+`experimental`, and `natural_course` reads `supported`. A tilt at 0.05 must not read better than the row
+at zero beside it, which is the conflict `cap_by_estimate` settles for the learned-rule bounds. The rule
+applies to the whole unmeasured interior, because no cell says how far from zero the zero row stops
+mattering. The measured gammas keep their licence, which rests on their own cells.
 
 **Why nothing outside it is licensed.** Above 2 the same quantities grow fast: the ATE's excess kurtosis
 is 8.9 at 2, 42 at 3 and 1,332 at 5. Below -1 they move little on this law (`ey0` 12.6 at -1, 13.3 at
@@ -86,59 +101,72 @@ which depends on the shape of the studentized estimate at other quantiles. The i
 - `FitConfiguration`: add `tilt: float | None = None` (the nonzero gamma of the interval that asks) and
   `level: float | None = None` (its confidence level). `None` where the question is about neither, as
   `strength` does (`:297`).
-- `CalibrationScope`: add `tilt_range: tuple[float, float] | None = None` and
-  `levels: frozenset[float] | None = None` (in the `_frozen` list). On a restricted axis, `None` in the
-  fit is outside. The range is signed and closed.
+- `CalibrationScope`: add `tilts: frozenset[float] | None = None`, the measured gammas, and
+  `levels: frozenset[float] | None = None` (both in the `_frozen` list). The scope covers the closed,
+  signed range from the smallest to the largest measured tilt. On a restricted axis, `None` in the fit is
+  outside.
 - Rounding: a value that differs from a range end or a level by rounding only counts as equal
   (absolute 1e-9). `1 - 0.05` and a `linspace` end must match.
 - Mirror both axes in `mismatches`, `plain_mismatches` (same order), `describe`, `plain_scope` and the
   docstrings. Print gammas and levels with `distinct_texts`, so that 2.0000001 never prints as "2
   (above 2)".
-- `_tilt_rows`: `tilt_range=(min(_TILT_GAMMAS), max(_TILT_GAMMAS))`, `levels=frozenset({0.95})`. The
+- `cap_between_cells(reading, support, gamma)`, beside `cap_by_estimate`: a licensed reading at a gamma
+  that is not one of its row's `tilts` becomes `L0`, unlicensed, with its own sentence and plain text,
+  unless the estimate's label is `supported`. A label that cannot be read counts as not supported.
+- `_tilt_rows`: `tilts=frozenset(_TILT_GAMMAS)`, `levels=frozenset({0.95})`. The
   sentence keeps the three measured values and adds that the values between them rest on the pointwise
-  theory and the exact shape check, not on a measurement, and that a gamma outside -1 to 2 or another
-  level is not covered. `_TILT_THEORY` says the same.
+  theory, were not measured, and are covered only when the estimate itself is supported, and that a gamma
+  outside -1 to 2 or another level is not covered. `_TILT_THEORY` says the same.
 
 **`src/cleverly/sensitivity/missingness.py`**
 - Replace `_tilt_reading` by a function that builds the rule and the fit configuration once per target
-  and resolves once per distinct nonzero gamma, with `replace(fit, tilt=gamma, level=level)`. The level
+  and resolves once per distinct nonzero gamma, with `replace(fit, tilt=gamma, level=level)`, then applies
+  `cap_between_cells`. The level
   is `1 - result.config.alpha_sig`, the one source `_tilt_targeting.py:624` builds the limits from.
 - `missingness_tilt` passes one reading per (estimand, nonzero gamma), in row order.
-- `tipping_interval_reading(result, estimand, gamma, *, directed=False)`: the reading of the limit at
-  `gamma`; `None` at zero, where the limit is the fit's own.
+- `tipping_interval_reading(result, estimand, tipping, search, *, directed=False)` answers for the span of
+  gammas the returned claim covers. `tipping_gamma` returns the crossing nearest zero on either side, so a
+  crossing `g` also claims that no limit crosses nearer zero: its span is
+  `[max(lower, -|g|), min(upper, |g|)]`. No crossing (`None`) claims the whole search, `[lower, upper]`.
+  The reading is the first unlicensed one among the nonzero ends of the span and one unmeasured interior
+  gamma, and a licensed one when all three are. That is enough because the covered set is an interval and
+  the cap treats every unmeasured gamma alike. A returned zero gives `None`: it reads the fit's own
+  interval only.
 
 **`src/cleverly/sensitivity/_objects.py`, `MissingnessTilt`**
 - `readings`: tuple of `(estimand, gamma, Resolution)`.
 - `descriptive`: the `(estimand, gamma)` pairs whose interval no study licenses, in row order. It stays
   empty exactly when every tilted interval is licensed, so `if tilt.descriptive:` keeps its meaning.
-- `studied_gammas`: `(estimand, (low, high))` pairs for the estimands whose fit and level a row covers,
-  read from the registry as `MarginalSensitivityBounds.studied_gamma` is
-  (`sensitivity/marginal.py:1665-1677`). The summary uses it to tell "this gamma" from "this fit".
+- `studied`: per estimand whose fit a row covers apart from tilt and level, the row's measured gammas and
+  levels and whether the estimate is supported; nothing for the other estimands. It is computed when the
+  tilt is built, by asking the row's scope with the fit's tilt and level set to covered values, because
+  the summary holds the object and not the result. The summary derives each cause from it.
 - No compatibility code for old objects (CLAUDE.md, Compatibility).
 
-**`src/cleverly/sensitivity/_summaries.py`, `tilt_summary`** (`:1398-1413`). Each descriptive estimand
-gets the first cause that applies, and estimands with the same cause and gammas share one note:
-1. the fit or estimand is outside every row: today's `limits_descriptive` text, unchanged, so the
-   notebooks' output does not move;
-2. the level: a new `limits_descriptive_level` warning that names the requested level and says the study
-   of this kind of fit measured 95% intervals only;
-3. gamma: a new `tilt_descriptive_gamma` warning that lists the descriptive gammas and says the study
-   measured gamma -1, 1 and 2 and covers the values between them.
+**`src/cleverly/sensitivity/_summaries.py`, `tilt_summary`** (`:1398-1413`). The causes of a descriptive
+interval, from `studied`:
+1. *Fit or estimand* outside every row (absent from `studied`): today's `limits_descriptive` text,
+   unchanged, and no other cause, so the notebooks' output does not move.
+2. *Level*: a new `limits_descriptive_level` warning that names the requested level and says the study of
+   this kind of fit measured 95% intervals only.
+3. *Gamma outside the range*: a new `tilt_descriptive_gamma` warning that lists the gammas and says the
+   study measured gamma -1, 1 and 2 only.
+4. *Between the cells with an estimate that is not supported*: a new `tilt_descriptive_between` warning
+   that lists the gammas and says why.
 
-To separate 1 from 2, resolve the rule once at a covered gamma and level; do not parse sentences. Full
+Causes 2 and 3 both print when both apply, so 80% at gamma 5 does not suggest that 95% would license it.
+Cause 4 prints at the studied level only. Estimands with the same cause and gammas share one note. Full
 detail prints each distinct evidence sentence once per estimand, with the gammas it applies to. The new
 codes and texts join `_summary/vocabulary.py` beside `limits_descriptive_gamma` (`:4501`, `:4868`).
 
-**`src/cleverly/plotting/_sensitivity.py`.** The figure copies the summary's warnings (`:67-72`, `:500`),
-so it carries the new notes without a code change. Its note must be about the estimand it draws: a
-warning about other estimands only is left out.
+**`src/cleverly/plotting/_sensitivity.py`.** `_warnings(tilt)` (`:67-72`, used at `:500`) copies every
+warning of the summary. For a tilt, build the warnings for the drawn estimand only, from the same helper
+the summary uses, so a note about another estimand does not appear.
 
-**`src/cleverly/assessment.py`, `_tipping_item`** (`:6024-6052`), with `use_ci=True`:
-- a crossing: read the limit at the returned gamma. The search runs outward from zero, so a crossing
-  inside [-1, 2] rests on licensed limits only;
-- no crossing: the claim reads limits over the whole search, so read both ends and say that the limits
-  outside gamma -1 to 2 are descriptive when either end is;
-- a returned zero is the fit's own interval and adds nothing.
+**`src/cleverly/assessment.py`, `_tipping_item`** (`:6024-6052`), with `use_ci=True`: pass the result
+(`None` included) and the search to `tipping_interval_reading`, and append the qualification when it is not
+licensed. A fit outside every row keeps today's text. Otherwise the text says that the search read limits
+the study does not cover, and gives the cause.
 `_missingness_item` states point movements and no limit, so it does not change.
 
 ## 4. Tests
@@ -152,26 +180,44 @@ In `tests/unit/test_missingness_tilt_interval_registry.py`, on the module's cach
    95% (the weighted scenario at n = 4,000, as today).
 3. **Sign and boundary witnesses.** -1 and 2 licensed; -1.001 and 2.001 not; -2 not although +2 is, which
    fails an absolute-value cutoff; ends built with `linspace` and a level built as `1 - alpha` licensed.
-4. **Mutation controls.** Dropping `tilt_range`, dropping `levels`, or replacing the range by its
-   absolute value each makes a named assertion of 1 or 3 fail.
-5. **Containment.** The registered range equals the smallest and largest `study.GAMMAS`, the level equals
-   one minus the manifest's `margins.alpha`, and every rule cites passing cells at both ends.
-6. **Interpolation witness.** Put the exact shape calculation of `probes/drivers.py` in the test. Assert
-   that inside the range the excess kurtosis stays at or below the anchors' maximum and the absolute
-   skewness within 5% of it, for every target and both weightings. Control: at gamma 5 the
-   unweighted ATE exceeds the anchors tenfold. Check the enumerated SD against `law.efficiency_sd`.
-7. **Numbers unchanged.** `to_frame()` equals the frame the same calls give with the registry emptied.
+4. **Between the cells.** On `in_sample` (label `experimental`) 0.05, 0.5 and 1.5 are descriptive while -1,
+   1 and 2 are licensed. On `natural_course` (label `supported`) all six are licensed. Assert the two
+   labels first, so a change of labels fails here by name.
+5. **Mutation controls.** Dropping `tilts`, dropping `levels`, replacing the range by its absolute value,
+   or removing the cap each makes a named assertion of 1, 3 or 4 fail.
+6. **Containment.** The registered tilts equal `study.GAMMAS`, the level equals one minus the manifest's
+   `margins.alpha`, and every rule cites passing cells at each registered tilt.
+7. **Shape witness.** Put the exact calculation of `probes/drivers.py` in the test. Inside the range the
+   excess kurtosis stays at or below the anchors' maximum for every target and both weightings, and the
+   skewness exceeds it only for unweighted `att` and `par`, whose excess is pinned at its computed value.
+   Control: at gamma 5 the unweighted ATE's kurtosis exceeds the anchors' tenfold. Check the enumerated
+   SD against `law.efficiency_sd`.
+8. **Numbers unchanged.** Estimates, standard errors and limits of `ate` and `rr` at -2, 1 and 5 equal
+   values recorded on main before the change, within a rounding tolerance, and `to_frame()` has the same
+   columns.
+9. **Other instruments untouched.** Every row of another instrument has `tilts` and `levels` equal to
+   `None`.
+
+Existing tests that must change, and how:
+- `test_missingness_tilt_interval_registry.py:115-116`: build the base fit with `tilt=1.0, level=0.95`, so
+  that the positive control holds and each negative fails on its own axis; add a tilt and a level change
+  to the list. Its other `descriptive` assertions become pairs.
+- `test_check_summaries.py:240` and `:297`: add both axes to `AXIS_WORDS`, and a case that reaches them.
+- `tutorial_semantics/survey_nonresponse.py:360`: `descriptive` becomes pairs.
+- `test_missingness_tilt_inference_design.py:346-371`: the readings carry gamma.
 
 Elsewhere:
-- `test_missingness_tilt_targeted.py:632`: the tipping reading at a gamma inside and outside the range, a
-  `None` result, a zero result, and the point search as control.
-- `test_missingness_tilt_inference_design.py:346-371`: the readings now carry gamma.
-- `test_sensitivity_summaries.py`: each new note's code and text; one summary with two estimands of
-  different causes; short and full detail; the full detail prints a sentence once.
-- Figure notes for a gamma cause, a level cause, a covered grid (empty), and a figure of a covered
+- `test_missingness_tilt_targeted.py:632`, the tipping reading on a supported fit: 0.5 and -0.9 licensed
+  with `search=(-8, 8)`; 1.5 qualified there and licensed with `search=(0, 8)`, the control that fails if
+  only the crossing is read; -1.5 and 3 qualified; no crossing licensed over (-1, 2) and qualified over
+  the default search; zero silent; a directed search qualified. On an `experimental` fit 0.5 is
+  qualified. The point search stays the control without a reading.
+- `test_sensitivity_summaries.py`: each new note's code and text; 80% at 1, 80% at 5, 95% at 5, 95% at 0.5
+  on both labels, and a continuous outcome at 80%; two estimands of different causes; short and full
+  detail; the full detail prints a sentence once.
+- Figure notes for a gamma cause, a level cause, a covered grid (empty), an unmeasured gamma beside an `experimental` label, and a figure of a covered
   estimand beside an uncovered one (no note).
 - Save and load a result and pickle the tilt: readings and `descriptive` survive.
-- Every other registry test must pass unedited, which shows that the new axes bind no other row.
 
 ## 5. Studies
 
@@ -193,39 +239,46 @@ change.
 ## 7. Docs
 
 - `docs/technical-reference/validation-methods.md`, "Targeted missingness tilt": the range, the
-  interpolation argument with its figures, the level, and the per-row reading.
+  interpolation argument with its limits, the supported-estimate rule, the level, and the per-row reading.
+  "Missingness tilt and tipping gamma" (`:3791`): which searches `use_ci=True` reads as licensed.
 - `docs/technical-reference/method-evidence/missingness-tilt.md`: "Result" and "Limitations" (prose
   only; the generated tables stay).
 - `docs/user-guide/sensitivity.md`, "When outcomes are missing": the study covers 95% intervals for gamma
-  from -1 to 2, and the default grid's -2 and -1.5 read descriptive.
-- Docstrings of `missingness_tilt`, `tipping_gamma`, `MissingnessTilt` and the module.
+  from -1 to 2, the values it did not measure need a supported estimate, and the default grid's -2 and
+  -1.5 read descriptive.
+- Docstrings of `missingness_tilt`, `tipping_gamma`, `MissingnessTilt` and the module. The one at
+  `missingness.py:520-530` says that every parameter reports `plugin_` columns off zero, which is already
+  false for the targeted intervals: correct it.
+- If `_tilt_reading` is renamed, update `missingness-tilt.md:16`,
+  `tests/studies/missingness_tilt_inference.py:16` and `test_missingness_tilt_inference_design.py:346`.
 - Example notebooks use `arm_gamma` throughout, so their output should not move. Confirm it by running
   the tilt cells of `plots`, `population-impact` and `survey-nonresponse`.
 - Then `python -m tests.docs_impact`, for whatever else it lists. No roadmap edit: X286 has no entry.
 
 ## 8. Order of work and overlap
 
-1. Registry axes and rows, with tests 3 to 6. 2. `missingness.py` and the object. 3. Summary, vocabulary,
-   figure and assessment. 4. Docs. One cleverly-tmle PR.
+1. Registry axes, cap and rows, with tests 3 to 7 and 9. 2. `missingness.py` and the object. 3. Summary,
+   vocabulary, figure and assessment. 4. Docs. One cleverly-tmle PR.
 
 Open PRs, checked file by file on 2026-12-23. None touches `missingness.py`, `_objects.py`'s tilt or
 `_interpretation.py`, so X286 waits for none:
 
 | PR | shared file | effect |
 | --- | --- | --- |
-| 1269 (X238) | `_summaries.py` (E-value), `plotting/_sensitivity.py` (weight-cap curve), `assessment.py`, `vocabulary.py`, `sensitivity.md` | other functions; textual merge |
-| 1273 (X239) | none | support labels of point fits only |
+| 1269 (X238) | `_summaries.py` (E-value), `plotting/_sensitivity.py` (weight-cap curve), `assessment.py`, `vocabulary.py`, `sensitivity.md`, `validation-methods.md` | other functions and sections; textual merge |
+| 1273 (X239) | none | moves support labels of point fits, which the cap reads; test 4 asserts the labels it relies on |
+| 1267 | `validation-methods.md` | textual merge |
+| 1275, 1276, 1278 | none of the source files here | none |
 | 1277 | `vocabulary.py`, `assessment.py` | other entries; textual merge |
 | 1279 | `_tilt_targeting.py` | clustered variance of the tilt. A clustered tilt reads descriptive before and after |
 
-Plans work with this row: open a row for the sibling level fault ("Bind the sensitivity limits of the
-bounds and the E-value to the measured confidence level", S1 fix, free), and add to X282's scope that
-the export reads `MissingnessTilt.readings` per (estimand, gamma).
+Plans work, done with this revision: X321 holds the sibling level fault, and X282's scope says that the
+export reads `MissingnessTilt.readings` per (estimand, gamma).
 
 ## 9. Open questions
 
-1. *License only the three measured gammas?* Recommended no: the exact shape check supports the values
-   between them, and the marginal bounds follow the same rule.
+1. *License only the three measured gammas?* No, by the review: section 2 justifies the values between
+   them on a supported estimate.
 2. *Measure -2 and -1.5, so the whole default grid is licensed?* Recommended not here. It is new
    evidence, not part of correcting the claim, and a study can add it later without changing this code.
 3. *License other levels from the study's committed draws?* Recommended no. Choosing cells after the data
