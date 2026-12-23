@@ -20,3 +20,8 @@ Trace sensitivity/missingness.py:576–601,815–836 through sensitivity/_object
 
 - Preserve the interpretation per estimand and tilt through supported frame backends and save/load. Distinguish the original interval, descriptive targeted intervals, eligible targeted intervals and diagnostic spreads.
 - Test the 2 vs 1 contrast after another contrast, both tilt directions and zero. Include measured and fallback controls. Verify that export leaves all numerical fields unchanged.
+
+## After X286
+
+X286 makes `MissingnessTilt.readings` hold one reading per (estimand, nonzero gamma). Export the status
+from it, row by row, instead of one status per estimand.

@@ -1,0 +1,12 @@
+---
+order: 269.5
+priority: S1
+title: [Bind the sensitivity limits of the bounds and the E-value to the measured confidence level](scope.md)
+status: S1 fix, free for its plan phase
+owner: none
+next: Confirm the finding, then plan (scope.md). Reuse the `levels` axis X286 adds to the evidence scope.
+---
+
+## Log
+
+- 2026-12-23: X321 opened, found by the X286 plan.
