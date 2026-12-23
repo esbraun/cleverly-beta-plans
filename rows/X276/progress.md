@@ -4,9 +4,9 @@
 
 - State: plan rev 4 is implemented on cleverly-tmle `claude/project-thread-kffe3v`: code, tests
   and docs. No study runs.
-- Next step: implementation review ([review](implementation-review.md)), remediation, then open
-  the PR with [pr-body.md](pr-body.md).
-- Open PRs: none. Running jobs: none. Open decisions: none.
+- Implementation review done, 3 minors fixed ([review](implementation-review.md)).
+- Open PR: cleverly-tmle #1281, branch `claude/project-thread-kffe3v` @ b727ab179. Running jobs: none. Open decisions: none.
+- Next step: merge #1281 once every CI job is green, then close the row.
 
 ## Log
 

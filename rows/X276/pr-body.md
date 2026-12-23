@@ -18,8 +18,8 @@ _Requested by **Eric** · [project thread](https://claude.ai/code/project/chan_0
   others read supported on `G51.declared`, a study in which the correction is zero. Its key now
   names each estimated visit (`estimated_censoring@t`), so no row matches.
 - **Refusal and notes.** A refitted variance on an empty guard gets a refusal that is true of it
-  (`EMPTY_GUARD_VARIANCE_REFUSAL`). The weight-calibration and learner-assessment notes about the
-  correction print only where it ran. The path-calibration readings name the empty guard `LTMLE`.
+  (`EMPTY_GUARD_VARIANCE_REFUSAL`). The learner-assessment note about the correction prints
+  only where it ran, and the weight-calibration note only where it moved a mechanism. The path-calibration readings name the empty guard `LTMLE`.
 
 No estimate, influence curve or plug-in standard error changes.
 
@@ -30,7 +30,7 @@ panels: key, estimates, curves, statuses, intervals and support records. The cor
 same draws keeps its own row and moves an estimate by more than 1e-4, so the comparison separates
 two algorithms. Five mutation controls restore each replaced constant and show the check that fails.
 
-The new module and 22 related modules pass: 7,712 tests.
+The new module and 23 related modules pass: 7,713 tests.
 
 Studies: none applies. No registered study fits an empty guard, and the two configurations of
 `survival-dr-tmle` declare every mechanism or none, so no study key gains the new qualifier. It is
@@ -52,7 +52,7 @@ status, boundary supplement, support key), `inference.md` (both statuses), `scop
 Docs-waiver: docs/development/pull-requests.md: the change only adds one module name to a tier list
 Docs-waiver: docs/development/testing-strategy.md: the change only adds one module name to a tier list
 Docs-waiver: docs/technical-reference/index.md: its survival row describes the corrected estimator and its study, and neither changes
-Docs-waiver: docs/user-guide/assessment.md: it does not describe the survival correction note, which now prints only where the correction ran
+Docs-waiver: docs/user-guide/assessment.md: it does not describe the survival correction note, which now prints only where the correction moved a mechanism
 Docs-waiver: docs/user-guide/longitudinal-estimators.md: LTMLE is unchanged and the page does not describe an empty survival guard
 Docs-waiver: docs/user-guide/longitudinal-plans.md: only a docstring of the longitudinal estimator changed, and no plan behaves differently
 Docs-waiver: docs/user-guide/longitudinal.md: it names SurvivalDRTMLE only for its memory guard, which does not change
