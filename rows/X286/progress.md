@@ -7,7 +7,9 @@
 - Open PRs: cleverly-tmle 1282, body in [pr-body.md](pr-body.md).
 - Running jobs: CI on that PR.
 - Open decisions: none.
-- Next step: merge the PR once every job is green, then close the row. X321 waits for the merge.
+- Next step: hold the merge until cleverly-tmle 1281 has merged (merge queue: 1273, 1269, 1277, 1279,
+  1280, 1281, then this PR). Then merge main in, push once if that is needed, merge when every job is
+  green, and close the row. Do not push only to catch up with main before that. X321 waits for the merge.
 
 Read plan.md alone. The reviews explain why a rule is as it is; their remediation tables point to it.
 `probes/repro.py` shows the fault on main and should show it gone afterwards.
