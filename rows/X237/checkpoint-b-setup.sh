@@ -15,7 +15,7 @@ mkdir -p $W/ckpt/x237b
 touch /tmp/x237b-ckpt.now
 cd \$R
 if [ -e \$L ]; then NEWER="-newer \$L"; else NEWER=""; fi
-find in-sample-design-width-longitudinal -type f ! -name '*.partial' ! -name '*.tmp' \$NEWER -print0 > /tmp/x237b-ckpt.list
+find in-sample-design-width-longitudinal -type f ! -name '*.partial' ! -name '*.tmp' ! -name '*.started' \$NEWER -print0 > /tmp/x237b-ckpt.list
 [ -s /tmp/x237b-ckpt.list ] || exit 0
 tar --null -T /tmp/x237b-ckpt.list -cf - | split -b 45M - $W/ckpt/x237b/\$N.tar.
 cp /tmp/x237b-freeze.txt $W/ckpt/x237b/freeze.txt
