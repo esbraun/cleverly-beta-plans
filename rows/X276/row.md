@@ -2,9 +2,9 @@
 order: 259
 priority: S1
 title: [Match survival guard evidence to the fitted engine](scope.md)
-status: S1 EFA-093 implemented and reviewed; cleverly-tmle PR [#1281](https://github.com/esbraun/cleverly-tmle/pull/1281) merges inside the batch PR of 1273, 1277, 1279, 1280, 1281 and 1282
+status: delivered; cleverly-tmle PR #1281 merged inside batch PR #1285 as 6a08da3d
 owner: cloud thread (implementation)
-next: Close the row once the batch PR has merged.
+next: none
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: Close the row once the batch PR has merged.
 - 2026-12-23: claimed by the implementation thread.
 - 2026-12-23: implementation review found 3 minors and no blocker or major, all fixed; PR #1281 opened.
 - 2026-12-23: handed to the batch PR at `claude/project-thread-kffe3v` @ b727ab179; its own CI run was cancelled part way with no failure.
+- 2026-12-23: PR #1281 merged inside batch PR #1285 (6a08da3d). Its test modules pass on that commit.
