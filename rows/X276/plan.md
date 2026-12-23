@@ -1,5 +1,5 @@
 # X276 Match survival guard evidence to the fitted engine
-Rev 2, 2026-12-23
+Rev 3, 2026-12-23
 
 Library anchors are at cleverly-tmle `8777b639` (main on 2026-12-23), under `src/cleverly/` unless a
 path says otherwise. "Native" is `LTMLE(survival_model="hazard")`, "empty" is
@@ -138,8 +138,10 @@ def _boundary_reach(self, data, plans, **flags) -> str | None:
 - `_settings_refusal` (`drift.py:1799`) gains, for an empty guard with `cluster_variance="jackknife"` or
   `replicate_variance="refit"`, an `API_REDIRECTION` record `EMPTY_GUARD_VARIANCE_REFUSAL`:
   "SurvivalDRTMLE with guard=() is hazard LTMLE, and this class takes no refitted variance.", with
-  the alternative "Fit LTMLE(survival_model='hazard'), which takes both settings." Any other value of
-  the two settings still reaches the base `ValueError`.
+  the alternative "Fit LTMLE(survival_model='hazard'), which takes
+  cluster_variance='jackknife', or replicate_variance='refit' with n_folds=1." It applies when exactly
+  one of the two is set, after the present checks. Both together, and any invalid value, keep the
+  base error.
 - `_truncation_mode`'s base docstring (`estimator.py:10872`) names `SurvivalDRTMLE` as always `"off"`:
   correct it.
 
@@ -158,9 +160,12 @@ Assessment notes that describe a correction that did not run: `validation/_weigh
 (`IW_SURVIVAL_DRTMLE`) and `validation/_learner_longitudinal.py:495` test the class name. Both add
 `and result.drift is not None`.
 
-`validation/_interpretation.py:578` and `:827` name the method by its class, so an empty fit misses
-verdict evidence scoped to `LTMLE`. Both read one new helper that returns `"LTMLE"` for a
-`SurvivalDRTMLE` whose guard is empty, and the class name otherwise.
+`path_method` (`validation/_interpretation.py:827`) names the method by class, so an empty fit misses
+path evidence measured on hazard `LTMLE`. It returns `"LTMLE"` for a `SurvivalDRTMLE` whose guard is
+empty. `fit_configuration` (578) keeps the class name. Its method axis does not separate hazard from
+iterated-mean `LTMLE`, so mapping it would give an empty fit a placebo verdict measured on
+iterated-mean fits. Native already has that fault, which is row X320. Until it is fixed, an empty
+fit reads no verdict through that axis, the hazard E-value limit included, which is the safe side.
 
 ## 5. Tests
 
@@ -193,8 +198,9 @@ New module `tests/unit/test_survival_guard_support.py`, library tier. Shared fit
 - **T7, replay.** `truncation_curve` of an empty fit equals native's in values and statuses, at the
   fitted bound and at a clipping bound. The corrected fit refuses it.
 - **T8, notes.** The weight-calibration and learner-assessment notes about the correction appear on the
-  corrected fit and not on the empty one. `path_method` and `fit_configuration(...).method` give
-  `LTMLE` on the empty fit and `SurvivalDRTMLE` on the corrected one.
+  corrected fit and not on the empty one. `path_method` gives `LTMLE` on the empty fit and
+  `SurvivalDRTMLE` on the corrected one. `fit_configuration(...).method` gives `SurvivalDRTMLE` on both,
+  and a two-visit placebo refutation of an empty fit has `passed is None`.
 - **T9, study route.** `DRTMLEMethod(guard=())` on a `TimeToEvent` design gives the empty fit's labels.
 
 Mutation controls, each by monkeypatch inside a test that expects the check to fail: `_key_engine`
@@ -220,8 +226,9 @@ Coverage of the arm risks of native cross-fitted hazard LTMLE is X316's question
 No new class, engine, target, family or estimand. The one new key value is the qualifier
 `estimated_censoring@t`. Every plot reads estimates and statuses. An empty fit now has the statuses of
 a native fit, which every plot already draws or refuses, so the plot matrix and
-`KINDS` are unchanged. `truncation_curve` on an empty fit is supported (T7). Refutation and
-simulated confounding depend on `result.drift`, which is `None` on an empty fit, so they do not change.
+`KINDS` are unchanged. `truncation_curve` on an empty fit is supported (T7). Refutation reads
+the class name through `fit_configuration`, which does not change. Simulated confounding and the
+restricted means refuse on `result.drift`, which is `None` on an empty fit today, so they do not change.
 
 ## 8. Docs
 
