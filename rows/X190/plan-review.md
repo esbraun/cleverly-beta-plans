@@ -25,3 +25,9 @@ Plan §§3–4 explicitly exclude multiplying by both callers and call the produ
 On a seeded ordinary point fit, utils/random.py:71–83 returns the fit seed without marking fresh entropy. The nuisance operation defaults to deterministic summarize (assessment.py:378–389,560–574) and can be evicted (assessment.py:8484–8510, tests/unit/test_assessment_cache_budget.py:74–79). Set `result.assessment_cache.max_bytes = 1`. An oversized evictable answer is dropped immediately (_assessment_cache.py:405–423,745–766). Validation invokes nuisance_models, then diagnostics invokes it again (assessment.py:4880–4898,3604–3674,6647–6662). Both miss. In the plan's H1 example the first assessment can therefore consume twice the advertised product. The cap applies separately to each reading.
 
 Keep the single-reading count and label its unit. Give a separate conservative per-assessment bound under budgets allowing both invocations, including for bootstrap work, or guarantee one execution by reusing the answer within that call without changing persistent cache semantics. Add a small seeded two-arm test with the one-byte budget spying on actual member lengths and draw counts across both paths. Require the preview bound to cover their sum, including on repeat use, and require zero calls when deferred. Retain the ordinary unlimited-cache and unseeded pinned-answer controls. Explain the distinction in the pre-call guide.
+
+## Rev 2 remediation
+
+| Finding | Decision | Sections changed | Resolution |
+| --- | --- | --- | --- |
+| 1 (major) | Adopted | 3, 4, 7 | Separate the single-reading estimate from the whole-assessment upper bound. Budgeted caches allow two readings including bootstrap. Test both invocations under one-byte eviction, unlimited reuse, entropy pinning and deferral. |
