@@ -18,7 +18,7 @@ Plan rev 5 closes G1 to G12, and holds where it differs from this table:
 | G1 | `g_bounds` on `TMLE`, `CTMLE`, `DRTMLE` | `declared propensity bounds`, when the pair is numeric and clips some fitted propensity to another value than `"auto"` does | `"auto"`, except O1 to O5 and E3: `(0.01, 0.99)`. Those give the same estimates and SEs as `"auto"`, so they record `None` | yes |
 | G1 | `g_bounds` on `LTMLE`, `SDR` | the same rule on the cumulative probability. The status changes only above 5% of a node's rows | `"auto"` on every cell | yes |
 | G1 | `g_bounds` on `ContinuousSurvivalTMLE` | the same rule on the received-arm product, against the `"auto"` floor | `"auto"` | yes |
-| G2 | `nuisance_bound` | `declared nuisance bound`, when it clips a fitted missingness or intermediate probability to another value than 0.01 does. Only fits with `delta=` or `intermediate=` read it | 0.01 on every cell | yes |
+| G2 | `nuisance_bound` | `declared nuisance bound`, when it clips a fitted missingness or intermediate probability to another value than 0.01 does. Only fits with `delta=`, `treatment_delta=` or `intermediate=` read it | 0.01 on every cell | yes |
 | G3 | `intermediate=` (`fit`) | `intermediate held` | O2 and S5 ran it. No other cell did | yes |
 | G4 | `strata=` (`fit`) | `baseline strata` | E3 and S4 ran it. No other cell did | yes |
 | G5 | `weights_estimated=` (`fit`) | `estimated weights`. It matters on the four `+weighted` tilt rows: every other row is unweighted | `False` | yes |

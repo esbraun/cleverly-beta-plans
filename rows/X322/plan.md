@@ -1,5 +1,5 @@
 # X322 License a verdict only for the weights, declared targets and settings its study ran
-Rev 5, 2026-12-23
+Rev 5.1, 2026-12-23 (review 5: ready to implement)
 
 Code is cited at cleverly-tmle main `ceddc6a3`. `INT` is `src/cleverly/validation/_interpretation.py`.
 
@@ -147,10 +147,11 @@ No interval ships, so the linear-remainder check does not apply. No nuisance lea
    - `continuous_survival_configuration` (INT:878): `looser targeting` for a `max_iter` below or a `tol` above the class's default, or `result.record.converged` false.
      Its default cutoff is `1 / (sqrt(n) log n)`, so two converged walks can differ by about `1 / log n` SE. Therefore also `<norm> norm`, `step size <s>` and `factual tilt`,
      each when not the default (G11). The refuter rows also record the number of targeted times, always, as `3 target times`, and `restricted horizons` when there are any (G12).
-   - **Bounds (G1, G2).** The declaration is recorded, with no test of whether it binds: `propensity bounds (0.3, 0.7)`, the resolved pair, whenever the estimator's `g_bounds` is not
-     `"auto"`; and `nuisance bound 0.45` whenever `nuisance_bound` is not 0.01 and the fit has a missingness or intermediate factor. Test the declaration (`estimator.g_bounds`, `config.g_bounds_spec` on the
+   - **Bounds (G1, G2).** The declaration is recorded, with no test of whether it binds: `propensity bounds (0.3, 0.7)`, the resolved pair (one number on `ContinuousSurvivalTMLE`: `propensity bound 0.2`), whenever the estimator's `g_bounds` is not
+     `"auto"`; and `nuisance bound 0.45` whenever `nuisance_bound` is not 0.01 and the fit has a missingness, treatment-observation or intermediate factor. Test the declaration (`estimator.g_bounds`, `config.g_bounds_spec` on the
      longitudinal classes), not resolved numbers, because `"auto"` depends on the sample size. A clip test cannot work from a result: the calibrated propensity, the rejected
-     C-TMLE candidates and the unreceived arm of `ContinuousSurvivalTMLE` read the bound and are not kept.
+     C-TMLE candidates and the unreceived arm of `ContinuousSurvivalTMLE` read the bound and are not kept. On the longitudinal classes the text goes in `_targeting_settings` (INT:695), not in
+     `_longitudinal_procedure`, because the `LTMLE` path readings do not depend on it. It replaces `declared bounds` of `SequentialIPW`; change the assertion at `test_longitudinal_verdict_scope.py:360` with it.
    - **Arguments of `fit` (G3 to G5).** `intermediate held`, `baseline strata`, `estimated weights`.
    - `raw propensity curve` (G6), when `calibrate_propensity=False` and the fit would have calibrated; `treatment screening` (G7); and one text for each C-TMLE selection
      setting that is not the default (G8).
@@ -203,7 +204,7 @@ No interval ships, so the linear-remainder check does not apply. No nuisance lea
 | T2 | every measured cell reads on fixed seeds what it reads on main: T1, T2, C1, D1, D2, PJ1, LJ1, the seven longitudinal cells, O1 to O5, E3, E4, SH1, SH2, S1 to S7, each tilt scenario. All are licensed but two, which main withholds already as `sparse_arm_plugin`: O2 at `Z = 1` and E3 `rr[V=2]`. One real fit each of the continuous-time refuter, PIT, path and reassignment rows too, because their registry tests build configurations by hand | |
 | T3 | constant weights of 1 and of 3 keep the unweighted verdict on T1, SH2 and a tilt | restore `weights_name` in item 11 |
 | T4 | every row that is not exact names `weighted` and `targets`; `procedures`, except the continuous-time PIT and path rows (item 8); `targeting_schemes`, on point-treatment rows; `ratio_routes`, on continuous treatments. They equal what its cells ran | on the row: drop each, and widen each by an unmeasured value. **On the record, per study: change the `cells.csv` column, or what the study's fit returns, before the cell is built; the check must fail.** Remove the ledger's X151-F18 entry for one study: the raw-curve text must fail. Changing the built cell proves nothing, because it hides a builder that omits the field |
-| T5 | from each measured configuration, changing only `weighted`, `target`, `procedure` or (O5) `ratio_route` loses the license and names that axis alone. A continuous-time PIT or path configuration has no `procedure` case (an `LTMLE` path one has): one PIT and one path fit with other targeting settings (`max_iter`, `tol`, `norm`, `step_size`, `g_bounds`) must give the default fit's p-values to the last digit | |
+| T5 | from each measured configuration, changing only `weighted`, `target`, `procedure` or (O5) `ratio_route` loses the license and names that axis alone. A continuous-time PIT or path configuration has no `procedure` case (an `LTMLE` path one has): one PIT and one path fit with other targeting settings (`max_iter`, `tol`, `norm`, `step_size`, `g_bounds`) must give the default fit's p-values to the last digit. One `LTMLE` path fit with a declared bound keeps its p-values and its verdict | |
 | T6 | the policy text: `Shift`, `Shift` with a cap, the same map as a `ModifiedPolicy`, a banded one, a shift applied to a subgroup, two shift sizes, doses exactly on the knee, a cap at 0, a scale, a randomized policy, a tuned cap, a no-op | a subgroup shift must read `UNNAMED`: drop the held-row check and it reads `band-capped` |
 | T7 | regimes: static, constant density, density that varies by row, natural course; models: with and without interactions, a log link, swapped `terms`, a hand-written design; plans: static of one and two decisions, a tilt, a rule, and S1's measured contrast with labels that sort differently at each node | compare no `terms` |
 | T8 | swapping reference and policy on LJ1 keeps the verdict and the p-value; a label holding " vs " is matched whole | |
