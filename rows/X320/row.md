@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Match longitudinal verdicts to the fits their studies measured](scope.md)
-status: S1 confirmed at `ac229ecbc`, plan rev 4 reviewed clean, implementation not started
-owner: Claude project, implementation thread to be started
-next: Implement plan rev 4 from section 8.
+status: implemented at `161305e2` on `claude/project-thread-eoi4iy`, implementation review running
+owner: Claude project, thread "Implement placebo evidence limits [X320]"
+next: Answer the implementation review, then open the PR in the merge order.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Implement plan rev 4 from section 8.
 - 2026-12-23: First plan review found 1 blocker, 3 majors and 5 minors, all adopted in rev 2.
 - 2026-12-23: Second plan review found 3 majors and 5 minors and no blocker, all answered in rev 3. Its prototype kept every measured verdict.
 - 2026-12-23: Third plan review found no blocker or major; its 2 minors are in rev 4. Plan phase closed.
+- 2026-12-23: Implemented. All 26 borrowed verdicts of the plan's table are red on main and descriptive on the branch.
