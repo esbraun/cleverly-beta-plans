@@ -48,6 +48,8 @@ def rules(x):
     hc = np.array([(q * (1 - 2 * l) + l * l).sum() for _, l, q, _ in arms])
     share = v / v.sum() if v.sum() > 0 else np.ones(len(v)) / len(v)
     m_u = 1 + (share * (np.clip(1 / np.maximum(e, 1e-12), 1, 2) - 1)).sum()
+    # the factor on the arms' own share of the base variance (rev 3), not on the plug-in part
+    own = np.array([quad(R) for R in Rs]); m_r = 1 + (own * (np.clip(1 / np.maximum(e, 1e-12), 1, 2) - 1)).sum() / max(quad(S), 1e-300)
     lvl = v / np.maximum(hc, 0.5); t = s ** 2 / (s ** 2).sum()
     # the plug-in part: independent cluster totals of variance t, at the level its base variance reads
     Mt = M * t; vp = vq / max(np.trace(Mt), 1e-300)
@@ -57,8 +59,8 @@ def rules(x):
     ref = math.inf if x["ref"] is None else float(x["ref"]); D = min(ref, max(x["label"] - 1, 1))
     minarm = min(bm(q) for _, _, q, _ in arms); b = x["base"]; mb = b * m_u
     out = {"shipped": (x["var"], float(x["df"]) if x["df"] is not None else math.inf), "base": (b, D), "U": (mb, D),
-           "U+closed": (mb, min(D, closed)), "U+exact": (mb, min(D, exact)), "U+min": (mb, min(D, closed, exact)), "U+minarm": (mb, min(D, minarm))}
-    return out, dict(d=exact, closed=closed, m_u=m_u, c=min(1 / (2 * (l * q).sum() - (l * l).sum()) for _, l, q, _ in arms), conc=x["conc"], D=D,
+           "U+min": (mb, min(D, closed, exact)), "R": (b * m_r, D), "R+minarm": (b * m_r, min(D, minarm)), "R+min": (b * m_r, min(D, closed, exact)), "R+exact": (b * m_r, min(D, exact))}
+    return out, dict(d=exact, closed=closed, m_u=m_u, m_r=m_r, c=min(1 / (2 * (l * q).sum() - (l * l).sum()) for _, l, q, _ in arms), conc=x["conc"], D=D,
                      plug=vq / b / n ** 2, audit=abs(quad(S) / n ** 2 / b - 1))
 
 SCALES = pickle.load(open("/tmp/x313-scales.pkl", "rb"))
