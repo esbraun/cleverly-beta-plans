@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: the study is declared and reviewed, and stages 1 and 2 (cloud part) are read. Nothing is open for Eric.
+- State: the study is declared and reviewed, and stages 1 and 2 (cloud part) and the `TMLE` second look are read. Nothing is open for Eric.
 - cleverly-tmle branch `claude/x310-two-fold` at `feec0717` (no PR: it waits for the study). It holds the
   declaration, driver, sizing and design test ([declaration.md](declaration.md)), and the merged
   fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)), whose own branch was
@@ -11,8 +11,10 @@
 - Stage 1 is read: [readings/stage-1.md](readings/stage-1.md). Its rows are on plans `claude/x310-run-2-ckpt`; keep that branch
   until the study registers.
 - Stage 2's cloud part is read: [readings/stage-2-cloud.md](readings/stage-2-cloud.md). Rows on plans `claude/x310-stage-2-ckpt`; keep that branch too.
-- Running: [brief 3](runner-brief-3.md) (Google: `sdr:ad`, `ipsi:ad`, `blip:ad`; same branch, `google-shard-<i>`) and
-  [brief 4](runner-brief-4.md) (cloud: `tmle:ad` second look; `claude/x310-stage-3-ckpt`).
+- `TMLE` has its outcome: [readings/stage-3-tmle.md](readings/stage-3-tmle.md). Rows on plans `claude/x310-stage-3-ckpt`; keep it.
+- Running: [brief 3](runner-brief-3.md) (Google: `sdr:ad`, `ipsi:ad`, `blip:ad`; stage 2 branch, `google-shard-<i>`), due 2026-12-24.
+- Ready to start: [brief 5](runner-brief-5.md), the repeated fit for `TMLE` and `LTMLE` (`claude/x310-repeat-ckpt`). `SequentialDR` and `LongitudinalIPSI` need the same
+  once their outcomes are read. It holds nothing else up.
 - Then check out the pinned commit and run `python -m tests.studies.two_fold_run read --inputs <every directory that holds a run.json> --output <dir>`:
   about 30 minutes for the cloud part, so run it in the background. Then brief the second looks it asks for: `sdr:ad` and `ipsi:ad` at ten and five
   folds only, `blip:ad` at all three. State the month's Google spend first, and ask Eric if it could pass the cap.
@@ -64,3 +66,4 @@ One dated entry per step, newest last.
   make the rows drawn so far unreadable together; the workers start with one allowed CPU each instead (brief 3 rev 3). Pass `thread_count=1` there after the study is
   registered: it is result-neutral. Any later `blip:ad` run on more than four CPUs needs the same start.
 - 2026-12-23: cloud part of stage 2 read; brief 4 written.
+- 2026-12-23: `TMLE` second look read; brief 5 written.
