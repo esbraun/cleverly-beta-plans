@@ -1,0 +1,39 @@
+== hazard-time-varying 2000
+always node 1 cause death | calls 6 columns less one 4.0 later visits 3.0 E med 278 min 251 | d/4E med 0.0036 past 0.00
+always node 1 cause relapse | calls 6 columns less one 4.0 later visits 3.0 E med 136 min 120 | d/4E med 0.0073 past 0.00
+always node 1 cause None | calls 6 columns less one 5.0 later visits 4.0 E med 217 min 201 | d/4E med 0.0058 past 0.00
+always node 2 cause death | calls 6 columns less one 4.0 later visits 2.0 E med 161 min 149 | d/4E med 0.0062 past 0.00
+always node 2 cause relapse | calls 6 columns less one 4.0 later visits 2.0 E med 83 min 67 | d/4E med 0.0120 past 0.00
+always node 2 cause None | calls 6 columns less one 5.0 later visits 3.0 E med 169 min 153 | d/4E med 0.0074 past 0.00
+always node 3 cause death | calls 6 columns less one 4.0 later visits 1.0 E med 73 min 58 | d/4E med 0.0138 past 0.00
+always node 3 cause relapse | calls 6 columns less one 4.0 later visits 1.0 E med 34 min 27 | d/4E med 0.0292 past 1.00
+always node 3 cause None | calls 6 columns less one 5.0 later visits 2.0 E med 117 min 93 | d/4E med 0.0107 past 0.00
+always node 4 cause None | calls 6 columns less one 5.0 later visits 1.0 E med 54 min 43 | d/4E med 0.0231 past 1.00
+natural node 1 cause None | calls 6 columns less one 7.0 later visits 4.0 E med 641 min 612 | d/4E med 0.0027 past 0.00
+natural node 2 cause None | calls 6 columns less one 7.0 later visits 3.0 E med 436 min 402 | d/4E med 0.0040 past 0.00
+natural node 3 cause None | calls 6 columns less one 7.0 later visits 2.0 E med 252 min 227 | d/4E med 0.0069 past 0.00
+natural node 4 cause None | calls 6 columns less one 7.0 later visits 1.0 E med 100 min 74 | d/4E med 0.0176 past 0.17
+never node 1 cause death | calls 6 columns less one 4.0 later visits 3.0 E med 183 min 167 | d/4E med 0.0055 past 0.00
+never node 1 cause relapse | calls 6 columns less one 4.0 later visits 3.0 E med 449 min 406 | d/4E med 0.0022 past 0.00
+never node 1 cause None | calls 6 columns less one 5.0 later visits 4.0 E med 663 min 641 | d/4E med 0.0019 past 0.00
+never node 2 cause death | calls 6 columns less one 4.0 later visits 2.0 E med 97 min 87 | d/4E med 0.0104 past 0.00
+never node 2 cause relapse | calls 6 columns less one 4.0 later visits 2.0 E med 246 min 231 | d/4E med 0.0041 past 0.00
+never node 2 cause None | calls 6 columns less one 5.0 later visits 3.0 E med 420 min 391 | d/4E med 0.0030 past 0.00
+never node 3 cause death | calls 6 columns less one 4.0 later visits 1.0 E med 34 min 22 | d/4E med 0.0291 past 1.00
+never node 3 cause relapse | calls 6 columns less one 4.0 later visits 1.0 E med 81 min 69 | d/4E med 0.0124 past 0.00
+never node 3 cause None | calls 6 columns less one 5.0 later visits 2.0 E med 222 min 203 | d/4E med 0.0056 past 0.00
+never node 4 cause None | calls 6 columns less one 5.0 later visits 1.0 E med 71 min 66 | d/4E med 0.0177 past 0.00
+up node 1 cause None | calls 6 columns less one 7.0 later visits 4.0 E med 633 min 615 | d/4E med 0.0028 past 0.00
+up node 2 cause None | calls 6 columns less one 7.0 later visits 3.0 E med 435 min 410 | d/4E med 0.0040 past 0.00
+up node 3 cause None | calls 6 columns less one 7.0 later visits 2.0 E med 257 min 231 | d/4E med 0.0068 past 0.00
+up node 4 cause None | calls 6 columns less one 7.0 later visits 1.0 E med 104 min 78 | d/4E med 0.0168 past 0.17
+== hazard-time-varying-multinode 2000
+always node 1 cause None | calls 6 columns less one 3.0 later visits 2.0 E med 107 min 84 | d/4E med 0.0070 past 0.00
+always node 2 cause None | calls 6 columns less one 3.0 later visits 1.0 E med 29 min 19 | d/4E med 0.0260 past 0.83
+never node 1 cause None | calls 6 columns less one 3.0 later visits 2.0 E med 497 min 470 | d/4E med 0.0015 past 0.00
+never node 2 cause None | calls 6 columns less one 3.0 later visits 1.0 E med 95 min 86 | d/4E med 0.0079 past 0.00
+policy node 1 cause None | calls 6 columns less one 4.0 later visits 2.0 E med 816 min 756 | d/4E med 0.0012 past 0.00
+policy node 2 cause None | calls 6 columns less one 5.0 later visits 1.0 E med 446 min 413 | d/4E med 0.0028 past 0.00
+rule node 1 cause None | calls 6 columns less one 3.0 later visits 2.0 E med 499 min 460 | d/4E med 0.0015 past 0.00
+rule node 2 cause None | calls 6 columns less one 3.0 later visits 1.0 E med 193 min 180 | d/4E med 0.0039 past 0.00
+exit 0
