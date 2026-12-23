@@ -1,0 +1,2 @@
+40 clusters, interactions 1 cover 0.960 (0.003) SE/SD 1.027 supported 0.978
+40 clusters, interactions 2 cover 0.961 (0.003) SE/SD 1.026 supported 0.978

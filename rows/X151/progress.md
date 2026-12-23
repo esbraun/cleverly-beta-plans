@@ -861,3 +861,9 @@ One dated entry per step, newest last.
 - Reviews: the record is sound. One blocker: the calibration repairs a wrong propensity twice in `DRTMLE`. It is off there now, and a re-check of the code found no blocker.
 - `DRTMLE_scale` refitted at the shipped setting: `fixes/F18/step8/drtmle-raw/README.md`. It runs short (ATE 0.929), almost always without a label. X314 owns it.
 - `fixes/F18/step8/` holds the PR body, the registration scripts and the paired probes behind the ledgers.
+
+### 2026-12-22: PR 1257 merged at `4940e26bc9f`
+
+- The release, re-run, batch B and X228 threads are told. The 0.2.12 notes must carry the FAIL and the exception.
+- `close-row X151` was prepared and stopped: the re-run works from `fixes/regen/screen/`. What is left is registration of 16 studies (branches `claude/x151-rerun-<directory>`), the ledger move of `drtmle_stratified`, and a new witness draw for the arm-means and stacked design tests. `few_cluster_point_estimands` is on hold.
+- When the row closes, `rows/X313/scope.md`, `rows/X314/scope.md`, `rows/X54/plan.md`, `rows/X54/plan-review-7b.md` and `handoffs/queue.md` still name its files.

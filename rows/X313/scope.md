@@ -29,6 +29,13 @@ X151 closes with these seen and not fixed. Read them on this row's fresh draws; 
 - X151-F15, F16 and F17 (ATT just above the floor on mixture laws, steep tails, cells at the floor)
   were accepted by Eric as limits. Library roadmap F44 states them.
 
+- The re-run of `ctmle_oat_per_arm_parametric` at `4940e26b` reads `kappa_cubic` EY0 too wide (SE/SD
+  1.071, 99% upper end 1.086 against 1.07, coverage 0.961). The six fits that widened most sit at the
+  held factor of 3. The 20% of fits that widened by more than 2% are all labelled, cover 0.986 and
+  read a mean SE of 1.33 times the SD; the rest read 1.008. C-TMLE does not calibrate, so this is
+  the hold and not X315. This row owns the red
+  (`../X151/fixes/regen/registration/isolate_ovb_ctmle.py`).
+
 - The rerun of `few_cluster_point_estimands` waits for a fix that narrows clustered intervals at 9 to
   20 clusters. Check whether this row's rule does, with the projection in
   `../X151/fixes/regen/screen/plan.md`, section 0.

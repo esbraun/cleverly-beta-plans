@@ -1,0 +1,11 @@
+un26rare ate all 0.924 fewer 0.49 [0.845 0.799 0.885] rest [1.   0.99  nan]
+un26rare ey1 all 0.902 fewer 0.49 [0.8   0.75  0.845] rest [1.   0.99  nan]
+cv_un26rare ate all 0.909 fewer 0.54 [0.831 0.786 0.871] rest [1.    0.989   nan]
+cv_un26rare ey1 all 0.878 fewer 0.54 [0.774 0.724 0.818] rest [1.    0.989   nan]
+un52rare ate all 0.903 fewer 0.57 [0.834 0.791 0.872] rest [0.995 0.978 1.   ]
+un52rare ey1 all 0.891 fewer 0.57 [0.815 0.77  0.855] rest [0.993 0.974 0.999]
+cv_eq26rare ate all 0.92 fewer 0.51 [0.842 0.796 0.881] rest [1.    0.989   nan]
+cv_eq26rare ey1 all 0.903 fewer 0.51 [0.81  0.762 0.853] rest [0.998 0.985 1.   ]
+un104rare ate all 0.921 fewer 0.51 [0.864 0.821 0.901] rest [0.98  0.957 0.992]
+un104rare ey1 all 0.909 fewer 0.51 [0.839 0.793 0.879] rest [0.982 0.96  0.994]
+71
