@@ -119,3 +119,16 @@ tests changed only for the new `deferred` column, the moved `declared`, and the 
 - A step cell that is itself a clear red at the key's top count is not deferred, by 5.8's rule. So a
   key clearly red at 39 on a step cell still runs that cell, against 5.2's "runs no step cell".
 - A removed adverse rule's licence does not count as a key's licence. No S-l2 combination depends on it.
+
+## Pre-run review of the S-l2 declaration (2026-12-23, fresh Opus context)
+
+Scope: `8addf6fb`, `3d1c9e1f` and `property-l2-brief.md`. No blocker, one major, five minors, all
+fixed. Recomputed: gates, step cells, primary, false-red chance 0.0204, cost, shard balance. A key
+stopped mid-look and restored without its per-draw rows gave identical state and moments.
+
+- M1: the checkpoint script reported success when `git add` or `git commit` failed. It now stops on an
+  error and clears a stale lock, and the runner compares pushed and local `done` counts.
+- Minors: 239 step keys, not 247; a blob-less plans clone; the page names keys whose step was skipped;
+  the brief merges to main before the launch. **Keep `claude/x54-l23-code` and commit `3d1c9e1f`
+  reachable until the record is written**: checkpoints, the resolution run and the record's stamp
+  check need that commit and the brief's library versions.

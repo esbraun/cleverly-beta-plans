@@ -24,8 +24,11 @@ uv sync --locked --extra dev --python 3.13.14
 import platform; from importlib import metadata as m
 got = [platform.python_version()] + [m.version(n) for n in ('numpy', 'scipy', 'pandas', 'scikit-learn')]
 assert got == ['3.13.14', '2.5.4', '1.18.1', '3.1.1', '1.9.1'], got"
-git clone https://github.com/esbraun/cleverly-beta-plans ../plans
-cd ../plans && git checkout -B claude/x54-l2-property-W<i> origin/main && cd ../cleverly-tmle
+git clone --filter=blob:none https://github.com/esbraun/cleverly-beta-plans ../plans
+cd ../plans && git checkout -B claude/x54-l2-property-W<i> origin/main
+git config user.email >/dev/null || git config user.email noreply@anthropic.com
+git config user.name >/dev/null || git config user.name Claude
+cd ../cleverly-tmle
 mkdir -p $HOME/x54-l2-logs
 cat > $HOME/x54.env <<'ENV'
 export I=<i>
@@ -61,6 +64,8 @@ leaves out their per-draw rows (`chunks-*`):
 ```bash
 cat > $HOME/ckpt.sh <<'CK'
 . $HOME/x54.env
+set -e
+rm -f $PLANS/.git/index.lock   # left by a killed checkpoint; nothing else uses this clone
 rm -rf $CKPT; mkdir -p $CKPT $SCRATCH
 tar -C $SCRATCH --exclude 'chunks-*' -cf - . | tar -C $CKPT -xf -
 cd $PLANS
@@ -89,7 +94,7 @@ If the long timeout is refused or the session pauses, use `--max-minutes 9` with
 - After a restart of the same machine, run the Run block again. Finished keys are skipped, and a key
   in progress goes on from its last 200 draws.
 - On a new machine, do the setup, but check out the existing branch
-  (`git checkout claude/x54-l2-property-W<i>`). Then run
+  (`git fetch origin claude/x54-l2-property-W<i> && git checkout claude/x54-l2-property-W<i>`). Then run
   `. $HOME/x54.env; mkdir -p $SCRATCH && cp -a $CKPT/. $SCRATCH/` and the Run block. A key in
   progress goes on from its last finished slice.
 - After the first hour, compare the CPU seconds with the clock. If the runner is on track to take
@@ -99,7 +104,9 @@ If the long timeout is refused or the session pauses, use `--max-minutes 9` with
 
 - `wait_run.py` prints `finished`, no shard log ends in a traceback, and every shard log ends in
   `shard N of 224: K keys done`. Run `bash $HOME/ckpt.sh` once more: the checkpoint folder is then
-  empty on the branch.
+  empty on the branch. `git fetch origin claude/x54-l2-property-W<i>` and check that
+  `git ls-tree -r --name-only FETCH_HEAD rows/X54/diag/l23-property | grep -c '/done$'` equals
+  `ls $OUT/*/done | wc -l`.
 - Report: the branch head, wall time, the number of `done` files, the sum of `cpu_seconds` over the
   `key.csv` files, `du -sh $OUT`, and any restart. Then delete `$SCRATCH` and `$HOME/x54-l2-logs`.
 

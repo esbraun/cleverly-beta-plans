@@ -1596,14 +1596,15 @@ catches it.
   - Their heavy-tail flags, predicted floors and clear reds come from the step pilot. Deferral pools
     both latents. A key whose scaled pilot has a clear red at 39 clusters takes no step (rev 7.10):
     its floor reads 40, so a licence there decides nothing, and its missing size laws go to the
-    terminal rule.
+    terminal rule. The page names these keys as skipped, not as refused by the
+    step.
   - The sizing table is made again with these cells and checked against the 0.10 study error.
     Combinations the step does not license take the terminal rule of 5.0 and are listed on the page.
 - **Step reading** (rev 7.9; 380 keys, 29 CPU-h; `diag/l23-read/s-l2/`).
   - The step licenses 31 of the 192 missing combinations. The other 161, on 84 keys, take the
     terminal rule: clause 1 is reported only, and the docs name the keys
     (`terminal_size_types` in `pilot-sizing.csv`).
-  - 1,402 step cells on 247 draw keys join the run, 161 of them deferred. Three in-sample keys'
+  - 1,402 step cells on 239 draw keys join the run, 161 of them deferred. Three in-sample keys'
     predicted floors rise: `k2_l3_censored_end` `arm_mean_static` 7 to 8, and `k3_l2_none_end`
     `arm_mean_always_never` 7 to 15 and `arm_mean_static` 6 to 11.
   - The primary stays at 10 clusters (0.980), and the chance of any false red at 0.020.

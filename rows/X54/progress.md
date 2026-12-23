@@ -46,8 +46,9 @@
   `tests/canonical/few_cluster_longitudinal_designs/`, recomputed by
   `test_few_cluster_longitudinal_committed_record.py`). X187, F5 0.2.12 and X238 no longer hold the
   runs (plan 5.6). Two property keys were smoked at the projected cost.
-- Next: review of `8addf6fb`, `3d1c9e1f` and `property-l2-brief.md`; then the coordinator starts
-  the S-l2 runners. Read the S-l3 step pilot, declare S-l3, write its brief. After S-l2: combine
+- Pre-run review done (`code-review-l23-property.md`): no blocker, findings fixed. Runs, resolution and
+  record all use `3d1c9e1f`; keep the branch until the record is written.
+- Next: the S-l2 run (`property-l2-brief.md`, branches `claude/x54-l2-property-W0` to `-W27`). Read the S-l3 step pilot, declare S-l3, write its brief. After S-l2: combine
   (`few_cluster_longitudinal_record`), refit a random sample of keys on another machine and judge them
   with separately written code, resolution run, reruns, registration.
 - Open decisions: none.
