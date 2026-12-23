@@ -15,3 +15,4 @@ next: Monitor CI, resolve any overlap, verify the merge and archive.
 - 2026-12-22 [Implementation review](implementation-review-2.md) and [statistical review](statistical-review-2.md) cleared after remediation. Tier disclosure added.
 - 2026-12-22 [Reviews merged](https://github.com/esbraun/cleverly-beta-plans/pull/2101). Started GCP verification on f0ae5a4befc.
 - 2026-12-22 GCP gates passed and resources removed. [Implementation](implementation-review-3.md) and [statistical](statistical-review-3.md) reviews clear. Opened library PR 1276.
+- 2026-12-22 Integrated PR 1274, repaired two CI findings and verified [shared test](implementation-review-4.md) and [family](implementation-review-5.md) decisions. New head 2949063415f in CI.
