@@ -14,6 +14,8 @@ On a point-treatment fit, custom contrasts now read experimental. A built-in pos
 - `test_option_outcome_by_arm_witness.py` separates the pooled native RR and OR from two opaque callbacks. It pins the native study citation, checks the callback evidence gap and retains the existing T53, arithmetic and parent controls.
 - `test_small_sample_scale.py` records the reconstructed ratio in the derived-builder inventory. Its outcome family comes from both arm inputs. The regression checks a shared family and a missing one.
 
+The point inventory also pins the derivative-only C10 multi-arm row. Its measured difference grants no ratio support. Both RR and OR refusals are checked.
+
 No threshold, floor or exemption changes.
 
 ## Studies and checks
