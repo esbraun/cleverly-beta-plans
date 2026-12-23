@@ -2,22 +2,13 @@
 
 ## Current state
 
-- **State:** the library change, its tests and docs are done, and the study is declared and not run. Three implementation
-  reviews and two design reviews are done; the last of each found no blocker, major or should-fix. The study waits for its run:
-  [brief-run.md](brief-run.md).
-- **Branches:** cleverly-tmle `claude/project-thread-mj4wt2`, on a merge of X221 (PR #1264) and X217 (PR #1259).
-- **Open PRs:** none.
-- **Running jobs:** none. `Scratch:` none.
-- **Hold:** open no cleverly-tmle PR until #1259 and #1264 are in main and the coordinator says that the 0.2.12 release
-  checks are green.
+- **State:** code, study, registration, docs and all reviews are done. The study passed (159 of 159 gated cells).
+- **Branches:** cleverly-tmle `claude/project-thread-mj4wt2`, on main with X221 and X217.
+- **Open PRs:** the cleverly-tmle PR from that branch; its body is [pr-body.md](pr-body.md).
+- **Running jobs:** none. `Scratch:` branches `claude/x239-run` (cleverly-tmle) and `claude/x239-run-ckpt` (plans); delete both
+  after the merge.
 - **Open decisions:** none.
-- **Next step:** when the runner reports, merge `claude/x239-run`, read the study by its declared reading, declare each passed
-  target on its D10 row, register the study and write its evidence page (plan section 5, design review 1 N2 and N3).
-- **For the PR body:** shared edits are `SE_CONTROL_SIDES["untargeted_control"]` in `property_verdicts.py`, its pin in
-  `test_evidence_framework.py`, and two entries in `tests/tiers.py`. Every estimate, standard error and interval is
-  bit-identical to the base on 116 outputs (review 1).
-  Docs waivers: `technical-reference/replicate-weights.md`, `user-guide/longitudinal.md`, `longitudinal-plans.md`,
-  `longitudinal-estimators.md` and `user-guide/results-assessment.md`.
+- **Next step:** drive the PR's checks to green, merge it with a merge commit, then retire the row.
 
 ## Notes for the implementer
 
