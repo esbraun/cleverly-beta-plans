@@ -4,8 +4,12 @@
 
 2026-12-23. Claim #2205, plan revisions #2206, #2216 and #2219, review #2223 and implementation review #2227 merged. The [repeat](implementation-review2.md) cleared the scorer fix. The [last review](implementation-review3.md) found one minor issue in the type correction. Both descriptor tests failed before remediation and passed after. No open decisions.
 
-- Plans branch `codex/x202-gates` @ 9de672e8894f. Library `codex/x202-routing` @ fa4324426d4. [PR 1297](https://github.com/esbraun/cleverly-tmle/pull/1297) assigned, full CI run 51420345771 queued. No study or cloud job remains.
+- Plans branch `codex/x202-ci-review` @ c11d528ddb6a. Library `codex/x202-routing` @ 92487664471. [PR 1297](https://github.com/esbraun/cleverly-tmle/pull/1297) assigned, full CI run 51432017777 queued. No study or cloud job remains.
 - Next, check every current-head job and Red main issues, fix failures, merge with a merge commit on green. Verify the merge and main CI. Close with tools/plans.py close-row X202.
+
+## CI follow-up
+
+The initial verification handoff merged in #2254. Python 3.12 shard 1 of run 51420345771 failed both known_sample_law counting checks and the replicate_brr_refit parity check. The counters accepted arbitrary keywords and masked the originals. All three failed before wraps and passed after it. [Independent review](implementation-review4.md) and the final docs impact check passed. No library source changed after GCP verification.
 
 ## GCP results
 
