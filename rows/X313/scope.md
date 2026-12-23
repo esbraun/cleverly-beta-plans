@@ -36,6 +36,11 @@ X151 closes with these seen and not fixed. Read them on this row's fresh draws; 
   the hold and not X315. This row owns the red
   (`../X151/fixes/regen/registration/isolate_ovb_ctmle.py`).
 
+- The re-run few-cluster studies stay too wide, never short (cleverly-tmle PR 1267): the covariate pair
+  of `clustered_unequal_cvtmle` (SE/SD 1.048, 99% upper end 1.079 against 1.07) and, in
+  `few_cluster_floor_stacked`, 16 IID controls at 6 to 9 clusters whose paired interval ends above
+  1.20. This row owns them once X151 closes.
+
 - The rerun of `few_cluster_point_estimands` waits for a fix that narrows clustered intervals at 9 to
   20 clusters. Check whether this row's rule does, with the projection in
   `../X151/fixes/regen/screen/plan.md`, section 0.
