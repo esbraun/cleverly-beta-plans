@@ -27,6 +27,7 @@ Part B (longitudinal in-sample fits, and events in point fits) is coded. Its cou
     needs two `implied by: every completed fit` rows (review 2, N6).
   - **Decided by Eric** (2026-12-23): events count in point fits too. The point branch is coded (`events` and `arm_events` in `_candidates`), and
     its study is `in-sample-design-width-events` (plan section 11). No registered point cell has moved so far.
+    [Implementation review](impl-review-events.md) and [design review](design-review-events.md): all fixed. The run has a [brief](run-brief-events.md).
   - **Then** the study page and grids, the tutorials whose labels move, the docs review and the PR.
   - **Differences from the plan** are [below](#part-b-differences-from-the-plan).
 - **Study result, Part A:** run finished 2026-12-23 03:31 UTC at `d80d4309`. 73 of 73 gated cells and 3 of 3 primary tests
