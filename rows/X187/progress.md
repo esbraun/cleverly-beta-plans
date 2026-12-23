@@ -8,7 +8,9 @@
 - **Open PRs:** cleverly-tmle #1279, watched by the owner thread.
 - **Running jobs:** none.
 - **Open decisions:** none.
-- **Next step:** merge #1279 as a merge commit once every CI job is green, then close the row.
+- **Next step:** the coordinator orders the merges: #1273, #1269, #1277, then #1279. After #1277 merges, apply
+  [the CI fix](patches/part-b-ci-doubles.patch) (three test doubles take the new argument), merge main, push once,
+  merge as a merge commit once every CI job is green, then close the row.
 
 ### Deviation from the plan
 

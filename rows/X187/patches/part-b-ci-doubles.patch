@@ -1,0 +1,43 @@
+diff --git a/tests/unit/test_band_t_reference_design.py b/tests/unit/test_band_t_reference_design.py
+index 982db6ee..1b4fe420 100644
+--- a/tests/unit/test_band_t_reference_design.py
++++ b/tests/unit/test_band_t_reference_design.py
+@@ -333,10 +333,8 @@ def test_a_package_c_j_off_the_study_c_j_is_refused(monkeypatch: pytest.MonkeyPa
+     result, truth, _ = _between("strata_n1000")
+     original = multiplier.t_critical_values
+ 
+-    def one_replaced(
+-        critical: float, curves: Any, cluster: Any = None, centring: Any = None
+-    ) -> Any:
+-        nus, values = original(critical, curves, cluster, centring)
++    def one_replaced(critical: float, curves: Any, *settings: Any) -> Any:
++        nus, values = original(critical, curves, *settings)
+         values = np.array(values, dtype=float)
+         values[0] = critical
+         return nus, values
+@@ -354,8 +352,8 @@ def test_a_t_band_that_widens_nothing_fails_the_deterministic_witness(
+     result, truth, _ = _between("strata_n1000")
+     original = multiplier.t_critical_values
+ 
+-    def collapsed(critical: float, curves: Any, cluster: Any = None, centring: Any = None) -> Any:
+-        nus, values = original(critical, curves, cluster, centring)
++    def collapsed(critical: float, curves: Any, *settings: Any) -> Any:
++        nus, values = original(critical, curves, *settings)
+         return nus, np.full(len(values), critical)
+ 
+     monkeypatch.setattr(multiplier, "t_critical_values", collapsed)
+diff --git a/tests/unit/test_omitted_variable_plugin_design.py b/tests/unit/test_omitted_variable_plugin_design.py
+index 82814c85..3a2380f3 100644
+--- a/tests/unit/test_omitted_variable_plugin_design.py
++++ b/tests/unit/test_omitted_variable_plugin_design.py
+@@ -903,8 +903,8 @@ def test_the_reported_variance_is_the_plain_influence_variance() -> None:
+         def __getattr__(self, name: str) -> Any:
+             return getattr(self.operator, name)
+ 
+-        def variance(self, curve: Any) -> float:
+-            return 0.99 * float(self.operator.variance(curve))
++        def variance(self, curve: Any, **settings: Any) -> float:
++            return 0.99 * float(self.operator.variance(curve, **settings))
+ 
+     with pytest.MonkeyPatch.context() as patch:
+         patch.setattr(omitted_variable_module, "variance_operator", Corrected)
