@@ -1841,6 +1841,920 @@
      "num_threads": 1
     }
    ]
+  },
+  {
+   "index": 2,
+   "phases": {
+    "fit": {
+     "fits": {
+      "Q": [
+       50000,
+       50000
+      ],
+      "G": [
+       50000,
+       50000
+      ]
+     },
+     "calls": [],
+     "seconds": 1.333714327999985,
+     "redraw": 0,
+     "remaining": 1.333714327999985,
+     "rss_start": 576614400,
+     "rss_end": 676536320,
+     "rss_peak": 700657664,
+     "samples": 34
+    },
+    "first": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [
+      {
+       "kind": "_member_draws",
+       "rows": 100000,
+       "draws": 2000,
+       "seconds": 1.5897890290000305
+      },
+      {
+       "kind": "_member_draws",
+       "rows": 100000,
+       "draws": 2000,
+       "seconds": 1.563150888999985
+      }
+     ],
+     "seconds": 3.592120403000024,
+     "redraw": 3.1529399180000155,
+     "remaining": 0.4391804850000085,
+     "rss_start": 676536320,
+     "rss_end": 676618240,
+     "rss_peak": 758796288,
+     "samples": 155
+    },
+    "cached": {
+     "fits": {
+      "Q": [],
+      "G": []
+     },
+     "calls": [],
+     "seconds": 0.002731551000010768,
+     "redraw": 0,
+     "remaining": 0.002731551000010768,
+     "rss_start": 676618240,
+     "rss_end": 676618240,
+     "rss_peak": 676618240,
+     "samples": 2
+    }
+   },
+   "reports": {
+    "first": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "completed"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "completed"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "completed"
+      ],
+      [
+       "robustness_value",
+       "completed"
+      ],
+      [
+       "elements",
+       "completed"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "completed"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": true,
+     "attention": [],
+     "omissions": [
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": {
+      "reading": {
+       "tests": [
+        {
+         "name": "propensity[0]",
+         "mechanism": "propensity",
+         "level": "0",
+         "role": "estimated",
+         "statistic": 10.450764655694073,
+         "df": 10,
+         "p_value": 0.3963018490754623,
+         "tested": true,
+         "finding": false,
+         "chi_square_error": 0.00010329974671468266,
+         "chi_square_error_null": 9.934724914975131e-05,
+         "groups": [
+          {
+           "lower": 0.4841942321849749,
+           "upper": 0.49736340311708116,
+           "n": 10000,
+           "expected": 4944.242131092547,
+           "observed": 4998.0,
+           "moment": 109.13628266596726,
+           "z": 1.0792444156667393,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49536739185419765,
+           "upper": 0.4994680130487471,
+           "n": 10000,
+           "expected": 4973.4931099730875,
+           "observed": 4988.0,
+           "moment": 29.496305018317315,
+           "z": 0.29340159667102655,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4969197714547746,
+           "upper": 0.500954738006147,
+           "n": 10000,
+           "expected": 4988.718665715536,
+           "observed": 5080.0,
+           "moment": 182.96348852995362,
+           "z": 1.8254968062224834,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49806881429401284,
+           "upper": 0.5022350163849894,
+           "n": 10000,
+           "expected": 5000.871045142372,
+           "observed": 4969.0,
+           "moment": -63.425933680806054,
+           "z": -0.6343636765822714,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49903442068212633,
+           "upper": 0.5034285146901355,
+           "n": 10000,
+           "expected": 5011.65319146308,
+           "observed": 5041.0,
+           "moment": 58.90902675000239,
+           "z": 0.5904580247502762,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4999404938688854,
+           "upper": 0.5046218899593459,
+           "n": 10000,
+           "expected": 5022.006731094631,
+           "observed": 5006.0,
+           "moment": -31.808234537548945,
+           "z": -0.31948110943306673,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5008309109071933,
+           "upper": 0.5059290819995619,
+           "n": 10000,
+           "expected": 5032.802072120776,
+           "observed": 5034.0,
+           "moment": 1.8825083816410972,
+           "z": 0.018948685631098534,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5017719498102431,
+           "upper": 0.5074230020609132,
+           "n": 10000,
+           "expected": 5044.717396817382,
+           "observed": 5055.0,
+           "moment": 20.878480015022436,
+           "z": 0.21065642705037865,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5028731084562426,
+           "upper": 0.509488703622273,
+           "n": 10000,
+           "expected": 5059.941402394427,
+           "observed": 5003.0,
+           "moment": -111.11083571442332,
+           "z": -1.124482800527331,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5044348875874921,
+           "upper": 0.5253881212715248,
+           "n": 10000,
+           "expected": 5089.364933279632,
+           "observed": 4993.0,
+           "moment": -189.08566713725352,
+           "z": -1.9248766652485847,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.0013733597380570536,
+          0.9986266402619429
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 792,
+         "node": null,
+         "work": null,
+         "design_df": null
+        },
+        {
+         "name": "propensity[1]",
+         "mechanism": "propensity",
+         "level": "1",
+         "role": "estimated",
+         "statistic": 10.515729890564277,
+         "df": 10,
+         "p_value": 0.3873063468265867,
+         "tested": true,
+         "finding": false,
+         "chi_square_error": 0.00010646369856129084,
+         "chi_square_error_null": 0.00010069016571320787,
+         "groups": [
+          {
+           "lower": 0.47461187872847527,
+           "upper": 0.4955651124125079,
+           "n": 10000,
+           "expected": 4910.635066720368,
+           "observed": 5007.0,
+           "moment": 196.53452277713873,
+           "z": 1.9304405454893767,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4905112963777269,
+           "upper": 0.49712689154375744,
+           "n": 10000,
+           "expected": 4940.058597605574,
+           "observed": 4997.0,
+           "moment": 116.7664985014543,
+           "z": 1.153721589263784,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4925769979390869,
+           "upper": 0.49822805018975697,
+           "n": 10000,
+           "expected": 4955.282603182618,
+           "observed": 4945.0,
+           "moment": -20.237340050655668,
+           "z": -0.2005675628246389,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4940709180004382,
+           "upper": 0.4991690890928066,
+           "n": 10000,
+           "expected": 4967.197927879225,
+           "observed": 4966.0,
+           "moment": -2.924827996633881,
+           "z": -0.029056548418857544,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49537811004065413,
+           "upper": 0.5000595061311146,
+           "n": 10000,
+           "expected": 4977.993268905369,
+           "observed": 4994.0,
+           "moment": 32.22213271840344,
+           "z": 0.3208018488975268,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4965714853098645,
+           "upper": 0.5009655793178737,
+           "n": 10000,
+           "expected": 4988.34680853692,
+           "observed": 4959.0,
+           "moment": -58.47481460032935,
+           "z": -0.5833801402557001,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4977649836150106,
+           "upper": 0.5019311857059872,
+           "n": 10000,
+           "expected": 4999.128954857628,
+           "observed": 5031.0,
+           "moment": 64.06031651477362,
+           "z": 0.640485349503383,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4990452619938531,
+           "upper": 0.5030802285452254,
+           "n": 10000,
+           "expected": 5011.281334284464,
+           "observed": 4920.0,
+           "moment": -182.16506712464022,
+           "z": -1.8257509266773568,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5005319869512529,
+           "upper": 0.5046326081458024,
+           "n": 10000,
+           "expected": 5026.5068900269125,
+           "observed": 5012.0,
+           "moment": -28.541277835349476,
+           "z": -0.2869280848013664,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5026365968829188,
+           "upper": 0.5158057678150251,
+           "n": 10000,
+           "expected": 5055.757868907453,
+           "observed": 5002.0,
+           "moment": -105.94975244043619,
+           "z": -1.0713646371604122,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.0013733597380570536,
+          0.9986266402619429
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 774,
+         "node": null,
+         "work": null,
+         "design_df": null
+        }
+       ],
+       "omissions": [],
+       "n_repeats": 1,
+       "reported_repeat": 1,
+       "evaluation": "out_of_fold",
+       "floor": 10.0,
+       "cannot_show": [
+        "Balance on finitely many functions is a necessary condition only, and a calibrated weight can still be the wrong function of W.",
+        "The calibration test reads the calibration of the fitted score within groups of that score, and a coarsened score that is calibrated passes.",
+        "Out-of-fold readings pool the folds, so opposite miscalibrations in two folds can cancel.",
+        "A correct learner with many covariates relative to the sample size can fail the balance bands, and a reading's calibration test, because its out-of-fold predictions are noisier than the law; a correctly specified parametric learner fitted by maximum likelihood is conservative. A flexible learner's out-of-fold weights can fail them on most fits of a law it could represent; that describes those weights, not the law or the learner's quality.",
+        "A learned score nearly balances the functions it fits as terms, so on learned scores the balance bands are conservative there and informative mainly on other functions; declare them with functions=.",
+        "The p-values redraw each indicator from the score, which is exact for a declared mechanism; on an out-of-fold learned score the redraw holds the score fixed, and its size is the measured one in the docs."
+       ],
+       "family_size": 4,
+       "alpha": 0.05,
+       "reference": "redraw",
+       "draws": 2000,
+       "seed": 402,
+       "backend": "pandas"
+      },
+      "findings": [],
+      "codes": []
+     }
+    },
+    "cached": {
+     "validation": [
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "completed"
+      ]
+     ],
+     "diagnostics": [
+      [
+       "support",
+       "completed"
+      ],
+      [
+       "nuisance_models",
+       "completed"
+      ],
+      [
+       "score_equations",
+       "passed"
+      ],
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ]
+     ],
+     "sensitivity": [
+      [
+       "omitted_confounding",
+       "completed"
+      ],
+      [
+       "robustness_value",
+       "completed"
+      ],
+      [
+       "elements",
+       "completed"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "contour",
+       "completed"
+      ],
+      [
+       "evalue",
+       "completed"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "passed": true,
+     "attention": [],
+     "omissions": [
+      [
+       "corrections",
+       "not_applicable"
+      ],
+      [
+       "truncation_curve",
+       "deferred"
+      ],
+      [
+       "refute",
+       "deferred"
+      ],
+      [
+       "learners",
+       "deferred"
+      ],
+      [
+       "benchmark",
+       "deferred"
+      ],
+      [
+       "simulated_confounding",
+       "deferred"
+      ],
+      [
+       "missingness",
+       "not_applicable"
+      ],
+      [
+       "tipping_gamma",
+       "not_applicable"
+      ],
+      [
+       "marginal_bounds",
+       "deferred"
+      ]
+     ],
+     "answer": {
+      "reading": {
+       "tests": [
+        {
+         "name": "propensity[0]",
+         "mechanism": "propensity",
+         "level": "0",
+         "role": "estimated",
+         "statistic": 10.450764655694073,
+         "df": 10,
+         "p_value": 0.3963018490754623,
+         "tested": true,
+         "finding": false,
+         "chi_square_error": 0.00010329974671468266,
+         "chi_square_error_null": 9.934724914975131e-05,
+         "groups": [
+          {
+           "lower": 0.4841942321849749,
+           "upper": 0.49736340311708116,
+           "n": 10000,
+           "expected": 4944.242131092547,
+           "observed": 4998.0,
+           "moment": 109.13628266596726,
+           "z": 1.0792444156667393,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49536739185419765,
+           "upper": 0.4994680130487471,
+           "n": 10000,
+           "expected": 4973.4931099730875,
+           "observed": 4988.0,
+           "moment": 29.496305018317315,
+           "z": 0.29340159667102655,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4969197714547746,
+           "upper": 0.500954738006147,
+           "n": 10000,
+           "expected": 4988.718665715536,
+           "observed": 5080.0,
+           "moment": 182.96348852995362,
+           "z": 1.8254968062224834,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49806881429401284,
+           "upper": 0.5022350163849894,
+           "n": 10000,
+           "expected": 5000.871045142372,
+           "observed": 4969.0,
+           "moment": -63.425933680806054,
+           "z": -0.6343636765822714,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49903442068212633,
+           "upper": 0.5034285146901355,
+           "n": 10000,
+           "expected": 5011.65319146308,
+           "observed": 5041.0,
+           "moment": 58.90902675000239,
+           "z": 0.5904580247502762,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4999404938688854,
+           "upper": 0.5046218899593459,
+           "n": 10000,
+           "expected": 5022.006731094631,
+           "observed": 5006.0,
+           "moment": -31.808234537548945,
+           "z": -0.31948110943306673,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5008309109071933,
+           "upper": 0.5059290819995619,
+           "n": 10000,
+           "expected": 5032.802072120776,
+           "observed": 5034.0,
+           "moment": 1.8825083816410972,
+           "z": 0.018948685631098534,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5017719498102431,
+           "upper": 0.5074230020609132,
+           "n": 10000,
+           "expected": 5044.717396817382,
+           "observed": 5055.0,
+           "moment": 20.878480015022436,
+           "z": 0.21065642705037865,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5028731084562426,
+           "upper": 0.509488703622273,
+           "n": 10000,
+           "expected": 5059.941402394427,
+           "observed": 5003.0,
+           "moment": -111.11083571442332,
+           "z": -1.124482800527331,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5044348875874921,
+           "upper": 0.5253881212715248,
+           "n": 10000,
+           "expected": 5089.364933279632,
+           "observed": 4993.0,
+           "moment": -189.08566713725352,
+           "z": -1.9248766652485847,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.0013733597380570536,
+          0.9986266402619429
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 792,
+         "node": null,
+         "work": null,
+         "design_df": null
+        },
+        {
+         "name": "propensity[1]",
+         "mechanism": "propensity",
+         "level": "1",
+         "role": "estimated",
+         "statistic": 10.515729890564277,
+         "df": 10,
+         "p_value": 0.3873063468265867,
+         "tested": true,
+         "finding": false,
+         "chi_square_error": 0.00010646369856129084,
+         "chi_square_error_null": 0.00010069016571320787,
+         "groups": [
+          {
+           "lower": 0.47461187872847527,
+           "upper": 0.4955651124125079,
+           "n": 10000,
+           "expected": 4910.635066720368,
+           "observed": 5007.0,
+           "moment": 196.53452277713873,
+           "z": 1.9304405454893767,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4905112963777269,
+           "upper": 0.49712689154375744,
+           "n": 10000,
+           "expected": 4940.058597605574,
+           "observed": 4997.0,
+           "moment": 116.7664985014543,
+           "z": 1.153721589263784,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4925769979390869,
+           "upper": 0.49822805018975697,
+           "n": 10000,
+           "expected": 4955.282603182618,
+           "observed": 4945.0,
+           "moment": -20.237340050655668,
+           "z": -0.2005675628246389,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4940709180004382,
+           "upper": 0.4991690890928066,
+           "n": 10000,
+           "expected": 4967.197927879225,
+           "observed": 4966.0,
+           "moment": -2.924827996633881,
+           "z": -0.029056548418857544,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.49537811004065413,
+           "upper": 0.5000595061311146,
+           "n": 10000,
+           "expected": 4977.993268905369,
+           "observed": 4994.0,
+           "moment": 32.22213271840344,
+           "z": 0.3208018488975268,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4965714853098645,
+           "upper": 0.5009655793178737,
+           "n": 10000,
+           "expected": 4988.34680853692,
+           "observed": 4959.0,
+           "moment": -58.47481460032935,
+           "z": -0.5833801402557001,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4977649836150106,
+           "upper": 0.5019311857059872,
+           "n": 10000,
+           "expected": 4999.128954857628,
+           "observed": 5031.0,
+           "moment": 64.06031651477362,
+           "z": 0.640485349503383,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.4990452619938531,
+           "upper": 0.5030802285452254,
+           "n": 10000,
+           "expected": 5011.281334284464,
+           "observed": 4920.0,
+           "moment": -182.16506712464022,
+           "z": -1.8257509266773568,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5005319869512529,
+           "upper": 0.5046326081458024,
+           "n": 10000,
+           "expected": 5026.5068900269125,
+           "observed": 5012.0,
+           "moment": -28.541277835349476,
+           "z": -0.2869280848013664,
+           "clipped_share": 0.0
+          },
+          {
+           "lower": 0.5026365968829188,
+           "upper": 0.5158057678150251,
+           "n": 10000,
+           "expected": 5055.757868907453,
+           "observed": 5002.0,
+           "moment": -105.94975244043619,
+           "z": -1.0713646371604122,
+           "clipped_share": 0.0
+          }
+         ],
+         "contradictions": 0,
+         "boundary": 0,
+         "bound": [
+          0.0013733597380570536,
+          0.9986266402619429
+         ],
+         "clipped_share": 0.0,
+         "omission": null,
+         "reference": "redraw",
+         "draws": 2000,
+         "exceedances": 774,
+         "node": null,
+         "work": null,
+         "design_df": null
+        }
+       ],
+       "omissions": [],
+       "n_repeats": 1,
+       "reported_repeat": 1,
+       "evaluation": "out_of_fold",
+       "floor": 10.0,
+       "cannot_show": [
+        "Balance on finitely many functions is a necessary condition only, and a calibrated weight can still be the wrong function of W.",
+        "The calibration test reads the calibration of the fitted score within groups of that score, and a coarsened score that is calibrated passes.",
+        "Out-of-fold readings pool the folds, so opposite miscalibrations in two folds can cancel.",
+        "A correct learner with many covariates relative to the sample size can fail the balance bands, and a reading's calibration test, because its out-of-fold predictions are noisier than the law; a correctly specified parametric learner fitted by maximum likelihood is conservative. A flexible learner's out-of-fold weights can fail them on most fits of a law it could represent; that describes those weights, not the law or the learner's quality.",
+        "A learned score nearly balances the functions it fits as terms, so on learned scores the balance bands are conservative there and informative mainly on other functions; declare them with functions=.",
+        "The p-values redraw each indicator from the score, which is exact for a declared mechanism; on an out-of-fold learned score the redraw holds the score fixed, and its size is the measured one in the docs."
+       ],
+       "family_size": 4,
+       "alpha": 0.05,
+       "reference": "redraw",
+       "draws": 2000,
+       "seed": 402,
+       "backend": "pandas"
+      },
+      "findings": [],
+      "codes": []
+     }
+    }
+   },
+   "first_minus_fit": 2.258406075000039,
+   "first_over_fit": 2.693320696634268,
+   "ate": 0.49327905001883265,
+   "pools": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.34.106.0",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openmp",
+     "version": null,
+     "num_threads": 1
+    }
+   ]
   }
  ],
  "environment": {
