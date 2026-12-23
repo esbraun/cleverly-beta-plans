@@ -23,7 +23,8 @@ Part B (longitudinal in-sample fits) is coded and reviewed. Its count over regis
   - **Study pilot** ([brief](pilot-b-brief.md)): done, 4,000 draws a design. Every design at a limit passes with room. Two controls
     were not narrow enough, were widened (below) and have their own 4,000 draws.
   - **Design review** ([report](design-review-b1.md)): 1 blocker and 3 should-fix, all fixed. [Review 2](design-review-b2.md): queue as is.
-  - **Study run:** [brief](run-brief-b.md), ready. It needs a run-only thread. At registration `clause-binding-reasons.csv`
+  - **Study run:** [brief](run-brief-b.md), started 2026-12-23 15:43 UTC at `04bc4e2e` on `claude/project-thread-iwnu3o` (both
+    repos, checkpoints in `ckpt/x237b/`). The [page draft](evidence-page-b-draft.md) waits for its numbers. At registration `clause-binding-reasons.csv`
     needs two `implied by: every completed fit` rows (review 2, N6).
   - **Open with Eric** (decision card, 2026-12-23): whether events count, and in Part A's point fits too. Plan section 10 says
     what each answer drops. Only the point branch (cell 27) waits for it, and it is not coded.
