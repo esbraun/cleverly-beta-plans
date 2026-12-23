@@ -2,9 +2,9 @@
 
 ## Current state
 
-- **State** The branch implements [revision 2](plan.md). Independent review is underway. GCP capacity is occupied and targeted checks await a slot. The four study classifications depend on numerical identity.
-- **Branches** Library `codex/x296-histories` @ c5ab5374ce15e0b22b11b43e04c5025cf2d09f62, pushed.
+- **State** The branch passed focused repeat review and docs impact. Targeted checks and mutation controls are assigned to a GCP operator. No library PR until runtime verification clears.
+- **Branches** Library `codex/x296-histories` @ 8bdf35b659df364c51fd4b440340cf785a7e6fbe, pushed.
 - **Open PRs** None for implementation.
-- **Running jobs** Capacity watch only. No study or verification VM launched.
+- **Running jobs** Waiting for GCP capacity. Run the Riesz unit modules, plot matrix, sweep, inference registry, provenance and docs map with pytest, the three review mutations, Ruff, mypy, prose and nox docs. Keep logs private. No study results to register.
 - **Open decisions** None.
-- **Next step** Check independent review findings, run targeted verification on GCP and update the [draft](pr-body.md).
+- **Next step** Verify baseline results and deliberate mutation failures before finalizing the PR body.

@@ -2,9 +2,9 @@
 order: 279
 priority: S2
 title: [Avoid unused Riesz fold histories](scope.md)
-status: S2 EFA-113 in implementation review
+status: S2 EFA-113 awaiting GCP verification
 owner: Codex X296
-next: Check independent review findings, run targeted verification on GCP and update the [draft](pr-body.md).
+next: Verify baseline results and deliberate mutation failures before finalizing the PR body.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Check independent review findings, run targeted verification on GCP and up
 - 2026-12-23: Adopted the replay protection and classification findings. Focused repeat review pending.
 - 2026-12-23: [Repeat review](plan-review-2.md) cleared both findings. Implementation started.
 - 2026-12-23: Pushed the implementation and regression controls. The draft passed docs impact.
+- 2026-12-23: [Implementation review](implementation-review.md) led to a stride-preserving weighted policy start and revised guard. [Repeat review](implementation-review-2.md) cleared both fixes.
