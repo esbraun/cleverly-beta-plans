@@ -17,9 +17,9 @@ key,ltmle_cross_fitted,k1_lc_none_end,msm_logit,5.0,,190.0,180.0,0.9999996817748
 key,ltmle_cross_fitted,k2_l2_censored_competing,msm_identity,30.0,30.0,912.0,96.0,0.9999998302799042,0.9997222222222222,44.0,792.0,,,False,,
 key,ltmle_cross_fitted,k2_l2_censored_competing,msm_log,30.0,30.0,912.0,96.0,0.9999998302799042,0.9997222222222222,88.0,792.0,,,False,,
 key,ltmle_cross_fitted,k2_l2_censored_competing,msm_logit,30.0,30.0,912.0,96.0,0.9999998302799042,0.9997222222222222,48.0,792.0,,,False,,
-key,ltmle_cross_fitted,k2_l2_censored_end,msm_identity,5.0,5.0,380.0,360.0,0.9999993635497896,0.9997222222222222,40.0,14.0,equal40;unequal40,equal40;unequal40,False,,
-key,ltmle_cross_fitted,k2_l2_censored_end,msm_log,5.0,5.0,380.0,360.0,0.9999993635497896,0.9997222222222222,156.0,12.0,equal40;unequal40,equal40;unequal40,False,,
-key,ltmle_cross_fitted,k2_l2_censored_end,msm_logit,5.0,5.0,380.0,360.0,0.9999993635497896,0.9997222222222222,184.0,19.0,equal40;unequal40,equal40;unequal40,False,,
+key,ltmle_cross_fitted,k2_l2_censored_end,msm_identity,6.0,6.0,608.0,544.0,0.9999990382531718,0.9997222222222222,88.0,20.0,equal40;unequal40,,False,,
+key,ltmle_cross_fitted,k2_l2_censored_end,msm_log,6.0,6.0,608.0,544.0,0.9999990382531718,0.9997222222222222,252.0,18.0,equal40;unequal40,,False,,
+key,ltmle_cross_fitted,k2_l2_censored_end,msm_logit,6.0,6.0,532.0,476.0,0.9999991584714748,0.9997222222222222,254.0,21.0,equal40;unequal40,,False,,
 key,ltmle_cross_fitted,k2_l2_censored_survival,msm_identity,13.0,13.0,456.0,240.0,0.9999995756998147,0.9997222222222222,0.0,120.0,,,False,,
 key,ltmle_cross_fitted,k2_l2_censored_survival,msm_log,13.0,13.0,456.0,240.0,0.9999995756998147,0.9997222222222222,64.0,120.0,,,False,,
 key,ltmle_cross_fitted,k2_l2_censored_survival,msm_logit,13.0,13.0,456.0,240.0,0.9999995756998147,0.9997222222222222,60.0,120.0,,,False,,
@@ -40,7 +40,7 @@ key,ltmle_cross_fitted,k2_l3_censored_end,msm_log,8.0,8.0,380.0,300.0,0.99999946
 key,ltmle_cross_fitted,k2_l3_censored_end,msm_logit,8.0,8.0,380.0,300.0,0.9999994696247966,0.9997222222222222,380.0,30.0,equal40;unequal40,equal40;unequal40,False,,
 key,ltmle_cross_fitted,k2_l3_censored_survival,msm_identity,30.0,30.0,456.0,48.0,0.9999999151399486,0.9997222222222222,228.0,384.0,,,False,,
 key,ltmle_cross_fitted,k2_l3_censored_survival,msm_log,30.0,30.0,456.0,48.0,0.9999999151399486,0.9997222222222222,96.0,384.0,,,False,,
-key,ltmle_cross_fitted,k2_l3_censored_survival,msm_logit,30.0,30.0,456.0,48.0,0.9999999151399486,0.9997222222222222,228.0,384.0,unequal40,unequal40,False,,
+key,ltmle_cross_fitted,k2_l3_censored_survival,msm_logit,30.0,30.0,608.0,64.0,0.9999998868532664,0.9997222222222222,348.0,512.0,unequal40,,False,,
 key,ltmle_cross_fitted,k2_l3_none_competing,msm_identity,40.0,40.0,912.0,0.0,1.0,0.9997222222222222,360.0,816.0,,,False,,
 key,ltmle_cross_fitted,k2_l3_none_competing,msm_log,40.0,40.0,912.0,0.0,1.0,0.9997222222222222,184.0,816.0,,,False,,
 key,ltmle_cross_fitted,k2_l3_none_competing,msm_logit,40.0,40.0,912.0,0.0,1.0,0.9997222222222222,152.0,816.0,,,False,,
@@ -134,9 +134,9 @@ key,ltmle_in_sample,k2_l3_censored_survival,msm_logit,30.0,30.0,408.0,48.0,0.999
 key,ltmle_in_sample,k2_l3_none_competing,msm_identity,40.0,40.0,816.0,0.0,1.0,0.9997222222222222,68.0,720.0,,,False,,
 key,ltmle_in_sample,k2_l3_none_competing,msm_log,40.0,40.0,816.0,0.0,1.0,0.9997222222222222,0.0,720.0,,,False,,
 key,ltmle_in_sample,k2_l3_none_competing,msm_logit,40.0,40.0,816.0,0.0,1.0,0.9997222222222222,68.0,720.0,,,False,,
-key,ltmle_in_sample,k2_l3_none_end,msm_identity,11.0,11.0,340.0,240.0,0.9999995756998147,0.9997222222222222,68.0,259.0,equal40;unequal40,equal40;unequal40,False,,
-key,ltmle_in_sample,k2_l3_none_end,msm_log,6.0,6.0,340.0,340.0,0.999999398908124,0.9997222222222222,248.0,98.0,equal40;unequal40,equal40;unequal40,False,,
-key,ltmle_in_sample,k2_l3_none_end,msm_logit,6.0,6.0,340.0,340.0,0.999999398908124,0.9997222222222222,324.0,0.0,equal40;unequal40,equal40;unequal40,False,,
+key,ltmle_in_sample,k2_l3_none_end,msm_identity,11.0,11.0,374.0,264.0,0.9999995332698061,0.9997222222222222,102.0,285.0,equal40;unequal40,equal40,False,,
+key,ltmle_in_sample,k2_l3_none_end,msm_log,6.0,6.0,374.0,374.0,0.9999993387989563,0.9997222222222222,282.0,108.0,equal40;unequal40,equal40,False,,
+key,ltmle_in_sample,k2_l3_none_end,msm_logit,6.0,6.0,374.0,374.0,0.9999993387989563,0.9997222222222222,358.0,0.0,equal40;unequal40,equal40,False,,
 key,ltmle_in_sample,k2_l3_none_survival,msm_identity,30.0,30.0,408.0,48.0,0.9999999151399486,0.9997222222222222,0.0,300.0,,,False,,
 key,ltmle_in_sample,k2_l3_none_survival,msm_log,30.0,30.0,408.0,48.0,0.9999999151399486,0.9997222222222222,0.0,300.0,,,False,,
 key,ltmle_in_sample,k2_l3_none_survival,msm_logit,30.0,30.0,408.0,48.0,0.9999999151399486,0.9997222222222222,0.0,300.0,,,False,,
@@ -155,8 +155,8 @@ key,ltmle_in_sample,k3_l2_censored_survival,msm_logit,30.0,30.0,408.0,48.0,0.999
 key,ltmle_in_sample,k3_l2_none_competing,msm_identity,40.0,40.0,816.0,0.0,1.0,0.9997222222222222,0.0,768.0,,,False,,
 key,ltmle_in_sample,k3_l2_none_competing,msm_log,40.0,40.0,816.0,0.0,1.0,0.9997222222222222,0.0,768.0,,,False,,
 key,ltmle_in_sample,k3_l2_none_competing,msm_logit,40.0,40.0,816.0,0.0,1.0,0.9997222222222222,0.0,768.0,,,False,,
-key,ltmle_in_sample,k3_l2_none_end,msm_identity,9.0,8.0,340.0,280.0,0.9999995049831347,0.9997222222222222,56.0,139.0,equal40;unequal40,equal40;unequal40,False,,
-key,ltmle_in_sample,k3_l2_none_end,msm_log,8.0,8.0,340.0,300.0,0.9999994696247966,0.9997222222222222,56.0,118.0,equal40;unequal40,equal40;unequal40,False,,
+key,ltmle_in_sample,k3_l2_none_end,msm_identity,9.0,8.0,374.0,308.0,0.9999994554814616,0.9997222222222222,56.0,153.0,equal40;unequal40,equal40,False,,
+key,ltmle_in_sample,k3_l2_none_end,msm_log,8.0,8.0,374.0,330.0,0.9999994165872916,0.9997222222222222,66.0,130.0,equal40;unequal40,equal40,False,,
 key,ltmle_in_sample,k3_l2_none_end,msm_logit,8.0,8.0,340.0,300.0,0.9999994696247966,0.9997222222222222,68.0,0.0,equal40;unequal40,equal40;unequal40,False,,
 key,ltmle_in_sample,k3_l2_none_survival,msm_identity,30.0,30.0,408.0,48.0,0.9999999151399486,0.9997222222222222,0.0,324.0,,,False,,
 key,ltmle_in_sample,k3_l2_none_survival,msm_log,30.0,30.0,408.0,48.0,0.9999999151399486,0.9997222222222222,0.0,324.0,,,False,,
@@ -179,11 +179,11 @@ key,ltmle_in_sample,k3_l3_none_end,msm_logit,40.0,40.0,340.0,0.0,1.0,0.999722222
 key,ltmle_in_sample,k3_l3_none_survival,msm_identity,40.0,40.0,408.0,0.0,1.0,0.9997222222222222,0.0,384.0,,,False,,
 key,ltmle_in_sample,k3_l3_none_survival,msm_log,40.0,40.0,408.0,0.0,1.0,0.9997222222222222,60.0,384.0,,,False,,
 key,ltmle_in_sample,k3_l3_none_survival,msm_logit,40.0,40.0,408.0,0.0,1.0,0.9997222222222222,0.0,384.0,,,False,,
-configurations losing 0.5% to 1%,,,,,,,,,,,,,,,,492.0
-worst-case chance raises,,,,,,,,,,,,,,,,4.728825368549572e-05
+configurations losing 0.5% to 1%,,,,,,,,,,,,,,,,520.0
+worst-case chance raises,,,,,,,,,,,,,,,,4.8437399439937856e-05
 keys below target,,,,,,,,,,,,,,,,0.0
 primary,,,,,,,,,,,,,,,,10.0
 primary pass probability,,,,,,,,,,,,,,,,0.9528148029038415
-chance of any false red,,,,,,,,,,,,,,,,0.04723248534984403
-cpu hours at the cap,,,,,,,,,,,,,,,,6071.60202313929
-expected cpu hours,,,,,,,,,,,,,,,,1116.3062838326052
+chance of any false red,,,,,,,,,,,,,,,,0.047233634495598475
+cpu hours at the cap,,,,,,,,,,,,,,,,6178.449915824373
+expected cpu hours,,,,,,,,,,,,,,,,1171.0905150623635
