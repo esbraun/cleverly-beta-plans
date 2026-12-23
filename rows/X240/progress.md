@@ -2,17 +2,15 @@
 
 ## Current state
 
-Plans `audit/x240` follows #2089. Library `audit/x240` @ 8ee9169bd pushed.
-Code and claim reviews clear. GCP focused run passed 165 tests plus the
-corrected labelled test separately. All six witnesses fail on bdeda5662.
-Mypy passed on 369 source files. All 25 prose tests passed after the split.
-
-GCP wave x240-check-a (one hour). No study, library PR or decision for Eric.
+Plans `audit/x240` follows #2095. Library `audit/x240` @ 67cde0106 pushed.
+[PR #1275](https://github.com/esbraun/cleverly-tmle/pull/1275) queued, CI
+51209178444, docs impact 51209178519, verification 51209178520.
+Reviews clear. GCP integration passed 1,457 with 32 skips. See
+implementation-review.md for commands and the incomplete broad attempt.
+The launcher VM was deleted and both instance and disk lists returned zero
+matches. No study, active GCP job or open decision for Eric.
 Scratch: TEMP/x240-checks, efa240-tmle and efa-coord-plans worktrees.
 
-Monitor evidence.ps1 with evidence.sh at 004908e7f (complete data, evidence.log),
-and fix.ps1 with docs.sh at 8ee9169bd (docs.log). The initial broad test
-attempt (resume.log) lacked replicate files. Use the complete run, with
-the newer prose gate for the only subsequent change. Verify results before
-deleting the VM and checking disks. Finish the body, repeat docs impact and
-check the main incident #1268 (repair #1271) before opening a library PR.
+Next, check PR head, all jobs, mergeability and red main issues. Merge by
+merge commit when clear. Verify main CI, cancel any stale PR runs and close
+X240 via tools/plans.py close-row and a plans PR. Report next free row only.

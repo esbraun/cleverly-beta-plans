@@ -42,3 +42,29 @@ body. Repeat after finalizing the body or pushing more changes.
 | The labelled-arm test classified expanded display names. Its bootstrap assertion required a shared warning to remain contiguous with each restriction. | At 86e60e139 use the resolved fit request and pin Design I. At 205c312a4 require both count and prohibition pairs and the exact shared qualification once. On GCP this test fails on bdeda5662 with a supported OR and passes on the branch. |
 | Matrix policy parsing carried a gated label into reporting studies. | At 004908e7f label the two smaller studies reporting. A fresh review of both fixes found no weakened tests, policy changes or incorrect claims. |
 | The prose gate flagged a long paragraph. | At 8ee9169bd separate the designs and keep the claims. All 25 prose checks passed on GCP. |
+
+## Final integration at 67cde0106
+
+The prose split made the rerun notice a standalone paragraph. The pending
+ledger test caught the missing links. Both reports now link from that
+paragraph at 95ac4fadc. Fresh review confirmed unchanged figures and correct
+links. All six affected checks passed. Strict Sphinx HTML passed.
+
+Library #1263 conflicted in bootstrap attachment. A fresh review verified
+that the merge preserves both the target name and missing arm count reasons
+and keeps the inference waiver accurate. No findings.
+
+On GCP, with all canonical files present, the integration run at 67cde0106
+passed 1,457 tests with 32 skips. It used Python 3.13 in the locked dev and
+docs environment with four pytest workers and loadgroup scheduling.
+
+```sh
+python -m pytest -q -n 4 --dist loadgroup --tb=short tests/unit/test_case_control_known_prevalence_design.py tests/unit/test_case_control.py tests/unit/test_weight_calibration_case_control.py tests/unit/test_arm_leverage.py tests/unit/test_arm_leverage_derived.py tests/unit/test_derived_scale_and_bootstrap.py tests/unit/test_support_*.py tests/unit/test_method_evidence.py tests/unit/test_reruns_pending.py -k "test_support_ or test_arm_leverage or test_derived_scale_and_bootstrap or case_control or case-control or implementation_matrix or reruns_pending"
+```
+
+The six original-source failures cover direct and derived OR at each Design I
+count, the matched gate and labelled arms. Mypy passed on 369 files, strict
+Sphinx HTML passed, prose had no new findings, and changed-file Ruff and
+docs impact passed. The initial broad check lacked replicate files. A
+separate complete-data all-study check on the earlier branch reached 31%
+before cleanup. It supplies no full-suite verdict. Use the PR CI shards.
