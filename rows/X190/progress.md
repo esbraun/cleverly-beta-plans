@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State. Plans #2203, #2209, #2222, #2242, #2245 and #2247 merged. All reviews resolved. The [29 records and tables](results.md) include 85 fit iterations, 121 matched complete reports and 36 visibly incomplete reports. The final library changes after measurement only update docs and two shared tests.
+- State. Plans #2203, #2209, #2222, #2242, #2245, #2247, #2266 and #2276 merged. All reviews resolved. The [29 records and tables](results.md) include 85 fit iterations, 121 matched complete reports and 36 visibly incomplete reports. The final library changes after measurement only update docs and two shared tests.
 - Branches. Library `codex/x190-redraw` @ aa7636196f93c3c5d1ba6f70bc9d79f97669eeb5. Pinned measurements and driver in [results](results.md).
-- Open PRs. [cleverly-tmle #1293](https://github.com/esbraun/cleverly-tmle/pull/1293), mergeable, workflows queued on opening.
-- Running jobs. GitHub CI for #1293. GCP finished. Deleted the assigned VM, then verified zero matching instances, disks and reserved addresses. No local queue.
+- Open PRs. None. [cleverly-tmle #1293](https://github.com/esbraun/cleverly-tmle/pull/1293) merged as 3bbcf89e829fe9148efa4b65cd0c46d04b1e8150 after CI, verification and docs impact passed.
+- Running jobs. [Main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51462593611) on the merge. GCP finished. Deleted the assigned VM, then verified zero matching instances, disks and reserved addresses. No local queue.
 - Scratch: x190ops (private verification copy), x190-impl-cloudpickle (temporary dependency, local deletion refused).
 - Open decisions. None.
-- Next step. Check all three workflows on the pinned head. Fix failures, merge when green and conflict-free, verify main and close with tools/plans.py.
+- Next step. Verify main and close with tools/plans.py. See the review and check records below.
 
 ## Verification
 
