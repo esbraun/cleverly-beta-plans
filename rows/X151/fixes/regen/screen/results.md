@@ -16,6 +16,7 @@ Read by the rerun thread, registered by X151. Each record is on the cleverly-tml
 | `case_control_known_prevalence_small` | `16d313a0` | target cleared | The red primary clears. No red left. |
 | `two_phase_tmle` | `662dc876` | newly red | Three augmented case-cohort rows (`augmented_booster`, `_declared`, `_parametric`) have SE/SD 1.038 to 1.039, upper 1.0702 to 1.0722 against 1.07 (before 1.010 to 1.013). Coverage 0.970 to 0.973. Too wide. 27 other property rows, all 10 primaries and both txshift comparisons pass. |
 | `learner_assessment_point` | `33ee71d8` | target cleared | The red primary clears (L1 ATE SE/SD 1.155 to 0.974, coverage 0.987 to 0.969). No red left. Ungated readings moved both ways: `P-ok__base` SE/SD 1.113 to 0.934, coverage 0.945 to 0.925 (200 draws); `P-slow` at n 4,000 0.797 to 1.203, coverage 0.794 to 0.935. |
+| `ltmle_few_cluster` | `f5ae69ad` | one new red | 77 of 78 property rows, 6 of 6 primaries and 3 of 3 comparisons pass. Red: `drtmle_crossfit__equal10__j10__iid_t_control`, on its second clause, which reads the paired positive cell's SE/SD: upper 1.2525 against 1.2 (before 1.106). Positive cell: SE/SD 1.069 to 1.211, coverage 0.948 to 0.967. Too wide. |
 
 In every study above the mean estimates and biases are identical to the committed ones. In
 `learner_assessment_point` that holds for the effect estimates; the ladder and drift rows are
@@ -43,3 +44,25 @@ standard errors match the record), the critical value has median 2.06, 95th perc
 
 The calibrated propensity adds 1.5% of the 2.7% and the leverage factor 1.1%. The gate that fails reads
 SE/SD alone. Without the calibration's share its upper end would be about 1.055, inside the limit.
+
+## Why the few-cluster standard errors rose 13% in `ltmle_few_cluster`
+
+It is the leverage factor `(1 + B) / (1 - 2A + B)` read on clusters, not the calibration and not the
+held factor of 3. On 53 or 54 refitted draws of each cell (standard errors match the record):
+
+| `drtmle_crossfit`, `equal10` | new over old SE | square root of the factor |
+| --- | --- | --- |
+| 10 clusters | 1.127 | 1.127 |
+| 20 clusters | 1.065 | 1.065 |
+| 30 clusters | 1.043 | 1.043 |
+
+- The old standard error times the factor's square root is the new one, and DR-TMLE does not calibrate, so
+  X315 is not the cause. No refitted draw is held at 3, so X313's jump is not either. On `tmle_crossfit` the
+  calibration moves the standard error by 2.5% or less.
+- The rise falls as one over the number of clusters. That is why it dwarfs the 1% to 3% of the
+  other studies, which have thousands of independent rows.
+- On these laws the old interval was already about right at 10 equal clusters (SE/SD 1.069), so the
+  factor adds width on top of the t reference on 8 degrees of freedom. At 10 unequal clusters it helps: SE/SD
+  0.956 to 1.156 and coverage 0.933 to 0.964 for DR-TMLE.
+- `few_cluster_arm_means`, `few_cluster_floor_tmle` and the held `few_cluster_point_estimands` read the
+  same factor on clusters.
