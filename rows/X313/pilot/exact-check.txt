@@ -1,0 +1,4 @@
+10 unit within closed form 1.0079223 shipped base, brute force 1.0079223 m 0.9921
+10 weighted within closed form 1.02715502 shipped base, brute force 1.02715502 m 0.9736
+12 unit by cluster closed form 0.92150975 shipped base, brute force 0.92150975 m 1.0852
+30 weighted within closed form 0.99445521 shipped base, brute force 0.99445521 m 1.0056
