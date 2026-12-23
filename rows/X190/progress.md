@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State. The point assessment path on 6a08da3dad9 calls the same diagnostic through validation and diagnostics. The reviewed plan allows two readings under a finite cache budget. Full assessment stays the default.
-- Branches. Plans `codex/x190-plan` @ b02c5f3c1751. Library base 6a08da3dad9, planned branch `codex/x190-redraw`.
-- Open PRs. Plans claim #2203 precedes this plan. No library PR.
-- Running jobs. None. GCP only for all benchmarks, studies and expensive checks. Preview passed but the shared fleet was full at the first check.
+- State. Claim #2203 and plan #2209 merged. Implementation and benchmark declaration in progress. The complete battery stays the default. A finite cache can require two readings.
+- Branches. Plans `codex/x190-benchmark` @ b515e96966f6, library `codex/x190-redraw` @ 0dc51a8f690 from 6a08da3dad9.
+- Open PRs. None.
+- Running jobs. None. GCP only for all benchmarks, studies and expensive checks. Budget preview passed. The shared fleet was full at the last check.
 - Scratch: x190ops (private operator helper).
 - Open decisions. None for Eric.
-- Next step. Implement sections 3 and 4 and prepare the section 5 benchmark separately. Review both before measurement. Run baseline attribution first on the same machine.
+- Next step. Finish targeted witnesses and declaration. Review implementation and design separately. Correct findings before the run. Use the same VM for baseline and candidate measurements. Publish results in the guide and finish the draft PR body.
