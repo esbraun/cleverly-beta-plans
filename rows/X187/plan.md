@@ -1,6 +1,6 @@
 # X187 part B plan: centre each clustered variance on its own estimate's mass
 
-Rev 4, 2026-12-23
+Rev 5, 2026-12-23
 
 Code is cited at cleverly-tmle main `0ebd1067c`. Part A (labels, #1272) is merged; its plan is in git
 history. Probes: [strata_probe.py](probes/part-b/strata_probe.py), [witnesses.py](probes/part-b/witnesses.py).
@@ -169,6 +169,7 @@ reruns the scan (clusters with strata, three-arm ATT, known score, contrasts, we
 | `sensitivity/_tilt_targeting.py:739`, `:762` | pass the reported estimate's mass; the two arms take the parent's |
 | `effect_curves.py:640-692`, `estimators/base.py:1825-1862` | `ProjectionCurve` and `ProjectionDraw` store the coefficients' mass, one per curve, and the critical value reads it |
 | `estimators/iptw.py:2067` | the table reads the mass the report reads: the weights where the status supplies inference, one per row where it is withheld (an estimated mechanism). `_record` runs before `_inference_status`, so the table is built after the status |
+| `inference/influence.py:5904`, `:5917` | the public `ratio_estimates` takes `centring=` and passes it on, with one test |
 | `longitudinal/structural.py:1172`, `:4338-4358` | `_split_covariance` takes `centring=`, and `check_model` passes the weights of a weighted fit to all five calls. #1277 edits this file; merge main first |
 | `plotting/_diagnostics.py:1802` | `_variance_gap` tries the estimate's own mass and terms first. Today a clustered ATT gets a false "not this curve's variance" note |
 
@@ -209,7 +210,7 @@ New module `tests/unit/test_cluster_centring.py`; unequal clusters, treated shar
     projection band's critical value is `multiplier_critical_value` at the stratum's mass and differs at row
     mass. The IPTW table's row of the reported form equals the
     report's `plugin_std_error` before the leverage factor, for a declared and for an estimated mechanism.
-    On a weighted clustered fit a one-split `check_model` covariance equals `influence_covariance` of the
+    On a weighted clustered fit a one-split `check_model` covariance (`n_folds=1`) equals `influence_covariance` of the
     difference curves at the weights. Each fails today, except the IPTW estimated case, which fails when the
     weights are passed without reading the status.
 13. **Chained maps.** A contrast whose input is a `ratio()` of two strata, and one whose input carries a
@@ -220,7 +221,7 @@ New module `tests/unit/test_cluster_centring.py`; unequal clusters, treated shar
       `multiplier_critical_value` that passes a cluster, by keyword or position, and no centring;
     - each `variance` or `covariance` call on a `variance_operator(...)` result without `centring=`;
     - each direct `ParameterEstimate(...)` that sets `n_clusters` and no `centring`;
-    - each of these calls that hides its arguments behind `**`.
+    - each of these calls that hides its arguments behind `**` and does not name `centring=`.
 
     Every hit needs an entry with one of three reasons: stamped later (naming the stamp), clusters refused
     (naming the refusal), or a default mass, with why it is right on a **weighted** fit. "One per row" alone is no

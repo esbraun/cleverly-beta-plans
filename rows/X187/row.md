@@ -2,10 +2,10 @@
 order: 170
 priority: S2
 title: [Make clustered point inference invariant to arm labels](scope.md)
-status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B claimed 2026-12-23, [plan](plan.md) rev 4 in review
+status: Part A merged in cleverly-tmle #1272 (`0ebd1067c`). Part B: [plan](plan.md) rev 5 reviewed clean, ready to implement
 owner: Claude thread "Correct clustered ATT standard errors [X187]"
-next: Review the part B plan and fix its findings, then implement.
-fix: S2.1 | X187 | EFA-003 part B · Centre clustered stratum and three-arm ATT and ATC on their own arm | reviewed plan and merge | none
+next: Implement part B from the plan, section 9 order, in a new thread.
+fix: S2.1 | X187 | EFA-003 part B · Centre each clustered variance on its own estimate (strata, three-arm and known-score ATT, contrasts, sensitivity limits) | implementation review and merge | none
 ---
 
 ## Log
@@ -19,3 +19,4 @@ fix: S2.1 | X187 | EFA-003 part B · Centre clustered stratum and three-arm ATT 
 - 2026-12-23: [plan review b1](plan-review-b1.md): 1 blocker, 4 majors, 6 minors, all adopted in rev 2.
 - 2026-12-23: [plan review b2](plan-review-b2.md): 3 majors, 3 minors, all adopted in rev 3.
 - 2026-12-23: [plan review b3](plan-review-b3.md): 2 majors, 2 minors, all adopted in rev 4.
+- 2026-12-23: [plan review b4](plan-review-b4.md): 1 minor, folded into rev 5. The plan phase is done.
