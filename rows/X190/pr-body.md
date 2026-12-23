@@ -4,7 +4,7 @@ Start with `docs/user-guide/assessment.md`. A point TMLE fit can spend more time
 
 ## Evidence
 
-[Paired measurements and raw records](https://github.com/esbraun/cleverly-beta-plans/blob/2ceef89aba478716e57539cdfba729a88f59d1c8/rows/X190/results.md) cover 100,000 rows and 100 features on GCP. Warm medians were 1.32 s to fit, 3.63 s for first assessment (3.20 s redraws), 2.9 ms cached, 0.141 s for the preview and 0.196 s for partial assessment. Full assessment stays on by default because it caught both planted errors after recovery. No learner refits occurred during assessment. This is a work control, with no general speed claim.
+[Paired measurements and raw records](https://github.com/esbraun/cleverly-beta-plans/blob/2ceef89aba478716e57539cdfba729a88f59d1c8/rows/X190/results.md) cover 100,000 rows and 100 features on GCP. Warm medians were 1.32 s to fit, 3.63 s for first assessment (3.20 s redraws), 2.9 ms cached, 0.141 s for the preview and 0.196 s for partial assessment. Full assessment stays on by default because it flagged both arms of the planted propensity error after recovery. No learner refits occurred during assessment. This is a work control, with no general speed claim.
 
 Across 29 processes, the 121 complete reports agreed with their seeded baselines at absolute tolerance 1e-12 and relative tolerance 1e-11 for floats, with exact discrete checks. All 36 partial reports blocked a pass and preserved unrelated statuses. One new test module exercises both orders, eviction and design gates. No shared tests, exemptions, thresholds or support labels changed.
 
@@ -16,4 +16,11 @@ Updated the assessment and results guides, workflow, sensitivity API, validation
 
 ## Checks
 
-Pending independent review, targeted tests and paired measurements on GCP.
+- [x] Independent plan, implementation, benchmark design and results reviews. Resolved all findings.
+- [x] GCP Ruff lint and format, mypy (371 source files), targeted assessment, calibration, learner, sweep and plot matrix checks.
+- [x] Docs impact without waivers, prose and documentation checks, strict Sphinx build via nox.
+- [ ] Standard PR CI covers the suite and packaging checks. No registered evidence regeneration or roadmap change applies.
+
+GCP targeted library gate (documentation checks reported separately, including 7,831 after paragraph fixes).
+
+pytest: 2264 passed, 0 skipped.
