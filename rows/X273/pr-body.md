@@ -8,18 +8,22 @@ The fit now identifies the eligible difference in its own arm order. Adding risk
 
 The [property results](https://github.com/esbraun/cleverly-tmle/blob/main/docs/technical-reference/method-evidence/ctmle-derivative.md#theory-properties) distinguish the three-arm calibration check from the bias and standard error check. The R comparison addresses binary scenarios only.
 
-- **Stands** for `ctmle-derivative`. The attribution changes leave the fitted estimates, curves, standard errors and limits unchanged. The recorded coverage predates earlier interval changes and supplies no fresh measurement of today's procedure.
+- **Unaffected** for `ctmle-derivative`. Only the attribution of evidence changes. Fitted arrays, estimates, standard errors and interval limits cannot move. The existing [recorded-before note](https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/recorded-before.md) still applies to earlier changes to the interval. The archived coverage supplies no fresh measurement of today's procedure.
 - **Unaffected** for all other studies using the shared support, leverage or sensitivity paths. The new restriction applies only to C10. No reruns, artifact edits or verdict changes.
 
 ## Shared tests and review
 
 - `tests/unit/test_support_rows.py` replaces the broad C10 positives with checks against the five declared study cells, including a measured point estimate, missing or unmeasured targets and provisional intervals. It removes the expectation of automatic derived support on three arms.
 - `tests/tiers.py` lists `ctmle_derivative_support` in `EVERY_WITH_STUDY_IMPORTS` because the new tests exercise library behavior on study laws. The module covers both APIs, mixed requests, sparse arms, interval completion, reporting, persistence and numerical invariance. No floor or threshold changes.
+- In `tests/unit/test_arm_leverage_derived.py`, the shared concentration-note spy forwards the new `completed` keyword to the original helper. All assertions are unchanged.
 - Updated the collaborative TMLE reference and the guide to reading output. Reviewed the seven routed pages and optional references.
 
 ## Checks
 
-Passed `python -m tests.docs_impact --worktree --body-file <draft>` with the seven waivers below. Record focused test, lint, type, prose, strict docs build and implementation review outcomes before opening. CI remains pending.
+- GCP `mypy` passed on 369 source files. Both negative controls failed as expected when the reference check was removed and when the eligibility checks were widened. The restored source hash matched the original.
+- Passed `python -m tests.docs_impact --worktree --body-file <draft>` with the seven waivers below.
+
+Record final focused test, lint, prose, strict docs build and implementation review outcomes before opening. CI remains pending.
 
 Docs-waiver: docs/development/pull-requests.md: The existing CI jobs, profiles and shard rules stay the same.
 Docs-waiver: docs/development/testing-strategy.md: The new test uses the documented every-tier rule for library checks borrowing study helpers.
