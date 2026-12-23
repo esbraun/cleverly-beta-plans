@@ -19,3 +19,9 @@ Minor · src/cleverly/inference/multiplier.py:453–458. The public Simultaneous
 ## Outstanding verification
 
 No compute in this review. The red witness, targeted tests including mutation controls, sweep and plot gates, saved notebook regeneration and final docs impact with draft body remain with the row thread. No waivers or runtime results were available to certify.
+
+## Resolution
+
+Minor 1 resolved at 109c1d350d5. The support parameter now describes the family after
+exclusions and the required confidence level. Only the docstring changed. Targeted Ruff
+format and lint passed. No theory or statistical claim changed.
