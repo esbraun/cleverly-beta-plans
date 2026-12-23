@@ -1,6 +1,6 @@
 # X310 runner brief 3: `SequentialDR`, `LongitudinalIPSI` and `BlipProjection` with adaptive learners
 
-Rev 1, 2026-12-22. Study `two-fold-single-split`, stage 2, Google part. [Brief 2](runner-brief-2.md) is the cloud part.
+Rev 2, 2026-12-23 (workers pinned to one CPU each). Study `two-fold-single-split`, stage 2, Google part. [Brief 2](runner-brief-2.md) is the cloud part.
 
 **Operator:** the thread with the signed-in Google Cloud CLI. **Runner:** Sonnet 5.6 (`claude-sonnet-5-6`),
 medium effort, run-only. Read [the VM guide](../../guide/study-vm.md) first.
@@ -70,6 +70,18 @@ else is a **STOP**: report it and do not run.
 nohup .venv/bin/python -m tests.studies.two_fold_run draw --cells sdr:ad,ipsi:ad,blip:ad --look 1 \
   --shard $i/12 --output ~/x310-out --jobs 8 > ~/x310.log 2>&1 &
 ```
+
+**Pin the workers**, 60 seconds after every launch or relaunch:
+
+```bash
+D=$(pgrep -o -f "two_fold_run draw"); n=0
+for p in $(pgrep -P $D); do taskset -acp $n $p; n=$((n+1)); done; echo $n
+```
+
+It must print 8. "No such process" for a thread that has ended is harmless; run the loop twice. Without it `blip:ad` costs about 7,300
+CPU-seconds a chunk instead of 1,630: CatBoost's `predict` starts one thread per CPU in each of the eight workers, and they
+contend. After two minutes the load should be about 8 and system time below 10%. Pinning changes no number: the predictions are bit-identical at
+any thread count, and whole `blip:ad` rows agree pinned and unpinned.
 
 The log stays outside `~/x310-out`, because the driver refuses an output that holds anything it did not write.
 
