@@ -185,9 +185,11 @@ def still_cited(files: list[Path]) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
     for f in files:
         rel = f.relative_to(ROOT).as_posix()
-        pattern = citation_pattern(rel)
+        pattern, short = citation_pattern(rel), rel.removeprefix("rows/")
         for reader, text in texts.items():
-            if pattern.search(text) or rel in linked[reader]:
+            # The substring test is cheap and any match needs it; the pattern alone took 20 minutes
+            # on a row with thousands of files.
+            if (short in text and pattern.search(text)) or rel in linked[reader]:
                 out.setdefault(rel, []).append(reader)
     return out
 

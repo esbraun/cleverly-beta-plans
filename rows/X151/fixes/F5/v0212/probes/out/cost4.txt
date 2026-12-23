@@ -1,6 +1,0 @@
-C-a 8.7  C-b 5.8  C-c 42.8 (strata TMLE 6.6, strata DRTMLE 9.5, share3 14.1, share/crd 12.6)  C-d 1.0  C-e 3.0  C-f 0.2
-C total 61.5
-descope share/crd laws: -12.6 -> C 49.0
-descope fixed_bounds: -1.3 -> C 47.7
-descope J=30 in C-a/C-b, J=39 in C-c: -7.5 -> C 40.2
-descope share3 laws: -12.1 -> C 28.1

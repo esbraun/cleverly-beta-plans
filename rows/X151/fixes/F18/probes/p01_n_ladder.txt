@@ -1,6 +1,0 @@
-n2000 ate supported 1485 cov 0.946 se/sd 0.987 c_lab median 29.8
-n2000 ey1 supported 1486 cov 0.950 se/sd 0.990 c_lab median 29.8
-n4000 ate supported 1497 cov 0.934 se/sd 0.937 c_lab median 31.9
-n4000 ey1 supported 1497 cov 0.929 se/sd 0.933 c_lab median 31.9
-n8000 ate supported 1499 cov 0.907 se/sd 0.858 c_lab median 34.0
-n8000 ey1 supported 1499 cov 0.903 se/sd 0.855 c_lab median 34.0

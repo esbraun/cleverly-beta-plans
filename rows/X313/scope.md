@@ -4,7 +4,7 @@ Follow-up to X151-F18 · S3 · owns the exception Eric accepted for 0.2.12 (2026
 
 ## Evidence
 
-`../X151/fixes/F18/step7/result.md` and its review, at cleverly-tmle `0d99f070`.
+`861e276f:rows/X151/fixes/F18/step7/result.md` and its review, at cleverly-tmle `0d99f070`.
 
 - Where one row or cluster holds more than half of an arm's variance share (`1 - 2A + B < 1/2`), the
   library labels the estimate, holds that arm's factor at 3 and holds the degrees of freedom at 1.
@@ -24,7 +24,7 @@ X151 closes with these seen and not fixed. Read them on this row's fresh draws; 
 
 - `W_heavy_cl` (few clusters, heavy known weights) stays wide: ATE coverage 0.980. The few-cluster
   reference (median df 10.7) gives the width, not the leverage factor
-  (`../X151/fixes/F5/v0212/diagnosis-5c.md`). Library roadmap F28 is the limit.
+  (`861e276f:rows/X151/fixes/F5/v0212/diagnosis-5c.md`). Library roadmap F28 is the limit.
 - ATT intervals of the `SATT` cells run 6% to 10% wide, and `ATT30_0.6_noid` reads SE/SD 0.927 on EY0.
 - X151-F15, F16 and F17 (ATT just above the floor on mixture laws, steep tails, cells at the floor)
   were accepted by Eric as limits. Library roadmap F44 states them.
@@ -34,7 +34,7 @@ X151 closes with these seen and not fixed. Read them on this row's fresh draws; 
   held factor of 3. The 20% of fits that widened by more than 2% are all labelled, cover 0.986 and
   read a mean SE of 1.33 times the SD; the rest read 1.008. C-TMLE does not calibrate, so this is
   the hold and not X315. This row owns the red
-  (`../X151/fixes/regen/registration/isolate_ovb_ctmle.py`).
+  (`isolate_ovb_ctmle.py`).
 
 - The re-run few-cluster studies stay too wide, never short (cleverly-tmle PR 1267): the covariate pair
   of `clustered_unequal_cvtmle` (SE/SD 1.048, 99% upper end 1.079 against 1.07) and, in
@@ -48,7 +48,7 @@ X151 closes with these seen and not fixed. Read them on this row's fresh draws; 
 
 - The rerun of `few_cluster_point_estimands` waits for a fix that narrows clustered intervals at 9 to
   20 clusters. Check whether this row's rule does, with the projection in
-  `../X151/fixes/regen/screen/plan.md`, section 0.
+  `rerun-fcpe/hold.md`, which has the runner brief and scripts beside it.
 
 - Read widths on cleverly-tmle `6a08da3d` (#1285) or later. Clustered stratum standard errors now read
   their own stratum's mass (X187 part B). In one draw of each combination of `few_cluster_point_estimands`,
@@ -57,7 +57,7 @@ X151 closes with these seen and not fixed. Read them on this row's fresh draws; 
 ## First step
 
 Derive a degrees-of-freedom rule that is continuous across the floor for clustered fits, and plan its
-study. Read F5's rejection of a cluster-count df (`../X151/fixes/F5/plan.md`, "ct still rules out
+study. Read F5's rejection of a cluster-count df (`861e276f:rows/X151/fixes/F5/plan.md`, "ct still rules out
 vs_cl").
 
 ## Acceptance criteria
