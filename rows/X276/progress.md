@@ -2,12 +2,19 @@
 
 ## Current state
 
-- State: plan rev 4 is final. Three reviews; the last found no blocker or major. Nothing is
-  implemented.
-- Branches: none in cleverly-tmle. Start one from main (the plan's anchors are at `8777b639`).
+- State: plan rev 4 is implemented on cleverly-tmle `claude/project-thread-kffe3v`: code, tests
+  and docs. No study runs.
+- Next step: implementation review ([review](implementation-review.md)), remediation, then open
+  the PR with [pr-body.md](pr-body.md).
 - Open PRs: none. Running jobs: none. Open decisions: none.
-- Next step: implement section 4 of [plan.md](plan.md), then its tests, then docs. No study runs.
-- Overlap: section 9 of the plan. Read it again if #1269 or #1273 has merged.
+
+## Log
+
+- 2026-12-23: implemented. ruff, mypy, `sphinx-build -W`, prose and docs_impact pass; the new
+  module (40 tests) and the related modules of plan section 5 pass.
+- Difference from the plan: T7 compares the replays' statuses through `_refit_bound`, because the
+  curve's frame holds no status column.
+- The placebo test of T8 is not vacuous: hazard `LTMLE` reads "passed" on the same panel (X320).
 
 ## Probes
 
