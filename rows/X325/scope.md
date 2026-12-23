@@ -1,26 +1,27 @@
-# X325 Decide which levels the plain omitted-variable limits may claim
+# X325 Two fold-evaluated paths that read another rule or mass
 
-Opened on 2026-12-23 by the X321 plan review (finding 3).
+Follow-ups of X187 part B (cleverly-tmle #1279, merged in #1285 as `6a08da3d`) · S3 · method. Both predate
+X187 and both were read from the code, not measured.
 
-## Why
+## Findings
 
-`omitted_variable_bounds` on an estimate with no special feature, such as the ordinary complete-data ATE, asks the evidence registry
-nothing (`_limit_reading`, `src/cleverly/sensitivity/omitted_variable.py:1769` at cleverly-tmle `6a08da3d`). Its limits print
-with no reading, so a user cannot tell what was measured. Two studies cover it:
+1. **Omitted-variable limits.** With `cv_evaluation=True` and no learned rule, the estimate reports the
+   fold-wise variance (`cross_validated_variance`), and the limits of its omitted-variable bound read the
+   pooled centred rule on the weights. So at zero strength the limits are not the estimate's own interval,
+   also with equal clusters. The function in `sensitivity/omitted_variable.py` that computes the standard
+   error of a bias-adjusted bound states the exception in its docstring.
+2. **Refusal of unequal masses.** `fold_evaluated_cluster_refusal` in `estimators/tmle.py` compares arm
+   masses for `att`. A known-score ATT averages over the declared propensity, `w g0`, so its denominator
+   mass is that. The refusal can then fire on equal masses or miss unequal ones.
 
-- `omitted-variable-bound-se` (`tests/studies/omitted_variable_bound.py`): ATT, ATC and ATE, a linear law, in-sample GLM, n = 1,000,
-  strengths .5 and .3;
-- `omitted-variable-bound-plugin-se` (`tests/studies/omitted_variable_bound_plugin.py`).
+## First step
 
-Both read plus or minus 1.96 SE, which is one-sided .975. The default limit is one-sided .95.
+Reproduce each on current main with a small clustered draw. For 1, compare the zero-strength limits with
+the interval. For 2, build one draw with equal arm masses and unequal `w g0` masses, and the reverse.
 
-## What the plan must settle
+## Acceptance criteria
 
-1. Whether the plain bound gets registry rows, by which estimands, learners and fold schemes, and at which levels and strengths.
-2. What an ordinary fit outside those cells prints. A row makes many fits descriptive that print no note today.
-3. Whether new cells are needed at .95. X321's study D (`ovb-limit-default-level`) is the pattern.
-4. Whether the plain E-value needs the same.
-
-## Not in this row
-
-X321 makes the width of an in-sample outcome model reach these limits. Implement after X321, which adds the level axis.
+- At zero strength the limits equal the interval of a fold-evaluated estimate, clustered or not, or the
+  bound refuses its limits and says why.
+- The refusal reads the mass the estimate divides by, with a witness that fails on the arm mass.
+- The docstring and any docs page that state the exception change with it.
