@@ -2,9 +2,9 @@
 order: 221
 priority: S1
 title: [Protect population ATE inference when few sites respond](scope.md)
-status: S1 EFA-055 library change, study and registration in library PR 1269, waiting for green CI
+status: done, library PR 1269 merged as 913b0c66
 owner: Claude thread "Implement few-responding-sites limit"
-next: Merge library PR 1269 on green CI ([progress](progress.md)).
+next: None.
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: Merge library PR 1269 on green CI ([progress](progress.md)).
 - 2026-12-22 Library change and tests pushed on `claude/project-thread-kjbr9u`.
 - 2026-12-22 Eric on the label question: "Keep supported, state the limit". The plan already builds that.
 - 2026-12-22 Study run finished (85 minutes, 4 cores): 5 of 104 cells red, all `predicted shortfall`, lowest coverage 0.8756. Registered under `X238-rare-clusters`. Two post-run reviews, all findings fixed. Library PR 1269 opened.
+- 2026-12-23 Library PR 1269 merged as 913b0c66 on 29 green jobs. No finding is left open.
