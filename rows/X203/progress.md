@@ -2,6 +2,8 @@
 
 ## Current state
 
-Plan rev 1 merged in #2210. Formal review at 41c087be9766 cleared implementation. Include the two numerical witnesses in plan-review.md. Implement on `codex/x203-ties` from library 6a08da3dad96. Next, independent implementation and statistical documentation reviews, targeted GCP verification and the docs gate. No running jobs or open decisions.
+Library `codex/x203-ties` @ 981e89f256c, based on 6a08da3dad96. The implementation review found a missing cutoff witness. Fixed in e0950481c74 and verified in implementation-review-2.md. The numerical tests include overflow and an unrepresentable winner interval. Docs impact passed with pr-body.md. Statistical documentation review and GCP checks precede a library PR. No study or unresolved design decision.
 
-No registered driver under tests/studies or tests/canonical invokes this replay. The ordinary survival, calibration and refutation studies are unaffected. Use the finite law oracle and guarded public regression tests, including both original audit probes. No study run is due.
+The validation operator is waiting for a GCP slot. No VM launched yet. Verify the two new unit modules, existing continuous confounding, survival assessment, refutation, memory and cost, sweep coverage, plot matrix, docs map, tiers, Ruff, mypy, prose, nox docs and both original guarded probes (H2-ties.py and continuation_ties.py 24). Record outcomes and resolve findings before opening the PR. Recheck the pushed head and the fleet before resuming.
+
+No registered driver under tests/studies or tests/canonical invokes this replay. The ordinary survival, calibration and refutation studies are unaffected. Use finite law and guarded public regression tests. No study run is due.
