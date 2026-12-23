@@ -26,3 +26,14 @@ weights. Check whether a decision to cover weighted fits is recorded anywhere.
 - LJ1 and PJ1 cover only the policies their cells ran, unless an exact argument covers more.
 - The containment check fails a row that leaves the axis unset.
 - Unweighted controls keep their verdicts. Coordinate the band rows with X264.
+
+## Small points from the review of PR 1285
+
+They concern the same resolver and its texts, on longitudinal fits. None licenses too much.
+
+- `SurvivalDRTMLE(max_iter=100)` reads "looser targeting", because `_targeting_settings` compares with the class's own
+  default of 200. The hazard study ran 100.
+- `fit_configuration` names a `guard=()` fit `SurvivalDRTMLE`, while `path_method` and the support key treat it as hazard
+  `LTMLE`. Its E-value limit is descriptive where the identical `LTMLE` fit is licensed. Use one name.
+- `plain_mismatches` prints "treatment plans cleverly cannot name" for a blip coefficient or `ey_reference`, which names
+  no plan.
