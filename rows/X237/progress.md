@@ -2,24 +2,29 @@
 
 ## Current state
 
-2026-12-23, implementation phase, Part A of [plan.md](plan.md) rev 6. Part B (longitudinal) comes after Part A ships.
+2026-12-23. **State:** Part A of [plan.md](plan.md) rev 6 (point TMLE) is coded, reviewed twice and once more after
+registration, and its study passed. It waits only for a batch PR in cleverly-tmle that merges six fixes with one CI run.
+Part B (longitudinal in-sample `LTMLE`) has not started and does not need Part A merged to be planned.
 
-- **Branch:** cleverly-tmle `claude/project-thread-ci8r2m`, from main `4940e26b`. Open PR: cleverly-tmle #1280.
-- **Done:** `src/cleverly/_design_width.py` (count, units, texts), the limits in `_support_rows.py`, the
-  condition in `_support.py`, the summary note `wide_design`, `tests/unit/test_design_width.py` and
-  `test_design_width_studies.py`, and the existing tests whose small fits moved.
-- **Reviews:** [two implementation reviews](implementation-review.md), the second clean. All findings fixed.
-- **Study:** `in-sample-design-width` is written on the branch (`tests/studies/_design_width_law.py`,
-  `canonical_in_sample_design_width.py`, `in_sample_design_width_properties.py`, `_pilot.py`,
-  `tests/unit/test_in_sample_design_width_design.py`). How it differs from section 5 of the plan is
-  [below](#the-study-against-section-5).
-- **Design reviews:** [two, with their remediation](design-review.md). The second says queue, and its text fixes are made.
-- **Run:** finished 2026-12-23 03:31 UTC at `d80d4309`. 73 of 73 gated cells and 3 of 3 primary tests pass, no fit failed, no
-  red cell. SE ratios at the limits .976 to 1.010, coverage .945 to .957. The record is merged into the branch.
-- **Registered:** the page, registry, grid, `evidence.md`, `index.md` and the limits of `T11.in_sample` and `T12` are on the
-  branch. The [final review](implementation-review.md#final-review-registration-docs-and-merged-code) has no open finding.
-- **Next steps, in order:** merge cleverly-tmle #1280 (merge commit once CI is
-  green), then Part B. The `claude/project-thread-836c2o` branches stay until the PR merges.
+- **Branches:** cleverly-tmle `claude/x237-batch-head` @ `40bdbdc3`, the head the batch takes: PR #1280's head `10c120d3` on
+  `claude/project-thread-ci8r2m` and one commit that adds the new `.fit` calls to two test lists. Runner branches
+  `claude/project-thread-836c2o` (both repos) stay until the batch has merged.
+- **Open PRs:** cleverly-tmle #1280, closed by the batch. Its CI was cancelled after its one failure was noted: most
+  "every" shards never ran on it, so the batch's CI is their first run.
+- **Running jobs:** none.
+- **Open decisions:** none. Eric chose .02 on 2026-12-22, and the constants are `DESIGN_WIDTH_LIMIT` and `CLUSTER_WIDTH_CAP`
+  in `src/cleverly/_support_rows.py`.
+- **Next step, Part B, plan phase:** read plan.md section 1 (Part B) and `pilot/`, derive how the training residuals of the
+  node regressions compound under a regimen (the point formula 1 - d/m understates it: two nodes, 1,000 rows and 100
+  covariates cover .787, and 25 covariates .933), pilot the ratio of columns to the rows that follow the regimen at each
+  node, then write the plan revision and have it reviewed. `src/cleverly/_design_width.py` counts the columns, and
+  `tests/studies/_design_width_law.py` holds the laws of Part A's study.
+- **Study result, Part A:** run finished 2026-12-23 03:31 UTC at `d80d4309`. 73 of 73 gated cells and 3 of 3 primary tests
+  pass, with no failed fit. SE ratios at the limits .976 to 1.010, coverage .945 to .957.
+- **Reviews:** [implementation](implementation-review.md), [design](design-review.md). No open finding.
+
+Notes on Part A:
+
 - **Moved labels:** [moved-labels.md](moved-labels.md), for the reviewer.
 - **Differences from the plan's text:** the learned-rule sentence names its studied design ("at most 6 columns on at least
   2,000 rows"). The advice is in the reason and in the summary note, in the same words.
@@ -27,8 +32,6 @@
   reads `T12`. Both passed.
 - **Count differs from the plan's words** where the plan counted a fitted model's columns: products and powers of arm
   indicators, and all but one spline basis of an indicator, are left out because they are zero or repeats (review F7).
-- **Open decisions:** none. Eric chose .02 on 2026-12-22.
-- **Hold:** none. The 0.2.12 freeze is over, and main at `ac229ecb` is merged into the branch (2026-12-23).
 - **Stop rule:** if a registered cell moves label and section 4 does not name it, revise the plan. Never raise the limit.
 - **Overlap:** X238 also edits `support_for` and the reason texts. Whichever lands second merges main.
 - **Useful scripts:** `pilot/pilot5.py` to `pilot7.py` (coverage at the limits), `pilot/review4/spline.py` and
