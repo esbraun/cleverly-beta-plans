@@ -473,9 +473,29 @@ X320 edits `validation/_interpretation.py` and not these files. X276 (#1281) and
 
 1. *Is .02 right for longitudinal fits?* Yes for the rows each regression is fitted on. A two-visit trial of 1,000 people has about 250 on each static plan, so an in-sample fit is supported up to 5
    columns at visit 2. The handoff says so in plain words.
-2. *Should events count, and in point fits too?* **Asked of Eric** on 2026-12-23 (decision card in the row's thread). The recommendation is yes for both, at the same .02, which is one column per 12.5 events. Part A's rule supports
-   just under 80 columns on 4,000 rows. With 86 events in them SE/SD is .961 for a level and .943 for the effect, coverage .940, against .984 and 1.005 at 3 columns. The rest of the plan does not wait for the answer: "point and
-   longitudinal" adds the point branch, "longitudinal only" drops it with cell 27, and "rows only" drops the events with
-   their tests, the events column of section 4, cells 25 to 27 and 33 to 36 and the rare-hazard control, and puts the measured loss in the rows' limits.
+2. *Should events count, and in point fits too?* **Yes, in both. Eric chose it** on 2026-12-23 ("Yes, point and longitudinal fits", on
+   "Should rare events also count toward the 2% column limit?"), at the same .02, one column per 12.5 events. Nothing in this plan drops out. The reason: Part A's rule supported
+   just under 80 columns on 4,000 rows. With 86 events in them SE/SD is .961 for a level and .943 for the effect, coverage .940, against .984 and 1.005 at 3 columns.
+   Cell 27 is not in the longitudinal study, which was declared before the answer. It is in a study of its own, `in-sample-design-width-events` (section 11).
 3. *Per estimate or per fit?* Per estimate. A fit-level label would hold back a well-measured early horizon because of a late one.
 4. *Should a penalty lower the count?* No, as in Part A.
+
+## 11. The study of events in point fits
+
+`in-sample-design-width-events` reads cell 27 and the other branches of the point count. Every design is a `TMLE` with a correct logistic regression on `W ~ N(0, I)`, a
+randomized treatment and the observed share as its mechanism, far inside the limit on rows. `Y ~ B(expit(b + s S + .4 A))`: "uneven" is `b = -5`, `s = 2.5`, and "rare" is `b = -4.5`, `s = 1`.
+
+| design | rows | columns | effective events, mean | what it reads |
+| --- | --- | --- | --- | --- |
+| `uneven_4k` | 4,000 | 16 | 239 | cell 27 |
+| `rare_4k` | 4,000 | 5 | 86 | an even, rare risk |
+| `by_arm_8k`, uneven | 8,000 | 13 within an arm | 209 in the rarer arm | the count within each arm |
+| `weighted_4k`, uneven, lognormal weights | 4,000 | 12 | 192 | the Kish size of the events |
+| `uneven_wide`, control | 4,000 | 80 | 239 | at the limit on rows, past it on events |
+| `rare_wide`, control | 4,000 | 80 | 86 | the same |
+
+- Each width is the largest that keeps 99.5% of draws inside. Every design runs 20,000 replications, and the primary phase is `uneven_4k` at 2,800.
+- At a limit: the calibration bands and the bias margin of Part A, and the shares of supported and inside labels at or above .99. The arm means are reported.
+- Controls: the upper end of the SE-ratio interval below **.98**, the ratio that the limit itself allows by its formula, and every completed fit names the width. A ceiling of .95 as in Part A
+  would not hold for `uneven_wide`: its ratio is about .945, because at the limit on rows an uneven risk loses only a few percent.
+- A red calibration cell withdraws the count of events for its branch. The limit does not move.
