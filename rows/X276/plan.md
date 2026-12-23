@@ -1,5 +1,5 @@
 # X276 Match survival guard evidence to the fitted engine
-Rev 3, 2026-12-23
+Rev 4, 2026-12-23
 
 Library anchors are at cleverly-tmle `8777b639` (main on 2026-12-23), under `src/cleverly/` unless a
 path says otherwise. "Native" is `LTMLE(survival_model="hazard")`, "empty" is
@@ -135,13 +135,12 @@ def _boundary_reach(self, data, plans, **flags) -> str | None:
   It also returns nothing when no censoring is declared, so `G51.estimated` keys do not change.
 - `_boundary_kind` becomes `None` by inheritance, and the class line at `drift.py:1667` goes.
   `tests/unit/test_boundary_node_variance.py:583` reads it and moves to a behavior check.
-- `_settings_refusal` (`drift.py:1799`) gains, for an empty guard with `cluster_variance="jackknife"` or
-  `replicate_variance="refit"`, an `API_REDIRECTION` record `EMPTY_GUARD_VARIANCE_REFUSAL`:
-  "SurvivalDRTMLE with guard=() is hazard LTMLE, and this class takes no refitted variance.", with
-  the alternative "Fit LTMLE(survival_model='hazard'), which takes
-  cluster_variance='jackknife', or replicate_variance='refit' with n_folds=1." It applies when exactly
-  one of the two is set, after the present checks. Both together, and any invalid value, keep the
-  base error.
+- Override `_jackknife_configuration_refusal(route)` (`estimator.py:7103`): with a route and an empty
+  guard it returns an `API_REDIRECTION` record `EMPTY_GUARD_VARIANCE_REFUSAL`, else `super()`'s answer.
+  Text: "SurvivalDRTMLE with guard=() is hazard LTMLE, and this class takes no refitted variance."
+  Alternative: "Fit LTMLE(survival_model='hazard'), which takes cluster_variance='jackknife', or
+  replicate_variance='refit' with n_folds=1." Both base refusal sites reach this method. It is not in
+  `_settings_refusal`, which runs before the base checks and would hide their errors.
 - `_truncation_mode`'s base docstring (`estimator.py:10872`) names `SurvivalDRTMLE` as always `"off"`:
   correct it.
 
@@ -194,7 +193,9 @@ New module `tests/unit/test_survival_guard_support.py`, library tier. Shared fit
   as held, on the panels of T2, T3 and T4.
 - **T6, invalid guards.** `("Q",)`, `("g",)` and `("g", "Q")` raise `CapabilityError` with
   `GUARD_REFUSAL`. The jackknife and refit settings raise the present text on the corrected guard and
-  `EMPTY_GUARD_VARIANCE_REFUSAL` on the empty one.
+  `EMPTY_GUARD_VARIANCE_REFUSAL` on the empty one. On the empty guard, both settings
+  together keep the base refusal, and jackknife with `replicate_variance="bogus"` or `alpha=2.0`
+  keeps the base error.
 - **T7, replay.** `truncation_curve` of an empty fit equals native's in values and statuses, at the
   fitted bound and at a clipping bound. The corrected fit refuses it.
 - **T8, notes.** The weight-calibration and learner-assessment notes about the correction appear on the
