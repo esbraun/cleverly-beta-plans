@@ -2,9 +2,9 @@
 order: 269.5
 priority: S1
 title: [Bind the sensitivity limits of the bounds and the E-value to the measured confidence level and model width](scope.md)
-status: S1 fix, claimed for its plan phase
+status: S1 fix, plan rev 1 in review
 owner: Claude thread "Plan fix for audit follow-up [X321]"
-next: Confirm the finding, then plan (scope.md). Reuse the `levels` axis of the evidence scope, in cleverly-tmle main since PR 1285 (X286).
+next: Plan review ([plan.md](plan.md)), then implementation. Study D (about 12 CPU-hours, cloud) decides the default level.
 ---
 
 ## Log
