@@ -35,11 +35,17 @@
 - **Deferral code done** (`impl-l23-deferral-brief.md`): cleverly-tmle `claude/x54-l23-deferral`,
   head `d402d96f`, five commits on `42b62b94`, two reviews, the second ready
   (`code-review-l23-property.md`). The S-l2 reading prices at 2,195 CPU-h without step cells.
-  `claude/x54-l23-code` is still at `42b62b94`; the row thread fast-forwards it. The step pilots read
+  The step pilots read
   with `few_cluster_longitudinal_pilot s-l2 PILOT --step STEP --output DIR`.
-- Running: the S-l2 step pilot (`pilot-l2-step-brief.md`, branches `claude/x54-l2-step-a`, `-b`).
-- Next: read the S-l3 pilot, and its step pilot if a key misses a size law; read the step pilots with
-  the new code; declare budgets and gates; property brief.
+- cleverly-tmle `claude/x54-l23-code` is at `8addf6fb`, with deferral, step cells and resolution
+  (reviewed twice, `code-review-l23-property.md`).
+- **S-l2 is ready to declare** (plan rev 7.9): the step pilot is read and the budget is 2,500 CPU-h.
+- **S-l3 pilot read** (plan rev 7.10): 1,116 CPU-h expected. Its step pilot
+  (`pilot-l3-step-brief.md`, two runners, branches `claude/x54-l3-step-a`, `-b`) is the last input.
+- X187 is on cleverly-tmle main (`0ebd1067c`) and moves no longitudinal number; F5 0.2.12 is merged.
+  X238's study still runs.
+- Next: read the S-l3 step pilot; a short review of `8addf6fb`; merge main (with X238) into the study
+  branch; declare both studies; property brief.
 - Open decisions: none.
 
 One dated entry per step, newest last.
