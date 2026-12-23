@@ -4,7 +4,7 @@ priority: S1
 title: [Protect in-sample ATE inference with many covariates](scope.md)
 status: S1 EFA-054 fix confirmed; Part A of [plan](plan.md) rev 6 done, its study passed; cleverly-tmle #1280 merges in a batch PR
 owner: Claude project threads "Implement wide-data ATE interval labels [X237]" (Part A, until it merges) and "Limit wide-data longitudinal intervals [X237]" (Part B)
-next: Part B, longitudinal in-sample fits: plan phase under way since 2026-12-23 ([progress](progress.md)).
+next: Part B, longitudinal in-sample fits: implement [plan-b.md](plan-b.md) rev 7, reviewed clean on 2026-12-23. Start from [progress](progress.md).
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: Part B, longitudinal in-sample fits: plan phase under way since 2026-12-23
 - 2026-12-22: Part A's code and tests are on cleverly-tmle branch `claude/project-thread-ci8r2m`. No docs, study or PR yet.
 - 2026-12-23: the study `in-sample-design-width` passed all 73 gated cells and 3 primary tests. Registered, and the final review's findings are fixed.
 - 2026-12-23: Part B claimed by the thread "Limit wide-data longitudinal intervals [X237]"; plan phase.
+- 2026-12-23: Part B planned in [plan-b.md](plan-b.md), rev 1 to 7. Seven reviews: rev 1 to 3 had blockers or majors on rare events, closing sites and pairs; rev 4 to 6 on how labels combine. [Review 7](plan-b-review-7.md): implement, one nit, which the handoff carries. Whether events count is on a decision card to Eric.
