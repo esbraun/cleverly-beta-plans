@@ -17,6 +17,7 @@ Read by the rerun thread, registered by X151. Each record is on the cleverly-tml
 | `two_phase_tmle` | `662dc876` | newly red | Three augmented case-cohort rows (`augmented_booster`, `_declared`, `_parametric`) have SE/SD 1.038 to 1.039, upper 1.0702 to 1.0722 against 1.07 (before 1.010 to 1.013). Coverage 0.970 to 0.973. Too wide. 27 other property rows, all 10 primaries and both txshift comparisons pass. |
 | `learner_assessment_point` | `33ee71d8` | target cleared | The red primary clears (L1 ATE SE/SD 1.155 to 0.974, coverage 0.987 to 0.969). No red left. Ungated readings moved both ways: `P-ok__base` SE/SD 1.113 to 0.934, coverage 0.945 to 0.925 (200 draws); `P-slow` at n 4,000 0.797 to 1.203, coverage 0.794 to 0.935. |
 | `ltmle_few_cluster` | `f5ae69ad` | one new red | 77 of 78 property rows, 6 of 6 primaries and 3 of 3 comparisons pass. Red: `drtmle_crossfit__equal10__j10__iid_t_control`, on its second clause, which reads the paired positive cell's SE/SD: upper 1.2525 against 1.2 (before 1.106). Positive cell: SE/SD 1.069 to 1.211, coverage 0.948 to 0.967. Too wide. |
+| `tmle_mar_arm_indexed_cvtmle` | `e5866705` | targets cleared | Both red `l3_*_low__learned_nuisances` rows clear (SE/SD 1.028 and 1.032 to 1.023 and 1.027). All 84 property rows, 44 primaries, 22 comparisons and 4 scale probes pass. |
 
 In every study above the mean estimates and biases are identical to the committed ones. In
 `learner_assessment_point` that holds for the effect estimates; the ladder and drift rows are
