@@ -48,3 +48,14 @@ Preflight native sklearn routers with their actual forwarded fit keys to catch u
 ### 2. Minor — candidate failure documentation overstates dropout
 
 docs/technical-reference/nuisance-learners.md:157–158 and src/cleverly/learners/super_learner.py:564–566. A candidate raising FitRoutingError on a fold aborts the fit, contrary to the unqualified dropout rule. test_candidate_catch_propagates_routing_errors is already a witness. Limit dropout to ordinary candidate failures and identify routing configuration errors as fatal in both places.
+
+## Remediation, 2026-12-23
+
+| Finding | Resolution | Reason |
+| --- | --- | --- |
+| 1, major | Fixed in `5e81771c724` | Preflight the final learner's native router with the actual fit keys before any sibling fits. Only generated validation scoring requires a positive weight request. Explicit opt-outs remain valid. Wrap a late native unset request as a routing error with its original cause so even nested ensembles abort. |
+| 2, minor | Fixed in `5e81771c724` | The nuisance learner reference and candidate loop docstring distinguish ordinary fold failures from fatal routing, retention and memory errors. |
+
+Before the fix, `.venv/Scripts/python.exe -m pytest -q tests/unit/test_treatment_route_validation.py --tb=short -k "explicit_cv or native_routing or numerical_failure or candidate_catch"` failed three new checks. Both bare and nested explicit CV reached the sibling spy. The nested ensemble dropped the late native failure. Both existing controls passed.
+
+After the fix the same selection passed all five. Adding `or validate_before_siblings or explicit_lasso` passed all 14, including the explicit scoring opt-outs. `.venv/Scripts/ruff.exe format` and `.venv/Scripts/ruff.exe check --fix` on `src/cleverly/learners/super_learner.py` and `tests/unit/test_treatment_route_validation.py` completed cleanly, and `git diff --check` passed. Broader checks and repeat review remain separate. No theory, claim or study changed.
