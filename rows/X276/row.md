@@ -2,9 +2,9 @@
 order: 259
 priority: S1
 title: [Match survival guard evidence to the fitted engine](scope.md)
-status: S1 EFA-093 confirmed on main; [plan](plan.md) rev 4 reviewed, ready to implement
-owner: none (plan done, wants an implementation thread)
-next: Implement plan.md rev 4; start from [progress](progress.md).
+status: S1 EFA-093, implementation in progress; [plan](plan.md) rev 4 reviewed
+owner: cloud thread (implementation)
+next: Implementation and its review on cleverly-tmle `claude/project-thread-kffe3v`, then one PR.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Implement plan.md rev 4; start from [progress](progress.md).
 - 2026-12-23: first plan review found 1 major and 5 minors, all adopted in rev 2.
 - 2026-12-23: second plan review found 1 major and 1 minor, adopted in rev 3. It also found a fault in native fits, opened as X320.
 - 2026-12-23: third plan review found no blocker or major; its minor is in rev 4. Plan phase closed.
+- 2026-12-23: claimed by the implementation thread.
