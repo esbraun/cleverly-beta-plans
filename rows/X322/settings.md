@@ -9,8 +9,9 @@ stated. "Keeps" says whether a default fit still reads its row. Where a reason i
 
 ## The gaps
 
-Plan rev 4 closes G1 to G12. It changes two texts of this table: a bound names its value, as `propensity bounds (0.3, 0.7)` and `nuisance bound 0.45`, and
-O1 to O5 and E3 also hold `propensity bounds (0.01, 0.99)`, so that a measured draw on which the pair binds stays covered. Where the two differ, the plan holds.
+Plan rev 5 closes G1 to G12, and holds where it differs from this table:
+- G1 and G2: a bound is recorded when it is declared, with its value, and not only when it clips. O1 to O5 and E3 hold `propensity bounds (0.01, 0.99)` and the default.
+- G12: the number of targeted times is recorded, as `3 target times`, with `restricted horizons` when there are any. A fit at three times keeps the row; another number loses it.
 
 | id | setting | proposed text and rule | what the cells ran | keeps |
 | --- | --- | --- | --- | --- |
