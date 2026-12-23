@@ -119,6 +119,14 @@ def check_full(out, n, planted):
         )
         same(float((1 + test["exceedances"]) / 2001), test["p_value"])
     if planted:
+        for test, target in zip(
+            sorted(tests, key=lambda t: t["groups"][0]["lower"]),
+            (0.2, 0.8),
+            strict=True,
+        ):
+            require(len(test["groups"]) <= 2, "split constant scores")
+            for group in test["groups"]:
+                same([group["lower"], group["upper"]], [target, target])
         require(
             "inverse_weight_finding" in answer["codes"]
             and any(t["finding"] for t in tests)
