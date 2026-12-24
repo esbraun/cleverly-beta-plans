@@ -1,0 +1,11 @@
+cell,role,flag,N,D,old,change,new,lo,hi
+S1_value_lower,primary,covered,4000,1000,0.9505,0.001,0.9515,0.9416,0.9614
+S1_value_upper,primary,covered,4000,1000,0.952,0.0,0.952,0.9419,0.9621
+S2_value_lower,primary,covered,4000,1000,0.949,-0.002,0.947,0.9355,0.9585
+S2_value_upper,primary,covered,4000,1000,0.947,0.001,0.948,0.936,0.96
+S3_value_lower,primary,covered,4000,1000,0.9482,-0.002,0.9462,0.9359,0.9566
+S3_value_upper,primary,covered,4000,1000,0.9522,-0.002,0.9502,0.9395,0.961
+S6_value_lower,primary,covered,4000,1000,0.9525,0.0,0.9525,0.9424,0.9626
+S6_value_upper,primary,covered,4000,1000,0.9518,0.005,0.9568,0.9457,0.9678
+S7_optimal_lower,primary,covered,4000,1000,0.9455,0.001,0.9465,0.9356,0.9574
+S7_optimal_upper,primary,covered,4000,1000,0.9458,0.006,0.9518,0.9389,0.9646

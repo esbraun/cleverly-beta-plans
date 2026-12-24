@@ -11,7 +11,7 @@ def read(ph):
     new,old,keys,prim=load(ph)
     m=new.merge(old,on=keys,suffixes=("","_o"),how="left"); 
     for c in ("estimate","std_error"): print(ph,c,"replay max diff",float((m[c]-m[c+"_o"]).abs().max()))
-    flags=["covered","covered_975"] if ph=="d-prop" else ["covered"]+(["limit_covers"] if ph=="lr-prop" else [])
+    flags=["covered","covered_975","covered_850","covered_995"] if ph=="d-prop" else ["covered"]+(["limit_covers"] if ph=="lr-prop" else [])
     out=[]
     if ph=="lr-prop":
         m=m[m.property.isin(["interval_calibration"])|m.cell.str.endswith("__declared")]

@@ -25,16 +25,30 @@ Estimates, standard errors, bounds and influence curves do not change. Neither d
 Lowest one-sided coverage of a stated 95% limit over 20 ends and strengths of `ey1` and `ey0`
 (2,800 to 3,840 draws a law, `tests/diagnostics/x326_moved_mean_limits`):
 
-@@TABLE@@
+| n | events in the rarer arm | new rule | old rule |
+| ---: | ---: | ---: | ---: |
+| 2,000 | 375 | 0.942 | 0.917 |
+| 2,000 | 37 | 0.943 | 0.848 |
+| 1,000 | 38 | 0.939 | 0.917 |
+| 1,000 | 6 | 0.905 | 0.900 |
 
-@@TESTS@@
+With about 6 events in an arm the limit still covers near 90%, and the pages say so.
+
+Targeted tests on the combined head: 710 passed over the study designs, registries, tiers and docs
+map, 447 over the omitted-variable, interval and recorder modules, 742 over the ledger and study
+provenance. Ruff, mypy and the docs build with `-W` pass. CI runs the fast suite.
+
+X325 changed the variance rule of a fold-evaluated end in the same function. This branch holds both:
+the estimate, the bias term and the end all take X325's rule, so their implied correlation is one.
 
 Registered studies on the changed path, none regenerated and no artifact changed:
 
 - `ovb-limit-default-level` and `learned-rule-ovb-limits` stand, each with a row in
   `tests/canonical/recorded-before.md`. A refit of 1,000 committed draws of every cell with such a
   limit replays the committed estimates and standard errors exactly. The 99% interval of the
-  repaired coverage lies inside the band of every gated cell. @@PRIMARY@@
+  repaired coverage lies inside the band of every gated cell. The refit skips one check of the
+  learned-rule harness, which moves no coverage: since that study ran, the label rules changed, so
+  one draw of its S5 cell now reads `experimental`, on main too, and a rerun would stop there.
 - `ovb-limit-coverage` stands unchanged: it gates the end plus or minus 1.96 standard errors. A
   replay of 20 draws a cell gives the same numbers on main and here.
 - The coverage of the repaired limit on plain fits gets its own registered study next.
@@ -60,7 +74,17 @@ three studies, and the sensitivity guide.
 Docs-waiver: docs/development/pull-requests.md: the tier list only gains one module name
 Docs-waiver: docs/development/testing-strategy.md: the tier list only gains one module name
 
-@@CHECKS@@
+## Checks
+
+- [x] `ruff check .` and `ruff format --check .` pass
+- [x] `mypy` passes
+- [ ] `pytest -q -n auto --dist loadgroup` passes: CI runs it
+- [x] `python -m tests.docs_impact` passes: every affected page is updated, or waived above with a reason
+- [x] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md`
+- [x] `nox -s docs` passes (the same Sphinx build with `-W`)
+- [ ] `python -m build`, strict Twine validation, archive checks, and clean install checks pass: CI runs them
+- [x] regenerated artifacts carry matching manifest hashes and line-feed endings: no study artifact changed
+- [x] `docs/roadmap.md` needs no change: it has no item for this defect
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
