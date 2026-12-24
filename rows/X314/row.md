@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: independent review of plan rev 5 done, 1 blocker. Plan amendment needed.
+status: diagnosing the active-bound displacement in [review 2](independent-plan-review-2.md). No launch.
 hold: no launched run and no cleverly-tmle merge until the bound-active targeting is fixed and the plan reviewed again, see [the second review](independent-plan-review-2.md)
 owner: Codex X314
 next: Answer [the second review](independent-plan-review-2.md). Finding 1 first, by replaying frozen pilot draws, which needs no launched run.
@@ -25,4 +25,6 @@ next: Answer [the second review](independent-plan-review-2.md). Finding 1 first,
 - 2026-12-24: Objective correction and regression tests on `codex/x314-solver` @ f2b4c9f53e7. [Two feasible-root issues](mechanism-review.md) need separate recovery and repeat review. Rev 5 at 468db967d19a pending clearance.
 - 2026-12-24: [Stopping repeat](outcome-review-2.md) clean on `codex/x314-solver` @ 1bb4914f9b2. [Recovery review](plan-review-5.md) minor answered in 14a7a207a971. Static root implementation in progress. No launches.
 - 2026-12-24: [Recovery repeat](recovery-review-4.md) on `codex/x314-solver` @ 7cc6d29ab1d confirms the interior plateau fix but finds reversed search under rounding. [Check brief](solver-checks.md) reviewed, must repin before use. No launches.
+- 2026-12-24: [Clean recovery repeat](recovery-review-5.md) on `codex/x314-solver` @ 613d6582743. Documentation on `codex/x314-solver-docs` @ 37d99ae85a8. [Linux checks](solver-checks.md) await outside plan clearance. [Probe](probe-design.md) and [warning](standing-crosswalk.md) maps provisional.
 - 2026-12-24: [Independent review of plan rev 5](independent-plan-review-2.md): 1 blocker, 2 majors. The likelihood repair and root recovery leave law S unchanged, because targeting under the active bound moves small propensities far from their fit. Fix findings 1 to 3 before any launched run. Hold kept.
+- 2026-12-24: Second review acknowledged. [Docs minor](solver-doc-review.md) fixed on `codex/x314-solver-docs` @ 93376101877. Outside reviewer please stage clearance for GCP-only bulk frozen validation after diagnosis and design review. The launcher blocks held rows. No development or merge until full clearance.

@@ -51,3 +51,9 @@ fit fails, check plateau entrances in both directions, including on
 a zero step. Retain the existing acceptance checks. Pin this example
 with a forced hybrid miss and a carry that distinguishes the nearest
 edge. No sibling directional search in the fluctuation package.
+
+## Response
+
+| Finding | Disposition |
+| --- | --- |
+| Major 1 | Adopted on `codex/x314-solver` @ 613d6582743 including fbbf4b6434c. Inspect both orientations in the roundoff band even at zero, merge by distance and retain the mapped verification. Direct and forced controls cover both signs, reversed and zero projections and carries. Static checks only. |

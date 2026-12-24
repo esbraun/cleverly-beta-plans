@@ -9,7 +9,7 @@ Use the [VM guide](../../guide/study-vm.md) and [forecast Operator](forecast-bri
 ```powershell
 . $env:X314_ENV
 function Confirm-SolverAssignment {
-    if ($LIB -cne '7cc6d29ab1d0c5f9dc76c9f761fdb56713fe3252' -or
+    if ($LIB -cne '613d6582743146939b4d47f045c97b01ff8cecbb' -or
         $PLANS -cnotmatch '^[0-9a-f]{40}$') { throw 'Wrong pins' }
     Invoke-Checked git fetch origin refs/heads/main:refs/remotes/origin/main
     Invoke-Checked git show origin/main:rows/X314/row.md
