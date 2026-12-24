@@ -10,7 +10,7 @@ Read `src/cleverly/inference/cluster.py` first, then "Clustered arm estimates" i
 
 - New study `clustered-arm-reference`: 253 of 254 gates pass. The SE ratio is 0.974 to 1.032 on every law, against 1.118 to 1.227 under the replaced rule. The one red cell, an ATT where one cluster holds nearly the whole reference arm, was declared before the run. It is published as failed, accepted as a named exception, and owned by `X313-one-cluster-arm` under F44.
 - Limits the study states: at high cluster counts, with the treatment assigned by cluster, the ATT covers 0.92 to 0.94 and the arm means 0.936 to 0.940 on two laws.
-- Regenerated: `clustered-unequal-cvtmle` (all green), `few-cluster-fold-variance` (green from the shipped floor of 4 training clusters; three cells below it are red), `sparse-arm-support` (all gates pass, which closes the exception that 0.2.12 shipped with).
+- Regenerated: `clustered-unequal-cvtmle` (all green), `few-cluster-fold-variance` (green from the shipped floor of 4 training clusters; three cells below it are red), `sparse-arm-support` (all gates pass, which closes the exception that 0.2.12 shipped with; its share bar no longer covers the law with the treatment assigned by cluster, where the old average would still miss, and the page says so).
 - Reruns that land after this merge: TODO, listed in `tests/canonical/reruns-pending.md`.
 - Shared tests and lists edited: the red-cell ledger and its exception list, the support dispositions, the study registry, the method-evidence tests, the asymmetric and interval audits, the study seed roots and the tiers.
 

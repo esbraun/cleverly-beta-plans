@@ -56,6 +56,8 @@ Rule 4' files `M1_identity`, the mutation control, and gates nothing. The regist
 a fold-evaluated PAF takes its own slope in each fold, and the sparse-arm label of a repeated fit reads every draw. The page and F44 (d) now state the short arm means at counts of 8 or more (0.936 to 0.940 on `site` and `siteu`) and the second law of the ATT shortfall.
 A re-review of that commit found no blocker and one latent case (a NaN gradient dropped its arm), fixed at `10f2349c477`.
 
+A third fresh review at `7d484b44515` found no blocker; its ten findings (disclosure of the changed share bar, stale prose, provenance) are fixed. When the open reruns are in, only their registration needs a review.
+
 **Release check of `few_cluster_point_estimands`** ([rerun-fcpe/forecast.py](rerun-fcpe/forecast.py)). 30 audit draws of each of the 143 draw keys that hold an over-wide red control, refitted at `726e3575ee8`. It passes: 97% of the over-wide cells clear. The reading is in `rerun-fcpe/hold.md`, and the brief is released.
 
 **Reruns of 5.3 taken in** (merged into the row's branch).
