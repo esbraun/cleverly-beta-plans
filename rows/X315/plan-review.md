@@ -60,3 +60,16 @@ Rounded output (n, maximum misses, two-sided minimum, one-floor pass, band pass)
 ```
 
 These confirm the conditional illustrations only. A new declaration must still account for the supported denominator, estimated dispersion, shared draws and control readings.
+
+## Remediation for plan rev 2
+
+| Finding | Decision | Current sections and reason |
+| --- | --- | --- |
+| B1 | Adopted | Plan §§3–4 and diagnostic Guarded. Preserve every marginal and pooled odds floor flag and every marginal, flat and carrier concentration flag across both directions and all references, before status precedence. Use the active weight readers before residuals. Pin the two-group promotion, the bypass mutation, stored mechanism and recomputation. |
+| M1 | Adopted | Diagnostic “Guarded progression”. Separate the unrestricted frequency test from 12 binding Guarded comparisons. Specify positive-weight target membership, all 160 planned keys, minimum numeric pairs, zero fallbacks, refusals, support subsets, invalid outcomes, mutations and joint planning calculation. |
+| M2 | Adopted | Plan §5 “Fresh safety where pooling actually changes supported fits”. Add independent paired A3_0.12 and weighted ATT and ATC checks with minimum changed and supported counts, near-floor matched coverage, discordance and explicit stop rules. Review pilot and joint predictive sizing before acceptance. Preserve inherited registrations. |
+| M3 | Adopted | Plan §5 “Impact of the shared code” and companion [study inventory](study-impact.md). Use keyed study and path dispositions now, paired projections on original study keys where indicated, and refresh on the final pin. |
+| m1 | Adopted | Plan §§2–4 and diagnostic law and component definitions. Exclude declared all-observed indicators and replicate refits retaining PSU groups. Keep filled cohort rows in replay but never assign off-phase truths. Preserve the prevalence-SE direction. |
+| m2 | Adopted | Plan §§4,7 and diagnostic law table. State tolerances and exact masks locally. Add case-control truth and sampling locators, technical index and evidence pages. |
+
+These changes require a fresh review before implementation. No study, smoke or pilot was run.
