@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: G51 correction reviewed clean after notebook remediation. Four targeted score checks passed. No new G51 interval licensed. Wave A has 51 deterministic adapter, truth and support checks passing. Its smallest G17 evaluation history still averages 0.77 events at 16,000. Review sparse risk before declaration.
-- Branches: library `codex/x316-risks` @ 3ad68fdb34a, plans `codex/x316-implementation` @ 0083a7b3e1ce (G51 review).
+- State: G51 claims and base components reviewed. Complete fitted plans and independent split support now pinned. The rarest G17 evaluation history averages 0.77 events at 16,000. Displaced controls, mapping and primary mocks passed focused tests. Live fits, study design, registration and support changes pending.
+- Branches: library `codex/x316-risks` @ 890f30741f4. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: none. The project had three running VMs at the planning check. Preview only, no reservation.
 - Scratch: none.
 - Open decisions: none for Eric. Companion studies preserve prior verdicts and difference labels. Counts and timing require separate design review.
-- Next step: resolve base review, finish controls, tiers, records and declaration. Run the discharge slow notebook check on GCP. Review designs before any study. No live fit, sizing, registration, support change or library PR yet.
+- Next step: Finish property checks and review the primary and control code. Run discharge-check.md when a GCP slot opens.
