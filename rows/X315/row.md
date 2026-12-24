@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: waiting for independent review of plan rev 7 at 1348b94ab4cd700b91e9fb4f5b55e18411b81f39
-hold: no run until the plan is revised and reviewed again, because rev 6's rule leaves owned cells red and its relevance screen would pass it, see [the repeat review](independent-plan-review-2.md)
+status: Held for Eric on the twelve conservative misses after independent review 3. No run or library PR.
+hold: no run until Eric decides what to do with the cells that stay red, because rev 7's rule fails its own first screen and its exposure floor is the reason, see [the third review](independent-plan-review-3.md)
 owner: Codex X315
-next: Outside reviewer to decide the hold on rev 7. Prepare feasibility design only. No dispatch.
+next: Eric to choose [disposition](decision-needed.md). Recommend accepting the current misses and keeping the shipped estimator. Do not launch, close or change the method pending decision.
 ---
 
 ## Log
@@ -22,10 +22,7 @@ next: Outside reviewer to decide the hold on rev 7. Prepare feasibility design o
 - 2026-12-24: [Guard](production-review2.md) and [plan](plan-review3.md) repeats at `codex/x315-guard-repeat` @ 9c0bfd22d66e cleared library `codex/x315-variance` @ b48e618c1af. Passed 31 focused checks before remediation and 20 deterministic checks after it. No pilot draws opened.
 - 2026-12-24: Integrated X321 and cleared sizing reviews. [Pilot and advisory implementation log](progress.md#pilot-and-advisory-implementation-log) includes launch, X317 #1309 and X325 #1308 first under existing agreements.
 - 2026-12-24: [Pilot execution and precision planning](progress.md#pilot-execution-and-precision-planning) through #2506. Corrected a schedule collision before pilot draws, verified 3,600 draws at f56f55498c6 and found two law 22 forecast shortfalls. Hold acceptance pending diagnosis.
-- 2026-12-24: [Plan repeat](extension-repeat.md) clears prospective calculations only. [Search review](qualification-review.md) minor fixed at 5b77cea20b5. X317 #1309 landed first. Plans `codex/x315-qualification` @ 887fbb0d8c00.
-- 2026-12-24: [Archive and certificate reviews](archive-review.md) require direct probability fixtures. Group capacity checks fixed at 19c1d9c304f. [Design review](qualification-design.md) clears deterministic calculations only. Draft [qualification](qualification-brief.md) and [certificate](certificate-brief.md) procedures on `codex/x315-qualification-brief` @ 569954ef18a8. X325 #1308 first. No VM reserved.
-- 2026-12-24: [Certificate repeat](certificate-repeat.md) clean after seven new synthetic tests. [Operator fixes](qualification-brief.md) at `codex/x315-qualification-release` @ 42712781d9f6. X313 and X314 occupy all slots. No reservation or launch.
-- 2026-12-24: [Applicability](applicability.md) records X325 #1308 and two future X313 driver breaks at 6756d7db5675. [Storage notes](extension-storage.md) at `codex/x315-applicability` @ 823dfa1b1d05. Replay pin unchanged.
+- 2026-12-24: [Qualification history](progress.md#superseded-qualification-history) through #2516. No qualification launched.
 - 2026-12-24: Eric asked for an independent review of this row's plan now, and of its change before the cleverly-tmle PR merges, by a session from outside the row. Running pilots go on. Before a registered run starts, read `independent-plan-review.md` here. When the change is ready, set the status to "waiting for independent review" with the commit, and merge only once a clean one is in this folder.
 - 2026-12-24: [Independent review of plan rev 3](independent-plan-review.md) found two blockers. The guarded rule loses cover where the raw propensity has the wrong level (EY1 smoothed cover .946 to .913 on a probe law), and the paired-loss gate penalises any narrowing. Hold all runs until the plan is revised.
 - 2026-12-24: X326 #1310 (`claude/project-thread-r5yci1` @ e9bc7c70f880) before X315 (`codex/x315-variance` @ 19982e5de59) on tests/tiers.py, inference docs, recorded-before.md and OVB evidence. X315 takes the earlier merge and checks X26 end_interval and affected endpoints before its rerun.
@@ -39,3 +36,5 @@ next: Outside reviewer to decide the hold on rev 7. Prepare feasibility design o
 - 2026-12-24: Acknowledged [outside review 2](independent-plan-review-2.md) at e747cb5471c7. Earlier safety objections settled. Rev 6 sign gate misses clear yield failures, including J=1 and J=3. No launch or clearance.
 - 2026-12-24: [Rev 7](plan.md) on `codex/x315-rev7` @ 1348b94ab4cd requires all twelve [owner hurdles](yield-screen.md) before sizing. Case-control first including [a class bound](yield-bound.md). Request outside review of feasibility work. Hold retained.
 - 2026-12-24: [Internal repeat](yield-repeat.md) clean on 1348b94ab4cd for diagnostic development. No outside clearance or launch.
+- 2026-12-24: [Third independent review](independent-plan-review-3.md) of rev 7: the twelve hurdles are right and settle the screen. The rule misses all three case-control hurdles (J=1 EY0 .0044 of .0254), and a correction that knows the true levels misses both EY0 hurdles under the same floor. Hold kept: Eric chooses between accepting the red cells, a smaller claim and a new safeguard. Feasibility runs are not needed.
+- 2026-12-24: [Decision record](decision-needed.md) at `codex/x315-decision` @ f4db279dbbae answers review 3e56b54a2465. Feasibility work withdrawn. All three X315 VMs and disks absent. No acceptance inferred.

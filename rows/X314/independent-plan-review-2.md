@@ -22,6 +22,10 @@ diagnosis needs only small replays of the frozen pilot draws. Every probe below 
 | 5. Bias the label misses | Settled |
 | 6. Sizing | Settled: new inventory, separate dispersions, old forecast retired |
 
+**Correction, 2026-12-24.** A replay of a pilot draw regenerates its sample from the seeds, so for the row it is a launch. The
+reviewer supplied the [three traces](frozen-traces.md). They also rule out the first candidate in fix 2 of finding 1, the root connected to
+$\epsilon=0$.
+
 ## Findings
 
 ### 1. Blocker. The planned solver repairs leave the problem on S, because the mechanism itself goes wrong
@@ -156,3 +160,16 @@ sets `cleverly.estimators.targeting._STALL_FACTOR` to infinity. The loose bound 
 mechanism is `reported_mechanism(nuisance, fluctuation, arms)` clipped to the fit's bounds. Finding 2 uses the first
 review's normal law, seeds 920000 + s for s = 0 to 99, on e8935ffeb594; the count is the smallest over both vectors and
 arms. With 100 draws a rate has a standard error of at most .05.
+
+## X314 response in plan rev 6
+
+The [supplied traces](frozen-traces.md) supersede the earlier access and launch assumptions. Verified all three SHA256 values against the Git blobs at 57bd29a47bf4. No new replay. Draw 44 is particularly informative. All five outer solves report convergence. In the fifth, the clipped free proposal has ratio 1.679 and the returned root 15.063. Draw 7 also jumps at a solved step (1.315 to 6.748) but already has a failed solve in round 1. Draw 35 accepts a failed third update at .792, then crosses three in round 4. Final ratios are 15.685, 12.503 and 15.731 for keys 7, 35 and 44. These selected witnesses identify mechanisms of failure, not their incidence.
+
+| Finding | Decision and plan section |
+| --- | --- |
+| 1. Displacement | Adopt the free logistic update in [targeting repair](targeting-repair.md) for automatic complete Q-guard treatment targeting. A closer exact root cannot change fitted probabilities at fixed design. Respect explicit bounds. Reject unsafe or failed transactions and track cumulative movement. Require unit witnesses, [frozen acceptance](frozen-acceptance.md) and [new evidence assessment](targeting-evidence.md). Empirical acceptance remains open. |
+| 2. Ordinary use | Adopt. Mere contract contact is diagnostic. Gate both availability and calibration on the normal law under actual automatic treatment policy in [boundary design](boundary-design.md). |
+| 3. Identification | Adopt. Require error on the low law and its newly warned group. Remove stress quotas. The smallest qualifying tested policy need not locate a crossing. A new count rule can be declined. |
+| 4. Order | Adopt in [the plan](plan.md). No development before frozen validation and full clearance. Reassess D EY1 on the chosen solver. |
+
+Request independent review of the choice and frozen protocol together. The current launcher refuses any hold line. If the reviewer grants limited clearance, please make that authorization effective for the frozen comparison and specify the remaining prohibitions in the row. Do not dispatch the three supplied traces or the historical forecast. No launch while held.
