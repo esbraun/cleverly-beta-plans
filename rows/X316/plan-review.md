@@ -73,3 +73,13 @@ for n in [1600, 3200, 3600, 4000, 4800]:
 # 4000 3724 3895 6.827267073879918e-08 0.0003009703660219465
 # 4800 4465 4677 1.0389664759474453e-09 2.8237091699079286e-05
 ~~~
+
+## Remediation
+
+| Finding | Decision | Revision 2 resolution |
+| --- | --- | --- |
+| 1 | Adopted | §§2, 4, 5.1, 5.5, 7–8. Separate held correction blocks from clipped residual drift. Audit theorem and support before implementation, test a localized wrong hazard inside and outside the binding region, measure clipping on all paths and hold any interval lacking the needed remainder argument. |
+| 2 | Adopted | §§3–4, 5.5. Group the full evidence graph by resolved target, retain individual verdicts, require live blockers and owners, and test green siblings, aliases, failed controls and stale holds. |
+| 3 | Adopted | §5.3. Use a local displaced-interval family with matching S2 failure clause and exact coverage cutoff. Pin endpoint arithmetic, artifacts, regeneration and unchanged-interval control. |
+| 4 | Adopted | §§5.3–5.4, 8. Charge search and every full validation attempt, benchmark resources, validate exact bootstrap decisions in joint program trials, account for repeated looks and freeze the complete reconciliation before any certification. |
+| 5 | Adopted | Inventory, “What counts as the same target”. The second descriptor range now ends at line 300. |
