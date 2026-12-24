@@ -124,3 +124,130 @@ The last three are interval_calibration/case_control_design_{design}_{target}__g
 
 J3 EY0 has only .00020 headroom, much smaller than uncertainty in D.
 J3 RR already had upper 1.06828. Do not infer passage or selectively rerun.
+
+## Known-prevalence case-control TMLE
+
+Use tests/studies/_case_control_known_prevalence_law.py,
+case_control_known_prevalence.py and case_control_known_prevalence_properties.py.
+Keep seeds 20271721/20271722, replicate_seed for primary samples, property_sample
+and fit_seed as declared. No reference. Each design has 2,000 cases, 1,200 primary
+samples and 3,600 independent property samples. Property arms share each sample and
+fit seed. Every arm uses in-sample unpenalized logistic Q and g on W1, W2 and two
+match indicators. No fold subdivision. The matched primary stays on the original
+variance path. Its fixed-weight controls are distinct ordinary fits.
+
+Independent W1 standard normal, W2 Bernoulli(.4), M split at ±.5. Treatment logit
+−.3+.5W1+.5W2 and outcome logit γ+1.2A+1.2W1+.6W2 give strict positivity
+without a uniform bound. Independent adaptive quadrature over [−10,10] split by
+M and summed over W2,A gives γ=−3.77746922 at prevalence .10,
+EY1=.13501387, EY0=.05181835 and ATE=.08319552. Use the law's original
+200-node per-band constants. Each entry below applies to all four targets and
+all controls of its design.
+
+| Design | Rows | Cases A=0 / 1 | Controls A=0 / 1 | Set SD for EY1, EY0, ATE, log RR |
+|---|---:|---:|---:|---|
+| design_i_j1 | 4000 | 403 / 1597 | 1118 / 882 | .135096, .138036, .258791, 3.512528 |
+| design_i_j3 | 8000 | 403 / 1597 | 3355 / 2645 | .093477, .108838, .191407, 2.680575 |
+| design_ii_j2 | 6000 | 403 / 1597 | 1936 / 2064 | .187230, .122064, .209664, 2.571961 |
+
+Expected case counts by M and A are (34,68), (118,365), (252,1164), rounded
+independently. Matched controls are (135,69), (524,440), (1276,1555) by
+2 × case band mass × P(A | Y=0,M) × 2000. Even the lowest band has about
+102 sets. Models pool slopes across bands. Design I samples independently within
+outcome, centering each curve separately with variance on √2000 scale
+.1²Var(D|1)+.9²Var(D|0)/J. Design II uses known conditional prevalence and the
+matched-set variance. Preserve all control calculations and RR on log scale.
+
+### Forecast by key
+
+The source is tests/studies/case_control_known_prevalence_pilot.csv, 2,000 per
+design on pilot root 20271723, with tests/unit/test_case_control_known_prevalence_design.py
+especially the sizing, control and pilot tests. Use this archived pilot once.
+It predates the current variance change and its centers can disagree with X151.
+The table pairs each primary case_control: target with its corresponding
+interval_calibration/case_control_{design}_{target}__gated. Primary bias power
+uses old standardized bias. Pilot ratio power uses the old center. Target ratio
+power uses 1 with the same floored dispersion. Final column uses pilot coverage.
+
+| Design | Target | Pilot c | Primary bias pass | Pilot ratio pass | Target ratio pass | Coverage pass |
+|---|---|---:|---:|---:|---:|---:|
+| I J1 | ey1 | .9601 | .99774 | .99023 | .99711 | .999999 |
+| I J1 | ey0 | .9714 | >.99999 | .99330 | .99711 | .999999 |
+| I J1 | ate | .9510 | >.99999 | .99199 | .99711 | .999990 |
+| I J1 | rr | .9491 | >.99999 | .99547 | .99711 | .999999 |
+| I J3 | ey1 | .9670 | >.99999 | .98356 | .99711 | .999995 |
+| I J3 | ey0 | .9529 | >.99999 | .90566 | .99711 | .998763 |
+| I J3 | ate | .9736 | >.99999 | .93478 | .99711 | .999966 |
+| I J3 | rr | .9587 | >.99999 | .91684 | .99711 | .999701 |
+| II J2 | ey1 | 1.0717 | .99923 | .99524 | .99699 | >.99999 |
+| II J2 | ey0 | .9601 | >.99999 | .94492 | .99711 | >.99999 |
+| II J2 | ate | 1.0476 | .99996 | .66112 | .99711 | >.99999 |
+| II J2 | rr | 1.0386 | >.99999 | .42338 | .99711 | >.99999 |
+
+At nominal coverage primary ≥1107/1200 passes .999982 and calibration
+3354–3504/3600 passes .99999934. Primary ratio pass exceeds .999999 at 1.
+Thus each primary passes with probability ≥.9977 using pilot bias, each calibration
+≥.99698 at target. The pilot II ATE and RR ratios 1.032307 and 1.039978 are
+within the original simultaneous departure screen (3.53 pilot SD). Both passed
+X151 at 1.02163 and 1.02638. Keep all twelve. No new sizing or new pilot seeds.
+
+| Each control at R=3600 | Count | Witness and forecast |
+|---|---:|---|
+| shrunken_se_control and noise_control on every calibration key | 24 | .70 scaling or independent one-set-SD noise divided by √2000 gives .70 or .7071 ratio at target. Upper <.93 power >.999999 each at s≤.01264. |
+| iid_rows inflated_se_control I J1 EY1, EY0 and I J3 EY1, EY0 | 4 | Removing stratum centering adds squared conditional means weighted as in variance above. Exact ratios 1.559009, 1.135051, 1.729719, 1.144200. Lower >1.07 power Φ((ρ−1.07)/(ρs)−2.576) gives >.999999, .97572, >.999999, .99492. |
+| design_bias unweighted I J1 and J3 all targets | 8 | Wrong outcome mixture. Absolute pilot standardized biases ≥4.65 and exact biases over pilot SD ≥4.68. Discrimination >.999999 each. |
+| design_bias design_i_weights II J2 all targets | 4 | Wrong matched mixture. Exact biases .003463, −.003436, .006899, .093931 over approximate SD give absolute 1.48,1.47,1.56,1.50. Pilot magnitudes ≥1.51. Discrimination >.999999 each. |
+| iid_rows I ATE and RR both J, own_weights_iid II all targets | 8 | Reporting only. I ratios 1.055562,1.002210 and 1.067328,1.002529. II drops within-set covariance. Retain even EY1 near 1.126. |
+
+At target the calibration union lower is .965 and the whole-study union lower
+about .932 with pilot primary biases, nominal coverage and the stated control
+effects. This subtracts .0348 ratio, .00001 calibration coverage, .0031 bias,
+.00022 primary coverage, .02936 iid and <.00006 other misses. With old pilot
+centers instead, the joint upper is .424 and union lower zero. The old pilot
+and shifted-endpoint scenarios quantify uncertainty only. Neither licenses a
+changed verdict or predicts the exact same-seed run.
+
+## Execution constraints for the later brief
+
+GCP only through tools/study_vm.py under the shared cap and slot assignment.
+No native sharding or merging. Separate clean pushed worktrees at the approved
+pin, with git sparse-checkout add tests/canonical/multi_arm_tmle3 or
+git sparse-checkout add tests/canonical/case_control_known_prevalence respectively
+on the standard lean checkout. Preflight thread guards, reference presence, tree,
+versions and final declaration. Each command below is for its own runner with
+O a distinct new empty absolute directory outside the repository.
+
+~~~bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+python -m tests.canonical.multi_arm_tmle3.regenerate --skip-reference --keep-cache --jobs "$(nproc --all)" --output "$O" >"$O.stdout.log" 2>&1
+~~~
+
+~~~bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+python -m tests.canonical.case_control_known_prevalence.regenerate --jobs "$(nproc --all)" --output "$O" >"$O.stdout.log" 2>&1
+~~~
+
+Multi-arm runs 800 primary plus 8,400 property fits (2,400 joint included),
+initial 2 core-h. Case-control runs 3,600 primary plus 32,400 property fits,
+initial 3 core-h. [Inventory](run-inventory.md) records .8 core-h budget and
+1,649.6 seconds at four jobs respectively. Retime reviewed GCP smoke ≥2 per
+group including joint multipliers and summaries before placement. Budget each
+phase by count over measured throughput plus setup, snapshots, transfer and
+push. Allow an hour overhead per VM and reforecast at first checkpoint if
+>50% late. No reservation or wall-time promise here.
+
+Use tests/canonical/regenerate.py scratch ~/.cache/cleverly/runs/<slug>/<key>/
+including checkpoints/ with slugs canonical-multi-arm-tmle and
+case-control-known-prevalence. Snapshot and push partials and checkpoint tree
+from a separate worktree to the assigned run branch suffixed -ckpt at least
+hourly and after finished phases. Keep the session live with foreground polling
+every few minutes. Restore the verified tree and scratch on restart, same key,
+same command, new empty O, no --fresh. Confirm reuse in logs. Keep stdout outside O.
+The shared multi-arm driver requires copying all manifest artifacts and manifest
+from O to tests/canonical/multi_arm_tmle3/ after completion. The declared case
+wrapper copies to tests/canonical/case_control_known_prevalence/ including run.log.
+Retain all outputs even for a red verdict. Without a manifest stop and diagnose.
+Verify hashes, full keys, paired provenance and missingness before registration.
+Retain audit scratch through merge, then clean up per the brief.
