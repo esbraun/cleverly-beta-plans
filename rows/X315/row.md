@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Plan rev 2 protects the sparse label and adds checks on changed fits. Independent repeat review required.
+status: Plan rev 2 passed [repeat review](plan-review2.md) with minor inventory fixes. Implement the development diagnostic only.
 owner: Codex X315
-next: Check the remediation against the first review, including the study inventory, before implementing the diagnostic.
+next: Recheck ownership and shared files, implement the paired diagnostic and its design tests, then review the code and design before GCP smoke.
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: Check the remediation against the first review, including the study invent
 - 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
 - 2026-12-24: X325 (fold variance and known ATT mass at b8da26d12e79) may overlap X315 on tmle.py and inference docs. First ready lands first within existing dependencies. X325 takes earlier merges and checks the affected routes before PR. No hold requested.
 - 2026-12-23: [Review](plan-review.md) on `codex/x315-review1` @ 70a628090e35 found pooling alone could promote sparse arms. `codex/x315-plan2` @ db692e183745 guards both directions and specifies fresh safety checks where pooling changes fits.
+- 2026-12-23: Plan #2396 at c8af43684c55 passed [repeat review](plan-review2.md) on `codex/x315-review2` @ 617ad01fa059. Applied both inventory corrections. No production change before diagnostic evidence.
