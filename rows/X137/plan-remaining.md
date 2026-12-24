@@ -1,6 +1,6 @@
 # X137 remaining parts: sequential baselines, g-formula, panel ingestion, hazard walk
 
-Rev 1, 2026-12-24. Code cited at cleverly-tmle eccc61e2 (0.2.12). Scope: [scope.md](scope.md).
+Rev 2, 2026-12-24. Code cited at cleverly-tmle eccc61e2 (0.2.12). Scope: [scope.md](scope.md).
 
 **This row is not statistical.** No part adds or changes an estimator, variance, interval,
 critical value, support label or decision rule, and none needs a study. Every part computes the
@@ -19,7 +19,12 @@ are upper readings and only their memory is used as a baseline.
 
 | chokepoint | now | verdict |
 | --- | --- | --- |
-| C1 histories, 2 and 8 regimens (LTMLE, 10k x 100, traced) | 3.6 and 5.9 designs, 0.38 per extra regimen | closed by parts 1 to 4; under the 8-design line. Nothing to do |
+| C1 histories, `LTMLE` with 2 and 8 regimens (10k x 100, traced) | 3.6 and 5.9 designs, 0.38 per extra regimen | under the 8-design line. Nothing to do |
+| C1, `SDR` and `IPSI` (100k x 100) | 3.4 and 7.2 designs (`part4/evidence-part4.md`) | under the line |
+| C1, regimen MSM over 8 regimens (20k x 200, 3 nodes, traced) | 4.4 designs, against 4.2 without the MSM | under the line |
+| C1, learned regimens (100k x 100) | 3.0 designs ([X165's evidence](audit-evidence-X165.md)) | under the line |
+| Survival C-7, hazard `LTMLE` (100k and 300k x 100) | 5.1 and 4.6 designs (`evidence-2bc.md`) | under the line |
+| Survival C-7, `SurvivalDRTMLE` (8k x 200, 4 nodes, traced) | 3.4 designs | under the line; X168-F7 (#1085) fixed its n x T part and gave it a guard |
 | C2 `gcomp`, 100k x 100 | 5.7 designs, 1.87 GB, 473 s | memory line met, but no guard; time over the 2-minute overhead line (every model is the library's own `GLM`) |
 | C2 `ipw`, 100k x 100 | 4.6 designs, 1.51 GB, 466 s (21.9 designs before X166-F9) | as `gcomp` |
 | C3 g-formula projections | not held any more (X166-F1, `gformula.py:928`) | memory closed; time open: two thirds of a 2,000 x 20 fit is `GLM.design` building copies |
@@ -43,7 +48,9 @@ solve for the aliased columns (`_alias_relation`) and `column_stack` over a list
 
 1. `full_design` with `interactions=1` fills one preallocated array. Higher orders keep the
    present code, applied to a block.
-2. A private iterator yields `(rows, active design)` for blocks of `max(4096, 4 P)` rows. The size
+2. A private iterator yields `(rows, active design)` for blocks of `max(P, min(4096, 2^23 // P))`
+   rows. That is 4,096 rows up to P = 2,048, then 64 MB, and never larger than the `P x P`
+   information the fit needs anyway (`interactions=2` on 155 columns has P = 12,091). The size
    depends on P only, so it does not vary with the machine or the budget.
 3. **Aliasing.** The `R` factor of `sqrt(w) X` over rows of positive weight comes from a
    tall-skinny QR, as the existing `_active_columns_blocked` does, and `_gram_schmidt_keep` runs
@@ -53,24 +60,35 @@ solve for the aliased columns (`_alias_relation`) and `column_stack` over a list
 4. **Alias relation and Gaussian fit** are read from the same `R`. For the Gaussian fit the
    weighted target is the last column of the QR. `lstsq(rcond=None)` cuts singular values at
    `eps * max(M, N)`, and `R` has far fewer rows than the design, so `rcond` is passed as
-   `eps * max(rows of the original call, columns)`. Without this the rank rule would change
-   silently: the alias relation counts rows of positive weight, the Gaussian fit counts all rows.
+   `eps * max(rows of today's call, active columns)`. Without this the rank rule would change
+   silently. Today's call has the rows of positive weight for the alias relation (`glm.py:586`) and
+   all rows for the Gaussian fit (`glm.py:222`).
 5. **Newton** (binomial and multinomial) sums score and information over blocks. Start, step rule,
    separation check and errors stay.
 6. `linear_predictor`, `information` and `outside_span` run by block.
-7. Three block-wise methods replace whole `(n, P)` arrays at the callers: `score_residual(x, y, w)`
-   (the row factor of the score), `design_dot(x, v)` and `design_tdot(x, u)`.
+7. Three block-wise methods replace whole `(n, P)` arrays at the callers. `score_residual(x, y, w)`
+   gives the row factor of the score: `(n,)` for binomial and Gaussian, `(n, K - 1)` for
+   multinomial, in the order of `coef_`. `design_dot(x, V)` takes `(p,)` or `(p, k)`, and
+   `design_tdot(x, U)` takes `(n,)` or `(n, k)`.
    `score_contributions` and `mean_jacobian` stay for callers that need the rows.
 
 ### B. The baselines' curves without `(n, P)` arrays
 
-- `stacked_gcomp_curve` (`baselines.py:254`), label and rule nodes: with row slope `s` (the
-  derivative of the mean, zero off risk and where the clip moved the prediction), the chain is
-  `X'(w s)` and `X_later'(w f s_later (X p))`, and each curve term is `residual * (X p)`. A policy node
-  sums the same products over its levels, one at a time.
-- `_factor` and `_Means.__call__` (`baselines.py:504, 557`): `slope = -X'(r m)/n` and the term is
-  `fit_weights * r * (X solve(I, slope))`, with `r` the unit-weight residual. The score-sum check
-  of `_factor` stays, with its mass summed by block.
+Below, `X` is a node's active design, `w` the observation weights, `w_fit` the node's fit weights
+(zero off its fit rows), and `r` a residual without weights.
+
+- `stacked_gcomp_curve` (`baselines.py:254`), label and rule nodes. With row slope `s` (the
+  derivative of the mean, zero off risk and where the clip moved the prediction), the first chain is
+  `X'(w s)/n`. At each node `v = solve(I, chain)`, the curve gains `w_fit * r * (X v)`, and the next
+  chain is `X_later'(w_fit f s_later (X v))/n`, with `f` the present factor `1 - Y_t`. A policy node
+  sums the same products over its levels, one at a time. A node with a constant target still ends
+  the chain.
+- `_factor` and `_Means.__call__` (`baselines.py:504, 557`). A treatment node with K levels has
+  K - 1 residual columns `R`, and a binomial factor has one. The slope is
+  `-vec((R * m)'X)/n` in the order of `coef_.reshape(-1)`. With `C` the solution reshaped to
+  `(K - 1, p)`, the term is `w_fit * sum_k R_k (X c_k)`. The score-sum check of `_factor` stays, with
+  its mass summed by block. `_Factor.unit_scores` goes; the test that calls it
+  (`test_sequential_baselines.py:1143`) reads the rows from `score_contributions`.
 - `fit_ipw_cell` builds the factors once per regimen, cause and horizon (`baselines.py:618`),
   though they depend on the mechanism alone. `_run_baseline` (`estimator.py:5018`) builds them
   once and passes them in.
@@ -84,16 +102,45 @@ of `from_long_panel`, take each unit's first recorded value, and flag a unit who
 recorded value differs. Object columns keep the loop, because their equality can be user-defined
 (`_same`), but reuse the sort. Values, error texts and the unit each error names stay the same.
 
-### D. A memory guard for the three estimators
+### D. Memory guards
 
-`SequentialGComputation`, `SequentialIPW` and `ParametricGFormula` have no guard, so at 1M rows a
-fit can be killed rather than refused. They get one in a new module
-`longitudinal/_baseline_memory.py`, on the pattern of `_structural_memory.py`: counts known
-before any learner (n, nodes, widest history, regimens, cells, factors, and for the g-formula its
-chunk tables and copies), constants fitted on a traced grid, the same default budget,
-`max_memory_bytes=` and `LongitudinalMemoryError`. `planned_fits` refuses the same call and carries
-the predicted bytes. The constants are fitted after parts A and B. The refusal text and `TypeError`
-for `max_memory_bytes=` on these engines go (`methods.py:1559-1582`, `1670`).
+**D1. Guards already fitted with `GLM` learners.** Part A lowers the true peak under predictions that
+count `GLM.fit`'s present copies. On the binned density route the `LTMLE` guard goes from 1.4 times
+the peak to 5.0 (5k units) and 5.8 (10k), against the 3.5 its refusal promises. After part A:
+
+- Rerun the `GLM` cells of `tests/diagnostics/x106_j2d_memory/glm/` and refit `GLM_FIXED`,
+  `GLM_ALLOWANCE` and `GLM_FACTOR` (`_memory_guard.py:171-189`) by the same linear program.
+- Rerun the grids of `tests/diagnostics/x141_p3_memory/` and refit `_structural_memory.py` and
+  `_blip_memory.py`, whose constants came from `GLM` learners. If a refit makes a prediction too
+  low for a learner that holds more copies than `GLM` now does, keep the larger constant and state
+  the wider factor. A guard may refuse too early; it must not admit a fit that dies.
+- Correct the comment there and `longitudinal-tmle.md:4781`, which say that `GLM.fit` holds several
+  copies.
+
+**D2. A guard for the three estimators.** `SequentialGComputation`, `SequentialIPW` and
+`ParametricGFormula` have none, so at 1M rows a fit can be killed rather than refused. They get one
+in a new module `longitudinal/_baseline_memory.py`, on the pattern of `_structural_memory.py`, fitted
+after parts A and B: the same default budget, `max_memory_bytes=` and `LongitudinalMemoryError`, and
+the same refusal and predicted bytes from `planned_fits`.
+
+- **Phases**, the peak being the largest: a model fit (the panel, the widest history, its fold copy,
+  the block buffers and the `P x P` information); a cell's curve (the designs read at once and its
+  n-vectors); the g-formula's simulation (its table, chunk tables and copies); the band. Records
+  kept from earlier cells are resident in each.
+- **Counts:** n, nodes, widest history, P after `interactions`, treatment and policy levels, causes,
+  horizons, regimens, mechanism factors, `n_draws` and stacked models of the g-formula,
+  clusters, bootstrap replicates and `n_jobs`, multiplier draws, panel bytes.
+- **Learners.** All three accept a learner other than `GLM`. As in the structural guard, the
+  prediction covers the design it is handed and its predictions, not its own working memory, and
+  the message and docs say so.
+- **Grid**, resident peak above the loaded panel: n 5k, 20k, 60k; p 20, 100; nodes 2, 5; regimens
+  2, 6; each estimator with an end-of-study outcome. Then one change at a time from 20k x 100, 5 nodes,
+  2 regimens: survival with 5 horizons, two causes, three levels, a policy node,
+  `interactions=2` at p 20, 20 bootstrap replicates with `n_jobs` 1 and 4, 200 clusters, a
+  scikit-learn logistic learner. Odd-numbered cells fit the constants and even-numbered ones check.
+- **Keyword.** The text and refusals that say these engines have no guard change:
+  `methods.py:1207-1217`, `1559-1582`, `1670`, `1699`, `3560`, and
+  `test_method_engine_options.py:604`.
 
 ### E. The hazard walk's score scale in one pass (`hazard.py:2952`, `_score_block`)
 
@@ -108,8 +155,14 @@ the risk set: work of order T for each horizon. The hazards at a node sum to at 
 - J >= 3 keeps the loop. The closed form there subtracts two large sums when `S` is small.
 
 It applies on a held design without node bounds (`node_bounds` inactive, `weight is None`, not
-`multinode`). Other states keep the loop. The scale only enters the relative score that stops the
-walk. **Kept only if it earns its place:** section 4 gives the floor, and the part is dropped,
+`multinode`). Other states keep the loop, which stays as its own function. The scale
+only enters the relative score that stops the walk.
+
+The two forms differ where survival is so small that the loop's subtraction of nearly equal incidences
+is rounding noise: 6e-7 relative at S = 6e-15 and 0.76 at S = 4e-24, on synthetic hazards near 0.9.
+The closed form is the accurate one there.
+
+**Kept only if it earns its place:** section 4 gives the floor, and the part is dropped,
 with its numbers recorded, below it.
 
 ### Tried and rejected
@@ -130,13 +183,13 @@ with its numbers recorded, below it.
 | one Gaussian `GLM.fit`, 100k x 150 | 4.6 s, 4.0 copies | 0.8 s, 0.7 copies |
 | one binomial `GLM.fit`, 30k x 150 | 1.0 s, 3.6 copies | 0.5 s, 2.3 copies (16,384-row blocks) |
 | panel, one numeric column, 500k rows | 0.42 s | 0.02 s, same bytes |
-| walk, 8,000 units, T = 6, later covariates | 16.8 s | 13.6 s |
-| walk, 8,000 units, T = 12, baseline covariates only | 101.6 s | 70.7 s |
-| walk, 4,000 units, T = 12, later covariates | 99.8 s | 57.2 s |
+| walk, 8,000 units, T = 3 and T = 6, later covariates | 2.2 s, 16.8 s | 2.1 s, 13.3 s |
+| walk, 8,000 units, T = 12, baseline covariates only | 101.6 s | 74.0 s |
+| walk, 4,000 units, T = 12, later covariates | 99.8 s | 61.7 s |
 
-The walk's T = 12 rows also include the loss change above, which adds nothing at T = 6. Estimates
-and standard errors agreed to 14 significant digits or more in every pair, and each pair of walks
-made the same number of score calls.
+The walk rows time the formula of part E. Estimates and standard errors agreed to 14 significant
+digits or more in every pair, and each pair of walks made the same number of score calls. There is
+no prototype of multinomial or `interactions > 1` fits; section 5's tests cover them.
 
 Stress checks:
 
@@ -157,17 +210,28 @@ fits per timed cell. Harness route: X166's `baseline_route.py`.
 
 | part | cells | must hold |
 | --- | --- | --- |
-| A, B | `gcomp`, `ipw` at 100k x 100; ladder 10k, 30k, 300k | at most 4 designs at 100k and 300k; wall at 100k x 100 at most 0.7 of baseline |
-| A, B | g-formula 20k x 20 and 5k x 100 | wall at most 0.6 of baseline; peak no higher than 1.05 of baseline |
-| A | any `GLM` caller at 1,000 x 10 | one fit no slower than 1.2 of baseline or 1 ms, whichever is larger |
+| A, B | `gcomp`, `ipw` at 100k x 100; ladder 10k, 30k, 300k | at most 4 designs at 100k and 300k; wall at 100k at most 0.7 of baseline; at 10k and 30k peak at most 1.05 and wall at most 1.0 of baseline |
+| A, B | g-formula 20k x 20 and 5k x 100 | wall at most 0.6 of baseline; peak at most 1.05 of baseline |
+| A | binomial and Gaussian `GLM` at 1,000 x 10 | one fit no slower than 1.2 of baseline or 1 ms, whichever is larger |
 | C | 100k units x 5 nodes x 100 numeric columns | `from_long_panel` at most 0.4 of baseline; result bytes equal |
-| D | traced grid, with a held-out half | predicted over peak between 1.2 and 3.5 on every cell; no cell that completes in 15 GB is refused at `max_memory_bytes=15e9` |
-| E | T = 12, both designs, 8,000 units; T = 3 | T = 12 walk at most 0.8 of baseline on both; T = 3 no slower than 1.05 |
+| D1 | the cells each guard was fitted on | predicted over peak at least 1.0, and at most the factor the refusal states |
+| D2 | every grid cell, resident peak | predicted over peak at least 1.0 with the shared margin of 1.35, and at most 3.5. `gcomp` and `ipw` at 300k x 100 run at `max_memory_bytes=15e9` |
+| E | T = 12, both designs of section 3; T = 3 | T = 12 walk at most 0.8 of baseline on both; T = 3 no slower than 1.05 |
 
-Numerical agreement on every fixture: estimates and standard errors within 1e-9 relative,
-influence curves within 1e-9 of their standard deviation, and equal aliasing, convergence flags,
-step counts, support labels and refusals. A fixture whose design is near collinear is compared with
-ten times the baseline's own change under a row permutation instead.
+The implementation cannot move these numbers. A missed line is reported and goes to a plan
+revision, except part E's, which drops part E.
+
+**Agreement.** On every fixture, estimates and standard errors agree within 1e-9 relative and
+influence curves within 1e-9 of their standard deviation. Aliasing, convergence flags, step counts,
+support labels and refusals are equal.
+
+- One numerical exemption, read from the baseline alone: when a fit's active weighted design,
+  columns scaled to unit length, has a condition number above 1e6, its numbers are compared with ten
+  times the baseline's own change under a row permutation. Decisions get no exemption. The report
+  lists every fixture that used it. The harness and study laws are not expected to.
+- One exemption for part E: where the smallest survival on the risk set is under 1e-12, the closed
+  form is compared with the same sum in 50-digit arithmetic (`mpmath` or `decimal`), and must be at
+  least as close as the loop.
 
 At 1M x 100 the widest history has about 411 one-hot columns, so one design is 3.3 GB and 3.2
 designs are about 10.5 GB, over the audit's 8 GB line and within its 8-design line. X164-F6 closed
@@ -182,37 +246,60 @@ on the same reading for `SDR` (3.4 designs). The guard then turns the rest into 
   at `None` on a design built to sit between the two cut-offs, a zero-weight row kept in the QR.
 - Separation: the same designs still raise `DataError`. Which of the three messages appears can
   depend on rounding, so the test accepts any of them.
-- `design_dot`, `design_tdot` and `score_residual` against the dense products.
+- `design_dot`, `design_tdot` and `score_residual` against the dense products, multinomial included.
 - `test_sequential_baselines.py`: curves against the dense formula on exact laws, for a label, a
-  clipped Gaussian, a policy, a survival and a competing-risk node, unequal weights. Mutations:
-  drop `fit_weights`, the clip mask, or the factor `1 - Y`.
+  clipped Gaussian, a policy, a survival, a competing-risk and a three-level node, with unequal
+  weights. Mutations that must fail: observation weights for `w_fit` in the node score, no clip
+  mask, the chain stopped after the first node, one policy level left out, one multinomial residual
+  column left out. The factor `1 - Y_t` and `w_fit` inside the chain cannot be tested this way: the
+  later slope is already zero on the rows they remove (`baselines.py:307-309`), so dropping them
+  changes nothing.
 - A count test: IPW with two regimens and three horizons builds its factors once.
 - A traced-peak test: a 20k x 50 `gcomp` and `ipw` fit under 4 designs.
 - `test_long_panel.py`: array path against the loop on shuffled rows, missing cells, `-0.0` and
   `0.0`, integer and boolean columns, two clashing units, and a value first recorded late.
-- Walk: closed-form scale against the loop for J = 1 and 2, on ordinary, near-zero-survival and
-  hazard-one cells; mutation: drop the `S(k) = 0` term. J = 3, trimmed, bounded and multinode
-  states still reach the loop.
+- Walk: closed-form scale against the loop for J = 1 and 2, on ordinary and hazard-one cells, and
+  against the 50-digit sum at near-zero survival. Mutation: drop the `S(k) = 0` term. J = 3,
+  trimmed, bounded and multinode states still reach the loop.
+- The golden walk (`test_hazard_walk_blocks.py`) pins the bits of the loop, and part E moves ten of
+  its records. The golden file is not re-recorded. The golden comparisons run with the loop selected
+  by a monkeypatch, so they keep pinning everything else in the walk. A new test runs every
+  golden fixture both ways and asks for section 4's agreement. It needs no particular CPU, so it runs
+  in CI, where the golden test may skip.
 - Guard: the pattern of `test_structural_memory_guard.py`, preview parity included.
 
 ## 6. Studies, plots, assessment, docs
 
-- **Studies.** None is added and none reruns. Before the PR, ten replicates of each registered
-  study that fits a baseline, the g-formula or a one-step hazard walk run on both commits, as
-  `eq-2bc/` did. Any verdict change, or a difference above section 4's tolerance, stops the part. A
-  study with a difference within tolerance keeps its result.
+- **Studies.** None is added and none reruns: rounding is no reason under
+  [When a study reruns](https://github.com/esbraun/cleverly-tmle/blob/main/docs/development/method-benchmarking.md#when-a-study-reruns).
+  Part A changes every `GLM` fit, so before the PR ten replicates of each study below run on both
+  commits, as `eq-2bc/` did. The gate is section 4's agreement on each replicate, not a verdict.
+  - Baselines and g-formula: `sequential_baselines_study`, `parametric_gformula_study`.
+  - Other engines that take a `GLM`: `structural_nested_mean_study`, `snmm_clustered_thin`,
+    `blip_projection`, `survival_ctmle`, `clustered_in_sample_tmle`, `few_cluster_floor_tmle`,
+    `few_cluster_floor_ltmle`, `few_cluster_point_estimands`, `in_sample_design_width_longitudinal`,
+    `inverse_weight_calibration_longitudinal`, `refuter_calibration_band`,
+    `refuter_calibration_longitudinal`.
+  - Walk, if part E stays: `point_survival_hazard`, `hazard_msm`, `hazard_mtp`, `hazard_multinode`,
+    `hazard_time_varying`, `hazard_time_varying_multinode`.
+
+  The implementer first repeats `grep -rlE "\bGLM\(" tests/studies` and adds any registered study it
+  finds beyond these. The PR body classifies each study: one that agrees is *unaffected*, since
+  no printed figure can move. One that does not agree stops the part.
 - **Plots, refutation, sensitivity.** Unchanged: no new estimator, engine, target, option or
   result field. The one new keyword, `max_memory_bytes=` on the three estimators, reaches refits
   the way it does for `LTMLE`; the sweep tests cover it.
-- **Docs.** `sequential-baselines.md` and `parametric-gformula.md` ("Assessment and run size": the
-  guard and the peak), `longitudinal-tmle.md` ("Memory": which estimators are covered),
-  `nuisance-learners.md` (`GLM` works by row blocks), the run-time and memory guide, and
-  `tests/docs_map.py` for the new module. `docs/roadmap.md` if it lists X137.
+- **Docs.** `sequential-baselines.md` (line 153 and "Assessment and run size"),
+  `parametric-gformula.md` (the `TypeError` row at line 358 and "Assessment and run size"),
+  `longitudinal-tmle.md` ("Memory", and line 4781), `scope-and-refusals.md:866`,
+  `nuisance-learners.md` (`GLM` works by row blocks), `user-guide/settings.md:161`,
+  `user-guide/longitudinal.md:284`, the run-time and memory guide, the structural and blip memory
+  sections if their factors move, and `tests/docs_map.py` for the new module.
 
 ## 7. Order and shared files
 
-One cleverly-tmle branch and one PR, a commit per part: A, B, C, E, then D, whose constants need the
-final peaks. Then the acceptance runs, implementation review, equivalence runs, docs review, PR.
+One cleverly-tmle branch and one PR, a commit per part: A, B, C, E, then D1 and D2, whose constants
+need the final peaks. Then the acceptance runs, implementation review, equivalence runs, docs review, PR.
 
 - X140 (planned at the same time) works in `collaborative.py`, which imports two helpers from
   `glm.py`. This row keeps their names, signatures and decisions, and does not edit
@@ -221,8 +308,14 @@ final peaks. Then the acceptance runs, implementation review, equivalence runs, 
 - The machine needs 16 GB and four cores. The 300k cells take about 25 minutes each on the
   baseline.
 
-After the merge the row closes: every chokepoint of `scope.md` is then fixed, measured under its
-line, or owned by another row.
+After the merge the row closes. Every memory chokepoint of `scope.md` is then under its line or owned
+by another row (Deep LTMLE by X167). Two times stay long, and the close records them as residuals:
+
+- `gcomp` and `ipw` at 100k x 100 should take about 270 s, over the audit's 2-minute overhead line.
+  That time is the method's own model fits, which the audit counts as library time because the
+  models are the library's. X166 judged 400 s usable.
+- The hazard walk still grows as about T^3 to T^4. What is left is the number of walks and steps,
+  which the method and the user's `step_size` set.
 
 ## 8. Open questions
 
