@@ -22,6 +22,10 @@ diagnosis needs only small replays of the frozen pilot draws. Every probe below 
 | 5. Bias the label misses | Settled |
 | 6. Sizing | Settled: new inventory, separate dispersions, old forecast retired |
 
+**Correction, 2026-12-24.** A replay of a pilot draw regenerates its sample from the seeds, so for the row it is a launch. The
+reviewer supplied the [three traces](frozen-traces.md). They also rule out the first candidate in fix 2 of finding 1, the root connected to
+$\epsilon=0$.
+
 ## Findings
 
 ### 1. Blocker. The planned solver repairs leave the problem on S, because the mechanism itself goes wrong
