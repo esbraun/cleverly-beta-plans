@@ -1,5 +1,5 @@
 # X210 What the joint-coverage control establishes
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
 
 ## 0. Sources read
 
@@ -25,7 +25,7 @@ The default Mammen band uses 10,000 draws and logit-based transformations. Point
 
 ## 3. Code
 
-Correct the interpretation in tests/studies/evidence/property_verdicts.py:922–934 and tests/unit/test_method_evidence.py:2125–2141. Check the related design explanation at tests/studies/mar_arm_indexed_laws.py:383 for the same implication and clarify the below-nominal requirement there. Leave the executable marginal verdicts at property_verdicts.py:942–978 and accounting clauses at 3238–3257 intact. Preserve the distinct paired scale and reference controls and diagnostics. No new shared statistic, summary column or manifest change.
+Correct the interpretation in tests/studies/evidence/property_verdicts.py:922–934 and tests/unit/test_method_evidence.py:2125–2141. Clarify tests/studies/mar_arm_indexed_laws.py:382–384. The Gaussian calculation checks whether the pointwise control can under-cover. It cannot establish a band effect. Leave the executable marginal verdicts at property_verdicts.py:942–978 and accounting clauses at 3238–3257 intact. Preserve the distinct paired scale and reference controls and diagnostics. No new shared statistic, summary column or manifest change.
 
 In test_method_evidence.py add a survival-only artifact test and private paired-count helper. Select exact family, label, suffix and role on each side. Require one binary covered value per side per replicate, matching n, requested count, zero failures and complete keys 0 through 9599. Pivot or join one-to-one with explicit key equality. Never rely on physical order or silently drop losses. Check each indicator against its own statistic and cutoff. Reconcile counts with both published coverages and the survival narrative. Keep the helper independent of the verdict implementation.
 
@@ -34,6 +34,7 @@ In test_method_evidence.py add a survival-only artifact test and private paired-
 - Extend tests/unit/test_simultaneous_cells.py:128–152 to pass the real band endpoints under both roles together through simultaneous_coverage_verdicts. Both must pass. Also test a reversed pair with band [0.923, 0.932] and control [0.934, 0.944]. Both pass. Pin inclusive calibration edges and strict failure at a control upper endpoint of 0.95.
 - Exercise the same paired helper on committed rows, copying B into P for zero and swapping the procedures for reversal (move each statistic, cutoff and indicator together, retaining destination keys). Require signed counts +1996, 0 and -1996 respectively. The reversed real band fails calibration. Separately exercise equal totals with discordances in both directions. Check all four actual counts, so taking absolute differences or assuming nesting fails.
 - Shuffle one side, then separately duplicate, omit or mislabel a replicate. Only reordering preserves the reading. Include a synthetic pair where applying one side's statistic to the other's cutoff changes coverage. Require agreement with the actual indicators and catch a flipped bit. Pin the two marginal conclusions, below-nominal caveat and absence of critical-value attribution on the affected pages with focused documentation checks. No statistical pass flag for the signed count.
+- Check complete paragraphs and individual table rows in all four pages in §7. Normalize whitespace across wrapped lines and locate each passage independently by section and subject. Fail on missing passages. Require the applicable marginal results, retain the default study's two named reds and the stacked study's independent quantile check. Reject affirmative claims of improvement from these gates or restoration of nominal coverage by widening. Mutation checks must catch reintroducing the wrapped “critical value does work” and “wider critical value restores the nominal joint rate” sentences even alongside correct caveats. Allow legitimate paired scale comparisons and quantile accuracy statements.
 
 ## 5. Studies
 
@@ -45,7 +46,12 @@ All unchanged. No new result, key, method, engine, target, option or kind. No pl
 
 ## 7. Documentation
 
-Under docs/technical-reference correct inference.md:2176–2180 and method-evidence/default-simultaneous-bands.md:30 to state the two marginal conclusions and their limits. In method-evidence/ordinary-survival-curve-longitudinal-tmle.md:122–123,181–192,214–217,272 preserve the registered tables and prior-band history. Add the paired counts, scales and shortfall from section 2 beside the current reading. Distinguish the prior multiplier comparison from the pointwise control. Preserve the selection caveat in docs/roadmap.md:617. X210 has no library roadmap entry to remove.
+Read whole paragraphs across line breaks under docs/technical-reference and the corresponding tests and study comments. Recheck equivalent wording on current main before handoff.
+
+- In inference.md:2176–2180 state the two marginal criteria and their limits.
+- In method-evidence/default-simultaneous-bands.md:30,140–149 correct both the control definition and the results paragraph. Every pointwise control had its upper endpoint below 0.95. Only 23 of 25 bands met calibration. Keep categorical_ltmle and cde_z0 red under reporting with band-finite-sample ownership and preserve the oracle comparisons.
+- In method-evidence/stacked-arm-indexed-missing-outcome-cvtmle.md:265–272,288–306 distinguish the Gaussian design calculation from the measured results. All four pointwise upper endpoints fell below 0.95 and all four band intervals lay within [0.92, 0.98]. Neither result establishes restoration to 0.95. Preserve the separate max-t quantile accuracy check and its Šidák and Bonferroni mutations. They check critical values, without isolating how changing only a cutoff affects coverage.
+- In method-evidence/ordinary-survival-curve-longitudinal-tmle.md:122–123,181–192,214–217,272 preserve the registered tables and prior-band history. Add the paired counts, scales and shortfall from section 2 beside the current reading. Distinguish the prior multiplier comparison from the pointwise control. Preserve the selection caveat in docs/roadmap.md:617. X210 has no library roadmap entry to remove.
 
 ## 8. Order and gates
 
