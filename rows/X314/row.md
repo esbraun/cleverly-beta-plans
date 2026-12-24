@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Pilot runner waiting on GCP with `codex/x314-sparse` @ b8036ff0f3dc. Adapters on `codex/x314-harness` @ 4ba220db5b9
+status: Waiting for one GCP slot with `codex/x314-sparse` @ b8036ff0f3dc. Separate adapters on `codex/x314-harness` @ 9228e567b4f
 owner: Codex X314
-next: Run the approved development streams when one slot opens, recheck inventory and cost and interpret the pilot before freezing registration.
+next: Run the reviewed smoke and pilot when capacity permits. Read results and decide sizes before integrating the registration branch.
 ---
 
 ## Log
@@ -36,3 +36,4 @@ next: Run the approved development streams when one slot opens, recheck inventor
 - 2026-12-24: Declared ten smoke and pilot settings on `codex/x314-sparse` @ 970ca1e5a8fa. Static checks only. See [mechanical brief](pilot-brief.md).
 - 2026-12-24: Integrated X237 (#1303), [review clean](x237-review.md). [Pilot design](pilot-review.md) and [operations](operations-review.md) cleared after repeat reviews 2 through 4. All three slots occupied. No launch.
 - 2026-12-24: Run-only runner monitoring capacity under [the brief](pilot-brief.md) at plans b3648179b6e4. No reservation. Separate registration preparation on `codex/x314-harness` @ 4ba220db5b9 keeps the pilot pin unchanged.
+- 2026-12-24: Adapters passed [repeat review](adapter-review-2.md) through 4bfd1be26ce. Pre-registration [PR body](pr-body.md) records affected studies and waivers. Docs at 9228e567b4f. No pilot launch yet.
