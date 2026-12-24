@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Deterministic design reviewed. Certificate test remediation underway. All three GCP slots busy.
-- Branches: `codex/x315-variance` @ 19c1d9c304f. `codex/x315-impact` @ bad6035c4df. Plans `codex/x315-qualification-brief` @ 569954ef18a8. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
+- State: Waiting for a GCP slot for deterministic archive qualification. Reviews clear at `codex/x315-variance` @ 19982e5de59.
+- Branches: `codex/x315-variance` @ 19982e5de59. `codex/x315-impact` @ bad6035c4df. Plans `codex/x315-qualification-release` @ 42712781d9f6. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Finish implementation repeat and operator checks, then pin both jobs before release. No extension or acceptance.
+- Next step: Fetch both repos, confirm applicability, preview x315-qualify-a and release the archive job alone. No new draws.
 
 ## Diagnostic and shared file log
 

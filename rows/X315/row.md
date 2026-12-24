@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Deterministic design reviewed. Certificate test remediation underway. All three GCP slots busy.
+status: Waiting for a GCP slot for deterministic archive qualification. Reviews clear at `codex/x315-variance` @ 19982e5de59.
 owner: Codex X315
-next: Finish implementation repeat and operator checks, then pin both jobs before release. No extension or acceptance.
+next: Fetch both repos, confirm applicability, preview x315-qualify-a and release the archive job alone. No new draws.
 ---
 
 ## Log
@@ -34,3 +34,4 @@ next: Finish implementation repeat and operator checks, then pin both jobs befor
 - 2026-12-24: [Plan reviews](extension-review.md) clear qualification work only. Fixed the input dispersion at 113b94f41406. [Extension rev 2](precision-extension.md) on `codex/x315-extension-review` @ c487551b746d adds prospective joint clearance before any new draws. No VM.
 - 2026-12-24: [Plan repeat](extension-repeat.md) clears prospective calculations only. [Search review](qualification-review.md) minor fixed at 5b77cea20b5. X317 #1309 landed first. Plans `codex/x315-qualification` @ 887fbb0d8c00.
 - 2026-12-24: [Archive and certificate reviews](archive-review.md) require direct probability fixtures. Group capacity checks fixed at 19c1d9c304f. [Design review](qualification-design.md) clears deterministic calculations only. Draft [qualification](qualification-brief.md) and [certificate](certificate-brief.md) procedures on `codex/x315-qualification-brief` @ 569954ef18a8. X325 #1308 first. No VM reserved.
+- 2026-12-24: [Certificate repeat](certificate-repeat.md) clean after seven new synthetic tests. [Operator fixes](qualification-brief.md) at `codex/x315-qualification-release` @ 42712781d9f6. X313 and X314 occupy all slots. No reservation or launch.
