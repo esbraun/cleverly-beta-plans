@@ -75,3 +75,13 @@ recount, registration or a label change.
    Exercise a synthetic warning followed by a failure without dispatch.
    S/curve_levels_pilot.py:124–167 already retains caught warnings on failure
    and also carries free text for operator review.
+
+## Remediation
+
+| Finding | Decision | Library change |
+| --- | --- | --- |
+| 1. Warning records on failure | Adopted | Library `4332c5dfc772`, S/curve_levels_replay.py:408–470,819–820. Each draw, fit and capture stage retains emitted warning categories, counts and SHA-256 message digests even when it raises. A returned fit's own warnings use the same encoding. The checkpoint stores the failure stage and exception class and re-raises. Paired comparisons retain both warning lists. U/test_curve_levels_replay.py:226ff exercises success, a warning before failure and failure during later capture through the checkpoint writer alone. |
+
+Ruff and the whitespace check passed. No Python, test, fit or study ran.
+The revised driver changes the declaration digest. Freeze its reviewed pin
+before the separate design review and smoke.
