@@ -22,3 +22,9 @@ Have the detached process publish its own identity atomically before launching w
 ### m1 minor. A failed restore consumes the only start
 
 `rows/X314/shard.sh:76-80`. If one private folder is missing after transfer, restore refuses before publishing output. Correcting the transfer and repeating start then fails at the existing started directory, even though no computation began. Under the existing operator lock, check for a prior start before restore and create the one-shot marker after successful validation and restore, before dispatch. Cover a missing-folder retry and rejection of a second actual launch.
+
+## Remediation pending repeat review
+
+- M1. The detached session leader publishes its own PID and Linux start ticks atomically before it replaces itself with the driver. Missing identity or a conflicting start time blocks terminal classification and repeat dispatch. After the driver exits, a live member of its session keeps the snapshot eligible for later captures. Once all writers exit, the driver's complete stamp selects final validation. Only the backup helper can certify a complete snapshot. If identity remains ambiguous, confirm deletion of the original VM before recovery.
+- m1. The operator lock covers restore. The wrapper refuses any prior start, creates the one-shot marker after successful restore and keeps it through dispatch and any interruption.
+- [Synthetic Linux fixture](test_shard.sh) covers a failed transfer and retry, delayed PID publication after the caller exits, conflicting start ticks, a surviving writer after driver death, acknowledgment while it lives, subsequent stopped capture and duplicate start refusal. Run `bash rows/X314/test_shard.sh` from a plans checkout on Linux with procps, util-linux, GNU coreutils and Python 3.11+. Git, transport and driver calls use local doubles in a disposable home. Git Bash syntax checks passed for both files. Linux execution remains pending. No VM or study ran for this remediation.
