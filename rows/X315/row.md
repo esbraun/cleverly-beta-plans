@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Restored 18/18 smoke records and passed 22 driver tests. Phase 3 authorized on x315-pilot-b.
+status: 3,600 pilot draws verified. Forecast authorized on x315-pilot-b at f56f55498c6. No acceptance.
 owner: Codex X315
-next: Check allocation, all 3,600 records and stops. Back up and push before any separate forecast authorization.
+next: Verify and back up the full forecast, preserve any escalations, review both sizing reports independently and confirm worker cleanup.
 ---
 
 ## Log
@@ -28,3 +28,4 @@ next: Check allocation, all 3,600 records and stops. Back up and push before any
 - 2026-12-24: [A1–A3](impact-design1-repeat.md) passed and [mechanical repeat](impact-brief-repeat.md) cleared [advisory brief](impact-brief.md) against b10cc1be853. [Risk analysis](residual-analysis.md) passed [review](residual-review.md) for mechanisms only. [Docs inventory](documentation-scope.md) on `codex/x315-impact-repeat` @ ca7248c407bc. No new runs.
 - 2026-12-24: Free slot verified with plans f34a4e2df718, library b10cc1be853. Launched x315-pilot-b after preview, up to USD 0.26. [Continuation brief](pilot-requeue.md) per #2483 restores checkpoint 04da85b0d689. No new smoke.
 - 2026-12-24: Verified exact smoke01 bytes, two payload hashes, source tree, versions and recomputation at `codex/x315-variance` @ f56f55498c6. No new smoke. After fetching plans 35ee4ef41973 and library b10cc1be853, cleared the corrected pilot only.
+- 2026-12-24: One collision repair on law 17 draw 165. Verified 7,290 keys and states and 3,618 fit integers. [Pilot summary](sizing/pilot/summary.json) has 3,600 records, no errors or stops. Original backup `codex/x315-pilot-ckpt` @ 497a294dbd3a and plans `codex/x315-pilot-results` @ 320a40177d7a. After rechecking plans 83c42c65c9d1 and library b10cc1be853, authorized forecast.
