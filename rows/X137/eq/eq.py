@@ -8,7 +8,7 @@
 
 CODE is a cleverly-tmle worktree with the study files. Run with one BLAS thread. Every phase runs in
 its own process, four at a time (JOBS), and a phase whose output exists is skipped, so a stopped run
-resumes. A phase past LIMIT seconds is reported as TIMEOUT and left for a longer run (LIMIT=...).
+resumes. A property generator without a replicate argument is cut at its shared loop (``capped``). A phase past LIMIT seconds is reported as TIMEOUT and left for a longer run (LIMIT=...).
 """
 import json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +17,37 @@ from pathlib import Path
 JOBS, LIMIT = int(os.environ.get("JOBS", 4)), int(os.environ.get("LIMIT", 1800))
 THREADS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")
 PHASES = ("primary", "property")
+
+
+def capped(make, given, r):
+    """A generator that takes no replicate count, on the first ``r`` replicates of each cell.
+
+    Every property loop passes through ``replication._property_loop``, so the keys are cut there and
+    each fit's rows are kept. What the generator does with the rows afterwards (calibration controls,
+    coverage checks) needs the full count and may raise; the kept rows are then the output.
+    """
+    import collections, pandas as pd
+    from tests.studies.evidence import replication
+    loop, kept = replication._property_loop, []
+    def rows_of(value):
+        if isinstance(value, pd.DataFrame): return value.to_dict("records")
+        if isinstance(value, dict): return [value]
+        if isinstance(value, (list, tuple)): return [row for item in value for row in rows_of(item)]
+        return []
+    def cut(keys, fit_one, **k):
+        seen, first = collections.defaultdict(set), []
+        for key in keys:
+            done, at = seen[k["cell_of"](key)], k["replicate_of"](key)
+            if at in done or len(done) < r: done.add(at); first.append(key)
+        def fit(*a):
+            value = fit_one(*a); kept.extend({"loop": k.get("label", "properties"), **row} for row in rows_of(value)); return value
+        return loop(first, fit, **{**k, "n_jobs": 1, "checkpoint": None})
+    replication._property_loop, result, note = cut, (), ""
+    try: result = make(**given)
+    except Exception as error:
+        note = f"{type(error).__name__}: {str(error)[:300]}"
+        if not kept: raise
+    return result, pd.DataFrame(kept), note
 
 
 def child(mode, slug, phase, out, r):
@@ -34,23 +65,26 @@ def child(mode, slug, phase, out, r):
         def _closed(*a, **k): seen["closed"] += 1; return closed(*a, **k)
         def _block(*a, **k): seen["loop"] += 1; return block(*a, **k)
         glm.GLM.fit, hazard._closed_scale, hazard._score_block = _fit, _closed, _block
-    start = time.time()
+    start, note = time.time(), ""
     if phase == "primary":
         result = importlib.import_module(record.runner_module).draw_and_fit(replicates=r, n=record.n, n_jobs=1)
         frames = {"rows": result.rows}
         if getattr(result, "failures", None) is not None: frames["failures"] = result.failures
     else:
-        make = importlib.import_module(record.properties_module).generate_property_rows
+        make = getattr(importlib.import_module(record.properties_module), "generate_property_rows", None)
+        if make is None: raise SystemExit("NO PROPERTY GENERATOR")
         names = inspect.signature(make).parameters
-        cap = next(n for n in ("budget", "cap", "replicates") if n in names)
-        given = {cap: r, **({"n_jobs": 1} if "n_jobs" in names else {})}
-        result = make(**given)
-        frames = {f"part{i}": f for i, f in enumerate(result if isinstance(result, tuple) else (result,)) if hasattr(f, "to_csv")}
+        cap = next((n for n in ("budget", "cap", "replicates") if n in names), None)
+        given = {**({cap: r} if cap else {}), **({"n_jobs": 1} if "n_jobs" in names else {})}
+        frames = {}
+        if cap: result = make(**given)
+        else: result, frames["loop"], note = capped(make, given, r)
+        frames.update({f"part{i}": f for i, f in enumerate(result if isinstance(result, tuple) else (result,)) if hasattr(f, "to_csv")})
     if mode == "count":
         seen["loop"] -= seen["closed"]
     else:
         for name, frame in frames.items(): frame.to_csv(f"{out}.{name}.csv.gz", index=False, float_format="%.17g")
-    Path(f"{out}.json").write_text(json.dumps({"slug": slug, "phase": phase, "replicates": r, "seconds": round(time.time() - start, 1), **seen, "rows": {k: len(v) for k, v in frames.items()}}))
+    Path(f"{out}.json").write_text(json.dumps({"slug": slug, "phase": phase, "replicates": r, "seconds": round(time.time() - start, 1), "note": note, **seen, "rows": {k: len(v) for k, v in frames.items()}}))
 
 
 def drive(mode, code, out, jobs, r):

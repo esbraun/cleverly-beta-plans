@@ -9,7 +9,7 @@ that the estimates agree within rounding ([plan-remaining.md](plan-remaining.md)
 **Code.** cleverly-tmle, two worktrees of one clone, both with the study files:
 
 - `base`: `eccc61e2`
-- `cand`: `05080b46` (branch `claude/project-thread-yxkfho`)
+- `cand`: `95610a2b` (branch `claude/project-thread-yxkfho`)
 
 **Setup.** `uv sync --locked --extra dev` in one worktree and use its Python for both. The script
 sets `PYTHONPATH` and one BLAS thread itself. Script: `rows/X137/eq/eq.py` on plans branch
