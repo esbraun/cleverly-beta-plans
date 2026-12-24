@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Pilot capacity wait continues. Advisory design corrections underway at `codex/x315-impact` @ 9d470997f50.
-- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-impact` @ 9d470997f50. Plans `codex/x315-impact-design` @ 08af0f0a880c.
+- State: Pilot waiting for a GCP slot. Advisory designs and brief cleared on `codex/x315-impact` @ bad6035c4df.
+- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-impact` @ bad6035c4df. Plans `codex/x315-impact-repeat` @ ca7248c407bc. Smoke `codex/x315-pilot-ckpt` @ 04da85b0d689.
 - Open PRs: none for the library.
 - Running jobs: None. Both X315 instances and disks absent. No pilot data or acceptance.
 - Scratch: Pushed checkpoint branches retained. Pilot operator copies and worktree removed. First diagnostic scratch blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Finish finite-primary-decision handling, review A1–A3 again, then prepare advisory GCP brief. Pilot worker waits for capacity.
+- Next step: Continue verified smoke restoration when capacity permits. Recheck both mains and measured paths before each study. Keep acceptance and registered studies held.
 
 ## Diagnostic and shared file log
 
