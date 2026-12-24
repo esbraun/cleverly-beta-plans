@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Reviewing historical width correction and revised adaptive design on `codex/x316-risks` @ db5a9683934.
+status: Historical G14 width audit planned on `codex/x316-risks` @ db5a9683934.
 owner: Codex X316
-next: Review width-plan.md and the revised nuisance addendum independently. Require a reviewed GCP recount before changing historical evidence.
+next: Implement width-plan.md sections 2 to 4 for historical replay. Obtain implementation and design reviews before GCP smoke. Keep adaptive work on hold.
 ---
 
 ## Log
@@ -26,3 +26,4 @@ next: Review width-plan.md and the revised nuisance addendum independently. Requ
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X316 (`codex/x316-risks` @ d895409fdc6) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
 - 2026-12-24: Incident #2414 resolved by b7272489b63 and fixture isolation. Repeat reviews 490787eaeb59 and 65bae875dd58 clean. 102 guarded fixture tests passed on 9f69648c777. Integrated X237 #1303 at 92073d3da04. Library `codex/x316-risks` @ fe4325f3f1d.
 - 2026-12-24: G51 follow-up reviewed clean at 5ef30f5ac976. X237 exposed a G14 width count of 23 instead of 31. Width plan f5711e2ec90c and revised nuisance addendum b4c409803c60 await review. Library `codex/x316-risks` @ db5a9683934.
+- 2026-12-24: Width review d2971489cccb found one minor test gap, fixed in 06e161832918. Nuisance repeat 09c4006a5fc1 clean subject to historical correction. No live count yet. Library `codex/x316-risks` @ db5a9683934.
