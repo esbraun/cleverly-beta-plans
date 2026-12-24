@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Pilot waiting for GCP capacity. First eight advisory readers on `codex/x315-impact` @ 370c58fc03a need branch review.
-- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ 370c58fc03a. Plans `codex/x315-impact-readers` @ 3adf39aed74b.
+- State: GCP x315-pilot-a launched for targeted checks and smoke at `codex/x315-variance` @ c7f6f61e36b.
+- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ 1dae44c60b8. Plans `codex/x315-pilot-launch` @ 1ef1602a9e00.
 - Open PRs: none for the library.
-- Running jobs: None. GCP attempt x315-block-a finished, instance and disk absent. Checkpoint worktree removed.
-- Scratch: x315-block-a operator copies match the pushed data. Local deletion was blocked. No running worker.
+- Running jobs: x315-pilot-a launched on GCP, two hours maximum, USD 0.26 reserved, focused checks before smoke.
+- Scratch: x315-pilot-a operator scratch and codex-x315-pilot-ckpt for verified snapshots. Earlier x315-block-a scratch retained after deletion block.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Finish remaining probe adapters and review each group. Keep the pilot at its reviewed pin pending main changes and a slot.
+- Next step: Check tests and smoke, timing, backup and both mains before advancing. No pilot or forecast authority yet.
 
 ## Diagnostic and shared file log
 

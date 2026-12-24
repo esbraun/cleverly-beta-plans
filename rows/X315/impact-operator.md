@@ -63,3 +63,18 @@ the previous process has stopped. Repeat the same command with the same
 versions, roots, schedule and inputs. Reuse completed pairs and terminal
 readings. An interrupted operation can consume the remaining budget through
 the elapsed-time charge. Never drop that charge or reinitialize a journal.
+
+## Options, bands and nested readers
+
+| Adapter | Registrations | Additional inputs |
+| --- | --- | --- |
+| options | in_sample_design_width, option_outcome_by_arm, option_treatment_adjustment, option_stopping_point, omitted_variable_bound | Registered summaries. No fresh comparator. |
+| bands | default_bands, band_t_reference, adaptive_tmle_trial | Both band property-replicates.parquet files and the trial controls table |
+| nested | learner_assessment_point, learner_assessment_reassignment | Both property-replicates.parquet files and reassignment run/L1-1000-P-ins.jsonl with manifest and verdicts |
+
+Use the original adaptive trial host including its trial comparator because
+the K1 control depends on successful host rows. Allow for these fits in
+the CPU projection. Preserve S6 registration 20271308 and its run_sample
+stream 20271306. First verify both complete point ladders, with original
+failure and success counts. Verify shortcut eligibility again on resume
+from the paired checks. Keep actual shortcut mode and all attempted results.
