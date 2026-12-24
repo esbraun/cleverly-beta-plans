@@ -1,10 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Held for Eric on the twelve conservative misses after independent review 3. No run or library PR.
-hold: no run until Eric decides what to do with the cells that stay red, because rev 7's rule fails its own first screen and its exposure floor is the reason, see [the third review](independent-plan-review-3.md)
+status: Eric accepted the twelve conservative misses on 2026-12-24. To close with no estimator change. No runs.
 owner: Codex X315
-next: Eric to choose [disposition](decision-needed.md). Recommend accepting the current misses and keeping the shipped estimator. Do not launch, close or change the method pending decision.
+next: Owner to close the row with the shipped estimator unchanged. First record the acceptance wherever cleverly-tmle still names this row as the owner of a red cell. The cells stay red and visible.
 ---
 
 ## Log
@@ -38,3 +37,4 @@ next: Eric to choose [disposition](decision-needed.md). Recommend accepting the 
 - 2026-12-24: [Internal repeat](yield-repeat.md) clean on 1348b94ab4cd for diagnostic development. No outside clearance or launch.
 - 2026-12-24: [Third independent review](independent-plan-review-3.md) of rev 7: the twelve hurdles are right and settle the screen. The rule misses all three case-control hurdles (J=1 EY0 .0044 of .0254), and a correction that knows the true levels misses both EY0 hurdles under the same floor. Hold kept: Eric chooses between accepting the red cells, a smaller claim and a new safeguard. Feasibility runs are not needed.
 - 2026-12-24: [Decision record](decision-needed.md) at `codex/x315-decision` @ f4db279dbbae answers review 3e56b54a2465. Feasibility work withdrawn. All three X315 VMs and disks absent. No acceptance inferred.
+- 2026-12-24: **Eric's decision** (decision card): accept the twelve red cells and close the row. No code change. The cells stay red as a known limit: intervals slightly too wide, never too short, with coverage .957 to .973. This settles [the choice](decision-needed.md) and the blocker of [the third review](independent-plan-review-3.md), so the hold is lifted for closing. It does not clear a run or a method change.
