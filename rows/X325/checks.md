@@ -51,3 +51,5 @@ deletes only this run's VM once outputs are safe and verifies disk removal.
 - First nox -s docs failed on two links to a fourth-level heading (MyST indexes through level three). Library 7a1953686b86 points both to the indexed parent section. Rechecking prose and strict docs only.
 
 - At 7a1953686b86 the new independent review confirmed exactly two link fragments changed and both target the section containing the stated rules. The prose rerun found 25 judged and zero unjudged findings.
+
+- At 7a1953686b86 nox -s docs passed with zero Sphinx warnings under -W --keep-going. Clean checkout. All gate results preserved.
