@@ -164,11 +164,13 @@ def check_private(raw, ref, done, final):
     return obj
 
 
-def history(chain, tip, ref):
+def history(chain, tip, ref, download=None):
     """Follow authenticated parents. Only receipts are needed for incremental capture."""
     reverse = []
     while tip != "root":
-        folder = chain / sha(tip)
+        sha(tip)
+        folder = download if download is not None else chain / tip
+        download = None
         require(not folder.is_symlink(), "unsafe snapshot")
         receipt = decode(read(folder / "receipt.json", tip))
         require(set(receipt) == {"ref", "parent", "private", "final", "parts"}
@@ -247,3 +249,110 @@ def capture(root, chain, tip, ref, final):
         (temp / "receipt.json").write_bytes(receipt)
         publish(temp, chain / digest(receipt))
         return digest(receipt)
+
+def consume(folder, receipt, ref, done, stage=None, output=None):
+    names = {f"{j:06}.bin" for j in range(len(receipt["parts"]))}
+    require({p.name for p in folder.iterdir()} == names | {"receipt.json", "private.bin"},
+            "unexpected snapshot contents")
+    private = read(folder / "private.bin", receipt["private"])
+    obj = check_private(private, ref, done, receipt["final"])
+    for j, (checksum, rows) in enumerate(receipt["parts"]):
+        name = f"{j:06}.bin"
+        raw = read(folder / name, checksum)
+        require(len(raw) == sum(row[1] for row in rows), "trailing or missing bytes")
+        start = 0
+        for i, size, expected in rows:
+            blob = raw[start:start + size]
+            require(blob.startswith(b"\x1f\x8b\x08") and digest(blob) == expected,
+                    "checkpoint hash or format")
+            if output is not None:
+                path = output / "checkpoints" / ref["paths"][i]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with path.open("xb") as handle:
+                    handle.write(blob)
+            start += size
+        if stage is not None:
+            (stage / name).write_bytes(raw)
+    return obj
+
+
+def verify(chain, tip, ref, download, expected):
+    sha(expected)
+    snapshots, done = history(chain, expected, ref, download)
+    folder, receipt = snapshots[-1]
+    require(receipt["parent"] == tip, "wrong previous receipt")
+    chain.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=chain) as scratch:
+        stage = Path(scratch) / "public"
+        stage.mkdir()
+        consume(folder, receipt, ref, done, stage=stage)
+        (stage / "receipt.json").write_bytes(read(folder / "receipt.json", expected))
+        publish(stage, chain / expected)
+    return dict(tip=expected, completed=len(done), total=len(ref["paths"]), final=receipt["final"])
+
+
+def restore(root, chain, tip, ref, head, final):
+    require(not root.exists() and not root.is_symlink(), "output must be new")
+    require(encode(reference(head, ref["identity"]["shard"])) == encode(ref),
+            "incompatible checkout, schedule or machine")
+    snapshots, _ = history(chain, tip, ref)
+    require(snapshots and snapshots[-1][1]["final"] is final, "wrong restore mode")
+    with TemporaryDirectory(dir=root.parent) as scratch:
+        output = Path(scratch) / "output"
+        output.mkdir()
+        done = set()
+        for folder, receipt in snapshots:
+            done.update(i for _, rows in receipt["parts"] for i, _, _ in rows)
+            obj = consume(folder, receipt, ref, done, output=output)
+        (output / "shard.json").write_bytes(obj["stamp"].encode())
+        if obj["log"] is not None:
+            (output / "run.log").write_bytes(obj["log"].encode())
+        for index, values in obj["markers"].items():
+            stem = ref["paths"][int(index)][:-len(SUFFIX)]
+            for kind, value in values.items():
+                path = output / "checkpoints" / f"{stem}.{kind}"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(value.encode())
+        output.rename(root)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("reference", "capture", "verify", "restore"):
+        cmd = sub.add_parser(name, allow_abbrev=False)
+        cmd.add_argument("--ref", type=Path, required=True)
+        if name in {"reference", "restore"}:
+            cmd.add_argument("--head", required=True)
+        if name == "reference":
+            cmd.add_argument("--shard", required=True)
+            continue
+        cmd.add_argument("--ref-sha", required=True)
+        cmd.add_argument("--chain", type=Path, required=True)
+        cmd.add_argument("--tip", required=True)
+        if name == "verify":
+            cmd.add_argument("--download", type=Path, required=True)
+            cmd.add_argument("--next", required=True)
+        else:
+            cmd.add_argument("--root", type=Path, required=True)
+            cmd.add_argument("--final", action="store_true")
+    args = parser.parse_args()
+    if args.command == "reference":
+        ref = reference(args.head, args.shard)
+        check_paths(ref)
+        with args.ref.open("xb") as handle:
+            handle.write(encode(ref))
+        print(digest(encode(ref)))
+        return
+    ref = decode(read(args.ref, args.ref_sha))
+    check_paths(ref)
+    if args.command == "capture":
+        print(capture(args.root, args.chain, args.tip, ref, args.final))
+    elif args.command == "verify":
+        print(json.dumps(verify(args.chain, args.tip, ref, args.download, args.next)))
+    else:
+        restore(args.root, args.chain, args.tip, ref, args.head, args.final)
+
+
+if __name__ == "__main__":
+    main()
