@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: waiting for independent review of plan rev 5 at 59903c6dd8397750b2eaa8bc7bee265b6936aeef
+status: waiting for independent review of plan rev 6 at 3b94eb54831ee250f5ded3f8cc77ae8ad304ad21
 hold: no run until the plan is revised and reviewed again, x315-qualify-a included, see [the review](independent-plan-review.md)
 owner: Codex X315
-next: Repeat plan review, including exposure movement, laws 25 and 26 and all original findings. Outside reviewer decides hold. No runs.
+next: Reviewer outside this row to check rev 6 against independent-plan-review.md and plan4-repeat.md and decide the hold. No runs.
 ---
 
 ## Log
@@ -34,3 +34,4 @@ next: Repeat plan review, including exposure movement, laws 25 and 26 and all or
 - 2026-12-24: [Plan rev 4](plan.md) on `codex/x315-rev4` @ dec0ec740595 answers [all six findings](independent-plan-review.md#owner-response-in-plan-rev-4). Requests fresh independent review. Qualification, certificate and extension retired. Hold retained.
 - 2026-12-24: [Rev 4 repeat](plan4-repeat.md) on dec0ec740595 found conditional SD ratio .83247 under moderate bias and unequal residual variances. Keep external hold. Reopen plan before any implementation.
 - 2026-12-24: [Rev 5](plan.md) on `codex/x315-rev5` @ 59903c6dd839 addresses the [moderate-bias example](plan4-repeat.md#owner-remediation-in-rev-5). Request independent review of rev 5 against both review files. No new evidence or launch.
+- 2026-12-24: [Repeat](plan5-repeat.md) found no major or blocker at 59903c6dd839. [Rev 6](plan.md) on `codex/x315-rev6` @ 3b94eb54831e fixes the mutation and citation. Await outside review. No launch or clearance.
