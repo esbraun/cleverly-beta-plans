@@ -7,13 +7,12 @@ def block(state,inputs,horizons):
     rj=np.cumsum(inv[:,:,None]*(obs.residual+F*ratio[:,:,None]),axis=1); rr=np.cumsum(inv*ratio,axis=1)
     u=rj[:,ix,:].transpose(0,2,1)-F[:,ix,:].transpose(0,2,1)*rr[:,ix][:,None,:]
     terms=q[:,None,None,:]*u.transpose(1,2,0)[None]
-    m=np.where(inputs.at_risk,inv,0.0); base=np.cumsum(m,axis=1)[:,ix]
-    over=P(m,obs.survival); a=np.cumsum(over,axis=1)[:,ix]
+    m=np.where(inputs.at_risk,inv,0.0); S=obs.survival
+    if J==1: per=(S*np.cumsum(P(m,S),axis=1)+np.cumsum(np.where(S>0.0,0.0,m),axis=1))[:,ix]
+    else:
+        assert J==2; per=np.cumsum(m,axis=1)[:,ix]
     rows=np.empty((inputs.n_regimens,J,len(horizons),inputs.n)); w=np.abs(inputs.weights)[None]*q
-    for j in range(J):
-        b=np.cumsum(over*F[:,:,j],axis=1)[:,ix]
-        per=base+(J-2)*(F[:,ix,j]*a-b)
-        rows[:,j]=w[:,None,:]*per.T[None]
+    rows[:]=(w[:,None,:]*per.T[None])[:,None]
     return terms,rows
 _orig_parts=hz._score_parts; _orig_loss=hz.walk_loss; _ob=hz._score_block
 def install(check=False,fuse=True):
