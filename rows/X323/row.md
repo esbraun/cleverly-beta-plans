@@ -14,3 +14,4 @@ next: After #1300 lands fetch both repos, verify ownership and overlapping PRs, 
 - 2026-12-23: Reproduced missing-code errors at 8eb4dc1501c8. Plan rev 1 on `codex/x323-evidence` @ 6fe5dcfb139c covers all eleven helpers. X318 #1300 lands first.
 - 2026-12-23: Plan review a1609df323db found one minor and no major or blocker. Adopted F1 in `codex/x323-review` @ 7e13a8d22350. X318 #1300 must land first in inference/results.py.
 - 2026-12-23: Fresh repeat review `codex/x323-handoff` @ 2faa23cc2518 cleared F1 without further findings. Plan 7e13a8d22350 approved. X318 first in inference/results.py.
+- 2026-12-23: X323 and X288 (#1296, `codex/x288-family` @ 55c38b040a59) share docs/technical-reference/inference.md in separate sections. X323 follows X318 #1300 and can land before X288 while #1296 is under repair. If X288 lands first, X323 builds on it. Preserve both the missing-code rule and the simultaneous-band text. X323 leaves _support_rows.py untouched.
