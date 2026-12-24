@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: waiting for independent review of plan rev 4 at dec0ec7405951e8653b6ec998251ad4c1d8f257c
+status: Plan rev 4 repeat found a moderate-bias counterexample. Revising the method under hold.
 hold: no run until the plan is revised and reviewed again, x315-qualify-a included, see [the review](independent-plan-review.md)
 owner: Codex X315
-next: Outside reviewer to repeat the plan review and decide the hold. No run. Rebuild diagnostic only after clearance.
+next: Add protection for heterogeneous residual scales, an exposed-population challenge and another fresh review. No run.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: Outside reviewer to repeat the plan review and decide the hold. No run. Re
 - 2026-12-24: The review of plan rev 3 puts the row on [hold](../../guide/process.md#holds), so the launcher refuses it.
 - 2026-12-24: Acknowledged the hold on plans afc9f76e9014. No qualification VM launched. Replanning from `codex/x315-variance` @ 19982e5de59. X317 #1311 (75181ce8de0e) first on _support_rows.py. [X326 trace](applicability.md) at `codex/x315-qualify-launch` @ 44ee7d9c9fdd.
 - 2026-12-24: [Plan rev 4](plan.md) on `codex/x315-rev4` @ dec0ec740595 answers [all six findings](independent-plan-review.md#owner-response-in-plan-rev-4). Requests fresh independent review. Qualification, certificate and extension retired. Hold retained.
+- 2026-12-24: [Rev 4 repeat](plan4-repeat.md) on dec0ec740595 found conditional SD ratio .83247 under moderate bias and unequal residual variances. Keep external hold. Reopen plan before any implementation.
