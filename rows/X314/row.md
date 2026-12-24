@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Planning against cleverly-tmle `main` @ b8da26d12e79
+status: [Plan rev 1](plan.md) ready for independent review against cleverly-tmle `main` @ b8da26d12e79
 owner: Codex X314
-next: Derive the calibrated, or otherwise stabilised, influence curve of the DR-TMLE estimate.
+next: Review the shared-mechanism counterexample, warning and study sizing before implementation.
 ---
 
 ## Log
@@ -17,4 +17,5 @@ next: Derive the calibrated, or otherwise stabilised, influence curve of the DR-
 - 2026-12-23: X314 (planning at b8da26d12e79) and X319 (`claude/project-thread-95tudv` @ 410c9018558) may share tmle.py, influence.py and inference docs. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
 - 2026-12-23: X314 (planning at b8da26d12e79) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) may share influence.py and inference docs. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
 - 2026-12-23: X314 (planning at b8da26d12e79) and X316 (`codex/x316-risks` @ b8da26d12e79) may share study registration and evidence pages. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
+- 2026-12-23: Plan rev 1 proposes a warning without changing numerical inference. Review the merged revision before coding.
 - 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
