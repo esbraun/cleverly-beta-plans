@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: Declare the measured targets of the structural nested mean rows
-status: Branch review, tutorial waiting on three occupied GCP slots
+status: Reviewed implementation, waiting for a shared GCP slot
 owner: Codex X317
-next: Review branch, remediate findings and execute the approved notebook on GCP.
+next: Check live slots, fetch both repos, verify ownership and overlap, then run tutorial-run.md on the pinned SHA.
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: Review branch, remediate findings and execute the approved notebook on GCP
 - 2026-12-24: Plan #2383, clean independent review `codex/x317-review` @ 4a179e40474a. Start `codex/x317-targets` @ b8da26d12e79 under #2379 order. No study needed.
 - 2026-12-24: Library `codex/x317-targets` @ 951d63e3cd1 includes docs 784a37fec18 and tutorial source 2ce8d625b4c. Six smoke checks passed. Three VMs running elsewhere. Preview for x317-tutorial-a up to USD 0.26. No launch.
 - 2026-12-24: Library `codex/x317-targets` @ f1c6f3206b6. Claims C1 and docs D1/D2 fixed in ffa3ade96d6, repeat clean. Independent implementation review next. No launch.
+- 2026-12-24: Ready to execute `codex/x317-targets` @ d12d00c83ad668e7263df287b2ceb31d482c0826. I1 and I2 cleared after independent repeats. Docs impact passed. Three slots occupied, no launch or charge. Wait for availability.

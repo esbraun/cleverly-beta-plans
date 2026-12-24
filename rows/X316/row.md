@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: [Rev 2](plan.md) passed [repeat review](plan-review2.md). Starting implementation on `codex/x316-risks` @ b8da26d12e79.
+status: Implementing wave A on `codex/x316-risks` @ 3ad68fdb34a. G51 [repeat review](g51-review2.md) clean.
 owner: Codex X316
-next: Resolve the G51 theorem and support audit, then build wave A. No studies approved yet.
+next: Review the wave A adapters, finish property controls and check the discharge notebook on GCP. No studies authorized yet.
 ---
 
 ## Log
@@ -18,3 +18,6 @@ next: Resolve the G51 theorem and support audit, then build wave A. No studies a
 - 2026-12-24: Planning baseline #2374 merged. Plan rev 1 and inventory on `codex/x316-plan` @ f9d1672db3c9 cover 41 rows. Only level labels can move. Study sizes await design checks.
 - 2026-12-24: Rev 1 #2385 at 4fe0516ed684 reviewed at ebe457eb14d9. Adopted all five findings including G51 clipping and mixed verdicts. Rev 2 on `codex/x316-review` @ a7f6cec07975.
 - 2026-12-24: Rev 2 #2393 at 2d3e1d1bfac1 cleared all five findings on `codex/x316-repeat2` @ 9f8bb6af99ef. Library main b8da26d12e79 unchanged. X237 #1303 overlap order stands.
+- 2026-12-24: #2395 handed off implementation. G51 at fb69bdf6f524 and notebook fix 9c5b9cd11804 cleared repeat review at 0083a7b3e1ce. Wave A adapters, truth and support through 5680410cf9d under review.
+- 2026-12-24: X316 (`codex/x316-risks` @ 3ad68fdb34a), X237 #1303, X313 @ d8cb83cba73 and X319 @ 7afc3a49d78 share tests/tiers.py. X316 and X237 also touch tests/docs_map.py. First ready lands first within existing dependencies. X316 takes earlier merges and preserves the other entries before PR. No hold requested.
+- 2026-12-23: X315 (`codex/x315-variance` @ 0250ac1bfed) and X316 (`codex/x316-risks` @ 3ad68fdb34a) also share tests/tiers.py. First ready lands first, preserving both sets of entries and existing dependencies.

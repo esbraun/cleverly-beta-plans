@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Implementing the paired development diagnostic on `codex/x315-variance` @ 868a7ec526b. No default changes.
+status: Implementing the paired development diagnostic on `codex/x315-variance` @ 0250ac1bfed. No default changes.
 owner: Codex X315
 next: Finish the law adapters, guard and driver. Review the implementation and quantitative declaration independently before any GCP smoke.
 ---
@@ -27,3 +27,4 @@ next: Finish the law adapters, guard and driver. Review the implementation and q
 - 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X319 (`claude/project-thread-95tudv` @ 7afc3a49d78) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
 - 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
 - 2026-12-23: Implementation started after #2400. Diagnostic keys, partitions and bridges on `codex/x315-variance` @ 868a7ec526b. [Operator procedure](operator.md) on `codex/x315-diagnostic` @ b3fe98c8be5d. No launches.
+- 2026-12-23: X315 (`codex/x315-variance` @ 0250ac1bfed) and X316 (`codex/x316-risks` @ 3ad68fdb34a) also share tests/tiers.py. First ready lands first, preserving both sets of entries and existing dependencies.

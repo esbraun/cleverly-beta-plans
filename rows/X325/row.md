@@ -2,9 +2,9 @@
 order: 170.5
 priority: S3
 title: [Read the fold-wise clustered variance and the known-score mass in two fold-evaluated paths](scope.md)
-status: Plan rev 2 reviewed clean. Implementation on library b8da26d12e79.
+status: Implementation in progress. Regression tests exposed the baseline errors. The first variance checks passed.
 owner: Codex X325
-next: Implement both guards and the variance rule, add regression tests and docs, then review the integrated diff.
+next: Complete the stopping refusal, mass checks, independent oracles and docs. Integrate on codex/x325-folds and check GCP capacity.
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: Implement both guards and the variance rule, add regression tests and docs
 - 2026-12-24: Plan rev 1 on `codex/x325-plan` @ 494d6b2954d0 specifies the fold variance and declared mass checks.
 - 2026-12-24: Plan review `codex/x325-plan-review` @ c3099f1bc7a3 found repeated stopping margins differ. Rev 2 @ f24f131697b6 keeps point bounds but withholds those limits at every strength.
 - 2026-12-24: Fresh review on `codex/x325-plan-recheck` @ 36838129f815 closed the blocker. Implementation starts from b8da26d12e79 on codex/x325-folds, codex/x325-mass and codex/x325-witness.
+- 2026-12-24: Baseline and implementation checkpoints. Library `codex/x325-folds` @ 50bbb2fbe24, `codex/x325-mass` @ 51904c03d03 and `codex/x325-witness` @ b5594d7125c. Three focused variance controls passed. No study planned. The three GCP slots were occupied at the last check.
