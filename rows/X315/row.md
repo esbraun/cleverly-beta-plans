@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: X321 merged first. Preparing safety pilot on `codex/x315-variance` @ af8ba195455. No pilot draws or production PR.
+status: Reviewing safety pilot on `codex/x315-variance` @ 8f58191b4ca. No draws yet.
 owner: Codex X315
-next: Finish the pilot code, repeat review of X321 integration, review the driver and design, and verify the broader production checks on GCP.
+next: Audit sizing, driver and study design independently, resolve findings, then reserve a GCP slot for targeted checks and sizing only.
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: Finish the pilot code, repeat review of X321 integration, review the drive
 - 2026-12-24: [Implementation review](production-review.md) at `codex/x315-production` @ 7acaf6633620 found an undefined pair rank at library 80ce1184148. Plan rev 3 at 85011e75ec91 clarifies the fallback and [pilot sizing](safety-pilot.md) in response to feasibility review.
 - 2026-12-24: [Guard](production-review2.md) and [plan](plan-review3.md) repeats at `codex/x315-guard-repeat` @ 9c0bfd22d66e cleared library `codex/x315-variance` @ b48e618c1af. Passed 31 focused checks before remediation and 20 deterministic checks after it. No pilot draws opened.
 - 2026-12-24: X321 #1307 integrated at c8bb81cde7f. Pilot streams, guard checks and sizing on `codex/x315-variance` @ af8ba195455. [Execution risks](execution-risk.md) at `codex/x315-pilot` @ f0073d6ce1ae quantify training loss and separation for review.
+- 2026-12-24: Pushed fit adapters 16c82feacb8, sizing cdf68fefad9 and driver 8f58191b4ca on `codex/x315-variance`. Registered three test modules at a3fdd2967c6. Registry check passed. Quantitative review started.
