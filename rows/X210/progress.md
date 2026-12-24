@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: S3 cleverly-tmle #1302 merged, waiting on batched main CI. Codex X210 owns EFA-027.
+- State: S3 cleverly-tmle #1302 merged, verified on main at 4c0ee924831. Codex X210 owns EFA-027.
 - Branches: Library `codex/x210-coverage` @ 016e63cc159. Plan 7ee81a72d380. Reviews `codex/x210-verification` @ 18cb71226034.
 - Open PRs: None.
-- Running jobs: Main CI 51515207248. Scratch: %TEMP%/tmle-x210-check-a (private local cleanup denied, reported).
+- Running jobs: None. Scratch: %TEMP%/tmle-x210-check-a (private local cleanup denied, reported).
 - Open decisions: None for Eric.
-- Next step: Verify main run 51515207248 on ecf4ec94ed9 or its containing successor before closing X210.
+- Next step: None for the audit. Local runner scratch cleanup was denied and reported.
 
 ## Verification at 016e63cc159
 
