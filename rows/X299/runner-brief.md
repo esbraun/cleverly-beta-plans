@@ -43,13 +43,33 @@ git diff --exit-code "$BASE" "$CANDIDATE" -- uv.lock pyproject.toml
 uv sync --locked --extra dev --extra study --python 3.13
 for d in ~/base ~/lib ~/plans; do
   test -z "$(git -C "$d" status --porcelain)"
-  test -z "$(git -C "$d" ls-files --eol | grep 'w/crlf' || true)"
+  python3 - "$d" <<'PY'
+import os, pathlib, subprocess, sys
+os.chdir(sys.argv[1])
+for raw in subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")[:-1]:
+    path = pathlib.Path(os.fsdecode(raw))
+    if path.suffix not in (".py", ".sh", ".toml", ".lock") or not path.is_file() or path.is_symlink():
+        continue
+    data = path.read_bytes()
+    if b"\x00" not in data[:8000] and b"\r\n" in data:
+        raise SystemExit(f"CRLF in {path}")
+PY
 done
 ```
 
 ## Execution and snapshots
 
-Before each cell use the appropriate checkout. Never overlap jobs. Run in order, one fresh process each. Commands below are the workload for a detached shell. Use a separate log and done marker per command. Keep the session active through the run, never end mid-run. Poll foreground every two minutes with `python3 ~/plans/tools/wait_run.py --pid "$pid" --log "$log" --done-file "$done" --max-minutes 2 --poll-seconds 15 --progress-cmd 'date -u' --checkpoint-cmd 'test -d "$OUT"'`. Each cell is shorter than the hourly interval. Snapshot and push immediately after every complete cell, including partial sets. Exit 10 means done. On observation loss reconnect to the same process and check its marker and logs first.
+Before each cell use the appropriate checkout. Never overlap jobs. Run in order, one fresh process each. Commands below are the workload for a detached shell. Use a separate log and done marker per command. Keep the session active through the run, never end mid-run. Poll foreground every two minutes with `python3 ~/plans/tools/wait_run.py --pid "$pid" --log "$log" --done-file "$done" --max-minutes 2 --poll-seconds 15 --progress-cmd 'date -u' --checkpoint-cmd 'test -d "$OUT"'`. Each cell is shorter than the hourly interval. Snapshot and push immediately after every complete cell, including partial sets. Write each command in its own script starting with source ~/env and the specified cd. Launch with a fresh prefix and absolute script path using the following wrapper. Capture the exit code independently of marker existence.
+
+```bash
+log="$prefix.log"
+done="$prefix.done"
+test ! -e "$done" && test ! -e "$log" || exit 1
+nohup bash -c 'bash "$1"; rc=$?; printf "%s\n" "$rc" > "$2.tmp"; mv "$2.tmp" "$2"; exit "$rc"' _ "$script" "$done" >"$log" 2>&1 </dev/null &
+pid=$!
+```
+
+Capture the wait status with errexit guarded. Exit 0 means keep polling. On exit 10 require that the done file contains exactly 0 and verify the expected receipts before advancing. Any failure, missing output or other terminal status requires a private snapshot and investigation before further work. On observation loss reconnect to the same process and check its marker and logs first.
 
 ```bash
 source ~/env
@@ -73,6 +93,6 @@ cd ~/lib
 
 Use a private snapshot of all of OUT after each cell and validation. Only copy completed <arm>-<task>/cell.json files and the final summary.json (same relative paths) into rows/X299/receipts/ in the separate operator plans worktree on codex/x299-results-ckpt. Check each for identifying content before committing. Commit each with X299 in the title and push to that branch immediately. Never edit receipts, open a PR or push to the running checkout. The coordinator integrates results. After wider checks snapshot their sanitized counts and exits and send the outcomes to the coordinator.
 
-On a restart resume only unstarted work using verified completed cells on the same worker. For preemption retain partial results and request a new release for an equivalent worker with a fresh label. Never combine different hosts as a matched pair or rerun to change a reading. Report lost or incomplete cells to X299 for a decision. Use guide/study-vm.md snapshot commands with O set to the clean receipt folder, unique snapshot labels, no overwrite. Download to fresh operator scratch, verify SHA256 and inspect archive members before extraction. Never send GitHub credentials to GCP. Delete only this VM after final backup verification and check for its instance and disk. Report elapsed cost at USD 0.13 per hour, receipts commit and cleanup. Delete verified local transport scratch.
+On a restart resume only unstarted work using verified completed cells on the same worker. For preemption retain partial results and request a new release for an equivalent worker with a fresh label. Never combine different hosts as a matched pair or rerun to change a reading. Report lost or incomplete cells to X299 for a decision. Use guide/study-vm.md snapshot commands with O set to the entire private OUT (`O="$OUT"`) even on failure, unique snapshot labels, no overwrite. Download to fresh operator scratch, verify SHA256 and inspect archive members before extraction. Never send GitHub credentials to GCP. Delete only this VM after final backup verification and check for its instance and disk. Report elapsed cost at USD 0.13 per hour, receipts commit and cleanup. Delete verified local transport scratch.
 
 Scratch: disposable worker home and operator ~/x299-transfer and ~/x299-results (checkpoint worktree).
