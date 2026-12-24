@@ -4,7 +4,7 @@ priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
 status: S3, implementation phase, on X318's branch until X318 merges; the 0.2.12 exception is closed; owns the held rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Take in the four open reruns of 5.3 as they land; then the PR.
+next: Take in the three open reruns of 5.3 as they land; then the PR.
 ---
 
 ## Log
