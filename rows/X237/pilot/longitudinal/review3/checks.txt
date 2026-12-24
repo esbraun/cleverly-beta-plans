@@ -1,8 +1,0 @@
-(1) index -5+2.5z: risk 0.052, node 1 share of the two fair visits' variance 0.188
-(1) index -5+1.0z: risk 0.011, node 1 share of the two fair visits' variance 0.008
-(1) index -6+2.5z: risk 0.026, node 1 share of the two fair visits' variance 0.149
-(2) 5% at risk .95, others .001: at d/(4E) = .02, d/m 0.0039, d/K 0.040
-(2) 10% at .97, 2% at .5, others .004: at d/(4E) = .02, d/m 0.0088, d/K 0.091
-(2) 20% at .98, 1% at .5, others .002: at d/(4E) = .02, d/m 0.0162, d/K 0.179
-(3) standard error of the ratio 0.0050; loss per column on 100 clusters by the formula .01, so the true ratio is about .99; P(reads past) at .99 7.2e-08; if every column lost double (.98) 0.0006; the ratio read past half the time 0.964, a loss of 3.6 times the formula
-(5) sum v h / sum v 0.028, sum w v h / sum w v 0.045 (12 columns with the intercept); event_units.txt loses .044 at this law

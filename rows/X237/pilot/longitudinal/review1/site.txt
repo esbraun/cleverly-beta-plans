@@ -1,4 +1,0 @@
-J100-d10-site rows/plan 499 clusters left 50 col/row 0.0201 col/cluster 0.201 gate fires 0.003 | level SE/SD 0.947 cov 0.929 | contrast SE/SD 0.901 cov 0.921 | supported 0.00 R 1500 fail 0 [] 50s
-J100-d2-site rows/plan 498 clusters left 50 col/row 0.0040 col/cluster 0.040 gate fires 0.004 | level SE/SD 0.983 cov 0.946 | contrast SE/SD 0.957 cov 0.940 | supported 0.00 R 1500 fail 0 [] 45s
-J100-d10-row rows/plan 500 clusters left 100 col/row 0.0200 col/cluster 0.100 gate fires 0.004 | level SE/SD 0.980 cov 0.942 | contrast SE/SD 0.987 cov 0.941 | supported 0.00 R 1500 fail 0 [] 55s
-J200-d20-site rows/plan 1000 clusters left 100 col/row 0.0200 col/cluster 0.200 gate fires 0.004 | level SE/SD 0.912 cov 0.913 | contrast SE/SD 0.869 cov 0.912 | supported 0.00 R 1500 fail 0 [] 87s

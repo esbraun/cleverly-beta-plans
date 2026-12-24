@@ -1,4 +1,0 @@
-b=0 sd=1.0 d/m=0.020 SE/SD=0.985 1-(1-F)d/m=0.985 plan bound 1-d/m=0.980 1-(1-F)d/Kish(v)=0.984 Kish(v)/m=0.95
-b=-2.4 sd=0.7 d/m=0.020 SE/SD=0.987 1-(1-F)d/m=0.985 plan bound 1-d/m=0.980 1-(1-F)d/Kish(v)=0.981 Kish(v)/m=0.78
-b=-3.5 sd=1.5 d/m=0.020 SE/SD=0.973 1-(1-F)d/m=0.985 plan bound 1-d/m=0.980 1-(1-F)d/Kish(v)=0.966 Kish(v)/m=0.44
-b=-5 sd=2.5 d/m=0.020 SE/SD=0.959 1-(1-F)d/m=0.985 plan bound 1-d/m=0.980 1-(1-F)d/Kish(v)=0.940 Kish(v)/m=0.25
