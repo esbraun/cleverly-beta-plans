@@ -1,6 +1,6 @@
 # X137 remaining parts: sequential baselines, g-formula, panel ingestion, hazard walk
 
-Rev 2, 2026-12-24. Code cited at cleverly-tmle eccc61e2 (0.2.12). Scope: [scope.md](scope.md).
+Rev 3, 2026-12-24. Code cited at cleverly-tmle eccc61e2 (0.2.12). Scope: [scope.md](scope.md).
 
 **This row is not statistical.** No part adds or changes an estimator, variance, interval,
 critical value, support label or decision rule, and none needs a study. Every part computes the
@@ -49,8 +49,8 @@ solve for the aliased columns (`_alias_relation`) and `column_stack` over a list
 1. `full_design` with `interactions=1` fills one preallocated array. Higher orders keep the
    present code, applied to a block.
 2. A private iterator yields `(rows, active design)` for blocks of `max(P, min(4096, 2^23 // P))`
-   rows. That is 4,096 rows up to P = 2,048, then 64 MB, and never larger than the `P x P`
-   information the fit needs anyway (`interactions=2` on 155 columns has P = 12,091). The size
+   rows. A block takes at most 64 MiB, or the size of the `P x P` information where that is larger
+   (`interactions=2` on 155 columns has P = 12,091, and both are 1.17 GB). The size
    depends on P only, so it does not vary with the machine or the budget.
 3. **Aliasing.** The `R` factor of `sqrt(w) X` over rows of positive weight comes from a
    tall-skinny QR, as the existing `_active_columns_blocked` does, and `_gram_schmidt_keep` runs
@@ -111,9 +111,17 @@ the peak to 5.0 (5k units) and 5.8 (10k), against the 3.5 its refusal promises. 
 - Rerun the `GLM` cells of `tests/diagnostics/x106_j2d_memory/glm/` and refit `GLM_FIXED`,
   `GLM_ALLOWANCE` and `GLM_FACTOR` (`_memory_guard.py:171-189`) by the same linear program.
 - Rerun the grids of `tests/diagnostics/x141_p3_memory/` and refit `_structural_memory.py` and
-  `_blip_memory.py`, whose constants came from `GLM` learners. If a refit makes a prediction too
-  low for a learner that holds more copies than `GLM` now does, keep the larger constant and state
-  the wider factor. A guard may refuse too early; it must not admit a fit that dies.
+  `_blip_memory.py`, whose constants came from `GLM` learners. Each grid gains one cell with
+  scikit-learn logistic and linear learners at its largest size. If a refit puts that cell under its
+  peak, the larger constant stays. A guard may refuse too early; it must not admit a fit that dies.
+- Each refit holds out cells it never reads: the two sealed `final` cells of `glm/allowance-h.jsonl`,
+  and for each of the other two grids four new cells between the fitted sizes and one above
+  them, listed in the case file before any run.
+- `SurvivalCTMLE`'s selection guard (`SELECTION`) and the base `LTMLE` and `SDR` constants were also
+  fitted with a `GLM` outcome learner. The selection guard does not move at 2,000 units, 7
+  covariates and 5 nodes (11.10 MB now, 11.11 MB with the prototype). Read one more selection cell at
+  20 covariates and the largest base cell of each estimator on both commits. A guard outside
+  section 4's band joins the refit.
 - Correct the comment there and `longitudinal-tmle.md:4781`, which say that `GLM.fit` holds several
   copies.
 
@@ -128,16 +136,34 @@ the same refusal and predicted bytes from `planned_fits`.
   n-vectors); the g-formula's simulation (its table, chunk tables and copies); the band. Records
   kept from earlier cells are resident in each.
 - **Counts:** n, nodes, widest history, P after `interactions`, treatment and policy levels, causes,
-  horizons, regimens, mechanism factors, `n_draws` and stacked models of the g-formula,
-  clusters, bootstrap replicates and `n_jobs`, multiplier draws, panel bytes.
+  horizons, regimens, mechanism factors, `n_draws`, `n_derivative_draws` and stacked models of the
+  g-formula, clusters, bootstrap replicates and `n_jobs`, multiplier draws, panel bytes.
 - **Learners.** All three accept a learner other than `GLM`. As in the structural guard, the
   prediction covers the design it is handed and its predictions, not its own working memory, and
   the message and docs say so.
-- **Grid**, resident peak above the loaded panel: n 5k, 20k, 60k; p 20, 100; nodes 2, 5; regimens
-  2, 6; each estimator with an end-of-study outcome. Then one change at a time from 20k x 100, 5 nodes,
-  2 regimens: survival with 5 horizons, two causes, three levels, a policy node,
-  `interactions=2` at p 20, 20 bootstrap replicates with `n_jobs` 1 and 4, 200 clusters, a
-  scikit-learn logistic learner. Odd-numbered cells fit the constants and even-numbered ones check.
+- **Peak:** resident memory above the loaded panel, summed over the parent and its workers, as
+  `structural_run.py --tree` reads it.
+- **Grid**, for each estimator that has the setting. The split is by cell, declared here.
+
+  | varied | fit cells | check cells |
+  | --- | --- | --- |
+  | n x p, 5 nodes, 2 regimens | 5k x 20, 20k x 20, 20k x 100, 60k x 100 | 10k x 50, 60k x 20 |
+  | nodes, at 20k x 100 | 2 | 3 |
+  | regimens, at 20k x 100 | 6 | 4 |
+  | survival horizons, at 20k x 50 | 5 | 3 |
+  | causes, at 20k x 50, 5 horizons | 2 | 3 |
+  | treatment levels, at 20k x 50 | 4 | 3 |
+  | policy node levels, at 20k x 50 | 4 | 2 |
+  | `interactions=2`, at 20k rows | p 20 | p 10 |
+  | clusters, at 20k x 50 | 200 | 2,000 |
+  | bootstrap replicates, one worker, at 20k x 20 | 20 | 10 |
+  | bootstrap with 20 replicates, workers | 4 | 2 |
+  | multiplier draws, at 20k x 20 (0 is no band) | 0, 20,000 | 5,000 |
+  | g-formula `n_draws`, at 20k x 20 | 5, 40 | 20 |
+  | g-formula `n_derivative_draws`, at 20k x 20 | half and twice the default | the default |
+  | scikit-learn logistic and linear learners | none | 20k x 100, 60k x 100 |
+
+  A setting that an estimator refuses has no cell, and the case file says so.
 - **Keyword.** The text and refusals that say these engines have no guard change:
   `methods.py:1207-1217`, `1559-1582`, `1670`, `1699`, `3560`, and
   `test_method_engine_options.py:604`.
@@ -214,8 +240,8 @@ fits per timed cell. Harness route: X166's `baseline_route.py`.
 | A, B | g-formula 20k x 20 and 5k x 100 | wall at most 0.6 of baseline; peak at most 1.05 of baseline |
 | A | binomial and Gaussian `GLM` at 1,000 x 10 | one fit no slower than 1.2 of baseline or 1 ms, whichever is larger |
 | C | 100k units x 5 nodes x 100 numeric columns | `from_long_panel` at most 0.4 of baseline; result bytes equal |
-| D1 | the cells each guard was fitted on | predicted over peak at least 1.0, and at most the factor the refusal states |
-| D2 | every grid cell, resident peak | predicted over peak at least 1.0 with the shared margin of 1.35, and at most 3.5. `gcomp` and `ipw` at 300k x 100 run at `max_memory_bytes=15e9` |
+| D1 | every fitted, held-out and scikit-learn cell of the three guards | predicted over peak from 1.0 to 3.5; the factor the refusal states is the largest reading, rounded up to a quarter, and at most 3.5 |
+| D2 | every fit and check cell | predicted over resident peak from 1.0 to 3.5 with the shared margin of 1.35. The upper limit applies to cells whose peak is above 64 MB, where allocator noise no longer sets the ratio. `gcomp` and `ipw` at 300k x 100 run at `max_memory_bytes=15e9` |
 | E | T = 12, both designs of section 3; T = 3 | T = 12 walk at most 0.8 of baseline on both; T = 3 no slower than 1.05 |
 
 The implementation cannot move these numbers. A missed line is reported and goes to a plan
@@ -226,12 +252,15 @@ influence curves within 1e-9 of their standard deviation. Aliasing, convergence 
 support labels and refusals are equal.
 
 - One numerical exemption, read from the baseline alone: when a fit's active weighted design,
-  columns scaled to unit length, has a condition number above 1e6, its numbers are compared with ten
-  times the baseline's own change under a row permutation. Decisions get no exemption. The report
-  lists every fixture that used it. The harness and study laws are not expected to.
-- One exemption for part E: where the smallest survival on the risk set is under 1e-12, the closed
-  form is compared with the same sum in 50-digit arithmetic (`mpmath` or `decimal`), and must be at
-  least as close as the loop.
+  columns scaled to unit length, has a condition number above 1e3, its numbers agree within the
+  larger of 1e-9 and ten times the baseline's own largest change over five row permutations with
+  seeds 0 to 4. The curves solve normal equations, so the baseline misses 1e-9 against itself from
+  about 2e3. Decisions get no exemption. The report lists every fixture that used it, with both
+  numbers.
+- One exemption for part E, for the mean scale of a target `(j, t)`: where the smallest survival on
+  the risk set is under 1e-12, the closed form is compared with the same mean in 50-digit
+  arithmetic, and must be at least as close as the loop. Step counts still have to be equal there. A
+  count that differs stops part E and goes to a plan revision.
 
 At 1M x 100 the widest history has about 411 one-hot columns, so one design is 3.3 GB and 3.2
 designs are about 10.5 GB, over the audit's 8 GB line and within its 8-design line. X164-F6 closed
@@ -272,20 +301,28 @@ on the same reading for `SDR` (3.4 designs). The guard then turns the rest into 
 
 - **Studies.** None is added and none reruns: rounding is no reason under
   [When a study reruns](https://github.com/esbraun/cleverly-tmle/blob/main/docs/development/method-benchmarking.md#when-a-study-reruns).
-  Part A changes every `GLM` fit, so before the PR ten replicates of each study below run on both
-  commits, as `eq-2bc/` did. The gate is section 4's agreement on each replicate, not a verdict.
-  - Baselines and g-formula: `sequential_baselines_study`, `parametric_gformula_study`.
-  - Other engines that take a `GLM`: `structural_nested_mean_study`, `snmm_clustered_thin`,
-    `blip_projection`, `survival_ctmle`, `clustered_in_sample_tmle`, `few_cluster_floor_tmle`,
-    `few_cluster_floor_ltmle`, `few_cluster_point_estimands`, `in_sample_design_width_longitudinal`,
+  Before the PR, ten replicates of each study on a changed path run on both commits, as `eq-2bc/` did.
+  The gate is section 4's agreement on each replicate, not a verdict.
+  - **Which studies.** The implementer runs one replicate of every registered study, property
+    modules included, and counts `GLM.fit` calls and `_score_block` calls that take the closed form.
+    A study with either count above zero is on the path. The next two points hold the list so far.
+  - Part A: `sequential_baselines_study`, `parametric_gformula_study`,
+    `structural_nested_mean_study`, `structural_nested_mean_repeated`, `snmm_clustered_thin`,
+    `snmm_near_floor`, `blip_projection`, `blip_projection_ladder`, `survival_ctmle`,
+    `clustered_in_sample_tmle`, `few_cluster_floor_tmle`, `few_cluster_floor_ltmle`,
+    `few_cluster_floor_stacked`, `few_cluster_point_estimands`, `in_sample_design_width`,
+    `in_sample_design_width_events`, `in_sample_design_width_longitudinal`,
     `inverse_weight_calibration_longitudinal`, `refuter_calibration_band`,
-    `refuter_calibration_longitudinal`.
-  - Walk, if part E stays: `point_survival_hazard`, `hazard_msm`, `hazard_mtp`, `hazard_multinode`,
-    `hazard_time_varying`, `hazard_time_varying_multinode`.
-
-  The implementer first repeats `grep -rlE "\bGLM\(" tests/studies` and adds any registered study it
-  finds beyond these. The PR body classifies each study: one that agrees is *unaffected*, since
-  no printed figure can move. One that does not agree stops the part.
+    `refuter_calibration_longitudinal`, `replicate_weight_ltmle`.
+  - Part E, if it stays: `point_survival_hazard`, `point_survival_curve`,
+    `point_survival_curve_crossfit`, `hazard_msm`, `hazard_mtp`, `hazard_time_varying`,
+    `hazard_time_varying_multinode`, `survival_dr_tmle`, `survival_ctmle`,
+    `eliminated_competing_events`. `hazard_multinode` keeps the loop, so it is the control and must
+    be bitwise equal.
+  - **Class.** A study with both counts at zero is *unaffected*. Every other one *stands*: its last
+    digits can move, and the paired agreement is the judgement. Each takes a row in
+    `tests/canonical/recorded-before.md` and a **Recorded before** note in its method-evidence
+    section, and the PR body lists it. A study that does not agree stops the part.
 - **Plots, refutation, sensitivity.** Unchanged: no new estimator, engine, target, option or
   result field. The one new keyword, `max_memory_bytes=` on the three estimators, reaches refits
   the way it does for `LTMLE`; the sweep tests cover it.
@@ -293,7 +330,8 @@ on the same reading for `SDR` (3.4 designs). The guard then turns the rest into 
   `parametric-gformula.md` (the `TypeError` row at line 358 and "Assessment and run size"),
   `longitudinal-tmle.md` ("Memory", and line 4781), `scope-and-refusals.md:866`,
   `nuisance-learners.md` (`GLM` works by row blocks), `user-guide/settings.md:161`,
-  `user-guide/longitudinal.md:284`, the run-time and memory guide, the structural and blip memory
+  `user-guide/longitudinal.md:284`, the method-evidence page of every
+  study that stands, the run-time and memory guide, the structural and blip memory
   sections if their factors move, and `tests/docs_map.py` for the new module.
 
 ## 7. Order and shared files
