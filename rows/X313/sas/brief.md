@@ -86,4 +86,4 @@ cp $LOG $OUT/run.log
 
    Then run the checkpoint command once more by hand. The verdict can be FAIL: that is a finished run.
 4. Report: the commit pushed, `$DONE`, the wall time, any restart, the `gates` of `summary.json`, and every row of a red gate. State the numbers and no verdict of your own.
-5. Delete `~/sas.*`, `~/f18-raw`, `~/f18-units` and the worktree after the push. The branch stays until the row's PR merges.
+5. Delete `~/sas.*`, `~/f18-raw`, `~/f18-units` and the worktree after the push. The branch stays: the record's `provenance.json` cites its units.
