@@ -2,12 +2,11 @@
 
 ## Current state
 
-- State: plan not started.
-- Branches: none.
-- Open PRs: none.
-- Running jobs: none.
-- Open decisions: none.
-- Next step: write the plan.
+- State: Implementing the reviewed plan
+- Plan #2383, clean independent review `codex/x317-review` @ 4a179e40474a. Start `codex/x317-targets` @ b8da26d12e79 under #2379 order. No study needed.
+- Open decisions: none. Only a directly gated statistic qualifies.
+- Running jobs: no studies.
+- Next step: Implement G42 runtime qualification, evidence inventory and tutorial checks.
 
 ## The question
 
@@ -28,3 +27,5 @@ regimen mean and contrast of such a fit takes its label from the configuration a
 One dated entry per step, newest last.
 
 - 2026-12-23: row opened.
+- 2026-12-24: Plan on `codex/x317-plan` @ afa7e76b9784 maps direct evidence only. Library `codex/x317-targets` @ b8da26d12e79 unchanged. Merge order in #2379.
+- 2026-12-24: Plan #2383, clean independent review `codex/x317-review` @ 4a179e40474a. Start `codex/x317-targets` @ b8da26d12e79 under #2379 order. No study needed.
