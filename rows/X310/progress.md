@@ -81,3 +81,4 @@ One dated entry per step, newest last.
 - 2026-12-24: implementation review of the packaging and the page (13 findings, fixed). Eric chose the refusal; built, `five-fold-cvtmle` registered, both reviewed in a fresh
   context (2 blockers and 5 majors in the refusal, none in the registration; fixed, registration plan, section 9).
 - 2026-12-24: the review fixes re-checked in a fresh context: two more cases of a check refused on a fit with very few clusters, fixed. Paired refit of `TMLE` read.
+- 2026-12-24: round 2 of `TMLE` declared at its present standard error, reviewed twice; brief 8 written.
