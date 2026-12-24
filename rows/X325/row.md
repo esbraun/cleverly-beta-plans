@@ -2,9 +2,9 @@
 order: 170.5
 priority: S3
 title: [Read the fold-wise clustered variance and the known-score mass in two fold-evaluated paths](scope.md)
-status: All reviews clean on `codex/x325-folds` @ 29f6e4301360. Waiting for one GCP slot for targeted verification.
+status: X237 integrated into `codex/x325-folds` @ c6f0795668ec. Waiting for one of three GCP slots.
 owner: Codex X325
-next: Poll capacity. Recheck both repos and preview one x325-checks VM with the launcher, follow [checks](checks.md), then finalize the body and docs impact before the PR.
+next: Check capacity and both repos, preview and run [targeted verification](checks.md) at c6f0795668ec. Finalize the PR body and repeat docs impact.
 ---
 
 ## Log
@@ -26,3 +26,4 @@ next: Poll capacity. Recheck both repos and preview one x325-checks VM with the 
 - 2026-12-24: At 18f8199e37ca the two original examples match to 1e-12. All 11 declared-mass cases and 28 limit cases passed with five affected cases rechecked after final assertions. The first docs impact check passed without waivers. Library `codex/x325-folds` @ 18f8199e37c, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.
 - 2026-12-24: Implementation review 66ff7662aeb2 passed nine checks. Statistical review 75cc230f17d0 requires qualifying ratio bias. See docs-review.md for three documentation findings. Library `codex/x325-folds` @ 28de48ba9bd, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.
 - 2026-12-24: Repeat reviews 1f0137e46fa9, eb0944a407dd and 2f9862e4857e closed all findings. All 37 refusal tests passed. Docs impact passed again without waivers. No ledger changes. Three VMs active, no slot taken. Library `codex/x325-folds` @ 29f6e430136, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.
+- 2026-12-24: X237 merged first in #1303. Library `codex/x325-folds` @ c6f0795668ec includes 92073d3da04. The reviewed patch ID 6bd4ec7af2b1 is unchanged and docs impact passed. All slots still occupied at 02:09 Pacific.
