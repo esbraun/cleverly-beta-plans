@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Verified [pilot reading](pilot-reading.md) and [forecast](sizing/forecast.json). Law 22 requires an independent precision extension. Acceptance held.
+status: Reviewing the pre-extension [sensitivity amendment](sensitivity-resolution.md) and [precision design](precision-extension.md). Acceptance held.
 owner: Codex X315
-next: Diagnose adverse imbalance and calibration sensitivities, declare and independently review follow-up. No registered or acceptance draws.
+next: Resolve independent review findings before implementation. Qualify the design on archived pilot records before any new samples.
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: Diagnose adverse imbalance and calibration sensitivities, declare and inde
 - 2026-12-24: Verified exact smoke01 bytes, two payload hashes, source tree, versions and recomputation at `codex/x315-variance` @ f56f55498c6. No new smoke. After fetching plans 35ee4ef41973 and library b10cc1be853, cleared the corrected pilot only.
 - 2026-12-24: One collision repair on law 17 draw 165. Verified 7,290 keys and states and 3,618 fit integers. [Pilot summary](sizing/pilot/summary.json) has 3,600 records, no errors or stops. Original backup `codex/x315-pilot-ckpt` @ 497a294dbd3a and plans `codex/x315-pilot-results` @ 320a40177d7a. After rechecking plans 83c42c65c9d1 and library b10cc1be853, authorized forecast.
 - 2026-12-24: x315-pilot-b finished. 1,803.815 seconds, estimate USD 0.06514. Clean exit and double verification. `codex/x315-pilot-ckpt` @ 83d6c18c0e22, `codex/x315-forecast` @ bd63147d1fcb. Plug-in ATT and ATC pass probabilities .0234 and .8855 are below .90. Start extension planning.
+- 2026-12-24: [Forecast review](forecast-review.md) requires law 22 follow-up and diagnosis for law 21. Prospective sensitivity search with no reoptimization after extension, and a fixed independent precision design on `codex/x315-extension` @ 20cefb997548. Original triggers retained. No launch.
