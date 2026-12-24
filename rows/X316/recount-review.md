@@ -68,3 +68,17 @@ No readiness or empirical verdict follows from this review.
    or unrelated row in either table fails verification for the expected
    reason. Include a paired loss in a separate fixture to pin the historical
    reproduction stop and every denominator.
+
+## Remediation
+
+2026-12-24. Both findings adopted. Library `71b5e303961`, `ebbe7e42154`,
+`55d3e821a22` with the replay observer at `91c81f569f3`. Pending fresh review.
+
+| Finding | Change and verification |
+| --- | --- |
+| 1 | The version 2 command first derives thresholds and then verifies the census again while streaming full paired captures. It checks the live label, reason and open indices against each report, repeat and component. The diagnostic alone removes additional answered reads under exact target, row, kind, interval, direction, cause, role, unit, visit and horizon checks and reapplies the live support writer to the pre-width record. Reversed contributor order is a projection under symmetric difference coverage, labelled separately. Each changed view retains base, head and proposal states. Both directions must agree with the census on whether any width stays open. Tests cover aliases, neighboring targets, later reads, unrelated experimental reasons, partial answers and ties at 24 and 31 columns. No deployment edit or change to live registration gates. |
+| 2 | Synthetic paired records and a stubbed blob reader exercise the command against temporary tables. The checks require the complete red report, exclusive creation, byte-identical verification with the same adverse exit, rejection of one changed byte and rejection of an unrelated edit in either table. A paired loss independently pins failed historical reproduction and all full denominators. |
+
+Static Ruff formatting and lint and Git whitespace checks passed on both library files.
+No Python, tests, workers, fits or census ran. Account for the second verification
+pass and larger report in the reviewed resource budget.
