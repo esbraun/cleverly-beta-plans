@@ -2,7 +2,7 @@
 
 **Decision 1 remains open.** Only D EY1 flags in the independent block. Its SE ratios are below one, opposite to the selected pilot. All four fresh coverage intervals contain .95. The old pilot offers no registered verdict or clearance of the [hold](row.md).
 
-This reading uses the [completed summary](extension-data/pilot/summary.json) at plans `a153ba6c72fd` (SHA-256 `9b26c40dd320688bd415633a61f240058673f51eae768fed47d0a361d842d0ee`), library `e8935ffeb594`, and [the extension protocol](extension.md). Only the independent 6,400 draws per law at n = 8,000 inform confirmation. The original 400 triggered selection and the 6,800 pool includes them. Tables use EY1 then ATE throughout.
+This reading uses the [completed summary](https://github.com/esbraun/cleverly-beta-plans/blob/a153ba6c72fd45e33493bced597f86e3eceb52cf/rows/X314/extension-data/pilot/summary.json) at plans `a153ba6c72fd` (SHA-256 `9b26c40dd320688bd415633a61f240058673f51eae768fed47d0a361d842d0ee`), library `e8935ffeb594`, and [the extension protocol](extension.md). Only the independent 6,400 draws per law at n = 8,000 inform confirmation. The original 400 triggered selection and the 6,800 pool includes them. Tables use EY1 then ATE throughout.
 
 ## Direction and precision
 
@@ -84,4 +84,4 @@ S's 108 false flags had median four rounds and 94 warned draws. Absolute mean an
 
 The archived conditional union lower bounds assume numerical reports and paired audits. At target the calibration family / joint bounds were .97475 / .97471. Plugging in fresh D/W and the unchanged controls gave .49405 / .49221. All / final-unlabelled plug-in bounds were .8021 / .7979 for D EY1, .9640 / .9627 for D ATE, .9906 / .9901 for W EY1 and .9934 / .9931 for W ATE. Only D EY1 fell below .90. Its all-draw mean and median miss terms were .0983 and .0995 versus .000038 for coverage. Summing dependent misses can be conservative.
 
-These figures freeze pilot centers and omit predictive center uncertainty. The archived Dprimary EY1 calculation used logit bias −.01657 and ratio 1.00950 instead of the required original-scale inputs above. Its primary and joint results are historical only. No corrected projection, new sizing, registration decision or rev 3 evidence follows from this reading.
+These figures freeze pilot centers and omit predictive center uncertainty. The archived Dprimary EY1 calculation used logit bias −.01657 and ratio 1.00950 instead of the required original-scale inputs above. Its primary and joint results are historical only. No corrected projection, new sizing, registration decision or rev 4 evidence follows from this reading.
