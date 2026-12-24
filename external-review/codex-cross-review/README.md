@@ -49,3 +49,18 @@ Severities are the verifier's. "New" means that no Claude review or row note had
   also planned work, stated as a defect.
 - **X313 is not a clean comparison.** Codex read it before its Claude implementation review, so "new" there means new
   against the plan and design reviews. X321 had two Claude implementation reviews.
+
+## After the trial
+
+Eric's decision, 2026-12-23: X319 runs on the local machine like the first two. If the reviews stay after the
+trial, they move to Codex Cloud. What was checked for that on 2026-12-24:
+
+- `codex exec --cloud` starts the job with the saved ChatGPT sign-in (CLI 0.175.0 or later, per OpenAI's
+  [changelog](https://learn.chatgpt.com/docs/changelog)). In 0.180.0 the option that names an environment is `--env`, not
+  `--cloud-env`. It is optional.
+- An [environment](https://learn.chatgpt.com/docs/environments/cloud-environments) is made and published in the ChatGPT
+  app. Its settings limit internet access. `codex exec --cloud` has no `--sandbox`, so the local read-only
+  protection does not carry over.
+- Before the first real review, a short test must show the commit, the model and effort that ran, that no
+  connector loaded, and that nothing can be pushed. The scope and plan go into the brief, so that Codex needs no access to
+  this repo.
