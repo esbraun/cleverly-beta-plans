@@ -258,7 +258,9 @@ bound to the sparse three-arm or smooth laws.
   set. Count se_ratio_below and not withheld, misses include failures, require
   ≥21/30. The declared one CPU-second per fit makes even single-path full replay
   exceed budget. Use complete paired outer sets in index order, initially budget
-  eight at 2 × (400 + 3.5) seconds each, up to 30 if measured timing permits.
+  seven at 2 × (400 + 3.5) seconds each, up to 30 if measured timing permits.
+  Include 403.5 seconds for the first archive set and 600 for summary,
+  leaving 547.5 for startup and variation with seven pairs.
   Apply paired switch-rate projection to committed 30-set count. Also replace
   observed sets in that count and bound all unobserved outcomes both ways. Mark
   unresolved if bounds straddle 21, retain any projected failure for review.

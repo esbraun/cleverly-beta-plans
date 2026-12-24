@@ -21,6 +21,7 @@ import importlib
 import json
 import math
 import pickle
+import re
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -92,9 +93,14 @@ def _records(value: Any) -> list[dict[str, Any]]:
     return []
 
 
+def _plain(name: str) -> str:
+    """A key without the address of a function in it, which differs between two processes."""
+    return re.sub(r" at 0x[0-9a-f]+", "", name)
+
+
 kept: list[dict[str, Any]] = []
 log: list[dict[str, Any]] = []
-only = None if arguments.only is None else set(json.loads(arguments.only.read_text()))
+only = None if arguments.only is None else set(map(_plain, json.loads(arguments.only.read_text())))
 
 
 def _probe(keys: Any, fit_one: Any, *, label: str, cell_of: Any, replicate_of: Any,
@@ -104,7 +110,7 @@ def _probe(keys: Any, fit_one: Any, *, label: str, cell_of: Any, replicate_of: A
     values, done = [], []
     chosen = sorted((k for k in keys if replicate_of(k) < arguments.replicates), key=replicate_of)
     for key in chosen:
-        name = f"{label}|{key!r}"
+        name = _plain(f"{label}|{key!r}")
         cell = str(cell_of(key))
         if only is not None and name not in only:
             continue

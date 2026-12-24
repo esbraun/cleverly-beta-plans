@@ -8,7 +8,9 @@
 - Running jobs: the sizing pilot, by [runner brief 0](runner-brief-0.md), once the coordinator starts it. Checkpoints: plans `claude/x319-sizing-ckpt`.
 - Open decisions: none that block.
 - Other rows on the same files: X313 changes `inference/influence.py` and `inference/cluster.py` (arm estimates only), X299 and X237 share `estimators/base.py` (see the log of [row.md](row.md)). Whichever lands second merges main.
-- Next step: read the pilot (`sizing/sizing.py read`), set the sizes, review the declaration, and write the runner brief of the study. Beside it: the base-against-head probes of the recorded studies ([shift_probe.py](probes/shift_probe.py)), which end in rows of `recorded-before.md`. Joint-test cells must be read at or after `7afc3a49`. `few_cluster_point_estimands` has its own driver, so [few_cluster_probe.py](probes/few_cluster_probe.py) reads its cells.
+- Next step: read the pilot (`sizing/sizing.py read`), set the sizes, review the declaration, and write the runner brief of the study.
+- Probes: done. 22 studies move and stand ([reading.csv](probes/reading.csv), rows and notes written by [ledger.py](probes/ledger.py)). The largest median SE shift is 2.4%, no interval is lost and no gate limit is crossed. `few_cluster_point_estimands` is pending a rerun already ([reading](probes/few-cluster-reading.md)).
+- To file at the close: with `targeting_scheme="fold"`, a fold that holds no row of a projection feature raises a raw `LinAlgError` ([review 4](impl-review-4.md), 2).
 - Before the declaration: plan section 5 says that dense widths move by at most 0.2%. Review 3 read 0.47% on `dense100_ltmle` and 0.44% on `dense100_blip`, against the gate of 0.5%. Read both in the pilot.
 
 ## Choices of the implementation
@@ -51,3 +53,4 @@ One dated entry per step, newest last.
 - 2026-12-24: implementation phase. The shared module, every family, the joint test, bands, labels, summaries, memory guards and their tests are written on cleverly-tmle `claude/project-thread-95tudv`.
 - 2026-12-24: implementation reviews 1a, 1b, 2 and 3 and the Codex review. Every finding is fixed with a test that fails without the fix. The last ones: the joint test left the untested intercept out of its law and rejected up to 7% at 5%, and an empty arm-by-level cell kept a supported interval. The study is written and the brief of its sizing pilot is ready.
 - 2026-12-24: implementation review 4 checked the fixes and found one minor point, fixed. Main merged; X299's chi-square witness in `test_projection_wald.py` now reads the joint law. `d36fd988` is pinned for the sizing pilot, and 13 of its blocks started from that commit.
+- 2026-12-24: every registered study on the changed path was refitted in pairs at `ecf4ec94` and `f419db36` or `d36fd988`. No rerun is needed. The `recorded-before.md` rows and notes are on the branch.

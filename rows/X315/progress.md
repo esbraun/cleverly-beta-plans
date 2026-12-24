@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Guard and plan rev 3 cleared repeat reviews. Preparing the safety pilot at `codex/x315-variance` @ b48e618c1af.
-- Branches: Library `codex/x315-variance` @ b48e618c1af. Plans `codex/x315-guard-repeat` @ 9c0bfd22d66e. Checkpoint `codex/x315-variance-ckpt` @ 1e7e0346f0c8.
+- State: GCP x315-pilot-b launched on `codex/x315-variance` @ f56f55498c6. No pilot draws yet.
+- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-impact` @ bad6035c4df. Smoke `codex/x315-pilot-ckpt` @ 04da85b0d689.
 - Open PRs: none for the library.
-- Running jobs: None. GCP attempt x315-block-a finished, instance and disk absent. Checkpoint worktree removed.
-- Scratch: x315-block-a operator copies match the pushed data. Local deletion was blocked. No running worker.
+- Running jobs: x315-pilot-b launched, USD 0.26 reserved for two hours. Preparing focused driver tests and original smoke verification only.
+- Scratch: x315-pilot-b and checkpoint worktree codex-x315-pilot-ckpt. Prior x315-block-a cleanup blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Implement the [pilot](safety-pilot.md) with deterministic design tests and checkpoints, then independent code and design reviews. Verify broader production tests on GCP.
+- Next step: Verify the 22 driver checks and original smoke, then recheck ownership and both mains for pilot clearance.
 
 ## Diagnostic and shared file log
 
@@ -36,3 +36,17 @@
 - 2026-12-24: [Statistical reading](diagnostic-reading-review.md) at `codex/x315-reading` @ 9ea87be51f6f. Both primary tests and 12 numerical screens passed. Three augmented ATE routes had zero jointly supported pairs. Final `codex/x315-variance-ckpt` @ 1e7e0346f0c8 holds 800 draws plus ten smoke draws. VM and disk deleted after 486.683 seconds, estimated $0.01758.
 - 2026-12-24: X313, X319, X314 and X315 share _arm_leverage.py. First ready lands first. Take prior merges and check pooled weights and labels before PR.
 - 2026-12-24: Shared the weight builders and pinned forced diagnostic settings on `codex/x315-variance` @ 4acf85dd4e6.
+
+## Pilot and advisory implementation log
+
+- 2026-12-24: X321 #1307 integrated at c8bb81cde7f. Pilot streams, guard checks and sizing on `codex/x315-variance` @ af8ba195455. [Execution risks](execution-risk.md) at `codex/x315-pilot` @ f0073d6ce1ae quantify training loss and separation for review.
+- 2026-12-24: Pushed fit adapters 16c82feacb8, sizing cdf68fefad9 and driver 8f58191b4ca on `codex/x315-variance`. Registered three test modules at a3fdd2967c6. Registry check passed. Quantitative review started.
+- 2026-12-24: [Forecast review](pilot-forecast-review.md) found two sizing issues. Corrected both, 20 deterministic checks passed and [repeat](pilot-forecast-repeat.md) cleared them. Provisional [brief](pilot-brief.md) on `codex/x315-pilot-gates` @ b29e462a3f2c. X313 remains unmerged at library main b10cc1be853. No draws.
+- 2026-12-24: [Design](pilot-design-review.md) and [projection scope](projections-repeat.md) reviews cleared. [Driver review](pilot-implementation-review.md) at `codex/x315-pilot-remediation` @ afe33d4c6376 requires fixes. Rebuild before projection at d44b52227c6. X325 #1308 goes first on tmle.py under prior agreement. Preparing rerun declarations on `codex/x315-registered-design` from 38ca17ab750c.
+- 2026-12-24: [Driver repeat](pilot-implementation-repeat.md) on `codex/x315-pilot-repeat` @ 7243f137be4b confirmed projection and denominator fixes but retained a diagnostic finding. 14 deterministic checks passed. Draft rerun calculations on `codex/x315-registered-design` @ ed968678d5fb. GCP preview USD 0.26, three occupied slots.
+- 2026-12-24: All 18 driver checks passed. Clean [driver](pilot-implementation-repeat2.md) and [design](pilot-design-repeat.md) repeats, [brief](pilot-brief.md) pinned on `codex/x315-pilot-readiness` @ 0a9ada6b2585. All slots occupied by X310 and X313. No VM reserved.
+- 2026-12-24: [Advisory driver](impact-runtime.md) started. New X321 default-level registration is unaffected. [Multi-arm and case-control](rerun-multi-case.md), [two-phase](rerun-two-phase.md) and [OVB](rerun-ovb.md) planning worksheets on `codex/x315-impact-runtime` @ 68cf95cb4638. No registered run authorized.
+- 2026-12-24: [Advisory mechanics](impact-operator.md) at `codex/x315-impact-readers` @ 3adf39aed74b. Library `codex/x315-impact` @ 370c58fc03a includes Wald, cross-fit and ordinary readers plus six test registrations. CSV checks are preliminary. Historical samples, full reader behavior and archive parity require GCP.
+- 2026-12-24: Runner checked plans 3ba111679d7b, library b10cc1be853 and X325 order, verified free capacity, previewed and launched x315-pilot-a with USD 0.26 reserved. [Additional adapters](impact-operator.md) on `codex/x315-impact` @ 1dae44c60b8, mechanics on `codex/x315-pilot-launch` @ 1ef1602a9e00.
+- 2026-12-24: [Full adapter inventory](impact-operator.md) at `codex/x315-pilot-smoke` @ 7515b14c7e4e. Began review of `codex/x315-impact` @ 33ff757d423, no advisory launch. GCP recovered a checkout transfer interruption on the same VM, verified pin and began tests.
+- 2026-12-24: [Runtime and Wald](impact-review1.md) and [primary and property](impact-review2.md) reviews at `codex/x315-impact-remediation` @ 16177ac58544 found an invalid historical dimension and failure-handling gaps. Corrected W1–W3 at 063eb3e8430, eight fixed tests passed. X317 #1309 goes first on support rows per #2379. No changes to pilot pin.

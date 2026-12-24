@@ -2,9 +2,9 @@
 order: 170.5
 priority: S3
 title: [Read the fold-wise clustered variance and the known-score mass in two fold-evaluated paths](scope.md)
-status: X321 integrated. Checking `codex/x325-folds` @ aa493a50c859 on GCP and reviewing the resolution.
+status: Library PR #1308 on `codex/x325-folds` @ b972dc914678. Running CI after restoring partition arithmetic.
 owner: Codex X325
-next: Collect the results at aa493a50c859, resolve any findings, verify cleanup, then finalize the PR body and docs review.
+next: Watch the exact learned endpoint and all remaining jobs. If green and main clear, merge #1308, check main and archive.
 ---
 
 ## Log
@@ -29,3 +29,8 @@ next: Collect the results at aa493a50c859, resolve any findings, verify cleanup,
 - 2026-12-24: X237 merged first in #1303. Library `codex/x325-folds` @ c6f0795668ec includes 92073d3da04. The reviewed patch ID 6bd4ec7af2b1 is unchanged and docs impact passed. All slots still occupied at 02:09 Pacific.
 - 2026-12-24: At 04:24 Pacific launched x325-checks-a through study_vm.py on a free slot, one hour reserved at USD 0.13. Checking c6f0795668ec. X321 PR #1307 at 3e210da18971 is in CI under the agreed first-ready ordering.
 - 2026-12-24: X321 #1307 merged first at b10cc1be853. Its general missing-limit guard also handles the X325 stopping refusal, so both readings retain the new level argument. Switched verification to aa493a50c859 before any checks began. Added the shared part G tests.
+- 2026-12-24: X321 sync review a44e627a7263 passed. On aa493a50c859 all 2,501 targeted tests, lint, formatting and mypy passed. Fixed two docs links in 7a1953686b86. Independent review, prose, strict build and docs impact passed. GCP cleanup verified. Opened cleverly-tmle #1308 at `codex/x325-folds` @ 7a1953686b86.
+- 2026-12-24: X314 (`codex/x314-harness` @ 42e467df5ab) shares tmle.py, summary vocabulary and inference docs with X325 (#1308 @ 7a1953686b86). Existing first-ready order applies. X314 takes earlier merges and preserves clustered refusals.
+- 2026-12-24: Clean CI on 7a1953686b86 identified two additional in-page references absent from the incremental build warnings. Replaced both with the exact subsection title in b7dcaa485e48. Independent review, prose and docs impact passed. No code changed.
+- 2026-12-24: Clean docs passed. The widened-interval mutation needed a current source anchor and a control retaining draw metadata. Both focused checks and independent review passed. PR #1308 updated with `codex/x325-folds` @ 42b3a311659c.
+- 2026-12-24: At 42b3a311659c the learned endpoint differed by one last-bit step. Restored partition arithmetic without changing the exact gate. Seven focused cases, a deterministic discriminator and fresh review passed. CI on `codex/x325-folds` @ b972dc914678.

@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: X321 integrated. Checking `codex/x325-folds` @ aa493a50c859 on GCP and reviewing the resolution.
-- Branches: Library `codex/x325-folds` @ aa493a50c859 contains `codex/x325-mass` @ a6b0e2e27f3, `codex/x325-witness` @ af6d23d5c1b and `codex/x325-ratio` @ abcecf83054b.
-- Open PRs: No library PR.
-- Running jobs: GCP x325-checks-a preparing checkout, commands in checks.md. Independent sync review in audit-6635implreview.
+- State: Library PR #1308 on `codex/x325-folds` @ b972dc914678. Running CI after restoring partition arithmetic.
+- Branches: Library `codex/x325-folds` @ b972dc914678 contains `codex/x325-mass` @ a6b0e2e27f3, `codex/x325-witness` @ af6d23d5c1b and `codex/x325-ratio` @ abcecf83054b.
+- Open PRs: cleverly-tmle #1308, running CI.
+- Running jobs: PR CI only. GCP clean.
 - Scratch: temporary worktrees audit-6635plans and audit-6635lib, dependency directory x325deps and cache x325massruff.
 - Open decisions: none for Eric.
-- Next step: Collect the results at aa493a50c859, resolve any findings, verify cleanup, then finalize the PR body and docs review.
+- Next step: Watch the exact learned endpoint and all remaining jobs. If green and main clear, merge #1308, check main and archive.
 
 ## Study inventory
 
