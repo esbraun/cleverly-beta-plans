@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: Declare the measured targets of the structural nested mean rows
-status: cleverly-tmle #1309 CI remediation, Python 3.11 shard 3 of 6
+status: cleverly-tmle #1309 staged fixes reviewed, awaiting remaining shards
 owner: Codex X317
-next: Preserve all-supported and all-experimental controls, pin the mixed summary, review changes, then push one retry.
+next: Inspect remaining results of run 51593798429, then batch all reviewed fixes on the PR.
 ---
 
 ## Log
@@ -24,3 +24,4 @@ next: Preserve all-supported and all-experimental controls, pin the mixed summar
 - 2026-12-24: `codex/x317-targets` @ 80dd900923cdad921e7d7e80397b516a34baff5f. Tutorial 9 standard and 1 slow passed, independent output review clean. Verified VM and disk absent, 250 seconds estimated USD 0.009. Ruff and docs impact green.
 - 2026-12-24: Opened cleverly-tmle #1309 on `codex/x317-targets` @ 80dd900923cd after plans #2470. Based on b10cc1be853, no overlapping open PR or Red main issue.
 - 2026-12-24: `codex/x317-targets` @ 80dd900923cd failed test_record_summaries.py:178 in job 159466784111. The fixture now includes an unmeasured mean. Staging changes on `codex/x317-summary-test` @ 80dd900923cd while other checks finish.
+- 2026-12-24: `codex/x317-summary-test` @ 904d1dbf4dbc fixes summary assumptions and lost structural rate advice found on #1309 at `codex/x317-targets` @ 80dd900923cd. Two independent reviews passed. Docs impact passed with updated PR body.
