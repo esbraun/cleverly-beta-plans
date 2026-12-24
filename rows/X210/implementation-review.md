@@ -16,3 +16,10 @@ Reviewed cleverly-tmle codex/x210-coverage e4fbbc29054e7804c4e8054e365b1de813516
 
 - Minor — tests/unit/test_method_evidence.py:3566. The synthetic pairing run emits Pandas4Warning for DataFrame.join with rsuffix. Join control["covered"].rename("covered_point") and keep one-to-one validation. This works across the supported pandas range. Other rsuffix uses predate this diff in tests/diagnostics/x8_drtmle_treatment_correct/run.py, tests/studies/canonical_adaptive_iptw_pairing.py, tests/studies/evidence/interval_audit.py and tests/canonical/parametric_gformula_study/fixtures.py.
 - Nit — rows/X210/pr-body.md:7. The draft gives differing transformations and cutoffs as the reason the comparison is descriptive. Say that neither registered check tests a difference, and that differing transformations prevent attribution to the cutoff alone.
+
+## Remediation
+
+| Finding | Disposition | Reason |
+| --- | --- | --- |
+| Pandas join warning | Fixed in f83a8ad0519 | Explicitly named the control series and kept one-to-one validation. All three focused evidence tests passed without warnings. |
+| PR wording | Fixed in 9ebb5d907d13 | Distinguished the lack of a difference test from the lack of isolation of a cutoff effect. |
