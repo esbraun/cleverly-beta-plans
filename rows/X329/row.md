@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Let the learned-rule limit study run again on its S5 cell](scope.md)
-status: implementation review
+status: waiting for independent review
 owner: project thread "Fix learned-rule limits study rerun [X329]"
-next: Implementation review and independent review of the branch, then the PR.
+next: Independent review of the branch, then the PR.
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: Implementation review and independent review of the branch, then the PR.
 - 2026-12-24: triage done. The label is wrong, not the study: PR 1257 counts the followers of a learned rule arm by arm. [plan.md](plan.md) rev 1.
 - 2026-12-24: [plan review](plan-review.md): 0 blockers, 2 majors, both adopted in rev 2 (in-sample fits keep the by-arm count; `ovb-limit-default-level` gets a recorded-before row).
 - 2026-12-24: repeat plan review: 1 major (the S4 cell is affected too), adopted in rev 3. Implemented on cleverly-tmle `claude/project-thread-eez8b3`.
+- 2026-12-24: all 4,000 S4 and 4,000 S5 property draws read `supported` on the branch; main stops on 11 S4 draws and 82 S5 estimates. [Implementation review](implementation-review.md): no blocker or major; minors fixed.
