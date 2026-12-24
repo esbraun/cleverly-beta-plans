@@ -33,3 +33,12 @@ intervals, directions and stochastic ordering checked out.
 
 Both reviews were static. Neither opened seeds, fit models or computed
 new forecasts.
+
+## Remediation
+
+Adopted the major finding at c487551b746d. Rev 2 adds a prospective
+joint lower bound across targets and both frozen vectors, preserving
+integer count thresholds, uncertainty and adverse paired tails. It
+checks the intersection with design requalification. Show execution
+once separately and retain the lower-share and one-way scenarios.
+No numerical clearance claimed before GCP. No extension draws.
