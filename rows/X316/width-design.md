@@ -5,8 +5,9 @@ Apply [width plan](width-plan.md) §§2–5, 7–9 at plans
 `ca69a76d4ad5681322571d97e14cbc89b75dc10c`, [studies](../../guide/studies.md)
 and [step 7](../../guide/step-prompts.md#7-pre-queue-study-design-review).
 Read the [columns](columns-review2.md), [reduction](recount-review2.md)
-and [replay](replay-review.md) reviews with this declaration. Resolve the
-warning finding, pin the reviewed revision and repeat affected checks before launch.
+and [replay](replay-review.md) reviews with this declaration. The
+warning fix keeps stage, category, count and message digest on success and
+failure. Verify remediation and the final mechanical brief before launch.
 
 ## Question and inputs
 
@@ -18,7 +19,7 @@ remainder, R comparison, restamp or regeneration. No statistical gate,
 owner artifact or live support rule changes. This auxiliary audit is gated.
 
 * Library base `db5a9683934db995ba3cf55a94ab8915f22b5108`, comparison head
-  `90b8de50d692fdd263cf3057e50ac70a12ca68d0` after X237. Use head
+  `4332c5dfc7721a44a5da9f863219f77b1f2d248a` after X237. Use head
   `tests/studies/curve_levels_replay.py` (P) to load each side's own owner,
   then head `curve_levels_recount.py` (C) and `longitudinal_width_counts.py`
   from that directory. S denotes tests/studies and U tests/unit.
