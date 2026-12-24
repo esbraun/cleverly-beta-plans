@@ -7,7 +7,7 @@
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
-- Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
+- Open decisions: Eric to decide [the twelve misses](decision-needed.md). Recommend acceptance with no estimator change. No action by default.
 - Next step: Outside reviewer to decide the hold on rev 7. Prepare feasibility design only. No dispatch.
 
 ## Diagnostic and shared file log
@@ -65,3 +65,10 @@
 - 2026-12-24: x315-pilot-b finished. 1,803.815 seconds, estimate USD 0.06514. Clean exit and double verification. `codex/x315-pilot-ckpt` @ 83d6c18c0e22, `codex/x315-forecast` @ bd63147d1fcb. Plug-in ATT and ATC pass probabilities .0234 and .8855 are below .90. Start extension planning.
 - 2026-12-24: [Forecast review](forecast-review.md) requires law 22 follow-up and diagnosis for law 21. Prospective sensitivity search with no reoptimization after extension, and a fixed independent precision design on `codex/x315-extension` @ 20cefb997548. Original triggers retained. No launch.
 - 2026-12-24: [Plan reviews](extension-review.md) clear qualification work only. Fixed the input dispersion at 113b94f41406. [Extension rev 2](precision-extension.md) on `codex/x315-extension-review` @ c487551b746d adds prospective joint clearance before any new draws. No VM.
+
+## Superseded qualification history
+
+- 2026-12-24: [Plan repeat](extension-repeat.md) clears prospective calculations only. [Search review](qualification-review.md) minor fixed at 5b77cea20b5. X317 #1309 landed first. Plans `codex/x315-qualification` @ 887fbb0d8c00.
+- 2026-12-24: [Archive and certificate reviews](archive-review.md) require direct probability fixtures. Group capacity checks fixed at 19c1d9c304f. [Design review](qualification-design.md) clears deterministic calculations only. Draft [qualification](qualification-brief.md) and [certificate](certificate-brief.md) procedures on `codex/x315-qualification-brief` @ 569954ef18a8. X325 #1308 first. No VM reserved.
+- 2026-12-24: [Certificate repeat](certificate-repeat.md) clean after seven new synthetic tests. [Operator fixes](qualification-brief.md) at `codex/x315-qualification-release` @ 42712781d9f6. X313 and X314 occupy all slots. No reservation or launch.
+- 2026-12-24: [Applicability](applicability.md) records X325 #1308 and two future X313 driver breaks at 6756d7db5675. [Storage notes](extension-storage.md) at `codex/x315-applicability` @ 823dfa1b1d05. Replay pin unchanged.
