@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Reviewing safety pilot on `codex/x315-variance` @ 8f58191b4ca. No draws yet.
+status: Sizing fixes reviewed at `codex/x315-variance` @ fbbda62f121. Fit and study reviews ongoing. All three GCP slots occupied.
 owner: Codex X315
-next: Audit sizing, driver and study design independently, resolve findings, then reserve a GCP slot for targeted checks and sizing only.
+next: Resolve the remaining pilot reviews. Verify both mains, the slot and the brief pin before a GCP launch.
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: Audit sizing, driver and study design independently, resolve findings, the
 - 2026-12-24: [Guard](production-review2.md) and [plan](plan-review3.md) repeats at `codex/x315-guard-repeat` @ 9c0bfd22d66e cleared library `codex/x315-variance` @ b48e618c1af. Passed 31 focused checks before remediation and 20 deterministic checks after it. No pilot draws opened.
 - 2026-12-24: X321 #1307 integrated at c8bb81cde7f. Pilot streams, guard checks and sizing on `codex/x315-variance` @ af8ba195455. [Execution risks](execution-risk.md) at `codex/x315-pilot` @ f0073d6ce1ae quantify training loss and separation for review.
 - 2026-12-24: Pushed fit adapters 16c82feacb8, sizing cdf68fefad9 and driver 8f58191b4ca on `codex/x315-variance`. Registered three test modules at a3fdd2967c6. Registry check passed. Quantitative review started.
+- 2026-12-24: [Forecast review](pilot-forecast-review.md) found two sizing issues. Corrected both, 20 deterministic checks passed and [repeat](pilot-forecast-repeat.md) cleared them. Provisional [brief](pilot-brief.md) on `codex/x315-pilot-gates` @ b29e462a3f2c. X313 remains unmerged at library main b10cc1be853. No draws.

@@ -26,7 +26,7 @@ Registered studies are unaffected. No artifacts moved or needed regeneration.
 - `omitted-variable-bound-se`, `omitted-variable-bound-plugin-se` and
   `ovb-limit-coverage` use in-sample or stacked fits. `learned-rule-ovb-limits`
   retains the learned value and contrast calculation and measures no standalone
-  known regime with a changed rule. The default-level study uses the same
+  known regime with a changed rule. The ovb-limit-default-level study uses the same
   in-sample and learned fits at additional strengths and levels.
 - `known-score-att` uses unclustered in-sample or stacked fits.
   `few-cluster-point-estimands` uses arm means even in its equal-cluster
@@ -37,10 +37,24 @@ Registered studies are unaffected. No artifacts moved or needed regeneration.
   conditional form. No comparator changes.
 
 Shared tests in `test_fold_evaluated_cluster_refusal.py` gain controls for
-the declared form and its alternatives. No allowance, threshold or floor changes.
+the declared form and its alternatives. Existing exact-message checks now distinguish potential amplification from residual pooled ratio bias. No allowance, threshold or floor changes.
 
 ## Docs
 
 The CV and point TMLE references, inference, refusal and validation pages
 and the sensitivity guide now distinguish the two mass rules and explain
 the variance and stopping behavior.
+
+## Checks
+
+- [x] Ruff lint and format passed on the full tree.
+- [x] mypy passed on 374 source files.
+- [x] Targeted pytest passed all 2,501 cases on GCP, including the sweep,
+  plot matrix, cluster refusal, sensitivity and shared part G tests.
+- [x] Documentation impact passed without waivers.
+- [x] Prose has zero undecided findings.
+- [x] Strict documentation build passed without warnings after fixing
+  two links. Only those link fragments changed after the code checks.
+- [ ] Full PR test shards, build and package checks run in CI.
+
+No new roadmap item, supported route or study artifact was added.

@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Reviewing safety pilot on `codex/x315-variance` @ 8f58191b4ca. No draws yet.
-- Branches: `codex/x315-variance` @ 8f58191b4ca. Pilot declaration on plans main #2455 with risk analysis #2456.
+- State: Sizing fixes reviewed at `codex/x315-variance` @ fbbda62f121. Fit and study reviews ongoing. All three GCP slots occupied.
+- Branches: `codex/x315-variance` @ fbbda62f121. `codex/x315-pilot-gates` @ b29e462a3f2c.
 - Open PRs: none for the library.
 - Running jobs: None. GCP attempt x315-block-a finished, instance and disk absent. Checkpoint worktree removed.
 - Scratch: x315-block-a operator copies match the pushed data. Local deletion was blocked. No running worker.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Audit sizing, driver and study design independently, resolve findings, then reserve a GCP slot for targeted checks and sizing only.
+- Next step: Resolve the remaining pilot reviews. Verify both mains, the slot and the brief pin before a GCP launch.
 
 ## Diagnostic and shared file log
 
