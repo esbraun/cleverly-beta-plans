@@ -1,7 +1,9 @@
 # X316 Wave A nuisance arms and diagnostics
 
 Design addendum to [plan rev 2](plan.md) at 2d3e1d1bfac1, §§2–5, and
-[inventory](inventory.md). Library pins are at d895409fdc6. S means tests/studies,
+[inventory](inventory.md). Original library pins are at d895409fdc6. The revision
+below uses fe4325f3f1d including X237 and supersedes earlier width assumptions.
+S means tests/studies,
 C means src/cleverly, L means C/longitudinal. Static design only. No declaration,
 run approval, evidence or change to the existing owners.
 
@@ -72,15 +74,16 @@ choices in limits as study information. Users choose and validate their learners
   observation use its constant. Use the same folds for candidates. Minimize
   total weighted out-of-fold squared error (sum across classes for Brier loss)
   over nonnegative weights summing to one. Break nonunique minima by minimum
-  Euclidean norm. Refit candidates 1 and 2 and any logistic candidate on the role training set,
-  average the internal-fold trees for G17 and apply the same convex coefficients to every prediction design. Preserve class order and
+  Euclidean norm. Deploy the arithmetic mean of the internal-fold stacks
+  with the **same** convex coefficients on every prediction design. Keep
+  the exact component fits used in validation. No candidate refit. Preserve class order and
   align missing inner classes with zero columns. A single observed class gives
   a constant predictor. Keep outer engine refusals and constant paths intact.
   Log fold IDs, risks, coefficients, fallback and convergence by fit. Fail closed
   on invalid optimizers, missing joins or nonfinite predictions under the declared
   failure rules. No switching candidates after looking at results.
 * Use the original sample weights throughout training, internal validation,
-  refitting and targeting, including the logistic pipeline. In weighted designs
+  and targeting, including the logistic pipeline. In weighted designs
   w = 1 + W1/2, E(w) = 1.25. The tilt is constant given W and leaves all
   conditional truths unchanged. Use the owner container's normalization once,
   no resampling, second tilt or extra intervention weight in training.
@@ -103,26 +106,66 @@ choices in limits as study information. Users choose and validate their learners
 Rate rationale on the stated laws. On each fixed positive-mass history, empirical
 frequencies and bounded response sums differ from population values by
 O_p(n^(-1/2)) simultaneously over finitely many splits and cells. The saturated
-candidate therefore attains that error. For the fixed ridge design the fitted
-predictions differ from their population limits by that order. For the additive
-hazard use the finite full-rank indicator basis with interior probabilities,
-requiring the numerical solution error negligible on that scale (check solver
-residuals, separation and warnings). For the tree there are finitely many possible
-partitions, each with a cell-mean limit at that precision indexed by which
-partition is evaluated, by a simultaneous bound over all partitions. On each
+candidate therefore attains that error. On each
 validation split compare the convex prediction to the saturated one. The
 squared-loss difference is squared distance plus a cross term bounded by that
 distance times O_p(n^(-1/2)) from the validation cell means. Minimization gives
-aggregate validation distance O_p(n^(-1/2)). For transfer to refit, ridge and
-logistic have stable limits. A tree can change partition at ties. **For G17
-retain the internal-fold trees and average their predictions for candidate 3
-at deployment**. Then convexity
-transfers the bound without a split-stability assumption. Apply backward
+aggregate validation distance O_p(n^(-1/2)) even with O(1/n) excess mean loss.
+Every fixed split and history has validation mass bounded away from zero
+with probability tending to one. Thus each fold stack attains that order,
+and convexity transfers it to their average without assuming logistic solver
+accuracy, split stability or independent pseudo-responses. Apply backward
 induction to the finite pseudo-response tables, whose downstream estimation
 errors enter additively, under the owner's regular targeting conditions.
 Thus products have the intended O_p(1/n) scale under these conditions.
 This is a design rationale, with no empirical rate claim or guarantee for
-arbitrary learners. Numerical tolerances and finite-sample sparsity need review.
+arbitrary learners.
+
+### Numerical contract at fe4325f3f1d
+
+For each nonconstant solve use the normalized weighted validation loss F
+defined above and analysis sample size n (including G17). Enumerate every
+nonempty simplex face, at most seven. On each solve the equality-constrained
+quadratic by rank-revealing elimination, taking the minimum-norm coefficient
+solution in a flat direction. Discard infeasible faces. A constrained minimum
+on the boundary appears on a smaller face. Among minimizers choose smallest
+squared coefficient norm, with fixed candidate order for reproducibility.
+Resolve ambiguous rank, feasibility and equality by exact rational arithmetic
+on the stored finite validation inputs, including a singular-face fallback.
+Never add a penalty to the stacking objective. Recheck the serialized output
+from the original rows independently. Require nonnegative finite coefficients,
+sum within 1e−12 of one, then normalize before use. Require both
+
+    F(alpha) − F(saturated vertex) ≤ 1e−6/n
+    dot(alpha, grad F(alpha)) − min_j grad_j F(alpha) ≤ 1e−6/n.
+
+The second bounds excess loss by convexity. Resolve roundoff at a boundary
+by higher precision, never by enlarging the tolerance. For every prefix and
+class replay predictions from retained fold learners, recompute the arithmetic
+average with the selected coefficients, and check deployed outputs within
+1e−12 absolute and the original validation rows against their own fold stack
+before averaging. Apply the engine's existing clipping only where it applies.
+Reject missing folds, accidental full refits and altered class order. Check
+the certificate on an inaccurate finite interior solution, a saturated optimum,
+duplicated and collinear candidates, near ties, separated logistic samples and
+an intentionally swapped fold. Pin the minimum-norm tie and a case where
+averaging and refitting differ.
+
+Keep S/point_survival_hazard_properties.py:121–152 unchanged. Log separation
+(including quasi-separation via existence of a weakly separating direction
+with at least one strict margin), warnings, iterations, normalized weighted
+score infinity norm including intercept, and smallest normalized information
+eigenvalue for each nonconstant logistic fit. For the **owner** the root-n
+interpretation assumes interior probabilities, local information bounded
+away from zero and numerical score error o(n^(−1/2)). Report comparison
+with 1/n as a diagnostic. Its fixed solver tolerance does not imply this
+condition. Finite separated or warned predictions stay in the estimator
+and the ledger. Investigate departures before any rate interpretation.
+Inner logistic fits need only valid probabilities for the stack argument.
+An invalid numerical fit follows the declared whole-vector loss rule if
+covered, otherwise it blocks registration. A broken certificate, prediction
+join or replay is an implementation defect blocking use of the study.
+No redraw, fallback solver selected by risk or learner-risk verdict.
 
 ## Exact out-of-training risk and prediction recovery
 
