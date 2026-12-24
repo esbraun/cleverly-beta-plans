@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Remediating [runtime](implementation-review.md) and [evidence](notes-review.md) findings on `codex/x314-sparse` @ bf9f8f81ce6
+status: Study design after clean [implementation review](implementation-review-2.md) on `codex/x314-sparse` @ db64d09b1447
 owner: Codex X314
-next: Correct arm attribution, exercise stratified calibration, fix both formula descriptions and the docstring, then obtain a fresh repeat review.
+next: Build the fresh pilot declaration, checks and mechanical GCP brief. Obtain independent design review before running.
 ---
 
 ## Log
@@ -26,3 +26,10 @@ next: Correct arm attribution, exercise stratified calibration, fix both formula
 - 2026-12-23: All 54 exact-law module tests passed on `codex/x314-sparse` @ 3a02210cf23. The [existing evidence audit](evidence-audit.md) identifies eleven standing studies and excludes both t-reference studies.
 - 2026-12-23: `codex/x314-sparse` @ 9fe68653ab3. The warning reads the final corrected coefficients and calibrated initial weights. The 131 exact-law and propensity tests passed at 9fe68653ab3.
 - 2026-12-24: Runtime reviewed through ae56aed0b2f and evidence through bf9f8f81ce6. One blocker and three majors in total. All eleven historical manifest hashes match.
+- 2026-12-24: All four findings resolved on `codex/x314-sparse` @ db64d09b1447. Repeat review clean. Begin study design.
+- 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X315 (`codex/x315-variance` @ 11729a2a8d0) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X316 (`codex/x316-risks` @ d895409fdc6) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X237 (`claude/project-thread-2p7gdd` @ f2bc91d981e) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X319 (`claude/project-thread-95tudv` @ 7afc3a49d78) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.

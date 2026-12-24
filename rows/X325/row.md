@@ -2,9 +2,9 @@
 order: 170.5
 priority: S3
 title: [Read the fold-wise clustered variance and the known-score mass in two fold-evaluated paths](scope.md)
-status: Integrated on `codex/x325-folds` @ 18f8199e37ca. Independent implementation and statistical reviews in progress.
+status: All reviews clean on `codex/x325-folds` @ 29f6e4301360. Waiting for one GCP slot for targeted verification.
 owner: Codex X325
-next: Resolve review findings, repeat as needed, run checks.md on the reviewed head when GCP has a slot, then finalize pr-body.md.
+next: Poll capacity. Recheck both repos and preview one x325-checks VM with the launcher, follow [checks](checks.md), then finalize the body and docs impact before the PR.
 ---
 
 ## Log
@@ -24,3 +24,5 @@ next: Resolve review findings, repeat as needed, run checks.md on the reviewed h
 - 2026-12-24: Fresh review on `codex/x325-plan-recheck` @ 36838129f815 closed the blocker. Implementation starts from b8da26d12e79 on codex/x325-folds, codex/x325-mass and codex/x325-witness.
 - 2026-12-24: Baseline and implementation checkpoints. Library `codex/x325-folds` @ 50bbb2fbe24, `codex/x325-mass` @ 51904c03d03 and `codex/x325-witness` @ b5594d7125c. Three focused variance controls passed. No study planned. The three GCP slots were occupied at the last check.
 - 2026-12-24: At 18f8199e37ca the two original examples match to 1e-12. All 11 declared-mass cases and 28 limit cases passed with five affected cases rechecked after final assertions. The first docs impact check passed without waivers. Library `codex/x325-folds` @ 18f8199e37c, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.
+- 2026-12-24: Implementation review 66ff7662aeb2 passed nine checks. Statistical review 75cc230f17d0 requires qualifying ratio bias. See docs-review.md for three documentation findings. Library `codex/x325-folds` @ 28de48ba9bd, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.
+- 2026-12-24: Repeat reviews 1f0137e46fa9, eb0944a407dd and 2f9862e4857e closed all findings. All 37 refusal tests passed. Docs impact passed again without waivers. No ledger changes. Three VMs active, no slot taken. Library `codex/x325-folds` @ 29f6e430136, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.

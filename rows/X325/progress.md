@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Integrated on `codex/x325-folds` @ 18f8199e37ca. Independent implementation and statistical reviews in progress.
-- Branches: Library `codex/x325-folds` @ 18f8199e37c, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.
+- State: All reviews clean on `codex/x325-folds` @ 29f6e4301360. Waiting for one GCP slot for targeted verification.
+- Branches: Library `codex/x325-folds` @ 29f6e430136, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b. Integrated `codex/x325-ratio` @ abcecf83054b.
 - Open PRs: No library PR.
-- Running jobs: No X325 VM. Three slots occupied at 00:00 Pacific. Review worktrees audit-6635claims and audit-6635implreview.
+- Running jobs: Waiting for shared capacity. No X325 VM. Scratch: review worktrees audit-6635claims and audit-6635implreview, temporary x325massruff.
 - Scratch: temporary worktrees audit-6635plans, audit-6635order and audit-6635lib, audit-6635mass and audit-6635witness, dependency directory x325deps.
 - Open decisions: none for Eric.
-- Next step: Resolve review findings, repeat as needed, run checks.md on the reviewed head when GCP has a slot, then finalize pr-body.md.
+- Next step: Poll capacity. Recheck both repos and preview one x325-checks VM with the launcher, follow [checks](checks.md), then finalize the body and docs impact before the PR.
 
 ## Study inventory
 
