@@ -37,7 +37,11 @@ Registered studies are unaffected. No artifacts moved or needed regeneration.
   conditional form. No comparator changes.
 
 Shared tests in `test_fold_evaluated_cluster_refusal.py` gain controls for
-the declared form and its alternatives. Existing exact-message checks now distinguish potential amplification from residual pooled ratio bias. No allowance, threshold or floor changes.
+the declared form and its alternatives. Existing exact-message checks now distinguish potential amplification from residual pooled ratio bias. The shared stopping test in
+	est_rule_widened_interval.py constructs the full draw before switching off
+only its widening flag. It still forces the applied margin to zero and requires
+the unchanged endpoint assertion to fail. Both focused checks passed.
+No allowance, threshold or floor changes.
 
 ## Docs
 
@@ -55,7 +59,7 @@ the variance and stopping behavior.
 - [x] Prose has zero undecided findings.
 - [x] Strict GCP documentation build passed after two cross-page fixes.
   Clean CI then caught two same-page links to the same unindexed subsection.
-  The revision names the subsection directly. Only documentation changed after the code checks.
+  The revision names the subsection directly. The clean build passed.
 - [ ] Full PR test shards, build and package checks run in CI.
 
 No new roadmap item, supported route or study artifact was added.
