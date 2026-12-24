@@ -28,3 +28,30 @@ Keep the original recovery bytes private and gate public staging on a producer-s
 ### m1 minor. Windows production differs from Windows verification
 
 `shard_backup.py:130,143-144,160-162,171` requires LF in markers and the stamp and reconstructs the starting digest with LF. Native Windows Path.write_text in `tests/canonical/sharded_run.py:96-99` and `tests/studies/evidence/replication.py:443,464` emits CRLF, while run_log explicitly writes LF. Binary fixture writes mask this distinction. A Windows operator verifying Linux VM bytes is fine. For the stated VM scope document Linux-only production and restore, and test that a Windows operator preserves those bytes. If native Windows production is needed, validate the producer's line endings and hash the corresponding original stamp bytes.
+
+## Remediation for independent re-review
+
+- M1. Directory traversal checks allowed names. Every scheduled key gets direct
+  lookups of kills, started, checkpoint and temporary files, including absent
+  names. Oppositely ordered stat passes bracket marker reads. Only that key is
+  retried if it changes. Without a complete checkpoint, simultaneous kills and
+  started require strictly later started modification time on the Linux disk.
+  A tie or persistent transition stops capture. Retry capture after the marker
+  settles. First and repeated kills were interleaved with observation, both
+  with and without a newly started retry. The restored effective attempts match.
+- M2. The pinned producer inspects protocol 5 opcodes without executing pickle
+  instructions. Only the driver's successful outcome ending in None as tuple
+  item two gets clearance. The trusted receipt SHA binds clearance to every
+  checkpoint digest. This assumes the reviewed driver and its successful
+  payload schema. A failure or unknown structure withholds the whole snapshot.
+  Verification checks the downloaded bytes before reporting a private-only
+  snapshot. Keep that full original download and trusted receipt privately
+  for diagnosis, withhold push and acknowledgement, and stop for review.
+  Capture and restore refuse an uncleared ancestor. No outcomes are rewritten.
+  A synthetic exception sentinel in a mixed snapshot never reached staging.
+- m1. The CLI limits production and restore to Linux. Windows verification
+  uses binary I/O throughout. The synthetic round trip checks the original
+  LF log, stamp and marker bytes and exact public parts on a Windows operator.
+- Ten lightweight synthetic tests passed with
+  `python -B -m unittest test_shard_backup` from `rows/X314`. No study runs,
+  library modifications, shared test changes or cloud access.
