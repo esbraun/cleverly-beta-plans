@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Production review requires a fix for undefined pair ranks. Plan rev 3 and the safety pilot need repeat review. No pilot run.
+status: Guard and plan rev 3 cleared repeat reviews. Preparing the safety pilot at `codex/x315-variance` @ b48e618c1af.
 owner: Codex X315
-next: Fix the zero-pair rank and the three-arm test. Independently review both the plan changes and the implementation fixes before the pilot.
+next: Implement the [pilot](safety-pilot.md) with deterministic design tests and checkpoints, then independent code and design reviews. Verify broader production tests on GCP.
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: Fix the zero-pair rank and the three-arm test. Independently review both t
 - 2026-12-24: Launched smoke and then development on x315-block-a. Both passed. [Reading](diagnostic-reading-review.md) and cost in #2444. No coverage claim.
 - 2026-12-24: Started production on `codex/x315-variance` @ 4acf85dd4e6. Shared _arm_leverage.py order in #2445.
 - 2026-12-24: [Implementation review](production-review.md) at `codex/x315-production` @ 7acaf6633620 found an undefined pair rank at library 80ce1184148. Plan rev 3 at 85011e75ec91 clarifies the fallback and [pilot sizing](safety-pilot.md) in response to feasibility review.
+- 2026-12-24: [Guard](production-review2.md) and [plan](plan-review3.md) repeats at `codex/x315-guard-repeat` @ 9c0bfd22d66e cleared library `codex/x315-variance` @ b48e618c1af. Passed 31 focused checks before remediation and 20 deterministic checks after it. No pilot draws opened.
