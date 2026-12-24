@@ -10,33 +10,39 @@ for the regime, shift, stratum and learned-rule values that share its code. They
 at the end of the bound, which the bias term has moved toward 0 or 1. The half-width then shrinks,
 but the sampling error of that end does not. A stated 95% limit covered as little as 85%.
 
-The limit now joins two intervals, by the MOVER rule with their correlation: the estimate's own
-one-sided limit, and a log-scale limit of the bias term. At zero strength it is still the estimate's
-own limit. To first order it is the limit of Theorem 4 of Chernozhukov et al. (2026). A limit of a
-probability can now lie outside [0, 1], as the bound itself can, and the pages say so. Where the bias
-term is poorly estimated, the exponential of its log interval continues along its tangent, so the
-limit cannot explode.
+The estimate now moves on the logit scale and the bias term on the log scale. The half-width is the
+farthest that the end of the bound moves over the ellipse of the two, z standard errors wide. It is at
+least the estimate's own distance carried to the end, in proportion to the two standard errors. At zero
+strength it is still the estimate's own limit. To first order it is the limit of Theorem 4 of
+Chernozhukov et al. (2026). A higher level or a stronger confounder always moves it outward. A limit of
+a probability can now lie outside [0, 1], as the bound itself can, and the pages say so.
+
+An earlier version of this branch joined the two parts by the MOVER root. An independent review found
+that a higher level could then shorten the limit, and a check found coverage near 70% when nearly all
+outcomes fall in one arm. The present rule replaces it, and both cases are tests.
 
 Estimates, standard errors, bounds and influence curves do not change. Neither do the limits of
 `ate`, `att` and `atc`, of a continuous outcome, or of the marginal sensitivity bound.
 
 ## Evidence
 
-Lowest one-sided coverage of a stated 95% limit over 20 ends and strengths of `ey1` and `ey0`
-(2,800 to 3,840 draws a law, `tests/diagnostics/x326_moved_mean_limits`):
+Lowest one-sided coverage of a stated 95% limit over seven strengths and both ends (1,894 to 3,840
+draws an arm, `tests/diagnostics/x326_moved_mean_limits`), for 6 of the 14 arm means:
 
-| n | events in the rarer arm | new rule | old rule |
-| ---: | ---: | ---: | ---: |
-| 2,000 | 375 | 0.942 | 0.917 |
-| 2,000 | 37 | 0.943 | 0.848 |
-| 1,000 | 38 | 0.939 | 0.917 |
-| 1,000 | 6 | 0.905 | 0.901 |
+| n | outcomes in this arm | in the other | new rule | old rule |
+| ---: | ---: | ---: | ---: | ---: |
+| 2,000 | 418 | 375 | 0.941 | 0.917 |
+| 2,000 | 37 | 85 | 0.949 | 0.848 |
+| 1,000 | 83 | 38 | 0.943 | 0.634 |
+| 1,000 | 14 | 6 | 0.914 | 0.901 |
+| 5,000 | 98 | 4 | 0.927 | 0.590 |
+| 1,000 | 10 | 1 | 0.878 | 0.653 |
 
-With about 6 events in an arm the limit still covers near 90%, and the pages say so.
+With 4 outcomes or more in each arm the limits cover at least 91%. With 1 or 2 in one arm they can cover
+near 87%, and the pages say so.
 
-Targeted tests: 710 passed over the study designs, registries, tiers and docs map, 447 over the
-omitted-variable, interval and recorder modules, 742 over the ledger and study provenance, and 127
-in `test_moved_mean_limits.py`. Ruff, mypy and the docs build with `-W` pass. CI runs the fast suite.
+Targeted tests: 6,997 passed over 93 modules (the changed tests, the omitted-variable, interval, study-design, registry,
+ledger and provenance modules). Ruff, mypy and the docs build with `-W` pass. CI runs the fast suite.
 
 PR 1308 (X325) changed the variance rule of a fold-evaluated end in the same function. This branch holds both:
 the estimate, the bias term and the end all take X325's rule, so their implied correlation is one.
@@ -45,8 +51,9 @@ Registered studies on the changed path, none regenerated and no artifact changed
 
 - `ovb-limit-default-level` and `learned-rule-ovb-limits` stand, each with a row in
   `tests/canonical/recorded-before.md`. A refit of 1,000 committed draws of every cell with such a
-  limit replays the committed estimates and standard errors exactly. The 99% interval of the
-  repaired coverage lies inside the band of every gated cell. The refit skips one check of the
+  limit (4,000 of S7) replays the committed estimates and standard errors exactly. The 99% interval of the
+  repaired coverage passes every gate it is read against (165 readings, `paired-*.csv` beside the
+  diagnostic). The refit skips one check of the
   learned-rule harness, which moves no coverage: since that study ran, the label rules changed, so
   one draw of its S5 cell now reads `experimental`, on main too, and a rerun would stop there.
 - `ovb-limit-coverage` stands unchanged: it gates the end plus or minus 1.96 standard errors. A
@@ -56,8 +63,9 @@ Registered studies on the changed path, none regenerated and no artifact changed
 Shared tests and evidence code edited:
 
 - `tests/tiers.py` lists the new test module that reads a committed artifact.
-- `tests/studies/evidence/asymmetric_refit.py` and `asymmetric_audit.py` log the new rule. No
-  committed verdict moves.
+- `tests/studies/evidence/asymmetric_refit.py` and `asymmetric_audit.py` log the new rule, and the
+  reasons of two studies, with their rows in `asymmetric-audit-screen.csv`, name the commit whose
+  intervals they ran under. No committed verdict moves.
 - `test_rule_widened_interval.py` changes the string of one mutation control, because the margin
   is now outside the root.
 - `test_learned_rule_ovb_limits_registry.py` reads its strength at 0.5 and not 0.575, because the

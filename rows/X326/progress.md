@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Part A has a new rule after the independent review (plan rev 7, [remediation.md](remediation.md)). Review d is clean of blockers and majors. The paired probe of the new rule and the diagnostic are running.
+- State: Part A is in CI with its final rule (plan rev 7). All reviews are answered in [remediation.md](remediation.md), with no blocker or major left. Merge as a merge commit when every job is green.
 - Branches: cleverly-tmle `claude/project-thread-r5yci1`.
 - Open PRs: cleverly-tmle 1310 (labelled `full-ci`, because shared evidence code changed).
 - Running jobs: none.
 - Open decisions: none.
 - Waits for: nothing. X321 merged on 2026-12-24 in cleverly-tmle PR 1307, with study D passing every gated cell.
-- Next step: put the numbers of both runs in the docs, one more independent review of the changed rule, merge PR 1310, then Part B from [brief-part-b.md](brief-part-b.md). X325 (`codex/x325-folds`) edits `_clamped_limit` too; whichever lands second merges main and keeps both.
+- Next step: merge PR 1310, then Part B from [brief-part-b.md](brief-part-b.md). X325 (`codex/x325-folds`) edits `_clamped_limit` too; whichever lands second merges main and keeps both.
 - Follow-up: [X328](../X328/scope.md), whether other registry rows need a cap on p^2/n.
 
 ## Log
@@ -32,3 +32,4 @@ One dated entry per step, newest last.
 - 2026-12-24: [X329](../X329/scope.md) opened: a rerun of `learned-rule-ovb-limits` stops at S5 on main.
 - 2026-12-24: independent review: 1 major (the root rule fails with nearly all outcomes in one arm), 6 minor. Plan rev 7 replaces the root; [evidence/rules/](evidence/rules/) compares eight rules on 15 laws.
 - 2026-12-24: [impl-review-d.md](impl-review-d.md) of the new rule: 0 blockers, 0 majors, 7 minors, 3 nits, all adopted ([remediation.md](remediation.md)).
+- 2026-12-24: the paired probe of the shipped rule passes all 165 gated readings, the diagnostic covers seven laws, and review e and the second independent pass are answered. PR 1310 pushed with the final numbers.
