@@ -13,9 +13,9 @@ nproc --all
 git clone --depth 1 --branch codex/x210-coverage --filter=blob:none --no-checkout https://github.com/esbraun/cleverly-tmle.git x210
 cd x210
 git show HEAD:.lean-checkout | git sparse-checkout set --no-cone --stdin
-git sparse-checkout add 'tests/canonical/ltmle_survival/**'
+git sparse-checkout add 'tests/canonical/ltmle_survival/**' 'tests/canonical/tmle_mar_arm_indexed_cvtmle/**'
 git checkout
-test "$(git rev-parse HEAD)" = f83a8ad05197fcfa5cb97df0b588baa9a0bf46cf
+test "$(git rev-parse HEAD)" = 016e63cc159a4e22e1f668caf10b109662ee2f9b
 test "$(git rev-parse HEAD)" = "$(git rev-parse '@{upstream}')"
 test -z "$(git status --porcelain)"
 git ls-files --eol tests/canonical/ltmle_survival/properties.csv
@@ -27,6 +27,7 @@ ruff format --check .
 mypy
 python -m tests.prose
 python -m pytest -q tests/unit/test_sweep_coverage.py tests/unit/test_plotting_result_matrix.py tests/unit/test_simultaneous_cells.py
+python -m pytest -q tests/unit/test_arm_indexed_cvtmle_method_study.py -k 'study_bands_use_the_draws or tolerance_clears_the_offset or band_critical_values_match or diagonal_covariance_band_fails'
 nox -s docs
 git status --short
 ```
