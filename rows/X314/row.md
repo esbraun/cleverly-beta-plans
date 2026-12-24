@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Implementation on `codex/x314-sparse` @ b8da26d12e79 after clean [plan review](plan-review-2.md)
+status: Implementing the warning on `codex/x314-sparse` @ 3a02210cf23 after the exact-law checks
 owner: Codex X314
-next: Prove the exact-law identities and counterexample before implementing the warning.
+next: Finish the core warning, downstream reasons and focused tests. Recheck the evidence audit against the diff.
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: Prove the exact-law identities and counterexample before implementing the 
 - 2026-12-23: Review of #2380 at e7c5ca3307ca found one major and three minors. Rev 2 preserves warning reasons, specifies the bounded control, corrects a tail bound and adds user guidance.
 - 2026-12-23: Plan rev 2 (#2391, db2688185e5c) passed repeat review. Start on `codex/x314-sparse` @ b8da26d12e79.
 - 2026-12-23: X314 (`codex/x314-sparse` @ b8da26d12e79) and X237 (#1303 @ f2bc91d981e) also share _support.py. First ready lands first under #2375. X314 will preserve the width checks when taking earlier merges.
+- 2026-12-23: All 54 exact-law module tests passed on `codex/x314-sparse` @ 3a02210cf23. The [existing evidence audit](evidence-audit.md) identifies eleven standing studies and excludes both t-reference studies.
