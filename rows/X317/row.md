@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: Declare the measured targets of the structural nested mean rows
-status: GCP tutorial VM launched, awaiting verified output
+status: Verified GCP tutorial and clean implementation reviews, ready for library PR
 owner: Codex X317
-next: Check the final snapshot, semantic and slow refit tests, then verify deletion.
+next: Fetch both repositories, check overlapping changes, open with pr-body.md and watch all checks.
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: Check the final snapshot, semantic and slow refit tests, then verify delet
 - 2026-12-24: All three slots were occupied at the final prelaunch check. No launch or charge. `codex/x317-targets` @ 3562ff265eb remains pinned for tutorial-run.md.
 - 2026-12-24: Ready to execute `codex/x317-targets` @ 6e54ac279c78006c728224a9d65d179e45989fd9 after X321 #1307 b10cc1be853. Only shared change adds sensitivity entries in EXEMPT_STUDIES, preserved unchanged. No launch yet.
 - 2026-12-24: Run x317-tutorial-a launched per tutorial-run.md on `codex/x317-targets` @ 6e54ac279c78. Two hour reservation up to USD 0.26. No study changes. X325 #1308 has no overlapping paths.
+- 2026-12-24: `codex/x317-targets` @ 80dd900923cdad921e7d7e80397b516a34baff5f. Tutorial 9 standard and 1 slow passed, independent output review clean. Verified VM and disk absent, 250 seconds estimated USD 0.009. Ruff and docs impact green.
