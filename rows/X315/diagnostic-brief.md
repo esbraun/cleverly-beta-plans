@@ -1,6 +1,6 @@
 # X315 paired diagnostic runner brief
 
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 PRIORITY: fix study
 
@@ -26,7 +26,7 @@ to the coordinator for the plans log. Use the public library checkout with these
 
 ```bash
 export BRANCH=codex/x315-variance
-export PIN=11729a2a8d056cc18daad3cb9f23375336a16be5
+export PIN=fb2d39d7d9ed0af3a6f9491255360e534cc3929c
 ```
 
 No sparse additions. After the operator procedure's setup, detach at the exact pin.
@@ -34,7 +34,7 @@ Do not pull during the run. The VM has no GitHub write access.
 
 ```bash
 source "$HOME/x315.env"
-git switch --detach "$PIN"
+git switch --detach fb2d39d7d9ed0af3a6f9491255360e534cc3929c
 cat >>"$HOME/x315.env" <<'ENV'
 export PYTHONPATH="$HOME/library/src"
 export O="$HOME/x315-out"
