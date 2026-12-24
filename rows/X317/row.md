@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: Declare the measured targets of the structural nested mean rows
-status: Ready for GCP tutorial execution, waiting on three occupied slots
+status: GCP tutorial handoff after a slot opened
 owner: Codex X317
-next: Verify availability, ownership and shared paths before running tutorial-run.md.
+next: Runner rechecks slots and budget, executes the pinned tutorial, verifies output and deletes its VM.
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: Verify availability, ownership and shared paths before running tutorial-ru
 - 2026-12-24: Library `codex/x317-targets` @ f1c6f3206b6. Claims C1 and docs D1/D2 fixed in ffa3ade96d6, repeat clean. Independent implementation review next. No launch.
 - 2026-12-24: Ready to execute `codex/x317-targets` @ d12d00c83ad668e7263df287b2ceb31d482c0826. I1 and I2 cleared after independent repeats. Docs impact passed. Three slots occupied, no launch or charge. Wait for availability.
 - 2026-12-24: Ready to execute `codex/x317-targets` @ 3562ff265eb54c9348c8a4b3d527fc723dae090c, superseding d12d00c83ad after merging X237 #1303 at 92073d3da04. Preserved width limits and local targets. 144 targeted checks and docs impact passed. No VM launched.
+- 2026-12-24: `codex/x317-targets` @ 3562ff265eb54c9348c8a4b3d527fc723dae090c remains ready. X321 #1307 at 3e210da1897 also touches _support_rows.py. First ready lands first, X317 takes earlier merges before PR. Two running VMs at handoff, no launch yet.
