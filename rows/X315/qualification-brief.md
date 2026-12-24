@@ -25,12 +25,12 @@ the public plans checkpoint branch and detach on the exact object.
 
 ```bash
 export BRANCH=codex/x315-variance
-export PIN=19c1d9c304f22a3e7ec05773b57eb2e6897e7d03
+export PIN=19982e5de591523ffd84f2eece485607602f4b94
 ```
 
 ```bash
 source "$HOME/x315.env"
-git switch --detach 19c1d9c304f22a3e7ec05773b57eb2e6897e7d03
+git switch --detach 19982e5de591523ffd84f2eece485607602f4b94
 git cat-file -e f56f55498c6805867d791183a0fa67329e7fb331^{commit}
 uv sync --locked --python 3.13 --extra dev --extra docs
 cat >>"$HOME/x315.env" <<'ENV'
