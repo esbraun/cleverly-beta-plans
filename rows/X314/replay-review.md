@@ -53,3 +53,12 @@ checks. No run launched here.
    row separately. Preserve ordinary TMLE and constrained wording. Pin
    output on a below-reference witness and a numeric request at the same
    pair, alongside the existing frame checks.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| 1 | 1ec466eee88 protects known evaluation declarations before projection in full fits, held replay and sweeps. Asymmetric fixture includes the admissible control. |
+| 2 | 1fa9771018e separates reference contact and applied limits in warnings, overlap plots, summaries and assessment. Test both treatments at the same numeric pair. |
+
+All seven fixed refit checks passed across f9261d876a1 and f56c5deb370. Ten replay and 36 curve checks passed through 066b8519f64. Reference warnings expected in the 16 estimated cases. No simulations or dispatch.

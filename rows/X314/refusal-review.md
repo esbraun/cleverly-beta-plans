@@ -53,3 +53,12 @@ three bootstrap and three mocked refit checks passed. The confounding grid remai
    and stored seed, plus the trial pair and automatic flag for the sweep. Keep
    standalone retarget metadata unset. Pin a mocked later rejection in each loop
    and assert no median or partial sensitivity output.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| 1 | f9261d876a1 propagates indexed learner failures before any survivor aggregation. Mixed swap and drift and ordinary failure controls. The mocked confounding grid fixture uses an identified parent at f56c5deb370. |
+| 2 | 214b9ff4d7b retains repeat and trial context in all three sensitivity readers. Test later failures including both automatic and matching numeric rules. |
+
+All seven fixed refit checks passed across f9261d876a1 and f56c5deb370. Ten replay and 36 curve checks passed through 066b8519f64. Reference warnings expected in the 16 estimated cases. No simulations or dispatch.
