@@ -1,12 +1,14 @@
 # X315 fresh safety pilot
 
+Rev 2, 2026-12-24
+
 **Sizing only.** One disjoint pilot after [the mechanism reading](diagnostic-reading-review.md).
-[Rev 2 §5](plan.md) governs. Neither this declaration nor the earlier development
+[Rev 3 §5](plan.md) governs. Neither this declaration nor the earlier development
 decision authorizes acceptance. No registered seed, impact probe, replacement
 evidence, support claim, learner decision, comparator or library PR here. All
 twelve owners remain. No calibration or coverage verdict at pilot size.
 
-Plans basis dc2c349c1575. Library references under `tests/studies/` at
+Plans basis c14aef1143b4. Library references under `tests/studies/` at
 fb2d39d7d9ed use `sparse_arm_support.py` (S), its `_laws.py` and `_inputs.json`
 companions and `cluster_mass_concentration_laws.py` (D2). Also read the
 [X313 declaration](../X313/sas/declaration.md) and S at d20a01a1bec for
@@ -272,73 +274,199 @@ at R=16000 the binomial lower tail below 3600 is <1e−70. These favorable
 calculations assume correct execution, no failed fits and nominal coverage
 on required subsets. Replace them with the actual forecast before acceptance.
 
-For the sizing report, use the following conservative sum of miss probabilities
-within laws and product of independent law success bounds. This accounts
-for shared draws without multiplying correlated target successes. Show each
-component, the family and whole-study bounds, observed plug-in and predictive
-values, and sensitivity to pilot uncertainty. Clamp lower bounds at zero.
-No acceptance generation within the pilot.
+### Two forecasts fixed before opening any pilot key
 
-1. Use beta-binomial prediction for counts from k of n pilot observations
-   with Beta(k+.5,n−k+.5) mixing. Forecast guard activation, eligibility,
-   support and changed share directly per planned draw, including actual
-   vetoes. Report conditional waterfall counts. For a required subset
-   integrate over its random count, charging count failure once. Given a
-   qualifying count use the conditional pilot covers with the same Jeffreys
-   update and exact binomial cutoff above. On paired readings instead use
-   the four observed cells plus .5 each as Dirichlet parameters. Forecast
-   both covers and signed discordance jointly by Dirichlet-multinomial
-   prediction. For example draw the total discordances by beta-binomial,
-   then L within discordances and both-cover within concordances by their
-   corresponding independent beta-binomials. Count the union of failures.
-   Use direct summation or bounded numerical integration. If simulated,
-   use independent predictive batches on GCP, fixed 200,000 predictions
-   per law-size and report simultaneous one-sided 99% exact upper miss
-   bounds with Bonferroni over all simulated clauses and grid points.
-   Plan the grid and computational budget before calculating. Unresolved
-   numerical uncertainty at a threshold does not qualify.
-2. Recompute dispersion by target on pilot supported draws. For ratio r
-   with bootstrap SD s at n and projected N, S's normal predictive uses
-   f=s√(n/N), pass Φ((r−.92−2.57583 f)/√(s²+f²)). Integrate over
-   supported counts and charge no duplicate count miss. Check against
-   log-scale and bootstrap tail sensitivity, including finite B. For each
-   control use the actual paired numerator a and denominator b, ratio
-   t=mean(a)/mean(b), SD d of (a−t b)/mean(b), predictive pass
-   Φ((.95−t)/(d√(1/n+1/N))) on its finite pairs. Forecast pair counts
-   including missing intervals. Audit skew, extreme draws and departures
-   from normal prediction. Validate approximations or stop for review
-   when the decision depends on them.
-3. Report fit errors, integrity events and protection misses separately.
-   Deterministic invariants have conditional success one only after code,
-   fixtures and all pilot records check out. Show both failure-free and
-   error-inclusive forecasts. For stochastic hard failures use the
-   per-law event “any version or target fails on this draw” and charge
-   the beta-binomial probability of any occurrence over R, including
-   zero pilot events, with prefix-only risks limited to their actual
-   exposure. Also report (1−p)^R over plausible error rates and the rate
-   exhausting the remaining failure budget. A zero count in 400 alone
-   leaves a one-sided 99% upper rate 1−.01^(1/400)=.01145 and cannot
-   establish negligible risk. Distinguish proved impossible events from
-   unobserved ones. Require reviewed justification for any external
-   held evidence or structural bound used in sizing. Do not silently
-   condition away failures. The same caution applies to unseen paired
-   losses. A forecast may remain infeasible even as R grows.
-4. Tabulate 400-step candidates, starting at 2,000 for 11–14, 6,000
-   for 15 (X313 prefix), 3,600 for 21/22. Include the plan's
-   3,600/6,000 benchmarks and 16,000 illustration. Respect the original
-   scale and ladder planning caps 6,000 and 12,000 within this screen.
-   Screen through 16,000 per changed law (98,400 three-version fits
-   including pilot). Report the least total projected fit time among
-   qualifying vectors, breaking ties by total draws then law-order R,
-   checking smaller rungs. Require ≥.90 per calibration reading, ≥.95
-   across calibration and ≥.90 whole safety including controls and all
-   stops. Keep 16/17 fixed. Show target-centered sizing separately
-   under [the guide](../../guide/studies.md) if the pilot ratio SD
-   approaches half the margin. Flag plug-in pass below .90 for reviewed
-   independent pilot extension and diagnosis. Target-centered planning
-   alone cannot override §5's predictive requirement.
+Calculate both on the **same entire grid**. The correct-method design
+determines size under [guide sizing](../../guide/studies.md#sizing) and
+[rev 3 §5](plan.md). The unrestricted empirical forecast and observed
+fixed-center plug-in are mandatory stress tests. Report all three together,
+including unsuccessful vectors, assumptions, binding clauses and departure
+screens. Never choose between forecasts after seeing their results.
 
-If any forecast is unresolved, no vector qualifies, a control lacks a
+For each calculation sum miss bounds within a law, clamp success below
+at zero, then multiply independent law success bounds. Include all four
+control readings and all execution risks of 11–15 in the calibration
+family, and 16/17 execution in whole safety. Charge a common event only
+once within each law, including a subset missing its required size. Use
+the same arithmetic on smaller rungs. No product over correlated targets.
+Use direct summation or bounded integration, retaining truncation error
+against success. If predictive simulation is needed, predeclare the full
+grid and cost, use 200,000 independent predictions per law-size on GCP
+and simultaneous one-sided 99% exact upper miss bounds with Bonferroni
+over all simulated clauses and grid points. Unresolved numerical
+uncertainty at a threshold does not qualify.
+
+**Common quantities.** Use beta-binomial prediction for a future count
+from k of n observations with Beta(k+.5,n−k+.5) mixing. Forecast guard
+activation, eligibility, support and changed share directly per planned
+draw including vetoes, concordant sparse results and the precise subset
+predicate. Show each intermediate count. Integrate gate misses over
+qualifying random counts and add the count miss. On full supported 21/22
+readings use the actual count and require nonempty sets. Evaluate exact
+binomial cover cutoffs at each count, including counts too small to pass
+even with all covers. For controls a,b are paired numerator and denominator
+in the defined width ratios, t=mean(a)/mean(b), d=SD((a−t b)/mean(b)).
+Use Φ((.95−t)/(d√(1/n+1/N))) on n pilot and N predicted finite pairs,
+integrating finite-pair counts on the actual prefixes. No pairs fails.
+Check paired bootstrap sensitivity, shift, extreme points and skew.
+A degenerate dispersion requires review. No target centering controls.
+
+**Calibration design.** For each target measure bootstrap SD s of the
+ratio in n supported pilot draws and c=s√n. At N qualifying draws write
+f=c/√N. S normal predictive pass for ratio r is
+Φ((r−.92−2.57583 f)/√(s²+f²)). Use observed r and Jeffreys predictive
+conditional cover normally. To decide *once for the family* whether pilot
+precision permits this, repeat the predictive calculation at r=1 and
+.95 coverage, retaining uncertainty (coverage beta shapes .95n+.5,
+.05n+.5), observed dispersion and support. Test these ten calibration
+readings including support alone against .90 each and .95 together on
+the entire grid. If no vector clears both and centering without pilot
+center uncertainty would clear both, use the guide's fallback on **all**
+ten readings. Otherwise keep the original predictive rule. Never trigger
+fallback by a poor observed center, control, sparse support alone or a
+bad whole-study result.
+
+Fallback design uses true ratio 1, Φ(.08√N/c−2.57583) on original
+scale and exact binomial cover pass at .95. Keep count prediction and
+support gate. In either regime also require qualification accounting for
+finite B under the working normal model. Integrate replacing 2.57583 by
+−Φ⁻¹(U), U distributed Beta(10,1991), the lower bracketing order statistic
+for the .005 quantile among 2,000 resamples. Check the .90 dispersion
+benchmark, log scale with separately measured log dispersion and
+log(1/.92), empirical bootstrap tails and c inflated 10%. These are
+approximation checks. If scale or tail modeling changes feasibility,
+resolve the discrepancy under review before committing any R.
+
+**Changed-fit design.** Separately authorized by rev 3, assume probabilities
+(both, L, G, neither)=(.948,.002,.002,.048) conditional on changed
+membership. This joint alternative specifies small symmetric changes.
+Equal .95 coverage alone cannot imply it. Conditional on m, sum two
+exact .95 binomial cover miss tails and the tail of 2L−D>floor(m/200)
+with D~Bin(m,.004), L|D~Bin(D,.5), or compute their exact multinomial
+union. For full supported pairs sum both .95 cover misses. Retain the
+predicted count distributions and both changed minima. Show total
+discordance .002,.004,.008,.016 crossed with net loss 0,.002,.005
+where feasible, assigning (L,G) probabilities (total±loss)/2, both
+.95−total/2, neither .05−total/2. Show also .94 equal marginal cover.
+
+**Execution.** Require complete records, correct code, intervention,
+branch, accounting and replay. A proved program identity holds under
+valid execution. Any observed violation invalidates execution. A random
+sample causing fit failure, degeneracy, nonfinite required output, real
+status or refusal movement, guard protection miss or unexplained numeric
+disagreement is a stochastic stop unless independently proved impossible.
+Every observed stop blocks, including in the pilot. Track the union over
+versions and targets per draw, separately for additional prefix work.
+
+Bound absent arms and single-class outcomes directly. For independent
+rows conditional on v and an independent fold assignment, absence of
+a required category is at most exp(−sum of its row probabilities).
+For 11–16 even deleting a tenth of rows leaves ≥800 high and ≥2400
+low. Each whole training arm-outcome category has expected count ≥300
+(use high for treated and low for controls). Absence of **low treated**
+alone has bound exp(−31.2) even on 14. Do not require every validation
+cell populated. For 17/21 the smallest full arm-outcome expectation
+exceeds 61, for 22 it exceeds 227. Union over required categories
+and actual fits/folds, verify fold sizes and independence on the pinned
+head or recompute. These particular risks together cost <1e−9 per law
+draw. They do not bound separation, optimizer failures, near-boundary
+targeting, leverage degeneracy or numerical status changes.
+
+Use a prospective **conditional** residual-risk assumption p=5×10⁻⁷
+per joint law draw plus the same allowance for each extra prefix draw
+(M1 2,000, clustered derived 6,000, independent forced checks 20 per
+cross-fit law). Charge exposures × p by union bound in addition to
+known risks. This is a design alternative for stable fits, no empirical
+estimate. Motivating mechanisms are nonempty large training arms,
+regularized inherited fits, bounded probabilities, positive bounded
+weights on 22 and the two-way flag veto. Before relying on p require
+reviewed mechanism analysis or comparable held evidence for **each**
+remaining hazard, especially unpenalized separation on 22. Document
+which events are excluded structurally, analytic or held bounds and
+their applicability, and what remains assumed. For a held zero count
+give the exact upper rate and exposure. If credible risk is larger,
+also require qualification at the larger rate. If unresolved, stop.
+Budget headroom does not justify p. Show p=0,10⁻⁸,10⁻⁷,5×10⁻⁷,10⁻⁶,
+10⁻⁵ and 10⁻⁴, the independent (1−p)^R illustration, and solve for
+the largest tolerable common p at each vector by monotone search.
+
+**Empirical sensitivity and mandatory escalation.** Keep all count and
+control predictions. Use observed S predictive centers and uncertainty
+even under fallback, Jeffreys conditional cover for 11–15 and Dirichlet
+four-cell counts plus .5 each for paired cover and loss. Use the joint
+Dirichlet-multinomial union (beta-binomial D, conditional L and concordant
+covers). Charge beta-binomial probability of any stochastic failure
+including zero observed events, separately on applicable prefixes. Also
+show this forecast without the error charge. Zero in 400 has one-sided
+99% upper rate .01145. A low empirical success due solely to uncertainty
+is expected and is not by itself a failed design-power gate.
+
+At the proposed vector compute observed fixed-center pass by clause
+(S reading_plugin ingredients, exact conditional binomial and multinomial
+with pilot proportions, fixed ratio center with measured future f,
+and paired control SD d/√N), retaining count uncertainty. Include the
+combined within-reading miss bound. If any required reading has plug-in
+pass <.90, **require** separate independent precision extension of that
+law and diagnosis before acceptance. Also flag any lower-tail exact
+binomial probability ≤.05 against .95 cover, upper tail ≤.05 against
+.004 total changed discordance, or upper tail ≤.05 for L conditional
+on D at .5. These are unadjusted diagnostic triggers, not verdicts.
+Investigate every flag and every material shortfall versus design,
+including adverse sensitivity where observed total discordance or
+imbalance exceeds the reference. Resolve by reviewed evidence or
+independent extension, otherwise stop. No automatic extension or
+selection of a different vector to avoid a trigger.
+
+### Feasibility fixture and search
+
+Before pilot sign-off, the design test must reproduce the three
+[feasibility counterexamples](pilot-feasibility-review.md) and the
+following **hypothetical**, conditional benchmark. Use 5,200 on 11–14,
+6,000 on 15, 2,000 on 16/17, 16,000 each on 21/22. Suppose 398/400
+supported on each calibration target, c=.90, centers at target,
+400/400 finite control pairs with t=.844 and d=.08, 360/400 fully
+supported per target on 21/22 and 120/400 changed per required subset.
+Use the stated design alternative, including p. The centered predictive
+cannot size this family even as N grows (ratio pass ≤Φ(.08√398/.90)
+per law), hence the at-target fallback.
+
+* Beta-binomial support miss <2.1×10⁻⁷ per calibration target. At
+  N≥4,940 the chance of missing the ratio clause is bounded in the
+  working normal model by P(Bin(2000,.001)≥10) + Φ(3.091−.08√4940/.90)
+  <.0009. The first term is .00004584 or less. Control pair counts
+  below half their prefix have probability <10⁻¹⁰ each and conditional
+  z exceeds 22 above that count.
+* For every N≥3,600 the exact cover miss is <.000402. Indeed a miss
+  fraction ≤.065 passes because the Chernoff upper bound on the
+  lower tail under .08 is ≤.00288. At .05 the
+  upper-tail bound is ≤.000401. Use exp(−N KL(.065 || p)) in each
+  direction. Full supported count below 3,600 costs <10⁻¹⁰ each.
+  Changed count below 3,600 costs .00029509 or less per subset.
+  Check these beta-binomial tails by consecutive mass ratio
+  (R−i)(i+a)/((i+1)(R−i−1+b)) for posterior shapes a,b.
+  Use the .00036 Bernstein bound above for each signed stop.
+* The 26,800 calibration draws plus 8,100 prefix exposures cost
+  <.0175 in combined execution risk. Hence calibration success exceeds
+  1−.0175−10(.0009+.000402+.00000021)−4×10⁻⁹ >.969.
+  Add 36,000 draws, 22 coverage clauses and four changed-count and
+  loss stops. Whole success exceeds .969−.0181−22(.000402)
+  −4(.000296+.00036)−7×10⁻¹⁰ >.939 even by a global union bound.
+  These inequalities establish attainable design power under explicit
+  assumptions. They do not predict the pilot or justify the risk rate.
+
+Tabulate 400-step candidates, starting at 2,000 for 11–14, 6,000
+for 15 (X313 prefix), 3,600 for 21/22. Include the plan's 3,600/6,000
+benchmarks. Respect scale and ladder planning caps 6,000 and 12,000.
+Screen through 16,000 per changed law. Keep 16/17 fixed. Choose the
+least projected fit time among qualifying vectors, breaking ties by total
+draws then law-order R. Prune only dominated cost/success combinations
+preserving both family constraints. Require ≥.90 per calibration reading,
+≥.95 calibration family and ≥.90 whole safety including controls and
+execution simultaneously on the design calculation. Report a complete
+paired comparison of forecasts at the selected and preceding sizes.
+
+
+If any required design calculation or escalation is unresolved, no vector qualifies, a control lacks a
 signal, an integrity stop fires, or projected resources do not fit, halt
 before acceptance. Return the cause and sensitivity to design review.
 A wider grid or additional independent pilot requires a new declaration

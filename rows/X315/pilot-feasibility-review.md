@@ -115,3 +115,15 @@ Require both targets for each control and include all four in joint
 sizing. Do not multiply their marginal powers on shared draws. Verify
 the integrated X313 head before implementation sign-off. No change to a
 law, threshold, witness, registered size or reporting designation.
+
+## Remediation before any pilot draw
+
+| Finding | Revision and disposition |
+| --- | --- |
+| 1. Zero-event prediction dominates every size | [Plan rev 3 §5](plan.md) and [pilot rev 2](safety-pilot.md) distinguish deterministic execution from random failures. Keep the unrestricted forecast as sensitivity. Include analytic risks and a prospective residual rate in design power with explicit prefix costs, sensitivity grid, break-even rates and mandatory justification or stop. |
+| 2. Pilot-center uncertainty prevents calibration sizing | Family-wide centered feasibility test selects the guide fallback before using observed centers for departures. Preserve predictive counts, controls, original-scale dispersion and finite-bootstrap checks. Any required plug-in reading below .90 requires independent extension and diagnosis. |
+| 3. Underresolved changed cover and discordance | Specify the joint correct-method alternative independently in §5. Compute signed and paired risks, retain unrestricted posterior, fixed-center and imbalance screens. Require investigation and resolution or stop. |
+| Joint power and measurement | Rev 2 requires design-test reproduction of all three counterexamples and a conditional feasible benchmark, including controls, execution and 16/17. No acceptance gate, reporting designation, control interpretation or registered R changed. |
+
+These revisions await fresh review. No new pilot, smoke or acceptance keys
+were used. The benchmark assumes a residual risk and does not validate it.
