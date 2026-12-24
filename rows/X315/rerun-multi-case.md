@@ -75,7 +75,7 @@ confounding, about 1.92 SD at historical SD .03720.
 
 Properties target medium minus high ATE except the shared nine-target joint batch.
 Use logistic correct and prior wrong nuisances, oracle Q only where declared.
-Preserve fit_joint defaults including random_state=0 and the actual default band
+Preserve fit_joint defaults including random_state=0 and 10,000 Mammen draws
 despite older configuration prose. No independent multi-arm calibration dispersion
 pilot identified. The historical R=1600 interval [.96812,1.05911] implies c≈1.00
 by log width ×√3200/5.152. This is sensitivity evidence only.
@@ -97,7 +97,7 @@ upper .03122. These scenarios require rechecking on changed widths.
 At these centers the primary and paired block has union lower about .979.
 Across distinct sample streams, multiply this by .99960³, .83309³ less the
 two slope miss allowances within the ladder, .72926, .848978, .99999 and
-.99971 for the band pair. This gives roughly .34 joint lower under the model,
+.99971 for the band pair. This gives roughly .35 joint lower under the model,
 with upper .741 from calibration alone. Legacy false reds are plausible.
 Do not multiply dependent targets or interpret this as a fixed-seed probability.
 
@@ -152,7 +152,7 @@ all controls of its design.
 
 Expected case counts by M and A are (34,68), (118,365), (252,1164), rounded
 independently. Matched controls are (135,69), (524,440), (1276,1555) by
-2 × case band mass × P(A | Y=0,M) × 2000. Even the lowest band has about
+2 × case band mass × P(A given Y=0,M) × 2000. Even the lowest band has about
 102 sets. Models pool slopes across bands. Design I samples independently within
 outcome, centering each curve separately with variance on √2000 scale
 .1²Var(D|1)+.9²Var(D|0)/J. Design II uses known conditional prevalence and the
@@ -236,9 +236,9 @@ initial 3 core-h. [Inventory](run-inventory.md) records .8 core-h budget and
 group including joint multipliers and summaries before placement. Budget each
 phase by count over measured throughput plus setup, snapshots, transfer and
 push. Allow an hour overhead per VM and reforecast at first checkpoint if
->50% late. No reservation or wall-time promise here.
+more than 50% late. No reservation or wall-time promise here.
 
-Use tests/canonical/regenerate.py scratch ~/.cache/cleverly/runs/<slug>/<key>/
+Use tests/canonical/regenerate.py scratch `~/.cache/cleverly/runs/<slug>/<key>/`
 including checkpoints/ with slugs canonical-multi-arm-tmle and
 case-control-known-prevalence. Snapshot and push partials and checkpoint tree
 from a separate worktree to the assigned run branch suffixed -ckpt at least
