@@ -17,3 +17,4 @@ next: Eric chooses what users see on one-sided rules (plan.md, Open choice); ind
 - 2026-12-24: plan rev 4 measures the old label as a warning: marked S5 draws cover 0.872 over 556 draws against 0.95, from selection and not from the small arm. The choice is put to Eric.
 - 2026-12-24: [independent review](independent-review.md) of `e280f271` [checked](independent-review-check.md): no blocker, one major. The one-block count must use the fold-by-stratum weights of a fold-evaluated report. Follower clusters (3) and the one-sided numbers (5) go with it.
 - 2026-12-24: independent answer on the old label as a warning ([question and check](independent-label-question.md)): keep `supported` with a caution; selection explains S5; the caution should also cover a rule that treats no one.
+- 2026-12-24: independent review: 1 major, 3 minor, 1 nit, all fixed on the branch; the caution is drafted there. All S4 and S5 draws still read `supported`.

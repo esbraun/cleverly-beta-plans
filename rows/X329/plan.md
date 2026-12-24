@@ -1,6 +1,6 @@
 # X329 plan: count the followers of a learned rule as one block
 
-Rev 4, 2026-12-24
+Rev 5, 2026-12-24
 
 Code is cited at cleverly-tmle `946392b3`.
 
@@ -40,7 +40,7 @@ At z = 0 the scarce arm of the two labelled draws is the control arm (8 and 17 r
 | S4 stratum 2, marked, limit study | 11 | 1.000 (0.618 to 1.000) | -0.46 |
 | S4 stratum 2, unmarked, larger study | 600 | 0.955 (0.929 to 0.974) | +0.07 |
 
-S4 has too few marked draws to decide: 34 of 38 covered. In S5 the under-coverage is real, and it follows the selection of a one-sided rule, not the small arm:
+S4 has too few marked draws to decide: 34 of 38 covered. In S5 the under-coverage is real. Selection of a one-sided rule explains it; an added effect of the small arm is not excluded:
 
 - **Small arm without selection covers.** The frozen rules on fresh samples cover 0.959 with 1 to 20 treated followers (point 3).
 - **Selection without the small arm does not.** The always-control value reads no treated row. On the same 476 draws it covers 0.805 (0.754 to 0.849), mean z +1.22; on the 1,500 random unmarked ones 0.951.
@@ -55,15 +55,18 @@ So the old label is a real but partial warning with a false reason. A one-sided 
 
 **Open choice (Eric).** What a user sees on these fits: (a) `supported`, with a caution on the estimate that states the true reason, on the draws the old label marked; (b) `experimental` kept, with the true reason, so the study counts and gates its share of such draws; (c) `supported`, and the fact in the docs only (the branch today). Recommended: (a). The method's coverage is validated on average over samples, these draws included, which is what the status certifies, and the reader still learns that this sample is one where the value tends to be off. Section 3 changes with the choice.
 
+**Draft of (a) on the branch.** Two conditions on a learned rule's value, neither of which sets the label. The warning `one_sided_rule` fires where the smallest arm count of the followers is under the floor: 80 and 2 draws of S5, 11 of S4 stratum 2, the draws the old label marked. The note `one_treatment_rule` fires where all followers take one arm: 12 draws of S5 at z = 1, and nearly all of S4 strata 0 and 2. One warning for both was tried and dropped, because it fired on all 4,000 S4 draws, where such a rule is right and coverage is 0.951. A trigger on the share the rule treats has the same fault. On the 46 draws of the two studies whose rule treats no one in S5 the value covers 0.67.
+
 ## 2. The change
 
 On a cross-fitted fit, in `_composition_labelled`, each estimate that is the value of one deterministic regime (`ey_learned_rule`, `ey_optimal_rule`, `ey_known_regime`, `ey_regime`, marginal or in a stratum) is counted on that regime's own followers, as one block. `composition_count` gains `one_block=False`; `_regime_rows` gains an optional regime column; `_own_regime` maps the name to its column. For a complete-data fit this equals `regime_counts(...).label_count` of the same rule declared as a known one.
 
-- **Never tighter on the same rows.** For disjoint blocks with sums $S_a=\sum h^2$, $T_a=\sum h^4$ and counts at least $m$, $(\sum S_a)^2\ge\sum S_a^2\ge m\sum T_a$. So one block over the same rows counts at least the smallest arm.
+- **Weights of the reported estimate** (independent review, finding 1). A fold-evaluated value averages its folds equally, so a follower's weight also divides by the mass of its fold, and stratum. The count reads `_validation_weights`. On a clustered fit it is the smaller of the counts over rows and over clusters (finding 3). Each draw divides by its own intermediate density (finding 2).
+- **Never tighter on the same rows and weights.** The fold weights are an exception: a small stratum with unequal folds that read `supported` before can now be labelled. For disjoint blocks with sums $S_a=\sum h^2$, $T_a=\sum h^4$ and counts at least $m$, $(\sum S_a)^2\ge\sum S_a^2\ge m\sum T_a$. So one block over the same rows counts at least the smallest arm.
 - **Tighter where it was wrong.** Today a fit with `Static(0)` beside the rule reads the rows that follow *any* regime of the fit for every estimate. The value now reads its own followers only.
 - **In-sample fits keep today's by-arm count** and their floor of 160. That floor guards against nuisances that overfit a sparse arm, which a leverage count does not see, and the rule is learned on the same rows. The plan review measured 0.919 (0.877 to 0.950) on 406 in-sample fits that one block would have moved to `supported`.
 - **No follower.** A regime no row follows has count 0 and is labelled, as in `regime_counts`.
-- **Unchanged:** the floors, the label's status and meaning, every contrast, stochastic regimes, policies, tilts, working models, effect modification, `treatment_observation` arm means, arm means at an intermediate level, and draws without a count.
+- **Unchanged:** the floors, the label's status and meaning, every contrast, stochastic regimes (one whose density is 0 or 1 on every row of the sample is counted as the rule it equals there), policies, tilts, working models, effect modification, `treatment_observation` arm means, arm means at an intermediate level, and draws without a count.
 
 Contrasts keep the by-arm count of today. A contrast of a rule with `Static(0)` cancels off the rows the rule treats, so its variance does sit on few rows when the rule treats few. A pilot (known rules treating 1% to 20%, n = 1,000, 600 draws a cell) found coverage 0.932 to 0.953 and SE/SD 0.98 to 1.08 with no trend in that count, so there is no evidence of a defect to fix there. A contrast of two *known* regimes that share rows is labelled at the smaller of their two one-block counts; the learned-rule contrast stays on the more cautious by-arm count.
 
