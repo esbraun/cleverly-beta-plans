@@ -45,3 +45,5 @@ deletes only this run's VM once outputs are safe and verifies disk removal.
 - mypy passed for all 374 source files.
 
 - Targeted pytest including part G, sweep and plot coverage passed all 2,501 cases in 115.51 seconds with 462 warnings.
+
+- python -m tests.prose passed with 25 adjudicated findings and no undecided items. The two entries on edited pages fall outside edited hunks.
