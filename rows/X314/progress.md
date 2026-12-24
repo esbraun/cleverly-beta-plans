@@ -2,9 +2,9 @@
 
 ## Current state
 
-[Plan rev 2](plan.md) awaits repeat review of [all four fixes](plan-review.md). The old 800 draws diagnose a shortfall and cannot count as fresh evidence. Keep the point estimate fixed and check both exact laws before simulation.
+[Plan rev 2](plan.md) at db2688185e5c passed [repeat review](plan-review-2.md). Start implementation with the exact-law tests. Preserve all numerical outputs and add the concentration warning only on eligible routes.
 
-- Branches. Plans claim #2369 merged at 2ddb3b10f0e1. Library baseline `main` @ b8da26d12e79. No library changes yet.
-- Open library PRs, running jobs, scratch and decisions for Eric. None.
-- Compute. GCP only by instruction. The access preview found all three slots occupied. Check again and preview the actual wave before launch.
-- Next step. Review the diff from e7c5ca3307ca against the findings and library b8da26d12e79. Preserve the order in #2375 and the X315 agreement.
+- Library branch `codex/x314-sparse` @ b8da26d12e79, pushed at the baseline. Shared merge order in row.md.
+- No library PR, running job, scratch or open decision for Eric.
+- GCP only for studies and expensive work. Check slots and preview each wave. No study before the exact checks, implementation review and design review.
+- Next step. Implement plan section 4 item 1, then sections 3 and 4 and audit the affected evidence.
