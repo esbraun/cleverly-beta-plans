@@ -1,6 +1,6 @@
 # X326 plan: which levels the plain omitted-variable limits may claim
 
-Rev 4, 2026-12-24
+Rev 5, 2026-12-24
 
 "Plain" means a bound that `bound_features` gives no feature, such as the complete-data ATE. Code is cited at cleverly-tmle
 `856bc1a3`, the reviewed head of X321's branch `claude/project-thread-h6frex`, because this row is implemented after X321 merges.
@@ -202,7 +202,7 @@ fit was measured and that another rests on the rate condition. All say that anot
 
 Tests whose claim changes: `test_omitted_variable_part_g.py::test_the_shipped_bound_prints_no_sentence`; in `test_sensitivity_limit_causes.py`, `test_each_rule_of_a_limit_has_one_row`
 (now: rows of one rule are disjoint on a categorical axis), `test_a_wide_outcome_model_is_named_where_no_row_is_asked` and
-`test_a_narrow_plain_fit_has_no_reading`, which keep their E-value halves, and `:340-348`, which pins every `ovb_limit` row to {.975}. `test_verdict_setting_homes.py` gains a home for each setting of the new rows. Tests that rebuild a range-logit limit read the new
+`test_a_narrow_plain_fit_has_no_reading`, which keep their E-value halves, and `:340-348`, which pins the levels of every `ovb_limit` row ({.95, .975} after PR 1307). `test_verdict_setting_homes.py` gains a home for each setting of the new rows. Tests that rebuild a range-logit limit read the new
 rule: `test_learned_rule_bound_limits.py`, `test_interval_reference.py:381`, `test_omitted_variable_standard_error.py:206` where the estimate is a binary mean, and the design tests that call `end_standard_errors`.
 
 ## 5. Studies
@@ -256,13 +256,15 @@ A primary phase of 4,000 draws reads each end at the default strength under the 
 
 All 210 cells a level pass together with probability at least .987.
 
-These predictions rest on 450 to 750 draws a fit. Before the declaration a pilot of 4,000 draws a fit, on seeds of its own, replaces them, and the design test computes the joint probability of every gate from it. It must be at least .90. **Draws come first:** each fit has its own size, and a
+These predictions rest on 450 to 750 draws a fit. Before the declaration a pilot of 4,000 draws a fit, on seeds of its own, replaces them, and the design test computes the joint probability of every gate from it. It must be at least .90, without the adaptive cells whose shortfall the design review approved (below). Such a cell gets no extra draws for it. **Draws come first:** each fit has its own size, and a
 fit that holds the joint probability down gets more, up to 100,000. A claim is cut only when the pilot puts the *true* coverage of a parametric cell outside the band, by a 99% interval of the predicted coverage that lies wholly below .925 at .95 or below .958 at .975. If neither 100,000 draws nor that
 interval settles a cell, the pilot is extended first. What a cut does, cells and caps together:
 
 - a cross-fitted fit at n = 2,000: the covariates of the two cross-fitted rows are halved to 5 at 2,000 and 10 at 8,000 (cap .0125), and if that is not enough their strength cap is lowered to a strength that was piloted;
 - the in-sample fit at 2,000: the same for its row;
 - a "large" fit: 14 covariates at 8,000 and 7 at 2,000, and the cap of its row is .0245, the largest value of its cells.
+
+Every fit that a cut changes gets its own 4,000-draw pilot, and the design test computes the joint probability again. If two cuts apply to one row, the smaller cap and its covariates hold.
 
 An adaptive cell cuts nothing. If the pilot predicts a shortfall there, by the same 99% interval below .925 or .958, another learner is chosen before the declaration, on its nuisance errors alone. If the shortfall remains, the diagnosis below runs on the pilot's draws and reads the same interval, not the study's band.
 A shortfall there too is an estimator defect and stops the study. Otherwise the cell stays gated, as `guide/studies.md` "Sizing" asks: the design review approves its diagnosis and its owner, and the declaration gives the joint probability with and without such cells. The one without must be at least .90.
@@ -290,8 +292,7 @@ If it lies inside the study's band for every cell, the study stands. If it cross
 
 `ovb-limit-coverage` stands with no probe: its gated statistic, the end plus or minus 1.96 SE, does not move. Its harness changes (section 3, item 4), and a replay of 20 draws a cell must return the committed rows.
 
-If study D registers with a red `.95` cell on a range-logit end (O1 `ey1`, O3 `coin`, O5 `plus1`, or a value of S1 to S7), X321's reading of it stands unless the diagnosis finds this defect: on that cell's own draws, the repaired limit's paired gain in coverage must bring the cell's 99% interval inside
-the band. Only then is that end's fit declared again on fresh seeds in this row, under study D's own gates.
+Study D is done: in cleverly-tmle PR 1307 every one of its gated cells passes, so all 13 `ovb_limit` rows cover .95 and .975. No range-logit end of it is red, and only the probe above can call a rerun.
 
 ## 6. Plots and assessment
 
@@ -327,7 +328,7 @@ No new estimator, engine, target, estimand, result class, support key, note code
 5. Docs review, PR.
 
 **Overlaps.** X325 (`codex/x325-folds`) changes the variance operator of fold-evaluated ends in the same function, `_clamped_limit`, and the same two pages. Whichever lands second merges main and uses X325's
-operator for all three standard errors of the repair. X237 Part B is merged. Study D describes the old rule, so Part A must not land between its shards and its registration.
+operator for all three standard errors of the repair. X237 Part B is merged. Study D describes the old rule, so Part A must not land before PR 1307, which registers it. The line numbers of this plan are those of `856bc1a3`; that PR has moved some of them.
 
 ## 9. Open questions
 
