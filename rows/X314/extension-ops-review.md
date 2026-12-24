@@ -19,3 +19,9 @@ Static review of plans ebc779517d07..ad5135b03564 and library e8935ffeb594. No c
 ### Nit 1
 
 pilot_records.py lines 254–259 require the descriptive_checks key but accept an empty object, as illustrated by test_pilot_records.py line 234. _metrics.py lines 311–315 supply yield, all_calibration and unlabelled_calibration for both laws. Optionally require those three Boolean fields and exercise a missing key in the synthetic fixture. The pinned producer already supplies them and the receipt protects the transferred bytes. No gate, sample size, schedule or declaration changes.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| Nit 1 | Adopted | 0db27622f711 checks all three Boolean fields. Five synthetic checks passed, including missing and integer-valued fields. No scientific or declaration change. |

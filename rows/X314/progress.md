@@ -2,7 +2,8 @@
 
 ## Current state
 
-[Pilot results](pilot-results.md) and [diagnosis](pilot-diagnosis.md) are complete. Verified data-only plans `codex/x314-pilot-ckpt` @ 11b74042d4ff8ff071ec7dd1577ca52632db090d from library `codex/x314-sparse` @ b8036ff0f3dcae1eda6dcb397bad479e3e80191f. No live X314 job, scratch, library PR or open question for Eric. VM and disk absent, transfer and checkpoint worktree removed. Estimated USD 0.0685 before transfer and storage.
+Development extension. Library `codex/x314-harness` @ e8935ffeb594e797dd2a3c1a1ab9a61d0c29073e is pushed. [Design](extension-design-review.md) and [operations](extension-ops-review.md) reviews cleared. Three GCP slots occupied at last check, no reservation. No X314 VM, scratch, library PR or question for Eric.
 
-- Next step. Independently review the [extension](extension.md) before implementing on `codex/x314-harness` @ 42e467df5ab. The 400-draw pilot flags D ATE and W EY1 and ATE for extension. All W fits met the final score test. Analyze all sparse exits, including 108 misses in S, and retain them in the denominators.
-- Registration stays disabled. [Adapter repeat review](adapter-review-2.md) passed. [Draft PR body](pr-body.md) is provisional. Preserve the merge order in row.md and check GCP inventory, budget and previews again. Each extension, registration and run requires prior independent design review. Statistical claims, final docs, type checks, sweep, plot matrix, CI and archival remain open.
+- Dispatch the [mechanical brief](extension-brief.md) with this library pin and its merged plans hash. One VM for three hours, preview again. Check active VMs and existing reservations first. Four smoke and 12,800 new D/W draws only. Save to plans data-only branch codex/x314-extend-ckpt.
+- Keep prior [pilot results](pilot-results.md) unchanged on `codex/x314-pilot-ckpt` @ 11b74042d4ff8ff071ec7dd1577ca52632db090d. Its VM and disk were deleted, estimate USD 0.0685. The frozen pilot library was `codex/x314-sparse` @ b8036ff0f3dc.
+- Read the new block once. Review predictive sizing and diagnose any issues before registration. The registered declaration and runs, evidence, statistical claims, final docs review, CI and archival remain open.
