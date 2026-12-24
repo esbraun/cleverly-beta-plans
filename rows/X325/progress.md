@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Plan rev 2 reviewed clean. Implementation on library b8da26d12e79.
-- Branches: Library `codex/x325-folds` @ b8da26d12e79, `codex/x325-mass` @ b8da26d12e79 and `codex/x325-witness` @ b8da26d12e79. Plans rev 2 on main 8311bdb81972.
+- State: Implementation in progress. Regression tests exposed the baseline errors. The first variance checks passed.
+- Branches: Library `codex/x325-folds` @ 50bbb2fbe24, `codex/x325-mass` @ 51904c03d03 and `codex/x325-witness` @ b5594d7125c.
 - Open PRs: No library PR.
-- Running jobs: None.
+- Running jobs: No X325 VM. Local agents are writing focused unit tests and implementation.
 - Scratch: temporary worktrees audit-6635plans, audit-6635order and audit-6635lib, audit-6635mass and audit-6635witness, dependency directory x325deps.
 - Open decisions: none for Eric.
-- Next step: Implement both guards and the variance rule, add regression tests and docs, then review the integrated diff.
+- Next step: Complete the stopping refusal, mass checks, independent oracles and docs. Integrate on codex/x325-folds and check GCP capacity.
 
 ## Study inventory
 
