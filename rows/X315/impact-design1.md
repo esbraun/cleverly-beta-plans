@@ -39,3 +39,13 @@ archive charges. Measure first-round and sustained rates on the VM.
   at two or four distinct survivors is .5 or .015625. Preserve identified failures.
 - A3 should-fix. variable.py:68–99 omits the folded half of the registered
   joint failure unit. Escalate changed success sets or reconstruct losses.
+
+## Remediation
+
+| Finding | Resolution | Test |
+| --- | --- | --- |
+| A1 | a541dfef8f2 retains the failure bound even with too few survivors. | Common and asymmetric losses including 6,000 projected against 120 allowed. |
+| A2 | bad6035c4df isolates undefined primary endpoints and keeps finite failures. | Sixteen primary checks passed. |
+| A3 | e193409747d escalates changed joint loss sets, carrying the folded portion only on identical IDs. | Twenty-eight checks across A1 and A3 passed. |
+
+All adopted. No change to laws, seeds or acceptance.
