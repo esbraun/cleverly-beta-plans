@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Waiting for one GCP slot with `codex/x314-sparse` @ b8036ff0f3dc. Separate adapters on `codex/x314-harness` @ 9228e567b4f
+status: Waiting for one GCP slot with `codex/x314-sparse` @ b8036ff0f3dc. Separate adapters on `codex/x314-harness` @ 42e467df5ab
 owner: Codex X314
 next: Run the reviewed smoke and pilot when capacity permits. Read results and decide sizes before integrating the registration branch.
 ---
@@ -38,3 +38,5 @@ next: Run the reviewed smoke and pilot when capacity permits. Read results and d
 - 2026-12-24: Run-only runner monitoring capacity under [the brief](pilot-brief.md) at plans b3648179b6e4. No reservation. Separate registration preparation on `codex/x314-harness` @ 4ba220db5b9 keeps the pilot pin unchanged.
 - 2026-12-24: Adapters passed [repeat review](adapter-review-2.md) through 4bfd1be26ce. Pre-registration [PR body](pr-body.md) records affected studies and waivers. Docs at 9228e567b4f. No pilot launch yet.
 - 2026-12-24: X315 (`codex/x315-variance` @ 4acf85dd4e6) shares _arm_leverage.py with X314 (`codex/x314-harness` @ 9228e567b4f). First ready lands first. X315 takes earlier merges and checks pooled weights and labels before PR.
+- 2026-12-24: Integrated X321 (#1307) on `codex/x314-harness` @ 42e467df5ab. No change to the reviewed two-sided pilot. Still waiting for one VM.
+- 2026-12-24: X314 (`codex/x314-harness` @ 42e467df5ab) shares tmle.py, summary vocabulary and inference docs with X325 (#1308 @ 7a1953686b86). Existing first-ready order applies. X314 takes earlier merges and preserves clustered refusals.
