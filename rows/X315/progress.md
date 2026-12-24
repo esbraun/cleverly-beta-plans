@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: GCP x315-pilot-a launched for targeted checks and smoke at `codex/x315-variance` @ c7f6f61e36b.
-- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ 1dae44c60b8. Plans `codex/x315-pilot-launch` @ 1ef1602a9e00.
+- State: GCP x315-pilot-a focused checks running at c7f6f61e36b. Advisory implementation review open at 33ff757d423.
+- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ 33ff757d423. Plans `codex/x315-pilot-smoke` @ 7515b14c7e4e.
 - Open PRs: none for the library.
 - Running jobs: x315-pilot-a launched on GCP, two hours maximum, USD 0.26 reserved, focused checks before smoke.
 - Scratch: x315-pilot-a operator scratch and codex-x315-pilot-ckpt for verified snapshots. Earlier x315-block-a scratch retained after deletion block.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Check tests and smoke, timing, backup and both mains before advancing. No pilot or forecast authority yet.
+- Next step: Preserve test and smoke results before advancing. Correct advisory findings, including asymmetric Wald D1 dimensions, then repeat independently.
 
 ## Diagnostic and shared file log
 
