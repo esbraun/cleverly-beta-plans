@@ -47,6 +47,8 @@ Docs-waiver: docs/user-guide/policies.md: every example there already fits five 
 Docs-waiver: docs/user-guide/survival-fitting.md: no example there cross-fits with few folds
 Docs-waiver: docs/user-guide/survival.md: the drift-corrected estimator is exempt and unchanged
 
+A public `retarget` now refuses nuisances of another fold count, and a repeated `frozen_seeds` entry is refused.
+
 ## Departures to state
 
 - `SurvivalCTMLE` and `SurvivalDRTMLE` still run at two to four folds. They inherit `LTMLE`'s one-split standard error, and no study measured them there. Their labels read experimental, and the page
