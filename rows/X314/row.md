@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: plan rev 11 at `codex/x314-probe-reviews` @ cbc62d028a7b pending diagnostic repeat. No new library candidate yet.
+status: implementing the reviewed complete Q candidate on `codex/x314-segment` from a0e7ec11fe2. Baseline only, not ready for probe.
 hold: no launched run and no cleverly-tmle merge until the treatment step returns ordinary and canonical fits as reliably as the current default and the amended plan is reviewed, see [the third review](independent-plan-review-3.md)
 owner: Codex X314
-next: Review [the amendment](independent-plan-review-3.md), implement only the complete Q proposal, then name the pushed library candidate for the outside reviewer to probe.
+next: Check fixed controls and name the pushed candidate for the outside reviewer to probe. [Review 3](independent-plan-review-3.md) still blocks launch and merge.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: Review [the amendment](independent-plan-review-3.md), implement only the c
 - 2026-12-24: [Third independent review](independent-plan-review-3.md): 2 blockers, 2 majors. The free step cures the displacement on S, but the repair withholds 69 of 200 ordinary fits at n = 2,000 and 44 of 60 canonical fits that the current code returns. Hold kept.
 - 2026-12-24: [Rev 10](plan.md) at `codex/x314-probe-plan` @ 3538a177512b addresses [review 3](independent-plan-review-3.md). Shared work paused. Ordinary and canonical panels first. No launch.
 - 2026-12-24: [Rev 11](plan.md) @ cbc62d028a7b on `codex/x314-probe-reviews` clarifies [old diagnostics](panels-review-10.md). [Numeric review](numerical-review-10.md) clean. No launch.
+- 2026-12-24: [Diagnostic repeat](attribution-review-11.md) clean at 32919362e7a2. Candidate work on `codex/x314-segment` from a0e7ec11fe2. Shared routes paused.
