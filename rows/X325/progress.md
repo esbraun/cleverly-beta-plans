@@ -2,15 +2,16 @@
 
 ## Current state
 
-- State: Plan rev 2 ready for repeat review after resolving the stopping-margin blocker.
-- Branches: Plans `codex/x325-plan-review` @ f24f131697b6, library main b8da26d12e79.
+- State: Plan rev 2 reviewed clean. Implementation on library b8da26d12e79.
+- Branches: Library `codex/x325-folds` @ b8da26d12e79, `codex/x325-mass` @ b8da26d12e79 and `codex/x325-witness` @ b8da26d12e79. Plans rev 2 on main 8311bdb81972.
 - Open PRs: No library PR.
 - Running jobs: None.
-- Scratch: temporary worktrees audit-6635plans, audit-6635order and audit-6635lib, dependency directory x325deps.
+- Scratch: temporary worktrees audit-6635plans, audit-6635order and audit-6635lib, audit-6635mass and audit-6635witness, dependency directory x325deps.
 - Open decisions: none for Eric.
-- Next step: Independently review the change since rev 1 and its remediation table before implementation.
+- Next step: Implement both guards and the variance rule, add regression tests and docs, then review the integrated diff.
 
 ## Study inventory
+
 
 
 At b8da26d12e79, tests/studies/omitted_variable_bound.py:160-199 and
