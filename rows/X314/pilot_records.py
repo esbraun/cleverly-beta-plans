@@ -252,6 +252,9 @@ def extension_fields(result, spec):
     fields(diagnostics, " ".join(paths))
     for path, reading in diagnostics.items():
         fields(reading, "flags legs eligible plugin_lower descriptive_checks")
+        checks = reading["descriptive_checks"]
+        fields(checks, "yield all_calibration unlabelled_calibration")
+        require(all(type(value) is bool for value in checks.values()), "non-boolean descriptive check")
         cell, target, name = path.split("/")
         require(reading["eligible"] == fresh[cell][target]["groups"][name]["share"]["count"]
                 and reading["plugin_lower"] == result["power"]["plugin"]["cells"][path]["pass_lower"],

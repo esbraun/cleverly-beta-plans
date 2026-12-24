@@ -231,7 +231,8 @@ class Checks(unittest.TestCase):
                    fresh_exclusion_in_original_direction=False)
         result["diagnostics"] = {
             f"{cell}/{target}/{group}": dict(
-                flags=[], eligible=6400, plugin_lower=1, descriptive_checks={},
+                flags=[], eligible=6400, plugin_lower=1,
+                descriptive_checks={"yield": True, "all_calibration": False, "unlabelled_calibration": True},
                 legs=dict.fromkeys(("mean", "median", "rms", "coverage"), leg))
             for cell in "DW" for target in ("EY1", "ATE") for group in ("all", "final_unlabelled")}
         result["exit_strata"] = {}
@@ -252,7 +253,8 @@ class Checks(unittest.TestCase):
         files["pilot/summary.json"] = ops.encode(result)
         ops.verify(files, ref, "pilot", True, extension=True)
         for path in ("fresh D ATE", "original L", "pooled W EY1 main_only", "power plugin",
-                     "diagnostics W/ATE/all", "exit_strata original W"):
+                     "diagnostics W/ATE/all", "exit_strata original W",
+                     "diagnostics D/EY1/all descriptive_checks yield"):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 bad = ops.decode(files["pilot/summary.json"])
                 obj = bad
@@ -261,6 +263,10 @@ class Checks(unittest.TestCase):
                     obj = obj[name]
                 del obj[key]
                 ops.extension_fields(bad, ref["pilot"])
+        bad = ops.decode(files["pilot/summary.json"])
+        bad["diagnostics"]["W/ATE/all"]["descriptive_checks"]["all_calibration"] = 0
+        with self.assertRaisesRegex(ValueError, "non-boolean descriptive check"):
+            ops.extension_fields(bad, ref["pilot"])
         item["converged"] = False
         with self.assertRaisesRegex(ValueError, "inconsistent exit strata"):
             ops.extension_fields(result, ref["pilot"])
