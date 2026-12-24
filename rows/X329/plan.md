@@ -1,6 +1,6 @@
 # X329 plan: count the followers of a learned rule as one block
 
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 Code is cited at cleverly-tmle `946392b3`.
 
@@ -17,38 +17,43 @@ Code is cited at cleverly-tmle `946392b3`.
 | count of all followers as one block, smallest over all draws | 82.7 | 206 |
 | share of $\sum h^2$ on the rule's treated rows, mean over labelled draws | 0.94 | 0.029 |
 
-At z = 0 the scarce arm of the two labelled draws is the control arm (12 to 17 rows, 6% of $\sum h^2$).
+At z = 0 the scarce arm of the two labelled draws is the control arm (8 and 17 rows, 6% of $\sum h^2$).
 
 **The label is wrong, not the harness.**
 
 1. The value of a deterministic rule has one clever covariate, $1\{A=d(W)\}h$. The variance sits on the rows that carry $h^2$, whichever arm they took. `regime_counts` already reads a known regime that way ("`ey_regime[r]` reads one arm, the followers of `r`"). The same rule, learned instead of declared, or read at a level of an intermediate, is counted by arm. Two fits with the same weights on the same rows get different labels.
 2. The rule is discontinuous. `composition_count` skips an arm with no row in scope, so a rule that treats 0 rows reads `supported` and one that treats 1 row reads `experimental`. Twelve S5 draws at z = 1 have none and read `supported`.
-3. The reason it prints does not hold. Freezing the fold rules of the 80 labelled draws and refitting them as known rules on 30 fresh samples each gives 2,400 fits at n = 2,000. The 896 fits with 1 to 20 treated followers cover 0.959 (normal reference); with SE/SD 1.025 on the overlapping 861 with 1 to 19. The interval is not short because an arm has few followers.
-4. A harsher pilot, a known rule treating 2% or 4% with a treated residual SD 1, 3 or 10 times the control's (n = 1,000, 500 draws a cell), covers 0.932 to 0.964, SE/SD 0.950 to 1.038, at arm counts of 11 and 23 and one-block counts near 487.
+3. The reason it prints does not hold. Freezing the fold rules of the 80 labelled draws and refitting them as known rules on 30 fresh samples each gives 2,400 fits at n = 2,000. The 896 fits with 1 to 20 treated followers cover 0.959 (normal reference), with SE/SD 1.029. With comparable residual variances in the arms, few followers in one arm do not make the interval short.
+4. A harsher pilot, a known rule treating 2% or 4% with a treated residual SD 1, 3 or 10 times the control's (n = 1,000, 500 draws a cell), covers 0.932 to 0.964, SE/SD 0.950 to 1.038, at arm counts of 11 and 23 and one-block counts near 487. The count reads $h^2$ and not the residuals, so this has a limit: at a ratio of 20 the plan review found 0.848 on the 92 fits with an arm count of at most 10. The known-regime count has the same limit. The review found no cross-fitted fit that a support row covers and that turns `supported` with a short interval.
 
-**What the labelled draws do show.** On their own samples the 80 labelled z = 1 draws cover 0.850 (99% interval 0.721 to 0.936), with SE/SD 1.02 and a bias of +0.85 SD. The lowest tenth of draws by treated followers (at most 59) covers 0.90, and 328 of those 408 carry no label. This is selection, not a short variance: the sample that makes the rule treat few rows also makes the control mean look high. On the same draws the value of `Static(0)`, which reads no treated row, is off by the same amount (mean z 1.12, coverage 0.81 on the 80). Over all draws z = 1 covers 0.953. The interval is a marginal one, and no count of rows measures this. The label catches 80 of the 408 by accident and gives a false reason. The fact is worth telling a user, so section 3 documents it.
+**What the labelled draws do show.** On their own samples the 80 labelled z = 1 draws cover 0.850 (99% interval 0.721 to 0.936), with SE/SD 1.02 and a bias of +0.85 SD. The lowest tenth of draws by treated followers (at most 59) covers 0.90, and 328 of those 408 carry no label. This is selection, not a short variance: the sample that makes the rule treat few rows also makes the control mean look high. On the same draws the value of `Static(0)`, which reads no treated row, is off by the same amount (mean z 1.12, coverage 0.81 on the 80). Over all draws z = 1 covers 0.953. The interval is a marginal one, and no count of rows measures this. The larger sibling study agrees: in the S5 z = 1 cell of `ovb-limit-default-level`, 461 labelled draws report a limit, whose one-sided 95% lower limit covers 0.79 and upper limit 0.996, so the value is overstated there. The label catches 80 of the 408 by accident and gives a false reason. The fact is worth telling a user, so section 3 documents it.
 
 **Scope item 2** (does the S5 row still match what it licenses): yes. After the fix all 8,000 estimates read `supported`, which is the population the registered numbers were computed on.
 **Scope item 3** (count and gate the share instead of stopping): not needed. `check_support` did its job: it caught a wrong label. It stays unchanged.
 
 ## 2. The change
 
-In `_composition_labelled`, each estimate that is the value of one deterministic regime (`ey_learned_rule`, `ey_optimal_rule`, `ey_known_regime`, `ey_regime`, marginal or in a stratum) is counted on that regime's own followers, as one block. `composition_count` gains `one_block=False`; `_regime_rows` gains an optional regime column; `_own_regime` maps the name to its column. For a complete-data fit this equals `regime_counts(...).label_count` of the same rule declared as a known one.
+On a cross-fitted fit, in `_composition_labelled`, each estimate that is the value of one deterministic regime (`ey_learned_rule`, `ey_optimal_rule`, `ey_known_regime`, `ey_regime`, marginal or in a stratum) is counted on that regime's own followers, as one block. `composition_count` gains `one_block=False`; `_regime_rows` gains an optional regime column; `_own_regime` maps the name to its column. For a complete-data fit this equals `regime_counts(...).label_count` of the same rule declared as a known one.
 
 - **Never tighter on the same rows.** For disjoint blocks with sums $S_a=\sum h^2$, $T_a=\sum h^4$ and counts at least $m$, $(\sum S_a)^2\ge\sum S_a^2\ge m\sum T_a$. So one block over the same rows counts at least the smallest arm.
 - **Tighter where it was wrong.** Today a fit with `Static(0)` beside the rule reads the rows that follow *any* regime of the fit for every estimate. The value now reads its own followers only.
+- **In-sample fits keep today's by-arm count** and their floor of 160. That floor guards against nuisances that overfit a sparse arm, which a leverage count does not see, and the rule is learned on the same rows. The plan review measured 0.919 (0.877 to 0.950) on 406 in-sample fits that one block would have moved to `supported`.
 - **No follower.** A regime no row follows has count 0 and is labelled, as in `regime_counts`.
 - **Unchanged:** the floors, the label's status and meaning, every contrast, stochastic regimes, policies, tilts, working models, effect modification, `treatment_observation` arm means, arm means at an intermediate level, and draws without a count.
 
-Contrasts keep the by-arm count of today. A contrast of a rule with `Static(0)` cancels off the rows the rule treats, so its variance does sit on few rows when the rule treats few. A pilot (known rules treating 1% to 20%, n = 1,000, 600 draws a cell) found coverage 0.932 to 0.953 and SE/SD 0.98 to 1.08 with no trend in that count, so there is no evidence of a defect to fix there.
+Contrasts keep the by-arm count of today. A contrast of a rule with `Static(0)` cancels off the rows the rule treats, so its variance does sit on few rows when the rule treats few. A pilot (known rules treating 1% to 20%, n = 1,000, 600 draws a cell) found coverage 0.932 to 0.953 and SE/SD 0.98 to 1.08 with no trend in that count, so there is no evidence of a defect to fix there. A contrast of two *known* regimes that share rows is labelled at the smaller of their two one-block counts; the learned-rule contrast stays on the more cautious by-arm count.
+
+Out of scope: an arm mean at an intermediate level (`ey1`) still takes the smaller of both arms, on the cautious side, while `ey_regime[Static(1)]` there takes its own followers. Roadmap F44(e), which this change edits, records it with the residual-weighted count.
 
 The label text of a one-block count says "rows ..., among those that follow the rule".
 
 ## 3. Documentation
 
-- `docs/technical-reference/inference.md`, "Arm leverage correction": the value of a learned rule, or of a rule at an intermediate level, is counted on all the rows that follow it; contrasts and the rest by arm. No correction is claimed.
-- `docs/technical-reference/method-evidence/learned-rule-ovb-limits.md`: the S5 conditional reading of section 1 (draws whose rule treats few rows cover less, because of selection; the numbers; the marginal coverage), as a diagnostic made after the run. The same sentence, without a gate, in the `limits` of T47.
-- A row in `tests/canonical/recorded-before.md` only if its rule asks for one: no registered number moves.
+- `docs/technical-reference/inference.md`: "Arm leverage correction" and the `sparse_arm_plugin` row of the status table. Cross-fitted regime values count all their followers; in-sample fits, contrasts and the rest count by arm; the count ignores residual variances; no correction is claimed.
+- `docs/user-guide/inference.md` ("Treatment groups with few effective rows") and `docs/roadmap.md` F44(e).
+- `docs/technical-reference/method-evidence/learned-rule-ovb-limits.md`: the S5 conditional reading of section 1, both studies' numbers and its direction, as a diagnostic made after the run. One sentence of it in the `limits` of T47.
+- `docs/technical-reference/method-evidence/ovb-limit-default-level.md`: a Recorded before note (section 5).
+- Text a user sees: `plain_reason`, `reason` and `assessment_note` of the `sparse_arm_plugin` record, and `SPARSE_ARM_UNCORRECTED`, where they say "one treatment arm". Docstrings of `_with_leverage`, `_composition_labelled`, `label_sparse_arms` and `composition_count`.
 
 ## 4. Tests
 
@@ -59,13 +64,24 @@ The label text of a one-block count says "rows ..., among those that follow the 
 | continuity | rules treating 0, 1 and 2 rows get the same label on a fit with many other followers | the empty-arm skip decides |
 | the label still fires | the sparse learned-rule, stratum and intermediate witnesses of `test_arm_leverage_compositions.py` stay labelled; a rule whose followers' weight sits on few rows is labelled | the count is skipped |
 | own followers | with `Static(0)` beside a rule with few followers, the rule's value is labelled and `Static(0)`'s is not | rows of any regime are read |
+| in-sample unchanged | an in-sample learned-rule fit with an arm count under 160 and a block count above it stays labelled | the `cross_fit` condition is dropped |
+| every factor of the block | the parity and hand count with weights, a missing outcome, three arms, strata, the optimal-rule name, and a retarget at the fit's own bounds | a factor is dropped |
+| repeats | the smallest count over draws, and `nan` in one draw labels | `min` drops the `nan` |
 | unchanged | a contrast, a stochastic regime and an intermediate arm mean keep the by-arm count | the block rule leaks |
+
+`test_a_draw_without_a_count_labels_the_report` and `test_a_policy_reads_only_the_arms_it_assigns` stub the old signatures; their stubs change and their mutations stay.
 
 Then the unit files that read these functions, the label of every committed learned-rule study's first draws before and after (a table in `progress.md`; every move explained), and a 4,000-draw S5 label count after the change.
 
 ## 5. Studies
 
-No study reruns. The change moves no estimate, standard error or interval, and no registered verdict reads this label except through `check_support`, whose demand is met again. The acceptance test of the row is a rerun of the S5 cell's label check on all 4,000 property draws.
+No study reruns. The change moves no estimate, standard error or interval.
+
+| study | class | why |
+| --- | --- | --- |
+| `learned-rule-ovb-limits` | stands | it stores no label; `check_support` holds again on all 4,000 S5 property draws, which is this row's acceptance test |
+| `ovb-limit-default-level` | stands, with a `recorded-before.md` row and page note | it stores the status and gates an in-scope share of at least 0.90. The 489 S5 draws with a labelled level were refitted under the change ([default_level_shares.py](evidence/default_level_shares.py)): none stays labelled, and no estimate or standard error moves. Over all 20,000 draws the share in scope rises from 0.968 to 0.990 at z = 1 and from 0.9386 to 0.9388 at z = 0 (refused draws count as out of scope here). In-scope coverage at z = 1 moves by at most 0.004, to 0.942 to 0.952, inside 0.92 to 0.98. No verdict flips |
+| other learned-rule, optimal-rule and regime studies | unaffected | they read no label |
 
 ## 6. Plots, refutations and sensitivity
 
