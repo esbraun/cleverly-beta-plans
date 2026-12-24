@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: 2,375 focused checks passed on GCP. Running sizing smoke on x315-pilot-a at c7f6f61e36b.
-- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ cafc0d32eab. Plans #2474 @ 69785ed23ffd.
+- State: Smoke verified, pilot preflight stopped at cv_equal100/3416 before any draw. VM and disk removed.
+- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ 1148fde3fe4. `codex/x315-pilot-ckpt` @ 04da85b0d689.
 - Open PRs: none for the library.
-- Running jobs: GCP x315-pilot-a, smoke on c7f6f61e36b. Targeted pytest passed. No pilot keys authorized.
-- Scratch: x315-pilot-a operator scratch and codex-x315-pilot-ckpt for verified snapshots. Earlier x315-block-a scratch retained after deletion block.
+- Running jobs: None. x315-pilot-a VM and disk absent, smoke backed up, pilot stopped before any draws.
+- Scratch: Checkpoint branch codex/x315-pilot-ckpt @ 04da85b0d689. Operator cleanup in progress. Prior x315-block-a scratch blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Verify the smoke and timing before pilot. Complete corrections and reviews on the separate advisory branch.
+- Next step: Declare and review deterministic collision handling, preserving smoke exactly. Resolve the separate advisory reviews. No forecast or acceptance.
 
 ## Diagnostic and shared file log
 
