@@ -13,3 +13,4 @@
 
 - x210-check-a checked out the exact pushed commit, clean upstream and LF data. Python 3.13 locked dev and docs sync passed on 8 CPUs.
 - Repository-wide Ruff check and format check passed. No evidence registration or generation.
+- mypy passed. The prose scan reported zero unjudged findings.
