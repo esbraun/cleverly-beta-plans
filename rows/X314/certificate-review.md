@@ -17,3 +17,13 @@ Static review of `24734ad679c..131d5f14775` on `codex/x314-treatment` against [t
 Take stored binary64 columns (1,1,0,0) and (1,1,-δ,δ), with δ the smallest positive subnormal, A=(0,1,0,1), unit weights, n=4, s=.5 and tolerance 1e-10. Construct the last two entries via their integer bits. With denormals treated as zero the second column compares equal to the first and bypasses the span proof. The retained first column gives u=0. The exact scores are (0,δ), and every computed signed margin is .5. The certificate therefore passes. Yet the difference of the columns separates the last two rows and vanishes on the others. The correct full projection has magnitude .5 there and leaves zero signed margins.
 
 Compare original zero, copy and scaling round trips by binary64 bits, canonicalizing signed zeros only. Alternatively refuse subnormal designs by bit inspection when gradual underflow is unavailable, before grouping. Pin the example with a deterministic test that emulates floating equality flushing subnormals and forces exact fallback. Require refusal at design or endpoint, and preserve ordinary signed-zero copies. Review the fix before proceeding.
+
+## Response
+
+| Finding | Disposition |
+| --- | --- |
+| Blocker 1 | Adopted in 331be25b9d0. Compare column and scale round-trip bits modulo signed zero. Guard subnormal mapping and conversion. Pin the four-row separator and refusal. |
+
+Small deterministic fixtures in test_treatment_certificate.py passed 28 before this
+change at 131d5f14775 and 30 after at 331be25b9d0. The separate eight bounded
+qualification fixtures passed at 16c1f4ef688. No replays or simulations.
