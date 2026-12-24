@@ -17,3 +17,13 @@ Static inspection of `codex/x314-treatment` from `18f5153dacd` through `54d66b19
 **T2 major. Outcome failures can be reported as treatment failures.** `estimators/targeting.py:2198–2204,2544–2547,2581–2587`, `estimators/_treatment_transaction.py:62–72,98–104`. At entry the transaction defaults to (9). A failed initial gr1/gr2 evaluation prediction arrives with family but no equation from `estimators/reduced.py:853–854`. A primary outcome prediction failure has no family in the batch record either. Both acquire the treatment label. A failed (8) design construction after qr refit likewise inherits (9), and after (10) it inherits (10). Record family/component at prediction time, map the family on discard, and set the equation before constructing each design. Inject failures before the solver and assert their reported component, equation and stage.
 
 **T3 major. Closing checkpoints report stale outcome scores.** `estimators/targeting.py:3640–3660`, `estimators/_treatment_transaction.py:74–96,118–140`. After a nonidentity closing treatment tilt the checkpoint pairs new g with the preceding outer (8) score and scale and, for bivariate reductions, the old (10) score and scale. A failed subsequent solve exposes those values as last_safe. Even the previous joint objective is absent from this closing snapshot. Recompute the affected diagnostics at the committed pair or explicitly retain and label their earlier vintage alongside current values. Keep the closing decision on its existing ruler. Test a moving closing denominator with unequal residuals followed by a failure and compare the checkpoint to direct sums. The current closing witness leaves g unchanged.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| T1 | fe7f55e9267 uses the production fitting form on each carry. Nonzero logistic and linear qr refit checks exercise both orders. |
+| T2 | 7409961a85d preserves prediction families and sets equation before design construction. Five prediction and three design failures injected. |
+| T3 | 6d5a3e7b3e6 refreshes checkpoint scores, scales and objective at the committed pair. Direct sums check a moving bivariate close followed by outcome failure. The closing ruler stays unchanged. |
+
+At 6d5a3e7b3e6 all 31 transaction and three injected bootstrap checks passed.
