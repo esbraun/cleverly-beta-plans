@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Waiting for one GCP slot with `codex/x314-sparse` @ b8036ff0f3dc. Separate adapters on `codex/x314-harness` @ 9228e567b4f
+status: Waiting for one GCP slot with `codex/x314-sparse` @ b8036ff0f3dc. Separate adapters on `codex/x314-harness` @ 42e467df5ab
 owner: Codex X314
 next: Run the reviewed smoke and pilot when capacity permits. Read results and decide sizes before integrating the registration branch.
 ---
