@@ -17,3 +17,4 @@ next: Google finishes `rows/X310/runner-brief-3.md` (due 2026-12-24); the repeat
 - 2026-12-23: stage 2 runs. Google workers pinned to one CPU each after a thread slowdown in `blip:ad`; no number changes ([progress](progress.md)).
 - 2026-12-23: cloud part of stage 2 read ([reading](readings/stage-2-cloud.md)). `LTMLE`: two folds a K defect, five folds pass. `TMLE` needs its declared second look.
 - 2026-12-23: `TMLE` second look read ([reading](readings/stage-3-tmle.md)). Two folds not shown to cover, five folds pass.
+- 2026-12-24: X316 (`codex/x316-risks` @ b8da26d12e79) will add measured targets in `_support_rows.py`. X237 #1303 @ f2bc91d981e4, X310 @ feec0717c49 and X313 @ 03b22e46480 may land ahead of X316. First ready lands first. X316 takes earlier merges before its PR and checks width, fold and exemption changes. No hold requested.
