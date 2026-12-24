@@ -2,16 +2,15 @@
 
 ## Current state
 
-- State: implementation phase. Code, tests and docs are written. The implementation reviews ([1a](impl-review-1a.md), [1b](impl-review-1b.md), [2](impl-review-2.md), [3](impl-review-3.md), [4](impl-review-4.md)) and the Codex review (`external-review/codex-cross-review/X319-verdict.md`) are fixed ([1](impl-remediation-1.md), [2](impl-remediation-2.md), [3](impl-remediation-3.md)). The study's laws, cells, gates and design test are written, and it has no run.
-- Branches: cleverly-tmle `claude/project-thread-95tudv`, at `d36fd988`, with main merged up to X311 (#1306) and X299 (#1305). The 12,300 affected tests pass. Plans: the same name.
+- State: implementation phase. Code, tests and docs are written. Implementation reviews [1a](impl-review-1a.md) to [5](impl-review-5.md) and the Codex review are fixed. Review 5 also covers the study's declaration. The sizing pilot is [read](sizing/reading.md) and the sizes are set.
+- Branches: cleverly-tmle `claude/project-thread-95tudv`. Plans: the same name.
 - Open PRs: none. The cleverly-tmle PR opens when the study is read and registered. Its body is drafted in [pr-body.md](pr-body.md).
-- Running jobs: the sizing pilot, by [runner brief 0](runner-brief-0.md), once the coordinator starts it. Checkpoints: plans `claude/x319-sizing-ckpt`.
+- Running jobs: none.
 - Open decisions: none that block.
 - Other rows on the same files: X313 changes `inference/influence.py` and `inference/cluster.py` (arm estimates only), X299 and X237 share `estimators/base.py` (see the log of [row.md](row.md)). Whichever lands second merges main.
-- Next step: read the pilot (`sizing/sizing.py read`), set the sizes, review the declaration, and write the runner brief of the study.
+- Next step: the check of review 5's fixes, then the runner brief of the study (115 CPU-hours, by shards).
 - Probes: done. 22 studies move and stand ([reading.csv](probes/reading.csv), rows and notes written by [ledger.py](probes/ledger.py)). The largest median SE shift is 2.4%, no interval is lost and no gate limit is crossed. `few_cluster_point_estimands` is pending a rerun already ([reading](probes/few-cluster-reading.md)).
 - To file at the close: with `targeting_scheme="fold"`, a fold that holds no row of a projection feature raises a raw `LinAlgError` ([review 4](impl-review-4.md), 2).
-- Before the declaration: plan section 5 says that dense widths move by at most 0.2%. Review 3 read 0.47% on `dense100_ltmle` and 0.44% on `dense100_blip`, against the gate of 0.5%. Read both in the pilot.
 
 ## Choices of the implementation
 
@@ -37,6 +36,7 @@ What the plan left open, or what the code does differently from it.
 18. Memory guards count the leverage records. Measured peaks stay below the guards' predictions.
 19. A withheld estimate keeps the status it had in `design_status`, which a contrast of it reads.
 20. The joint reference draws over every fitted coefficient and then selects the tested ones (Codex finding 2).
+21. Silent cells (plan rev 8): a coefficient of a longitudinal working model that only separated or lone silent cells set is withheld (`constant_cells`).
 
 ## Log
 
@@ -54,3 +54,4 @@ One dated entry per step, newest last.
 - 2026-12-24: implementation reviews 1a, 1b, 2 and 3 and the Codex review. Every finding is fixed with a test that fails without the fix. The last ones: the joint test left the untested intercept out of its law and rejected up to 7% at 5%, and an empty arm-by-level cell kept a supported interval. The study is written and the brief of its sizing pilot is ready.
 - 2026-12-24: implementation review 4 checked the fixes and found one minor point, fixed. Main merged; X299's chi-square witness in `test_projection_wald.py` now reads the joint law. `d36fd988` is pinned for the sizing pilot, and 13 of its blocks started from that commit.
 - 2026-12-24: every registered study on the changed path was refitted in pairs at `ecf4ec94` and `f419db36` or `d36fd988`. No rerun is needed. The `recorded-before.md` rows and notes are on the branch.
+- 2026-12-24: the sizing pilot is read. `rows_competing` showed an older gap: a survival working model gave a narrow interval to a coefficient of a cell without an event. The library now withholds it (plan rev 8), and review 5 corrected the rule. The refits of 16 longitudinal studies hold no such cell, so none reruns ([probe](probes/silent_cell_probe.py)). Sizes set, misses 0.076.

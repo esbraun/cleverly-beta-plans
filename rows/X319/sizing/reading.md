@@ -11,7 +11,7 @@ Run by [runner brief 0](../runner-brief-0.md) at cleverly-tmle `d36fd988`: 20,00
 - `rows_hazard` has no such fit: its a V reads 0.977 and 0.945.
 - The point fits withhold this case already (`constant_arm_cell_plugin`). The working models of a longitudinal fit had no such rule. It is a gap of the library, older than this row.
 
-**Decision.** The library withholds the coefficient (cleverly-tmle `6bacaa0d`, plan rev 8, section 2). The law stays, and dropping the fits in the study alone would hide a defect that a user can meet. The study counts such an attempt as `withheld`: 0.05% of the attempts, against the limit of 1%. Refits of pilot replicate 359 at the new code withhold the one coefficient of cause 2 and no other.
+**Decision.** The library withholds the coefficient (cleverly-tmle `6bacaa0d`, revised at `f245d568`, plan rev 8, section 2). The law stays, and dropping the fits in the study alone would hide a defect that a user can meet. The study counts such an attempt as `withheld`: 0.05% of the attempts, against the limit of 1%. Refits of pilot replicate 359 at the new code withhold the one coefficient of cause 2 and no other.
 
 ## The other readings
 
