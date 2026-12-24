@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Waiting for a slot on `codex/x314-harness` @ e8935ffeb594. Sizing implementation on `codex/x314-predictive` @ 3009995923e.
+status: Extension running on `codex/x314-harness` @ e8935ffeb594. Sizing reviewed through `codex/x314-predictive` @ 0dafdaecabe.
 owner: Codex X314
-next: Finish the predictive CLI and review before use. Dispatch the [fixed extension](extension-brief.md) when capacity permits.
+next: Verify smoke and pilot checkpoints on `codex/x314-extend-ckpt`. Resolve the CLI test gap and check primary equivalence before sizing.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: Finish the predictive CLI and review before use. Dispatch the [fixed exten
 - 2026-12-24: Same order with X317 and X325 on support, fold code and docs. [Coordination log](coordination.md).
 - 2026-12-24: Sizing rev 2 answers [three minor findings](sizing-review.md). No changes to binding gates.
 - 2026-12-24: [Sizing repeat](sizing-review-2.md) cleared rev 2. Initial tests and tail calculations pushed through 3009995923e. Extension runner monitoring capacity.
+- 2026-12-24: One Spot VM confirmed at 14:50:40 UTC for x314-ext-a, USD 0.39 reservation. [Forecast review](projection-review.md) found one minor. [Next brief](forecast-brief.md) pending clearance.
