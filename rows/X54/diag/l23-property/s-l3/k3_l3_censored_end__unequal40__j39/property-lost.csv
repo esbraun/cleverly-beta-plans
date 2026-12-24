@@ -1,0 +1,7 @@
+fit,design,sizes,clusters,replicate,error,estimand
+ltmle_cross_fitted_known_identity,k3_l3_censored_end,unequal40,39,482,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known_log,k3_l3_censored_end,unequal40,39,482,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known_logit,k3_l3_censored_end,unequal40,39,482,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated_identity,k3_l3_censored_end,unequal40,39,482,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated_log,k3_l3_censored_end,unequal40,39,482,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated_logit,k3_l3_censored_end,unequal40,39,482,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
