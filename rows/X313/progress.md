@@ -5,11 +5,14 @@
 **State.** Implementation phase. The clustered arm rule of plan section 2 is written, tested and documented, and two implementation reviews are closed. The study `clustered-arm-reference` (plan 5.1)
 passed two design reviews with no blocker ([design-review.md](design-review.md)), all findings fixed, and is ready to run.
 
-**Branches.** cleverly-tmle `claude/project-thread-751ciw` @ d20c8782. It holds X318's branch, merged in. Take in main once X318 (#1300) merges.
+**Branches.** cleverly-tmle `claude/project-thread-751ciw` @ 4a5c1f63. It holds X318's branch, merged in. Take in main once X318 (#1300) merges.
 
 **Open PRs.** None in cleverly-tmle. It opens when the Python studies have passed.
 
 **Running jobs.** `clustered-arm-reference`, on the commit above ([study/brief.md](study/brief.md)): requested from the coordinator on 2026-12-24. Results go to `claude/x313-clustered-arm`, checkpoints to `claude/x313-clustered-arm-ckpt` here.
+
+The first launch (d20c8782) stopped before any fit: the module lacked `PRIMARY_N`, and its configuration used a key the record owns, which would have stopped the run at the manifest, after the last fit. Both are fixed, and
+`declared_run.declared` ran end to end at 40 fits a cell, twice, the second from its checkpoints. Lesson: run the declared driver itself at a small size before a brief is pinned; a smoke of the module's own functions does not reach these.
 
 **Sizing pilot** ([study/sizing.txt](study/sizing.txt)), 20,000 fits a cell. The planned sizes stand: the predictive misses of all gates but the expected red sum to 0.003 against 0.10. The expected red (`below`, `site24` ATT, 0.935)
 passes with probability 0.11.
