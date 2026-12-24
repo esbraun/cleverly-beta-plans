@@ -2,9 +2,9 @@
 order: 193
 priority: S3.2
 title: [Check that the joint band control can distinguish zero gain](scope.md)
-status: S3 implementation in progress, awaiting capacity for GCP checks
+status: S3 implementation and claims reviewed, remediation required
 owner: Codex X210
-next: Finish paired artifact and prose checks, then review the pushed diff and run heavier checks after a slot opens.
+next: Correct the stacked quantile table and join warning. Repeat the affected reviews before the library PR.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Finish paired artifact and prose checks, then review the pushed diff and r
 - 2026-12-23 Review 30a6759e2379 found two more attribution claims. Adopted finding 1 in plan rev 2. The same first-ready order covers tests/unit/test_method_evidence.py. X210 adds a survival check near the joint controls, separate from X318 #1300 (`claude/project-thread-hp3eyb` @ 0c2d8b794b6), X313 and X237. X210 takes earlier merges before PR.
 - 2026-12-23 Independent repeat review cleared finding 1. No new rule, study or rerun. Implementation follows plan 7ee81a72d380.
 - 2026-12-23 Ten targeted checks passed at f3029692767. No changes to the registered predicates. All three shared VM slots occupied. No X210 launch.
+- 2026-12-23 At 2167189dc89 the 13 focused tests, changed-file Ruff and docs impact passed. Statistical review found stale stacked quantile figures. Implementation review found a pandas warning and PR wording nit. GCP shared slots still occupied.
