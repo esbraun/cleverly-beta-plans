@@ -2,9 +2,9 @@
 order: 284
 priority: S3.1
 title: [Verify Riesz sieve growth](scope.md)
-status: S3 EFA-118 implementation, review passed with one test addition
+status: S3 implementation and statistical claims remediation
 owner: Codex X301
-next: Refresh both repos and start the regression tests on codex/x301-growth.
+next: Correct the cumulative product rate, penalty warnings and CV caveat, then repeat independent claims review.
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: Refresh both repos and start the regression tests on codex/x301-growth.
 - 2026-12-23: X301 and X318 (`claude/project-thread-hp3eyb` @ 0c2d8b794b6) touch separate sections of _inference_status.py and inference.md. First ready lands first. X301 will take earlier merges before opening its PR and handle any conflict on its side. No hold requested.
 - 2026-12-23: X301 and X321 (`claude/project-thread-h6frex` @ 3c19a0c6840) touch separate sections of inference.md. First ready lands first. X301 will take earlier merges before opening its PR and handle any conflict on its side. No hold requested.
 - 2026-12-23: Independent review on `codex/x301-plan-review` @ f5f7d4451a57 accepted rev 1. Include the wrapped categorical boundary. No scheduled user sieve appears in registered studies.
+- 2026-12-23: Tests and first docs on `codex/x301-growth` @ 70b69b9b9d3. Claims review `codex/x301-claims` @ e4fc41cc874e found one blocker, one major and one minor. All adopted.

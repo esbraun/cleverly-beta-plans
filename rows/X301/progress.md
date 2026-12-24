@@ -2,10 +2,10 @@
 
 ## Current state
 
-S3 EFA-118 implementation, review passed with one test addition. Independent review on `codex/x301-plan-review` @ f5f7d4451a57 accepted rev 1. Include the wrapped categorical boundary. No scheduled user sieve appears in registered studies.
+S3 implementation and statistical claims remediation. Tests and first docs on `codex/x301-growth` @ 70b69b9b9d3. Claims review `codex/x301-claims` @ e4fc41cc874e found one blocker, one major and one minor. All adopted.
 
-Plans `codex/x301-plan` @ 7ab321dda144 and `codex/x301-plan-review` @ f5f7d4451a57. Library base e4fbbc29054e.
+Library `codex/x301-growth` @ 70b69b9b9d3. Plans `codex/x301-claims` @ e4fc41cc874e.
 
 No open library PR, running studies or pending user decisions.
 
-Refresh both repos and start the regression tests on codex/x301-growth.
+Correct the cumulative product rate, penalty warnings and CV caveat, then repeat independent claims review.
