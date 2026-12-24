@@ -1,0 +1,3 @@
+fit,replicates,cpu_seconds,design,sizes,clusters
+ltmle_in_sample_estimated,8000,930.4920701442461,k3_l3_none_end,unequal40_step,16
+ltmle_in_sample_known,8000,822.3745262796874,k3_l3_none_end,unequal40_step,16
