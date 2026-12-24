@@ -8,6 +8,7 @@ same plans PR.
 
 | date | decision |
 | --- | --- |
+| 2026-12-24 | The next five statistical rows get an independent challenge of the plan before any library code, one review by the row and one independent review at each of the two steps, and repeats only where a fix changes the theory, scope, study or claim ([early challenge](process.md#early-challenge)). The support registry is reorganized once ([X330](../rows/X330/scope.md)), with every label unchanged (Eric, decision card). |
 | 2026-12-22 | CI must stay under 1.5 hours, and its checks must stay meaningful. A PR re-verifies only the studies it changes (Eric, decision card). Heavy checks of the rest run on main, and not more often than a library needs, since it is not an app in production: the full matrix daily, every cell of the largest studies weekly and before a release ([runs on main](process.md#runs-on-main)). |
 | 2026-12-21 | A study reruns only when a change is meant to fix it, or on strong reason to believe its passing result is false ("we dont rerun just if a change might move it"). In doubt, the result stands. A seeding-only change is the usual case of one that stands. Rule: [studies](studies.md#when-a-study-reruns). |
 | 2026-12-21 | Compute: hosted cloud sessions first ("cloud compute > gcp"); when they take too long, the local queue, or Google Spot VMs where local would finish much later. Google is limited to USD 50 a month of real spend, and Eric is asked before any spend over it. Rules: [placement](studies.md#where-a-study-runs), [VM guide](study-vm.md#access-and-cost). |

@@ -28,7 +28,8 @@ do (a blocked paper, an R run, a release tag).
    A docs-only row (its status says `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
    plan and the plan review: the scope is the plan. A docs row that adds code or a study takes the
    full path.
-3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean.
+3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean. A statistical row
+   also passes the [early challenge](#early-challenge) before any library code is written.
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
    remediation**, repeated the same way. Reviews happen on the branch, not on a PR.
 5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
@@ -57,6 +58,53 @@ fixed. A repeat reads only the previous review, its remediation table and the di
 each fix and what the fixes touched, and does not re-review unchanged work. A fix that changed the
 theory, the scope, a study or a statistical claim gets that repeat whatever the severity of its
 finding. It runs in a fresh context, never the one that did the remediation.
+
+A row in the [early challenge](#early-challenge) trial follows the review counts there for its plan and
+implementation reviews only. Study design and statistical-claims reviews keep the rule above.
+
+### Early challenge
+
+Trial for five statistical rows (Eric, 2026-12-24). In the first five rows with an independent review of
+the finished change, all nine majors that its check confirmed were found after the code was written.
+
+**Which rows.** A row is statistical when it adds or changes an estimator, variance, interval,
+critical value, support rule or decision rule, or needs a new study. The trial takes the first five
+whose first plan review starts after this rule merged. Each logs "early challenge trial, row n of 5"
+in its `row.md` when it joins. `grep -rl "early challenge trial, row" rows archive/closed` gives the count.
+A statistical row outside the trial still gets one independent review of its finished change.
+
+**The plan** answers four questions in section 2a ([template](step-prompts.md#1-planning)):
+
+1. **Can it work at all?** The cheapest check that could show that it cannot, with its result. For a
+   repair, compare the gain the target needs with the gain of a version that knows the truth and
+   keeps the same safeguards. Run this before the rest of the plan.
+2. **Which routes reach the code?** Folds, repeats, clusters, weights, refits, stored copies,
+   contrasts, empty cells and unconverged fits, each marked covered (with its test), refused or
+   untouched.
+3. **Which input would break the rule?** The hardest inputs tried, with their numbers.
+4. **What ends the row?** The result that stops it with no change.
+
+| step | when | reviews |
+| --- | --- | --- |
+| plan | before any library code | one by a fresh session of the row, then one independent challenge |
+| finished change | after the code is done, before its study launches | one by a fresh session of the row, then one independent review |
+
+- **Reviewer.** From outside the row, on a different model family when one is available. It forms its
+  findings before it opens the row's reviews, and tries small numerical examples of its own.
+- **Asking.** Set the status to "waiting for independent review" with the commit. The coordinator
+  starts it from [step-prompts.md](step-prompts.md) section 2 or 5; with no coordinator, the row's session does.
+  The report goes in `independent-plan-review.md` or `independent-review.md`.
+- **Checking.** A session that did not write the change checks each finding before anyone acts on it,
+  because the reviewer's own severities run high. Its verdicts go in a `-check.md` file beside the
+  report. The checked severity counts: a confirmed blocker sets a [hold](#holds), and the checking
+  session deletes a hold whose blocker it did not confirm.
+- **Repeats.** Repeat a review when a fix changes the theory, the scope or a study, or changes any
+  estimate, standard error, interval, p-value, label or refusal, and to clear a hold. The repeat
+  reads only the fix. Any other major is closed by a test that fails without the fix, or by the
+  corrected text. A later code change, after the study launched, is a fix in this sense.
+- **Measuring.** The row's log names each major that a check confirmed from the independent review of
+  the finished change. After five rows, the coordinator compares their number with nine and asks Eric
+  whether to keep the challenge.
 
 ### Phase threads
 

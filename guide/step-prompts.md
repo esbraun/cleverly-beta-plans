@@ -110,6 +110,9 @@ a source records as open, is refused explicitly, with the refusal text in the pl
 2. Theory: estimand, identification, influence curve, remainder. Say whether the remainder has the
    linear-remainder form. If it does, name the cases where intervals ship (H1, H2 or a known
    mechanism) and the withholding status elsewhere.
+2a. Early challenge (a statistical row): the four answers of guide/process.md, "Early challenge".
+   Run the check that could show the idea cannot work before you write the rest. If it fails, stop
+   and report that instead of a plan.
 3. Code: files and interfaces, with file:line anchors.
 4. Tests: exact-law witnesses. For each sign, mask, guard or counterfactual block that can vanish
    at the truth, a nonzero witness or a mutation control that fails when it is wrong.
@@ -184,6 +187,9 @@ claim unsupported. Do not edit repository files. Write the review to
 9. Open questions: answer each.
 10. Nuisances: the plan meets the four points of "The nuisance standard" in
    guide/science.md. Name each learner the plan ships or reads, and why the standard allows it.
+11. Early challenge (a statistical row): section 2a answers all four questions. Rerun its
+   feasibility check, look for a route the list leaves out, and try inputs of your own that could
+   break the rule.
 {ROW_CHECKS}
 You may run small checks to settle a claim: under 5 minutes, at most 2 processes, scratch only.
 Give the command and its output for every number you report.
@@ -227,13 +233,15 @@ changed, and the reason for each rejection.
 <output>
 Return at most 15 lines: counts adopted and rejected, each rejection with its reason, and whether
 the plan needs another review. It does when the review had a blocker or major finding, or the
-theory, a study law or the scope changed (guide/process.md, "Repeating a review").
+theory, a study law or the scope changed (guide/process.md, "Repeating a review"). A row in the
+early challenge trial follows the repeat rule of "Early challenge" there instead.
 </output>
 ```
 
 ## 4. Implementation
 
-When: The plan is final. One prompt per stage when the row is large.
+When: The plan is final and, for a row in the early challenge trial, its independent challenge is
+checked and closed. One prompt per stage when the row is large.
 
 ```text
 {PREAMBLE}
@@ -373,7 +381,8 @@ Append to the review file a table: finding id, fixed in commit or rejected, and 
 Return at most 15 lines: counts fixed and rejected, each rejection with its reason, and whether any
 fix touched theory, a study or a statistical claim. The parent runs another review when the review
 had a blocker or major finding, or a fix touched theory, a study or a statistical claim
-(guide/process.md, "Repeating a review").
+(guide/process.md, "Repeating a review"). A row in the early challenge trial follows the repeat rule
+of "Early challenge" there instead.
 </output>
 ```
 
@@ -567,7 +576,8 @@ When: Every study for the row has finished and its results are committed.
 Open the PR only when every item holds:
 1. Every study for the row has run, and its artifacts are committed and pushed. A PR opened earlier
    is closed with a one-line note and reopened once the results are in.
-2. The implementation review is remediated, and any re-review it triggered is done.
+2. The implementation review is remediated, and any re-review it triggered is done. A statistical
+   row's independent review is checked and its findings closed (guide/process.md, "Early challenge").
 3. When the diff adds or changes a statistical claim in theory or method-property docs, those
    claims had their own review. Otherwise this item does
    not apply.
