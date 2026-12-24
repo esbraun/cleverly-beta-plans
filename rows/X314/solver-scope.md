@@ -1,6 +1,6 @@
 # X314 solver correction and evidence scope
 
-Separate prerequisite to the warning, owned by X314. The [hold](row.md) stays.
+Objective correction before [bounded recovery](root-remedy.md), both owned by X314. The [hold](row.md) stays.
 Anchors use library `fc4b3f216c0`, relative to `src/cleverly/` and `tests/studies/`.
 The targeting and mechanism code and registered study sources agree with
 `2239d9229ed`. Keep the warning disabled on both sides of the solver comparison.
@@ -89,7 +89,7 @@ zero. Include mixed zero and nonzero arms and an observation example. Check
 every aggregate and stopping comparison independently. Include previously
 nonfinite comparisons in the changed-path audit below.
 
-A free mechanism alone cannot ensure unchanged stopping. Require identical
+For this objective-only commit a free mechanism alone cannot ensure unchanged stopping. Require identical
 updates through first differing exit, and identical results where all decisions
 agree. Explain every divergence. Resolve demonstrable feasible-root failures,
 stale returned scores or curve discrepancies in X314 before proceeding. A
@@ -99,7 +99,7 @@ On the **same corrected solver** enforce bitwise numerical identity for the
 later warning including refits, variance and bands. Keep the historical pilot
 and extension tied to their original solver.
 
-## Registered evidence decision
+## Registered evidence decision for the objective change
 
 Source classification under [the rerun rule](../../guide/studies.md#when-a-study-reruns)
 and `evidence/registry.py:950–1172`. This supersedes the narrower
@@ -120,7 +120,7 @@ No current registration is a requested fix or has demonstrated invalidation.
 | clustered-unequal-cvtmle, clustered-few-cluster-tmle, few-cluster-floor-tmle, few-cluster-arm-means, few-cluster-point-estimands | DR fits including known, strata and multi-arm, iid and cluster readings from the same fit. Check coverage, refusal, floor and reference decisions (`clustered_unequal_properties.py:248–263`, `clustered_few_cluster_properties.py:229–241`, `few_cluster_floor_tmle.py:541–583`). |
 | small-sample-wald, default-simultaneous-bands, refuter-calibration-point | Include composite, stratified and L fits (`small_sample_wald.py:487–506`), binary and multi-arm band members, D1 and D2 originals and refits. Check scale, membership, misses, configuration uniqueness, p-values and denominators as in the evidence audit. |
 
-**Unaffected numerical evidence.** mar-drtmle and multi-arm-mar-drtmle,
+**Unaffected numerical evidence for objectives alone.** mar-drtmle and multi-arm-mar-drtmle,
 and the randomized missing-outcome portions of mixed studies above, only
 change trace diagnostics. adaptive-iptw, adaptive-iptw-pairing,
 adaptive-iptw-regime-missing-crossfit and adaptive-iptw-repeats consume
@@ -129,6 +129,8 @@ propensity, epsilon and failure, with their own score exit
 (1078–1089 in targeting), survival, comparator-only references, both
 band-t-reference registrations and remaining unrelated registrations bypass
 the change. Keep sparse-arm-support's historical DRTMLE_scale exception.
+
+**Root recovery.** The six MAR and AdaptiveIPTW registrations and randomized missing-outcome components below the objective-only table join provisional stands for this second correction, subject to the [additional audit](root-remedy.md#evidence-affected). A failed solve can change the fitted result itself. Check affected verdicts and eligibility before accepting any standing classification.
 
 **Reassess before sign-off.** Reconcile actual diff and current registry,
 including combinations with the warning. Audit every changed reading against

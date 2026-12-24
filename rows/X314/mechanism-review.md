@@ -72,3 +72,12 @@ solved early exits. This requires explicitly reconciling the plan's free
 path preservation with its feasible-root requirement. Related allclose
 shortcuts occur in iterative.py line 1336 and mechanism.py line 577.
 Keep remediation local unless separately reviewed.
+
+## Remediation plan
+
+| Finding | Decision | Where |
+| --- | --- | --- |
+| M1 | Adopt | Plan §§3–5 and [bounded recovery](root-remedy.md). Check scalar breakpoints and use the integrated clipped score for coupled columns. Fail honestly if no candidate clears the original residual. Pin the plateau witness and its mixed-column counterpart. |
+| M2 | Adopt | Same sections. Verify actual residuals for numerical-zero shortcuts on the bounded entry. Recover with column scaling and original-unit acceptance. Test the unbalanced tiny column and carries. |
+
+Implementation and repeat review remain required. No change to the held status.
