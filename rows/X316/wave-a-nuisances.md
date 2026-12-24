@@ -1,8 +1,11 @@
 # X316 Wave A nuisance arms and diagnostics
+Rev 3, 2026-12-24
 
-Design addendum to [plan rev 2](plan.md) at 2d3e1d1bfac1, §§2–5, and
-[inventory](inventory.md). Original library pins are at d895409fdc6. The revision
-below uses fe4325f3f1d including X237 and supersedes earlier width assumptions.
+Design addendum to [plan](plan.md) §§2–5 and [inventory](inventory.md).
+Use [nuisance evidence](nuisance-revision.md) for roles, controls and disposition,
+[width](width-plan.md) for eligibility and [sizing](sizing-revision.md) for counts.
+Original library pins are at d895409fdc6, width locators at fe4325f3f1d including X237.
+Reconcile with X316 4332c5dfc772 and main 2239d9229ed before use.
 S means tests/studies,
 C means src/cleverly, L means C/longitudinal. Static design only. No declaration,
 run approval, evidence or change to the existing owners.
@@ -31,11 +34,12 @@ One owner and one adaptive study design per line and size gives **16 fit streams
 126 size × arm × level positives per stage** before any additional horizon variants.
 Each arm has 51 at 2,000 and 12 at 16,000. Use separate study IDs and disjoint
 sampling roots for the additions, keeping owner roots and the early-fit exclusion.
-Each gets full primary, calibration, efficiency and control obligations and its own
-pilot. Pair all outputs of a fit and their derived controls through failures.
-Budget eight additional fit streams plus the cost of internal validation and retained
-prediction evaluation. Re-estimate throughput before booking. Recompute program-wide
-sizing and hold a level across dependent arms and rungs under plan §§3, 5.3–5.5.
+Each gets its own pilot and all primary, calibration, efficiency and control instruments.
+Pair outputs and controls through failures. Budget all eight additions including internal
+validation and retained prediction evaluation. Reprice and size A under its fixed share.
+Gate the correct arm on every rung. Publish the additional adaptive performance positives
+as diagnostics. Keep all controls, failure budgets, mandatory width and integrity checks
+required on both arms. Investigate every red under plan §5.5 before disposition.
 No learner-specific support field, success cutoff or exemption. Report the fitted
 choices in limits as study information. Users choose and validate their learners.
 
@@ -169,9 +173,9 @@ No redraw, fallback solver selected by risk or learner-risk verdict.
 
 ## Width eligibility at fe4325f3f1d
 
-**Prerequisite.** Block implementation and reliance on legacy allowances until
-the separate X316 historical width correction has been independently reviewed
-and landed. It owns the S/point_survival_common.py:582–597 CellMeans ambiguity,
+**Prerequisite.** Before adaptive implementation or reliance on legacy allowances,
+complete independent review and resolution of [the historical correction](width-plan.md)
+on the X316 branch. That audit owns the S/point_survival_common.py:582–597 CellMeans ambiguity,
 affected-owner audit, recount and correction of C/_studied_widths.py:188–198
 (all four G14 entries), and the old-label comparison. Its current formula
 mistakes two binary L columns for treatment indicators and gives 23 instead
@@ -229,10 +233,9 @@ Per nuisance arm the in-sample portion is 48 levels at n=2,000 and 9 at
 16,000. Across both arms count 114 in-sample level cells per independent
 phase (228 primary plus calibration cells total) and 12 G17 cells per phase
 with split recorded as inapplicable to width. The adaptive addition alone
-costs 6 in-sample and 2 G17 fits per replicate across sizes. At provisional
-1,600 primary and 4,800 calibration draws it adds 38,400 in-sample and
-12,800 split calls, 364,800 in-sample target-width joins and 76,800 split
-target joins, before pilots and any further variants. Reprice at locked R.
+costs 6 in-sample and 2 G17 fits per replicate across sizes. For primary and calibration
+counts summing to T, add 6T in-sample and 2T split calls, 57T in-sample target-width
+joins and 6T split target joins before pilots and variants. Reprice at locked counts.
 
 ### Decisions and verification
 
@@ -262,8 +265,8 @@ target joins, before pilots and any further variants. Reprice at locked R.
 3. Integrate the full roster into the reviewed width workflow and inventory
    (S/longitudinal_width_counts.py:103–166,469–545,562–617 and
    tests/unit/test_design_width_studies.py:1–9). Record all verdicts.
-   Only passing positive cells of a licensable group can supply new width
-   evidence. Count each phase, size, nuisance arm and target separately.
+   Prove eligibility with passing required sources alone. Never depend on a diagnostic
+   design. Count each phase, size, variant, nuisance arm and target separately.
    Keep lost fits in the denominator as unanswered, with failure IDs.
    Require at least ceil(.995 R) draws with **every** read ratio inside
    or answered. No design for fewer than one effective minority event per
@@ -352,8 +355,10 @@ vectors after fold aggregation, retaining within-fit dependence. For each t ≤ 
 the products of Q[t,k] RMSE with g, each retention through t, raw cumulative d
 and bounded cumulative d RMSE against true d. Also use RMSE of 1−d/estimated
 bounded d and the signed integral of that factor times Q error. Scale products
-by sqrt(n) alongside unscaled values. These are diagnostics, no exact remainder
-claim. Apply actual resolved bounds to each raw prefix independently
+by sqrt(n) alongside unscaled values. For the [diagnostic reading](nuisance-revision.md)
+restore each measure's mass and account for the final fit and remaining terms.
+Initial predictions alone cannot bound final drift. Apply actual resolved bounds
+to each raw prefix independently
 (L/sequential.py:520–540). Keep zero raw denominators visible, never invert
 them or silently drop mass. Report raw and bounded tails, hit mass, targeting
 changes, warnings and failures by arm, fold, node and horizon.
@@ -374,7 +379,7 @@ Tabulate each node, arm, plan, ESS, unseen and constant training mass, fallback
 frequency and held-out errors on those strata. Preserve all histories in exact
 risk even when a held-out sample has none.
 
-Require design integrity, estimator calibration and controls on both rungs.
+Require design integrity, baseline estimator calibration and controls on both rungs.
 Sparse cells motivate diagnostics and the second rung. They never authorize
 discarding a draw, changing the key, reducing a gate or certifying a learner.
 Mutate weight omission, wrong class order, carried event timing, repeated g,
