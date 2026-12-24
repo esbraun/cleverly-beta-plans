@@ -6,6 +6,6 @@
 - Branches: `codex/x299-wald` @ 06d43aef940, `codex/x299-results-ckpt` @ aedd5fb45f13.
 - Open PRs: None.
 - Running jobs: None.
-- Scratch: local ~/x299-transfer and ~/x299-results pending cleanup.
+- Scratch: local X299 transfer and test dependency folders. Automatic policy denied cleanup. Checkpoint worktree removed.
 - Open decisions: none.
 - Next step: Refresh both repositories, confirm ownership and shared-file order, then open the library PR.
