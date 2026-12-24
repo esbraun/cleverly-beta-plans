@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: [Plan rev 2](plan.md) ready for independent repeat review against cleverly-tmle `main` @ b8da26d12e79
+status: Implementation on `codex/x314-sparse` @ b8da26d12e79 after clean [plan review](plan-review-2.md)
 owner: Codex X314
-next: Check the four remediations against revision 1 before implementation.
+next: Prove the exact-law identities and counterexample before implementing the warning.
 ---
 
 ## Log
@@ -21,3 +21,5 @@ next: Check the four remediations against revision 1 before implementation.
 - 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
 - 2026-12-24: X325 (fold variance and known ATT mass at b8da26d12e79) may overlap X314 on inference docs. First ready lands first within existing dependencies. X325 takes earlier merges and checks the affected routes before PR. No hold requested.
 - 2026-12-23: Review of #2380 at e7c5ca3307ca found one major and three minors. Rev 2 preserves warning reasons, specifies the bounded control, corrects a tail bound and adds user guidance.
+- 2026-12-23: Plan rev 2 (#2391, db2688185e5c) passed repeat review. Start on `codex/x314-sparse` @ b8da26d12e79.
+- 2026-12-23: X314 (`codex/x314-sparse` @ b8da26d12e79) and X237 (#1303 @ f2bc91d981e) also share _support.py. First ready lands first under #2375. X314 will preserve the width checks when taking earlier merges.
