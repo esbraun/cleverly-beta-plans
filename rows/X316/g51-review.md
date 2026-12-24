@@ -14,3 +14,9 @@ Reviewed `b8da26d12e79..fb69bdf6f524` against plan revision 2 at `2d3e1d1bfac1`,
 ## Finding
 
 **Blocker 1.** `docs/examples/discharge-to-readmission.ipynb:588–596` still promises valid intervals when treatment and censoring models are correct and the wrong event model ranks patients correctly. That ranking does not prevent fitted mechanism errors from splitting true level sets or eliminate the bounding remainder. The next line links to the heading removed by this diff. This is the sole remaining old anchor found in the sibling search. Qualify the neighboring ordinary interval statement as well, since correct mechanisms alone do not justify its standard error under hazard misspecification. Replace the ranking guarantee with a conditional description of the correction and link to `../user-guide/survival-fitting.md#when-a-survival-model-is-wrong`. Check the notebook prose and target before proceeding.
+
+## Remediation
+
+| Finding | Fixed in library commit | Reason and verification |
+| --- | --- | --- |
+| Blocker 1 | `9c5b9cd11804e99434a8da2ec7d2a375c5ed17f8` | The discharge tutorial now qualifies the ordinary standard error and explains why mechanism errors and limited weights can leave bias despite drift correction. It links to the revised survival guide. A focused Python check failed both old claims and the stale anchor before the edit and passed afterward. Both survival guide links resolve. Comparing parsed notebook JSON after excluding only the source of the `estimate-reading` Markdown cell confirmed identical code, outputs and metadata. `git diff --check` passed and a docs search found no remaining old anchor. This changes statistical prose only and requires fresh review. |
