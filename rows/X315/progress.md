@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: 3,600 pilot draws verified. Forecast authorized on x315-pilot-b at f56f55498c6. No acceptance.
-- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-pilot-ckpt` @ 497a294dbd3a. `codex/x315-impact` @ bad6035c4df.
+- State: Verified [pilot reading](pilot-reading.md) and [forecast](sizing/forecast.json). Law 22 requires an independent precision extension. Acceptance held.
+- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-pilot-ckpt` @ 83d6c18c0e22. `codex/x315-impact` @ bad6035c4df. Plans `codex/x315-forecast` @ bd63147d1fcb.
 - Open PRs: none for the library.
-- Running jobs: x315-pilot-b forecast and verification after verified pilot. No acceptance or advisory work running.
-- Scratch: x315-pilot-b operator scratch and checkpoint worktree. Prior x315-block-a cleanup blocked.
+- Running jobs: None. x315-pilot-b VM and disk verified absent. Forecast backed up, no acceptance authority.
+- Scratch: Operator cleaning x315-pilot-b and checkpoint worktree. First diagnostic x315-block-a operator deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Verify and back up the full forecast, preserve any escalations, review both sizing reports independently and confirm worker cleanup.
+- Next step: Diagnose adverse imbalance and calibration sensitivities, declare and independently review follow-up. No registered or acceptance draws.
 
 ## Diagnostic and shared file log
 
