@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Refuse a derived estimate of a clustered fit that gets no cluster codes](scope.md)
-status: S2 fix, plan approved, implementation waits for X318 #1300
+status: S2 fix, implementing on `codex/x323-cluster` @ f24f89524055
 owner: Codex X323
-next: After #1300 lands fetch both repos, verify ownership and overlapping PRs, then implement [plan.md](plan.md) rev 2.
+next: Verify unchanged valid calls and add the regression tests and missing-code check from rev 2.
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: After #1300 lands fetch both repos, verify ownership and overlapping PRs, 
 - 2026-12-23: Fresh repeat review `codex/x323-handoff` @ 2faa23cc2518 cleared F1 without further findings. Plan 7e13a8d22350 approved. X318 first in inference/results.py.
 - 2026-12-23: X323 and X288 (#1296, `codex/x288-family` @ 55c38b040a59) share docs/technical-reference/inference.md in separate sections. X323 follows X318 #1300 and can land before X288 while #1296 is under repair. If X288 lands first, X323 builds on it. Preserve both the missing-code rule and the simultaneous-band text. X323 leaves _support_rows.py untouched.
 - 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
+- 2026-12-23: X318 #1300 merged at f24f89524055. X301 #1301 (`codex/x301-growth` @ 25ac957524f) goes first on its Riesz lines in docs/technical-reference/inference.md. X323 edits a separate section, preserves those lines and takes the merged page before opening its PR.
