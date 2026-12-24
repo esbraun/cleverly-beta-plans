@@ -148,7 +148,7 @@ fixed vectors with extension counts. Never infer p from p_max.
 ### Analytic design fixture only
 
 Use the [pilot hypothetical fixture](safety-pilot.md) unchanged except
-for 6000 on each calibration law, stressed dispersion .975 on every
+for 6000 on each calibration law, input c = .975/1.10 and therefore stressed dispersion .975 on every
 reading and p = 10⁻⁶. Keep the fixture's 398/400 support, controls,
 360/400 full and 120/400 changed on laws 21/22 at R=16000 each.
 This checks the arithmetic independently of the actual search.
