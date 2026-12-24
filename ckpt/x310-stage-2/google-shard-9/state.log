@@ -1,0 +1,20 @@
+2026-12-23T20:12:02Z setup ok 0.2.11 1.9.1 1.2.10
+2026-12-23T20:12:02Z draw start
+2026-12-23T20:12:17Z pinned workers 8
+2026-12-23T20:42:23Z snap m01 files=6
+2026-12-23T21:12:29Z snap m02 files=15
+2026-12-23T21:42:34Z snap m03 files=25
+2026-12-23T22:12:40Z snap m04 files=33
+2026-12-23T22:42:45Z snap m05 files=41
+2026-12-23T23:12:51Z snap m06 files=42
+2026-12-23T23:42:56Z snap m07 files=50
+2026-12-24T00:13:02Z snap m08 files=57
+2026-12-24T00:43:08Z snap m09 files=65
+2026-12-24T01:13:14Z snap m10 files=73
+2026-12-24T01:43:19Z snap m11 files=81
+2026-12-24T02:13:25Z snap m12 files=89
+2026-12-24T02:43:30Z snap m13 files=97
+2026-12-24T03:13:36Z snap m14 files=105
+2026-12-24T03:43:41Z snap m15 files=113
+2026-12-24T04:13:43Z snap m16 files=122
+2026-12-24T04:18:54Z draw exit rc=0
