@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review of plan rev 9 at `codex/x314-route-reviews` @ bfadaa06f411 with [frozen acceptance](frozen-acceptance.md).
-hold: no launched run, the three traces included, and no cleverly-tmle merge until the bound-active targeting fix is chosen and the amended plan reviewed, see [the second review](independent-plan-review-2.md) and [the traces](frozen-traces.md)
+status: independent review of plan rev 9 done, 2 blockers. Plan amendment needed.
+hold: no launched run and no cleverly-tmle merge until the treatment step returns ordinary and canonical fits as reliably as the current default and the amended plan is reviewed, see [the third review](independent-plan-review-3.md)
 owner: Codex X314
-next: Review [rev 9](plan.md), [shared routes](route-audit.md), [prior responses](independent-plan-review-2.md) and unchanged frozen checks. No launch under hold.
+next: Answer [the third review](independent-plan-review-3.md), findings 1 to 4, before more work on shared routes. Name the pushed library commit in the status for the reviewer to probe.
 ---
 
 ## Log
@@ -29,3 +29,4 @@ next: Review [rev 9](plan.md), [shared routes](route-audit.md), [prior responses
 - 2026-12-24: Pause shared work at `codex/x314-treatment` @ a0e7ec11fe2 for outside findings in #2608. [DR entry](dr-entry-review-2.md) and [transaction](missing-transaction-review-2.md) repeats clean. Preserve the reviewer log position below. No launch.
 - 2026-12-24: X314 and X330 share `_support_rows.py`. Before X330 branches, a ready X314 may land first. Once X330 starts the split, X330 lands first. The later change builds on the merged registry and preserves earlier labels. X314 historical edits at `codex/x314-sparse` @ b8036ff0f3dc are not ready.
 - 2026-12-24: [DR entry](dr-entry-review.md) and [transaction](missing-transaction-review.md) remedies on `codex/x314-treatment` @ 224c545c57c. Outside hold unchanged.
+- 2026-12-24: [Third independent review](independent-plan-review-3.md): 2 blockers, 2 majors. The free step cures the displacement on S, but the repair withholds 69 of 200 ordinary fits at n = 2,000 and 44 of 60 canonical fits that the current code returns. Hold kept.
