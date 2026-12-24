@@ -2,9 +2,12 @@
 order: 282
 priority: S2
 title: [Scan intercepts once per Wald test](scope.md)
-status: S2 EFA-116 fix queued
-owner: none
-next: Trace tuple reads.
+status: S2 EFA-116 waiting for one GCP slot
+owner: Codex X299
+next: Check capacity and release the reviewed runner brief when a slot opens.
 ---
 
 ## Log
+- 2026-12-23 Codex X299 claimed EFA-116 for planning against library 8eb4dc1501c8.
+- 2026-12-23 [Plan](plan.md) 2b450b1ff229 cleared [review](plan-review.md) 8e5a4b4a68ce. X299 and X313 share estimators/base.py in separate methods. Target X299 first while X313 studies run. The later branch takes the first merge before opening its PR and verifies both edits.
+- 2026-12-23 `codex/x299-wald` @ 06d43aef940 passed 12 focused tests and [implementation review](implementation-review.md). Both scan cases failed on the parent. [Replay](runner-brief.md) at `codex/x299-replay` @ bdf25056d71a cleared [repeat review](design-review-2.md). All three slots occupied. No launch.

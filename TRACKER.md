@@ -30,7 +30,7 @@ file the table names.
 The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/023255edcaa11f8acd65132bd2d1354fea97a3d9/external-review/external-follow-up-audit-findings.md)
 has 126 confirmed findings. Each has one row whose `scope.md` gives its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
-Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
+Independent rows can proceed in parallel.
 
 S1 rows come first, then S2, then the S3 and S4 rows outside a batch, then the batches of
 [handoffs/batches.md](handoffs/batches.md) in letter order. `python tools/tracker.py --free` applies

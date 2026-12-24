@@ -2,11 +2,20 @@
 order: 298
 priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
-status: S3, found by X151-F18 step 7; owns the 0.2.12 exception
-owner: none
-next: Derive a degrees-of-freedom rule that is continuous at the count floor.
+status: S3, implementation phase, on X318's branch until X318 merges; owns the 0.2.12 exception and the held rerun of few_cluster_point_estimands
+owner: Claude thread "Implement narrower few-cluster intervals [X313]"
+next: Run of clustered-arm-reference (plan 5.1), reviewed and queued, then 5.2 and 5.3.
 ---
 
 ## Log
 
 - 2026-12-22: opened from X151-F18 step 7, with Eric's exception for 0.2.12.
+- 2026-12-23: took over the held rerun of `few_cluster_point_estimands` from X151 (`rerun-fcpe/`). Its ledger owner in cleverly-tmle is `X313-few-cluster-width`.
+- 2026-12-23: Claimed for the plan phase.
+- 2026-12-23: Plan phase finished after four reviews (rev 5). Released for the implementation phase.
+- 2026-12-23: Claimed for the implementation phase.
+- 2026-12-24: The rule is implemented and reviewed on `claude/project-thread-751ciw`. The study of plan 5.1 is sized, passed two design reviews and is queued.
+- 2026-12-23 X299 and X313 share estimators/base.py in separate methods. Target X299 first while X313 studies run. The later branch takes the first merge before opening its PR and verifies both edits.
+- 2026-12-23: X301 and X313 (`claude/project-thread-751ciw` @ 4a5c1f63a4a) touch separate sections of _inference_status.py and inference.md. First ready lands first. X301 will take earlier merges before opening its PR and handle any conflict on its side. No hold requested.
+- 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
+- 2026-12-23: The same first-ready order covers tests/unit/test_method_evidence.py. X210 adds a survival check near the joint controls, separate from X318 #1300 (`claude/project-thread-hp3eyb` @ 0c2d8b794b6), X313 and X237. X210 takes earlier merges before PR.

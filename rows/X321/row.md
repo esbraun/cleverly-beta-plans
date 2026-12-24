@@ -2,9 +2,9 @@
 order: 269.5
 priority: S1
 title: [Bind the sensitivity limits of the bounds and the E-value to the measured confidence level and model width](scope.md)
-status: S1 fix, plan rev 3 reviewed, ready to implement
-owner: Claude thread "Plan fix for audit follow-up [X321]"
-next: Implement step 1 of [plan.md](plan.md) section 8. The handoff is [progress.md](progress.md). Study D (about 40 CPU-hours, cloud) decides the default level.
+status: S1 fix, code reviewed, study D declared and ready to run
+owner: Claude thread "Implement sensitivity limit levels [X321]"
+next: Run the two shards of study D ([brief](study/brief.md), about 5.5 hours each on 4 cores), then follow [progress.md](progress.md). X322 merges first.
 ---
 
 ## Log
@@ -14,3 +14,7 @@ next: Implement step 1 of [plan.md](plan.md) section 8. The handoff is [progress
 - 2026-12-23: Claimed for the plan phase by Claude thread "Plan fix for audit follow-up [X321]", which starts when a cloud session frees up.
 - 2026-12-23: Plan review 1 ([plan-review.md](plan-review.md)): 1 blocker and 5 majors, all fixed in plan rev 2. X326 opened for the level of the plain bound.
 - 2026-12-23: Plan review 2 ([plan-review-2.md](plan-review-2.md)): no blocker or major, 8 minors fixed in plan rev 3. The plan phase is done.
+- 2026-12-23: Claimed for the implementation phase by Claude thread "Implement sensitivity limit levels [X321]", on cleverly-tmle branch `claude/project-thread-h6frex`.
+- 2026-12-23: Code implemented and reviewed twice. Study D declared at cleverly-tmle `3c19a0c6` and its design review closed.
+- 2026-12-23: X301 and X321 (`claude/project-thread-h6frex` @ 3c19a0c6840) touch separate sections of inference.md. First ready lands first. X301 will take earlier merges before opening its PR and handle any conflict on its side. No hold requested.
+- 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.

@@ -1,0 +1,15 @@
+site24 (0, 1.3) 2304 bias 0.0005 sd 0.0705 rmsSE/sd 0.862 base/sd 0.725 cov 0.915 miss lo/hi 0.042 0.043 centred cov 0.914 med df 5.1
+site24 (1.3, 2) 1908 bias 0.0020 sd 0.0730 rmsSE/sd 1.143 base/sd 0.898 cov 0.967 miss lo/hi 0.017 0.016 centred cov 0.968 med df 3.3
+site24 (0, 2) 4212 bias 0.0012 sd 0.0717 rmsSE/sd 1.004 base/sd 0.811 cov 0.939 miss lo/hi 0.031 0.031 centred cov 0.938 med df 4.0
+site24 (2, 3) 2076 bias 0.0019 sd 0.0720 rmsSE/sd 1.126 base/sd 0.914 cov 0.969 miss lo/hi 0.013 0.018 centred cov 0.969 med df 4.6
+site24 (3, 99) 5647 bias 0.0004 sd 0.0610 rmsSE/sd 1.032 base/sd 0.950 cov 0.970 miss lo/hi 0.014 0.015 centred cov 0.970 med df 8.0
+siteu (0, 1.3) 1686 bias 0.0049 sd 0.0824 rmsSE/sd 0.861 base/sd 0.696 cov 0.926 miss lo/hi 0.035 0.039 centred cov 0.925 med df 3.2
+siteu (1.3, 2) 2282 bias -0.0006 sd 0.0860 rmsSE/sd 1.084 base/sd 0.835 cov 0.972 miss lo/hi 0.013 0.015 centred cov 0.972 med df 2.7
+siteu (0, 2) 3968 bias 0.0017 sd 0.0845 rmsSE/sd 0.999 base/sd 0.781 cov 0.953 miss lo/hi 0.022 0.025 centred cov 0.952 med df 2.9
+siteu (2, 3) 2436 bias 0.0081 sd 0.0886 rmsSE/sd 1.051 base/sd 0.851 cov 0.963 miss lo/hi 0.016 0.021 centred cov 0.963 med df 3.8
+siteu (3, 99) 5596 bias 0.0051 sd 0.0838 rmsSE/sd 0.884 base/sd 0.809 cov 0.935 miss lo/hi 0.026 0.040 centred cov 0.934 med df 9.2
+site (0, 1.3) 442 bias -0.0018 sd 0.0452 rmsSE/sd 0.960 base/sd 0.753 cov 0.968 miss lo/hi 0.009 0.023 centred cov 0.964 med df 2.4
+site (1.3, 2) 615 bias 0.0020 sd 0.0463 rmsSE/sd 1.235 base/sd 0.928 cov 0.987 miss lo/hi 0.005 0.008 centred cov 0.987 med df 2.4
+site (0, 2) 1057 bias 0.0005 sd 0.0458 rmsSE/sd 1.130 base/sd 0.861 cov 0.979 miss lo/hi 0.007 0.014 centred cov 0.979 med df 2.4
+site (2, 3) 757 bias 0.0038 sd 0.0519 rmsSE/sd 1.084 base/sd 0.861 cov 0.956 miss lo/hi 0.017 0.026 centred cov 0.955 med df 3.5
+site (3, 99) 2186 bias 0.0008 sd 0.0479 rmsSE/sd 0.872 base/sd 0.798 cov 0.935 miss lo/hi 0.030 0.035 centred cov 0.932 med df 10.4

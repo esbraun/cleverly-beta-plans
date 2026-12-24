@@ -1,4 +1,0 @@
-binary (1.0, 0.1) T=0.246 se_ratio=0.988 df median 23 q95 39 accel +0.018 | wald 9327/10000=0.9327 low 0.0444 high 0.0229 | skewt 9493/10000=0.9493 low 0.0341 high 0.0166
-binary (1.0, 4.9) T=0.341 se_ratio=0.983 df median 34 q95 73 accel +0.025 | wald 9378/10000=0.9378 low 0.0460 high 0.0162 | skewt 9494/10000=0.9494 low 0.0394 high 0.0112
-binary (0.5, 0.25) T=0.258 se_ratio=0.989 df median 29 q95 46 accel +0.016 | wald 9374/10000=0.9374 low 0.0390 high 0.0236 | skewt 9517/10000=0.9517 low 0.0300 high 0.0183
-binary (0.5, 4.75) T=0.368 se_ratio=0.988 df median 40 q95 85 accel +0.023 | wald 9413/10000=0.9413 low 0.0412 high 0.0175 | skewt 9522/10000=0.9522 low 0.0355 high 0.0123
