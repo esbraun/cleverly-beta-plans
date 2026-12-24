@@ -13,3 +13,9 @@ Validate first_400_step separately as null or a plain integer in range(800, 2000
 ### Scope and evidence
 
 Reviewed only the summary remediation in 7299b7892778..518b0c8f169d. Compared metrics.py:151-274,329-411 and sizing.py:35-49,85-231,263 onward with the verifier. Both targets, nine groups, arm keys, empty, constant and unresolved scales, W without widths or coverage, Dnegative, DA, sparse diagnostics and the 21 cells per projection otherwise match. The synthetic nested test passed all 11 omission cases. Separate synthetic checks accepted all ten cell shapes at both smoke and pilot sizes. No cloud calls, fits, study runs or draws.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| 1 | Adopted | 98e9318ffde0 verifies a null or in-grid integer for first_400_step. Four offline tests pass, including all 49 allowed numbers and rejection of wrong types and off-grid numbers. No scientific design change. |
