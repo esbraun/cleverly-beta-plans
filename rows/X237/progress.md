@@ -2,16 +2,16 @@
 
 ## Current state
 
-2026-12-23. **State:** Part A of [plan.md](plan.md) rev 6 (point TMLE) is coded, reviewed twice and once more after
+2026-12-24. **State:** Part A of [plan.md](plan.md) rev 6 (point TMLE) is coded, reviewed twice and once more after
 registration, and its study passed. It merged into cleverly-tmle main on 2026-12-23 as #1280, inside batch PR #1285
 (`6a08da3d`).
-Part B (longitudinal in-sample fits, and events in point fits) is coded. Its count over registered cells is done, its study of events is registered, and its main study is running.
+Part B (longitudinal in-sample fits, and events in point fits) is coded. Its count, both studies, registration and final review are done. It is in [PR #1303](https://github.com/esbraun/cleverly-tmle/pull/1303), waiting on CI.
 
 - **Branches:** Part B's is below. Part A's are all merged and need no keeping.
 - **Added by the batch to Part A:** `in-sample-design-width` has eight clause-binding witnesses, which the property
   differential needs of a registered study (Part B's study needs its own), and the `T21` shift docs name the width limit.
-- **Open PRs:** none.
-- **Running jobs:** the Part B main study, below.
+- **Open PRs:** cleverly-tmle #1303. After it merges, delete the run branches `claude/project-thread-iwnu3o` and `claude/project-thread-8ynomf`.
+- **Running jobs:** none.
 - **Open decisions:** none. Eric chose on 2026-12-23 that events count in point and longitudinal fits. He chose .02 on 2026-12-22, and the constants are `DESIGN_WIDTH_LIMIT` and `CLUSTER_WIDTH_CAP`
   in `src/cleverly/_support_rows.py`.
 - **Part B, coded and reviewed twice:** [plan-b.md](plan-b.md) rev 7 on cleverly-tmle `claude/project-thread-2p7gdd`, in the
@@ -21,15 +21,17 @@ Part B (longitudinal in-sample fits, and events in point fits) is coded. Its cou
   - **Study pilot** ([brief](pilot-b-brief.md)): done, 4,000 draws a design. Every design at a limit passes with room. Two controls
     were not narrow enough, were widened (below) and have their own 4,000 draws.
   - **Design review** ([report](design-review-b1.md)): 1 blocker and 3 should-fix, all fixed. [Review 2](design-review-b2.md): queue as is.
-  - **Study run:** [brief](run-brief-b.md), started 2026-12-23 15:43 UTC at `04bc4e2e` on `claude/project-thread-iwnu3o` (both
-    repos, checkpoints in `ckpt/x237b/`). The [page draft](evidence-page-b-draft.md) waits for its numbers. At registration `clause-binding-reasons.csv`
-    needs two `implied by: every completed fit` rows (review 2, N6).
+  - **Study run:** [brief](run-brief-b.md), run at `04bc4e2e` in 38,193 s. All 93 gated cells and 3 primary tests are green. At
+    the limits SE ratios are .973 to 1.003 and coverage .944 to .951. Against the twins the loss is at most 2.1%, joint 99% bound 3.7%.
+  - **Final review** of registration, pages and the merge of main: 4 majors, all wording, and 6 minors, fixed. The fast tier
+    checks this study on 47 of 139 cells (`VERIFICATION_BUDGETS`), because the whole takes about 20 minutes of a CI unit.
+  - **For the next long run:** the push timeout of about 50 s in `wait_run` is too short for a checkpoint of 190 MB.
   - **Decided by Eric** (2026-12-23): events count in point fits too. The point branch is coded (`events` and `arm_events` in `_candidates`), and
     its study is `in-sample-design-width-events` (plan section 11), run at `f264877c`, all 16 gated cells and 3 primary tests green,
     and registered on the branch. SE ratios at the limit .976 to 1.004. No registered point cell has moved.
     [Implementation review](impl-review-events.md) and [design review](design-review-events.md): all fixed. The run has a [brief](run-brief-events.md).
   - **Then** register the main study as the study of events was (page, grid row, `evidence.md`, `index.md`, `inference.md`, clause bindings,
-    both audit screens). [PR text](pr-body-b-draft.md). Then the study page and grids, the tutorials whose labels move, the docs review and the PR.
+    both audit screens). All done (2026-12-24).
   - **Differences from the plan** are [below](#part-b-differences-from-the-plan).
 - **Study result, Part A:** run finished 2026-12-23 03:31 UTC at `d80d4309`. 73 of 73 gated cells and 3 of 3 primary tests
   pass, with no failed fit. SE ratios at the limits .976 to 1.010, coverage .945 to .957.
