@@ -4,11 +4,11 @@ PRIORITY: fix study. Run-only. Do not change code, seeds, thresholds, tests or o
 change a result. Report to the X313 row thread, or to the coordinator if that thread is closed, once: when the
 run is done or blocked.
 
-**What:** one declared run of `tests/canonical/clustered_arm_reference/regenerate.py`: 470,000 kept fits of the shipped
-`StructuralNestedMean` in 11 cells, and 12,000 fits of the primary phase. Python only: no R, no Docker, no
+**What:** one declared run of `tests/canonical/clustered_arm_reference/regenerate.py`: 444,000 kept fits of the shipped
+`TMLE` in 9 cells (4,000 of them `DRTMLE`), and 16,000 fits of the primary phase. Python only: no R, no Docker, no
 Google VM and no local machine.
 
-**Placement:** one Claude Cloud runner with 4 cores. A fit takes 0.09 to 0.14 CPU-seconds here, so the run is 12 to 18 CPU-hours: **4 to 5 hours
+**Placement:** one Claude Cloud runner with 4 cores. A fit takes 0.03 to 0.09 CPU-seconds here (`DRTMLE` 0.35), so the run is about 8 CPU-hours: **2 to 3 hours
 of wall time on 4 cores**, plus about 30 minutes of setup and pushing. If the rate at the first checkpoint puts the finish more than 50% later,
 say so to the row thread and carry on.
 
@@ -23,7 +23,7 @@ export PACKS=$CKPT/rows/X313/study/checkpoints
 ENV
 source ~/x313.env
 cd $TMLE && git fetch origin claude/project-thread-751ciw
-git checkout -B claude/x313-clustered-arm b19edeba0a148320f9668ca875c38f24ce3ebf23
+git checkout -B claude/x313-clustered-arm d20c878277e1ba63e0ad3e5d5a8c79d6d9e89f81
 git push -u origin claude/x313-clustered-arm
 git sparse-checkout list 2>/dev/null   # if it prints folders: git sparse-checkout add 'tests/canonical/clustered_arm_reference/**'
 uv sync --extra dev          # can take 15 minutes
@@ -34,7 +34,7 @@ Start every later command block with `source ~/x313.env`. Then check, in `$TMLE`
 
 - `git status --short` is empty, and `git rev-parse HEAD @{u}` prints the commit above twice;
 - `.venv/bin/python -c "import cleverly; print(cleverly.__file__)"` prints a path in `$TMLE/src`;
-- `.venv/bin/python -m pytest -q tests/unit/test_clustered_arm_reference_design.py` passes (34 tests);
+- `.venv/bin/python -m pytest -q tests/unit/test_clustered_arm_reference_design.py` passes (67 tests);
 - `$CKPT/rows/X313/study/ckpt.py` exists (if `$CKPT` is a lean checkout, `git -C $CKPT sparse-checkout add 'rows/X313/**'`).
 
 ## Run
@@ -57,8 +57,8 @@ python3 tools/wait_run.py --pid $(cat ~/x313.pid) --log $LOG --done-file $DONE \
   --checkpoint-cmd "python3 $CKPT/rows/X313/study/ckpt.py pack $PACKS && cd $CKPT && git add -f --sparse rows/X313/study/checkpoints && (git diff --cached --quiet || git commit -qm 'X313 clustered-arm checkpoint') && git push -q -u origin claude/x313-clustered-arm-ckpt"
 ```
 
-If the long timeout is refused, use `--max-minutes 9 --checkpoint-every 10` with timeout `600000`. About 482,000 checkpoint files
-are expected, and all packs together are about 100 MB. Never commit anything in `$TMLE` while the run is
+If the long timeout is refused, use `--max-minutes 9 --checkpoint-every 10` with timeout `600000`. About 460,000 checkpoint files
+are expected (10 to 15 minutes of tables follow the last one, at up to 6 GB of memory, with no change in the count), and all packs together are about 150 MB. Never commit anything in `$TMLE` while the run is
 going: the run key hashes the tree.
 
 ## Resume

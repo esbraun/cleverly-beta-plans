@@ -64,7 +64,7 @@ for cell in study.CELLS.values():
         point, wide, own = ratio(g["estimate"].to_numpy(), g["std_error"].to_numpy(), size)
         lo, hi = np.log(study.SE_RATIO_BAND)
         out = {"coverage_low": tail(trials, hit.sum(), attempts, study.COVERAGE_LOW, "low"),
-               "coverage_high": tail(trials, hit.sum(), attempts, study.COVERAGE_HIGH, "high"),
+               "coverage_high": tail(size, hit.sum(), kept, study.COVERAGE_HIGH, "high"),
                "se_ratio": normal(point, own, wide, lo, hi)}
         text = f"cov {hit.sum() / attempts:.4f} SE/SD {np.exp(point):.3f}"
         if cell.by_cluster:

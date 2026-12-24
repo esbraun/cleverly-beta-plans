@@ -24,7 +24,9 @@ def names(dest):
 def pack(dest):
     dest.mkdir(parents=True, exist_ok=True)
     held = names(dest)
-    fresh = [p for p in RUNS.rglob("*") if p.is_file() and p.name != "_lock" and not p.name.endswith((".tmp", ".started"))]
+    # The driver's tables of all rows (`.rows-*`, `.columns-*`) are large and can be rebuilt.
+    spooled = lambda p: any(part.startswith((".rows-", ".columns-")) for part in p.relative_to(RUNS).parts)
+    fresh = [p for p in RUNS.rglob("*") if p.is_file() and not spooled(p) and p.name != "_lock" and not p.name.endswith((".tmp", ".started"))]
     # A checkpoint never changes; the few other files of the scratch may, so each pack takes them again.
     fresh = sorted(p for p in fresh if not p.name.endswith(".pkl.gz") or p.name.split(".")[0] not in held)
     checkpoints = [p.name.split(".")[0] for p in fresh if p.name.endswith(".pkl.gz")]
