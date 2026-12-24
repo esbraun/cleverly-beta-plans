@@ -44,3 +44,4 @@ next: Recheck overlap, capacity and budget. Dispatch the [extension brief](exten
 - 2026-12-24: All 19 driver and design tests passed. Smoke files on `codex/x314-pilot-ckpt` @ cdf106bfe2de. The 4,000-draw pilot started at 13:40:43 UTC.
 - 2026-12-24: All 4,024 files verified on `codex/x314-pilot-ckpt` @ 11b74042d4ff. VM and disk gone. Estimated USD 0.0685. Pilot requires D and W extension. Preserve all exits.
 - 2026-12-24: Extension implementation and operations cleared for D and W only. Three slots occupied at last check, no reservation. The three-hour preview estimated USD 0.39.
+- 2026-12-24: Predeclared [predictive sizing](sizing.md) before examining extension outcomes. A run-only agent monitors capacity for the brief at 966146db7188. No launch yet.
