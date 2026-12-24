@@ -14,25 +14,26 @@ confirm shared budget and slot per operator. Never change the cap. The
 coordinator must fetch both repos, confirm source applicability and ownership,
 clear intersections and approve the pin before launch. No concurrent X315
 compute assignment. The [certificate](certificate-brief.md) is separate and
-requires a reviewed lock even after a successful qualification. Report launch and stop immediately. Delete promptly after backup.
+requires a reviewed lock even after a successful qualification. Report each launch and each stop when it happens. Delete promptly after backup.
 
 ## Worker checkout
 
-Use the operator procedure with these values, retrying an interrupted
+Use the operator procedure with these values and substitute --python 3.13.18
+for --python 3.13 in its uv sync command to match the exact archived patch, retrying an interrupted
 transport on the same worker with HTTP/1.1 if needed. Use the merged brief commit for the checkpoint base. No sparse additions
 to the library. Require the pilot commit in history. For the archive use
 the public plans checkpoint branch and detach on the exact object.
 
 ```bash
 export BRANCH=codex/x315-variance
-export PIN=19c1d9c304f22a3e7ec05773b57eb2e6897e7d03
+export PIN=19982e5de591523ffd84f2eece485607602f4b94
 ```
 
 ```bash
 source "$HOME/x315.env"
-git switch --detach 19c1d9c304f22a3e7ec05773b57eb2e6897e7d03
+git switch --detach 19982e5de591523ffd84f2eece485607602f4b94
 git cat-file -e f56f55498c6805867d791183a0fa67329e7fb331^{commit}
-uv sync --locked --python 3.13 --extra dev --extra docs
+uv sync --locked --python 3.13.18 --extra dev --extra docs
 cat >>"$HOME/x315.env" <<'ENV'
 export PYTHONPATH="$HOME/library/src"
 export O="$HOME/x315-qualification"
@@ -68,6 +69,7 @@ if ! test -f "$O/qualification.json"; then
   python -m "$MODULE" --archive "$A" --output "$O/qualification.json"
 fi
 python -m "$MODULE" --archive "$A" --output "$O/qualification.json" --verify-only
+sha256sum "$O/qualification.json"
 test -z "$(git -C "$HOME/checkpoints" status --porcelain)"
 test -z "$(git status --porcelain)"
 SH
@@ -98,6 +100,8 @@ published qualification.json with the guide's immutable upload and
 operator verification steps. Stage only the finished file, never pending
 writes or logs. Report if no output exists. Require byte-identical
 verification, original digests and no change to either checkout.
+Use the whole-file sha256sum for LOCK verification, separately from
+the printed payload digest. Report payload.qualification.status.
 Retain all flags, even infeasible or unresolved, unchanged. Preserve
 an error for diagnosis. No rerun on a discrepancy or failed check.
 

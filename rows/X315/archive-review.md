@@ -22,6 +22,6 @@ event, audit binding and both ONCE registrations match the declared design.
 
 | Finding | Resolution |
 |---|---|
-| Major. test_x315_certify.py:10–20,35–54,99–136 stubs success throughout threshold and renewal tests. test_x315_certify_math.py:29–41 only checks a saturated aggregate miss. An endpoint substitution or omitted component might survive. | Pending direct sums for real success including negative design terms, a nonsaturated component failure and a positive clearance witness failing only at the predictive intersection. |
+| Major. test_x315_certify.py:10–20,35–54,99–136 stubs success throughout threshold and renewal tests. test_x315_certify_math.py:29–41 only checks a saturated aggregate miss. An endpoint substitution or omitted component might survive. | 19982e5de59 adds direct sums including negative design terms, nonsaturated component failure and a positive clearance witness failing only at the predictive intersection. Synthetic gates and perfect component evidence isolate count uncertainty in joint fixtures. All seven added cases and Ruff passed. |
 
 No clearance until independent repeat and study design review.
