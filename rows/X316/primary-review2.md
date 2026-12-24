@@ -12,3 +12,12 @@ Needs another review — X316 pilot handling of the shared extractor. Primary fi
 ## Finding
 
 1. **Major** — `tests/studies/curve_levels_pilot.py:145–146,182–184` and `tests/unit/test_curve_levels_pilot.py:92–95` (same issue as the X316 pilot review). A returned zero SE now raises InvalidInterval, which bypasses collect's ValueError handler. The outer replication harness records plain exception text. With one such failure among successes, _vectors then calls json.loads on that text instead of a serialized failed row. Conversely a wrong target still enters the loss ledger through ValueError. Catch curves.InvalidInterval specifically at extraction, propagate structural errors, and use that numerical exception in the injected recovery fixture. Pin a separate fatal structural ValueError. Check preservation of the failed ID, warnings and diagnostics through _invalid and _vectors before closing this finding.
+
+## Remediation for repeat review
+
+| Finding | Library commit | Change and synthetic checks |
+| --- | --- | --- |
+| 1, shared with pilot finding 1 | `9c06254e86d` | The pilot catches InvalidInterval alone at extraction. Structural errors remain fatal. The mixed fixture checks the failed draw ID, clocks, warnings and diagnostics after decoding the serialized loss. An unexpected plain driver failure stops with its original context. |
+| Related pilot diagnostics | `9f69648c777` | Completed fits retain the full diagnostic roster even on extraction loss. A mutation removes those diagnostics and must fail. |
+
+Ruff formatting and lint checked both pilot files. No changes to the primary, properties or seeds. No Python execution, tests, workers, fits or runs. Independent review pending.
