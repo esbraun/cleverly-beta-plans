@@ -1,7 +1,9 @@
 # X314. Guarded DR-TMLE with missing data
 Rev 2, 2026-12-24
 
-Remedy for [B1](route-audit.md). Static analysis at library
+**Paused under [review 3](independent-plan-review-3.md).** Measure the proposed odds and displacement vetoes and review them again before any extension. Do not ship these rules or resume work on this route until cleared.
+
+Proposed remedy for [B1](route-audit.md). Static analysis at library
 `066b8519f64`. Paths below start in `src/cleverly/` unless indicated.
 The [hold](row.md) applies. No new composition, free tilt, count warning,
 theorem or conditional coverage claim.
