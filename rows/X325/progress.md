@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: X237 integrated into `codex/x325-folds` @ c6f0795668ec. Waiting for one of three GCP slots.
+- State: Running GCP checks on `codex/x325-folds` @ c6f0795668ec after clean reviews.
 - Branches: Library `codex/x325-folds` @ c6f0795668ec contains `codex/x325-mass` @ a6b0e2e27f3, `codex/x325-witness` @ af6d23d5c1b and `codex/x325-ratio` @ abcecf83054b.
 - Open PRs: No library PR.
-- Running jobs: No X325 VM. Capacity polling only. Five finished worktrees removed.
+- Running jobs: One x325-checks-a VM, [commands](checks.md), started 04:24 Pacific for up to one hour. Checkpoints to codex/x325-checks.
 - Scratch: temporary worktrees audit-6635plans and audit-6635lib, dependency directory x325deps and cache x325massruff.
 - Open decisions: none for Eric.
-- Next step: Check capacity and both repos, preview and run [targeted verification](checks.md) at c6f0795668ec. Finalize the PR body and repeat docs impact.
+- Next step: Collect each check on the plans checks branch. Verify X321 #1307 and take any earlier merge, recheck touched paths and delete the VM and disk.
 
 ## Study inventory
 
