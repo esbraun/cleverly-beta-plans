@@ -101,12 +101,12 @@ plans checkout. In PowerShell, preview first. Add `--launch` only for an assigne
 run. Replace the example label, shard count, time and index with the brief's values.
 
 ```powershell
-python tools/study_vm.py row42-a --shards 4 --hours 10
-python tools/study_vm.py row42-a --shards 4 --hours 10 --launch
+python tools/study_vm.py x42-a --shards 4 --hours 10
+python tools/study_vm.py x42-a --shards 4 --hours 10 --launch
 $path = if ($env:TMLE_VM_SETTINGS) { $env:TMLE_VM_SETTINGS } else { "$HOME/.config/tmle-studies/settings.json" }
 $c = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
 $flags = @("--configuration=$($c.configuration)", "--project=$($c.project)")
-$vm = "study-row42-a-s1-of-4"
+$vm = "study-x42-a-s1-of-4"
 gcloud @flags storage cat "$($c.artifacts)/$vm/ready.txt"
 gcloud @flags compute ssh $vm --zone=$($c.zone) --tunnel-through-iap
 ```

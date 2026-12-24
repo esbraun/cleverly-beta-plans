@@ -1,26 +1,50 @@
-# X316 paired width census · PRIORITY: fix study · draft mechanics only
+# X316 paired width census · PRIORITY: fix study
 
-**No transfer, reservation, run or approval.** This is a supplement to
-[smoke](width-smoke.md), [design](width-design.md) and [width plan](width-plan.md)
-at plans `d088daa93bf8`. The following fields must be filled and reviewed
-before the coordinator can assign a separate census.
+**For independent review. No launch authority here.** Require clean review
+of this brief and the design, explicit coordinator go and assigned plans
+main SHA, and fresh checks below. Historical §4 only under rev 3. Read
+[design](width-design.md), [width plan](width-plan.md), [smoke](width-smoke.md),
+[measurements](smoke-readout.md) and [independent acceptance](smoke-evidence-review.md)
+at plans `6a4c0aec720a` including readout `577bf83f1135`. The accepted two IDs lost the scored visit-three
+support label on head. That observation decides neither the 1,600-ID gate
+nor any change in deployment. No repeat of the 94 passed checks or smoke.
 
-| Outstanding | Required before assignment |
-| --- | --- |
-| Smoke | Accepted checkpoint SHA **pending**, two complete paired parts, exact Python patch and environment, test outcomes and review |
-| Measurements | **Pending** fresh side rates, setup, peak RSS, disk, push and restore times, checkpoint traffic, merge and two reduction passes, contention and interruption allowance |
-| Reservation | **Pending** final whole hours, cost including recovery, current billing, queue and cap check. Size for two successive waves each paced by its slowest index, plus serial work and setup/upload. No default hours. |
-| Full decision | **Pending** independent review, explicit go decision, assigned plans main SHA, operator, run-only runner and merge owner. No launch from this draft. |
+One assigned Sol 6.2 medium run-only operator owns the private console,
+single GCP Spot worker, both waves, checkpoints, recovery, merge, reduction,
+verification, Git and deletion. “Runner” means that same operator in the
+VM shell. The row owns interpretation, evidence review and any PR. No
+local or hosted fits, tests, G51, pilot, seed changes, registration, support
+edits or rerun to change an outcome. Preserve every failure and stop
+dependent work. Never end a turn mid-run. Keep foreground calls active,
+poll at most two minutes apart through verified backup and cleanup, and
+watch the upload stream separately. Idle sessions can restart.
 
-One GCP Spot VM only. One assigned Sol 6.2 medium runner owns its six
-serial processes per wave, recovery, and the single merge and reduction.
-The private operator owns launch, transfer, verification, Git and deletion.
-The row owns interpretation, evidence review and any PR. No local or hosted
-fits, tests, pilot, repeat smoke, seed changes, registration, support edits,
-or reruns to change a result. Preserve every failure. Stop dependent work on
-any error. Never end a turn mid-run. Keep both sessions active with foreground
-polling every two minutes through verified backup and cleanup. Checkpoint at
-least every 15 minutes and after each part. Idle sessions can restart.
+## Reservation and time to a pushed result
+
+GCP-only by assignment. One Spot c3d-standard-8. Six independent single-thread
+indices at once, base then head. The launcher does no partitioning.
+
+* Fresh smoke including startup gave 2,439.9 and 2,867.6 fits/hour per
+  process. Longest indices project to 267 × (2.951 + 2.511) / 2 = 729.2 s
+  combined. Budget twice this, 24.4 min, for contention and startup. Six
+  times peak RSS is 2.04 GiB before overhead. Check free memory against
+  32 GiB and disk against 40 GB. The conservative 290 MB for captures
+  includes repeated headers. Allow 4 GiB for archives, copies and reports
+  beyond the locked trees and caches. Monitor actual free space and RSS.
+* Keep 60 min for serial inventory, merge, verification and both report
+  passes. Add one hour for setup, transfers and deletion. Allow 10 min for
+  setup (ready/copy, setup and helpers took 163.62 s combined), 40 min for
+  four wave receipts and two final receipts, 10 min for cleanup. Full-sized
+  transfers, concurrency and merge are estimates. Reforecast on first
+  receipt. Expected planning allowance 144.4 min after a slot and operator
+  become available. Reserve **3 hours** rounded up, USD 0.39 at USD 0.13/h.
+* Recovery requires new assignment, same shape and a fresh preview. Allow
+  15 min for reconciling, restoring and rechecking a prefix in place of the
+  10 min setup, plus remaining work. At most another 3 hours, USD 0.39
+  if needed, no automatic booking. Census plus replacement USD 0.78,
+  USD 1.04 including the earlier smoke reservation ceiling, before storage
+  and transfers. Charge actual ledger hours and check billing privately.
+  Do not reserve an idle worker. Delete promptly on verified completion.
 
 ## Placement and inputs
 
@@ -29,20 +53,23 @@ checks, bounded boot wait, IAP and private cleanup unchanged except for the
 following substitutions. Use `codex/x316-width-census-ckpt` for the **plans**
 checkpoint branch, `rows/X316/width-census` for $rel, temporary folder
 `x316-width-census`, fresh label `x316-width-census-a` (next assigned attempt
-`x316-width-census-b`). Replace both hour arguments with the eventual approved
-integer. Only one launcher instance, without launcher shard flags. Recheck
+`x316-width-census-b`). Use a fresh checkpoint worktree, ignoring smoke's
+old attempt labels and its one-time fast-forward instructions. Stop smoke's
+preflight before its preview and substitute the commands below. Only one launcher instance, without launcher shard flags. Recheck
 three-VM project limit, Spot capacity, Pacific month, USD 40 stop and USD 50
 cap before any wave. Never bypass a refusal. Require at least 600000 ms per
 Git transfer. The operator uses only a separate, clean checkpoint worktree
 of the one lean plans clone. No credentials, raw logs, private identifiers
 or CLI output in either repository or any report.
 
-After assignment, **before booking**, pin the accepted smoke and validate
-its tree on the operator. Use the reviewed 40-character SHA in the assignment,
-never a floating branch tip. Keep the original smoke on its own branch.
+Before booking pin the accepted smoke, never a floating tip. Keep its
+branch read-only. Before preflight point TMLE_VM_SETTINGS at the assigned private settings file with
+explicit numeric cap_usd exactly 50. If different, return to the coordinator,
+never change a shared setting or override a refusal. Use launcher blob
+`7baf4e4aa671c6d42967e4a0e637c6c6109a713d` including live hold check.
 
 ~~~powershell
-$smoke = $env:X316_ACCEPTED_SMOKE_SHA
+$smoke = '6719a962452d970e8d21dc0560bb7333ca057476'
 if ($smoke -cnotmatch '^[0-9a-f]{40}$') { throw 'Missing accepted smoke' }
 git fetch origin refs/heads/codex/x316-width-smoke-ckpt
 git merge-base --is-ancestor $smoke FETCH_HEAD
@@ -53,12 +80,37 @@ $expected = foreach ($side in 'base','head') {
 $actual = git ls-tree -r --name-only "${smoke}:$source"
 if (Compare-Object -CaseSensitive $expected $actual) { throw 'Smoke inventory' }
 git ls-tree -r "${smoke}:$source"
+function Confirm-X316Census {
+  $settings = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+  if ($settings.cap_usd -isnot [long] -and $settings.cap_usd -isnot [int] -and $settings.cap_usd -isnot [double]) { throw 'Numeric cap required' }
+  if ($settings.cap_usd -ne 50) { throw 'Check assigned private cap' }
+  if ($path -ne $env:TMLE_VM_SETTINGS -or (Compare-Object ($c | ConvertTo-Json -Compress) ($settings | ConvertTo-Json -Compress))) { throw 'Settings changed' }
+  git fetch origin main
+  $row = git show FETCH_HEAD:rows/X316/row.md
+  if (-not ($row -cmatch '^owner: Codex X316\s*$') -or ($row -match '^hold:\s*\S')) { throw 'Ownership or hold' }
+  gcloud @flags compute instances list
+}
+Confirm-X316Census
+python tools/study_vm.py $label --hours 3
 ~~~
+
+Verify fleet (including starting workers), billing, ledger, green main and
+active ownership privately. Initialize smoke's durable receipts before
+launch. Only on assignment with an available slot and clean preview:
+
+~~~powershell
+Confirm-X316Census
+# Reconfirm slot and budget before the following single launch
+python tools/study_vm.py $label --hours 3 --launch
+~~~
+
+Continue at smoke's boot deadline line, never execute its launch line.
+Stop if hold lookup fails, ownership is missing or ledger refuses.
 
 On the disposable VM use smoke's Runner VM setup in full, including the
 two locked lean trees and canonical point_survival inputs, absolute head
 driver, all five caps, readiness, clean and pushed checks. Specify the
-accepted exact 3.13 patch instead of floating 3.13 for both syncs.
+accepted `uv sync --locked --python 3.13.18 --extra dev` for both trees.
 Head `4332c5dfc7721a44a5da9f863219f77b1f2d248a`, base
 `db5a9683934db995ba3cf55a94ab8915f22b5108`, replay blob
 `b2f4682e2f092fb12d26601734a12f632f1bce7f`, recount blob
@@ -189,7 +241,7 @@ private reconciliation on every disconnect. Reconcile the live worker and
 all process groups first, then list every assigned attempt independently
 of uploaded, including unseen labels and incomplete pairs. Preserve all
 failures and merge/report objects. Resolve each key in increasing prefix
-order with the census verifier and smoke's committed-subset guard before
+order with the census verifier and the bulk committed-subset guard below before
 replacement. No repeat of a completed step. Missing exit or uncertain
 state goes to the row. Check the resulting remote tip before restoring. Run `bash inspect base` if only base has begun, `bash inspect head`
 once head exists, `bash inspect complete` before first merge or
@@ -199,10 +251,10 @@ directory privately for inspection and restore only published headers and
 blocks to the new VM. Never resume a recorded error. Do not delete, edit
 or fill a bad file. After two preemptions stop for replanning.
 
-## Snapshots and serial dispatch within each process
+## Batch checkpoints and six-process dispatch
 
-Only snapshot immutable files. Upload each changed shard's entire ordered
-prefix separately. Keep the archive, transport checksums and logs outside out.
+Snapshot only published files. Package all six prefixes of one side under
+one wave directory and send them as one unit. Keep the archive, transport checksums and logs outside out.
 The operator watches uploaded every second over a second IAP connection, checks
 after every part and processes the list in order. Push partials as they arrive.
 The uploaded list is advisory only. Follow the independent bucket
@@ -217,24 +269,27 @@ key=$1
 stage=$(mktemp -d "$W/snap-XXXXXXXX")
 snapshot=$(basename "$stage")
 case "$key" in
-  shard-*)
-    src="$O/$key"
-    test -f "$src/part.json" || exit 0
+  wave-base|wave-head)
+    side=${key#wave-}
     mkdir "$stage/$key"
-    cp "$src/part.json" "$stage/$key/"
-    count=0
-    for ((i=10#${key: -4}-1; i<1600; i+=6)); do
+    for j in {1..6}; do
+    printf -v part 'shard-%s-%04d' "$side" "$j"
+    src="$O/$part"
+    if ! test -f "$src/part.json"; then
+      [[ ${2:-live} == stopped ]] && continue
+      exit 1
+    fi
+    test ! -L "$src/part.json"
+    mkdir "$stage/$key/$part"
+    cp "$src/part.json" "$stage/$key/$part/"
+    for ((i=j-1; i<1600; i+=6)); do
       printf -v f '%04d.json.gz' "$i"
       test -f "$src/$f" || break
       test ! -L "$src/$f"
-      cp "$src/$f" "$stage/$key/"
-      count=$((count+1))
+      cp "$src/$f" "$stage/$key/$part/"
     done
-    if [[ -f "$W/$key.sent" && $(cat "$W/$key.sent") == "$count" ]]; then
-      rm -- "$stage/$key/"*
-      rmdir "$stage/$key" "$stage"
-      exit 0
-    fi ;;
+    done
+    test -n "$(ls -A "$stage/$key")" || exit 0 ;;
   merge.json) cp "$O/$key" "$stage/" ;;
   report.json) cp "$W/$key" "$stage/" ;;
   *) exit 2 ;;
@@ -245,11 +300,10 @@ tar -C "$stage" -czf "$snapshot.tgz" .
 sha256sum "$snapshot.tgz" > "$snapshot.sha256"
 gcloud storage cp "$snapshot.tgz" "$snapshot.sha256" "$dest/" --if-generation-match=0
 echo "$snapshot $key" >> "$W/uploaded"
-if [[ $key == shard-* && ${2:-live} == live ]]; then
+if [[ $key == wave-* && ${2:-live} == live ]]; then
   until test -f "$W/$snapshot.ack"; do sleep 1; done
   grep -Fxq "$key $(sha256sum "$snapshot.tgz" | cut -d' ' -f1)" "$W/$snapshot.ack"
 fi
-if [[ $key == shard-* && ${2:-live} == live ]]; then echo "$count" > "$W/$key.sent"; fi
 SH
 cat >wave.py <<'PY'
 import os, signal, subprocess, sys, time
@@ -259,14 +313,13 @@ out = Path(os.environ["O"])
 run = Path(sys.argv[1])
 side = sys.argv[2]
 clock = time.monotonic
-period = 390
-headroom = int(os.environ["X316_ACK_SECONDS"])
-assert side in ("base","head") and 1 <= headroom <= 389
+period = 1200
+headroom = 900
+assert side in ("base","head")
 groups = {}
 jobs = {}
-copies = {}
-deadlines = {}
-finished = set()
+copy = None
+pending = False
 def launch(name, args, cwd):
     with (run/(name+".log")).open("ab") as log:
         p = subprocess.Popen(args, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
@@ -310,35 +363,27 @@ try:
         if (path/"part.json").exists():
             args.append("--resume")
         jobs[key] = launch(key,args,w/side)
-        deadlines[key] = start + period
-    while jobs or copies or finished:
+    due = start + period
+    while jobs or copy or pending:
         if requested or (run/"STOP").exists():
             raise RuntimeError("external stop")
         for key,p in list(jobs.items()):
             if check(key,p):
                 del jobs[key]
-                finished.add(key)
-        for key,(p,end,final) in list(copies.items()):
+                pending = True
+        if copy:
             if clock() >= end:
-                raise TimeoutError(key)
-            if check("save-"+key,p):
-                del copies[key]
-                if final:
-                    finished.remove(key)
-        for key in list(jobs)+list(finished):
-            due = deadlines[key]
-            if key in copies:
-                continue
-            final = key in finished
-            if final or clock() >= due:
-                if not (out/key/"part.json").is_file():
-                    raise RuntimeError("missing header")
-                end = min(clock(),due)+headroom
-                if clock() >= end:
-                    raise TimeoutError(key)
-                p = launch("save-"+key,["bash","save",key],w)
-                copies[key] = (p,end,final)
-                deadlines[key] = due + period
+                raise TimeoutError("wave acknowledgement")
+            if check("save-"+side,copy):
+                copy = None
+        if not copy and (pending or (jobs and clock() >= due)):
+            end = min(clock(),due)+headroom
+            if clock() >= end:
+                raise TimeoutError("missed snapshot")
+            copy = launch("save-"+side,["bash","save","wave-"+side],w)
+            pending = False
+            if clock() >= due:
+                due += period
         time.sleep(1)
 except BaseException:
     for sig in (signal.SIGTERM,signal.SIGINT):
@@ -378,23 +423,37 @@ exec head/.venv/bin/python -I "$W/wave.py" "$run" "$side"
 SH
 ~~~
 
-The pins and commands are unchanged. Start the driver directly in a new
+Start the driver directly in a new
 session per index, without the smoke measurement wrapper. Record each
 PID as its session and process group ID. Record transfer groups likewise.
-Set `X316_ACK_SECONDS` in the VM env **only after** review of measured
-worst-case staging, upload, detection, all six queued operator checks, pushes
-and acknowledgements including margin. Require this bound to fit within
-390 seconds (use 389 or less including polling slack). No default. The
-first independent per-part deadline is 390 seconds from launch plus that
-allowance. Advance by 390 seconds from the original schedule regardless of
-upload duration. An immediate final save follows completion, even if it
-must first finish the prior in-flight save. With acknowledged unchanged
-prefixes skipped, the maximum planned gap from new data to confirmation
-is under 900 seconds. Include concurrent transfer CPU, disk and network
-in sizing. If infeasible, stop for replanning before launch. Use bounded
-operator transfers, with Git timeout at least 600000 ms. If a transfer
-might miss its earlier acknowledgement deadline, signal STOP immediately
-while reconciling the transfer. Never assume an aborted request did not land.
+The first completed process immediately triggers one cumulative side
+snapshot. Completions during upload or verification queue one more
+cumulative save at acknowledgement. All six headers are required for a
+live batch. Checkpoints also fire on a fixed 20-minute schedule while
+writers remain, independent of prior durations. Only one transfer at a
+time. Each has a 900 s absolute budget from trigger through remote Git
+verification and acknowledgement. Even a block just missing the previous
+capture has about 35 minutes to confirmed publication at these bounds,
+within the hourly rule. If a save crosses the scheduled trigger, catch up
+immediately within the same absolute deadline. No deadline extensions.
+
+Smoke's slower download/verification and Git receipt took 48 + 29.60 =
+77.60 s. Six serial receipts would take 465.6 s before upload or scale
+effects. Here one side uses one archive, one checksum, one streaming
+extraction, local ordered checks, one Git index update and push, and one acknowledgement.
+Allow roughly four minutes per typical receipt plus margin in the total
+transfer allowance. Before each receipt check actual VM and private operator
+free space, including cumulative archives, extracted files, expanded audit,
+review index and Git copies. Start with at least 4 GiB free on each beyond
+trees and caches. On the first actual batch time extraction, ordered checks,
+privacy review, Git, remote verification and acknowledgement end to end.
+Reforecast the largest 1,606-file receipt, remaining batches and peak disk
+on both machines from elapsed times, file counts and actual bytes including
+private copies. Recheck during review and before each wave. If either space
+or time is insufficient signal STOP and preserve evidence. The 15-minute timeout is a stop boundary, not an
+estimate. Use bounded private transfers, at least 600000 ms per Git
+transfer. If the operator cannot safely complete inspection, push and
+acknowledgement in time, signal STOP and reconcile any late landing.
 
 For any operator failure or threatened overrun the second private connection
 runs the following on the VM. Use this file signal instead of killing a
@@ -424,16 +483,18 @@ An actual failed wave always returns for review.
 ~~~bash
 source "$HOME/x316-width/env"
 run=$(cat current-wave)
-cat "$run/groups" "$run/exits"
+cat "$run/groups"
+if test -f "$run/exits"; then cat "$run/exits"; fi
 ps -eo pid,ppid,pgid,sid,stat,args
 # Only after private inspection confirms no surviving writers
-for part in "$O"/shard-*; do
-  test -f "$part/part.json" || continue
-  timeout -k 10s 120s bash save "$(basename "$part")" stopped || echo 'Inspect backup failure privately'
+for side in base head; do
+  timeout -k 10s 600s bash save "wave-$side" stopped || echo 'Inspect backup failure privately'
 done
 ~~~
 
-Launch one line only after all predecessor checks and pushes. Use the
+Launch one line only after all predecessor checks and pushes. Do not run
+both commands together. From operator plans rerun `Confirm-X316Census`
+before each side. On a hold secure completed evidence and stop. Use the
 foreground blocking check below through completion before the next line.
 Do not reissue a launch on reconnect. Require each original PID accounted
 for, clean logs, valid count per index and a verified remote prefix equal
@@ -467,9 +528,15 @@ latest private prefixes and remote commits before any recovery.
 ## Operator · verify and push each partial immediately
 
 Read each uploaded line as $snapshot then $key. Follow smoke's one-fresh-
-directory download through the checksum and tar listing. Replace its
-smoke-only extraction code with this **operator-side standard-library**
-check. Never import study code or execute a fit on the operator. The
+directory download through the SHA256 comparison only. Omit tar -t on
+normal receipt. The following **operator-side standard-library** check
+streams and records the member listing itself. During recovery with an
+unknown key derive it from the first non-root member in this same pass.
+Set $key to 'discover' only on recovery and use the reported validated key
+for the subsequent checks. Never acknowledge a recovery receipt as live.
+Set $liveReceipt to the Boolean $true for an active wave awaiting this
+snapshot, $false otherwise, before verification. Never import study code
+or execute a fit on the operator. The
 trusted smoke header comes from the pinned Git object. Require this same
 check on transfer after preemption. Use the recorded branch SHA for
 successor handoff. Keep a private log of completed pushes and relative
@@ -477,9 +544,11 @@ snapshot names in durable private receipts along with actual step statuses
 and hashes as required by smoke.
 
 ~~~powershell
-if ($key -cnotmatch '^(shard-(base|head)-000[1-6]|merge\.json|report\.json)$') { throw 'Unexpected key' }
+if ($key -cnotmatch '^(discover|wave-(base|head)|merge\.json|report\.json)$') { throw 'Unexpected key' }
+if ($liveReceipt -isnot [bool] -or ($liveReceipt -and $key -cnotlike 'wave-*')) { throw 'Check receipt mode' }
 @"
-import gzip, hashlib, json, pathlib, subprocess, tarfile
+import gzip, hashlib, json, pathlib, re, shutil, subprocess, tarfile
+from collections import Counter
 def encode(v):
     return json.dumps(v, sort_keys=True, separators=(',',':'), allow_nan=False).encode()
 def digest(v):
@@ -488,88 +557,294 @@ def load(b):
     v = json.loads(b)['value']
     assert b==encode(dict(value=v,sha256=digest(v)))
     return v
-s = load(subprocess.check_output(['git','-C',r'$plans','show',
-    '${smoke}:${source}/smoke-base-0001/part.json']))
+def smoke(file):
+    return load(subprocess.check_output(['git','-C',r'$plans','show',
+        '${smoke}:${source}/smoke-base-0001/'+file]))
+s = smoke('part.json')
+reference = load(gzip.decompress(
+    subprocess.check_output(['git','-C',r'$plans','show',
+        '${smoke}:${source}/smoke-base-0001/0000.json.gz'])))['capture']['views']
 key = '$key'
-shard = key.startswith('shard-')
-if shard:
-    ids = list(range(int(key[-4:])-1,1600,6))
-    allowed = [key+'/part.json']+[f'{key}/{i:04d}.json.gz' for i in ids]
-else:
-    allowed = [key]
-data = {}
-with tarfile.open('$snapshot.tgz') as tar:
+root = pathlib.Path('verified')
+root.mkdir()
+entries = set()
+dirs = set()
+groups = {}
+allowed = {}
+with tarfile.open('$snapshot.tgz',mode='r|gz') as tar, open(
+        'private-members.txt','x',encoding='utf8') as listing:
     for m in tar:
         n = m.name.removeprefix('./')
-        if m.isdir() and (n in ('.','') or (shard and n==key)):
+        print(json.dumps([m.name,m.size]),file=listing)
+        if m.isdir() and n in ('.',''):
+            assert '' not in dirs
+            dirs.add('')
             continue
-        assert m.isfile() and n in allowed and n not in data
-        data[n] = tar.extractfile(m).read()
-assert data and set(data)==set(allowed[:len(data)])
-values = {}
-for n in allowed[:len(data)]:
-    b = data[n]
-    if n=='report.json':
-        v = json.loads(b)
+        if not allowed:
+            if key=='discover':
+                key=n.split('/',1)[0]
+            assert key in ('wave-base','wave-head','merge.json','report.json')
+            batch = key.startswith('wave-')
+            if batch:
+                side = key.split('-')[1]
+                for j in range(1,7):
+                    part = f'shard-{side}-{j:04d}'
+                    ids = list(range(j-1,1600,6))
+                    groups[part] = ids
+                    allowed[key+'/'+part+'/part.json'] = part+'/part.json'
+                    for i in ids:
+                        allowed[f'{key}/{part}/{i:04d}.json.gz'] = f'{part}/{i:04d}.json.gz'
+            else:
+                allowed[key]=key
+        if m.isdir():
+            assert batch and n in {key,*(key+'/'+p for p in groups)} and n not in dirs
+            dirs.add(n)
+            continue
+        assert m.type in (tarfile.REGTYPE,tarfile.AREGTYPE) and not m.issparse()
+        assert n in allowed and n not in entries
+        path = root/allowed[n]
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with tar.extractfile(m) as src, path.open('xb') as dst:
+            shutil.copyfileobj(src,dst)
+        assert path.stat().st_size==m.size
+        entries.add(n)
+assert entries
+prefixes = {}
+if batch:
+    for part,ids in groups.items():
+        stem = key+'/'+part+'/'
+        names = {n for n in entries if n.startswith(stem)}
+        if not names:
+            print('ABSENT',part)
+            continue
+        count = len(names)-1
+        assert names=={stem+'part.json',*(stem+f'{i:04d}.json.gz' for i in ids[:count])}
+        prefixes[part]=ids[:count]
+    assert sum(1+len(ids) for ids in prefixes.values())==len(entries)
+    if '$liveReceipt'=='True':
+        assert prefixes.keys()==groups.keys()
+else:
+    assert entries=={key}
+def read(n):
+    return (root/allowed[n]).read_bytes()
+
+# Exact tuple paths. A literal key containing punctuation never matches
+# a nested path. Wildcard grouping is for the human index only.
+counts = Counter()
+review = {}
+def inspect(n,v,kind):
+    marked = set()
+    def mark(label,*path):
+        x = v
+        for p in path:
+            x=x[p]
+        assert isinstance(x,str) and re.fullmatch('[0-9a-f]{64}',x)
+        assert path not in marked
+        marked.add(path)
+        counts[label]+=1
+    if kind!='report':
+        # load already checked the complete canonical envelope.
+        counts['envelope.sha256']+=1
+    if kind in ('header','merge'):
+        mark('driver','declaration','driver')
+        for f in ('properties.csv','property-replicates.parquet'):
+            mark('evidence','declaration','evidence',f)
+        mark('lock','environment','lock')
+    if kind=='merge':
+        mark('projection','projection_sha256')
+        for name in v['parts']:
+            mark('part stamp','parts',name)
+        assert isinstance(v['capture_sha256'],list)
+        for i in range(3200):
+            mark('capture_sha256','capture_sha256',i)
+    if kind=='report':
+        mark('records','records_sha256')
+        for f in ('longitudinal_width_cells.csv','longitudinal_width_designs.csv'):
+            mark('table','tables_sha256',f)
+    if kind=='block':
+        mark('part','part')
+        c = v['capture']
+        for field in ('warnings','fit_warnings'):
+            assert isinstance(c[field],list)
+            for i in range(len(c[field])):
+                mark(field+'.message_sha256','capture',field,i,'message_sha256')
+        if c['loss'] is None:
+            counts['success']+=1
+            mark('input','capture','input')
+            assert isinstance(c['nodes'],list) and len(c['nodes'])==18
+            for i in range(18):
+                for f in ('mask','risk','weights','target','initial','targeted'):
+                    mark('nodes.'+f,'capture','nodes',i,f)
+            for phase in ('report','repeat'):
+                roster = reference[phase]
+                assert len(roster)==15
+                assert sum(len(r['components']) for r in roster.values())==12
+                for name,ref in roster.items():
+                    base = ('capture','views',phase,name)
+                    mark(phase+'.ic',*base,'numbers','ic')
+                    for j in range(len(ref['components'])):
+                        mark(phase+'.component.ic',*base,'components',j,'numbers','ic')
+        else:
+            counts['failure']+=1
+            print('STOP recorded failure',n)
+    def record(path,category,text):
+        shape = tuple(None if type(k)==int else k for k in path)
+        item = (kind,shape,category,text)
+        if item not in review:
+            review[item]=[n,path,0]
+        review[item][2]+=1
+    def walk(x,path=()):
+        if isinstance(x,dict):
+            for k,y in x.items():
+                record(path,'key',k)
+                walk(y,path+(k,))
+        elif isinstance(x,list):
+            for j,y in enumerate(x):
+                walk(y,path+(j,))
+        elif isinstance(x,str) and path not in marked:
+            record(path,'text',x)
+    walk(v)
+    print(json.dumps([n,v],sort_keys=True),file=audit)
+with open('private-inspection.txt','x',encoding='utf8') as audit:
+    if batch:
+        for part,ids in prefixes.items():
+            stem = key+'/'+part+'/'
+            header = stem+'part.json'
+            h = load(read(header))
+            assert h==dict(s,name=part,ids=groups[part])
+            inspect(header,h,'header')
+            stamp = digest(h)
+            for i in ids:
+                n=stem+f'{i:04d}.json.gz'
+                v=load(gzip.decompress(read(n)))
+                assert v['part']==stamp and v['index']==i and v['seed']==s['declaration']['seeds'][i]
+                inspect(n,v,'block')
+            print(part,len(ids),'of',len(groups[part]))
+        ok=counts['success']
+        assert counts['part']==ok+counts['failure']==sum(map(len,prefixes.values()))
+        assert counts['input']==ok
+        assert sum(v for k,v in counts.items() if k.startswith('nodes.'))==108*ok
+        assert sum(v for k,v in counts.items() if k.endswith('.ic'))==54*ok
+    elif key=='report.json':
+        b=read(key)
+        v=json.loads(b)
         assert b==encode(v)+b'\n' and v['version']==2
         assert v['draws']==1600 and v['required']==1592
         assert [x['index'] for x in v['ledger']]==list(range(1600))
         assert [x['seed'] for x in v['ledger']]==s['declaration']['seeds']
         assert v['proposal']['authorized'] is False
         print('blockers',v['blockers'])
-    elif n=='merge.json':
-        v = load(b)
+        inspect(key,v,'report')
+    else:
+        v=load(read(key))
         assert v['declaration']==s['declaration'] and v['environment']==s['environment']
         assert len(v['capture_sha256'])==3200
         assert set(v['parts'])=={f'{p}-{side}-{i:04d}' for side in ('base','head')
             for p,k in [('smoke',1),('shard',6)] for i in range(1,k+1)}
-    elif n.endswith('part.json'):
-        v = load(b)
-        assert v==dict(s,name=key,ids=ids)
-        stamp = digest(v)
-    else:
-        v = load(gzip.decompress(b))
-        i = int(n.split('/')[1][:4])
-        assert v['part']==stamp and v['index']==i and v['seed']==s['declaration']['seeds'][i]
-        if v['capture']['loss'] is not None:
-            print('STOP recorded failure',i)
-    values[n]=v
-for n,b in data.items():
-    path = pathlib.Path('verified',n)
-    path.parent.mkdir(parents=True,exist_ok=True)
-    with path.open('xb') as f:
-        f.write(b)
-pathlib.Path('private-inspection.txt').write_text(json.dumps(values,indent=2),encoding='utf8')
-print(key,len(data),'of',len(allowed))
+        inspect(key,v,'merge')
+with open('private-strings.txt','x',encoding='utf8') as listing:
+    for item,example in review.items():
+        print(json.dumps([item,example]),file=listing)
+with open('private-counts.json','x',encoding='utf8') as listing:
+    json.dump(counts,listing,sort_keys=True)
+print('verified',key,len(entries))
 "@ | python -I -
 Pop-Location
 ~~~
 
+Require the final verified line and all six parts on a live wave upload.
+Use private-members.txt as the listing. On failure keep partially extracted
+files private for reconciliation. Never stage a partial verification.
+Absent parts are possible only for stopped recovery before header creation.
+A loss stops dispatch. Keep its verified failure block for the row.
+Discard no evidence. For historical receipts compare all six prefix
+lengths and hashes separately. Require consistent cumulative ordering
+of the whole batch. Stop on incomparable receipts. Ignore only a verified
+stale subset or exact duplicate in recovery. Live identical final
+receipts may confirm the already pushed bytes without an empty commit.
+
+Record private-counts.json in the durable private receipt. The canonical
+envelope verifier recomputes its SHA256. The other 64-character lowercase
+hex checks validate form at exact declared paths only. Expect 18 × 6 node
+digests, one input and 2 × (15 + 12) IC digests per successful capture.
+The accepted smoke supplies the exact view names and component positions.
+Keep all other keys and text, even hex strings elsewhere. Review every entry
+in private-strings.txt, especially warnings, failure messages, paths and
+unexpected keys. Each entry gives kind, path with null for array positions,
+key or text, content, first file, exact example path and count. Resolve
+every uncertainty against private-inspection.txt and the original bytes.
 Apply smoke's free-text privacy review to every new value before publishing.
-Hold uncertain files privately, never rewrite bytes. Before staging require smoke's explicit committed-subset
-guard on $rel/$key including all previous paths and Git hashes. A shorter
-live receipt triggers reconciliation, never a successful empty push. Record
-historical stale receipts separately. Use smoke's Git staging, immutable-prefix,
-remote verification and REST fallback steps with
-the census branch, $rel and commit title `X316 preserve verified width census
-checkpoint`. Never commit inspection copies, logs, checksums, archives or
-duplicated smoke inputs. Prior identical files can be skipped only after
-matching hashes. Reject regression or divergence. Preserve any sanitized
-failure, stop and report. Require complete 268 or 267 files including
+Hold uncertain files privately, never rewrite bytes. Use this bulk equivalent of smoke's staging guard after inspection.
+Only the revalidated fresh extraction directory may be used. Check the
+entire committed side against incoming paths before adding anything.
+One Git invocation hashes all files unfiltered. Compare all staged bytes
+and the exact index scope. Stop on a stale live receipt, unexpected
+file, failed native command or changed overlap. Use smoke's REST fallback
+on server-side commit_refs only. No inspection files enter Git.
+
+~~~powershell
+$src = Join-Path $dir 'verified'
+Push-Location $ck
+if (git status --porcelain) { throw 'Dirty checkpoint checkout' }
+$scope = @(if ($key -clike 'wave-*') {
+  foreach ($j in 1..6) { "$rel/shard-$($key.Substring(5))-$('{0:d4}' -f $j)" }
+} else { "$rel/$key" })
+$files = @(Get-ChildItem -LiteralPath $src -File -Recurse)
+$paths = @($files | ForEach-Object { "$rel/" + [IO.Path]::GetRelativePath($src,$_.FullName).Replace('\','/') })
+if (-not $paths.Count) { throw 'Empty receipt' }
+Push-Location $src
+$hashes = @($paths | ForEach-Object { $_.Substring($rel.Length+1) } | git hash-object --no-filters --stdin-paths)
+Pop-Location
+if ($hashes.Count -ne $paths.Count) { throw 'Missing hashes' }
+$expected = @{}
+for ($i=0; $i -lt $paths.Count; $i++) { $expected[$paths[$i]] = $hashes[$i] }
+$existing = @{}
+foreach ($line in (git ls-tree -r HEAD -- @scope)) {
+  $mode,$type,$hash,$name = $line -split '\s+',4
+  if ($mode -ne '100644' -or $expected[$name] -cne $hash) { throw 'Stale or divergent receipt' }
+  $existing[$name] = $hash
+}
+for ($i=0; $i -lt $paths.Count; $i++) {
+  $dest = $paths[$i]
+  if ($existing.ContainsKey($dest)) { continue }
+  if (Test-Path -LiteralPath $dest) { throw 'Unexpected existing file' }
+  [IO.Directory]::CreateDirectory((Split-Path (Join-Path $ck $dest))) | Out-Null
+  Copy-Item -LiteralPath $files[$i].FullName -Destination $dest
+}
+$paths | git add -f --sparse --pathspec-from-file=-
+$index = @(git ls-files --stage -- @scope)
+if ($index.Count -ne $paths.Count) { throw 'Staged inventory' }
+foreach ($line in $index) {
+  $mode,$hash,$stage,$name = $line -split '\s+',4
+  if ($mode -ne '100644' -or $stage -ne '0' -or $expected[$name] -cne $hash) { throw 'Index mismatch' }
+}
+git status --ignored --short
+if (git diff --cached --name-only) {
+  git commit -m 'X316 preserve verified width census checkpoint'
+  git push origin "HEAD:refs/heads/$branch"
+}
+$tip = git rev-parse HEAD
+$remote = @(git ls-remote origin "refs/heads/$branch")
+if ($remote.Count -ne 1 -or $remote[0] -cne "$tip`trefs/heads/$branch") { throw 'Remote mismatch' }
+Pop-Location
+~~~
+
+Require complete 268 or 267 files including
 header per part at completion. Require 3,212 files under the 12 shard
 directories, then merge and report as two additional files. Check actual
 Git blob lists against VM contents before releasing the worker.
 
-After a current shard prefix has passed verification and the remote tip
-matches, issue one acknowledgement from the private operator shell. Never
+After a current side batch has passed verification and the remote tip
+matches, issue one acknowledgement from the private operator shell. Set `$liveReceipt` true only for an active transfer awaiting this exact
+snapshot. Set it false for stopped, recovered or non-wave receipts. Never
 acknowledge a stale, failed or uncertain receipt. Poll uploaded every second
-on a dedicated private connection during dispatch. Do not wait for the
-two-minute human check to begin receipt processing.
+on a dedicated private connection during dispatch using smoke's watch with
+`sleep 1`. Do not wait for the two-minute human check to begin receipt processing.
 
 ~~~powershell
 $tip = git -C $ck rev-parse HEAD
 Write-X316Receipt $key 'verified' "$snapshot $sum $tip"
-if ($key -clike 'shard-*') {
+if ($key -clike 'wave-*' -and $liveReceipt -eq $true) {
   if ($sum -cnotmatch '^[0-9a-f]{64}$') { throw 'Archive digest' }
   gcloud @flags compute ssh $vm @ssh --command="cd x316-width && echo '$key $sum' > $snapshot.pending && mv $snapshot.pending $snapshot.ack"
 }
@@ -591,7 +866,7 @@ test ! -e "$O/merge.json"
 .venv/bin/python -I "$D" merge --root "$O" --head "$H" --shards 6 >"$W/merge.log" 2>&1
 test -z "$(git status --porcelain)"
 cd "$W"
-bash save merge.json
+timeout -k 10s 600s bash save merge.json
 ~~~
 
 Require the verified merge push before reduction. The merge reads exactly
@@ -663,11 +938,16 @@ entire block on restoration of a report.
 ~~~bash
 source "$HOME/x316-width/env"
 bash reduce write
-bash save report.json
+# Persist the digest, original exit and exact blocker disposition privately now
+timeout -k 10s 600s bash save report.json
 ~~~
 
-After the report checkpoint push, or following restoration of a verified
-complete report and merge, run the check only.
+After the report push compare the saved digest with the private original
+receipt. For restoration require verified merge, complete report and the
+original digest, exact blocker list and exit disposition. If the check
+already passed verification (including a verified adverse outcome), retain
+that receipt and skip dispatch. If the check is known pending, run it only
+once. Uncertain status returns for review.
 
 ~~~bash
 source "$HOME/x316-width/env"

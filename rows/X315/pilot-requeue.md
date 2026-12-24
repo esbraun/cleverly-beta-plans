@@ -1,5 +1,7 @@
 # X315 pilot continuation after schedule stop
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 PRIORITY: fix study
 
 Subject to clean reviews and explicit assignment. Read [operator](operator.md)

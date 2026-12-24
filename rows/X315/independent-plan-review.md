@@ -169,3 +169,21 @@ the evidence planned for it.
 The probes are development evidence from one law each. They show that the failure exists, not how
 common it is. The gate probabilities in finding 2 treat the smoothed rates as known and the draws as
 independent. The implementation gets its own review; the code was read here only to check the plan.
+
+## Owner response in plan rev 4
+
+The hold remains for independent review. All prior reviews and evidence
+apply only to the versions they read.
+
+| Finding | Disposition | Change and reason |
+|---|---|---|
+| 1 blocker | Adopted | §§2–4 replace the unconditional jump with local pooling on the original fine partition. Estimate the error of sharing T, protect every subrun, preserve balance and all support vetoes. Require fresh implementation review and owner relevance. |
+| 2 blocker | Adopted | §5 retires the .005 loss rule and symmetric alternative because shared-center nesting confounds correction with damage. Gate actual coverage and scale on changed pairs, keep discordances and add a direct misspecification challenge. No registered bar changes. |
+| 3 major | Adopted | §5 laws 23 and 24 contrast omitted and included interaction at about 119 expected low carriers. Require protection, a demonstrably damaging unrestricted control and independent sizing. |
+| 4 major | Adopted | §5 precommits case-control first after safety and fresh projections. Quantify any residual J=3 EY0 miss and rule out defensible correction before asking Eric. Keep fixed seeds and the original red policy. |
+| 5 minor | Adopted | §5 permits a bounded share of classified common numerical failures under both complete and adverse readings. Zero tolerance for guard, parity, center and support violations. No reliance on the previous assumed residual rate. |
+| 6 minor | Adopted | §5 consolidates laws, sizes, gates and the sizing decision. Old launch documents are marked historical. The previous certificate, qualification and extension have no further authority. |
+
+No new measurements, qualification, extension or registration. The
+revised method is a proposal. Independent review and fresh evidence are
+required.

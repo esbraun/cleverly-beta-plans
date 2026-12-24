@@ -143,7 +143,7 @@ Each fact about a row has one file, so PRs on different rows never edit the same
 
 | file | holds |
 | --- | --- |
-| `rows/<ID>/row.md` | `title`, `status`, `owner` (`none` when free), `next`, and a `## Log` |
+| `rows/<ID>/row.md` | `title`, `status`, `owner` (`none` when free), `next`, `hold` when the row is [on hold](#holds), and a `## Log` |
 | `handoffs/batches/<letter>.md` | a batch's rows, shared files, owner and status |
 | `queue/<n>.md` | a local Study queue item; a new one takes the number `tracker.py` prints |
 | `archive/closed/<date>-<ID>.md` | a closed row, written by `close-row` |
@@ -205,6 +205,23 @@ The coordinator sends each finding to the thread that owns the row, or fixes it 
 none does. A finding that is not drift is fixed in the script, with a test, not waived in the row.
 The plans session hooks also stop a turn that ends with plans changes uncommitted or unpushed,
 but only in sessions opened in the plans repo.
+
+## Holds
+
+Agents see each other only through this repo, so a stop travels in the row's file, never in a message that Eric has to
+carry.
+
+- **Set.** A review with a blocker, or Eric, adds `hold: <what must wait, and the file that says why>` to the row's `row.md`,
+  with a log line, in the plans PR that lands the review. This applies to a row that someone else owns too.
+- **Obey.** Fetch and read `row.md` on `main` at the start of each step, and right before every launch, results PR and merge.
+  While `hold:` is there, launch no run and merge no cleverly-tmle PR of the row. A run already going may finish.
+  `tools/study_vm.py` and `close-row` refuse a held row. Label a VM run with its row ID first (`x315-...`), or the launcher
+  cannot check it.
+- **Answer.** The owner fixes the findings, records the answers in the row's folder, and sets the status to "waiting for independent review"
+  with the commit. The hold stays.
+- **Clear.** The reviewer, or a fresh session that repeats the review, deletes the `hold:` line when no blocker is left.
+
+A review with no blocker sets no hold. It adds a log line that says which findings must be fixed before which step.
 
 ## Working habits
 

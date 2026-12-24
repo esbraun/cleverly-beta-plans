@@ -1,5 +1,7 @@
 # X315 pre-extension archive qualification
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 PRIORITY: fix study
 
 **No new data or drawing authority.** Read [operator](operator.md),

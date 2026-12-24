@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: Declare the measured targets of the structural nested mean rows
-status: cleverly-tmle #1309 merged, awaiting main CI 51610896502
+status: cleverly-tmle #1309 and follow-up #1311 merged, awaiting main CI 51631249586
 owner: Codex X317
-next: Fix independent-review.md finding 1 (the all-zero mean) in a follow-up cleverly-tmle PR, then close-row X317.
+next: The row owner verifies main CI 51631249586, then close-row X317 for both PRs.
 ---
 
 ## Log
@@ -28,3 +28,7 @@ next: Fix independent-review.md finding 1 (the all-zero mean) in a follow-up cle
 - 2026-12-24: Fast-forwarded `codex/x317-targets` @ 729933daa1904f8f71f81133028a9a0fe7c19b3b from `codex/x317-summary-test` @ 729933daa19. All three shard fixes independently cleared. PR body updated. Ruff and docs impact passed.
 - 2026-12-24: cleverly-tmle #1309 merged as 08edf92f4e7b from `codex/x317-targets` @ 729933daa19. All four head workflows successful, 29 passed and three conditional skips. Main run 51610896502 queued.
 - 2026-12-24: Independent review of merged #1309 found one major: the all-zero regimen mean is `ey_reference`, which the study scored, yet reads experimental. A follow-up PR from `claude/project-thread-v4r7hq` fixes it. Keep the row open until it merges.
+- 2026-12-24: Fix `claude/project-thread-v4r7hq` @ 75181ce8de0e747501b2027c1b4318c03ef09767 (merge base 2239d9229ed9). Implementation review found two minors and a nit, all fixed. Waiting for independent review, then open the PR with fix-pr-body.md.
+- 2026-12-24: Main 51610896502 passed. Plan rev 2 and focused review `codex/x317-zero` @ 9b9a1fc4292f accept the identity and check both clustered outcomes. Waiting for Claude to land #1311 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc. Codex will close after main CI.
+- 2026-12-24: X317 #1311 (`claude/project-thread-v4r7hq` @ 75181ce8de0e) before X315 (`codex/x315-variance` @ 19982e5de59) on _support_rows.py under existing order. X315 preserves the new targets. No action for X317.
+- 2026-12-24: #1311 merged as 78735a9e3f88 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc, all CI jobs green. Main run 51631249586 pending. The follow-up is done; the row can close once main is green.

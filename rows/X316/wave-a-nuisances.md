@@ -1,8 +1,11 @@
 # X316 Wave A nuisance arms and diagnostics
+Rev 4, 2026-12-24
 
-Design addendum to [plan rev 2](plan.md) at 2d3e1d1bfac1, §§2–5, and
-[inventory](inventory.md). Original library pins are at d895409fdc6. The revision
-below uses fe4325f3f1d including X237 and supersedes earlier width assumptions.
+Design addendum to [plan](plan.md) §§2–5 and [inventory](inventory.md).
+Use [nuisance evidence](nuisance-revision.md) for roles, controls and disposition,
+[width](width-plan.md) for eligibility and [sizing](sizing-revision.md) for counts.
+Original library pins are at d895409fdc6, width locators at fe4325f3f1d including X237.
+Reconcile with X316 4332c5dfc772 and main 2239d9229ed before use.
 S means tests/studies,
 C means src/cleverly, L means C/longitudinal. Static design only. No declaration,
 run approval, evidence or change to the existing owners.
@@ -18,7 +21,7 @@ None requires a stacked parametric score. C/_support_rows.py:6095–6103,6120–
 6151–6162,6231–6265 and S/curve_levels.py:85–171,194–250 fix the following roster.
 Keep the original study labels and declarations intact.
 
-| Row | n | Fitted plans | Scored per n per nuisance arm | Additional fitted arm |
+| Row | n | Fitted plans | Scored per n per nuisance arm | Adaptive companion |
 | --- | --- | --- | --- | --- |
 | G15 | 2,000 | both static | 10 | in-sample Donsker selection, fixed weights, iterated means |
 | G31.weighted | 2,000 | both static | 10 | in-sample Donsker selection, fixed weights, one-step hazards |
@@ -27,17 +30,47 @@ Keep the original study labels and declarations intact.
 | G17.three_arm | 2,000 and 16,000 | all three static | 3, arm1 only | five-fold adaptive, iterated means |
 | G31.three_arm | 2,000 | arm0, rule, policy | 9 | in-sample Donsker selection, one-step hazards on S3 |
 
-One owner and one adaptive study design per line and size gives **16 fit streams,
-126 size × arm × level positives per stage** before any additional horizon variants.
-Each arm has 51 at 2,000 and 12 at 16,000. Use separate study IDs and disjoint
-sampling roots for the additions, keeping owner roots and the early-fit exclusion.
-Each gets full primary, calibration, efficiency and control obligations and its own
-pilot. Pair all outputs of a fit and their derived controls through failures.
-Budget eight additional fit streams plus the cost of internal validation and retained
-prediction evaluation. Re-estimate throughput before booking. Recompute program-wide
-sizing and hold a level across dependent arms and rungs under plan §§3, 5.3–5.5.
+Keep all eight owners and eight adaptive companions. Add three independently
+required saturated hazard fits, one per G31 configuration at 2,000. Before extra
+horizon variants this gives **19 fit streams and 155 positives per stage**.
+Owner and adaptive each contribute 51 at 2,000 and 12 at 16,000. Saturated
+hazards add 10 + 10 + 9, giving 92 required and 63 diagnostic performance
+positives. Every fit gets pilot, primary, calibration, efficiency and control
+instruments. Budget all eleven additions including retained prediction evaluation
+and adaptive validation. Reprice and size A under its fixed share.
+Gate every correct arm on every rung. Publish the additional adaptive performance positives
+as diagnostics. Keep all controls, failure budgets, mandatory width and integrity checks
+required on every arm. Investigate every red under plan §5.5 before disposition.
 No learner-specific support field, success cutoff or exemption. Report the fitted
 choices in limits as study information. Users choose and validate their learners.
+
+## Paired sampling
+
+Use one fresh data draw per (owner design including size, stage, replicate)
+for all nuisance fits of that design. There are eight independent data streams
+per stage before variants. Preserve the original roots and stage separation
+in S/curve_levels.py:85–194 and [retired root exclusion](early-fit.md).
+The independent unit for simulation is this entire replicate vector. Each
+fit still has the owner's marginal data law. Pairing removes variation due
+to different samples in comparisons and aligns observed risk sets. There is
+no multiplication of effective R. These are linked measurements in one
+experiment, as allowed by guide/studies.md Sizing. Use distinct IDs and
+named disjoint learner, tuning and resampling streams for additions. Keep
+fixed engine settings and deterministic fits, including owner fold settings.
+Independent check and control experiments retain separate seeds. Derived
+displacements remain deterministic children of their own positives.
+
+Generate immutable input once or regenerate by the same data key. Verify
+frame, order, weights, analysis masks and data digest. Fit separately with
+no cross-fit sharing of predictions, fitted objects, selection, exclusions
+or failure handling between nuisance arms. Run all siblings through a
+single-arm loss. Retain missing components with reasons and charge every
+dependent gate, never restrict to complete pairs. Extend pilot vectors
+together. Rebuild required designs and their pruning with diagnostic files
+absent, then evaluate every companion against that frozen set. Neither
+diagnostic predictions nor their verdicts or widths can choose a donor,
+change its minima or save a design from pruning. Their required checks
+can still hold the group.
 
 ## Fitted nuisance specification
 
@@ -52,6 +85,22 @@ choices in limits as study information. Users choose and validate their learners
   The cell regressions span every finite history. No known nuisance or default
   library arm was substituted. S/point_survival_common.py:540–614 specifies
   weighted fitting, class order and the training-marginal unseen-cell fallback.
+* At X316 4332c5dfc772 keep S/point_survival_hazard_properties.py:153–178
+  and S/point_survival_curve_properties.py:304–327 as the owner path. In
+  separate study calls replace only the correct hazard slot with
+  CellMeans("hazard", scenario) from S/point_survival_common.py:582–666.
+  Bind the actual weighted or S3 scenario. Fit all 16 or 24 possible W by
+  treatment cells at each visit with observed weighted event proportions,
+  training-marginal fallback on unseen histories and the same engine bounds.
+  Keep both targeting walks distinct. This tests the estimator with unrestricted
+  cell hazards, including interactions omitted by the additive reference.
+  These cells span the truth. Each positive-mass cell's bounded weighted
+  numerator and denominator have root-n error and denominator limit above
+  zero, simultaneously by finiteness. Taking ratios gives root-n initial
+  error and, with the correct cell mechanisms, order 1/n products subject to
+  the owner's overlap, bounding and targeting conditions. Report constants,
+  boundary predictions and targeting movement. Retain the distinct nonzero
+  score witness below even if this fit solves its score already.
 * For **every fitted role** in the companion use a study-only convex stack.
   Candidate 1 is the same saturated cell fit for the role (CellMeans also for
   hazards). Candidate 2 pools histories by a weighted additive least-squares
@@ -169,9 +218,9 @@ No redraw, fallback solver selected by risk or learner-risk verdict.
 
 ## Width eligibility at fe4325f3f1d
 
-**Prerequisite.** Block implementation and reliance on legacy allowances until
-the separate X316 historical width correction has been independently reviewed
-and landed. It owns the S/point_survival_common.py:582–597 CellMeans ambiguity,
+**Prerequisite.** Before adaptive implementation or reliance on legacy allowances,
+complete independent review and resolution of [the historical correction](width-plan.md)
+on the X316 branch. That audit owns the S/point_survival_common.py:582–597 CellMeans ambiguity,
 affected-owner audit, recount and correction of C/_studied_widths.py:188–198
 (all four G14 entries), and the old-label comparison. Its current formula
 mistakes two binary L columns for treatment indicators and gives 23 instead
@@ -207,9 +256,53 @@ declaration because the same c can have different meanings across nodes.
 The G17 outer split has no width overlay
 (L/estimator.py:8454–8463), including with inner averaging. Assert its absence.
 
+### Companion feasibility at 4332c5dfc772
+
+At .02 the ordinary total risk-row and effective minority thresholds
+are 50d and 12.5d respectively before tolerance, with 50 times within-arm
+width for level rows. At S3 d=23 these are 1,150, 287.5 and 350.
+Both weighted walks at d=15 need 750, 187.5 and 350 with actual Kish
+masses. The additive fits cannot answer excesses at these widths, even
+within level. The new required fits offer the full 23/7 and 15/7.
+For each common successful draw the hazard mask, weights, event response
+and level combinations depend only on observed data and the fixed plans
+(L/hazard.py:1661–1720 and L/_node_widths.py:241–272,421–500).
+Verify identical ratio multisets including constant paths, raw units,
+contributing visits and null horizons between saturated and adaptive.
+Hence on complete vectors their unanswered indicators match for **any**
+frozen answer set, including after tail trimming and pruning. There is
+no claim about independent new samples clearing the retained minima.
+A red saturated donor, asymmetric failure or event deficit can still
+block. Score each arm separately even on matched samples.
+
+For Q the analogous plan-row and effective minority thresholds for
+d=7,15,31 are (350,87.5), (750,187.5), (1550,387.5). G15 uses only
+the first with actual weights. G14 uses all three at both sizes.
+The plan rows and terminal responses coincide on common successful
+draws. The earlier fractional responses can differ by learner
+(L/sequential.py:4138–4189, L/_node_widths.py:211–240). Recompute
+constant paths and both effective counts from each actual response.
+G17 remains split only. At each in-sample target let M be the misses
+of the matched required arm (saturated for hazards, owner for Q),
+B the companion-only misses and C the required-only misses under
+the final designs. Require M and M+B−C each at most floor(R/200).
+Include losses and event deficits in the sets. This identity exposes
+the risk of spending all slack even with equal columns. Keep the
+original ranking and trimming. Never lower a minimum to cover B.
+
+Before sizing, pin a complete pair, a changed fractional response,
+a skipped regression and asymmetric losses in each direction. At
+R=1,000, M=5 and B=1, fail with C=0 and pass with C=1 for the
+companion share. Reject an independent redraw, additive credit for
+a saturated excess, switched walks, a missing saturated gate and
+diagnostic influence on pruning. Repeat with an ineligible saturated
+source and no applicable answer. Require the hold even on green
+adaptive performance.
+
 ### Evidence joins
 
-Keep S/curve_levels.py:52–171 slugs and append '-adaptive' for companions.
+Keep S/curve_levels.py:52–171 slugs and append '-adaptive' for companions
+and '-saturated' for the three new required calls.
 Use the owner's same scenario, plans and visits in that slug, implementation
 cleverly. For each plan p and horizon k map printed risk_regimen[p @ t=k]
 to (row, level, descriptor, k, cause index 0, wald, wald). Descriptors are
@@ -217,7 +310,8 @@ to (row, level, descriptor, k, cause index 0, wald, wald). Descriptors are
 Use the actual fit cause None for the single-cause ratio lookup.
 Join by slug, n, phase, replicate, seed, cell and printed name. Use
 primary/{scenario} and interval_calibration/{p}_t{k}__{suffix}, suffix
-correctly_specified for owner and adaptive for companion. Pass that suffix
+correctly_specified for owner and saturated (distinct slugs), adaptive
+for companion. Keep a common data key and distinct fit IDs. Pass that suffix
 consistently through declaration, calibration generation, summary, failure
 rules and displaced-control joins. Pin the full positive-to-control graph
 including curve_level_primary_bias/{p}_t{k}__primary as a primary replay
@@ -225,14 +319,13 @@ including curve_level_primary_bias/{p}_t{k}__primary as a primary replay
 28–65, S/evidence/property_verdicts.py:1052–1070,1114–1136,1488).
 No duplicate width credit for the replay, controls, pilot or unscored arms.
 
-Per nuisance arm the in-sample portion is 48 levels at n=2,000 and 9 at
-16,000. Across both arms count 114 in-sample level cells per independent
-phase (228 primary plus calibration cells total) and 12 G17 cells per phase
-with split recorded as inapplicable to width. The adaptive addition alone
-costs 6 in-sample and 2 G17 fits per replicate across sizes. At provisional
-1,600 primary and 4,800 calibration draws it adds 38,400 in-sample and
-12,800 split calls, 364,800 in-sample target-width joins and 76,800 split
-target joins, before pilots and any further variants. Reprice at locked R.
+Owner and adaptive each contribute 48 in-sample levels at 2,000 and 9 at
+16,000. Including saturated hazards count 143 in-sample cells (86 required,
+57 diagnostic) and 12 split G17 cells (6 each) per phase, 286 and 24 across
+primary and calibration. For phase counts summing to T this costs 15T
+in-sample and 4T split fits, 143T width joins and 12T split joins before
+pilots and variants. Additions alone cost 9T and 2T fits, 86T and 6T joins.
+Reprice at locked counts.
 
 ### Decisions and verification
 
@@ -262,15 +355,15 @@ target joins, before pilots and any further variants. Reprice at locked R.
 3. Integrate the full roster into the reviewed width workflow and inventory
    (S/longitudinal_width_counts.py:103–166,469–545,562–617 and
    tests/unit/test_design_width_studies.py:1–9). Record all verdicts.
-   Only passing positive cells of a licensable group can supply new width
-   evidence. Count each phase, size, nuisance arm and target separately.
+   Prove eligibility with passing required sources alone. Never depend on a diagnostic
+   design. Count each phase, size, variant, nuisance arm and target separately.
    Keep lost fits in the denominator as unanswered, with failure IDs.
    Require at least ceil(.995 R) draws with **every** read ratio inside
    or answered. No design for fewer than one effective minority event per
    column (event units < 4 × columns). Such draws consume the same .5%
    allowance as all other unanswered draws. Use stable ranked candidate
    selection and downward unit rounding, then recheck the unrounded share.
-   If a required cell cannot qualify, hold the dependent interval group.
+   If any mandatory share fails, hold the dependent interval group.
    Remove the G15 uncounted reason only when passing eligible records
    supersede it. Retain the old red calibration explicitly.
 4. Scope any newly earned design to the exact target tuple above and actual
@@ -352,8 +445,10 @@ vectors after fold aggregation, retaining within-fit dependence. For each t ≤ 
 the products of Q[t,k] RMSE with g, each retention through t, raw cumulative d
 and bounded cumulative d RMSE against true d. Also use RMSE of 1−d/estimated
 bounded d and the signed integral of that factor times Q error. Scale products
-by sqrt(n) alongside unscaled values. These are diagnostics, no exact remainder
-claim. Apply actual resolved bounds to each raw prefix independently
+by sqrt(n) alongside unscaled values. For the [diagnostic reading](nuisance-revision.md)
+restore each measure's mass and account for the final fit and remaining terms.
+Initial predictions alone cannot bound final drift. Apply actual resolved bounds
+to each raw prefix independently
 (L/sequential.py:520–540). Keep zero raw denominators visible, never invert
 them or silently drop mass. Report raw and bounded tails, hit mass, targeting
 changes, warnings and failures by arm, fold, node and horizon.
@@ -374,7 +469,7 @@ Tabulate each node, arm, plan, ESS, unseen and constant training mass, fallback
 frequency and held-out errors on those strata. Preserve all histories in exact
 risk even when a held-out sample has none.
 
-Require design integrity, estimator calibration and controls on both rungs.
+Require design integrity, baseline estimator calibration and controls on both rungs.
 Sparse cells motivate diagnostics and the second rung. They never authorize
 discarding a draw, changing the key, reducing a gate or certifying a learner.
 Mutate weight omission, wrong class order, carried event timing, repeated g,
