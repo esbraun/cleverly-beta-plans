@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: [Plan rev 2](plan.md) ready for independent repeat review
+status: [Rev 2](plan.md) passed [repeat review](plan-review2.md). Starting implementation on `codex/x316-risks` @ b8da26d12e79.
 owner: Codex X316
-next: Check the remediation table and revision diff before implementation.
+next: Resolve the G51 theorem and support audit, then build wave A. No studies approved yet.
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: Check the remediation table and revision diff before implementation.
 - 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
 - 2026-12-24: Planning baseline #2374 merged. Plan rev 1 and inventory on `codex/x316-plan` @ f9d1672db3c9 cover 41 rows. Only level labels can move. Study sizes await design checks.
 - 2026-12-24: Rev 1 #2385 at 4fe0516ed684 reviewed at ebe457eb14d9. Adopted all five findings including G51 clipping and mixed verdicts. Rev 2 on `codex/x316-review` @ a7f6cec07975.
+- 2026-12-24: Rev 2 #2393 at 2d3e1d1bfac1 cleared all five findings on `codex/x316-repeat2` @ 9f8bb6af99ef. Library main b8da26d12e79 unchanged. X237 #1303 overlap order stands.
