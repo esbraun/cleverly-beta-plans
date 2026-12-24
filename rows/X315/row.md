@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: First driver repeat found nonfinite error loss at `codex/x315-variance` @ 16e98f3f6fd. No launch.
+status: Sizing pilot reviews passed at `codex/x315-variance` @ c7f6f61e36b. Waiting for GCP capacity.
 owner: Codex X315
-next: Repair nonfinite records and failure ordering. Repeat independently, update brief and verify capacity.
+next: While waiting, prepare advisory probes and legacy calculations. Check X325 and X313 integration and refresh pins if needed. Recheck ownership, overlap and capacity before launch.
 ---
 
 ## Log
@@ -24,3 +24,4 @@ next: Repair nonfinite records and failure ordering. Repeat independently, updat
 - 2026-12-24: [Forecast review](pilot-forecast-review.md) found two sizing issues. Corrected both, 20 deterministic checks passed and [repeat](pilot-forecast-repeat.md) cleared them. Provisional [brief](pilot-brief.md) on `codex/x315-pilot-gates` @ b29e462a3f2c. X313 remains unmerged at library main b10cc1be853. No draws.
 - 2026-12-24: [Design](pilot-design-review.md) and [projection scope](projections-repeat.md) reviews cleared. [Driver review](pilot-implementation-review.md) at `codex/x315-pilot-remediation` @ afe33d4c6376 requires fixes. Rebuild before projection at d44b52227c6. X325 #1308 goes first on tmle.py under prior agreement. Preparing rerun declarations on `codex/x315-registered-design` from 38ca17ab750c.
 - 2026-12-24: [Driver repeat](pilot-implementation-repeat.md) on `codex/x315-pilot-repeat` @ 7243f137be4b confirmed projection and denominator fixes but retained a diagnostic finding. 14 deterministic checks passed. Draft rerun calculations on `codex/x315-registered-design` @ ed968678d5fb. GCP preview USD 0.26, three occupied slots.
+- 2026-12-24: All 18 driver checks passed. Clean [driver](pilot-implementation-repeat2.md) and [design](pilot-design-repeat.md) repeats, [brief](pilot-brief.md) pinned on `codex/x315-pilot-readiness` @ 0a9ada6b2585. All slots occupied by X310 and X313. No VM reserved.
