@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Smoke verified, pilot preflight stopped at cv_equal100/3416 before any draw. VM and disk removed.
-- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ 1148fde3fe4. `codex/x315-pilot-ckpt` @ 04da85b0d689.
+- State: Reviewing the pilot allocation correction on `codex/x315-variance` @ 823ce50cbd3. No new launch.
+- Branches: `codex/x315-variance` @ 823ce50cbd3. `codex/x315-impact` @ 1148fde3fe4. Plans `codex/x315-seed-repair` @ 138f8bfdafff.
 - Open PRs: none for the library.
-- Running jobs: None. x315-pilot-a VM and disk absent, smoke backed up, pilot stopped before any draws.
-- Scratch: Checkpoint branch codex/x315-pilot-ckpt @ 04da85b0d689. Operator cleanup in progress. Prior x315-block-a scratch blocked.
+- Running jobs: None. Both X315 instances and disks absent. No pilot data or acceptance.
+- Scratch: Pushed checkpoint branches retained. Pilot operator copies and worktree removed. First diagnostic scratch blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Declare and review deterministic collision handling, preserving smoke exactly. Resolve the separate advisory reviews. No forecast or acceptance.
+- Next step: Clear implementation and design repeats for the correction. Preserve original smoke. Repair remaining advisory findings separately.
 
 ## Diagnostic and shared file log
 

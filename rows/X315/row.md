@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Smoke verified, pilot preflight stopped at cv_equal100/3416 before any draw. VM and disk removed.
+status: Reviewing the pilot allocation correction on `codex/x315-variance` @ 823ce50cbd3. No new launch.
 owner: Codex X315
-next: Declare and review deterministic collision handling, preserving smoke exactly. Resolve the separate advisory reviews. No forecast or acceptance.
+next: Clear implementation and design repeats for the correction. Preserve original smoke. Repair remaining advisory findings separately.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: Declare and review deterministic collision handling, preserving smoke exac
 - 2026-12-24: [Runtime and Wald](impact-review1.md) and [primary and property](impact-review2.md) reviews at `codex/x315-impact-remediation` @ 16177ac58544 found an invalid historical dimension and failure-handling gaps. Corrected W1–W3 at 063eb3e8430, eight fixed tests passed. X317 #1309 goes first on support rows per #2379. No changes to pilot pin.
 - 2026-12-24: GCP focused suite passed in 389.92 seconds with 113 warnings and a clean checkout. Started smoke on `codex/x315-variance` @ c7f6f61e36b. P1 corrected at `codex/x315-impact` @ cafc0d32eab. No registration changes.
 - 2026-12-24: Authorized pilot after 18 smoke checks and fresh ownership verification. [Schedule stop](pilot-stop.md) after 14s with zero pilot files. Smoke on `codex/x315-pilot-ckpt` @ 04da85b0d689 and `codex/x315-pilot-draws` @ 12db1b92c691. VM estimate USD 0.0310. Advisory fixes through 1148fde3fe4.
+- 2026-12-24: [Amendment](seed-repair.md) on `codex/x315-seed-repair` @ 138f8bfdafff after schedule stop. Twenty fixed driver tests passed on 823ce50cbd3. [Third advisory review](impact-review3.md) requires additional failure accounting. Prior fixes through `codex/x315-impact` @ 1148fde3fe4.

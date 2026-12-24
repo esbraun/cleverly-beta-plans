@@ -14,3 +14,13 @@ at aacf037ffa8 against plans e571ef9b8aff. No fits or draws.
 Verified three-file production diff against merge base, archive call
 signature, paired seed order, split phase formulas, journal chaining and
 tier additions. No validation exemptions or weakened thresholds found.
+
+## Remediation
+
+| Finding | Resolution | Verification to repeat |
+| --- | --- | --- |
+| W1, W2, W3 | 063eb3e8430 verifies D1 size separately, classifies losses individually and captures support labels apart from interval availability. | Eight fixed tests passed. Verify the historical dimensions, failure stop and unchanged-inference promotion check. |
+| C1 | ebba95f8235 validates registered rows, keeps the sample witness and checks initial losses by arm and side. | Ten tests passed, including zero SE and systematic loss. |
+| R1 | 1148fde3fe4 charges setup and replay CPU, records anchor read and revalidation, and retains conservative charges for interrupted operations. | Fifteen synthetic tests passed. Check interruption and cap logic. |
+
+All adopted. No production, registered data or threshold changes.
