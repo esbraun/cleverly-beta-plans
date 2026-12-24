@@ -14,3 +14,4 @@
 - x210-check-a checked out the exact pushed commit, clean upstream and LF data. Python 3.13 locked dev and docs sync passed on 8 CPUs.
 - Repository-wide Ruff check and format check passed. No evidence registration or generation.
 - mypy passed. The prose scan reported zero unjudged findings.
+- Sweep coverage, plotting result matrix and simultaneous cells passed 1,677 tests. Stacked draw count, tolerance, quantile and diagonal mutations passed 8 checks, 35 deselected. Commands in checks.md.
