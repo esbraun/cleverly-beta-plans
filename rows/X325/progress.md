@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Library PR #1308 at `codex/x325-folds` @ b7dcaa485e48. CI rerunning after the same-page link fix.
-- Branches: Library `codex/x325-folds` @ b7dcaa485e48 contains `codex/x325-mass` @ a6b0e2e27f3, `codex/x325-witness` @ af6d23d5c1b and `codex/x325-ratio` @ abcecf83054b.
+- State: Library PR #1308 at `codex/x325-folds` @ 42b3a311659c. CI running after two shared-test repairs.
+- Branches: Library `codex/x325-folds` @ 42b3a311659c contains `codex/x325-mass` @ a6b0e2e27f3, `codex/x325-witness` @ af6d23d5c1b and `codex/x325-ratio` @ abcecf83054b.
 - Open PRs: cleverly-tmle #1308, running CI.
-- Running jobs: PR CI only. VM and disk gone. Review worktrees removed.
+- Running jobs: PR CI only. GCP clean.
 - Scratch: temporary worktrees audit-6635plans and audit-6635lib, dependency directory x325deps and cache x325massruff.
 - Open decisions: none for Eric.
-- Next step: Verify all checks, including a clean strict build on b7dcaa485e48. Merge #1308 once green, check main CI, archive.
+- Next step: Verify all CI checks at 42b3a311659c and check Red main, then merge #1308, verify main and archive.
 
 ## Study inventory
 
