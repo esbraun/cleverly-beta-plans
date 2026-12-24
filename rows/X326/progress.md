@@ -2,14 +2,14 @@
 
 ## Current state
 
-- State: Part B, steps 1 and 2 of [brief-part-b.md](brief-part-b.md). The study module, its gates and its pilot script are written; the pilot runs and the design test is next. Nothing is declared yet.
-- Branches: cleverly-tmle `claude/project-thread-slk783`.
+- State: Part B, steps 1 to 3 of [brief-part-b.md](brief-part-b.md). The study module, its gates and its design test are written. The first design review has no blocker, and its three findings are fixed. The pilot runs; nothing is declared yet.
+- Branches: cleverly-tmle `claude/project-thread-slk783` (the study, and later its declared commit, which must not move during the runs) and `claude/project-thread-slk783-partb` (the same plus the review fixes, the registry rows, their tests and the docs).
 - Open PRs: none.
 - Running jobs: the pre-declaration pilot, 4,000 draws a fit, in the row thread's cloud session: `python -m tests.studies.ovb_limit_plain_pilot --raw ~/x326/pilot --jobs 4`, then the same with `--summarize`. It resumes by block and nothing depends on the machine, so a fresh agent reruns it (about 16 CPU-hours) if the session is lost. `Scratch: ~/x326`
 - Open decisions: none.
 - Waits for: the pilot.
-- Next step: write `tests/unit/test_ovb_limit_plain_design.py`, compute the joint pass probability, then the design review.
-- Settled while writing the module: the event floors of the binary rows (275 in both) are a function of the primary seeds alone, so they are fixed before the run; shards split every fit's draws evenly, as in `ovb-limit-default-level`, and not by fit.
+- Next step: summarize the pilot and run the sizing tests, take the review fixes and main into the study branch, second design review, declaration commit, smoke, then fill the blanks (`@...@`) of [runner-brief.md](runner-brief.md) and hand it over.
+- Settled while writing the module: the event floors of the binary rows (275 in both) are a function of the primary seeds alone, so they are fixed before the run; shards split every fit's draws evenly, as in `ovb-limit-default-level`, and not by fit, so the runner table of brief-part-b.md is replaced by the one in runner-brief.md; `C5` takes 60,000 draws.
 - Follow-up: [X328](../X328/scope.md), whether other registry rows need a cap on p^2/n.
 
 ## Log
@@ -36,3 +36,5 @@ One dated entry per step, newest last.
 - 2026-12-24: the paired probe of the shipped rule passes all 165 gated readings, the diagnostic covers seven laws, and review e and the second independent pass are answered. PR 1310 pushed with the final numbers.
 - 2026-12-24: Part A merged in cleverly-tmle PR 1310 (`86918701`), every CI job green.
 - 2026-12-24: claimed for Part B. Study module, property gates and pilot script written; pilot started.
+- 2026-12-24: [design-review.md](design-review.md), first pass, before the pilot ended: 0 blockers, 3 should-fix, 5 nits. All three fixed (C5 at 60,000 draws, the plain share for the control of the old rule, a function that runs the diagnosis of a red adaptive cell).
+- 2026-12-24: registry rows of a bound with no feature written on the second branch, with the plug-in row and its tests; the three `plain` rows stay unbuilt until the study passes.
