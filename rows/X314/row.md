@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: GCP smoke and sizing pilot launched for `codex/x314-sparse` @ b8036ff0f3dc. Registration adapters on `codex/x314-harness` @ 42e467df5ab
+status: Smoke passed, sizing pilot running for `codex/x314-sparse` @ b8036ff0f3dc. Registration adapters on `codex/x314-harness` @ 42e467df5ab
 owner: Codex X314
 next: Watch the [approved run](pilot-brief.md), verify each snapshot and push, then read pilot outcomes before registration.
 ---
@@ -41,3 +41,4 @@ next: Watch the [approved run](pilot-brief.md), verify each snapshot and push, t
 - 2026-12-24: Integrated X321 (#1307) on `codex/x314-harness` @ 42e467df5ab. No change to the reviewed two-sided pilot. Still waiting for one VM.
 - 2026-12-24: X314 (`codex/x314-harness` @ 42e467df5ab) shares tmle.py, summary vocabulary and inference docs with X325 (#1308 @ 7a1953686b86). Existing first-ready order applies. X314 takes earlier merges and preserves clustered refusals.
 - 2026-12-24: One Spot VM launched at 13:37:58 UTC on the approved x314-pilot-a wave. Two hours reserved at up to USD 0.26. No certification draws. X317 and X325 order confirmed in both logs.
+- 2026-12-24: All 19 driver and design tests passed. Smoke files on `codex/x314-pilot-ckpt` @ cdf106bfe2de. The 4,000-draw pilot started at 13:40:43 UTC.
