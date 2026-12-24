@@ -3,7 +3,7 @@ priority: S3
 title: [Let the learned-rule limit study run again on its S5 cell](scope.md)
 status: waiting for independent review
 owner: project thread "Fix learned-rule limits study rerun [X329]"
-next: Eric chooses what users see on one-sided rules (plan.md, Open choice); independent review; then the PR.
+next: Independent reading of the caution at cleverly-tmle `701d4410`, then the PR.
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: Eric chooses what users see on one-sided rules (plan.md, Open choice); ind
 - 2026-12-24: [review of the fixes and the caution](caution-review.md): 2 majors, fixed. The caution now reads the share the rule gives each treatment (plan rev 6).
 - 2026-12-24: [second independent review](independent-review-2.md) of `d73cb5bb` [checked](independent-review-2-check.md): no blocker and nothing holds the count fix. In the draft caution: read coverage from the library interval, print no 66% in the note, carry the caution to stored copies, and add a fitted cluster test.
 - 2026-12-24: second independent review: no blocker; its findings are fixed on the branch (cluster test, coverage read with the library's interval, texts, copies of the estimate). Plan rev 7.
+- 2026-12-24: Eric chose `supported` plus a caution that gives the true reason.
