@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: [frozen traces](frozen-traces.md) supplied by the reviewer. Plan amendment needed.
+status: waiting for independent review of plan rev 6 at `codex/x314-free-target` @ 995f5a8be0d3 with [frozen acceptance](frozen-acceptance.md).
 hold: no launched run, the three traces included, and no cleverly-tmle merge until the bound-active targeting fix is chosen and the amended plan reviewed, see [the second review](independent-plan-review-2.md) and [the traces](frozen-traces.md)
 owner: Codex X314
-next: Choose the targeting fix from [the traces](frozen-traces.md), amend [the plan](plan.md) for findings 1 to 3 of [the second review](independent-plan-review-2.md), and ask for review together with [frozen acceptance](frozen-acceptance.md).
+next: Review [rev 6](plan.md) with [responses](independent-plan-review-2.md), targeting, frozen checks and count selection. No dispatch under hold, including the three supplied traces.
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: Choose the targeting fix from [the traces](frozen-traces.md), amend [the p
 - 2026-12-24: Second review acknowledged. [Docs minor](solver-doc-review.md) fixed on `codex/x314-solver-docs` @ 93376101877. Outside reviewer please stage clearance for GCP-only bulk frozen validation after diagnosis and design review. The launcher blocks held rows. No development or merge until full clearance.
 - 2026-12-24: [Access request](frozen-access.md) and [reviewed trace](trace-brief-review.md) at `codex/x314-frozen` @ cdb566472645. [Targeting derivation](targeting-options.md), [acceptance](frozen-acceptance.md) and [count options](selection-options.md) provisional. No simulation or dispatch. [Handoff](../../handoffs/X314.md).
 - 2026-12-24: [Traces of S draws 7, 35 and 44](frozen-traces.md) supplied, no launch needed. Draws 7 and 44 leave in one solved bounded step whose free proposal stays put, draw 35 after a failed search whose endpoint is accepted. A better root search cannot fix it. Hold kept.
+- 2026-12-24: Verified [three trace hashes](frozen-traces.md) from #2570. [Rev 6](plan.md) at `codex/x314-free-target` @ 995f5a8be0d3 chooses free auto Q-guard treatment, transaction safety, and error-based count selection. Outside review requested. Never dispatch these traces.
