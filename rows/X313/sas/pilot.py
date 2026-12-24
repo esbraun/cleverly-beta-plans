@@ -8,7 +8,13 @@ warnings.simplefilter("ignore")
 from pathlib import Path
 from tests.studies import sparse_arm_support as sas
 
-sas.SEED_PREFIX = "x313-sparse-arm-pilot"
+PREFIX = "x313-sparse-arm-pilot"
+REGISTERED = {c.name: sas.seed_root(c.name) for c in sas.CELLS}
+sas.SEED_PREFIX = PREFIX
+if hasattr(sas, "RERUN_PREFIX"):  # the code after the pilot's commit reads this one on a rerun cell
+    sas.RERUN_PREFIX = PREFIX
+if any(sas.seed_root(c) == r for c, r in REGISTERED.items()):
+    raise SystemExit("the pilot would draw the registered seeds")
 SIZES = {c.name: 1200 for c in sas.CELLS if c.clustered} | {"ct_equal100": 12000}
 
 if __name__ == "__main__":
