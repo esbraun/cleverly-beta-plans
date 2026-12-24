@@ -96,14 +96,14 @@ Move logit(psi_hat) by x standard errors and log(b_hat) by y standard errors. Le
 
 The half-width is the larger of two distances, plus the stopping margin m, which is an allowance for bias and is added outside:
 
-1. *Ellipse.* The farthest that the end moves toward the limit over x^2 - 2 rho x y + y^2 <= z^2 (1 - rho^2). Each part moves on its own scale. Where z se(b)/b passes 1, the exponential of the bias term continues along its tangent.
+1. *Ellipse.* The farthest that the end moves toward the limit over x^2 - 2 rho x y + y^2 <= z^2 (1 - rho^2) with |x| <= z. Each part moves on its own scale. Where z se(b)/b passes 1, the exponential of the bias term continues along its tangent.
    A part that moves against the end offsets it by at most its shorter side, because a skewed scale would offset too much on its longer side.
 2. *Carried distance.* d se(phi_s) / se(phi_psi), with d the distance from psi_hat to the estimate's own one-sided limit on that side.
 
 With several splits the errors come from the median rule, which obeys no triangle inequality. rho is then cut, and where se(phi_s) exceeds the sum of the two parts' errors the ellipse distance grows by that ratio.
 The rule gives the half-width, and the caller adds it to the reported end. The two harnesses that read the inner side of an end use the same rule with the side swapped.
 
-- *It is asymptotically Theorem 4's limit.* On each scale the move is linear to first order, so distance 1 is z se(phi_s) (1 + O(1/sqrt(n))), and so is distance 2. This holds at every fixed s, whether or not theta(s) lies in (0, 1).
+- *It is asymptotically Theorem 4's limit,* for a fixed mean inside its range and an end whose variance does not vanish, on one split, or on several whose errors agree to first order. Where rho is cut at -1 the limit is longer. On each scale the move is linear to first order, so distance 1 is z se(phi_s) (1 + O(1/sqrt(n))), and so is distance 2. This holds at every fixed s, whether or not theta(s) lies in (0, 1).
 - *At s = 0 both distances are d,* so a bound at no confounding agrees with the estimate's `ci`.
 - *It is nested in the level, without a stopping margin.* What the margin adds shrinks as the level rises, so with a margin near one standard error the order can break by a few percent. Without one, the region grows with z, each part's move is monotone, so its maximum lies on the edge and grows; d / se(phi_psi) grows too.
 - *The robustness value is one root.* On one split and the outer side, the distance from psi_hat to the limit is convex and strictly rising in s. The ellipse part is a maximum of functions linear in s, each rising. The carried part starts at the same value and is convex, so where it exceeds the ellipse part it is above its own start and rises from there on.
@@ -287,7 +287,7 @@ the committed rows. If the cells' recorded configurations do not cover the row, 
 ### Registered studies that Part A moves
 
 `learned-rule-ovb-limits` and X321's `ovb-limit-default-level` read range-logit limits through the shipped rule, on common outcomes with hundreds of events in each arm. In the parametric fits of the pilot the shipped and the repaired limit differ in coverage by at most .015 at multiplier .274, the largest strength at which either study gates a coverage. By default both stand, each with a `recorded-before.md` row. A paired probe
-decides: refit 1,000 committed draws of each range-logit cell, read both rules, and add the paired change in coverage to the committed coverage. The coverage is the one that the study gates: two-sided for the learned-rule study and for study D's primary phase, one-sided for study D's families. The 99% interval of the sum uses both variances, that of the committed coverage at its size and that of the paired change at the probe's.
+decides: refit 1,000 committed draws of each range-logit cell, read both rules, and add the paired change in coverage to the committed coverage. The coverage is the one that the study gates: two-sided for the learned-rule study and for study D's primary phase, one-sided for study D's families. The 99% interval of the sum uses both variances, that of the committed coverage at its size and that of the paired change at the probe's. The covariance of the two is never positive, so leaving it out widens the interval. The change is the share of draws gained less the share lost. Each share has its exact 99% interval, so that few or no changes do not read as certainty, and MOVER combines the three parts.
 If it lies inside the study's band for every cell, the study stands. If it crosses an edge, the probe takes more committed draws, up to all of them. With all of them, the repaired coverage is read by the study's own gate. A cell whose interval still leaves the band has its fit rerun under a fresh declaration in this row.
 
 `ovb-limit-coverage` stands with no probe: its gated statistic, the end plus or minus 1.96 SE, does not move. Its harness changes (section 3, item 4), and a replay of 20 draws a cell must return the committed rows.

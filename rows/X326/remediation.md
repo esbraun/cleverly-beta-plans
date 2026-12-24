@@ -19,3 +19,18 @@ The rule changed after the independent review: plan rev 7, section 2. Commits ar
 All ten findings adopted. 1 to 3 and 10: the tests now fail without the caps, the cut and the range width, and the inner-side controls assert their unmutated value.
 4 to 6: the level claim is stated without a stopping margin, and the strength claim as a convex distance, in the docstring, `inference.md` and plan section 2.
 7 to 9: the diagnostic adds the floored root and says where `normal` covers more; the plan's table adds `normal` and the emptier arms.
+
+## Second pass of the independent review ([report](independent-review-2.md), [check](independent-review-2-check.md))
+
+| finding | answer |
+| --- | --- |
+| 1, the search can take the smaller of two maxima | every peak of the periodic grid is refined, in the package and in the test oracle. Both near-tie inputs are tests at both ends, by strength and by level, and fail on the old search |
+| 2, a combined bias error of 0 skips the carried distance | only a zero bias term returns early now; the five-split input is a test |
+| 3, the first-order claim is too broad | its conditions are in the docstring, `inference.md` and plan section 2 |
+| 4, the paired gate leaves out a covariance | plan section 5 says why that is wide. The reader gives gains and losses exact intervals |
+| 5, the ellipse is unbounded at a correlation of -1 or 1 | "with abs(x) <= z" added in both texts |
+
+## Review e ([report](impl-review-e.md))
+
+All five findings adopted. Finding 3: the reader combines the committed coverage, the gains and the losses by MOVER, with exact 99% intervals for the last two. Simply adding the three ends, a stricter reading than the plan's, had left S7 upper at .975 below its floor (.9543 against .955).
+So 3,000 more committed draws of S7 were refitted: its lower end is now .9624. All 165 gated readings pass.
