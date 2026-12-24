@@ -1,6 +1,6 @@
 # X315 Narrow the calibrated variance on well-supported fits
 
-Rev 5, 2026-12-24. Supersedes the unprotected local pooling after
+Rev 6, 2026-12-24. Supersedes the unprotected local pooling after
 [repeat review](plan4-repeat.md) and the earlier
 [independent review](independent-plan-review.md). The launch hold
 remains until independent clearance. No inherited run authority.
@@ -269,7 +269,7 @@ Recompute movements. Do not extrapolate the old 160 effect.
 5. **No support transitions through pooling.** If still eligible, build both candidate
    mechanisms before choosing one. For each possible reference, compute all of the
    following from the two actual variance arrays, after the numeric bounds or auto cap
-   and after encoding the pair odds as ratios (`_propensity_calibration.py:477-527`).
+   and after encoding the pair odds as ratios (`_propensity_calibration.py:528-549 at 19982e5de59`).
    Use the projected proposal. Use the original row order and the same float operations as the count path.
    In particular do not substitute the theoretical pre-cap balance or a raw score.
    For a marginal arm a the weighted block h on its rows is w/gᵛ_a. For every
@@ -341,13 +341,14 @@ carrier and relative-frequency screens. For either marginal the ratio of rare to
 common inverse weights is 9 at 20 and 1.5 at 160. K=(20r²+180)²/(20r⁴+180)
 therefore goes from 24.6575342466 to 180. Require the exact flags and the sparse
 label on both means and the difference at 20 and Guarded, with diffuse residuals.
-Force pooling past both guards and require support promotion and the erroneous
+Use unrestricted U (fresh minimum 160 without the risk screen,
+projection or support veto) and require support promotion and the erroneous
 narrowing. For equal conditional residual variance the arm sum of squared inverse
 weights drops from 20×10²+180×(10/9)² to 20×(20/7)²+180×(40/21)²
 (the pooled T is 350/400). Use opposite unit residual
 signs balanced within each carrier group so centring cannot mask the change.
 
-In the .4/.6 example T also blocks the merge. Use a forced union to
+In the .4/.6 example T also blocks the merge. Use that same unprojected U to
 isolate the support helper. For the **integrated** veto use 72 and
 108 treated out of 200 each, fitted .38 and .52. T is 18/19 and
 27/26 for treated and 32/31 and 23/24 for controls. Both pass

@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review of plan rev 4 at `codex/x314-extension-read` @ 0f799471d689.
+status: waiting for independent review of plan rev 5 at `codex/x314-solver-review` @ 468db967d19a.
 hold: no registered run until the plan is amended and reviewed again, see [the review](independent-plan-review.md)
 owner: Codex X314
-next: Repeat [outside review](independent-plan-review.md) on [plan](plan.md), [solver scope](solver-scope.md), [bound analysis](bound-analysis.md) and [boundary design](boundary-design.md). Keep hold until reviewer clearance.
+next: Repeat outside review of [plan](plan.md) including [root recovery](root-remedy.md) and all [responses](independent-plan-review.md). No launches or library merge under hold.
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: Repeat [outside review](independent-plan-review.md) on [plan](plan.md), [s
 - 2026-12-24: Rev 3 responds to all six findings at 189005790790. Endpoint objective repair first. Keep warning identity on the same solver and disclose solver-induced movements separately. Waiting for outside review.
 - 2026-12-24: Rev 4 addresses the [early return and L findings](plan-review-3.md) at 0f799471d689. [Extension](extension-results.md) verified on `codex/x314-extend-ckpt` @ a153ba6c72fd, 12,808 files. VM and disk absent. Estimated USD 0.2398. Operator cleanup denied. Hold remains.
 - 2026-12-24: [Rev 4 internal repeat](plan-review-4.md) clean at a14e890b1a02. [Extension review](extension-results-review.md) rounding corrected. Separate solver work on `codex/x314-solver` from 2239d9229ed. Outside review pending. No launches.
+- 2026-12-24: Objective correction and regression tests on `codex/x314-solver` @ f2b4c9f53e7. [Two feasible-root issues](mechanism-review.md) need separate recovery and repeat review. Rev 5 at 468db967d19a pending clearance.

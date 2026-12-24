@@ -1,11 +1,16 @@
 # X316 — Calibrate the arm risks that no study scored
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
 
 ## 0. Sources read
 
-Plans base `4fe0516ed684`. [Scope](scope.md) defines the acceptance set. [Inventory](inventory.md)
-is the target-by-target appendix to this revision. The library pins below and there are at
-`b8da26d12e79`. Paths beginning `S/` expand to `tests/studies/`, `U/` to `tests/unit/`,
+[Scope](scope.md) defines acceptance. [Inventory](inventory.md) is the target appendix.
+Original inventory and unqualified locators below use library `b8da26d12e79`.
+The design supplements use X316 `4332c5dfc772` and main `2239d9229ed`, with earlier
+source pins marked separately. Reconcile both trees on each declaration commit.
+Use [sizing](sizing-revision.md), [G51](g51-revision.md), [nuisance evidence and controls](nuisance-revision.md),
+[Wave A](wave-a-nuisances.md), [width rules](width-plan.md) and the [B–D register](width-revision.md)
+as binding parts of this plan. No launch or support change follows from this revision.
+Paths beginning `S/` expand to `tests/studies/`, `U/` to `tests/unit/`,
 `R` denotes `src/cleverly/_support_rows.py` when followed by a line number.
 
 * R:9368–9510 and `src/cleverly/_support.py:3419–3447` give the declaration and matching rule.
@@ -101,14 +106,19 @@ including internal product floors. Consistency alone may leave a first-order ter
 one-wrong reduction the corresponding H1 residual restriction or H2 level-set preservation
 and remaining rate conditions are still necessary for the cited argument. Partial declaration
 alone is insufficient. Include the non-H1 diagnostic in §5. No one-wrong estimated-index interval
-is licensed. Before implementation proceeds audit and correct the unconditional theorem wording
-and check the actual label promises with the bug owner. For each proposed G51 interval require
-a reviewed argument for negligible bounding remainder at root-n scale, including the fitted
-limit or a bound uniform over the relevant fits. A small numerical estimate, absence of sample
-hits, correct unbounded specification or passing finite-size cells cannot supply that argument.
-Without it keep the coordinate experimental with a theory hold, even on green cells. If the
-current status or an existing claim is wrong, escalate and resolve the defect first within
-the project's bug process. No new inference status or change to the estimator is authorized.
+is licensed. A binding floor can leave constant drift with a wrong hazard and first-order
+error even under correct pre-bound models. Keep the root-n requirement for **interval
+validity**. Passing finite-size gates cannot establish it.
+
+Apply the [G51 decision and proof obligations](g51-revision.md) before spending. The
+proposed **measured finite-size claim** requires the additional uniform .01 reference-SD
+screen at every studied size on the specified joint event of probability ≥.9999. Declared
+clears the proposed calculation subject to review. Estimated lacks a sufficient fitted
+neighborhood including auxiliary scores, so keep all eight new estimated levels on
+theory hold. Audit both arms and their difference at visit 5 on both rows with the owner.
+Resolve any overclaim as a possible support bug first. Until Eric decides the claim,
+the audit closes and independent review clears the design, no G51 booking or run of any
+kind. No change to old labels, inference status, bounds or estimator is authorized.
 
 ## 3. Implementation boundary
 
@@ -146,11 +156,13 @@ the project's bug process. No new inference status or change to the estimator is
 
    Replace the per-positive reverse obligation for these records at
    `U/test_measured_target_inventory.py:688–751` by a check of the **entire** group.
-   Bind each evidence ID to its observed verdict and its group's final disposition. Every
-   licensed group needs a declaration, all required controls green and all positives green
-   or individually approved stated shortfalls (§5.5). A held group needs a named owner, precise
-   reason and at least one still-failing linked check or reproducible structural or theory
-   blocker. Assert absence from every covering range including equivalent prefixes and point
+   Freeze [required and diagnostic roles](nuisance-revision.md) before pilots. Bind every
+   ID to its observed verdict and final disposition. A license needs the declaration, all
+   controls green, required positives green or individually approved stated shortfalls,
+   and every mandatory check in §5.5. Publish diagnostic reds with their dispositions.
+   A held group needs a named owner, precise reason and a linked failing check,
+   unresolved discrepancy or reproducible structural, theory or width blocker.
+   Assert absence from every covering range including equivalent prefixes and point
    implications, respecting pre-existing coverage by another interval. Even a green primary
    in that group remains visible with its actual verdict. Verify printed shortfalls against
    individual failed licensed IDs and publish all held verdicts separately. Existing RED at
@@ -203,6 +215,10 @@ the project's bug process. No new inference status or change to the estimator is
   modules in `tests/tiers.py` and `tests/docs_map.py`, respect CI budgets and list every shared
   test change with its retained counterexample in the PR. No full local/cloud suite.
 
+Also test the exact width joins and old-label isolation in [width §§5–7](width-plan.md)
+and the evidence-role, drift and shift mutations in [nuisance evidence](nuisance-revision.md)
+and [G51 checks](g51-revision.md). Fail on any missing target, variant or dependency.
+
 ## 5. Study design
 
 ### 5.1 Records in execution order
@@ -235,20 +251,13 @@ order are fixed. Rungs are separate records. This is fixed-size calibration, wit
 | D G68 | `deep_ltmle_crossfit.py:92–98,249–350`, `deep_ltmle_stack.py:115–126,401–445`. Five-node censored nonlinear law, five folds, JS stack and KS declared companion. Jointly integrate W1,W2 and the first k independent normal innovations by Legendre/Hermite quadrature for k=1,2, checking doubling against independent integration | 2,000, 1,600 h combined initially |
 
 Do not pool results across rungs or treat a larger size or known mechanism as rescuing the smaller
-or estimated one. For G51 add a distinct non-H1 stress stream at all three sizes, wrong constant
-hazard and estimated treatment logit fitted on W1,W2 with an added n^(-0.3) × (W1 − 2 W2)
-perturbation transverse to the true treatment index, fitted retention and the owner's guarded fit.
-At visit 1 the wrong hazard residual varies along equal treatment-index lines. Check the nonzero
-conditional covariance with this perturbation by quadrature before declaration. Compare signed
-bias/SD and coverage with all factors known on matched draws, retaining both as **diagnostics**,
-3,200 draws per rung, 150 h per rung per arm. No coverage claim or required rejection there.
-A vanishing witness requires a design fix. For every declared, estimated and diagnostic
-G51 fit report arm, horizon and time-specific raw and bounded products, hit counts, lower-tail
-mass, other denominator floors and changes to the weighted residuals and correction scores
-in an independent calculation. Integrate over known W tails as well as observed histories.
-Separate the clipping contribution from the index perturbation using matched raw/bounded
-score evaluations. Keep the shipped fit unchanged. Apply §2 to both randomized configurations
-and the observational path. Keep the stress results descriptive.
+or estimated one. Reserve no G51 hours. Subject to §2 and separate clearance, use the
+[paired non-H1 diagnostic](nuisance-revision.md) at n=4,000 only, 3,200 observational
+L-S pairs. Compare perturbed and known factors on matched draws at a1 visit 1. Require
+quadrature, the signed bounded-score witness, pilot variance justification and ≥.90
+detection power before declaration. Report the prespecified displacement and attribution
+separately. This cannot earn an interval. Apply the [raw and bounded score audit](g51-revision.md)
+to every authorized G51 fit.
 
 For G68 retain the actual trained network, stack,
 mechanism estimation and nuisance-error reporting. KS cannot license JS.
@@ -290,32 +299,37 @@ and zero-variance cases before declaration.
 
 ### 5.3 Gates, replication and control power
 
-Each configuration has an independent 1,600-draw primary at the listed n, retaining every
+For required estimator arms apply these gates jointly. Score added adaptive performance
+positives with the same instruments as diagnostics under §5.5. Start each configuration
+with an independent 1,600-draw primary at the listed n, retaining every
 missing level. Use `S/evidence/performance.py:184–205` and `S/evidence/registry.py:35–60`
-unchanged. The 99% bias interval must fit ±0.25 empirical SD. For intervals require the primary
+unchanged. The 99% bias interval must fit ±0.25 empirical SD or the tighter owner margin.
+For intervals require the primary
 coverage floor 0.90 and SE sanity [0.80,1.20]. Independently gate `interval_calibration` with
 99% exact coverage interval within [0.92,0.98] and 99% paired-bootstrap mean SE/empirical SD
 interval within [0.93,1.07], 10,000 resamples. Keep both efficiency clauses and owner bands
 where applicable, e.g. [0.90,1.10] in wave A using exact level SDs, not contrast SDs
 (`point_survival_curve_properties.py:237–248`, `point_survival_properties.py:96–97`).
 Use actual released endpoints including t critical values. Require all applicable checks together.
-For G50/G65 use point-only primary plus independent 1,600-draw bias property. No SE or coverage gate.
+For G50/G65 use point-only primary plus independent bias property starting at 1,600.
+No SE or coverage gate.
 
-For every bias cell shift by +1 independent law SD at that n, requiring the lower standardized
-bias bound above +0.25. Use a frozen disjoint pilot SD where no exact spread exists. For each
-interval independently challenge SE with 0.70 times reported SE, coverage with endpoints recentered
-two law SDs away with original widths, and efficiency with one independent law SD of noise.
+For every bias cell shift the estimate by +0.5 sampling SD at that n, requiring the lower
+standardized bias bound strictly above the applicable margin. Use an independent law SD
+or a frozen disjoint pilot SD where no exact spread exists. For each interval independently
+challenge SE with 0.70 times reported SE, coverage by translating both endpoints by
++1 sampling SD, and efficiency with one independent law SD of noise.
 Require respectively upper ratio below 0.93, upper coverage below 0.92 and lower empirical efficiency
 ratio above the owner's ceiling (without efficiency clause, upper SE ratio below 0.93).
 Use `S/evidence/property_verdicts.py:1043–1108,1483–1560` and corresponding failure
 rules only for the existing shrunken and noise mechanisms. Keep the same target and truth,
 unique control names and independent random streams. Derived controls share the positive draw.
 
-Implement the two-SD displacement as a **study-local** property family
+Implement the one-SD displacement as a **study-local** property family
 `curve_level_displaced_interval` with role control. Neither the shared suffix dispatch nor
 the network's shifted-read mechanism applies (same module lines 1256–1268,1547–1560,3196–3204).
 Save original estimate, SE, endpoints, fixed positive displacement, shifted endpoints, truth
-and paired replicate ID as declared columns or an ID-joined companion artifact. Add twice
+and paired replicate ID as declared columns or an ID-joined companion artifact. Add
 the frozen sampling SD to both endpoints only. Recompute covered from the shifted endpoints
 and rejected by exclusion of zero for these two-sided level intervals. Require exact agreement
 with the source row, unchanged width to rounding, and unique complete joins through recorded
@@ -333,94 +347,18 @@ cluster curves on the same sample, retaining the owner's paired check where clai
 Test its power separately using pilot discordances. Never assume a difference in coverage for an
 arm with negligible correlation. No new claim of a cluster gain where the law lacks one.
 
-**Planning calculation, reproducible before a fit.** Let s = 1/sqrt(2(R−1)). For normal errors
-with stable SE, approximate log(mean SE / empirical SD) as normal with SD s. The miss probability
-for a 99% interval inside [l,u] at ratio one is
-Φ(log(l)/s + 2.576) + Φ(−log(u)/s + 2.576). Sum Bin(R,0.95) outside the accepted integer counts
-from the two exact 0.005 tails for coverage. Add misses even for shared draws. These projections
-are not a bootstrap guarantee.
-
-| R | accepted covered count | SE miss | exact coverage miss | lower projected joint pass, 51 levels (two clauses) |
-| --- | --- | --- | --- | --- |
-| 3,200 | 2,984–3,114 | 0.002907 | 0.00000620 | 0.8514 |
-| 3,600 | 3,354–3,504 | 0.000949 | 0.000000656 | 0.9515 |
-| 4,000 | 3,724–3,895 | 0.000302 | 0.000000069 | 0.9845 |
-| 4,800 | 4,465–4,677 | 0.0000283 | 0.00000000104 | 0.9985 |
-
-Budget initially at **4,800** for the whole program. Even 800 interval cells then project at
-least 0.9773 jointly for these two clauses. At R=1,600 the normal bias margin has 10 SDs of
-Monte Carlo precision at zero (pass ≈ 2Φ(10−2.576)−1), and the primary ratio miss is below
-10^−12 by the same approximation. The exact primary floor misses with probability below 10^−6
-at nominal coverage (invert the 0.005 upper tail at 0.90). At R=4,800 the empirical efficiency
-ratio miss at [0.90,1.10] is below 10^−10, with the reported SD fixed at target. In this model
-the shrunken ratio is 0.70, noise inflates spread by √2, shifted coverage is
-Φ(−0.04)−Φ(−3.96) ≈ 0.484. Each control has power >0.999999 by the same tail calculations,
-including the bias control at R=1,600. Even allowing 10 such one-in-a-million misses per level
-gives >0.969 jointly at 800. These are planning sensitivities only. Count multiple arms, sizes,
-horizon variants and every gate explicitly before locking R.
-
-**Size all waves together before certification.** Use the following two-stage computation.
-The unit of the outer simulation is one complete future program, with independent study
-streams and shared draw indices for all outputs of a fit, paired analyses and shared controls.
-This avoids a multiplicity penalty from estimating hundreds of marginal probabilities separately.
-The probability of the intersection lower-bounds each constituent's pass probability.
-
-1. Run reviewed pilots of 400 independent draws per fit, extending to 1,600 on plug-in pass
-   below 0.90. Diagnose departures. Freeze the vector law for each independent fit stream,
-   including observed dispersions, SE variability, tails, failures and paired controls. For
-   predictive trials draw pilot rows with replacement to form a pseudo-population once per
-   trial and resample vectors from it to the proposed R. For perfect-calibration sensitivity
-   recenter errors and match spread to mean SE (to the bound when required, scaling the SE
-   distribution too), imposing nominal coverage by common-vector probability weights.
-   Specifically solve for positive minimum-relative-entropy weights on the original vectors
-   matching zero mean error, second moment equal to the squared target spread, target mean
-   SE and 0.95 coverage for each applicable interval positive. Center point errors alone. Recompute interval indicators with
-   the transformed values and original critical rule before balancing. Leave controls derived
-   from their host rows, including fresh independent noise, and impose no success constraint
-   on a control. Keep any observed missingness process explicit, balancing valid rows only.
-   Verify moments, effective support and stability against extended pilots. If infeasible or
-   unstable, extend the pilot and review the model before sizing. Never manipulate actual
-   certification draws. Predictive uncertainty too large to size the family invokes
-   guide/studies.md:306–319's at-target fallback after diagnosis and extensions.
-2. Search multiples of 400 upward with frozen search streams, initially 12 candidates
-   (400 through 4,800), 2,000 trials per candidate and model. Share prefixes and compute
-   cumulative sufficient moments of errors, SEs and their products through fourth order,
-   exact binomial gates and paired discordances. Use the delta method for bootstrap endpoint
-   **screening only**, including covariance of mean SE and empirical variance. For a ratio
-   m/s the linearized draw is (SE−m)/s − m((error−mean error)²−s²)/(2s³).
-   Treat boundary cases as unresolved. Select the smallest candidate clearing the pooled
-   0.95 calibration-family and 0.90 all-gates design requirements in the screen, resolving
-   ambiguous smaller candidates by exact replay. Include all controls, primaries, arms,
-   sizes and variants. Increase primary R separately if binding. Freeze each candidate
-   before validation. Search probabilities never qualify a declaration.
-3. Validate on **256 independent program trials** per model, disjoint from search and
-   certification. Replay all actual gates, including 10,000 paired bootstrap samples per
-   applicable statistic (`S/evidence/inference.py:154–183` and
-   `S/evidence/performance.py:150–168`), Student bias, coverage, efficiency, gain and
-   failures. No endpoint approximation in the decision. Join shards across all waves by
-   model and trial ID. Missing shards or mismatched seeds invalidate the calculation.
-   Retain per-cell and per-wave results, but compute two intersection indicators per trial,
-   all calibrations and all gates. Require every applicable control in the all-gates intersection.
-   The calibration-family intersection includes the calibration positives and their controls. For a predicted real shortfall keep its cell gated, get prior
-   design-review agreement on diagnosis and owner, and report probabilities with and without
-   it. Only approved exceptions may be excluded from the applicable design minimum.
-4. At validation attempt j starting at 1 use one-sided exact binomial lower bounds with
-   tail 0.01 / (4 × 2^j) per intersection and model. The sum over both models, both bounds
-   and every attempt is ≤0.01. At j=1, 256 trials allow at most 3 calibration-family misses
-   for ≥0.95 and 11 total misses for ≥0.90. This also proves ≥0.90 per included cell under
-   the model. Require the at-target bounds and the predictive bounds where predictive sizing
-   applies. Report the other model even under the approved fallback. On inconclusive sizing
-   use a newly frozen design look with fresh validation streams, charged to j+1, never
-   additional certification draws. Increase validation trial count in advance if needed
-   to resolve uncertainty. Confidence refers to design simulation conditional on the pilot
-   model, not to future performance on arbitrary laws.
-
-Freeze the entire reconciled roster, exceptions, pilot laws and diagnostics, counts, stream
-graph, attempts, trial bitsets, joint bounds, replay script, hashes and cost calculation
-before **any** certification. A fast test checks the roster against every declaration,
-reconstructs the conjunctions and tail bounds and rejects dropped failures, wrong pairing,
-reused streams and missing waves. Review the whole calculation independently. No resizing
-completed gates after seeing results. No type-I, rejection-power or convergence extension.
+**Lock counts per block.** Use [sizing and validation](sizing-revision.md) for all
+replication counts, power calculations, models, exceptions, validation error and costs.
+Freeze the allocation before A. Each of A, B and C has .0125 calibration and .025
+all-gates miss budget. G51 and G68 each have .00625 and .0125. Sum block bounds,
+including reserved shares, to retain .95 calibration and .90 all-gates design targets
+under arbitrary dependence. No transfers. Validate the actual gate intersections
+within each block, including mandatory width checks in all gates and controls as
+specified. Search multiples of 400 through at least 6,400 and extend as necessary.
+Require independent validation bounds including skipped-replay error and ≥.90
+projected joint clearance at the design alternative. Never use a screening approximation
+to qualify a count. Freeze the full block record and review it before certification.
+No post-verdict resizing, type-I, rejection-power or convergence extension.
 
 ### 5.4 Operations and spending
 
@@ -431,45 +369,11 @@ row counts, finite values and the owner's failure accounting. No redrawing, drop
 conditional survivor coverage or imputing a withheld interval. A failed fit outside a declared
 accounting rule blocks registration.
 
-Wave A has 30 weighted, 9 G14, 3 G17 and 9 G31 three-arm levels. At 400 + 1,600 + 4,800 draws
-the six base fits cost 40,800 fit calls, plus 13,600 for the two sparse companions. With a planning
-allowance of 5 and 20 CPU-seconds per call respectively this is 56.7 + 75.6 core-hours.
-At six effective workers and one hour setup per VM, three 9-hour reservations would cost at most
-USD 3.51 by the launcher's accounting. This example excludes pilot extensions, extra nuisance
-arms, sizing and summary work. Repeat the calculation per actual arm and stage. The allowances
-in §5.1 are provisional, not measured throughput or approval to spend.
-
-**Sizing allowance before booking.** Budget separately from fitting. At an illustrative
-800 scalar cells, 4,800 maximum R, two models and 2,000 prefix trials, one 12-candidate
-search processes 15.36 billion cell-draw updates. At an assumed million updates per CPU-second
-this is 4.27 core-hours plus endpoint evaluations (38.4 million at 10,000/s adds 1.07 h).
-A full validation attempt with five bootstrap passes per cell at the maximum R costs
-2 × 256 × 800 × 5 × 10,000 × 4,800 = 98.304 trillion indexed draws. At an assumed 20 million
-indexed draws per CPU-second this is 1,365.4 core-hours, about USD 29.59 at six effective
-workers before overhead. Two full looks plus search already exceed a single month's cap at
-these assumptions. Stage across months. Count all actual bootstrap passes including separate
-seeds, candidate resolutions, extra attempts, wider R, pilot extensions, failures, final
-summaries, setup, upload and retry reserve in the signed-off estimate. A look is a sizing
-experiment, never an interim certification analysis.
-
-Stream one fit block and trial per worker. At R=4,800 a 1,000-row bootstrap batch with int64
-indices and two float64 columns takes 115.2 MB before scratch. Keep only one active bootstrap
-at a time per worker, retain trial flags and sufficient statistics and cap measured peak at
-3 GiB per worker with six workers or reduce concurrency. Benchmark a representative full
-bootstrap and summary shard for each family under design review, including sorting, random
-index generation, joins, storage and checks. Use observed conservative throughput and RSS,
-reprice before every attempt and block execution without a feasible shard and reservation
-plan. Splitting trials across waves saves memory without breaking shared trial IDs or paired
-vectors. Shard below the 12-hour limit and verify deterministic replay before scaling.
-
-G68 is much larger than an ordinary fit. In the first 40 committed draws
-(`tests/canonical/deep_ltmle_stack/pilot/n2000/part-r000000.csv.gz`), JI averaged 742.12 s
-including training, JS 0.496 and KS 0.502 s reusing those networks
-(`S/deep_ltmle_stack_pilot.py:110–128`). Do not cost the stack at half a second. A shared-training
-budget at 6,800 draws is about 1,404 core-hours before extra horizon fits and summaries, or
-about USD 30.42 at six effective workers before setup. This exceeds a USD 23.31 remaining-month
-illustration. Measure the widened design afresh. Stage it over available months. Neither a
-cache reuse claim across incompatible fits nor smaller R solves a budget constraint.
+Use [cost before booking](sizing-revision.md) for fits, shared training, pilot extensions,
+search, validation, memory and summaries. The §5.1 allowances are provisional. Budget
+G68 including JI training once per genuinely shared draw. Never assume free reuse
+across incompatible fits. Stage work across months as necessary. Require a feasible
+measured shard and spending plan before scaling.
 
 All expensive work including pilots, sizing simulations and summaries goes to GCP Spot through
 plans `tools/study_vm.py` only. Follow `guide/study-vm.md:23–72`. Preview against live shared
@@ -498,7 +402,21 @@ tails and larger rungs. Confirm undercoverage on ≥3,000 disjoint draws before 
 Fix a real defect first with reviewed scope and a fresh reasoned declaration for invalidated cells.
 Never move a threshold, select a favorable arm, add post-verdict draws or rerun for a better result.
 
-A group with all required verdicts passing and no structural or theory hold earns its level. A verified finite-sample miss may be stated with the actual
+A group earns its level only with all required verdicts passing and no unresolved defect,
+structural, theory or width hold. Apply [width §§5–6](width-plan.md) to [Wave A](wave-a-nuisances.md)
+and [Waves B–D](width-revision.md). Require ≥R−floor(R/200) fully answered draws per
+mandatory in-sample positive. Charge losses and below-floor draws once. No allowance
+for fewer than one effective minority event per column, even after matching. Exact target
+joins only, no spread to old targets. Report pilot and final shares. A width miss holds
+the group even on green statistics. An individual unanswered wide fit stays experimental.
+
+Apply the [adaptive reading](nuisance-revision.md) before licensing. Required owner arms
+retain their obligations. Additional adaptive performance positives alone neither earn nor
+veto a level. Hold unexplained discrepancies. A confirmed learner miss with required
+evidence green remains published red with its independent diagnosis and limitations.
+Keep every control, failure, integrity and mandatory width check. No learner-error gate.
+
+A verified finite-sample miss on a required statistic may be stated with the actual
 cell, shortfall and named roadmap owner under reporting, with no green calibration claim. Otherwise
 leave the level experimental, naming the reason, failed instrument and owner in the disposition
 table per §3, retaining every sibling verdict. A failed control, unresolved bias, nonidentification, missing interval or incompatible key
@@ -530,7 +448,9 @@ KINDS, matrix rows or exemptions.
 Update `docs/technical-reference/longitudinal-tmle.md:2328–2329` and surrounding examples,
 `technical-reference/evidence.md`, generated validation grid, method-evidence index and
 `method-evidence/curve-levels-<design>.md` per record under technical-reference. Cross-link
-owner pages by inventory slug where scope statements change. Correct `dr-tmle/theorem.md:751–771` before relying on it. State exactly which blocks
+owner pages by inventory slug where scope statements change. Verify the conditional
+wording in `dr-tmle/theorem.md:727–830` at the X316 pin. Apply the G51 limitations to
+both rows and the evidence page, including visit five. State exactly which blocks
 vanish, the raw-versus-bounded distinction and the remaining conditions in §2. Reconcile
 `collaborative-tmle.md`, `user-guide/longitudinal.md` and `user-guide/survival-fitting.md`
 where they describe measured horizons. Record law, n, arms, gate, owner, limitations, learner
@@ -542,20 +462,28 @@ for each finding and build docs with warnings fatal.
 ## 8. Order and dependencies
 
 Land this revision through the plans process, review in fresh context and remediate until clean.
-First resolve the G51 theorem and claim audit in §2 and reconcile the appendix against
-current X221 declarations. Implement A first and validate the adapter, then B, C and D.
-For each wave review implementation and design independently and review pilots. Reconcile
-and validate the joint design across all waves under §5.3, freeze declarations and perform
-the final pre-run review before certifying A. Certify once per wave in order, diagnose,
-register and verify the label diff. Preserve completed waves and open
+Reconcile the appendix against current declarations. Keep the historical G14 smoke and
+census on their separate review and release path. No census outcome is available.
+Apply [width §4](width-plan.md) before adaptive implementation or reliance on old caps.
+Resolve G51 separately under §2. For A first, then B, C and the eligible parts of D,
+review implementation and pilot design, read reviewed pilots, validate that block under
+§5.3, freeze declarations and complete final independent pre-run review. A needs no
+later pilot or sizing result. Certify each eligible block once, diagnose, register and
+verify the label diff. Preserve completed waves and open
 questions in the handoff. No library PR until the relevant Python evidence passes and is committed,
 all shortfalls are reviewed and docs are current. No dependency on extending other end-of-study rows.
 
 ## 9. Open decisions
 
+* **For Eric.** May a G51 level earn a measured finite-size label under the proposed
+  [screen](g51-revision.md), limited to those laws and sizes? Recommend yes subject to
+  the audit and review. If the label must imply interval validity, retain the strict
+  holds and refer the existing visit-five claims as specified there.
+* **Conditional only.** A historical G14 conflict requires the full counts and label
+  diff before any scope decision under [width §4](width-plan.md). No expansion now.
 * **Should differences move?** No. The appendix lists them for audit. Acceptance protects every
   other label and a level does not establish the covariance of two errors.
 * **What if a restricted horizon cannot be fitted?** Name the specific coordinate, reproduce the
   refusal or degeneracy and leave it unmeasured. A missing old artifact alone is no reason to stop.
-* **Final budgets and counts?** Adopt the measured and reviewed joint design in §5. Until it
+* **Final budgets and counts?** Adopt each measured and reviewed block design in §5. Until it
   exists these are planning estimates. Reserve only a wave that fits the live shared balance.

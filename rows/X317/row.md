@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: Declare the measured targets of the structural nested mean rows
-status: cleverly-tmle #1309 and #1311 both merged, checking main CI 51631249586
+status: cleverly-tmle #1309 and follow-up #1311 merged, awaiting main CI 51631249586
 owner: Codex X317
-next: Verify green main at 78735a9e3f88 and close with both PR numbers.
+next: The row owner verifies main CI 51631249586, then close-row X317 for both PRs.
 ---
 
 ## Log
@@ -31,4 +31,4 @@ next: Verify green main at 78735a9e3f88 and close with both PR numbers.
 - 2026-12-24: Fix `claude/project-thread-v4r7hq` @ 75181ce8de0e747501b2027c1b4318c03ef09767 (merge base 2239d9229ed9). Implementation review found two minors and a nit, all fixed. Waiting for independent review, then open the PR with fix-pr-body.md.
 - 2026-12-24: Main 51610896502 passed. Plan rev 2 and focused review `codex/x317-zero` @ 9b9a1fc4292f accept the identity and check both clustered outcomes. Waiting for Claude to land #1311 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc. Codex will close after main CI.
 - 2026-12-24: X317 #1311 (`claude/project-thread-v4r7hq` @ 75181ce8de0e) before X315 (`codex/x315-variance` @ 19982e5de59) on _support_rows.py under existing order. X315 preserves the new targets. No action for X317.
-- 2026-12-24: Claude merged #1311 at 78735a9e3f88 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc after green CI, docs-impact and verification. Merge tree identical. Main CI 51631249586 pending.
+- 2026-12-24: #1311 merged as 78735a9e3f88 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc, all CI jobs green. Main run 51631249586 pending. The follow-up is done; the row can close once main is green.
