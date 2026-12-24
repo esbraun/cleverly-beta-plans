@@ -39,3 +39,13 @@ Pass active design bounds through the entry and refit validation for production,
 
 `estimators/_dr_entry.py:65–85,107–108,119–128`, `estimators/reduced.py:444–467`.
 An infinite randomized e return falls through to outcome (8), although e supplies observation and treatment designs. The five-regression refit then retains that unrelated equation in rollback. A divisor rejection also records the projected denominator as raw, e.g. zero gr1 projected to a tiny floor. Give e an explicit shared mechanism or five-regression attribution and distinguish raw from effective values on divisor failures. Assert the public failure fields for both witnesses.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| B1 | 078f45cebd2 and 70ea162899e check both production and companion declarations on guarded replay, including cached declarations. |
+| M1 | 224c545c57c and 538a0caceb7 check active divisors on both sweep axes before use, with original signed-target bounds preserved. |
+| m1 | 538a0caceb7 distinguishes raw and effective failures and names the shared residual. Active divisor and cause fixtures in 5219b543084. |
+
+All 20 entry, 64 transaction and 15 replay cases passed through 70ea162899e, including 14 carry and randomized checks repeated at the final pin. No launch.
