@@ -33,3 +33,13 @@ assumptions. Severe gap protection, the support witness, absolute
 coverage and scale gates, laws 23–24, case-control priority, failure
 accounting and consolidation answer the original findings. Joint power
 still needs verification. No studies or forecasts ran.
+
+## Owner remediation in rev 5
+
+| Finding | Disposition | Plan sections and evidence |
+|---|---|---|
+| Moderate bias and heterogeneous residuals, major | Adopted | §3 projects inverse multipliers subject to balance, bounded movement and a carrier-specific variance contribution floor. §4 pins the moderate witness, three-level projection and new support crossing. §5 adds laws 25 and 26 with full, exposed and active checks, correct-model and unprotected controls and conditional algebra. |
+
+The .96653 ratio is for the assignment component in the witness.
+Total interval calibration remains unverified. Independent repeat and
+outside clearance still required.
