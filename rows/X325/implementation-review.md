@@ -71,3 +71,9 @@ remain delivery checks. This review does not certify those runs.
 ## Findings
 
 None.
+
+## Follow-up at 29f6e4301360
+
+No implementation findings. The statistical and docs reviews led to the corrections
+in their respective tables. Recheck changed refusal message pins, including the
+ordinary forms, and confirm no behavior or shared assertion was weakened.
