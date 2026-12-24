@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 smoke awaiting capacity after two unstarted attempts on `codex/x316-risks` @ 4332c5dfc772.
+status: G14 smoke reassignment with live hold guard on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: When a slot opens, recheck both repos and fleet, preview fresh label x316-width-smoke-c and confirm assignment under 57f490bfa0a8 before launch.
+next: Use the post-merge SHA of this handoff for width-smoke.md. Recheck both repos and preview c with USD 50 cap before dispatch. No G51 or census.
 ---
 
 ## Log
@@ -36,3 +36,5 @@ next: When a slot opens, recheck both repos and fleet, preview fresh label x316-
 - 2026-12-24: Failed creation a settled to zero. Attempt b stopped before reservation, with no insert, VM or disk. All three slots in use. No smoke fits or tests. X316 is waiting to use one slot for a two-hour maximum. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Eric asked for an independent review of this row's plan now, and of its change before the cleverly-tmle PR merges, by a session from outside the row. Running pilots go on. Before a registered run starts, read `independent-plan-review.md` here. When the change is ready, set the status to "waiting for independent review" with the commit, and merge only once a clean one is in this folder.
 - 2026-12-24: [Independent review of plan rev 2](independent-plan-review.md) has no blocker, so the row goes on. Fix findings 1, 3 and 4 before the joint sizing or any certification, and finding 2 before any G51 run.
+- 2026-12-24: X326 #1310 (claude/project-thread-r5yci1 @ cc6681e850d2) lands before X316 (codex/x316-risks @ 4332c5dfc772) on tests/tiers.py. X316 preserves both sets of tests after merge. No action for X326.
+- 2026-12-24: Independent plan review permits G14. Resolve all findings before their gates and request independent review before library merge. Brief 0ba4d7535a59 and repeat dda4699ebe21 replace the earlier operator pin with this handoff merge to use the current launcher. Use only a private settings copy limiting spend to USD 50. No G51 run. Library `codex/x316-risks` @ 4332c5dfc772.
