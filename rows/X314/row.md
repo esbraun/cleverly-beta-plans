@@ -30,3 +30,4 @@ next: Review [rev 7](plan.md) with [responses](independent-plan-review-2.md), [n
 - 2026-12-24: [Transaction](transaction-review-2.md) and [correction](influence-review-2.md) repeats clean. Replay and refit work on `codex/x314-treatment` @ d41202d0d05. Outside review pending.
 - 2026-12-24: [Entry findings](entry-review.md) on required training and evaluation predictions. Fixing batches on `codex/x314-treatment` from 939ede429e8. Replay and refusal reviews ongoing. Independent plan hold unchanged.
 - 2026-12-24: [Entry repeat](entry-review-2.md) clean. [Replay](replay-review.md) and [refusal](refusal-review.md) remedies on `codex/x314-treatment` @ 1ec466eee88. No launch.
+- 2026-12-24: [Shared route blockers](route-audit.md) require a separate repair plan. [Downstream checks](progress.md) passed through `codex/x314-treatment` @ 066b8519f64. Frozen proposal unchanged. No launch or merge.
