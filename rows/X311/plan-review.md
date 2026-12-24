@@ -24,3 +24,9 @@ Blockers 0, majors 0, minors 1, nits 0.
    "The targeting-curves study checked joint coverage of the nominal 95% band over the nine fractions from 10% through 90% for the primary external score in a two-score fit."
 
 All numerical evidence above comes from the cited source lines. No study or numerical experiment was run.
+
+## Remediation
+
+| Review finding | Decision | Change |
+| --- | --- | --- |
+| [1](plan-review.md), minor | Adopt | Section 1 now names 95% as the nominal level. Section 0 retains the measured 95.55%. |

@@ -1,10 +1,6 @@
 # X311 Label the simultaneous band of a targeting curve
 Rev 2, 2026-12-23
 
-| Review finding | Decision | Change |
-| --- | --- | --- |
-| [1](plan-review.md), minor | Adopt | Section 1 now names 95% as the nominal level. Section 0 retains the measured 95.55%. |
-
 ## 0. Sources read
 
 Library anchors refer to cleverly-tmle 90c893ccf2d. The question in [scope](scope.md) concerns the evidence for the existing half-sample band. No new paper result is needed.
