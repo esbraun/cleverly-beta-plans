@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: [Pilot complete](pilot-results.md), [extension](extension.md) awaiting review. Library `codex/x314-harness` @ 42e467df5ab
+status: [Extension reviewed](extension-design-review.md), waiting for one GCP slot on `codex/x314-harness` @ e8935ffeb594
 owner: Codex X314
-next: Review D and W extension and sparse exit diagnosis before implementation. No registered run yet.
+next: Recheck overlap, capacity and budget. Dispatch the [extension brief](extension-brief.md) on GCP, then read once at completion.
 ---
 
 ## Log
@@ -43,3 +43,4 @@ next: Review D and W extension and sparse exit diagnosis before implementation. 
 - 2026-12-24: One Spot VM launched at 13:37:58 UTC on the approved x314-pilot-a wave. Two hours reserved at up to USD 0.26. No certification draws. X317 and X325 order confirmed in both logs.
 - 2026-12-24: All 19 driver and design tests passed. Smoke files on `codex/x314-pilot-ckpt` @ cdf106bfe2de. The 4,000-draw pilot started at 13:40:43 UTC.
 - 2026-12-24: All 4,024 files verified on `codex/x314-pilot-ckpt` @ 11b74042d4ff. VM and disk gone. Estimated USD 0.0685. Pilot requires D and W extension. Preserve all exits.
+- 2026-12-24: Extension implementation and operations cleared for D and W only. Three slots occupied at last check, no reservation. The three-hour preview estimated USD 0.39.

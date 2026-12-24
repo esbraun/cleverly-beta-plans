@@ -199,6 +199,78 @@ class Checks(unittest.TestCase):
                     del obj[key]
                 ops.verify(files | {"pilot/summary.json": ops.encode(bad)}, ref, "pilot", True)
 
+    def test_extension(self):
+        ref, files = {}, {}
+        for phase, draws in (("smoke", 2), ("pilot", 6400)):
+            boot = dict.fromkeys(("D", "W", "pool_D", "pool_W"), 7)
+            manifest = dict(cells=["D", "W"], draws_per_cell=draws, bootstrap=boot)
+            records = {f"{cell}-{i:05d}.json": dict(draw=i) for cell in "DW" for i in range(draws)}
+            ref[phase] = dict(records=records, manifest=manifest)
+            files[phase + "/manifest.json"] = ops.encode(manifest)
+            run = ops.digest(ops.encode(manifest))
+            hashes = {}
+            for name, row in records.items():
+                hashes[name] = ops.digest(ops.encode(row))
+                files[phase + "/" + name] = ops.encode(dict(run=run, row=row, sha256=hashes[name]))
+            result = dict(run=run, draws_sha256=ops.digest(ops.encode(hashes)))
+            if phase == "smoke":
+                result["summaries"] = {k: synthetic_cell(k, "ext_smoke", 2) for k in "DW"}
+                files["smoke/summary.json"] = ops.encode(result)
+                ops.verify(files, ref, "smoke", True, extension=True)
+        ops.verify(files, ref, "pilot", False, extension=True)
+        with self.assertRaises(ValueError):
+            ops.verify(files, ref, "pilot", False)
+        cells = "Dprimary Dnegative S4000 S S16000 SW D W DA L".split()
+        original = {k: synthetic_cell(k, "pilot", 400) for k in cells}
+        fresh = {k: synthetic_cell(k, "extension", 6400) for k in "DW"}
+        pooled = {k: synthetic_cell(k, "pooled", 6800) | {"bypasses": 40} for k in "DW"}
+        ref["pilot"]["original_sha256"] = ops.digest(ops.encode(original))
+        result.update(original=original, fresh=fresh, pooled=pooled, power=synthetic_power(original | fresh))
+        reading = dict(value=1, ci=[0, 1], direction=0, excludes_reference=False)
+        leg = dict(original=reading, fresh=reading, same_direction=False,
+                   fresh_exclusion_in_original_direction=False)
+        result["diagnostics"] = {
+            f"{cell}/{target}/{group}": dict(
+                flags=[], eligible=6400, plugin_lower=1,
+                descriptive_checks={"yield": True, "all_calibration": False, "unlabelled_calibration": True},
+                legs=dict.fromkeys(("mean", "median", "rms", "coverage"), leg))
+            for cell in "DW" for target in ("EY1", "ATE") for group in ("all", "final_unlabelled")}
+        result["exit_strata"] = {}
+        for block in ("original", "fresh", "pooled"):
+            by_cell = result["exit_strata"][block] = {}
+            for cell, report in result[block].items():
+                scores = dict(mean=[0]*5, reduction=[0]*5)
+                if cell not in ("W", "SW"):
+                    scores["mechanism"] = [0]*5
+                item = dict(draws=report["draws"], exit_reason="done", converged=True,
+                            share=report["converged"], warned=report["warned"], warnings={},
+                            crossings=0, fallbacks=0, scores=scores, rounds_quantiles=[1]*5)
+                for target in ("EY1", "ATE"):
+                    item[target] = dict(coverage=report[target]["groups"]["all"]["coverage"],
+                                        bias=0, sd=1, error_quantiles=[0]*5, se_quantiles=[1]*5,
+                                        width_quantiles=[1]*5, score_over_se_quantiles=scores)
+                by_cell[cell] = [item]
+        files["pilot/summary.json"] = ops.encode(result)
+        ops.verify(files, ref, "pilot", True, extension=True)
+        for path in ("fresh D ATE", "original L", "pooled W EY1 main_only", "power plugin",
+                     "diagnostics W/ATE/all", "exit_strata original W",
+                     "diagnostics D/EY1/all descriptive_checks yield"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                bad = ops.decode(files["pilot/summary.json"])
+                obj = bad
+                *parents, key = path.split()
+                for name in parents:
+                    obj = obj[name]
+                del obj[key]
+                ops.extension_fields(bad, ref["pilot"])
+        bad = ops.decode(files["pilot/summary.json"])
+        bad["diagnostics"]["W/ATE/all"]["descriptive_checks"]["all_calibration"] = 0
+        with self.assertRaisesRegex(ValueError, "non-boolean descriptive check"):
+            ops.extension_fields(bad, ref["pilot"])
+        item["converged"] = False
+        with self.assertRaisesRegex(ValueError, "inconsistent exit strata"):
+            ops.extension_fields(result, ref["pilot"])
+
     def test_receipt(self):
         script = Path(__file__).with_name("pilot.sh").read_text()
         # Replace every external service and interpreter before invoking Bash.
@@ -208,10 +280,11 @@ class Checks(unittest.TestCase):
         script = script.replace("timeout -k 10s 600s bash", "bash")
         (self.root / "stub.sh").write_bytes((r"""
 HOME=$PWD
-export X314_PROC=$3 X314_SAVE=$4
+export X314_PROC=${@: -2:1} X314_SAVE=${@: -1} X314_OPT=$1
 fake_git() { if [[ $1 == rev-parse ]]; then echo pinned; fi; }
 fake_python() {
     if [[ $2 != pack ]]; then return "$X314_PROC"; fi
+    if [[ $X314_OPT == --extension && ${@: -1} != --extension ]]; then return 2; fi
     while [[ $1 != --archive ]]; do shift; done
     echo archive > "$2"
 }
@@ -224,8 +297,9 @@ export -f fake_python fake_upload
         (base / "commit").write_text("pinned")
         (base / "smoke.pid").write_text("42")
         (base / "snapshots").write_text("stale")
-        for process, backup, code in [(10, "failed", 12), (11, "failed", 11), (10, "ok", 10)]:
-            result = subprocess.run([shutil.which("bash"), "stub.sh", "check", "smoke", str(process), backup], cwd=self.root,
+        for process, backup, code, options in [(10, "failed", 12, []), (11, "failed", 11, []),
+                                               (10, "ok", 10, []), (10, "ok", 10, ["--extension"])]:
+            result = subprocess.run([shutil.which("bash"), "stub.sh", *options, "check", "smoke", str(process), backup], cwd=self.root,
 
                                     text=True, capture_output=True)
             self.assertEqual(result.returncode, code, result.stderr + (base / "smoke.log.ckpt.log").read_text())
