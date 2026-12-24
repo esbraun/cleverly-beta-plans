@@ -1,8 +1,0 @@
-weights-n8000-d1 rows Kish 1320, events 75, plan E 167 d/4E 0.0015, Kish of events 64 d/4K 0.0039, d/rows 0.0008
-weights-n8000-d8 rows Kish 1309, events 77, plan E 171 d/4E 0.0117, Kish of events 66 d/4K 0.0305, d/rows 0.0061
-weights-n8000-d1                   d=1    m_K=   1974 d/m=0.001 | lev cover=0.953 SE/SD=0.999 bias/SD=-0.00 | ate cover=0.956 SE/SD=1.003 bias/SD=-0.01 | R=1500 fail=0 row=experimental/None 53s
-weights-n8000-d8                   d=8    m_K=   1975 d/m=0.004 | lev cover=0.943 SE/SD=0.983 bias/SD=-0.01 | ate cover=0.935 SE/SD=0.937 bias/SD=-0.01 | R=1500 fail=0 row=experimental/None 116s
-
-real	2m5.588s
-user	3m52.338s
-sys	0m0.863s

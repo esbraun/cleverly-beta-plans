@@ -1,3 +1,0 @@
-insample_2k draws 20400 arm means [1000. 1000.] smallest 907 largest 18/arm 0.0198 past .02: 0 expected in all 20400 registered draws: 0.14 15s
-insample_crr_2k draws 20400 arm means [1000. 1000.] smallest 920 largest 18/arm 0.0196 past .02: 0 expected in all 20400 registered draws: 0.14 15s
-mtreat_both_4k draws 20400 arm means [1127.  989.] smallest 888 largest 18/arm 0.0203 past .02: 9 expected in all 20400 registered draws: 9 34s

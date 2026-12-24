@@ -2,9 +2,9 @@
 order: 298
 priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
-status: S3, implementation phase, on X318's branch until X318 merges; owns the 0.2.12 exception and the held rerun of few_cluster_point_estimands
+status: S3, implementation phase, on X318's branch until X318 merges; the 0.2.12 exception is closed; owns the held rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Register clustered-arm-reference (passed as declared); reruns of 5.3 requested; 5.2 waits on Eric's answer.
+next: Take in the four open reruns of 5.3 as they land; then the PR.
 ---
 
 ## Log
@@ -21,3 +21,14 @@ next: Register clustered-arm-reference (passed as declared); reruns of 5.3 reque
 - 2026-12-23: The same first-ready order covers tests/unit/test_method_evidence.py. X210 adds a survival check near the joint controls, separate from X318 #1300 (`claude/project-thread-hp3eyb` @ 0c2d8b794b6), X313 and X237. X210 takes earlier merges before PR.
 - 2026-12-24: `clustered-arm-reference` finished as declared, with its one expected red. The rule ships. The reruns R1 and R2 are requested; `sparse-arm-support` revision X313 is reviewed and waits on Eric's answer to plan question 1.
 - 2026-12-24: Eric accepted the sparse-arm label on `ct_equal100` (plan question 1). `clustered-arm-reference` is registered at `23796e78e4b`, and the runner of `sparse-arm-support` revision X313 is requested.
+- 2026-12-24: Two code reviews and a re-review are fixed. Eric accepted the red cell of `clustered-arm-reference` (07:07Z). `clustered-unequal-cvtmle` and `few-cluster-fold-variance` are taken in. R3 and the laptop rerun of `ltmle_few_cluster` are requested.
+- 2026-12-23: X315 and X313 (`claude/project-thread-751ciw` @ 03b22e46480) may share _support_rows.py, tmle.py, sparse-arm tests, roadmap and inference docs. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
+- 2026-12-24: X316 (`codex/x316-risks` @ b8da26d12e79) will add measured targets in `_support_rows.py`. X237 #1303 @ f2bc91d981e4, X310 @ feec0717c49 and X313 @ 03b22e46480 may land ahead of X316. First ready lands first. X316 takes earlier merges before its PR and checks width, fold and exemption changes. No hold requested.
+- 2026-12-23: X314 (planning at b8da26d12e79) and X313 (`claude/project-thread-751ciw` @ 03b22e46480) may share arm counts, tmle.py, influence.py, evidence registry and inference docs. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
+- 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
+- 2026-12-24: X325 (fold variance and known ATT mass at b8da26d12e79) may overlap X313 (`claude/project-thread-751ciw` @ 03b22e46480) on tmle.py and CV and inference docs. First ready lands first within existing dependencies. X325 takes earlier merges and checks the affected routes before PR. No hold requested.
+- 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
+- 2026-12-24: X316 (`codex/x316-risks` @ 3ad68fdb34a), X237 #1303, X313 @ d8cb83cba73 and X319 @ 7afc3a49d78 share tests/tiers.py. X316 and X237 also touch tests/docs_map.py. First ready lands first within existing dependencies. X316 takes earlier merges and preserves the other entries before PR. No hold requested.
+- 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: Revision X313 of `sparse-arm-support` is registered at `3bdec25cec2`; every gate passes.
+- 2026-12-24: X315 (`codex/x315-variance` @ 4acf85dd4e6) shares _arm_leverage.py with X313 (`claude/project-thread-751ciw` @ 894c73e2147). First ready lands first. X315 takes earlier merges and checks pooled weights and labels before PR.

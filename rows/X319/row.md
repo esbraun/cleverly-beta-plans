@@ -2,9 +2,9 @@
 order: 214.6
 priority: S1
 title: [Correct projection and working-model intervals that rest on few rows or clusters](scope.md)
-status: S1 fix, implementation phase. The code and its tests are on cleverly-tmle `claude/project-thread-95tudv`, based on main. Docs, probes, review and the study are open
+status: S1 fix, implementation phase. Code, tests, docs and four reviews are done on cleverly-tmle `claude/project-thread-95tudv`. The sizing pilot, the probes and the study are open
 owner: Claude thread "Implement few-row interval correction [X319]"
-next: Write the docs of plan section 7, then the base-against-head probes. State and design choices are in [progress.md](progress.md).
+next: Read the sizing pilot, review the declaration and run the study. State and design choices are in [progress.md](progress.md).
 ---
 
 ## Log
@@ -14,3 +14,11 @@ next: Write the docs of plan section 7, then the base-against-head probes. State
 - 2026-12-24: Plan phase finished after six reviews. Released for the implementation phase.
 - 2026-12-24: Claimed for the implementation phase.
 - 2026-12-23: X299 (`codex/x299-wald` @ 06d43aef940), X237 #1303 and X319 share estimators/base.py. Trial merges clean. First ready lands first between X237 and X299, then X319 builds on both. Keep the single getter read and check test_projection_wald.py against the new X319 joint reference, especially the chi-square witness.
+- 2026-12-23: X315 and X319 (`claude/project-thread-95tudv` @ 410c9018558) may share tmle.py, roadmap and inference docs. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
+- 2026-12-23: X314 (planning at b8da26d12e79) and X319 (`claude/project-thread-95tudv` @ 410c9018558) may share tmle.py, influence.py and inference docs. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
+- 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
+- 2026-12-24: X325 (fold variance and known ATT mass at b8da26d12e79) may overlap X319 (`claude/project-thread-95tudv` @ 410c9018558) on tmle.py and inference docs. First ready lands first within existing dependencies. X325 takes earlier merges and checks the affected routes before PR. No hold requested.
+- 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X319 (`claude/project-thread-95tudv` @ 7afc3a49d78) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
+- 2026-12-24: X316 (`codex/x316-risks` @ 3ad68fdb34a), X237 #1303, X313 @ d8cb83cba73 and X319 @ 7afc3a49d78 share tests/tiers.py. X316 and X237 also touch tests/docs_map.py. First ready lands first within existing dependencies. X316 takes earlier merges and preserves the other entries before PR. No hold requested.
+- 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X319 (`claude/project-thread-95tudv` @ 7afc3a49d78) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: X315 (`codex/x315-variance` @ 4acf85dd4e6) shares _arm_leverage.py with X319 (`claude/project-thread-95tudv` @ d36fd988253). First ready lands first. X315 takes earlier merges and checks pooled weights and labels before PR.

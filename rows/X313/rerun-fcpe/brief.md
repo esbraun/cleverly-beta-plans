@@ -1,15 +1,10 @@
 # Runner brief G: `few-cluster-point-estimands` property record, on Google Spot VMs
 
-> **ON HOLD, do not launch.** The commands are final at `RUN` =
-> `4940e26bc9fcdb626c9f03544899c95fdf31a680`, but the forecast says most of the study's red keys would
-> stay red (`hold.md`). That file names the fix
-> and the check that release it. X187 part B (`6a08da3d`, merged 2026-12-23) is in and does not release
-> it: the forecast is unchanged, 43 of 60 sampled keys still red. `RUN` must be re-pinned to the
-> narrowing fix's merge commit, no earlier than `6a08da3d`, and the driver and the resume smoke
-> checked again there.
+> **Released 2026-12-24** ([hold.md](hold.md)). `RUN` = `ffde0a0dd2e9edc1428c0ebf3fe26ae41e78031b`, on cleverly-tmle `claude/project-thread-751ciw`. It holds the library code of the row after its reviews, and the per-fold slope of the attributable
+> fraction, which this study fits. The branch merges as a merge commit, so `RUN` stays reachable. Run the resume smoke below before wave 1.
 
 **Reason for the rerun (rule: fix).** X151 F5's 0.2.12 constants were meant to clear this study's
-`CLAIMS["X151-F5"]` red keys, which cleverly-tmle now files under `X313-few-cluster-width`. Most are forecast to stay red, at 9 to 20 clusters. The change moves every fit's interval, so a targeted rerun of the
+`CLAIMS["X151-F5"]` red keys, which cleverly-tmle now files under `X313-few-cluster-width`. They did not, and X313 narrows them: 97% are forecast to clear. The change moves every fit's interval, so a targeted rerun of the
 red keys alone is not allowed (cleverly-tmle `testing-strategy.md`, "Targeted reruns").
 
 Run-only, Sonnet at medium effort (the version the project instructions name at launch). Do not change code, seeds, draws, keys or the shard count,
@@ -68,7 +63,7 @@ python tools/study_vm.py LABEL --shards 15 --indices 1 2 3 --hours 12 --launch
 Wait for the VM's ready file. In the VM shell, with `V` the VM's index:
 
 ```bash
-echo "V=<1..15> RUN=4940e26bc9fcdb626c9f03544899c95fdf31a680" > $HOME/vm.env
+echo "V=<1..15> RUN=ffde0a0dd2e9edc1428c0ebf3fe26ae41e78031b" > $HOME/vm.env
 git init -q $HOME/plans && cd $HOME/plans      # the scripts only: a full clone would fill the disk
 git remote add origin https://github.com/esbraun/cleverly-beta-plans.git
 git sparse-checkout set rows/X313/rerun-fcpe/scripts
@@ -154,7 +149,7 @@ M=/tmp/claude-0/x151-rerun-fcpe-keys; rm -rf $M; mkdir -p $M
 for V in $(seq 15); do
   git archive origin/claude/x151-rerun-fcpe-$V rows/X313/rerun-fcpe/run/fcpe | tar -x --strip-components=5 -C $M
 done
-bash /home/user/cleverly-beta-plans/rows/X313/rerun-fcpe/scripts/g_merge.sh 4940e26bc9fcdb626c9f03544899c95fdf31a680 $M
+bash /home/user/cleverly-beta-plans/rows/X313/rerun-fcpe/scripts/g_merge.sh ffde0a0dd2e9edc1428c0ebf3fe26ae41e78031b $M
 ```
 
 It refuses unless 736 keys are finished at 8,000 draws. It then combines them, and makes the one source

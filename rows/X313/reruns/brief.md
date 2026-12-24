@@ -1,7 +1,7 @@
 # Runner brief: the X313 reruns on Claude Cloud
 
-> `clustered-arm-reference` passed as declared on 2026-12-24 (one red, the expected one), so the rule ships. **`RUN` = `837c744627adf2f3361137192ec8e125d960ee1b`** on cleverly-tmle `claude/project-thread-751ciw`. R1 and R2 may start. R3 waits for its
-> probe. `<plans commit>` is the head of plans `main` when the runner starts.
+> `clustered-arm-reference` passed as declared on 2026-12-24 (one red, the expected one), so the rule ships. **`RUN` = `837c744627adf2f3361137192ec8e125d960ee1b`** on cleverly-tmle `claude/project-thread-751ciw`. R1 and R2 are running. R3 may start
+> (2026-12-24): the rule lowers the standard errors of its over-wide cells at 8 to 10 clusters by 10 to 16%. `<plans commit>` is the head of plans `main` when the runner starts.
 
 **Reason for the reruns.** X313 changes the interval of every clustered arm estimate. Each study below is a *fix* (it holds red keys under `X313-few-cluster-width`) or *invalidated* (a paired probe forecasts a new red).
 
@@ -11,9 +11,9 @@ Run-only, Sonnet at medium effort. Do not change code, seeds, thresholds, tests 
 | --- | --- | --- | --- | --- |
 | R1 | `clustered_unequal_cvtmle`, `few_cluster_fold_variance`, `clustered_site_composition`, `few_cluster_floor_stacked` | fix, fix, invalidated, fix | 28 | about 7 h |
 | R2 | `few_cluster_floor_tmle` | fix | 61 | about 15.5 h |
-| R3 | `few_cluster_arm_means` | set by its probe | 64 | about 16 h |
+| R3 | `few_cluster_arm_means` | fix | 64 | about 16 h |
 
-Two studies are not here. `ltmle_few_cluster` (`clustered-few-cluster-tmle`, 1 red, 12 core-hours) builds R images, so the laptop runs it. `few_cluster_point_estimands` has [its own brief](../rerun-fcpe/brief.md).
+Two studies are not here. `ltmle_few_cluster` (`clustered-few-cluster-tmle`, 1 red, 12 core-hours) builds R images, so the laptop runs it from [brief-laptop.md](brief-laptop.md). `few_cluster_point_estimands` has [its own brief](../rerun-fcpe/brief.md).
 
 **Reds to expect.** They are results, not faults: keys at 6 clusters or fewer, and the 5 standing reds of `clustered_site_composition`.
 

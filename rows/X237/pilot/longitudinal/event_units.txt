@@ -1,6 +1,0 @@
-even risk, no weights            d=10 1-SE/SD +0.002 (narrow +0.000) | d/Kish(w v) 0.003 | d/rows 0.003 | d/4E: plan2 0.012 third 0.012 kish 0.012
-uneven risk, no weights          d=10 1-SE/SD +0.012 (narrow +0.002) | d/Kish(w v) 0.010 | d/rows 0.003 | d/4E: plan2 0.012 third 0.012 kish 0.012
-stratum weight 5, risk .6/.01    d=10 1-SE/SD +0.044 (narrow +0.008) | d/Kish(w v) 0.038 | d/rows 0.004 | d/4E: plan2 0.007 third 0.020 kish 0.019
-stratum weight 20, risk .3/.01   d=10 1-SE/SD +0.044 (narrow +0.009) | d/Kish(w v) 0.047 | d/rows 0.014 | d/4E: plan2 0.022 third 0.041 kish 0.040
-stratum weight .2, risk .3/.01   d=10 1-SE/SD +0.006 (narrow +0.001) | d/Kish(w v) 0.004 | d/rows 0.003 | d/4E: plan2 0.030 third 0.025 kish 0.016
-lognormal weight follows risk    d=10 1-SE/SD +0.016 (narrow +0.002) | d/Kish(w v) 0.013 | d/rows 0.004 | d/4E: plan2 0.013 third 0.034 kish 0.022
