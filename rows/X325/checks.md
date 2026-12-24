@@ -23,7 +23,7 @@ python -m pytest -q -n 4 --dist loadgroup \
   tests/unit/test_{fold_evaluated_cluster_refusal,fold_evaluated_cluster_variance,fold_evaluated_ratio_bias}.py \
   tests/unit/test_{cluster_centring,cluster_ratio_variance,known_score_att,learned_rule_bound_limits}.py \
   tests/unit/test_{omitted_variable_repeats,omitted_variable_standard_error,omitted_variable_plugin_limits}.py \
-  tests/unit/test_{few_cluster_reference,sweep_coverage,plotting_result_matrix}.py tests/unit/test_omitted_variable_fold_limits.py
+  tests/unit/test_{few_cluster_reference,sweep_coverage,plotting_result_matrix}.py tests/unit/test_omitted_variable_fold_limits.py tests/unit/test_omitted_variable_part_g.py
 python -m tests.prose
 nox -s docs
 ```
@@ -31,7 +31,7 @@ nox -s docs
 Record commands, exit codes, totals, failures and any undecided prose findings.
 Keep the runner session active by foreground polling at most every three minutes
 until terminal. Save each finished check and partial results at checkpoints
-to codex/x325-checks in plans through the operator, never raw logs or identifiers.
+to the current X325 verification log in plans through the operator, never raw logs or identifiers.
 Resume only unfinished checks from verified checkpoints after a restart.
 No code changes, threshold edits or reruns to change outcomes. The operator
 deletes only this run's VM once outputs are safe and verifies disk removal.

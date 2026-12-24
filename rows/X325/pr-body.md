@@ -26,7 +26,8 @@ Registered studies are unaffected. No artifacts moved or needed regeneration.
 - `omitted-variable-bound-se`, `omitted-variable-bound-plugin-se` and
   `ovb-limit-coverage` use in-sample or stacked fits. `learned-rule-ovb-limits`
   retains the learned value and contrast calculation and measures no standalone
-  known regime with a changed rule.
+  known regime with a changed rule. The default-level study uses the same
+  in-sample and learned fits at additional strengths and levels.
 - `known-score-att` uses unclustered in-sample or stacked fits.
   `few-cluster-point-estimands` uses arm means even in its equal-cluster
   declared-mechanism cells. `few-cluster-fold-variance`,

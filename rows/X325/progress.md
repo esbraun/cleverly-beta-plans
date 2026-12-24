@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Running GCP checks on `codex/x325-folds` @ c6f0795668ec after clean reviews.
-- Branches: Library `codex/x325-folds` @ c6f0795668ec contains `codex/x325-mass` @ a6b0e2e27f3, `codex/x325-witness` @ af6d23d5c1b and `codex/x325-ratio` @ abcecf83054b.
+- State: X321 integrated. Checking `codex/x325-folds` @ aa493a50c859 on GCP and reviewing the resolution.
+- Branches: Library `codex/x325-folds` @ aa493a50c859 contains `codex/x325-mass` @ a6b0e2e27f3, `codex/x325-witness` @ af6d23d5c1b and `codex/x325-ratio` @ abcecf83054b.
 - Open PRs: No library PR.
-- Running jobs: One x325-checks-a VM, [commands](checks.md), started 04:24 Pacific for up to one hour. Checkpoints to codex/x325-checks.
+- Running jobs: GCP x325-checks-a preparing checkout, commands in checks.md. Independent sync review in audit-6635implreview.
 - Scratch: temporary worktrees audit-6635plans and audit-6635lib, dependency directory x325deps and cache x325massruff.
 - Open decisions: none for Eric.
-- Next step: Collect each check on the plans checks branch. Verify X321 #1307 and take any earlier merge, recheck touched paths and delete the VM and disk.
+- Next step: Collect the results at aa493a50c859, resolve any findings, verify cleanup, then finalize the PR body and docs review.
 
 ## Study inventory
 
