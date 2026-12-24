@@ -1,6 +1,6 @@
 # X137 remaining parts: sequential baselines, g-formula, panel ingestion, hazard walk
 
-Rev 4, 2026-12-24. Code cited at cleverly-tmle eccc61e2 (0.2.12). Scope: [scope.md](scope.md).
+Rev 5, 2026-12-24. Code cited at cleverly-tmle eccc61e2 (0.2.12). Scope: [scope.md](scope.md).
 
 **This row is not statistical.** No part adds or changes an estimator, variance, interval,
 critical value, support label or decision rule, and none needs a study. Every part computes the
@@ -147,8 +147,9 @@ the same refusal and predicted bytes from `planned_fits`.
   is the largest phase up to 50 covariates (69 MB, against 44 to 56 MB with the band off) and would
   hide the survival, cause, level and policy terms. The resident peak, summed over the parent and
   its workers, fits the worker term and checks the margin and section 4's gate.
-- **Identification.** Every constant must be set by a fit cell's reading of its own phase. The fit
-  script lists the cell that sets each one and fails when a constant has none.
+- **Identification.** Every phase constant must be set by a fit cell's reading of its own phase, and
+  the worker term by a worker cell's resident peak. The fit script lists the cell that sets each
+  one. A term that the program puts at zero is dropped and the fit run again.
 - **Grid**, for each estimator that has the setting. The split is by cell, declared here.
 
   | varied | fit cells | check cells |
@@ -247,7 +248,7 @@ fits per timed cell. Harness route: X166's `baseline_route.py`.
 | A | binomial and Gaussian `GLM` at 1,000 x 10 | one fit no slower than 1.2 of baseline or 1 ms, whichever is larger |
 | C | 100k units x 5 nodes x 100 numeric columns | `from_long_panel` at most 0.4 of baseline; result bytes equal |
 | D1 | every fitted, held-out and scikit-learn cell of the three guards | predicted over peak from 1.0 to 3.5; the factor the refusal states is the largest reading, rounded up to a quarter, and at most 3.5 |
-| D2 | every fit and check cell | predicted over resident peak from 1.0 to 3.5 with the shared margin of 1.35. The upper limit applies to cells whose peak is above 64 MB, where allocator noise no longer sets the ratio. `gcomp` and `ipw` at 300k x 100 run at `max_memory_bytes=15e9` |
+| D2 | every fit and check cell | predicted over resident peak from 1.0 to 3.5 with the shared margin of 1.35. The upper limit applies to cells whose peak is above 64 MB, where allocator noise no longer sets the ratio. In every check cell 1.35 times each phase's prediction is also at least that phase's traced peak. `gcomp` and `ipw` at 300k x 100 run at `max_memory_bytes=15e9` |
 | E | T = 12, both designs of section 3; T = 3 | T = 12 walk at most 0.8 of baseline on both; T = 3 no slower than 1.05 |
 
 The implementation cannot move these numbers. A missed line is reported and goes to a plan
@@ -328,8 +329,8 @@ on the same reading for `SDR` (3.4 designs). The guard then turns the rest into 
   - Part E, if it stays: `point_survival_hazard`, `point_survival_curve`,
     `point_survival_curve_crossfit`, `hazard_msm`, `hazard_mtp`, `hazard_time_varying`,
     `hazard_time_varying_multinode`, `survival_dr_tmle`, `survival_ctmle`,
-    `eliminated_competing_events`. `hazard_multinode` keeps the loop, so it is the control and must
-    be bitwise equal.
+    `eliminated_competing_events`. `hazard_multinode` keeps the loop, so it is the control: it
+    runs its ten primary replicates whatever its counts, and must be bitwise equal.
   - **Class.** A study with both counts at zero is *unaffected*. Every other one *stands*: its last
     digits can move, and the paired agreement is the judgement. Each takes a row in
     `tests/canonical/recorded-before.md` and a **Recorded before** note in its method-evidence
