@@ -7,8 +7,8 @@ Claude's own reviewer missed. It adds a review. It replaces no gate of
 
 | # | row | what is reviewed (cleverly-tmle) | status |
 | --- | --- | --- | --- |
-| 1 | X321 | `git diff e4fbbc29...c2a1d7be`, branch `claude/project-thread-h6frex` | brief ready |
-| 2 | X313 | `git diff b6a1b230...837c7446`, branch `claude/project-thread-751ciw` | brief ready |
+| 1 | X321 | `git diff e4fbbc29...c2a1d7be`, branch `claude/project-thread-h6frex` | [review](X321-codex.md), [verified](X321-verdict.md) |
+| 2 | X313 | `git diff b6a1b230...837c7446`, branch `claude/project-thread-751ciw` | [review](X313-codex.md), [verified](X313-verdict.md) |
 | 3 | X319 | pinned when its implementation is ready for review | waits for the row |
 
 ## How a review runs
@@ -17,8 +17,12 @@ Claude's own reviewer missed. It adds a review. It replaces no gate of
    one of this repo at `main`. It runs no study or test suite there, because the machine runs the
    study queue.
 2. It fills [brief.md](brief.md) and gives it to `codex exec` with a read-only sandbox, model
-   `gpt-6.3-astra` and `model_reasoning_effort="medium"`. Standard input carries the brief, and the
-   last message goes to a file.
+   `gpt-6.3-astra` and medium effort. Standard input carries the brief, and the last message goes to a
+   file. These flags keep Codex on the local files (without them it reads GitHub instead, and Windows
+   refuses its commands): `--ignore-user-config --ephemeral --disable apps --disable plugins
+   -c 'approval_policy="never"' -c 'windows.sandbox="elevated"' --sandbox read-only
+   -m gpt-6.3-astra --effort medium`. Before the review, a one-minute run checks that Codex reads the diff,
+   loads no tool server and cannot create a file.
 3. The session lands the answer unedited as `<row>-codex.md` here, through a plans PR.
 4. A Claude session that did not write the change reproduces each finding against the code. It adds a
    verdict to `<row>-verdict.md`: confirmed, partly confirmed or not a defect, the severity, and whether
@@ -30,3 +34,18 @@ Claude's own reviewer missed. It adds a review. It replaces no gate of
 
 For each review: findings by severity, how many are confirmed, how many of those no Claude review had,
 false alarms, and the minutes Codex took. After the third review, Eric decides whether to keep it.
+
+## Results so far
+
+Severities are the verifier's. "New" means that no Claude review or row note had it.
+
+| row | findings | Codex called blocker or major | confirmed as blocker or major | of those, new | not a defect | Codex minutes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| X321 | 8 | 7 | 1, wording of a claim | 1 | 1 | 4.2 |
+| X313 | 10 | 9 | 2 | 2 | 0 | 3.8 |
+
+- **Most findings are true and most are overrated.** Of 16 that Codex rated blocker or major, 3 are. Every
+  finding points at something real in the code or text except X321's 7th, which is planned work. X313's 4th is
+  also planned work, stated as a defect.
+- **X313 is not a clean comparison.** Codex read it before its Claude implementation review, so "new" there means new
+  against the plan and design reviews. X321 had two Claude implementation reviews.
