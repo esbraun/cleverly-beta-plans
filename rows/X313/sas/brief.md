@@ -1,6 +1,6 @@
 # Runner brief: `sparse-arm-support`, revision X313
 
-**Not ready to start.** It waits on Eric's answer to plan section 9, question 1. The row thread then clears `PENDING`, fills `RUN` below and asks for the runner.
+**Ready to start.** Eric accepted the label on 2026-12-24 05:25Z (plan section 9, question 1), and `RUN` is pinned below.
 
 PRIORITY: fix study. Run-only. Do not change code, seeds, thresholds, tests or outputs, and do not rerun to change a result. Report to the X313 row thread, or to the coordinator if that thread is closed, once: when the run is done or blocked.
 
@@ -15,7 +15,7 @@ Docker, no Google VM and no local machine.
 cat > ~/sas.env <<'ENV'
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export TMLE=/home/user/cleverly-tmle PLANS=/home/user/cleverly-beta-plans   # correct these if the clones are elsewhere
-export RUN=TO_BE_PINNED
+export RUN=23796e78e4bdb5a15ba68644e7d2302bca80bcae
 export F18=$HOME/f18-units PUSH=$HOME/sas-push LOG=$HOME/sas.log DONE=$HOME/sas.done
 export OUT=$PUSH/rows/X313/sas/out
 ENV

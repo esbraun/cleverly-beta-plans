@@ -29,7 +29,7 @@ The reason to rerun is *fix*: X313 changes the interval of every clustered fit, 
 | mutation `uncal` counted on the stratum | reported; `bare_stratum` and `uncal_scale` counted in its place (below) |
 | none | mutation `no_correction`: without the clustered factor and degrees of freedom, the side gate under the count floor must fail in each group |
 
-**Open.** The rule 3' (a) row takes a bar that Eric's 0.2.12 exception covers, so it is his to accept (plan section 9, question 1). `PENDING` blocks the run until he answers.
+**Settled.** The rule 3' (a) row takes a bar that Eric's 0.2.12 exception covered. He answered yes on 2026-12-24 05:25Z (plan section 9, question 1), so the declaration stands as written and `PENDING` is empty.
 
 - *Yes*: the declaration stands as written.
 - *No*: rule 3' (a) keeps F18's law average, `((iid_equal100 + iid_equal100_noid) / 2 + ct_equal100) / 2`, read on the shipped label. Before the run, `_rule3`, `rule3a_pass` and the `unlabelled` inputs change to it, the docstring drops "Why the
