@@ -195,7 +195,7 @@ Rejection of the true coefficients at 0.05, on fits of `laws2.py` (`rj.py`). The
 | `rows_difference` | 2 | 3000 | 0.0507 | 0.0080 | 0.0573 |
 | `dense_joint`, 60 clusters of 20 | 6 | 4000 | 0.0508 | 0.0107 | 0.0973 |
 
-Size on exact finite designs with the exact corrected curve, 20,000 samples each and 10,000 for the clustered ones (`joint.py thin`, `dense`, `other`), at 0.05 and 0.01. The reference has 5,000 draws of eight directions:
+Size on exact finite designs with the exact corrected curve, 20,000 samples each and 10,000 for the clustered ones (`joint.py thin`, `dense`, `other`, `few`, `weights`), at 0.05 and 0.01. The reference has 5,000 or 20,000 draws of eight directions:
 
 | design | reference | chi-square |
 | --- | --- | --- |
@@ -216,6 +216,16 @@ Size on exact finite designs with the exact corrected curve, 20,000 samples each
 | rows, terms 3, all thin, 42 rows each | 0.0517 and 0.0103 | 0.0646 and 0.0156 |
 | rows with lognormal weights of log SD 0.5, terms 8, thin 4 of 12 | 0.0384 and 0.0075 | 0.1349 and 0.0522 |
 | rows with lognormal weights of log SD 1.0, terms 5, thin 1 of 12 | 0.0147 and 0.0019 | 0.1449 and 0.0621 |
+| 24 clusters of 10, terms 4, dense | 0.0495 and 0.0104 | 0.1466 and 0.0648 |
+| 24 clusters of 10, terms 2, one on five clusters | 0.0529 and 0.0109 | 0.1308 and 0.0654 |
+| 24 clusters of 10, terms 4, one on five clusters | 0.0499 and 0.0103 | 0.1853 and 0.0930 |
+| 30 clusters of 10, terms 5, one on five clusters | 0.0492 and 0.0103 | 0.1858 and 0.0916 |
+| 38 clusters of 10, terms 6, dense | 0.0504 and 0.0103 | 0.1532 and 0.0649 |
+| 38 clusters of 10, terms 6, one on five clusters | 0.0539 and 0.0112 | 0.1936 and 0.0978 |
+| 60 clusters of 4, cluster weights of log SD 0.5, dense terms 8 | 0.0407 and 0.0065 | 0.1862 and 0.0801 |
+| 60 clusters of 4, cluster weights of log SD 1.0, dense terms 5 | 0.0219 and 0.0031 | 0.2057 and 0.0990 |
+
+The designs under 40 clusters hold the Hotelling bound on the count of clusters less 2.
 
 ## Notes
 
