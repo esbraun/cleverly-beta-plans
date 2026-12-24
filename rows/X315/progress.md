@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: waiting for independent review of plan rev 7 at 1348b94ab4cd700b91e9fb4f5b55e18411b81f39
-- Branches: Plans `codex/x315-rev7` @ 1348b94ab4cd. Historical `codex/x315-variance` @ 19982e5de59 and `codex/x315-impact` @ bad6035c4df. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
+- State: Held for Eric on the twelve conservative misses after independent review 3. No run or library PR.
+- Branches: Plans `codex/x315-decision` @ f4db279dbbae and review 3e56b54a2465. Historical `codex/x315-variance` @ 19982e5de59 and `codex/x315-impact` @ bad6035c4df. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: Eric to decide [the twelve misses](decision-needed.md). Recommend acceptance with no estimator change. No action by default.
-- Next step: Outside reviewer to decide the hold on rev 7. Prepare feasibility design only. No dispatch.
+- Next step: Eric to choose [disposition](decision-needed.md). Recommend accepting the current misses and keeping the shipped estimator. Do not launch, close or change the method pending decision.
 
 ## Diagnostic and shared file log
 
