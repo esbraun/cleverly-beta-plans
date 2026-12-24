@@ -65,6 +65,40 @@ def reserve(ledger, month, names, hours, cap=CAP):
     return {**ledger, month: {**entries, **dict.fromkeys(names, hours)}}, cap - total * RATE
 
 
+def row_file(row):
+    """``rows/<row>/row.md`` on plans main as it is now, or None when the row is not open."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), *args],
+                              capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+    if git("fetch", "--quiet", "origin", "main").returncode:
+        raise SystemExit("Cannot read plans main to check for a hold. Do not launch")
+    path = f"rows/{row}/row.md"
+    listed = git("ls-tree", "--full-tree", "--name-only", "FETCH_HEAD", path)
+    if not listed.returncode and not listed.stdout.strip():
+        return None
+    shown = git("show", "FETCH_HEAD:" + path)
+    if shown.returncode:
+        raise SystemExit("Cannot read the row on plans main to check for a hold. Do not launch")
+    return shown.stdout
+
+
+def check_hold(run):
+    """Refuse a run whose row has a ``hold:`` line on plans main (guide/process.md, "Holds")."""
+    match = re.match(r"([xf])(\d+)(?![a-z0-9])", run)
+    if not match:
+        print("The label does not start with a row ID, so no hold was checked. Read the row's row.md on main")
+        return
+    row = match[1].upper() + match[2]
+    text = row_file(row)
+    if text is None:
+        print(f"{row} is not an open row, so it has no hold")
+        return
+    held = re.search(r"^hold:[ \t]*(\S.*)$", text.split("\n---", 1)[0], re.M)
+    if held:
+        raise SystemExit(f"{row} is on hold: {held[1]}. Do not launch")
+
+
 def period(hours):
     now = datetime.now(timezone.utc)
     pacific = ZoneInfo("America/Los_Angeles")
@@ -86,6 +120,7 @@ def main():
     args = parser.parse_args()
     names = wave(args.run, args.shards, args.indices)
     month = period(args.hours)
+    check_hold(args.run)
     path = Path(os.environ.get("TMLE_VM_SETTINGS", SETTINGS))
     if not path.is_file():
         raise SystemExit("No private settings. Route to a configured operator per guide/study-vm.md")
