@@ -2,12 +2,17 @@
 import gzip
 import json
 import os
+import pickle
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import shard_backup as b
+
+
+def outcome(value, failure=None):
+    return gzip.compress(pickle.dumps((value, failure), protocol=5), mtime=0)
 
 
 class Backup(unittest.TestCase):
@@ -24,7 +29,7 @@ class Backup(unittest.TestCase):
                                       machine={"cpu": "private-test"}), paths=paths)
         self.files = [self.out / "checkpoints" / p for p in paths]
         self.files[0].parent.mkdir(parents=True)
-        self.files[0].write_bytes(gzip.compress(b"opaque", mtime=0))
+        self.files[0].write_bytes(outcome(b"opaque"))
         self.stamp(False)
         self.mock = patch.object(b, "reference", return_value=self.ref)
         self.mock.start()
@@ -70,8 +75,8 @@ class Backup(unittest.TestCase):
         self.assertFalse((self.new / "run.log").exists())
         tmp.unlink()
         marker.unlink()
-        self.files[1].write_bytes(gzip.compress(b"A" * 1200))
-        self.files[2].write_bytes(gzip.compress(b"B" * 1200))
+        self.files[1].write_bytes(outcome(b"A" * 1200))
+        self.files[2].write_bytes(outcome(b"B" * 1200))
         self.stamp(True)
         second = self.capture(first, True)
         with self.assertRaises(ValueError):
@@ -188,14 +193,14 @@ class Backup(unittest.TestCase):
 
     def test_immutable_keys_and_terminal_exactness(self):
         first = self.capture()
-        self.files[0].write_bytes(gzip.compress(b"changed"))
+        self.files[0].write_bytes(outcome(b"changed"))
         with self.assertRaises(ValueError):
             self.capture(first)
         self.stamp(True)
         with self.assertRaises(ValueError):
             self.capture(final=True)
         for f in self.files[1:]:
-            f.write_bytes(gzip.compress(b"new"))
+            f.write_bytes(outcome(b"new"))
         for name in ("unexpected.pkl.gz", "0" * 24 + ".started", "0" * 24 + ".tmp"):
             extra = self.files[0].parent / name
             extra.write_bytes(b"1\n")
@@ -211,16 +216,45 @@ class Backup(unittest.TestCase):
         with self.assertRaises(EOFError):
             self.capture()
         for f in self.files:
-            f.write_bytes(gzip.compress(b"synthetic"))
+            f.write_bytes(outcome(b"synthetic"))
         self.stamp(True)
         log = self.out / "run.log"
         log.write_bytes(log.read_bytes().replace(b"shard.json: ", b"shard.json: 0"))
         with self.assertRaisesRegex(ValueError, "wrong final log"):
             self.capture(final=True)
 
+    def test_private_failure_withholds_entire_snapshot(self):
+        first = self.capture()
+        self.verify(first)
+        self.files[1].write_bytes(outcome(b"OK"))
+        sentinel = "private-test/account/exception"
+        failure = outcome(None, dict(message=sentinel, misleading=b"N\x86\x94."))
+        self.files[2].write_bytes(failure)
+        with patch.object(pickle, "load", side_effect=AssertionError), \
+                patch.object(pickle, "loads", side_effect=AssertionError):
+            tip = self.capture(first)
+            folder = self.private / tip
+            self.assertIn(sentinel.encode(), gzip.decompress(failure))
+            self.assertTrue((folder / "000000.bin").read_bytes().endswith(failure))
+            with self.assertRaisesRegex(ValueError, "verified private-only"):
+                self.verify(tip, first)
+            self.assertEqual(list(self.public.iterdir()), [self.public / first])
+            with self.assertRaisesRegex(ValueError, "private-only"):
+                self.restore(tip)
+            with self.assertRaisesRegex(ValueError, "private-only"):
+                self.capture(tip)
+            (folder / "000000.bin").write_bytes(b"tampered")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                self.verify(tip, first)
+
+    def test_structural_screen(self):
+        self.assertTrue(b.publishable(outcome([{"value": b"x" * 150000}])))
+        self.assertFalse(b.publishable(gzip.compress(b"unknown")))
+        self.assertFalse(b.publishable(outcome(None) + gzip.compress(b"extra")))
+
     def test_split_and_duplicate_refusal(self):
         for i, f in enumerate(self.files):
-            f.write_bytes(gzip.compress(bytes(range(256)) * 12 + bytes([i])))
+            f.write_bytes(outcome(bytes(range(256)) * 12 + bytes([i])))
         with patch.object(b, "LIMIT", 800):
             tip = self.capture()
             self.verify(tip)

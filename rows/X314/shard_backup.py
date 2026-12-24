@@ -11,17 +11,21 @@ upload, resume from the previous verified tip. Never infer trust from a listing.
 Verify takes a separate public chain and a single private download folder. Push
 only the newly staged SHA folder, then advance tip. Keep the private downloads
 including private.bin, which holds the stamp, optional log and current markers.
+If verify reports a private-only snapshot, retain the entire original private
+download and trusted SHA for review. Do not push, acknowledge, resume or rerun.
 For restore on an equivalent locked VM assemble those complete folders under
 their SHA names in a private chain, pass the operator's verified tip and use a
 new output directory. Require --final for merge inputs, omit it for resume.
 """
 import argparse
+from collections import deque
 import gzip
 import hashlib
 import io
 import json
 import math
 from pathlib import Path
+import pickletools
 import re
 import runpy
 import stat
@@ -216,7 +220,8 @@ def history(chain, tip, ref, download=None):
         packed = read(folder / "receipt.json", tip)
         require(len(packed) <= LIMIT, "oversized receipt")
         receipt = decode(packed)
-        require(set(receipt) == {"ref", "parent", "private", "final", "parts"}
+        require(set(receipt) == {"ref", "parent", "private", "final", "parts", "cleared"}
+                and type(receipt["cleared"]) is bool
                 and receipt["ref"] == digest(encode(ref)), "wrong reference or fields")
         sha(receipt["private"])
         reverse.append((folder, receipt))
@@ -251,9 +256,35 @@ def publish(temp, dest):
         temp.rename(dest)
 
 
+def publishable(raw):
+    """Producer only. Inspect the locked driver's protocol 5 _Outcome tuple.
+
+    The driver serializes (value, None) or (substitute, failure_dict). A fresh
+    tuple with second item None ends in these structural opcodes. Inspect actual
+    opcodes so byte strings containing the same suffix cannot grant clearance.
+    This is a check of trusted driver output, never a general pickle sanitizer.
+    """
+    tail = deque(maxlen=4)
+    with gzip.GzipFile(fileobj=io.BytesIO(raw), mode="rb") as stream:
+        try:
+            ops = pickletools.genops(stream)
+            opcode, protocol, _ = next(ops)
+            valid = opcode.name == "PROTO" and protocol == 5
+            for opcode, _, _ in ops:
+                if opcode.name != "FRAME":
+                    tail.append(opcode.name)
+        except (ValueError, StopIteration, IndexError, OverflowError):
+            valid = False
+        # Force gzip CRC verification and reject trailing payloads.
+        while stream.read(1024 * 1024):
+            valid = False
+    return valid and list(tail) == ["NONE", "TUPLE2", "MEMOIZE", "STOP"]
+
+
 def capture(root, chain, tip, ref, final):
     snapshots, done = history(chain, tip, ref)
     require(not snapshots or not snapshots[-1][1]["final"], "already complete")
+    require(all(r["cleared"] for _, r in snapshots), "private-only ancestor")
     require(not root.is_symlink(), "unsafe output")
     stamp = read(root / "shard.json")
     found, markers = inventory(root, ref["paths"], final)
@@ -261,6 +292,7 @@ def capture(root, chain, tip, ref, final):
     log = read(root / "run.log").decode() if (root / "run.log").exists() else None
     private = encode(dict(stamp=stamp.decode(), log=log, markers=markers))
     check_private(private, ref, found, final)
+    cleared = True
     parts = []
     chain.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=chain) as scratch:
@@ -280,11 +312,8 @@ def capture(root, chain, tip, ref, final):
                 require(done[i] == checksum, "published checkpoint changed")
                 continue
             require(raw.startswith(b"\x1f\x8b\x08") and len(raw) <= LIMIT, "invalid checkpoint")
-            # Check the gzip CRC on the producing VM without loading Python objects.
-            with gzip.GzipFile(fileobj=io.BytesIO(raw), mode="rb") as stream:
-                require(stream.read(1), "empty checkpoint")
-                while stream.read(1024 * 1024):
-                    pass
+            if not publishable(raw):
+                cleared = False
             if len(data) + len(raw) > LIMIT:
                 flush()
                 data, rows = bytearray(), []
@@ -294,7 +323,7 @@ def capture(root, chain, tip, ref, final):
             flush()
         require(read(root / "shard.json") == stamp, "stamp changed during capture")
         receipt = encode(dict(ref=digest(encode(ref)), parent=tip, private=digest(private),
-                              parts=parts, final=final))
+                              parts=parts, final=final, cleared=cleared))
         require(len(receipt) <= LIMIT, "oversized receipt")
         (temp / "receipt.json").write_bytes(receipt)
         publish(temp, chain / digest(receipt))
@@ -332,6 +361,9 @@ def verify(chain, tip, ref, download, expected):
     snapshots, done = history(chain, expected, ref, download)
     folder, receipt = snapshots[-1]
     require(receipt["parent"] == tip, "wrong previous receipt")
+    if not all(r["cleared"] for _, r in snapshots):
+        consume(folder, receipt, ref, done)
+        raise ValueError("verified private-only snapshot, retain for review and withhold ack")
     chain.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=chain) as scratch:
         stage = Path(scratch) / "public"
@@ -348,6 +380,7 @@ def restore(root, chain, tip, ref, head, final):
             "incompatible checkout, schedule or machine")
     snapshots, _ = history(chain, tip, ref)
     require(snapshots and snapshots[-1][1]["final"] is final, "wrong restore mode")
+    require(all(r["cleared"] for _, r in snapshots), "private-only snapshot")
     with TemporaryDirectory(dir=root.parent) as scratch:
         output = Path(scratch) / "output"
         output.mkdir()
