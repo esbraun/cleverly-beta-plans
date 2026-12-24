@@ -21,7 +21,7 @@ fits, transfers of study data or cloud operations.
 ## Findings
 
 * **O7 should-fix.** The receipt is described as streaming at lines
-  440?448. Lines 269?301 and 562?611 perform a full scan of a gzip tar,
+  440-448. Lines 269-301 and 562-611 perform a full scan of a gzip tar,
   then extract by shard and numeric ID using saved member offsets.
   Directory traversal order need not match that order. Each backward
   seek can require inflating from the beginning again. A valid 1,606-file
@@ -32,9 +32,9 @@ fits, transfers of study data or cloud operations.
   creation. Check the exact inventory, then verify headers and blocks
   in logical order from those local files. Require all checks before any
   staging. Keep partial extraction private on failure.
-* **O8 should-fix.** Lines 570?589 and 629?648 pool all keys and string
+* **O8 should-fix.** Lines 570-589 and 629-648 pool all keys and string
   values without context and require review of every distinct string.
-  Replay lines 169?205 and 251?260 emit six array digests for each of
+  Replay lines 169-205 and 251-260 emit six array digests for each of
   18 nodes per draw, or 172,800 digest occurrences per side before
   deduplication, plus input and other hashes. The four-minute typical
   receipt includes no mechanical way to distinguish these from free text.
@@ -58,7 +58,7 @@ on success. An overlapping early save can shorten the next budget.
 Preserve STOP and reconcile late landings if the forecast fails.
 
 The side cwd, isolated interpreter, absolute head driver, six residue
-classes and header-based resume match replay lines 584?610 and 741?850.
+classes and header-based resume match replay lines 584-610 and 741-850.
 The per-side path mapping and Git scope cover all six prefixes. Committed
 subsets, staged hashes and exact remote verification precede a live
 acknowledgement. Two sides require 3,212 shard files, separate smoke
@@ -69,7 +69,7 @@ stops dispatch. Retain unresolved material outside disposable scratch.
 Remove only the verified clean worktree and assigned scratch after backup,
 and verify the assigned worker and disk are gone.
 
-Replay lines 644?723 and recount lines 532?575 support the single merge,
+Replay lines 644-723 and recount lines 532-575 support the single merge,
 exclusive write and pending-only byte check. Preserve adverse exit 1
 with the exact blocker message and identical report hash on both passes.
 Unknown status, traceback or drift returns to the row. Neither disposition
