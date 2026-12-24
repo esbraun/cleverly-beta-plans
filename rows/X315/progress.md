@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Pilot waiting for a GCP slot. Advisory designs and brief cleared on `codex/x315-impact` @ bad6035c4df.
-- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-impact` @ bad6035c4df. Plans `codex/x315-impact-repeat` @ ca7248c407bc. Smoke `codex/x315-pilot-ckpt` @ 04da85b0d689.
+- State: GCP x315-pilot-b launched on `codex/x315-variance` @ f56f55498c6. No pilot draws yet.
+- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-impact` @ bad6035c4df. Smoke `codex/x315-pilot-ckpt` @ 04da85b0d689.
 - Open PRs: none for the library.
-- Running jobs: None. Both X315 instances and disks absent. No pilot data or acceptance.
-- Scratch: Pushed checkpoint branches retained. Pilot operator copies and worktree removed. First diagnostic scratch blocked.
+- Running jobs: x315-pilot-b launched, USD 0.26 reserved for two hours. Preparing focused driver tests and original smoke verification only.
+- Scratch: x315-pilot-b and checkpoint worktree codex-x315-pilot-ckpt. Prior x315-block-a cleanup blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Continue verified smoke restoration when capacity permits. Recheck both mains and measured paths before each study. Keep acceptance and registered studies held.
+- Next step: Verify the 22 driver checks and original smoke, then recheck ownership and both mains for pilot clearance.
 
 ## Diagnostic and shared file log
 

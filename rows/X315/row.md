@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Pilot waiting for a GCP slot. Advisory designs and brief cleared on `codex/x315-impact` @ bad6035c4df.
+status: GCP x315-pilot-b launched on `codex/x315-variance` @ f56f55498c6. No pilot draws yet.
 owner: Codex X315
-next: Continue verified smoke restoration when capacity permits. Recheck both mains and measured paths before each study. Keep acceptance and registered studies held.
+next: Verify the 22 driver checks and original smoke, then recheck ownership and both mains for pilot clearance.
 ---
 
 ## Log
@@ -26,3 +26,4 @@ next: Continue verified smoke restoration when capacity permits. Recheck both ma
 - 2026-12-24: [Allocator review](seed-review.md) found missing child states and forecast restoration checks. Both fixed. Twenty-two tests passed and independent [repeats](seed-repeat.md) cleared the [continuation](pilot-requeue.md) on `codex/x315-pilot-requeue` @ 17db35095566. Advisory repairs through 01e82ac28be.
 - 2026-12-24: [First](impact-design1.md) and [second](impact-design2.md) design reviews required failure and cost corrections. [Nested repeat](impact-repeat3.md) and [B1–B2](impact-design2-repeat.md) cleared. A1 and A3 repaired at e193409747d. [S6 forecast](projections.md) at `codex/x315-impact-design` @ 98f649a70c6d includes archive and summary.
 - 2026-12-24: [A1–A3](impact-design1-repeat.md) passed and [mechanical repeat](impact-brief-repeat.md) cleared [advisory brief](impact-brief.md) against b10cc1be853. [Risk analysis](residual-analysis.md) passed [review](residual-review.md) for mechanisms only. [Docs inventory](documentation-scope.md) on `codex/x315-impact-repeat` @ ca7248c407bc. No new runs.
+- 2026-12-24: Free slot verified with plans f34a4e2df718, library b10cc1be853. Launched x315-pilot-b after preview, up to USD 0.26. [Continuation brief](pilot-requeue.md) per #2483 restores checkpoint 04da85b0d689. No new smoke.
