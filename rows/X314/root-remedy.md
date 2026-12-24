@@ -1,6 +1,6 @@
 # X314 bounded root remediation
 
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 Separate solver step after [objective repair](solver-scope.md) for both majors in
 [mechanism review](mechanism-review.md). Library references use
@@ -23,10 +23,15 @@ Distinct roots can give different carried predictions. Two exceptions apply.
    shortcut (`fluctuation/iterative.py:1455–1466`) with an actual score above
    tolerance. Match the shortcut explicitly before filling its missing objective.
    Keep empty columns, zero mass, exact zeros and already solved tiny designs.
-   Preserve other Newton exits under their existing gradient per unit weight
-   and step rules. Audit those separately for stale scores or demonstrable
-   defects before sign-off. Leave shared Newton, linear, multinomial and IPSI
-   code alone. The shortcut exception supersedes free identity only here.
+   For a free finite-objective success verify the returned Newton gradient
+   per unit weight. A small coefficient step alone can be misleading with a
+   large design. Preserve gradient-qualified results. For a false step success,
+   recover locally under the two score tests below and also require the
+   original gradient per unit weight to clear tol. Preserve explicit failures
+   and their endpoints, clearing contradictory success on a gradient miss
+   even with the singular Hessian flag. The divisors can differ. Leave shared
+   Newton, linear, multinomial and IPSI code alone. Only the failed checks
+   above supersede identity for the free solve.
 
 Use the same guarded incoming logit $o$, fixed signed $H$, nonnegative solve
 weights $w$, and $p=C(\operatorname{expit}(o+H\epsilon))$ throughout. With
@@ -52,6 +57,12 @@ sample divisor in each group. Positive common weight rescaling inside the
 search is harmless if tracked in mapping residuals back. Target directional and coordinate residuals within tol after scaling
 columns and normalizing weights to mean one, refining further where needed
 to pass the original test. Never infer success from rescaled scores alone.
+An original-unit tolerance translated through column and weight scales is
+a refinement target. Rounding can leave the mapped dot product outside
+that target at a valid root. Verify original scores directly whenever the
+scaled criterion is met. Check the actual gradient per unit weight too when
+recovering a false free step. Require all applicable tests. Check finite
+tail knots near the plateau before expanding any genuinely unbounded bracket.
 
 **Scalar and line solves.** From predictor $t$ in direction $v$, write
 $b=Xv$. The directional score
@@ -155,6 +166,12 @@ describes the endpoint.
   carry-only contact, an observation ceiling and a tiny free start whose
   solution clips. Include infeasible constant frequency below floor, a joint
   separating direction, nonfinite trials and forced exhaustion.
+- Pin the [large-design failure](mechanism-review-2.md), with a constant
+  column 1e12, unit weights, starting probabilities .3 and A = (0,1). A
+  step below 1e-12 leaves a relative residual about .0263. Require a
+  gradient-qualified root or explicit failure. Test the [rounded mapped
+  score](numeric-review.md) on a finite plateau and a separating direction
+  with no separating coordinate. Preserve tolerances in the original units.
 - Pin bit identity and absence of recovery on accepted plain, warm and hybrid
   roots and unchanged explicit free failures. Keep existing failure controls.
   Verify armwise stride, concatenation and first failure, masked observation
