@@ -1,0 +1,3 @@
++ tests.canonical.few_cluster_floor_tmle.regenerate --output /tmp/claude-0/x313-rerun/few_cluster_floor_tmle/out --jobs 4
+run scratch: /root/.cache/cleverly/runs/few-cluster-floor-tmle/2e4b95c971ce
+regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
