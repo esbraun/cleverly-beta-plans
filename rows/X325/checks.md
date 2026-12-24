@@ -43,3 +43,5 @@ deletes only this run's VM once outputs are safe and verifies disk removal.
 - ruff check . and ruff format --check . both passed. All 3,771 files were formatted.
 
 - mypy passed for all 374 source files.
+
+- Targeted pytest including part G, sweep and plot coverage passed all 2,501 cases in 115.51 seconds with 462 warnings.
