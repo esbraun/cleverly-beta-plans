@@ -2,7 +2,7 @@
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
 status: waiting for independent review of plan rev 7 at 1348b94ab4cd700b91e9fb4f5b55e18411b81f39
-hold: no run until the plan is revised and reviewed again, because rev 6's rule leaves owned cells red and its relevance screen would pass it, see [the repeat review](independent-plan-review-2.md)
+hold: no run until Eric decides what to do with the cells that stay red, because rev 7's rule fails its own first screen and its exposure floor is the reason, see [the third review](independent-plan-review-3.md)
 owner: Codex X315
 next: Outside reviewer to decide the hold on rev 7. Prepare feasibility design only. No dispatch.
 ---
@@ -39,3 +39,4 @@ next: Outside reviewer to decide the hold on rev 7. Prepare feasibility design o
 - 2026-12-24: Acknowledged [outside review 2](independent-plan-review-2.md) at e747cb5471c7. Earlier safety objections settled. Rev 6 sign gate misses clear yield failures, including J=1 and J=3. No launch or clearance.
 - 2026-12-24: [Rev 7](plan.md) on `codex/x315-rev7` @ 1348b94ab4cd requires all twelve [owner hurdles](yield-screen.md) before sizing. Case-control first including [a class bound](yield-bound.md). Request outside review of feasibility work. Hold retained.
 - 2026-12-24: [Internal repeat](yield-repeat.md) clean on 1348b94ab4cd for diagnostic development. No outside clearance or launch.
+- 2026-12-24: [Third independent review](independent-plan-review-3.md) of rev 7: the twelve hurdles are right and settle the screen. The rule misses all three case-control hurdles (J=1 EY0 .0044 of .0254), and a correction that knows the true levels misses both EY0 hurdles under the same floor. Hold kept: Eric chooses between accepting the red cells, a smaller claim and a new safeguard. Feasibility runs are not needed.
