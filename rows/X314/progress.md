@@ -2,6 +2,12 @@
 
 ## Current state
 
+**Shared-route work paused for the third outside review (#2608 at 97d9c1a6c03d).** Keep launch and library merge blocked. The free treatment step alone loses 69 of 200 ordinary and 44 of 60 explicit canonical fits. Resolve findings 1–4 before resuming other routes. The outside reviewer requests a pushed candidate for an early probe. No probes by this row under hold. No user decision pending.
+- DR [entry](dr-entry-review-2.md) and [transaction](missing-transaction-review-2.md) repeats clean through 70ea162899e. Library `codex/x314-treatment` @ a0e7ec11fe2 includes only learner staging b6fffdffa9b and score rule metadata for AdaptiveIPTW. Implementation of that estimator, projection and incremental guards, propagation and tests incomplete. Do not extend displacement limits to other estimators before measurement. Revisit the pending missing-route rules. 
+- X330 order recorded in #2606. Continue with a fresh core design, numeric convergence remedy and ordered ordinary, canonical and sparse comparisons. All earlier fits and forecasts historical.
+
+## Earlier implementation checkpoints
+
 [Review 2](independent-plan-review-2.md) and [the traces](frozen-traces.md) supersede the access request. Hold remains. No dispatch of the supplied traces or historical forecasts. No open user decision.
 - [Rev 9](plan.md) at `codex/x314-route-reviews` @ bfadaa06f411 awaits independent review together with [frozen acceptance](frozen-acceptance.md). Use [the treatment repair](targeting-repair.md), [impact](targeting-evidence.md) and [boundary design](boundary-design.md). Assess both solved remote moves and failed updates. Internal repeats cleared major findings. A separate clean outside review is required before any launch. A restricted clearance applies only to the reviewed frozen comparison.
 - Separate solver changes on `codex/x314-solver` @ 613d6582743, documentation on `codex/x314-solver-docs` @ 93376101877. Static reviews recorded. No runtime verification yet. Continue from the documentation pin, integrate earlier shared changes in order, retain objective and recovery comparators. Reconcile targeted checks with effective launch restrictions. Record every impact decision before release. Require outside review of the final change too.
