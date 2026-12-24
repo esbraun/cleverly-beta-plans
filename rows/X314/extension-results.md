@@ -51,11 +51,11 @@ Fresh columns give mean error, error SD, median SE and median interval width in 
 
 | Exit | Count | Median rounds | EY1 | ATE |
 |---|---|---|---|---|
-| D cap | 17 | 50 | .98, 8.83, 8.55, 33.54, 16 | 1.95, 12.10, 10.38, 40.68, 16 |
-| D tolerance | 6383 | 7 | .05, 8.80, 8.58, 33.64, 6030 | .02, 10.50, 10.34, 40.54, 6034 |
+| D cap | 17 | 50 | .98, 8.83, 8.55, 33.54, 16 | 1.95, 12.10, 10.37, 40.68, 16 |
+| D tolerance | 6383 | 7 | .05, 8.80, 8.58, 33.63, 6030 | .02, 10.50, 10.34, 40.54, 6034 |
 | W cap | 6106 | 50 | .07, 8.64, 8.57, 33.59, 5781 | .06, 10.42, 10.32, 40.48, 5811 |
 | W stall | 12 | 37.5 | 4.69, 8.59, 8.83, 34.61, 11 | 7.32, 6.33, 10.50, 41.22, 12 |
-| W tolerance | 282 | 42 | −1.89, 8.72, 8.50, 33.35, 263 | −1.73, 9.95, 10.26, 40.27, 272 |
+| W tolerance | 282 | 42 | −1.89, 8.71, 8.50, 33.35, 263 | −1.73, 9.95, 10.26, 40.27, 272 |
 
 Fresh absolute maxima across arms for mean / reduction were at most 1.00e−12 / 6.40e−13 in D and 1.00e−12 / 3.70e−13 in W. D mechanism peaked at 9.99e−11. W has no mechanism score under its guard. Across equations the maxima divided by returned SE were below 1.3e−8 in D and 1.3e−10 in W. Both blocks had zero D/W warnings, crossings or fallbacks. D's tolerance stratum alone shows almost the same EY1 spread. W caps dominate even with small closing scores. Strata are selected by the fit and the small groups are imprecise. Neither comparison identifies a cause.
 
