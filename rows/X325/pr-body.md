@@ -21,6 +21,11 @@ for clusters and independent rows. The mass controls reverse the agreement
 of observed counts and declared sums and check both directions, including
 fractional masses, zero weights, a nonfirst reference and retargeting.
 
+The learned-rule endpoint check exposed a last-bit difference in the
+independent-row sum. Partitioned draws now reconstruct the fold curve and
+sum its second moments by fold, matching the original learned-rule arithmetic.
+The check still requires exact agreement. Split means retain their direct sum.
+
 Registered studies are unaffected. No artifacts moved or needed regeneration.
 
 - `omitted-variable-bound-se`, `omitted-variable-bound-plugin-se` and
@@ -54,7 +59,9 @@ the variance and stopping behavior.
 - [x] Ruff lint and format passed on the full tree.
 - [x] mypy passed on 374 source files.
 - [x] Targeted pytest passed all 2,501 cases on GCP, including the sweep,
-  plot matrix, cluster refusal, sensitivity and shared part G tests.
+  plot matrix, cluster refusal, sensitivity and shared part G tests at
+  aa493a50c859. The later arithmetic repair passed seven focused cases.
+  CI checks the full PR test matrix on the final revision.
 - [x] Documentation impact passed without waivers.
 - [x] Prose has zero undecided findings.
 - [x] Strict GCP documentation build passed after two cross-page fixes.
