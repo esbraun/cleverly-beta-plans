@@ -2,15 +2,16 @@
 
 ## Current state
 
-- State: Plan rev 1 ready for independent review on library b8da26d12e79.
-- Branches: Plans `codex/x325-plan` @ 494d6b2954d0, library main b8da26d12e79.
+- State: Plan rev 2 ready for repeat review after resolving the stopping-margin blocker.
+- Branches: Plans `codex/x325-plan-review` @ f24f131697b6, library main b8da26d12e79.
 - Open PRs: No library PR.
 - Running jobs: None.
 - Scratch: temporary worktrees audit-6635plans, audit-6635order and audit-6635lib, dependency directory x325deps.
 - Open decisions: none for Eric.
-- Next step: Review plan rev 1 against the two witnesses and the registered studies before implementing.
+- Next step: Independently review the change since rev 1 and its remediation table before implementation.
 
 ## Study inventory
+
 
 At b8da26d12e79, tests/studies/omitted_variable_bound.py:160-199 and
 ovb_limit_coverage.py:268-307 use in-sample fits. omitted_variable_bound_plugin.py:623-653

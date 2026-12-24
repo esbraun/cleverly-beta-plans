@@ -1,5 +1,5 @@
 # X325 Fold-evaluated omitted-variable limits and known-score cluster masses
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
 
 ## 0. Sources read
 
@@ -25,9 +25,11 @@ Source paths below start at `src/cleverly/` unless they start with docs or tests
 
 ## 1. Scope
 
-For an admitted fold-evaluated estimate, use its variance operator on the signed
+For a fold-evaluated estimate with available limits, use its variance operator on the signed
 bound curve at every strength. Zero bias then recovers its own marginal interval at
-matched levels. Include a known regime on a learned-rule fit when its headline is
+matched levels. Withhold limits at **all** strengths for ordinary median-combined
+fold estimates under declared stopping. Preserve their point bounds and point
+robustness (§§2–3). Include a known regime on a learned-rule fit when its headline is
 fold-evaluated. Its standalone fold-evaluated regime fit also changes, so leaving
 the former on pooled variance would break the agreement documented at
 `sensitivity/omitted_variable.py:3744-3746`. Preserve the learned value and
@@ -44,7 +46,7 @@ at `estimators/tmle.py:1202-1207`:
 
 Use “weighted sum” for observation weights, “control probabilities” for binary ATC
 and “probabilities of arm {label}” for a named conditioning arm. Keep the existing
-target label and precedence. No new refusal reason. No change to marginal sensitivity
+target label and precedence. Keep this guard's refusal code. No change to marginal sensitivity
 bounds, which use a separate variance contract.
 
 ## 2. Theory
@@ -80,6 +82,22 @@ within-fold centring and leverage correction to that same combined representatio
 Using the target's denominator shares at nonzero strength is the existing finite-sample
 convention, not a new coverage claim. The independent terms of the fold calculation
 are the sampling units, not the several random splits of the same data.
+
+Declared stopping creates a constraint independent of variance. For draw points
+t_r = psi_r + d k B_r perturbed by residuals of magnitude at most M, monotonicity
+and translation equivariance put the new median between median(t) ± M, including
+ties and even counts. The bound uses M = max_r |mean D_r| over widened draws
+(zero for others), D_r the estimate curve alone. This protects against any
+draw becoming central. It bounds numerical shifts, with no coverage claim.
+The estimate takes the absolute score of the central draw or averaged central
+pair, subtracting the corresponding score offset before taking absolute value
+(`inference/influence.py:2744-2760,3153,4593-4600,4723-4758`). Even with
+zero offsets this can be strictly smaller, including cancellation.
+The witness in §4 rules out a continuous margin that both matches at zero and
+retains at least M for every positive strength. Freezing the original central
+score fails on reordering. Reselecting it can jump at ties and misses changes
+of rank under perturbation. Keep the estimate unchanged and use the scope's
+refusal option regardless of observed agreement, convergence or residual size.
 
 The ordinary nuisance remainder uses products of mechanism and outcome error
 (with conditional odds for the arm form), plus ratio normalization error.
@@ -135,10 +153,38 @@ consistent-mechanism point-only path (:1206ff). No support lift.
    needs only the uncentred sum of squares over n². Reuse the existing learned
    single-split calculation. Never route an ordinary repeated fit to the learned
    mean. Retain the median of within-draw variances plus squared displacements
-   (:1548-1559, `inference/influence.py:4733-4748`), leverage once, widening,
-   `sensitivity/_limits.py:23 bound_limits`, clamp and reference. Keep the
-   nonfold variance operator including replicates. Exercise the same calculation
-   from :3920 and :4866 for limit robustness values. No zero-only shortcut.
+   (:1548-1559, `inference/influence.py:4733-4748`), leverage once,
+   `sensitivity/_limits.py:23 bound_limits` and clamp. On a single fold
+   draw use the headline's `residual_margin` throughout, respecting score
+   offsets. Bias has no targeting residual. Keep the nonfold operator
+   including replicates and nonfold maximum widening. Exercise the same
+   calculation from :3920 and :4866 for limit robustness values.
+6. Preserve reference separately from variance (:3895-3911,
+   `inference/influence.py:3856-3866,3947-4002`). One draw supplies its
+   combined curve, including a learned split mean represented as one draw.
+   On admitted ordinary repeats pass `influence_curve=None` as today. With
+   endpoint and spread supplied this retains the headline's original central
+   curve (average for an even pair) for curve-dependent df and skew. The
+   reference uses the replaced point and variance where applicable. Keep the
+   headline design df (minimum across repeats at median construction, subject
+   to fit restamping and leverage cap) and transported MOVER multiples.
+   Never sum df over splits. This convention avoids jumps from reranking
+   the reference during root finding. It does not identify the headline
+   curve as the influence curve of a shifted median.
+7. In `_combined_elements` (:1562ff), after existing refusals and missing
+   curves, withhold otherwise available limits when len(draws) > 1, the
+   headline covariance rule is `fold_evaluated` and its `rule_widened`
+   is true (any widened draw at median construction). Pass headline metadata
+   from callers as needed. This excludes split means by construction. Use
+   `MechanismRefusal` with a distinct key, existing `INFERENCE_GAP` and
+   point alternative as at :1218. Explain that the estimate widens by its
+   central score and bounds need protection across draws as strength changes.
+   Clear combined limit curves, retaining per-draw elements and point scales.
+   Ensure `_has_limits` is false and :3975 exits after the point root and
+   before any limit evaluation. Keep validation and prior status precedence.
+   Skip both limit readings at :3718ff for this refusal. No clamping, stored
+   limit, licensed limit statement or numeric diagnostic. Use existing
+   accessor and serialization paths (:3283ff,4992ff).
 
 ## 4. Tests
 
@@ -149,9 +195,25 @@ consistent-mechanism point-only path (:1206ff). No support lift.
   counts, equal conditional mass with varying total weight for ATT and ATC,
   a stratified iid marginal and stratum, and multiple ordinary splits with
   differing held-out sets and centers. Check ordinary repeated clustered draws
-  wherever admitted. Check a binary mean and bounded difference on their own
+  wherever admitted. Positive limit checks on ordinary repeats use no
+  declared stopping. Check a binary mean and bounded difference on their own
   scales. Preserve guarded and point-only paths. A stacked headline with fold
   diagnostics must still give the pooled result.
+- Reuse the [review witness](plan-review.md) with three repeats, step bound
+  0.01 and sample_size stopping. Check residual margin about 0.00193045
+  versus maximum 0.00285520. In draw order the observed (psi, B) are about
+  (0.154027, 0.991616), (0.135652, 0.970471), (0.129147, 0.971961).
+  Assert the lower median switches from draw two at zero to draw one by k=1
+  (rho=1, cf_y=cf_d=(sqrt(5)-1)/2). Check refusal at zero, near zero and
+  after the switch on both sides and in both robustness APIs. Independently
+  verify median point ends and the point root. Fail on any limit solver
+  call. Include even repeats, equal residuals, clustered repeats where
+  admitted and prior refusals. Pin working single widened draws at zero
+  and positive strength, unwidened repeats, learned split means and unchanged
+  nonfold maximum widening. For admitted repeats check reference inputs
+  against the headline even after reordering, including a curve-sensitive
+  reference where admitted, and clustered design df separately. For one
+  draw check the signed reference curve. Distinguish reference from variance.
 - Independent finite-support oracle for both signs at positive strength. Choose
   nonconstant W, overlapping treatment, interior binary outcome probabilities
   and nonzero variance and representer curves. Check the ordinary scale derivative
@@ -191,8 +253,8 @@ consistent-mechanism point-only path (:1206ff). No support lift.
 
 ## 5. Studies
 
-No new method, calibration claim, comparator or evidence row. The two decisions
-are exact finite-sample identities, tested above. Zero study CPU-hours, no
+No new method, calibration claim, comparator or evidence row. The mass and variance
+identities and limit exclusion are deterministic checks above. Zero study CPU-hours, no
 replications, calibration cells, gates or red-cell decisions. Under the rerun rule
 the following registered paths are unaffected:
 
@@ -219,6 +281,11 @@ feature, support key, sweep kind, plot matrix entry or exemption. Existing
 omitted-variable limits, limit robustness values and their summaries, figures
 and combined report must consume the corrected output without relabelling.
 Check one end-to-end fit against the direct bound and displayed limit reading.
+For §3.7 test the bound and standalone robustness mapping, summary, figure
+and combined report end to end. State the refusal reason, omit limit fields,
+bands and limit robustness under every name (including plug-in aliases),
+and never describe unavailable inference as an unreachable threshold.
+Limit-only reads must refuse explicitly. Retain point-only displays.
 The point bound, benchmark, point contour, other sensitivity, validation,
 refutation and fit plots keep their inputs on admitted fits. Any refit reaching
 the guard gets the same decision. Retain existing known-score reader and plot
@@ -226,14 +293,19 @@ checks (`tests/unit/test_known_score_att.py:688-705`).
 
 ## 7. Documentation
 
-Update `estimators/tmle.py:1223-1257,1552-1558`, the bound docstring at
-`sensitivity/omitted_variable.py:3736-3754` and the refusal test module header.
+Update `estimators/tmle.py:1223-1257,1552-1558`, the bound and robustness public
+docstrings, `_bound_std_error` and `_limit` at
+`sensitivity/omitted_variable.py:3736-3754,3824-3864` and the refusal test module header.
 In `docs/technical-reference/` update `cv-tmle.md:659-679` (including the
 cluster-randomized example and "all"), `inference.md:1450`,
 `point-treatment-tmle.md:702`, and `scope-and-refusals.md:168` with the two
 forms and valid alternatives. In `validation-methods.md:1366-1371,1703-1709`
 replace both stale exceptions with the signed-curve rule, matched levels,
 interval scales and the distinction between ordinary median and learned mean.
+Explain the single versus repeated reference curve and df (§3.6), the
+declared-stopping conflict, all-strength exclusion and available point
+outputs in the technical reference, user guide and affected docstrings.
+Restrict the maximum-margin description to the remaining multi-draw route.
 Leave the marginal sensitivity text at :3677 alone. Give the matched-level
 example by `docs/user-guide/sensitivity.md:158`. X325 is absent from this
 base's public roadmap. Remove an open X325 entry only if added before delivery.
@@ -254,7 +326,5 @@ base's public roadmap. Remove an open X325 entry only if added before delivery.
 
 ## 9. Open questions
 
-None required. Use the common variance calculation at positive strength and
-match the one-sided level explicitly. Suppressing useful existing diagnostics
-or special-casing only the zero point would leave inconsistent limits as the
-strength tends to zero.
+None required. Apply the same eligibility at every strength, including
+the entire limit robustness search.
