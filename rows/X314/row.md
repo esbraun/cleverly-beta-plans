@@ -27,3 +27,4 @@ next: Review [rev 7](plan.md) with [responses](independent-plan-review-2.md), [n
 - 2026-12-24: [Step and path repeat](step-review-2.md) clean. Policy fixtures passed after correction. [Integration](routing-notes.md) on `codex/x314-treatment` @ b1fc0f11f44. Outside hold remains.
 - 2026-12-24: Library codex/x314-treatment @ 49ebfc76cc8 integrated X326. Remediating [transaction](transaction-review.md) and [correction](influence-review.md) blockers. See [checks and next steps](progress.md). Outside review still pending. No launch.
 - 2026-12-24: Library `codex/x314-treatment` @ 7409961a85d. [Correction responses](influence-review.md) and [checks](progress.md). Public failure fixtures now pass. Finishing closing diagnostics, replay and downstream safeguards. Hold unchanged.
+- 2026-12-24: [Transaction](transaction-review-2.md) and [correction](influence-review-2.md) repeats clean. Replay and refit work on `codex/x314-treatment` @ d41202d0d05. Outside review pending.
