@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Reviewing the pre-extension [sensitivity amendment](sensitivity-resolution.md) and [precision design](precision-extension.md). Acceptance held.
-- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-impact` @ bad6035c4df. Plans `codex/x315-extension` @ 20cefb997548. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
+- State: Qualification audit in development at `codex/x315-variance` @ 0a6ba7e077e. Precision amendment under repeat review.
+- Branches: `codex/x315-variance` @ 0a6ba7e077e. `codex/x315-impact` @ bad6035c4df. Plans `codex/x315-extension-review` @ 7a50d2a11f2c. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Resolve independent review findings before implementation. Qualify the design on archived pilot records before any new samples.
+- Next step: Finish archive inspection and robust search code and tests. Review before GCP qualification. Do not generate extension or acceptance samples.
 
 ## Diagnostic and shared file log
 
