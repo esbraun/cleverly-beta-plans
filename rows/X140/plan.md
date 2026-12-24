@@ -1,6 +1,6 @@
 # X140 plan: collaborative covariate searches at wide p
 
-Rev 3, 2026-12-24
+Rev 4, 2026-12-24
 
 Comparison plan under the
 [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md). Baseline and
@@ -13,8 +13,8 @@ Two parts, one cleverly-tmle PR, both **equivalent implementations**: the candid
 penalties, stopping rules, reported numbers, labels and refusals stay as they are.
 
 - **Part A, point `CTMLE`: memory.** A search holds memory that does not grow with the path length times n.
-- **Part B, `SurvivalCTMLE`: time.** A cheap score ranks the trials of a pass, and today's score decides
-  between the best of them. A mechanism fit reads its design once a Newton step, not twice.
+- **Part B, `SurvivalCTMLE`: time.** A trial is scored by today's operations on the cells it can move, so its risk is
+  today's risk bit for bit. A mechanism fit reads its design once a Newton step, not twice.
 
 Out of scope:
 
@@ -54,62 +54,50 @@ One BLAS thread, 4-core cloud container. "n-vectors" is traced peak over 8n byte
 | lasso, 60 penalties, n 10,000, p 20 | 1,601 | 282; 1,240 with A2 alone |
 | lasso, default 101 penalties, n 20,000, p 20 | 2,764 (22 GB at 1M rows, by scaling) | not run |
 
-**Part B, one candidate**, `bench_cand.py`, `bench_newton.py` and `onesweep.py`:
+**Part B, exact trial scores.** Three reviews showed that a trial risk that is only close to today's is not enough: exact ties are part of the
+algorithm, and the targeting solve is so sensitive on heavy-tailed data that a change in the last digits can move a risk by 44
+([third review](plan-review-3.md), finding 1). So a trial now does today's operations, in today's order, on fewer cells.
+`exact_check.py` scores every trial of whole searches both ways and compares the risk, the iteration count and `converged` for equality:
 
-| cell | shipped | new |
-| --- | ---: | ---: |
-| build + solve + score, n 50,000, T 20, horizon 10, 31 censoring terms | 3.1 to 3.5 s | 0.23 to 0.31 s |
-| same, horizon 20 | 2.8 to 4.4 s | 0.39 to 0.61 s |
-| same, n 10,000, horizon 10, 6 terms | 0.27 to 0.31 s | 0.05 s |
-| censoring Newton fit, 506,676 stacked rows, 25 columns | 2.5 s | 2.0 s (B3; the coefficients are the same bits) |
-| same, 50 columns | 6.3 s | 4.8 s |
+| data | trials | not equal | scored by today's code |
+| --- | ---: | ---: | ---: |
+| heavy-tailed covariate, with and without near copies (the failing designs of the third review), n 200, T 4, 9 and 12 | 5,786 | 0 | 47 |
+| affine copy, complement-coded pair, `2A + 1`, no censoring, n 300 and 1,200 | 9,775 | 0 | 0 |
+| treatment coefficients times 6, n 300, with lognormal weights (sigma 2.5, a tenth zero) or horizon 1 | 1,889 | 0 | 30 |
+| plain and strong treatment, n 250, 4,000 and 30,000, horizons 10 and 20 | 2,473 | 0 | 0 |
+| two outer folds, n 500 | 1,212 | 0 | 0 |
 
-The two "new" Newton times are the measured one-sweep iteration (1.6 and 3.7 s) plus the unchanged aliasing pass (0.4 and 1.1 s).
-In 400 small dense fits, many separated or near singular, no coefficient differed either.
+The runs cover `penalty=False`, `max_iter=1`, `g_bounds=(1e-6, 1)` and 2 and 5 selection folds. 3,024 of the trials stopped at the iteration
+limit. A run at 4 BLAS threads (n 30,000, 31 trials) was equal too. "Scored by today's code" counts the trials that needed the fallback fluctuation.
 
-**Part B, the decision rule.** The reduced score alone is not safe: exact ties are part of the algorithm. A move that changes
-nothing, such as every censoring move of an uncensored panel, must tie the accepted risk and force a restart. The
-[first review](plan-review.md) found another selection when a rounding error broke that tie, and the
-[second](plan-review-2.md) found one when a trial's mechanism fit was not the shipped fit. So trials now use the shipped mechanism
-fits, and the shipped score decides. `rule3.py` runs this rule beside the shipped search (n 300, 3 covariates, 3 nodes, 2 selection folds):
+**Part B, what it saves.** One trial, `exact_big.py`, n 50,000, T 20, one BLAS thread, best of 3:
 
-| design | fits | fits that differ | largest risk gap | shipped solves / trials |
-| --- | ---: | ---: | ---: | ---: |
-| 32-bit Fahrenheit copy of a covariate | 15 | 0 | 8.2e-9 | 1,152 / 3,096 |
-| copy plus noise of 1e-8 | 6 | 0 | 7.8e-9 | 493 / 1,266 |
-| three 32-bit shares summing to 1 | 6 | 0 | 7.6e-10 | 540 / 1,265 |
-| affine copy | 8 | 0 | 6.2e-9 | 759 / 1,820 |
-| sum of two covariates | 8 | 0 | 5.4e-9 | 800 / 1,822 |
-| complement-coded pair | 6 | 0 | 2.9e-11 | 576 / 1,364 |
-| covariate `2A + 1` (separated treatment model) | 5 | 0 | 1.3e-8 | 380 / 1,143 |
-| rare covariate (2 ones in 300) | 8 | 0 | 9.8e-9 | 569 / 1,649 |
-| no censoring | 7 | 0 | 7.6e-9 | 526 / 1,852 |
-| treatment coefficients times 6 | 11 | 0 | 1.0e-6 | 770 / 2,484 |
-| plain | 5 | 0 | 8.4e-9 | 283 / 979 |
+| cell | shipped | exact trial, censoring move | exact trial, treatment move |
+| --- | ---: | ---: | ---: |
+| horizon 10, 31 censoring terms | 2.24 s | 0.25 s | 0.20 s |
+| horizon 20, 31 terms | 2.43 s | 0.43 s | 0.35 s |
+| horizon 10, 6 terms | 1.41 s | 0.23 s | 0.20 s |
 
-No pass needed the rescoring of step 4. "Differ" compares every number of `to_frame()`, the moves and the restart counts exactly. The gap is absolute. It does not grow with n:
-at n 1,000 to 30,000, with strong treatment models and lognormal weights, the largest was 1.9e-8 (`gapabs.py`). The best trial by
-the reduced score alone was the wrong one in 78 passes, all in designs with a redundant covariate, so the shipped
-decision is needed, not a precaution. The probe covers `penalty=False` and the shared no-op score. It does not run B3 inside a
-search, or the final estimate from kept arrays: the pinned tests of section 4 do.
+A censoring Newton fit in one sweep a step, with the same bits (`onesweep.py`): 2.5 to 2.0 s (506,676 stacked rows, 25 columns), 6.3 to 4.8 s
+(50 columns). The new times are the measured iteration plus the unchanged aliasing pass.
 
-**Part B, what it saves.** `cellcost.py` runs one full-data path at the size of each acceptance cell and prices the parts (seconds;
-the shipped cost of a pass is its winner's times its trials):
+`exact_cost.py` runs one full-data path at the size of each acceptance cell and prices the parts (seconds; the shipped cost of a pass is its winner's
+times its trials). It asserts at every pass that the winner's two risks are equal.
 
-| cell | Newton | shipped solves, all trials | reduced, all trials | shipped solves, contenders | contenders / trials | new / baseline |
+| cell | Newton | shipped solves, all trials | exact trials | one shipped solve a pass | passes / trials | new / baseline |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| B-main | 39.7 | 116.1 | 21.7 | 7.4 | 60 / 892 | 0.39 |
-| B-large | 22.6 | 74.5 | 11.1 | 19.7 | 23 / 87 | 0.50 |
-| B-overlap | 9.5 | 39.4 | 7.6 | 4.3 | 28 / 252 | 0.40 |
-| B-uncensored | 0.2 | 18.3 | 4.2 | 2.3 | 43 / 327 | 0.36 |
-| B-redundant | 8.8 | 31.2 | 5.8 | 9.1 | 91 / 283 | 0.55 |
-| B-small | 0.3 | 0.8 | 0.2 | 0.2 | 9 / 33 | 0.62 |
+| B-main | 29.0 | 88.5 | 18.8 | 4.3 | 45 / 892 | 0.39 |
+| B-large | 18.9 | 62.0 | 11.0 | 12.2 | 17 / 87 | 0.47 |
+| B-overlap | 7.1 | 28.7 | 6.5 | 3.0 | 26 / 252 | 0.42 |
+| B-uncensored | 0.2 | 13.8 | 3.8 | 1.1 | 34 / 327 | 0.36 |
+| B-redundant | 7.1 | 25.6 | 5.7 | 2.6 | 30 / 283 | 0.43 |
+| B-small | 0.2 | 0.6 | 0.2 | 0.2 | 9 / 33 | 0.60 |
 
 The last column takes B3 at 0.79 of today's Newton time, from the 25-column fit.
 
 By the shipped price terms (`_selection_cost.py`), n 100,000, w 100, 20 horizons, 2 arms is about 2,250
-core-hours of solves, 7,950 of builds and 1,970 of Newton fits, 12,200 in all. At reduced-to-shipped ratios of 0.10 to 0.15 and one or two contenders a
-pass, the new total is about 2,700 to 3,400, half of it Newton fits: **about four times less**. This is a projection from the pilots. **It stays quadratic in w**: the row makes w of
+core-hours of solves, 7,950 of builds and 1,970 of Newton fits, 12,200 in all. At trial ratios of 0.11 to 0.18 the new total is about 2,800 to 3,600:
+**three to four times less**. This is a projection from the pilots. **It stays quadratic in w**: the row makes w of
 10 to 40 practical, and w 100 possible at one horizon.
 
 ## 3. Design
@@ -143,82 +131,65 @@ draws under a user's `np.random.seed`. Seeded learners keep their digits.
 
 ### Part B
 
-**Decision rule.** `greedy_rule` (`collaborative.py:1242`) and its tie rule do not change; `path` supplies its scores a
-pass at a time, when the rule asks for the first move of a pass (the moves left, in try order, from the current
-start).
+The rule, its ties, the mechanism fits and their caches do not change. Only the way a trial's risk is computed does. The aim is
+today's bits, so each step below is stated by what it leaves out, and nothing may be reordered.
 
-1. Score every trial of the pass by B1 and B2, on the shipped mechanism fits (`_g1`, `_g2`).
-2. The **contenders** are the trials whose reduced risk is within 1e-4 (absolute) of the smallest finite reduced risk of the pass,
-   and every trial whose reduced risk is not finite or whose reduced targeting did not converge. The smallest is
-   taken over unconverged trials too.
-3. Score each contender by today's `position()` (`collaborative.py:1397`). Contenders that are **no-op moves** share one such score,
-   the first one's. The winner still carries its own move, term sets and `dropped` count.
-   - A treatment move is a no-op when the accepted treatment model is not empty and the move's column is aliased in every split. From the empty
-     model it is never one: that model is a weighted share computed by hand (`collaborative.py:1011-1014`), whose last digits differ from an intercept-only
-     Newton fit.
-   - A censoring move is a no-op when, in every split, its column is aliased or the split has no fitted node.
-   - An aliased column enters neither the fit nor the prediction, and aliasing it leaves the other columns' status as it was, so
-     the fit is then the accepted one, bit for bit.
-4. If a contender with a finite reduced risk has a shipped risk that is not finite, or that differs from it by more than 1e-5, score the whole
-   pass by `position()`. A trial that is not finite in both is no disagreement.
-5. The rule reads the shipped risk of a contender and the reduced risk of every other trial. So the winner's risk, and
-   `current` in the next pass, are always shipped values, and exact ties are decided as today.
+- **B1. Exact trial solve.** Targeting arm a at horizon t moves no other level and no later node, and reads neither. A trial calls the shipped
+  `solve_per_horizon` with the state, risk set, events and inverse cut to level a and nodes up to t. Four things keep the bits:
+  - **Every row stays.** Rows with `A != a` get `at_risk` false. The finite-difference step reads the largest covariate over all rows
+    (`hazard.py:3747`), so dropping them changes the step.
+  - **Scores.** A row with `A != a`, no weight or no person-node at risk has an exactly zero score and scale. The score
+    terms are computed on the other rows and written into arrays of zeros of the shipped length and memory order, and the shipped mean runs over those.
+  - **Sums over nodes** (the scale row of `_score_block`) run over a zero-padded array of all T nodes. A sum of 10 numbers and a sum of the same 10 and 10 zeros
+    group their terms differently in NumPy.
+  - **The loss** is summed over the shipped `(n, T)` array. The cells of the other arm do not move within a pass, so they are filled once per pass; a trial
+    writes its own cells. `selection_loss` has a clipped and an unclipped form, chosen by the clip count over all rows; both forms of the other arm's cells are kept.
 
-The winner's arrays are kept from step 3. Restart states, the selected position, losses, penalties and estimates are
-therefore today's bits. The rule can choose another trial only if a reduced risk is too high by nearly 1e-4 on a trial that is not a
-contender. The largest gap measured is 1.0e-6, 100 times smaller. The band is absolute because the loss is a sum of unit losses with weights of
-mean one: trials differ by amounts that do not grow with n, while a relative band takes in every trial at n 30,000 (second review). At the
-cell sizes bands of 1e-4 and 1e-6 give nearly the same contenders, except with redundant covariates, whose no-op moves share a score. The two thresholds are
-constants with this reason beside them.
-The origin of a path is scored by `position()`. A branch with no positive-weight row in the arm uses `position()`
-throughout, because the reduced solve would have no rows.
-
-- **B1. Reduced solve.** Targeting arm a at horizon t moves no other level and reads no later node. A row with
-  `A != a` has a zero clever covariate at its observed level, so it adds nothing to the score or its scale. The
-  trial solve calls the shipped `solve_per_horizon` on the rows with `A = a` and positive weight, nodes up to
-  t, and level a alone. The score and its scale both divide by the row count, so their ratio, which the
-  stopping and step rules read, does not depend on it. (The fallback fluctuation, `hazard.py:_newton`, scales its
-  gradient over every row at risk, so there the inner stop can differ; the reviewer measured a 6e-14 gap.) Two terms are restored outside the solve: the loss of
-  the other arms' rows, constant within a pass, and the penalty (24) over **every** row of positive weight
-  (zero under `penalty=False`, as in `score`).
-  The finite-difference step reads the largest covariate over the cells it is given, so iterates agree
-  to that step's error, not bitwise.
-- **B2. Reduced build.** The censoring linear predictor is a node intercept, plus the treatment term at a, plus
-  one product of the baseline columns; today that product is recomputed for each node and level
-  (`collaborative.py:1038-1042`). Only active columns enter it, as in `_predict`, in the shipped
-  order. A fit that did not converge is predicted by today's `retention()`: its coefficients can be so large that the order
-  of the sum shows in the risk. The last treatment prediction and the last
-  censoring product are kept, because every trial of one mechanism in a pass shares the other.
+  The penalty is `source_penalty` on every row, as now, and zero under `penalty=False`. The fallback fluctuation (`hazard.py:_newton`) sums over nodes in many
+  places, so a trial that needs it stops and is scored by today's `position()`.
+- **B2. Exact trial build.** The inverse is made for level a and nodes up to t only, by the shipped operations: the running product, `bound`, one over it.
+  A split's censoring design is built once, by the shipped `_g2_design` and `_predict` steps, and only its node-indicator columns are overwritten from node to node. So each
+  node's product sees the same matrix, in the same shape and memory order, as today. Reusing one product of the baseline columns for all nodes would be faster but adds
+  the terms in another order, and is not done. The last treatment prediction and the last two censoring predictions at level a are kept, because the trials of one
+  mechanism in a pass share the other.
+- **Winner and self-check.** `path` scores a pass at a time, when the rule asks for the first move of a pass. It then builds the pass's best trial, the first minimum in try
+  order, by today's `position()` and keeps those arrays, as it keeps the best of a pass now. If the two risks are not equal (two NaNs count as equal), the pass is
+  scored again by `position()`, without repeating the trial already built. This should never happen. It protects a platform whose arithmetic
+  depends on more than the values, shape and memory order, but it sees the best trial only. Everything the search hands on, the restart
+  state, the fold scores, the selected position, comes from `position()`.
 - **B3. One sweep a Newton step.** `_newton_passes` (`collaborative.py:720`) reads the design twice for each step: once for the deviance of the
   new coefficients, then again at the same coefficients for the score and information. One sweep computes all of them, and the
   largest linear predictor that the separation check reads after the loop. The sums, halvings, stopping rule and
   least-squares fallback are the same operations in the same order, so the coefficients and `converged` are the same bits.
-  It applies to every fit of the search.
+  It applies to every fit of the search. The deviance keeps its own `errstate` scope inside the sweep, so a user who asks
+  NumPy to raise sees the errors of today. A rejected halving also computes sums that nobody reads; a comment says so.
 
-**Considered and dropped.** Starting a trial's Newton fit at the accepted coefficients (rev 2) saves more, but near-collinear covariates
-then stop at other coefficients and the estimate changed (second review, finding 1). A guard on the residual closes the cases found, not
-the class. Deciding aliasing once per split from a shared factor would save about a sixth more of the Newton time, but it takes
-a threshold decision from other arithmetic. Neither is needed for the gain.
+**Considered and dropped.** A cheaper score that is only close to today's, with today's score deciding among the best (rev 1 to 3), failed three reviews,
+each time on data where close was not enough; the exact trial is as fast. Warm starts of the Newton fits change the estimate for near-collinear covariates
+(second review). Deciding aliasing once per split from a shared factor would save about a sixth more of the Newton time, but takes
+a threshold decision from other arithmetic.
 
-**Records.** `candidate_pairs` and `target_solves` keep today's meaning, the trials scored, so the planned pairs and
-solve range stay as they are. Mechanism fits and their caches do not change, so neither does the planned Newton count.
-`_PathCounts` keeps `rebuilt` (a position built a second time) and gains `exact`, the calls of `position()`. `SearchWork` says that a trial's solve is the
-reduced one. The price's solve and build terms become reduced ones, plus shipped solves: one per pass at the low end; at the high end two passes per step and,
-in each, a quarter of the trials (B-large, the largest share measured without redundancy) or one, whichever is more. The reduced and
+**Records.** `candidate_pairs` and `target_solves` count the trials scored, as today, so the planned pairs and
+solve range stay. Mechanism fits and caches do not change, so neither does the planned Newton count.
+`_PathCounts` keeps `rebuilt` and gains `full`, the calls of `position()`. The price's solve and build terms become those of an exact trial, plus one shipped build and
+solve per pass: one pass per step at the low end, two at the high end. The trial and
 Newton terms are calibrated with the X169 method (`_selection_cost.py` names the grid and the archived
-scripts). The memory guard is checked again on its own grid (`_memory_guard.py`, `SELECTION`); B adds one reduced candidate, the two kept
-predictions of B2 and one risk per trial, and constants move only if a cell reads above its prediction.
+scripts). The memory guard is checked again on its own grid (`_memory_guard.py`, `SELECTION`). A trial's arrays are cut to one level and t nodes and it never
+coexists with a second candidate under construction; the loss cells of a pass and the kept predictions of B2 are new. Constants move only if a cell reads above its prediction.
 
 ### Files
 
-`ctmle.py`, `collaborative.py`, `_selection_cost.py`, and `_memory_guard.py` only if its check
-fails. No edit to `hazard.py` or `glm.py`; both are called as they are.
+`ctmle.py`, `collaborative.py`, `_selection_cost.py`, `hazard.py`, and `_memory_guard.py` only if its check fails. No edit to `glm.py`.
+In `hazard.py`: `HazardInputs` gains one optional field, `cut` (the rows that score and the shipped node count), `None` everywhere but in a trial. `_score_parts` hands a cut input
+to a new function that does B1's scores, `_score_block` sums its scale row through a helper that pads when `cut` is set, and `solve_per_horizon` raises a private exception
+instead of the fallback when `cut` is set. With `cut=None` every path runs the lines it runs now.
 
 **Shared files.** Batch H row X230 (docs) edits the width rule in "The search's cost" of
 `collaborative-tmle.md`, and batch E row X279 edits the clustered refusal text in `ctmle.py`. Neither touches a
 function this plan changes; `crossfit.py` is batch E and H's, not this row's. Whoever merges second resolves
 text only. X137's remaining parts work in the hazard walk, the sequential baselines, the g-formula and panel
-ingestion. The one possible meeting point is `_memory_guard.py`, where X140 touches only `SELECTION`.
+ingestion. They meet X140 in `_memory_guard.py`, where X140 touches only `SELECTION`, and in `hazard.py`, where X140 touches the three functions
+named above. X137 is being built now: read its state before part B, and rerun `exact_check.py` on the merged code.
 
 ## 4. Tests
 
@@ -230,8 +201,8 @@ Edited, each keeping the property it guards:
 
 | file | edit | still fails when |
 | --- | --- | --- |
-| `test_survival_ctmle_retention.py` | the assertions on `rebuilt` stay; new: no `(terms, n_steps)` key reaches `position()` twice in a pass; the source-line mutation moves to the pass code | a position is built twice, or more than the accepted, the best and one trial are alive |
-| `test_survival_ctmle_planned_work.py` | the build bound reads `exact`; the Newton count does not change | a term set or a split is miscounted |
+| `test_survival_ctmle_retention.py` | the assertions on `rebuilt` stay; new: no key reaches `position()` twice in a pass; the source-line mutation moves to the pass code; `test_the_record_counts_the_solves_and_candidates_of_each_path` compares `solves` and `candidates` with the trials scored, and `full` with the calls of `position()` | a position is built twice, or more than the accepted, the best and one trial are alive |
+| `test_survival_ctmle_planned_work.py` | the build bound reads `full`; the lower bound of 1,000 core-hours in `test_r0_price_states_its_extrapolation` and its docstring follow the new calibration | a term set or a split is miscounted |
 | `test_patience.py` | the stub sets the declared length | a fold path is read past the analysis path |
 | `test_ctmle.py`, `test_simulated_confounding.py` | `cross_validate(len(path))` where they call it | as now |
 | `test_ctmle_cache_retention.py`, `test_ctmle_slim_path.py` | the analysis path holds one position's arrays, not slim candidates with recipes | an array per position returns |
@@ -245,13 +216,11 @@ New tests:
 | A: accumulator against `_penalty_of` on curves with a nonzero mean per fold, unequal folds, two targets | the between-fold term is dropped (mutation: remove it) |
 | A: traced peak of a path of L and of 2L positions at fixed n and p (`discrete`), and of 20 and 40 penalties | an array per position returns |
 | A: a NaN first option in a pass and in `final_step`, and all options NaN | the non-finite rule is lost |
-| B: reduced against shipped risk, 1e-5 absolute, over every trial of small paths: horizon 1, middle and T; both arms; weights with zeros; an outer split; a held empty cell and a held full cell; a node with no censoring and one with all censored; the fallback fluctuation forced; `max_iter=1`; `penalty=False`; the near-collinear designs of section 2 | a cell the score reads is dropped |
-| B: mutations of B1: penalty over `A = a` rows only; no other-arm loss; nodes cut at t - 1. Each must break the test above | the comparison is blind |
-| B: pinned `SurvivalSelection` and estimates, bit for bit, with B1 to B3 together: every design of the rule table in section 2, with and without the penalty. Each redundant or uncensored design first asserts that a trial ties `current` exactly | a ranking or a kept array changes |
-| B: mutations of the decision rule: the reduced risk stands as `current`; the contender band is zero. Each must change the search on a pinned design above | the pinned designs do not reach a tie |
-| B: no-op rule. A rare covariate, constant in a training fold, is the first treatment move: its score is its own `position()` value. Mutation: drop the "not empty" condition. On an uncensored panel no treatment move is a no-op | a shared score is not the shipped one |
-| B: a reduced risk 5e-5 too **low** on the winner triggers step 4, and the result is unchanged; so does a shipped risk that is not finite on a finite reduced one | the self-check is dead |
-| B: a reduced risk 1e-3 too **high** on the winner loses that trial without a rescore: the documented limit of the rule | the limit moves unnoticed |
+| B: trial against `position()`: risk, iteration count and `converged` **equal**, over every trial of small searches on every design of section 2, and: horizon 1, middle and T, with T on both sides of 8 and 16; both arms; weights with zeros; an outer split; a held empty cell and a held full cell; a node with no censoring and one with all censored; the clipped loss; the fallback; `max_iter=1`; `penalty=False`; more rows than one row block. The heavy-tailed design asserts that a trial reaches the iteration limit | any bit of a trial moves |
+| B: mutations, each of which must break the test above: rows with `A != a` dropped; no node padding; the off-arm loss left out; the penalty over the arm's rows only; nodes cut at t - 1; the baseline product shared between nodes | the comparison is blind |
+| B: pinned `SurvivalSelection` (with `cv_risk`) and estimates, bit for bit within a run: the new search against a search with every trial scored by `position()`, on the same designs, with B3 in both. Each redundant or uncensored design first asserts that a trial ties `current` exactly | a decision or a kept array changes |
+| B: a trial risk changed by one unit in the last place on the best trial triggers the rescoring, `full` counts it, no key repeats, and the result is unchanged | the self-check is dead |
+| B: a trial makes no array of the shipped `(n, T, L)` size: its traced peak at T 40 and horizon 5 is below that of `position()` by the ratio of cells, within a factor of two | the cut is lost |
 | B: a selection fold with no training row in the arm (declared split) gives today's result | the empty solve returns |
 | B3: new against the present `_newton_passes`, kept in the test as the reference, equal bits: dense and blocked fits, separated, near singular, a halved step, a non-finite deviance, zero weights | the iteration changes |
 
@@ -260,7 +229,7 @@ New tests:
 Fixed now, before any candidate run. Fresh process per run, baseline and candidate alternating, 3 pairs per
 cell, one BLAS thread, `n_jobs=1`; report every pair, the median ratio and the range. A
 cell passes when its median meets the limit and no pair is worse than 1.10 times the limit. Budget: 60 min
-and 14 GB a run. Every cell must also give the baseline's selection and estimates, exactly.
+and 14 GB a run. Every cell must also give the baseline's selection, `cv_risk` and estimates, exactly.
 
 **Fixtures.** Part A: `make(n, p, seed=1)` of `probes/prof_point_common.py`, a binary outcome and treatment on normal covariates,
 `estimands=["ate"]`, default folds (5 outer, 5 selection), `random_state=0`, outcome learner scikit-learn
@@ -279,14 +248,14 @@ outcome, 5 selection folds, no outer split, `random_state=0`. The runner copies 
 | B-main: n 4,000, w 20, T 20, horizon 10 | wall at most 0.50 of baseline | peak RSS at most 1.10 |
 | B-overlap: n 4,000, w 10, T 20, horizon 10, `strong=5` | at most 0.55 | peak RSS at most 1.10 |
 | B-uncensored: n 4,000, w 10, T 20, horizon 10, `cens=False` | at most 0.50 | peak RSS at most 1.10 |
-| B-redundant: n 4,000, w 10, T 20, horizon 10, `mode="scaled"` | at most 0.70 | peak RSS at most 1.10 |
-| B-large: n 30,000, w 5, T 20, horizon 10, 2 selection folds | at most 0.65 | peak RSS at most 1.10 |
+| B-redundant: n 4,000, w 10, T 20, horizon 10, `mode="scaled"` | at most 0.55 | peak RSS at most 1.10 |
+| B-large: n 30,000, w 5, T 20, horizon 10, 2 selection folds | at most 0.60 | peak RSS at most 1.10 |
 | B-small: n 500, w 3, T 5, horizon 3 | none | wall at most 1.10 or 0.5 s more |
-| B-wide: 40 trials at n 100,000, w 100, T 20, horizons 5, 10, 20, with 30 accepted censoring terms | seconds per trial, Newton and one shipped solve included, at most 0.35 | risks within 1e-5 |
+| B-wide: 40 trials at n 100,000, w 100, T 20, horizons 5, 10, 20, with 30 accepted censoring terms | seconds per trial, Newton and one shipped solve included, at most 0.35 | risks equal |
 | 1M x 500 (A-ordered) | not run: traced slopes in n and p give the projection, labelled as one | |
 
-The part B limits are the estimates of section 2 plus about a fifth. B-wide is a kernel measurement; its claim is stated as one. The public claim for part B is limited to the sizes the B cells
-ran. The limits loosen at small w because each pass pays at least one shipped solve. A failed primary limit drops that
+The part B limits are the estimates of section 2 plus 28 to 39%, because the estimates leave out what a fit does around its paths. B-wide is a kernel measurement; its claim is stated as one. The public claim for part B is limited to the sizes the B cells
+ran. The limits loosen at small w because each pass pays one shipped solve. A failed primary limit drops that
 part and is reported; limits do not move. A-oat's saving is one design, so A3 stays for `oat` only if it passes.
 If a baseline run passes the budget, its cell runs at half the n, and the packet says so.
 
@@ -315,7 +284,7 @@ Refits (`_configured_for_refit`) and replays run the same search and are covered
 
 1. Pinned baseline tests, on main's code, first commit.
 2. A4, A1, A2, A3, one commit each, with their tests.
-3. B3, then the decision rule with B1 and B2, one commit each; the pinned survival tests after each.
+3. B3, then B1 and B2 with the pass-at-a-time `path`, one commit each; the pinned survival tests after each.
 4. Implementation review. Then acceptance runs (a runner thread; about 30 core-hours at most), then
    the price calibration and guard check, then docs and the PR.
 
