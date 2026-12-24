@@ -32,7 +32,7 @@ One blocker, three majors, one minor, no nits. Static review of scope, appendix,
 PowerShell from the plans checkout, then the pinned library. The arithmetic is deterministic and reads no replicate data.
 
 ~~~powershell
-((Select-String -Path rows/X316/inventory.md -Pattern '`(G[\w.]+)`' -AllMatches).Matches.Value | Sort-Object -Unique).Count
+((Select-String -CaseSensitive -Path rows/X316/inventory.md -Pattern '`(G[\w.]+)`' -AllMatches).Matches.Value | Sort-Object -Unique).Count
 # 41
 [math]::Pow(1/(1+[math]::Exp(1.5)),3)/2
 # 0.0030354760466167
