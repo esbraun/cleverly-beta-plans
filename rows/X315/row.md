@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Pilot design cleared for sizing. Remediating driver findings at `codex/x315-variance` @ d44b52227c6.
+status: First driver repeat found nonfinite error loss at `codex/x315-variance` @ 16e98f3f6fd. No launch.
 owner: Codex X315
-next: Finish paired failure diagnostics and denominator fixes, repeat review, integrate X325 if landed, then refresh the pilot pin before launch.
+next: Repair nonfinite records and failure ordering. Repeat independently, update brief and verify capacity.
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: Finish paired failure diagnostics and denominator fixes, repeat review, in
 - 2026-12-24: Pushed fit adapters 16c82feacb8, sizing cdf68fefad9 and driver 8f58191b4ca on `codex/x315-variance`. Registered three test modules at a3fdd2967c6. Registry check passed. Quantitative review started.
 - 2026-12-24: [Forecast review](pilot-forecast-review.md) found two sizing issues. Corrected both, 20 deterministic checks passed and [repeat](pilot-forecast-repeat.md) cleared them. Provisional [brief](pilot-brief.md) on `codex/x315-pilot-gates` @ b29e462a3f2c. X313 remains unmerged at library main b10cc1be853. No draws.
 - 2026-12-24: [Design](pilot-design-review.md) and [projection scope](projections-repeat.md) reviews cleared. [Driver review](pilot-implementation-review.md) at `codex/x315-pilot-remediation` @ afe33d4c6376 requires fixes. Rebuild before projection at d44b52227c6. X325 #1308 goes first on tmle.py under prior agreement. Preparing rerun declarations on `codex/x315-registered-design` from 38ca17ab750c.
+- 2026-12-24: [Driver repeat](pilot-implementation-repeat.md) on `codex/x315-pilot-repeat` @ 7243f137be4b confirmed projection and denominator fixes but retained a diagnostic finding. 14 deterministic checks passed. Draft rerun calculations on `codex/x315-registered-design` @ ed968678d5fb. GCP preview USD 0.26, three occupied slots.

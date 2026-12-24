@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Pilot design cleared for sizing. Remediating driver findings at `codex/x315-variance` @ d44b52227c6.
-- Branches: `codex/x315-variance` @ d44b52227c6. `codex/x315-pilot-remediation` @ afe33d4c6376.
+- State: First driver repeat found nonfinite error loss at `codex/x315-variance` @ 16e98f3f6fd. No launch.
+- Branches: `codex/x315-variance` @ 16e98f3f6fd and `codex/x315-pilot-repeat` @ 7243f137be4b.
 - Open PRs: none for the library.
 - Running jobs: None. GCP attempt x315-block-a finished, instance and disk absent. Checkpoint worktree removed.
 - Scratch: x315-block-a operator copies match the pushed data. Local deletion was blocked. No running worker.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Finish paired failure diagnostics and denominator fixes, repeat review, integrate X325 if landed, then refresh the pilot pin before launch.
+- Next step: Repair nonfinite records and failure ordering. Repeat independently, update brief and verify capacity.
 
 ## Diagnostic and shared file log
 
