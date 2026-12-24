@@ -54,3 +54,9 @@ live checks, 1,592 threshold and adverse-result policy are unchanged.
 No new control, power calculation or statistical claim is introduced.
 Smoke gives operational evidence only. Census sizing, budget, final review
 and the separate decision await accepted smoke measurements.
+
+## Remediation
+
+| Finding | Change |
+| --- | --- |
+| O6 | 185d5c16b9ec ends the install block after the heredoc. A new report requires a verified merge and no unresolved attempt. Restored reports skip creation and proceed to verification only. |
