@@ -23,3 +23,23 @@ C denotes src/cleverly and S denotes tests/studies.
 ## Later review
 
 Before declaration, budget width evidence, compressed or replayable fold assignments and diagnostic joins alongside the expanded workload. Freeze the nonzero targeting witness, actual split law, support counts, pilot uncertainty, controls and the program-wide probability calculation under plan §§4–5 and guide/studies.md. No empirical feasibility, power or pass probability is established here.
+
+## First-pass remediation for repeat review
+
+Design response to 500577d6ff9f, library fe4325f3f1d. The original findings
+above remain the review record. This response grants no approval.
+
+1. [Width eligibility](wave-a-nuisances.md#width-eligibility-at-fe4325f3f1d)
+   fixes the width tables and within-arm calls, exact target joins, threshold
+   fixtures, 99.5% and event decisions for 114 in-sample targets per phase.
+   Twelve split targets per phase have no in-sample overlay. The historical
+   correction, recount, isolation of legacy labels and independent review
+   remain **blocking dependencies**. No historical record changed here.
+2. [Numerical contract](wave-a-nuisances.md#numerical-contract-at-fe4325f3f1d)
+   replaces adaptive full refits with retained fold averages, specifies
+   mean-loss and gradient-gap certificates at 1e−6/n, deterministic singular
+   ties, deployment replay and failure treatment. Owner numerical assumptions
+   remain conditional. Report uncertainty across independent draws.
+
+Static source and design checks only. No fits, scripts, tests or library edits.
+Repeat review before implementation and separate design review before a run.
