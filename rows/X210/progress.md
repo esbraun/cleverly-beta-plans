@@ -2,9 +2,18 @@
 
 ## Current state
 
-- State: S3 repeat reviews clean, GCP verification running. Codex X210 owns EFA-027.
+- State: S3 cleverly-tmle #1302 open, full CI pending. Codex X210 owns EFA-027.
 - Branches: Library `codex/x210-coverage` @ 016e63cc159. Plan 7ee81a72d380. Reviews `codex/x210-verification` @ 18cb71226034.
-- Open PRs: None.
-- Running jobs: x210-check-a per checks.md at 016e63cc159. Gate results go to progress.md. Scratch: disposable VM only.
+- Open PRs: cleverly-tmle #1302, full CI pending.
+- Running jobs: None. Scratch: none.
 - Open decisions: None for Eric.
-- Next step: Collect gate results, verify VM and disk cleanup, refresh both repositories and finish PR checks.
+- Next step: Watch full CI 51499133682 and all checks on 016e63cc159. Merge only when green and conflict-free, verify main and archive.
+
+## Verification at 016e63cc159
+
+- x210-check-a checked out the exact pushed commit, clean upstream and LF data. Python 3.13 locked dev and docs sync passed on 8 CPUs.
+- Repository-wide Ruff check and format check passed. No evidence registration or generation.
+- mypy passed. The prose scan reported zero unjudged findings.
+- Sweep coverage, plotting result matrix and simultaneous cells passed 1,677 tests. Stacked draw count, tolerance, quantile and diagonal mutations passed 8 checks, 35 deselected. Commands in checks.md.
+- nox -s docs passed. Final cloud tree clean. Local checks used pytest on test_simultaneous_cells.py (-k joint_verdict or joint_coverage_rules) and test_method_evidence.py (-k joint_coverage_documentation or survival_joint_coverage). Docs impact passed with no waivers.
+- Final private snapshot verified. VM and disk absent after deletion, 12.4 minutes through verification, estimated USD 0.027 at USD 0.13/hour.
