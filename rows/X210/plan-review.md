@@ -64,3 +64,9 @@ Counter({(1, 1): 6940, (1, 0): 1996, (0, 0): 664}) 9600
 8936 0.93083 0.92389435 0.93734089 True True
 0.20792 1.92
 ```
+
+## Remediation
+
+| Finding | Decision | Plan sections | Resolution |
+| --- | --- | --- | --- |
+| 1 | Adopted | §§3, 4, 7 | Correct both wrapped claims and the Gaussian design explanation. Check complete paragraphs and table rows with mutations. Preserve the two red bands and the independent quantile check. |
