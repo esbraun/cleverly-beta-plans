@@ -3,7 +3,8 @@
 A file whose name holds "_a" is a run of the adaptive law. One whose name holds "_b" is that law with
 the learner this row tried first: SplineTransformer(6 uniform knots), StandardScaler, then
 LogisticRegressionCV(Cs=6, cv=3) or a cross-validated ridge. Its inverse propensities had rare large
-errors, so pilot.py now declares another learner. One row per fit, estimand, strength and
+errors, so pilot.py now declares another learner. One whose name starts with "g_" repeats parametric draws
+with the nuisance errors stored; size.py does not read it. One row per fit, estimand, strength and
 end: standardized bias, SE ratio, and one-sided coverage of the shipped, normal and repaired limits.
 
 The pilot did not run cf_y = cf_d = 0.1 (multiplier .1054). Its rows here are exact all the same, for
@@ -24,6 +25,7 @@ parts = []
 for name in sys.argv[2:]:
     base = name.rsplit("/", 1)[-1]
     law = "adaptive" if "_a" in base else "adaptive, first learner" if "_b" in base else "glm"
+    law = "glm, errors stored" if base.startswith("g_") else law
     part = pd.read_parquet(name).assign(law=law)
     parts.append(part.reindex(columns=[*part.columns.union(["error_alpha", "error_q"])]))
 frame = pd.concat(parts)
@@ -62,6 +64,7 @@ for key, cell in frame.groupby([*FIT, "strength"]):
         row = dict(zip([*FIT, "strength"], key, strict=True), end=end, draws=len(cell))
         row["refused"] = int(lost.get(key[:6], 0))
         row["supported"] = (cell.status == "supported").mean()
+        row["error_alpha_max"] = cell.error_alpha.max()
         # What the product-rate condition reads: sqrt(n) times the two nuisance errors.
         row["error_alpha"], row["error_q"] = cell.error_alpha.mean(), cell.error_q.mean()
         row["product"] = np.sqrt(key[3]) * (cell.error_alpha * cell.error_q).mean()

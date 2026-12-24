@@ -1,6 +1,6 @@
 # X326 plan: which levels the plain omitted-variable limits may claim
 
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
 
 "Plain" means a bound that `bound_features` gives no feature, such as the complete-data ATE. Code is cited at cleverly-tmle
 `856bc1a3`, the reviewed head of X321's branch `claude/project-thread-h6frex`, because this row is implemented after X321 merges.
@@ -46,7 +46,7 @@ itself a mean in [0, 1], and its own registered study measured them.
 
 | rule | outcome | folds | n | covariates p | strength up to | levels |
 | --- | --- | --- | --- | --- | --- | --- |
-| `plain` | continuous | 5, 10 | >= 2,000 | p/n <= .005 and p^2/n <= .05 | .274 | .95, .975 |
+| `plain` | continuous | 5, 10 | >= 2,000 | p^2/n <= .05 | .274 | .95, .975 |
 | `plain` | binary | 5, 10 | >= 2,000 | the same | .274 | .95, .975 |
 | `plain` | binary | off | >= 2,000 | the same | .707 | .95, .975 |
 | `plugin` | continuous | 5 | >= 1,000 | those of its cells | .707 | .975 |
@@ -54,10 +54,10 @@ itself a mean in [0, 1], and its own registered study measured them.
 Common to the `plain` rows: `TMLE`, two arms, estimands `ate`, `att`, `atc`, `ey1`, `ey0`, unweighted, unclustered, every outcome and treatment
 recorded, unknown mechanism, default settings, pooled targeting, influence-curve inference, in-sample learners in the Donsker classes. A binary row also has a floor on
 `min_event_count`: the largest multiple of 25 that is at most the 5th percentile, and at least the minimum, of the smallest arm event count over the primary draws of its cells at n = 2,000, the rule of the existing `ovb_limit` rows
-(if no multiple lies between them, the 5th percentile rounded down). The pilot puts it near 275. It is the axis that keeps rare outcomes out, because their estimates often read `supported`. The caps allow 10 covariates at n = 2,000, 15 at 5,000 and 22 at 10,000.
+(if no multiple lies between them, the 5th percentile rounded down). The pilot puts it near 275. It is the axis that keeps rare outcomes out, because their estimates often read `supported`. The cap allows 10 covariates at n = 2,000, 15 at 5,000 and 22 at 10,000.
 
 **Strength.** The cross-fitted rows stop at .274, the cap of every other `ovb_limit` row. At .707 the parametric fits with 10 covariates are biased by .22 to .25 SE and the worst end of each covers .916 to .919. The in-sample cells pass at .707.
-The cap and both covariate caps come from the correctly specified arm alone. A cross-fitted row also matches a fit whose learners err more, and finding 7 shows what that costs. The nuisance standard forbids a gate or a key built on a learner's
+The strength cap and the covariate cap come from the correctly specified arm alone. A cross-fitted row also matches a fit whose learners err more, and finding 7 shows what that costs. The nuisance standard forbids a gate or a key built on a learner's
 behavior, so the row's sentence states the rate condition, and the docs give the nuisance errors measured here and point to the tools that let users validate their learners.
 
 Answers to the four questions of the scope:
@@ -90,15 +90,21 @@ known second-order remainder, not an error. A fit with `treatment_covariates=` m
 curve, phi_s = phi_psi + s phi_b with phi_b the curve of sigma nu, and pointwise limits theta_hat(s) -/+ z se(phi_s). Nothing here changes that theory.
 
 **The repaired limit.** Write the end as psi_hat -/+ b_hat, with b_hat = S sigma_hat nu_hat > 0 the bias term. Let z be the quantile of the estimate's reference and d_L, d_U > 0 the distances from psi_hat to the estimate's own one-sided
-limits at the level, without a stopping margin. The bias term gets its interval on the log scale. A larger b moves *both* ends outward, so both use its upper distance
+limits at the level, without a stopping margin. The bias term gets its interval on the log scale. A larger b moves *both* ends outward, so both limits use its upper distance
 
-    q = b_hat (exp(z S se(phi_b) / b_hat) - 1).
+    q = b_hat (exp(z S se(phi_b) / b_hat) - 1),   and q = 0 when b_hat or se(phi_b) is 0.
 
 Let c = (se(phi_psi)^2 + S^2 se(phi_b)^2 - se(phi_s)^2) / 2, which is S cov at the lower end and -S cov at the upper one, and r = c / (S se(phi_psi) se(phi_b)), at most 1. Then
 
     lower limit = psi_hat - b_hat - sqrt(max(0, d_L^2 + q^2 - 2 r d_L q)) - m,    upper limit = psi_hat + b_hat + sqrt(max(0, d_U^2 + q^2 - 2 r d_U q)) + m,
 
-with 2 r d q = 0 when S = 0. The stopping margin m is an allowance for bias, so it is added outside the root: m is the distance with the margin minus the distance without it.
+with r = 0 when S, se(phi_psi) or se(phi_b) is 0. The stopping margin m is an allowance for bias, so it is added outside the root: m is the distance with the margin minus the distance without it.
+With several splits the reported end is a median over splits, not psi_hat -/+ b_hat, so the rule gives the *half-width*, and the caller adds it to the reported end.
+
+Two harnesses also read the *inner* side of an end, for a two-sided interval about it. There the other distance of each part applies, with the same c and r:
+
+    q_in = b_hat (1 - exp(-z S se(phi_b) / b_hat)),
+    lower end, upper limit: half-width sqrt(max(0, d_U^2 + q_in^2 - 2 r d_U q_in)),    upper end, lower limit: the same with d_L.
 
 This is MOVER for the sum of two correlated estimates, each with its own asymmetric interval. Three facts carry it:
 
@@ -123,13 +129,14 @@ variable: at a fixed s its error stays of the order of se(phi_s) wherever it lie
 (2,800 to 3,840 draws a law, error about .004; events are the expected number in the rarest arm.)
 
 The rule with the log interval is chosen. On common outcomes it equals the symmetric MOVER rule (`repaired` in pilot.csv) to within .002, so the pilot stands for it. On rare ones it is the best of the rules that return the estimate's own limit at zero strength.
-It is not exact there: with about 6 events in an arm the lower limit still covers .905 at one strength, because the estimate and the bias term are strongly correlated and both skewed. The docs say so, and the event floor keeps such fits out of every row.
-A normal limit loses the agreement with `ci` at zero strength, and its worst end covers .878 on the rarest law. The estimate's own multiples carried to the end, as an `ate` of a binary outcome uses them, are the worst here. For an `ate` they stay: they
+It is not exact there: with about 6 events in an arm the lower limit still covers .905 at one strength, because the estimate and the bias term are strongly correlated and both skewed. The minima above fall in different cells. In the same cell of that law the repair can cover less than the shipped rule: .905 against .938 (`ey1`, multiplier .274) and .925 against .965 (`ey0`, .105), both lower limits.
+The docs say so, and the event floor keeps such fits out of every row. The choice stands, because the shipped rule falls to .848 where the event count is six times higher.
+A normal limit loses the agreement with `ci` at zero strength, and its worst end covers .878 on the rarest law. The estimate's own multiples carried to the end, as an `ate` of a binary outcome uses them, are the worst of the five on the rarest law. For an `ate` they stay: they
 come from two means and are near normal (finding 4), and the review measured .914 to .942 with them against .888 to .911 for a normal limit on a rare law.
 
 **Finite-sample bias (finding 5).** By Lemma 3 the cross-fitted nu^2 is low by ||alpha_hat - alpha||^2 on average, and the residual variance of an
 out-of-fold regression is high by ||Q_hat - Q||^2. With parametric nuisances both are of order p/n, so the end is off by s times a multiple of p/n, and in standard
-errors by a multiple of s p/sqrt(n). In sample the first-order optimism of the fit offsets most of it. Hence the two caps on covariates: p/n
+errors by a multiple of s p/sqrt(n). In sample the first-order optimism of the fit offsets most of it. Hence the cap on p^2/n: a cap on p/n
 alone would let p/sqrt(n) grow with n. At a fixed cap on p^2/n and n >= n_min, both p/n and p/sqrt(n) are largest at the cell with n = n_min.
 
 **Linear remainder.** The form does not arise. No reduced regression is fitted on an estimated index, and the remainder of each end is the
@@ -141,16 +148,17 @@ usual product of nuisance errors plus the two squared errors above, which vanish
 
 **Part A**
 
-1. `sensitivity/_limits.py`: a new `moved_mean_limits(estimate, *, level, bias, bias_std_error, end_std_error, side, margin)` computes section 2. It reads d_L and d_U from
+1. `sensitivity/_limits.py`: a new `moved_mean_half_width(estimate, *, level, bias, bias_std_error, end_std_error, end, side, margin)` computes the half-width of section 2 for one end and one side of it, so the inner sides are there too. It reads d_L and d_U from
    `interval_reference(estimate, level=level, sided="one", std_error=<own>)`, m from a second read with the margin, and z from the same reference (t when it has degrees of freedom).
-2. `ovb:_clamped_limit` (`:3896`) calls it when `estimate.interval_scale == "range_logit"`, and `bound_limits` otherwise. The own, bias and end standard errors all come from the
+2. `ovb:_clamped_limit` (`:3896`) calls it for the outer side when `estimate.interval_scale == "range_logit"`, adds the result to the end it already has, and `bound_limits` otherwise. The own, bias and end standard errors all come from the
    one operator `_bound_std_error` with the same leverage factor (`:3907`), so r is a correlation. With several splits b_hat and its error are combined by
    `_median_rule`, as the end's are. The median rule obeys no triangle inequality, so c can then fall below its bound: r is clipped at 1 only, never at -1, which would shorten the limit. An estimate whose status withholds its interval keeps `bound_limits`'s diagnostic path.
    The clamp at the point end (`:3943`) stays after it.
 3. `bound_limits` keeps its fallback for a mean on or past the edge, now for `marginal.py` only, and its docstring says so. The docstrings of `_limit` (`:3862-3888`) and
    `omitted_variable_bounds` state the new rule.
 4. The harnesses that rebuild a limit follow the package: `ovb_limit_coverage.end_standard_errors` (`:325-376`), which raises otherwise on O1 `ey1`, O3 `coin` and O5 `plus1`; `ovb_limit_default_level._regime_end`; `_learned_rule_ovb_limits_law.py:1027`;
-   `tests/diagnostics/x26_crossfit_bias/run.py:179`, whose `ate`, `att` and `atc` ends do not move; and `evidence/asymmetric_refit.py:298`, which must log the new function.
+   `tests/diagnostics/x26_crossfit_bias/run.py:179`, whose `ate`, `att` and `atc` ends do not move; and `evidence/asymmetric_refit.py:298`, which must log the new function. The learned-rule study (`:1021-1057`) and study D's primary phase (`read_parameter`) store a two-sided interval about each end: they
+   read both sides from `moved_mean_half_width`. Their inflated-error control multiplies both half-widths by its factor.
 
 **Part B**
 
@@ -173,17 +181,17 @@ fit was measured and that another rests on the rate condition. All say that anot
 
 | rule | witness | mutation control |
 | --- | --- | --- |
-| repaired limit, closed form | hand-made curves with known variances and correlation, ends at .5, .95, 1.05 and -.02, both sides, against numbers worked by hand | replace r by 0; flip its sign; read the logit at the end; swap d_L and d_U; use the symmetric q; use the lower log distance at one end |
-| s = 0 | both limits equal `ci` at the matching level, with and without a stopping margin and an arm-leverage factor; no warning and no NaN from 0/0 | drop the factor from one of the three standard errors |
+| repaired limit, closed form | hand-made curves with known variances and correlation, ends at .5, .95, 1.05 and -.02, the outer and the inner side of both, against numbers worked by hand | replace r by 0; flip its sign; read the logit at the end; swap d_L and d_U; use the symmetric q; swap q and q_in |
+| s = 0 | both limits equal `ci` at the matching level, with and without a stopping margin and an arm-leverage factor; no warning and no NaN from 0/0. The same with a bias curve that is zero at a positive strength | drop the factor from one of the three standard errors |
 | margin | the limit with a margin lies further out by m exactly, at every strength | put it under the root |
 | monotone | the limits widen with the level, and move outward with the strength, over a grid of real fits with means from .02 to .98 | |
 | continuity | the limit over a grid of strengths that takes the end through 1 has no step above the grid's slope; the robustness value solves its equation | put the fallback back |
 | asymptotic equality | (limit - normal limit) x sqrt(n) falls as n grows from 500 to 50,000 on resampled curves | the shipped rule at an end of .98 fails |
-| several splits | on five-split curves that break the triangle inequality, the half-width at d = z se(phi_psi) and q = z S se(phi_b) is at least the median rule's | clip r at -1 |
+| several splits | on five-split curves that break the triangle inequality, the half-width at d = z se(phi_psi) and q = z S se(phi_b) is at least the median rule's; end minus limit is the half-width, from the median end | clip r at -1; start from psi_hat - b_hat |
 | unchanged limits | `ate`, `att`, `atc`, a continuous outcome and every marginal limit equal main's | |
 | harness equality | each harness rebuilds the shipped limit | the old rule raises `HarnessMismatch` |
-| rows | each row licensed on a fresh draw of each of its cells; descriptive on one step past every axis: a third arm, weights, clusters, a missing outcome, a known mechanism, `g_bounds`, 3 folds, `repeats`, n = 1,999, each covariate cap on its own, strength, level .90 and .99 | drop the axis |
-| containment | each coverage row, `plugin` included, against the recorded configurations of its cells: every categorical axis, both covariate caps, `n_min`, the event floor, the strength and the levels, in the manner of `_wider_than_its_cell` (`test_sensitivity_limit_coverage_registry.py:326`) | widen each axis one step |
+| rows | each row licensed on a fresh draw of each of its cells; descriptive on one step past every axis: a third arm, weights, clusters, a missing outcome, a known mechanism, `g_bounds`, 3 folds, `repeats`, n = 1,999, the covariate cap, strength, level .90 and .99 | drop the axis |
+| containment | each coverage row, `plugin` included, against the recorded configurations of its cells: every categorical axis, the covariate cap, `n_min`, the event floor, the strength and the levels, in the manner of `_wider_than_its_cell` (`test_sensitivity_limit_coverage_registry.py:326`) | widen each axis one step |
 | event floor | recomputed from the declared seeds; a fit one event below it is descriptive | drop the axis |
 | p^2/n | n = 20,000 with 60 covariates: p/n passes (.003), p^2/n (.18) does not | drop the cap |
 | estimator | a plug-in bound never reads a `plain` row, nor the reverse | pass no estimator |
@@ -221,8 +229,8 @@ Each fit reads both ends of the five estimands. A targeted limit is the package'
 That is 210 cells a level. Strengths are (.03, .03), (.3, .2) and (.5, .5) with rho 1. The robustness value is read at its own multiplier, so a value above .24 is past the cross-fitted cap and
 says so (the point-treatment tutorial prints .445, a multiplier of .60).
 
-**The adaptive arm** reports ||alpha_hat - alpha||, ||Q_hat - Q|| and sqrt(n) times their product, at n = 2,000 in the study and at 2,000 and 8,000 in the pre-declaration pilot, so a learner miss can be told from an estimator defect. The learner was chosen for its nuisance errors: a first one (six uniform knots on standardized columns) had rare large errors in 1/g, up to .69 in root mean square against .32 for this one, over 40 draws. In this row's pilot the product falls from 1.05
-to .64 (continuous) and from .42 to .28 (binary), against .75 and .35 for the parametric fits at 2,000 with 10 covariates (for the inverse propensity of `ate`; 520, 64 and 104 draws).
+**The adaptive arm** reports ||alpha_hat - alpha||, ||Q_hat - Q|| and sqrt(n) times their product, at n = 2,000 in the study and at 2,000 and 8,000 in the pre-declaration pilot, so a learner miss can be told from an estimator defect. The learner was chosen for its nuisance errors: with a first one (six uniform knots on standardized columns) the root mean squared error of the inverse propensity of `ate` averaged .67 and reached 90.7 in one of 391 draws, and with this one it averages .22 and reached 1.05 in one of 520. In this row's pilot the product falls from 1.05
+to .64 (continuous) and from .42 to .28 (binary), against .76 and .36 for the parametric fits at 2,000 with 10 covariates and .70 and .32 at 8,000 with 20 (for the inverse propensity of `ate`; 520, 64, 296 and 128 draws, `law` = `glm, errors stored`).
 
 | family | role | what must hold (99% exact interval of one-sided coverage) |
 | --- | --- | --- |
@@ -249,13 +257,20 @@ A primary phase of 4,000 draws reads each end at the default strength under the 
 All 210 cells a level pass together with probability at least .987.
 
 These predictions rest on 450 to 750 draws a fit. Before the declaration a pilot of 4,000 draws a fit, on seeds of its own, replaces them, and the design test computes the joint probability of every gate from it. It must be at least .90. **Draws come first:** each fit has its own size, and a
-fit that holds the joint probability down gets more, up to 100,000. A claim is cut only when the pilot puts a cell's *true* coverage outside the band, by a 99% interval of the predicted coverage that lies wholly below .925 at .95 or below .958 at .975. If neither 100,000 draws nor that
-interval settles a cell, the pilot is extended first. After a cut verdict the covariates of the two
-cross-fitted rows are halved, cells and caps together, and if that is not enough their strength cap is lowered to a strength that was piloted. The pilot shares no draw with the study, so this choice does not bias a gate. Never widen a band.
+fit that holds the joint probability down gets more, up to 100,000. A claim is cut only when the pilot puts the *true* coverage of a parametric cell outside the band, by a 99% interval of the predicted coverage that lies wholly below .925 at .95 or below .958 at .975. If neither 100,000 draws nor that
+interval settles a cell, the pilot is extended first. What a cut does, cells and caps together:
+
+- a cross-fitted fit at n = 2,000: the covariates of the two cross-fitted rows are halved, and if that is not enough their strength cap is lowered to a strength that was piloted;
+- the in-sample fit at 2,000: the same for its row;
+- a "large" fit: the cap on p^2/n of its row is halved, and the fit at n = 2,000 moves with it.
+
+An adaptive cell cuts nothing. If the pilot predicts a shortfall there, another learner is chosen before the declaration, on its nuisance errors alone. If the shortfall remains, the diagnosis below runs on the pilot's draws. An estimator defect stops the study. Otherwise the fit is declared as published diagnostics with no gate, and the row's sentence says so.
+The pilot shares no draw with the study, so this choice does not bias a gate. Never widen a band.
 
 **Red cells, declared now.** Diagnose each red cell first, by its bias in standard errors, its SE ratio and, on the adaptive arm, the nuisance errors. A red `default_level_coverage` cell of a parametric fit removes .95, and a red `upper_level_coverage` cell removes .975, from
-the row the fit licenses. Rows are not split by estimand after the draws are seen. A red cell of a "large" fit sets `n_max` of that outcome's and scheme's row to 2,000 and says that the cap on p^2/n failed. A red adaptive cell is a defect suspect of the estimator, and removes the level
-from that outcome's cross-fitted row, when the measured product of nuisance errors is at most the pilot's. When the product is larger, the learner missed: the cell is published red as such, no row changes, and no learner is swapped after the draws are seen. A red control or paired check is a
+the row the fit licenses. Rows are not split by estimand after the draws are seen. A red cell of a "large" fit removes its level from that outcome's and scheme's row. A lower cap on p^2/n may be tried only in a fresh declaration.
+A red adaptive cell is a defect suspect, and its diagnosis is declared now: every draw of that fit is refitted with the correctly specified parametric nuisances of the adaptive law (sin(1.5 W1), cos(1.5 W1) and W2 as columns, no penalty), under the same folds and gates. If the cell is red there too,
+the estimator is at fault and that outcome's cross-fitted row loses the level. If it is green, the learner missed: the cell is published red, the row stays, and its sentence and `limits` give the measured shortfall beside the nuisance errors. No learner is swapped after the draws are seen. A red control or paired check is a
 harness defect. No reading of a red restores a license.
 
 **Cost.** A draw costs about .5 s for a parametric fit at n = 2,000, 1.3 s at 8,000 and 3.7 s for an adaptive fit: about 90 CPU-hours, plus 15 each for the pilot and the primary phase, or 10 hours of wall time. Three 4-core cloud runners, split by fit. Each smokes its rate first.
@@ -268,8 +283,9 @@ the committed rows. If the cells' recorded configurations do not cover the row, 
 
 ### Registered studies that Part A moves
 
-`learned-rule-ovb-limits` and X321's `ovb-limit-default-level` read range-logit limits through the shipped rule, on common outcomes with hundreds of events in each arm. There the repair is the same limit to first order. By default both stand, each with a `recorded-before.md` row. A paired probe
-decides: refit 1,000 committed draws of each range-logit cell, read both rules, and add the paired change in coverage to the committed coverage. If the 99% interval of the sum, at the study's declared size, leaves the study's band for any cell, that cell's fit is rerun under a fresh declaration in this row.
+`learned-rule-ovb-limits` and X321's `ovb-limit-default-level` read range-logit limits through the shipped rule, on common outcomes with hundreds of events in each arm. In the pilot the shipped and the repaired limit differ in coverage by at most .015 at multiplier .274 and by up to .10 at .707, which the learned-rule study also runs. By default both stand, each with a `recorded-before.md` row. A paired probe
+decides: refit 1,000 committed draws of each range-logit cell, read both rules, and add the paired change in coverage to the committed coverage. The coverage is the one that the study gates: two-sided for the learned-rule study and for study D's primary phase, one-sided for study D's families. The 99% interval of the sum uses both variances, that of the committed coverage at its size and that of the paired change at the probe's.
+If it lies inside the study's band for every cell, the study stands. If it crosses an edge, the probe takes more committed draws, up to all of them. A cell whose interval still leaves the band has its fit rerun under a fresh declaration in this row.
 
 `ovb-limit-coverage` stands with no probe: its gated statistic, the end plus or minus 1.96 SE, does not move. Its harness changes (section 3, item 4), and a replay of 20 draws a cell must return the committed rows.
 
@@ -292,7 +308,7 @@ No new estimator, engine, target, estimand, result class, support key, note code
 ## 7. Docs
 
 - `docs/technical-reference/inference.md`, "Small-sample scale": the paragraph on the limits of a sensitivity bound states the repaired rule for a mean and why the marginal bound keeps the logit.
-- `docs/technical-reference/validation-methods.md`: the omitted-variable limits section gains the rows, both covariate caps, the cap by the estimate and the plug-in row, and loses "A bound with no feature ... has no row", "Every `ovb_limit` row covers one-sided 97.5% limits only" (`:2055`) and "The plug-in estimator reports no confidence limits" (`:2086`), which is already false. The sentences at `:3607` and `:5615` are checked against the new rows. It states the
+- `docs/technical-reference/validation-methods.md`: the omitted-variable limits section gains the rows, the covariate cap and that it implies p/n <= .005, the cap by the estimate and the plug-in row, and loses "A bound with no feature ... has no row", "Every `ovb_limit` row covers one-sided 97.5% limits only" (`:2055`) and "The plug-in estimator reports no confidence limits" (`:2086`), which is already false. The sentences at `:3607` and `:5615` are checked against the new rows. It states the
   coverage of the repaired limit on rare outcomes. The E-value
   section says why its limit has no row.
 - `docs/user-guide/sensitivity.md`: "The example's limits need no note" becomes false (an in-sample fit of a continuous outcome). Re-run the example and explain its note in one sentence. The lines that say the studies checked 97.5% only (`:441-445`) change too.
