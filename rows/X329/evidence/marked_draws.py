@@ -31,7 +31,9 @@ def one(i):
         y=q[n[0]]; t0=g.value(g.onehot(np.full(g.mass.size,MAJ,int)),p.stratum)
         # treated share of the rule under the law, and treated followers
         w=g.rows(p.stratum); share=float((w*law.combined_regime(g,s)[:,1]).sum()/w.sum())
-        out.append(dict(i=i,lab=p.label,psi=x.psi,se=x.std_error,theta=t,psi0=y.psi,se0=y.std_error,theta0=t0,share=share))
+        v=np.asarray(q.nuisance.regimes.values,float); j=next(int(c) for c,n_ in q.nuisance.regimes.labels.items() if n_=='learned rule'); v=v[:,:,j]
+        m=np.ones(len(v),bool) if p.stratum is None else np.array([f'S={p.stratum}'==q.data.stratum_label(int(c)) for c in q.data.strata])
+        out.append(dict(i=i,real=1-v[m].mean(0).max(),lab=p.label,psi=x.psi,se=x.std_error,lo=x.ci[0],hi=x.ci[1],lo0=y.ci[0],hi0=y.ci[1],theta=t,psi0=y.psi,se0=y.std_error,theta0=t0,share=share))
     return out
 if __name__=="__main__":
     M,LOW,RAND=(int(x) for x in sys.argv[2:5]); t=time.time()
@@ -41,7 +43,7 @@ if __name__=="__main__":
     b["marked"]=b.st=="sparse_arm_plugin"
     y0=one(0)[0]["theta0"]; b["gap"]=(b.theta-y0).abs(); u=b[~b.marked]
     b["rand"]=b.index.isin(u.sample(RAND,random_state=329).index); b["low"]=b.index.isin(u.nsmallest(LOW,"gap").index)&~b.marked
-    ids=b.index[(b.marked&(np.cumsum(b.marked)<=M))|b.low|b["rand"]].tolist(); print(C,len(ids),b.marked.sum(),b.gap.describe().to_dict(),u.gap.nsmallest(LOW).max(),flush=True)
+    ids=(pd.read_pickle(sys.argv[5]).tolist() if len(sys.argv)>5 else b.index[(b.marked&(np.cumsum(b.marked)<=M))|b.low|b["rand"]].tolist()); print(C,len(ids),b.marked.sum(),b.gap.describe().to_dict(),u.gap.nsmallest(LOW).max(),flush=True)
     with Pool(4) as p: o=pd.DataFrame([r for l in p.imap_unordered(one,ids,chunksize=10) for r in l]).set_index("i")
     o=o.join(b[["mid","marked","low","rand"]]); print("theta diff",(o.theta-b.theta.reindex(o.index)).abs().max(),"psi diff",(o.psi-o.mid).abs().max())
-    o.to_pickle(f"/tmp/warn_{C}.pkl"); print(time.time()-t)
+    o.to_pickle(f"/tmp/warn2_{C}.pkl"); print(time.time()-t)

@@ -1,6 +1,6 @@
 # X329 plan: count the followers of a learned rule as one block
 
-Rev 6, 2026-12-24
+Rev 7, 2026-12-24
 
 Code is cited at cleverly-tmle `946392b3`.
 
@@ -59,14 +59,14 @@ So the old label is a real but partial warning with a false reason. A one-sided 
 
 | S5 at z = 1, the two studies | draws | covered |
 | --- | --- | --- |
-| no one treated | 41 | 0.66 |
-| above 0, at most 5% | 646 | 0.858 |
-| 5% to 10%, limit study only | 171 | 0.924 |
+| no one treated | 47 | 0.70 (0.51 to 0.86) |
+| above 0, at most 5% | 647 | 0.867 (0.829 to 0.899) |
+| 5% to 10%, limit study only | 171 | 0.930 |
 | over 10%, limit study only | 3,723 | 0.957 |
 
-The larger study's draws in the first two rows are the marked, random and low-gain ones, not all 20,000. The 5% is provisional.
+These read the library's own interval and the share of the sample's rows; the earlier tables of this section read estimate ± 1.96 SE and move by at most 1.3 points ([second check](independent-review-2-check.md)). The larger study's draws are the refitted ones whose rule treats at most 7% in the population. None of the 1,500 random draws has so small a share outside the low-gain group, so the first two rows should hold nearly all such draws of the 20,000. The 5% is provisional.
 
-Two triggers were dropped. The old arm count of the followers warned on small balanced samples: 22 of 40 fits at n = 100 whose rule splits the rows about evenly (review of the draft). One warning for both cases fired on all 4,000 S4 draws, where giving everyone in a stratum the same treatment is right. In strata 0 and 2 of S4 the note now prints on 7,987 of 8,000 values, which cover 0.947, and the warning on 13, all covered. All 4,000 S4 draws read `supported` in every row.
+Two triggers were dropped. The old arm count of the followers warned on small balanced samples: 22 of 40 fits at n = 100 whose rule splits the rows about evenly (review of the draft). One warning for both cases fired on all 4,000 S4 draws, where giving everyone in a stratum the same treatment is right. In strata 0 and 2 of S4 the note now prints on 7,987 of 8,000 values, which cover 0.950, and the warning on 13, all covered. All 4,000 S4 draws read `supported` in every row.
 
 ## 2. The change
 

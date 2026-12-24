@@ -20,3 +20,4 @@ next: Eric chooses what users see on one-sided rules (plan.md, Open choice); ind
 - 2026-12-24: independent review: 1 major, 3 minor, 1 nit, all fixed on the branch; the caution is drafted there. All S4 and S5 draws still read `supported`.
 - 2026-12-24: [review of the fixes and the caution](caution-review.md): 2 majors, fixed. The caution now reads the share the rule gives each treatment (plan rev 6).
 - 2026-12-24: [second independent review](independent-review-2.md) of `d73cb5bb` [checked](independent-review-2-check.md): no blocker and nothing holds the count fix. In the draft caution: read coverage from the library interval, print no 66% in the note, carry the caution to stored copies, and add a fitted cluster test.
+- 2026-12-24: second independent review: no blocker; its findings are fixed on the branch (cluster test, coverage read with the library's interval, texts, copies of the estimate). Plan rev 7.
