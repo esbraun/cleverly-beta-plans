@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Decide which levels the plain omitted-variable limits may claim](scope.md)
-status: plan reviewed; ready to implement, X321 merged in cleverly-tmle PR 1307
-owner: none (the plan phase is done)
-next: Implement [plan.md](plan.md) rev 5 in a new thread. It can start now. Part A, the coverage repair, goes first in its own PR.
+status: implementing Part A, the coverage repair (claimed 2026-12-24)
+owner: Claude project thread, branch `claude/project-thread-r5yci1`
+next: Land Part A of [plan.md](plan.md) rev 5 in its own cleverly-tmle PR. Then the study brief for Part B.
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: Implement [plan.md](plan.md) rev 5 in a new thread. It can start now. Part
 - 2026-12-24: plan review 2 (0 blockers, 3 majors, 7 minors, all adopted); plan rev 3.
 - 2026-12-24: plan review 3 (0 blockers, 1 major, 5 smaller, all adopted); plan rev 4.
 - 2026-12-24: plan review 4: implement (2 nits, fixed in rev 5). The plan phase is done.
+- 2026-12-24: claimed for the implementation of Part A.
