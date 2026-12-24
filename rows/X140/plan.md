@@ -1,6 +1,6 @@
 # X140 plan: collaborative covariate searches at wide p
 
-Rev 4, 2026-12-24
+Rev 5, 2026-12-24
 
 Comparison plan under the
 [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md). Baseline and
@@ -135,7 +135,7 @@ The rule, its ties, the mechanism fits and their caches do not change. Only the 
 today's bits, so each step below is stated by what it leaves out, and nothing may be reordered.
 
 - **B1. Exact trial solve.** Targeting arm a at horizon t moves no other level and no later node, and reads neither. A trial calls the shipped
-  `solve_per_horizon` with the state, risk set, events and inverse cut to level a and nodes up to t. Four things keep the bits:
+  `solve_per_horizon` with the state, risk set, events and inverse cut to level a and nodes up to t (`q`, `empty` and `full` too; `observed` is zero; the logits are copied to a C-ordered array). Four things keep the bits:
   - **Every row stays.** Rows with `A != a` get `at_risk` false. The finite-difference step reads the largest covariate over all rows
     (`hazard.py:3747`), so dropping them changes the step.
   - **Scores.** A row with `A != a`, no weight or no person-node at risk has an exactly zero score and scale. The score
@@ -146,9 +146,11 @@ today's bits, so each step below is stated by what it leaves out, and nothing ma
     writes its own cells. `selection_loss` has a clipped and an unclipped form, chosen by the clip count over all rows; both forms of the other arm's cells are kept.
 
   The penalty is `source_penalty` on every row, as now, and zero under `penalty=False`. The fallback fluctuation (`hazard.py:_newton`) sums over nodes in many
-  places, so a trial that needs it stops and is scored by today's `position()`.
+  places, so a trial that needs it stops and is scored by today's `position()`. The best such
+  position is kept until the pass ends, and is not built again if it wins.
 - **B2. Exact trial build.** The inverse is made for level a and nodes up to t only, by the shipped operations: the running product, `bound`, one over it.
-  A split's censoring design is built once, by the shipped `_g2_design` and `_predict` steps, and only its node-indicator columns are overwritten from node to node. So each
+  A split's censoring design is built once, by the shipped `_g2_design` and `_predict` steps, and only its node-indicator columns are overwritten from node to node. An indicator that is not an active column is skipped, and
+  the others are placed by the active flags. So each
   node's product sees the same matrix, in the same shape and memory order, as today. Reusing one product of the baseline columns for all nodes would be faster but adds
   the terms in another order, and is not done. The last treatment prediction and the last two censoring predictions at level a are kept, because the trials of one
   mechanism in a pass share the other.
@@ -171,11 +173,11 @@ a threshold decision from other arithmetic.
 
 **Records.** `candidate_pairs` and `target_solves` count the trials scored, as today, so the planned pairs and
 solve range stay. Mechanism fits and caches do not change, so neither does the planned Newton count.
-`_PathCounts` keeps `rebuilt` and gains `full`, the calls of `position()`. The price's solve and build terms become those of an exact trial, plus one shipped build and
+`_PathCounts` keeps `rebuilt`, now the positions built at acceptance because the pass had not kept them, and gains `full`, the calls of `position()`, with a default. The price's solve and build terms become those of an exact trial, plus one shipped build and
 solve per pass: one pass per step at the low end, two at the high end. The trial and
 Newton terms are calibrated with the X169 method (`_selection_cost.py` names the grid and the archived
 scripts). The memory guard is checked again on its own grid (`_memory_guard.py`, `SELECTION`). A trial's arrays are cut to one level and t nodes and it never
-coexists with a second candidate under construction; the loss cells of a pass and the kept predictions of B2 are new. Constants move only if a cell reads above its prediction.
+coexists with a second candidate under construction; the loss cells of a pass, the kept predictions and the censoring design of B2 (one column per fitted node of the whole panel, whatever the horizon) are new. Constants move only if a cell reads above its prediction.
 
 ### Files
 
@@ -201,7 +203,7 @@ Edited, each keeping the property it guards:
 
 | file | edit | still fails when |
 | --- | --- | --- |
-| `test_survival_ctmle_retention.py` | the assertions on `rebuilt` stay; new: no key reaches `position()` twice in a pass; the source-line mutation moves to the pass code; `test_the_record_counts_the_solves_and_candidates_of_each_path` compares `solves` and `candidates` with the trials scored, and `full` with the calls of `position()` | a position is built twice, or more than the accepted, the best and one trial are alive |
+| `test_survival_ctmle_retention.py` | the assertions on `rebuilt` stay; new: no key reaches `position()` twice in a pass; the source-line mutation moves to the pass code; `test_the_record_counts_the_solves_and_candidates_of_each_path` compares `solves` and `candidates` with the trials scored, and `full` with the calls of `position()`; `test_a_rule_the_retention_does_not_follow_gets_rebuilt_positions` asserts instead that an accepted key with a restart was not its pass's first minimum and was built when the rule asked for it | a position is built twice, or more than the accepted, the best and one trial are alive |
 | `test_survival_ctmle_planned_work.py` | the build bound reads `full`; the lower bound of 1,000 core-hours in `test_r0_price_states_its_extrapolation` and its docstring follow the new calibration | a term set or a split is miscounted |
 | `test_patience.py` | the stub sets the declared length | a fold path is read past the analysis path |
 | `test_ctmle.py`, `test_simulated_confounding.py` | `cross_validate(len(path))` where they call it | as now |
@@ -220,7 +222,7 @@ New tests:
 | B: mutations, each of which must break the test above: rows with `A != a` dropped; no node padding; the off-arm loss left out; the penalty over the arm's rows only; nodes cut at t - 1; the baseline product shared between nodes | the comparison is blind |
 | B: pinned `SurvivalSelection` (with `cv_risk`) and estimates, bit for bit within a run: the new search against a search with every trial scored by `position()`, on the same designs, with B3 in both. Each redundant or uncensored design first asserts that a trial ties `current` exactly | a decision or a kept array changes |
 | B: a trial risk changed by one unit in the last place on the best trial triggers the rescoring, `full` counts it, no key repeats, and the result is unchanged | the self-check is dead |
-| B: a trial makes no array of the shipped `(n, T, L)` size: its traced peak at T 40 and horizon 5 is below that of `position()` by the ratio of cells, within a factor of two | the cut is lost |
+| B: a trial makes no array of the shipped `(n, T, L)` size: at T 40 and horizon 5 the traced peak of a later trial of a pass is below a quarter of `position()`'s, and of the first trial below half | the cut is lost |
 | B: a selection fold with no training row in the arm (declared split) gives today's result | the empty solve returns |
 | B3: new against the present `_newton_passes`, kept in the test as the reference, equal bits: dense and blocked fits, separated, near singular, a halved step, a non-finite deviance, zero weights | the iteration changes |
 
@@ -251,10 +253,12 @@ outcome, 5 selection folds, no outer split, `random_state=0`. The runner copies 
 | B-redundant: n 4,000, w 10, T 20, horizon 10, `mode="scaled"` | at most 0.55 | peak RSS at most 1.10 |
 | B-large: n 30,000, w 5, T 20, horizon 10, 2 selection folds | at most 0.60 | peak RSS at most 1.10 |
 | B-small: n 500, w 3, T 5, horizon 3 | none | wall at most 1.10 or 0.5 s more |
-| B-wide: 40 trials at n 100,000, w 100, T 20, horizons 5, 10, 20, with 30 accepted censoring terms | seconds per trial, Newton and one shipped solve included, at most 0.35 | risks equal |
+| B-wide, trials: n 100,000, w 100, T 20; at each of the horizons 5, 10 and 20, 20 censoring and 20 treatment trials beside 30 accepted censoring and 5 accepted treatment terms, mechanism fits made before the clock starts | build, solve and score: the 40 exact trials plus one shipped solve, at most 0.25 of 40 shipped trials, at each horizon | risks equal |
+| B-wide, fits: one censoring fit of the same data, 30 covariates and the treatment term | at most 0.90 | coefficients equal |
 | 1M x 500 (A-ordered) | not run: traced slopes in n and p give the projection, labelled as one | |
 
-The part B limits are the estimates of section 2 plus 28 to 39%, because the estimates leave out what a fit does around its paths. B-wide is a kernel measurement; its claim is stated as one. The public claim for part B is limited to the sizes the B cells
+The part B limits are the estimates of section 2 plus 28 to 39%, because the estimates leave out what a fit does around its paths. B-wide's trial limit comes from measured trials of 0.07 to 0.18
+of the shipped time and its fit limit from 0.82 ([fourth review](plan-review-4.md)). It is a kernel measurement; its claim is stated as one. The public claim for part B is limited to the sizes the B cells
 ran. The limits loosen at small w because each pass pays one shipped solve. A failed primary limit drops that
 part and is reported; limits do not move. A-oat's saving is one design, so A3 stays for `oat` only if it passes.
 If a baseline run passes the budget, its cell runs at half the n, and the packet says so.
