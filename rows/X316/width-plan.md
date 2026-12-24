@@ -179,6 +179,10 @@ lowered threshold or automatic expansion.
 
 ## 5. Evidence for new levels
 
+Apply §§5–7 to [Wave A](wave-a-nuisances.md) and [Waves B–D](width-revision.md)
+under [plan rev 3](plan.md). The historical audit through §4 retains its original
+pins and decision boundary. No census result or permission to proceed is implied.
+
 **Complete roster.** Before any pilot freeze an independent table of all positive
 target IDs, fitted designs, expected readings, checks, dependency edges, constants
 and loss rules. Reconcile S/curve_levels.py:52–171,194–263,
@@ -186,7 +190,7 @@ S/curve_levels_properties.py:95–145,191–264,350–422 and the Wave A joins. 
 additional horizon variants each phase has 114 in-sample positives and 12 G17
 split positives across owner and adaptive arms (228 and 24 across both phases).
 Use every declared primary and independent calibration draw per size and arm, including
-losses. Add every subsequent variant and wave before locking the joint design. G17
+losses. Add every variant within the block before locking its design. G17
 has an explicit split disposition and no ratios. A replay, pilot, diagnostic, unscored
 arm or derived control never contributes another positive. Record the control's links,
 failures and verdict. Keep all draws in the calibration and coverage harness regardless
@@ -215,8 +219,9 @@ a minimum or dropping its ID.
    floors again. Keep full precision for the inside, floor and final answer tests.
    Recheck each cell independently before combining evidence. No borrowing a pass
    from another size, arm, phase or target.
-3. On a group eligible under plan §§3 and 5.5, only passing positives can supply
-   designs. Every required positive, including a reviewed shortfall, must meet the
+3. Only passing required positives of eligible groups may supply indispensable designs.
+   Verify eligibility independently of all [diagnostic positives](nuisance-revision.md).
+   Check mandatory width on both arms. Every required positive, including a reviewed shortfall, must meet the
    share under the final answers. A shortfall can use only the ordinary limit or
    independently earned answers for that exact target. Combine intact pairs of the
    passing cells and prune deterministically in the existing order, preserving every
@@ -231,13 +236,13 @@ a minimum or dropping its ID.
 
 **Sizing.** The historical replay is a census of fixed original draws. Its outcome
 is deterministic given those records, with no prospective pass probability, new R,
-calibration test or R comparator. New studies retain plan §5.1–5.5 and the nuisance
-addendum. Include the exact retention decision for every in-sample cell in **each**
-joint search and validation trial, preserving its paired loss and ratio vectors.
-Recompute candidates and decisions on the trial, including conditional eligibility,
-and report width misses separately. Include required width checks in all-gates and
-calibration checks in the calibration intersection. Require the plan's .90 joint,
-.90 per cell and .95 calibration-family design bounds. For a fixed per-draw mandatory
+calibration test or R comparator. For new levels apply [block sizing](sizing-revision.md).
+Include the exact retention decision for every in-sample cell in each search and validation
+trial of that block. Preserve paired loss and ratio vectors and recompute candidates,
+eligibility and decisions. Report pilot and final inside and answered shares, mandatory
+losses and dependence on each design. Charge required width failures to all gates
+and calibration failures to both intersections under the assigned shares.
+For a fixed independent per-draw mandatory
 miss probability p the probability of at most floor(R/200) such misses is the
 Bin(R,p) CDF there, an upper bound on the chance to pass. Assess sensitivity to rare
 misses from exact history laws and pilot uncertainty, including unobserved tails.
@@ -356,18 +361,18 @@ foreground polling every few minutes through completion, snapshot and checkpoint
 pushes at least hourly and per part (half-hourly beyond six hours), restart recovery
 and verified cleanup. No runner changes to code, artifacts, seeds or thresholds.
 
-At plan §5.4's illustrative 5 CPU-seconds per fit, allow 3,200 paired base/head
+At an illustrative 5 CPU-seconds per fit, allow 3,200 paired base/head
 calls = 4.45 core-hours, plus 1 core-hour for joins and checks. Six effective workers
 and one setup/upload hour suggest a two-hour reservation. Allow separately two hours
 for smoke and two for interruption recovery, USD 0.78 total at USD 0.13/VM-hour.
 Replace with measured rates, overhead, peak RSS, storage, checkpoint and upload
 cost before booking the full job. Check the live Pacific-month ledger, billing,
 stop signals, USD 50 shared cap, three-VM and 1–12 hour limits before each wave.
-No reservation here. Capture new widths during the planned fits. At provisional R
-the 114 in-sample targets give 729,600 target-draw joins across both phases before
-extra variants. Budget their capture, storage, rechecks and trial-by-trial sizing
-separately from this recount using measured pilot costs. Block declaration until
-the complete reviewed budget and program-wide probability calculation are feasible.
+No reservation here. Capture new widths during the planned fits. Multiply 114
+Wave A in-sample cells by the sum of primary and calibration counts for target-draw
+joins before variants. Budget capture, storage, rechecks and trial-by-trial sizing
+separately from the recount using measured pilot costs. Block each declaration
+until its reviewed budget and block probability calculation are feasible.
 
 ## 9. Decision
 
