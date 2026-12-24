@@ -18,3 +18,4 @@ next: Eric chooses what users see on one-sided rules (plan.md, Open choice); ind
 - 2026-12-24: [independent review](independent-review.md) of `e280f271` [checked](independent-review-check.md): no blocker, one major. The one-block count must use the fold-by-stratum weights of a fold-evaluated report. Follower clusters (3) and the one-sided numbers (5) go with it.
 - 2026-12-24: independent answer on the old label as a warning ([question and check](independent-label-question.md)): keep `supported` with a caution; selection explains S5; the caution should also cover a rule that treats no one.
 - 2026-12-24: independent review: 1 major, 3 minor, 1 nit, all fixed on the branch; the caution is drafted there. All S4 and S5 draws still read `supported`.
+- 2026-12-24: [review of the fixes and the caution](caution-review.md): 2 majors, fixed. The caution now reads the share the rule gives each treatment (plan rev 6).
