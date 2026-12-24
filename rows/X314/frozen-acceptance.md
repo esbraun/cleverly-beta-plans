@@ -1,16 +1,146 @@
 # X314 frozen check of the targeting repair
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
 
-Prospective decision for [finding 1](independent-plan-review-2.md). The old
-outcomes informed the design. There are no candidate readings. This is a
-regression check on difficult known inputs. Passing it cannot establish
+Prospective decision for [review 2](independent-plan-review-2.md) and
+[review 3](independent-plan-review-3.md), findings 1–4.
+The third review
+read the free step on ordinary, canonical and pilot keys. Preserve those
+results as diagnostics. This is a regression check. Passing it cannot establish
 calibration, set a support threshold, replace independent studies or clear
 the [hold](../../guide/process.md#holds). No launch under hold. Pin the chosen
 method, bounds at each stage, candidate and reader commits, environment and
 independent review before comparing outcomes. A change after looking needs
 a recorded defect, a new review and disclosure of the prior results.
 
-## Fixed pairs and positive controls
+## Read ordinary and explicit fits first
+
+**Order.** Subject to the hold and separate authorizations, first reproduce
+the diagnostic cases, then read the two ordinary cells, then all three
+canonical cells. Require passage before opening the repaired S4000 and S
+acceptance results. Never choose a rule using those results. A reviewer
+probe on a pushed commit is separate from a runner brief or acceptance
+reading. This document authorizes none of them.
+
+**References.** Use complete fits of the reviewed candidate C and the
+unchanged shipping library D at `eccc61e254dce3543b2926218b3b6694e913a477`
+(base of `a0e7ec11fe2`), with the same requested settings. For probe
+reproduction also use the review's `e8935ffeb594` and identify differences
+from D, including warnings and availability. Resolve discrepancies before
+judgment. The automatic ordinary reference is D with auto, the explicit
+reference is D at the registered pair. Never benchmark an ordinary fit
+against L. Its long SE tail is a known failure. Keep the S references below.
+
+Use Python 3.13, single-thread BLAS and OpenMP, isolated package roots,
+the same recorded dependencies and the `e8935ffeb594` study harness.
+Verify modules, requested and resolved configurations, data, row order,
+fold vectors, raw predictions and truths by key before pairing. Preserve
+warnings and failures even where the probe suppresses output.
+
+| Cell in reading order | Diagnostic indices i | Acceptance indices i (inclusive) |
+| --- | --- | --- |
+| M1000, M2000 separately, automatic | 0–199 each | 200–999 each |
+| outcome_correct, treatment_correct, both_correct separately, n=3000, (.01,.99) | 0–19 each | 800–1599 each |
+
+* For M use `e48ebdc75465:rows/X314/fit_probe.py`, `sample` and the full
+  `job` call with `NOGATE` unset. In draw order use `default_rng(930000+i)`,
+  three independent standard normals W, binary A with logit
+  $W(.8,.4,-.4)^T$, then binary Y with logit $-.3+.5A+W(.6,-.4,.3)^T$.
+  Use the probe's 150-node normal quadrature (variance .61), EY1 and ATE,
+  fold seed 940000+i, both logistic learners (C=10000, max_iter=1000),
+  both reduced linear regressions, cross-fitting and foldwise univariate
+  reductions. Keep constructor defaults as in that call.
+* For each canonical regime use `tests/studies/canonical_drtmle.py`,
+  `draw_scenario(scenario,3000,i)` and unchanged `fit_cleverly(frame,scenario)`.
+  Use its quadrature truths, EY0, EY1 and ATE, regime-specific interactions,
+  supplied ten unstratified folds (replicate seed + 1), pooled univariate
+  reductions, Q and g guards, drtmle order, both caps 100 and tolerance
+  $10^{-10}$. `tests/studies/evidence/seeds.py` permits indices beyond
+  the registered 800. Verify draw seeds and fold assignments, including
+  checking for seed collisions with the registration. Preserve any overlap
+  and disclose it. This comparison cannot renew the registration.
+
+For diagnostic review start with i=0–9 per cell, then complete the listed
+prefixes. Require no new losses on these witnesses too. Separately reproduce
+the ordinary M2000 explicit stress probes (.01,.99) i=0–39 and
+(.0001,.9999) i=0–199 to localize stopping and clipping effects. Report
+all losses and investigate regressions. These stress variants do not
+set interval margins. Keep the three S sentinels separate from the full
+panel decision. No probe contributes keys to the new five-cell summaries.
+
+**Attribute losses.** At each reached treatment decision on these panels
+and S, independently evaluate both old tests on the same proposed state,
+before short-circuiting. Record (i) active clipping with absolute proposed
+logit increment strictly above $\log 3$, (ii) cumulative group probability
+ratio outside [1/3,3] using the original fixed-entry groups at
+`a0e7ec11fe2:src/cleverly/fluctuation/_treatment_path.py`, and their
+intersection. Include tiny groups and equality counts. Distinguish clipping
+from entry projection and a logit increment from a log probability ratio.
+Cross-tabulate neither, each alone and both by key and step, separately
+for rejected trials, accepted updates and terminal decisions. Give counts,
+expected and observed arm mass, group sizes, first and worst values,
+production versus training slab, fold, arm, round and closing. Keep score
+pass with failed correction test, numerical failures, revised safety action
+and actual loss reason separate. Flag unreached states explicitly.
+On completed paths show the keys and paired coverage and SE summaries
+that each old veto alone and their union would have removed at first hit
+with the path otherwise fixed. These are descriptive deletions only.
+They cannot identify later outcomes after an actual abort. Never disable
+a safety check to produce an acceptance value.
+
+## Five-cell decision against D
+
+Use all 800 keys per cell. Count failed fits, missing or unusable points,
+SEs or intervals and new withholding by key, target and union. Keep every
+warning and retain convergence and exit transitions. Require no more losses
+than D, **zero** newly lost keys in either a target or the union and
+complete paired readings for the interval gates. A missing D result too
+requires investigation and blocks a complete-panel decision. No exchange
+of lost for recovered keys, conditioning on convergence or survivor analysis
+for passage. With zero losses in 800 the exact two-sided 99% upper limit
+is $1-.005^{1/800}=.00660$. A 1% new-loss probability with independent
+keys gives $1-.99^{800}>.9996$ probability of detecting at least one.
+This is stringent even for rare losses. At .001 the probability of seeing
+none is only .449 per cell. The requirement is preservation of these
+specific fits, with no assurance of zero population risk.
+
+For every cell and target compare C with D on the full cell using the H
+and three B definitions and both columns of the matched interval table
+below, extending EY1's scale to EY0. Also apply the full-panel gross vetoes
+below to both C and D. Report all original-scale diagnostics below and
+investigate every new SE over twice its full-cell median. Reconstruct
+scores and decisions as below. Neither isolated low SEs nor a gain on one
+target can excuse a miss elsewhere. Use exact two-sided 99% rate intervals
+and the same paired percentile procedure as below, now drawing 800 indices
+per resample. In table order number the five cells j=0,…,4. In increasing
+i order use `Generator(PCG64(950000+j)).integers(0,800,size=(10000,800),dtype=int64)`
+once per cell. Share indices across targets and fits. Apply the same
+invalid-reading rule. Test that a singleton new loss, paired coverage
+drop of .10 and one-sided SE rescaling by .70 or 1.40 each fail.
+
+**Resolution.** For context, the nine Cleverly rows in
+`eccc61e254dc:tests/canonical/drtmle/summary.csv` have coverage .929–.958
+and reported mean SE ratios .977–1.038 (rounded). The review's M2000
+auto coverage was .945 and .925. These historical summaries make the
+gross vetoes plausible but do not establish current paired behavior.
+If coverage discordance has probability q and net
+difference d, the paired standard error is $\sqrt{(q-d^2)/800}$. At
+q=.04, d=0 this is .0071, giving an approximate 99% half-width .0182.
+The .03 point gate is over four standard errors away. A loss of .05
+at q=.08 crosses that gate with about 98% probability by a normal
+approximation. For B, the log ratio subtracts the paired log SD change
+from the paired log SE-summary change. Under joint normal points with
+correlation .95 the log SD difference has approximate standard error
+$\sqrt{(1-.95^2)/800}=.0110$ by the covariance of squared normals.
+If the paired log SE-summary change has standard error at most .005,
+the sum bound gives .016 and a 99% half-width .041, inside even
+$\log(1.07)=.0677$. A 15% upward scale error then exceeds the point
+gate by over four standard errors. These are planning examples, conditional
+on pairing strength and tail behavior. Report actual discordance, point
+correlation and bootstrap variation of both components for every summary,
+including the median and RMS. No normal assumption enters the decision.
+Exact identity passes every paired margin. There is no joint power claim.
+
+## S4000 and S fixed pairs and positive controls
 
 Take exactly the 400 pilot keys 00000–00399 **separately** for S (8,000)
 and S4000 (4,000) from plans `11b74042d4ff:rows/X314/pilot-data/pilot/`.

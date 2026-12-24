@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: independent review of plan rev 9 done, 2 blockers. Plan amendment needed.
+status: plan rev 10 at `codex/x314-probe-plan` @ 3538a177512b under review before a replacement candidate. Library baseline `codex/x314-treatment` @ a0e7ec11fe2 already fails review 3.
 hold: no launched run and no cleverly-tmle merge until the treatment step returns ordinary and canonical fits as reliably as the current default and the amended plan is reviewed, see [the third review](independent-plan-review-3.md)
 owner: Codex X314
-next: Answer [the third review](independent-plan-review-3.md), findings 1 to 4, before more work on shared routes. Name the pushed library commit in the status for the reviewer to probe.
+next: Review [the amendment](independent-plan-review-3.md), implement only the complete Q proposal, then name the pushed library candidate for the outside reviewer to probe.
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: Answer [the third review](independent-plan-review-3.md), findings 1 to 4, 
 - 2026-12-24: X314 and X330 share `_support_rows.py`. Before X330 branches, a ready X314 may land first. Once X330 starts the split, X330 lands first. The later change builds on the merged registry and preserves earlier labels. X314 historical edits at `codex/x314-sparse` @ b8036ff0f3dc are not ready.
 - 2026-12-24: [DR entry](dr-entry-review.md) and [transaction](missing-transaction-review.md) remedies on `codex/x314-treatment` @ 224c545c57c. Outside hold unchanged.
 - 2026-12-24: [Third independent review](independent-plan-review-3.md): 2 blockers, 2 majors. The free step cures the displacement on S, but the repair withholds 69 of 200 ordinary fits at n = 2,000 and 44 of 60 canonical fits that the current code returns. Hold kept.
+- 2026-12-24: [Rev 10](plan.md) at `codex/x314-probe-plan` @ 3538a177512b addresses [review 3](independent-plan-review-3.md). Shared work paused. Ordinary and canonical panels first. No launch.
