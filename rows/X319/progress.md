@@ -2,13 +2,14 @@
 
 ## Current state
 
-- State: implementation phase. The code of [plan.md](plan.md) rev 7 section 3 and the tests of sections 4 and 6 are written and pushed. Every test module that touches a projection was run once in batches and its failures were fixed.
-- Branches: cleverly-tmle `claude/project-thread-95tudv`, based on main since X318 (#1300) merged. Plans: the same name.
-- Open PRs: none. The cleverly-tmle PR opens when the study is read and registered.
-- Running jobs: none.
-- Open decisions: none that block. The choices the implementation made are listed in "Choices of the implementation".
-- Other rows on the same files: X313 changes `inference/influence.py` and `inference/cluster.py` (arm estimates only), X299 and X237 share `estimators/base.py` (see the log of [row.md](row.md)), and X323 waits for this area. Whichever lands second merges main.
-- Next step: the docs of plan section 7, then the base-against-head probes (plan section 8, step 3), the implementation review, the sizing pilot, the declaration and its design review, and a runner brief.
+- State: implementation phase. Code, tests and docs are written. The implementation reviews ([1a](impl-review-1a.md), [1b](impl-review-1b.md), [2](impl-review-2.md), [3](impl-review-3.md), [4](impl-review-4.md)) and the Codex review (`external-review/codex-cross-review/X319-verdict.md`) are fixed ([1](impl-remediation-1.md), [2](impl-remediation-2.md), [3](impl-remediation-3.md)). The study's laws, cells, gates and design test are written, and it has no run.
+- Branches: cleverly-tmle `claude/project-thread-95tudv`, at `d36fd988`, with main merged up to X311 (#1306) and X299 (#1305). The 12,300 affected tests pass. Plans: the same name.
+- Open PRs: none. The cleverly-tmle PR opens when the study is read and registered. Its body is drafted in [pr-body.md](pr-body.md).
+- Running jobs: the sizing pilot, by [runner brief 0](runner-brief-0.md), once the coordinator starts it. Checkpoints: plans `claude/x319-sizing-ckpt`.
+- Open decisions: none that block.
+- Other rows on the same files: X313 changes `inference/influence.py` and `inference/cluster.py` (arm estimates only), X299 and X237 share `estimators/base.py` (see the log of [row.md](row.md)). Whichever lands second merges main.
+- Next step: read the pilot (`sizing/sizing.py read`), set the sizes, review the declaration, and write the runner brief of the study. Beside it: the base-against-head probes of the recorded studies ([shift_probe.py](probes/shift_probe.py)), which end in rows of `recorded-before.md`. Joint-test cells must be read at or after `7afc3a49`. `few_cluster_point_estimands` has its own driver, so [few_cluster_probe.py](probes/few_cluster_probe.py) reads its cells.
+- Before the declaration: plan section 5 says that dense widths move by at most 0.2%. Review 3 read 0.47% on `dense100_ltmle` and 0.44% on `dense100_blip`, against the gate of 0.5%. Read both in the pilot.
 
 ## Choices of the implementation
 
@@ -26,12 +27,14 @@ What the plan left open, or what the code does differently from it.
 10. A band over dense curve points reads only the supports of the dense coefficients.
 11. On repeated fits a derived estimate takes the support of the split with the fewest deciding rows.
 12. One row in each cluster gives the unclustered SE times `sqrt((n - 1)/n)`, not the identical interval of plan section 4, because the unclustered variance keeps its own divisor.
-13. An empty arm-by-feature cell withholds the coefficients of a working model (`MSM`) that read it. The difference projection pools the arms in one contrast column, so nothing is withheld there.
+13. An empty arm-by-feature cell withholds the coefficients of a working model (`MSM`) that read it. The difference projection pools the arms in one contrast column, so its empty cells are found by a scan of the patterns, on a saturated basis only (`empty_cells`). A cell counts as empty when one stratum leaves it empty. A targeting fold does not count, because it lacks an arm by chance.
 14. The plain SNMM shares the count through `_projection_leverage.combination_df`. Its numbers move by less than 1e-14. [X327](../X327/scope.md) owns the rest.
 15. The joint test at one term returns the coefficient's own p-value. `HeterogeneityTest.reference` names the reference used.
 16. The working-model plot names the reason of a withheld level, which a coefficient's status does not show.
 17. A noiseless outcome can withhold a coefficient, because no residual shows its variance. Accepted.
 18. Memory guards count the leverage records. Measured peaks stay below the guards' predictions.
+19. A withheld estimate keeps the status it had in `design_status`, which a contrast of it reads.
+20. The joint reference draws over every fitted coefficient and then selects the tested ones (Codex finding 2).
 
 ## Log
 
@@ -46,3 +49,5 @@ One dated entry per step, newest last.
 - 2026-12-24: plan review 5: the bound on a tiny joint p-value was false, and `design_df` did not reach every test. Rev 6 fixes both.
 - 2026-12-24: plan review 6: tiny tails underflow to a false zero error. Rev 7 fixes it, and a check of its lines says implement. Plan phase finished. X327 opened for the plain SNMM.
 - 2026-12-24: implementation phase. The shared module, every family, the joint test, bands, labels, summaries, memory guards and their tests are written on cleverly-tmle `claude/project-thread-95tudv`.
+- 2026-12-24: implementation reviews 1a, 1b, 2 and 3 and the Codex review. Every finding is fixed with a test that fails without the fix. The last ones: the joint test left the untested intercept out of its law and rejected up to 7% at 5%, and an empty arm-by-level cell kept a supported interval. The study is written and the brief of its sizing pilot is ready.
+- 2026-12-24: implementation review 4 checked the fixes and found one minor point, fixed. Main merged; X299's chi-square witness in `test_projection_wald.py` now reads the joint law. `d36fd988` is pinned for the sizing pilot, and 13 of its blocks started from that commit.

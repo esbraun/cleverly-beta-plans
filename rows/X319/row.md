@@ -2,9 +2,9 @@
 order: 214.6
 priority: S1
 title: [Correct projection and working-model intervals that rest on few rows or clusters](scope.md)
-status: S1 fix, implementation phase. The code and its tests are on cleverly-tmle `claude/project-thread-95tudv`, based on main. Docs, probes, review and the study are open
+status: S1 fix, implementation phase. Code, tests, docs and four reviews are done on cleverly-tmle `claude/project-thread-95tudv`. The sizing pilot, the probes and the study are open
 owner: Claude thread "Implement few-row interval correction [X319]"
-next: Write the docs of plan section 7, then the base-against-head probes. State and design choices are in [progress.md](progress.md).
+next: Read the sizing pilot, review the declaration and run the study. State and design choices are in [progress.md](progress.md).
 ---
 
 ## Log
