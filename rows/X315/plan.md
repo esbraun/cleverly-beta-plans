@@ -1,6 +1,6 @@
 # X315 Narrow the calibrated variance on well-supported fits
 
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
 
 ## 0. Sources and evidence boundary
 
@@ -60,7 +60,8 @@ bound SE by a base-estimate correction.
 
 Design I identifies population means by the known prevalence mixture. Its variance sums
 the two conditional curve variances weighted by squared prevalence shares divided by
-stratum sizes. Two-phase sampling under its existing conditional sampling assumption and
+stratum sizes when prevalence is known. If its supplied SE is positive, retain the extra
+prevalence direction in `estimators/two_phase.py:2059-2074`. Two-phase sampling under its existing conditional sampling assumption and
 positive sampling probabilities uses the cohort curve m(V)+C/π(V)(D−m(V)), C indicating
 selection. Preserve the implementation's projection, estimated tilt and centring, with
 the first pass entirely raw (`estimators/two_phase.py:1716-1761,2036-2076`).
@@ -103,8 +104,13 @@ Unequal weights need direct verification. Eight is the precision contrast implie
 these two existing constants. It is independent of all study margins.
 
 1. Preserve all eligibility checks in `estimators/tmle.py:9930-9996`. Permit the larger
-   minimum only when `self.cross_fit` is false, no cluster or estimation strata are
-   present and the data entering this pass have no missing treatment or outcome.
+   minimum only when `self.cross_fit` is false, there is one repeat, no
+   cluster or estimation stratum and no declared or actual treatment or outcome
+   missingness. Require both `delta_name` and `treatment_delta_name` absent in addition
+   to checking `has_missing_outcome` and `has_missing_treatment`, including the case
+   of all indicators one. Exclude `data.replicates` and test the inner refit where
+   `with_replicate_weights` drops that field but retains the PSU cluster
+   (`data/causal_data.py:1210,1231,1341-1347,2073-2078`).
    This includes ordinary weighted samples, design-I case-control and the measured
    second pass of two-phase sampling. It excludes matched sets and all fold-targeted
    fits. Do not use the presence of weights as an exclusion. Verify these predicates
@@ -128,16 +134,52 @@ these two existing constants. It is independent of all study margins.
    not a fitted test of positivity. Show old and new status transitions even when
    eligibility holds. A new unsupported fit presented as supported, or material
    deterioration on low-support strata, blocks shipment pending diagnosis.
-3. Otherwise use 160 across the fit in the same `variance_mechanism`, preserving the
-   lower-neighbour tie rule, raw ranking, bounded shape, numeric clipping, auto cap and
-   positive-weight count definition. Factor the guard into a private pure helper in
-   `_propensity_calibration.py` which uses `calibrate` and the actual weights. Keep
-   both curve and count calls through one decision (`tmle.py:9197-9208,9981-10016`).
-   Keep the aligned raw means (`tmle.py:9307,10820,11128`), not a forced zero.
-   Verify `_arm_leverage.py:414-525,921ff` still reads the same selected mechanism.
-   Do not change the correction, floors, multiplier, critical value rule, effective
-   count formula, refusal accounting or bound strength. Record the reason in diagnostics
-   only. Check scaling for K arms and cache duplicate pair work within a call.
+3. **No support transitions through pooling.** If still eligible, build both candidate
+   mechanisms before choosing one. For each possible reference, compute all of the
+   following from the two actual variance arrays, after the numeric bounds or auto cap
+   and after encoding the pair odds as ratios (`_propensity_calibration.py:477-527`).
+   Use the original row order and the same float operations as the count path.
+   In particular do not substitute the theoretical pre-cap balance or a raw score.
+   For a marginal arm a the weighted block h on its rows is w/gᵛ_a. For every
+   ordered pair (a,b) exposed by this reference (a or b, never a pair of placeholder
+   columns), take carrier block h=w/gᵛ_a × gᵛ_b on a using the **conditional**
+   matrix, and flat block w on b. Reconstruct the pooled label block by scattering
+   the two into their original rows. Record the unpooled carrier count separately.
+   Test the pooled label for ATT and ATC, not the carrier-only factor count, against
+   the in-sample floor. A change through 160 in the latter alone is not a label
+   transition. Check all reference choices so that tiny rounding differences in the
+   encoded columns cannot make the selection depend on the requested reference.
+4. Let K(h)=(Σh²)²/Σh⁴. For each marginal and each pooled pair compare
+   `K(h)<160` under 20 and 160. For each marginal, carrier and flat **separately**
+   compare the library concentration flag under 20 and 160. In the pinned version
+   the flag is 1−2A+B < 1/ARM_LEVERAGE_COUNT_FLOOR. With H=h/w (zero if w=0),
+   ℓ=wH²/ΣwH² and q=w²H²/Σw²H², A=Σℓq and B=Σℓ². These terms use only the mechanism
+   and sampling weights available **before** targeted residuals, means and gradients.
+   Share the exact weight construction and readers used in
+   `_arm_leverage.py:270-374,489-529` and
+   `inference/influence.py:1356-1398,1644-1711,1769-1773`. Pass no residual to the
+   leverage calculation. Its residual field does not enter concentration. A single
+   draw's derived record uses any concentrated member. The smallest arm label count
+   governs its ordinary contrasts (`_arm_leverage.py:851-918,967-995`). Verify these
+   predicates again after integrating X313, using the then-active library definition.
+   If any flag differs in **either** direction, any count needed for the decision
+   is undefined/nonfinite or any required block is degenerate, keep **20 everywhere**.
+   A pair below floor in both versions with unchanged concentration is no veto.
+   Compare the pre-precedence flags even if a stronger status masks a sparse label.
+   This protects these exact count and concentration checks. Other changes in actual
+   status, refusals or completed inference are separate release blockers for diagnosis.
+5. Otherwise use 160 across the fit. Preserve the lower-neighbour tie rule,
+   raw ranking, bounded shape, numeric clipping, auto cap and positive-weight count.
+   Factor the guard into a private pure helper at the variance construction site,
+   sharing count utilities without introducing a circular import. Cache pair
+   calibrations within the call and stream candidate references. No extra targeting
+   or fitting. Return **one** selected mechanism. Verify ordinary counts read the
+   stored fluctuation (`tmle.py:5213-5225,5255-5260`), the no-fluctuation fallback
+   recomputes exactly that decision (`tmle.py:9981-10016`), and the mapped two-phase
+   results retain the same support inputs (`two_phase.py:1455-1468`). Keep curve
+   alignment at raw means (`tmle.py:9197-9208,9307,10820,11128`). Do not change
+   floors, correction, df, multiplier, refusal accounting or bound strength.
+   Record reasons in diagnostics only.
 
 ## 4. Independent checks
 
@@ -153,6 +195,28 @@ and equality of each cutoff, zero weights, tied scores, permuted rows, weight re
 a weighted split where unit counts reverse the decision, and a third arm where the
 pair screen alone binds. Swap carrier/reference to expose wrong odds and require
 reference-invariant means. Compute all support transitions from the shipped counts.
+
+Pin the 400-row counterexample. Use unit weights, two ordered score groups of 200,
+20 and 180 treated, raw .4 and .6, no active clipping. Each orientation clears the
+carrier and relative-frequency screens. For either marginal the ratio of rare to
+common inverse weights is 9 at 20 and 1.5 at 160. K=(20r²+180)²/(20r⁴+180)
+therefore goes from 24.6575342466 to 180. Require the exact flags and the sparse
+label on both means and the difference at 20 and Guarded, with diffuse residuals.
+Bypass the transition guard and require pooling, support promotion and the erroneous
+narrowing. For equal conditional residual variance the arm sum of squared inverse
+weights drops from 20×10²+180×(10/9)² to 20×(20/7)²+180×(40/21)²
+(the pooled T is 350/400). Use opposite unit residual
+signs balanced within each carrier group so centring cannot mask the change.
+
+Also test each veto independently at the weight-reader boundary (marginal, pooled
+odds in each orientation, concentration with equal label flags, stronger status masking
+a flag, a degenerate block). Include an always-sparse unrelated pair that does not
+veto, and a carrier-only crossing with a stable pooled label. Assert permutation of
+the reference and subsetting requested estimands preserve the decision. Exercise
+mutations of the stored count mechanism and the recomputed fallback separately.
+Test declared all-observed indicators and the inner replicate refit. Use exact
+discrete flags, masks, labels, counts of rows, branch ids and key sets. Use absolute
+1e-10 plus relative 1e-9 for continuous parity, never for threshold comparisons.
 
 Require unchanged raw targeting and first pass including fitted sampling probabilities,
 band centers, estimates and bound centers. Verify a nonzero signed contrast, log ratio,
@@ -202,7 +266,9 @@ on this path. Floating checks use §4 tolerance with exact discrete fields.
   and near-floor bands, label precedence and all failures. No exclusion beyond the
   original support definition. Require ≥95% support on these five laws.
 * On the first 2,000 own-draw pairs of the iid scale law refit M1 with calibration off.
-  Require its mean half-width divided by the calibrated mean ≤.95 for each target.
+  Require the ratio of means of the registered finite paired widths
+  (`sparse_arm_support.py:2338-2355`, each half-width over its own critical value)
+  to be ≤.95 for each target.
   Preserve X313's clustered `uncal_scale` reading and .95 bar at its declared prefix
   when integrated. Check mutation implementations differ as intended and report
   supported and joint-support widths. No inference from a nominally null arm that
@@ -243,6 +309,88 @@ classification is final, using their own existing coverage gates and counts. Pre
 any proven X313 carries only for truly unchanged cells. Reopen as invalidated and
 regenerate affected evidence under the original gates if a verdict is at risk. Never
 relabel a reporting cell as calibrated.
+
+### Fresh safety where pooling actually changes supported fits
+
+These are **additional paired safety gates**, independent of the five cross-fit
+confirmations, the study-impact probes and all registered acceptance streams.
+Require both a near-floor marginal witness and a weighted conditional witness.
+Use independent fresh keys (laws 21 and 22, phases 3 and 4 as above), identical
+samples, fitting seeds and targeted values within each 20 / Guarded / unrestricted
+160 comparison. Execute 160 separately when the guard falls back. Retain guarded
+and unguarded transitions, counts, flags, statuses, interval endpoints, widths,
+errors, and both directional cover discordances by draw. Apply the deterministic
+B1 shrinkage and bypass mutation in §4 before any run and at aggregation. Its
+analytic power against dropping the veto is one.
+
+* **Law 21.** Use `sparse_arm_support.py:598-602,690-702`'s in-sample
+  `A3_0.12`, n=2,000, with its original fit and truth routines. Arm 2 has
+  probability .20 in 30 groups of 20 and .12 in the other 70 (288 expected
+  carriers), the other arms split the balance. Keep all five coverage gates and
+  additionally test changed, supported `ey[2.0]` and `ate[2.0 vs 0.0]`.
+  The registered median label count 202.214 and .926 supported share
+  (`registered-report.txt:40-42`) motivate the choice. Neither number predicts
+  a changed partition. Confirm that independently in the pilot.
+* **Law 22.** n=1,120 independent rows. X uniform on [−1,1], Z an independent
+  equiprobable sign and sampling weight .8 or 1.2 independently with equal
+  probability, normalized as in the library. Treatment is Bernoulli with
+  p=expit(1.3X). Outcome is Bernoulli with Q_a=expit(−.3+.6a+.45X+.2Z).
+  Fit in-sample TMLE with unpenalized logistic g on X,Z and logistic Q on A,X,Z,
+  auto bounds, no simultaneous band. Read both ATT and ATC. Their truths are the
+  averages of Q₁−Q₀ weighted respectively by p and 1−p, normalized by .5.
+  Recompute by quadrature and independent integration. Positivity exceeds .21
+  in each direction and both outcomes have probability above .27, with 560
+  expected rows per arm and over 150 expected per arm-outcome. The independent
+  weight preserves the targets while changing concentration. No saturated
+  discrete-score identity. At true scores write a=E(1/p), b=E(1/p²), c=E(1/p³).
+  Expand with E exp(j·1.3X)=sinh(1.3j)/(1.3j). The marginal and pooled-odds
+  K/n limits are respectively a²/c and (a−1)²/(c−4b+6a−3), each times
+  E(w²)²/E(w⁴)=1.04²/1.2416. They give about 274 and 329 effective rows.
+  These are scale checks, not a substitute for the pilot's actual changed share.
+
+For each required changed target define the subset **before reading cover**. Require
+both versions support inference under the sparse study's rule, the 20 label count
+in [160,320), a transition to k=160, changed target carrier membership as defined
+in the diagnostic, and at least one consumed positive-weight inverse or odds weight
+different beyond §4 tolerance. Freeze the same subset for both readings. Report
+[160,640/3) separately. Use all planned draws in the denominator for the changed
+and supported fractions. A missing or failed fit, a disagreement in center or any
+promotion or loss of support between 20 and Guarded fails the safety check. Include
+full-sample support, including concordant sparse draws, in the transition tables.
+Report carrier-only K separately from the pooled label for ATT/ATC. Independently
+reproduce the production guard decision on every key. No fallback can count as
+changed, and selecting on SE direction or whether an interval covers is forbidden.
+
+Each of the four changed subsets must contain ≥3,600 draws **and** ≥20% of its
+planned sample. On these common draws require both exact 99% coverage lower ends
+≥.92 and the observed paired net cover loss (20 covers minus Guarded covers divided
+by matched n) ≤.005, the existing ATT protection scale. Also require the existing
+.92 lower-end coverage test on each version over **all** supported fits for each
+of Law 21's five estimands and both Law 22 targets. Report paired uncertainty
+and the four discordance cells on each reading. This is an operational deterioration
+stop, not a confidence claim of .005 noninferiority. A failed bar, too little
+changed support or a missed control stops shipment for reviewed redesign. Keep
+every previously reporting cell reporting.
+
+Plan a separately reviewed 400-draw pilot per law, used only for estimating support,
+change, cover discordance and runtime. Size before acceptance, without looking at
+its seeds. For illustration, at R=16,000, changed-and-supported probability .30,
+at least 3,600 such draws is overwhelmingly likely (binomial lower tail <1e-70).
+At 3,600 and coverage .95 each lower-end gate passes with probability .9999993.
+With equal .002 probabilities of each discordance, net loss SD ≈.00105 and a
+.005 stop lies 4.74 SD away. For example even a one-sided Bernstein bound for
+loss ≥.005 is exp[−3600×.005²/(2(.004+.005/3))] <.00036 per target. Under
+these assumptions and at least 3,600 supported per full reading, the union of
+these coverage and paired misses is below .002. Do not rely on that illustration.
+Forecast counts, both versions' coverage, discordances, errors, guard activation
+and all sparse controls jointly, propagating pilot uncertainty and shared draws.
+Use exact binomial and paired multinomial probabilities or a joint draw-level
+predictive calculation. Select the smallest qualifying 400-step sizes at review
+with ≥.90 whole-safety success and the calibration requirement above. If the
+predictive target cannot be established, review the cause and redesign before
+acceptance. Do not lower a floor, remove a witness or increase R after a result.
+Reserve about 5 additional core-hours at .17 core-sec for each of up to 98,400
+fits including pilot, subject to measured rates, slot and spend approval.
 
 ### Registered fixes and exact readings
 
@@ -301,7 +449,9 @@ pending” wherever appropriate. R never blocks the Python fix.
 
 ### Impact of the shared code
 
-Inventory against the final head before declaration and again before PR. In addition
+[Study impact](study-impact.md) is the keyed registration inventory and rationale at
+the plan pin. Its per-study classifications control the summary below. Refresh against
+the final head before declaration and again before PR. In addition
 to the four fix reruns classify by actual path, including auxiliary TMLE fits, with
 one manifest-linked entry per changed study in the implementation record and PR.
 
@@ -310,8 +460,8 @@ one manifest-linked entry per changed study in the implementation record and PR.
   data, known mechanism, continuous, policy, intermediate, MSM and learned-rule
   routes, DR-TMLE, CTMLE, Riesz and adaptive IPTW engines. X321's O1 has a missing
   outcome indicator (`tests/studies/ovb_limit_coverage.py:269-288`), O2–5 use
-  excluded targets and S paths are learned rules. Verify O1 remains excluded even
-  on all-observed draws with a declared response mechanism. Coordinate any exception
+  excluded targets and S paths are learned rules. O1 remains excluded even with
+  all indicators observed by the declaration check in §3. Coordinate any exception
   with X321 before relying on its limit evidence.
 * **Stands provisionally** where only a variance can move, including case-control
   and two-phase small, ordinary tmle3, in-sample options, known sample weights,
@@ -319,7 +469,8 @@ one manifest-linked entry per changed study in the implementation record and PR.
   sensitivity, variable-importance and other eligible auxiliary fits. Screen all
   remaining F18 entries of `tests/canonical/recorded-before.md` and post-F18
   registrations for the same predicate. For close margins or a material change,
-  a separately reviewed paired probe up to about 2 core-h per study projects the
+  a separately reviewed paired probe on the registered law, n and original keys,
+  up to about 2 core-h per study, projects the
   registered verdict, including failure and status transitions. If a passing verdict
   is plausibly false, classify it **rerun, invalidated** and repair in this row.
   Otherwise add the Recorded before row and note. Do not replay merely because
@@ -337,6 +488,7 @@ kinds. An unchanged interface does not imply identical printed limits.
 
 ## 7. Documentation
 
+Include `docs/technical-reference/index.md:37` and `docs/technical-reference/evidence.md:117-121`.
 Update the estimator and method docstrings, inference and point-treatment technical
 references, architecture invariant, four method-evidence pages, red-cell ledger,
 validation grid, delivered roadmap and roadmap owner table, canonical READMEs,

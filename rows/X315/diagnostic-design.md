@@ -1,6 +1,6 @@
 # X315 mechanism diagnostic
 
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
 
 This is a paired **development** diagnostic. It changes no gate, registry, learner, study record or library
 default. Review the declaration, its design test and the driver together before even smoke runs.
@@ -27,7 +27,9 @@ safe. A replay must prove equivalence to a refit on the smoke keys for each law 
   or the argument at its callee, in a process-local context restored on error. Do not alter the
   status floor. Use **80** and **160** with only that argument changed. The former is an
   intermediate precision check. Neither is chosen by the run.
-* **Guarded** is the exact plan §3 rule. Reuse an identical full version where possible.
+* **Guarded** is the exact plan §3 rule, including the fit-wide support transition
+  veto for every arm and oriented pair. Compare the count, concentration and branch
+  decisions with a separately computed check before reusing any identical full version.
   Tabulate each branch and reason, including no changed partition. Save all settings even
   when the changes have the opposite sign.
 * **Fixed-partition bridges** below for 20 and 160. On the primary J=1 arm additionally
@@ -39,7 +41,14 @@ let p be the true carrier probability at each W. For the two outcome-dependent d
 compute q=P(A=carrier|W,Y) by Bayes from their population g and Q, with the observed binary
 outcome likelihood. This is unchanged by ascertainment conditional on W,Y. In ordinary samples
 use q=p. Use the population label order, and for a binary pair use the carrier's probability.
-For each k freeze the *actual* partition selected using I, including its tie decisions. Compute
+For multi-arm use the actual population probability order low, medium, high, distinct
+from the sorted outcome codes (`src/cleverly/datasets/synthetic.py:1810-1817`).
+For each k freeze the *actual* partition selected using I, including its tie decisions.
+Keep the full two-phase cohort and all filled zero-weight rows in the production fit,
+ranking and calibration replay (`estimators/two_phase.py:887-920,1799-1802`).
+Evaluate p, q, ranges and all truth diagnostics only on measured positive-weight
+rows. Slice before computing contributions, never impute truth for filled W2 or A.
+Compute
 
     T(z) = sum_B w z/s / M
     T(I)-1 = [T(I)-T(q)] + [T(q)-T(p)] + [T(p)-1].
@@ -97,7 +106,7 @@ No folds on these fits. Read all 12 owner cells and their within-fit controls.
 
 | Generator and fit | Sample, model and measured rows | Design check |
 | --- | --- | --- |
-| `_case_control_known_prevalence_law.py:3-34,61-78,177-184,241-282`, draw and fit case_control | Logistic g and Q in W1 normal and W2 Bernoulli(.4), prevalence .10. Fit both logits including the matching indicators. 2,000 cases, 2,000 or 6,000 controls. All four targets, including log RR. EY1 is the lower-sensitivity comparison. | Population means .1350138744 and .0518183493. Verify by independent integration. For each outcome y and arm a expected rows are n_y times the joint mass from integrating g_a times the observed-outcome likelihood divided by P(y). Cases receive .1/2000 each, controls .9/n0. |
+| `_case_control_known_prevalence_law.py:3-34,61-78,171-172,203-225,241-282`, draw and fit case_control | Logistic g and Q in W1 normal and W2 Bernoulli(.4), prevalence .10. Fit both logits including the matching indicators. 2,000 cases, 2,000 or 6,000 controls. All four targets, including log RR. EY1 is the lower-sensitivity comparison. | Population means .1350138744 and .0518183493. Verify by independent integration. For each outcome y and arm a expected rows are n_y times the joint mass from integrating g_a times the observed-outcome likelihood divided by P(y). Cases receive .1/2000 each, controls .9/n0. |
 | `_two_phase_tmle_law.py:175-240,273-290,386-403,435-466` | Same 4,000-row case-cohort shared by augmented declared, parametric and booster fits. Logistic treatment and outcome, logistic control sampling, all cases certain. Measure the ATE. | P(case)=.15 and P(selected given control)=.25 imply 600 cases and 850 selected controls. Integrate by arm with the actual nonconstant selection probability. ATE .0877072842. Keep second-pass weights and nuisance errors by route. |
 | `canonical_multi_arm_tmle.py:102-127`, `multi_arm_common.py:29-89` | 1,500 rows, three multinomial arms, binary outcome. Registered primary with intercept-only Q and multinomial logit g, numeric bounds. Read nine estimands including all medium contrasts and low RR versus high. | About 500 per arm. Recompute by normal quadrature in the law's own label order. The primary Q deliberately misses covariate effects. Its residual conservative spread need not disappear. |
 | `omitted_variable_bound_plugin.py:116-125,150-155,561-578,638-655`, `omitted_variable_bound_plugin_properties.py:111-142` | 1,000 rows, independent normal W, treatment logit −1.5+.3W1−.2W2+.1W3, linear Gaussian outcome. In-sample linear and logistic fit, g bounds .005 and .995. Read both ATC ends through parameter_rows, cf_y=cf_d=.5 and rho=1. Include ATE and ATT ends as secondary readings on the same fit. | About 189 treated and 811 controls. Integrate expit under N(−1.5,.14). Check unconfounded target 1.5 and both endpoints against the law routine. Keep refusals by target and reason. The base TMLE SE cannot substitute for the bound SE. |
@@ -118,7 +127,7 @@ Use the same fitting key for all versions of one fit. Preserve hard-coded determ
 settings. Check for duplicate generated seeds within each role and against existing diagnostic
 streams before release. Two disjoint smoke draws per design, never pooled. One final look.
 
-The **only statistical decision** is on J=1 EY0. Require positive one-sided 99% paired
+The **mechanism test** uses unrestricted 20 and 160 only, on J=1 EY0. Require positive one-sided 99% paired
 t lower bounds for D(I) and D(I)-D(p). This is an intersection test of a positive narrowing
 and a positive observed-frequency contribution. No independence of tests is required.
 At R=160, planning SD .060 per contrast and effect .020 log units, noncentrality 4.216,
@@ -128,12 +137,65 @@ lower bound .938. The design test computes the noncentral-t powers and union bou
 planning alternatives, not estimates from the 40-draw table. Publish paired SDs, MCSEs
 and intervals even on a miss. Check tails and the largest single-draw contribution.
 A missing, nonpositive or nonfinite primary SE, zero paired variance, missing variant, failed
-identity or unaccounted key invalidates the decision. No sample extension. Secondary
-comparisons are reporting, including the 80 trajectory, both signs of changes and all
-target-specific failure counts. For every owned target show the fraction with changed carrier partitions, the paired
-mean log SE decrement and an interval. If fewer than half the paired fits change, or the
-mean decrement is nonpositive, return that family to a revised plan and fresh review
-before a fix can be claimed there. No coverage claim from this diagnostic.
+identity or unaccounted key invalidates the decision. No sample extension. The 80
+trajectory is descriptive. D(I)−D(p) includes composition. Passing supports an
+observed-frequency contribution, never assignment noise alone.
+
+### Guarded progression
+
+There is a second, binding **relevance screen** before proceeding. On **each** of
+the 12 exact owner keys in plan §5 compare untouched 20 against Guarded on the
+same 160 planned data and fit keys. Never use unrestricted 160 here. Require the
+following for every target. Report both signs of moves and all failures. No
+coverage claim comes from this diagnostic.
+
+1. A numeric pair requires both registered readings to exist, be finite and have
+   positive SE. For means and contrasts use the study's own reported numbers,
+   including its log transforms for ratios. For OVB use the unscaled end-specific
+   SE from `omitted_variable_bound_plugin.py:1134-1158`, with the property study's
+   two-sided coverage (`omitted_variable_bound_plugin_properties.py:84-100`).
+   Keep the package's leverage-adjusted one-sided limits separate. A declared
+   refusal is an explicit keyed row and does not count as a numeric pair. Require
+   ≥144 numeric pairs per key, all 160 for the primary J=1 EY0. Require identical
+   refusal masks and reasons for 20 and Guarded. A lost row, duplicate, unknown
+   exception, invalid numeric output, missing branch decision, or any unexplained
+   support transition fails closed. Never replace or reseed a draw.
+2. For a positive-weight carrier row i define its membership as the set of original
+   **positive-weight carrier row ids** sharing its terminal level for that calibrated
+   arm or pair. Compare sets, not integer level ids, block counts or PAVA labels.
+   On numeric pairs count a changed draw only when Guarded takes 160 and at least
+   one such set changes in a component the target reads. For a mean use that arm
+   alone. For an ATE, RR or OR inspect both signed marginal components and take
+   their union of change events. For both ATC bounds use the carrying treated arm
+   on the ordered pair, not the flat reference, a marginal partition or another
+   parameter. For ATT use the carrying reference. Require ≥80 changed draws **of
+   all 160 planned keys** per owner target. Show component counts separately.
+3. Require the paired mean of log SE(20)−log SE(Guarded) over **all numeric pairs**
+   strictly positive, finite and defined, with paired SD and MCSE reported.
+   Unchanged fallback pairs must agree to parity tolerance and contribute exactly
+   zero. Keep negative moves. Neither missing nor refused draws contribute zero.
+   Show separate results on jointly supported pairs, requiring supplied inference
+   and no sparse label in either version. `evidence/schema.py:54-84` can return
+   plugin numbers regardless of status, unlike `sparse_arm_support.py:1707-1711`.
+   Label an empty supported subset explicitly and make no supported claim from
+   that subset. Do not substitute this subset for the inherited numeric reading.
+
+A failure anywhere returns that family to statistical redesign and fresh review
+before a default change. For a favorable planning alternative suppose primary and
+bridge readings complete, no infrastructure or parity failures, other numeric
+pairs available with probability .99, and valid target changes with unconditional
+probability .70. Per target the binomial lower tails below 144 valid and 80
+changed are bounded respectively by exp[−160 KL(.90||.99)] and exp[−160 KL(.50||.70)],
+where KL is Bernoulli relative entropy. At a positive mean .010 and SD .030 among
+valid pairs including zeros, a normal planning approximation at 144 gives probability
+of wrong sign Φ(−4)≈.000032. With no independence assumed across targets, the sum
+of those three miss estimates over 12 targets is below .0005. The two mechanism
+tests still dominate. In design review compute the actual noncentral-t and binomial
+tails, show the joint bound with the screens and sensitivity to larger dispersion
+and lower paired availability. The transferred-H audit is a check on implementation
+and interpretation, not another direction test for advancement. Resolve any failed
+audit before relying on the diagnostic. Keep selection unresolved without both
+selection checks. No reanalysis to choose an alternative k.
 
 Record estimate, SE and coverage on the same scale as each registration, including the
 study's ratio and interval transformations. For underlying TMLE record pre-leverage variance,
@@ -153,7 +215,12 @@ respectively the bridge must retain both. With q=.45 and .55 the assignment and 
 pieces split equally around p=.5. Check the block formulas independently of PAVA, and
 add a nonuniform-weight permutation and a reversed carrier witness. Force a wrong mask, a
 unit-weight replacement, a variant that moves the first pass and a variant using a natural
-RR SE where log is required. The harness must reject each. A smoke pass includes all
+RR SE where log is required. Force a change in an unrelated arm alone, relabel
+identical levels, switch all fits to fallback, omit a refusal row, remove enough
+pairs to leave 143, use unrestricted 160 in place of Guarded, and bypass the
+support veto on the two-group counterexample in plan §4. The harness must reject
+each mutation. Pin 79 versus 80 changes and a zero mean on otherwise complete
+pairs. A smoke pass includes all
 routes, independent untouched-20 parity and metadata round-trip.
 
 Plan for at most 6,240 full-fit equivalents before reuse (160 × seven fits × five settings
