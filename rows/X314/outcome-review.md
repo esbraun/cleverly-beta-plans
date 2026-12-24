@@ -16,3 +16,12 @@ Static review of `2239d9229ed..f2b4c9f53e7` against rev 4, [solver scope](solver
 Extend the round audit to predict the first exit from independently computed endpoint sums and restated scores, including the absolute bar, declared ratio where applicable, prior best and cap. Include a changing mechanism that flips the decision if omitted and a third round separating best from last. Exercise admitted best, step-bounded, one-step and declared-rule outcomes with this endpoint oracle. Keep the closing row outside the replay. This is an acceptance gap under solver scope, with no incorrect numerical decision found in the implementation.
 
 **O2 · Minor · The returned field still promises ascent.** `src/cleverly/fluctuation/iterative.py:434–436` describes `Fluctuation.loglik` as a maximised quasi-log-likelihood that cannot decrease. The same record now carries minus half the weighted residual sum of squares on linear reduction fits and an endpoint value after shrinkage on logistic fits. Document those reduction-specific meanings and restrict any ascent statement to the applicable line search. Leave other solvers unchanged.
+
+## Remediation
+
+| Finding | Fix |
+| --- | --- |
+| O1 | Library bef4d0acaef and 1bb4914f9b2 replay the first exit and distinguish the mechanism contribution and best previous score over three rounds. Cover best versus last iterates and the alternate rules. |
+| O2 | Library d6b7fc739c1 updates the field and technical reference, including the linear objective and limits of the ascent argument. |
+
+Static checks only. No runtime checks under hold.
