@@ -14,7 +14,7 @@ Code is cited at cleverly-tmle `fc29f27c`. `I` is `src/cleverly/inference/influe
 | `861e276f:rows/X151/fixes/F5/plan.md`, lines 850 to 980 | why a cluster-count df was rejected in X151, answered in section 1 |
 | `861e276f:rows/X151/fixes/F18/step7/result.md` and its review | the jump at the count floor and the exception this row owns |
 | `861e276f:rows/X151/sources-1.md`, line 13 (Imbens and Kolesár 2012, NBER 18478, read first-hand 2026-12-07) | the Bell-McCaffrey df matches two moments of a clustered variance to a scaled chi-square under a working covariance |
-| [X318 plan](../X318/plan.md), section 2 | the closed form of that df for one mean from cluster shares, and `deciding_clusters_df` |
+| X318 (closed): cleverly-tmle `docs/technical-reference/structural-dynamic-effects.md`, "Clusters" | the closed form of that df for one mean from cluster shares, and `deciding_clusters_df` |
 | [plan review 1](plan-review-1.md) | the scale error in the rev 1 df, and the exact df of a two-arm variance |
 | [plan review 2](plan-review-2.md) | the factor prices the arms' part only, and a contrast can read several centring masses |
 
