@@ -2,13 +2,14 @@
 
 ## Current state
 
-- State: Part A is merged (cleverly-tmle PR 1310, `86918701`). Part B is free, and [brief-part-b.md](brief-part-b.md) is ready.
-- Branches: cleverly-tmle `claude/project-thread-r5yci1`.
+- State: Part B, steps 1 and 2 of [brief-part-b.md](brief-part-b.md). The study module, its gates and its pilot script are written; the pilot runs and the design test is next. Nothing is declared yet.
+- Branches: cleverly-tmle `claude/project-thread-slk783`.
 - Open PRs: none.
-- Running jobs: none.
+- Running jobs: the pre-declaration pilot, 4,000 draws a fit, in the row thread's cloud session: `python -m tests.studies.ovb_limit_plain_pilot --raw ~/x326/pilot --jobs 4`, then the same with `--summarize`. It resumes by block and nothing depends on the machine, so a fresh agent reruns it (about 16 CPU-hours) if the session is lost. `Scratch: ~/x326`
 - Open decisions: none.
-- Waits for: nothing. X321 merged on 2026-12-24 in cleverly-tmle PR 1307, with study D passing every gated cell.
-- Next step: Part B, step 1 of [brief-part-b.md](brief-part-b.md): the study module and its design test.
+- Waits for: the pilot.
+- Next step: write `tests/unit/test_ovb_limit_plain_design.py`, compute the joint pass probability, then the design review.
+- Settled while writing the module: the event floors of the binary rows (275 in both) are a function of the primary seeds alone, so they are fixed before the run; shards split every fit's draws evenly, as in `ovb-limit-default-level`, and not by fit.
 - Follow-up: [X328](../X328/scope.md), whether other registry rows need a cap on p^2/n.
 
 ## Log
@@ -34,3 +35,4 @@ One dated entry per step, newest last.
 - 2026-12-24: [impl-review-d.md](impl-review-d.md) of the new rule: 0 blockers, 0 majors, 7 minors, 3 nits, all adopted ([remediation.md](remediation.md)).
 - 2026-12-24: the paired probe of the shipped rule passes all 165 gated readings, the diagnostic covers seven laws, and review e and the second independent pass are answered. PR 1310 pushed with the final numbers.
 - 2026-12-24: Part A merged in cleverly-tmle PR 1310 (`86918701`), every CI job green.
+- 2026-12-24: claimed for Part B. Study module, property gates and pilot script written; pilot started.
