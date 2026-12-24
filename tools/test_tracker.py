@@ -158,6 +158,14 @@ class Views(Repo):
         self.assertFalse((self.root / "rows/X1").exists() or (self.root / "queue/84.md").exists())
 
 
+    def test_a_hold_shows_in_the_status_and_stops_close_row(self) -> None:
+        self.write("rows/X1/row.md", row("Row X1", hold="replan first"))
+        (record,) = [r for r in tracker.rows(self.root) if r.id == "X1"]
+        self.assertEqual(record.problems, [])
+        self.assertEqual(tracker.row_cells(record)[2], "ON HOLD (replan first). S1 queued")
+        with self.assertRaisesRegex(SystemExit, "X1 is on hold: replan first"):
+            plans.close_row("X1", "", "2026-12-05", dry_run=False)
+
     def test_close_row_stops_at_a_relative_link(self) -> None:
         self.write("handoffs/batches/B.md", "see [scope](../../rows/X1/scope.md#a)\n")
         with unittest.mock.patch("builtins.print"), self.assertRaisesRegex(SystemExit, "stopped"):
