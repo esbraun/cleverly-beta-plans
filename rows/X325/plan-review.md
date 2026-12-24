@@ -59,3 +59,9 @@ the corresponding limit robustness, report and documentation behavior, including
 the _limit docstring. Test the witness above and a positive strength with changing
 draw order. Keep single draws and ordinary repeats without widening working.
 Avoid a discontinuous zero-only patch.
+
+## Remediation for rev 2
+
+| Finding | Decision | Sections changed | Reason |
+| --- | --- | --- | --- |
+| 1 (blocker) | Adopted | §§1–2, 3.5–3.7, 4–7, 9 | The maximum draw margin exceeds the central score in the witness and its maximizing draw becomes central at positive strength. Withhold ordinary repeated fold limits under declared stopping throughout, preserve points, and pin the reference, solver and report behavior. |
