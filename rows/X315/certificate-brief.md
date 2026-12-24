@@ -23,8 +23,9 @@ digits respectively). On the VM use
 
 ```bash
 source "$HOME/x315.env"
-git -c http.version=HTTP/1.1 clone --single-branch --no-checkout --filter=blob:none \
-  --branch codex/x315-qualify-ckpt https://github.com/esbraun/cleverly-beta-plans.git "$HOME/lock"
+git -C "$HOME/checkpoints" -c http.version=HTTP/1.1 fetch origin refs/heads/codex/x315-qualify-ckpt
+test "$(git -C "$HOME/checkpoints" rev-parse FETCH_HEAD)" = "$LOCK"
+git -C "$HOME/checkpoints" worktree add --detach --no-checkout "$HOME/lock" "$LOCK"
 git -C "$HOME/lock" sparse-checkout set ckpt/x315/qualify-a
 git -C "$HOME/lock" checkout --detach "$LOCK"
 test -z "$(git -C "$HOME/lock" status --porcelain)"
