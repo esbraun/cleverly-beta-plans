@@ -47,3 +47,16 @@ table = data.groupby(KEYS, dropna=False).agg(
 table.insert(6, "p2_per_n", table.p**2 / table.n)
 table.round(4).to_csv(Path(__file__).with_name("drift.csv"), index=False)
 print(len(table), "lines")
+
+pit = []
+for path in sorted(Path(sys.argv[1]).glob("pit-*.csv")):
+    raw = pd.read_csv(path)
+    for curve in ("survival", "censoring"):
+        ratio = raw[f"{curve}_statistic"] / raw[f"{curve}_df"]
+        pit.append(dict(
+            law=raw.law[0], n=raw.n[0], p=raw.p[0], curve=curve, draws=len(raw),
+            global_rejects=(raw[f"{curve}_p"] < 0.05).mean(), statistic_per_df=ratio.mean(),
+            statistic_error=ratio.sem(), local_rejects=(raw[f"{curve}_local_p"] < 0.05).mean(),
+        ))
+if pit:
+    pd.DataFrame(pit).round(4).to_csv(Path(__file__).with_name("pit.csv"), index=False)
