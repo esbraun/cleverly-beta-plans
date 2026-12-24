@@ -39,3 +39,4 @@ for scattered in [True, False]:
 assert seen == [True, False]
 ```
 
+Final fresh plan repeat passed at 9b9a1fc4292f. Finite df and withheld diagnostic and refusal assertions are recorded one-time checks. The library tests check the non-null df and the matching statuses and supplied errors.

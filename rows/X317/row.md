@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: Declare the measured targets of the structural nested mean rows
-status: cleverly-tmle #1309 merged, awaiting main CI 51610896502
+status: cleverly-tmle #1309 merged, main green. Claude follow-up #1311 in CI
 owner: Codex X317
-next: Fix independent-review.md finding 1 (the all-zero mean) in a follow-up cleverly-tmle PR, then close-row X317.
+next: Claude merges its own #1311 after green checks. Codex X317 monitors, verifies main and handles formal plans archival for both PRs.
 ---
 
 ## Log
@@ -29,3 +29,4 @@ next: Fix independent-review.md finding 1 (the all-zero mean) in a follow-up cle
 - 2026-12-24: cleverly-tmle #1309 merged as 08edf92f4e7b from `codex/x317-targets` @ 729933daa19. All four head workflows successful, 29 passed and three conditional skips. Main run 51610896502 queued.
 - 2026-12-24: Independent review of merged #1309 found one major: the all-zero regimen mean is `ey_reference`, which the study scored, yet reads experimental. A follow-up PR from `claude/project-thread-v4r7hq` fixes it. Keep the row open until it merges.
 - 2026-12-24: Fix `claude/project-thread-v4r7hq` @ 75181ce8de0e747501b2027c1b4318c03ef09767 (merge base 2239d9229ed9). Implementation review found two minors and a nit, all fixed. Waiting for independent review, then open the PR with fix-pr-body.md.
+- 2026-12-24: Main 51610896502 passed. Plan rev 2 and focused review `codex/x317-zero` @ 9b9a1fc4292f accept the identity and check both clustered outcomes. Waiting for Claude to land #1311 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc. Codex will close after main CI.
