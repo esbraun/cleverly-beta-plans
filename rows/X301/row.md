@@ -2,9 +2,9 @@
 order: 284
 priority: S3.1
 title: [Verify Riesz sieve growth](scope.md)
-status: S3 implementation and statistical claims remediation
+status: S3 PR preparation after clean implementation and statistical repeat reviews
 owner: Codex X301
-next: Correct the cumulative product rate, penalty warnings and CV caveat, then repeat independent claims review.
+next: Finish test typing cleanup and check its diff, then refresh both repositories and run docs impact with the PR body.
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: Correct the cumulative product rate, penalty warnings and CV caveat, then 
 - 2026-12-23: Independent review on `codex/x301-plan-review` @ f5f7d4451a57 accepted rev 1. Include the wrapped categorical boundary. No scheduled user sieve appears in registered studies.
 - 2026-12-23: Tests and first docs on `codex/x301-growth` @ 70b69b9b9d3. Claims review `codex/x301-claims` @ e4fc41cc874e found one blocker, one major and one minor. All adopted.
 - 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
+- 2026-12-23: Library `codex/x301-growth` @ dd00d35cd45 passed 33 targeted Riesz tests, 32 selected capability, plotting, memory and replay checks, corrected registry wording checks, prose and docs impact. Repeat reviews `codex/x301-review` @ 2aba221b5aa0 closed all findings.
