@@ -1,6 +1,6 @@
 # X310: how the two-fold study registers
 
-Rev 3, 2026-12-24. The gates, seeds, looks and readings are fixed by [declaration.md](declaration.md) and do not change here.
+Rev 4, 2026-12-24. The gates, seeds, looks and readings are fixed by [declaration.md](declaration.md) and do not change here.
 Inputs: the readings in [readings/](readings/), the rows on the checkpoint branches, and branch `claude/x310-two-fold` with main merged.
 
 ## 0. Two facts found while preparing
@@ -113,7 +113,7 @@ With the fold count in the key, a plain ATE `TMLE` at five folds goes from `supp
 5. Implementation review, docs review, fixes.
 6. Briefs 6 and 7 are read by the study's thread: final `read`, package, `BlipProjection`'s part, PR.
 
-## 9. What is built (rev 3)
+## 9. What is built (rev 3, 4)
 
 **The refusal.** The engine reads the realized split before any learner. Departures from [plan.md](plan.md), section 7 and Q1, and their reasons:
 
@@ -127,6 +127,21 @@ With the fold count in the key, a plain ATE `TMLE` at five folds goes from `supp
 
 **Tests.** `tests/few-fold-modules.txt` lists the fold-mechanics tests that keep a small count. `test_few_folds.py` runs at the shipped floor: one test per exception, and a table of every
 internal fit of the four engines in `src`, so a new one must be declared.
+
+**The independent review** ([report](independent-review.md), [check](independent-review-check.md)) and what became of each finding:
+
+| finding | outcome |
+| --- | --- |
+| 1 | the marker of a refuter's splits is private (`_FitSplits`) and out of `__all__` |
+| 2 | `retarget` refuses nuisances of a fold count that its estimator does not realize |
+| 3 | no change to the key. A test pins that a longitudinal refit on copies or mixed counts reads experimental with no key |
+| 4 | a repeated `frozen_seeds` entry is refused in `TMLE` and the longitudinal engines, as in `StructuralNestedMean` |
+| 5 | the page states the conditions, the source (Velez 2026, Theorems 1, 3 and 5, read first-hand), that nothing was measured above ten folds, and the reversal in `blip:cs`. Whether the G66 rows stay "at least" is on a card to Eric |
+| 6 | section 5's condition is met, so `TMLE` gets a new declared run at the present standard error (round 2, declared by the study's thread). The page says that the declared verdicts describe the earlier one |
+| 7 | tests read the committed package and the real page. They fail until the study is packed. `tmle-current-se.json` is committed and tested against the page. The roadmap item is still to write, with the final reading |
+| 8 | the docstring names the grid, and a test bounds its miss |
+| 9 | the reading refuses a draw past the declared last one and an undeclared repeat count |
+| 10 | the page says "about", for a centered normal error |
 
 **Package.** Rows are packed by cell (`rows/<cell>-{estimates,fits,draws}.parquet`), not by estimator. The command takes well over 30 minutes on the real rows.
 

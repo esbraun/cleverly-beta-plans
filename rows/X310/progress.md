@@ -12,7 +12,8 @@
 - **`TMLE`'s standard error changed on main after the run commit** (PR #1257, X151-F18). Its estimates and every other estimator's fits reproduce bit for bit on the merged
   tree. A paired refit measured what that does.
   In `tmle:cs`, all 12,000 draws: the two-fold excess goes from a pass to 0.07, a defect; five folds still pass. In `tmle:ad`, 240 draws: the excess rises by 0.06 at two folds
-  and by 0.01 at five. The reading of `TMLE` stands, and the results page says so.
+  and by 0.01 at five. The gates disagree, so the registration plan (section 5) asks for a
+  new declared run of `TMLE`: round 2, on new seeds.
 - `claude/x310-run-1` and its checkpoint branch hold the first launch, which stopped unread. Nothing in them is used.
 - Stage 1 is read: [readings/stage-1.md](readings/stage-1.md). Its rows are on plans `claude/x310-run-2-ckpt`; keep that branch
   until the study registers.
@@ -41,7 +42,8 @@ For the PR, once the study is read:
 - Register the study as [registration-plan.md](registration-plan.md) says.
 - `five-fold-cvtmle` is registered: `T02.binary` and `T02.continuous` cover five folds or more, and a five-fold `rank_exposures` run reads supported.
 - [pr-body.md](pr-body.md) is the draft body, with the docs waivers. List the shared-test edits of `fold-axis-report.md` in it.
-- An independent review of `4860e529` is asked for. Hold the merge until its findings are checked.
+- The independent review of `4860e529` is answered (registration plan, section 9). Before the PR: briefs 6 and 7, round 2 of `TMLE`, Eric's card on the G66 rows, the package, and the
+  roadmap item with the red readings.
 - `test_plotting_x106.py::test_a_refusal_dropped_from_the_check_is_caught` failed once for a subagent on the base
   commit. It passed in three later runs and was not reproduced.
 
