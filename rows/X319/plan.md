@@ -1,6 +1,6 @@
 # X319 plan: price the leverage of a projection coefficient, and read a t sized by what decides it
 
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
 
 Code is cited at cleverly-tmle `f82cf47f`, the head of X318's branches, on which this row builds. `I` is
 `src/cleverly/inference/influence.py`, `C` is `src/cleverly/inference/cluster.py`, `M` is `src/cleverly/longitudinal/msm.py`, `B` is
@@ -65,7 +65,7 @@ Coverage is of the mean estimate, so bias does not enter it. A dense coefficient
 | marginal structural models over arms, all links | `I:5612` | both |
 | marginal structural models over a continuous dose | `I:5612` with `initial=` | the projection residual only: the curve reads the *initial* residual, which the fluctuation does not shrink |
 | `LTMLE(msm=)`, iterated mean | `M:1075` | one residual piece a node, and the projection residual |
-| `LTMLE(msm=)`, hazard | `H:4864` | one residual piece for the whole walk over all nodes and causes, and one projection residual a cause |
+| `LTMLE(msm=)`, hazard | `H:4864` | one residual piece for the whole walk over all nodes and causes, and one projection residual over all causes |
 | `SDR(msm=)` and `IPSI(msm=)` | `M:1164` | one piece, the bracket without its tuner term: nothing is fluctuated |
 | `BlipProjection` | `B:630` | one residual piece a later node, and the projection residual. After a pre-node stage see section 2 |
 | the calibration coefficients of a score assessment | `src/cleverly/effect_curves.py:2139` and `:2165` | both, with the design of all the solved columns |
@@ -126,7 +126,7 @@ where `J` is the projection's Jacobian, `r_ki` is a vector of R residuals of row
 | node s of a `BlipProjection` | the levels | the same, on the stacked two-block design (`B:477`) | the same | the row that takes `phi (D^a - D^r)` out of the reference and level blocks |
 | projection, difference scale | 1 | `w phi` | `phi` | `I` |
 | projection, log ratio | 1 | `w phi` | `phi (Q_t + Q_r) e (1 - e)` | `-I`, as the shipped sign |
-| projection of a working model | the arms or cells | `w h_c phi_c` | `phi_c dm/deta` | `I` |
+| projection of a working model | the arms or cells, by causes on a hazard fit | `w h_c phi_c` | `phi_c dm/deta` | `I` |
 
 *The hazard walk.* `target_hazard_msm` solves one set of scores, summed over nodes, and its steps move the logits along the same covariate. The nodes do not solve theirs: on one draw the score of a node is up to 0.6 of its root sum of squares while the total is zero. One piece a node is
 therefore wrong there. The prototype's one-piece form gives back the shipped curve on one and on two causes to rounding.
@@ -165,10 +165,11 @@ in relative terms, recoding moves nothing beyond 4e-13, and the X231 root agrees
 (`_structural_leverage.BLOCK_BYTES`). One row with R = 1 takes the scalar form. Every row of a cluster takes its cluster's matrix, so the rows of a unit sum to `s*_g`.
 
 *The working covariance.* `Sigma_ki = diag(c_i) S_k diag(c_i)`. `c_i` is the model standard deviation `(m_i (1 - m_i))^(1/2)` for the residual of a binary outcome (a point fluctuation, the last node) and 1 for every other residual. `S_k` is the weighted second moment of the fitted residuals over `c_i`, over the rows
-where the piece's score is not zero, pairwise over R and projected on the positive semidefinite cone. A hazard walk takes the binomial or multinomial covariance itself, so `D = Sigma X`, `V_g = L_g V` without weights, and the root is `(I - L_g)^(-1/2)`. The same holds for an unweighted binary point fluctuation. No unit's own residual enters `A`.
+where the piece's score is not zero, pairwise over R and projected on the positive semidefinite cone. For a binary outcome it is scaled to a unit diagonal, so it is 1 at R = 1: the model variance needs no scale, and one event at a fitted value near 0 would otherwise raise it for every row. A hazard walk takes the binomial or multinomial covariance itself, so `D = Sigma X`, `V_g = L_g V` without weights, and the root is `(I - L_g)^(-1/2)`. The same holds for an unweighted binary point fluctuation. No unit's own residual enters `A`.
 `Sigma` sets the correction and the df only, and the variance stays the robust one.
 
-*Pieces are corrected one by one.* The fluctuation residual has mean zero given treatment and history, so pieces are uncorrelated at the truth and their variances add.
+*Pieces are corrected one by one.* The fluctuation residual has mean zero given treatment and history, so the pieces of one coefficient vector are uncorrelated at the truth and their variances add.
+The projection residuals of two causes are both functions of the covariates and do correlate (-0.70 on one draw), so a hazard fit has one projection piece for all causes, with R = causes by cells. The blips of two nodes share the outcome residual of the later node: a contrast across nodes takes the smallest `d_e` of its inputs, and the docs say so.
 The corrected curve is the sum, and it keeps the empirical cross products.
 
 *Clusters.* The clustered variance divides cluster g by `1 - s_g`, one minus its centring share. The corrected curve already holds the cluster's whole leverage, so it takes X231's factor
@@ -204,12 +205,18 @@ above: an eigenvalue of `W_g` counts as zero below 1e-10 of the largest eigenval
 - `d_e` against the matrix value on the six designs of `exact.py`: 6.88 against 6.47, 1.37 against 1.32, 4.08 against 3.81, 3.67 against 3.48, 1.60 against 1.50, 1.21 against 1.20. The closed form is up to 7% high where several directions
   decide, which is 0.5% to 2% of width. The docs state it.
 
-**The joint test.** For the q tested coefficients let `Gamma_g` be the q x q block of the working variance of unit g and `G_g = Gamma^(-1/2) Gamma_g Gamma^(-1/2)`. With normal corrected scores the entries of the whitened variance matrix have total variance `sum_g (tr(G_g)^2 + tr(G_g^2))`, and those of a Wishart with `eta` df have `q (q + 1) / eta`. So
+**The joint test.** The statistic `T^2 = b' S^-1 b` of q tested coefficients is read against its own law under the working model. Let `Gamma_g` be the q x q block of the working variance of unit g and `G_g = Gamma^(-1/2) Gamma_g Gamma^(-1/2)`, so `sum G_g = I`. Draw unit totals `u_g ~ N(0, G_g)`, put `t = sum u_g`,
+form the fitted and corrected totals `(I - G_g)^(-1/2) (u_g - G_g t)` and `S`, the sum of their squares. In that law `S` does not depend on `t`, so with `w` uniform on the unit sphere the p-value is
 
-    eta = q (q + 1) / sum_g (tr(G_g)^2 + tr(G_g^2)),
+    P = E[ P(chi2_q > T^2 / (w' S^-1 w)) ],
 
-which is `1 / sum gamma_g^2` at q = 1. It is multiplied by the smallest `d_e / K_e` of the tested terms, the step from a count to a df, which makes it `d_e` at q = 1. When a tested `K_e` rounds below 40, the statistic reads `T^2 (eta - q + 1) / (eta q)` against `F(q, eta - q + 1)`, with the smaller of `eta` and today's df.
-The smallest `d_e` in its place is far too cautious where one thin term is tested beside dense ones: on 4,500 pilot fits of five packed clusters it rejects a true null in 0.8% of fits, `eta` in 5.1%, and today's chi-square in 10.7%.
+the mean of a chi-square tail over the draws of `S` and `w`. It is smooth in `T^2`, has no floor at one over the number of draws, and is `d_e`'s t at q = 1 with equal shares. At q = 1 the test returns the coefficient's own p-value.
+
+- *Draws.* 20,000 with a fixed internal seed, so a result repeats to the bit. Units with `tr(G_g)` below 0.002 enter `S` by their expectation, which leaves at most 500 q units to draw.
+- *When.* A tested coefficient, or the leading eigenvector of `sum_g G_g^2` as a combination of them, has a `K_e` that rounds below 40. Otherwise the test is today's. The p-value reported is never below today's.
+- *Repeats.* The statistic reads the median coefficients and the matrix-rule covariance as today, and the largest of the p-values over the draws' `G`.
+- *Checked* on exact finite designs with 2, 5 and 8 terms, of which 1, 2 or 4 rest on 4, 5 or 9 units ([joint.py](pilot/joint.py), 2,000 draws): it rejects a true null in 4.8% to 5.8% of 20,000 samples at 0.05 and in 0.8% to 1.4% at 0.01.
+- *Rejected.* One Hotelling reference at a matched Wishart df averages one thin term away beside many dense ones: 0.064 at five terms and up to 0.10 with several thin ones (review 2). One at the smallest `d_e` rejects 0.8% in the pilot.
 
 **The label.** The *row count* of an estimate is `K_e` read with rows as units, on clustered fits too. The estimate takes `sparse_arm_plugin` when its row count is below 24 (`ATT_ARM_FLOOR`) with cross-fitting, or rounds below 40 in sample. Its corrected interval is shown and reads `experimental`.
 
@@ -225,7 +232,8 @@ The smallest `d_e` in its place is far too cautious where one thin term is teste
 | new `src/cleverly/inference/_projection_leverage.py` | `ScorePiece(score, pull, residual, covariance, map, rows=None, fold=None)`, holding designs as references where the fit already stores them. `correct(pieces, jacobian, cluster, centring, fixed=None)` returns the corrected curve and the unestimable directions. `DecidingDesign(pieces, jacobian, cluster, names)` has `deciding_df(coefficients)`, `row_count(coefficients)` and `unestimable_share(coefficients)`. Joins an area of `tests/docs_map.py` |
 | `I:4751` `ArmMean`, `I:5612`, `I:5785` | the two coefficient functions keep the first-order curve and return their pieces beside it. `src/cleverly/targets/base.py:645` and `:657` apply `correct` with the context's cluster and centring, so refits, retargets and truncation sweeps take it. The mean the correction adds to a curve joins `score_offset`, so `score_check` still reads the solved equation |
 | `M:1075` `_influence`, `M:1164`, `H:4864`, `B:630` `_read_node` | build the pieces from `SequentialStep`, the walk's final state and inputs (`X` is `MSMTargets.combine` of the score terms of a unit residual at each node and cause, in closed form from `_score_block` and `_path_score_block`) and `_node_design`. The tuner term is passed as an uncorrected curve. `MSMRegimenFit` and `_NodePieces` carry a `DecidingDesign`. The joint piece of the causes is shared by their fits |
-| `src/cleverly/effect_curves.py:2048` | the same for the two calibration coefficients |
+| `src/cleverly/effect_curves.py:2048`, `:2202`, `:2237`, the score assessment | the same pieces for the two calibration coefficients. A new code in `SCORE_REASONS`, "a deciding t", is set for each coefficient whose `K_e` rounds below 40: `score_assessment_support` returns `experimental` for it, and `ScoreAssessment.status` follows. The row-count label and the withholding below three apply, unclustered fits included |
+| `src/cleverly/msm.py:2522` `working_model_means`, and `_repeated_working_model_means` | each level's `phi(a)' beta` is a combination: its own df, withholding and label at that level, on one split as on several. `WorkingModelMeans` holds a df and a status for each level in place of the smallest df and the first coefficient's status. One withheld level leaves the others their intervals |
 | `I:688` `ClusterReference` | already takes `deciding_df`. The call sites `T:9536`, `src/cleverly/longitudinal/estimator.py:5685`, `B:1602` and `effect_curves.py:2240` pass it for projection names |
 | `I:1895` `ParameterEstimate` | new field `deciding_df: float or None`, set on an unclustered projection estimate when it rounds below 39. `effective_df` (`I:2300`) returns the smaller of its value today and this one, with no floor on it. `interval_scale` does not read it for a continuous outcome and gives the plain t for a binary one. `has_t_reference` (`I:1189`) counts it |
 | `I:4536` `median_estimates` | the smallest `deciding_df` of the splits, as for `reference_df` |
@@ -235,13 +243,14 @@ The smallest `d_e` in its place is far too cautious where one thin term is teste
 | `src/cleverly/estimators/base.py:1200`, `B:2384`, `src/cleverly/longitudinal/estimator.py:2782` | pass `reference_of`, X318's callback. Unclustered fits use it too, and set `deciding_df`. A contrast that mixes a projection coefficient with another estimate keeps the smallest df of its inputs. A repeated fit passes `indexed=` to `median_derived`, X318's keyword |
 | `E:1060` `_withheld_projection_status` | a status of `few_deciding_units_plugin` no longer withholds the matrix, the curve or the test for every other coefficient. All other withheld statuses do, as today |
 | `E:2177` `ProjectionDraw`, `E:2189` `ProjectionCurve` | both carry the `DecidingDesign` of their fit. `E:2206` keeps `minimum_reference_df` for the reference of the whole fit only, so a dense point never reads a thin coefficient's t |
-| `effect_curves.py:452` `interval`, `:440` `skew_widened`, `:590` `std_error` | each grid point is a combination: its df is `deciding_df(phi(v))`, and it is withheld (`nan`, with the reason in the frame) below three or above the unestimable share. A point whose `K_e` rounds below 40 reads the t at `min(max(satterthwaite_df, 5), d_e)`, on the skew-widened scale where the curve has it. A repeated fit takes the smallest `d` of the draws at each point |
-| `E:2103` and `effect_curves.py:166`, the joint heterogeneity test | refused when a *tested* coefficient is withheld, and otherwise the Hotelling reference of section 2 when a tested `K_e` rounds below 40. The error for more terms than df says which coefficient sets it |
+| `effect_curves.py:452` `interval`, `:440` `skew_widened`, `:590` `std_error` | each grid point is a combination: its df is `deciding_df(phi(v))`, and it is withheld (`nan`, with the reason in the frame) below three or above the unestimable share. A point whose `K_e` rounds below 40 reads the t at `min(max(satterthwaite_df, 5), d_e)`, on the skew-widened scale where the curve has it. A repeated fit takes the smallest `d` of the draws at each point. A point carries its own support label beside its interval, from its own kind and row count. The curve's one support is combined from its coefficients and its reported points, so a thin point under dense coefficients makes it `experimental`, and a dense point keeps its own label beside a thin coefficient |
+| `E:2103` and `effect_curves.py:166`, the joint heterogeneity test | refused when a *tested* coefficient is withheld, and otherwise the reference of section 2 when a tested `K_e` rounds below 40. The error for more terms than df says which coefficient sets it |
 | bands (`T:5543`, `B:1609`, `src/cleverly/longitudinal/estimator.py:11367`, `effect_curves.py:614`) | the default skips the band when a member reads a deciding df, with `NO_T_REFERENCE_BANDS`, as on clustered fits. An unclustered `band_reference="t"` still gives each member its own t |
 | `S:922` `_ReferenceDesign` | becomes a caller of `DecidingDesign`, so the library holds one sum of `H' Sigma H`. Every SNMM number stays the same to 1e-12 |
 | `src/cleverly/estimators/_memory.py`, `_blip_memory.py`, `_memory_guard.py` | count the pieces kept (references where possible, else `n q` a piece) and the per-unit blocks. A continuous dose reads its node predictions in tiles (`I:5737`) and holds no `(n, R, q)` array: `correct` streams that family over the tiles, and the estimate counts its `R x R` covariance |
 | `src/cleverly/_support.py:4224` | the kind is `wald_t` when the estimate reads a `reference_df` or a `deciding_df` |
 | `src/cleverly/_support_rows.py` | no key is added. `T49.known` gains the kind `wald_t` (section 5) |
+| `tests/studies/evidence/support_dispositions.py:1646`, `tests/studies/support_cases.py:3351` | the cell `rows_binary` joins `T_REFERENCE_CELLS`, so a red cell demotes `wald_t` and not `wald`. The two guard tests of `test_support_dispositions.py` also read rows that hold both kinds. `T49.known` gains a thin case |
 
 `correct` runs only for an estimate whose status supplies inference. No learner is added, read or tracked, so the nuisance standard holds.
 
@@ -267,8 +276,12 @@ The smallest `d_e` in its place is far too cautious where one thin term is teste
 - The thin rows all in one arm: the coefficients that read the empty cell are withheld and the others are not. The share rule on both sides of 0.01.
 - `K_e` just below and above 3 and 40. Labels just below and above 24 cross-fitted and 40 in sample, and the arm-total count binding alone. The support kind on both sides of 40: supported on `T49.known` below it, `experimental` on `T49`, `T49.clustered`, `T50` and an MSM row.
 - The size of the `DRTMLE` corrections `d_q` and `d_g` against the two priced pieces on `T49.drtmle.known`, recorded in the test.
-- `contrast(c1 - c2)`, a curve point and a hand-built linear combination agree in SE, df and interval, on one split, 3 and 11, clustered and not. Using the smallest df of the inputs must fail.
-- The joint test with a thin term reads the Hotelling reference. The dense test is unchanged.
+- `contrast(c1 - c2)`, a curve point and a hand-built linear combination agree in SE, df and interval, on one split, 3 and 11, clustered and not. Using the smallest df of the inputs must fail, apart from a contrast across blip nodes.
+- The joint test, on exact finite designs with normal errors: size at 0.05 and 0.01 with 2, 5 and 8 terms, one and several thin, at 4, 5 and 9 deciding units. The matched Hotelling df and the chi-square must fail. At q = 1 it equals the coefficient's t. The dense test is unchanged, and two calls agree to the bit.
+- A score that is nonzero on 12 rows in a supported configuration, clustered and not: `experimental`, labelled, and withheld below three deciding units.
+- `working_model_means` with a thin arm: its level agrees with `contrast()` and with a hand-built combination on one split and on three, the dense levels keep their reference, and one withheld level leaves the rest.
+- A thin curve point whose coefficients are all dense, and a dense point beside a thin coefficient: the labels of section 3.
+- One event at a fitted value of 0.0001 moves no other coefficient's `d_e` by more than 1%. A contrast across causes reads the joint projection piece: two separate pieces must fail against the dense residual maker.
 - Bands are absent with their reason when a member is thin, present when all are dense, and `band_reference="t"` works unclustered.
 - Zero-weight rows, a constant weight rescale, and a relabelling of clusters or a permutation of rows change nothing. One row in each cluster gives the unclustered curve times `((n - 1)/n)^(1/2) (n/(n - 1))^(1/2)`, that is, the same interval.
 - Every arm, regime, policy and SNMM test passes untouched, apart from the renamed status. Jackknife, replicate and bootstrap variances of a projection are bit for bit today's.
@@ -280,7 +293,7 @@ The smallest `d_e` in its place is far too cautious where one thin term is teste
 Every contrast also varies with a covariate that is *not* a feature of the projection, so the projection residual is not zero at the truth and its piece can fail a gate. Truths are exact, because `W`, `L2` and the thin features are independent; the binary, hazard and log-ratio truths integrate over `W` by quadrature.
 Outcome learners are unpenalized regressions on exactly the terms of the law, a study class beside those of `hazard_msm_law.py`. Five folds and one split; the hazard cells fit in sample, as the supported rows `G60` do.
 
-- *Point*: `Y = 0.5 W + A (0.8 + 0.6 V + 1.2 W + 0.3 X) + 0.5 V + N(0, 1)`, plus a cluster effect of SD 0.5 in the clustered cells. The difference projection has the features V and X. The binary law is `0.4 W + A (0.3 + 0.3 V + 0.6 W) - 0.2` on the logit scale, with no cluster effect, and its projections have the feature V.
+- *Point*: `Y = 0.5 W + A (0.8 + 0.6 V + 1.2 W + 0.3 X) + 0.5 V + N(0, 1)`, plus a cluster effect of SD 0.5 in the clustered cells. The difference projection has the features V and X. In `packed_joint` it also has a second thin feature with the coefficient 0.6 and three indicators of a balanced factor with no effect. The binary law is `0.4 W + A (0.3 + 0.3 V + 0.6 W) - 0.2` on the logit scale, with no cluster effect, and its projections have the feature V.
 - *Longitudinal*: two nodes, `L2 = 0.5 W + 0.4 A1 + N(0, 1)`, `Y = 0.5 W + 0.5 L2 + A1 (0.7 + 0.5 V + 0.8 W) + A2 (0.6 + 0.5 R + 0.8 L2) + N(0, 1)`, plus a cluster effect of SD 0.5 in the clustered cells. `V` is baseline and `R` is measured before `A2`. The MSM is on duration, V and their product over the regimens 00, 10 and 11. The blips have the feature V at node 1
   and R at node 2, so the node-1 blip exercises a later node's piece and its map.
 - *Survival*: a held treatment, four visits, logit hazard `-1.6 + 0.1 t + 0.5 W - 0.4 A + 0.5 A W`, and the same for each of two causes. The working model is logit in 1, a, t, V and a V over arms and visits.
@@ -296,6 +309,7 @@ Outcome learners are unpenalized regressions on exactly the terms of the law, a 
 | `rows_blip` | `BlipProjection` | rows | 40 a feature | V at node 1, R at node 2 | 60,000 |
 | `blip_censored` | the same with 15% informative censoring at node 1, a fitted retention `GLM` | rows | 48 a feature | V, R | 60,000 |
 | `packed` | difference | 200 clusters of 10 | 44, in five clusters (10, 10, 9, 8, 7) | V, the curve at V = 1 and X = 0.3, the joint test | 60,000 |
+| `packed_joint` | difference, with a second thin feature and a four-level factor as further features | the same | 44 as above, a thin feature | the joint test of the six terms | 60,000 |
 | `packed_weighted` | difference, lognormal weights with log SD 0.5 | the same | 80, in eight whole clusters | V | 60,000 |
 | `packed_ratio` | log-ratio projection, binary | the same | 60, in six whole clusters | V | 60,000 |
 | `packed_msm` | MSM on A, V and A V | the same | 44 as above | V, A V | 60,000 |
@@ -316,7 +330,7 @@ The projection piece holds this share of the working variance of the thin coeffi
 | gate | rule |
 | --- | --- |
 | thin coverage | the exact 99% interval lies in [0.94, 0.97]. `packed_ratio`: its lower end is at or above 0.94, and its upper end is reported |
-| joint test | the exact 99% interval of the rejection rate of the true coefficients at 0.05 lies in [0.03, 0.07] |
+| joint test | the exact 99% interval of the rejection rate of the true coefficients at 0.05 lies in [0.03, 0.06], the mirror of the thin coverage gate. The rate at 0.01 is reported |
 | dense coverage | the exact 99% interval lies in [0.935, 0.965] |
 | SE ratio, every gated coefficient and curve point | the 99% bootstrap interval of root-mean-square SE over SD lies in [0.93, 1.07] |
 | control | on the same fits today's interval fails the thin coverage gate, with its interval wholly below 0.95: every `packed*` cell |
@@ -356,7 +370,7 @@ designs, which no coverage gate can see. The exact test of section 4 separates t
 | `packed_blip` | V, node 1 | 3000 | 0.840, 0.874 | 0.954, 1.032 | 3.9 |
 | `packed_blip` | R, node 2 | 3000 | 0.843, 0.894 | 0.950, 1.033 | 4.1 |
 
-The joint test rejects in 5.3% of 4,500 fits of `rows_difference` and 5.1% of `packed`. `blip_censored` was not piloted, because the prototype holds no pre-node stage. The dense coefficients move by at most 0.2% in width. The pilot's second cause was rarer than the study's: 11 of its 1,510 fits had a near-separated a V, which put its SE ratio at 0.835, so the study gives both causes the same rate.
+The joint test rejects in 4.7% of 3,000 fits of `packed` (two terms), 4.8% of 3,800 of `packed_joint` (six) and 5.1% of 3,000 of `rows_difference`, where today's chi-square rejects 10.3%, 13.5% and 5.7%. At 0.01 it rejects 1.2%, 1.1% and 0.8%. `blip_censored` was not piloted, because the prototype holds no pre-node stage. The dense coefficients move by at most 0.2% in width. The pilot's second cause was rarer than the study's: 11 of its 1,510 fits had a near-separated a V, which put its SE ratio at 0.835, so the study gives both causes the same rate.
 
 **Size.** Pass probability of one gate, from the binomial ([passp.py](pilot/passp.py)):
 
@@ -365,7 +379,7 @@ The joint test rejects in 5.3% of 4,500 fits of `rows_difference` and 5.1% of `p
 | thin, 60,000 fits | 0.705 | 0.946 | 0.996 | above 0.9999 | above 0.9999 | 0.9999 |
 | dense, 20,000 fits | 0.984 | 0.997 | 0.9996 | above 0.9999 | above 0.9999 to 0.955, 0.873 at 0.960 | - |
 
-The 27 coverage gates miss with a sum of 0.10 if every true coverage is 0.945. The joint gate passes above 0.99 for true rates from 0.035 to 0.06. A control needs a failed gate and an interval wholly below 0.95: 0.995 at a true coverage of 0.94, 0.70 at 0.942 and 0.30 at 0.943. Every control reads 0.835 to 0.897 in the pilot, where both hold with probability above 0.9999. A pilot reading of 3,000 fits has a standard error of 0.004, so it cannot size a gate near 0.945: with that error in them the misses predicted from the pilot sum to 1.4 at 60,000 fits, the worst being `packed_msm` V (0.79 to pass), `rows_blip` V (0.84) and `rows_ltmle` duration V (0.87). So
+The 27 coverage gates miss with a sum of 0.10 if every true coverage is 0.945. The joint gate passes above 0.99 for true rates from 0.033 to 0.055, and with probability below 0.0001 at the 0.064 that a matched Hotelling df gives at five terms. A control needs a failed gate and an interval wholly below 0.95: 0.995 at a true coverage of 0.94, 0.70 at 0.942 and 0.30 at 0.943. Every control reads 0.835 to 0.897 in the pilot, where both hold with probability above 0.9999. A pilot reading of 3,000 fits has a standard error of 0.004, so it cannot size a gate near 0.945: with that error in them the misses predicted from the pilot sum to 1.4 at 60,000 fits, the worst being `packed_msm` V (0.79 to pass), `rows_blip` V (0.84) and `rows_ltmle` duration V (0.87). So
 before the declaration a sizing pilot on the implemented code runs 20,000 kept fits a gated cell on its own seed. The predictive misses of all gates, with the pilot's own error in them, must sum to at most 0.10. If not, a size grows to at most 200,000. A size may change, never a law, a gate or
 the rule. A cell whose reading itself fails its gate stops the row for a diagnosis. The design test recomputes every figure, the SE-ratio gates included.
 
@@ -380,18 +394,18 @@ the rule. A cell whose reading itself fails its gate stops the row for a diagnos
 | coverage low, SE ratio green | the df: several directions, or the skew of a binary outcome in `rows_binary` and `packed_ratio` |
 | `blip_censored` only | the pre-node approximation of section 2. Those coefficients then take the label at every count below 40, and the docs say so |
 | `rows_hazard` or `rows_competing` only | the walk's piece: its covariate, or the covariance of the causes |
-| the joint test only | `eta` of section 2 |
+| the joint test only | the reference of section 2: `Gamma_g`, or skew that the normal draws do not hold |
 | `packed_ltmle` only | empty regimen cells. Read `regimen_gap` |
 | a dense width | the correction reaches coefficients that do not rest on the thin rows |
 | a control passes | the study cannot see the defect, and the row stops |
 
-**Cost.** 840,000 thin fits, 180,000 dense and 170,000 reported. In CPU-seconds a point fit takes 0.05, an iterated-mean or blip fit 0.07 to 0.09, a hazard fit 0.44 and one with two causes 0.78. That is about 45 CPU-hours, of which the two hazard cells take 21: 12 hours on one 4-core cloud runner, or less with the cells split over several. Results go to cleverly-tmle
+**Cost.** 900,000 thin fits, 180,000 dense and 170,000 reported. In CPU-seconds a point fit takes 0.05, an iterated-mean or blip fit 0.07 to 0.09, a hazard fit 0.44 and one with two causes 0.78. That is about 47 CPU-hours, with the joint reference at 0.1 CPU-seconds in the three cells that read it, of which the two hazard cells take 21: 12 hours on one 4-core cloud runner, or less with the cells split over several. Results go to cleverly-tmle
 `claude/x319-projection-thin`, checkpoints to plans `claude/x319-projection-thin-ckpt`.
 
 **What it licenses.** An estimate that reads a deciding t now has the kind `wald_t` (section 3). No projection, MSM or blip row holds that kind today, so without a new license every estimate with `K_e` below 40 reads `experimental`, on every row: `T49`, `T50` and their suffixed rows, `T49.clustered` and `G34.clustered` among them,
-`G19`, `G20`, `G24.msm`, `G34.msm`, `G44.law_m`, `G46.tmle.binary_k5_msm`, `G60.survival`, `G60.competing`, `G62.msm`, `T39.blip` and `G66.*`. Many read `supported` today, on intervals that no study measured at such counts. That is a loss of a label and not of an interval, and the docs state it.
+the point MSM rows `T16.logit_binary`, `T16.dose_logit`, `T16.dose_identity`, `T17` and `T18`, `G19`, `G20`, `G24.msm`, `G34.msm`, `G44.law_m`, `G46.tmle.binary_k5_msm`, `G60.survival`, `G60.competing`, `G62.msm` and `G66.*`. The design test generates the list from the registry by family. Many read `supported` today, on intervals that no study measured at such counts. That is a loss of a label and not of an interval, and the docs state it.
 
-- `T49.known` gains `wald_t`, from `rows_binary`: the same key (a declared mechanism, cross-fitted, a binary outcome, rows). Its limits state 30 thin rows of 2,000, with a median row count of 26, just above the label floor of 24.
+- `T49.known` gains `wald_t`, from `rows_binary`: the same key (a declared mechanism, cross-fitted, a binary outcome, rows). Its limits state 30 thin rows of 2,000 and that the license rests on row counts of 24 to 28. In a check of 1,400 fits 4.4% had a count under 24 and read `experimental`: they cover 0.754, the others 0.949. The gate reads all fits, and the page reports both groups.
 - No other row gains it. The other cells differ from the supported keys in outcome, mechanism or splitting, or are clustered on one design. They are the evidence for the rule and the docs' text, and the row's report lists which key each would need.
 - Estimates at `K_e` of 40 or more keep `wald` and their label.
 
@@ -402,12 +416,13 @@ others stand, with a row in `recorded-before.md`. The few-cluster cells (8 to 39
 
 ## 6. Plots and assessment
 
-No estimator, engine, target, option, estimand, support-key value or `KINDS` entry is added. One status is renamed. New private classes: `ScorePiece`, `DecidingDesign`. New field: `ParameterEstimate.deciding_df`.
+No estimator, engine, target, option, estimand, support-key value or `KINDS` entry is added. One status is renamed, one row gains a kind, and `SCORE_REASONS` gains a code. New private classes: `ScorePiece`, `DecidingDesign`. New field: `ParameterEstimate.deciding_df`.
 
 | operation | answer |
 | --- | --- |
 | estimate and coefficient plots | unchanged code: they draw `ci`. A withheld coefficient draws as a point, as `test_plotting_result_matrix.py` holds for other withheld statuses, with a thin projection fit added |
 | effect-curve plot, pointwise and band | supported: the pointwise interval takes each point's df, and the band is left out with its reason when a grid point is thin. New tests |
+| working-model curve plot (`plotting/_curves.py:1921`) | supported: it draws `working_model_means`, so each level has its own df, and a withheld level draws as a point. New test |
 | influence-curve diagnostic plot | supported: it draws the corrected curve, as for the SNMM |
 | joint heterogeneity test, score assessment, sieve and out-of-fold curve checks | the first two change as section 3 says. The curve checks read the point estimate and are unchanged |
 | score check, truncation sweep, `diagnostics()` | supported: the offset keeps the solved equation, and a sweep recomputes the pieces. Tests in section 4 |
@@ -421,7 +436,7 @@ No estimator, engine, target, option, estimand, support-key value or `KINDS` ent
 - `docs/technical-reference/inference.md`: a new section "Leverage of a projection coefficient" with the pieces, the correction, its exactness, the df, the withholding and the seven limits. "Clusters" and "Arm leverage correction" point to it.
 - `conditional-effects.md`, `msm-projections.md`, `blip-projections.md`, `longitudinal-tmle.md`: a short "Thin features" paragraph each, and what to do: merge levels, drop the feature, or cross-fit. `structural-dynamic-effects.md`: the renamed status, and that its correction is the equal-weight case.
 - `scope-and-refusals.md`, the status table, the glossary, and docstrings of `EffectModification`, `MSM`, `BlipProjection`, `ConditionalEffectCurve` and `ParameterEstimate`.
-- `docs/architecture-invariants.md` (the median and band rules), `docs/user-guide/` (`conditional-effects.md`, `results-assessment.md`, `run-time-and-memory.md`, `longitudinal-plans.md`), `dr-tmle/supported-estimands.md`, `dose-response.md`, `method-evidence/hazard-msm.md`, `method-evidence/score-assessment.md`, and `docs/technical-reference/evidence.md` for the kind `wald_t`.
+- `docs/architecture-invariants.md` (the median and band rules), `docs/user-guide/` (`conditional-effects.md`, `results-assessment.md`, `run-time-and-memory.md`, `longitudinal-plans.md`), `dr-tmle/supported-estimands.md`, `dose-response.md`, `method-evidence/hazard-msm.md`, `method-evidence/score-assessment.md`, and `docs/technical-reference/evidence.md` for the kind `wald_t`, and the page (`docs/api/estimands.md`) and docstring of `working_model_means`.
 - The renamed status in `tests/unit/test_inference_status_registry.py` and `test_structural_deciding_clusters.py`. No committed artifact holds the old name.
 - `docs/roadmap.md`: F28 (estimates that fewer than three rows or clusters decide) and F44 (the floors now also read projection coefficients).
 - A method-evidence page for the study, the validation grid, the evidence index, `recorded-before.md` and release notes.

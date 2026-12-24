@@ -58,8 +58,8 @@ def finish(pieces, Ji, n, cluster, extra=()):
         a, b, V, z = correct(U, D, r, S, code, G); K = Ji @ M; plain = plain + a @ K.T; new = new + b @ K.T; alt = alt + z @ K.T; done.append((K, V))
     if len(extra):
         L = np.vstack([np.eye(Ji.shape[0]), np.atleast_2d(extra)]); plain, new, alt = plain @ L.T, new @ L.T, alt @ L.T; done = [(L @ K, V) for K, V in done]; CAP['cov'] = new.T @ new/n**2
-        Gm = sum(np.einsum('ap,gpq,bq->gab', K[1:3], V, K[1:3]) for K, V in done); Oi = np.linalg.inv(np.linalg.cholesky(Gm.sum(0))); Gm = Oi @ Gm @ Oi.T  # tested terms, whitened
-        tr = np.trace(Gm, axis1=1, axis2=2); CAP['eta'] = 6/np.sum(tr**2+np.einsum('gab,gab->g', Gm, Gm))
+        import joint
+        p = Ji.shape[0]; Gm = sum(np.einsum('ap,gpq,bq->gab', K[1:p], V, K[1:p]) for K, V in done); Oi = np.linalg.inv(np.linalg.cholesky(Gm.sum(0))); CAP['G'] = Oi @ Gm @ Oi.T
     out = []
     for j in range(plain.shape[1]):
         g = sum(np.einsum("p,gpq,q->g", K[j], V, K[j]) for K, V in done)
@@ -81,7 +81,7 @@ def rule(cluster=None, extra=()):
     v = c["q"]*(1-c["q"]); v = v/v.mean(); r1 = c["res"][:, None]; s = c["s"]
     on = np.abs(c["H"]).sum(1) > 0
     sd = np.sqrt(np.clip(c["q"]*(1-c["q"]), 1e-12, None))[:, None] if c["binary"] else np.ones((n, 1))
-    S1 = spread(pooled(r1/sd, on[:, None], w), sd)
+    S1 = spread(np.ones((1, 1)) if c['binary'] else pooled(r1/sd, on[:, None], w), sd)  # a binary outcome's variance has no free scale
     return finish([((w[:, None]*c["H"])[:, None, :], (v[:, None]*c["H"])[:, None, :], r1, S1, I),
         (w[:, None, None]*c["U2"], c["D2"], s, pooled(s, np.ones(s.shape, bool), w), I)], np.linalg.inv(c["J"]), n, cluster, extra)
 # ---- longitudinal
