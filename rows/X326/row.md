@@ -16,3 +16,4 @@ next: Land Part A of [plan.md](plan.md) rev 5 in its own cleverly-tmle PR. Then 
 - 2026-12-24: plan review 3 (0 blockers, 1 major, 5 smaller, all adopted); plan rev 4.
 - 2026-12-24: plan review 4: implement (2 nits, fixed in rev 5). The plan phase is done.
 - 2026-12-24: claimed for the implementation of Part A.
+- 2026-12-24: X326 #1310 (`claude/project-thread-r5yci1` @ e9bc7c70f880) before X314 (`codex/x314-predictive` @ fc4b3f216c0) on inference.md, recorded-before.md and tests/tiers.py. X314 takes the earlier merge and preserves X326 entries.
