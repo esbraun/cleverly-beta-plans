@@ -35,3 +35,7 @@ to the current X325 verification log in plans through the operator, never raw lo
 Resume only unfinished checks from verified checkpoints after a restart.
 No code changes, threshold edits or reruns to change outcomes. The operator
 deletes only this run's VM once outputs are safe and verifies disk removal.
+
+## Results at aa493a50c859 against b10cc1be853
+
+- Verified the exact clean LF checkout on x325-checks-a. Locked Python 3.13 dev and docs setup passed. The only new unit file against X321 main is test_omitted_variable_fold_limits.py.
