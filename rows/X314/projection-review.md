@@ -16,3 +16,11 @@ Reviewed library `e8935ffeb594..0dafdaecabe2dc6bfa5e21c9693a8d80cdb9e270` agains
 ## Finding
 
 **P1, minor.** `tests/studies/drtmle_sparse_support_predictive.py:582–659` and `tests/unit/test_drtmle_sparse_predictive.py:468`. Tests enter through `search` or lower helpers. A change to the raw digest check, summary block selection, diagnostics transfer or exclusive output mode could pass all of them. Add a small synthetic CLI round trip using a temporary summary with distinct original, fresh and pooled D/W values. Stub the costly search while asserting the selected inputs. Check the digest and flags in the written JSON, refusal on a wrong digest and preservation of an existing output.
+
+## Remediation
+
+| Finding | Fix |
+| --- | --- |
+| P1 | Library fc4b3f216c0 adds a synthetic CLI round trip with the search stubbed, including refusal on digest mismatch, fresh selection, diagnostic flags and overwrite protection. Static checks passed. Runtime pending on GCP. |
+
+Separate prerequisite 05a2a45c604 compares D and Dprimary and the original reporting scale against the performance routine.
