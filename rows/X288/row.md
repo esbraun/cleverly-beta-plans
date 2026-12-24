@@ -18,3 +18,4 @@ next: Regenerate schedules-and-intensity on GCP and verify all three fixes, then
 - 2026-12-23 Record X288 green targeted checks and library PR 1296. Library `codex/x288-family` @ 55c38b040a5.
 - 2026-12-23 Review X288 design width summary correction. Library `codex/x288-family` @ 55c38b040a5.
 - 2026-12-23 Track all X288 CI findings and recovery checks. Library `codex/x288-family` @ 55c38b040a5.
+- 2026-12-23: X301 and X288 (`codex/x288-remediation` @ 9ef5743a59b) touch separate sections of _support.py and inference.md. First ready lands first. X301 will take earlier merges before opening its PR and handle any conflict on its side. No hold requested.
