@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review of plan rev 8 at `codex/x314-route-plan` @ 856e2937212a with [frozen acceptance](frozen-acceptance.md).
+status: waiting for independent review of plan rev 9 at `codex/x314-route-reviews` @ bfadaa06f411 with [frozen acceptance](frozen-acceptance.md).
 hold: no launched run, the three traces included, and no cleverly-tmle merge until the bound-active targeting fix is chosen and the amended plan reviewed, see [the second review](independent-plan-review-2.md) and [the traces](frozen-traces.md)
 owner: Codex X314
-next: Review [rev 8](plan.md), [shared routes](route-audit.md), [prior responses](independent-plan-review-2.md) and unchanged frozen checks. No launch under hold.
+next: Review [rev 9](plan.md), [shared routes](route-audit.md), [prior responses](independent-plan-review-2.md) and unchanged frozen checks. No launch under hold.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: Review [rev 8](plan.md), [shared routes](route-audit.md), [prior responses
 - 2026-12-24: [Entry repeat](entry-review-2.md) clean. [Replay](replay-review.md) and [refusal](refusal-review.md) remedies on `codex/x314-treatment` @ 1ec466eee88. No launch.
 - 2026-12-24: [Shared route blockers](route-audit.md) require a separate repair plan. [Downstream checks](progress.md) passed through `codex/x314-treatment` @ 066b8519f64. Frozen proposal unchanged. No launch or merge.
 - 2026-12-24: [Rev 8](plan.md) on `codex/x314-route-plan` @ 856e2937212a answers [shared audit](route-audit.md). [Replay](replay-review-2.md) and [refusal](refusal-review-2.md) repeats clean. Library `codex/x314-treatment` @ 066b8519f64. Independent review requested. No launch.
+- 2026-12-24: [Rev 9](plan.md) on `codex/x314-route-reviews` @ bfadaa06f411 addresses projection and learner rollback. [B1](missing-review-8.md) clean, starting implementation on `codex/x314-treatment` @ 35739201f69. Hold unchanged.

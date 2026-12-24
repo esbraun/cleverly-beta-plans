@@ -1,5 +1,5 @@
 # X314 outcome failures on shared routes
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 [B2](route-audit.md#b2-an-exhausted-outcome-solve-can-disappear-in-the-next-round)
 at library `066b8519f64`. Paths below start in `src/cleverly/` unless specified.
@@ -78,7 +78,7 @@ estimator name, presence of a treatment policy or warning settings.
    design from its beta and no stitching or pooled reprojection of a
    failed fold (`estimators/tmle.py:10586–10653`). Keep successful restarts
    from the initial regression, including supported stratified and direct
-   effect paths. Scope these checks locally to these loops.
+   effect paths. Require the [coefficient checks](#coupled-log-ratio-coefficients) through reporting.
 
 For 4–5 propagate the structured targeting exception before point construction.
 Use `targeting_unsafe` on its record and name the method, failed component
@@ -90,6 +90,45 @@ and dependent aggregates. Preserve unrelated groups, stronger restrictions
 and all reasons. Save and replay the failure. Neither a score check, a
 resample, a sensitivity reader nor a post-fit reconstruction may turn a
 rejected update into a usable fit. Retain failed sweep rows with reasons.
+
+## Coupled log-ratio coefficients
+
+Only for item 5, carry the coupled dispatch explicitly into the reporting
+reader (`targets/base.py:644–655`). Keep single-solve diagnostics, closed-form
+differences, ordinary working models and existing domain refusals unchanged.
+
+Check the full `ProjectionFit` before extracting beta. Require convergence,
+finite coefficients and a finite nonnegative relative score meeting the
+existing returned criterion (≤ 1e−10, `effect_modification.py:784–824`).
+Require a finite square Jacobian of the coefficient dimension and successful
+nonsingular factorization with finite factors. Preserve the Newton search
+and its internal trial rules. A small outer shift cannot certify the inner
+coefficient equation.
+
+* Check initial and updated fits separately in every stratum and fold
+  before stacking, building columns or testing shifts
+  (`estimators/targeting.py:979–1036`). Check the projection of the stitched
+  predictions in `reported_beta` (879–892, `estimators/tmle.py:10637`).
+* Independently check each final projection at the actual reporting rows
+  and weights (`inference/influence.py:5938–5986`), even after successful
+  stitching. Reuse the checked LU factors for the curve and verify each
+  block solve's return code and finiteness before publishing any coefficient
+  or curve. Apply item 5's structured exception and dependent-output rules
+  at every boundary. Record projection stage, iterations, score, verdict,
+  coefficient and factorization or solve failure as available. A reporting
+  failure invalidates the dependent report even with a clean iteration trace.
+
+Use a pooled complete binary intercept log-ratio control
+(`tests/unit/test_effect_modification_exact.py:285–286`), balanced arms,
+both labels equally frequent per arm and .5 starting means. With all
+outcomes solving successfully, wrap the real projection at one boundary at
+a time, returning `replace(fit, converged=False, score=1e-3)` with the same
+beta and nonsingular Jacobian. Include stratified and folded variants,
+a stitched-only failure and a final-reader-only failure. Assert no further
+dependent call, false zero-shift success, point or inference. Separately
+inject invalid scores, coefficients, singular factors and failed curve
+solves. Pin successful beta, curve and eligibility and include success and
+reporting-only failure in the paired registration review below.
 
 ## Terminal diagnostics and verification
 
