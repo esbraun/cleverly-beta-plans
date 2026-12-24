@@ -17,3 +17,12 @@ Reviewed library `b8da26d12e79..5680410cf9d` against X316 rev 2 at `2d3e1d1bfac1
 2. **Major** — `tests/unit/test_curve_levels_support.py:77–116,146–160`. The numerical pins cover whole-node counts. Plan-specific checks mostly constrain cardinality, ordering or recompute probabilities from the same minima. In separate in-memory mutations, changing the rule to `arm == 1 - W1` and omitting cumulative retention from the weight denominator each passed all eight deterministic support cases. An incorrect plan or effective size can therefore inform the §5.2 sparse-cell assessment. Pin independent expectations for each plan and visit including retained and event masses, minima, and effective size. Scale these to both splits and verify empty probabilities against the independent masses. Require both mutations to fail.
 
 No fits, study draws or simulations were run. The reported 51 passing checks are the implementer's baseline.
+
+## Remediation for fresh review
+
+| Finding | Library pin and change | Deterministic verification |
+| --- | --- | --- |
+| 1. Complete fitted plans | `3c1353f0066`, `tests/studies/curve_levels.py:233–239`, `tests/unit/test_curve_levels_design.py:102–174`. Extraction compares the complete map of level names to resolved descriptors, visits and cause positions before reading the scored subset. Both G17 fixtures supply all nine levels and return only the three arm1 levels. | `python -m pytest -q tests/unit/test_curve_levels_design.py -x --tb=short` passed 51 tests. Each design rejected deletion, an extra alias and descriptor substitution for every fitted coordinate, including G17 arm2. |
+| 2. Plan support | `09422328d69`, `tests/unit/test_curve_levels_support.py:43–153,242–254,288,309–326`. Independent full-path products give the per-2,000 pins for 28 plan visits. Each split scales retained and event totals and minima and the effective size. Separate minima for retained rows, events and survivors give three marginal empty probabilities. | `python -m pytest -q tests/unit/test_curve_levels_support.py --tb=short` passed 10 tests. Both S3 visit-three mutants failed the numerical pins. Reversing the rule changed the retained mass. Removing cumulative retention from the denominator changed only the effective size. The unmodified calculation passed. |
+
+Ruff formatting and lint passed on the three edited files. Tests used the library worktree virtual environment. No live fits, draws, simulations or support changes. Independent repeat review pending.
