@@ -29,7 +29,7 @@ counted as a miss would hide over-coverage there.
 **Found while implementing.** Case-control fits refuse repeats and two-phase fits refuse clusters, so those plan items cannot be reached. The former rule, rebuilt in the study as a control, gives the interval of b19edeba bit for bit on 120 fits.
 A post-fit ratio after repeated splits now equals the fitted one, so it reads `supported` where the study scored the ratio.
 
-**Open decisions.** One for Eric: may a descriptive label on 3% to 6% of the by-cluster fits of `ct_equal100` replace the 0.99 label bar, which closes the 0.2.12 exception (plan section 9, question 1)? Only the declaration of 5.2 needs the answer.
+**Open decisions.** One card is open for Eric: accept the declared red of `clustered-arm-reference` (the `site24` ATT, a gated study) as a named exception owned by F44? On a yes, add the `ACCEPTED_BY_EXCEPTION` entry and its date in `test_red_cell_ledger.py`; until then the ledger tests are red there. He accepted the sparse-arm label on 2026-12-24 05:25Z (plan section 9, question 1), which closes the 0.2.12 exception once the revision registers.
 Questions 2 and 3 are settled as recommended, unless Eric says otherwise.
 
 **Probes of plan 5.3** (200 replicates, former rule against new; [study/probe.py](study/probe.py), [study/compare.py](study/compare.py), [study/forecast.py](study/forecast.py)).
@@ -41,9 +41,12 @@ Questions 2 and 3 are settled as recommended, unless Eric says otherwise.
 | `clustered-in-sample-tmle` | 90 of 135 cells move, no verdict turns: stands |
 | `in-sample-design-width` | 27 cells move. The forecast red `names_width/whole_60` is false: its `covered` is an indicator of the reason text. Stands |
 | `clustered-site-composition` | two new reds forecast, `in_sample-ey1` and `stacked-ey1` of `rare_equal__j26__reported_interval` (0.909 and 0.910 to 0.903): rerun, "invalidated". X238 owns that law |
-| `few-cluster-arm-means`, `replicate-weight-tmle`, `refuter-sampled`, `few-cluster-adaptive-learners` | running |
+| `replicate-weight-tmle` (60 replicates) | no cell moves: stands |
+| `few-cluster-arm-means`, `refuter-sampled`, `few-cluster-adaptive-learners` | running |
 
-**Revision X313 of `sparse-arm-support`** (plan 5.2). Declared ([sas/declaration.md](sas/declaration.md)), two design reviews passed, brief written ([sas/brief.md](sas/brief.md)). `run` is blocked by `PENDING` until Eric answers question 1. On a yes:
-clear `PENDING`, commit, pin `RUN` in the brief, ask for the runner. On a no, the declaration says what changes. The two tests of the committed record in `test_sparse_arm_support.py` stay red until the rerun is registered.
+**Revision X313 of `sparse-arm-support`** (plan 5.2). Declared ([sas/declaration.md](sas/declaration.md)), two design reviews passed. Eric said yes, `PENDING` is empty, and [sas/brief.md](sas/brief.md) pins `RUN` at `23796e78e4b`. The runner is requested.
+The two tests of the committed record in `test_sparse_arm_support.py` stay red until the rerun is registered.
 
-**Next step.** Register `clustered-arm-reference` with its evidence page. Finish the four probes. Take in the reruns of 5.3 as they land.
+`clustered-arm-reference` is registered at `23796e78e4b`: page, grid, roadmap owner `X313-one-cluster-arm`, support dispositions, screens and clause bindings.
+
+**Next step.** Finish the last probes. Take in the reruns of 5.2 and 5.3 as they land. Then the docs-impact pass, `nox -s docs`, the implementation review and the PR.
