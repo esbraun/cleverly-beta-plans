@@ -2,12 +2,11 @@
 
 ## Current state
 
-- State: plan not started.
-- Branches: none.
-- Open PRs: none.
-- Running jobs: none.
-- Open decisions: none.
-- Next step: write the plan.
+- State: Plan ready for independent review
+- Plan on `codex/x317-plan` @ afa7e76b9784 maps direct evidence only. Library `codex/x317-targets` @ b8da26d12e79 unchanged. Merge order in #2379.
+- Open decisions: none. Only a directly gated statistic qualifies.
+- Running jobs: no studies.
+- Next step: Review the mapping and qualification paths against the committed checks.
 
 ## The question
 
@@ -28,3 +27,4 @@ regimen mean and contrast of such a fit takes its label from the configuration a
 One dated entry per step, newest last.
 
 - 2026-12-23: row opened.
+- 2026-12-24: Plan on `codex/x317-plan` @ afa7e76b9784 maps direct evidence only. Library `codex/x317-targets` @ b8da26d12e79 unchanged. Merge order in #2379.
