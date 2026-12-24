@@ -23,3 +23,9 @@ Reviewed plans commit `7ab321dda144cf41b549b42ea400abdd79dfa5cf`, unchanged at p
 ## Findings
 
 1. **Minor. Pin the wrapped categorical boundary.** Plan §3 specifically withholds for wrapped indicators. Section 4 names bare saturation and zero-size checks separately. The existing saturation test in tests/unit/test_riesz_direct.py:1097–1103 exercises bare bases only. A special case that unwraps an indicator tensor for classification could pass those checks while restoring inference to a schedule that can select Constant. During implementation, reuse the bare saturated tensor inside a scheduled Sieve selecting zero and then a positive size. Assert fixed kind and declared_sieve provenance at both sizes, the corresponding constant and whole members, and saturated kind for the bare control. This needs no design change.
+
+## Remediation
+
+| Finding | Decision | Implementation requirement |
+| --- | --- | --- |
+| 1 | Adopted | Section 4 tests will compare the bare saturated tensor to its scheduled wrapper at zero and positive sizes, including kind, key and actual member. |

@@ -16,3 +16,4 @@ next: Run of clustered-arm-reference (plan 5.1), reviewed and queued, then 5.2 a
 - 2026-12-23: Claimed for the implementation phase.
 - 2026-12-24: The rule is implemented and reviewed on `claude/project-thread-751ciw`. The study of plan 5.1 is sized, passed two design reviews and is queued.
 - 2026-12-23 X299 and X313 share estimators/base.py in separate methods. Target X299 first while X313 studies run. The later branch takes the first merge before opening its PR and verifies both edits.
+- 2026-12-23: X301 and X313 (`claude/project-thread-751ciw` @ 4a5c1f63a4a) touch separate sections of _inference_status.py and inference.md. First ready lands first. X301 will take earlier merges before opening its PR and handle any conflict on its side. No hold requested.
