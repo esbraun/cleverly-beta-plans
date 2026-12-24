@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: Declare the measured targets of the structural nested mean rows
-status: Runner waiting for GCP capacity, no launch
+status: Runner monitoring GCP slots after X321 merge
 owner: Codex X317
-next: Runner to recheck ownership, overlap, preview and live capacity when a slot opens.
+next: Execute tutorial-run.md on the superseding commit after the live capacity and ownership checks.
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: Runner to recheck ownership, overlap, preview and live capacity when a slo
 - 2026-12-24: Ready to execute `codex/x317-targets` @ 3562ff265eb54c9348c8a4b3d527fc723dae090c, superseding d12d00c83ad after merging X237 #1303 at 92073d3da04. Preserved width limits and local targets. 144 targeted checks and docs impact passed. No VM launched.
 - 2026-12-24: `codex/x317-targets` @ 3562ff265eb54c9348c8a4b3d527fc723dae090c remains ready. X321 #1307 at 3e210da1897 also touches _support_rows.py. First ready lands first, X317 takes earlier merges before PR. Two running VMs at handoff, no launch yet.
 - 2026-12-24: All three slots were occupied at the final prelaunch check. No launch or charge. `codex/x317-targets` @ 3562ff265eb remains pinned for tutorial-run.md.
+- 2026-12-24: Ready to execute `codex/x317-targets` @ 6e54ac279c78006c728224a9d65d179e45989fd9 after X321 #1307 b10cc1be853. Only shared change adds sensitivity entries in EXEMPT_STUDIES, preserved unchanged. No launch yet.
