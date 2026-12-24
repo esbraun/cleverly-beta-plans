@@ -4,7 +4,7 @@ priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
 status: S3, implementation phase, on X318's branch until X318 merges; owns the 0.2.12 exception and the held rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Run of clustered-arm-reference (plan 5.1), reviewed and queued, then 5.2 and 5.3.
+next: Register clustered-arm-reference (passed as declared); reruns of 5.3 requested; 5.2 waits on Eric's answer.
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: Run of clustered-arm-reference (plan 5.1), reviewed and queued, then 5.2 a
 - 2026-12-23: X301 and X313 (`claude/project-thread-751ciw` @ 4a5c1f63a4a) touch separate sections of _inference_status.py and inference.md. First ready lands first. X301 will take earlier merges before opening its PR and handle any conflict on its side. No hold requested.
 - 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
 - 2026-12-23: The same first-ready order covers tests/unit/test_method_evidence.py. X210 adds a survival check near the joint controls, separate from X318 #1300 (`claude/project-thread-hp3eyb` @ 0c2d8b794b6), X313 and X237. X210 takes earlier merges before PR.
+- 2026-12-24: `clustered-arm-reference` finished as declared, with its one expected red. The rule ships. The reruns R1 and R2 are requested; `sparse-arm-support` revision X313 is reviewed and waits on Eric's answer to plan question 1.

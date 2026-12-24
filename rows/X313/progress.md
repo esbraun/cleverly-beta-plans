@@ -2,14 +2,17 @@
 
 ## Current state
 
-**State.** Implementation phase. The clustered arm rule of plan section 2 is written, tested and documented, and two implementation reviews are closed. The study `clustered-arm-reference` (plan 5.1)
-passed two design reviews with no blocker ([design-review.md](design-review.md)), all findings fixed, and is ready to run.
+**State.** Implementation phase. The rule of plan section 2 is written, tested and documented. **`clustered-arm-reference` (plan 5.1) finished on 2026-12-24 as declared, so the rule ships.**
 
-**Branches.** cleverly-tmle `claude/project-thread-751ciw` (the study runs on 4a5c1f63). It holds X318's branch, merged in. Take in main once X318 (#1300) merges.
+**Its result** (cleverly-tmle 1f9daa0e, merged into the row's branch at 837c7446). Every gate and control reads as declared but one, the red declared before the run: `below` on the `site24` ATT covers 0.9363 with a lower end of 0.9325 against 0.935.
+It meets the declared diagnosis: at counts under 1.3 the ATT covers 0.911, at [1.3, 2) 0.967 with a lower end of 0.963, and the ATE and both arm means pass. SE ratios of the shipped rule are 0.974 to 1.032 on the three by-cluster laws, where the
+former rule read 1.12 to 1.19.
+
+**Branches.** cleverly-tmle `claude/project-thread-751ciw`, with main taken in after #1300 and #1301.
 
 **Open PRs.** None in cleverly-tmle. It opens when the Python studies have passed.
 
-**Running jobs.** `clustered-arm-reference`, on the commit above ([study/brief.md](study/brief.md)): requested from the coordinator on 2026-12-24. Results go to `claude/x313-clustered-arm`, checkpoints to `claude/x313-clustered-arm-ckpt` here.
+**Running jobs.** The reruns R1 and R2 of [reruns/brief.md](reruns/brief.md), requested from the coordinator on 2026-12-24.
 
 The first launch (d20c8782) stopped before any fit: the module lacked `PRIMARY_N`, and its configuration used a key the record owns, which would have stopped the run at the manifest, after the last fit. Both are fixed, and
 `declared_run.declared` ran end to end at 40 fits a cell, twice, the second from its checkpoints. Lesson: run the declared driver itself at a small size before a brief is pinned; a smoke of the module's own functions does not reach these.
@@ -40,9 +43,7 @@ Questions 2 and 3 are settled as recommended, unless Eric says otherwise.
 | `clustered-site-composition` | two new reds forecast, `in_sample-ey1` and `stacked-ey1` of `rare_equal__j26__reported_interval` (0.909 and 0.910 to 0.903): rerun, "invalidated". X238 owns that law |
 | `few-cluster-arm-means`, `replicate-weight-tmle`, `refuter-sampled`, `few-cluster-adaptive-learners` | running |
 
-**Revision X313 of `sparse-arm-support`** (plan 5.2). The code is on the branch. `RERUN` holds the 11 clustered cells and `DRTMLE_scale`; `carry` refits 20 replicates of each other cell against the F18 units, and
-six cells tried so far agree bit for bit. `run` is blocked by `PENDING` until Eric answers question 1. The unused `CLUSTER_ARM_*` constants, `cluster_arm_allowance` and `ArmCount.varies_within_clusters` are deleted.
-[sas/pilot.py](sas/pilot.py) sizes the revision and [sas/inputs.py](sas/inputs.py) writes its forecast inputs. The two tests of the committed record in `test_sparse_arm_support.py` stay red until the rerun is registered.
-`ct_equal100` needs about 40,000 fits rather than 4,000: only 3% of its fits sit under the count floor, and the gates on each side of it read those.
+**Revision X313 of `sparse-arm-support`** (plan 5.2). Declared ([sas/declaration.md](sas/declaration.md)), two design reviews passed, brief written ([sas/brief.md](sas/brief.md)). `run` is blocked by `PENDING` until Eric answers question 1. On a yes:
+clear `PENDING`, commit, pin `RUN` in the brief, ask for the runner. On a no, the declaration says what changes. The two tests of the committed record in `test_sparse_arm_support.py` stay red until the rerun is registered.
 
-**Next step.** Finish the pilot and the design review of that revision, and read the run of `clustered-arm-reference` against its declaration. Then the reruns of 5.3.
+**Next step.** Register `clustered-arm-reference` with its evidence page. Finish the four probes. Take in the reruns of 5.3 as they land.
