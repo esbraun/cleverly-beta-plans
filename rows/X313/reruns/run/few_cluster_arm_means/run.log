@@ -1,3 +1,13 @@
 + tests.canonical.few_cluster_arm_means.regenerate --output /tmp/claude-0/x313-rerun/few_cluster_arm_means/out --jobs 4
 run scratch: /root/.cache/cleverly/runs/few-cluster-arm-means/7c9aac252682
 regenerating the clustered interval floor of the arm means: 3000 x n=200
+/tmp/claude-0/x313-rerun/venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-1325-em52fjnr': 1, '/loky-1325-d53lxe8x': 1, '/loky-1325-45tn4tdr': 1, '/loky-1325-kq4dvbmk': 1, '/loky-1325-a1hlbytc': 1, '/loky-1325-jg135hel': 1, '/loky-1325-wyksh7ti': 1, '/loky-1325-emyk6e9w': 1, '/loky-1325-__5kk660': 1, '/loky-1325-md9_3u5i': 1}
+  warnings.warn(
+/tmp/claude-0/x313-rerun/venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_1325_53c74649855e416ab297c82ada5537e5_f3d090ec4f6b45b3a4c00a03bb43968b': 1, '/dev/shm/joblib_memmapping_folder_1325_898bb4cd330d4ce6a8cb0a899821f6d0_9d0717faaaf049d9aafdde126a19a413': 1, '/dev/shm/joblib_memmapping_folder_1325_87b6ba9af3ab450f960a1abea6fbd34b_f7cba1563e29458e979738460512bbde': 1, '/dev/shm/joblib_memmapping_folder_1325_7b8fd3c7fc454b8da4da9f92656bd3f9_8fe7f13cb69149e5a43d91625d1d4366': 1, '/dev/shm/joblib_memmapping_folder_1325_5e50e759e1aa46bab0e4e0d67b7e890f_eed8312466c44c618d9223b051b867e3': 1, '/dev/shm/joblib_memmapping_folder_1325_53c74649855e416ab297c82ada5537e5_e424146632f74a2497dcf65f211a478c': 1}
+  warnings.warn(
++ tests.canonical.few_cluster_arm_means.regenerate --output /tmp/claude-0/x313-rerun/few_cluster_arm_means/out --jobs 4
+run scratch: /root/.cache/cleverly/runs/few-cluster-arm-means/7c9aac252682
+removed the lock of a dead driver (pid 1325) on /root/.cache/cleverly/runs/few-cluster-arm-means/7c9aac252682/_lock
+regenerating the clustered interval floor of the arm means: 3000 x n=200
+reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-arm-means/7c9aac252682
+cleverly/properties: reusing 507784 checkpointed replicates
