@@ -34,11 +34,14 @@ def thin(rng, k):  # k rows at random, or a tuple of rows per cluster
         g = rng.permutation(200)[:len(k)]; z[np.concatenate([10*a+rng.permutation(10)[:m] for a, m in zip(g, k)])] = 1
     else: z[rng.permutation(n)[:k]] = 1
     return z
-def point(rng, k, clustered, binary, wsd):
+def point(rng, k, clustered, binary, wsd, joint6=False):
     c = np.repeat(np.arange(200), 10); W, X = rng.normal(size=n), rng.uniform(-1, 1, n); V = thin(rng, k); A = rng.binomial(1, G1, n)
     if binary: Y = rng.binomial(1, expit(.4*W+A*(.3+.3*V+.6*W)-.2)).astype(float)
     else: Y = .5*W+A*(.8+.6*V+1.2*W+.3*X)+.5*V+rng.normal(size=n)+(.5*rng.normal(size=200)[c] if clustered else 0)
     d = pd.DataFrame(dict(Y=Y, A=A, W=W, X=X, V=V))
+    if joint6:  # a second thin feature and a four-level factor with no effect of its own on the contrast
+        d['V2'] = thin(rng, k); F = rng.integers(0, 4, n); d['Y'] += .6*A*d.V2
+        for j in (1, 2, 3): d[f'F{j}'] = (F == j).astype(float)
     if clustered: d["id"] = c
     if wsd: d["w"] = np.exp(wsd*rng.normal(size=n))
     return d
@@ -59,16 +62,16 @@ P44, W8, W5 = (10, 10, 9, 8, 7), (10,)*8, (10,)*5
 CELLS = {  # kind, thin, clustered, binary, weight log SD, folds
  "rows_binary": ("em", 40, 0, 1, 0, 5), "rows_difference": ("em", 30, 0, 0, 0, 5), "rows_msm": ("msm", 40, 0, 0, 0, 5), "rows_ltmle": ("lmsm", 60, 0, 0, 0, 5), "rows_blip": ("blip", 40, 0, 0, 0, 5),
  "rows_hazard": ("haz", 60, 0, 0, 0, 1), "rows_competing": ("haz2", 60, 0, 0, 0, 1),
- "packed": ("em", P44, 1, 0, 0, 5), "packed_weighted": ("em", W8, 1, 0, .5, 5), "packed_ratio": ("lr", (10,)*6, 1, 1, 0, 5), "packed_msm": ("msm", P44, 1, 0, 0, 5), "packed_ltmle": ("lmsm", W8, 1, 0, 0, 5), "packed_blip": ("blip", P44, 1, 0, 0, 5),
+ "packed_joint": ("em6", P44, 1, 0, 0, 5), "rows_joint": ("em6", 40, 0, 0, 0, 5), "packed": ("em", P44, 1, 0, 0, 5), "packed_weighted": ("em", W8, 1, 0, .5, 5), "packed_ratio": ("lr", (10,)*6, 1, 1, 0, 5), "packed_msm": ("msm", P44, 1, 0, 0, 5), "packed_ltmle": ("lmsm", W8, 1, 0, 0, 5), "packed_blip": ("blip", P44, 1, 0, 0, 5),
  "ins_em": ("em", 40, 1, 0, 0, 1), "ins_msm": ("msm", 80, 1, 0, 0, 1), "rows_ratio": ("lr", 60, 0, 1, 0, 5)}
 REG = {"n": [0, 0], "a": [1, 0], "b": [1, 1]}; DU = {"n": 0., "a": 1., "b": 2.}
 def hdesign(l, h, f): a = float(l == "a1"); o = np.ones(len(f)); V = np.asarray(f["V"], float); return np.column_stack([o, a*o, h*o, V, a*V])
 def fit(kind, d, cl, binary, wsd, folds):
     idk = {"id": "id"} if cl else {}; cf = folds > 1
-    if kind in ("em", "lr", "msm"):
-        q = {4: ((0, 1), (0, 2), (0, 3))}; md = ["V", "X"] if kind == "em" and not binary else ["V"]
-        est = dict(msm=MSM.linear(modifiers=["V"])) if kind == "msm" else dict(effect_modification=EffectModification(Linear(md), Modifiers(md), "difference" if kind == "em" else "log_ratio"))
-        return TMLE(outcome_learner=Cls(q) if binary else Reg(q), treatment_learner=KnownG(), cross_fit=cf, random_state=1, simultaneous=False, q_bounds=None if binary or not cf else (-16., 18.), **est).fit(d, outcome="Y", treatment="A", covariates=["W", "X", "V"], **idk, **({"weights": "w"} if wsd else {})).single().estimates
+    if kind in ("em", "em6", "lr", "msm"):
+        q = {4: ((0, 1), (0, 2), (0, 3)), 8: tuple((0, j) for j in range(1, 8))}; md = ["V", "V2", "X", "F1", "F2", "F3"] if kind == "em6" else ["V", "X"] if kind == "em" and not binary else ["V"]
+        est = dict(msm=MSM.linear(modifiers=["V"])) if kind == "msm" else dict(effect_modification=EffectModification(Linear(md), Modifiers(md), "difference" if kind[:2] == "em" else "log_ratio"))
+        return TMLE(outcome_learner=Cls(q) if binary else Reg(q), treatment_learner=KnownG(), cross_fit=cf, random_state=1, simultaneous=False, q_bounds=None if binary or not cf else (-16., 18.), **est).fit(d, outcome="Y", treatment="A", covariates=["W", "X", "V"]+(["V2", "F1", "F2", "F3"] if kind == "em6" else []), **idk, **({"weights": "w"} if wsd else {})).single().estimates
     if kind.startswith("haz"):
         ms = MSM(design=hdesign, terms=("1", "a", "t", "V", "a:V"), link="logit", design_kind="known")
         return LTMLE({"a1": 1, "a0": 0}, n_folds=1, simultaneous=False, survival_model="hazard", targeting="one_step", msm=ms, random_state=0, outcome_learner=Cls({3: ((0, 2),)}, drop=(1,)), treatment_learner=KnownG(), censoring_learner=Cls()).fit(d).estimates
@@ -80,9 +83,9 @@ def fit(kind, d, cl, binary, wsd, folds):
 def main(seed, reps, cell, k=None):
     kind, k0, cl, b, wsd, folds = CELLS[cell]; k1 = k or k0; rng = np.random.default_rng([31901, seed, sum(map(ord, cell)), int(k or 0)]); rows = []; bad = 0
     for r in range(reps):
-        d = longitudinal(rng, k1, cl) if kind in ("lmsm", "blip") else survival(rng, k1, kind == "haz2") if kind.startswith("haz") else point(rng, k1, cl, b, wsd)
+        d = longitudinal(rng, k1, cl) if kind in ("lmsm", "blip") else survival(rng, k1, kind == "haz2") if kind.startswith("haz") else point(rng, k1, cl, b, wsd, kind == 'em6')
         try:
-            E = list(fit(kind, d, cl, b, wsd, folds).items()); code = d["id"].to_numpy() if cl else None; ex = [[1., 1., .3]] if kind == "em" and not b else ()
+            E = list(fit(kind, d, cl, b, wsd, folds).items()); code = d["id"].to_numpy() if cl else None; ex = [[1., 1., .3]] if kind == "em" and not b else [[1., 1., 0, .3, 0, 0, 0]] if kind == "em6" else ()
             q = proto.blip_rule(code) if kind == "blip" else proto.rule(code, ex)
         except Exception as e:
             bad += 1
@@ -96,6 +99,7 @@ def main(seed, reps, cell, k=None):
                 rows.append((r, nm, e.psi, float(e.variance)**.5, lo, hi, float(e.effective_df or np.inf), x["plain"], x["se"], x["alt"], x["d"], str(e.inference)))
             else:
                 ps = np.array([e.psi for _, e in E])@np.array(ex[0]); rows.append((r, "point", ps, x["plain"], ps-1.96*x["plain"], ps+1.96*x["plain"], np.inf, x["plain"], x["se"], x["alt"], x["d"], ""))
-                C = proto.CAP["cov"][1:3, 1:3]; rows.append((r, "joint", 0, C[0, 0], C[0, 1], C[1, 1], proto.CAP['eta'], E[1][1].psi, E[2][1].psi, 0, min(q[1]["d"], q[2]["d"]), ""))
+                import joint; m = len(E); C = proto.CAP["cov"][1:m, 1:m]; dl = np.array([e.psi for _, e in E])[1:]-np.array([.6, .3] if m == 3 else [.6, .6, .3, 0, 0, 0]); T = dl@np.linalg.solve(C, dl)
+                rows.append((r, "joint", T, m-1, stats.chi2.sf(T, m-1), joint.pvalue(T, proto.CAP["G"]), 0, 0, 0, 0, min(x["d"] for x in q[1:m]), ""))
     D = pd.DataFrame(rows, columns="r k psi se lo hi df plain se2 alt d st".split()); D.to_parquet(f"out2/{cell}{'_k%d' % k if k else ''}_{seed}.parquet"); return bad
 if __name__ == "__main__": print(sys.argv[1:], main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else None))

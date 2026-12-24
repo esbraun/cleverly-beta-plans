@@ -120,7 +120,7 @@ has one of the arms is skipped (the withheld case of the plan): at most 1.7% of 
 
 ## Study laws
 
-The laws and cells of plan rev 2, section 5 (`laws2.py`, `proto2.py`): the contrast varies outside the features, and the prototype holds the hazard walk, the binary variance and the matched joint df. "Passes" is the predicted chance of the coverage gate with this pilot's own error in it.
+The laws and cells of plan rev 2, section 5 (`laws2.py`, `proto2.py`): the contrast varies outside the features, and the prototype holds the hazard walk, the binary variance and the joint reference. "Passes" is the predicted chance of the coverage gate with this pilot's own error in it.
 In `rows_competing` the pilot's second cause was rarer (logit 0.5 lower) than the study's. 11 of its 1,510 fits are near-separated, and without them the SE ratio of its a V is 0.961. The hazard pieces give back the shipped curves to rounding.
 
 | cell | result | fits | today: coverage, SE/SD | rule: coverage, SE/SD | median df | width ratio | passes at 60,000 | at 200,000 |
@@ -184,14 +184,22 @@ In `rows_competing` the pilot's second cause was rarer (logit 0.5 lower) than th
 
 sum of misses at 60,000 fits 1.36, at 200,000 0.84
 
-| cell | fits | median eta | rejects with eta d/(d+1) | with the smallest d | chi-square |
+### The joint test
+
+Rejection of the true coefficients at 0.05, on fits of `laws2.py` (`rj.py`). The reference is the working law of plan rev 3 (`joint.py`), with 2,000 draws.
+
+| cell | terms | fits | reference, at 0.05 | at 0.01 | chi-square, at 0.05 |
 | --- | --- | --- | --- | --- | --- |
-| `packed` | 4500 | 11.7 | 0.051 | 0.008 | 0.107 |
-| `packed_weighted` | 4000 | 18.3 | 0.046 | 0.011 | 0.082 |
-| `rows_difference` | 4500 | 77.7 | 0.053 | 0.038 | 0.061 |
+| `packed` | 2 | 3000 | 0.0467 | 0.0120 | 0.1033 |
+| `packed_joint` | 6 | 3800 | 0.0484 | 0.0105 | 0.1347 |
+| `rows_difference` | 2 | 3000 | 0.0507 | 0.0080 | 0.0573 |
+
+Size on exact finite designs, 20,000 samples each (`python joint.py`): 0.050 and 0.008 at levels 0.05 and 0.01 with 2 terms, one thin on 5 units. 0.048 and 0.008 with 5 terms, 0.058 and 0.014 with 8, the same thin term. 0.048 and 0.012 with 5 terms, one thin on 4 units, and 0.051 and 0.011 on 9.
+0.052 and 0.010 with 5 terms, two thin on 5. 0.051 and 0.010 with 8 terms, four thin on 5, 0.050 and 0.011 on 4, and 0.050 and 0.010 on 9. The reference's own Monte Carlo error at 2,000 draws is in these, and the plan uses 20,000.
 
 ## Notes
 
+- *Binary variance.* The readings above used the pooled scale of rev 2. With the scale of 1 of rev 3, `rows_binary` at 40 rows reads 0.954 and 1.026 on 3,000 new fits, against 0.949 and 0.995: the same within error.
 - *Log ratio, 30 rows, law 1.* One near-separated draw drives the SE ratios 1.384 and 1.112. Without the extreme draws they are 1.076 and 1.096.
 - *Longitudinal shortfall at 12 scattered rows* (`diag.py`, 900 fits). By the fewest thin followers of a regimen:
 
@@ -212,6 +220,6 @@ sum of misses at 60,000 fits 1.36, at 200,000 0.84
 
 Python 3.13 with cleverly at the commit above. In this directory, with an empty `out/`:
 `python laws.py SEED REPS LAW THIN CLUSTERED BINARY CROSSFIT KIND`, where CROSSFIT is 0 (in sample), 1 (five folds, GLM g) or 2 (five folds, known g) and KIND is
-`em`, `lr`, `msm`, `blip` or `lmsm`. `read.py REGEX` prints the readings, `table.py` the table above, `exact.py` the exact checks, `laws2.py SEED REPS CELL [THIN]` runs the study laws into `out2/`, `size.py` prints their tables, `share.py CELL...` the
+`em`, `lr`, `msm`, `blip` or `lmsm`. `read.py REGEX` prints the readings, `table.py` the table above, `exact.py` the exact checks, `laws2.py SEED REPS CELL [THIN]` runs the study laws into `out2/`, `size.py` prints their coverage tables, `rj.py` the joint test, `share.py CELL...` the
 shares of the projection piece, `passp.py` the pass probabilities of the gates, and
 `diag.py SEED` writes the counts of the diagnosis.
