@@ -46,3 +46,11 @@ mechanism result and fit tests. No fits, tests, mutations or studies run by this
    The carried-field comment describes coincident truncation. A production
    interior free update may project on a carry alone. Document the local box
    and shared production fraction for complete Q alongside the shared epsilon.
+
+## Owner response
+
+1. Corrected the fixture to distinguish one explicit contact from two effective contacts and pinned the endpoints.
+2. Kept rejected segment checks separate from the free proposal.
+3. Corrected the carry comment for local projection and shared fraction.
+
+Adopted in 582f240ce8b and 68579f9b8f0. All 46 fixed treatment fit and segment checks passed.

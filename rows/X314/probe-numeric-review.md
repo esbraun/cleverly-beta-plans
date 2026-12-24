@@ -18,3 +18,9 @@ Static review of library branch `codex/x314-segment` from `a0e7ec11fe2` to `c141
 **Minor 1 — diagnostics lost on a rejected segment.** At `_treatment_segment.py:267–282`, `_treatment_step.py:292–297` and `_treatment_fit.py:332–343`, consider a certified free proposal followed by a projected result that fails the gain or likelihood identity check. The check writes the measured quantities and slack into a local dictionary before raising. The caller copies that dictionary only after a successful return. The structured failure therefore retains the rejection reason and prior block information but loses the segment fraction, derivative and actual comparison that triggered rejection. The endpoint is correctly withheld.
 
 Pass a separate segment audit dictionary from the caller and retain it on failure, keeping the free diagnostics distinct. Pin both rejection paths by perturbing the realized objective and identity separately after a successful free check. Assert the failed stage, measured comparison, slack and withholding. Current negative gain controls on the free or historical clipped endpoint cannot catch loss of the second check's diagnostics.
+
+## Owner response
+
+1. Preserved the rejected segment measurements separately from free checks and added forced rejection coverage.
+
+Adopted in 582f240ce8b and 68579f9b8f0. All 46 fixed treatment fit and segment checks passed.
