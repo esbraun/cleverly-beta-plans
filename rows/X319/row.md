@@ -13,3 +13,4 @@ next: Implement [plan.md](plan.md) rev 7 from its section 8, starting from [prog
 - 2026-12-23: Claimed for the plan phase.
 - 2026-12-24: Plan phase finished after six reviews. Released for the implementation phase.
 - 2026-12-24: Claimed for the implementation phase.
+- 2026-12-23: X299 (`codex/x299-wald` @ 06d43aef940), X237 #1303 and X319 share estimators/base.py. Trial merges clean. First ready lands first between X237 and X299, then X319 builds on both. Keep the single getter read and check test_projection_wald.py against the new X319 joint reference, especially the chi-square witness.
