@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Refuse a derived estimate of a clustered fit that gets no cluster codes](scope.md)
-status: S2 fix, independent implementation review on `codex/x323-cluster` @ fbced5a7923d
+status: S2 fix, implementation approved on `codex/x323-cluster` @ fbced5a7923d, waiting for a GCP slot
 owner: Codex X323
-next: Resolve review findings and run the docs build and targeted checks before the PR.
+next: Run the targeted modules and documentation build, then verify the X301 merge and repeat docs impact on the final head.
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: Resolve review findings and run the docs build and targeted checks before 
 - 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
 - 2026-12-23: X318 #1300 merged at f24f89524055. X301 #1301 (`codex/x301-growth` @ 25ac957524f) goes first on its Riesz lines in docs/technical-reference/inference.md. X323 edits a separate section, preserves those lines and takes the merged page before opening its PR.
 - 2026-12-23: Implemented the eleven helper checks at fbced5a7923d. All 83 new tests and six shared cases passed. [Verification](verification.md) records the mutation and 84 exact comparisons.
+- 2026-12-23: [Implementation review](implementation-review.md) cleared fbced5a7923d with zero findings. The final mutation failed 73 of 83 cases. No studies apply. GCP was full at preflight.

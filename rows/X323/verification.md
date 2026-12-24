@@ -20,3 +20,4 @@ Library branch `codex/x323-cluster` @ fbced5a7923d, base f24f89524055 (X318 merg
   within one environment. It makes no cross-version serialization claim.
 - The change rejects an invalid direct call. It introduces no estimator, support decision,
   interval or change to a registered study. No statistical study or regeneration applies.
+- Independent review repeated the mutation after the callback-order test was added. 73 of 83 cases failed with the check disabled. All 83 passed with it enabled.
