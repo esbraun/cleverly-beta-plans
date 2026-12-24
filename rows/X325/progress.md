@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Merged cleverly-tmle #1308 at 2239d9229ed9. Waiting for main CI run 51612197496.
-- Branches: Library main 2239d9229ed9 contains `codex/x325-folds` @ b972dc914678, including both parts and fixes.
-- Open PRs: Library #1308 merged. No open library PR.
-- Running jobs: Main push CI 51612197496. GCP instance and disk both verified gone.
+- State: Closed. Both X187 follow-ups fixed by cleverly-tmle #1308, merged at 2239d9229ed9. Main CI passed.
+- Branches: Library main 2239d9229ed9 contains reviewed `codex/x325-folds` @ b972dc914678.
+- Open PRs: None. Library #1308 merged.
+- Running jobs: None. VM and disk verified gone.
 - Scratch: temporary worktrees audit-6635plans and audit-6635lib, dependency directory x325deps and cache x325massruff.
 - Open decisions: none for Eric.
-- Next step: Verify main CI on the merge, no Red main issue or stale shared file, then use plans.py close-row X325 with PR #1308.
+- Next step: None. See the archived verification and reviews at the pinned plans commit.
 
 ## Study inventory
 

@@ -2,9 +2,9 @@
 order: 170.5
 priority: S3
 title: [Read the fold-wise clustered variance and the known-score mass in two fold-evaluated paths](scope.md)
-status: Merged cleverly-tmle #1308 at 2239d9229ed9. Waiting for main CI run 51612197496.
+status: Closed. Both X187 follow-ups fixed by cleverly-tmle #1308, merged at 2239d9229ed9. Main CI passed.
 owner: Codex X325
-next: Verify main CI on the merge, no Red main issue or stale shared file, then use plans.py close-row X325 with PR #1308.
+next: None. See the archived verification and reviews at the pinned plans commit.
 ---
 
 ## Log
@@ -35,3 +35,4 @@ next: Verify main CI on the merge, no Red main issue or stale shared file, then 
 - 2026-12-24: Clean docs passed. The widened-interval mutation needed a current source anchor and a control retaining draw metadata. Both focused checks and independent review passed. PR #1308 updated with `codex/x325-folds` @ 42b3a311659c.
 - 2026-12-24: At 42b3a311659c the learned endpoint differed by one last-bit step. Restored partition arithmetic without changing the exact gate. Seven focused cases, a deterministic discriminator and fresh review passed. CI on `codex/x325-folds` @ b972dc914678.
 - 2026-12-24: Merged cleverly-tmle #1308 as 2239d9229ed9 after 29 passing checks at b972dc914678, including both previously failing shards. Three conditional jobs skipped. No open PR runs. The patch ID a75e623434a8 matches the branch and X317 changed no shared file. Main CI run 51612197496 pending.
+- 2026-12-24: Verified main push run 51612197496 at 2239d9229ed9, 26 successful and two conditional skips. Zero-strength limits match at matched levels or explain the repeated-stopping hold. Conditional cluster checks use declared or observed mass as fitted. No registered study changed. One GCP worker and disk verified gone, estimated USD 0.04. X325 closed.
