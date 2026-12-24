@@ -22,3 +22,9 @@ Check the required cell, target and nine group keys against drtmle_sparse_suppor
 - Publication race. pilot_records.py:56-70 freezes terminal presence before enumeration. The driver's atomic rename, immutable records and complete hash-set check prevent a later summary from joining an earlier partial set. A failure can be packed privately but blocks audit, stage and restore. The interruption inventory covers pairs without a local receipt and holds ambiguous evidence for review.
 - Provenance and restart. The reference follows the driver's interleaved schedule order, metadata, eight-worker environment, canonical encoding and manifest construction. The VM validates draws with the pinned driver. The operator checks unique allowed regular members, archive and record digests, prior blobs and index bytes. Counts are 22 smoke plus 4,002 pilot files. The replacement rechecks the reference and restores into empty output. A fresh phase starts absent, a partial phase resumes, and the driver verifies smoke before pilot. The VM uses create-only writes for new objects. The operator handles Git writes and transfers through IAP. Actual permissions and capacity remain private launch checks.
 - Timing and lost start. The brief covers the 100 draws/minute forecast, over-60-minute warning, missing progress, observation and upload allowance, push reserve and inspection of the live command even without a PID file. The start guard and lock prevent duplicate normal launches.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| Summary integrity | Adopted | 4facfe09ae34 checks target and group structure, variant diagnostics and both sizing projections. All four offline cases passed including eleven omissions with unchanged draw hashes. The scientific design is unchanged. |
