@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Historical G14 replay and smoke brief ready for design review on `codex/x316-risks` @ 4332c5dfc772.
+status: Historical G14 smoke reviewed and waiting for a shared GCP slot on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Review width-design.md and width-smoke.md before GCP smoke. Keep adaptive work and registration on hold.
+next: Recheck owner, overlaps, main and fleet. Preview again before assigning only width-smoke.md and the pending discharge check. Keep census, adaptive work and registration on hold.
 ---
 
 ## Log
@@ -28,3 +28,4 @@ next: Review width-design.md and width-smoke.md before GCP smoke. Keep adaptive 
 - 2026-12-24: G51 follow-up reviewed clean at 5ef30f5ac976. X237 exposed a G14 width count of 23 instead of 31. Width plan f5711e2ec90c and revised nuisance addendum b4c409803c60 await review. Library `codex/x316-risks` @ db5a9683934.
 - 2026-12-24: Width review d2971489cccb found one minor test gap, fixed in 06e161832918. Nuisance repeat 09c4006a5fc1 clean subject to historical correction. No live count yet. Library `codex/x316-risks` @ db5a9683934.
 - 2026-12-24: Mask and reduction repeats 5666426b39dd and 5109a8e72947 clean. Replay warning fix reviewed at e4143fa892eb. Design 33ea354437cd and operator fixes 14040e1f975d reviewed for operations at 82486f32b3f3. No fits or launch in this phase. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Design review 7596e4835a45 cleared the two-ID smoke at plans d088daa93bf8. All three slots occupied. Preview USD 0.26 with USD 23.05 estimated remaining afterward. Census mechanics draft 4f11e1dab517 still needs measurements and review. Library `codex/x316-risks` @ 4332c5dfc772.
