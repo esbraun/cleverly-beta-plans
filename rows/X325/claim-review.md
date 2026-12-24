@@ -24,3 +24,9 @@ Say that equal fold weights **can amplify ratio bias when the effect varies with
 - The median variance includes squared displacement and applies leverage once. The central curve stays fixed in inference/influence.py near 3947 when no replacement is passed. A single draw supplies the signed curve. The reference retains the interval transformation and transports MOVER multiples. One-sided 0.975 matches two-sided 95% at zero where available. The guide's rounded endpoints match the displayed example. No default-level identity follows.
 - The central pair's offset-adjusted scores can cancel. A changed rank can select a draw with larger residual, as the prior review witness shows. The all-strength exclusion in _combined_elements preserves the point and point root, suppresses both limit readings, respects prior exclusions and leaves the single fold margin and other median maximum rule separate. The new vocabulary and user guide convey this distinction.
 - The registered omitted-variable, plug-in, coverage and known-score ATT settings cited in plan section 5 use in-sample or stacked reports. The learned study's known comparators in tests/studies/_learned_rule_ovb_limits_law.py near 466 are contrasts. No new coverage or support claim follows from the deterministic checks. The reference's conditional asymptotic statement preserves the existing theorem assumptions and distinguishes the measured normal-quantile version.
+
+## Remediation at 29f6e4301360
+
+| ID | Decision | Change |
+| --- | --- | --- |
+| 1 | Adopted | 7acb6cb5c18d and abcecf83054b replace the maximum claim and qualify the V approximation, distinguish residual pooled bias and remove dominance and uniqueness claims. The revised message supersedes the illustrative wording in plan section 1. No eligibility or variance changes. All 37 refusal tests pass, including exact messages. |

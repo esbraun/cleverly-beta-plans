@@ -17,3 +17,11 @@ The point-treatment, sampling weights and survey nonresponse examples do
 not enter the changed fold paths. The estimands, reading-output and
 results-assessment guides do not assert the changed guard or limit rules.
 The statistical review separately covers ratio bias.
+
+## Remediation at 29f6e4301360
+
+| ID | Decision | Change |
+| --- | --- | --- |
+| D1 | Adopted | abcecf83054b reconciles the known-score eligibility and leave-out guidance with the guard. |
+| D2 | Adopted | 28de48ba9bd names user choice and validation responsibility and links the tools on all three pages. |
+| D3 | Adopted | 28de48ba9bd qualifies the limits and adds the stopping refusal. |
