@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: S2 fix, PR preparation on `codex/x323-cluster` @ 4388c36da84c. Incorporated X301 #1301 at b6a1b2308b7e. X323 head 4388c36da84c has an unchanged six-file patch. X237 #1303 edits support after the argument checks, with a clean trial merge.
-- Branches: Library `codex/x323-cluster` @ 4388c36da84c. Reviewed code fbced5a7923d.
-- Open PRs: None.
-- Running jobs: None.
+- State: S2 fix, cleverly-tmle #1304 in CI on `codex/x323-cluster` @ 4388c36da84c. Opened cleverly-tmle #1304 at 4388c36da84c. Patch ID f86bce3c1c85 matches the reviewed diff. Docs impact and prose passed after X301. X237 shares results.py, trial merge clean.
+- Branches: Library `codex/x323-cluster` @ 4388c36da84c.
+- Open PRs: [cleverly-tmle #1304](https://github.com/esbraun/cleverly-tmle/pull/1304), mergeable at opening.
+- Running jobs: Head CI 51502880826, docs-impact 51502880967 and verification 51502880848. No VM or disk remains.
 - Open decisions: None.
-- Next step: Check merged state and docs impact, open the library PR, and verify CI and merge order.
+- Next step: Verify all head jobs, Red main issues and mergeability. Admin-merge #1304 as a merge commit, check main CI and archive.
 
 ## Log
 
@@ -23,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-23: Launched x323-docs-a through study_vm.py after the preview and two occupied slots. One Spot VM, two hours reserved at USD 0.26. No study artifacts.
 - 2026-12-23: GCP docs build and 506 tests passed. Verified deletion of the VM and disk, estimated USD 0.0316. No studies. [Verification](verification.md) and [draft](pr-body.md) updated.
 - 2026-12-23: Incorporated X301 #1301 at b6a1b2308b7e. X323 head 4388c36da84c has an unchanged six-file patch. X237 #1303 edits support after the argument checks, with a clean trial merge.
+- 2026-12-23: Opened cleverly-tmle #1304 at 4388c36da84c. Patch ID f86bce3c1c85 matches the reviewed diff. Docs impact and prose passed after X301. X237 shares results.py, trial merge clean.
