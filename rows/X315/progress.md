@@ -8,7 +8,7 @@
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Outside reviewer to assess the diagnostic-first amendment including yield-screen.md and yield-bound.md against independent-plan-review-2.md and decide the hold. No runs.
+- Next step: Outside reviewer to decide the hold on rev 7. Prepare feasibility design only. No dispatch.
 
 ## Diagnostic and shared file log
 
