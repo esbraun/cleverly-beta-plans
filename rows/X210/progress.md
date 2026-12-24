@@ -2,9 +2,9 @@
 
 ## Current state
 
-- State: S3 plan rev 2 approved for implementation. Codex X210 owns EFA-027.
-- Branches: Review `codex/x210-plan-clear` @ 21f42e3113ac. Library base e4fbbc29054e.
+- State: S3 implementation in progress, awaiting capacity for GCP checks. Codex X210 owns EFA-027.
+- Branches: Library `codex/x210-coverage` @ f3029692767. Plan 7ee81a72d380.
 - Open PRs: None.
 - Running jobs: None. Scratch: none.
 - Open decisions: None for Eric.
-- Next step: Refresh both repos and implement the reviewed witnesses and documentation in codex/x210-coverage.
+- Next step: Finish paired artifact and prose checks, then review the pushed diff and run heavier checks after a slot opens.
