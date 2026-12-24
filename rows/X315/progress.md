@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: waiting for independent review of plan rev 5 at 59903c6dd8397750b2eaa8bc7bee265b6936aeef
-- Branches: Plans `codex/x315-rev5` @ 59903c6dd839. Historical implementations `codex/x315-variance` @ 19982e5de59 and `codex/x315-impact` @ bad6035c4df. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
+- State: waiting for independent review of plan rev 6 at 3b94eb54831ee250f5ded3f8cc77ae8ad304ad21
+- Branches: Plans `codex/x315-rev6` @ 3b94eb54831e. Historical `codex/x315-variance` @ 19982e5de59, `codex/x315-impact` @ bad6035c4df. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Repeat plan review, including exposure movement, laws 25 and 26 and all original findings. Outside reviewer decides hold. No runs.
+- Next step: Reviewer outside this row to check rev 6 against independent-plan-review.md and plan4-repeat.md and decide the hold. No runs.
 
 ## Diagnostic and shared file log
 
