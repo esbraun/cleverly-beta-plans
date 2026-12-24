@@ -25,3 +25,10 @@ Library modules below are relative to src/cleverly or tests/studies.
 ## Before any run
 
 Retain the separate quantitative design reviews. For the diagnostic check exact mechanism power, numeric availability, change tails and joint progression under dispersion sensitivity. For safety review the pilot first, then forecast the actual near-floor changed denominators and joint coverage, discordance, failures and sparse controls with pilot uncertainty. Neither the true-score count limits nor the favorable power illustrations establish feasibility. Reconcile X313 and the active predicates before acceptance. Keep all runs on the authorized GCP launcher.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| 1 | Adopted | Marked adaptive_tmle_trial for paired K1 projection on a1b because the control reads the affected standard error. |
+| 2 | Adopted | Corrected the two fold counts in study-impact.md. Both routes remain excluded. |

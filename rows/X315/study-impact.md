@@ -37,7 +37,7 @@ Apply [the rerun rule](../../guide/studies.md#when-a-study-reruns) and library `
 | `tmle_mar_natural_course` | stands, Check | Same exception at `mar_natural_course_properties.py:162`. Check that observed-mean curve and complete-case necessity reading ignore g. |
 | `tmle_mar_attributable` | stands, P | Declared fits excluded. Complete-case PAR and PAF controls at `mar_attributable_properties.py:300` remove delta. Project any SE-dependent necessity reading. |
 | `lmtp_regimes` | stands, Check | Regime and static-intervention fits excluded. Static reduction also fits ordinary arms (`deterministic_regime_properties.py:134–169`). Check the reduction statistic for any curve or SE comparison beyond point identity. |
-| `adaptive_tmle_trial` | stands, Check | Adaptive engine excluded. Trial-only comparator and pooled K1 use in-sample ATE (`adaptive_tmle_trial.py:334,355`). Verify unchanged point-based readings and no adaptive verdict using comparator SE. |
+| `adaptive_tmle_trial` | stands, P | Adaptive engine excluded. Trial-only comparator and pooled K1 use in-sample ATE (`adaptive_tmle_trial.py:334,355`). Project the K1 naive pooled interval on a1b keys against its exact coverage gate (lines 404–418 and 631–632). Verify trial-only RMSE separately. |
 | `replicate_weight_tmle` | stands, Check | Replicate primary and linearized arms including iid rereading excluded. Verify refits retain PSU protection. UW bias control drops weights and design (`replicate_weight_tmle.py:961`). Check any design-free diagnostic and verify the bias test uses unchanged points. |
 | `full_refit_bootstrap` | stands, Check | Longitudinal primary excluded. Point ATE cell-means bootstrap property at 1,000 (`full_refit_bootstrap_properties.py:286`) can enter. Percentile endpoints depend on refit points. Verify identical successful sets and any auxiliary SE columns. |
 | `learner_assessment_point` | stands, P | P-ins forest in-sample ladder and its subset refits can move. Project the SE-short detection count with matched subsets. Folded pipelines stay out. |
@@ -51,7 +51,7 @@ Each key below has disposition **unaffected** for X315. The shared reason applie
 | Keys | Reason |
 | --- | --- |
 | `band_t_reference_held_out` | Default folded primary reused from band_t_reference. Only strata_n1000 with its reference and floor controls, no ordinary_binary arm. |
-| `calibration_slope_warning`, `inverse_weight_calibration` | All primary, deliberate misspecification and oracle-learner point fits are folded (ten and three folds respectively). Diagnostics use the original score. |
+| `calibration_slope_warning`, `inverse_weight_calibration` | All primary, deliberate misspecification and oracle-learner point fits are folded (three and ten folds respectively). Diagnostics use the original score. |
 | `evalue_limit_coverage` | E3 is a stratified RR, E4 a survival ratio. Inflated-SE controls reread those fits. |
 | `marginal_bound_limit_coverage` | Both fits in marginal_bound_coverage.py:153–161 use five folds, including inputs to derived limits and controls. |
 | `ovb_limit_coverage` | X321 O1 declares delta even on all-observed draws. Unmasking the variance does not remove it. O2–5 use excluded targets. Check both indicator declarations at head. |
