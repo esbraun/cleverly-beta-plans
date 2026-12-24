@@ -151,8 +151,10 @@ high dose level experimental, and a one-node dose perturbation. Exercise repeate
 and clustered restamping with a measured and a missed target together.
 
 Require _assert_zero_plan_is_the_reference on all seven rows, on the final
-report and every split. Compare the entire influence curve, psi, std_error,
-inference status, reference_df and support record exactly. Include modifiers,
+report and every split. Compare the entire influence curve, psi,
+inference status, reference_df and support record exactly. Compare std_error when shown.
+When withheld, std_error raises CapabilityError. Check the retained plugin_std_error
+diagnostic and the refusal on both copies (inference/influence.py:3018-3036). Include modifiers,
 a nonzero contrast reference, relabelled categories and signed dose zero.
 On G42.clustered use both cases at 75181ce8de0e,
 tests/unit/test_structural_deciding_clusters.py:866-887. With 200 equal
