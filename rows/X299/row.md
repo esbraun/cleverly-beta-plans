@@ -2,9 +2,9 @@
 order: 282
 priority: S2
 title: [Scan intercepts once per Wald test](scope.md)
-status: S2 EFA-116 ready for library PR
+status: S2 EFA-116 library #1305 in CI
 owner: Codex X299
-next: Refresh both repositories, confirm ownership and shared-file order, then open the library PR.
+next: Check all jobs on #1305, merge when green, verify main CI and archive.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Refresh both repositories, confirm ownership and shared-file order, then o
 - 2026-12-23 Released [matched replay](runner-brief.md) at plans 89922917fd93 on one GCP worker. Library `codex/x299-wald` @ 06d43aef940 against 8eb4dc1501c8. Receipt branch `codex/x299-results-ckpt` starts at 89922917fd93.
 - 2026-12-23: X299 (`codex/x299-wald` @ 06d43aef940), X237 #1303 and X319 share estimators/base.py. Trial merges clean. First ready lands first between X237 and X299, then X319 builds on both. Keep the single getter read and check test_projection_wald.py against the new X319 joint reference, especially the chi-square witness.
 - 2026-12-23 [Matched receipts](results.md) at `codex/x299-results-ckpt` @ aedd5fb45f13 passed [review](evidence-review.md). Candidate `codex/x299-wald` @ 06d43aef940 passed 165 tests, mypy, docs and docs impact. VM and disk gone after 14.1 minutes, estimated USD 0.031.
+- 2026-12-23 Opened library #1305 on `codex/x299-wald` @ 06d43aef940. Docs impact passed with the results-assessment waiver. Reviewed overlapping work and clean trial merges before opening.
