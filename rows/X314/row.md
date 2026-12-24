@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: [Extension reviewed](extension-design-review.md), waiting for one GCP slot on `codex/x314-harness` @ e8935ffeb594
+status: Waiting for a slot on `codex/x314-harness` @ e8935ffeb594. Sizing implementation on `codex/x314-predictive` @ 3009995923e.
 owner: Codex X314
-next: Recheck overlap, capacity and budget. Dispatch the [extension brief](extension-brief.md) on GCP, then read once at completion.
+next: Finish the predictive CLI and review before use. Dispatch the [fixed extension](extension-brief.md) when capacity permits.
 ---
 
 ## Log
@@ -31,3 +31,4 @@ next: Recheck overlap, capacity and budget. Dispatch the [extension brief](exten
 - 2026-12-24: Predeclared [predictive sizing](sizing.md) before examining extension outcomes. A run-only agent monitors capacity for the brief at 966146db7188. No launch yet.
 - 2026-12-24: Same order with X317 and X325 on support, fold code and docs. [Coordination log](coordination.md).
 - 2026-12-24: Sizing rev 2 answers [three minor findings](sizing-review.md). No changes to binding gates.
+- 2026-12-24: [Sizing repeat](sizing-review-2.md) cleared rev 2. Initial tests and tail calculations pushed through 3009995923e. Extension runner monitoring capacity.
