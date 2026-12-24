@@ -43,7 +43,7 @@ Severities are the verifier's. "New" means that no Claude review or row note had
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | X321 | 8 | 7 | 1, wording of a claim | 1 | 1 | 4.2 |
 | X313 | 10 | 9 | 2 | 2 | 0 | 3.8 |
-| X319 | 7 | 6 | 3 | 3, see below | 0 | 6.0 |
+| X319 | 7 | 6 | 3 | 3 | 0 | 6.0 |
 | all | 25 | 22 | 6 | 6 | 1 | 14.0 |
 
 - **Most findings are true and most are overrated.** Of 22 that Codex rated blocker or major, 6 are. Every
@@ -51,8 +51,8 @@ Severities are the verifier's. "New" means that no Claude review or row note had
   also planned work, stated as a defect.
 - **X313 is not a clean comparison.** Codex read it before its Claude implementation review, so "new" there means new
   against the plan and design reviews. X321 had two Claude implementation reviews.
-- **X319** is new against its six plan reviews and notes. Its Claude implementation review of the same commit was not
-  on main when this was written; the row thread is asked which of findings 1, 2 and 5 that review had.
+- **X319 is the cleanest comparison.** Three Claude implementation reviews, one of them at the same commit, found none of
+  the three majors. The last one found a defect that Codex missed, so each catches what the other does not.
 
 ## After the trial
 
