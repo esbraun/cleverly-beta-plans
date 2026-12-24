@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: cleverly-tmle #1309 open, CI pending
-- Opened cleverly-tmle #1309 on `codex/x317-targets` @ 80dd900923cd after plans #2470. Based on b10cc1be853, no overlapping open PR or Red main issue.
+- State: cleverly-tmle #1309 CI remediation, Python 3.11 shard 3 of 6
+- `codex/x317-targets` @ 80dd900923cd failed test_record_summaries.py:178 in job 159466784111. The fixture now includes an unmeasured mean. Staging changes on `codex/x317-summary-test` @ 80dd900923cd while other checks finish.
 - Open decisions: none. Only a directly gated statistic qualifies.
 - Open PRs: cleverly-tmle #1309, CI pending.
 - Running jobs: no studies or owned VMs.
-- Next step: Verify head jobs and mergeability, merge and check main CI before archival.
+- Next step: Preserve all-supported and all-experimental controls, pin the mixed summary, review changes, then push one retry.
 
 ## The question
 
@@ -40,3 +40,4 @@ One dated entry per step, newest last.
 - 2026-12-24: Run x317-tutorial-a launched per tutorial-run.md on `codex/x317-targets` @ 6e54ac279c78. Two hour reservation up to USD 0.26. No study changes. X325 #1308 has no overlapping paths.
 - 2026-12-24: `codex/x317-targets` @ 80dd900923cdad921e7d7e80397b516a34baff5f. Tutorial 9 standard and 1 slow passed, independent output review clean. Verified VM and disk absent, 250 seconds estimated USD 0.009. Ruff and docs impact green.
 - 2026-12-24: Opened cleverly-tmle #1309 on `codex/x317-targets` @ 80dd900923cd after plans #2470. Based on b10cc1be853, no overlapping open PR or Red main issue.
+- 2026-12-24: `codex/x317-targets` @ 80dd900923cd failed test_record_summaries.py:178 in job 159466784111. The fixture now includes an unmeasured mean. Staging changes on `codex/x317-summary-test` @ 80dd900923cd while other checks finish.
