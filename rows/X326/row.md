@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Decide which levels the plain omitted-variable limits may claim](scope.md)
-status: implementing Part A, the coverage repair (claimed 2026-12-24)
-owner: Claude project thread, branch `claude/project-thread-r5yci1`
-next: Land Part A of [plan.md](plan.md) rev 5 in its own cleverly-tmle PR. Then the study brief for Part B.
+status: free for Part B (implementation). Part A, the coverage repair, is merged (cleverly-tmle PR 1310)
+owner: none
+next: Part B, the `ovb-limit-plain` study and the registry rows, from [brief-part-b.md](brief-part-b.md).
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: Land Part A of [plan.md](plan.md) rev 5 in its own cleverly-tmle PR. Then 
 - 2026-12-24: X326 #1310 (`claude/project-thread-r5yci1` @ e9bc7c70f880) before X314 (`codex/x314-predictive` @ fc4b3f216c0) on inference.md, recorded-before.md and tests/tiers.py. X314 takes the earlier merge and preserves X326 entries.
 - 2026-12-24: X326 #1310 (`claude/project-thread-r5yci1` @ e9bc7c70f880) before X315 (`codex/x315-variance` @ 19982e5de59) on tests/tiers.py, inference docs, recorded-before.md and affected OVB evidence. X315 takes the earlier merge and checks the X26 diagnostic and endpoints before its rerun. No action for X326.
 - 2026-12-24: X326 #1310 (claude/project-thread-r5yci1 @ cc6681e850d2) lands before X316 (codex/x316-risks @ 4332c5dfc772) on tests/tiers.py. X316 preserves both sets of tests after merge. No action for X326.
+- 2026-12-24: Part A merged in cleverly-tmle PR 1310 with the rule of plan rev 7. Part B is free.

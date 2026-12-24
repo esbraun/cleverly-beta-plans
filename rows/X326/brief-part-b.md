@@ -5,7 +5,7 @@ and what Part A left. **No run can start yet:** the study module, its design tes
 
 ## Start state
 
-- Part A is merged: @@MERGE@@. The study must run on a commit that holds it.
+- Part A is merged: cleverly-tmle PR 1310, merge commit `86918701`. The study must run on a commit that holds it.
 - Scripts to start from: [evidence/pilot.py](evidence/pilot.py) (laws, learners, truths), [evidence/size.py](evidence/size.py) (predicted coverage and pass probability), and in cleverly-tmle
   `tests/studies/ovb_limit_default_level*.py` (harness, families, gates, shard merge), `ovb_limit_coverage.end_interval` and `sensitivity/_limits.py::moved_mean_half_width`.
 - Rule change since the pilot: plan rev 7, section 2, replaces the root that `pilot.py` calls `repaired`. On common outcomes the two agree in coverage (see `375` in `evidence/rules/cmp-a.csv`), so the pilot's numbers stand for planning. Step 2 reads the shipped rule.
