@@ -1,0 +1,7 @@
+python 3.13.14
+cpu Intel(R) Xeon(R) Processor @ 2.30GHz
+numpy 2.5.4
+scipy 1.18.1
+pandas 3.1.1
+scikit-learn 1.9.1
+joblib 1.6.0
