@@ -23,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-23: implemented plan items 1 to 12 and tests T1 to T11. The exact-event-times tutorial has two target times and a restricted horizon, so its placebo and subset checks lose their verdict: prose, callback and stored outputs follow.
 - 2026-12-23: a replicate-weight design needs no axis: its PSU groups are clusters, and no measured row covers a clustered fit (T11 holds the witness).
 - 2026-12-23: implementation reviews 1 (3 majors) and 2 (1 major, wording only), all fixed. X321 closes the level gap that `test_the_level_gap_is_open` pins, and then edits that test.
+- 2026-12-24: CI on PR 1299 found grid counts, a tutorial's stored text and the name of an unguarded fit (fixed), and an old bug: the torch row-independence probe read uninitialised memory. Fixed in the same PR after a fresh review.

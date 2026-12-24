@@ -31,6 +31,11 @@ What a user sees change:
 
 No estimate, interval or study artifact changes.
 
+One fix outside X322: the check that refuses a network module whose output for one unit reads the
+other units compared against uninitialised memory (`_row_independence` in
+`src/cleverly/learners/torch/transformer.py`). A NaN there hid the leak, and turned `torch-tests`
+red once on this pull request. The test now fills unset memory with NaN, and fails without the fix.
+
 ## Evidence
 
 - `test_verdict_limits.py`: 53 cases outside every study, each of which gets no verdict and names
@@ -52,7 +57,8 @@ Shared tests edited, each because a row's scope or the record of a fit gained a 
 the point, band, longitudinal, continuous-survival, PIT, path, sensitivity-limit and marginal-bound
 studies, `test_longitudinal_verdict_scope.py`, `test_check_summaries.py`,
 `test_refutation_gate.py`, `test_censored_pit.py`,
-`test_learner_assessment_reassignment_run.py`, `tutorial_semantics/exact_event_times.py`, and
+`test_learner_assessment_reassignment_run.py`, `test_survival_guard_support.py` (an unguarded
+`SurvivalDRTMLE` is now named `LTMLE`, the fit it runs), `tutorial_semantics/exact_event_times.py`, and
 `tests/studies/learner_assessment_reassignment.py` (its scope and its fit record name the new axes;
 no draw, fit or threshold changes).
 
@@ -60,10 +66,16 @@ no draw, fit or threshold changes).
 
 Updated: the validation reference, ten method-evidence pages, continuous-time survival, structural
 dynamic effects, the refutation, sensitivity and exact-event-times guides, and the exact-event-times
-tutorial, re-executed.
+tutorial, re-executed. The point-treatment tutorial is re-executed too, because it prints the
+covered settings of a row. The validation grid counts the added limitations.
 
 Docs-waiver: docs/development/pull-requests.md: the tier list gains four test modules, and the pull request procedure is unchanged
 Docs-waiver: docs/development/testing-strategy.md: the tier list gains four test modules, and the tier rules are unchanged
+Docs-waiver: docs/technical-reference/longitudinal-tmle.md: the probe's refusals that the page describes are unchanged; a rare miss of one is fixed
+Docs-waiver: docs/technical-reference/nuisance-learners.md: the probe's refusals that the page describes are unchanged; a rare miss of one is fixed
+Docs-waiver: docs/user-guide/longitudinal-plans.md: the probe's refusals that the page describes are unchanged; a rare miss of one is fixed
+Docs-waiver: docs/user-guide/longitudinal.md: the probe's refusals that the page describes are unchanged; a rare miss of one is fixed
+Docs-waiver: docs/user-guide/methods-learners.md: the probe's refusals that the page describes are unchanged; a rare miss of one is fixed
 Docs-waiver: docs/user-guide/longitudinal-estimators.md: the page does not describe refutation verdicts or their scope
 
 ## Checks
