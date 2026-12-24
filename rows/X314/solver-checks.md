@@ -40,11 +40,14 @@ cd ~
 test "$(nproc --all)" = 8
 git clone -q --filter=blob:none --depth 1 --no-checkout --branch codex/x314-solver https://github.com/esbraun/cleverly-tmle.git lib
 git init -q inputs
-git -C inputs fetch -q --filter=blob:none --depth 1 https://github.com/esbraun/cleverly-beta-plans.git "$PLANS"
+git -C inputs remote add origin https://github.com/esbraun/cleverly-beta-plans.git
+git -C inputs fetch -q --filter=blob:none --depth 1 origin "$PLANS"
 test "$(git -C inputs rev-parse FETCH_HEAD)" = "$PLANS"
 mkdir -p checks/rows/X314 checks/tools
 for f in tools/wait_run.py rows/X314/{test_shard,shard}.sh; do
   git -C inputs show "$PLANS:$f" > "checks/$f"
+  test -s "checks/$f"
+  test "$(git -C inputs rev-parse "$PLANS:$f")" = "$(git hash-object "checks/$f")"
 done
 cp checks/tools/wait_run.py .
 cd lib
