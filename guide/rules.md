@@ -33,7 +33,7 @@ instructions name the model for each; without them, take its closest equivalent.
   from main.
 - Review the work on its branch in a fresh context, and repeat until a review finds no blocker or
   major ([process](process.md#repeating-a-review)). Statistical rows in the current trial get an independent
-  challenge before any code, and fewer repeats ([process](process.md#early-challenge)).
+  challenge before any code, and fewer repeats ([process](early-challenge.md)).
 
 - Read your row's `row.md` on plans main before every launch and merge. A `hold:` line there stops both
   ([process](process.md#holds)).

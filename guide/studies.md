@@ -18,7 +18,7 @@ step is in [rules.md](rules.md#models-and-effort).
 3. **Smoke.** Smoke the shared driver on cheap cells before briefing a runner, with at least two
    replicates per group. When a long study may well fail, pilot it first and read the pilot before
    committing the full run.
-4. **Place and brief.** For a row in the [early challenge](process.md#early-challenge) trial, first
+4. **Place and brief.** For a row in the [early challenge](early-challenge.md) trial, first
    close the independent review of the finished change. The row thread decides where the run goes
    ([below](#where-a-study-runs)), writes a mechanical runner brief, and asks the coordinator to
    start the assigned runner threads or files a local queue item (`queue/<n>.md`).

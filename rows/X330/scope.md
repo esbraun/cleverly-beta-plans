@@ -41,4 +41,4 @@ keep the time between the branch and the merge short.
 - The closing plans PR sets the status of batches C, K and L back to exactly `free`.
 
 It gets an independent challenge of the plan and an independent review of the change
-([early challenge](../../guide/process.md#early-challenge)). It is not one of the trial's five statistical rows.
+([early challenge](../../guide/early-challenge.md)). It is not one of the trial's five statistical rows.
