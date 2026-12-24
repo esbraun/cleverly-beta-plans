@@ -53,8 +53,9 @@ the variance and stopping behavior.
   plot matrix, cluster refusal, sensitivity and shared part G tests.
 - [x] Documentation impact passed without waivers.
 - [x] Prose has zero undecided findings.
-- [x] Strict documentation build passed without warnings after fixing
-  two links. Only those link fragments changed after the code checks.
+- [x] Strict GCP documentation build passed after two cross-page fixes.
+  Clean CI then caught two same-page links to the same unindexed subsection.
+  The revision names the subsection directly. Only documentation changed after the code checks.
 - [ ] Full PR test shards, build and package checks run in CI.
 
 No new roadmap item, supported route or study artifact was added.
