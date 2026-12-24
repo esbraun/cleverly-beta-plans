@@ -18,3 +18,9 @@ Library e4fbbc29054e7804c4e8054e365b1de813516700...139376f2ca65de293aa025cd36bf5
 ## Finding
 
 1. **Minor** at src/cleverly/riesz/engine.py:74,712?714 and src/cleverly/riesz/longitudinal.py:128,1283?1284. The internal status descriptions still use lack of density as the criterion and the point docstring states a linear remainder unconditionally. A positive constant schedule wrapping the full categorical tensor spans every cell while still receiving fixed status. Even a partial span can contain the true weight. Describe the fixed-kind gate and say unverified approximation can leave a linear term. The adjacent alternative at _refusals.py:320?321 gives a sufficient example of withholding and makes no universal remainder claim.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| 1 | Adopted | dd00d35cd45 describes the fixed-kind gate and possible linear remainder in both engines and qualifies the width advice in scope-and-refusals.md. |
