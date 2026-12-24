@@ -141,3 +141,13 @@ to A3, whose high groups instead have .20, or to the smooth law.
 With these corrections the matrix is adequate for advisory projections. The
 adapter review should check the endpoint map, selected keys, phases, failure
 handling and budget before launch. This review authorizes no regeneration.
+
+## Remediation
+
+| Finding | Decision | Location and reason |
+| --- | --- | --- |
+| Reported collinear pair | Adopted | Joint inference now includes exactly five gated truth scenarios. |
+| Ineligible Wald draws | Adopted | Check counts first. Only complete fixed-key exclusion proves unchanged output. |
+| Phase counts | Adopted | Verify the shortened reader using original masks, 200 first-leg keys, 400 full and actual conditional counts. |
+| Projection and uncertainty | Adopted | Preserve the original endpoint bootstrap, use paired draws for smooth shifts and exact directional switch limits, and keep totals coherent. |
+| Nested checks | Adopted | Verify actual successful counts and SE provenance before rescaling. S6 retains whole sets and separates switch projections from worst-case bounds. |

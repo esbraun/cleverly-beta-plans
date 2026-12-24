@@ -1,5 +1,7 @@
 # X315 · Registered impact projections
 
+Rev 2, 2026-12-24
+
 Declaration for design review only. No fits, regeneration or licensing here. This updates
 [study impact](study-impact.md) under [§5](plan.md#impact-of-the-shared-code), [the rerun rule](../../guide/studies.md#when-a-study-reruns)
 and library docs/development/method-benchmarking.md, “When a study reruns”.
@@ -92,11 +94,17 @@ named property, control or support decision below.
    estimate shifts in each disjoint phase and combine by the original weights.
    Also report implied full-R counts and exact bounds as a sensitivity reading.
    Use identical resample indices for aligned keys and the original bootstrap counts,
-   levels and transforms. Report paired uncertainty by resampling whole draw IDs
-   jointly within independent streams (999 replicates, study seed plus fixed stream
-   ordinal, percentile 95%, reuse paired bootstrap draws for smooth endpoint shifts).
-   For sparse discordances include exact binomial limits on each switch direction
-   even at zero. No nested resampling shortcut may replace the original T.
+   levels and transforms. Reuse the existing paired resamples of whole
+   draws for smooth shifts. Give switch counts and exact directional limits on
+   discrete changes, even at zero. Mark unresolved uncertainty on nonlinear
+   endpoints explicitly. A separate nested bootstrap is unnecessary. Rebuild
+   both endpoints with the original reader. Preserve original IDs for inputs
+   and indexed controls. For summaries use the actual number attempted per
+   phase, counting statistical failures under the original rules. A computationally
+   missing partner makes the comparison incomplete. Translate joint categories
+   together, preserving their total and testing adjacent feasible integer counts.
+   No conditional gain is measurable with zero discordances unless all registered
+   keys are proved unchanged and the original reading can be carried.
 5. Compare the translated endpoints with **all** original clauses and joint logic,
    including control separation. A projected failed passing verdict, material measurement
    defect or theoretically demonstrated margin-sized effect means rerun, invalidated.
@@ -177,8 +185,8 @@ The three K SE-ratio upper anchors in order are 1.03965, 1.04509, 1.05059
 
 ### Joint and paired inference
 
-* **variable_importance 2026112601**. 200 pairs per stream at 4000. T all six
-  __in_sample scenarios including collinear_pair. Independent property_sample law
+* **variable_importance 2026112601**. 200 pairs per stream at 4000. T the five gated
+  in-sample scenarios (60 truth rows). Exclude reported collinear_pair. Independent property_sample law
   streams for independent_null, negative_pairs_null, independent_mixed,
   nulls_beside_signals and dobriban_like. Refit the full family, recompute correlation,
   margin-adjusted statistics and step-down max-t on matched random draws. At .05
@@ -207,6 +215,16 @@ The three K SE-ratio upper anchors in order are 1.03965, 1.04509, 1.05059
 
 ### Wald and assessment
 
+For H1 and D2 first read all original arm counts on the original streams, or
+regenerate just the samples on the assigned VM within budget. With either arm
+below 160 positive rows the old minimum is mandatory. An unchanged path proved
+on every key carries the original gate. Otherwise fit the eligible keys of the
+prescribed pairs, including every forced zero in the paired denominator.
+The [law bounds](projections-review.md#sparse-wald-routes-can-largely-be-settled-before-fitting)
+justify this ordering but cannot prove a fixed-key result. Do not transfer the
+bound to the sparse three-arm or smooth laws.
+
+
 * **small_sample_wald 2026111201**. property_sample ho_sparse_treat H1 at 2000,
   EY1 and ATE, 99% lower ≥ .92 counting lost/withheld misses and shown-only
   upper ≤ .98. Keep controls and falsifiers. Both paired-gain keys, diagnosis
@@ -214,7 +232,12 @@ The three K SE-ratio upper anchors in order are 1.03965, 1.04509, 1.05059
   small_sample_wald.py:483). H2 stratified, H3 MSM.
 * **asymmetric_wald 2026111301**. Separate property_sample d2 EY0/ATE and
   ho_sparse_treat ATE at 2000. Pair first 200 keys in each of the first and
-  second 2000-draw halves. First half only for the same two legs. Both halves
+  second 2000-draw halves. Preserve the original phase masks. In a short
+  reader pass 200 attempted first-leg keys explicitly and 400 for the full
+  reading, with conditional clauses using the actual shown counts. Check
+  the adapter first against the full historical 2,000 + 2,000 split.
+  Combine counts before computing nonlinear limits. First half only for
+  the same two legs. Both halves
   for each shown tail's 99% exact lower ≤ .040 and owner ATE gain over identity
   normal (conditional 99.5% lower for wins among discordances > .5). Preserve
   failure fill, arm correlation, alternative controls, mover_swap witness and
@@ -224,7 +247,8 @@ The three K SE-ratio upper anchors in order are 1.03965, 1.04509, 1.05059
   Subset spread uses only unchanged estimates. Reuse registered per-index rho
   times before SE divided by head SE after verifying on the first two full
   matched ladders (120 refits at .7 and .2, same seeds, both sides) that original
-  rho, successful indices and subset_reading agree. Recompute two-sided chi-square
+  rho, successful indices, full SE and subset_reading agree. Require 120
+  successes for 119 df, otherwise use the original reader with the actual count. Recompute two-sided chi-square
   p with 119 df and count upward rejections (rho > 1, p < .05). Top rate ≥ .80,
   its 95% lower > P-ok upper. Small rung diagnostic. If historical rho cannot be
   validated use complete paired ladders only within cap.
