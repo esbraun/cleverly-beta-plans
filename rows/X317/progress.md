@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Verified GCP tutorial and clean implementation reviews, ready for library PR
-- `codex/x317-targets` @ 80dd900923cdad921e7d7e80397b516a34baff5f. Tutorial 9 standard and 1 slow passed, independent output review clean. Verified VM and disk absent, 250 seconds estimated USD 0.009. Ruff and docs impact green.
+- State: cleverly-tmle #1309 open, CI pending
+- Opened cleverly-tmle #1309 on `codex/x317-targets` @ 80dd900923cd after plans #2470. Based on b10cc1be853, no overlapping open PR or Red main issue.
 - Open decisions: none. Only a directly gated statistic qualifies.
-- Open PRs: none in the library.
+- Open PRs: cleverly-tmle #1309, CI pending.
 - Running jobs: no studies or owned VMs.
-- Next step: Fetch both repositories, check overlapping changes, open with pr-body.md and watch all checks.
+- Next step: Verify head jobs and mergeability, merge and check main CI before archival.
 
 ## The question
 
@@ -39,3 +39,4 @@ One dated entry per step, newest last.
 - 2026-12-24: Ready to execute `codex/x317-targets` @ 6e54ac279c78006c728224a9d65d179e45989fd9 after X321 #1307 b10cc1be853. Only shared change adds sensitivity entries in EXEMPT_STUDIES, preserved unchanged. No launch yet.
 - 2026-12-24: Run x317-tutorial-a launched per tutorial-run.md on `codex/x317-targets` @ 6e54ac279c78. Two hour reservation up to USD 0.26. No study changes. X325 #1308 has no overlapping paths.
 - 2026-12-24: `codex/x317-targets` @ 80dd900923cdad921e7d7e80397b516a34baff5f. Tutorial 9 standard and 1 slow passed, independent output review clean. Verified VM and disk absent, 250 seconds estimated USD 0.009. Ruff and docs impact green.
+- 2026-12-24: Opened cleverly-tmle #1309 on `codex/x317-targets` @ 80dd900923cd after plans #2470. Based on b10cc1be853, no overlapping open PR or Red main issue.
