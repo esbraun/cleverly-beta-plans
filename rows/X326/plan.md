@@ -1,6 +1,6 @@
 # X326 plan: which levels the plain omitted-variable limits may claim
 
-Rev 6, 2026-12-24 (rev 6 adds the tangent of section 2, after implementation review 1)
+Rev 7, 2026-12-24 (rev 6 added the tangent of section 2; rev 7 replaces the root of section 2, after the independent review)
 
 "Plain" means a bound that `bound_features` gives no feature, such as the complete-data ATE. Code is cited at cleverly-tmle
 `856bc1a3`, the reviewed head of X321's branch `claude/project-thread-h6frex`, because this row is implemented after X321 merges.
@@ -89,54 +89,50 @@ known second-order remainder, not an error. A fit with `treatment_covariates=` m
 **Estimand.** For a fixed multiplier S = |rho| sqrt(cf_y cf_d / (1 - cf_d)) the ends are theta(s) = psi + s sigma nu, s = -S or S. Theorem 4 gives each end's
 curve, phi_s = phi_psi + s phi_b with phi_b the curve of sigma nu, and pointwise limits theta_hat(s) -/+ z se(phi_s). Nothing here changes that theory.
 
-**The repaired limit.** Write the end as psi_hat -/+ b_hat, with b_hat = S sigma_hat nu_hat > 0 the bias term. Let z be the quantile of the estimate's reference and d_L, d_U > 0 the distances from psi_hat to the estimate's own one-sided
-limits at the level, without a stopping margin. The bias term gets its interval on the log scale. A larger b moves *both* ends outward, so both limits use its upper distance
+**The repaired limit (rev 7).** Write the end as psi_hat -/+ b_hat, with b_hat = S sigma_hat nu_hat > 0 the bias term. Let z be the one-sided quantile of the estimate's reference (t when it has degrees of freedom).
+Move logit(psi_hat) by x standard errors and log(b_hat) by y standard errors. Let rho be the correlation of the two moves in the direction of the limit,
 
-    q = b_hat (exp(z S se(phi_b) / b_hat) - 1),   and q = 0 when b_hat or se(phi_b) is 0.
+    rho = (se(phi_s)^2 - se(phi_psi)^2 - S^2 se(phi_b)^2) / (2 se(phi_psi) S se(phi_b)),   cut to [-1, 1].
 
-Where the relative error x = z S se(phi_b) / b_hat passes 1, the exponential continues along its tangent: q = b_hat (e x - 1). So q stays below e z S se(phi_b).
-x does not depend on S, so without the tangent a poorly estimated nu^2 gives an exploding limit at any strength: one binary fit with n = 150 had x near 6 and a lower limit of -9.40, against .202 by the old rule.
-The tangent changes nothing at a fixed law as n grows, because x is O(1/sqrt(n)). On the committed draws of the registered studies x is at most .10, and at most .35 at .975 on the rarest law of the table below.
+The half-width is the larger of two distances, plus the stopping margin m, which is an allowance for bias and is added outside:
 
-Let c = (se(phi_psi)^2 + S^2 se(phi_b)^2 - se(phi_s)^2) / 2, which is S cov at the lower end and -S cov at the upper one, and r = c / (S se(phi_psi) se(phi_b)), at most 1. Then
+1. *Ellipse.* The farthest that the end moves toward the limit over x^2 - 2 rho x y + y^2 <= z^2 (1 - rho^2). Each part moves on its own scale. Where z se(b)/b passes 1, the exponential of the bias term continues along its tangent.
+   A part that moves against the end offsets it by at most its shorter side, because a skewed scale would offset too much on its longer side.
+2. *Carried distance.* d se(phi_s) / se(phi_psi), with d the distance from psi_hat to the estimate's own one-sided limit on that side.
 
-    lower limit = psi_hat - b_hat - sqrt(max(0, d_L^2 + q^2 - 2 r d_L q)) - m,    upper limit = psi_hat + b_hat + sqrt(max(0, d_U^2 + q^2 - 2 r d_U q)) + m,
+With several splits the errors come from the median rule, which obeys no triangle inequality. rho is then cut, and where se(phi_s) exceeds the sum of the two parts' errors the ellipse distance grows by that ratio.
+The rule gives the half-width, and the caller adds it to the reported end. The two harnesses that read the inner side of an end use the same rule with the side swapped.
 
-with r = 0 when S, se(phi_psi) or se(phi_b) is 0. The stopping margin m is an allowance for bias, so it is added outside the root: m is the distance with the margin minus the distance without it.
-With several splits the reported end is a median over splits, not psi_hat -/+ b_hat, so the rule gives the *half-width*, and the caller adds it to the reported end.
+- *It is asymptotically Theorem 4's limit.* On each scale the move is linear to first order, so distance 1 is z se(phi_s) (1 + O(1/sqrt(n))), and so is distance 2. This holds at every fixed s, whether or not theta(s) lies in (0, 1).
+- *At s = 0 both distances are d,* so a bound at no confounding agrees with the estimate's `ci`.
+- *It is nested in the level, without a stopping margin.* What the margin adds shrinks as the level rises, so with a margin near one standard error the order can break by a few percent. Without one, the region grows with z, each part's move is monotone, so its maximum lies on the edge and grows; d / se(phi_psi) grows too.
+- *The robustness value is one root.* On one split and the outer side, the distance from psi_hat to the limit is convex and strictly rising in s. The ellipse part is a maximum of functions linear in s, each rising. The carried part starts at the same value and is convex, so where it exceeds the ellipse part it is above its own start and rises from there on.
+- *It is continuous in s.* The old rule jumps where the end crosses 0 or 1.
 
-Two harnesses also read the *inner* side of an end, for a two-sided interval about it. There the other distance of each part applies, with the same c and r:
+**Why not the root of rev 6.** Rev 6 joined d with a log-scale distance q of the bias term by the correlated MOVER root, sqrt(d^2 + q^2 - 2 r d q). [independent-review.md](independent-review.md), finding 1, found that a higher level can give a shorter limit.
+[The check](independent-review-check.md) found the cause: with nearly all outcomes in one arm, r is near 1 and d and q nearly cancel, and the limit covers as little as .70. Both are repaired here.
 
-    q_in = b_hat (1 - exp(-z S se(phi_b) / b_hat)),
-    lower end, upper limit: half-width sqrt(max(0, d_U^2 + q_in^2 - 2 r d_U q_in)) + m,    upper end, lower limit: the same with d_L.
+**The choice among rules (rev 7).** [evidence/rules/](evidence/rules/) stores the parts of each end, then reads every candidate on the same draws: 4,000 draws of 10 laws with covariates (`sim.py`), and 1,200 to 2,500 of 5 laws with unequal arms and none (`sim_lopsided.py`).
+Lowest one-sided .95 coverage over both ends and all strengths of the arm named (error about .004 to .008):
 
-This is MOVER for the sum of two correlated estimates, each with its own asymmetric interval. Three facts carry it:
+| law, arm (outcomes in it, in the other) | old | normal | root, rev 6 | root with the floor of the check | carried alone | **shipped** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,000: `ey1` (420, 375) | .922 | .946 | .947 | .947 | .947 | **.947** |
+| 2,000: `ey0` (37, 80) | .855 | .929 | .943 | .943 | .916 | **.945** |
+| 1,000: `ey1` (17, 6) | .901 | .912 | .902 | .905 | .859 | **.913** |
+| 1,000, high risks: `ey1` | .881 | .884 | .927 | .927 | .863 | **.937** |
+| 1,000, no covariate effect: `ey1` (10, 0) | .811 | .913 | .700 | .946 | .879 | **.946** |
+| the same, `ey1` (10, 1) | .574 | .680 | .786 | .885 | .650 | **.874** |
+| the same, `ey0` (1, 10) | .815 | .900 | .824 | .834 | .735 | **.861** |
+| 2,000, no covariate effect: `ey1` (19, 2) | .666 | .839 | .804 | .899 | .828 | **.897** |
+| the same, `ey0` (2, 19) | .936 | .936 | .898 | .898 | .803 | **.919** |
+| 5,000, no covariate effect: `ey1` (50, 0) | .813 | .948 | .770 | .938 | .938 | **.938** |
+| the same, `ey1` (100, 5) | .849 | .849 | .871 | .897 | .827 | **.877** |
+| the same, `ey0` (5, 100) | .912 | .892 | .934 | .934 | .857 | **.941** |
 
-- *It is asymptotically Theorem 4's limit.* The logit interval has d = z se(phi_psi) + O(1/n), and the log interval q = z S se(phi_b) + O(1/n). Put the leading terms in the root: it becomes z^2 se(phi_s)^2, by
-  the definition of c. So the limit differs from Theorem 4's by O(1/n), at every fixed s, whether or not theta(s) lies in (0, 1).
-- *At s = 0 it is the estimate's own limit,* so the agreement of a bound at no confounding with the estimate's `ci` holds, as now.
-- *It is continuous in s.* The shipped rule jumps where the end crosses 0 or 1, which also puts a jump under the root finder of the robustness value.
-
-The logit scale is right for a mean because its standard error shrinks as the mean nears 0 or 1. The end of a bound is not a mean of a binary
-variable: at a fixed s its error stays of the order of se(phi_s) wherever it lies. The limit may lie outside [0, 1], as the bound itself does.
-
-**The choice among rules.** [evidence/variants.py](evidence/variants.py) compares five rules on the lower and upper limits of `ey1` and `ey0`, in sample, at five strengths, for common and rare outcomes. The lowest .95 coverage over the 20 ends and strengths of each law:
-
-| rule for the moved end | n = 2,000, 375 events in an arm | 2,000, 37 | 1,000, 38 | 1,000, 6 |
-| --- | ---: | ---: | ---: | ---: |
-| shipped: the estimate's scale at the end | .917 | .848 | .917 | .900 |
-| normal | .940 | .935 | .927 | .878 |
-| the estimate's own multiples carried to the end | .942 | .922 | .921 | .855 |
-| MOVER, symmetric interval for the bias term | .942 | .940 | .934 | .895 |
-| **MOVER, log interval for the bias term** | .942 | .943 | .938 | .905 |
-
-(2,800 to 3,840 draws a law, error about .004; events are the expected number in the rarest arm.)
-
-The rule with the log interval is chosen. On common outcomes it equals the symmetric MOVER rule (`repaired` in pilot.csv) to within .002, so the pilot stands for it. On rare ones it is the best of the rules that return the estimate's own limit at zero strength.
-It is not exact there: with about 6 events in an arm the lower limit still covers .905 at one strength, because the estimate and the bias term are strongly correlated and both skewed. The minima above fall in different cells. In the same cell of that law the repair can cover less than the shipped rule: .905 against .938 (`ey1`, multiplier .274) and .925 against .965 (`ey0`, .105), both lower limits.
-The docs say so, and the event floor keeps such fits out of every row. The choice stands, because the shipped rule falls to .848 where the event count is six times higher.
-A normal limit loses the agreement with `ci` at zero strength, and its worst end covers .878 on the rarest law. The estimate's own multiples carried to the end, as an `ate` of a binary outcome uses them, are the worst of the five on the rarest law. For an `ate` they stay: they
-come from two means and are near normal (finding 4), and the review measured .914 to .942 with them against .888 to .911 for a normal limit on a rare law.
+The full tables are `cmp-a.csv` and `cmp-b.csv`. The shipped rule is `P3` there. The largest of the root, the ellipse and the carried distance (`M2`) covers up to .02 more in the worst cells, but it keeps the root, whose level order can break, and so does the root with the floor (`nest.py`: rarely, at r above .9997).
+A nested limit is the better property, because a limit that shortens as the level rises has no reading. In an arm with about 1 outcome the shipped rule covers about .86, as the estimate's own interval does. The normal limit reaches .90 there, but it falls to .68 in the other arm, and it does not return the estimate's own limit at zero strength.
+The earlier comparison ([evidence/variants.py](evidence/variants.py), five rules on four laws with comparable arms) chose the root; it had no law with unequal arms.
 
 **Finite-sample bias (finding 5).** By Lemma 3 the cross-fitted nu^2 is low by ||alpha_hat - alpha||^2 on average, and the residual variance of an
 out-of-fold regression is high by ||Q_hat - Q||^2. With parametric nuisances both are of order p/n, so the end is off by s times a multiple of p/n, and in standard
@@ -152,11 +148,11 @@ usual product of nuisance errors plus the two squared errors above, which vanish
 
 **Part A**
 
-1. `sensitivity/_limits.py`: a new `moved_mean_half_width(estimate, *, level, bias, bias_std_error, end_std_error, end, side, margin)` computes the half-width of section 2 for one end and one side of it, so the inner sides are there too. It reads d_L and d_U from
+1. `sensitivity/_limits.py`: a new `moved_mean_half_width(estimate, *, level, bias, bias_std_error, end_std_error, end, side, margin)` computes the half-width of section 2 for one end and one side of it, so the inner sides are there too. It reads d from
    `interval_reference(estimate, level=level, sided="one", std_error=<own>)`, m from a second read with the margin, and z from the same reference (t when it has degrees of freedom).
 2. `ovb:_clamped_limit` (`:3896`) calls it for the outer side when `estimate.interval_scale == "range_logit"`, adds the result to the end it already has, and `bound_limits` otherwise. The own, bias and end standard errors all come from the
    one operator `_bound_std_error` with the same leverage factor (`:3907`), so r is a correlation. With several splits b_hat and its error are combined by
-   `_median_rule`, as the end's are. The median rule obeys no triangle inequality, so c can then fall below its bound: r is clipped at 1 only, never at -1, which would shorten the limit. An estimate whose status withholds its interval keeps `bound_limits`'s diagnostic path.
+   `_median_rule`, as the end's are. The median rule obeys no triangle inequality, so c can then fall below its bound: the correlation is cut and the distance scaled, as section 2 says. An estimate whose status withholds its interval keeps `bound_limits`'s diagnostic path.
    The clamp at the point end (`:3943`) stays after it.
 3. `bound_limits` keeps its fallback for a mean on or past the edge, now for `marginal.py` only, and its docstring says so. The docstrings of `_limit` (`:3862-3888`) and
    `omitted_variable_bounds` state the new rule.
@@ -185,13 +181,13 @@ fit was measured and that another rests on the rate condition. All say that anot
 
 | rule | witness | mutation control |
 | --- | --- | --- |
-| repaired limit, closed form | hand-made curves with known variances and correlation, ends at .5, .95, 1.05 and -.02, the outer and the inner side of both, against numbers worked by hand | replace r by 0; flip its sign; read the logit at the end; swap d_L and d_U; use the symmetric q; swap q and q_in |
+| repaired limit | hand-made curves with known variances and correlation, ends at .5, .95, 1.05 and -.02, the outer and the inner side of both, against numbers worked by hand | replace r by 0; flip its sign; read the logit at the end; swap the sides of a part; a symmetric bias term; no tangent; no offset cap; no carried distance |
 | s = 0 | both limits equal `ci` at the matching level, with and without a stopping margin and an arm-leverage factor; no warning and no NaN from 0/0. The same with a bias curve that is zero at a positive strength | drop the factor from one of the three standard errors |
-| margin | the limit with a margin lies further out by m exactly, at every strength | put it under the root |
-| monotone | the limits widen with the level, and move outward with the strength, over a grid of real fits with means from .02 to .98 | |
+| margin | the limit with a margin lies further out by m exactly, at every strength | put it inside the maximum |
+| monotone | the limits widen with the level, and move outward with the strength, over random inputs that hold the independent review's, with r near 1 | |
 | continuity | the limit over a grid of strengths that takes the end through 1 has no step above the grid's slope; the robustness value solves its equation | put the fallback back |
 | asymptotic equality | (limit - normal limit) x sqrt(n) falls as n grows from 500 to 50,000 on resampled curves | the shipped rule at an end of .98 fails |
-| several splits | on five-split curves that break the triangle inequality, the half-width at d = z se(phi_psi) and q = z S se(phi_b) is at least the median rule's; end minus limit is the half-width, from the median end | clip r at -1; start from psi_hat - b_hat |
+| several splits | on five-split curves that break the triangle inequality, the half-width to first order is at least the median rule's; end minus limit is the half-width, from the median end | drop the ratio past the triangle; start from psi_hat - b_hat |
 | unchanged limits | `ate`, `att`, `atc`, a continuous outcome and every marginal limit equal main's | |
 | harness equality | each harness rebuilds the shipped limit | the old rule raises `HarnessMismatch` |
 | rows | each row licensed on a fresh draw of each of its cells; descriptive on one step past every axis: a third arm, weights, clusters, a missing outcome, a known mechanism, `g_bounds`, 3 folds, `repeats`, n = 1,999, the covariate cap, strength, level .90 and .99 | drop the axis |

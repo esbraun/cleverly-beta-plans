@@ -1,6 +1,6 @@
 # X326 Part B brief: the `ovb-limit-plain` study and the registry rows
 
-For the thread that takes Part B, and through it for the three runner threads. The design is [plan.md](plan.md) rev 6, sections 1, 3 (items 5 to 10), 4 and 5; this page gives the order, the split
+For the thread that takes Part B, and through it for the three runner threads. The design is [plan.md](plan.md) rev 7, sections 1, 3 (items 5 to 10), 4 and 5; this page gives the order, the split
 and what Part A left. **No run can start yet:** the study module, its design test and its pilot do not exist. Steps 1 to 4 below come first, in one row thread.
 
 ## Start state
@@ -8,7 +8,8 @@ and what Part A left. **No run can start yet:** the study module, its design tes
 - Part A is merged: @@MERGE@@. The study must run on a commit that holds it.
 - Scripts to start from: [evidence/pilot.py](evidence/pilot.py) (laws, learners, truths), [evidence/size.py](evidence/size.py) (predicted coverage and pass probability), and in cleverly-tmle
   `tests/studies/ovb_limit_default_level*.py` (harness, families, gates, shard merge), `ovb_limit_coverage.end_interval` and `sensitivity/_limits.py::moved_mean_half_width`.
-- Rule change since the pilot: past a relative error z se(b)/b of 1, the log interval follows its tangent (plan section 2). It cannot act at the sizes of this study, where that error is far below 1.
+- Rule change since the pilot: plan rev 7, section 2, replaces the root that `pilot.py` calls `repaired`. On common outcomes the two agree in coverage (see `375` in `evidence/rules/cmp-a.csv`), so the pilot's numbers stand for planning. Step 2 reads the shipped rule.
+- With nearly all outcomes in one arm, the limit of the fuller arm's mean covers about .87 to .95 at .95. The event floor of plan section 1 counts the *smallest* arm, so it keeps such fits out of every row. Keep it that way.
 - The `moved_logit_control` needs the *old* rule, which no longer ships: rebuild it in the study from `bound_limits` at the moved end.
 - Overlap: X325 changes the variance operator of fold-evaluated ends. No fit of this study is fold-evaluated, but merge main before the declaration.
 

@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Part A is in CI. Reviews a, b and c are remediated, with no blocker or major left. Merge as a merge commit when every job is green.
+- State: Part A has a new rule after the independent review (plan rev 7, [remediation.md](remediation.md)). Review d is clean of blockers and majors. The paired probe of the new rule and the diagnostic are running.
 - Branches: cleverly-tmle `claude/project-thread-r5yci1`.
 - Open PRs: cleverly-tmle 1310 (labelled `full-ci`, because shared evidence code changed).
 - Running jobs: none.
 - Open decisions: none.
 - Waits for: nothing. X321 merged on 2026-12-24 in cleverly-tmle PR 1307, with study D passing every gated cell.
-- Next step: merge PR 1310, then Part B from [brief-part-b.md](brief-part-b.md). X325 (`codex/x325-folds`) edits `_clamped_limit` too; whichever lands second merges main and keeps both.
+- Next step: put the numbers of both runs in the docs, one more independent review of the changed rule, merge PR 1310, then Part B from [brief-part-b.md](brief-part-b.md). X325 (`codex/x325-folds`) edits `_clamped_limit` too; whichever lands second merges main and keeps both.
 - Follow-up: [X328](../X328/scope.md), whether other registry rows need a cap on p^2/n.
 
 ## Log
@@ -30,3 +30,5 @@ One dated entry per step, newest last.
 - 2026-12-24: [impl-review-b.md](impl-review-b.md) (1 major, a stale sentence) and [impl-review-c.md](impl-review-c.md) on the merge with X325 (2 majors, both missing tests): all adopted. The combined code was right.
 - 2026-12-24: cleverly-tmle PR 1310 opened, on main with X325 and X317.
 - 2026-12-24: [X329](../X329/scope.md) opened: a rerun of `learned-rule-ovb-limits` stops at S5 on main.
+- 2026-12-24: independent review: 1 major (the root rule fails with nearly all outcomes in one arm), 6 minor. Plan rev 7 replaces the root; [evidence/rules/](evidence/rules/) compares eight rules on 15 laws.
+- 2026-12-24: [impl-review-d.md](impl-review-d.md) of the new rule: 0 blockers, 0 majors, 7 minors, 3 nits, all adopted ([remediation.md](remediation.md)).
