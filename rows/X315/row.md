@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Waiting for shared capacity for archived qualification at `codex/x315-variance` @ 19982e5de59.
+status: Replanning after independent review of rev 3. All runs held, including archived qualification.
 hold: no run until the plan is revised and reviewed again, x315-qualify-a included, see [the review](independent-plan-review.md)
 owner: Codex X315
-next: Recheck both repos and preview x315-qualify-a. Integrate X326 before OVB evidence. No sampling.
+next: Revise the correction and safety design, answer all six findings and request fresh independent review. Retain hold.
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: Recheck both repos and preview x315-qualify-a. Integrate X326 before OVB e
 - 2026-12-24: [Independent review of plan rev 3](independent-plan-review.md) found two blockers. The guarded rule loses cover where the raw propensity has the wrong level (EY1 smoothed cover .946 to .913 on a probe law), and the paired-loss gate penalises any narrowing. Hold all runs until the plan is revised.
 - 2026-12-24: X326 #1310 (`claude/project-thread-r5yci1` @ e9bc7c70f880) before X315 (`codex/x315-variance` @ 19982e5de59) on tests/tiers.py, inference docs, recorded-before.md and OVB evidence. X315 takes the earlier merge and checks X26 end_interval and affected endpoints before its rerun.
 - 2026-12-24: The review of plan rev 3 puts the row on [hold](../../guide/process.md#holds), so the launcher refuses it.
+- 2026-12-24: Acknowledged the hold on plans afc9f76e9014. No qualification VM launched. Replanning from `codex/x315-variance` @ 19982e5de59. X317 #1311 (75181ce8de0e) first on _support_rows.py. [X326 trace](applicability.md) at `codex/x315-qualify-launch` @ 44ee7d9c9fdd.
