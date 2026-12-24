@@ -1,5 +1,5 @@
 # X314 frozen check of the targeting repair
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 Prospective decision for [finding 1](independent-plan-review-2.md). The old
 outcomes informed the design. There are no candidate readings. This is a
@@ -17,7 +17,10 @@ and S4000 (4,000) from plans `11b74042d4ff:rows/X314/pilot-data/pilot/`.
 Verify row digests and the original schedule, draw and fold seeds from
 `phase_jobs("pilot")` at library `e8935ffeb594` under `tests/studies/drtmle_sparse_support.py`.
 Keep the `drtmle_sparse_support_laws.py` sample, covariates, learners, ten folds,
-guard, order, stopping and truths. Pair all four full fits by key.
+guard, order, stopping and truths. Pair all four full fits by (schedule cell, draw). Verify the
+filename, run digest, full metadata and n against the schedule. Both rows use
+law S, but their cells are S and S4000. Reject a fixture swapping equal draw
+numbers across sizes.
 
 | Fit | Automatic bounds as shipped by that version | Explicit (.0001, .9999) |
 | --- | --- | --- |
@@ -148,7 +151,8 @@ one reading, with the frozen L and adverse O comparisons still mandatory.
 
 Give exact two-sided 99% binomial intervals for each rate, including
 discordance and zero-event counts. Use the original pilot bootstrap seed
-per setting and sampling order from `drtmle_sparse_support_metrics.py`
+for each schedule cell, `phase_jobs("pilot")[1][cell]` with cell S or S4000,
+and sampling order from `drtmle_sparse_support_metrics.py`
 at e8935ffeb594, 10,000 paired resamples of 400 complete keys with replacement,
 same indices for every fit and target. Reselect masks, recompute all SDs,
 ratios and differences, then take linearly interpolated .005 and .995
@@ -156,7 +160,13 @@ quantiles. Any missing, nonfinite or invalid required reading, zero SD or
 undefined required resample blocks passage. Identical pairs can give a
 point mass at zero difference or unit ratio. Report the exact discordance
 upper limit alongside it. Even zero events in 44 keys permits about 11%
-at the upper end. These are finite-panel stability checks with pointwise
+at the upper end. Near-identity of coverage on those keys is intentional for
+this regression check. One discordance passes the observed margin but normally
+fails the interval gate. Conditional on 44 selected copies, three repeats
+of the discordance give 3/44 above .06. See the [paired calculation](frozen-acceptance-review.md).
+Test zero and one discordance with fixed indices showing both the point
+and interval decisions. A failure triggers diagnosis and implies no population
+difference on its own. These are finite-panel stability checks with pointwise
 uncertainty, never population equivalence or evidence for nominal coverage.
 
 ## Disposition
