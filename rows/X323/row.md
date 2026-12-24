@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Refuse a derived estimate of a clustered fit that gets no cluster codes](scope.md)
-status: S2 fix, GCP verification on `codex/x323-cluster` @ fbced5a7923d
+status: S2 fix, PR preparation on `codex/x323-cluster` @ 4388c36da84c
 owner: Codex X323
-next: Check docs build and seven targeted modules, confirm VM and disk cleanup, then verify X301 and the PR body.
+next: Check merged state and docs impact, open the library PR, and verify CI and merge order.
 ---
 
 ## Log
@@ -20,3 +20,6 @@ next: Check docs build and seven targeted modules, confirm VM and disk cleanup, 
 - 2026-12-23: Implemented the eleven helper checks at fbced5a7923d. All 83 new tests and six shared cases passed. [Verification](verification.md) records the mutation and 84 exact comparisons.
 - 2026-12-23: [Implementation review](implementation-review.md) cleared fbced5a7923d with zero findings. The final mutation failed 73 of 83 cases. No studies apply. GCP was full at preflight.
 - 2026-12-23: Launched x323-docs-a through study_vm.py after the preview and two occupied slots. One Spot VM, two hours reserved at USD 0.26. No study artifacts.
+- 2026-12-23: GCP docs build and 506 tests passed. Verified deletion of the VM and disk, estimated USD 0.0316. No studies. [Verification](verification.md) and [draft](pr-body.md) updated.
+- 2026-12-23: Incorporated X301 #1301 at b6a1b2308b7e. X323 head 4388c36da84c has an unchanged six-file patch. X237 #1303 edits support after the argument checks, with a clean trial merge.
+- 2026-12-23: X237 #1303 (`claude/project-thread-2p7gdd` @ a758cbf7182c) and X323 (`codex/x323-cluster` @ 4388c36da84c) share inference/results.py and the inference reference. First green and ready lands first. The second builds on the first through the combined merge, preserving both the early cluster checks and later width support. Trial merge clean. No refresh of an open PR unless conflicted or needed for failing CI.
