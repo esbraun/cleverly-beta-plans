@@ -123,3 +123,78 @@ Statement 3 of section 1 gives coverage on 896 fits (1 to 20 treated followers) 
 | 8 | adopted | section 4 |
 | 9 | adopted | section 4 |
 | 10 | adopted: 896 fits throughout | section 1 |
+
+## Repeat review (rev 2)
+
+**Verdict: not clean.** Counts: 0 blocker, 1 major, 4 minor, 2 nit. The change itself in section 2 needs no edit. All findings are corrections to sections 3 and 5.
+
+Scope: only the remediations of rev 1's findings and what they touched. Code read at `946392b3`. Refits ran on an export of the prototype `19ac5019`, not on the working tree.
+
+### Remediations checked
+
+| finding | answered? |
+| --- | --- |
+| 1 | yes. The scope is cross-fitted only, and the test fails when the condition is dropped. Documentation: R3 |
+| 2 | in part: S5 is right, S4 is missing (R1), and the shares quoted are not the published ones (R2) |
+| 3 | yes. On the 461 reported draws the lower limit covers 0.794 and the upper 0.996 (default strengths) |
+| 4 | yes. Statement 3 is limited and the limit goes to `inference.md`. The coverage by arm count that was asked for is not reported; the 0.848 reading stands in for it |
+| 5, 6, 10 | yes |
+| 7 | in part: R4 |
+| 8, 9 | yes. Each new test row names a mutation that would fail it |
+
+S5 numbers reproduced from the committed `property-replicates.parquet`:
+
+- 489 draws are labelled at some level: 20 at z = 0 and 476 at z = 1.
+- I refitted all 489. None stays labelled. Estimate, standard error, truth and `covered` are identical. Six of the 461 reported z = 1 draws stay out of scope for another reason (`configuration`).
+- In-scope coverage at z = 1 becomes 0.942 to 0.952, and moves by at most 0.0036.
+- The 99% lower end of the in-scope share becomes 0.992 at z = 0 and 0.991 at z = 1.
+- No S5 verdict flips. The gated coverage, refusal and paired-level clauses read all reported draws, so they do not move. The only gated clause that moves is the in-scope share, and it rises.
+- The corrected z = 0 rows of section 1 (8 and 17) are right.
+
+### R1. Major. S4 is affected too, and the plan names only S5
+
+`default_level_shares.py` keeps only cells that start with `S5`. The same parquet holds 27 of 20,000 draws of `S4_s2`, a stratum's learned-rule value (cross-fitted, five folds), as `sparse_arm_plugin` with `in_scope = 0`. Section 2 changes stratum values, so these move. I refitted all 27 under the prototype: every one goes to `influence_curve` and `in_scope = 1`, with identical numbers.
+
+- `ovb-limit-default-level`: the `S4_s2` in-scope share goes from 0.99865 to 1, and its in-scope coverage equals the coverage over all draws (0.9498 for `lower__default`, 0.9542 for `upper__measured`). No verdict flips.
+- `learned-rule-ovb-limits`: S4 is in `GATED`, so `check_support` stops on such a draw as it does on S5. At 27 in 20,000, about 5 of its 4,000 S4 property draws would stop it on main. This is an expected rate; I did not run those draws. The acceptance test covers S5 only.
+
+No other learned-rule cell of the parquet (S1, S2, S3, S6, S7) holds the label.
+
+**Remediation.** Name S4 in section 5, in the `recorded-before.md` row and in the page note. Drop the `S5` filter in the script. Extend the acceptance label check to the 4,000 S4 property draws.
+
+### R2. Minor. Section 5 quotes shares that the study does not publish
+
+The study computes `in_scope_share` over reported draws (`reported_rows`; `summarize_properties`). The published values are 0.9934 at z = 0 and 0.9703 at z = 1, and they become 0.9936 and 0.9931. The plan gives 0.9386 to 0.9388 and 0.968 to 0.990 over all draws, with refused draws counted as out of scope. The committed script now drops withheld draws, so it does not print the plan's numbers either.
+
+**Remediation.** Quote 0.9934 to 0.9936 and 0.9703 to 0.9931 in section 5 and in the page note.
+
+### R3. Minor. The planned `inference.md` sentence is wrong for known regimes
+
+Section 3 plans "in-sample fits, contrasts and the rest count by arm". A declared deterministic regime with no intermediate goes to `regime_counts` whatever `cross_fit` is (`TMLE._leveraged`). In sample its mean still counts its followers as one block. Its contrasts read the regimes' one-block counts, as section 2 itself says.
+
+**Remediation.** Limit the sentence to estimates that take the label without a correction (a learned rule, or a regime at an intermediate level). State that a known regime's own rule is unchanged. Say the same in the user guide and in F44(e).
+
+### R4. Minor. Two effects of the text change are not listed
+
+- `shown_reason` of the `sparse_arm_plugin` record is the text that `_sparse_support` puts in `support.reason`. It says "of an arm this estimate reads", and section 3 omits it.
+- `SPARSE_ARM_UNCORRECTED` is printed in the committed output of `msm-projections.ipynb` and `schedules-and-intensity.ipynb`, and `shown_reason` is too. Editing either makes those outputs stale. Both notebooks show estimates still counted by arm, for which the present words are right.
+
+**Remediation.** Give the one-block case its own sentence, or list both notebooks and the slow notebook check that `CLAUDE.md` asks for.
+
+### R5. Minor. "They read no label" is false for one study
+
+`in-sample-design-width` fits `LearnedRule()` and stores `label_supported` from `estimate.support.label` (`_design_width_law.py:378`, `in_sample_design_width_properties.py:235`). It is unaffected because its fits have `cross_fit=False`, which is the scope finding 1 added. Without that condition it could move.
+
+**Remediation.** Give that study its own row with this reason.
+
+### R6. Nit. The script does not say which code it needs
+
+"Run them from a cleverly-tmle checkout" is not enough for `default_level_shares.py`. On `946392b3` it reproduces the old labels. Name the changed branch. The Evidence list also omits this script.
+
+### R7. Nit. Finding 3 asked the page to say that the draws now read `supported`
+
+Section 3 lists the numbers and the direction, but not this.
+
+## Remediation (plan rev 3)
+
+All seven adopted. R1: S4 is in section 5, the ledger row, the page note, the script (it takes the cell) and the acceptance check. R2: shares are over reported draws. R3: `inference.md` gets a table by estimate, with known regimes apart. R4: a separate sentence for the one-block case; the shared texts stay. R5: `in-sample-design-width` named. R6: the script says which code it needs. R7: the page says the draws read `supported`.
