@@ -1,14 +1,16 @@
 # X288
 ## Current state
 
-- State. library #1296 retesting after conflict resolution. Claim #2199 and reviewed plan #2202 merged.
-- Branches. Library `codex/x288-family` @ 55c38b040a5.
-- Open PRs. Library #1296 failed on 55c38b040a5. Resolve reported conflict by retaining both tiers.py entries.
-- Running jobs. GCP targeted checks on codex/x288-remediation at 9ef27e0c769, one-hour Spot limit. No local queue.
+- State. library #1296 CI running after remediation. Claim #2199 and reviewed plan #2202 merged.
+- Branches. Library `codex/x288-family` @ 0e523af13a4.
+- Open PRs. Library #1296 mergeable, CI run 51496991717 in progress.
+- Running jobs. GitHub CI only. Verified deletion of both X288 Spot instances, disks and artifact prefixes. No local queue.
 - Open decisions. None for Eric. No study inputs or estimates change.
-- Next step. Check GCP results and regenerated notebook on codex/x288-remediation before updating the PR.
+- Next step. Verify green jobs, merge and check main before archival.
 
-The reviewed correction 43f07b70b4e and paragraph split 9ef5743a59b now include main e4fbbc29054.
-Verify test_design_width, summaries, band family and mapping, test tiers, prose, docs and all three
-affected tutorials. Push the generated schedules-and-intensity notebook to the remediation branch,
-then fast-forward codex/x288-family after verification.
+GCP checks after resolving the tier conflict with main kept both entries. Python 3.11
+passed 3,945 targeted tests. The final generated schedules notebook has one warning, clean
+provenance at cc33fcf9163, and blob 7927132bdd054d4ed5d26d166e03e5d442589481.
+All 30 runtime and artifact tests for the three notebooks passed, including slow refits.
+Ruff, mypy, prose, docs build and final docs impact passed. See review-retest.md.
+The remediation branch was fast-forwarded into the library PR.
