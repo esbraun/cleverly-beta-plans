@@ -1,0 +1,37 @@
+# X325 targeted verification
+
+This is a code and documentation check, with no study, simulations, evidence
+generation, study decisions or thresholds. Use one available GCP slot through
+the launcher only. The row requires GCP for expensive checks. Allow up to one
+hour including setup (USD 0.13 reservation). Use the exact integrated branch
+and head in progress.md. Check ownership and open work in both repos again.
+Preview the wave, check VM availability and respect the shared cap. Use the
+operator guide and a fresh label starting x325 for any interrupted attempt.
+
+On the VM take a clean LF checkout of the public library at the pinned head.
+Check HEAD and git status before starting. Use these commands from its root
+with the five thread limits at 1. Include every new unit file in the diff.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+uv sync --locked --python 3.13 --extra dev --extra docs
+. .venv/bin/activate
+ruff check .
+ruff format --check .
+mypy
+python -m pytest -q -n 4 --dist loadgroup \
+  tests/unit/test_{fold_evaluated_cluster_refusal,fold_evaluated_cluster_variance,fold_evaluated_ratio_bias}.py \
+  tests/unit/test_{cluster_centring,cluster_ratio_variance,known_score_att,learned_rule_bound_limits}.py \
+  tests/unit/test_{omitted_variable_repeats,omitted_variable_standard_error,omitted_variable_plugin_limits}.py \
+  tests/unit/test_{few_cluster_reference,sweep_coverage,plotting_result_matrix}.py tests/unit/test_omitted_variable_fold_limits.py
+python -m tests.prose
+nox -s docs
+```
+
+Record commands, exit codes, totals, failures and any undecided prose findings.
+Keep the runner session active by foreground polling at most every three minutes
+until terminal. Save each finished check and partial results at checkpoints
+to codex/x325-checks in plans through the operator, never raw logs or identifiers.
+Resume only unfinished checks from verified checkpoints after a restart.
+No code changes, threshold edits or reruns to change outcomes. The operator
+deletes only this run's VM once outputs are safe and verifies disk removal.
