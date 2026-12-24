@@ -15,3 +15,12 @@ of fbbda62f121..16e98f3f6fd using the [remediation table](pilot-implementation-r
 - Minor 2. records.py:190–193 selects the first error alphabetically.
   When guarded and M1 both fail on law 11 this reports M1 first. Use
   declared fit order in publication and replay. Test both failures together.
+
+## Remediation
+
+| Finding | Action | Commit |
+| --- | --- | --- |
+| Major 2 | Validate each fit for JSON safety. Preserve timing, error and other versions across both original and diagnostic nonfinite failures. Exercise checkpoint replay. | 788800aec20 |
+| Minor 2 | Select errors in declared fit order on publication and replay. Pin simultaneous failures. | c7f6f61e36b |
+
+Adopted both. The executor reports 18 deterministic driver checks and Ruff passed.
