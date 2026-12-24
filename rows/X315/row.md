@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: waiting for independent review of plan rev 6 at 3b94eb54831ee250f5ded3f8cc77ae8ad304ad21
+status: Replanning yield after outside review of rev 6. All runs remain held.
 hold: no run until the plan is revised and reviewed again, because rev 6's rule leaves owned cells red and its relevance screen would pass it, see [the repeat review](independent-plan-review-2.md)
 owner: Codex X315
-next: Reviewer outside this row to check rev 6 against independent-plan-review.md and plan4-repeat.md and decide the hold. No runs.
+next: Derive an owner-specific development gate before sizing, compare defensible corrections with the required endpoint shifts, and seek outside repeat review.
 ---
 
 ## Log
@@ -36,3 +36,4 @@ next: Reviewer outside this row to check rev 6 against independent-plan-review.m
 - 2026-12-24: [Rev 5](plan.md) on `codex/x315-rev5` @ 59903c6dd839 addresses the [moderate-bias example](plan4-repeat.md#owner-remediation-in-rev-5). Request independent review of rev 5 against both review files. No new evidence or launch.
 - 2026-12-24: [Repeat](plan5-repeat.md) found no major or blocker at 59903c6dd839. [Rev 6](plan.md) on `codex/x315-rev6` @ 3b94eb54831e fixes the mutation and citation. Await outside review. No launch or clearance.
 - 2026-12-24: [Repeat independent review](independent-plan-review-2.md) of rev 6: the safety findings are settled, one blocker remains. On fresh draws the rule narrows J=1 EY0 by .0024 of the .0254 needed and J=3 EY0 by .0019 of .0127, and the development screen would pass it. Hold kept with a new reason.
+- 2026-12-24: Acknowledged [outside review 2](independent-plan-review-2.md) at e747cb5471c7. Earlier safety objections settled. Rev 6 sign gate misses clear yield failures, including J=1 and J=3. No launch or clearance.
