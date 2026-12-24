@@ -4,7 +4,7 @@ PRIORITY: fix study
 
 This brief covers only the two development streams in [the reviewed plan](plan.md), section 5. A separate run-only agent executes it after a clean design review. The assignment must pin **both** the reviewed library commit on `codex/x314-sparse` and the merged plans commit containing this brief. Never run a moving tip. The same pinned library and locked packages apply throughout. There is no registration run here.
 
-Library declaration: `codex/x314-sparse` @ 970ca1e5a8faba99cc49ff6b897a9ca97e042c82. No run until the review clears this exact tree.
+Library declaration: `codex/x314-sparse` @ b8036ff0f3dcae1eda6dcb397bad479e3e80191f. No run until the review clears this exact tree.
 
 ## Placement and limits
 
