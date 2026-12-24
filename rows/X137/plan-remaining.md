@@ -68,11 +68,11 @@ solve for the aliased columns (`_alias_relation`) and `column_stack` over a list
   derivative of the mean, zero off risk and where the clip moved the prediction), the chain is
   `X'(w s)` and `X_later'(w f s_later (X p))`, and each curve term is `residual * (X p)`. A policy node
   sums the same products over its levels, one at a time.
-- `_factor` and `_Means.__call__` (`baselines.py:503, 557`): `slope = -X'(r m)/n` and the term is
+- `_factor` and `_Means.__call__` (`baselines.py:504, 557`): `slope = -X'(r m)/n` and the term is
   `fit_weights * r * (X solve(I, slope))`, with `r` the unit-weight residual. The score-sum check
   of `_factor` stays, with its mass summed by block.
-- `fit_ipw_cell` builds the factors once per regimen, cause and horizon (`baselines.py:654`),
-  though they depend on the mechanism alone. `_run_baseline` (`estimator.py:4993`) builds them
+- `fit_ipw_cell` builds the factors once per regimen, cause and horizon (`baselines.py:618`),
+  though they depend on the mechanism alone. `_run_baseline` (`estimator.py:5018`) builds them
   once and passes them in.
 - g-formula `curve_blocks` (`gformula.py:928`) and `draw_score` use the block methods when the
   response is binomial or Gaussian; the multinomial path keeps its rows.
