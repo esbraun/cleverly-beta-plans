@@ -2,9 +2,9 @@
 order: 284
 priority: S3.1
 title: [Verify Riesz sieve growth](scope.md)
-status: S3 cleverly-tmle #1301 merged at b6a1b2308b7, main CI 51501768527 pending
+status: S3 cleverly-tmle #1301 merged at b6a1b2308b7, waiting for main CI 51505048261
 owner: Codex X301
-next: Verify main CI 51501768527 and archive X301 with close-row after green.
+next: Verify the main run containing X301 and close the row after green.
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: Verify main CI 51501768527 and archive X301 with close-row after green.
 - 2026-12-23: Final fixture review `codex/x301-ci` @ b443414bd477 passed. Five affected fixture cases and 11 support and assessment checks passed. Docs impact passed with the evidence index waiver. Opened cleverly-tmle #1301 at 25ac957524f.
 - 2026-12-23: X301 #1301 goes first on the Riesz lines in docs/technical-reference/inference.md. X323 starts from `codex/x323-cluster` @ f24f89524055 and will take the merged page before opening its PR. Its missing-code rule uses a separate section.
 - 2026-12-23: Merged cleverly-tmle #1301 as b6a1b2308b7 after 28 successful checks and three inapplicable jobs. The merged tree matches the merge of X318 main f24f8952405 and `codex/x301-growth` @ 25ac957524f. Main run 51501768527 started.
+- 2026-12-23: The X288 merge 90c893ccf2d includes b6a1b2308b7 and superseded the queued main run before any job ran. Following main run 51505048261. No X301 changes were lost.
