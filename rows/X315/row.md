@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: 3,600 pilot draws verified. Forecast authorized on x315-pilot-b at f56f55498c6. No acceptance.
+status: Verified [pilot reading](pilot-reading.md) and [forecast](sizing/forecast.json). Law 22 requires an independent precision extension. Acceptance held.
 owner: Codex X315
-next: Verify and back up the full forecast, preserve any escalations, review both sizing reports independently and confirm worker cleanup.
+next: Diagnose adverse imbalance and calibration sensitivities, declare and independently review follow-up. No registered or acceptance draws.
 ---
 
 ## Log
@@ -29,3 +29,4 @@ next: Verify and back up the full forecast, preserve any escalations, review bot
 - 2026-12-24: Free slot verified with plans f34a4e2df718, library b10cc1be853. Launched x315-pilot-b after preview, up to USD 0.26. [Continuation brief](pilot-requeue.md) per #2483 restores checkpoint 04da85b0d689. No new smoke.
 - 2026-12-24: Verified exact smoke01 bytes, two payload hashes, source tree, versions and recomputation at `codex/x315-variance` @ f56f55498c6. No new smoke. After fetching plans 35ee4ef41973 and library b10cc1be853, cleared the corrected pilot only.
 - 2026-12-24: One collision repair on law 17 draw 165. Verified 7,290 keys and states and 3,618 fit integers. [Pilot summary](sizing/pilot/summary.json) has 3,600 records, no errors or stops. Original backup `codex/x315-pilot-ckpt` @ 497a294dbd3a and plans `codex/x315-pilot-results` @ 320a40177d7a. After rechecking plans 83c42c65c9d1 and library b10cc1be853, authorized forecast.
+- 2026-12-24: x315-pilot-b finished. 1,803.815 seconds, estimate USD 0.06514. Clean exit and double verification. `codex/x315-pilot-ckpt` @ 83d6c18c0e22, `codex/x315-forecast` @ bd63147d1fcb. Plug-in ATT and ATC pass probabilities .0234 and .8855 are below .90. Start extension planning.
