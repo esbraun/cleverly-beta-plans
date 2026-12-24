@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: S3 cleverly-tmle #1302 open, full CI pending. Codex X210 owns EFA-027.
+- State: S3 cleverly-tmle #1302 full CI running. Codex X210 owns EFA-027.
 - Branches: Library `codex/x210-coverage` @ 016e63cc159. Plan 7ee81a72d380. Reviews `codex/x210-verification` @ 18cb71226034.
-- Open PRs: cleverly-tmle #1302, full CI pending.
-- Running jobs: None. Scratch: none.
+- Open PRs: cleverly-tmle #1302, full CI in progress at 016e63cc159.
+- Running jobs: GitHub Actions 51499133682. Scratch: %TEMP%/tmle-x210-check-a (runner logs and snapshot, local cleanup denied).
 - Open decisions: None for Eric.
-- Next step: Watch full CI 51499133682 and all checks on 016e63cc159. Merge only when green and conflict-free, verify main and archive.
+- Next step: Monitor 51499133682, merge on green and verify main. Keep the denied local runner cleanup separate from verified cloud deletion.
 
 ## Verification at 016e63cc159
 
