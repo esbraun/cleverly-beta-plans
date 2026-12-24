@@ -39,3 +39,7 @@ schedule before assignment. Never skip a receipt to meet a deadline.
 Attempts a and b created no VM. The failed insert settled to zero.
 The operator verified c and its disk absent after upload and remote check.
 No running jobs. Receipts retained privately. No booking for the census.
+
+Creation to deletion took 756 seconds (0.21 hours), USD 0.0273 at the
+launcher rate before storage and transfer. Local temporary data and both
+operator worktrees removed after the verified push.
