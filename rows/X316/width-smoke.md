@@ -97,6 +97,34 @@ a new assignment and label. From launch onward any failure, including a
 terminating native error, goes directly to private instance, reservation,
 disk and backup inspection and the cleanup section. Never abandon a live VM.
 
+## Private operator receipts · both briefs
+
+Before launch initialize an append-only log in approved durable private
+operator storage outside both repositories and disposable scratch. Set
+X316_PRIVATE_RECEIPTS to its protected file path. Use the existing file
+after restart. Keep one assigned operator as writer.
+
+~~~powershell
+function Write-X316Receipt([string]$step,[string]$state,[string]$detail) {
+  if (-not $env:X316_PRIVATE_RECEIPTS) { throw 'No durable receipt path' }
+  $record = [ordered]@{ time=[DateTime]::UtcNow.ToString('o'); attempt=$label
+    branch=$branch; pin=$pin; step=$step; state=$state; detail=$detail }
+  ($record | ConvertTo-Json -Compress) | Add-Content -Encoding utf8 -LiteralPath $env:X316_PRIVATE_RECEIPTS
+}
+Write-X316Receipt 'assignment' 'opened' $pin
+~~~
+
+Install and call this **before** the launch block. Before every step record
+its identity and started state. At exit immediately record actual exit status,
+completion or interruption, failures, verification and step-specific digests
+before advancing. Record snapshot label, key, archive hash, block inventory,
+verified remote commit and receipt time after each push. For census include
+every process disposition, merge digest and exit, original report SHA256,
+exact exit and blocker list, and separately the check digest and disposition.
+Use the runner's observed status, never a guess from files. Missing status,
+lost durable storage or inconsistent records block dependent work. Retain
+records through handoff privately. No object names or logs in either repo.
+
 Require one available slot and a fresh label. Only on final assignment,
 repeat the checks and run the following, one command at a time. Wait for
 this VM's own ready marker before copying the public helper from the pinned
@@ -414,7 +442,7 @@ a failed or partial checkpoint as a completed smoke.
 
 ~~~powershell
 if ($snapshot -cnotmatch '^snap-[A-Za-z0-9]{8}$') { throw 'Bad label' }
-$dir = Join-Path $scratch "$label-$snapshot"
+$dir = Join-Path $scratch "$label-$snapshot-$([guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Path $dir
 Push-Location $dir
 gcloud @flags storage cp "$($c.artifacts)/$vm/$snapshot/*" .
@@ -481,6 +509,13 @@ never overwrite a prefix. Check Git's stored bytes, including LF, before push.
 Push-Location $ck
 if (git status --porcelain) { throw 'Dirty checkpoint checkout' }
 $src = Join-Path $dir 'verified'
+# Smoke snapshots are cumulative. Census snapshots cover exactly one key.
+$scope = if ($branch -eq 'codex/x316-width-census-ckpt') { "$rel/$key" } else { $rel }
+foreach ($committed in (git ls-tree -r --name-only HEAD -- $scope)) {
+  $incoming = Join-Path $src $committed.Substring($rel.Length+1)
+  if (-not (Test-Path -LiteralPath $incoming -PathType Leaf)) { throw 'Short prefix, reconcile separately' }
+  if ((git hash-object --no-filters $incoming) -ne (git rev-parse "HEAD:$committed")) { throw 'Divergent prefix' }
+}
 foreach ($f in Get-ChildItem -File -Recurse -LiteralPath $src) {
   $dest = "$rel/" + [IO.Path]::GetRelativePath($src,$f.FullName).Replace('\','/')
   $hash = git hash-object --no-filters $f.FullName
@@ -514,6 +549,54 @@ clean worktree. No force, credentials on VM, PR or unrelated changes.
 
 On disconnect inspect the same worker, current PID, logs, done file, uploaded
 list, output and remote before doing anything else. Reattach to a live process.
+### Independent private reconciliation before any replacement
+
+For **each** attempt recorded in the durable assignment log, including
+all predecessors, set $label and $vm from that assignment. List objects
+even if the VM and uploaded journal disappeared. Do this after confirming
+the prior writers have stopped. Never rely on the journal as the inventory.
+
+~~~powershell
+$prefix = "$($c.artifacts)/$vm/"
+$objects = @(gcloud @flags storage ls "$prefix**")
+$pairs = [Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+foreach ($uri in $objects) {
+  if (-not $uri.StartsWith($prefix,[StringComparison]::Ordinal)) { throw 'Unexpected prefix' }
+  $name = $uri.Substring($prefix.Length)
+  if ($name -ceq 'ready.txt') { continue }
+  if ($name -cnotmatch '^(snap-[A-Za-z0-9]{8})/\1\.(tgz|sha256)$') { throw 'Inspect unknown object privately' }
+  $id = $Matches[1]
+  if (-not $pairs.ContainsKey($id)) { $pairs[$id] = @() }
+  $pairs[$id] += $Matches[2]
+}
+foreach ($id in $pairs.Keys) {
+  if ((($pairs[$id] | Where-Object { $_ } | Sort-Object) -join ',') -cne 'sha256,tgz') { throw 'Incomplete upload' }
+  $id
+}
+~~~
+
+For every pair including unseen labels, set $snapshot to the ID, repeat
+the fresh-directory download, checksum, restricted extraction, digest and
+private inspection above (use the census verifier for census). Infer a lost
+census key only from the single permitted top-level archive entry on the
+listing, then require its entire inventory to validate. Inspect unknown,
+incomplete, missing or expired objects and any listing failure privately.
+Stop for review on any unresolved evidence. Repeat the listing until stable.
+
+Group receipts by key (one cumulative key for smoke), sort each by increasing
+verified prefix length and compare every overlap byte-for-byte, including
+the pushed tree. Preserve **all** failures. If overlaps disagree, a failure
+has a successor or ordering cannot be established, stop. Mark a shorter
+identical historical receipt stale in the private log only, never stage or
+acknowledge it as new. For equal content record a duplicate. Advance only
+to a strict superset of the committed paths with identical prior hashes via
+the staging guard above. Reconcile the longest consistent prefix per key
+and confirm remote SHA before restoring. Require original completion and
+exit receipts for completed steps, including fully populated parts and
+reports. Never infer success from file counts, repeat a passed step or
+resume a failed one. A proven interrupted partial prefix alone can resume.
+Return ambiguous status to the row before dispatch.
+
 On verification or transport failure retain private copies and inspect logs,
 objects, running processes and disks. Secure any untransferred files before
 cleanup, without publishing unverified output. For preemption record lost time, last verified prefix and exact open step.

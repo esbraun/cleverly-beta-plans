@@ -63,7 +63,7 @@ Head `4332c5dfc7721a44a5da9f863219f77b1f2d248a`, base
 `db5a9683934db995ba3cf55a94ab8915f22b5108`, replay blob
 `b2f4682e2f092fb12d26601734a12f632f1bce7f`, recount blob
 `1e23413a320e43f17133c04f6d0da55f58b670ac`. Create only smoke's
-`verify` and `measure.py` helpers. Never invoke its start or step commands.
+`verify` helper. Never invoke its start or step commands.
 
 After empty out exists, use the operator's pinned Git tree to transfer.
 Use a new attempt subdirectory. For recovery use the same procedure with
@@ -79,7 +79,8 @@ git -C $plans archive --format=tar --output="$send/smoke.tar" "${smoke}:$source"
 $archives = @('smoke.tar')
 if (Test-Path -LiteralPath "$ck/$rel") {
   $tip = git -C $ck rev-parse HEAD
-  if (((git ls-remote origin "refs/heads/$branch") -split '\s+')[0] -ne $tip) { throw 'Checkpoint tip' }
+  $remote = @(git -C $ck ls-remote origin "refs/heads/$branch")
+  if ($remote.Count -ne 1 -or $remote[0] -cne "$tip`trefs/heads/$branch") { throw 'Checkpoint tip' }
   git -C $ck ls-tree -r "${tip}:$rel"
   git -C $ck archive --format=tar --output="$send/resume.tar" "${tip}:$rel"
   $archives += 'resume.tar'
@@ -183,9 +184,14 @@ cd head
 SH
 ~~~
 
-On recovery inspect the exact remote and private snapshot state, including
-later uploaded but unpushed prefixes. Verify and push any new complete blocks
-before restoring. Run `bash inspect base` if only base has begun, `bash inspect head`
+Apply smoke's Private operator receipts before launch and its Independent
+private reconciliation on every disconnect. Reconcile the live worker and
+all process groups first, then list every assigned attempt independently
+of uploaded, including unseen labels and incomplete pairs. Preserve all
+failures and merge/report objects. Resolve each key in increasing prefix
+order with the census verifier and smoke's committed-subset guard before
+replacement. No repeat of a completed step. Missing exit or uncertain
+state goes to the row. Check the resulting remote tip before restoring. Run `bash inspect base` if only base has begun, `bash inspect head`
 once head exists, `bash inspect complete` before first merge or
 `bash inspect merged` for a restored merge. A completed side is never started
 again. If interrupted between mkdir and part.json, preserve the empty
@@ -197,10 +203,10 @@ or fill a bad file. After two preemptions stop for replanning.
 
 Only snapshot immutable files. Upload each changed shard's entire ordered
 prefix separately. Keep the archive, transport checksums and logs outside out.
-The operator watches uploaded over a second IAP connection as in smoke, checks
+The operator watches uploaded every second over a second IAP connection, checks
 after every part and processes the list in order. Push partials as they arrive.
-Use the private uploaded list after reconnecting to resolve incomplete
-uploads. Do not blindly retry. A fresh label is required for every upload.
+The uploaded list is advisory only. Follow the independent bucket
+reconciliation in smoke on disconnect. Do not blindly retry. A fresh label is required for every upload.
 
 ~~~bash
 source "$HOME/x316-width/env"
@@ -239,63 +245,192 @@ tar -C "$stage" -czf "$snapshot.tgz" .
 sha256sum "$snapshot.tgz" > "$snapshot.sha256"
 gcloud storage cp "$snapshot.tgz" "$snapshot.sha256" "$dest/" --if-generation-match=0
 echo "$snapshot $key" >> "$W/uploaded"
-if [[ $key == shard-* ]]; then echo "$count" > "$W/$key.sent"; fi
+if [[ $key == shard-* && ${2:-live} == live ]]; then
+  until test -f "$W/$snapshot.ack"; do sleep 1; done
+  grep -Fxq "$key $(sha256sum "$snapshot.tgz" | cut -d' ' -f1)" "$W/$snapshot.ack"
+fi
+if [[ $key == shard-* && ${2:-live} == live ]]; then echo "$count" > "$W/$key.sent"; fi
 SH
+cat >wave.py <<'PY'
+import os, signal, subprocess, sys, time
+from pathlib import Path
+w = Path(os.environ["W"])
+out = Path(os.environ["O"])
+run = Path(sys.argv[1])
+side = sys.argv[2]
+clock = time.monotonic
+period = 390
+headroom = int(os.environ["X316_ACK_SECONDS"])
+assert side in ("base","head") and 1 <= headroom <= 389
+groups = {}
+jobs = {}
+copies = {}
+deadlines = {}
+finished = set()
+def launch(name, args, cwd):
+    with (run/(name+".log")).open("ab") as log:
+        p = subprocess.Popen(args, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
+                             start_new_session=True)
+    groups[p.pid] = p
+    with (run/"groups").open("a") as f:
+        print(name,p.pid,clock(),file=f,flush=True)
+    return p
+def alive(p):
+    p.poll()
+    try:
+        os.killpg(p.pid,0)
+    except ProcessLookupError:
+        return False
+    return True
+def check(name,p):
+    rc = p.poll()
+    if rc is None:
+        return False
+    with (run/"exits").open("a") as f:
+        print(name,p.pid,rc,clock(),file=f,flush=True)
+    if rc or alive(p):
+        raise RuntimeError(name)
+    del groups[p.pid]
+    return True
+requested = False
+def stop(*unused):
+    global requested
+    requested = True
+for sig in (signal.SIGTERM,signal.SIGINT):
+    signal.signal(sig,stop)
+try:
+    start = clock()
+    for j in range(1,7):
+        key = f"shard-{side}-{j:04d}"
+        path = out/key
+        if (path/f"{range(j-1,1600,6)[-1]:04d}.json.gz").exists():
+            continue
+        args = [".venv/bin/python","-I",os.environ["D"],"shard","--root",str(out),
+                "--head",os.environ["H"],"--shards","6","--index",str(j),"--side",side]
+        if (path/"part.json").exists():
+            args.append("--resume")
+        jobs[key] = launch(key,args,w/side)
+        deadlines[key] = start + period
+    while jobs or copies or finished:
+        if requested or (run/"STOP").exists():
+            raise RuntimeError("external stop")
+        for key,p in list(jobs.items()):
+            if check(key,p):
+                del jobs[key]
+                finished.add(key)
+        for key,(p,end,final) in list(copies.items()):
+            if clock() >= end:
+                raise TimeoutError(key)
+            if check("save-"+key,p):
+                del copies[key]
+                if final:
+                    finished.remove(key)
+        for key in list(jobs)+list(finished):
+            due = deadlines[key]
+            if key in copies:
+                continue
+            final = key in finished
+            if final or clock() >= due:
+                if not (out/key/"part.json").is_file():
+                    raise RuntimeError("missing header")
+                end = min(clock(),due)+headroom
+                if clock() >= end:
+                    raise TimeoutError(key)
+                p = launch("save-"+key,["bash","save",key],w)
+                copies[key] = (p,end,final)
+                deadlines[key] = due + period
+        time.sleep(1)
+except BaseException:
+    for sig in (signal.SIGTERM,signal.SIGINT):
+        signal.signal(sig,signal.SIG_IGN)
+    (run/"failed").touch()
+    for sig,grace in ((signal.SIGTERM,15),(signal.SIGKILL,10)):
+        for p in groups.values():
+            if alive(p):
+                try:
+                    os.killpg(p.pid,sig)
+                except ProcessLookupError:
+                    pass
+        until = clock()+grace
+        while clock()<until and any(alive(p) for p in groups.values()):
+            time.sleep(.25)
+    for p in groups.values():
+        p.wait(timeout=2)
+        if alive(p):
+            raise RuntimeError("group still present, no final backup")
+        with (run/"exits").open("a") as f:
+            print("stopped",p.pid,p.returncode,file=f)
+    (run/"quiescent").touch()
+    raise
+assert not groups
+(run/"quiescent").touch()
+(run/"done").touch()
+PY
 cat >wave <<'SH'
 #!/bin/bash
 source "$HOME/x316-width/env"
 side=$1
 [[ $side == base || $side == head ]]
-command -v pkill >/dev/null
 bash inspect "$side"
 run=$(mktemp -d "$W/wave-$side-XXXXXXXX")
 echo "$run" > "$W/current-wave"
-declare -A live=()
-for j in {1..6}; do
-  printf -v key 'shard-%s-%04d' "$side" "$j"
-  printf -v last '%04d.json.gz' "$((j-1+6*((1600-j)/6)))"
-  if test -f "$O/$key/$last"; then continue; fi
-  opts=()
-  if test -f "$O/$key/part.json"; then opts=(--resume); fi
-  (
-    cd "$W/$side"
-    exec .venv/bin/python "$W/measure.py" .venv/bin/python -I "$D" shard \
-      --root "$O" --head "$H" --shards 6 --index "$j" --side "$side" "${opts[@]}"
-  ) >"$run/$key.log" 2>&1 &
-  live[$key]=$!
-  echo "$key $!" >> "$run/pids"
-done
-due=$((SECONDS+900))
-failed=0
-while [[ ${#live[@]} -gt 0 ]]; do
-  for key in "${!live[@]}"; do
-    pid=${live[$key]}
-    if ! kill -0 "$pid" 2>/dev/null; then
-      if wait "$pid"; then rc=0; else rc=$?; failed=1; fi
-      echo "$key $rc" >> "$run/exits"
-      bash save "$key" || failed=1
-      unset 'live[$key]'
-    fi
-  done
-  if ((SECONDS>=due)); then
-    for key in "${!live[@]}"; do bash save "$key" || failed=1; done
-    due=$((SECONDS+900))
-  fi
-  if ((failed)); then
-    touch "$run/failed"
-    for key in "${!live[@]}"; do
-      pid=${live[$key]}
-      pkill -TERM -P "$pid" || true
-      wait "$pid" || true
-      bash save "$key" || echo "$key backup failed" >> "$run/exits"
-    done
-    exit 1
-  fi
-  if ((${#live[@]})); then sleep 30; fi
-done
-test -z "$(git -C "$side" status --porcelain)"
-touch "$run/done"
+exec head/.venv/bin/python -I "$W/wave.py" "$run" "$side"
 SH
+~~~
+
+The pins and commands are unchanged. Start the driver directly in a new
+session per index, without the smoke measurement wrapper. Record each
+PID as its session and process group ID. Record transfer groups likewise.
+Set `X316_ACK_SECONDS` in the VM env **only after** review of measured
+worst-case staging, upload, detection, all six queued operator checks, pushes
+and acknowledgements including margin. Require this bound to fit within
+390 seconds (use 389 or less including polling slack). No default. The
+first independent per-part deadline is 390 seconds from launch plus that
+allowance. Advance by 390 seconds from the original schedule regardless of
+upload duration. An immediate final save follows completion, even if it
+must first finish the prior in-flight save. With acknowledged unchanged
+prefixes skipped, the maximum planned gap from new data to confirmation
+is under 900 seconds. Include concurrent transfer CPU, disk and network
+in sizing. If infeasible, stop for replanning before launch. Use bounded
+operator transfers, with Git timeout at least 600000 ms. If a transfer
+might miss its earlier acknowledgement deadline, signal STOP immediately
+while reconciling the transfer. Never assume an aborted request did not land.
+
+For any operator failure or threatened overrun the second private connection
+runs the following on the VM. Use this file signal instead of killing a
+wrapper. On failure require failed and quiescent markers, the supervisor's
+nonzero exit and independent inspection of the recorded groups before any
+final upload. No step takes success from a count alone.
+
+~~~bash
+source "$HOME/x316-width/env"
+run=$(cat current-wave)
+touch "$run/STOP"
+~~~
+
+On disconnect inspect the same supervisor, session IDs, command lines and
+process tree first. If the supervisor itself died, confirm ownership of
+every group from the journal and current VM process tree before signalling
+only those groups with TERM then KILL after 15 seconds if needed. Check
+again within 10 seconds for reaping and absence. Unknown ownership, missing
+process records or surviving writers block backup and dispatch pending
+review. Never signal reused IDs. Verify quiescence against the process table
+even if the supervisor wrote its marker. Preserve logs and failures privately.
+After confirmed stop only, back up every final prefix including the failed
+key, with a bounded attempt independent of acknowledgement. Reconcile all
+objects and exits as in smoke before considering any interruption recovery.
+An actual failed wave always returns for review.
+
+~~~bash
+source "$HOME/x316-width/env"
+run=$(cat current-wave)
+cat "$run/groups" "$run/exits"
+ps -eo pid,ppid,pgid,sid,stat,args
+# Only after private inspection confirms no surviving writers
+for part in "$O"/shard-*; do
+  test -f "$part/part.json" || continue
+  timeout -k 10s 120s bash save "$(basename "$part")" stopped || echo 'Inspect backup failure privately'
+done
 ~~~
 
 Launch one line only after all predecessor checks and pushes. Use the
@@ -323,8 +458,9 @@ if test -f uploaded; then tail uploaded; fi
 ~~~
 
 Repeat the foreground block every two minutes because parts finish independently.
-The wave
-itself checkpoints every 15 minutes and after each part. A missing done
+Require the done marker, zero exit, quiescence and clean source trees
+before advancing. Use `wait "$(cat wave.pid)"` in the launching shell and
+`git -C head status --porcelain` and `git -C base status --porcelain`. A missing done
 marker on process exit requires inspection of actual worker PIDs, status,
 latest private prefixes and remote commits before any recovery.
 
@@ -337,7 +473,8 @@ check. Never import study code or execute a fit on the operator. The
 trusted smoke header comes from the pinned Git object. Require this same
 check on transfer after preemption. Use the recorded branch SHA for
 successor handoff. Keep a private log of completed pushes and relative
-snapshot names only.
+snapshot names in durable private receipts along with actual step statuses
+and hashes as required by smoke.
 
 ~~~powershell
 if ($key -cnotmatch '^(shard-(base|head)-000[1-6]|merge\.json|report\.json)$') { throw 'Unexpected key' }
@@ -409,8 +546,11 @@ Pop-Location
 ~~~
 
 Apply smoke's free-text privacy review to every new value before publishing.
-Hold uncertain files privately, never rewrite bytes. Use its exact Git
-staging, immutable-prefix, remote verification and REST fallback steps with
+Hold uncertain files privately, never rewrite bytes. Before staging require smoke's explicit committed-subset
+guard on $rel/$key including all previous paths and Git hashes. A shorter
+live receipt triggers reconciliation, never a successful empty push. Record
+historical stale receipts separately. Use smoke's Git staging, immutable-prefix,
+remote verification and REST fallback steps with
 the census branch, $rel and commit title `X316 preserve verified width census
 checkpoint`. Never commit inspection copies, logs, checksums, archives or
 duplicated smoke inputs. Prior identical files can be skipped only after
@@ -419,6 +559,21 @@ failure, stop and report. Require complete 268 or 267 files including
 header per part at completion. Require 3,212 files under the 12 shard
 directories, then merge and report as two additional files. Check actual
 Git blob lists against VM contents before releasing the worker.
+
+After a current shard prefix has passed verification and the remote tip
+matches, issue one acknowledgement from the private operator shell. Never
+acknowledge a stale, failed or uncertain receipt. Poll uploaded every second
+on a dedicated private connection during dispatch. Do not wait for the
+two-minute human check to begin receipt processing.
+
+~~~powershell
+$tip = git -C $ck rev-parse HEAD
+Write-X316Receipt $key 'verified' "$snapshot $sum $tip"
+if ($key -clike 'shard-*') {
+  if ($sum -cnotmatch '^[0-9a-f]{64}$') { throw 'Archive digest' }
+  gcloud @flags compute ssh $vm @ssh --command="cd x316-width && echo '$key $sum' > $snapshot.pending && mv $snapshot.pending $snapshot.ack"
+}
+~~~
 
 ## One merge and two report passes · assigned merge runner only
 
@@ -499,6 +654,14 @@ print("recount exit",code)
 PY
 sha256sum "$report"
 SH
+~~~
+
+Install the helper above on either path. For a new report only, require
+a verified merge and no previous report or unresolved attempt. Skip this
+entire block on restoration of a report.
+
+~~~bash
+source "$HOME/x316-width/env"
 bash reduce write
 bash save report.json
 ~~~
