@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Remediating [runtime](implementation-review.md) and [evidence](notes-review.md) findings on `codex/x314-sparse` @ bf9f8f81ce6
+status: Study design after clean [implementation review](implementation-review-2.md) on `codex/x314-sparse` @ db64d09b1447
 owner: Codex X314
-next: Correct arm attribution, exercise stratified calibration, fix both formula descriptions and the docstring, then obtain a fresh repeat review.
+next: Build the fresh pilot declaration, checks and mechanical GCP brief. Obtain independent design review before running.
 ---
 
 ## Log
@@ -26,3 +26,4 @@ next: Correct arm attribution, exercise stratified calibration, fix both formula
 - 2026-12-23: All 54 exact-law module tests passed on `codex/x314-sparse` @ 3a02210cf23. The [existing evidence audit](evidence-audit.md) identifies eleven standing studies and excludes both t-reference studies.
 - 2026-12-23: `codex/x314-sparse` @ 9fe68653ab3. The warning reads the final corrected coefficients and calibrated initial weights. The 131 exact-law and propensity tests passed at 9fe68653ab3.
 - 2026-12-24: Runtime reviewed through ae56aed0b2f and evidence through bf9f8f81ce6. One blocker and three majors in total. All eleven historical manifest hashes match.
+- 2026-12-24: All four findings resolved on `codex/x314-sparse` @ db64d09b1447. Repeat review clean. Begin study design.

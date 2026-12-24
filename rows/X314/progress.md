@@ -2,8 +2,8 @@
 
 ## Current state
 
-Library `codex/x314-sparse` @ bf9f8f81ce6. The [runtime review](implementation-review.md) and [notes review](notes-review.md) require fixes before studies.
+Library `codex/x314-sparse` @ db64d09b1447 is pushed. Runtime and standing notes passed [repeat review](implementation-review-2.md). No library PR, running study, scratch or decision for Eric.
 
-- The 53 core cases passed across two targeted runs, 18 consumer checks and three replay tests passed. Earlier exact-law and propensity checks passed before final missing-state hardening. Real fit tests check numerical identity. The placebo fixture distinguishes a flagged original from a flagged refit.
-- Next step. Correct the displayed arm, pin the stratum-specific route, distinguish bivariate coefficients and document the switch. Repeat independently on the fixes.
-- No library PR, running study, scratch or question for Eric. Three GCP slots were in use at last check. Recheck and preview before any wave. Heavy verification, study design review, pilot, registration and final checks remain.
+- Exact-law, warning and replay checks passed. The 72 focused remediation tests passed. The stratified witness caught a pooled-calibration mutation. The AdaptiveIPTW error also needed the public arm label. Report all shared tests in the PR.
+- Next step. Implement the disjoint pilot and design tests in section 5 of [plan rev 2](plan.md). Design review before any run. GCP only for smoke, pilot, registration, heavy verification and evidence. Three slots were in use at last check. Check running instances and preview each wave.
+- Remaining gates include sizing after pilot, declaration review, fresh evidence, statistical claims, docs impact, prose, type checks, sweep, plot matrix, CI and archival. Recheck overlaps in row.md and existing evidence on the actual merge base.

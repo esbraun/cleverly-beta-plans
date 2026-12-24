@@ -14,3 +14,10 @@ Reviewed plan rev 2 and evidence-audit.md against library b8da26d12e79..ae56aed0
 
 1. **Major** — docs/technical-reference/inference.md:779-782 and 810-812. On a bivariate fit with the g guard, the documented subtraction uses an absent regression. Stored gr2 is NaN (dr-tmle/theorem.md:30-42). Reconstructing the check from that formula would report an unavailable coefficient on a valid fit. Qualify the displayed ratio as univariate in both places. Give the bivariate subtraction (gr - g)/(g gr), hence k = 1/gr with bounded final probabilities, as in src/cleverly/inference/influence.py:5201-5206 and tests/unit/test_drtmle_sparse_support.py:171-192. Keep k = 1/g without the g guard.
 2. **Major** — src/cleverly/estimators/drtmle.py:578-592, 834-838. The public estimator docstring still omits the warning requested by plan section 7. A caller setting calibrate_propensity=False can still see an experimental interval above the old floor. Document the eligible guarded complete-data scope, unchanged interval and continued check under either switch setting. Qualify the nearby double-repair comment as a possible effect of replacing the main denominator, consistent with the two finite laws.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| 1 | Adopted | fbc3fbd539e distinguishes the two bounded reductions and the guard in the inference reference. |
+| 2 | Adopted | fbc3fbd539e adds the eligibility boundary, unchanged interval and calibration switch behavior to DRTMLE. |
