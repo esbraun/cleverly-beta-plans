@@ -34,6 +34,11 @@ and data changes since the reviewed pins, independent reviews, capacity,
 budget and remaining time. No saved clearance. If delayed between waves,
 secure the checkpoint and delete the VM rather than pay for idle time.
 
+Serialize X315 launch assignments. The ledger controls spend but cannot
+reserve a slot against a concurrent launch. Recheck the live count just
+before launch, coordinate using the plans log and defer to any prior
+assignment. Never launch X315 waves on separate machines concurrently.
+
 Use [operator.md](operator.md) **Slot and launch** verbatim in plans
 PowerShell after setting the following. Follow the [VM guide](../../guide/study-vm.md)
 on privacy, cost and recovery. Never expose identifiers, settings, bucket
@@ -85,7 +90,7 @@ paths=(tests/canonical/{tmle3,tmle_weighted,tmle_learned_weighted}/replicates.pa
        tests/canonical/learner_assessment_reassignment/run/L1-1000-P-ins.jsonl)
 for tree in "$HOME/library" "$HOME/ancestor"; do
     (cd "$tree"
-     printf '/%s\n' "${paths[@]}" | git sparse-checkout add --no-cone --stdin
+     printf '/%s\n' "${paths[@]}" | git sparse-checkout add --stdin
      for p in "${paths[@]}" tests/canonical/adaptive_tmle_trial/controls.csv; do
          test -s "$p"
          test "$(git hash-object --no-filters "$p")" = "$(git rev-parse "HEAD:$p")"
@@ -440,6 +445,13 @@ after repeated preemption. Never move a started registration to another
 platform. Preserve the latest available verified chain including in-flight
 steps. Reconcile any uploaded but unpushed delta first. Report any lost
 work or uncertain CPU accounting before resuming. Never erase elapsed charges.
+
+Hold an incomplete registration when its last verified snapshot could omit
+subsequent work with unknown CPU cost. A prefix ending in a completed step
+or the identity alone does not charge later lost work. Only a recorded
+started operation triggers the interrupted-step charge. Require reviewed
+reconciliation and an enforceable remaining budget before any such resume.
+Otherwise retain the incomplete registration without further work.
 
 Recreate preparation and scripts only. For each delta in order on the new
 VM use the old attempt's relative VM label, snapshot number and independently
