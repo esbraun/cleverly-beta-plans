@@ -1,7 +1,7 @@
 # X314 treatment integration log
 
-- 2026-12-24: Verified [three trace hashes](frozen-traces.md) from #2570. [Rev 6](plan.md) at `codex/x314-free-target` @ 995f5a8be0d3 chooses free auto Q-guard treatment, transaction safety, and error-based count selection. Outside review requested. Never dispatch these traces.
-- 2026-12-24: [Rev 7](plan.md) at `codex/x314-target-review` @ c2d19603256f addresses [numerical](plan-numeric-6.md), [transaction](plan-review-6.md) and [forecast](plan-evidence-6.md) findings before implementation. Repeat and outside clearance pending.
+- 2026-12-24: Verified [three trace hashes](frozen-traces.md) from #2570. [Rev 6](plan.md) at #2573 (1f0f44796a59) chooses free auto Q-guard treatment, transaction safety, and error-based count selection. Outside review requested. Never dispatch these traces.
+- 2026-12-24: [Rev 7](plan.md) at #2578 (acc89a01c181) addresses [numerical](plan-numeric-6.md), [transaction](plan-review-6.md) and [forecast](plan-evidence-6.md) findings before implementation. Repeat and outside clearance pending.
 - 2026-12-24: [Numerical repeat](plan-numeric-7.md) minor answered at dfa71fa1be65. [Evidence repeat](plan-evidence-7.md) clean. Treatment implementation on `codex/x314-treatment` @ 24734ad679c includes X317. Outside review pending. No launch.
 - 2026-12-24: [Certificate repeat](certificate-review-2.md) clean. Block work on `codex/x314-treatment` @ 2f965ef672a. 63 small deterministic fixtures passed through 3a4cb29c29c. Integrating safety. Hold stays.
 - 2026-12-24: [Step and path repeat](step-review-2.md) clean. Policy fixtures passed after correction. [Integration](routing-notes.md) on `codex/x314-treatment` @ b1fc0f11f44. Outside hold remains.
