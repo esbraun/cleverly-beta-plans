@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 smoke reassignment with live hold guard on `codex/x316-risks` @ 4332c5dfc772.
+status: G14 smoke running under the reviewed hold guard on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Use the post-merge SHA of this handoff for width-smoke.md. Recheck both repos and preview c with USD 50 cap before dispatch. No G51 or census.
+next: Verify tests, both prefixes and cleanup. Preserve failures and measure before any census review. No notebook or registration.
 ---
 
 ## Log
@@ -38,3 +38,4 @@ next: Use the post-merge SHA of this handoff for width-smoke.md. Recheck both re
 - 2026-12-24: [Independent review of plan rev 2](independent-plan-review.md) has no blocker, so the row goes on. Fix findings 1, 3 and 4 before the joint sizing or any certification, and finding 2 before any G51 run.
 - 2026-12-24: X326 #1310 (claude/project-thread-r5yci1 @ cc6681e850d2) lands before X316 (codex/x316-risks @ 4332c5dfc772) on tests/tiers.py. X316 preserves both sets of tests after merge. No action for X326.
 - 2026-12-24: Independent plan review permits G14. Resolve all findings before their gates and request independent review before library merge. Brief 0ba4d7535a59 and repeat dda4699ebe21 replace the earlier operator pin with this handoff merge to use the current launcher. Use only a private settings copy limiting spend to USD 50. No G51 run. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Smoke c launched from f8ac60a9fa6d after a fresh USD 50 preview with USD 20.11 left afterward. One Spot worker, two hours maximum. Infrastructure #1312 goes first on tests/docs_map.py. Plan revision work on codex/x316-revision from f8ac60a9fa6d. Library `codex/x316-risks` @ 4332c5dfc772.
