@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Assigned G14 smoke waiting for a shared slot on `codex/x316-risks` @ 4332c5dfc772.
+status: G14 smoke waiting after a failed creation with no VM or disk on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: On slot availability repeat preflight for the existing assignment at 57f490bfa0a8. Run only width-smoke.md with conditional notebook check.
+next: Verify settlement, both repos, fleet and fresh preview before authorizing x316-width-smoke-b with the unchanged 57f490bfa0a8 assignment. No rerun of completed work.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: On slot availability repeat preflight for the existing assignment at 57f49
 - 2026-12-24: Recovery review 600dc47a34ef led to durable receipt checks in 8936746e114b. Repeat 892607dc2e84 cleared smoke, 8f135f56c7d3 closed the remaining census helper issue. All three slots occupied. No reservation. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Assign one Sol runner with operator duties under width-smoke.md at e3fa34862541. Two VMs occupied and USD 20.49 left after preview. X317 #1309 ready first under existing shared order. Incorporate after it lands before further shared edits. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: All three slots occupied again at final check after #2479. No launch, reservation or checkpoint. Existing assignment remains conditional on clean preflight. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Quota rejected attempt a after reservation. Failed insert confirmed, no instance or disk, no tests or fits. Three VMs occupied by others. Keep the same reviewed design and use fresh label b only on new clearance. Library `codex/x316-risks` @ 4332c5dfc772.
