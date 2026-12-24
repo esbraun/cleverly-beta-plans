@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Historical G14 width audit planned on `codex/x316-risks` @ db5a9683934.
+status: Historical G14 replay and smoke brief ready for design review on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Implement width-plan.md sections 2 to 4 for historical replay. Obtain implementation and design reviews before GCP smoke. Keep adaptive work on hold.
+next: Review width-design.md and width-smoke.md before GCP smoke. Keep adaptive work and registration on hold.
 ---
 
 ## Log
@@ -27,3 +27,4 @@ next: Implement width-plan.md sections 2 to 4 for historical replay. Obtain impl
 - 2026-12-24: Incident #2414 resolved by b7272489b63 and fixture isolation. Repeat reviews 490787eaeb59 and 65bae875dd58 clean. 102 guarded fixture tests passed on 9f69648c777. Integrated X237 #1303 at 92073d3da04. Library `codex/x316-risks` @ fe4325f3f1d.
 - 2026-12-24: G51 follow-up reviewed clean at 5ef30f5ac976. X237 exposed a G14 width count of 23 instead of 31. Width plan f5711e2ec90c and revised nuisance addendum b4c409803c60 await review. Library `codex/x316-risks` @ db5a9683934.
 - 2026-12-24: Width review d2971489cccb found one minor test gap, fixed in 06e161832918. Nuisance repeat 09c4006a5fc1 clean subject to historical correction. No live count yet. Library `codex/x316-risks` @ db5a9683934.
+- 2026-12-24: Mask and reduction repeats 5666426b39dd and 5109a8e72947 clean. Replay warning fix reviewed at e4143fa892eb. Design 33ea354437cd and operator fixes 14040e1f975d reviewed for operations at 82486f32b3f3. No fits or launch in this phase. Library `codex/x316-risks` @ 4332c5dfc772.
