@@ -5,8 +5,10 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 import json
+import subprocess
 
-from study_vm import CAP, RATE, main, reserve, settle, wave
+import study_vm
+from study_vm import CAP, RATE, check_hold, main, reserve, settle, wave
 
 
 class StudyVMTest(unittest.TestCase):
@@ -55,6 +57,47 @@ class StudyVMTest(unittest.TestCase):
                 reserve({}, "current", ["a"], hours)
         with self.assertRaises(ValueError):
             reserve({"current": {"a": 1}}, "current", ["a", "b"], 1)
+
+    def test_a_held_row_is_refused_before_any_cloud_call(self):
+        head = "---\ntitle: T\nstatus: s\n{}owner: o\nnext: n\n---\n\n## Log\n\n- 2026-12-24: hold: old text\n"
+        with patch("builtins.print"):
+            with patch("study_vm.row_file", return_value=head.format("hold: replan first\n")) as read:
+                with self.assertRaisesRegex(SystemExit, "X315 is on hold: replan first"):
+                    check_hold("x315-qualify-a")
+                read.assert_called_once_with("X315")
+                check_hold("row-a")
+            for text in (head.format(""), head.format("hold:\n"), None):
+                with patch("study_vm.row_file", return_value=text):
+                    check_hold("x315-qualify-a")
+            with (patch("study_vm.row_file", return_value=head.format("hold: wait\n")), patch("subprocess.run") as run,
+                  patch("sys.argv", ["study_vm", "x315-a", "--hours", "3"]), patch("study_vm.period", return_value="month")):
+                with self.assertRaises(SystemExit):
+                    main()
+                run.assert_not_called()
+
+    def test_the_hold_is_read_from_plans_main(self):
+        def git(where, *args):
+            subprocess.run(["git", "-C", str(where), "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+                           check=True, capture_output=True)
+
+        with TemporaryDirectory() as tmp:
+            origin, clone = Path(tmp) / "origin", Path(tmp) / "clone"
+            for name in ("rows/X1", "tools"):
+                (origin / name).mkdir(parents=True)
+            (origin / "rows/X1/row.md").write_text("old", encoding="utf-8")
+            (origin / "tools/study_vm.py").write_text("", encoding="utf-8")
+            git(tmp, "init", "-q", "-b", "main", str(origin))
+            git(origin, "add", ".")
+            git(origin, "commit", "-qm", "a")
+            git(tmp, "clone", "-q", str(origin), str(clone))
+            (origin / "rows/X1/row.md").write_text("new", encoding="utf-8")
+            git(origin, "commit", "-qam", "b")
+            with patch.object(study_vm, "__file__", str(clone / "tools/study_vm.py")):
+                self.assertEqual(study_vm.row_file("X1"), "new")
+                self.assertIsNone(study_vm.row_file("X2"))
+                git(clone, "remote", "set-url", "origin", str(Path(tmp) / "gone"))
+                with self.assertRaisesRegex(SystemExit, "Cannot read plans main"):
+                    study_vm.row_file("X1")
 
     def test_cli_fails_closed(self):
         for scenario in ("blocked", "preview", "race", "late-lock", "launch"):

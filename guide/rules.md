@@ -34,6 +34,9 @@ instructions name the model for each; without them, take its closest equivalent.
 - Review the work on its branch in a fresh context, and repeat until a review finds no blocker or
   major ([process](process.md#repeating-a-review)).
 
+- Read your row's `row.md` on plans main before every launch and merge. A `hold:` line there stops both
+  ([process](process.md#holds)).
+
 ## Tests and dependencies
 
 - Never run the full or fast suite in a cloud session. Run targeted tests for the change; CI runs

@@ -245,6 +245,8 @@ def close_row(row_id: str, prs: str, date: str, dry_run: bool, force: bool = Fal
         raise SystemExit(f"{row_id} is not an open row (no rows/{row_id}/row.md)")
     if row.problems:
         raise SystemExit(f"{row.path}: {'; '.join(row.problems)}")
+    if row.get("hold"):
+        raise SystemExit(f"{row_id} is on hold: {row.get('hold')} (guide/process.md, \"Holds\")")
     items = [q for q in tracker.queue(ROOT) if q.get("study").split()[:1] == [row_id]]
     files = row_files(row_id) + [ROOT / q.path for q in items]
     cited = still_cited(files)

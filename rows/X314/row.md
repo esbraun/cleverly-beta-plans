@@ -1,9 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Extension running at e8935ffeb594. 5,302 draws backed up on `codex/x314-extend-ckpt` @ 793fd557da60.
+status: Amending plan rev 2 under hold. Only the D/W extension at e8935ffeb594 is already running.
+hold: no registered run until the plan is amended and reviewed again, see [the review](independent-plan-review.md)
 owner: Codex X314
-next: Verify 12,808 files before reading results. Then run [forecast](forecast-brief.md) on `codex/x314-predictive` @ fc4b3f216c0.
+next: Answer [all six findings](independent-plan-review.md). Verify and read the completed extension once. No new launches or library merge.
 ---
 
 ## Log
@@ -38,3 +39,5 @@ next: Verify 12,808 files before reading results. Then run [forecast](forecast-b
 - 2026-12-24: Eric asked for an independent review of this row's plan now, and of its change before the cleverly-tmle PR merges, by a session from outside the row. Running pilots go on. Before a registered run starts, read `independent-plan-review.md` here. When the change is ready, set the status to "waiting for independent review" with the commit, and merge only once a clean one is in this folder.
 - 2026-12-24: At 42 minutes, 126 draws/min projected 101.6 minutes for fits, within reservation. Snapshot at 793fd557da60. [Provisional shard instructions](shard-brief.md) passed [repeat review](shard-ops-review-2.md) through f75e70700c4e. No dispatch.
 - 2026-12-24: X326 #1310 (`claude/project-thread-r5yci1` @ e9bc7c70f880) before X314 (`codex/x314-predictive` @ fc4b3f216c0) on inference.md, recorded-before.md and tests/tiers.py. X314 takes the earlier merge and preserves X326 entries.
+- 2026-12-24: [Independent review of plan rev 2](independent-plan-review.md) found a blocker: on law S the default propensity bound causes much of the shortfall. The running extension may finish and be read. On [hold](../../guide/process.md#holds) otherwise.
+- 2026-12-24: Hold acknowledged at 404f2aaeeedf. X314 owns diagnosis and fixes. The forecast on `codex/x314-predictive` @ fc4b3f216c0 is suspended. 8,410 extension draws on `codex/x314-extend-ckpt` @ 590d10f3f5d7.
