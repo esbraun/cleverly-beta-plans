@@ -16,7 +16,7 @@ shared cap. Use the following values in the operator procedure.
 
 ```bash
 export BRANCH=codex/x315-variance
-export PIN=823ce50cbd343d62ab56a062d1098f0831bfef41
+export PIN=f56f55498c6805867d791183a0fa67329e7fb331
 ```
 
 After setup detach at that PIN instead of the old pin. Keep the original

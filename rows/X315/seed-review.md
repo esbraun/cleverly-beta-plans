@@ -39,3 +39,13 @@ smoke verification and checkpoint matching.
 
 Use the [continuation brief](pilot-requeue.md) in place of first-attempt
 pins and generation commands, updating the reviewed pin before launch.
+
+## Remediation
+
+| Finding | Resolution | Test |
+| --- | --- | --- |
+| M1 | de00a605a04 fingerprints both actual child states for every CMC longitudinal seed. | Synthetic state collision |
+| M2 | f56f55498c6 verifies the original 18 records before either forecast mode. | Missing and corrupt records |
+
+Both adopted. All 22 driver tests and Ruff passed. No real streams opened.
+The continuation brief supplies both Git pins and the existing smoke checkpoint.
