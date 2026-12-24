@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: the study is declared and reviewed, and stages 1 and 2 (cloud part) and the `TMLE` second look are read. Nothing is open for Eric.
+- State: the study is declared and reviewed, and stages 1 and 2, the `TMLE` second look and two repeated fits are read. Nothing is open for Eric.
 - cleverly-tmle branch `claude/x310-two-fold` at `feec0717` (no PR: it waits for the study). It holds the
   declaration, driver, sizing and design test ([declaration.md](declaration.md)), and the merged
   fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)), whose own branch was
@@ -12,12 +12,12 @@
   until the study registers.
 - Stage 2's cloud part is read: [readings/stage-2-cloud.md](readings/stage-2-cloud.md). Rows on plans `claude/x310-stage-2-ckpt`; keep that branch too.
 - `TMLE` has its outcome: [readings/stage-3-tmle.md](readings/stage-3-tmle.md). Rows on plans `claude/x310-stage-3-ckpt`; keep it.
-- Running: [brief 3](runner-brief-3.md) (Google: `sdr:ad`, `ipsi:ad`, `blip:ad`; stage 2 branch, `google-shard-<i>`), due 2026-12-24.
-- Ready to start: [brief 5](runner-brief-5.md), the repeated fit for `TMLE` and `LTMLE` (`claude/x310-repeat-ckpt`). `SequentialDR` and `LongitudinalIPSI` need the same
-  once their outcomes are read. It holds nothing else up.
+- Stage 2 is read in full: [readings/stage-2.md](readings/stage-2.md), with the repeats of `TMLE` and `LTMLE` ([reading](readings/repeat-tmle-ltmle.md)).
+  Keep every checkpoint branch (`claude/x310-run-2-ckpt`, `claude/x310-stage-2-ckpt`, `claude/x310-stage-3-ckpt`, `claude/x310-repeat-ckpt`) until the study registers.
+- To run: [brief 6](runner-brief-6.md) (Google, `blip:ad` second look) and [brief 7](runner-brief-7.md) (laptop, repeats for `SequentialDR` and
+  `LongitudinalIPSI`). They are the last runs of the study.
 - Then check out the pinned commit and run `python -m tests.studies.two_fold_run read --inputs <every directory that holds a run.json> --output <dir>`:
-  about 30 minutes for the cloud part, so run it in the background. Then brief the second looks it asks for: `sdr:ad` and `ipsi:ad` at ten and five
-  folds only, `blip:ad` at all three. State the month's Google spend first, and ask Eric if it could pass the cap.
+  about 30 minutes for the cloud part, so run it in the background. Then register the study.
 - `read` works only on the commit that drew the rows. Later stages must keep `src`, `tests/studies`,
   `tests/discrete_law*.py` and the pilot rows unchanged, so run them from `claude/x310-run-2`.
 - Pilot records stay on plans branch `claude/x310-pilot-ckpt`; the rows the sizing reads are committed in
@@ -67,3 +67,4 @@ One dated entry per step, newest last.
   registered: it is result-neutral. Any later `blip:ad` run on more than four CPUs needs the same start.
 - 2026-12-23: cloud part of stage 2 read; brief 4 written.
 - 2026-12-23: `TMLE` second look read; brief 5 written.
+- 2026-12-24: stage 2 and two repeated fits read; `sdr:ad` calibration diagnosed; briefs 6 and 7 written.
