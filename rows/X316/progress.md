@@ -2,11 +2,11 @@
 
 ## Current state
 
-- State: Smoke accepted. 94 targeted checks passed, two complete paired IDs. G14 census needs prequeue review. Plan rev 3 b6013f76d2e3 under independent repeat. G17 excludes 3160503.
+- State: G14 paired census assigned after smoke acceptance and corrected transfer protocol. Rev 4 42aa01f199d2 under independent review. No adaptive work or registration. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 4332c5dfc772. Plans review pins in row.md.
 - Open PRs: none for the library.
-- Running jobs: none. G14 smoke finished, no census authorization.
-- Scratch: VM, disk, local smoke scratch and operator worktrees removed. Private receipts retained. Checkpoints on codex/x316-width-smoke-ckpt @ 6719a962452d.
+- Running jobs: G14 census assigned subject to final preflight. Scratch: operator x316-width-census and VM ~/x316-width per width-census-draft.md.
+- Scratch: smoke cleared, receipts private. Smoke checkpoint 6719a962452d read-only. Census checkpoints on codex/x316-width-census-ckpt.
 - Open decisions: proposed G51 finite-size interpretation under review, no G51 runs. Historical G14 scope decision only on measured conflict.
 
 ## Earlier handoffs
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Independently review width-census-draft.md and full execution gates. Keep G51, adaptive work and registration on hold.
+- Next step: Use this handoff merge SHA and width-census-draft.md for one operator. Check fleet, both repos and USD 50 private cap. Reforecast after first receipt and preserve any adverse report.
