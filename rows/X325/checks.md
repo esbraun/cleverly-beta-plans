@@ -49,3 +49,5 @@ deletes only this run's VM once outputs are safe and verifies disk removal.
 - python -m tests.prose passed with 25 adjudicated findings and no undecided items. The two entries on edited pages fall outside edited hunks.
 
 - First nox -s docs failed on two links to a fourth-level heading (MyST indexes through level three). Library 7a1953686b86 points both to the indexed parent section. Rechecking prose and strict docs only.
+
+- At 7a1953686b86 the new independent review confirmed exactly two link fragments changed and both target the section containing the stated rules. The prose rerun found 25 judged and zero unjudged findings.
