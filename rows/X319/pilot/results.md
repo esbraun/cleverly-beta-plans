@@ -13,6 +13,8 @@ readings choose the design and license nothing.
 | the same for the uncorrected variance | 0.83, 0.27, 0.79, 0.73, 0.48, 0.15 of the truth |
 | recoding the basis | moves nothing beyond 4e-13 |
 | against X231's root `(I - L)^(-1/2)` | equal to 1e-13 on the two equal-weight designs, different on the others |
+| binary residual variance, no weights: against `(I - L)^(-1/2)` | equal to 5e-15 |
+| a lone level, rows and clusters, a random coding, 200 designs each | its direction is never kept with the tolerance relative to `V_g`. Relative to `W_g` it was kept in 71 |
 | design df, closed form against the matrix | 6.88 and 6.47, 1.37 and 1.32, 4.08 and 3.81, 3.67 and 3.48, 1.60 and 1.50, 1.21 and 1.20 |
 
 ## Laws
@@ -116,8 +118,88 @@ has one of the arms is skipped (the withheld case of the plan): at most 1.7% of 
 | MSM | 4 | 40 | clusters | continuous | 5 folds, known g | V | 3000 | 0.832, 0.874 | 0.943, 0.993 | 3.9 | 1.625 |
 | MSM | 4 | 40 | clusters | continuous | 5 folds, known g | a:V | 3000 | 0.842, 0.872 | 0.953, 1.008 | 4.1 | 1.614 |
 
+## Study laws
+
+The laws and cells of plan rev 2, section 5 (`laws2.py`, `proto2.py`): the contrast varies outside the features, and the prototype holds the hazard walk, the binary variance and the joint reference. "Passes" is the predicted chance of the coverage gate with this pilot's own error in it.
+In `rows_competing` the pilot's second cause was rarer (logit 0.5 lower) than the study's. 11 of its 1,510 fits are near-separated, and without them the SE ratio of its a V is 0.961. The hazard pieces give back the shipped curves to rounding.
+
+| cell | result | fits | today: coverage, SE/SD | rule: coverage, SE/SD | median df | width ratio | passes at 60,000 | at 200,000 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ins_em` | V | 2250 | 0.926, 0.960 | 0.936, 0.973 | 31.8 | 1.054 | - | - |
+| `ins_em` | X | 2250 | 0.949, 1.009 | 0.949, 1.009 | 181.2 | 1.001 | - | - |
+| `ins_em` | curve point | 2250 | 0.924, 0.956 | 0.938, 0.972 | 31.0 | 1.058 | - | - |
+| `ins_msm` | a | 2250 | 0.954, 1.016 | 0.954, 1.016 | 196.1 | 1.001 | - | - |
+| `ins_msm` | V | 2250 | 0.946, 1.026 | 0.950, 1.036 | 44.5 | 1.012 | - | - |
+| `ins_msm` | a:V | 2250 | 0.945, 0.995 | 0.948, 1.006 | 57.7 | 1.012 | - | - |
+| `packed` | V | 7500 | 0.854, 0.908 | 0.955, 1.015 | 4.1 | 1.563 | 1.00 | 1.00 |
+| `packed` | X | 7500 | 0.949, 1.004 | 0.949, 1.005 | 181.2 | 1.001 | - | - |
+| `packed` | curve point | 7500 | 0.849, 0.904 | 0.956, 1.016 | 3.9 | 1.598 | 1.00 | 1.00 |
+| `packed_blip` | A1:1:intercept | 3000 | 0.949, 0.995 | 0.949, 0.996 | 182.4 | 1.001 | - | - |
+| `packed_blip` | A1:1:V | 3000 | 0.840, 0.874 | 0.954, 1.032 | 3.9 | 1.682 | 1.00 | 1.00 |
+| `packed_blip` | A2:1:intercept | 3000 | 0.951, 0.997 | 0.951, 0.997 | 192.7 | 1.001 | - | - |
+| `packed_blip` | A2:1:R | 3000 | 0.843, 0.894 | 0.950, 1.033 | 4.1 | 1.613 | 0.97 | 0.98 |
+| `packed_ltmle` | 1 | 3000 | 0.949, 1.003 | 0.949, 1.003 | 182.6 | 1.000 | - | - |
+| `packed_ltmle` | dur | 3000 | 0.951, 1.022 | 0.951, 1.023 | 169.8 | 1.001 | - | - |
+| `packed_ltmle` | V | 3000 | 0.895, 0.950 | 0.952, 1.020 | 7.4 | 1.280 | 0.99 | 0.99 |
+| `packed_ltmle` | dur:V | 3000 | 0.883, 0.919 | 0.948, 1.008 | 6.9 | 1.322 | 0.88 | 0.93 |
+| `packed_msm` | a | 3000 | 0.947, 1.007 | 0.947, 1.008 | 193.1 | 1.001 | - | - |
+| `packed_msm` | V | 3000 | 0.835, 0.889 | 0.946, 1.006 | 4.0 | 1.607 | 0.79 | 0.86 |
+| `packed_msm` | a:V | 3000 | 0.852, 0.899 | 0.961, 1.035 | 4.1 | 1.606 | 0.98 | 0.99 |
+| `packed_ratio` | V | 3000 | 0.897, 0.941 | 0.965, 1.026 | 5.4 | 1.399 | 1.00 | 1.00 |
+| `packed_weighted` | V | 7000 | 0.896, 0.938 | 0.952, 1.005 | 6.8 | 1.306 | 1.00 | 1.00 |
+| `packed_weighted` | X | 7000 | 0.954, 1.002 | 0.954, 1.004 | 141.2 | 1.002 | - | - |
+| `packed_weighted` | curve point | 7000 | 0.894, 0.937 | 0.956, 1.009 | 6.3 | 1.335 | - | - |
+| `rows_binary`, 40 rows | V | 3000 | 0.941, 0.981 | 0.949, 0.995 | 35.0 | 1.051 | 0.95 | 0.97 |
+| `rows_binary`, 30 rows | V | 10000 | 0.932, 0.993 | 0.950, 1.012 | 25.6 | 1.070 | 1.00 | 1.00 |
+| `rows_blip` | A1:1:intercept | 3000 | 0.945, 0.973 | 0.945, 0.973 | 1187.9 | 1.000 | - | - |
+| `rows_blip` | A1:1:V | 3000 | 0.941, 0.972 | 0.947, 1.016 | 24.4 | 1.023 | 0.84 | 0.90 |
+| `rows_blip` | A2:1:intercept | 3000 | 0.947, 0.994 | 0.947, 0.994 | 1753.5 | 1.000 | - | - |
+| `rows_blip` | A2:1:R | 3000 | 0.948, 0.973 | 0.950, 0.998 | 36.4 | 1.009 | 0.96 | 0.98 |
+| `rows_competing` | 1, one | 1500 | 0.949, 0.974 | 0.949, 0.974 | 1603.2 | 1.000 | - | - |
+| `rows_competing` | a, one | 1500 | 0.943, 0.987 | 0.943, 0.987 | 1432.5 | 1.000 | - | - |
+| `rows_competing` | t, one | 1500 | 0.954, 1.010 | 0.954, 1.011 | 1354.9 | 1.000 | - | - |
+| `rows_competing` | V, one | 1500 | 0.941, 0.965 | 0.951, 0.977 | 35.1 | 1.044 | 0.93 | 0.95 |
+| `rows_competing` | a:V, one | 1500 | 0.949, 0.974 | 0.957, 0.991 | 46.4 | 1.022 | 0.98 | 0.99 |
+| `rows_competing` | 1, two | 1500 | 0.951, 1.003 | 0.951, 1.003 | 1512.4 | 1.000 | - | - |
+| `rows_competing` | a, two | 1500 | 0.959, 1.031 | 0.959, 1.031 | 1289.5 | 1.000 | - | - |
+| `rows_competing` | t, two | 1500 | 0.953, 1.021 | 0.953, 1.021 | 1377.8 | 1.000 | - | - |
+| `rows_competing` | V, two | 1500 | 0.938, 0.934 | 0.951, 0.946 | 33.7 | 1.047 | 0.90 | 0.93 |
+| `rows_competing` | a:V, two | 1500 | 0.943, 0.820 | 0.951, 0.835 | 42.3 | 1.032 | 0.91 | 0.95 |
+| `rows_difference` | V | 7500 | 0.951, 0.968 | 0.950, 0.987 | 27.4 | 0.999 | 1.00 | 1.00 |
+| `rows_difference` | X | 7500 | 0.951, 1.005 | 0.951, 1.005 | 1014.9 | 1.000 | - | - |
+| `rows_difference` | curve point | 7500 | 0.932, 0.967 | 0.946, 0.986 | 26.8 | 1.068 | 0.92 | 0.97 |
+| `rows_hazard` | 1 | 3000 | 0.947, 0.997 | 0.948, 0.997 | 1669.1 | 1.000 | - | - |
+| `rows_hazard` | a | 3000 | 0.951, 0.995 | 0.951, 0.996 | 1502.0 | 1.000 | - | - |
+| `rows_hazard` | t | 3000 | 0.951, 1.017 | 0.951, 1.017 | 1391.7 | 1.000 | - | - |
+| `rows_hazard` | V | 3000 | 0.946, 0.984 | 0.958, 0.996 | 36.2 | 1.039 | 1.00 | 1.00 |
+| `rows_hazard` | a:V | 3000 | 0.942, 0.965 | 0.948, 0.981 | 48.4 | 1.017 | 0.88 | 0.93 |
+| `rows_ltmle` | 1 | 3000 | 0.957, 1.007 | 0.957, 1.008 | 1365.6 | 1.000 | - | - |
+| `rows_ltmle` | dur | 3000 | 0.952, 1.003 | 0.952, 1.004 | 903.7 | 1.000 | - | - |
+| `rows_ltmle` | V | 3000 | 0.955, 0.997 | 0.957, 1.013 | 44.1 | 1.001 | 1.00 | 1.00 |
+| `rows_ltmle` | dur:V | 3000 | 0.945, 0.986 | 0.947, 1.017 | 29.2 | 1.012 | 0.87 | 0.92 |
+| `rows_msm` | a | 3000 | 0.958, 1.013 | 0.958, 1.013 | 1795.4 | 1.000 | - | - |
+| `rows_msm` | V | 3000 | 0.956, 0.981 | 0.958, 1.000 | 26.7 | 0.999 | 1.00 | 1.00 |
+| `rows_msm` | a:V | 3000 | 0.948, 0.982 | 0.948, 1.005 | 37.2 | 1.008 | 0.88 | 0.93 |
+| `rows_ratio` | V | 2250 | 0.960, 0.984 | 0.961, 0.993 | 59.0 | 1.009 | - | - |
+
+sum of misses at 60,000 fits 1.36, at 200,000 0.84
+
+### The joint test
+
+Rejection of the true coefficients at 0.05, on fits of `laws2.py` (`rj.py`). The reference is the working law of plan rev 3 (`joint.py`), with 2,000 draws.
+
+| cell | terms | fits | reference, at 0.05 | at 0.01 | chi-square, at 0.05 |
+| --- | --- | --- | --- | --- | --- |
+| `packed` | 2 | 3000 | 0.0467 | 0.0120 | 0.1033 |
+| `packed_joint` | 6 | 3800 | 0.0484 | 0.0105 | 0.1347 |
+| `rows_difference` | 2 | 3000 | 0.0507 | 0.0080 | 0.0573 |
+
+Size on exact finite designs, 20,000 samples each (`python joint.py`): 0.050 and 0.008 at levels 0.05 and 0.01 with 2 terms, one thin on 5 units. 0.048 and 0.008 with 5 terms, 0.058 and 0.014 with 8, the same thin term. 0.048 and 0.012 with 5 terms, one thin on 4 units, and 0.051 and 0.011 on 9.
+0.052 and 0.010 with 5 terms, two thin on 5. 0.051 and 0.010 with 8 terms, four thin on 5, 0.050 and 0.011 on 4, and 0.050 and 0.010 on 9. The reference's own Monte Carlo error at 2,000 draws is in these, and the plan uses 20,000.
+
 ## Notes
 
+- *Binary variance.* The readings above used the pooled scale of rev 2. With the scale of 1 of rev 3, `rows_binary` at 40 rows reads 0.954 and 1.026 on 3,000 new fits, against 0.949 and 0.995: the same within error.
 - *Log ratio, 30 rows, law 1.* One near-separated draw drives the SE ratios 1.384 and 1.112. Without the extreme draws they are 1.076 and 1.096.
 - *Longitudinal shortfall at 12 scattered rows* (`diag.py`, 900 fits). By the fewest thin followers of a regimen:
 
@@ -128,6 +210,9 @@ has one of the arms is skipped (the withheld case of the plan): at most 1.7% of 
   | 2 | 0.41 | 0.951 |
   | 3 or more | 0.15 | 0.993 |
 
+- *Why a log ratio runs wide.* On the binary law of the first pilot the correlation of the standard error with the absolute error of the coefficient is 0.60 at 32 rows and 0.45 at 60, against -0.31 for the difference at 40. An interval of 1.96 standard deviations covers 0.944, 0.951 and 0.950.
+- *In-sample studies* (20 draws each, `canonical_point_msm` and `canonical_longitudinal_msm`): row counts under 160 in 60 of 60 and 47 of 60 point coefficients at n = 500 and 1,000, and in 40 of 40 longitudinal ones at both. Under 40: none, none, 1 of 40 and none.
+- *Share of the projection piece* (`share.py`, medians of six fits): plan section 5.
 - *Effective thin rows*, median: 27.4 for 32 rows at g = 0.4, 37.8 for 44 rows, 34.1 for 60 rows with log SD 0.35.
 - *The rule can narrow a rare interval.* The corrected standard error is more than 0.5% below today's in 0.1% of LTMLE MSM fits, 0.05% of blip fits and no difference projection.
 
@@ -135,5 +220,6 @@ has one of the arms is skipped (the withheld case of the plan): at most 1.7% of 
 
 Python 3.13 with cleverly at the commit above. In this directory, with an empty `out/`:
 `python laws.py SEED REPS LAW THIN CLUSTERED BINARY CROSSFIT KIND`, where CROSSFIT is 0 (in sample), 1 (five folds, GLM g) or 2 (five folds, known g) and KIND is
-`em`, `lr`, `msm`, `blip` or `lmsm`. `read.py REGEX` prints the readings, `table.py` the table above, `exact.py` the exact checks, `passp.py` the pass probabilities of the gates, and
+`em`, `lr`, `msm`, `blip` or `lmsm`. `read.py REGEX` prints the readings, `table.py` the table above, `exact.py` the exact checks, `laws2.py SEED REPS CELL [THIN]` runs the study laws into `out2/`, `size.py` prints their coverage tables, `rj.py` the joint test, `share.py CELL...` the
+shares of the projection piece, `passp.py` the pass probabilities of the gates, and
 `diag.py SEED` writes the counts of the diagnosis.
