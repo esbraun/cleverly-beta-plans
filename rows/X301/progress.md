@@ -2,10 +2,10 @@
 
 ## Current state
 
-S3 PR preparation after clean implementation and statistical repeat reviews. Library `codex/x301-growth` @ dd00d35cd45 passed 33 targeted Riesz tests, 32 selected capability, plotting, memory and replay checks, corrected registry wording checks, prose and docs impact. Repeat reviews `codex/x301-review` @ 2aba221b5aa0 closed all findings.
+S3 cleverly-tmle #1301 in CI on `codex/x301-growth` @ 25ac957524f. Final fixture review `codex/x301-ci` @ b443414bd477 passed. Five affected fixture cases and 11 support and assessment checks passed. Docs impact passed with the evidence index waiver. Opened cleverly-tmle #1301 at 25ac957524f.
 
-Library `codex/x301-growth` @ dd00d35cd45. Plans `codex/x301-review` @ 2aba221b5aa0. No study or comparator required.
+Library `codex/x301-growth` @ 25ac957524f. Plans `codex/x301-ci` @ b443414bd477.
 
-No open library PR, running studies or pending user decisions.
+Library #1301 is mergeable with CI 51494720870, docs-impact 51494720857 and verification 51494720844 running. No studies or pending user decisions.
 
-Finish test typing cleanup and check its diff, then refresh both repositories and run docs impact with the PR body.
+Watch every job on #1301. Check red main issues and mergeability before merging, then verify main and archive X301.
