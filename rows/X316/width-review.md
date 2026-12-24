@@ -55,3 +55,9 @@ alone nor a learner-specific exception resolves the conflict.
    matcher answers it, while the study must charge the draw as ineligible even
    after combining pairs. Pin both bits and the retained denominator. Preserve
    the public tolerance. This clarifies the already specified rule.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| 1 | Adopted | Width plan rev 2 §7 adds a synthetic fractional boundary case. The study gate and deployed matcher retain their existing distinct rules. Include the denominator assertion in implementation review. |

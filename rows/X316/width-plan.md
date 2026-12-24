@@ -1,5 +1,5 @@
 # X316 — Count the histories fitted by each regression
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 Supplement to [plan rev 2](plan.md) §§1–5, [scope](scope.md), [nuisance review](nuisance-review.md)
 finding 1 at plans `b0170f47c228` and [Wave A](wave-a-nuisances.md) lines 170–298 at
@@ -301,7 +301,11 @@ all other affected row/kinds. No stale reason and no deletion of adverse results
   response, earlier horizon, split, saturated weight zero and constant-path handling.
 * Extend U/test_design_width_longitudinal.py:486ff,900ff,1235–1320 and the Wave A
   threshold fixtures. At 31 columns isolate 1,549/1,550 rows and 387/388 minority
-  events, and test 123.99/124 event units for the allowance floor. Vary one unit
+  events, and test 123.99/124 event units for the allowance floor. For a synthetic
+  pair of 31 columns and 124 event units, the live tolerance admits 123.99999995
+  (above 123.999999876). The study gate must count that draw as ineligible even
+  after combining pairs. Pin both decisions and keep the draw in the denominator.
+  Vary one unit
   or column around each historical and new boundary. Assert exact raw ratios, open
   set, final reason and label with identical keys. Include 23/24/31 on the old
   difference, an alias, reversed reference, neighboring level and late shared hazard.
