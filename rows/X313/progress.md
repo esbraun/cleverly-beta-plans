@@ -55,7 +55,7 @@ The two tests of the committed record in `test_sparse_arm_support.py` stay red u
 a fold-evaluated PAF takes its own slope in each fold, and the sparse-arm label of a repeated fit reads every draw. The page and F44 (d) now state the short arm means at counts of 8 or more (0.936 to 0.940 on `site` and `siteu`) and the second law of the ATT shortfall.
 A re-review of that commit found no blocker and one latent case (a NaN gradient dropped its arm), fixed at `10f2349c477`. Still owed: finding 7 (`outranked` is 0 in the 11 clustered cells) when `sparse-arm-support` lands.
 
-**Release check of `few_cluster_point_estimands`** ([rerun-fcpe/forecast.py](rerun-fcpe/forecast.py)). 30 audit draws of each of the 143 draw keys that hold an over-wide red control, refitted at `726e3575ee8`. It is still running. After 114 of the keys, 96% of the over-wide cells and 272 of 299 keys at 9 clusters or more clear; what stays is declared `DRTMLE` at 8 to 10 clusters, from a few very large standard errors.
+**Release check of `few_cluster_point_estimands`** ([rerun-fcpe/forecast.py](rerun-fcpe/forecast.py)). 30 audit draws of each of the 143 draw keys that hold an over-wide red control, refitted at `726e3575ee8`. It passes: 97% of the over-wide cells clear. The reading is in `rerun-fcpe/hold.md`, and the brief is released.
 
 **Reruns of 5.3 taken in** (merged into the row's branch).
 
@@ -64,4 +64,4 @@ A re-review of that commit found no blocker and one latent case (a NaN gradient 
 | `clustered-unequal-cvtmle` | all green. The covariate pair reads an SE ratio of 1.019 (1.048 before); its owner and its support limit are gone |
 | `few-cluster-fold-variance` | every cell passes from 4 training clusters and every control works. Three positive cells at 2 training clusters are red, as in the first registered run. One reads a short variance (`cluster_covariate__v2_j4`, estimated propensity), which the declared route calls a defect suspect: diagnosed as the error of a propensity fitted on 2 clusters (ratio 1.00 with the propensity known on the same draws), owner `X313-fitted-propensity-floor` |
 
-**Next step.** Finish the release check. Take in the reruns of 5.2 and 5.3 as they land. Then the docs-impact pass, `nox -s docs`, the implementation review and the PR.
+**Next step.** Take in the reruns of 5.2 and 5.3 as they land. Then the docs-impact pass, `nox -s docs`, the implementation review and the PR.

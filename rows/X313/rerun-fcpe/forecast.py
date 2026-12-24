@@ -21,3 +21,8 @@ f.to_csv('/tmp/fc/forecast.csv',index=False)
 a=new.dropna(subset=['std_error']).assign(J=lambda d:d.clusters)
 print('coverage new by J',a.groupby('J').covered.mean().round(3).to_dict())
 c=a.assign(ck=a.ec.str.extract(r'^(.*?)-')[0]).groupby(['ck','J']).covered.mean().unstack().round(3); print(c.to_string())
+# the same draws under the committed rule, so the change in coverage is read without the noise between draws
+o=pd.read_parquet(D+'property-audit-rows.parquet',columns=['estimate_cell','replicate','truth','estimate','std_error','reference_df'],filters=[('replicate','<',30)]).rename(columns={'estimate_cell':'ec'})
+o['hit']=(abs(o.estimate-o.truth)<=o.std_error*t.ppf(.975,o.reference_df))
+z=a.merge(o[['ec','replicate','hit']],on=['ec','replicate']); z['ck']=z.ec.str.extract(r'^(.*?)-')[0]
+print('old and new coverage on the same draws'); print(z.groupby('J')[['hit','covered']].mean().round(3).T.to_string()); print(z.groupby('ck')[['hit','covered']].mean().round(3).to_string())
