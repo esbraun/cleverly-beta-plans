@@ -1,5 +1,7 @@
 # X315 paired advisory runner brief
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 PRIORITY: fix study
 
 **No launch authority.** After independent clearance of this brief, only the
