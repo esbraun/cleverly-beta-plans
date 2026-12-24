@@ -1,7 +1,0 @@
-equal widths: supported | different widths: experimental - This estimate combines estimates of two support rows.
-LTMLE None learner, d, m, min, max, E: [('LinearRegression', 3, 954, 0.083, 0.546, 110.1), ('LinearRegression', 3, 1998, 0.08, 0.147, 230.5)]
-LTMLE (0.0, 100000.0) learner, d, m, min, max, E: [('LinearRegression', 3, 954, 0.001, 0.28, 18.9), ('LinearRegression', 3, 1998, 0.0, 0.039, 39.5)]
-LTMLE (0.0, 1000000.0) learner, d, m, min, max, E: [('LinearRegression', 3, 954, 0.0, 0.028, 1.9), ('LinearRegression', 3, 1998, 0.0, 0.004, 3.9)]
-SDR None learner, d, m, min, max, E: [('LinearRegression', 3, 954, 0.083, 0.546, 110.1), ('LinearRegression', 3, 1998, 0.033, 0.979, 230.5)]
-SDR (0.0, 100000.0) learner, d, m, min, max, E: [('LinearRegression', 3, 954, 0.001, 0.28, 18.9), ('LinearRegression', 3, 1998, -0.03, 0.54, 39.5)]
-SDR (0.0, 1000000.0) learner, d, m, min, max, E: [('LinearRegression', 3, 954, 0.0, 0.028, 1.9), ('LinearRegression', 3, 1998, -0.003, 0.054, 3.9)]

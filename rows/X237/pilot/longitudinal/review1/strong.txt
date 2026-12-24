@@ -1,2 +1,0 @@
-b-5.0-sd2.5-d2 events/plan 171 KishV/m 0.33 formula 0.998 level SE/SD 1.008 bias/SD -0.01 cov 0.947 | contrast SE/SD 1.007 bias/SD 0.01 cov 0.953 R 1500 fail 0 [] 63s
-b-5.0-sd2.5-d40 events/plan 172 KishV/m 0.33 formula 0.955 level SE/SD 0.948 bias/SD 0.03 cov 0.937 | contrast SE/SD 0.952 bias/SD -0.01 cov 0.944 R 1500 fail 0 [] 151s

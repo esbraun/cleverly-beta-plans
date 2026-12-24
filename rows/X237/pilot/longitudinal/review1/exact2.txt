@@ -1,8 +1,0 @@
-(0.5, 0.5) (6, 30) LTMLE SE/SD 0.941 sum formula 0.945 bound 1-d_K/m_K 0.900
-(0.5, 0.5) (6, 30) SDR SE/SD 0.938 sum formula 0.945 bound 1-d_K/m_K 0.900
-(0.5, 0.5) (30, 60) LTMLE SE/SD 0.876 sum formula 0.875 bound 1-d_K/m_K 0.800
-(0.5, 0.5) (30, 60) SDR SE/SD 0.873 sum formula 0.875 bound 1-d_K/m_K 0.800
-(0.7, 0.7, 0.7) (10, 25, 40) LTMLE SE/SD 0.953 sum formula 0.955 bound 1-d_K/m_K 0.903
-(0.7, 0.7, 0.7) (10, 25, 40) SDR SE/SD 0.951 sum formula 0.955 bound 1-d_K/m_K 0.903
-(0.9, 0.4) (20, 60) LTMLE SE/SD 0.912 sum formula 0.915 bound 1-d_K/m_K 0.861
-(0.9, 0.4) (20, 60) SDR SE/SD 0.919 sum formula 0.915 bound 1-d_K/m_K 0.861

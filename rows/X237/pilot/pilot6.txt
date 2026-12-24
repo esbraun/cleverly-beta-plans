@@ -1,9 +1,0 @@
-gate fires 1.0  mixed1-J200-p3     m=1500 p/n=0.0150 cover=0.950(0.006) SE/SD=1.029 bias/SD=-0.00 supported=1.00 T12 {'influence_curve': 1500} fail=0
-gate fires 1.0  switch05-J200-p3   m=1500 p/n=0.0150 cover=0.951(0.006) SE/SD=1.025 bias/SD=-0.01 supported=1.00 T12 {'influence_curve': 1500} fail=0
-gate fires 1.0  switch20-J200-p3   m=1500 p/n=0.0150 cover=0.955(0.005) SE/SD=1.012 bias/SD=-0.02 supported=1.00 T12 {'influence_curve': 1500} fail=0
-gate fires 1.0  site-J200-p3       m=1500 p/n=0.0150 cover=0.949(0.006) SE/SD=0.979 bias/SD=-0.04 supported=1.00 T12 {'influence_curve': 1500} fail=0
-gate fires 0.0026666666666666666  rows-J200-p3       m=1500 p/n=0.0150 cover=0.943(0.006) SE/SD=1.003 bias/SD=-0.01 supported=1.00 T12 {'influence_curve': 1500} fail=0
-gate fires 1.0  switch20-J100-p20  m=1500 p/n=0.2000 cover=0.933(0.006) SE/SD=0.941 bias/SD=+0.00 supported=0.97 T12 {'influence_curve': 1460, 'sparse_arm_plugin': 40} fail=0
-gate fires 0.9826666666666667  site-J100-p20      m=1500 p/n=0.2000 cover=0.941(0.006) SE/SD=0.989 bias/SD=+0.05 supported=1.00 T12 {'influence_curve': 1500} fail=0
-gate fires 0.0  rows-J100-p20      m=1500 p/n=0.2000 cover=0.945(0.006) SE/SD=1.003 bias/SD=+0.00 supported=1.00 T12 {'influence_curve': 1500} fail=0
-gate fires 1.0  whole-J40-p2       m=1500 p/n=0.0500 cover=0.955(0.005) SE/SD=0.998 bias/SD=+0.02 supported=0.93 T11.in_sample {'influence_curve': 1394, 'sparse_arm_plugin': 106} fail=0

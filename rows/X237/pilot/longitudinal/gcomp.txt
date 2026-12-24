@@ -1,2 +1,0 @@
-gcomp-more-d2                      d=2    m_K=    488 d/m=0.004 | lev cover=0.950 SE/SD=0.990 bias/SD=+0.00 | ate cover=0.953 SE/SD=0.996 bias/SD=-0.03 | R=4000 fail=0 row=None 50s
-gcomp-more-d10                     d=10   m_K=    487 d/m=0.021 | lev cover=0.945 SE/SD=0.977 bias/SD=+0.00 | ate cover=0.946 SE/SD=0.978 bias/SD=+0.00 | R=4000 fail=0 row=None 111s

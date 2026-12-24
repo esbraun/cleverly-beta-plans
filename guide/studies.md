@@ -70,7 +70,8 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   key reads. The brief says where each checkpoint file is and how a successor restores it before
   relaunching. This repo's `.gitignore` drops `*.gz`, `*.parquet` and `*.npz`, so a checkpoint
   push into a plans branch stages them with `git add -f --sparse` (`--sparse` for a lean
-  checkout); without `-f` the push silently carries nothing. The runner does not message the row thread about checkpoints: whoever needs them
+  checkout); without `-f` the push silently carries nothing. Give the push at least 5 minutes: a
+  50-second limit cut off a checkpoint of 190 MB (X237). The runner does not message the row thread about checkpoints: whoever needs them
   reads the checkpoint branch. Each message wakes the row thread, which re-reads its whole context;
 - the relaunch trap: a regenerate run writes primary artifacts into `tests/canonical/<study>/`
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
