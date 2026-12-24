@@ -4,7 +4,7 @@ priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
 status: S3, implementation phase, on X318's branch until X318 merges; owns the 0.2.12 exception and the held rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Plan section 8 step 2, the fix for contrasts and ratios after repeated splits, then the clustered rule.
+next: Sizing pilot, design review and run of clustered-arm-reference (plan 5.1), then 5.2 and 5.3.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: Plan section 8 step 2, the fix for contrasts and ratios after repeated spl
 - 2026-12-23: Claimed for the plan phase.
 - 2026-12-23: Plan phase finished after four reviews (rev 5). Released for the implementation phase.
 - 2026-12-23: Claimed for the implementation phase.
+- 2026-12-24: The rule is implemented and reviewed on `claude/project-thread-751ciw`. The study of plan 5.1 is in sizing.
