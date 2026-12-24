@@ -1,6 +1,6 @@
 # X137 remaining parts: sequential baselines, g-formula, panel ingestion, hazard walk
 
-Rev 3, 2026-12-24. Code cited at cleverly-tmle eccc61e2 (0.2.12). Scope: [scope.md](scope.md).
+Rev 4, 2026-12-24. Code cited at cleverly-tmle eccc61e2 (0.2.12). Scope: [scope.md](scope.md).
 
 **This row is not statistical.** No part adds or changes an estimator, variance, interval,
 critical value, support label or decision rule, and none needs a study. Every part computes the
@@ -114,9 +114,10 @@ the peak to 5.0 (5k units) and 5.8 (10k), against the 3.5 its refusal promises. 
   `_blip_memory.py`, whose constants came from `GLM` learners. Each grid gains one cell with
   scikit-learn logistic and linear learners at its largest size. If a refit puts that cell under its
   peak, the larger constant stays. A guard may refuse too early; it must not admit a fit that dies.
-- Each refit holds out cells it never reads: the two sealed `final` cells of `glm/allowance-h.jsonl`,
-  and for each of the other two grids four new cells between the fitted sizes and one above
-  them, listed in the case file before any run.
+- Each refit holds out cells it never reads, listed in the case file before any run: for each of
+  the structural and blip grids, four new cells between the fitted sizes and one above them; for the
+  `GLM` density allowance, the two sealed `final` cells of `glm/allowance-h.jsonl` and one new
+  configuration each for `LTMLE` and `SDR`, because the sealed cells repeat fitted configurations.
 - `SurvivalCTMLE`'s selection guard (`SELECTION`) and the base `LTMLE` and `SDR` constants were also
   fitted with a `GLM` outcome learner. The selection guard does not move at 2,000 units, 7
   covariates and 5 nodes (11.10 MB now, 11.11 MB with the prototype). Read one more selection cell at
@@ -141,8 +142,13 @@ the same refusal and predicted bytes from `planned_fits`.
 - **Learners.** All three accept a learner other than `GLM`. As in the structural guard, the
   prediction covers the design it is handed and its predictions, not its own working memory, and
   the message and docs say so.
-- **Peak:** resident memory above the loaded panel, summed over the parent and its workers, as
-  `structural_run.py --tree` reads it.
+- **Peaks.** Each cell is read twice, as `structural_run.py` does. The traced peak of each phase, in
+  one process, fits that phase's constants. A single whole-fit peak cannot: at 20k rows the band
+  is the largest phase up to 50 covariates (69 MB, against 44 to 56 MB with the band off) and would
+  hide the survival, cause, level and policy terms. The resident peak, summed over the parent and
+  its workers, fits the worker term and checks the margin and section 4's gate.
+- **Identification.** Every constant must be set by a fit cell's reading of its own phase. The fit
+  script lists the cell that sets each one and fails when a constant has none.
 - **Grid**, for each estimator that has the setting. The split is by cell, declared here.
 
   | varied | fit cells | check cells |
@@ -254,7 +260,9 @@ support labels and refusals are equal.
 - One numerical exemption, read from the baseline alone: when a fit's active weighted design,
   columns scaled to unit length, has a condition number above 1e3, its numbers agree within the
   larger of 1e-9 and ten times the baseline's own largest change over five row permutations with
-  seeds 0 to 4. The curves solve normal equations, so the baseline misses 1e-9 against itself from
+  seeds 0 to 4. The permutation is of the rows inside each `GLM.fit` call. Folds, draws and every
+  other step keep their units, because permuting a whole data set changes the split and moves a fit
+  by far more than rounding. The curves solve normal equations, so the baseline misses 1e-9 against itself from
   about 2e3. Decisions get no exemption. The report lists every fixture that used it, with both
   numbers.
 - One exemption for part E, for the mean scale of a target `(j, t)`: where the smallest survival on
@@ -302,7 +310,10 @@ on the same reading for `SDR` (3.4 designs). The guard then turns the rest into 
 - **Studies.** None is added and none reruns: rounding is no reason under
   [When a study reruns](https://github.com/esbraun/cleverly-tmle/blob/main/docs/development/method-benchmarking.md#when-a-study-reruns).
   Before the PR, ten replicates of each study on a changed path run on both commits, as `eq-2bc/` did.
-  The gate is section 4's agreement on each replicate, not a verdict.
+  The replicates run in every phase of the study, primary or property, whose count below is above
+  zero, and the report gives each phase's count: `few_cluster_floor_tmle` and
+  `refuter_calibration_band`, for example, call `GLM` in their property phase only. The gate is
+  section 4's agreement on each replicate, not a verdict.
   - **Which studies.** The implementer runs one replicate of every registered study, property
     modules included, and counts `GLM.fit` calls and `_score_block` calls that take the closed form.
     A study with either count above zero is on the path. The next two points hold the list so far.
@@ -322,7 +333,9 @@ on the same reading for `SDR` (3.4 designs). The guard then turns the rest into 
   - **Class.** A study with both counts at zero is *unaffected*. Every other one *stands*: its last
     digits can move, and the paired agreement is the judgement. Each takes a row in
     `tests/canonical/recorded-before.md` and a **Recorded before** note in its method-evidence
-    section, and the PR body lists it. A study that does not agree stops the part.
+    section, and the PR body lists it. A study that already has a row gets this change added to it. A
+    study in `reruns-pending.md` (now `few_cluster_point_estimands`) takes no row, because the two
+    ledgers exclude each other. A study that does not agree stops the part.
 - **Plots, refutation, sensitivity.** Unchanged: no new estimator, engine, target, option or
   result field. The one new keyword, `max_memory_bytes=` on the three estimators, reaches refits
   the way it does for `LTMLE`; the sweep tests cover it.

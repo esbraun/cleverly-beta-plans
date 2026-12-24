@@ -3,7 +3,7 @@ order: 118
 title: Longitudinal history designs and pooled stacks at wide p (scaling review 2026-12-03)
 status: priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X137/scope.md`. Audit parts done and merged: X168-F5 (#1026, #1097, #1130), X163-F9 serial (#1097), X165-F11 (#1140), X157-F6 and X164-F6 (#1143); handoff `rows/X137/progress.md`
 owner: thread "Scale longitudinal fits to many covariates" (plan phase)
-next: repeat plan review of `rows/X137/plan-remaining.md` rev 3, then implementation; Deep LTMLE moved to X167-F1
+next: repeat plan review of `rows/X137/plan-remaining.md` rev 4, then implementation; Deep LTMLE moved to X167-F1
 scaling: S4 | X137 Longitudinal history designs and pooled stacks | R+2 live history designs and per-(fold, regimen, node) rebuilds, sequential baselines, g-formula projections, pooled stacks, panel ingestion loop, Deep LTMLE padding | blocker on 16 GB for every longitudinal route
 ---
 
@@ -13,3 +13,4 @@ scaling: S4 | X137 Longitudinal history designs and pooled stacks | R+2 live his
 - 2026-12-24: plan rev 1 of the remaining parts (`plan-remaining.md`). The row is not statistical (no estimator, variance, interval, label, decision rule or study changes), so it takes no early-challenge number. Measured on 0.2.12: histories and pooled stacks are done, the g-formula's memory was fixed by X166-F1; open are baseline time and guard, panel ingestion and hazard walk time.
 - 2026-12-24: plan review 1 (`plan-remaining-review-1.md`): no blocker, 8 majors, all adopted in rev 2.
 - 2026-12-24: plan review 2 (`plan-remaining-review-2.md`): no blocker, 4 majors, all adopted in rev 3.
+- 2026-12-24: plan review 3 (`plan-remaining-review-3.md`): no blocker, 2 majors, all adopted in rev 4.
