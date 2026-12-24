@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: implementation phase. Code, tests and docs are written. The implementation reviews ([1a](impl-review-1a.md), [1b](impl-review-1b.md), [2](impl-review-2.md), [3](impl-review-3.md), [4](impl-review-4.md)) and the Codex review (`external-review/codex-cross-review/X319-verdict.md`) are fixed ([1](impl-remediation-1.md), [2](impl-remediation-2.md), [3](impl-remediation-3.md)). The study's laws, cells, gates and design test are written, and it has no run.
+- State: implementation phase. Code, tests and docs are written. The implementation reviews ([1a](impl-review-1a.md), [1b](impl-review-1b.md), [2](impl-review-2.md), [3](impl-review-3.md), [4](impl-review-4.md)) and the independent review (`independent-review-check.md`) are fixed ([1](impl-remediation-1.md), [2](impl-remediation-2.md), [3](impl-remediation-3.md)). The study's laws, cells, gates and design test are written, and it has no run.
 - Branches: cleverly-tmle `claude/project-thread-95tudv`, at `d36fd988`, with main merged up to X311 (#1306) and X299 (#1305). The 12,300 affected tests pass. Plans: the same name.
 - Open PRs: none. The cleverly-tmle PR opens when the study is read and registered. Its body is drafted in [pr-body.md](pr-body.md).
 - Running jobs: the sizing pilot, by [runner brief 0](runner-brief-0.md), once the coordinator starts it. Checkpoints: plans `claude/x319-sizing-ckpt`.
