@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Qualification audit in development at `codex/x315-variance` @ 0a6ba7e077e. Precision amendment under repeat review.
+status: Archive verification in review at `codex/x315-variance` @ 5b77cea20b5. Prospective clearance in development.
 owner: Codex X315
-next: Finish archive inspection and robust search code and tests. Review before GCP qualification. Do not generate extension or acceptance samples.
+next: Review audit and certificate implementations and GCP design. No new draws.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: Finish archive inspection and robust search code and tests. Review before 
 - 2026-12-24: x315-pilot-b finished. 1,803.815 seconds, estimate USD 0.06514. Clean exit and double verification. `codex/x315-pilot-ckpt` @ 83d6c18c0e22, `codex/x315-forecast` @ bd63147d1fcb. Plug-in ATT and ATC pass probabilities .0234 and .8855 are below .90. Start extension planning.
 - 2026-12-24: [Forecast review](forecast-review.md) requires law 22 follow-up and diagnosis for law 21. Prospective sensitivity search with no reoptimization after extension, and a fixed independent precision design on `codex/x315-extension` @ 20cefb997548. Original triggers retained. No launch.
 - 2026-12-24: [Plan reviews](extension-review.md) clear qualification work only. Fixed the input dispersion at 113b94f41406. [Extension rev 2](precision-extension.md) on `codex/x315-extension-review` @ c487551b746d adds prospective joint clearance before any new draws. No VM.
+- 2026-12-24: [Plan repeat](extension-repeat.md) clears prospective calculations only. [Search review](qualification-review.md) minor fixed at 5b77cea20b5. X317 #1309 landed first. Plans `codex/x315-qualification` @ 887fbb0d8c00.
