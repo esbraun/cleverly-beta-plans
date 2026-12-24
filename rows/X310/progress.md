@@ -40,7 +40,8 @@ For the PR, once the study is read:
   `test_point_contrast_{support,arithmetic}.py`, `test_point_measured_targets.py`, `test_riesz_direct.py`; and `tests/docs_map.py`.
 - Register the study as [registration-plan.md](registration-plan.md) says.
 - `five-fold-cvtmle` is registered: `T02.binary` and `T02.continuous` cover five folds or more, and a five-fold `rank_exposures` run reads supported.
-- List the shared-test edits of `fold-axis-report.md` in the PR body.
+- [pr-body.md](pr-body.md) is the draft body, with the docs waivers. List the shared-test edits of `fold-axis-report.md` in it.
+- An independent review of `4860e529` is asked for. Hold the merge until its findings are checked.
 - `test_plotting_x106.py::test_a_refusal_dropped_from_the_check_is_caught` failed once for a subagent on the base
   commit. It passed in three later runs and was not reproduced.
 
