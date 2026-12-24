@@ -2,12 +2,14 @@
 
 ## Current state
 
-- State: plan rev 4 is written and waits for its repeat review.
-- Branches: plans `claude/project-thread-0pn3a3` (the plan and its evidence).
+- State: the plan is reviewed four times and ready to implement ([plan.md](plan.md), rev 5; last review [plan-review-4.md](plan-review-4.md): implement).
+- Branches: none open. The plan and its evidence are on `main`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: repeat plan review in a fresh context, remediation, merge. Implementation starts after X321 merges.
+- Waits for: X321, cleverly-tmle PR 1307. Its study D passed every gated cell.
+- Next step: plan section 8. Part A first, alone: it repairs limits of binary means that can cover far below their level. X325 (`codex/x325-folds`) edits `_clamped_limit` too.
+- For the coordinator: plan section 9, last question, whether other registry rows need a cap on p^2/n.
 
 ## Log
 
@@ -19,3 +21,4 @@ One dated entry per step, newest last.
 - 2026-12-24: [plan-review.md](plan-review.md): amend then implement. Rev 2 adopts all 15 findings, with two more pilots ([evidence/variants.csv](evidence/variants.csv), and an adaptive fit with a steadier learner).
 - 2026-12-24: [plan-review-2.md](plan-review-2.md): amend then implement. Rev 3 adopts all 10 findings.
 - 2026-12-24: [plan-review-3.md](plan-review-3.md): amend then implement. Rev 4 adopts all 6 findings.
+- 2026-12-24: [plan-review-4.md](plan-review-4.md): implement. Rev 5 fixes its 2 nits and records that study D passed. The plan phase is done.
