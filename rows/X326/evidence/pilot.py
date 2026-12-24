@@ -33,14 +33,14 @@ from sklearn.linear_model import (
     RidgeCV,
 )
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import SplineTransformer, StandardScaler
+from sklearn.preprocessing import SplineTransformer
 
 SECONDS, OUT, N, P = float(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 FOLDS = [int(item) for item in sys.argv[5].split(",")]
 ADAPTIVE = sys.argv[6:] == ["ADAPTIVE"]
 G0 = -0.4
-B = np.r_[0.4, -0.3, 0.2, np.zeros(P - 3)]
-C = np.r_[0.5, -0.4, 0.0, 0.3, np.zeros(P - 4)]
+B = np.r_[0.4, -0.3, 0.2, np.zeros(P)][:P]
+C = np.r_[0.5, -0.4, 0.0, 0.3, np.zeros(P)][:P]
 STRENGTHS = ((0.03, 0.03), (0.3, 0.2), (0.5, 0.3), (0.5, 0.5))
 LEVELS = {0.95: stats.norm.ppf(0.95), 0.975: stats.norm.ppf(0.975)}
 FAMILIES = ("gaussian", "binomial")
@@ -107,17 +107,18 @@ def fit(family, folds, seed):
 
     def logistic():
         if ADAPTIVE:
-            penalized = LogisticRegressionCV(Cs=6, cv=3, max_iter=500, scoring="neg_log_loss")
-            return make_pipeline(SplineTransformer(n_knots=6), StandardScaler(), penalized)
+            grid = np.logspace(-2, 3, 8)
+            penalized = LogisticRegressionCV(Cs=grid, cv=5, max_iter=1000, scoring="neg_log_loss")
+            return make_pipeline(SplineTransformer(n_knots=5, knots="quantile"), penalized)
         return LogisticRegression(C=np.inf, max_iter=2000)
 
     def linear():
         if ADAPTIVE:
-            ridge = RidgeCV(alphas=np.logspace(-1, 4, 10))
-            return make_pipeline(SplineTransformer(n_knots=6), StandardScaler(), ridge)
+            ridge = RidgeCV(alphas=np.logspace(-3, 2, 8), cv=5)
+            return make_pipeline(SplineTransformer(n_knots=5, knots="quantile"), ridge)
         return LinearRegression()
 
-    return (
+    result = (
         TMLE(
             outcome_learner=linear() if family == "gaussian" else logistic(),
             treatment_learner=logistic(),
@@ -129,11 +130,18 @@ def fit(family, folds, seed):
         .fit(frame, outcome="Y", treatment="A")
         .single()
     )
+    # The root mean squared errors of the ATE's representer and of the outcome regression.
+    nuisance = result.repeats[0].nuisance
+    g, ghat = expit(G0 + treat), nuisance.propensity.values[:, 1]
+    q = nuisance.outcome.observed * (85.0 if family == "gaussian" else 1.0)
+    q = q - (40.0 if family == "gaussian" else 0.0)
+    alpha = np.where(a == 1, 1 / ghat - 1 / g, 1 / (1 - ghat) - 1 / (1 - g))
+    return result, np.sqrt(np.mean(alpha**2)), np.sqrt(np.mean((q - m) ** 2))
 
 
 def one(key):
     family, folds, seed = key
-    result = fit(family, folds, seed)
+    result, error_alpha, error_q = fit(family, folds, seed)
     rows = []
     for name, (psi, scale) in TRUTH[family].items():
         try:
@@ -155,6 +163,7 @@ def one(key):
             se_high = np.sqrt((v_own + v_bias + 2 * cov) * factor)
             row = dict(family=family, folds=folds, n=N, p=P, seed=seed, estimand=name)
             row.update(strength=round(s, 4), status=estimate.support.label)
+            row.update(error_alpha=error_alpha, error_q=error_q)
             for level, z in LEVELS.items():
                 b = ov.omitted_variable_bounds(result, name, cf_y=cf_y, cf_d=cf_d, level=level)
                 read = bound_limits(
