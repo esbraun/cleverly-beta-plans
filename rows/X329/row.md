@@ -22,3 +22,4 @@ next: Independent reading of the caution at cleverly-tmle `701d4410`, then the P
 - 2026-12-24: [second independent review](independent-review-2.md) of `d73cb5bb` [checked](independent-review-2-check.md): no blocker and nothing holds the count fix. In the draft caution: read coverage from the library interval, print no 66% in the note, carry the caution to stored copies, and add a fitted cluster test.
 - 2026-12-24: second independent review: no blocker; its findings are fixed on the branch (cluster test, coverage read with the library's interval, texts, copies of the estimate). Plan rev 7.
 - 2026-12-24: Eric chose `supported` plus a caution that gives the true reason.
+- 2026-12-24: [third independent review](independent-review-3.md) of `701d4410`, on the caution only, [checked](independent-review-3-check.md): no blocker or major. The texts must say that the 5% is by weight. Independent review is done.
