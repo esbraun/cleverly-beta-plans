@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: All reviews clean on `codex/x325-folds` @ 29f6e4301360. Waiting for one GCP slot for targeted verification.
-- Branches: Library `codex/x325-folds` @ 29f6e430136, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b. Integrated `codex/x325-ratio` @ abcecf83054b.
-- Open PRs: No library PR.
-- Running jobs: Waiting for shared capacity. No X325 VM. Scratch: review worktrees audit-6635claims and audit-6635implreview, temporary x325massruff.
-- Scratch: temporary worktrees audit-6635plans, audit-6635order and audit-6635lib, audit-6635mass and audit-6635witness, dependency directory x325deps.
+- State: Merged cleverly-tmle #1308 at 2239d9229ed9. Waiting for main CI run 51612197496.
+- Branches: Library main 2239d9229ed9 contains `codex/x325-folds` @ b972dc914678, including both parts and fixes.
+- Open PRs: Library #1308 merged. No open library PR.
+- Running jobs: Main push CI 51612197496. GCP instance and disk both verified gone.
+- Scratch: temporary worktrees audit-6635plans and audit-6635lib, dependency directory x325deps and cache x325massruff.
 - Open decisions: none for Eric.
-- Next step: Poll capacity. Recheck both repos and preview one x325-checks VM with the launcher, follow [checks](checks.md), then finalize the body and docs impact before the PR.
+- Next step: Verify main CI on the merge, no Red main issue or stale shared file, then use plans.py close-row X325 with PR #1308.
 
 ## Study inventory
 

@@ -2,22 +2,25 @@
 
 ## Current state
 
-- State: the study is declared and reviewed, and stages 1 and 2 (cloud part) and the `TMLE` second look are read. Nothing is open for Eric.
-- cleverly-tmle branch `claude/x310-two-fold` at `feec0717` (no PR: it waits for the study). It holds the
+- State: two threads. "Build two-fold coverage study (X310)" reads the last two runs. "Prepare two-fold study registration [X310]" owns the library branch and the
+  registration ([registration-plan.md](registration-plan.md)). Open for Eric: a card in the second thread asks whether one split of two to four folds is refused for `TMLE`, `LTMLE`,
+  `SequentialDR` and `LongitudinalIPSI`.
+- cleverly-tmle branch `claude/x310-two-fold` at `6ca18fa2`, with main at `b10cc1be` merged (no PR: it waits for briefs 6 and 7). It holds the
   declaration, driver, sizing and design test ([declaration.md](declaration.md)), and the merged
-  fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)), whose own branch was
-  `claude/x310-fold-axis`. `claude/x310-run-2` pins the run commit: do not push to it.
+  fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)). `claude/x310-run-2` pins the run commit `feec0717`: do not push to it.
+- **`TMLE`'s standard error changed on main after the run commit** (PR #1257, X151-F18). Its estimates and every other estimator's fits reproduce bit for bit on the merged
+  tree. A paired refit measures what that does to the `TMLE` reading (registration plan, section 5).
 - `claude/x310-run-1` and its checkpoint branch hold the first launch, which stopped unread. Nothing in them is used.
 - Stage 1 is read: [readings/stage-1.md](readings/stage-1.md). Its rows are on plans `claude/x310-run-2-ckpt`; keep that branch
   until the study registers.
 - Stage 2's cloud part is read: [readings/stage-2-cloud.md](readings/stage-2-cloud.md). Rows on plans `claude/x310-stage-2-ckpt`; keep that branch too.
 - `TMLE` has its outcome: [readings/stage-3-tmle.md](readings/stage-3-tmle.md). Rows on plans `claude/x310-stage-3-ckpt`; keep it.
-- Running: [brief 3](runner-brief-3.md) (Google: `sdr:ad`, `ipsi:ad`, `blip:ad`; stage 2 branch, `google-shard-<i>`), due 2026-12-24.
-- Ready to start: [brief 5](runner-brief-5.md), the repeated fit for `TMLE` and `LTMLE` (`claude/x310-repeat-ckpt`). `SequentialDR` and `LongitudinalIPSI` need the same
-  once their outcomes are read. It holds nothing else up.
+- Stage 2 is read in full: [readings/stage-2.md](readings/stage-2.md), with the repeats of `TMLE` and `LTMLE` ([reading](readings/repeat-tmle-ltmle.md)).
+  Keep every checkpoint branch (`claude/x310-run-2-ckpt`, `claude/x310-stage-2-ckpt`, `claude/x310-stage-3-ckpt`, `claude/x310-repeat-ckpt`) until the study registers.
+- To run: [brief 6](runner-brief-6.md) (Google, `blip:ad` second look) and [brief 7](runner-brief-7.md) (laptop, repeats for `SequentialDR` and
+  `LongitudinalIPSI`). They are the last runs of the study.
 - Then check out the pinned commit and run `python -m tests.studies.two_fold_run read --inputs <every directory that holds a run.json> --output <dir>`:
-  about 30 minutes for the cloud part, so run it in the background. Then brief the second looks it asks for: `sdr:ad` and `ipsi:ad` at ten and five
-  folds only, `blip:ad` at all three. State the month's Google spend first, and ask Eric if it could pass the cap.
+  about 30 minutes for the cloud part, so run it in the background. Then register the study.
 - `read` works only on the commit that drew the rows. Later stages must keep `src`, `tests/studies`,
   `tests/discrete_law*.py` and the pilot rows unchanged, so run them from `claude/x310-run-2`.
 - Pilot records stay on plans branch `claude/x310-pilot-ckpt`; the rows the sizing reads are committed in
@@ -25,12 +28,13 @@
 
 For the PR, once the study is read:
 
-- Merging main (`88b48c4a`) conflicts in six files: `docs/examples/ranking-exposures.ipynb` (re-execute),
-  `docs/technical-reference/structural-dynamic-effects.md`, `docs/user-guide/longitudinal-estimators.md`,
-  `docs/user-guide/reading-output.md`, `src/cleverly/_support_rows.py` and `tests/unit/test_dose_response.py`. The
-  run commit leaves main out: its changes to the five estimators' modules since the branch point touch reporting,
-  labels and input checks, not a fit. Check that again at the merge.
-- Register the study and name X310 in the roadmap's red-cell owners for each red calibration reading.
+- Main is merged (28 conflicts). Merge it again before the PR, and refit a sample of stored draws of every cell: `two_fold_run.draw_rows` must return the stored rows.
+- `G42.clustered` went from ten to five folds in the merge, because `snmm-clustered-thin` ran five. A point for the implementation review: the modifier's Wald interval at
+  five folds with equal clusters is in no cited cell.
+- Shared-test edits of the merge, besides those of `fold-axis-report.md`: fits raised to their study's fold count in `_capability_sweep_support.py`, `test_dose_response*.py`,
+  `test_mediation_{refusals,result}.py`, `test_truncation_label.py`, `test_support_{reason_text,dispositions}.py`, `test_targeting_curves.py`, `test_fold_targeted_support.py`,
+  `test_point_contrast_{support,arithmetic}.py`, `test_point_measured_targets.py`, `test_riesz_direct.py`; and `tests/docs_map.py`.
+- Register the study as [registration-plan.md](registration-plan.md) says.
 - Until the study extends the rows, a five-fold ATE reads experimental (T02 ran ten folds only), and so does every
   cross-fitted `rank_exposures` run. The outcome "no K defect" for `TMLE` lifts both. If it does not come, run
   T02 at five folds before the merge.
@@ -67,3 +71,5 @@ One dated entry per step, newest last.
   registered: it is result-neutral. Any later `blip:ad` run on more than four CPUs needs the same start.
 - 2026-12-23: cloud part of stage 2 read; brief 4 written.
 - 2026-12-23: `TMLE` second look read; brief 5 written.
+- 2026-12-24: stage 2 and two repeated fits read; `sdr:ad` calibration diagnosed; briefs 6 and 7 written.
+- 2026-12-24: main merged into the library branch; label tests main added brought to their studies' fold counts; registration plan rev 1, reviewed, rev 2.

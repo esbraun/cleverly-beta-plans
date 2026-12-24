@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Ready for GCP tutorial execution, waiting on three occupied slots
-- Ready to execute `codex/x317-targets` @ 3562ff265eb54c9348c8a4b3d527fc723dae090c, superseding d12d00c83ad after merging X237 #1303 at 92073d3da04. Preserved width limits and local targets. 144 targeted checks and docs impact passed. No VM launched.
+- State: cleverly-tmle #1309 merged, awaiting main CI 51610896502
+- cleverly-tmle #1309 merged as 08edf92f4e7b from `codex/x317-targets` @ 729933daa19. All four head workflows successful, 29 passed and three conditional skips. Main run 51610896502 queued.
 - Open decisions: none. Only a directly gated statistic qualifies.
 - Open PRs: none in the library.
 - Running jobs: no studies or owned VMs.
-- Next step: Verify availability, ownership and shared paths before running tutorial-run.md.
+- Next step: Verify main CI and shared files, then close-row X317 and audit archival.
 
 ## The question
 
@@ -34,3 +34,13 @@ One dated entry per step, newest last.
 - 2026-12-24: Library `codex/x317-targets` @ f1c6f3206b6. Claims C1 and docs D1/D2 fixed in ffa3ade96d6, repeat clean. Independent implementation review next. No launch.
 - 2026-12-24: Ready to execute `codex/x317-targets` @ d12d00c83ad668e7263df287b2ceb31d482c0826. I1 and I2 cleared after independent repeats. Docs impact passed. Three slots occupied, no launch or charge. Wait for availability.
 - 2026-12-24: Ready to execute `codex/x317-targets` @ 3562ff265eb54c9348c8a4b3d527fc723dae090c, superseding d12d00c83ad after merging X237 #1303 at 92073d3da04. Preserved width limits and local targets. 144 targeted checks and docs impact passed. No VM launched.
+- 2026-12-24: `codex/x317-targets` @ 3562ff265eb54c9348c8a4b3d527fc723dae090c remains ready. X321 #1307 at 3e210da1897 also touches _support_rows.py. First ready lands first, X317 takes earlier merges before PR. Two running VMs at handoff, no launch yet.
+- 2026-12-24: All three slots were occupied at the final prelaunch check. No launch or charge. `codex/x317-targets` @ 3562ff265eb remains pinned for tutorial-run.md.
+- 2026-12-24: Ready to execute `codex/x317-targets` @ 6e54ac279c78006c728224a9d65d179e45989fd9 after X321 #1307 b10cc1be853. Only shared change adds sensitivity entries in EXEMPT_STUDIES, preserved unchanged. No launch yet.
+- 2026-12-24: Run x317-tutorial-a launched per tutorial-run.md on `codex/x317-targets` @ 6e54ac279c78. Two hour reservation up to USD 0.26. No study changes. X325 #1308 has no overlapping paths.
+- 2026-12-24: `codex/x317-targets` @ 80dd900923cdad921e7d7e80397b516a34baff5f. Tutorial 9 standard and 1 slow passed, independent output review clean. Verified VM and disk absent, 250 seconds estimated USD 0.009. Ruff and docs impact green.
+- 2026-12-24: Opened cleverly-tmle #1309 on `codex/x317-targets` @ 80dd900923cd after plans #2470. Based on b10cc1be853, no overlapping open PR or Red main issue.
+- 2026-12-24: `codex/x317-targets` @ 80dd900923cd failed test_record_summaries.py:178 in job 159466784111. The fixture now includes an unmeasured mean. Staging changes on `codex/x317-summary-test` @ 80dd900923cd while other checks finish.
+- 2026-12-24: `codex/x317-summary-test` @ 904d1dbf4dbc fixes summary assumptions and lost structural rate advice found on #1309 at `codex/x317-targets` @ 80dd900923cd. Two independent reviews passed. Docs impact passed with updated PR body.
+- 2026-12-24: Fast-forwarded `codex/x317-targets` @ 729933daa1904f8f71f81133028a9a0fe7c19b3b from `codex/x317-summary-test` @ 729933daa19. All three shard fixes independently cleared. PR body updated. Ruff and docs impact passed.
+- 2026-12-24: cleverly-tmle #1309 merged as 08edf92f4e7b from `codex/x317-targets` @ 729933daa19. All four head workflows successful, 29 passed and three conditional skips. Main run 51610896502 queued.

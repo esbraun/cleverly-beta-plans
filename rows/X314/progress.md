@@ -2,8 +2,9 @@
 
 ## Current state
 
-Study phase. A run-only agent is monitoring GCP capacity under [the brief](pilot-brief.md) at plans b3648179b6e4bd2c5955a9e7d633cd975571a298. The approved library is `codex/x314-sparse` @ b8036ff0f3dcae1eda6dcb397bad479e3e80191f. Three slots occupied at last check. No launch, library PR, scratch or decision for Eric. Always inspect live instances and the reservation ledger before attempting recovery.
+Study phase. Extension [brief](extension-brief.md) pinned at plans 966146db7188fcc3ec39c3e790b27f2b81316ebf, library `codex/x314-harness` @ e8935ffeb594e797dd2a3c1a1ab9a61d0c29073e. Run-only runner owns x314-ext-a, one Spot VM started 14:50:41 UTC for up to three hours, USD 0.39. Check fleet and reservations before recovery. No library PR or decision for Eric.
 
-- Preview and recheck for a free slot before dispatch. Only the 20 smoke and 4,000 pilot draws are approved. Data-only plans checkpoints belong on codex/x314-pilot-ckpt.
-- Separate unregistered work on `codex/x314-harness` @ 4ba220db5b9 splits sampling and fitting. Complete primary and property adapters. Verify reloaded status consistency for all draws, including superseding warnings. Do not launch that branch.
-- Next step. Interpret the pilot and size registration, then freeze the declaration for independent review. Statistical claims, docs impact, prose, type checks, sweep, plot matrix, CI and archival remain open.
+- Scratch: VM ~/ops and ~/x314, operator codex-x314-ext-transfer and codex-x314-ext-ckpt. Verify transferred snapshots per brief. Four smoke and 12,800 extension draws only. Keep [pilot](pilot-results.md) at plans `codex/x314-pilot-ckpt` @ 11b74042d4ff unchanged. Prior VM and disk gone, estimate USD 0.0685.
+- Read only verified complete extension results. No sizing decision or registration yet. Further gates include diagnosis, declaration, evidence, statistical claims, docs impact, tests, CI and archival.
+- Extension smoke on codex/x314-extend-ckpt @ f5d768ff432b. Pilot acknowledged 15:02:27 UTC. Verify all 12,808 files and cleanup. Follow the [forecast brief](forecast-brief.md) at its merged pin only after verified final aggregate, on `codex/x314-predictive` @ fc4b3f216c0. Require all checks before reading the forecast.
+- Registration stays disabled. [Backup helper](shard_backup.py) is provisional and needs review before use.

@@ -7,6 +7,17 @@ lib=$base/lib
 out=$base/out
 here=$(cd "$(dirname "$0")" && pwd)
 records=$here/pilot_records.py
+branch=codex/x314-sparse
+driver=tests.studies.drtmle_sparse_support
+options=()
+inputs=()
+if [[ $1 == --extension ]]; then
+    shift
+    branch=codex/x314-harness
+    driver+=_extension
+    options+=(--extension)
+    inputs+=(--prior "$base/inputs/rows/X314/pilot-data/pilot")
+fi
 mode=${1:?setup, start, check or snapshot}
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
@@ -15,7 +26,20 @@ if [[ $mode == setup ]]; then
     [[ $sha =~ ^[0-9a-f]{40}$ && $(nproc --all) == 8 ]]
     mkdir "$base"
     mkdir "$out"
-    git clone -q --filter=blob:none --no-checkout --depth 64 --branch codex/x314-sparse https://github.com/esbraun/cleverly-tmle.git "$lib"
+    git clone -q --filter=blob:none --no-checkout --depth 64 --branch "$branch" https://github.com/esbraun/cleverly-tmle.git "$lib"
+    git -C "$lib" fetch -q --filter=blob:none --depth=1 origin "$sha"
+    if (( ${#inputs[@]} )); then
+        prior=11b74042d4ff8ff071ec7dd1577ca52632db090d
+        git init -q "$base/inputs"
+        (
+            cd "$base/inputs"
+            git remote add origin https://github.com/esbraun/cleverly-beta-plans.git
+            git fetch -q --filter=blob:none --depth=1 origin "$prior"
+            git sparse-checkout set --no-cone '/rows/X314/pilot-data/pilot/'
+            git checkout -q --detach "$prior"
+            [[ $(git rev-parse HEAD) == "$prior" && -z $(git status --porcelain) ]]
+        )
+    fi
     cd "$lib"
     git show "$sha":.lean-checkout | git sparse-checkout set --no-cone --stdin
     git checkout -q --detach "$sha"
@@ -23,7 +47,7 @@ if [[ $mode == setup ]]; then
     git ls-files --eol 'tests/studies/drtmle_sparse_support*.py' | awk '$1!="i/lf" || $2!="w/lf" {bad=1} END {exit bad || !NR}'
     uv sync --locked --python 3.13 --extra dev
     printf '%s\n' "$sha" > "$base/commit"
-    .venv/bin/python "$records" reference "$base/reference.json"
+    .venv/bin/python "$records" reference "$base/reference.json" "${options[@]}"
     sha256sum "$base/reference.json"
     exit
 fi
@@ -40,12 +64,12 @@ flock -n 8 || exit 2
 case $mode in
     audit|restore)
         .venv/bin/python "$records" "$mode" "$base/reference.json" --phase "$phase" \
-            --archive "${3:?archive}" --sha "${4:?expected SHA256}" --root "$out"
+            --archive "${3:?archive}" --sha "${4:?expected SHA256}" "${options[@]}" --root "$out"
         ;;
     start)
         args=()
         if [[ ${3:-} == resume ]]; then
-            [[ -s $out/$phase/manifest.json && ! -e $out/$phase/failure.json ]]
+            [[ -s $out/$phase/manifest.json && ! -e $out/$phase/failure.json && ! -e $out/$phase/summary.json ]]
             args+=(--resume)
         else
             [[ ! -e $out/$phase ]]
@@ -57,7 +81,7 @@ case $mode in
         mkdir "$base/$phase.started"
         date +%s > "$stamp"
         nohup bash -c 'set -e; donefile=$1; shift; "$@"; touch "$donefile"' _ "$donefile" \
-            .venv/bin/python -u -m tests.studies.drtmle_sparse_support --phase "$phase" \
+            .venv/bin/python -u -m "$driver" "${inputs[@]}" --phase "$phase" \
             --output "$out" --workers 8 "${args[@]}" 8>&- </dev/null >"$log" 2>&1 &
         echo $! > "$pid"
         ;;
@@ -97,7 +121,7 @@ case $mode in
             dest=$bucket/$(hostname -s)/$snap
             gcloud storage cp "$snap.tgz" "$dest/" --if-generation-match=0
             gcloud storage cp "$snap.sha256" "$dest/" --if-generation-match=0
-        ' _ "$snap" "$records" "$phase" "${final[@]}" >> "$log.ckpt.log" 2>&1; then
+        ' _ "$snap" "$records" "$phase" "${final[@]}" "${options[@]}" >> "$log.ckpt.log" 2>&1; then
             receipt="$snap $(cut -d' ' -f1 "$snap.sha256")"
             echo "$receipt" >> "$base/snapshots"
             date +%s > "$stamp"

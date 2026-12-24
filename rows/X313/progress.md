@@ -52,7 +52,7 @@ Rule 4' files `M1_identity`, the mutation control, and gates nothing. The regist
 
 `clustered-arm-reference` is registered at `23796e78e4b`: page, grid, roadmap owner `X313-one-cluster-arm`, support dispositions, screens and clause bindings.
 
-**Implementation reviews** (2026-12-24). A fresh Opus review at `b9ba557202e` (no blocker, 2 majors, both in the evidence text) and the cross-review [X313-verdict](../../external-review/codex-cross-review/X313-verdict.md) (majors 1 and 3) are fixed at `726e3575ee8`:
+**Implementation reviews** (2026-12-24). A fresh Opus review at `b9ba557202e` (no blocker, 2 majors, both in the evidence text) and the [independent review](independent-review-check.md) (majors 1 and 3) are fixed at `726e3575ee8`:
 a fold-evaluated PAF takes its own slope in each fold, and the sparse-arm label of a repeated fit reads every draw. The page and F44 (d) now state the short arm means at counts of 8 or more (0.936 to 0.940 on `site` and `siteu`) and the second law of the ATT shortfall.
 A re-review of that commit found no blocker and one latent case (a NaN gradient dropped its arm), fixed at `10f2349c477`.
 
@@ -66,7 +66,9 @@ A third fresh review at `7d484b44515` found no blocker; its ten findings (disclo
 | --- | --- |
 | `clustered-unequal-cvtmle` | all green. The covariate pair reads an SE ratio of 1.019 (1.048 before); its owner and its support limit are gone |
 | `few-cluster-fold-variance` | every cell passes from 4 training clusters and every control works. Three positive cells at 2 training clusters are red, as in the first registered run. One reads a short variance (`cluster_covariate__v2_j4`, estimated propensity), which the declared route calls a defect suspect: diagnosed as the error of a propensity fitted on 2 clusters (ratio 1.00 with the propensity known on the same draws), owner `X313-fitted-propensity-floor` |
+| `clustered-few-cluster-tmle` (`ltmle_few_cluster`, laptop) | 78 of 78 green. The one red control is gone (paired upper endpoint 1.12, 1.25 before). Reported intervals cover 0.939 to 0.957 |
+| `clustered-site-composition` | 97 of 104 green (99 before). Seven reds, all predicted by X238's declaration: the two forecast here are new. The declared route reads all seven as defect suspects, because `se_corrected` compares with the replaced leverage factor and `as_predicted` (one cell, 0.8853 against 0.886) with pilots under it. Diagnosed as no defect: same estimates, and a hand simulation with a right variance covers no more in any of the 16 rare cells. Clauses and thresholds unchanged; the page states it and a test pins it. Lowest coverage 0.8662 (0.8756 before). **For a next declared run:** `se_corrected` needs a new clause |
 
 **Main** was merged at `7d484b44515` (after #1303).
 
-**Next step.** Take in the reruns of 5.3 as they land: `clustered_site_composition` and `few_cluster_floor_stacked` (R1), `few_cluster_floor_tmle` (R2), `few_cluster_arm_means` (R3), `ltmle_few_cluster` (laptop). `few_cluster_point_estimands` has its own later PR. Then the docs-impact pass, `nox -s docs`, the implementation review and the PR.
+**Next step.** Take in the reruns of 5.3 as they land: `few_cluster_floor_stacked` (R1), `few_cluster_floor_tmle` (R2), `few_cluster_arm_means` (R3). `few_cluster_point_estimands` has its own later PR. Then the docs-impact pass, `nox -s docs`, the implementation review and the PR.

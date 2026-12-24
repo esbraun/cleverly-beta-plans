@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Historical G14 width audit planned on `codex/x316-risks` @ db5a9683934.
+status: G14 smoke awaiting capacity after two unstarted attempts on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Implement width-plan.md sections 2 to 4 for historical replay. Obtain implementation and design reviews before GCP smoke. Keep adaptive work on hold.
+next: When a slot opens, recheck both repos and fleet, preview fresh label x316-width-smoke-c and confirm assignment under 57f490bfa0a8 before launch.
 ---
 
 ## Log
@@ -27,3 +27,11 @@ next: Implement width-plan.md sections 2 to 4 for historical replay. Obtain impl
 - 2026-12-24: Incident #2414 resolved by b7272489b63 and fixture isolation. Repeat reviews 490787eaeb59 and 65bae875dd58 clean. 102 guarded fixture tests passed on 9f69648c777. Integrated X237 #1303 at 92073d3da04. Library `codex/x316-risks` @ fe4325f3f1d.
 - 2026-12-24: G51 follow-up reviewed clean at 5ef30f5ac976. X237 exposed a G14 width count of 23 instead of 31. Width plan f5711e2ec90c and revised nuisance addendum b4c409803c60 await review. Library `codex/x316-risks` @ db5a9683934.
 - 2026-12-24: Width review d2971489cccb found one minor test gap, fixed in 06e161832918. Nuisance repeat 09c4006a5fc1 clean subject to historical correction. No live count yet. Library `codex/x316-risks` @ db5a9683934.
+- 2026-12-24: Mask and reduction repeats 5666426b39dd and 5109a8e72947 clean. Replay warning fix reviewed at e4143fa892eb. Design 33ea354437cd and operator fixes 14040e1f975d reviewed for operations at 82486f32b3f3. No fits or launch in this phase. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Design review 7596e4835a45 cleared the two-ID smoke at plans d088daa93bf8. All three slots occupied. Preview USD 0.26 with USD 23.05 estimated remaining afterward. Census mechanics draft 4f11e1dab517 still needs measurements and review. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Recovery review 600dc47a34ef led to durable receipt checks in 8936746e114b. Repeat 892607dc2e84 cleared smoke, 8f135f56c7d3 closed the remaining census helper issue. All three slots occupied. No reservation. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Assign one Sol runner with operator duties under width-smoke.md at e3fa34862541. Two VMs occupied and USD 20.49 left after preview. X317 #1309 ready first under existing shared order. Incorporate after it lands before further shared edits. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: All three slots occupied again at final check after #2479. No launch, reservation or checkpoint. Existing assignment remains conditional on clean preflight. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Quota rejected attempt a after reservation. Failed insert confirmed, no instance or disk, no tests or fits. Three VMs occupied by others. Keep the same reviewed design and use fresh label b only on new clearance. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Failed creation a settled to zero. Attempt b stopped before reservation, with no insert, VM or disk. All three slots in use. No smoke fits or tests. X316 is waiting to use one slot for a two-hour maximum. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Eric asked for an independent review of this row's plan now, and of its change before the cleverly-tmle PR merges, by a session from outside the row. Running pilots go on. Before a registered run starts, read `independent-plan-review.md` here. When the change is ready, set the status to "waiting for independent review" with the commit, and merge only once a clean one is in this folder.

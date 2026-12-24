@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: implementation phase. Code, tests and docs are written. Implementation reviews [1a](impl-review-1a.md) to [6](impl-review-6.md) and the Codex review are fixed. Reviews 5 and 6 also cover the study's declaration. The sizing pilot is [read](sizing/reading.md) and the sizes are set.
+- State: implementation phase. Code, tests and docs are written. Implementation reviews [1a](impl-review-1a.md) to [6](impl-review-6.md) and the independent review are fixed. Reviews 5 and 6 also cover the study's declaration. The sizing pilot is [read](sizing/reading.md) and the sizes are set.
 - Branches: cleverly-tmle `claude/project-thread-95tudv`. Plans: the same name.
 - Open PRs: none. The cleverly-tmle PR opens when the study is read and registered. Its body is drafted in [pr-body.md](pr-body.md).
 - Running jobs: the study `projection-thin-cells`, four cloud shards by [study/brief.md](study/brief.md) at `b5268477`. Checkpoints: plans branches `claude/x319-projection-thin-s1-ckpt` to `-s4-ckpt`.
@@ -35,7 +35,7 @@ What the plan left open, or what the code does differently from it.
 17. A noiseless outcome can withhold a coefficient, because no residual shows its variance. Accepted.
 18. Memory guards count the leverage records. Measured peaks stay below the guards' predictions.
 19. A withheld estimate keeps the status it had in `design_status`, which a contrast of it reads.
-20. The joint reference draws over every fitted coefficient and then selects the tested ones (Codex finding 2).
+20. The joint reference draws over every fitted coefficient and then selects the tested ones (independent review, finding 2).
 21. Silent cells (plan rev 8): a coefficient of a longitudinal working model that only separated or lone silent cells set is withheld (`constant_cells`).
 
 ## Log
@@ -51,7 +51,7 @@ One dated entry per step, newest last.
 - 2026-12-24: plan review 5: the bound on a tiny joint p-value was false, and `design_df` did not reach every test. Rev 6 fixes both.
 - 2026-12-24: plan review 6: tiny tails underflow to a false zero error. Rev 7 fixes it, and a check of its lines says implement. Plan phase finished. X327 opened for the plain SNMM.
 - 2026-12-24: implementation phase. The shared module, every family, the joint test, bands, labels, summaries, memory guards and their tests are written on cleverly-tmle `claude/project-thread-95tudv`.
-- 2026-12-24: implementation reviews 1a, 1b, 2 and 3 and the Codex review. Every finding is fixed with a test that fails without the fix. The last ones: the joint test left the untested intercept out of its law and rejected up to 7% at 5%, and an empty arm-by-level cell kept a supported interval. The study is written and the brief of its sizing pilot is ready.
+- 2026-12-24: implementation reviews 1a, 1b, 2 and 3 and the independent review. Every finding is fixed with a test that fails without the fix. The last ones: the joint test left the untested intercept out of its law and rejected up to 7% at 5%, and an empty arm-by-level cell kept a supported interval. The study is written and the brief of its sizing pilot is ready.
 - 2026-12-24: implementation review 4 checked the fixes and found one minor point, fixed. Main merged; X299's chi-square witness in `test_projection_wald.py` now reads the joint law. `d36fd988` is pinned for the sizing pilot, and 13 of its blocks started from that commit.
 - 2026-12-24: every registered study on the changed path was refitted in pairs at `ecf4ec94` and `f419db36` or `d36fd988`. No rerun is needed. The `recorded-before.md` rows and notes are on the branch.
 - 2026-12-24: the sizing pilot is read. `rows_competing` showed an older gap: a survival working model gave a narrow interval to a coefficient of a cell without an event. The library now withholds it (plan rev 8), and review 5 corrected the rule. The refits of 16 longitudinal studies hold no such cell, so none reruns ([probe](probes/silent_cell_probe.py)). Sizes set, misses 0.076.
