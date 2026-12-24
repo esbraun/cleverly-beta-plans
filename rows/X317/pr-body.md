@@ -22,4 +22,6 @@ Shared tests remove the seven-row undeclared exception, pin both directions of t
 - Repeated fits and support rows passed 789 initially. After restoring the tracked C09 fixture, both C09 cases passed.
 - The structural inventory and mutations passed 19 selected cases. Documentation links passed 82 cases.
 - Changed-file Ruff, prose review and reader checks passed.
-
+- After X237, 144 selected support, cluster and target inventory tests passed. X321 added unrelated sensitivity entries to the shared registry.
+- On GCP, `python scripts/execute_notebook.py docs/examples/model-based-over-time.ipynb` at 6e54ac279c78 refreshed the notebook. Only the displayed set of support labels changed among the outputs. The targeted documentation runtime checks passed 9 standard cases and 1 slow refit.
+- `python -m tests.docs_impact --worktree --body-file rows/X317/pr-body.md` passed with this body from the plans checkout. CI runs the repository-wide checks. No roadmap entry exists for this audit follow-up.
