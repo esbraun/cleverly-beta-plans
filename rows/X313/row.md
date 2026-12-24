@@ -4,7 +4,7 @@ priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
 status: S3, implementation phase, on X318's branch until X318 merges; owns the 0.2.12 exception and the held rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Register clustered-arm-reference (passed as declared); reruns of 5.3 requested; 5.2 waits on Eric's answer.
+next: Take in the reruns of 5.2 and 5.3 as they land; release few_cluster_point_estimands; then the PR.
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: Register clustered-arm-reference (passed as declared); reruns of 5.3 reque
 - 2026-12-23: The same first-ready order covers tests/unit/test_method_evidence.py. X210 adds a survival check near the joint controls, separate from X318 #1300 (`claude/project-thread-hp3eyb` @ 0c2d8b794b6), X313 and X237. X210 takes earlier merges before PR.
 - 2026-12-24: `clustered-arm-reference` finished as declared, with its one expected red. The rule ships. The reruns R1 and R2 are requested; `sparse-arm-support` revision X313 is reviewed and waits on Eric's answer to plan question 1.
 - 2026-12-24: Eric accepted the sparse-arm label on `ct_equal100` (plan question 1). `clustered-arm-reference` is registered at `23796e78e4b`, and the runner of `sparse-arm-support` revision X313 is requested.
+- 2026-12-24: Two code reviews and a re-review are fixed. Eric accepted the red cell of `clustered-arm-reference` (07:07Z). `clustered-unequal-cvtmle` and `few-cluster-fold-variance` are taken in. R3 and the laptop rerun of `ltmle_few_cluster` are requested.
