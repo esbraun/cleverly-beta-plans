@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Refuse a derived estimate of a clustered fit that gets no cluster codes](scope.md)
-status: S2 fix, implementing on `codex/x323-cluster` @ f24f89524055
+status: S2 fix, independent implementation review on `codex/x323-cluster` @ fbced5a7923d
 owner: Codex X323
-next: Verify unchanged valid calls and add the regression tests and missing-code check from rev 2.
+next: Resolve review findings and run the docs build and targeted checks before the PR.
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: Verify unchanged valid calls and add the regression tests and missing-code
 - 2026-12-23: X323 and X288 (#1296, `codex/x288-family` @ 55c38b040a59) share docs/technical-reference/inference.md in separate sections. X323 follows X318 #1300 and can land before X288 while #1296 is under repair. If X288 lands first, X323 builds on it. Preserve both the missing-code rule and the simultaneous-band text. X323 leaves _support_rows.py untouched.
 - 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
 - 2026-12-23: X318 #1300 merged at f24f89524055. X301 #1301 (`codex/x301-growth` @ 25ac957524f) goes first on its Riesz lines in docs/technical-reference/inference.md. X323 edits a separate section, preserves those lines and takes the merged page before opening its PR.
+- 2026-12-23: Implemented the eleven helper checks at fbced5a7923d. All 83 new tests and six shared cases passed. [Verification](verification.md) records the mutation and 84 exact comparisons.
