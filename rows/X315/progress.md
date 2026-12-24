@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Replanning yield after outside review of rev 6. All runs remain held.
-- Branches: Plans `codex/x315-rev6` @ 3b94eb54831e reviewed at e747cb5471c7. Historical `codex/x315-variance` @ 19982e5de59, `codex/x315-impact` @ bad6035c4df. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
+- State: waiting for independent review of plan rev 7 at 1348b94ab4cd700b91e9fb4f5b55e18411b81f39
+- Branches: Plans `codex/x315-rev7` @ 1348b94ab4cd. Historical `codex/x315-variance` @ 19982e5de59 and `codex/x315-impact` @ bad6035c4df. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Derive an owner-specific development gate before sizing, compare defensible corrections with the required endpoint shifts, and seek outside repeat review.
+- Next step: Outside reviewer to assess the diagnostic-first amendment including yield-screen.md and yield-bound.md against independent-plan-review-2.md and decide the hold. No runs.
 
 ## Diagnostic and shared file log
 
