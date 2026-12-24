@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Smoke passed. Development cleared on x315-block-a, `codex/x315-variance` @ fb2d39d7d9ed.
+status: Development diagnostic passed at `codex/x315-variance` @ fb2d39d7d9ed. Implement the frozen guard. All 12 original reds remain open.
 owner: Codex X315
-next: Verify the 800 independent checkpoints, read both mechanism tests and all 12 guarded screens, and confirm VM cleanup.
+next: Implement plan sections 3 and 4 against the reviewed pin. Require fresh implementation review before pilot or confirmation. No support or coverage upgrade from the diagnostic.
 ---
 
 ## Log
@@ -33,3 +33,4 @@ next: Verify the 800 independent checkpoints, read both mechanism tests and all 
 - 2026-12-24: X237 #1303 landed first. Synced `codex/x315-variance` @ fb2d39d7d9ed. Combined tier check passed. [Implementation](diagnostic-sync-review.md) and [design](diagnostic-design-sync.md) repeats cleared on `codex/x315-sync` @ f4b81b84abcc. All three VM slots remain occupied.
 - 2026-12-24: Launched x315-block-a through the shared launcher after slot check and preview, two hours at most ($0.26 estimated). [Brief](diagnostic-brief.md) at plans 4904d318f704. No production change.
 - 2026-12-24: Ten smoke draws and independent verification passed at `codex/x315-variance-ckpt` @ 155f9806a2a8 in 19 seconds. Development forecast 1,132 CPU seconds. Rechecked X321 order and both mains. Released development on the same VM.
+- 2026-12-24: [Statistical reading](diagnostic-reading-review.md) at `codex/x315-reading` @ 9ea87be51f6f. Both primary tests and 12 numerical screens passed. Three augmented ATE routes had zero jointly supported pairs. Final `codex/x315-variance-ckpt` @ 1e7e0346f0c8 holds 800 draws plus ten smoke draws. VM and disk deleted after 486.683 seconds, estimated $0.01758.
