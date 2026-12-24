@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Wave A verification and [early fit remediation](early-fit.md) on `codex/x316-risks` @ 9b5173b9247.
+status: Wave A fixed-fit components reviewed, adaptive design pending on `codex/x316-risks` @ fe4325f3f1d.
 owner: Codex X316
-next: Retire the exposed stream and fix numerical loss accounting and mock isolation. Review before GCP verification.
+next: Review wave-a-nuisances.md against X237 before implementing. Run the discharge check when a GCP slot opens.
 ---
 
 ## Log
@@ -24,3 +24,4 @@ next: Retire the exposed stream and fix numerical loss accounting and mock isola
 - 2026-12-24: G51 record #2405 merged. Two base review findings fixed at 09422328d69 and cleared on repeat at 6653c49f4acd. Three shared VMs occupied. No launch or reservation. Library `codex/x316-risks` @ 890f30741f4.
 - 2026-12-24: Base checks #2410 merged. Primary review a427ff835094 found a numerical loss issue. A local checkpoint test unintentionally ran six G17 fits before review. Workers exited and temporary files were removed without use. Exclude root 3160503. No study approval or reservation.
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X316 (`codex/x316-risks` @ d895409fdc6) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: Incident #2414 resolved by b7272489b63 and fixture isolation. Repeat reviews 490787eaeb59 and 65bae875dd58 clean. 102 guarded fixture tests passed on 9f69648c777. Integrated X237 #1303 at 92073d3da04. Library `codex/x316-risks` @ fe4325f3f1d.
