@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Wave A fixed-fit components reviewed, adaptive design pending on `codex/x316-risks` @ fe4325f3f1d.
+status: Reviewing historical width correction and revised adaptive design on `codex/x316-risks` @ db5a9683934.
 owner: Codex X316
-next: Review wave-a-nuisances.md against X237 before implementing. Run the discharge check when a GCP slot opens.
+next: Review width-plan.md and the revised nuisance addendum independently. Require a reviewed GCP recount before changing historical evidence.
 ---
 
 ## Log
@@ -25,3 +25,4 @@ next: Review wave-a-nuisances.md against X237 before implementing. Run the disch
 - 2026-12-24: Base checks #2410 merged. Primary review a427ff835094 found a numerical loss issue. A local checkpoint test unintentionally ran six G17 fits before review. Workers exited and temporary files were removed without use. Exclude root 3160503. No study approval or reservation.
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X316 (`codex/x316-risks` @ d895409fdc6) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
 - 2026-12-24: Incident #2414 resolved by b7272489b63 and fixture isolation. Repeat reviews 490787eaeb59 and 65bae875dd58 clean. 102 guarded fixture tests passed on 9f69648c777. Integrated X237 #1303 at 92073d3da04. Library `codex/x316-risks` @ fe4325f3f1d.
+- 2026-12-24: G51 follow-up reviewed clean at 5ef30f5ac976. X237 exposed a G14 width count of 23 instead of 31. Width plan f5711e2ec90c and revised nuisance addendum b4c409803c60 await review. Library `codex/x316-risks` @ db5a9683934.
