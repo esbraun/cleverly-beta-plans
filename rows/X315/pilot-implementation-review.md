@@ -22,3 +22,14 @@ The X321 integration at c8bb81cde7f changes one-sided half-level behavior.
 It does not affect the measured fits. The three new study-tier entries
 are necessary for the driver, fit and sizing tests. No lowered thresholds
 or validation exemptions.
+
+## Remediation
+
+| Finding | Action | Commit |
+| --- | --- | --- |
+| Major 1 | Rebuild and match settings, controls, all draws and summary before projecting or verifying, including the fixed B1 controls. | d44b52227c6 |
+| Major 2 | Validate in the draw context. Retain the original error and capture the extra diagnostic on a flagged key. Test post-prefix center and earlier fit discrepancies. | 16e98f3f6fd |
+| Minor 1 | Separate forced prefixes, discrepancy checks and full baseline denominators. | 1091867ea52 |
+
+All adopted. The executor reports 14 deterministic driver tests and Ruff passed.
+No fit, smoke, pilot, forecast or study seed inspection ran locally.
