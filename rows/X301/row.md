@@ -2,9 +2,9 @@
 order: 284
 priority: S3.1
 title: [Verify Riesz sieve growth](scope.md)
-status: S3 PR preparation after clean implementation and statistical repeat reviews
+status: S3 cleverly-tmle #1301 in CI on `codex/x301-growth` @ 25ac957524f
 owner: Codex X301
-next: Finish test typing cleanup and check its diff, then refresh both repositories and run docs impact with the PR body.
+next: Watch every job on #1301. Check red main issues and mergeability before merging, then verify main and archive X301.
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: Finish test typing cleanup and check its diff, then refresh both repositor
 - 2026-12-23: Tests and first docs on `codex/x301-growth` @ 70b69b9b9d3. Claims review `codex/x301-claims` @ e4fc41cc874e found one blocker, one major and one minor. All adopted.
 - 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
 - 2026-12-23: Library `codex/x301-growth` @ dd00d35cd45 passed 33 targeted Riesz tests, 32 selected capability, plotting, memory and replay checks, corrected registry wording checks, prose and docs impact. Repeat reviews `codex/x301-review` @ 2aba221b5aa0 closed all findings.
+- 2026-12-23: Final fixture review `codex/x301-ci` @ b443414bd477 passed. Five affected fixture cases and 11 support and assessment checks passed. Docs impact passed with the evidence index waiver. Opened cleverly-tmle #1301 at 25ac957524f.
