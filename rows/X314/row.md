@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review of plan rev 6 at `codex/x314-free-target` @ 995f5a8be0d3 with [frozen acceptance](frozen-acceptance.md).
+status: waiting for independent review of plan rev 7 at `codex/x314-target-review` @ c2d19603256f with [frozen acceptance](frozen-acceptance.md).
 hold: no launched run, the three traces included, and no cleverly-tmle merge until the bound-active targeting fix is chosen and the amended plan reviewed, see [the second review](independent-plan-review-2.md) and [the traces](frozen-traces.md)
 owner: Codex X314
-next: Review [rev 6](plan.md) with [responses](independent-plan-review-2.md), targeting, frozen checks and count selection. No dispatch under hold, including the three supplied traces.
+next: Review [rev 7](plan.md) with [responses](independent-plan-review-2.md), [numerics](plan-numeric-6.md), [evidence](plan-evidence-6.md) and fixed-key checks. No launch under hold.
 ---
 
 ## Log
@@ -31,3 +31,4 @@ next: Review [rev 6](plan.md) with [responses](independent-plan-review-2.md), ta
 - 2026-12-24: [Access request](frozen-access.md) and [reviewed trace](trace-brief-review.md) at `codex/x314-frozen` @ cdb566472645. [Targeting derivation](targeting-options.md), [acceptance](frozen-acceptance.md) and [count options](selection-options.md) provisional. No simulation or dispatch. [Handoff](../../handoffs/X314.md).
 - 2026-12-24: [Traces of S draws 7, 35 and 44](frozen-traces.md) supplied, no launch needed. Draws 7 and 44 leave in one solved bounded step whose free proposal stays put, draw 35 after a failed search whose endpoint is accepted. A better root search cannot fix it. Hold kept.
 - 2026-12-24: Verified [three trace hashes](frozen-traces.md) from #2570. [Rev 6](plan.md) at `codex/x314-free-target` @ 995f5a8be0d3 chooses free auto Q-guard treatment, transaction safety, and error-based count selection. Outside review requested. Never dispatch these traces.
+- 2026-12-24: [Rev 7](plan.md) at `codex/x314-target-review` @ c2d19603256f addresses [numerical](plan-numeric-6.md), [transaction](plan-review-6.md) and [forecast](plan-evidence-6.md) findings before implementation. Repeat and outside clearance pending.

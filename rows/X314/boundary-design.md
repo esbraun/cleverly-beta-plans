@@ -1,5 +1,5 @@
 # X314 boundary design and decision rule
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
 
 Prospective response to [findings 2–4](independent-plan-review-2.md). The
 [hold](../../guide/process.md#holds) remains. The [supplied traces](frozen-traces.md)
@@ -319,10 +319,117 @@ and calibration on that rescued subset. This last test checks the intervals
 E would retain. Size for its random denominator. Show paired gains versus the
 frozen development comparator too. If F wins, no separation claim about E is needed.
 
+## Availability before sizing
+
+This overrides [sizing](sizing.md)'s conditioning on numerical reports.
+Freeze an output list by independent stream and draw **before** the sizing
+pilot. For each draw mark one loss if **any** mandatory output is unavailable.
+Combine both targets, required points, intervals, scales, covariance replays,
+paired fits, policies and audits on that draw. Include withholding, invalid
+numbers and any other draw-dependent failure to supply a required reading.
+A shown but warned interval can still supply all-draw calibration. A withholding
+cannot. Record all reasons even on a joint loss. One actual loss stops the
+phase for diagnosis and review. No replacement, imputation, conditioning of
+the verdict on return or removal of a mandatory output. The separate frozen
+comparison retains its own zero-loss rule on every required key.
+
+Inventory D, W, M, canonical, both broad settings and compact if E at R.
+Include the independent Dprimary and Dnegative streams at 1,200 each, L at
+3,200 and every mandatory report or audit on DA, paired S rungs and SW at
+3,200 each. A descriptive setting adds no count gate. It still contributes
+any losses that would stop the study. Enumerate the first 20 bypass pairs
+where required. Keep disjoint streams separate even when laws agree.
+
+### Predictive charge
+
+For identical independent attempts at a fixed law, sample size, solver,
+seed protocol and required output list, loss is a Bernoulli event. Use the
+same Jeffreys prior as for the other binary gates. It accounts for uncertainty
+at the boundary without evidence borrowed across settings. With $x$ losses
+in $P$ pilot attempts, $a=x+1/2$, $b=P-x+1/2$, charge for $N$ future attempts
+
+$$
+q(P,x,N)=1-\frac{B(a,b+N)}{B(a,b)}
+         =1-\prod_{j=0}^{N-1}\left(1-\frac{a}{P+1+j}\right).
+$$
+
+This integrates the probability of **at least one loss** over the posterior.
+Evaluate small tails with a log product and expm1. Report nonzero $x$ for
+diagnosis only. Never treat zero observed losses as zero risk. In place of
+the model accept an independently reviewed analytic upper bound $u$ on
+per-draw loss for the exact implementation and law, charging $\min(1,Nu)$.
+A zero charge requires a proof of impossibility. Include rare
+samples, folds, fallbacks and numerical exits in any such proof.
+
+For requirements on a fixed prefix, factor the same per-draw event into
+ordinary loss and, given ordinary success, failure of the extra checks.
+Use all $P$ ordinary attempts and a prespecified representative prefix of
+$P_b\le P$ paired attempts for the extra checks. Size $P_b$ separately.
+Under independent Jeffreys priors for these two conditional
+stages the stream charge is $1-(1-q_{\rm ordinary})(1-q_{\rm extra})$,
+using $N$ and $\min(20,N)$ respectively for bypass. With bounds use the
+capped sum. No second charge for an already failed draw. Price the required
+pilot pairs separately. A deterministic identity proof can cover a check
+only if it also covers availability given ordinary success.
+
+Forecast the other legs conditional on ordinary availability throughout
+their stream. Model that conditional distribution separately from the loss
+probability, as for the eligibility and coverage stages. Use only complete
+clean pilots. This is the law of the remaining readings when **every** draw
+returns. Preserve all attempted denominators and every rate requirement.
+Add the stream charge once to the sum of those conditional miss bounds.
+This is conservative even when a bypass failure depends on the readings,
+since a statistical failure with all checks available is contained in a
+statistical failure with ordinary outputs available. Do this separately
+within each dependent cell, the calibration family and the whole study,
+deduplicating streams within each sum. Include availability in both
+predictions, at target and in the plug-in sensitivity even with all successes.
+Carry fixed-size charges unchanged into limiting checks. For fixed finite
+$P$, the Jeffreys charge tends to one as $N$ grows. Preserve bootstrap-count
+risk and account separately for any other stochastic gate, including
+degeneracy across draws. Unmodelled risks block sign-off.
+
+### Precision and feasibility
+
+For $x=0$, bounding each factor by an exponential and bounding the product's
+complement by the sum of individual misses give
+
+$$
+1-\exp\{-N/[2(P+N)]\}\le q(P,0,N)\le N/[2(P+1)].
+$$
+
+Thus even one ordinary setting with $P=9{,}600$ and $N\ge3{,}000$
+costs more than .11 under this model. Smaller R cannot supply the required
+groups. Even $P=16{,}000$ at 3,000 costs more than .07. **The nominal
+pilots alone cannot qualify this search.** This result concerns forecast
+precision. It does not estimate an actual defect rate.
+
+Before dispatch, reserve loss allowances by stream and stage
+inside the remaining .10 cell, .05 family and .10 joint miss budgets after
+other projected misses. For each modelled stage and proposed N invert
+$q(P,0,N)\le\epsilon$ for the smallest integer P at its positive allowance.
+A sufficient size is $\lceil N/(2\epsilon)\rceil-1$. For example the bound
+would suffice at 1,199,999 clean attempts for a .005 allowance at 12,000,
+for this leg alone. This is a scale illustration, with no presumption of clean draws
+or affordable cost. Report sensitivity to positive loss rates $p$, including
+$10^{-5}$, showing $(1-p)^P$ for pilot survival and $(1-p)^N$ for future
+availability. A forecast conditional on a clean pilot gives no assurance
+of reaching registration.
+
+Require independent review of a feasible fixed precision design and costs
+before launching a sizing pilot. Show at least one candidate meeting all
+projected budgets jointly under explicit planning assumptions, then repeat
+with actual pilot inputs before declaration. If neither pilot precision nor
+proof can support the joint forecast within budget, stop for reviewed
+redesign in X314.
+Never enlarge a pilot after seeing its losses, suppress a safety action,
+drop a gate or replace an all-draw question with a returned-fit question.
+
 ## Sizing and stop rules
 
-Freeze the rule and cells before an independent sizing pilot. Use 9,600 fresh
-attempts per new or changed gated setting,
+Freeze the rule and cells before an independent sizing pilot. Subject to
+the availability requirements above, the conditional statistics need at
+least 9,600 fresh attempts per new or changed gated setting,
 with the same draws for all rules and indicators in a cell. At .70 eligibility
 and dispersion .80 this gives pilot log-ratio SD about .0098. For a rescue gate
 use at least 16,000 pilot attempts in the compact cell, giving about .0116 at .30.
@@ -334,6 +441,10 @@ work, audit refits, disk and backups. No automatic extension.
 
 Replace the old inventory before any forecast. Generate one row per setting, target,
 denominator, event, direction and threshold. Independently test its completeness.
+Pin the availability calculation against direct integration, zero and one
+loss, the adjacent pilot sizes at each precision cutoff, a single missing
+target or paired output, shared versus independent streams, prefix checks
+and the fixed-size controls. Fail omission or duplication of a charge.
 Apply [sizing](sizing.md)'s pooled and unpooled predictions, at-target, plug-in,
 precision, tail and limiting checks to this full inventory with these changes.
 
@@ -368,11 +479,12 @@ precision, tail and limiting checks to this full inventory with these changes.
   in 400 steps through 20,000. Sum marginal miss bounds without independence
   assumptions. Require each calibration cell ≥ .90, the full calibration family
   ≥ .95 and the whole study ≥ .90 under **each** binding prediction. Include every
-  new cell, subset, control, bootstrap-count risk and deterministic audit. Report
+  new cell, subset, control, availability charge, bootstrap-count risk and
+  deterministic audit. Report
   the first qualifying step, all predecessors, 4,400 and the ceiling. At R=12,000
   with at least .70 clear and .80 dispersion, the nearer log-ratio boundary at
   target is about 7.75 sampling SDs away before a 2.576 interval allowance.
-  This illustrates feasibility only. With .30 rescued, R=20,000 gives about 6.55.
+  This describes a single ratio only. With .30 rescued, R=20,000 gives about 6.55.
   Recompute exact thresholds, empirical spreads, bootstrap order uncertainty
   and every family bound in design tests. A projected failure, unmeasurable group
   or failed diagnostic blocks declaration under the existing review rules.
