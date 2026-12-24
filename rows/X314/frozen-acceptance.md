@@ -1,5 +1,5 @@
 # X314 frozen check of the targeting repair
-Rev 3, 2026-12-24
+Rev 4, 2026-12-24
 
 Prospective decision for [review 2](independent-plan-review-2.md) and
 [review 3](independent-plan-review-3.md), findings 1–4.
@@ -66,6 +66,31 @@ the ordinary M2000 explicit stress probes (.01,.99) i=0–39 and
 all losses and investigate regressions. These stress variants do not
 set interval margins. Keep the three S sentinels separate from the full
 panel decision. No probe contributes keys to the new five-cell summaries.
+
+**Former-rule endpoint.** At each reached production or carry decision use
+that population’s actual incoming logit x and the full proposed increment
+He from the new production solve. Compute r = expit(x + He) preserving
+exact zero increments. Set h = r on auto, otherwise clamp r only to the
+requested numeric pair. Neither the cumulative envelope nor the segment
+fraction enters h. Compare r with h for old clipping, then apply the strict
+increment test on changed rows. Use h for the old group ratios against
+the frozen effective entries, including binary complements formed after
+this operation. Separately retain projected wall contacts and actual
+committed ratios. This describes local tests on a changed trajectory,
+without reconstructing an old fit.
+
+Count first hits only at decisions the old checks would inspect. Exclude
+optimizer trials and unused rows. Mark unformed or invalid proposals,
+including skipped zero-fraction carries and unavailable saturated values,
+unevaluable with reason. Do not impute passes. Report such counts and
+the denominator separately. A singleton at .01 with odds multiplied
+by four has r = .04/1.03. Auto gives a ratio above three and no old
+clipping. With explicit (.005,.025), h = .025 gives ratio 2.5 and only
+the increment test fires. The automatic wall .03/1.02 cannot replace h.
+Also pin entry .1 and r = .5, where auto ratio five and no clipping
+contrast with the wall at .25. With (.05,.2) the ratio is two and the
+increment test fires. Mutating the reader to substitute the new wall
+or committed value must break the auto cases.
 
 **Attribute losses.** At each reached treatment decision on these panels
 and S, independently evaluate both old tests on the same proposed state,
