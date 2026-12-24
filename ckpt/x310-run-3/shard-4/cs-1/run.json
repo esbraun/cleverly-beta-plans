@@ -1,0 +1,36 @@
+{
+  "key": {
+    "stream": "gated",
+    "round": 2,
+    "look": 1,
+    "plan": [
+      [
+        "tmle:cs",
+        "0",
+        "12000",
+        "(10, 5, 2)"
+      ]
+    ],
+    "shard": "4/4",
+    "smoke": false,
+    "code": {
+      "src": "5ce1e9aa3a6cd785bb90c3ce8aac1a488f10286d",
+      "tests/studies": "79c030773c14ee643fcba49dcb8af39669e7b457",
+      "also": "ca08c6789aa8710933611768002b25db47abbaa608af083734627efaf071ac06"
+    },
+    "tree": "",
+    "libraries": {
+      "cleverly": "0.2.12",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.1",
+      "catboost": "1.2.10"
+    },
+    "lock": "c1227e79523fea90cb7774f9137988d476041c6c4f3bb8fd41f8b600d98fdc7e"
+  },
+  "head": "5c34d8f90e8fa640b371110db54381588165397d",
+  "started": 1798142329.2340846,
+  "cleverly_file": "/home/user/cleverly-tmle/src/cleverly/__init__.py",
+  "cleverly_version": "0.2.12"
+}
