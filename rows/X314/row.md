@@ -37,3 +37,4 @@ next: Run the reviewed smoke and pilot when capacity permits. Read results and d
 - 2026-12-24: Integrated X237 (#1303), [review clean](x237-review.md). [Pilot design](pilot-review.md) and [operations](operations-review.md) cleared after repeat reviews 2 through 4. All three slots occupied. No launch.
 - 2026-12-24: Run-only runner monitoring capacity under [the brief](pilot-brief.md) at plans b3648179b6e4. No reservation. Separate registration preparation on `codex/x314-harness` @ 4ba220db5b9 keeps the pilot pin unchanged.
 - 2026-12-24: Adapters passed [repeat review](adapter-review-2.md) through 4bfd1be26ce. Pre-registration [PR body](pr-body.md) records affected studies and waivers. Docs at 9228e567b4f. No pilot launch yet.
+- 2026-12-24: X315 (`codex/x315-variance` @ 4acf85dd4e6) shares _arm_leverage.py with X314 (`codex/x314-harness` @ 9228e567b4f). First ready lands first. X315 takes earlier merges and checks pooled weights and labels before PR.
