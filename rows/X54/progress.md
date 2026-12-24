@@ -53,9 +53,17 @@
 - **S-l3 is declared** at cleverly-tmle `e5c227d3` (plan rev 7.12; gates and sizing in
   `tests/canonical/few_cluster_longitudinal_msm/`). Its run follows `property-l3-brief.md`,
   branches `claude/x54-l3-property-W0` to `-W13`.
-- Next, per study, when its runners finish: combine (`few_cluster_longitudinal_record`), refit a
-  random sample of keys on another machine and judge them with separately written code, resolution
-  run, reruns, registration. Each study's runs, resolution and record use its own declared commit.
+- **S-l2's property run is finished** (12-24): 1,379 keys, 2,053 CPU-h, no gaps or duplicates.
+  Deferral left four cells without a verdict or a standing red, all `ltmle_cross_fitted`,
+  `k3_l2_censored_end`, `stochastic_contrast`, 14 clusters; the resolution run decides them.
+  The reds that set each floor read as plan 5.4 expects: coverage short at small counts, over-wide
+  standard errors (clause 2) on the two-level competing designs at 9 to 19, and the six
+  three-level, three-node designs short of 0.90 up to 39. No defect found.
+- **Recheck**: `diag/l23-check/refit_sample.py` refits 12 random keys of a finished run and judges
+  them with separately written code. It runs from a checkout at the study's commit.
+- Next, per study: resolution run, combine (`few_cluster_longitudinal_record --resolution`), recheck,
+  registration (plan section 7, 8 step 9), independent review, PR. No key was listed below target, so no rerun.
+  Each study's runs, resolution and record use its own declared commit.
 - Open decisions: none.
 
 One dated entry per step, newest last.
