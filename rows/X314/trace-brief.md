@@ -16,6 +16,10 @@ transfer, rounded to two hours, USD 0.26 plus extras.
 
 ## Operator
 
+Run each PowerShell block as one script block with `$ErrorActionPreference = 'Stop'`,
+including after reconnect. Restore the private attempt state and repeat verification
+before marking any step complete.
+
 Use [forecast Operator](forecast-brief.md#operator) definitions, inventory, preflight,
 launch, ownership, readiness and IAP SSH blocks only. Set `$label = 'x314-trace-a'`
 before defining the VM and wave. Keep its two hours. Replace the forecast pins and
@@ -136,6 +140,12 @@ if ($doc.draw -ne $draw -or $doc.baseline -cne 'e8935ffeb594e797dd2a3c1a1ab9a61d
     $doc.pilot -cne '11b74042d4ff8ff071ec7dd1577ca52632db090d' -or $doc.bypass -ne $false -or
     $doc.exit_reason -cne 'stall' -or !$doc.steps.Count) { throw 'Unexpected trace' }
 ```
+
+After an interrupted copy, verify the existing file against the independent VM
+digest and every content check above. Preserve partials. If necessary use a new
+private destination to transfer the same completed file only. Record each path.
+Keep verification false until every available completed file is secure. Never
+repeat a fit to recover a transfer.
 
 Return verified files privately to the row for first crossing and cumulative movement analysis.
 Report keys, pins, digest, duration, summary check status and cleanup. No interpretation.
