@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: GCP x315-pilot-a active. Advisory review fixes underway on `codex/x315-impact` @ 063eb3e8430.
-- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ 063eb3e8430. Plans `codex/x315-impact-remediation` @ 16177ac58544.
+- State: 2,375 focused checks passed on GCP. Running sizing smoke on x315-pilot-a at c7f6f61e36b.
+- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ cafc0d32eab. Plans #2474 @ 69785ed23ffd.
 - Open PRs: none for the library.
-- Running jobs: x315-pilot-a launched on GCP, two hours maximum, USD 0.26 reserved, focused checks before smoke.
+- Running jobs: GCP x315-pilot-a, smoke on c7f6f61e36b. Targeted pytest passed. No pilot keys authorized.
 - Scratch: x315-pilot-a operator scratch and codex-x315-pilot-ckpt for verified snapshots. Earlier x315-block-a scratch retained after deletion block.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Verify test and smoke output before advancing. Complete fixes, independent repeats and remaining advisory reviews.
+- Next step: Verify the smoke and timing before pilot. Complete corrections and reviews on the separate advisory branch.
 
 ## Diagnostic and shared file log
 
