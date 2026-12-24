@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Recovery reviewed and waiting for one shared GCP slot on `codex/x316-risks` @ 4332c5dfc772.
+status: G14 smoke handoff subject to final slot check on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Check both repos, owner, overlaps, main and fleet before assignment. Preview again before running width-smoke.md with pending discharge check. Measure before separate census decision.
+next: Run width-smoke.md including pending discharge check if time allows. Review checkpoints before census sizing. Preserve any failure and stop.
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: Check both repos, owner, overlaps, main and fleet before assignment. Previ
 - 2026-12-24: Mask and reduction repeats 5666426b39dd and 5109a8e72947 clean. Replay warning fix reviewed at e4143fa892eb. Design 33ea354437cd and operator fixes 14040e1f975d reviewed for operations at 82486f32b3f3. No fits or launch in this phase. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Design review 7596e4835a45 cleared the two-ID smoke at plans d088daa93bf8. All three slots occupied. Preview USD 0.26 with USD 23.05 estimated remaining afterward. Census mechanics draft 4f11e1dab517 still needs measurements and review. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Recovery review 600dc47a34ef led to durable receipt checks in 8936746e114b. Repeat 892607dc2e84 cleared smoke, 8f135f56c7d3 closed the remaining census helper issue. All three slots occupied. No reservation. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Assign one Sol runner with operator duties under width-smoke.md at e3fa34862541. Two VMs occupied and USD 20.49 left after preview. X317 #1309 ready first under existing shared order. Incorporate after it lands before further shared edits. Library `codex/x316-risks` @ 4332c5dfc772.
