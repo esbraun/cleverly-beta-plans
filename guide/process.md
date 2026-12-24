@@ -28,8 +28,8 @@ do (a blocked paper, an R run, a release tag).
    A docs-only row (its status says `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
    plan and the plan review: the scope is the plan. A docs row that adds code or a study takes the
    full path.
-3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean. A statistical row
-   also passes the [early challenge](#early-challenge) before any library code is written.
+3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean. A row in
+   the early challenge trial also passes the [early challenge](#early-challenge) before any library code is written.
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
    remediation**, repeated the same way. Reviews happen on the branch, not on a PR.
 5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
@@ -95,10 +95,10 @@ A statistical row outside the trial still gets one independent review of its fin
   starts it from [step-prompts.md](step-prompts.md) section 2 or 5; with no coordinator, the row's session does.
   The report goes in `independent-plan-review.md` or `independent-review.md`.
 - **Checking.** A session that did not write the change checks each finding before anyone acts on it,
-  because the reviewer's own severities run high. Its verdicts go in a `-check.md` file beside the
+  because the reviewer's own severities run high. Whoever started the review starts the check. Its verdicts go in a `-check.md` file beside the
   report. The checked severity counts: a confirmed blocker sets a [hold](#holds), and the checking
-  session deletes a hold whose blocker it did not confirm.
-- **Repeats.** Repeat a review when a fix changes the theory, the scope or a study, or changes any
+  session deletes a hold whose finding it did not rate a blocker.
+- **Repeats.** Repeat the review that raised a finding when its fix changes the theory, the scope or a study, or changes any
   estimate, standard error, interval, p-value, label or refusal, and to clear a hold. The repeat
   reads only the fix. Any other major is closed by a test that fails without the fix, or by the
   corrected text. A later code change, after the study launched, is a fix in this sense.
@@ -268,7 +268,8 @@ carry.
   cannot check it.
 - **Answer.** The owner fixes the findings, records the answers in the row's folder, and sets the status to "waiting for independent review"
   with the commit. The hold stays.
-- **Clear.** The reviewer, or a fresh session that repeats the review, deletes the `hold:` line when no blocker is left.
+- **Clear.** The reviewer, a fresh session that repeats the review, or the session that [checks its findings](#early-challenge)
+  deletes the `hold:` line when no blocker is left.
 
 A review with no blocker sets no hold. It adds a log line that says which findings must be fixed before which step.
 

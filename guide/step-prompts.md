@@ -110,7 +110,7 @@ a source records as open, is refused explicitly, with the refusal text in the pl
 2. Theory: estimand, identification, influence curve, remainder. Say whether the remainder has the
    linear-remainder form. If it does, name the cases where intervals ship (H1, H2 or a known
    mechanism) and the withholding status elsewhere.
-2a. Early challenge (a statistical row): the four answers of guide/process.md, "Early challenge".
+2a. Early challenge (a row in that trial): the four answers of guide/process.md, "Early challenge".
    Run the check that could show the idea cannot work before you write the rest. If it fails, stop
    and report that instead of a plan.
 3. Code: files and interfaces, with file:line anchors.
@@ -161,7 +161,9 @@ Check each fix and the sections it touched; do not re-review unchanged sections.
 Review the plan as an adversarial statistician and code reviewer. Your verdict decides whether
 implementation starts, so look for what would make the code wrong, a study uninformative or a
 claim unsupported. Do not edit repository files. Write the review to
-/home/user/cleverly-beta-plans/rows/{ROW}/plan-review{REV_SUFFIX}.md.
+/home/user/cleverly-beta-plans/rows/{ROW}/{OUTPUT_FILE}, which is plan-review{REV_SUFFIX}.md, or
+independent-plan-review.md for an independent challenge. An independent reviewer forms its findings before
+it opens the row's other reviews.
 </task>
 
 <checks>
@@ -187,7 +189,7 @@ claim unsupported. Do not edit repository files. Write the review to
 9. Open questions: answer each.
 10. Nuisances: the plan meets the four points of "The nuisance standard" in
    guide/science.md. Name each learner the plan ships or reads, and why the standard allows it.
-11. Early challenge (a statistical row): section 2a answers all four questions. Rerun its
+11. Early challenge (a row in that trial): section 2a answers all four questions. Rerun its
    feasibility check, look for a route the list leaves out, and try inputs of your own that could
    break the rule.
 {ROW_CHECKS}
@@ -312,7 +314,8 @@ each fix and the code it touched; do not re-review unchanged code.)
 <task>
 Review the implementation. You see the diff and the criteria below, not the reasoning that
 produced the change, and that fresh view is the point. Read only: no edits, commits or pushes.
-Write the review to {OUTPUT_FILE}.
+Write the review to {OUTPUT_FILE} (independent-review.md for an independent review). An independent
+reviewer forms its findings before it opens the row's other reviews.
 </task>
 
 <checks>
@@ -466,6 +469,8 @@ include the relevant parts of [the VM guide](study-vm.md) when Google compute is
 Before you add the row, confirm each of these:
 - The pre-queue design review is done, its findings are fixed, and it is committed as
   rows/{ROW}/design-review.md.
+- For a row in the early challenge trial, the independent review of the finished change is checked and
+  its findings closed. This holds for cloud and Google runs too.
 - The declaration commit is pushed, the tree is clean, and HEAD equals its upstream.
 - git ls-files --eol shows every hashed input as LF.
 - The red-cell reading is declared in the study module or the plan.
