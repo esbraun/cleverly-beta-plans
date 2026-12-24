@@ -93,7 +93,7 @@ for e in sas.ATT4:
 source = ("Revision X313. Readings of the clustered cells: the row's pilot at commit c14c0771 on its own seeds "
           "(plans rows/X313/sas/pilot.py). Readings of every other cell: the committed F18 units, which the study carries forward. "
           "unlabelled: iid_equal100 also counts the F18 fits and the label-only fits, because its label rule did not change. "
-          "ct_shares: the study's `shares` command. truths: unchanged from revision F18.")
+          "ct_shares: the study's `shares` command, on the library of commit c7c248486c2. truths: unchanged from revision F18.")
 got = {"_source": source, "truths": truths, "readings": readings, "mutations": mut, "sides": sides, "unlabelled": unl, "ct_shares": shares}
 print(json.dumps({k: got[k] for k in ("mutations", "sides", "unlabelled", "ct_shares")}, indent=1))
 for c in sas.CELLS:

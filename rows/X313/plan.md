@@ -470,7 +470,8 @@ The row adds no estimator, engine, target, estimand, option, support key, status
 1. *On `ct_equal100` (100 equal clusters, treatment assigned by cluster) the sparse-arm label sits on 3% to 6% of ATE and ATT fits. Is that acceptable as a descriptive label, in place of the 0.99 bar of rule 3′ (a)? A yes closes the 0.2.12 exception.*
    For Eric. Recommended: yes. Four facts bear on it. The share is stable and comes from the fitted propensity, which puts over half of an arm on one cluster in those fits. The label is true of each of them, and gated fit by fit. The corrected
    interval covers on both sides of the floor in the pilot, except for an ATT whose count is under 1.3 (0.915 at 24 clusters, 0.926 at 80 unequal ones). On harder laws the label is far more common: 26% to 36% of ATE and ATT fits and
-   14% to 20% of arm means on the `site*` laws of 5.1.
+   14% to 20% of arm means on the `site*` laws of 5.1. A yes does not make a pass certain: rule 3′ (a) then reads the two other laws alone, whose expected ATT share is 0.9903 against 0.99, so that gate forecasts 0.724 and a red would need his word again
+   ([sas/declaration.md](sas/declaration.md)).
 2. *What happens to `X313-held-factor`?* Recommended: it stays red under the rewritten F45. The exclusion is by validation scope. A change to the unclustered hold would need the unclustered selection of X151 again, for one cell that is
    too wide on labelled fits.
 3. *Do the few-cluster floors move?* Not in this row's first PR. The reruns of 5.3 read them, and a floor that rises ships with the rerun that shows it.
