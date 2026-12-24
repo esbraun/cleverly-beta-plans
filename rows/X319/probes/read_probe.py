@@ -28,6 +28,9 @@ for path in sorted((arguments.folder / "head").glob("*.pkl")):
     if not other.exists():
         continue
     head, base = (pickle.loads(p.read_bytes()) for p in (path, other))
+    for part in (head["rows"], base["rows"], head["log"]):
+        if "key" in part:  # a function's address in a key differs between two processes
+            part["key"] = part["key"].str.replace(r" at 0x[0-9a-f]+", "", regex=True)
     a, b = head["rows"], base["rows"]
     if not len(a) or not len(b):
         print("no rows", path.stem)
