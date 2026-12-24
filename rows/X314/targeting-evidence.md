@@ -1,0 +1,102 @@
+# X314 registered evidence for the treatment change
+
+Static decision for [finding 1](independent-plan-review-2.md) at library
+`613d6582743` (registry unchanged through `946392b39f4`). Study paths below
+start at `tests/studies/`. No run or replay. The [hold](row.md) applies.
+This adds a separate decision to [objective](solver-scope.md),
+[recovery](root-remedy.md#evidence-affected) and [warning](evidence-audit.md)
+exposure. Take their union at shipping review.
+
+## What the registrations actually exercised
+
+For complete treatment and outcome with Q in the guard, automatic bounds
+switch to the free logistic treatment path with one effective g throughout.
+Numeric bounds retain the bounded equation. **Both** paths face rejection
+of failed or unsafe endpoints and withholding for severe movement in either
+direction, including cumulative movement and closing. Check slab and
+companion failures at their actual consumers. Keep the reduced probability
+gr1 on its own rule. Its clipping alone does not identify treatment contact.
+See `src/cleverly/estimators/drtmle.py:239,788–810,1352–1358` for default
+Qg and reduction families and `estimators/tmle.py:2107` for automatic bounds.
+
+Every row below **stands provisionally** under the
+[rerun rule](../../guide/studies.md#when-a-study-reruns). Each number is
+the lower bound of an explicit symmetric pair. Qg means both guards.
+The table names the exposed part of each registration in
+`evidence/registry.py:950–1172`. The last column identifies what could
+lose its justification, including readings shared across fits.
+
+| Registration | Treatment path and source | Check against original verdict |
+| --- | --- | --- |
+| refuter-calibration-point | **Auto** Qg pooled D1 declared and D2 estimated, originals and refits. `refuter_calibration_point.py:205–206,491–541,610–706` | D1 placebo, subset and negative control, D2 placebo, all corresponding power controls. Check configuration uniqueness, raw p-values, failures and rejection denominators. |
+| canonical-drtmle | .01 Qg pooled, `canonical_drtmle.py:47,365–400` | Each regime's score, lost fits, pairing and accuracy, including contraction controls. |
+| canonical-multi-arm-drtmle | .025 Qg armwise, `multi_arm_common.py:45`, `canonical_multi_arm_drtmle.py:272–313`, `multi_arm_drtmle_properties.py:231–249` | Same audits by arm and contrast, including treatment-correct property. |
+| canonical-stratified-drtmle | .01 Qg pooled blocks, `canonical_stratified_drtmle.py:54,295–337` | Marginal and stratum accuracy, coverage and one-sided bias limits. |
+| drtmle-foldwise | .01 Qg binary and stratified, .025 Qg multi-arm. `drtmle_foldwise.py:192–212`, `drtmle_foldwise_properties.py:662–731,765–803` | Both locality fits, Benkeser, bivariate and wrong controls, bias and necessity gates. |
+| drtmle-foldwise-n1500 | .01 Qg via `drtmle_foldwise_n1500.py:1–9,290–307,480–492` | Primary and one-correct bias separately from paired pooled displacement. |
+| multi-arm-drtmle-foldwise | .025 Qg, `multi_arm_drtmle_foldwise.py:231–246,340–345` | Treatment-correct property and primary contrasts, including pooled comparison. |
+| stratified-drtmle-foldwise | .01 Qg, `stratified_drtmle_foldwise.py:374–423`, `stratified_drtmle_foldwise_ladder.py:13–21,159–176` | Small-stratum coverage and SE limitation, joint X8 ladder including controls. |
+| known-treatment-mechanism-drtmle | .10 Q and Qg binary only. `canonical_known_mechanism.py:79`, `canonical_known_mechanism_drtmle.py:50–53,76–87,179–201` | Known g still fluctuates. Check paired means, ATE and accuracy. g-only and empty guards including three-arm bypass this change. |
+| drtmle-one-wrong | .01 Qg complete known and estimated, `drtmle_one_wrong.py:67,431–475` | Keep every exit, bias, rate, projected SE and paired controls. Exclude law M. |
+| projection-methods | .01 Qg known and estimated difference projections, `projection_methods.py:75,92,237–275,503–552` | Coefficient calibration and controls. Q-only and empty-guard limit probes are outside the registered groups. |
+| clustered-unequal-cvtmle | .01 Qg informative DR property, `clustered_unequal_properties.py:44,244–263` | Paired iid and cluster coverage and SE on one fit. |
+| clustered-few-cluster-tmle | .01 Qg crossfit DR, `clustered_few_cluster_properties.py:74,215–241` | Retain losses, iid control and reference comparisons by cluster count. |
+| few-cluster-floor-tmle | .01 Qg declared, `few_cluster_floor_tmle.py:152,569–583` | Shown and all-draw coverage, refusals, reference and floor decisions. |
+| few-cluster-arm-means | .01 Qg declared, `few_cluster_arm_means.py:31,643,669–670` excludes DR from the bounds override | Both means, shared losses, controls and floor transfer. |
+| few-cluster-point-estimands | .01 Qg declared, `few_cluster_point_estimands.py:354–368,548–556,621–622` | Keep positivity conditioning separate from targeting rejection. Check every linked target including three-arm and transfer decisions. |
+| small-sample-wald | .01 Qg both stratified reductions and both L settings, `small_sample_wald.py:368–378,498–503` | Paired ratios and gains, reported diagnostics and non-H1 limitations. |
+| default-simultaneous-bands | .01 binary and .025 multi-arm Qg, `default_band_properties.py:130–148,202–204` | Multi-arm disables the source bound audit. Check supplied scale, membership, critical value, refusal and misses jointly. |
+
+**Unaffected by this treatment change** are all remaining registrations and
+unexposed components, including composite and randomized missing fits, AdaptiveIPTW,
+ordinary and survival fits, both band-t-reference registrations and R-only
+references. Paired differences remain exposed on the Python side.
+One historical exception **stands** as history only. The automatic Qg
+`sparse-arm-support` cell `DRTMLE_scale` (`sparse_arm_support_laws.py:229–264`,
+`sparse_arm_support.py:644–646`) used a different calibrated variance. Keep
+`not_shipped`. No transfer to the new estimator.
+
+## Why these decisions remain conditional
+
+The [frozen traces](frozen-traces.md) establish a defect on S. No current
+passing registration above measures those S draws or licenses their safety.
+The automatic refuter trials at n = 2,000 measure calibration on their own
+configuration. S gives no rate or signed change in those tests. Do not
+extend the historical configuration to new supported subsets. Check D1 and
+D2 first for changed eligibility and the [configuration constraint](evidence-audit.md#consumers-that-could-change-the-interpretation).
+Likewise `support_cases.py:491–492,1085–1256` includes default constructor
+examples alongside actual study adapters. Audit matching and labels
+separately. An automatic example cannot establish that a numeric study
+tested free targeting.
+
+On numeric paths the direct risks include previously returned failed solves
+and displacement even at a solved root. The committed `tests/canonical/`
+`drtmle/fit-diagnostics.csv` and `multi_arm_drtmle/fit-diagnostics.csv` have
+7/800 Python outcome-correct and 2/800 Python multi-arm primary solver
+failures respectively, with bound flags false. The flags compare stored
+propensities, and solver failures aggregate fluctuation rows
+(`canonical_drtmle.py:394–400,459–460,560–594`). Neither tells which
+inner treatment step failed or how far it moved. Likewise
+`drtmle_one_wrong/properties.csv` records 130/1,000 nonconverged
+`q_slow_g_wrong_n1000__ate__first_order` fits. This count alone cannot
+be charged as lost treatment fits against the .01 failure bound
+(`drtmle_one_wrong.py:629`). Prioritize attribution here and in small
+cluster and near-margin cells. Neither a zero final contact count nor a
+nonzero outer failure count settles invalidation.
+
+At implementation review reconcile the actual branch, manifests and every
+binding clause using [probe design](probe-design.md). Add a distinct
+post-treatment revision after the solver baseline, warning off, then isolate
+warning and combined shipping effects. Preserve attempted keys including
+withheld results. Track initial treatment, gr1, every rejected proposal,
+accepted state, direction and cumulative movement, and whether any affected
+reading entered the verdict. A demonstrated defective measurement on which
+a pass could depend, an effect comparable to its margin by theory, or a
+paired projection of failure **invalidates** the affected evidence. Mark
+those cells rerun pending immediately, even without a probe for the first
+two grounds. A targeted fix or label lift requires its own fix rerun.
+Drop refused or withheld route claims. No new conditional claim from
+old all-fit evidence. With no such reason retain the result, record moving
+stands with manifest digest and linked Recorded before note, and repeat
+all decisions in the PR. Any empirical step needs its own clearance,
+design review and runner.
