@@ -8,3 +8,8 @@
 - Running jobs: x210-check-a per checks.md at 016e63cc159. Gate results go to progress.md. Scratch: disposable VM only.
 - Open decisions: None for Eric.
 - Next step: Collect gate results, verify VM and disk cleanup, refresh both repositories and finish PR checks.
+
+## Verification at 016e63cc159
+
+- x210-check-a checked out the exact pushed commit, clean upstream and LF data. Python 3.13 locked dev and docs sync passed on 8 CPUs.
+- Repository-wide Ruff check and format check passed. No evidence registration or generation.
