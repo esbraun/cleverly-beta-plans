@@ -1,6 +1,6 @@
 # X310: how the two-fold study registers
 
-Rev 2, 2026-12-24. The gates, seeds, looks and readings are fixed by [declaration.md](declaration.md) and do not change here.
+Rev 3, 2026-12-24. The gates, seeds, looks and readings are fixed by [declaration.md](declaration.md) and do not change here.
 Inputs: the readings in [readings/](readings/), the rows on the checkpoint branches, and branch `claude/x310-two-fold` with main merged.
 
 ## 0. Two facts found while preparing
@@ -112,6 +112,23 @@ With the fold count in the key, a plain ATE `TMLE` at five folds goes from `supp
 4. Eric's card: implement the refusal, or leave the label.
 5. Implementation review, docs review, fixes.
 6. Briefs 6 and 7 are read by the study's thread: final `read`, package, `BlipProjection`'s part, PR.
+
+## 9. What is built (rev 3)
+
+**The refusal.** The engine reads the realized split before any learner. Departures from [plan.md](plan.md), section 7 and Q1, and their reasons:
+
+- `SurvivalCTMLE` and `SurvivalDRTMLE` are not refused, though Q1 lists them. Eric's card names four estimators, and the study did not fit these two. They take `LTMLE`'s split, so
+  the page says they are unmeasured. The other subclasses with their own correction, and the nuisance fits inside EP, dose-response and blip, are not refused either.
+- `TMLE` runs at two to four folds only with fold targeting and fold evaluation together (`fold-targeted-cvtmle` measured it) or where the strata of replicate weights cap five or more
+  declared folds (`replicate-weight-tmle` measured it). `cv_evaluation=True` alone is refused. The three longitudinal estimators have no such exception.
+- Two or more distinct splits run. If brief 7 reads the repeats of `SequentialDR` and `LongitudinalIPSI` red, revisit this.
+- The refusal covers `T-point-shift-learned-density` at three folds, which its study passed at n = 3,000. G48, G49, G50 and that row keep their table counts, so their five-fold
+  fits read `supported`; only their fits below five folds are gone. This is milder than section 4 and the card say.
+
+**Tests.** `tests/few-fold-modules.txt` lists the fold-mechanics tests that keep a small count. `test_few_folds.py` runs at the shipped floor: one test per exception, and a table of every
+internal fit of the four engines in `src`, so a new one must be declared.
+
+**Package.** Rows are packed by cell (`rows/<cell>-{estimates,fits,draws}.parquet`), not by estimator. The command takes well over 30 minutes on the real rows.
 
 ## Review
 
