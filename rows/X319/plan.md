@@ -1,10 +1,11 @@
 # X319 plan: price the leverage of a projection coefficient, and read a t sized by what decides it
 
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 Code is cited at cleverly-tmle `f82cf47f`, the head of X318's branches, on which this row builds. `I` is
 `src/cleverly/inference/influence.py`, `C` is `src/cleverly/inference/cluster.py`, `M` is `src/cleverly/longitudinal/msm.py`, `B` is
-`src/cleverly/longitudinal/blip.py`, `S` is `src/cleverly/longitudinal/structural.py`, `T` is `src/cleverly/estimators/tmle.py`.
+`src/cleverly/longitudinal/blip.py`, `S` is `src/cleverly/longitudinal/structural.py`, `T` is `src/cleverly/estimators/tmle.py`, `H` is `src/cleverly/longitudinal/hazard.py`, `E` is
+`src/cleverly/estimators/base.py`.
 Evidence: [scope.md](scope.md) and [pilot/results.md](pilot/results.md).
 
 ## 0. Sources read
@@ -54,7 +55,8 @@ Coverage is of the mean estimate, so bias does not enter it. A dense coefficient
 2. X318's design df, for clustered *and* unclustered fits, for the coefficient and for every linear combination of coefficients the library reports;
 3. the status `few_deciding_units_plugin`, which withholds an estimate that fewer than three rows or clusters decide. It is X318's `few_deciding_clusters_plugin`, renamed, because a unit is now a row or a cluster;
 4. the existing `sparse_arm_plugin` label, read on the coefficient's own row count as well as on the arm's;
-5. a registered study, `projection-thin-cells`, with today's interval as its failing control.
+5. the support kind `wald_t` for every projection estimate that reads this t, which one row gains and no other (section 5);
+6. a registered study, `projection-thin-cells`, with today's interval as its failing control.
 
 | estimator | where its curve is built | pieces corrected |
 | --- | --- | --- |
@@ -62,8 +64,9 @@ Coverage is of the mean estimate, so bias does not enter it. A dense coefficient
 | controlled direct effects, missing outcomes or treatments, strata, pooled or per-arm outcome models, weights | the same function | the same |
 | marginal structural models over arms, all links | `I:5612` | both |
 | marginal structural models over a continuous dose | `I:5612` with `initial=` | the projection residual only: the curve reads the *initial* residual, which the fluctuation does not shrink |
-| `LTMLE(msm=)`, iterated mean and hazard | `M:1075`, `src/cleverly/longitudinal/hazard.py:4864` | one residual piece a node, and the projection residual |
-| `SDR(msm=)` and `IPSI(msm=)` | `M:1164` | one piece, the whole bracket: nothing is fluctuated |
+| `LTMLE(msm=)`, iterated mean | `M:1075` | one residual piece a node, and the projection residual |
+| `LTMLE(msm=)`, hazard | `H:4864` | one residual piece for the whole walk over all nodes and causes, and one projection residual a cause |
+| `SDR(msm=)` and `IPSI(msm=)` | `M:1164` | one piece, the bracket without its tuner term: nothing is fluctuated |
 | `BlipProjection` | `B:630` | one residual piece a later node, and the projection residual. After a pre-node stage see section 2 |
 | the calibration coefficients of a score assessment | `src/cleverly/effect_curves.py:2139` and `:2165` | both, with the design of all the solved columns |
 
@@ -88,12 +91,17 @@ own theory. The nuisance fits' own use of the thin rows is not priced (limit 1 b
 **Limits the docs state.**
 
 1. *Nuisances.* The correction holds the nuisance fits fixed. Fitted in sample, the outcome model also absorbs the thin rows: SE over SD 0.93 to 0.95 at 12 rows and 0.97 at 24, after the
-   correction. That is why the in-sample label floor is 160. Out of fold with an estimated propensity, the thin rows' propensities are noisy and the interval is wide: SE over SD 1.31 at 12 rows and 1.12 at 24, where today reads 1.20 and 1.08.
+   correction. That is why every in-sample estimate that reads a deciding t is labelled. Out of fold with an estimated propensity, the thin rows' propensities are noisy and the interval is wide: SE over SD 1.31 at 12 rows and 1.12 at 24, where today reads 1.20 and 1.08.
 2. *An arm or a regimen with 0 or 1 follower among the thin rows.* The fluctuation then extrapolates into that cell. On 12 thin rows and three regimens
    that is 44% of fits, and coverage there is 0.81 to 0.86, against 0.95 and above with two or more followers ([pilot/results.md](pilot/results.md)). Such fits have a row count near 6 and carry the label.
 3. *Correlation within clusters* leaves the working law, as in X318.
-4. *Log ratios run wide.* On few rows the interval of a log-ratio coefficient covers more than 0.95, today and after the correction: 0.978 and 0.992 at 32 scattered rows, 0.970 and 0.972 at 60.
+4. *Log ratios run wide.* On few rows the interval of a log-ratio coefficient covers more than 0.95, today and after the correction: 0.978 and 0.992 at 32 scattered rows, 0.970 and 0.972 at 60. The diagnosis: the standard error of a log ratio grows with
+   its own error (their correlation is 0.60 at 32 rows and 0.45 at 60, against -0.31 on the difference scale), so an interval that is far off is also long. An interval of the oracle width covers 0.944 and 0.951, so the point estimate is sound. The t of this row adds to that excess. It is conservative, and a thin log ratio reads `experimental`.
 5. *A rare interval narrows.* Unequal designs across pieces can make the corrected variance of one estimate smaller than the first-order one. In the pilot the standard error fell by more than 0.5% in 0.1% of `LTMLE(msm=)` fits, 0.05% of blip fits and no difference projection.
+6. *A fluctuation moves the contrast.* Where the propensity depends on more than the modifiers, the projection residual moves with `eps` by a term of the order of the correction itself, one over the thin count. It widens the interval: at 12 thin rows the SE ratio is 1.000, 1.005 and
+   1.123 for a propensity slope in W of 0.5, 1 and 1.5, and at 40 rows 1.000, 1.002 and 1.024 (`mix.py` in [plan-review-1.md](plan-review-1.md)).
+7. *`DRTMLE` is corrected in part.* Its outcome correction is a multiple of the residual that the fluctuation solves (`I:5150-5170`), so its fluctuation holds more columns than `H` and its pieces are correlated. The correction prices the main fluctuation and the projection
+   only. Of its rows only `T49.drtmle.known` shows an interval, and a thin estimate there reads `experimental`.
 
 ## 2. Theory
 
@@ -113,19 +121,25 @@ where `J` is the projection's Jacobian, `r_ki` is a vector of R residuals of row
 | piece | R | `U` | `D` | `K` |
 | --- | --- | --- | --- | --- |
 | point fluctuation | 1 | `w H` | `v H`, or `v` times the weighted form's covariate | `I` |
-| node s of an `LTMLE(msm=)` | the cells live at s | `w h_c clever_cs phi_c` | `v phi_c` | `I` |
+| node s of an iterated-mean `LTMLE(msm=)` | the cells live at s | `w h_c clever_cs phi_c` | `v phi_c` | `I` |
+| the walk of a hazard `LTMLE(msm=)` | nodes by causes at risk, q = causes by terms | `w X`, with `X` the covariate that multiplies each residual in the solved scores (`H:3910`) | `Cov(dN) X`, with the binomial or multinomial covariance of the event at each node | `I`, all causes together |
 | node s of a `BlipProjection` | the levels | the same, on the stacked two-block design (`B:477`) | the same | the row that takes `phi (D^a - D^r)` out of the reference and level blocks |
 | projection, difference scale | 1 | `w phi` | `phi` | `I` |
 | projection, log ratio | 1 | `w phi` | `phi (Q_t + Q_r) e (1 - e)` | `-I`, as the shipped sign |
 | projection of a working model | the arms or cells | `w h_c phi_c` | `phi_c dm/deta` | `I` |
 
+*The hazard walk.* `target_hazard_msm` solves one set of scores, summed over nodes, and its steps move the logits along the same covariate. The nodes do not solve theirs: on one draw the score of a node is up to 0.6 of its root sum of squares while the total is zero. One piece a node is
+therefore wrong there. The prototype's one-piece form gives back the shipped curve on one and on two causes to rounding.
+
+*A tuned cap.* The tuner term of a population-target cap (`tuner_terms`, `M:1075` and `M:1164`) solves no equation and has no pull. It enters the corrected curve as it stands, outside every piece and outside the bracket of an SDR fit, and its squared unit totals join `gamma_g`.
+
 `v` is the derivative of the fluctuated mean in its linear predictor, `Q*(1 - Q*)` for the logistic path and 1 for the linear one. Its scale cancels.
 
 *Nodes do not mix, to first order.* Node s regresses on the targeted value of node s + 1, which moves by `v phi_c' eps_(s+1)`. That lies in the span of node s's
 own design where `v` is constant, so its fluctuation absorbs it, and the projection absorbs node 1's in the same way. A point fluctuation moves the contrast by `phi/(g_1 g_0)` times
-`eps`, which the projection absorbs where the propensity depends on the modifiers alone. Elsewhere this is a second-order term, and is left out.
+`eps`, which the projection absorbs where the propensity depends on the modifiers alone. Elsewhere it is left out, and limit 6 states its size.
 
-**The correction.** Let a unit g be a row or a cluster. Give the residual vectors of piece k one working covariance `Sigma_k`, independent over rows. Then
+**The correction.** Let a unit g be a row or a cluster. Give the residual vectors of piece k the working covariance `Sigma_ki`, independent over rows. Then
 `V_g = sum_(i in g) U_i' Sigma U_i` is the variance of the unit's true score, `V = sum V_g`, `L_g = (sum_(i in g) U_i' D_i) B^-1` is its pull, and the
 fitted unit score `s^_g = s_g - L_g sum_h s_h` has the variance
 
@@ -142,7 +156,7 @@ The corrected score is
 level of a factor changes no interval of any fitted value.
 
 *The older rules are cases.* Where `V_g = L_g V` (equal weights, constant `v`, one variance), `W_g = (I - L_g) V_g` and `A_g = (I - L_g)^(-1/2)`, X231's rule. With one row
-a unit and R = 1, `A` is the scalar `(1 - 2 d'u + d' C d)^(-1/2)` with `u = U_i`, `d = B^-1 D_i` and `C = sum U_j U_j'`. With q = 1 as well its square, averaged over the rows, is the unbiased level `1/(1 - 2A + B)` of the arm rule at `b = -1`.
+a unit and R = 1, `A` is the scalar `(1 - 2 d'u + d' C d)^(-1/2)` with `u = U_i`, `d = B^-1 D_i` and `C = sum U_j U_j'`, for one residual variance. With q = 1 as well, the reciprocal of its square, averaged over the rows by their variance shares, is `1 - 2A + B`, whose reciprocal is the unbiased level of the arm rule at `b = -1`.
 
 [exact.py](pilot/exact.py) checks these with explicit residual-maker matrices on six designs, with weights, non-constant `v`, unequal rows, clusters and two arms: the expected corrected variance equals the truth to 2e-15
 in relative terms, recoding moves nothing beyond 4e-13, and the X231 root agrees to 1e-13 on the two equal-weight designs and nowhere else. The uncorrected variance has 0.15 to 0.83 of its expectation there.
@@ -150,8 +164,9 @@ in relative terms, recoding moves nothing beyond 4e-13, and the X231 root agrees
 *How it is computed.* In the basis of the Cholesky factor of `B`, symmetrized, `A_g = Om^(1/2) (Om^(-1/2) V_g Om^(-1/2))^(1/2) Om^(-1/2)` with `Om = W_g`, by symmetric eigendecompositions of q x q matrices in blocks of units
 (`_structural_leverage.BLOCK_BYTES`). One row with R = 1 takes the scalar form. Every row of a cluster takes its cluster's matrix, so the rows of a unit sum to `s*_g`.
 
-*The working covariance.* `Sigma_k` is the weighted second moment of the fitted residuals over the rows where the piece's score is not zero, pairwise over R and projected on the
-positive semidefinite cone. For R = 1 it cancels from `A`. No unit's own residual enters `A`. It sets the correction and the df only, and the variance stays the robust one.
+*The working covariance.* `Sigma_ki = diag(c_i) S_k diag(c_i)`. `c_i` is the model standard deviation `(m_i (1 - m_i))^(1/2)` for the residual of a binary outcome (a point fluctuation, the last node) and 1 for every other residual. `S_k` is the weighted second moment of the fitted residuals over `c_i`, over the rows
+where the piece's score is not zero, pairwise over R and projected on the positive semidefinite cone. A hazard walk takes the binomial or multinomial covariance itself, so `D = Sigma X`, `V_g = L_g V` without weights, and the root is `(I - L_g)^(-1/2)`. The same holds for an unweighted binary point fluctuation. No unit's own residual enters `A`.
+`Sigma` sets the correction and the df only, and the variance stays the robust one.
 
 *Pieces are corrected one by one.* The fluctuation residual has mean zero given treatment and history, so pieces are uncorrelated at the truth and their variances add.
 The corrected curve is the sum, and it keeps the empirical cross products.
@@ -168,7 +183,8 @@ bracket is one piece with the projection's form, `U = w W kappa phi` and `D = ph
 of the stage are fitted and not priced. The study gates it.
 
 **A direction no unit can estimate.** `W_g` is singular where one unit alone sets a direction, such as a factor level with one row. The unit's fitted score is 0 there whatever the outcome, so its variance cannot be read. The same
-holds where `B` itself loses rank, as when no thin row has the reference arm. Let `m_e` be the share of the working variance of estimate e that lies in such directions, with a relative eigenvalue tolerance of 1e-10.
+holds where `B` itself loses rank, as when no thin row has the reference arm. Let `m_e` be the share of the working variance of estimate e that lies in such directions, read in the whitened basis
+above: an eigenvalue of `W_g` counts as zero below 1e-10 of the largest eigenvalue of the unit's own `V_g`, and for the scalar row form `1 - 2d'u + d'Cd` below 1e-10. Measured against `W_g` itself the rounding error of a lone level passes: it kept the direction in 71 of 200 designs, and in none against `V_g`.
 
 - `m_e > 0.01`: withheld under `few_deciding_units_plugin`. The bound costs at most 0.5% of the standard error where the estimate is shown.
 - Otherwise the direction is dropped and the estimate is shown. So one lone level does not withhold the coefficients that do not read it. X231 refuses the whole fit in this case. A projection keeps its fit, because
@@ -180,7 +196,7 @@ holds where `B` itself loses rank, as when no thin row has the reference arm. Le
 | case | reference, with `D` what the estimate reads today |
 | --- | --- |
 | `K_e < 3` | withheld |
-| `K_e` rounds below 40 | Student t at `min(D, d_e)`, on the scale the estimate reads today |
+| `K_e` rounds below 40 | Student t at `min(D, d_e)`, on the scale the estimate reads today. Support kind `wald_t` |
 | otherwise | `D` |
 
 - For an unclustered continuous outcome `D` is the moment df floored at 5 and the skew-widened scale stays. `d_e` can take the reference below 5: the floor guards a noisy moment, and `d_e` is not one.
@@ -188,17 +204,27 @@ holds where `B` itself loses rank, as when no thin row has the reference arm. Le
 - `d_e` against the matrix value on the six designs of `exact.py`: 6.88 against 6.47, 1.37 against 1.32, 4.08 against 3.81, 3.67 against 3.48, 1.60 against 1.50, 1.21 against 1.20. The closed form is up to 7% high where several directions
   decide, which is 0.5% to 2% of width. The docs state it.
 
-**The label.** The *row count* of an estimate is `K_e` read with rows as units, on clustered fits too. Below 24 (`ATT_ARM_FLOOR`) with cross-fitting and 160 (`ARM_SUPPORT_FLOOR_IN_SAMPLE`) in sample the estimate takes
-`sparse_arm_plugin`: its corrected interval is shown and reads `experimental`. The floors are X151's and not new choices. The fluctuation is one contrast column a term, so its count pools the arms, as the ATT's does, and the ATT's floor is the match.
-A saturated projection is a set of stratum contrasts, and `ate[S=s]` on the same rows already takes this label. The arm-total count of `_composition_labelled` stays beside it. The longitudinal fits take the same two floors for their projection coefficients only.
+**The joint test.** For the q tested coefficients let `Gamma_g` be the q x q block of the working variance of unit g and `G_g = Gamma^(-1/2) Gamma_g Gamma^(-1/2)`. With normal corrected scores the entries of the whitened variance matrix have total variance `sum_g (tr(G_g)^2 + tr(G_g^2))`, and those of a Wishart with `eta` df have `q (q + 1) / eta`. So
+
+    eta = q (q + 1) / sum_g (tr(G_g)^2 + tr(G_g^2)),
+
+which is `1 / sum gamma_g^2` at q = 1. It is multiplied by the smallest `d_e / K_e` of the tested terms, the step from a count to a df, which makes it `d_e` at q = 1. When a tested `K_e` rounds below 40, the statistic reads `T^2 (eta - q + 1) / (eta q)` against `F(q, eta - q + 1)`, with the smaller of `eta` and today's df.
+The smallest `d_e` in its place is far too cautious where one thin term is tested beside dense ones: on 4,500 pilot fits of five packed clusters it rejects a true null in 0.8% of fits, `eta` in 5.1%, and today's chi-square in 10.7%.
+
+**The label.** The *row count* of an estimate is `K_e` read with rows as units, on clustered fits too. The estimate takes `sparse_arm_plugin` when its row count is below 24 (`ATT_ARM_FLOOR`) with cross-fitting, or rounds below 40 in sample. Its corrected interval is shown and reads `experimental`.
+
+- *Cross-fitted, 24.* The fluctuation is one contrast column a term, so its count pools the arms, as the ATT's does, and the ATT's floor is the match. A saturated projection is a set of stratum contrasts, and `ate[S=s]` on the same rows already takes this label.
+- *In sample, 40.* This is the switch at which the estimate stops reading a deciding t, so in sample every coefficient that few rows decide is labelled. X151's in-sample floor of 160 is an arm total and does not carry over: the count here is a Kish count of the working variance, and at 160 it would take the label to dense coefficients of the
+  registered in-sample studies (47 of 60 in the point MSM study and all 40 of `G19`, at n = 1,000 over 20 draws). At 40 it reaches none of them, and 1 of 40 of `G19` at n = 500. The `in_sample` cells read the counts between 24 and 200.
+- The arm-total counts of `_composition_labelled` and of the longitudinal fits stay as they are beside it, with their own floors.
 
 ## 3. Code
 
 | where | change |
 | --- | --- |
-| new `src/cleverly/inference/_projection_leverage.py` | `ScorePiece(score, pull, residual, map, rows=None, fold=None)`, holding designs as references where the fit already stores them. `correct(pieces, jacobian, cluster, centring)` returns the corrected curve and the unestimable directions. `DecidingDesign(pieces, jacobian, cluster, names)` has `deciding_df(coefficients)`, `row_count(coefficients)` and `unestimable_share(coefficients)`. Joins an area of `tests/docs_map.py` |
+| new `src/cleverly/inference/_projection_leverage.py` | `ScorePiece(score, pull, residual, covariance, map, rows=None, fold=None)`, holding designs as references where the fit already stores them. `correct(pieces, jacobian, cluster, centring, fixed=None)` returns the corrected curve and the unestimable directions. `DecidingDesign(pieces, jacobian, cluster, names)` has `deciding_df(coefficients)`, `row_count(coefficients)` and `unestimable_share(coefficients)`. Joins an area of `tests/docs_map.py` |
 | `I:4751` `ArmMean`, `I:5612`, `I:5785` | the two coefficient functions keep the first-order curve and return their pieces beside it. `src/cleverly/targets/base.py:645` and `:657` apply `correct` with the context's cluster and centring, so refits, retargets and truncation sweeps take it. The mean the correction adds to a curve joins `score_offset`, so `score_check` still reads the solved equation |
-| `M:1075` `_influence`, `M:1164`, `hazard.py:4864`, `B:630` `_read_node` | build the pieces from `SequentialStep`, the hazard clever weights and `_node_design`. `MSMRegimenFit` and `_NodePieces` carry a `DecidingDesign` |
+| `M:1075` `_influence`, `M:1164`, `H:4864`, `B:630` `_read_node` | build the pieces from `SequentialStep`, the walk's final state and inputs (`X` is `MSMTargets.combine` of the score terms of a unit residual at each node and cause, in closed form from `_score_block` and `_path_score_block`) and `_node_design`. The tuner term is passed as an uncorrected curve. `MSMRegimenFit` and `_NodePieces` carry a `DecidingDesign`. The joint piece of the causes is shared by their fits |
 | `src/cleverly/effect_curves.py:2048` | the same for the two calibration coefficients |
 | `I:688` `ClusterReference` | already takes `deciding_df`. The call sites `T:9536`, `src/cleverly/longitudinal/estimator.py:5685`, `B:1602` and `effect_curves.py:2240` pass it for projection names |
 | `I:1895` `ParameterEstimate` | new field `deciding_df: float or None`, set on an unclustered projection estimate when it rounds below 39. `effective_df` (`I:2300`) returns the smaller of its value today and this one, with no floor on it. `interval_scale` does not read it for a continuous outcome and gives the plain t for a binary one. `has_t_reference` (`I:1189`) counts it |
@@ -207,12 +233,15 @@ A saturated projection is a set of stratum contrasts, and `ate[S=s]` on the same
 | `T:5322` `_composition_labelled` | for projection names, the smaller of the arm count and the row count, each with its floor and its own reason text |
 | `src/cleverly/longitudinal/estimator.py:6770`, `B:1570` | the label and the withheld status, before `restamp_cluster_reference` |
 | `src/cleverly/estimators/base.py:1200`, `B:2384`, `src/cleverly/longitudinal/estimator.py:2782` | pass `reference_of`, X318's callback. Unclustered fits use it too, and set `deciding_df`. A contrast that mixes a projection coefficient with another estimate keeps the smallest df of its inputs. A repeated fit passes `indexed=` to `median_derived`, X318's keyword |
-| `effect_curves.py:590` `std_error` and the pointwise interval | each grid point is a combination: its df is `deciding_df(phi(v))`, and it is withheld (`nan`, with the reason in the frame) below three |
-| `effect_curves.py:166` the joint heterogeneity test | a Hotelling reference at the smaller of today's df and the smallest `d_e` of the tested terms, when that rounds below 39. The error for more terms than df says which coefficient sets it |
+| `E:1060` `_withheld_projection_status` | a status of `few_deciding_units_plugin` no longer withholds the matrix, the curve or the test for every other coefficient. All other withheld statuses do, as today |
+| `E:2177` `ProjectionDraw`, `E:2189` `ProjectionCurve` | both carry the `DecidingDesign` of their fit. `E:2206` keeps `minimum_reference_df` for the reference of the whole fit only, so a dense point never reads a thin coefficient's t |
+| `effect_curves.py:452` `interval`, `:440` `skew_widened`, `:590` `std_error` | each grid point is a combination: its df is `deciding_df(phi(v))`, and it is withheld (`nan`, with the reason in the frame) below three or above the unestimable share. A point whose `K_e` rounds below 40 reads the t at `min(max(satterthwaite_df, 5), d_e)`, on the skew-widened scale where the curve has it. A repeated fit takes the smallest `d` of the draws at each point |
+| `E:2103` and `effect_curves.py:166`, the joint heterogeneity test | refused when a *tested* coefficient is withheld, and otherwise the Hotelling reference of section 2 when a tested `K_e` rounds below 40. The error for more terms than df says which coefficient sets it |
 | bands (`T:5543`, `B:1609`, `src/cleverly/longitudinal/estimator.py:11367`, `effect_curves.py:614`) | the default skips the band when a member reads a deciding df, with `NO_T_REFERENCE_BANDS`, as on clustered fits. An unclustered `band_reference="t"` still gives each member its own t |
 | `S:922` `_ReferenceDesign` | becomes a caller of `DecidingDesign`, so the library holds one sum of `H' Sigma H`. Every SNMM number stays the same to 1e-12 |
-| `src/cleverly/estimators/_memory.py`, `_blip_memory.py`, `_memory_guard.py` | count the pieces kept (references where possible, else `n q` a piece) and the per-unit blocks |
-| `src/cleverly/_support_rows.py` | no key is added. Section 5 says what the study changes |
+| `src/cleverly/estimators/_memory.py`, `_blip_memory.py`, `_memory_guard.py` | count the pieces kept (references where possible, else `n q` a piece) and the per-unit blocks. A continuous dose reads its node predictions in tiles (`I:5737`) and holds no `(n, R, q)` array: `correct` streams that family over the tiles, and the estimate counts its `R x R` covariance |
+| `src/cleverly/_support.py:4224` | the kind is `wald_t` when the estimate reads a `reference_df` or a `deciding_df` |
+| `src/cleverly/_support_rows.py` | no key is added. `T49.known` gains the kind `wald_t` (section 5) |
 
 `correct` runs only for an estimate whose status supplies inference. No learner is added, read or tracked, so the nuisance standard holds.
 
@@ -225,16 +254,19 @@ A saturated projection is a set of stratum contrasts, and `ate[S=s]` on the same
 - `correct` against a dense residual maker (`exact.py` made a test): the expected outer product equals `sum V_g` to 1e-10 on rows, weights, non-constant `v`, clusters of unequal size, two folds and R = 2. Mutations that must fail: `A = I`;
   X231's root on a weighted design; `C` for `B` in the pull; `v` dropped; shares by row on a clustered design; the cluster factor `(1 - s_g)` dropped; folds pooled.
 - Recoding the basis (a shift, a scale, another reference level) moves the coefficients, curves, df and every fitted value's interval by the same linear map, to 1e-10. The symmetric root must fail.
-- Each family: `J^-1 sum_k K_k s_k` equals the shipped first-order curve to 1e-10, for both scales, three links, a continuous dose, missing outcomes, an intermediate, strata, weights, a hazard fit, an SDR fit, and blips with several levels, horizons and pre-node censoring. This is the witness for every sign, mask and map.
-- Each family: a small change in each residual, put through the shipped fluctuation and projection, moves the fitted scores as `D B^-1` says, by finite differences on the shipped solver at a design with constant `v`. The mutation that drops a node's pull, or the `w` in the weighted fluctuation, must fail. A continuous dose shows no pull of the fluctuation, because its residual is the initial one.
+- Each family: `J^-1 sum_k K_k s_k` equals the shipped first-order curve to 1e-10, for both scales, three links, a continuous dose, missing outcomes, an intermediate, strata, weights, a hazard fit with one and with two causes, a hazard fit with several treatment nodes, an SDR fit, a population-target tuned cap on `LTMLE` and on `SDR`, and blips with several levels, horizons and pre-node censoring. This is the witness for every sign, mask and map.
+- Each family: a small change in each residual, put through the shipped fluctuation and projection, moves the fitted scores as `D B^-1` says, by finite differences on the shipped solver at a design with constant `v`. The mutation that drops a node's pull, or the `w` in the weighted fluctuation, must fail. On `target_hazard_msm` one piece a node must fail, and so must one piece a cause. A continuous dose shows no pull of the fluctuation, because its residual is the initial one.
 - `deciding_df` equals an explicit row loop to 1e-10. Mutations: a piece dropped; `K` dropped on a blip; rows for clusters; weights dropped.
 - The saturated projection on a binary modifier equals the two stratum contrasts in value. Its df and its label count are compared with those of `ate[S=1]` on the same rows, and the test records why they differ (one contrast column against two arm columns).
 
 *Behaviour.*
 
 - One thin and one dense coefficient in a fit: the dense width moves by less than 0.5% and the thin one by the exact factor.
-- A level with one row: its own coefficient is withheld with a finite `psi`, the others keep their intervals. The thin rows all in one arm: the same. The share rule on both sides of 0.01.
-- `K_e` just below and above 3 and 40. Labels just below and above 24 and 160, and the arm-total count binding alone.
+- A level with one row, under three codings and with rows and clusters as units: its own coefficient is withheld with a finite `psi`, the others keep their intervals. A tolerance relative to `W_g` must fail.
+- The same fit's effect curve: a dense point keeps its interval and its reference beside a withheld and beside a thin coefficient, on one split and on three, clustered and not. The joint test refuses only when it tests the withheld term.
+- The thin rows all in one arm: the coefficients that read the empty cell are withheld and the others are not. The share rule on both sides of 0.01.
+- `K_e` just below and above 3 and 40. Labels just below and above 24 cross-fitted and 40 in sample, and the arm-total count binding alone. The support kind on both sides of 40: supported on `T49.known` below it, `experimental` on `T49`, `T49.clustered`, `T50` and an MSM row.
+- The size of the `DRTMLE` corrections `d_q` and `d_g` against the two priced pieces on `T49.drtmle.known`, recorded in the test.
 - `contrast(c1 - c2)`, a curve point and a hand-built linear combination agree in SE, df and interval, on one split, 3 and 11, clustered and not. Using the smallest df of the inputs must fail.
 - The joint test with a thin term reads the Hotelling reference. The dense test is unchanged.
 - Bands are absent with their reason when a member is thin, present when all are dense, and `band_reference="t"` works unclustered.
@@ -244,55 +276,87 @@ A saturated projection is a set of stratum contrasts, and `ate[S=s]` on the same
 
 ## 5. Study `projection-thin-cells` (registered)
 
-**Laws.** New, and not those of the pilot. n = 2,000. `W ~ N(0, 1)`, `X ~ U(-1, 1)`. Treatment is randomized with probability 0.4 and the fits declare that mechanism, so a cell reads the estimator and not a propensity fitted
-to a few rows. The thin feature `V` is set at random, never from the noise, so truths are exact. Outcome learners are `GLM`s that hold the truth. Five folds, one split.
+**Laws.** n = 2,000. `W ~ N(0, 1)`, `X ~ U(-1, 1)`. Treatment is randomized with probability 0.4 and the fits declare that mechanism, so a cell reads the estimator and not a propensity fitted to a few rows. The thin features `V` and `R` are set at random, never from the noise.
+Every contrast also varies with a covariate that is *not* a feature of the projection, so the projection residual is not zero at the truth and its piece can fail a gate. Truths are exact, because `W`, `L2` and the thin features are independent; the binary, hazard and log-ratio truths integrate over `W` by quadrature.
+Outcome learners are unpenalized regressions on exactly the terms of the law, a study class beside those of `hazard_msm_law.py`. Five folds and one split; the hazard cells fit in sample, as the supported rows `G60` do.
 
-- *Point*: `E[Y | A, W, V] = 0.5 W + A (0.8 + 0.6 V) + 0.5 V`, plus N(0, 1) and a cluster effect of SD 0.5. The binary law puts `0.4 W + A (0.3 + 0.3 V) - 0.2` on the logit scale, and its truths integrate over W by quadrature.
-- *Longitudinal*: two nodes, `L2 = 0.5 W + 0.4 A1 + N(0, 1)`, `Y = 0.5 W + 0.5 L2 + A1 (0.7 + 0.5 V) + A2 (0.6 + 0.5 R) + N(0, 1)`. `V` is baseline and `R` is measured before `A2`. The MSM is on duration, V and their product over the regimens 00, 10 and 11.
+- *Point*: `Y = 0.5 W + A (0.8 + 0.6 V + 1.2 W + 0.3 X) + 0.5 V + N(0, 1)`, plus a cluster effect of SD 0.5 in the clustered cells. The difference projection has the features V and X. The binary law is `0.4 W + A (0.3 + 0.3 V + 0.6 W) - 0.2` on the logit scale, with no cluster effect, and its projections have the feature V.
+- *Longitudinal*: two nodes, `L2 = 0.5 W + 0.4 A1 + N(0, 1)`, `Y = 0.5 W + 0.5 L2 + A1 (0.7 + 0.5 V + 0.8 W) + A2 (0.6 + 0.5 R + 0.8 L2) + N(0, 1)`, plus a cluster effect of SD 0.5 in the clustered cells. `V` is baseline and `R` is measured before `A2`. The MSM is on duration, V and their product over the regimens 00, 10 and 11. The blips have the feature V at node 1
+  and R at node 2, so the node-1 blip exercises a later node's piece and its map.
+- *Survival*: a held treatment, four visits, logit hazard `-1.6 + 0.1 t + 0.5 W - 0.4 A + 0.5 A W`, and the same for each of two causes. The working model is logit in 1, a, t, V and a V over arms and visits.
 
-| cell | estimator | units | thin rows | gated thin coefficients | kept fits |
+| cell | estimator | units | thin rows | gated thin results | kept fits |
 | --- | --- | --- | --- | --- | --- |
-| `rows_binary` | difference projection, binary | rows | 40 | V | 60,000 |
-| `rows_weighted` | difference, lognormal weights with log SD 0.35 | rows | 60 | V | 60,000 |
-| `packed` | difference | 200 clusters of 10 | 44, in five clusters (10, 10, 9, 8, 7) | V | 60,000 |
+| `rows_binary` | difference projection, binary, `treatment_probabilities=` and `outcome_by_arm=True` | rows | 30 | V | 60,000 |
+| `rows_difference` | difference projection | rows | 30 | V, the curve at V = 1 and X = 0.3, the joint test of V and X | 60,000 |
+| `rows_msm` | MSM on A, V and A V | rows | 40 | V, A V | 60,000 |
+| `rows_ltmle` | `LTMLE(msm=)` | rows | 60 | V, duration V | 60,000 |
+| `rows_hazard` | hazard `LTMLE(msm=)`, in sample | rows | 60 | V, a V | 60,000 |
+| `rows_competing` | the same with two causes | rows | 60 | V and a V of each cause | 60,000 |
+| `rows_blip` | `BlipProjection` | rows | 40 a feature | V at node 1, R at node 2 | 60,000 |
+| `blip_censored` | the same with 15% informative censoring at node 1, a fitted retention `GLM` | rows | 48 a feature | V, R | 60,000 |
+| `packed` | difference | 200 clusters of 10 | 44, in five clusters (10, 10, 9, 8, 7) | V, the curve at V = 1 and X = 0.3, the joint test | 60,000 |
+| `packed_weighted` | difference, lognormal weights with log SD 0.5 | the same | 80, in eight whole clusters | V | 60,000 |
 | `packed_ratio` | log-ratio projection, binary | the same | 60, in six whole clusters | V | 60,000 |
 | `packed_msm` | MSM on A, V and A V | the same | 44 as above | V, A V | 60,000 |
 | `packed_ltmle` | `LTMLE(msm=)` | the same | 80, in eight whole clusters | V, duration V | 60,000 |
-| `packed_blip` | `BlipProjection` at node 2, feature R | the same | 44 as above | R | 60,000 |
-| `blip_censored` | the same with 15% informative censoring at node 1, a fitted retention `GLM` | rows | 48 | R | 60,000 |
-| `dense_*` | the point, MSM, LTMLE and blip fits | 50 clusters of 24 and 100 of 8 | V is Bernoulli(0.5) | coverage of all | 20,000 each |
-| `rows_ratio` | log-ratio projection, binary | rows | 32, 60 | reported | 10,000 each |
+| `packed_blip` | `BlipProjection` | the same | 44 as above, a feature | V at node 1, R at node 2 | 60,000 |
+| `dense_*` | the point, MSM, LTMLE, hazard and blip fits | 50 clusters of 24 and 100 of 8. The hazard fit: rows | V is Bernoulli(0.5) | coverage of all | 20,000 each |
 | `labelled` | difference, continuous | rows, and 200 clusters | 12 | reported | 10,000 |
-| `in_sample` | difference and MSM | 200 clusters | 24, 80, 200 | reported | 10,000 each |
+| `in_sample` | difference and MSM | 200 clusters | 24, 40, 80, 200 | reported | 10,000 each |
 | `estimated_g` | difference, a `GLM` propensity with V | rows | 24, 48 | reported | 10,000 each |
+| `rows_ratio` | log-ratio projection, binary | rows | 32, 60 | reported | 10,000 each |
+| `rows_sdr`, `rows_logit` | `SDR(msm=)`; the MSM with a logit link on the binary law | rows | 40 | reported | 10,000 each |
 | `regimen_gap` | `LTMLE(msm=)` | rows | 12, split by the fewest followers of a regimen | reported | 10,000 |
+
+The projection piece holds this share of the working variance of the thin coefficients (median of six fits a cell): 0.26 in `rows_difference`, 0.21 in `packed` and `packed_weighted`, 0.14 and 0.27 for V and A V in `rows_msm`, 0.11 and 0.22 in `packed_msm`, 0.18 and 0.10 for V and duration V in `rows_ltmle`, 0.18 and 0.07 in `packed_ltmle`, 0.17 and 0.14 for R in the two blip cells and 0.08 and 0.05 for V there. On the binary, log-ratio and hazard laws it is 0.01 to 0.06, because the variance of a contrast of probabilities is bounded: the piece is small there whatever the law, and the exact and pull tests carry it. The design test computes the shares and holds the largest of each difference, MSM, LTMLE and blip cell at or above 0.10, so that no cell can go back to a law that hides the piece.
 
 **Gates.**
 
 | gate | rule |
 | --- | --- |
-| thin coverage | the exact 99% interval lies in [0.94, 0.97], and in [0.94, 0.98] for `packed_ratio` |
-| dense coverage | the same in [0.935, 0.965] |
-| SE ratio, every gated coefficient | the 99% bootstrap interval of root-mean-square SE over SD lies in [0.93, 1.07] |
-| control | on the same fits today's interval fails the thin coverage gate, with its interval wholly below 0.95: every `packed*` cell and `rows_binary` |
+| thin coverage | the exact 99% interval lies in [0.94, 0.97]. `packed_ratio`: its lower end is at or above 0.94, and its upper end is reported |
+| joint test | the exact 99% interval of the rejection rate of the true coefficients at 0.05 lies in [0.03, 0.07] |
+| dense coverage | the exact 99% interval lies in [0.935, 0.965] |
+| SE ratio, every gated coefficient and curve point | the 99% bootstrap interval of root-mean-square SE over SD lies in [0.93, 1.07] |
+| control | on the same fits today's interval fails the thin coverage gate, with its interval wholly below 0.95: every `packed*` cell |
 | dense width | the mean width of each dense coefficient, and of the intercept of each thin cell, is less than 0.5% above today's |
 | kept | at most 1% of attempts are withheld or refused for an unnamed reason |
 
-*Pilot readings.* Prototype code on the pilot's laws, or on the study's own binary law where marked (3,000 to 10,000 fits). They inform the design and license nothing.
+*`packed_ratio`.* The interval of a thin log ratio is conservative for the reason limit 4 gives, a diagnosis made before this declaration, and over-coverage alone is no defect (guide, "Red cells"). So the cell gates the SE ratio in full and coverage from below. It publishes as "covers at least 0.94, and runs wide", never as calibrated, and licenses nothing.
 
-| cell | pilot design | today: coverage, SE over SD | this rule |
-| --- | --- | --- | --- |
-| `rows_binary` | 40 rows, the study's law | 0.936, 0.987 | 0.947, 1.001 |
-| `packed_ratio` | six whole clusters, the study's law | 0.892, 0.940 | 0.967, 1.025 |
-| `rows_weighted` | 30 rows, log SD 0.5 | 0.949, 0.968 | 0.960, 1.000 |
-| `packed` | five clusters (10, 8, 8, 8, 6) | 0.849, 0.889 | 0.951, 0.992 |
-| `packed_msm` | the same, V and A V | 0.832, 0.874 and 0.842, 0.872 | 0.943, 0.993 and 0.953, 1.008 |
-| `packed_ltmle` | eight whole clusters, V and duration V | 0.892, 0.945 and 0.897, 0.948 | 0.952, 1.022 and 0.955, 1.039 |
-| `packed_blip` | five clusters | 0.852, 0.890 | 0.966, 1.034 |
-| `blip_censored` | not piloted: the prototype holds no pre-node stage | - | - |
+*Which cells tell this rule from others.* The packed cells fail today's interval. The `rows_*` cells need not: at 30 to 60 scattered rows today's interval covers 0.932 to 0.956, and they show that the rule does no harm there and that every family's pieces are right in size. X231's root differs from this rule by under 1% of an SE at the study's
+designs, which no coverage gate can see. The exact test of section 4 separates them, on weighted designs where the root is wrong and this rule is not.
 
-*Why `packed_ratio` has a wider upper bound.* The Wald interval of a log-ratio coefficient on few rows runs wide before any correction: today's reads 0.970 on 60 scattered rows and 0.978 on 32, with SE over SD at 1.01 in both. This row does not
-cause that and cannot remove it, so the cell may read up to 0.98. `rows_ratio` reports the scattered readings (0.972 and 0.992 with this rule). Limit 4 states them.
+*Pilot readings.* The prototype on these laws, on its own seeds ([results](pilot/results.md), "Study laws"). They inform the design and license nothing.
+
+| cell | result | fits | today: coverage, SE over SD | this rule | median `d` |
+| --- | --- | --- | --- | --- | --- |
+| `rows_binary` | V | 10000 | 0.932, 0.993 | 0.950, 1.012 | 25.6 |
+| `rows_difference` | V | 7500 | 0.951, 0.968 | 0.950, 0.987 | 27.4 |
+| `rows_difference` | curve point | 7500 | 0.932, 0.967 | 0.946, 0.986 | 26.8 |
+| `rows_msm` | V | 3000 | 0.956, 0.981 | 0.958, 1.000 | 26.7 |
+| `rows_msm` | A V | 3000 | 0.948, 0.982 | 0.948, 1.005 | 37.2 |
+| `rows_ltmle` | V | 3000 | 0.955, 0.997 | 0.957, 1.013 | 44.1 |
+| `rows_ltmle` | duration V | 3000 | 0.945, 0.986 | 0.947, 1.017 | 29.2 |
+| `rows_hazard` | V | 3000 | 0.946, 0.984 | 0.958, 0.996 | 36.2 |
+| `rows_hazard` | A V | 3000 | 0.942, 0.965 | 0.948, 0.981 | 48.4 |
+| `rows_competing` | V, cause 1 | 1500 | 0.941, 0.965 | 0.951, 0.977 | 35.1 |
+| `rows_competing` | a V, cause 1 | 1500 | 0.949, 0.974 | 0.957, 0.991 | 46.4 |
+| `rows_blip` | V, node 1 | 3000 | 0.941, 0.972 | 0.947, 1.016 | 24.4 |
+| `rows_blip` | R, node 2 | 3000 | 0.948, 0.973 | 0.950, 0.998 | 36.4 |
+| `packed` | V | 7500 | 0.854, 0.908 | 0.955, 1.015 | 4.1 |
+| `packed` | curve point | 7500 | 0.849, 0.904 | 0.956, 1.016 | 3.9 |
+| `packed_weighted` | V | 7000 | 0.896, 0.938 | 0.952, 1.005 | 6.8 |
+| `packed_ratio` | V | 3000 | 0.897, 0.941 | 0.965, 1.026 | 5.4 |
+| `packed_msm` | V | 3000 | 0.835, 0.889 | 0.946, 1.006 | 4.0 |
+| `packed_msm` | A V | 3000 | 0.852, 0.899 | 0.961, 1.035 | 4.1 |
+| `packed_ltmle` | V | 3000 | 0.895, 0.950 | 0.952, 1.020 | 7.4 |
+| `packed_ltmle` | duration V | 3000 | 0.883, 0.919 | 0.948, 1.008 | 6.9 |
+| `packed_blip` | V, node 1 | 3000 | 0.840, 0.874 | 0.954, 1.032 | 3.9 |
+| `packed_blip` | R, node 2 | 3000 | 0.843, 0.894 | 0.950, 1.033 | 4.1 |
+
+The joint test rejects in 5.3% of 4,500 fits of `rows_difference` and 5.1% of `packed`. `blip_censored` was not piloted, because the prototype holds no pre-node stage. The dense coefficients move by at most 0.2% in width. The pilot's second cause was rarer than the study's: 11 of its 1,510 fits had a near-separated a V, which put its SE ratio at 0.835, so the study gives both causes the same rate.
 
 **Size.** Pass probability of one gate, from the binomial ([passp.py](pilot/passp.py)):
 
@@ -301,8 +365,8 @@ cause that and cannot remove it, so the cell may read up to 0.98. `rows_ratio` r
 | thin, 60,000 fits | 0.705 | 0.946 | 0.996 | above 0.9999 | above 0.9999 | 0.9999 |
 | dense, 20,000 fits | 0.984 | 0.997 | 0.9996 | above 0.9999 | above 0.9999 to 0.955, 0.873 at 0.960 | - |
 
-The ten thin gates miss with a sum of 0.04 if every true coverage is 0.945. With its bound of 0.98, `packed_ratio` passes with probability 0.99 or more for true coverages from 0.945 to 0.977. A control with true coverage 0.94 fails wholly below 0.95 with probability above 0.9999. A pilot reading of 3,000 fits has a standard error of 0.004, so it cannot size a gate near 0.945. So
-before the declaration a sizing pilot on the implemented code runs 10,000 kept fits a gated cell on its own seed. The predictive misses of all gates, with the pilot's own error in them, must sum to at most 0.10. If not, a size grows to at most 200,000. A size may change, never a law, a gate or
+The 27 coverage gates miss with a sum of 0.10 if every true coverage is 0.945. The joint gate passes above 0.99 for true rates from 0.035 to 0.06. A control needs a failed gate and an interval wholly below 0.95: 0.995 at a true coverage of 0.94, 0.70 at 0.942 and 0.30 at 0.943. Every control reads 0.835 to 0.897 in the pilot, where both hold with probability above 0.9999. A pilot reading of 3,000 fits has a standard error of 0.004, so it cannot size a gate near 0.945: with that error in them the misses predicted from the pilot sum to 1.4 at 60,000 fits, the worst being `packed_msm` V (0.79 to pass), `rows_blip` V (0.84) and `rows_ltmle` duration V (0.87). So
+before the declaration a sizing pilot on the implemented code runs 20,000 kept fits a gated cell on its own seed. The predictive misses of all gates, with the pilot's own error in them, must sum to at most 0.10. If not, a size grows to at most 200,000. A size may change, never a law, a gate or
 the rule. A cell whose reading itself fails its gate stops the row for a diagnosis. The design test recomputes every figure, the SE-ratio gates included.
 
 **Comparator.** None. No package known here gives a leverage-corrected curve for a targeted projection. The dense residual maker of section 4 is the independent check.
@@ -315,16 +379,21 @@ the rule. A cell whose reading itself fails its gate stops the row for a diagnos
 | SE ratio low in every packed cell | correlation within clusters |
 | coverage low, SE ratio green | the df: several directions, or the skew of a binary outcome in `rows_binary` and `packed_ratio` |
 | `blip_censored` only | the pre-node approximation of section 2. Those coefficients then take the label at every count below 40, and the docs say so |
+| `rows_hazard` or `rows_competing` only | the walk's piece: its covariate, or the covariance of the causes |
+| the joint test only | `eta` of section 2 |
 | `packed_ltmle` only | empty regimen cells. Read `regimen_gap` |
 | a dense width | the correction reaches coefficients that do not rest on the thin rows |
 | a control passes | the study cannot see the defect, and the row stops |
 
-**Cost.** 480,000 thin, 80,000 dense and about 130,000 reported fits. A point fit takes 0.03 CPU-seconds and a longitudinal one 0.1 to 0.13, so about 14 CPU-hours: four hours on one 4-core cloud runner. Results go to cleverly-tmle
+**Cost.** 840,000 thin fits, 180,000 dense and 170,000 reported. In CPU-seconds a point fit takes 0.05, an iterated-mean or blip fit 0.07 to 0.09, a hazard fit 0.44 and one with two causes 0.78. That is about 45 CPU-hours, of which the two hazard cells take 21: 12 hours on one 4-core cloud runner, or less with the cells split over several. Results go to cleverly-tmle
 `claude/x319-projection-thin`, checkpoints to plans `claude/x319-projection-thin-ckpt`.
 
-**What it licenses.** Every supported projection row is unclustered: `T49`, `T50`, the MSM rows `G19`, `G20`, `G24.msm`, `G34.msm`, `G44.law_m`, `G46.tmle.binary_k5_msm`, `G60`, `G62.msm`, and the blip rows `G66`. They keep their `wald` kind, and an estimate they cover that
-is at or above the label floor reads `supported`, as today. Their limits gain the study's thin readings where a cell matches the key. Clustered projections match no row and stay `experimental`, thin or not. The study's packed cells cover five, six or eight deciding clusters
-of 200 equal ones and no other clustered design, so they add no row.
+**What it licenses.** An estimate that reads a deciding t now has the kind `wald_t` (section 3). No projection, MSM or blip row holds that kind today, so without a new license every estimate with `K_e` below 40 reads `experimental`, on every row: `T49`, `T50` and their suffixed rows, `T49.clustered` and `G34.clustered` among them,
+`G19`, `G20`, `G24.msm`, `G34.msm`, `G44.law_m`, `G46.tmle.binary_k5_msm`, `G60.survival`, `G60.competing`, `G62.msm`, `T39.blip` and `G66.*`. Many read `supported` today, on intervals that no study measured at such counts. That is a loss of a label and not of an interval, and the docs state it.
+
+- `T49.known` gains `wald_t`, from `rows_binary`: the same key (a declared mechanism, cross-fitted, a binary outcome, rows). Its limits state 30 thin rows of 2,000, with a median row count of 26, just above the label floor of 24.
+- No other row gains it. The other cells differ from the supported keys in outcome, mechanism or splitting, or are clustered on one design. They are the evidence for the rule and the docs' text, and the row's report lists which key each would need.
+- Estimates at `K_e` of 40 or more keep `wald` and their label.
 
 **Other studies.** `conditional-projection`, `projection-evidence`, `projection-compositions`, `projection-methods`, `blip-projection`, its ladder, the canonical point, stratified, longitudinal, cross-fitted and hazard MSM studies, the MSM kinds of `few-cluster-*`, and any more that a search for
 `msm=`, `effect_modification=`, `ConditionalContrast` and `BlipProjection` in `tests/studies` adds. Their gated coefficients are dense, so the correction is `1 + O(p/n)` in variance: with p up to 8 and n of 2,000 or more, under 0.5% of an SE.
@@ -349,9 +418,11 @@ No estimator, engine, target, option, estimand, support-key value or `KINDS` ent
 
 ## 7. Docs
 
-- `docs/technical-reference/inference.md`: a new section "Leverage of a projection coefficient" with the pieces, the correction, its exactness, the df, the withholding and the five limits. "Clusters" and "Arm leverage correction" point to it.
+- `docs/technical-reference/inference.md`: a new section "Leverage of a projection coefficient" with the pieces, the correction, its exactness, the df, the withholding and the seven limits. "Clusters" and "Arm leverage correction" point to it.
 - `conditional-effects.md`, `msm-projections.md`, `blip-projections.md`, `longitudinal-tmle.md`: a short "Thin features" paragraph each, and what to do: merge levels, drop the feature, or cross-fit. `structural-dynamic-effects.md`: the renamed status, and that its correction is the equal-weight case.
 - `scope-and-refusals.md`, the status table, the glossary, and docstrings of `EffectModification`, `MSM`, `BlipProjection`, `ConditionalEffectCurve` and `ParameterEstimate`.
+- `docs/architecture-invariants.md` (the median and band rules), `docs/user-guide/` (`conditional-effects.md`, `results-assessment.md`, `run-time-and-memory.md`, `longitudinal-plans.md`), `dr-tmle/supported-estimands.md`, `dose-response.md`, `method-evidence/hazard-msm.md`, `method-evidence/score-assessment.md`, and `docs/technical-reference/evidence.md` for the kind `wald_t`.
+- The renamed status in `tests/unit/test_inference_status_registry.py` and `test_structural_deciding_clusters.py`. No committed artifact holds the old name.
 - `docs/roadmap.md`: F28 (estimates that fewer than three rows or clusters decide) and F44 (the floors now also read projection coefficients).
 - A method-evidence page for the study, the validation grid, the evidence index, `recorded-before.md` and release notes.
 - The page of any tutorial whose projection interval moves by more than its printed digits.
@@ -365,6 +436,6 @@ No estimator, engine, target, option, estimand, support-key value or `KINDS` ent
 
 ## 9. Open questions
 
-1. *Should a clustered projection with a passing packed cell gain a support row?* Recommended: no. One cluster design does not license a key that says nothing of cluster counts.
-2. *Should the unclustered SNMM read the design df and this correction too?* It is the same defect class: its docs give 0.93 for a binary outcome near the floor, and its correction is partial with unequal weights. Recommended: yes, as its own row opened when this one lands,
-   because `snmm-near-floor` gates today's rule and would need a rerun.
+1. *Should a clustered projection with a passing packed cell gain a support row, or `T49.clustered` the kind `wald_t`?* Recommended: no. One cluster design does not license a key that says nothing of how many clusters decide. The review agrees that no row is added.
+2. *Should the unclustered SNMM read the design df and this correction too?* It is the same defect class: its docs give 0.93 for a binary outcome near the floor, and its correction is partial with unequal weights. Recommended: yes, as its own row, opened with this plan's handoff and
+   worked after this one, because it uses the shared module and `snmm-near-floor` gates today's rule and would need a rerun.
