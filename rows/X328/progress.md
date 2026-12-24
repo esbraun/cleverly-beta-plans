@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: plan not started.
+- State: triage under way.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
@@ -14,3 +14,4 @@
 One dated entry per step, newest last.
 
 - 2026-12-24: row opened.
+- 2026-12-24: claimed for the plan phase.
