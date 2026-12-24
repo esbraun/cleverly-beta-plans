@@ -2,9 +2,9 @@
 order: 170.5
 priority: S3
 title: [Read the fold-wise clustered variance and the known-score mass in two fold-evaluated paths](scope.md)
-status: X237 integrated into `codex/x325-folds` @ c6f0795668ec. Waiting for one of three GCP slots.
+status: Running GCP checks on `codex/x325-folds` @ c6f0795668ec after clean reviews.
 owner: Codex X325
-next: Check capacity and both repos, preview and run [targeted verification](checks.md) at c6f0795668ec. Finalize the PR body and repeat docs impact.
+next: Collect each check on the plans checks branch. Verify X321 #1307 and take any earlier merge, recheck touched paths and delete the VM and disk.
 ---
 
 ## Log
@@ -27,3 +27,4 @@ next: Check capacity and both repos, preview and run [targeted verification](che
 - 2026-12-24: Implementation review 66ff7662aeb2 passed nine checks. Statistical review 75cc230f17d0 requires qualifying ratio bias. See docs-review.md for three documentation findings. Library `codex/x325-folds` @ 28de48ba9bd, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.
 - 2026-12-24: Repeat reviews 1f0137e46fa9, eb0944a407dd and 2f9862e4857e closed all findings. All 37 refusal tests passed. Docs impact passed again without waivers. No ledger changes. Three VMs active, no slot taken. Library `codex/x325-folds` @ 29f6e430136, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.
 - 2026-12-24: X237 merged first in #1303. Library `codex/x325-folds` @ c6f0795668ec includes 92073d3da04. The reviewed patch ID 6bd4ec7af2b1 is unchanged and docs impact passed. All slots still occupied at 02:09 Pacific.
+- 2026-12-24: At 04:24 Pacific launched x325-checks-a through study_vm.py on a free slot, one hour reserved at USD 0.13. Checking c6f0795668ec. X321 PR #1307 at 3e210da18971 is in CI under the agreed first-ready ordering.
