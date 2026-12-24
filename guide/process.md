@@ -28,7 +28,8 @@ do (a blocked paper, an R run, a release tag).
    A docs-only row (its status says `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
    plan and the plan review: the scope is the plan. A docs row that adds code or a study takes the
    full path.
-3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean.
+3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean. A row in
+   the early challenge trial also passes the [early challenge](early-challenge.md) before any library code is written.
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
    remediation**, repeated the same way. Reviews happen on the branch, not on a PR.
 5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
@@ -57,6 +58,9 @@ fixed. A repeat reads only the previous review, its remediation table and the di
 each fix and what the fixes touched, and does not re-review unchanged work. A fix that changed the
 theory, the scope, a study or a statistical claim gets that repeat whatever the severity of its
 finding. It runs in a fresh context, never the one that did the remediation.
+
+A row in the [early challenge](early-challenge.md) trial follows the review counts there for its plan and
+implementation reviews only. Study design and statistical-claims reviews keep the rule above.
 
 ### Phase threads
 
@@ -220,7 +224,8 @@ carry.
   cannot check it.
 - **Answer.** The owner fixes the findings, records the answers in the row's folder, and sets the status to "waiting for independent review"
   with the commit. The hold stays.
-- **Clear.** The reviewer, or a fresh session that repeats the review, deletes the `hold:` line when no blocker is left.
+- **Clear.** The reviewer, a fresh session that repeats the review, or the session that [checks its findings](early-challenge.md)
+  deletes the `hold:` line when no blocker is left.
 
 A review with no blocker sets no hold. It adds a log line that says which findings must be fixed before which step.
 

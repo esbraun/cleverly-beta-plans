@@ -15,3 +15,4 @@ next: Eric chooses what users see on one-sided rules (plan.md, Open choice); ind
 - 2026-12-24: repeat plan review: 1 major (the S4 cell is affected too), adopted in rev 3. Implemented on cleverly-tmle `claude/project-thread-eez8b3`.
 - 2026-12-24: all 4,000 S4 and 4,000 S5 property draws read `supported` on the branch; main stops on 11 S4 draws and 82 S5 estimates. [Implementation review](implementation-review.md): no blocker or major; minors fixed.
 - 2026-12-24: plan rev 4 measures the old label as a warning: marked S5 draws cover 0.872 over 556 draws against 0.95, from selection and not from the small arm. The choice is put to Eric.
+- 2026-12-24: [independent review](independent-review.md) of `e280f271` [checked](independent-review-check.md): no blocker, one major. The one-block count must use the fold-by-stratum weights of a fold-evaluated report. Follower clusters (3) and the one-sided numbers (5) go with it.
