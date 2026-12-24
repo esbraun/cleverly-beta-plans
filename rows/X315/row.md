@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Diagnostic reviewed and ready on `codex/x315-variance` @ 11729a2a8d05. Waiting for one of three shared GCP slots. No VM launched.
+status: Reviewed diagnostic on `codex/x315-variance` @ fb2d39d7d9ed includes X237. Waiting for a shared GCP slot. No VM launched.
 owner: Codex X315
 next: Recheck both repositories and capacity, then run the [smoke brief](diagnostic-brief.md) with a separate runner. Confirm timings and ownership before development.
 ---
@@ -30,3 +30,4 @@ next: Recheck both repositories and capacity, then run the [smoke brief](diagnos
 - 2026-12-23: X315 (`codex/x315-variance` @ 0250ac1bfed) and X316 (`codex/x316-risks` @ 3ad68fdb34a) also share tests/tiers.py. First ready lands first, preserving both sets of entries and existing dependencies.
 - 2026-12-24: [Implementation](diagnostic-review.md) and [design](diagnostic-design-review.md) cleared on `codex/x315-code-review` @ c8b00e137f0e for library `codex/x315-variance` @ 11729a2a8d05. Passed 28 deterministic checks and three tier checks. Waiting for a VM slot. No fits yet.
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X315 (`codex/x315-variance` @ 11729a2a8d0) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: X237 #1303 landed first. Synced `codex/x315-variance` @ fb2d39d7d9ed. Combined tier check passed. [Implementation](diagnostic-sync-review.md) and [design](diagnostic-design-sync.md) repeats cleared on `codex/x315-sync` @ f4b81b84abcc. All three VM slots remain occupied.
