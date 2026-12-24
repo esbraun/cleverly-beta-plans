@@ -1,6 +1,7 @@
 # X315 Narrow the calibrated variance on well-supported fits
 
-Rev 4, 2026-12-24. Supersedes the minimum-160 proposal after
+Rev 5, 2026-12-24. Supersedes the unprotected local pooling after
+[repeat review](plan4-repeat.md) and the earlier
 [independent review](independent-plan-review.md). The launch hold
 remains until independent clearance. No inherited run authority.
 
@@ -212,15 +213,64 @@ Recompute movements. Do not extrapolate the old 160 effect.
    monotone rates remain ordered after contiguous averaging. Cache fine
    sums, use a linked or indexed active list and recheck only affected
    neighbors. There are at most one fewer merges than initial blocks
-   and bounded work per candidate. Compute T from the union for final
-   level_rescaled, then apply the existing caps. Exact baseline arrays
+   and bounded work per candidate. Compute T from the union for the
+   constrained rescaling below. Exact baseline arrays
    where nothing merged.
 
-4. **No support transitions through pooling.** If still eligible, build both candidate
+4. **Bound the change in carrier exposure.** A good estimate of T can
+   still give a poor residual variance when one level has large outcome
+   variance. See [the moderate error](plan4-repeat.md). Put c=√.92,
+   assigning half the log distance from 1 to the .92 SD bar to this
+   component. Require H_P≥c H_20 separately on every positive-weight
+   carrier. H denotes the marginal inverse or the actual conditional
+   **odds**. This retains ≥.92 of Σd_i H_20,i² for arbitrary d_i≥0,
+   including squared residuals times squared sampling weights. A pointwise
+   constraint is necessary for that bound by taking d concentrated on one
+   row. Inverses alone do not protect odds near zero. Flat terms do not
+   change. This is a conservative allocation, not a claim about baseline
+   SD, a bound on centered curves, covariance terms, projections, leverage,
+   df, total SE or coverage. No threshold depends on owner margins.
+
+   For each final union U, project its common inverse multiplier t=1/T_U
+   onto the constraints below, **once** from the original fine multipliers
+   t_L=1/T_L. Use independent projections per marginal and pair orientation.
+   Let δ=0 for a marginal and 1 for a pair. With reciprocal bounds l,u
+   (auto l=1/_BELOW_ONE, u=∞), define H_i(z)=clip(z/s_i,l,u)−δ.
+   Use the actual baseline coefficient for H_20. Find one z_L per fine
+   level, preserving its shape before clipping. Set A_L=M_L T_L.
+   Minimize Σ A_L(z_L−t)² subject to
+
+       Σ A_L z_L = M_U
+       min(t_L,t) ≤ z_L ≤ max(t_L,t)
+       z_L ≥ s_i(δ+c H_20,i) for each carrier with δ+c H_20,i > l.
+
+   Baseline is feasible in exact arithmetic, since δ+c H_20,i≤u.
+   The objective equals the squared difference from pooled pre-cap
+   coefficients weighted by w_i s_i on carriers. Positive A_L make
+   the minimizer unique. With the lower constraints combined into lo_L
+   and the upper hi_L, solve Σ A_L clip(τ,lo_L,hi_L)=M_U by scanning
+   sorted breakpoints and solving the affine segment. This follows from
+   the common equality multiplier. On a flat solution the clipped vector
+   is unique. At most 30 breakpoints. This permits more correction in
+   unaffected levels than a single interpolation fraction when one
+   carrier binds. Before clipping, Σ w_i I_i z_L/s_i=M_U and odds
+   balance follows by subtraction. Balance is on U, shape on L. This
+   deliberately allows distinct multipliers inside U.
+
+   Apply the existing final cap once to s_i/z_L. Preserve baseline bytes
+   on singletons and baseline endpoints. To avoid rounding away protection
+   solve with c+10⁻¹² at the lower constraints. Require positive finite
+   results, pre-cap balance and box feasibility to §4 numerical tolerance.
+   Check the exact c floor again on actual consumed coefficients including
+   every encoded reference, both unweighted and with the actual weight
+   arithmetic. Any violation or ambiguous numerical solution restores
+   20 fit-wide. No post-hoc adjustment of the reported SE.
+
+5. **No support transitions through pooling.** If still eligible, build both candidate
    mechanisms before choosing one. For each possible reference, compute all of the
    following from the two actual variance arrays, after the numeric bounds or auto cap
    and after encoding the pair odds as ratios (`_propensity_calibration.py:477-527`).
-   Use the original row order and the same float operations as the count path.
+   Use the projected proposal. Use the original row order and the same float operations as the count path.
    In particular do not substitute the theoretical pre-cap balance or a raw score.
    For a marginal arm a the weighted block h on its rows is w/gᵛ_a. For every
    ordered pair (a,b) exposed by this reference (a or b, never a pair of placeholder
@@ -231,7 +281,7 @@ Recompute movements. Do not extrapolate the old 160 effect.
    the in-sample floor. A change through 160 in the latter alone is not a label
    transition. Check all reference choices so that tiny rounding differences in the
    encoded columns cannot make the selection depend on the requested reference.
-5. Let K(h)=(Σh²)²/Σh⁴. For each marginal and each pooled pair compare
+6. Let K(h)=(Σh²)²/Σh⁴. For each marginal and each pooled pair compare
    `K(h)<160` under 20 and the candidate. For each marginal, carrier and flat **separately**
    compare the library concentration flag under 20 and the candidate. In the pinned version
    the flag is 1−2A+B < 1/ARM_LEVERAGE_COUNT_FLOOR. With H=h/w (zero if w=0),
@@ -250,7 +300,7 @@ Recompute movements. Do not extrapolate the old 160 effect.
    Compare the pre-precedence flags even if a stronger status masks a sparse label.
    This protects these exact count and concentration checks. Other changes in actual
    status, refusals or completed inference are separate release blockers for diagnosis.
-6. Otherwise return the candidate arrays together. Preserve the lower-neighbour tie rule,
+7. Otherwise return the candidate arrays together. Preserve the lower-neighbour tie rule,
    raw ranking, bounded shape, numeric clipping, auto cap and positive-weight count.
    Factor the guard into a private pure helper at the variance construction site,
    sharing count utilities without introducing a circular import. Cache pair
@@ -298,13 +348,27 @@ weights drops from 20×10²+180×(10/9)² to 20×(20/7)²+180×(40/21)²
 signs balanced within each carrier group so centring cannot mask the change.
 
 In the .4/.6 example T also blocks the merge. Use a forced union to
-isolate the support helper. For the **integrated** veto use 70 and
-110 treated out of 200 each, fitted .38 and .52. T is 35/38 and
-55/52 for treated and 65/62 and 45/48 for controls. Both satisfy
-the rule (variance p̂(1−p̂)/(199s²) per fine block, no cap active).
-Treated K=(70r²+110)²/(70r⁴+110) crosses 160 from below as r
-goes from 11/7 to 26/19. Require fit-wide fallback. Bypass just the
-support guard and expose the crossing.
+isolate the support helper. For the **integrated** veto use 72 and
+108 treated out of 200 each, fitted .38 and .52. T is 18/19 and
+27/26 for treated and 32/31 and 23/24 for controls. Both pass
+the risk test. The marginal treated inverses after protection are
+25c/9 and 50(2−c)/27 up to rounding protection. K goes from
+1080/7 to about 162.61. Require fit-wide fallback. Bypass just
+the support guard and expose the crossing.
+
+For three groups of 200 with 56,72,110 treated and raw .32,.40,.55,
+T=(7/8,9/10,1). Check the local treated projection gives carrier
+inverse ratios (c,36/37,2+1/37−c) relative to 20, distinct from
+common interpolation. Test numeric and auto bounds including cap
+crossings, near-zero odds, a binding pair but slack marginal, a flat
+solution and every reference. Independently enumerate box faces for
+small cases. Mutate to a common fraction, recursive contraction,
+unprotected odds and post-cap balancing separately. Require detection.
+Pin the [20/1,600 witness](plan4-repeat.md). The protected marginal
+inverses are 10c and 2+(1−c)/8. The analogous odds are 9c and
+1+9(1−c)/80. Require supported movement, marginal assignment SD
+ratio .96653 to rounding versus .83247 on deleting protection,
+and a measured endpoint check on the independent law below.
 
 Use exact examples for equal and unequal weights, zero variance,
 dominant rows, both sides and equality of the risk and 160 boundaries,
@@ -355,12 +419,13 @@ The 20 and P versions use the same integrated head.
 | Stage and laws | n | R per law | Required reading |
 |---|---:|---:|---|
 | Development, original five laws and seven routes | original diagnostic sizes | 160 | All 12 relevance checks below. Development only |
-| Independent sizing, 11–17, 21–24 | as below | 400 each 11–17, 6,400 each 21,22,24 and 9,600 on 23 | Forecast only. Include M1 on 11, derived control on 15. Two extra smoke draws per law and stage never enter R |
+| Independent sizing, 11–17, 21–26 | as below | 400 each 11–17, 6,400 each 21,22,24 and 9,600 each on 23,25,26 | Forecast only. Include M1 on 11, derived control on 15. Two extra smoke draws per law and stage never enter R |
 | 11 noid, 12 rigidQ, 13 noise30, 14 ladder, 15 clustered | 8,000 except 14 at 4,000 | ≥3,600 each, ≥6,000 on 15 | Support ≥95%. EY1 and ATE C,D ≥.92. M1 on first 2,000 of 11, derived uncal on first 6,000 of 15, each width ratio ≤.95. Forced parity |
 | 16 scale_IS, 17 A3_ATT | 8,000 and 2,000 | 2,000 each | Parity and flags, separated low block veto on 16. Coverage reporting only |
 | 21 A3_0.12, 22 weighted | 2,000 and 1,120 | ≥4,000 each | 20 and P full supported C ≥.92 on all five and both targets respectively. On each specified changed subset require m≥max(3,600,ceil(.20R)), 20 and P C ≥.92 and P D ≥.92 |
 | 23 gap with omitted interaction | 9,600 | ≥4,000 | For EY1 and ATE require 20 and P C,D ≥.92 on supported and common 20/P/U supported, each m≥max(3,600,ceil(.80R)). On common EY1 require U upper D <.92 |
 | 24 gap with correct interaction | 9,600 | ≥4,000 | EY1 and ATE supported m≥max(3,600,ceil(.80R)), 20 and P C,D ≥.92. Show U and direction of differences |
+| 25 fixed-count stress and 26 iid stress | 3,400 and 2,656 | ≥4,000 each | EY1 C,D ≥.92 on 20 and P, full m≥max(3,600,ceil(.80R)), exposed and active each m≥max(3,600,ceil(.20R)). On 25 exposed F upper D <.92. Full gates and occupancy on unshrunk learner, parity on 25 |
 | Registered repairs, case-control first | fixed below | 1,200/3,600, 800, 10,000, 1,200/3,600 by named study below | All existing gates including failures unchanged. Diagnose every miss before advancing |
 
 Freeze exact confirmation sizes by the sizing rule below in a reviewed
@@ -529,6 +594,67 @@ on changed fits and challenge the raw-level error explicitly.
   since even rev 3 had smoothed ATE coverage .925. Correct specification
   in 24 checks removal of the mechanism. Report the interaction contrast
   with independent uncertainty. No assumption of perfect localization.
+
+### Heterogeneous residual challenge
+
+* **25, conditional stress.** Exactly 200 low and 3,200 high rows,
+  respectively 20 and 1,600 treated, jointly permuted uniformly.
+  This conditions an iid two-region sample on its four cell totals.
+  Independent Gaussian potential responses with zero means. Treated
+  SD 4 in low and 1 in high, control SD 1 everywhere. Repeat with
+  independent outcomes and permutations. EY1 truth zero. This is
+  conditional-design evidence only.
+* **26, iid companion.** n=2,656, Pr(low)=256/2656 and treatment
+  probabilities .125 and .5 in low and high. Same independent potential
+  responses, EY1 truth zero. Expected carriers 32 and 1,200, leaving
+  margin above 20 while keeping the low level below 160. At expected
+  counts T=(100/121,1), squared difference .0301 below allowance
+  .0383 and EY1 K≈312. Check the actual occupancy prospectively.
+* Both use in-sample Gaussian TMLE with saturated OLS intercept,
+  treatment, region and interaction, no simultaneous band, auto g
+  bounds, linear targeting. Estimate treatment by cell proportions t_j/m_j
+  shrunk 7% toward one half, s_j=.93t_j/m_j+.035. This is exactly
+  the witness on 25. Pair the unshrunk empirical learner as the
+  correctly specified control. Check raw and bounded predictions,
+  convergence, all cell counts and flags and outcome-independent
+  selection. Require saturation, finite estimates and no unaccounted
+  clipping. Record and diagnose empty cells. Compare 20, P and the
+  unprojected rev 4 rule F on identical draws. On 25 the unshrunk
+  levels have T=1. Require endpoint and coefficient parity there.
+* Full means all supported 20/P draws. Exposed requires full, a
+  separated low-only fine level with 20–159 treated, F jointly
+  supported and merging that level into high with low inverse movement.
+  Active additionally requires P to move a low carrier beyond §4
+  tolerance. Gate each set directly for the shrunk learner, including
+  on 26 without an upper K cutoff. Do not count fallback as active.
+  Show the 160–320 band and all exclusions. Apply the full gates to
+  the unshrunk fit too. On 25 require F upper D below .92 on the
+  exposed set as a positive control. Show its coverage and both
+  controls on 26. Report direct SE/SD alongside D for every reading.
+* Independent cross-check given counts with both treated cells present.
+  With q_j treated cell means and b_j=m_j/n, the point estimate is
+  Z=Σ b_j q_j with variance Σ b_j² σ_j²/t_j. The centered influence
+  sum of squares is Σ H_j² RSS_j + n b_low b_high(q_low−q_high)².
+  Cross terms vanish by cell centering. RSS_j/σ_j² are independent
+  chi-squares on t_j−1 df independent of q. Check against actual
+  normalization, leverage and the reference used. For masks determined
+  only by counts, mix the conditional variances over the selected
+  counts for the population SD. Forecast actual coverage with the
+  observed endpoint asymmetry, not the diagonal ratio. As a cross-check
+  condition on residuals and Δ=q_low−q_high. For v_j=σ_j²/t_j,
+  Z then has mean μ=(b_low v_low−b_high v_high)Δ/(v_low+v_high)
+  and variance τ²=v_low v_high/(v_low+v_high). When endpoint distances
+  d_minus=Z−lower and d_plus=upper−Z depend only on those conditioned
+  quantities, conditional coverage is
+  Φ((d_minus−μ)/τ)−Φ((−d_plus−μ)/τ). Verify translation invariance
+  first. Forecast mask occupancy by enumerating the two binomial
+  assignments conditional on region totals under the binomial region
+  law, bounding any discarded tails as misses. At .95 coverage and
+  scale .97 the earlier feasibility calculation applies. For F at
+  scale .85 and c=.90 the normal approximation at 9,600 has
+  .07√9600/.90>7.6 before the critical value. These are benchmarks,
+  not expected calibration or a substitute for pilot power. Do not use a conditional shortcut where selection or limits
+  violate the derivation. Confirmation always reads actual covers.
 
 ### Failure accounting and prospective sizing
 
