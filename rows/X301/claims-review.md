@@ -21,3 +21,11 @@ Static review and derivations only. No study or implementation sign-off.
 1. **Blocker** — docs/technical-reference/riesz-tmle.md:317–321. The revised consistency paragraph retains an incorrect attribution. [Balkus et al. v2, Remark 2, p.13](https://arxiv.org/pdf/2604.21721v2#page=13) gives a sufficient product of cumulative weight error and error against the regression of the estimated pseudo-outcome. At two stages, the first factor can have error of order n^(-1/5), the second factor zero error, and the second regression aligned error of order n^(-1/5), with zero first pseudo-regression error. Both matched factor products vanish while the second cumulative product can be of order n^(-2/5). Nor does a small product imply both errors vanish. Use the cumulative omega and tilde Q minus Q-star norms already defined above, state consistency conditions separately, and bound the inconsistent-regression remainder by the sum of cumulative weight errors for bounded regression errors under the remaining consistency assumptions. The projection product is a component check, not a substitute for the full remainder.
 2. **Major** — src/cleverly/riesz/direct.py:621,675 and longitudinal.py:359, pinned in tests/unit/test_riesz_direct.py:1566. Related pre-existing claims conflict with revised inference.md:947. A fixed dictionary with a failed inner search solve and converged selected solve warns that the interval stands even when withholding applies. Say the search warning alone does not withhold inference. Update the text assertion while retaining the eligible case's actual access check.
 3. **Minor** — docs/user-guide/capabilities.md:172. The unqualified point-estimate promise includes the ordinary constructor Sieve(basis), which defaults to size="cv" and is refused (riesz/dictionary.py:681). Limit the sentence to an accepted fit with a fixed size or declared schedule and mention CV refusal.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| 1 | Adopted | a1eb85edbd6 corrects the sufficient cumulative rate and separates consistency from product conditions in riesz-tmle.md. |
+| 2 | Adopted | 7ea877c5cd6 changes both warnings and checks interval access with and without fixed withholding. |
+| 3 | Adopted | a1eb85edbd6 limits the user guide promise to accepted fits and names the CV refusal. |
