@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: [Plan rev 1](plan.md) and [target inventory](inventory.md) ready for independent review
+status: [Plan rev 2](plan.md) ready for independent repeat review
 owner: Codex X316
-next: Review the merged revision against cleverly-tmle b8da26d12e79 before implementation.
+next: Check the remediation table and revision diff before implementation.
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: Review the merged revision against cleverly-tmle b8da26d12e79 before imple
 - 2026-12-23: X314 (planning at b8da26d12e79) and X316 (`codex/x316-risks` @ b8da26d12e79) may share study registration and evidence pages. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
 - 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
 - 2026-12-24: Planning baseline #2374 merged. Plan rev 1 and inventory on `codex/x316-plan` @ f9d1672db3c9 cover 41 rows. Only level labels can move. Study sizes await design checks.
+- 2026-12-24: Rev 1 #2385 at 4fe0516ed684 reviewed at ebe457eb14d9. Adopted all five findings including G51 clipping and mixed verdicts. Rev 2 on `codex/x316-review` @ a7f6cec07975.
