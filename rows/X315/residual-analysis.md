@@ -15,7 +15,7 @@ own-arm rows only that coordinate is active and its coefficient is
 positive. Mixed outcomes force a contrary row along either sign, ruling
 out separation and ensuring full rank. This argument uses the actual
 coordinate structure for means, multi-ATT and binary ATC in
-fluctuation/submodel.py:464–501,1069–1182. It includes the shared
+fluctuation/submodel.py:464–501,523–546,1069–1182,1189–1214. It includes the shared
 reference for law 17. Pooled targeting in estimators/tmle.py:2089,
 10258–10314 needs no mixed validation subcell. The category bounds
 already cover missing outcomes by arm under these assumptions.
@@ -31,7 +31,7 @@ and cluster_mass_concentration_laws.py:256–266.
 
 ## Curve and weight degeneracy
 
-For the iid fits with bounded targeted Q and 0 < g ≤ 1, the own-arm
+For the iid fits with targeted 0 < Q < 1 and 0 < g ≤ 1, the own-arm
 mean score, apart from a constant, is Q + (Y − Q)/g. This is at least
 one on an event and at most zero on a nonevent. Subtracting the other
 bounded Q for ATE keeps the two signs apart. For ATT and ATC use
@@ -56,7 +56,7 @@ inverse weight. This holds for the pair shares and both minima.
 Positive normalized carrier masses give effective counts between one
 and the number of units, including after aggregation by cluster.
 See estimators/_propensity_calibration.py:259–287,327–345,452–520,
-552–615 and inference/influence.py:1689–1711,1763–1791. Numerical
+552–615 and inference/influence.py:1356–1375,1689–1711,1763–1791. Numerical
 ties, flag precedence, correction and df still need actual records.
 
 ## Law 16 separated-low veto
@@ -69,7 +69,7 @@ all-low rate. Later original blocks have higher means and the prefix
 of a last partial block through a score boundary has mean at least
 that of its block. Unequal binary unit-weight rates differ by at least
 1/8000², larger than the equality tolerance. See
-estimators/_propensity_calibration.py:155–218.
+estimators/_propensity_calibration.py:55,96–102,155–218.
 
 Let L and H be treated counts in 5,600 low and 2,400 high rows.
 Outside L ≥ 91 or H ≤ 1999 the low rate is at most 90/5600,
