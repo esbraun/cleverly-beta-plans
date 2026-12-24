@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Waiting for shared capacity for archived qualification at `codex/x315-variance` @ 19982e5de59.
-- Branches: `codex/x315-variance` @ 19982e5de59. `codex/x315-impact` @ bad6035c4df. Plans release a71ed5f1be8d, source trace 92b744d7005c. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
+- State: Replanning after independent review of rev 3. All runs held, including archived qualification.
+- Branches: `codex/x315-variance` @ 19982e5de59 and `codex/x315-impact` @ bad6035c4df are superseded candidates. Plans `codex/x315-qualify-launch` @ d33cb665e0a3. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Recheck both repos and preview x315-qualify-a. Integrate X326 before OVB evidence. No sampling.
+- Next step: Revise the correction and safety design, answer all six findings and request fresh independent review. Retain hold.
 
 ## Diagnostic and shared file log
 
