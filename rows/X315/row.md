@@ -4,7 +4,7 @@ title: [Narrow the calibrated variance on well-supported fits](scope.md)
 status: waiting for independent review of plan rev 7 at 1348b94ab4cd700b91e9fb4f5b55e18411b81f39
 hold: no run until the plan is revised and reviewed again, because rev 6's rule leaves owned cells red and its relevance screen would pass it, see [the repeat review](independent-plan-review-2.md)
 owner: Codex X315
-next: Outside reviewer to assess the diagnostic-first amendment including yield-screen.md and yield-bound.md against independent-plan-review-2.md and decide the hold. No runs.
+next: Outside reviewer to decide the hold on rev 7. Prepare feasibility design only. No dispatch.
 ---
 
 ## Log
@@ -38,3 +38,4 @@ next: Outside reviewer to assess the diagnostic-first amendment including yield-
 - 2026-12-24: [Repeat independent review](independent-plan-review-2.md) of rev 6: the safety findings are settled, one blocker remains. On fresh draws the rule narrows J=1 EY0 by .0024 of the .0254 needed and J=3 EY0 by .0019 of .0127, and the development screen would pass it. Hold kept with a new reason.
 - 2026-12-24: Acknowledged [outside review 2](independent-plan-review-2.md) at e747cb5471c7. Earlier safety objections settled. Rev 6 sign gate misses clear yield failures, including J=1 and J=3. No launch or clearance.
 - 2026-12-24: [Rev 7](plan.md) on `codex/x315-rev7` @ 1348b94ab4cd requires all twelve [owner hurdles](yield-screen.md) before sizing. Case-control first including [a class bound](yield-bound.md). Request outside review of feasibility work. Hold retained.
+- 2026-12-24: [Internal repeat](yield-repeat.md) clean on 1348b94ab4cd for diagnostic development. No outside clearance or launch.
