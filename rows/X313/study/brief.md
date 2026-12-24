@@ -23,7 +23,7 @@ export PACKS=$CKPT/rows/X313/study/checkpoints
 ENV
 source ~/x313.env
 cd $TMLE && git fetch origin claude/project-thread-751ciw
-git checkout -B claude/x313-clustered-arm d20c878277e1ba63e0ad3e5d5a8c79d6d9e89f81
+git checkout -B claude/x313-clustered-arm 4a5c1f63a4aabea97d8f1599dbe0de030819101a
 git push -u origin claude/x313-clustered-arm
 git sparse-checkout list 2>/dev/null   # if it prints folders: git sparse-checkout add 'tests/canonical/clustered_arm_reference/**'
 uv sync --extra dev          # can take 15 minutes
@@ -34,7 +34,7 @@ Start every later command block with `source ~/x313.env`. Then check, in `$TMLE`
 
 - `git status --short` is empty, and `git rev-parse HEAD @{u}` prints the commit above twice;
 - `.venv/bin/python -c "import cleverly; print(cleverly.__file__)"` prints a path in `$TMLE/src`;
-- `.venv/bin/python -m pytest -q tests/unit/test_clustered_arm_reference_design.py` passes (67 tests);
+- `.venv/bin/python -m pytest -q tests/unit/test_clustered_arm_reference_design.py` passes (68 tests);
 - `$CKPT/rows/X313/study/ckpt.py` exists (if `$CKPT` is a lean checkout, `git -C $CKPT sparse-checkout add 'rows/X313/**'`).
 
 ## Run
