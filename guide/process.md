@@ -12,7 +12,7 @@ order. [rules.md](rules.md) holds the standing rules; this page gives the detail
 | runner thread | runs one study brief and reports back to the row thread ([studies](studies.md)) |
 | local thread | on Eric's 16-core machine: runs the local Study queue, reads papers the cloud cannot reach (into `<row>-sources.md`, through a plans PR), publishes releases, and runs git steps the cloud is refused |
 
-These are roles, not tools. Where no coordinator exists, as for an agent outside the Claude project,
+These are roles, not tools. Where no coordinator exists, as for an agent that works alone,
 the session does the coordinator's part for its own row, and asks Eric for what only his machine can
 do (a blocked paper, an R run, a release tag).
 
@@ -170,7 +170,7 @@ This repo is the shared memory of every agent. A fact another session needs is w
 | a limit or trap of a machine or tool | [environment.md](environment.md) |
 | how the library behaves or is tested | cleverly-tmle's docs |
 
-An agent's private memory (a Claude project's memory, a tool's notes) holds only what concerns
+An agent's private memory (a project's memory, a tool's notes) holds only what concerns
 running that tool and means nothing to another agent, such as thread ids. It never holds a rule,
 a decision, a finding or a row's state. Do not record what git history, a closed row's archive or
 a linked file already says.

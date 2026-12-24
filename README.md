@@ -7,8 +7,8 @@ finished rows. Plans never enter a cleverly-tmle commit.
 It is the shared memory of every agent that works on cleverly, on any account or tool: what
 another session needs to know is written here ([where a fact goes](guide/process.md#where-a-fact-goes)).
 
-Authority, highest first: Eric's words in the thread; his Claude project instructions, in that
-project's sessions; [guide/rules.md](guide/rules.md); the rest of `guide/`; everything else. Git
+Authority, highest first: Eric's words in the thread; his instructions for a tool or
+project, in its own sessions; [guide/rules.md](guide/rules.md); the rest of `guide/`; everything else. Git
 and GitHub are the final word on state.
 
 ## First steps of a session
@@ -22,8 +22,8 @@ and GitHub are the final word on state.
 5. Open the guide file your task needs (table below), and your row's files, by section when they
    are long ([guide/process.md](guide/process.md#reading-context)).
 6. In cleverly-tmle, build the venv ([guide/environment.md](guide/environment.md#cloud-sessions)).
-   Claude Code loads its `CLAUDE.md` into a cloud session on its own. Read the file only when it is
-   not already in your context, as in a local session started in the plans clone.
+   Read its `CLAUDE.md`, the working rules for every coding agent there, unless your tool has already
+   loaded it into your context.
 7. When resuming a row, start from its `progress.md` "Current state" and any handoff file, and
    follow [guide/process.md](guide/process.md#handoffs).
 
@@ -44,10 +44,13 @@ their step does not use.
 | How do I check out either repo without filling the disk? | [Checkouts and disk space](guide/environment.md#checkouts-and-disk-space) |
 | What prompt do I give a subagent for this step? | [guide/step-prompts.md](guide/step-prompts.md) |
 | What did Eric decide about X? | [guide/decisions.md](guide/decisions.md) |
-| How do I keep token use down? What is on trial? | [guide/tokens.md](guide/tokens.md) |
+| How do I keep token use down? | [guide/tokens.md](guide/tokens.md) |
 | What is the spec of an open roadmap item? | cleverly-tmle `docs/roadmap.md` |
 | What happened to a finished row, and where are its files? | `python tools/tracker.py --closed` |
 | What did an external reviewer find? | [external-review/](external-review/README.md) |
+
+This repo serves any coding agent. How one tool or project runs its own agents (its models,
+prompts, thread ids and arrangements with other tools) stays in that tool's own notes.
 
 ## Layout
 

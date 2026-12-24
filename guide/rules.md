@@ -9,18 +9,16 @@ Runners and subagents read only their brief, so a brief carries each rule its st
 
 ## Models and effort
 
-Set both explicitly on every thread and subagent.
+Set both explicitly on every thread and subagent. The tiers are roles. Your own tool's or project's
+instructions name the model for each; without them, take its closest equivalent.
 
-| work | Claude model and effort |
+| work | tier and effort |
 | --- | --- |
-| planning, implementation, triage, remediation, every review | Opus 5.6, medium |
-| planning a hard statistical or design problem that medium is likely to miss | Opus 5.6 at high; never above |
-| study runners, exploration | Sonnet 5.6, medium; it never plans or makes design calls |
-| monitoring, CI checks, lookups, file moves, mechanical edits | Haiku 5.5 |
-| planning a fix after at least two different solutions failed | Fable 5.2, medium, never higher; the usual Opus session then reviews and implements it |
-
-In Codex Cloud, Astra 6.3 at high effort audits and reviews, and Sol 6.2 runs studies (Eric,
-2026-12-19). For other work, another vendor's agent picks its closest equivalent.
+| planning, implementation, triage, remediation, every review | strong model, medium effort |
+| planning a hard statistical or design problem that medium is likely to miss | strong model at high effort; never above |
+| study runners, exploration | mid-size model, medium effort; it never plans or makes design calls |
+| monitoring, CI checks, lookups, file moves, mechanical edits | small model |
+| planning a fix after at least two different solutions failed | a different top model, medium effort, never higher; the usual strong-model session then reviews and implements it |
 
 ## Quality
 
@@ -42,7 +40,7 @@ In Codex Cloud, Astra 6.3 at high effort audits and reviews, and Sol 6.2 runs st
   the rest. Do not repeat a passing check when nothing it covers has changed.
 - Edits to shared tests and allow-lists (exception sets, route tables, exemptions, pinning tests)
   need no approval. The implementation review confirms that each is needed and games nothing: no
-  threshold or floor lowered without an Opus review, a red cell accepted only with a named owner,
+  threshold or floor lowered without a strong-model review, a red cell accepted only with a named owner,
   each exemption pinned so it cannot go stale silently. List these edits in the PR body.
 - Pin a library version only when it breaks a method. A last-digit rounding change is not a
   reason: checks tolerate it and still fail on a real change.

@@ -1,7 +1,7 @@
 # External review track
 
 This folder holds independent, whole-library reviews of `esbraun/cleverly-tmle` by reviewers
-outside the Claude project (for example OpenAI Codex). It sits outside the roadmap: nothing here
+outside the project. It sits outside the roadmap: nothing here
 is a TRACKER row (except the library audits, below), and a review does not block any row, merge,
 or release.
 
@@ -28,7 +28,7 @@ what not to touch, and where to write the findings. A prompt such as this is eno
 
 ## How the project follows up
 
-1. A cloud thread (Opus, medium effort) triages every finding against code, tests, and committed
+1. A cloud thread (strong model, medium effort) triages every finding against code, tests, and committed
    study artifacts, and writes `codex-deep-review-triage.md` through a plans PR. A finding the
    reviewer marks `S1` or `S2` gets a probe or a deliberate-mutation check before it is called
    "not a defect".

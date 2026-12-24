@@ -21,7 +21,7 @@ copy user credentials onto a VM or create a service account key. If access is mi
 the brief to the coordinator for an equipped runner. Keep public CI offline.
 
 - The shared monthly cap is USD 50 of real spend before credits. **Ask Eric before spending
-  over it.** Another Claude's request, or a study's approval, is not a yes to a higher cap. Billing alerts at 50%, 80%, 90% and
+  over it.** Another agent's request, or a study's approval, is not a yes to a higher cap. Billing alerts at 50%, 80%, 90% and
   100% cover all services in the study project. At USD 40 reported spend, a workflow requests
   stops for running VMs and blocks the launcher for that Pacific month. Stops can leave disks
   billed. Billing data lags, storage and transfers cost extra, and direct launches bypass the
