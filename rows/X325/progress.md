@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Integrated on `codex/x325-folds` @ 18f8199e37ca. Independent implementation and statistical reviews in progress.
-- Branches: Library `codex/x325-folds` @ 18f8199e37c, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b.
+- State: Implementation review clean. Remediating statistical and documentation findings before repeat review.
+- Branches: Library `codex/x325-folds` @ 28de48ba9bd, `codex/x325-mass` @ a6b0e2e27f3 and `codex/x325-witness` @ af6d23d5c1b. Ratio wording branch `codex/x325-ratio` @ 18f8199e37ca (base).
 - Open PRs: No library PR.
-- Running jobs: No X325 VM. Three slots occupied at 00:00 Pacific. Review worktrees audit-6635claims and audit-6635implreview.
+- Running jobs: No X325 VM. Three slots occupied. Review worktrees audit-6635claims and audit-6635implreview.
 - Scratch: temporary worktrees audit-6635plans, audit-6635order and audit-6635lib, audit-6635mass and audit-6635witness, dependency directory x325deps.
 - Open decisions: none for Eric.
-- Next step: Resolve review findings, repeat as needed, run checks.md on the reviewed head when GCP has a slot, then finalize pr-body.md.
+- Next step: Integrate codex/x325-ratio from 18f8199e37ca, record dispositions, repeat the affected reviews, then run checks.md on GCP.
 
 ## Study inventory
 
