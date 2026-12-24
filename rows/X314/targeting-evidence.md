@@ -1,30 +1,62 @@
 # X314 registered evidence for the treatment change
+Rev 2, 2026-12-24
 
-Static decision for [finding 1](independent-plan-review-2.md) at library
-`613d6582743` (registry unchanged through `946392b39f4`). Study paths below
-start at `tests/studies/`. No run or replay. The [hold](row.md) applies.
-This adds a separate decision to [objective](solver-scope.md),
-[recovery](root-remedy.md#evidence-affected) and [warning](evidence-audit.md)
-exposure. Take their union at shipping review.
+## What review 3 establishes
+
+[Finding 2](independent-plan-review-3.md) rules out carrying the
+`canonical-drtmle` verdict over to the reviewed repair. At `939ede429e8`
+the first 20 registered indices in each regime at n = 3,000 and (.01,.99)
+lost **44/60** fits against zero at `e8935ffeb594`. All 44 reported
+`max_iter_reached`. In declaration order the counts were 18 outcome-correct,
+6 treatment-correct and 20 both-correct. Even if every remaining fit
+succeeded, 18 and 20 already exceed the Python allowance of 8 per 800
+per regime. Six leaves room for only two more and still requires the
+worst-case checks. Do not extrapolate the prefix to decide that cell.
+Check all three targets, lost comparator inputs, score and solver audits
+and dependent readings (`canonical_drtmle.py:44–59,98–112,470–496,560–595`,
+`evidence/failures.py:1–27,945–995`). The review also reports 20/30
+canonical losses at `c9d4095755d`. Keep that check separate.
+
+The ordinary explicit panels lost 40/40 at .01 and 200/200 at .0001.
+Of those, 23 and 164 respectively passed the mean score test but failed
+the stricter correction test at the stop. The review attributes 14 and
+21 to the clipped-step veto. Do not infer the same split from the canonical
+exit label. Automatic ordinary losses were 102/200 at 1,000 and 69/200
+at 2,000. Neither ordinary law supplies a registered loss rate. In
+particular the explicit .0001 result challenges frozen arm P directly.
+Passing diagnostics on returned fits cannot offset these losses.
+
+These are diagnostic observations on rejected code. They invalidate use
+of the old pass for that repair, without altering the historical record
+or supplying a result for `a0e7ec11fe2` or its replacement. **All 18
+exposures below remain open for the shipping decision.** No study,
+replay or rerun is authorized here. The [hold](row.md) applies.
 
 ## What the registrations actually exercised
 
-For complete treatment and outcome with Q in the guard, automatic bounds
-switch to the free logistic treatment path with one effective g throughout.
-Numeric bounds retain the bounded equation. **Both** paths face rejection
-of failed or unsafe endpoints and withholding for severe movement in either
-direction, including cumulative movement and closing. Check slab and
-companion failures at their actual consumers. Keep the reduced probability
-gr1 on its own rule. Its clipping alone does not identify treatment contact.
-See `src/cleverly/estimators/drtmle.py:239,788–810,1352–1358` for default
-Qg and reduction families and `estimators/tmle.py:2107` for automatic bounds.
+At library `a0e7ec11fe2`, `src/cleverly/estimators/_treatment_policy.py:52–76`
+selects complete discrete treatment with Q in the guard, declared or
+estimated. Auto takes free treatment entry and numeric takes bounded
+entry. The two still dispatch different solves, carrying coefficients
+and checking each population against fixed groups
+(`_treatment_dispatch.py:109–244`, `fluctuation/_treatment_fit.py:115–148`).
+The repaired path must change **both**.
+For each production block certify a free proposal, project its endpoint
+once into the fixed effective-entry logit box of radius log 3 intersected
+with explicit bounds when present, then maximize Bernoulli log likelihood
+along the straight logit segment from current state to that endpoint.
+Carry the same coefficient and segment fraction per block on the applicable
+rows using their own design, current state and fixed entry. Keep reduced
+gr1 clipping separate. Neither projection nor a segment optimum certifies
+the full scores. Record unsolved scores and exits even on available fits.
 
-Every row below **stands provisionally** under the
-[rerun rule](../../guide/studies.md#when-a-study-reruns). Each number is
-the lower bound of an explicit symmetric pair. Qg means both guards.
-The table names the exposed part of each registration in
-`evidence/registry.py:950–1177`. The last column identifies what could
-lose its justification, including readings shared across fits.
+Study paths below start at `tests/studies/`. The registry is unchanged
+from `613d6582743` to `a0e7ec11fe2`. One registration uses auto and
+17 use explicit pairs. Each number is the lower bound of a symmetric
+pair. Qg means both guards. The table maps `evidence/registry.py:950–1177`
+to consumers requiring a decision on the implemented change. Combine with
+[objective](solver-scope.md), [recovery](root-remedy.md#evidence-affected),
+[missing](missing-safety.md) and [warning](evidence-audit.md) exposure.
 
 | Registration | Treatment path and source | Check against original verdict |
 | --- | --- | --- |
@@ -47,11 +79,18 @@ lose its justification, including readings shared across fits.
 | small-sample-wald | .01 Qg both stratified reductions and both L settings, `small_sample_wald.py:368–378,498–503` | Paired ratios and gains, reported diagnostics and non-H1 limitations. |
 | default-simultaneous-bands | .01 binary and .025 multi-arm Qg, `default_band_properties.py:130–148,202–204` | Multi-arm disables the source bound audit. Check supplied scale, membership, critical value, refusal and misses jointly. |
 
-**Unaffected by this treatment change** are all remaining registrations and
+**Outside this complete-data step** are the remaining registrations and
 unexposed components, including composite and randomized missing fits, AdaptiveIPTW,
 ordinary and survival fits, both band-t-reference registrations and R-only
 references. Paired differences remain exposed on the Python side.
-One historical exception **stands** as history only. The automatic Qg
+This exclusion gives no clearance to the branch as a whole. In particular
+`fluctuation/_missing_path.py` already imports `TreatmentPath` at the pin.
+Keep the missing portions of `drtmle-one-wrong`, `small-sample-wald`
+and `default-simultaneous-bands` in the separate missing-data audit.
+Do not transfer the displacement veto, new box or acceptance results
+to shared routes ahead of measurement.
+
+Keep one historical exception separate. The automatic Qg
 `sparse-arm-support` cell `DRTMLE_scale` (`sparse_arm_support_laws.py:229–264`,
 `sparse_arm_support.py:644–646`) used a different calibrated variance. Keep
 `not_shipped`. No transfer to the new estimator.
@@ -80,7 +119,21 @@ targets, primary loss and performance rules and first 800 canonical pairs.
 Carry both sides through the revision comparison. These historical rules
 give no loss allowance to the frozen check or new mandatory all-draw gates.
 
-## Why these decisions remain conditional
+## Decide on the implemented change
+
+Follow [frozen acceptance](frozen-acceptance.md) first. Reconcile the
+review prefixes against the named historical reference and shipping
+base D (`eccc61e254dc`). Require no new losses on witnesses, then
+complete paired availability and interval gates against D for both
+ordinary and all three canonical cells before S4000 and S. Keep the
+extra explicit ordinary stress checks separate. Attribute the two former
+vetoes independently and jointly on reached states, distinguishing a
+failed certificate from a clipped increment, group excursion, projected
+step or actual loss. Preserve unreached states as such. Canonical indices
+800–1599 are regression checks outside the registered index range.
+Verify seed overlap. Neither those checks nor S replace the original
+verdicts or their loss accounting. No transfer from pooled binary .01
+to other bounds, strata, arms, learners, folds or dependent reports.
 
 The [frozen traces](frozen-traces.md) establish a defect on S. No current
 passing registration above measures those S draws or licenses their safety.
@@ -93,7 +146,7 @@ examples alongside actual study adapters. Audit matching and labels
 separately. An automatic example cannot establish that a numeric study
 tested free targeting.
 
-On numeric paths the direct risks include previously returned failed solves
+On both paths the direct risks include previously returned failed solves
 and displacement even at a solved root. The committed `tests/canonical/`
 `drtmle/fit-diagnostics.csv` and `multi_arm_drtmle/fit-diagnostics.csv` have
 7/800 Python outcome-correct and 2/800 Python multi-arm primary solver
@@ -108,12 +161,14 @@ be charged as lost treatment fits against the .01 failure bound
 cluster and near-margin cells. Neither a zero final contact count nor a
 nonzero outer failure count settles invalidation.
 
+Apply the [rerun rule](../../guide/studies.md#when-a-study-reruns) per registration.
 At implementation review reconcile the actual branch, manifests and every
 binding clause using [probe design](probe-design.md). Add a distinct
 post-treatment revision after the solver baseline, warning off, then isolate
 warning and combined shipping effects. Preserve attempted keys including
-withheld results. Track initial treatment, gr1, every rejected proposal,
-accepted state, direction and cumulative movement, and whether any affected
+withheld results. Track raw and effective entry, gr1, free certificate, projected coordinates,
+segment fraction, rejected trials, accepted and carried states through closing,
+full score residuals, availability and whether any affected
 reading entered the verdict. A demonstrated defective measurement on which
 a pass could depend, an effect comparable to its margin by theory, or a
 paired projection of failure **invalidates** the affected evidence. Mark
