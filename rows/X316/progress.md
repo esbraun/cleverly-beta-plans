@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: Base checks cleared. Primary numerical losses need remediation. Read early-fit.md before any execution. Six unintended local fits are excluded and their calibration stream retired. No results registered.
-- Branches: library `codex/x316-risks` @ 9b5173b9247. Plans `codex/x316-primary-review` @ a427ff835094.
+- State: G51 documentation and fixed-fit components cleared their implementation reviews. G17 calibration uses 3160511 and excludes 3160503. See early-fit.md. Guarded tests used in-memory data with both real owners and worker pools blocked. The new width and event limits require a fresh check before studies. No study evidence or library PR.
+- Branches: library `codex/x316-risks` @ fe4325f3f1d. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: none. The project had three running VMs at the planning check. Preview only, no reservation.
 - Scratch: none.
 - Open decisions: none for Eric. Companion studies preserve prior verdicts and difference labels. Counts and timing require separate design review.
-- Next step: verify numerical losses, stream exclusion and mock isolation independently. Use GCP for any test capable of fitting, including discharge-check.md. Pilot implementation in progress. No study approval.
+- Next step: Review wave-a-nuisances.md against X237 before implementing. Run the discharge check when a GCP slot opens.

@@ -2,9 +2,9 @@
 order: 298
 priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
-status: S3, implementation phase, on X318's branch until X318 merges; owns the 0.2.12 exception and the held rerun of few_cluster_point_estimands
+status: S3, implementation phase, on X318's branch until X318 merges; the 0.2.12 exception is closed; owns the held rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Take in the reruns of 5.2 and 5.3 as they land; release few_cluster_point_estimands; then the PR.
+next: Take in the five open reruns of 5.3 as they land; then the PR.
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: Take in the reruns of 5.2 and 5.3 as they land; release few_cluster_point_
 - 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
 - 2026-12-24: X316 (`codex/x316-risks` @ 3ad68fdb34a), X237 #1303, X313 @ d8cb83cba73 and X319 @ 7afc3a49d78 share tests/tiers.py. X316 and X237 also touch tests/docs_map.py. First ready lands first within existing dependencies. X316 takes earlier merges and preserves the other entries before PR. No hold requested.
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: Revision X313 of `sparse-arm-support` is registered at `3bdec25cec2`; every gate passes.

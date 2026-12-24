@@ -1,0 +1,23 @@
+## What this changes
+
+A clustered fit with few effective clusters in an arm got an interval that was too wide, because the leverage factor of independent rows was read on clusters. This change gives clustered point TMLE its own rule. It scales only the residual part of each arm by the level that the clusters' own leverage implies, and it reads a Student t whose degrees of freedom follow the clusters that decide the estimate. Unclustered intervals do not change.
+
+It also fixes three things found on the way. A fold-evaluated attributable fraction now reads each fold's own slope. The sparse-arm label of a repeated fit reads every draw. A post-fit contrast matches the fitted one after repeated splits.
+
+Read `src/cleverly/inference/cluster.py` first, then "Clustered arm estimates" in `docs/technical-reference/inference.md`.
+
+## Evidence
+
+- New study `clustered-arm-reference`: 253 of 254 gates pass. The SE ratio is 0.974 to 1.032 on every law, against 1.118 to 1.227 under the replaced rule. The one red cell, an ATT where one cluster holds nearly the whole reference arm, was declared before the run. It is published as failed, accepted as a named exception, and owned by `X313-one-cluster-arm` under F44.
+- Limits the study states: at high cluster counts, with the treatment assigned by cluster, the ATT covers 0.92 to 0.94 and the arm means 0.936 to 0.940 on two laws.
+- Regenerated: `clustered-unequal-cvtmle` (all green), `few-cluster-fold-variance` (green from the shipped floor of 4 training clusters; three cells below it are red), `sparse-arm-support` (all gates pass, which closes the exception that 0.2.12 shipped with).
+- Reruns that land after this merge: TODO, listed in `tests/canonical/reruns-pending.md`.
+- Shared tests and lists edited: the red-cell ledger and its exception list, the support dispositions, the study registry, the method-evidence tests, the asymmetric and interval audits, the study seed roots and the tiers.
+
+## Docs
+
+Docs-waiver: docs/development/pull-requests.md: the pull request procedure does not change
+Docs-waiver: docs/development/testing-strategy.md: only a new study joins an existing tier
+Docs-waiver: docs/user-guide/assessment.md: names no clustered interval rule or its values
+Docs-waiver: docs/user-guide/results-assessment.md: no result field or method that it names changes
+Docs-waiver: docs/user-guide/sensitivity.md: states no clustered degrees of freedom or multiplier

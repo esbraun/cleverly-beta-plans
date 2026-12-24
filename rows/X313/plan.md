@@ -382,8 +382,8 @@ replicates, about 3 core-hours by its `COST` table. They rerun whole on fresh se
 One more cell reruns whole: `DRTMLE_scale` (800 fits, about one core-hour). Its rows ran where `DRTMLE` read the calibrated propensity, and `provenance.json` lists it under `not_shipped`.
 
 The other 39 cells hold no clusters and this row does not change them, so their F18 rows are carried forward under "Targeted regeneration record" in `docs/development/method-benchmarking.md`. The record gives what that section lists, and the commit
-of each cell. The carry is proved by refitting the first 20 committed replicates of each of the 39 cells at the implementation commit, in the library versions that
-the committed units record: every estimate, SE, df and label must equal the committed row to 1e-9. That costs about 3 core-hours for the default-learner cells and under one for the
+of each cell. The carry is proved by refitting the first 20 committed replicates of each of the 39 cells at the implementation commit, with the versions of both sides recorded (they
+differ in the Python patch version only, 3.13.18 against 3.13.14): every estimate, SE, df and label must equal the committed row to 1e-9. That costs about 3 core-hours for the default-learner cells and under one for the
 rest. A cell that differs reruns whole.
 
 1. The safety check states both label rules.
