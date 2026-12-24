@@ -1,5 +1,7 @@
 # X315 prospective clearance on the locked comparison
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 PRIORITY: fix study
 
 This job requires a reviewed, published qualification with status

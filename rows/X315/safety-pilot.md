@@ -1,5 +1,7 @@
 # X315 fresh safety pilot
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 Rev 2, 2026-12-24
 
 **Sizing only.** One disjoint pilot after [the mechanism reading](diagnostic-reading-review.md).
