@@ -1,7 +1,9 @@
 # X316 Wave A nuisance arms and diagnostics
 
 Design addendum to [plan rev 2](plan.md) at 2d3e1d1bfac1, §§2–5, and
-[inventory](inventory.md). Library pins are at d895409fdc6. S means tests/studies,
+[inventory](inventory.md). Original library pins are at d895409fdc6. The revision
+below uses fe4325f3f1d including X237 and supersedes earlier width assumptions.
+S means tests/studies,
 C means src/cleverly, L means C/longitudinal. Static design only. No declaration,
 run approval, evidence or change to the existing owners.
 
@@ -72,15 +74,16 @@ choices in limits as study information. Users choose and validate their learners
   observation use its constant. Use the same folds for candidates. Minimize
   total weighted out-of-fold squared error (sum across classes for Brier loss)
   over nonnegative weights summing to one. Break nonunique minima by minimum
-  Euclidean norm. Refit candidates 1 and 2 and any logistic candidate on the role training set,
-  average the internal-fold trees for G17 and apply the same convex coefficients to every prediction design. Preserve class order and
+  Euclidean norm. Deploy the arithmetic mean of the internal-fold stacks
+  with the **same** convex coefficients on every prediction design. Keep
+  the exact component fits used in validation. No candidate refit. Preserve class order and
   align missing inner classes with zero columns. A single observed class gives
   a constant predictor. Keep outer engine refusals and constant paths intact.
   Log fold IDs, risks, coefficients, fallback and convergence by fit. Fail closed
   on invalid optimizers, missing joins or nonfinite predictions under the declared
   failure rules. No switching candidates after looking at results.
 * Use the original sample weights throughout training, internal validation,
-  refitting and targeting, including the logistic pipeline. In weighted designs
+  and targeting, including the logistic pipeline. In weighted designs
   w = 1 + W1/2, E(w) = 1.25. The tilt is constant given W and leaves all
   conditional truths unchanged. Use the owner container's normalization once,
   no resampling, second tilt or extra intervention weight in training.
@@ -103,26 +106,193 @@ choices in limits as study information. Users choose and validate their learners
 Rate rationale on the stated laws. On each fixed positive-mass history, empirical
 frequencies and bounded response sums differ from population values by
 O_p(n^(-1/2)) simultaneously over finitely many splits and cells. The saturated
-candidate therefore attains that error. For the fixed ridge design the fitted
-predictions differ from their population limits by that order. For the additive
-hazard use the finite full-rank indicator basis with interior probabilities,
-requiring the numerical solution error negligible on that scale (check solver
-residuals, separation and warnings). For the tree there are finitely many possible
-partitions, each with a cell-mean limit at that precision indexed by which
-partition is evaluated, by a simultaneous bound over all partitions. On each
+candidate therefore attains that error. On each
 validation split compare the convex prediction to the saturated one. The
 squared-loss difference is squared distance plus a cross term bounded by that
 distance times O_p(n^(-1/2)) from the validation cell means. Minimization gives
-aggregate validation distance O_p(n^(-1/2)). For transfer to refit, ridge and
-logistic have stable limits. A tree can change partition at ties. **For G17
-retain the internal-fold trees and average their predictions for candidate 3
-at deployment**. Then convexity
-transfers the bound without a split-stability assumption. Apply backward
+aggregate validation distance O_p(n^(-1/2)) even with O(1/n) excess mean loss.
+Every fixed split and history has validation mass bounded away from zero
+with probability tending to one. Thus each fold stack attains that order,
+and convexity transfers it to their average without assuming logistic solver
+accuracy, split stability or independent pseudo-responses. Apply backward
 induction to the finite pseudo-response tables, whose downstream estimation
 errors enter additively, under the owner's regular targeting conditions.
 Thus products have the intended O_p(1/n) scale under these conditions.
 This is a design rationale, with no empirical rate claim or guarantee for
-arbitrary learners. Numerical tolerances and finite-sample sparsity need review.
+arbitrary learners.
+
+### Numerical contract at fe4325f3f1d
+
+For each nonconstant solve use the normalized weighted validation loss F
+defined above and analysis sample size n (including G17). Enumerate every
+nonempty simplex face, at most seven. On each solve the equality-constrained
+quadratic by rank-revealing elimination, taking the minimum-norm coefficient
+solution in a flat direction. Discard infeasible faces. A constrained minimum
+on the boundary appears on a smaller face. Among minimizers choose smallest
+squared coefficient norm, with fixed candidate order for reproducibility.
+Resolve ambiguous rank, feasibility and equality by exact rational arithmetic
+on the stored finite validation inputs, including a singular-face fallback.
+Never add a penalty to the stacking objective. Recheck the serialized output
+from the original rows independently. Require nonnegative finite coefficients,
+sum within 1e−12 of one, then normalize before use. Require both
+
+    F(alpha) − F(saturated vertex) ≤ 1e−6/n
+    dot(alpha, grad F(alpha)) − min_j grad_j F(alpha) ≤ 1e−6/n.
+
+The second bounds excess loss by convexity. Resolve roundoff at a boundary
+by higher precision, never by enlarging the tolerance. For every prefix and
+class replay predictions from retained fold learners, recompute the arithmetic
+average with the selected coefficients, and check deployed outputs within
+1e−12 absolute and the original validation rows against their own fold stack
+before averaging. Apply the engine's existing clipping only where it applies.
+Reject missing folds, accidental full refits and altered class order. Check
+the certificate on an inaccurate finite interior solution, a saturated optimum,
+duplicated and collinear candidates, near ties, separated logistic samples and
+an intentionally swapped fold. Pin the minimum-norm tie and a case where
+averaging and refitting differ.
+
+Keep S/point_survival_hazard_properties.py:121–152 unchanged. Log separation
+(including quasi-separation via existence of a weakly separating direction
+with at least one strict margin), warnings, iterations, normalized weighted
+score infinity norm including intercept, and smallest normalized information
+eigenvalue for each nonconstant logistic fit. For the **owner** the root-n
+interpretation assumes interior probabilities, local information bounded
+away from zero and numerical score error o(n^(−1/2)). Report comparison
+with 1/n as a diagnostic. Its fixed solver tolerance does not imply this
+condition. Finite separated or warned predictions stay in the estimator
+and the ledger. Investigate departures before any rate interpretation.
+Inner logistic fits need only valid probabilities for the stack argument.
+An invalid numerical fit follows the declared whole-vector loss rule if
+covered, otherwise it blocks registration. A broken certificate, prediction
+join or replay is an implementation defect blocking use of the study.
+No redraw, fallback solver selected by risk or learner-risk verdict.
+
+## Width eligibility at fe4325f3f1d
+
+**Prerequisite.** Block implementation and reliance on legacy allowances until
+the separate X316 historical width correction has been independently reviewed
+and landed. It owns the S/point_survival_common.py:582–597 CellMeans ambiguity,
+affected-owner audit, recount and correction of C/_studied_widths.py:188–198
+(all four G14 entries), and the old-label comparison. Its current formula
+mistakes two binary L columns for treatment indicators and gives 23 instead
+of 31. A blanket edit to a shared learner would also hit other designs.
+Preserve the old fits, adverse evidence and labels outside explicitly
+reviewed historical corrections. Treat any remaining discrepancy as blocking.
+No extension of a historical allowance to these new levels by row alone.
+
+### Inputs and counts
+
+Use separate study adapters by role and law. For in-sample selecting classes
+declare cleverly_design_columns(c) alongside the Donsker marker. Return the
+widest candidate's non-intercept width even for zero selection weight,
+unseen strata or a narrower realized fit. Check the constructor domain and
+fail on unexpected widths. C/_design_width.py:399–452,605–624 calls the
+declaration on total and within-arm inputs. L/data.py:4245–4262 gives K−1
+columns for the single treatment block. The declared stack widths are
+
+| Regression | Input columns c | Width | Owner counterpart |
+| --- | --- | --- | --- |
+| G14 terminal and earlier Q | 2,3,4 at visits 1,2,3 respectively | 8 × 2^(c−2) − 1 = 7,15,31 | same after correction |
+| G15 terminal and earlier Q | 2 | 7 | 7 |
+| G31 weighted hazards, both walks | 3 overall, 2 within | 15,7 | 5,4 |
+| G31 S3 hazard | 4 overall, 2 within | 23,7 | 6,4 |
+
+The owner additive declaration returns c+2 (S/point_survival_hazard_properties.py:
+134–136). Keep the engine's treatment-products check even for that declaration.
+The mechanisms do not supply outcome-width credit. For the selecting treatment
+role W has width 7. For retention with K arms and j binary L columns use
+8 K 2^j − 1 overall and 8 × 2^j − 1 within for diagnostic counts, binding j
+from the specific node design. Keep retention outside the unused outcome
+declaration because the same c can have different meanings across nodes.
+The G17 outer split has no width overlay
+(L/estimator.py:8454–8463), including with inner averaging. Assert its absence.
+
+### Evidence joins
+
+Keep S/curve_levels.py:52–171 slugs and append '-adaptive' for companions.
+Use the owner's same scenario, plans and visits in that slug, implementation
+cleverly. For each plan p and horizon k map printed risk_regimen[p @ t=k]
+to (row, level, descriptor, k, cause index 0, wald, wald). Descriptors are
+0,1,2 for arm0,arm1,arm2, rule for rule and stochastic for policy.
+Use the actual fit cause None for the single-cause ratio lookup.
+Join by slug, n, phase, replicate, seed, cell and printed name. Use
+primary/{scenario} and interval_calibration/{p}_t{k}__{suffix}, suffix
+correctly_specified for owner and adaptive for companion. Pass that suffix
+consistently through declaration, calibration generation, summary, failure
+rules and displaced-control joins. Pin the full positive-to-control graph
+including curve_level_primary_bias/{p}_t{k}__primary as a primary replay
+(S/curve_levels_properties.py:95–145,225–264, S/curve_levels_displaced.py:
+28–65, S/evidence/property_verdicts.py:1052–1070,1114–1136,1488).
+No duplicate width credit for the replay, controls, pilot or unscored arms.
+
+Per nuisance arm the in-sample portion is 48 levels at n=2,000 and 9 at
+16,000. Across both arms count 114 in-sample level cells per independent
+phase (228 primary plus calibration cells total) and 12 G17 cells per phase
+with split recorded as inapplicable to width. The adaptive addition alone
+costs 6 in-sample and 2 G17 fits per replicate across sizes. At provisional
+1,600 primary and 4,800 calibration draws it adds 38,400 in-sample and
+12,800 split calls, 364,800 in-sample target-width joins and 76,800 split
+target joins, before pilots and any further variants. Reprice at locked R.
+
+### Decisions and verification
+
+1. Capture the actual final _FitWidths.label inputs and outputs without
+   modifying the estimate. Save the complete ratios via contributors and
+   NodeWidths.read, including inside-limit items. Keep raw precision before
+   export rounding. For each ratio keep row, target, plan, cause, shared
+   flag, role, node, contributor horizon, columns, units, unit type, limit,
+   lower-bound flag, unread error, excess, open/answered decision, evidence
+   ID and final support status and reason separately from inference and key.
+   See L/estimator.py:5483–5540,8651–8670, L/_node_widths.py:90–148,
+   204–273,423–500 and S/longitudinal_width_counts.py:255–270.
+   Read plan-specific outcome nodes 1..k for exactly horizon k, shared
+   hazard visits through k and only the contributing plan's level ratios.
+   Preserve a shared node's original null horizon as well as the read k.
+2. Independently recompute Kish plan_rows for Q, risk_rows and the worst
+   contributing level_rows for hazards including policy combinations. Use
+   actual masked weights and targets. Include events for eligible fractional
+   regressions. In this single-row setting event units are four times the
+   smaller of (sum w y)^2 / sum(w² y) for response y and its complement,
+   with zero for a missing class (C/_design_width.py:733–755). Keep the
+   0.02 limit and 1e−9 relative tolerance. A zero denominator with positive
+   width is past. Unread or unexpected lower-bound reports block evidence,
+   even when the support key matches. An open past-limit ratio leaves the
+   interval experimental. Keep this draw in calibration. Point views have
+   no width restriction (C/_design_width.py:1225–1256).
+3. Integrate the full roster into the reviewed width workflow and inventory
+   (S/longitudinal_width_counts.py:103–166,469–545,562–617 and
+   tests/unit/test_design_width_studies.py:1–9). Record all verdicts.
+   Only passing positive cells of a licensable group can supply new width
+   evidence. Count each phase, size, nuisance arm and target separately.
+   Keep lost fits in the denominator as unanswered, with failure IDs.
+   Require at least ceil(.995 R) draws with **every** read ratio inside
+   or answered. No design for fewer than one effective minority event per
+   column (event units < 4 × columns). Such draws consume the same .5%
+   allowance as all other unanswered draws. Use stable ranked candidate
+   selection and downward unit rounding, then recheck the unrounded share.
+   If a required cell cannot qualify, hold the dependent interval group.
+   Remove the G15 uncounted reason only when passing eligible records
+   supersede it. Retain the old red calibration explicitly.
+4. Scope any newly earned design to the exact target tuple above and actual
+   role, unit, visit and contributing horizon. Require known width no larger
+   and units no smaller than supported under existing tolerance. Do not
+   let the current row-wide and later-horizon matching in C/_design_width.py:
+   359–388,863–866,1244–1256 widen old contrasts or neighboring levels.
+   Use the historical correction's target-aware route where needed. Never
+   add learner or study identity to a user key. If isolation is unavailable,
+   withhold the new allowance. Even a qualifying study leaves individual
+   unanswered wide fits experimental. Require unchanged old labels and
+   numbers, gates and clipping outside the reviewed scope.
+5. Pin active and inactive fixtures at the same key. For 31 columns compare
+   1,549 versus 1,550 effective rows and separately 387 versus 388 minority
+   events (1,548 versus 1,552 event units), holding other ratios inside.
+   Verify the changing ratio, open set, reason and final interval label
+   on a measured target with no answering design. Repeat across a studied
+   unit boundary and with a fractional target. Reject 23 for 31, four
+   inputs as width, dropped level or event checks, shifted horizon, wrong
+   cause, broad old-design reuse, unread and rounded-across-limit records.
+   Check 995 versus 994 answered in 1,000, including a lost fit, and the
+   one-event-per-column boundary. Never change a threshold or exemption.
 
 ## Exact out-of-training risk and prediction recovery
 
@@ -177,7 +347,8 @@ over W by class, retention on b d_t/r_t, and h and Q on b d_t. Also report
 plan risks under b times normalized tilt times plan probability, separately by
 arm and combined. Normalize each measure by its total. For each role report
 signed mean error, squared risk and its root against direct truth. Keep mass
-and unnormalized squared sums. For each t ≤ k on the same plan measure report
+and unnormalized squared sums. Summarize uncertainty over independent replicate
+vectors after fold aggregation, retaining within-fit dependence. For each t ≤ k on the same plan measure report
 the products of Q[t,k] RMSE with g, each retention through t, raw cumulative d
 and bounded cumulative d RMSE against true d. Also use RMSE of 1−d/estimated
 bounded d and the signed integral of that factor times Q error. Scale products
