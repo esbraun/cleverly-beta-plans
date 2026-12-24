@@ -1,6 +1,6 @@
 # X329 plan: count the followers of a learned rule as one block
 
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
 
 Code is cited at cleverly-tmle `946392b3`.
 
@@ -49,11 +49,11 @@ The label text of a one-block count says "rows ..., among those that follow the 
 
 ## 3. Documentation
 
-- `docs/technical-reference/inference.md`: "Arm leverage correction" and the `sparse_arm_plugin` row of the status table. Cross-fitted regime values count all their followers; in-sample fits, contrasts and the rest count by arm; the count ignores residual variances; no correction is claimed.
+- `docs/technical-reference/inference.md`: "Arm leverage correction" and the `sparse_arm_plugin` row of the status table. A table says which rows each composition counts: a cross-fitted rule value all its followers, the same value in sample and every learned-rule contrast by arm. A plain fit of known regimes is not a composition: it keeps `regime_counts`, which counts followers as one block in sample too. The count ignores residual variances; no correction is claimed.
 - `docs/user-guide/inference.md` ("Treatment groups with few effective rows") and `docs/roadmap.md` F44(e).
-- `docs/technical-reference/method-evidence/learned-rule-ovb-limits.md`: the S5 conditional reading of section 1, both studies' numbers and its direction, as a diagnostic made after the run. One sentence of it in the `limits` of T47.
+- `docs/technical-reference/method-evidence/learned-rule-ovb-limits.md`: the S5 conditional reading of section 1, both studies' numbers and its direction, as a diagnostic made after the run, saying that these draws now read `supported`. One sentence of it in the `limits` of T47.
 - `docs/technical-reference/method-evidence/ovb-limit-default-level.md`: a Recorded before note (section 5).
-- Text a user sees: `plain_reason`, `reason` and `assessment_note` of the `sparse_arm_plugin` record, and `SPARSE_ARM_UNCORRECTED`, where they say "one treatment arm". Docstrings of `_with_leverage`, `_composition_labelled`, `label_sparse_arms` and `composition_count`.
+- Text a user sees: a new sentence `SPARSE_RULE_UNCORRECTED` for the one-block case, chosen by the words "rows that follow the rule" in the note. The shared texts (`SPARSE_ARM_UNCORRECTED`, `shown_reason`) stay, so no committed notebook output goes stale. Docstrings of `_with_leverage`, `_composition_labelled`, `label_sparse_arms` and `composition_count`.
 
 ## 4. Tests
 
@@ -65,7 +65,8 @@ The label text of a one-block count says "rows ..., among those that follow the 
 | the label still fires | the sparse learned-rule, stratum and intermediate witnesses of `test_arm_leverage_compositions.py` stay labelled; a rule whose followers' weight sits on few rows is labelled | the count is skipped |
 | own followers | with `Static(0)` beside a rule with few followers, the rule's value is labelled and `Static(0)`'s is not | rows of any regime are read |
 | in-sample unchanged | an in-sample learned-rule fit with an arm count under 160 and a block count above it stays labelled | the `cross_fit` condition is dropped |
-| every factor of the block | the parity and hand count with weights, a missing outcome, three arms, strata, the optimal-rule name, and a retarget at the fit's own bounds | a factor is dropped |
+| every factor of the block | the parity and hand count with weights, an intermediate density, three arms, strata, the optimal-rule name, and a retarget at the fit's own bounds | a factor is dropped |
+| (a missing outcome) | none: a cross-fitted rule value refuses `delta=` | |
 | repeats | the smallest count over draws, and `nan` in one draw labels | `min` drops the `nan` |
 | unchanged | a contrast, a stochastic regime and an intermediate arm mean keep the by-arm count | the block rule leaks |
 
@@ -79,9 +80,9 @@ No study reruns. The change moves no estimate, standard error or interval.
 
 | study | class | why |
 | --- | --- | --- |
-| `learned-rule-ovb-limits` | stands | it stores no label; `check_support` holds again on all 4,000 S5 property draws, which is this row's acceptance test |
-| `ovb-limit-default-level` | stands, with a `recorded-before.md` row and page note | it stores the status and gates an in-scope share of at least 0.90. The 489 S5 draws with a labelled level were refitted under the change ([default_level_shares.py](evidence/default_level_shares.py)): none stays labelled, and no estimate or standard error moves. Over all 20,000 draws the share in scope rises from 0.968 to 0.990 at z = 1 and from 0.9386 to 0.9388 at z = 0 (refused draws count as out of scope here). In-scope coverage at z = 1 moves by at most 0.004, to 0.942 to 0.952, inside 0.92 to 0.98. No verdict flips |
-| other learned-rule, optimal-rule and regime studies | unaffected | they read no label |
+| `learned-rule-ovb-limits` | stands | it stores no label; `check_support` gates S1 to S7. On main it stops on S5 and on a few S4 draws (stratum `s2`, whose rule treats few rows). The row's acceptance test is that every estimate of all 4,000 S4 and all 4,000 S5 property draws reads `supported` ([label_acceptance.py](evidence/label_acceptance.py)); S1, S2, S3, S6 and S7 hold no labelled draw among the 20,000 of the sibling study |
+| `ovb-limit-default-level` | stands, with a `recorded-before.md` row and page note | it stores the status and gates an in-scope share of at least 0.90. Every draw with a labelled learned-rule value was refitted under the change ([default_level_shares.py](evidence/default_level_shares.py)): 489 of S5 and 27 of S4 (`S4_s2`). None stays labelled, and no estimate or standard error moves. Of the reported draws the share in scope rises from 0.970 to 0.993 at S5 z = 1, 0.9934 to 0.9936 at z = 0, and 0.9986 to 1 at `S4_s2`. In-scope coverage moves by at most 0.004, to 0.942 to 0.952 at S5 z = 1, inside 0.92 to 0.98. The labelled O cells are in-sample arm contrasts, which the change does not reach. No verdict flips |
+| other learned-rule, optimal-rule and regime studies | unaffected | they gate on no label of a cross-fitted rule value. `in-sample-design-width` stores `label_supported` for a learned rule, but its fits are in-sample, which the change does not reach |
 
 ## 6. Plots, refutations and sensitivity
 
