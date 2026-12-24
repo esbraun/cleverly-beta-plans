@@ -49,3 +49,12 @@ and public error handling have separate reviews.
    the same stratum restriction to slab predictions in finding 1. Test
    an out-of-stratum exception and the corresponding in-stratum failure,
    verifying unchanged production and the correct companion disposition.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| 1 | c5061766c05 masks slab batches before prediction and excludes unused quotient rows. a5575dda2b1 tests excluded rows, partial refits, zero weights and signed quotient. |
+| 2 | c5061766c05 masks stratum predictions and records genuine failures. a5575dda2b1 checks pooled and foldwise isolation and disposition. |
+
+All 25 fixed policy, raw prediction and isolation checks passed with these changes.
