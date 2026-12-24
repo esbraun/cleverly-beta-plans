@@ -42,6 +42,38 @@ class Schedule(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pk.Key(*args)
 
+    def test_complete_requests_from_pinned_calls(self):
+        # e48ebdc75465 fit_probe.job, ordinary sample i=207.
+        ordinary = {
+            "model": "DRTMLE", "nogate": False,
+            "estimands": ["ate", "ey1"], "cross_fit": True, "random_state": 940207,
+            "reduced_crossfit": "foldwise", "reduction": "univariate",
+            "outcome_learner": {"name": "LogisticRegression", "C": 10000.0, "max_iter": 1000},
+            "treatment_learner": {"name": "LogisticRegression", "C": 10000.0, "max_iter": 1000},
+            "reduced_outcome_learner": "LinearRegression",
+            "reduced_mechanism_residual_learner": "LinearRegression",
+            "g_bounds": "auto",
+            "treatment": "A", "outcome": "Y", "covariates": ["w1", "w2", "w3"],
+        }
+        self.assertEqual(pk.Key("M1000", "acceptance", 207).requested, ordinary)
+
+        # e8935ffeb594 canonical_drtmle.fit_cleverly and _learners.
+        canonical = {
+            "model": "FixedFoldDRTMLE", "nogate": False, "assignment": "fold",
+            "outcome_learner": {"name": "ColumnLogistic", "columns": None},
+            "treatment_learner": {"name": "ColumnLogistic", "columns": [0, 1]},
+            "reduced_outcome_learner": "LinearRegression",
+            "reduced_mechanism_residual_learner": "LinearRegression",
+            "reduced_treatment_learner": {"name": "ColumnLogistic", "columns": None},
+            "cross_fit": True, "n_folds": 10, "stratify_folds": "none",
+            "estimands": ["ey0", "ey1", "ate"], "simultaneous": False,
+            "g_bounds": [0.01, 0.99], "max_outer": 100, "max_iter": 100,
+            "tol": 1e-10, "random_state": 0, "guard": ["Q", "g"],
+            "reduction": "univariate", "reduced_crossfit": "pooled", "update_order": "drtmle",
+            "outcome": "Y", "treatment": "A", "covariates": ["W1", "W2", "W12"],
+        }
+        self.assertEqual(pk.Key("outcome_correct", "acceptance", 800).requested, canonical)
+
     def test_stress_is_separate(self):
         b = pk.panel("M2000", "stress_b01")
         loose = pk.panel("M2000", "stress_loose")
