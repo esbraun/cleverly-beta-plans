@@ -2,7 +2,7 @@
 Rev 3, 2026-12-24
 
 Prospective decision for [review 2](independent-plan-review-2.md) and
-review 3, findings 1–4 (`97d9c1a6c03d:rows/X314/independent-plan-review-3.md`).
+[review 3](independent-plan-review-3.md), findings 1–4.
 The third review
 read the free step on ordinary, canonical and pilot keys. Preserve those
 results as diagnostics. This is a regression check. Passing it cannot establish
@@ -41,7 +41,7 @@ warnings and failures even where the probe suppresses output.
 | M1000, M2000 separately, automatic | 0–199 each | 200–999 each |
 | outcome_correct, treatment_correct, both_correct separately, n=3000, (.01,.99) | 0–19 each | 800–1599 each |
 
-* For M use `97d9c1a6c03d:rows/X314/fit_probe.py`, `sample` and the full
+* For M use `e48ebdc75465:rows/X314/fit_probe.py`, `sample` and the full
   `job` call with `NOGATE` unset. In draw order use `default_rng(930000+i)`,
   three independent standard normals W, binary A with logit
   $W(.8,.4,-.4)^T$, then binary Y with logit $-.3+.5A+W(.6,-.4,.3)^T$.

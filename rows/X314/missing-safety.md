@@ -1,5 +1,5 @@
 # X314. Guarded DR-TMLE with missing data
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 Remedy for [B1](route-audit.md). Static analysis at library
 `066b8519f64`. Paths below start in `src/cleverly/` unless indicated.
