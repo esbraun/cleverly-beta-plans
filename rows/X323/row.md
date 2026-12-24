@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Refuse a derived estimate of a clustered fit that gets no cluster codes](scope.md)
-status: S2 fix, cleverly-tmle #1304 in CI on `codex/x323-cluster` @ 4388c36da84c
+status: S2 fix, cleverly-tmle #1304 merged at ecf4ec94ed9e, main CI pending
 owner: Codex X323
-next: Verify all head jobs, Red main issues and mergeability. Admin-merge #1304 as a merge commit, check main CI and archive.
+next: Verify main run 51515207248, clear any failure, then close X323 with tools/plans.py and clean owned scratch.
 ---
 
 ## Log
@@ -24,3 +24,4 @@ next: Verify all head jobs, Red main issues and mergeability. Admin-merge #1304 
 - 2026-12-23: Incorporated X301 #1301 at b6a1b2308b7e. X323 head 4388c36da84c has an unchanged six-file patch. X237 #1303 edits support after the argument checks, with a clean trial merge.
 - 2026-12-23: X237 #1303 (`claude/project-thread-2p7gdd` @ a758cbf7182c) and X323 (`codex/x323-cluster` @ 4388c36da84c) share inference/results.py and the inference reference. First green and ready lands first. The second builds on the first through the combined merge, preserving both the early cluster checks and later width support. Trial merge clean. No refresh of an open PR unless conflicted or needed for failing CI.
 - 2026-12-23: Opened cleverly-tmle #1304 at 4388c36da84c. Patch ID f86bce3c1c85 matches the reviewed diff. Docs impact and prose passed after X301. X237 shares results.py, trial merge clean.
+- 2026-12-23: Merged cleverly-tmle #1304 as ecf4ec94ed9e after 28 passing jobs and three conditional skips. All three workflows succeeded. Merged tree 45e228a58b94 and patch ID f86bce3c1c85 match the preflight. Main CI 51515207248 pending.
