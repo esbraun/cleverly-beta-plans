@@ -47,3 +47,5 @@ deletes only this run's VM once outputs are safe and verifies disk removal.
 - Targeted pytest including part G, sweep and plot coverage passed all 2,501 cases in 115.51 seconds with 462 warnings.
 
 - python -m tests.prose passed with 25 adjudicated findings and no undecided items. The two entries on edited pages fall outside edited hunks.
+
+- First nox -s docs failed on two links to a fourth-level heading (MyST indexes through level three). Library 7a1953686b86 points both to the indexed parent section. Rechecking prose and strict docs only.
