@@ -3,7 +3,7 @@ priority: S3
 title: Declare the measured targets of the structural nested mean rows
 status: cleverly-tmle #1309 merged, awaiting main CI 51610896502
 owner: Codex X317
-next: Verify main CI and shared files, then close-row X317 and audit archival.
+next: Fix independent-review.md finding 1 (the all-zero mean) in a follow-up cleverly-tmle PR, then close-row X317.
 ---
 
 ## Log
@@ -27,3 +27,4 @@ next: Verify main CI and shared files, then close-row X317 and audit archival.
 - 2026-12-24: `codex/x317-summary-test` @ 904d1dbf4dbc fixes summary assumptions and lost structural rate advice found on #1309 at `codex/x317-targets` @ 80dd900923cd. Two independent reviews passed. Docs impact passed with updated PR body.
 - 2026-12-24: Fast-forwarded `codex/x317-targets` @ 729933daa1904f8f71f81133028a9a0fe7c19b3b from `codex/x317-summary-test` @ 729933daa19. All three shard fixes independently cleared. PR body updated. Ruff and docs impact passed.
 - 2026-12-24: cleverly-tmle #1309 merged as 08edf92f4e7b from `codex/x317-targets` @ 729933daa19. All four head workflows successful, 29 passed and three conditional skips. Main run 51610896502 queued.
+- 2026-12-24: Independent review of merged #1309 found one major: the all-zero regimen mean is `ey_reference`, which the study scored, yet reads experimental. A follow-up PR from `claude/project-thread-v4r7hq` fixes it. Keep the row open until it merges.
