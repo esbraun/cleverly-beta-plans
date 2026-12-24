@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: triage done (real, S2). The plan is being written; the last probes run in the thread's session.
+- State: triage done (real, S2). [plan.md](plan.md) rev 1 is in review; the last probes run in the thread's session.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none that another session needs. `Scratch: ~/x328`
 - Open decisions: none.
-- Next step: plan rev 1, its review, then the independent challenge. Evidence: [drift.csv](evidence/drift.csv), made by the scripts beside it.
+- Next step: the plan review, then the independent challenge. Evidence: [drift.csv](evidence/drift.csv), made by the scripts beside it.
 
 ## Log
 
