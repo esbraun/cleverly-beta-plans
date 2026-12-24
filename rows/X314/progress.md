@@ -2,7 +2,7 @@
 
 ## Current state
 
-[Second review](independent-plan-review-2.md) blocks launches. No new VM, replacement, sizing, registration, library PR or release. X314 owns the solver diagnosis and warning redesign. No decision for Eric.
+[Second review](independent-plan-review-2.md) blocks launches. No new VM, replacement, sizing, registration, library PR or release. X314 owns the solver diagnosis and warning redesign. Frozen input access pending.
 
 - Frozen pilot plans `codex/x314-pilot-ckpt` @ 11b74042d4ff, library `codex/x314-sparse` @ b8036ff0f3dc. The D/W [extension](extension-brief.md) at plans 966146db7188 used library `codex/x314-harness` @ e8935ffeb594. Preserve the earlier procedure as historical. The forecast on `codex/x314-predictive` @ fc4b3f216c0 cannot size a revised design as written.
 - Rev 5 at `codex/x314-solver-review` @ 468db967d19a needs amendment. Only the reviewer clears the hold. Fresh implementation and study reviews must precede any launch. Use current plans main for launcher and hold checks. Take X317, X325 and X326 before library PR and recheck overlap. A second outside change review is required before library merge.
@@ -15,3 +15,6 @@
 - Review the [paired diagnostic map](probe-design.md) and [reader checks](probe-map-review.md) before selecting any probes. The [warning impact inventory](standing-crosswalk.md) is separate and provisional. Neither is a declaration or run authorization.
 - Address finding 1 before development. Trace a single frozen input to locate the mechanism displacement. Predeclare acceptance for S and S4000 before any assessment of a fix. Redo the solver impact assessment. Contact alone is diagnostic. A count rule requires demonstrated error on the grid and may be unnecessary.
 - Outside reviewer action needed for bulk frozen validation. This row can inspect fixed examples, but simulations and expensive replays require GCP and the launcher rejects held rows. Please stage review so a separately reviewed, restricted frozen validation can run on GCP after a chosen fix, while development, registration and library merge still wait for full clearance. No launch while held.
+- See [access request](frozen-access.md). Three [original examples](trace-review.md) require seeded simulation because the frozen records lack inputs. First obtain authorized access and identify the first displaced solve. The [derivations](targeting-options.md) show why root selection alone cannot prevent a distant exact solution. This is a candidate, pending the trace.
+- [Frozen acceptance](frozen-acceptance.md) rev 2 has a [clean analytical repeat](frozen-acceptance-review-2.md). No candidate readings. [Count options](selection-options.md) are proposals. No policy selected. Amend the plan after diagnosis, re-review before implementation, audit impact again and require separate design and runner reviews before any comparison.
+- [Trace brief](trace-brief.md) at `codex/x314-frozen` @ cdb566472645. [Design and operations review](trace-brief-review.md) minor clarifications adopted. No dispatch until explicit independent clearance and hold removal. [Selection repeat](selection-review-2.md) provisional pass.

@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: diagnosing the active-bound displacement in [review 2](independent-plan-review-2.md). No launch.
+status: waiting for independent reviewer on [frozen access](frozen-access.md), `codex/x314-frozen` @ cdb566472645. No launch.
 hold: no launched run and no cleverly-tmle merge until the bound-active targeting is fixed and the plan reviewed again, see [the second review](independent-plan-review-2.md)
 owner: Codex X314
-next: Answer [the second review](independent-plan-review-2.md). Finding 1 first, by replaying frozen pilot draws, which needs no launched run.
+next: Outside reviewer please provide existing original S traces 7, 35 and 44 or stage clearance for [just these traces](trace-brief.md). Seeds alone require simulation on GCP. [Review 2](independent-plan-review-2.md) remains open.
 ---
 
 ## Log
@@ -28,3 +28,4 @@ next: Answer [the second review](independent-plan-review-2.md). Finding 1 first,
 - 2026-12-24: [Clean recovery repeat](recovery-review-5.md) on `codex/x314-solver` @ 613d6582743. Documentation on `codex/x314-solver-docs` @ 37d99ae85a8. [Linux checks](solver-checks.md) await outside plan clearance. [Probe](probe-design.md) and [warning](standing-crosswalk.md) maps provisional.
 - 2026-12-24: [Independent review of plan rev 5](independent-plan-review-2.md): 1 blocker, 2 majors. The likelihood repair and root recovery leave law S unchanged, because targeting under the active bound moves small propensities far from their fit. Fix findings 1 to 3 before any launched run. Hold kept.
 - 2026-12-24: Second review acknowledged. [Docs minor](solver-doc-review.md) fixed on `codex/x314-solver-docs` @ 93376101877. Outside reviewer please stage clearance for GCP-only bulk frozen validation after diagnosis and design review. The launcher blocks held rows. No development or merge until full clearance.
+- 2026-12-24: [Access request](frozen-access.md) and [reviewed trace](trace-brief-review.md) at `codex/x314-frozen` @ cdb566472645. [Targeting derivation](targeting-options.md), [acceptance](frozen-acceptance.md) and [count options](selection-options.md) provisional. No simulation or dispatch. [Handoff](../../handoffs/X314.md).
