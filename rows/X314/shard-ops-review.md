@@ -15,3 +15,11 @@ Static review of the Windows operator and Linux shard path in plans `a198d1b382f
 ## Checks retained
 
 The one-based allocation including primary on the last index matches `ShardedRun.checkpoint_files`. The review flag blocks this provisional pin. The VM wrapper separates stdout from output and validates the live branch before start. A process exit can coexist with an older pending receipt. The brief correctly requires a later acknowledged finished receipt and complete counts. The private reference and every private ancestor are required for restore. Retain the independent SSH digest, private-only refusal, exact ownership check and disk inventory through remediation.
+
+## Remediation pending repeat review
+
+1. Setup now adds a named plans origin before the filtered fetch. It checks FETCH_HEAD and compares each of the three nonempty extracted files with the pinned Git blob before invoking setup.
+2. Before reservation the operator checks single matching allowlisted fetch and push URLs, both Git identities and GitHub CLI repository access. A sustained confirmed commit_refs rejection has an operator-only REST path from the publisher's checked commit. It checks the receipt, added paths, public bytes, tree, parent and message, records the candidate, checks the remote baseline and writes without force. The operator fetches the result, reconciles the dedicated local branch against the recorded child and replays the existing publisher with the original arguments. Only its confirmed pair can advance the ledger before ack. The fallback never reads the private download.
+3. The operator now starts capture by five minutes or earlier given measured end-to-end allowances, records deadlines against the preceding capture, verified backup, push and expiry, and escalates retries, overruns and low margin. A second observer cannot advance a pending receipt. Hold further dispatch, preserve evidence and report any missed interval. Acknowledgment still requires durable verification and publication.
+
+The brief also requires outside clearance of `independent-plan-review.md` before registered draws. Static changes only. No live timing, transfer, REST, study or VM validation. Keep the dispatch hold through repeat review and all assignment gates.

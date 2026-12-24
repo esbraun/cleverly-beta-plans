@@ -2,7 +2,9 @@
 
 PRIORITY: fix study
 
-**Provisional. No dispatch.** Require the extension analysis, frozen declaration,
+**Provisional. No dispatch.** Require documented outside clearance of
+the findings in `independent-plan-review.md` before any registered draws,
+the extension analysis, frozen declaration,
 clean independent design and implementation reviews including this procedure,
 clean pushed library upstream with `REVIEWED = True` and separate successful
 smoke at that pin. Await a written assignment giving full immutable Git pins
@@ -53,7 +55,11 @@ foreach ($pin in @($LIB,$PLANS)) {
     if ($pin -cnotmatch '^[0-9a-f]{40}$') { throw 'Bad pin' }
 }
 if ((Invoke-Checked git rev-parse HEAD) -cne $PLANS -or (Invoke-Checked git status --porcelain)) { throw 'Wrong plans tree' }
-Invoke-Checked git remote get-url origin
+$fetchUrls = @(Invoke-Checked git remote get-url --all origin)
+$pushUrls = @(Invoke-Checked git remote get-url --push --all origin)
+$allowed = @('https://github.com/esbraun/cleverly-beta-plans.git','git@github.com:esbraun/cleverly-beta-plans.git')
+if ($fetchUrls.Count -ne 1 -or $pushUrls.Count -ne 1 -or $fetchUrls[0] -cnotin $allowed -or $pushUrls[0] -cne $fetchUrls[0]) { throw 'Unsupported origin' }
+if ((Invoke-Checked gh api --hostname github.com repos/esbraun/cleverly-beta-plans --jq '.permissions.push') -cne 'true') { throw 'Missing REST access' }
 $remote = Invoke-Checked git ls-remote --exit-code https://github.com/esbraun/cleverly-tmle.git "refs/heads/$BRANCH"
 if ($remote -cne "$LIB`trefs/heads/$BRANCH") { throw 'Wrong upstream' }
 ```
@@ -70,6 +76,21 @@ Invoke-Checked git -C $wt switch -c $ckpt $PLANS
 if (Test-Path -LiteralPath (Join-Path $wt $prefix)) { throw 'Existing data' }
 $parent = $PLANS
 $tip = 'root'
+```
+
+Before every reservation repeat the origin checks in the dedicated publisher
+using `git -C $wt` and check both identities privately for approved public
+attribution. Require the assigned writer and working Git and GitHub CLI
+authentication for the same repository. Hold on ambiguity.
+
+```powershell
+. $env:X314_ENV
+$publisherFetch = @(Invoke-Checked git -C $wt remote get-url --all origin)
+$publisherPush = @(Invoke-Checked git -C $wt remote get-url --push --all origin)
+if ($publisherFetch.Count -ne 1 -or $publisherFetch[0] -cne $fetchUrls[0]) { throw 'Publisher fetch mismatch' }
+if ($publisherPush.Count -ne 1 -or $publisherPush[0] -cne $fetchUrls[0]) { throw 'Publisher push mismatch' }
+Invoke-Checked git -C $wt var GIT_AUTHOR_IDENT
+Invoke-Checked git -C $wt var GIT_COMMITTER_IDENT
 ```
 
 Maintain an append-only trusted private ledger outside scratch and Git.
@@ -105,11 +126,14 @@ source ~/pins
 cd ~
 mkdir ops
 git init -q plans
-git -C plans fetch -q --depth 1 --filter=blob:none https://github.com/esbraun/cleverly-beta-plans.git "$PLANS"
+git -C plans remote add origin https://github.com/esbraun/cleverly-beta-plans.git
+git -C plans fetch -q --depth 1 --filter=blob:none origin "$PLANS"
 test "$(git -C plans rev-parse FETCH_HEAD)" = "$PLANS"
 for f in rows/X314/shard.sh rows/X314/shard_backup.py tools/wait_run.py
 do
     git -C plans show "$PLANS:$f" > "ops/${f##*/}"
+    test -s "ops/${f##*/}"
+    test "$(git hash-object "ops/${f##*/}")" = "$(git -C plans rev-parse "$PLANS:$f")"
 done
 bash ~/ops/shard.sh setup "$BRANCH" "$LIB" "$I/$K"
 ```
@@ -145,12 +169,31 @@ from ~/x314/lib with stdout outside output. No direct invocation.
 Stay active through verified push. Never end the turn mid-run. Repeat the
 following foreground call continuously, including after acknowledgment.
 The wrapper calls wait_run for up to two minutes polling every 15 seconds.
-Allow 30 minutes for capture retries and keep polling the operator bridge
-every two minutes during long calls. Use snapshot instead of check for early
-capture at part completion, before expiry and whenever necessary to keep
-snapshots within 30 minutes and pushes at least hourly. Default capture
-interval is 20 minutes. Continue checks during slow uploads in a second
-session. Allow at least five minutes for Git push. Record throughput and
+Poll the operator bridge every two minutes during long calls. Budget 30
+minutes of command timeout for capture retries. Use a separate operator
+clock. Require the next durable verified backup and confirmed push within
+30 minutes of the previous verified backup or start for the first. Also
+bound capture spacing to 30 minutes and push spacing to one hour. Use
+the earliest of these deadlines and VM expiry. Log UTC for each stage.
+
+Budget capture including retries, upload, download, verification, publication
+(at least five minutes for Git plus fallback), retention and ack using the
+assignment's measured allowances updated to the higher observed times.
+Hold dispatch if no feasible cycle. Force `bash ~/ops/shard.sh snapshot`
+in place of check by five minutes after the previous capture or start,
+earlier at part completion or when the remaining budget plus five minutes
+of margin requires it. Start immediately after ack if already due. Never
+wait for the automatic 20-minute trigger. While pending, a second check
+can observe exit but cannot produce a new receipt.
+
+Two ten-minute captures and one ten-minute upload alone can miss the
+deadline. Reassess every two minutes. Alert row and orchestrator immediately
+on a retry, first stage overrun or remaining margin under five minutes.
+Hold subsequent dispatches and request recovery guidance. Continue active
+monitoring and securing the existing receipt. If the deadline is threatened
+or missed record the gap as an incident and keep the hold until cleared.
+Never clear pending, ack early, abandon evidence or start a second driver.
+Record throughput and
 projected finish at first checkpoint against assignment including overhead.
 Alert row on projected delay over 50%, zero progress or expiry risk.
 
@@ -223,6 +266,105 @@ Record acknowledgment, advance parent to result.commit and tip to
 result.tip, then check again. Success requires exit 10 and acknowledged
 finished at the verified final tip with all keys. Acknowledged stopped
 means preserve and return failure to the row.
+
+## Confirmed commit_refs rejection only
+
+For a lost response first read the remote and replay the publisher as below.
+Use this fallback only after a persistent, explicitly diagnosed server-side
+`commit_refs` rejection of the publisher's checked child, with the original
+exclusive writer, unchanged clean worktree, cleared download and ledger
+arguments. If the helper suppressed stderr, diagnose with one private
+identical push of that checked HEAD using
+`Invoke-Checked git -C $wt push --no-follow-tags --recurse-submodules=no origin "HEAD:refs/heads/$ckpt"`
+after confirming the remote is still absent for root or at parent otherwise.
+On success replay the publisher directly. Hold on other errors.
+
+Record the local checked child SHA privately. This operator block reads
+only committed public blobs. It checks the receipt digest and exact delta,
+recreates the same tree and single-parent commit message, then creates
+the first ref or advances the existing ref without force. Save the printed
+candidate SHA privately **before** the separate ref step.
+
+```powershell
+. $env:X314_ENV
+$child = Invoke-Checked git -C $wt rev-parse HEAD
+if (Invoke-Checked git -C $wt status --porcelain) { throw 'Dirty publisher' }
+@'
+import base64, hashlib, json, re, subprocess, sys
+wt, child, parent, part, pending = sys.argv[1:]
+def require(ok):
+    if not ok:
+        raise SystemExit("REST verification failed")
+def git(*args):
+    return subprocess.check_output(["git","--no-replace-objects","-C",wt,*args])
+def post(path, **fields):
+    result = subprocess.run(["gh","api","--hostname","github.com","-X","POST",
+        "repos/esbraun/cleverly-beta-plans/git/"+path,"--input","-"],
+        input=json.dumps(fields).encode(),stdout=subprocess.PIPE,check=True)
+    return json.loads(result.stdout)
+require(re.fullmatch(r"[1-9][0-9]*-of-[1-9][0-9]*",part))
+require(re.fullmatch(r"[0-9a-f]{64}",pending))
+message = "X314 checkpoint "+part.replace("-of-","/")+" "+pending
+require(git("show","-s","--format=%P%n%B",child).decode().rstrip("\n")==parent+"\n"+message)
+prefix = "rows/X314/shard-data/"+part+"/"+pending+"/"
+def read(name):
+    return git("cat-file","blob",child+":"+prefix+name)
+receipt = read("receipt.json")
+require(hashlib.sha256(receipt).hexdigest()==pending)
+meta = json.loads(receipt)
+require(meta["cleared"] is True)
+expected = {"receipt.json":pending}
+expected.update({f"{j:06}.bin":p[0] for j,p in enumerate(meta["parts"])})
+changes = git("diff-tree","--no-renames","--no-commit-id","-r","--name-status",parent,child)
+require(changes.decode().splitlines()==sorted("A\t"+prefix+n for n in expected))
+entries = []
+for name, digest in expected.items():
+    raw = read(name)
+    require(hashlib.sha256(raw).hexdigest()==digest)
+    sha = post("blobs",encoding="base64",content=base64.b64encode(raw).decode())["sha"]
+    require(sha==git("rev-parse",child+":"+prefix+name).decode().strip())
+    entries.append(dict(path=prefix+name,mode="100644",type="blob",sha=sha))
+tree = post("trees",base_tree=git("rev-parse",parent+"^{tree}").decode().strip(),tree=entries)["sha"]
+require(tree==git("rev-parse",child+"^{tree}").decode().strip())
+made = post("commits",message=message,parents=[parent],tree=tree)
+require(made["tree"]["sha"]==tree and made["message"]==message)
+require([p["sha"] for p in made["parents"]]==[parent])
+print(made["sha"])
+'@ | python -B - $wt $child $parent $part $next
+if ($LASTEXITCODE -ne 0) { throw 'REST creation failed' }
+```
+
+Set candidate from the ledger. On lost ref response read the remote
+before any further action. Skip the write if already at candidate.
+
+```powershell
+. $env:X314_ENV
+if ($candidate -cnotmatch '^[0-9a-f]{40}$') { throw 'Invalid candidate' }
+$api = 'repos/esbraun/cleverly-beta-plans/git/refs'
+$branchRef = "refs/heads/$ckpt"
+$prior = @(Invoke-Checked git ls-remote --refs origin $branchRef)
+if ($prior.Count -eq 1 -and $prior[0] -ceq "$candidate`t$branchRef") {
+    Write-Output 'Already published'
+} elseif ($tip -ceq 'root' -and $prior.Count -eq 0) {
+    Invoke-Checked gh api --hostname github.com -X POST $api -f "ref=$branchRef" -f "sha=$candidate" --jq '.object.sha'
+} elseif ($tip -cne 'root' -and $prior.Count -eq 1 -and $prior[0] -ceq "$parent`t$branchRef") {
+    Invoke-Checked gh api --hostname github.com -X PATCH "$api/heads/$ckpt" -f "sha=$candidate" -F force=false --jq '.object.sha'
+} else { throw 'Unexpected remote' }
+Invoke-Checked git -C $wt fetch --no-tags origin $branchRef
+if ((Invoke-Checked git -C $wt rev-parse FETCH_HEAD) -cne $candidate) { throw 'Wrong fetch' }
+if ((Invoke-Checked git -C $wt rev-parse "$candidate^{tree}") -cne (Invoke-Checked git -C $wt rev-parse "$child^{tree}")) { throw 'Changed tree' }
+if ((Invoke-Checked git -C $wt show -s '--format=%P' $candidate) -cne $parent) { throw 'Changed parent' }
+if ((Invoke-Checked git -C $wt status --porcelain) -or (Invoke-Checked git -C $wt symbolic-ref HEAD) -cne $branchRef -or (Invoke-Checked git -C $wt rev-parse HEAD) -cne $child) { throw 'Publisher moved' }
+Invoke-Checked git -C $wt switch --detach $candidate
+Invoke-Checked git -C $wt update-ref $branchRef $candidate $child
+Invoke-Checked git -C $wt switch $ckpt
+```
+
+Replay the full pinned publisher block with the **original** parent,
+tip, reference, download and next. Require its checked commit to equal
+candidate. Record that returned pair before normal ack. Hold on any
+discrepancy or interruption during local reconciliation. Preserve both
+commit IDs. Never move another branch or force a remote update.
 
 ## Interruptions and private hold
 
