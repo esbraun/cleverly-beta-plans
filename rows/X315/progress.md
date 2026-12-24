@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Guard and plan rev 3 cleared repeat reviews. Preparing the safety pilot at `codex/x315-variance` @ b48e618c1af.
-- Branches: Library `codex/x315-variance` @ b48e618c1af. Plans `codex/x315-guard-repeat` @ 9c0bfd22d66e. Checkpoint `codex/x315-variance-ckpt` @ 1e7e0346f0c8.
+- State: X321 merged first. Preparing safety pilot on `codex/x315-variance` @ af8ba195455. No pilot draws or production PR.
+- Branches: Library `codex/x315-variance` @ af8ba195455. Plans `codex/x315-pilot` @ f0073d6ce1ae. Checkpoints `codex/x315-variance-ckpt` @ 1e7e0346f0c8.
 - Open PRs: none for the library.
 - Running jobs: None. GCP attempt x315-block-a finished, instance and disk absent. Checkpoint worktree removed.
 - Scratch: x315-block-a operator copies match the pushed data. Local deletion was blocked. No running worker.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Implement the [pilot](safety-pilot.md) with deterministic design tests and checkpoints, then independent code and design reviews. Verify broader production tests on GCP.
+- Next step: Finish the pilot code, repeat review of X321 integration, review the driver and design, and verify the broader production checks on GCP.
 
 ## Diagnostic and shared file log
 
