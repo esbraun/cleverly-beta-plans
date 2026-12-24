@@ -14,3 +14,5 @@ next: Write the docs of plan section 7, then the base-against-head probes. State
 - 2026-12-24: Plan phase finished after six reviews. Released for the implementation phase.
 - 2026-12-24: Claimed for the implementation phase.
 - 2026-12-23: X299 (`codex/x299-wald` @ 06d43aef940), X237 #1303 and X319 share estimators/base.py. Trial merges clean. First ready lands first between X237 and X299, then X319 builds on both. Keep the single getter read and check test_projection_wald.py against the new X319 joint reference, especially the chi-square witness.
+- 2026-12-23: X315 and X319 (`claude/project-thread-95tudv` @ 410c9018558) may share tmle.py, roadmap and inference docs. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
+- 2026-12-23: X314 (planning at b8da26d12e79) and X319 (`claude/project-thread-95tudv` @ 410c9018558) may share tmle.py, influence.py and inference docs. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
