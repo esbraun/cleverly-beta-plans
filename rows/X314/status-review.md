@@ -36,3 +36,9 @@ partial-key returns, replay and end-to-end saved fits, remains separate.
 exception in column 1 instead selects the applicable unsafe status as the
 new test shows. Qualify those statements to describe the generic fallback
 and the precedence of structured targeting failures. Keep the no-drop rule.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| M1 | a6ba68fc361 qualifies fallback wording in both files. Structured targeting failure takes precedence. |
