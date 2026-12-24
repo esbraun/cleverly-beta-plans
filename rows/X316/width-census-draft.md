@@ -440,9 +440,17 @@ immediately within the same absolute deadline. No deadline extensions.
 Smoke's slower download/verification and Git receipt took 48 + 29.60 =
 77.60 s. Six serial receipts would take 465.6 s before upload or scale
 effects. Here one side uses one archive, one checksum, one streaming
-inspection, one Git index update and push, and one acknowledgement.
+extraction, local ordered checks, one Git index update and push, and one acknowledgement.
 Allow roughly four minutes per typical receipt plus margin in the total
-transfer allowance. The 15-minute timeout is a stop boundary, not an
+transfer allowance. Before each receipt check actual VM and private operator
+free space, including cumulative archives, extracted files, expanded audit,
+review index and Git copies. Start with at least 4 GiB free on each beyond
+trees and caches. On the first actual batch time extraction, ordered checks,
+privacy review, Git, remote verification and acknowledgement end to end.
+Reforecast the largest 1,606-file receipt, remaining batches and peak disk
+on both machines from elapsed times, file counts and actual bytes including
+private copies. Recheck during review and before each wave. If either space
+or time is insufficient signal STOP and preserve evidence. The 15-minute timeout is a stop boundary, not an
 estimate. Use bounded private transfers, at least 600000 ms per Git
 transfer. If the operator cannot safely complete inspection, push and
 acknowledgement in time, signal STOP and reconcile any late landing.
@@ -520,9 +528,15 @@ latest private prefixes and remote commits before any recovery.
 ## Operator · verify and push each partial immediately
 
 Read each uploaded line as $snapshot then $key. Follow smoke's one-fresh-
-directory download through the checksum and tar listing. Replace its
-smoke-only extraction code with this **operator-side standard-library**
-check. Never import study code or execute a fit on the operator. The
+directory download through the SHA256 comparison only. Omit tar -t on
+normal receipt. The following **operator-side standard-library** check
+streams and records the member listing itself. During recovery with an
+unknown key derive it from the first non-root member in this same pass.
+Set $key to 'discover' only on recovery and use the reported validated key
+for the subsequent checks. Never acknowledge a recovery receipt as live.
+Set $liveReceipt to the Boolean $true for an active wave awaiting this
+snapshot, $false otherwise, before verification. Never import study code
+or execute a fit on the operator. The
 trusted smoke header comes from the pinned Git object. Require this same
 check on transfer after preemption. Use the recorded branch SHA for
 successor handoff. Keep a private log of completed pushes and relative
@@ -530,9 +544,11 @@ snapshot names in durable private receipts along with actual step statuses
 and hashes as required by smoke.
 
 ~~~powershell
-if ($key -cnotmatch '^(wave-(base|head)|merge\.json|report\.json)$') { throw 'Unexpected key' }
+if ($key -cnotmatch '^(discover|wave-(base|head)|merge\.json|report\.json)$') { throw 'Unexpected key' }
+if ($liveReceipt -isnot [bool] -or ($liveReceipt -and $key -cnotlike 'wave-*')) { throw 'Check receipt mode' }
 @"
-import gzip, hashlib, json, pathlib, subprocess, tarfile
+import gzip, hashlib, json, pathlib, re, shutil, subprocess, tarfile
+from collections import Counter
 def encode(v):
     return json.dumps(v, sort_keys=True, separators=(',',':'), allow_nan=False).encode()
 def digest(v):
@@ -541,98 +557,204 @@ def load(b):
     v = json.loads(b)['value']
     assert b==encode(dict(value=v,sha256=digest(v)))
     return v
-s = load(subprocess.check_output(['git','-C',r'$plans','show',
-    '${smoke}:${source}/smoke-base-0001/part.json']))
+def smoke(file):
+    return load(subprocess.check_output(['git','-C',r'$plans','show',
+        '${smoke}:${source}/smoke-base-0001/'+file]))
+s = smoke('part.json')
+reference = load(gzip.decompress(
+    subprocess.check_output(['git','-C',r'$plans','show',
+        '${smoke}:${source}/smoke-base-0001/0000.json.gz'])))['capture']['views']
 key = '$key'
-batch = key.startswith('wave-')
+root = pathlib.Path('verified')
+root.mkdir()
+entries = set()
+dirs = set()
 groups = {}
 allowed = {}
-if batch:
-    side = key.split('-')[1]
-    for j in range(1,7):
-        part = f'shard-{side}-{j:04d}'
-        ids = list(range(j-1,1600,6))
-        groups[part] = ids
-        allowed[key+'/'+part+'/part.json'] = part+'/part.json'
-        for i in ids:
-            allowed[f'{key}/{part}/{i:04d}.json.gz'] = f'{part}/{i:04d}.json.gz'
-else:
-    allowed[key]=key
-entries = {}
-with tarfile.open('$snapshot.tgz') as tar:
+with tarfile.open('$snapshot.tgz',mode='r|gz') as tar, open(
+        'private-members.txt','x',encoding='utf8') as listing:
     for m in tar:
         n = m.name.removeprefix('./')
-        if m.isdir() and (n in ('.','') or (batch and
-            (n==key or n in {key+'/'+p for p in groups}))):
+        print(json.dumps([m.name,m.size]),file=listing)
+        if m.isdir() and n in ('.',''):
+            assert '' not in dirs
+            dirs.add('')
             continue
-        assert m.isfile() and n in allowed and n not in entries
-        entries[n]=m
-    assert entries
-    strings=set()
-    def collect(x):
-        if isinstance(x,dict):
-            strings.update(x)
-            for v in x.values(): collect(v)
-        elif isinstance(x,list):
-            for v in x: collect(v)
-        elif isinstance(x,str): strings.add(x)
-    with pathlib.Path('private-inspection.txt').open('x',encoding='utf8') as audit:
-        def read(n):
-            b = tar.extractfile(entries[n]).read()
-            path = pathlib.Path('verified',allowed[n])
-            path.parent.mkdir(parents=True,exist_ok=True)
-            with path.open('xb') as f:
-                f.write(b)
-            return b
-        def inspect(n,v):
-            collect(v)
-            print(n,json.dumps(v,sort_keys=True),file=audit)
-        if batch:
-            for part,ids in groups.items():
-                stem = key+'/'+part+'/'
-                names = {n for n in entries if n.startswith(stem)}
-                if not names:
-                    print('ABSENT',part)
-                    continue
-                header = stem+'part.json'
-                count = len(names)-1
-                assert names=={header,*(stem+f'{i:04d}.json.gz' for i in ids[:count])}
-                h = load(read(header))
-                assert h==dict(s,name=part,ids=ids)
-                inspect(header,h)
-                stamp = digest(h)
-                for i in ids[:count]:
-                    n=stem+f'{i:04d}.json.gz'
-                    v=load(gzip.decompress(read(n)))
-                    assert v['part']==stamp and v['index']==i and v['seed']==s['declaration']['seeds'][i]
-                    if v['capture']['loss'] is not None:
-                        print('STOP recorded failure',part,i)
-                    inspect(n,v)
-                print(part,count,'of',len(ids))
-        elif key=='report.json':
-            b=read(key)
-            v=json.loads(b)
-            assert b==encode(v)+b'\n' and v['version']==2
-            assert v['draws']==1600 and v['required']==1592
-            assert [x['index'] for x in v['ledger']]==list(range(1600))
-            assert [x['seed'] for x in v['ledger']]==s['declaration']['seeds']
-            assert v['proposal']['authorized'] is False
-            print('blockers',v['blockers'])
-            inspect(key,v)
+        if not allowed:
+            if key=='discover':
+                key=n.split('/',1)[0]
+            assert key in ('wave-base','wave-head','merge.json','report.json')
+            batch = key.startswith('wave-')
+            if batch:
+                side = key.split('-')[1]
+                for j in range(1,7):
+                    part = f'shard-{side}-{j:04d}'
+                    ids = list(range(j-1,1600,6))
+                    groups[part] = ids
+                    allowed[key+'/'+part+'/part.json'] = part+'/part.json'
+                    for i in ids:
+                        allowed[f'{key}/{part}/{i:04d}.json.gz'] = f'{part}/{i:04d}.json.gz'
+            else:
+                allowed[key]=key
+        if m.isdir():
+            assert batch and n in {key,*(key+'/'+p for p in groups)} and n not in dirs
+            dirs.add(n)
+            continue
+        assert m.type in (tarfile.REGTYPE,tarfile.AREGTYPE) and not m.issparse()
+        assert n in allowed and n not in entries
+        path = root/allowed[n]
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with tar.extractfile(m) as src, path.open('xb') as dst:
+            shutil.copyfileobj(src,dst)
+        assert path.stat().st_size==m.size
+        entries.add(n)
+assert entries
+prefixes = {}
+if batch:
+    for part,ids in groups.items():
+        stem = key+'/'+part+'/'
+        names = {n for n in entries if n.startswith(stem)}
+        if not names:
+            print('ABSENT',part)
+            continue
+        count = len(names)-1
+        assert names=={stem+'part.json',*(stem+f'{i:04d}.json.gz' for i in ids[:count])}
+        prefixes[part]=ids[:count]
+    assert sum(1+len(ids) for ids in prefixes.values())==len(entries)
+    if '$liveReceipt'=='True':
+        assert prefixes.keys()==groups.keys()
+else:
+    assert entries=={key}
+def read(n):
+    return (root/allowed[n]).read_bytes()
+
+# Exact tuple paths. A literal key containing punctuation never matches
+# a nested path. Wildcard grouping is for the human index only.
+counts = Counter()
+review = {}
+def inspect(n,v,kind):
+    marked = set()
+    def mark(label,*path):
+        x = v
+        for p in path:
+            x=x[p]
+        assert isinstance(x,str) and re.fullmatch('[0-9a-f]{64}',x)
+        assert path not in marked
+        marked.add(path)
+        counts[label]+=1
+    if kind!='report':
+        # load already checked the complete canonical envelope.
+        counts['envelope.sha256']+=1
+    if kind in ('header','merge'):
+        mark('driver','declaration','driver')
+        for f in ('properties.csv','property-replicates.parquet'):
+            mark('evidence','declaration','evidence',f)
+        mark('lock','environment','lock')
+    if kind=='merge':
+        mark('projection','projection_sha256')
+        for name in v['parts']:
+            mark('part stamp','parts',name)
+        assert isinstance(v['capture_sha256'],list)
+        for i in range(3200):
+            mark('capture_sha256','capture_sha256',i)
+    if kind=='report':
+        mark('records','records_sha256')
+        for f in ('longitudinal_width_cells.csv','longitudinal_width_designs.csv'):
+            mark('table','tables_sha256',f)
+    if kind=='block':
+        mark('part','part')
+        c = v['capture']
+        for field in ('warnings','fit_warnings'):
+            assert isinstance(c[field],list)
+            for i in range(len(c[field])):
+                mark(field+'.message_sha256','capture',field,i,'message_sha256')
+        if c['loss'] is None:
+            counts['success']+=1
+            mark('input','capture','input')
+            assert isinstance(c['nodes'],list) and len(c['nodes'])==18
+            for i in range(18):
+                for f in ('mask','risk','weights','target','initial','targeted'):
+                    mark('nodes.'+f,'capture','nodes',i,f)
+            for phase in ('report','repeat'):
+                roster = reference[phase]
+                assert len(roster)==15
+                assert sum(len(r['components']) for r in roster.values())==12
+                for name,ref in roster.items():
+                    base = ('capture','views',phase,name)
+                    mark(phase+'.ic',*base,'numbers','ic')
+                    for j in range(len(ref['components'])):
+                        mark(phase+'.component.ic',*base,'components',j,'numbers','ic')
         else:
-            v=load(read(key))
-            assert v['declaration']==s['declaration'] and v['environment']==s['environment']
-            assert len(v['capture_sha256'])==3200
-            assert set(v['parts'])=={f'{p}-{side}-{i:04d}' for side in ('base','head')
-                for p,k in [('smoke',1),('shard',6)] for i in range(1,k+1)}
-            inspect(key,v)
-pathlib.Path('private-strings.txt').write_text(json.dumps(sorted(strings),indent=2),encoding='utf8')
+            counts['failure']+=1
+            print('STOP recorded failure',n)
+    def record(path,category,text):
+        shape = tuple(None if type(k)==int else k for k in path)
+        item = (kind,shape,category,text)
+        if item not in review:
+            review[item]=[n,path,0]
+        review[item][2]+=1
+    def walk(x,path=()):
+        if isinstance(x,dict):
+            for k,y in x.items():
+                record(path,'key',k)
+                walk(y,path+(k,))
+        elif isinstance(x,list):
+            for j,y in enumerate(x):
+                walk(y,path+(j,))
+        elif isinstance(x,str) and path not in marked:
+            record(path,'text',x)
+    walk(v)
+    print(json.dumps([n,v],sort_keys=True),file=audit)
+with open('private-inspection.txt','x',encoding='utf8') as audit:
+    if batch:
+        for part,ids in prefixes.items():
+            stem = key+'/'+part+'/'
+            header = stem+'part.json'
+            h = load(read(header))
+            assert h==dict(s,name=part,ids=groups[part])
+            inspect(header,h,'header')
+            stamp = digest(h)
+            for i in ids:
+                n=stem+f'{i:04d}.json.gz'
+                v=load(gzip.decompress(read(n)))
+                assert v['part']==stamp and v['index']==i and v['seed']==s['declaration']['seeds'][i]
+                inspect(n,v,'block')
+            print(part,len(ids),'of',len(groups[part]))
+        ok=counts['success']
+        assert counts['part']==ok+counts['failure']==sum(map(len,prefixes.values()))
+        assert counts['input']==ok
+        assert sum(v for k,v in counts.items() if k.startswith('nodes.'))==108*ok
+        assert sum(v for k,v in counts.items() if k.endswith('.ic'))==54*ok
+    elif key=='report.json':
+        b=read(key)
+        v=json.loads(b)
+        assert b==encode(v)+b'\n' and v['version']==2
+        assert v['draws']==1600 and v['required']==1592
+        assert [x['index'] for x in v['ledger']]==list(range(1600))
+        assert [x['seed'] for x in v['ledger']]==s['declaration']['seeds']
+        assert v['proposal']['authorized'] is False
+        print('blockers',v['blockers'])
+        inspect(key,v,'report')
+    else:
+        v=load(read(key))
+        assert v['declaration']==s['declaration'] and v['environment']==s['environment']
+        assert len(v['capture_sha256'])==3200
+        assert set(v['parts'])=={f'{p}-{side}-{i:04d}' for side in ('base','head')
+            for p,k in [('smoke',1),('shard',6)] for i in range(1,k+1)}
+        inspect(key,v,'merge')
+with open('private-strings.txt','x',encoding='utf8') as listing:
+    for item,example in review.items():
+        print(json.dumps([item,example]),file=listing)
+with open('private-counts.json','x',encoding='utf8') as listing:
+    json.dump(counts,listing,sort_keys=True)
 print('verified',key,len(entries))
 "@ | python -I -
 Pop-Location
 ~~~
 
-Require the final verified line and all six parts on a live upload.
+Require the final verified line and all six parts on a live wave upload.
+Use private-members.txt as the listing. On failure keep partially extracted
+files private for reconciliation. Never stage a partial verification.
 Absent parts are possible only for stopped recovery before header creation.
 A loss stops dispatch. Keep its verified failure block for the row.
 Discard no evidence. For historical receipts compare all six prefix
@@ -641,8 +763,16 @@ of the whole batch. Stop on incomparable receipts. Ignore only a verified
 stale subset or exact duplicate in recovery. Live identical final
 receipts may confirm the already pushed bytes without an empty commit.
 
-Review all distinct keys and strings in private-strings.txt, including warnings,
-paths and any unexpected text. Use private-inspection.txt to resolve context.
+Record private-counts.json in the durable private receipt. The canonical
+envelope verifier recomputes its SHA256. The other 64-character lowercase
+hex checks validate form at exact declared paths only. Expect 18 × 6 node
+digests, one input and 2 × (15 + 12) IC digests per successful capture.
+The accepted smoke supplies the exact view names and component positions.
+Keep all other keys and text, even hex strings elsewhere. Review every entry
+in private-strings.txt, especially warnings, failure messages, paths and
+unexpected keys. Each entry gives kind, path with null for array positions,
+key or text, content, first file, exact example path and count. Resolve
+every uncertainty against private-inspection.txt and the original bytes.
 Apply smoke's free-text privacy review to every new value before publishing.
 Hold uncertain files privately, never rewrite bytes. Use this bulk equivalent of smoke's staging guard after inspection.
 Only the revalidated fresh extraction directory may be used. Check the
