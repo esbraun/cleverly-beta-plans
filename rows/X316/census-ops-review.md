@@ -85,3 +85,22 @@ with the exact blocker message after writing or byte verification. Requiring
 both dispositions and retaining adverse evidence preserves that distinction.
 The operator's restricted extraction, private free-text inspection and
 immutable Git-byte checks should remain in place for recovered evidence.
+
+## Remediation for independent repeat review
+
+Against 600dc47a34ef. Revised smoke blob c42302a04aa08608e8cbd64c63472974f5bf9df9 and census draft blob
+9ca6e11c519e89ef7f79f88fa76b73c67df3c650. Unchanged design blob 4570240eb56af5ef3ed31c6c91d11fa508293b59,
+library head 4332c5dfc7721a44a5da9f863219f77b1f2d248a, base
+db5a9683934db995ba3cf55a94ab8915f22b5108, replay
+b2f4682e2f092fb12d26601734a12f632f1bce7f and reduction
+1e23413a320e43f17133c04f6d0da55f58b670ac. Static changes only. Hold
+for review. No execution, measurements, transfer or authorization.
+
+| Finding | Change |
+| --- | --- |
+| O1 | Resolve origin in the checkpoint worktree from the send directory. Require one exact remote ref and SHA before archiving. |
+| O2 | Both briefs use durable private operator receipts and independent per-attempt bucket listings. Reconcile live processes first, then all archive/checksum pairs, including unseen labels. Preserve failures, require original exit and digest evidence, and stop on unresolved state. |
+| O3 | Absolute per-index schedule from wave start. Require measured staging, transfer and operator headroom before assignment. Bound uploads and acknowledgement, stop all groups on missed deadline, and reconcile late receipts. |
+| O4 | Direct isolated process groups for workers and transfers. Record IDs, support external STOP, bound TERM and KILL, reap and verify all groups including failed ones, then separately preserve stopped prefixes. |
+| O5 | Shared pre-staging check requires every prior path and identical Git bytes in the incoming scope. Reconcile historical snapshots in prefix order and classify stale or duplicate receipts privately. |
+| O6 | Define the reduction helper separately on either path. Require the verified merge and durable original report disposition. On restoration only a pending byte check may run. |
