@@ -30,3 +30,9 @@ predictions and a small restated score. Require no downstream consumption, the o
 and equation in the audit and an accurate public failure message even when (9) never ran.
 Keep a separate control for a successful inner step followed by an ordinary outer stall or
 closing cap. This clarifies the existing unsafe-endpoint requirement without changing any ruler.
+
+## Response
+
+| Finding | Disposition |
+| --- | --- |
+| Minor 1 | Adopted in plan §§3–4 and the repair. Preserve original outcome decisions and specify rollback, equation-specific failure and nonconsumption tests even before the first mechanism step. |
