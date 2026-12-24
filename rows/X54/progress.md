@@ -64,6 +64,8 @@
 - Next, per study: resolution run, combine (`few_cluster_longitudinal_record --resolution`), recheck,
   registration (plan section 7, 8 step 9), independent review, PR. No key was listed below target, so no rerun.
   Each study's runs, resolution and record use its own declared commit.
+- **Registration of S-l2** is its own phase: `register-l2-brief.md`, branch `claude/x54-l2-register`.
+  The record goes to `claude/x54-l2-record`.
 - Open decisions: none.
 
 One dated entry per step, newest last.
