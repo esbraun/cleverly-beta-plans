@@ -250,9 +250,18 @@ def extension_fields(result, spec):
              for group in ("all", "final_unlabelled")]
     diagnostics = result["diagnostics"]
     fields(diagnostics, " ".join(paths))
-    for reading in diagnostics.values():
+    for path, reading in diagnostics.items():
+        fields(reading, "flags legs eligible plugin_lower descriptive_checks")
+        cell, target, name = path.split("/")
+        require(reading["eligible"] == fresh[cell][target]["groups"][name]["share"]["count"]
+                and reading["plugin_lower"] == result["power"]["plugin"]["cells"][path]["pass_lower"],
+                "inconsistent diagnostic")
         require(isinstance(reading["flags"], list), "missing flags")
-        fields(reading["legs"], "coverage mean median")
+        fields(reading["legs"], "coverage mean median rms")
+        for leg in reading["legs"].values():
+            fields(leg, "original fresh same_direction fresh_exclusion_in_original_direction")
+            for source in ("original", "fresh"):
+                fields(leg[source], "value ci direction excludes_reference")
     fields(result["exit_strata"], "original fresh pooled")
     for block, by_cell in result["exit_strata"].items():
         fields(by_cell, " ".join(result[block]))
@@ -260,6 +269,8 @@ def extension_fields(result, spec):
             report = result[block][cell]
             exits, converged, seen = {}, 0, set()
             for row in strata:
+                fields(row, "draws exit_reason converged share rounds_quantiles warnings warned "
+                            "crossings fallbacks scores EY1 ATE")
                 reason, flag, n = row["exit_reason"], row["converged"], row["draws"]
                 require(type(n) is int and n > 0 and type(flag) is bool
                         and (reason, flag) not in seen, "invalid exit stratum")
@@ -268,7 +279,20 @@ def extension_fields(result, spec):
                 if flag:
                     converged += n
                 for target in ("EY1", "ATE"):
-                    rate(row[target]["coverage"], n)
+                    detail = row[target]
+                    fields(detail, "coverage bias sd error_quantiles se_quantiles width_quantiles "
+                                   "score_over_se_quantiles")
+                    rate(detail["coverage"], n)
+                    for name in ("error_quantiles", "se_quantiles", "width_quantiles"):
+                        vector(detail[name], 5)
+                require(rate(row["share"], report["draws"]) == n, "bad stratum share")
+                rate(row["warned"], n)
+                vector(row["rounds_quantiles"], 5)
+                for series in (row["scores"], row["EY1"]["score_over_se_quantiles"],
+                               row["ATE"]["score_over_se_quantiles"]):
+                    fields(series, "mean reduction" + ("" if cell in ("W", "SW") else " mechanism"))
+                    for values in series.values():
+                        vector(values, 5)
             require(exits == report["exits"] and converged == report["converged"]["count"],
                     "inconsistent exit strata")
 

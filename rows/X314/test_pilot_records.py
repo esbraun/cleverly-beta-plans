@@ -226,16 +226,28 @@ class Checks(unittest.TestCase):
         pooled = {k: synthetic_cell(k, "pooled", 6800) | {"bypasses": 40} for k in "DW"}
         ref["pilot"]["original_sha256"] = ops.digest(ops.encode(original))
         result.update(original=original, fresh=fresh, pooled=pooled, power=synthetic_power(original | fresh))
+        reading = dict(value=1, ci=[0, 1], direction=0, excludes_reference=False)
+        leg = dict(original=reading, fresh=reading, same_direction=False,
+                   fresh_exclusion_in_original_direction=False)
         result["diagnostics"] = {
-            f"{cell}/{target}/{group}": dict(flags=[], legs=dict(mean={}, median={}, coverage={}))
+            f"{cell}/{target}/{group}": dict(
+                flags=[], eligible=6400, plugin_lower=1, descriptive_checks={},
+                legs=dict.fromkeys(("mean", "median", "rms", "coverage"), leg))
             for cell in "DW" for target in ("EY1", "ATE") for group in ("all", "final_unlabelled")}
         result["exit_strata"] = {}
         for block in ("original", "fresh", "pooled"):
             by_cell = result["exit_strata"][block] = {}
             for cell, report in result[block].items():
-                item = dict(draws=report["draws"], exit_reason="done", converged=True)
+                scores = dict(mean=[0]*5, reduction=[0]*5)
+                if cell not in ("W", "SW"):
+                    scores["mechanism"] = [0]*5
+                item = dict(draws=report["draws"], exit_reason="done", converged=True,
+                            share=report["converged"], warned=report["warned"], warnings={},
+                            crossings=0, fallbacks=0, scores=scores, rounds_quantiles=[1]*5)
                 for target in ("EY1", "ATE"):
-                    item[target] = dict(coverage=report[target]["groups"]["all"]["coverage"])
+                    item[target] = dict(coverage=report[target]["groups"]["all"]["coverage"],
+                                        bias=0, sd=1, error_quantiles=[0]*5, se_quantiles=[1]*5,
+                                        width_quantiles=[1]*5, score_over_se_quantiles=scores)
                 by_cell[cell] = [item]
         files["pilot/summary.json"] = ops.encode(result)
         ops.verify(files, ref, "pilot", True, extension=True)
