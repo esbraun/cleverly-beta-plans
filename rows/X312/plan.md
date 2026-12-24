@@ -55,7 +55,7 @@ both. So these routes keep NumPy's cast, behind a check.
    column that breaks it. For covariates that is each such column.
 4. `decision=` is read by `numeric_column`, and a value other than 0 or 1 is refused by name. A missing
    mark is accepted on a unit's first row, which is always a decision visit (a mark computed from the
-   previous row is missing there), and refused on any other.
+   previous row is missing there) and on a visit dropped at a death, and refused on any other.
 
 All refusals are `DataError`, which is a `ValueError`, so a caller that catches `ValueError` still does.
 
