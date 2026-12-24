@@ -2,7 +2,7 @@
 
 usage: PYTHONPATH=<src of the build>:<checkout> python probe.py SLUG OUTDIR [N] [JOBS]
 Run it once with the src of b19edeba and once with the row's branch, then compare.py. The seeds are the study's own, so the two
-runs and the committed rows share their samples. `calls` counts fits that reach the clustered rule (head only).
+runs and the committed rows share their samples. PRIMARY_ONLY=1 leaves the property rows out.
 """
 import os, sys, inspect, importlib, time
 for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -23,7 +23,7 @@ if hasattr(runner, "draw_and_fit"):
     got = runner.draw_and_fit(replicates=min(size, record.replicates), n=record.n, n_jobs=jobs)
     rows = got if isinstance(got, pd.DataFrame) else getattr(got, "rows", got[0] if isinstance(got, tuple) else None)
     rows.to_parquet(out / f"{slug}-primary.parquet"); print("primary", len(rows), round(time.time() - begun), flush=True)
-if record.properties_module:
+if record.properties_module and "PRIMARY_ONLY" not in os.environ:
     module = importlib.import_module(record.properties_module)
     if "budget" in inspect.signature(module.generate_property_rows).parameters:
         rows = module.generate_property_rows(n_jobs=jobs, budget=size)
