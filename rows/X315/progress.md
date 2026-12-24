@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: waiting for independent review of plan rev 4 at dec0ec7405951e8653b6ec998251ad4c1d8f257c
-- Branches: Plans `codex/x315-rev4` @ dec0ec740595. Library `codex/x315-variance` @ 19982e5de59 and `codex/x315-impact` @ bad6035c4df remain unapproved historical implementations. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
+- State: Plan rev 4 repeat found a moderate-bias counterexample. Revising the method under hold.
+- Branches: Plans `codex/x315-rev4` @ dec0ec740595. Library `codex/x315-variance` @ 19982e5de59 and `codex/x315-impact` @ bad6035c4df are historical. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Outside reviewer to repeat the plan review and decide the hold. No run. Rebuild diagnostic only after clearance.
+- Next step: Add protection for heterogeneous residual scales, an exposed-population challenge and another fresh review. No run.
 
 ## Diagnostic and shared file log
 
