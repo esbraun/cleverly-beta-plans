@@ -67,3 +67,9 @@ roundoff. Verify the mapped equations there and just inside before
 discarding it for a later knot. Cover this example with a forced hybrid
 miss and assert the original score and near-edge carry. Preserve the
 final scaled, original and applicable Newton tolerances.
+
+## Response
+
+| Finding | Disposition |
+| --- | --- |
+| Major 1 | 5e1fefe7937 pins direct and forced recovery, scores and carry. 7cc6d29ab1d searches plateau entrances within roundoff, verifying mapped candidates including nearby interior steps with unchanged acceptance tolerances. Static checks only pending review and release. |
