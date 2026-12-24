@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: S2 fix, cleverly-tmle #1304 in CI on `codex/x323-cluster` @ 4388c36da84c. Opened cleverly-tmle #1304 at 4388c36da84c. Patch ID f86bce3c1c85 matches the reviewed diff. Docs impact and prose passed after X301. X237 shares results.py, trial merge clean.
-- Branches: Library `codex/x323-cluster` @ 4388c36da84c.
-- Open PRs: [cleverly-tmle #1304](https://github.com/esbraun/cleverly-tmle/pull/1304), mergeable at opening.
-- Running jobs: Head CI 51502880826, docs-impact 51502880967 and verification 51502880848. No VM or disk remains.
+- State: S2 fix, cleverly-tmle #1304 merged at ecf4ec94ed9e, main CI pending. Merged cleverly-tmle #1304 as ecf4ec94ed9e after 28 passing jobs and three conditional skips. All three workflows succeeded. Merged tree 45e228a58b94 and patch ID f86bce3c1c85 match the preflight. Main CI 51515207248 pending.
+- Branches: Library `codex/x323-cluster` @ 4388c36da84c merged via #1304 at ecf4ec94ed9e.
+- Open PRs: None for the library.
+- Running jobs: [Main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51515207248) on ecf4ec94ed9e. No study or cloud resources remain.
 - Open decisions: None.
-- Next step: Verify all head jobs, Red main issues and mergeability. Admin-merge #1304 as a merge commit, check main CI and archive.
+- Next step: Verify main run 51515207248, clear any failure, then close X323 with tools/plans.py and clean owned scratch.
 
 ## Log
 
@@ -24,3 +24,4 @@ One dated entry per step, newest last.
 - 2026-12-23: GCP docs build and 506 tests passed. Verified deletion of the VM and disk, estimated USD 0.0316. No studies. [Verification](verification.md) and [draft](pr-body.md) updated.
 - 2026-12-23: Incorporated X301 #1301 at b6a1b2308b7e. X323 head 4388c36da84c has an unchanged six-file patch. X237 #1303 edits support after the argument checks, with a clean trial merge.
 - 2026-12-23: Opened cleverly-tmle #1304 at 4388c36da84c. Patch ID f86bce3c1c85 matches the reviewed diff. Docs impact and prose passed after X301. X237 shares results.py, trial merge clean.
+- 2026-12-23: Merged cleverly-tmle #1304 as ecf4ec94ed9e after 28 passing jobs and three conditional skips. All three workflows succeeded. Merged tree 45e228a58b94 and patch ID f86bce3c1c85 match the preflight. Main CI 51515207248 pending.
