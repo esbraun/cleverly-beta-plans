@@ -82,3 +82,12 @@ for w,p,g,y in [([.5,.3,.2],[.4,.6,.25],[.55,.35,.45],[[.7,.5,.8],[.4,.2,.6]]),(
 [1.010018, 0.884197, 0.956069]
 [0.591122, 0.824557, 0.628981]
 ```
+
+## Remediation for rev 2
+
+| Finding | Decision | Sections changed | Resolution |
+| --- | --- | --- | --- |
+| 1 | Adopted | 3, 4, 6 | Merge old and new notes down to row records, override reconstructed reasons, broaden status-only wording and test consumers and copy semantics. |
+| 2 | Adopted | 5, Decision, controls and power | Scale the full covariance in the separate D control and check unit endpoints, correlation and interval shrinkage. |
+| 3 | Adopted | 5, Planning calculation | Correct the incremental miss bound at the 2,286 cutoff. The budget stands. |
+| 4 | Adopted | 7 | Explain the above-floor warning and switch behavior in the inference user guide. |
