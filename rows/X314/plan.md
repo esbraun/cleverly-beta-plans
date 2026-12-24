@@ -1,5 +1,5 @@
 # X314. Repair DR-TMLE treatment targeting and assess sparse arm support
-Rev 8, 2026-12-24
+Rev 9, 2026-12-24
 
 ## 0. Sources read
 
@@ -92,8 +92,8 @@ At the scale law's expected frequencies there are 36.4 low and 2,160 high treate
 Use library `066b8519f64` for these anchors. Preserve the equations and allowed configurations. Check each required inner return on its own design before using it. Stage and roll back by dependency, retain the original error and last safe state, and withhold affected estimates and inference. Do not combine surviving draws to replace a failed estimate.
 
 - For [composite and randomized missing outcomes](missing-safety.md) check the actual product or separate treatment and observation equations. Preserve their distinct constraints, masks and offsets.
-- For [coupled outcome solves](legacy-safety.md) distinguish a failed intermediate from a visible diagnostic on a terminal single solve. Include incremental and projection callers and keep ordinary terminal eligibility rules. Never advertise a failed fold as successful on the strength of a pooled score.
-- For [AdaptiveIPTW](adaptive-safety.md) retain the original key dependencies. A failed update cannot feed the next regression or a targeted estimate. Only independently available outputs survive.
+- For [coupled outcome solves](legacy-safety.md) distinguish a failed intermediate from a visible diagnostic on a terminal single solve. Include incremental callers and check coupled log-ratio projections through the final coefficient and curve solves. Preserve ordinary terminal eligibility rules. Never advertise a failed fold as successful on the strength of a pooled score.
+- For [AdaptiveIPTW](adaptive-safety.md) retain the original key dependencies. A failed update cannot feed the next regression or a targeted estimate. Only independently available outputs survive. Stage retained learners and their counters so a rejected refit cannot leave a partial fold set.
 
 The complete-data free treatment rule applies only to the Q-guarded DR route. The additional safeguards are release requirements. They leave the frozen laws, settings and acceptance criteria unchanged.
 

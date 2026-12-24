@@ -32,3 +32,9 @@ Add a `keep_learners=True` failure after filing a fold and verify complete
 committed labels, no leaked rejected round, intact independent keys, and
 the same estimates with keeping off. Follow the serial and parallel store
 checks in `tests/unit/test_keep_learners.py:1–19,143–182`.
+
+## Response
+
+| Finding | Decision | Section in appendix rev 2 |
+| --- | --- | --- |
+| 1 (minor) | Adopted. Stage draw counters and fold filings together. Check rollback and keeping-off parity in serial and parallel. | [Per-key transaction](adaptive-safety.md#per-key-transaction) and [Verification and evidence](adaptive-safety.md#verification-and-evidence) |

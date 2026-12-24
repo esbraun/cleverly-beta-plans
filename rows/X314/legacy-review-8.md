@@ -60,3 +60,9 @@ leaving its finite beta and nonsingular Jacobian intact. For the final
 case wrap only the projection invoked by the coefficient reader.
 A separate single-solve diagnostic outside this path keeps its contract.
 The supported constant-basis example is in `tests/unit/test_effect_modification_exact.py:285–286`.
+
+## Response
+
+| Finding | Adopted | Section |
+| --- | --- | --- |
+| 1. Check the log-ratio coefficient solve through readout | Yes | [Coupled log-ratio coefficients](legacy-safety.md#coupled-log-ratio-coefficients) covers each returned verdict, the reporting Jacobian and curve solves, failure propagation and paired controls. |

@@ -1,5 +1,5 @@
 # X314 AdaptiveIPTW failure handling
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 Static audit under [§1](plan.md#1-decision-and-scope) at library
 `066b8519f64`. Line numbers refer to `src/cleverly/estimators/iptw.py`
@@ -54,6 +54,14 @@ fallback nor eventual apparent success.
   diagnostic only. Never translate configuration or data refusals into
   solver failures. Keep genuine outer caps after successful inner solves
   and their existing warning and reporting.
+* With `keep_learners=True`, stage each reduced fit from before
+  `next_round(spec.name)` (1591–1617), including the entry fit. Commit
+  the draw's counter for this key and all new learner entries together
+  with the validated state. Include entries returned by parallel workers
+  (`../learners/_keeping.py:374–394,425–444,750–757`). On rejection discard
+  only that attempt's counter advance and filings. Preserve committed
+  rounds and independent keys. Identify rejected attempts separately in
+  diagnostics so the public learner store contains only complete fold sets.
 * Use the shared structured `targeting_unsafe` failure with “AdaptiveIPTW
   withheld affected results because a mechanism update failed a targeting
   safety check.” Warn on partial results and raise the structured exception
@@ -97,6 +105,11 @@ Retain successful clipped and touching controls and longhand curve checks in
 `tests/unit/test_adaptive_iptw_{exact,truncation}.py`. Inject zero-score
 failures, inconsistent flags, nonfinite steps, failed training carries
 and failed refits after a committed round. Spy on calls and snapshots.
+With `keep_learners=True`, reject a refit after one fold files, in serial
+and parallel (`tests/unit/test_keep_learners.py:1–19,143–182`). Check the
+draw counter, complete committed labels, no rejected round in the store
+and intact independent keys. Compare surviving one-step and independent
+estimates, availability and reasons with keeping disabled.
 Test both forms, multi-key partial loss, strata, composite and observation
 axes, estimated and declared mechanisms, weights, outer caps, range
 refusals, later draws, grid parity and all-failed exceptions. Keep successful
