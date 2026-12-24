@@ -1,7 +1,7 @@
 ---
 order: 121
 title: Collaborative covariate searches (C-TMLE, survival C-TMLE) at wide p (scaling review 2026-12-03)
-status: priority (Eric 2026-12-03; rank in "Scaling at wide p"); plan phase: `rows/X140/plan.md` rev 1 (memory of point C-TMLE searches, time of the survival search, same results) in plan review
+status: priority (Eric 2026-12-03; rank in "Scaling at wide p"); plan phase: `rows/X140/plan.md` rev 2 (memory of point C-TMLE searches, time of the survival search, same results) in plan review
 owner: X140 plan thread
 next: plan review, then the implementation phase
 scaling: S7 | X140 Collaborative covariate searches | greedy C-TMLE p(p+1)/2 fits per branch and unbounded cache; SurvivalCTMLE 2p^2 solves | mostly guards and memory; the search is the analysis
