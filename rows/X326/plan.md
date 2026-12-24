@@ -1,6 +1,6 @@
 # X326 plan: which levels the plain omitted-variable limits may claim
 
-Rev 3, 2026-12-24
+Rev 4, 2026-12-24
 
 "Plain" means a bound that `bound_features` gives no feature, such as the complete-data ATE. Code is cited at cleverly-tmle
 `856bc1a3`, the reviewed head of X321's branch `claude/project-thread-h6frex`, because this row is implemented after X321 merges.
@@ -104,7 +104,7 @@ With several splits the reported end is a median over splits, not psi_hat -/+ b_
 Two harnesses also read the *inner* side of an end, for a two-sided interval about it. There the other distance of each part applies, with the same c and r:
 
     q_in = b_hat (1 - exp(-z S se(phi_b) / b_hat)),
-    lower end, upper limit: half-width sqrt(max(0, d_U^2 + q_in^2 - 2 r d_U q_in)),    upper end, lower limit: the same with d_L.
+    lower end, upper limit: half-width sqrt(max(0, d_U^2 + q_in^2 - 2 r d_U q_in)) + m,    upper end, lower limit: the same with d_L.
 
 This is MOVER for the sum of two correlated estimates, each with its own asymmetric interval. Three facts carry it:
 
@@ -260,17 +260,18 @@ These predictions rest on 450 to 750 draws a fit. Before the declaration a pilot
 fit that holds the joint probability down gets more, up to 100,000. A claim is cut only when the pilot puts the *true* coverage of a parametric cell outside the band, by a 99% interval of the predicted coverage that lies wholly below .925 at .95 or below .958 at .975. If neither 100,000 draws nor that
 interval settles a cell, the pilot is extended first. What a cut does, cells and caps together:
 
-- a cross-fitted fit at n = 2,000: the covariates of the two cross-fitted rows are halved, and if that is not enough their strength cap is lowered to a strength that was piloted;
+- a cross-fitted fit at n = 2,000: the covariates of the two cross-fitted rows are halved to 5 at 2,000 and 10 at 8,000 (cap .0125), and if that is not enough their strength cap is lowered to a strength that was piloted;
 - the in-sample fit at 2,000: the same for its row;
-- a "large" fit: the cap on p^2/n of its row is halved, and the fit at n = 2,000 moves with it.
+- a "large" fit: 14 covariates at 8,000 and 7 at 2,000, and the cap of its row is .0245, the largest value of its cells.
 
-An adaptive cell cuts nothing. If the pilot predicts a shortfall there, another learner is chosen before the declaration, on its nuisance errors alone. If the shortfall remains, the diagnosis below runs on the pilot's draws. An estimator defect stops the study. Otherwise the fit is declared as published diagnostics with no gate, and the row's sentence says so.
+An adaptive cell cuts nothing. If the pilot predicts a shortfall there, by the same 99% interval below .925 or .958, another learner is chosen before the declaration, on its nuisance errors alone. If the shortfall remains, the diagnosis below runs on the pilot's draws and reads the same interval, not the study's band.
+A shortfall there too is an estimator defect and stops the study. Otherwise the cell stays gated, as `guide/studies.md` "Sizing" asks: the design review approves its diagnosis and its owner, and the declaration gives the joint probability with and without such cells. The one without must be at least .90.
 The pilot shares no draw with the study, so this choice does not bias a gate. Never widen a band.
 
 **Red cells, declared now.** Diagnose each red cell first, by its bias in standard errors, its SE ratio and, on the adaptive arm, the nuisance errors. A red `default_level_coverage` cell of a parametric fit removes .95, and a red `upper_level_coverage` cell removes .975, from
 the row the fit licenses. Rows are not split by estimand after the draws are seen. A red cell of a "large" fit removes its level from that outcome's and scheme's row. A lower cap on p^2/n may be tried only in a fresh declaration.
 A red adaptive cell is a defect suspect, and its diagnosis is declared now: every draw of that fit is refitted with the correctly specified parametric nuisances of the adaptive law (sin(1.5 W1), cos(1.5 W1) and W2 as columns, no penalty), under the same folds and gates. If the cell is red there too,
-the estimator is at fault and that outcome's cross-fitted row loses the level. If it is green, the learner missed: the cell is published red, the row stays, and its sentence and `limits` give the measured shortfall beside the nuisance errors. No learner is swapped after the draws are seen. A red control or paired check is a
+the estimator is at fault and that outcome's cross-fitted row loses the level. If it is green, the learner missed: the cell is published red with a row in the roadmap's Red-cell owners table, the row of the registry stays, and its sentence and `limits` give the measured shortfall beside the nuisance errors. No learner is swapped after the draws are seen. A red control or paired check is a
 harness defect. No reading of a red restores a license.
 
 **Cost.** A draw costs about .5 s for a parametric fit at n = 2,000, 1.3 s at 8,000 and 3.7 s for an adaptive fit: about 90 CPU-hours, plus 15 each for the pilot and the primary phase, or 10 hours of wall time. Three 4-core cloud runners, split by fit. Each smokes its rate first.
@@ -283,9 +284,9 @@ the committed rows. If the cells' recorded configurations do not cover the row, 
 
 ### Registered studies that Part A moves
 
-`learned-rule-ovb-limits` and X321's `ovb-limit-default-level` read range-logit limits through the shipped rule, on common outcomes with hundreds of events in each arm. In the pilot the shipped and the repaired limit differ in coverage by at most .015 at multiplier .274 and by up to .10 at .707, which the learned-rule study also runs. By default both stand, each with a `recorded-before.md` row. A paired probe
+`learned-rule-ovb-limits` and X321's `ovb-limit-default-level` read range-logit limits through the shipped rule, on common outcomes with hundreds of events in each arm. In the parametric fits of the pilot the shipped and the repaired limit differ in coverage by at most .015 at multiplier .274, the largest strength at which either study gates a coverage. By default both stand, each with a `recorded-before.md` row. A paired probe
 decides: refit 1,000 committed draws of each range-logit cell, read both rules, and add the paired change in coverage to the committed coverage. The coverage is the one that the study gates: two-sided for the learned-rule study and for study D's primary phase, one-sided for study D's families. The 99% interval of the sum uses both variances, that of the committed coverage at its size and that of the paired change at the probe's.
-If it lies inside the study's band for every cell, the study stands. If it crosses an edge, the probe takes more committed draws, up to all of them. A cell whose interval still leaves the band has its fit rerun under a fresh declaration in this row.
+If it lies inside the study's band for every cell, the study stands. If it crosses an edge, the probe takes more committed draws, up to all of them. With all of them, the repaired coverage is read by the study's own gate. A cell whose interval still leaves the band has its fit rerun under a fresh declaration in this row.
 
 `ovb-limit-coverage` stands with no probe: its gated statistic, the end plus or minus 1.96 SE, does not move. Its harness changes (section 3, item 4), and a replay of 20 draws a cell must return the committed rows.
 
