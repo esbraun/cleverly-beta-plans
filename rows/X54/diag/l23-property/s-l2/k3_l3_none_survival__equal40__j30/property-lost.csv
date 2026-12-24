@@ -1,0 +1,25 @@
+fit,design,sizes,clusters,replicate,error,estimand
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs always @ t=1],ate_regimen[middle vs always @ t=1]
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs always @ t=2],ate_regimen[middle vs always @ t=2]
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs always @ t=3],ate_regimen[middle vs always @ t=3]
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs never @ t=1],ate_regimen[middle vs never @ t=1]
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs never @ t=2],ate_regimen[middle vs never @ t=2]
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs never @ t=3],ate_regimen[middle vs never @ t=3]
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report risk_regimen[middle @ t=1],risk_regimen[middle @ t=1]
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report risk_regimen[middle @ t=2],risk_regimen[middle @ t=2]
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report risk_regimen[middle @ t=3],risk_regimen[middle @ t=3]
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs always @ t=1],ate_regimen[middle vs always @ t=1]
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs always @ t=2],ate_regimen[middle vs always @ t=2]
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs always @ t=3],ate_regimen[middle vs always @ t=3]
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs never @ t=1],ate_regimen[middle vs never @ t=1]
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs never @ t=2],ate_regimen[middle vs never @ t=2]
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report ate_regimen[middle vs never @ t=3],ate_regimen[middle vs never @ t=3]
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report risk_regimen[middle @ t=1],risk_regimen[middle @ t=1]
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report risk_regimen[middle @ t=2],risk_regimen[middle @ t=2]
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,846,NotReported: the fit did not report risk_regimen[middle @ t=3],risk_regimen[middle @ t=3]
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,3968,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,3968,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,4163,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,4163,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_known,k3_l3_none_survival,equal40,30,5049,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
+ltmle_cross_fitted_estimated,k3_l3_none_survival,equal40,30,5049,QuasiBinomialConvergenceError: quasibinomial IRLS did not converge,
