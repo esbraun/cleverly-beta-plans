@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Study design after clean [implementation review](implementation-review-2.md) on `codex/x314-sparse` @ db64d09b1447
+status: Pilot design awaiting review on `codex/x314-sparse` @ 970ca1e5a8fa
 owner: Codex X314
-next: Build the fresh pilot declaration, checks and mechanical GCP brief. Obtain independent design review before running.
+next: Review the smoke and pilot declaration independently before any test that samples data or runs a fit.
 ---
 
 ## Log
@@ -33,3 +33,4 @@ next: Build the fresh pilot declaration, checks and mechanical GCP brief. Obtain
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X319 (`claude/project-thread-95tudv` @ 7afc3a49d78) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
+- 2026-12-24: Declared ten smoke and pilot settings on `codex/x314-sparse` @ 970ca1e5a8fa. Static checks only. See [mechanical brief](pilot-brief.md).

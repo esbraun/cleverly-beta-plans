@@ -4,6 +4,8 @@ PRIORITY: fix study
 
 This brief covers only the two development streams in [the reviewed plan](plan.md), section 5. A separate run-only agent executes it after a clean design review. The assignment must pin **both** the reviewed library commit on `codex/x314-sparse` and the merged plans commit containing this brief. Never run a moving tip. The same pinned library and locked packages apply throughout. There is no registration run here.
 
+Library declaration: `codex/x314-sparse` @ 970ca1e5a8faba99cc49ff6b897a9ca97e042c82. No run until the review clears this exact tree.
+
 ## Placement and limits
 
 GCP only by operator instruction. One Spot VM, index 1 of 1, eight single-threaded workers. The historical estimate of 4.2 CPU seconds per fit at n = 8,000 gives about 40 minutes at eight workers for 4,000 pilot draws plus bypasses. Allow for setup, smoke, 10,000 bootstrap resamples per comparison, snapshots, upload and deletion. Reserve two hours, USD 0.26 maximum launcher estimate before storage and transfer. Time the actual smoke and pilot. If the forecast outgrows the reservation, checkpoint before expiry and report.
