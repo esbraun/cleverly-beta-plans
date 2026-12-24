@@ -6,7 +6,7 @@ Fix · priority proposed as S1, the level of X231 and X318 · found by the X318 
 
 A probe of `TMLE(effect_modification=EffectModification(Linear(["V"]), Modifiers(["V"]), "difference"))`, in sample with
 GLM nuisances, at cleverly-tmle `908fdb1e`. n = 2,000, `V = 1` in 12 random rows, treatment randomized, 1,998
-fits an arm ([script](../X318/pilot/projection.py); the unclustered arm drops `id=`). Every estimate had status
+fits an arm ([script](pilot/x318_projection.py); the unclustered arm drops `id=`). Every estimate had status
 `influence_curve`.
 
 | fit | estimate | coverage | root-mean-square SE over SD |
@@ -25,7 +25,7 @@ reference. They were not probed. Neither was a law other than this one.
 
 Confirm the finding on a second law and at other counts of rare rows. Probe the two estimators above. Then
 derive the leverage of a projection coefficient, and reuse the per-estimate clustered df of
-[X318](../X318/scope.md) if its study passes.
+X318, whose study passed (cleverly-tmle #1300).
 
 ## Acceptance criteria
 

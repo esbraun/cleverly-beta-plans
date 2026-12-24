@@ -12,7 +12,7 @@ Evidence: [scope.md](scope.md) and [pilot/results.md](pilot/results.md).
 
 | source | what it gives |
 | --- | --- |
-| [X318 plan](../X318/plan.md), section 2, and `C:1997` | the closed form of the design df from unit shares, and the rule that reads it |
+| X318 (closed): cleverly-tmle `docs/technical-reference/structural-dynamic-effects.md`, "Clusters", and `C:1997` | the closed form of the design df from unit shares, and the rule that reads it |
 | `docs/technical-reference/structural-dynamic-effects.md`, "The leverage correction" (X231), and `src/cleverly/longitudinal/_structural_leverage.py` | the corrected curve `(I - M_i)^(-1/2) IC_i`, its derivation, and where it is only approximate |
 | `docs/technical-reference/inference.md`, "Arm leverage correction" (X151-F5) | the arm factor, the count floors 20, 24 and 160, and their selection |
 | `861e276f:rows/X151/sources-1.md`, line 13 (Imbens and Kolesár 2012, NBER 18478, read first-hand 2026-12-07) | a Bell-McCaffrey df matches two moments of a bias-corrected clustered variance under a working covariance |
