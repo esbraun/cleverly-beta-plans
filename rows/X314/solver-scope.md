@@ -9,7 +9,16 @@ Review and push this correction separately. No launch or library merge under hol
 ## Endpoint and decision
 
 1. In `fluctuation/mechanism.py:461–493,723–810` keep the unconstrained solve
-   and the fast return of the entire plain record, including carries, untouched.
+   and carries untouched. Preserve an already current finite plain objective.
+   Before aggregation in the reduction paths, fill a missing or NaN plain
+   likelihood on a valid early return (empty or numerically zero design or zero
+   total weight, `fluctuation/iterative.py:1455–1466`). Evaluate the guarded
+   Bernoulli objective on the returned vector and actual rows with the solve
+   weights, zero for a zero-mass component. Apply separately to every arm,
+   the binary case and the observation mechanism. Never treat a missing value
+   as a zero by truthiness. Preserve all other fields. Require valid endpoints
+   and weights and reject nonfinite objectives outside those early returns.
+   Keep this repair local to the reduction solvers.
    On **both** clipped returns (warm root including zero columns, hybrid including
    failure), set loglik to the weighted sum of Bernoulli log probabilities of
    the actual response at the returned vector. Use original solve weights, no
@@ -63,7 +72,7 @@ Review and push this correction separately. No launch or library merge under hol
 Use the [two-row witness and diagnosis](bound-analysis.md) and an independent
 direct weighted endpoint calculation on every round, with a deterministic
 two-round fixture where only the objective changes the stall decision. Pin
-free-mechanism bit identity, warm and hybrid success and failure, carry-only
+already current free-mechanism bit identity, warm and hybrid success and failure, carry-only
 contact, zero weights, near-one observation, asymmetric arms, post-shrink and
 linear objectives, both orders, each guard, and the final trace against returned
 arrays. Preserve the rising interior fixtures in
@@ -73,6 +82,12 @@ endpoint assertions and a falling clipped witness. Review shared test changes.
 Include pooled and foldwise, bivariate, strata, projection, composite and MAR,
 weighted, cluster, repeated and evaluation fits where admitted. Verify no
 companion enters the solve. Exercise replay, bands and refits.
+
+Pin the zero-design, two-unit-weight example with responses (0,1) and
+probabilities (.5,.5) to twice log(.5), alongside a zero-weight case returning
+zero. Include mixed zero and nonzero arms and an observation example. Check
+every aggregate and stopping comparison independently. Include previously
+nonfinite comparisons in the changed-path audit below.
 
 A free mechanism alone cannot ensure unchanged stopping. Require identical
 updates through first differing exit, and identical results where all decisions

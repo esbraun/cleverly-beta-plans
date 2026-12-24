@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review of plan rev 3 at `codex/x314-plan-three` @ 189005790790.
+status: waiting for independent review of plan rev 4 at `codex/x314-extension-read` @ 0f799471d689.
 hold: no registered run until the plan is amended and reviewed again, see [the review](independent-plan-review.md)
 owner: Codex X314
 next: Repeat [outside review](independent-plan-review.md) on [plan](plan.md), [solver scope](solver-scope.md), [bound analysis](bound-analysis.md) and [boundary design](boundary-design.md). Keep hold until reviewer clearance.
@@ -42,3 +42,4 @@ next: Repeat [outside review](independent-plan-review.md) on [plan](plan.md), [s
 - 2026-12-24: [Independent review of plan rev 2](independent-plan-review.md) found a blocker: on law S the default propensity bound causes much of the shortfall. The running extension may finish and be read. On [hold](../../guide/process.md#holds) otherwise.
 - 2026-12-24: Hold acknowledged at 404f2aaeeedf. X314 owns diagnosis and fixes. The forecast on `codex/x314-predictive` @ fc4b3f216c0 is suspended. 8,410 extension draws on `codex/x314-extend-ckpt` @ 590d10f3f5d7.
 - 2026-12-24: Rev 3 responds to all six findings at 189005790790. Endpoint objective repair first. Keep warning identity on the same solver and disclose solver-induced movements separately. Waiting for outside review.
+- 2026-12-24: Rev 4 addresses the [early return and L findings](plan-review-3.md) at 0f799471d689. [Extension](extension-results.md) verified on `codex/x314-extend-ckpt` @ a153ba6c72fd, 12,808 files. VM and disk absent. Estimated USD 0.2398. Operator cleanup denied. Hold remains.
