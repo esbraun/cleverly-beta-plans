@@ -5,7 +5,7 @@ Follow-up to X151-F18 · S3 · method and study · intervals run slightly too wi
 ## Evidence
 
 The committed draws and the re-run draws at cleverly-tmle `4940e26b`, joined replicate by replicate
-(`../X151/fixes/regen/registration/paired_se.py`). Every point estimate is identical, so only the
+(`probes/paired_se.py`). Every point estimate is identical, so only the
 variance moved.
 
 | study, cell | paired SE ratio, new over old | SE/SD before | after | coverage after |
@@ -31,7 +31,7 @@ variance moved.
   over-width there is not ours, and the extra 2% crosses the bar (upper end 1.200 to 1.203 against
   1.2).
 - The calibration is the cause. On 40 refitted draws of each study
-  (`../X151/fixes/regen/registration/isolate_*.py`) the fit with the calibration off returns the
+  (`probes/isolate_*.py`) the fit with the calibration off returns the
   old standard error to 0.1%, and with it on the new one exactly.
 - The excess shrinks with n. At n = 4,000, with 5,000 fresh draws under the study's own red-cell
   policy, the two `binary_unbalanced` ATC bounds read 1.017 and 1.016 and pass (cleverly-tmle

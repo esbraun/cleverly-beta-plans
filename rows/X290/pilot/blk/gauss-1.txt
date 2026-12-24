@@ -1,4 +1,0 @@
-gauss (1.0, 0.1) T=-1.229 se_ratio=0.975 df median 23 q95 45 accel +0.000 | wald 9376/10000=0.9376 low 0.0310 high 0.0314 | skewt 9534/10000=0.9534 low 0.0231 high 0.0235
-gauss (1.0, 4.9) T=-0.813 se_ratio=0.981 df median 24 q95 47 accel -0.001 | wald 9438/10000=0.9438 low 0.0288 high 0.0274 | skewt 9569/10000=0.9569 low 0.0215 high 0.0216
-gauss (0.5, 0.25) T=-1.168 se_ratio=0.982 df median 28 q95 53 accel +0.000 | wald 9416/10000=0.9416 low 0.0289 high 0.0295 | skewt 9537/10000=0.9537 low 0.0228 high 0.0235
-gauss (0.5, 4.75) T=-0.672 se_ratio=0.982 df median 29 q95 57 accel -0.001 | wald 9459/10000=0.9459 low 0.0274 high 0.0267 | skewt 9564/10000=0.9564 low 0.0221 high 0.0215

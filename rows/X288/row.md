@@ -2,9 +2,9 @@
 order: 271
 priority: S1
 title: [Bind simultaneous support to the scored target set](scope.md)
-status: S1 EFA-105 library PR #1296 under CI
+status: S1 EFA-105 library #1296 CI remediation
 owner: Codex X288
-next: Check every head job and merge when green. Verify main and close X288.
+next: Regenerate schedules-and-intensity on GCP and verify all three fixes, then push together.
 ---
 
 ## Log
@@ -16,3 +16,5 @@ next: Check every head job and merge when green. Verify main and close X288.
 - 2026-12-23 Track X288 targeted validation and notebook execution. Library `codex/x288-family` @ 109c1d350d5.
 - 2026-12-23 Record X288 paired verification and repeat review. Library `codex/x288-family` @ 64f8af7b961.
 - 2026-12-23 Record X288 green targeted checks and library PR 1296. Library `codex/x288-family` @ 55c38b040a5.
+- 2026-12-23 Review X288 design width summary correction. Library `codex/x288-family` @ 55c38b040a5.
+- 2026-12-23 Track all X288 CI findings and recovery checks. Library `codex/x288-family` @ 55c38b040a5.

@@ -60,8 +60,7 @@ adaptive_iptw_pairing-r3 while `~/x151-regen/ld3r.done` is absent. Then L-A1 run
 
 ## Expected relays
 
-The X151 thread may send fixes for tmle_mar_arm_indexed_cvtmle-r4's gate failure, or new rerun
-orders.
+None from X151: it closed on 2026-12-23.
 
 ## Decisions taken
 

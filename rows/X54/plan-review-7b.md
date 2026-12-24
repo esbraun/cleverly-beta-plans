@@ -175,7 +175,7 @@ The scratch scripts in `/tmp/x54-rev71-review` were deleted after this review. T
 - **#1236 ratios**: parsed from `time_fits_cache.txt`, giving `xfit 0.913 insample 0.954
   S-l2-weighted 0.926 factor 1.55*r 1.435`. Budgets for factors 1.3, 1.435 and 1.55: S-l2
   1491, 1646 and 1778; S-l3 2652, 2928 and 3162.
-- **Audit map**: `git log origin/main -- rows/X151/fixes/regen/screen/audit-map.md` →
+- **Audit map**: the last commit of `861e276f:rows/X151/fixes/regen/screen/audit-map.md` →
   `5835d960 2026-12-21 00:39`. Each M or C row's `scope.md` was grepped for `src/cleverly/…py`,
   giving X231 `longitudinal/structural.py`, X237 `_support.py`, X238 `_support_rows.py` and X290
   `estimators/dose_response.py`; the others name no file. A grep of

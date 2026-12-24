@@ -1,0 +1,82 @@
+== site: 20000 kept of 20000 attempts (lost 0.0000), declared 80000
+site       ate  shipped   cov 0.9623 SE/SD 0.988 below 0.9791 (0.256 of fits) above 0.9822 (0.154 of fits) jump 1.069 labels 0.256 wrong 0 outranked 0.000 | {}
+site       att  shipped   cov 0.9459 SE/SD 0.976 below 0.9775 (0.258 of fits) above 0.9705 (0.176 of fits) jump 1.095 labels 0.258 wrong 0 outranked 0.000 | {}
+site       ey1  shipped   cov 0.9538 SE/SD 0.980 below 0.9908 (0.142 of fits) above 0.9909 (0.099 of fits) jump 1.113 labels 0.142 wrong 0 outranked 0.000 | {}
+site       ey0  shipped   cov 0.9532 SE/SD 0.981 below 0.9949 (0.138 of fits) above 0.9863 (0.095 of fits) jump 1.103 labels 0.138 wrong 0 outranked 0.000 | {}
+site       ate  former    cov 0.9674 SE/SD 1.113 below 1.0000 (0.256 of fits) above 0.9748 (0.154 of fits) jump 6.416 | {'passes se_ratio': '6.6e-14', 'passes jump': '0.0e+00'}
+site       att  former    cov 0.9476 SE/SD 1.113 below 1.0000 (0.258 of fits) above 0.9597 (0.176 of fits) jump 6.484 | {'passes se_ratio': '3.1e-11', 'passes jump': '0.0e+00'}
+site       ey1  former    cov 0.9563 SE/SD 1.141 below 1.0000 (0.142 of fits) above 0.9833 (0.099 of fits) jump 6.526 | {'passes se_ratio': '3.0e-26', 'passes jump': '0.0e+00'}
+site       ey0  former    cov 0.9553 SE/SD 1.140 below 1.0000 (0.138 of fits) above 0.9784 (0.095 of fits) jump 6.558 | {'passes se_ratio': '2.4e-26', 'passes jump': '0.0e+00'}
+site       ate  plain     cov 0.9025 SE/SD 0.861 below 0.8640 (0.256 of fits) above 0.9084 (0.154 of fits) jump 1.000 | {'passes se_ratio': '0.0e+00', 'passes coverage_low': '5.7e-62'}
+site       att  plain     cov 0.8757 SE/SD 0.821 below 0.8630 (0.258 of fits) above 0.8815 (0.176 of fits) jump 1.000 | {'passes se_ratio': '0.0e+00', 'passes coverage_low': '4.9e-171'}
+site       ey1  plain     cov 0.9052 SE/SD 0.880 below 0.8761 (0.142 of fits) above 0.8939 (0.099 of fits) jump 1.000 | {'passes se_ratio': '0.0e+00', 'passes coverage_low': '8.8e-54'}
+site       ey0  plain     cov 0.9070 SE/SD 0.883 below 0.8701 (0.138 of fits) above 0.9040 (0.095 of fits) jump 1.000 | {'passes se_ratio': '0.0e+00', 'passes coverage_low': '1.2e-48'}
+site       att  reference cov 0.9127 SE/SD 0.976 below 0.9238 (0.258 of fits) above 0.9334 (0.176 of fits) jump 1.019 | {'passes coverage_low': '1.8e-33'}
+site       ate  arms      cov 0.9837 SE/SD 0.988 below 1.0000 (0.256 of fits) above 0.9994 (0.154 of fits) jump 1.177 | {'passes coverage_high': '2.7e-06'}
+site       att  arms      cov 0.9771 SE/SD 0.976 below 1.0000 (0.258 of fits) above 0.9983 (0.176 of fits) jump 1.164 | {}
+== siteu: 20000 kept of 20001 attempts (lost 0.0000), declared 80000
+siteu      ate  shipped   cov 0.9649 SE/SD 0.975 below 0.9736 (0.355 of fits) above 0.9745 (0.192 of fits) jump 1.066 labels 0.366 wrong 0 outranked 0.002 | {}
+siteu      att  shipped   cov 0.9451 SE/SD 0.965 below 0.9518 (0.336 of fits) above 0.9663 (0.205 of fits) jump 1.112 labels 0.346 wrong 0 outranked 0.027 | {'coverage_low': 2e-05, 'se_ratio': np.float64(9e-05), 'below': 2e-05}
+siteu      ey1  shipped   cov 0.9624 SE/SD 0.971 below 0.9926 (0.196 of fits) above 0.9877 (0.130 of fits) jump 1.135 labels 0.204 wrong 0 outranked 0.016 | {}
+siteu      ey0  shipped   cov 0.9603 SE/SD 0.967 below 0.9925 (0.199 of fits) above 0.9845 (0.129 of fits) jump 1.126 labels 0.207 wrong 0 outranked 0.017 | {}
+siteu      ate  former    cov 0.9789 SE/SD 1.122 below 1.0000 (0.355 of fits) above 0.9773 (0.192 of fits) jump 6.125 | {'passes se_ratio': '3.5e-19', 'passes jump': '0.0e+00'}
+siteu      att  former    cov 0.9637 SE/SD 1.112 below 1.0000 (0.336 of fits) above 0.9587 (0.205 of fits) jump 6.236 | {'passes se_ratio': '8.9e-11', 'passes jump': '0.0e+00'}
+siteu      ey1  former    cov 0.9644 SE/SD 1.145 below 1.0000 (0.196 of fits) above 0.9776 (0.130 of fits) jump 6.267 | {'passes se_ratio': '1.5e-30', 'passes jump': '0.0e+00'}
+siteu      ey0  former    cov 0.9625 SE/SD 1.141 below 1.0000 (0.199 of fits) above 0.9775 (0.129 of fits) jump 6.281 | {'passes se_ratio': '4.5e-30', 'passes jump': '0.0e+00'}
+siteu      ate  plain     cov 0.8996 SE/SD 0.835 below 0.8539 (0.355 of fits) above 0.9095 (0.192 of fits) jump 0.997 | {'passes se_ratio': '0.0e+00', 'passes coverage_low': '1.1e-71'}
+siteu      att  plain     cov 0.8787 SE/SD 0.810 below 0.8511 (0.336 of fits) above 0.8847 (0.205 of fits) jump 0.999 | {'passes se_ratio': '0.0e+00', 'passes coverage_low': '1.1e-156'}
+siteu      ey1  plain     cov 0.8970 SE/SD 0.850 below 0.8341 (0.196 of fits) above 0.8912 (0.130 of fits) jump 0.999 | {'passes se_ratio': '0.0e+00', 'passes coverage_low': '9.8e-81'}
+siteu      ey0  plain     cov 0.8943 SE/SD 0.845 below 0.8407 (0.199 of fits) above 0.8932 (0.129 of fits) jump 0.999 | {'passes se_ratio': '0.0e+00', 'passes coverage_low': '8.2e-91'}
+siteu      att  reference cov 0.9161 SE/SD 0.965 below 0.9048 (0.336 of fits) above 0.9323 (0.205 of fits) jump 1.023 | {'passes coverage_low': '7.8e-26'}
+siteu      ey1  reference cov 0.9307 SE/SD 0.971 below 0.9160 (0.196 of fits) above 0.9414 (0.130 of fits) jump 1.038 | {'passes coverage_low': '3.7e-04'}
+siteu      att  matched   cov 0.9307 SE/SD 0.965 below 0.9182 (0.336 of fits) above 0.9575 (0.205 of fits) jump 1.004 | {'passes coverage_low': '4.0e-04'}
+siteu      ate  arms      cov 0.9905 SE/SD 0.975 below 1.0000 (0.355 of fits) above 0.9984 (0.192 of fits) jump 1.167 | {'passes coverage_high': '6.6e-33'}
+siteu      att  arms      cov 0.9851 SE/SD 0.965 below 1.0000 (0.336 of fits) above 0.9985 (0.205 of fits) jump 1.136 | {'passes coverage_high': '1.1e-09'}
+siteu      ate  half      cov 0.9834 SE/SD 0.975 below 0.9917 (0.355 of fits) above 0.9911 (0.192 of fits) jump 1.130 | {'passes coverage_high': '6.8e-06'}
+== site24: 20000 kept of 20138 attempts (lost 0.0069), declared 80000
+site24     ate  shipped   cov 0.9686 SE/SD 1.041 below 0.9741 (0.338 of fits) above 0.9788 (0.170 of fits) jump 1.075 labels 0.338 wrong 0 outranked 0.059 | {'coverage_high': 0.00162, 'se_ratio': np.float64(0.00093)}
+site24     att  shipped   cov 0.9512 SE/SD 1.028 below 0.9348 (0.357 of fits) above 0.9685 (0.173 of fits) jump 1.065 labels 0.357 wrong 0 outranked 0.357 | {'se_ratio': np.float64(0.00011), 'below': 0.889}
+site24     ey1  shipped   cov 0.9621 SE/SD 1.022 below 0.9723 (0.190 of fits) above 0.9750 (0.116 of fits) jump 1.111 labels 0.190 wrong 0 outranked 0.190 | {}
+site24     ey0  shipped   cov 0.9607 SE/SD 1.018 below 0.9747 (0.192 of fits) above 0.9728 (0.116 of fits) jump 1.092 labels 0.192 wrong 0 outranked 0.192 | {}
+site24     ate  former    cov 0.9826 SE/SD 1.197 below 1.0000 (0.338 of fits) above 0.9847 (0.170 of fits) jump 5.694 | {'passes se_ratio': '3.0e-73', 'passes jump': '0.0e+00'}
+site24     att  former    cov 0.9811 SE/SD 1.183 below 1.0000 (0.357 of fits) above 0.9789 (0.173 of fits) jump 5.658 | {'passes se_ratio': '5.5e-46', 'passes jump': '0.0e+00'}
+site24     ey1  former    cov 0.9750 SE/SD 1.232 below 1.0000 (0.190 of fits) above 0.9827 (0.116 of fits) jump 5.742 | {'passes se_ratio': '1.1e-115', 'passes jump': '0.0e+00'}
+site24     ey0  former    cov 0.9736 SE/SD 1.229 below 1.0000 (0.192 of fits) above 0.9810 (0.116 of fits) jump 5.771 | {'passes se_ratio': '5.8e-115', 'passes jump': '0.0e+00'}
+site24     ate  plain     cov 0.9253 SE/SD 0.898 below 0.8805 (0.338 of fits) above 0.9392 (0.170 of fits) jump 1.000 | {}
+site24     att  plain     cov 0.9223 SE/SD 0.878 below 0.8848 (0.357 of fits) above 0.9303 (0.173 of fits) jump 1.000 | {}
+site24     ey1  plain     cov 0.9313 SE/SD 0.919 below 0.8795 (0.190 of fits) above 0.9232 (0.116 of fits) jump 1.000 | {}
+site24     ey0  plain     cov 0.9284 SE/SD 0.915 below 0.8708 (0.192 of fits) above 0.9227 (0.116 of fits) jump 1.000 | {}
+site24     ate  arms      cov 0.9863 SE/SD 1.041 below 1.0000 (0.338 of fits) above 0.9997 (0.170 of fits) jump 1.140 | {'passes coverage_high': '4.8e-52'}
+site24     att  arms      cov 0.9871 SE/SD 1.028 below 0.9999 (0.357 of fits) above 0.9991 (0.173 of fits) jump 1.130 | {'passes coverage_high': '2.0e-59'}
+site24     ate  half      cov 0.9860 SE/SD 1.041 below 0.9936 (0.338 of fits) above 0.9956 (0.170 of fits) jump 1.129 | {'passes coverage_high': '4.5e-49'}
+site24     ey1  whole     cov 0.9666 SE/SD 1.069 below 0.9852 (0.190 of fits) above 0.9806 (0.116 of fits) jump 1.116 | {}
+site24     ey0  whole     cov 0.9661 SE/SD 1.066 below 0.9891 (0.192 of fits) above 0.9814 (0.116 of fits) jump 1.106 | {}
+== within14: 20000 kept of 20000 attempts (lost 0.0000), declared 40000
+within14   ate  shipped   cov 0.9464 SE/SD 0.984 labels 0.033 wrong 0 outranked 0.000 | {'coverage_low': 2e-05}
+within14   att  shipped   cov 0.9524 SE/SD 1.003 labels 0.051 wrong 0 outranked 0.051 | {}
+within14   ey1  shipped   cov 0.9490 SE/SD 0.999 labels 0.018 wrong 0 outranked 0.018 | {}
+within14   ey0  shipped   cov 0.9542 SE/SD 1.012 labels 0.016 wrong 0 outranked 0.016 | {}
+== insample14: 20000 kept of 20000 attempts (lost 0.0000), declared 40000
+insample14 ate  shipped   cov 0.9517 SE/SD 1.005 labels 0.967 wrong 0 outranked 0.000 | {}
+insample14 att  shipped   cov 0.9538 SE/SD 1.008 labels 0.661 wrong 0 outranked 0.661 | {}
+insample14 ey1  shipped   cov 0.9527 SE/SD 1.013 labels 0.889 wrong 0 outranked 0.889 | {}
+insample14 ey0  shipped   cov 0.9485 SE/SD 1.002 labels 0.885 wrong 0 outranked 0.885 | {}
+== fold15: 20000 kept of 20000 attempts (lost 0.0000), declared 40000
+fold15     ate  shipped   cov 0.9515 SE/SD 1.007 labels 0.024 wrong 0 outranked 0.000 | {}
+fold15     ey1  shipped   cov 0.9477 SE/SD 1.001 labels 0.013 wrong 0 outranked 0.000 | {}
+fold15     ey0  shipped   cov 0.9473 SE/SD 1.002 labels 0.011 wrong 0 outranked 0.000 | {}
+== thin: 20000 kept of 20000 attempts (lost 0.0000), declared 40000
+thin       ate  shipped   cov 0.9545 SE/SD 1.022 labels 0.000 wrong 0 outranked 0.000 | {}
+thin       att  shipped   cov 0.9508 SE/SD 1.007 labels 0.000 wrong 0 outranked 0.000 | {}
+thin       ey1  shipped   cov 0.9536 SE/SD 1.023 labels 0.000 wrong 0 outranked 0.000 | {}
+thin       ey0  shipped   cov 0.9512 SE/SD 0.994 labels 0.000 wrong 0 outranked 0.000 | {}
+== weights: 20000 kept of 20129 attempts (lost 0.0064), declared 40000
+weights    ate  shipped   cov 0.9590 SE/SD 1.007 labels 0.043 wrong 0 outranked 0.022 | {}
+weights    att  shipped   cov 0.9615 SE/SD 1.023 labels 0.048 wrong 0 outranked 0.033 | {}
+weights    ey1  shipped   cov 0.9557 SE/SD 1.009 labels 0.022 wrong 0 outranked 0.018 | {}
+weights    ey0  shipped   cov 0.9588 SE/SD 1.014 labels 0.022 wrong 0 outranked 0.018 | {}
+
+misses without the expected red: 0.0028 (rule: at most 0.10)
+largest: [('site24', 'ate', 'coverage_high', 0.0016), ('site24', 'ate', 'se_ratio', np.float64(0.0009)), ('site24', 'att', 'se_ratio', np.float64(0.0001)), ('siteu', 'att', 'se_ratio', np.float64(0.0001)), ('within14', 'ate', 'coverage_low', 0.0), ('siteu', 'att', 'below', 0.0), ('siteu', 'att', 'coverage_low', 0.0), ('fold15', 'ey0', 'coverage_low', 0.0), ('site', 'att', 'coverage_low', 0.0), ('fold15', 'ey1', 'coverage_low', 0.0), ('siteu', 'ey0', 'se_ratio', np.float64(0.0)), ('site24', 'ey1', 'jump', np.float64(0.0))]
+expected red passes with probability [0.111]
+controls that pass their gate, summed: 7.77e-04 [('siteu', 'ey1', 'reference', 'coverage_low', 0.00036612855202858746), ('siteu', 'att', 'matched', 'coverage_low', 0.0004010255083548588)]
