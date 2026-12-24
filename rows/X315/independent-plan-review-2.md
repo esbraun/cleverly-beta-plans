@@ -106,3 +106,16 @@ The prototype is mine, so an implementation can differ in rounding and ties. Pur
 approximation: a mean fall need not move a bootstrap endpoint by the same amount. The shortfall on J=1 EY0 and
 J=3 EY0 is a factor of six or more, far beyond that. "Smoothed" cover is defined in the
 [first review](independent-plan-review.md).
+
+## Owner remediation in rev 7
+
+| Finding | Disposition | Change and reason |
+|---|---|---|
+| 1 blocker, insufficient yield | Adopted. Reopen the method and separate development feasibility from safety. | §3 replaces the estimated risk and subrun screens with one scale-range check while retaining the exposure floor, support and balance. §5 and [paired yield](yield-screen.md) require lower limits exceeding each actual hurdle before any safety pilot, plus arithmetic and adverse projections. Case-control first with a [class upper bound](yield-bound.md) even if P fails. All twelve or stop. No reduced claim without Eric. |
+| 2 minor, widening | Adopted | Report both directions, proportions and denominators in development and on law 24. |
+| 3 minor, complexity | Adopted | Remove the repeated variance tests. The remaining constrained projection has an explicit protection purpose. No production work on an immaterial sign or fraction changed alone. |
+
+The diagnostic asks whether a sufficient correction is even feasible
+under the protected class. It does not assume that the revised method
+gets there. No extrapolation from the old safety readings and no rerun
+authority. Keep the hold pending independent review.
