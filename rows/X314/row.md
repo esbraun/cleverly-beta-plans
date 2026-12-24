@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Extension running on `codex/x314-harness` @ e8935ffeb594. Sizing reviewed through `codex/x314-predictive` @ 0dafdaecabe.
+status: 12,800 extension draws running on `codex/x314-harness` @ e8935ffeb594. Smoke verified on `codex/x314-extend-ckpt` @ f5d768ff432b.
 owner: Codex X314
-next: Verify smoke and pilot checkpoints on `codex/x314-extend-ckpt`. Resolve the CLI test gap and check primary equivalence before sizing.
+next: Check rate and backups. Verify final receipt before interpretation or the [forecast](forecast-brief.md) on `codex/x314-predictive` @ fc4b3f216c0.
 ---
 
 ## Log
@@ -33,3 +33,4 @@ next: Verify smoke and pilot checkpoints on `codex/x314-extend-ckpt`. Resolve th
 - 2026-12-24: Sizing rev 2 answers [three minor findings](sizing-review.md). No changes to binding gates.
 - 2026-12-24: [Sizing repeat](sizing-review-2.md) cleared rev 2. Initial tests and tail calculations pushed through 3009995923e. Extension runner monitoring capacity.
 - 2026-12-24: One Spot VM confirmed at 14:50:40 UTC for x314-ext-a, USD 0.39 reservation. [Forecast review](projection-review.md) found one minor. [Next brief](forecast-brief.md) pending clearance.
+- 2026-12-24: Three extension tests passed. Six smoke files verified at f5d768ff432b. Pilot started 15:02:27 UTC. [Forecast code](projection-review-2.md) and [operator repeat](forecast-ops-review-2.md) resolved through fc4b3f216c0 and c56f1a14dd9e. Draft registered backup tooling through 57d7b9b602e3 awaits review.
