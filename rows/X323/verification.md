@@ -21,3 +21,20 @@ Library branch `codex/x323-cluster` @ fbced5a7923d, base f24f89524055 (X318 merg
 - The change rejects an invalid direct call. It introduces no estimator, support decision,
   interval or change to a registered study. No statistical study or regeneration applies.
 - Independent review repeated the mutation after the callback-order test was added. 73 of 83 cases failed with the check disabled. All 83 passed with it enabled.
+
+## GCP checks on fbced5a7923d
+
+After the capacity and budget checks, one Spot VM ran the locked Python 3.13 environment.
+The initial line-ending check fetched excluded data. Setup resumed from the pinned sparse
+checkout with line-ending validation scoped to src, docs and tests/unit. Neither check
+below had started. Both ran once, with final exit codes 0.
+
+- `uv run --no-sync nox -s docs` built the site under Sphinx -W.
+- `uv run --no-sync pytest -q -n 4` on the seven tests/unit modules test_cluster_population,
+  test_structural_deciding_clusters, test_derived_scale_and_bootstrap, test_bootstrap_intervals,
+  test_repeated_crossfit, test_refusal_codes and test_cluster_centring passed 506 tests
+  with 64 warnings in 31.39 seconds.
+
+The x323-docs-a VM ran from 03:19:57.926 to 03:34:32.850 UTC on December 24.
+Deletion was confirmed with no matching VM or attached disk left. The launcher rate
+of USD 0.13/hour gives USD 0.0316 for 874.924 seconds, not a billing statement.

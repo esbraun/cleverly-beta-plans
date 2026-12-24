@@ -20,3 +20,8 @@ Docs-waiver: docs/user-guide/results-assessment.md: This page covers fitted summ
 
 - [x] Targeted missing-code tests and mutation control
 - [x] Valid-call comparison against the base
+- [x] 83 focused regression cases and six targeted shared cases
+- [x] 506 tests passed across seven related modules on Python 3.13
+- [x] Targeted Ruff, mypy and inference prose checks
+- [x] `nox -s docs` with Sphinx warnings treated as errors
+- [x] `python -m tests.docs_impact --worktree` with this body
