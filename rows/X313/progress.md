@@ -46,14 +46,15 @@ Questions 2 and 3 are settled as recommended, unless Eric says otherwise.
 | `refuter-sampled` | no cell moves: stands |
 | `few-cluster-adaptive-learners` | reporting, no label moves: stands, probe dropped |
 
-**Revision X313 of `sparse-arm-support`** (plan 5.2). Declared ([sas/declaration.md](sas/declaration.md)), two design reviews passed. Eric said yes, `PENDING` is empty, and [sas/brief.md](sas/brief.md) pins `RUN` at `23796e78e4b`. The runner is requested.
-The two tests of the committed record in `test_sparse_arm_support.py` stay red until the rerun is registered.
+**Revision X313 of `sparse-arm-support`** (plan 5.2, [sas/declaration.md](sas/declaration.md)) is registered at cleverly-tmle `3bdec25cec2`. Every gate passes, so the 0.2.12 exception is closed. The carry proof holds on 39 cells and 798 refits with no difference.
+`outranked_below_floor` is 0, which answers finding 7 of the cross-review. The carried units ran on Python 3.13.18 and the refits on 3.13.14 (all libraries equal), which answers finding 9. The units are on plans branch `claude/x313-sas-out` @ `93a14ac6fc78`, which must stay: `provenance.json` cites it.
+Rule 4' files `M1_identity`, the mutation control, and gates nothing. The registration also fixed `without_count_floor`: since `726e3575ee8` the label reads the floor in `_arm_leverage`, so the control lifts it there too.
 
 `clustered-arm-reference` is registered at `23796e78e4b`: page, grid, roadmap owner `X313-one-cluster-arm`, support dispositions, screens and clause bindings.
 
 **Implementation reviews** (2026-12-24). A fresh Opus review at `b9ba557202e` (no blocker, 2 majors, both in the evidence text) and the cross-review [X313-verdict](../../external-review/codex-cross-review/X313-verdict.md) (majors 1 and 3) are fixed at `726e3575ee8`:
 a fold-evaluated PAF takes its own slope in each fold, and the sparse-arm label of a repeated fit reads every draw. The page and F44 (d) now state the short arm means at counts of 8 or more (0.936 to 0.940 on `site` and `siteu`) and the second law of the ATT shortfall.
-A re-review of that commit found no blocker and one latent case (a NaN gradient dropped its arm), fixed at `10f2349c477`. Still owed: finding 7 (`outranked` is 0 in the 11 clustered cells) when `sparse-arm-support` lands.
+A re-review of that commit found no blocker and one latent case (a NaN gradient dropped its arm), fixed at `10f2349c477`.
 
 **Release check of `few_cluster_point_estimands`** ([rerun-fcpe/forecast.py](rerun-fcpe/forecast.py)). 30 audit draws of each of the 143 draw keys that hold an over-wide red control, refitted at `726e3575ee8`. It passes: 97% of the over-wide cells clear. The reading is in `rerun-fcpe/hold.md`, and the brief is released.
 
@@ -64,4 +65,6 @@ A re-review of that commit found no blocker and one latent case (a NaN gradient 
 | `clustered-unequal-cvtmle` | all green. The covariate pair reads an SE ratio of 1.019 (1.048 before); its owner and its support limit are gone |
 | `few-cluster-fold-variance` | every cell passes from 4 training clusters and every control works. Three positive cells at 2 training clusters are red, as in the first registered run. One reads a short variance (`cluster_covariate__v2_j4`, estimated propensity), which the declared route calls a defect suspect: diagnosed as the error of a propensity fitted on 2 clusters (ratio 1.00 with the propensity known on the same draws), owner `X313-fitted-propensity-floor` |
 
-**Next step.** Take in the reruns of 5.2 and 5.3 as they land. Then the docs-impact pass, `nox -s docs`, the implementation review and the PR.
+**Main** was merged at `7d484b44515` (after #1303).
+
+**Next step.** Take in the reruns of 5.3 as they land: `clustered_site_composition` and `few_cluster_floor_stacked` (R1), `few_cluster_floor_tmle` (R2), `few_cluster_arm_means` (R3), `ltmle_few_cluster` (laptop). `few_cluster_point_estimands` has its own later PR. Then the docs-impact pass, `nox -s docs`, the implementation review and the PR.
