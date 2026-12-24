@@ -75,3 +75,17 @@ below follow from the assertions. No claim of runtime success or historical rete
    least one known unequal-share plan's cluster unit and count from grouped
    fixture masses. The general cluster tests in U/test_design_width_longitudinal.py
    cover the engine separately.
+
+## Remediation
+
+Library `b078f391ffa7d605a0bcc2f1682dc98267e94f1c` on `codex/x316-risks` changes
+only U/test_curve_levels_masks.py. Both findings await independent repeat review.
+
+| Finding | Library commit | Change and verification |
+| --- | --- | --- |
+| Major 1 | `b078f391ffa` | Compare exact multiplicities by plan, cause, fitted horizon, visit and unit before checking columns and units. Reconstruct both G18 follower sets and per-level minima, all three S3 masks and each competing arm after earlier causes leave. Pin relapse alone at four and both causes through three for the arm-zero death read. Negative controls delete one intervention level ratio and substitute the pooled death risk count for arm zero. |
+| Minor 2 | `b078f391ffa` | Require both arms at every visit of every fitted horizon, including their event ratios. Compute weighted Kish counts on the fixture followers and clustered counts after grouping their mass by ID. The first follower indicator separates the two-person clusters by arm at every prefix. Reconstruct effective minority counts using the uncensored saturated strata, where both weights and squared weights are constant. |
+
+Ruff check (one comparison reordered), Ruff format check and git diff --check passed.
+No Python, tests, fits, studies or dispatch. The controls are unexecuted. No change to
+the evidence, scope, support rules or launch gate.
