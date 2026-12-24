@@ -204,10 +204,11 @@ def power_fields(power, reports):
             expected[f"{law}/{target}/yield"] = {"yield": success}
             for subset in ("all", "final_unlabelled"):
                 expected[f"{law}/{target}/{subset}"] = calibration
-    for name in ("at_target", "plugin", "first_400_step"):
+    first = power["first_400_step"]
+    require(first is None or (type(first) is int and first in range(800, 20_001, 400)),
+            "invalid first_400_step")
+    for name in ("at_target", "plugin"):
         projection = power[name]
-        if name == "first_400_step" and projection is None:
-            continue
         fields(projection, "main_r cells calibration_lower joint_lower below_90 meets_target")
         fields(projection["cells"], " ".join(expected))
         for key, legs in expected.items():

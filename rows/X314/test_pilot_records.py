@@ -166,7 +166,12 @@ class Checks(unittest.TestCase):
             files[phase + "/summary.json"] = ops.encode(result)
         ops.verify(files, ref, "pilot", True)
         power = result["power"]
-        power["first_400_step"] = power["at_target"]
+        for step in range(800, 20_001, 400):
+            ops.power_fields(power | {"first_400_step": step}, summaries)
+        for bad_step in (power["at_target"], 400, 801, 20_400, 4400.0, True):
+            with self.assertRaisesRegex(ValueError, "invalid first_400_step"):
+                ops.power_fields(power | {"first_400_step": bad_step}, summaries)
+        power["first_400_step"] = 4400
         files["pilot/summary.json"] = ops.encode(result)
         ops.verify(files, ref, "pilot", True)
         for path in (
@@ -178,7 +183,7 @@ class Checks(unittest.TestCase):
             "summaries S16000 ATE median_below_band",
             "summaries SW EY1 groups all inference bootstrap median tau",
             "power plugin",
-            "power first_400_step cells L/ATE",
+            "power at_target cells L/ATE",
             "power at_target cells D/EY1/all legs coverage high",
             "power plugin cells Dnegative/ATE legs coverage maximum",
         ):
