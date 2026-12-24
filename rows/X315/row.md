@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: GCP x315-block-a launched for smoke at `codex/x315-variance` @ fb2d39d7d9ed. Development awaits smoke verification.
+status: Smoke passed. Development cleared on x315-block-a, `codex/x315-variance` @ fb2d39d7d9ed.
 owner: Codex X315
-next: Verify ten disjoint smoke draws and forecast remaining time and cost, then recheck both repos before development.
+next: Verify the 800 independent checkpoints, read both mechanism tests and all 12 guarded screens, and confirm VM cleanup.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: Verify ten disjoint smoke draws and forecast remaining time and cost, then
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X315 (`codex/x315-variance` @ 11729a2a8d0) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
 - 2026-12-24: X237 #1303 landed first. Synced `codex/x315-variance` @ fb2d39d7d9ed. Combined tier check passed. [Implementation](diagnostic-sync-review.md) and [design](diagnostic-design-sync.md) repeats cleared on `codex/x315-sync` @ f4b81b84abcc. All three VM slots remain occupied.
 - 2026-12-24: Launched x315-block-a through the shared launcher after slot check and preview, two hours at most ($0.26 estimated). [Brief](diagnostic-brief.md) at plans 4904d318f704. No production change.
+- 2026-12-24: Ten smoke draws and independent verification passed at `codex/x315-variance-ckpt` @ 155f9806a2a8 in 19 seconds. Development forecast 1,132 CPU seconds. Rechecked X321 order and both mains. Released development on the same VM.
