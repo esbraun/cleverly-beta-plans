@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Waiting for one GCP slot for archived qualification only. No new sampling.
-- Branches: `codex/x315-variance` @ 19982e5de59. `codex/x315-impact` @ bad6035c4df. Reviewed release a71ed5f1be8d, `codex/x315-applicability` @ 823dfa1b1d05. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
+- State: Waiting for shared capacity for archived qualification at `codex/x315-variance` @ 19982e5de59.
+- Branches: `codex/x315-variance` @ 19982e5de59. `codex/x315-impact` @ bad6035c4df. Plans release a71ed5f1be8d, source trace 92b744d7005c. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Check both repos, preview x315-qualify-a and release the archive job when capacity allows. Revisit X313 before new evidence.
+- Next step: Recheck both repos and preview x315-qualify-a. Integrate X326 before OVB evidence. No sampling.
 
 ## Diagnostic and shared file log
 
@@ -50,3 +50,18 @@
 - 2026-12-24: Runner checked plans 3ba111679d7b, library b10cc1be853 and X325 order, verified free capacity, previewed and launched x315-pilot-a with USD 0.26 reserved. [Additional adapters](impact-operator.md) on `codex/x315-impact` @ 1dae44c60b8, mechanics on `codex/x315-pilot-launch` @ 1ef1602a9e00.
 - 2026-12-24: [Full adapter inventory](impact-operator.md) at `codex/x315-pilot-smoke` @ 7515b14c7e4e. Began review of `codex/x315-impact` @ 33ff757d423, no advisory launch. GCP recovered a checkout transfer interruption on the same VM, verified pin and began tests.
 - 2026-12-24: [Runtime and Wald](impact-review1.md) and [primary and property](impact-review2.md) reviews at `codex/x315-impact-remediation` @ 16177ac58544 found an invalid historical dimension and failure-handling gaps. Corrected W1–W3 at 063eb3e8430, eight fixed tests passed. X317 #1309 goes first on support rows per #2379. No changes to pilot pin.
+
+## Pilot execution and precision planning
+
+- 2026-12-24: GCP focused suite passed in 389.92 seconds with 113 warnings and a clean checkout. Started smoke on `codex/x315-variance` @ c7f6f61e36b. P1 corrected at `codex/x315-impact` @ cafc0d32eab. No registration changes.
+- 2026-12-24: Authorized pilot after 18 smoke checks and fresh ownership verification. [Schedule stop](pilot-stop.md) after 14s with zero pilot files. Smoke on `codex/x315-pilot-ckpt` @ 04da85b0d689 and `codex/x315-pilot-draws` @ 12db1b92c691. VM estimate USD 0.0310. Advisory fixes through 1148fde3fe4.
+- 2026-12-24: [Amendment](seed-repair.md) on `codex/x315-seed-repair` @ 138f8bfdafff after schedule stop. Twenty fixed driver tests passed on 823ce50cbd3. [Third advisory review](impact-review3.md) requires additional failure accounting. Prior fixes through `codex/x315-impact` @ 1148fde3fe4.
+- 2026-12-24: [Allocator review](seed-review.md) found missing child states and forecast restoration checks. Both fixed. Twenty-two tests passed and independent [repeats](seed-repeat.md) cleared the [continuation](pilot-requeue.md) on `codex/x315-pilot-requeue` @ 17db35095566. Advisory repairs through 01e82ac28be.
+- 2026-12-24: [First](impact-design1.md) and [second](impact-design2.md) design reviews required failure and cost corrections. [Nested repeat](impact-repeat3.md) and [B1–B2](impact-design2-repeat.md) cleared. A1 and A3 repaired at e193409747d. [S6 forecast](projections.md) at `codex/x315-impact-design` @ 98f649a70c6d includes archive and summary.
+- 2026-12-24: [A1–A3](impact-design1-repeat.md) passed and [mechanical repeat](impact-brief-repeat.md) cleared [advisory brief](impact-brief.md) against b10cc1be853. [Risk analysis](residual-analysis.md) passed [review](residual-review.md) for mechanisms only. [Docs inventory](documentation-scope.md) on `codex/x315-impact-repeat` @ ca7248c407bc. No new runs.
+- 2026-12-24: Free slot verified with plans f34a4e2df718, library b10cc1be853. Launched x315-pilot-b after preview, up to USD 0.26. [Continuation brief](pilot-requeue.md) per #2483 restores checkpoint 04da85b0d689. No new smoke.
+- 2026-12-24: Verified exact smoke01 bytes, two payload hashes, source tree, versions and recomputation at `codex/x315-variance` @ f56f55498c6. No new smoke. After fetching plans 35ee4ef41973 and library b10cc1be853, cleared the corrected pilot only.
+- 2026-12-24: One collision repair on law 17 draw 165. Verified 7,290 keys and states and 3,618 fit integers. [Pilot summary](sizing/pilot/summary.json) has 3,600 records, no errors or stops. Original backup `codex/x315-pilot-ckpt` @ 497a294dbd3a and plans `codex/x315-pilot-results` @ 320a40177d7a. After rechecking plans 83c42c65c9d1 and library b10cc1be853, authorized forecast.
+- 2026-12-24: x315-pilot-b finished. 1,803.815 seconds, estimate USD 0.06514. Clean exit and double verification. `codex/x315-pilot-ckpt` @ 83d6c18c0e22, `codex/x315-forecast` @ bd63147d1fcb. Plug-in ATT and ATC pass probabilities .0234 and .8855 are below .90. Start extension planning.
+- 2026-12-24: [Forecast review](forecast-review.md) requires law 22 follow-up and diagnosis for law 21. Prospective sensitivity search with no reoptimization after extension, and a fixed independent precision design on `codex/x315-extension` @ 20cefb997548. Original triggers retained. No launch.
+- 2026-12-24: [Plan reviews](extension-review.md) clear qualification work only. Fixed the input dispersion at 113b94f41406. [Extension rev 2](precision-extension.md) on `codex/x315-extension-review` @ c487551b746d adds prospective joint clearance before any new draws. No VM.
