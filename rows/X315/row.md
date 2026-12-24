@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: GCP x315-pilot-a focused checks running at c7f6f61e36b. Advisory implementation review open at 33ff757d423.
+status: GCP x315-pilot-a active. Advisory review fixes underway on `codex/x315-impact` @ 063eb3e8430.
 owner: Codex X315
-next: Preserve test and smoke results before advancing. Correct advisory findings, including asymmetric Wald D1 dimensions, then repeat independently.
+next: Verify test and smoke output before advancing. Complete fixes, independent repeats and remaining advisory reviews.
 ---
 
 ## Log
@@ -29,3 +29,4 @@ next: Preserve test and smoke results before advancing. Correct advisory finding
 - 2026-12-24: [Advisory mechanics](impact-operator.md) at `codex/x315-impact-readers` @ 3adf39aed74b. Library `codex/x315-impact` @ 370c58fc03a includes Wald, cross-fit and ordinary readers plus six test registrations. CSV checks are preliminary. Historical samples, full reader behavior and archive parity require GCP.
 - 2026-12-24: Runner checked plans 3ba111679d7b, library b10cc1be853 and X325 order, verified free capacity, previewed and launched x315-pilot-a with USD 0.26 reserved. [Additional adapters](impact-operator.md) on `codex/x315-impact` @ 1dae44c60b8, mechanics on `codex/x315-pilot-launch` @ 1ef1602a9e00.
 - 2026-12-24: [Full adapter inventory](impact-operator.md) at `codex/x315-pilot-smoke` @ 7515b14c7e4e. Began review of `codex/x315-impact` @ 33ff757d423, no advisory launch. GCP recovered a checkout transfer interruption on the same VM, verified pin and began tests.
+- 2026-12-24: [Runtime and Wald](impact-review1.md) and [primary and property](impact-review2.md) reviews at `codex/x315-impact-remediation` @ 16177ac58544 found an invalid historical dimension and failure-handling gaps. Corrected W1–W3 at 063eb3e8430, eight fixed tests passed. X317 #1309 goes first on support rows per #2379. No changes to pilot pin.
