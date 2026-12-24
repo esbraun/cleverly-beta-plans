@@ -1,6 +1,6 @@
 # X319 plan: price the leverage of a projection coefficient, and read a t sized by what decides it
 
-Rev 7, 2026-12-24
+Rev 8, 2026-12-24. Rev 8 follows the sizing pilot ([reading](sizing/reading.md)): the silent-cell rule at the end of section 2's share rule, the sizes, the dense widths and the cost.
 
 Code is cited at cleverly-tmle `f82cf47f`, the head of X318's branches, on which this row builds. `I` is
 `src/cleverly/inference/influence.py`, `C` is `src/cleverly/inference/cluster.py`, `M` is `src/cleverly/longitudinal/msm.py`, `B` is
@@ -191,6 +191,8 @@ above: an eigenvalue of `W_g` counts as zero below 1e-10 of the largest eigenval
 - Otherwise the direction is dropped and the estimate is shown. So one lone level does not withhold the coefficients that do not read it. X231 refuses the whole fit in this case. A projection keeps its fit, because
   a declared basis often holds a rare level and the other coefficients are sound.
 
+*Silent cells (rev 8).* A cell of a longitudinal working model, one regimen and horizon at one modifier pattern, is silent when every outcome observed in it is equal, such as a cell with no event of the cause. Its fitted mean runs to that value and its residuals to 0, so the curve holds no variance of it, and under a logit link a coefficient that only silent cells set has no finite solution. Let `Phi` be the designs of all cells and `N` a basis of the directions that the other cells do not read. At equal cell variances, the share of `a (Phi'Phi)^-1 a'` in those directions is `a N (N' Phi'Phi N)^-1 N' a'`. It enters `m_e` as one more entry, so the 1% rule withholds the coefficients and contrasts that read it. On a saturated model this is the share of the silent cells in `Phi^-1`, the rule by which the point fits withhold `constant_arm_cell_plugin`. A model with more modifier patterns than terms is not checked, as there. It covers `LTMLE(msm=)`, `SDR(msm=)`, `IPSI(msm=)`, the hazard walk (each cause on its own) and `BlipProjection`.
+
 **The df.** For estimate e with `a_e` its row of `J^-1` (or the gradient of a combination), the working variance of unit g is
 `gamma_g = sum_k a_e' K_k V_kg K_k' a_e`. `d_e = deciding_clusters_df(gamma)` and `K_e = d_e + 1`, both from X318.
 
@@ -326,7 +328,7 @@ Outcome learners are unpenalized regressions on exactly the terms of the law, a 
 | `rows_difference` | difference projection | rows | 30 | V, the curve at V = 1 and X = 0.3, the joint test of V and X | 60,000 |
 | `rows_msm` | MSM on A, V and A V | rows | 40 | V, A V | 60,000 |
 | `rows_ltmle` | `LTMLE(msm=)` | rows | 60 | V, duration V | 60,000 |
-| `rows_hazard` | hazard `LTMLE(msm=)`, in sample | rows | 60 | V, a V | 60,000 |
+| `rows_hazard` | hazard `LTMLE(msm=)`, in sample | rows | 60 | V, a V | 160,000 |
 | `rows_competing` | the same with two causes | rows | 60 | V and a V of each cause | 60,000 |
 | `rows_blip` | `BlipProjection` | rows | 40 a feature | V at node 1, R at node 2 | 60,000 |
 | `blip_censored` | the same with 15% informative censoring at node 1, a fitted retention `GLM` | rows | 48 a feature | V, R | 60,000 |
@@ -335,10 +337,10 @@ Outcome learners are unpenalized regressions on exactly the terms of the law, a 
 | `packed_weighted` | difference, lognormal weights with log SD 0.5 | the same | 80, in eight whole clusters | V | 60,000 |
 | `packed_ratio` | log-ratio projection, binary | the same | 60, in six whole clusters | V | 60,000 |
 | `packed_msm` | MSM on A, V and A V | the same | 44 as above | V, A V | 60,000 |
-| `packed_ltmle` | `LTMLE(msm=)` | the same | 80, in eight whole clusters | V, duration V | 60,000 |
+| `packed_ltmle` | `LTMLE(msm=)` | the same | 80, in eight whole clusters | V, duration V | 200,000 |
 | `packed_blip` | `BlipProjection` | the same | 44 as above, a feature | V at node 1, R at node 2 | 60,000 |
 | `dense_joint` | difference, clustered law, six dense features: two Bernoulli(0.5), X and the factor | 60 clusters of 20, n = 1,200 | none | the joint test of the six terms | 60,000 |
-| `dense_*` | the point, MSM, LTMLE, hazard and blip fits | 50 clusters of 24 and 100 of 8. The hazard fit: rows | V is Bernoulli(0.5) | coverage of all | 20,000 each |
+| `dense_*` | the point, MSM, LTMLE, hazard and blip fits | 50 clusters of 24 and 100 of 8. The hazard fit: rows | V is Bernoulli(0.5) | coverage of all | 20,000. `dense50_ltmle` 160,000, the other `dense50_*` and `dense100_blip` 60,000, `dense100_msm` and `dense100_ltmle` 40,000 |
 | `labelled` | difference, continuous | rows, and 200 clusters | 12 | reported | 10,000 |
 | `in_sample` | difference and MSM | 200 clusters | 24, 40, 80, 200 | reported | 10,000 each |
 | `estimated_g` | difference, a `GLM` propensity with V | rows | 24, 48 | reported | 10,000 each |
@@ -394,7 +396,7 @@ designs, which no coverage gate can see. The exact test of section 4 separates t
 | `packed_blip` | V, node 1 | 3000 | 0.840, 0.874 | 0.954, 1.032 | 3.9 |
 | `packed_blip` | R, node 2 | 3000 | 0.843, 0.894 | 0.950, 1.033 | 4.1 |
 
-The joint test rejects in 4.7% of 3,000 fits of `packed` (two terms), 4.8% of 3,800 of `packed_joint` (six) and 5.1% of 3,000 of `rows_difference`, where today's chi-square rejects 10.3%, 13.5% and 5.7%. At 0.01 it rejects 1.2%, 1.1% and 0.8%. On 4,000 fits of `dense_joint` it rejects 5.1% at 0.05 and 1.1% at 0.01, where the chi-square rejects 9.7%. `blip_censored` was not piloted, because the prototype holds no pre-node stage. The dense coefficients move by at most 0.2% in width. The pilot's second cause was rarer than the study's: 11 of its 1,510 fits had a near-separated a V, which put its SE ratio at 0.835, so the study gives both causes the same rate.
+The joint test rejects in 4.7% of 3,000 fits of `packed` (two terms), 4.8% of 3,800 of `packed_joint` (six) and 5.1% of 3,000 of `rows_difference`, where today's chi-square rejects 10.3%, 13.5% and 5.7%. At 0.01 it rejects 1.2%, 1.1% and 0.8%. On 4,000 fits of `dense_joint` it rejects 5.1% at 0.05 and 1.1% at 0.01, where the chi-square rejects 9.7%. `blip_censored` was not piloted, because the prototype holds no pre-node stage. The dense coefficients move by at most 0.46% in width in the sizing pilot, against the gate of 0.5%. The pilot's second cause was rarer than the study's: 11 of its 1,510 fits had a near-separated a V, which put its SE ratio at 0.835, so the study gives both causes the same rate.
 
 **Size.** Pass probability of one gate, from the binomial ([passp.py](pilot/passp.py)):
 
@@ -405,7 +407,9 @@ The joint test rejects in 4.7% of 3,000 fits of `packed` (two terms), 4.8% of 3,
 
 The 27 coverage gates miss with a sum of 0.10 if every true coverage is 0.945. The joint gate accepts readings from 0.0318 to 0.0575. It passes above 0.99 for true rates from 0.034 to 0.055, and with probability below 0.0001 at the 0.064 that a matched Hotelling df gives at five terms. A control needs a failed gate and an interval wholly below 0.95: 0.995 at a true coverage of 0.94, 0.70 at 0.942 and 0.30 at 0.943. Every control reads 0.835 to 0.897 in the pilot, where both hold with probability above 0.9999. A pilot reading of 3,000 fits has a standard error of 0.004, so it cannot size a gate near 0.945: with that error in them the misses predicted from the pilot sum to 1.4 at 60,000 fits, the worst being `packed_msm` V (0.79 to pass), `rows_blip` V (0.84) and `rows_ltmle` duration V (0.87). So
 before the declaration a sizing pilot on the implemented code runs 20,000 kept fits a gated cell on its own seed. The predictive misses of all gates, with the pilot's own error in them, must sum to at most 0.10. If not, a size grows to at most 200,000. A size may change, never a law, a gate or
-the rule. A cell whose reading itself fails its gate stops the row for a diagnosis. The design test recomputes every figure, the SE-ratio gates included.
+the rule. A cell whose reading itself fails its gate stops the row for a diagnosis. The design test recomputes every figure.
+
+The pilot ran and was read ([reading](sizing/reading.md)). `rows_competing` failed its SE ratio, for the silent cells of section 2. With them withheld, the misses of all gates sum to 0.076 at the sizes above, and to 0.90 at 60,000 and 20,000.
 
 **Comparator.** None. No package known here gives a leverage-corrected curve for a targeted projection. The dense residual maker of section 4 is the independent check.
 
@@ -423,7 +427,7 @@ the rule. A cell whose reading itself fails its gate stops the row for a diagnos
 | a dense width | the correction reaches coefficients that do not rest on the thin rows |
 | a control passes | the study cannot see the defect, and the row stops |
 
-**Cost.** 960,000 thin and joint fits, 180,000 dense and 170,000 reported. In CPU-seconds a point fit takes 0.05, an iterated-mean or blip fit 0.07 to 0.09, a hazard fit 0.44 and one with two causes 0.78. The joint reference adds 0.1 to 1.4 in the four cells that read it. That is about 94 CPU-hours, of which the two hazard cells take 21 and the joint reference 44: 24 hours on one 4-core cloud runner, so the runner splits the cells over two or three. Results go to cleverly-tmle
+**Cost.** 1,200,000 thin and joint fits, 520,000 dense and 170,000 reported. In CPU-seconds a point fit takes 0.05, an iterated-mean or blip fit 0.07 to 0.09, a hazard fit 0.44 and one with two causes 0.78. The joint reference adds 0.1 to 1.4 in the four cells that read it. That is about 115 CPU-hours, of which the two hazard cells take 33 and the joint reference 44: 30 hours on one 4-core cloud runner, so the runner splits the cells over two or three. Results go to cleverly-tmle
 `claude/x319-projection-thin`, checkpoints to plans `claude/x319-projection-thin-ckpt`.
 
 **What it licenses.** An estimate that reads a deciding t now has the kind `wald_t` (section 3). No projection, MSM or blip row holds that kind today, so without a new license every estimate with `K_e` below 40 reads `experimental`, on every row: `T49`, `T50` and their suffixed rows, `T49.clustered` and `G34.clustered` among them,
