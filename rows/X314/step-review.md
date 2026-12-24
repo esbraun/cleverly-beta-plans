@@ -21,3 +21,12 @@ The first group clips at .02 and the second reaches .025 up to rounding. The inc
 The actual gain divided by m is log(.025/.021) + 199 log(.975/.979), about -0.64039, far below the allowed negative slack in those units. Yet each treated log contribution rounds to -4m before and after, each control contribution to zero. KL and actual residual products round to zero too. Both comparisons pass with zero discrepancy and zero computed gain. This is a block-level false acceptance even if some later consumer would veto the transaction.
 
 Use a common exact power-of-two rescaling on vulnerable blocks for the objective, identity, mass and slack comparisons, retaining the original reporting units. Refuse when accuracy cannot be established. Cover the trial comparison too. Add a forced endpoint test at ordinary and subnormal scales requiring refusal in both cases, independently of any downstream displacement rule. Keep the hold pending remediation and fresh review.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| B1 | ddae4144fd1 guards tiny block likelihood calculations and refuses subnormal weights before active-row selection. Test the descent witness. |
+
+After remediation 42 deterministic step and fit fixtures passed at adc96227eba
+and 12 path fixtures at 18f5153dacd. No simulations or cloud launch.

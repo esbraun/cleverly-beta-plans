@@ -27,3 +27,14 @@ Check the original full-layout floating reduction against the prescribed absolut
 ## M1. Minor. A missing fitted stratum disappears from the path
 
 In src/cleverly/fluctuation/_treatment_path.py lines 65–77 only observed codes create populations. A training complement or evaluation population containing code 0 alone in a fit with codes 0 and 1 omits every code-1 group. Rev 7 requests explicit unevaluable records for empty groups within each fitted stratum. Accept the fitted code set from the caller, build empty indices for omitted codes and test that their eight records per arm have zero mass and no R or K.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| B1 | 18f5153dacd certifies weighted comparisons, including strict excess beneath the rounding resolution and tiny products. |
+| B2 | adc96227eba verifies the actual full-layout score after assembly. Added the cancellation and forced miss controls. |
+| M1 | 18f5153dacd accepts n_strata to include missing fitted codes and handles unavailable reference bounds. |
+
+After remediation 42 deterministic step and fit fixtures passed at adc96227eba
+and 12 path fixtures at 18f5153dacd. No simulations or cloud launch.
