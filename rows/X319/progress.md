@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: implementation phase. Code, tests and docs are written. Implementation reviews [1a](impl-review-1a.md) to [5](impl-review-5.md) and the Codex review are fixed. Review 5 also covers the study's declaration. The sizing pilot is [read](sizing/reading.md) and the sizes are set.
+- State: implementation phase. Code, tests and docs are written. Implementation reviews [1a](impl-review-1a.md) to [6](impl-review-6.md) and the Codex review are fixed. Reviews 5 and 6 also cover the study's declaration. The sizing pilot is [read](sizing/reading.md) and the sizes are set.
 - Branches: cleverly-tmle `claude/project-thread-95tudv`. Plans: the same name.
 - Open PRs: none. The cleverly-tmle PR opens when the study is read and registered. Its body is drafted in [pr-body.md](pr-body.md).
-- Running jobs: none.
+- Running jobs: the study `projection-thin-cells`, four cloud shards by [study/brief.md](study/brief.md) at `b5268477`. Checkpoints: plans branches `claude/x319-projection-thin-s1-ckpt` to `-s4-ckpt`.
 - Open decisions: none that block.
 - Other rows on the same files: X313 changes `inference/influence.py` and `inference/cluster.py` (arm estimates only), X299 and X237 share `estimators/base.py` (see the log of [row.md](row.md)). Whichever lands second merges main.
-- Next step: the check of review 5's fixes, then the runner brief of the study (115 CPU-hours, by shards).
+- Next step: when all four shards report, restore them, run `--merge` at `b5268477` under Python 3.13.18 and the lock's versions, read the gates by the declared reading, then register (plan section 8).
 - Probes: done. 22 studies move and stand ([reading.csv](probes/reading.csv), rows and notes written by [ledger.py](probes/ledger.py)). The largest median SE shift is 2.4%, no interval is lost and no gate limit is crossed. `few_cluster_point_estimands` is pending a rerun already ([reading](probes/few-cluster-reading.md)).
 - To file at the close: with `targeting_scheme="fold"`, a fold that holds no row of a projection feature raises a raw `LinAlgError` ([review 4](impl-review-4.md), 2).
 
@@ -55,3 +55,4 @@ One dated entry per step, newest last.
 - 2026-12-24: implementation review 4 checked the fixes and found one minor point, fixed. Main merged; X299's chi-square witness in `test_projection_wald.py` now reads the joint law. `d36fd988` is pinned for the sizing pilot, and 13 of its blocks started from that commit.
 - 2026-12-24: every registered study on the changed path was refitted in pairs at `ecf4ec94` and `f419db36` or `d36fd988`. No rerun is needed. The `recorded-before.md` rows and notes are on the branch.
 - 2026-12-24: the sizing pilot is read. `rows_competing` showed an older gap: a survival working model gave a narrow interval to a coefficient of a cell without an event. The library now withholds it (plan rev 8), and review 5 corrected the rule. The refits of 16 longitudinal studies hold no such cell, so none reruns ([probe](probes/silent_cell_probe.py)). Sizes set, misses 0.076.
+- 2026-12-24: review 6 found that the separation rule ran out of memory from 30,000 rows. Fixed and checked by a second reviewer. Main merged, 8,805 affected tests pass, `b5268477` pinned. A declared shard started from that commit, was stopped, and resumed from a restored pack.
