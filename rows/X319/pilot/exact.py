@@ -1,5 +1,5 @@
 """Exact checks of the correction: unbiased, equivariant, equal to X231's root at equal weights."""
-import numpy as np, proto
+import numpy as np, proto2 as proto
 from cleverly.inference.cluster import deciding_clusters_df
 rng=np.random.default_rng(7)
 def Amat(U,D,S,code,G):
@@ -28,3 +28,13 @@ for name,cl,wt,vv,R in [("rows",0,0,0,1),("rows, weights",0,1,0,1),("rows, weigh
     Q=np.einsum("p,gpa->ga",c,L)@np.linalg.cholesky(Sig); K=Q@Q.T; dx=np.trace(K)**2/np.sum(K*K)
     alt=proto.correct(U,D,e,S,code,G); 
     print(f"{name:22s} E/truth plain {(c@pl@c)/(c@truth@c):.4f} corrected-truth {np.abs(est-truth).max()/np.abs(truth).max():.1e} recode {np.abs(a-b).max():.1e} vs (I-L)^-1/2 {np.abs(alt[1]-alt[3]).max():.1e} df closed {deciding_clusters_df(g):.2f} matrix {dx:.2f}")
+# binary: row variance v_i, D = v H, no weights: V_g = L_g V, so the root (I - L_g)^(-1/2) is the rule
+n=60; X=np.stack([np.ones(n),rng.integers(0,2,n),rng.normal(size=n)],1); v=rng.uniform(.05,.25,n); U=X[:,None,:]; D=v[:,None,None]*U; e=rng.normal(size=(n,1)); a=proto.correct(U,D,e,v[:,None,None],np.arange(n),n); print("binary row variance vs root %.1e"%np.abs(a[1]-a[3]).max())
+# a lone level: its unit's corrected score is zero in every coding
+for cl in (0,1):
+    kept=0
+    for s in range(200):
+        r=np.random.default_rng(s); lone=np.zeros(n); lone[:4 if cl else 1]=1; Q=np.linalg.qr(r.normal(size=(3,3)))[0]; X=np.stack([np.ones(n),r.normal(size=n),lone],1)@Q; w=np.exp(.5*r.normal(size=n))
+        U=(w[:,None]*X)[:,None,:]; D=X[:,None,:]; e=r.normal(size=(n,1)); e=e-D[:,0]@np.linalg.solve(np.einsum("nrp,nrq->pq",U,D),np.einsum("nrp,nr->p",U,e))[:,None]
+        code=np.repeat(np.arange(15),4) if cl else np.arange(n); t=proto.correct(U,D,e,np.eye(1),code,code.max()+1); kept+=abs((t[1]@Q.T)[0,2])>1e-6*np.abs(t[1]).max()
+    print("clusters" if cl else "rows","lone level kept in",kept,"of 200")
