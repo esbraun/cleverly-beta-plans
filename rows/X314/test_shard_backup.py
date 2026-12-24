@@ -1,6 +1,7 @@
 """Synthetic byte fixtures only. Run from this directory with python -B -m unittest test_shard_backup."""
 import gzip
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -56,6 +57,7 @@ class Backup(unittest.TestCase):
         kills = marker.with_suffix(".kills")
         kills.write_bytes(b"1\n")
         marker.write_bytes(b"42\n")
+        os.utime(kills, (100, 100))
         tmp = marker.with_suffix(".tmp")
         tmp.write_bytes(b"partial")
         first = self.capture()
@@ -115,6 +117,58 @@ class Backup(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.restore(second)
         self.assertFalse(self.new.exists())
+
+    def test_interrupted_kill_accounting(self):
+        path = self.files[1]
+        started = path.with_suffix("").with_suffix(".started")
+        kills = started.with_suffix(".kills")
+        for previous in (0, 1):
+            for retry in (False, True):
+                kills.unlink(missing_ok=True)
+                if previous:
+                    kills.write_bytes(b"1\n")
+                    os.utime(kills, (100, 100))
+                started.write_bytes(b"42\n")
+                os.utime(started, (200, 200))
+                original = b.version
+                transitioned = False
+
+                def transition(p):
+                    nonlocal transitioned
+                    observed = original(p)
+                    if p == started and not transitioned:
+                        kills.write_bytes(f"{previous + 1}\n".encode())
+                        os.utime(kills, (300, 300))
+                        started.unlink()
+                        if retry:
+                            started.write_bytes(b"43\n")
+                            os.utime(started, (400, 400))
+                        transitioned = True
+                    return observed
+
+                with patch.object(b, "version", side_effect=transition):
+                    tip = self.capture()
+                self.verify(tip)
+                self.new = self.base / f"resume-{previous}-{retry}"
+                self.restore(tip)
+                saved = self.new / kills.relative_to(self.out)
+                active = self.new / started.relative_to(self.out)
+                self.assertEqual(saved.read_bytes(), kills.read_bytes())
+                self.assertEqual(active.exists(), retry)
+                # Driver adds one for interrupted work and one for this attempt.
+                self.assertEqual(1 + int(saved.read_bytes()) + active.exists(),
+                                 previous + 2 + retry)
+
+    def test_transition_and_tie_fail_closed(self):
+        started = self.files[1].with_suffix("").with_suffix(".started")
+        kills = started.with_suffix(".kills")
+        started.write_bytes(b"42\n")
+        kills.write_bytes(b"1\n")
+        os.utime(kills, (300, 300))
+        for timestamp in (200, 300):
+            os.utime(started, (timestamp, timestamp))
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                self.capture()
 
     def test_identity_and_unsafe_paths(self):
         first = self.capture()

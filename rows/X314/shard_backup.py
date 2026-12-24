@@ -1,6 +1,7 @@
 """X314 declared shards. Never deserialize a checkpoint in this transport.
 
-On the clean locked VM run reference in the pinned checkout. Retain the private
+Production and restore require a Linux VM. Windows operators can verify the
+original LF bytes. On the clean locked VM run reference in the pinned checkout. Retain the private
 reference and its SHA independently. Start at tip root. Serialize captures, save
 each printed SHA over the trusted operator channel BEFORE uploading the folder
 with that name (receipt last). Use immutable storage. If interrupted, a complete
@@ -23,7 +24,9 @@ import math
 from pathlib import Path
 import re
 import runpy
+import stat
 import sys
+import time
 from tempfile import TemporaryDirectory
 
 LIMIT = 80_000_000
@@ -91,16 +94,59 @@ def check_paths(ref):
                 "unexpected checkpoint path")
 
 
+def version(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    require(stat.S_ISREG(info.st_mode), "unsafe checkpoint or marker")
+    return (info.st_dev, info.st_ino, info.st_size, info.st_ctime_ns, info.st_mtime_ns)
+
+
+def key_state(path, final):
+    """Intersect two ordered observations of one key around the marker reads.
+
+    A kill increments .kills before removing .started. A genuine active retry
+    writes its own .started after that increment. Never accept a transition
+    window or an ambiguous timestamp tie. Only this key needs a retry.
+    """
+    stem = path.name[:-len(SUFFIX)]
+    kills, started, tmp = (path.with_name(stem + ext) for ext in (".kills", ".started", ".tmp"))
+    files = (kills, started, path, tmp)
+    for attempt in range(5):
+        if attempt:
+            time.sleep(0.01)
+        before = [version(p) for p in files]
+        k, s, complete, writing = before
+        if final:
+            require(not (s or writing), "unfinished key at final")
+        values = {}
+        try:
+            if k:
+                values["kills"] = kills.read_bytes()
+            if s and not complete:
+                values["started"] = started.read_bytes()
+        except FileNotFoundError:
+            continue
+        if before[::-1] != [version(p) for p in reversed(files)]:
+            continue
+        if k and s and not complete and s[-1] <= k[-1]:
+            continue
+        if all(re.fullmatch(rb"[1-9][0-9]*\n", raw) for raw in values.values()):
+            return bool(complete), {name: raw.decode() for name, raw in values.items()}
+    raise ValueError("unstable or ambiguous marker state, retry capture")
+
+
 def inventory(root, paths, final):
     require(root.is_dir() and not root.is_symlink(), "unsafe output")
-    prefix = "checkpoints/"
     allowed = {"shard.json", "run.log"}
     folders = {"checkpoints", "checkpoints/cleverly"}
-    ids = {}
-    for i, path in enumerate(paths):
-        folders.add(prefix + path.rsplit("/", 1)[0])
-        ids[prefix + path[:-len(SUFFIX)]] = i
-    completed, markers = {}, {}
+    for path in paths:
+        folders.add("checkpoints/" + path.rsplit("/", 1)[0])
+        stem = "checkpoints/" + path[:-len(SUFFIX)]
+        allowed.update(stem + ext for ext in (SUFFIX, ".kills", ".started", ".tmp"))
+    if not final:
+        allowed.add(".shard.json.tmp")
     pending = [root]
     while pending:
         for p in pending.pop().iterdir():
@@ -108,32 +154,19 @@ def inventory(root, paths, final):
             require(not p.is_symlink(), "symlink in shard")
             if name in folders and p.is_dir():
                 pending.append(p)
-                continue
-            if not p.is_file():
-                if not final and not p.exists():
-                    continue
-                raise ValueError("unexpected directory or special file")
-            if name in allowed or (not final and name == ".shard.json.tmp"):
-                continue
-            stem, dot, tail = name.partition(".")
-            require(stem in ids and dot, "unknown key")
-            i = ids[stem]
-            if tail == "pkl.gz":
-                completed[i] = p
-            elif tail == "kills" or (tail == "started" and not final):
-                try:
-                    raw = p.read_bytes()
-                except FileNotFoundError:
-                    if not final:
-                        continue
-                    raise
-                require(re.fullmatch(rb"[1-9][0-9]*\n", raw), "retry after marker update")
-                markers.setdefault(str(i), {})[tail] = raw.decode()
             else:
-                require(not final and tail == "tmp", "unexpected file")
-    for i in completed:
-        markers.get(str(i), {}).pop("started", None)
-    return completed, {i: m for i, m in markers.items() if m}
+                require(name in allowed and (p.is_file() or (not final and not p.exists())),
+                        "unexpected entry")
+    # Directory listings validate names only. Look up even unlisted markers.
+    completed, markers = {}, {}
+    for i, name in enumerate(paths):
+        path = root / "checkpoints" / name
+        complete, values = key_state(path, final)
+        if complete:
+            completed[i] = path
+        if values:
+            markers[str(i)] = values
+    return completed, markers
 
 
 def check_private(raw, ref, done, final):
@@ -355,6 +388,8 @@ def main():
             cmd.add_argument("--root", type=Path, required=True)
             cmd.add_argument("--final", action="store_true")
     args = parser.parse_args()
+    if args.command != "verify":
+        require(sys.platform == "linux", "production and restore require Linux")
     if args.command == "reference":
         ref = reference(args.head, args.shard)
         check_paths(ref)
