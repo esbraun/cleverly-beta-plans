@@ -144,3 +144,15 @@ today's code, and that keeps draws 7, 35 and 44 and the S panels undisplaced.
 check on or off. Seeds are the pilot's for S and 930000 + i with fold seed 940000 + i for the ordinary law. The canonical
 count uses `draw_scenario(scenario, 3000, i)` and `fit_cleverly` from `tests/studies/canonical_drtmle.py` for i = 0 to 19.
 Python 3.13, one BLAS thread per process. These are diagnostic counts on small panels, not evidence for a registered claim.
+
+## Owner response
+
+| Finding | Decision | Specification and check |
+| --- | --- | --- |
+| 1 | Adopt | [§§1–3](plan.md) and [projected step](treatment-options-10.md) limit cumulative odds before feedback, for production and each carried row. No change of divisor between design and curve. |
+| 2 | Adopt | [Numeric diagnosis](numeric-options-10.md) reproduces early termination. Use the certified continuing free solve on both complete Q routes. Check explicit entry, projection and the separate scalar optimum. Reassess [evidence](targeting-evidence.md) on the actual diff. |
+| 3 | Adopt | [Targeting repair](targeting-repair.md) replaces both empirical vetoes with a restriction on the update itself. Measure hypothetical vetoes separately. Pause all shared-route work and re-evaluate before any extension. |
+| 4 | Adopt | [Frozen acceptance](frozen-acceptance.md) requires ordinary and canonical comparisons against the current default before sparse acceptance. No new losses or deletions. |
+| 5 | Adopt | [§8](plan.md) requires an early pushed candidate and reviewer probe before further shared work. No launch under hold. |
+
+These decisions are prospective. No empirical finding is cleared by the design alone.
