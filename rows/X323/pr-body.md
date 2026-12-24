@@ -4,7 +4,7 @@ Start with `src/cleverly/inference/results.py`. Callers of derived inference hel
 
 ## Evidence
 
-On a fixed 384-row fixture with 48 clusters, direct calls without codes changed variances on in-sample and stacked fits. Fold-evaluated contrasts could retain the variance yet report 384 clusters. Removing the guard made 72 of the first 82 regression cases fail. Across the three fit modes, 42 explicit-code and 42 independent calls returned byte-identical serialized outputs against f24f89524055.
+On a fixed 384-row fixture with 48 clusters, direct calls without codes changed variances on in-sample and stacked fits. Fold-evaluated contrasts could retain the variance yet report 384 clusters. Removing the guard made 73 of 83 regression cases fail. Across the three fit modes, 42 explicit-code and 42 independent calls returned byte-identical serialized outputs against f24f89524055.
 
 The shared jackknife and replicate-weight tests now supply codes to keep checking the mixed-variance refusal and scaled median matrix. New assertions cover the direct missing-code calls, variance records and cluster counts. No exemptions or thresholds changed.
 
