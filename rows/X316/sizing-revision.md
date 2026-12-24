@@ -1,5 +1,5 @@
 # X316 replication counts and cost by wave
-Rev 3, 2026-12-24
+Rev 4, 2026-12-24
 
 Part of [§§5.3–5.4](plan.md). This specifies a design calculation. No pilot law,
 replay frequency, replication count, probability of success or spend is certified.
@@ -38,7 +38,10 @@ No G51 work is released by this allocation.
 
 Freeze an independent expected roster before pilots, reconcile the actual
 declarations before validation and fail on any difference. A trial generates
-one future block. Use whole fit vectors, jointly indexed through losses,
+one future block. In A sample the [paired data vectors](wave-a-nuisances.md#paired-sampling)
+jointly across nuisance fits, preserving eight independent configurations.
+All three saturated streams enter both intersections for their calibration
+gates and all gates for their remaining obligations. Use whole fit vectors, jointly indexed through losses,
 including paired variants, plans, endpoints, widths, warnings, failure
 witnesses and discordances. Preserve every shared stream and use independent
 streams where specified, including separate primary and property samples.
@@ -65,7 +68,12 @@ control as another independent fit.
   source, pooling or filtering the statistical sample. A required width miss
   counts in all gates even with green statistics. Record raw and answered
   shares, mandatory misses, holds and dependence on each answer. A diagnostic
-  alone cannot supply indispensable evidence. Check every pilot against exact
+  contributes no design even to pruning. First freeze the required-only
+  answers, then score the [paired misses](wave-a-nuisances.md#companion-feasibility-at-4332c5dfc772)
+  for every arm. Keep mandatory companion misses in all gates even when
+  their performance positives are omitted. Verify invariance under deletion
+  of diagnostic columns from the same trial before donor reconstruction.
+  Check every pilot against exact
   history probabilities where available and stress rare losses, constant paths
   and unseen tails as required by width §5. For an independent mandatory loss
   probability p, Bin(R,p) CDF at floor(R/200) is only an **upper** bound on
@@ -95,12 +103,25 @@ failure routes against the independent roster, including loss of an entire cell.
 
 ## Pilot laws and search
 
-1. Use reviewed disjoint pilots of 400 per fit stream, extending to 1,600
+1. Use reviewed pilots disjoint from certification, 400 per fit stream
+   (one pilot vector per paired data ID). Extend the whole vector to 1,600
    for any plug-in pass below .90, doubtful support or unstable dispersion.
    Diagnose departures before sizing. Record means, SDs, dependence, tails,
    losses, widths, pilot uncertainty and held-out nuisance diagnostics.
    Freeze controls and any disjoint pilot scales once. Extend further under
    review for inadequate support. Pilot observations never enter certification.
+   In A tabulate M,B,C by target and phase before and after pruning, highlighting
+   fractional Q discrepancies, asymmetric losses and ties near retained minima.
+   Empirical resampling can repeat extreme units and hide companion misses.
+   As a sensitivity check use reviewed fresh independent pilot batches of the
+   candidate phase lengths for vulnerable designs. Fit whole paired vectors,
+   rank once per batch with no duplicated sampling IDs and compare held-out
+   miss counts, boundary gaps and tail overlap to the predictive distribution
+   at that R. Before that check freeze batch counts, discrepancy tolerances
+   and ability to detect a change that exhausts the projected block headroom.
+   Account for every affected phase and cost. If tail behavior cannot be
+   resolved or a mandatory share remains infeasible, hold for redesign.
+   Never use an empirical zero or matching widths alone to clear A.
 2. **Predictive** trials resample the pilot vectors to pilot size once per
    independent pilot per trial, then draw requested rows from that empirical
    population. Share that population across stages informed by the same pilot.
@@ -227,7 +248,7 @@ early acceptance. Complete every validating trial for a selected count.
 
 For example, at j=1 a projection ≤ .33 b in each binding reading has ample
 margin at those trial counts. Here Nb ≥ 100.76. The lower binomial tail
-at .57 Nb under b is at most exp[−Nb(1−.57+.57 log .57)] < 1/24,000 = α.
+at .57 Nb under b is at most exp[−Nb(1−.57+.57 log .57)] < 1/24,000 < α = 1/12,000.
 Hence counts through floor(.57 Nb) qualify. Under .33 b the chance of
 exceeding that cutoff is at most exp[−Nb(.57 log(.57/.33)−.57+.33)] < .001.
 These exponential bounds follow by applying Markov to the binomial moment
@@ -240,6 +261,9 @@ stream graph, costs, exceptions and replay instructions for that block.
 The design test reconstructs both intersections and bounds, detects missing
 or duplicated draws, cells, dependencies, failed joins, altered endpoints,
 improper width donors, skipped charges, seed collisions and omitted attempts.
+Pin α at j=1 and 2 to 1/12,000 and 1/24,000. Recompute the geometric
+sum over all 60 bounds per look, the example and the exact integer
+cutoffs with the same formula. Reject skipped or reset attempt indices.
 Require independent review before declaration and the final pre-run review.
 No post-verdict top-ups or changing a gate.
 
@@ -248,10 +272,13 @@ No post-verdict top-ups or changing a gate.
 Price each searched and validated count separately. For each fit stream use
 (pilot + primary + properties + diagnostics) × measured CPU seconds per fit,
 counting shared fits once. Add training, assessment, width and artifact work.
-Wave A before variants has 16 streams and 126 positives per phase. At 400 +
-1,600 + 6,400 this is 134,400 fit calls. At illustrative 5 s for twelve
-small streams and 20 s for four large ones it is 326.7 core-hours before
-adaptive overhead. Reprice extensions, internal validation and variants.
+Wave A before variants has 19 fit streams and 155 positives per phase. At
+400 + 1,600 + 6,400 this is 67,200 data draws and 159,600 fit calls.
+At illustrative 5 s for fifteen small streams and 20 s for four large ones
+it is 361.7 core-hours before adaptive overhead. Reprice extensions,
+internal validation and variants. A full additional tail-check batch at
+both phase sizes adds 152,000 calls or 344.4 illustrative core-hours.
+Budget the actual number and scope of batches before approval.
 For G68, 742.12 s for JI including training per draw at 8,400 draws is about
 1,732 core-hours (`deep_ltmle_stack_pilot.py:110–128` and the first 40 draws
 in `tests/canonical/deep_ltmle_stack/pilot/n2000/part-r000000.csv.gz`).
@@ -261,9 +288,9 @@ horizon work. Reserve no G51 hours while held.
 For each model and candidate tally outer vector generation, width sorting,
 joins, exact gates, bound computations and full replay. A replay pass costs
 10,000 × r indexed draws. Count actual passes per seed and statistic group.
-For scale, 3 models × 8,192 trials × 126 cells × 5 passes × 10,000 × 6,400
-is 990.9 trillion indexed draws at full replay. At an illustrative 20 million
-per CPU-second this is 13,763 core-hours, or 13.8 at .1% replay and 138 at
+For scale, 3 models × 8,192 trials × 155 cells × 5 passes × 10,000 × 6,400
+is 1,219.0 trillion indexed draws at full replay. At an illustrative 20 million
+per CPU-second this is 16,930 core-hours, or 16.9 at .1% replay and 169.3 at
 1%, **plus** the outer and screening work in every case. These are scenarios,
 not achieved rates. Include all candidates, looks, disjoint checks and final
 unscreened summaries. Measure throughput, replay fraction and conservative

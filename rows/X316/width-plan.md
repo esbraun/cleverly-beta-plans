@@ -1,7 +1,7 @@
 # X316 — Count the histories fitted by each regression
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
 
-Supplement to [plan rev 2](plan.md) §§1–5, [scope](scope.md), [nuisance review](nuisance-review.md)
+Supplement to [plan rev 4](plan.md) §§1–5, [scope](scope.md), [nuisance review](nuisance-review.md)
 finding 1 at plans `b0170f47c228` and [Wave A](wave-a-nuisances.md) lines 170–298 at
 `b4c409803c60`. This is a design for review. No fits, measurements, permission to launch or
 new support claims. Finish the historical correction and its review **on the X316 branch**
@@ -187,11 +187,13 @@ pins and decision boundary. No census result or permission to proceed is implied
 target IDs, fitted designs, expected readings, checks, dependency edges, constants
 and loss rules. Reconcile S/curve_levels.py:52–171,194–263,
 S/curve_levels_properties.py:95–145,191–264,350–422 and the Wave A joins. Before
-additional horizon variants each phase has 114 in-sample positives and 12 G17
-split positives across owner and adaptive arms (228 and 24 across both phases).
+additional horizon variants each phase has 143 in-sample positives and 12 G17
+split positives (286 and 24 across both phases). Include all 29 required
+saturated hazard positives per phase. Use the [paired data and separate
+fits](wave-a-nuisances.md#paired-sampling) throughout.
 Use every declared primary and independent calibration draw per size and arm, including
 losses. Add every variant within the block before locking its design. G17
-has an explicit split disposition and no ratios. A replay, pilot, diagnostic, unscored
+has an explicit split disposition and no ratios. A replay, pilot, extra diagnostic run, unscored
 arm or derived control never contributes another positive. Record the control's links,
 failures and verdict. Keep all draws in the calibration and coverage harness regardless
 of width. No inference from the surviving subset.
@@ -221,7 +223,9 @@ a minimum or dropping its ID.
    from another size, arm, phase or target.
 3. Only passing required positives of eligible groups may supply indispensable designs.
    Verify eligibility independently of all [diagnostic positives](nuisance-revision.md).
-   Check mandatory width on both arms. Every required positive, including a reviewed shortfall, must meet the
+   Construct and prune on required evidence alone. Freeze the answer set
+   before checking companions. Check mandatory width on every arm.
+   Every in-sample positive, including a diagnostic or reviewed shortfall, must meet the
    share under the final answers. A shortfall can use only the ordinary limit or
    independently earned answers for that exact target. Combine intact pairs of the
    passing cells and prune deterministically in the existing order, preserving every
@@ -368,7 +372,7 @@ for smoke and two for interruption recovery, USD 0.78 total at USD 0.13/VM-hour.
 Replace with measured rates, overhead, peak RSS, storage, checkpoint and upload
 cost before booking the full job. Check the live Pacific-month ledger, billing,
 stop signals, USD 50 shared cap, three-VM and 1–12 hour limits before each wave.
-No reservation here. Capture new widths during the planned fits. Multiply 114
+No reservation here. Capture new widths during the planned fits. Multiply 143
 Wave A in-sample cells by the sum of primary and calibration counts for target-draw
 joins before variants. Budget capture, storage, rechecks and trial-by-trial sizing
 separately from the recount using measured pilot costs. Block each declaration
