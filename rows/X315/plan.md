@@ -1,6 +1,6 @@
 # X315 Narrow the calibrated variance on well-supported fits
 
-Rev 2, 2026-12-23
+Rev 3, 2026-12-24 (pair ranks in §3 and safety sizing in §5)
 
 ## 0. Sources and evidence boundary
 
@@ -180,6 +180,13 @@ these two existing constants. It is independent of all study margins.
    alignment at raw means (`tmle.py:9197-9208,9307,10820,11128`). Do not change
    floors, correction, df, multiplier, refusal accounting or bound strength.
    Record reasons in diagnostics only.
+   For K>2 a conditional raw rank can be 0/0 when both pair probabilities
+   vanish. On any row of the pair, including zero-weight rows used in
+   sorting, this vetoes pooling fit-wide. Off-pair rows do not veto it.
+   At fixed 20 assign only those undefined ranks the already bounded
+   conditional pair shape share (one half for equal clips). Leave all
+   defined ranks, including zero, unchanged. Pin on-pair, off-pair and
+   zero-weight cases, including cross-fitted and fixed-20 small-arm fits.
 
 ## 4. Independent checks
 
@@ -373,7 +380,7 @@ changed support or a missed control stops shipment for reviewed redesign. Keep
 every previously reporting cell reporting.
 
 Plan a separately reviewed 400-draw pilot per law, used only for estimating support,
-change, cover discordance and runtime. Size before acceptance, without looking at
+change, cover discordance, dispersion, failures, controls and runtime. Size before acceptance, without looking at
 its seeds. For illustration, at R=16,000, changed-and-supported probability .30,
 at least 3,600 such draws is overwhelmingly likely (binomial lower tail <1e-70).
 At 3,600 and coverage .95 each lower-end gate passes with probability .9999993.
@@ -382,13 +389,34 @@ With equal .002 probabilities of each discordance, net loss SD ≈.00105 and a
 loss ≥.005 is exp[−3600×.005²/(2(.004+.005/3))] <.00036 per target. Under
 these assumptions and at least 3,600 supported per full reading, the union of
 these coverage and paired misses is below .002. Do not rely on that illustration.
-Forecast counts, both versions' coverage, discordances, errors, guard activation
-and all sparse controls jointly, propagating pilot uncertainty and shared draws.
-Use exact binomial and paired multinomial probabilities or a joint draw-level
-predictive calculation. Select the smallest qualifying 400-step sizes at review
-with ≥.90 whole-safety success and the calibration requirement above. If the
-predictive target cannot be established, review the cause and redesign before
-acceptance. Do not lower a floor, remove a witness or increase R after a result.
+Freeze the [pilot rev 2 sizing rule](safety-pilot.md) before opening pilot
+keys. After the pilot publish both forecasts over the same grid. **Correct-method design
+power determines R.** Predict actual supported and changed counts, finite
+control pairs and paired width control effects with pilot uncertainty.
+Use the guide's pooled calibration prediction when precise. If the
+target-centered predictive family cannot qualify anywhere because of
+pilot center uncertainty but its fixed-center counterpart can, use .95
+coverage and ratio 1 with measured dispersion across the entire calibration
+family. Include finite-bootstrap sensitivity. For 21/22 explicitly use
+.95 marginal coverage and (.948,.002,.002,.048) for both, 20 only,
+Guarded only and neither on changed pairs. This is an additional design
+alternative, since nominal coverage alone says nothing about discordance.
+Include analytic failure risks and the pilot declaration's prospective
+residual-risk assumption with separate reviewed justification. Proved
+execution identities require complete valid execution. Every observed
+stop remains binding.
+
+Also report unrestricted predictive sensitivity including uncertain
+centers, paired discordance and stochastic failure risk even after zero
+pilot events, plus observed fixed-center pass. Do not size by the
+unrestricted sensitivity alone. Apply the pilot's prespecified departure
+checks, including mandatory independent extension and diagnosis for any
+required plug-in reading below .90. Stop on unresolved signals, inadequate
+risk justification or infeasible power. Use exact or bounded joint
+calculations accounting for shared draws. Select minimum-cost qualifying
+400-step sizes with ≥.90 per calibration reading, ≥.95 calibration family
+and ≥.90 whole safety. Review before acceptance. No lower floor, removed
+witness, gate change or increase of R after a result.
 Reserve about 5 additional core-hours at .17 core-sec for each of up to 98,400
 fits including pilot, subject to measured rates, slot and spend approval.
 

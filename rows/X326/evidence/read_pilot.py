@@ -1,6 +1,10 @@
 """Summarise the pilot's draws: python read_pilot.py OUT.csv IN.parquet [IN.parquet ...]
 
-A file whose name holds "_a" is a run of the adaptive law. One row per fit, estimand, strength and
+A file whose name holds "_a" is a run of the adaptive law. One whose name holds "_b" is that law with
+the learner this row tried first: SplineTransformer(6 uniform knots), StandardScaler, then
+LogisticRegressionCV(Cs=6, cv=3) or a cross-validated ridge. Its inverse propensities had rare large
+errors, so pilot.py now declares another learner. One whose name starts with "g_" repeats parametric draws
+with the nuisance errors stored; size.py does not read it. One row per fit, estimand, strength and
 end: standardized bias, SE ratio, and one-sided coverage of the shipped, normal and repaired limits.
 
 The pilot did not run cf_y = cf_d = 0.1 (multiplier .1054). Its rows here are exact all the same, for
@@ -19,8 +23,11 @@ MODERATE = float(np.sqrt(0.1 * 0.1 / 0.9))
 
 parts = []
 for name in sys.argv[2:]:
-    law = "adaptive" if "_a" in name.rsplit("/", 1)[-1] else "glm"
-    parts.append(pd.read_parquet(name).assign(law=law))
+    base = name.rsplit("/", 1)[-1]
+    law = "adaptive" if "_a" in base else "adaptive, first learner" if "_b" in base else "glm"
+    law = "glm, errors stored" if base.startswith("g_") else law
+    part = pd.read_parquet(name).assign(law=law)
+    parts.append(part.reindex(columns=[*part.columns.union(["error_alpha", "error_q"])]))
 frame = pd.concat(parts)
 lost = frame[frame.strength.isna()].groupby(FIT).size()
 frame = frame[frame.strength.notna()]
@@ -31,7 +38,8 @@ def moderate(frame):
     index = [*FIT, "seed"]
     wide = frame.pivot(index=index, columns="strength")
     nodes = np.array(sorted(frame.strength.unique()))
-    out = pd.DataFrame({"status": wide["status"].iloc[:, 0]}, index=wide.index)
+    first = {name: wide[name].iloc[:, 0] for name in ("status", "error_alpha", "error_q")}
+    out = pd.DataFrame(first, index=wide.index)
     for side in ("l", "u"):
         out[f"error_{side}"] = (
             np.interp(MODERATE, nodes[:2], [0.0, 1.0])
@@ -56,6 +64,10 @@ for key, cell in frame.groupby([*FIT, "strength"]):
         row = dict(zip([*FIT, "strength"], key, strict=True), end=end, draws=len(cell))
         row["refused"] = int(lost.get(key[:6], 0))
         row["supported"] = (cell.status == "supported").mean()
+        row["error_alpha_max"] = cell.error_alpha.max()
+        # What the product-rate condition reads: sqrt(n) times the two nuisance errors.
+        row["error_alpha"], row["error_q"] = cell.error_alpha.mean(), cell.error_q.mean()
+        row["product"] = np.sqrt(key[3]) * (cell.error_alpha * cell.error_q).mean()
         row["bias_sd"] = cell[f"error_{side}"].mean() / spread
         row["se_ratio"] = cell[f"se_{side}"].mean() / spread
         for level in ("0.95", "0.975"):

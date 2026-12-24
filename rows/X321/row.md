@@ -2,9 +2,9 @@
 order: 269.5
 priority: S1
 title: [Bind the sensitivity limits of the bounds and the E-value to the measured confidence level and model width](scope.md)
-status: S1 fix and study D registered, cleverly-tmle PR 1307 open, waiting for CI
+status: done, merged in cleverly-tmle PR 1307
 owner: Claude thread "Implement sensitivity limit levels [X321]"
-next: Merge cleverly-tmle PR 1307 (merge commit) once every CI job is green, then `close-row X321` and delete the run branches.
+next: none
 ---
 
 ## Log
@@ -24,3 +24,5 @@ next: Merge cleverly-tmle PR 1307 (merge commit) once every CI job is green, the
 - 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
 - 2026-12-24: Study D ran at `3c19a0c6` and every gated cell passes. All 13 `ovb_limit` rows cover 95% and 97.5%. Reviews 3 and 4 ([implementation-review-3.md](implementation-review-3.md)) closed. cleverly-tmle PR 1307 opened.
+- 2026-12-24: X317 (`codex/x317-targets` @ 3562ff265eb) and X321 #1307 @ 3e210da1897 share _support_rows.py. First ready lands first, X317 takes earlier merges before PR and preserves sensitivity changes. No hold requested.
+- 2026-12-24: cleverly-tmle PR 1307 merged as b10cc1be with every CI job green.
