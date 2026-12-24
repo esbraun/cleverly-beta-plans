@@ -14,3 +14,4 @@ next: Run snmm-clustered-thin from study/brief.md, then register it.
 - 2026-12-23: Plan phase finished after three reviews. Released for the implementation phase.
 - 2026-12-23: Claimed for the implementation phase; cleverly-tmle #1277 is in main through #1285 (6a08da3d).
 - 2026-12-23: Implemented and reviewed. Study snmm-clustered-thin declared, reviewed and ready to run.
+- 2026-12-23: X318 goes first in inference/results.py (cleverly-tmle #1300, `claude/project-thread-hp3eyb` @ 0c2d8b794b66). X323 will build on that merge and preserve its smooth and median contrast changes. No action needed by X318.
