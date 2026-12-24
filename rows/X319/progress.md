@@ -9,6 +9,7 @@
 - Open decisions: none that block.
 - Other rows on the same files: X313 changes `inference/influence.py` and `inference/cluster.py` (arm estimates only), X299 and X237 share `estimators/base.py` (see the log of [row.md](row.md)). Whichever lands second merges main.
 - Next step: when all four shards report, restore them, run `--merge` at `b5268477` under Python 3.13.18 and the lock's versions, read the gates by the declared reading, then register (plan section 8).
+- Registration so far (cleverly-tmle branch, after `b5268477`): descriptions, registry entry, the kind `wald_t` of `T49.known`, support case, audit label, evidence tests and the study page without results (`RESULT-PENDING`). Still to do with the artifacts: `T_REFERENCE_CELLS` from `counts.csv`, `cluster_limits.py` if it asks, `memory_budget.py`, `clause-bindings.csv`, the audit screens, the validation grid row, `index.md`, `evidence.md`, `method-benchmarking.md` line 139, and the row table of `conditional-effects.md`.
 - Probes: done. 22 studies move and stand ([reading.csv](probes/reading.csv), rows and notes written by [ledger.py](probes/ledger.py)). The largest median SE shift is 2.4%, no interval is lost and no gate limit is crossed. `few_cluster_point_estimands` is pending a rerun already ([reading](probes/few-cluster-reading.md)).
 - To file at the close: with `targeting_scheme="fold"`, a fold that holds no row of a projection feature raises a raw `LinAlgError` ([review 4](impl-review-4.md), 2).
 
