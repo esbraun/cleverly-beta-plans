@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: G14 paired census assigned after smoke acceptance and corrected transfer protocol. Rev 4 42aa01f199d2 under independent review. No adaptive work or registration. G17 excludes 3160503.
+- State: Rev 4 cleared. Await green main and preflight for G14. No G51, adaptive work or registration. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 4332c5dfc772. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: G14 census assigned subject to final preflight. Scratch: operator x316-width-census and VM ~/x316-width per width-census-draft.md.
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Use this handoff merge SHA and width-census-draft.md for one operator. Check fleet, both repos and USD 50 private cap. Reforecast after first receipt and preserve any adverse report.
+- Next step: After green main recheck owner, overlaps, fleet and USD 50 cap. Use assignment 2d8aef39508e and preserve every receipt.

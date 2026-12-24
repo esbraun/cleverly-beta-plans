@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 census assigned subject to fresh preflight on `codex/x316-risks` @ 4332c5dfc772.
+status: G14 census preflight waiting for library main CI on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Use this handoff merge SHA and width-census-draft.md for one operator. Check fleet, both repos and USD 50 private cap. Reforecast after first receipt and preserve any adverse report.
+next: After green main recheck owner, overlaps, fleet and USD 50 cap. Use assignment 2d8aef39508e and preserve every receipt.
 ---
 
 ## Log
@@ -25,3 +25,4 @@ next: Use this handoff merge SHA and width-census-draft.md for one operator. Che
 - 2026-12-24: Smoke evidence 6719a962452d independently checked at 1681582cf73a. Both IDs lost support at visit 3, no other label changes. VM removed after 0.21 hours. Readout 0e6d36660963 and census brief 1586ad9674a0 await full run clearance. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Plan rev 4 on codex/x316-revreview @ 3e6a9e5f4f6c adds required Wave A hazard evidence after rev 3 reviews. No change to the pending G14 census on codex/x316-risks @ 4332c5dfc772. Repeat review next.
 - 2026-12-24: Census remediation 2a67144d4d2e passed repeat review bb4c65f60e69. Assign one Sol runner for 1600 fixed draws per side. Three hours maximum, USD 0.39 plus extras. No G51 or registration. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Rev 4 repeat 8b0bd6a636de cleared all three findings. Census operator preparing at 2d8aef39508e. Waiting for main 78735a9e3f8 after X317 #1311. No launch yet. Library `codex/x316-risks` @ 4332c5dfc772.
