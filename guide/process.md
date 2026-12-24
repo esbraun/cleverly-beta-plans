@@ -215,7 +215,8 @@ carry.
   with a log line, in the plans PR that lands the review. This applies to a row that someone else owns too.
 - **Obey.** Fetch and read `row.md` on `main` at the start of each step, and right before every launch, results PR and merge.
   While `hold:` is there, launch no run and merge no cleverly-tmle PR of the row. A run already going may finish.
-  `tools/study_vm.py` and `close-row` refuse a held row. Label a VM run with its row ID first (`x315-...`), or the launcher
+  `tools/study_vm.py` and `close-row` refuse a held row, and the `row-hold` check in cleverly-tmle
+  fails its pull request. That check needs the row ID in the title, the branch or a `Row:` line of the body. Label a VM run with its row ID first (`x315-...`), or the launcher
   cannot check it.
 - **Answer.** The owner fixes the findings, records the answers in the row's folder, and sets the status to "waiting for independent review"
   with the commit. The hold stays.
