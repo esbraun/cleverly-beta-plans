@@ -54,12 +54,24 @@ case "$1" in
         if [[ $2 == restore ]]; then
             [[ -e $HOME/transferred ]]
             mkdir "$HOME/x314/out"
+        elif [[ -e $HOME/finish ]]; then
+            [[ $2 == capture && " $* " == *" --final "* ]]
+            if [[ ! -e $HOME/rejected ]]; then
+                touch "$HOME/rejected"
+                exit 1
+            fi
+            printf '%064d\n' 5
         else
             [[ $2 == capture && " $* " != *" --final "* ]]
             if [[ -e $HOME/late ]]; then printf '%064d\n' 4; else printf '%064d\n' 3; fi
         fi ;;
     -u)
         echo "$$" >> "$HOME/launches"
+        if [[ -e $HOME/finish ]]; then
+            mkdir "$HOME/x314/out"
+            printf '{\n "complete": true,\n "seconds": 1\n}\n' > "$HOME/x314/out/shard.json"
+            exit 0
+        fi
         echo ' "complete": false,' > "$HOME/x314/out/shard.json"
         (
             touch "$HOME/worker"
@@ -86,6 +98,25 @@ expect() {
 await_file() {
     timeout 10 bash -c 'until [[ -e $1 ]]; do sleep .05; done' _ "$1"
 }
+
+# Independent clean start. A successful exit still requires final validation.
+(
+    mkdir "$HOME/completed"
+    cp -r "$base" "$HOME/shard.sh" "$HOME/wait_run.py" "$HOME/completed/"
+    HOME=$HOME/completed
+    base=$HOME/x314
+    final=$(printf '%064d' 5)
+    touch "$HOME/finish" "$HOME/publish"
+    expect 0 start "$ref" root
+    await_file "$base/out/shard.json"
+    expect 12 check
+    grep -Fxq 'process=finished backup=failed' "$HOME/result"
+    [[ -e $HOME/rejected && ! -e $base/pending ]]
+    expect 10 snapshot
+    grep -Fxq "process=finished backup=pending $final finished" "$HOME/result"
+    read -r receipt stamp state < "$base/pending"
+    [[ $receipt == "$final" && $state == finished ]]
+)
 
 expect 1 start "$ref" "$tip"
 [[ ! -e $base/started && ! -e $base/out ]]
