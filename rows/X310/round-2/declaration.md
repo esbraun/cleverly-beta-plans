@@ -1,6 +1,6 @@
 # X310 round 2: `TMLE` again, at its present standard error
 
-Rev 2, 2026-12-24, after [design review](design-review.md). Second round of `two-fold-single-split`. Declared in `tests/studies/two_fold.py` ("Round 2") on cleverly-tmle branch
+Rev 3, 2026-12-24, after [two design reviews](design-review.md). Run commit: `5c34d8f9` (`claude/x310-run-3`; nobody pushes to it). Second round of `two-fold-single-split`. Declared in `tests/studies/two_fold.py` ("Round 2") on cleverly-tmle branch
 `claude/x310-tmle-round-2`; the driver takes it as `two_fold_run draw --round 2`.
 
 ## Why
@@ -15,7 +15,8 @@ Super Learner cell) were never read at the present standard error, and the refus
 | item | round 2 |
 | --- | --- |
 | cells | `tmle:cs`, `tmle:ad` |
-| laws, learners, fits per draw, gates, margins, levels, looks, clause, calibration, outcome table | those of [the declaration](../declaration.md), unchanged |
+| laws, learners, fits per draw, gates, margins, levels, clause, calibration, outcome table | those of [the declaration](../declaration.md), unchanged |
+| looks | `tmle:cs` 12,000 and 48,000 draws, `tmle:ad` first look 5,000, all unchanged. **The last look of `tmle:ad` is 40,000 draws, not 20,000** ("The size") |
 | seed roots | 2026122405 (draws), 2026122406 (controls), used by no other study. A draw of round 1 returns only by a chance collision of 31-bit seeds |
 | controls | the seven on these two cells, run again: they fit `TMLE`, so round 1 read them at the earlier standard error |
 | conditional stage | none (below) |
@@ -31,7 +32,20 @@ The refit was read before this declaration. No margin or level was changed on th
 | `tmle:cs` | 0.07 | 0.949, 0.956 | K sensitivity |
 | `tmle:ad` | about 0.13 | 0.939, 0.957 | K defect (round 1: not shown to cover) |
 
-@@SIZE@@
+**The size.** The gate that matters most is the five-fold excess of `tmle:ad`, margin 0.04. Round 1 put it at 0.0108 (SE 0.0038, 20,000 draws). A paired refit of 285 of those draws
+moves the log ratio by 0.0133 (SE 0.0066). The expected value is 0.024 (SE 0.008). Chance that five folds pass, 150 simulations a line ([review](design-review.md), finding 1):
+
+| true five-fold excess | by 20,000 draws | by 40,000 draws |
+| --- | --- | --- |
+| 0.020 | 1.00 | 1.00 |
+| 0.024 | 0.95 | 1.00 |
+| 0.028 | 0.63 | 0.95 |
+| 0.032 | 0.30 | 0.59 |
+| 0.040 (the margin) | 0.01 | 0.00 |
+| averaged over the error of the expected value | 0.74 | 0.84 |
+
+So the last look is 40,000 draws. This was set before any draw of round 2, and it moves no margin or level. The other verdicts have more room: every control returned its verdict
+in every simulation at the present standard error (40 in `tmle:cs`, 200 in `tmle:ad`).
 
 **No conditional stage.** The declared conditional stage exists to name a refusal's alternative, and the refusal already names five folds. Round 1 read eleven repeats of
 two folds as not clean for `TMLE`, because the shift in `tmle:ad` stayed undetermined at -0.10. That is not a finding that repeats fail. The shift reads the estimates and the spread of the ten-fold error, never the standard error, so the
@@ -44,7 +58,7 @@ and the excess, coverage and SE ratio of the repeated fits belong to the earlier
 | --- | --- |
 | five folds pass both cells | the refusal's advice (five folds) holds for `TMLE` at the present standard error |
 | five folds a defect in a cell | the advice fails: the registration stops, and the finding goes to Eric with its coverage numbers. Another alternative, such as ten folds alone or repeats, needs a declaration of its own |
-| five folds undetermined after the last look | the page prints the estimate with its bounds and does not say that five folds pass in that cell. The error message keeps five folds, which then rest on the pass in the other cell, on `five-fold-cvtmle` and on round 1; Eric is told, and decides if he wants more draws under a new declaration |
+| five folds undetermined after the last look | the page prints the estimate with its bounds and does not say that five folds pass in that cell. The error message keeps five folds, which then rest on the pass in the other cell if there is one, on `five-fold-cvtmle` and on round 1; Eric is told, and decides if he wants more draws under a new declaration |
 | two folds `k_defect`, `not_shown_to_cover`, `k_sensitivity` or `undetermined` | the refusal of one two-fold split stands for `TMLE` |
 | two folds `no_k_defect` | the refusal of `TMLE` loses its measured ground. It goes back to Eric |
 | a control does not return its verdict | no outcome. The instrument is diagnosed first |
@@ -64,4 +78,4 @@ For the shipped interval round 2 governs, also where it is less favourable than 
 
 The row thread reads between the stages.
 
-Cost at round 1's cloud rate: @@COST@@
+Cost at round 1's cloud rate: about 140 CPU-h for stage 1, 3 for stage 2, and at most 480 for stage 3, or about 360 if two folds stop at the first look: about 620 at most.

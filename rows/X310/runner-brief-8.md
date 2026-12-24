@@ -1,6 +1,6 @@
 # X310 runner brief 8: round 2 of `TMLE`, controls and first looks
 
-Rev 1, 2026-12-24. Study `two-fold-single-split`, round 2, stage 1 of 3 ([declaration](round-2/declaration.md)): `TMLE` alone, on new seeds, at its present
+Rev 2, 2026-12-24, reviewed twice ([review](round-2/design-review.md)). Study `two-fold-single-split`, round 2, stage 1 of 3 ([declaration](round-2/declaration.md)): `TMLE` alone, on new seeds, at its present
 standard error.
 
 **Runner:** Sonnet 5.6 (`claude-sonnet-5-6`), medium effort, run-only.
@@ -15,7 +15,7 @@ standard error.
   for good. Send nothing about checkpoints.
 - Both repos are public: put no credentials, account details or personal details in a commit or a log.
 
-**PIN.** cleverly-tmle branch `claude/x310-run-3`, commit `@@PIN@@`.
+**PIN.** cleverly-tmle branch `claude/x310-run-3`, commit `5c34d8f90e8fa640b371110db54381588165397d`.
 Nobody pushes to that branch.
 
 **Checkpoint branch.** plans `claude/x310-run-3-ckpt`. The first runner to push creates it from `main`.
@@ -126,14 +126,14 @@ Commit messages end with the attribution lines your session gives: add them to t
 
 ```bash
 source /home/user/x310-env.sh
-nohup bash /home/user/x310-stage.sh > /home/user/x310-shard.log 2>&1 & echo $! > /home/user/x310-shard.pid
+setsid nohup bash /home/user/x310-stage.sh >> /home/user/x310-shard.log 2>&1 & echo $! > /home/user/x310-shard.pid
 ```
 
 The log stays outside the output directories, because the driver refuses an output that holds anything
 it did not write.
 
-**First check.** After two minutes, `$PY -c "import json,os; print(json.load(open(os.environ['RUN']+'/cs-1/run.json'))['key']['round'])"` must print `2`.
-Anything else is a **STOP**: end your own run, by the id in `/home/user/x310-shard.pid`, and report it.
+**First check.** After two minutes, `source /home/user/x310-env.sh && $PY -c "import json,os; print(json.load(open(os.environ['RUN']+'/cs-1/run.json'))['key']['round'])"` must print `2`.
+Anything else is a **STOP**: end your own run with `kill -- -$(cat /home/user/x310-shard.pid)`, and report it.
 
 **Keep the turn going.** A cloud machine restarts when its session sits idle, which kills background
 jobs, so never end your turn while the shard runs. Each check is one call with the Bash timeout at
@@ -174,11 +174,11 @@ hours, tell the row thread and keep running.
    `run.json` and `done.json` under each of `cs-1`, `control` and `ad-1` of your shard, and as many
    `.parquet` files as `$RUN`.
 2. Report to the row thread: the shard, the file count, the checkpoint commit, the wall time, the
-   CPU-hours (the sum of the log's CPU-seconds) and the last 5 log lines.
+   CPU-hours (the sum of the log's CPU-seconds, without repeated lines after a relaunch) and the last 5 log lines.
 3. Then clean up: `git -C $PLANS worktree remove --force /home/user/x310-ckpt`,
    `git -C $PLANS branch -D x310-run-3-ckpt`, and `rm -rf` of each scratch path named at the top.
 
 ## What follows (row thread)
 
 `read` on `cs-1` and `control` of the four shards at the pinned commit, then the second look of `tmle:cs` if it is due (about 3 CPU-h), and then `ad-1`, which the
-reader takes only once `tmle:cs` is done. The second look of `tmle:ad` (at most 200 CPU-h at the cloud rate) gets its own brief if it is due.
+reader takes only once `tmle:cs` is done. The second look of `tmle:ad` (35,000 more draws, at most 480 CPU-h at the cloud rate) gets its own brief if it is due.

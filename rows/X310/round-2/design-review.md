@@ -195,3 +195,87 @@ If the last look is raised under finding 1, the refit drives that choice. That i
 - The brief's shell blocks were read, not run. `claude/x310-run-3` does not exist yet, so the pin, the fetch and the push are open.
 - Whether the present standard error is right in itself (PR #1257). The review takes it as shipped.
 - The twelve expected failures in `test_two_fold_package.py`.
+
+# Repeat review
+
+2026-12-24, fresh context. Reviewed: the fixes of the ten findings and what they touched. Declaration rev 2 (uncommitted), brief 8 with its uncommitted edits,
+cleverly-tmle `86644706..f0bb50f6`.
+
+**Verdict: revise, text only.** The design and the driver are ready. One line of the brief would stop every runner for no reason (R1). One docstring sentence gives the wrong reason for the new size (R2), and it is in the code to be pinned.
+Fix R1 to R3 before the pin. No further review is needed if the fixes are the ones below.
+
+## Open findings
+
+| # | severity | finding | before the run? |
+| --- | --- | --- | --- |
+| R1 | major, one-line fix | The brief's first check fails in a new shell, and the brief calls that a STOP | yes |
+| R2 | minor | The docstring gives the wrong reason for 40,000 draws | yes, before the pin |
+| R3 | minor | The brief's STOP leaves the draw process running | yes |
+| R4 | nit | The outcome table does not cover five folds undetermined in both cells | with R1 |
+| R5 | nit | A relaunch overwrites the log, so the reported CPU-hours are too low | no |
+
+**R1.** Shell variables do not last between Bash calls. The first check uses `$PY` and `RUN` without reading `x310-env.sh`. I ran the line's form in a shell without them: `-c: command not found`, exit code 127.
+The brief says that anything but `2` is a STOP. Fix: start the line with `source /home/user/x310-env.sh && `.
+
+**R2.** The docstring of `two_fold.py` says that at 0.024 "20,000 draws leave too little chance of a verdict". The chance of a pass there is 0.95. The declaration has the right reason: the expected value is uncertain (SE 0.008), and averaged over that error the chance is
+0.74 at 20,000 draws and 0.84 at 40,000. Fix: "because the refit puts its five-fold `excess` near 0.024 with a standard error of 0.008, and 20,000 draws would often leave a value above that undetermined".
+
+**R3.** The file `x310-shard.pid` holds the id of the outer `bash`. I ended such a wrapper, and its child kept running. On a STOP the draw process and its workers would go on with the wrong round.
+Fix: `kill $(cat /home/user/x310-shard.pid); pkill -f '[t]ests.studies.two_fold_run'`. The machine runs nothing else with that name.
+
+**R4.** The row "five folds undetermined" rests the message on "the pass in the other cell". If both cells stay undetermined there is no such pass. This is unlikely. Fix: "on the pass in the other cell, if there is one".
+
+**R5.** `> x310-shard.log` starts an empty log at each launch, and a finished chunk then prints 0 CPU-seconds. Brief 5 did the same. The rows hold their own seconds, so nothing is lost. Say in the report that a relaunch happened, or append with `>>`.
+
+## The ten earlier findings
+
+| # | state |
+| --- | --- |
+| 1 | closed in the declaration and the code. R2 is left in the docstring |
+| 2 | closed for `words`. The folder and the page blocks are left to the packing step, as agreed |
+| 3 | closed |
+| 4 | closed, except R4 |
+| 5 | closed. The new test calls the command for both rounds, with the default for round 1 |
+| 6 | closed in substance. The check is there, but R1 and R3 apply |
+| 7 | closed. All three limits are stated |
+| 8 | closed. The parts are stated. Their sum, about 620 CPU-h with a full third stage, is not, and could be added |
+| 9 | closed |
+| 10 | closed |
+
+## What I checked
+
+**The looks are round-aware wherever round 2 can go.**
+- `plan` (both looks), `read_cell`, `_last_draw`, `refuse_undeclared` and `record_of` take the round from the arguments or the run key. `pack` and `check` reach them through `record_of`, with the key of the runs.
+- The package's second reading takes levels and numbers from the record and reads no look size.
+- Three uses of `LOOKS` stay without a round: the conditional stage (twice), which round 2 refuses, and the sizing, which is the first round's. Its output does not describe round 2. The declaration cites the review's simulation, not that file.
+- `looks_of(cell, 1)` equals `LOOKS[cell]` for all ten cells. In round 2 only the last look of `tmle:ad` differs.
+
+**The size of 40,000 is stated honestly.** The declaration says that the refit drove it, that no draw of round 2 existed, and that no margin or level moved. The first look stays at 5,000 draws.
+I recomputed the chances with a normal formula: margin 0.04, last level 0.008, SE of the log ratio 0.0039 at 20,000 draws and 0.0028 at 40,000. It covers the last look alone.
+
+| true excess | 20,000: formula, table | 40,000: formula, table |
+| --- | --- | --- |
+| 0.020 | 0.99, 1.00 | 1.00, 1.00 |
+| 0.024 | 0.94, 0.95 | 1.00, 1.00 |
+| 0.028 | 0.71, 0.63 | 0.96, 0.95 |
+| 0.032 | 0.33, 0.30 | 0.65, 0.59 |
+| 0.040 | 0.01, 0.01 | 0.01, 0.00 |
+| averaged | 0.75, 0.74 | 0.85, 0.84 |
+
+They agree within the error of 150 simulations. The chance at the margin stays at about the level, so the false-pass chance does not grow. The expected value also adds up: 0.0108 and 0.0133 give 0.024, and their errors give 0.008.
+
+**The brief's other shell lines are right.**
+- All six blocks parse. I ran the stage script with `echo` in place of Python: `$D` splits into the right words, and the three commands carry `--round 2`, the shard and the right output folder.
+- `plan` gives 12, 164 and 125 chunks for every shard, together 301.
+- The log is outside the output folders. The checkpoint script and the restore line use the same path, and the three folder names agree.
+- Costs: 35,000 draws at 49 CPU-seconds are 476 CPU-h. Ten and five folds alone took 37 CPU-seconds a draw in the probe, which gives 360.
+
+`ruff check` and `ruff format --check` pass on the study files and the design test.
+
+## Not checked
+
+- The test modules and the mutations, which were run before. The full suite, `mypy` and the docs build.
+- The 285-draw refit figures and the review's 150-simulation table were not rerun, only compared with the formula.
+- The pin, the fetch, the push and the restore against the real branches, which do not exist yet.
+- The version line `0.2.12 1.9.1 1.2.10`, which the first review checked.
+- The brief for the second look of `tmle:ad`, and the folder and page blocks of round 2, which do not exist yet.
