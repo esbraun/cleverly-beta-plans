@@ -1,6 +1,7 @@
 # Runner brief: the X313 reruns on Claude Cloud
 
-> **Not ready to launch.** `RUN` is pinned once `clustered-arm-reference` has passed as declared (plan 5.1). The row thread fills in `RUN` and the plans commit.
+> `clustered-arm-reference` passed as declared on 2026-12-24 (one red, the expected one), so the rule ships. **`RUN` = `837c744627adf2f3361137192ec8e125d960ee1b`** on cleverly-tmle `claude/project-thread-751ciw`. R1 and R2 may start. R3 waits for its
+> probe. `<plans commit>` is the head of plans `main` when the runner starts.
 
 **Reason for the reruns.** X313 changes the interval of every clustered arm estimate. Each study below is a *fix* (it holds red keys under `X313-few-cluster-width`) or *invalidated* (a paired probe forecasts a new red).
 
