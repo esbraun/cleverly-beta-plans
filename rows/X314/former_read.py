@@ -169,7 +169,7 @@ class FormerPath:
 
         with np.errstate(under="ignore"):
             raw = expit(np.log(p) - np.log1p(-p) + delta)
-        # Preserve identity and the historical signed round-trip guard.
+        # Preserve identity and the candidate signed round-trip guard.
         r = np.where(delta > 0, np.maximum(raw, p), np.where(delta < 0, np.minimum(raw, p), p))
         h = r if self.bounds is None else np.clip(r, *self.bounds)
         changed = np.abs(delta[h != r])
