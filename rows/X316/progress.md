@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: Implementation begins after the clean repeat review of rev 2 at 2d3e1d1bfac1. The theorem overstates cancellation under clipping. No code changes or studies yet.
-- Branches: plans `codex/x316-repeat2` @ 9f8bb6af99ef. Library `codex/x316-risks` @ b8da26d12e79.
+- State: G51 correction reviewed clean after notebook remediation. Four targeted score checks passed. No new G51 interval licensed. Wave A has 51 deterministic adapter, truth and support checks passing. Its smallest G17 evaluation history still averages 0.77 events at 16,000. Review sparse risk before declaration.
+- Branches: library `codex/x316-risks` @ 3ad68fdb34a, plans `codex/x316-implementation` @ 0083a7b3e1ce (G51 review).
 - Open PRs: none for the library.
 - Running jobs: none. The project had three running VMs at the planning check. Preview only, no reservation.
 - Scratch: none.
 - Open decisions: none for Eric. Companion studies preserve prior verdicts and difference labels. Counts and timing require separate design review.
-- Next step: check G51 public claims and correct the theorem and table per plan section 2. Preserve the empirical coverage and all unrelated labels. Reconcile the inventory before wave A.
+- Next step: resolve base review, finish controls, tiers, records and declaration. Run the discharge slow notebook check on GCP. Review designs before any study. No live fit, sizing, registration, support change or library PR yet.
