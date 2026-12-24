@@ -2,17 +2,11 @@
 
 ## Current state
 
-- **State:** implemented, reviewed once ([review 1](impl-review-1.md): 0 blockers, 3 majors, 4 smaller, all fixed). The study
-  `snmm-clustered-thin` is declared and not run.
-- **Branches:** cleverly-tmle `claude/project-thread-hp3eyb` holds the code, tests and the study's declaration. It has no PR until the study
-  has passed, because a PR starts CI.
-- **Open PRs:** none in cleverly-tmle.
-- **Study:** the sizing pilot ([study/sizing.txt](study/sizing.txt)) and design reviews [1](design-review-1.md) and [2](design-review-2.md) are done,
-  and their findings fixed.
-- **Next step:** the run from [study/brief.md](study/brief.md), in a run-only thread. Results go to cleverly-tmle `claude/x318-clustered-thin`.
-- **After the run:** the support row licenses `wald_t` (`_support_rows.py`, `cluster_limits.py`, `support_dispositions.py` and their
-  tests), study registration (registry, descriptions, pages, grid), `recorded-before.md` rows, the docs of plan section 7, F28 in the
-  roadmap, release notes, `docs_impact`, `nox -s docs`, PR.
+- **State:** implemented, study run and passed (74 of 74 gates), registered, documented and reviewed. In CI.
+- **Open PRs:** cleverly-tmle #1300, label `full-ci`. Merge as a merge commit when every job is green.
+- **Study:** declared run at `b19edeba`, results at `f82cf47f`. Thin coverage 0.9505 to 0.9555; whole-fit control 0.8507 to 0.8992.
+- **Registration review:** 0 blockers, 9 should-fix, 8 minor. All adopted, except a public roadmap line for X319, which stays in plans.
+- **Next step:** fix CI if needed, merge, close the row, release X319, delete branch `claude/x318-clustered-thin-ckpt`.
 - **Open decisions:** none waiting on Eric.
 
 ## Decisions made in implementation
@@ -22,7 +16,7 @@
   `reference_of` callback.
 - The count is an approximation where several directions decide an estimate. On the two-node laws it reads 2% high with 6 thin rows of
   400, and 5% high with 6 of 120. The tests and docs say so.
-- Until the study passes, a thin estimate reads `experimental`, because the support row licenses no `wald_t`.
+- `G42.clustered` licenses `wald_t` on `spread0`, `spread1` and `packed`. The key cannot see how many clusters decide an estimate, so its limits state what was not measured.
 - The study adds a primary phase of 2,000 fits for each of its six gated cells, as every registered study has. The plan's count of 370,000 is
   the property phase, which design review 1 raised to 470,000 (`dense40` at 160,000).
 
@@ -37,3 +31,4 @@ One dated entry per step, newest last.
 - 2026-12-23: Review 3: 0 blockers, 0 majors, 4 minors, 2 nits, all adopted in rev 4. Plan phase closed and handed off.
 - 2026-12-23: Implemented. Implementation review 1: 0 blockers, 3 majors, 3 minors, 1 nit, all fixed. Study declared.
 - 2026-12-23: Sizing pilot, design reviews 1 and 2 (no blocker, 5 should-fix in all, fixed). The study is ready to run.
+- 2026-12-24: Study run and passed, registered, docs written, registration review fixed. cleverly-tmle #1300 opened.
