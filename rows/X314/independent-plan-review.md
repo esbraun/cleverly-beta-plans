@@ -166,3 +166,16 @@ Library e8935ffeb594, Python 3.13, one BLAS thread per process. Development fits
   has three standard normal covariates, outcome logit −.3 + .5A + .6W1 − .4W2 + .3W3, logistic nuisances with `C=1e4`,
   linear signed reductions, a logistic reduced treatment fit, seeds as above and default folds and bounds.
 - Finding 3: the `arms` block of each S, SW, D and W pilot record.
+
+## X314 responses to the six findings
+
+These are prospective decisions for [plan rev 3](plan.md). They do not clear the hold. The owner of all six items is Codex X314.
+
+| ID | Decision | Where and why |
+| --- | --- | --- |
+| 1 | Adopt | §§1–5, [derivation and archived tally](bound-analysis.md), [solver scope](solver-scope.md). The open equation is the mechanism moment on all 108 missed final solves. Large SEs persist even on some closed solves. Fix the actual likelihood mismatch before further studies. Compare original and repaired stopping on paired data, cross both with both bound policies throughout the ladder and decompose the variance. Expose bound proximity separately. Establish point identity of the warning on the same solver, disclose any solver-induced movements separately and never dismiss them as labelling. |
+| 2 | Adopt | §5 and [development design](boundary-design.md). Measure actual impact by standing-law specification. Include ordinary moderate samples and a fresh n = 1,500 foldwise gate for clear yield and both all-fit and clear calibration. The .07 rule remains only a comparator. |
+| 3 | Adopt | §§2, 4 and 5 with [fixed candidates and decision protocol](boundary-design.md). Condition explicitly for the fourth-moment argument. Compare against plain floors across two arm-size regimes and S. Qualify on separate data. Require near-boundary switch mass and failed mutations. Prefer a floor absent demonstrated incremental benefit. |
+| 4 | Adopt | §§5 and 7. SW is a concentration check only. Keep W and the exact laws for wrong-propensity inference. |
+| 5 | Adopt | §§5 and 7. Pair the warning with an explicit non-H1 bias limitation. Keep L as a control with no requirement for detection by a support count. |
+| 6 | Adopt | §5 and [sizing and stop rules](boundary-design.md#sizing-and-stop-rules). Freeze a complete new gate inventory, distinct conditional denominators and empirical dispersion for each applicable ratio. Include both bound policies, nearby cells and every added event. Treat solver changes as requiring new inputs unless equivalence is proved. Do not use the historical search to select a budget. |
