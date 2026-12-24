@@ -2,9 +2,9 @@
 order: 170.5
 priority: S3
 title: [Read the fold-wise clustered variance and the known-score mass in two fold-evaluated paths](scope.md)
-status: Library PR #1308 open at `codex/x325-folds` @ 7a1953686b86. All reviews and targeted gates passed. CI running.
+status: Library PR #1308 at `codex/x325-folds` @ b7dcaa485e48. CI rerunning after the same-page link fix.
 owner: Codex X325
-next: Check all jobs on #1308 and Red main, admin-merge with a merge commit once green. Verify main CI and close X325.
+next: Verify all checks, including a clean strict build on b7dcaa485e48. Merge #1308 once green, check main CI, archive.
 ---
 
 ## Log
@@ -31,3 +31,4 @@ next: Check all jobs on #1308 and Red main, admin-merge with a merge commit once
 - 2026-12-24: X321 #1307 merged first at b10cc1be853. Its general missing-limit guard also handles the X325 stopping refusal, so both readings retain the new level argument. Switched verification to aa493a50c859 before any checks began. Added the shared part G tests.
 - 2026-12-24: X321 sync review a44e627a7263 passed. On aa493a50c859 all 2,501 targeted tests, lint, formatting and mypy passed. Fixed two docs links in 7a1953686b86. Independent review, prose, strict build and docs impact passed. GCP cleanup verified. Opened cleverly-tmle #1308 at `codex/x325-folds` @ 7a1953686b86.
 - 2026-12-24: X314 (`codex/x314-harness` @ 42e467df5ab) shares tmle.py, summary vocabulary and inference docs with X325 (#1308 @ 7a1953686b86). Existing first-ready order applies. X314 takes earlier merges and preserves clustered refusals.
+- 2026-12-24: Clean CI on 7a1953686b86 identified two additional in-page references absent from the incremental build warnings. Replaced both with the exact subsection title in b7dcaa485e48. Independent review, prose and docs impact passed. No code changed.
