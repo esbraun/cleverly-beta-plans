@@ -1,5 +1,5 @@
 # X314. Repair DR-TMLE treatment targeting and assess sparse arm support
-Rev 7, 2026-12-24
+Rev 8, 2026-12-24
 
 ## 0. Sources read
 
@@ -15,7 +15,7 @@ Rev 7, 2026-12-24
 
 **Why this step.** The reviewer found 153 of 400 S fits with final low-region mean propensity over three times its starting value even after objective and root repairs. Removing the stall exit from the objective repair alone gave ATE coverage .767. In the supplied traces, exact bounded inner roots on draws 7 and 44 raised the mean ratio to 6.75 and 15.06 where the free proposals clipped for comparison gave 1.31 and 1.68. On draw 35 a failed search first pinned every low row, then successive steps moved the ratio to 12.5. Final contact and small scores can both miss the failure. These selected traces motivate the choice. Only the paired test in §5 can settle the frozen regression.
 
-The change covers complete treatment fits with `guard=("Q",)` or both guards, including declared mechanisms, both reductions, both orders, binary and multiple arms, strata, all permitted weighting and sampling designs, projections, training folds, repeats and evaluation companions. Keep each validated declaration and supported sample-weight tilt as the source of initial probabilities. With Q, equation (9) deliberately tilts them. Without Q, retain the existing mechanism rule and no treatment tilt. Preserve `guard=()` equivalence with uncalibrated plain TMLE. Keep the distinct composite and randomized missing-outcome equations and constraints. Audit them and AdaptiveIPTW as shared solver consumers. Demonstrated unsafe behavior there also requires a remedy in X314 before release. Preserve all current refusals.
+The change covers complete treatment fits with `guard=("Q",)` or both guards, including declared mechanisms, both reductions, both orders, binary and multiple arms, strata, all permitted weighting and sampling designs, projections, training folds, repeats and evaluation companions. Keep each validated declaration and supported sample-weight tilt as the source of initial probabilities. With Q, equation (9) deliberately tilts them. Without Q, retain the existing mechanism rule and no treatment tilt. Preserve `guard=()` equivalence with uncalibrated plain TMLE. Keep the distinct composite and randomized missing-outcome equations and constraints. Apply the [shared route audit](route-audit.md) and the binding safeguards below. A solver can return usable-looking numbers even when no permitted probability solves its equation. A later successful update can erase the first failure. Preserve all current refusals.
 
 **Then test whether an additional warning is justified.** Historical counts on the repaired estimator are the default. Add a count rule only on independently confirmed evidence of deficient intervals and useful clear yield. A warning may change qualification only. Require bitwise point and numerical inference identity with that warning bypassed on the identical estimator, safety actions included. Solver and targeting repairs can move points and inference. Isolate, audit and disclose those changes. Do not claim historical point identity from a warning comparison.
 
@@ -87,6 +87,18 @@ At the scale law's expected frequencies there are 36.4 low and 2,160 high treate
 
 ## 3. Implementation
 
+### Required coupled updates on shared paths
+
+Use library `066b8519f64` for these anchors. Preserve the equations and allowed configurations. Check each required inner return on its own design before using it. Stage and roll back by dependency, retain the original error and last safe state, and withhold affected estimates and inference. Do not combine surviving draws to replace a failed estimate.
+
+- For [composite and randomized missing outcomes](missing-safety.md) check the actual product or separate treatment and observation equations. Preserve their distinct constraints, masks and offsets.
+- For [coupled outcome solves](legacy-safety.md) distinguish a failed intermediate from a visible diagnostic on a terminal single solve. Include incremental and projection callers and keep ordinary terminal eligibility rules. Never advertise a failed fold as successful on the strength of a pooled score.
+- For [AdaptiveIPTW](adaptive-safety.md) retain the original key dependencies. A failed update cannot feed the next regression or a targeted estimate. Only independently available outputs survive.
+
+The complete-data free treatment rule applies only to the Q-guarded DR route. The additional safeguards are release requirements. They leave the frozen laws, settings and acceptance criteria unchanged.
+
+### Complete-data treatment and support
+
 Paths relative to `src/cleverly/`. Keep new functions private.
 
 ### Solver and treatment acceptance
@@ -118,7 +130,7 @@ Safety and warning decisions are independent. Retain every applicable reason eve
 
 ## 4. Tests by stage
 
-**Before frozen acceptance.** Test both bounded mechanism branches, the two-row likelihood witness and both outcome orders. Independently recompute the weighted returned objectives and every stopping decision. Include the [recovery witnesses](root-remedy.md#return-and-checks) and all affected consumers, including AdaptiveIPTW. Compare original, objective-only, recovered and targeting-repaired paths through the first divergence. Explain every changed point, curve, eligibility decision and interval.
+**Before frozen acceptance.** Include every fixed control specified in the three shared-path appendices in §3. Require fresh review of the implementation, propagation and evidence impact for each route. Test both bounded mechanism branches, the two-row likelihood witness and both outcome orders. Independently recompute the weighted returned objectives and every stopping decision. Include the [recovery witnesses](root-remedy.md#return-and-checks) and all affected consumers, including AdaptiveIPTW. Compare original, objective-only, recovered and targeting-repaired paths through the first divergence. Explain every changed point, curve, eligibility decision and interval.
 
 Force finite failed (8) prime, intermediate (10) and joint closing outcome returns with small restated scores. Preserve the declared outcome criterion. Before splitting columns or consuming the endpoint, reject each failed step, verify the transaction snapshot, original failure and correct equation in the audit, no subsequent use, and accurate public reason even when (9) never ran. Control with successful inner steps and ordinary stall or closing cap. Include the numerical rank, separation and gradient witnesses in [targeting repair](targeting-repair.md).
 
@@ -176,7 +188,7 @@ All positive gates and negative controls must pass before claiming success. A mi
 
 ### Existing evidence
 
-Use the [targeting reassessment](targeting-evidence.md) for the actual change, including new safety withholding, altered initial arrays, carries, fits and outcomes. Distinguish [objective](solver-scope.md), [root](root-remedy.md#evidence-affected), targeting and any warning effects. Reconcile the entire registry and each gated reader on the implementation base and final diff. Check the X8 reopening clause (`docs/roadmap.md:625`) against any variance change. Verify eligibility, refits, pairing, inference, refusals and gate margins even when points agree. Affected evidence requires a documented [rerun decision](../../guide/studies.md#when-a-study-reruns) taking all layers together. Regenerate invalidated or targeted evidence here. Keep standing records with their manifest and **Recorded before** notes.
+Include each §3 appendix’s registrations and indirect callers in the impact inventory. Extend paired checks through the first rejected step, including cases where only an intermediate failure or eligibility changes. Use the [targeting reassessment](targeting-evidence.md) for the actual change, including new safety withholding, altered initial arrays, carries, fits and outcomes. Distinguish [objective](solver-scope.md), [root](root-remedy.md#evidence-affected), targeting and any warning effects. Reconcile the entire registry and each gated reader on the implementation base and final diff. Check the X8 reopening clause (`docs/roadmap.md:625`) against any variance change. Verify eligibility, refits, pairing, inference, refusals and gate margins even when points agree. Affected evidence requires a documented [rerun decision](../../guide/studies.md#when-a-study-reruns) taking all layers together. Regenerate invalidated or targeted evidence here. Keep standing records with their manifest and **Recorded before** notes.
 
 The following [audit](evidence-audit.md) and [crosswalk](standing-crosswalk.md) concern only the incremental count screen. Never carry their classifications over to the solver, targeting or safety changes.
 
@@ -185,7 +197,7 @@ The following [audit](evidence-audit.md) and [crosswalk](standing-crosswalk.md) 
 
 ## 6. Plots and assessment
 
-Keep the existing result classes, fitted methods, estimators, options, engines, target families, estimands and support keys. The new inference status `drtmle_targeting_unsafe` records a runtime failure. No new `KINDS`, result matrix entry or exemption. Keep public plot, validation, refutation and sensitivity capability decisions for eligible fits. Exercise `test_sweep_coverage.py`, the DR cases of `test_plotting_result_matrix.py`, summaries, frames, save/load, correction and score diagnostics, truncation and simulated-confounding replay, and operations refusing sparse or unavailable inference. Pin existing refusal texts on unchanged cases.
+Keep the existing result classes, fitted methods, estimators, options, engines, target families, estimands and support keys. Use `drtmle_targeting_unsafe` for DR and `targeting_unsafe` for the other affected routes. Keep the route and original cause on the structured rejection and mark dependent inference on surviving fits. Never construct a point to hold a status. No new `KINDS`, result matrix entry or exemption. Keep public plot, validation, refutation and sensitivity capability decisions for eligible fits. Exercise `test_sweep_coverage.py`, the DR cases of `test_plotting_result_matrix.py`, summaries, frames, save/load, correction and score diagnostics, truncation and simulated-confounding replay, and operations refusing sparse or unavailable inference. Pin existing refusal texts on unchanged cases.
 
 For every reader that uses an interval, covariance or inferential status, test a safe contact-only case, an unsafe case and mixed reasons. Preserve point-only operations for unaffected outputs. Never publish the diagnostic state after rollback as an estimate. Keep withheld values out of plots, reports, refits and derived results, including ratios, bands, bootstrap, repeats, nested row records and evaluation outputs. Require specific reasons and no promotion of withheld results. Verify numerical replay where allowed and test a changed bound explicitly. No positive learner certification.
 

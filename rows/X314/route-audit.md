@@ -115,3 +115,11 @@ not occur, and test plain and empty-guard failure visibility and inferential
 eligibility together. Preserve existing refusals and successful equations.
 Re-audit registrations, refits and sweeps touched by any changed eligibility
 before release. Neither finding alone justifies a blanket rerun.
+
+## Response
+
+| Finding | Decision | Plan section |
+| --- | --- | --- |
+| B1 | Adopted, including explicit in-sample configuration for both witnesses | §3 [missing data](missing-safety.md), §4 tests and §5 exposure |
+| B2 | Adopted for coupled solves, with visible diagnostic retention for documented single solves | §3 [outcome paths](legacy-safety.md), §§4–6 |
+| Related AdaptiveIPTW check under §1 | Adopted after confirming a failed bounded arm can reach a refit | §3 [key dependencies](adaptive-safety.md), §§4–6 |
