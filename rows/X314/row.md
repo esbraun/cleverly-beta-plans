@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review of plan rev 5 at `codex/x314-solver-review` @ 468db967d19a.
-hold: no registered run until the plan is amended and reviewed again, see [the review](independent-plan-review.md)
+status: independent review of plan rev 5 done, 1 blocker. Plan amendment needed.
+hold: no launched run and no cleverly-tmle merge until the bound-active targeting is fixed and the plan reviewed again, see [the second review](independent-plan-review-2.md)
 owner: Codex X314
-next: Repeat outside review of [plan](plan.md) including [root recovery](root-remedy.md) and all [responses](independent-plan-review.md). No launches or library merge under hold.
+next: Answer [the second review](independent-plan-review-2.md). Finding 1 first, by replaying frozen pilot draws, which needs no launched run.
 ---
 
 ## Log
@@ -25,3 +25,4 @@ next: Repeat outside review of [plan](plan.md) including [root recovery](root-re
 - 2026-12-24: Objective correction and regression tests on `codex/x314-solver` @ f2b4c9f53e7. [Two feasible-root issues](mechanism-review.md) need separate recovery and repeat review. Rev 5 at 468db967d19a pending clearance.
 - 2026-12-24: [Stopping repeat](outcome-review-2.md) clean on `codex/x314-solver` @ 1bb4914f9b2. [Recovery review](plan-review-5.md) minor answered in 14a7a207a971. Static root implementation in progress. No launches.
 - 2026-12-24: [Recovery repeat](recovery-review-4.md) on `codex/x314-solver` @ 7cc6d29ab1d confirms the interior plateau fix but finds reversed search under rounding. [Check brief](solver-checks.md) reviewed, must repin before use. No launches.
+- 2026-12-24: [Independent review of plan rev 5](independent-plan-review-2.md): 1 blocker, 2 majors. The likelihood repair and root recovery leave law S unchanged, because targeting under the active bound moves small propensities far from their fit. Fix findings 1 to 3 before any launched run. Hold kept.
