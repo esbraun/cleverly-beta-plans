@@ -2,9 +2,9 @@
 order: 170.5
 priority: S3
 title: [Read the fold-wise clustered variance and the known-score mass in two fold-evaluated paths](scope.md)
-status: Library PR #1308 at `codex/x325-folds` @ 42b3a311659c. CI running after two shared-test repairs.
+status: Library PR #1308 on `codex/x325-folds` @ b972dc914678. Running CI after restoring partition arithmetic.
 owner: Codex X325
-next: Verify all CI checks at 42b3a311659c and check Red main, then merge #1308, verify main and archive.
+next: Watch the exact learned endpoint and all remaining jobs. If green and main clear, merge #1308, check main and archive.
 ---
 
 ## Log
@@ -33,3 +33,4 @@ next: Verify all CI checks at 42b3a311659c and check Red main, then merge #1308,
 - 2026-12-24: X314 (`codex/x314-harness` @ 42e467df5ab) shares tmle.py, summary vocabulary and inference docs with X325 (#1308 @ 7a1953686b86). Existing first-ready order applies. X314 takes earlier merges and preserves clustered refusals.
 - 2026-12-24: Clean CI on 7a1953686b86 identified two additional in-page references absent from the incremental build warnings. Replaced both with the exact subsection title in b7dcaa485e48. Independent review, prose and docs impact passed. No code changed.
 - 2026-12-24: Clean docs passed. The widened-interval mutation needed a current source anchor and a control retaining draw metadata. Both focused checks and independent review passed. PR #1308 updated with `codex/x325-folds` @ 42b3a311659c.
+- 2026-12-24: At 42b3a311659c the learned endpoint differed by one last-bit step. Restored partition arithmetic without changing the exact gate. Seven focused cases, a deterministic discriminator and fresh review passed. CI on `codex/x325-folds` @ b972dc914678.
