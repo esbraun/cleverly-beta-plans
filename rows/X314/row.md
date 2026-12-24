@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Waiting for one GCP slot after [pilot clearance](pilot-review-4.md) on `codex/x314-sparse` @ b8036ff0f3dc
+status: Pilot runner waiting on GCP with `codex/x314-sparse` @ b8036ff0f3dc. Adapters on `codex/x314-harness` @ 4ba220db5b9
 owner: Codex X314
-next: Recheck both repos, ownership, capacity and preview. Dispatch a run-only agent with the [pilot brief](pilot-brief.md) once a slot is free.
+next: Run the approved development streams when one slot opens, recheck inventory and cost and interpret the pilot before freezing registration.
 ---
 
 ## Log
@@ -35,3 +35,4 @@ next: Recheck both repos, ownership, capacity and preview. Dispatch a run-only a
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
 - 2026-12-24: Declared ten smoke and pilot settings on `codex/x314-sparse` @ 970ca1e5a8fa. Static checks only. See [mechanical brief](pilot-brief.md).
 - 2026-12-24: Integrated X237 (#1303), [review clean](x237-review.md). [Pilot design](pilot-review.md) and [operations](operations-review.md) cleared after repeat reviews 2 through 4. All three slots occupied. No launch.
+- 2026-12-24: Run-only runner monitoring capacity under [the brief](pilot-brief.md) at plans b3648179b6e4. No reservation. Separate registration preparation on `codex/x314-harness` @ 4ba220db5b9 keeps the pilot pin unchanged.
