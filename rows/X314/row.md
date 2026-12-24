@@ -1,11 +1,25 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: S3, found by the pre-merge review of X151-F18
-owner: none
-next: Derive the calibrated, or otherwise stabilised, influence curve of the DR-TMLE estimate.
+status: Implementation on `codex/x314-sparse` @ b8da26d12e79 after clean [plan review](plan-review-2.md)
+owner: Codex X314
+next: Prove the exact-law identities and counterexample before implementing the warning.
 ---
 
 ## Log
 
 - 2026-12-22: opened from X151-F18's review and the refit of its `DRTMLE_scale` cell.
+- 2026-12-23: Codex X314 claimed the row for planning.
+- 2026-12-23: Claim merged in #2369. Planning compares a single mechanism in the curve and correction with changing only the sparse-arm diagnostic.
+- 2026-12-23: X315 and X314 (planning at b8da26d12e79) may share the F44 roadmap, variance calibration and inference docs. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
+- 2026-12-23: X314 (planning at b8da26d12e79) and X237 (`claude/project-thread-2p7gdd` @ f2bc91d981e (#1303)) may share inference docs and evidence registry. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
+- 2026-12-23: X314 (planning at b8da26d12e79) and X313 (`claude/project-thread-751ciw` @ 03b22e46480) may share arm counts, tmle.py, influence.py, evidence registry and inference docs. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
+- 2026-12-23: X314 (planning at b8da26d12e79) and X319 (`claude/project-thread-95tudv` @ 410c9018558) may share tmle.py, influence.py and inference docs. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
+- 2026-12-23: X314 (planning at b8da26d12e79) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) may share influence.py and inference docs. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
+- 2026-12-23: X314 (planning at b8da26d12e79) and X316 (`codex/x316-risks` @ b8da26d12e79) may share study registration and evidence pages. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
+- 2026-12-23: Plan rev 1 proposes a warning without changing numerical inference. Review the merged revision before coding.
+- 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
+- 2026-12-24: X325 (fold variance and known ATT mass at b8da26d12e79) may overlap X314 on inference docs. First ready lands first within existing dependencies. X325 takes earlier merges and checks the affected routes before PR. No hold requested.
+- 2026-12-23: Review of #2380 at e7c5ca3307ca found one major and three minors. Rev 2 preserves warning reasons, specifies the bounded control, corrects a tail bound and adds user guidance.
+- 2026-12-23: Plan rev 2 (#2391, db2688185e5c) passed repeat review. Start on `codex/x314-sparse` @ b8da26d12e79.
+- 2026-12-23: X314 (`codex/x314-sparse` @ b8da26d12e79) and X237 (#1303 @ f2bc91d981e) also share _support.py. First ready lands first under #2375. X314 will preserve the width checks when taking earlier merges.
