@@ -1,5 +1,9 @@
 # X311 Label the simultaneous band of a targeting curve
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
+
+| Review finding | Decision | Change |
+| --- | --- | --- |
+| [1](plan-review.md), minor | Adopt | Section 1 now names 95% as the nominal level. Section 0 retains the measured 95.55%. |
 
 ## 0. Sources read
 
@@ -20,7 +24,7 @@ Use `supported` only when all the following hold.
 2. The checked grid below one equals the nine default fractions in order, alpha equals 0.05 and the fit uses 2,000 half-samples. Match the normalized values, including a grid supplied without 1. Changing the family changes the maximum, changing alpha moves its quantile, and changing draws changes the empirical quantile procedure. Keep the registered settings as the boundary of the empirical claim.
 3. All nine member rows are supported. Reuse the existing 200 top-row floor and cut checks. One experimental member makes the entire band experimental. Do not import reasons from areas, groups, gain, the structural endpoint, another score's rows or the paired difference.
 
-For a finite band failing any condition use `experimental`. List all distinct applicable reasons in stable order, naming offending shares and the actual setting where useful. Include the measured alternative. For example, “The top 10% has fewer than 200 rows. The study checked joint coverage with 2,000 half-samples. This fit used 50.” Avoid saying the whole configuration was unstudied when only joint coverage is missing. A supported reason should say “The targeting-curves study measured 95% joint coverage over the nine fractions from 10% through 90% for the primary external score in a two-score fit.” Give the observed rate separately if quoted.
+For a finite band failing any condition use `experimental`. List all distinct applicable reasons in stable order, naming offending shares and the actual setting where useful. Include the measured alternative. For example, “The top 10% has fewer than 200 rows. The study checked joint coverage with 2,000 half-samples. This fit used 50.” Avoid saying the whole configuration was unstudied when only joint coverage is missing. A supported reason should say “The targeting-curves study checked joint coverage of the nominal 95% band over the nine fractions from 10% through 90% for the primary external score in a two-score fit.” Give the observed rate separately if quoted.
 
 ## 2. Statistical basis
 
