@@ -19,7 +19,7 @@ Blockers 0, majors 0, minors 1, nits 0.
 
 ## Findings
 
-1. **Minor.** Plan section 1 proposes "measured 95% joint coverage" as a reason to pin and repeat across all surfaces. The evidence page docs/technical-reference/method-evidence/targeting-curves.md lines 116 and 179 records 0.9555 for the nominal 95% band. Describe the target unambiguously before pinning the reason. Suggested text follows.
+1. **Minor.** Plan section 1 proposes "measured 95% joint coverage" as a reason to pin and repeat across all surfaces. The evidence page docs/technical-reference/method-evidence/targeting-curves.md lines 116 and 178 records 0.9555 for the nominal 95% band. Describe the target unambiguously before pinning the reason. Suggested text follows.
 
    "The targeting-curves study checked joint coverage of the nominal 95% band over the nine fractions from 10% through 90% for the primary external score in a two-score fit."
 
