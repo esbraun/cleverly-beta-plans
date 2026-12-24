@@ -337,4 +337,4 @@ operator for all three standard errors of the repair. X237 Part B is merged. Stu
 | Should the many plain fits outside the rows print a note? | Yes. It is one line, it is true, and silence is now ambiguous |
 | License an in-sample continuous fit, the user guide's example? | No, while the estimate's own interval reads experimental. A support row for that estimate would be the first step, and is not this row's |
 | Extend the rows to a declared known mechanism, or other fold counts? | Not now. Each needs its own cells, and neither is a default |
-| Cap other registry rows on p^2/n? | Their caps on p/n are small (.001 to .0015), so p/sqrt(n) reaches only .045 to .067 at n = 2,000 but grows with n. Record it in the implementation's progress log and let the coordinator decide on a row |
+| Cap other registry rows on p^2/n? | Their caps on p/n are small (.001 to .0015), so p/sqrt(n) reaches only .045 to .067 at n = 2,000 but grows with n. Recorded as [X328](../X328/scope.md) |
