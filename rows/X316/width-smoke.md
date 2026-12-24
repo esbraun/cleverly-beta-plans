@@ -13,7 +13,7 @@ deletion. Allow up to two hours to a pushed result after operator availability.
 USD 0.26 estimated maximum reservation at USD 0.13/hour, before storage and
 transfer. No measured rate yet. The planning assumption of 5 CPU seconds per
 fit gives 20 seconds for four fits alone. Measure here.
-The [design](width-design.md) allows three later hours for a census
+The [design](width-design.md) at plans `33ea354437cd` allows three later hours for a census
 including serial verification, and two for recovery. That gives seven hours
 or USD 0.91 overall. Neither later booking is authorized.
 No statistical verdict from this run.
@@ -35,7 +35,7 @@ No statistical verdict from this run.
   every few minutes including during transfers. Keep all private settings, raw
   CLI output, logs, account details and cloud identifiers out of Git and reports.
 
-## Operator · private PowerShell 7
+## Operator · private PowerShell 7.4+
 
 From the clean reviewed plans worktree of the machine's one lean clone, use
 Python 3.11+ with Pacific timezone data and the configured CLI. Stop on every
@@ -48,19 +48,36 @@ reservations privately before returning unstarted work. No blind retries.
 Use a **minimum 600000 ms** command timeout for Git transfers.
 
 ~~~powershell
+if ($PSVersionTable.PSVersion -lt [version]'7.4') { throw 'Need PowerShell 7.4+' }
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $plans = (git rev-parse --show-toplevel)
 $pin = (git rev-parse HEAD)
-git fetch origin codex/x316-recount
-git merge-base --is-ancestor $pin FETCH_HEAD
+git fetch origin refs/heads/main:refs/remotes/origin/main
+git merge-base --is-ancestor $pin origin/main
+if ((git rev-parse HEAD:rows/X316/width-design.md) -ne '4570240eb56af5ef3ed31c6c91d11fa508293b59') { throw 'Design changed' }
 if ((git status --porcelain) -or $pin -ne $env:X316_ASSIGNED_PLANS_SHA) { throw 'Plans pin' }
 if ((git rev-parse HEAD:tools/study_vm.py) -ne 'd5ef3a5d2e4d118f3723d4fc46775d70fb7b161e') { throw 'Launcher changed' }
 $branch = 'codex/x316-width-smoke-ckpt'
 $scratch = Join-Path ([IO.Path]::GetTempPath()) 'x316-width-smoke'
-New-Item -ItemType Directory -Path $scratch
 $ck = Join-Path $scratch 'checkpoint'
-git worktree add -b $branch $ck $pin
+$remote = git ls-remote origin "refs/heads/$branch"
+if ($remote) {
+  git fetch origin "refs/heads/$branch"
+  $tip = git rev-parse FETCH_HEAD
+  git merge-base --is-ancestor $pin $tip
+  if (-not (Test-Path -LiteralPath $ck)) {
+    if (-not (Test-Path -LiteralPath $scratch)) { New-Item -ItemType Directory -Path $scratch }
+    git worktree add --detach $ck $tip
+  }
+  if ((git -C $ck rev-parse HEAD) -ne $tip) { throw 'Checkpoint divergence' }
+} else {
+  if (-not (Test-Path -LiteralPath $scratch)) { New-Item -ItemType Directory -Path $scratch }
+  if (-not (Test-Path -LiteralPath $ck)) { git worktree add -b $branch $ck $pin }
+  if ((git -C $ck rev-parse HEAD) -ne $pin) { throw 'Inspect unpublished work' }
+}
+if ((git -C $ck status --porcelain) -or
+    (Resolve-Path (git -C $ck rev-parse --show-toplevel)).Path -ne (Resolve-Path $ck).Path) { throw 'Inspect checkpoint tree' }
 git -C $ck sparse-checkout add 'rows/X316/**'
 $rel = 'rows/X316/width-smoke'
 $path = if ($env:TMLE_VM_SETTINGS) { $env:TMLE_VM_SETTINGS } else { "$HOME/.config/tmle-studies/settings.json" }
@@ -72,6 +89,14 @@ $ssh = @("--zone=$($c.zone)", '--tunnel-through-iap')
 python tools/study_vm.py $label --hours 2
 ~~~
 
+Use the assigned **post-squash main SHA**. On restart repeat the preflight
+with the original assigned label through the SSH flags only. Inspect any
+unpublished work or remote divergence privately before proceeding. Reconnect
+to an existing instance without previewing or launching. A replacement needs
+a new assignment and label. From launch onward any failure, including a
+terminating native error, goes directly to private instance, reservation,
+disk and backup inspection and the cleanup section. Never abandon a live VM.
+
 Require one available slot and a fresh label. Only on final assignment,
 repeat the checks and run the following, one command at a time. Wait for
 this VM's own ready marker before copying the public helper from the pinned
@@ -80,8 +105,27 @@ private connection for the following runner steps.
 
 ~~~powershell
 python tools/study_vm.py $label --hours 2 --launch
-gcloud @flags storage cat "$($c.artifacts)/$vm/ready.txt"
-git -c core.autocrlf=false checkout-index --prefix="$($scratch.Replace('\','/'))/" tools/wait_run.py
+$deadline = [DateTime]::UtcNow.AddMinutes(15)
+do {
+  $uri = "$($c.artifacts)/$vm/ready.txt"
+  try {
+    $PSNativeCommandUseErrorActionPreference = $false
+    $marker = gcloud @flags storage cat $uri 2>&1
+    $status = $LASTEXITCODE
+  } finally { $PSNativeCommandUseErrorActionPreference = $true }
+  if ($status -eq 0) { break }
+  $detail = $marker -join ' '
+  if (-not $detail.Contains($uri) -or $detail -notmatch 'No URLs matched|No such object|matched no objects|did not match any URLs|matched no URLs') {
+    throw 'Inspect private marker error'
+  }
+  if ([DateTime]::UtcNow -ge $deadline) { throw 'Boot marker timeout' }
+  Start-Sleep -Seconds 30
+} while ($true)
+if (@($marker)[0] -cne $vm) { throw 'Wrong VM marker' }
+if (-not (Test-Path -LiteralPath "$scratch/tools/wait_run.py")) {
+  git -c core.autocrlf=false checkout-index --prefix="$($scratch.Replace('\','/'))/" tools/wait_run.py
+}
+if ((git hash-object --no-filters "$scratch/tools/wait_run.py") -ne '6b10e60581009612e691f8bd7947d4425b544c7b') { throw 'Wrong helper' }
 gcloud @flags compute scp "$scratch/tools/wait_run.py" "${vm}:wait_run.py" @ssh
 gcloud @flags compute ssh $vm @ssh
 ~~~
@@ -102,7 +146,7 @@ set -euo pipefail
 test -f /run/study-ready
 export W="$HOME/x316-width"
 export O="$W/out" D="$W/head/tests/studies/curve_levels_replay.py"
-export H=90b8de50d692fdd263cf3057e50ac70a12ca68d0
+export H=4332c5dfc7721a44a5da9f863219f77b1f2d248a
 export B=db5a9683934db995ba3cf55a94ab8915f22b5108
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MPLBACKEND=Agg
@@ -133,7 +177,7 @@ for side in base head; do (
   .venv/bin/python -I -c 'import cleverly,pathlib,sys; assert sys.version_info[:2]==(3,13) and pathlib.Path(cleverly.__file__).resolve().is_relative_to(pathlib.Path.cwd()/"src")'
   test -z "$(git status --porcelain)"
 ); done
-test "$(git hash-object "$D")" = f4a84c4c749fa744c0e99c73dbddbbeedeb3f157
+test "$(git hash-object "$D")" = b2f4682e2f092fb12d26601734a12f632f1bce7f
 mkdir "$O"
 ~~~
 
@@ -144,13 +188,69 @@ for atomic hard links. Never put logs, timing records or archives in out.
 
 ## Runner · checkpoint and polling commands
 
-Create these scratch helpers once. The snapshot includes only complete,
+Create these scratch helpers once. Run the verifier from start before each step.
+On recovery restore the checkpoint before starting anything. The snapshot includes only complete,
 atomically published files. Take a stable prefix in order, never the runner's
 temporary staging area. The wait helper uploads only, since its subprocess
 timeout is too short for Git. The operator pushes each snapshot separately.
 
 ~~~bash
 source "$HOME/x316-width/env"
+cat >verify <<'SH'
+#!/bin/bash
+source "$HOME/x316-width/env"
+for side in base head; do (
+  cd "$side"
+  .venv/bin/python -I - <<'PY' > "$W/$side.env.json"
+import hashlib,json,os,platform
+from pathlib import Path
+from importlib.metadata import version
+keys = ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS",
+        "VECLIB_MAXIMUM_THREADS","NUMEXPR_NUM_THREADS")
+assert all(os.environ[k]=="1" for k in keys)
+print(json.dumps(dict(python=platform.python_version(),
+    lock=hashlib.sha256(Path("uv.lock").read_bytes()).hexdigest(),
+    threads={k:os.environ[k] for k in keys},
+    **{p:version(p) for p in ("numpy","pandas","scipy","scikit-learn","pyarrow")})))
+PY
+); done
+cmp "$W/base.env.json" "$W/head.env.json"
+cd head
+.venv/bin/python -I - "$1" <<'PY'
+from pathlib import Path
+import json, os, sys
+sys.path.insert(0, str(Path.cwd()))
+from tests.studies import curve_levels_replay as r
+mode = sys.argv[1]
+root = Path(os.environ["O"])
+env = json.loads((root.parent/"head.env.json").read_bytes())
+names = sorted(d.name for d in root.iterdir())
+expected = ["smoke-base-0001","smoke-head-0001"]
+assert mode in ("empty","prefix","base","head")
+if mode == "prefix":
+    assert names in (expected[:1],expected)
+else:
+    assert names == expected[:{"empty":0,"base":1,"head":2}[mode]]
+rows = r._evidence(Path.cwd())
+pairs = []
+for name in names:
+    p = root/name
+    ids = r._inventory(p, range(2), complete=False)
+    if mode != "prefix" or name != names[-1]:
+        r._inventory(p, range(2), complete=True)
+    h = r._load(p/"part.json")
+    assert h == dict(name=name, declaration=r._declaration(os.environ["H"],6),
+                     ids=[0,1], environment=env)
+    pairs.append([r._block(p,i,r._digest(r._json(h)),rows[i]) for i in ids])
+    print(name, ids)
+if len(pairs)==2:
+    for i,b in enumerate(pairs[1]):
+        a = pairs[0][i]
+        r._pair(a,b)
+        r._project(a)
+        r._project(b)
+PY
+SH
 cat >snapshot <<'SH'
 #!/bin/bash
 source "$HOME/x316-width/env"
@@ -188,7 +288,7 @@ cat >step <<'SH'
 source "$HOME/x316-width/env"
 case "$1" in
   checks) cd head
-    set -- .venv/bin/python -m pytest -q tests/unit/test_curve_levels_{masks,columns,replay,recount}.py ;;
+    set -- .venv/bin/python -m pytest -x -v tests/unit/test_curve_levels_{masks,columns,replay,recount}.py ;;
   base|head) side=$1
     shift
     cd "$side"
@@ -196,7 +296,7 @@ case "$1" in
   notebook) cd head
     test -f reviews/notebook-review/probes/discharge-to-readmission/probe.log
     git ls-files --eol docs/examples/discharge-to-readmission.ipynb | grep 'w/lf'
-    set -- .venv/bin/python -m pytest -q tests/unit/test_documentation_runtime.py -k discharge -m slow ;;
+    set -- .venv/bin/python -m pytest -x -v tests/unit/test_documentation_runtime.py -k discharge -m slow ;;
   *) exit 2 ;;
 esac
 .venv/bin/python "$W/measure.py" "$@"
@@ -206,6 +306,17 @@ SH
 cat >start <<'SH'
 #!/bin/bash
 source "$HOME/x316-width/env"
+case "$1:$#" in
+  checks:1|base:1) bash verify empty ;;
+  head:1) bash verify base ;;
+  notebook:1) bash verify head ;;
+  base:2|head:2)
+    test "$2" = --resume
+    bash verify prefix
+    test -f "$O/smoke-$1-0001/part.json"
+    test ! -e "$O/smoke-$1-0001/0001.json.gz" ;;
+  *) exit 2 ;;
+esac
 job=$(mktemp -d "$W/$1-XXXXXXXX")
 export donefile="$job/done"
 nohup bash "$W/step" "$@" >"$job/log" 2>&1 </dev/null &
@@ -227,15 +338,43 @@ SH
 ~~~
 
 Start **one** line at a time, polling through completion and applying all
-checks and transfers below before the next line. Use foreground
-`source "$HOME/x316-width/env" && bash poll` with timeout 3300000 ms,
-checking the live call and uploaded list every two minutes. If refused or
-paused, use `MINUTES=9 bash poll` after sourcing, timeout 600000 ms, and
-report the fallback. Status 0 means poll again, 10 requires the done file
-and clean log exit, 11 means stopped and 12 means checkpoint failure.
-Inspect the log privately and check the reported checkpoint status even
-on 10. No stdout pipes. If upload failed, check existing objects and use
-`time bash snapshot` manually for a new label. No fit retry.
+checks and transfers below before the next line. Use this foreground
+check with timeout 3300000 ms. If refused or paused use `MINUTES=9 bash poll`
+in the conditional with timeout 600000 ms and report the fallback.
+
+~~~bash
+source "$HOME/x316-width/env"
+job=$(cat current)
+if bash poll >"$job/status"; then rc=0; else rc=$?; fi
+cat "$job/status"
+case "$rc" in
+  0) echo 'Still running, poll again' ;;
+  10)
+    test -f "$job/done"
+    case "$(basename "$job")" in
+      base-*|head-*) grep -q '^finished .* ckpt=ok ' "$job/status" || { echo 'Check upload'; exit 1; } ;;
+      *) grep -q '^finished .* ckpt=none ' "$job/status" || exit 1 ;;
+    esac ;;
+  11) echo 'Stopped, inspect log and checkpoint status'; exit 11 ;;
+  12) echo 'Checkpoint failure, check live process'; exit 12 ;;
+  *) exit "$rc" ;;
+esac
+~~~
+
+Inspect logs privately, including the independent checkpoint field on 10
+and 11. Only 10 with a clean log, done file and correct checkpoint may
+advance. If upload failed inspect existing objects and use `time bash snapshot`
+for a new label. Keep monitoring any live PID. No fit retry. During every
+blocking call the operator uses a second private IAP SSH connection to run
+this foreground watch. Read it every two minutes and transfer new labels
+immediately in the operator shell. Stop the watch after the final upload.
+
+~~~bash
+while true; do
+  if test -f "$HOME/x316-width/uploaded"; then cat "$HOME/x316-width/uploaded"; fi
+  sleep 120
+done
+~~~
 
 ~~~bash
 source "$HOME/x316-width/env" && bash start checks
@@ -253,36 +392,11 @@ re-estimation before new work. Time validation and measure bytes.
 
 ~~~bash
 source "$HOME/x316-width/env"
-cd head
-time .venv/bin/python -I - <<'PY'
-from pathlib import Path
-import os, sys
-sys.path.insert(0, str(Path.cwd()))
-from tests.studies import curve_levels_replay as r
-root = Path(os.environ["O"])
-names = sorted(d.name for d in root.iterdir())
-assert names in [["smoke-base-0001"], ["smoke-base-0001","smoke-head-0001"]]
-rows = r._evidence(Path.cwd())
-env = None
-pairs = []
-for name in names:
-    p = root/name
-    r._inventory(p, range(2), complete=True)
-    h = r._load(p/"part.json")
-    env = env or h["environment"]
-    assert h == dict(name=name, declaration=r._declaration(os.environ["H"],6),
-                     ids=[0,1], environment=env)
-    pairs.append([r._block(p,i,r._digest(r._json(h)),rows[i]) for i in range(2)])
-if len(pairs)==2:
-    for a,b in zip(*pairs, strict=True):
-        r._pair(a,b)
-        r._project(a)
-        r._project(b)
-print(len(pairs), "complete sides")
-PY
+time bash verify base    # after fresh or resumed base only
 du -sb "$O"/smoke-*
 ~~~
 
+After head, use `time bash verify head` instead, then measure bytes again.
 Require one side after base, two after head. Once both are verified and
 pushed, only if assigned, still outstanding and at least 60 minutes remain,
 run `source "$HOME/x316-width/env" && bash start notebook` with the same
@@ -333,7 +447,7 @@ for n,b in data.items():
     values[n] = v
 first = values[allowed[0]]
 d = first['declaration']
-assert d['head']=='90b8de50d692fdd263cf3057e50ac70a12ca68d0'
+assert d['head']=='4332c5dfc7721a44a5da9f863219f77b1f2d248a'
 assert d['base']=='db5a9683934db995ba3cf55a94ab8915f22b5108'
 assert d['shards']==6 and d['smoke']==[0,1]
 for n,v in values.items():
@@ -400,7 +514,9 @@ clean worktree. No force, credentials on VM, PR or unrelated changes.
 
 On disconnect inspect the same worker, current PID, logs, done file, uploaded
 list, output and remote before doing anything else. Reattach to a live process.
-For preemption record lost time, last verified prefix and exact open step.
+On verification or transport failure retain private copies and inspect logs,
+objects, running processes and disks. Secure any untransferred files before
+cleanup, without publishing unverified output. For preemption record lost time, last verified prefix and exact open step.
 Only on a new assignment after checking ledger, old VM and disk, use a fresh
 label x316-width-smoke-b, identical reviewed environment, operator checkpoint
 branch and pins. No fallback, automatic relaunch or re-use of an old label.
@@ -417,8 +533,20 @@ gcloud @flags compute scp --recurse "$ck/$rel/smoke-head-0001" "${vm}:x316-width
 ~~~
 
 Check clean checkout, remote SHA, re-hash all restored files against the listed
-Git blobs (`git hash-object --no-filters` on the VM), and recheck evidence and
-pairing for complete parts. Never resume a failed block. Only for an interrupted
+Git blobs (`git hash-object --no-filters` on the VM), then run the following before any fit.
+
+~~~bash
+source "$HOME/x316-width/env"
+time bash verify prefix
+~~~
+
+Require complete base if head exists. Only the last part can be partial.
+All present blocks must pass, including pairing for every common ID. If
+both complete, use `bash verify head` and do not restart. For complete base
+alone use `bash verify base` before fresh head. If the environment differs,
+stop before any fit. On replacement set `uv sync --locked --python` to the
+exact recorded 3.13 patch in both setup calls, retaining `--extra dev`.
+Never resume a failed block. Only for an interrupted
 valid prefix, run `source "$HOME/x316-width/env" && bash start base --resume`
 or the corresponding `bash start head --resume`, then poll as above. The driver
 checks provenance and all published blocks before missing indices. Require
@@ -428,8 +556,9 @@ automatic restart of an interrupted atomic test. Time from interruption
 through verification and first new block if recovery occurred. Otherwise
 report recovery unmeasured and time the ordinary verification separately.
 
-Delete this worker promptly after its last assigned step and verified backup,
-even on failure. Verify this instance and its disk are absent privately.
+On all exit paths inspect instances and disks first. If the assigned worker
+is already absent skip deletion and check its disk. Delete this worker promptly after its last assigned step and verified backup,
+even on failure. Never delete another worker. Verify this instance and its disk are absent privately.
 
 ~~~powershell
 gcloud @flags compute instances delete $vm --zone=$($c.zone)

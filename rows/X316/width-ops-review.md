@@ -54,3 +54,17 @@ encoding agree with _checkout, _run and _write. The operator checks
 regular-file prefixes and staged bytes, keeps credentials off the worker
 and holds uncertain free text privately before publication. No shared
 test or allow-list changes in this brief. No census approval.
+
+## Remediation for repeat review
+
+Against review 02fed48e21f1. Static changes only, no Python, tests or VM.
+The revised brief is Git blob 038731a97bae5daeb81985705f08c2b30fc82294. Pins checked against the
+library and plans trees. No launch approval.
+
+| Finding | Revised operator instructions |
+| --- | --- |
+| Major 1 | Preflight both live interpreters using every driver environment field before each step. Prefix mode checks every present block, complete base before head and all common pairs. Normal acceptance requires exact directories and complete IDs. Reopen the checkpoint worktree at the verified remote tip and refuse divergence. |
+| Major 2 | Require PowerShell 7.4+ and terminating native failures. During the bounded boot wait inspect the marker command status explicitly, retry only a missing assigned marker and restore native handling in finally. Route failures to private inspection and cleanup. |
+| Major 3 | Capture the blocking poll status inside a conditional, require done and successful upload independently, inspect stopped or failed jobs, and assign the operator a second IAP connection for two-minute watches. |
+| Minor 1 | Both targeted pytest commands now use -x -v to stop on first failure and identify each selected case. |
+| Minor 2 | Use the post-squash assignment on origin/main. Pin design 33ea354437cda44d55ad8c7958c01a9162b401d5 by blob 4570240eb56af5ef3ed31c6c91d11fa508293b59, library 4332c5dfc7721a44a5da9f863219f77b1f2d248a on VM and operator, and replay blob b2f4682e2f092fb12d26601734a12f632f1bce7f. Base and lock unchanged. |
