@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Pilot ready at c7f6f61e36b, awaiting GCP. Building advisory adapters separately on `codex/x315-impact` @ 5d82a8f7a34.
+status: Pilot waiting for GCP capacity. First eight advisory readers on `codex/x315-impact` @ 370c58fc03a need branch review.
 owner: Codex X315
-next: Complete advisory adapters during the slot wait. Check both mains, ownership and reviewed source before pilot. Hold all registered runs for safety and review.
+next: Finish remaining probe adapters and review each group. Keep the pilot at its reviewed pin pending main changes and a slot.
 ---
 
 ## Log
@@ -26,3 +26,4 @@ next: Complete advisory adapters during the slot wait. Check both mains, ownersh
 - 2026-12-24: [Driver repeat](pilot-implementation-repeat.md) on `codex/x315-pilot-repeat` @ 7243f137be4b confirmed projection and denominator fixes but retained a diagnostic finding. 14 deterministic checks passed. Draft rerun calculations on `codex/x315-registered-design` @ ed968678d5fb. GCP preview USD 0.26, three occupied slots.
 - 2026-12-24: All 18 driver checks passed. Clean [driver](pilot-implementation-repeat2.md) and [design](pilot-design-repeat.md) repeats, [brief](pilot-brief.md) pinned on `codex/x315-pilot-readiness` @ 0a9ada6b2585. All slots occupied by X310 and X313. No VM reserved.
 - 2026-12-24: [Advisory driver](impact-runtime.md) started. New X321 default-level registration is unaffected. [Multi-arm and case-control](rerun-multi-case.md), [two-phase](rerun-two-phase.md) and [OVB](rerun-ovb.md) planning worksheets on `codex/x315-impact-runtime` @ 68cf95cb4638. No registered run authorized.
+- 2026-12-24: [Advisory mechanics](impact-operator.md) at `codex/x315-impact-readers` @ 3adf39aed74b. Library `codex/x315-impact` @ 370c58fc03a includes Wald, cross-fit and ordinary readers plus six test registrations. CSV checks are preliminary. Historical samples, full reader behavior and archive parity require GCP.
