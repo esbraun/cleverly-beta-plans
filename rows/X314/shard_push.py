@@ -13,6 +13,7 @@ uncommitted pending SHA directory aside after unstaging its exact path.
 Stop on any unexplained changes. Never ack on error or force push.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -80,9 +81,13 @@ def publish(args):
     baseline = None if args.tip == "root" else parent
     require(prior == baseline or (head != parent and prior == head), "unexpected remote")
     snapshots, _ = backup.history(chain, args.tip, ref)
-    require(set(git("ls-tree", "--name-only", f"{parent}:{prefix}").splitlines())
-            == {p.name for p, _ in snapshots} if snapshots else
-            not git("ls-tree", parent, "--", prefix), "wrong receipt chain")
+    directories = git("ls-tree", "--name-only", parent, "--", prefix + "/").splitlines()
+    require(set(directories) == {f"{prefix}/{p.name}" for p, _ in snapshots},
+            "wrong receipt chain")
+    if snapshots:
+        require(git("log", "-1", "--format=%s", parent)
+                == f"X314 checkpoint {i}/{k} {args.tip}", "wrong previous checkpoint")
+    require(not (chain / pending).is_junction(), "unsafe pending folder")
 
     result = backup.verify(chain, args.tip, ref, args.download, pending)
     folder = chain / pending
@@ -92,16 +97,18 @@ def publish(args):
     blobs = {}
     for name, sha in expected.items():
         path = folder / name
-        backup.read(path, sha)
-        rel = path.relative_to(work).as_posix()
-        blobs[rel] = git("hash-object", "--no-filters", "--", rel)
+        raw = backup.read(path, sha)
+        blob = hashlib.sha1(f"blob {len(raw)}\0".encode(), usedforsecurity=False)
+        blob.update(raw)
+        blobs[path.relative_to(work).as_posix()] = blob.hexdigest()
+        del raw
 
     def check_tree(tree):
         changes = git("diff-tree", "--no-renames", "--no-commit-id", "-r", "--name-status",
                       parent, tree)
         require(changes.splitlines() == sorted("A\t" + p for p in blobs), "unexpected delta")
         entries = git("ls-tree", "-r", tree, "--", f"{prefix}/{pending}")
-        require(entries.splitlines() == sorted(f"100644 blob {oid}\t{p}" for p, oid in blobs.items()),
+        require(sorted(entries.splitlines()) == sorted(f"100644 blob {oid}\t{p}" for p, oid in blobs.items()),
                 "Git changed public bytes")
 
     message = f"X314 checkpoint {i}/{k} {pending}"
