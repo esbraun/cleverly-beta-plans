@@ -2,9 +2,9 @@
 order: 193
 priority: S3.2
 title: [Check that the joint band control can distinguish zero gain](scope.md)
-status: S3 implementation and claims reviewed, remediation required
+status: S3 corrections pushed for repeat reviews and GCP checks
 owner: Codex X210
-next: Correct the stacked quantile table and join warning. Repeat the affected reviews before the library PR.
+next: Repeat the statistical and implementation reviews of f83a8ad0519 and run checks.md when a VM slot opens.
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: Correct the stacked quantile table and join warning. Repeat the affected r
 - 2026-12-23 Independent repeat review cleared finding 1. No new rule, study or rerun. Implementation follows plan 7ee81a72d380.
 - 2026-12-23 Ten targeted checks passed at f3029692767. No changes to the registered predicates. All three shared VM slots occupied. No X210 launch.
 - 2026-12-23 At 2167189dc89 the 13 focused tests, changed-file Ruff and docs impact passed. Statistical review found stale stacked quantile figures. Implementation review found a pandas warning and PR wording nit. GCP shared slots still occupied.
+- 2026-12-23 Fixed all review findings. Three targeted tests passed without warnings. No change to a registered rule. All three VM slots occupied, check brief ready.

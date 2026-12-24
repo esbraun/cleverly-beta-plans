@@ -18,3 +18,9 @@ X210 statistical claims review of `codex/x210-coverage`, `e4fbbc29054e...e2e9665
 **Major — stacked-arm-indexed-missing-outcome-cvtmle.md:304–309.** The table and explanation immediately defining the revised quantile claim retain the former 1,000-draw calculation, contradicting line 419. The current test uses `DEFAULT_N_REPLICATES` from `src/cleverly/inference/multiplier.py:411`. At 10,000 draws its target level is (9999 × 0.95 + 1)/10001 = 0.94991 rounded. The stated minimum mutation gap of 0.08 fails for L2 (0.0754 per test commentary). The test requires both gaps above 0.07. The 0.005 tolerance clears the observed absolute offset by more than four Monte Carlo standard errors of the mean. It is not itself four standard errors. See `tests/unit/test_arm_indexed_cvtmle_method_study.py:333–348,387–398,441–474`.
 
 Limit the amendment to the stacked quantile explanation, table and focused checks. Correct the draw count, adjusted target, mutation bound and uncertainty wording. Omit the obsolete 0.054 or give the test's approximate per-draw-set quantile SD range 0.0166–0.0174. Retain the existing 0.005 rule and distinguish the two mutations from the band versus pointwise comparison. No new statistical rule or rerun is needed.
+
+## Remediation
+
+| Finding | Disposition | Reason |
+| --- | --- | --- |
+| Stacked quantile table | Fixed in f83a8ad0519 | The table now follows the 10,000-draw test and the observed offset. It states the mutation gap and the L3 calibration result separately. The documentation witness failed before correction and passed after it. |
