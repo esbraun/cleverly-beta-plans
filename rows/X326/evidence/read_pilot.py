@@ -1,0 +1,65 @@
+"""Summarise the pilot's draws: python read_pilot.py OUT.csv IN.parquet [IN.parquet ...]
+
+A file whose name holds "_a" is a run of the adaptive law. One row per fit, estimand, strength and
+end: standardized bias, SE ratio, and one-sided coverage of the shipped, normal and repaired limits.
+
+The pilot did not run cf_y = cf_d = 0.1 (multiplier .1054). Its rows here are exact all the same, for
+the bias, the SE ratio and the normal limit: on one draw the error of an end is linear in the
+strength and its variance is quadratic, so three measured strengths give both.
+"""
+
+import sys
+
+import numpy as np
+import pandas as pd
+from scipy.stats import norm
+
+FIT = ["law", "family", "folds", "n", "p", "estimand"]
+MODERATE = float(np.sqrt(0.1 * 0.1 / 0.9))
+
+parts = []
+for name in sys.argv[2:]:
+    law = "adaptive" if "_a" in name.rsplit("/", 1)[-1] else "glm"
+    parts.append(pd.read_parquet(name).assign(law=law))
+frame = pd.concat(parts)
+lost = frame[frame.strength.isna()].groupby(FIT).size()
+frame = frame[frame.strength.notna()]
+
+
+def moderate(frame):
+    """The rows at the moderate strength, by interpolation within each draw."""
+    index = [*FIT, "seed"]
+    wide = frame.pivot(index=index, columns="strength")
+    nodes = np.array(sorted(frame.strength.unique()))
+    out = pd.DataFrame({"status": wide["status"].iloc[:, 0]}, index=wide.index)
+    for side in ("l", "u"):
+        out[f"error_{side}"] = (
+            np.interp(MODERATE, nodes[:2], [0.0, 1.0])
+            * (wide[f"error_{side}"][nodes[1]] - wide[f"error_{side}"][nodes[0]])
+            + wide[f"error_{side}"][nodes[0]]
+        )
+        weights = np.linalg.solve(np.vander(nodes[[0, 1, 3]], 3).T, np.vander([MODERATE], 3)[0])
+        squares = wide[f"se_{side}"][nodes[[0, 1, 3]]].to_numpy() ** 2
+        out[f"se_{side}"] = np.sqrt(squares @ weights)
+        for level in (0.95, 0.975):
+            slack = norm.ppf(level) * out[f"se_{side}"]
+            signed = out[f"error_{side}"] * (1 if side == "l" else -1)
+            out[f"w{side}{level}"] = signed <= slack
+    return out.reset_index().assign(strength=round(MODERATE, 4))
+
+
+frame = pd.concat([frame, moderate(frame)], ignore_index=True)
+rows = []
+for key, cell in frame.groupby([*FIT, "strength"]):
+    for end, side in (("lower", "l"), ("upper", "u")):
+        spread = cell[f"error_{side}"].std()
+        row = dict(zip([*FIT, "strength"], key, strict=True), end=end, draws=len(cell))
+        row["refused"] = int(lost.get(key[:6], 0))
+        row["supported"] = (cell.status == "supported").mean()
+        row["bias_sd"] = cell[f"error_{side}"].mean() / spread
+        row["se_ratio"] = cell[f"se_{side}"].mean() / spread
+        for level in ("0.95", "0.975"):
+            for rule, name in (("c", "shipped"), ("w", "normal"), ("m", "repaired")):
+                row[f"{name}_{level[2:]}"] = cell[f"{rule}{side}{level}"].astype(float).mean()
+        rows.append(row)
+pd.DataFrame(rows).round(4).to_csv(sys.argv[1], index=False, lineterminator="\n")

@@ -3,10 +3,11 @@ priority: S3
 title: [Decide which levels the plain omitted-variable limits may claim](scope.md)
 status: planning (claimed 2026-12-24); implement after X321
 owner: thread "Plan which levels plain omitted-variable limits may claim"
-next: Write plan.md, then its review; implementation goes to a separate thread.
+next: Plan review of rev 1, in a fresh context; then implementation in a separate thread, after X321 merges.
 ---
 
 ## Log
 
 - 2026-12-23: X326 opened by the X321 plan review.
 - 2026-12-24: claimed for the plan phase (plan and plan review only).
+- 2026-12-24: plan rev 1. It found a coverage defect in the limits of binary arm means, and Part A repairs it.

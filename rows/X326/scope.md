@@ -14,6 +14,12 @@ with no reading, so a user cannot tell what was measured. Two studies cover it:
 
 Both read plus or minus 1.96 SE, which is one-sided .975. The default limit is one-sided .95.
 
+## Found while planning (2026-12-24): a coverage defect
+
+The limits of a binary arm mean (`ey1`, `ey0`, and the regime, shift, stratum and learned-rule values that share the code) read the logit scale at
+the moved end of the bound, and can cover far too little: .87 where .95 is stated, at cf_y = cf_d = .5 ([evidence/repro.py](evidence/repro.py),
+[evidence/pilot.csv](evidence/pilot.csv)). The repair is Part A of [plan.md](plan.md), and it may merge alone.
+
 ## What the plan must settle
 
 1. Whether the plain bound gets registry rows, by which estimands, learners and fold schemes, and at which levels and strengths.
