@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: [Plan rev 1](plan.md) ready for independent review against cleverly-tmle `main` @ b8da26d12e79
+status: [Plan rev 2](plan.md) ready for independent repeat review against cleverly-tmle `main` @ b8da26d12e79
 owner: Codex X314
-next: Review the shared-mechanism counterexample, warning and study sizing before implementation.
+next: Check the four remediations against revision 1 before implementation.
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: Review the shared-mechanism counterexample, warning and study sizing befor
 - 2026-12-23: Plan rev 1 proposes a warning without changing numerical inference. Review the merged revision before coding.
 - 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
 - 2026-12-24: X325 (fold variance and known ATT mass at b8da26d12e79) may overlap X314 on inference docs. First ready lands first within existing dependencies. X325 takes earlier merges and checks the affected routes before PR. No hold requested.
+- 2026-12-23: Review of #2380 at e7c5ca3307ca found one major and three minors. Rev 2 preserves warning reasons, specifies the bounded control, corrects a tail bound and adds user guidance.
