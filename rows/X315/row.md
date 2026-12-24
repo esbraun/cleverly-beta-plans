@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Implementing the paired development diagnostic on `codex/x315-variance` @ 0250ac1bfed. No default changes.
+status: Diagnostic reviewed and ready on `codex/x315-variance` @ 11729a2a8d05. Waiting for one of three shared GCP slots. No VM launched.
 owner: Codex X315
-next: Finish the law adapters, guard and driver. Review the implementation and quantitative declaration independently before any GCP smoke.
+next: Recheck both repositories and capacity, then run the [smoke brief](diagnostic-brief.md) with a separate runner. Confirm timings and ownership before development.
 ---
 
 ## Log
@@ -28,3 +28,4 @@ next: Finish the law adapters, guard and driver. Review the implementation and q
 - 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
 - 2026-12-23: Implementation started after #2400. Diagnostic keys, partitions and bridges on `codex/x315-variance` @ 868a7ec526b. [Operator procedure](operator.md) on `codex/x315-diagnostic` @ b3fe98c8be5d. No launches.
 - 2026-12-23: X315 (`codex/x315-variance` @ 0250ac1bfed) and X316 (`codex/x316-risks` @ 3ad68fdb34a) also share tests/tiers.py. First ready lands first, preserving both sets of entries and existing dependencies.
+- 2026-12-24: [Implementation](diagnostic-review.md) and [design](diagnostic-design-review.md) cleared on `codex/x315-code-review` @ c8b00e137f0e for library `codex/x315-variance` @ 11729a2a8d05. Passed 28 deterministic checks and three tier checks. Waiting for a VM slot. No fits yet.
