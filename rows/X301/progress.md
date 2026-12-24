@@ -2,10 +2,10 @@
 
 ## Current state
 
-S3 cleverly-tmle #1301 in CI on `codex/x301-growth` @ 25ac957524f. Final fixture review `codex/x301-ci` @ b443414bd477 passed. Five affected fixture cases and 11 support and assessment checks passed. Docs impact passed with the evidence index waiver. Opened cleverly-tmle #1301 at 25ac957524f.
+S3 cleverly-tmle #1301 merged at b6a1b2308b7, main CI 51501768527 pending. Merged cleverly-tmle #1301 as b6a1b2308b7 after 28 successful checks and three inapplicable jobs. The merged tree matches the merge of X318 main f24f8952405 and `codex/x301-growth` @ 25ac957524f. Main run 51501768527 started.
 
-Library `codex/x301-growth` @ 25ac957524f. Plans `codex/x301-ci` @ b443414bd477.
+Library `codex/x301-growth` @ 25ac957524f merged. No changes to study evidence or _support_rows.py. No GCP resources used.
 
-Library #1301 is mergeable with CI 51494720870, docs-impact 51494720857 and verification 51494720844 running. No studies or pending user decisions.
+No open library PR, running studies or pending user decisions.
 
-Watch every job on #1301. Check red main issues and mergeability before merging, then verify main and archive X301.
+Verify main CI 51501768527 and archive X301 with close-row after green.
