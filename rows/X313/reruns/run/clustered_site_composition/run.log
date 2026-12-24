@@ -1,0 +1,3 @@
++ tests.canonical.clustered_site_composition.regenerate --output /tmp/claude-0/x313-rerun/clustered_site_composition/out --jobs 4
+run scratch: /root/.cache/cleverly/runs/clustered-site-composition/a3f27f8a073e
+regenerating clustered TMLE when few sites respond to treatment: 2000 x n=2184
