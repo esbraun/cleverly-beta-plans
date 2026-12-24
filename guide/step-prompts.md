@@ -7,11 +7,6 @@ line that does not apply instead of leaving it empty.
 These templates restate the rules of [rules.md](rules.md) and the other `guide/` files for the
 step; they add none, and those files win.
 
-Sources: Anthropic's [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices),
-[multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system),
-[context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and
-[Claude Code best practices](https://code.claude.com/docs/en/best-practices), read 2026-10-14.
-
 ## Model and effort per step
 
 Set `model` and `effort` on every subagent call from
@@ -38,7 +33,7 @@ When: Prepended to every subagent prompt below, with the braces filled in.
 <environment>
 Repo: /home/user/cleverly-tmle, branch {BRANCH}. It holds `cleverly`, a TMLE library.
 Venv: .venv/bin/python. Plans repo: /home/user/cleverly-beta-plans.
-The repo's CLAUDE.md is already in your context; read the guide/ file this step names, by
+Read the repo's CLAUDE.md if it is not already in your context, and the guide/ file this step names, by
 section when it is long. They hold the working rules; this prompt adds only the step.
 Never print a data file (.jsonl, .csv, .parquet, .gz): summarize it with a script. Report the
 verdict, the findings and the path of any file you wrote; the detail stays in the file.
@@ -53,7 +48,7 @@ unless your report cites them.
 </environment>
 
 <boundaries>
-You report only to the session that started you, so do not call mcp__hearthbot__ tools: the
+You report only to the session that started you, so do not message the user yourself: the
 parent thread is the single voice the user reads.
 Plan, review and progress files stay in the plans repo. Never add them to a cleverly-tmle commit.
 If the permission check denies a command, stop and report it. Do not retry a variant.
