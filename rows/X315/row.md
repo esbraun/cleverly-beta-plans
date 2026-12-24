@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Waiting for a GCP slot for deterministic archive qualification. Reviews clear at `codex/x315-variance` @ 19982e5de59.
+status: Waiting for one GCP slot for archived qualification only. No new sampling.
 owner: Codex X315
-next: Fetch both repos, confirm applicability, preview x315-qualify-a and release the archive job alone. No new draws.
+next: Check both repos, preview x315-qualify-a and release the archive job when capacity allows. Revisit X313 before new evidence.
 ---
 
 ## Log
@@ -35,3 +35,4 @@ next: Fetch both repos, confirm applicability, preview x315-qualify-a and releas
 - 2026-12-24: [Plan repeat](extension-repeat.md) clears prospective calculations only. [Search review](qualification-review.md) minor fixed at 5b77cea20b5. X317 #1309 landed first. Plans `codex/x315-qualification` @ 887fbb0d8c00.
 - 2026-12-24: [Archive and certificate reviews](archive-review.md) require direct probability fixtures. Group capacity checks fixed at 19c1d9c304f. [Design review](qualification-design.md) clears deterministic calculations only. Draft [qualification](qualification-brief.md) and [certificate](certificate-brief.md) procedures on `codex/x315-qualification-brief` @ 569954ef18a8. X325 #1308 first. No VM reserved.
 - 2026-12-24: [Certificate repeat](certificate-repeat.md) clean after seven new synthetic tests. [Operator fixes](qualification-brief.md) at `codex/x315-qualification-release` @ 42712781d9f6. X313 and X314 occupy all slots. No reservation or launch.
+- 2026-12-24: [Applicability](applicability.md) records X325 #1308 and two future X313 driver breaks at 6756d7db5675. [Storage notes](extension-storage.md) at `codex/x315-applicability` @ 823dfa1b1d05. Replay pin unchanged.
