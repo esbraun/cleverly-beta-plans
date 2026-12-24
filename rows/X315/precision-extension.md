@@ -1,6 +1,6 @@
 # X315 independent precision extension for changed fits
 
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 **Hold acceptance.** One independent sizing and diagnosis exercise. No
 support, calibration, noninferiority or shipping verdict. No change to the
@@ -183,6 +183,131 @@ establish reliable execution. Report the full residual-rate sweep and
 [mechanism limits](residual-analysis.md). Zero stops would give 99%
 one-sided upper rates 1−.01^(1/R) about .0000768 and .0000480 per law,
 far above the working assumptions.
+
+## Mandatory hold probability before any new draws
+
+Interval resolution alone can overstate readiness. At m=50000, L=150,
+G=0 the 99% upper loss endpoint clears .005 but the adverse forecast
+can still fail. Include a deterministic check of that interval, the
+one-sided upper loss mass against .00375, and the exact binomial
+miss P(losses≥19) at future count 3750 with no gains. Check the miss
+exceeds .12 at the upper mass even with both coverage miss terms set to zero.
+This conditional-count example does not replace the random-count test.
+
+Run the following deterministic design test on **GCP only** after
+locking V★ from the archived pilot and before extension smoke. Bind
+the report to both vector digests. No pilot redraw, new seed, outcome
+inspection, vector adjustment or model selection. The event to bound
+is simultaneous clearance of the quantitative holds in step 5 below
+on **the same extension** at V0 and V★. Also bound its intersection
+with renewed V★ design qualification. Report per-reading, per-law and
+joint lower bounds. Retain unadjusted diagnostic tails and all separate
+review requirements. This calculation cannot predict a favorable review.
+
+### A sufficient event
+
+Use the four changed and seven full readings. Write R for the fixed
+extension size, M for one reading's random extension count, m for its
+realization, k for its pilot count and r for a frozen future size.
+Under the nominal alternative each version covers with probability
+.95 on its reading and changed probabilities are (.948,.002,.002,.048).
+Assume independent draws. Only marginal laws conditional on **that
+reading's own** count are needed.
+
+1. For each changed reading require m≥50000 and the one-sided limits
+   in final analysis step 4 to satisfy both coverage lowers ≥.943, loss-mass upper
+   ≤.0036 and gain-mass lower ≥.0008. These limits imply a paired upper
+   endpoint ≤.0028. For each full reading use m≥50000 and both coverage
+   lowers ≥.943 as sufficient conditions only. No new observed-data
+   requirement follows from failing any sufficient condition.
+2. For every future count j construct a success lower bound H(j).
+   The minimum j is 1 for full readings and max(3600,ceil(.20r)) for
+   changed readings. Below that minimum put zero. Otherwise start at
+   one. Subtract twice the binomial miss at cover
+   .943 using the exact 99% lower-end cutoff at j. For changed readings
+   also subtract the signed miss at probabilities (.0036,.0008)
+   for +1 and −1 and threshold floor(j/200). Use exact summation or
+   the bounded walk in `forecast_math.py:128–end` charging all lost
+   mass to failure. Clamp below at zero. By monotonicity and union
+   bound this covers the adverse calculation **and** the observed
+   plug-in, without requiring independent covers or a product over
+   the two vectors. The empirical loss mass cannot exceed its upper
+   limit and the empirical gain mass cannot fall below its lower limit.
+3. Integer cutoffs can make H nonmonotone. Take h(j)=min H(i) over
+   j≤i≤r and integrate h against BetaBinomial(r,m+.5,R−m+.5).
+   This lower bound increases weakly in m because successive mixing
+   densities have likelihood ratio proportional to p/(1−p), and
+   binomial counts increase stochastically in p. For each reading find
+   the first m≥50000 giving at least .90 plus the numerical margin at
+   **both** frozen sizes. Use the larger required count as b. No such
+   m means no certificate. Check both sides of each discrete crossing.
+   Never substitute the drawn m or an expected j for a future count.
+4. Also compute a second set of sufficient counts for the intersection
+   with V★ requalification. At V★ repeat step 2 with the nominal
+   .95 covers and .002/.002 signed probabilities. Match the design
+   calculation's order of operations. Keep negative conditional union
+   bounds when forming the suffix minimum and integrating. Clamp
+   the result as `forecast_clauses.py:194–end` clamps **after** averaging.
+   At the b values from step 3, combine these design lower bounds with
+   all unchanged laws and the locked exposure charges according to the
+   [amendment](sensitivity-resolution.md). Require every V★ design floor
+   under every required dispersion and risk calculation. If insufficient,
+   simultaneously raise the sufficient counts toward R by replacing b
+   with b+ceil(t(R−b)/10000). Take the smallest integer t in [0,10000]
+   that certifies the floors by monotone search. This strengthens the
+   proof event only. Never change any size, reading or actual test.
+   Retain both sets of b. Failure to certify returns to review.
+
+### Probability of each sufficient event
+
+For every m≥b obtain e(m), an upper bound on failure of the component
+limits in step 1. Use exact binomial tails. For a lower limit ≥a the
+passing counts x satisfy P(Bin(m,a)≥x)≤.0025. For an upper limit ≤a
+use P(Bin(m,a)≤x)≤.0025. Find the integer boundaries, verify each
+neighbor and sum the failure probabilities under the **nominal**
+binomials, .95 for each coverage margin and .002 for each discordance
+direction. Cap at one. Include the two coverage contributions even if
+highly correlated. Use arrays in bounded blocks and cache by m and
+reading type. For each sufficient count set and each reading bound
+its failure by
+
+    P(M < b) + sum over m ≥ b of P(M=m) e(m).
+
+Compute this under both Binomial(R,k/400) and the pilot predictive
+BetaBinomial(R,k+.5,400−k+.5). The latter retains pilot count uncertainty.
+The future Jeffreys mixing in step 3 remains in both. Use consecutive
+mass ratios, handle k=400 as a point mass at R in the fixed-share
+calculation, and verify normalization. Subtract summed failures within
+law from one, floor at zero and multiply across independent laws only.
+Charge each reading event once across both vectors. Never condition on
+other targets' counts or assume their subsets coincide. Cross-check
+small cases against direct enumeration including sawtooth boundaries,
+zero gains, a count miss and a hold on only one vector. Debit numerical
+uncertainty against success. Apply the 10⁻⁸ margin throughout.
+
+Require joint clearance lower bounds ≥.90 before extension on both
+nominal count calculations conditional on valid execution. Include the
+V★ intersection. A short or ambiguous bound stops for reviewed diagnosis,
+even if conservatism might explain it. Publish both sets of cutoffs and
+bounds, binding terms and execution sensitivities before draws. Charge
+the extension's 156004 exposures **once** to each joint scenario by
+subtracting 156004(p+10⁻⁹) and flooring at zero. No conditioning on
+survival to discard failures. These execution-debited bounds describe
+risk of an incomplete diagnosis. At p=10⁻⁶ even a perfect conditional
+bound gives at most .84384 by this calculation. The diagnostic has no
+stochastic acceptance verdict. All separate future acceptance execution
+requirements remain binding with their own exposures.
+
+Show separate stresses at the .85 and .55 changed shares. They suffice
+for extension precision but imply mean future changed counts of only
+3400 and 3520 at V0, below 3600. Repeat the count calculation at those
+shares and report the future count-only ceiling. The one-way .003 and
+.0075 examples above quantify interval discrimination only. Tabulate
+their adverse forecast bounds at m=50000 with L=150 and 375 respectively,
+G=0 and the two .943 lower cover inputs, for each applicable R and r
+using the actual future count mixture. Do not promise clearance near
+the boundary. A one-way departure, a marginal count shortfall or a loose
+bound can leave the result unresolved. Keep every stop in step 5.
 
 ## One final analysis
 
