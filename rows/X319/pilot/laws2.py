@@ -10,7 +10,8 @@ from cleverly.bases import Linear, Modifiers
 from cleverly.effect_modification import EffectModification
 from cleverly.longitudinal import LTMLE, BlipProjection, LongitudinalData
 from cleverly.msm import MSM
-n, G1 = 2000, .4; expit = lambda x: 1/(1+np.exp(-x))
+J, M = 200, 10
+n, G1 = J*M, .4; expit = lambda x: 1/(1+np.exp(-x))
 class _T(BaseEstimator):
     """Unpenalised regression on the columns and the declared products, by design width."""
     def __init__(self, products=None, drop=()): self.products, self.drop = products, drop
@@ -32,12 +33,13 @@ def thin(rng, k):  # k rows at random, or a tuple of rows per cluster
     z = np.zeros(n)
     if isinstance(k, tuple):
         g = rng.permutation(200)[:len(k)]; z[np.concatenate([10*a+rng.permutation(10)[:m] for a, m in zip(g, k)])] = 1
+    elif k == 0: z = rng.integers(0, 2, n).astype(float)  # dense
     else: z[rng.permutation(n)[:k]] = 1
     return z
 def point(rng, k, clustered, binary, wsd, joint6=False):
-    c = np.repeat(np.arange(200), 10); W, X = rng.normal(size=n), rng.uniform(-1, 1, n); V = thin(rng, k); A = rng.binomial(1, G1, n)
+    c = np.repeat(np.arange(J), M); W, X = rng.normal(size=n), rng.uniform(-1, 1, n); V = thin(rng, k); A = rng.binomial(1, G1, n)
     if binary: Y = rng.binomial(1, expit(.4*W+A*(.3+.3*V+.6*W)-.2)).astype(float)
-    else: Y = .5*W+A*(.8+.6*V+1.2*W+.3*X)+.5*V+rng.normal(size=n)+(.5*rng.normal(size=200)[c] if clustered else 0)
+    else: Y = .5*W+A*(.8+.6*V+1.2*W+.3*X)+.5*V+rng.normal(size=n)+(.5*rng.normal(size=J)[c] if clustered else 0)
     d = pd.DataFrame(dict(Y=Y, A=A, W=W, X=X, V=V))
     if joint6:  # a second thin feature and a four-level factor with no effect of its own on the contrast
         d['V2'] = thin(rng, k); F = rng.integers(0, 4, n); d['Y'] += .6*A*d.V2
@@ -46,9 +48,9 @@ def point(rng, k, clustered, binary, wsd, joint6=False):
     if wsd: d["w"] = np.exp(wsd*rng.normal(size=n))
     return d
 def longitudinal(rng, k, clustered):
-    c = np.repeat(np.arange(200), 10); W = rng.normal(size=n); V, R = thin(rng, k), thin(rng, k); A1, A2 = rng.binomial(1, G1, (2, n))
+    c = np.repeat(np.arange(J), M); W = rng.normal(size=n); V, R = thin(rng, k), thin(rng, k); A1, A2 = rng.binomial(1, G1, (2, n))
     L2 = .5*W+.4*A1+rng.normal(size=n)
-    Y = .5*W+.5*L2+A1*(.7+.5*V+.8*W)+A2*(.6+.5*R+.8*L2)+rng.normal(size=n)+(.5*rng.normal(size=200)[c] if clustered else 0)
+    Y = .5*W+.5*L2+A1*(.7+.5*V+.8*W)+A2*(.6+.5*R+.8*L2)+rng.normal(size=n)+(.5*rng.normal(size=J)[c] if clustered else 0)
     d = pd.DataFrame(dict(W=W, V=V, A1=A1, R=R, L2=L2, A2=A2, Y=Y))
     if clustered: d["id"] = c
     return d
@@ -59,7 +61,7 @@ def survival(rng, k, comp):
             f = op & (rng.random(n) < expit(-1.6+.1*t+.5*W-.4*A+.5*A*W)); time[f] = t; ev[f] = j+1; op &= ~f
     return LongitudinalData.from_time_to_event(pd.DataFrame(dict(W=W, V=V, A=A.astype(float), time=time, event=ev)), time="time", event="event", treatment="A", baseline=["W", "V"], grid=(1., 2., 3., 4.), causes={1: "one", 2: "two"} if comp else None)
 P44, W8, W5 = (10, 10, 9, 8, 7), (10,)*8, (10,)*5
-CELLS = {  # kind, thin, clustered, binary, weight log SD, folds
+CELLS = {"dense_joint": ("em6", 0, 1, 0, 0, 5),   # kind, thin, clustered, binary, weight log SD, folds
  "rows_binary": ("em", 40, 0, 1, 0, 5), "rows_difference": ("em", 30, 0, 0, 0, 5), "rows_msm": ("msm", 40, 0, 0, 0, 5), "rows_ltmle": ("lmsm", 60, 0, 0, 0, 5), "rows_blip": ("blip", 40, 0, 0, 0, 5),
  "rows_hazard": ("haz", 60, 0, 0, 0, 1), "rows_competing": ("haz2", 60, 0, 0, 0, 1),
  "packed_joint": ("em6", P44, 1, 0, 0, 5), "rows_joint": ("em6", 40, 0, 0, 0, 5), "packed": ("em", P44, 1, 0, 0, 5), "packed_weighted": ("em", W8, 1, 0, .5, 5), "packed_ratio": ("lr", (10,)*6, 1, 1, 0, 5), "packed_msm": ("msm", P44, 1, 0, 0, 5), "packed_ltmle": ("lmsm", W8, 1, 0, 0, 5), "packed_blip": ("blip", P44, 1, 0, 0, 5),
@@ -81,6 +83,8 @@ def fit(kind, d, cl, binary, wsd, folds):
     ms = MSM(design=lambda l, h, f: np.column_stack([np.ones(len(f)), np.full(len(f), DU[l]), np.asarray(f["V"]), DU[l]*np.asarray(f["V"])]), terms=("1", "dur", "V", "dur:V"), weights=lambda l, h, f: np.ones(len(f)), design_kind="known", weights_kind="known")
     return LTMLE(REG, msm=ms, **kw).fit(d, **col).estimates
 def main(seed, reps, cell, k=None):
+    global J, M, n
+    if cell == "dense_joint": J, M = 60, 20; n = J*M
     kind, k0, cl, b, wsd, folds = CELLS[cell]; k1 = k or k0; rng = np.random.default_rng([31901, seed, sum(map(ord, cell)), int(k or 0)]); rows = []; bad = 0
     for r in range(reps):
         d = longitudinal(rng, k1, cl) if kind in ("lmsm", "blip") else survival(rng, k1, kind == "haz2") if kind.startswith("haz") else point(rng, k1, cl, b, wsd, kind == 'em6')
@@ -100,6 +104,6 @@ def main(seed, reps, cell, k=None):
             else:
                 ps = np.array([e.psi for _, e in E])@np.array(ex[0]); rows.append((r, "point", ps, x["plain"], ps-1.96*x["plain"], ps+1.96*x["plain"], np.inf, x["plain"], x["se"], x["alt"], x["d"], ""))
                 import joint; m = len(E); C = proto.CAP["cov"][1:m, 1:m]; dl = np.array([e.psi for _, e in E])[1:]-np.array([.6, .3] if m == 3 else [.6, .6, .3, 0, 0, 0]); T = dl@np.linalg.solve(C, dl)
-                rows.append((r, "joint", T, m-1, stats.chi2.sf(T, m-1), joint.pvalue(T, proto.CAP["G"]), 0, 0, 0, 0, min(x["d"] for x in q[1:m]), ""))
+                rows.append((r, "joint", T, m-1, stats.chi2.sf(T, m-1), joint.pvalue(T, proto.CAP["G"], N=2000), 0, 0, 0, 0, min(x["d"] for x in q[1:m]), ""))
     D = pd.DataFrame(rows, columns="r k psi se lo hi df plain se2 alt d st".split()); D.to_parquet(f"out2/{cell}{'_k%d' % k if k else ''}_{seed}.parquet"); return bad
 if __name__ == "__main__": print(sys.argv[1:], main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else None))

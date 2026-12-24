@@ -186,16 +186,36 @@ sum of misses at 60,000 fits 1.36, at 200,000 0.84
 
 ### The joint test
 
-Rejection of the true coefficients at 0.05, on fits of `laws2.py` (`rj.py`). The reference is the working law of plan rev 3 (`joint.py`), with 2,000 draws.
+Rejection of the true coefficients at 0.05, on fits of `laws2.py` (`rj.py`). The reference is the working law of plan section 2 (`joint.py`), with 2,000 draws.
 
 | cell | terms | fits | reference, at 0.05 | at 0.01 | chi-square, at 0.05 |
 | --- | --- | --- | --- | --- | --- |
 | `packed` | 2 | 3000 | 0.0467 | 0.0120 | 0.1033 |
 | `packed_joint` | 6 | 3800 | 0.0484 | 0.0105 | 0.1347 |
 | `rows_difference` | 2 | 3000 | 0.0507 | 0.0080 | 0.0573 |
+| `dense_joint`, 60 clusters of 20 | 6 | 4000 | 0.0508 | 0.0107 | 0.0973 |
 
-Size on exact finite designs, 20,000 samples each (`python joint.py`): 0.050 and 0.008 at levels 0.05 and 0.01 with 2 terms, one thin on 5 units. 0.048 and 0.008 with 5 terms, 0.058 and 0.014 with 8, the same thin term. 0.048 and 0.012 with 5 terms, one thin on 4 units, and 0.051 and 0.011 on 9.
-0.052 and 0.010 with 5 terms, two thin on 5. 0.051 and 0.010 with 8 terms, four thin on 5, 0.050 and 0.011 on 4, and 0.050 and 0.010 on 9. The reference's own Monte Carlo error at 2,000 draws is in these, and the plan uses 20,000.
+Size on exact finite designs with the exact corrected curve, 20,000 samples each and 10,000 for the clustered ones (`joint.py thin`, `dense`, `other`), at 0.05 and 0.01. The reference has 5,000 draws of eight directions:
+
+| design | reference | chi-square |
+| --- | --- | --- |
+| rows, terms 2, thin 1 of 5 units | 0.0480 and 0.0088 | 0.1134 and 0.0519 |
+| rows, terms 5, thin 1 of 5 units | 0.0469 and 0.0094 | 0.1040 and 0.0415 |
+| rows, terms 8, thin 1 of 5 units | 0.0496 and 0.0089 | 0.1071 and 0.0432 |
+| rows, terms 5, thin 1 of 4 units | 0.0503 and 0.0098 | 0.1207 and 0.0587 |
+| rows, terms 5, thin 1 of 9 units | 0.0530 and 0.0093 | 0.0810 and 0.0271 |
+| rows, terms 5, thin 2 of 5 units | 0.0469 and 0.0092 | 0.1477 and 0.0708 |
+| rows, terms 8, thin 4 of 5 units | 0.0500 and 0.0107 | 0.2051 and 0.1174 |
+| rows, terms 8, thin 4 of 4 units | 0.0530 and 0.0092 | 0.2733 and 0.1751 |
+| 60 clusters of 4, terms 3 | 0.0507 and 0.0110 | 0.0808 and 0.0239 |
+| 60 clusters of 4, terms 5 | 0.0482 and 0.0090 | 0.1024 and 0.0335 |
+| 60 clusters of 4, terms 8 | 0.0490 and 0.0103 | 0.1475 and 0.0603 |
+| 100 clusters of 4, terms 3 | 0.0506 and 0.0092 | 0.0650 and 0.0152 |
+| 100 clusters of 4, terms 5 | 0.0486 and 0.0099 | 0.0801 and 0.0230 |
+| 100 clusters of 4, terms 8 | 0.0492 and 0.0100 | 0.1091 and 0.0341 |
+| rows, terms 3, all thin, 42 rows each | 0.0517 and 0.0103 | 0.0646 and 0.0156 |
+| rows with lognormal weights of log SD 0.5, terms 8, thin 4 of 12 | 0.0384 and 0.0075 | 0.1349 and 0.0522 |
+| rows with lognormal weights of log SD 1.0, terms 5, thin 1 of 12 | 0.0147 and 0.0019 | 0.1449 and 0.0621 |
 
 ## Notes
 
