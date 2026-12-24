@@ -1,6 +1,6 @@
 """Run python -B -m unittest test_shard_push here. No network or real pushes."""
 from argparse import Namespace
-from pathlib import Path
+import shutil
 import subprocess
 import unittest
 from unittest.mock import patch
@@ -39,6 +39,7 @@ class Push(unittest.TestCase):
         self.remote = None
         self.attempts = 0
         self.fail = False
+        self.advance = True
         run = subprocess.run
 
         def fake(cmd, **kwargs):
@@ -52,7 +53,8 @@ class Push(unittest.TestCase):
                 self.assertEqual(branch, f"refs/heads/{self.branch}")
                 if self.fail:
                     raise subprocess.CalledProcessError(1, cmd)
-                self.remote = oid
+                if self.advance:
+                    self.remote = oid
                 return subprocess.CompletedProcess(cmd, 0, stdout=b"")
             return run(cmd, **kwargs)
 
@@ -100,10 +102,33 @@ class Push(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "HEAD").decode().strip(), self.args.parent)
         self.assertEqual(self.attempts, 0)
 
+    def test_private_inputs_in_another_checkout(self):
+        other = self.fixture.base / "other"
+        self.git("init", str(other))
+        ref = shutil.copyfile(self.args.ref, other / "reference.json")
+        download = shutil.copytree(self.args.download, other / self.args.next)
+        for key, path in (("ref", ref), ("download", download)):
+            with self.subTest(key=key), patch.object(self.args, key, path):
+                with self.assertRaisesRegex(ValueError, "^private input in checkout$"):
+                    publisher.publish(self.args)
+                self.assertEqual(self.attempts, 0)
+
+    def test_success_without_remote_update(self):
+        self.advance = False
+        with self.assertRaisesRegex(ValueError, "^checkpoint push unconfirmed$"):
+            publisher.publish(self.args)
+        self.assertIsNone(self.remote)
+        self.assertEqual(self.attempts, 1)
+        local = self.git("rev-parse", "HEAD").decode().strip()
+        self.assertNotEqual(local, self.args.parent)
+        self.advance = True
+        self.assertEqual(publisher.publish(self.args)["commit"], local)
+        self.assertEqual(self.remote, local)
+        self.assertEqual(self.attempts, 2)
+
     def test_fail_closed(self):
         args = self.args
-        for key, bad in (("ref_sha", "a"*64), ("next", "b"*64), ("tip", args.next),
-                         ("ref", self.root / ".gitattributes")):
+        for key, bad in (("ref_sha", "a"*64), ("next", "b"*64), ("tip", args.next)):
             with patch.object(args, key, bad), self.assertRaises((ValueError, OSError)):
                 publisher.publish(args)
         self.remote = "a"*40
