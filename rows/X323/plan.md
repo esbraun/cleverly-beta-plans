@@ -1,5 +1,5 @@
 # X323 Refuse derived inference with missing cluster codes
-Rev 1, 2026-12-23
+Rev 2, 2026-12-23
 
 ## 0. Sources read
 
@@ -80,10 +80,14 @@ n. Keep valid arithmetic, callback ordering and public signatures intact.
   inside the draw's existing `_named_draw` handler, outside the transform-domain handler.
   Preserve zero-based indexed callbacks and one-based `draw r of R:` messages.
 - `derived_bootstrap:1956-1967,2021-2052` checks selected estimates present and any
-  supplied `derived` before early returns and callback execution. Skip absent keys in
-  the guard so a missing draw on a valid call still gives the documented no-summary
-  behavior. `with_derived_bootstrap:2106-2130` delegates including the derived estimate.
-  Keep valid no-op identity, missing draws, mixed interval and missing BCa estimate errors.
+  supplied `derived`. On each no-summary exit apply the guard just before returning,
+  skipping absent keys. On the complete path check interval consistency first. If the
+  guard detects missing codes, give a BCa interval missing its required `derived` the
+  existing BCa error first, otherwise raise the cluster error. Both precede the callback.
+  For example, let the shared check identify the offending input and defer raising until
+  this precedence is resolved. For independent inputs and supplied codes keep the existing
+  order, including the BCa requirement after callback evaluation. Keep valid no-op identity
+  and resampling rules. `with_derived_bootstrap:2106-2130` forwards the derived estimate.
 - Point and longitudinal wrappers already forward codes (e.g. `estimators/base.py:1096,
   1269-1297,1451-1479`, `longitudinal/estimator.py:2810-11,2877-2909,3065,3081,3491,3504`,
   `longitudinal/structural.py:4487-88,4542-4554`). Keep deliberate independent calls in
@@ -116,7 +120,12 @@ variance. Exercise real in-sample, stacked and fold-evaluated fits following
   callback still runs on valid inputs. Exercise both bootstrap helpers with real aligned
   draws for percentile and BCa, derived-only and input-only triggers and no-summary paths.
   Use a skew curve with unequal row and cluster accelerations. A sentinel callback must
-  stay uncalled on missing codes.
+  stay uncalled on missing codes. In `derived_bootstrap` pair missing codes with each of
+  two complete-draw errors. Assert `mix intervals` for mixed summaries and `needs the
+  derived estimate` for all BCa summaries without `derived`, with a callback that fails
+  if reached (see `test_bootstrap_intervals.py:686-704`). Repeat on independent inputs
+  and with codes supplied. Mixed intervals still precede the callback, while a deliberate
+  callback exception on a finite BCa draw still precedes the missing-derived error.
 - Reuse actual clustered replicate and jackknife records for direct refusals and
   supplied-code checks of primary and stored curve variance. Include a replicate design
   without grouped rows as a valid control. In `test_cluster_jackknife.py:659-664,733-736`
