@@ -59,3 +59,12 @@ this review. The independent hold stays in force.
    Record the first failing stratum, invalid count and failure kind, with a
    finite offending value where available. Pin the product case and an
    invalid factor. The ordinary group ratio veto already retains its context.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| 1 | 42912487a25 isolates qualification diagnostics on both routes. A recovery trial cannot leave checks on another returned coefficient. Stub the mismatch on each route. |
+| 2 | ac2583a1638 reports the stratum and population, cause, count and offending value where finite. Pin a factor failure and a nonfinite product reciprocal. |
+
+All 28 fit and missing step checks passed through 379dbaf289f. All 42 treatment step and missing path checks passed at ac2583a1638. No solver choice or tolerance changed.
