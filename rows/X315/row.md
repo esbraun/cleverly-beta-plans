@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Claimed for investigation, S3, found by the consolidated re-run at `4940e26b`; owns its over-wide reds
+status: Planning against cleverly-tmle `main` @ b8da26d12e79. Owns 12 over-wide cells from the consolidated rerun.
 owner: Codex X315
 next: Check whether the noise of the calibration's block rates explains the 1% to 2%, by varying the minimum block.
 ---
@@ -10,3 +10,10 @@ next: Check whether the noise of the calibration's block rates explains the 1% t
 
 - 2026-12-22: opened from the first re-run studies. Refits with the calibration off confirm it as the cause.
 - 2026-12-23: Codex X315 claimed the calibrated variance investigation and its verification.
+- 2026-12-23: Claim #2370 merged at 801776f56d24. Confirmed the four families in docs/roadmap.md:653. Plan the block-size probe and fresh sparse checks before changing inference.
+- 2026-12-23: X315 and X237 (`claude/project-thread-2p7gdd` @ f2bc91d981e (#1303)) may share _support_rows.py, inference docs and method evidence tests. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
+- 2026-12-23: X315 and X313 (`claude/project-thread-751ciw` @ 03b22e46480) may share _support_rows.py, tmle.py, sparse-arm tests, roadmap and inference docs. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
+- 2026-12-23: X315 and X319 (`claude/project-thread-95tudv` @ 410c9018558) may share tmle.py, roadmap and inference docs. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
+- 2026-12-23: X315 and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) may share inference docs and evidence for omitted-variable bounds. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
+- 2026-12-23: X315 and X314 (planning at b8da26d12e79) may share the F44 roadmap, variance calibration and inference docs. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
+- 2026-12-24: X315 and X316 (planning from b8da26d12e79) may share _support_rows.py. First ready lands first. X316 takes earlier merges before its PR and checks calibration changes against its gates.
