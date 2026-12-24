@@ -1,9 +1,9 @@
 # X133 plan: falsification test of the product-rate condition
 
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
-Code anchors are cleverly-tmle `eccc61e2`. Scope: `rows/X133/scope.md`. Pilot: `rows/X133/pilot.py`
-(self-contained; its tables are in 2a).
+Code anchors are cleverly-tmle `eccc61e2`. Scope: `rows/X133/scope.md`. Pilots: `rows/X133/pilot.py` (statistic, level, power) and `rows/X133/pilot_dictionary.py` (the default
+dictionary); their tables are in 2a.
 
 ## 0. Sources read
 
@@ -17,7 +17,8 @@ Code anchors are cleverly-tmle `eccc61e2`. Scope: `rows/X133/scope.md`. Pilot: `
 appendix's definition and sec. 4's general formula carry `(−1)^j`, which subtracts it. Subtracting is right:
 the mean of the statistic given the training rows is `β_b'(2Σ̂⁻¹ − Σ̂⁻¹ΣΣ̂⁻¹)β_p`, and
 `2Σ̂⁻¹ − Σ̂⁻¹ΣΣ̂⁻¹ − Σ⁻¹ = −(Σ̂⁻¹ − Σ⁻¹)Σ(Σ̂⁻¹ − Σ⁻¹)`, which is second order in the error of `Σ̂`. With a
-plus sign the error is first order. Test W1 holds the sign.
+plus sign the error is first order. The same display prints `(n−2)!/n!` where a triple sum needs `(n−3)!/n!`. Test W1
+holds both.
 
 ## 1. Scope
 
@@ -35,7 +36,9 @@ Covered:
 - missing outcomes and a missing treatment, by the indicator reduction in 2.1;
 - `repeats=R`: the first draw, against that draw's own SE (2.5).
 
-**Refused.** Every text names what is missing. `{what}` is `product_rate()`.
+**Refused.** Every text names what is missing. `{what}` is `product_rate()`. `Refusal` needs an alternative on every
+code but `INVALID_DECLARATION`: where the table names none, it is "Read the learners with
+diagnostics.learners()." where that call runs on the fit, else `NO_ALTERNATIVE`.
 
 | request | code | text |
 | --- | --- | --- |
@@ -45,11 +48,13 @@ Covered:
 | in-sample fit | `INVALID_DECLARATION` | "{what} needs out-of-fold nuisances: its level is conditional on the training rows, and this fit predicted the rows it was trained on. Refit with cross_fit=True." |
 | weights, two-phase, case-control, replicate weights | `IMPLEMENTATION_GAP`, X133 | "{what} refuses a weighted fit: the third-order statistic and its variance are derived for equally weighted independent rows." |
 | `id=` clusters | `IMPLEMENTATION_GAP`, X133 | "{what} refuses a clustered fit: the statistic averages over triples of independent rows, and rows of one cluster are dependent." |
-| `rr`, `or`, their logs, `att`, `atc`, population-intervention, learned rules, regimes, policies, tilts, MSM projections, strata, `ey_obs` | `IMPLEMENTATION_GAP`, X133 | "{what} reads arm means and their differences. {alias} has another remainder, which this test does not bound." Alternative: name the reported alias it can read, if any |
+| `rr`, `or`, their logs, `att`, `atc`, population-intervention, learned rules, regimes, policies, tilts, MSM projections, strata, `ey_obs` with missing outcomes | `IMPLEMENTATION_GAP`, X133 | "{what} reads arm means and their differences. {alias} has another remainder, which this test does not bound." Alternative: name the reported alias it can read, if any |
+| `ey_obs` alone with complete outcomes | the record `learners()` returns | `OBSERVED_LAW_NUISANCE_REFUSAL`: no nuisance was fitted |
 | intermediate (controlled direct effect) | `IMPLEMENTATION_GAP`, X133 | same, naming the third factor of its denominator |
 | continuous or vector treatment | `IMPLEMENTATION_GAP`, X133 | "{what} reads the probability of a treatment arm, and a continuous treatment has none." |
 | known propensity, complete outcomes and treatment | `INVALID_DECLARATION` | "The treatment probabilities are declared, so the product of the two errors is zero by design and there is nothing to test." |
 | every other result family | `IMPLEMENTATION_GAP`, X133 (`API_REDIRECTION` for `snmm`, as `learners()`) | "{what} covers point TMLE fits. The remainder of a {family} fit is a sequential or different product, and no source read covers it." |
+| fewer than 15 recorded rows of an arm per fold (2.5) | `INVALID_DECLARATION` | "{what} needs at least 15 recorded rows of arm {a} in each fold; this fit has {m}." Read from the stored data, so the capability row carries it too |
 | `delta` missing, non-finite or ≤ 0; `alpha` outside (0, 0.5) | `ValueError`/`TypeError` | states the accepted range |
 
 A fit with known treatment probabilities and *estimated* missingness runs, because its denominator is estimated.
@@ -88,16 +93,20 @@ The scope says targeting changes the remainder by `O_P(n^{-1/2})‖ĝ − g‖`.
 fluctuation coefficient solves a score equation whose mean at `ε = 0` is `E[e p̂ (b − b̂)]`, so
 `ε = O_P(n^{-1/2}) + O(‖b̂ − b‖)`. The change in the remainder is therefore up to the order of the product itself.
 
-What does hold: `b̂*` differs from `b̂` by at most `C|ε|` (bounded denominators; the logistic link has slope at
-most 1/4 on the scaled outcome), so by Cauchy-Schwarz
+What does hold: write `B = max_u‖b̂_u − b‖_e` and `Π = max_v‖p̂_v − p‖_e`, maxima over folds and over the arms one
+coefficient serves. The default fluctuation fits one `ε` on all folds, so `ε = O_P(n^{-1/2}) + O(B)`, and with bounded
+denominators (the logistic link has slope at most 1/4 on the scaled outcome) `b̂*_v` differs from `b̂_v` by at most `C|ε|`. Hence
 
-`|rem_v*| ≤ (‖b̂_v − b‖_e + C|ε|)·‖p̂_v − p‖_e ≤ C' CS_v + O_P(n^{-1/2})‖p̂_v − p‖_e`.
+`|rem_v*| ≤ (‖b̂_v − b‖_e + C|ε|)·‖p̂_v − p‖_e ≤ C'·B·Π + O_P(n^{-1/2})·Π`.
 
-So the condition that makes the TMLE's remainder negligible is the condition on the **initial** product, the
-same as for the one-step. `H0(δ)` is a statement about that product, and it is what the test falsifies. The
-following is **not** claimed, and the docs say so: that the TMLE's own bias exceeds `delta` SE after a
-rejection, or that its interval undercovers. In the pilot's law the two are close (TMLE bias 1.95 SE against a
-projected bias of 2.13 SE at `n = 50,000`), but nothing guarantees it.
+So the product-rate condition that justifies the TMLE's interval is `B·Π = o(n^{-1/2})`, on the **initial** fits. The null's
+left side satisfies `Σ_v w_v CS_v ≤ (number of arms)·B·Π`, so **a rejection falsifies the product-rate condition** for the
+TMLE as it does for the one-step: at the tolerance `delta`, `B·Π` is not small against the SE. The converse fails.
+`Σ_v w_v CS_v` can be zero while the pooled TMLE is biased, when one fold has the outcome error and another the
+propensity error (the review's example: bias 0.057 with both `CS_v = 0`). The docs say that a small `Σ_v w_v CS_v` does not bound a pooled TMLE's remainder.
+
+The following is **not** claimed, and the docs say so: that the TMLE's own bias exceeds `delta` SE after a
+rejection, or that its interval undercovers. In 2a.1 the biased cells do undercover, but nothing guarantees it.
 
 Rejected alternative: test the targeted fit `b̂*` directly. Its `ε` is fitted on the rows of every fold,
 including the one the statistic averages over, so LMR's conditioning on the training rows fails.
@@ -118,17 +127,17 @@ inequality. **This settles gate 2's third question.**
 **Variance.** The square of `ŝ` is the delete-one jackknife of `T` as a third-order U-statistic, in closed form
 at `O(n k²)` cost with no random draws. The plug-in variance over-rejects (one-sided rate up to 0.058 at nominal 0.025
 in the pilot). Subtracting the jackknife's known excess for the degenerate part held on ordinary inputs but gave
-0.059 on rare treatment with `k` large (2a.3). The raw jackknife stays below or near nominal
-everywhere tried. It is consistent when the linear part dominates and at most doubles the degenerate part, so
-its asymptotic error is on the conservative side.
+0.059 on rare treatment with `k` large (2a.3). With the support check of 2.5 the raw jackknife stays below or near nominal everywhere tried. It is consistent when the linear part dominates. It doubles the second-order degenerate part and about triples
+the third-order one, which is of lower order, so its asymptotic error is on the conservative side.
 
 **Normality at the boundary.** LMR need `k → ∞`. For a fixed `k` the boundary is still safe: there
 `‖b̂ − b‖·‖p̂ − p‖` is of order `n^{-1/2}`, so the larger error is at least of order `n^{-1/4}` and the
-linear part of `T` has SD of order at least `n^{-3/4}`, against `√k/n` for the degenerate part. When both
-errors are smaller, `T` is not normal but its SD is `O(√k/n)`, far below `δ·SE`, so the test does not reject.
+linear part of `T` has SD of order at least `n^{-3/4}`, against `√k/n` for the degenerate part. When both errors are smaller, `T` is not normal but its SD is `O(√k/n)`, far below `δ·SE`, so the test does not reject. The argument needs
+`Var(Y | R = 1, W)` bounded away from zero; with a nearly deterministic outcome the linear part can fall to the order of the
+degenerate one, and the docs name that case.
 
-**Dictionary regularity.** LMR's Condition SW: eigenvalues of `Σ_k` bounded away from 0 and infinity, `z'z ≤ Bk`,
-bounded data, `k log k = o(n)`. The default dictionary satisfies it under overlap and a density bounded away
+**Dictionary regularity.** LMR's Condition W: eigenvalues of `Σ_k` bounded away from 0 and infinity, `z'z ≤ Bk`,
+bounded data, density weight and fitted nuisances, `k log k = o(n)`. The default dictionary satisfies it under overlap and a density bounded away
 from zero. Outcomes need not be bounded in practice; 2a.3 tries lognormal noise.
 
 ### 2.4 Combining the folds (gate 2, second question)
@@ -139,24 +148,31 @@ independent: every training set contains the other folds' evaluation rows.
 
 **Rule.** Reject when `|Σ_v w_v T_v| > δ·SE + z_{α/(2K)} Σ_v w_v ŝ_v`.
 
-**Proof.** Under `H0(δ)` the centring terms add to at most `δ·SE`. If the upper event holds then
+**Proof.** *Centring.* With `M = Σ̂⁻¹` and `E = Σ^{1/2}(M − Σ⁻¹)Σ^{1/2}`, both conditional on training,
+`E[T_v | train_v]` is the projection's bilinear form with `I − E²` between its two standardized vectors. So
+`|E[T_v | train_v]| ≤ ‖I − E²‖·CS_v`, which is at most `CS_v` when `‖E‖ ≤ √2`, that is when the smallest eigenvalue of
+`Σ^{-1/2}Σ̂Σ^{-1/2}` is at least `1/(1 + √2) = 0.41`. By a matrix Chernoff bound that has probability tending to one when the largest
+leverage of the dictionary, times `log k`, tends to zero, which Condition W with `k log k = o(n)` gives. The check in 2.5 enforces its
+finite-sample version. (LMR Thm. 3.1 bounds the same term by `k log k/n` times the product.) So under `H0(δ)` the
+centring terms add to at most `δ·SE`, on an event of probability tending to one.
+*Union.* If the upper event holds then
 `Σ_v w_v ŝ_v (Z_v − z_{α/(2K)}) > 0`, so some `Z_v > z_{α/(2K)}`. By the union bound its limiting probability is at
 most `K·α/(2K) = α/2`; the lower event is the same, and `K` is fixed. The proof uses only each fold's own limit. It allows any
 dependence between folds and random `ŝ_v`. The error of the reported `SE` is `O_P(n^{-1})`, below `ŝ_v`.
 
 **Options rejected.**
 
-- *Quadrature*, `z_{α/2}(Σ w_v² ŝ_v²)^{1/2}`. Needs the fold errors to be uncorrelated in the limit. For a
-  `k`-nearest-neighbour fit dominated by noise, two neighbouring rows in different folds move each
-  other's predictions, and the summed covariance has the order of the variance. A learner-stability condition would be needed that the test
+- *Quadrature*, `z_{α/2}(Σ w_v² ŝ_v²)^{1/2}`. Needs the fold errors to be uncorrelated in the limit. They need not be: with two folds and a
+nearest-neighbour fit whose noise dominates, the two errors correlate at 0.5 to 0.6 (review, finding 6), because each fold's
+projected nuisance error is an average of the other fold's noise and the two statistics share the same bilinear terms. A learner-stability condition would be needed that the test
   cannot check, which is what "assumption-lean" rules out. The report does not print it.
 - *Expected-shortfall value* `φ(z_{α/2})/(α/2) = 2.338` for every `K`. Smaller than `z_{α/(2K)}` from
   `K = 3`, but its proof needs the ratios of the `ŝ_v` to settle to constants, a condition on the learners.
 - *A normal limit for the sum, with a variance bound over fold interactions.* Needs each nuisance error to be additive over the training folds.
 
-**Cost of the rule.** `Σ w_v ŝ_v` grows like `√K` relative to quadrature, so power falls fast with `K` (2a.1). The
-report prints the threshold, and the docs tell users to fit with `n_folds=2`, LMR's own design, when they
-want this test.
+**Cost of the rule.** `Σ w_v ŝ_v` grows like `√K` relative to quadrature, so power falls fast with `K` (2a.1). The report prints the threshold, and the docs tell users who want this test to run the **analysis itself**
+with `n_folds=2`, LMR's own design. A two-fold fit trains on half the rows, so its nuisance errors are larger than those of a ten-fold
+fit: a rejection on a second, two-fold fit says nothing about the ten-fold interval. The statement names the tested fit's fold count.
 
 ### 2.5 Other choices
 
@@ -167,17 +183,23 @@ want this test.
   "first of R draws". Reading all draws would add another union bound.
 - **Scale.** `b̂` and `Y` are on the fit's [0, 1] scale; `T`, `ŝ` are multiplied by the outcome range before
   they meet the reported SE.
-- **Default dictionary**, chosen per fold from training rows only. `m` is the smallest arm's share of recorded rows in the
-  training rows times the fold's size. The budget is `k_max = floor(m/(log m)²)`, LMR's sec. 5 order. For each
-  covariate with more than 4 distinct values: `q` cubic B-spline columns with knots at training quantiles, evaluated after
-  clipping to the training range; for the others, one linear column. `q` is the largest value from 4 to 10 that fits
-  the budget; if none fits, every covariate enters linearly; if that does not fit either, the covariates with the largest
-  sum of absolute standardized training-row associations with `R` and `Y`. Columns that are
-  collinear within any arm's training rows are dropped by a pivoted QR (relative tolerance 1e-8). With `m < 14` (`k_max` below 2) the call refuses with `INVALID_DECLARATION`: "too few rows of arm {a} per fold".
-  Nothing may read the residuals of another fold's fit, because those fits trained on this fold's rows.
-- **User dictionary.** `basis=` takes a `cleverly.bases` basis that `check_basis` accepts
-  (`bases.py:1633`). `k log k > m` raises `ValueError`, as the theory needs `k log k` small against `m`; between the
-  budget and that limit the reading says so.
+- **Default dictionary**, chosen per fold from training rows only; nothing may read the residuals of another fold's fit,
+  because those fits trained on this fold's rows. `m` is the smallest arm's share of recorded rows in the training rows times the
+  fold's size `n_v`.
+  1. *Budget.* `k_max = floor(m/(log m)²)`, the order of LMR's sec. 5. A covariate with more than 4 distinct values takes `q` cubic B-spline
+     columns, knots at training quantiles, evaluated after clipping to the training range; any other takes one
+     linear column. `q` is the largest value from 10 down to 4 that fits; if none fits, every covariate is linear; if that does not fit, the covariates with the
+     largest sum of absolute standardized training-row associations with `R` and with `Y`.
+  2. *Support check.* For each arm the leverage is `max z_i'Σ̂⁻¹z_i / n_v` over **all** training rows `i`, not only the arm's. It must be at most
+     **0.07**. While it is higher, demote one covariate (splines to linear, linear to out), the one whose demotion lowers it most.
+     A singular `Σ̂` counts as infinite leverage, so this also handles constant, duplicated and empty columns. With the intercept alone
+     the leverage is `1/m`, so fewer than 15 rows of an arm per fold refuses (section 1).
+  The limit was set on the inputs of 2a.3: 0.07 leaves ordinary dictionaries intact (their leverage is 0.055 to 0.063) and removes a column that
+  about 14 or fewer rows of the arm support in the fold. It scales with `n_v`, not the training size, since at `K = 10` the fold is what runs short:
+  scaling by the training size left a rate of 0.0053 against a nominal 0.0025.
+- **User dictionary.** `basis=` takes a `cleverly.bases` basis that `check_basis` accepts (`bases.py:1633`). `ValueError` when
+  `k log k > m` or when the leverage exceeds 0.07 in any fold; the text names the arm, the fold and the leverage. A basis over the budget but inside both
+  limits runs, and the reading says so.
 - **Multiplicity.** One call is one test at level `alpha`. The docs say several `delta`, `basis` or alias values are several tests.
 
 **Linear-remainder verdict:** not applicable. The row ships no interval and no new regression on an estimated index.
@@ -189,6 +211,8 @@ want this test.
 Gate 1: `python pilot.py power 0 20`, ATE, five covariates, 95% TMLE intervals, `δ` as shown, 80 draws (24 at
 50,000). "Threshold" is the mean of `δ + z Σ w ŝ/SE` at `δ = 0.75`, in SEs: the bias the test needs to see. "Independent"
 is the rejected quadrature rule at `δ = 0.75`, the nearest thing to a version that need not pay for dependence.
+The dictionaries are fixed splines or linear terms with the `k` shown, inside the budget but before the support check, which leaves them at 20.9 and 6 columns on
+such covariates (2a.3).
 
 | nuisances | n | folds | k | TMLE bias/SE | coverage | CS/SE | threshold | reject δ = 0.5 | 0.75 | 1 | independent |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -229,9 +253,10 @@ say to expect little power.
 | missing outcome, missing treatment | covered through `composite_mechanism`; W4 |
 | known treatment probabilities | refused when complete; runs with estimated missingness; W4 |
 | screened treatment model (`screen_treatment`) | untouched: the screen runs inside each training set (`_nuisance.py:2176`) |
-| outcome scaler learned from the whole sample | untouched: two order statistics of `Y`; same dependence the fit's own analysis ignores |
+| outcome scale | covered: a cross-fitted fit of a continuous outcome needs a declared `q_bounds` (`tmle.py:6613`), so the scale is fixed; W11 |
 | empty cells: an arm absent from a fold's evaluation rows | `x` and `c` are defined; covered while the training rows hold the arm; W9 |
-| singular `Σ̂` | collinear columns dropped from training rows; the intercept always stays; W9 |
+| singular `Σ̂`, or a column few rows of the arm support | the support check demotes it; W9 |
+| effect-modification curves, exposure rankings | refused, and composed per candidate; section 3 |
 | unconverged nuisance fits | untouched: predictions are read as they are, and a poor fit is what the test looks for |
 | zero jackknife variance, zero SE | `INVALID_DECLARATION`, "the reading has no spread"; W9 |
 
@@ -257,10 +282,29 @@ combined rule rejects far less often, because all folds would have to err togeth
 | rare, `k` four times the budget, bias of either sign | 2,500 | 2 | 149 | 22 | 0.005, 0.004 | 0.0018, 0.0016 |
 | rare, `k log k = 0.84 m` | 1,000 | 5 | 111 | 28 | 0.003 | 0.0000 |
 
-Nominal at `0.025/K` is 0.0125 for two folds and 0.0025 for ten. **Hardest input: about 150 treated rows per
-fold**, 0.016 against 0.0125. The combined rule needs the average of both folds to pass, so its size stays well
-under 0.05, and L5 gates that. Rejected on the way: the plug-in variance (0.058 at 0.025) and the
-excess-corrected jackknife (0.059 on "rare, `k` four times the budget").
+Nominal at `0.025/K` is 0.0125 for two folds and 0.0025 for ten. These cells fix the dictionary. The row with 144 rows and
+`k = 7` is one column over the default budget.
+
+`python pilot_dictionary.py L 0 13`: the default dictionary, with leverage limit `L`, at the same boundary, both signs counted. In the
+rare-level rows a binary covariate has a level with 20% treated and outcome noise 0.05 there against 1 elsewhere, and the errors sit in that level.
+
+| input | n | folds | fold tail, no check | k | fold tail, `L = 0.07` | k | combined, `L = 0.07` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| level held by 2% of rows | 5,000 | 2 | **0.0327** | 2 | 0.0005 | 1.1 | 0.0002 |
+| level held by 2% | 5,000 | 10 | **0.0173** | 2 | 0.0000 | 1.0 | 0 |
+| level held by 6% | 5,000 | 2 | 0.0142 | 2 | **0.0142** | 2 | 0.0002 |
+| level held by 10% | 5,000 | 2 | 0.0083 | 2 | 0.0083 | 2 | 0 |
+| poor overlap, `g` from 0.5 to 0.007 | 5,000 | 2 | 0.004; `ŝ` unbounded | 9.6 | 0.0092 | 2.0 | 0 |
+| moderate overlap, `g` from 0.5 to 0.05 | 5,000 | 2 | 0.004; `ŝ/SE` 4.9 | 11 | 0.0033 | 2.0 | 0 |
+| five covariates | 5,000 | 2 | 0.0033 | 21 | 0.0033 | 20.9 | 0 |
+| five covariates | 5,000 | 10 | 0.0000 | 6 | 0.0000 | 6 | 0 |
+| five covariates, one a 2% level | 5,000 | 2 | 0.0033 | 22 | 0.0042 | 19.3 | 0 |
+| five covariates | 20,000 | 2 | 0.0100 | 51 | 0.0100 | 51 | 0 |
+| 6% treated, five covariates | 5,000 | 2 | 0.0017 | 5.4 | 0.0008 | 3.3 | 0 |
+
+**Hardest input under the shipped rule: a level that 6% of rows hold, with little outcome noise in it**, 0.0142 against 0.0125 (6,000 draws, Monte Carlo SE
+0.0015). L5 gates it. The combined rule rejected at most 0.0037 of boundary draws on every law the plan or its review tried. Rejected on the way: the plug-in variance (0.058 at 0.025) and the
+excess-corrected jackknife (0.059 on "rare, `k` four times the budget"), and a dictionary with a rank check but no support check (first two rows above).
 
 ### 4. What ends the row?
 
@@ -273,9 +317,9 @@ excess-corrected jackknife (0.059 on "rare, `k` four times the budget").
 
 | file | change |
 | --- | --- |
-| `src/cleverly/validation/_product_rate.py` (new) | `product_rate_test(result, estimand=None, *, delta, alpha=0.05, basis=None) -> ProductRateTest`; `_third_order(Z, arms)` (the closed form of `pilot.py`, with `solve` on a Cholesky factor); `_default_dictionary`, `_critical(alpha, K)`; the frozen result class |
+| `src/cleverly/validation/_product_rate.py` (new) | `product_rate_test(result, estimand=None, *, delta, alpha=0.05, basis=None) -> ProductRateTest`; `_third_order(Z, arms)` (the closed form of `pilot.py`, with `solve` on a Cholesky factor); `_default_dictionary`, `_leverage`, `_critical(alpha, K)`; the frozen result class |
 | `src/cleverly/validation/_product_rate_refusals.py` (new) | `product_rate_refusal(result, what, estimand=None)` answers for the call and the capability row, as `_learner_refusals.py:100` does; `family_refusal` for the static rows |
-| `src/cleverly/assessment.py` | `_product_rate_rows()` beside `_learners_rows` (:1279), one row per family, `execution` a stored-arrays read, `cost="cheap"`, deterministic, `requires_arguments=("delta",)` (:1330), so `run_all` and `assess` run it only when given `delta`; the point row resolved for the fit where `learners` is (:1640) and passed through the effect-curve resolver (:1496); `DiagnosticsFacade.product_rate` beside `learners` (:4815); `_routed_callable` (:3754); `_product_rate_item` (:5684, :6255): `WARNING` on a rejection, `COMPLETED` otherwise |
+| `src/cleverly/assessment.py` | `_product_rate_rows()` beside `_learners_rows` (:1279), one row per family, `execution="summarize"`, `cost="cheap"`, deterministic, `requires_arguments=("delta",)` (:1330), so `run_all` and `assess` run it only when given `delta`; the point row resolved for the fit where `learners` is (:1640) and passed through the effect-curve resolver (:1496); `DiagnosticsFacade.product_rate` beside `learners` (:4815); `_routed_callable` (:3754); `_product_rate_item` (:5684, :6255): `WARNING` on a rejection, `COMPLETED` otherwise |
 | `src/cleverly/_exposure_ranking_assessment.py` | the per-candidate composer method, as `learners` (:853) |
 | `src/cleverly/validation/__init__.py`, `_summary/_learners.py`, `_summary/vocabulary.py` | exports, summary, words |
 
@@ -291,10 +335,9 @@ or the first draw's.
 `basis_kind`, `repeats`, `passed` (`False` when rejected, else `None`), `to_frame()`, `summary()`.
 
 **Words.** Rejected: "Rejected at alpha = 0.05: the projected product of the nuisance errors is {ratio} SE, over the
-{threshold} SE this test needs. The product-rate argument for this interval, with delta = {δ}, is falsified. This does not show how far
+{threshold} SE this test needs. The product-rate argument for this interval, with delta = {δ}, is falsified for this {K}-fold fit. This does not show how far
 the interval's coverage is off." Not rejected: "Not rejected. This is not evidence that the interval is valid: with {K} folds the
-test needs a projected bias of about {threshold} SE to reject." With `K > 2` it adds "Fewer folds give this
-test more power; n_folds=2 gives the most."
+test needs a projected bias of about {threshold} SE to reject." With `K > 2` it adds "An analysis planned with n_folds=2 gives this test the most power; a second fit with other folds would test that fit, not this one."
 
 ## 4. Tests
 
@@ -310,63 +353,74 @@ test more power; n_folds=2 gives the most."
 | W6 | `repeats=3`: equal to the reading of a `repeats=1` fit at the first draw's seed | the median SE paired with one draw |
 | W7 | a retarget with a tighter bound changes `p̂` | recorded bounds ignored |
 | W8 | save, load, same numbers, with no estimator call | a refit |
-| W9 | an arm absent from a fold; a duplicated and a constant covariate; a constant outcome; `m < 14` | singular solve, silent NaN |
+| W9 | an arm absent from a fold; a duplicated and a constant covariate; a constant outcome; 14 rows of an arm in a fold | singular solve, silent NaN |
+| W13 | the 2% level and the poor-overlap laws of 2a.3 on fixed seeds: the level's column is dropped, `k` falls, `ŝ/SE` is finite and below 5; at limit infinity the test fails. A user basis with that column raises | the support check, its scaling by the fold size, its reading of untreated rows |
+| W14 | the centring bound: `Σ̂` with eigenvalue ratio below 0.41 gives `|E[T]| > CS`, above it does not, on W2's exact law | the condition in 2.4 |
 | W10 | `_critical`: `z_{α/(2K)}` for `K = 2, 10`; the decision at a hand-made `T` just above and below | a missing `K` or a one-sided α |
 | W11 | outcome in units 1,000 times larger: same `ratio`, `projected_bias` 1,000 times larger | the outcome scale |
 | W12 | the statement never says adequate or valid; `passed` is never `True` | wording |
 | T-refuse | each row of section 1, by code, text and roadmap id; the capability row equals the raise | drift between row and raise |
 
 Extended: `test_refusal_codes.py`, `test_capability_row_sweep.py` and `test_sweep_coverage.py` (new operation on every existing
-kind), `test_assessment_cache_budget.py`, a summary fixture, `tests/tiers.py`, `tests/docs_map.py`
+kind), `sweep_arguments` in `_capability_sweep_support.py` (:4477, must pass a `delta`), `test_assessment_contract.py` (:277 pins the operations of
+every family), `test_assessment_cache_budget.py`, a summary fixture, `tests/tiers.py`, `tests/docs_map.py`
 (the "post-fit assessment" area, :655), API index tests.
 
 ## 5. Study
 
 One gated study, `product-rate-test` (`tests/studies/product_rate_test.py`, `_product_rate_laws.py`,
-`product_rate_test_properties.py`, `tests/canonical/product_rate_test/`), modelled on
+`product_rate_test_properties.py`, `tests/canonical/product_rate_test/`; registration also touches `evidence/registry.py`,
+`descriptions.py`, `document.py`, `tests/canonical/clause-bindings.csv`, `test_method_evidence.py`, `test_study_seed_roots.py`), modelled on
 `tests/studies/inverse_weight_calibration.py`. It runs the public call on real `TMLE` fits. It validates the test, not a learner.
 
 **Boundary law.** Three uniform covariates, `g` logistic with values in about [0.3, 0.7], normal outcome, `δ = 0.75`,
-`α = 0.05`. The declared learners are fixed functions: `b̂ = b + t h`, `1/ĝ = 1/g + t h` with `h` linear in `W1`, so the errors
-are proportional and in the span (LMR's eq. (1.5) holds with equality); `t² E[g h²] = δ·SE_n`, `SE_n` the SD of
-the influence curve at the perturbed nuisances over `√n`, computed by quadrature in the design test. Through a user dictionary
-that contains `h` and, for the ATE, `1/(1−ĝ) − 1/(1−g)`. In the ATE law arm 0's outcome error is minus a constant times
-that second function, so both arms add and `CS_1 + CS_0 = δ·SE_n`.
+`α = 0.05`, declared `q_bounds = (−12, 12)`. The declared learners are fixed functions that return predictions on the scaled outcome:
+`b̂ = b + t h`, `1/ĝ = 1/g + t h`, `h` linear in `W1`. The errors are proportional, and `h` is in the span of the **default** dictionary (a
+cubic spline span holds linear functions, up to the clipping at the training range), so LMR's eq. (1.5) holds with equality.
+`t² E[e h²] = δ·SE_n`, with `SE_n` the SD of the influence curve at the perturbed nuisances over `√n`. The design test computes `SE_n` by quadrature and
+checks that the fit's reported SE is within 2% of it. The review ran this law through the public `TMLE`: SE ratio 0.996 (arm
+mean) and 1.010 (ATE), smallest `1/ĝ` 1.65.
 
-| cell | law, estimand | n | K | R | read | gate | expected |
+**ATE law.** The same, with arm 0's outcome error minus a constant times `1/(1−ĝ) − 1/(1−g)`, so both arms add and
+`CS_1 + CS_0 = δ·SE_n`. That function is not in a spline span, so this cell passes a user basis: the default's kind of spline columns plus this function.
+
+**Rare-level law.** One binary covariate; a level that 6% of rows hold with 20% treated and outcome noise 0.05, against 50% and 1 elsewhere; the
+errors sit in that level (2a.3's hardest input).
+
+| cell | law, estimand, dictionary | n | K | R | read | gate | expected |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| L1 | boundary, arm mean | 5,000; 50,000 | 2 | 8,000 | fold 1's upper tail at 0.0125 | upper bound ≤ 0.01875 | 0.003 to 0.010 |
-| L2 | boundary, arm mean | 5,000; 50,000 | 10 | 16,000; 8,000 | fold 1's upper tail at 0.0025 | upper bound ≤ 0.00375 | 0.0001 to 0.0010 |
-| L3 | boundary, ATE, both arms | 5,000; 50,000 | 2 | 8,000 | as L1 | as L1 | as L1 |
-| L4 | boundary, ATE, 25% missing outcomes | 5,000 | 2 | 8,000 | as L1 | as L1 | as L1 |
-| C1 to C4 | the same fits | as L1 to L4 | | | the shipped decision | upper bound ≤ 0.05 | near 0 |
-| L5 | boundary, 6% treated | 5,000 | 2 | 8,000 | the shipped decision | upper bound ≤ 0.05 | ≤ 0.01; fold tail reported, about 0.016 |
-| M1 | the fits of L1 and L3, `critical_value` set to 0 | | | | the mutated decision | lower bound ≥ 0.40 | 0.45 to 0.50 |
-| N1 | correct parametric learners, ATE | 5,000; 50,000 | 2, 10 | 1,000 | the shipped decision | upper bound ≤ 0.05 | 0 |
-| P1 | kNN with `4√n` neighbours, ATE, default dictionary | 5,000; 50,000 | 2 | 400; 200 | the shipped decision, `δ = 0.75` | lower bound ≥ 0.80 | 1.00 |
-| D1 | the fits of L1, not gated | | | | `Σ̂` from the evaluation fold; the third-order term dropped; the plus sign | reported | |
+| L1 | boundary, arm mean, default | 5,000; 50,000 | 2 | 8,000 | fold 1's upper tail at 0.0125 | upper bound ≤ 0.01875 | 0.003 to 0.010 |
+| L2 | boundary, arm mean, default | 5,000; 50,000 | 10 | 16,000; 8,000 | fold 1's upper tail at 0.0025 | upper bound ≤ 0.00375 | 0.0000 to 0.0010 |
+| L3 | boundary, ATE, user | 5,000; 50,000 | 2 | 8,000 | as L1 | as L1 | 0.003 to 0.010 |
+| L4 | boundary, ATE, 25% missing outcomes, user | 5,000 | 2 | 8,000 | as L1 | as L1 | 0.003 to 0.010 |
+| L5 | rare level, arm mean, default | 5,000 | 2 | 24,000 | as L1 | as L1 | about 0.014 |
+| C1 to C5 | the same fits | as L1 to L5 | | | the shipped decision | upper bound ≤ 0.05 | below 0.004 |
+| M1 | the fits of L1 and L3, `critical_value` set to 0 | | | | the mutated decision | lower bound ≥ 0.40 | 0.46 to 0.50 |
+| N1 | correct parametric learners, ATE, default | 5,000; 50,000 | 2, 10 | 1,000 | the shipped decision | upper bound ≤ 0.05 | 0 |
+| P1 | kNN with `4√n` neighbours, ATE, default | 5,000; 50,000 | 2 | 400; 200 | the shipped decision, `δ = 0.75` | lower bound ≥ 0.80 | 1.00 |
+| D1 | the fits of L1, default, not gated | | | | `Σ̂` from the evaluation fold; the third-order term dropped; the plus sign; no support check on L5's law at 2% | reported | |
 | D2 | the fits of P1, and P1 at `K = 5, 10`, not gated | 5,000 | 2, 5, 10 | 400 | power, TMLE bias/SE and coverage, for the docs | reported | |
 
 Bounds are one-sided 99% Clopper-Pearson. The scope expected the correct test to reject at `α/2` on the
-boundary. Under 2.4 the combined rule is far below that, so a combined rate alone would say little: **the fold-tail gates L1 to L4 are the
+boundary. Under 2.4 the combined rule is far below that, so a combined rate alone would say little: **the fold-tail gates L1 to L5 are the
 real test of the level**, since the union bound rests on them. Their ceiling is 1.5 times nominal, the ratio
-`inverse-weight-calibration` used for its redraw reference. Read on one fold per fit, so draws are independent.
+`inverse-weight-calibration` used for its redraw reference. Read on one fold per fit, so draws are independent. The tails run below nominal, so
+these cells would also pass a rule that forgot the split over `K`; W10 catches that, and the docs do not cite the study for it.
 
-**Sizing.** An L1 cell passes with at most 122 rejections in 8,000: probability 0.986 at a true rate of exactly nominal and above 0.9999 at 0.009. An
-L2 cell of 8,000 passes with at most 17: 0.990 at 0.0012 and above 0.9999 at 0.0006; the 16,000 cell passes with at most 42, above 0.9999
-at 0.0012. At `n = 50,000` the tail should move toward nominal, so the design test
-sizes every cell on a 2,000-draw pilot of its own law (seeds apart) and must give a joint pass probability
-of at least 0.90 before the declaration; with the pilot's current rates the product is above 0.97. If the L2 pilot at 50,000 is nearer nominal, `R` goes up,
-not the ceiling.
+**Sizing.** Allowed rejections and pass probabilities: L1, L3, L4 122 of 8,000 (0.986 at a true rate of exactly nominal, above 0.9999 at 0.009); L2 17 of 8,000
+(0.990 at 0.0012, above 0.9999 at 0.0006) and 42 of 16,000 (above 0.9999 at 0.0012); L5 401 of 24,000 (0.9994 at 0.0142, 0.94 at 0.0155). At
+`n = 50,000` the tail should move toward nominal, so the design test sizes every cell on a pilot of its own law (2,000 draws, 10,000 for L5; seeds
+apart) and must give a joint pass probability of at least 0.90 before the declaration; at the current pilot rates the product is above 0.97. If a pilot reads
+nearer the ceiling, `R` goes up, not the ceiling. If L5's pilot rate is itself above 0.01875, the support limit is wrong and goes back to review before any declaration.
 
-**Red cells.** A red L1 to L4 or L5 means the shipped level claim is false: stop, diagnose, no registration. A red M1
+**Red cells.** A red L1 to L5 or C1 to C5 means the shipped level claim is false: stop, diagnose, no registration. A red M1
 means the boundary law is not at the boundary. A red P1 withdraws the power sentence in the docs. No cell may be reclassified as reporting.
 
 **Comparator.** None. No maintained implementation of LMR's test was found; the paper's simulation code is not a package. This blocks
 nothing (`docs/architecture-invariants.md`, "Theory and comparators").
 
 **Budget.** From the pilot's timings: boundary fits about 0.3 s at 5,000 and 2 s at 50,000; kNN about 2 s and 35 s. Total about
-23 core-hours, one cloud runner for about 6 hours on 4 cores. The brief is written after the smoke.
+25 core-hours, one cloud runner for about 7 hours on 4 cores. The brief is written after the smoke.
 
 **Existing studies.** None sits on a changed path: no estimator, SE or label changes.
 
@@ -375,7 +429,7 @@ nothing (`docs/architecture-invariants.md`, "Theory and comparators").
 Adds one diagnostic operation, `product_rate`, and one result class, `ProductRateTest`. No estimator, engine, target family, estimand, option of a fit or support-key value, so **no new
 kind in `KINDS`** and no entry in the plot matrix.
 
-- Capability sweep: every existing kind gets the `product_rate` row, available on cross-fitted unweighted unclustered point `TMLE` kinds and refused with section 1's code elsewhere.
+- Capability sweep: every existing kind gets the `product_rate` row. Most kinds fit in sample and refuse; the kind built by `cross_fitted()` runs it.
 - `run_all`, `assess`, `validate_result`: skipped with "needs delta" unless `arguments={"product_rate": {"delta": ...}}`; not in `VALIDATION_OPERATIONS`.
 - Public plots in `cleverly.plotting`: unchanged, since none reads this result. `ProductRateTest` has no `plot()`: it is one number against one threshold.
 - `refute`, `learners`, sensitivity operations: unchanged; none reads the new result, and it changes no fit.
@@ -387,10 +441,11 @@ kind in `KINDS`** and no entry in the plot matrix.
 | `docs/technical-reference/validation-methods.md` | section "Product-rate test" after "Inverse-weight calibration" (:820): null, statistic, fold rule with its proof, LMR's sign erratum, limits; the row in "Which operations each result family runs" (:1118) |
 | `docs/user-guide/assessment.md` | how to run it, the `delta` table, why to fit with two folds, what each answer means |
 | `docs/user-guide/methods-learners.md` | one pointer beside the other learner tools: users pick and validate learners |
-| `docs/technical-reference/method-evidence/product-rate-test.md`, `validation-grid.md`, `evidence.md`, `index.md` | the study |
+| `docs/technical-reference/nuisance-learners.md` (:542, :621), `docs/technical-reference/cv-tmle.md` (:38, "cannot establish the product rate") | pointers to the test |
+| `docs/technical-reference/method-evidence/product-rate-test.md`, `validation-grid.md`, `method-evidence/index.md` (toctree), `evidence.md`, `index.md` | the study |
 | `docs/technical-reference/scope-and-refusals.md`, `docs/user-guide/capabilities.md` | the refusals and the row |
 | `docs/api/sensitivity-validation.md`, `results-assessment.md`, `object-index.rst` | API |
-| `docs/roadmap.md` | a section X133 for what stays refused (weights, clusters, CTMLE and DRTMLE, ratio and conditional targets, sequential products), because gap refusals cite it. The delivered part goes to `roadmap-delivered.md` |
+| `docs/roadmap.md` | a section X133 for what stays refused (weights, clusters, CTMLE and DRTMLE, ratio and conditional targets, sequential products), in the same PR, because gap refusals cite it. The delivered part goes to `roadmap-delivered.md` |
 | release notes, references page | the operation; both LMR papers |
 
 The abstract of LMR says that no assumption-lean test of this kind can be consistent. The user guide says so in its first paragraph on the test.
@@ -408,7 +463,7 @@ One PR. No dependency on another open row. X330 (support registry split) does no
 ## 9. Open questions
 
 1. **Is a test worth shipping whose power needs `n_folds=2`?** Recommended: yes. It is the only tool found that reads the product condition on the
-   user's data, it catches intervals whose coverage is 0.3 to 0.6, and each report states what it could not have seen.
+   user's data, it catches intervals whose coverage is 0.3 to 0.6, and each report states what it could not have seen and which fit it tested.
 2. **A stronger rule for ten folds under a stated learner-stability condition?** Recommended: not in this row. It needs a limit theorem for
    dependent folds, which the project treats as a hard stop. The roadmap section names it.
 3. **A default `delta`?** Recommended: none. It is a tolerance, and a default would read as a standard.
