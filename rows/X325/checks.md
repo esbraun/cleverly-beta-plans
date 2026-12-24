@@ -41,3 +41,5 @@ deletes only this run's VM once outputs are safe and verifies disk removal.
 - Verified the exact clean LF checkout on x325-checks-a. Locked Python 3.13 dev and docs setup passed. The only new unit file against X321 main is test_omitted_variable_fold_limits.py.
 
 - ruff check . and ruff format --check . both passed. All 3,771 files were formatted.
+
+- mypy passed for all 374 source files.
