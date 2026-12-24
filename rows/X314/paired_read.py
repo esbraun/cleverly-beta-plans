@@ -48,10 +48,14 @@ def _prepare(report, n, truth, arm, name):
     p, se, lo, hi = vectors
     _check(se <= 0, f"{name} invalid SE")
     _check(lo >= hi, f"{name} invalid interval")
+    if arm:
+        _check((p <= 0) | (p >= 1), f"{name} undefined logit")
+    else:
+        _check((p < -1) | (p > 1), f"{name} invalid ATE point")
+    _check((p < lo) | (p > hi), f"{name} point outside interval")
     cover = (lo <= truth) & (truth <= hi)
     raw = (p, se, truth)
     if arm:
-        _check((p <= 0) | (p >= 1), f"{name} undefined logit")
         transformed = (_logit(p), se / (p * (1 - p)), _logit(truth))
     else:
         transformed = raw

@@ -81,12 +81,28 @@ class TestPair(unittest.TestCase):
                       indices=[[0, 1, 3, 4, 5, 5], [1, 2, 1, 2, 4, 5]])
         # Selected sets (0,1), (1,2,1,2). Mean SE ratios 2,1 and SD ratios 1.5,1.
         self.assertAlmostEqual(result["contrasts"]["mean"]["ci"][1], 1 + .995 / 3)
+        self.assertAlmostEqual(result["contrasts"]["median"]["value"], 2 / sqrt(7))
         self.assertAlmostEqual(result["bootstrap_sd"]["log_sd_ratio"], log(1.5) / sqrt(2))
         self.assertAlmostEqual(result["bootstrap_sd"]["log_se_ratio"]["mean"],
                                log(2) / sqrt(2))
         self.assertEqual(result["original"]["new_tail"]["offsets"], [0])
         self.assertAlmostEqual(result["original"]["x"]["se_summary"]["rms"],
                                sqrt(.11 / 3))
+
+    def test_full_panel_point_support_and_interval_alignment(self):
+        ref = example(10)
+        shifted = replace(ref, point=[p + 2 for p in ref.point])
+        with self.assertRaisesRegex(ValueError, r"x invalid ATE point at offsets \[0, 1, .*9\]"):
+            read(shifted, ref)
+        masked = dict(mask=[True] * 9 + [False], min_keys=9)
+        low = replace(ref, point=[*ref.point[:-1], -1.1], lower=[*ref.lower[:-1], -1.2])
+        with self.assertRaisesRegex(ValueError, r"y invalid ATE point at offsets \[9\]"):
+            read(ref, low, **masked)
+        swapped = replace(ref, lower=ref.lower[::-1], upper=ref.upper[::-1])
+        with self.assertRaisesRegex(ValueError, r"x point outside interval at offsets \[0, 1, .*9\]"):
+            read(swapped, ref, **masked)
+        edges = replace(ref, point=[-1., 1.] * 5, lower=[-1.] * 10, upper=[1.] * 10)
+        self.assertTrue(read(edges, edges)["paired_ok"])
 
     def test_invalid_never_dropped(self):
         ref = example(4)
