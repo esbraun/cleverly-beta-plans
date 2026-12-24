@@ -80,4 +80,11 @@ Keep remediation local unless separately reviewed.
 | M1 | Adopt | Plan §§3–5 and [bounded recovery](root-remedy.md). Check scalar breakpoints and use the integrated clipped score for coupled columns. Fail honestly if no candidate clears the original residual. Pin the plateau witness and its mixed-column counterpart. |
 | M2 | Adopt | Same sections. Verify actual residuals for numerical-zero shortcuts on the bounded entry. Recover with column scaling and original-unit acceptance. Test the unbalanced tiny column and carries. |
 
-Implementation and repeat review remain required. No change to the held status.
+## Implementation
+
+| Finding | Recovery and tests |
+| --- | --- |
+| M1 | Library d9090d9a7cf and 81c9acb2f0a implement the bounded search. e6648639179 checks candidate predictions on the original scale. a2c909c2e59 forces the flat hybrid outcome including the scaled joint fixture. |
+| M2 | e6648639179 verifies the numerical-zero shortcut against the actual score. a2c909c2e59 and 7cadcf25f67 cover tiny inputs, scaling, failure and consumer paths. |
+
+Static checks only. Independent plan hold remains.
