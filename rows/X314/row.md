@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Waiting for one GCP slot with `codex/x314-sparse` @ b8036ff0f3dc. Separate adapters on `codex/x314-harness` @ 42e467df5ab
+status: GCP smoke and sizing pilot launched for `codex/x314-sparse` @ b8036ff0f3dc. Registration adapters on `codex/x314-harness` @ 42e467df5ab
 owner: Codex X314
-next: Run the reviewed smoke and pilot when capacity permits. Read results and decide sizes before integrating the registration branch.
+next: Watch the [approved run](pilot-brief.md), verify each snapshot and push, then read pilot outcomes before registration.
 ---
 
 ## Log
@@ -40,3 +40,4 @@ next: Run the reviewed smoke and pilot when capacity permits. Read results and d
 - 2026-12-24: X315 (`codex/x315-variance` @ 4acf85dd4e6) shares _arm_leverage.py with X314 (`codex/x314-harness` @ 9228e567b4f). First ready lands first. X315 takes earlier merges and checks pooled weights and labels before PR.
 - 2026-12-24: Integrated X321 (#1307) on `codex/x314-harness` @ 42e467df5ab. No change to the reviewed two-sided pilot. Still waiting for one VM.
 - 2026-12-24: X314 (`codex/x314-harness` @ 42e467df5ab) shares tmle.py, summary vocabulary and inference docs with X325 (#1308 @ 7a1953686b86). Existing first-ready order applies. X314 takes earlier merges and preserves clustered refusals.
+- 2026-12-24: One Spot VM launched at 13:37:58 UTC on the approved x314-pilot-a wave. Two hours reserved at up to USD 0.26. No certification draws. X317 and X325 order confirmed in both logs.
