@@ -27,3 +27,11 @@ Keep the original checks and additionally gate convergence in retained predictio
 ## 3. Minor. Correct the objective guard locator
 
 [Targeting repair](targeting-repair.md) line 47 cites `fluctuation/_score.py:175–180`. The guard and likelihood are at 181–184 on the pinned solver. The two offset anchors are correct. Keep the extreme-logit test.
+
+## Response
+
+| Finding | Disposition | Changed section and reason |
+| --- | --- | --- |
+| Major 1 | Adopted | [Full design](targeting-repair.md#full-design-and-coefficient-convention), inner convergence and checks 4, 6–7. Exact spanning relations and certified independence prevent silent rank loss. The strictly signed null witness covers all original directions, including combinations across projection terms. |
+| Major 2 | Adopted | [Inner convergence](targeting-repair.md#inner-convergence-on-both-routes), search and checks 6–7. The weighted projection bounds every relative directional score independently of units. Preserve the original absolute test and restated rulers, reject missed returns on either route and pin the scaled controls. |
+| Minor 3 | Adopted | [Search and acceptance](targeting-repair.md#search-and-acceptance) cites the objective guard at 181–184. Check 3 retains extreme trial logits. |
