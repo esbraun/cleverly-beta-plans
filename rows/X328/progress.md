@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: triage under way.
+- State: triage done (real, S2). The plan is being written; the last probes run in the thread's session.
 - Branches: none.
 - Open PRs: none.
-- Running jobs: none.
+- Running jobs: none that another session needs. `Scratch: ~/x328`
 - Open decisions: none.
-- Next step: triage, then the plan. The finding and its evidence are in [scope.md](scope.md).
+- Next step: plan rev 1, its review, then the independent challenge. Evidence: [drift.csv](evidence/drift.csv), made by the scripts beside it.
 
 ## Log
 
@@ -15,3 +15,4 @@ One dated entry per step, newest last.
 
 - 2026-12-24: row opened.
 - 2026-12-24: claimed for the plan phase.
+- 2026-12-24: triage done; [X331](../X331/scope.md) opened.
