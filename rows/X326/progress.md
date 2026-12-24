@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Part A is implemented; review 1 is remediated; the paired probe of the registered studies is finishing, then review 2 and the PR.
-- Branches: cleverly-tmle `claude/project-thread-r5yci1` @ 565c5fc2 (pushed).
-- Open PRs: none.
-- Running jobs: the probe in the row thread's container (scratch `/tmp/probe`), no study.
+- State: Part A is in CI. Reviews a, b and c are remediated, with no blocker or major left. Merge as a merge commit when every job is green.
+- Branches: cleverly-tmle `claude/project-thread-r5yci1`.
+- Open PRs: cleverly-tmle 1310 (labelled `full-ci`, because shared evidence code changed).
+- Running jobs: none.
 - Open decisions: none.
 - Waits for: nothing. X321 merged on 2026-12-24 in cleverly-tmle PR 1307, with study D passing every gated cell.
-- Next step: `recorded-before.md` rows from the probe, review 2, PR. X325 (`codex/x325-folds`) edits `_clamped_limit` too; whichever lands second merges main and keeps both.
+- Next step: merge PR 1310, then Part B from [brief-part-b.md](brief-part-b.md). X325 (`codex/x325-folds`) edits `_clamped_limit` too; whichever lands second merges main and keeps both.
 - Follow-up: [X328](../X328/scope.md), whether other registry rows need a cap on p^2/n.
 
 ## Log
@@ -26,3 +26,7 @@ One dated entry per step, newest last.
 - 2026-12-24: Part A implemented. [impl-review-a.md](impl-review-a.md): 0 blockers, 4 majors, 4 minors, 1 nit, all adopted. F1 changed the rule (the tangent, plan rev 6).
 - 2026-12-24: `ovb-limit-coverage` replayed at 20 draws a cell on main and on the branch: identical.
 - 2026-12-24: found on main, not caused here: a rerun of `learned-rule-ovb-limits` would stop at the S5 cell, replicate 1 ("the estimate reads 'experimental', and the cell's role needs 'supported'"), because the label rules changed after its run. The probe skips that check.
+- 2026-12-24: paired probe done (`evidence/paired-*.csv`): every gated cell of both registered studies stays inside its band, so both stand, each with a ledger row.
+- 2026-12-24: [impl-review-b.md](impl-review-b.md) (1 major, a stale sentence) and [impl-review-c.md](impl-review-c.md) on the merge with X325 (2 majors, both missing tests): all adopted. The combined code was right.
+- 2026-12-24: cleverly-tmle PR 1310 opened, on main with X325 and X317.
+- 2026-12-24: [X329](../X329/scope.md) opened: a rerun of `learned-rule-ovb-limits` stops at S5 on main.

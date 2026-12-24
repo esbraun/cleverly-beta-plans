@@ -30,15 +30,15 @@ Lowest one-sided coverage of a stated 95% limit over 20 ends and strengths of `e
 | 2,000 | 375 | 0.942 | 0.917 |
 | 2,000 | 37 | 0.943 | 0.848 |
 | 1,000 | 38 | 0.939 | 0.917 |
-| 1,000 | 6 | 0.905 | 0.900 |
+| 1,000 | 6 | 0.905 | 0.901 |
 
 With about 6 events in an arm the limit still covers near 90%, and the pages say so.
 
-Targeted tests on the combined head: 710 passed over the study designs, registries, tiers and docs
-map, 447 over the omitted-variable, interval and recorder modules, 742 over the ledger and study
-provenance. Ruff, mypy and the docs build with `-W` pass. CI runs the fast suite.
+Targeted tests: 710 passed over the study designs, registries, tiers and docs map, 447 over the
+omitted-variable, interval and recorder modules, 742 over the ledger and study provenance, and 127
+in `test_moved_mean_limits.py`. Ruff, mypy and the docs build with `-W` pass. CI runs the fast suite.
 
-X325 changed the variance rule of a fold-evaluated end in the same function. This branch holds both:
+PR 1308 (X325) changed the variance rule of a fold-evaluated end in the same function. This branch holds both:
 the estimate, the bias term and the end all take X325's rule, so their implied correlation is one.
 
 Registered studies on the changed path, none regenerated and no artifact changed:
