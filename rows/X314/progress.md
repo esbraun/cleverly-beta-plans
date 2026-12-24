@@ -2,8 +2,8 @@
 
 ## Current state
 
-Development extension. Library `codex/x314-harness` @ e8935ffeb594e797dd2a3c1a1ab9a61d0c29073e is pushed. [Design](extension-design-review.md) and [operations](extension-ops-review.md) reviews cleared. Three GCP slots occupied at last check, no reservation. No X314 VM, scratch, library PR or question for Eric.
+Study phase. Extension [brief](extension-brief.md) pinned at plans 966146db7188fcc3ec39c3e790b27f2b81316ebf, library `codex/x314-harness` @ e8935ffeb594e797dd2a3c1a1ab9a61d0c29073e. A run-only agent monitors capacity for the three-hour wave. Check live inventory and reservations before recovery. No launch, library PR, scratch or decision for Eric.
 
-- Dispatch the [mechanical brief](extension-brief.md) with this library pin and its merged plans hash. One VM for three hours, preview again. Check active VMs and existing reservations first. Four smoke and 12,800 new D/W draws only. Save to plans data-only branch codex/x314-extend-ckpt.
-- Keep prior [pilot results](pilot-results.md) unchanged on `codex/x314-pilot-ckpt` @ 11b74042d4ff8ff071ec7dd1577ca52632db090d. Its VM and disk were deleted, estimate USD 0.0685. The frozen pilot library was `codex/x314-sparse` @ b8036ff0f3dc.
-- Read the new block once. Review predictive sizing and diagnose any issues before registration. The registered declaration and runs, evidence, statistical claims, final docs review, CI and archival remain open.
+- Only four smoke and 12,800 extension draws are cleared. Checkpoints belong on codex/x314-extend-ckpt. Keep the [pilot](pilot-results.md) at plans `codex/x314-pilot-ckpt` @ 11b74042d4ff unchanged. Prior VM and disk gone, estimate USD 0.0685.
+- Independently review the [predictive procedure](sizing.md) before interpreting extension outcomes. Keep the extension selection and disjoint confirmation separate. Registration stays disabled until declaration and review.
+- Further gates include evidence, statistical claims, docs impact, tests, CI and archival.
