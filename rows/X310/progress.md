@@ -10,7 +10,9 @@
   fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)), the packaging command, the results section, the refusal and the registered `five-fold-cvtmle`.
   `claude/x310-run-2` pins the run commit `feec0717`: do not push to it. Do not run briefs 6 or 7 from the library branch: it refuses their fits.
 - **`TMLE`'s standard error changed on main after the run commit** (PR #1257, X151-F18). Its estimates and every other estimator's fits reproduce bit for bit on the merged
-  tree. A paired refit measures what that does to the `TMLE` reading (registration plan, section 5).
+  tree. A paired refit measured what that does.
+  In `tmle:cs`, all 12,000 draws: the two-fold excess goes from a pass to 0.07, a defect; five folds still pass. In `tmle:ad`, 240 draws: the excess rises by 0.06 at two folds
+  and by 0.01 at five. The reading of `TMLE` stands, and the results page says so.
 - `claude/x310-run-1` and its checkpoint branch hold the first launch, which stopped unread. Nothing in them is used.
 - Stage 1 is read: [readings/stage-1.md](readings/stage-1.md). Its rows are on plans `claude/x310-run-2-ckpt`; keep that branch
   until the study registers.
@@ -75,3 +77,4 @@ One dated entry per step, newest last.
 - 2026-12-24: main merged into the library branch; label tests main added brought to their studies' fold counts; registration plan rev 1, reviewed, rev 2.
 - 2026-12-24: implementation review of the packaging and the page (13 findings, fixed). Eric chose the refusal; built, `five-fold-cvtmle` registered, both reviewed in a fresh
   context (2 blockers and 5 majors in the refusal, none in the registration; fixed, registration plan, section 9).
+- 2026-12-24: the review fixes re-checked in a fresh context: two more cases of a check refused on a fit with very few clusters, fixed. Paired refit of `TMLE` read.
