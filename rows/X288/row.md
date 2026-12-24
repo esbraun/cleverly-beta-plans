@@ -2,9 +2,9 @@
 order: 271
 priority: S1
 title: [Bind simultaneous support to the scored target set](scope.md)
-status: S1 EFA-105 library #1296 retesting after conflict resolution
+status: S1 EFA-105 library #1296 CI running after remediation
 owner: Codex X288
-next: Check GCP results and regenerated notebook on codex/x288-remediation before updating the PR.
+next: Verify green jobs, merge and check main before archival.
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: Check GCP results and regenerated notebook on codex/x288-remediation befor
 - 2026-12-23: X323 and X288 (#1296, `codex/x288-family` @ 55c38b040a59) share docs/technical-reference/inference.md in separate sections. X323 follows X318 #1300 and can land before X288 while #1296 is under repair. If X288 lands first, X323 builds on it. Preserve both the missing-code rule and the simultaneous-band text. X323 leaves _support_rows.py untouched.
 - 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
 - 2026-12-23 Record X288 conflict resolution and GCP retest. Library `codex/x288-family` @ 55c38b040a5.
+- 2026-12-23 Record X288 verified corrections and final PR head. Library `codex/x288-family` @ 0e523af13a4.
