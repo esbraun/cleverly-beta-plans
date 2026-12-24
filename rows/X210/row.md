@@ -2,9 +2,9 @@
 order: 193
 priority: S3.2
 title: [Check that the joint band control can distinguish zero gain](scope.md)
-status: S3 cleverly-tmle #1302 merged at d233f593b7d, awaiting main CI
+status: S3 cleverly-tmle #1302 merged, waiting on batched main CI
 owner: Codex X210
-next: Verify ci push 51513637977 at d233f593b7d, fix any red and close X210 through plans.py.
+next: Verify main run 51515207248 on ecf4ec94ed9 or its containing successor before closing X210.
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: Verify ci push 51513637977 at d233f593b7d, fix any red and close X210 thro
 - 2026-12-23 GCP gates passed. Verified VM and disk cleanup, estimated USD 0.027. Opened cleverly-tmle #1302 at 016e63cc159 with full-ci after docs impact and overlap checks. X318 merged first.
 - 2026-12-23 Docs impact and verification workflows passed. The runner reported a policy denial deleting its private local verification scratch. No retry under guide/process.md. No cloud resources remain running for X210.
 - 2026-12-23 Merged cleverly-tmle #1302 at d233f593b7d after 52 passing jobs. Only two main-only reports were skipped. X301 and X288 preserved, identical patch ID 0692dd4a1dd7. Main run 51513637977 pending.
+- 2026-12-23 GitHub batched queued main run 51513637977 into 51515207248 per ci.yml. Verified d233f593b7d is its parent and all X210 changes are intact. No unfinished PR CI. Removed clean library worktree.
