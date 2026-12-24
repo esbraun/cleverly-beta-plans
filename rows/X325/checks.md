@@ -53,3 +53,5 @@ deletes only this run's VM once outputs are safe and verifies disk removal.
 - At 7a1953686b86 the new independent review confirmed exactly two link fragments changed and both target the section containing the stated rules. The prose rerun found 25 judged and zero unjudged findings.
 
 - At 7a1953686b86 nox -s docs passed with zero Sphinx warnings under -W --keep-going. Clean checkout. All gate results preserved.
+
+VM inserted at 04:24:06 Pacific, deleted by 04:42:11. Verified zero matching instances or disks. Launcher estimate 0.30 VM-hours at USD 0.13 per hour, about USD 0.04. The one-hour reservation was USD 0.13. No study was required.
