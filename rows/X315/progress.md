@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: GCP x315-pilot-b launched on `codex/x315-variance` @ f56f55498c6. No pilot draws yet.
-- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-impact` @ bad6035c4df. Smoke `codex/x315-pilot-ckpt` @ 04da85b0d689.
+- State: Restored 18/18 smoke records and passed 22 driver tests. Phase 3 authorized on x315-pilot-b.
+- Branches: `codex/x315-variance` @ f56f55498c6. Smoke `codex/x315-pilot-ckpt` @ 04da85b0d689. `codex/x315-impact` @ bad6035c4df.
 - Open PRs: none for the library.
-- Running jobs: x315-pilot-b launched, USD 0.26 reserved for two hours. Preparing focused driver tests and original smoke verification only.
-- Scratch: x315-pilot-b and checkpoint worktree codex-x315-pilot-ckpt. Prior x315-block-a cleanup blocked.
+- Running jobs: x315-pilot-b phase 3 authorized at f56f55498c6. Forecast on hold.
+- Scratch: x315-pilot-b and codex-x315-pilot-ckpt. Prior x315-block-a operator cleanup blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Verify the 22 driver checks and original smoke, then recheck ownership and both mains for pilot clearance.
+- Next step: Check allocation, all 3,600 records and stops. Back up and push before any separate forecast authorization.
 
 ## Diagnostic and shared file log
 

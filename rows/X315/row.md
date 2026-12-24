@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: GCP x315-pilot-b launched on `codex/x315-variance` @ f56f55498c6. No pilot draws yet.
+status: Restored 18/18 smoke records and passed 22 driver tests. Phase 3 authorized on x315-pilot-b.
 owner: Codex X315
-next: Verify the 22 driver checks and original smoke, then recheck ownership and both mains for pilot clearance.
+next: Check allocation, all 3,600 records and stops. Back up and push before any separate forecast authorization.
 ---
 
 ## Log
@@ -27,3 +27,4 @@ next: Verify the 22 driver checks and original smoke, then recheck ownership and
 - 2026-12-24: [First](impact-design1.md) and [second](impact-design2.md) design reviews required failure and cost corrections. [Nested repeat](impact-repeat3.md) and [B1–B2](impact-design2-repeat.md) cleared. A1 and A3 repaired at e193409747d. [S6 forecast](projections.md) at `codex/x315-impact-design` @ 98f649a70c6d includes archive and summary.
 - 2026-12-24: [A1–A3](impact-design1-repeat.md) passed and [mechanical repeat](impact-brief-repeat.md) cleared [advisory brief](impact-brief.md) against b10cc1be853. [Risk analysis](residual-analysis.md) passed [review](residual-review.md) for mechanisms only. [Docs inventory](documentation-scope.md) on `codex/x315-impact-repeat` @ ca7248c407bc. No new runs.
 - 2026-12-24: Free slot verified with plans f34a4e2df718, library b10cc1be853. Launched x315-pilot-b after preview, up to USD 0.26. [Continuation brief](pilot-requeue.md) per #2483 restores checkpoint 04da85b0d689. No new smoke.
+- 2026-12-24: Verified exact smoke01 bytes, two payload hashes, source tree, versions and recomputation at `codex/x315-variance` @ f56f55498c6. No new smoke. After fetching plans 35ee4ef41973 and library b10cc1be853, cleared the corrected pilot only.
