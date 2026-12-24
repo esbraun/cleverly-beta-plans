@@ -30,13 +30,16 @@ class Backup(unittest.TestCase):
         self.addCleanup(self.mock.stop)
 
     def stamp(self, final):
+        if final:
+            start = b.digest((self.out / "shard.json").read_bytes())
         runs = [dict(started="time", seconds=1.1)] if final else []
         record = dict(self.ref["identity"], complete=final, runs=runs, seconds=1.1 if final else 0)
         raw = json.dumps(record, indent=1, sort_keys=True) + "\n"
         (self.out / "shard.json").write_bytes(raw.encode())
         if final:
             (self.out / "run.log").write_bytes(
-                f"=== {b.SLUG} shard 1/2\ncommand: private-test\nexit code: 0\n\n".encode())
+                f"=== {b.SLUG} shard 1/2\ncommand: private-test\nexit code: 0\n"
+                f"sha256 shard.json: {start}\n\n".encode())
 
     def capture(self, parent="root", final=False):
         return b.capture(self.out, self.private, parent, self.ref, final)
@@ -147,6 +150,18 @@ class Backup(unittest.TestCase):
             extra.unlink()
         (self.out / "run.log").unlink()
         with self.assertRaises(ValueError):
+            self.capture(final=True)
+
+    def test_corrupt_gzip_and_log_binding(self):
+        self.files[0].write_bytes(self.files[0].read_bytes()[:-3])
+        with self.assertRaises(EOFError):
+            self.capture()
+        for f in self.files:
+            f.write_bytes(gzip.compress(b"synthetic"))
+        self.stamp(True)
+        log = self.out / "run.log"
+        log.write_bytes(log.read_bytes().replace(b"shard.json: ", b"shard.json: 0"))
+        with self.assertRaisesRegex(ValueError, "wrong final log"):
             self.capture(final=True)
 
     def test_split_and_duplicate_refusal(self):

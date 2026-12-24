@@ -15,7 +15,9 @@ their SHA names in a private chain, pass the operator's verified tip and use a
 new output directory. Require --final for merge inputs, omit it for resume.
 """
 import argparse
+import gzip
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -107,9 +109,10 @@ def inventory(root, paths, final):
             if name in folders and p.is_dir():
                 pending.append(p)
                 continue
-            if not p.exists() and not final:
-                continue  # temporary file or marker vanished
-            require(p.is_file(), "unexpected directory or special file")
+            if not p.is_file():
+                if not final and not p.exists():
+                    continue
+                raise ValueError("unexpected directory or special file")
             if name in allowed or (not final and name == ".shard.json.tmp"):
                 continue
             stem, dot, tail = name.partition(".")
@@ -152,8 +155,13 @@ def check_private(raw, ref, done, final):
         title = f"=== {SLUG} shard {record['shard']}\n"
         require(log.startswith(title) and log.endswith("\n\n"), "incomplete log")
     if final:
-        require(len(done) == len(ref["paths"]) and log and
-                "\nexit code: 0\n" in log.split("=== ")[-1], "incomplete final")
+        require(len(done) == len(ref["paths"]) and log, "incomplete final")
+        # run_log hashes the starting stamp before ShardedRun publishes success.
+        initial = dict(record, runs=[], seconds=0, complete=False)
+        start = (json.dumps(initial, indent=1, sort_keys=True) + "\n").encode()
+        suffix = f"\nexit code: 0\nsha256 shard.json: {digest(start)}\n\n"
+        require(log.split("=== ")[-1].startswith(title[4:]) and log.endswith(suffix),
+                "wrong final log or starting stamp")
     for index, values in obj["markers"].items():
         i = int(index)
         require(str(i) == index and 0 <= i < len(ref["paths"]), "marker index")
@@ -172,7 +180,9 @@ def history(chain, tip, ref, download=None):
         folder = download if download is not None else chain / tip
         download = None
         require(not folder.is_symlink(), "unsafe snapshot")
-        receipt = decode(read(folder / "receipt.json", tip))
+        packed = read(folder / "receipt.json", tip)
+        require(len(packed) <= LIMIT, "oversized receipt")
+        receipt = decode(packed)
         require(set(receipt) == {"ref", "parent", "private", "final", "parts"}
                 and receipt["ref"] == digest(encode(ref)), "wrong reference or fields")
         sha(receipt["private"])
@@ -211,6 +221,7 @@ def publish(temp, dest):
 def capture(root, chain, tip, ref, final):
     snapshots, done = history(chain, tip, ref)
     require(not snapshots or not snapshots[-1][1]["final"], "already complete")
+    require(not root.is_symlink(), "unsafe output")
     stamp = read(root / "shard.json")
     found, markers = inventory(root, ref["paths"], final)
     require(done.keys() <= found.keys(), "lost checkpoint")
@@ -236,6 +247,11 @@ def capture(root, chain, tip, ref, final):
                 require(done[i] == checksum, "published checkpoint changed")
                 continue
             require(raw.startswith(b"\x1f\x8b\x08") and len(raw) <= LIMIT, "invalid checkpoint")
+            # Check the gzip CRC on the producing VM without loading Python objects.
+            with gzip.GzipFile(fileobj=io.BytesIO(raw), mode="rb") as stream:
+                require(stream.read(1), "empty checkpoint")
+                while stream.read(1024 * 1024):
+                    pass
             if len(data) + len(raw) > LIMIT:
                 flush()
                 data, rows = bytearray(), []
@@ -243,6 +259,7 @@ def capture(root, chain, tip, ref, final):
             rows.append([i, len(raw), checksum])
         if rows:
             flush()
+        require(read(root / "shard.json") == stamp, "stamp changed during capture")
         receipt = encode(dict(ref=digest(encode(ref)), parent=tip, private=digest(private),
                               parts=parts, final=final))
         require(len(receipt) <= LIMIT, "oversized receipt")
@@ -278,6 +295,7 @@ def consume(folder, receipt, ref, done, stage=None, output=None):
 
 def verify(chain, tip, ref, download, expected):
     sha(expected)
+    require(not download.resolve().is_relative_to(chain.resolve()), "private download under public chain")
     snapshots, done = history(chain, expected, ref, download)
     folder, receipt = snapshots[-1]
     require(receipt["parent"] == tip, "wrong previous receipt")
