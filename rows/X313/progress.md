@@ -2,17 +2,19 @@
 
 ## Current state
 
-**State.** The plan phase is finished. [plan.md](plan.md) (rev 5) passed its fourth review with no blocker and no major finding ([plan-review-4.md](plan-review-4.md)), and the minor findings are written in.
-Implementation waits on X318, whose helper `deciding_clusters_df` this row reuses.
+**State.** Implementation phase. The clustered arm rule of plan section 2 is written, tested and documented, and two implementation reviews are closed (the second found no blocker and no major
+finding). The study `clustered-arm-reference` (plan 5.1) is written and its sizing pilot is running. It is not reviewed yet.
 
-**Branches.** None with commits. No cleverly-tmle code has been written. X318 is on `claude/project-thread-hp3eyb` @ b19edeba.
+**Branches.** cleverly-tmle `claude/project-thread-751ciw`, on top of X318's `claude/project-thread-hp3eyb` @ b19edeba. Rule and tests at 4adf35f7, study module from 668a2e32. Take in main once X318 merges.
 
-**Open PRs.** None.
+**Open PRs.** None in cleverly-tmle. It opens when the Python studies have passed.
 
-**Running jobs.** None. Scratch: none. The pilot's saved fits were deleted. Scripts, tables and readings are in [pilot/](pilot/results.md), and `fresh.py`, `collect.py` and `collect_wide.py` redraw the fits from their fixed seeds.
+**Running jobs.** The sizing pilot ([study/pilot.py](study/pilot.py)), 20,000 fits a cell in the row thread's own session, 0.05 to 0.07 CPU-seconds a fit. Scratch: `/tmp/x313-pilot`, `/tmp/pilotsrc`. The fits redraw from fixed seeds.
+
+**Found while implementing.** Case-control fits refuse repeats and two-phase fits refuse clusters, so those plan items cannot be reached. A fit costs about 0.06 CPU-seconds and not 0.2, so 5.1 takes about 8 core-hours.
+The former rule, rebuilt in the study as a control, gives the interval of b19edeba bit for bit on 120 fits.
 
 **Open decisions.** One for Eric: may a descriptive label on 3% to 6% of the by-cluster fits of `ct_equal100` replace the 0.99 label bar, which closes the 0.2.12 exception (plan section 9, question 1)? The default being worked on is yes. Only the
 declaration of 5.2 needs the answer. Questions 2 and 3 are settled as recommended, unless Eric says otherwise.
 
-**Next step.** Start the implementation phase from a cleverly-tmle main that holds X318, or from its branch once its study passes. Read plan sections 2 to 4. The first commit is the fix for contrasts and ratios after repeated splits with its tests
-(section 8, step 2). Then the implementation review, the 20,000-fit sizing pilot, and the declaration of 5.1. `few_cluster_point_estimands` stays on hold until its rerun ([rerun-fcpe/](rerun-fcpe/hold.md)) can start on the new rule.
+**Next step.** Read the pilot against the sizing rule of plan 5.1, set the sizes, then the design review and a runner thread through the coordinator. After that 5.2, once Eric has answered, and the probes and reruns of 5.3.
