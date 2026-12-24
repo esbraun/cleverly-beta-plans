@@ -22,7 +22,7 @@ to the coordinator for the plans log. Use the public library checkout with these
 
 ```bash
 export BRANCH=codex/x315-variance
-export PIN=fbbda62f12124afb77693498a8dfb4da4b75ee0f
+export PIN=c7f6f61e36b4d2d9c449886d215934e609553409
 ```
 
 No sparse additions. After the operator procedure's setup, detach at the exact pin.
@@ -30,7 +30,7 @@ Do not pull during the run. The VM has no GitHub write access.
 
 ```bash
 source "$HOME/x315.env"
-git switch --detach fbbda62f12124afb77693498a8dfb4da4b75ee0f
+git switch --detach c7f6f61e36b4d2d9c449886d215934e609553409
 cat >>"$HOME/x315.env" <<'ENV'
 export PYTHONPATH="$HOME/library/src"
 export O="$HOME/x315-out"
