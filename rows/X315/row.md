@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Reviewing the pilot allocation correction on `codex/x315-variance` @ 823ce50cbd3. No new launch.
+status: Corrected pilot cleared for sizing on `codex/x315-variance` @ f56f55498c6. Three GCP slots occupied.
 owner: Codex X315
-next: Clear implementation and design repeats for the correction. Preserve original smoke. Repair remaining advisory findings separately.
+next: Wait for a slot, recheck ownership and file order and restore the verified smoke. No fresh smoke. Complete advisory repeats and preflight design review.
 ---
 
 ## Log
@@ -33,3 +33,4 @@ next: Clear implementation and design repeats for the correction. Preserve origi
 - 2026-12-24: GCP focused suite passed in 389.92 seconds with 113 warnings and a clean checkout. Started smoke on `codex/x315-variance` @ c7f6f61e36b. P1 corrected at `codex/x315-impact` @ cafc0d32eab. No registration changes.
 - 2026-12-24: Authorized pilot after 18 smoke checks and fresh ownership verification. [Schedule stop](pilot-stop.md) after 14s with zero pilot files. Smoke on `codex/x315-pilot-ckpt` @ 04da85b0d689 and `codex/x315-pilot-draws` @ 12db1b92c691. VM estimate USD 0.0310. Advisory fixes through 1148fde3fe4.
 - 2026-12-24: [Amendment](seed-repair.md) on `codex/x315-seed-repair` @ 138f8bfdafff after schedule stop. Twenty fixed driver tests passed on 823ce50cbd3. [Third advisory review](impact-review3.md) requires additional failure accounting. Prior fixes through `codex/x315-impact` @ 1148fde3fe4.
+- 2026-12-24: [Allocator review](seed-review.md) found missing child states and forecast restoration checks. Both fixed. Twenty-two tests passed and independent [repeats](seed-repeat.md) cleared the [continuation](pilot-requeue.md) on `codex/x315-pilot-requeue` @ 17db35095566. Advisory repairs through 01e82ac28be.

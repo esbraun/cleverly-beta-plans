@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Reviewing the pilot allocation correction on `codex/x315-variance` @ 823ce50cbd3. No new launch.
-- Branches: `codex/x315-variance` @ 823ce50cbd3. `codex/x315-impact` @ 1148fde3fe4. Plans `codex/x315-seed-repair` @ 138f8bfdafff.
+- State: Corrected pilot cleared for sizing on `codex/x315-variance` @ f56f55498c6. Three GCP slots occupied.
+- Branches: `codex/x315-variance` @ f56f55498c6. `codex/x315-impact` @ 01e82ac28be. Plans `codex/x315-pilot-requeue` @ 17db35095566. Smoke `codex/x315-pilot-ckpt` @ 04da85b0d689.
 - Open PRs: none for the library.
 - Running jobs: None. Both X315 instances and disks absent. No pilot data or acceptance.
 - Scratch: Pushed checkpoint branches retained. Pilot operator copies and worktree removed. First diagnostic scratch blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Clear implementation and design repeats for the correction. Preserve original smoke. Repair remaining advisory findings separately.
+- Next step: Wait for a slot, recheck ownership and file order and restore the verified smoke. No fresh smoke. Complete advisory repeats and preflight design review.
 
 ## Diagnostic and shared file log
 
