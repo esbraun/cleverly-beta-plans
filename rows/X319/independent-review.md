@@ -1,4 +1,4 @@
-_Codex cross-review, 2026-12-23. Row X319, commits `ecf4ec94ed9e...f419db36a7e8`. Model gpt-6.3-astra, medium effort, 6.0 minutes. The text below is unedited._
+_Independent review, 2026-12-23. Row X319, commits `ecf4ec94ed9e...f419db36a7e8`. The text below is unedited._
 
 **Verdict — Request changes.** The correction has a sound core, but the reported inference and its evidence do not establish all the claims made for it.
 

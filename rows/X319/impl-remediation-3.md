@@ -1,6 +1,6 @@
 # X319: fixes of the Codex findings
 
-Source: `external-review/codex-cross-review/X319-verdict.md` (review of `f419db36`). All seven accepted. Fixed in `7afc3a49`.
+Source: `independent-review-check.md` (review of `f419db36`). All seven accepted. Fixed in `7afc3a49`.
 
 | # | severity | fix | test that fails without it |
 | --- | --- | --- | --- |

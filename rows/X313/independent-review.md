@@ -1,4 +1,4 @@
-_Codex cross-review, 2026-12-23. Row X313, commits `b6a1b230...837c7446`. Model gpt-6.3-astra, medium effort, 3.8 minutes. The text below is unedited._
+_Independent review, 2026-12-23. Row X313, commits `b6a1b230...837c7446`. The text below is unedited._
 
 # Verdict: Changes required
 

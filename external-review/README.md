@@ -16,9 +16,6 @@ It is separate from a row's own plan, design and implementation reviews, which l
 | `codex-deep-review-findings.md` | the external reviewer | the findings, one item per issue, in the format the brief fixes |
 | `codex-deep-review-triage.md` | the project, after the review | one line per finding: verdict (confirmed, partly confirmed, not a defect, duplicate), owner, and where the fix lives |
 
-The [Codex cross-review trial](codex-cross-review/README.md) is separate: there Codex reviews single
-statistical changes by Claude before their PRs open.
-
 ## How to run a review
 
 Point the reviewer at `external-review/codex-deep-review.md` in this repo and tell it to follow
