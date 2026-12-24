@@ -147,7 +147,7 @@ armwise and missing-outcome traces. Use the final outcome step's objective under
 order with its own loss, scaling and mask. Recompute the joint trace and stall comparison
 at the same state. Retain the existing score rules, cap, updates and bounds. Document
 the likelihood as a progress diagnostic with no monotonicity guarantee. Pin both clip
-paths, free-path identity, both orders, a changed stall comparison, and agreement of the
+paths, identity of already current finite free paths, both orders, a changed stall comparison, and agreement of the
 closing trace with the returned state. Check the actual endpoint and the decision at
 each round independently, including the witness above. Preserve prior score and support
 failures.

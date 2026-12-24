@@ -24,3 +24,10 @@ Specify a fallback before aggregation for these valid early returns. Compute the
 ## 2. Minor. L has two bound specifications
 
 [Plan](plan.md) lines 100 and 105 assign automatic bounds and also request replication of the existing L fit. At `tests/studies/drtmle_one_wrong.py:67,447` and `tests/studies/drtmle_sparse_support_laws.py:158–170`, L uses fixed bounds (.01, .99). The distinction also reaches the calibrated inverse in `drtmle_sparse_support_readings.py:17–116`. Keep those fixed bounds for replication and explicitly exclude L from the automatic list. If changing L deliberately, declare a new specification and size it with independent inputs. Pin the effective bounds and the audit's treatment of numeric bounds in the design tests.
+
+## Remediation
+
+| ID | Decision | Plan location |
+| --- | --- | --- |
+| 1 | Adopt | §3 and [solver scope](solver-scope.md) require a guarded endpoint evaluation for valid missing early-return likelihoods before summation. Preserve finite current values. Add binary, mixed, observation and zero-weight tests and include newly finite comparisons in the evidence audit. |
+| 2 | Adopt | §5 retains L's fixed (.01, .99) limits and pins the numeric calibration audit. |
