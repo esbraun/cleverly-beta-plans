@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: 12,800 extension draws running on `codex/x314-harness` @ e8935ffeb594. Smoke verified on `codex/x314-extend-ckpt` @ f5d768ff432b.
+status: Extension running at e8935ffeb594. 2,702 draws backed up on `codex/x314-extend-ckpt` @ 4cc146de9889.
 owner: Codex X314
-next: Check rate and backups. Verify final receipt before interpretation or the [forecast](forecast-brief.md) on `codex/x314-predictive` @ fc4b3f216c0.
+next: Verify 12,808 files before reading results. Then run [forecast](forecast-brief.md) on `codex/x314-predictive` @ fc4b3f216c0.
 ---
 
 ## Log
@@ -33,5 +33,6 @@ next: Check rate and backups. Verify final receipt before interpretation or the 
 - 2026-12-24: Sizing rev 2 answers [three minor findings](sizing-review.md). No changes to binding gates.
 - 2026-12-24: [Sizing repeat](sizing-review-2.md) cleared rev 2. Initial tests and tail calculations pushed through 3009995923e. Extension runner monitoring capacity.
 - 2026-12-24: One Spot VM confirmed at 14:50:40 UTC for x314-ext-a, USD 0.39 reservation. [Forecast review](projection-review.md) found one minor. [Next brief](forecast-brief.md) pending clearance.
-- 2026-12-24: Three extension tests passed. Six smoke files verified at f5d768ff432b. Pilot started 15:02:27 UTC. [Forecast code](projection-review-2.md) and [operator repeat](forecast-ops-review-2.md) resolved through fc4b3f216c0 and c56f1a14dd9e. Draft registered backup tooling through 57d7b9b602e3 awaits review.
+- 2026-12-24: Three extension tests passed. Six smoke files verified at f5d768ff432b. Pilot started 15:02:28 UTC. [Forecast code](projection-review-2.md) and [operator repeat](forecast-ops-review-2.md) resolved through fc4b3f216c0 and c56f1a14dd9e. Draft registered backup tooling through 57d7b9b602e3 awaits review.
+- 2026-12-24: At 20.28 minutes, 132.6 draws/min projected 96.6 minutes for fits. Snapshot at 4cc146de9889. Registered [backup](backup-review-2.md), [wrapper](wrapper-review-2.md) and [push](push-review.md) through 2fafcb308287. Linux fixture pending.
 - 2026-12-24: Eric asked for an independent review of this row's plan now, and of its change before the cleverly-tmle PR merges, by a session from outside the row. Running pilots go on. Before a registered run starts, read `independent-plan-review.md` here. When the change is ready, set the status to "waiting for independent review" with the commit, and merge only once a clean one is in this folder.

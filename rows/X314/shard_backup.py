@@ -1,6 +1,7 @@
 """X314 declared shards. Never deserialize a checkpoint in this transport.
 
-On the clean locked VM run reference in the pinned checkout. Retain the private
+Production and restore require a Linux VM. Windows operators can verify the
+original LF bytes. On the clean locked VM run reference in the pinned checkout. Retain the private
 reference and its SHA independently. Start at tip root. Serialize captures, save
 each printed SHA over the trusted operator channel BEFORE uploading the folder
 with that name (receipt last). Use immutable storage. If interrupted, a complete
@@ -10,18 +11,26 @@ upload, resume from the previous verified tip. Never infer trust from a listing.
 Verify takes a separate public chain and a single private download folder. Push
 only the newly staged SHA folder, then advance tip. Keep the private downloads
 including private.bin, which holds the stamp, optional log and current markers.
+If verify reports a private-only snapshot, retain the entire original private
+download and trusted SHA for review. Do not push, acknowledge, resume or rerun.
 For restore on an equivalent locked VM assemble those complete folders under
 their SHA names in a private chain, pass the operator's verified tip and use a
 new output directory. Require --final for merge inputs, omit it for resume.
 """
 import argparse
+from collections import deque
+import gzip
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
+import pickletools
 import re
 import runpy
+import stat
 import sys
+import time
 from tempfile import TemporaryDirectory
 
 LIMIT = 80_000_000
@@ -89,16 +98,59 @@ def check_paths(ref):
                 "unexpected checkpoint path")
 
 
+def version(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    require(stat.S_ISREG(info.st_mode), "unsafe checkpoint or marker")
+    return (info.st_dev, info.st_ino, info.st_size, info.st_ctime_ns, info.st_mtime_ns)
+
+
+def key_state(path, final):
+    """Intersect two ordered observations of one key around the marker reads.
+
+    A kill increments .kills before removing .started. A genuine active retry
+    writes its own .started after that increment. Never accept a transition
+    window or an ambiguous timestamp tie. Only this key needs a retry.
+    """
+    stem = path.name[:-len(SUFFIX)]
+    kills, started, tmp = (path.with_name(stem + ext) for ext in (".kills", ".started", ".tmp"))
+    files = (kills, started, path, tmp)
+    for attempt in range(5):
+        if attempt:
+            time.sleep(0.01)
+        before = [version(p) for p in files]
+        k, s, complete, writing = before
+        if final:
+            require(not (s or writing), "unfinished key at final")
+        values = {}
+        try:
+            if k:
+                values["kills"] = kills.read_bytes()
+            if s and not complete:
+                values["started"] = started.read_bytes()
+        except FileNotFoundError:
+            continue
+        if before[::-1] != [version(p) for p in reversed(files)]:
+            continue
+        if k and s and not complete and s[-1] <= k[-1]:
+            continue
+        if all(re.fullmatch(rb"[1-9][0-9]*\n", raw) for raw in values.values()):
+            return bool(complete), {name: raw.decode() for name, raw in values.items()}
+    raise ValueError("unstable or ambiguous marker state, retry capture")
+
+
 def inventory(root, paths, final):
     require(root.is_dir() and not root.is_symlink(), "unsafe output")
-    prefix = "checkpoints/"
     allowed = {"shard.json", "run.log"}
     folders = {"checkpoints", "checkpoints/cleverly"}
-    ids = {}
-    for i, path in enumerate(paths):
-        folders.add(prefix + path.rsplit("/", 1)[0])
-        ids[prefix + path[:-len(SUFFIX)]] = i
-    completed, markers = {}, {}
+    for path in paths:
+        folders.add("checkpoints/" + path.rsplit("/", 1)[0])
+        stem = "checkpoints/" + path[:-len(SUFFIX)]
+        allowed.update(stem + ext for ext in (SUFFIX, ".kills", ".started", ".tmp"))
+    if not final:
+        allowed.add(".shard.json.tmp")
     pending = [root]
     while pending:
         for p in pending.pop().iterdir():
@@ -106,31 +158,19 @@ def inventory(root, paths, final):
             require(not p.is_symlink(), "symlink in shard")
             if name in folders and p.is_dir():
                 pending.append(p)
-                continue
-            if not p.exists() and not final:
-                continue  # temporary file or marker vanished
-            require(p.is_file(), "unexpected directory or special file")
-            if name in allowed or (not final and name == ".shard.json.tmp"):
-                continue
-            stem, dot, tail = name.partition(".")
-            require(stem in ids and dot, "unknown key")
-            i = ids[stem]
-            if tail == "pkl.gz":
-                completed[i] = p
-            elif tail == "kills" or (tail == "started" and not final):
-                try:
-                    raw = p.read_bytes()
-                except FileNotFoundError:
-                    if not final:
-                        continue
-                    raise
-                require(re.fullmatch(rb"[1-9][0-9]*\n", raw), "retry after marker update")
-                markers.setdefault(str(i), {})[tail] = raw.decode()
             else:
-                require(not final and tail == "tmp", "unexpected file")
-    for i in completed:
-        markers.get(str(i), {}).pop("started", None)
-    return completed, {i: m for i, m in markers.items() if m}
+                require(name in allowed and (p.is_file() or (not final and not p.exists())),
+                        "unexpected entry")
+    # Directory listings validate names only. Look up even unlisted markers.
+    completed, markers = {}, {}
+    for i, name in enumerate(paths):
+        path = root / "checkpoints" / name
+        complete, values = key_state(path, final)
+        if complete:
+            completed[i] = path
+        if values:
+            markers[str(i)] = values
+    return completed, markers
 
 
 def check_private(raw, ref, done, final):
@@ -152,8 +192,13 @@ def check_private(raw, ref, done, final):
         title = f"=== {SLUG} shard {record['shard']}\n"
         require(log.startswith(title) and log.endswith("\n\n"), "incomplete log")
     if final:
-        require(len(done) == len(ref["paths"]) and log and
-                "\nexit code: 0\n" in log.split("=== ")[-1], "incomplete final")
+        require(len(done) == len(ref["paths"]) and log, "incomplete final")
+        # run_log hashes the starting stamp before ShardedRun publishes success.
+        initial = dict(record, runs=[], seconds=0, complete=False)
+        start = (json.dumps(initial, indent=1, sort_keys=True) + "\n").encode()
+        suffix = f"\nexit code: 0\nsha256 shard.json: {digest(start)}\n\n"
+        require(log.split("=== ")[-1].startswith(title[4:]) and log.endswith(suffix),
+                "wrong final log or starting stamp")
     for index, values in obj["markers"].items():
         i = int(index)
         require(str(i) == index and 0 <= i < len(ref["paths"]), "marker index")
@@ -172,8 +217,11 @@ def history(chain, tip, ref, download=None):
         folder = download if download is not None else chain / tip
         download = None
         require(not folder.is_symlink(), "unsafe snapshot")
-        receipt = decode(read(folder / "receipt.json", tip))
-        require(set(receipt) == {"ref", "parent", "private", "final", "parts"}
+        packed = read(folder / "receipt.json", tip)
+        require(len(packed) <= LIMIT, "oversized receipt")
+        receipt = decode(packed)
+        require(set(receipt) == {"ref", "parent", "private", "final", "parts", "cleared"}
+                and type(receipt["cleared"]) is bool
                 and receipt["ref"] == digest(encode(ref)), "wrong reference or fields")
         sha(receipt["private"])
         reverse.append((folder, receipt))
@@ -208,15 +256,43 @@ def publish(temp, dest):
         temp.rename(dest)
 
 
+def publishable(raw):
+    """Producer only. Inspect the locked driver's protocol 5 _Outcome tuple.
+
+    The driver serializes (value, None) or (substitute, failure_dict). A fresh
+    tuple with second item None ends in these structural opcodes. Inspect actual
+    opcodes so byte strings containing the same suffix cannot grant clearance.
+    This is a check of trusted driver output, never a general pickle sanitizer.
+    """
+    tail = deque(maxlen=4)
+    with gzip.GzipFile(fileobj=io.BytesIO(raw), mode="rb") as stream:
+        try:
+            ops = pickletools.genops(stream)
+            opcode, protocol, _ = next(ops)
+            valid = opcode.name == "PROTO" and protocol == 5
+            for opcode, _, _ in ops:
+                if opcode.name != "FRAME":
+                    tail.append(opcode.name)
+        except (ValueError, StopIteration, IndexError, OverflowError):
+            valid = False
+        # Force gzip CRC verification and reject trailing payloads.
+        while stream.read(1024 * 1024):
+            valid = False
+    return valid and list(tail) == ["NONE", "TUPLE2", "MEMOIZE", "STOP"]
+
+
 def capture(root, chain, tip, ref, final):
     snapshots, done = history(chain, tip, ref)
     require(not snapshots or not snapshots[-1][1]["final"], "already complete")
+    require(all(r["cleared"] for _, r in snapshots), "private-only ancestor")
+    require(not root.is_symlink(), "unsafe output")
     stamp = read(root / "shard.json")
     found, markers = inventory(root, ref["paths"], final)
     require(done.keys() <= found.keys(), "lost checkpoint")
     log = read(root / "run.log").decode() if (root / "run.log").exists() else None
     private = encode(dict(stamp=stamp.decode(), log=log, markers=markers))
     check_private(private, ref, found, final)
+    cleared = True
     parts = []
     chain.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=chain) as scratch:
@@ -236,6 +312,8 @@ def capture(root, chain, tip, ref, final):
                 require(done[i] == checksum, "published checkpoint changed")
                 continue
             require(raw.startswith(b"\x1f\x8b\x08") and len(raw) <= LIMIT, "invalid checkpoint")
+            if not publishable(raw):
+                cleared = False
             if len(data) + len(raw) > LIMIT:
                 flush()
                 data, rows = bytearray(), []
@@ -243,8 +321,9 @@ def capture(root, chain, tip, ref, final):
             rows.append([i, len(raw), checksum])
         if rows:
             flush()
+        require(read(root / "shard.json") == stamp, "stamp changed during capture")
         receipt = encode(dict(ref=digest(encode(ref)), parent=tip, private=digest(private),
-                              parts=parts, final=final))
+                              parts=parts, final=final, cleared=cleared))
         require(len(receipt) <= LIMIT, "oversized receipt")
         (temp / "receipt.json").write_bytes(receipt)
         publish(temp, chain / digest(receipt))
@@ -278,9 +357,13 @@ def consume(folder, receipt, ref, done, stage=None, output=None):
 
 def verify(chain, tip, ref, download, expected):
     sha(expected)
+    require(not download.resolve().is_relative_to(chain.resolve()), "private download under public chain")
     snapshots, done = history(chain, expected, ref, download)
     folder, receipt = snapshots[-1]
     require(receipt["parent"] == tip, "wrong previous receipt")
+    if not all(r["cleared"] for _, r in snapshots):
+        consume(folder, receipt, ref, done)
+        raise ValueError("verified private-only snapshot, retain for review and withhold ack")
     chain.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=chain) as scratch:
         stage = Path(scratch) / "public"
@@ -297,6 +380,7 @@ def restore(root, chain, tip, ref, head, final):
             "incompatible checkout, schedule or machine")
     snapshots, _ = history(chain, tip, ref)
     require(snapshots and snapshots[-1][1]["final"] is final, "wrong restore mode")
+    require(all(r["cleared"] for _, r in snapshots), "private-only snapshot")
     with TemporaryDirectory(dir=root.parent) as scratch:
         output = Path(scratch) / "output"
         output.mkdir()
@@ -337,6 +421,8 @@ def main():
             cmd.add_argument("--root", type=Path, required=True)
             cmd.add_argument("--final", action="store_true")
     args = parser.parse_args()
+    if args.command != "verify":
+        require(sys.platform == "linux", "production and restore require Linux")
     if args.command == "reference":
         ref = reference(args.head, args.shard)
         check_paths(ref)
