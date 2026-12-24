@@ -27,9 +27,11 @@ Distinct roots can give different carried predictions. Two exceptions apply.
    per unit weight. A small coefficient step alone can be misleading with a
    large design. Preserve gradient-qualified results. For a false step success,
    recover locally under the two score tests below and also require the
-   original gradient per unit weight to clear tol. Preserve explicit failures.
-   No claimed agreement of the two divisors for non-unit mean weights. Leave shared Newton, linear, multinomial and IPSI
-   code alone. The shortcut exception supersedes free identity only here.
+   original gradient per unit weight to clear tol. Preserve explicit failures
+   and their endpoints, clearing contradictory success on a gradient miss
+   even with the singular Hessian flag. The divisors can differ. Leave shared
+   Newton, linear, multinomial and IPSI code alone. Only the failed checks
+   above supersede identity for the free solve.
 
 Use the same guarded incoming logit $o$, fixed signed $H$, nonnegative solve
 weights $w$, and $p=C(\operatorname{expit}(o+H\epsilon))$ throughout. With

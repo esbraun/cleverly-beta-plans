@@ -61,3 +61,12 @@ At `tests/unit/test_bounded_mechanism.py:81–86` the stated identity for all
 inert bounds conflicts with the .3 tiny-design example at line 431 and
 the early objective fill. Restrict the description to a valid ordinary
 free proposal with a current objective and the explicit failure control.
+
+## Remediation
+
+| Finding | Fix |
+| --- | --- |
+| Major 1 | fc3f5756ecd checks the Newton gradient per unit weight. Preserve the failure marker and endpoint on singular exits, withholding success if necessary. Regressions at fc4f6084136 and dca3edab1cd. |
+| Minor 1 | fc4f6084136 restricts the free-path identity description to the cases actually covered. |
+
+See [the recovery protocol](root-remedy.md). Static checks only. Runtime verification awaits outside clearance.

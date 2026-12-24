@@ -56,3 +56,12 @@ with rows (1, 1) and (1, 2) times 1e-9. Each equation separately admits
 a root in the box, while together they force p1 = 0 and p2 = 1.
 Pin the projected tail for the separating combination and the failed fit
 so the control distinguishes joint separation from an iteration cap.
+
+## Remediation
+
+| Finding | Fix |
+| --- | --- |
+| Major 1 | 7775bbed5ef verifies mapped candidates against the original equations, bounds the plateau search and handles the extra gradient requirement. Test at 91ee787f166. |
+| Minor 1 | 91ee787f166 uses the joint-only separating example and checks the direction. |
+
+See [the recovery protocol](root-remedy.md). Static checks only. Runtime verification awaits outside clearance.
