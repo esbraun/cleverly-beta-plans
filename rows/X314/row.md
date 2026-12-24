@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: Amending plan rev 2 under hold. Only the D/W extension at e8935ffeb594 is already running.
+status: waiting for independent review of plan rev 3 at `codex/x314-plan-three` @ 189005790790.
 hold: no registered run until the plan is amended and reviewed again, see [the review](independent-plan-review.md)
 owner: Codex X314
-next: Answer [all six findings](independent-plan-review.md). Verify and read the completed extension once. No new launches or library merge.
+next: Repeat [outside review](independent-plan-review.md) on [plan](plan.md), [solver scope](solver-scope.md), [bound analysis](bound-analysis.md) and [boundary design](boundary-design.md). Keep hold until reviewer clearance.
 ---
 
 ## Log
@@ -41,3 +41,4 @@ next: Answer [all six findings](independent-plan-review.md). Verify and read the
 - 2026-12-24: X326 #1310 (`claude/project-thread-r5yci1` @ e9bc7c70f880) before X314 (`codex/x314-predictive` @ fc4b3f216c0) on inference.md, recorded-before.md and tests/tiers.py. X314 takes the earlier merge and preserves X326 entries.
 - 2026-12-24: [Independent review of plan rev 2](independent-plan-review.md) found a blocker: on law S the default propensity bound causes much of the shortfall. The running extension may finish and be read. On [hold](../../guide/process.md#holds) otherwise.
 - 2026-12-24: Hold acknowledged at 404f2aaeeedf. X314 owns diagnosis and fixes. The forecast on `codex/x314-predictive` @ fc4b3f216c0 is suspended. 8,410 extension draws on `codex/x314-extend-ckpt` @ 590d10f3f5d7.
+- 2026-12-24: Rev 3 responds to all six findings at 189005790790. Endpoint objective repair first. Keep warning identity on the same solver and disclose solver-induced movements separately. Waiting for outside review.
