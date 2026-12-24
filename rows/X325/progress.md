@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Library PR #1308 on `codex/x325-folds` @ b972dc914678. Running CI after restoring partition arithmetic.
-- Branches: Library `codex/x325-folds` @ b972dc914678 contains `codex/x325-mass` @ a6b0e2e27f3, `codex/x325-witness` @ af6d23d5c1b and `codex/x325-ratio` @ abcecf83054b.
-- Open PRs: cleverly-tmle #1308, running CI.
-- Running jobs: PR CI only. GCP clean.
+- State: Merged cleverly-tmle #1308 at 2239d9229ed9. Waiting for main CI run 51612197496.
+- Branches: Library main 2239d9229ed9 contains `codex/x325-folds` @ b972dc914678, including both parts and fixes.
+- Open PRs: Library #1308 merged. No open library PR.
+- Running jobs: Main push CI 51612197496. GCP instance and disk both verified gone.
 - Scratch: temporary worktrees audit-6635plans and audit-6635lib, dependency directory x325deps and cache x325massruff.
 - Open decisions: none for Eric.
-- Next step: Watch the exact learned endpoint and all remaining jobs. If green and main clear, merge #1308, check main and archive.
+- Next step: Verify main CI on the merge, no Red main issue or stale shared file, then use plans.py close-row X325 with PR #1308.
 
 ## Study inventory
 
