@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Qualification audit in development at `codex/x315-variance` @ 0a6ba7e077e. Precision amendment under repeat review.
+status: Waiting for one GCP slot for archived qualification only. No new sampling.
 owner: Codex X315
-next: Finish archive inspection and robust search code and tests. Review before GCP qualification. Do not generate extension or acceptance samples.
+next: Check both repos, preview x315-qualify-a and release the archive job when capacity allows. Revisit X313 before new evidence.
 ---
 
 ## Log
@@ -32,3 +32,8 @@ next: Finish archive inspection and robust search code and tests. Review before 
 - 2026-12-24: x315-pilot-b finished. 1,803.815 seconds, estimate USD 0.06514. Clean exit and double verification. `codex/x315-pilot-ckpt` @ 83d6c18c0e22, `codex/x315-forecast` @ bd63147d1fcb. Plug-in ATT and ATC pass probabilities .0234 and .8855 are below .90. Start extension planning.
 - 2026-12-24: [Forecast review](forecast-review.md) requires law 22 follow-up and diagnosis for law 21. Prospective sensitivity search with no reoptimization after extension, and a fixed independent precision design on `codex/x315-extension` @ 20cefb997548. Original triggers retained. No launch.
 - 2026-12-24: [Plan reviews](extension-review.md) clear qualification work only. Fixed the input dispersion at 113b94f41406. [Extension rev 2](precision-extension.md) on `codex/x315-extension-review` @ c487551b746d adds prospective joint clearance before any new draws. No VM.
+- 2026-12-24: [Plan repeat](extension-repeat.md) clears prospective calculations only. [Search review](qualification-review.md) minor fixed at 5b77cea20b5. X317 #1309 landed first. Plans `codex/x315-qualification` @ 887fbb0d8c00.
+- 2026-12-24: [Archive and certificate reviews](archive-review.md) require direct probability fixtures. Group capacity checks fixed at 19c1d9c304f. [Design review](qualification-design.md) clears deterministic calculations only. Draft [qualification](qualification-brief.md) and [certificate](certificate-brief.md) procedures on `codex/x315-qualification-brief` @ 569954ef18a8. X325 #1308 first. No VM reserved.
+- 2026-12-24: [Certificate repeat](certificate-repeat.md) clean after seven new synthetic tests. [Operator fixes](qualification-brief.md) at `codex/x315-qualification-release` @ 42712781d9f6. X313 and X314 occupy all slots. No reservation or launch.
+- 2026-12-24: [Applicability](applicability.md) records X325 #1308 and two future X313 driver breaks at 6756d7db5675. [Storage notes](extension-storage.md) at `codex/x315-applicability` @ 823dfa1b1d05. Replay pin unchanged.
+- 2026-12-24: Eric asked for an independent review of this row's plan now, and of its change before the cleverly-tmle PR merges, by a session from outside the row. Running pilots go on. Before a registered run starts, read `independent-plan-review.md` here. When the change is ready, set the status to "waiting for independent review" with the commit, and merge only once a clean one is in this folder.

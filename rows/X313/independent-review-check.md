@@ -1,8 +1,8 @@
-_Verification of [X313-codex.md](X313-codex.md), 2026-12-24, by a Claude session that did not write the change. Code read and probed at cleverly-tmle `837c7446` through the shipped API, on private seeds. Line numbers are at that commit._
+_Verification of [independent-review.md](independent-review.md), 2026-12-24, by a session that did not write the change. Code read and probed at cleverly-tmle `837c7446` through the shipped API, on private seeds. Line numbers are at that commit._
 
 # X313 verdict
 
-| # | finding | Codex | verdict | severity here | in a Claude review, or known? |
+| # | finding | reviewer | verdict | severity here | in an earlier review, or known? |
 | --- | --- | --- | --- | --- | --- |
 | 1 | fold-evaluated PAF uses one pooled slope | blocker | confirmed | **major** | no |
 | 2 | known-score ATT/ATC fold scales in the covariance | blocker | partly: the code is inconsistent, but correctly declared probabilities do not reach it | minor | no |

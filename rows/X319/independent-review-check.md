@@ -1,8 +1,8 @@
-# X319: verification of the Codex findings
+# X319: check of the [independent review](independent-review.md)
 
 Reviewed at cleverly-tmle `f419db36`, against base `ecf4ec94`. Probes ran the shipped API or shipped functions in that checkout. No study and no test suite was run. The implementation review of this commit could not be read: the plans branch `claude/project-thread-95tudv` does not exist on the remote, and `main` holds only the six plan reviews. "Known" below covers those reviews, the pilot, the plan and `progress.md`.
 
-| # | Codex | verdict | my severity | already in a Claude review, or known? |
+| # | reviewer | verdict | my severity | already in an earlier review, or known? |
 | --- | --- | --- | --- | --- |
 | 1 | blocker | confirmed | major | partly known: `progress.md` choice 13 says nothing is withheld there. Not the false docs sentence, nor the supported interval |
 | 2 | blocker | confirmed; the size error is 0 to 2 points | major | no |
@@ -39,7 +39,7 @@ I rate it major and not blocker: the first-order interval of the base commit has
 
 ## 2. The joint test leaves the intercept out of its residual maker
 
-**Evidence.** `_joint_law` passes only the tested coefficients, and `_whitened` reduces every unit to that q x q block. On Codex's design (three levels, four rows each) the shipped maps give a variance of S11 of 0.333, and the shipped law simulates 0.291. Both numbers of the finding are right.
+**Evidence.** `_joint_law` passes only the tested coefficients, and `_whitened` reduces every unit to that q x q block. On the reviewer's design (three levels, four rows each) the shipped maps give a variance of S11 of 0.333, and the shipped law simulates 0.291. Both numbers of the finding are right.
 
 Size of the shipped reference, with the shipped corrected curves, normal errors, an intercept fitted and not tested (120,000 to 400,000 samples; standard error near 0.0006 at 0.05):
 

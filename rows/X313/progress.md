@@ -52,7 +52,7 @@ Rule 4' files `M1_identity`, the mutation control, and gates nothing. The regist
 
 `clustered-arm-reference` is registered at `23796e78e4b`: page, grid, roadmap owner `X313-one-cluster-arm`, support dispositions, screens and clause bindings.
 
-**Implementation reviews** (2026-12-24). A fresh Opus review at `b9ba557202e` (no blocker, 2 majors, both in the evidence text) and the cross-review [X313-verdict](../../external-review/codex-cross-review/X313-verdict.md) (majors 1 and 3) are fixed at `726e3575ee8`:
+**Implementation reviews** (2026-12-24). A fresh Opus review at `b9ba557202e` (no blocker, 2 majors, both in the evidence text) and the [independent review](independent-review-check.md) (majors 1 and 3) are fixed at `726e3575ee8`:
 a fold-evaluated PAF takes its own slope in each fold, and the sparse-arm label of a repeated fit reads every draw. The page and F44 (d) now state the short arm means at counts of 8 or more (0.936 to 0.940 on `site` and `siteu`) and the second law of the ATT shortfall.
 A re-review of that commit found no blocker and one latent case (a NaN gradient dropped its arm), fixed at `10f2349c477`.
 

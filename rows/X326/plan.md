@@ -1,6 +1,6 @@
 # X326 plan: which levels the plain omitted-variable limits may claim
 
-Rev 5, 2026-12-24
+Rev 6, 2026-12-24 (rev 6 adds the tangent of section 2, after implementation review 1)
 
 "Plain" means a bound that `bound_features` gives no feature, such as the complete-data ATE. Code is cited at cleverly-tmle
 `856bc1a3`, the reviewed head of X321's branch `claude/project-thread-h6frex`, because this row is implemented after X321 merges.
@@ -93,6 +93,10 @@ curve, phi_s = phi_psi + s phi_b with phi_b the curve of sigma nu, and pointwise
 limits at the level, without a stopping margin. The bias term gets its interval on the log scale. A larger b moves *both* ends outward, so both limits use its upper distance
 
     q = b_hat (exp(z S se(phi_b) / b_hat) - 1),   and q = 0 when b_hat or se(phi_b) is 0.
+
+Where the relative error x = z S se(phi_b) / b_hat passes 1, the exponential continues along its tangent: q = b_hat (e x - 1). So q stays below e z S se(phi_b).
+x does not depend on S, so without the tangent a poorly estimated nu^2 gives an exploding limit at any strength: one binary fit with n = 150 had x near 6 and a lower limit of -9.40, against .202 by the old rule.
+The tangent changes nothing at a fixed law as n grows, because x is O(1/sqrt(n)). On the committed draws of the registered studies x is at most .10, and at most .35 at .975 on the rarest law of the table below.
 
 Let c = (se(phi_psi)^2 + S^2 se(phi_b)^2 - se(phi_s)^2) / 2, which is S cov at the lower end and -S cov at the upper one, and r = c / (S se(phi_psi) se(phi_b)), at most 1. Then
 

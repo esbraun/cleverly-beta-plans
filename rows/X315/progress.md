@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Qualification audit in development at `codex/x315-variance` @ 0a6ba7e077e. Precision amendment under repeat review.
-- Branches: `codex/x315-variance` @ 0a6ba7e077e. `codex/x315-impact` @ bad6035c4df. Plans `codex/x315-extension-review` @ 7a50d2a11f2c. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
+- State: Waiting for one GCP slot for archived qualification only. No new sampling.
+- Branches: `codex/x315-variance` @ 19982e5de59. `codex/x315-impact` @ bad6035c4df. Reviewed release a71ed5f1be8d, `codex/x315-applicability` @ 823dfa1b1d05. Pilot `codex/x315-pilot-ckpt` @ 83d6c18c0e22.
 - Open PRs: none for the library.
 - Running jobs: None. All three X315 VMs and disks verified absent. No extension, acceptance or advisory launch.
 - Scratch: x315-pilot-b operator scratch and checkpoint worktree removed. x315-block-a scratch deletion blocked.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Finish archive inspection and robust search code and tests. Review before GCP qualification. Do not generate extension or acceptance samples.
+- Next step: Check both repos, preview x315-qualify-a and release the archive job when capacity allows. Revisit X313 before new evidence.
 
 ## Diagnostic and shared file log
 
