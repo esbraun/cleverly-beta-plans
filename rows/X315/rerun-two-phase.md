@@ -141,3 +141,109 @@ A missed control is a design defect. No replacement seeds, exemptions, reporting
 conversion, extra draws or new support. An unattainable gate requires Eric's
 explicit decision. Remove only cleared pins in `test_red_cell_ledger.py` and
 `tests/studies/evidence/red_cells.py` after review.
+
+## Pending reference and registration contract
+
+The current active comparison would start Docker before properties.
+`tests/canonical/regenerate.py:2528` refuses skip-reference with extra artifacts,
+and whole-subject reuse cannot update the cohort. No reviewed selective carry exists.
+Use the Python-first precedent in [run inventory](run-inventory.md).
+
+1. In the future declaration set STUDY.reference to None, pending_reference to
+   txshift, pending_reason to the X315 Python fix and its separate named follow-up
+   for the R comparison. Keep comparison “matching implementation”, both .01
+   failure bounds, reference_scenarios and reference_replicates in STUDY
+   (registry.py:410–453 accepts pending). No duplicate COMPARATOR_DECLARATION.
+   Keep the wrapper's REFERENCE, source files, hooks, metadata, image, environment
+   and runner hashes. Shared main at 2418–2450 records pending provenance and
+   suppresses the process. Verify promotion with compared_record before smoke.
+2. Require a pending manifest and subject-only rows, no paired claim. Recompute
+   `harness.csv.gz` from fresh primary rows. Verify all eight harness columns
+   against HARNESS_COLUMNS, applicability, unique scenario/replicate/estimand
+   keys and exact equality of key sets to surviving subject rows. Pin that
+   primary generation supplied the columns before extra_artifacts, since its
+   column-absent fallback reads the old file and is only intended for R-only.
+3. Keep `662dc876100` historical and label current evidence “Python property
+   evidence, comparator runs pending”. Correct the canonical README's obsolete
+   0.3.8 / n=1,000 wording and missing booster bias control. Update the study
+   module, method page and comparator listings. Review the active-reference
+   assertion in test_two_phase_tmle_design and the committed agreement and page
+   tests in test_two_phase_txshift_reference. Pin pending state and empty pairing
+   explicitly, retain subject mirror and mutation checks, exercise paired tests on
+   promotion and restore full live assertions with R. No blanket skips.
+4. Later separately reviewed comparator command on committed Python artifacts
+   is `python -m tests.canonical.two_phase_tmle.regenerate --reference-only --output "$R_OUT" --jobs "$JOBS"`.
+   Retain subject provenance, property bytes and harness content. Require
+   `txshift` 0.4.0 first pass at max_iter 10 via `tests/canonical/txshift/run_txshift.R`,
+   same bounded π, scaled law density, logistic outcome and degree-two V span
+   per `tests/studies/two_phase_txshift_reference.py`. Pair all 1,200 shift draws
+   on both augmented declared and parametric routes. Keep reference truth,
+   similarity and noninferiority gates and every draw's absolute difference
+   ≤.5 subject SE with SE ratio [.9,1.1], zero missing pairs. Historical extremes
+   .21 and [.957,1.040] are context only. Retain 1e−3 mirror tolerance,
+   complete-case minimum standardized discrepancy ≥5, no-augmentation minimum
+   corrected ratio ≥1.3, reversed density rejection and skipped-targeting check.
+   These are fixed-key checks. No new probability claim or R launch here.
+   Resolve the X315 GCP-only restriction against routine local R placement
+   before briefing that separate stage. R never blocks Python.
+
+## Execution constraints for the later brief
+
+Use [operator](operator.md) and `tools/study_vm.py` only, one unsharded 8-vCPU VM.
+Check the shared three slots, USD 50 cap, time limit and measured rate. Initial
+50 Python core-h allowance translates at ideal occupancy to 6.25 h plus roughly
+one hour overhead, about USD .94 at .13/h before contingency. X7's 38,563.7 s
+at four jobs and X151's 46,645.2 s including R at 16 jobs are historical only.
+Retime primary and property separately. With eight draws per family per smoke
+phase, scale phase seconds by 150 and 450 respectively, separately budgeting
+aggregation, snapshot transfer, recovery and push. Revise after first checkpoint
+if ETA rises >50%. Pause for capacity if needed. No shard or merge flags.
+
+On the pinned clean pushed worktree after lean checkout add
+`git sparse-checkout add --no-cone '/tests/canonical/two_phase_tmle/' '/tests/canonical/txshift/'`.
+Verify `tests/canonical/study_harness.R`, sources and pilot CSV. Use the operator
+environment (single-thread math, JOBS from nproc). Set S and O to distinct new
+empty directories outside the repo, logs beside them. Proposed smoke commands
+after clearance only, using disposable outputs. Allow small-sample statistical
+misses only here. Require programmatic integrity checks including 64 subject and
+harness keys, both families, no R and correct pending provenance. A count override
+automatically skips properties, so time them separately.
+
+```bash
+source "$HOME/x315.env"
+time python -m tests.canonical.two_phase_tmle.regenerate --replicates 8 --allow-failures --jobs "$JOBS" --output "$S"
+time python -c 'import os
+from tests.studies import two_phase_tmle_properties as p
+rows = p.generate_property_rows(n_jobs=int(os.environ["JOBS"]), cap=8)
+groups = rows.groupby(["property","cell"]).replicate
+assert len(rows) == 240 and groups.ngroups == 30 and groups.nunique().eq(8).all()'
+```
+
+After smoke review the sole declared command is
+
+```bash
+source "$HOME/x315.env"
+python -m tests.canonical.two_phase_tmle.regenerate --output "$O" --jobs "$JOBS" >"$O.stdout.log" 2>&1
+```
+
+Keep the operator polling every two minutes in foreground throughout, including
+recovery. Preserve exit codes. Every 30 minutes, at phase boundaries and before
+expiry stage completed files from `~/.cache/cleverly/runs/two-phase-tmle/<digest12>/`
+as printed by the driver, including `_key.json`, completed Python phase cache,
+`checkpoints/` (including completed .pkl.gz files) and completed output partials
+separately. Use operator-verified snapshots and separate worktree pushes to
+`<run-branch>-ckpt`, verified parts ≤90 MiB if needed (historical checkpoints
+680 MB). Never load untrusted checkpoint data. Restore only verified same-run
+snapshots to identical paths, versions, tree, key and HEAD. Confirm prior process
+stopped. Keep partial outputs outside the clean worktree, relaunch with new empty
+O, verify reuse, never pass --fresh. No checkpoint writes to the run branch.
+
+The declared wrapper copies the complete record to `tests/canonical/two_phase_tmle/`
+including manifest, run.log, primary and property rows, summaries, performance,
+equivalence, harness and any failure files. Verify copies and hashes, preserve
+failed verdicts with manifests and report missing manifests as incomplete.
+Push all declared files to the assigned results branch. No runner edits or PR.
+Retain verified audit scratch through merge outside the VM, delete the assigned
+VM and disk promptly after verified transfer, and clean remaining scratch per
+the brief. The branch, exact pin, checkpoint allow-list, smoke assertions, VM
+hours and final resource reservation belong in the reviewed mechanical brief.
