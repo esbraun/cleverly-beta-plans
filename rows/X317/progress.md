@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: Runner monitoring GCP slots after X321 merge
-- Ready to execute `codex/x317-targets` @ 6e54ac279c78006c728224a9d65d179e45989fd9 after X321 #1307 b10cc1be853. Only shared change adds sensitivity entries in EXEMPT_STUDIES, preserved unchanged. No launch yet.
+- State: GCP tutorial VM launched, awaiting verified output
+- Run x317-tutorial-a launched per tutorial-run.md on `codex/x317-targets` @ 6e54ac279c78. Two hour reservation up to USD 0.26. No study changes. X325 #1308 has no overlapping paths.
 - Open decisions: none. Only a directly gated statistic qualifies.
 - Open PRs: none in the library.
-- Running jobs: no studies or owned VMs.
-- Next step: Execute tutorial-run.md on the superseding commit after the live capacity and ownership checks.
+- Running jobs: x317-tutorial-a on GCP per tutorial-run.md. Notebook snapshot final to codex/x317-targets.
+- Next step: Check the final snapshot, semantic and slow refit tests, then verify deletion.
 
 ## The question
 
@@ -37,3 +37,4 @@ One dated entry per step, newest last.
 - 2026-12-24: `codex/x317-targets` @ 3562ff265eb54c9348c8a4b3d527fc723dae090c remains ready. X321 #1307 at 3e210da1897 also touches _support_rows.py. First ready lands first, X317 takes earlier merges before PR. Two running VMs at handoff, no launch yet.
 - 2026-12-24: All three slots were occupied at the final prelaunch check. No launch or charge. `codex/x317-targets` @ 3562ff265eb remains pinned for tutorial-run.md.
 - 2026-12-24: Ready to execute `codex/x317-targets` @ 6e54ac279c78006c728224a9d65d179e45989fd9 after X321 #1307 b10cc1be853. Only shared change adds sensitivity entries in EXEMPT_STUDIES, preserved unchanged. No launch yet.
+- 2026-12-24: Run x317-tutorial-a launched per tutorial-run.md on `codex/x317-targets` @ 6e54ac279c78. Two hour reservation up to USD 0.26. No study changes. X325 #1308 has no overlapping paths.
