@@ -1,5 +1,5 @@
 # X316 evidence from nuisance companions and controls
-Rev 3, 2026-12-24
+Rev 4, 2026-12-24
 
 Part of [the plan](plan.md) §§3–5 for **all waves**. Apply with the
 [Wave A designs](wave-a-nuisances.md), [sizing](sizing-revision.md) and
@@ -16,13 +16,17 @@ class, setting, observed error or verdict.
 
 * **Required estimator evidence.** Gate the fitted correctly specified arm
   and every separately required owner configuration, including robustness
-  claims. Retain owner adaptive/default obligations where already declared.
+  claims. In A independently gate three further saturated hazard fits, on
+  S3 and both weighted walks. Keep their full verdicts even if redundant for
+  width. A diagnostic cannot supply or select their evidence. Retain owner adaptive/default obligations where already declared.
   G68 JS remains required even if a fitted recursion or KS passes. Check that
   the fitted baseline addresses the same key. An incompatible baseline leaves
   the design unresolved. Retain the point-only scope of G50/G65.
 * **Additional adaptive evidence.** Run all planned companions, including the
-  eight Wave A additions, on their own pilots and streams at the same locked
-  counts as their baselines. Score every applicable primary, bias, calibration,
+  eight Wave A adaptive fits, with distinct learner streams at the same locked
+  counts as their baselines. Pair A within each configuration on the same
+  fresh data throughout pilots and certification, keeping stages disjoint.
+  Score every applicable primary, bias, calibration,
   efficiency and control instrument unchanged at every size and variant. The
   additional performance positives are diagnostic. Publish them even on
   failure. They neither earn a level nor independently veto one. Never apply
@@ -30,7 +34,7 @@ class, setting, observed error or verdict.
 * **Required checks.** Keep every declared control, failure budget, design
   integrity, target/key, status and mandatory width check in force. A control
   failure remains a hold even alongside a learner miss. Preserve the width
-  audit for both arms. Prove required eligibility independently of additional
+  audit for every arm. Prove required eligibility independently of additional
   diagnostic evidence, with no indispensable design from a companion and no
   credit from a red fit. Show the full intersection with companion positives
   alongside the required intersections in sizing. Only the separate descriptive

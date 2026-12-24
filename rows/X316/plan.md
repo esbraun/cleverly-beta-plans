@@ -1,5 +1,5 @@
 # X316 — Calibrate the arm risks that no study scored
-Rev 3, 2026-12-24
+Rev 4, 2026-12-24
 
 ## 0. Sources read
 
@@ -78,7 +78,9 @@ general claim for misspecified parametric simulations.
 
 **G51 is exceptional.** `docs/technical-reference/dr-tmle/theorem.md:731–784` gives
 D − D_L − D_R − D_A and the linear term left when an estimated index breaks level sets in a
-one-wrong branch. G51.estimated measures both nuisance sides consistent under the stated rates.
+one-wrong branch. G51.estimated measures correctly specified logistic fits on both nuisance
+sides before clipping. On L-S even true probabilities cross the fixed bounds
+on sets of positive mass. Consistency and rates remain theorem conditions.
 G51.declared holds treatment and retention fixed. Its auxiliary correction blocks vanish.
 The **ideal** wrong-hazard drift cancellation additionally requires the actual risk-set
 probability in the denominator, or a proof that replacing it is negligible. The owner uses
@@ -272,7 +274,9 @@ retention and terminal hazards and numerically integrated continuation from fitt
 the correctly specified recursion candidate alongside the network. Verify the candidate reaches
 the same key. Never silently substitute it for JS. Measure held-out nuisance error against truth,
 product errors, clipping and convergence, reported separately. No learner gate or certification.
-Each added fit consumes the same per-configuration allowance. Prove its design and size in review.
+For A also require saturated fitted hazards on both weighted walks and S3.
+Each added fit consumes the same per-configuration allowance. Before variants this
+gives 15 small and four large fit streams (310 provisional core-hours in A). Prove its design and size in review.
 
 ### 5.2 Cell support and evidence reuse
 
@@ -301,7 +305,7 @@ and zero-variance cases before declaration.
 
 For required estimator arms apply these gates jointly. Score added adaptive performance
 positives with the same instruments as diagnostics under §5.5. Start each configuration
-with an independent 1,600-draw primary at the listed n, retaining every
+with a 1,600-draw primary independent of calibration at the listed n, retaining every
 missing level. Use `S/evidence/performance.py:184–205` and `S/evidence/registry.py:35–60`
 unchanged. The 99% bias interval must fit ±0.25 empirical SD or the tighter owner margin.
 For intervals require the primary
@@ -364,6 +368,8 @@ No post-verdict resizing, type-I, rejection-power or convergence extension.
 
 Use unique nonzero roots and fixed-length stream keys for pilot, sizing, primary, properties,
 controls, folds, network, resampling and diagnostics. Audit collisions including zero padding.
+In A use one data stream per configuration, stage and size across nuisance fits as
+[specified here](wave-a-nuisances.md#paired-sampling). Count this stream once.
 Keep derived controls indexed by replicate through failures. Require complete provenance, exact
 row counts, finite values and the owner's failure accounting. No redrawing, dropping warnings,
 conditional survivor coverage or imputing a withheld interval. A failed fit outside a declared
