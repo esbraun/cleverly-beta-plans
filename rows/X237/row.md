@@ -2,9 +2,9 @@
 order: 220
 priority: S1
 title: [Protect in-sample ATE inference with many covariates](scope.md)
-status: S1 EFA-054 fix confirmed; Part A of [plan](plan.md) rev 6 merged (cleverly-tmle #1280, in #1285); Part B in progress
+status: S1 EFA-054 fix confirmed; Part A of [plan](plan.md) rev 6 merged (cleverly-tmle #1280, in #1285); Part B in PR #1303
 owner: Claude project thread "Implement longitudinal width limit [X237]" (Part B)
-next: Part B, longitudinal in-sample fits: finish the count of registered cells, then the study's design review, run and PR. Start from [progress](progress.md).
+next: Part B, merge cleverly-tmle #1303 once CI is green, then finish the row. See [progress](progress.md).
 ---
 
 ## Log
@@ -28,3 +28,4 @@ next: Part B, longitudinal in-sample fits: finish the count of registered cells,
 - 2026-12-23: X301 and X237 (`claude/project-thread-2p7gdd` @ 2afa15ba4ea) touch separate sections of _support.py and inference.md. First ready lands first. X301 will take earlier merges before opening its PR and handle any conflict on its side. No hold requested.
 - 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
 - 2026-12-23: The same first-ready order covers tests/unit/test_method_evidence.py. X210 adds a survival check near the joint controls, separate from X318 #1300 (`claude/project-thread-hp3eyb` @ 0c2d8b794b6), X313 and X237. X210 takes earlier merges before PR.
+- 2026-12-24: Part B: both studies passed every gated cell and are registered, the final review is fixed, and cleverly-tmle #1303 is open.
