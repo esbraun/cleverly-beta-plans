@@ -32,3 +32,12 @@ This was a static review of the diff, source and committed evidence. No tests or
    6,000 draws. That count meets the cap in `tests/studies/evidence/failures.py:147-149,870-877`.
    Say the subject failure share per cell must be at most `FAILURE_BOUND`. The other checks
    still apply. Neither wording issue changes any recorded verdict.
+
+## Remediation
+
+| Finding | Fixed in library commit | Reason and verification |
+| --- | --- | --- |
+| Minor 1 | `db5a9683934db995ba3cf55a94ab8915f22b5108` | The docstring now requires the entire 99% Student t interval for bias to lie within ±0.2 empirical SD of zero and the entire 99% percentile bootstrap interval for the SE ratio to lie within [0.8, 1.2]. Checked against `performance.py:150–168,190–199` and `inference.py:40–42,272–298`. |
+| Minor 2 | `db5a9683934db995ba3cf55a94ab8915f22b5108` | The subject failure share per cell may equal `FAILURE_BOUND`. The other gates still apply. Checked against `failures.py:147–149,870–877`. |
+
+Ruff lint, format check and `git diff --check` passed. Only the study docstring changed. The study is unaffected.
