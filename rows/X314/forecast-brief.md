@@ -49,7 +49,7 @@ Invoke-Checked git remote get-url origin
 Show-Preflight
 ```
 
-Immediately before launch repeat the checks below. Privately reconcile **all study projects** with the coordinator, including running and pending starts, other assignments, locks, disks, reservations and lagging billing. Count each occupied slot once. Stop if three are occupied before this wave, the slot is unassigned, any lock applies, any state is unknown or the Pacific month could exceed USD 50 before credits including outstanding commitments, USD 0.26 new compute and extras. Ignore any higher private cap. Keep the reservation through creation. Recheck after any delay. Never clear locks or bypass the launcher.
+Immediately before launch repeat the checks below. Privately reconcile the shared study fleet with the X314 orchestrator using the configured project, reservations and pushed run records, including running and pending starts, other assignments, locks, disks, reservations and lagging billing. Count each occupied slot once. Stop if three are occupied before this wave, the slot is unassigned, any lock applies, any state is unknown or the Pacific month could exceed USD 50 before credits including outstanding commitments, USD 0.26 new compute and extras. Ignore any higher private cap. Keep the reservation through creation. Recheck after any delay. Never clear locks or bypass the launcher.
 
 ```powershell
 . $env:X314_ENV
@@ -246,12 +246,14 @@ try {
 } finally { Show-Inventory }
 ```
 
-Confirm the owned VM and disk are gone. Check the absolute paths under the recorded scratch root, remove only the verified clean worktree and the two owned files, then remove the empty directory. Retire the attempt's private environment file once recovery is unnecessary. Leave snapshots to private retention. Report timing, tests, Git and digest pins, relative snapshot label and cleanup to the row.
+Confirm the owned VM and disk are gone. Check the absolute paths under the recorded scratch root, remove only the verified clean worktree and the two owned files, then remove the empty directory. Retire the attempt's private environment file once recovery is unnecessary. Leave snapshots to private retention. Before operator cleanup report timing, tests, Git and digest pins, relative snapshot label, VM deletion and private scratch location to the row. Wait for receipt before removing operator files. Confirm cleanup afterwards.
 
 ```powershell
 . $env:X314_ENV
 if ($verified -ne $true) { throw 'Unverified push' }
 if (Invoke-Checked git -C $wt status --porcelain) { throw 'Dirty checkpoint' }
+Invoke-Checked git -C $wt switch --detach $commit
+if ((Invoke-Checked git -C $wt rev-parse HEAD) -cne $commit) { throw 'Wrong worktree tip' }
 Invoke-Checked git worktree remove $wt
 Remove-Item -LiteralPath $file, $sidecar
 [IO.Directory]::Delete($root)
