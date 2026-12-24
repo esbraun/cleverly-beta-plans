@@ -25,3 +25,14 @@ At the first checkpoint compare measured throughput with the forecast and report
 ## Controls retained
 
 The launcher preview, fleet and budget checks, separate operator worktree, pinned checkout, thread limits, external output, explicit smoke gate and owned disk cleanup agree with the intended one-VM workflow. The driver binds resume to environment and schedule and rejects a recorded failure. Archive inputs exclude transient files and logs. Keep raw command output, checkpoint logs, cloud identifiers and credentials private. Publish only verified declared records and sanitized evidence.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| Terminal upload | Adopted | c56b13c97cbf distinguishes process outcome from transfer outcome and requires a fresh receipt. ba37fe31ec80 documents the exit codes and both phases. Scientific declaration unchanged. |
+| Publication race | Adopted | c56b13c97cbf validates an immutable set of complete records, with the terminal state checked separately. |
+| Verification | Adopted | c56b13c97cbf adds the pinned VM reference, archive audit and operator staging checks. ba37fe31ec80 specifies restore and comparison with prior pushes. |
+| Timing | Adopted | ba37fe31ec80 specifies throughput, overrun notice, upload time, push time and lost-start recovery. |
+
+Offline tests used synthetic records and a stub transport. Three cases passed, including failed terminal uploads and stale receipts. Synthetic Git checks preserved LF and rejected missing or changed prior records. No study ran.

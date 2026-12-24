@@ -48,3 +48,11 @@ For tau .80, order 50 of 10000 and the conservative beta-tail grid in the sizing
 At the reviewed plans commit, rows/X314/pilot.sh:68–78 maps wait exits 0 and 10 to shell success and 11 and 12 to shell failure, while pilot-brief.md:35–37 describes four exits. In tools/wait_run.py:147–157 a failed terminal upload changes ckpt to failed but leaves finished at 10. The wrapper can then print an older snapshot. Independent count verification in the brief protects the evidence, but following the documented exit codes can cause repeated polling or miss a needed manual backup.
 
 Give the operator separate, explicit process and backup outcomes. Require a newly confirmed successful terminal snapshot before accepting either phase. Document how to recover a failed upload for both phases without restarting the fit, and align the brief with the wrapper's actual exit codes. Recheck the corrected runner before dispatch. No change to scientific declaration, draws, gates or library required.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| Terminal upload | Adopted | c56b13c97cbf distinguishes process outcome from transfer outcome and requires a fresh receipt. ba37fe31ec80 documents the exit codes and both phases. Scientific declaration unchanged. |
+
+Offline tests used synthetic records and a stub transport. Three cases passed, including failed terminal uploads and stale receipts. Synthetic Git checks preserved LF and rejected missing or changed prior records. No study ran.
