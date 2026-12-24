@@ -12,3 +12,13 @@ ebba95f8235. No fits, draws or edits.
 Verified band readers, t-band checks, K1 host, sparse orientations,
 coverage gates and twelve additive tier entries. No lowered thresholds
 or new exemptions.
+
+## Remediation
+
+| Finding | Resolution | Checks |
+| --- | --- | --- |
+| N1, N2 | 3d407d41288 applies public ladder eligibility and distinguishes fatal capability errors, statistical losses, S6 error rows and the separate registration refusal. | Sixteen synthetic tests passed. |
+| S1 | 01e82ac28be preserves estimator exceptions as registered errors. Tracing and diagnostic errors stop even inside study exception handlers. | Twenty-two fixed tests passed. |
+
+All adopted. Check the shared runtime change in the repeat, including
+the interaction with nested S6.
