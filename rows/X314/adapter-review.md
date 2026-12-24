@@ -33,3 +33,14 @@ Keep zero loss tolerance. Read the rules from measured endpoints or the relevant
 tests/studies/drtmle_sparse_support_metrics.py:110–123 and tests/studies/drtmle_sparse_support_readings.py:302–305. A saved EY1 record with both interval fields set to identity and scale still logit passes validation. The live reader would reject it. The same gap permits an invalid ATE interval on both sides. Comparing the fields only to each other misses this in both adapters. The projection digest protects against a one-sided edit after generation.
 
 Share the live allowed interval check with replay and mutate both fields together for each target. Keep the sparse-status equality and superseding exclusion already tested.
+
+## Remediation
+
+| Finding | Decision | Change |
+| --- | --- | --- |
+| Major 1 | Adopted | 3d054bdf1ba reads the shared phase cache with round-trip precision and tests exact recovery, refusal to refit and rejection of a changed endpoint. |
+| Major 2 | Adopted | 74e2e055289 emits primary-readings.csv from the ordered records and scheduled bootstrap stream. The ordinary performance gate alone decides primary success. |
+| Major 3 | Adopted | a859964d774 reads measured endpoints independently. a1aacf14672 and 4bfd1be26ce add flipped verdict, reversal, one-target, all or no labels and boundary witnesses. |
+| Minor 1 | Adopted | 053ee22235f binds both saved interval tags to the live contract. |
+
+Static checks only. Execute the new tests on GCP after design clearance. These commits are on the separate registration branch and do not change the pilot.
