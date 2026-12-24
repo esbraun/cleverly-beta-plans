@@ -17,3 +17,4 @@ next: Run the two shards of study D ([brief](study/brief.md), about 5.5 hours ea
 - 2026-12-23: Claimed for the implementation phase by Claude thread "Implement sensitivity limit levels [X321]", on cleverly-tmle branch `claude/project-thread-h6frex`.
 - 2026-12-23: Code implemented and reviewed twice. Study D declared at cleverly-tmle `3c19a0c6` and its design review closed.
 - 2026-12-23: X301 and X321 (`claude/project-thread-h6frex` @ 3c19a0c6840) touch separate sections of inference.md. First ready lands first. X301 will take earlier merges before opening its PR and handle any conflict on its side. No hold requested.
+- 2026-12-23: X210 edits only the default-band evidence paragraph in docs/technical-reference/inference.md. X237, X288, X301, X313, X318, X321 and X323 have separate sections. First ready lands first subject to existing dependencies. X210 will incorporate earlier merges before PR and resolve any conflict on its side. No hold requested.
