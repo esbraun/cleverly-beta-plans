@@ -95,6 +95,129 @@ def unpack(path, ref, phase, expected):
     return files
 
 
+def fields(obj, names):
+    require(isinstance(obj, dict) and set(obj) == set(names.split()), "incomplete summary fields")
+
+
+def vector(values, size):
+    require(isinstance(values, list) and len(values) == size, "incomplete interval or quantiles")
+
+
+def rate(obj, total):
+    fields(obj, "count denominator fraction ci")
+    count = obj["count"]
+    require(obj["denominator"] == total and 0 <= count <= total
+            and obj["fraction"] == (count / total if total else None), "bad rate")
+    if total:
+        vector(obj["ci"], 2)
+    else:
+        require(obj["ci"] is None, "empty interval")
+    return count
+
+
+def group_fields(group, draws, *, main_only=False, full=False):
+    fields(group, "share original inference" + ("" if main_only else " coverage"))
+    n = rate(group["share"], draws)
+    require(not full or n == draws, "incomplete all group")
+    if not main_only:
+        rate(group["coverage"], n)
+    for scale in (group["original"], group["inference"]):
+        # A constant subset lacks SD and bootstrap. A variable subset can
+        # still be unresolved when some bootstrap resamples are degenerate.
+        require(isinstance(scale, dict) and type(scale.get("resolved")) is bool, "bad scale")
+        keys = "truth resolved"
+        if n:
+            keys += " bias se_quantiles"
+            if not main_only:
+                keys += " width_mean width_quantiles"
+        if "bootstrap" in scale or scale["resolved"]:
+            require(n >= 2, "undersized bootstrap")
+            keys += " sd standardized_bias bias_ci mean median rms bootstrap"
+        fields(scale, keys)
+        if n:
+            vector(scale["se_quantiles"], 5)
+            if not main_only:
+                vector(scale["width_quantiles"], 3)
+        if "bootstrap" in scale:
+            vector(scale["bias_ci"], 2)
+            boot = scale["bootstrap"]
+            fields(boot, "attempted valid" + (" mean median rms" if scale["resolved"] else ""))
+            require(boot["attempted"] == 10000 and 0 <= boot["valid"] <= 10000, "bad bootstrap")
+            if scale["resolved"]:
+                require(boot["valid"] == 10000, "incomplete bootstrap")
+                for leg in ("mean", "median", "rms"):
+                    fields(boot[leg], "ci tau")
+                    vector(boot[leg]["ci"], 2)
+
+
+def cell_fields(report, cell, draws):
+    keys = ("setting phase n draws bootstrap_seed bypasses converged warnings warned "
+            "numerical_failures exits fallbacks crossings rounds_quantiles EY1 ATE")
+    fields(report, keys + (" rmse_quantiles" if cell == "DA" else ""))
+    rate(report["converged"], draws)
+    rate(report["warned"], draws)
+    vector(report["rounds_quantiles"], 4)
+    if cell == "DA":
+        fields(report["rmse_quantiles"], "g q0 q1")
+        for values in report["rmse_quantiles"].values():
+            vector(values, 3)
+    for target in ("EY1", "ATE"):
+        obj = report[target]
+        extra = {"Dnegative": " negative", "W": " main_only"}.get(cell, "")
+        if cell in ("S", "SW", "S4000", "S16000"):
+            extra = " unlabelled_below_3000 median_below_band"
+        fields(obj, "groups incremental superseded support status leverage_quantiles arm_quantiles" + extra)
+        rate(obj["incremental"], draws)
+        rate(obj["superseded"], draws)
+        vector(obj["leverage_quantiles"], 3)
+        fields(obj["arm_quantiles"], "1" if target == "EY1" else "0 1")
+        for arm in obj["arm_quantiles"].values():
+            fields(arm, "m raw calibrated coefficient t_calibrated t_coefficient")
+            for values in arm.values():
+                vector(values, 3)
+        fields(obj["groups"], "all old_sparse old_unlabelled calibrated_sparse calibrated_unlabelled "
+                              "floors_sparse floors_unlabelled final_sparse final_unlabelled")
+        for name, group in obj["groups"].items():
+            group_fields(group, draws, full=name == "all")
+        if cell == "W":
+            group_fields(obj["main_only"], draws, main_only=True, full=True)
+        if cell == "Dnegative":
+            group_fields(obj["negative"], draws, full=True)
+
+
+def power_fields(power, reports):
+    fields(power, "at_target first_400_step conditioning dependence bootstrap_order reviewed_shortfalls "
+                  "search_ceiling plugin extend_or_diagnose convergence")
+    require(power["convergence"] == {k: v["converged"] for k, v in reports.items()},
+            "incomplete convergence")
+    success = "r p required miss"
+    ratio = "r ratio pilot_ratio tau pilot_tau miss"
+    bias = "r bias sd_factor miss"
+    calibration = dict(coverage="p miss worst_n first_n last_n low high", mean=ratio, median=ratio)
+    expected = {"L/ATE": {"bias": bias}}
+    for target in ("EY1", "ATE"):
+        expected[f"S/{target}"] = dict(detection=success, incremental=success)
+        expected[f"SW/{target}"] = dict(detection=success)
+        expected[f"Dprimary/{target}"] = dict(coverage=success, mean=ratio, bias=bias)
+        expected[f"Dnegative/{target}"] = dict(coverage="r p maximum miss", mean=ratio, median=ratio)
+        for law in ("D", "W"):
+            expected[f"{law}/{target}/yield"] = {"yield": success}
+            for subset in ("all", "final_unlabelled"):
+                expected[f"{law}/{target}/{subset}"] = calibration
+    for name in ("at_target", "plugin", "first_400_step"):
+        projection = power[name]
+        if name == "first_400_step" and projection is None:
+            continue
+        fields(projection, "main_r cells calibration_lower joint_lower below_90 meets_target")
+        fields(projection["cells"], " ".join(expected))
+        for key, legs in expected.items():
+            cell = projection["cells"][key]
+            fields(cell, "pass_lower legs")
+            fields(cell["legs"], " ".join(legs))
+            for leg, keys in legs.items():
+                fields(cell["legs"][leg], keys)
+
+
 def verify(files, ref, phase, final, validate=None, preserve_failure=False):
     for part in ("smoke", "pilot") if phase == "pilot" else ("smoke",):
         spec = ref[part]
@@ -130,16 +253,18 @@ def verify(files, ref, phase, final, validate=None, preserve_failure=False):
             keys = {"run", "draws_sha256", "summaries"}
             if part == "pilot":
                 keys.add("power")
-                require(isinstance(result["power"], dict) and result["power"], "missing power")
             require(hashes.keys() == records.keys() and len(hashes) == COUNTS[part]
                     and set(result) == keys and result["run"] == run
                     and result["draws_sha256"] == digest(encode(hashes))
                     and set(result["summaries"]) == set(manifest["cells"]), "bad summary")
             for cell, report in result["summaries"].items():
+                cell_fields(report, cell, manifest["draws_per_cell"])
                 require(report["phase"] == part and report["setting"] == cell
                         and report["bootstrap_seed"] == manifest["bootstrap"][cell]
                         and report["draws"] == manifest["draws_per_cell"]
                         and {"EY1", "ATE"} <= report.keys(), "wrong cell")
+            if part == "pilot":
+                power_fields(result["power"], result["summaries"])
         print(part, "files", len(rows) + 1 + int(summary is not None))
 
 
