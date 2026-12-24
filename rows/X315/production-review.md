@@ -26,3 +26,10 @@ Test an otherwise pooling three-arm example with that row at positive and zero w
 ### m1 · Minor · Random three-arm oracle assumes a fixed branch
 
 tests/unit/test_propensity_calibration.py:503–548 reconstructs both odds at 20 on a potentially eligible in-sample fit. No fixture condition guarantees a veto. Even if this seed currently falls back, a valid change to the fitted scores could permit pooling and fail the old oracle. No current failing run is asserted. Preserve its independent ratios and nontrivial movement assertions. Derive the minimum from the independent screen and support audit on the fitted inputs, or isolate the old 20 witness explicitly and add a deterministic eligible three-arm fit comparing stored odds against independently fixed 160. Do not choose the better matching branch from the stored output. The other fixed minimum uses in this module are direct calibrator tests or a stratified fit, outside this issue.
+
+## Remediation
+
+| Finding | Decision | Library change |
+| --- | --- | --- |
+| B1 | Adopted | 83fb0fa0647 keeps 20 for every arm when any on-pair rank is undefined. Only those undefined ranks take the bounded conditional share for sorting. Added positive and zero-weight rows, reference changes, off-pair and clustered checks. |
+| m1 | Adopted | b48e618c1af derives the minimum independently from the screens and support check for the three-arm fixture, retaining the actual pair-odds comparison. The randomized fixture still needs GCP verification. |
