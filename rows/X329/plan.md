@@ -1,6 +1,6 @@
 # X329 plan: count the followers of a learned rule as one block
 
-Rev 3, 2026-12-24
+Rev 4, 2026-12-24
 
 Code is cited at cleverly-tmle `946392b3`.
 
@@ -26,10 +26,34 @@ At z = 0 the scarce arm of the two labelled draws is the control arm (8 and 17 r
 3. The reason it prints does not hold. Freezing the fold rules of the 80 labelled draws and refitting them as known rules on 30 fresh samples each gives 2,400 fits at n = 2,000. The 896 fits with 1 to 20 treated followers cover 0.959 (normal reference), with SE/SD 1.029. With comparable residual variances in the arms, few followers in one arm do not make the interval short.
 4. A harsher pilot, a known rule treating 2% or 4% with a treated residual SD 1, 3 or 10 times the control's (n = 1,000, 500 draws a cell), covers 0.932 to 0.964, SE/SD 0.950 to 1.038, at arm counts of 11 and 23 and one-block counts near 487. The count reads $h^2$ and not the residuals, so this has a limit: at a ratio of 20 the plan review found 0.848 on the 92 fits with an arm count of at most 10. The known-regime count has the same limit. The review found no cross-fitted fit that a support row covers and that turns `supported` with a short interval.
 
-**What the labelled draws do show.** On their own samples the 80 labelled z = 1 draws cover 0.850 (99% interval 0.721 to 0.936), with SE/SD 1.02 and a bias of +0.85 SD. The lowest tenth of draws by treated followers (at most 59) covers 0.90, and 328 of those 408 carry no label. This is selection, not a short variance: the sample that makes the rule treat few rows also makes the control mean look high. On the same draws the value of `Static(0)`, which reads no treated row, is off by the same amount (mean z 1.12, coverage 0.81 on the 80). Over all draws z = 1 covers 0.953. The interval is a marginal one, and no count of rows measures this. The larger sibling study agrees: in the S5 z = 1 cell of `ovb-limit-default-level`, 461 labelled draws report a limit, whose one-sided 95% lower limit covers 0.79 and upper limit 0.996, so the value is overstated there. The label catches 80 of the 408 by accident and gives a false reason. The fact is worth telling a user, so section 3 documents it.
+**What the labelled draws do show.** On their own samples the 80 labelled z = 1 draws cover 0.850 (99% interval 0.721 to 0.936), with SE/SD 1.02 and a bias of +0.85 SD. The lowest tenth of draws by treated followers (at most 59) covers 0.90, and 328 of those 408 carry no label. This is selection, not a short variance: the sample that makes the rule treat few rows also makes the control mean look high. On the same draws the value of `Static(0)`, which reads no treated row, is off by the same amount (mean z 1.12, coverage 0.81 on the 80). Over all draws z = 1 covers 0.953. The interval is a marginal one, and no count of rows measures this. The larger sibling study agrees: in the S5 z = 1 cell of `ovb-limit-default-level`, 461 labelled draws report a limit, whose one-sided 95% lower limit covers 0.79 and upper limit 0.996, so the value is overstated there. The next paragraph measures what the label was worth as a warning.
+
+**Did the old label warn of something true?** Yes in S5, for a reason it does not state. `evidence/marked_draws.py` refits draws of `ovb-limit-default-level` (n = 2,000): in S5 at z = 1 all 476 marked draws, 1,500 random unmarked ones and the 1,200 unmarked ones whose rule gains least; in S4 stratum 2 all 27 marked, 600 random and 300 low-gain ones. The limit study adds its own 80 and 11 marked draws. Intervals are 99% Clopper-Pearson.
+
+| value of the learned rule | draws | coverage of the 95% interval | mean z |
+| --- | --- | --- | --- |
+| S5 z = 1, marked, larger study | 476 | 0.876 (0.832 to 0.912) | +0.96 |
+| S5 z = 1, marked, limit study | 80 | 0.850 (0.721 to 0.936) | +0.85 |
+| S5 z = 1, unmarked, larger study | 1,500 | 0.947 (0.930 to 0.961) | -0.01 |
+| S5 z = 1, unmarked, limit study | 3,920 | 0.955 (0.946 to 0.963) | |
+| S4 stratum 2, marked, larger study | 27 | 0.852 (0.603 to 0.974) | -0.92 |
+| S4 stratum 2, marked, limit study | 11 | 1.000 (0.618 to 1.000) | -0.46 |
+| S4 stratum 2, unmarked, larger study | 600 | 0.955 (0.929 to 0.974) | +0.07 |
+
+S4 has too few marked draws to decide: 34 of 38 covered. In S5 the under-coverage is real, and it follows the selection of a one-sided rule, not the small arm:
+
+- **Small arm without selection covers.** The frozen rules on fresh samples cover 0.959 with 1 to 20 treated followers (point 3).
+- **Selection without the small arm does not.** The always-control value reads no treated row. On the same 476 draws it covers 0.805 (0.754 to 0.849), mean z +1.22; on the 1,500 random unmarked ones 0.951.
+- **With no treated follower at all it is worst, and the old label was silent.** 34 of the refitted unmarked draws have a rule that treats no one: coverage 0.588 (0.357 to 0.794), mean z +1.83.
+- **It fades with the treated share, across the floor.** Coverage by the share the rule treats: marked at most 1%, 0.764 (72 draws); marked 1% to 2%, 0.812 (101); unmarked 4% to 6%, 0.890 (173); unmarked 6% to 10%, 0.938 (550). The unmarked rows of this list include the low-gain draws, so they describe such draws and not a random sample.
+- **The standard error is not short.** SE/SD on the marked draws is 1.08. Nearly all misses are values that are too high (12.2% against 0.2%).
+
+So the old label is a real but partial warning with a false reason. A one-sided rule is not in itself a sign of trouble: in S4 stratum 2 most learned rules treat everyone, which is right there, and those draws cover 0.951.
 
 **Scope item 2** (does the S5 row still match what it licenses): yes. After the fix all 8,000 estimates read `supported`, which is the population the registered numbers were computed on.
 **Scope item 3** (count and gate the share instead of stopping): not needed. `check_support` did its job: it caught a wrong label. It stays unchanged.
+
+**Open choice (Eric).** What a user sees on these fits: (a) `supported`, with a caution on the estimate that states the true reason, on the draws the old label marked; (b) `experimental` kept, with the true reason, so the study counts and gates its share of such draws; (c) `supported`, and the fact in the docs only (the branch today). Recommended: (a). The method's coverage is validated on average over samples, these draws included, which is what the status certifies, and the reader still learns that this sample is one where the value tends to be off. Section 3 changes with the choice.
 
 ## 2. The change
 
@@ -94,4 +118,4 @@ X319 (`claude/project-thread-95tudv`) edits `label_sparse_arms`, `uncorrected_ar
 
 ## Evidence
 
-[labels.py](evidence/labels.py) (labels and both counts per draw), [read_counts.py](evidence/read_counts.py), [coverage_by_label.py](evidence/coverage_by_label.py), [replay.py](evidence/replay.py), [contrast_pilot.py](evidence/contrast_pilot.py), [heteroscedastic_pilot.py](evidence/heteroscedastic_pilot.py). They write to `/tmp`; run them from a cleverly-tmle checkout.
+[labels.py](evidence/labels.py) (labels and both counts per draw), [read_counts.py](evidence/read_counts.py), [coverage_by_label.py](evidence/coverage_by_label.py), [replay.py](evidence/replay.py), [contrast_pilot.py](evidence/contrast_pilot.py), [heteroscedastic_pilot.py](evidence/heteroscedastic_pilot.py), [marked_draws.py](evidence/marked_draws.py) (`S5 476 1200 1500` and `S4 27 300 600`) with its reader [marked_draws_read.py](evidence/marked_draws_read.py). They write to `/tmp`; run them from a cleverly-tmle checkout.
