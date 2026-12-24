@@ -1,4 +1,0 @@
-both arms, 4000 rows, d=17: d/m 0.0043  d/(4E) 0.0095  d/K 0.044  linearized SE/SD 0.958
-both arms, 4000 rows, d=34: d/m 0.0085  d/(4E) 0.0191  d/K 0.088  linearized SE/SD 0.919
-library, 2 columns: rows on the plan 1975, events 213; d/m 0.0010, d/(4E) 0.0024, largest 0.0030; contrast SE/SD 0.983, coverage 0.944; R=2484 failed=16 ["DataError: the outcome regression of regimen 'never' at node 2: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row"] 93s
-library, 17 columns: rows on the plan 1975, events 212; d/m 0.0086, d/(4E) 0.0201, largest 0.0250; contrast SE/SD 0.953, coverage 0.935; R=1493 failed=7 ["DataError: the outcome regression of regimen 'always' at node 2: GLM: a fitted probability is within 1e-13 of 0 or 1, so the logistic fit is at separation and its maximum-likelihood estimate is not fi"] 135s

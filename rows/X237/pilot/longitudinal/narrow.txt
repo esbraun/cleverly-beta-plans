@@ -1,4 +1,0 @@
-narrow-sdr-conf-K3-d3              d=3    m_K=    540 d/m=0.006 | lev cover=0.946 SE/SD=0.973 bias/SD=+0.01 | ate cover=0.946 SE/SD=0.982 bias/SD=-0.01 | R=2820 fail=180 row=None 119s
-narrow-sdr-conf-K3-d10             d=10   m_K=    540 d/m=0.019 | lev cover=0.942 SE/SD=0.974 bias/SD=-0.01 | ate cover=0.947 SE/SD=0.982 bias/SD=-0.02 | R=2823 fail=177 row=None 253s
-narrow-ltmle-conf-K3-d3            d=3    m_K=    540 d/m=0.006 | lev cover=0.941 SE/SD=0.995 bias/SD=-0.02 | ate cover=0.949 SE/SD=1.001 bias/SD=-0.02 | R=2821 fail=179 row=None 375s
-narrow-ltmle-conf-K3-d10           d=10   m_K=    540 d/m=0.019 | lev cover=0.943 SE/SD=0.976 bias/SD=-0.01 | ate cover=0.942 SE/SD=0.976 bias/SD=-0.02 | R=2807 fail=193 row=None 518s

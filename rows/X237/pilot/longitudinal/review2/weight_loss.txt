@@ -1,3 +1,0 @@
-equal: rows Kish 2000, plain events 100, plan E 100, Kish of events 100; d/m 0.0040, d/4E plan 0.0200, own 0.0200; variance share lost 0.0045
-strata weight 5 where risk is high: rows Kish 1315, plain events 66, plan E 166, Kish of events 62; d/m 0.0061, d/4E plan 0.0121, own 0.0325; variance share lost 0.0891
-weight 20: rows Kish 364, plain events 71, plan E 116, Kish of events 64; d/m 0.0220, d/4E plan 0.0172, own 0.0311; variance share lost 0.0848
