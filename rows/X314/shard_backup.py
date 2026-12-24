@@ -1,0 +1,249 @@
+"""X314 declared shards. Never deserialize a checkpoint in this transport.
+
+On the clean locked VM run reference in the pinned checkout. Retain the private
+reference and its SHA independently. Start at tip root. Serialize captures, save
+each printed SHA over the trusted operator channel BEFORE uploading the folder
+with that name (receipt last). Use immutable storage. If interrupted, a complete
+download and that SHA suffice to retry verify. With no trusted SHA or incomplete
+upload, resume from the previous verified tip. Never infer trust from a listing.
+
+Verify takes a separate public chain and a single private download folder. Push
+only the newly staged SHA folder, then advance tip. Keep the private downloads
+including private.bin, which holds the stamp, optional log and current markers.
+For restore on an equivalent locked VM assemble those complete folders under
+their SHA names in a private chain, pass the operator's verified tip and use a
+new output directory. Require --final for merge inputs, omit it for resume.
+"""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import runpy
+import sys
+from tempfile import TemporaryDirectory
+
+LIMIT = 80_000_000
+SLUG = "drtmle-sparse-support"
+SUFFIX = ".pkl.gz"
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def sha(value):
+    require(isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value), "invalid SHA")
+    return value
+
+
+def read(path, expected=None):
+    require(not path.is_symlink() and path.is_file(), "unsafe or missing file")
+    raw = path.read_bytes()
+    if expected is not None:
+        require(digest(raw) == sha(expected), "checksum mismatch")
+    return raw
+
+
+def decode(raw):
+    value = json.loads(raw)
+    require(type(value) is dict and encode(value) == raw, "noncanonical metadata")
+    return value
+
+
+def reference(head, shard):
+    # Use the driver's own RUN instance, including its primary allocation.
+    sys.path.insert(0, str(Path.cwd()))
+    from tests.canonical.sharded_run import driver, machine, parse_shard
+
+    script = Path.cwd() / "tests/canonical" / SLUG / "regenerate.py"
+    run = runpy.run_path(str(script))["RUN"]
+    i, k = parse_shard(shard)
+    r = run.study.PRIMARY_REPLICATES
+    key = run.run_key(r)
+    require(re.fullmatch("[0-9a-f]{40}", head) and key["git"] == dict(head=head, clean=True),
+            "wrong commit or dirty checkout")
+    paths = sorted(p.as_posix() for p in run.checkpoint_files(r, (i, k)))
+    identity = dict(slug=run.record.slug, shard=f"{i}/{k}", index=i, total=k,
+                    replicates=r, declared=True, head=head, key=driver.digest(key),
+                    run_key=driver.canonical(key), keys=len(paths), machine=machine())
+    return dict(identity=identity, paths=paths)
+
+
+def check_paths(ref):
+    paths = ref["paths"]
+    require(ref["identity"]["slug"] == SLUG and len(paths) == ref["identity"]["keys"]
+            and paths and paths == sorted(set(paths)), "wrong schedule")
+    for path in paths:
+        require(re.fullmatch(r"cleverly/(primary|properties)/[0-9a-f]{24}\.pkl\.gz", path),
+                "unexpected checkpoint path")
+
+
+def inventory(root, paths, final):
+    require(root.is_dir() and not root.is_symlink(), "unsafe output")
+    prefix = "checkpoints/"
+    allowed = {"shard.json", "run.log"}
+    folders = {"checkpoints", "checkpoints/cleverly"}
+    ids = {}
+    for i, path in enumerate(paths):
+        folders.add(prefix + path.rsplit("/", 1)[0])
+        ids[prefix + path[:-len(SUFFIX)]] = i
+    completed, markers = {}, {}
+    pending = [root]
+    while pending:
+        for p in pending.pop().iterdir():
+            name = p.relative_to(root).as_posix()
+            require(not p.is_symlink(), "symlink in shard")
+            if name in folders and p.is_dir():
+                pending.append(p)
+                continue
+            if not p.exists() and not final:
+                continue  # temporary file or marker vanished
+            require(p.is_file(), "unexpected directory or special file")
+            if name in allowed or (not final and name == ".shard.json.tmp"):
+                continue
+            stem, dot, tail = name.partition(".")
+            require(stem in ids and dot, "unknown key")
+            i = ids[stem]
+            if tail == "pkl.gz":
+                completed[i] = p
+            elif tail == "kills" or (tail == "started" and not final):
+                try:
+                    raw = p.read_bytes()
+                except FileNotFoundError:
+                    if not final:
+                        continue
+                    raise
+                require(re.fullmatch(rb"[1-9][0-9]*\n", raw), "retry after marker update")
+                markers.setdefault(str(i), {})[tail] = raw.decode()
+            else:
+                require(not final and tail == "tmp", "unexpected file")
+    for i in completed:
+        markers.get(str(i), {}).pop("started", None)
+    return completed, {i: m for i, m in markers.items() if m}
+
+
+def check_private(raw, ref, done, final):
+    obj = decode(raw)
+    require(set(obj) == {"stamp", "log", "markers"}, "private fields")
+    record = json.loads(obj["stamp"])
+    expected = json.dumps(record, indent=1, sort_keys=True, allow_nan=False) + "\n"
+    require(obj["stamp"] == expected, "invalid shard stamp")
+    complete = record.pop("complete")
+    runs = record.pop("runs")
+    seconds = record.pop("seconds")
+    require(encode(record) == encode(ref["identity"]), "shard identity mismatch")
+    require(complete is final and type(runs) is list and len(runs) == int(final),
+            "terminal state mismatch")
+    require(seconds == sum(run["seconds"] for run in runs) and math.isfinite(seconds)
+            and seconds >= 0, "invalid elapsed time")
+    log = obj["log"]
+    if log is not None:
+        title = f"=== {SLUG} shard {record['shard']}\n"
+        require(log.startswith(title) and log.endswith("\n\n"), "incomplete log")
+    if final:
+        require(len(done) == len(ref["paths"]) and log and
+                "\nexit code: 0\n" in log.split("=== ")[-1], "incomplete final")
+    for index, values in obj["markers"].items():
+        i = int(index)
+        require(str(i) == index and 0 <= i < len(ref["paths"]), "marker index")
+        require(values and set(values) <= ({"kills"} if i in done else {"kills", "started"}),
+                "marker kind")
+        for value in values.values():
+            require(re.fullmatch("[1-9][0-9]*\n", value), "marker value")
+    return obj
+
+
+def history(chain, tip, ref):
+    """Follow authenticated parents. Only receipts are needed for incremental capture."""
+    reverse = []
+    while tip != "root":
+        folder = chain / sha(tip)
+        require(not folder.is_symlink(), "unsafe snapshot")
+        receipt = decode(read(folder / "receipt.json", tip))
+        require(set(receipt) == {"ref", "parent", "private", "final", "parts"}
+                and receipt["ref"] == digest(encode(ref)), "wrong reference or fields")
+        sha(receipt["private"])
+        reverse.append((folder, receipt))
+        tip = receipt["parent"]
+    done = {}
+    snapshots = reverse[::-1]
+    for pos, (_, receipt) in enumerate(snapshots):
+        require(type(receipt["final"]) is bool and type(receipt["parts"]) is list
+                and (not receipt["final"] or pos == len(snapshots)-1), "invalid chain")
+        for checksum, rows in receipt["parts"]:
+            sha(checksum)
+            require(type(rows) is list and rows, "empty part")
+            size = 0
+            for i, length, checksum in rows:
+                require(type(i) is int and 0 <= i < len(ref["paths"]) and i not in done
+                        and type(length) is int and length > 0, "invalid or repeated key")
+                done[i] = sha(checksum)
+                size += length
+            require(size <= LIMIT, "oversized part")
+        if receipt["final"]:
+            require(len(done) == len(ref["paths"]), "missing keys")
+    return snapshots, done
+
+
+def publish(temp, dest):
+    if dest.exists():
+        require(not dest.is_symlink() and sorted(p.name for p in dest.iterdir())
+                == sorted(p.name for p in temp.iterdir()), "conflicting snapshot")
+        for p in temp.iterdir():
+            require(read(dest / p.name) == read(p), "conflicting bytes")
+    else:
+        temp.rename(dest)
+
+
+def capture(root, chain, tip, ref, final):
+    snapshots, done = history(chain, tip, ref)
+    require(not snapshots or not snapshots[-1][1]["final"], "already complete")
+    stamp = read(root / "shard.json")
+    found, markers = inventory(root, ref["paths"], final)
+    require(done.keys() <= found.keys(), "lost checkpoint")
+    log = read(root / "run.log").decode() if (root / "run.log").exists() else None
+    private = encode(dict(stamp=stamp.decode(), log=log, markers=markers))
+    check_private(private, ref, found, final)
+    parts = []
+    chain.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=chain) as scratch:
+        temp = Path(scratch) / "snapshot"
+        temp.mkdir()
+        (temp / "private.bin").write_bytes(private)
+
+        def flush():
+            (temp / f"{len(parts):06}.bin").write_bytes(data)
+            parts.append([digest(data), rows])
+
+        data, rows = bytearray(), []
+        for i, path in sorted(found.items()):
+            raw = read(path)
+            checksum = digest(raw)
+            if i in done:
+                require(done[i] == checksum, "published checkpoint changed")
+                continue
+            require(raw.startswith(b"\x1f\x8b\x08") and len(raw) <= LIMIT, "invalid checkpoint")
+            if len(data) + len(raw) > LIMIT:
+                flush()
+                data, rows = bytearray(), []
+            data.extend(raw)
+            rows.append([i, len(raw), checksum])
+        if rows:
+            flush()
+        receipt = encode(dict(ref=digest(encode(ref)), parent=tip, private=digest(private),
+                              parts=parts, final=final))
+        require(len(receipt) <= LIMIT, "oversized receipt")
+        (temp / "receipt.json").write_bytes(receipt)
+        publish(temp, chain / digest(receipt))
+        return digest(receipt)
