@@ -7,7 +7,7 @@
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Waits for: X321, cleverly-tmle PR 1307. Its study D passed every gated cell.
+- Waits for: nothing. X321 merged on 2026-12-24 in cleverly-tmle PR 1307, with study D passing every gated cell.
 - Next step: plan section 8. Part A first, alone: it repairs limits of binary means that can cover far below their level. X325 (`codex/x325-folds`) edits `_clamped_limit` too.
 - Follow-up: [X328](../X328/scope.md), whether other registry rows need a cap on p^2/n.
 

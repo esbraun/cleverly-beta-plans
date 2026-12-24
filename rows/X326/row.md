@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Decide which levels the plain omitted-variable limits may claim](scope.md)
-status: plan reviewed; implement after X321 (cleverly-tmle PR 1307) merges
+status: plan reviewed; ready to implement, X321 merged in cleverly-tmle PR 1307
 owner: none (the plan phase is done)
-next: Implement [plan.md](plan.md) rev 5 in a new thread, after cleverly-tmle PR 1307 merges. Part A, the coverage repair, goes first in its own PR.
+next: Implement [plan.md](plan.md) rev 5 in a new thread. It can start now. Part A, the coverage repair, goes first in its own PR.
 ---
 
 ## Log
