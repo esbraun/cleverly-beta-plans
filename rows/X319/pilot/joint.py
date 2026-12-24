@@ -20,7 +20,7 @@ def crit(f, q, a):
     for _ in range(60):
         md = (lo+hi)/2; lo, hi = (md, hi) if np.mean(stats.chi2.sf(md/f, q)) > a else (lo, md)
     return hi
-def size(X, code, w=None, R=20000, name=""):
+def size(X, code, w=None, R=20000, name="", fit_df=None):
     """Rejection of a true null for the terms X (n,q), normal errors, units code, weights w, the exact corrected curve."""
     n, q = X.shape; w = np.ones(n) if w is None else w; J = code.max()+1; U = w[:, None]*X; B = U.T@X; iB = np.linalg.inv(B)
     def tot(x):
@@ -30,7 +30,8 @@ def size(X, code, w=None, R=20000, name=""):
     def root(M, p, top):
         e, Q = np.linalg.eigh((M+np.swapaxes(M, 1, 2))/2); ok = e > 1e-10*top; return (Q*np.where(ok, np.where(ok, e, 1.)**p, 0.)[:, None, :])@np.swapaxes(Q, 1, 2)
     top = np.linalg.eigvalsh(V)[:, -1:]; h, hi = root(O, .5, top), root(O, -.5, top); A = h@root(hi@V@hi, .5, 1e-6)@hi
-    c = {a: (crit(f, q, a), stats.chi2.ppf(1-a, q)) for a in (.05, .01)}; rej = np.zeros((2, 2)); order = np.argsort(code, kind='stable'); st = np.flatnonzero(np.r_[True, np.diff(code[order]) > 0]); rng = np.random.default_rng(3)
+    hot = lambda a: 0 if fit_df is None else stats.f.ppf(1-a, q, fit_df-q+1)*q*fit_df/(fit_df-q+1)  # the bound below 40 clusters
+    c = {a: (max(crit(f, q, a), hot(a)), stats.chi2.ppf(1-a, q)) for a in (.05, .01)}; rej = np.zeros((2, 2)); order = np.argsort(code, kind='stable'); st = np.flatnonzero(np.r_[True, np.diff(code[order]) > 0]); rng = np.random.default_rng(3)
     for _ in range(R//500):
         e = rng.normal(size=(500, n)); s = e@U; r = e-(s@iB)@X.T
         S = np.add.reduceat((r[:, :, None]*U[None])[:, order], st, axis=1); S = np.einsum('gpq,mgq->mgp', A, S); C = np.einsum('mgp,mgq->mpq', S, S); T = np.einsum('mp,mp->m', s, np.linalg.solve(C, s[..., None])[..., 0])
@@ -49,3 +50,11 @@ if __name__ == "__main__":
         n = 400; X = np.array([[float(i//42 == j) for j in range(3)] for i in range(n)]); size(X, np.arange(n), name="rows, terms 3, all thin, 42 rows each")
         for q, m, sd in ((8, 4, .5), (5, 1, 1.)):
             K = 12; X = np.concatenate([np.array([[float(i//K == j) for j in range(m)] for i in range(n)]), rng.normal(size=(n, q-m))], 1); size(X, np.arange(n), np.exp(sd*rng.normal(size=n)), name=f"rows with lognormal weights of log SD {sd}, terms {q}, thin {m} of {K}")
+    if which == "few":
+        for J, q, t in ((24, 4, 0), (24, 2, 1), (24, 4, 1), (30, 5, 1), (38, 6, 0), (38, 6, 1)):
+            c = np.repeat(np.arange(J), 10); X = rng.normal(size=(10*J, q))+rng.normal(size=(J, q))[c]
+            if t: X[:, 0] = (c < 5)*1.
+            size(X, c, name=f"{J} clusters of 10, terms {q}, {'one on five clusters' if t else 'dense'}", fit_df=J-2)
+    if which == "weights":
+        for J, q, sd in ((60, 8, .5), (60, 5, 1.)):
+            c = np.repeat(np.arange(J), 4); size(rng.normal(size=(4*J, q))+rng.normal(size=(J, q))[c], c, np.exp(sd*rng.normal(size=J))[c], name=f"{J} clusters of 4, cluster weights of log SD {sd}, dense terms {q}", R=10000)
