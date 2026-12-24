@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Limit placebo and E-value verdicts to unweighted fits](scope.md)
-status: S1 fix; [plan](plan.md) rev 5.1 reviewed, implementation in progress on cleverly-tmle branch `claude/project-thread-dp3vk8`
+status: done; cleverly-tmle PR 1299 merged 2026-12-24 as `e4fbbc29`
 owner: thread "Implement placebo and E-value verdict limits [X322]"
-next: Implement the plan (T1 red first), then the implementation review. No study is needed; merge before X321.
+next: none
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: Implement the plan (T1 red first), then the implementation review. No stud
 - 2026-12-23: [Plan review 4](plan-review-4.md): 1 blocker, 1 major, 3 minors, all adopted in rev 5. Declared bounds and the number of target times of a continuous-time fit are recorded.
 - 2026-12-23: [Plan review 5](plan-review-5.md): ready to implement. Plan phase finished, [handoff](../../handoffs/X322.md) written, claim released.
 - 2026-12-23: Claimed for implementation.
+- 2026-12-24: cleverly-tmle PR 1299 merged as `e4fbbc29`, after two implementation reviews with every finding fixed and a green full CI run. It also fixes an older bug: the torch row-independence probe compared against uninitialised memory. The level gap that `test_the_level_gap_is_open` pins is left to X321.
