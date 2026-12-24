@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: cleverly-tmle #1309 merged, main green. Claude follow-up #1311 in CI
-- Main 51610896502 passed. Plan rev 2 and focused review `codex/x317-zero` @ 9b9a1fc4292f accept the identity and check both clustered outcomes. Waiting for Claude to land #1311 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc. Codex will close after main CI.
+- State: cleverly-tmle #1309 and #1311 both merged, checking main CI 51631249586
+- Claude merged #1311 at 78735a9e3f88 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc after green CI, docs-impact and verification. Merge tree identical. Main CI 51631249586 pending.
 - Open decisions: none. Only a directly gated statistic qualifies.
-- Open PRs: cleverly-tmle #1311, Claude owns merge, CI pending.
+- Open PRs: none in the library.
 - Running jobs: no studies or owned VMs.
-- Next step: Claude merges its own #1311 after green checks. Codex X317 monitors, verifies main and handles formal plans archival for both PRs.
+- Next step: Verify green main at 78735a9e3f88 and close with both PR numbers.
 
 ## The question
 
@@ -45,3 +45,4 @@ One dated entry per step, newest last.
 - 2026-12-24: Fast-forwarded `codex/x317-targets` @ 729933daa1904f8f71f81133028a9a0fe7c19b3b from `codex/x317-summary-test` @ 729933daa19. All three shard fixes independently cleared. PR body updated. Ruff and docs impact passed.
 - 2026-12-24: cleverly-tmle #1309 merged as 08edf92f4e7b from `codex/x317-targets` @ 729933daa19. All four head workflows successful, 29 passed and three conditional skips. Main run 51610896502 queued.
 - 2026-12-24: Main 51610896502 passed. Plan rev 2 and focused review `codex/x317-zero` @ 9b9a1fc4292f accept the identity and check both clustered outcomes. Waiting for Claude to land #1311 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc. Codex will close after main CI.
+- 2026-12-24: Claude merged #1311 at 78735a9e3f88 from `claude/project-thread-v4r7hq` @ 7ed96540e9bc after green CI, docs-impact and verification. Merge tree identical. Main CI 51631249586 pending.
