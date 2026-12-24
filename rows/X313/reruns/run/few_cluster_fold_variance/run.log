@@ -1,0 +1,3 @@
++ tests.canonical.few_cluster_fold_variance.regenerate --output /tmp/claude-0/x313-rerun/few_cluster_fold_variance/out --jobs 4
+run scratch: /root/.cache/cleverly/runs/few-cluster-fold-variance/27592b1fa410
+regenerating the centred fold cluster variance at few clusters per fold: 1000 x n=200
