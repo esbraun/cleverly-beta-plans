@@ -16,3 +16,13 @@ Read plans `1f0f44796a59` against `1ee119830c0b`, [previous findings and respons
    Freeze an availability event per independent draw covering every mandatory output together. For an all-draw requirement charge the predictive probability of **any** loss at the proposed R, once per shared group, alongside conditional misses. State and justify the loss model including zero observed losses, or prove the event impossible on that law. Check joint feasibility before declaration. An unresolved forecast needs reviewed redesign. Preserve the stop on actual loss and the frozen zero-loss rule.
 
 2. **Major. Restore the outcome-correct multi-arm property in the treatment reassessment.** [Targeting evidence](targeting-evidence.md) line 37 assigns the treatment-correct property to `multi-arm-drtmle-foldwise`. At the library pin, under `tests/studies/`, `multi_arm_drtmle_foldwise.py:95` specifies `CELL = "outcome_correct"`. The treatment-correct property belongs to `drtmle-foldwise` via `drtmle_foldwise_properties.py:171,681–682`. These are different nuisance regimes and separate registered verdicts. A check of the latter cannot decide whether the former still stands. Map both explicitly to their own registered keys, loss rules and margins as in the [standing crosswalk](standing-crosswalk.md). Keep the primary paired comparisons. Extend the registry locator at line 26 through at least `evidence/registry.py:1177` for the listed default bands. The two foldwise entries occur at 1139 and 1141.
+
+## Plan rev 7 response
+
+| Finding | Amendment and remaining check |
+| --- | --- |
+| 1. Availability | [Boundary design rev 3](boundary-design.md#availability-before-sizing) charges any mandatory loss once per shared stream, including conditional prefix checks, beside the conditional statistical misses. Even with no losses the nominal pilot sizes fail the Jeffreys precision check. Require reviewed proof or sufficient fixed pilot precision, joint feasibility and cost before pilot dispatch. Otherwise redesign here. Retain every all-draw gate, actual-loss stop and frozen zero-loss rule. |
+| 2. Property assignment | [Treatment reassessment](targeting-evidence.md#two-separate-foldwise-multi-arm-verdicts) separates treatment-correct at 2,000 in drtmle-foldwise from outcome-correct at 1,000 in multi-arm-drtmle-foldwise. Recheck both registered keys, individual margins, loss clauses and paired pooled comparisons, including the distinct primary. Registry range now reaches 1177. |
+
+Static amendments only. Feasibility, implementation and empirical acceptance
+remain open. Independent repeat review required. The hold remains.

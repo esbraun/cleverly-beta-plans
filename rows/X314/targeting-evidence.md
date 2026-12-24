@@ -23,7 +23,7 @@ Every row below **stands provisionally** under the
 [rerun rule](../../guide/studies.md#when-a-study-reruns). Each number is
 the lower bound of an explicit symmetric pair. Qg means both guards.
 The table names the exposed part of each registration in
-`evidence/registry.py:950–1172`. The last column identifies what could
+`evidence/registry.py:950–1177`. The last column identifies what could
 lose its justification, including readings shared across fits.
 
 | Registration | Treatment path and source | Check against original verdict |
@@ -32,9 +32,9 @@ lose its justification, including readings shared across fits.
 | canonical-drtmle | .01 Qg pooled, `canonical_drtmle.py:47,365–400` | Each regime's score, lost fits, pairing and accuracy, including contraction controls. |
 | canonical-multi-arm-drtmle | .025 Qg armwise, `multi_arm_common.py:45`, `canonical_multi_arm_drtmle.py:272–313`, `multi_arm_drtmle_properties.py:231–249` | Same audits by arm and contrast, including treatment-correct property. |
 | canonical-stratified-drtmle | .01 Qg pooled blocks, `canonical_stratified_drtmle.py:54,295–337` | Marginal and stratum accuracy, coverage and one-sided bias limits. |
-| drtmle-foldwise | .01 Qg binary and stratified, .025 Qg multi-arm. `drtmle_foldwise.py:192–212`, `drtmle_foldwise_properties.py:662–731,765–803` | Both locality fits, Benkeser, bivariate and wrong controls, bias and necessity gates. |
+| drtmle-foldwise | .01 Qg binary and stratified, .025 Qg multi-arm. `drtmle_foldwise.py:192–212`, `drtmle_foldwise_properties.py:662–731,765–803` | Both locality fits, Benkeser, bivariate and wrong controls, bias and necessity gates. Include the multi-arm treatment-correct property below. |
 | drtmle-foldwise-n1500 | .01 Qg via `drtmle_foldwise_n1500.py:1–9,290–307,480–492` | Primary and one-correct bias separately from paired pooled displacement. |
-| multi-arm-drtmle-foldwise | .025 Qg, `multi_arm_drtmle_foldwise.py:231–246,340–345` | Treatment-correct property and primary contrasts, including pooled comparison. |
+| multi-arm-drtmle-foldwise | .025 Qg, `multi_arm_drtmle_foldwise.py:231–246,340–345` | Outcome-correct property below and all primary means and contrasts, including pooled comparison. |
 | stratified-drtmle-foldwise | .01 Qg, `stratified_drtmle_foldwise.py:374–423`, `stratified_drtmle_foldwise_ladder.py:13–21,159–176` | Small-stratum coverage and SE limitation, joint X8 ladder including controls. |
 | known-treatment-mechanism-drtmle | .10 Q and Qg binary only. `canonical_known_mechanism.py:79`, `canonical_known_mechanism_drtmle.py:50–53,76–87,179–201` | Known g still fluctuates. Check paired means, ATE and accuracy. g-only and empty guards including three-arm bypass this change. |
 | drtmle-one-wrong | .01 Qg complete known and estimated, `drtmle_one_wrong.py:67,431–475` | Keep every exit, bias, rate, projected SE and paired controls. Exclude law M. |
@@ -55,6 +55,30 @@ One historical exception **stands** as history only. The automatic Qg
 `sparse-arm-support` cell `DRTMLE_scale` (`sparse_arm_support_laws.py:229–264`,
 `sparse_arm_support.py:644–646`) used a different calibrated variance. Keep
 `not_shipped`. No transfer to the new estimator.
+
+## Two separate foldwise multi-arm verdicts
+
+Use the [crosswalk's multi-arm keys](standing-crosswalk.md) and the committed
+`properties.csv` in `tests/canonical/drtmle_foldwise/` and
+`tests/canonical/multi_arm_drtmle_foldwise/` respectively.
+Both positives measure `ate[medium vs high]` with estimator-generated folds.
+Keep distinct pairing roots, lost keys, denominators and decisions.
+
+| Registration and property key | n and requested R | Recorded 99% bias interval and equivalence half-width (rounded) | Loss accounting |
+| --- | --- | --- | --- |
+| `drtmle-foldwise` (1139), `double_robustness/multi_arm_drtmle__treatment_correct` | 2,000 and 3,600 | [.000456,.002757] against ±.006695 | 0 lost, cap 36. See `drtmle_foldwise_properties.py:75–81,570,680–720,816–821`. |
+| `multi-arm-drtmle-foldwise` (1141), `double_robustness/outcome_correct` | 1,000 and 800 | [−.002101,.004938] against ±.009639 | 0 lost, cap 8. See `multi_arm_drtmle_foldwise.py:17–24,94–105,300–358`. |
+
+Recompute each interval and ±.25 empirical SD margin at its own R, plus
+the point SE/SD screen [0.1,10] (recorded 1.00925 and .98246 respectively).
+Apply the original 1% loss cap **and** worst-case bias and SE clauses
+within that cap (`evidence/property_verdicts.py:167,253–262`, `_union_clauses`,
+`evidence/property_failures.py` S1 and S4). Preserve each regime's first 600
+pairs with the corresponding canonical pooled property. Keep the separate
+both-correct primary at n = 2,000, R = 1,200 with supplied folds, all nine
+targets, primary loss and performance rules and first 800 canonical pairs.
+Carry both sides through the revision comparison. These historical rules
+give no loss allowance to the frozen check or new mandatory all-draw gates.
 
 ## Why these decisions remain conditional
 
