@@ -42,7 +42,7 @@ For the PR, once the study is read:
 - Register the study as [registration-plan.md](registration-plan.md) says.
 - `five-fold-cvtmle` is registered: `T02.binary` and `T02.continuous` cover five folds or more, and a five-fold `rank_exposures` run reads supported.
 - [pr-body.md](pr-body.md) is the draft body, with the docs waivers. List the shared-test edits of `fold-axis-report.md` in it.
-- The independent review of `4860e529` is answered (registration plan, section 9). Before the PR: briefs 6 and 7, round 2 of `TMLE`, Eric's card on the G66 rows, the package, and the
+- The independent review of `4860e529` is answered (registration plan, section 9). Before the PR: briefs 6 and 7, round 2 of `TMLE`, the package, and the
   roadmap item with the red readings.
 - `test_plotting_x106.py::test_a_refusal_dropped_from_the_check_is_caught` failed once for a subagent on the base
   commit. It passed in three later runs and was not reproduced.
@@ -82,3 +82,5 @@ One dated entry per step, newest last.
   context (2 blockers and 5 majors in the refusal, none in the registration; fixed, registration plan, section 9).
 - 2026-12-24: the review fixes re-checked in a fresh context: two more cases of a check refused on a fit with very few clusters, fixed. Paired refit of `TMLE` read.
 - 2026-12-24: round 2 of `TMLE` declared at its present standard error, reviewed twice; brief 8 written.
+- 2026-12-24: round 2 merged into the library branch (`1f06b115`). At packing, round 2 gets its own artifact folder, gates and calibration blocks, beside round 1's
+  ([declaration](round-2/declaration.md) says what the page must say). Shared test fixtures that fitted two or three folds of a refused estimator moved to five.

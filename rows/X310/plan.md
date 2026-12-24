@@ -367,6 +367,8 @@ other stop, extension or peek is allowed; every look is written to the record.
   where both arms were fitted, that
   excess^z_5 exceeds excess^z_2, and that zero (k10) exceeds excess^z_5 by more than 0.04. A rejection makes that estimator's
   axis exact-match. The design test states its power at a reversal of 0.04.
+  **Amended 2026-12-24, after the reading (Eric):** the reversal in `blip:cs` does not make the G66 rows exact. They keep "at least". It lies between two and five folds, those rows were measured at
+  five and ten, and five and ten agree.
 - **Conditional stage.** For an estimator on outcome lines 2 or 3, k2_r11 (one fit, `repeats=11`; not
   `BlipProjection`) runs on its cells' first-look draws and is read once at 0.01 on the K gates against
   k10 and on G1. It exists to name the refusal's alternative, so it runs only then, or after the card if Eric chooses refusal on

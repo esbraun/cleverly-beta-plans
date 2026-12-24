@@ -12,7 +12,7 @@ PR #1257 (X151-F18, arm leverage correction and calibrated variance propensity).
 **`blip:cs` rejects the fold ordering** (`reversed_folds: true` in every reading that holds the cell; no reading note says so). On the A1 intercept the excess at
 five folds is -0.0004 and at two folds -0.027. The plan says of a rejection both that it "makes that estimator's axis exact-match" (section 5.2) and that it limits
 an *extension* to the measured counts (section 1). The declared code does the second, and no row is extended. The first text would make the G66 rows
-exact. This belongs to `BlipProjection`'s open part and is settled with it, before the PR. The page prints the reversal either way.
+exact. Settled by Eric on 2026-12-24: the rows keep "at least", and [plan.md](plan.md), section 5.2, says so. The page prints the reversal.
 
 ## 1. Form: a decision study, not a `StudyRecord`
 
@@ -136,7 +136,7 @@ internal fit of the four engines in `src`, so a new one must be declared.
 | 2 | `retarget` refuses nuisances of a fold count that its estimator does not realize |
 | 3 | no change to the key. A test pins that a longitudinal refit on copies or mixed counts reads experimental with no key |
 | 4 | a repeated `frozen_seeds` entry is refused in `TMLE` and the longitudinal engines, as in `StructuralNestedMean` |
-| 5 | the page states the conditions, the source (Velez 2026, Theorems 1, 3 and 5, read first-hand), that nothing was measured above ten folds, and the reversal in `blip:cs`. Whether the G66 rows stay "at least" is on a card to Eric |
+| 5 | the page states the conditions, the source (Velez 2026, Theorems 1, 3 and 5, read first-hand), that nothing was measured above ten folds, and the reversal in `blip:cs`. The G66 rows stay "at least" (Eric, 2026-12-24) |
 | 6 | section 5's condition is met, so `TMLE` gets a new declared run at the present standard error (round 2, declared by the study's thread). The page says that the declared verdicts describe the earlier one |
 | 7 | tests read the committed package and the real page. They fail until the study is packed. `tmle-current-se.json` is committed and tested against the page. The roadmap item is still to write, with the final reading |
 | 8 | the docstring names the grid, and a test bounds its miss |
