@@ -69,3 +69,13 @@ This review makes no finding on the targeting fix or its acceptance.
    and a demonstrated deficit with no eligible pair. Only the last requires
    redesign on the evidence of failure alone. None licenses an automatic
    replacement cutoff.
+
+## Author's disposition, pending independent review
+
+The [amended options](selection-options.md) remain provisional. The hold stays.
+
+| Finding | Change |
+| --- | --- |
+| 1. Denominators | Set 6,400 development attempts for canonical foldwise 1,500, M and both table grids. Specify 3,000 eligible per required group by phase and target, including compact rescue. Combine count and rate in one registered acceptance event. Inventory both M clear groups and count identical all-draw endpoints once. |
+| 2. Scope | Limit the result to the smallest qualifying tested policy per family. Report adjacent discordance with group-specific precision and historical-clear losses under B. Keep searched results descriptive, with no claim of a crossing, local incremental deficit or exclusion of harm. |
+| 3. Decision | Retire S/SW count gates, including conditional calibration and leakage rejection. Safety signals pause the whole proposal separately. Keep broad low conditional calibration and distinguish no demonstrated deficit, unresolved readings and a deficit without a qualifying policy. |
