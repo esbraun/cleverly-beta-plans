@@ -27,3 +27,12 @@ the nearest default-band and sparse margins of 1.3335 and 1.8932 percentage
 points. The t-band and K1 margins are 2.2597 and 3.6785 points.
 At a .01 switch probability, detection chances are .9104/.7006/.4528/.1821
 at 240/120/60/20 pairs. No fresh joint certification probability applies.
+
+## Remediation
+
+| Finding | Change | Check |
+| --- | --- | --- |
+| B1 | 9d470997f50 enforces first-20 veto by route and side during replay and summary. | Later-success case including 220 subsequent successes. |
+| B2 | 43b5e3d5f4a and plans 98f649a70c6d forecast seven sets with archive and summary. | No change to measurement admission or reading. |
+
+Both adopted. Twenty targeted tests passed.
