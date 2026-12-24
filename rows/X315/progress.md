@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Pilot ready at c7f6f61e36b, awaiting GCP. Building advisory adapters separately on `codex/x315-impact` @ 5d82a8f7a34.
-- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ 5d82a8f7a34. Plans `codex/x315-impact-runtime` @ 68cf95cb4638.
+- State: Pilot waiting for GCP capacity. First eight advisory readers on `codex/x315-impact` @ 370c58fc03a need branch review.
+- Branches: `codex/x315-variance` @ c7f6f61e36b. `codex/x315-impact` @ 370c58fc03a. Plans `codex/x315-impact-readers` @ 3adf39aed74b.
 - Open PRs: none for the library.
 - Running jobs: None. GCP attempt x315-block-a finished, instance and disk absent. Checkpoint worktree removed.
 - Scratch: x315-block-a operator copies match the pushed data. Local deletion was blocked. No running worker.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Complete advisory adapters during the slot wait. Check both mains, ownership and reviewed source before pilot. Hold all registered runs for safety and review.
+- Next step: Finish remaining probe adapters and review each group. Keep the pilot at its reviewed pin pending main changes and a slot.
 
 ## Diagnostic and shared file log
 
