@@ -122,7 +122,13 @@ assignments at launch, resume and replay.
 
 ## Precision and diagnostic power
 
-Target at least 50000 actual changed observations per target. With true
+Require planned signed SE ≤.0004 at .008 total discordance, the first
+stress level above the observed ATT rate. This resolves one fifth of
+the .002 stress shift on the SE scale and requires .008/.0004²=50000
+changed observations per target. Allow shares .85 and .55, below even
+the smaller observed fraction in each law by over four binomial pilot
+SEs at those observations. Round 50000/share up to units of 30
+400-draw blocks for balanced partitioning, giving 60000 and 96000. With true
 shares ≥.85 and ≥.55 respectively, each count miss is bounded by
 exp(−R KL(50000/R || share)) at the lower share, below 2.8 × 10⁻²⁸ and
 3.9 × 10⁻⁷². These working shares require independent verification.
@@ -149,8 +155,10 @@ directional interval endpoint.
 * Under the .002/.002 design, P(L/m>.00285) ≤ B(.00285,.002)
   <.000340. Below or at that cutoff the upper loss endpoint is below
   .0038 since B(.00285,.0038)<.00147, even ignoring gains.
-  All four upper endpoints clear .005 with probability ≥.99864
-  conditional on adequate counts by a union bound.
+  Average each bound over that target's own qualifying counts. With
+  the stated shares, the probability all four counts suffice and all
+  four upper endpoints clear .005 exceeds .99864 by a union bound
+  using B(.00285,.002)<.0003397 and the count misses above.
 * For a one-way loss ≤.003, P(L/m>.0039)<.002068.
   B(.0039,.005)<.00139. Thus power to put the upper endpoint below
   .005 exceeds .9979, including the EY2 pilot center.
