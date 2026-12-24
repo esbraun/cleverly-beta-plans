@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Narrow the calibrated variance on well-supported fits](scope.md)
-status: Plan rev 2 passed [repeat review](plan-review2.md) with minor inventory fixes. Implement the development diagnostic only.
+status: Implementing the paired development diagnostic on `codex/x315-variance` @ 868a7ec526b. No default changes.
 owner: Codex X315
-next: Recheck ownership and shared files, implement the paired diagnostic and its design tests, then review the code and design before GCP smoke.
+next: Finish the law adapters, guard and driver. Review the implementation and quantitative declaration independently before any GCP smoke.
 ---
 
 ## Log
@@ -22,3 +22,8 @@ next: Recheck ownership and shared files, implement the paired diagnostic and it
 - 2026-12-24: X325 (fold variance and known ATT mass at b8da26d12e79) may overlap X315 on tmle.py and inference docs. First ready lands first within existing dependencies. X325 takes earlier merges and checks the affected routes before PR. No hold requested.
 - 2026-12-23: [Review](plan-review.md) on `codex/x315-review1` @ 70a628090e35 found pooling alone could promote sparse arms. `codex/x315-plan2` @ db692e183745 guards both directions and specifies fresh safety checks where pooling changes fits.
 - 2026-12-23: Plan #2396 at c8af43684c55 passed [repeat review](plan-review2.md) on `codex/x315-review2` @ 617ad01fa059. Applied both inventory corrections. No production change before diagnostic evidence.
+- 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X237 (`claude/project-thread-2p7gdd` @ f2bc91d981e) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
+- 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
+- 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X319 (`claude/project-thread-95tudv` @ 7afc3a49d78) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
+- 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
+- 2026-12-23: Implementation started after #2400. Diagnostic keys, partitions and bridges on `codex/x315-variance` @ 868a7ec526b. [Operator procedure](operator.md) on `codex/x315-diagnostic` @ b3fe98c8be5d. No launches.
