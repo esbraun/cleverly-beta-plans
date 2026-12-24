@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: First driver repeat found nonfinite error loss at `codex/x315-variance` @ 16e98f3f6fd. No launch.
-- Branches: `codex/x315-variance` @ 16e98f3f6fd and `codex/x315-pilot-repeat` @ 7243f137be4b.
+- State: Sizing pilot reviews passed at `codex/x315-variance` @ c7f6f61e36b. Waiting for GCP capacity.
+- Branches: `codex/x315-variance` @ c7f6f61e36b and `codex/x315-pilot-readiness` @ 0a9ada6b2585. Rerun planning `codex/x315-registered-design` @ 1a953a3641e9.
 - Open PRs: none for the library.
 - Running jobs: None. GCP attempt x315-block-a finished, instance and disk absent. Checkpoint worktree removed.
 - Scratch: x315-block-a operator copies match the pushed data. Local deletion was blocked. No running worker.
 - Open decisions: none for Eric. Investigate whether noisy block rates explain widening without losing the sparse protection of X151-F18.
-- Next step: Repair nonfinite records and failure ordering. Repeat independently, update brief and verify capacity.
+- Next step: While waiting, prepare advisory probes and legacy calculations. Check X325 and X313 integration and refresh pins if needed. Recheck ownership, overlap and capacity before launch.
 
 ## Diagnostic and shared file log
 
