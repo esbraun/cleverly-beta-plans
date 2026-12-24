@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review of plan rev 9 at `codex/x314-route-reviews` @ bfadaa06f411 with [frozen acceptance](frozen-acceptance.md).
-hold: no launched run, the three traces included, and no cleverly-tmle merge until the bound-active targeting fix is chosen and the amended plan reviewed, see [the second review](independent-plan-review-2.md) and [the traces](frozen-traces.md)
+status: independent review of plan rev 9 done, 2 blockers. Plan amendment needed.
+hold: no launched run and no cleverly-tmle merge until the treatment step returns ordinary and canonical fits as reliably as the current default and the amended plan is reviewed, see [the third review](independent-plan-review-3.md)
 owner: Codex X314
-next: Review [rev 9](plan.md), [shared routes](route-audit.md), [prior responses](independent-plan-review-2.md) and unchanged frozen checks. No launch under hold.
+next: Answer [the third review](independent-plan-review-3.md), findings 1 to 4, before more work on shared routes. Name the pushed library commit in the status for the reviewer to probe.
 ---
 
 ## Log
@@ -35,3 +35,4 @@ next: Review [rev 9](plan.md), [shared routes](route-audit.md), [prior responses
 - 2026-12-24: [Rev 9](plan.md) on `codex/x314-route-reviews` @ bfadaa06f411 addresses projection and learner rollback. [B1](missing-review-8.md) clean, starting implementation on `codex/x314-treatment` @ 35739201f69. Hold unchanged.
 - 2026-12-24: [B2](legacy-review-9.md) and [adaptive](adaptive-review-9.md) plan repeats clean. 25 fixed missing-data checks passed through `codex/x314-treatment` @ 07e95999cd5. Integrating guarded callers. No launch.
 - 2026-12-24: [Numerical repeat](missing-numeric-review-2.md) clean. DR callers and [fixed checks](progress.md) on `codex/x314-treatment` @ 2a5dadc2c28. Review in progress. Preparing shared failure records. No launch.
+- 2026-12-24: [Third independent review](independent-plan-review-3.md): 2 blockers, 2 majors. The free step cures the displacement on S, but the repair withholds 69 of 200 ordinary fits at n = 2,000 and 44 of 60 canonical fits that the current code returns. Hold kept.
