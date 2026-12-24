@@ -80,6 +80,15 @@ def publish(args):
     prior = remote()
     baseline = None if args.tip == "root" else parent
     require(prior == baseline or (head != parent and prior == head), "unexpected remote")
+    message = f"X314 checkpoint {i}/{k} {pending}"
+
+    def check_commit(oid):
+        require(git("show", "-s", "--format=%P%n%B", oid) == parent + "\n" + message,
+                "unexpected checkpoint commit")
+
+    if head != parent:
+        check_commit(head)
+        require((chain / pending).is_dir(), "missing checkpoint directory")
     snapshots, _ = backup.history(chain, args.tip, ref)
     directories = git("ls-tree", "--name-only", parent, "--", prefix + "/").splitlines()
     require(set(directories) == {f"{prefix}/{p.name}" for p, _ in snapshots},
@@ -111,14 +120,12 @@ def publish(args):
         require(sorted(entries.splitlines()) == sorted(f"100644 blob {oid}\t{p}" for p, oid in blobs.items()),
                 "Git changed public bytes")
 
-    message = f"X314 checkpoint {i}/{k} {pending}"
     if head == parent:
         git("add", "-f", "--", *blobs)
         check_tree(git("write-tree"))
         git("commit", "-m", message)
         head = clean()
-    require(git("show", "-s", "--format=%P%n%B", head) == parent + "\n" + message,
-            "unexpected checkpoint commit")
+        check_commit(head)
     check_tree(head)
     if prior != head:
         require(remote() == baseline, "remote moved")

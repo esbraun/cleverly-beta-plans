@@ -84,6 +84,22 @@ class Push(unittest.TestCase):
                 self.assertEqual(self.git("show", f"HEAD:{self.prefix}/{tip}/{name}"),
                                  (self.fixture.private / tip / name).read_bytes())
 
+    def test_staging_changed_bytes(self):
+        run = subprocess.run
+
+        def mutate(cmd, **kwargs):
+            result = run(cmd, **kwargs)
+            if cmd[2] == "add":
+                path = f"{self.prefix}/{self.args.next}/000000.bin"
+                (self.root / path).write_bytes(b"changed")
+                run(["git", "add", "--", path], **kwargs)
+            return result
+
+        with patch.object(subprocess, "run", mutate), self.assertRaisesRegex(ValueError, "bytes"):
+            publisher.publish(self.args)
+        self.assertEqual(self.git("rev-parse", "HEAD").decode().strip(), self.args.parent)
+        self.assertEqual(self.attempts, 0)
+
     def test_fail_closed(self):
         args = self.args
         for key, bad in (("ref_sha", "a"*64), ("next", "b"*64), ("tip", args.next),
