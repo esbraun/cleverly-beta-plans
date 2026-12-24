@@ -12,6 +12,8 @@
 #                            durable private retention. Check again after each ack.
 # Check exits 0 running, 10 finished, 11 stopped, 12 capture failed. A pending
 # running capture can outlive its process. Require an acknowledged finished capture.
+# Exit 2 on missing or ambiguous process identity. Retry check, never dispatch
+# again. If unresolved, confirm VM deletion before recovery on a replacement.
 set -euo pipefail
 umask 077
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -73,17 +75,28 @@ if [[ $mode == start ]]; then
     # Recheck live upstream before starting. Preserve backup access on network loss.
     remote=$(git ls-remote --exit-code origin "refs/heads/$branch")
     [[ $remote == "$head"$'\t'"refs/heads/$branch" ]]
-    mkdir "$base/started"
+    [[ ! -e $base/started ]]
     if [[ $2 != root ]]; then
         "$py" "$ops/shard_backup.py" restore --ref "$ref" --ref-sha "$1" \
             --head "$head" --chain "$chain" --tip "$2" --root "$out"
     fi
     echo "$1" > "$base/ref-sha"
     echo "$2 $(date +%s) running" > "$base/current"
-    nohup bash -c 'donefile=$1; shift; "$@" && touch "$donefile"' _ "$base/done" \
+    mkdir "$base/started"
+    # Publish from inside the new Linux session before exec. Losing the SSH
+    # caller cannot strand a running driver without an identity.
+    nohup setsid bash -eu -c '
+        base=$1
+        shift
+        read -r stat < "/proc/$$/stat"
+        read -ra fields <<< "${stat##*) }"
+        [[ ${fields[3]} == "$$" ]]
+        echo "$$ ${fields[19]}" > "$base/pid.tmp"
+        mv "$base/pid.tmp" "$base/pid"
+        exec "$@"
+    ' _ "$base" \
         "$py" -u -m tests.canonical.drtmle-sparse-support.regenerate \
         --jobs 8 --shard "$shard" --output "$out" 8>&- </dev/null >"$base/stdout.log" 2>&1 &
-    echo "$!" > "$base/pid"
     exit
 fi
 
@@ -92,17 +105,41 @@ if [[ -s $base/pending ]]; then
     read -r next captured kind < "$base/pending"
 fi
 
+check_identity() {
+    local stat fields
+    if [[ -e /proc/$pid/stat ]]; then
+        read -r stat < "/proc/$pid/stat" || exit 2
+        read -ra fields <<< "${stat##*) }"
+        [[ ${fields[3]} == "$pid" && ${fields[19]} == "$born" ]] || exit 2
+    fi
+}
+
 observe() {
+    local pid born members
+    read -r pid born < "$base/pid" || exit 2
+    [[ $pid =~ ^[1-9][0-9]*$ && $born =~ ^[0-9]+$ ]] || exit 2
+    check_identity
     rc=0
-    "$py" "$ops/wait_run.py" --pid "$(cat "$base/pid")" --log "$base/stdout.log" \
-        --done-file "$base/done" --max-minutes "$1" --poll-seconds 15 \
+    "$py" "$ops/wait_run.py" --pid "$pid" --log "$base/stdout.log" \
+        --max-minutes "$1" --poll-seconds 15 \
         > "$base/status" || rc=$?
-    case $rc in
-        0) process=running ;;
-        10) process=finished ;;
-        11) process=stopped ;;
-        *) exit 2 ;;
-    esac
+    check_identity
+    process=running
+    if [[ $rc == 0 ]]; then return; fi
+    [[ $rc == 10 ]] || exit 2
+    # wait_run reports any exit without a done file as finished. A killed
+    # driver may leave live workers in its session, even in other groups.
+    members=$(ps -eo sid=,stat=) || exit 2
+    [[ -n $members ]] || exit 2
+    if awk -v sid="$pid" '$1==sid && $2 !~ /^Z/ {live=1} END {exit !live}' <<< "$members"; then
+        rc=0
+    elif grep -Eq '^ "complete": true,?$' "$out/shard.json"; then
+        # Only --final capture can validate the stamp, log and complete key set.
+        process=finished
+    else
+        process=stopped
+        rc=11
+    fi
 }
 
 case $mode in
