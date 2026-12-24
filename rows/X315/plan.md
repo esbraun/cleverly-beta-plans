@@ -1,9 +1,8 @@
 # X315 Narrow the calibrated variance on well-supported fits
 
-Rev 6, 2026-12-24. Supersedes the unprotected local pooling after
-[repeat review](plan4-repeat.md) and the earlier
-[independent review](independent-plan-review.md). The launch hold
-remains until independent clearance. No inherited run authority.
+Rev 7, 2026-12-24. [Outside repeat](independent-plan-review-2.md)
+requires a yield decision before any safety budget. Retain the launch
+hold pending independent review. No permission to run.
 
 ## 0. Sources and evidence boundary
 
@@ -117,36 +116,40 @@ realization at zero and ignores fitted partition selection. Changing
 only the final SE would also detach the count and design calculations
 from their curve. Choose instead when to balance on a union.
 
-Use a working experiment with fixed levels, shape and positive weights,
-independent z_i=I_i/s_i with mean θ_L within fine level L and arbitrary
-variances. Write a_i=w_i/M_L, T_L=Σa_i z_i. For max a_i<1/2 set
+The [outside repeat](independent-plan-review-2.md) rules out the
+previous fine-grained risk screen as a sufficient repair. Rev 7
+tests a simpler alternative. Pool toward the largest precision scale
+already justified by the in-sample information threshold while
+retaining the original fine units and limiting actual losses rather
+than estimating a separate variance for every selected block.
+An estimated-noise test on every subgroup can preferentially leave
+the noisiest extremes alone. Even in a fixed Gaussian null contrast,
+correcting only when |Z|≤√2 removes only about .428 of E[Z²].
+This calculation does not predict the realized SE. It explains why
+a test of elementary mean-square improvement need not remove much
+reciprocal noise.
 
-    b_i = a_i²/(1−2a_i)
-    Vhat_L = Σ b_i(z_i−T_L)²/(1+Σ b_i)
-    v_L = min(Vhat_L, T_L²/20).
+Use one deterministic range check against gross level differences.
+In the homogeneous unit-weight working calculation the relative
+plug-in variance (1−p̂)/t is at most 1/20 in a fine block. For two
+multipliers a,b the squared-error pooling comparison subtracts twice
+the variance sum from their squared difference (the observed
+difference already includes one variance sum). Its maximum noise
+allowance under that working scale is 2(a²+b²)/20. Thus even at this
+allowance ratios above (10+√19)/9 cannot qualify. Keep this as a
+hard range screen, with no attempt to estimate the actual variance
+of selected levels from their residuals. The original cap was a
+precision convention, not a true bound for fitted or weighted levels.
+This single extreme-pair check also bounds ratios between any two
+subrun averages. The pointwise floor below is the essential protection
+when a smaller error can still harm inference. Verify the new method
+from scratch. The previous safety observations do not transfer.
 
-E[(z_i−T_L)²]=(1−2a_i)Var(z_i)+Var(T_L), so Vhat estimates
-Var(T_L) without bias in this experiment. It is sample variance over
-level size at equal weights. The cap limits the **allowance** for
-noise. In a unit-weight constant-shape level the binomial plug-in
-relative variance is (1−t/m)/t ≤1/20. Do not let weight dispersion
-justify still larger discrepancies. For a set A of fine levels take
-T_A=Σ M_L T_L/M_A and v_A=Σ(M_L/M_A)² v_L over L in A.
-
-For a split A,B of a proposed union write α=M_A/(M_A+M_B).
-In combined mass-weighted squared error of the two scale estimates,
-pooling minus separate risk equals
-α(1−α)[(θ_A−θ_B)²−Var(T_A)−Var(T_B)]. This follows by subtracting
-the separate variance from the variance of their weighted average
-plus the squared approximation error. The observed squared difference
-already contains one variance sum, so estimate the bracket with
-(T_A−T_B)²−2(v_A+v_B). Zero is the decision boundary. This working
-loss concerns T, not coverage or reciprocal risk. The cap, fitted ranks,
-selection by PAVA, outcome-dependent sampling, clipping and repeated
-decisions preclude interpreting it as unbiased risk on the actual fits.
-Even at an equal-scale Gaussian null a single split with known variance
-removes only E[Z² 1{|Z|≤√2}]≈.428 of standard-normal contrast noise.
-Recompute movements. Do not extrapolate the old 160 effect.
+A separate nonmerging sketch in the outside repeat gave .0047 and
+.0044 for J=1 and J=3 EY0 respectively and .0042 on OVB. It gives
+up exact pre-cap calibration and misses both EY0 hurdles and the
+upper OVB hurdle. Keep that evidence as development context only.
+No candidate will be chosen by searching this or the registered data.
 
 ### Implementation
 
@@ -189,20 +192,14 @@ Recompute movements. Do not extrapolate the old 160 effect.
    * No internal fine-level boundary already has ≥160 carriers on both
      sides **within this union**. Thus at most 15 fine levels can join,
      since with 16 a cut after eight already qualifies.
-   * Each fine level has max a_i<1/2. Ignore zero weights in moments
-     but preserve their ranks. Invalid moments, unsafe arithmetic,
-     missing positive shape or nonfinite inputs veto the fit. A dominant
-     row makes its own level ineligible for merging.
-   * For **every** nonempty contiguous proper subrun A of the original
-     levels in this union versus its complement B require
-     (T_A−T_B)² ≤ 2(v_A+v_B). Include internal islands, prefixes,
-     suffixes and singletons. Use the original sufficient statistics
-     throughout. At zero joint noise require equal multipliers. This
-     prevents an intermediate merge from hiding an incompatible subrun.
-     In particular v_A≤T_A²/20 by positivity, so the larger-to-smaller
-     ratio cannot exceed (10+√19)/9. The observed .32 and .38 together
-     cannot be merged with 1.26 in the review example. This bound does
-     not guarantee protection against smaller level errors.
+   * Require positive finite T on every fine level and max T / min T
+     ≤ (10+√19)/9 in the prospective union. Compute extrema over
+     the **original** fine levels, never over previous merge averages.
+     The .32 and .38 levels cannot join 1.26. No joining through a
+     chain of small discrepancies. Unsafe arithmetic or invalid input
+     vetoes the fit. Ignore zero weights in moments but keep their ranks.
+     No second risk screen. In particular there is no assumption that
+     small scale errors are harmless on a high-variance region.
 
    Scan left to right for the first current block below 160 with an
    admissible adjacent union. Among admissible neighbors take the lower
@@ -341,7 +338,7 @@ carrier and relative-frequency screens. For either marginal the ratio of rare to
 common inverse weights is 9 at 20 and 1.5 at 160. K=(20r²+180)²/(20r⁴+180)
 therefore goes from 24.6575342466 to 180. Require the exact flags and the sparse
 label on both means and the difference at 20 and Guarded, with diffuse residuals.
-Use unrestricted U (fresh minimum 160 without the risk screen,
+Use unrestricted U (fresh minimum 160 without the range screen,
 projection or support veto) and require support promotion and the erroneous
 narrowing. For equal conditional residual variance the arm sum of squared inverse
 weights drops from 20×10²+180×(10/9)² to 20×(20/7)²+180×(40/21)²
@@ -352,7 +349,7 @@ In the .4/.6 example T also blocks the merge. Use that same unprojected U to
 isolate the support helper. For the **integrated** veto use 72 and
 108 treated out of 200 each, fitted .38 and .52. T is 18/19 and
 27/26 for treated and 32/31 and 23/24 for controls. Both pass
-the risk test. The marginal treated inverses after protection are
+the range test. The marginal treated inverses after protection are
 25c/9 and 50(2−c)/27 up to rounding protection. K goes from
 1080/7 to about 162.61. Require fit-wide fallback. Bypass just
 the support guard and expose the crossing.
@@ -372,7 +369,7 @@ ratio .96653 to rounding versus .83247 on deleting protection,
 and a measured endpoint check on the independent law below.
 
 Use exact examples for equal and unequal weights, zero variance,
-dominant rows, both sides and equality of the risk and 160 boundaries,
+dominant rows, both sides and equality of the range and 160 boundaries,
 a lone incompatible island, a subrun hidden by sequential chaining,
 and a non-nested fresh 160 partition. Include two fine levels with
 60 of 800 and 130 of 200, raw .225 and .5 and unit weight. Their T
@@ -419,7 +416,7 @@ The 20 and P versions use the same integrated head.
 
 | Stage and laws | n | R per law | Required reading |
 |---|---:|---:|---|
-| Development, original five laws and seven routes | original diagnostic sizes | 160 | All 12 relevance checks below. Development only |
+| Development, original five laws and seven routes | original diagnostic sizes | 400–16,000 per law, fixed before data | Case-control feasibility and class bound first. All 12 paired and projected yield checks before safety |
 | Independent sizing, 11–17, 21–26 | as below | 400 each 11–17, 6,400 each 21,22,24 and 9,600 each on 23,25,26 | Forecast only. Include M1 on 11, derived control on 15. Two extra smoke draws per law and stage never enter R |
 | 11 noid, 12 rigidQ, 13 noise30, 14 ladder, 15 clustered | 8,000 except 14 at 4,000 | ≥3,600 each, ≥6,000 on 15 | Support ≥95%. EY1 and ATE C,D ≥.92. M1 on first 2,000 of 11, derived uncal on first 6,000 of 15, each width ratio ≤.95. Forced parity |
 | 16 scale_IS, 17 A3_ATT | 8,000 and 2,000 | 2,000 each | Parity and flags, separated low block veto on 16. Coverage reporting only |
@@ -441,25 +438,78 @@ resolve conflicts prospectively per [seed repair](seed-repair.md).
 No probing unused rev 3 streams. Inspect integrated dependencies in
 [applicability](applicability.md) before pinning.
 
-### Development
+### Development and futility, before safety sizing
 
 [Previous evidence](diagnostic-reading-review.md) retains the mechanism
 finding (J=1 EY0 assignment component .042146 of .045873 log SE,
-descriptive). The previous guard and its relevance do not carry.
-Repeat the [diagnostic](diagnostic-design.md) on the original 160
-development keys per law. Replace Guarded with §3 P and reconstruct
-it independently. Refit both versions. Keep the original diagnostic
-and controls, including all signs, completeness, status, first-pass,
-decomposition and uncertainty checks. Require 160 numeric pairs on
-J=1 EY0 and ≥144 elsewhere, ≥80 of 160 planned keys per owner with
-a genuine terminal membership change **and** movement beyond §4 tolerance
-on a consumed positive-weight component. Use the relevant marginal arm,
-union for signed contrasts or carrying pair for bounds. Require strictly
-positive mean log SE(20) minus log SE(P) on all numeric pairs per owner.
-Use zero for exact identity and keep negative moves. Report joint support
-separately, with no claim on empty support. Stop on a miss and diagnose
-without searching thresholds. The independent gap control below addresses
-the previously missing failure mode.
+descriptive). The former relevance verdict is retired. Rev 6 on the
+[outside review's independent prototype](independent-plan-review-2.md)
+gives .0024±.0006 on J=1 EY0 versus about .0254 needed. Even a positive
+mean with many movements can be futile. Removing protection is unsafe,
+and dropping only the floor in that prototype still gives just .013.
+Do not use the safety budget to find out whether a repair is plausible.
+
+**Claim set fixed in advance.** Target all twelve, with no exemptions
+requested. No subset is selected from the development results.
+Do not ship a rule on a benefit of .1–.4% merely because some movements
+are positive. Added complexity needs a demonstrated repair of the
+claimed failures and the full safety case. On a miss keep every red,
+stop before any safety work and make the class diagnosis below.
+If that diagnosis warrants seeking Eric's disposition, list every
+remaining issue and proposed claim explicitly. No smaller claim goes
+forward without his decision and a revised reviewed plan.
+
+* Use the [diagnostic laws](diagnostic-design.md) with new independent
+  keys. The older 160 draws illustrate the decomposition only. Rebuild
+  P independently in the diagnostic, refit 20 and P, verify every mask
+  and consumed component and retain all old deterministic and first-pass
+  controls. Compare 20/80/160 and the bridges on a separate 160-draw
+  mechanism check only if a measured path for that diagnosis changes.
+  No sign-only decision. Keep ≥90% numeric per cell and 100% on J=1
+  EY0, exact refusal/status/point parity and ≥50% of planned keys per
+  owner with both a terminal membership change and positive-weight
+  coefficient movement beyond §4 tolerance. Use the relevant marginal
+  arm, union for signed contrasts or carrying pair for bounds.
+* [Paired screen](yield-screen.md) controls. For **each** owner set
+  d=log(maximum complete or worst-fill upper SE/SD endpoint divided
+  by its band ceiling). Require one-sided 99% lower limits above d
+  on mean log fall and above zero on mean SE(20)−exp(d)SE(P).
+  Use all numeric pairs, including sparse, widened and unchanged.
+  Publish widening shares on planned and numeric denominators,
+  supported results separately and the full predictive endpoint
+  check including adverse fills **before any safety pilot**.
+  A projection is a transport assumption, never a fixed-seed verdict.
+* Start with design I J=1 and J=3 as a single fixed feasibility wave.
+  Compute both the candidate and the [class bound](yield-bound.md) on
+  the same fresh data. If any of those three owner screens fails,
+  complete this wave and its diagnosis only. Otherwise proceed to OVB,
+  multi-arm and the shared cohort routes in that order. Apply the same
+  stops after each complete law and finally to the joint forecast.
+  No early look within a law and no reallocation to a near miss.
+* Freeze one budget per law before new keys. Use 400-step sizes from
+  400 through 16,000, least CPU with ties by total R then law order,
+  using joint design power ≥.90 under declared repair alternatives
+  and ≥.90 to identify clear futility under declared shortfalls.
+  For orientation, design margins of .005 at SD .054 or .002 at SD
+  .021 give noncentralities 5.86 and 6.02 at 4,000 pairs. These are
+  resolution examples, not forecasts of this method. Show attainable
+  resolution for each endpoint, including the smaller registered
+  gaps, and the uncertainty in the adverse readings. Use observed
+  evidence on likely misses and joint prospects even if they look
+  poor. Require approval of the *diagnostic* design to distinguish
+  success and futility, never assume the repair successful. If high
+  power at a credible positive alternative is unavailable, revise the
+  design under review before dispatch. No default to the largest R.
+
+The case-control oracle includes every contiguous merging of the
+20 levels, not just §3's greedy path, with even outcome-aware
+interpolation inside the no-extrapolation, balance and exposure
+constraints. A simultaneous upper limit below the required population
+movement supports a specific limitation of that class. It does not
+settle a fixed replay or exclude methods outside the class. A loose
+bound or a candidate miss alone establishes neither. Validate the bound
+in independent code and design reviews. Always stop on a failed gate.
+Reopen the scientific design rather than weaken a threshold.
 
 ### Fresh sparse confirmation
 
@@ -609,8 +659,7 @@ on changed fits and challenge the raw-level error explicitly.
   probabilities .125 and .5 in low and high. Same independent potential
   responses, EY1 truth zero. Expected carriers 32 and 1,200, leaving
   margin above 20 while keeping the low level below 160. At expected
-  counts T=(100/121,1), squared difference .0301 below allowance
-  .0383 and EY1 K≈312. Check the actual occupancy prospectively.
+  counts T=(100/121,1), ratio 1.21 below the range ceiling and EY1 K≈312. Check the actual occupancy prospectively.
 * Both use in-sample Gaussian TMLE with saturated OLS intercept,
   treatment, region and interaction, no simultaneous band, auto g
   bounds, linear targeting. Estimate treatment by cell proportions t_j/m_j
@@ -620,7 +669,7 @@ on changed fits and challenge the raw-level error explicitly.
   convergence, all cell counts and flags and outcome-independent
   selection. Require saturation, finite estimates and no unaccounted
   clipping. Record and diagnose empty cells. Compare 20, P and the
-  unprojected rev 4 rule F on identical draws. On 25 the unshrunk
+  unprojected rev 7 candidate F on identical draws. On 25 the unshrunk
   levels have T=1. Require endpoint and coefficient parity there.
 * Full means all supported 20/P draws. Exposed requires full, a
   separated low-only fine level with 20–159 treated, F jointly
@@ -731,7 +780,7 @@ actual feasibility still need measurement. No claims from smoothed covers.
 
 ### Registered fixes and exact readings
 
-**Case-control first.** Before any replay recompute all twelve
+**Case-control first.** In development before safety sizing recompute all twelve
 projections under §3 on independent development data. Use q=ΣSE(P)/ΣSE(20)
 on each common reading including unchanged pairs. Preserve cross-target
 dependence by resampling draw keys together. Freeze a 99% predictive range
@@ -867,7 +916,7 @@ Land this revision on plans main. Answer every outside finding and
 set row status to waiting for independent review with the commit.
 Only an independent reviewer may clear the hold. No launch until then.
 After clean plan review implement the revised diagnostic, complete
-independent code and design reviews, smoke and repeat relevance.
+independent code and design reviews, smoke and check yield, including the class diagnosis and projections.
 Only after positive evidence implement the candidate in production.
 Repeat implementation and impact review. Rebuild the sizing and
 safety declarations and verify the combined head. Run the independent
@@ -899,7 +948,7 @@ Keep identifiers and private settings out of both repos.
 
 ## 9. Open issues
 
-The main question is whether compatible unions can remove enough
+The main question is whether balanced unions can remove enough
 noise while preserving coverage under misspecification. If a family
 does not benefit or harm appears, stop for statistical review.
 Only Eric may accept an
