@@ -654,6 +654,14 @@ print("recount exit",code)
 PY
 sha256sum "$report"
 SH
+~~~
+
+Install the helper above on either path. For a new report only, require
+a verified merge and no previous report or unresolved attempt. Skip this
+entire block on restoration of a report.
+
+~~~bash
+source "$HOME/x316-width/env"
 bash reduce write
 bash save report.json
 ~~~
