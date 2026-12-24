@@ -10,6 +10,7 @@ import tarfile
 from pathlib import Path
 
 COUNTS = {"smoke": 20, "pilot": 4000}
+EXTENSION_COUNTS = {"smoke": 4, "pilot": 12800}
 TERMINAL = {"summary.json", "failure.json"}
 DATA = "rows/X314/pilot-data/"
 
@@ -33,23 +34,34 @@ def decode(raw):
     return obj
 
 
-def reference():
+def reference(extension=False):
     # Only on the clean locked VM. Never call the fitting or aggregation entry points.
     sys.path.insert(0, str(Path.cwd()))
-    from tests.studies import drtmle_sparse_support as driver
+    if extension:
+        from tests.studies import drtmle_sparse_support_extension as driver
+    else:
+        from tests.studies import drtmle_sparse_support as driver
 
     jobs, boot = driver.schedule()
     env = driver._environment(8)
     ref, validators = {}, {}
-    for phase, count in COUNTS.items():
+    for phase, count in (EXTENSION_COUNTS if extension else COUNTS).items():
         queue = jobs[phase]
         records = {job.filename: job.metadata() for job in queue}
         require(len(records) == len(queue) == count, "schedule mismatch")
-        manifest = dict(phase=phase, environment=env, seed=driver.PRIMARY.seed,
-                        bootstrap=boot[phase], schedule_sha256=driver._digest(list(records.values())),
-                        draws_per_cell=driver.DEVELOPMENT[phase], cells=list(driver.CELLS))
+        if extension:
+            manifest = driver.manifest(phase, queue, boot[phase], env)
+        else:
+            manifest = dict(phase=phase, environment=env, seed=driver.PRIMARY.seed,
+                            bootstrap=boot[phase], schedule_sha256=driver._digest(list(records.values())),
+                            draws_per_cell=driver.DEVELOPMENT[phase], cells=list(driver.CELLS))
         ref[phase] = dict(manifest=manifest, records=records)
         validators.update({f"{phase}/{job.filename}": job for job in queue})
+    if extension:
+        prior = Path.cwd().parent / "inputs/rows/X314/pilot-data/pilot/summary.json"
+        raw = prior.read_bytes()
+        require(digest(raw) == ref["pilot"]["manifest"]["prior"]["summary_sha256"], "prior summary")
+        ref["pilot"]["original_sha256"] = digest(encode(decode(raw)["summaries"]))
     return ref, lambda name, row: driver._validate(validators[name], row)
 
 
@@ -219,11 +231,55 @@ def power_fields(power, reports):
                 fields(cell["legs"][leg], keys)
 
 
-def verify(files, ref, phase, final, validate=None, preserve_failure=False):
+def extension_fields(result, spec):
+    original, fresh = result["original"], result["fresh"]
+    require(digest(encode(original)) == spec["original_sha256"], "changed original evidence")
+    bootstrap = spec["manifest"]["bootstrap"]
+    for block, phase, draws, prefix in (("fresh", "extension", 6400, ""), ("pooled", "pooled", 6800, "pool_")):
+        fields(result[block], "D W")
+        for cell, report in result[block].items():
+            cell_fields(report, cell, draws)
+            require(report["phase"] == phase and report["setting"] == cell
+                    and report["bootstrap_seed"] == bootstrap[prefix + cell]
+                    and report["draws"] == draws and report["n"] == 8000
+                    and report["bypasses"] == (40 if prefix else 20), "wrong extension cell")
+    power_fields(result["power"], original | fresh)
+    for name in ("at_target", "plugin"):
+        require(result["power"][name]["main_r"] == 4400, "wrong projection")
+    paths = [f"{cell}/{target}/{group}" for cell in ("D", "W") for target in ("EY1", "ATE")
+             for group in ("all", "final_unlabelled")]
+    diagnostics = result["diagnostics"]
+    fields(diagnostics, " ".join(paths))
+    for reading in diagnostics.values():
+        require(isinstance(reading["flags"], list), "missing flags")
+        fields(reading["legs"], "coverage mean median")
+    fields(result["exit_strata"], "original fresh pooled")
+    for block, by_cell in result["exit_strata"].items():
+        fields(by_cell, " ".join(result[block]))
+        for cell, strata in by_cell.items():
+            report = result[block][cell]
+            exits, converged, seen = {}, 0, set()
+            for row in strata:
+                reason, flag, n = row["exit_reason"], row["converged"], row["draws"]
+                require(type(n) is int and n > 0 and type(flag) is bool
+                        and (reason, flag) not in seen, "invalid exit stratum")
+                seen.add((reason, flag))
+                exits[reason] = exits.get(reason, 0) + n
+                if flag:
+                    converged += n
+                for target in ("EY1", "ATE"):
+                    rate(row[target]["coverage"], n)
+            require(exits == report["exits"] and converged == report["converged"]["count"],
+                    "inconsistent exit strata")
+
+
+def verify(files, ref, phase, final, validate=None, preserve_failure=False, extension=False):
+    counts = EXTENSION_COUNTS if extension else COUNTS
     for part in ("smoke", "pilot") if phase == "pilot" else ("smoke",):
         spec = ref[part]
         manifest = spec["manifest"]
         records = spec["records"]
+        require(len(records) == counts[part], "wrong stream")
         prefix = part + "/"
         rows = {k.removeprefix(prefix): v for k, v in files.items() if k.startswith(prefix)}
         require(rows.pop("manifest.json", None) == encode(manifest), "manifest mismatch")
@@ -252,15 +308,21 @@ def verify(files, ref, phase, final, validate=None, preserve_failure=False):
         if summary is not None:
             result = decode(summary)
             keys = {"run", "draws_sha256", "summaries"}
-            if part == "pilot":
+            if extension and part == "pilot":
+                keys = set("run draws_sha256 original fresh pooled power diagnostics exit_strata".split())
+            elif part == "pilot":
                 keys.add("power")
-            require(hashes.keys() == records.keys() and len(hashes) == COUNTS[part]
+            require(hashes.keys() == records.keys() and len(hashes) == counts[part]
                     and set(result) == keys and result["run"] == run
-                    and result["draws_sha256"] == digest(encode(hashes))
-                    and set(result["summaries"]) == set(manifest["cells"]), "bad summary")
+                    and result["draws_sha256"] == digest(encode(hashes)), "bad summary")
+            if extension and part == "pilot":
+                extension_fields(result, spec)
+                print(part, "files", len(rows) + 2)
+                continue
+            require(set(result["summaries"]) == set(manifest["cells"]), "wrong summary cells")
             for cell, report in result["summaries"].items():
                 cell_fields(report, cell, manifest["draws_per_cell"])
-                require(report["phase"] == part and report["setting"] == cell
+                require(report["phase"] == ("ext_smoke" if extension else part) and report["setting"] == cell
                         and report["bootstrap_seed"] == manifest["bootstrap"][cell]
                         and report["draws"] == manifest["draws_per_cell"]
                         and {"EY1", "ATE"} <= report.keys(), "wrong cell")
@@ -282,22 +344,24 @@ def write_files(root, files):
                 stream.write(raw)
 
 
-def stage(files):
+def stage(files, extension=False):
+    data = "rows/X314/extension-data/" if extension else DATA
+    branch = "codex/x314-extend-ckpt" if extension else "codex/x314-pilot-ckpt"
     def git(*args):
         return subprocess.check_output(["git", *args]).decode().splitlines()
 
-    require(git("branch", "--show-current") == ["codex/x314-pilot-ckpt"]
+    require(git("branch", "--show-current") == [branch]
             and not git("status", "--porcelain"), "use a clean checkpoint worktree root")
     expected = {}
     for name, raw in files.items():
         header = f"blob {len(raw)}\0".encode()
-        expected[DATA + name] = hashlib.sha1(header + raw).hexdigest()
-    for entry in git("ls-tree", "-r", "HEAD", "--", DATA):
+        expected[data + name] = hashlib.sha1(header + raw).hexdigest()
+    for entry in git("ls-tree", "-r", "HEAD", "--", data):
         info, name = entry.split("\t")
         require(info == f"100644 blob {expected[name]}", "changed or missing prior record")
-    write_files(Path(DATA), files)
-    git("add", "-f", "--sparse", "--", DATA)
-    index = set(git("ls-files", "--stage", "--", DATA))
+    write_files(Path(data), files)
+    git("add", "-f", "--sparse", "--", data)
+    index = set(git("ls-files", "--stage", "--", data))
     require(index == {f"100644 {oid} 0\t{name}" for name, oid in expected.items()},
             "unexpected staged paths or bytes")
 
@@ -311,12 +375,13 @@ def main():
     parser.add_argument("--sha")
     parser.add_argument("--root", type=Path)
     parser.add_argument("--final", action="store_true")
+    parser.add_argument("--extension", action="store_true")
     args = parser.parse_args()
     validate = None
     if args.mode == "stage":
         ref = decode(args.ref.read_bytes())
     else:
-        ref, validate = reference()
+        ref, validate = reference(args.extension)
         if args.mode == "reference":
             with args.ref.open("xb") as stream:
                 stream.write(encode(ref))
@@ -324,13 +389,13 @@ def main():
         require(encode(ref) == args.ref.read_bytes(), "changed environment or schedule")
     if args.mode == "pack":
         files = capture(args.root, args.phase)
-        verify(files, ref, args.phase, args.final, validate, preserve_failure=True)
+        verify(files, ref, args.phase, args.final, validate, preserve_failure=True, extension=args.extension)
         pack(files, args.archive)
         return
     files = unpack(args.archive, ref, args.phase, args.sha)
-    verify(files, ref, args.phase, args.final, validate)
+    verify(files, ref, args.phase, args.final, validate, extension=args.extension)
     if args.mode == "stage":
-        stage(files)
+        stage(files, args.extension)
     if args.mode == "restore":
         require(not any(args.root.iterdir()), "restore into empty output only")
         write_files(args.root, files)
