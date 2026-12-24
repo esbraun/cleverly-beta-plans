@@ -28,3 +28,9 @@ Blocker 0, major 0, minor 1, nit 0.
    and the BCa requirement but before invoking the callback. Keep the original ordering
    on supplied-code and independent calls. Pin both clustered collisions with a
    callback that fails if reached. This clarifies malformed arguments only.
+
+## Remediation
+
+| Finding | Decision | Plan sections | Resolution |
+| --- | --- | --- | --- |
+| F1 | Adopted | 3 and 4 | Guard no-summary exits separately. On complete draws preserve both interval diagnostics before a missing-code error. Pin both collisions and the existing callback order for independent and supplied-code calls. |
