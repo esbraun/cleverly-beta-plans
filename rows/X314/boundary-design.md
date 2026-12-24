@@ -160,3 +160,188 @@ and component reasons. Report paired changes overall and by contract transition.
 This compares bound policies. Conditioning on exits cannot isolate causal effects.
 Bypass identity compares fits **within** one bound policy. A fit under the other
 policy can change its estimate.
+
+## Freeze one rule, then test it independently
+
+Use only the development block for selection. The following screen is deterministic.
+All requirements apply to EY1 and ATE separately.
+
+1. Require observed sparse reason frequencies at least .995 on S at 8,000 under
+   **each** policy and SW, incremental frequencies at least .60 beyond old plus
+   calibrated minimum on both S policies, clear yields at least .995 on D and W,
+   and at least .75 on the canonical foldwise both-correct 1,500 fit. Require
+   99% lower limits of at least .99 on loose S inactivity and on simultaneous
+   inactivity and sparse detection there. Check the shipped S contingency table.
+   The tendency to flag in the absence of a bound warning must be measurable.
+   If that stratum is empty under the shipped policy, limit that claim to loose S.
+2. Screen for leakage. Across the grid, S ladder and ordinary both-correct cells,
+   investigate every clear subset whose 99% upper endpoint is below .93 for
+   either inference-scale ratio or below .92 for coverage. Reject a rule with a
+   confirmed material shortfall left clear. Require the D, W, moderate and upper
+   boundary calibration point readings inside their respective bands on all
+   and clear draws. Below 3,000, treat coverage signals as unresolved and require
+   fresh confirmation before relying on them. Report both the observed ratios
+   and their precision in **every** bin, including ones without a resolved deficit.
+   Never infer that an individual interval was short from a group error.
+3. Find broad table cells below and above $C$ using each target's observed median
+   $z/C$ in $[.60,.90]$ and $[1.10,1.50]$ respectively. Require observed
+   frequencies at least .90 for the low detection and .85 for the high yield
+   defined below, and .70 for each near-boundary switch. Among eligible pairs
+   minimize the sum across targets of absolute departures of the low and high
+   medians from .75 and 1.30. Break ties by smaller low then smaller high $d$.
+   Freeze the two **laws**, never a selected subset of future draws. Show the
+   corresponding error and coverage gradients, the same readings on the S grid
+   and the fits lost or rescued by each mutation.
+4. Take the smallest surviving $C$ in each family. This maximizes clear yield
+   among nested feasible candidates. Prefer F. E requires additional evidence
+   from a compact setting with measured median $c$ within 20% of the broad low
+   cell's median. Require E's clear yield at least .85 there and a paired 99%
+   lower bound of .10 on its gain over the best feasible F. If no F survived,
+   compare against every F satisfying step 1's stress detection requirements.
+   Require calibration point readings inside the bands on all, E-clear and
+   the E-clear group additionally warned by F at E's $C$. Require the separation
+   test below in development. Choose the compact cell with the largest minimum
+   gain across targets and comparators, breaking ties by smaller $d$. Freeze
+   this comparison for fresh gated confirmation. A classification difference
+   alone gives no reason to prefer E.
+
+If F is chosen, still report matched compact and broad disagreement and errors
+against E, .07 and the full grid of plain floors. A tie supports simplicity,
+with no claim that the selected constant is uniquely optimal. If no candidate,
+boundary pair or required discriminator qualifies, stop for a reviewed redesign.
+Do the same for unresolved numerical failures, contradictory evidence or a material
+clear-group shortfall. Do not pick a runner-up from confirmation or registry results.
+
+## Registered gates after independent pilots
+
+Use both targets and all attempted draws for every unconditional rate. All limits
+are two-sided 99%. Calibration requires coverage interval within [.92,.98] and
+both inference-scale mean and median SE/SD intervals within [.93,1.07].
+Keep the plan's exactness, identity, truth, control, red-cell and failure rules.
+
+| Setting | Required reading |
+| --- | --- |
+| S at 8,000, each bound policy | Sparse component lower limit ≥ .99 and nested increment beyond old plus calibrated minimum ≥ .50. Loose additionally requires lower limits ≥ .99 for inactivity and for joint inactivity and sparse detection. Show paired status and error changes. |
+| S at 4,000 and 16,000 | Paired policy ladder, descriptive at 3,200 per rung. Report active, inactive and unresolved groups. Investigate every resolvable clear shortfall. |
+| SW | Sparse detection lower limit ≥ .99. This tests concentration under a wrong propensity. It supplies no short-interval witness. |
+| D and W | Clear lower limit ≥ .99 and calibration on all and clear. W and the exact laws carry the wrong-propensity inference check. |
+| Canonical both-correct foldwise at 1,500 | Clear lower limit ≥ .70 and calibration on all and clear. This requires useful ordinary inference at a size where .07 triggered frequently. |
+| Broad low | Lower limit ≥ .85 on actual sparse detection jointly with inactive bound and no superseding status. |
+| Broad high | Clear lower limit ≥ .75 and calibration on all and clear. |
+| Both broad cells | Inactivity lower limit ≥ .99. Require the switch gates below. |
+| Compact if E | Same gates as broad high plus the floor separation and rescue gates below. |
+| Dprimary, Dnegative, L, DA | Retain [sizing](sizing.md)'s scales, gates and counts, including Dnegative covariance replay and L's standardized ATE bias upper limit below −.25. |
+
+On S at 8,000 under either policy, SW and the broad low cell, require clear
+calibration if at least 3,000 eligible observations remain. Detection passing
+precludes activation through 20,000 draws since even .85 lower confidence requires
+strictly more than .85 observed. Below 3,000 keep sparse-regime limitations explicit.
+Publish all-fit errors even when a stress gate passes. The paired S arms test detection
+and bound behaviour. Claim a residual deficit only to the extent demonstrated by the
+loose arm's own ratios and coverage. No SD or calibration assumption about shipped S
+enters a detection gate.
+
+**Switch gates.** On low require a lower limit ≥ .55 for the joint event
+$.5C\le z<C$, B clear, bound inactive, actual sparse warning and the $C/2$ mutation
+clear. On high require the same limit for $C\le z<2C$, actual clear and the $2C$
+mutation newly sparse. Compute the two mutated decisions independently through
+the final status logic with all other checks intact. Each mutation must fail the
+corresponding **original** low detection or high yield gate on the complete draws.
+The switch mass alone forces that failure and prevents a vacuous code comparison.
+For E also mutate the actual $T$ cutoff by half and double, equivalent to $4C$
+and $C/4$. Require those failures too by nesting. Keep all-flagged and never-flagged
+controls. Pin exact equality and just-inside and just-outside cases in unit tests.
+
+**Floor separation if E wins.** Let $u$ be the minimum raw $c$ across the two
+diagnostic sources and contributing arms. Freeze a split $a$ from the integer values
+20 through 160 maximizing the smaller development frequency of the following events
+across both targets, ties to the smaller integer. Require both observed frequencies
+above .45 in development and both registered lower limits above .30.
+
+- Broad low has $u\ge a$, B clear, inactive and no overriding status.
+- Compact has $u<a$ and is actually E-clear.
+
+Every plain floor at or below $a$ misses the first set, failing .85 detection.
+Every higher one flags the second, failing .75 yield. This comparison covers
+**all** constants on the same two vectors and B, independently of the grid.
+Require also a lower limit ≥ .30 on compact E-clear and F-at-E's-$C$ flagged,
+and calibration on that rescued subset. This last test checks the intervals
+E would retain. Size for its random denominator. Show paired gains versus the
+frozen development comparator too. If F wins, no separation claim about E is needed.
+
+## Sizing and stop rules
+
+Freeze the rule and cells before an independent sizing pilot. Use 9,600 fresh
+complete draws per new or changed gated setting including paired S at 8,000,
+with the same draws for all rules and indicators in a cell. At .70 eligibility
+and dispersion .80 this gives pilot log-ratio SD about .0098. For a rescue gate
+use at least 16,000 pilot draws in the compact cell, giving about .0116 at .30.
+Retain earlier pilots only after proving identical fit, scale, eligibility and
+audit semantics and independence from selection. Otherwise draw fresh blocks.
+Smoke, design review and staging apply even to pilots. Price the full matrix from
+observed timings before dispatch, accounting for paired fits, bypasses, bootstrap
+work, audit refits, disk and backups. No automatic extension.
+
+Replace the old inventory before any forecast. Generate one row per setting, target,
+denominator, event, direction and threshold. Independently test its completeness.
+Apply [sizing](sizing.md)'s pooled and unpooled predictions, at-target, plug-in,
+precision, tail and limiting checks to this full inventory with these changes.
+
+- Each bound policy contributes its own legs. A paired event uses one indicator per
+  independent draw, including conjunctions and switches. Never treat paired policies
+  as independent arms or subtract their marginal rates for a joint event. Pool only
+  the justified independent D/W pairs. Use separate unpooled log centres and measured
+  dispersions for every other ratio in both predictions. Keep .80 as a lower bound,
+  never a substitute for a measured heavy tail. Inspect extremes, skew and stability
+  separately by policy and exit. If the normal projection is inadequate, stop for
+  reviewed sizing with the paired empirical distribution.
+- Invert exact binomial cutoffs separately for each rate and use its own Jeffreys
+  predictive tails. For conditional calibration maximize coverage and ratio misses
+  over every admitted count up to R, using that subset's pilot, dispersion and
+  bootstrap-count charge. Charge yield once. For the rescue gate require at least
+  3,000 observations as well as its lower limit. Include this count requirement
+  in the acceptance set. Keep complete-draw resampling with paired reselection.
+  Charge any possible stress activation as in [sizing](sizing.md) if expanding R.
+- Use the previous target alternatives for unchanged events. For new .99 events
+  use .999, for moderate and upper yield .85 and .90 respectively, low detection
+  .95, switches .75, separation and rescue .50. Check coherence against the
+  joint pilot table. Use nominal coverage and unit ratios at target. The low and
+  high switch events already imply mutation failure. Never charge the same
+  deterministic implication twice.
+- Search a common R for S pairs at 8,000, SW, D, W, moderate and boundary settings
+  in 400 steps through 20,000. Sum marginal miss bounds without independence
+  assumptions. Require each calibration cell ≥ .90, the full calibration family
+  ≥ .95 and the whole study ≥ .90 under **each** binding prediction. Include every
+  new cell, subset, control, bootstrap-count risk and deterministic audit. Report
+  the first qualifying step, all predecessors, 4,400 and the ceiling. At R=12,000
+  with at least .70 clear and .80 dispersion, the nearer log-ratio boundary at
+  target is about 7.75 sampling SDs away before a 2.576 interval allowance.
+  This illustrates feasibility only. With .30 rescued, R=20,000 gives about 6.55.
+  Recompute exact thresholds, empirical spreads, bootstrap order uncertainty
+  and every family bound in design tests. A projected failure, unmeasurable group
+  or failed diagnostic blocks declaration under the existing review rules.
+  Never resize using registered outcomes.
+
+## Implementation and claims
+
+At `fc4b3f216c0` replace the .07 constant and decisions in
+`src/cleverly/estimators/_arm_leverage.py:791–885` only after selection.
+Retain the independent vector audit in `drtmle_sparse_support_readings.py:17–116`,
+passing actual auto versus numeric bounds instead of inferring bounds from L.
+Extend `drtmle_sparse_support_laws.py:31–83,141–186,212–298` for truth, pairs
+and diagnostics. Replace fixed schedules and assumptions in
+`drtmle_sparse_support.py:46–78,172–246`,
+`drtmle_sparse_support_metrics.py:18–84,234–331` and
+`drtmle_sparse_support_predictive.py:25–107,251–354,358–504,525–582`.
+Audit reasons independently of final status and check rule nesting only where
+mathematically required. Pin missing cells, changed bounds, shared seeds, dropped
+exits, wrong subset SDs, omitted legs and every mutation as failures.
+
+Publish actual rate tables beside numerical results. In both reader pages explain
+that a clear check cannot detect bias from conditioning on an estimated index.
+L deliberately tests this failure. Its initial pilot showed about −1.09 SD ATE bias
+with one flag in 400. Reserve undercoverage wording for independent confirmation.
+Describe SW as concentration detection only. A boundary switch demonstrates a
+decision difference. Only the separate interval readings can support a calibration
+or shortfall statement. No nuisance certification, automatic status promotion,
+universal guarantee or claim of a unique optimal cutoff follows.
