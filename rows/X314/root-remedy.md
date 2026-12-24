@@ -147,7 +147,10 @@ describes the endpoint.
   in separate columns. Complement response and propensity on copy two,
   multiply its two weights equally by three and mix columns by the invertible
   matrix with rows (1,2) and (1,-1). Expect (.8,.4,.2,.6). Scale one mixed
-  column by 1e-9. Check both original equations independently. Add duplicate
+  column by 1e-9. Force hybrid to return the original plateau for this
+  regression too. Verify entry into recovery before checking the four
+  probabilities. For the real hybrid check its residual and preserve any
+  already accepted iterate, which may differ in a weak direction. Check both original equations independently. Add duplicate
   and zero columns, sign reversal, zero-weight outliers, a plateau root,
   carry-only contact, an observation ceiling and a tiny free start whose
   solution clips. Include infeasible constant frequency below floor, a joint

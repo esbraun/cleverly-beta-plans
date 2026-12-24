@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 smoke running under the reviewed hold guard on `codex/x316-risks` @ 4332c5dfc772.
+status: G14 paired smoke accepted, full census awaiting review on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Verify tests, both prefixes and cleanup. Preserve failures and measure before any census review. No notebook or registration.
+next: Independently review width-census-draft.md and full execution gates. Keep G51, adaptive work and registration on hold.
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: Verify tests, both prefixes and cleanup. Preserve failures and measure bef
 - 2026-12-24: Independent plan review permits G14. Resolve all findings before their gates and request independent review before library merge. Brief 0ba4d7535a59 and repeat dda4699ebe21 replace the earlier operator pin with this handoff merge to use the current launcher. Use only a private settings copy limiting spend to USD 50. No G51 run. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Smoke c launched from f8ac60a9fa6d after a fresh USD 50 preview with USD 20.11 left afterward. One Spot worker, two hours maximum. Infrastructure #1312 goes first on tests/docs_map.py. Plan revision work on codex/x316-revision from f8ac60a9fa6d. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Plan rev 3 on codex/x316-revision @ 08a5a8c4146f addresses the six independent findings. Repeat review pending. G51 remains held. The already assigned G14 audit on codex/x316-risks @ 4332c5dfc772 retains its design and decision boundary.
+- 2026-12-24: Smoke evidence 6719a962452d independently checked at 1681582cf73a. Both IDs lost support at visit 3, no other label changes. VM removed after 0.21 hours. Readout 0e6d36660963 and census brief 1586ad9674a0 await full run clearance. Library `codex/x316-risks` @ 4332c5dfc772.
