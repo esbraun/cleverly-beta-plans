@@ -1,0 +1,150 @@
+{
+  "build": 0.10058339800002614,
+  "calls": {
+    "calls": 240,
+    "fit_calls": 120,
+    "fit_rows": 720000,
+    "fit_seconds": 0.4192783729998837,
+    "learner_seconds_sum": 0.44460396200008745,
+    "learner_seconds_union": 0.44460368156433105,
+    "predict_calls": 0,
+    "predict_proba_calls": 120,
+    "predict_proba_rows": 120000,
+    "predict_proba_seconds": 0.025325589000203763,
+    "predict_rows": 0,
+    "predict_seconds": 0
+  },
+  "cold": {
+    "curve": 0.06788670100002037,
+    "fit": 1.1980816739999796,
+    "interval": 0.2922329629999467,
+    "ratio": 0.23129249450486694,
+    "remainder": 1.083308638950541,
+    "report": 0.6949943879999978,
+    "test": 0.27710729900002207,
+    "union": 0.11477303504943848
+  },
+  "controls": [
+    {
+      "identical": true,
+      "intercepts": [
+        0
+      ],
+      "reads": 72,
+      "scans": 72,
+      "seconds": 0.2660144679999803
+    },
+    {
+      "identical": true,
+      "intercepts": [
+        0
+      ],
+      "reads": 72,
+      "scans": 1,
+      "seconds": 0.01073167800001329
+    }
+  ],
+  "direction_review_indices": [],
+  "identity": {
+    "arm": "baseline",
+    "cpu_model": "AMD EPYC 9B14",
+    "cpus": 8,
+    "driver": "ad33092444ef39734b8ea41fd9966f74d04eee0a3e811ed34db668ce02cd7076",
+    "launcher": "e903c1049682314aa7c8a13b2f6f3a7e518f4ea777c68af66c9ec7acb5dd99c9",
+    "lock": "c1227e79523fea90cb7774f9137988d476041c6c4f3bb8fd41f8b600d98fdc7e",
+    "machine": "x86_64",
+    "packages": "2cb8b1d9396b0864d94a568ef1a8d8e38ec0323dc1045ea4f200a91585db78a6",
+    "pins": {
+      "baseline": "8eb4dc1501c890fbe451b5a0058a5f97610a2f55",
+      "candidate": "06d43aef940e3849b3884a244cffce6063e628d6",
+      "plans": "89922917fd9355643dcced7068bb7f08f9071b6d"
+    },
+    "python": "3.13.18",
+    "sources": "93e3a8619a26efa6c58e55746d1ff9e9797e9b94f3b8574ce229cf398596b0e0",
+    "stage": "identity",
+    "task": "linear70n10warm",
+    "threads": {
+      "BLIS_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "POLARS_MAX_THREADS": 1
+    },
+    "versions": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "psutil": "7.2.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    }
+  },
+  "max_self_rss_kib": 415008,
+  "medians": {
+    "curve": 0.0667859240000439,
+    "fit": 1.120762204000016,
+    "interval": 0.00524536799997577,
+    "ratio": 0.23217540444464727,
+    "remainder": 1.0130299080100258,
+    "report": 0.3688341420000256,
+    "test": 0.260213417999978,
+    "union": 0.10780525207519531
+  },
+  "plan": 0.07856786899998269,
+  "planned_fits": 30,
+  "post_calls": 0,
+  "process_peak": {
+    "available": 32499449856,
+    "children": 0,
+    "max_process_vms": 2284417024,
+    "pss": 422576128,
+    "rss": 424968192,
+    "shm": 0,
+    "threads": 6
+  },
+  "ratio_of_medians": 0.23217540444464727,
+  "reuse_below_fit": true,
+  "sensitivity": 0.20017749166011453,
+  "wald": {
+    "df": 70,
+    "p_value": 0.014654277430969538,
+    "reference_df": null,
+    "residual_margin": 0.0,
+    "scale": "difference",
+    "statistic": 98.2339889957863,
+    "terms_sha256": "4338878b4225b7b1213faf357bf2eb0e7d74fe676d61f2b41499d0e4645e2b17"
+  },
+  "warm": [
+    {
+      "curve": 0.06903165500000341,
+      "fit": 1.1544515489999867,
+      "interval": 0.005336448000036853,
+      "ratio": 0.24846745560561087,
+      "remainder": 1.0401584505502797,
+      "report": 0.4012776179999946,
+      "test": 0.2868436389999829,
+      "union": 0.11429309844970703
+    },
+    {
+      "curve": 0.06669768199998316,
+      "fit": 1.1205347030000326,
+      "interval": 0.00524536799997577,
+      "ratio": 0.23154246834602848,
+      "remainder": 1.0127294509248372,
+      "report": 0.36459515100000317,
+      "test": 0.2594513710000115,
+      "union": 0.10780525207519531
+    },
+    {
+      "curve": 0.0667859240000439,
+      "fit": 1.120762204000016,
+      "interval": 0.005233519000000797,
+      "ratio": 0.23217540444464727,
+      "remainder": 1.0130299080100258,
+      "report": 0.3688341420000256,
+      "test": 0.260213417999978,
+      "union": 0.10773229598999023
+    }
+  ],
+  "warnings": 0
+}
