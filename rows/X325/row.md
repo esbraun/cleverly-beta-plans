@@ -2,9 +2,9 @@
 order: 170.5
 priority: S3
 title: [Read the fold-wise clustered variance and the known-score mass in two fold-evaluated paths](scope.md)
-status: Plan rev 1 ready for independent review on library b8da26d12e79.
+status: Plan rev 2 ready for repeat review after resolving the stopping-margin blocker.
 owner: Codex X325
-next: Review plan rev 1 against the two witnesses and the registered studies before implementing.
+next: Independently review the change since rev 1 and its remediation table before implementation.
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: Review plan rev 1 against the two witnesses and the registered studies bef
 - 2026-12-24: X325 (fold variance and known ATT mass at b8da26d12e79) may overlap X321 (`claude/project-thread-h6frex` @ 856bc1a3cd1) on omitted_variable.py and inference docs. First ready lands first within existing dependencies. X325 takes earlier merges and checks the affected routes before PR. No hold requested.
 - 2026-12-24: Reproductions on `codex/x325-plan` @ f610b0208e51 show both mass errors and mismatched limits for rows and clusters. See [numbers](reproduction.md).
 - 2026-12-24: Plan rev 1 on `codex/x325-plan` @ 494d6b2954d0 specifies the fold variance and declared mass checks.
+- 2026-12-24: Plan review `codex/x325-plan-review` @ c3099f1bc7a3 found repeated stopping margins differ. Rev 2 @ f24f131697b6 keeps point bounds but withholds those limits at every strength.
