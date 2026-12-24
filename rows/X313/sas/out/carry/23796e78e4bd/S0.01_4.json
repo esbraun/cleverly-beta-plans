@@ -1,0 +1,39 @@
+{
+ "cell": "S0.01_4",
+ "replicates": 23,
+ "under_count_floor": 3,
+ "fields": 36,
+ "max_diff": 0.0,
+ "worst_field": "psi",
+ "provenance": {
+  "study": "sparse-arm-support",
+  "head": "23796e78e4bdb5a15ba68644e7d2302bca80bcae",
+  "dirty": false,
+  "cleverly": "0.2.12",
+  "cleverly_path": "/home/user/cleverly-tmle/src/cleverly/__init__.py",
+  "python": "3.13.14",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "pins": {
+   "ARM_LEVERAGE_ALLOWANCE": 0.0,
+   "ARM_SUPPORT_FLOOR": 20.0,
+   "ARM_SUPPORT_FLOOR_IN_SAMPLE": 160.0,
+   "ATT_ARM_FLOOR": 24.0,
+   "ARM_LEVERAGE_COUNT_FLOOR": 2.0,
+   "ARM_LEVERAGE_EXACT": true
+  }
+ },
+ "units_runtime": {
+  "python": "3.13.18",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+ },
+ "runtime_differs": [
+  "python"
+ ],
+ "pass": true
+}
