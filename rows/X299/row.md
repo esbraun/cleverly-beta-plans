@@ -2,9 +2,9 @@
 order: 282
 priority: S2
 title: [Scan intercepts once per Wald test](scope.md)
-status: S2 EFA-116 library #1305 merged, waiting on main CI
+status: S2 EFA-116 library #1305 merged, main CI green
 owner: Codex X299
-next: Verify main run 51519313998 and close X299.
+next: Archive the verified fix.
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: Verify main run 51519313998 and close X299.
 - 2026-12-23 [Matched receipts](results.md) at `codex/x299-results-ckpt` @ aedd5fb45f13 passed [review](evidence-review.md). Candidate `codex/x299-wald` @ 06d43aef940 passed 165 tests, mypy, docs and docs impact. VM and disk gone after 14.1 minutes, estimated USD 0.031.
 - 2026-12-23 Opened library #1305 on `codex/x299-wald` @ 06d43aef940. Docs impact passed with the results-assessment waiver. Reviewed overlapping work and clean trial merges before opening.
 - 2026-12-23 Library #1305 merged as 4c0ee9248313 from `codex/x299-wald` @ 06d43aef940. All three PR workflows passed. Both changed files match the reviewed head on main. [Main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/51519313998) pending.
+- 2026-12-23 Main CI 51519313998 passed on merge 4c0ee9248313. Matched Wald results were identical. No study or comparator is pending.
