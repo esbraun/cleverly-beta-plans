@@ -78,3 +78,19 @@ the CPU projection. Preserve S6 registration 20271308 and its run_sample
 stream 20271306. First verify both complete point ladders, with original
 failure and success counts. Verify shortcut eligibility again on resume
 from the paired checks. Keep actual shortcut mode and all attempted results.
+
+## Remaining readers
+
+Use variable for variable_importance with its five in-sample joint
+families, 200 paired keys per stream, full adjustment and all 37 gated
+properties. Use sparse for sparse_arm_support with the four registered
+streams of 240 pairs and six separate fixed witnesses. Retain the 14
+coverage gates, reporting-only ratios and existing X313 ownership. Honor
+the registered A3 total of 8,800. Preserve the reviewed historical mismatch
+exception, checking the current registration and all thresholds before
+launch. No sparse wait or stop grants authority to change X313.
+
+Review pin 33ff757d423 includes the full 20-registration adapter set,
+runtime, fixed tests and twelve tier entries. It precedes any response to
+implementation review. Test registration check passed. The VM must validate
+the actual measured paths. No historical replay or study launch here.
