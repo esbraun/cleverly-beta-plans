@@ -66,7 +66,8 @@ A third fresh review at `7d484b44515` found no blocker; its ten findings (disclo
 | --- | --- |
 | `clustered-unequal-cvtmle` | all green. The covariate pair reads an SE ratio of 1.019 (1.048 before); its owner and its support limit are gone |
 | `few-cluster-fold-variance` | every cell passes from 4 training clusters and every control works. Three positive cells at 2 training clusters are red, as in the first registered run. One reads a short variance (`cluster_covariate__v2_j4`, estimated propensity), which the declared route calls a defect suspect: diagnosed as the error of a propensity fitted on 2 clusters (ratio 1.00 with the propensity known on the same draws), owner `X313-fitted-propensity-floor` |
+| `clustered-few-cluster-tmle` (`ltmle_few_cluster`, laptop) | 78 of 78 green. The one red control is gone (paired upper endpoint 1.12, 1.25 before). Reported intervals cover 0.939 to 0.957 |
 
 **Main** was merged at `7d484b44515` (after #1303).
 
-**Next step.** Take in the reruns of 5.3 as they land: `clustered_site_composition` and `few_cluster_floor_stacked` (R1), `few_cluster_floor_tmle` (R2), `few_cluster_arm_means` (R3), `ltmle_few_cluster` (laptop). `few_cluster_point_estimands` has its own later PR. Then the docs-impact pass, `nox -s docs`, the implementation review and the PR.
+**Next step.** Take in the reruns of 5.3 as they land: `clustered_site_composition` and `few_cluster_floor_stacked` (R1), `few_cluster_floor_tmle` (R2), `few_cluster_arm_means` (R3). `few_cluster_point_estimands` has its own later PR. Then the docs-impact pass, `nox -s docs`, the implementation review and the PR.
