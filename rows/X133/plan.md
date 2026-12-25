@@ -1,6 +1,6 @@
 # X133 plan: falsification test of the product-rate condition
 
-Rev 6, 2026-12-25
+Rev 7, 2026-12-25
 
 Code anchors are cleverly-tmle `eccc61e2`. Scope: `rows/X133/scope.md`. Pilots: `rows/X133/pilot.py` (statistic, level, power) and `rows/X133/pilot_dictionary.py` (the default
 dictionary); their tables are in 2a.
@@ -128,7 +128,7 @@ inequality. **This settles gate 2's third question.**
 at `O(n k²)` cost with no random draws. The plug-in variance over-rejects (one-sided rate up to 0.058 at nominal 0.025
 in the pilot). Subtracting the jackknife's known excess for the degenerate part held on ordinary inputs but gave
 0.059 on rare treatment with `k` large (2a.3). With the support checks of 2.5 the
-raw jackknife is below nominal on every ordinary input tried; its worst fold tail at the limit of the checks is 2.2 times nominal (2a.3). It is consistent when the linear part dominates. It doubles the second-order degenerate part and about triples
+raw jackknife is below nominal on every ordinary input tried; its fold tail where the checks let a rejection through is up to 3 times nominal (2a.3). It is consistent when the linear part dominates. It doubles the second-order degenerate part and about triples
 the third-order one, which is of lower order, so its asymptotic error is on the conservative side.
 
 **Normality at the boundary.** LMR need `k → ∞`. For a fixed `k` the boundary is still safe: there
@@ -176,8 +176,9 @@ projected nuisance error is an average of the other fold's noise and the two sta
 keeps its level at every law and finite `n`. What guards the finite sample is the support checks of 2.5. Two things are kept apart:
 
 - *The general guarantee* is the union bound. It holds for any dependence between folds, and it inherits each fold's own error. That error is not bounded at a finite `n`: when a few rows carry the outcome noise, one fold's tail
-  reached 0.43 (2a.3), and only the final check keeps such a fold from deciding.
-- *The measured rate* of the combined rule at the boundary was at most 0.0042 on the laws of 2a.3, including one whose learners react to the other fold. It is a description of those laws, not a bound: each earlier draft of the
+  reached 0.48 (2a.3), and only the final check keeps such a fold from deciding.
+- *The measured rate* of the combined rule at the boundary was at most 0.0057 on the laws of 2a.3 whose noise the sample shows, including one whose learners react to the other fold. It is a description of those laws, not a bound. A law whose extreme values the sample
+  misses reached 0.29 (2a.3), and no check on the data can see that. Also, each earlier draft of the
   checks passed its own search and failed on a law outside it, and without the final check rates up to 0.42 occur. A constructed learner can come closer
   to the bound: when a fold's `ŝ_v` shrinks exactly when the other fold errs, idealised normal folds give 0.023 (review 3, finding 2).
 
@@ -219,12 +220,11 @@ fit: a rejection on a second, two-fold fit says nothing about the ten-fold inter
      The covariate that drives treatment therefore goes last.
   5. *Final check, asked only when the rule would reject.* Steps 1 to 4 look at one column at a time, but the noise of `T` rests on two combinations of columns: to first order it is the mean of
      `u_i·z_i'Σ̂⁻¹E[z c]` and of `c_i·z_i'Σ̂⁻¹E[z x]`, `u` the outcome residual. A level left out of a dummy coding, which is the library's default, is such a combination. So, for each fold, estimate both expectations on the fold's
-     rows, form the two sums over **all** rows and the arms with their signs, and take `3·(Σ v²)²/Σ v⁴·n_v/n` for the terms `v` of each. `u` is the residual of `Y` in a fit on the fold's columns and the out-of-fold `b̂`. To each sum add
-     per arm one *unseen* term, three times the arm's largest squared residual at a typical value of the combination (`Σf⁴/Σf²`), three being the number of events that none seen is compatible with; without it a region where no event happened
-     would look noise-free. If either count is below `r_n/2` in any fold, the rejection is **blocked**: `passed` is `None` and the report says that the threshold was passed, but that a few rows carry the result. It is the direct check
+     rows, form the two sums over **all** rows and the arms with their signs, and take `3·(Σ v²)²/Σ v⁴·n_v/n` for the terms `v` of each. `u` is the residual of `Y` in a fit on the fold's columns and the out-of-fold `b̂`. To each sum add per arm
+     three *unseen* events, since none seen is compatible with three expected. Each has the arm's largest `u²` (for the second sum the largest `c²` over all rows) times a typical squared value of the combination, `Σf⁴/Σf²` over the same rows. In
+     the first sum, when `Y` has only two values in the arm, the three enter as one term of three times the size, which is stricter and costs nothing there (2a.1). Without unseen events a region where no event happened would look noise-free. If either count is below `r_n/2` in any fold, the rejection is **blocked**: `passed` is `None` and the report says that the threshold was passed, but that a few rows carry the result. It is the direct check
      that the terms behind the normal limit are many. It reads evaluation rows, so it may only block; it changes no column and no number, and a fit below the threshold never meets it.
-  An ordinary five-covariate design at `n = 5,000` keeps 20.3 of 21 columns with two folds and all 6 with ten. Where the rule drops a column, the test loses power in that direction. An outcome whose skewed noise covariates
-  explain linearly is often refused at step 1: with lognormal noise of log SD 1 (skewness 6), 70% of fits at 5,000 rows.
+  An ordinary five-covariate design at `n = 5,000` keeps 20.3 of 21 columns with two folds and all 6 with ten. Where the rule drops a column, the test loses power in that direction. An outcome with a signal linear in the covariates and skewed noise behind it is often refused at step 1: with lognormal noise of log SD 1 (skewness 6), 70% of fits at 5,000 rows.
 - **User dictionary.** `basis=` takes a `cleverly.bases` basis that `check_basis` accepts (`bases.py:1633`). `ValueError` when
   `k log k > m`, when a column misses either count of step 1, or when the leverage exceeds 0.07, in any fold; the text names the arm, the fold, the
   column and the number. Step 5 applies as well. A basis over the budget but inside these limits runs, and the reading says so.
@@ -240,7 +240,28 @@ Gate 1: `python pilot.py power 0 20`, ATE, five covariates, 95% TMLE intervals, 
 50,000). "Threshold" is the mean of `δ + z Σ w ŝ/SE` at `δ = 0.75`, in SEs: the bias the test needs to see. "Independent"
 is the rejected quadrature rule at `δ = 0.75`, the nearest thing to a version that need not pay for dependence.
 The dictionaries here are fixed. With the shipped default (`python pilot_dictionary.py power`, `δ = 0.75`) the two-fold rates are
-0.09 (ridge 0.02), 1 (ridge 0.05), 0.69 and 1 (kNN), 1 (ridge 0.011 at 50,000), 0 (correct), and ten folds give 0.99 on ridge 0.1. No rejection is blocked.
+0.09 (ridge 0.02), 1 (ridge 0.05), 0.69 and 1 (kNN), 1 (ridge 0.011 at 50,000), 0 (correct), and ten folds give 0.99 on ridge 0.1. No rejection is blocked here.
+
+**What step 5 costs on ordinary designs** (`python pilot_dictionary.py designs`, 200 draws each, `δ = 0.75`, the same covariates and a real violation, 5,000 rows and two folds unless stated):
+
+| outcome | treated | n | folds | learner | rejects | blocked |
+| --- | --- | --- | --- | --- | --- | --- |
+| normal noise | 25% | 5,000 | 5 | ridge 0.05 | 0.20 | 0.00 |
+| normal noise | 25% | 2,500 | 2 | ridge 0.05 | 0.49 | 0.00 |
+| normal noise | 14% | 5,000 | 2 | ridge 0.05 | 0.79 | 0.00 |
+| normal noise, arm mean | half | 5,000 | 10 | ridge 0.1 | 0.01 | 0.00 |
+| gamma, shape 4 | half | 5,000 | 2 | ridge 0.05 | 0.94 | 0.03 |
+| gamma, shape 2 | half | 5,000 | 2 | ridge 0.05 | 0.78 | 0.03 |
+| gamma, shape 1 | half | 5,000 | 2 | ridge 0.05 | 0.12 | 0.01 |
+| lognormal noise, log SD 0.5 | half | 5,000 | 2 | ridge 0.05 | 0.99 | 0.01 |
+| lognormal noise, log SD 0.7 | half | 5,000 | 2 | ridge 0.05 | 0.78 | 0.01 |
+| half zeros, else lognormal, log SD 0.7 | half | 5,000 | 2 | ridge 0.05 | 0.10 | 0.01 |
+| binary, base logit -1.5 | half | 5,000 | 2 | ridge 0.1 | 1.00 | 0.00 |
+| binary, base logit -2.5 | half | 5,000 | 2 | ridge 0.1 | 0.46 | 0.00 |
+| binary, base logit -1.5 | 25% | 5,000 | 5 | ridge 0.1 | 0.00 | 0.00 |
+
+The largest share blocked is 0.03 of the draws. Strong skewness costs power mainly at step 1 and through a wider threshold.
+
 
 | nuisances | n | folds | k | TMLE bias/SE | coverage | CS/SE | threshold | reject δ = 0.5 | 0.75 | 1 | independent |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -313,7 +334,7 @@ proportional and inside the dictionary's span, so LMR's inequality is an equalit
 Nominal at `0.025/K` is 0.0125 for two folds and 0.0025 for ten. These cells fix the dictionary. The row with 144 rows and
 `k = 7` is one column over the default budget.
 
-`python pilot_dictionary.py 0.07 0 85`: the shipped default dictionary at the same boundary, both signs counted. "No check" is `L = 0`. A refusal, or a blocked rejection, counts as no rejection. The boundary
+`python pilot_dictionary.py 0.07 0 88`: the shipped default dictionary at the same boundary, both signs counted. "No check" is `L = 0`. A refusal, or a blocked rejection, counts as no rejection. The boundary
 is placed at the population SE of the perturbed fit, as in the study; the fit's own SE varies around it. In the
 level rows a binary covariate has one rare level, the errors sit in it, and its outcome noise is 0.05 (0.3 at the limit) against 1 elsewhere. In the outcome rows the errors sit in a level that 75% of rows hold, and
 the outcome there is rare or lognormal. "At the limit" is just inside step 1; the numbers after "error" are the propensity error on the `1/g` scale.
@@ -331,8 +352,8 @@ the outcome there is rare or lognormal. "At the limit" is just inside step 1; th
 | outcome: 43 events, error 1, 2, 8 | 5,000 | 2 | | 0.0205, **0.0275**, 0.0213 | 2 | 0.0007, 0.0008, 0.0010 |
 | outcome: 59 events, error 1, 2, 8 | 50,000 | 2 | | 0.0130, 0.0160, 0.0190 | 1.5 | 0.0005, 0.0005, 0.0010 |
 | outcome: 77 events, error 1, 2, 8 | 50,000 | 2 | | 0.0190, 0.0185, 0.0240 | 2 | 0, 0.0010, 0.0020 |
-| outcome: lognormal, log SD 0.5, 1, 2.5, error 8 | 5,000 | 2 | –, 0.0270, **0.4267** | 0.0153, 0.0170, 0.0152 | 2, 1.4, 1 | 0.0013, 0.0022, 0.0002 |
-| the same | 50,000 | 2 | | 0.0125, 0.0215, 0.0165 | 2, 1.9, 1 | 0.0005, 0, 0.0010 |
+| outcome: lognormal, log SD 0.5, 1, 2.5, error 8 | 5,000 | 2 | –, 0.0270, **0.4267** | 0.0153, 0.0170, 0.0152 | 2, 1.4, 1 | 0.0013, 0.0032, 0.0002 |
+| the same | 50,000 | 2 | | 0.0125, 0.0215, 0.0165 | 2, 1.9, 1 | 0.0005, 0.0005, 0.0010 |
 | errors in the first half, or eighth, of a covariate's range | 5,000; 50,000 | 2 | | 0.0013; 0.0037 | 2; 11 | 0 |
 | poor overlap, `g` from 0.5 to 0.007 | 5,000 | 2 | 0.004; `ŝ` unbounded | 0.0092 | 2 | 0 |
 | moderate overlap, `g` from 0.5 to 0.05 | 5,000 | 2 | 0.004; `ŝ/SE` 4.9 | 0.0033 | 2 | 0 |
@@ -353,14 +374,14 @@ Half treated, two folds. "Without" is the rule without the outcome checks that a
 | cost, linear | 5,000 | 2.5, 0.5 | 2 | **0.0765** to 0.19 | 0 | 1 |
 | cost, linear | 5,000 | 2.5, 0.07 | 8 | **0.0569** | 0 | 1 |
 | cost, linear | 5,000 | 2, 0.5 | 2 | 0.0433 | 0 | 1 |
-| cost, linear | 5,000 | 1, 0.5; 0.7, 0.5 | 2 | | 0.0015; 0.0010 | 0.70; 0.09 |
+| cost, linear | 5,000 | 1, 0.5; 0.7, 0.5 | 2 | | 0.0020; 0.0013 | 0.70; 0.09 |
 | cost, linear | 50,000 | 2.5, 0.3; 1, 0.3 | 2 | 0.0392; | 0; 0 | 1; 0.11 |
 | prevalent, linear | 5,000 | rate 0.0015 | 8; 2 | **0.1175**; 0.0288 | 0; 0 | 1; 1 |
 | prevalent, linear | 5,000 | rate 0.04 | 8 | | 0.0022 | 0.01 |
 | prevalent, linear | 50,000 | rate 0.00015; 0.006 | 8 | 0.0317; | 0; 0 | 1; 0.12 |
 | cost, curved | 5,000 | 2.5, 0.5 | 2 | **0.4238** | 0 | 0.55 |
 | cost, curved | 5,000 | 2.5, 0.07 | 8 | **0.1802** | 0 | 0.18 |
-| cost, curved | 5,000 | 2, 0.5; 1.5, 0.5; 1, 0.5 | 2 | **0.1110**; 0.0223; 0.0033 | 0; 0.0007; 0.0018 | 0.32; 0.18; 0.02 |
+| cost, curved | 5,000 | 2, 0.5; 1.5, 0.5; 1, 0.5 | 2 | **0.1110**; 0.0223; 0.0033 | 0.0007; **0.0057**; 0.0027 | 0.32; 0.18; 0.02 |
 | cost, curved | 50,000 | 2.5, 0.3 | 2 | **0.140** | 0 | 0.22 |
 | prevalent, curved | 5,000 | rate 0.0015; 0.006; 0.012; 0.02 | 8 | **0.1163**; 0.0167; 0.0087; 0.0050 | 0 | 0.12; 0.02; 0.01; 0.005 |
 | prevalent, curved | 50,000 | rate 0.00015 | 8 | **0.113** | 0 | 0.11 |
@@ -381,16 +402,21 @@ normal noise of SD 1. No column shows that level, so step 1 passes. Half treated
 | log SD 2.5, SD 1, three continuous covariates | 60% | 1 | 0.426 | **0.425** | 0 |
 | log SD 2.5, SD 1, 50,000 rows | 50% | 2 | 0.238 | **0.238** | 0 |
 | log SD 2.5, SD 0.15 | 50% | 8 | 0.343 | **0.240** | 0 |
-| log SD 2, SD 1; 1.5, SD 0.5; 1, SD 1 | 50%; 60%; 60% | 2 | 0.144; 0.061; 0.020 | **0.139**; 0.023; 0.006 | 0; 0; 0.0017 |
+| log SD 2, SD 1; 1.5, SD 0.5; 1, SD 1 | 50%; 60%; 60% | 2 | 0.144; 0.061; 0.020 | **0.139**; 0.023; 0.006 | 0; 0.0013; 0.0040 |
 
 **The laws of review 3** (`python pilot_dictionary.py reviewed`; a well-populated level with rare or lognormal noise). 45 events per fold and arm at 5,000: 0.0022 (arm mean), 0.0018 (ATE). 80 events at 50,000, ATE: 0.0010.
 Lognormal with log SD 2.5: 0.0015 (arm mean), 0.0005 (ATE). Before rev 4 these laws with few events gave 0.08 to 0.12.
 
-**Hardest inputs under the shipped rule:** by the combined rate, a level left out of the coding with 43 events per fold and arm, 0.0042. By one fold's tail alone, up to 0.43 where noise is very skewed, which step 5 then blocks; among laws it lets through, up to 3 times nominal (20 events, 0.037). L5 to L8 gate the
-combined rule.
+**Hardest inputs whose noise the sample shows:** by the combined rate, the curved cost law with log SD 1.5, 0.0057, then a level left out of the coding with 43 events per fold and arm, 0.0042. By one fold's tail alone, up to 0.48 where noise is very skewed, which step 5 then blocks; among laws it
+lets through, up to 3 times nominal (20 events, 0.037). L5 to L8 gate the combined rule.
 
-**What the checks do not promise.** The limit is a rule of thumb set by this search: ordinary designs count 170 or more, the failing laws mostly 25 or less, and step 5 asks for 50. Skewed noise whose large values have not occurred in the sample cannot
-be seen by any check. The docs say that the level is asymptotic, that rare or skewed outcomes are the hard case, and that a blocked rejection is no evidence either way.
+**What no check can see** (review 6, finding 2). The hardest input overall. The errors sit in a level that half the rows hold. Its noise is normal with SD 0.4, but one row in 1,250 there carries a value `M` above the rest: about one treated row in the
+whole sample. In 0.37 of samples none occurs, and the residuals then look normal. With `M` = 25, 30 and 35, propensity error 8, 5,000 rows and two folds, the shipped rule rejects at rates of 0.11, 0.20 and 0.29 at the boundary. In all those draws the null is
+false by the *reported* SE, which is also too small. With `CS` lowered to 0.22 to 0.26 population SEs, so that the null holds by both SEs, the rates are 0.07, 0.11 and 0.16 for `M` of 35, 40 and 45. The interval with the true nuisances covers 0.914 to
+0.948. At a fixed law the value occurs ever more often as `n` grows, so the asymptotic level stands. The docs give this law and its rates, say that the level is asymptotic, that rare or skewed outcomes are the hard case, and that a blocked rejection
+is no evidence either way.
+
+The limit of step 5 is a rule of thumb set by this search: with the shipped unseen events, ordinary designs block at most 0.03 of draws and the failing laws nearly all.
 
 Rejected on the way: the plug-in variance (0.058 at 0.025) and the
 excess-corrected jackknife (0.059 on "rare, `k` four times the budget"), and a dictionary with a rank check but no support check (first two rows above).
@@ -398,8 +424,8 @@ excess-corrected jackknife (0.059 on "rare, `k` four times the budget"), and a d
 ### 4. What ends the row?
 
 - The combination proof in 2.4 or the TMLE argument in 2.2 is wrong and has no repair that keeps an assumption-lean claim.
-- A reviewer shows a law inside the null, with overlap and `k` within the default budget, where the combined rule rejects more than `alpha`, and no
-  change of variance or budget repairs it.
+- A reviewer shows a fixed law inside the null, with overlap and `k` within the default budget, where the rate stays above `alpha` as `n` grows, or a finite-sample one whose noise the sample shows, and no change of variance, checks or budget
+  repairs it. The law under "What no check can see" does not end the row: every test of this form has such laws, and the docs disclose it.
 - Eric judges a test that needs two folds and about `n = 5,000` not worth its place (question 9.1).
 
 ## 3. Code
@@ -408,7 +434,7 @@ excess-corrected jackknife (0.059 on "rare, `k` four times the budget"), and a d
 | --- | --- |
 | `src/cleverly/validation/_product_rate.py` (new) | `product_rate_test(result, estimand=None, *, delta, alpha=0.05, basis=None) -> ProductRateTest`; `_third_order(Z, arms)` (the closed form of `pilot.py`, with `solve` on a Cholesky factor); `_default_dictionary`, `_effective_rows`, `_leverage`, `_critical(alpha, K)`; the frozen result class |
 | `src/cleverly/validation/_product_rate_refusals.py` (new) | `product_rate_refusal(result, what, estimand=None)` answers for the call and the capability row, as `_learner_refusals.py:100` does; `family_refusal` for the static rows |
-| `src/cleverly/assessment.py` | `_product_rate_rows()` beside `_learners_rows` (:1279), one row per family, `execution="summarize"`, `cost="cheap"`, deterministic, `requires_arguments=("delta",)` (:1330), so `run_all` and `assess` run it only when given `delta`; the point row resolved for the fit where `learners` is (:1640) and passed through the effect-curve resolver (:1496); `DiagnosticsFacade.product_rate` beside `learners` (:4815); `_routed_callable` (:3754); `_product_rate_item` (:5684, :6255): `WARNING` on a rejection, `COMPLETED` otherwise |
+| `src/cleverly/assessment.py` | `_product_rate_rows()` beside `_learners_rows` (:1279), one row per family, `execution="summarize"`, `cost="cheap"`, deterministic, `requires_arguments=("delta",)` (:1330), so `run_all` and `assess` run it only when given `delta`; the point row resolved for the fit where `learners` is (:1640) and passed through the effect-curve resolver (:1496); `DiagnosticsFacade.product_rate` beside `learners` (:4815); `_routed_callable` (:3754); `_product_rate_item` (:5684, :6255): `WARNING` on a rejection and on a blocked one, whose text says "blocked", `COMPLETED` otherwise |
 | `src/cleverly/_exposure_ranking_assessment.py` | the per-candidate composer method, as `learners` (:853) |
 | `src/cleverly/validation/__init__.py`, `_summary/_learners.py`, `_summary/vocabulary.py` | exports, summary, words |
 
@@ -444,7 +470,7 @@ evidence for or against the interval." With `K > 2` the second text adds "An ana
 | W7 | a retarget with a tighter bound changes `p̂` | recorded bounds ignored |
 | W8 | save, load, same numbers, with no estimator call | a refit |
 | W9 | an arm absent from a fold; a duplicated and a constant covariate; two full one-hot encodings, or a copy of a covariate, beside five continuous covariates, which must all stay as splines when the budget allows; 40 covariates with the treatment driven by the last, which must be kept; an outcome constant at 0 and at 0.3, and a level without an event, whose rounding residuals must not count; 95 and 110 rows per arm and fold, refused and run | singular solve, silent NaN |
-| W13 | the 2% level and the poor-overlap laws of 2a.3 on fixed seeds: the level's column is dropped, `k` falls, `ŝ/SE` is finite and below 5; with either check switched off a case fails. Levels at 0.95 and 1.05 times `r_n` rows are dropped and kept. A user basis with the 2% column raises. A rare binary and a lognormal outcome (log SD 2.5) in a well-populated level drop that column; on the intercept they refuse. The linear cost law refuses at step 1 and runs if `u` is `Y` minus its mean; the curved cost law and the rare left-out level reject without step 5 and are blocked with it, on a seed where they pass the threshold; the same with no event in the level at all, which fails without the unseen term; the ridge fits of 2a.1 stay rejected; step 5 changes no number. More covariates than training rows still runs | the support checks, their scaling by the fold size, its reading of untreated rows |
+| W13 | the 2% level and the poor-overlap laws of 2a.3 on fixed seeds: the level's column is dropped, `k` falls, `ŝ/SE` is finite and below 5; with either check switched off a case fails. Levels at 0.95 and 1.05 times `r_n` rows are dropped and kept. A user basis with the 2% column raises. A rare binary and a lognormal outcome (log SD 2.5) in a well-populated level drop that column; on the intercept they refuse. The linear cost law refuses at step 1 and runs if `u` is `Y` minus its mean; the curved cost law and the rare left-out level reject without step 5 and are blocked with it, on a seed where they pass the threshold; the same with no event in the level at all, which fails without the unseen events; a continuous outcome with 25% treated and one with gamma noise stay rejected, and are blocked if the three events enter as one; the ridge fits of 2a.1 stay rejected; step 5 changes no number. More covariates than training rows still runs | the support checks, their scaling by the fold size, its reading of untreated rows |
 | W14 | the centring bound: `Σ̂` with eigenvalue ratio below 0.41 gives `|E[T]| > CS`, above it does not, on W2's exact law | the condition in 2.4 |
 | W10 | `_critical`: `z_{α/(2K)}` for `K = 2, 10`; the decision at a hand-made `T` just above and below | a missing `K` or a one-sided α |
 | W11 | outcome in units 1,000 times larger: same `ratio`, `projected_bias` 1,000 times larger | the outcome scale |
@@ -481,7 +507,7 @@ that no pilot draw raises, and a raise in the run counts as a failed draw on the
 propensity error 2 on the `1/g` scale and outcome noise 0.3 in it, against 1 elsewhere.
 
 **Rare-outcome law.** 2a.3's outcome rows: 75% of rows in one level with a binary outcome at 1.3 times the event limit (43 per fold and arm at 5,000, 77 at 50,000), half treated, propensity error 2 at 5,000 and 8 at 50,000.
-L7 has two events per fold and arm and propensity error 8, in the first level of a three-level **categorical** column, so that the library's own coding leaves it out;
+L7 has one event per fold and arm and propensity error 8, in the first level of a three-level **categorical** column, so that the library's own coding leaves it out;
 the other two levels share the remaining rows.
 
 **Skewed-noise law (L8).** Declared `q_bounds = (−5,000, 5,000)`, because the noise has a long tail; the design test checks that no draw of the run can leave them. A fit that raises is a failed draw, not a refusal of the test.
@@ -498,15 +524,16 @@ the rate of rejections with the null true by that reading.
 | L4 | boundary, ATE, 25% missing outcomes, user | 5,000 | 2 | 8,000 | as L1 | as L1 | 0.003 to 0.010 |
 | L5 | rare level, arm mean, default | 5,000; 50,000 | 2 | 8,000; 4,000 | the shipped decision | upper bound ≤ 0.05 | below 0.001; fold tail reported, 0.005 to 0.02 |
 | L6 | rare outcome, arm mean, default | 5,000; 50,000 | 2 | 8,000; 4,000 | the shipped decision | upper bound ≤ 0.05 | below 0.004; fold tail reported, 0.02 to 0.03 |
-| L7 | two events in the left-out level, arm mean, default | 5,000 | 2 | 8,000 | the shipped decision, blocked or refused counting as no rejection | upper bound ≤ 0.05 | 0; blocked rate reported |
+| L7 | one event in the left-out level, arm mean, default | 5,000 | 2 | 8,000 | the shipped decision, blocked or refused counting as no rejection | upper bound ≤ 0.05 | 0; blocked rate reported |
 | L8 | skewed noise behind a curved signal, arm mean, default | 5,000 | 2 | 8,000 | as L7 | upper bound ≤ 0.05 | 0; blocked rate reported |
-| M2 | the fits of L7, no step 5 | | | | the mutated decision | lower bound ≥ 0.05 | 0.09 |
+| M2 | the fits of L7, step 5 without its unseen events | | | | the mutated decision | lower bound ≥ 0.05 | 0.13 |
 | M3 | the fits of L8, no step 5 | | | | the mutated decision | lower bound ≥ 0.05 | 0.42 |
 | C1 to C4 | the same fits | as L1 to L4 | | | the shipped decision | upper bound ≤ 0.05 | below 0.004 |
 | M1 | the fits of L1 and L3, `critical_value` set to 0 | | | | the mutated decision | lower bound ≥ 0.40 | 0.46 to 0.58 |
 | N1 | correct parametric learners, ATE, default | 5,000; 50,000 | 2, 10 | 1,000 | the shipped decision | upper bound ≤ 0.05 | 0 |
 | P1 | kNN with `4√n` neighbours, ATE, default | 5,000; 50,000 | 2 | 400; 200 | the shipped decision, `δ = 0.75` | lower bound ≥ 0.80 | 1.00 |
-| D1 | the fits of L1, default, not gated | | | | `Σ̂` from the evaluation fold; the third-order term dropped; the plus sign; no support checks on a level held by 2% of rows | reported | |
+| D1 | the fits of L1, default, not gated | | | | `Σ̂` from the evaluation fold; the third-order term dropped; the plus sign; no support checks on a level held by 2% of rows; the law under "What no check can see" with `M` = 30, read against both SEs | reported | |
+| P2 | ridge learners, normal outcome with 14% treated, and gamma outcome (shape 4), ATE, default | 5,000 | 2 | 400 each | share of draws above the threshold that step 5 blocks | upper bound ≤ 0.15 | at most 0.03 |
 | D2 | the fits of P1, and P1 at `K = 5, 10`, not gated | 5,000 | 2, 5, 10 | 400 | power, TMLE bias/SE and coverage, for the docs | reported | |
 
 Bounds are one-sided 99% Clopper-Pearson. The scope expected the correct test to reject at `α/2` on the
@@ -521,7 +548,7 @@ these cells would also pass a rule that forgot the split over `K`; W10 catches t
 `n = 50,000` the tail should move toward nominal, so the design test sizes every cell on a pilot of its own law (2,000 draws; seeds apart) and must give a joint pass probability of at least 0.90 before the declaration; at the current pilot rates the product is above 0.97. If a pilot reads
 nearer the ceiling, `R` goes up, not the ceiling. If the pilot fold tail of L5 or L6 is above 0.05, or its combined rate above 0.01, the support rule goes back to review before any declaration.
 
-**Red cells.** A red L1 to L8, C1 to C4 or N1 means the shipped level claim is false: stop, diagnose, no registration. A red M1 means the boundary law is not at the boundary, and a red M2 or M3 that its cell no longer tests the check. A red P1 withdraws the power sentence in the docs. No cell may be reclassified as reporting.
+**Red cells.** A red L1 to L8, C1 to C4 or N1 means the shipped level claim is false: stop, diagnose, no registration. A red M1 means the boundary law is not at the boundary, and a red M2 or M3 that its cell no longer tests the check. A red P1 withdraws the power sentence in the docs. A red P2 sends step 5's limit back to review. No cell may be reclassified as reporting.
 
 **Comparator.** None. No maintained implementation of LMR's test was found; the paper's simulation code is not a package. This blocks
 nothing (`docs/architecture-invariants.md`, "Theory and comparators").
@@ -546,7 +573,7 @@ kind in `KINDS`** and no entry in the plot matrix.
 | page | change |
 | --- | --- |
 | `docs/technical-reference/validation-methods.md` | section "Product-rate test" after "Inverse-weight calibration" (:820): null, statistic, fold rule with its proof, LMR's sign erratum, limits; the row in "Which operations each result family runs" (:1118) |
-| `docs/user-guide/assessment.md` | how to run it, the `delta` table, how many outcome events per arm and fold it needs beyond those the covariates predict, and that with skewed costs the test often says nothing, why to fit with two folds, what each answer means |
+| `docs/user-guide/assessment.md` | how to run it, the `delta` table, how many outcome events per arm and fold it needs beyond those the covariates predict, and that with skewed costs the test often says nothing, what a blocked rejection means, the law no check can see with its rates, why to fit with two folds, what each answer means |
 | `docs/user-guide/methods-learners.md` | one pointer beside the other learner tools: users pick and validate learners |
 | `docs/technical-reference/nuisance-learners.md` (:542, :621), `docs/technical-reference/cv-tmle.md` (:38, "cannot establish the product rate") | pointers to the test |
 | `docs/technical-reference/method-evidence/product-rate-test.md`, `validation-grid.md`, `method-evidence/index.md` (toctree), `evidence.md`, `index.md` | the study |
