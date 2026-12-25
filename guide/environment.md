@@ -29,7 +29,7 @@ The following cloud session limits and preinstalled paths apply to hosted agent 
   `subscribe_pr_activity` to watch a PR. Use `gh api` REST for everything else: open a PR with
   `gh api -X POST repos/<owner>/<repo>/pulls -f title=... -f head=<branch> -f base=main -F
   body=@<file>`, merge with `gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge -f
-  merge_method=merge -f sha=<head>`, read checks with `gh api
+  merge_method=merge -f sha=<head>` (a plans PR only with `python tools/merge_pr.py <n>`), read checks with `gh api
   repos/<owner>/<repo>/commits/<sha>/check-runs`, and job logs with `gh api
   repos/<owner>/<repo>/actions/jobs/<id>/logs`. GraphQL and the `gh pr` and `gh issue` porcelain
   are refused. Page with `per_page=100&page=N`, because `--paginate` can stop after one page.
