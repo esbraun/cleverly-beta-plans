@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether the learned rule's value needs a label for unsettled fold rules](scope.md)
-status: plan rev 5 answers the checked challenge; waits for the owner's answer on the label
+status: plan rev 6 is ready for code; waits for the owner's answer on the label
 owner: thread "Correct learned rule's own interval [X332]"
-next: a short read of rev 5's fixes, then the code. The label (plan section 2b) changes only that section and the registry edits, unless the owner picks the wider allowance
+next: the code (plan sections 3 and 4). The owner's answer on the label (2b) changes only that section and the registry edits, unless the owner picks the wider allowance, which needs a new plan of the term
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: a short read of rev 5's fixes, then the code. The label (plan section 2b) 
 - 2026-12-25: X331's code is ready on cleverly-tmle branch `claude/project-thread-bfil0o` and waits for this row to merge. Its field on `ParameterEstimate` is `regret`. Its inventory of construction sites is `test_every_construction_site_carries_the_allowance_or_says_why_not` in `tests/unit/test_optimal_rule_regret.py` (lists `WAIVED` and `CARRIED`): reuse it here. Tell X331's owner when X332 is on main, so that its study can start.
 - 2026-12-25: [independent challenge](independent-plan-review.md) of rev 4 and its [check](independent-plan-review-check.md): 1 blocker (section 2b's claim about which learners still miss is false), 4 majors, the rest minor. The repair stands. No library code before these are closed.
 - 2026-12-25: plan rev 5 answers the check. The first label card was withdrawn, because it rested on the false claim, and the owner is asked again. The recommendation is now `experimental` at every fit.
+- 2026-12-25: [read of rev 5's fixes](plan-review-rev5.md): 1 major, 6 minors, 4 nits, all text. Plan rev 6 answers all. The plan phase is done.

@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 5, checked challenge answered.
+- State: plan rev 6, reviewed and challenged; no code yet.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: the label (plan section 2b), asked of the owner on 2026-12-25.
-- Next step: a short read of rev 5's fixes, then the code.
+- Next step: the code, once the owner has answered section 2b or from the parts that do not depend on it (section 8).
 
 ## Log
 

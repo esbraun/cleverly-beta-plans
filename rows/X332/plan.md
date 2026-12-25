@@ -1,6 +1,6 @@
 # X332 plan: add the covariance between folds to the learned rule's variance
 
-Rev 5, 2026-12-25
+Rev 6, 2026-12-25
 
 Code is cited at cleverly-tmle `102bf605` (main, with X329). `nuisance` is `src/cleverly/estimators/_nuisance.py`, `influence` is `src/cleverly/inference/influence.py`, `learned` is `src/cleverly/interventions/learned.py`.
 
@@ -11,7 +11,7 @@ So a repair is possible, which the scope file prefers to a label. The point esti
 
 ## 0. What was checked, and sources
 
-Every number is for the shipped form of the term (method `two folds out`) unless it says "cheap". Tables: [summary.csv](evidence/summary.csv) and [optimal_value.csv](evidence/optimal_value.csv), from the scripts beside them. They are numpy copies of the fold-evaluated fit with a known mechanism, built on X331's copy, which equals the package. The copy's interval is on the identity scale; X331's check found that the scale moves coverage by at most .002. Correct logistic model with treatment-by-covariate terms, 2 covariates, 10 folds and n = 2,000 unless stated. `added` is the mean before the clip; the clip adds .01 to .04 of the variance (`added_clipped`). The rows from `two_fold_pilot.py` (`a`, `e1` to `e8`) refit the outcome model too, and agree with the shipped form. "None" and "all" are the contrasts with treating no one and everyone.
+Every number is for the shipped form of the term (method `two folds out`) unless it says "cheap". Tables: [summary.csv](evidence/summary.csv) and [optimal_value.csv](evidence/optimal_value.csv), from the scripts beside them. They are numpy copies of the fold-evaluated fit with a known mechanism, built on X331's copy, which equals the package. The copy's interval is on the identity scale; X331's check found that the scale moves coverage by at most .002. Correct logistic model with treatment-by-covariate terms, 2 covariates, 10 folds and n = 2,000 unless stated. `added` is the mean before the clip; the clip adds .01 to .04 of the variance for the logistic models with interactions, and .10 to .16 for boosting, forest and lasso (`added_clipped`). The rows from `two_fold_pilot.py` (`a`, `e1` to `e8`) refit the outcome model too, and agree with the shipped form. "None" and "all" are the contrasts with treating no one and everyone.
 
 | # | finding | evidence |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Notation: folds v = 1..V of sizes n_v; d_v the rule learned without fold v; D_v(
 
 Let d_uv be the rule learned without folds u and v, F_v^u the error of fold v with the fit without u and v in place of the fit without v, and T_vu = F_v - F_v^u. Then **E[F_u F_v] = E[T_uv T_vu]**, in any sample size, at any law and for any learner:
 
-- Here F_v^u takes every fitted part, rule and outcome model, from the fit without u and v.
+- Here F_v^u takes every fitted part, the rule, the outcome model and an estimated mechanism, from the fit without u and v.
 - E[F_v^u F_u] = 0, because F_v^u does not read fold u, and F_u has mean zero given all rows outside u.
 - E[F_v F_u^v] = 0 for the same reason, with u and v exchanged, and E[F_v^u F_u^v] = 0.
 
@@ -81,7 +81,7 @@ This needs independent rows (or clusters, with whole clusters in a fold), folds 
 
     T_vu = P_v[ D_v(d_v) - D_v(d_uv) ],     C = V^-2 sum_{u != v} T_vu T_uv,     variance = today's + max(0, C).
 
-**Q_v is kept in both parts, so the shipped term is not the exact form.** The identity is exact when F_v^u takes the outcome model of the pair as well: by enumeration of a law with 3 folds of 2 rows, E[F_u F_v] is .051077, the exact form gives .051077 and the kept form .045475 ([plan-review.md](plan-review.md), finding 2). The difference is E[F_v^u F_u] and its like. With known g, a change from Q_uv to Q_v moves a fold's error by a mean-zero average of terms of size |Q_v - Q_uv|, so the difference is o(1/n) as soon as Q_v and Q_uv converge in mean square to one limit, right or wrong. That holds also where the rule does not settle. At study sizes the two forms agree (coverage within .001 in every cell, C within .001: method `two folds out, outcome model too`).
+**Q_v is kept in both parts, so the shipped term is not the exact form.** The identity is exact when F_v^u takes the outcome model of the pair as well: by enumeration of a law with 3 folds of 2 rows, E[F_u F_v] is .051077, the exact form gives .051077 and the kept form .045475 ([plan-review.md](plan-review.md), finding 2). The difference is E[F_v^u F_u] and its like. With g held fixed, known or not, a change from Q_uv to Q_v moves a fold's error by a mean-zero average of terms of size |Q_v - Q_uv|, so the difference is o(1/n) as soon as Q_v and Q_uv converge in mean square to one limit, right or wrong. That holds also where the rule does not settle. At study sizes the two forms agree (coverage within .001 in every cell, C within .001: method `two folds out, outcome model too`).
 Q_v is kept because the known regimes then have a term of exactly 0. With the exact form each of them has one of its own from the outcome model, which the library leaves out for every CV-TMLE, and a contrast would have to carry a term that its own comparator does not report.
 Not centring leaves m_vu = P[b (1{d_v} - 1{d_uv})] in T_vu, with b the true effect. Given the rows outside u and v, m_vu reads only fold u and m_uv only fold v, and at equal fold sizes they have the same law. So E[m_vu m_uv] is a mean of squares and is not negative. The cross terms have no known sign. In the pilots the uncentred term is larger than the one centred with the true effect wherever they differ (.46 against .43 at blip .15 W1; .28 against .20 at constant .2). Centring with the estimated effect runs low (.38 where .56 is needed), so it is rejected. `two_fold_pilot.py` prints all three; they are not in the table.
 
@@ -120,10 +120,10 @@ For a difference of two learned values under MOVER (two strata, two levels) each
 | stored copies | pickle test |
 | `result.contrast()` on a binary outcome | MOVER with three full variances (section 3.6); study cells B1 to B4 read it |
 | contrasts | side by side with known regimes and the natural course, both directions; `result.contrast`, ratios, MOVER, transforms: unit tests |
-| empty cells | a pair's complement, or an inner complement of a rule learner inside it, without an arm or outcome class: checked before any learner. The fit keeps today's interval, `experimental`, with a warning that names the pair. **The fallback is for the whole result**: if one pair of one split cannot be fitted, for any reason and at any stage, no estimate of that result, in any split, stratum, contrast or stored report, gets a term, and all read `no_fold_covariance` |
+| empty cells | a pair's complement, or an inner complement of a rule learner inside it, without an arm or outcome class: checked before any learner. The fit keeps today's interval, `experimental`, with a warning that names the pair. **The fallback is for the whole result**: if one pair of one split cannot be fitted (an arm or outcome class is missing, or a `DataError` or `CapabilityError` is raised at any stage), no estimate of that result, in any split, stratum, contrast or stored report, gets a term, and all read `no_fold_covariance` |
 | unconverged pair fits | the learner's own warnings. A `DataError` or `CapabilityError` from a pair fit is an unfittable pair (section 3.1) |
 | random learners | one fit per pair, so u, v and v, u read the same rule. Rule learners take the seed of (split, u, v) with u < v. The outcome learner keeps the split's seed, as in the fold fits. The learner's own randomness is then in T, as it is in d_v |
-| joint covariance matrix | today's plus the positive part (negative eigenvalues set to 0) of the matrix C_kl = V^-2 sum T^k_vu T^l_uv, which is symmetric as it stands. With R splits the splits' matrices are averaged first. For one estimate, also beside known regimes, that is max(0, C). For several, a variance read from the matrix is never below the one that `contrast()` reports. With two learned values (strata, levels) the diagonal can exceed the reported variance and depends on the selection: `std_error` is the number to report, and the docs say so (section 7). Estimates whose terms come from different folds are refused |
+| joint covariance matrix | today's plus the positive part (negative eigenvalues set to 0) of the matrix C_kl = sum_{u != v} T^k_vu T^l_uv of the stored T, which hold their fold weights (so V^-2 is already in it for the fold average). It is symmetric as it stands. With R splits the splits' matrices are averaged first. For one estimate, also beside known regimes, that is max(0, C). For several, a variance read from the matrix is never below the one that `contrast()` reports. With two learned values (strata, levels) the diagonal can exceed the reported variance and depends on the selection: `std_error` is the number to report, and the docs say so (section 7). Estimates whose terms come from different folds are refused |
 
 **3. Which input would break the rule?**
 
@@ -152,8 +152,8 @@ For a difference of two learned values under MOVER (two strata, two levels) each
 
 **Recommended: `experimental` at every learned-rule fit, in sample included.** Rev 4 recommended `supported`, on the claim that only a learner that selects a model still misses. The independent challenge showed that the claim is false (finding 10), so the first card was withdrawn and the owner is asked again.
 
-- With an outcome model that has treatment-by-covariate terms, the corrected interval covers about .93 to .94 at small effects.
-- A learner whose rule has few coefficients still misses. With `y ~ a + w`, 2,000 rows, 5 or 10 folds and effects from 0 to .15 on the logit scale, it covers .88 to .94 for the value (today .87 to .93) and .85 to .92 for the contrast with treating no one (today .83 to .92). That model is correct there, so the user has broken no condition that the package states, and it is the commonest outcome model.
+- With an outcome model that has treatment-by-covariate terms, the corrected interval covers about .93 to .94 at small effects. One case is lower: with no effect for 60% of units and one hinge term it covers .91 to .93.
+- A learner whose rule has few coefficients still misses. With `y ~ a + w`, 2,000 rows, 5 or 10 folds and effects from 0 to .15 on the logit scale, it covers .88 to .94 for the value (today .87 to .93) and .85 to .92 for the contrast with treating no one (today .83 to .92). That model is correct there, and it is the commonest outcome model. The user guide asks for treatment-by-covariate terms because the rule needs them. It does not say that the interval fails without them.
 - A learner that selects a model by BIC gives about .90.
 - The user cannot see that the effect is small. That was the owner's reason for `experimental` in X331. The nuisance standard forbids a label that reads the learner, and a label that reads the sample picks the fits that miss.
 
@@ -179,7 +179,7 @@ For a difference of two learned values under MOVER (two strata, two levels) each
 6. **MOVER.** `result.contrast()` on a binary outcome reads the two means' intervals and the correlation implied by three variances. All three stay the full variances, as the code does when `variance` holds the sum (`influence:2557`, `:2661`). The added term then cancels in the implied covariance, and the symmetric case has variance today's + C. The curves' correlation would lose most of the term where the rule nearly copies the comparator (constant .05 against all: .896 in place of .943; no effect against none: .896 in place of .933; `contrast_call`).
    With two learned values the implied correlation can leave [-1, 1] and the clip then binds (.2% to .5% of random inputs). The comment in `implied_correlation` (`delta.py:572`), which says that it binds at round-off only, changes.
    **SE 0 is decided once, where a contrast is built** (`smooth_contrast`, `results.py:904`, and the ratio builder): the term is dropped when the contrast's curve variance is at most 1e-12 times the sum over its inputs of slope squared times the input's curve variance. A test for exactly 0 would never pass: the gradient is a central difference and leaves 1e-36 to 1e-23, where one row that differs gives far more than the bound. The record stores that the term was dropped. `_mover_interval` and `_grid_limits` then read both means' curve variances, as the pilot does, so every scale gives today's interval and p-value. The same test runs where `_learned_column_contrasts` output gets its record (the fold average and the stacked report), because `ate_learned_rule` passes neither builder. The note is printed only when the stored arm codes of the rule and the comparator are equal on every row the estimate reads. Without this the value would have variance s^2 + C beside a difference of 0, and a contrast that is exactly 0 would get an interval of up to -.019 to .016.
-7. **Bands.** With a record in the family, the critical value is Sidak's, which is not below the critical value of any normal family of that size, because the multiplier draws do not hold the added part. That branch comes first in all three paths (one draw, replicates, repeats; `multiplier.py:1414-1434`). Sidak's value is exact for a normal limit only. Where rules do not settle the band is an approximation: about .91 to .92 jointly in a simulation of two and five independent values with no effect.
+7. **Bands.** With a record in the family, the critical value is Sidak's, which is not below the critical value of any normal family of that size, because the multiplier draws do not hold the added part. That branch comes first in all three paths (one draw and replicates in `simultaneous_bands`, `multiplier.py:1048-1062`; repeats in `median_bands`, `:1779-1816`). Sidak's value is exact for a normal limit only. Where rules do not settle the band is an approximation: about .91 to .92 jointly for two and five independent values with no effect and a rule with 4 cells, and .86 and .83 for a rule with one coefficient (simulation, 10 folds).
 8. **Omitted-variable limits.** `_clamped_limit` (`omitted_variable.py:4008`) reads three standard errors: of the end, of the estimate, and of the bias curve alone. The term goes into the first two and never into the third, so `_bound_std_error` (`:3846`) takes it as an argument. The bias curve's own dependence between folds is not estimated, and the page says so. At zero strength the limit equals the estimate's, and it is continuous there.
 9. **Numerical tolerances read the curve's SE.** `score_check` and `residual_se` (`validation/score.py:629`, `:631`, `:639`, `:789`, `:797`, `:935`, `:1081`, `fluctuation/_score.py:591`) scale by `plugin_std_error`, and a longer interval must not loosen them. They read the curve's part. The summary's stopping note (`_point_summary.py:947`) calls `residual_se` in place of its own division, so the summary and `score_check` print one number. The two refutation bootstraps hold the rules and need no change.
    **So does every test that compares a scatter under fixed rules with an SE.** Fixed rules carry no covariance between folds, so with the full SE the subset test would call a correct SE too large: its p-value is below .05 in .22 to .28 of samples with no effect ([review of rev 2](plan-review-rev2.md), finding 2). The estimate gets one accessor for the curve's SE. In `refute.py` a second value beside `std_error` (`:7107`) holds it and goes to `_subset_scatter`, for the record and its ladder (`:7492-7560`), and to the placebo's numerical floor. `:7107` itself stays the full SE. It is the unit in which the noise test (`random_common_cause`) prints its shift. That test holds the rules fixed too, but it compares paired refits and has no verdict, so its unit is the reported SE.
@@ -218,7 +218,7 @@ Tests that pin a learned-rule SE or interval change to the new value and pin the
 
 ## 5. Study: `learned-rule-fold-covariance`, new, gated
 
-Truth: the fold rules' own value, by quadrature. Package intervals. Known mechanism unless stated. Laws of `_learned_rule_law.py` and X331's constant laws.
+Truth: the fold rules' own value, by quadrature. Package intervals. Known mechanism unless stated. Laws of `_learned_rule_law.py` and `_learned_rule_optimal_law.py`, and X331's constant laws.
 
 | cell | law, n, covariates, folds | reads | gate |
 | --- | --- | --- | --- |
@@ -231,18 +231,18 @@ Truth: the fold rules' own value, by quadrature. Package intervals. Known mechan
 | B5 | `exceptional`, n = 500 | the same | lower end at or above .92, SE ratio for the value |
 | L1, L2, E1 | `exceptional`, blip and weighted-classification learners of `learned-rule-learners`; the EP rule of `learned-rule-ep` | value | the same |
 | M1 to M6 | `exceptional`: weights, strata (each and marginal), levels (each), 200 clusters, fold targeting, stacked | value; none and all reported where the row takes known regimes | the same |
-| M7 | `exceptional` with an estimated correct mechanism | value | the same |
+| M7 | `exceptional` with an estimated correct mechanism | value; none and all reported, by the rule below | the same |
+| R1 | `exceptional`, 5 splits | value; none and all reported, by the rule below | lower end at or above .92, SE ratio for the value |
 | M8 | M4 with 30 clusters | value | reported |
-| R1 | `exceptional`, 5 splits | value | the same |
 | S1, S2 | BIC, constant .2, 10 and 5 folds | value, none, all | reported |
-| S4 to S7 | main-terms model, constant .05 and .1, 10 and 5 folds | value, none, all | reported, 8,000 draws |
-| S8 | `partially_exceptional`, correct model | value, none, all | reported |
+| S4 to S7 | main-terms model, constant .05 and .1, 2,000, 2, 10 and 5 folds | value, none, all | reported, 8,000 draws |
+| S8 | `partially_exceptional`, 2,000, 2, 10, correct model | value, none, all | reported |
 | S3 | boosting, `exceptional`, 1,000 rows, 4 covariates, 5 folds | value | reported |
 | N1 | B1's draws without the term | value, none, all | control: upper end below .92 |
 | N2 | B1's draws with T * T | value | control: SE ratio above 1.07 |
 
 - **Replications.** B1 to B3 and B5: 20,000. L1 and L2: 12,000. P1, P2, B4, E1, M1 to M7 and R1: 8,000. S1 to S3 and S8: 2,000. S4 to S7 and M8: 8,000.
-- **SE ratio.** The harness's: the mean SE over the SD of the error, with SEs of 0 kept, band .93 to 1.07. Every gated cell reads it for the value. The pilots read .96 to 1.03 in B1 to B5 and P1 in that form (`se_ratio_study`). P2, the value: 1.06 in this row's pilot (1,383 draws) and 1.03 in the check's (1,425), each with an error of .02. So P2 may need the conservative reading below, or more draws, and the design test settles that before the declaration. The design test computes it, and its chance to pass, for every gated cell. Reported cells where an SE of 0 is common print it with and without them.
+- **SE ratio.** The harness's: the mean SE over the SD of the error, with SEs of 0 kept, band .93 to 1.07. Every gated cell reads it for the value. P1 and B1 to B4 read it for the contrasts with none and all too. `contrast()` has a coverage gate only. The pilots read .96 to 1.03 in B1 to B5 and P1 in that form (`se_ratio_study`). P2, the value: 1.06 in this row's pilot (1,383 draws) and 1.03 in the check's (1,425), each with an error of .02. So P2 may need the conservative reading below, or more draws, and the design test settles that before the declaration. The design test computes it, and its chance to pass, for every gated cell. Reported cells where an SE of 0 is common print it with and without them.
 - **Contrasts in M1 to M7 and R1.** A contrast with none or all whose 99% coverage interval lies wholly below .92 takes the composition's row. M2 and M3 report joint coverage of the band.
 - **Fixed in the declaration, before the design test:** the laws, learners and settings of M1 to M7, L2 and E1.
 - **S1 to S8** gate nothing. Their numbers go into the limits of every learned-rule row that keeps its label, and into the evidence page.
@@ -255,11 +255,11 @@ Truth: the fold rules' own value, by quadrature. Package intervals. Known mechan
   | B1 to B4 or the primary, coverage of a reported estimate (value, none, all) | the term does not ship; fallback of 2a.4 |
   | `contrast()` in B1 to B4, coverage | the term ships for the reported estimates; `contrast()` on a learned value stays `experimental`, as today, and its limits give the number |
   | P1 or P2, coverage | the row waits for a diagnosis |
-  | any SE ratio wholly below the band, or the primary's bias leg | the row waits for a diagnosis: neither is seen in the pilots |
-  | any SE ratio wholly above the band, coverage at the floor | the row waits for a diagnosis. The declaration may give a cell the conservative reading of [studies](../../guide/studies.md) only if the design test's own pilot shows and explains the departure |
-  | an SE-ratio interval that only straddles an edge of the band | inconclusive: more draws by the declared rule, not a red |
+  | any gated SE ratio wholly below the band, or the primary's bias leg | the row waits for a diagnosis: neither is seen in the pilots |
+  | any gated SE ratio wholly above the band, coverage at the floor | the row waits for a diagnosis. The declaration may give a cell the conservative reading of [studies](../../guide/studies.md) only if the design test's own pilot shows and explains the departure |
+  | a gated SE-ratio interval that only straddles an edge of the band | inconclusive: more draws by the declared rule, not a red |
   | B5, coverage | the term ships; the limits say that it fails at 500 rows |
-  | L1, L2, E1, M1 to M7, R1 | the term ships; that composition loses its row until diagnosed, with an owner |
+  | L1, L2, E1, M1 to M7, R1: coverage of the value, or a contrast under the rule above | the term ships; that composition loses its row until diagnosed, with an owner |
   | N1, N2 | the study cannot see the term: void, redesign |
 
 - **Budget:** about .5 s a fit at 10 folds, .1 to .2 s at 5, 1.5 s with a rule learner, 18 s with EP. About 90 CPU-hours, E1 40 of them. The design test measures it.
@@ -298,7 +298,7 @@ No new estimator, engine, target, estimand or result class. One option (`fold_co
 ## 8. Order and dependencies
 
 1. This plan's review and the independent challenge.
-2. The owner's answer on section 2b. Only that section and the registry edits wait for it.
+2. The owner's answer on section 2b. Under (a) or (b) only that section and the registry edits wait for it. Under (c) the term, its tests and the study wait for a new plan and challenge; the pair fits, storage and readers do not change.
 3. Code. X331's code started on 2026-12-25 and touches the same builders and the same estimate class. **This row merges first**, agreed with X331's threads: X331's study reads the SE that this row changes, so that study waits for it. Each side tells the other before it pushes to a shared construction site, and whichever merges second extends the shared site test.
 4. X330 moves `_support_rows.py`: whichever is second rebases.
 
@@ -306,7 +306,7 @@ No new estimator, engine, target, estimand or result class. One option (`fold_co
 
 | question | recommended answer |
 | --- | --- |
-| 1. Refit pairs by default, at 5.5 times the outcome fits with 10 folds? | Yes. Without it `supported` intervals miss, and `DRTMLE` sets the precedent. `False` is there for a costly learner |
+| 1. Refit pairs by default, at 5.5 times the outcome fits with 10 folds? | Yes. Without it the interval covers .84 to .89 with no effect, and with it .93 to .94 (.88 to .89 for a main-terms model). `DRTMLE` sets the precedent. `False` is there for a costly learner |
 | 2. Use the cheap version for parametric learners? | No. The choice would read the learner, and it is only as good, never better |
 | 3. Shrink or smooth C to reach .95? | No. A smoothed version ran low (.15 where .54 is needed; column `smooth` of `linear_pilot.py`), and any factor would be fitted to these laws |
 | 4. Keep the clip at 0? | Yes. C is negative in 11% of samples with no effect and 41% on the study's law (`shipped_pilot.py`). The clip gives containment and costs under 1% in length there |
@@ -355,3 +355,5 @@ The [independent challenge](independent-plan-review.md) of rev 4 and its [check]
 | 7 gates that pass a far too large SE (major) | SE-ratio band in every gated cell; a rule for the reported contrasts | 5 |
 | 10 and 14 pairs that cannot be fitted (majors) | one fallback for the whole result, also for an error raised inside a pair fit | 2a.2, 3.1, 3.12, 4 |
 | 2, 3, 5, 6, 8, 9, 11, 12, 13, 15, 16 (minors) | the check's sentences | 0 to 5 |
+
+The [read of rev 5's fixes](plan-review-rev5.md) found 1 major (the study's table and its new rules disagreed), 6 minors and 4 nits, all in the text. All are adopted.
