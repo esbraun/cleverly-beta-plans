@@ -1,0 +1,179 @@
+**Verdict: amend then implement.** The defect is real, and the rule repairs it for arm means. The rule as written does not repair fits whose score columns are not arms, and several routes, gates and labels need changes before the challenge.
+
+Plan read: rev 1, plans commit `37a5b945`. Code: cleverly-tmle `9d282be4`, read only.
+Counts: 1 blocker, 8 major, 4 minor, 0 nit.
+
+Reruns and new checks used one thread per process. "Rule" is plan section 2.2 through the shipped `solve_fluctuation`, with the pair set by patching `shrink_probabilities` as the row's own scripts do. "Tiny" is a floor of 1e-9. "Low arm" is arm 0.
+
+## Verified claims
+
+| claim | verdict |
+| --- | --- |
+| The central check (`gain.py 5000 60`) | Reproduced in every cell. Cost to 1,000,000: -7.29 now, 0.00 tiny, 0.00 rule |
+| Stability, 1-nearest-neighbour, risk .0185, n = 1,000, 300 draws (`stab.py`) | Reproduced: SD ratio 1.236 tiny, 1.000 rule |
+| Stability by arm (`arms.py`) | Risks .005 and .05, 100 draws: 2.200 tiny, 1.000 rule. Risks .001 and .05, 8 draws: 1.931 tiny, 1.054 rule |
+| Runaway seed 836 | Reproduced: untreated risk 1.0000 without the likelihood check, .0975 and converged with it |
+| Bias of an arm mean is of order 1/log E | Holds on the laws tried (table below). The constant depends on confounding and on the noise, so .27 at E = 40 is not a proved maximum |
+| Bias when the scored columns are not arms | **False** (finding 1) |
+| Ceiling argument (Markov) | Holds: the bias is at most .0005 m. The mirrored binary law behaves like the original |
+| A floor read from the data needs no new condition | Holds. Given the training folds, the clipped fits are a monotone class with one scalar index |
+| The influence curve is unchanged | Holds for fixed columns. The product r · P(Q < floor) / √E is of smaller order than the SE |
+| The linear-remainder form is absent | Holds. The rule fits no reduced regression on an estimated index |
+| The likelihood check leaves the solution set unchanged | Holds for the score equations. It changes which root a walk reaches. The fallback `_newton` cannot lower the likelihood beyond 1e-12 relative |
+| The solver already has every argument | False for several routes (findings 1 and 3) |
+| Any number is written into the support key | False over time (finding 4) |
+| Code anchors of section 3 | The anchors opened match their descriptions, except the dose-curve row (finding 2). Missing routes are in finding 3 |
+
+Further inputs tried for arm means, with the true outcome model and a wrong propensity. Entries are bias/SE, low arm then high arm.
+
+| law | draws | now | rule | tiny |
+| --- | ---: | --- | --- | --- |
+| 90% of rows near zero and rarely treated, cost, n = 20,000 | 40 | -2.09, .78 | -.07, .05 | .03, .01 |
+| 95% of rows near zero, about 8 events per arm, n = 20,000 | 150 | -.44, .53 | -.22, .11 | -.10, -.01 |
+| the same, about 60 events | 150 | -.29, .24 | -.15, .11 | -.09, .05 |
+| 60 events, lognormal weights with log-SD 1.7 | 100 | .00, .10 | .02, .09 | .08, .03 |
+
+The rule was stable in all of these. With about 3 events per arm it converged in 40% of fits.
+
+## Findings
+
+### 1. Blocker: "per column" fails when a column is not an arm
+
+Section 2.2 takes the minimum over score columns and says "for arm means this is each arm". A working model has one column per coefficient, and `msm_submodel` (`fluctuation/submodel.py:860`) leaves `arm_columns` empty for that reason. An intercept column is nonzero on every row, so its m and E pool all arms. The odds-weighted ATT and ATC columns pool in the same way, and so does `longitudinal/msm.py:709`, which stacks the regimens and scores coefficients.
+
+With a pooled floor, the bias of a low-risk arm in SE units is of order √(E_high / E_low) / (2 log E). That has no bound. The floor can also exceed the arm's whole risk, so every prediction is pinned.
+
+Bias of the low arm with design (1, a). "Low events" is the expected number of events in that arm:
+
+| risks, n | low events | draws | rule, columns = arms | rule, columns = (1, a) | tiny |
+| --- | ---: | ---: | --- | --- | --- |
+| .00005 and .3, 200,000 | 5 | 8 | -.46 SE (20 draws) | **2.30 SE, coverage .12, 0% converged** | .02 SE, 100% converged |
+| .0001 and .3, 100,000 | 5 | 12 | not run | 1.21 SE, 0% converged | -.65 SE, 100% converged |
+| .0008 and .3, 50,000 | 20 | 60 | .24 SE | .37 SE | .17 SE |
+| .002 and .3, 50,000 | 50 | 60 | .24 SE | .32 SE | .19 SE |
+
+The public path shows it too. `TMLE(msm=MSM(..., link="logit"))` at risks .0001 and .3, n = 100,000, one draw with 3 low-arm events, true intercept -9.21: the pooled floor 1.38e-4 gives -8.89 with SE .25, `bounds_pinned`. A floor of 1e-9 gives -9.29 and converges. The damage is large only when the low arm has few events, but the claim in 2.3 is wrong here for any count.
+
+The plan is also inconsistent for hazards: 2.2 says per column, while 2.4 and section 3 say one pair per cause, pooled over arms. In 4 draws at two laws the hazard pooling did little harm (-.58 against -.48 SE at worst).
+
+**Remediation.** Define the groups by the arms or regimens whose predictions the fit moves, not by score columns. Compute r on the scored rows of each group and take the minimum. State the group for ATT, ATC, working models, policies, a continuous dose and hazards. The solver does not receive the treatment, so the caller must pass the groups. Correct 2.3, and add an exact-law test with design (1, a) and a rare reference arm, plus a study cell for it.
+
+### 2. Major: the rule would raise the floor of the dose curve
+
+`dose_response.py:585` fixes `BOUND` at 1e-5. The table marks the route "changed", and the rule's cap is .0005. For an outcome with mean .5 and n = 1,000, r is .0036, so the floor becomes .0005. That is 50 times higher than today. The table says the defect there is 50 times smaller, so the change would create the bias it means to remove and move ordinary dose-curve fits.
+
+**Remediation.** Give the resolver a cap argument, equal to today's floor on each route (1e-5 here), so that no route's floor can rise. Test that property on every route.
+
+### 3. Major: routes are missing, and some cannot use the solver's own pair
+
+- `longitudinal/joint.py:723` clips both candidates of `joint_initial="stack"` to `[1 - alpha, alpha]` before it picks their weight. The table omits it. It would also call `float("auto")`.
+- `riesz/targeting.py:171` to `:186` (`check_direction`) refuses a fit when the clipped score has no root. It runs before the solver, so it needs the pair first. Section 3 cites only its callers. If it keeps .0005, it refuses fits that the new solver can solve. `riesz/longitudinal.py:675` also passes `alpha`, and `riesz/diagnostics.py` (`at_clip`) assumes a symmetric pair.
+- `HazardInputs.bounds` (`hazard.py:675`) returns one scalar interval. One pair per cause needs array bounds in `clip_logits`, `moved`, `moved_into`, `_WalkLine`, `_newton` and `_classify`. Section 3 does not say so. The common downward shift in `clip_logits` also needs a definition when causes have different ceilings.
+
+**Remediation.** Add these routes. State for each whether the caller or the solver resolves the pair, and require one resolved object to be passed on. Test that `check_direction` and the solve use the same pair.
+
+### 4. Major: the support-key change does not reach fits over time
+
+Section 1 says that an explicit number reads `experimental`, and section 3 says that any number is written into the key. Only `point_key` reads the bound (`_support.py:2909`). `longitudinal_key` (`:3095` to `:3362`) never reads it. Three fits with `alpha` at .9995, .995 and .9 got the same label and the same reason, with no mention of the bound. So `LTMLE(alpha=.9995)` would keep a supported label with the defect in place.
+
+**Remediation.** Add the option to the longitudinal key on every route that uses the clip, and to the other key builders that need it. Decide what mediation reports, since it has no support key. Test one supported longitudinal configuration at "auto" and at .9995.
+
+### 5. Major: the hazard stability evidence is not for the planned rule, and cell F cannot see the difference
+
+`results.md` says that "rule" is plan section 2. `hz5.py`, `hz7.py` and `hz8.py` keep the ceiling at .9995. The planned ceiling is 1 - min(.0005, r(1 - y)), which moves once there are more than about 36,300 person-visits. `hz7.py` ran at up to 120,000. `results.md` also records that a probe with a raised ceiling "had 2 runaways that reported convergence", and the plan does not mention this. Cell F uses at most 24,000 person-visits, so its ceiling never moves and it can pass without testing the rule.
+
+I ran the full rule with the likelihood check at n = 12,000 (ceiling about 1 - .00034, tree hazards, six visits): 0 runaways in 19 draws at c = -5 and 0 in 32 at c = -7. That is reassuring but small.
+
+**Remediation.** Either keep the hazard ceiling at .9995 and give the reason, or pilot the full rule above 36,300 person-visits. Put that size in cell F. Report the earlier probe in the plan.
+
+### 6. Major: the likelihood check covers one walk of two
+
+Section 2.4 adds the check to `_secant_step`. The separable-effects walk also takes Newton steps on the score, in `_jacobian_direction` (`separable.py:1068`). Its fallback loop (`:1255` to `:1283`) keeps the state with the smallest relative score and never compares the loss, although it records it. The plan lowers this walk's floor with no pilot, no check, no test and no study cell. The one-step hazard walk (`hazard.py`, `walk_curve`) also accepts steps on the score norm alone. It had no runaway in 6 draws, which is all the evidence there is.
+
+**Remediation.** Pilot both walks with overfitting learners. Add a loss condition to the Jacobian fallback, or show why it cannot run away. Add a mutation test and a cell F arm.
+
+### 7. Major: sizes and pass probabilities are not computed for the rule being tested
+
+- **Cells A, C and D.** The plan gives a pass probability above .999 for "a cell with no bias", but the rule has a designed bias. On the law of cell C at n = 20,000, 8,455 draws give the rule a bias/SD of -.046 (`ey1`) and -.050 (`ate`), with Monte Carlo error .011. The tiny floor gives .009 and .013. The pass probabilities at 2,000 draws are then about .98 and .97, not .999. A designed bias of .10 SD would pass 37% of the time.
+- **Cell F, runaways.** The gate allows no runaway. The pilots saw 0 in 620, so the 95% upper limit of the rate is .48%. In 4,000 fits, a rate of 1 in 4,000 passes 37% of the time, and 1 in 2,000 passes 14%.
+- **Cell F, SD.** The gate is 1.10 at a risk of .005. The pilot's worst reading, 1.12, was at a risk of .001, and that law is left out. Section 2a.4 would end the row on the same number.
+- **Controls.** "Must fail" does not say for which estimand. At .9995 the high arm of cell A is at .56 SE and the low arm at -7.29.
+
+The open pilot of the cell C control is settled: 600 draws at n = 20,000 give -.53 SD (`ey1`) and -.60 SD (`ate`) at .9995, so its power at 2,000 draws is near 1. The low-risk arm gives .30 SD.
+
+**Remediation.** Compute each pass probability at the piloted bias, and the family product with cell F and the controls. Replace the zero-count gate with a rate limit that the pilot can support, or enlarge the pilot. Gate the risk .001 law or declare its reading now. Name the estimand each control must fail on.
+
+### 8. Major: changed routes and hard inputs have no evidence
+
+- The rule was never run on the iterated-mean `LTMLE`. That row of `results.md` has an empty "rule" column, and no cell of section 5.1 uses this route. The pseudo-outcome at an earlier node is a smooth prediction, so E stops counting events. In my two-node fit with trees (n = 12,000, 20 draws), the untreated regimen had a median E of 6.8 at the last node and 24 at the first. The SD was within 1.5% of today's, so I found no harm, but that is one learner and one law.
+- Section 2a.3 says that cell F and section 4 cover heavy weights, clusters, and a population mostly under the floor with E under 20. They do not. Cell F has none of these, and section 4 tests only integer weights.
+- m and E are defined with observation weights. In the sequential route, the `weights` argument of the solver is the observation weight times the inverse-probability weight (`sequential.py`, `loss_weights`). In the point route it is the observation weight alone. The plan does not say which is meant.
+
+**Remediation.** Add a sequential cell with bias and control gates, and an overfitting arm in which the last node is smooth. Add the hard inputs as pilots or cells, or delete the claim. Fix one definition of the weights and test it.
+
+### 9. Major: the registered studies are not classified, and the probe rule overstates
+
+`guide/studies.md` ("When a study reruns") asks for each registered study on the changed path to be classified in the plan. The plan postpones this to a script. The script then calls a study *unaffected* when no prediction moved in 20 draws. A cell that moves in 5% of fits passes that check 36% of the time. The pair also moves without rare events: for an outcome with mean .5 it leaves .0005 at about n = 22,900.
+
+The plan names the R agreement check of C10 only. Other registered comparators state `alpha=0.9995` for the R side, for example `canonical_mar_attributable.py:466`, `canonical_mar_natural_course.py:137` and `canonical_mar_arm_indexed_cvtmle.py:214`. Under "auto" the two sides can use different floors.
+
+The C10 decision itself is sound: a cell that moves is rerun because the row would name a setting nobody measured. The kept R check then covers `.995` only, so it must not support the "auto" rows as comparator evidence.
+
+**Remediation.** List the studies and their expected class in the plan. Use *unaffected* only when a study cannot reach the changed code or every committed draw is identical, and otherwise *stands* with the judgement. State the setting for each R comparator and what its evidence then covers.
+
+### 10. Minor: the bias argument is stated for one mean, not for contrasts
+
+2.3 compares the bias with m/√E. A contrast can have a much smaller sampling error than its arms. On the confounded cost law at n = 100,000 (40 draws), the `ate` bias under the rule is .77 SD, against .29 for the tiny floor. The reported SE is conservative there, so the bias is .11 SE and coverage is 1.00.
+
+**Remediation.** State the bound for arm means in units of the reported SE. Say why the SD-based gates of cells A, C and D are met for the `ate`.
+
+### 11. Minor: very few events
+
+max(1, log E) makes r close to the SE itself for E up to e. With about 3 events per arm, 60% of fits did not converge.
+
+**Remediation.** Say in 2.3 that the rule promises nothing below about 10 effective events, and let the diagnostics show E.
+
+### 12. Minor: "identical" hazard fits
+
+The guard script used a slack of 1e-9. The plan names `_LINE_SEARCH_SLACK`, which is 1e-11 (`iterative.py:190`). The pilots therefore do not show that the planned slack never rejects a good step near convergence.
+
+**Remediation.** Repeat the paired check with the planned slack before the identity test is written.
+
+### 13. Minor: documentation list
+
+`collaborative-tmle.md:535` to `:539` tells users to set .995 and says that the lasso sequences used .9995. `methods-learners.md:303` lists the settings refused when not at their default, and `point-treatment-tmle.md:935` and `:999` describe the measured bounds. `src/cleverly/_summary/vocabulary.py:634` and the `bounds_pinned` text at `iterative.py:129` show the symmetric pair to users.
+
+**Remediation.** Add them to sections 3 and 7.
+
+## Checks with no finding
+
+- **Sources.** The plan says what it did not read and cites nothing for the rule. The R default matches `docs/references.md:125`.
+- **Scope.** The extension uses standard steps, and nothing is traded for study time.
+- **Plots and assessment.** The answers are complete for the option, apart from the Riesz clipping report in finding 3.
+- **Nuisance standard.** The plan ships no learner, and no key reads one. Cell F uses overfitting learners to test the solver, which the standard allows.
+- **Early challenge.** All four questions are answered. Findings 1, 3 and 8 correct answers 2 and 3.
+
+## Open questions of section 9
+
+1. An explicit .9995 should not stay `supported`. Agreed, once finding 4 makes that true over time.
+2. The row should not wait for a source. Agreed, once 2.3 is corrected.
+3. Wide bounds need no warning. Agreed for routes where the pair is resolved by arm.
+
+## Remediation (rev 2)
+
+All 13 findings are adopted.
+
+| finding | change |
+| --- | --- |
+| 1 | 2.2: groups are arms or regimens, with a table per kind of fit; the caller resolves the pair. 2.3 corrected. Exact-law test and cell H |
+| 2 | 2.2: the cap is the route's floor today. Test on every route |
+| 3 | 3: `joint.py`, the Riesz pre-check, `riesz/longitudinal.py` and `at_clip` added. Hazards keep a scalar interval, the smallest r over causes and levels (2.4) |
+| 4 | 3 and 4: `longitudinal_key` reads the setting; mediation states it |
+| 5 | 2.4: the hazard ceiling stays at .9995, with the reason and the earlier probe |
+| 6 | 2.4: the check covers the separable and one-step walks; pilots, a test and a cell F arm |
+| 7 | 5.1: sizes at the piloted bias, rate limits in place of a zero count, the .001 law gated, controls name their estimand |
+| 8 | Two-visit pilot, cells G and I. 2a.3 lists only what was tried. 2.2 fixes the weights |
+| 9 | 5.2: classes from theory, a named probe list, and what each R comparison covers |
+| 10, 11 | 2.3 |
+| 12 | The check now compares with the initial fit. At slack 1e-11 it changed 0 of 226 converged fits; the earlier form changed 24 of 229 |
+| 13 | 3 and 7 |

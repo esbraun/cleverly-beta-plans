@@ -1,6 +1,6 @@
 # X337 plan: a targeting floor that follows the outcome's events
 
-Rev 1, 2026-12-25
+Rev 2, 2026-12-25
 
 Code is cited at cleverly-tmle `9d282be4`. Pilot numbers are in [evidence/results.md](evidence/results.md).
 
@@ -17,7 +17,7 @@ No source read gives a rule for the floor. Section 2 derives this one, and secti
 
 **Ships**
 1. A default floor and ceiling for logistic targeting that follow the outcome's own mean and effective events, on every route of section 3.
-2. A likelihood check on each step of the iterative hazard walk (section 2.4).
+2. A likelihood check in the hazard walks (section 2.4).
 3. `submodel_alpha="auto"` as the default. A number still sets the fixed symmetric pair, for agreement with R.
 
 **Changes for a user.** Fits whose predictions stay inside [.0005, .9995] do not change at all. An explicit number, .9995 included, reads `experimental`: the fixed floor is the defect.
@@ -34,28 +34,47 @@ Let Q be the initial outcome fit on the unit scale and δ the floor. Targeting s
 
 ### 2.2 The rule
 
-For a regression with outcomes y in [0, 1], observation weights w and scored rows S:
+Take one regression with outcomes y in [0, 1] and its scored rows. Split the rows into **groups**: the arms, or the regimens, whose predictions the fit moves. For each group, with observation weights w:
 
 - m = Σwy / Σw, and E = (Σwy)² / Σ(wy)², the effective number of events. For an unweighted binary outcome E is the event count.
-- r(y) = m / (√E · max(1, log E)).
-- floor = min(.0005, r(y)), and ceiling = 1 − min(.0005, r(1 − y)).
-- Per column: r is computed on the scored rows where the column of the scoring covariate is nonzero, and the smallest value is used. For arm means this is each arm. A column with no event is skipped. If every column is skipped, the floor is .0005.
+- r(y) = m / (√E · max(1, log E)). A group with no event is skipped.
 
-The pair is computed once per fluctuation, before the first step, from arguments the solver already has (`outcome`, `weights`, `observed`, `submodel`). It is then fixed for all steps and for every carried fit.
+Then floor = min(cap, r(y) over groups) and ceiling = 1 − min(cap, r(1 − y) over groups). If every group is skipped, r is the cap. The **cap** is the route's floor today: 1e-5 for the dose curve and .0005 elsewhere. So no route's floor can rise.
+
+| fit | groups |
+| --- | --- |
+| arm means, ATE, ATT, ATC, working models over arms, C-TMLE, DR-TMLE, Riesz | the observed arms, never the score columns |
+| rules, stochastic policies and tilts over a discrete treatment | the observed arms |
+| continuous dose: shifts, working models, curves | one group. No arm has its own mean there |
+| natural course | one group |
+| a node of `LTMLE`, blips, SDR | the rows followed at that node, per regimen |
+| longitudinal working model | the rows followed at that node, per stacked regimen |
+| hazard walks | each cause by observed treatment level, over person-visits at risk |
+| mediation | the observed arms for outcome-scale fits, and the arms for the intermediate probability |
+
+**Weights.** m and E use observation weights only. They never include the inverse-probability weight that the sequential solver receives inside `loss_weights`, or the clever covariate.
+
+**Who computes it.** The caller resolves the pair once, before the first step, and passes one `OutcomeFloor` to the solver and to everything else that clips. The solver does not know the arms, and takes no default. The pair then stays fixed for all steps and carried fits.
 
 ### 2.3 Why it is enough
 
-- **Bias.** The floor moves the start by at most r, on rows with Q < r. For an outcome with mean m and E effective events, the SE of its mean is of order m/√E when events are rare. So the bias is at most of order 1/log E in SE units, and only when the propensity is wrong and much of the population lies under the floor. It goes to zero. With E = 40 the worst case is about .27 SE, against no bound today. In the pilots the rule agrees with the tiny floor to two decimals in every cost cell, and to .28 SE in the binary cells, where E is small.
-- **The upper side** is the same argument for 1 − y. For a cost outcome the ceiling can stay at .9995 of the range. By Markov's inequality P(Q > .9995) is about m at most, so that bias is at most .0005 · m, far under the SE.
-- **The rule reads held-out outcomes.** Cross-fitting refuses an outcome scale read from the data, because the estimand's map would move. Here the scale stays declared. The floor changes the start by at most r whatever value it takes. Clips at a scalar level form a monotone one-parameter class, so no new empirical-process condition is needed.
-- **The influence curve is unchanged.** The derivative of the estimate in the floor is bounded by P(Q < floor), and the floor's own error is of order m/√E · r/m. The product is of smaller order than the SE.
+- **Bias of an arm mean.** The floor moves the start by at most r, on rows with Q < r. The SE of a group's mean is of order m/√E when its events are rare. So the bias is of order 1/log E in units of the reported SE, and only when the propensity is wrong and much of the group lies under the floor. It goes to zero. The constant depends on confounding and noise, so this is a rate and not a bound for one sample. The rule promises nothing below about 10 effective events in a group.
+- **Pooling arms breaks this.** With one pooled m the bias of a low-risk arm is of order √(E_high/E_low)/log E, which has no bound. That is why groups are arms.
+- **Contrasts.** The bias of a difference is at most the sum of the two arms' biases. In units of the contrast's reported SE it is small when the arms are. The sampling SD of a contrast can be far below its reported SE under a wrong propensity, so an SD-based gate is stricter than the claim.
+- **The upper side** is the same argument for 1 − y. For a cost outcome the ceiling can stay at .9995 of the range: by Markov's inequality that bias is at most about .0005 · m.
+- **The rule reads held-out outcomes.** Cross-fitting refuses an outcome scale read from the data, because the estimand's map would move. Here the scale stays declared. Clips at a scalar level form a monotone one-parameter class, so no new empirical-process condition is needed.
+- **The influence curve is unchanged.** The derivative of the estimate in the floor is at most P(Q < floor), and the floor's own error is of order r/√E. The product is of smaller order than the SE.
 - **Linear-remainder check.** The rule fits no reduced regression on an estimated index. The remainder does not have that form.
 
-### 2.4 The hazard walk
+### 2.4 The hazard walks
 
-m is events of the cause over person-visits at risk, pooled over visits, and E uses the same rows. Pooling gives a total bias of at most (1/√E log E) times the cumulative risk.
+**Floor.** One scalar floor per fit: the smallest r over causes and treatment levels. m is events over person-visits, pooled over visits, so the total bias is at most 1/(√E log E) times the cumulative risk. One scalar keeps `HazardInputs.bounds` a scalar interval, so no array bounds are needed. A common cause then sits under the floor of a rarer one. A floor for a cause 20 times rarer gave no runaway in 300 draws, and the SD moved by −6% to 3%.
 
-A lower floor makes a latent fault of the iterative walk reachable. `_secant_step` (`longitudinal/hazard.py:3722`) accepts any step that lowers the score norm. A hazard driven to 1 also has a small score, so a walk can end at a risk of 1.0. The check: accept a secant step only if `walk_loss` does not rise, with the relative slack `_LINE_SEARCH_SLACK`; otherwise take the maximum-likelihood step that is already the fallback. That step cannot raise the loss. The solution set is unchanged, because the solution of the submodel path starts from the initial fit and gains likelihood at each fluctuation.
+**Ceiling.** It stays at .9995. A hazard near 1 leaves almost nobody at risk, so its clip moves the risk by at most .0005 of those still at risk. An early probe that raised the ceiling to .9999 had 2 runaways that reported convergence.
+
+**Likelihood check.** A lower floor makes a latent fault reachable. `_secant_step` (`longitudinal/hazard.py:3722`) accepts any step that lowers the score norm, and a hazard driven to 1 also has a small score. The check: reject a secant step whose `walk_loss` is above the loss of the **initial** fit, with relative slack 1e-11, and take the maximum-likelihood step that is already the fallback. A fluctuation cannot make the likelihood worse than its start, so a state that fails is not the TMLE's. The check changes no score equation. It changed none of 226 fits that converge today. Comparing with the previous step instead moved 19 of 195, so it is rejected.
+
+The separable walk (`separable.py:1255` to `:1283`) and the one-step walk record the loss already. The same condition applies when they choose the state to report. Both ran without a runaway (84 and 32 draws).
 
 ### 2.5 Alternatives rejected
 
@@ -64,6 +83,7 @@ A lower floor makes a latent fault of the iterative walk reachable. `_secant_ste
 | a fixed tiny floor (1e-9) | with 1-nearest-neighbour fits the SD rises by 24% to 118%; hazard walks run away |
 | m · min(.0005, 1/n) | repairs the bias, but reads n and not events: hazard walks run away |
 | m · .1/√E | the same: 17 runaways in 574 fits |
+| the smallest r over score columns | an intercept column pools the arms: 2.34 SE bias and no converged fit in the low-risk arm |
 | m · .3/√E | works, but the bias in SE units does not go to zero |
 | a warning, or `experimental` on wide bounds | leaves a wrong estimate, and cannot see rare binary outcomes |
 | the linear fluctuation by default | leaves the outcome's range |
@@ -71,14 +91,14 @@ A lower floor makes a latent fault of the iterative walk reachable. `_secant_ste
 
 ## 2a. Early challenge
 
-1. **Can it work at all?** A version with no floor and the true outcome model has no bias, and the rule matches it to two decimals in 10 cost cells and to .28 SE in 4 binary cells. The check that could kill the idea was stability with learners that predict exactly 0. It did kill the first two rules (2.5). The third passes: SD ratio 1.000 to 1.003 at a common rare risk, 1.12 at a risk of .001 with 25 draws, and 0 runaways in 620 hazard fits.
+1. **Can it work at all?** A version with no floor and the true outcome model has no bias. The rule matches it to two decimals in 10 cost cells and to .28 SE in 4 binary cells. The check that could kill the idea was stability with learners that predict exactly 0. It killed the first two rules (2.5). The third passes: SD ratio 1.000 to 1.003 at a risk of .0185, 1.09 to 1.14 in the low arm at a risk of .001, and 0 runaways in 341 hazard draws with the check.
 2. **Which routes reach the code?** Section 3.
-3. **Which input would break the rule?** Tried: 1-NN and unpruned trees with 7 to 700 events; bounds up to 100,000,000; half zeros; low noise; arm risks 100 to 250 times apart. The worst found are a 12% larger SD (1-NN, low-risk arm, .001) and a bias of -.81 SE where no floor gives -.67 (10 draws). Not tried: a population where most rows have a risk far under the floor and E is under 20; heavy weights; clusters. Section 5 cell F and section 4 cover them.
-4. **What ends the row?** The row stops with no change of the default if cell F shows a converged runaway, or an SD ratio above 1.10 at the gated laws, and no rule of the same form passes. It then ships `experimental` for fits where the floor moves the initial estimate by more than .1 SE.
+3. **Which input would break the rule?** Tried: 1-NN and unpruned trees with 7 to 700 events; bounds up to 100,000,000; half zeros; low noise; arm risks up to 6,000 times apart, with a working model; 90% to 95% of rows near zero; lognormal weights with log-SD 1.7; two visits. The worst are a 14% larger SD (1-NN, risk .001) and a bias of −.81 SE where no floor gives −.67 (10 draws). With 3 events per arm 60% of fits do not converge. **Not tried:** clusters with few events. They do not enter the rule, and the few-cluster labels apply.
+4. **What ends the row?** It stops with no change of the default if cell F or I fails and no rule of the same form passes. It then marks a fit `experimental` when the floor moves the initial estimate by more than .1 SE.
 
 ## 3. Code
 
-One new type and one resolver in `utils/bounds.py`: `OutcomeFloor(lower, upper)` and `resolve_outcome_floor(spec, y, weights, mask, columns)`. `shrink_probabilities` takes the pair. Every private copy goes through them.
+One new type and one resolver in `utils/bounds.py`: `OutcomeFloor(lower, upper)` and `resolve_outcome_floor(spec, y, weights, groups, cap)`. `shrink_probabilities` takes the pair. The solvers take a required `floor=` in place of `alpha=`, so a caller that forgets it fails. In the point routes `estimators/targeting.py` (`solve_submodel`, `:640`) resolves it from the observed arms.
 
 | route | anchor | status |
 | --- | --- | --- |
@@ -96,25 +116,27 @@ One new type and one resolver in `utils/bounds.py`: `OutcomeFloor(lower, upper)`
 | MSM on a continuous dose | `estimators/tmle.py:11093` | reads the pair |
 | EP learner and the learned rule with `loss="ep"` | `estimators/ep.py:1305`, `interventions/_rule_learners.py:418` | calls the resolver on its rows |
 | DR-TMLE | through the solver in `targeting.py` | changed; the mechanism clips stay |
-| Riesz TMLE, point and nested | `riesz/engine.py:686`, `:774`, `riesz/nested.py:304` | changed; the stage record keeps the pair |
-| `LTMLE`, blips, longitudinal MSM | `longitudinal/sequential.py:4754`, `:5005`, `longitudinal/msm.py:709` | changed; m and E of the node's pseudo-outcome |
+| Riesz TMLE, point, nested, over time | `riesz/engine.py:686`, `:774`, `riesz/nested.py:304`, `riesz/longitudinal.py:675`, `:701` | changed; the stage record keeps the pair, and `riesz/diagnostics.py` (`at_clip`) reads both ends |
+| Riesz pre-check for a root | `riesz/targeting.py:171` to `:186` | resolves nothing: takes the pair that the solve then uses |
+| stacked network and recursion starts | `longitudinal/joint.py:723` | the pair of the node's target; it now does `float(alpha)`, which fails on "auto" |
+| `LTMLE`, blips, longitudinal MSM | `longitudinal/sequential.py:4754`, `:5005`, `longitudinal/msm.py:709` | changed; m and E of the node's pseudo-outcome with observation weights |
 | nodes with a declared bound | `sequential.py:4832` | the pair on the rescaled node scale |
-| hazard `LTMLE`, collaborative and backward walks | `hazard.py:675`, `:1285`, `:4377`, `hazard_backward.py`, `collaborative.py:1329` | changed, one pair per cause; share clipped reads it |
-| separable effects | `separable.py:663` | changed, one pair per factor |
+| hazard `LTMLE`, collaborative and backward walks | `hazard.py:675`, `:1285`, `:4377`, `hazard_backward.py`, `collaborative.py:1329` | changed, one scalar pair (2.4); at a node with declared bounds the pair applies on the rescaled scale; share clipped reads it |
+| separable effects | `separable.py:663` | changed, one scalar pair (2.4) |
 | competing-event drift | `drift.py:813` | the hazard only; `g_a` and `g_r` keep .0005 |
 | mediation | `_mediation_targeting.py:292` to `:339`, `:420` to `:466`, `:587`, `:921` to `:923` | outcome-scale fits use the outcome's pair, intermediate probabilities their own; `g` at `:920` keeps .0005 |
-| dose-response curves | `dose_response.py:585`, `estimators/dose_response.py:284` | changed. `BOUND` is a fixed 1e-5 of the range, so the defect is 50 times smaller there and has the same form |
+| dose-response curves | `dose_response.py:585`, `estimators/dose_response.py:284` | changed, with cap 1e-5: `BOUND` is a fixed 1e-5 of the range, so the defect has the same form and is 50 times smaller |
 | contrasts, stored results, plots | read targeted arrays | untouched |
-| empty arm, no event, constant outcome | 2.2, last rule | floor .0005, as today |
+| empty arm, no event, constant outcome | 2.2 | the group is skipped; the cap if none is left |
 | unconverged fits | `failure="bounds_pinned"` | reads the pair |
 
 `Fluctuation` gets `outcome_floor`, so a caller never recomputes the pair. The implementation greps for `shrink`, `alpha` and `0.9995` once more and adds any route this table misses.
 
 **Settings.** `Targeting.submodel_alpha: float | "auto" = "auto"` (`methods.py:966`, `:3981`), and `alpha="auto"` on the engines (`tmle.py:2176`, `longitudinal/estimator.py:12527`, `mediation.py:966`, and the other constructors with .9995).
 
-**Support key** (`_support.py:2909`). No option means "auto". Any number is written into the key, so it matches no row. The derivative C-TMLE rows (`_support_rows.py:2894` to `:2940`) drop `submodel_alpha=.995`.
+**Support key.** No option means "auto". Any number is written into the key, so it matches no row. Today only `point_key` (`_support.py:2909`) reads the bound. `longitudinal_key` (`:3095`) must read it too, on every route that clips, or `LTMLE(alpha=.9995)` keeps its label. The implementation checks each other key builder. Mediation has no support key: its summary states a fixed number. The derivative C-TMLE rows (`_support_rows.py:2894` to `:2940`) drop `submodel_alpha=.995`.
 
-**Diagnostics.** `diagnostics.score_equations()` gives the pair and the share of scored rows that the floor moved at the start.
+**Diagnostics.** `diagnostics.score_equations()` gives the pair, the smallest E over groups, and the share of scored rows that the floor moved at the start. The `bounds_pinned` text (`iterative.py:129`) and `_summary/vocabulary.py:634` name the pair.
 
 ## 4. Tests
 
@@ -126,12 +148,16 @@ One new type and one resolver in `utils/bounds.py`: `OutcomeFloor(lower, upper)`
 | y → 1 − y mirrors the estimate | floor and ceiling are swapped, or one side is left out |
 | rare binary outcome, true Q, wrong g | the rule applies only to declared ranges |
 | the pair from integer weights equals the pair from repeated rows for m, and E follows its formula | the weights are ignored |
-| two arms with risks .0002 and .02: the pair is the low arm's | the columns are pooled |
+| two arms with risks .00005 and .3, arm means and a working model with an intercept: the pair is the low arm's, and the low arm is within .5 SE | the arms are pooled |
+| on every route, the resolved floor is never above that route's floor today, 1e-5 for the dose curve | the cap is wrong |
+| sequential node: the pair does not move with the propensity | `loss_weights` enters m or E |
+| `check_direction` and the solve receive the same object | the pre-check refuses a fit that can be solved |
 | predictions inside [.0005, .9995]: every array is identical to today's | the default moved an ordinary fit |
 | arm with no event, all outcomes 0, all 1 | division by zero |
 | hazard seeds 836 (c = -5) and 116 (c = -7): risk under .2 | the likelihood check is removed |
-| hazard fits that converge today without a fallback: identical | the check rejects good steps |
-| key of "auto", .9995 and .995 | an explicit number keeps a `supported` label |
+| at a fixed .9995, hazard fits that converge today are identical | the check rejects good steps |
+| the separable walk reports no state with a loss above its start | its fallback skips the check |
+| key of "auto", .9995 and .995, on a supported point fit and a supported `LTMLE` | an explicit number keeps a `supported` label |
 | the EP learner, C-TMLE and stack use the solver's pair | a private copy is left at .0005 |
 
 ## 5. Studies
@@ -140,32 +166,44 @@ One new type and one resolver in `utils/bounds.py`: `OutcomeFloor(lower, upper)`
 
 No comparator: R `tmle` has the defect. The reference is the known truth.
 
-| cell | law and fit | gate | control |
+| cell | law and fit | gate | control, and the estimand it must fail on |
 | --- | --- | --- | --- |
-| A | cost (gamma, shape 4), bounds 0 to 1,000,000, point TMLE, 5 folds, declared true outcome function, constant propensity, n = 5,000 | 99% interval of bias/SD inside ±.15, each arm mean and ATE | the same fits at .9995 must fail |
-| B | the same outcome, fitted log-link outcome model and fitted logistic propensity, n = 5,000 | SE ratio and coverage gates | none |
-| C | binary, risks .0001 and .02, as A, n = 20,000 | as A | as A |
-| D | hazard `LTMLE`, 6 visits, risks .0075 and .0046, true hazard, constant propensity, n = 20,000 | as A | as A |
+| A | cost (gamma, shape 4), bounds 0 to 1,000,000, point TMLE, 5 folds, declared true outcome function, constant propensity, n = 5,000 | 99% interval of bias/SD inside ±.15, each arm mean and ATE | .9995; `ey0` and `ate` |
+| B | the same outcome, fitted log-link outcome model and logistic propensity, n = 5,000 | SE ratio and coverage gates | none |
+| C | binary, risks .0001 and .02, as A, n = 20,000 | as A | .9995; `ey1` and `ate` |
+| D | hazard `LTMLE`, 6 visits, risks .0075 and .0046, true hazard, constant propensity, n = 20,000 | as A | .9995; the untreated risk |
 | E | the same law, fitted pooled logistic hazard and propensity | as B | none |
-| F | unpruned tree hazards, n = 1,000 and 4,000, and 1-NN point fits at a risk of .005 | no converged fit with a risk above .5; SD at most 1.10 times that at .9995 | the walk without the likelihood check at the two seeds |
+| F | unpruned tree hazards, n = 1,000 and 4,000 (hazard c = −5 and −7), and separable effects | runaways (risk above .5): the 99% upper limit of the rate is at most 1%. Runaways that report convergence: at most .5% | none; the two seeds of section 4 witness the check |
+| G | two-visit `LTMLE`, cost to 1,000,000, true regressions, constant propensity, n = 5,000 | as A | .9995; the untreated mean |
+| H | working model with an intercept, arm risks .002 and .3, true outcome model, constant propensity, n = 50,000 | as A, low-risk arm | pooled groups in a test, not here: at this law pooling does little harm |
+| I | 1-NN point fits, risks .005 (n = 4,000) and .001 (n = 20,000) in the low arm; tree fits over two visits, n = 4,000 | SD over its SD at .9995: at most 1.10, and at most 1.25 at the risk of .001 | the floor 1e-9 (ratios 2.2 and 1.8 to 3.3) |
 
-**Why A, C and D gate bias and not coverage.** With a wrong propensity the influence-curve SE is not guaranteed, so a coverage gate would test something this row does not claim.
+**Why bias and not coverage.** With a wrong propensity the influence-curve SE is not guaranteed, so a coverage gate would test something this row does not claim.
 
-**Sizes.** A, C and D: 2,000 draws. The 99% half-width is .058 SD, so a cell with no bias passes with probability above .999. B and E: 3,200 draws each. The guide gives a pass rate of .95 at 2,400 for the SE-ratio rule; the design test computes it at 3,200 and raises the number until all gated cells together reach .90. F: 2,000 pairs per law. The design test computes the chance that the SD-ratio gate passes at a true ratio of 1.03. Controls: the pilots give -7.3 SE (A), -3.2 SE (D) and -1.3 SE at 50,000 (C). **C must be piloted at 20,000 before the declaration**; if its control has power under .99, raise n.
+**Why 1.25 at a risk of .001.** That arm has about 10 events and a learner that memorizes. Three pilot blocks gave 1.12, 1.09 and 1.14 (77 draws). The limit is set now, before the study, and the page reports the ratio.
 
-**Budget.** About 6 CPU-hours: the pilots took .1 to .6 s a fit. Python only.
+**Sizes.** The rule has a small designed bias: −.05 SD in cell C (8,455 draws by the plan review). At 4,000 draws the 99% half-width is .041 SD, so a cell with that bias passes with probability .9999; at .08 SD it is .97. So A, C, D, G and H take 4,000 draws. B and E take 3,200, raised if the design test needs it. F takes 2,100 fits per law: the gates then allow 10 runaways and 3 that report convergence, and pass with probability above .99 at true rates of .2% and 1 in 4,000. I takes 2,000 pairs per law. The design test computes the product over all gated cells with the pilot biases of A, D, G and H at a few hundred draws each, and raises the sizes until it reaches .90. That pilot runs before the declaration.
+
+**Budget.** 15 to 25 CPU-hours at the pilots' .1 to 2 s a fit, most of it in D, E and I. Python only, on the placement of guide/studies.md.
 
 ### 5.2 Registered studies
 
-Method-benchmarking gives two reasons to rerun: a fix, or strong reason to believe a passing verdict is false. The implementation runs one probe script over each study on a changed path: 20 draws of each cell, counting fits where either pair moves a prediction.
+**The judgement from theory.** The new pair changes a fit only through rows whose prediction is under .0005 or above .9995. It moves an estimate by at most .0005 · P(those rows) before targeting. A registered cell with n up to 10,000 and arm means between .05 and .95 has an SE of .002 or more, so the shift is at most .25 SE times that share, and targeting removes most of it where the propensity is right.
 
-- No prediction moved in any fit: *unaffected*.
-- Moved: a paired probe of 300 draws at base and head. The verdict still passes with the shift added: *stands*, with a **Recorded before** row. Otherwise it reruns.
-- Expected to be moved: binary studies with tree or neighbour learners, and rare-hazard cells (`rare_hazard_10k`, `rare_hazard_wide`).
+| class | studies |
+| --- | --- |
+| *unaffected* | linear fluctuation; IPW, g-formula and survival-time studies that never reach the clip; the three mechanisms that keep .0005 |
+| *stands* by the judgement above, with a **Recorded before** row if any committed draw can move | all other logistic-targeting studies with means in [.05, .95] and n up to 10,000 |
+| **probe**: 300 paired draws per gated cell | `in_sample_design_width_events`, `in_sample_design_width_longitudinal`, `point_survival_hazard`, `hazard_msm`, `hazard_mtp`, `hazard_multinode`, `hazard_time_varying`, `hazard_time_varying_multinode`, `survival_node_bounds`, `option_ratio_trim_hazard`, `eliminated_competing_events`, `survival_ctmle` where it uses the discrete hazard, and any study with n above 10,000 or an arm mean outside [.05, .95] |
+| section 5.3 | derivative C-TMLE |
+
+A probed study *stands* when its verdict passes with the paired shift added, and reruns otherwise. "Unaffected" is never read off a sample of draws. The implementation turns this table into a list with one line per registered study, which the implementation review checks.
+
+**R comparators.** R `tmle` runs at a fixed .9995. The affected ones include `canonical_mar_attributable`, `canonical_mar_natural_course` and `canonical_mar_arm_indexed_cvtmle`. Their committed agreement is with `cleverly` at the same fixed pair, and stays valid as that. From now on the comparator leg passes `submodel_alpha=.9995` explicitly, and its label says that it covers the fixed pair. The new study covers "auto". No row claims R agreement for "auto".
 
 ### 5.3 Derivative C-TMLE (C10)
 
-Its rows were measured at .995, ten times today's default floor. Leaving them there keeps the defect on a supported route. The rows move to "auto". The paired probe covers every C10 cell. A cell whose fits are all identical at .995 and "auto" stands; any other cell reruns, because the label then speaks about a setting that was not measured. The R agreement check keeps `submodel_alpha=.995` explicitly, and the row says so.
+Its rows were measured at .995, ten times today's default floor. Leaving them there keeps the defect on a supported route. The rows move to "auto". The paired probe covers every C10 cell. A cell whose fits are all identical at .995 and "auto" stands; any other cell reruns, because the label then speaks about a setting that was not measured. The R agreement check keeps `submodel_alpha=.995` explicitly. It then covers .995 only, so it is not comparator evidence for the "auto" rows, and they say so.
 
 ## 6. Plots and assessment
 
@@ -182,7 +220,7 @@ Kinds in `_capability_sweep_support.py` and the plot result matrix: no additions
 
 ## 7. Docs
 
-`docs/user-guide/settings.md:105`, `methods-learners.md:1301`, `estimands.md` and `inference.md` where they describe `q_bounds`; `technical-reference/point-treatment-tmle.md:923` to `:937`; `collaborative-tmle.md:535` and the alpha caveat at `:1150`; `longitudinal-tmle.md` (hazard walk); `scope-and-refusals.md:127`, `:144`; `references.md` (R keeps the fixed floor); `method-evidence/` for the new study; release notes, which must say that estimates with rare outcomes or wide bounds can change. `docs/roadmap.md` has no item for this row.
+`docs/user-guide/settings.md:105`, `methods-learners.md:303` and `:1301`, `estimands.md` and `inference.md` where they describe `q_bounds`; `technical-reference/point-treatment-tmle.md:923` to `:937` and `:999`; `collaborative-tmle.md:535` to `:539` and the alpha caveat at `:1150`; `longitudinal-tmle.md` (hazard walk); `scope-and-refusals.md:127`, `:144`; `references.md` (R keeps the fixed floor); `method-evidence/` for the new study; release notes, which must say that estimates with rare outcomes or wide bounds can change. `docs/roadmap.md` has no item for this row.
 
 ## 8. Order and dependencies
 
@@ -190,7 +228,7 @@ Kinds in `_capability_sweep_support.py` and the plot result matrix: no additions
 2. Resolver, solvers and point routes, with their tests.
 3. Longitudinal, hazard check, mediation, private copies.
 4. Settings, key, rows, docs.
-5. Implementation review and the independent review, then pilot C, the declaration, its design review and the run.
+5. Implementation review and the independent review, then the size pilot, the declaration, its design review and the run.
 6. Probe of the registered studies, then the PR.
 
 X314 edits DR-TMLE targeting and is on hold: whichever merges second takes the other's version. X330 splits the registry later.

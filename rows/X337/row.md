@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: plan rev 1 written, in plan review; no library code
+status: plan rev 2 written, in repeat plan review; no library code
 owner: thread "Fix wrong intervals from wide outcome bounds [X337]"
-next: the plan review by a fresh session, then the independent challenge ([plan.md](plan.md))
+next: the repeat review of the fixes, then the independent challenge ([plan.md](plan.md))
 ---
 
 ## Log
@@ -12,3 +12,4 @@ next: the plan review by a fresh session, then the independent challenge ([plan.
 - 2026-12-25: claimed for triage, the plan and the plan review. The change is statistical: early challenge trial, row 5 of 5.
 - 2026-12-25: triage: real, S1. It also biases a binary outcome with risks under .0005 ([scope](scope.md)).
 - 2026-12-25: [plan](plan.md) rev 1: a floor of mean / (√E log E), with E the effective events, and a likelihood check in the hazard walk. Rare-event hazard fits had the same bias. Two simpler rules failed on stability ([pilots](evidence/results.md)).
+- 2026-12-25: [plan review](plan-review.md): amend, 1 blocker and 8 major, all adopted. Rev 2 sets the floor by arm, resolves it in the caller, caps it at each route's floor today, and compares the hazard walk's loss with the initial fit's.

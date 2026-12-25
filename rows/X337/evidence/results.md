@@ -1,6 +1,6 @@
 # X337 pilot results
 
-All on cleverly-tmle `9d282be4`, 2026-12-25. Bias is in units of the mean reported SE unless stated. "now" is the floor .0005 with ceiling .9995. "Tiny" is 1e-9. "Rule" is plan section 2. The point pilots set the pair by patching `shrink_probabilities`; the hazard pilots patch `HazardInputs.bounds`.
+All on cleverly-tmle `9d282be4`, 2026-12-25. Bias is in units of the mean reported SE unless stated. "now" is the floor .0005 with ceiling .9995. "Tiny" is 1e-9. "Rule" is the floor of plan section 2.2 with the groups named in each table. The point pilots set the pair by patching `shrink_probabilities`; the hazard pilots patch `HazardInputs.bounds`, pool the arms, and keep the ceiling at .9995.
 
 ## Bias with the true outcome model and a wrong propensity (`gain.py`)
 
@@ -67,3 +67,32 @@ The two runaway seeds (836 and 116) converge at ordinary values with the check. 
 ## Real learners and the declared range (`learn.py`)
 
 n = 3,000, linear fluctuation, bounds from 300,000 to 10,000,000,000. OLS, LassoCV and boosting give the same estimates to three decimals. The default library and a forest move by at most 1 in 1,250 to 1,950, with no trend. So the clip is the only part that reads the declared range.
+
+## Added for rev 2
+
+**The likelihood check** (`hz9.py`, `hz11.py`, `guard.py`, `guard2.py`; tree hazards, 6 visits, slack 1e-11). "Changed" counts fits that converge at .9995 without the check and move with it.
+
+| check | law | draws | changed | runaway under the rule |
+| --- | --- | ---: | --- | ---: |
+| loss not above the previous step | c = -5, n = 1,000 and 4,000 | 244, 56 | 19 of 195 and 5 of 34, by up to .020 | |
+| loss not above the initial fit | c = -5, n = 1,000 | 257 | 0 of 209 | 0 |
+| the same | c = -7, n = 4,000 | 84 | 0 of 17 | 0 |
+
+The seeds 836 and 116 converge at .128 and .098, and .021 and .023, with the second check. Converged share at c = -7: .20 at .9995, .87 under the rule.
+
+**A common event under the floor of a cause 20 times rarer** (`hz9.py`, first check): 0 runaways in 244 and 56 draws; SD .0265 against .0257, and .0103 against .0109.
+
+**Two-visit `LTMLE`** (`seq.py`), n = 5,000 and 40 draws, cost to 1,000,000, treated then untreated: now 1.15 and -16.09 SE, rule -.08 and -.05. With trees and a binary outcome of mean near .04 (n = 4,000, 60 draws) the rule and .9995 give the same SD to three decimals.
+
+**Working model with an intercept** (`msmarm.py`), low-risk arm:
+
+| risks, n, draws | now | pooled | by arm | tiny |
+| --- | --- | --- | --- | --- |
+| .00005 and .3, 200,000, 12 | 25.68, converged 0 | 2.34, converged 0 | -.19, converged .92 | -.05, converged 1.00 |
+| .002 and .3, 50,000, 50 | .09 | .28 | .29 | .29 |
+
+The .29 is shared by the tiny floor on the same draws.
+
+**Walks with two causes** (`sep.py`, trees, 3 visits, n = 2,000): separable 84 draws, one-step 32 draws, no risk above .14, SDs within 5% of today's. The separable fits converge in 4% and 5% of draws, with or without the rule.
+
+**1-NN, risk .001, low arm** (`arms.py`, by-arm floor): SD ratios 1.123 (25 draws), 1.093 (26) and 1.138 (26).
