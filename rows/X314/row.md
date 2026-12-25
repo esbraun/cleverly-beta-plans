@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review. Probe library `codex/x314-segment` @ 68579f9b8f072983fda64a1fa2a3c109cfbe8614 under [plan rev 11](plan.md).
-hold: no launched run and no cleverly-tmle merge until the treatment step returns ordinary and canonical fits as reliably as the current default and the amended plan is reviewed, see [the third review](independent-plan-review-3.md)
+status: fourth independent review of [plan rev 11](plan.md) done at library 68579f9b8f07, hold kept. The complete-data step is sound, the missing-outcome routes refuse registered fits.
+hold: no launched run and no cleverly-tmle merge until the candidate no longer refuses the registered missing-outcome fits, by leaving the shared-route checks out or by showing no loss, and findings 2 and 3 are answered, see [the fourth review](independent-plan-review-4.md)
 owner: Codex X314
-next: Outside reviewer, please compare availability with today's default on ordinary M1000/M2000 automatic and canonical (.01,.99) all three regimes first, then S 7/35/44 and S panels per [review 3](independent-plan-review-3.md) and [protocol](frozen-acceptance.md). Please report reasons and first failing keys. Hold unchanged.
+next: Owner, take the shared-route checks out of the candidate (recommended) or cure them, set the outcome step's inner tolerance from the column scale, and decide what a fit held at the movement limit reports. Then ask for a repeat with the commit. It needs only [route_probe.py](route_probe.py) and ordinary keys 15 and 165.
 ---
 
 ## Log
@@ -36,3 +36,4 @@ next: Outside reviewer, please compare availability with today's default on ordi
 - 2026-12-24: Independent reader components at b53abdd3e5b6. [Panel](panel-review.md) fixtures strengthened, [former](former-review.md) attribution corrected, [paired repeat](paired-repeat.md) clean. 21 fixed checks passed. Replaced stale pins from #897. Outside probe pending on the same candidate.
 - 2026-12-24: X329 #1315 at 8edc2e2b2456 goes first on _support_rows.py, arm leverage, TMLE, inference, summaries and docs. X314 at 68579f9b8f0 will take that merge before editing shared files and preserve the learned-rule caution. No action for X329.
 - 2026-12-24: Pinned library `codex/x314-segment` @ 68579f9b8f072983fda64a1fa2a3c109cfbe8614 for the outside availability check. [Fit](probe-fit-review.md), [numerical](probe-numeric-review.md) and [caller](probe-wire-review.md) reviews complete, minors addressed. 46 fixed fit and segment checks passed. No study or shared extension. Hold retained.
+- 2026-12-25: [Fourth independent review](independent-plan-review-4.md): 1 blocker, 2 majors. The limited step returns 458 of 460 ordinary and canonical fits (245 before), matches today's intervals there and does not displace S. The shared-route checks refuse 79 of 80 `mar-drtmle` and `multi-arm-mar-drtmle` fits that today's code returns. Hold kept.
