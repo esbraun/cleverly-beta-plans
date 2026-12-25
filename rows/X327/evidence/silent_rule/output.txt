@@ -1,0 +1,32 @@
+refused 0 []
+dose02 blip[A2:dose:intercept]: fits 400 SD 0.0878 median d 11.2 | withheld 0.247 | coverage today all 0.750, withheld(today) 0.000, shown(new) 0.997 | oracle 0.975 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 0.247 median events 1.09 label 0.000 [mean bias +0.0074]
+  middle constant blip[A2:dose:intercept]: fits 99 SD 0.0086 median d 11.2 | withheld 1.000 | coverage today all 0.000, withheld(today) 0.000, shown(new) - | oracle 0.000 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 1.000 median events 0.01 label 0.000 [mean bias -0.1006]
+  middle varies blip[A2:dose:intercept]: fits 301 SD 0.0714 median d 11.2 | withheld 0.000 | coverage today all 0.997, withheld(today) -, shown(new) 0.997 | oracle 0.864 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 0.000 median events 1.80 label 0.000 [mean bias +0.0430]
+refused 0 []
+dose blip[A2:dose:intercept]: fits 400 SD 0.0807 median d 15.8 | withheld 0.247 | coverage today all 0.777, withheld(today) 0.111, shown(new) 0.997 | oracle 0.965 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 0.247 median events 1.41 label 0.000 [mean bias +0.0057]
+  middle constant blip[A2:dose:intercept]: fits 99 SD 0.0244 median d 15.8 | withheld 1.000 | coverage today all 0.111, withheld(today) 0.111, shown(new) - | oracle 0.071 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 1.000 median events 0.14 label 0.000 [mean bias -0.0867]
+  middle varies blip[A2:dose:intercept]: fits 301 SD 0.0687 median d 15.8 | withheld 0.000 | coverage today all 0.997, withheld(today) -, shown(new) 0.997 | oracle 0.924 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 0.000 median events 2.22 label 0.000 [mean bias +0.0360]
+refused 0 []
+equi blip[A2:1:intercept]: fits 600 SD 0.0407 median d 48.7 | withheld 0.285 | coverage today all 0.783, withheld(today) 0.246, shown(new) 0.998 | oracle 0.943 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 0.285 median events 0.99 label 0.000 [mean bias -0.0019]
+  middle constant blip[A2:1:intercept]: fits 127 SD 0.0002 median d 49.4 | withheld 1.000 | coverage today all 0.000, withheld(today) 0.000, shown(new) - | oracle 0.000 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 1.000 median events 0.00 label 0.000 [mean bias -0.0300]
+  middle varies blip[A2:1:intercept]: fits 473 SD 0.0428 median d 48.7 | withheld 0.093 | coverage today all 0.994, withheld(today) 0.955, shown(new) 0.998 | oracle 0.941 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 0.093 median events 1.27 label 0.000 [mean bias +0.0056]
+silent0 first fits 600 constant 182 withheld 182 mismatches 0 events constant max 0.05 varies min 1.04 d<2: 0 min d 11.71 today all 0.6967 shown new 1.0
+silent0 modifier fits 600 constant 182 withheld 182 mismatches 0 events constant max 0.08 varies min 1.1 d<2: 0 min d 12.44 today all 0.7017 shown new 1.0
+refused 0 []
+sat3 ate_regimen[01 vs 00]: fits 500 SD 0.0069 median d 1966.0 | withheld 0.174 | coverage today all 0.946, withheld(today) 0.920, shown(new) 0.952 | oracle 0.938 | shown SE<SD/3: 0.000, coverage there - | median share 0.057 | events<.5 0.000 median events 48.23 label 0.406 [mean bias -0.0003]
+refused 0 []
+sat2 ate_regimen[01 vs 00]: fits 400 SD 0.0049 median d 1965.8 | withheld 0.347 | coverage today all 0.955, withheld(today) 0.928, shown(new) 0.969 | oracle 0.945 | shown SE<SD/3: 0.000, coverage there - | median share 0.000 | events<.5 0.000 median events 24.54 label 0.000 [mean bias +0.0000]
+silent1 modifier fits 468 constant 65 withheld 65 mismatches 0 events constant max 0.07 varies min 1.1 d<2: 0 min d 12.45 today all 0.859 shown new 0.9975
+silent1 contrast fits 468 constant 65 withheld 65 mismatches 0 events constant max 0.04 varies min 1.03 d<2: 0 min d 11.68 today all 0.859 shown new 0.9975
+silent40 modifier fits 600 constant 47 withheld 47 mismatches 0 events constant max 0.41 varies min 1.36 d<2: 0 min d 56.19 today all 0.9217 shown new 1.0
+silent40 contrast fits 600 constant 47 withheld 47 mismatches 0 events constant max 0.22 varies min 1.11 d<2: 0 min d 46.57 today all 0.92 shown new 0.9982
+refused 0 [] estimates ['blip[A1:1:intercept]', 'blip[A2:1:intercept]', 'blip[A2:1:A1]', 'blip[A2:1:L2]']
+blip[A1:1:intercept] fits 800 constant 200 withheld 0 mismatch 200 events constant max 145.07 varies min 69.44
+   shown coverage 0.956
+blip[A2:1:intercept] fits 800 constant 200 withheld 0 mismatch 200 events constant max 125.45 varies min 74.65
+   shown coverage 0.954
+blip[A2:1:A1] fits 800 constant 200 withheld 200 mismatch 0 events constant max 0.13 varies min 1.07
+   shown coverage 0.925
+blip[A2:1:L2] fits 800 constant 200 withheld 1 mismatch 199 events constant max 45.06 varies min 15.28
+   shown coverage 0.962
+smallest shown SE over the median 0.275 fits below .2 of it 0.0

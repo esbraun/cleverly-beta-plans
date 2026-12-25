@@ -1,5 +1,7 @@
 # X338 measurements, 2026-12-25
 
+Sections 5 and 7 to 10 test the share rule of plan rev 4, which row X340 replaced. Their laws and coverages still hold. Section 11 measures the ratio, and section 12 repeats the census with it.
+
 Code: cleverly-tmle `482e8188` (PR 1316, X319), so the leverage correction is already on. Coverage is of a 95% interval. "SE/SD" is the root-mean-square reported SE over the spread of the estimates. Each number rests on 200 to 1,000 draws, so a coverage has a Monte Carlo error of .01 to .025.
 
 ## 1. The finding, on the X54 law (`clip.py`)
@@ -155,3 +157,63 @@ With a0 = .4, no shift and 6,000 rows, only `never` clips more than 5% in every 
 | 1e-6 | .965 | .940 | .950 | .980 | .940 |
 
 With the stratum shift of section 7 the unclipped `never` and dose cover .915 and .920, so that setting is too thin for a control of four plans.
+
+## 11. The ratio of a coefficient (plan rev 5)
+
+Code: cleverly-tmle `36e56a91`. The omitted curves are computed outside the library, from the retained steps and the retention. Two fits a draw, at the bound and at $10^{-6}$.
+
+**The curve is linear in the cells' curves** (`identity.py`, 3,000 rows, observation weights). The largest difference between a coefficient's curve and the loaded sum of its cells' curves is 3e-14, on curves whose largest value is 4 to 77: `LTMLE` and `SDR` in sample and with two folds, and a one-step hazard fit with the identity and the logit link. The blip's shown curve, rebuilt from the same pieces as its omitted curve, has a mean of at most 2e-9 standard errors.
+
+**Working models** (`msmr.py`, law F).
+
+| fit, bound | draws | term | coverage, unclipped | median $R$ (largest) | withheld |
+| --- | --- | --- | --- | --- | --- |
+| two plans, .08, in sample | 200 | `always:S1` | .840, .930 | .764 (.905) | 1.000 |
+| same | 200 | `always:S0` | | 1.000 | 0 |
+| two plans, .08, five folds | 24 | `always:S1` | .875, 1.000 | .702 (.919) | 1.000 |
+| two plans, .08, `SDR`, five folds | 24 | `always:S1` | .833, .958 | .692 (.873) | 1.000 |
+| dummies, .12 | 60 | `never` | .900, .983 | .702 (.778) | 1.000 |
+| same | 60 | `first`, `second`, `always` | .917, .950, .967, each the same | .998, 1.000, 1.000 (smallest .964, .993, 1.000) | 0 |
+| dose, .12 | 60 | dose | .917, .983 | .775 (.837) | 1.000 |
+| dose, .055 | 140 | dose | .950, .979 | .940 (.999) | .586 |
+| dose, .05 | 60 | dose | .933, .967 | .966 (1.000) | .333 |
+
+**Blips** (`blipr.py`, two folds, the coefficients of visit 2). "Cells only" is the median ratio when the retention is left out of the omitted curve.
+
+| law, bound, rows | draws | term | coverage, unclipped | bias/SD | median $R$, cells only | withheld |
+| --- | --- | --- | --- | --- | --- | --- |
+| H, c0 -1, coin, .35, 12,000 | 60 | W | .750, 1.000 | .10 | .486, 1.000 | 1.000 |
+| same | 60 | 1 | .833, .983 | -.17 | .573, 1.000 | 1.000 |
+| H, c0 1.5, a2 -1, .35, 12,000 | 60 | W | .700, .950 | .01 | .640, .640 | 1.000 |
+| same | 60 | 1 | .917, .933 | -.08 | .698, .698 | 1.000 |
+| Q, .30, 8,000 | 70 | W | .186, .971 | 3.05 | .257, 1.000 | 1.000 |
+| same | 70 | 1 | .657, .957 | -1.12 | .535, 1.000 | 1.000 |
+| H, c0 -1, coin, .125, 12,000 | 260 | 1 | .950, .969 | | .95 to .96 | .423 |
+
+On law Q the retention is clipped on .06 of the rows followed to visit 2.
+
+**On the cut.** The shown intervals of the dose at .05 and .055, and of both coefficients of law H at .125 and at .13 (6,000 rows), 369 in all, cover .959. The unclipped fit covers .965 on the same draws.
+
+**Few followers.** Law N (`kap.py`, bound .05, c0 .8, a2 1.8, 4,000 rows, 240 draws), coefficient W: .879 against .925. $R$ passes in 10 draws, which cover .700, and the unclipped fit covers .700 on them.
+
+**The variance at the raw weights** was never under the one at the bound, in 2,980 readings of these laws.
+
+**The coefficient of W that `node_fit(2)` shows** (`blipr.py`, `inner.py`).
+
+| cell | covers the blip's truth | covers its own mean | $R$ from its cells | $R$ with the retention |
+| --- | --- | --- | --- | --- |
+| H, c0 -1, coin, .35 | .983 | .983 | 1.000 | .387 |
+| Q, .30 | .557 | .957 | 1.000 | .369 |
+| H, c0 1.5, a2 -1, .35 | .700 | .700 | .640 | .640 |
+
+With the retention, the inner coefficient is withheld in every draw of these cells, as the blip is. Near the cut the two part: on law S (a rare stratum with less retention, bound .15, 80 draws) the intercept's medians are .942 for the blip and .992 for the inner, and the blip alone is withheld in .525 of the draws.
+
+**Rows.** At 6,000 rows the unclipped fit of law H covers .904 for W in 280 draws. At 12,000 rows it covers .938 in 260 draws.
+
+## 12. Census with the ratio (`census_r.py`)
+
+`g_bounds="auto"`. No scored row and no retention was clipped in any fit: `blip-projection` (3 draws of each of 18 scenes), `projection-thin-cells` (6 draws of each of its 7 longitudinal cells) and `hazard-msm` (6 draws of each of 4 fits). So every ratio is 1 there.
+
+## 13. Commands of sections 11 and 12
+
+`msmr.py OUT MODEL ENGINE FOLDS BOUND A0 SHIFT ROWS DRAWS SEED JOBS` and `blipr.py OUT LAW BOUND C0 A2 ROWS DRAWS SEED JOBS`. Seeds: two plans 91 to 94 (50 draws each), folds 84, `SDR` 83, dummies and dose at .12 81, dose at .055 86 and 87, at .05 83; law H at .35 87, at .125 85 (80 draws) and 101 to 103, at .13 83; law Q 72; law N 61 to 64; law S 56. The draws are not kept.
