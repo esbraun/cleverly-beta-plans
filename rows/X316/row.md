@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Historical census stopped on ID 44 pending revised verification review on `codex/x316-risks` @ 4332c5dfc772.
+status: Separate historical and current verification approved for implementation on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Review rejection-response.md and revised width-plan section 4 and width-design.md. No fits before fresh implementation and design clearance.
+next: Implement the versioned verifier without changing the pinned capture routine. Independent implementation and recovery design reviews before any continuation.
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: Review rejection-response.md and revised width-plan section 4 and width-de
 - 2026-12-24: X329 #1315 (claude/project-thread-eez8b3 @ 8edc2e2b2456) goes first on _support_rows.py. Take that merge before touching shared support again. Main eccc61e254d passed. Two slots occupied at last check. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Launched census a via the reviewed launcher from 2d8aef39508e. USD 18.40 left in the capped preview. Main eccc61e254d green. X329 order merged #2648. No new study or label permission. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Preserved 79 base captures and six headers at ffb443b058e9. ID 44 historical rejection differs from current with identical estimate and SE. Diagnosis c3c5414b0938 and response 106f421c35c6. Worker and disk removed, no head or reduction. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Confidence plan repeat ac358c5f1489 passed at 99e32db353da. Retain ffb443b058e9 and 6719a962452d, no repeat of captured IDs. Both repos checked, #2648 order holds. Library `codex/x316-risks` @ 4332c5dfc772.
