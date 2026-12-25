@@ -19,7 +19,7 @@ The interval of `ey_learned_rule` reads `supported` (row `T39`, `src/cleverly/_s
 
 ## What to settle
 
-1. Whether the label of `ey_learned_rule` and `ate_learned_rule` reads U, or whether the value reads `experimental` at every fit. The [check of X331's challenge](../X331/independent-plan-review-check.md) shows that no limit on U has a floor: the fits that pass it are often the ones that miss. Judge it by the standard of X331 plan section 2b, once the owner has answered there.
+1. Whether the label of `ey_learned_rule` and `ate_learned_rule` reads U, or whether the value reads `experimental` at every fit. The [check of X331's challenge](../X331/independent-plan-review-check.md) shows that no limit on U has a floor: the fits that pass it are often the ones that miss. Judge it by the standard of X331 plan section 2b, where the owner chose `experimental` at every fit for the optimal value (2026-12-25).
 2. Whether a variance that holds the extra part is possible instead, which would be better than a label.
 3. A contrast of a learned rule with a regime that it copies in every fold reads 0 with interval [0, 0] and no p-value, and reads `supported`. X331 settles it for `ate_optimal_rule`; `ate_learned_rule` was not checked.
 

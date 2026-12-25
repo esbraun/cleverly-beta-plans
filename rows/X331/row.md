@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Say how far the optimal rule's value interval can be trusted as covariates grow](scope.md)
-status: plan rev 5, waiting for the owner's decision on the label (plan section 2b)
+status: plan ready (rev 6), no open finding
 owner: thread "Correct optimal-rule value support label [X331]"
-next: the owner's answer; then implementation after X329 merges. No library code before the answer
+next: implementation, on a main that holds X329
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: the owner's answer; then implementation after X329 merges. No library code
 - 2026-12-25: [check of rev 3](plan-review-rev3.md): 2 majors, 4 smaller; plan rev 4 answers them and a closing check found five text errors, corrected. Independent challenge of the plan asked for at 4793afe8d.
 - 2026-12-25: Independent challenge of plan rev 4 and its check landed ([check](independent-plan-review-check.md)). No blocker. Two majors, both about the label, to close before any code: its conditions select intervals that miss (1), and no gate would show it (10). The extension stands. Owner's decision needed: keep the label with corrected limits, or `experimental` at every fit that gets the extension.
 - 2026-12-25: plan rev 5 answers all eleven checked findings (plan section 10). It is written on the check's recommendation, `experimental` at every fit of the optimal value, in-sample included. Only section 2b changes under another answer. X334 opened for MOVER limits of nearly equal means.
+- 2026-12-25: owner's decision: the optimal rule's value always reads `experimental`, in-sample fits included. This closes the challenge's two majors. Plan rev 6 records it.
