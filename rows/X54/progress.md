@@ -66,11 +66,23 @@
 - **Recheck of S-l2 passes** (`diag/l23-check/`): 12 random keys refitted on another machine and judged
   with separate code (1,101 readings): no decision and no lost count differs, and every statistic agrees to
   2e-14 relative. One of the 12 fits nothing, because all its gated cells are deferred.
-- **S-l3**: 12 of 14 assignments done; W12 and W13 are running. A first read shows the reds that plan 5.9
-  expected. Its recheck uses `--fitted`.
-- Next, for S-l3: resolution run, combine (`few_cluster_longitudinal_record --resolution`), recheck,
-  registration (plan section 7, 8 step 9), independent review, PR. No key was listed below target, so no rerun.
-  Each study's runs, resolution and record use its own declared commit.
+- **S-l3's property run is finished** (12-25): 1,231 keys. Deferral left 420 cells without a verdict or a
+  standing red, all on `k2_l2_none_survival` at 4 to 10 clusters: the pilot's clear red at 10 came from lost fits
+  on `equal40`, which passed in the run. The resolution run (branch `claude/x54-l3-property-resolution`)
+  decided them, all red, `unequal40` at 10 included, so those floors are 11 or 12.
+- **S-l3's record** is on cleverly-tmle `claude/x54-l3-record` (one commit on `e5c227d3`, about 165 MB):
+  180 floors, 41 kept and 139 raised, 60 at 40 (all ten designs that plan 5.9 predicted). Both tests of
+  the committed-record module pass on it. No defect found: the reds are short coverage on the
+  three-level, three-node designs and `msm=` fits the package refuses on the competing and survival ones.
+- **Recheck of S-l3 passes**: 12 random keys with fits, 1,354 readings, no decision or lost count
+  differs, statistics equal to 2e-14.
+- **Bias test** (S-l2's independent review, B3), replayed on all of S-l3 with each cell's own variance
+  (`diag/l23-check/s-l3/bias-replay.txt`): 3 of 32,066 cells turn from fail to pass, all below a standing red
+  of their key; 93 pass at a neighbouring look; 6 need a later look than their fit reached, and pass
+  there (`bias_open.py`). No floor moves. With the normal-errors variance instead, one cell turns from pass to fail (cross-fitted
+  `k3_l2_none_end` `msm_logit` at 6), below that key's floor of 10.
+- **Registration of S-l3** is its own phase: `register-l3-brief.md`, branch `claude/x54-l3-register`.
+- Next: the two registrations, in order.
 - **Registration of S-l2** is its own phase: `register-l2-brief.md`, branch `claude/x54-l2-register`.
   The record goes to `claude/x54-l2-record`.
 - Open decisions: none.
