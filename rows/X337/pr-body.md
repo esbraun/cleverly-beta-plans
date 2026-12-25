@@ -5,7 +5,7 @@ Row: X337
 
 ## What changes for a user
 
-`submodel_alpha` (and `alpha` on the engines) now defaults to `"auto"`. The limit on predicted outcomes follows the observed outcomes instead of a fixed 0.0005 of the declared range. **Estimates and intervals can change** where an outcome is rare or `q_bounds` is wide; where no predicted outcome reaches the old limit, they do not change. `submodel_alpha=0.9995` gives the old fit, which now reads experimental. An estimate whose correction step has no solution withholds its interval (`separated_score_plugin`).
+`submodel_alpha` (and `alpha` on the engines) now defaults to `"auto"`. The limit on predicted outcomes follows the observed outcomes instead of a fixed 0.0005 of the declared range. **Estimates and intervals can change** where an outcome is rare or `q_bounds` is wide; where no predicted outcome reaches the old limit, they do not change. `submodel_alpha=0.9995` gives the old fit, which now reads experimental. An estimate whose own correction step has no solution withholds its interval (`separated_score_plugin`), and other estimates of that fit read experimental.
 
 ## Docs
 
