@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether registry rows need a cap on covariates squared over n](scope.md)
-status: waiting for independent review of cleverly-tmle commit `39071355` (merge base `1cc77dba`)
+status: implementation done and reviewed; cleverly-tmle PR 1326 open at `4e8f3363`
 owner: thread "Build covariates squared cap [X328]"
-next: fix the findings of the implementation review, the independent review and the repeat review of [plan.md](plan.md) rev 6
+next: merge once CI is green, then close the row
 ---
 
 ## Log
@@ -25,3 +25,4 @@ next: fix the findings of the implementation review, the independent review and 
 - 2026-12-25: [implementation review](implementation-review.md): 0 blockers, 2 majors, 6 minors, all fixed in `8978dd6f`. Major first found in the finished change: `fitted_columns` counted the intermediate variable in models that never read it. The other: three row sentences still covered any other learner.
 - 2026-12-25: [repeat review of the fixes](implementation-review.md): accept, 4 minors, fixed in `39071355`, which has main with the split support registry merged in.
 - 2026-12-25: Independent review of the change (`467d1647...8978dd6f`) and its check landed ([check](independent-review-check.md)). No blocker. One major, older than the change: the licence follows the learner object after the fit (2). Three sentences to correct before the merge (4, 6, 7). No repeat is needed.
+- 2026-12-25: [independent review](independent-review.md) of the change, [checked](independent-review-check.md): 0 blockers, 1 confirmed major first found after the code (the license followed a learner changed after the fit; older than this change), 7 smaller. All fixed in `4e8f3363`. [X346](../X346/scope.md) opened for the other readers of the live learner.

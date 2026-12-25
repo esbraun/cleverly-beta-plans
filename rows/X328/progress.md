@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: implementation. Caps, notes, tests and documentation are on the cleverly-tmle branch, pushed.
+- State: done and reviewed. The cleverly-tmle pull request is open.
 - Plan: [plan.md](plan.md) rev 7, after the repeat review of the column cap.
 - Branches: `claude/project-thread-pq4e4o` in cleverly-tmle, from main `467d1647`.
 - Open PRs: none. The cleverly-tmle PR opens when it is ready to merge.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: repeat review of the fixes, the independent review, then the pull request ([pr-body.md](pr-body.md)).
+- Next step: merge once CI is green, then close the row.
 
 ## Log
 

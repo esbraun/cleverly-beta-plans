@@ -191,3 +191,8 @@ Every width is right.
 The tried fix is `fix.patch`, against `8978dd6f`. The probe scripts are beside it.
 
 The tried fix is [fix.patch](evidence-review/fix.patch), against `8978dd6f`. At `39071355` only its hunk in `validation-methods.md` needs a hand edit. The probe scripts are beside it.
+
+## Answer
+
+The tried fix is adopted for all eight findings, in cleverly-tmle `4e8f3363`, after a read of each hunk. The docs hunk was written again by hand on the new text.
+The other live readers of finding 2 are row [X346](../X346/scope.md). The targeted modules pass (11,404 tests), and the type checker, the docs build and the impact check are clean.
