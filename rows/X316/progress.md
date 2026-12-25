@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: Both historic G51 claims findings resolved on branch. G51 future scope pending. Retain V 8f693ae556ce and original P at 4332c5dfc772 for missing G14 IDs. G17 excludes 3160503.
+- State: G14 ready after capacity wait. Frozen V and both owners unchanged. G51 decision pending. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 42b6aabcc3b. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: none. Census b assigned subject to preflight. Scratch: x316-width-census-b and VM ~/x316-width under width-census-draft.md.
@@ -50,4 +50,4 @@
 
 ## Next
 
-- Next step: Recheck main, fleet and budget for G14 under frozen 8e279133f6bf assignment. No G51 runs without scope decision.
+- Next step: Use 8e279133f6bf with V 8f693ae556ce and original owners. Recheck shared capacity and ledger before launch.
