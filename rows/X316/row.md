@@ -3,7 +3,7 @@ priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
 status: Historical census stopped on ID 44 pending revised verification review on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Review rejection-response.md and revised width-plan §4 and width-design.md. No fits before fresh implementation and design clearance.
+next: Review rejection-response.md and revised width-plan section 4 and width-design.md. No fits before fresh implementation and design clearance.
 ---
 
 ## Log

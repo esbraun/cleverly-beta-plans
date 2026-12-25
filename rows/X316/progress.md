@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Review rejection-response.md and revised width-plan §4 and width-design.md. No fits before fresh implementation and design clearance.
+- Next step: Review rejection-response.md and revised width-plan section 4 and width-design.md. No fits before fresh implementation and design clearance.
