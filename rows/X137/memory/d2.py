@@ -12,5 +12,7 @@ def one(job):
     p = subprocess.run(cmd, env=ENV, cwd=CODE, capture_output=True, text=True)
     print("ok" if p.returncode == 0 else "FAILED", mode, (p.stdout if p.returncode == 0 else p.stderr).strip().splitlines()[-1][:300], flush=True)
 jobs = [(c, m) for m in ("traced", "resident") for c in CELLS if not (m == "traced" and CELLS[c].jobs > 1)]
+FIRST = [s for s in os.environ.get("FIRST", "").split(",") if s]
+jobs.sort(key=lambda j: not any(s in j[0] for s in FIRST))
 with ThreadPoolExecutor(JOBS) as pool: list(pool.map(one, jobs))
 print("DONE", flush=True)

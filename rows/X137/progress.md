@@ -2,18 +2,26 @@
 
 ## Current state
 
-- State: plan phase done. `plan-remaining.md` rev 5 covers what is left: `GLM` by row blocks, the
-  baselines' curves, `from_long_panel`, memory guards, the hazard walk's score scale. Four plan
-  reviews; the last found no blocker or major (`plan-remaining-review-4.md`). The audit findings
+- State: implementation. Parts A, B, C, E and D2's code are on cleverly-tmle branch
+  `claude/project-thread-yxkfho`; `plan-remaining.md` rev 5 is the plan. The audit findings
   are all merged (#1026, #1097, #1130, #1140, #1143).
+- Deviations from the plan, all numerical and exact: the g-formula's class derivatives also run
+  without a dense Jacobian (3,535 to 640 MB and 87 to 18 s on 20k x 50, 5 nodes, 3 causes). The
+  GLM's design blocks are column-ordered and keep the old Gram product, because the row-ordered,
+  symmetric one made near-collinear logistic fits fail more often (review 1). A binomial or
+  multinomial fit of one block (4,096 rows) now equals the old one bit for bit.
+- Memory grids: D1 `memory/sched.py` (code 54b7a78a; two cells at 95610a2b read 0.0% and 1.7%
+  lower, so the records stand), D2 `memory/d2.py` (final code). `memory/collect.py` writes the D1 records into
+  the repository.
 - Not statistical, so no early-challenge number. If a result moves past the plan's section 4
   tolerances, that part stops and the row joins the trial.
-- Branches: none. Open PRs: none. Running jobs: none. Open decisions: none.
+- Branch: `claude/project-thread-yxkfho` in both repositories. Open PRs: none. Running: the two
+  memory grids, and the equivalence runs (`brief-equivalence.md`, `eq/`) in their own thread.
 - Eric's memory line for IPSI and SDR: 8 designs plus fold-mechanism records (12-11, #1143).
-- Next step: implementation on a new cleverly-tmle branch from main, in the order of plan section 7
-  (A, B, C, E, D1, D2). `remaining/glmpatch.py` and `remaining/walkproto.py` are working prototypes
-  of parts A, B and E; multinomial and `interactions > 1` fits have none. Check the X140 row for
-  open work in `collaborative.py`, `methods.py` and `_memory_guard.py` first.
+- Next step: refit D1 and D2, the acceptance runs of plan section 4 on an idle machine, a second
+  review of the guard, the equivalence report and its `recorded-before.md` rows, the PR.
+- X140 edits `_score_parts`, `_score_block` and `solve_per_horizon` on top of this row and merges
+  second; tell its thread if one of them or `_closed_scale` changes after 394c8a57.
 - At the close, move `audit-evidence-X157.md`, `-X164.md` and `-X167.md` to the rows that cite them.
 
 ## Log
@@ -42,3 +50,8 @@ One dated entry per step, newest last.
   Part 4 (X157-F6, X164-F6, coordinator 06:42Z): ladder on main and part 4, guard recheck (17 IPSI
   cells, predicted / peak 1.52 to 2.08), Opus review READY; merged as #1143. Row paused for 0.2.11.
 - 2026-12-24: remaining parts measured on 0.2.12, plan written and reviewed four times (rev 5).
+- 2026-12-24: parts A, B, C, E pushed; review 1 of them (no blocker, 1 major: near-collinear logistic
+  fits) remediated in 95610a2b.
+- 2026-12-25: D2's guard pushed (394c8a57); review 2: 2 blockers (the g-formula's unit copies and
+  g-computation's per-level predictions were not modelled), 3 majors. Both terms added with combined
+  cells, the margin kept at 1.35, and every cell measured again.
