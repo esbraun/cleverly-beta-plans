@@ -5,7 +5,7 @@
 - State: parts A and B are written, reviewed twice and fixed at cleverly-tmle `6ec8c3c8` (`implementation-review.md`, `implementation-review-2.md`). The acceptance runs are next: `acceptance/brief.md`. Plan rev 7.
 - Branches: cleverly-tmle `claude/project-thread-96g4e3`. It holds a merge of X137's branch at 394c8a57 (hazard walk), so X140 merges after X137.
 - Open PRs: none.
-- Running jobs: none.
+- Running jobs: the acceptance runs, in their run-only thread (`acceptance/brief.md`).
 - Open decisions: none.
 - Pins: `python -m tests.unit._ctmle_search_pins --exact` compares 27 point searches with the numbers recorded at the baseline. All are equal. Do not record the file again.
 - Next: the run-only thread for `acceptance/brief.md` (at most about 30 core-hours); then the price calibration and the memory guard check, docs and the PR. Rerun `--exact` and `tests/unit/test_survival_ctmle_search_speed.py` after main is merged in.
@@ -26,3 +26,6 @@ One dated entry per step, newest last.
 - 2026-12-25: part B: every trial compared with its whole position is equal (14 test designs, and 3,569 more trials with n 200 to 4,000 and T 10 to 20, 481 of them at 4 BLAS threads). Rev 6 drops the node padding.
 - 2026-12-25: implementation review 1: two blockers (a lost refusal, a new warning) and three majors, no estimate differs. Fixed at `a36ce9bc`; plan rev 7.
 - 2026-12-25: repeat review: merge after fixes, one minor and one nit, fixed at `6ec8c3c8`. Acceptance scripts tried at a twentieth of n: every result equal, survival searches at 0.46 to 0.49 of the baseline time.
+- 2026-12-25: price recalibrated (`price/`): terms for a trial and for its censoring predictions, and one Newton law each for treatment and stacked censoring fits (review 3), held-out cell 0.80 to 1.16 of its price, check at n 100,000, w 100 0.86 to 1.31. The example of 20 horizons there falls from about 12,000 to about 2,000 core-hours. Docs pages of plan section 7 edited, except the roadmap text, which waits for the acceptance numbers.
+- 2026-12-25: memory guard repeated on its 25 cells (`guard/README.md`): all covered, constants kept, stated factor 1.9 to 2.1. The survival guide's four measured rows were run again with `price/guide_table.py`; at horizons 10 and (5, 10), where three rows make the old table's solve counts exactly; the 20-column row makes 10,765 against 10,763 printed, and so does the baseline code, path by path (`price/guide_table.out`).
+- 2026-12-25: implementation review 3 (price, guard, docs) had two majors, both fixed (`implementation-review-3.md`).
