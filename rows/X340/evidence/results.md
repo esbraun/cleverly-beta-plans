@@ -79,6 +79,17 @@ It separates the two strata of X338's finding 8 and withholds the smooth modifie
 
 `hz.py`: the score term of a hazard fit is linear in the inverse mechanism to $10^{-15}$, so the reading of a hazard fit is a second evaluation of that term. No coverage was measured on a hazard fit.
 
+## 6a. Boosted learners (`hgb.py`)
+
+Law G with a0 0 and slope .5, `LTMLE`, five folds, 4,000 rows. Histogram gradient boosting for every nuisance (60 trees of depth 3, rate .08, 40 rows a leaf). Few draws, so this shows only how often each rule withholds.
+
+| bound | draws | contrasts that clip | withheld by the 5% line and the second trigger | withheld by $R$ |
+| --- | --- | --- | --- | --- |
+| `"auto"` | 40 | .075 | .05 | .05 |
+| .02 | 20 | .55 | 0 | .20 |
+
+At .02 the contrast covers .95 over all 20 draws, and 1.00 unclipped. The default learners were not measured: 12 draws did not finish in the time given.
+
 ## 7. Commands
 
-`probe.py OUT LAW ENGINE FOLDS BOUND ROWS DRAWS SEED key=value`, with `exactp.py` (law F), `cellp.py` (law D) and `msmp.py` (coefficients) alike. The first column of [table.txt](table.txt) holds the arguments from ENGINE to ROWS and the keys. The seed is 1, except 7 for `G tmle 1 .02 8000` and `MSM G .03 4000 a0=-1`, and 5 for the last twelve lines. `law5p.py OUT LAW ARM ROWS DRAWS FOLDS` seeds draw s with 9,000,000 + s. The draws are not kept.
+`probe.py OUT LAW ENGINE FOLDS BOUND ROWS DRAWS SEED key=value`, with `exactp.py` (law F), `cellp.py` (law D) and `msmp.py` (coefficients) alike. `hgb.py` takes the same arguments, with the seed 1. The first column of [table.txt](table.txt) holds the arguments from ENGINE to ROWS and the keys. The seed is 1, except 7 for `G tmle 1 .02 8000` and `MSM G .03 4000 a0=-1`, and 5 for the last twelve lines. `law5p.py OUT LAW ARM ROWS DRAWS FOLDS` seeds draw s with 9,000,000 + s. The draws are not kept.
