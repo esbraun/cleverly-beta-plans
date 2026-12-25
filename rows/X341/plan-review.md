@@ -171,10 +171,10 @@ Not checked: the default library and the longer forest tilts, which are still ru
 
 | # | finding | answer |
 | --- | --- | --- |
-| 1 | the .897 of the learned rule is a probe error | Confirmed. `rule_probe.py` now scores each fit against the rules it learned and was rerun: .925 and .921 over 517 licensed fits. Finding 5 and section 1 say that the learned-rule rows show the bias and no clear shortfall. `summary.csv` holds the new lines only |
+| 1 | the .897 of the learned rule is a probe error | Confirmed. `rule_probe.py` now scores each fit against the rules it learned and was rerun: .925 and .921 over 517 licensed fits (rev 3 has more draws). Finding 5 and section 1 say that the learned-rule rows show the bias and no clear shortfall. `summary.csv` holds the new lines only |
 | 2 | the rule is wider than the theory | Taken in full. A row names the models whose square its interval carries (`counted_models`), and a fit is outside only when one of those has no count. A tree for the outcome of a bound, or for the treatment or response of a tilt, stays licensed. The table of section 1 gives the models, section 2 the reason, and section 4 tests both sides |
 | 3 | the cause reaches the E-value and the marginal bound | `limit_causes` sets it for `ovb_limit` only; test and mutation added |
-| 4 | the clause says more than was measured, and is wrong for models with columns | A kind of its own, `"flexible"`, states the fact alone; `"uncounted"` keeps X328's words for a model that could not be read. The consequence stands in the note of each instrument, and each clause is tested in each note |
+| 4 | the clause says more than was measured, and is wrong for models with columns | A kind of its own, "flexible", states the fact alone; `"uncounted"` keeps X328's words for a model that could not be read. The consequence stands in the note of each instrument, and each clause is tested in each note |
 | 5 | pages that the change makes false | All added to section 7, with the closing search and the docs impact check |
 | 6 | forests and large samples do not show the bias | The table gives the shift of the estimate, and each end less the estimate of the same estimand. Findings 2 and 7 separate the bias of the bound from that of the estimate. New runs: a forest for the treatment model alone shows the bias (.900 and .887), the default library does not (75 fits) |
 | 7 | `None` has more than two meanings | `fitted_columns` is unchanged, so its docstring stays right. A test holds that every capped row fixes `methods` and `arms` |
