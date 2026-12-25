@@ -406,3 +406,134 @@ All three findings are adopted.
 | T1 | 2.2: the backward-walk weight includes the cumulative policy probability; the smallest pair over causes and horizons. 4: the case joins the group test, which closes it |
 | T2 | 5.1: the two laws are named, and the public `step_size` replaces a cap on steps |
 | T3 | 2.4 and 4: text corrected |
+
+## Review of rev 6
+
+**Verdict: amend then implement.** Counts: 0 blockers, 5 majors, 5 minors. The rule with the residual term, the hazard ceiling and the start-only clip are sound. What is missing is text and code around the start-only clip, the label rule, and two laws of cell F.
+
+Plan read: rev 6, plans `3eb5e615`. Checker's findings: `independent-plan-review-check.md`, plans `1a9f98d6`. Code: `9d282be4`, read only. The numbers below come from the library's solvers with the pair and the clip after a step replaced, or from exact calculations on strata counts.
+
+### V1. Major: with carried logits, a fit with no root reads as solved
+
+2.2 says that with no event in an arm "the step has no finite solution, so the present failure classes and refusals stay". They do not. Today the clip after each step keeps the score open, and that is what makes `converged` false. Without it one Newton solve drives the arm to about 1e-12, the relative score falls under 1e-10, and the solver returns `converged=True, failure=None`. Public `TMLE`, iterative solver, one arm with only zeros:
+
+| outcome | today | start only |
+| --- | --- | --- |
+| binary, n = 500 and 4,000 | not converged, `separation_suspected`, warning | converged, no failure, no targeting warning. The SE is still refused, by another check |
+| cost, bounds 0 to 5,000, n = 4,000 | arm mean 2.5, SE .05, `separation_suspected`, warning | arm mean 8e-9, **SE 1.3e-10**, converged, **no warning** |
+
+- **Riesz.** `route_failure` (`riesz/targeting.py:246`) returns early on `converged`. The pre-check skips a group whose outcomes are all equal. So the `separation_suspected` error of such a stage goes away and the interval is no longer withheld.
+- **`LTMLE`** is safe for a node with one constant value: it stops before the solver, and both variants agree.
+- **`bounds_pinned`.** `_classify` and `_classify_one_step` compare predictions with the pair. Without a clip after a step no prediction is pinned, so the text would be false. The one-step fit above gets this class while its score still falls.
+
+The test of section 4 ("the failure text is unchanged") would fail on the design of section 3.
+
+**Fix.** Section 2.2: "Before the first step the solver checks that the score has a finite root. A score column whose scored outcomes are all 0 or all 1 has none, and neither has a fit that ends with scored predictions at the guard of `logit`. Such a fit is `converged=False`, `separation_suspected`, whatever its score." Section 3, last row of the table: "`bounds_pinned` compares with the pair only when `every_step` is true, and with the guard otherwise." Section 4: add the arm with all-zero cost, and the same stage of a Riesz fit.
+
+### V2. Major: the label rule misses the case that the residual term was added for
+
+The rule reads `experimental` when a group has E < 10. In the contrast law of 2.3 each arm has thousands of events, but only a few rows disagree with the outcome model, and those rows carry the variance. Today the open score mostly keeps the label down. Rev 6 solves the score, so the label rises. Public `TMLE`, n = 20,000, P(Y = 1) = .00005 or .99995, true propensity .3 or .7 and fitted .5, 40 draws:
+
+| | score solved | reads `supported` | coverage of the ATE |
+| --- | ---: | ---: | ---: |
+| today | 0 | .15 | .05 |
+| rev 6 | 1.00 | **1.00** | **.62** |
+
+The smallest E is about 3,000, so the rule never fires. At .0002 the coverage is .91 (propensity .3 or .7) and .82 (.1 or .9), 40,000 draws, with a floor of 1e-9 as well. So this is a lack of information and not a floor error, and a label is the right tool. The rule also does not say whether E is of y or of 1 − y when the ceiling moved a prediction.
+
+**Fix.** 2.2: "A fit reads `experimental` when the pair moved a prediction in a group and one of these is under 10: E of y (floor moved), E of 1 − y (ceiling moved), or the effective number of residuals, (Σw²(y − Q)²)² / Σw⁴(y − Q)⁴." Section 4: this law as a label test.
+
+### V3. Major: the one-step and separable laws of cell F never use the rule
+
+r is at least 1/N for a group of N person-visits, and the check's own statement is that a group of 2,000 never gets under .0005. I computed the pair on the laws of F (two-fold trees, first term and residual term, 200 draws):
+
+| law | draws where the floor is under .0005 | median floor |
+| --- | ---: | --- |
+| one-step, n = 1,000, first hazard .003 | **0** | .0005 |
+| separable, n = 1,500, first visit a tenth | **.025** | .0005 |
+| per horizon, rare first visit, n = 3,000 | .005 at horizon 1, 1.00 at 4 | .0005 and .00046 |
+| per horizon, c = −5, n = 1,000 | .33 | .0005 |
+| per horizon, c = −7, n = 4,000 | 1.00 | .00012 |
+
+In the first two laws the "auto" fit is today's fit plus the likelihood check. Their gates cannot fail because of the floor. Those pilots divided the rule by 10 or 20, which the study does not. F decides whether the row stops (2a.4), and for these two walks it would decide on no evidence.
+
+**Fix.** Use sizes at which the rule acts (40 draws each): one-step n = 8,000 with first hazard .0015 (floors .00034 and .00024), separable n = 6,000 (.00045 and .00017), per-horizon rare first visit n = 12,000 (.00023 and .00018). Or keep the sizes and gate the pilots' divided floor. State in 5.1: "each law of F has the pair under the cap in at least 95% of draws", and rerun the step-size pilot at the new sizes. The budget line changes with it.
+
+### V4. Major: `OutcomeFloor` cannot express "clips the initial fit once"
+
+Every solver call starts with `initial.shrunk(alpha)`. DR-TMLE hands the last targeted fit to the next call in each round and in both orders (`targeting.py:2221`, `:2244`, `:2312`, `:2334`, `:3408`, `:3453`), and C-TMLE's `apply` clips the start of every link of its chain (`ctmle.py:4875`). With the one object of section 3, (lower, upper, every_step), each of these clips again. That is the mechanism that moved `dr_slow_64k`. In a two-equation alternation (n = 20,000, risk near .01, 40 draws) 46% of rows end under the floor when the start is clipped once. Clipping at each call moves the arm mean by .034 SE on average, in one direction.
+
+The other routes can be built as described: node arms, carried fits, the outcome-adaptive stack, mediation, the dose curve and EP. Mediation and the dose curve already clip the start only, and EP clips only the inputs of its regression.
+
+**Fix.** Section 3: "The pair is applied where the initial fit enters targeting. A call that continues from a targeted fit gets `floor.continued()`, which clips nothing but the guard unless `every_step` is true. DR-TMLE's rounds, its closing pass and every C-TMLE link after the first use it." The test of a second call then belongs to these routes, not to a memorizing learner only.
+
+### V5. Major: the exact test of 5.2 no longer clears cells from their outcomes, and its cost is not stated
+
+The test is right for point and node fits. But rev 6 adds a second way to move: a clip after the start, whatever r is. The scan of the check cleared cells because r was at the cap, so its lists do not hold for rev 6. A clip after the step is common in ordinary fits at the cap: logistic models, risks of about 2% to 6%, n = 1,000 and 2,000, right propensity, 200 draws: 37% to 69% of draws. So a cell is cleared only by replaying every committed draw, which costs about as much as a rerun of the study, or it is probed. Neither is in the budget, and "any other cell" now covers most logistic studies.
+
+Two conditions are also missing. In a hazard walk the ceiling must be at .9995 too. For C10 the start must not clip at .995 either: a start between .995 and .9995 moves without any step that clips.
+
+**Fix.** 5.2: "r(y) and r(1 − y), and in a hazard walk the ceiling of 2.4, are at least the cap." 5.3: "no start and no step clips at .995". Add an order: first a cheap screen on a few draws per cell that counts clips after the start, then the replay only where it shows none and the cell is gated, and the 300 paired draws elsewhere. Give the CPU-hours of both, and say that the probe table is a floor and not the list.
+
+### V6. Minor: a test in section 4 cannot pass
+
+"Exact law with Y nearly fixed by W, with and without noise: the ATE is within .5 SE of the same draw at 1e-9." Without noise the residual is 0, the pair is 1e-12, and the error and the SE both follow the floor. n = 20,000: the two estimates differ by 184 SEs of the 1e-9 fit and by 184,000 SEs of the "auto" fit, although the ATE error is 3e-12.
+
+**Fix.** Without noise, ask that the ATE is within 1e-9 of 0. Keep the .5 SE for the noisy law.
+
+### V7. Minor: the numbers of cell K belong to another method
+
+.91 and .12 were measured with a clip after every step. Under rev 6 (40,000 draws) the control gives .545 SD and the rule .082, the same as 1e-9. The control still fails and the rule still passes, but at 4,000 draws it passes with probability about .95, not .99. The .08 comes from few disagreeing rows.
+
+**Fix.** Give the new numbers, and take 6,000 draws. The −.05 SD quoted for cell C is also from the clip after every step, so the size pilot must cover C.
+
+### V8. Minor: the convergence gate of F can fail with equal shares
+
+The gate asks for a one-sided 99% limit inside .02 at 2,100 pairs. If 10% of pairs disagree and the shares are equal, it passes 72% of the time, and 39% at 20%. The ".99 per law and gate" covers the runaway gates only. The laws at c = −5 and −7 gain converged fits, so they are safe. The one-step pilot showed .47 and .43.
+
+**Fix.** The pilot of F reports the discordant share, and the size follows from it (about 5,400 pairs at 10%), or the margin is .05. Also say whether the .35 SD gate is on the estimate or on its 99% interval.
+
+### V9. Minor: the person-visits at which the ceiling moves
+
+2.4 says "about 26,000 person-visits per group". For a rare hazard √N log N = 2,000 gives 36,000. It is 31,000 at a hazard of .2 and 23,000 at .5.
+
+### V10. Minor: text
+
+- The only caller of `solve_stacked` is the blip prefix (`_prefix.py:616`). The table says "changed; one pair per component" for the first and "keeps its own margin" for the second. Say which pair the solver gets there, and whether it clips after a step.
+- 2.2, Weights: "They never include the inverse-probability weight" now follows two sentences on clusters. "They" must be "The weights".
+- `riesz/targeting.py:171` asks for a root inside the clip. With carried logits a root anywhere in (0, 1) is enough, so with the pair it can refuse a stage that the solve can solve. It must read the guard when `every_step` is false.
+
+### The three changes beyond the check
+
+| change | result |
+| --- | --- |
+| clip the start only | Right for bias and stability. V1, V4 and V5 are its consequences |
+| ceiling from the first term of r | Sound. It is a limit that can only rise, and the unprotected contrast is named. V9 is a number |
+| label at E < 10 | Right idea, wrong count for contrasts: V2 |
+
+### Status of the checker's findings
+
+| finding | status |
+| --- | --- |
+| B1 | Closed for the rule and 2.3. The label is open: V2 |
+| B6 | Closed for a walk that returns its start: with no converged fit it fails the share gate even at today's 4% to 5%. V3 is new |
+| B7 and C10 | The false bound is gone. The replacement needs V5 |
+| Frequency weights | Closed. The formulas for E and both sums of squares equal those of repeated rows |
+| Rows at a numeric bound | Closed. Cell L or withdrawal is stated |
+| B2, B3, B4, M1, M3, M4, M5, M6, m1 | Closed |
+| B5 | Closed for the bounded node. The empty arm is open: V1 |
+| M2 | Closed. The diagnostics do not say when the guard sets the pair (nit) |
+| Reach, items 1 to 11, and the study code | Closed, except the stacked solver: V10 |
+
+## Remediation of the review of rev 6 (rev 7)
+
+All ten findings are adopted, with the review's own tested fixes.
+
+| finding | change |
+| --- | --- |
+| V1 | 2.2: a root check before the first step. 3: `bounds_pinned` reads the guard. 4: an arm of zero costs, also in a Riesz stage |
+| V2 | 2.2: the label also counts effective residuals, and names the side. 4: the law as a label test |
+| V3 | Cell F uses sizes at which the pair is under the cap in at least 95% of draws |
+| V4 | 2.2: `floor.continued()` for DR-TMLE rounds and later C-TMLE links, with a test |
+| V5 | 5.2: a screen, then a full replay or a probe, with a budget. The missing conditions are added there and in 5.3 |
+| V6 to V10 | Text, the numbers and size of cell K, the margin of the share gate (.05), and the person-visits of 2.4 |

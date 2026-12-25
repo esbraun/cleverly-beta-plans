@@ -1,0 +1,170 @@
+"""The support registry: the rows that every fit is classified against, joined from the families.
+
+Each row names one configuration that a registered study covers, the kinds of inference the
+study licenses there, and the study cells that license it. The rows are explicit tuples: a
+row covers a set of values on one axis only where
+:func:`~cleverly._support_families._build.rows_over` expands it into one row per value, and each
+expanded row has a case in ``tests/studies/support_cases.py``.
+
+The row ids follow ``docs/roadmap.md`` and the support inventory: ``T`` for ordinary TMLE,
+``D`` for DR-TMLE, ``C`` for C-TMLE, ``AI`` for the adaptive-propensity IPTW, ``RZ`` for the
+direct Riesz regressions and ``G`` for the longitudinal estimators. A suffix names the expanded
+value.
+
+**Where to edit.** A row lives in the module of its estimator family under
+``cleverly/_support_families``, with its entries in the tables of :data:`FAMILY_TABLES`. This
+module joins them, so a change to one family edits one file. A study that licenses no row goes in
+``_exempt.py`` there. The order of the rows below is behaviour: a fit that matches no row names
+the nearest one, and the first wins a tie.
+"""
+
+$IMPORTS
+
+#: The family modules, in the order their tables are joined.
+_FAMILIES: Final[tuple[ModuleType, ...]] = ($FAMILIES)
+
+#: The tables keyed by row id that a family module may define, each for its own rows only.
+#: ``TARGETS`` holds what the studies of a longitudinal row scored, and ``MEASURED_BANDS`` the
+#: bands whose own cell passed over a member that no check scored alone.
+FAMILY_TABLES: Final[frozenset[str]] = frozenset(
+    {
+        "ADAPTIVE_LEARNER_NOTES", "BAND_CELLS", "BAND_OPTION_DRAWS", "CLUSTER_COUNTS",
+        "CLUSTER_LIMITS", "MEASURED_BANDS", "MEASURED_LIMITS", "POINT_RATIOS", "POLICY_CELLS",
+        "POLICY_NOTES", "PROJECTION_BAND_CELLS", "RESTRICTED_CALIBRATIONS", "SHORTFALLS",
+        "STUDIED_DESIGNS", "STUDIED_G_BOUNDS", "STUDIED_PLANS", "STUDIED_POLICY_MAPS",
+        "STUDIED_TUNERS", "TAIL_NOTES", "TARGETS", "T_BAND_CELLS",
+    }
+)
+
+#: The family tables that only point rows read, and those that only longitudinal rows read. The
+#: designs of a longitudinal row are in :mod:`cleverly._studied_widths`.
+_POINT_TABLES: Final = frozenset({"POINT_RATIOS", "PROJECTION_BAND_CELLS", "STUDIED_DESIGNS"})
+_LONGITUDINAL_TABLES: Final = frozenset(
+    {"MEASURED_BANDS", "RESTRICTED_CALIBRATIONS", "STUDIED_PLANS", "TARGETS"}
+)
+
+
+def _joined(name: str) -> dict[Any, Any]:
+    """The entries of one table over every family, refusing a key that two families define."""
+    if name not in FAMILY_TABLES:
+        raise RuntimeError(f"{name} is not a table of the support families")
+    found: dict[Any, Any] = {}
+    for module in _FAMILIES:
+        table = getattr(module, name, {})
+        if repeated := found.keys() & table.keys():
+            raise RuntimeError(f"two support families define {name} for {sorted(repeated)}")
+        found |= table
+    return found
+
+
+@@POINT_RATIOS@@
+
+@@point_ratio_study@@
+
+@@SHORTFALLS@@
+
+@@MEASURED_LIMITS@@
+
+@@DEFAULT_BAND_DRAWS@@
+
+@@BAND_OPTION_DRAWS@@
+
+@@T_BAND_STUDY@@
+
+@@T_BAND_CELLS@@
+
+@@POLICY_CELLS@@
+
+@@POLICY_NOTES@@
+
+@@TAIL_NOTES@@
+
+@@ADAPTIVE_LEARNER_NOTES@@
+
+@@STUDIED_POLICY_MAPS@@
+
+@@STUDIED_TUNERS@@
+
+@@_POLICY_MAP_LIMITS@@
+
+@@CLUSTER_LIMITS@@
+
+@@CLUSTER_COUNTS@@
+
+@@PROJECTION_BAND_CELLS@@
+
+@@_cluster_limit_text@@
+
+@@_reads_events_in_sample@@
+
+@@_with_shortfalls@@
+
+@@POINT_ROWS@@
+
+
+# --------------------------------------------------------------------------- longitudinal
+
+@@RESTRICTED_CALIBRATIONS@@
+
+@@STUDIED_PLANS@@
+
+@@_with_targets@@
+
+@@LONGITUDINAL_ROWS@@
+
+
+# ------------------------------------------------------------------ band cells and widths
+
+@@BAND_CELLS@@
+
+@@STUDIED_G_BOUNDS@@
+
+@@STUDIED_DESIGNS@@
+
+
+def _check_families(
+    families: Iterable[ModuleType],
+    shared: Iterable[ModuleType] = (_build, _exempt, _limits, _theory),
+) -> None:
+    """Refuse a family entry that the join would lose or that nothing would read.
+
+    ``tests/unit/test_support_registry_layout.py`` checks the rest of the layout: that each
+    entry names a row of its own family, and that every builder is listed above.
+
+    Parameters
+    ----------
+    families : iterable of module
+        The family modules.
+    shared : iterable of module
+        The modules beside them, which hold no entry of a row.
+
+    Raises
+    ------
+    RuntimeError
+        For a mapping whose name is not in :data:`FAMILY_TABLES`, such as a misspelt one, for a
+        family table in a shared module, and for an entry of a row that is not registered or
+        whose half of the registry does not read the table.
+    """
+    point, longitudinal = ({row.id for row in rows} for rows in (POINT_ROWS, LONGITUDINAL_ROWS))
+    for module in shared:
+        if found := FAMILY_TABLES & vars(module).keys():
+            raise RuntimeError(f"{module.__name__} defines {sorted(found)}, which no table joins")
+    for module in families:
+        for name, table in vars(module).items():
+            if not isinstance(table, Mapping) or name.startswith("__"):
+                continue
+            if name not in FAMILY_TABLES:
+                private = name.startswith("_") and name.strip("_").upper() not in FAMILY_TABLES
+                if private or table is STUDIED_SHIFT_PAIRS:
+                    continue
+                raise RuntimeError(f"{module.__name__} defines {name}, which no table joins")
+            read = {
+                **dict.fromkeys(_POINT_TABLES, point),
+                **dict.fromkeys(_LONGITUDINAL_TABLES, longitudinal),
+            }.get(name, point | longitudinal)
+            unknown = {key if isinstance(key, str) else key[0] for key in table} - read
+            if unknown:
+                raise RuntimeError(f"{module.__name__}.{name} is not read for {sorted(unknown)}")
+
+
+_check_families(_FAMILIES)

@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: waiting for independent review. Plan rev 5 @ plans b87c480c07b8c3c58429adcee7bcec88bb923325 (four own reviews closed); no library code
+status: plan rev 7 done, independent review of the plan closed; ready for implementation; no library code
 owner: thread "Fix wrong intervals from wide outcome bounds [X337]"
-next: check the independent review's findings and fix the confirmed ones ([early challenge](../../guide/early-challenge.md)), then implementation; no library code before that
+next: implementation by the order of plan section 8 (X137 and X319 merge first); the finished change gets one own and one independent review before its study
 ---
 
 ## Log
@@ -17,3 +17,6 @@ next: check the independent review's findings and fix the confirmed ones ([early
 - 2026-12-25: repeat review: 1 blocker, 1 major, 4 minor, all adopted in rev 3. A rule, stratum or early horizon inside a common arm needs its own floor, so a group is now the set of rows behind one reported mean.
 - 2026-12-25: second repeat: 0 blockers, 3 major, 2 minor, all adopted in rev 4 (three missing groups; cells D and F).
 - 2026-12-25: third repeat: 0 blockers, 1 major, 2 minor, all adopted in rev 5. The major (weights of a stochastic policy on the backward walk) takes the review's own tested fix and a test, so the row's reviews stop here and the independent review reads the whole plan.
+- 2026-12-25: [independent challenge](independent-plan-review.md) of rev 5 and its [check](independent-plan-review-check.md): no blocker, 5 majors. Keep the plan, add the residual size to the floor, pilot a clip of the start only. No library code before the majors are closed.
+- 2026-12-25: [independent challenge](independent-plan-review.md), [checked](independent-plan-review-check.md): 0 blockers, 5 majors. Rev 6 adds a residual term to the floor, clips point and node fits at the start only, gives the hazard ceiling the same rule, and replaces the shift bound of 5.2 by an exact test. Pilots over nodes, one-step and hazard walks agree.
+- 2026-12-25: own review of rev 6: 0 blockers, 5 majors, 5 minors, all adopted in rev 7 with the review's tested fixes. No further plan review: the finished change is reviewed twice, and each major has a test, a gate or corrected text.

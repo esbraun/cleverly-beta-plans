@@ -4,6 +4,8 @@ All on cleverly-tmle `9d282be4`, 2026-12-25. Bias is in units of the mean report
 
 ## Bias with the true outcome model and a wrong propensity (`gain.py`)
 
+This script pools the arms. With the arms as groups the low-arm biases are the same to .1 SE ([check](../independent-plan-review-check.md), M5).
+
 Low-mean-side arm first (`ey0`, `ey1`). 60 draws at n = 5,000, 10 at 50,000. The tiny floor stands for no floor.
 
 | law | n | now | tiny | rule |
@@ -132,3 +134,33 @@ A rule, a stratum and a first visit that are rare inside common arms: see R1 of 
 The first row agrees with the plan review's own script (-.73 and -.13).
 
 **Separable walk with a rare first visit** (`seph1.py`, trees, 3 visits, n = 1,500, first hazards a tenth of the later ones, horizons 1 and 3, floor at a twentieth of the rule): 170 draws, no risk above .14 with either floor. SD ratios .98 and 1.03 for the common cause at the last horizon, 1.17 and 1.21 for the rare cause.
+
+## Added for rev 6
+
+Rules: *plan* is rev 5. *Residual* adds the residual term. *Start* clips the start only, with the pair of the plan or with the residual term. All fits are from public `LTMLE`, except the one-step table.
+
+**Two-visit `LTMLE`** (`seqrules.py`). ATE bias in SEs, and the share of node solves that converge:
+
+| law | draws | now | plan | residual | start, plan | start, residual | 1e-9 |
+| --- | ---: | --- | --- | --- | --- | --- | --- |
+| cost to 1,000,000, n = 5,000 | 288 | 8.00, .60 | .01, 1.00 | .01, 1.00 | .01, 1.00 | .01, 1.00 | .01, 1.00 |
+| Y nearly fixed by W, n = 20,000 | 42 | 3.16, .45 | 3.16, .45 | .28, 1.00 | 1.61, 1.00 | .28, 1.00 | .28, 1.00 |
+| rare (.0019), n = 20,000 | 120, in three blocks | .39 to .72, .79 | -.04 to .37, .96 | the same | -.07 to .33, 1.00 | the same | -.16 to .26, 1.00 |
+
+SD of the untreated mean over today's: 1-nearest-neighbour blended with .1% of the truth, 237 draws: residual 1.000, start 1.002 (converged .96 and 1.00). Learners that memorize their own rows, no cross-fitting: 1-nearest-neighbour 1.007 (260 draws), tree 1.011 (346 draws). `se` is missing for draws whose mean lies outside the range; those enter the bias and not the mean SE.
+
+**One-step solver** (`onestep.py`): cost, n = 5,000, 124 draws: untreated mean -7.51 SE now, -.20 under every rule and at 1e-9. Y nearly fixed by W, n = 100,000: 3 draws only, ATE 6.41 now, 2.54 plan, 1.02 residual, 1.02 at 1e-9.
+
+**Hazard walks** (`hzrules.py`, per horizon, likelihood check):
+
+| law | draws | residual against plan | runaways now, plan, residual |
+| --- | ---: | --- | --- |
+| trees, c = -5, n = 1,000 | 174 | identical | 0, 0, 0 |
+| trees, c = -7, n = 4,000 | 154 | identical | 0, 0, 0 |
+| in-sample trees, 3 rows a leaf, c = -5 | 34 | differ by at most .0011 | 0, 0, 0; converged 1.00, .88, .91 |
+| in-sample trees, 1 row a leaf | 4 | floor 3e-7 | none converged under any rule |
+| cell D (first visit five times), n = 20,000 | 39 | equal to two decimals | 0, 0, 0 |
+
+Cell D, untreated risk at visit 6: -3.66 and -4.10 SE now, -.33 and -.57 under both rules (17 and 19 to 20 draws). Trees at c = -7: the mean risks move by .18, .05 and .05, .19 of today's SD (standard errors .04 to .08), and the treated SD rises by 23% to 27%; today 16% to 18% of these fits converge, against 70% to 75%.
+
+**Ceiling .99995 with the likelihood check** (`HI=.99995`): c = -5, n = 1,000, 149 draws, no runaway, converged .62 against .74; c = -7, n = 4,000, 60 draws, none, .67 against .70. In the first law one fit at .9995 without the check ran to a risk of .98.
