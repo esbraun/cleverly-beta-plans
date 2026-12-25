@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: Census ready for dispatch after capacity wait. G51 and registration remain held. G17 excludes 3160503.
+- State: G14 replay underway, original 1600 IDs per side on one three-hour worker. G51, adaptive studies and registration remain held. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 4332c5dfc772. Plans review pins in row.md.
 - Open PRs: none for the library.
-- Running jobs: G14 census assigned subject to final preflight. Scratch: operator x316-width-census and VM ~/x316-width per width-census-draft.md.
+- Running jobs: one G14 census Spot worker from 2d8aef39508e. Scratch: x316-width-census and VM ~/x316-width. See width-census-draft.md for receipts.
 - Scratch: smoke cleared, receipts private. Smoke checkpoint 6719a962452d read-only. Census checkpoints on codex/x316-width-census-ckpt.
 - Open decisions: proposed G51 finite-size interpretation under review, no G51 runs. Historical G14 scope decision only on measured conflict.
 
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Refresh the USD 50 preview and fleet before dispatch at 2d8aef39508e. Keep the reviewed pair of commits unchanged for the census.
+- Next step: Validate every receipt on codex/x316-width-census-ckpt. Preserve any adverse report and verify before interpretation and cleanup.

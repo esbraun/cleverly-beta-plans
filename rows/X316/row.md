@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 census awaiting final dispatch checks on `codex/x316-risks` @ 4332c5dfc772.
+status: G14 historical width census running on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Refresh the USD 50 preview and fleet before dispatch at 2d8aef39508e. Keep the reviewed pair of commits unchanged for the census.
+next: Validate every receipt on codex/x316-width-census-ckpt. Preserve any adverse report and verify before interpretation and cleanup.
 ---
 
 ## Log
@@ -28,3 +28,4 @@ next: Refresh the USD 50 preview and fleet before dispatch at 2d8aef39508e. Keep
 - 2026-12-24: Rev 4 repeat 8b0bd6a636de cleared all three findings. Census operator preparing at 2d8aef39508e. Waiting for main 78735a9e3f8 after X317 #1311. No launch yet. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Main 78735a9e3f8 passed. Infrastructure #1312 landed, X326 #1310 remains first on tiers. Preflight passed, USD 19.96 left after preview, no reservation. Three slots occupied. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: X329 #1315 (claude/project-thread-eez8b3 @ 8edc2e2b2456) goes first on _support_rows.py. Take that merge before touching shared support again. Main eccc61e254d passed. Two slots occupied at last check. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Launched census a via the reviewed launcher from 2d8aef39508e. USD 18.40 left in the capped preview. Main eccc61e254d green. X329 order merged #2648. No new study or label permission. Library `codex/x316-risks` @ 4332c5dfc772.
