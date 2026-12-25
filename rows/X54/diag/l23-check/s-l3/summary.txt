@@ -1,0 +1,32 @@
+sample of
+  628
+  keys:
+  k2_l3_none_end__equal40__j15
+  k2_l2_censored_end__equal40_step__j10
+  k1_l2_censored_end__unequal40__j8
+  k2_l2_none_end__unequal40__j4
+  k1_l2_censored_end__equal40__j16
+  k1_l3_censored_end__unequal40__j13
+  k2_l2_censored_survival__unequal40__j15
+  k2_l3_none_end__equal40__j4
+  k1_l2_none_end__unequal40__j11
+  k2_l3_none_end__equal40__j9
+  k2_l3_censored_end__equal40__j7
+  k3_l2_none_end__equal40__j18
+not finished in the run: none
+fitted nothing in the run: none
+1354 readings; 0 lost counts differ
+0 decisions differ
+G1_point: largest relative difference 0.00e+00
+G1_pass_bound: largest relative difference 7.87e-16
+G2-_point: largest relative difference 1.12e-14
+G2+_point: largest relative difference 1.12e-14
+G2-_pass_bound: largest relative difference 1.84e-14
+G2+_pass_bound: largest relative difference 1.65e-14
+C2_point: largest relative difference 6.10e-16
+C2_pass_bound: largest relative difference 7.61e-15
+C1_point: largest relative difference 7.19e-16
+C1_pass_bound: largest relative difference 1.18e-15
+se_kurtosis: largest relative difference 1.25e-15
+lost_fail_bound: largest relative difference 4.34e-16
+lost_pass_bound: largest relative difference 1.95e-14
