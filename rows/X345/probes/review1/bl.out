@@ -1,0 +1,3 @@
+interior {'blip_projection[A:1:intercept]': ('few_deciding_units_plugin', 5.265, 0.237)}
+end CapabilityError at node 1 (A), every follower of regimen(s) ['0'] holds one outcome value, 0 or 1, at time 1, such as a node with no event. A per-regimen fit reads that node's regression as the value and does not fluctuate it, but the pooled working-model fluctuation would move the value into its bounds. Fit withou
+blip draws with constant arm 32 covered 0 few_deciding_units_plugin

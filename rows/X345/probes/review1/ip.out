@@ -1,0 +1,2 @@
+cost constant-level draws 51 {'ey_regimen[up]': ('shown', 51, 'covered', 2), 'ey_regimen[down]': ('shown', 51, 'covered', 0)}
+yesno constant-level draws 23 {'ey_regimen[up]': ('shown', 23, 'covered', 21), 'ey_regimen[down]': ('shown', 23, 'covered', 15)}

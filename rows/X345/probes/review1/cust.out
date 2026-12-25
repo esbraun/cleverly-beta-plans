@@ -1,0 +1,2 @@
+conf None natural psi 4.9574 mean Y 4.9574 max|IC-(Y-psi)| 3.552713678800501e-15 influence_curve 0.062 ['ey_med_ipsi[natural]', 'ey_med_ipsi[odds x2]', 'ey_med_ipsi[odds x2|natural mediator]', 'de_ipsi[odds x2]', 'ie_ipsi[odds x2]', 'te_ipsi[odds x2]']
+conf Z natural psi 4.9556 mean Y 4.9574 max|IC-(Y-psi)| 5.349957665585375 influence_curve 0.0638 ['ey_med_ipsi[natural]', 'ey_med_ipsi[odds x2]', 'ey_med_ipsi[odds x2|natural mediator]', 'de_ipsi[odds x2]', 'ie_ipsi[odds x2]', 'te_ipsi[odds x2]']

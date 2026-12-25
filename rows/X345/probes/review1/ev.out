@@ -1,0 +1,4 @@
+cost custom {'ate': ('constant_arm_cell_plugin', 0.124), 'mydiff': ('influence_curve', 0.124)}
+yesno custom {'ate': ('constant_arm_cell_plugin', 0.018), 'mydiff': ('separated_score_plugin', 0.018)}
+rounding {'ate': ('influence_curve', 0.12900501726718933, 'supported'), 'ey0': ('influence_curve', 0.0030448412759136534, 'supported')}
+bootstrap, one varying row: failed 0 expected share constant 0.368
