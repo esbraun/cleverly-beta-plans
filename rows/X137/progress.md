@@ -10,16 +10,16 @@
   GLM's design blocks are column-ordered and keep the old Gram product, because the row-ordered,
   symmetric one made near-collinear logistic fits fail more often (review 1). A binomial or
   multinomial fit of one block (4,096 rows) now equals the old one bit for bit.
-- Memory grids: D1 `memory/sched.py` (code 54b7a78a; two cells at 95610a2b read 0.0% and 1.7%
-  lower, so the records stand), D2 `memory/d2.py` (final code). `memory/collect.py` writes the D1 records into
-  the repository.
+- Memory grids: `memory/`. D1 is final. D2 is refitted after its third review and the check of that
+  (design at a policy node counted once, a fixed part per busy bootstrap worker).
+- Acceptance and equivalence: `evidence-remaining.md`. Four structural nested mean phases miss the
+  1e-9 line because of rounding-sensitive degrees of freedom that main has too; filed in X327.
 - Not statistical, so no early-challenge number. If a result moves past the plan's section 4
   tolerances, that part stops and the row joins the trial.
-- Branch: `claude/project-thread-yxkfho` in both repositories. Open PRs: none. Running: the two
-  memory grids, and the equivalence runs (`brief-equivalence.md`, `eq/`) in their own thread.
+- Branch: `claude/project-thread-yxkfho` in both repositories. Open PRs: none.
 - Eric's memory line for IPSI and SDR: 8 designs plus fold-mechanism records (12-11, #1143).
-- Next step: refit D1 and D2, the acceptance runs of plan section 4 on an idle machine, a second
-  review of the guard, the equivalence report and its `recorded-before.md` rows, the PR.
+- Next step: refit D2 on the new cells, one more independent review (guard, equivalence cause, ledger
+  rows), the PR, CI, merge, close.
 - X140 edits `_score_parts`, `_score_block` and `solve_per_horizon` on top of this row and merges
   second; tell its thread if one of them or `_closed_scale` changes after 394c8a57.
 - At the close, move `audit-evidence-X157.md`, `-X164.md` and `-X167.md` to the rows that cite them.
@@ -55,3 +55,5 @@ One dated entry per step, newest last.
 - 2026-12-25: D2's guard pushed (394c8a57); review 2: 2 blockers (the g-formula's unit copies and
   g-computation's per-level predictions were not modelled), 3 majors. Both terms added with combined
   cells, the margin kept at 1.35, and every cell measured again.
+- 2026-12-25: review 3 and the check of its fixes: no blocker; policy and rule fits in small, wide and
+  bootstrap shapes added to the grid. Acceptance runs meet every line. Equivalence: 58 of 62 phases agree.

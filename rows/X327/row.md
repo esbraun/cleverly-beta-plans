@@ -8,3 +8,4 @@ next: After X319 merges, measure the interval and the model check, then plan (sc
 ## Log
 
 - 2026-12-24: X327 opened, found by the X319 plan.
+- 2026-12-25: X137's equivalence run found that rounding noise enters the count behind the Satterthwaite degrees of freedom. Added to the scope.
