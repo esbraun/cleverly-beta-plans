@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: plan rev 8 done; library code in progress on cleverly-tmle `claude/project-thread-mf2t03`
+status: code, tests and docs pushed on cleverly-tmle `claude/project-thread-mf2t03`; implementation review running
 owner: thread "Build wide-bounds interval fix [X337]"
-next: implementation in the order of plan section 8, then one own and one independent review before the study
+next: fix the review findings, then the independent review, then the size pilot and the study
 ---
 
 ## Log
