@@ -5,7 +5,7 @@
 - State: three rounds of implementation review and the [independent review](independent-review.md) ([check](independent-review-check.md)) are closed. The study phase may start.
 - Branches: cleverly-tmle `claude/project-thread-mf2t03` at `dea6004e`, with main merged. The studies use this commit.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: none.
+- Running jobs: [study phase](study-phase.md).
 - Open decisions: plan section 9, each with a default.
 - Next step: the size pilot. The brief for the screen of registered studies needs the list of plan 5.2, one line per study. The rows C10, G27 and G39.ltmle move with their evidence, in the study phase: a row without `submodel_alpha` claims "auto". Until then 8 tests in `test_support_rows.py` and 13 in `test_measured_targets.py` fail, the same before and after the last fix. One of the 13 is G44.law_s: its test fit (n = 600) has a group with 8 events and predictions under .0005, so it reads experimental by the few-events rule. The screen should count how often that happens in registered cells.
 
@@ -42,4 +42,5 @@ One dated entry per step, newest last.
 - 2026-12-25: third round: 1 blocker, 3 minors, all fixed. Waiting for independent review.
 - 2026-12-25: main merged with the split registry. The study phase has its own thread and branch: size pilot, study, screen, and the rows C10, G27 and G39.ltmle.
 - 2026-12-25: independent review: 1 major and 7 minors fixed at `dea6004e`. Docs build and docs check pass.
+- 2026-12-25: study phase: harness, size pilot, screen tool, study list and label rows on `claude/project-thread-31bgud` ([study phase](study-phase.md)). Pilot brief and the rerun of `ctmle-derivative` filed.
 - 2026-12-25: the stored hazard-walk record of a synthetic case moved under the likelihood check. The test now compares it without the check. Branch at the test-only commit after `dea6004e`; the studies keep `dea6004e`.
