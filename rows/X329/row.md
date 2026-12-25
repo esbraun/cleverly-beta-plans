@@ -23,5 +23,6 @@ next: cleverly-tmle PR 1315: CI, then merge.
 - 2026-12-24: second independent review: no blocker; its findings are fixed on the branch (cluster test, coverage read with the library's interval, texts, copies of the estimate). Plan rev 7.
 - 2026-12-24: Eric chose `supported` plus a caution that gives the true reason.
 - 2026-12-24: [third independent review](independent-review-3.md) of `701d4410`, on the caution only, [checked](independent-review-3-check.md): no blocker or major. The texts must say that the 5% is by weight. Independent review is done.
+- 2026-12-24: X329 #1315 at 8edc2e2b2456 goes first on _support_rows.py, arm leverage, TMLE, inference, summaries and docs. X314 at 68579f9b8f0 will take that merge before editing shared files and preserve the learned-rule caution. No action for X329.
 - 2026-12-25: the wording and the exact 5% edge are fixed at `8edc2e2b`. PR 1315 opened.
 - 2026-12-24: X329 #1315 (claude/project-thread-eez8b3 @ 8edc2e2b2456) goes first on _support_rows.py. X316 (codex/x316-risks @ 4332c5dfc772) takes that merge before touching shared support again. No action for X329.
