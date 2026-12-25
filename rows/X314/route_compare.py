@@ -105,7 +105,9 @@ def _available(row, field):
         return False
     if field == "psi":
         return True
-    if not row["supplies_inference"]:
+    # An identity band can include out_of_range_plugin even when the
+    # marginal SE and CI are withheld (inference.multiplier.band_member).
+    if field != "band" and not row["supplies_inference"]:
         return False
     if field == "supplies_inference":
         return True
@@ -226,6 +228,7 @@ def compare(records, draws=40):
 
     routes = {}
     complete = True
+    shape_defects = False
     review = False
     for kind, data in index.items():
         roles = {role: _role(kind, rows, expected) for role, rows in data.items()}
@@ -233,11 +236,12 @@ def compare(records, draws=40):
                  for a, b in combinations(_ROLES, 2)}
         triples = expected.intersection(*(pair["paired"]["keys"] for pair in pairs.values()))
         complete &= triples == expected
+        shape_defects |= any(r["target_discrepancies"] for r in roles.values())
         review |= any(r["unavailable"]["union"]["count"] or r["target_discrepancies"]
                       or r["warnings"] or r["score_failures"] for r in roles.values())
         review |= any(p["changes"] for p in pairs.values())
         review |= any(not row["conv"] for r in roles.values()
                       for exits in r["exits"].values() for row in exits)
         routes[kind] = dict(verified_triples=_keys(triples), roles=roles, pairs=pairs)
-    return dict(draws_per_kind=draws, complete=complete,
+    return dict(draws_per_kind=draws, complete=complete, shape_defects=shape_defects,
                 requires_review=review or not complete, routes=routes)

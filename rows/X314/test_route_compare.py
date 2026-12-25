@@ -151,8 +151,35 @@ class RouteComparison(unittest.TestCase):
         losses = self.read("ord_Q_only")["pairs"]["D_to_C"]["losses"]
         self.assertEqual(losses["union"]["keys"], [0])
         self.assertEqual(losses["targets"]["ey1"]["psi"]["count"], 0)
-        for field in ("supplies_inference", "se", "ci", "band"):
+        self.assertEqual(losses["targets"]["ey1"]["band"]["count"], 0)
+        for field in ("supplies_inference", "se", "ci"):
             self.assertEqual(losses["targets"]["ey1"][field]["keys"], [0])
+
+    def test_identity_band_loss_and_gain_under_unchanged_marginal_withholding(self):
+        kind = "ord_Q_only"
+        for role in "RDC":
+            for i in (0, 1):
+                target = self.row(role, kind, i)["targets"]["ey1"]
+                target.update(status="out_of_range_plugin", supplies_inference=False,
+                              psi=1.02, se=None, ci=None, band=[.9, 1.1])
+                if (role == "C") == (i == 0):
+                    target.update(band=None, band_support=None)
+        route = self.read(kind)
+        for pair in ("D_to_C", "R_to_C"):
+            for direction, key in (("losses", 0), ("gains", 1)):
+                totals = route["pairs"][pair][direction]
+                self.assertEqual(totals["union"]["keys"], [key])
+                self.assertEqual(totals["targets"]["ey1"]["band"]["keys"], [key])
+                for field in ("supplies_inference", "se", "ci"):
+                    self.assertEqual(totals["targets"]["ey1"][field]["count"], 0)
+
+    def test_identical_missing_contrast_is_a_shape_defect(self):
+        for role in "RDC":
+            del self.row(role, "multimar")["targets"]["or[mid vs high]"]
+        report = compare(self.data, draws=2)
+        self.assertTrue(report["complete"])
+        self.assertTrue(report["shape_defects"])
+        self.assertTrue(report["requires_review"])
 
     def test_malformed_or_unusable_output(self):
         for value in (float("nan"), float("inf"), True):
