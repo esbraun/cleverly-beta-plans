@@ -5,7 +5,7 @@ from scipy.stats import chi2
 from cleverly.longitudinal import StructuralNestedMean
 from cleverly.learners import GLM
 from cleverly.exceptions import CleverlyError
-cells=json.load(open(sys.argv[1])); R=int(sys.argv[2])
+if __name__=="__main__": cells=json.load(open(sys.argv[1])); R=int(sys.argv[2])
 def one(a):
     name,c,r=a; warnings.simplefilter('ignore'); rng=np.random.default_rng([3273,zlib.crc32(name.encode()),r])
     T,n=c['T'],c['n']; ex=lambda x:1/(1+np.exp(-x))

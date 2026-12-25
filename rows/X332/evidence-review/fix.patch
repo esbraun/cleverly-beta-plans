@@ -1,0 +1,495 @@
+diff --git a/src/cleverly/estimators/_nuisance.py b/src/cleverly/estimators/_nuisance.py
+index e26a495b0..c8786e8fa 100644
+--- a/src/cleverly/estimators/_nuisance.py
++++ b/src/cleverly/estimators/_nuisance.py
+@@ -4493,7 +4493,12 @@ class PairFitError(Exception):
+ 
+ @contextmanager
+ def pair_errors(fold: int, others: Sequence[int]) -> Iterator[None]:
+-    """Turn a data or capability error of a pair's fit into a :class:`PairFitError`.
++    """Turn a ``ValueError`` of a pair's fit into a :class:`PairFitError`.
++
++    :class:`~cleverly.exceptions.DataError` and :class:`~cleverly.exceptions.CapabilityError`
++    are both one, and so is what a split, a Super Learner or a scikit-learn estimator raises on
++    too few rows, clusters or cases. A pair leaves fewer of them than a fold does, so the fit
++    can hold where its pair fails. Any other exception is a defect and propagates.
+ 
+     Parameters
+     ----------
+@@ -4509,7 +4514,7 @@ def pair_errors(fold: int, others: Sequence[int]) -> Iterator[None]:
+     """
+     try:
+         yield
+-    except (DataError, CapabilityError) as error:
++    except ValueError as error:
+         second = f"fold {others[0]}" if len(others) == 1 else f"one of folds {list(others)}"
+         raise PairFitError(f"without fold {fold} and {second}: {error}") from error
+ 
+@@ -4594,7 +4599,7 @@ def fit_pair_rules(
+     ------
+     PairFitError
+         If the rows outside a pair lack an arm or an outcome class, which is checked before
+-        any learner, or if a pair's fit raises a data or capability error.
++        any learner, or if a pair's fit raises a ``ValueError`` (:func:`pair_errors`).
+     """
+     if folds.n_folds < 3:
+         raise ValueError(f"a rule without two folds needs at least three; got {folds.n_folds}")
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index a38dd8d5e..764ac9608 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -3640,6 +3640,8 @@ class TMLE:
+         assignment = np.asarray(folds.assignment)
+         pairs = PlanBuilder()
+         try:
++            if not nominal:
++                check_pair_support(data, folds)
+             for first in range(folds.n_folds - 1):
+                 for second in range(first + 1, folds.n_folds):
+                     self._plan_one_rule(
+@@ -3652,7 +3654,7 @@ class TMLE:
+                         None,
+                         "pair of outer folds",
+                     )
+-        except (DataError, CapabilityError):
++        except (ValueError, PairFitError):
+             # The fit then keeps its interval without the covariance between folds.
+             return
+         builder.absorb_rows(pairs)
+diff --git a/src/cleverly/inference/fold_covariance.py b/src/cleverly/inference/fold_covariance.py
+index a18c6ecca..f490b29bf 100644
+--- a/src/cleverly/inference/fold_covariance.py
++++ b/src/cleverly/inference/fold_covariance.py
+@@ -66,6 +66,7 @@ class FoldTransfer:
+     reference_variance : float, default=0.0
+         The curve variances of the estimates that this one is a contrast of, each times its
+         squared slope. It is the scale on which :attr:`dropped` reads a curve variance as 0.
++        It is 0 on a learned value alone, which has no comparator to equal.
+ 
+     Attributes
+     ----------
+@@ -92,7 +93,9 @@ class FoldTransfer:
+         The learned rule and the comparator then give every row one arm, the estimated
+         difference is 0, and the interval stays the curve's.
+         """
+-        return self.influence_variance <= ZERO_CURVE_RATIO * self.reference_variance
++        return self.reference_variance > 0.0 and (
++            self.influence_variance <= ZERO_CURVE_RATIO * self.reference_variance
++        )
+ 
+     @property
+     def added(self) -> float:
+@@ -340,7 +343,10 @@ def fold_covariance_matrix(records: Sequence[FoldTransfer | None]) -> FloatArray
+     Entry ``[k, l]`` is :math:`\sum_{u \ne v} T^k_{vu} T^l_{uv}` of the stored matrices, averaged
+     over the splits. Eigenvalues below 0 are then set to 0, so the joint covariance matrix that
+     adds it stays a covariance matrix. For one estimate that is :attr:`FoldTransfer.added`. For
+-    several, a variance read from the matrix is never below the one a contrast reports.
++    several, a variance read from the matrix is never below the one a contrast reports, unless
++    one of them is a :attr:`~FoldTransfer.dropped` difference, for which the matrix holds 0. The
++    sum of that difference and its comparator is the learned value again, and a contrast of the
++    two reports that value's own variance.
+ 
+     Parameters
+     ----------
+diff --git a/src/cleverly/interventions/_rule_learners.py b/src/cleverly/interventions/_rule_learners.py
+index 9e79e8c16..191be5821 100644
+--- a/src/cleverly/interventions/_rule_learners.py
++++ b/src/cleverly/interventions/_rule_learners.py
+@@ -796,7 +796,8 @@ def rule_learner_pairs(
+ ) -> np.ndarray:
+     """Return the rule learned without each pair of outer folds, at the rows of the two folds.
+ 
+-    Every pair's inner support is checked before the first learner.
++    Every pair's support and inner support are checked before the first learner. The training
++    rows of one pair are held at a time.
+ 
+     Parameters
+     ----------
+@@ -834,24 +835,24 @@ def rule_learner_pairs(
+     PairFitError
+         If the rule of a pair cannot be fitted.
+     """
+-    from ..estimators._nuisance import pair_errors
++    from ..estimators._nuisance import check_pair_support, pair_errors
+     from ..exceptions import DataError
+     from ..learners.crossfit import random_partition
+ 
+     assignment = np.asarray(folds.assignment, dtype=int)
+     pairs = [(u, v) for u in range(folds.n_folds) for v in range(u + 1, folds.n_folds)]
+-    trains = {pair: np.flatnonzero(~np.isin(assignment, pair)) for pair in pairs}
++    check_pair_support(data, folds)
+     with warnings.catch_warnings():
+         # The fit of each pair repeats the partition and its warnings.
+         warnings.simplefilter("ignore")
+         for u, v in pairs:
+-            inner = data.subset(trains[u, v])
+-            split = random_partition(
+-                inner.n, INNER_FOLDS, cluster=inner.cluster, seed=pair_seed(seed, u, v)
+-            )
+-            refusal = inner_support_refusal(inner, split, loss=loss, fold=None)
+-            if refusal is not None:
+-                with pair_errors(u, (v,)):
++            with pair_errors(u, (v,)):
++                inner = data.subset(np.flatnonzero((assignment != u) & (assignment != v)))
++                split = random_partition(
++                    inner.n, INNER_FOLDS, cluster=inner.cluster, seed=pair_seed(seed, u, v)
++                )
++                refusal = inner_support_refusal(inner, split, loss=loss, fold=None)
++                if refusal is not None:
+                     raise DataError(refusal)
+     covariates = np.asarray(data.covariates, dtype=float)
+     out = np.full((data.n, folds.n_folds), -1, dtype=np.int8)
+@@ -864,7 +865,7 @@ def rule_learner_pairs(
+         ):
+             rule = fit_fold_rule(
+                 data,
+-                trains[u, v],
++                np.flatnonzero((assignment != u) & (assignment != v)),
+                 loss=loss,
+                 learner=learner,
+                 fit_inner=fit_inner,
+@@ -875,7 +876,7 @@ def rule_learner_pairs(
+                 sieve=sieve,
+                 alpha=alpha,
+             )
+-        for own, other in ((u, v), (v, u)):
+-            rows = folds.test_index(own)
+-            out[rows, other] = rule.treat(covariates[rows])
++            for own, other in ((u, v), (v, u)):
++                rows = folds.test_index(own)
++                out[rows, other] = rule.treat(covariates[rows])
+     return out
+diff --git a/src/cleverly/interventions/learned.py b/src/cleverly/interventions/learned.py
+index ddf09f05b..f8a8e1deb 100644
+--- a/src/cleverly/interventions/learned.py
++++ b/src/cleverly/interventions/learned.py
+@@ -44,6 +44,7 @@ covariate; both rule learners refuse there (X11 (j2)).
+ from __future__ import annotations
+ 
+ import copy
++import itertools
+ from collections.abc import Callable, Mapping, Sequence
+ from dataclasses import dataclass, field, replace
+ from typing import TYPE_CHECKING, Any
+@@ -1879,8 +1880,8 @@ def mean_over_splits(
+     Returns
+     -------
+     dict
+-        The mean estimate of each name, with the averaged curve and its variance. Every
+-        other field is the first split's.
++        The mean estimate of each name, with the averaged curve, its variance and the averaged
++        two means of a bounded difference. Every other field is the first split's.
+ 
+     Raises
+     ------
+@@ -1890,7 +1891,7 @@ def mean_over_splits(
+         partition (a clustered split).  No declaration or data reaches it.
+     """
+     from ..inference.fold_covariance import mean_folds
+-    from ..inference.influence import restamp_parameter_statuses
++    from ..inference.influence import restamp_parameter_statuses, with_components
+ 
+     per_repeat = restamp_parameter_statuses(per_repeat)
+     names = list(per_repeat[0])
+@@ -1938,7 +1939,25 @@ def mean_over_splits(
+             influence_curve=curve,
+             variance=spread,
+             folds=folds,
++            components=None,
+         )
++        means = [part.components for part in parts if part.components is not None]
++        if len(means) == len(parts):
++            # The two means that the interval of a bounded difference reads are averaged as the
++            # difference is. They are paired by name: where the difference is 0 in a split, that
++            # split's order says nothing.
++            pair = mean_over_splits(
++                [
++                    {mean.name: mean for mean in sorted(two, key=lambda item: item.name)}
++                    for two in means
++                ],
++                variance=variance,
++            )
++            for first_mean, second_mean in itertools.permutations(pair.values(), 2):
++                recorded = with_components(out[name], first_mean, second_mean)
++                if recorded.components is not None:
++                    out[name] = recorded
++                    break
+     return out
+ 
+ 
+diff --git a/tests/unit/test_learned_rule_fold_covariance.py b/tests/unit/test_learned_rule_fold_covariance.py
+index 704ebb406..6a4b1ddde 100644
+--- a/tests/unit/test_learned_rule_fold_covariance.py
++++ b/tests/unit/test_learned_rule_fold_covariance.py
+@@ -615,6 +615,24 @@ def test_one_row_that_differs_keeps_the_term(report: str) -> None:
+     assert not contrast.folds.dropped
+ 
+ 
++@pytest.mark.parametrize("report", REPORTS)
++def test_a_dropped_contrast_plus_its_comparator_is_the_learned_value(report: str) -> None:
++    """The sum reports the value's own variance. The joint matrix holds 0 for the difference."""
++    result = copied(report)
++    total = result.contrast(lambda p: p[0] + p[1], [DIRECT, KNOWN])
++    assert result[DIRECT].folds.dropped and not total.folds.dropped
++    assert total.variance == pytest.approx(result[VALUE].variance, rel=1e-6)
++    assert result.covariance([DIRECT, KNOWN]).sum() == pytest.approx(result[KNOWN].variance)
++
++
++def test_a_value_with_a_zero_curve_keeps_its_term() -> None:
++    folds = np.array([0, 1])
++    value = FoldTransfer((np.array([[0, 0.1], [0.1, 0]]),), (folds,), 0.0)
++    assert not value.dropped and value.variance == pytest.approx(0.02)
++    assert fold_covariance_matrix([value])[0, 0] == pytest.approx(0.02)
++    assert replace(value, reference_variance=0.01).variance == 0.0
++
++
+ # ------------------------------------------------------------------- the joint covariance
+ 
+ 
+diff --git a/tests/unit/test_learned_rule_fold_covariance_readers.py b/tests/unit/test_learned_rule_fold_covariance_readers.py
+index 4b273648e..d534a0205 100644
+--- a/tests/unit/test_learned_rule_fold_covariance_readers.py
++++ b/tests/unit/test_learned_rule_fold_covariance_readers.py
+@@ -211,7 +211,11 @@ def _limits(
+ 
+ 
+ def _shortfalls(low: float, high: float, *, learned: int, draws: int = 20_000) -> np.ndarray:
+-    """How far each longer interval falls inside today's, as a share of today's length."""
++    """How far each longer interval falls inside today's, as a share of today's length.
++
++    The curves of the two means have a correlation of 0 to .95, as those of a learned rule and a
++    known regime do: both read the outcomes of the rows that the two treat alike.
++    """
+     rng = np.random.default_rng(3)
+     short = np.empty(draws)
+     for index in range(draws):
+@@ -237,8 +241,22 @@ def test_a_difference_of_two_risks_contains_todays_interval_for_common_outcomes(
+ 
+ 
+ def test_a_rare_outcome_can_shorten_one_side_a_little() -> None:
+-    """With a mean near 0 the uneven logit limits can take back a small part of one side."""
++    """With a mean near 0 and a standard error as large, the upper end moves inward."""
+     assert _shortfalls(0.002, 0.03, learned=1).max() < 0.006
++    difference = 0.01**2 + 0.12**2 - 2.0 * 0.8 * 0.01 * 0.12
++    today = _limits((0.01, 0.5), (0.01**2, 0.12**2), difference)
++    ours = _limits((0.01, 0.5), (0.011**2, 0.12**2), difference + 0.000021)
++    assert today[1] == pytest.approx(-0.313776, abs=1e-5)
++    assert ours[1] == pytest.approx(-0.315870, abs=1e-5)
++
++
++def test_an_end_can_move_inward_when_the_curves_are_negatively_correlated() -> None:
++    """The containment is no general property of MOVER, not even for common outcomes."""
++    today = _limits((0.12, 0.12), (0.0025, 0.01), 0.0175)
++    ours = _limits((0.12, 0.12), (0.0036, 0.01), 0.0186)
++    assert today[0] == pytest.approx(-0.385020, abs=1e-5)
++    assert ours[0] == pytest.approx(-0.384542, abs=1e-5)
++    assert ours[1] - ours[0] > today[1] - today[0]
+ 
+ 
+ def test_two_learned_values_keep_finite_limits_when_the_correlation_is_clipped() -> None:
+@@ -314,6 +332,24 @@ def test_the_direct_contrast_reads_three_full_variances(arm: float) -> None:
+     assert direct.ci == pytest.approx(built.ci, abs=1e-8)
+ 
+ 
++def test_the_direct_contrast_over_splits_reads_the_split_means() -> None:
++    """The two means it stores are averaged over the splits, as the difference is."""
++    result = fit(
++        effect_frame(200, 6),
++        repeats=3,
++        interventions=[Static(1.0, name="all")],
++        **REPORTS["stacked"],
++    )
++    direct = result[DIRECT]
++    contrast = result.contrast(lambda p: p[0] - p[1], [NAME, KNOWN])
++    for part, name in zip(direct.components, (NAME, KNOWN), strict=True):
++        assert part.psi == pytest.approx(result[name].psi, abs=1e-12)
++        assert part.variance == pytest.approx(result[name].variance, rel=1e-12)
++    assert direct.interval_scale == contrast.interval_scale == "mover"
++    np.testing.assert_allclose(direct.ci, contrast.ci, atol=1e-8)
++    assert direct.pvalue == pytest.approx(contrast.pvalue, abs=1e-8)
++
++
+ def test_a_stratum_s_direct_contrast_reads_them_too() -> None:
+     frame = effect_frame(600, 6)
+     frame["S"] = np.arange(600) % 2
+diff --git a/tests/unit/test_learned_rule_fold_pairs.py b/tests/unit/test_learned_rule_fold_pairs.py
+index dbbfc9c45..bd209b534 100644
+--- a/tests/unit/test_learned_rule_fold_pairs.py
++++ b/tests/unit/test_learned_rule_fold_pairs.py
+@@ -6,13 +6,16 @@ outside the pair, for every way the package learns a rule.
+ 
+ from __future__ import annotations
+ 
++import tracemalloc
+ import warnings
++from dataclasses import replace
+ from typing import Any
+ 
+ import numpy as np
+ import pandas as pd
+ import pytest
+ from sklearn.linear_model import LinearRegression, LogisticRegression
++from sklearn.tree import DecisionTreeClassifier
+ 
+ from cleverly.bases import Modifiers
+ from cleverly.estimators import _nuisance as nuisance_module
+@@ -20,6 +23,7 @@ from cleverly.exceptions import DataError
+ from cleverly.interventions import LearnedRule
+ from cleverly.interventions import _rule_learners as learners_module
+ from cleverly.interventions.learned import check_pair_rules, freeze_learned_rule, pair_rules
++from cleverly.learners import SuperLearner
+ from tests.unit._learned_rule_support import (
+     COVARIATES,
+     fit,
+@@ -232,7 +236,7 @@ def test_one_split_without_its_pairs_takes_them_from_the_whole_result(
+ def test_a_curve_that_cannot_be_fitted_for_a_pair_keeps_the_fit(
+     monkeypatch: pytest.MonkeyPatch,
+ ) -> None:
+-    """An EP curve refuses rows without one of its levels, which a pair alone can take away."""
++    """A planted error inside a pair's fit, after its support check."""
+     original = learners_module.fit_fold_rule
+ 
+     def rare_level(*args: Any, **settings: Any) -> Any:
+@@ -249,7 +253,141 @@ def test_a_curve_that_cannot_be_fitted_for_a_pair_keeps_the_fit(
+     assert result.estimates["ey_learned_rule[learned rule]"].folds is None
+ 
+ 
+-def test_only_a_data_or_capability_error_of_a_pair_is_a_gap(
++def test_a_level_in_two_folds_alone_keeps_the_fit() -> None:
++    """The EP curve itself refuses the pair's rows, whose arms and outcomes are all present."""
++    frame = law_frame(300, 11)
++    plain = fit(frame, n_folds=3, learned_rule=LearnedRule(fold_covariance=False))
++    assignment = np.asarray(plain.repeats[0].nuisance.folds.assignment)
++    frame["W2"] = np.where(assignment == 2, 1.0, frame["W2"])
++    modifiers = Modifiers(["W1", "W2"], domains={"W1": (-1.0, 1.0)}, levels={"W2": (0.0, 1.0)})
++    rule = LearnedRule(loss="ep", modifiers=modifiers)
++    with pytest.warns(UserWarning, match=r"without fold 0 and fold 1: .*size-\d curve of W1, W2"):
++        result = fit(frame, n_folds=3, learned_rule=rule)
++    assert_keeps_its_fit(result, frame, n_folds=3, learned_rule=rule)
++
++
++def assert_keeps_its_fit(result: Any, frame: pd.DataFrame, **settings: Any) -> None:
++    """The fit reports what it reports without the term, under the qualifier."""
++    bare = replace(settings.pop("learned_rule"), fold_covariance=False)
++    today = fit_columns(frame, learned_rule=bare, **settings)
++    ours, plain = (item.estimates["ey_learned_rule[learned rule]"] for item in (result, today))
++    assert ours.folds is None and pair_rules(result.repeats[0].nuisance) is None
++    assert (ours.psi, ours.variance, ours.ci) == (plain.psi, plain.variance, plain.ci)
++    assert "no_fold_covariance" in result.config.support_key.qualifiers
++
++
++def fit_columns(frame: pd.DataFrame, **settings: Any) -> Any:
++    columns: dict[str, Any] = {"outcome": "Y", "treatment": "A", "covariates": COVARIATES}
++    if "c" in frame:
++        columns["id"] = "c"
++    estimator = learned_tmle(**settings)
++    estimator._planned_fits(frame, **columns)
++    return estimator.fit(frame, **columns).single()
++
++
++def _blip() -> LearnedRule:
++    return LearnedRule(loss="blip", learner=LinearRegression())
++
++
++def small_fit(case: str) -> tuple[pd.DataFrame, dict[str, Any]]:
++    """A fit that holds on every fold's rows and fails on the rows outside one pair."""
++    if case == "rows":
++        return law_frame(24, 0), {"n_folds": 3, "learned_rule": _blip()}
++    if case == "clusters":
++        frame = law_frame(300, 1)
++        frame["c"] = np.arange(300) % 3
++        return frame, {"n_folds": 3, "learned_rule": _blip(), "cv_evaluation": False}
++    if case.startswith("arm"):
++        settings: dict[str, Any] = {"n_folds": 4, "learned_rule": _blip()}
++        if case == "arm, tree":
++            # A tree fits one class without an error, so only the support check can see it.
++            settings["treatment_learner"] = DecisionTreeClassifier(max_depth=1, random_state=0)
++        return rare_class_frame(), settings
++    frame = law_frame(300, 3)
++    plain = fit(frame, learned_rule=LearnedRule(fold_covariance=False))
++    assignment = np.asarray(plain.repeats[0].nuisance.folds.assignment)
++    # Folds 0 and 1 hold two cases each and fold 2 one: every fold keeps three, one pair one.
++    cases = [
++        row
++        for fold, k in ((0, 2), (1, 2), (2, 1))
++        for row in np.flatnonzero(assignment == fold)[:k]
++    ]
++    frame["Y"] = 0.0
++    frame.loc[cases, "Y"] = 1.0
++    library = [LogisticRegression(), LogisticRegression(C=0.01)]
++    return frame, {
++        "learned_rule": LearnedRule(),
++        "outcome_learner": SuperLearner(library, task="classification"),
++    }
++
++
++@pytest.mark.parametrize(
++    ("case", "message"),
++    [
++        ("rows", "need at least 10"),
++        ("clusters", "at least 2 clusters"),
++        ("arm", "treatment arm 1"),
++        ("arm, tree", "treatment arm 1"),
++        ("cases, super learner", "rarer class has only 1"),
++    ],
++)
++def test_a_pair_too_small_for_its_learner_keeps_the_fit(case: str, message: str) -> None:
++    """The preview counts such a fit, and the fit reports today's interval with a warning."""
++    frame, settings = small_fit(case)
++    with pytest.warns(UserWarning, match=rf"covariance between folds: .*{message}"):
++        result = fit_columns(frame, **settings)
++    assert_keeps_its_fit(result, frame, **settings)
++
++
++def test_a_rule_that_cannot_predict_for_a_pair_keeps_the_fit(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    original = learners_module.fit_fold_rule
++
++    class Silent:
++        def treat(self, covariates: Any) -> Any:
++            raise DataError("no prediction here")
++
++    def planted(*args: Any, **settings: Any) -> Any:
++        return original(*args, **settings) if settings.get("fold") is not None else Silent()
++
++    monkeypatch.setattr(learners_module, "fit_fold_rule", planted)
++    with pytest.warns(UserWarning, match="no prediction here"):
++        result = fit(law_frame(300, 11), n_folds=3, learned_rule=_blip())
++    assert pair_rules(result.repeats[0].nuisance) is None
++
++
++def test_the_training_rows_of_one_pair_are_held_at_a_time(monkeypatch: pytest.MonkeyPatch) -> None:
++    """With 20 folds every pair's rows at once take 27 MB here, and one pair's 0.14 MB."""
++
++    class Stop(Exception):
++        pass
++
++    def stop(*args: Any, **settings: Any) -> Any:
++        raise Stop
++
++    result = fit(law_frame(20_000, 1), n_folds=20, learned_rule=LearnedRule(fold_covariance=False))
++    monkeypatch.setattr(learners_module, "fit_fold_rule", stop)
++    tracemalloc.start()
++    try:
++        with pytest.raises(Stop):
++            learners_module.rule_learner_pairs(
++                result.data,
++                result.repeats[0].nuisance.folds,
++                loss="blip",
++                learner=LinearRegression(),
++                fit_inner=stop,
++                scaler=result.repeats[0].nuisance.scaler,
++                g_bounds=(0.01, 0.99),
++                seed=0,
++            )
++        peak = tracemalloc.get_traced_memory()[1]
++    finally:
++        tracemalloc.stop()
++    assert peak < 12e6
++
++
++def test_only_a_value_error_of_a_pair_is_a_gap(
+     monkeypatch: pytest.MonkeyPatch,
+ ) -> None:
+     def broken(*args: Any, **settings: Any) -> Any:

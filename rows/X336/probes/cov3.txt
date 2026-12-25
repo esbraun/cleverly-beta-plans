@@ -1,0 +1,66 @@
+JKn  7 alone in pair              icc=0 uneq=0 unit E/V=1.0000 df=  7.08 cov=0.9513 ratio=1.001
+JKn  7 alone in pair              icc=0 uneq=0 flat E/V=1.0000 df=  7.08 cov=0.9513 ratio=1.001
+JKn  7 alone in pair              icc=0 uneq=1 unit E/V=1.0000 df=  6.18 cov=0.9535 ratio=1.000
+JKn  7 alone in pair              icc=0 uneq=1 flat E/V=1.0000 df=  6.38 cov=0.9529 ratio=1.000
+JKn  7 alone in pair              icc=0.2 uneq=1 unit E/V=1.0000 df=  6.18 cov=0.9530 ratio=0.997
+JKn  7 alone in pair              icc=0.2 uneq=1 flat E/V=1.0000 df=  6.38 cov=0.9522 ratio=0.992
+JKn  4 filling 2 pairs            icc=0 uneq=0 unit E/V=1.0000 df=  2.22 cov=0.9650 ratio=1.000
+JKn  4 filling 2 pairs            icc=0 uneq=0 flat E/V=1.0000 df=  2.22 cov=0.9650 ratio=1.000
+JKn  4 filling 2 pairs            icc=0 uneq=1 unit E/V=1.0000 df=  2.11 cov=0.9715 ratio=0.999
+JKn  4 filling 2 pairs            icc=0 uneq=1 flat E/V=1.0000 df=  2.18 cov=0.9695 ratio=0.998
+JKn  4 filling 2 pairs            icc=0.2 uneq=1 unit E/V=1.0000 df=  2.11 cov=0.9705 ratio=0.999
+JKn  4 filling 2 pairs            icc=0.2 uneq=1 flat E/V=1.0000 df=  2.18 cov=0.9680 ratio=0.994
+JKn  8 filling 4 pairs            icc=0 uneq=0 unit E/V=1.0000 df=  4.93 cov=0.9548 ratio=1.002
+JKn  8 filling 4 pairs            icc=0 uneq=0 flat E/V=1.0000 df=  4.93 cov=0.9548 ratio=1.002
+JKn  8 filling 4 pairs            icc=0 uneq=1 unit E/V=1.0000 df=  4.12 cov=0.9600 ratio=0.999
+JKn  8 filling 4 pairs            icc=0 uneq=1 flat E/V=1.0000 df=  4.24 cov=0.9594 ratio=0.998
+JKn  8 filling 4 pairs            icc=0.2 uneq=1 unit E/V=1.0000 df=  4.12 cov=0.9551 ratio=0.999
+JKn  8 filling 4 pairs            icc=0.2 uneq=1 flat E/V=1.0000 df=  4.24 cov=0.9537 ratio=0.995
+JKn  8 in two strata of 4         icc=0 uneq=0 unit E/V=1.0000 df=  7.40 cov=0.9523 ratio=1.001
+JKn  8 in two strata of 4         icc=0 uneq=0 flat E/V=1.0000 df=  7.40 cov=0.9523 ratio=1.001
+JKn  8 in two strata of 4         icc=0 uneq=1 unit E/V=1.0000 df=  6.42 cov=0.9537 ratio=0.999
+JKn  8 in two strata of 4         icc=0 uneq=1 flat E/V=1.0000 df=  6.57 cov=0.9534 ratio=0.999
+JKn  8 in two strata of 4         icc=0.2 uneq=1 unit E/V=1.0000 df=  6.42 cov=0.9501 ratio=0.988
+JKn  8 in two strata of 4         icc=0.2 uneq=1 flat E/V=1.0000 df=  6.57 cov=0.9489 ratio=0.984
+JKn  4 in one stratum of 4        icc=0 uneq=0 unit E/V=1.0000 df=  3.32 cov=0.9551 ratio=0.998
+JKn  4 in one stratum of 4        icc=0 uneq=0 flat E/V=1.0000 df=  3.32 cov=0.9551 ratio=0.998
+JKn  4 in one stratum of 4        icc=0 uneq=1 unit E/V=1.0000 df=  3.22 cov=0.9589 ratio=0.999
+JKn  4 in one stratum of 4        icc=0 uneq=1 flat E/V=1.0000 df=  3.31 cov=0.9577 ratio=0.999
+JKn  4 in one stratum of 4        icc=0.2 uneq=1 unit E/V=1.0000 df=  3.22 cov=0.9580 ratio=0.989
+JKn  4 in one stratum of 4        icc=0.2 uneq=1 flat E/V=1.0000 df=  3.31 cov=0.9563 ratio=0.985
+BRR  8 filling 4 pairs            icc=0 uneq=0 unit E/V=1.0000 df=  4.93 cov=0.9548 ratio=1.002
+BRR  8 filling 4 pairs            icc=0 uneq=0 flat E/V=1.0000 df=  4.93 cov=0.9548 ratio=1.002
+BRR  8 filling 4 pairs            icc=0 uneq=1 unit E/V=1.0000 df=  4.12 cov=0.9600 ratio=0.999
+BRR  8 filling 4 pairs            icc=0 uneq=1 flat E/V=1.0000 df=  4.24 cov=0.9594 ratio=0.998
+BRR  8 filling 4 pairs            icc=0.2 uneq=1 unit E/V=1.0000 df=  4.12 cov=0.9551 ratio=0.999
+BRR  8 filling 4 pairs            icc=0.2 uneq=1 flat E/V=1.0000 df=  4.24 cov=0.9537 ratio=0.995
+JK1  7                            icc=0 uneq=0 unit E/V=1.0000 df=  7.20 cov=0.9510 ratio=1.000
+JK1  7                            icc=0 uneq=0 flat E/V=1.0000 df=  7.20 cov=0.9510 ratio=1.000
+JK1  7                            icc=0 uneq=1 unit E/V=1.0000 df=  5.72 cov=0.9554 ratio=0.999
+JK1  7                            icc=0 uneq=1 flat E/V=1.0000 df=  5.94 cov=0.9546 ratio=0.999
+JK1  7                            icc=0.2 uneq=1 unit E/V=1.0000 df=  5.72 cov=0.9500 ratio=0.984
+JK1  7                            icc=0.2 uneq=1 flat E/V=1.0000 df=  5.94 cov=0.9483 ratio=0.979
+boot 7 apart, 200 draws           icc=0 uneq=0 unit E/V=0.9882 df=  6.88 cov=0.9513 ratio=0.992
+boot 7 apart, 200 draws           icc=0 uneq=0 flat E/V=0.9882 df=  6.88 cov=0.9513 ratio=0.992
+boot 7 apart, 200 draws           icc=0 uneq=1 unit E/V=0.9916 df=  5.93 cov=0.9538 ratio=0.992
+boot 7 apart, 200 draws           icc=0 uneq=1 flat E/V=0.9916 df=  6.14 cov=0.9532 ratio=0.992
+boot 7 apart, 200 draws           icc=0.2 uneq=1 unit E/V=0.9916 df=  5.93 cov=0.9505 ratio=0.988
+boot 7 apart, 200 draws           icc=0.2 uneq=1 flat E/V=0.9916 df=  6.14 cov=0.9493 ratio=0.983
+boot 8 in two strata              icc=0 uneq=0 unit E/V=1.0292 df=  7.05 cov=0.9545 ratio=1.014
+boot 8 in two strata              icc=0 uneq=0 flat E/V=1.0292 df=  7.05 cov=0.9545 ratio=1.014
+boot 8 in two strata              icc=0 uneq=1 unit E/V=1.0291 df=  6.04 cov=0.9570 ratio=1.011
+boot 8 in two strata              icc=0 uneq=1 flat E/V=1.0291 df=  6.18 cov=0.9569 ratio=1.011
+boot 8 in two strata              icc=0.2 uneq=1 unit E/V=1.0291 df=  6.04 cov=0.9528 ratio=1.008
+boot 8 in two strata              icc=0.2 uneq=1 flat E/V=1.0291 df=  6.18 cov=0.9520 ratio=1.004
+JKn  8 mixed                      icc=0 uneq=0 unit E/V=1.0000 df=  7.06 cov=0.9542 ratio=1.004
+JKn  8 mixed                      icc=0 uneq=0 flat E/V=1.0000 df=  7.06 cov=0.9542 ratio=1.004
+JKn  8 mixed                      icc=0 uneq=1 unit E/V=1.0000 df=  5.66 cov=0.9571 ratio=1.001
+JKn  8 mixed                      icc=0 uneq=1 flat E/V=1.0000 df=  5.81 cov=0.9566 ratio=1.001
+JKn  8 mixed                      icc=0.2 uneq=1 unit E/V=1.0000 df=  5.66 cov=0.9548 ratio=0.988
+JKn  8 mixed                      icc=0.2 uneq=1 flat E/V=1.0000 df=  5.81 cov=0.9538 ratio=0.982
+JK1  40 dense                     icc=0 uneq=0 unit E/V=1.0000 df= 78.00 cov=0.9499 ratio=1.003
+JK1  40 dense                     icc=0 uneq=0 flat E/V=1.0000 df= 78.00 cov=0.9499 ratio=1.003
+JK1  40 dense                     icc=0 uneq=1 unit E/V=1.0000 df= 64.32 cov=0.9485 ratio=0.997
+JK1  40 dense                     icc=0 uneq=1 flat E/V=1.0000 df= 64.80 cov=0.9485 ratio=0.997
+JK1  40 dense                     icc=0.2 uneq=1 unit E/V=1.0000 df= 64.32 cov=0.9485 ratio=1.001
+JK1  40 dense                     icc=0.2 uneq=1 flat E/V=1.0000 df= 64.80 cov=0.9483 ratio=0.999

@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether the learned rule's value needs a label for unsettled fold rules](scope.md)
-status: the finished change waits for independent review; the label (2b) waits for the owner
+status: independent review closed; the study waits for its pilot; the label (2b) waits for the owner
 owner: thread "Build learned-rule interval repair [X332]"
-next: the sizing pilot (pilot-brief.md), the independent review of cleverly-tmle `78037984`, the docs, then the label and registry edits once the owner has answered
+next: size the study from the pilot (pilot-brief.md), run it, then the label and registry edits once the owner has answered
 ---
 
 ## Log
@@ -24,3 +24,5 @@ next: the sizing pilot (pilot-brief.md), the independent review of cleverly-tmle
 - 2026-12-25: [implementation review](implementation-review.md): 1 blocker (a clustered, weighted, stacked fit lost its variance on the clusters' weight), 1 major, 6 minor. [Re-read of the fixes](implementation-review-rev2.md): closed; 1 more major (the direct stacked contrast gave its interval the learned mean's variance without the term) and 2 minor. All are fixed at `78037984`, the last major with the fix that the re-read had tried, and each has a test that fails without it.
 - 2026-12-25: waiting for independent review of `78037984` against merge base `9d282be4`.
 - 2026-12-25: the study `learned-rule-fold-covariance` is written; a declared run is refused until it is sized. [Design review](study-design-review.md): no blocker, 3 should-fix, all answered. Its [sizing pilot](pilot-brief.md) needs four cloud runners.
+- 2026-12-25: Independent review of the change (`9d282be4...78037984`) and its check landed ([check](independent-review-check.md)). One blocker to fix before the merge (B2 with M2): small fits that ran before stop when a pair of folds cannot be fitted. The covariance itself is right. No repeat is needed.
+- 2026-12-25: [independent review](independent-review.md) and its [check](independent-review-check.md): 1 blocker (small fits that ran before stopped when a pair of folds could not teach a rule), the rest minor. All fixed at `dc097133`. The review asks for no repeat.

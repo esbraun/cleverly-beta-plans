@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: plan rev 7 done, independent review of the plan closed; ready for implementation; no library code
-owner: thread "Fix wrong intervals from wide outcome bounds [X337]"
-next: implementation by the order of plan section 8 (X137 and X319 merge first); the finished change gets one own and one independent review before its study
+status: plan rev 8 done; library code in progress on cleverly-tmle `claude/project-thread-mf2t03`
+owner: thread "Build wide-bounds interval fix [X337]"
+next: implementation in the order of plan section 8, then one own and one independent review before the study
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: implementation by the order of plan section 8 (X137 and X319 merge first);
 - 2026-12-25: [independent challenge](independent-plan-review.md) of rev 5 and its [check](independent-plan-review-check.md): no blocker, 5 majors. Keep the plan, add the residual size to the floor, pilot a clip of the start only. No library code before the majors are closed.
 - 2026-12-25: [independent challenge](independent-plan-review.md), [checked](independent-plan-review-check.md): 0 blockers, 5 majors. Rev 6 adds a residual term to the floor, clips point and node fits at the start only, gives the hazard ceiling the same rule, and replaces the shift bound of 5.2 by an exact test. Pilots over nodes, one-step and hazard walks agree.
 - 2026-12-25: own review of rev 6: 0 blockers, 5 majors, 5 minors, all adopted in rev 7 with the review's tested fixes. No further plan review: the finished change is reviewed twice, and each major has a test, a gate or corrected text.
+- 2026-12-25: repeat review of rev 7: 0 blockers, 3 majors, 3 minors, all adopted in rev 8 (the root check, the label rule, the calls that continue). X137 and X319 are merged; implementation starts.
