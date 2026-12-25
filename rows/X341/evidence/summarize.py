@@ -6,7 +6,7 @@ RAW_DIR holds the files of tree_probe.py (`<cell>_<learner>_<n>.csv`), `lr.csv` 
 `shift` is in standard errors: against the fit with the true nuisances (tree_probe), against the
 study's own learners (lr_probe), or against the exact influence curve (the other two).
 `coverage` is one-sided at 95%, and two-sided at 95% on a tilt. `coverage_true` is that of the
-paired fit. `coverage_licensed` leaves out the draws that the registry does not license.
+paired fit. `beyond` is the shift of an end less that of its own estimate. `coverage_licensed` leaves out the draws that the registry does not license.
 """
 import re
 import sys
@@ -33,16 +33,25 @@ def true(s):
     return s.map({True: 1.0, False: 0.0, "True": 1.0, "False": 0.0, 1.0: 1.0, 0.0: 0.0})
 
 
+def beyond_estimate(x, own):
+    """The shift of an end less that of the estimate itself, draw by draw: what the bound adds."""
+    gap = x["shift"].to_numpy() - own.loc[x["draw"]].to_numpy()
+    return dict(beyond=gap.mean(), beyond_error=gap.std() / np.sqrt(len(gap)))
+
+
 for path in sorted(raw.glob("*.csv")):
     d = pd.read_csv(path, low_memory=False)
     if re.match(r"(C5|B5|AC10)_", path.name):
         refused = d[d["failed"].notna()].groupby(["estimand", "strength"]).size()
         d = d[d["failed"].isna()]
+        own = {e: x.set_index("draw")["shift"] for e, x in
+               d[(d["strength"] == "none") & (d["end"] == "lower")].groupby("estimand")}
         for (e, s, end), x in d.groupby(["estimand", "strength", "end"], sort=False):
             first = x.iloc[0]
             add(dict(group="plain", law=first.cell, learner=first.learner, n=first.n,
                      covariates=3 if first.cell == "AC10" else 10, target=e, strength=s, end=end),
                 x, x["shift"], true(x["covered"]), true(x["licensed"]),
+                **beyond_estimate(x, own.get(e)),
                 coverage_true=true(x["covered_true"]).mean(), refused=refused.get((e, s), 0),
                 error_alpha=x["err_alpha"].mean(), error_q=x["err_q"].mean())
     elif path.name == "lr.csv":
