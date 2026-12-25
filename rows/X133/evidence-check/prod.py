@@ -1,4 +1,4 @@
-import sys,time;sys.path.insert(0,'/tmp/x133/src')
+import sys,time;sys.path.insert(0,'../../../../cleverly-tmle/src')
 import numpy as np,pandas as pd,warnings;warnings.simplefilter('ignore')
 import pilot,pilot_dictionary as pd2
 from pilot import third_order,critical
