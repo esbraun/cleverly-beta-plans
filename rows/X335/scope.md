@@ -1,0 +1,16 @@
+# X335 Check the learned regimen's variance for the covariance between folds
+
+Opened on 2026-12-25 by [X332](../X332/plan.md), section 1. Not triaged.
+
+## Finding
+
+A cross-fitted `LTMLE` fit of a learned regimen (`LearnedRegimen`, rows `G47` and `G47.three_node`, `src/cleverly/_support_rows.py:8167` at cleverly-tmle `102bf605`) learns each fold's rules on the other folds, as a point learned rule does, and its variance treats the folds as independent.
+For the point rule that variance is about a third too small when effects are zero or small, and a `supported` 95% interval covers .89 for the value and .84 for a contrast (X332 plan, section 0). Nobody has measured the regimen at such a law: its studies use laws whose rules settle (coverage .939 over 9,200 draws at two nodes).
+
+## What to settle
+
+1. Whether the interval misses at a law with zero or small effects at one node or at every node.
+2. Whether the term of X332 carries over. Its identity needs only that each fold's error has mean zero given the other folds. With more than one node that holds to first order, not exactly.
+3. The label, by the standard that X331 and X332 settle.
+
+It follows X332.
