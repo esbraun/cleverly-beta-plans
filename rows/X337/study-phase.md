@@ -1,16 +1,16 @@
 # X337 study phase
 
-Branch `claude/project-thread-31bgud` of cleverly-tmle, cut from the library branch and merged with it at `dea6004e`. It holds the study, the
+Branch `claude/project-thread-31bgud` of cleverly-tmle, cut from the library branch and merged with it at `d91b0ea1`. It holds the study, the
 screen and the label rows whose evidence they decide.
 
 ## State of each part
 
 | part | code | state |
 | --- | --- | --- |
-| size pilot | `tests/studies/outcome_floor_targeting_pilot.py` | [brief](brief-pilot.md), two shards, commit `aa647644` |
-| new study | `tests/studies/outcome_floor_targeting.py`, not registered yet | waits for the pilot; about 50 CPU-hours |
+| size pilot | `tests/studies/outcome_floor_targeting_pilot.py` | done, 16,200 samples and none lost, [brief](brief-pilot.md) |
+| new study | `tests/studies/outcome_floor_targeting.py`, not registered yet | [brief](brief-study.md), three shards, commit `12fe60a9`, about 44 CPU-hours |
 | derivative C-TMLE (plan 5.3) | `ctmle-derivative`, property cells at "auto" | whole rerun, `queue/86.md` |
-| screen of the registered studies (plan 5.2) | `tests/diagnostics/x337_outcome_floor/screen.py`, list in `studies.csv` beside it | being fixed after its review; do not run it at `aa647644` |
+| screen of the registered studies (plan 5.2) | `tests/diagnostics/x337_outcome_floor/screen.py`, list in `studies.csv` beside it | reviewed four times; [brief](brief-screen.md), four shards, commit `12fe60a9`, about 62 CPU-hours |
 
 ## Choices made here
 
@@ -23,6 +23,25 @@ screen and the label rows whose evidence they decide.
   floor, and the pilot checks that 95% of its pairs lie under the cap.
 - **The logistic hazard** of the `hazard` cells replaces the pilots' capped exponential, so that the fitted cell is correctly specified.
 - **The rule is frozen in the declaration:** the pair, its cap, and the loss slack of .1% in the hazard walks.
+
+## What the size pilot showed
+
+- No fit of a tree hazard cell ran away, at either floor. Every control missed its limits as it must. The walks converged at least as often as with the old pair,
+  but for `tree_onestep` (.454 against .461, 1,000 fits).
+- **`cost_fitted` moved from 5,000 to 20,000 rows, before any declared draw.** At 5,000 rows the SE ratio of the untreated mean was .937 in the pilot's 2,000
+  samples and 1.015 in 1,500 others. The few costly rows with a small propensity make both the SE and the spread erratic, so no count of samples
+  settles a band of .07. At 20,000 rows the three ratios are .974, 1.015 and 1.032. The band did not move.
+- More samples: `cost_fitted` 12,800, `hazard_fitted` 6,400, the six tree hazard cells 3,000, `near_fixed` 9,000. Every gate then passes with probability .988 or
+  more.
+- **`visits_fixed` is reported and not gated, and it does not cover.** With two visits and an outcome nearly fixed by a covariate, the ATE at the new rule has a
+  bias of .36 SD and covers .78 of 100 samples. Without the residual term it is 1.37 SD and .52. Every such fit takes the few-events label, so it reads experimental.
+  The page must say so.
+
+## The few-events label
+
+- In the screen, count for every supported cell how often its fits take this label, and how many lose it only through the regression of another visit. If that is more
+  than `isotonic-binding` (19 of 20 draws at 2,000 rows, 8 of 20 at 8,000), the library thread sets the label per estimate before the merge.
+- It fired in no fitted draw of `longitudinal-repeated-outcome` (40 a cell) or `longitudinal-repeated-crossfit` (5 a cell).
 
 ## Label rows
 
