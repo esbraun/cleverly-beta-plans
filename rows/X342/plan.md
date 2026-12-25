@@ -1,5 +1,5 @@
 # X342 plan: support scopes wider than their studies
-Rev 3, 2026-12-25
+Rev 4, 2026-12-25
 
 Code is cited at cleverly-tmle `36006ebb`. The tests of X330 part B are cited at `1bc3063d` (branch
 `claude/project-thread-81yrvy`), in `tests/unit/test_support_scope_sources.py`, called "the scope test" below. X330 part A splits
@@ -124,9 +124,10 @@ Both are Python only, gated, with no comparator (`reference=None`), and new. No 
 - **Pilot.** 2,000 draws: `t` band 0.949, normal reference 0.940, pointwise 0.652 ([numbers](pilot/t-band-pilot.txt),
   [script](pilot/g08_13.py)). The declaration repeats it on the study's own pilot stream.
 - **Size.** 5,600 replicates. The predictive pass probability of the gated band cell is 0.999, and the pointwise control is far from
-  its gate. The primary runs the same fit at 1,000 replicates.
+  its gate. The primary runs the same fit at 2,800 replicates: at 1,000, its 13 coverage floors
+  would miss with total probability 0.29 even if every coverage were 0.94.
 - **Cost.** About 1 CPU-hour.
-- **Red reading.** If the band cell is red, `G08.in_sample` licenses the `band` kind for static plans alone, and its shortfall sentence
+- **Red reading.** If the band cell or the pointwise control is red, `G08.in_sample` licenses the `band` kind for static plans alone, and its shortfall sentence
   offers the `t` band "for static plans". One entry of `kind_families` covers both references, so this narrows the default band too.
   That band reads `experimental` through the shortfall already, so no label moves. The scope test would then differ at
   `G08.in_sample normal`, where the registry is the narrower side, and gets a `KNOWN` entry that says so.
