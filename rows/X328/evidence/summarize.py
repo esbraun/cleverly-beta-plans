@@ -2,7 +2,8 @@
 
 python summarize.py RAW_DIR writes drift.csv beside this file. `drift_sd` is the mean of the drift
 in standard errors, `drift_error` its Monte Carlo error, `coverage` that of the package's limit or
-interval at .95, `licensed` the share of draws whose registry reading is licensed.
+interval at .95, `licensed` the share of draws whose registry reading is licensed. `signal` is the
+number of covariates in the law of the bound probe (SIGNAL in ovb_drift.py). It is blank elsewhere.
 """
 
 import sys
@@ -10,13 +11,14 @@ from pathlib import Path
 
 import pandas as pd
 
-KEYS = ["study", "fit", "learner", "overlap", "n", "p", "target", "setting", "end"]
+KEYS = ["study", "fit", "learner", "overlap", "signal", "n", "p", "target", "setting", "end"]
 parts = []
 for path in sorted(Path(sys.argv[1]).glob("*.csv")):
     raw = pd.read_csv(path)
     if "strength" in raw:
         raw = raw[raw.level != 0.975].assign(study="ovb", target=raw.estimand)
         raw["setting"] = "multiplier " + raw.strength.astype(str)
+        raw["signal"] = raw["signal"] if "signal" in raw else 4
     elif "gamma" in raw:
         raw = raw.assign(study="tilt", target="ey1", overlap="study law", end="two-sided")
         raw["fit"] = raw.folds.map({0: "in sample", 10: "10 folds"})
@@ -26,7 +28,8 @@ for path in sorted(Path(sys.argv[1]).glob("*.csv")):
                           overlap="study law")
         point = base.assign(setting="estimate", end="two-sided", covered=raw.ci_covers, licensed=None)
         ends = [
-            base.assign(setting=f"multiplier {value}", end="upper", drift=float("nan"),
+            base.assign(setting=f"multiplier {value}", end="upper",
+                        drift=raw.get(f"updrift_{name}", float("nan")),
                         covered=raw[f"covered_upper_{name}_0.95"], licensed=raw[f"licensed_{name}_0.95"])
             for name, value in (("default", 0.0305), ("measured", 0.2739))
         ]
@@ -37,6 +40,7 @@ for path in sorted(Path(sys.argv[1]).glob("*.csv")):
     raw["learner"] = pd.Series(pairs, index=raw.index).map({True: "pairwise products", False: "main terms"})
     parts.append(raw)
 data = pd.concat(parts, ignore_index=True)
+data["signal"] = data["signal"].astype("Int64")
 data["z"] = data.drift / data["sd"]
 data["licensed"] = data.licensed.map(lambda v: None if pd.isna(v) else float(str(v) == "True"))
 data["supported"] = (data.status == "supported").astype(float)
@@ -44,7 +48,7 @@ table = data.groupby(KEYS, dropna=False).agg(
     draws=("seed", "nunique"), drift_sd=("z", "mean"), drift_error=("z", "sem"),
     coverage=("covered", "mean"), supported=("supported", "mean"), licensed=("licensed", "mean"),
 ).reset_index()
-table.insert(6, "p2_per_n", table.p**2 / table.n)
+table.insert(7, "p2_per_n", table.p**2 / table.n)
 table.round(4).to_csv(Path(__file__).with_name("drift.csv"), index=False)
 print(len(table), "lines")
 
