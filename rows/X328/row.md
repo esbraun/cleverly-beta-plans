@@ -15,3 +15,4 @@ next: the independent challenge of the plan; code after it and after X326 Part B
 - 2026-12-24: plan rev 1.
 - 2026-12-25: [plan review](plan-review.md): 0 blockers, 2 majors, 9 smaller, all adopted in plan rev 2. Larger probes confirm the under-coverage.
 - 2026-12-25: [repeat plan review](plan-review.md): accept, 0 majors, 5 wording fixes, all adopted in plan rev 3 (`a82262db1`). The plan waits for its independent challenge.
+- 2026-12-25: early challenge done: [independent plan review](independent-plan-review.md), [checked](independent-plan-review-check.md): no blocker, one major. The stopping rule could not be read from the evidence; the missing probes now exist and no stop fires. Text and test changes follow in the plan; no cap or row moves.
