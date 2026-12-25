@@ -283,3 +283,99 @@ Run in the library with scratch outside both repos: a loop that pairs each line 
 100000 14`; the tipping and robustness fits with main terms and products of the treatment.
 
 **Remediation.** All nine are adopted, in plan rev 5. They are text, one assertion and three docstrings.
+
+## Repeat review of rev 6 (2026-12-25)
+
+**Verdict: amend, then implement. 0 blockers, 2 majors, 4 minors, 0 nits.** The column axis is right, and every cap is the
+value of its row's cells. No finding moves a cap. Two statements do not hold as written: that the stopping rule passes, and
+that the PIT rows need only a precaution. Read: `git diff 552c892d 45b2360a` for `plan.md` and `evidence/`, against library
+`d17551ff`. The branch already holds an implementation, so the amendments touch the plan and a few sentences there.
+
+### What was checked
+
+| check | result |
+| --- | --- |
+| d, not p, in the theory | Right. The squared error of a correct parametric fit is of order d/n, so the drift is of order d/sqrt(n), and p only stands in for d. A cap on d^2/n stops the growth with n. It does not fix the level (finding 3) |
+| Columns of the cells, recounted from declared fits of the study code | O1, O3, O4, S1, S2, S3, S6, S7 and all 17 tilt rows: 5. O2, S4, S5: 9. O5: not counted. With n = 2,000 (tilt 1,000) these give .0125, .0405 and .025, as the table says. No cell gains a "per row" mismatch |
+| Rows whose columns cannot be counted | No row loses its license by accident. O5 has no count and no cap, and its cells stay covered. No cell of the 30 coverage rows counts as infinite |
+| Covariates and columns allowed | 7 covariates give 35 columns and 8 give 44. 2, 3 and 5 covariates at 2,000, 8,000 and 50,000 rows are right for .0125; 4 at 10,000 is right for the tilt |
+| Table "The pairwise learner at both caps" | Every drift, error and number of draws matches `drift-columns.csv`, and `drift.csv` for the cells. The verdict on one line does not follow from the rule it names (finding 1) |
+| Shift and PIT rows without a column cap | The reason given (the count is defined for arms) is true. What a wide basis then does is not stated (finding 2) |
+| Trees and boosting | As planned: `_countable` gives `None`, so the covariate cap alone applies, and an unknown class counts as infinite. Row X341 covers fewer rows than the plan needs (finding 4) |
+
+### Findings
+
+1. **Major. Section 2a, question 4: `plan.md:127`, `:131`, `:133`, `:152`, `:162`.** The table says it is read by rule (a). Under
+   rule (a) a one-sided limit fails when its drift, in the direction that loses coverage, exceeds that of the cell by more
+   than 2 Monte Carlo errors. The in-sample regime at weak overlap fails that test four times at strength .274:
+
+   | end | in the cell | at the cap | excess (error) | errors |
+   | --- | ---: | ---: | ---: | ---: |
+   | contrast, upper | .0093 | -.0096 | .019 (.004) | 4.5 |
+   | `ey_regime`, lower | -.0105 | .0097 | .020 (.005) | 4.1 |
+   | contrast, lower | -.0113 | .0064 | .018 (.005) | 3.9 |
+   | `ey_regime`, upper | .0089 | -.0052 | .014 (.005) | 2.8 |
+
+   (`ey_regime`, lower, at .0305 is at 2.1.) The table passes the line with "under .1", which is the limit of rule (b). It also
+   says "inward by .01 at most", which is the position at the cap and not the change of .02. Line 131 names .1 as the
+   limit of (a) too, so the rule can be read two ways, and only one of them passes. The excess is harmless: .02 SE costs about
+   .002 of one-sided coverage, so the caps stand. But a declared stop must not pass on a reading chosen after the fits.
+   **Smallest fix:** write (a) as "exceeds by more than 2 errors and by more than .1 SE". Say that this wording came after the
+   fits, that the literal 2-error test fails on these ends, and by how much. In the table give the change (.02).
+2. **Major. Sections 1 and 7: `plan.md:61`, `:78`, `:224`; library `_interpretation.py:2459`, `validation-methods.md:2244`.** The plan says
+   only that a PIT row "can still hold a model with many columns per covariate", and calls the PIT cap a precaution because
+   no failure was seen inside the old scope. There is one, and the new caps leave it in. I refitted size law C at n = 2,000
+   with its 3 covariates, and gave the Cox models of the event and of censoring 42 extra bounded columns of those covariates
+   (45 in all, main terms included, so the model is correct). In 130 draws the global test rejects .14 (survival, 18) and
+   .24 (censoring, 31). The study's ceiling is .075, and the 3-column fit rejects .03. Such a fit sits on the cap
+   (3 covariates at 2,000 rows), is licensed, and prints `passed=False`. This is the rate of finding 9 with 45 covariates,
+   as the theory of section 2 predicts. Read literally, stop (c) also fires at the cap for this learner.
+   The library text does not say it either: the row sentence blames covariates only, the section on the caps in
+   `validation-methods.md` does not say that calibration tests count no columns, which section 7 promises, and neither does
+   `longitudinal-calibration.md`.
+   **Smallest fix:** state the rate in section 1 and withdraw "no failure was seen inside the old scope" for wide models. Limit
+   stop (c) to the study's main-terms learner. In the row sentence, in `validation-methods.md` and on both calibration pages, say
+   that the columns of the hazard models are not counted, and that a model with many of them can make a correct fit fail. Say the
+   same of the shift row: its outcome and density models are not counted, so the drift of its limits is not held. Open a row for
+   a column count of hazard and dose models, or add the count here.
+3. **Minor. `plan.md:40` and `:97`.** "A cap on d^2/n holds the drift itself, whatever the basis" is too strong. d is the largest
+   count of any model, and the cells built 5 columns in the outcome model but 2 in the treatment model. Section 2 says that the two
+   parts of a bound's drift have opposite signs, so a wide treatment model beside a main-terms outcome model loses the
+   offset. Learned rule, 2 covariates at 3,000 rows, all degree-2 terms in the treatment model (d = 5, inside both caps),
+   lower and upper end at .274: .152 (.017) and -.153 (.017) at weak overlap (844 draws), against .052 and -.063 in the
+   pairwise cell; .051 and -.040 (.005) at moderate overlap (374 draws), against .007 and -.016. The 95% limits still
+   cover .946 to .967, and at 20,000 rows with 14 columns the drift is .02 to .03, so no cap must change.
+   **Fix:** "stops the growth of the drift with n; the level still depends on which model holds the columns", with these numbers.
+4. **Minor. `plan.md:98`.** Learners with no counted columns are left to X341, but `rows/X341/scope.md` covers only the plain `ovb_limit`
+   rows. The cross-fitted tilt and learned-rule rows license a forest or boosting on the covariate cap in the same way, and
+   no row owns them. **Fix:** add those rows to the scope of X341, and say so here.
+5. **Minor. `plan.md:169`.** The list of fits not probed still names "the optimal rule at 100,000 rows with all pairwise columns".
+   The new table has it with 7 covariates (80 draws). **Fix:** say "with 14 covariates", the covariate cap.
+6. **Minor. `plan.md:133` and the optimal-rule line of the new table.** "Every number is in the two files" is now three files. The
+   optimal rule has 80 draws and errors of .017 and .020, by far the widest; the line holds, since both drifts are smaller than
+   in the cell. **Fix:** name the third file.
+
+### Commands
+
+Run with `PYTHONPATH` at the library, 2 processes, scratch outside both repos and deleted.
+
+- Columns: `_fits(row)` of `tests/unit/test_crowded_fits_registry.py` for each of the 30 coverage rows, printing `n`, p and `fitted_columns`.
+- Finding 1: each line of `drift-columns.csv` at 100,000 rows paired with its pairwise cell; excess signed toward lost coverage, errors
+  added in quadrature. 39 lines, of which these five pass 2 errors.
+- Finding 2: `study.estimator("C", seed)` and `study.read_fit` as in `pit_size.py`, with the design of `cleverly.survival.cox` extended by
+  `cos(W omega + phase)`, 42 columns, omega normal with scale 12; seeds from 777,000,000 and 777,005,000, 270 seconds each. The
+  licensed reading was printed from `diagnostics._readings` on one fit.
+- Finding 3: `ovb_drift.py` with `PolynomialFeatures(2, include_bias=False)` in front of the treatment learner, `SIGNAL=2`, fit `rule`,
+  at 3,000 rows with 2 covariates and 20,000 with 4.
+
+Not run: a wide basis in the shift row, or in the `path_pit` rows. Those two statements rest on the theory of section 2.
+
+**Remediation, plan rev 7.** All six are adopted.
+
+| finding | answer |
+| --- | --- |
+| 1 | Rule (a) needs both the 2 errors and the .1 SE. The plan says that this came after the fits, and what the 2-error reading alone would say |
+| 2 | Repeated with 387 fits: .15 and .18. Stated in the plan, the row sentences and the docs. Stop (c) is limited to the study's learner. X344 is open for the count. The count is not added here: its cap would take the verdict from the default library, which needs evidence of its own |
+| 3 | The theory says that the cap stops the growth and does not fix the level, with the numbers |
+| 4 | The thread of X341, whose plan is being written, was asked to take the learned-rule and tilt rows |
+| 5, 6 | Text corrected |
