@@ -12,3 +12,8 @@ Run on 2026-12-25 at cleverly-tmle `36e56a91`. The scripts read each other from 
 | `r5.py` | the traps: contrasts, curve points and the heterogeneity test beside the coefficients |
 | `pilot.py` | the study's cells. `pilot-results.txt` holds its tables |
 | `score.py` | the risk difference with a declared propensity |
+| `cov3.py`, `cov3.txt` | the matched correction of rev 2: its exact expectation and coverage on 11 layouts. "unit" keeps the per-unit maps, "flat" does not |
+| `identity.py` | JK1 against the clustered fit |
+| `exact.py`, `cover.py`, `cover2.py`, `t1.py`, `width.py`, `paired.py`, `rank.py`, `score2.py`, `silent.py` | the review's checks of rev 1, run against the first prototype |
+
+`prototype.patch` is the rev 2 prototype. It covers the variance and the degrees of freedom on the point and longitudinal routes, and not the score, the joint test or the refit rule.

@@ -1,8 +1,6 @@
-diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
-index e8f1e266..88dcbc77 100644
---- a/src/cleverly/estimators/tmle.py
-+++ b/src/cleverly/estimators/tmle.py
-@@ -11383,8 +11383,6 @@ class TMLE:
+--- a/src/cleverly/estimators/tmle.py	2026-12-25 11:19:11.026836430 +0000
++++ b/src/cleverly/estimators/tmle.py	2026-12-25 12:17:20.518264398 +0000
+@@ -11383,8 +11383,6 @@
          """
          if (
              group not in ("msm", "effect_modification", "effect_modification_ratio")
@@ -11,73 +9,229 @@ index e8f1e266..88dcbc77 100644
              or not supplies_inference(self._inference_status(data))
          ):
              return None
-@@ -11406,6 +11404,8 @@ class TMLE:
+@@ -11406,6 +11404,8 @@
              block=block,
              stratum=None if pooled or data.strata is None else np.asarray(data.strata),
              cross_fitted=self.cross_fit,
-+            divided=data.replicates is None,
++            replicates=data.replicates,
 +            keeps_curve=self.cluster_variance == "jackknife" or self.replicate_variance == "refit",
          )
          return leverage if index is None else leverage.subset(index)
  
-diff --git a/src/cleverly/inference/_projection_leverage.py b/src/cleverly/inference/_projection_leverage.py
-index aa857090..cc4b9b58 100644
---- a/src/cleverly/inference/_projection_leverage.py
-+++ b/src/cleverly/inference/_projection_leverage.py
-@@ -697,6 +697,8 @@ class PointLeverage:
+--- a/src/cleverly/inference/_projection_leverage.py	2026-12-25 11:19:11.031921245 +0000
++++ b/src/cleverly/inference/_projection_leverage.py	2026-12-25 12:17:20.513239866 +0000
+@@ -452,6 +452,88 @@
+     return 2.0 * size * float(np.finfo(float).eps) * condition
+ 
+ 
++class ReplicateForm:
++    """The working law of the unit totals of a curve under a replicate design's own form."""
++
++    def __init__(self, units):
++        self.L = units
++        self.weight = np.sum(units**2, axis=1)
++        self.blocks = {}
++        self.free = []
++        self.lost = None
++        self.change = None
++
++    @classmethod
++    def of(cls, rw, codes, n):
++        count = int(codes.max()) + 1
++        mean = np.stack([np.bincount(codes, m, count) for m in rw.multipliers.T], axis=1) / np.bincount(codes, minlength=count)[:, None]
++        live = rw.rscales > 0.0
++        centre = 1.0 if rw.mse else mean[:, live].mean(axis=1)[:, None]
++        return cls((mean - centre) * np.sqrt(rw.scale * rw.rscales))
++
++    def add(self, units, back, matrices, variance, pull, code):
++        self.blocks.setdefault((self.piece, code), []).append((units, back, matrices, variance, pull))
++
++    def add_free(self, units, square):
++        self.free.append((units, square))
++
++    def merged(self):
++        for items in self.blocks.values():
++            yield (np.concatenate([i[0] for i in items]), items[0][1], *(np.concatenate([i[k] for i in items]) for k in (2, 3, 4)))
++
++    def solve(self):
++        target = found = 0.0
++        for units, square in self.free:
++            part = np.einsum("g,gpq->pq", self.weight[units], square)
++            target, found = target + part, found + part
++        for units, back, m, v, d in self.merged():
++            a, L = self.weight[units], self.L[units]
++            target = target + back @ np.einsum("g,gpq->pq", a, v) @ back.T
++            x = back @ m
++            y = np.einsum("gr,gpq->rpq", L, x @ d)
++            w = np.einsum("gr,gpq->rpq", L, x @ v)
++            own = np.einsum("g,gpq->pq", a, x @ v @ np.swapaxes(x, 1, 2))
++            cross = np.einsum("rpq,rsq->ps", y, w)
++            found = found + own - cross - cross.T + np.einsum("rpq,qt,rst->ps", y, v.sum(axis=0), y)
++        values, vectors = np.linalg.eigh(_symmetric(target))
++        keep = values > 1e-12 * values[-1]
++        half, inverse = _power(values, vectors, keep, 0.5), _power(values, vectors, keep, -0.5)
++        e_values, e_vectors = np.linalg.eigh(_symmetric(inverse @ found @ inverse))
++        shown = e_values > 1e-8
++        self.change = half @ _power(e_values, e_vectors, shown, -0.5) @ inverse
++        gone = (e_vectors * ~shown) @ e_vectors.T
++        dead = np.eye(len(values)) - (vectors * keep) @ vectors.T
++        left = _symmetric(half @ gone @ half)
++        self.eigen = e_values
++        if np.any(~shown & (np.linalg.norm(half @ e_vectors, axis=0) > 1e-7 * np.sqrt(values[-1]))):
++            self.lost = left
++        return self.change
++
++    def covariance(self, c):
++        """The R x R working second moments S whose trace is the variance."""
++        b = self.change.T @ c
++        out = np.zeros((self.L.shape[1],) * 2)
++        for units, square in self.free:
++            q = np.einsum("p,gpq,q->g", b, square, b)
++            out += self.L[units].T @ (q[:, None] * self.L[units])
++        for units, back, m, v, d in self.merged():
++            L = self.L[units]
++            x = np.einsum("p,gpr->gr", b, back @ m)
++            q = np.einsum("gpr,gr->gp", v, x)
++            a = np.einsum("grp,gr->gp", d, x)
++            lq, la = L.T @ q, L.T @ a
++            out += L.T @ (np.sum(x * q, axis=1)[:, None] * L) - la @ lq.T - lq @ la.T + la @ v.sum(axis=0) @ la.T
++        return out
++
++    def dfs(self, coefficients):
++        out = []
++        for c in coefficients:
++            s = self.covariance(c)
++            t = float(np.trace(s))
++            out.append(t * t / float(np.sum(s * s)) if t > 0 else np.inf)
++        return np.asarray(out)
++
++
+ @dataclass(frozen=True)
+ class DecidingDesign:
+     """What sizes the reference of each coefficient of one split, and of their combinations.
+@@ -479,6 +561,7 @@
+     lost: tuple[FloatArray, ...] = field(default=(), repr=False)
+     unread: tuple[Unread, ...] = field(default=(), repr=False)
+     cross_fitted: bool = True
++    form: Any = field(default=None, repr=False)
+ 
+     @property
+     def row_floor(self) -> float:
+@@ -514,6 +597,8 @@
+         ndarray
+             ``(m,)`` degrees of freedom.
+         """
++        if self.form is not None:
++            return self.form.dfs(np.atleast_2d(coefficients))
+         return _dfs(self.units, coefficients)
+ 
+     def row_counts(self, coefficients: FloatArray) -> FloatArray:
+@@ -697,6 +782,8 @@
      block: IntArray | None = None
      stratum: IntArray | None = None
      cross_fitted: bool = True
-+    divided: bool = True
++    replicates: Any = None
 +    keeps_curve: bool = False
  
      def subset(self, rows: IntArray) -> PointLeverage:
          """This record on the rows of one stratum, which solved its own equations."""
-@@ -850,6 +852,7 @@ def correct_working_model(
+@@ -850,6 +937,7 @@
          fixed=fixed,
          unread=unread,
          cross_fitted=cross_fitted,
-+        divided=data.replicates is None,
++        replicates=data.replicates,
      )
  
  
-@@ -1153,6 +1156,7 @@ def correct(
+@@ -1153,6 +1241,7 @@
      fixed: FloatArray | None = None,
      unread: tuple[Unread, ...] = (),
      cross_fitted: bool = True,
-+    divided: bool = True,
++    replicates: Any = None,
  ) -> Corrected:
      """The corrected influence curve of a coefficient vector, and its deciding units.
  
-@@ -1291,7 +1295,7 @@ def correct(
+@@ -1189,11 +1278,14 @@
+     by_row = UnitVariances(n, size, _row_ranks(pieces, fixed))
+     by_unit = by_row if codes is None else UnitVariances(int(codes.max()) + 1, size)
+     curve = np.zeros((n, size))
++    form = None if replicates is None else ReplicateForm.of(replicates, codes, n)
+     # What no equation pulled keeps the clustered variance's own divisor.
+     free = np.zeros((n, size))
+     own_lost, taken_lost = np.zeros((size, size)), np.zeros((size, size))
+     missed = list(unread)
+-    for piece in pieces:
++    for number, piece in enumerate(pieces):
++        if form is not None:
++            form.piece = number
+         count, residuals, terms = _shape(piece)
+         loading = inverse @ np.asarray(piece.loading, dtype=float)
+         solved: list[_Solved] = []
+@@ -1228,9 +1320,10 @@
+             if not piece.solves:
+                 free[place[rows]] += score @ loading.T
+                 if own_codes is not None:
+-                    by_unit.add(
+-                        units, np.add.reduceat(np.swapaxes(factors, 1, 2) @ factors, starts, axis=0)
+-                    )
++                    own_sum = np.add.reduceat(np.swapaxes(factors, 1, 2) @ factors, starts, axis=0)
++                    by_unit.add(units, own_sum)
++                    if form is not None:
++                        form.add_free(units, own_sum)
+                 continue
+             fold = np.zeros(starts.size, dtype=np.int64)
+             if piece.fold is not None:
+@@ -1282,6 +1375,8 @@
+                     one.total,
+                 )
+                 back = loading @ one.back
++                if form is not None:
++                    form.add(units[at], back, matrices, _symmetric(one.white @ spread_g[at] @ one.white.T), _symmetric(one.white @ pull_g[at] @ one.white.T), code)
+                 own_lost += back @ own @ back.T
+                 taken_lost += back @ taken @ back.T
+                 maps = back @ matrices @ one.white
+@@ -1291,7 +1386,7 @@
                  curve[place[rows[inside]]] += np.einsum(
                      "ipq,iq->ip", maps[position[member[inside]]], score[inside]
                  )
 -    if codes is not None:
-+    if codes is not None and divided:
++    if codes is not None and replicates is None:
          curve *= _centring_factor(codes, centring)[:, None]
      curve += free
      if fixed is not None:
-diff --git a/src/cleverly/inference/influence.py b/src/cleverly/inference/influence.py
-index 1e796669..f54ab495 100644
---- a/src/cleverly/inference/influence.py
-+++ b/src/cleverly/inference/influence.py
-@@ -6692,7 +6692,10 @@ def _corrected_coefficients(
+@@ -1303,8 +1398,15 @@
+             sums = np.zeros((by_unit.count, size))
+             np.add.at(sums, codes, kept)
+             by_unit.add(np.arange(by_unit.count), sums[:, :, None] * sums[:, None, :])
++            if form is not None:
++                form.add_free(np.arange(by_unit.count), sums[:, :, None] * sums[:, None, :])
+     lost = tuple(form for form in (own_lost, taken_lost) if np.any(form))
+-    return Corrected(curve, DecidingDesign(by_unit, by_row, lost, tuple(missed), cross_fitted))
++    if form is not None:
++        change = form.solve()
++        curve = curve @ change.T
++        if form.lost is not None:
++            lost = (*lost, form.lost)
++    return Corrected(curve, DecidingDesign(by_unit, by_row, lost, tuple(missed), cross_fitted, form))
+ 
+ 
+ #: Rows per block of the pattern scan: a block's signature copy stays a few MiB.
+--- a/src/cleverly/inference/influence.py	2026-12-25 11:19:11.034836430 +0000
++++ b/src/cleverly/inference/influence.py	2026-12-25 12:17:20.515682326 +0000
+@@ -6692,7 +6692,10 @@
          fixed=fixed,
          unread=unread,
          cross_fitted=leverage.cross_fitted,
-+        divided=leverage.divided,
++        replicates=leverage.replicates,
      )
 +    if leverage.keeps_curve:
 +        corrected = replace(corrected, curve=first_order)
      added = corrected.curve.mean(axis=0) - first_order.mean(axis=0)
      unit = np.eye(beta.size)
      return {
-diff --git a/src/cleverly/inference/replicate.py b/src/cleverly/inference/replicate.py
-index 08fcc7ed..076ee03c 100644
---- a/src/cleverly/inference/replicate.py
-+++ b/src/cleverly/inference/replicate.py
-@@ -846,6 +846,14 @@ def with_linearized(
+--- a/src/cleverly/inference/replicate.py	2026-12-25 11:19:11.034836430 +0000
++++ b/src/cleverly/inference/replicate.py	2026-12-25 12:17:20.453023318 +0000
+@@ -846,6 +846,14 @@
          df=df,
      )
      reference = _reference(df) if supplies_inference(status) else None
@@ -92,11 +246,9 @@ index 08fcc7ed..076ee03c 100644
      linearized = replace(
          estimate,
          replicate=record,
-diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
-index cd03d440..f8c1393d 100644
---- a/src/cleverly/longitudinal/estimator.py
-+++ b/src/cleverly/longitudinal/estimator.py
-@@ -6949,7 +6949,8 @@ def _msm_estimates(
+--- a/src/cleverly/longitudinal/estimator.py	2026-12-25 11:19:11.054836431 +0000
++++ b/src/cleverly/longitudinal/estimator.py	2026-12-25 12:17:20.459043852 +0000
+@@ -6949,7 +6949,8 @@
      reference_df = _reference_df(data, inference)
      fit_status = inference
      floor_records: dict[str, tuple[int | None, str | None]] = {}
@@ -106,7 +258,7 @@ index cd03d440..f8c1393d 100644
      for msm_fit in msm_fits:
          terms = len(msm_fit.model.terms)
          measured_terms = KIND_RANGES[
-@@ -6981,6 +6982,10 @@ def _msm_estimates(
+@@ -6981,6 +6982,10 @@
              contributors[name] = tuple(msm_fit.fits)
              first_order = msm_fit.influence_curves[:, column]
              record = msm_fit.corrected if corrected else None
@@ -117,7 +269,7 @@ index cd03d440..f8c1393d 100644
              position = msm_fit.corrected_from + column
              estimate = make_estimate(
                  name,
-@@ -10600,7 +10605,7 @@ class _SequentialEstimator:
+@@ -10600,7 +10605,7 @@
                      classification=classification,
                      design=design,
                      family=floor_family,

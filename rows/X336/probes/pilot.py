@@ -8,9 +8,11 @@ from cleverly.longitudinal import LTMLE,LongitudinalData
 from cleverly.learners import GLM
 from multiprocessing import Pool
 G,PER=80,25
+FILL=(7,)*8
 def base(rng,thin):
     """80 PSUs of 25; `thin` rows of V in PSUs drawn at random, 10 a PSU."""
     psu=np.repeat(np.arange(G),PER); n=len(psu); v=np.zeros(n); hold=rng.permutation(G)[:len(thin)]
+    if thin is FILL: hold=(2*rng.permutation(G//2)[:4][:,None]+np.arange(2)).ravel()
     for g,c in zip(hold,thin): v[rng.choice(np.flatnonzero(psu==g),c,replace=False)]=1
     return psu,n,v
 def reps(kind,psu,rng):
@@ -32,7 +34,7 @@ SEVEN=(10,10,9,8,7,6,5)
 def fit(cell,seed):
     rng=np.random.default_rng([77,seed]); kind=cell.split("_")[1]
     if cell.startswith("proj") or cell.startswith("msm") or cell.startswith("jack") or cell.startswith("refit"):
-        psu,n,v=base(rng,SEVEN if "dense" not in cell else [12]*G); x,w=rng.uniform(-1,1,n),rng.normal(size=n)
+        psu,n,v=base(rng,FILL if "fill" in cell else SEVEN if "dense" not in cell else [12]*G); x,w=rng.uniform(-1,1,n),rng.normal(size=n)
         a=rng.binomial(1,.4,n); u=rng.normal(0,.5,G)[psu]; y=.5*w+.3*x+.2*v+a*(.4+.5*v+.6*x+.5*w+u)+rng.normal(size=n)
         wt=np.exp(rng.normal(0,.4,n)) if kind=="JKn" else np.ones(n)
         f=pd.DataFrame(dict(Y=y,A=a,V=v,X=x,W=w,p1=.4,p0=.6))
