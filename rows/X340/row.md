@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: implementation; the census reopens the plan in two places, rev 5 in work
+status: implementation; the census reopened the plan, rev 6 waits for its repeat review
 owner: thread "Build clipping rule for plan contrasts [X340]"
 next: implementation, from [progress.md](progress.md)
 ---
@@ -16,3 +16,4 @@ next: implementation, from [progress.md](progress.md)
 - 2026-12-25: [repeat review](plan-review-2.md): amend, 2 majors and 6 minors. Rev 3 stores the deciding ratio on the estimate and gates the shown intervals near the cut against .925 as well.
 - 2026-12-25: [third review](plan-review-3.md): no blocker or major. Rev 4 answers its 3 minors and 2 nits. The plan phase is done. X338 follows this rule and this row.
 - 2026-12-25: claimed for the implementation phase. cleverly-tmle PRs 1318, 1320 and 1321 are in main (`467d1647`), so the census starts.
+- 2026-12-25: the census reopened the plan: a probability estimated as exactly 0 withheld good intervals. [Review 4](plan-review-4.md) of rev 5: 1 blocker, 3 majors. Rev 6 [answers it](plan-remediation-4.md) and is measured on three registered cells.

@@ -2,14 +2,12 @@
 
 ## Current state
 
-- State: [plan.md](plan.md) rev 5 is written and waits for its repeat review. The library change is written on the branch with its tests (sections 3 and 4), and the reference pages are drafted. No PR.
+- State: [plan.md](plan.md) rev 6 answers [plan review 4](plan-review-4.md) ([answers](plan-remediation-4.md)) and waits for its repeat review. The library change is written on the branch with its tests (sections 3 and 4), the reference pages are drafted, and the study's laws, cells, gates and pilot script are written (section 5). No PR.
 - Branches: `claude/project-thread-qairtg` in cleverly-tmle, from main `467d1647`.
 - Open PRs: none in cleverly-tmle.
-- Running jobs: the census with the prototype (`run4.sh`, 18 then 27 studies), and all draws of `law_s`.
+- Running jobs: the second pass of the census with the rev 6 rule (`run4.sh`, 18 then 27 studies, 20 draws a cell).
 - Open decisions: none.
-- Next step: the repeat review of rev 5, the census table (`census/results.md`), then the pilot. The census hit the condition of plan section 2a, question 4, in two places. Both are answered in plan section 5a:
-  1. **Raw zeros.** A cross-fitted cell mean can give a held-out follower a raw probability of exactly 0. The rule sets R to 0 there. It withholds 5% to 20% of the draws in registered cells that cover well: `eliminated-competing-events` (`ltmle_time_varying_crossfit`, t=2), `point-treatment-survival-crossfit` (`three_arm`, t=3), `longitudinal-repeated-crossfit` (`law_s`, t=3) and `weighted-ltmle-crossfit`. Being measured: whether those draws miss, and two other readings of such a row (leave it out of the omitted curve, or give it the held-out follower share of the rows that read a 0).
-  2. **The structural model check.** `StructuralNestedMean` `check_model` refuses when its nonparametric `LTMLE` contrast is withheld (`structural.py:5018`), which the plan does not list. In `warning_rate/sp_f10__model_check` the ratio withholds one in 55% of the draws or more. The registered size there is .069, above .05, so the clipping may explain it.
+- Next step: the repeat review of rev 6, the census table (`evidence/census/results.md`), then the pilot and the design review of the study.
 
 ## Log
 
@@ -21,3 +19,5 @@ One dated entry per step, newest last.
 - 2026-12-25: third plan review and rev 4. The decision for X338 is in its [progress.md](../X338/progress.md).
 - 2026-12-25: implementation phase claimed.
 - 2026-12-25: census first pass done, second pass running. It reopens the plan in two places (Current state).
+- 2026-12-25: rev 5 (a raw 0 read as the pooled share) and its [review](plan-review-4.md): 1 blocker, 3 majors, 3 minors. The pooled share can hide a thin cell.
+- 2026-12-25: rev 6 reads a raw 0 as the smaller of the pooled share and the prediction of the same learner on every row. Measured on three registered cells and 16 laws with thin cells (section 5a).

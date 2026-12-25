@@ -22,7 +22,7 @@ Numbers, laws and scripts are in [results.md](evidence/results.md).
 | 8 | Two levels can both have $R\ge.95$ while their contrast does not, when a covariate drives both. There a derived contrast that only inherits statuses covers .82 (.955 unclipped) | 5 |
 | 9 | Near the cut, where the estimated ratio picks among draws, 1,128 shown intervals cover .942 and the unclipped fit covers .948 on the same draws | 5 |
 
-Sources: Tango (1998), Statistics in Medicine 17:891-908, gives the paired interval of the study; its statistic is derived in the study module from the restricted likelihood, and four settings agree to 1e-8 or better with a numerical maximisation of that likelihood. The status, the omitted term and the second trigger are the library's own (`docs/technical-reference/longitudinal-tmle.md`, "Finite-sample choices"; study `cumulative-bound-rate`). No paper was read for this plan. The ratio is a diagnostic derived below from the library's own curve, and the plan claims no published result for it.
+Sources: Tango (1998), Statistics in Medicine 17:891-908, gives the paired interval of the study; its statistic is derived in the study module from the restricted likelihood, and four settings agree to 1e-7 with a numerical maximisation of that likelihood. The status, the omitted term and the second trigger are the library's own (`docs/technical-reference/longitudinal-tmle.md`, "Finite-sample choices"; study `cumulative-bound-rate`). No paper was read for this plan. The ratio is a diagnostic derived below from the library's own curve, and the plan claims no published result for it.
 
 ## 1. Scope
 
@@ -245,11 +245,22 @@ Z1a and Z1b need more discordant pairs than E1 and E2. In the probe the clipped 
 
 ## 5a. The census
 
-Scripts, tables and how to rerun them: [evidence/census](evidence/census/). One draw of each cell of 149 candidate studies, then 20 draws of each cell of the studies that fit an affected estimator, then all draws of three registered cells and 1,200 of a fourth, which the prototype of section 3 reproduces to rounding.
+Scripts, tables and how to rerun them: [evidence/census](evidence/census/). One draw of each cell of 149 candidate studies, then 20 draws of each cell of the studies that fit an affected estimator, then all draws of three registered cells and 1,200 of a fourth. The prototype of section 3 reproduces the committed estimates of the first two cells to rounding. `law_s` takes the median of repeated splits, and there only the statuses were read.
 
 **Finding 10: raw zeros.** Cross-fitted cell means read a raw 0 for some follower in registered cells that cover well. Rev 4 gave each such estimate $R=0$, which withheld 5% to 20% of the draws of gated cells. With the smaller of the two estimates of section 2 the numbers are these. Coverage is that of the committed intervals. "Withheld" counts the status, which a contrast also takes from a withheld level; its own ratio alone withholds the number after the slash. The rows of one cell read the same draws, so they are not independent evidence.
 
-REGISTERED_TABLE
+| registered cell | estimate | all draws | with a raw 0 | withheld | shown | shown, with a raw 0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `eliminated-competing-events`, `ltmle_time_varying_crossfit` | `always`, t=2 | .946 (2,800) | .955 (290) | .857 (70 / 70) | .949 (2,730) | .986 (220) |
+| the same | contrast, t=2 | .945 (2,800) | .955 (290) | .857 (70 / 70) | .947 (2,730) | .986 (220) |
+| `point-treatment-survival-crossfit`, `three_arm` | arm 1 against arm 0, t=3 | .964 (1,600) | .956 (206) | .947 (38 / 25) | .965 (1,562) | .958 (168) |
+| the same | arm 2 against arm 0, t=3 | .952 (1,600) | .954 (173) | .897 (39 / 25) | .953 (1,561) | .970 (134) |
+| the same | arm 0, t=3 | .957 (1,600) | .976 (42) | 1.000 (8 / 8) | .957 (1,592) | .971 (34) |
+| the same | arm 2, t=3 | .951 (1,600) | .962 (133) | .903 (31 / 31) | .952 (1,569) | .980 (102) |
+| `longitudinal-repeated-crossfit`, `law_s` | contrast, t=3 | .954 (1,600) | .964 (28) | 1.000 (37 / 35) | .953 (1,563) | .947 (19) |
+| the same | `always`, t=3 | .951 (1,600) | .964 (28) | .973 (37 / 37) | .951 (1,563) | 1.000 (19) |
+
+The 5% line withholds none of these draws. The new rule withholds .5% to 2.5% of each cell. It gives an interval back to 916 of the 1,190 estimates with a raw 0 that rev 4 withheld for the 0. The withheld draws cover less than the rest in five rows and more in three, and the shown ones cover what all draws cover. So the loss of a few intervals in gated cells is the rule at work and not a fault of it. The gates of these cells read coverage over all draws, which does not move.
 
 **Thin cells, measured on purpose.** Each entry is the coverage of the clipped fit, then of the in-sample fit at $10^{-6}$, on the same draws, and the number of draws. The estimate is `always`. Laws D:p:g are law D of section 5 with P(S=1)=p and treatment probability g in S=1 (`adv.py`); *many* is the law of review 4, *even* has ten thin strata only, and *tree* has a smooth covariate and a treatment tree with leaves of 8 rows.
 
