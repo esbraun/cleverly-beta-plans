@@ -164,12 +164,13 @@ Code: cleverly-tmle `36e56a91`. The omitted curves are computed outside the libr
 
 **The curve is linear in the cells' curves** (`identity.py`, 3,000 rows, observation weights). The largest difference between a coefficient's curve and the loaded sum of its cells' curves is 3e-14, on curves whose largest value is 4 to 77: `LTMLE` and `SDR` in sample and with two folds, and a one-step hazard fit with the identity and the logit link. The blip's shown curve, rebuilt from the same pieces as its omitted curve, has a mean of at most 2e-9 standard errors.
 
-**Working models** (`msmr.py`, law F).
+**Working models** (`msmr.py`, law F; 12,000 rows for two plans and 6,000 for four, unless stated).
 
 | fit, bound | draws | term | coverage, unclipped | median $R$ (largest) | withheld |
 | --- | --- | --- | --- | --- | --- |
 | two plans, .08, in sample | 200 | `always:S1` | .840, .930 | .764 (.905) | 1.000 |
 | same | 200 | `always:S0` | | 1.000 | 0 |
+| two plans, .08, in sample, 16,000 rows | 200 | `always:S1` | .860, .960 | .764 (.897) | 1.000 |
 | two plans, .08, five folds | 24 | `always:S1` | .875, 1.000 | .702 (.919) | 1.000 |
 | two plans, .08, `SDR`, five folds | 24 | `always:S1` | .833, .958 | .692 (.873) | 1.000 |
 | dummies, .12 | 60 | `never` | .900, .983 | .702 (.778) | 1.000 |
@@ -200,13 +201,19 @@ On law Q the retention is clipped on .06 of the rows followed to visit 2.
 
 **The coefficient of W that `node_fit(2)` shows** (`blipr.py`, `inner.py`).
 
-| cell | covers the blip's truth | covers its own mean | $R$ from its cells | $R$ with the retention |
-| --- | --- | --- | --- | --- |
-| H, c0 -1, coin, .35 | .983 | .983 | 1.000 | .387 |
-| Q, .30 | .557 | .957 | 1.000 | .369 |
-| H, c0 1.5, a2 -1, .35 | .700 | .700 | .640 | .640 |
+The last column holds the ratio of plan section 2, with the raw retention in the rows and in the inverted matrix.
 
-With the retention, the inner coefficient is withheld in every draw of these cells, as the blip is. Near the cut the two part: on law S (a rare stratum with less retention, bound .15, 80 draws) the intercept's medians are .942 for the blip and .992 for the inner, and the blip alone is withheld in .525 of the draws.
+| cell | term | covers the blip's truth | covers its own mean | $R$ from its cells | $R$ with the retention (largest) | withheld |
+| --- | --- | --- | --- | --- | --- | --- |
+| H, c0 -1, coin, .35 | W | .983 | .983 | 1.000 | .871 (.919) | 1.000 |
+| same | 1 | .983 | .983 | 1.000 | .975 (1.005) | .267 |
+| Q, .30 | W | .557 | .957 | 1.000 | .497 (.806) | 1.000 |
+| same | 1 | .829 | .943 | 1.000 | .764 (.967) | .986 |
+| H, c0 1.5, a2 -1, .35 | W | .700 | .700 | .640 | .640 | 1.000 |
+| K (constant retention .30), .45, 4,000 rows, 60 draws | W | .950 | | .988 | .985 | .050 |
+| same | 1 | .917 | | .992 | .990 | .017 |
+
+On law K the blip covers .800 and .750 (.967 and .900 unclipped) and is withheld in every draw. With the clipped retention left in the inverted matrix the inner ratio read .66 there, and withheld every sound interval ([review](../plan-review-5.md), finding 1).
 
 **Rows.** At 6,000 rows the unclipped fit of law H covers .904 for W in 280 draws. At 12,000 rows it covers .938 in 260 draws.
 
@@ -216,4 +223,4 @@ With the retention, the inner coefficient is withheld in every draw of these cel
 
 ## 13. Commands of sections 11 and 12
 
-`msmr.py OUT MODEL ENGINE FOLDS BOUND A0 SHIFT ROWS DRAWS SEED JOBS` and `blipr.py OUT LAW BOUND C0 A2 ROWS DRAWS SEED JOBS`. Seeds: two plans 91 to 94 (50 draws each), folds 84, `SDR` 83, dummies and dose at .12 81, dose at .055 86 and 87, at .05 83; law H at .35 87, at .125 85 (80 draws) and 101 to 103, at .13 83; law Q 72; law N 61 to 64; law S 56. The draws are not kept.
+`msmr.py OUT MODEL ENGINE FOLDS BOUND A0 SHIFT ROWS DRAWS SEED JOBS` and `blipr.py OUT LAW BOUND C0 A2 ROWS DRAWS SEED JOBS`. Seeds: two plans 91 to 94 (50 draws each), folds 84, `SDR` 83, dummies and dose at .12 81, dose at .055 86 and 87, at .05 83; law H at .35 87, at .125 85 (80 draws) and 101 to 103, at .13 83; law Q 72; law K 111 (c0 -.85); two plans at 16,000 rows 121 to 124; law N 61 to 64; law S 56. The draws are not kept.
