@@ -7,7 +7,7 @@
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: after X319 merges, the first step of [scope.md](scope.md).
+- Next step: X319 is merged; take the first step of [scope.md](scope.md).
 
 ## Log
 

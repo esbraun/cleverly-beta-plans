@@ -35,6 +35,8 @@ Coverage given a low count can be far below 95%: 0.79 on the 6% of the binary-ou
 
 **Two defects that CI found.** The truncation curve of a longitudinal working model refused when few rows decide a coefficient, and `BlipProjection.blip()` raised when one coefficient has no interval. Both are fixed, each with a test that fails without the fix.
 
+**Order.** Merges after #1319. The branch contains #1317 and #1319; the conflicts were in the ledger, the study descriptions and the two leverage rules, which apply to different estimates (arm means there, projection coefficients here).
+
 **Two gaps that the last check found.** A calibration coefficient of a two-valued score kept its interval when everyone at one value got the same treatment; it is now withheld. A blip projection withheld every node when few rows decided one node's stage-A coefficients; now each blip coefficient reads its own rows. Both have mutation controls.
 
 ## Docs
@@ -45,6 +47,15 @@ Docs-waiver: docs/user-guide/survival-competing-events.md: the page fits named p
 Docs-waiver: docs/user-guide/survival-fitting.md: the page covers `isotonic=` and hazard settings of named-plan fits, whose estimates did not change
 Docs-waiver: few_deciding: an internal argument of the score-check support code; the reader meets its effect as the support label, which the user guide describes
 Docs-waiver: docs/development/pull-requests.md: one test module joined a tier list, and the page describes the tiers and not their members
+
+This branch holds the head of #1319, which merges first. The next waivers are that pull request's own.
+
+Docs-waiver: docs/technical-reference/riesz-tmle.md: the page states the Riesz estimator, whose memory hook only gained an unused argument
+Docs-waiver: docs/user-guide/capabilities.md: no capability was added or removed, only a memory guard
+Docs-waiver: docs/user-guide/longitudinal-estimators.md: the choice between estimators and their results did not change
+Docs-waiver: docs/user-guide/longitudinal-plans.md: how a plan is declared did not change
+Docs-waiver: docs/user-guide/methods-learners.md: the learners offered and their settings did not change
+Docs-waiver: docs/user-guide/survival.md: the hazard walk computes the same score scale faster
 
 ## Checks
 

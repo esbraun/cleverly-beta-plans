@@ -2,9 +2,9 @@
 order: 214.6
 priority: S1
 title: [Correct projection and working-model intervals that rest on few rows or clusters](scope.md)
-status: S1 fix, in review. cleverly-tmle [1316](https://github.com/esbraun/cleverly-tmle/pull/1316) is open; the study passed all 261 gates
+status: done; cleverly-tmle [1316](https://github.com/esbraun/cleverly-tmle/pull/1316) merged as `36e56a91`
 owner: Claude thread "Implement few-row interval correction [X319]"
-next: Merge 1316 after green CI, then close the row ([progress.md](progress.md)).
+next: none
 ---
 
 ## Log
@@ -29,3 +29,4 @@ next: Merge 1316 after green CI, then close the row ([progress.md](progress.md))
 - 2026-12-25: Fourth independent review, of `a35d6dd1..91e82a0d`, and its check landed ([check](independent-review-4-check.md)). One major to fix before the merge: a point working model can still show an empty cell, with coverage 0. The tried patch reads the empty directions from the scored rows, which ends the tolerance question. The study stands. No further independent repeat is needed.
 - 2026-12-24: X319 #1316 91e82a0d1f24 precedes X316 (codex/x316-risks @ 42b6aabcc3b) on shared files. X316 takes the merge before its PR. No action for X319.
 - 2026-12-25: The fourth check's fix is in `92c4b048`. A fresh check of it found two gaps beside it (calibration at an empty arm, and a blip projection that withheld every node), fixed in `482e8188` and checked again. X336 opened for two older gaps. No further review is needed.
+- 2026-12-25: PR 1316 took main with X313 and X137. The combined code refits 420 committed samples of the study to the bit, so the study needs no `recorded-before.md` row. Merged after green CI, with the full suite.

@@ -1,8 +1,8 @@
 ---
 title: [Withhold score calibration at a constant arm, and projections at an empty arm under replicate weights](scope.md)
-status: free; planning waits for X319 in main
+status: free
 owner: none
-next: After X319 merges, plan the two fixes (scope.md).
+next: Plan the two fixes (scope.md).
 ---
 
 ## Log
