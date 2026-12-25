@@ -22,7 +22,7 @@ Numbers, laws and scripts are in [results.md](evidence/results.md).
 | 8 | Two levels can both have $R\ge.95$ while their contrast does not, when a covariate drives both. There a derived contrast that only inherits statuses covers .82 (.955 unclipped) | 5 |
 | 9 | Near the cut, where the estimated ratio picks among draws, 1,128 shown intervals cover .942 and the unclipped fit covers .948 on the same draws | 5 |
 
-Sources: Tango (1998), Statistics in Medicine 17:891-908, gives the paired interval of the study; the implementer checks the formula against the paper before use. The status, the omitted term and the second trigger are the library's own (`docs/technical-reference/longitudinal-tmle.md`, "Finite-sample choices"; study `cumulative-bound-rate`). No paper was read for this plan. The ratio is a diagnostic derived below from the library's own curve, and the plan claims no published result for it.
+Sources: Tango (1998), Statistics in Medicine 17:891-908, gives the paired interval of the study; its statistic is derived in the study module from the restricted likelihood, and four settings agree to 1e-8 or better with a numerical maximisation of that likelihood. The status, the omitted term and the second trigger are the library's own (`docs/technical-reference/longitudinal-tmle.md`, "Finite-sample choices"; study `cumulative-bound-rate`). No paper was read for this plan. The ratio is a diagnostic derived below from the library's own curve, and the plan claims no published result for it.
 
 ## 1. Scope
 
@@ -187,14 +187,15 @@ Every configuration is fitted twice on the same draws, at its bound and at $10^{
 | C1, C2, C3 | law D, p .05, g .1, bound .05, 64,000 rows: `LTMLE` in sample, five folds, `SDR` | `always` | .783, .933, 1.00; .817, .933, 1.00; .825, .938, 1.00 |
 | C4 | law F, bound .25, 4,000 rows | contrast | .833, .953, 1.00 |
 | C5 | law G, q .5, a0 .4, slope .8, bound .04, 16,000 rows: bias | `never` | .388, .938, 1.00 |
-| C6 | law K, hazard fit | `always` | to be piloted |
+| C6 | law K at C1's settings, hazard fit | `always` | to be piloted |
 | K1 | law D, p .2, g .7, bound .37, 12,000 rows: the 5% line withholds | `always` | at 4,000 rows .947, .950, .09 (by the 5% line .95) |
 | K2 | law F, bound .08, 4,000 rows | contrast | .955, .960, 0 |
-| K3 | law K at a bound just above its largest cell | `always` | to be piloted |
+| K3 | law K at K1's settings | `always` | to be piloted |
 | E1 | law F, bound .12, 4,000 rows: on the cut, right models | `never` | .940, .950, .59 |
 | E2 | law G, a0 0, slope .3, q .3, bound .10, 8,000 rows: on the cut, wrong model | `always` | .933, .947, .46 |
 | A1 | `law5_nv` of `cumulative-bound-rate`, `"auto"`, 8,000 and 32,000 rows | both of its estimates | at 32,000 rows .600, .800, 1.00 |
-| Z1 | law D with five folds and one thin cell, where .10 to .30 of the draws hold a raw 0 | `always`, on the draws with a raw 0 | section 5a |
+| Z1a | law D, p .05, g .1, bound .01, 2,000 rows, five folds: .42 of the draws are shown with a raw 0 | `always`, on the shown draws with a raw 0 | .912, .872, and .20 of the raw-0 draws withheld (125 shown of 156) |
+| Z1b | law D, p .01, g .2, bound .05, 8,000 rows, five folds: .33 of the draws are shown with a raw 0. The one probe of section 5a where the clipped fit covers less | the same | .960, .980, and .32 withheld (100 shown of 147) |
 | Z2 | the law of review 4: 8 thin strata beside 26 small ones, wrong outcome model, two visits, five folds, bound .02, 4,000 rows | `always` | .703, .767, .97 (300 draws) |
 | D1 | the law of `shared.py`, bound .04, 16,000 rows | `result.contrast()` of the two levels | on the draws where both levels pass .818, .955 |
 
@@ -208,7 +209,7 @@ Every configuration is fitted twice on the same draws, at its bound and at $10^{
 | shown intervals | K | they cover at least .925 by the lower 99% limit, and at most .015 less than the reference on the same draws by the paired 99% limit |
 | **selection** | E | between .15 and .85 of the draws are shown, the shown intervals cover at least .925 by the lower 99% limit, and at most .015 less than the unclipped fit on the same draws by the paired 99% limit |
 | rule withholds, `"auto"` | A1 | the share withheld is at least .90, the floor of `cumulative-bound-rate`, and so is the share with $R<.95$, because the second trigger alone withholds nearly every draw |
-| raw zeros | Z1 | on the draws with a raw 0, some are shown (rev 4 showed none), and the shown ones cover at most .015 less than the unclipped in-sample fit on the same draws by the paired 99% limit |
+| raw zeros | Z1a, Z1b | on the draws with a raw 0, some are shown (rev 4 showed none), and the shown ones cover at most .015 less than the unclipped in-sample fit on the same draws by the paired 99% limit |
 | raw zeros hide nothing | Z2 | the clipped fit covers under .90 by its upper 99% limit, and the share withheld is at least .90 |
 | derived | D1 | on the draws where both levels have $R\ge.95$, the clipped interval covers under .90 by its upper 99% limit, and the derived contrast is withheld in at least .99 |
 
@@ -216,9 +217,9 @@ A 99% limit of a coverage is an end of the two-sided exact interval. A paired li
 
 **Reported, not gated.** On E, the unclipped fit on the shown draws against the same fit on all draws, which shows whether $R$ picks draws on which both miss. Law F at .15, whose ratio lies under the cut; law D at 16,000 rows, with few followers, beside the unclipped fit on the shown draws; law G with q 0; `law5` under `auto` and .01.
 
-**Reading a red cell, declared now.** *Reference:* the law is thin; it gets more rows, and the pilot, review and declaration repeat with new seeds. *Control:* the cell cannot test the rule; back to the design review. *Rule withholds*, *rule keeps* or *shown intervals:* the rule is wrong, the change does not ship and the plan reopens. *Selection:* a share outside its range means that the pilot misplaced the cell, and the cell goes back to the design review; a lost coverage, absolute or paired, means that the ratio picks bad draws, and the plan reopens. *Raw zeros:* a lost coverage in Z1, or too little withheld in Z2, means that the number which stands in for a 0 is wrong, and the plan reopens. The reference of both is the unclipped fit in sample, because a cross-fitted fit at $10^{-6}$ divides by it where the raw probability is 0. *Derived:* the derived route is wrong and the change does not ship. *Old line fails:* the cell does not show the difference, and its claim is dropped from the page. No gate moves after the pilot.
+**Reading a red cell, declared now.** *Reference:* the law is thin; it gets more rows, and the pilot, review and declaration repeat with new seeds. *Control:* the cell cannot test the rule; back to the design review. *Rule withholds*, *rule keeps* or *shown intervals:* the rule is wrong, the change does not ship and the plan reopens. *Selection:* a share outside its range means that the pilot misplaced the cell, and the cell goes back to the design review; a lost coverage, absolute or paired, means that the ratio picks bad draws, and the plan reopens. *Raw zeros:* a lost coverage in Z1a or Z1b, or too little withheld in Z2, means that the number which stands in for a 0 is wrong, and the plan reopens. The reference of both is the unclipped fit in sample, because a cross-fitted fit at $10^{-6}$ divides by it where the raw probability is 0. *Derived:* the derived route is wrong and the change does not ship. *Old line fails:* the cell does not show the difference, and its claim is dropped from the page. No gate moves after the pilot.
 
-**Sizing.** 6,000 draws a cell, and 15,000 for E1 and E2. A true coverage of .945 clears .925 with probability above .999, .94 with .98, .935 with .66. The probes put the references of C1 to C3 at .933 to .938 on 60 to 120 draws, so the pilot of 2,000 draws decides their rows. A reference under .943 there gets more rows. The controls pass with near certainty at .86 or less.
+**Sizing.** 6,000 draws a cell, 12,000 for Z1b, 15,000 for E1 and E2, and 2,000 for each of the four A1 cells, whose gates read only shares near 1. A true coverage of .945 clears .925 with probability above .999, .94 with .98, .935 with .66. The probes put the references of C1 to C3 at .933 to .938 on 60 to 120 draws, so the pilot of 2,000 draws decides their rows. A reference under .943 there gets more rows. The controls pass with near certainty at .86 or less.
 
 E1 shows about 6,150 of 15,000 draws and E2 about 8,100. The absolute line on the shown draws then passes with these probabilities (exact binomial):
 
@@ -230,7 +231,7 @@ E1 shows about 6,150 of 15,000 draws and E2 about 8,100. The absolute line on th
 
 The paired gate passes a true loss of .005 with .013 discordant pairs with .99 at 4,100 pairs, by Tango's limit, so both cells clear it. In 1,128 shown probe draws near the cut 11 intervals were lost and 5 gained, a loss of .005. E2's shown intervals covered .926 in 81 probe fits, too few to place it. The pilot of E1 and E2 therefore takes 4,000 draws each. A cell is declared only if the unclipped fit covers at least .94 on all draws of the pilot, which concerns the law and not the rule. If it does not, the law gets more rows and a new pilot with new seeds, and every pilot is reported. The pilot's coverage of the shown intervals never moves a cell: a value under .925 in any pilot is reported and reopens the plan. The design test computes the joint pass probability, which must reach .90.
 
-Z1's draws follow from the number of *shown* raw-0 draws: about 1,800 of them pass the paired line with probability above .95 at a true loss of .005 with .013 discordant pairs. The pilot fixes p, g and the draws from the raw-0 rate and the shown rate alone. It may not read the coverage of the shown intervals to choose them, and every pilot is reported. Z1 has no absolute line, because the unclipped fit itself misses on thin-cell draws. Z2 at 6,000 draws has no power problem: its shares sit far from both lines.
+Z1a and Z1b need more discordant pairs than E1 and E2. In the probe the clipped fit of Z1a lost 2 of 125 intervals and gained 7, and Z1b lost 2 of 100 and gained none. At 6,000 draws Z1a gives about 2,500 shown raw-0 draws. With .07 discordant pairs the line then passes with probability .98 if the clipped fit covers .01 more, and .60 if both cover the same. Z1b takes 12,000 draws, about 4,000 of them shown with a raw 0, and passes with probability .97 at a true loss of .005 with .02 discordant pairs (normal approximation). The pilot fixes the draws from the raw-0 rate, the shown rate and the discordant rate. Its *signed* difference is reported and never moves a cell: a loss over .015 in the pilot reopens the plan. Neither cell has an absolute line, because the unclipped fit itself misses on thin-cell draws. Z2 at 6,000 draws has no power problem: its shares sit far from both lines.
 
 **Cost.** Law D at 64,000 rows takes about 3 CPU-seconds a pair in sample and more with folds, the others about .5 to 2. With the pilot about 85 CPU-hours, placed by `guide/studies.md`.
 
@@ -246,19 +247,32 @@ Z1's draws follow from the number of *shown* raw-0 draws: about 1,800 of them pa
 
 Scripts, tables and how to rerun them: [evidence/census](evidence/census/). One draw of each cell of 149 candidate studies, then 20 draws of each cell of the studies that fit an affected estimator, then all draws of three registered cells and 1,200 of a fourth, which the prototype of section 3 reproduces to rounding.
 
-**Finding 10: raw zeros.** Cross-fitted cell means read a raw 0 for some follower in registered cells that cover well. Rev 4 gave each such estimate $R=0$, which withheld 5% to 20% of the draws of gated cells. With the share of section 2 the numbers are these. Coverage is that of the committed intervals.
+**Finding 10: raw zeros.** Cross-fitted cell means read a raw 0 for some follower in registered cells that cover well. Rev 4 gave each such estimate $R=0$, which withheld 5% to 20% of the draws of gated cells. With the smaller of the two estimates of section 2 the numbers are these. Coverage is that of the committed intervals. "Withheld" counts the status, which a contrast also takes from a withheld level; its own ratio alone withholds the number after the slash. The rows of one cell read the same draws, so they are not independent evidence.
 
-| registered cell | estimate | all draws | draws with a raw 0 | withheld by the ratio | shown |
+REGISTERED_TABLE
+
+**Thin cells, measured on purpose.** Each entry is the coverage of the clipped fit, then of the in-sample fit at $10^{-6}$, on the same draws, and the number of draws. The estimate is `always`. Laws D:p:g are law D of section 5 with P(S=1)=p and treatment probability g in S=1 (`adv.py`); *many* is the law of review 4, *even* has ten thin strata only, and *tree* has a smooth covariate and a treatment tree with leaves of 8 rows.
+
+| law, engine, rows, bound, folds | all draws | with a raw 0 | shown if a 0 withholds (rev 4) | shown by rev 6 | of these, with a raw 0 |
 | --- | --- | --- | --- | --- | --- |
-| `eliminated-competing-events`, `ltmle_time_varying_crossfit` | `always`, t=2 | .946 (2,800) | .955 (290) | .855 (76) | .949 (2,724) |
-| the same | contrast, t=2 | .945 (2,800) | .955 (290) | .855 (76) | .947 (2,724) |
-| `point-treatment-survival-crossfit`, `three_arm` | arm 1 against arm 0, t=3 | .964 (1,600) | .956 (206) | .951 (41) | .965 (1,559) |
-| the same | arm 2 against arm 0, t=3 | .952 (1,600) | .954 (173) | .905 (42) | .953 (1,558) |
-| the same | arm 2, t=3 | .951 (1,600) | .962 (133) | .912 (34) | .952 (1,566) |
-| the same | arm 0, t=3 | .957 (1,600) | .976 (42) | 1.000 (8) | .957 (1,592) |
-| `longitudinal-repeated-crossfit`, `law_s` | running | | | | |
+| D:.01:.2, `LTMLE`, 8,000, .05, 5 | .957, .963 (300) | .959, .973 (147) | .952, .952 (126) | .956, .965 (226) | .960, .980 (100) |
+| D:.02:.1, `LTMLE`, 8,000, .01, 5 | .940, .933 (300) | .924, .913 (172) | .960, .960 (124) | .928, .919 (222) | .888, .867 (98) |
+| D:.02:.1, `LTMLE`, 8,000, .05, 5 | .937, .933 (300) | .919, .913 (172) | .950, .950 (101) | .943, .943 (106) | .800, .800 (5) |
+| D:.05:.05, `LTMLE`, 4,000, .02, 5 | .883, .870 (300) | .838, .810 (105) | .907, .902 (194) | .907, .902 (194) | none |
+| D:.05:.05, `LTMLE`, 4,000, .05, 5 | .880, .870 (300) | .829, .810 (105) | .911, .905 (190) | .911, .905 (190) | none |
+| D:.05:.1, `LTMLE`, 2,000, .01, 5 | .913, .893 (300) | .904, .865 (156) | .924, .924 (144) | .918, .900 (269) | .912, .872 (125) |
+| D:.05:.1, `LTMLE`, 2,000, .05, 5 | .900, .893 (300) | .878, .865 (156) | .911, .911 (124) | .913, .913 (127) | 1.00, 1.00 (3) |
+| D:.05:.1, `LTMLE`, 2,000, .1, 5 | .893, .893 (300) | .872, .865 (156) | .918, .918 (122) | .919, .919 (123) | 1.00, 1.00 (1) |
+| D:.1:.05, `LTMLE`, 4,000, .01, 5 | .793, .783 (300) | .767, .747 (150) | .810, .810 (142) | .800, .800 (150) | .625, .625 (8) |
+| D:.2:.1, `LTMLE`, 2,000, .01, 5 | .730, .693 (300) | .692, .639 (169) | .685, .663 (92) | .705, .664 (146) | .741, .667 (54) |
+| D:.2:.1, `LTMLE`, 2,000, .05, 5 | .630, .693 (300) | .609, .639 (169) | .517, .500 (58) | .517, .500 (58) | none |
+| *many*, `LTMLE`, 4,000, .02, 5 | .703, .767 (300) | .703, .767 (300) | none | .222, .111 (9) | .222, .111 (9) |
+| *many*, `SDR`, 4,000, .02, 5 | .656, .744 (160) | .656, .744 (160) | none | .250, .000 (4) | .250, .000 (4) |
+| *even*, `LTMLE`, 4,000, .02, 5 | .562, .656 (160) | .562, .656 (160) | none | none | none |
+| *tree*, `LTMLE`, 4,000, .02, 5 | .744, .912 (160) | .744, .912 (160) | none | .692, .769 (13) | .692, .769 (13) |
+| *tree*, `LTMLE`, 4,000, .05, 3 | .256, .912 (160) | .256, .912 (160) | none | none | none |
 
-The ratio withholds 1% to 3% of the draws, and those cover less than the rest in five of the six rows. So the loss of a few intervals in gated cells is the rule at work and not a fault of it. The gates of these cells read coverage over all draws, which does not move.
+Pooled over the law D rows, the 394 shown draws with a raw 0 cover .888 against .865 for the unclipped fit: 15 intervals are gained and 6 lost. So a shown interval misses where the unclipped fit misses too, and the clipping adds nothing. The first row alone runs the other way (.960 against .980), by 2 draws of 100. In the laws made to defeat the rule it shows 26 of 940 draws, and they cover .46 against .42. The pooled share of rev 5 showed 61 of the same draws. Many of these laws have too few followers for either fit to cover, which is a limit of the interval with thin cells and not of the bound; the docs page says so.
 
 **Finding 11: the structural model check.** `StructuralNestedMean.check_model` refuses when its `LTMLE` contrast is withheld, which rev 4 did not list. In `sp_f10__model_check` the ratio is under .95 for some contrast in .68 of 1,200 draws, and the 5% line refuses none. The check rejects a true model in .069 of the draws: .061 of the 819 draws with $R<.95$, and .087 of the other 381. So the cut at .95 does not separate the draws on which the check errs. A much lower cut would, on this law: below $R=.6$ it rejects 25 of 211, elsewhere 58 of 989. That law has almost no clipping bias, and a biased contrast enters the statistic in full. So the harmful case was measured too: the law of `test_structural_model_check.py` with weak positivity, an outcome model without its interactions, and a true structural model. The check rejected 7 of 760 draws at the 5% level, 1 of the 136 whose clipping bias $|\bar O|$ is over .329 standard errors, and 0 of the 53 under $R=.6$ (2,000 rows in sample and with five folds, 4,000 rows with five folds, clipped share at most .05). The check therefore keeps its present condition. Its docs page states the limit: a bound that biases the contrast enters the statistic, the size was measured on two laws, and it is .12 on one of them where $R<.6$.
 
