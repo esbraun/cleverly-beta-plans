@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 recovery awaiting a shared slot and main CI on `codex/x316-risks` @ 8f693ae556ce.
+status: Visit-five evidence corrected while awaiting G14 recovery capacity on `codex/x316-risks` @ 6c0303eb869.
 owner: Codex X316
-next: Use reviewed assignment 8e279133f6bf once preflight clears. Keep G51 held pending the finite-size decision and visit-five audit.
+next: Preserve G14 V at 8f693ae556ce under assignment 8e279133f6bf. Await X329 before shared G51 limits, then repeat claims review.
 ---
 
 ## Log
@@ -34,3 +34,4 @@ next: Use reviewed assignment 8e279133f6bf once preflight clears. Keep G51 held 
 - 2026-12-24: Verifier repeat aad5a48bf6ca and operations repeat b1be5da50af3 clean after corrections to canonical bytes, worker admission and receipt handling. Brief 3c06584cf897 requires 45 fixture checks before continuing. Pinned owners unchanged. Library `codex/x316-risks` @ 8f693ae556ce.
 - 2026-12-24: Study design repeat 8e260bc0ff63 passed on 3f74a7e3eb2e. Assign one Sol runner to continue from ffb443b058e9 with V and both original owners. Four hours maximum. No replacement draws, no G51. Library `codex/x316-risks` @ 8f693ae556ce.
 - 2026-12-24: Three slots in use. Main e3862e42889 CI pending. No reservation. Rev 4 cleared at 8b0bd6a636de. Request the G51 scope decision under g51-revision.md. No G51 runs. Library `codex/x316-risks` @ 8f693ae556ce.
+- 2026-12-24: Visit-five audit e8d554df93df and review d30c68e67b59 supported a limited historical reading. Corrected the 16000-unit standardization and paired mean description per b15f1f8183cb. Public limits await X329. Three slots busy. Library `codex/x316-risks` @ 6c0303eb869.
