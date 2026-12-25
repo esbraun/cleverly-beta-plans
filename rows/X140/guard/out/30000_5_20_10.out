@@ -1,1 +1,0 @@
-RESULT n=30000 p=5 w=7 T=20 H=1 arms=2 folds=1 pooling=node stack_rows=333904 stack_all=363904 wall=693s start=273MB above=556.3MB 

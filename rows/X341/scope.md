@@ -1,6 +1,6 @@
 # X341 Measure the plain omitted-variable limits with tree and boosting learners
 
-Opened on 2026-12-25 from the independent review of X326 Part B ([check](../X326/independent-review-b-check.md)). Not triaged.
+Opened on 2026-12-25 from the independent review of X326 Part B ([check](evidence/x326-independent-review-check.md)). Not triaged.
 
 ## Finding
 

@@ -2,8 +2,8 @@
 order: 109
 title: Few-cluster intervals: part (l), cells for the other estimates below the default floors
 status: claimed 2026-11-29 after parts (j) and (k) closed (cleverly-tmle #921, plans #1077); roadmap X54 part (l): ATT, ATC, `rr`/`or`, a second `LTMLE` contrast, dynamic regime mean, survival and competing-risk curves, working-model coefficients, other panel designs. Plan `rows/X54/plan.md` (studies S-l1 `few-cluster-point-estimands`, S-l2 `few-cluster-longitudinal-designs`, S-l3 `few-cluster-longitudinal-msm`; three PRs). Progress `rows/X54/progress.md`
-owner: cloud thread "Redesign X54 S-l2 and S-l3 studies"
-next: PR 0, PR 1 (#949) and S-l1 (#1001) merged. S-l2/S-l3: plan rev 7.12; both property runs finished, recorded and rechecked; S-l2's registration going, S-l3's next (`register-l3-brief.md`); code on cleverly-tmle `claude/x54-l23-code`. State in progress.md "Current state".
+owner: cloud thread "Register X54 S-l3 minimum cluster counts"
+next: PR 0, PR 1 (#949) and S-l1 (#1001) merged. S-l2 merged (#1318). S-l3 (plan rev 7.13): the fixes of its independent review, then its PR (`register-l3-brief.md`), on cleverly-tmle `claude/x54-l3-register`. State in progress.md "Current state".
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: PR 0, PR 1 (#949) and S-l1 (#1001) merged. S-l2/S-l3: plan rev 7.12; both 
 - 2026-12-25: Repeat of the independent review, on the fix `b3233f21...72155316`, and its check landed ([check](independent-review-l2-2-check.md)). One major to fix before the merge: a constant rule on a continuous dose crashes `ParametricGFormula`. The cap stays. No further repeat is needed after a fix of that kind.
 - 2026-12-24: X54 #1318 d378e9b13337 precedes X316 (codex/x316-risks @ 42b6aabcc3b) on shared files. X316 takes the merge before its PR. No action for X54.
 - 2026-12-25: Independent review of the S-l3 change (`48012281...ba354396`) and its check at `25364f4d` landed ([check](independent-review-l3-check.md)). Two blockers to fix before the merge: a coefficient that few clusters decide (B1) and a saturated model with few followers (B3) lose their few-cluster label. No recorded floor moves and no study reruns.
+- 2026-12-25: S-l2 merged (cleverly-tmle #1318, `4bf8bdd7`): 367 of 448 estimate kinds have a measured floor below 40 clusters, 81 read 40. The reviews are closed. Follow-ups are in progress.md.

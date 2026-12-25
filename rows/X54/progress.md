@@ -1,6 +1,6 @@
 # X54 progress
 
-## Current state (2026-12-22, thread "Redesign X54 S-l2 and S-l3 studies")
+## Current state (2026-12-25, thread "Redesign X54 S-l2 and S-l3 studies")
 
 - Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). Open: S-l2 and S-l3.
 - Plan rev 7.3: sequential looks (5.8), budgets S-l2 1,770 and S-l3 3,200 CPU-h, and the step-6
@@ -82,12 +82,21 @@
   there (`bias_open.py`). No floor moves. With the normal-errors variance instead, one cell turns from pass to fail (cross-fitted
   `k3_l2_none_end` `msm_logit` at 6), below that key's floor of 10.
 - **Registration of S-l3** is its own phase: `register-l3-brief.md`, branch `claude/x54-l3-register`.
-  Written and pushed at `222d9505` (12-25): primary run passed, sample replay equal, implementation review
-  closed (`implementation-review-l3.md`). Waits for the independent review and for #1319, #1316 and #1318
-  to merge, then merges main and opens its PR.
-- Next: the two registrations, in order.
-- **Registration of S-l2** is its own phase: `register-l2-brief.md`, branch `claude/x54-l2-register`.
-  The record goes to `claude/x54-l2-record`.
+  Primary run passed. Implementation and independent reviews closed
+  (`implementation-review-l3.md`, `independent-review-l3-check.md`). On the code with X319 (#1316) some low
+  counts are no longer proven to pass, so 65 entries are raised by `raise-rule-l3.md`. Those counts get a run of
+  their own (`rerun-l3-low-brief.md`), which lands in its own PR. The registration PR opens after #1319, #1316,
+  #1318 and X326's study PR have merged.
+- Next: the fixes of S-l3's independent review, then its PR.
+- **S-l2 is registered and merged** (cleverly-tmle #1318, `4bf8bdd7`): study
+  `few-cluster-longitudinal-designs`, 448 floors in `src/cleverly/_longitudinal_floors.py`, primary at
+  coverage 0.943 on 8,000 draws. Two implementation reviews and the independent review with its repeat
+  are closed, every blocker and major fixed. All 1,228 keys with audit rows refit to equal values
+  (draws 0 and 1), and a sample of 138 keys again after #1317, #1319 and #1316.
+- **Left by S-l2's reviews**, none urgent: (1) the full replay mode of the record test (finding M3);
+  (2) `bias_bounds` with the variance of the estimated margin, before any new study uses it (B3);
+  (3) the levels inside a clustered contrast are copies made before the floors are attached (m2, older
+  than this change); (4) comparator runs of S-l2.
 - Open decisions: none.
 
 One dated entry per step, newest last.
