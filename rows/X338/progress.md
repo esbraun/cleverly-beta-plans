@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: [plan.md](plan.md) rev 6 follows X340's ratio and waits for its repeat review. No library code exists.
+- State: [plan.md](plan.md) rev 7 follows X340's ratio and waits for its repeat review. No library code exists.
 - Branches: none in cleverly-tmle. The plan cites code at `36e56a91` (main, after PR 1316).
 - Open PRs: none in cleverly-tmle.
 - Running jobs: none.
@@ -17,3 +17,4 @@ One dated entry per step, newest last.
 - 2026-12-25: X340 replaced the 5% line by a ratio of standard errors. This row follows it, so rev 4 needs a revision.
 - 2026-12-25: rev 5: the ratio measured on coefficients and blips, with the retention in a blip's omitted curve.
 - 2026-12-25: fifth review and rev 6.
+- 2026-12-25: sixth review and rev 7.
