@@ -1,0 +1,15 @@
+=== ovb-limit-plain shard 8/8
+command: /home/user/cleverly-tmle/.venv/bin/python /home/user/cleverly-tmle/tests/canonical/ovb_limit_plain/regenerate.py --shard 8/8 --jobs 4 --output /home/user/x326-run/shard-8
+commit: d533fa174ac80bd7b4d78de44154090edb96ab26; upstream d533fa174ac80bd7b4d78de44154090edb96ab26
+clean tree: True
+cleverly 0.2.12 from /home/user/cleverly-tmle/src/cleverly/__init__.py
+python 3.13.14; numpy 2.5.4; scipy 1.18.1; pandas 3.1.1; scikit-learn 1.9.1; joblib 1.6.0
+installed distributions: 117, sha256 0b857103f1776cf9a2181164d5a70e0a95bfcde4c7c6e688fa97b8984d1e8494
+threads: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cores: 4
+started: 2026-12-25T03:48:21+00:00
+finished: 2026-12-25T08:13:04+00:00
+wall seconds: 15883.2
+exit code: 0
+sha256 shard.json: 3ad3cf6e54a0db40e9ab483b901dec82b943b2d4d4641b783aeb5c4cec6190de
+
