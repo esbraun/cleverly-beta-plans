@@ -1,6 +1,18 @@
 # X314 registered evidence for the treatment change
 Rev 3, 2026-12-24
 
+## X337 interaction
+
+The X314 diagnostic at 26a892ca2a3 tests the outcome floor used at that
+commit. X337 (plan 37a5b945b808) would change the outcome floor at entry,
+on each update and for carries. Keep the diagnostic pin for the outside
+repeat. When combining changes, pass the fitted pair to the coupled
+walk and its carried predictions. Check the likelihood at the returned
+predictions, and preserve the score and gradient checks in their own
+units. Reassess the availability, score and evidence decisions on the
+actual diff. A different floor can change all three. Neither branch's
+isolated results prove the combined change.
+
 ## What review 4 changes
 
 At 68579f9b8f0 the three canonical prefixes returned all 60 fits. This
