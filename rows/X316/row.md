@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 continuation awaiting fresh preview on `codex/x316-risks` @ 42b6aabcc3b.
+status: G14 continuation running, verification tests passed. Library codex/x316-risks @ 42b6aabcc3b.
 owner: Codex X316
-next: Use 8e279133f6bf with V 8f693ae556ce and original owners. Recheck shared capacity and ledger before launch.
+next: Recheck remaining time on the first full batch. Verify paired widths and confidence crossings before interpretation.
 ---
 
 ## Log
@@ -24,3 +24,4 @@ next: Use 8e279133f6bf with V 8f693ae556ce and original owners. Recheck shared c
 - 2026-12-24: Visit-five audit e8d554df93df and review d30c68e67b59 supported a limited historical reading. Corrected the 16000-unit standardization and paired mean description per b15f1f8183cb. Public limits await X329. Three slots busy. Library `codex/x316-risks` @ 6c0303eb869.
 - 2026-12-24: Integrated X329 main 102bf605ec2 via 1048d864bf3. G51 limits and pin tests e65c0d051e95 passed independent repeat d4b241403f33 without a label change. All 85 inherited files reconciled against storage. No active VM. Library `codex/x316-risks` @ 42b6aabcc3b.
 - 2026-12-24: X54 #1318 d378e9b13337, X137 #1319 4951a706ff27, X313 #1317 21a9e1e6db04 and X319 #1316 91e82a0d1f24 all precede X316 on shared support, tiers, docs and mapping. Integrate each before PR. Main 102bf605ec2 passed. Library `codex/x316-risks` @ 42b6aabcc3b.
+- 2026-12-24: Census b assigned at 8e279133f6bf, V 8f693ae556ce. All 45 VM checks passed. Receipt zero de1c66175aaa on codex/x316-width-census-ckpt confirms inherited captures. No G51 or registration.
