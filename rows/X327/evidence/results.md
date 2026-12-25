@@ -182,4 +182,25 @@ Degrees of freedom for mean 2,020 and SD 1, four row orders: 117.699 today, 117.
 
 ## The binary model check (`oracle.py`)
 
-In sample, seven binary contrasts at n = 1,000 reject .062 over 2,400 fits. With the true covariance in the statistic the size is .055 (standard error .0044) and the bias is at most .01 SD, so the estimates are fine. The check's covariance is too small in some directions: its mean over the true one has eigenvalues from .88 to 1.06.
+In sample, seven binary contrasts at n = 1,000 reject .062 over 2,400 fits. With the true covariance in the statistic the size is .055 (standard error .0044) and the bias is at most .01 SD, so the estimates are fine. The check's mean covariance over the true one has eigenvalues from .88 to 1.06. Part of that range is noise from the search over directions; the mean eigenvalue is .965, against 1.004 for an exact covariance.
+
+With five folds, 2,400 fits: shipped .033, true covariance .054, eigenvalues 1.01 to 1.24.
+
+## The two-part rule of rev 3 (`silent_rule/`)
+
+`output.txt` holds the full output. `a.py` has the dose, randomised-group and saturated laws, `b.py` the study's silent laws and `e.py` the continuous feature. Run them with this folder and `silent_rule/` on the path.
+
+`dose_common.py` is the dose law with a common risk (plan 2.4, miss (c)); [plan review 3](../plan-review-3.md) has its results. `wbin.py`, 700 draws a law, weights with log SD 1:
+
+| law | target | returned | withheld | today, all | today, on the withheld | new, shown |
+| --- | --- | --- | --- | --- | --- | --- |
+| 20 treated rare rows, risk .3 to .65 | modifier | 627 | .207 | .880 | .692 | .954 |
+|  | contrast | 627 | .314 | .880 | .711 | .974 |
+| 20 reference rare rows | first | 670 | .199 | .921 | .774 | .981 |
+|  | modifier | 670 | .155 | .909 | .750 | .973 |
+| 30 treated rare rows | modifier | 690 | .110 | .910 | .789 | .950 |
+|  | contrast | 690 | .171 | .899 | .746 | .949 |
+| 30 reference rare rows | first | 695 | .119 | .917 | .783 | .956 |
+|  | modifier | 695 | .091 | .925 | .794 | .959 |
+| 20 treated rare rows, risk .1 to .2 | modifier | 632 | .366 | .861 | .654 | .993 |
+|  | contrast | 632 | .403 | .853 | .655 | .992 |

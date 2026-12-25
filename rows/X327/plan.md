@@ -1,6 +1,6 @@
 # X327 plan: structural nested mean intervals sized by the rows that decide them
 
-Rev 2, 2026-12-25
+Rev 4, 2026-12-25
 
 Code is cited at cleverly-tmle `36e56a91`. `structural.py` is `src/cleverly/longitudinal/structural.py`. Measurements are in [evidence/results.md](evidence/results.md); scripts are beside it.
 
@@ -16,13 +16,13 @@ Code is cited at cleverly-tmle `36e56a91`. `structural.py` is `src/cleverly/long
 
 **Ships**, for `StructuralNestedMean` on rows and on clusters, single splits and repeats:
 
-1. **Withholding.** An estimate that takes more than 1% of its variance from rows whose outcome never varies gets the status `few_deciding_units_plugin` and no interval.
+1. **Withholding.** An estimate whose deciding rows show less than half an event, or that takes more than 10% of its variance from cells whose outcome never varies, gets the status `few_deciding_units_plugin` and no interval.
 2. **The weighted leverage correction.** The curve's correction becomes the one that is exact under unequal weights. On unweighted fits the standard errors move by less than .4% in the laws tried, and mostly by less than 1e-4.
 3. **The deciding rows.** An estimate that fewer than 40 rows decide reads a Student t at their degrees of freedom, as a clustered fit does since X318. Below 3 rows it is withheld.
-4. **A label.** An estimate of a binary outcome, or of a weighted fit, that too few rows decide reads `sparse_arm_plugin` (interval shown, `experimental`).
+4. **A label.** An estimate of a binary outcome, or of a weighted fit, that too few rows decide, and any estimate that takes 1% to 10% of its variance from constant cells, reads `sparse_arm_plugin` (interval shown, `experimental`).
 5. **Rounding.** One helper decides, for every estimator, which rows of a curve are 0. The SNMM also clears the rows that are 0 by algebra where they arise.
 
-**Changes for a user.** Some intervals of rare events disappear. Unweighted thin intervals get 2% to 4% wider at the median, and at most 11% in 40 fits. With weights of log SD .75 and 12 deciding rows the median is 14%, and one fit in 40 more than doubled ([equal.py](evidence/equal.py)). A fit with one estimate that fewer than 40 rows decide reports no normal simultaneous band, as on clusters. `band_reference="t"` still gives one.
+**Changes for a user.** Intervals of rare events disappear where the data cannot size them. In 2,000 rows that is 9% to 40% of the thin estimates of a weighted binary fit (log SD 1, 20 to 30 rare rows, often with 4 to 12 rows of the rarer value among them). It is 17% to 35% of the average effects of a saturated blip with 2 or 3 binary modifiers and a risk of .01 to .02. Unweighted thin intervals get 2% to 4% wider at the median, and at most 11% in 40 fits. With weights of log SD .75 and 12 deciding rows the median is 14%, and one fit in 40 more than doubled ([equal.py](evidence/equal.py)). A fit with one estimate that fewer than 40 rows decide reports no normal simultaneous band, as on clusters. `band_reference="t"` still gives one.
 
 **Does not change.** The model check. It already reads a Hotelling reference and holds its level (2.5). No new estimand, engine or option.
 
@@ -32,7 +32,7 @@ Code is cited at cleverly-tmle `36e56a91`. `structural.py` is `src/cleverly/long
 
 ## 2. Theory
 
-The review of rev 1 is in [plan-review-1.md](plan-review-1.md), and its answers are at the end of that file.
+The reviews are [plan-review-1.md](plan-review-1.md), [plan-review-2.md](plan-review-2.md) and [plan-review-3.md](plan-review-3.md). Each ends with its answers.
 
 The estimand, identification and first-order influence curve are unchanged. Everything here concerns the finite-sample variance and the reference, with the nuisances held fixed.
 
@@ -98,13 +98,35 @@ Take a binary outcome and a cell with 12 rows and no event. The blip fits the ce
 
 The interval at the oracle SD covers .94 to .96 on the same fits, so the estimate is fine and its SE is not.
 
-**The rule.** Let the design row at node t be d_i = [φ_t(H_i), coding(A_i) ⊗ φ_t(H_i)]: the features, and the features times the coded treatment. A row i with outcome value y is *silent* at node t when d_i reads a direction that no row with another outcome value reads. In words: the data hold no variation of the outcome that could show the noise along that direction.
+**The rule has two parts.** Let v_i be row i's share of the estimate's working variance (`_ReferenceDesign`, the shares behind d), with Σ v_i = 1.
 
-*Computation.* Take orthonormal columns Q of the weighted-in rows' designs. For each outcome value y that at least two rows share, form Q_y'Q_y. Its eigenvectors with eigenvalue above 1 − 1e-10 span what only those rows read. A row of value y with a loading above 1e-6 on that span is silent. The cost is O(n P²) plus one P × P eigendecomposition a value.
+*Part 1: events.* For an outcome value y, the rows with another value hold the share o_y = Σ_{Y_i ≠ y} v_i. The **events behind the estimate** are
 
-*The silent share* of an estimate is 1 − V₀ / V, where V is its working variance (`_ReferenceDesign`) and V₀ is the same sum with the silent rows' own-node residuals set to 0. The cross-node covariance is included, because node residuals can correlate at .999. A share below 0 counts as 0: the reported variance is then not too small. Above `UNESTIMABLE_SHARE` (1%) the estimate takes `few_deciding_units_plugin`.
+e = min_y o_y / Σ v_i².
 
-**Checked inputs** (`silent3.py`, 12 rare treated rows):
+1 / Σ v_i² is the number of equal rows that would carry the same variance, so one row of another value among K equal deciding rows gives e = 1 at any K. **e < 1/2 withholds.** The variance then rests on less than half of an average deciding row with another value. Under unequal weights that can happen with several raw events, when a few heavy rows of one value carry the variance. The cut is set by the gap in the laws below, and coverage under it is poor: .00 to .25 in the unweighted laws, .65 to .79 in the weighted ones (2.6). For a continuous outcome e = (1 − max v_i) / Σ v_i², which is at least .58 when 1 / Σ v_i² ≥ 2, about where d + 1 reaches 3. So part 1 adds nothing to the d rule there.
+
+*Part 2: constant cells.* Part 1 can miss an estimate that reads a constant cell beside a cell that varies. At node t take the design row d_i = [φ_t(H_i), coding(A_i) ⊗ φ_t(H_i)]. Row i with value y is *silent* when d_i reads a direction that no row with another value reads: with orthonormal columns Q, an eigenvector of Q_y'Q_y with eigenvalue above 1 − 1e-10. The scan covers each value that two or more rows share. The *silent share* s is 1 − V₀ / V, where V₀ is the working variance with the silent rows' own-node residuals set to 0, cross-node covariance included. A share below 0 counts as 0. **s > .10 withholds, and .01 < s ≤ .10 takes the label.**
+
+*Why .10 and not X319's 1%.* A missing share s shortens the SE by √(1 − s). A nominal 95% interval then covers .944 at s = .05 and .937 at s = .10. With rare events and several binary modifiers, a dense average effect takes a median 6% of its variance from cells with no event, and today's interval covers .95. A cut at 1% would hide 58% of those intervals. The label tells the reader of the cost.
+
+**What the two parts do** (`silent_rule/`, "constant" means that the deciding rows have one outcome value):
+
+| law | fits | constant | withheld | mismatch | coverage today, all | shown, new |
+| --- | --- | --- | --- | --- | --- | --- |
+| `silent0` (12 rows, reference level) | 600 | 182 | 182 | 0 | .697 | 1.000 |
+| `silent1` (12 rows, treated level) | 468 | 65 | 65 | 0 | .859 | .998 |
+| `silent40` | 600 | 47 | 47 | 0 | .922 | .998 |
+| continuous feature, zero-inflated cost: `blip[A2:1:A1]` | 800 | 200 | 200 | 0 | | .925 |
+| 12 high doses, the others 0 to .02 | 400 | 99 | 99 | 0 | .750 | .997 |
+| 12 high doses, the others 0 to .1 | 400 | 99 | 99 | 0 | .777 | .997 |
+| 60 randomised rows among 1,940 with a fixed treatment | 600 | 127 | 171 | 44 more | .783 | .998 |
+| 3 modifiers, saturated, risk .02: average effect | 500 | | 17% | | .946 | .952 |
+| 2 modifiers, saturated, risk .01: average effect | 400 | | 35% | | .955 | .969 |
+
+On every constant fit e is at most .41, and on every other fit of the first six laws at least .78 (the dose laws; 1.03 in the others). Of the 44 extra fits of the randomised group, e is below 1/2 because a row with an unlikely treatment carries most of the variance. On all 171 withheld fits together today's interval covers .246.
+
+**Part 2 on hard inputs** (`silent3.py`, 12 rare treated rows):
 
 | outcome in the 12 rows | features at node 2 | residual SD there, and overall | share of the thin blip | result |
 | --- | --- | --- | --- | --- |
@@ -115,19 +137,18 @@ The interval at the oracle SD covers .94 to .96 on the same fits, so the estimat
 | binary, one event | A1, L2, A1 × L2 | .278, .460 | .817 | withheld: one event cannot show the noise of two coefficients |
 | normal | A1, L2, A1 × L2 | | 0 | shown |
 
-On 112 node designs of the table above, 19 with a flag, the rule gives the flags of rev 1's rule. With the continuous feature it withheld 86 of 554 fits, exactly the 86 whose rare cell was constant.
+On 112 node designs of the table above, 19 with a flag, part 2 gives the flags of rev 1's rule.
 
 **Choices, with reasons.**
 
 - *Not X319's `constant_cells`.* That test is built for cell means that may have a log or logit link. The SNMM equations are linear. With a continuous feature it misses the first two rows and withholds the third.
 - *Not "the least-squares fit is exact".* It misses the second row, where the residuals are small and not 0.
 - *The reference arm is part of the design.* Without φ_t alone, a silent reference level is missed (second line of the first table).
-- *A share, and not any loading.* Dense coefficients read a silent cell of 12 in 2,000 rows with a share below 1%, and cover .943 to .957.
+- *A share, and not any loading.* A dense coefficient reads a silent cell of 12 in 2,000 rows with a share below 1% and covers .943 to .957. With several cells the share grows, so the cut follows the coverage that it costs.
+- *Events of the estimate, and not of a direction with a tolerance.* A tolerance on part 2's eigenvalues caught the dose laws too, but it withheld .80 of the fits of the randomised group whose outcome varies, and those cover .994.
 - *The observed Y at every node.* The blipped-down outcome is Y minus fitted terms, so rounding would decide whether it is constant.
-- *Clusters* use the same row flags in the clusters' working variance.
-- *Continuous outcomes* have no value that two rows share, so nothing is scanned. One row alone is `_refuse_sole_unit`'s case.
-
-**What it misses.** (a) A direction that only an all-0 cell and an all-1 cell read together, neither alone. (b) An earlier node where Y varies but the blipped-down outcome does not, such as Y = A2 wherever A1 = 1. The thin node-2 blip is then withheld, and the first blip can still be shown. Both go in the docs.
+- *Clusters* use the row flags and the row shares v_i of the same working variance. Events are rows, because the question is whether any outcome differs.
+**Known misses.** The list is what the reviews and these checks found, not a proof of completeness. (a) A direction that only an all-0 cell and an all-1 cell read together, neither alone. (b) An earlier node where Y varies but the blipped-down outcome does not, such as Y = A2 wherever A1 = 1. The thin node-2 blip is then withheld, and the first blip can still be shown. (c) A constant group of any size, when the other rows read the estimate weakly and events are common among them. For K high doses near 1 among N rows whose other doses have variance V and risk p, those rows add about p (K² / N + N V) to e. With 12 high doses, the others 0 to .1 and a risk falling from .3 to .1, e is .65 to .93 on the 289 constant fits of 1,000. None is withheld, they cover .640, and all shown fits cover .894. With 60 high doses, the others 0 to .02 and a risk from .3 to .03, all shown fits cover .898 (`dose_common.py`). A higher cut has no margin, because varying fits start at .78. All three go in the docs, and a test pins each, (c) with both laws. The docs say it in plain words: with a continuous dose, few high doses and no event among them, the interval can be too short.
 
 **After withholding.** The remaining intervals over-cover on those laws (.98 to .998), because the fits with no event are the ones far from the truth. The docs say so.
 
@@ -142,17 +163,20 @@ On 112 node designs of the table above, 19 with a flag, the rule gives the flags
 | thin, rows and clusters | 3 or 7 | .014 to .046 | .086 to .246 |
 | binary, n = 1,000 and 4,000 | 7, 7 | .063, .055 | .081, .056 |
 
-So the check needs no change. One cell is above 5%: in sample, seven binary contrasts at n = 1,000 reject about .062 to .068, and .055 at n = 4,000. The cause is the covariance (`oracle.py`): with the true one the size is .055, and the mean estimated covariance is up to 12% too small in some directions. It is first-order, on purpose (`structural.py:5020`): the difference of the two fits can be exactly 0, and correcting one side alone would give it a variance. A joint correction would need the leverage of the LTMLE side, which no code gives. So the docs state this cell's size, and no claim of an exact 5% is made for in-sample fits with many contrasts. An estimate that 2.4 withholds cannot enter the check: the check already refuses an input whose status supplies no inference.
+So the check needs no change. **One cell does not meet "holds its level".** In sample, seven binary contrasts at n = 1,000 reject .062 to .068; at n = 4,000 they reject .055. With five folds the same cell rejects .033. With the true covariance the in-sample size is .055 (standard error .004), so the likely cause is the check's covariance, which is about 4% too small on average (`oracle.py`, [review 2](plan-review-2.md), finding 8). That covariance is first-order on purpose (`structural.py:5034`): the difference of the two fits can be exactly 0, and correcting one side alone would give it a variance. Correcting both needs the leverage of the LTMLE side, which no code gives. The plan accepts this cell: the default fit is cross-fitted, and the docs state the in-sample size. An estimate that 2.4 withholds cannot enter the check: the check already refuses an input whose status supplies no inference.
 
 ### 2.6 Where the new rule is not .95
 
 | case | today | new | what the user reads |
 | --- | --- | --- | --- |
-| weights with log SD 1, 20 to 30 rare rows, binary | .884 to .913 | .937 to .964 | `sparse_arm_plugin` |
-| the same, with few events (risk about .2) | .864 | .905 | `sparse_arm_plugin` |
-| the same, Gaussian, 12 to 30 rare rows | .929 to .949 | .972 to .979 | `sparse_arm_plugin` |
+| weights with log SD 1, binary, 20 rare rows, risk about .3 to .65 | .880 to .921 | shown .954 to .981; 16% to 31% withheld | `sparse_arm_plugin`, or no interval |
+| the same, 30 rare rows | .899 to .925 | shown .949 to .959; 9% to 17% withheld | the same |
+| the same, 20 rare rows, risk about .1 to .2 | .853 to .861 | shown .992; 37% to 40% withheld | the same |
+| weights with log SD 1, Gaussian, 12 to 30 rare rows | .929 to .949 | .972 to .979 | `sparse_arm_plugin` |
 | centred exponential noise, 8 to 12 rare rows | .921 to .933 | .927 to .934 | the documented limit on skewed noise |
 | Gaussian, 6 rare rows, no weights | .947 to .950 | .952 to .960 | supported, gated in section 5 |
+
+The weighted binary rows are `silent_rule/wbin.py`, 700 draws a law. Today's interval covers .65 to .79 on the fits that lose it.
 
 **The label's floor.** 24 deciding rows for a cross-fitted fit (`ATT_ARM_FLOOR`) and 40 in sample (`FEW_CLUSTER_THRESHOLD`), the pair X319 uses (`_projection_leverage.py:491`). It applies to a binary outcome and to unequal weights. Unweighted continuous outcomes are exempt, because the study gates them at 6 rows. This is a rule on evidence, not theory, and the status text says "measured". Binary SNMM fits read `experimental` today already, because every `G42` support row holds a continuous outcome. The label adds the reason.
 
@@ -168,7 +192,7 @@ So the check needs no change. One cell is above 5%: in sample, seven binary cont
 2. Map each curve back to the reported coefficients.
 3. Set an entry to 0 when it is below 1e-9 of the sum of the absolute values of the terms that form it.
 
-`round2.py`: every algebraic zero clears on five feature scales, no real row does (their smallest ratio is 4.8e-4), real rows move by at most 3e-8 of the top, and the df are 121.0675 in four row orders. A feature set close to the identification floor (`_check_positivity`, 1e-8) can still keep a few such rows.
+`round2.py`: every algebraic zero clears on five feature scales, no real row does (their smallest ratio is 4.8e-4), real rows move by at most 3e-8 of the top, and the df are 121.0675 in four row orders. A curve that combines blips (`_level_curve`, `contrast()`) cancels once more, up to 8.3e-13 of the top in one case, too close to 1e-12. So those builders apply step 3 to their own terms. A feature set close to the identification floor (`_check_positivity`, 1e-8) can still keep a few such rows.
 
 ## 2a. Early challenge
 
@@ -188,24 +212,24 @@ The row is not in the trial (five rows have joined). The four questions are answ
 | three nodes, categorical and continuous doses, covariate features | covered by the generic design; tests on each |
 | refits by refuters and frozen folds | covered, same `_fit_draw` |
 | model check | inputs' statuses only |
-| stored copies | `StructuralRepeat.reference_design` holds the silent flags, so a loaded result answers `contrast()` |
+| stored copies | `StructuralRepeat.reference_design` holds the silent flags and the outcome codes, so a loaded result answers `contrast()` |
 | simultaneous band | normal: not reported when any member reads `deciding_df`. t: reported, each member capped at its `deciding_df` (`multiplier.py:1339`) |
 
-3. **Which input breaks the rule?** Few events with very uneven weights: .905. Skewed noise: .927. Both are labelled or documented.
+3. **Which input breaks the rule?** A constant group of high doses beside common events: 2.4, miss (c), shown coverage .89. Skewed noise: .927, and .925 on the shown fits of the zero-inflated cost. Both are documented.
 4. **What ends the row?** If the pilot's kept coverage is below .94 on an unweighted cell of section 5, stop and replan. The rounding fix (2.7) and the withholding (2.4) can then ship alone.
 
 ## 3. Code
 
 | file | change |
 | --- | --- |
-| `longitudinal/_structural_leverage.py` | new `one_value_rows(design, weights, values) -> BoolArray` (2.4). `corrected_scores` (213) takes Σ and uses the root of 2.2. `largest_shares` (279) stays. `_root_solve` goes when nothing calls it. Module docstring |
-| `longitudinal/structural.py` | `_solve` (829) passes Σ of the first-order residuals, and solves in the basis of 2.7. `_bands` (3199) reads `bars_default_band(chosen, self.band_reference)` (`influence.py:1476`) in place of `has_t_reference`. `_ReferenceDesign` (926) gains the `(n, T)` flags and `silent_share(coefficients)`. `_estimates` (3158 to 3172) builds the design for unclustered fits too and sets `deciding_df`, the withheld status with its `design_status`, and the label. `_derived_reference` (4824) returns d for rows. `StructuralRepeat.reference_design` (1428) docstring |
+| `longitudinal/_structural_leverage.py` | new `one_value_rows(design, weights, values) -> BoolArray` and `events_behind(shares, values) -> float` (2.4). `corrected_scores` (213) takes Σ and uses the root of 2.2. `largest_shares` (279) stays. `_root_solve` goes when nothing calls it. Module docstring |
+| `longitudinal/structural.py` | `_solve` (829) passes Σ of the first-order residuals, and solves in the basis of 2.7. `_bands` (3199) reads `bars_default_band(chosen, self.band_reference)` (`influence.py:1476`) in place of `has_t_reference`. `_ReferenceDesign` (926) gains the `(n, T)` flags, the coded outcome, `silent_share(coefficients)` and `events(coefficients)`. `_estimates` (3158 to 3172) builds the design for unclustered fits too and sets `deciding_df`, the withheld status with its `design_status`, and the label. `_derived_reference` (4824) returns d for rows. `StructuralRepeat.reference_design` (1428) docstring |
 | `structural.py:2141` | `_warn_thin_cell` reads `reference_design is not None` as "clustered". It must read the data instead, and its sentence names the t of the deciding rows on unclustered fits |
-| `inference/results.py` | `DerivedReference` (905) returns the status, `reference_df`, `deciding_df` and the label's note. With `reference_of`, `smooth_contrast` starts from each input's `design_status` where the input is `few_deciding_units_plugin`; today `_status_before_deciding` (931) does so only for inputs with a `deciding` record, so a combination of withheld inputs can never be shown (1091). **Clustered fits share this path**: a contrast that many clusters decide becomes visible although an input is withheld. Tested there too |
+| `inference/results.py` | `DerivedReference` (905) returns the status, `reference_df`, `deciding_df` and the label's note. With `reference_of`, `smooth_contrast` starts from each input's `design_status` where the input is `few_deciding_units_plugin`; today `_status_before_deciding` (935) does so only for inputs with a `deciding` record, so a combination of withheld inputs can never be shown (1091). **Clustered fits share this path**: a contrast that many clusters decide becomes visible although an input is withheld. Tested there too |
 | `inference/influence.py` | new `carrying_rows(curve)`; `_carrying_curve` (2654) reads it |
 | `effect_curves.py:729`, `inference/cluster.py:233` and `928`, `inference/replicate.py:418` and `781` | read `carrying_rows` |
-| `longitudinal/_structural_memory.py` | `root_bytes` (185) for the T × T arrays; `_kept_columns` (201) counts the design on unclustered fits, with the flags at one byte each |
-| `_inference_status.py` | `few_deciding_units_plugin` (1515): add the silent rows of an SNMM; it already names the model. `sparse_arm_plugin` (1756): name the SNMM |
+| `longitudinal/_structural_memory.py` | `root_bytes` (185) for the T × T arrays; `_kept_columns` (201) counts the design on unclustered fits, with the flags at one byte each and the outcome codes |
+| `_inference_status.py` | `few_deciding_units_plugin` (1515): add both parts of 2.4 for an SNMM. The text must also fit a fit whose outcomes vary but where a few heavy rows of one value carry the variance. `sparse_arm_plugin` (1756): name the SNMM. The 1% to 10% label gets its own note, because its estimates can rest on thousands of rows: part of the variance comes from cells whose outcome never varies, so the interval can be slightly short. A test reads both texts |
 | `_support_rows.py` | limits of `G42.two_nodes` and `G42.weighted` (7503, 7548), evidence `snmm-few-rows` |
 
 An interval that reads `deciding_df` keeps `reference_df=None`, so its support kind stays `wald` (`_support.py:4446`), as for X319's rows. No `wald_t` licence is needed on rows.
@@ -223,17 +247,22 @@ An interval that reads `deciding_df` keeps `reference_df=None`, so its support k
 | silent cell at the treated level, at the reference level, at one of three levels, at a dose of 0 | φ_t is left out of the design |
 | all-event cells as well as no-event cells | only one end is read |
 | the six inputs of 2.4's second table, with their results | the rule returns to cells, to separation, or to an exact fit |
-| the two misses of 2.4, asserted as today's behaviour | the docs and the code part ways |
+| the three misses of 2.4, asserted as today's behaviour | the docs and the code part ways |
 | two nodes whose residuals correlate at .99 | the share drops the cross-node covariance |
-| a dense coefficient with a silent share of 0 < s ≤ 1% stays shown | the rule becomes any-loading |
+| shares of .005, .05 and .15: shown, labelled, withheld | a cut moves |
+| one event among 12, 40, 150 and 1,000 equal rows: e = 1 and shown; no event: withheld | e depends on K |
+| the dose law and the randomised group, one constant and one varying draw each | part 1 is dropped |
+| a constant cell of 150 beside a varying cell, risk .3 elsewhere: e > 1/2 and s > .10 | part 2 is dropped |
+| values shared by two rows, and a value of one row | the scan's rule and the text part ways |
 | node-1 cell with one value of Y | flags read only the last node |
 | band: normal absent and t present on a thin unclustered fit, for one split and for repeats | `has_t_reference` returns |
 | `contrast()` of two withheld inputs whose silent loadings cancel is shown, and one whose loadings add is withheld; on rows and on clusters; a thin contrast of labelled inputs keeps the label | the smallest input rule returns |
 | repeats: withheld in 0 and in 1 of 3 splits; the smallest d of the shown splits is read | the median drops a split's status or d |
 | weight-0 rows in a silent cell do not make it vary | weights ignored in the scan |
-| save, load, then `contrast()` | flags are not stored |
+| save, load, then `contrast()`: one that each part withholds stays withheld | flags or outcome codes are not stored |
+| one heavy row of one value and several light rows of the other: withheld; the same rows at equal weights: shown | e ignores the weights |
 | unclustered fit with d + 1 = 2.5, 3.5 and 39.6 | a threshold moves |
-| `carrying_rows`: scale by 1e-200 and 1e200; a permutation of rows leaves the SNMM's df equal to 1e-6 relative, with a binary modifier and with the calendar-year features; a real row at 1e-9 of the top still counts | the threshold is absolute, or too high |
+| `carrying_rows`: scale by 1e-200 and 1e200; a permutation of rows leaves the SNMM's df equal to 1e-6 relative, with a binary modifier and with the calendar-year features, for blips and for `contrast()`; a real row at 1e-9 of the top still counts | the threshold is absolute, or too high |
 | label: binary at d = 23 and 25, weighted continuous, unweighted continuous at 6 rows (no label) | the exemption or the floor |
 | memory prediction for unclustered fits stays above the measured peak | `_kept_columns` |
 
@@ -253,10 +282,12 @@ One split of five folds, GLM nuisances, n = 2,000, targets per law as below. Fit
 | `binary0`, `binary1` | binary, risk about .3 to .7, 22 rare rows at either level, so d is about 24 to 26, the label's floor | 60,000 each | the same |
 | `silent0`, `silent1` | binary, risk .05 to .1, 12 rare rows at either level | 10,000 returned each | *decision*: every fit whose rare cell has one outcome value is withheld for the two thin targets, and every other fit is shown. *Coverage* of the shown intervals: 99% lower limit at least .94. At least 5,000 shown |
 | `silent40` | binary, risk about .03, 40 rare rows | 10,000 returned | the same |
-| `silent_continuous` | zero-inflated cost, risk of a cost about .1, features A1 and L2, 12 rare rows | 10,000 returned | the same decision gate. Coverage is reported: a cost is skewed |
-| `weighted50` | Gaussian, weights with log SD .5, 50 rare rows | 30,000 | coverage inside [.94, .97] and the SE ratio, as above. It supports the label's floor of 24 rows on weighted fits |
+| `silent_continuous` | zero-inflated cost, probability of a cost .1, features A1 and L2, 12 rare treated rows | 10,000 returned | the same decision gate for `blip[A2:1:A1]` alone: a time-varying feature allows no regimen contrast (`structural.py:2065`). Coverage is reported, because a cost is skewed, and so is the label of `blip[A2:1:L2]` |
+| `silent_dose` | a continuous dose: 12 rows at .9 to 1.1, the others 0 to .02; risk .05 + .05 × dose | 10,000 returned | the decision gate and the coverage gate for the node-2 blip |
+| `saturated` | three binary modifiers with all interactions, risk .02 | 10,000 | reported: the withheld and labelled rates and the coverage of the average effect |
+| `weighted34` | Gaussian, weights with log SD .5, 34 rare rows, so d is about 24 | 30,000 | coverage inside [.94, .97] and the SE ratio, as above. It supports the label's floor of 24 rows on weighted fits |
 | `weighted12` | Gaussian, weights with log SD 1, 12 rare rows | 20,000 | 99% lower limit at least .94; SE ratio inside [.93, 1.07] |
-| `weighted_binary`, `weighted_events` | the first two lines of 2.6 | 10,000 each | reported, no verdict |
+| `weighted_binary`, `weighted_events` | the second and third lines of 2.6 | 10,000 each | reported, no verdict: the withheld rate and the shown coverage |
 | `skewed` | centred exponential noise, 12 rare rows | 10,000 | reported, no verdict |
 
 Targets are the two thin estimates of each law: the first and modifier blips when the rare level is the reference, the modifier and the contrast otherwise.
@@ -265,7 +296,7 @@ Targets are the two thin estimates of each law: the first and modifier blips whe
 
 | control | reading | must |
 | --- | --- | --- |
-| today's rule on `silent0`, `silent1`, `silent40` | all returned fits, status ignored | 99% upper limit below .95 |
+| today's rule on `silent0`, `silent1`, `silent40`, `silent_dose` | all returned fits, status ignored | 99% upper limit below .95 |
 | today's curve and df on `weighted12`, first blip only (it covers .935; the modifier's .941 is too near .95 to gate) | the X231 root with today's reference | 99% upper limit below .95 |
 | no correction on the three Gaussian laws | the first-order curve with its own moment df and **no** `deciding_df` | 99% upper limit below .95 |
 
@@ -285,7 +316,7 @@ The last control must not read the new df. With it the uncorrected curve covers 
 | .963 | .998 | 1.000 | 1.000 |
 | .965 | .921 | .989 | 1.000 |
 
-The controls pass with probability at least .995 up to a coverage of .940 at 10,000 or more fits (.964 at 10,000 for .940 itself).
+The controls pass with probability at least .995 up to a coverage of .940 at 20,000 or more fits, and up to .938 at 10,000.
 
 Coverage measured under the new rule on these laws (`run4.py`, 1,982 to 6,000 fits a law, two targets each):
 
@@ -296,13 +327,14 @@ Coverage measured under the new rule on these laws (`run4.py`, 1,982 to 6,000 fi
 | `r04b` | .957, .956 | .985, .987 |
 | `binary0`, `binary1`, at 30 rare rows | .946 to .952 | 1.005 to 1.010 |
 | `binary0` at 22 rare rows (review, 4,000 fits) | .947, .945 | |
+| `weighted34`, at 50 rare rows (review 2, 4,000 fits, d = 35) | .954, .959 | .996, 1.000 |
 | `weighted12` | .977, .979 | 1.003, 1.017 |
 
 At these values each coverage gate passes with probability at least .99, at the .945 of the last binary line included (.996).
 
 **Pilot before the declaration.** 10,000 kept fits per gated cell with excluded seeds, about 5 CPU-hours. The design test then computes the joint pass probability from the pilot, averaged over the pilot's error. All misses together must be at most .10. The declared sizes above are minimums, and the pilot can only raise them. If a cell's pilot coverage is outside [.943, .967], the plan returns to section 2 before any declaration.
 
-**Budget.** About 19 CPU-hours for the run, at .17 s per attempt measured here, plus 5 for the pilot. It shards by replicate key.
+**Budget.** About 20 CPU-hours for the run, at .17 s per attempt measured here, plus 5 for the pilot. It shards by replicate key.
 
 ### 5.2 Registered studies on the changed path
 
@@ -316,9 +348,9 @@ At these values each coverage gate passes with probability at least .99, at the 
 **`snmm-near-floor`, projected** (committed values plus the paired shift):
 
 - *Coverage gates pass.* The projected 99% intervals run from .951 to .962, inside [.94, .97]. SE ratios move by less than 1e-3. So the positive verdicts, which license the label, hold for the new code.
-- *Mutation gates.* The study builds the uncorrected interval with `rebuilt` (`snmm_near_floor.py:508`), which would now carry the new `deciding_df` along. The control would then cover .943 to .950 and no longer show the missing correction. The control is defined as the first-order curve with its own df, so `rebuilt` clears `deciding_df`. For the committed run that edit changes nothing, because its unclustered estimates had none. The control then covers .926 to .938, and the gate passes.
+- *Mutation gates.* The study builds the uncorrected interval with `rebuilt` (`snmm_near_floor.py:508`), which would now carry the new `deciding_df` along. The control would then cover .943 to .950 and no longer show the missing correction. The control is defined as the first-order curve with its own df, so `uncorrected` (`snmm_near_floor.py:492`) clears `deciding_df`. `rebuilt` must not: a design test rebuilds the reported curve and expects the reported interval. `test_the_mutation_changes_the_curve_and_nothing_else` and the docstring are updated. For the committed run that edit changes nothing, because its unclustered estimates had none. The control then covers .926 to .938, and the gate passes.
 
-So every declared reading passes in projection, and by the rerun rule the result stands. The `recorded-before` row names the new study as the current evidence for thin intervals. The implementation repeats the paired probe on the merged code with 200 fits a law, and reruns the three rare laws if a projected gate fails.
+So every declared reading passes in projection, and by the rerun rule the result stands. The `recorded-before` row names the new study as the current evidence for thin intervals. The row of this study exists already (`recorded-before.md:161`) and says that every gated cell keeps its numbers. It is rewritten. The implementation repeats the paired probe on the merged code with 2,000 fits a law and the study's own seeds (200 fits leave a standard error of .007 against a margin of .008), and reruns the three rare laws if a projected gate fails.
 
 Each study that moves gets its `recorded-before` row and note. The implementation review checks the list.
 
@@ -339,6 +371,7 @@ No result class, engine, family, estimand, method or support-key value is added,
 
 - `docs/technical-reference/structural-dynamic-effects.md`: leverage correction (lines 230 to 276: the derivation, the rows "several nodes" and "unequal weights", and the .90 to .93 probe of a binary outcome are all out of date), clusters, status, support label, model check (the size table of 2.5), refusals, memory, validation.
 - `docs/technical-reference/inference.md`: which rows the small-sample degrees of freedom count, the projection leverage section's list of users, the status table.
+- The cost of the withholding rule, with the rates of section 1.
 - `docs/technical-reference/scope-and-refusals.md`, `evidence.md`. The `G42.weighted` limit that quotes .940 and .941 describes the old interval.
 - `docs/technical-reference/method-evidence/`: a page for `snmm-few-rows`; the recorded-before note on `snmm-near-floor.md` and on each study of 5.2 that moves.
 - `tests/canonical/recorded-before.md`, `tests/docs_map.py`, `tests/tiers.py`.
