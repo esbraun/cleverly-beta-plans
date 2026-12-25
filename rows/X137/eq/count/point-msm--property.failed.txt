@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/user/x137/eq.py", line 114, in <module>
+    if mode == "child": child(rest[0], rest[1], rest[2], rest[3], int(rest[4]))
+                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/x137/eq.py", line 45, in child
+    cap = next(n for n in ("budget", "cap", "replicates") if n in names)
+StopIteration
