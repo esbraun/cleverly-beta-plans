@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether the learned rule's value needs a label for unsettled fold rules](scope.md)
-status: independent review closed; the study waits for its pilot; the label (2b) is decided: `experimental` at every fit
+status: the study is sized and waits for six cloud runners; the label is in the code, its docs and tests are under way
 owner: thread "Build learned-rule interval repair [X332]"
-next: size the study from the pilot (pilot-brief.md), run it, then the label and registry edits of option (a) in plan section 2b
+next: run the study (study-brief.md), then merge its shards, read and register it, and open the PR
 ---
 
 ## Log
@@ -27,3 +27,4 @@ next: size the study from the pilot (pilot-brief.md), run it, then the label and
 - 2026-12-25: Independent review of the change (`9d282be4...78037984`) and its check landed ([check](independent-review-check.md)). One blocker to fix before the merge (B2 with M2): small fits that ran before stop when a pair of folds cannot be fitted. The covariance itself is right. No repeat is needed.
 - 2026-12-25: [independent review](independent-review.md) and its [check](independent-review-check.md): 1 blocker (small fits that ran before stopped when a pair of folds could not teach a rule), the rest minor. All fixed at `dc097133`. The review asks for no repeat.
 - 2026-12-25: the owner chose `experimental` at every learned-rule fit, in sample included (plan section 2b, option (a)).
+- 2026-12-25: the [sizing pilot](pilot-brief.md) is in: 633,500 fits, none failed, and every gated coverage is between .930 and .957. The study is sized at 432,000 fits, which gives all gated cells together a chance of .90 or more. [Study brief](study-brief.md): `98b6dd88`, six runners, about 11 hours each. The library labels every learned-rule fit `experimental`.
