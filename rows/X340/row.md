@@ -1,8 +1,8 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: plan rev 4 final; waits for cleverly-tmle PR 1318 (X54)
-owner: thread "Fix narrow plan-contrast intervals under clipping [X340]"
+status: implementation; the census of registered studies is running
+owner: thread "Build clipping rule for plan contrasts [X340]"
 next: implementation, from [progress.md](progress.md)
 ---
 
@@ -15,3 +15,4 @@ next: implementation, from [progress.md](progress.md)
 - 2026-12-25: [plan review](plan-review.md): amend, 1 blocker and 4 majors, none against the rule itself. Rev 2 adds separable fits, gives derived contrasts their own ratio, computes hazard curves per horizon, and gates cells that sit on the cut.
 - 2026-12-25: [repeat review](plan-review-2.md): amend, 2 majors and 6 minors. Rev 3 stores the deciding ratio on the estimate and gates the shown intervals near the cut against .925 as well.
 - 2026-12-25: [third review](plan-review-3.md): no blocker or major. Rev 4 answers its 3 minors and 2 nits. The plan phase is done. X338 follows this rule and this row.
+- 2026-12-25: claimed for the implementation phase. cleverly-tmle PRs 1318, 1320 and 1321 are in main (`467d1647`), so the census starts.
