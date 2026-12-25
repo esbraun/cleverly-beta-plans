@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 census ready and waiting for a shared GCP slot on `codex/x316-risks` @ 4332c5dfc772.
+status: Visit-five evidence corrected while awaiting G14 recovery capacity on `codex/x316-risks` @ 6c0303eb869.
 owner: Codex X316
-next: Recheck green main, ownership, overlaps, fleet and preview before GO at 2d8aef39508e. Preserve prepared operator receipts.
+next: Preserve G14 V at 8f693ae556ce under assignment 8e279133f6bf. Await X329 before shared G51 limits, then repeat claims review.
 ---
 
 ## Log
@@ -27,3 +27,11 @@ next: Recheck green main, ownership, overlaps, fleet and preview before GO at 2d
 - 2026-12-24: Census remediation 2a67144d4d2e passed repeat review bb4c65f60e69. Assign one Sol runner for 1600 fixed draws per side. Three hours maximum, USD 0.39 plus extras. No G51 or registration. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Rev 4 repeat 8b0bd6a636de cleared all three findings. Census operator preparing at 2d8aef39508e. Waiting for main 78735a9e3f8 after X317 #1311. No launch yet. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Main 78735a9e3f8 passed. Infrastructure #1312 landed, X326 #1310 remains first on tiers. Preflight passed, USD 19.96 left after preview, no reservation. Three slots occupied. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: X329 #1315 (claude/project-thread-eez8b3 @ 8edc2e2b2456) goes first on _support_rows.py. Take that merge before touching shared support again. Main eccc61e254d passed. Two slots occupied at last check. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Launched census a via the reviewed launcher from 2d8aef39508e. USD 18.40 left in the capped preview. Main eccc61e254d green. X329 order merged #2648. No new study or label permission. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Preserved 79 base captures and six headers at ffb443b058e9. ID 44 historical rejection differs from current with identical estimate and SE. Diagnosis c3c5414b0938 and response 106f421c35c6. Worker and disk removed, no head or reduction. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Confidence plan repeat ac358c5f1489 passed at 99e32db353da. Retain ffb443b058e9 and 6719a962452d, no repeat of captured IDs. Both repos checked, #2648 order holds. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Verifier repeat aad5a48bf6ca and operations repeat b1be5da50af3 clean after corrections to canonical bytes, worker admission and receipt handling. Brief 3c06584cf897 requires 45 fixture checks before continuing. Pinned owners unchanged. Library `codex/x316-risks` @ 8f693ae556ce.
+- 2026-12-24: Study design repeat 8e260bc0ff63 passed on 3f74a7e3eb2e. Assign one Sol runner to continue from ffb443b058e9 with V and both original owners. Four hours maximum. No replacement draws, no G51. Library `codex/x316-risks` @ 8f693ae556ce.
+- 2026-12-24: Three slots in use. Main e3862e42889 CI pending. No reservation. Rev 4 cleared at 8b0bd6a636de. Request the G51 scope decision under g51-revision.md. No G51 runs. Library `codex/x316-risks` @ 8f693ae556ce.
+- 2026-12-24: Visit-five audit e8d554df93df and review d30c68e67b59 supported a limited historical reading. Corrected the 16000-unit standardization and paired mean description per b15f1f8183cb. Public limits await X329. Three slots busy. Library `codex/x316-risks` @ 6c0303eb869.

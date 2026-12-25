@@ -1,10 +1,19 @@
 ---
+priority: S2
 title: [Decide whether registry rows need a cap on covariates squared over n](scope.md)
-status: free (not triaged; code after X326 Part B)
-owner: none
-next: Triage: size it from [scope.md](scope.md) and give it a priority.
+status: plan rev 4, repeat plan review of the new evidence running (code after X326 Part B)
+owner: thread "Cap covariates squared over sample size [X328]"
+next: the repeat review of the stopping rule, then code once X326 Part B has merged
 ---
 
 ## Log
 
 - 2026-12-24: X328 opened.
+- 2026-12-24: claimed for triage, the plan and the plan review.
+- 2026-12-24: triage: real, S2. Licensed optimal-rule limits and cross-fitted tilt intervals cover too little at ordinary sizes ([evidence](evidence/drift.csv)). The change is statistical: early challenge trial, row 1 of 5.
+- 2026-12-24: [X331](../X331/scope.md) opened for the support label of the optimal rule's value.
+- 2026-12-24: plan rev 1.
+- 2026-12-25: [plan review](plan-review.md): 0 blockers, 2 majors, 9 smaller, all adopted in plan rev 2. Larger probes confirm the under-coverage.
+- 2026-12-25: [repeat plan review](plan-review.md): accept, 0 majors, 5 wording fixes, all adopted in plan rev 3 (`a82262db1`). The plan waits for its independent challenge.
+- 2026-12-25: early challenge done: [independent plan review](independent-plan-review.md), [checked](independent-plan-review-check.md): no blocker, one major. The stopping rule could not be read from the evidence; the missing probes now exist and no stop fires. Text and test changes follow in the plan; no cap or row moves.
+- 2026-12-25: [independent plan review](independent-plan-review.md), [checked](independent-plan-review-check.md): 0 blockers, 1 major (the stopping rule could not be read from the evidence), 6 minor. Plan rev 4 takes all eight changes and adds fits at weak overlap. No cap, row or label moved, and no stop fires up to 100,000 rows.

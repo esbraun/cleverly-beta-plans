@@ -17,3 +17,13 @@ Static review of codex/x314-treatment at 07e95999cd5..2a5dadc2c283654266ec1a9db0
 **MT2 major. tests/unit/test_missing_transaction.py:21–206 and test_dr_safety_public.py:144–166.** The complete g-only transaction is witnessed at a capped prime only. The order matrix exercises composite and randomized data without slabs or evaluation. The older test_treatment_transaction.py:35–57 always sets a Q policy. A policy-dependent bypass in g-only (10), later rounds, stacked closing or carry checks would escape. Extend the fixed-g fixture to both orders and reductions, fail zero-score returns after a committed round and before joint splitting, assert fixed g and last safe trace and vintages. Poison a required training carry and then its evaluation counterpart, requiring abort versus identical production with evaluation discarded. Include an excluded-row control. Also fail randomized observation or treatment after a successful round to pin the five-family rollback and previous observation diagnostics.
 
 **MT3 minor. targeting.py:2679–2774, 3635–3668 and _treatment_transaction.py:94–120.** In Benkeser order with g enabled, (8) is restated at the post-(10) outcome but its fit still holds the pre-(10) endpoint and objective until after the loop. In the other order the extra record can be stale instead. A rejection on the next round exposes a last-safe score and objective for different states in the same summary. Preserve historical inner prices separately if wanted. Align the diagnostic fit copies to the committed outcome and recompute prices on the indicated designs, leaving the stall objective unchanged. Pin a nonzero second outcome movement followed by rejection and compare the checkpoint to direct sums.
+
+## Response
+
+| Finding | Adoption |
+| --- | --- |
+| MT1 | 37bb8fa0738 verifies mapped coefficients, prices, scores and accepted columns on return and assembly. |
+| MT2 | 2443c319a6c and 3b4389db0da exercise g-only failures, carry isolation, both orders, closing and a second randomized round. |
+| MT3 | 2443c319a6c aligns outcome checkpoint prices with the committed pair without changing the stall test. |
+
+All 20 entry, 64 transaction and 15 replay cases passed through 70ea162899e, including 14 carry and randomized checks repeated at the final pin. No launch.

@@ -2,11 +2,11 @@
 
 ## Current state
 
-- State: Smoke verified. Census waiting for one slot. No G51, adaptive work or registration. G17 excludes 3160503.
-- Branches: library `codex/x316-risks` @ 4332c5dfc772. Plans review pins in row.md.
+- State: No change to G14 pins or G51 labels. G51 spending stays held. G17 excludes 3160503. Awaiting G14 recovery capacity.
+- Branches: library `codex/x316-risks` @ 6c0303eb869. Plans review pins in row.md.
 - Open PRs: none for the library.
-- Running jobs: G14 census assigned subject to final preflight. Scratch: operator x316-width-census and VM ~/x316-width per width-census-draft.md.
-- Scratch: smoke cleared, receipts private. Smoke checkpoint 6719a962452d read-only. Census checkpoints on codex/x316-width-census-ckpt.
+- Running jobs: none. Census b assigned subject to preflight. Scratch: x316-width-census-b and VM ~/x316-width under width-census-draft.md.
+- Scratch: operator checkout and private diagnostics retained for recovery. Census ffb443b058e9 and smoke 6719a962452d immutable.
 - Open decisions: proposed G51 finite-size interpretation under review, no G51 runs. Historical G14 scope decision only on measured conflict.
 
 ## Earlier handoffs
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Recheck green main, ownership, overlaps, fleet and preview before GO at 2d8aef39508e. Preserve prepared operator receipts.
+- Next step: Preserve G14 V at 8f693ae556ce under assignment 8e279133f6bf. Await X329 before shared G51 limits, then repeat claims review.

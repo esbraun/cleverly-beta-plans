@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: claimed and queued (TRACKER features rank 19d); scope `rows/X133/scope.md`, split reviewed in `guide/learner-assessment/split-review*.md`. Plan not started.
-- Branches: none.
+- State: plan phase. Plan rev 4 in `plan.md`; pilots in `pilot.py` (`exact`, `level`, `power`) and `pilot_dictionary.py`; first review with its remediation table in `plan-review.md`, then `plan-review-r2.md` and `plan-review-r3.md`.
+- Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: none.
-- Next step: when a thread is free after the open rows, a first-hand read of Liu, Mukherjee and Robins (arXiv 1904.04276) by the local research thread, then gate 1, the pilot.
+- Open decisions: none that block; the plan's section 9 gives recommendations.
+- Next step: repeat review of rev 4's changes, then status "waiting for independent review".
 
 ## Log
 
@@ -15,3 +15,10 @@ One dated entry per step, newest last.
 
 - 2026-11-30: row proposed from the X130 survey (`guide/learner-assessment/survey.md`).
 - 2026-12-02: Eric approved the split; row claimed and queued.
+- 2026-12-24: claimed for the plan phase; early challenge trial, row 2 of 5.
+- 2026-12-24: read arXiv 2306.10590v4 and 1904.04276 in full. The main text of 2306.10590 has a sign error in the third-order term (plan section 0).
+- 2026-12-24: gate 1. The test has power with two folds (bias of about 2 to 2.5 SE at n = 5,000, 1.6 SE at n = 50,000) and little with ten.
+- 2026-12-24: gate 2. The scope's statement about the targeting step was wrong; plan 2.2 gives what holds. Folds combine by a union bound.
+- 2026-12-24: plan review closed in rev 2. Its main catch: a column with few treated rows makes one fold over-reject, so the dictionary now has a support check.
+- 2026-12-25: repeat review closed in rev 3. One fold alone can over-reject when the error sits in a few hundred rows, so the level is claimed for the combined rule only.
+- 2026-12-25: third review closed in rev 4. A rare or very skewed outcome made the combined rule reject at 0.08 to 0.12, so every column now needs outcome support as well as rows.

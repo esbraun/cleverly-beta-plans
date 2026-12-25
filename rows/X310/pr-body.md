@@ -22,6 +22,8 @@ and the three-fold configuration of `point-shift-learned-density`. The same fits
 Shared-test edits:
 
 - `tests/conftest.py`, `tests/few_folds.py`, `tests/few-fold-modules.txt`: fold-mechanics tests keep small splits. `tests/unit/test_few_folds.py` runs at the shipped limit and lists every internal fit.
+- `tests/unit/summary_fixtures/` and the tests that read them: longitudinal, model, learner and setup fixtures fit five folds, and the two-cluster score comparison fits in sample. `tests/unit/test_longitudinal_learned_regimen.py` fits five folds.
+- `tests/studies/evidence/band_rerun.py`: `five-fold-cvtmle` joins the studies registered after the band flip (`POST_FLIP`).
 - `tests/tiers.py`, `tests/docs_map.py`, `tests/studies/evidence/{study_imports,registry,descriptions}.py`, `tests/studies/support_cases.py`: entries for the new modules and study.
 - `tests/studies/fold_floor.py`: the older studies that fitted two or three folds can run again.
 - Fold counts raised to those of the study behind the label, signatures with `n_folds`, and message text: see `git diff --stat tests/unit`. No study threshold changed.

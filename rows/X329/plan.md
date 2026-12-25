@@ -1,6 +1,6 @@
 # X329 plan: count the followers of a learned rule as one block
 
-Rev 4, 2026-12-24
+Rev 8, 2026-12-25
 
 Code is cited at cleverly-tmle `946392b3`.
 
@@ -40,7 +40,7 @@ At z = 0 the scarce arm of the two labelled draws is the control arm (8 and 17 r
 | S4 stratum 2, marked, limit study | 11 | 1.000 (0.618 to 1.000) | -0.46 |
 | S4 stratum 2, unmarked, larger study | 600 | 0.955 (0.929 to 0.974) | +0.07 |
 
-S4 has too few marked draws to decide: 34 of 38 covered. In S5 the under-coverage is real, and it follows the selection of a one-sided rule, not the small arm:
+S4 has too few marked draws to decide: 34 of 38 covered. In S5 the under-coverage is real. Selection of a one-sided rule explains it; an added effect of the small arm is not excluded:
 
 - **Small arm without selection covers.** The frozen rules on fresh samples cover 0.959 with 1 to 20 treated followers (point 3).
 - **Selection without the small arm does not.** The always-control value reads no treated row. On the same 476 draws it covers 0.805 (0.754 to 0.849), mean z +1.22; on the 1,500 random unmarked ones 0.951.
@@ -53,17 +53,31 @@ So the old label is a real but partial warning with a false reason. A one-sided 
 **Scope item 2** (does the S5 row still match what it licenses): yes. After the fix all 8,000 estimates read `supported`, which is the population the registered numbers were computed on.
 **Scope item 3** (count and gate the share instead of stopping): not needed. `check_support` did its job: it caught a wrong label. It stays unchanged.
 
-**Open choice (Eric).** What a user sees on these fits: (a) `supported`, with a caution on the estimate that states the true reason, on the draws the old label marked; (b) `experimental` kept, with the true reason, so the study counts and gates its share of such draws; (c) `supported`, and the fact in the docs only (the branch today). Recommended: (a). The method's coverage is validated on average over samples, these draws included, which is what the status certifies, and the reader still learns that this sample is one where the value tends to be off. Section 3 changes with the choice.
+**Decided (Eric, 2026-12-24, card): (a).** The choice was: What a user sees on these fits: (a) `supported`, with a caution on the estimate that states the true reason, on the draws the old label marked; (b) `experimental` kept, with the true reason, so the study counts and gates its share of such draws; (c) `supported`, and the fact in the docs only (the branch today). Recommended: (a). The method's coverage is validated on average over samples, these draws included, which is what the status certifies, and the reader still learns that this sample is one where the value tends to be off. Section 3 changes with the choice.
+
+**What (a) does.** Two conditions on a learned rule's value, on a cross-fitted fit. Neither sets the label. They read the weighted share of rows that the rule gives another treatment than its most common one, in the value's stratum: the warning `one_sided_rule` where it is above 0 and at most 5%, the note `one_treatment_rule` where it is 0. With repeated splits any draw at or under 5% counts.
+
+| S5 at z = 1, the two studies | draws | covered |
+| --- | --- | --- |
+| no one treated | 47 | 0.70 (0.51 to 0.86) |
+| above 0, at most 5% | 654 | 0.867 (0.829 to 0.899) |
+| 5% to 10%, limit study only | 171 | 0.930 |
+| over 10%, limit study only | 3,723 | 0.957 |
+
+These read the library's own interval and the share of the sample's rows; the earlier tables of this section read estimate ± 1.96 SE and move by at most 1.3 points ([second check](independent-review-2-check.md)). The larger study's draws are the refitted ones whose rule treats at most 7% in the population. None of the 1,500 random draws has so small a share outside the low-gain group, so the first two rows should hold nearly all such draws of the 20,000. The 5% is provisional.
+
+Two triggers were dropped. The old arm count of the followers warned on small balanced samples: 22 of 40 fits at n = 100 whose rule splits the rows about evenly (review of the draft). One warning for both cases fired on all 4,000 S4 draws, where giving everyone in a stratum the same treatment is right. In strata 0 and 2 of S4 the note now prints on 7,987 of 8,000 values, which cover 0.950, and the warning on 13, all covered. All 4,000 S4 draws read `supported` in every row.
 
 ## 2. The change
 
 On a cross-fitted fit, in `_composition_labelled`, each estimate that is the value of one deterministic regime (`ey_learned_rule`, `ey_optimal_rule`, `ey_known_regime`, `ey_regime`, marginal or in a stratum) is counted on that regime's own followers, as one block. `composition_count` gains `one_block=False`; `_regime_rows` gains an optional regime column; `_own_regime` maps the name to its column. For a complete-data fit this equals `regime_counts(...).label_count` of the same rule declared as a known one.
 
-- **Never tighter on the same rows.** For disjoint blocks with sums $S_a=\sum h^2$, $T_a=\sum h^4$ and counts at least $m$, $(\sum S_a)^2\ge\sum S_a^2\ge m\sum T_a$. So one block over the same rows counts at least the smallest arm.
+- **Weights of the reported estimate** (independent review, finding 1). A fold-evaluated value averages its folds equally, so a follower's weight also divides by the mass of its fold, and stratum. The count reads `_validation_weights`. On a clustered fit the count is over clusters (finding 3). Each draw divides by its own intermediate density (finding 2).
+- **Never tighter on the same rows and weights.** The fold weights are an exception: a small stratum with unequal folds that read `supported` before can now be labelled. For disjoint blocks with sums $S_a=\sum h^2$, $T_a=\sum h^4$ and counts at least $m$, $(\sum S_a)^2\ge\sum S_a^2\ge m\sum T_a$. So one block over the same rows counts at least the smallest arm.
 - **Tighter where it was wrong.** Today a fit with `Static(0)` beside the rule reads the rows that follow *any* regime of the fit for every estimate. The value now reads its own followers only.
 - **In-sample fits keep today's by-arm count** and their floor of 160. That floor guards against nuisances that overfit a sparse arm, which a leverage count does not see, and the rule is learned on the same rows. The plan review measured 0.919 (0.877 to 0.950) on 406 in-sample fits that one block would have moved to `supported`.
 - **No follower.** A regime no row follows has count 0 and is labelled, as in `regime_counts`.
-- **Unchanged:** the floors, the label's status and meaning, every contrast, stochastic regimes, policies, tilts, working models, effect modification, `treatment_observation` arm means, arm means at an intermediate level, and draws without a count.
+- **Unchanged:** the floors, the label's status and meaning, every contrast, stochastic regimes (one whose density is 0 or 1 on every row of the sample is counted as the rule it equals there), policies, tilts, working models, effect modification, `treatment_observation` arm means, arm means at an intermediate level, and draws without a count.
 
 Contrasts keep the by-arm count of today. A contrast of a rule with `Static(0)` cancels off the rows the rule treats, so its variance does sit on few rows when the rule treats few. A pilot (known rules treating 1% to 20%, n = 1,000, 600 draws a cell) found coverage 0.932 to 0.953 and SE/SD 0.98 to 1.08 with no trend in that count, so there is no evidence of a defect to fix there. A contrast of two *known* regimes that share rows is labelled at the smaller of their two one-block counts; the learned-rule contrast stays on the more cautious by-arm count.
 
@@ -118,4 +132,4 @@ X319 (`claude/project-thread-95tudv`) edits `label_sparse_arms`, `uncorrected_ar
 
 ## Evidence
 
-[labels.py](evidence/labels.py) (labels and both counts per draw), [read_counts.py](evidence/read_counts.py), [coverage_by_label.py](evidence/coverage_by_label.py), [replay.py](evidence/replay.py), [contrast_pilot.py](evidence/contrast_pilot.py), [heteroscedastic_pilot.py](evidence/heteroscedastic_pilot.py), [marked_draws.py](evidence/marked_draws.py) (`S5 476 1200 1500` and `S4 27 300 600`) with its reader [marked_draws_read.py](evidence/marked_draws_read.py). They write to `/tmp`; run them from a cleverly-tmle checkout.
+[labels.py](evidence/labels.py) (labels and both counts per draw), [read_counts.py](evidence/read_counts.py), [coverage_by_label.py](evidence/coverage_by_label.py), [replay.py](evidence/replay.py), [contrast_pilot.py](evidence/contrast_pilot.py), [heteroscedastic_pilot.py](evidence/heteroscedastic_pilot.py), [coverage_by_share.py](evidence/coverage_by_share.py), [marked_draws.py](evidence/marked_draws.py) (`S5 476 1200 1500` and `S4 27 300 600`) with its reader [marked_draws_read.py](evidence/marked_draws_read.py). They write to `/tmp`; run them from a cleverly-tmle checkout.

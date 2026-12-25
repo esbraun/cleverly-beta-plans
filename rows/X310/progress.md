@@ -84,3 +84,5 @@ One dated entry per step, newest last.
 - 2026-12-24: round 2 of `TMLE` declared at its present standard error, reviewed twice; brief 8 written.
 - 2026-12-24: round 2 merged into the library branch (`1f06b115`). At packing, round 2 gets its own artifact folder, gates and calibration blocks, beside round 1's
   ([declaration](round-2/declaration.md) says what the page must say). Shared test fixtures that fitted two or three folds of a refused estimator moved to five.
+- 2026-12-24: twins tutorial run at five folds and its text updated. Every test module found that fits two to four folds of a refused estimator was run and fixed; the fast suite in full waits for CI on the PR. The 12 tests of the
+  committed two-fold package fail until the study is packed.

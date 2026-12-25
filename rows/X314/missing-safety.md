@@ -1,7 +1,15 @@
 # X314. Guarded DR-TMLE with missing data
-Rev 1, 2026-12-24
+Rev 3, 2026-12-25
 
-Remedy for [B1](route-audit.md). Static analysis at library
+**Keep the safety checks in X314.** The [fourth review](independent-plan-review-4.md)
+found 105 new refusals in 160 attempts. Removing the checks would again
+let an impossible bounded equation feed a refit. Repair the numerical
+stop and the [outcome tolerance](legacy-safety.md) together. Limit work
+to that repair and independent availability verification before further
+fixtures. The displacement and overshoot vetoes stay on for this check.
+Measure their effects and review them again before extension or release.
+
+Proposed remedy for [B1](route-audit.md). Static analysis at library
 `066b8519f64`. Paths below start in `src/cleverly/` unless indicated.
 The [hold](row.md) applies. No new composition, free tilt, count warning,
 theorem or conditional coverage claim.
@@ -113,10 +121,9 @@ outcome model (`estimators/drtmle.py:665–681`). Keep that limitation.
 
 ## Acceptance before consumption
 
-Add explicit route dispatch at `estimators/targeting.py:2184–2247`.
-The current missing loop precedes the transaction and the composite
-passes a null policy, disabling checks in
-`estimators/_treatment_transaction.py:115–175`. Separate transaction
+Keep explicit route dispatch. At the audit base the missing loop preceded
+the transaction and the composite passed a null policy, disabling checks
+in `estimators/_treatment_transaction.py:115–175`. Separate transaction
 eligibility from complete treatment policy. Apply [outcome checks](legacy-safety.md)
 before pricing, splitting or consuming each outcome solve.
 
@@ -135,7 +142,8 @@ numerical exclusion zone to it.
   solve on the independent scaled basis and map back in original units.
   Otherwise constant $e$ columns in a randomized binary fit can produce
   a singular Hessian despite a one-dimensional estimable tilt. Preserve
-  the bounded search order and budgets. Qualify every candidate on the
+  the bounded search order and per-search budgets with the single
+  refinement below. Qualify every candidate for return on the
   mapped prediction with the certified original gradient bound
   $\|H^\top\operatorname{diag}(v)(Z-s)\|_\infty\le\tau\min(n,\sum v)$,
   full-span correction and strict signed margins. Repeat on return,
@@ -181,7 +189,72 @@ setting with its own entry, respecting the original reduction bounds
 versus active five-regression refit bounds at `estimators/drtmle.py:1506–1556`.
 Never retitle a terminal outer cap as an inner failure.
 
+## Continue bounded recovery until the mapped check passes
+
+At `68579f9b8f07` in `fluctuation/`, `_missing_step.py:145–193` already
+supplies a coefficient qualifier. `mechanism.py:782–884` checks free,
+clipped and hybrid endpoints and requests recovery on a missed root.
+But `_bounded_root.py:347–438` applies the qualifier only **after** the
+search. A zero vector can pass the scaled and original mean tests, end
+the search and fail the mapped check. For example, in MAR draw 0 the
+mean score was only $5.6\times10^{-11}$. A small column moment need
+not imply a small projection of the residual onto the design span.
+
+1. Keep the existing free, hybrid and recovery attempts unchanged.
+   Preserve any verified assembled root passing its qualifier, including
+   disconnected solutions. Only when the final qualifier rejects an
+   otherwise verified assembly, run one further recovery from zero with
+   the stricter stopping rule below. Use one block containing all active
+   columns of this solve, with the union of their positive-weight rows.
+   Keep the original normalization, offsets, clipping and full-array
+   verification. Even for disconnected supports the qualifier needs
+   the entire coefficient. Testing it against unsolved blocks at zero
+   can prevent the first block from ever finishing. Never combine
+   different equations, independent arms or strata.
+2. In this pass reset the coefficient buffer. In `check_block` map
+   the trial back through the recovery scales
+   exactly once. Require both `verified(candidate, columns)` and
+   `qualify(candidate)` on that same vector. The latter maps through
+   `TreatmentDesign` and certifies the original gradient, maximum
+   full-span correction and strictly positive signed margins at the
+   actual clipped predictions. Use this predicate at **every** success
+   in `_solve`, including entry, adjacent coefficients and plateau
+   probes. Set the plateau success flag only on a jointly verified
+   probe. A failed certificate leaves the search open. Continue the
+   existing tight directional solve or multivariate updates, restarts
+   and polish within their budgets. Keep the directional tolerance,
+   score tolerance and failure rules. No second relaxed solve.
+3. Retain final verification and qualification of the assembled vector,
+   endpoint checks and the independent mapped, gain, movement and score
+   checks above. A flat tail, numerical stall or exhausted budget can
+   still leave no certified return. Refuse and preserve the diagnosis
+   without asserting infeasibility. Keep rank-zero and zero-mass handling.
+
+## Availability before more fixtures
+
+Require independent diagnostic comparison with `e8935ffeb594` on
+identical draws and folds using [route_probe.py](route_probe.py), 40
+draws per route, keys 0 through 39. Check `mar`, `multimar`,
+`comp:binary_observational_mar` and `comp:binary_mar_outcome_and_treatment`
+separately. Pin both library commits, use fresh output files and pair
+by scenario and key. Require exactly one complete record per expected
+key on each side and **zero new refusals** on each route. The reference
+returned all 40 in each. A different success cannot offset a loss.
+Tabulate departures by component and reason, exits and convergence
+separately. Trace any loss and repair here before proceeding. Passing
+this diagnostic gives neither study evidence nor launch clearance.
+
 ## Required controls and evidence
+
+* After availability passes, pin the MAR draw 0 early stop and a
+  disconnected two-column solve with both blocks needing movement.
+  Check a small mean but failing correction at entry, continued search,
+  independently recomputed final certificate and retained rejection
+  on exhaustion. Include an already qualified disconnected solution
+  returned unchanged, an uncertified plateau probe, a strict-margin
+  failure and unchanged recovery without a qualifier. Joint search can
+  alter the path for disconnected designs. Check both block scores and
+  mapped predictions against independent scalar roots with unique solutions.
 
 * In addition to the three impossible scores, use equal groups, $H=1$,
   lower limit $L$, entry $(L,.5)$ and event rates $(L,.375)$.
