@@ -60,3 +60,10 @@ No timeouts.
 Cloud container, 4 cores, 15 GB, Python 3.13.14. At most four processes. Count 23:35 to 01:49, base
 01:50 to 02:48, candidate 02:48 to 04:02. The worker process restarted several times; the runs
 continued.
+
+## After PR 1317 merged
+
+PR 1317 added `clustered-arm-reference` and reran the clustered studies. Three more phases ran, ten
+replicates each, on main at `9d282be4` and on the same tree with X137 merged in. All three agree:
+`clustered-arm-reference` primary is bitwise and property within 1e-13 relative, and
+`few-cluster-floor-stacked` property is bitwise.
