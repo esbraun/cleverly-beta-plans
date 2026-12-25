@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan.md](plan.md) rev 8 answers [plan review 6](plan-review-6.md) ([answers](plan-remediation-6.md)) and waits for a short repeat review of its one major finding. The library change is written on the branch with its tests (sections 3 and 4), the reference pages are drafted, and the study's laws, cells, gates, design test and pilot script are written (section 5). No PR.
+- State: [plan.md](plan.md) rev 9 answers [plan review 7](plan-review-7.md) and the [design review](design-review.md) ([answers](plan-remediation-7.md)), and waits for a short repeat review. Library change, tests, reference pages, study module, design test and pilot script are on the branch. No PR.
 - Branches: `claude/project-thread-qairtg` in cleverly-tmle, from main `467d1647`.
 - Open PRs: none in cleverly-tmle.
 - Running jobs: the second pass of the census (`run4.sh`, 18 then 27 studies, 20 draws a cell). `evidence/census/results.py` applies the rule of rev 7 to its files and writes `results.md`, which holds the studies finished so far.
 - Open decisions: none.
-- Next step: the repeat review of rev 8, the rest of the census, then the pilot and the design review of the study.
+- Next step: the short repeat review, then the pilot in its own thread, the rest of the census meanwhile, then the declaration.
 
 ## Log
 
@@ -23,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-25: rev 6 reads a raw 0 as the smaller of the pooled share and the prediction of the same learner on every row. Measured on three registered cells and 16 laws with thin cells (section 5a).
 - 2026-12-25: [review 5](plan-review-5.md) of rev 6: 1 blocker, 1 major, 5 minors. Rev 7 withholds at every raw 0, and the code lost the stand-in and its extra fit.
 - 2026-12-25: [review 6](plan-review-6.md) of rev 7: no blocker, 1 major, 6 minors. Rev 8 answers them, and the missing tests are written.
+- 2026-12-25: [review 7](plan-review-7.md) and the [design review](design-review.md). Rev 9: a stop rule read on 1,000 draws, larger C and E cells, new pilot rules.

@@ -99,9 +99,11 @@ Written by `results.py`. 20 draws of each cell, fewer where the study hit its ti
 | `weighted-ltmle-crossfit` | `discarded_learner_weight_control` | I | `ey_regimen[always]` | 20 | 0.016 | 0.05 | 0.00 | 0.05 |
 | `weighted-ltmle-crossfit` | `weighted_learners` | I | `ate_regimen[always vs never]` | 20 | 0.016 | 0.05 | 0.00 | 0.05 |
 | `weighted-ltmle-crossfit` | `weighted_learners` | I | `ey_regimen[always]` | 20 | 0.016 | 0.05 | 0.00 | 0.05 |
+| `learner-assessment-longitudinal` | `LC` | I | `ate_regimen[never vs always]` | 20 | 0.012 | 0.00 | 0.00 | 0.25 |
+| `learner-assessment-longitudinal` | `LC` | I | `ey_regimen[always]` | 20 | 0.012 | 0.00 | 0.00 | 0.25 |
 
-**The bound clips and neither rule withholds (cells):** `cumulative-bound-rate` 6, `longitudinal-sdr` 1, `point-treatment-survival-policies` 1, `survival-ctmle` 1.
+**The bound clips and neither rule withholds (cells):** `cumulative-bound-rate` 6, `hazard-time-varying-multinode` 3, `learner-assessment-longitudinal` 1, `longitudinal-sdr` 1, `point-treatment-survival-policies` 1, `survival-ctmle` 1.
 
-**No scored row clipped:** `long-horizon-ltmle`, `mtp-pricing`, `mtp-tuning-extensions`, `mtp-tuning`, `point-survival-curve`, `refuter-calibration-longitudinal`, `separable-effects`.
+**No scored row clipped, in the cells that ran:** `long-horizon-ltmle`, `mtp-pricing`, `mtp-tuning-extensions`, `mtp-tuning`, `point-survival-curve`, `refuter-calibration-longitudinal`, `separable-effects`, `hazard-multinode`, `learned-regimen-ltmle-three-node`, `learner-assessment-families`, `longitudinal-mtp`, `refuter-calibration-band`, `survival-dr-tmle`.
 
-**Stopped by its time limit, so not every cell has 20 draws:** `cumulative-bound-rate`, `full-refit-bootstrap-and-derived-contrasts`, `long-horizon-ltmle`, `longitudinal-repeated-crossfit`, `mtp-pricing`, `mtp-tuning-extensions`, `mtp-tuning`, `point-survival-curve`, `refuter-calibration-longitudinal`, `separable-effects`, `survival-ctmle`.
+**Stopped by its time limit, so not every cell has 20 draws:** `cumulative-bound-rate`, `full-refit-bootstrap-and-derived-contrasts`, `long-horizon-ltmle`, `longitudinal-repeated-crossfit`, `mtp-pricing`, `mtp-tuning-extensions`, `mtp-tuning`, `point-survival-curve`, `refuter-calibration-longitudinal`, `separable-effects`, `survival-ctmle`, `hazard-multinode`, `hazard-time-varying-multinode`, `learned-regimen-ltmle-three-node`, `learner-assessment-families`, `learner-assessment-longitudinal`, `longitudinal-mtp`, `refuter-calibration-band`, `survival-dr-tmle`.

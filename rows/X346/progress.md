@@ -7,7 +7,7 @@
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: write the plan.
+- Next step: triage every reader of the live learner, then plan rev 1.
 
 ## Log
 
