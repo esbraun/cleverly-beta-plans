@@ -1,0 +1,71 @@
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index 628abbe2..ec5188a1 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -11286,8 +11286,9 @@ class TMLE:
+         # reads; a fold-evaluated call (``cell_rows`` None) takes them from the whole-sample
+         # estimates instead (``_carry_cell_status``). A score equation without a finite
+         # solution asks the same question of a bounded continuous outcome.
++        import os
+         checks_cells = cell_rows is not None and (
+-            data.family == "binomial" or not fluctuation.rooted
++            os.environ.get("X345") == "1" or data.family == "binomial" or not fluctuation.rooted
+         )
+         if checks_cells:
+             keep = (np.asarray(weights) > 0.0) & np.asarray(observed, dtype=bool)
+@@ -11324,7 +11325,8 @@ class TMLE:
+                     # A working-model or projection coefficient reads the arms its model spans,
+                     # and records its own code.
+                     coefficient = msm is not None or contrast is not None
+-                    if checks_cells and (bounds is not None or recorded is not None or coefficient):
++                    spans = recorded if recorded is not None else context.outcome_arms.get(estimate.name)
++                    if checks_cells and (bounds is not None or spans is not None or coefficient):
+                         assert cell_rows is not None
+                         constant = False
+                         inherited = False
+@@ -11351,7 +11353,7 @@ class TMLE:
+                                 constant = bool(own & modifier_cells)
+                             else:
+                                 # A target that records no reads counts as reading every code.
+-                                read = recorded if recorded is not None else frozenset(codes)
++                                read = spans if spans is not None else frozenset(codes)
+                             arms = frozenset().union(
+                                 *(arm_reads.get(code, frozenset()) for code in read)
+                             )
+@@ -11360,7 +11362,8 @@ class TMLE:
+                             # mean's status. Only a target that records its reads names the
+                             # means it is a function of; a coefficient's code names itself.
+                             inherited = (
+-                                not coefficient
++                                data.family == "binomial"
++                                and not coefficient
+                                 and recorded is not None
+                                 and any(
+                                     code in context.means
+diff --git a/src/cleverly/targets/base.py b/src/cleverly/targets/base.py
+index c5a72ad7..d6e340f8 100644
+--- a/src/cleverly/targets/base.py
++++ b/src/cleverly/targets/base.py
+@@ -578,6 +578,7 @@ class TargetContext:
+     #: own code. An estimate whose
+     #: target records nothing is absent, and a reader takes it to read every code.
+     reads: dict[str, frozenset[float]] = field(default_factory=dict)
++    outcome_arms: dict[str, frozenset[float]] = field(default_factory=dict)
+     #: The submodel of the fitted mechanism when :attr:`submodel` is the variance-only
+     #: covariate of the calibrated propensity (X151-F18), else ``None``.  :attr:`means` and
+     #: the ATT and ATC then shift each curve they read the covariate in to the sample mean
+diff --git a/src/cleverly/targets/builtin.py b/src/cleverly/targets/builtin.py
+index 4ea2b664..6a8e4997 100644
+--- a/src/cleverly/targets/builtin.py
++++ b/src/cleverly/targets/builtin.py
+@@ -1053,6 +1053,10 @@ def _conditional(ctx: TargetContext, stem: str) -> list[ParameterEstimate]:
+ 
+     effects = effects_on(ctx.submodel)
+     raw = None if ctx.raw_submodel is None else effects_on(ctx.raw_submodel)
++    for arm in effects:
++        ctx.outcome_arms[ctx.name_for(stem, arm, versus=ctx.reference)] = frozenset(
++            (float(arm), float(ctx.reference))
++        )
+     return [
+         ctx.finish(
+             ctx.name_for(stem, arm, versus=ctx.reference),
