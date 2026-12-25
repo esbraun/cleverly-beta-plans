@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether registry rows need a cap on covariates squared over n](scope.md)
-status: implementation in progress since 2026-12-25, on cleverly-tmle branch `claude/project-thread-pq4e4o`
+status: waiting for independent review of cleverly-tmle commit `d17551ff` (merge base `467d1647`)
 owner: thread "Build covariates squared cap [X328]"
-next: code from [plan.md](plan.md) section 3
+next: fix the findings of the implementation review, the independent review and the repeat review of [plan.md](plan.md) rev 6
 ---
 
 ## Log
@@ -19,3 +19,5 @@ next: code from [plan.md](plan.md) section 3
 - 2026-12-25: [independent plan review](independent-plan-review.md), [checked](independent-plan-review-check.md): 0 blockers, 1 major (the stopping rule could not be read from the evidence), 6 minor. Plan rev 4 takes all eight changes and adds fits at weak overlap. No cap, row or label moved, and no stop fires up to 100,000 rows.
 - 2026-12-25: [repeat review](plan-review.md) of rev 4: accept, 0 majors, 9 wording fixes, all in plan rev 5. The major of the independent review is closed. Code waits for X326 Part B.
 - 2026-12-25: claimed for the implementation phase; X326 Part B has merged.
+- 2026-12-25: plan rev 6: the rows also cap the square of a model's columns over n, the axis that X326 Part B added. New fits at that cap up to 100,000 rows fire no stop. Awaits its repeat review.
+- 2026-12-25: finished change pushed as `d17551ff`. Its implementation review and its independent review start together.
