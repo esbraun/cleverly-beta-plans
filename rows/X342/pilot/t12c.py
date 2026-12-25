@@ -24,6 +24,7 @@ def one(c,s):
             e=r[q]; o.append((e.ci[0]<=v<=e.ci[1], np.log(e.psi/v) if q in("rr","or") else e.psi-v, e.std_error, e.support.label=="supported" and e.support.row=="T12", e.reference_df is None))
         return k+1,o
     raise RuntimeError
+_a=sys.argv
 if __name__!="__main__": sys.argv=["x","0","none"]
 R=int(sys.argv[1])
 for c in ([] if sys.argv[-1]=="none" else (sys.argv[2:] or CELLS)):
@@ -32,3 +33,4 @@ for c in ([] if sys.argv[-1]=="none" else (sys.argv[2:] or CELLS)):
     x=np.array([q[1] for q in z],float)
     for i,k in enumerate(T):
         y=x[:,i]; print("  %s cov %.4f SEratio %.4f bias/sd %.3f sup %.3f normal %.3f"%(k,y[:,0].mean(),y[:,2].mean()/y[:,1].std(ddof=1),y[:,1].mean()/y[:,1].std(),y[:,3].mean(),y[:,4].mean()),flush=True)
+sys.argv=_a
