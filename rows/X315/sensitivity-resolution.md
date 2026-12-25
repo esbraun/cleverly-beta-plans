@@ -1,5 +1,7 @@
 # X315 calibration and execution sensitivity amendment
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 Rev 1, 2026-12-24. Proposed before any independent extension or acceptance
 draw. **Hold acceptance.** Lock a stricter design from archived pilot
 inputs alone under fresh review. An infeasible or unresolved design stops

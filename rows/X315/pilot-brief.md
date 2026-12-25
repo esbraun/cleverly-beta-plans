@@ -1,5 +1,7 @@
 # X315 safety sizing runner brief
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 PRIORITY: fix study
 
 After independent reviews and explicit assignment read [operator.md](operator.md),

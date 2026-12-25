@@ -42,7 +42,7 @@ LINK_TEXT = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 DATE = re.compile(r"\b(\d{4}-\d\d-\d\d)\b")
 
 #: Keys of each file type: (required, optional). ``*`` keys may repeat.
-ROW_KEYS = (("title", "status", "owner", "next"), ("order", "priority", "fix*", "scaling*", "feature*"))
+ROW_KEYS = (("title", "status", "owner", "next"), ("order", "priority", "hold", "fix*", "scaling*", "feature*"))
 BATCH_KEYS = (("area", "rows", "shared", "owner", "status"), ())
 QUEUE_KEYS = (("study", "branch", "command", "budget", "reading", "status"), ())
 CLOSED_KEYS = (("completed", "row", "title", "prs", "commit"), ())
@@ -248,7 +248,8 @@ def table(header: tuple[str, ...], body: list[list[str]]) -> list[str]:
 
 
 def row_cells(r: Record) -> list[str]:
-    return [r.get("order") or "-", f"{r.id} {r.get('title')}", r.get("status"), r.get("owner"), r.get("next")]
+    status = f"ON HOLD ({r.get('hold')}). {r.get('status')}" if r.get("hold") else r.get("status")
+    return [r.get("order") or "-", f"{r.id} {r.get('title')}", status, r.get("owner"), r.get("next")]
 
 
 def queue_cells(r: Record) -> list[str]:

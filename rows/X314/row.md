@@ -1,9 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: 12,800 extension draws running on `codex/x314-harness` @ e8935ffeb594. Smoke verified on `codex/x314-extend-ckpt` @ f5d768ff432b.
+status: waiting for independent review. Focused repeat on library `codex/x314-availability-fix` @ 26a892ca2a3b0dbeae753083b1e5956a1c09a555 under [rev 12](plan.md).
+hold: no launched run and no cleverly-tmle merge until the candidate no longer refuses the registered missing-outcome fits, by leaving the shared-route checks out or by showing no loss, and findings 2 and 3 are answered, see [the fourth review](independent-plan-review-4.md)
 owner: Codex X314
-next: Check rate and backups. Verify final receipt before interpretation or the [forecast](forecast-brief.md) on `codex/x314-predictive` @ fc4b3f216c0.
+next: Outside reviewer, please repeat [route_probe.py](route_probe.py) on 40 keys per kind and [fit_probe.py](fit_probe.py) on M1000 auto 15 and M2000 auto 165 per [review 4](independent-plan-review-4.md) and [protocol](frozen-acceptance.md). The complete treatment step is unchanged. Please report any new loss by key and reason.
 ---
 
 ## Log
@@ -12,26 +13,24 @@ next: Check rate and backups. Verify final receipt before interpretation or the 
 - 2026-12-23: Codex X314 claimed the row for planning.
 - 2026-12-23: Claim merged in #2369. Planning compares a single mechanism in the curve and correction with changing only the sparse-arm diagnostic.
 - 2026-12-23: Shared inference, support, tier and evidence files with X237, X313, X315, X316, X319 and X321. First ready lands first subject to prior dependencies. X314 takes earlier merges. [Pins](coordination.md).
-- 2026-12-23: Plan rev 1 proposes a warning without changing numerical inference. Review the merged revision before coding.
-- 2026-12-23: Review of #2380 at e7c5ca3307ca found one major and three minors. Rev 2 preserves warning reasons, specifies the bounded control, corrects a tail bound and adds user guidance.
-- 2026-12-23: Plan rev 2 (#2391, db2688185e5c) passed repeat review. Start on `codex/x314-sparse` @ b8da26d12e79.
-- 2026-12-23: All 54 exact-law module tests passed on `codex/x314-sparse` @ 3a02210cf23. The [existing evidence audit](evidence-audit.md) identifies eleven standing studies and excludes both t-reference studies.
-- 2026-12-23: `codex/x314-sparse` @ 9fe68653ab3. The warning reads the final corrected coefficients and calibrated initial weights. The 131 exact-law and propensity tests passed at 9fe68653ab3.
-- 2026-12-24: Runtime reviewed through ae56aed0b2f and evidence through bf9f8f81ce6. One blocker and three majors in total. All eleven historical manifest hashes match.
-- 2026-12-24: All four findings resolved on `codex/x314-sparse` @ db64d09b1447. Repeat review clean. Begin study design.
-- 2026-12-24: Declared ten smoke and pilot settings on `codex/x314-sparse` @ 970ca1e5a8fa. Static checks only. See [mechanical brief](pilot-brief.md).
-- 2026-12-24: Integrated X237 (#1303), [review clean](x237-review.md). [Pilot design](pilot-review.md) and [operations](operations-review.md) cleared after repeat reviews 2 through 4. All three slots occupied. No launch.
-- 2026-12-24: Run-only runner monitoring capacity under [the brief](pilot-brief.md) at plans b3648179b6e4. No reservation. Separate registration preparation on `codex/x314-harness` @ 4ba220db5b9 keeps the pilot pin unchanged.
-- 2026-12-24: Adapters passed [repeat review](adapter-review-2.md) through 4bfd1be26ce. Pre-registration [PR body](pr-body.md) records affected studies and waivers. Docs at 9228e567b4f. No pilot launch yet.
-- 2026-12-24: Integrated X321 (#1307) on `codex/x314-harness` @ 42e467df5ab. No change to the reviewed two-sided pilot. Still waiting for one VM.
-- 2026-12-24: One Spot VM launched at 13:37:58 UTC on the approved x314-pilot-a wave. Two hours reserved at up to USD 0.26. No certification draws. X317 and X325 order confirmed in both logs.
-- 2026-12-24: All 19 driver and design tests passed. Smoke files on `codex/x314-pilot-ckpt` @ cdf106bfe2de. The 4,000-draw pilot started at 13:40:43 UTC.
-- 2026-12-24: All 4,024 files verified on `codex/x314-pilot-ckpt` @ 11b74042d4ff. VM and disk gone. Estimated USD 0.0685. Pilot requires D and W extension. Preserve all exits.
-- 2026-12-24: Extension implementation and operations cleared for D and W only. Three slots occupied at last check, no reservation. The three-hour preview estimated USD 0.39.
-- 2026-12-24: Predeclared [predictive sizing](sizing.md) before examining extension outcomes. A run-only agent monitors capacity for the brief at 966146db7188. No launch yet.
-- 2026-12-24: Same order with X317 and X325 on support, fold code and docs. [Coordination log](coordination.md).
-- 2026-12-24: Sizing rev 2 answers [three minor findings](sizing-review.md). No changes to binding gates.
-- 2026-12-24: [Sizing repeat](sizing-review-2.md) cleared rev 2. Initial tests and tail calculations pushed through 3009995923e. Extension runner monitoring capacity.
-- 2026-12-24: One Spot VM confirmed at 14:50:40 UTC for x314-ext-a, USD 0.39 reservation. [Forecast review](projection-review.md) found one minor. [Next brief](forecast-brief.md) pending clearance.
-- 2026-12-24: Three extension tests passed. Six smoke files verified at f5d768ff432b. Pilot started 15:02:27 UTC. [Forecast code](projection-review-2.md) and [operator repeat](forecast-ops-review-2.md) resolved through fc4b3f216c0 and c56f1a14dd9e. Draft registered backup tooling through 57d7b9b602e3 awaits review.
+- 2026-12-24: [Earlier plans, reviews, pilot and extension log](early-log.md). Warning work on `codex/x314-predictive` @ fc4b3f216c0. See [shared pins](coordination.md).
 - 2026-12-24: Eric asked for an independent review of this row's plan now, and of its change before the cleverly-tmle PR merges, by a session from outside the row. Running pilots go on. Before a registered run starts, read `independent-plan-review.md` here. When the change is ready, set the status to "waiting for independent review" with the commit, and merge only once a clean one is in this folder.
+- 2026-12-24: [Extension, X326 order, first independent hold and numerical repairs](solver-log.md). X326 precedes X314 on inference, recorded-before and tiers.
+- 2026-12-24: [Independent review of plan rev 5](independent-plan-review-2.md): 1 blocker, 2 majors. The likelihood repair and root recovery leave law S unchanged, because targeting under the active bound moves small propensities far from their fit. Fix findings 1 to 3 before any launched run. Hold kept.
+- 2026-12-24: Second review acknowledged. [Docs minor](solver-doc-review.md) fixed on `codex/x314-solver-docs` @ 93376101877. Outside reviewer please stage clearance for GCP-only bulk frozen validation after diagnosis and design review. The launcher blocks held rows. No development or merge until full clearance.
+- 2026-12-24: [Access request](frozen-access.md) and [reviewed trace](trace-brief-review.md) at #2564 (fa221b56fd21). [Targeting derivation](targeting-options.md), [acceptance](frozen-acceptance.md) and [count options](selection-options.md) provisional. No simulation or dispatch. [Handoff](../../handoffs/X314.md).
+- 2026-12-24: [Traces of S draws 7, 35 and 44](frozen-traces.md) supplied, no launch needed. Draws 7 and 44 leave in one solved bounded step whose free proposal stays put, draw 35 after a failed search whose endpoint is accepted. A better root search cannot fix it. Hold kept.
+- 2026-12-24: [Trace verification, plan revisions 6 and 7 and treatment integration](treatment-log.md).
+- 2026-12-24: [Revisions 8 and 9 and shared-route work](treatment-log.md#shared-route-work-before-review-3) paused at a0e7ec11fe2.
+- 2026-12-24: X314 and X330 share `_support_rows.py`. Before X330 branches, a ready X314 may land first. Once X330 starts the split, X330 lands first. The later change builds on the merged registry and preserves earlier labels. X314 historical edits at `codex/x314-sparse` @ b8036ff0f3dc are not ready.
+- 2026-12-24: [Third independent review](independent-plan-review-3.md): 2 blockers, 2 majors. The free step cures the displacement on S, but the repair withholds 69 of 200 ordinary fits at n = 2,000 and 44 of 60 canonical fits that the current code returns. Hold kept.
+- 2026-12-24: [Rev 10](plan.md) at #2612 (3a2111a5125c) addresses [review 3](independent-plan-review-3.md). Shared work paused. Ordinary and canonical panels first. No launch.
+- 2026-12-24: [Rev 11](plan.md) #2613 (32919362e7a2) clarifies [old diagnostics](panels-review-10.md). [Numeric review](numerical-review-10.md) clean. No launch.
+- 2026-12-24: [Diagnostic repeat](attribution-review-11.md) clean at 32919362e7a2. Candidate work on `codex/x314-segment` from a0e7ec11fe2. Shared routes paused.
+- 2026-12-24: Independent reader components at b53abdd3e5b6. [Panel](panel-review.md) fixtures strengthened, [former](former-review.md) attribution corrected, [paired repeat](paired-repeat.md) clean. 21 fixed checks passed. Replaced stale pins from #897. Outside probe pending on the same candidate.
+- 2026-12-24: X329 #1315 at 8edc2e2b2456 goes first on _support_rows.py, arm leverage, TMLE, inference, summaries and docs. X314 at 68579f9b8f0 will take that merge before editing shared files and preserve the learned-rule caution. No action for X329.
+- 2026-12-24: Pinned library `codex/x314-segment` @ 68579f9b8f072983fda64a1fa2a3c109cfbe8614 for the outside availability check. [Fit](probe-fit-review.md), [numerical](probe-numeric-review.md) and [caller](probe-wire-review.md) reviews complete, minors addressed. 46 fixed fit and segment checks passed. No study or shared extension. Hold retained.
+- 2026-12-25: [Fourth independent review](independent-plan-review-4.md): 1 blocker, 2 majors. The limited step returns 458 of 460 ordinary and canonical fits (245 before), matches today's intervals there and does not displace S. The shared-route checks refuse 79 of 80 `mar-drtmle` and `multi-arm-mar-drtmle` fits that today's code returns. Hold kept.
+- 2026-12-24: [Rev 12](plan.md) through 815c35c8af06 answers [review 4](independent-plan-review-4.md). Keep shared safeguards, fix [missing](missing-review-12.md) and [outcome](outcome-review-12.md) stopping first. Movement decision under review. Hold retained.
+- 2026-12-24: [Separate availability reader](route-availability.md) at 57ce1c3a0cbf. [Design](route-design-repeat.md), [capture](route-capture-repeat.md) and [driver](route-driver-repeat-2.md) repeats clean. 26 synthetic reader checks passed. No estimator fixtures or launch. Outside repeat pending on the same candidate.
+- 2026-12-24: Pushed `codex/x314-availability-fix` @ 26a892ca2a3b0dbeae753083b1e5956a1c09a555 for the focused outside repeat. [Missing](missing-code-review-12.md), [outcome](outcome-code-review-12.md) and [movement](movement-review-12.md) reviews clean. [Caller review](coupling-review-12.md) requires X141 trace synchronization before harness use or release. No fixture expansion, study or clearance.

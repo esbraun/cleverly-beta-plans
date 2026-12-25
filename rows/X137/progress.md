@@ -2,23 +2,19 @@
 
 ## Current state
 
-- State: every audit finding X137 owns is fixed and merged. X168-F5 (parts 1 #1026, 2a #1097,
-  2b + 2c #1130), X163-F9 serial (#1097), X165-F11 (part 3 #1140), X157-F6 and X164-F6 (part 4
-  #1143: a categorical policy node holds one design, arm designs are PlanRows over it; IPSI 8.96
-  to 7.17 designs at 100k x 100, SDR 3.4 designs at 1M; `part4/evidence-part4.md`).
-- Eric's line for IPSI and SDR (card 12-11 07:45Z, chosen 14:29Z): 8 designs plus fold-mechanism records
-  recommended and implemented; if Eric picks another option, reopen part 4 from
-  `part4/evidence-part4.md` ("What remains").
-- X164-F6's 1M clause: SDR at 1M x 100 is 11.2 GB above the data but 3.4 designs of a 415-column
-  history (one design 3.3 GB); X174's relay (12-10) found base LTMLE at 1M on one-hot 11.2 GB = 4.37
-  designs, likewise not a breach of the design line. X167-F1 (Deep LTMLE, X167 thread) supersedes
-  this row's Deep LTMLE part.
-- Branches: none open (cleverly-tmle part branches deleted on merge).
-- Running jobs: none. Open decisions: none (Eric chose "8 designs + fold records" for IPSI and SDR on 12-11 14:29Z, as #1143 implements).
-- Next step: paused (Eric 12-10, usage) until 0.2.11 ships. Later scope parts, not release work:
-  sequential baselines' guard and IPW scores, g-formula projections, panel ingestion loop, hazard
-  walk time in T. Then close the row with `tools/plans.py close-row` (move `audit-evidence-X157.md`,
-  `-X164.md`, `-X167.md` to the rows that cite them first).
+- State: plan phase done. `plan-remaining.md` rev 5 covers what is left: `GLM` by row blocks, the
+  baselines' curves, `from_long_panel`, memory guards, the hazard walk's score scale. Four plan
+  reviews; the last found no blocker or major (`plan-remaining-review-4.md`). The audit findings
+  are all merged (#1026, #1097, #1130, #1140, #1143).
+- Not statistical, so no early-challenge number. If a result moves past the plan's section 4
+  tolerances, that part stops and the row joins the trial.
+- Branches: none. Open PRs: none. Running jobs: none. Open decisions: none.
+- Eric's memory line for IPSI and SDR: 8 designs plus fold-mechanism records (12-11, #1143).
+- Next step: implementation on a new cleverly-tmle branch from main, in the order of plan section 7
+  (A, B, C, E, D1, D2). `remaining/glmpatch.py` and `remaining/walkproto.py` are working prototypes
+  of parts A, B and E; multinomial and `interactions > 1` fits have none. Check the X140 row for
+  open work in `collaborative.py`, `methods.py` and `_memory_guard.py` first.
+- At the close, move `audit-evidence-X157.md`, `-X164.md` and `-X167.md` to the rows that cite them.
 
 ## Log
 
@@ -45,3 +41,4 @@ One dated entry per step, newest last.
 - 2026-12-11: 2b + 2c merged (#1130, X168-F5 closed); part 3 merged (#1140, X165-F11 closed).
   Part 4 (X157-F6, X164-F6, coordinator 06:42Z): ladder on main and part 4, guard recheck (17 IPSI
   cells, predicted / peak 1.52 to 2.08), Opus review READY; merged as #1143. Row paused for 0.2.11.
+- 2026-12-24: remaining parts measured on 0.2.12, plan written and reviewed four times (rev 5).

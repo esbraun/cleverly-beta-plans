@@ -3,13 +3,17 @@
 ## Current state
 
 - State: two threads. "Build two-fold coverage study (X310)" reads the last two runs. "Prepare two-fold study registration [X310]" owns the library branch and the
-  registration ([registration-plan.md](registration-plan.md)). Open for Eric: a card in the second thread asks whether one split of two to four folds is refused for `TMLE`, `LTMLE`,
-  `SequentialDR` and `LongitudinalIPSI`.
-- cleverly-tmle branch `claude/x310-two-fold` at `6ca18fa2`, with main at `b10cc1be` merged (no PR: it waits for briefs 6 and 7). It holds the
-  declaration, driver, sizing and design test ([declaration.md](declaration.md)), and the merged
-  fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)). `claude/x310-run-2` pins the run commit `feec0717`: do not push to it.
+  registration ([registration-plan.md](registration-plan.md), section 9 for what is built).
+- Eric, 2026-12-24, on a card: one split of two to four folds is refused for `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`. It is on the library branch, with an error
+  that names five folds.
+- cleverly-tmle branch `claude/x310-two-fold` (no PR: it waits for briefs 6 and 7). It holds the declaration, driver, sizing and design test ([declaration.md](declaration.md)), the
+  fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)), the packaging command, the results section, the refusal and the registered `five-fold-cvtmle`.
+  `claude/x310-run-2` pins the run commit `feec0717`: do not push to it. Do not run briefs 6 or 7 from the library branch: it refuses their fits.
 - **`TMLE`'s standard error changed on main after the run commit** (PR #1257, X151-F18). Its estimates and every other estimator's fits reproduce bit for bit on the merged
-  tree. A paired refit measures what that does to the `TMLE` reading (registration plan, section 5).
+  tree. A paired refit measured what that does.
+  In `tmle:cs`, all 12,000 draws: the two-fold excess goes from a pass to 0.07, a defect; five folds still pass. In `tmle:ad`, 240 draws: the excess rises by 0.06 at two folds
+  and by 0.01 at five. The gates disagree, so the registration plan (section 5) asks for a
+  new declared run of `TMLE`: round 2, on new seeds.
 - `claude/x310-run-1` and its checkpoint branch hold the first launch, which stopped unread. Nothing in them is used.
 - Stage 1 is read: [readings/stage-1.md](readings/stage-1.md). Its rows are on plans `claude/x310-run-2-ckpt`; keep that branch
   until the study registers.
@@ -29,16 +33,17 @@
 For the PR, once the study is read:
 
 - Main is merged (28 conflicts). Merge it again before the PR, and refit a sample of stored draws of every cell: `two_fold_run.draw_rows` must return the stored rows.
-- `G42.clustered` went from ten to five folds in the merge, because `snmm-clustered-thin` ran five. A point for the implementation review: the modifier's Wald interval at
-  five folds with equal clusters is in no cited cell.
+- `G42.clustered` is at ten folds again, after the first implementation review: no cited cell holds its modifier interval at five folds with equal clusters.
+- Shared-test edits of the refusal: `tests/conftest.py`, `tests/tiers.py`, `tests/few-fold-modules.txt` (the fold-mechanics tests that keep two to four folds), and
+  `tests/studies/evidence/study_imports.py`.
 - Shared-test edits of the merge, besides those of `fold-axis-report.md`: fits raised to their study's fold count in `_capability_sweep_support.py`, `test_dose_response*.py`,
   `test_mediation_{refusals,result}.py`, `test_truncation_label.py`, `test_support_{reason_text,dispositions}.py`, `test_targeting_curves.py`, `test_fold_targeted_support.py`,
   `test_point_contrast_{support,arithmetic}.py`, `test_point_measured_targets.py`, `test_riesz_direct.py`; and `tests/docs_map.py`.
 - Register the study as [registration-plan.md](registration-plan.md) says.
-- Until the study extends the rows, a five-fold ATE reads experimental (T02 ran ten folds only), and so does every
-  cross-fitted `rank_exposures` run. The outcome "no K defect" for `TMLE` lifts both. If it does not come, run
-  T02 at five folds before the merge.
-- List the shared-test edits of `fold-axis-report.md` in the PR body.
+- `five-fold-cvtmle` is registered: `T02.binary` and `T02.continuous` cover five folds or more, and a five-fold `rank_exposures` run reads supported.
+- [pr-body.md](pr-body.md) is the draft body, with the docs waivers. List the shared-test edits of `fold-axis-report.md` in it.
+- The independent review of `4860e529` is answered (registration plan, section 9). Before the PR: briefs 6 and 7, round 2 of `TMLE`, the package, and the
+  roadmap item with the red readings.
 - `test_plotting_x106.py::test_a_refusal_dropped_from_the_check_is_caught` failed once for a subagent on the base
   commit. It passed in three later runs and was not reproduced.
 
@@ -73,3 +78,11 @@ One dated entry per step, newest last.
 - 2026-12-23: `TMLE` second look read; brief 5 written.
 - 2026-12-24: stage 2 and two repeated fits read; `sdr:ad` calibration diagnosed; briefs 6 and 7 written.
 - 2026-12-24: main merged into the library branch; label tests main added brought to their studies' fold counts; registration plan rev 1, reviewed, rev 2.
+- 2026-12-24: implementation review of the packaging and the page (13 findings, fixed). Eric chose the refusal; built, `five-fold-cvtmle` registered, both reviewed in a fresh
+  context (2 blockers and 5 majors in the refusal, none in the registration; fixed, registration plan, section 9).
+- 2026-12-24: the review fixes re-checked in a fresh context: two more cases of a check refused on a fit with very few clusters, fixed. Paired refit of `TMLE` read.
+- 2026-12-24: round 2 of `TMLE` declared at its present standard error, reviewed twice; brief 8 written.
+- 2026-12-24: round 2 merged into the library branch (`1f06b115`). At packing, round 2 gets its own artifact folder, gates and calibration blocks, beside round 1's
+  ([declaration](round-2/declaration.md) says what the page must say). Shared test fixtures that fitted two or three folds of a refused estimator moved to five.
+- 2026-12-24: twins tutorial run at five folds and its text updated. Every test module found that fits two to four folds of a refused estimator was run and fixed; the fast suite in full waits for CI on the PR. The 12 tests of the
+  committed two-fold package fail until the study is packed.

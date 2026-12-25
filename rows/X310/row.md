@@ -3,7 +3,7 @@ order: 294
 title: [Audit two-fold single-split coverage](scope.md)
 status: five folds pass for `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`, two folds do not; `BlipProjection` second look and the last repeated fits to run
 owner: thread "Build two-fold coverage study (X310)"
-next: Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.md`, about USD 15) and the laptop the repeated fits (`rows/X310/runner-brief-7.md`, `queue/85.md`); then the row thread reads both, registers the study and opens the library PR.
+next: four cloud runners draw stage 1 of `TMLE` round 2 (`rows/X310/runner-brief-8.md`); Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.md`) and the laptop the repeated fits (`rows/X310/runner-brief-7.md`, `queue/85.md`); then the row thread reads all three and the registration thread packs the study and opens the library PR.
 ---
 
 ## Log
@@ -23,3 +23,8 @@ next: Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.m
 - 2026-12-24: stage 2 read in full ([reading](readings/stage-2.md)); repeated two-fold fit read for `TMLE` and `LTMLE` ([reading](readings/repeat-tmle-ltmle.md)): not a clean repair.
 - 2026-12-24: registration phase opened in a second thread. Main merged into `claude/x310-two-fold`; [registration plan](registration-plan.md) reviewed. `TMLE`'s standard error changed on main after the run (PR #1257), so its reading is being checked against the new one.
 - 2026-12-24: plain `TMLE` at five folds declared as `five-fold-cvtmle` in a third thread, reviewed twice, run as is at `668ac528` ([declaration](five-fold/declaration.md), [brief](five-fold/runner-brief.md)). It decides whether the two T02 rows go to five folds.
+- 2026-12-24: `five-fold-cvtmle` read: all 33 gated rows pass, so both T02 rows go to five folds ([reading](five-fold/reading.md)). The registration thread takes the artifacts at `3d4d0e98` into the library branch.
+- 2026-12-24: Eric: refuse one split of two to four folds for `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`. Built with the registration of `five-fold-cvtmle` on `claude/x310-two-fold` and reviewed ([registration plan](registration-plan.md), section 9). The PR waits for briefs 6 and 7.
+- 2026-12-24: [independent review](independent-review.md) of `4860e529` [checked](independent-review-check.md): no blocker. Before the PR, settle findings 5 (what "at least the measured count" assumes, and `G66`) and 6 (the declared `TMLE` run with the present standard error), and fix 2, 4, 7 and 9.
+- 2026-12-24: Eric: the G66 rows keep support at more folds than their studies measured, in spite of the fold reversal in `blip:cs` ([plan](plan.md), section 5.2, amended). The review's other findings are answered ([registration plan](registration-plan.md), section 9). `TMLE` gets a second declared round at its present standard error.
+- 2026-12-24: `TMLE` runs again at its present standard error, on new seeds ([round 2](round-2/declaration.md), reviewed twice): the refit of the first draws moved a gate, and five folds with adaptive learners were never read at that standard error.

@@ -21,7 +21,7 @@ copy user credentials onto a VM or create a service account key. If access is mi
 the brief to the coordinator for an equipped runner. Keep public CI offline.
 
 - The shared monthly cap is USD 50 of real spend before credits. **Ask Eric before spending
-  over it.** Another Claude's request, or a study's approval, is not a yes to a higher cap. Billing alerts at 50%, 80%, 90% and
+  over it.** Another agent's request, or a study's approval, is not a yes to a higher cap. Billing alerts at 50%, 80%, 90% and
   100% cover all services in the study project. At USD 40 reported spend, a workflow requests
   stops for running VMs and blocks the launcher for that Pacific month. Stops can leave disks
   billed. Billing data lags, storage and transfers cost extra, and direct launches bypass the
@@ -101,12 +101,12 @@ plans checkout. In PowerShell, preview first. Add `--launch` only for an assigne
 run. Replace the example label, shard count, time and index with the brief's values.
 
 ```powershell
-python tools/study_vm.py row42-a --shards 4 --hours 10
-python tools/study_vm.py row42-a --shards 4 --hours 10 --launch
+python tools/study_vm.py x42-a --shards 4 --hours 10
+python tools/study_vm.py x42-a --shards 4 --hours 10 --launch
 $path = if ($env:TMLE_VM_SETTINGS) { $env:TMLE_VM_SETTINGS } else { "$HOME/.config/tmle-studies/settings.json" }
 $c = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
 $flags = @("--configuration=$($c.configuration)", "--project=$($c.project)")
-$vm = "study-row42-a-s1-of-4"
+$vm = "study-x42-a-s1-of-4"
 gcloud @flags storage cat "$($c.artifacts)/$vm/ready.txt"
 gcloud @flags compute ssh $vm --zone=$($c.zone) --tunnel-through-iap
 ```

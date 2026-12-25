@@ -1,0 +1,13 @@
+# X314 extension and solver log
+
+- 2026-12-24: At 42 minutes, 126 draws/min projected 101.6 minutes for fits, within reservation. Snapshot at 793fd557da60. [Provisional shard instructions](shard-brief.md) passed [repeat review](shard-ops-review-2.md) through f75e70700c4e. No dispatch.
+- 2026-12-24: X326 #1310 (`claude/project-thread-r5yci1` @ e9bc7c70f880) before X314 (`codex/x314-predictive` @ fc4b3f216c0) on inference.md, recorded-before.md and tests/tiers.py. X314 takes the earlier merge and preserves X326 entries.
+- 2026-12-24: [Independent review of plan rev 2](independent-plan-review.md) found a blocker: on law S the default propensity bound causes much of the shortfall. The running extension may finish and be read. On [hold](../../guide/process.md#holds) otherwise.
+- 2026-12-24: Hold acknowledged at 404f2aaeeedf. X314 owns diagnosis and fixes. The forecast on `codex/x314-predictive` @ fc4b3f216c0 is suspended. 8,410 extension draws on `codex/x314-extend-ckpt` @ 590d10f3f5d7.
+- 2026-12-24: Rev 3 responds to all six findings at 189005790790. Endpoint objective repair first. Keep warning identity on the same solver and disclose solver-induced movements separately. Waiting for outside review.
+- 2026-12-24: Rev 4 addresses the [early return and L findings](plan-review-3.md) at 0f799471d689. [Extension](extension-results.md) verified on `codex/x314-extend-ckpt` @ a153ba6c72fd, 12,808 files. VM and disk absent. Estimated USD 0.2398. Operator cleanup denied. Hold remains.
+- 2026-12-24: [Rev 4 internal repeat](plan-review-4.md) clean at a14e890b1a02. [Extension review](extension-results-review.md) rounding corrected. Separate solver work on `codex/x314-solver` from 2239d9229ed. Outside review pending. No launches.
+- 2026-12-24: Objective correction and regression tests on `codex/x314-solver` @ f2b4c9f53e7. [Two feasible-root issues](mechanism-review.md) need separate recovery and repeat review. Rev 5 at 468db967d19a pending clearance.
+- 2026-12-24: [Stopping repeat](outcome-review-2.md) clean on `codex/x314-solver` @ 1bb4914f9b2. [Recovery review](plan-review-5.md) minor answered in 14a7a207a971. Static root implementation in progress. No launches.
+- 2026-12-24: [Recovery repeat](recovery-review-4.md) on `codex/x314-solver` @ 7cc6d29ab1d confirms the interior plateau fix but finds reversed search under rounding. [Check brief](solver-checks.md) reviewed, must repin before use. No launches.
+- 2026-12-24: [Clean recovery repeat](recovery-review-5.md) on `codex/x314-solver` @ 613d6582743. Documentation on `codex/x314-solver-docs` @ 37d99ae85a8. [Linux checks](solver-checks.md) await outside plan clearance. [Probe](probe-design.md) and [warning](standing-crosswalk.md) maps provisional.

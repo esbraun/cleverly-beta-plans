@@ -1,11 +1,15 @@
 # X316 historical width smoke · PRIORITY: fix study
 
-**Draft only. No launch, reservation or study approval.** The row must freeze the
-final library pin and repeat the guards below after clean implementation and
-independent study-design reviews covering this exact smoke, driver and budget.
-The coordinator supplies the reviewed plans SHA, assigns a private operator
-and a separate Sol 6.2 medium run-only runner, and confirms the notebook is
-still pending. No one else starts these jobs. Eric's X316 GCP-only placement
+Use only with the coordinator's explicit assignment, after clean reviews,
+fresh preview, fleet check and verification of ownership and no hold on
+plans main. The launcher at 2a2711b903de now checks the live row as well.
+Use the assigned Sol 6.2 medium run-only operator. Attempts a and b
+never started. For the next assignment use label x316-width-smoke-c.
+Retain the private receipts and the original empty checkpoint worktree.
+Verify it is clean at 57f490bfa0a8 with no remote checkpoint and fast-forward
+it to the assigned plans main commit before the preflight. Stop on divergence.
+The G51 notebook is **not assigned** pending independent-plan-review.md
+finding 2. Skip its optional command. No one else starts these jobs. Eric's X316 GCP-only placement
 supersedes ordinary queue order. No local, hosted-session or CI fits, even tests.
 
 One Spot c3d-standard-8, two hours including one for setup, transfers and
@@ -57,7 +61,7 @@ git fetch origin refs/heads/main:refs/remotes/origin/main
 git merge-base --is-ancestor $pin origin/main
 if ((git rev-parse HEAD:rows/X316/width-design.md) -ne '4570240eb56af5ef3ed31c6c91d11fa508293b59') { throw 'Design changed' }
 if ((git status --porcelain) -or $pin -ne $env:X316_ASSIGNED_PLANS_SHA) { throw 'Plans pin' }
-if ((git rev-parse HEAD:tools/study_vm.py) -ne 'd5ef3a5d2e4d118f3723d4fc46775d70fb7b161e') { throw 'Launcher changed' }
+if ((git rev-parse HEAD:tools/study_vm.py) -ne '7baf4e4aa671c6d42967e4a0e637c6c6109a713d') { throw 'Launcher changed' }
 $branch = 'codex/x316-width-smoke-ckpt'
 $scratch = Join-Path ([IO.Path]::GetTempPath()) 'x316-width-smoke'
 $ck = Join-Path $scratch 'checkpoint'
@@ -83,7 +87,7 @@ $rel = 'rows/X316/width-smoke'
 $path = if ($env:TMLE_VM_SETTINGS) { $env:TMLE_VM_SETTINGS } else { "$HOME/.config/tmle-studies/settings.json" }
 $c = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
 $flags = @("--configuration=$($c.configuration)", "--project=$($c.project)")
-$label = 'x316-width-smoke-a'
+$label = 'x316-width-smoke-c'
 $vm = "study-$label-s1-of-1"
 $ssh = @("--zone=$($c.zone)", '--tunnel-through-iap')
 python tools/study_vm.py $label --hours 2
@@ -601,7 +605,7 @@ On verification or transport failure retain private copies and inspect logs,
 objects, running processes and disks. Secure any untransferred files before
 cleanup, without publishing unverified output. For preemption record lost time, last verified prefix and exact open step.
 Only on a new assignment after checking ledger, old VM and disk, use a fresh
-label x316-width-smoke-b, identical reviewed environment, operator checkpoint
+label x316-width-smoke-d, identical reviewed environment, operator checkpoint
 branch and pins. No fallback, automatic relaunch or re-use of an old label.
 After two preemptions return for replanning. Restore from the latest verified
 private snapshot or the matching checkpoint commit. On a replacement with

@@ -82,7 +82,7 @@ Invoke-Checked gcloud @flags compute ssh $vm "--zone=$zone" --tunnel-through-iap
 
 ## VM
 
-Use no GitHub credentials. Source ~/pins containing only the four public assignment variables before each command block. Use one worker and a clean locked environment. Run in stages.
+Use no GitHub credentials. Source ~/pins containing only the four public assignment variables before each command block. Use one worker and a clean locked environment. Include ~/checks in VM scratch. Require the synthetic Linux fixture to pass and report its exit. Run in stages.
 
 ```bash
 set -euo pipefail
@@ -94,6 +94,13 @@ git init -q inputs
 git -C inputs remote add origin https://github.com/esbraun/cleverly-beta-plans.git
 git -C inputs fetch -q --filter=blob:none --depth 1 origin "$PLANS" "$DATA"
 git -C inputs show "$PLANS:tools/wait_run.py" > wait_run.py
+# Independent synthetic Linux fixture in its own scratch. No study inputs.
+mkdir -p checks/rows/X314 checks/tools
+cp wait_run.py checks/tools/
+for f in shard.sh test_shard.sh; do
+    git -C inputs show "$PLANS:rows/X314/$f" > "checks/rows/X314/$f"
+done
+bash checks/rows/X314/test_shard.sh
 git -C inputs show "$DATA:rows/X314/extension-data/pilot/summary.json" > summary.json
 echo "$SHA  summary.json" | sha256sum -c -
 cd lib

@@ -1,5 +1,7 @@
 # X315 engineering notes for the gated extension
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 Planning only, against 19982e5de59. No new streams or implementation.
 [Precision rev 2](precision-extension.md) controls. Recheck against the
 actual qualification and clearance reports before proceeding.

@@ -1,5 +1,7 @@
 # X315 safety execution risks
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 Before pilot draws, 2026-12-24. Read with [the sizing declaration](safety-pilot.md).
 The risk allowance is a conditional design assumption. The pilot estimates workload,
 support and dispersion. Four hundred clean draws would give only a one-sided 99% upper

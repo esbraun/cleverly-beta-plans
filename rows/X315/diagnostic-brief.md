@@ -1,5 +1,7 @@
 # X315 paired diagnostic runner brief
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 Rev 2, 2026-12-24
 
 PRIORITY: fix study

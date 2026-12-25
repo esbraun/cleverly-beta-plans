@@ -12,7 +12,7 @@ order. [rules.md](rules.md) holds the standing rules; this page gives the detail
 | runner thread | runs one study brief and reports back to the row thread ([studies](studies.md)) |
 | local thread | on Eric's 16-core machine: runs the local Study queue, reads papers the cloud cannot reach (into `<row>-sources.md`, through a plans PR), publishes releases, and runs git steps the cloud is refused |
 
-These are roles, not tools. Where no coordinator exists, as for an agent outside the Claude project,
+These are roles, not tools. Where no coordinator exists, as for an agent that works alone,
 the session does the coordinator's part for its own row, and asks Eric for what only his machine can
 do (a blocked paper, an R run, a release tag).
 
@@ -28,7 +28,8 @@ do (a blocked paper, an R run, a release tag).
    A docs-only row (its status says `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
    plan and the plan review: the scope is the plan. A docs row that adds code or a study takes the
    full path.
-3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean.
+3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean. A row in
+   the early challenge trial also passes the [early challenge](early-challenge.md) before any library code is written.
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
    remediation**, repeated the same way. Reviews happen on the branch, not on a PR.
 5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
@@ -57,6 +58,9 @@ fixed. A repeat reads only the previous review, its remediation table and the di
 each fix and what the fixes touched, and does not re-review unchanged work. A fix that changed the
 theory, the scope, a study or a statistical claim gets that repeat whatever the severity of its
 finding. It runs in a fresh context, never the one that did the remediation.
+
+A row in the [early challenge](early-challenge.md) trial follows the review counts there for its plan and
+implementation reviews only. Study design and statistical-claims reviews keep the rule above.
 
 ### Phase threads
 
@@ -143,7 +147,7 @@ Each fact about a row has one file, so PRs on different rows never edit the same
 
 | file | holds |
 | --- | --- |
-| `rows/<ID>/row.md` | `title`, `status`, `owner` (`none` when free), `next`, and a `## Log` |
+| `rows/<ID>/row.md` | `title`, `status`, `owner` (`none` when free), `next`, `hold` when the row is [on hold](#holds), and a `## Log` |
 | `handoffs/batches/<letter>.md` | a batch's rows, shared files, owner and status |
 | `queue/<n>.md` | a local Study queue item; a new one takes the number `tracker.py` prints |
 | `archive/closed/<date>-<ID>.md` | a closed row, written by `close-row` |
@@ -170,7 +174,7 @@ This repo is the shared memory of every agent. A fact another session needs is w
 | a limit or trap of a machine or tool | [environment.md](environment.md) |
 | how the library behaves or is tested | cleverly-tmle's docs |
 
-An agent's private memory (a Claude project's memory, a tool's notes) holds only what concerns
+An agent's private memory (a project's memory, a tool's notes) holds only what concerns
 running that tool and means nothing to another agent, such as thread ids. It never holds a rule,
 a decision, a finding or a row's state. Do not record what git history, a closed row's archive or
 a linked file already says.
@@ -205,6 +209,25 @@ The coordinator sends each finding to the thread that owns the row, or fixes it 
 none does. A finding that is not drift is fixed in the script, with a test, not waived in the row.
 The plans session hooks also stop a turn that ends with plans changes uncommitted or unpushed,
 but only in sessions opened in the plans repo.
+
+## Holds
+
+Agents see each other only through this repo, so a stop travels in the row's file, never in a message that Eric has to
+carry.
+
+- **Set.** A review with a blocker, or Eric, adds `hold: <what must wait, and the file that says why>` to the row's `row.md`,
+  with a log line, in the plans PR that lands the review. This applies to a row that someone else owns too.
+- **Obey.** Fetch and read `row.md` on `main` at the start of each step, and right before every launch, results PR and merge.
+  While `hold:` is there, launch no run and merge no cleverly-tmle PR of the row. A run already going may finish.
+  `tools/study_vm.py` and `close-row` refuse a held row, and the `row-hold` check in cleverly-tmle
+  fails its pull request. That check needs the row ID in the title, the branch or a `Row:` line of the body. Label a VM run with its row ID first (`x315-...`), or the launcher
+  cannot check it.
+- **Answer.** The owner fixes the findings, records the answers in the row's folder, and sets the status to "waiting for independent review"
+  with the commit. The hold stays.
+- **Clear.** The reviewer, a fresh session that repeats the review, or the session that [checks its findings](early-challenge.md)
+  deletes the `hold:` line when no blocker is left.
+
+A review with no blocker sets no hold. It adds a log line that says which findings must be fixed before which step.
 
 ## Working habits
 

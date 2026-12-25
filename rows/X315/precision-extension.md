@@ -1,5 +1,7 @@
 # X315 independent precision extension for changed fits
 
+**Historical only.** Superseded by [plan rev 4](plan.md). No run authority.
+
 Rev 2, 2026-12-24
 
 **Hold acceptance.** One independent sizing and diagnosis exercise. No

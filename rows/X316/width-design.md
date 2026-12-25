@@ -1,8 +1,9 @@
 # X316 G14 historical width census and separate serial smoke
 
-Declared for pre-queue review, 2026-12-24. Neither phase is cleared to run.
-Apply [width plan](width-plan.md) §§2–5, 7–9 at plans
-`ca69a76d4ad5681322571d97e14cbc89b75dc10c`, [studies](../../guide/studies.md)
+Rev 2, 2026-12-24
+
+Proposed recovery only. The census remains stopped. Apply
+[width plan](width-plan.md) rev 4 §§2–5, 7–9, [studies](../../guide/studies.md)
 and [step 7](../../guide/step-prompts.md#7-pre-queue-study-design-review).
 Read the [columns](columns-review2.md), [reduction](recount-review2.md)
 and [replay](replay-review.md) reviews with this declaration. The
@@ -104,10 +105,10 @@ horizon 3 through visit 3, up to 12 ratios.
   With 8×2^(t−1) possible histories, rank less intercept is 7,15,31.
   Base must report 7,15,23. Two L columns distinguish four histories
   per W, unlike two indicators of one three-valued A.
-* P._compare permits only truth, estimate and SE differences ≤1e−9 ×
-  max(1, absolute reference) against committed rows and across sides.
-  Require exact field set, IDs, role, counts and both binary confidence
-  decisions (owner alpha .05). P._pair additionally requires exact
+* Allow only truth, estimate and SE differences ≤1e−9 × max(1, absolute
+  reference) against committed rows on each side and across sides as
+  in P._compare. Require exact field set, IDs, role, counts and all
+  other metadata. Check both bits below. P._pair additionally requires exact
   input, risk, training, weight, target, initial and targeted array
   digests, support key, warnings including fit counts, node records
   and aligned ratio records except columns, excess and past.
@@ -121,6 +122,43 @@ horizon 3 through visit 3, up to 12 ratios.
   experimental reasons even when width clears. Document every changed
   view. A numerical or unexplained difference stops for investigation
   and rerun classification before making any claim.
+
+## Confidence checks
+
+Apply both checks at alpha .05 to every block, including smoke, on
+first read, resume, merge and each verification. Require binary flags,
+finite numbers, positive SE and ordered finite limits. Retain P._evidence
+and the unchanged archive verdict. Never alter a row to pass a comparison.
+
+1. **Publication.** At library `35c27d86c80`, src/cleverly/inference/delta.py:
+   217–278 and S/evidence/properties.py:320–359 give the identity Wald rule.
+   For estimate d and SE s compute q = stats.norm.ppf(1.0 − .05/2.0),
+   [d − q×s, d + q×s] and p = 2.0 × stats.norm.sf(abs((d − 0.0)/s)).
+   Coverage includes both endpoints at the row truth. Rejection requires
+   p < .05 against zero. Require the archived pair of bits exactly, first
+   using archived values and again using each current row's own values.
+   No rounding, tolerance on decisions or allowance for a boundary crossing.
+2. **Current.** Bind each side's scored row to the named report and
+   repeat numbers (exact psi, plugin SE, alpha and matching limits).
+   Independently compute covered as L ≤ truth ≤ U and rejected as
+   U < 0 or L > 0 from those saved plugin limits. Require exact equality
+   to the owner's two flags, which use inclusive coverage and strict
+   plugin p < .05. This checks consistency with interval inversion.
+   A tie, numerical inversion or fallback that causes disagreement stops
+   for review. Never infer an exact p-value or actual scale from endpoints.
+   Require P._pair unchanged, including exact current flags and numbers.
+
+Write a deterministic ledger for all 1,600 IDs plus distinct smoke
+witnesses. Include block hashes, inputs to each calculation, Wald
+limits, p and bits, current limits and bits, and signed changes in
+each decision. For every change identify the endpoint crossing truth
+or zero and its direction, checking the crossing on the same side's
+numbers. Tabulate both directions and joint transitions once per census
+ID. Require review of every change against the [documented interval
+change](rejection-diagnosis.md). Mark actual scale and current p unavailable.
+The bounded contrast is eligible for correlated MOVER under the cited
+conditions. The Wald/Wald support key alone cannot establish the branch.
+Any unexplained transition blocks acceptance. No new calibration verdict.
 
 ## Fixed gates, controls and disposition
 
@@ -228,40 +266,71 @@ witnesses, not a report of execution or permission to run fits.
   verification of an adverse report. Retain U/test_design_width_studies.py
   and U/test_measured_target_inventory.py as cross-checks.
 
-## Two distinct launch decisions
+* Add verifier controls for ID 44 (archive 1/1, base 1/0), both
+  directions for each bit, truth and zero at endpoints, p = .05,
+  one-bit corruption in each source, nonfinite values, near-tolerance
+  shifts flipping a decision, mismatched pairs and wrong targets.
+  Reject stale context, changed inherited bytes even if rehashed,
+  gaps, losses, side swaps and ledger or report drift. Interrupted
+  and uninterrupted synthetic fixtures must agree through verification
+  including an adverse result.
 
-Use the separate mechanical brief after clean review, GCP Spot only
-through tools/study_vm.py, clean pushed trees including canonical
-Parquet on both, locked identical environments and five P.THREADS
-limits of one. Use isolated Python with absolute head driver from each
-side, external empty output on one hard-link capable filesystem, logs
-outside. Freeze `--shards 6` from smoke onward.
+## Recovery and verification
 
-1. Smoke only, serial `smoke --index 1` per side, original IDs 0 and 1,
-   four owner calls. Require both complete immutable parts and successful
-   owner checks. Preserve both. P._run validates their provenance, original
-   rows and paired equality before any shard fit. No merge or census
-   reduction from smoke. Read timing, memory, storage, checkpoint,
-   transfer and setup measurements before a separate full brief.
-2. Only after a new go decision, `shard --index j`, j=1…6 per side.
-   Assign 1+(i mod 6), four parts of 267 and two of 266 per side.
-   Each worker runs serially, budget six concurrent indices with the
-   two sides in sequence. Resume only a verified prefix. Require
-   12 full parts plus both smoke parts with identical declaration,
-   driver, environment and evidence. Merge once on head by original
-   index, checking independent smoke equality for each side, all pairs
-   and ordered hashes. C.main verifies the merge twice, checks ordered
-   view coverage and identical projections, creates one exclusive report,
-   then require byte-identical `--verify` with the same disposition.
-   An adverse exit after writing is evidence to preserve.
+Use a separate verifier V in a third clean pushed checkout. Pin its
+commit and SHA256, reviewed plans revision and input manifests in the
+new brief. Load P by absolute path from original head, SHA256
+`68d522b835a566acee35e4e4f0f0d823130490624ae91f01fe3755f03fb358d2`.
+Keep P._declaration schema 1 and P._checkpoint, _capture and _write
+unchanged for every new record. Run from the selected owner tree with
+all P._run checkout, isolation, module-origin, payload, evidence,
+environment and launcher checks. Verify all pins before and after.
+No runtime overrides or exception bypass.
 
-Illustrative 5 CPU seconds per call gives 20 seconds smoke compute,
-3,200 census calls × 5 / 3,600 = 4.444… core-hours. Six workers need
-at least 2×267×5 = 2,670 seconds for the longest index at that rate.
-Allow one additional core-hour for joins and checks. If serial, budget
-.742 + 1 + 1 setup/upload = 2.742 VM-hours, round to three. With two
-hours each for smoke and recovery, seven hours at USD .13 = USD .91.
-This conservative allowance supersedes the fully parallel illustration
-in the width plan. No reservation. Replace with measured costs including
-queue and push time before the census. Recheck billing, stop signals,
-Pacific-month USD 50 ledger, three-VM and 1–12 hour limits each wave.
+V implements a versioned reader following P._block:601–608 with the
+two checks above for the archive comparison. Use it throughout V's
+worker, smoke validation, merge and verified reader. Preserve every
+other P._run and P._merge invariant. Use head C.audit and C._compare_views
+unchanged through V's equivalent of C.main:533ff with V's verified
+reader. The old CLI entry points still enforce the old comparison.
+
+Keep immutable verification metadata outside P's exact part root.
+Bind V, P, both owners, evidence, environment, declaration, six-shard
+layout and these plans trees by full commit, paths and byte SHA256s
+in a versioned context before continuation.
+
+* `6719a962452d970e8d21dc0560bb7333ca057476`, rows/X316/width-smoke,
+  both headers and four serial captures. Preserve [acceptance](smoke-evidence-review.md).
+* `ffb443b058e9b34aa53018e64df35f911d4092a5`, rows/X316/width-census,
+  six base headers and 79 captures including shard 3 ID 44. Preserve
+  the failed postcheck and logs. No head shard existed at this checkpoint.
+
+Restore exact bytes into clean external storage on one hard-link capable
+filesystem. Check all inherited files, smoke pairs and prefixes before
+any fit. Push context and verified inventory. At each checkpoint push
+an immutable receipt binding context, prior receipt, headers and ordered
+file hashes. On restart restore the latest verified snapshot, reconcile
+surviving suffixes without overwrites, reverify all prefixes and receipt
+recovered blocks before advancing. Stop on conflict, missing committed
+bytes, unexpected files, bad keys, loss or failed verification.
+
+Continue each base prefix at its first missing ID (1,521 calls total).
+After base verifies run 1,600 head calls. Assign 1+(i mod 6), four
+parts of 267 and two of 266 per side, serial within index, up to six
+concurrent indices. Validate each block immediately after publication.
+No repeat of smoke or completed captures. Merge once from head with
+12 complete parts plus both smoke parts, exact smoke/census equality
+per side, ordered hashes, all pairs and original projections. Bind final
+receipt, context, merge, ledger and report hashes together. Verify from
+source bytes twice per report pass as in C.main including ordered view
+coverage. Require exclusive output and byte-identical fresh verification
+with the same disposition even on an adverse exit. After interruption
+verify existing outputs from scratch and exclusively add missing ones.
+
+Require clean plan, implementation, independent study-design and
+operations reviews and a new brief and assignment before continuation.
+GCP Spot only via tools/study_vm.py, isolated Python, locked matching
+environments and five one-thread caps. Rebudget from [smoke](smoke-readout.md)
+and census measurements including verification, transfers and recovery.
+Recheck billing, stop signals, Pacific-month USD 50 ledger, three-VM
+and 1–12 hour limits. No reservation.

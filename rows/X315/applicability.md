@@ -52,3 +52,19 @@ Do not merge an unlanded branch. Repeat on the actual merge.
 These are prospective integration checks. Do not substitute new source
 into a measurement, release extension or acceptance, or infer safety
 from the archived input comparison.
+
+## X326 Part A
+
+Static inspection at e9bc7c70f880 after agreeing order in #2526.
+The changed intervals apply to reported range_logit estimates in
+omitted_variable.py:3773–3786,3987–4050 and _limits.py:65–150.
+The six plug-in targets are contrasts with continuous outcome
+(omitted_variable_bound_plugin.py:134–143,1123–1158). X26 now uses
+ovb_limit_coverage.py:326–374 end_interval, which retains the old
+interval_reference calculation for those contrasts. Preserve the
+signed curves and leverage-adjusted SE, parity at 1e−12, coverage
+multiplier 1.959964 and the plug-in 99% SE/SD and coverage bands.
+The advisory options.py:68–73,207–230 streams also use continuous
+contrasts. The bounded means changed by X326 are outside the guard
+per impact-runtime.md. Verify again on the actual integrated rerun
+head before evidence. No inference from the static trace alone.

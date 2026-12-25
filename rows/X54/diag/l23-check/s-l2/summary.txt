@@ -1,0 +1,44 @@
+sample of
+  1379
+  keys:
+  k3_l2_censored_end__unequal40__j11
+  k2_l2_none_end__unequal40__j5
+  k1_l3_censored_end__equal40__j13
+  k2_l3_none_end__equal40__j8
+  k1_l2_censored_end__equal40__j5
+  k1_lc_none_end__equal40__j17
+  k2_l3_censored_end__unequal40_step__j19
+  k3_l2_censored_end__unequal40__j5
+  k1_l3_censored_end__unequal40__j5
+  k3_l2_censored_survival__equal40__j5
+  k2_lc_censored_end__equal40__j39
+  k3_l3_none_competing__equal40__j18
+not finished in the run: none
+done k3_l2_censored_end__unequal40__j11
+done k2_l2_none_end__unequal40__j5
+done k1_l3_censored_end__equal40__j13
+done k2_l3_none_end__equal40__j8
+done k1_l2_censored_end__equal40__j5
+done k1_lc_none_end__equal40__j17
+done k2_l3_censored_end__unequal40_step__j19
+done k3_l2_censored_end__unequal40__j5
+done k1_l3_censored_end__unequal40__j5
+done k3_l2_censored_survival__equal40__j5
+done k2_lc_censored_end__equal40__j39
+done k3_l3_none_competing__equal40__j18
+fitted nothing in the run: k3_l2_censored_survival__equal40__j5
+1101 readings; 0 lost counts differ
+0 decisions differ
+G1_point: largest relative difference 0.00e+00
+G1_pass_bound: largest relative difference 1.50e-15
+G2-_point: largest relative difference 1.12e-14
+G2+_point: largest relative difference 1.12e-14
+G2-_pass_bound: largest relative difference 3.80e-15
+G2+_pass_bound: largest relative difference 7.70e-15
+C2_point: largest relative difference 6.79e-16
+C2_pass_bound: largest relative difference 2.14e-15
+C1_point: largest relative difference 9.97e-16
+C1_pass_bound: largest relative difference 1.58e-15
+se_kurtosis: largest relative difference 1.37e-15
+lost_fail_bound: largest relative difference 3.39e-17
+lost_pass_bound: largest relative difference 1.95e-14
