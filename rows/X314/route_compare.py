@@ -13,7 +13,11 @@ from route_capture import BANDS, KINDS, TARGETS
 
 _ROLES = ("R", "D", "C")
 _HASHES = ("input_hash", "truth_hash", "config_hash", "fold_hash", "prediction_hash")
-_QUALIFICATIONS = ("status", "supplies_inference", "support", "band_support")
+_QUALIFICATIONS = ("status", "supplies_inference", "support", "band_support",
+                   "band_member", "band_omission")
+_EXCLUSIONS = ("node", "withheld")
+_FAMILY = ("constant_arm", "too_few_members", "fit_inference", "t_reference",
+           "known_regime", "out_of_range", "jackknife")
 
 
 def _require(condition, field):
@@ -49,12 +53,19 @@ def _check_target(row):
     for field in ("status", "support"):
         _require(_text(row[field]), field)
     _require(row["band_support"] is None or _text(row["band_support"]), "band_support")
+    _require(type(row["band_member"]) is bool, "band_member")
+    _require(row["band_omission"] in (None, "disabled", "unexplained", *_EXCLUSIONS, *_FAMILY),
+             "band_omission")
     _require(type(row["supplies_inference"]) is bool, "supplies_inference")
 
 
 def validate(record, kind, i):
     """Check the wire format. Missing requested outputs are data, never retry cues."""
-    _fields(record, ("sc", "i", *_HASHES, "warnings", "error", "targets", "exits", "scores"))
+    _fields(record, ("sc", "i", *_HASHES, "warnings", "error", "targets", "exits", "scores",
+                     "band_names"))
+    names = record["band_names"]
+    _require(type(names) is list and all(map(_text, names)) and names == sorted(set(names)),
+             "band_names")
     _require(kind in KINDS and record["sc"] == kind, "sc")
     _require(type(record["i"]) is int and record["i"] == i and 0 <= i < 40, "i")
     error = record["error"]
@@ -78,7 +89,7 @@ def validate(record, kind, i):
         for field in ("scale", "score"):
             value = error[field]
             _require(_numeric(value) or (type(value) is list and all(map(_numeric, value))), field)
-        _require(not targets and not record["exits"] and not record["scores"], "refusal")
+        _require(not targets and not names and not record["exits"] and not record["scores"], "refusal")
         return
     for row in targets.values():
         _check_target(row)
@@ -144,23 +155,46 @@ def _counts(kind, keys, before, after=None):
     return dict(fit=fit, targets=targets, union=_keys(union))
 
 
+def _band_defect(kind, names, name, row):
+    present = name in names
+    if present != (row["band"] is not None) or present != (row["band_support"] is not None):
+        return True
+    reason = row["band_omission"]
+    if kind not in BANDS:
+        return present or reason != "disabled"
+    if present:
+        return not row["band_member"] or reason is not None or not _available(row, "band")
+    if not row["band_member"]:
+        return reason not in _EXCLUSIONS
+    return bool(names) or reason not in _FAMILY
+
+
 def _role(kind, rows, expected):
     anomalies = {}
+    omissions = {}
     for i, rec in rows.items():
         if rec["error"] is not None:
             continue
         returned = rec["targets"]
         missing = sorted(set(TARGETS[kind]) - returned.keys())
         extra = sorted(returned.keys() - set(TARGETS[kind]))
-        bands = sorted(name for name, row in returned.items() if
-                       (row["band"] is not None and kind not in BANDS) or
-                       ((row["band"] is None) != (row["band_support"] is None)))
+        names = set(rec["band_names"])
+        bands = names - returned.keys()
+        bands.update(name for name, row in returned.items() if _band_defect(kind, names, name, row))
+        if len(names) == 1:
+            bands.update(names)
         if missing or extra or bands:
-            anomalies[i] = dict(missing=missing, extra=extra, unexpected_band_metadata=bands)
+            anomalies[i] = dict(missing=missing, extra=extra, unexpected_band_metadata=sorted(bands))
+        if kind in BANDS:
+            absent = {name: row["band_omission"] for name, row in returned.items()
+                      if row["band"] is None}
+            if absent:
+                omissions[i] = absent
     return dict(
         missing_keys=_keys(expected - rows.keys()),
         unavailable=_counts(kind, rows, rows),
         target_discrepancies=anomalies,
+        band_omissions=omissions,
         refusals={i: r["error"] for i, r in rows.items() if r["error"] is not None},
         warnings={i: r["warnings"] for i, r in rows.items() if r["warnings"]},
         exits={i: r["exits"] for i, r in rows.items()},
@@ -180,7 +214,7 @@ def _pair(kind, before, after):
     changes = {}
     for i in sorted(paired):
         x, y = before[i], after[i]
-        diff = [field for field in ("error", "warnings", "exits", "scores")
+        diff = [field for field in ("error", "warnings", "exits", "scores", "band_names")
                 if x[field] != y[field]]
         values = {}
         qualifications = {}

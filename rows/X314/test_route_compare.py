@@ -10,11 +10,13 @@ def record(kind, i):
     def output():
         return dict(psi=.4, se=.05, ci=[.3, .5], status="ok", supplies_inference=True,
                     support="supported", band=[.25, .55] if kind in BANDS else None,
+                    band_member=True, band_omission=None if kind in BANDS else "disabled",
                     band_support="supported" if kind in BANDS else None)
 
     return dict(
         sc=kind, i=i, input_hash=f"{i:064x}", truth_hash="1"*64, fold_hash="2"*64,
         prediction_hash="3"*64, config_hash="4"*64, error=None, warnings=[],
+        band_names=sorted(TARGETS[kind]) if kind in BANDS else [],
         targets={name: output() for name in TARGETS[kind]},
         exits=[dict(name="A", exit="tolerance", conv=True)],
         scores=[dict(name="A", kind="fluctuation", score=.0, threshold=1e-6, failure=False)],
@@ -22,7 +24,7 @@ def record(kind, i):
 
 
 def refuse(row):
-    row.update(targets={}, exits=[], scores=[], error=dict(
+    row.update(targets={}, band_names=[], exits=[], scores=[], error=dict(
         category="CleverlyError", message_hash="b"*64, reason="solver",
         step="closing", component="outcome", equation="10", scale=.01, score=.02,
     ))
@@ -68,6 +70,7 @@ class RouteComparison(unittest.TestCase):
         summary = compare(data)
         json.dumps(summary, sort_keys=True, allow_nan=False)
         self.assertTrue(summary["complete"])
+        self.assertFalse(summary["shape_defects"])
         self.assertFalse(summary["requires_review"])
         for route in summary["routes"].values():
             self.assertEqual(route["verified_triples"]["keys"], list(range(40)))
@@ -156,22 +159,45 @@ class RouteComparison(unittest.TestCase):
             self.assertEqual(losses["targets"]["ey1"][field]["keys"], [0])
 
     def test_identity_band_loss_and_gain_under_unchanged_marginal_withholding(self):
-        kind = "ord_Q_only"
+        kind = "multimar"
         for role in "RDC":
             for i in (0, 1):
-                target = self.row(role, kind, i)["targets"]["ey1"]
+                target = self.row(role, kind, i)["targets"]["ey[mid]"]
                 target.update(status="out_of_range_plugin", supplies_inference=False,
                               psi=1.02, se=None, ci=None, band=[.9, 1.1])
                 if (role == "C") == (i == 0):
-                    target.update(band=None, band_support=None)
+                    self.row(role, kind, i)["band_names"].remove("ey[mid]")
+                    target.update(band=None, band_support=None, band_member=False,
+                                  band_omission="node")
+        self.assertFalse(compare(self.data, draws=2)["shape_defects"])
         route = self.read(kind)
         for pair in ("D_to_C", "R_to_C"):
             for direction, key in (("losses", 0), ("gains", 1)):
                 totals = route["pairs"][pair][direction]
                 self.assertEqual(totals["union"]["keys"], [key])
-                self.assertEqual(totals["targets"]["ey1"]["band"]["keys"], [key])
+                self.assertEqual(totals["targets"]["ey[mid]"]["band"]["keys"], [key])
                 for field in ("supplies_inference", "se", "ci"):
-                    self.assertEqual(totals["targets"]["ey1"][field]["count"], 0)
+                    self.assertEqual(totals["targets"]["ey[mid]"][field]["count"], 0)
+
+    def test_automatic_band_omission_requires_a_reason_even_if_unchanged(self):
+        for role in "RDC":
+            rec = self.row(role, "ord_Q_only")
+            rec["band_names"] = []
+            for target in rec["targets"].values():
+                target.update(band=None, band_support=None, band_omission="constant_arm")
+        result = compare(self.data, draws=2)
+        self.assertFalse(result["shape_defects"])
+        self.assertTrue(result["requires_review"])
+        for role in "RDC":
+            self.row(role, "ord_Q_only")["targets"]["ate"]["band_omission"] = "unexplained"
+        result = compare(self.data, draws=2)
+        self.assertTrue(result["shape_defects"])
+        roles = result["routes"]["ord_Q_only"]["roles"]
+        self.assertEqual(roles["C"]["band_omissions"][0]["ate"], "unexplained")
+
+    def test_unexpected_band_member_is_a_shape_defect(self):
+        self.row("C", "multimar")["band_names"].append("unexpected")
+        self.assertTrue(compare(self.data, draws=2)["shape_defects"])
 
     def test_identical_missing_contrast_is_a_shape_defect(self):
         for role in "RDC":
