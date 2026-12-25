@@ -242,7 +242,7 @@ Scripts, tables and how to rerun them: [evidence/census](evidence/census/). One 
 | the same | arm 2 against arm 0, t=3 | .952 (1,600) | .954 (173) | .905 (42) | .953 (1,558) |
 | the same | arm 2, t=3 | .951 (1,600) | .962 (133) | .912 (34) | .952 (1,566) |
 | the same | arm 0, t=3 | .957 (1,600) | .976 (42) | 1.000 (8) | .957 (1,592) |
-| `longitudinal-repeated-crossfit`, `law_s` | LAWS | | | | |
+| `longitudinal-repeated-crossfit`, `law_s` | running | | | | |
 
 The ratio withholds 1% to 3% of the draws, and those cover less than the rest in five of the six rows. So the loss of a few intervals in gated cells is the rule at work and not a fault of it. The gates of these cells read coverage over all draws, which does not move.
 
