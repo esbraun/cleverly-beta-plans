@@ -1,0 +1,163 @@
+diff -ru a/src/cleverly/inference/_joint_reference.py b/src/cleverly/inference/_joint_reference.py
+--- a/src/cleverly/inference/_joint_reference.py
++++ b/src/cleverly/inference/_joint_reference.py
+@@ -186,9 +186,8 @@
+     """
+     units = design.units
+     total = units.total()
+-    scale = np.sqrt(np.clip(np.diag(total), 0.0, None))
+-    held = scale > 0.0
+-    scale = np.where(held, scale, 1.0)
++    spreads = np.sqrt(np.clip(np.diag(total), 0.0, None))
++    scale = np.where(spreads > 0.0, spreads, 1.0)
+     values, vectors = np.linalg.eigh(total / np.outer(scale, scale))
+     # A fitted direction without variance moves nothing, and the tested terms may not need it.
+     kept = values > _SINGULAR * values[-1]
+@@ -198,8 +197,8 @@
+     spread = np.sqrt(np.sum(back**2, axis=1))
+     # Against the variance the term would have if its coefficients were uncorrelated: a term
+     # whose variance cancels leaves rounding error.
+-    apart = np.sqrt(np.sum((coefficients * scale) ** 2, axis=1))
+-    if not np.all(spread > np.sqrt(_SINGULAR) * apart):
++    apart = np.sqrt(np.sum((coefficients * spreads) ** 2, axis=1))
++    if not np.all((apart > 0.0) & (spread > np.sqrt(_SINGULAR) * apart)):
+         raise np.linalg.LinAlgError("a tested term has no working variance")
+     back = back / spread[:, None]
+     shared = back @ back.T
+diff -ru a/src/cleverly/inference/_projection_leverage.py b/src/cleverly/inference/_projection_leverage.py
+--- a/src/cleverly/inference/_projection_leverage.py
++++ b/src/cleverly/inference/_projection_leverage.py
+@@ -1330,7 +1330,11 @@
+ 
+ 
+ def constant_cells(
+-    design: FloatArray, weights: FloatArray, observed: BoolArray, values: FloatArray
++    design: FloatArray,
++    weights: FloatArray,
++    observed: BoolArray,
++    values: FloatArray,
++    limits: tuple[float, ...] = (),
+ ) -> tuple[tuple[FloatArray, FloatArray], ...]:
+     r"""What a combination of a working model's coefficients reads from silent cells alone.
+ 
+@@ -1376,9 +1380,9 @@
+     # a part that shows none ends the search.
+     if rows.size > _SCREEN_ROWS:
+         part = rows[np.linspace(0, rows.size - 1, _SCREEN_ROWS).astype(int)]
+-        if not _silent_directions(design, weights, observed, values, part):
++        if not _silent_directions(design, weights, observed, values, part, limits):
+             return ()
+-    return _silent_directions(design, weights, observed, values, rows)
++    return _silent_directions(design, weights, observed, values, rows, limits)
+ 
+ 
+ def _silent_directions(
+@@ -1387,6 +1391,7 @@
+     observed: BoolArray,
+     values: FloatArray,
+     rows: IntArray,
++    limits: tuple[float, ...] = (),
+ ) -> tuple[tuple[FloatArray, FloatArray], ...]:
+     """:func:`constant_cells` on the rows ``rows`` alone."""
+     cells, low, high = _distinct_cells(design, weights, observed, values, rows)
+@@ -1402,6 +1407,10 @@
+     if known.size <= 2:
+         sign = np.where(low == known[-1], 1.0, -1.0) if known.size else low
+         alone |= _separated(cells, silent, seen & ~silent, sign)
++    elif limits:
++        # A mean at an end of the link's range is reached only without bound.
++        ends = silent & np.isin(low, limits)
++        alone |= _separated(cells, ends, seen & ~ends, np.where(low > 0.0, 1.0, -1.0))
+     null = _null_space(cells[seen & ~alone])
+     if not null.shape[1]:
+         return ()
+@@ -1535,11 +1544,14 @@
+     if direction is None:
+         return None, np.zeros(moved.shape[0])
+     behind = moved @ direction <= _MOVED
+-    if behind.any() and not behind.all():
+-        second = _farthest(moved, behind.astype(float))
+-        if second is None:
++    while behind.any() and not behind.all():
++        further = _farthest(moved, behind.astype(float))
++        if further is None:
+             return None, np.zeros(moved.shape[0])
+-        direction = direction + second
++        if not np.any(moved[behind] @ further > _MOVED):
++            break
++        direction = direction + further
++        behind = moved @ direction <= _MOVED
+     return direction, np.clip(moved @ direction, 0.0, 1.0)
+ 
+ 
+@@ -1553,7 +1565,7 @@
+         bounds=[(-_FARTHEST, _FARTHEST)] * width + [(0.0, 1.0)] * count,
+         method="highs",
+     )
+-    return None if solved.x is None else np.asarray(solved.x[:width], dtype=float)
++    return None if solved.status != 0 else np.asarray(solved.x[:width], dtype=float)
+ 
+ 
+ def in_block(
+diff -ru a/src/cleverly/longitudinal/msm.py b/src/cleverly/longitudinal/msm.py
+--- a/src/cleverly/longitudinal/msm.py
++++ b/src/cleverly/longitudinal/msm.py
+@@ -1292,7 +1292,8 @@
+         One fit per cell of ``model``, in cell order.
+     """
+     weights = model.weights * np.asarray(data.weights, dtype=float)[:, None]
+-    return constant_cells(model.design, weights, *cell_outcomes(data, fits))
++    limits = {"log": (0.0,), "logit": (0.0, 1.0)}.get(str(model.link), ())
++    return constant_cells(model.design, weights, *cell_outcomes(data, fits), limits)
+ 
+ 
+ def _cell_fit(
+--- a/tests/unit/test_working_model_constant_cells.py
++++ b/tests/unit/test_working_model_constant_cells.py
+@@ -459,3 +459,29 @@
+     frame.loc[moved, ["two1", "two2"]] = 1.0
+     held = _held(_fit(BlipProjection, frame, columns, **settings))
+     assert held == {"blip_projection[A1:1.0:V, one @ t=1]"}
++
++
++@pytest.mark.parametrize("last", [1e-3, 1e-5, 1e-6])
++def test_three_groups_that_compete_for_one_direction_are_found_whole(last: float) -> None:
++    rows = [[0.5, 0, 0, 0], [0.6, 0, 0, 0], [0.7, 0, 0, 0], [0, 0.7, 0, 0], [0, 0.8, 0, 0],
++            [0, 0, 1, 0], [0, 0, 0, 1], [-1, -1, -1, last]]  # fmt: skip
++    cells = np.array(rows)
++    cells = cells / np.linalg.norm(cells, axis=0)
++    every = np.ones(8, dtype=bool)
++    assert leverage._separated(cells, every, ~every, np.ones(8)).all()
++
++
++def test_a_failed_program_is_no_answer(monkeypatch: pytest.MonkeyPatch) -> None:
++    failed = optimize.OptimizeResult(x=np.zeros(6), status=4)
++    monkeypatch.setattr(leverage, "linprog", lambda *a, **k: failed)
++    assert leverage._farthest(np.eye(3), np.ones(3)) is None
++
++
++@pytest.mark.parametrize("limits", [(), (0.0,)])
++def test_zero_cells_of_a_count_are_separated_under_a_log_link(limits: tuple[float, ...]) -> None:
++    dose = np.array([0.0, 0.0, 0.0, 1.0, 2.0])
++    design = np.column_stack([np.ones(5), dose])[:, None, :]
++    values = np.array([1.0, 2.0, 4.0, 0.0, 0.0])[:, None]
++    found = constant_cells(design, np.ones((5, 1)), np.ones((5, 1), bool), values, limits)
++    held = [j for part, _ in found for j in np.flatnonzero(np.diag(part) > 1e-12)]
++    assert held == ([1] if limits else [])
+--- a/tests/unit/test_joint_reference.py
++++ b/tests/unit/test_joint_reference.py
+@@ -353,3 +353,14 @@
+     repeated = np.array([[0.0, 1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0, 0.0]])
+     with pytest.raises(np.linalg.LinAlgError):
+         joint_p_value(5.0, thin_design.record, repeated)
++
++
++def test_a_dead_coefficient_does_not_refuse_the_term_that_loads_on_it() -> None:
++    factors = np.random.default_rng(0).normal(size=(60, 1, 3))
++    factors[:, :, 2] = 0.0
++    units = UnitVariances(60, 3, 1)
++    units.add_factors(np.arange(60), factors, units.next_piece(1))
++    design = DecidingDesign(units, units)
++    plain = joint_p_value(8.0, design, np.eye(3)[:2]).value
++    loaded = np.array([[1.0, 0.0, 1e7], [0.0, 1.0, 0.0]])
++    assert joint_p_value(8.0, design, loaded).value == pytest.approx(plain, rel=1e-6)

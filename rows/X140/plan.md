@@ -163,8 +163,8 @@ today's bits, so each step below is stated by what it leaves out, and nothing ma
   new coefficients, then again at the same coefficients for the score and information. One sweep computes all of them, and the
   largest linear predictor that the separation check reads after the loop. The sums, halvings, stopping rule and
   least-squares fallback are the same operations in the same order, so the coefficients and `converged` are the same bits.
-  It applies to every fit of the search. The linear predictor and the deviance have their own `errstate` scope inside the sweep, and a
-  rejected or last step makes no score and information, so no step raises or warns about a sum that today's code does not make.
+  It applies to every fit of the search. The linear predictor and the deviance have their own `errstate` scope inside the sweep, and the
+  last step makes no score and information. A rejected step stops making them at the first block that shows it.
 
 **Considered and dropped.** A cheaper score that is only close to today's, with today's score deciding among the best (rev 1 to 3), failed three reviews,
 each time on data where close was not enough; the exact trial is as fast. Warm starts of the Newton fits change the estimate for near-collinear covariates
