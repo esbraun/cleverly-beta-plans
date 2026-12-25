@@ -46,3 +46,11 @@ that always appends every census ID for review or skips coverage counts
 would pass this test. Keep ID 44's pattern, add an unchanged ID and a
 coverage change, and assert both marginal tables, joint counts and the
 exact changed subset. The per-record tests already exercise those decisions.
+
+## Remediation
+
+| Finding | Decision | Library pin | Change |
+| --- | --- | --- | --- |
+| Minor, ledger aggregation | Adopt | `adf181170553d5495b969b074b8fc9849185ec55` | Retain 11 to 10, add unchanged 00 and coverage gain 01 to 11. Assert both marginal tables, every joint cell and review IDs 0 and 2 only. |
+
+Ruff lint and format checks passed on the fixture file. No tests or studies ran.
