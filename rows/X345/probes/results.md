@@ -58,3 +58,18 @@ A first prototype only dropped the yes/no condition. It left `att` and `atc` sho
 ## 6. Cost
 
 [perf.py](perf.py), one million rows: the arm check takes .045 s with `numpy.unique` and .011 s with a comparison to the first value. The pattern scan of a working model with a continuous modifier takes .57 s without a limit and .001 s with one.
+
+## 7. Probes for plan rev 2
+
+[mixed.py](mixed.py), `LTMLE` of a yes/no outcome at one node, n = 300, under a dynamic rule that treats one row in ten. Risk .015 untreated and .15 treated, 1,320 draws. In 152 draws the untreated rows have no event. 20 of these are withheld already as out of range, and the other 132 show an interval. The patch gives the constant level a cell of the shipped boundary-node supplement.
+
+| draws | without the cell | with it |
+| --- | --- | --- |
+| 132 with a constant level | 1.000, mean SE .0103 | 1.000, mean SE .0166 |
+| 1,166 with none in the untreated level | .954, mean SE .0134 | .955, mean SE .0141 |
+
+The spread of the estimate over all draws is .0135. Two earlier laws (n = 300 with risks .01 and .3, n = 600 with .005 and .02, 660 draws each, one row in two and about one in seven treated) agree: at least .973 without the cell and .993 with it on the constant draws. So here the cell is cautious and no draw needed it. The reviewer's `IPSI` fits did need a repair (15 of 23), and they are out of the supplement's reach.
+
+[regimen_msm.py](regimen_msm.py): `LTMLE(msm=)` over two regimens, where "never" has one outcome value. At 5 inside the range both coefficients read `few_deciding_units_plugin`. At 0, an end of the range, the fit is refused. So this route is closed on X336 and X337.
+
+`TMLE` with a constant arm on the prototype (cost 5 in arm 0): `truncation_curve()` shows no interval at any bound, and `refute()` runs and reads `descriptive`, as for a yes/no outcome.
