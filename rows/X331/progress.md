@@ -7,7 +7,8 @@
 - Open PRs: none. The code PR waits for the study.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: implementation review and independent review. Then wait for X332, rebase, declare the study (plan section 5).
+- Next step: wait for X332, merge main, fold its new field into the construction-site test, compute the pass chances again, declare the study (plan section 5).
+- For the code PR: label `full-ci`. The documentation check wants a waiver for the user-guide pages data-design, estimands, policies, refutation and sensitivity (none mentions the optimal rule) and for the names `fold_effect_spread`, `fold_effect_spread_by_level`, `fold_spread` and `reported_slope` (internal helpers).
 
 ## Deviations from the plan
 
@@ -32,3 +33,4 @@ One dated entry per step, newest last.
 - 2026-12-25: independent challenge checked, plan rev 5.
 - 2026-12-25: the owner chose `experimental` at every fit (plan section 2b).
 - 2026-12-25: implementation. The interval code, the limits, the notes and their tests; every fit of the value reads `experimental`; the older limit studies' checks add the allowance; docs, tutorial and the ledger of recorded studies.
+- 2026-12-25: implementation review and independent review, both answered; head `eb9eb8a0`.
