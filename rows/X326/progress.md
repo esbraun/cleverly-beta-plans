@@ -30,7 +30,7 @@ One dated entry per step, newest last.
 - 2026-12-24: paired probe done (`evidence/paired-*.csv`): every gated cell of both registered studies stays inside its band, so both stand, each with a ledger row.
 - 2026-12-24: [impl-review-b.md](impl-review-b.md) (1 major, a stale sentence) and [impl-review-c.md](impl-review-c.md) on the merge with X325 (2 majors, both missing tests): all adopted. The combined code was right.
 - 2026-12-24: cleverly-tmle PR 1310 opened, on main with X325 and X317.
-- 2026-12-24: [X329](../X329/scope.md) opened: a rerun of `learned-rule-ovb-limits` stops at S5 on main.
+- 2026-12-24: X329 opened (closed 2026-12-25, cleverly-tmle #1315): a rerun of `learned-rule-ovb-limits` stops at S5 on main.
 - 2026-12-24: independent review: 1 major (the root rule fails with nearly all outcomes in one arm), 6 minor. Plan rev 7 replaces the root; [evidence/rules/](evidence/rules/) compares eight rules on 15 laws.
 - 2026-12-24: [impl-review-d.md](impl-review-d.md) of the new rule: 0 blockers, 0 majors, 7 minors, 3 nits, all adopted ([remediation.md](remediation.md)).
 - 2026-12-24: the paired probe of the shipped rule passes all 165 gated readings, the diagnostic covers seven laws, and review e and the second independent pass are answered. PR 1310 pushed with the final numbers.
