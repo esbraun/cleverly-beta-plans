@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review. Focused repeat on library `codex/x314-availability-fix` @ 26a892ca2a3b0dbeae753083b1e5956a1c09a555 under [rev 12](plan.md).
-hold: no launched run and no cleverly-tmle merge until the candidate no longer refuses the registered missing-outcome fits, by leaving the shared-route checks out or by showing no loss, and findings 2 and 3 are answered, see [the fourth review](independent-plan-review-4.md)
+status: fifth independent review of [plan rev 12](plan.md) done at library 26a892ca2a3b, hold kept. The three repairs work. Two registered studies still lose fits.
+hold: no launched run and no cleverly-tmle merge until no registered property cell of the affected studies loses fits that today's code returns, and the movement-limit rule can be passed, see [the fifth review](independent-plan-review-5.md)
 owner: Codex X314
-next: Outside reviewer, please repeat [route_probe.py](route_probe.py) on 40 keys per kind and [fit_probe.py](fit_probe.py) on M1000 auto 15 and M2000 auto 165 per [review 4](independent-plan-review-4.md) and [protocol](frozen-acceptance.md). The complete treatment step is unchanged. Please report any new loss by key and reason.
+next: Owner, fix findings 1 to 3 of the review. Check with [cell_probe.py](cell_probe.py) and [route_probe.py](route_probe.py), then ask for a repeat with the commit.
 ---
 
 ## Log
@@ -33,9 +33,10 @@ next: Outside reviewer, please repeat [route_probe.py](route_probe.py) on 40 key
 - 2026-12-24: Independent reader components at b53abdd3e5b6. [Panel](panel-review.md) fixtures strengthened, [former](former-review.md) attribution corrected, [paired repeat](paired-repeat.md) clean. 21 fixed checks passed. Replaced stale pins from #897. Outside probe pending on the same candidate.
 - 2026-12-24: X329 #1315 at 8edc2e2b2456 goes first on _support_rows.py, arm leverage, TMLE, inference, summaries and docs. X314 at 68579f9b8f0 will take that merge before editing shared files and preserve the learned-rule caution. No action for X329.
 - 2026-12-24: Pinned library `codex/x314-segment` @ 68579f9b8f072983fda64a1fa2a3c109cfbe8614 for the outside availability check. [Fit](probe-fit-review.md), [numerical](probe-numeric-review.md) and [caller](probe-wire-review.md) reviews complete, minors addressed. 46 fixed fit and segment checks passed. No study or shared extension. Hold retained.
-- 2026-12-25: [Fourth independent review](independent-plan-review-4.md): 1 blocker, 2 majors. The limited step returns 458 of 460 ordinary and canonical fits (245 before), matches today's intervals there and does not displace S. The shared-route checks refuse 79 of 80 `mar-drtmle` and `multi-arm-mar-drtmle` fits that today's code returns. Hold kept.
+- 2026-12-25: [Fourth independent review](independent-plan-review-4.md): 1 blocker, 2 majors. The limited step returns 458 of 460 ordinary and canonical fits (245 before). The shared-route checks refuse 79 of 80 `mar-drtmle` and `multi-arm-mar-drtmle` fits. Hold kept.
 - 2026-12-24: [Rev 12](plan.md) through 815c35c8af06 answers [review 4](independent-plan-review-4.md). Keep shared safeguards, fix [missing](missing-review-12.md) and [outcome](outcome-review-12.md) stopping first. Movement decision under review. Hold retained.
 - 2026-12-24: [Separate availability reader](route-availability.md) at 57ce1c3a0cbf. [Design](route-design-repeat.md), [capture](route-capture-repeat.md) and [driver](route-driver-repeat-2.md) repeats clean. 26 synthetic reader checks passed. No estimator fixtures or launch. Outside repeat pending on the same candidate.
 - 2026-12-25: [Smoke brief](route-smoke-brief.md) at 12f744032977. [Operator](route-operator-repeat.md) and [VM](route-vm-repeat.md) repeats clean. [Handoff](../../handoffs/X314.md) updated. No launch. Outside repeat still pending.
 - 2026-12-24: Pushed `codex/x314-availability-fix` @ 26a892ca2a3b0dbeae753083b1e5956a1c09a555 for the focused outside repeat. [Missing](missing-code-review-12.md), [outcome](outcome-code-review-12.md) and [movement](movement-review-12.md) reviews clean. [Caller review](coupling-review-12.md) requires X141 trace synchronization before harness use or release. No fixture expansion, study or clearance.
 - 2026-12-25: X140 (cleverly-tmle #1320 at 38840381b4dd) goes first on `docs/roadmap.md`. X314 at 26a892ca2a3b remains held. Build its later F44(f) edit on the merged roadmap.
+- 2026-12-25: [Fifth independent review](independent-plan-review-5.md): 2 blockers, 1 major. The repairs work, but two registered studies lose fits that today's code returns: 33 of 40 in `composite-missing-drtmle` `mechanism_drift`, 19 of 240 in `projection-methods`. Hold kept.
