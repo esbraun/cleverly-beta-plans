@@ -377,5 +377,5 @@ Not run: a wide basis in the shift row, or in the `path_pit` rows. Those two sta
 | 1 | Rule (a) needs both the 2 errors and the .1 SE. The plan says that this came after the fits, and what the 2-error reading alone would say |
 | 2 | Repeated with 387 fits: .15 and .18. Stated in the plan, the row sentences and the docs. Stop (c) is limited to the study's learner. X344 is open for the count. The count is not added here: its cap would take the verdict from the default library, which needs evidence of its own |
 | 3 | The theory says that the cap stops the growth and does not fix the level, with the numbers |
-| 4 | The thread of X341, whose plan is being written, was asked to take the learned-rule and tilt rows |
+| 4 | The thread of X341, whose plan is being written, was told, and the scope of X341 names the learned-rule and tilt rows |
 | 5, 6 | Text corrected |
