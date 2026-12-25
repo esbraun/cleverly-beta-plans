@@ -28,7 +28,7 @@ for c in json.load(open(HERE + "/glm/cells-refit.json")):
     else: args = ["rss", raw, json.dumps(case, sort_keys=True), str(c["n"]), str(c["jobs"])]
     jobs.append(dict(name="glm/" + c["id"], out=f"{OUT}/glm/{c['id']}.json", size=c["bytes"], wall=c["cost"], alone=False, raw=raw, cell=c, cmd=[PY, HERE + "/glm/child.py", *args]))
 # SCALE shrinks the reserved bytes, which were read before part A; SKIP_CELLS leaves out cells run elsewhere.
-for j in jobs: j["size"] *= float(os.environ.get("SCALE", 1))
+for j in jobs: j["size"] *= float(os.environ.get("SCALE", 1)) if j["name"].startswith("glm/") else 1
 jobs = [j for j in jobs if not os.path.exists(j["out"]) and j["name"] not in os.environ.get("SKIP_CELLS", "").split(",")]; jobs.sort(key=lambda j: -j["wall"])
 print(len(jobs), "cells", flush=True); os.makedirs(OUT + "/log", exist_ok=True)
 head = subprocess.run(["git", "-C", CODE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -48,7 +48,8 @@ while jobs or live:
     for j in list(jobs):
         if len(live) >= 4: break
         need = max(j["size"], 2e8) * 1.1 + 3e8
-        if live and used + need > 12.5e9: continue
+        if live and used + need > float(os.environ.get("ROOM", 12.5e9)): continue
+        if os.environ.get("ONLY", "") not in j["name"]: jobs.remove(j); continue
         if "raw" in j and os.path.exists(j["raw"]): os.remove(j["raw"])
         j["t"] = time.time(); j["p"] = subprocess.Popen(j["cmd"], env=ENV, cwd=CODE, stdout=open(f"{OUT}/log/{j['name'].replace('/', '_')}.log", "w"), stderr=subprocess.STDOUT)
         live.append(j); jobs.remove(j); used += need
