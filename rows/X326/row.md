@@ -21,3 +21,4 @@ next: the pilot's pass probability, the design review and the declaration, from 
 - 2026-12-24: X326 #1310 (claude/project-thread-r5yci1 @ cc6681e850d2) lands before X316 (codex/x316-risks @ 4332c5dfc772) on tests/tiers.py. X316 preserves both sets of tests after merge. No action for X326.
 - 2026-12-24: Part A merged in cleverly-tmle PR 1310 with the rule of plan rev 7. Part B is free.
 - 2026-12-24: claimed for Part B. The study module is on cleverly-tmle `claude/project-thread-slk783`.
+- 2026-12-25: Independent review of the Part B change (`9d282be4..21e357e4`, two passes) and its check landed ([check](independent-review-b-check.md)). One blocker to fix before the merge: a pipeline step that the column count does not read keeps a wide model licensed (S1). One major, text: limits at a benchmarked strength leave out the benchmark's own error (F1). No study reruns.
