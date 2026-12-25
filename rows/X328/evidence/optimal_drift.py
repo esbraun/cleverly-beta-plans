@@ -3,7 +3,8 @@
 Run in a cleverly-tmle checkout and venv: PYTHONPATH=. python optimal_drift.py OUT.csv SECONDS JOBS N P
 The fit is cell S7 of `learned-rule-ovb-limits` (known treatment mechanism, 10 folds, cv evaluation,
 the RM30 law), with P - 2 noise covariates. The outcome learner is main terms and every product of
-A with a covariate, unpenalized logistic, correctly specified: 2 P + 1 columns. The target is the
+A with a covariate, unpenalized logistic, correctly specified: 2 P + 1 columns. PAIRS=1 in the environment gives it every
+pairwise product of the design instead, as the study's own learner has. The target is the
 value of the TRUE optimal rule. `drift` is the error of `ey_optimal_rule` less the sample mean of
 its exact influence curve; `covered_*` read the package's limit at each strength against
 theta -/+ S sigma nu_sup, the target of the upper end (S7's own truth). `updrift_*` is the drift of
@@ -28,13 +29,14 @@ from cleverly.interventions import LearnedRule
 from cleverly.sensitivity import omitted_variable as ov
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import FunctionTransformer
+from sklearn.preprocessing import FunctionTransformer, PolynomialFeatures
 
 from tests.studies import _learned_rule_law as base
 from tests.studies import _learned_rule_ovb_limits_law as rules
 
 OUT, SECONDS, JOBS = sys.argv[1], float(sys.argv[2]), int(sys.argv[3])
 N, P = int(sys.argv[4]), int(sys.argv[5])
+PAIRS = os.environ.get("PAIRS") == "1"
 LAW, NAME = "non_exceptional", "ey_optimal_rule[learned rule]"
 TRUTH = rules.optimal_truth(LAW)
 STRENGTHS = {"default": (0.03, 0.03), "measured": (0.3, 0.2)}
@@ -54,8 +56,9 @@ def one(seed):
     w1, w2 = frame["W1"].to_numpy(), frame["W2"].to_numpy()
     a, y = frame["A"].to_numpy(), frame["Y"].to_numpy()
     g = base.g0(w1, w2)
+    columns = PolynomialFeatures(2, interaction_only=True, include_bias=False) if PAIRS else FunctionTransformer(products)
     learner = make_pipeline(
-        FunctionTransformer(products),
+        columns,
         LogisticRegression(C=np.inf, solver="newton-cholesky", max_iter=200),
     )
     result = (
@@ -70,7 +73,7 @@ def one(seed):
     inside = np.where(best == 1, g, 1 - g)
     phi = (a == best) / inside * (y - q) + q - TRUTH.value
     estimate = result[NAME]
-    row = dict(n=N, p=P, seed=seed, drift=estimate.psi - TRUTH.value - phi.mean(),
+    row = dict(pairs=PAIRS, n=N, p=P, seed=seed, drift=estimate.psi - TRUTH.value - phi.mean(),
                sd=phi.std() / np.sqrt(N), status=estimate.support.label,
                ci_covers=float(estimate.ci[0] <= TRUTH.value <= estimate.ci[1]))
     for label, (cf_y, cf_d) in STRENGTHS.items():

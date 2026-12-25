@@ -1,6 +1,6 @@
 """X328: one line per fit, target and strength from the raw files of the drift scripts.
 
-python summarize.py RAW_DIR writes drift.csv beside this file. `drift_sd` is the mean of the drift
+python summarize.py RAW_DIR [NAME] writes NAME (drift.csv by default) beside this file. `drift_sd` is the mean of the drift
 in standard errors, `drift_error` its Monte Carlo error, `coverage` that of the package's limit or
 interval at .95, `licensed` the share of draws whose registry reading is licensed. `signal` is the
 number of covariates in the law of the bound probe (SIGNAL in ovb_drift.py). It is blank elsewhere.
@@ -51,7 +51,7 @@ table = data.groupby(KEYS, dropna=False).agg(
     coverage=("covered", "mean"), supported=("supported", "mean"), licensed=("licensed", "mean"),
 ).reset_index()
 table.insert(7, "p2_per_n", table.p**2 / table.n)
-table.round(4).to_csv(Path(__file__).with_name("drift.csv"), index=False)
+table.round(4).to_csv(Path(__file__).with_name(sys.argv[2] if len(sys.argv) > 2 else "drift.csv"), index=False)
 print(len(table), "lines")
 
 pit = []

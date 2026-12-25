@@ -1,13 +1,13 @@
-# X328 plan: cap the covariates squared over n on the rows whose bias grows with it
+# X328 plan: cap the covariates and the columns, squared over n, on the rows whose bias grows with them
 
-Rev 5, 2026-12-25
+Rev 6, 2026-12-25
 
 Code is cited at cleverly-tmle `eccc61e2`. `interp` is `src/cleverly/validation/_interpretation.py`. "Licensed" means that the registry tells the user a study
-measured the interval. The implementation waits for X326 Part B, which adds the axis this plan uses.
+measured the interval. X326 Part B is merged (cleverly-tmle `467d1647`) with both axes that this plan uses.
 
 **In short.** Some intervals carry a bias that grows with p/sqrt(n), p the adjustment columns, and their registry rows bound only p/n, or nothing. Inside those rows the package licenses intervals that cover too
 little at ordinary sizes. The worst are the limits of the value of the optimal rule (a licensed 95% upper limit covers .88 at n = 50,000 with 50 covariates) and the tilted intervals of a cross-fitted fit (a licensed 95% interval covers .90 at n = 4,000 with 20 covariates). Every such
-row gets a cap on p^2/n at the largest value its own cells ran. The change only withdraws licenses: no estimate, standard error or interval moves, and no study runs.
+row gets a cap on p^2/n at the largest value its own cells ran, and one on d^2/n, d the columns that its models build, where the package counts them. The change only withdraws licenses: no estimate, standard error or interval moves, and no study runs.
 
 ## 0. What was checked, and sources
 
@@ -35,16 +35,26 @@ No paper is cited: section 2 needs only expansions of quantities the package alr
 
 ## 1. Scope
 
+**Two axes, not one.** Theory puts the bias in d, the columns of a nuisance model, and p only stands in for it. X326 Part B added `FitConfiguration.fitted_columns` and the axis `columns_squared_per_row_max`, which reads d as a condition of
+the theory and no learner's class or name in a verdict. A learner known to build no columns, such as a tree, answers to the covariate cap alone, and one whose columns cannot be counted is refused. Without this axis a cross-fitted tilt with 83 columns at 1,000 rows and 2 covariates stays licensed
+(`test_missingness_tilt_interval_registry.py` asserted it on main), and the studied pairwise learner drifts by .11 SE at 100,000 rows with 20 covariates. With it, that learner is held to the drift of its cells (section 2a).
+
 A row gets the axis `covariates_squared_per_row_max` when the number it licenses has a bias of second order in the nuisance errors.
 
-| rows | p and n of the cells | cap on p^2/n | covariates allowed at n = 2,000; 8,000; 50,000 |
-| --- | --- | ---: | --- |
-| `ovb_limit`, `_lr_rows` (`interp:3280`), binary, 6 rows | 2 at 2,000 | .002 | 2; 4; 10 |
-| the same, strata law, 2 rows | 3 at 2,000 | .0045 | 3; 6; 15 |
-| `ovb_limit`, `_sg_rows` (`interp:2949`), 5 rows | 2 at 2,000 | .002 | 2; 4; 10 |
-| `missingness_tilt_interval`, `_tilt_rows` (`interp:3454`), 17 rows | 2 at 1,000 (and at 4,000) | .004 | 2; 5; 14 |
-| `censored_pit`, `_censored_pit_rows` (`interp:2386`), 2 rows | 3 at 2,000 | .0045 | 3; 6; 15 |
-| `path_pit`, `_path_calibration_rows` (`interp:2696`), 4 rows | 7 at 2,000 (panel, 2 rows); 3 at 4,000 and at 8,000 (continuous time) | .0245; .00225 and .001125 | as its cells |
+| rows | p and n of the cells | cap on p^2/n | covariates allowed at n = 2,000; 8,000; 50,000 | d of the cells | cap on d^2/n |
+| --- | --- | ---: | --- | --- | ---: |
+| `ovb_limit`, `_lr_rows` (`interp:3280`), binary, 5 rows | 2 at 2,000 | .002 | 2; 4; 10 | 5 | .0125 |
+| the same, `intermediate+learned_rule` | 2 at 2,000 | .002 | 2; 4; 10 | 9 | .0405 |
+| the same, strata law, 2 rows | 3 at 2,000 | .0045 | 3; 6; 15 | 9 | .0405 |
+| `ovb_limit`, `_sg_rows` (`interp:2949`), `response`, `regime`, `msm` | 2 at 2,000 | .002 | 2; 4; 10 | 5 | .0125 |
+| the same, `intermediate` | 2 at 2,000 | .002 | 2; 4; 10 | 9 | .0405 |
+| the same, `shift` | 2 at 2,000 | .002 | 2; 4; 10 | not counted for a dose | none |
+| `missingness_tilt_interval`, `_tilt_rows` (`interp:3454`), 17 rows | 2 at 1,000 (and at 4,000) | .004 | 2; 5; 14 | 5 | .025 |
+| `censored_pit`, `_censored_pit_rows` (`interp:2386`), 2 rows | 3 at 2,000 | .0045 | 3; 6; 15 | not counted | none |
+| `path_pit`, `_path_calibration_rows` (`interp:2696`), 4 rows | 7 at 2,000 (panel, 2 rows); 3 at 4,000 and at 8,000 (continuous time) | .0245; .00225 and .001125 | as its cells | not counted | none |
+
+d leaves out the intercept and the treatment's own column, and counts its products: two covariates and the treatment with all pairwise products give 5, and 9 with an intermediate or a third covariate. A main-terms fit has d = p, so the covariate cap always binds first for it. With all pairwise products the column cap allows 2 covariates
+at 2,000 rows, 3 at 8,000 and 5 at 50,000 on a cap of .0125. `fitted_columns` also counts the response and the intermediate model, which X326's rows never meet and these rows do. The count is defined for a point treatment with arms. The dose row and the PIT rows therefore keep the covariate caps alone, and the docs say so.
 
 For the two continuous-time `path_pit` rows the cap is that of the power cells, because containment takes the smaller of the two kinds; their size cell ran 3 covariates at n = 2,000. The four `path_pit` rows were not probed: they run the same test as `censored_pit` on the same kind of curve, so the theory of section 2 covers them and the measurement does not.
 
@@ -65,8 +75,7 @@ The existing p/n caps stay. For n >= n_min they are implied by the new one, sinc
 | `generated_outcome`, `plasmode` | exact at every size | derived |
 | X326's plain rows | capped by their own row | that row |
 
-**Refused or left out.** No learner is read: the nuisance standard forbids a key on a learner's settings. So a learner with many columns per covariate can still bring a drift inside the cap. With pairwise products the columns grow like p^2/2, so p^2/n <= .004 keeps
-columns/sqrt(n) near .19 at 1,000 rows with 2 covariates and .73 at 100,000 with 20. The docs say so (section 7).
+**Refused or left out.** The dose row and the PIT rows can still hold a model with many columns per covariate. The docs say so (section 7).
 A correction of the bias is a new method. Wider caps need a study with more covariates: section 9.
 
 **The estimate behind finding 1.** The support label of `ey_optimal_rule` (row `T46`, `_support_rows.py:1820`) has the same bias: its two-sided 95% interval covers .853 at n = 2,000 with 20 covariates and reads `supported`. That registry keys neither n nor p by design and
@@ -85,13 +94,14 @@ Let d be the columns of a correct parametric nuisance fit. Its squared error is 
 
 **Why p^2/n.** At a fixed cap c on p^2/n and d proportional to p, the drift is at most a constant times sqrt(c) at every n. At a fixed cap on p/n it grows like sqrt(n).
 **Why the cap of the cells.** With columns proportional to p, the drift at the cap does not grow with n. It is at most about that of the cells, whose coverage was measured, when the learner has no more columns per covariate than theirs. For a learner with more columns, such as splines, the cap stops the growth with n and does not fix the level. The other axes of a row follow the same rule. `check_scope_containment` enforces it on the 6 PIT rows only, because it needs size and power cells. The 30 coverage rows have neither, so the test "the cap equals the cells" of section 4 is their only guard.
-**What the cap does not hold.** The studies' own outcome learner has all pairwise products, (p + 1)(p + 2)/2 columns for a tilt. At a fixed p^2/n its columns over sqrt(n) grow like sqrt(n), and so does the drift. Checked to 100,000 rows: .11 to .12 SE at 100,000 rows with 20 covariates (tilt at gamma 2, cross-fitted and in sample), which costs about .001 of two-sided coverage. By extrapolation it reaches .3 SE, or .01 of coverage, between about 300,000 and 900,000 rows. No `n_max` is added: it would also bar the fits with 2 covariates, whose drift does not grow, and on main none of these tilts has a covariate cap at all.
+**Why the columns too.** With all pairwise products d grows like p^2/2, so at a fixed p^2/n the drift of the tilt grows like sqrt(n): .11 to .12 SE at 100,000 rows with 20 covariates. A cap on d^2/n holds the drift itself, whatever the basis.
+**What the caps do not hold.** A learner with no counted columns, such as a forest, whose error does not follow d. That is the rate condition of every row, and X341 asks it for the bounds with no feature.
 
 **Linear remainder.** The form does not arise. No reduced regression is fitted on an estimated index, and no interval changes status.
 
 ## 2a. Early challenge
 
-**1. Can it work at all?** The cap must bring the drift back to that of the cells, at a size that no cell ran. It does up to 100,000 rows, the largest size run: the optimal rule with 4 covariates at n = 8,000 and 6 at 20,000 (p^2/n = .002 and .0018) drifts by -.08 and -.07 SE, against -.10 in the cell, and its 95% upper limit covers .936 and .932, against .933. With the study's own pairwise learner the learned-rule ends at n = 20,000 with 6 covariates drift by .01 to .02, and the tilt at gamma 2 by .04 at 4,000 rows with 4 covariates and .10 at 50,000 with 14, against .03 in the cell and .76 at 4,000 with 20. Its interval covers .955 and .928 there (828 and 428 draws, errors .007 and .013); a drift of .10 explains about .001 of a two-sided loss, so the second reading is within two errors of what the drift predicts. A version that knew the truth (oracle nuisances) has no drift, so for a learner with columns proportional to p the cap needs to do no more than hold d/sqrt(n) at the cells' value. For the pairwise learner it does not hold it, and question 4 reads what is left.
+**1. Can it work at all?** The cap must bring the drift back to that of the cells, at a size that no cell ran. It does up to 100,000 rows, the largest size run: the optimal rule with 4 covariates at n = 8,000 and 6 at 20,000 (p^2/n = .002 and .0018) drifts by -.08 and -.07 SE, against -.10 in the cell, and its 95% upper limit covers .936 and .932, against .933. With the study's own pairwise learner the learned-rule ends at n = 20,000 with 6 covariates drift by .01 to .02, and the tilt at gamma 2 by .04 at 4,000 rows with 4 covariates and .10 at 50,000 with 14, against .03 in the cell and .76 at 4,000 with 20. Its interval covers .955 and .928 there (828 and 428 draws, errors .007 and .013); a drift of .10 explains about .001 of a two-sided loss, so the second reading is within two errors of what the drift predicts. A version that knew the truth (oracle nuisances) has no drift, so the caps need to do no more than hold d/sqrt(n) at the cells' value. The covariate cap does that for columns proportional to p, and the column cap for any counted learner ([drift-columns.csv](evidence/drift-columns.csv), read in question 4).
 
 **2. Which routes reach the code?** One comparison in `CalibrationScope.mismatches`, reached through `resolve`, `limit_causes`, `studied_tilts` and the plain-word mismatches.
 
@@ -109,13 +119,13 @@ Let d be the columns of a correct parametric nuisance fit. Its squared error is 
 | tipping gamma on the interval (`tipping_gamma(use_ci=True)`) | covered: it asks the same row through `tipping_claim` and `studied_tilts` |
 | empty cells, unconverged fits | untouched: the estimate's own label and the refusals act before the registry |
 
-**3. Which input would break the rule?** Tried: weak overlap (finding 5 and question 4), pairwise products (findings 2, 5, 6 and question 4), n from 1,000 to 100,000, p from 2 to 90. The input that still strains it is the studied pairwise learner, or a richer one, in a very large sample, since the registry may not read the learner. The
-second is rounding: (3/2,000)^2 x 2,000 is .0045000000000000005 in floating point, so without slack the strata and PIT cells leave their own rows, and `ovb_limit_default_level.scope_fault` would call a registered study out of scope. The slack is therefore required: relative 1e-9, as `_design_width._TOLERANCE`, in one helper that `mismatches` and the plain-word mismatches both call. Section 4 tests every (p, n) on a cap up to 100,000 rows.
+**3. Which input would break the rule?** Tried: weak overlap (finding 5 and question 4), pairwise products (findings 2, 5, 6 and question 4), n from 1,000 to 100,000, p from 2 to 90. The input that strained the covariate cap was the studied pairwise learner in a very large sample, which the column cap now refuses. The
+second is rounding: (3/2,000)^2 x 2,000 is .0045000000000000005 in floating point, so without slack the strata and PIT cells leave their own rows, and `ovb_limit_default_level.scope_fault` would call a registered study out of scope. The slack is therefore required, and X326 shipped it: `exceeds_studied`, relative 1e-9, in `mismatches` and the plain-word mismatches. Section 4 tests every (p, n) on a cap up to 100,000 rows.
 
 **4. What ends the row?** The cap is the wrong instrument, and the row stops, when one of these comparisons fails at the cap, at any size up to 100,000 rows.
 
 - **(a) Columns proportional to p.** The drift exceeds that of the same learner at the cell's n and p by more than 2 Monte Carlo errors of the difference. A two-sided interval is read by the size of its drift, and a one-sided limit in the direction that loses coverage (a lower end too high, an upper end too low).
-- **(b) The studied pairwise learner.** The drift exceeds .3 SE on a two-sided interval (about .01 of coverage), or exceeds that of its cell by .1 SE in the direction that loses coverage on a one-sided limit.
+- **(b) The studied pairwise learner past the column cap** (kept as the evidence for that cap). The drift exceeds .3 SE on a two-sided interval (about .01 of coverage), or exceeds that of its cell by .1 SE in the direction that loses coverage on a one-sided limit.
 - **(c) The global PIT.** It rejects a correct fit at more than .075, the study's ceiling.
 
 A comparison is inconclusive, and needs more draws, while 2 Monte Carlo errors reach past its limit: .1 SE of excess for (a), the stated limits for (b) and (c). An inconclusive one is not a pass. The .1 SE for (a), the 2 errors and criterion (c) were written after the fits below were run; the limits of (b) stood before them.
@@ -139,23 +149,34 @@ None of the probed fits stops the row. Every number is in the two files; an erro
 | c | censored PIT, 3 covariates at 2,000 | survival; censoring | the cap is the cell | .032 (.013); .032 (.013) | 188 | under .075 |
 | c | 20 covariates at 2,000, p^2/n = .2, far past the cap | the same | | .006 (.006); .042 (.015) | 168 | under .075 |
 
+**The pairwise learner at both caps**, 100,000 rows, read by rule (a), written before these fits were run. The covariate and column counts are 7 and 35 for the bounds (d^2/n .01225 of .0125) and 8 and 44 for the tilt (.0194 of .025).
+
+| fit | reading | in the cell | at the column cap | draws | result |
+| --- | --- | ---: | ---: | ---: | --- |
+| tilt, 10 folds | gamma 2 | .032 (.004) | .028 (.002) | 152 | holds |
+| tilt, in sample | gamma 2 | -.044 (.003) | -.022 (.002) | 184 | holds |
+| optimal rule | upper end at .0305; at .274 | -.099 (.006); -.077 (.006) | -.038 (.017); -.014 (.020) | 80 | holds |
+| learned rule | lower; upper | .007 (.003); -.016 (.004) | -.006 (.002); .012 (.002) | 140 | outward, holds |
+| in-sample regime | contrast, lower; upper | .008 (.002); -.006 (.002) | .011 (.001); -.011 (.001) | 264 | holds: .003 and .005 (errors .002) more, under .1 |
+| the learned rule, weak overlap | lower; upper | .052 (.008); -.063 (.009) | .005 (.004); -.002 (.004) | 100 | holds |
+| in-sample regime, weak overlap | contrast, lower; upper | -.011 (.004); .009 (.004) | .006 (.002); -.010 (.002) | 352 | inward by .01 at most, under .1 |
+
+Every size is that of the cell or smaller, apart from the in-sample regime at moderate overlap, which is larger by .005 at most (two errors). The files are [drift-columns.csv](evidence/drift-columns.csv), beside [drift.csv](evidence/drift.csv).
+
 - **Licensing.** These fits measure drift and not coverage: the draws at the cap are too few for coverage. The bound fits in the cell, mostly, and the main-terms in-sample tilts are descriptive on main for another axis (fewer events than the study's cells, or an outcome model whose width the package cannot read).
 - **In-sample regime, main terms, weak overlap.** Not in the files: the last repeat review in [plan-review.md](plan-review.md) read contrast ends of -.011 and .015 in the cell and -.008 and .007 at the cap, which holds.
 - **Sizes between.** The optimal rule and the tilt were also read at 4,000 to 50,000 rows (question 1), and the learned rule at 20,000.
 - **Not probed, by analogy.** Of `_lr_rows`: the strata, intermediate, split-mean, rule-contrast and stacked-report rows. Of `_sg_rows`: the policy, MSM and `response` rows. Of `_tilt_rows`: the contrast, ratio, conditional, natural-course, `par`, weighted and `cv_evaluation` rows. Each shares the theory of its group. Also `path_pit`; the PIT at the cap above 2,000 rows, where one fit takes minutes; the optimal rule at 100,000 rows with all pairwise columns ([plan-review.md](plan-review.md) has -.087 (.030) at 50,000 with 10).
 
-If X326 drops its axis, this row adds it instead; that does not end it.
 
 ## 3. Code
 
-1. `CalibrationScope.covariates_squared_per_row_max` comes from X326 Part B with its entries in `mismatches`, the plain-word mismatches, `describe` and `plain_scope`. The slack of section 2a is required; this row adds it if Part B has none.
-2. `_lr_rows`, `_sg_rows`, `_tilt_rows`, `_censored_pit_rows` and the `path_pit` half of `_path_calibration_rows` set the caps of section 1, each written as p**2 / n of its cells beside the comment that names them. `evalue_limit` shares `_sg_scope`, so the cap goes in at the `ovb_limit` call and not in the shared helper.
+1. Both axes, their slack and their entries in `mismatches`, the plain-word mismatches and `describe` come from X326 Part B. `fitted_columns` gains the response and intermediate models.
+2. `_lr_rows`, `_sg_rows`, `_tilt_rows`, `_censored_pit_rows` and the `path_pit` half of `_path_calibration_rows` set the caps of section 1, each written as p**2 / n and d**2 / n of its cells beside the comment that names them. `evalue_limit` shares `_sg_scope`, so the cap goes in at the `ovb_limit` call and not in the shared helper.
 3. `_tilt_rows` also sets `covariates_per_row_max=2 / 1000`.
-4. The tilt's note on a descriptive interval names the cause when the covariates are the only one: "more covariates for the rows than the study ran". Today `studied_tilts` returns `None` for any mismatch, so no reader can tell this cause from another. A stored field therefore says "the covariates are the only mismatch", per estimand on the tilt and once on `TippingClaim`. It is set only when the row covers the fit apart from its two covariate axes, the gamma and the level. When the gamma or the level is also outside the row, the note names that cause as well. Its readers:
-   - the tilt's summary (`src/cleverly/sensitivity/_summaries.py:1423`);
-   - the figure of one estimand, which subsets `readings` and `studied` and must subset the new field too (`src/cleverly/plotting/_sensitivity.py:77`);
-   - the tipping row of the combined report, the only place for its note, since `tipping_gamma` returns a bare number (`src/cleverly/assessment.py:6076`).
-   The tilt row of that report (`:6017`) prints no interval qualification for any cause and does not change.
+4. The tilt's note on a descriptive interval names the cause: more covariates for the rows than the study ran, more columns, or columns that cannot be counted. `StudiedTilts` gains `crowding`, set by `studied_tilts` when the row covers the fit apart from its gamma, its level and these caps, and `TiltCauses` carries it. So the
+   tilt's summary, the figure of one estimand and the tipping row of the combined report, which already read these two, all get it with no field of their own. The gamma and the level still print beside it.
+   An in-sample outcome model past its width limit is past the column cap too, or cannot be counted. There the width sentence, which says why that matters in sample, stands alone (`without_columns`), on the tilts and the bounds. The reading is descriptive either way.
 5. Sentences: each affected row says "with at most <p> adjustment covariates at n = <n>, and more only as the square root of n". For the optimal rule it adds that the regret grows with the covariates.
 6. The comment at `_TILT_THEORY` says why a tilt has a squared remainder.
 
@@ -163,10 +184,11 @@ If X326 drops its axis, this row adds it instead; that does not end it.
 
 | rule | witness | mutation control |
 | --- | --- | --- |
-| each capped row | every configuration that main licenses among the cells stays licensed, and no cell gains a p^2/n mismatch, except CF1 on the two continuous-time `path_pit` rows, named in the test: it has 2,000 rows, p^2/n = .0045, and main already refuses it on `n_min` and p/n. The configurations are declared, because a fresh in-sample draw of the tilt's cell is unlicensed in about a quarter of draws. A fit inside every other axis and past the cap is descriptive and names it (n = 20,000, p = 20: p/n passes on the `ovb_limit` rows, p^2/n does not) | drop the axis from each row in turn |
+| each capped row, both axes | every configuration that main licenses among the cells stays licensed, and no cell gains a p^2/n mismatch, except CF1 on the two continuous-time `path_pit` rows, named in the test: it has 2,000 rows, p^2/n = .0045, and main already refuses it on `n_min` and p/n. The configurations are declared, because a fresh in-sample draw of the tilt's cell is unlicensed in about a quarter of draws. A fit inside every other axis and past the cap is descriptive and names it (n = 20,000, p = 20: p/n passes on the `ovb_limit` rows, p^2/n does not) | drop the axis from each row in turn |
 | the cap equals the cells | recomputed from the recorded configurations: `cells.csv` for `_sg_rows`, a declared fit for the others. Required: it is the only containment guard of the 30 coverage rows | raise each cap by 1% |
 | at the cap | every integer p with p^2/n equal to the cap, n up to 100,000, is licensed; p + 1 is not. The cells' own (p, n) are named cases, 3 at 2,000 first | drop the slack |
 | no row is left out | every L2 row that is not exact has the cap, an `n_max`, or an entry in a reasons table in the test, one line each from section 1. The table fails when it names a row that has the cap | delete an entry; add a stale one |
+| the columns | a cross-fitted tilt at n = 5,000 with 2 covariates at degree 4, and an optimal-rule limit at n = 8,000 with 4 covariates and all pairwise products, are descriptive and name it; the response and the intermediate model count | drop the d^2/n cap alone; count neither model |
 | the tilt end to end | a cross-fitted fit with 10 covariates at n = 5,000 (p/n .002 passes, p^2/n .02 does not) prints the covariate note at gamma 1 in the summary and in the figure of one estimand, and one with 2 covariates does not. With 10 covariates and 5 folds, the note is the generic one | drop the p^2/n cap alone; set the field for any mismatch |
 | the tipping gamma | the same two fits, `ate`, search (-1, 2) and a null about .03 below the estimate, so that both cross at a nonzero gamma, which the test asserts. The law and seed are declared. Then assert that both spans are licensed with the p^2/n axis removed from the row. With it, the combined report's tipping row carries the covariate note at 10 covariates and none at 2 | drop the p^2/n cap alone |
 | optimal rule end to end | n = 8,000: with 4 covariates licensed, with 5 not, for the limit and for the robustness value at `null_hypothesis` .5 and .65 (the upper side, where the regret acts). At the default null of 0 its multiplier is past the studied strengths, so both fits are unlicensed for another reason. First assert that all are licensed with the axis removed | drop the cap |
@@ -199,15 +221,14 @@ No new estimator, engine, target, estimand, result class, support key, reason co
 - `docs/technical-reference/method-evidence/`: `learned-rule-ovb-limits.md` (its limitation of finding 10 is resolved), `missingness-tilt.md` (with the drift at the cap), the pages of `ovb-limit-coverage` and `ovb-limit-default-level`, `survival-calibration-continuous.md` (`:228` says 30 covariates at n = 20,000 are covered; the cap allows 9),
   and `longitudinal-calibration.md` (`:226` joins the global and the per-step readings under one cap; only the global one changes, so the row splits, and `:228-229` say "as above").
 - `docs/technical-reference/continuous-time-longitudinal.md:325` and `continuous-time-survival.md`: what the global readings cover. `survival-calibration-local.md` stays.
-- `docs/user-guide/sensitivity.md`: the covariates join the two lists of what makes an interval descriptive (`:485-490` for bounds, `:566-580` for tilts), with one sentence. With many covariates for the rows these intervals are not covered by a study, and a rich outcome model makes it worse, which users check with the validation tools. `validation-methods.md` adds the size: checked to 100,000 rows; with all pairwise products the drift at the cap grows like the square root of n, .11 to .12 SE at 100,000 rows with 20 covariates and, by extrapolation, .3 SE between about 300,000 and 900,000.
+- `docs/user-guide/sensitivity.md`: the covariates join the two lists of what makes an interval descriptive (`:485-490` for bounds, `:566-580` for tilts), with one sentence. With many covariates for the rows, or a model with many columns for them, these intervals are not covered by a study. `validation-methods.md` adds that the caps were checked to 100,000 rows, and that the dose row and the calibration tests count no columns.
 - Tutorials: `plots.ipynb` and `population-impact.ipynb` tilt with `arm_gamma`, which is descriptive already; `survey-nonresponse.ipynb`, `treatment-rules.ipynb` and `conditional-effects.ipynb` are run again where the note changes.
 - The roadmap has no X328 section.
 
 ## 8. Order and dependencies
 
-1. The repeat review of rev 4: the new evidence and question 4 of section 2a. The [independent challenge](independent-plan-review.md) is done and [checked](independent-plan-review-check.md).
-2. X326 Part B merges (the axis).
-3. One cleverly-tmle PR: code, tests, docs.
+1. The repeat review of rev 6: the column cap. The [independent challenge](independent-plan-review.md) is done and [checked](independent-plan-review-check.md); its first finding asked for a bound on the pairwise learner, which rev 5 could not give.
+2. One cleverly-tmle PR: code, tests, docs.
 
 X329 edits the label of learned-rule estimates and the page of the same study. It is not a dependency. Whichever lands second merges main.
 
@@ -216,6 +237,6 @@ X329 edits the label of learned-rule estimates and the page of the same study. I
 | question | recommended answer |
 | --- | --- |
 | The tilt rows then cover few real analyses: 2 covariates at 1,000 rows, 6 at 10,000. Accept that? | Yes. It is what the study ran, and the other rows are as narrow. The interval still prints, with a note |
-| Widen the rows with a study of 10 to 20 covariates? | Yes, as a row of its own after this one, tilt first. It declares the columns of its outcome learner, because they and not p drive the drift |
+| Widen the rows with a study of 10 to 20 covariates? | Yes, as a row of its own after this one, tilt first. It declares the columns of its outcome learner, because they drive the drift |
 | Use one looser cap, such as X326's .05, on all rows? | No. At .05 the optimal rule drifts by .41 SE (n = 50,000 with 50 covariates). At .1 the tilt with the study's own learner drifts by .45 to .76 |
 | Is `T46`'s label in this row? | No: [X331](../X331/scope.md) |
