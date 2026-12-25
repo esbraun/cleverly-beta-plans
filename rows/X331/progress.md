@@ -3,7 +3,7 @@
 ## Current state
 
 - State: code, tests and docs of plan sections 2b, 3, 4, 6 and 7 are written. No study declared.
-- Branches: cleverly-tmle `claude/project-thread-bfil0o`, from main `102bf605`.
+- Branches: cleverly-tmle `claude/project-thread-bfil0o`, from main `102bf605`, with main `1cc77dba` merged in.
 - Open PRs: none. The code PR waits for the study.
 - Running jobs: none.
 - Open decisions: none.
@@ -34,3 +34,4 @@ One dated entry per step, newest last.
 - 2026-12-25: the owner chose `experimental` at every fit (plan section 2b).
 - 2026-12-25: implementation. The interval code, the limits, the notes and their tests; every fit of the value reads `experimental`; the older limit studies' checks add the allowance; docs, tutorial and the ledger of recorded studies.
 - 2026-12-25: implementation review and independent review, both answered; head `eb9eb8a0`.
+- 2026-12-25: main `1cc77dba` merged, head `0fd0349e`. X319's `_reported_slope` in `inference/results.py` is this branch's property `ParameterEstimate.reported_slope`.
