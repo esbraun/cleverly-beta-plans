@@ -7,7 +7,7 @@
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
 - Running jobs: [study phase](study-phase.md).
 - Open decisions: plan section 9, each with a default.
-- Next step: the size pilot. The brief for the screen of registered studies needs the list of plan 5.2, one line per study. The rows C10, G27 and G39.ltmle move with their evidence, in the study phase: a row without `submodel_alpha` claims "auto". Until then 8 tests in `test_support_rows.py` and 13 in `test_measured_targets.py` fail, the same before and after the last fix. One of the 13 is G44.law_s: its test fit (n = 600) has a group with 8 events and predictions under .0005, so it reads experimental by the few-events rule. The screen should count how often that happens in registered cells.
+- Next step: the size pilot. The brief for the screen of registered studies needs the list of plan 5.2, one line per study. The rows C10, G27 and G39.ltmle move with their evidence, in the study phase: a row without `submodel_alpha` claims "auto". The label tests pass since `dde3195d`, at sample sizes close to their studies.
 
 ## Decisions made while building
 
@@ -22,6 +22,9 @@
 - Hazard walks clip after every step, so their group tests read the resolved pair and not the estimate.
 - The floor of a working model stacked over cells is the smallest over the cells, so it can differ from the per-regimen fits in the start clip.
 - The four missing-outcome comparisons with R `tmle` pass .9995. The other comparisons with R `tmle` at its default stay on "auto" until the screen of plan 5.2 shows whether a draw clips. A leg that moves gets the number.
+
+- Few-events label at registered sizes: isotonic-binding (G31.isotonic) at n = 2,000 takes it in 19 of 20 draws, through a visit-2 regression with 1 to 9 events. The label is set for the whole fit, so the visit-1 risk takes it too. The screen counts how many cells lose their label only through another visit. If there are more, set it per estimate before the merge; no number changes.
+- T25, T26.*, T27.continuous and T29.* cite cells fitted at .9995. Six draws of each of the 14 primary scenarios, refitted at "auto", are identical ([script](evidence/mar_default_refit.py)). The rows state the number and this check.
 
 ## Log
 
@@ -44,3 +47,4 @@ One dated entry per step, newest last.
 - 2026-12-25: independent review: 1 major and 7 minors fixed at `dea6004e`. Docs build and docs check pass.
 - 2026-12-25: study phase: harness, size pilot, screen tool, study list and label rows on `claude/project-thread-31bgud` ([study phase](study-phase.md)). Pilot brief and the rerun of `ctmle-derivative` filed.
 - 2026-12-25: the stored hazard-walk record of a synthetic case moved under the likelihood check. The test now compares it without the check. Branch at the test-only commit after `dea6004e`; the studies keep `dea6004e`.
+- 2026-12-25: label tests and limits of the missing-outcome rows at `dde3195d`, on top of the study branch at `41303f43`.
