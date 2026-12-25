@@ -1,5 +1,5 @@
 # X314 availability of the nine DR fits
-Rev 1, 2026-12-24
+Rev 2, 2026-12-24
 
 Gated diagnostic under [plan section 3](plan.md#required-coupled-updates-on-shared-paths)
 and [frozen acceptance](frozen-acceptance.md). This is the **separate output
@@ -15,7 +15,7 @@ kind take every integer index 0 through 39. Keep inputs and row order,
 nuisances, folds, truth, configuration and requested outputs fixed. The
 four registered study modules and the arm-indexed laws agree between
 the three source trees. Use the locked Python 3.13 environment, one
-thread per worker, fresh processes and verified separate imports per role.
+thread per worker (all five native limits and CLEVERLY_THREAD_LIMIT at 1), fresh processes and verified separate imports per role.
 
 | Role | Library commit | Purpose |
 | --- | --- | --- |
@@ -38,7 +38,11 @@ and learner split 980000+i, distinct from M2000. Preserve the simultaneous
 request for the multi-arm and both composite calls. Both ordinary calls
 use the default `simultaneous=None`. Preserve their automatically supplied
 bands when eligible and record the reason for any absence. Never force the
-option or drop a band from the comparison. The independent
+option or drop a band from the comparison. Judge returned bands by their
+actual family, endpoints and member, independently of pointwise eligibility.
+A withheld pointwise interval may coexist with a valid identity band.
+Record membership and the omission reason for each absent member.
+Unexplained absence blocks passage. The independent
 empty-guard comparator in the composite registration is a separate fit.
 It cannot replace a dependent output. Its check and every other affected
 setting beyond these nine remain in [the evidence audit](targeting-evidence.md).
@@ -46,11 +50,17 @@ setting beyond these nine remain in [the evidence audit](targeting-evidence.md).
 ## What can fail
 
 Use the same first two keys per kind per role for a separate smoke of
-54 fits. Verify setup, pairing, shapes, reports and checkpoint ingestion
-before the full 1,080 fits. Keep smoke separate and count its overlapping
+54 fits. Verify setup, pairing, all expected targets and families, reports
+and checkpoint ingestion before the full 1,080 fits. A shape defect common
+to all roles still fails. Require a recorded smoke review and an explicit
+full assignment after resolving all warnings, omissions, refusals and
+baseline discrepancies. A complete report is only a successful key join. Keep smoke separate and count its overlapping
 keys once in the decision. Investigate inconsistent repeats. Never choose
 a seed, threshold or fit on the smoke. Stop on a smoke defect or a real
-loss. Retain every failed attempt. No alternate keys or subset verdict.
+loss. Retain every failed attempt. Keep sanitized failure markers in
+every snapshot and stderr separately in private storage. Either failure
+channel requires diagnosis before retry, including failure to publish
+a marker. Never treat these attempts as unstarted jobs. No alternate keys or subset verdict.
 
 Require 40 complete unique triples per kind. Keep each key and all
 warnings, refusals and exits, including changes between R and D. Resolve
@@ -90,3 +100,12 @@ or invalid checkpoint content. These reader checks involve no additional
 estimator fixtures. Review them before dispatch. Checkpoint and preserve
 all raw records separately from derived reports. A runner has no authority
 to reinterpret results.
+
+
+## Review trail
+
+The [design](route-design-review.md), [capture](route-capture-review.md)
+and [driver](route-driver-review.md) reviews read 26a7a10e5e63. The same
+tree is 30133c8e95e5 after correcting the X314 commit title. The changes
+above preserve the original panels and margins. Require repeat review
+before dispatch.
