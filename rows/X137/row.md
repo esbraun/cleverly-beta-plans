@@ -9,6 +9,7 @@ scaling: S4 | X137 Longitudinal history designs and pooled stacks | R+2 live his
 
 ## Log
 
+- 2026-12-24: X137 #1319 at 4951a706ff27 goes first on recorded-before.md. X314 at 26a892ca2a3 takes prior merges.
 - 2026-12-24: 0.2.11 is tagged, so the pause of 12-10 is over. Claimed for the plan phase of the remaining parts.
 - 2026-12-24: plan rev 1 of the remaining parts (`plan-remaining.md`). The row is not statistical (no estimator, variance, interval, label, decision rule or study changes), so it takes no early-challenge number. Measured on 0.2.12: histories and pooled stacks are done, the g-formula's memory was fixed by X166-F1; open are baseline time and guard, panel ingestion and hazard walk time.
 - 2026-12-24: plan review 1 (`plan-remaining-review-1.md`): no blocker, 8 majors, all adopted in rev 2.

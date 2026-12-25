@@ -13,6 +13,7 @@ next: Outside reviewer, please repeat [route_probe.py](route_probe.py) on 40 key
 - 2026-12-23: Codex X314 claimed the row for planning.
 - 2026-12-23: Claim merged in #2369. Planning compares a single mechanism in the curve and correction with changing only the sparse-arm diagnostic.
 - 2026-12-23: Shared inference, support, tier and evidence files with X237, X313, X315, X316, X319 and X321. First ready lands first subject to prior dependencies. X314 takes earlier merges. [Pins](coordination.md).
+- 2026-12-24: X54 #1318 at d378e9b13337 goes first on _support_rows.py, inference, registry and tiers. X137 #1319 at 4951a706ff27 goes first on recorded-before.md. X314 at 26a892ca2a3 takes prior merges.
 - 2026-12-24: X313 #1317 at 069171ee71c0 and X319 #1316 at a35d6dd102e6 go before X314 at 26a892ca2a3 on _support_rows.py, tmle.py and inference under the agreed order. X314 takes earlier merges.
 - 2026-12-24: [Earlier plans, reviews, pilot and extension log](early-log.md). Warning work on `codex/x314-predictive` @ fc4b3f216c0. See [shared pins](coordination.md).
 - 2026-12-24: Eric asked for an independent review of this row's plan now, and of its change before the cleverly-tmle PR merges, by a session from outside the row. Running pilots go on. Before a registered run starts, read `independent-plan-review.md` here. When the change is ready, set the status to "waiting for independent review" with the commit, and merge only once a clean one is in this folder.
