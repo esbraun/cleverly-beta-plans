@@ -50,7 +50,12 @@ indices at once, base then head. The launcher does no partitioning.
   32 GiB. Allow at least 8 GiB free beyond checkouts and caches on both
   machines for cumulative copies and review. Recheck actual space throughout.
 * Allow 90 min for V preflight, content verification, receipt scans, merge,
-  ledger and both report passes. Add 35 min for extra cumulative receipts,
+  ledger and both report passes. Add 24 min for twelve serial admission
+  scans (2 min each provisionally). Each worker holds the exclusive snapshot
+  lock through its full verified scan. Fit publication proceeds with up to
+  six workers, never divide admission cost by six. Reforecast after base
+  admission and before head from observed scan cost and larger inventory.
+  Add 35 min for extra cumulative receipts,
   plus one hour for provisioning, transfers and deletion. Attempt a took
   about 212 s through setup/restore and 92 s cleanup. Its 79-block archive
   took 19.65 s backup, 64.59 s download/checks, 18.62 s push and 33.63 s
@@ -58,10 +63,15 @@ indices at once, base then head. The launcher does no partitioning.
   inspection. Extrapolate storage for 3,200 blocks and multiple receipts,
   not success or constant timing. Reforecast at receipt zero and first
   live batch, including larger audits, ledger and Git.
-* Estimate 210 min after slot and operator availability. Reserve one
+* Estimate 234 min after slot and operator availability. Reserve one
   **4-hour** worker, USD 0.52 at USD 0.13/hour. Recovery after interruption
   requires new review of remaining time and assignment. Allow 20 min extra
-  reconciliation and restoration, at most four more hours, never automatic.
+  reconciliation and restoration. Recompute from missing work only,
+  including remaining serial scans and any full report verification.
+  Round up the reviewed remaining hours, at most four. On replacement
+  use the same reduced assigned integer for preview and launch. Never
+  shorten a worker timeout as a substitute for feasibility. If the
+  forecast exceeds four hours return for review.
   Including prior 0.38 hours at USD 0.0494 this totals USD 1.0894 before
   storage and transfers in the two-reservation case. Check actual billing,
   Pacific month ledger, USD 40 stop, exact USD 50 shared cap, capacity and
@@ -70,7 +80,7 @@ indices at once, base then head. The launcher does no partitioning.
 ## Operator · preflight and pinned inputs
 
 Use smoke's PowerShell 7.4+ terminating native errors, private settings,
-durable receipt function, bounded boot wait, IAP, independent listing and
+durable receipt function, bounded boot wait, IAP and
 cleanup. **Replace its checkout and branch preflight** below. Use the
 existing detached x316-census-op worktree. No switch to another operator
 branch. On reconnect require the already assigned SHA and inspect existing
@@ -112,17 +122,60 @@ git -C $ck sparse-checkout add 'rows/X316/**'
 $path=$env:TMLE_VM_SETTINGS
 $c=Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
 $flags=@("--configuration=$($c.configuration)", "--project=$($c.project)")
-$label='x316-width-census-b'
-$vm="study-$label-s1-of-1"
+$assigned=$env:X316_CENSUS_ATTEMPT
+if ($assigned -cnotmatch '^x316-width-census-[b-z]$') { throw 'Need fresh assignment' }
+$hours=if ($assigned -ceq 'x316-width-census-b') { 4 } else { [int]$env:X316_REMAINING_HOURS }
+if ($hours -notin (1..4)) { throw 'Check reviewed remaining budget' }
+$label=$assigned
+$vm="study-$assigned-s1-of-1"
 $ssh=@("--zone=$($c.zone)",'--tunnel-through-iap')
 ~~~
 
-The old checkpoint worktree was removed. Initial tip **must equal** $first.
+Assignment b uses X316_CENSUS_ATTEMPT=x316-width-census-b. Only after
+a new assignment may the coordinator supply the next unused letter, for
+example x316-width-census-c. Keep the same checkpoint branch, chain and
+durable private file. Never copy a previous attempt's name onto a new
+worker. Load only the Write-X316Receipt function from smoke here. Use
+the following assignment entry instead of smoke's example. Set $fresh
+to Boolean true only on the first preflight of a newly assigned label.
+Use false on reconnect. Verify the prior attempt history privately.
+
+~~~powershell
+function Read-X316Journal {
+  Get-Content -LiteralPath $env:X316_PRIVATE_RECEIPTS | ForEach-Object {
+    if ($_.Trim()) { $_ | ConvertFrom-Json }
+  }
+}
+if ($fresh -isnot [bool]) { throw 'Specify fresh or reconnect' }
+if ($fresh) {
+  if (Read-X316Journal | Where-Object attempt -CEQ $assigned) { throw 'Attempt already used' }
+  Write-X316Receipt 'assignment' 'bound' "$vm $hours"
+}
+function Confirm-X316Identity {
+  $binding=@(Read-X316Journal | Where-Object {
+    $_.step -ceq 'assignment' -and $_.state -ceq 'bound' -and $_.attempt -ceq $assigned
+  })
+  if ($assigned -cne $env:X316_CENSUS_ATTEMPT -or $label -cne $assigned -or
+      $vm -cne "study-$assigned-s1-of-1" -or $binding.Count -ne 1 -or
+       $binding[0].detail -cne "$vm $hours" -or $binding[0].pin -cne $pin -or
+      $binding[0].branch -cne $branch) { throw 'Active assignment mismatch' }
+}
+Confirm-X316Identity
+~~~
+
+Run Confirm-X316Identity before every active preview, launch, SSH, copy,
+permit, acknowledgement, live download and deletion. Reconnects never
+launch. Use history-only variables below for all predecessor operations.
+Never use smoke's assignment, predecessor iteration or cleanup variables.
+
+Run the independent history listing below before preview. Exclude only the
+fresh, never-launched assignment. Keep the assignment binding and actual
+launch record distinct. The old checkpoint worktree was removed. Initial tip **must equal** $first.
 On later recovery require every descendant and its private receipts accounted
 for. This branch descends from the old assignment. Never require the new
 plans assignment as ancestor of checkpoint evidence, merge it there, reset
 or recreate the branch. Retain the existing private receipt log. Reconcile
-attempt a including snap-dCOWvAG2 and its archive SHA256
+attempt a by the private receipt log and its archive SHA256
 `2a0f5c00f3049b4ba413486a5daa7b53a87a349f654da55fd7f65a3be4a01d4f`
 against the prior receipt, original verifier and pinned Git blobs. Its
 worker and disk were deleted. No competing snapshot was reported. Resolve
@@ -148,6 +201,7 @@ $actual = git ls-tree -r --name-only "${smoke}:$source"
 if (Compare-Object -CaseSensitive $expected $actual) { throw 'Smoke inventory' }
 git ls-tree -r "${smoke}:$source"
 function Confirm-X316Census {
+  Confirm-X316Identity
   $settings = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
   if ($settings.cap_usd -isnot [long] -and $settings.cap_usd -isnot [int] -and $settings.cap_usd -isnot [double]) { throw 'Numeric cap required' }
   if ($settings.cap_usd -ne 50) { throw 'Check assigned private cap' }
@@ -158,17 +212,19 @@ function Confirm-X316Census {
   gcloud @flags compute instances list
 }
 Confirm-X316Census
-python tools/study_vm.py $label --hours 4
+python tools/study_vm.py $label --hours $hours
 ~~~
 
 Verify fleet (including starting workers), billing, ledger, green main and
-active ownership privately. Initialize smoke's durable receipts before
-launch. Only on assignment with an available slot and clean preview:
+active ownership privately. Require the durable assignment binding above. Only on assignment with an available slot and clean preview:
 
 ~~~powershell
 Confirm-X316Census
 # Reconfirm slot and budget before the following single launch
-python tools/study_vm.py $label --hours 4 --launch
+Confirm-X316Identity
+if (Read-X316Journal | Where-Object { $_.attempt -ceq $assigned -and $_.step -eq 'launch' }) { throw 'Inspect prior launch' }
+Write-X316Receipt 'launch' 'started' $vm
+python tools/study_vm.py $label --hours $hours --launch
 ~~~
 
 Continue at smoke's boot deadline line, never execute its launch line.
@@ -187,7 +243,7 @@ No P or C entry point may run directly. The original P hash remains
 
 ## Third checkout and independent input restoration
 
-**Candidate V includes the amended confidence fixture, pending review.** Stop if either
+**Candidate V includes exclusive worker admission and strict byte checks, pending review.** Stop if either
 reviewed file or the assigned commit differs. Bind the plans
 assignment in the private operator receipt and pass that same SHA as
 ASSIGNED_PLANS to the VM. Keep one clone per repository. The plans
@@ -200,7 +256,7 @@ source "$HOME/x316-width/env"
 test "${#ASSIGNED_PLANS}" -eq 40
 cat >>"$W/env" <<'ENV'
 export V="$W/verifier" PLANS="$W/plans"
-export VPIN=adf181170553d5495b969b074b8fc9849185ec55 VSHA=c84ee140623d130a4862e0be6b3f4d95cc52d1d03a35354d857d36de3dc3dbc3
+export VPIN=8f693ae556ce7615a5dd532ae39359d04d5b6bb8 VSHA=c16604d4812dfd8c0cb8733af9f81c57b54b56acbddb6cf93abe16367e784085
 export FIRST=ffb443b058e9b34aa53018e64df35f911d4092a5
 export SMOKE=6719a962452d970e8d21dc0560bb7333ca057476
 ENV
@@ -265,13 +321,14 @@ test -z "$(git status --porcelain)"
 test "$(git rev-parse HEAD)" = "$VPIN"
 ~~~
 
-Require all 39 confidence and 4 resume cases passed with no skips,
+Require all 39 confidence and 6 resume cases (45 total) passed with no skips,
 unexpected passes or expected failures. Check the actual IDs privately,
 including ID 44, archive/current corruption, ledger counting and restart
 through adverse verification. Return any failure or collection mismatch to
 the row before starting V. Do not repeat smoke, G51 or any study.
 
-Install the save and receipt helpers below before dispatch. **Initial
+Install the save and receipt helpers and start the private permit watch
+before dispatch. All manual saves also wait for a permit. **Initial
 continuation only**, with an empty external root and tip exactly FIRST,
 run the following. V reads both pinned trees by exact Git blob, restores
 six smoke files and 85 base files under out/parts and creates separate
@@ -318,7 +375,9 @@ tar -xf smoke.tar -C "$O/parts" --keep-old-files
 ~~~
 
 If init was interrupted before receipt zero, reconcile original bytes
-and resume init only with no later outputs. For interrupted prepare with
+and return for review if an initial anchor is missing. The restoration
+block above is only for a committed meta tree. An uncommitted initial
+state cannot be restored from FIRST alone. Never fabricate the anchor. For interrupted prepare with
 incomplete head headers and no head captures use prepare again. With any
 merge or later file use only the final recovery path. Otherwise, on
 reconnect after quiescence or restoration run the following before any
@@ -332,21 +391,107 @@ bash invoke head receipt
 timeout -k 10s 600s bash save wave-resume stopped
 ~~~
 
-Apply smoke's Private operator receipts before launch and its Independent
-private reconciliation on every disconnect. Reconcile the live worker and
-all process groups first, then list every assigned attempt independently
-of uploaded, including unseen labels and incomplete pairs. Preserve all
-failures and merge/report objects. Resolve each key in increasing prefix
-order with the census verifier and the bulk committed-subset guard below before
-replacement. No repeat of a completed step. Missing exit or uncertain
-state goes to the row. Check the resulting remote tip before restoring. The only exception to the earlier stop is the named
-attempt a postcheck replaced by V's independently reviewed comparison.
-Never bypass new capture losses, failed V checks, missing committed files,
-unexpected files or conflicts. No second concurrent receipt writer.
-Before restoration recover any newer private suffix by equality on
-overlaps and exclusive addition of verified missing files, preserving
-all uncertain evidence privately. Require V receipt and remote push
-before advancing. After two preemptions return for replanning.
+## Independent reconciliation and incident custody
+
+Replace smoke's historical listing loop with this one. On disconnect first
+reconcile the live worker, supervisor, groups and any in-flight transfers.
+For every prior assignment and the active one after writers stop, list
+the private objects independently of local journals. Use the complete
+attempt history from the private log, including a. An empty directory,
+missing log, malformed pair or CLI failure requires private reconciliation,
+never an assumption of success. List all attempts before processing any
+pair. Keep the complete inventory private and repeat until stable.
+
+~~~powershell
+Confirm-X316Identity
+$history=@('x316-width-census-a') + @(Read-X316Journal | Where-Object {
+  $_.branch -ceq $branch -and $_.attempt -cmatch '^x316-width-census-[a-z]$'
+} | ForEach-Object { $_.attempt })
+$inventory=@()
+$unresolved=@()
+foreach ($historyLabel in ($history | Sort-Object -Unique)) {
+  if ($historyLabel -ceq $assigned -and $fresh -and -not (Read-X316Journal | Where-Object { $_.attempt -ceq $assigned -and $_.step -ceq 'launch' })) { continue }
+  $historyVM="study-$historyLabel-s1-of-1"
+  $prefix="$($c.artifacts)/$historyVM/"
+  $pairs=[Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+  try { $objects=@(gcloud @flags storage ls "$prefix**") }
+  catch { $unresolved+=$historyLabel; continue }
+  foreach ($uri in $objects) {
+    if (-not $uri.StartsWith($prefix,[StringComparison]::Ordinal)) { $unresolved+=$uri; continue }
+    $name=$uri.Substring($prefix.Length)
+    if ($name -ceq 'ready.txt') { continue }
+    if ($name -cnotmatch '^((?:snap|incident)-[A-Za-z0-9]{8})/\1\.(tgz|sha256)$') {
+      $unresolved+=$name
+      continue
+    }
+    $id=$Matches[1]
+    if (-not $pairs.ContainsKey($id)) { $pairs[$id]=@() }
+    $pairs[$id]+=$Matches[2]
+  }
+  foreach ($id in $pairs.Keys) {
+    if ((($pairs[$id] | Sort-Object) -join ',') -cne 'sha256,tgz') {
+      $unresolved+="$historyLabel/$id"
+      continue
+    }
+    $inventory += [pscustomobject]@{attempt=$historyLabel; id=$id}
+  }
+}
+Confirm-X316Identity
+~~~
+
+Cross-check the inventory in both directions against the complete journal,
+including any known failed upload. Never skip other objects because an
+incident exists. Review unresolved entries privately while preserving every
+complete pair. For ordinary historical pairs set $originAttempt and
+$snapshot from the inventory and use the ordinary verification below in
+recovery mode. Use attempt a's original verifier from the old assignment
+for that legacy pair only. Keep all failures. Compare all overlaps and
+advance only a verified strict superset in receipt order. An earlier
+identical subset is a stale historical record. Reconcile late landing
+before booking or restoration.
+
+**Incident-only download.** Run this separate function for each listed
+incident and immediately after an incident upload on the live worker.
+The storage target is derived from the named origin and never changes
+the active identity. Use approved durable private storage outside the
+scratch tree. Keep incidents sealed, never extract to the verified tree,
+stage, push, acknowledge or use as resume inputs. Confirm the durable
+receipt and retained archive before worker deletion.
+
+~~~powershell
+function Save-X316Incident([string]$originAttempt,[string]$incident) {
+  Confirm-X316Identity
+  if ($originAttempt -cnotin $history -or $originAttempt -cnotmatch '^x316-width-census-[a-z]$' -or
+      $incident -cnotmatch '^incident-[A-Za-z0-9]{8}$') { throw 'Incident identity' }
+  $originVM="study-$originAttempt-s1-of-1"
+  $vault=Join-Path $env:X316_PRIVATE_INCIDENTS ([guid]::NewGuid().ToString('N'))
+  New-Item -ItemType Directory -Path $vault | Out-Null
+  $base="$($c.artifacts)/$originVM/$incident/$incident"
+  gcloud @flags storage cp "$base.tgz" "$vault/$incident.tgz"
+  gcloud @flags storage cp "$base.sha256" "$vault/$incident.sha256"
+  $line=(Get-Content -Raw -LiteralPath "$vault/$incident.sha256").Trim()
+  $hash=(Get-FileHash -Algorithm SHA256 -LiteralPath "$vault/$incident.tgz").Hash.ToLowerInvariant()
+  if ($line -cne "$hash  $incident.tgz") { throw 'Incident checksum' }
+  $detail="$originAttempt $incident $hash $vault"
+  Write-X316Receipt 'incident' 'sealed' $detail
+  if (-not (Read-X316Journal | Where-Object { $_.step -eq 'incident' -and $_.detail -ceq $detail })) {
+    throw 'Missing custody receipt'
+  }
+}
+foreach ($item in $inventory) {
+  if ($item.id -clike 'incident-*') {
+    try { Save-X316Incident $item.attempt $item.id }
+    catch { $unresolved+=$item.id }
+  }
+}
+~~~
+
+Incidents or unresolved entries block automatic continuation. Escalate
+after accounting for the entire inventory. Missing status, missing
+committed bytes, incomparable prefixes, failure of V or unexplained
+conflicts always stop. Only the original attempt a postcheck has a
+reviewed replacement. No second concurrent receipt writer. Return for
+replanning after two preemptions.
 
 ## Batch checkpoints and six-process dispatch
 
@@ -372,7 +517,7 @@ case "$key" in
   wave-init|wave-prepare|wave-resume|wave-final) test "${2:-}" = stopped ;;
   *) exit 2 ;;
 esac
-head/.venv/bin/python -I - "$O" "$stage/$key" "$key" <<'PY'
+head/.venv/bin/python -I - "$O" "$stage/$key" "$key" >"$stage.proof" <<'PY'
 import hashlib,json,sys
 from pathlib import Path
 root,dst=map(Path,sys.argv[1:3])
@@ -399,14 +544,22 @@ if sys.argv[3]=='wave-final':
     copy('parts/merge.json','merge.json')
     for f in ('ledger','report','final'):
         copy('meta/'+f+'.json','meta/'+f+'.json')
-print('receipt',chain[-1].stem,hashlib.sha256(chain[-1].read_bytes()).hexdigest())
+anchor=hashlib.sha256((meta/'context.json').read_bytes()).hexdigest()
+assert latest['context_sha256']==anchor and latest['number']==len(chain)-1
+print(anchor,chain[-1].stem,hashlib.sha256(chain[-1].read_bytes()).hexdigest())
 PY
 bucket=$(curl -fsS -H 'Metadata-Flavor: Google' http://metadata.google.internal/computeMetadata/v1/instance/attributes/study-artifacts)
 dest="$bucket/$(hostname -s)/$snapshot"
 tar -C "$stage" -czf "$snapshot.tgz" .
 sha256sum "$snapshot.tgz" > "$snapshot.sha256"
+read -r context number receipt <"$stage.proof"
+read -r sum file <"$snapshot.sha256"
+proof="$snapshot $key $context $number $receipt $sum"
+echo "$proof" | tee -a "$W/proposed"
+until test -f "$W/$snapshot.permit"; do sleep 1; done
+grep -Fxq "$proof" "$W/$snapshot.permit"
 gcloud storage cp "$snapshot.tgz" "$snapshot.sha256" "$dest/" --if-generation-match=0
-echo "$snapshot $key" >> "$W/uploaded"
+echo "$proof" >> "$W/uploaded"
 if [[ $key == wave-* && ${2:-live} == live ]]; then
   until test -f "$W/$snapshot.ack"; do sleep 1; done
   grep -Fxq "$key $(sha256sum "$snapshot.tgz" | cut -d' ' -f1)" "$W/$snapshot.ack"
@@ -580,7 +733,14 @@ again within 10 seconds for reaping and absence. Unknown ownership, missing
 process records or surviving writers block backup and dispatch pending
 review. Never signal reused IDs. Verify quiescence against the process table
 even if the supervisor wrote its marker. Preserve logs and failures privately.
-After confirmed stop only, back up every final prefix, including any failed
+On timeout, never treat an unacknowledged upload as lost. Stop dispatch,
+verify quiescence and reconcile the previous proposal, remote tip and
+all landed objects before another save. If the same archive is complete
+verify it first. If unresolved, preserve a private incident and return.
+Use a new label for a replacement save only after resolving the original.
+Never repeat a fit or restart a completed reduction after a transport
+timeout. If a final product exists use the final recovery procedure,
+never receipt. After confirmed stop only, back up every final prefix, including any failed
 key in a private incident archive if V rejects it, with a bounded attempt independent of acknowledgement. Reconcile all
 objects and exits as in smoke before considering any interruption recovery.
 An actual failed wave always returns for review.
@@ -593,6 +753,7 @@ if test -f "$run/exits"; then cat "$run/exits"; fi
 ps -eo pid,ppid,pgid,sid,stat,args
 # Only after private inspection confirms no surviving writers
 # Save only if no merge products exist and V accepts all published blocks.
+test ! -e "$O/parts/merge.json"
 if bash invoke head receipt; then
   timeout -k 10s 600s bash save wave-resume stopped
 else
@@ -604,8 +765,8 @@ If V rejects a published block, never stage or acknowledge it as verified.
 After quiescence preserve failed and unreceipted bytes, including any partial
 final products, in a separate private incident archive before teardown.
 Use the following once for the quiescent tree. Keep this archive outside
-the verified upload path. Download by its exact label to fresh private
-storage with the smoke download and SHA256 check only. Never extract it
+the verified upload path. Run the incident-only download above with the
+assigned attempt and exact emitted label. Never extract it
 into a verified checkout or apply the public staging steps. Require a
 confirmed private backup before cleanup.
 
@@ -672,11 +833,77 @@ before advancing. Use `wait "$(cat wave.pid)"` in the launching shell and
 marker on process exit requires inspection of actual worker PIDs, status,
 latest private prefixes and remote commits before any recovery.
 
-## Operator · verify and push each partial immediately
+## Private pre-upload binding and independent verification
 
-Read each uploaded line as $snapshot then $key. Follow smoke's one-fresh-
-directory download through the SHA256 comparison only. Omit tar -t on
-normal receipt. The following **operator-side standard-library** check
+Install this watch in a second private IAP connection **before the first
+save**, including manual and stopped saves. Monitor from the private
+operator shell concurrently. Never wait for the save command to finish
+before permitting upload. All saves use the same handshake. Use foreground
+progress checks every two minutes or sooner even when waiting on a long
+command. Watch continuously for proposals and completed uploads.
+
+~~~bash
+source "$HOME/x316-width/env"
+touch proposed uploaded
+tail -n +1 -s 1 -F proposed uploaded
+~~~
+
+For each new proposed line set $proof to the exact six fields in order:
+snapshot, key, context SHA256, six-digit V receipt number, V receipt
+SHA256, archive SHA256. Compare to V's latest receipt output for that
+step and SHA256 of meta/context.json on the worker. Use the private
+job log and immutable snapshot-specific proof file, never the last line
+of a shared side log. Ignore previously handled lines after reconnect.
+Before any ordinary snapshot upload persist the exact proposal and read it back. Receipt
+zero must be wave-init, with the initial context verified independently
+before any fits. Every later proposal must match its already recorded
+context and extend or confirm its chain. Require one exact active VM.
+
+~~~powershell
+Confirm-X316Identity
+if ($proof -cnotmatch '^snap-[A-Za-z0-9]{8} wave-(init|base|prepare|head|resume|final) [0-9a-f]{64} [0-9]{6} [0-9a-f]{64} [0-9a-f]{64}$') {
+  throw 'Bad proposal'
+}
+$snapshot,$key,$anchorHash,$number,$receiptHash,$archiveHash=$proof -split ' '
+if ($key -ceq 'wave-init' -and $number -cne '000000') { throw 'Initial receipt' }
+$activeLog=@(Read-X316Journal | Where-Object branch -CEQ $branch)
+if ($activeLog | Where-Object { $_.step -ceq 'proposal' -and $_.attempt -ceq $assigned -and $_.detail -clike "$snapshot *" }) { throw 'Reconcile existing proposal' }
+if ($key -cne 'wave-init') {
+  $priorAnchors=@($activeLog | Where-Object step -CEQ 'initial-anchor')
+  if ($priorAnchors.Count -ne 1 -or $priorAnchors[0].detail -cnotlike "$anchorHash *") { throw 'Check anchor' }
+}
+Write-X316Receipt 'proposal' 'before-upload' $proof
+if (-not (Read-X316Journal | Where-Object {
+  $_.attempt -ceq $assigned -and $_.step -ceq 'proposal' -and $_.detail -ceq $proof
+})) { throw 'No durable proposal' }
+Confirm-X316Identity
+gcloud @flags compute ssh $vm @ssh --command="cd x316-width && echo '$proof' > $snapshot.tmp && mv $snapshot.tmp $snapshot.permit"
+~~~
+
+After the matching uploaded line, set $originAttempt=$assigned and
+$liveReceipt true only for a current wave-base or wave-head waiting for
+acknowledgement. For historical snapshots use the listed origin with
+$liveReceipt false. Do not reuse the prior active VM for historical reads.
+Use the following instead of smoke's ordinary download block.
+
+~~~powershell
+Confirm-X316Identity
+if ($snapshot -cnotmatch '^snap-[A-Za-z0-9]{8}$' -or
+    $originAttempt -cnotmatch '^x316-width-census-[a-z]$' -or
+    ($originAttempt -cne $assigned -and $originAttempt -cnotin $history) -or
+    ($liveReceipt -and $originAttempt -cne $assigned)) { throw 'Snapshot identity' }
+$originVM="study-$originAttempt-s1-of-1"
+$dir=Join-Path $scratch "$originAttempt-$snapshot-$([guid]::NewGuid().ToString('N'))"
+New-Item -ItemType Directory -Path $dir | Out-Null
+Push-Location $dir
+$object="$($c.artifacts)/$originVM/$snapshot/$snapshot"
+gcloud @flags storage cp "$object.tgz" "$snapshot.tgz"
+gcloud @flags storage cp "$object.sha256" "$snapshot.sha256"
+$sum=(Get-FileHash "$snapshot.tgz" -Algorithm SHA256).Hash.ToLowerInvariant()
+if ((Get-Content "$snapshot.sha256" -Raw).Trim() -cne "$sum  $snapshot.tgz") { throw 'Snapshot checksum' }
+~~~
+
+Omit tar -t on normal receipt. The following **operator-side standard-library** check
 streams and records the member listing itself. During recovery with an
 unknown key derive it from the first non-root member in this same pass.
 Set $key to 'discover' only on recovery and use the reported validated key
@@ -895,8 +1122,8 @@ with open('private-inspection.txt','x',encoding='utf8') as audit:
     assert inherited==ctx['inherited'] and len(inherited)==91
     for side in ('base','head'):
         assert ctx['sources'][side]['commit']==s['declaration'][side]
-    assert ctx['sources']['verifier']['commit']=='adf181170553d5495b969b074b8fc9849185ec55'
-    assert ctx['sources']['verifier']['files']['tests/studies/curve_levels_resume.py']=='c84ee140623d130a4862e0be6b3f4d95cc52d1d03a35354d857d36de3dc3dbc3'
+    assert ctx['sources']['verifier']['commit']=='8f693ae556ce7615a5dd532ae39359d04d5b6bb8'
+    assert ctx['sources']['verifier']['files']['tests/studies/curve_levels_resume.py']=='c16604d4812dfd8c0cb8733af9f81c57b54b56acbddb6cf93abe16367e784085'
     assert ctx['sources']['verifier']['files']['tests/studies/curve_levels_confidence.py']=='d1b14d6ad4ae5799423d99410980416b881a86330b1a4d50ab666c586a61af35'
     assert ctx['sources']['head']['files']['tests/studies/curve_levels_replay.py']=='68d522b835a566acee35e4e4f0f0d823130490624ae91f01fe3755f03fb358d2'
     inspect('context',ctx,'context')
@@ -989,9 +1216,44 @@ with open('private-strings.txt','x',encoding='utf8') as listing:
         print(json.dumps([item,example]),file=listing)
 with open('private-counts.json','x',encoding='utf8') as listing:
     json.dump(counts,listing,sort_keys=True)
+pathlib.Path('independent.txt').write_text(
+    f'$snapshot {key} {anchor} {len(receipts)-1:06d} {prior} $sum',encoding='ascii')
 print('verified',key,len(entries))
 "@ | python -I -
 Pop-Location
+~~~
+
+Set $initialObserved to Boolean true only for the first uninterrupted
+wave-init transfer with its original V output observed in this session.
+Use false for all other receipts and every recovery, including unseen uploads.
+Compare the independently recomputed tuple with the durable pre-upload
+proposal before staging. On a VM loss, discover previously unseen labels
+from the private bucket inventory. The local uploaded journal is unnecessary.
+Recompute from the downloaded archive and all canonical receipt bytes.
+Use the recorded pre-upload tuple, the original verified context and
+receipt zero and every committed predecessor. A missing proposal or
+initial anchor, changed tuple or divergent chain requires review, even
+if the files look complete. A recovered upload never receives live ack.
+
+~~~powershell
+$observed=Get-Content -Raw -LiteralPath "$dir/independent.txt"
+$journal=@(Read-X316Journal)
+$matchesForOrigin=@($journal | Where-Object {
+  $_.branch -ceq $branch -and $_.attempt -ceq $originAttempt -and
+  $_.step -ceq 'proposal' -and $_.state -ceq 'before-upload' -and $_.detail -clike "$snapshot *"
+})
+if ($matchesForOrigin.Count -ne 1 -or $matchesForOrigin[0].detail -cne $observed) { throw 'Unbound archive' }
+$snapshot,$key,$anchorHash,$number,$receiptHash,$archiveHash=$observed -split ' '
+$zero=(Get-FileHash "$dir/verified/meta/000000.json" -Algorithm SHA256).Hash.ToLowerInvariant()
+$anchorDetail="$anchorHash $zero"
+$anchors=@($journal | Where-Object { $_.branch -ceq $branch -and $_.step -ceq 'initial-anchor' })
+if ($key -ceq 'wave-init' -and $anchors.Count -eq 0 -and $originAttempt -ceq $assigned -and $number -ceq '000000' -and $initialObserved -eq $true) {
+  if ($zero -cne $receiptHash) { throw 'Receipt zero mismatch' }
+  Write-X316Receipt 'initial-anchor' 'checked' $anchorDetail
+  $anchors=@(Read-X316Journal | Where-Object { $_.branch -ceq $branch -and $_.step -ceq 'initial-anchor' })
+}
+if ($anchors.Count -ne 1 -or $anchors[0].detail -cne $anchorDetail) { throw 'Anchor missing or changed' }
+Write-X316Receipt 'independent' 'checked' "$originAttempt $observed"
 ~~~
 
 Require the final verified line and all applicable parts. Compare the printed
@@ -1088,7 +1350,8 @@ on a dedicated private connection during dispatch using smoke's watch with
 
 ~~~powershell
 $tip = git -C $ck rev-parse HEAD
-Write-X316Receipt $key 'verified' "$snapshot $sum $tip"
+Confirm-X316Identity
+Write-X316Receipt $key 'verified' "$originAttempt $observed $tip"
 if ($key -cin 'wave-base','wave-head' -and $liveReceipt -eq $true) {
   if ($sum -cnotmatch '^[0-9a-f]{64}$') { throw 'Archive digest' }
   gcloud @flags compute ssh $vm @ssh --command="cd x316-width && echo '$key $sum' > $snapshot.pending && mv $snapshot.pending $snapshot.ack"
@@ -1180,7 +1443,23 @@ scope separately. Preserve all adverse evidence and route any conflict to
 the coordinator and Eric under width-plan §4. Hold registration and
 adaptive work on any blocker. A clean result still needs evidence review.
 
-Apply smoke's deletion and disk verification on every exit path. Clean only
+Before teardown require confirmed backup, including durable custody of any
+incident and verified retention of all failures. Use only the bound active
+identity below on every exit path. If already absent skip deletion and
+still check for its disk. Never use $originVM or $historyVM for deletion.
+
+~~~powershell
+Confirm-X316Identity
+gcloud @flags compute instances list
+# Only if this exact worker is present and owns the verified backup
+Confirm-X316Identity
+gcloud @flags compute instances delete $vm --zone=$($c.zone)
+Confirm-X316Identity
+gcloud @flags compute instances list
+gcloud @flags compute disks list
+~~~
+
+Require both absent. Record that privately. Clean only
 after verified pushes and receipt. Scratch: disposable VM ~/x316-width
 including restored files, archives, logs, out, report and helpers, ~/wait_run.py
 and tool caches. Operator temporary x316-width-census including the checkpoint
