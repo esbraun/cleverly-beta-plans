@@ -82,6 +82,9 @@
   there (`bias_open.py`). No floor moves. With the normal-errors variance instead, one cell turns from pass to fail (cross-fitted
   `k3_l2_none_end` `msm_logit` at 6), below that key's floor of 10.
 - **Registration of S-l3** is its own phase: `register-l3-brief.md`, branch `claude/x54-l3-register`.
+  Written and pushed at `222d9505` (12-25): primary run passed, sample replay equal, implementation review
+  closed (`implementation-review-l3.md`). Waits for the independent review and for #1319, #1316 and #1318
+  to merge, then merges main and opens its PR.
 - Next: the two registrations, in order.
 - **Registration of S-l2** is its own phase: `register-l2-brief.md`, branch `claude/x54-l2-register`.
   The record goes to `claude/x54-l2-record`.
