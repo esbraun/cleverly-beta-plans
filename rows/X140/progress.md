@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: the plan phase is done. `plan.md` rev 5 passed `plan-review-5.md` (no blocker, major or minor). Baseline: cleverly-tmle `eccc61e2`.
-- Branches: none in cleverly-tmle; no library code is written.
+- State: implementation in progress (part A first). The plan phase is done. `plan.md` rev 5 passed `plan-review-5.md` (no blocker, major or minor). Baseline: cleverly-tmle `eccc61e2`.
+- Branches: cleverly-tmle `claude/project-thread-96g4e3`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-24: plan review 3: amend then implement; Part A and B3 may start. Rev 4 replaces the approximate trial score by one with today's bits (`probes/exact_common.py`).
 - 2026-12-24: plan review 4: the exact trial score holds in 15,653 more trials; one major on the B-wide limit. Rev 5 defines it.
 - 2026-12-25: plan review 5: implement; three nits fixed. Plan phase done.
+- 2026-12-25: implementation claimed; part B goes on top of X137's part E, which merges first.
