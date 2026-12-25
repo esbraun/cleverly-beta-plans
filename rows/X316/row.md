@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 historical width census running on `codex/x316-risks` @ 4332c5dfc772.
+status: Historical census stopped on ID 44 pending revised verification review on `codex/x316-risks` @ 4332c5dfc772.
 owner: Codex X316
-next: Validate every receipt on codex/x316-width-census-ckpt. Preserve any adverse report and verify before interpretation and cleanup.
+next: Review rejection-response.md and revised width-plan section 4 and width-design.md. No fits before fresh implementation and design clearance.
 ---
 
 ## Log
@@ -29,3 +29,4 @@ next: Validate every receipt on codex/x316-width-census-ckpt. Preserve any adver
 - 2026-12-24: Main 78735a9e3f8 passed. Infrastructure #1312 landed, X326 #1310 remains first on tiers. Preflight passed, USD 19.96 left after preview, no reservation. Three slots occupied. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: X329 #1315 (claude/project-thread-eez8b3 @ 8edc2e2b2456) goes first on _support_rows.py. Take that merge before touching shared support again. Main eccc61e254d passed. Two slots occupied at last check. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Launched census a via the reviewed launcher from 2d8aef39508e. USD 18.40 left in the capped preview. Main eccc61e254d green. X329 order merged #2648. No new study or label permission. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Preserved 79 base captures and six headers at ffb443b058e9. ID 44 historical rejection differs from current with identical estimate and SE. Diagnosis c3c5414b0938 and response 106f421c35c6. Worker and disk removed, no head or reduction. Library `codex/x316-risks` @ 4332c5dfc772.

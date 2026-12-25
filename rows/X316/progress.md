@@ -2,11 +2,11 @@
 
 ## Current state
 
-- State: G14 replay underway, original 1600 IDs per side on one three-hour worker. G51, adaptive studies and registration remain held. G17 excludes 3160503.
+- State: Stopped on historical versus current interval definitions. Preserve every captured ID. No registration, G51 or adaptive work. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 4332c5dfc772. Plans review pins in row.md.
 - Open PRs: none for the library.
-- Running jobs: one G14 census Spot worker from 2d8aef39508e. Scratch: x316-width-census and VM ~/x316-width. See width-census-draft.md for receipts.
-- Scratch: smoke cleared, receipts private. Smoke checkpoint 6719a962452d read-only. Census checkpoints on codex/x316-width-census-ckpt.
+- Running jobs: none. First census stopped on the ID 44 archive check. Worker and disk gone.
+- Scratch: operator checkout and private diagnostics retained for recovery. Census ffb443b058e9 and smoke 6719a962452d immutable.
 - Open decisions: proposed G51 finite-size interpretation under review, no G51 runs. Historical G14 scope decision only on measured conflict.
 
 ## Earlier handoffs
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Validate every receipt on codex/x316-width-census-ckpt. Preserve any adverse report and verify before interpretation and cleanup.
+- Next step: Review rejection-response.md and revised width-plan section 4 and width-design.md. No fits before fresh implementation and design clearance.
