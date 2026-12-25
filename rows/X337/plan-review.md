@@ -177,3 +177,93 @@ All 13 findings are adopted.
 | 10, 11 | 2.3 |
 | 12 | The check now compares with the initial fit. At slack 1e-11 it changed 0 of 226 converged fits; the earlier form changed 24 of 229 |
 | 13 | 3 and 7 |
+
+## Repeat review (rev 2)
+
+**Verdict: amend then implement.** Counts: 1 blocker, 1 major, 4 minor. The rule, the cap, the hazard ceiling and the likelihood check are sound. The grouping table still pools groups that have their own reported estimate.
+
+Plan read: rev 2, plans `3ba5d650`. Code: `9d282be4`, read only. "By arm" is the floor of the rev 2 table, "own group" is the smallest floor over the table's groups and the groups of R1, and "tiny" is 1e-9. All runs use the true outcome model and a constant propensity where the true one depends on the covariate. Bias is in units of the mean reported SE.
+
+### R1. Blocker: the groups are arms where the reported mean belongs to a smaller set
+
+Finding 1 is fixed for arm means and for working models over arms. The same pooling remains in four rows of the 2.2 table and in 2.4:
+
+- **Rules and policies.** The table says "the observed arms". A rule's mean is over the rows that follow it, and both arms can have high risk while the followers have a low one. The `LTMLE` row uses followers, so the same rule gets two different floors on the two routes.
+- **Baseline strata** (`strata=`). The table has no row. `stratify` (`fluctuation/submodel.py:1900`) gives each stratum its own score block, and the fit reports each stratum's mean. A working model with a baseline modifier has the same problem.
+- **Hazard fits at several horizons.** 2.4 pools m over all visits. The risk at an early horizon reads only the early visits. The bound in 2.4 covers the last horizon only.
+- **Longitudinal working model.** The stack holds regimen-by-horizon cells (`longitudinal/msm.py:408`), not regimens.
+
+| reported mean | events in its own group | draws | plan's groups | own group | tiny |
+| --- | ---: | ---: | --- | --- | --- |
+| rule, public `TMLE`, followers' risk .00003, others .3, n = 400,000 | 5 | 8 | **2.33, coverage .25** | -.64 | -.64 |
+| the same, n = 1,000,000 | 14 | 4 | .39 | -.26 | -.26 |
+| rule, risk .0001, n = 200,000 | 12 | 12 | .63 | .59 | .59 |
+| stratum, risks .00005 and .3, n = 200,000 (solver) | 3.5 | 6 | **1.60, converged 0** | .17, converged .83 | .05, converged 1.00 |
+| horizon 1, hazard .00005 then .3, n = 200,000 (solver) | 3 | 12 | **1.14, converged 0** | -.17, converged .92 | -.05, converged 1.00 |
+| the same, .0002 then .3, n = 100,000 | 6 | 30 | -.85, converged .37 | -.30, converged 1.00 | -.27, converged 1.00 |
+| the same, .00002 then .3, n = 600,000 | not recorded | 6 | **2.96, coverage 0** | -.43 | -.51 |
+
+"Solver" rows call `solve_fluctuation` on the same score. At one cause and horizon 1 the hazard fluctuation is a point fluctuation of the first visit's event. The harm is large only with few events, as in finding 1 (5 events), and was rated a blocker there.
+
+**Fix.** Define a group as the scored rows that carry one reported mean:
+
+- a rule: its followers; a stochastic policy: rows weighted by the policy's probability of the observed arm, with no inverse propensity;
+- strata, and discrete modifiers of a working model: arm by stratum;
+- a longitudinal working model: each regimen-by-horizon cell;
+- hazards: each cause and followed regimen, over the visits up to each reported horizon. Resolve one scalar per horizon in the per-horizon solver, and the smallest in the one-step walk. The floor can then be far below a later common hazard, so repeat the runaway pilot at such a law.
+
+Take the minimum with the arm floors. Correct "that is why groups are arms" in 2.3 and the total-bias sentence in 2.4. Add a test for a rule, a stratum and an early horizon.
+
+### R2. Major: cell I has an arm whose control cannot fail
+
+The control of cell I is the floor 1e-9, but its ratios come from 1-nearest-neighbour point fits. For the two-visit tree fits I ran `seq.py` in its tree mode with 1e-9 in place of the rule (n = 4,000, 40 draws). The SD ratios to .9995 are .87 and .96. The floor 1e-9 passes the 1.10 gate, so this arm cannot show the instability it is meant to detect.
+
+**Fix.** Find a two-visit law where 1e-9 fails, for example 1-nearest-neighbour fits with a rare outcome, and pilot it. Otherwise report the tree arm without a gate.
+
+### R3. Minor: the check on the one-step walk is not defined
+
+2.4 says the condition applies "when they choose the state to report". `walk_curve` (`hazard.py:4132`) chooses no state under its default `iterate="last"`: it reports the last accepted step.
+
+**Fix.** Say that a step above the initial loss is refused and halved, like a step that raises the score norm. For the separable fallbacks, say that only a state that meets the condition can become `best`. Also word the reason exactly: each maximum-likelihood step lowers the loss from a clipped start, so the iterated fit ends at or below the initial loss. A root of the same scores need not, which is why the check is a choice of root.
+
+### R4. Minor: `solve_submodel` does not know the arms
+
+Section 3 says `solve_submodel` (`:640`) resolves the pair from the observed arms. It receives the outcome, fit, submodel, weights and mask, but no treatment, rule or stratum. About 15 call sites would have to pass them.
+
+**Fix.** Resolve at the call sites that hold the data, as 2.2 already says, and pass `floor=`.
+
+### R5. Minor: the study classes miss hazard studies, and the .25 SE bound is not general
+
+- These studies also run `survival_model="hazard"` and are not on the probe list: `separable_effects`, `longitudinal_calibration`, `continuous_time_longitudinal`, `boundary_node_ltmle`, `survival_dr_tmle`, `point_survival_curve` and `point_survival_curve_crossfit`. The class test reads arm means, but the floor acts on the hazard of one visit, and the shift adds up over visits.
+- "An SE of .002 or more" holds for a binary outcome. A continuous outcome with small spread on a wide range has a smaller SE.
+
+**Fix.** Classify on per-visit hazards and node means, and multiply the bound by the number of visits. State the bound for binary outcomes only. Probe a study when neither reading settles it. The 12 names on the probe list and the 3 R comparators are real studies. The judgement is sound for binary point studies.
+
+### R6. Minor: a test that one draw cannot pass
+
+The test for risks .00005 and .3 asks for the low arm "within .5 SE". One draw misses the truth by more than that most of the time.
+
+**Fix.** Compare with the same draw at a floor of 1e-9, or use an exact law.
+
+### Checked, no finding
+
+- **Sizes.** The half-width at 4,000 draws is .0407 SD. The pass probability is .9999 at a bias of .05 SD and .968 at .08. In 2,100 fits, 10 runaways give a 99% upper limit of .96%, and 3 give .48%. The pass probabilities are .996 at a rate of .2% and .998 at 1 in 4,000.
+- **Cell H.** 2,000 new draws at its law give a low-arm bias of -.011 SD under the rule and under 1e-9, and -.140 at .9995 (Monte Carlo error .022). The pilot's .29 SE was noise, and the cell can pass.
+- **Budget.** A fit of cell D takes 1.3 to 1.4 s, so its two arms take about 3 CPU-hours.
+- **Likelihood check on other routes.** `HazardState.from_hazards` clips the start, so its loss is finite. `walk_loss` uses the loss weight of a weighted walk and the quasi-binomial loss at a bounded node. The collaborative walk calls `solve_per_horizon`, and the backward walk calls `walk_curve`, so both inherit the check.
+- **Cap and fixed hazard ceiling.** No route's floor can rise, and the clip above .9995 acts only on those still at risk.
+
+Closed: 2, 3, 4, 5, 7, 10, 11, 12, 13. Closed except for the point named: 6 (R3), 8 (R2), 9 (R5). Not closed: 1 (R1).
+
+## Remediation of the repeat review (rev 3)
+
+All six findings are adopted.
+
+| finding | change |
+| --- | --- |
+| R1 | 2.2: a group is the set of rows behind one reported mean, with the arms always included. Rows for rules, policies, strata, modifiers, stack cells and horizons. 2.4: one hazard floor per horizon. Pilot with a rare first visit: no runaway in 167 draws. Tests for each group; cell D gates horizon 1 |
+| R2 | A 1-nearest-neighbour law over two visits does not fail at 1e-9 either (180 draws). The two-visit arm is now cell J, reported without a gate |
+| R3 | 2.4: the one-step walk refuses and halves; the reason is worded for the maximum-likelihood steps |
+| R4 | 3: call sites resolve the pair through one shared helper |
+| R5 | 5.2: seven studies added, visits counted, the SE bound limited to binary outcomes |
+| R6 | 4: compared with the same draw at 1e-9 |

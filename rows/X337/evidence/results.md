@@ -96,3 +96,25 @@ The .29 is shared by the tiny floor on the same draws.
 **Walks with two causes** (`sep.py`, trees, 3 visits, n = 2,000): separable 84 draws, one-step 32 draws, no risk above .14, SDs within 5% of today's. The separable fits converge in 4% and 5% of draws, with or without the rule.
 
 **1-NN, risk .001, low arm** (`arms.py`, by-arm floor): SD ratios 1.123 (25 draws), 1.093 (26) and 1.138 (26).
+
+## Added for rev 3
+
+**A rare first visit** (`early.py`, tree hazards, 4 visits, later hazard .05, horizons 1 and 4). Per-horizon fits use the likelihood check. One-step fits stop at 1,000 steps in both arms, because some need more than 20,000 at .9995 too. "Tenth" divides the rule by 10.
+
+| algorithm | n, first hazard | floor | draws | largest risk at 4, now and new | SD ratio at 4 | SD ratio at 1 | converged, now and new |
+| --- | --- | --- | ---: | --- | --- | --- | --- |
+| per horizon | 3,000, .001 | tenth | 90 | .264, .268 | 1.00, 1.02 | 1.80, 1.39 | .18, .67 |
+| per horizon | 12,000, .0003 | rule | 29 | .258, .258 | 1.00, .96 | 1.33, 2.17 | 0, .14 |
+| one step | 1,000, .003 | tenth | 30 | .313, .309 | 1.00, 1.00 | 1.12, .94 | .47, .43 |
+| one step | 2,000, .0015 | tenth | 18 | .253, .252 | .99, .98 | 1.75, 1.26 | .17, .33 |
+
+No runaway. No one-step walk had a loss above its start at any step. The SD at horizon 1 rises because that estimate is pinned at the .0005 floor today: at .0003 its mean falls by .7 and 1.2 of today's SDs. Those cells have 2 to 6 events per arm.
+
+**Two-visit 1-NN fits** (`seqknn.py`), SD ratio to .9995, treated and untreated, in blocks of draws:
+
+| mean outcome near, n | draws | rule | 1e-9 |
+| --- | ---: | --- | --- |
+| .04, 4,000 | 60, 60 | 1.000 in all | .99, .98 and .97, .89 |
+| .004, 10,000 | 30, 30 | 1.00, 1.00 and 1.00, 1.00 | .95, 1.17 and .94, 1.02 |
+
+A rule, a stratum and a first visit that are rare inside common arms: see R1 of [plan-review.md](../plan-review.md).
