@@ -7,3 +7,5 @@ next: PR 0, PR 1 (#949) and S-l1 (#1001) merged. S-l2/S-l3: plan rev 7.12; S-l2 
 ---
 
 ## Log
+
+- 2026-12-25: Independent review of the S-l2 change (`eccc61e2...3b61fe58`) and its check landed ([check](independent-review-l2-check.md)). No blocker. Two majors to fix before the merge: equal plans get different floors (B1), and a stochastic plan near "always" reads the measured density's floor (M5). No measured floor moves. The repeat reads that fix only.

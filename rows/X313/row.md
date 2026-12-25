@@ -4,7 +4,7 @@ priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
 status: S3, implementation phase, on X318's branch until X318 merges; the 0.2.12 exception is closed; owns the held rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Take in the three open reruns of 5.3 as they land; then the PR.
+next: Final tests, a review of the rerun registrations, and the PR. The rerun of few_cluster_point_estimands lands in its own PR.
 ---
 
 ## Log
@@ -25,6 +25,7 @@ next: Take in the three open reruns of 5.3 as they land; then the PR.
 - 2026-12-23: X315 and X313 (`claude/project-thread-751ciw` @ 03b22e46480) may share _support_rows.py, tmle.py, sparse-arm tests, roadmap and inference docs. First ready lands first, subject to existing dependencies. X315 takes prior merges before its PR and preserves the other route and its evidence. No hold requested.
 - 2026-12-24: X316 (`codex/x316-risks` @ b8da26d12e79) will add measured targets in `_support_rows.py`. X237 #1303 @ f2bc91d981e4, X310 @ feec0717c49 and X313 @ 03b22e46480 may land ahead of X316. First ready lands first. X316 takes earlier merges before its PR and checks width, fold and exemption changes. No hold requested.
 - 2026-12-23: X314 (planning at b8da26d12e79) and X313 (`claude/project-thread-751ciw` @ 03b22e46480) may share arm counts, tmle.py, influence.py, evidence registry and inference docs. First ready lands first within existing dependencies. X314 takes prior merges and rechecks the DR-TMLE diagnostic before its PR. No hold requested.
+- 2026-12-24: X313 #1317 at 069171ee71c0 goes before X314 at 26a892ca2a3 on _support_rows.py, tmle.py and inference under the agreed order. X314 takes earlier merges.
 - 2026-12-24: X317 (`codex/x317-targets` @ b8da26d12e79) covers G42 targets. First ready lands first subject to existing dependencies. X317 takes earlier merges and checks shared support labels, inventory and tutorial output before PR.
 - 2026-12-24: X325 (fold variance and known ATT mass at b8da26d12e79) may overlap X313 (`claude/project-thread-751ciw` @ 03b22e46480) on tmle.py and CV and inference docs. First ready lands first within existing dependencies. X325 takes earlier merges and checks the affected routes before PR. No hold requested.
 - 2026-12-23: X315 (`codex/x315-variance` @ 868a7ec526b) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first subject to existing dependencies. X315 takes earlier merges and checks the combined tier list before PR. No hold requested.
@@ -32,3 +33,4 @@ next: Take in the three open reruns of 5.3 as they land; then the PR.
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
 - 2026-12-24: Revision X313 of `sparse-arm-support` is registered at `3bdec25cec2`; every gate passes.
 - 2026-12-24: X315 (`codex/x315-variance` @ 4acf85dd4e6) shares _arm_leverage.py with X313 (`claude/project-thread-751ciw` @ 894c73e2147). First ready lands first. X315 takes earlier merges and checks pooled weights and labels before PR.
+- 2026-12-25: Every rerun of 5.3 but `few_cluster_point_estimands` is registered on the branch (`eabe15c5ecb`).

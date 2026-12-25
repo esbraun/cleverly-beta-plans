@@ -1,9 +1,13 @@
 # X314 AdaptiveIPTW failure handling
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
 
 Static audit under [§1](plan.md#1-decision-and-scope) at library
 `066b8519f64`. Line numbers refer to `src/cleverly/estimators/iptw.py`
 unless otherwise stated. No runs, verdict changes or release clearance.
+
+## Availability first
+
+Before further AdaptiveIPTW fixtures, apply [the availability requirement](plan.md#required-coupled-updates-on-shared-paths) to the first 40 draws of every affected registered setting. Use the registered draw and fit pair, including the scene dispatch in `tests/studies/canonical_adaptive_iptw.py` (`_draw`, `_replicate`) and affected pairing, repeat and missingness studies. Compare per key, fold, targeted output and dependent contrast, preserving untargeted companions separately. Count failed targeting attempts even if a later attempt would succeed. Require no new lost fit or inferential output. Diagnose any miss here before proceeding. The present hold blocks launches and this route remains paused.
 
 ## Supported failure
 

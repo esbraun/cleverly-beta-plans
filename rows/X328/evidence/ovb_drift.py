@@ -8,6 +8,10 @@ studies' own learner has. FIT is `rule` (a rule learned in 10 folds, cv evaluati
 Law: W ~ N(0, I_p), logit g = -.4 + c (.4 W1 - .3 W2 + .2 W3) with c = 1 or 2, logit Q = -.5 + .8 A
 + .5 W1 - .4 W2 + .3 W4. The other covariates are noise that the main-terms logistic nuisances
 fit. The blip never changes sign, so the learned rule treats everyone and its value is E Q(1, W).
+The exception is PAIRS=1 at n = 2,000 with 10 covariates: the learned rule leaves about 1.5% untreated,
+and the drift of that fit holds its regret (plan-review.md, finding 4).
+SIGNAL=2 in the environment drops W3 and W4 from both models, so that the law fits in the 2 covariates
+of the studies' cells and one law can be read at the cell and at the cap.
 The truths are quadratures. `drift` is the error of an end less the sample mean of its exact
 influence curve, so the first-order noise cancels and few draws give the bias.
 """
@@ -41,6 +45,9 @@ N, P = int(sys.argv[6]), int(sys.argv[7])
 SCALE = {"moderate": 1.0, "weak": 2.0}[OVERLAP]
 B = SCALE * np.array([0.4, -0.3, 0.2, 0.0])
 C = np.array([0.5, -0.4, 0.0, 0.3])
+SIGNAL = int(os.environ.get("SIGNAL", "4"))
+assert P >= SIGNAL, "the law needs its signal covariates"
+B, C = B * (np.arange(4) < SIGNAL), C * (np.arange(4) < SIGNAL)
 STRENGTHS = ((0.03, 0.03), (0.3, 0.2))
 # Parameter: its weights on the arms (0, 1).
 TARGETS = {
@@ -75,7 +82,7 @@ TRUTH = truths()
 def one(seed):
     rng = np.random.default_rng([3281, seed, N, P, int(SCALE)])
     w = rng.normal(size=(N, P))
-    treat, eta = w[:, :4] @ B, w[:, :4] @ C
+    treat, eta = w[:, :4] @ B[:P], w[:, :4] @ C[:P]
     g = expit(-0.4 + treat)
     a = rng.binomial(1, g).astype(float)
     q = risk(a, eta)
@@ -132,7 +139,7 @@ def one(seed):
                         se_limit=abs(limit - point), licensed=getattr(b.limit_reading, "licensed", None),
                         status=result[name].support.label,
                     ))
-    return [dict(fit=FIT, pairs=PAIRS, overlap=OVERLAP, n=N, p=P, seed=seed) | r for r in rows]
+    return [dict(fit=FIT, pairs=PAIRS, overlap=OVERLAP, signal=SIGNAL, n=N, p=P, seed=seed) | r for r in rows]
 
 
 if __name__ == "__main__":
