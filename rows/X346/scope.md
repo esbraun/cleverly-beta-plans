@@ -1,6 +1,6 @@
 # X346 Read the fitted learners, not the live ones, when a result judges its own fit
 
-Opened on 2026-12-25 from the independent review of [X328](../X328/independent-review-check.md), finding 2. Not triaged.
+Opened on 2026-12-25 from the independent review of [X328](evidence/x328-independent-review-check.md), finding 2. Not triaged.
 
 ## Finding
 
@@ -11,7 +11,7 @@ X328 stores the count of columns when the fit completes. These readers still use
 - the learner names in a `FitConfiguration`;
 - every refit through the result, such as a refutation. After a change of the learner a refit gave .1685 where the fit gave .1661.
 
-The probe is `rows/X328/evidence-review/probe_other_readers.py`.
+The probe is [probe_other_readers.py](evidence/probe_other_readers.py).
 
 ## What to settle
 

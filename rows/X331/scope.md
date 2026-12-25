@@ -1,6 +1,6 @@
 # X331 Say how far the optimal rule's value interval can be trusted as covariates grow
 
-Opened on 2026-12-24 by [X328](../X328/plan.md), section 1. Not triaged.
+Opened on 2026-12-24 by [X328](../../archive/closed/2026-12-25-X328.md), section 1. Not triaged.
 
 ## Finding
 
@@ -9,7 +9,7 @@ the estimate falls short of it by the regret of the learned rule. With p covaria
 
 ## Evidence
 
-[drift.csv](../X328/evidence/drift.csv) and [optimal_drift.py](../X328/evidence/optimal_drift.py): cell S7's law and fit, noise covariates added, outcome model correct (main terms and their products with treatment), known mechanism, 10 folds.
+[drift.csv](evidence/x328-drift.csv) and [optimal_drift.py](evidence/x328_optimal_drift.py): cell S7's law and fit, noise covariates added, outcome model correct (main terms and their products with treatment), known mechanism, 10 folds.
 
 | n | p | bias, SE | coverage of the two-sided 95% interval | draws |
 | ---: | ---: | ---: | ---: | ---: |
