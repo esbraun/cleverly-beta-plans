@@ -255,3 +255,7 @@ The tried fix is `fix.patch`, against `f94d0682`. The probes are beside it.
 The row pushed this commit while the review ran. The new tests of the tried fix were put on it: 225 pass and 5 fail. Findings 4 and 1, both majors, and finding 9 are closed. The 5 failures belong to findings 2, 3 and 5. The study findings (7, 8, 10) are open.
 
 The tried fix is [fix.patch](evidence-review/fix.patch), against `f94d0682`. Its hunks in `_structural_leverage.py` and `structural.py` need a hand merge at `7996c4de`. The probe scripts are beside it.
+
+## Remediation
+
+All open findings are fixed in d099df35e261 with the tried patch, hand-merged: 2, 3, 5, 6 and 11 in the library and the docs, and 7, 8 and 10 in the study.
