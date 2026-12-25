@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Historical verifier reviewed and awaiting continuation design review on `codex/x316-risks` @ 8f693ae556ce.
+status: G14 continuation cleared for operator preflight on `codex/x316-risks` @ 8f693ae556ce.
 owner: Codex X316
-next: Review the revised declaration and executable brief before any GCP continuation. Preserve all original blocks including ID 44.
+next: Use this handoff merge as the operator pin. Require current USD 50 preview, VM guards, 45 tests and full validation of the two inherited trees before fitting missing IDs.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: Review the revised declaration and executable brief before any GCP continu
 - 2026-12-24: Preserved 79 base captures and six headers at ffb443b058e9. ID 44 historical rejection differs from current with identical estimate and SE. Diagnosis c3c5414b0938 and response 106f421c35c6. Worker and disk removed, no head or reduction. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Confidence plan repeat ac358c5f1489 passed at 99e32db353da. Retain ffb443b058e9 and 6719a962452d, no repeat of captured IDs. Both repos checked, #2648 order holds. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Verifier repeat aad5a48bf6ca and operations repeat b1be5da50af3 clean after corrections to canonical bytes, worker admission and receipt handling. Brief 3c06584cf897 requires 45 fixture checks before continuing. Pinned owners unchanged. Library `codex/x316-risks` @ 8f693ae556ce.
+- 2026-12-24: Study design repeat 8e260bc0ff63 passed on 3f74a7e3eb2e. Assign one Sol runner to continue from ffb443b058e9 with V and both original owners. Four hours maximum. No replacement draws, no G51. Library `codex/x316-risks` @ 8f693ae556ce.
