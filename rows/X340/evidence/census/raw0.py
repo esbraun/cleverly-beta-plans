@@ -144,7 +144,7 @@ def patched(data,fits,scaler,reference,**kw):
     r=orig(data,fits,scaler,reference,**kw); INFO["calls"]+=1
     mode=kw.get("truncation","off")
     if mode=="off": INFO["off"]+=1
-    om={id(f):omitted(f) for f in fits.values()}
+    ALT.clear(); om={id(f):omitted(f) for f in fits.values()}
     lev={}
     for name,e in r.estimates.items():
         fs=r.contributors[name]; sh=max(om[id(f)][1] for f in fs); hz=any(isinstance(om[id(f)][0],str) for f in fs)
