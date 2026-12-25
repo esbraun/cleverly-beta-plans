@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Say how far the optimal rule's value interval can be trusted as covariates grow](scope.md)
-status: plan ready (rev 6), no open finding
-owner: thread "Correct optimal-rule value support label [X331]"
-next: implementation, on a main that holds X329
+status: code written, waiting for its implementation review and independent review; the study waits for X332
+owner: thread "Build optimal-rule interval fix [X331]"
+next: the two reviews of the code, then the study of plan section 5 once [X332](../X332/row.md) is on main
 ---
 
 ## Log
@@ -18,3 +18,6 @@ next: implementation, on a main that holds X329
 - 2026-12-25: Independent challenge of plan rev 4 and its check landed ([check](independent-plan-review-check.md)). No blocker. Two majors, both about the label, to close before any code: its conditions select intervals that miss (1), and no gate would show it (10). The extension stands. Owner's decision needed: keep the label with corrected limits, or `experimental` at every fit that gets the extension.
 - 2026-12-25: plan rev 5 answers all eleven checked findings (plan section 10). It is written on the check's recommendation, `experimental` at every fit of the optimal value, in-sample included. Only section 2b changes under another answer. X334 opened for MOVER limits of nearly equal means.
 - 2026-12-25: owner's decision: the optimal rule's value always reads `experimental`, in-sample fits included. This closes the challenge's two majors. Plan rev 6 records it.
+- 2026-12-25: implementation started from plan rev 6 (sections 2b, 3, 4, 6).
+- 2026-12-25: order agreed with X332: X332 merges first. It adds a variance term to this value too, so this row's study is not declared or launched before X332 is on main, and the study's pass chances (the .98 ceiling included) are computed again with the new standard error. The user text on small effects (plan section 7) and the printed reason are written from those numbers.
+- 2026-12-25: code, tests and docs of sections 2b, 3, 4, 6 and 7 pushed to cleverly-tmle, branch `claude/project-thread-bfil0o`. Deviations from the plan are in [progress.md](progress.md).
