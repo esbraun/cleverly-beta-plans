@@ -14,12 +14,13 @@ and the nine known rows of `tests/canonical/survival_dr_tmle/paired-difference.c
 The page distinguishes the guards, later interval scales, possible binding
 errors and the user's responsibility for nuisance checks.
 
-## Pending public limits after X329
+## Public limits after X329
 
-X329 goes first in `src/cleverly/_support_rows.py`. Once clear, update only
-the limits in `_survival_dr_tmle_rows` (lines 8492–8558 at the library pin).
-Keep the key, qualifiers, attribution, cells and verdicts unchanged. Proposed
-text follows, preserving the existing scope limits and calibration readings.
+Library `42b6aabcc3b3075e6deeb0a48a461db03fb56e9f` implements the limits
+proposed at plans `b15f1f8183cb` on top of `1048d864bf3` (includes X329
+#1315). Only the G51 limits in `src/cleverly/_support_rows.py` changed
+in production. Keys, qualifiers, attribution, cells and verdicts stand.
+The public readings below summarize the text.
 
 **Shared.** Law L-S used two normal baseline covariates, one event type, binary
 baseline treatment held over five visits and right censoring. Primary checks
@@ -47,8 +48,23 @@ guard=() shares this evidence because both guards target the same bounded
 hazard score. Stopping rules differ. Only the corrected fit faced primary checks.
 Hazard LTMLE was a paired reference.
 
-Retain the in-sample gradient-boosting warning as a separate descriptive
-control, without implying theory covers other fits. Recheck the returned
-limits and evidence page together in repeat statistical review. The
-[G51 hold](g51-revision.md) remains. No scope decision, label change,
+The estimated limits retain the in-sample gradient-boosting warning as a
+separate descriptive check.
+
+## Verification and review
+
+`tests/unit/test_survival_guard_support.py` now checks the returned limits
+on both arms and the difference in the existing estimated and fully declared
+cases. This catches a missing public qualification even if the selected row
+ID stays right. The two declared guards must report the same limitation on
+the paired reference. Estimated fits must disclose stops and unresolved
+first-order error. No new fits, exemptions or threshold changes. Include
+these assertions in implementation review and the eventual PR description.
+
+Static inspection found no generated page reproducing these limits.
+`src/cleverly/_support.py:4616–4630` passes them to the support record.
+Ruff check and format check passed on both changed files. No Python, tests,
+probes or studies ran here. Check both guard tests when authorized and
+review the limits and evidence page together in repeat statistical review.
+The [G51 hold](g51-revision.md) remains. No scope decision, label change,
 study authorization or rerun follows from these corrections.
