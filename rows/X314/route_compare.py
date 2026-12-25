@@ -76,7 +76,8 @@ def validate(record, kind, i):
         for field in context:
             _require(error[field] is None or _text(error[field]), field)
         for field in ("scale", "score"):
-            _require(_numeric(error[field]), field)
+            value = error[field]
+            _require(_numeric(value) or (type(value) is list and all(map(_numeric, value))), field)
         _require(not targets and not record["exits"] and not record["scores"], "refusal")
         return
     for row in targets.values():
@@ -94,7 +95,8 @@ def validate(record, kind, i):
 
 
 def _outputs(kind):
-    return ("psi", "se", "ci", "band") if kind in BANDS else ("psi", "se", "ci")
+    fields = ("psi", "supplies_inference", "se", "ci")
+    return (*fields, "band") if kind in BANDS else fields
 
 
 def _available(row, field):
@@ -102,6 +104,10 @@ def _available(row, field):
     if row is None or row[field] is None:
         return False
     if field == "psi":
+        return True
+    if not row["supplies_inference"]:
+        return False
+    if field == "supplies_inference":
         return True
     if field == "se":
         return row[field] > 0
@@ -118,9 +124,10 @@ def _counts(kind, keys, before, after=None):
     union = set()
 
     def count(test):
-        selected = {i for i in keys if not test(before[i])} if after is None else {
-            i for i in keys if test(before[i]) and not test(after[i])
-        }
+        if after is None:
+            selected = {i for i in keys if not test(before[i])}
+        else:
+            selected = {i for i in keys if test(before[i]) and not test(after[i])}
         union.update(selected)
         return _keys(selected)
 
@@ -188,6 +195,8 @@ def _pair(kind, before, after):
             changes[i] = dict(fields=diff, values=values, qualifications=qualifications)
     return dict(
         paired=_keys(paired),
+        exit_transitions={i: [before[i]["exits"], after[i]["exits"]]
+                          for i in sorted(paired) if before[i]["exits"] != after[i]["exits"]},
         unverified=unverified,
         losses=_counts(kind, paired, before, after),
         gains=_counts(kind, paired, after, before),
@@ -227,6 +236,8 @@ def compare(records, draws=40):
         review |= any(r["unavailable"]["union"]["count"] or r["target_discrepancies"]
                       or r["warnings"] or r["score_failures"] for r in roles.values())
         review |= any(p["changes"] for p in pairs.values())
+        review |= any(not row["conv"] for r in roles.values()
+                      for exits in r["exits"].values() for row in exits)
         routes[kind] = dict(verified_triples=_keys(triples), roles=roles, pairs=pairs)
     return dict(draws_per_kind=draws, complete=complete,
                 requires_review=review or not complete, routes=routes)
