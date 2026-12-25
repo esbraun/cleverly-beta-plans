@@ -115,4 +115,4 @@ Fixed on cleverly-tmle `claude/project-thread-mf2t03` at `3113d450`.
 
 One control changed its expected status: with both checks removed, the interaction coefficient over a constant cell reads `few_deciding_units_plugin` and not `influence_curve`, because the cell's residuals are now exactly zero.
 
-To follow up in plan 5.2: on the RM19 laws "auto" moves the doubly robust estimate by up to 1.4e-3 from its value at .9995. The screen of registered studies must say why.
+To follow up in plan 5.2: on the RM19 laws "auto" moves the doubly robust estimate by up to 1.4e-3 (.07 standard errors) from its value at .9995, although no initial prediction is below .3 or above .75. The reductions have extreme values on a few rows. Without a clip after each step, up to 28 targeted predictions pass .9995, and the alternation settles at another solution. Both fits converge with scores near 1e-17. The screen must compare the coverage of the registered DR-TMLE laws under both settings.
