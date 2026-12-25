@@ -17,3 +17,5 @@ Run on 2026-12-25 at cleverly-tmle `36e56a91`. The scripts read each other from 
 | `exact.py`, `cover.py`, `cover2.py`, `t1.py`, `width.py`, `paired.py`, `rank.py`, `score2.py`, `silent.py` | the review's checks of rev 1, run against the first prototype |
 
 `prototype.patch` is the rev 2 prototype. It covers the variance and the degrees of freedom on the point and longitudinal routes, and not the score, the joint test or the refit rule.
+
+The `rev2-*.py` scripts are the second review's: the form from explicit matrices, the joint test, certainty units, the score's cells, a hidden constant cell and two units in a pair. Drop the prefix to run them.

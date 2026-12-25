@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: plan rev 2 written after review 1 (2 blockers, 6 majors, all answered), in a repeat review. No library code.
+- State: plan rev 3 written after two reviews, all findings answered, in a last short check. No library code.
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
