@@ -11,3 +11,12 @@ Independent review in a fresh context of cleverly-tmle `6ec8c3c8..d50c1eed` (cod
 | 4 | minor | Five mutations of the price's wiring, and a tripled constant, passed the tests | Tests of columns, terms, spread per term, horizons, levels, and one calibration timing per term |
 | 5 | minor | Unpriced work not stated (fallback trials, repeated censoring predictions, cross-validation scores) | Stated in the module and on the page |
 | 6-10 | nit | Stale docstrings, two record sets, "square of w" | Fixed |
+
+## Repeat review
+
+Of `d50c1eed..2314abe1`: every finding fixed, three minor points and four nits left. Fixed: a
+check-cell timing now fails when the two Newton laws are swapped; tests cover the levels and nodes
+of a whole fit's price; the guide says that further horizons cost much less than the first, that
+the timed designs have 20 nodes, and that the check ratios are medians. Left as it is: a treatment
+Newton constant divided by 3 passes, as the test's comment says (treatment fits are about 5% of
+the Newton time).
