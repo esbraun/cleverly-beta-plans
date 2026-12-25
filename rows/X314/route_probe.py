@@ -114,9 +114,17 @@ def job(k):
         i=i,
         exit=str(fm.reduction.exit_reason),
         conv=bool(fm.reduction.converged),
-        ate=[float(r[n].psi) for n in list(r.estimates)[:1]]
-        if hasattr(r, "estimates")
-        else None,
+        out={
+            n: [
+                float(v)
+                for v in (
+                    r[n].psi,
+                    r[n].std_error,
+                    *(r[n].ci if r[n].ci is not None else (float("nan"),) * 2),
+                )
+            ]
+            for n in list(r.estimates)
+        },
     )
 
 

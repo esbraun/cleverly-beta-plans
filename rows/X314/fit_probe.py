@@ -132,6 +132,27 @@ def job(i):
             if x is not None
         ],
     }
+    row["all"] = [
+        [float(v) for v in np.abs(np.asarray(x.score)).ravel()]
+        for x in (fm, rec, fm.mechanism)
+        if x is not None
+    ]
+    tr = [
+        t
+        for t in (
+            getattr(rec, "treatment_audit", None) or getattr(rec, "audit", ()) or ()
+        )
+        if t.get("population") == "production" and t.get("blocks")
+    ]
+    if tr:
+        t = tr[-1]
+        row["last"] = [
+            str(t["step"]),
+            [
+                [b.get("segment_reason"), b.get("alpha"), b.get("projected_rows")]
+                for b in t["blocks"]
+            ],
+        ]
     for name, value in zip(("ey1", "ate"), truth, strict=True):
         item = result[name]
         row[name] = [

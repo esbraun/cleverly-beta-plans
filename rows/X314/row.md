@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: waiting for independent review. Focused repeat on library `codex/x314-availability-fix` @ 26a892ca2a3b0dbeae753083b1e5956a1c09a555 under [rev 12](plan.md).
-hold: no launched run and no cleverly-tmle merge until the candidate no longer refuses the registered missing-outcome fits, by leaving the shared-route checks out or by showing no loss, and findings 2 and 3 are answered, see [the fourth review](independent-plan-review-4.md)
+status: fifth independent review of [plan rev 12](plan.md) done at library 26a892ca2a3b, hold kept. The three repairs work. Two registered studies still lose fits.
+hold: no launched run and no cleverly-tmle merge until no registered property cell of the affected studies loses fits that today's code returns, and the movement-limit rule can be passed, see [the fifth review](independent-plan-review-5.md)
 owner: Codex X314
-next: Outside reviewer, please repeat [route_probe.py](route_probe.py) on 40 keys per kind and [fit_probe.py](fit_probe.py) on M1000 auto 15 and M2000 auto 165 per [review 4](independent-plan-review-4.md) and [protocol](frozen-acceptance.md). The complete treatment step is unchanged. Please report any new loss by key and reason.
+next: Owner, make the missing-outcome ratio veto a diagnostic, accept an unfinished finite outcome step as a partial step, apply the exclusion zone to the accepted probability, and widen the held-fit definition. Check with [cell_probe.py](cell_probe.py) and [route_probe.py](route_probe.py), then ask for a repeat with the commit.
 ---
 
 ## Log
@@ -39,3 +39,4 @@ next: Outside reviewer, please repeat [route_probe.py](route_probe.py) on 40 key
 - 2026-12-25: [Smoke brief](route-smoke-brief.md) at 12f744032977. [Operator](route-operator-repeat.md) and [VM](route-vm-repeat.md) repeats clean. [Handoff](../../handoffs/X314.md) updated. No launch. Outside repeat still pending.
 - 2026-12-24: Pushed `codex/x314-availability-fix` @ 26a892ca2a3b0dbeae753083b1e5956a1c09a555 for the focused outside repeat. [Missing](missing-code-review-12.md), [outcome](outcome-code-review-12.md) and [movement](movement-review-12.md) reviews clean. [Caller review](coupling-review-12.md) requires X141 trace synchronization before harness use or release. No fixture expansion, study or clearance.
 - 2026-12-25: X140 (cleverly-tmle #1320 at 38840381b4dd) goes first on `docs/roadmap.md`. X314 at 26a892ca2a3b remains held. Build its later F44(f) edit on the merged roadmap.
+- 2026-12-25: [Fifth independent review](independent-plan-review-5.md): 2 blockers, 1 major. The repairs work: 0 of 360 route fits and 0 of 400 ordinary fits are lost. But the ratio veto refuses 33 of 40 `mechanism_drift` fits of `composite-missing-drtmle`, and the outcome step refuses 19 of 240 `projection-methods` fits. Today's code returns all of these. Hold kept.
