@@ -150,7 +150,9 @@ For a difference of two learned values under MOVER (two strata, two levels) each
 
 ## 2b. The label (the owner's decision)
 
-**Recommended: `experimental` at every learned-rule fit, in sample included.** Rev 4 recommended `supported`, on the claim that only a learner that selects a model still misses. The independent challenge showed that the claim is false (finding 10), so the first card was withdrawn and the owner is asked again.
+**Decided by the owner on 2026-12-25: `experimental` at every learned-rule fit, in sample included** (option (a)). The repair ships. Options (b) and (c) are closed.
+
+The owner decided on these facts, after the independent challenge had shown that rev 4's reason for `supported` was false (finding 10):
 
 - With an outcome model that has treatment-by-covariate terms, the corrected interval covers about .93 to .94 at small effects. One case is lower: with no effect for 60% of units and one hinge term it covers .91 to .93.
 - A learner whose rule has few coefficients still misses. With `y ~ a + w`, 2,000 rows, 5 or 10 folds and effects from 0 to .15 on the logit scale, it covers .88 to .94 for the value (today .87 to .93) and .85 to .92 for the contrast with treating no one (today .83 to .92). That model is correct there, and it is the commonest outcome model. The user guide asks for treatment-by-covariate terms because the rule needs them. It does not say that the interval fails without them.
@@ -159,7 +161,7 @@ For a difference of two learned values under MOVER (two strata, two levels) each
 
 | option | what changes |
 | --- | --- |
-| **(a) `experimental` at every fit** (recommended) | all `P11` rows leave the registry and stay as evidence. The repair ships all the same |
+| **(a) `experimental` at every fit** (chosen) | all `P11` rows leave the registry and stay as evidence. The repair ships all the same |
 | (b) the cross-fitted rows keep `supported` | the numbers above go into the limits of every row and the user guide. `T43` (in sample) loses its row: it cannot be repaired, its bias at small effects is up to +.97 SE and it covers .869, measured for `T57.in_sample` with no effect, where every rule has the same value ([X331 check](../X331/independent-plan-review-check.md)) |
 | (c) `supported`, with V^-2 sum T_vu^2 in place of the products | it covered .95 or more in every case tried, main terms and BIC included. The interval is 20% longer on the study's law, 49% with 20 covariates and 65% with boosting. It changes the method, so sections 2 to 5 are planned and challenged again |
 
@@ -298,7 +300,7 @@ No new estimator, engine, target, estimand or result class. One option (`fold_co
 ## 8. Order and dependencies
 
 1. This plan's review and the independent challenge.
-2. The owner's answer on section 2b. Under (a) or (b) only that section and the registry edits wait for it. Under (c) the term, its tests and the study wait for a new plan and challenge; the pair fits, storage and readers do not change.
+2. The owner's answer on section 2b: given on 2026-12-25, (a). Under (a) or (b) only that section and the registry edits wait for it. Under (c) the term, its tests and the study wait for a new plan and challenge; the pair fits, storage and readers do not change.
 3. Code. X331's code started on 2026-12-25 and touches the same builders and the same estimate class. **This row merges first**, agreed with X331's threads: X331's study reads the SE that this row changes, so that study waits for it. Each side tells the other before it pushes to a shared construction site, and whichever merges second extends the shared site test.
 4. X330 moves `_support_rows.py`: whichever is second rebases.
 
