@@ -17,3 +17,4 @@ scaling: S4 | X137 Longitudinal history designs and pooled stacks | R+2 live his
 - 2026-12-24: plan review 3 (`plan-remaining-review-3.md`): no blocker, 2 majors, all adopted in rev 4.
 - 2026-12-24: plan review 4: no blocker or major; its 3 minors are fixed in rev 5. Plan phase done.
 - 2026-12-24: implementation phase claimed; branch `claude/project-thread-yxkfho`.
+- 2026-12-24: X137 #1319 4951a706ff27 precedes X316 (codex/x316-risks @ 42b6aabcc3b) on shared files. X316 takes the merge before its PR. No action for X137.
