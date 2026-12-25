@@ -21,10 +21,11 @@ Shared test edits:
 - `tests/tiers.py`: the new module joins the `ONCE` list, because its subject is the registry declaration.
 - `tests/unit/test_missingness_tilt_interval_registry.py`: a cross-fitted fit whose outcome model builds 83 columns was asserted to stay licensed. It now reads descriptive. This is the change itself.
 - `tests/unit/test_censored_pit.py`: the row of a rejected calibration test now ends "rejected; see its scope_sentence", because that sentence states when a correct model fails the test.
+- `tests/memory_budget.py`: the second test of `test_rm18_comparator_density_diagnostic.py` joins `GUARDED`. It runs the same fit as the listed one, and CI refused it for lack of memory beside a heavy test. This is not caused by the change.
 
 ## Docs
 
-Updated: `validation-methods.md` (new section "Covariates and columns against the rows"), `continuous-time-longitudinal.md`, `continuous-time-survival.md`, six method evidence pages, and the user guide's `sensitivity.md`.
+Updated: `validation-methods.md` (new section "Covariates and columns against the rows"), `continuous-time-longitudinal.md`, `continuous-time-survival.md`, six method evidence pages, the validation grid, and the user guide's `sensitivity.md`.
 
 Docs-waiver: docs/development/pull-requests.md: the change adds one module to a tier list, and the procedure is the same
 Docs-waiver: docs/development/testing-strategy.md: the change adds one module to a tier list, and the tier rules are the same
