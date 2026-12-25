@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: Stopped on historical versus current interval definitions. Preserve every captured ID. No registration, G51 or adaptive work. G17 excludes 3160503.
+- State: Implement verification only. No active worker, study permission, registration or adaptive work. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 4332c5dfc772. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: none. First census stopped on the ID 44 archive check. Worker and disk gone.
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Review rejection-response.md and revised width-plan section 4 and width-design.md. No fits before fresh implementation and design clearance.
+- Next step: Implement the versioned verifier without changing the pinned capture routine. Independent implementation and recovery design reviews before any continuation.
