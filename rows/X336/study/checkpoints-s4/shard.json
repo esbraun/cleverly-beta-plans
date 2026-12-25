@@ -1,0 +1,38 @@
+{
+ "complete": false,
+ "declared": true,
+ "head": "89fd4bbcc6d848a1890e859511153a81bf3cfc33",
+ "index": 4,
+ "key": "bc960cc6a36b39afb5e5890ecbc232da1d44378db6d6ec1d617384f2f766678a",
+ "keys": 179000,
+ "machine": {
+  "blas": [
+   "openblas 0.3.31.dev SkylakeX",
+   "openblas 0.3.34.106.0 SkylakeX"
+  ],
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+ },
+ "n": 2000,
+ "replicates": 2000,
+ "run_key": {
+  "declaration": "b661f9862cfa68f779cebdcbdde8c4441298cb56e0ca218700fe1597d4b46193",
+  "git": {
+   "clean": true,
+   "head": "89fd4bbcc6d848a1890e859511153a81bf3cfc33"
+  },
+  "n": 2000,
+  "replicates": 2000,
+  "versions": {
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "python": "3.13.18",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "runs": [],
+ "seconds": 0,
+ "shard": "4/4",
+ "slug": "replicate-thin-projections",
+ "total": 4
+}
