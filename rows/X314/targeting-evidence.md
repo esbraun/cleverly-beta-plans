@@ -1,5 +1,24 @@
 # X314 registered evidence for the treatment change
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
+
+## What review 4 changes
+
+At 68579f9b8f0 the three canonical prefixes returned all 60 fits. This
+does not restore the prior verdict. [Review 4](independent-plan-review-4.md)
+finds losses on four missing routes and on ordinary and sparse inputs.
+Reassess the actual bounded recovery and outcome solver changes against
+the whole inventory. Track the separate movement disposition, actual
+score-check failures and changes to clear support even for available fits.
+
+**X141 trace dependency.** At 26a892ca2a3 the private Newton kernel has
+an additional active-column input. The source hash in
+`tests/unit/test_x141_p3_traced.py` still names the earlier kernel.
+After the availability check, align the independent copy in
+`tests/diagnostics/x141_p3_c1/traced.py` and verify its callers, error
+paths and returned details before updating the pin. Keep the original
+uncoupled comparison and verify the new mode separately. Declare this
+shared-test edit for review and in the library PR. Recheck any affected
+harness provenance. Do not accept a new hash alone.
 
 ## What review 3 establishes
 
