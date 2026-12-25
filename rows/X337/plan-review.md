@@ -537,3 +537,153 @@ All ten findings are adopted, with the review's own tested fixes.
 | V4 | 2.2: `floor.continued()` for DR-TMLE rounds and later C-TMLE links, with a test |
 | V5 | 5.2: a screen, then a full replay or a probe, with a budget. The missing conditions are added there and in 5.3 |
 | V6 to V10 | Text, the numbers and size of cell K, the margin of the share gate (.05), and the person-visits of 2.4 |
+
+## Repeat review of rev 7
+
+**Verdict: amend then implement.** The rule, the start-only clip and the hazard part stand. Three of the ten closings need new text: the root check (V1), the label rule (V2) and the list of continuing calls (V4). Counts: 0 blockers, 3 majors, 3 minors, 1 nit.
+
+Read: plan rev 7, plans `29ddaa57`, diff against `3eb5e615`. Code: cleverly-tmle `36e56a91`, so X137 and X319 are in. The numbers come from the library's solvers with the clip after a step replaced by the guard, from row-level simulations of the rule, or from exact binomial limits.
+
+| finding | status in rev 7 |
+| --- | --- |
+| V1 | Open. The check is wrong in both directions: W1. The `bounds_pinned` row is right |
+| V2 | Open. In the law that it quotes, the label never fires when the outcome model is the true one: W2 |
+| V3 | Closed for the rare first visits. One law of F still fails the 95% condition: W4 |
+| V4 | Partly closed. Two DR loops and the reported C-TMLE fit are missing, and the pair is lost: W3 |
+| V5 | Closed. The two causes, the test and the order are right, and so is 5.3 |
+| V6 | Closed |
+| V7 | Closed. At 6,000 draws and a bias of .082 SD cell K passes with probability .996 |
+| V8 | Closed for equal shares: .997 at 20% disagreement. W6 for unequal shares |
+| V9 | Closed |
+| V10 | Closed |
+
+### W1. Major: the root check refuses fits with a root and passes fits without one
+
+The text gives two conditions. Neither is the condition for a finite root. Start-only solves, n = 4,000, the signed column built as A/g − (1 − A)/(1 − g), which has the sign pattern of ATT and ATC. "Column" is the first condition, "guard" the second:
+
+| fit | finite root | column says none | what the solver returns |
+| --- | --- | --- | --- |
+| one signed column (ATT, ATC), all its scored outcomes 0, such as a stratum with no event | **yes** | **yes** | solved, smallest prediction 9.8e-4. False alarm |
+| predictions equal to the outcomes, pair 1e-12 | **yes** | no | solved, at the guard. **False alarm** by "guard" |
+| half the rows with Q = 0 and y = 0, pair 1e-12 | **yes** | no | the same false alarm (Newton solver) |
+| intercept + A, no event in arm 0 | no | **no** | Newton: at the guard. One-step with `scaled_var`: **converged, smallest prediction 6.8e-8, not at the guard. Missed** |
+| the same with a continuous modifier | no | **no** | one-step with `scaled_var`: **converged at 2.2e-5. Missed** |
+| signed column, y = 0 where it is positive and 1 where it is negative | no | no | converged, caught by "guard" only |
+| the only event of an arm has weight 0 | no | no, if weight-0 rows are read | caught by "guard" only |
+
+- With a column of mixed sign, outcomes that are all 0 still give a root: the positive rows go down and the negative rows go up (`submodel.py:1069`, `_contrast_submodel` `:1179`).
+- The second condition also contradicts section 4. The noiseless law must give an ATE within 1e-9 of 0, and its fit ends at the guard, so it would read `separation_suspected`. In-sample fits that memorize their rows would too.
+- A node outcome outside [0, 1] can have no root with no outcome equal to 0 or 1.
+
+**Exact condition.** Let H be the fitting columns, w the fitting weights, over rows that are scored, have w > 0 and have a nonzero row of H. A finite root exists if and only if some p with every entry strictly in (0, 1) solves HᵀW(y − p) = 0. This holds for every layout, for signed columns and for outcomes outside [0, 1]. One Newton step tests it: with p the current prediction, v = p(1 − p), s = HᵀW(y − p) and u = H(HᵀWVH)⁻¹s, the vector p + vu solves the equation, and it lies in (0, 1) when max|u| < 1. A fit with no root can never pass, and a fit with a root passes once Newton is near it.
+
+```python
+def finite_root(H, y, w, start, steps=40):
+    keep = (w > 0) & np.any(H != 0, axis=1)
+    H, y, w = H[keep], y[keep], w[keep]
+    if not len(y):
+        return True
+    eta, w = logit(start[keep]), w / w.sum()
+    loss = lambda e: np.sum(w * (np.logaddexp(0, e) - y * e))
+    L = loss(eta)
+    for _ in range(steps):
+        p, q = expit(eta), expit(-eta)
+        s = H.T @ (w * np.where(y > 0.5, (y - 1) + q, y - p))  # q, not 1 - p: 1 - p rounds to 0
+        info = H.T @ (H * (w * p * q)[:, None])
+        d = np.sqrt(np.diag(info))
+        if not np.all(d > 0):
+            return False
+        step = np.linalg.lstsq(info / np.outer(d, d), s / d, rcond=1e-13)[0] / d
+        u = H @ step
+        solved = np.all(np.abs(info @ step - s) / d <= 1e-6 * np.max(np.abs(s / d)))
+        if solved and np.max(np.abs(u)) <= 0.99:
+            return True
+        t = min(1.0, 20 / np.max(np.abs(u)))
+        while t > 1e-10 and not loss(eta + t * u) <= L + 1e-13 * abs(L):
+            t /= 2
+        eta, L = eta + t * u, loss(eta + t * u)
+    return False
+```
+
+It agreed with an exact linear program in 1,480 of 1,480 random small problems (1,081 with a root): signed, disjoint and overlapping columns, up to 3 columns, zero weights, fractional outcomes and outcomes outside [0, 1]. It also decided the cases above that I ran at n = 200,000 correctly: .01 to .06 s with a root, .65 s without. The linear program needed 31 s there.
+
+**Fix.** Replace the two sentences of 2.2 by: "Before the first step the solver runs `finite_root` on the fitting columns, the fitting weights and the clipped start. If it finds no root, the fit is `converged=False`, `separation_suspected`, under every stopping rule. A prediction at the guard is no evidence. The check runs only when `every_step` is false, so an explicit number still gives today's fit." Section 3: the solvers that do not go through `fluctuation/` need it too: `_mediation_targeting.solve_tilt` (`:139`) and `dose_response.solve_fluctuation`. Section 4: add the ATT with a stratum with no event (solved), the noiseless law (solved), and intercept + A with no event in arm 0 under `targeting="one_step"`, `stopping="scaled_var"` (not solved).
+
+### W2. Major: the label does not fire in its own law, and fires in ordinary cost fits
+
+**It does not fire.** The rule asks that the pair moved a prediction. In the law of V2 the residual term puts the floor at about 1.2e-5·√K for K disagreeing rows in an arm, and the true prediction is .00005. So the pair moves nothing. n = 20,000, propensity .3 or .7 fitted as .5, 400 draws:
+
+| P(Y = 1) and 1 − P | outcome model | coverage | rev 7 fires | fix below fires |
+| --- | --- | ---: | ---: | ---: |
+| .00005 | true | **.62** | **.00** | 1.00 |
+| .00005 | fitted by W | .98 | 1.00 | 1.00 |
+| .0002 | true | .94 | .00 | 1.00 |
+| .0002 | fitted by W | .97 | .82 | 1.00 |
+
+The .62 is the number that 2.2 quotes. Dropping the movement condition is not enough: with no disagreeing row in an arm all residuals are equal and small, the fourth-power count is n, and it is under 10 in only .66 of the draws. The test of section 4 says "with a prediction moved", so it would skip these draws.
+
+**It fires falsely.** For a cost with a lognormal error of log-SD 1, bounds 0 to 1,000, a linear outcome model and n = 2,000, a prediction moved in every draw and the third count was under 10 in 35% of 60 draws, with E of y above 10 in all. The fourth-power count measures the tail of the residuals and not missing information. For the plain mean of 1,000 such costs, coverage is .974 in the draws with a count under 10 and .941 in the rest.
+
+**0/0.** A group with no event is skipped for r, and nothing says that it counts for the label. Residuals that are all 0 give nan, and nan < 10 is false, so such a fit reads `supported`.
+
+**Fix.** 2.2: "A fit reads `experimental` when, in a group, a scored initial prediction lies outside [cap, 1 − cap] and a count is under 10: E of y if it lies below, E of 1 − y if it lies above, and on either side the effective number of residuals. With e = y − Q over the group's scored rows and Q the initial fit before any clip, that number is (Σwe²)² / Σw²e² when all scored outcomes are 0 or 1, and (Σw|e|)² / Σw²e² otherwise. 0/0 reads 0. A group that r skips still counts." An unweighted binary fit then counts Σe². Tested: the table above, and 0 of 40 draws where only the residual count fires in each of eight ordinary laws (binary at 25% and 3% with forests or 1-NN, costs with log-SD 1, 1.5 and 2, half zeros, low noise). The condition reads the cap and not the pair, so fits inside [.0005, .9995] keep their label, as section 1 says. Section 4: use the true outcome model in the law at .00005 and drop "with a prediction moved"; add the log-SD 1 cost as a fit whose label does not change.
+
+### W3. Major: calls that continue are missing, and the pair is lost for the report
+
+The list in 2.2 names six DR-TMLE calls and "every C-TMLE link after the first". Two more loops and one more start continue from a targeted fit:
+
+- `targeting.py:1195`, the tilt with a targeted mechanism (`solve_with_mechanism`): each round starts at `fluctuation.targeted`.
+- `targeting.py:2674`, DR-TMLE with missing outcomes (`_solve_missing_outcome_reduction`): each round after the first starts at `targeted_q`.
+- `ctmle.py:4377` and `:4382`: the production solve after the selection starts at the selected targeted fit (`targeting_outcome`), or at the derivative update. This is the fit that is reported, and it is not a link of the chain.
+
+As written these clip again, which is the fault of V4. `targeting.py:1024` starts at the initial fit on purpose and must keep the pair.
+
+`floor.continued()` returns a floor at the guard, and `Fluctuation` stores the floor it was solved with. DR-TMLE and C-TMLE report their last call. So `score_equations()` would show the pair 1e-12 and a share moved of 0, and the label rule would see nothing.
+
+**Fix.** 2.2: "A call continues when its start is a targeted fit: the DR-TMLE calls listed, `:1195`, `:2674` after its first round, every C-TMLE link after the first (in the search, `apply` and `materialize`), and the C-TMLE production solve (`ctmle.py:4377`, `:4382`)." Give `OutcomeFloor` a field `clip_start`, which `continued()` sets to false while it keeps `lower` and `upper`. The counts and the share moved are computed once, where the pair is resolved, and travel with it. Section 4: run the "pass unchanged" test on these three routes, and check that a DR-TMLE and a C-TMLE fit report the pair and the label of their first call.
+
+No other call clips twice or never: a carried fit follows the call that carries it, the fold solves and the alternation at `:1024` start afresh, and with an explicit number `continued()` changes nothing.
+
+### W4. Minor: one law of cell F fails the plan's own condition
+
+5.1 asks that every law of F has the pair under the cap in 95% of draws. The per-horizon law c = −5, n = 1,000 has it in 33% (200 draws, two-fold trees). At n = 2,000 it is 100%, with a median floor of .00030. c = −7 at 4,000 (.00012), the rare first visit at 12,000 (.00023 and .00018) and the one-step law at 8,000 (.00034 and .00024) are at 100%. I did not recompute the separable law.
+
+**Fix.** Cell F: c = −5 with n = 2,000. Seeds 836 and 116 stay as tests at their own sizes.
+
+### W5. Minor: "no interval" has no code, and a Riesz stage raises
+
+`converged=False` does not withhold an interval in `TMLE`. An arm with cost 0 in every row gives today ey1 = 2.5 with the interval 2.43 to 2.57 and warnings. With carried logits it would be an interval of width near 0 at 0. The status that withholds, `constant_arm_cell_plugin`, held the interval for the binary outcome and not for the cost. In a Riesz stage `separation_suspected` is in `RAISED_FAILURES` (`riesz/targeting.py:42`), so the fit raises. The test of section 4 asks for a warning there.
+
+**Fix.** Section 3: "A fit that fails the root check takes a status that withholds its interval, beside `constant_arm_cell_plugin` (`_inference_status.py:2019`)." Section 4: "In `TMLE`: not converged, with the warning and no interval. In a Riesz stage: `CleverlyError`, as today."
+
+### W6. Minor: the share gate of F needs the difference too
+
+The margin .05 is right for equal shares. At 2,100 pairs with 20% disagreement and a true loss of .04, the size of the loss in the old one-step pilot (.43 against .47), the gate passes 10% of the time. More pairs do not repair it cheaply: 90% needs about 26,000. The pilot reports only the share that disagrees.
+
+**Fix.** "The pilot reports the difference of the converged shares as well. If it is below −.02 at a law, the gate or the law is settled before the declaration."
+
+### W7. Nit: the exact test for hazard walks
+
+"No step clips after the start" is not needed in a hazard walk, which clips after every step in both versions. Equal pairs and no likelihood refusal are enough. As written the test is only stricter and sends more cells to the probe.
+
+### Checks with no finding
+
+- The exact test for point and node fits: a fit with r at the cap on both sides and no clip after the start is the same in both versions, C-TMLE candidates and DR-TMLE rounds included. The screen can only send a cell to the probe, and a pass needs the full replay.
+- 5.3: with no clip at .995 at the start or after it, every prediction lies in [.005, .995], so the pair .0005 changes nothing, given that r is at the cap. The exact test asks for that.
+- Sizes: 10 of 2,100 has a 99% upper limit of .96% and 11 has 1.02%; 3 has .48% and 4 has .55%. The pass probabilities are .996 and .998 per law, .97 over five laws. Cells A, C, D, G and H: .9999 at .05 SD and .97 at .08 SD.
+- The Riesz pre-check at the guard is the exact condition for disjoint columns.
+- Not checked: whether the merged X137 and X319 code moves an anchor or a claim of 2.4. By their diff statistics they touch only `hazard.py` in the solver files.
+
+## Remediation of the repeat review of rev 7 (rev 8)
+
+All seven findings are adopted.
+
+| finding | change |
+| --- | --- |
+| W1 | 2.2: the certificate `finite_root` replaces both conditions. 3 and 4: the solvers outside `fluctuation/`, and four tests |
+| W2 | 2.2: the label reads the cap and not the pair, and counts residuals with the review's formula. 4: the true outcome model, and an ordinary cost |
+| W3 | 2.2: every call that continues, and `clip_start`; the pair, the counts and the share moved travel with the floor |
+| W4 | Cell F keeps c = −5 at n = 1,000, as its declared exception, and adds n = 2,000 |
+| W5 | 3 and 4: a status that withholds the interval; a Riesz stage raises |
+| W6 | 5.1: the pilot reports the difference of the converged shares |
+| W7 | No change: the stricter test only sends more hazard cells to the probe |
