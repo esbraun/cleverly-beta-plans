@@ -1,8 +1,9 @@
 """X341: the omitted-variable ends of a learned rule under boosting, from X328's `ovb_drift.py`.
 
 Run in a cleverly-tmle venv: SIGNAL=2 python rule_probe.py OUT.csv SECONDS JOBS rule moderate 3000 2
-The law is binary, and its learned rule treats everyone, so its value is E Q(1, W). Both nuisances
-are boosted. `drift` is the error of an end less the sample mean of its exact influence curve.
+The law is binary with a positive effect everywhere, but a boosted rule leaves some rows untreated. So
+each fit is scored against its own fold rules, read on its rows: the value that they lose is taken off
+E Q(1, W), and the scale is the mean over the folds. The curve reads each row's own-fold rule. Both nuisances are boosted. `drift` is the error of an end less the sample mean of its exact influence curve.
 """
 
 import os
@@ -20,6 +21,7 @@ import pandas as pd
 from cleverly.estimators import TMLE
 from cleverly.exceptions import CapabilityError
 from cleverly.interventions import LearnedRule, Static, Stochastic
+from cleverly.interventions.learned import fold_rules
 from cleverly.sensitivity import omitted_variable as ov
 from scipy.special import expit
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -117,12 +119,26 @@ def one(seed):
         .single()
     )
     rows = []
-    for name, (w0, w1) in TARGETS.items():
+    treated = np.asarray(fold_rules(result.nuisance), dtype=float)
+    treated = treated if treated.shape[0] == N else treated.T
+    w1 = treated.mean(axis=1)
+    w0 = 1.0 - w1
+    # A row's curve reads the rule of its own fold, the only one that did not see its outcome.
+    own = np.full(N, np.nan)
+    for v, (_, test) in enumerate(result.nuisance.folds):
+        own[test] = treated[test, v]
+    assert np.isfinite(own).all()
+    for name in TARGETS:
         psi, s2, nu2 = TRUTH[name]
-        weight = np.where(a == 1, w1, w0)
+        lost = np.mean(w0 * (risk(1, eta) - risk(0, eta)))
+        psi -= lost
+        full = np.mean(1 / g)
+        nu = np.mean([np.sqrt(np.mean(d / g + (1 - d) / (1 - g)) / full) for d in treated.T])
+        nu2 *= nu**2
+        weight = np.where(a == 1, own, 1 - own)
         inverse = weight / np.where(a == 1, g, 1 - g)
-        phi = inverse * (y - q) + w0 * risk(0, eta) + w1 * risk(1, eta) - psi
-        moment = 2 * (w0**2 / (1 - g) + w1**2 / g) - inverse**2
+        phi = inverse * (y - q) + (1 - own) * risk(0, eta) + own * risk(1, eta) - psi
+        moment = 2 * ((1 - own) / (1 - g) + own / g) - inverse**2
         scale = np.sqrt(s2 * nu2)
         phi_b = (nu2 * ((y - q) ** 2 - s2) + s2 * (moment - nu2)) / (2 * scale)
         rows.append(dict(estimand=name, strength=0.0, end="point",
