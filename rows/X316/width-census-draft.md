@@ -1,7 +1,6 @@
 # X316 historical width census continuation · PRIORITY: fix study
 
-**Stopped. Pending the actual V commit and file hash, final interface
-comparison, clean implementation, independent study-design and operations
+**Stopped. Pending final acceptance of the candidate V pin, clean implementation, independent study-design and operations
 reviews, plans PR and explicit coordinator reassignment.** No transfer,
 reservation or run from this revision. Read [design rev 2](width-design.md)
 (blob `5513187cf4c75471c03e9cf750befacc7f2672c8`), [width plan §4](width-plan.md),
@@ -188,8 +187,8 @@ No P or C entry point may run directly. The original P hash remains
 
 ## Third checkout and independent input restoration
 
-**Block pending V pin.** Replace all occurrences of both PENDING tokens in the VM and operator blocks with the
-reviewed full commit and SHA256 of curve_levels_resume.py. Bind the plans
+**Candidate V pin supplied by replay, pending review.** Stop if either
+reviewed file or the assigned commit differs. Bind the plans
 assignment in the private operator receipt and pass that same SHA as
 ASSIGNED_PLANS to the VM. Keep one clone per repository. The plans
 clone supplies public Git objects only. Do not copy user credentials.
@@ -201,7 +200,7 @@ source "$HOME/x316-width/env"
 test "${#ASSIGNED_PLANS}" -eq 40
 cat >>"$W/env" <<'ENV'
 export V="$W/verifier" PLANS="$W/plans"
-export VPIN=PENDING_COMMIT VSHA=PENDING_SHA256
+export VPIN=d6a3ddd29b82a6c16de5848300534886fee43817 VSHA=c84ee140623d130a4862e0be6b3f4d95cc52d1d03a35354d857d36de3dc3dbc3
 export FIRST=ffb443b058e9b34aa53018e64df35f911d4092a5
 export SMOKE=6719a962452d970e8d21dc0560bb7333ca057476
 ENV
@@ -215,6 +214,7 @@ test -z "$(git -C "$V" status --porcelain)"
 test "$(git hash-object head/tests/studies/curve_levels_recount.py)" = 1e23413a320e43f17133c04f6d0da55f58b670ac
 echo "68d522b835a566acee35e4e4f0f0d823130490624ae91f01fe3755f03fb358d2  $D" | sha256sum -c -
 echo "$VSHA  $V/tests/studies/curve_levels_resume.py" | sha256sum -c -
+echo "d1b14d6ad4ae5799423d99410980416b881a86330b1a4d50ab666c586a61af35  $V/tests/studies/curve_levels_confidence.py" | sha256sum -c -
 git clone --filter=blob:none --single-branch --no-checkout -b main https://github.com/esbraun/cleverly-beta-plans.git "$PLANS"
 git -C "$PLANS" merge-base --is-ancestor "$ASSIGNED_PLANS" origin/main
 git -C "$PLANS" fetch origin refs/heads/codex/x316-width-smoke-ckpt
@@ -590,8 +590,9 @@ Record the incident separately. Its presence stops automatic recovery. Preserve 
 Stop for review on any unresolved or unexpected object. Never re-dispatch
 from an invalid prefix or infer a successful step from file counts.
 
-Launch one line only after all predecessor checks and pushes. Do not run
-both commands together. From operator plans rerun `Confirm-X316Census`
+Launch one line only after all predecessor checks and pushes. Start all unfinished indices of the same side together through its one supervisor.
+Never start a late peer while another exited peer has an unreceipted suffix.
+Do not run both sides together. From operator plans rerun `Confirm-X316Census`
 before each side. On a hold secure completed evidence and stop. Use the
 foreground blocking check below through completion before the next line.
 Do not reissue a launch on reconnect. Require each original PID accounted
@@ -861,8 +862,9 @@ with open('private-inspection.txt','x',encoding='utf8') as audit:
     assert inherited==ctx['inherited'] and len(inherited)==91
     for side in ('base','head'):
         assert ctx['sources'][side]['commit']==s['declaration'][side]
-    assert ctx['sources']['verifier']['commit']=='PENDING_COMMIT'
-    assert ctx['sources']['verifier']['files']['tests/studies/curve_levels_resume.py']=='PENDING_SHA256'
+    assert ctx['sources']['verifier']['commit']=='d6a3ddd29b82a6c16de5848300534886fee43817'
+    assert ctx['sources']['verifier']['files']['tests/studies/curve_levels_resume.py']=='c84ee140623d130a4862e0be6b3f4d95cc52d1d03a35354d857d36de3dc3dbc3'
+    assert ctx['sources']['verifier']['files']['tests/studies/curve_levels_confidence.py']=='d1b14d6ad4ae5799423d99410980416b881a86330b1a4d50ab666c586a61af35'
     assert ctx['sources']['head']['files']['tests/studies/curve_levels_replay.py']=='68d522b835a566acee35e4e4f0f0d823130490624ae91f01fe3755f03fb358d2'
     inspect('context',ctx,'context')
     current={p:h for p,h in inherited.items() if p.startswith('smoke-')}
