@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: implementation; the census of registered studies is running
+status: implementation; the census reopens the plan in two places, rev 5 in work
 owner: thread "Build clipping rule for plan contrasts [X340]"
 next: implementation, from [progress.md](progress.md)
 ---
