@@ -7,7 +7,7 @@ A with a covariate, unpenalized logistic, correctly specified: 2 P + 1 columns. 
 value of the TRUE optimal rule. `drift` is the error of `ey_optimal_rule` less the sample mean of
 its exact influence curve; `covered_*` read the package's limit at each strength against
 theta -/+ S sigma nu_sup, the target of the upper end (S7's own truth). `updrift_*` is the drift of
-that end, with its estimated scale.
+that end, with its estimated scale. It takes out the estimate's influence curve, not the end's.
 """
 
 import os

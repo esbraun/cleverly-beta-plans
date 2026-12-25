@@ -4,6 +4,8 @@ python summarize.py RAW_DIR writes drift.csv beside this file. `drift_sd` is the
 in standard errors, `drift_error` its Monte Carlo error, `coverage` that of the package's limit or
 interval at .95, `licensed` the share of draws whose registry reading is licensed. `signal` is the
 number of covariates in the law of the bound probe (SIGNAL in ovb_drift.py). It is blank elsewhere.
+`draws` counts every seed. The upper-end drift of the optimal rule at n = 2,000 with 2 covariates
+comes from 1,050 of its 1,684, because the first runs did not record it.
 """
 
 import sys
