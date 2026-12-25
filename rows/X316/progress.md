@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: Implement verification only. No active worker, study permission, registration or adaptive work. G17 excludes 3160503.
-- Branches: library `codex/x316-risks` @ 4332c5dfc772. Plans review pins in row.md.
+- State: Recovery verifier implementation and operator review complete. No launch, G51, adaptive work or registration. G17 excludes 3160503.
+- Branches: library `codex/x316-risks` @ 8f693ae556ce. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: none. First census stopped on the ID 44 archive check. Worker and disk gone.
 - Scratch: operator checkout and private diagnostics retained for recovery. Census ffb443b058e9 and smoke 6719a962452d immutable.
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Implement the versioned verifier without changing the pinned capture routine. Independent implementation and recovery design reviews before any continuation.
+- Next step: Review the revised declaration and executable brief before any GCP continuation. Preserve all original blocks including ID 44.
