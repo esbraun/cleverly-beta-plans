@@ -1,8 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 base verified and corrected fits underway on codex/x316-risks frozen at 4332c5dfc772, verifier 8f693ae556ce.
+status: Blocked on G14 deployment scope after verified census on `codex/x316-risks` @ 42b6aabcc3b.
 owner: Codex X316
+next: Read g14-decision.md. Await Eric on G14 and G51. Preserve the hold until fresh independent clearance.
 next: Verify the paired ledger, count every change and preserve the exact adverse disposition.
 ---
 
@@ -26,3 +27,4 @@ next: Verify the paired ledger, count every change and preserve the exact advers
 - 2026-12-24: X54 #1318 d378e9b13337, X137 #1319 4951a706ff27, X313 #1317 21a9e1e6db04 and X319 #1316 91e82a0d1f24 all precede X316 on shared support, tiers, docs and mapping. Integrate each before PR. Main 102bf605ec2 passed. Library `codex/x316-risks` @ 42b6aabcc3b.
 - 2026-12-24: Census b assigned at 8e279133f6bf, V 8f693ae556ce. All 45 VM checks passed. Receipt zero de1c66175aaa on codex/x316-width-census-ckpt confirms inherited captures. No G51 or registration.
 - 2026-12-24: The first and second G14 base checkpoints dbd99ec2d5c0 and ecb861b1e381 preserve all 1600 IDs. Head headers at a5390430f096 on codex/x316-width-census-ckpt. No registration.
+- 2026-12-24: Verified G14 report dd68127d496a. Both passes failed only deployed retention, 0 of 1600 against 1592 required. Reviews b57d5570aa37 and 64ef00eb0950 support the stop. Decision record dad0f4812ce0. VMs and disks removed. Library `codex/x316-risks` @ 42b6aabcc3b.

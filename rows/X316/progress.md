@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: G14 recovery passed 39 confidence and 6 resumption tests. All 79 base captures preserved at receipt zero de1c66175aaa. G17 excludes 3160503.
+- State: G14 conflict measured and held, G51 scope pending. No library PR, registration, adaptive work or closure. G17 excludes 3160503 per early-fit.md.
 - Branches: library `codex/x316-risks` @ 42b6aabcc3b. Plans review pins in row.md.
 - Open PRs: none for the library.
-- Running jobs: one four-hour worker for G14 census b. Scratch: x316-width-census-b, VM ~/x316-width. No G51.
-- Scratch: operator checkout and private diagnostics retained for recovery. Census ffb443b058e9 and smoke 6719a962452d immutable.
-- Open decisions: proposed G51 finite-size interpretation under review, no G51 runs. Historical G14 scope decision only on measured conflict.
+- Running jobs: none. All X316 VMs and disks verified absent.
+- Scratch: temporary operators and downloaded archives cleared. Retain private receipts and codex/x316-width-census-ckpt @ dd68127d496a plus smoke @ 6719a962452d.
+- Open decisions: see [G14 deployment scope and G51 finite-size claim](g14-decision.md). Require explicit scope decision before changes, independent review to clear hold and outside-row change review before library merge.
 
 ## Earlier handoffs
 
@@ -50,4 +50,4 @@
 
 ## Next
 
-- Next step: Recheck remaining time on the first full batch. Verify paired widths and confidence crossings before interpretation.
+- Next step: Read g14-decision.md. Await Eric on G14 and G51. Preserve the hold until fresh independent clearance.
