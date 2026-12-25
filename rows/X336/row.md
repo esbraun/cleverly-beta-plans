@@ -14,3 +14,4 @@ next: Study code and its design review, while the independent review runs.
 - 2026-12-25: The last check of the plan's third remediation found 1 major and 4 minors. Rev 5 closes them.
 - 2026-12-25: Code, tests and documentation pushed. The implementation review started.
 - 2026-12-25: The [implementation review](implementation-review.md) found 1 blocker, 3 majors, 4 minors and 1 nit. All are closed. [X343](../X343/row.md) opened for a gap in the longitudinal working models that is older than this row.
+- 2026-12-25: Independent review of the change (`36006ebb...afbc610f`) and its check landed ([check](independent-review-check.md)). One blocker to fix before the merge: a contrast of withheld coefficients under refits shows too small a standard error (2). Two majors: bands called directly read the design's degrees of freedom (3), and a dropped variance direction gets an ordinary interval (1). No repeat is needed.
