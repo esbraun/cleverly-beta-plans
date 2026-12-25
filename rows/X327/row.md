@@ -15,3 +15,4 @@ next: Implement plan.md rev 4 in the order of its section 8.
 - 2026-12-25: [Plan review 2](plan-review-2.md) found 1 blocker and 2 majors in the rule for constant outcomes. Rev 3 answers them: it counts the events behind each estimate, and withholds above a 10% share.
 - 2026-12-25: [Plan review 3](plan-review-3.md) found no blocker and 2 majors, answered in rev 4. Plan phase finished. Released for the implementation phase.
 - 2026-12-25: Claimed for the implementation phase.
+- 2026-12-25: Independent review of the change (`36006ebb...f94d0682`) and its check landed ([check](independent-review-check.md)). No blocker. Both majors are closed at `7996c4de`. Open: three minors for the merge (2, 3, 5), and three points of the study before it is declared (7, 8, 10). No repeat is needed.
