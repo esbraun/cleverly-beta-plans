@@ -6,6 +6,9 @@ package). Units: every `z_*` is in reported standard errors.
 regret      the true regret of the fold rules, average over the folds, on a fixed sample of the law
 regret_hat  mean |b| Phi(-|b| / s) over the rows, b the mean over the folds of their blips at the row
             and s^2 = sum_v (b_v - b)^2, the grouped jackknife variance of one fold's blip
+unsettled   mean 2 Phi(-|b| / s) over the rows: the chance that a fold's rule differs from the mean's sign
+z_sup, covers_sup   the same extension with .17 s at every row, the largest value of |b| Phi(-|b| / s)
+contrast0, contrast1   the same interval for the optimal value less that of treating no one, or everyone
 """
 import os, sys, time
 for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -21,6 +24,10 @@ BLIPS = {
     "weak_blip": lambda w: 0.15 * w,
     "exceptional": lambda w: 0.0 * w,
     "partially_exceptional": lambda w: np.maximum(w - 0.2, 0.0),
+    "half_blip": lambda w: 0.05 + 0.5 * w,
+    "third_blip": lambda w: 0.3 * w,
+    "small_constant": lambda w: 0.15 + 0.0 * w,
+    "medium_constant": lambda w: 0.4 + 0.0 * w,
     "constant_rule": lambda w: 1.5 + 0.5 * w,
 }
 
@@ -106,16 +113,13 @@ def estimate(x, a, y, folds, kind, test=None):
     return psi, se, blip, rules, d.shape[1]
 
 
-def target(eta0, eta1, x, a, y, folds, vs):
-    n, g, rows = len(y), g1(x), np.arange(len(y))
-    blip = expit(eta1) - expit(eta0)
-    at = np.searchsorted(vs, folds)
-    rule = (blip[rows, at] > 0).astype(float)
-    eta = np.where(rule == 1, eta1[rows, at], eta0[rows, at])
+def mean_of(rule, eta0, eta1, g, a, y, at, folds_n):
+    """The fold-evaluated TMLE of the value of `rule`: the estimate and its fold-centred curve."""
+    eta = np.where(rule == 1, eta1, eta0)
     hd = 1 / np.where(rule == 1, g, 1 - g)
     h = (a == rule) * hd
     size = np.bincount(at)[at]
-    w = n / (len(vs) * size)
+    w = len(y) / (folds_n * size)
     eps = 0.0
     for _ in range(50):
         q = expit(eta + eps * hd)
@@ -125,8 +129,19 @@ def target(eta0, eta1, x, a, y, folds, vs):
             break
     qs = expit(eta + eps * hd)
     fold_psi = np.bincount(at, qs) / np.bincount(at)
-    ic = h * (y - qs) + qs - fold_psi[at]
-    return fold_psi.mean(), np.sqrt(np.sum(ic**2 / size**2)) / len(vs), blip
+    return fold_psi.mean(), (h * (y - qs) + qs - fold_psi[at]) / size / folds_n
+
+
+def target(eta0, eta1, x, a, y, folds, vs):
+    g, rows = g1(x), np.arange(len(y))
+    blip = expit(eta1) - expit(eta0)
+    at = np.searchsorted(vs, folds)
+    rule = (blip[rows, at] > 0).astype(float)
+    parts = [mean_of(d, eta0[rows, at], eta1[rows, at], g, a, y, at, len(vs)) for d in (rule, 0 * rule, 0 * rule + 1)]
+    psi, curve = parts[0]
+    global CONTRASTS
+    CONTRASTS = [(psi - m, np.sqrt(np.sum((curve - c) ** 2))) for m, c in parts[1:]]
+    return psi, np.sqrt(np.sum(curve**2)), blip
 
 
 def one(args):
@@ -143,11 +158,23 @@ def one(args):
     s = np.sqrt(np.sum((blip - mean[:, None]) ** 2, axis=1))
     hat = np.mean(np.abs(mean) * norm.cdf(-np.abs(mean) / np.maximum(s, 1e-12)))
     z = (psi - truth) / se
+    out = {}
+    w1 = np.linspace(-1, 1, 20001)
+    for arm, (diff, diff_se) in enumerate(CONTRASTS):
+        fixed = np.mean([np.trapezoid(q0(float(arm), np.column_stack([w1, 0 * w1 + v2]), law), w1) / 2 for v2 in (0.0, 1.0)])
+        zc = (diff - truth + fixed) / max(diff_se, 1e-12)
+        out[f"contrast{arm}_covers"] = abs(zc) < 1.96
+        out[f"contrast{arm}_extended"] = -1.96 - hat / max(diff_se, 1e-12) < zc < 1.96
+        out[f"contrast{arm}_hat"] = hat / max(diff_se, 1e-12)
+    out["unsettled"] = np.mean(2 * norm.cdf(-np.abs(mean) / np.maximum(s, 1e-12)))
+    out["z_sup"] = 0.17 * s.mean() / se
+    out["covers_sup"] = -1.96 - out["z_sup"] < z < 1.96
+    out["below_misses"] = z < -1.96 - hat / se
     zl = (psi - truth + lost) / se
     best = (BLIPS[law](x[:, 0]) > 0).astype(float)
     qb = q0(best, x, law)
     phi = (a == best) / np.where(best == 1, g1(x), 1 - g1(x)) * (y - qb) + qb - truth
-    return dict(law=law, learner=kind, folds=v, n=n, p=p, columns=k, seed=seed, psi=psi, se=se,
+    return out | dict(law=law, learner=kind, folds=v, n=n, p=p, columns=k, seed=seed, psi=psi, se=se,
                 z_optimal=z, z_learned=zl, z_drift=z - phi.mean() / se, z_regret=lost / se, z_hat=hat / se,
                 covers_optimal=abs(z) < 1.96, covers_learned=abs(zl) < 1.96,
                 covers_shifted=abs(z + hat / se) < 1.96, covers_extended=-1.96 - hat / se < z < 1.96, covers_upper=z > -1.645, covers_upper_ext=z > -1.645 - hat / se)
@@ -176,7 +203,6 @@ if __name__ == "__main__":
             seed += 4 * jobs
     d = pd.DataFrame(rows)
     d.to_csv(out, index=False)
-    m = d.mean(numeric_only=True)
-    print(f"{law[:14]:14} {kind:5} V={v} n={n:6} p={p:3} col={int(m['columns'])} draws={len(d):5} zopt={m.z_optimal:+.3f} drift={m.z_drift:+.3f} "
-          f"regret={m.z_regret:.3f} hat={m.z_hat:.3f}(sd {d.z_hat.std():.3f}) zlearn={m.z_learned:+.3f} sd_opt={d.z_optimal.std():.3f} sd_learn={d.z_learned.std():.3f} "
-          f"cov_opt={m.covers_optimal:.3f} cov_learn={m.covers_learned:.3f} shifted={m.covers_shifted:.3f} ext={m.covers_extended:.3f} upper={m.covers_upper:.3f} upper_ext={m.covers_upper_ext:.3f}", flush=True)
+    m = d.astype({c: float for c in d.columns if d[c].dtype == bool}).mean(numeric_only=True)
+    print(f"{law[:15]:15} {kind:5} V={v} n={n} p={p} draws={len(d)} regret={m.z_regret:.2f} hat={m.z_hat:.2f} sup={m.z_sup:.2f} unsettled={m.unsettled:.3f}(sd {d.unsettled.std():.3f}) today={m.covers_optimal:.3f} "
+          f"ext={m.covers_extended:.3f} sup={m.covers_sup:.3f} learn={m.covers_learned:.3f} | vs0 {m.contrast0_covers:.3f} {m.contrast0_extended:.3f} hat {d.contrast0_hat.median():.2f} | vs1 {m.contrast1_covers:.3f} {m.contrast1_extended:.3f} hat {d.contrast1_hat.median():.2f}", flush=True)
