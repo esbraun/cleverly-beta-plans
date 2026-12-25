@@ -15,7 +15,7 @@ Numbers are in [regret.csv](evidence/regret.csv) and [labelled.csv](evidence/lab
 
 | # | finding | evidence |
 | --- | --- | --- |
-| 1 | **The finding is real.** The two-sided 95% interval covers .946 with 2 covariates, .933 with 6, .856 with 20, .742 with 40, and .865 at n = 500 with 10 | `covers`, 5,824, 3,360, 2,144, 2,112 and 3,200 draws; the package itself gives .853 with 20 ([X328](../X328/evidence/drift.csv)) |
+| 1 | **The finding is real.** The two-sided 95% interval covers .946 with 2 covariates, .933 with 6, .856 with 20, .742 with 40, and .865 at n = 500 with 10 | `covers`, 5,824, 3,360, 2,144, 2,112 and 3,200 draws; the package itself gives .853 with 20 ([X328](evidence/x328-drift.csv)) |
 | 2 | **The regret is the cause.** It is .10, .27, .76, 1.24 and .65 SE in those fits, and the bias equals it. The same interval covers the learned rules' own value at .948, .949, .935, .928 and .924 | `regret`, `bias`, `covers_learned` |
 | 3 | **It can be estimated from the fit** (section 2). Estimates .10, .26, .65, 1.01 and .52, with a spread of .04 to .07 between samples | `estimated` |
 | 4 | **Extending the upper end by it repairs coverage:** .954, .959, .951, .940 and .938. With the true regret in its place: .953, .962, .963, .959 and .952 | `covers_extended`, `covers_true_regret` |
