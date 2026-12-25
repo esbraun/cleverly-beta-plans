@@ -4,7 +4,7 @@ title: [Calibrate the arm risks that no study scored](scope.md)
 status: Blocked on G14 deployment scope after verified census on `codex/x316-risks` @ 42b6aabcc3b.
 owner: Codex X316
 next: Read g14-decision.md. Await Eric on G14 and G51. Preserve the hold until fresh independent clearance.
-next: Verify the paired ledger, count every change and preserve the exact adverse disposition.
+hold: G14 deployed width failed. No study, registration, adaptive implementation or merge pending Eric and independent review. See g14-decision.md.
 ---
 
 ## Log
