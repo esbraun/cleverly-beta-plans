@@ -20,6 +20,9 @@ The study's band is 0.92 to 0.98, so the ATC limits look short, by a small and u
 1. Whether these learners should lose the license until a study covers them, or a study should measure them first. Removing it only narrows a label.
 2. If a study: which learners, laws and sizes, with the default library among them.
 
+3. Whether the answer also holds for the learned-rule rows (`_lr_rows`) and the cross-fitted tilt rows (`_tilt_rows`), which
+   license a tree or boosting on the covariate cap in the same way ([X328](../X328/plan-review.md), repeat review of rev 6).
+
 ## Smaller items of the same review, for the same change
 
 - An identity step before a two-knot spline is counted as 21 columns and spans 10 (S5). It errs on the safe side.

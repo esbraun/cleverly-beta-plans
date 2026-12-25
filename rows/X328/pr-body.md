@@ -20,6 +20,7 @@ Shared test edits:
 
 - `tests/tiers.py`: the new module joins the `ONCE` list, because its subject is the registry declaration.
 - `tests/unit/test_missingness_tilt_interval_registry.py`: a cross-fitted fit whose outcome model builds 83 columns was asserted to stay licensed. It now reads descriptive. This is the change itself.
+- `tests/unit/test_censored_pit.py`: the row of a rejected calibration test now ends "rejected; see its scope_sentence", because that sentence states when a correct model fails the test.
 
 ## Docs
 
