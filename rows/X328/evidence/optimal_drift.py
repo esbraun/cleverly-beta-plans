@@ -6,7 +6,8 @@ the RM30 law), with P - 2 noise covariates. The outcome learner is main terms an
 A with a covariate, unpenalized logistic, correctly specified: 2 P + 1 columns. The target is the
 value of the TRUE optimal rule. `drift` is the error of `ey_optimal_rule` less the sample mean of
 its exact influence curve; `covered_*` read the package's limit at each strength against
-theta -/+ S sigma nu_sup, the target of the upper end (S7's own truth).
+theta -/+ S sigma nu_sup, the target of the upper end (S7's own truth). `updrift_*` is the drift of
+that end, with its estimated scale.
 """
 
 import os
@@ -76,6 +77,7 @@ def one(seed):
         shift = np.sqrt(cf_y * cf_d / (1 - cf_d) * TRUTH.sigma2 * TRUTH.nu2_sup)
         for level in (0.95, 0.975):
             b = ov.omitted_variable_bounds(result, NAME, cf_y=cf_y, cf_d=cf_d, level=level)
+            row[f"updrift_{label}"] = b.upper - TRUTH.value - shift - phi.mean()
             try:
                 row[f"covered_upper_{label}_{level}"] = float(b.ci_upper >= TRUTH.value + shift)
             except CapabilityError:

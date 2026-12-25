@@ -13,7 +13,7 @@ the estimate falls short of it by the regret of the learned rule. With p covaria
 
 | n | p | bias, SE | coverage of the two-sided 95% interval | draws |
 | ---: | ---: | ---: | ---: | ---: |
-| 2,000 | 2 | -.11 | .950 | 634 |
+| 2,000 | 2 | -.10 | .950 | 1,684 |
 | 2,000 | 20 | -.74 | .853 | 754 |
 | 8,000 | 40 | -.79 | .849 | 598 |
 | 20,000 | 20 | -.25 | .940 | 3,046 |
