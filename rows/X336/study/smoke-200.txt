@@ -1,0 +1,111 @@
+             gate                           cell   value  ci_lower  ci_upper  limit_low  limit_high  passed
+0        coverage      dense_jkn__one__corrected  0.9500    0.8960    0.9812      0.935       0.965   False
+1        se_ratio      dense_jkn__one__corrected  0.9776    0.8683    1.1205      0.930       1.070   False
+2           width      dense_jkn__one__corrected  1.0010       NaN       NaN        NaN       1.005    True
+3        withheld      dense_jkn__one__corrected  0.0000       NaN       NaN        NaN       0.010    True
+4        coverage        dense_jkn__V__corrected  0.9250    0.8638    0.9649      0.935       0.965   False
+5        se_ratio        dense_jkn__V__corrected  0.9780    0.8702    1.1253      0.930       1.070   False
+6           width        dense_jkn__V__corrected  1.0006       NaN       NaN        NaN       1.005    True
+7        withheld        dense_jkn__V__corrected  0.0000       NaN       NaN        NaN       0.010    True
+8        coverage        ltmle_jkn__V__corrected  0.9650    0.9165    0.9897      0.940       0.970   False
+9        se_ratio        ltmle_jkn__V__corrected  1.0788    0.9450    1.2467      0.930       1.070   False
+10       withheld        ltmle_jkn__V__corrected  0.0000       NaN       NaN        NaN       0.010    True
+11       coverage      ltmle_jkn__d_V__corrected  0.9200    0.8575    0.9614      0.940       0.970   False
+12       se_ratio      ltmle_jkn__d_V__corrected  1.0344    0.9006    1.2162      0.930       1.070   False
+13       withheld      ltmle_jkn__d_V__corrected  0.0000       NaN       NaN        NaN       0.010    True
+14          width      ltmle_jkn__one__corrected  1.0026       NaN       NaN        NaN       1.005    True
+15        control      ltmle_jkn__V__first_order  0.9100    0.8452    0.9543      0.940       0.970   False
+16        control    ltmle_jkn__d_V__first_order  0.8750    0.8032    0.9282      0.940       0.970    True
+17       coverage         msm_boot__V__corrected  0.9650    0.9165    0.9897      0.940       0.970   False
+18       se_ratio         msm_boot__V__corrected  1.0506    0.9198    1.2188      0.930       1.070   False
+19       withheld         msm_boot__V__corrected  0.0000       NaN       NaN        NaN       0.010    True
+20       coverage       msm_boot__a_V__corrected  0.9750    0.9309    0.9946      0.940       0.970   False
+21       se_ratio       msm_boot__a_V__corrected  1.0733    0.9491    1.2350      0.930       1.070   False
+22       withheld       msm_boot__a_V__corrected  0.0000       NaN       NaN        NaN       0.010    True
+23          width       msm_boot__one__corrected  1.0002       NaN       NaN        NaN       1.005    True
+24        control       msm_boot__V__first_order  0.8800    0.8091    0.9320      0.940       0.970    True
+25        control     msm_boot__a_V__first_order  0.9000    0.8330    0.9471      0.940       0.970    True
+26       coverage         proj_brr__V__corrected  0.9450    0.8894    0.9781      0.940       0.970   False
+27       se_ratio         proj_brr__V__corrected  0.9857    0.8730    1.1337      0.930       1.070   False
+28       withheld         proj_brr__V__corrected  0.0000       NaN       NaN        NaN       0.010    True
+29          width       proj_brr__one__corrected  1.0002       NaN       NaN        NaN       1.005    True
+30        control       proj_brr__V__first_order  0.8750    0.8032    0.9282      0.940       0.970    True
+31       coverage        proj_fill__V__corrected  0.9500    0.8960    0.9812      0.940       0.970   False
+32       se_ratio        proj_fill__V__corrected  1.1020    0.9440    1.3024      0.930       1.070   False
+33       withheld        proj_fill__V__corrected  0.0000       NaN       NaN        NaN       0.010    True
+34          width      proj_fill__one__corrected  1.0009       NaN       NaN        NaN       1.005    True
+35          joint    proj_fill__joint__corrected  0.0500    0.0188    0.1040      0.030       0.060   False
+36       withheld    proj_fill__joint__corrected  0.0000       NaN       NaN        NaN       0.010    True
+37        control      proj_fill__V__first_order  0.8700    0.7974    0.9243      0.940       0.970    True
+38  joint_control  proj_fill__joint__first_order  0.1200    0.0680    0.1909      0.030       0.060    True
+39     se_control        proj_fill__V__unmatched  1.1970    1.0233    1.4195      0.930       1.070    True
+40       coverage         proj_jkn__V__corrected  0.9550    0.9027    0.9841      0.940       0.970   False
+41       se_ratio         proj_jkn__V__corrected  0.9943    0.8709    1.1537      0.930       1.070   False
+42       withheld         proj_jkn__V__corrected  0.0000       NaN       NaN        NaN       0.010    True
+43          width       proj_jkn__one__corrected  1.0004       NaN       NaN        NaN       1.005    True
+44        control       proj_jkn__V__first_order  0.9000    0.8330    0.9471      0.940       0.970    True
+45       coverage        score_brr__V__corrected  0.9550    0.9027    0.9841      0.940       0.970   False
+46       se_ratio        score_brr__V__corrected  0.9475    0.8436    1.0847      0.930       1.070   False
+47       withheld        score_brr__V__corrected  0.0000       NaN       NaN        NaN       0.010    True
+48       coverage     score_brr__risk__corrected  0.9500    0.8960    0.9812      0.935       0.965   False
+49       se_ratio     score_brr__risk__corrected  0.9691    0.8654    1.1131      0.930       1.070   False
+50          width     score_brr__risk__corrected  1.0018       NaN       NaN        NaN       1.005    True
+51       withheld     score_brr__risk__corrected  0.0000       NaN       NaN        NaN       0.010    True
+52          width      score_brr__one__corrected  1.0002       NaN       NaN        NaN       1.005    True
+53        control      score_brr__V__first_order  0.8800    0.8091    0.9320      0.940       0.970    True
+         cell target      reading  kept  median_df  median_rows  share_covered  se_covered  se_ratio   width  share_rejected_05  se_rejected_05  share_rejected_01  se_rejected_01
+0    proj_jkn      V    corrected   200     5.3085      32.8196          0.955      0.0147    0.9943  1.3685                NaN             NaN                NaN             NaN
+1    proj_jkn    one    corrected   200    40.0000     995.4303          0.975      0.0110    1.1136  1.0004                NaN             NaN                NaN             NaN
+2    proj_jkn      V  first_order   200    40.0000      32.8196          0.900      0.0212    0.9163  1.0000                NaN             NaN                NaN             NaN
+3    proj_jkn    one  first_order   200    40.0000     995.4303          0.975      0.0110    1.1133  1.0000                NaN             NaN                NaN             NaN
+4   proj_fill      V    corrected   200     3.0611      31.6737          0.950      0.0154    1.1020  1.5812                NaN             NaN                NaN             NaN
+5   proj_fill    one    corrected   200    40.0000     987.9729          0.945      0.0161    0.9537  1.0009                NaN             NaN                NaN             NaN
+6   proj_fill  joint    corrected   200        NaN          NaN            NaN         NaN       NaN     NaN              0.050          0.0154              0.005          0.0050
+7   proj_fill      V  first_order   200    40.0000      31.6737          0.870      0.0238    1.0912  1.0000                NaN             NaN                NaN             NaN
+8   proj_fill    one  first_order   200    40.0000     987.9729          0.945      0.0161    0.9530  1.0000                NaN             NaN                NaN             NaN
+9   proj_fill  joint  first_order   200        NaN          NaN            NaN         NaN       NaN     NaN              0.120          0.0230              0.055          0.0161
+10  proj_fill      V    unmatched   200     4.9294      31.6737          0.940      0.0168    1.1970  1.4032                NaN             NaN                NaN             NaN
+11  proj_fill    one    unmatched   200    40.0000     987.9729          0.945      0.0161    0.9536  1.0006                NaN             NaN                NaN             NaN
+12  proj_fill  joint    unmatched   200        NaN          NaN            NaN         NaN       NaN     NaN              0.075          0.0186              0.030          0.0121
+13   proj_brr      V    corrected   200     5.8598      55.5972          0.945      0.0161    0.9857  1.3310                NaN             NaN                NaN             NaN
+14   proj_brr    one    corrected   200    40.0000    1858.6463          0.925      0.0186    1.0137  1.0002                NaN             NaN                NaN             NaN
+15   proj_brr      V  first_order   200    40.0000      55.5972          0.875      0.0234    0.9145  1.0000                NaN             NaN                NaN             NaN
+16   proj_brr    one  first_order   200    40.0000    1858.6463          0.925      0.0186    1.0136  1.0000                NaN             NaN                NaN             NaN
+17   msm_boot      V    corrected   200     5.3819      38.7752          0.965      0.0130    1.0506  1.3580                NaN             NaN                NaN             NaN
+18   msm_boot    a_V    corrected   200     5.6685      55.6148          0.975      0.0110    1.0733  1.3442                NaN             NaN                NaN             NaN
+19   msm_boot    one    corrected   200    46.1004    1293.2945          0.960      0.0139    0.9690  1.0002                NaN             NaN                NaN             NaN
+20   msm_boot      V  first_order   200    46.1004      38.7752          0.880      0.0230    0.9684  1.0000                NaN             NaN                NaN             NaN
+21   msm_boot    a_V  first_order   200    46.1004      55.6148          0.900      0.0212    0.9849  1.0000                NaN             NaN                NaN             NaN
+22   msm_boot    one  first_order   200    46.1004    1293.2945          0.960      0.0139    0.9688  1.0000                NaN             NaN                NaN             NaN
+23  ltmle_jkn      V    corrected   200     6.5496      29.1409          0.965      0.0130    1.0788  1.2772                NaN             NaN                NaN             NaN
+24  ltmle_jkn    d_V    corrected   200     7.6981      54.5582          0.920      0.0192    1.0344  1.2473                NaN             NaN                NaN             NaN
+25  ltmle_jkn    one    corrected   200    37.8322     568.5690          0.960      0.0139    1.0928  1.0026                NaN             NaN                NaN             NaN
+26  ltmle_jkn      V  first_order   200    40.0000      29.1409          0.910      0.0202    1.0071  1.0000                NaN             NaN                NaN             NaN
+27  ltmle_jkn    d_V  first_order   200    40.0000      54.5582          0.875      0.0234    0.9625  1.0000                NaN             NaN                NaN             NaN
+28  ltmle_jkn    one  first_order   200    40.0000     568.5690          0.960      0.0139    1.0919  1.0000                NaN             NaN                NaN             NaN
+29  score_brr      V    corrected   200     5.8611      55.6149          0.955      0.0147    0.9475  1.3293                NaN             NaN                NaN             NaN
+30  score_brr   risk    corrected   200    40.0000    1893.7185          0.950      0.0154    0.9691  1.0018                NaN             NaN                NaN             NaN
+31  score_brr    one    corrected   200    40.0000    1858.3409          0.940      0.0168    0.9687  1.0002                NaN             NaN                NaN             NaN
+32  score_brr      V  first_order   200    40.0000      55.6149          0.880      0.0230    0.8804  1.0000                NaN             NaN                NaN             NaN
+33  score_brr   risk  first_order   200    40.0000    1893.7185          0.950      0.0154    0.9677  1.0000                NaN             NaN                NaN             NaN
+34  score_brr    one  first_order   200    40.0000    1858.3409          0.940      0.0168    0.9685  1.0000                NaN             NaN                NaN             NaN
+35  dense_jkn    one    corrected   200    40.0000     533.0283          0.950      0.0154    0.9776  1.0010                NaN             NaN                NaN             NaN
+36  dense_jkn      V    corrected   200    40.0000    1017.2906          0.925      0.0186    0.9780  1.0006                NaN             NaN                NaN             NaN
+37  dense_jkn    one  first_order   200    40.0000     533.0283          0.950      0.0154    0.9771  1.0000                NaN             NaN                NaN             NaN
+38  dense_jkn      V  first_order   200    40.0000    1017.2906          0.925      0.0186    0.9775  1.0000                NaN             NaN                NaN             NaN
+        cell  kept  attempts  share_kept
+0   proj_jkn   200       200         1.0
+1  proj_fill   200       200         1.0
+2   proj_brr   200       200         1.0
+3   msm_boot   200       200         1.0
+4  ltmle_jkn   200       200         1.0
+5  score_brr   200       200         1.0
+6  dense_jkn   200       200         1.0
+cell
+dense_jkn    0.125
+ltmle_jkn    0.134
+msm_boot     0.271
+proj_brr     0.081
+proj_fill    0.533
+proj_jkn     0.141
+score_brr    0.094
