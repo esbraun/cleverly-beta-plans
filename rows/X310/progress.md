@@ -86,3 +86,6 @@ One dated entry per step, newest last.
   ([declaration](round-2/declaration.md) says what the page must say). Shared test fixtures that fitted two or three folds of a refused estimator moved to five.
 - 2026-12-24: twins tutorial run at five folds and its text updated. Every test module found that fits two to four folds of a refused estimator was run and fixed; the fast suite in full waits for CI on the PR. The 12 tests of the
   committed two-fold package fail until the study is packed.
+- 2026-12-25: the page reports round 2 of `TMLE` from [its stage 1](readings/round-2-stage-1.md), and the refusal's message now says that two folds covered less often. The packaging command
+  takes `--round`, and writes `tests/canonical/two_fold/round-1` and `round-2`. After the second look of `tmle:ad`: pack round 2, run `page --round 2`, and update the
+  three bullets under the round 2 tables of `cv-tmle.md` by hand (coverage loss, five-fold excess with its bound, SE ratios). 16 tests of the committed packages fail until both rounds are packed.
