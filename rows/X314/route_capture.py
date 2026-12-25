@@ -255,14 +255,19 @@ def _error(exc):
         text = str(value)
         return text if re.fullmatch(r"[A-Za-z0-9_() .:-]{1,96}", text) else _digest(text)
 
+    def diagnostic(value):
+        if isinstance(value, (tuple, list)):
+            return [_number(x) for x in value]
+        return _number(value)
+
     return dict(
         **_message(type(exc), exc),
         reason=label(record.reason if record is not None else exc.refusal.reason),
         step=label(detail.get("step", getattr(record, "stage", None))),
         component=label(getattr(record, "component", None)),
         equation=label(getattr(record, "equation", None)),
-        scale=_number(detail.get("scale")),
-        score=_number(detail.get("score")),
+        scale=diagnostic(detail.get("scale", detail.get("score_scale"))),
+        score=diagnostic(detail.get("score", detail.get("solver_score"))),
     )
 
 
