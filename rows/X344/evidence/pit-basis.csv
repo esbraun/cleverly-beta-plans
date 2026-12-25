@@ -1,0 +1,3 @@
+law,n,columns,curve,draws,global_rejects,statistic_per_df,statistic_error,local_rejects
+C,2000,45,survival,387,0.1499,1.3762,0.0286,0.0026
+C,2000,45,censoring,387,0.1835,1.5433,0.0344,0.0026
