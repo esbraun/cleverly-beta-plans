@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether the learned rule's value needs a label for unsettled fold rules](scope.md)
-status: the study is sized and waits for six cloud runners; the label is in the code, its docs and tests are under way
+status: the study runs on six cloud runners; the label is in the code, docs and tests
 owner: thread "Build learned-rule interval repair [X332]"
-next: run the study (study-brief.md), then merge its shards, read and register it, and open the PR
+next: when all six shards are in, merge them (study-brief.md), read and register the study, and open the PR
 ---
 
 ## Log
