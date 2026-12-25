@@ -1,8 +1,8 @@
 ---
 title: Split the support registry by estimator family and derive each label's scope from its study
-status: plan in review; no result changes
+status: part A (the split) in review; no result changes
 owner: Claude thread "Split the support registry [X330]"
-next: Review [the plan](plan.md), then build part A, the split, on `claude/project-thread-62oys1` and merge it after cleverly-tmle PRs 1318 and 1321.
+next: Review part A on `claude/project-thread-62oys1`, and merge it after cleverly-tmle PRs 1318 and 1321. Then part B, tests only ([plan](plan.md)).
 ---
 
 ## Log
