@@ -1,6 +1,7 @@
 """X133 pilot 2: the default dictionary with its support check, level at the null boundary.
 
     python pilot_dictionary.py dependent     learners that react to the other fold
+    python pilot_dictionary.py designs       the same on ordinary designs: minority arm, skewed outcome
     python pilot_dictionary.py power         power of the shipped rule at delta = 0.75
     python pilot_dictionary.py L FROM TO     cells FROM to TO with leverage limit L (L = 0: no check;
                                               L < 0: limit -L without the outcome counts)
@@ -63,8 +64,7 @@ def support(F, tr, arms, n_eval, Y=None, Z=None):
         parts = [(1.0, G)]
         if Y is not None:
             y = Y[rows]
-            u = y - Z[rows] @ np.linalg.lstsq(Z[rows], y, rcond=1e-10)[0]
-            u[abs(u) <= 1e-9 * abs(y).max()] = 0.0  # an exact fit leaves rounding, not noise
+            u = residual(Z[rows], y)
             parts.append((3.0, G * u[:, None] ** 2))
         for scale, H in parts:
             top, bottom = H.sum(0) ** 2, (H**2).sum(0)
@@ -73,18 +73,50 @@ def support(F, tr, arms, n_eval, Y=None, Z=None):
     return out * n_eval / tr.sum()
 
 
-VETO = 0.5  # share of rows_needed that the pooled out-of-fold residuals must reach
+UNSEEN = 3  # none seen among many is compatible with three expected
+VETO = 0.5  # share of rows_needed that both counts of the final check must reach
 
 
-def readable(Z, arms, outcome_fits, Y, n_eval):
-    """The veto: the same counts on all rows, u the residual of Y on the columns and the fit.
+def residual(F, y):
+    """Least-squares residual of y on F; rounding left by an exact fit is set to zero."""
+    u = y - F @ np.linalg.lstsq(F, y, rcond=1e-10)[0]
+    u[abs(u) <= 1e-9 * abs(y).max()] = 0.0
+    return u
 
-    It reads evaluation rows, so it may only turn a rejection into a refusal, never choose columns.
+
+def direction_counts(Z, te, tr, reads, Y):
+    """Effective counts behind the statistic's two linear parts, over all rows, per fold.
+
+    The noise of the fold's statistic is close to the mean of u_i z_i'M E[z c] + c_i z_i'M E[z x]:
+    only these two combinations f of the columns matter. Both are estimated on the fold itself.
+    Each arm adds three unseen events of its largest squared residual at a typical value of f^2, so
+    that a region without a single event does not pass as a region without noise. For a two-valued
+    outcome they enter as one event of three times the size, which is stricter.
+    reads holds (sign, arm, outcome fit, inverse probability) on all rows.
     """
-    every, need = np.ones(len(Z), bool), VETO * rows_needed(len(Z))
-    return VETO == 0 or all(
-        support(Z, every, [A], n_eval, Y, np.c_[Z, bh]) >= need for A, bh in zip(arms, outcome_fits)
-    )
+    n, first, second = len(Z), [np.zeros(len(Z)), np.zeros(len(Z))], [[], []]
+    for sign, A, bh, p in reads:
+        rows = A == 1
+        M = np.linalg.inv((Z[tr] * A[tr][:, None]).T @ Z[tr] / tr.sum())
+        c, x, u = A * p - 1, A * (bh - Y), np.zeros(n)
+        u[rows] = residual(np.c_[Z, bh][rows], Y[rows])
+        for k, (e, other, use) in enumerate(((u, c, rows), (c, x, np.ones(n, bool)))):
+            f = Z @ (M @ (Z[te].T @ other[te]))
+            first[k] += sign * e * f
+            g = f[use] ** 2
+            size = np.max(e[use] ** 2) * (g**2).sum() / g.sum()
+            lump = k == 0 and len(np.unique(Y[rows])) <= 2
+            second[k] += [UNSEEN * size] if lump else [size] * UNSEEN
+    out = []
+    for v, unseen in zip(first, second, strict=True):
+        w = np.r_[v**2, unseen]
+        out.append(3 * w.sum() ** 2 / (w**2).sum() * te.mean() if w.any() else 0.0)
+    return out
+
+
+def readable(Z, te, tr, reads, Y):
+    """The final check, asked only of a rejection. It reads evaluation rows, so it may only block."""
+    return VETO == 0 or min(direction_counts(Z, te, tr, reads, Y)) >= VETO * rows_needed(len(Z))
 
 
 def bumps(x, tr, q):
@@ -104,7 +136,12 @@ def dictionary(X, tr, arms, n_eval, limit, Y=None):
 
     Returns None where the intercept alone lacks support: the call then refuses.
     """
-    linear = np.hstack([np.ones((len(X), 1))] + [block(X[:, j], tr, 1) for j in range(X.shape[1])])
+    # training associations with the arms and the outcome rank the covariates
+    targets = [v[tr] for v in [*arms, Y] if v is not None and np.ptp(v[tr]) > 0]
+    varies = [j for j in range(X.shape[1]) if np.ptp(X[tr, j]) > 0]
+    score = {j: sum(abs(np.corrcoef(X[tr, j], v)[0, 1]) for v in targets) for j in varies}
+    top = sorted(varies, key=lambda j: -score[j])[: int(min(A[tr].sum() for A in arms) / 5)]
+    linear = np.hstack([np.ones((len(X), 1))] + [block(X[:, j], tr, 1) for j in sorted(top)])
     if limit > 0 and support(linear[:, :1], tr, arms, n_eval, Y, linear) < rows_needed(len(X)):
         return None
     n, d = len(X), X.shape[1]
@@ -134,9 +171,9 @@ def dictionary(X, tr, arms, n_eval, limit, Y=None):
         B = np.hstack([Z, block(X[:, j], tr, 1)])
         if level[j] and B.shape[1] > Z.shape[1] and full(B):
             chosen, Z = [*chosen, j], B
-    # training associations with the arms and the outcome rank the covariates
-    targets = [v[tr] for v in [*arms, Y] if v is not None and np.ptp(v[tr]) > 0]
-    score = {j: sum(abs(np.corrcoef(X[tr, j], v)[0, 1]) for v in targets) for j in chosen}
+    if limit > 0:  # a covariate too skewed to stay on its own
+        alone = lambda j: leverage(np.hstack([ones, block(X[:, j], tr, 1)]), tr, arms, n_eval)
+        chosen = [j for j in chosen if alone(j) <= limit]
     if 1 + len(chosen) > budget:
         top = sorted(chosen, key=lambda j: -score[j])[: max(budget - 1, 0)]
         chosen = [j for j in chosen if j in top]
@@ -233,6 +270,40 @@ def explained(kind, q, size, g=0.5, tp=8.0, curved=False):
     return law, tp
 
 
+SPIKE = 1 / 1250  # one treated row of the level in a sample of 5,000
+
+
+def left_out(kind, share, q, tp, noise=1.0, d=0):
+    """A three-level covariate coded without its first level, which holds all the error.
+
+    There the outcome is rare (rate q), has lognormal noise (log SD q, SD noise), or has normal
+    noise (SD noise) and, in one of 1,250 rows, a value q above the rest ("spike").
+    """
+
+    def law(n, rng):
+        c = np.where(rng.random(n) < share, 0, 1 + (rng.random(n) < 0.5))
+        h = (c == 0) * 1.0
+        b = np.where(c == 0, q, 0.5) if kind == "rare" else 0 * h
+        X = np.c_[c == 1, c == 2, rng.random((n, d))] * 1.0
+        sd = np.sqrt(b * (1 - b)) if kind == "rare" else np.where(h == 1, noise, 1.0)
+        if kind == "spike":
+            sd = np.where(h == 1, np.sqrt(noise**2 + q**2 * SPIKE * (1 - SPIKE)), 1.0)
+        return X, np.full(n, 0.5), b, h, sd
+
+    def outcome(X, b, rng):
+        if kind == "rare":
+            return (rng.random(len(b)) < b) * 1.0
+        if kind == "spike":
+            e = noise * rng.normal(size=len(b)) + q * ((rng.random(len(b)) < SPIKE) - SPIKE)
+        else:
+            e = np.exp(q * rng.normal(size=len(b))) - np.exp(q**2 / 2)
+            e = noise * e / np.sqrt((np.exp(q**2) - 1) * np.exp(q**2))
+        return np.where(X[:, 0] + X[:, 1] == 0, e, rng.normal(size=len(b)))
+
+    law.outcome = outcome
+    return law, tp
+
+
 def heavy_tail(log_sd, scale=0.1, tp=8.0):
     """Centred lognormal noise in the level where the errors sit, a coin flip elsewhere."""
     spread = np.sqrt((np.exp(log_sd**2) - 1) * np.exp(log_sd**2))
@@ -285,61 +356,61 @@ CELLS = {
     "6% treated d5, 5000, 2": (ordinary(5, shift=-2.9), 5000, 2, 6000),
     "6% treated d3, 5000, 2": (ordinary(3, shift=-2.9), 5000, 2, 6000),
     "at the limit: 0.5 treated, error 1, 5000, 2": (
-        level_at_limit(5000, 2, 0.5, 0.05, 1.0),
+        level_at_limit(5000, 2, 0.5, 0.3, 1.0),
         5000,
         2,
         8000,
     ),
     "at the limit: 0.5 treated, error 2, 5000, 2": (
-        level_at_limit(5000, 2, 0.5, 0.05, 2.0),
+        level_at_limit(5000, 2, 0.5, 0.3, 2.0),
         5000,
         2,
         8000,
     ),
     "at the limit: 0.5 treated, error 8, 5000, 2": (
-        level_at_limit(5000, 2, 0.5, 0.05, 8.0),
+        level_at_limit(5000, 2, 0.5, 0.3, 8.0),
         5000,
         2,
         8000,
     ),
     "at the limit: 0.2 treated, error 5, 5000, 2": (
-        level_at_limit(5000, 2, 0.2, 0.05, 5.0),
+        level_at_limit(5000, 2, 0.2, 0.3, 5.0),
         5000,
         2,
         8000,
     ),
     "at the limit: 0.5 treated, error 1, 50000, 2": (
-        level_at_limit(50000, 2, 0.5, 0.05, 1.0),
+        level_at_limit(50000, 2, 0.5, 0.3, 1.0),
         50000,
         2,
         3200,
     ),
     "at the limit: 0.5 treated, error 2, 50000, 2": (
-        level_at_limit(50000, 2, 0.5, 0.05, 2.0),
+        level_at_limit(50000, 2, 0.5, 0.3, 2.0),
         50000,
         2,
         3200,
     ),
     "at the limit: 0.5 treated, error 8, 50000, 2": (
-        level_at_limit(50000, 2, 0.5, 0.05, 8.0),
+        level_at_limit(50000, 2, 0.5, 0.3, 8.0),
         50000,
         2,
         3200,
     ),
     "at the limit: 0.2 treated, error 5, 50000, 2": (
-        level_at_limit(50000, 2, 0.2, 0.05, 5.0),
+        level_at_limit(50000, 2, 0.2, 0.3, 5.0),
         50000,
         2,
         3200,
     ),
     "at the limit: 0.5 treated, error 2, 50000, 10": (
-        level_at_limit(50000, 10, 0.5, 0.05, 2.0),
+        level_at_limit(50000, 10, 0.5, 0.3, 2.0),
         50000,
         10,
         800,
     ),
     "at the limit: 0.2 treated, error 5, 50000, 10": (
-        level_at_limit(50000, 10, 0.2, 0.05, 5.0),
+        level_at_limit(50000, 10, 0.2, 0.3, 5.0),
         50000,
         10,
         800,
@@ -466,6 +537,84 @@ CELLS = {
     ),
     "events 2 per fold, error 8, 5000, 2": (few_events(0.0021333, tp=8.0), 5000, 2, 4000),
     "events 2 per fold, error 2, 5000, 2": (few_events(0.0021333, tp=2.0), 5000, 2, 4000),
+    "left out: rare, 2 events, error 8, 5000, 2": (
+        left_out("rare", 0.75, 0.0021333, 8.0),
+        5000,
+        2,
+        6000,
+    ),
+    "left out: rare, 2 events, error 4, 5000, 2": (
+        left_out("rare", 0.75, 0.0021333, 4.0),
+        5000,
+        2,
+        4000,
+    ),
+    "left out: rare, 2 events, error 8, d 5, 5000, 2": (
+        left_out("rare", 0.75, 0.0021333, 8.0, d=5),
+        5000,
+        2,
+        4000,
+    ),
+    "left out: rare, 1 event, error 8, 5000, 2": (
+        left_out("rare", 0.75, 0.0010667, 8.0),
+        5000,
+        2,
+        6000,
+    ),
+    "left out: rare, 1 event, error 8, d 5, 5000, 2": (
+        left_out("rare", 0.75, 0.0010667, 8.0, d=5),
+        5000,
+        2,
+        4000,
+    ),
+    "left out: rare, 10 events, error 8, 5000, 2": (
+        left_out("rare", 0.75, 0.0106667, 8.0),
+        5000,
+        2,
+        6000,
+    ),
+    "left out: rare, 20 events, error 8, 5000, 2": (
+        left_out("rare", 0.75, 0.0213333, 8.0),
+        5000,
+        2,
+        6000,
+    ),
+    "left out: rare, 43 events, error 8, 5000, 2": (
+        left_out("rare", 0.75, 0.0462222, 8.0),
+        5000,
+        2,
+        6000,
+    ),
+    "left out: skewed 2.5, error 1, d 3, 5000, 2": (
+        left_out("skewed", 0.6, 2.5, 1.0, d=3),
+        5000,
+        2,
+        4000,
+    ),
+    "left out: skewed 2, error 2, 5000, 2": (left_out("skewed", 0.5, 2.0, 2.0), 5000, 2, 6000),
+    "left out: skewed 1.5, error 2, 5000, 2": (
+        left_out("skewed", 0.6, 1.5, 2.0, 0.5),
+        5000,
+        2,
+        6000,
+    ),
+    "left out: skewed 1, error 2, 5000, 2": (left_out("skewed", 0.6, 1.0, 2.0), 5000, 2, 6000),
+    "left out: skewed 2.5, SD .15, error 8, 5000, 2": (
+        left_out("skewed", 0.5, 2.5, 8.0, 0.15),
+        5000,
+        2,
+        6000,
+    ),
+    "left out: rare, 2 events, error 8, 50000, 2": (
+        left_out("rare", 0.75, 0.0002133, 8.0),
+        50000,
+        2,
+        1200,
+    ),
+    "left out: skewed 2.5, error 2, 50000, 2": (left_out("skewed", 0.5, 2.5, 2.0), 50000, 2, 1200),
+    "left out: spike 25, error 8, 5000, 2": (left_out("spike", 0.5, 25.0, 8.0, 0.4), 5000, 2, 6000),
+    "left out: spike 30, error 8, 5000, 2": (left_out("spike", 0.5, 30.0, 8.0, 0.4), 5000, 2, 6000),
+    "left out: spike 35, error 8, 5000, 2": (left_out("spike", 0.5, 35.0, 8.0, 0.4), 5000, 2, 6000),
 }
 
 
@@ -494,7 +643,7 @@ def run(a):
         ic = A * p * (Y - bh) + bh
         se_hat = ic.std(ddof=1) / n**0.5
         seen = Y if limit > 0 else None
-        t, s, k, lev, fine = np.empty(K), np.empty(K), 0, 0, True
+        t, s, k, lev, kept = np.empty(K), np.empty(K), 0, 0, []
         for v in range(K):
             te, tr = fold == v, fold != v
             Z = dictionary(X, tr, [A], te.sum(), abs(limit), seen)
@@ -504,49 +653,73 @@ def run(a):
             t[v], V = third_order(
                 Z[te], [(1, A[te], A[te] * (bh[te] - Y[te]), A[te] * p[te] - 1, S)]
             )
-            fine &= limit <= 0 or readable(Z, [A], [bh], Y, te.sum())
+            kept.append((Z, te, tr))
             s[v], k, lev = V**0.5, Z.shape[1], leverage(Z, tr, [A], te.sum())
         if Z is None:
-            out.append((0, 0, np.nan, np.nan, np.nan, np.nan, 1))
+            out.append((0, 0, np.nan, np.nan, np.nan, np.nan, 1, 0))
             continue
         t, s = t / se_hat, s / se_hat
+        over = abs(t.mean()) - z * s.mean() > DELTA
+        fine = not over or limit <= 0 or all(readable(*f, [(1, A, bh, p)], Y) for f in kept)
         out.append(
             (
                 (abs(t[0]) - DELTA) / s[0] > z,
-                fine and abs(t.mean()) - z * s.mean() > DELTA,
+                over and fine,
                 t[0],
                 s[0],
                 k,
                 lev,
+                0,
                 not fine,
             )
         )
     return out
 
 
+def ordinary_law(n, rng, kind, shift, q):
+    """pilot.py's covariates with a shifted treatment share and another kind of outcome."""
+    X = rng.random((n, 5))
+    C, wave = X - 0.5, 0.6 * np.sin(2 * np.pi * X[:, 3])
+    g = 1 / (1 + np.exp(-(shift + 1.2 * C[:, 0] + 1.2 * C[:, 1] - C[:, 2] + wave)))
+    A = (rng.random(n) < g) * 1.0
+    mu = 1.5 * C[:, 0] + C[:, 1] - C[:, 2] + wave + 0.5 * C[:, 4] + 0.4 * A
+    if kind == "normal":
+        return X, A, mu + rng.normal(size=n)
+    if kind == "binary":
+        return X, A, (rng.random(n) < 1 / (1 + np.exp(-(q + mu)))) * 1.0
+    if kind == "gamma":
+        return X, A, np.exp(0.6 * mu) * rng.gamma(q, 1 / q, n)
+    if kind == "lognormal":
+        e = np.exp(q * rng.normal(size=n)) - np.exp(q**2 / 2)
+        return X, A, mu + e / np.sqrt((np.exp(q**2) - 1) * np.exp(q**2))
+    positive = rng.random(n) < 1 / (1 + np.exp(-mu))  # "zeros": half the outcomes are 0
+    return X, A, positive * np.exp(q * rng.normal(size=n) + 0.3 * mu)
+
+
 def power_one(a):
     """pilot.py's power law and learners, read with the default dictionary (both arms checked)."""
-    learner, n, K, limit, seed = a
+    learner, n, K, limit, seed, design, ate = a
     rng = np.random.default_rng([seed, n, K])
-    X, A, Y, *_ = pilot.law(n, rng)
+    X, A, Y = pilot.law(n, rng)[:3] if design is None else ordinary_law(n, rng, *design)
     fold = rng.permutation(np.arange(n) % K)
     out, gh, h1, h0 = [], np.empty(n), np.empty(n), np.empty(n)
     for v in range(K):
         te = fold == v
         ((gh[te], h1[te], h0[te]),) = pilot.nuisances(learner, X, A, Y, ~te, [X[te]])
-    ic = A / gh * (Y - h1) - (1 - A) / (1 - gh) * (Y - h0) + h1 - h0
+    reads = [(1, A, h1, 1 / gh), (-1, 1 - A, h0, 1 / (1 - gh))][: 1 + ate]
+    ic = sum(s * (B * p * (Y - m) + m) for s, B, m, p in reads)
     se, fine = ic.std(ddof=1) / n**0.5, True
     for v in range(K):
         te, tr = fold == v, fold != v
-        Z = dictionary(X, tr, [A, 1 - A], te.sum(), limit, Y)
-        fine &= readable(Z, [A, 1 - A], [h1, h0], Y, te.sum())
+        Z = dictionary(X, tr, [r[1] for r in reads], te.sum(), limit, Y)
+        if Z is None:
+            return 0.0, np.inf, np.nan, True
+        fine &= readable(Z, te, tr, reads, Y)
         arms = [
-            (g0, a, a[te] * (h[te] - Y[te]), a[te] / g[te] - 1)
-            for g0, a, h, g in ((1, A, h1, gh), (-1, 1 - A, h0, 1 - gh))
+            (s, B[te], B[te] * (m - Y)[te], (B * p)[te] - 1, (Z[tr] * B[tr][:, None]).T @ Z[tr])
+            for s, B, m, p in reads
         ]
-        arms = [
-            (g0, a[te], x, c, (Z[tr] * a[tr][:, None]).T @ Z[tr] / tr.sum()) for g0, a, x, c in arms
-        ]
+        arms = [(*arm[:4], arm[4] / tr.sum()) for arm in arms]
         t, V = third_order(Z[te], arms)
         out.append((te.mean() * t / se, te.mean() * V**0.5 / se, Z.shape[1]))
     t, s, k = np.array(out).T
@@ -625,7 +798,7 @@ def reviewed_one(a):
             Z = dictionary(r[:, None], tr, [x[1] for x in L], e.sum(), 0.07, Y)
             if Z is None:
                 break
-            fine &= readable(Z, [x[1] for x in L], [x[2] for x in L], Y, e.sum())
+            fine &= readable(Z, e, tr, L, Y)
             read = [
                 (
                     s,
@@ -639,10 +812,8 @@ def reviewed_one(a):
             h, V = third_order(Z[e], read)
             T.append(h)
             S.append(V**0.5)
-        if Z is None or not fine:
-            out.append((0, 1))
-            continue
-        out.append((abs(np.mean(T)) > DELTA * se + critical(2) * np.mean(S), 0))
+        over = Z is not None and abs(np.mean(T)) > DELTA * se + critical(2) * np.mean(S)
+        out.append((over and fine, over and not fine))
     return out
 
 
@@ -662,17 +833,33 @@ POWER = [
     ("correct", 5000, 2, 80),
     ("ridge0.1", 5000, 10, 80),
 ]
+DESIGNS = [  # learner, n, K, draws, (outcome, shift of the treatment logit, its parameter), ATE
+    ("ridge0.05", 5000, 5, 200, ("normal", -1.2, 0), 1),
+    ("ridge0.05", 2500, 2, 200, ("normal", -1.2, 0), 1),
+    ("ridge0.05", 5000, 2, 200, ("normal", -2.0, 0), 1),
+    ("ridge0.1", 5000, 10, 200, ("normal", 0.0, 0), 0),
+    ("ridge0.05", 5000, 2, 200, ("gamma", 0.0, 4), 1),
+    ("ridge0.05", 5000, 2, 200, ("gamma", 0.0, 2), 1),
+    ("ridge0.05", 5000, 2, 200, ("gamma", 0.0, 1), 1),
+    ("ridge0.05", 5000, 2, 200, ("lognormal", 0.0, 0.5), 1),
+    ("ridge0.05", 5000, 2, 200, ("lognormal", 0.0, 0.7), 1),
+    ("ridge0.05", 5000, 2, 200, ("zeros", 0.0, 0.7), 1),
+    ("ridge0.1", 5000, 2, 200, ("binary", 0.0, -1.5), 1),
+    ("ridge0.1", 5000, 2, 200, ("binary", 0.0, -2.5), 1),
+    ("ridge0.1", 5000, 5, 200, ("binary", -1.2, -1.5), 1),
+]
 
 
 def main():
-    if sys.argv[1] == "power":
+    if sys.argv[1] in ("power", "designs"):
+        lines = [(*x, None, 1) for x in POWER] if sys.argv[1] == "power" else DESIGNS
         with ProcessPoolExecutor(4) as pool:
-            for learner, n, K, R in POWER:
-                jobs = [(learner, n, K, 0.07, s) for s in range(R)]
+            for learner, n, K, R, design, ate in lines:
+                jobs = [(learner, n, K, 0.07, s, design, ate) for s in range(R)]
                 t, threshold, k, fine = np.array(list(pool.map(power_one, jobs))).T
                 print(
-                    f"{learner:10s} n {n} K {K} | statistic {t.mean():.2f} threshold "
-                    f"{threshold.mean():.2f} | rejects {np.mean((t > threshold) & (fine > 0)):.2f} refused {1 - fine.mean():.2f} | k {k.mean():.1f}",
+                    f"{learner:10s} n {n} K {K} {design or ''} | statistic {t.mean():.2f} threshold "
+                    f"{threshold.mean():.2f} | rejects {np.mean((t > threshold) & (fine > 0)):.2f} blocked {np.mean((t > threshold) & (fine == 0)):.2f} | k {np.nanmean(k):.1f}",
                     flush=True,
                 )
         return
@@ -692,7 +879,7 @@ def main():
                 o = np.array(sum(pool.map(reviewed_one, jobs), []))
                 print(
                     f"n {n} rate {q and round(q, 4)} ATE {ate} CS {DELTA * frac:.2f} SE | "
-                    f"combined {o[:, 0].mean():.4f} refused {o[:, 1].mean():.3f}",
+                    f"combined {o[:, 0].mean():.4f} blocked {o[:, 1].mean():.3f}",
                     flush=True,
                 )
         return
@@ -706,7 +893,7 @@ def main():
                 f"{name:44s} L {limit} | fold tail {o[:, 0].mean():.4f} (nominal "
                 f"{0.025 / CELLS[name][2]:.4f}) combined {o[:, 1].mean():.4f} | T/SE 1,50,99% "
                 f"{q[0]:.2f} {q[1]:.2f} {q[2]:.2f} s/SE {np.nanmean(o[:, 3]):.2f} | k {np.nanmean(o[:, 4]):.1f} "
-                f"leverage {np.nanmedian(o[:, 5]):.3f} refused {o[:, 6].mean():.3f} | {time.time() - start:.0f}s",
+                f"leverage {np.nanmedian(o[:, 5]):.3f} refused {o[:, 6].mean():.3f} blocked {o[:, 7].mean():.3f} | {time.time() - start:.0f}s",
                 flush=True,
             )
 

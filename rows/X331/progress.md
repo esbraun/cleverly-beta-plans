@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 4 is final for the row's own reviews, commit 4793afe8d.
+- State: plan rev 5 answers the independent challenge.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: none.
-- Next step: the independent challenge of the plan, then its checked findings. The library base is cleverly-tmle PR 1315 (X329).
+- Open decisions: the label (plan section 2b), asked of the owner on 2026-12-25.
+- Next step: the owner's answer, then implementation. The library base is cleverly-tmle PR 1315 (X329).
 
 ## Log
 
@@ -18,3 +18,4 @@ One dated entry per step, newest last.
 - 2026-12-25: plan review and plan rev 2.
 - 2026-12-25: repeat plan review and plan rev 3, with pilots of very small effects and of the EP rule.
 - 2026-12-25: check of rev 3, plan rev 4, closing check. Waiting for the independent challenge.
+- 2026-12-25: independent challenge checked, plan rev 5.

@@ -7,7 +7,7 @@ An interval of a projection or working-model coefficient was too narrow where a 
 
 - The influence curve carries a leverage correction for the rows each score equation pulls on. No point estimate changes.
 - An estimate that fewer than 40 rows or clusters decide reads a Student t on its own degrees of freedom. The joint test reads a simulated reference that allows for the same leverage.
-- An estimate that fewer than 3 units decide is withheld. So is one that reads a treatment cell with no row, or a working-model cell that holds a single outcome value.
+- An estimate that fewer than 3 units decide is withheld. So is one that reads a treatment cell with no row, or a working-model cell that holds a single outcome value, however small the part it reads. That error is a bias, so no share of the variance bounds it.
 - Below 24 deciding rows (a count that rounds below 40 without cross-fitting) the interval is shown and labelled `experimental`.
 
 Read `src/cleverly/inference/_projection_leverage.py` first, beside "Leverage of a projection coefficient" in `docs/technical-reference/inference.md`.
@@ -30,6 +30,8 @@ Coverage given a low count can be far below 95%: 0.79 on the 6% of the binary-ou
 **Registered studies on the changed path: none reruns, and 22 stand.** Each was refitted in pairs on its committed draws before and after the change. The largest median shift of a standard error is 2.4%, no interval is lost, and no gate limit is crossed. `tests/canonical/recorded-before.md` has a row for each. The other studies do not read a projection or working-model coefficient. No committed artifact of another study changed, apart from one new row in each audit screen and in the clause bindings.
 
 **Tests.** After the last merge of `main`: 17,550 passed, 2 skipped and 1 failed over the affected modules. The failure was one paragraph-length finding in the user guide. That is fixed, and the 11,442 tests of the support, documentation, grid and study-design modules pass. The whole suite is left to CI, and this pull request asks for the `full` profile, because library code that study summaries call and shared evidence code both changed.
+
+**A later fix, `1652ab22`.** An independent review found that a coefficient reading a cell without data kept its interval when the cell carried under 1% of its variance. Such an estimate is now always withheld, and so is one that reads cells of zeros under a log link. No study reruns: 358 study samples refitted with the fix are identical, and a refit of two samples a cell in 33 study phases found no estimate that reads such a cell. After it, 246 tests of the six modules nearest to the fix pass.
 
 ## Docs
 
