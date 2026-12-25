@@ -14,6 +14,9 @@
   In `tmle:cs`, all 12,000 draws: the two-fold excess goes from a pass to 0.07, a defect; five folds still pass. In `tmle:ad`, 240 draws: the excess rises by 0.06 at two folds
   and by 0.01 at five. The gates disagree, so the registration plan (section 5) asks for a
   new declared run of `TMLE`: round 2, on new seeds.
+- **Round 2 of `TMLE`** ([declaration](round-2/declaration.md)) runs at `5c34d8f9` on `claude/x310-run-3`, which nobody pushes to. Stage 1 is read
+  ([reading](readings/round-2-stage-1.md)): five folds pass, two folds are a K defect. [Brief 9](runner-brief-9.md) is the last stage, the second look of `tmle:ad`. Rows on plans
+  `claude/x310-run-3-ckpt`; keep it. Then run `read` at that commit over its eight `look-2-*/ad-2` directories and the twelve of stage 1. Never mix them with round 1's.
 - `claude/x310-run-1` and its checkpoint branch hold the first launch, which stopped unread. Nothing in them is used.
 - Stage 1 is read: [readings/stage-1.md](readings/stage-1.md). Its rows are on plans `claude/x310-run-2-ckpt`; keep that branch
   until the study registers.
@@ -22,7 +25,7 @@
 - Stage 2 is read in full: [readings/stage-2.md](readings/stage-2.md), with the repeats of `TMLE` and `LTMLE` ([reading](readings/repeat-tmle-ltmle.md)).
   Keep every checkpoint branch (`claude/x310-run-2-ckpt`, `claude/x310-stage-2-ckpt`, `claude/x310-stage-3-ckpt`, `claude/x310-repeat-ckpt`) until the study registers.
 - To run: [brief 6](runner-brief-6.md) (Google, `blip:ad` second look) and [brief 7](runner-brief-7.md) (laptop, repeats for `SequentialDR` and
-  `LongitudinalIPSI`). They are the last runs of the study.
+  `LongitudinalIPSI`). They are the last runs of round 1.
 - Then check out the pinned commit and run `python -m tests.studies.two_fold_run read --inputs <every directory that holds a run.json> --output <dir>`:
   about 30 minutes for the cloud part, so run it in the background. Then register the study.
 - `read` works only on the commit that drew the rows. Later stages must keep `src`, `tests/studies`,
@@ -86,6 +89,7 @@ One dated entry per step, newest last.
   ([declaration](round-2/declaration.md) says what the page must say). Shared test fixtures that fitted two or three folds of a refused estimator moved to five.
 - 2026-12-24: twins tutorial run at five folds and its text updated. Every test module found that fits two to four folds of a refused estimator was run and fixed; the fast suite in full waits for CI on the PR. The 12 tests of the
   committed two-fold package fail until the study is packed.
+- 2026-12-25: round 2, stage 1 read; brief 9 written.
 - 2026-12-25: the page reports round 2 of `TMLE` from [its stage 1](readings/round-2-stage-1.md), and the refusal's message now says that two folds covered less often. The packaging command
   takes `--round`, and writes `tests/canonical/two_fold/round-1` and `round-2`. After the second look of `tmle:ad`: pack round 2, run `page --round 2`, and update the
   three bullets under the round 2 tables of `cv-tmle.md` by hand (coverage loss, five-fold excess with its bound, SE ratios). 16 tests of the committed packages fail until both rounds are packed.
