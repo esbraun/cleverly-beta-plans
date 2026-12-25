@@ -69,3 +69,25 @@ reservation or study. Repeat the operations review after remediation.
   marginal and joint counts and review IDs 0 and 2. Smoke stays separate.
   The paired corruption guard still flips a bit. The minor is resolved
   by inspection. The assigned VM runtime gate remains pending.
+
+## Remediation for repeat review
+
+Against 5d54661f9a09. Revised [continuation brief](width-census-draft.md)
+at plans 3c06584cf897d8aa112b81d48e4b74ea7fd3583a, blob
+94f70f2e23789835fc4559b7d99e0be583c13aef. Static changes only.
+Keep stopped pending independent reviews and new assignment.
+
+| Finding | Change | Stop condition |
+| --- | --- | --- |
+| 1 · receipt comparison | Each save prints the snapshot, key, context SHA256, V receipt number and digest, and archive SHA256. A matching durable private proposal and read-back permit precede upload. Recompute the tuple from the archive, original sources and entire chain before staging. Reconcile unseen labels against the durable origin proposal, initial anchor and existing Git tree. | No recovery from a missing anchor, ambiguous proposal, unexplained status or divergent prefix. Reconcile late transfers before another save. |
+| 2 · incident custody | Account for all private objects across attempts before processing pairs. Keep unknown and incomplete items visible. A separate incident-only function downloads exactly the archive and its checksum, verifies them and reads back a durable sealed receipt before deletion. | No public staging, automated recovery or acknowledgement for an incident. Preserve unresolved evidence. |
+| 3 · attempt identity | Bind the assigned label, active worker, branch, hours and plans pin in the private journal. Separate history and download variables. Check identity before booking, transfers, permits, acknowledgements and deletion. New assignments use fresh labels and the same checkpoint ancestry. | Refuse used labels, repeated launches, stale identity or unresolved prior work. Rebudget only remaining work after interruption. |
+| 4 · privacy | Resolve attempt a's historical snapshot name only in private from its archive hash and prior receipt. | Keep private names, paths, CLI output and raw diagnostics out of both repositories and public reports. |
+
+V is 8f693ae556ce7615a5dd532ae39359d04d5b6bb8, SHA256
+c16604d4812dfd8c0cb8733af9f81c57b54b56acbddb6cf93abe16367e784085.
+The new VM gate requires 39 confidence and 6 recovery cases. Allow 24
+additional minutes provisionally for 12 serialized admission scans before
+concurrent fits. Reforecast against actual timings. The 234-minute estimate
+retains the four-hour reservation limit and the 900-second live receipt
+deadline. No statistical, seed, prior-capture or adverse-disposition change.
