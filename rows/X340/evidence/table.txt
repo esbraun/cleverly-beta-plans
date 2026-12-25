@@ -110,3 +110,15 @@ MSM G .03 4000 a0=-1 sl=.4 des=lin always:b1 n150 share 0.022 cov 0.880 ref 0.90
 G sdr 1 .04 4000 a0=.4 sl=1.0 never n150 share 0.019 cov 0.873 ref 0.913 SE/SD 0.77 ref 1.04 bias/SD -0.00 R med 0.646 | wh/kept T1 0.00/0.873 R<0.85 0.97/0.750 R<0.91 0.99/0.500 R<0.95 1.00/-
 G sdr 1 .04 4000 a0=.4 sl=1.0 always n150 share 0.002 cov 0.933 ref 0.960 SE/SD 1.00 ref 1.03 bias/SD -0.07 R med 0.912 | wh/kept T1 0.00/0.933 R<0.85 0.36/0.927 R<0.91 0.50/0.920 R<0.95 0.66/0.941
 G sdr 1 .04 4000 a0=.4 sl=1.0 ate n150 share 0.019 cov 0.847 ref 0.900 SE/SD 0.79 ref 0.98 bias/SD -0.03 R med 0.682 | wh/kept T1 0.00/0.847 R<0.85 0.94/0.667 R<0.91 0.99/1.000 R<0.95 1.00/-
+G tmle 1 .10 8000 a0=0 sl=.3 q=.3 never n150 share 0.030 cov 0.940 ref 0.947 SE/SD 0.93 ref 0.98 bias/SD -0.12 R med 0.945 | wh/kept T1 0.00/0.940 R<0.85 0.03/0.938 R<0.91 0.11/0.940 R<0.95 0.59/0.934
+G tmle 1 .10 8000 a0=0 sl=.3 q=.3 always n150 share 0.012 cov 0.933 ref 0.947 SE/SD 0.99 ref 1.00 bias/SD -0.06 R med 0.952 | wh/kept T1 0.00/0.933 R<0.85 0.04/0.931 R<0.91 0.14/0.922 R<0.95 0.46/0.926
+G tmle 1 .10 8000 a0=0 sl=.3 q=.3 ate n150 share 0.030 cov 0.953 ref 0.947 SE/SD 1.03 ref 1.05 bias/SD +0.06 R med 0.950 | wh/kept T1 0.00/0.953 R<0.85 0.01/0.953 R<0.91 0.05/0.958 R<0.95 0.51/0.986
+G tmle 1 .11 8000 a0=0 sl=.3 q=.4 never n150 share 0.040 cov 0.947 ref 0.947 SE/SD 0.93 ref 1.00 bias/SD -0.19 R med 0.922 | wh/kept T1 0.05/0.951 R<0.85 0.05/0.951 R<0.91 0.37/0.968 R<0.95 0.89/1.000
+G tmle 1 .11 8000 a0=0 sl=.3 q=.4 always n150 share 0.017 cov 0.927 ref 0.947 SE/SD 0.96 ref 0.98 bias/SD -0.11 R med 0.934 | wh/kept T1 0.00/0.927 R<0.85 0.09/0.920 R<0.91 0.31/0.903 R<0.95 0.66/0.902
+G tmle 1 .11 8000 a0=0 sl=.3 q=.4 ate n150 share 0.040 cov 0.933 ref 0.953 SE/SD 1.01 ref 1.04 bias/SD +0.08 R med 0.937 | wh/kept T1 0.05/0.930 R<0.85 0.02/0.932 R<0.91 0.15/0.945 R<0.95 0.77/0.941
+G tmle 1 .10 8000 a0=0 sl=.2 q=.6 never n150 share 0.025 cov 0.953 ref 0.947 SE/SD 0.95 ref 0.97 bias/SD -0.08 R med 0.966 | wh/kept T1 0.00/0.953 R<0.85 0.01/0.953 R<0.91 0.01/0.953 R<0.95 0.16/0.944
+G tmle 1 .10 8000 a0=0 sl=.2 q=.6 always n150 share 0.008 cov 0.913 ref 0.933 SE/SD 0.94 ref 0.97 bias/SD -0.03 R med 0.971 | wh/kept T1 0.00/0.913 R<0.85 0.00/0.913 R<0.91 0.03/0.910 R<0.95 0.18/0.894
+G tmle 1 .10 8000 a0=0 sl=.2 q=.6 ate n150 share 0.025 cov 0.947 ref 0.947 SE/SD 0.97 ref 0.98 bias/SD +0.04 R med 0.970 | wh/kept T1 0.00/0.947 R<0.85 0.00/0.947 R<0.91 0.01/0.946 R<0.95 0.13/0.954
+F tmle 1 .12 8000 a0=-.15 sh=0 never n150 share 0.072 cov 0.960 ref 0.980 SE/SD 1.01 ref 1.07 bias/SD +0.05 R med 0.948 | wh/kept T1 0.97/1.000 R<0.85 0.00/0.960 R<0.91 0.10/0.963 R<0.95 0.52/0.986
+F tmle 1 .12 8000 a0=-.15 sh=0 always n150 share 0.061 cov 0.933 ref 0.960 SE/SD 0.95 ref 1.00 bias/SD +0.03 R med 0.951 | wh/kept T1 0.88/0.889 R<0.85 0.00/0.933 R<0.91 0.05/0.937 R<0.95 0.49/0.934
+F tmle 1 .12 8000 a0=-.15 sh=0 ate n150 share 0.075 cov 0.973 ref 0.973 SE/SD 1.11 ref 1.17 bias/SD -0.02 R med 0.947 | wh/kept T1 0.99/1.000 R<0.85 0.00/0.973 R<0.91 0.03/0.973 R<0.95 0.55/0.971
