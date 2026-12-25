@@ -187,12 +187,12 @@ No P or C entry point may run directly. The original P hash remains
 
 ## Third checkout and independent input restoration
 
-**Candidate V pin supplied by replay, pending review.** Stop if either
+**Candidate V includes the amended confidence fixture, pending review.** Stop if either
 reviewed file or the assigned commit differs. Bind the plans
 assignment in the private operator receipt and pass that same SHA as
 ASSIGNED_PLANS to the VM. Keep one clone per repository. The plans
 clone supplies public Git objects only. Do not copy user credentials.
-Run all V commands from the head owner except the per-side work command.
+Run all V driver actions from the head owner except the per-side work command.
 Use the owner interpreter with -I. No imports from a verifier installation.
 
 ~~~bash
@@ -200,7 +200,7 @@ source "$HOME/x316-width/env"
 test "${#ASSIGNED_PLANS}" -eq 40
 cat >>"$W/env" <<'ENV'
 export V="$W/verifier" PLANS="$W/plans"
-export VPIN=d6a3ddd29b82a6c16de5848300534886fee43817 VSHA=c84ee140623d130a4862e0be6b3f4d95cc52d1d03a35354d857d36de3dc3dbc3
+export VPIN=adf181170553d5495b969b074b8fc9849185ec55 VSHA=c84ee140623d130a4862e0be6b3f4d95cc52d1d03a35354d857d36de3dc3dbc3
 export FIRST=ffb443b058e9b34aa53018e64df35f911d4092a5
 export SMOKE=6719a962452d970e8d21dc0560bb7333ca057476
 ENV
@@ -237,6 +237,39 @@ exec .venv/bin/python -I "$V/tests/studies/curve_levels_resume.py" "$@" \
   --verifier "$VPIN" --sha256 "$VSHA"
 SH
 ~~~
+
+## VM-only runtime gate
+
+Before init or any continuation require the following new synthetic tests
+at the exact V pin on the launcher VM. The V test environment is separate
+from the two owner environments. Record the two file counts, case names,
+warnings, exit, elapsed time and clean V tree privately. Poll the live shell
+every two minutes. No routine replay of passed checks on recovery. Verify
+the durable passed receipt for this exact pin before skipping. Missing or
+ambiguous prior status requires review, never a speculative rerun.
+
+~~~bash
+source "$HOME/x316-width/env"
+cd "$V"
+test -f /run/study-ready
+test "$(git rev-parse HEAD)" = "$VPIN"
+test "$(git hash-object uv.lock)" = c0880495278283ff6457f1d18f749c157bb9e9e4
+test -z "$(git status --porcelain)"
+uv sync --locked --python 3.13.18 --extra dev
+.venv/bin/python -I -c 'import cleverly,pathlib,sys; assert sys.version_info[:3]==(3,13,18) and pathlib.Path(cleverly.__file__).resolve().is_relative_to(pathlib.Path.cwd()/"src")'
+log=$(mktemp "$W/verification-tests-XXXXXXXX")
+if time .venv/bin/python -m pytest -x -v tests/unit/test_curve_levels_confidence.py tests/unit/test_curve_levels_resume.py >"$log" 2>&1; then rc=0; else rc=$?; fi
+echo "$rc" >"$log.exit"
+test "$rc" = 0
+test -z "$(git status --porcelain)"
+test "$(git rev-parse HEAD)" = "$VPIN"
+~~~
+
+Require all 39 confidence and 4 resume cases passed with no skips,
+unexpected passes or expected failures. Check the actual IDs privately,
+including ID 44, archive/current corruption, ledger counting and restart
+through adverse verification. Return any failure or collection mismatch to
+the row before starting V. Do not repeat smoke, G51 or any study.
 
 Install the save and receipt helpers below before dispatch. **Initial
 continuation only**, with an empty external root and tip exactly FIRST,
@@ -862,7 +895,7 @@ with open('private-inspection.txt','x',encoding='utf8') as audit:
     assert inherited==ctx['inherited'] and len(inherited)==91
     for side in ('base','head'):
         assert ctx['sources'][side]['commit']==s['declaration'][side]
-    assert ctx['sources']['verifier']['commit']=='d6a3ddd29b82a6c16de5848300534886fee43817'
+    assert ctx['sources']['verifier']['commit']=='adf181170553d5495b969b074b8fc9849185ec55'
     assert ctx['sources']['verifier']['files']['tests/studies/curve_levels_resume.py']=='c84ee140623d130a4862e0be6b3f4d95cc52d1d03a35354d857d36de3dc3dbc3'
     assert ctx['sources']['verifier']['files']['tests/studies/curve_levels_confidence.py']=='d1b14d6ad4ae5799423d99410980416b881a86330b1a4d50ab666c586a61af35'
     assert ctx['sources']['head']['files']['tests/studies/curve_levels_replay.py']=='68d522b835a566acee35e4e4f0f0d823130490624ae91f01fe3755f03fb358d2'
