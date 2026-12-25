@@ -1,6 +1,6 @@
 ---
 title: [Withhold score calibration at a constant arm, and projections at an empty arm under replicate weights](scope.md)
-status: plan done, free for the implementation phase
+status: free, plan final (rev 4)
 owner: none
 next: Implement from plan.md section 8, in a fresh session.
 ---
