@@ -21,7 +21,7 @@ def one(s):
         for k,e in f.estimates.items():
             t=k[12:-1]
             if t not in TR: continue
-            reads=("never",t) if mod=="dummy" else N
+            reads=("never",t) if mod=="dummy" else ("never","always")
             r.append(dict(k=t,psi=e.psi,lo=e.plugin_interval[0],hi=e.plugin_interval[1],se=e.plugin_std_error,sh=max(sh[a] for a in reads),empty=empty,st=e.inference,**{"s_"+a:b for a,b in sh.items()}))
     return r
 if __name__=="__main__":
