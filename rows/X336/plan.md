@@ -1,6 +1,6 @@
 # X336 plan: the intervals of thin coefficients that X319 left as they were
 
-Rev 3, 2026-12-25. Rev 1 was reviewed in [plan-review.md](plan-review.md) and rev 2 in [plan-review-2.md](plan-review-2.md). The section "Remediation" of each says where a finding went.
+Rev 4, 2026-12-25. Rev 1 was reviewed in [plan-review.md](plan-review.md), rev 2 in [plan-review-2.md](plan-review-2.md) and rev 3 in [plan-review-3.md](plan-review-3.md). The section "Remediation" of each says where a finding went.
 
 Code is cited at cleverly-tmle `36e56a91` (main, with X319). `tmle` is `src/cleverly/estimators/tmle.py`, `curves` is `src/cleverly/effect_curves.py`, `longitudinal` is `src/cleverly/longitudinal/estimator.py`, `leverage` is `src/cleverly/inference/_projection_leverage.py`, `influence` is `src/cleverly/inference/influence.py`, `replicate` is `src/cleverly/inference/replicate.py`.
 
@@ -34,7 +34,7 @@ Sources. The correction and the degrees of freedom are X319's, with the sources 
 1. The linearized replicate variance of a projection or working-model coefficient reads the corrected curve, on every route: conditional contrasts, `effect_modification=`, `TMLE(msm=)`, `LTMLE(msm=)` on means and on the hazard, `SDR(msm=)`, `IPSI(msm=)`, `BlipProjection`, and the score assessment.
 2. On those routes, and under a cluster jackknife or a replicate refit, the interval takes the units that decide it, counted through the design's strata: withheld below 3, a t below 40, never more degrees of freedom than the design has.
 3. A coefficient that reads an empty cell has no interval on any of these routes. The others keep theirs.
-4. The score assessment reads constant cells as projections do, for the calibration and the risk difference, and its risk difference and paired difference take the correction.
+4. The score's calibration reads constant cells as projections do. Its risk difference and paired difference take the correction, and have their own rule for empty and constant cells.
 5. Contrasts, curve points, bands and the heterogeneity test agree with the coefficients they come from.
 6. `assess_score` refuses `cluster_variance="jackknife"` and `replicate_variance="refit"`, which it silently ignores today.
 7. A replicate or jackknife refit counts as failed for few deciding units only when its point value is extrapolated. Today a BRR refit withholds a thin term that 8 units hold, because each half-sample keeps about 4.
@@ -64,7 +64,7 @@ $$\operatorname{Cov}(t_{kg},t_{kh}) = X_{kg}\left[\delta_{gh}V_{kg} - P_{kg}V_{k
 
 and the form has expectation $E_1=\sum_k\sum_{gh}A_{gh}\operatorname{Cov}(t_{kg},t_{kh})$. With the columns of $L$ this costs one pass over units and replicates, not a pass over pairs of units. A piece that solves no equation adds the same term to $E_1$ and $V_A$.
 
-**The correction.** With $W = V_A^{-1/2}$ and $E = WE_1W$, multiply the vector curve by
+**The correction.** With $W = V_A^{-1/2}$ and $E = WE_1W$, multiply the vector curve by the matrix below. Where $V_A$ is singular, $V_A^{-1/2}$ is the inverse on its range and $C$ is 0 off it.
 
 $$C = V_A^{1/2}E^{-1/2}V_A^{-1/2}, \qquad\text{so that}\qquad CE_1C^\top = V_A .$$
 
@@ -83,7 +83,7 @@ $$\nu_c = \frac{(\operatorname{tr}S_c)^2}{\operatorname{tr}S_c^2}, \qquad \nu = 
 - $\nu_c$ sees the strata: 8 thin units that fill 4 pairs give 4.9 and not 8.9. Under JK1 with equal units and one direction it is X319's $K-1$ to within .3.
 - For a bootstrap, $A$ comes from the realized draws, so their noise is in $\nu_c$ already.
 - X319's thresholds read $\nu_c + 1$: no interval below 3, a t below 40. Above that the design's own degrees of freedom stand.
-- **A coefficient the design gives no variance.** Units that no replicate deletes have $A_{gg}=0$. A level that only such units hold has $c^\top V_A c = 0$ although $c^\top V c > 0$. Its $\nu_c$ is defined as 0, never infinity, so its interval is withheld and the others stay. A coefficient that such units hold in part keeps the variance the design declares, and the docs say so.
+- **A coefficient the design gives no variance.** Units that no replicate deletes have $A_{gg}=0$. A combination that only such units decide has $c^\top V_A c = 0$ although $c^\top V c > 0$. Rounding leaves a trace near 1e-31 there, and a ratio of two such traces looks like an ordinary count (review 3 found 34 to 36). So $\nu_c = 0$ whenever $c^\top V_A c \le 10^{-12}\,c^\top V c$, for every combination: a coefficient, a contrast, a curve point, a band and a test. Its interval is withheld and the others stay. Main shows such a contrast with zero width today. A coefficient that such units hold in part keeps the variance the design declares, and the docs say so.
 - $\nu_{\text{design}}$ is the design's own count over the whole fit, not over the rows where this coefficient's curve is nonzero (`replicate:380`). $\nu_c$ is the exact form of that second count. Today a level that sits in one unit of each pair gets 0 degrees of freedom, and that withholds the interval of **every** estimate of the fit (`replicate:916-932`). The fit-level status stays for a design whose own count is below 1.
 
 **Check.** `cov3.py` computes the expectation exactly and draws coverage (60,000 draws, 80 units, so a standard error of .0009) for a difference of two cells, on eleven layouts: JK1, JKn with 2 and 4 units a stratum, BRR and a bootstrap of 200 draws, with 4 to 40 thin units placed apart, mixed, or filling their strata.
@@ -128,12 +128,14 @@ On the log-ratio scale the loadings are $\ell_t(s) - \ell_t(c)$ on arm 1 and $\e
 A cell is one arm at one pattern of a score's values. It is *empty* with no row, and *constant* when a binary outcome has one value there. An empty cell gives `few_deciding_units_plugin`, and a constant one `constant_arm_cell_plugin`, as `_coefficients_on_constant_cells` (`tmle:12079`) gives a projection.
 
 - **Calibration of one score.** The rule of a projection on $(1, s)$: with two values, a coefficient is withheld when its weight $\Phi^{-1}$ on such a cell is nonzero beyond rounding. A small weight is not let through, because it does not shrink with the cell.
-- **Risk rows.** Their weight on a cell shrinks with the cell's share of the rows, so a rare value cannot matter much. The rule bounds what the cell can do to the estimate:
+- **Risk rows.** Their weight on a cell shrinks with the cell's share of the rows, so a rare value cannot matter much. The rule asks how far the row could move if the outcome means of its bad cells were wrong by up to $R$, the outcome's range, or its standard deviation when it is unbounded. For arm $a$ and pattern $p$ let $P_p = P_n[w\,1_p]$ be the share of **all** rows at the pattern, of either arm, because the arm's prediction is used on all of them. With $r_{ap} \le R$ the largest move that keeps the mean inside the outcome's range,
 
-$$B = R\sum_{c} P_n\left[w\,|\omega|\,1_c\right],$$
+$$B = \sum_{(a,p)\ \text{bad}} P_p\,|\omega_a(p)|\,r_{ap} \;+\; D .$$
 
-  with the sum over empty and constant cells, $\omega$ the row's loading on that arm, and $R$ the outcome's range, or its standard deviation when it is unbounded. The row is withheld when $B > .25$ of its SE. A bias of .25 SE takes a 95% interval to .943, so what the rule lets through costs at most .7 points. For an unbounded outcome $R$ is a scale and not a bound, which the docs say.
-- **Which patterns.** The risk row of one score reads that score's own patterns, so it does not change when a second score is added. The paired row reads the joint patterns, with $\omega = -2(s_1-s_2)$ on the difference scale, and also the patterns of each score alone, with $|\omega|$ taken row by row. Its $B$ is the largest of these. Patterns are read only where there are at most 10 (`SCORE_CELL_LIMIT`), for each of these sets on its own. A continuous score has a new pattern at each row, so an empty cell there says nothing. A whole arm with one outcome value always withholds (`tmle:11240`, which the score route lacks today). The docs state this limit.
+  $D$ is the part that is not linear in the means. The row of one score subtracts the risk of the best constant, which depends on the two arm means $\mu_1,\mu_0$ alone and is concave in them. $D$ is the largest gap between that function's tangent and its value over the four corners of the box in which the bad cells can move $(\mu_1, \mu_0)$. On the difference scale it is $\{\sum_{\text{bad}} P_p r_{ap}\}^2$. Without $D$ a cell whose score is near $\hat\tau_{\text{ATE}}$ would pass with coverage 0% (review 3, P1). The paired row has $D=0$, because the constant cancels.
+
+  The row is withheld when $B > .25$ of its SE. A bias of .25 SE takes a 95% interval to .943, so what the rule lets through costs at most .7 points. For an unbounded outcome $R$ is a scale and not a bound, which the docs say. `bound_check.py` compares $B$ with the largest change found by moving the cells, on 400 random laws a scale: no change exceeds $B$, and the largest equals it on both scales.
+- **Which patterns.** The risk row of one score reads that score's own patterns, so it does not change when a second score is added. The paired row, with $\omega = \mp 2(s_1-s_2)$ on the difference scale, reads the joint patterns and the patterns of each score alone. Its bad rows are the union, for each arm, of the rows in a bad cell of any of these sets, with $|\omega|$ taken row by row. A set is read only when it has at most 10 patterns (`SCORE_CELL_LIMIT`). A continuous score has a new pattern at each row, so an empty cell there says nothing. A whole arm with one outcome value always withholds (`tmle:11240`, which the score route lacks today). The docs state this limit: the row of a continuous score does not see that a group has no untreated rows, even when the other score of the call shows it.
 
 ### Linear remainder
 
@@ -177,7 +179,7 @@ Main has 1,000 fits a thin cell (1,500 for the filled one). On the same samples 
 | 10 | `replicate:970` `refit_estimates`, `_learner_assessment.py:754` | the refit record stores the linearized variance of the corrected curve, which the learner assessment compares its own refits with |
 | 11 | `replicate:457` `uncentred_estimates`, `longitudinal:6665` | both read the curve's mean less `score_offset` |
 
-A shared `replicate_reference(deciding, df)` in `influence` serves lines 5 and 6, so the two cannot differ. The cells of line 8 call X319's `empty_cells` and `constant_cells` as they stand.
+A shared `replicate_reference(deciding, df)` in `influence` serves lines 5 and 6, so the two cannot differ. For the calibration, line 8 calls X319's `empty_cells` and `constant_cells` as they stand, and their `unread` record has a loading of 0 on the risk coordinates of the joint `correct`. Otherwise `unestimable_shares` would withhold a risk row whatever $B$ is. The risk rows need one new function for the patterns, shares and $B$.
 
 Traps, each found by running the prototype:
 
@@ -203,12 +205,12 @@ New module `tests/unit/test_replicate_projection_leverage.py`, and additions to 
 | T4 | an empty cell under replicates withholds the coefficients that read it, and only those. Each route: conditional contrast, both `msm=` estimators, hazard, SDR, IPSI, blip, score | drop the record on that route |
 | T5 | a constant cell does the same on the score, per arm, for both scales. A near miss with two outcome values is shown | drop the rule; test only arm 1; test only arm 0 |
 | T6 | $\nu_c$ equals the two moments of the form from explicit matrices, on filled pairs too. Below 3 withholds and 3 to 39 gives a t, for the linearized, refit and jackknife variances. The refit and jackknife SEs do not move. A BRR refit with 8 thin units shows its interval; a refit that empties a cell still fails, and so does one with 2 thin units and a constant arm | drop the cap; use $K-1$ on filled pairs; let any `few_deciding_units_plugin` refit fail; let none; ignore `design_status` |
-| T6b | an indicator-coded model under JKn whose thin level sits in one unit of each pair: every coefficient keeps an interval, and with an empty cell only that one loses it. A level held only by units that no replicate deletes, single and in pairs with zero `rscales`: its coefficients are withheld and the others shown | restore the nonzero-row count; return infinity for a zero trace |
+| T6b | an indicator-coded model under JKn whose thin level sits in one unit of each pair: every coefficient keeps an interval, and with an empty cell only that one loses it. A level held only by units that no replicate deletes, single and in pairs with zero `rscales`: its coefficients are withheld and the others shown. The same model with treatment coding: its four coefficients are shown, and the contrast and curve point at that level are withheld | restore the nonzero-row count; return infinity for a zero trace; test for an exact 0 |
 | T7 | a contrast, a curve point, a band and a one-term test agree with the coefficient in SE, reference and status | trap 1; trap 2 |
 | T8 | the size of the heterogeneity test at .05 and .01 on exact finite designs, at the true coefficients: JK1, JKn with filled pairs, and the same with a finite-population correction of .7 | the clustered law; Hotelling at the design's count alone; whiten by $V$ |
 | T9 | point, SDR and IPSI fits: no centring warning on a sound corrected fit, and one on a fit stopped early. `LTMLE(msm=)` has no such check | trap 3, both places |
 | T10 | the risk difference and paired row: the correction equals an explicit matrix calculation, and the calibration rows do not move from main's (1e-12). The paired row's count of units reads the variance of the difference | drop the plug-in piece; flip $\omega$'s sign; drop one arm; two separate plug-in pieces |
-| T11 | the risk rows on empty and constant cells, on both scales. Withheld: one binary score; the paired row of two binary scores with only a joint cell empty, whose two single rows are shown; a binary score with an empty arm compared with a continuous one, both risk rows. Shown: nested scores with an empty cell where they agree; a rare value on the small side of $B$, empty and constant. Withheld just above the bound | count the patterns of the whole call; read each score alone; use the rank test; drop the bound; drop $\omega$ from it |
+| T11 | the risk rows on empty and constant cells, on both scales. Withheld: one binary score; the paired row of two binary scores with only a joint cell empty, whose two single rows are shown; a binary score S with an empty arm compared with a continuous score Z, the row of S and the paired row; an empty cell whose score equals $\hat\tau_{\text{ATE}}$, or the best constant on the log-ratio scale. Shown: the row of Z; nested scores with an empty cell where they agree; a rare value on the small side of $B$, empty and constant. Withheld just above the bound | count the patterns of the whole call; read each score alone; use the rank test; drop the bound; drop $\omega$ from it; drop $D$; count one arm's rows of a pattern |
 | T12 | repeats take the smallest count over the splits; `strata=` reads the stratum's units; a truncation replay and `retarget` return the same status, SE and reference as the fit | drop each |
 | T13 | save and load keep the record, and the frame prints the reference | |
 | T13b | `assess_score` refuses the jackknife and the refit before any learner | drop the check |
