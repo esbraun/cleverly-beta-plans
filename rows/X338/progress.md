@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: the plan phase is ending. [plan.md](plan.md) rev 4 answers three reviews. No library code exists. Implementation waits for cleverly-tmle PR 1316 (X319) and for X54's S-l3 PR, because both edit `_msm_estimates`.
+- State: the plan phase is done. [plan.md](plan.md) rev 4 passed its [review](plan-review-4.md). No library code exists. Implementation waits for cleverly-tmle PR 1316 (X319) and for X54's S-l3 PR, because both edit `_msm_estimates`.
 - Branches: none in cleverly-tmle. The plan cites code at `482e8188`, an earlier head of PR 1316, whose lines have moved since.
 - Open PRs: none in cleverly-tmle.
 - Running jobs: none.
@@ -13,4 +13,4 @@
 
 One dated entry per step, newest last.
 
-- 2026-12-25: row opened, gap reproduced, plan written and reviewed three times. Row X340 came out of the second revision.
+- 2026-12-25: row opened, gap reproduced, plan written and reviewed four times. Row X340 came out of the second revision.

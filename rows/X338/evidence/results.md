@@ -123,7 +123,7 @@ Censoring at visit 1 depends on W, treatment at visit 2 is a fair coin, 4,000 ro
 | .25 | .163 | .817, .69 | .902, .81 |
 | 1e-6 | 0 | .947, .99 | .972, 1.00 |
 
-**Which loading** (`kap.py`, the coefficient of W at visit 2). At bound .05, 150 draws: plain share .049; squared share .134 with the loading $G^{-1}\varphi w$ and .008 with $\kappa$ in it; coverage .880, SE/SD .82, against .920 with no clipping. At bound .04 on another law, 300 draws: .001 and .053, coverage .937. The loading without $\kappa$ is right in both.
+**Which loading** (`kap.py`, the coefficient of W at visit 2). At bound .05, 150 draws: plain share .049; squared share .134 with the loading $G^{-1}\varphi w$ and .008 with $\kappa$ in it; coverage .880, SE/SD .82, against .920 with no clipping. At bound .04 on another law, 300 draws: .001 and .053, coverage .937. The loading without $\kappa$ is right in both. With $\kappa$ in the loading of the visit's own fit, 300 draws of the first law withhold the blip in every fit and show the inner coefficient in .547 of them, where it covers .909.
 
 **A law with correct nuisances** (`blip_exact.py`, law H of the plan, 6,000 rows, 100 draws; coverage is of the truth).
 
