@@ -7,7 +7,7 @@
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
 - Running jobs: none.
 - Open decisions: plan section 9, each with a default.
-- Next step: the independent review and its check, then the size pilot. The brief for the screen of registered studies needs the list of plan 5.2, one line per study. Support-row labels move last, after X330 is on main (`_support_rows.py` derivative rows, G27, G39 and their tests).
+- Next step: the independent review and its check, then the size pilot. The brief for the screen of registered studies needs the list of plan 5.2, one line per study. X330 is merged into the branch (`f852404d`). The rows C10, G27 and G39.ltmle move with their evidence, in the study phase: a row without `submodel_alpha` claims "auto". Eight tests in `test_support_rows.py` fail until then.
 
 ## Decisions made while building
 
@@ -40,3 +40,4 @@ One dated entry per step, newest last.
 - 2026-12-25: implementation review: 4 blockers, 5 majors, 6 minors, 2 nits; all fixed, B2 in part ([table](implementation-review.md#remediation)).
 - 2026-12-25: repeat review: 2 blockers, 1 major, 2 minors, all fixed ([table](implementation-review-r2.md#remediation)).
 - 2026-12-25: third round: 1 blocker, 3 minors, all fixed. Waiting for independent review.
+- 2026-12-25: main merged with the split registry. The study phase has its own thread and branch: size pilot, study, screen, and the rows C10, G27 and G39.ltmle.
