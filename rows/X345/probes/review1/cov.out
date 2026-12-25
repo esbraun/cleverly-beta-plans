@@ -1,0 +1,12 @@
+constant-arm draws 45
+('toc', 0.5) coverage 0.933 supported 45 of 45
+('toc', 1.0) coverage 0.0 supported 45 of 45
+('gain', 0.5) coverage 0.0 supported 45 of 45
+('gain', 1.0) coverage 0.0 supported 45 of 45
+('group_effect', 0.2) coverage 0.0 supported 0 of 45
+('group_effect', 0.4) coverage 0.0 supported 0 of 45
+('group_effect', 0.6) coverage 0.022 supported 45 of 45
+('group_effect', 0.8) coverage 0.0 supported 45 of 45
+('group_effect', 1.0) coverage 0.0 supported 45 of 45
+('autoc', 1.0) coverage 0.933 supported 45 of 45
+('qini', 1.0) coverage 0.956 supported 45 of 45

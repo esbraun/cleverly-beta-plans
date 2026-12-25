@@ -1,0 +1,9 @@
+yesno 0.0 followers of never constant {'ey_regimen[always]': ('influence_curve', 0.452, 0.0201), 'ey_regimen[never]': ('influence_curve', 0.042, 0.0048), 'ate_regimen[always vs never]': ('influence_curve', 0.41, 0.0201)}
+yesno 0.0 A2=0 constant DataError the outcome model of 'Y': GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row
+yesno 0.0 every row constant {'ey_regimen[always]': ('constant_node_plugin', 0.0, 0.0), 'ey_regimen[never]': ('constant_node_plugin', 0.0, 0.0), 'ate_regimen[always vs never]': ('constant_node_plugin', 0.0, 0.0)}
+cost 0.0 followers of never constant {'ey_regimen[always]': ('influence_curve', 5.458, 0.1466), 'ey_regimen[never]': ('influence_curve', 0.353, 0.0415), 'ate_regimen[always vs never]': ('influence_curve', 5.105, 0.1511)}
+cost 0.0 A2=0 constant {'ey_regimen[always]': ('influence_curve', 5.075, 0.1414), 'ey_regimen[never]': ('influence_curve', 0.016, 0.0236), 'ate_regimen[always vs never]': ('influence_curve', 5.06, 0.1495)}
+cost 0.0 every row constant {'ey_regimen[always]': ('constant_node_plugin', 0.0, 0.0), 'ey_regimen[never]': ('constant_node_plugin', 0.0, 0.0), 'ate_regimen[always vs never]': ('constant_node_plugin', 0.0, 0.0)}
+cost 5.0 followers of never constant {'ey_regimen[always]': ('influence_curve', 4.886, 0.1288), 'ey_regimen[never]': ('influence_curve', 5.052, 0.0343), 'ate_regimen[always vs never]': ('influence_curve', -0.166, 0.1322)}
+cost 5.0 A2=0 constant {'ey_regimen[always]': ('influence_curve', 4.844, 0.1251), 'ey_regimen[never]': ('influence_curve', 5.016, 0.0213), 'ate_regimen[always vs never]': ('influence_curve', -0.171, 0.1321)}
+cost 5.0 every row constant {'ey_regimen[always]': ('influence_curve', 5.0, 0.0), 'ey_regimen[never]': ('influence_curve', 5.0, 0.0), 'ate_regimen[always vs never]': ('influence_curve', 0.0, 0.0)}
