@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Say how far the optimal rule's value interval can be trusted as covariates grow](scope.md)
-status: code written and reviewed, waiting for independent review; the study waits for X332
+status: code written and both reviews answered at cleverly-tmle eb9eb8a0; the study waits for X332
 owner: thread "Build optimal-rule interval fix [X331]"
-next: the independent review of the code, then the study of plan section 5 once [X332](../X332/row.md) is on main
+next: the study of plan section 5 once [X332](../X332/row.md) is on main
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: the independent review of the code, then the study of plan section 5 once 
 - 2026-12-25: code, tests and docs of sections 2b, 3, 4, 6 and 7 pushed to cleverly-tmle, branch `claude/project-thread-bfil0o`. Deviations from the plan are in [progress.md](progress.md).
 - 2026-12-25: [implementation review](implementation-review.md): 0 blockers, 2 majors, 10 minors, all answered. The independent review of commit `2a11b1fc` is asked for.
 - 2026-12-25: Independent review of the change `102bf605...9b09bc6b` and its check landed ([check](independent-review-check.md)). No blocker. One major to fix before the merge: a retarget to the optimal-rule contrast alone reads `supported`. No repeat is needed.
+- 2026-12-25: independent review answered at cleverly-tmle `eb9eb8a0`. The checked fix for all nine findings was applied to the branch. Its eight new test cases fail on the older source and pass now, with 14,119 tests of the affected files. Two parts can wait, as the check allows: a shared regret that does not cancel, and the reading of the committed rows in the diagnostic.
