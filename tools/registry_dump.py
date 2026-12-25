@@ -28,7 +28,7 @@ assert Path(cleverly.__file__).resolve().is_relative_to(ROOT), cleverly.__file__
 #: What the split itself cut or added: their content is compared through the rows and tables.
 CUT = {
     "_measured_targets", "_end_of_study_targets", "_measured_bands", "_joined",
-    "_check_families", "_with_targets", "_FAMILIES", "FAMILY_TABLES", "TARGETS", "MEASURED_BANDS",
+    "_check_families", "_with_targets", "_FAMILIES", "FAMILY_TABLES", "_POINT_TABLES", "_LONGITUDINAL_TABLES", "TARGETS", "MEASURED_BANDS",
 }  # fmt: skip
 
 

@@ -499,6 +499,22 @@ body = body.replace(
 )
 assert "@@" not in body, re.findall(r"@@\w+@@", body)
 body = body.replace("$FAMILIES", ", ".join(ORDER))
+
+
+def edited(where: str, found: str, *pairs: tuple[str, str]) -> str:
+    """Comments that name a place by where they stood in the old file."""
+    for before, after in pairs:
+        assert found.count(before) == 1, (where, before, found.count(before))
+        found = found.replace(before, after)
+    return found
+
+
+body = edited(
+    "_support_rows", body,
+    (":func:`_t_band`", "``_t_band``"),
+    ("as ``_lh_note`` does", "as ``_lh_note`` of ``G46`` does"),
+    (":func:`_band`.", "``_band``."),
+)
 facade = sorted(
     (set(old_module.__all__) | set(PINNED) & {n for n in PINNED if not n.startswith("_")} | set(TABLES)
      | {"DEFAULT_BAND_DRAWS"}),
@@ -509,7 +525,35 @@ IMPORTS["ModuleType"] = ("types", "ModuleType")
 head_doc, _, tail = body.partition("$IMPORTS\n")
 exports = "__all__ = [\n" + "".join(f'    "{name}",\n' for name in facade) + "]\n"
 (PACKAGE / "_support_rows.py").write_text(
-    head_doc + imports(used, "", ".") + f"from ._support_families import {', '.join(ORDER)}\n\n"
+    head_doc + imports(used, "", ".") + f"from ._support_families import {', '.join([*ORDER, '_build', '_exempt', '_limits', '_theory'])}\n\n"
     + exports + tail, encoding="utf-8")
 for module in sorted(MODULES):
     print(module, len((TARGET / f"{module}.py").read_text().splitlines()))
+
+
+def edit(module: str, *pairs: tuple[str, str]) -> None:
+    path = TARGET / f"{module}.py"
+    path.write_text(edited(module, path.read_text(encoding="utf-8"), *pairs), encoding="utf-8")
+
+
+def block(module: str, first: str) -> tuple[str, str]:
+    """The comment block that starts with ``first``, to delete."""
+    found = (TARGET / f"{module}.py").read_text(encoding="utf-8")
+    return re.search(re.escape(first) + r".*\n(?:#.*\n)*", found)[0], ""
+
+
+edit("_ltmle", block("_ltmle", "#: The longitudinal rows: ``LTMLE``"))
+edit("_projection", block("_projection", "#: The point-treatment rows: ordinary TMLE"))
+edit("_build", (
+    "# The point rows of the X76 option studies, one function per part, each registered from its\n"
+    "# committed run: a declared stopping rule (T52), outcome_by_arm=True (T53), patience= on the\n"
+    "# greedy path (C12) and treatment_adjustment= (T54).\n", ""),
+    )
+edit("_sdr", (
+    "    ``G23.cross_fitted`` has no check of the plan that treats once and then stops, and some\n"
+    "    members of the two long-horizon bands gate a BCa interval only.\n",
+    "    ``G23.cross_fitted`` has no check of the plan that treats once and then stops.\n"))
+edit("_long_horizon", (
+    "    ``G23.cross_fitted`` has no check of the plan that treats once and then stops, and some\n"
+    "    members of the two long-horizon bands gate a BCa interval only.\n",
+    "    Some members of the two bands gate a BCa interval only.\n"))

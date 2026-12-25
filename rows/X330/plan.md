@@ -1,6 +1,6 @@
 # X330 plan: split the support registry, and check each scope against its study both ways
 
-Rev 2, 2026-12-25
+Rev 3, 2026-12-25
 
 Code is cited at cleverly-tmle `36e56a91`. `R` is `src/cleverly/_support_rows.py` (10,985 lines). No label, limit, note,
 estimate, interval, refusal or study result changes. No study runs. There is no theory, estimand or new option, so the
@@ -68,8 +68,9 @@ Three facts decide the design:
 A name that one family reads moves to that family. The rule is applied by the script.
 
 **Family tables.** `FAMILY_TABLES` in `_support_rows.py` names the 21 tables that a family may define, each for its own rows.
-Splitting could lose an entry silently, so the import raises on a key that two families define, on a public mapping that is not
-in the list (a misspelt table), and on an entry that names no row. A test covers what the import cannot see (section 4).
+Splitting could lose an entry silently, so the import raises on a key that two families define, on a mapping that is not in the
+list (a misspelt or private table), on a family table in a shared module, and on an entry that names no row or whose half of
+the registry does not read the table. A test covers what the import cannot see (section 4).
 
 The targets that several rows share are local names today (`two_visits`, `held_five`). Each family repeats the ones it uses,
 so an edit for one family cannot widen the label of another.
@@ -87,6 +88,7 @@ so an edit for one family cannot widen the label of another.
    row, conditions and width must be equal.
 4. **Kept in the suite.** `tests/unit/test_support_registry_layout.py` checks that every builder of a family is listed once, that
    each table entry names a row its own family builds, that every module is joined, and each import-time refusal, with a control.
+   A limit or target altered later fails the existing study tests, not this one.
    A committed snapshot of the registry is not kept. Every row that changes a label would have to edit it, which is the
    conflict this row removes. [The scope](scope.md) allows an equivalent test; the pull request records the digests of the two
    dumps.
@@ -107,24 +109,27 @@ already check most tables both ways. The gaps, corrected by the review:
 | measured bands | yes | no | list every passing band cell with a member no check scored alone |
 | `STUDIED_TUNERS` | `G41.sdr` is compared with a literal | the same | read its pair from the study |
 | point `STUDIED_DESIGNS` | one pair by equality, the rest by membership | no | equality for every pair |
-| scope in the rows: kinds, families, key options | the case test fits one cell per study | not general | each positive passing calibration cell of a cited study is placed on a row or listed with a reason |
+| `kind_families` of a row | no | no | compare with the families of the estimands in the cells that license the kind |
+| the `T21_*` grid constants | tests repeat 20 and 320 as literals | the same | read them from the study's declaration |
 
 The other tables that license a label (targets, `T_BAND_CELLS`, `PROJECTION_BAND_CELLS`, `STUDIED_SHIFT_PAIRS`,
 `CLUSTER_LIMITS`, `CLUSTER_COUNTS`, `STUDIED_G_BOUNDS`, `BAND_OPTION_DRAWS`, longitudinal `STUDIED_DESIGNS`,
 `LEARNED_RULE_DESIGN`, `EXEMPT_STUDIES`) are checked both ways already.
 
-**The default is not closed for three tables.** A row missing from `STUDIED_POLICY_MAPS`, `STUDIED_TUNERS` or
-`STUDIED_SHIFT_PAIRS` is unrestricted, so a lost entry widens a label. Part B requires that each row whose family reads a policy
-map or a tuner is either in the table or in a list of rows whose studies fitted every kind, read from the cases. For every
-other table a missing entry reads `experimental`, and one test per table shows it.
+**A lost entry can widen a label.** This holds for `SHORTFALLS`, a longitudinal `TARGETS` entry, `STUDIED_POLICY_MAPS`,
+`STUDIED_TUNERS` and `STUDIED_SHIFT_PAIRS`. Existing tests fail on each loss: `test_support_dispositions.py`,
+`test_measured_target_inventory.py`, `test_policy_map_label.py` and `test_measured_targets.py`. Part B adds a mutation to each
+of these that has none. For every other table a missing entry reads `experimental`.
 
-**Point rows with no declared targets.** 242 of the 251 point rows declare none, and their family axis decides. Part B pins
-that number by listing, for each family, the statistics its studies scored. A family that no study scored in full is a
-finding, which gets its own row.
+**What part B leaves out, with the reason.** A check that places every passing cell of every study on a row would need a
+new hand list. No `properties.csv` states the target or row of its cells: 485 of the 1,207 passing calibration cells are
+named by no citing row, and 224 of those are point cells that no declaration resolves. The studies whose declaration does
+give the target are in the inventory already. The 242 point rows that declare no targets keep their family axis as their scope. Giving point
+studies a declared target per cell is new work, and opens its own row when part B closes.
 
 The checks live in `tests/unit/test_support_scope_sources.py`, in the `once` tier with an entry in `tests/tiers.py`. Each reads
-the study's declaration or its committed artifact, never a new hand list of results, and has one mutation in each direction. The tables
-of text (`SHORTFALLS`, `MEASURED_LIMITS`, the notes) explain a label and never widen one, so part B leaves them.
+the study's declaration or its committed artifact, never a new hand list of results, and has one mutation in each direction. The
+notes and `MEASURED_LIMITS` explain a label and never widen one, so part B leaves them.
 
 ## 6. How an open branch carries its edits over
 

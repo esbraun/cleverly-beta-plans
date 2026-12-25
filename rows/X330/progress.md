@@ -2,13 +2,16 @@
 
 ## Current state
 
-- State: part A is built and in review (plan rev 2). The registry dump and the 2,826 case lines are equal before and after.
-- Branches: cleverly-tmle `claude/project-thread-62oys1` @ d93337d6314807781d13ec06d3bc02153d9ea888, cut from `36e56a91`.
+- State: part A is built and reviewed twice, with no blocker or major left. It waits for its merge slot after cleverly-tmle PRs
+  1318 and 1321, and after X54 S-l3 if that is open first. Part B's plan is rev 3, and it is not built.
+- Branches: cleverly-tmle `claude/project-thread-62oys1` @ f13512fc95fe9d557c5ff97437da2e58a700ef0c, cut from `36e56a91`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: fix the review findings. Then, once cleverly-tmle PRs 1318 and 1321 are merged, merge main without its
-  `_support_rows.py` edits, run `build.sh <tree> <checkout of main>` again, and open the PR.
+- Next step: once those PRs are merged, merge main, run `build.sh <tree> <checkout of main>` again on main's `_support_rows.py`,
+  check that the dumps are equal, and open the PR. Then tell the open branches to follow [carry-over.md](carry-over.md).
+- For a later rerun of `projection-evidence` or `projection-methods`: add `_support_families/_projection.py` and `_build.py` to
+  the study's module list.
 
 ## Log
 
@@ -17,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-24: row opened.
 - 2026-12-25: plan rev 1.
 - 2026-12-25: plan review (1 blocker, 7 major), plan rev 2, part A built by script.
+- 2026-12-25: independent plan challenge and implementation review of part A; plan rev 3.

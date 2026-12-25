@@ -32,8 +32,8 @@ keep the time between the branch and the merge short.
 
 ## Acceptance
 
-- Every support row, key, limit, note and target is equal before and after. A committed snapshot, or an equivalent test
-  over the full registry, shows it, and fails when one entry is altered.
+- Every support row, key, limit, note and target is equal before and after. A dump of the full
+  registry on both sides of the change shows it, and the dump differs when one entry is altered. The pull request records its digest.
 - Every case in `tests/studies/support_cases.py` gives the same label and reason.
 - A scope added on one side only (study or registry) fails a test. Show it with one mutation in each direction.
 - `tests/docs_map.py`, the docs that name `_support_rows.py`, and the CI tier lists are up to date.

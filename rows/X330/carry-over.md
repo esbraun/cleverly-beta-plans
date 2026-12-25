@@ -26,6 +26,10 @@ of part A on main: *not merged yet*. A branch with no edit to that file merges m
    | a target in `_measured_targets` or `_end_of_study_targets` | the same functions in the family's module |
    | a study in `EXEMPT_STUDIES` | `_exempt.py` |
    | a new builder function | the family's module, and its call in the ordered list of `_support_rows.py` |
+   | a target for a family that has no such function | a new `_measured_targets` there, and `TARGETS: Final = _measured_targets()` |
+   | `DESIGN_WIDTH_LIMIT`, `CLUSTER_WIDTH_CAP`, `LEARNED_RULE_DESIGN`, `OPTION_ALLOWLIST` | `_limits.py` |
+   | `FAMILY_THEORY` | `_theory.py` |
+   | `_with_shortfalls`, `_with_targets`, `point_ratio_study`, or the comment above a table | stays in `_support_rows.py` |
    | `point_row`, `long_row` or a constant that several families use | `_build.py` |
 
 4. Compare, then commit the merge and merge the current main:
