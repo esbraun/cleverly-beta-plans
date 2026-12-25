@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan.md](plan.md) rev 9 answers [plan review 7](plan-review-7.md) and the [design review](design-review.md) ([answers](plan-remediation-7.md)), and waits for a short repeat review. Library change, tests, reference pages, study module, design test and pilot script are on the branch. No PR.
+- State: [plan.md](plan.md) rev 10 is final ([last review](plan-review-8.md), [answers](plan-remediation-8.md)). Library change, tests, reference pages, study module, design test and pilot script are on the branch, which holds main up to 2026-12-25. No PR.
 - Branches: `claude/project-thread-qairtg` in cleverly-tmle, from main `467d1647`.
 - Open PRs: none in cleverly-tmle.
-- Running jobs: the second pass of the census (`run4.sh`, 18 then 27 studies, 20 draws a cell). `evidence/census/results.py` applies the rule of rev 7 to its files and writes `results.md`, which holds the studies finished so far.
+- Running jobs: the second pass of the census (`run4.sh`, 18 then 27 studies, 20 draws a cell). `evidence/census/results.py` applies the rule of the plan to its files and writes `results.md`, which holds the studies finished so far.
 - Open decisions: none.
-- Next step: the short repeat review, then the pilot in its own thread, the rest of the census meanwhile, then the declaration.
+- Next step: the pilot in its own thread ([brief](brief-pilot.md)). Meanwhile the rest of the census, the study registration, the evidence pages and the implementation review. Then the declaration.
 
 ## Log
 
@@ -24,3 +24,4 @@ One dated entry per step, newest last.
 - 2026-12-25: [review 5](plan-review-5.md) of rev 6: 1 blocker, 1 major, 5 minors. Rev 7 withholds at every raw 0, and the code lost the stand-in and its extra fit.
 - 2026-12-25: [review 6](plan-review-6.md) of rev 7: no blocker, 1 major, 6 minors. Rev 8 answers them, and the missing tests are written.
 - 2026-12-25: [review 7](plan-review-7.md) and the [design review](design-review.md). Rev 9: a stop rule read on 1,000 draws, larger C and E cells, new pilot rules.
+- 2026-12-25: [review 8](plan-review-8.md), rev 10 and the pilot's brief. Main merged into the branch: its new rule for working-model coefficients reads the 5% line, and the branch gives it that line.
