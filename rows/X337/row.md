@@ -24,3 +24,4 @@ next: the independent review and its check, then the size pilot, the study and t
 - 2026-12-25: [implementation review](implementation-review.md): 4 blockers, 5 majors, all fixed. An estimate whose score has no solution now loses its interval on every route.
 - 2026-12-25: [repeat review](implementation-review-r2.md): 2 blockers, 1 major, all fixed. A fold-specific fit now withholds an arm that one fold cannot solve, and a mean that averages a stratum without events reads experimental.
 - 2026-12-25: [third round](implementation-review-r3.md): 1 blocker, fixed. A cost arm that is all zero had let the effect among the treated read supported.
+- 2026-12-25: Independent review of the change (`36006ebb...6d0e6ed6`) and its check landed ([check](independent-review-check.md)). No blocker. The check found one major: the likelihood check refuses good steps in survival C-TMLE; settle its slack before the merge and before the study is declared. No repeat is needed.
