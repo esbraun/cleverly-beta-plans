@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan phase. Plan rev 6 in `plan.md`; pilots in `pilot.py` (`exact`, `level`, `power`) and `pilot_dictionary.py`; first review with its remediation table in `plan-review.md`, then `plan-review-r2.md` to `plan-review-r5.md`.
+- State: plan phase. Plan rev 9 in `plan.md`; pilots in `pilot.py` (`exact`, `level`, `power`) and `pilot_dictionary.py`; first review with its remediation table in `plan-review.md`, then `plan-review-r2.md` to `plan-review-r7.md`.
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: none that block; the plan's section 9 gives recommendations.
-- Next step: repeat review of rev 6's changes, then status "waiting for independent review".
+- Open decisions: none that block. Question 9.1 is settled by the coordinator, not by Eric (log, 2026-12-25).
+- Next step: the independent review of the plan. Each finding is checked, then confirmed blockers and majors are fixed. No library code before that. Then the implementation phase, plan section 8.
 
 ## Log
 
@@ -24,3 +24,7 @@ One dated entry per step, newest last.
 - 2026-12-25: third review closed in rev 4. A rare or very skewed outcome made the combined rule reject at 0.08 to 0.12, so every column now needs outcome support as well as rows.
 - 2026-12-25: fourth review closed in rev 5. Counting the outcome itself hid skewed noise behind a predictable signal, so the count now reads residuals, and a final check on the fit's own residuals may refuse the call.
 - 2026-12-25: fifth review closed in rev 6. Checking columns one by one misses combinations of them, so a rejection now counts only if the terms behind the statistic itself are many.
+- 2026-12-25: sixth review closed in rev 7. The final check blocks far less on ordinary data; the plan now names the law that no check on the data can see.
+- 2026-12-25: seventh review: ready to implement, 2 minors and 2 nits closed in rev 8. Waiting for independent review.
+- 2026-12-25: X310 will refuse ordinary fits with 2 to 4 folds, so rev 9 advises five folds, gives the power there and adds five-fold study cells. Two-fold cells use the fold-targeted construction, which stays allowed.
+- 2026-12-25: question 9.1 (is the power at five folds enough to build it): the project's coordinator chose to build it, as recommended. This is not Eric's decision; Eric can still stop the row before code starts.
