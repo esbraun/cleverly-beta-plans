@@ -3,11 +3,11 @@
 ## Current state
 
 - State: the code, its tests and the documentation are done and pushed. The implementation review and the independent review are closed. The study is written, not run and not registered.
-- Branches: `claude/project-thread-i9wihp` in cleverly-tmle at `4c3ab311`, base main `36006ebb`.
+- Branches: `claude/project-thread-i9wihp` in cleverly-tmle at `89fd4bbc`, base main `36006ebb`.
 - Open PRs: none in cleverly-tmle. It opens when the study has passed. The body is in `pr-body.md`.
-- Running jobs: the sizing pilot, once a runner has [its brief](study/pilot-brief.md).
+- Running jobs: the declared run, four shards by [this brief](study/brief.md), on branches `claude/x336-replicate-thin-s1` to `-s4` with checkpoints in `-ckpt`.
 - Open decisions: none.
-- Next step: read the pilot with `study/pilot.py --read`, fix the sizes by the rule of plan section 5, add the predicted misses of all gates to the design test (finding 5 of the design review), declare, and write the run brief. After the run: registration, evidence page, merge of main, and the PR.
+- Next step: merge the four shards at `89fd4bbc` (last section of the brief), read `gates.csv` by the red reading of the study module, register, write the evidence page, merge main, ask for a merge slot, open the PR.
 
 ## Log
 
@@ -21,3 +21,4 @@ One dated entry per step, newest last.
 - 2026-12-25: code, tests and documentation written. New standard errors, degrees of freedom and statuses equal the prototype's on 24 fits. Paired probes: the risk rows of `score_assessment`, `score_assessment_compositions` and `assess_score_2k` move their median standard error by at most 0.2 percent; 900 replayed rows of four studies without replicates are identical.
 - 2026-12-25: every finding of the implementation review is closed in `afbc610f`. Each new test was checked against a mutation of the code it protects, and fails on all 15 mutations. The independent review started.
 - 2026-12-25: every finding of the independent review is fixed in `f31a0e55`. The study `replicate-thin-projections` is written. Its design review found five points to fix, and a second review of the changes one more, in the text. Four are closed, and the fifth needs the pilot.
+- 2026-12-25: main merged at `2ad10a22`. The sizing pilot is read and the study declared (design-review.md, "Remediation and repeat").

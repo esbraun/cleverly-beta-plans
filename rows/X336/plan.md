@@ -244,8 +244,8 @@ Routes, for question 2:
 | `proj_fill` | JKn, level filling its strata, projection | 60,000 | V; joint test of V and X |
 | `proj_brr` | BRR, projection | 60,000 | V |
 | `msm_boot` | bootstrap with 200 replicates, `TMLE(msm=)` | 60,000 | V, A V |
-| `ltmle_jkn` | JKn, `LTMLE(msm=)` | 60,000 | V, duration times V |
-| `score_brr` | BRR, score assessment on V | 60,000 | calibration of V; risk difference at the dense band |
+| `ltmle_jkn` | JKn, `LTMLE(msm=)` | 160,000 (pilot) | V, duration times V |
+| `score_brr` | BRR, score assessment on V | 240,000 (pilot) | calibration of V; risk difference at the dense band |
 | `dense_jkn` | JKn, V on half of every unit, projection | 60,000 | every coefficient |
 | `jack_msm`, `refit_msm` | jackknife, and in-sample refit, `TMLE(msm=)` | 2,000 each | reported, no gate |
 
@@ -259,7 +259,7 @@ Gates are those of `projection-thin-cells`: the exact 99% coverage interval insi
 
 **Comparator.** None: no package known to the project gives a leverage-corrected replicate variance of a targeted projection. T1 is an exact internal one.
 
-**Budget.** About 0.09 to 0.31 CPU-seconds a fit from the pilots, so 23 CPU-hours for the gated cells, 8 for the sizing pilot and 6 for the two reported cells: 37, with a cap of 50. No cloud money.
+**Budget.** About 0.09 to 0.31 CPU-seconds a fit from the pilots, so 23 CPU-hours for the gated cells, 8 for the sizing pilot and 6 for the two reported cells: 37, with a cap of 50. After the pilot: 41 for the declared run and 9 for the pilot. No cloud money.
 
 **Not in the study.** The constant and empty cells of the score, which T4, T5 and T11 settle exactly. The corrected risk difference at few rows: section 2a gives it, and a pilot with a declared propensity of .97 and .985 covers .928 and .942 after the correction against .928 and .922 before, so it is not a cell that separates the rules well. It stays `experimental` through the sparse label.
 
