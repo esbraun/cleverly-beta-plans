@@ -3,11 +3,11 @@
 ## Current state
 
 - State: code and tests of plan sections 3 and 4 written and reviewed, without the label and the registry edits. A fit without the term already carries `no_fold_covariance`.
-- Branches: cleverly-tmle `claude/project-thread-pzqu72` at `78037984`.
+- Branches: cleverly-tmle `claude/project-thread-pzqu72` at `db494c32` (`78037984` is the code under independent review; later commits add the study).
 - Open PRs: none. The cleverly-tmle PR opens when the study has passed.
-- Running jobs: none.
+- Running jobs: the sizing pilot ([brief](pilot-brief.md)), four cloud runners requested. Scratch: named in the brief.
 - Open decisions: the label (plan section 2b), asked of the owner on 2026-12-25.
-- Next step: the study's design test and the docs, while the independent review runs; label and registry edits (2b) after the answer.
+- Next step: the docs, while the pilot and the independent review run; then the sizes and the chance-to-pass tests in `test_learned_rule_fold_covariance_design.py`, and `DECLARATION_PENDING` empty; label and registry edits (2b) after the answer.
 
 Notes on the code:
 
@@ -30,3 +30,4 @@ One dated entry per step, newest last.
 - 2026-12-25: independent challenge and its check, plan rev 5.
 - 2026-12-25: implementation: pair fits, storage, readers, notes, plots, and the tests of plan section 4 (`test_learned_rule_fold_pairs.py`, `test_learned_rule_fold_covariance.py`, `test_learned_rule_fold_covariance_readers.py`).
 - 2026-12-25: implementation review, its fixes, and a re-read of them.
+- 2026-12-25: the study, its design review and the pilot's brief.
