@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: Smoke verified. Census waiting for one slot. No G51, adaptive work or registration. G17 excludes 3160503.
+- State: Census ready for dispatch after capacity wait. G51 and registration remain held. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 4332c5dfc772. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: G14 census assigned subject to final preflight. Scratch: operator x316-width-census and VM ~/x316-width per width-census-draft.md.
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Recheck green main, ownership, overlaps, fleet and preview before GO at 2d8aef39508e. Preserve prepared operator receipts.
+- Next step: Refresh the USD 50 preview and fleet before dispatch at 2d8aef39508e. Keep the reviewed pair of commits unchanged for the census.
