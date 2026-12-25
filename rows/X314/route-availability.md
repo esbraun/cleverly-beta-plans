@@ -35,7 +35,10 @@ thread per worker, fresh processes and verified separate imports per role.
 Use each registered module's own draw, declared sample size and full
 fit at the specified scenario. The ordinary calls use draw 970000+i
 and learner split 980000+i, distinct from M2000. Preserve the simultaneous
-request for the multi-arm and both composite calls. The independent
+request for the multi-arm and both composite calls. Both ordinary calls
+use the default `simultaneous=None`. Preserve their automatically supplied
+bands when eligible and record the reason for any absence. Never force the
+option or drop a band from the comparison. The independent
 empty-guard comparator in the composite registration is a separate fit.
 It cannot replace a dependent output. Its check and every other affected
 setting beyond these nine remain in [the evidence audit](targeting-evidence.md).
