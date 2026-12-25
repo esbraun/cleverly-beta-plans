@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: plan phase. Plan rev 8 in `plan.md`; pilots in `pilot.py` (`exact`, `level`, `power`) and `pilot_dictionary.py`; first review with its remediation table in `plan-review.md`, then `plan-review-r2.md` to `plan-review-r7.md`.
+- State: plan phase. Plan rev 9 in `plan.md`; pilots in `pilot.py` (`exact`, `level`, `power`) and `pilot_dictionary.py`; first review with its remediation table in `plan-review.md`, then `plan-review-r2.md` to `plan-review-r7.md`.
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
@@ -26,3 +26,4 @@ One dated entry per step, newest last.
 - 2026-12-25: fifth review closed in rev 6. Checking columns one by one misses combinations of them, so a rejection now counts only if the terms behind the statistic itself are many.
 - 2026-12-25: sixth review closed in rev 7. The final check blocks far less on ordinary data; the plan now names the law that no check on the data can see.
 - 2026-12-25: seventh review: ready to implement, 2 minors and 2 nits closed in rev 8. Waiting for independent review.
+- 2026-12-25: X310 will refuse ordinary fits with 2 to 4 folds, so rev 9 advises five folds, gives the power there and adds five-fold study cells. Two-fold cells use the fold-targeted construction, which stays allowed.
