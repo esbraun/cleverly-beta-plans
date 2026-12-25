@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether the learned rule's value needs a label for unsettled fold rules](scope.md)
-status: plan rev 6 is ready for code; waits for the owner's answer on the label
-owner: thread "Correct learned rule's own interval [X332]"
-next: the code (plan sections 3 and 4). The owner's answer on the label (2b) changes only that section and the registry edits, unless the owner picks the wider allowance, which needs a new plan of the term
+status: code of plan sections 3 and 4 is written on cleverly-tmle branch claude/project-thread-pzqu72, except the label (2b); waits for the owner's answer on the label
+owner: thread "Build learned-rule interval repair [X332]"
+next: the label and registry edits once the owner has answered, then the implementation review, the independent review and the study (plan section 5)
 ---
 
 ## Log
@@ -20,3 +20,4 @@ next: the code (plan sections 3 and 4). The owner's answer on the label (2b) cha
 - 2026-12-25: [independent challenge](independent-plan-review.md) of rev 4 and its [check](independent-plan-review-check.md): 1 blocker (section 2b's claim about which learners still miss is false), 4 majors, the rest minor. The repair stands. No library code before these are closed.
 - 2026-12-25: plan rev 5 answers the check. The first label card was withdrawn, because it rested on the false claim, and the owner is asked again. The recommendation is now `experimental` at every fit.
 - 2026-12-25: [read of rev 5's fixes](plan-review-rev5.md): 1 major, 6 minors, 4 nits, all text. Plan rev 6 answers all. The plan phase is done.
+- 2026-12-25: claimed for the implementation. Code of plan sections 3 and 4 without the label is on cleverly-tmle branch `claude/project-thread-pzqu72` at `094b7d7f`. No PR yet.
