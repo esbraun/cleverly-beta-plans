@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan phase. Plan rev 2 in `plan.md`; pilots in `pilot.py` (`exact`, `level`, `power`) and `pilot_dictionary.py`; first review with its remediation table in `plan-review.md`.
+- State: plan phase. Plan rev 3 in `plan.md`; pilots in `pilot.py` (`exact`, `level`, `power`) and `pilot_dictionary.py`; first review with its remediation table in `plan-review.md`, second in `plan-review-r2.md`.
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none that block; the plan's section 9 gives recommendations.
-- Next step: repeat review of rev 2's changes, then status "waiting for independent review".
+- Next step: repeat review of rev 3's changes, then status "waiting for independent review".
 
 ## Log
 
@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-24: gate 1. The test has power with two folds (bias of about 2 to 2.5 SE at n = 5,000, 1.6 SE at n = 50,000) and little with ten.
 - 2026-12-24: gate 2. The scope's statement about the targeting step was wrong; plan 2.2 gives what holds. Folds combine by a union bound.
 - 2026-12-24: plan review closed in rev 2. Its main catch: a column with few treated rows makes one fold over-reject, so the dictionary now has a support check.
+- 2026-12-25: repeat review closed in rev 3. One fold alone can over-reject when the error sits in a few hundred rows, so the level is claimed for the combined rule only.
