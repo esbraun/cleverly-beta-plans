@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Let the learned-rule limit study run again on its S5 cell](scope.md)
-status: waiting for independent review
+status: independent review done; cleverly-tmle PR 1315 in CI
 owner: project thread "Fix learned-rule limits study rerun [X329]"
 next: cleverly-tmle PR 1315: CI, then merge.
 ---
