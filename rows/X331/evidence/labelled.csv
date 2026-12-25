@@ -1,55 +1,64 @@
-law,learner,folds,n,p,target,draws,labelled,covers,covers_outside
-constant_rule,main,10,2000,20,value,800,1.0,0.9525,
-constant_rule,main,10,2000,20,less no one,800,1.0,0.9438,
-constant_rule,main,10,2000,20,less everyone,800,0.0,,0.9988
-exceptional,main,10,2000,2,value,2528,0.1835,0.8233,0.9205
-exceptional,main,10,2000,2,less no one,2528,0.1638,0.7802,0.9134
-exceptional,main,10,2000,2,less everyone,2528,0.1566,0.8081,0.917
-half_blip,main,10,2000,2,value,2336,0.8489,0.9647,0.8074
-half_blip,main,10,2000,2,less no one,2336,0.8489,0.9556,0.796
-half_blip,main,10,2000,2,less everyone,2336,0.8476,0.9364,0.809
-half_blip,main,10,2000,10,value,1696,0.319,0.9686,0.9316
-half_blip,main,10,2000,10,less no one,1696,0.319,0.9575,0.9169
-half_blip,main,10,2000,10,less everyone,1696,0.3184,0.9741,0.8962
-medium_constant,main,10,2000,2,value,2400,0.9888,0.9465,0.4074
-medium_constant,main,10,2000,2,less no one,2400,0.9888,0.9507,0.2222
-medium_constant,main,10,2000,2,less everyone,2400,0.1054,0.9407,0.9939
-non_exceptional,main,5,2000,20,value,1392,0.7378,0.9727,0.8575
-non_exceptional,main,5,2000,20,less no one,1392,0.7478,0.9731,0.8632
-non_exceptional,main,5,2000,20,less everyone,1392,0.6983,0.9722,0.831
-non_exceptional,main,10,500,10,value,1872,0.2783,0.9539,0.923
-non_exceptional,main,10,500,10,less no one,1872,0.2783,0.9712,0.9082
-non_exceptional,main,10,500,10,less everyone,1872,0.2778,0.9692,0.9038
-non_exceptional,main,10,2000,2,value,2336,1.0,0.9555,
-non_exceptional,main,10,2000,2,less no one,2336,1.0,0.9538,
-non_exceptional,main,10,2000,2,less everyone,2336,1.0,0.9469,
-non_exceptional,main,10,2000,6,value,1712,0.9965,0.966,0.5
-non_exceptional,main,10,2000,6,less no one,1712,0.9965,0.9555,0.5
-non_exceptional,main,10,2000,6,less everyone,1712,0.9965,0.9478,0.3333
-non_exceptional,main,10,2000,20,value,912,0.7873,0.968,0.8866
-non_exceptional,main,10,2000,20,less no one,912,0.7884,0.9764,0.8808
-non_exceptional,main,10,2000,20,less everyone,912,0.7708,0.9587,0.8134
-non_exceptional,main,10,2000,30,value,816,0.239,0.9795,0.9227
-non_exceptional,main,10,2000,30,less no one,816,0.3076,0.996,0.9186
-non_exceptional,main,10,2000,30,less everyone,816,0.1765,0.9722,0.9509
-non_exceptional,main,10,10000,40,value,192,0.9896,0.9842,0.5
-non_exceptional,main,10,10000,40,less no one,192,0.9896,0.9684,0.0
-non_exceptional,main,10,10000,40,less everyone,192,0.9583,0.9837,0.75
-non_exceptional,ridge,10,2000,20,value,752,0.6383,0.9562,0.8493
-non_exceptional,ridge,10,2000,20,less no one,752,0.6383,0.9792,0.8603
-non_exceptional,ridge,10,2000,20,less everyone,752,0.6383,0.9417,0.8162
-partially_exceptional,main,10,2000,2,value,2464,0.737,0.9515,0.9136
-partially_exceptional,main,10,2000,2,less no one,2464,0.737,0.9615,0.8997
-partially_exceptional,main,10,2000,2,less everyone,2464,0.6802,0.9493,0.9429
-small_constant,main,10,2000,2,value,2512,0.4757,0.9414,0.8679
-small_constant,main,10,2000,2,less no one,2512,0.4753,0.9447,0.8429
-small_constant,main,10,2000,2,less everyone,2512,0.1903,0.9603,0.912
-third_blip,main,10,2000,2,value,2624,0.4829,0.9669,0.8843
-third_blip,main,10,2000,2,less no one,2624,0.4787,0.9419,0.8414
-third_blip,main,10,2000,2,less everyone,2624,0.4752,0.9591,0.8243
-weak_blip,main,10,2000,2,value,2576,0.2457,0.9289,0.913
-weak_blip,main,10,2000,2,less no one,2576,0.2302,0.882,0.8346
-weak_blip,main,10,2000,2,less everyone,2576,0.2263,0.8971,0.8299
-weak_blip,main,10,8000,2,value,1648,0.4794,0.9696,0.8928
-weak_blip,main,10,8000,2,less no one,1648,0.4739,0.9449,0.827
-weak_blip,main,10,8000,2,less everyone,1648,0.4757,0.9426,0.8252
+law,learner,folds,n,p,target,draws,labelled,labelled_draws,covers_all,covers,covers_outside,labelled_misses,labelled_30,labelled_40
+constant_rule,main,10,2000,20,value,800,1.0,800,0.9525,0.9525,,0.0475,1.0,1.0
+constant_rule,main,10,2000,20,less no one,800,1.0,800,0.9438,0.9438,,0.0562,1.0,1.0
+constant_rule,main,10,2000,20,less everyone,800,0.0,0,0.9988,,0.9988,0.0,0.0,0.0
+exceptional,main,10,2000,2,value,2528,0.1835,464,0.9027,0.8233,0.9205,0.0324,0.1017,0.2809
+exceptional,main,10,2000,2,less no one,2528,0.1638,414,0.8916,0.7802,0.9134,0.036,0.0882,0.2547
+exceptional,main,10,2000,2,less everyone,2528,0.1566,396,0.8999,0.8081,0.917,0.0301,0.0823,0.2488
+fifth_constant,main,10,2000,2,value,21232,0.6445,13684,0.9054,0.9583,0.8096,0.0269,0.5273,0.7488
+fifth_constant,main,10,2000,2,less no one,21232,0.6445,13684,0.8891,0.96,0.7605,0.0258,0.5273,0.7488
+fifth_constant,main,10,2000,2,less everyone,21232,0.2184,4637,0.9381,0.9491,0.935,0.0111,0.1411,0.2955
+half_blip,main,10,2000,2,value,2336,0.8489,1983,0.9409,0.9647,0.8074,0.03,0.7269,0.9187
+half_blip,main,10,2000,2,less no one,2336,0.8489,1983,0.9315,0.9556,0.796,0.0377,0.7269,0.9187
+half_blip,main,10,2000,2,less everyone,2336,0.8476,1980,0.917,0.9364,0.809,0.0539,0.7256,0.917
+half_blip,main,10,2000,10,value,1696,0.319,541,0.9434,0.9686,0.9316,0.01,0.0814,0.6079
+half_blip,main,10,2000,10,less no one,1696,0.319,541,0.9298,0.9575,0.9169,0.0136,0.0814,0.6079
+half_blip,main,10,2000,10,less everyone,1696,0.3184,540,0.921,0.9741,0.8962,0.0083,0.0814,0.6055
+medium_constant,main,10,2000,2,value,2400,0.9888,2373,0.9404,0.9465,0.4074,0.0529,0.9767,0.9954
+medium_constant,main,10,2000,2,less no one,2400,0.9888,2373,0.9425,0.9507,0.2222,0.0488,0.9767,0.9954
+medium_constant,main,10,2000,2,less everyone,2400,0.1054,253,0.9883,0.9407,0.9939,0.0062,0.0988,0.1117
+non_exceptional,main,5,2000,20,value,1392,0.7378,1027,0.9425,0.9727,0.8575,0.0201,0.2989,0.875
+non_exceptional,main,5,2000,20,less no one,1392,0.7478,1041,0.9454,0.9731,0.8632,0.0201,0.2989,0.9203
+non_exceptional,main,5,2000,20,less everyone,1392,0.6983,972,0.9296,0.9722,0.831,0.0194,0.2989,0.8039
+non_exceptional,main,10,500,10,value,1872,0.2783,521,0.9316,0.9539,0.923,0.0128,0.0673,0.5566
+non_exceptional,main,10,500,10,less no one,1872,0.2783,521,0.9257,0.9712,0.9082,0.008,0.0673,0.5566
+non_exceptional,main,10,500,10,less everyone,1872,0.2778,520,0.922,0.9692,0.9038,0.0085,0.0673,0.5545
+non_exceptional,main,10,2000,2,value,2336,1.0,2336,0.9555,0.9555,,0.0445,0.9996,1.0
+non_exceptional,main,10,2000,2,less no one,2336,1.0,2336,0.9538,0.9538,,0.0462,0.9996,1.0
+non_exceptional,main,10,2000,2,less everyone,2336,1.0,2336,0.9469,0.9469,,0.0531,0.9996,1.0
+non_exceptional,main,10,2000,6,value,1712,0.9965,1706,0.9644,0.966,0.5,0.0339,0.9801,0.9994
+non_exceptional,main,10,2000,6,less no one,1712,0.9965,1706,0.9539,0.9555,0.5,0.0444,0.9801,0.9994
+non_exceptional,main,10,2000,6,less everyone,1712,0.9965,1706,0.9457,0.9478,0.3333,0.052,0.9801,0.9994
+non_exceptional,main,10,2000,20,value,912,0.7873,718,0.9507,0.968,0.8866,0.0252,0.3399,0.966
+non_exceptional,main,10,2000,20,less no one,912,0.7884,719,0.9561,0.9764,0.8808,0.0186,0.3399,0.9737
+non_exceptional,main,10,2000,20,less everyone,912,0.7708,703,0.9254,0.9587,0.8134,0.0318,0.3399,0.9211
+non_exceptional,main,10,2000,30,value,816,0.239,195,0.9363,0.9795,0.9227,0.0049,0.038,0.2696
+non_exceptional,main,10,2000,30,less no one,816,0.3076,251,0.9424,0.996,0.9186,0.0012,0.0404,0.4743
+non_exceptional,main,10,2000,30,less everyone,816,0.1765,144,0.9547,0.9722,0.9509,0.0049,0.0331,0.212
+non_exceptional,main,10,10000,40,value,192,0.9896,190,0.9792,0.9842,0.5,0.0156,0.9896,0.9896
+non_exceptional,main,10,10000,40,less no one,192,0.9896,190,0.9583,0.9684,0.0,0.0312,0.9896,0.9896
+non_exceptional,main,10,10000,40,less everyone,192,0.9583,184,0.974,0.9837,0.75,0.0156,0.9583,0.9583
+non_exceptional,ridge,10,2000,20,value,752,0.6383,480,0.9176,0.9562,0.8493,0.0279,0.117,0.9681
+non_exceptional,ridge,10,2000,20,less no one,752,0.6383,480,0.9362,0.9792,0.8603,0.0133,0.117,0.9681
+non_exceptional,ridge,10,2000,20,less everyone,752,0.6383,480,0.8963,0.9417,0.8162,0.0372,0.117,0.9681
+partially_exceptional,main,10,2000,2,value,2464,0.737,1816,0.9416,0.9515,0.9136,0.0357,0.5682,0.8551
+partially_exceptional,main,10,2000,2,less no one,2464,0.737,1816,0.9452,0.9615,0.8997,0.0284,0.5682,0.8551
+partially_exceptional,main,10,2000,2,less everyone,2464,0.6802,1676,0.9472,0.9493,0.9429,0.0345,0.5175,0.795
+small_constant,main,10,2000,2,value,2512,0.4757,1195,0.9029,0.9414,0.8679,0.0279,0.3615,0.5888
+small_constant,main,10,2000,2,less no one,2512,0.4753,1194,0.8913,0.9447,0.8429,0.0263,0.3615,0.5884
+small_constant,main,10,2000,2,less everyone,2512,0.1903,478,0.9212,0.9603,0.912,0.0076,0.1162,0.2751
+third_blip,main,10,2000,2,value,2624,0.4829,1267,0.9242,0.9669,0.8843,0.016,0.3114,0.6227
+third_blip,main,10,2000,2,less no one,2624,0.4787,1256,0.8895,0.9419,0.8414,0.0278,0.3087,0.6147
+third_blip,main,10,2000,2,less everyone,2624,0.4752,1247,0.8883,0.9591,0.8243,0.0194,0.3064,0.6128
+tiny_blip,main,10,2000,2,value,28864,0.1841,5314,0.9101,0.8581,0.9218,0.0261,0.1044,0.2903
+tiny_blip,main,10,2000,2,less no one,28864,0.1635,4718,0.8758,0.8485,0.8812,0.0248,0.0897,0.2631
+tiny_blip,main,10,2000,2,less everyone,28864,0.1642,4740,0.8738,0.8397,0.8805,0.0263,0.0907,0.2638
+tiny_constant,main,10,2000,2,value,20768,0.2093,4347,0.906,0.8893,0.9104,0.0232,0.125,0.3178
+tiny_constant,main,10,2000,2,less no one,20768,0.202,4196,0.8429,0.8699,0.8361,0.0263,0.1201,0.308
+tiny_constant,main,10,2000,2,less everyone,20768,0.1459,3031,0.899,0.9056,0.8979,0.0138,0.0787,0.2384
+weak_blip,main,10,2000,2,value,23856,0.2462,5873,0.9149,0.9278,0.9107,0.0178,0.1406,0.3727
+weak_blip,main,10,2000,2,less no one,23856,0.2302,5492,0.8421,0.9055,0.8231,0.0218,0.1292,0.3527
+weak_blip,main,10,2000,2,less everyone,23856,0.2307,5503,0.8397,0.905,0.8201,0.0219,0.1295,0.3523
+weak_blip,main,10,8000,2,value,1648,0.4794,790,0.9296,0.9696,0.8928,0.0146,0.3058,0.6268
+weak_blip,main,10,8000,2,less no one,1648,0.4739,781,0.8829,0.9449,0.827,0.0261,0.301,0.6189
+weak_blip,main,10,8000,2,less everyone,1648,0.4757,784,0.8811,0.9426,0.8252,0.0273,0.3046,0.6214
