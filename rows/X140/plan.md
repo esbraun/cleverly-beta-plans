@@ -156,7 +156,7 @@ today's bits, so each step below is stated by what it leaves out, and nothing ma
   mechanism in a pass share the other.
 - **Winner and self-check.** `path` scores a pass at a time, when the rule asks for the first move of a pass. It then builds the pass's best trial, the first minimum in try
   order, by today's `position()` and keeps those arrays, as it keeps the best of a pass now. If the two risks are not equal (two NaNs count as equal), the pass is
-  scored again by `position()`, without repeating the trial already built. This should never happen. It protects a platform whose arithmetic
+  scored again by `position()`, without repeating any trial that `position()` has already scored in the pass. This should never happen. It protects a platform whose arithmetic
   depends on more than the values, shape and memory order, but it sees the best trial only. Everything the search hands on, the restart
   state, the fold scores, the selected position, comes from `position()`.
 - **B3. One sweep a Newton step.** `_newton_passes` (`collaborative.py:720`) reads the design twice for each step: once for the deviance of the
@@ -253,13 +253,13 @@ outcome, 5 selection folds, no outer split, `random_state=0`. The runner copies 
 | B-redundant: n 4,000, w 10, T 20, horizon 10, `mode="scaled"` | at most 0.55 | peak RSS at most 1.10 |
 | B-large: n 30,000, w 5, T 20, horizon 10, 2 selection folds | at most 0.60 | peak RSS at most 1.10 |
 | B-small: n 500, w 3, T 5, horizon 3 | none | wall at most 1.10 or 0.5 s more |
-| B-wide, trials: n 100,000, w 100, T 20; at each of the horizons 5, 10 and 20, 20 censoring and 20 treatment trials beside 30 accepted censoring and 5 accepted treatment terms, mechanism fits made before the clock starts | build, solve and score: the 40 exact trials plus one shipped solve, at most 0.25 of 40 shipped trials, at each horizon | risks equal |
+| B-wide, trials: n 100,000, w 100, T 20; at each of the horizons 5, 10 and 20, 20 censoring and 20 treatment trials beside 30 accepted censoring terms (the treatment term and the first 29 covariates) and 5 accepted treatment terms (the first 5), arm 1, full branch, start state of the first pass, mechanism fits made before the clock starts | build, solve and score: the 40 exact trials plus one shipped solve, at most 0.25 of 40 shipped trials, at each horizon | risks equal |
 | B-wide, fits: one censoring fit of the same data, 30 covariates and the treatment term | at most 0.90 | coefficients equal |
 | 1M x 500 (A-ordered) | not run: traced slopes in n and p give the projection, labelled as one | |
 
 The part B limits are the estimates of section 2 plus 28 to 39%, because the estimates leave out what a fit does around its paths. B-wide's trial limit comes from measured trials of 0.07 to 0.18
 of the shipped time and its fit limit from 0.82 ([fourth review](plan-review-4.md)). It is a kernel measurement; its claim is stated as one. The public claim for part B is limited to the sizes the B cells
-ran. The limits loosen at small w because each pass pays one shipped solve. A failed primary limit drops that
+ran. The limits loosen at small w because each pass pays one shipped solve. The B-wide fit limit decides B3 alone: if it fails, B3 is dropped and the other B cells run again without it. Any other failed primary limit drops that
 part and is reported; limits do not move. A-oat's saving is one design, so A3 stays for `oat` only if it passes.
 If a baseline run passes the budget, its cell runs at half the n, and the packet says so.
 
