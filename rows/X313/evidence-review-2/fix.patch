@@ -1,0 +1,353 @@
+diff --git a/docs/technical-reference/inference.md b/docs/technical-reference/inference.md
+index 465d4fb..c3c063e 100644
+--- a/docs/technical-reference/inference.md
++++ b/docs/technical-reference/inference.md
+@@ -465,15 +465,16 @@ with the treatment assigned by cluster. Read on both label rules, the ATE and th
+ 
+ The bar now
+ covers only the two laws with the treatment assigned by row. On the law assigned by cluster the label
+-is right about each fit that takes it, because one cluster does hold more than half of an arm's weight.
+-There the study gates the label itself, its share and the interval instead.
++is right about each fit that takes it, because one cluster does hold more than half of an arm's
++variance share. There the study gates the label itself, its share and the interval instead.
+ 
+ Under the revised rules every gate passes and every counted control fires. The label equals its two rules, a count below the
+ floor or $1 - 2A + B < 1/2$, on all 792,400 readings. On the clustered cells it also equals the label
+ recomputed from the fitted propensity by a separate function.
+ 
+-**Treatment assigned by cluster.** On the law with 100 clusters of 20 rows, a few fits put more than
+-half of an arm's weight on one cluster, and only the second rule labels them. The width, the
++**Treatment assigned by cluster.** On the law with 100 clusters of 20 rows, a few fits have
++$1 - 2A + B < 1/2$ at a count above the floor, so only the second rule labels them. One cluster then
++holds more than half of an arm's variance share, which alone does not suffice. The width, the
+ uncorrected coverage and the shipped coverage are of those fits:
+ 
+ | estimand | labelled share | fits labelled by the second rule alone | width over uncorrected, median | uncorrected coverage | shipped coverage | coverage of fits without a label |
+diff --git a/src/cleverly/inference/delta.py b/src/cleverly/inference/delta.py
+index 61b78bd..e03e90a 100644
+--- a/src/cleverly/inference/delta.py
++++ b/src/cleverly/inference/delta.py
+@@ -866,7 +866,7 @@ def _delta_gradient(
+     Raises
+     ------
+     ValueError
+-        If the gradient's length differs from the estimates'.
++        If the gradient's length differs from the estimates', or it is not finite.
+     """
+     psi = np.asarray(estimates, dtype=float)
+     if gradient is not None:
+@@ -884,4 +884,6 @@ def _delta_gradient(
+             grad[j] = (float(upper) - float(lower)) / (2.0 * h)
+     if grad.shape[0] != psi.shape[0]:
+         raise ValueError(f"gradient has length {grad.shape[0]}, expected {psi.shape[0]}")
++    if not np.all(np.isfinite(grad)):
++        raise ValueError(f"the gradient {grad.tolist()} must be finite for the delta method")
+     return grad
+diff --git a/src/cleverly/inference/influence.py b/src/cleverly/inference/influence.py
+index 09ef830..6543c09 100644
+--- a/src/cleverly/inference/influence.py
++++ b/src/cleverly/inference/influence.py
+@@ -3799,8 +3799,7 @@ def _shared_clustered(
+         (codes for item in estimates if (codes := _fold_numbers(item, cluster)) is not None), None
+     )
+     inputs = []
+-    merged: dict[tuple[Any, ...], ArmLeverage] = {}
+-    sizes: dict[tuple[Any, ...], float] = {}
++    shared: dict[tuple[Any, ...], list[ArmLeverage]] = {}
+     for index, (estimate, item, slope) in enumerate(zip(estimates, records, gradient, strict=True)):
+         curve = np.asarray(estimate.influence_curve, dtype=float).reshape(-1)
+         own = item.arms if item is not None else ()
+@@ -3838,43 +3837,50 @@ def _shared_clustered(
+         )
+         for position, arm in enumerate(own):
+             key = (arm.key,) if arm.key else ("", index, position)
+-            known = merged.get(key)
+-            added = replace(arm, gradient=float(slope) * arm.gradient)
+-            merged[key] = added if known is None else _merged_arm(known, added, folds)
+-            sizes[key] = sizes.get(key, 0.0) + abs(added.gradient)
+-    # A numerical gradient leaves a cancelled arm a slope of about 1e-10 of the parts that cancel.
+-    # An unread gradient (NaN) keeps its arm, so the record falls back to its counts.
+-    arms = [arm for key, arm in merged.items() if not abs(arm.gradient) <= 1e-8 * sizes[key]]
++            shared.setdefault(key, []).append(replace(arm, gradient=float(slope) * arm.gradient))
++    merged = [_merged_arm(parts, folds) for parts in shared.values()]
++    arms = [arm for arm in merged if arm is not None]
+     corrected = all(item is None or item.scales_variance for item in records)
+     return _formed(record, inputs, arms, folds, corrected)
+ 
+ 
+-def _merged_arm(first: ArmLeverage, second: ArmLeverage, folds: IntArray | None) -> ArmLeverage:
+-    """One arm that two inputs share, at the sum of their gradients.
++def _merged_arm(parts: Sequence[ArmLeverage], folds: IntArray | None) -> ArmLeverage | None:
++    """One arm that several inputs share, at the sum of their gradients, or ``None`` if it cancels.
+ 
+     Inputs with one slope in every fold hold the same totals. An attributable fraction gives each
+-    fold its own slope, and the totals and scales then add at their gradients. The merged slope
+-    marks such an arm for a third input.
++    fold its own slope, and the totals and scales then add at their gradients. Such an arm cancels
++    only where it does so in every fold: at slopes that sum to zero over the folds it does not
++    move the estimate, and its residuals still vary in the variance. A gradient that is not finite
++    keeps its arm, so the record falls back to its counts.
+     """
+-    gradient = first.gradient + second.gradient
+-    one, two = first.clusters, second.clusters
+-    assert one is not None and two is not None
+-    if (one.slope is None and two.slope is None) or gradient == 0.0:
+-        return replace(second, gradient=gradient)
+-
+-    def summed(left: FloatArray, right: FloatArray) -> FloatArray:
+-        return np.asarray((first.gradient * left + second.gradient * right) / gradient, dtype=float)
+-
+-    ones = np.ones(one.total.size)
+-    slopes = [ones if item.slope is None else item.slope for item in (one, two)]
++    last = parts[-1]
++    weights = np.array([arm.gradient for arm in parts], dtype=float)
++    held = [arm.clusters for arm in parts if arm.clusters is not None]
++    assert last.clusters is not None and len(held) == len(parts)
++    ones = np.ones(last.clusters.total.size)
++    slopes = np.stack([ones if item.slope is None else item.slope for item in held])
++    gradient = float(np.sum(weights))
++    if not np.all(np.isfinite(weights)):
++        return replace(last, gradient=gradient)
++    # A numerical gradient leaves a cancelled arm a slope of about 1e-10 of the parts that cancel.
++    least = 1e-8 * float(np.max(np.abs(weights) @ np.abs(slopes)))
++    if float(np.max(np.abs(weights @ slopes))) <= least:
++        return None
++    if len(parts) == 1 or all(item.slope is None for item in held):
++        return replace(last, gradient=gradient)
++    # The arm's totals and scale are stored over its mean slope, which is kept off zero. Only
++    # their products with it are read, and an arm's level that is large at any such slope.
++    if abs(gradient) < least:
++        gradient = math.copysign(least, gradient)
++    scales = np.stack([residual_scales(item, folds) for item in held])
+     return replace(
+-        second,
++        last,
+         gradient=gradient,
+         clusters=replace(
+-            two,
+-            total=summed(one.total, two.total),
+-            slope=summed(*slopes),
+-            scale=summed(residual_scales(one, folds), residual_scales(two, folds)),
++            last.clusters,
++            total=weights @ np.stack([item.total for item in held]) / gradient,
++            slope=weights @ slopes / gradient,
++            scale=weights @ scales / gradient,
+         ),
+     )
+ 
+diff --git a/tests/studies/sparse_arm_support.py b/tests/studies/sparse_arm_support.py
+index 30b3ec2..a8cef3e 100644
+--- a/tests/studies/sparse_arm_support.py
++++ b/tests/studies/sparse_arm_support.py
+@@ -1894,6 +1894,12 @@ def label_exact(z: dict[str, np.ndarray], label: str = "lab") -> dict[str, int]:
+     return {"fits": int(fin.sum()), "mismatches": int((fin & bad).sum())}
+ 
+ 
++def label_lost(z: dict[str, np.ndarray], label: str) -> int:
++    """The fits with the shipped sparse label whose ``label`` is read and is not the sparse one."""
++    fin = (z["raw_ic"] == 1) & np.isfinite(z["expected"]) & (z["outranked"] == 0)
++    return int((fin & (z["lab"] == 1) & (z[label] == 0)).sum())
++
++
+ def att_pool_judge(bands: Sequence[tuple[int, int]]) -> dict[str, Any]:
+     """D7's rule 2' on the ATT pool's ``(n, x)`` per band, lowest band first.
+ 
+@@ -2253,9 +2259,18 @@ def _mutations(data: dict[str, dict[str, np.ndarray]], rep: dict[str, Any]) -> N
+             for est in ATT4
+         ]
+         wrong = [r["mismatches"] for r in rows]
++        only = {r["est"]: r["n"] for r in rep["count_floor"] if r["reading"] == "count floor alone"}
++        # The control fires on the labels that the count floor alone adds, and on nothing else.
++        lost = [
++            label_lost(
++                arrays(BY_NAME["ct_equal100"], data["ct_equal100"], est), "no_count_floor_lab"
++            )
++            for est in ATT4
++        ]
++        fires = min(wrong) > 0 and wrong == lost == [only[est] for est in ATT4]
+         rep["mutations"].append(
+             {"mutation": "no_count_floor", "cell": "ct_equal100"}
+-            | {"mismatches": dict(zip(ATT4, wrong, strict=True)), "fires": min(wrong) > 0}
++            | {"mismatches": dict(zip(ATT4, wrong, strict=True)), "fires": fires}
+         )
+         below = {r["group"]: r["uncorrected"] for r in rep["sides"] if r["side"] == "below"}
+         rep["mutations"].append(
+diff --git a/tests/unit/test_clustered_leverage.py b/tests/unit/test_clustered_leverage.py
+index 44252e1..228cd8c 100644
+--- a/tests/unit/test_clustered_leverage.py
++++ b/tests/unit/test_clustered_leverage.py
+@@ -289,11 +289,13 @@ def dense(inputs: list[tuple[float, Rows]], corrected: bool = True) -> dict[str,
+     indicator = np.equal.outer(np.arange(j), first.cluster).astype(float)
+     for by_row, rows, mask, clever in merged.values():
+         # A fold-evaluated estimate is the mean of the folds', so the arm's pooled fit moves it by
+-        # the mean slope. A fold's own slope then scales the rows of that fold.
++        # the mean slope. A fold's own slope scales the rows of that fold, also where the mean is
++        # 0, so the residuals are taken at the largest one.
+         blocks_of = [np.arange(n)] if rows.folds is None else rows.folds
+-        slope = float(np.mean([by_row[index][0] for index in blocks_of]))
+-        if abs(slope) < 1e-12:
++        slope = float(np.max(np.abs(by_row)))
++        if slope < 1e-7:
+             continue
++        moved = abs(float(np.mean([by_row[index][0] for index in blocks_of]))) / slope
+         of_fold = by_row / slope
+         y = np.asarray(rows.fit.data.outcome, dtype=float)
+         wh = rows.w * clever * mask
+@@ -309,7 +311,8 @@ def dense(inputs: list[tuple[float, Rows]], corrected: bool = True) -> dict[str,
+         )
+         total = rows.by_cluster(of_fold * rows.weigh * wh * (y - observed))
+         q = rows.by_cluster((relative * wh) ** 2) / square
+-        level = float(np.trace(rows.h @ covariance @ rows.h.T))
++        spread = float(np.trace(rows.h @ covariance @ rows.h.T))
++        level = spread / moved**2 if moved > 1e-12 else math.inf
+         variance = float(total @ total) / max(float(np.trace(covariance)), 0.5 * float(q.sum()))
+         own = slope * rows.h @ total
+         plug = plug - own
+@@ -507,6 +510,22 @@ def test_a_contrast_reads_each_input_at_its_own_centring(
+     _agrees(built.leverage, exact)
+ 
+ 
++@pytest.mark.parametrize("off", [0.0, 1e-9, 1e-7, 1e-3, 0.1])
++@pytest.mark.parametrize("third", [False, True])
++def test_an_arm_whose_mean_slope_cancels_keeps_its_fold_slopes(off: float, third: bool) -> None:
++    """``paf + k ey0`` at ``k`` near the mean of ``1 / E_v[Y]`` does not move with the arm's pooled
++    fit, but the arm's residuals still vary in each fold. A third input adds to all of them."""
++    fit = _fit("folds")
++    mean = -fit["paf"].leverage.arms[0].gradient
++    names, weights = ["paf", "ey0"], np.array([1.0, mean * (1.0 + off)])
++    if third:
++        names, weights = [*names, "par"], np.array([*weights, 0.5])
++    built = fit.contrast(lambda p: weights @ np.asarray(p), names, gradient=lambda p: weights)
++    exact = dense([(g, Rows(fit, name)) for g, name in zip(weights, names, strict=True)])
++    assert len(built.leverage.arms) == 1
++    _agrees(built.leverage, exact, rel=1e-6)
++
++
+ def test_an_input_without_an_arm_is_plug_in() -> None:
+     """``ey1 - ey_obs`` corrects its treated arm alone, as the attributable risk corrects its
+     reference arm. The natural-course mean has no record."""
+@@ -626,6 +645,44 @@ def test_the_count_floor_labels_and_does_not_hold(monkeypatch: pytest.MonkeyPatc
+     assert bare.ci == one.ci
+ 
+ 
++def test_the_label_of_a_losing_draw_reaches_contrasts_and_the_saved_result() -> None:
++    """One cluster holds an arm in one of five draws, whose multiplier is not the largest."""
++    rng = np.random.default_rng(280)
++    g = np.repeat(np.arange(100), 20)
++    centre = rng.normal(size=100)
++    x = centre[g] + 0.3 * rng.normal(size=g.size)
++    a = rng.binomial(1, special.expit(1.6 * centre))[g]
++    y = rng.binomial(1, special.expit(-0.3 + 0.4 * a + 0.5 * x + 0.4 * rng.normal(size=100)[g]))
++    fit = (
++        TMLE(
++            outcome_learner=LogisticRegression(max_iter=1000),
++            treatment_learner=LogisticRegression(C=1e4, max_iter=1000),
++            cross_fit=True,
++            n_folds=5,
++            repeats=5,
++            random_state=0,
++            simultaneous=False,
++            estimands=("ate", "ey1", "ey0"),
++        )
++        .fit(
++            pd.DataFrame({"y": y, "a": a, "x": x, "g": g}),
++            outcome="y",
++            treatment="a",
++            covariates=["x"],
++            id="g",
++        )
++        .single()
++    )
++    assert fit["ate"].leverage.leverage_count < _arm_leverage.ARM_LEVERAGE_COUNT_FLOOR
++    assert not fit["ate"].leverage.concentrated
++    for result in (fit, loads(dumps(fit))):
++        built = result.contrast(lambda p: p[0] - p[1], ["ey1", "ey0"])
++        for estimate in (result["ate"], built, result.ratio("ey1", "ey0")):
++            assert estimate.inference == "sparse_arm_plugin"
++            assert estimate.support.label == "experimental"
++            assert estimate.leverage.leverage_count < _arm_leverage.ARM_LEVERAGE_COUNT_FLOOR
++
++
+ def test_a_concentrated_draw_labels_a_repeated_estimate() -> None:
+     """The arms of the draw with the largest multiplier give the record. A draw in which one
+     cluster holds an arm labels the estimate also where its multiplier is not the largest."""
+@@ -681,9 +738,13 @@ def test_a_concentrated_draw_labels_a_repeated_estimate_of_independent_rows() ->
+     )
+     held = [count["ate"] for count in fit.estimator._correction_counts(fit)]
+     plain = _arm_leverage._record(fit["ate"], held, None, None)[0]
+-    arm = influence.replace(held[1].arms[0], leverage=0.9, leverage_square=0.9)
+-    held[1] = held[1]._replace(arms=(arm, *held[1].arms[1:]))
++    each = [_arm_leverage._record(fit["ate"], [count], None, None)[0] for count in held]
++    loser = int(np.argmin([record.multiplier for record in each]))
++    # At a small slope the arm takes a small share, so its draw does not give the arms.
++    arm = influence.replace(held[loser].arms[0], leverage=0.9, leverage_square=0.9, gradient=1e-3)
++    held[loser] = held[loser]._replace(arms=(arm, *held[loser].arms[1:]))
+     changed = _arm_leverage._record(fit["ate"], held, None, None)[0]
++    assert not changed.concentrated
+     assert plain.leverage_count > _arm_leverage.ARM_LEVERAGE_COUNT_FLOOR
+     assert changed.leverage_count == pytest.approx(arm.leverage_count)
+     assert changed.leverage_count < _arm_leverage.ARM_LEVERAGE_COUNT_FLOOR
+@@ -703,6 +764,13 @@ def test_an_arm_of_an_unread_gradient_is_kept() -> None:
+     assert np.isfinite(built.cluster_df)
+ 
+ 
++@pytest.mark.parametrize("value", [float("nan"), float("inf")])
++def test_a_contrast_with_an_undefined_gradient_is_refused(value: float) -> None:
++    fit = _fit()
++    with pytest.raises(ValueError, match="gradient"):
++        fit.contrast(lambda p: p[0], ["ate"], gradient=lambda p: np.array([value]))
++
++
+ def test_an_arm_that_cancels_under_a_numerical_gradient_is_dropped() -> None:
+     """``ate - ey1`` is ``-ey0``. A gradient taken numerically leaves the treated arm a slope of
+     about 1e-10, whose factor would then loosen the bound of the variance."""
+diff --git a/tests/unit/test_sparse_arm_support.py b/tests/unit/test_sparse_arm_support.py
+index 1792062..a6f4e77 100644
+--- a/tests/unit/test_sparse_arm_support.py
++++ b/tests/unit/test_sparse_arm_support.py
+@@ -625,6 +625,31 @@ def test_no_correction_fires_where_the_uncorrected_side_fails(
+         assert all("pass" not in r for r in rep["count_floor"] if "group" in r)
+ 
+ 
++@pytest.mark.parametrize("fault", ["none", "added label", "one label kept"])
++def test_the_count_floor_control_fires_only_on_the_labels_it_drops(
++    fault: str, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    shares = {est: {"labelled": 2_000, "fits": 40_000} for est in sas.ATT4}
++    monkeypatch.setattr(sas, "inputs", lambda: {"ct_shares": shares})
++    data = _ct_rows(0.97, 0.97, 0.05)
++    raw = data["ct_equal100"]
++    raw["expected"] = raw["lab"].copy()
++    lifted = raw["no_count_floor_lab"] = raw["lab"].copy()
++    if fault == "added label":
++        # Every label stays, and one more on each estimand differs from the expected label.
++        lifted[np.flatnonzero(raw["lab"][:, 0] == 0)[0]] = 1.0
++    else:
++        lifted[:] = 0.0
++        if fault == "one label kept":
++            lifted[np.flatnonzero(raw["lab"][:, 0] == 1)[0]] = 1.0
++    rep: dict = {"sides": [], "rule3": [], "count_floor": [], "mutations": []}
++    sas._ct_label(data, rep)
++    sas._mutations(data, rep)
++    got = {m["mutation"]: m for m in rep["mutations"]}["no_count_floor"]
++    assert min(got["mismatches"].values()) > 0
++    assert got["fires"] is (fault == "none")
++
++
+ def test_uncal_scale_reads_the_width_at_the_raw_propensity() -> None:
+     cell = sas.BY_NAME[sas.UNCAL_CELL]
+     raw = _att_rows(cell, np.full(50, 60.0), np.ones(50, bool), 20.0)
+@@ -809,6 +834,13 @@ def test_the_committed_record_passes_on_the_library_as_it_stands() -> None:
+     assert checks["label"]["mismatches"] == 0
+ 
+ 
++def test_the_count_floor_control_fires_on_the_labels_of_that_floor() -> None:
++    summary = _record("summary.json")
++    control = next(r for r in summary["mutations"] if r["mutation"] == "no_count_floor")
++    only = {r["est"]: r["n"] for r in summary["count_floor"] if r["reading"] == "count floor alone"}
++    assert control["mismatches"] == only and min(only.values()) > 0
++
++
+ def test_the_provenance_names_the_run_of_each_cell() -> None:
+     summary, prov = _record("summary.json"), _record("provenance.json")
+     run, old = prov["run"], prov["baseline"]["run"]
