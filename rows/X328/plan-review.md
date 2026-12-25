@@ -165,3 +165,56 @@ All 11 findings are adopted.
 | route `tipping_gamma(use_ci=True)` | 2a question 2 and 4 |
 
 Changed by the author too: the coverage of the licensed optimal-rule limit at n = 20,000 with 20 covariates. The .900 of rev 1 came from 418 draws. A disjoint run of 2,628 draws gives .924, and rev 2 pools the two (.921). The larger fits were rerun on fresh draws for the same reason.
+
+## Repeat review of rev 2
+
+**Verdict: accept. 0 blockers, 0 majors, 2 minors, 3 nits.** The five are wording fixes that change no cap, row, test or
+study, so no further repeat is needed. Read: the fix `93e92c08a` only, against library `eccc61e2`.
+
+**The 11 findings.** All are answered, and the new text is correct except as listed below.
+
+| check | result |
+| --- | --- |
+| Sign of the tilt remainder | Right. With pi and g correct, the error left is E[(1 - pi){h(Q_hat) + h'(Q_hat)(Q - Q_hat) - h(Q)}] = -E[(1 - pi) h''(Q)(Q_hat - Q)^2] / 2 to second order. h = e^gamma Q / (1 - Q + e^gamma Q) has h'' = -2 e^gamma (e^gamma - 1) / (1 - Q + e^gamma Q)^3, negative for gamma > 0, so the drift is up there, down for gamma < 0 and zero at 0 |
+| Size of the remainder | My own evaluation on the study's law gives -.253, .488, .864 at 4,000 rows with 20 covariates, as quoted. For the cap it gives .033 (1,000 with 2), .045 (4,000 with 4) and .123 (50,000 with 14) at gamma 2; measured .032, .042, .096 |
+| What the cap bounds, main terms | Right. (p + 1)/sqrt(n) at a fixed p^2/n does not grow; the tilt formula gives .025 in the cell and .017 at 50,000 and 100,000 rows |
+| What it does not bound, pairwise | Right. (p + 1)(p + 2)/2 over sqrt(n) grows like sqrt(n). At 100,000 rows with 20 covariates the formula gives .17 SE at gamma 2, inside the .3 of question 4(b) |
+| Optimal rule with its cell's own pairwise learner | The plan's probe uses only products with treatment, but S7 ran all pairwise products. This hides nothing: at the rule's boundary Q(1, W) = Q(0, W), so columns shared by the arms cancel in the blip to first order. Fresh draws with S7's columns: -.087 (error .030, 68 draws) at 50,000 with 10, against -.086 (error .013, 724 draws) at 2,000 with 2 |
+| Numbers | Plan, remediation table and X331 match `drift.csv` and `pit.csv`, except findings 3 and 4. The pooled coverage .921 follows from 418 and 2,628 draws |
+| Rows and caps | 87 rows, 36 capped: 13 `ovb_limit` (8 + 5), 17 tilt, 2 `censored_pit`, 4 `path_pit`. Each cap equals p^2/n at the cells of section 1, each implies the row's p/n cap from `n_min` on, and the allowed covariates are right |
+| Tests of findings 5 to 7 | 10/5,000 passes the tilt's p/n cap and fails p^2/n, so the new mutation can fail. (3/2,000)^2 x 2,000 exceeds .0045 in floating point, so the slack is needed |
+
+### Findings
+
+1. **Minor. Section 2, "Why the cap of the cells", and question 4(a).** "With columns proportional to p, the drift at the
+   cap is that of the cells" holds only when the columns per covariate are also no more than the cells ran. The drift is
+   about linear in columns over sqrt(n): a spline learner with 10 columns a covariate has about 20 columns at 1,000 rows
+   with 2 covariates, where the tilt cell had 6. The cap stops the growth with n and does not fix the level. Section 1
+   says this of a learner with many columns, so the plan contradicts itself, though no cap depends on it.
+   **Fix:** "With columns proportional to p, the drift at the cap does not grow with n, and it is at most about that of
+   the cells when the learner has no more columns per covariate than theirs." In 4(a), compare one learner at the cap
+   with the same learner at the cell's n and p.
+2. **Minor. Section 0, finding 1 (new in rev 2).** "The registered study measured .933 in the cell" stands beside the
+   coverage at the *default* strengths, but .933 is the study's value at the stronger, *measured* ones
+   (`ovb_limit_default_level/properties.csv`, `S7_optimal_upper__measured`: .9344 over all fits, .9332 in scope). At
+   the default strengths it is .9368, or .9356 in scope (20,000 draws).
+   **Fix:** ".937", with "at the default strengths, 20,000 draws".
+3. **Nit. Section 2a, question 1.** The learned-rule ends at 20,000 rows with 6 covariates "drift by .01". The file has
+   -.0154 and .0118. **Fix:** ".01 to .02".
+4. **Nit. Section 0, finding 5.** "Up to .39 at weak overlap" is the drift in SE (.3858) at 8,000 rows with 90. As a
+   multiple of p/sqrt(n), which the sentence states, that fit gives .383, and the largest is .397 (50,000 with 50,
+   -.0888, error .025). **Fix:** ".40".
+5. **Nit. Section 0, finding 5.** The range ".14 to .27" comes from the four unlicensed main-terms fits. The licensed ones
+   give .04 to .22 of p/sqrt(n) (20,000 with 20 and 50,000 with 50). **Fix:** add "in the four fits past the p/n cap".
+
+### Commands
+
+Run in the library with `PYTHONPATH=.`, scratch outside both repos.
+
+- Remainder: the formula above over the efficient standard error, with v = columns / (.9 n E[g pi Q(1 - Q)]) x
+  (Q(1 - Q))^2, over 2,000,000 draws of `missingness_tilt_law`; columns 1 + p + p(p - 1)/2 or 1 + p within the arm.
+- Optimal rule: `optimal_drift.py` with its products replaced by `PolynomialFeatures(2, interaction_only=True)`,
+  `FIRST_SEED=900000` and `950000`, 4 processes, 75 and 40 seconds.
+- Rows: a loop over `VERDICT_EVIDENCE` printing instrument, rule, `n_min` and `covariates_per_row_max`.
+
+**Remediation.** All five are adopted as written, in plan rev 3.
