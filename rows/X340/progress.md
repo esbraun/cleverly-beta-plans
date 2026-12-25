@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan.md](plan.md) rev 6 answers [plan review 4](plan-review-4.md) ([answers](plan-remediation-4.md)) and waits for its repeat review. The library change is written on the branch with its tests (sections 3 and 4), the reference pages are drafted, and the study's laws, cells, gates and pilot script are written (section 5). No PR.
+- State: [plan.md](plan.md) rev 7 answers [plan review 5](plan-review-5.md) ([answers](plan-remediation-5.md)) and waits for its repeat review. The library change is written on the branch with its tests (sections 3 and 4), the reference pages are drafted, and the study's laws, cells, gates, design test and pilot script are written (section 5). No PR.
 - Branches: `claude/project-thread-qairtg` in cleverly-tmle, from main `467d1647`.
 - Open PRs: none in cleverly-tmle.
-- Running jobs: the second pass of the census with the rev 6 rule (`run4.sh`, 18 then 27 studies, 20 draws a cell).
+- Running jobs: the second pass of the census (`run4.sh`, 18 then 27 studies, 20 draws a cell). `evidence/census/results.py` applies the rule of rev 7 to its files and writes `results.md`, which holds the studies finished so far.
 - Open decisions: none.
-- Next step: the repeat review of rev 6, the census table (`evidence/census/results.md`), then the pilot and the design review of the study.
+- Next step: the repeat review of rev 7, the rest of the census, then the pilot and the design review of the study.
 
 ## Log
 
@@ -21,3 +21,4 @@ One dated entry per step, newest last.
 - 2026-12-25: census first pass done, second pass running. It reopens the plan in two places (Current state).
 - 2026-12-25: rev 5 (a raw 0 read as the pooled share) and its [review](plan-review-4.md): 1 blocker, 3 majors, 3 minors. The pooled share can hide a thin cell.
 - 2026-12-25: rev 6 reads a raw 0 as the smaller of the pooled share and the prediction of the same learner on every row. Measured on three registered cells and 16 laws with thin cells (section 5a).
+- 2026-12-25: [review 5](plan-review-5.md) of rev 6: 1 blocker, 1 major, 5 minors. Rev 7 withholds at every raw 0, and the code lost the stand-in and its extra fit.
