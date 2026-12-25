@@ -189,3 +189,18 @@ The simulation error is .007 at .05. In 1% to 9% of the thin unequal samples the
 - A contrast of an `LTMLE(msm=)` refit with two thin levels. It uses the same functions.
 
 The tried fix is `fix.patch`, against `afbc610f`. The probes are beside it.
+
+## Remediation
+
+All seven are fixed in cleverly-tmle `f31a0e55`, with the tried patch and its tests, read line by line.
+
+| finding | result |
+| --- | --- |
+| 2 | fixed. A coefficient that too few units decide keeps its refitted values, and a contrast reads them in either order. One test was added for what the check left open: `LTMLE(msm=)` with two thin levels, under the refit and the jackknife |
+| 3 | fixed. A t band reads each coefficient's own degrees of freedom. A normal band over a coefficient that few sampling units decide is refused, and `inference.md` says so |
+| 1 | fixed. The part of a variance outside the kept range counts as not shown |
+| 6 | fixed. The sequential routes are compared with the clustered fit, and the calibration with an explicit calculation on both scales |
+| 4 | fixed |
+| 5, 7 | fixed in the text |
+
+The type check is clean over the whole package and the documentation builds. The modules on bands, deciding units, contrasts, leverage, refusals, the joint reference and the documentation pass, except cases of `test_band_rerun.py` and `test_band_scale.py`. Those need the full history and study files that this shallow, lean checkout lacks. CI runs them.
