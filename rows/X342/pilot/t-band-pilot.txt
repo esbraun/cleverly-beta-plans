@@ -1,0 +1,8 @@
+x__t_band 0.9525 0.0
+x__normal_reference_control 0.9508 0.0
+x__model_df_diagnostic 0.9521 0.0
+x__moment_df_diagnostic 0.9517 0.0
+x__common_df_copula_diagnostic 0.9542 0.0
+x__common_df_mvt_diagnostic 0.9529 0.0
+x__pointwise_joint_control 0.8475 0.0
+('ey_regimen[low]', 'ey_regimen[mix]', 'ey_regimen[taper]', 'ate_regimen[mix vs low]', 'ate_regimen[taper vs low]') 156.866450548172
