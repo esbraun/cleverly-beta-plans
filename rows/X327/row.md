@@ -2,7 +2,7 @@
 title: [Size plain SNMM intervals and the SNMM model check by the rows that decide them](scope.md)
 status: plan phase in progress
 owner: Claude thread "Correct few-row nested mean intervals [X327]"
-next: Repeat the plan review on the fixes of rev 2.
+next: Repeat the plan review on the fixes of rev 3.
 ---
 
 ## Log
@@ -12,3 +12,4 @@ next: Repeat the plan review on the fixes of rev 2.
 - 2026-12-25: Claimed for the plan phase.
 - 2026-12-25: Plan rev 1 landed. The main defect is rare events: a cell with no event leaves its variance out, and those intervals covered 0. The model check holds its level and needs no change.
 - 2026-12-25: [Plan review 1](plan-review-1.md) found 2 blockers and 5 majors. Rev 2 answers them: a simpler rule for rows whose outcome never varies, gates on the decision itself, and a solve that clears rounding.
+- 2026-12-25: [Plan review 2](plan-review-2.md) found 1 blocker and 2 majors in the rule for constant outcomes. Rev 3 answers them: it counts the events behind each estimate, and withholds above a 10% share.
