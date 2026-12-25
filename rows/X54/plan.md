@@ -1,6 +1,6 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 7.12, 2026-12-23
+Rev 7.13, 2026-12-25 (after S-l2's independent review: 1.2 item 3 "As built", 5.8's table and errors)
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -342,8 +342,21 @@ measures it, by construction (test 6).
    would cost as much again as the adverse rule (one more regimen per categorical design, 5.2) and
    is not added.
 
-   As for the point regimes, the follow share orders mean weights, not their dispersion, and the
-   docs state the claim in those terms. A curve design's kind covers every horizon and cause.
+   *As built (rev 7.13, `independent-review-l2-check.md` and `independent-review-l2-2-check.md`).*
+   In the population the inverse of $\hat f$ is the average inverse probability over the followers;
+   it does not order the variance of the weights and is a condition for reading an entry, not
+   evidence that coverage carries over. So three things were added. (a) The kind is that of the plan
+   the fit ran: a callable or density that gives every row one level is the static plan, and a
+   one-hot density is a rule. (b) A stochastic entry also needs every assigned probability to be at
+   most the measured density's largest, $\mathrm{expit}(1.2)$; otherwise the estimate reads 40. This
+   was chosen over raising each entry to the design's largest static or rule entry, which would give
+   up most of what the study measured. A constant density at the cap covered 0.90 to 0.95 at the
+   measured floors on five end-of-study designs (2,000 unregistered draws each, equal clusters).
+   (c) An estimated mechanism under a lower bound below `"auto"`'s reads 40, and a fit with every
+   factor declared and read as declared does not. No floor covers a law in which a rare kind of
+   cluster decides the estimate.
+
+   As for the point regimes, a curve design's kind covers every horizon and cause.
    A **design** is `PanelDesign(nodes, levels, censoring, outcome)`: 1 to 3 treatment nodes;
    `levels` 2 or 3 or `"continuous"` (3.1 gives the rule); censoring `"none"` or `"censored"`,
    where `"censored"` is `has_censoring` (declared columns and a realized event,
@@ -1804,8 +1817,9 @@ cells.
 Eric (2026-12-05) asked for S-l2 and S-l3 to take less time without weakening them. Rev 7.2 keeps
 every law, design, mechanism, family, link, count and gate of 5.2 and 5.3, and every error level
 of 5.0, and stops a fit configuration once its cells are decided. The boundaries are chosen so
-that every cell's chance of passing, at every true value, stays within 0.2 points of the
-fixed-R study's (table below); the cheaper boundary that loses up to 3 points of power was
+that every cell's chance of passing stays close to the fixed-R study's (table below; the loss is at
+most 1.49 points, at a true coverage of 0.9085, and not the 0.2 points of rev 7.2, which came from a
+normal approximation: the last look allows 730 misses where the fixed run allows 731); the cheaper boundary that loses up to 3 points of power was
 rejected (plan review 7, M1).
 
 - **Stopping unit.** A *fit configuration*: one family, mechanism, design, size law and count
@@ -1859,15 +1873,18 @@ rejected (plan review 7, M1).
   under-coverage reading rests on at least 3,000 disjoint draws), a cell fails when any
   component's one-sided bound at level 0.0005 (z 3.29) lies wholly on the failing side of its
   threshold. At looks 1 and 2 no cell fails. The fail boundary only lowers the pass error.
-- **Operating characteristic of G1** (plan review 7, M1, grid integration of the five-look path):
+- **Operating characteristic of G1** (exact binomial recursion, rev 7.13; pinned by
+  `test_the_pages_operating_figures_are_exact`). G2's pass error at a bias of exactly 0.25 SD is
+  about 0.0054 for normal errors, not 0.005, because its margin uses the estimated SD. A replay
+  with the corrected variance changes no S-l2 verdict:
 
   | true coverage | fixed R = 8,000 pass | rev 7.1 (interim 3.89, final 2.584) |
   | --- | --- | --- |
-  | 0.895 | 0.000027 | 0.000034 |
-  | 0.900 | 0.004998 | 0.005003 |
-  | 0.905 | 0.1467 | 0.1456 |
-  | 0.910 | 0.7086 | 0.7067 |
-  | 0.915 | 0.9873 | 0.9871 |
+  | 0.895 | 0.000028 | 0.000030 |
+  | 0.900 | 0.004920 | 0.004492 |
+  | 0.905 | 0.1384 | 0.1305 |
+  | 0.910 | 0.6749 | 0.6613 |
+  | 0.915 | 0.9797 | 0.9777 |
 
 - **Verdict lock.** A cell's verdict is the one decided at its first deciding look; draws its
   configuration adds later do not change it, because reading again at a later count would be a
@@ -1944,7 +1961,8 @@ rejected (plan review 7, M1).
   (plan review 7, M5), so the fast suite can recompute every look's statistics; 5.7's storage
   estimate grows by the extra blocks (about 2.5 times S-l1's two blocks per cell).
 - **Tests.** Test 18 (section 4) and the record test of each study, which replays the sequential
-  rule over every look of every gated cell from the committed per-look moments and asserts that the
+  rule from the committed per-look moments, over every 200th key in the fast suite (rev 7.13; the
+  combine and the independent review's check replayed every key), and asserts that the
   stored deciding look is the first that decides and that the stored verdict is that look's.
 
 ### 5.9 Step-6 declarations for S-l2 and S-l3 (rev 7.5)
