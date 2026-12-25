@@ -1,5 +1,5 @@
 {
- "complete": false,
+ "complete": true,
  "declared": true,
  "head": "d533fa174ac80bd7b4d78de44154090edb96ab26",
  "index": 2,
@@ -34,8 +34,13 @@
    "scipy": "1.18.1"
   }
  },
- "runs": [],
- "seconds": 0,
+ "runs": [
+  {
+   "seconds": 8437.1,
+   "started": "2026-12-25T03:50:57+00:00"
+  }
+ ],
+ "seconds": 8437.1,
  "shard": "2/8",
  "slug": "ovb-limit-plain",
  "total": 8
