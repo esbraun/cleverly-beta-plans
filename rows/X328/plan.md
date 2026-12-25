@@ -1,6 +1,6 @@
 # X328 plan: cap the covariates and the columns, squared over n, on the rows whose bias grows with them
 
-Rev 6, 2026-12-25
+Rev 7, 2026-12-25
 
 Code is cited at cleverly-tmle `eccc61e2`. `interp` is `src/cleverly/validation/_interpretation.py`. "Licensed" means that the registry tells the user a study
 measured the interval. X326 Part B is merged (cleverly-tmle `467d1647`) with both axes that this plan uses.
@@ -37,7 +37,7 @@ No paper is cited: section 2 needs only expansions of quantities the package alr
 
 **Two axes, not one.** Theory puts the bias in d, the columns of a nuisance model, and p only stands in for it. X326 Part B added `FitConfiguration.fitted_columns` and the axis `columns_squared_per_row_max`, which reads d as a condition of
 the theory and no learner's class or name in a verdict. A learner known to build no columns, such as a tree, answers to the covariate cap alone, and one whose columns cannot be counted is refused. Without this axis a cross-fitted tilt with 83 columns at 1,000 rows and 2 covariates stays licensed
-(`test_missingness_tilt_interval_registry.py` asserted it on main), and the studied pairwise learner drifts by .11 SE at 100,000 rows with 20 covariates. With it, that learner is held to the drift of its cells (section 2a).
+(`test_missingness_tilt_interval_registry.py` asserted it on main), and the studied pairwise learner drifts by .11 SE at 100,000 rows with 20 covariates. With it, the drift of that learner stops growing (section 2a).
 
 A row gets the axis `covariates_squared_per_row_max` when the number it licenses has a bias of second order in the nuisance errors.
 
@@ -58,7 +58,8 @@ at 2,000 rows, 3 at 8,000 and 5 at 50,000 on a cap of .0125. `fitted_columns` al
 
 For the two continuous-time `path_pit` rows the cap is that of the power cells, because containment takes the smaller of the two kinds; their size cell ran 3 covariates at n = 2,000. The four `path_pit` rows were not probed: they run the same test as `censored_pit` on the same kind of curve, so the theory of section 2 covers them and the measurement does not.
 
-**The PIT cap is a precaution.** The failing fit has p^2/n = 1. Inside the old p/n cap that needs about 440,000 rows with 670 covariates, and the fit with p^2/n = .2, which stands for 89,000 rows with 133, passes. The rows take the cap because the other rows follow the same rule and the size cells ran no larger value. It costs plausible fits: 9 covariates instead of 30 at 20,000 rows, 6 instead of 12 at 8,000. The docs must not say that the PIT rows were wrong before.
+**The PIT rows still hold a failing fit.** Size law C at n = 2,000 has 3 covariates and sits on the cap. With 42 bounded functions of them added to its Cox models, so 45 columns and a correct model, the global test rejects .15 (survival) and .18 (censoring) of 387 fits, against a ceiling of .075 ([pit-basis.csv](evidence/pit-basis.csv), `pit_size.py` with `BASIS=1`). Such a fit is licensed and prints `passed=False`. The library counts no columns of a hazard model, so the row sentence and the docs state this, and [X344](../X344/scope.md) asks for the count.
+The covariate cap alone is a precaution for the main-terms learner: its failing fit has p^2/n = 1. Inside the old p/n cap that needs about 440,000 rows with 670 covariates, and the fit with p^2/n = .2, which stands for 89,000 rows with 133, passes. The rows take the cap because the other rows follow the same rule and the size cells ran no larger value. It costs plausible fits: 9 covariates instead of 30 at 20,000 rows, 6 instead of 12 at 8,000. For main terms the docs must not say that the PIT rows were wrong before.
 
 The existing p/n caps stay. For n >= n_min they are implied by the new one, since p/n = sqrt((p^2/n)/n), and they still name the more familiar cause. The tilt rows get the p/n cap .002 too, so that every L2 row that licenses by measurement has both or a stated reason.
 
@@ -75,7 +76,7 @@ The existing p/n caps stay. For n >= n_min they are implied by the new one, sinc
 | `generated_outcome`, `plasmode` | exact at every size | derived |
 | X326's plain rows | capped by their own row | that row |
 
-**Refused or left out.** The dose row and the PIT rows can still hold a model with many columns per covariate. The docs say so (section 7).
+**Refused or left out.** The dose row and the PIT rows can still hold a model with many columns per covariate. Their sentences and the docs say so (section 7), and [X344](../X344/scope.md) asks for the count. That the ends of the dose bound drift then rests on the theory of section 2 and was not run.
 A correction of the bias is a new method. Wider caps need a study with more covariates: section 9.
 
 **The estimate behind finding 1.** The support label of `ey_optimal_rule` (row `T46`, `_support_rows.py:1820`) has the same bias: its two-sided 95% interval covers .853 at n = 2,000 with 20 covariates and reads `supported`. That registry keys neither n nor p by design and
@@ -94,8 +95,8 @@ Let d be the columns of a correct parametric nuisance fit. Its squared error is 
 
 **Why p^2/n.** At a fixed cap c on p^2/n and d proportional to p, the drift is at most a constant times sqrt(c) at every n. At a fixed cap on p/n it grows like sqrt(n).
 **Why the cap of the cells.** With columns proportional to p, the drift at the cap does not grow with n. It is at most about that of the cells, whose coverage was measured, when the learner has no more columns per covariate than theirs. For a learner with more columns, such as splines, the cap stops the growth with n and does not fix the level. The other axes of a row follow the same rule. `check_scope_containment` enforces it on the 6 PIT rows only, because it needs size and power cells. The 30 coverage rows have neither, so the test "the cap equals the cells" of section 4 is their only guard.
-**Why the columns too.** With all pairwise products d grows like p^2/2, so at a fixed p^2/n the drift of the tilt grows like sqrt(n): .11 to .12 SE at 100,000 rows with 20 covariates. A cap on d^2/n holds the drift itself, whatever the basis.
-**What the caps do not hold.** A learner with no counted columns, such as a forest, whose error does not follow d. That is the rate condition of every row, and X341 asks it for the bounds with no feature.
+**Why the columns too.** With all pairwise products d grows like p^2/2, so at a fixed p^2/n the drift of the tilt grows like sqrt(n): .11 to .12 SE at 100,000 rows with 20 covariates. A cap on d^2/n stops the growth of the drift with n. The level still depends on which model holds the columns: d is the largest count of any model, and the cells built 5 columns in the outcome model but 2 in the treatment model, so a wide treatment model beside a main-terms outcome model loses the offset of the two parts. With all degree-2 terms in the treatment model at 3,000 rows and 2 covariates the learned rule's ends at .274 drift by .15 (.02) at weak overlap, against .05 and .06 in the cell, and by .05 at moderate overlap. The 95% limits still cover .946 to .967 ([plan-review.md](plan-review.md), repeat review of rev 6), and at 20,000 rows the drift is .02 to .03.
+**What the caps do not hold.** A learner with no counted columns, such as a forest, whose error does not follow d. That is the rate condition of every row, and X341 asks it for the bounds with no feature, and its owner was asked to take the learned-rule and tilt rows too.
 
 **Linear remainder.** The form does not arise. No reduced regression is fitted on an estimated index, and no interval changes status.
 
@@ -124,13 +125,13 @@ second is rounding: (3/2,000)^2 x 2,000 is .0045000000000000005 in floating poin
 
 **4. What ends the row?** The cap is the wrong instrument, and the row stops, when one of these comparisons fails at the cap, at any size up to 100,000 rows.
 
-- **(a) Columns proportional to p.** The drift exceeds that of the same learner at the cell's n and p by more than 2 Monte Carlo errors of the difference. A two-sided interval is read by the size of its drift, and a one-sided limit in the direction that loses coverage (a lower end too high, an upper end too low).
+- **(a) Columns proportional to p.** The drift exceeds that of the same learner at the cell's n and p by more than 2 Monte Carlo errors of the difference and by more than .1 SE. A two-sided interval is read by the size of its drift, and a one-sided limit in the direction that loses coverage (a lower end too high, an upper end too low).
 - **(b) The studied pairwise learner past the column cap** (kept as the evidence for that cap). The drift exceeds .3 SE on a two-sided interval (about .01 of coverage), or exceeds that of its cell by .1 SE in the direction that loses coverage on a one-sided limit.
-- **(c) The global PIT.** It rejects a correct fit at more than .075, the study's ceiling.
+- **(c) The global PIT, with the study's main-terms learner.** It rejects a correct fit at more than .075, the study's ceiling. A wider learner fails this at the cap (section 1), and its columns are not counted yet.
 
-A comparison is inconclusive, and needs more draws, while 2 Monte Carlo errors reach past its limit: .1 SE of excess for (a), the stated limits for (b) and (c). An inconclusive one is not a pass. The .1 SE for (a), the 2 errors and criterion (c) were written after the fits below were run; the limits of (b) stood before them.
+A comparison is inconclusive, and needs more draws, while 2 Monte Carlo errors reach past its limit: .1 SE of excess for (a), the stated limits for (b) and (c). An inconclusive one is not a pass. The .1 SE for (a), the 2 errors and criterion (c) were written after the fits of rev 4 were run; the limits of (b) stood before them. That (a) needs both the 2 errors and the .1 SE was written after the fits at the column cap. Read by 2 errors alone, the in-sample regime at weak overlap fails at four ends at .274, by .014 to .020 SE (2.8 to 4.5 errors). An excess of .02 SE costs about .002 of one-sided coverage, so it moves no cap.
 
-None of the probed fits stops the row. Every number is in the two files; an error is in brackets. The tilt's cell has 1,000 rows and the others' 2,000, all with 2 covariates. The bound ends are read at the stronger strength, .274, on a law with 2 signal covariates (`signal` 2 in the file).
+None of the probed fits stops the row. Every number is in [drift.csv](evidence/drift.csv), [drift-columns.csv](evidence/drift-columns.csv) [pit.csv](evidence/pit.csv) and [pit-basis.csv](evidence/pit-basis.csv); an error is in brackets. The tilt's cell has 1,000 rows and the others' 2,000, all with 2 covariates. The bound ends are read at the stronger strength, .274, on a law with 2 signal covariates (`signal` 2 in the file).
 
 | rule | fit | reading | in the cell | at the cap | draws at the cap | result |
 | --- | --- | --- | ---: | ---: | ---: | --- |
@@ -149,7 +150,7 @@ None of the probed fits stops the row. Every number is in the two files; an erro
 | c | censored PIT, 3 covariates at 2,000 | survival; censoring | the cap is the cell | .032 (.013); .032 (.013) | 188 | under .075 |
 | c | 20 covariates at 2,000, p^2/n = .2, far past the cap | the same | | .006 (.006); .042 (.015) | 168 | under .075 |
 
-**The pairwise learner at both caps**, 100,000 rows, read by rule (a), written before these fits were run. The covariate and column counts are 7 and 35 for the bounds (d^2/n .01225 of .0125) and 8 and 44 for the tilt (.0194 of .025).
+**The pairwise learner at both caps**, 100,000 rows, read by rule (a). The covariate and column counts are 7 and 35 for the bounds (d^2/n .01225 of .0125) and 8 and 44 for the tilt (.0194 of .025).
 
 | fit | reading | in the cell | at the column cap | draws | result |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -159,14 +160,14 @@ None of the probed fits stops the row. Every number is in the two files; an erro
 | learned rule | lower; upper | .007 (.003); -.016 (.004) | -.006 (.002); .012 (.002) | 140 | outward, holds |
 | in-sample regime | contrast, lower; upper | .008 (.002); -.006 (.002) | .011 (.001); -.011 (.001) | 264 | holds: .003 and .005 (errors .002) more, under .1 |
 | the learned rule, weak overlap | lower; upper | .052 (.008); -.063 (.009) | .005 (.004); -.002 (.004) | 100 | holds |
-| in-sample regime, weak overlap | contrast, lower; upper | -.011 (.004); .009 (.004) | .006 (.002); -.010 (.002) | 352 | inward by .01 at most, under .1 |
+| in-sample regime, weak overlap | contrast, lower; upper | -.011 (.004); .009 (.004) | .006 (.002); -.010 (.002) | 352 | the change is .02 at most (4.5 errors), under .1 |
 
-Every size is that of the cell or smaller, apart from the in-sample regime at moderate overlap, which is larger by .005 at most (two errors). The files are [drift-columns.csv](evidence/drift-columns.csv), beside [drift.csv](evidence/drift.csv).
+Every size is that of the cell or smaller, apart from the in-sample regime at moderate overlap, which is larger by .005 at most. At weak overlap that fit changes direction: its ends drift outward in the cell and inward at the cap.
 
 - **Licensing.** These fits measure drift and not coverage: the draws at the cap are too few for coverage. The bound fits in the cell, mostly, and the main-terms in-sample tilts are descriptive on main for another axis (fewer events than the study's cells, or an outcome model whose width the package cannot read).
 - **In-sample regime, main terms, weak overlap.** Not in the files: the last repeat review in [plan-review.md](plan-review.md) read contrast ends of -.011 and .015 in the cell and -.008 and .007 at the cap, which holds.
 - **Sizes between.** The optimal rule and the tilt were also read at 4,000 to 50,000 rows (question 1), and the learned rule at 20,000.
-- **Not probed, by analogy.** Of `_lr_rows`: the strata, intermediate, split-mean, rule-contrast and stacked-report rows. Of `_sg_rows`: the policy, MSM and `response` rows. Of `_tilt_rows`: the contrast, ratio, conditional, natural-course, `par`, weighted and `cv_evaluation` rows. Each shares the theory of its group. Also `path_pit`; the PIT at the cap above 2,000 rows, where one fit takes minutes; the optimal rule at 100,000 rows with all pairwise columns ([plan-review.md](plan-review.md) has -.087 (.030) at 50,000 with 10).
+- **Not probed, by analogy.** Of `_lr_rows`: the strata, intermediate, split-mean, rule-contrast and stacked-report rows. Of `_sg_rows`: the policy, MSM and `response` rows. Of `_tilt_rows`: the contrast, ratio, conditional, natural-course, `par`, weighted and `cv_evaluation` rows. Each shares the theory of its group. Also `path_pit`; the PIT at the cap above 2,000 rows, where one fit takes minutes; the optimal rule at 100,000 rows with 14 covariates and all pairwise columns, which the column cap refuses ([plan-review.md](plan-review.md) has -.087 (.030) at 50,000 with 10).
 
 
 ## 3. Code

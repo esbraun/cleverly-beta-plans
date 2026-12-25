@@ -137,6 +137,8 @@ row.
 ## Working in this repo
 
 - Every change goes through a plans PR from your branch, merged by you when `plans-check` is green.
+  Merge it only with `python tools/merge_pr.py <number>`, which waits for that check and refuses without
+  a green one. Four PRs merged by hand on 2026-12-24 and 25 went in before it had finished.
 - Pull before editing. Keep commits small.
 
 ### Row files

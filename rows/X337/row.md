@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: code, tests and docs pushed on cleverly-tmle `claude/project-thread-mf2t03`; implementation review and its repeat answered, a narrow third round next
+status: waiting for independent review of cleverly-tmle `claude/project-thread-mf2t03` at `759b5935`, merge base `36006ebb`
 owner: thread "Build wide-bounds interval fix [X337]"
-next: the third round, then the independent review, then the size pilot and the study
+next: the independent review and its check, then the size pilot, the study and the screen of registered studies
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: the third round, then the independent review, then the size pilot and the 
 - 2026-12-25: repeat review of rev 7: 0 blockers, 3 majors, 3 minors, all adopted in rev 8 (the root check, the label rule, the calls that continue). X137 and X319 are merged; implementation starts.
 - 2026-12-25: [implementation review](implementation-review.md): 4 blockers, 5 majors, all fixed. An estimate whose score has no solution now loses its interval on every route.
 - 2026-12-25: [repeat review](implementation-review-r2.md): 2 blockers, 1 major, all fixed. A fold-specific fit now withholds an arm that one fold cannot solve, and a mean that averages a stratum without events reads experimental.
+- 2026-12-25: [third round](implementation-review-r3.md): 1 blocker, fixed. A cost arm that is all zero had let the effect among the treated read supported.
