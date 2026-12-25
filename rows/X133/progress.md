@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan phase. Plan rev 7 in `plan.md`; pilots in `pilot.py` (`exact`, `level`, `power`) and `pilot_dictionary.py`; first review with its remediation table in `plan-review.md`, then `plan-review-r2.md` to `plan-review-r6.md`.
+- State: plan phase. Plan rev 8 in `plan.md`; pilots in `pilot.py` (`exact`, `level`, `power`) and `pilot_dictionary.py`; first review with its remediation table in `plan-review.md`, then `plan-review-r2.md` to `plan-review-r7.md`.
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none that block; the plan's section 9 gives recommendations.
-- Next step: repeat review of rev 7's changes, then status "waiting for independent review".
+- Next step: the independent review of the plan. Each finding is checked, then confirmed blockers and majors are fixed. No library code before that. Then the implementation phase, plan section 8.
 
 ## Log
 
@@ -25,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-25: fourth review closed in rev 5. Counting the outcome itself hid skewed noise behind a predictable signal, so the count now reads residuals, and a final check on the fit's own residuals may refuse the call.
 - 2026-12-25: fifth review closed in rev 6. Checking columns one by one misses combinations of them, so a rejection now counts only if the terms behind the statistic itself are many.
 - 2026-12-25: sixth review closed in rev 7. The final check blocks far less on ordinary data; the plan now names the law that no check on the data can see.
+- 2026-12-25: seventh review: ready to implement, 2 minors and 2 nits closed in rev 8. Waiting for independent review.

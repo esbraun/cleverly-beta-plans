@@ -1,6 +1,6 @@
 # X133 plan: falsification test of the product-rate condition
 
-Rev 7, 2026-12-25
+Rev 8, 2026-12-25
 
 Code anchors are cleverly-tmle `eccc61e2`. Scope: `rows/X133/scope.md`. Pilots: `rows/X133/pilot.py` (statistic, level, power) and `rows/X133/pilot_dictionary.py` (the default
 dictionary); their tables are in 2a.
@@ -128,7 +128,8 @@ inequality. **This settles gate 2's third question.**
 at `O(n k²)` cost with no random draws. The plug-in variance over-rejects (one-sided rate up to 0.058 at nominal 0.025
 in the pilot). Subtracting the jackknife's known excess for the degenerate part held on ordinary inputs but gave
 0.059 on rare treatment with `k` large (2a.3). With the support checks of 2.5 the
-raw jackknife is below nominal on every ordinary input tried; its fold tail where the checks let a rejection through is up to 3 times nominal (2a.3). It is consistent when the linear part dominates. It doubles the second-order degenerate part and about triples
+raw jackknife is below nominal on every ordinary input tried; its fold tail where the checks let a rejection through is up to 5 times nominal on laws whose noise the sample shows (curved cost, log SD 1.5: 0.062),
+and up to 0.26 on the law under "What no check can see" (2a.3). It is consistent when the linear part dominates. It doubles the second-order degenerate part and about triples
 the third-order one, which is of lower order, so its asymptotic error is on the conservative side.
 
 **Normality at the boundary.** LMR need `k → ∞`. For a fixed `k` the boundary is still safe: there
@@ -407,8 +408,10 @@ normal noise of SD 1. No column shows that level, so step 1 passes. Half treated
 **The laws of review 3** (`python pilot_dictionary.py reviewed`; a well-populated level with rare or lognormal noise). 45 events per fold and arm at 5,000: 0.0022 (arm mean), 0.0018 (ATE). 80 events at 50,000, ATE: 0.0010.
 Lognormal with log SD 2.5: 0.0015 (arm mean), 0.0005 (ATE). Before rev 4 these laws with few events gave 0.08 to 0.12.
 
-**Hardest inputs whose noise the sample shows:** by the combined rate, the curved cost law with log SD 1.5, 0.0057, then a level left out of the coding with 43 events per fold and arm, 0.0042. By one fold's tail alone, up to 0.48 where noise is very skewed, which step 5 then blocks; among laws it
-lets through, up to 3 times nominal (20 events, 0.037). L5 to L8 gate the combined rule.
+An outcome with a third value gets the three separate unseen events; the rare law with one event and five more covariates then gives 0.037 instead of 0.0020, all from samples without an event (review 7).
+
+**Hardest inputs whose noise the sample shows:** by the combined rate, the curved cost law with log SD 1.5, 0.0057, then a level left out of the coding with 43 events per fold and arm, 0.0042. By one fold's tail alone, up to 0.48 where noise is very skewed, which step 5 then blocks; among laws it lets through, up to 5 times nominal on laws whose noise the sample shows (curved cost, log SD 1.5: 0.062),
+and up to 0.26 on the law under "What no check can see". L5 to L8 gate the combined rule.
 
 **What no check can see** (review 6, finding 2). The hardest input overall. The errors sit in a level that half the rows hold. Its noise is normal with SD 0.4, but one row in 1,250 there carries a value `M` above the rest: about one treated row in the
 whole sample. In 0.37 of samples none occurs, and the residuals then look normal. With `M` = 25, 30 and 35, propensity error 8, 5,000 rows and two folds, the shipped rule rejects at rates of 0.11, 0.20 and 0.29 at the boundary. In all those draws the null is
@@ -503,7 +506,7 @@ covariate plus this function. Splines plus this function have leverage 0.10 and 
 and a smallest count of 105 (L3) and 202 (L4) against 100 over 2,000. L3's margin is thin, so the design test reads both counts and shows
 that no pilot draw raises, and a raise in the run counts as a failed draw on the unfavourable side of its gate.
 
-**Rare-level law.** 2a.3's hardest input: one binary covariate, half treated in both levels, a level with 1.12 times the rows step 1 needs,
+**Rare-level law.** From 2a.3's level rows: one binary covariate, half treated in both levels, a level with 1.12 times the rows step 1 needs,
 propensity error 2 on the `1/g` scale and outcome noise 0.3 in it, against 1 elsewhere.
 
 **Rare-outcome law.** 2a.3's outcome rows: 75% of rows in one level with a binary outcome at 1.3 times the event limit (43 per fold and arm at 5,000, 77 at 50,000), half treated, propensity error 2 at 5,000 and 8 at 50,000.
@@ -532,19 +535,20 @@ the rate of rejections with the null true by that reading.
 | M1 | the fits of L1 and L3, `critical_value` set to 0 | | | | the mutated decision | lower bound ≥ 0.40 | 0.46 to 0.58 |
 | N1 | correct parametric learners, ATE, default | 5,000; 50,000 | 2, 10 | 1,000 | the shipped decision | upper bound ≤ 0.05 | 0 |
 | P1 | kNN with `4√n` neighbours, ATE, default | 5,000; 50,000 | 2 | 400; 200 | the shipped decision, `δ = 0.75` | lower bound ≥ 0.80 | 1.00 |
-| D1 | the fits of L1, default, not gated | | | | `Σ̂` from the evaluation fold; the third-order term dropped; the plus sign; no support checks on a level held by 2% of rows; the law under "What no check can see" with `M` = 30, read against both SEs | reported | |
+| D1 | the fits of L1, default, not gated | | | | `Σ̂` from the evaluation fold; the third-order term dropped; the plus sign; no support checks on a level held by 2% of rows | reported | |
 | P2 | ridge learners, normal outcome with 14% treated, and gamma outcome (shape 4), ATE, default | 5,000 | 2 | 400 each | share of draws above the threshold that step 5 blocks | upper bound ≤ 0.15 | at most 0.03 |
+| D3 | the law under "What no check can see", arm mean, default: `M` = 30 at the boundary; `M` = 45 with `CS` = 0.22 population SEs; not gated | 5,000 | 2 | 8,000 each | the shipped decision, and with the null read against both SEs | reported | 0.20; 0.16 by both SEs |
 | D2 | the fits of P1, and P1 at `K = 5, 10`, not gated | 5,000 | 2, 5, 10 | 400 | power, TMLE bias/SE and coverage, for the docs | reported | |
 
 Bounds are one-sided 99% Clopper-Pearson. The scope expected the correct test to reject at `α/2` on the
 boundary. Under 2.4 the combined rule is far below that, so a combined rate alone would say little: **the fold-tail gates L1 to L4 are the
 real test of the per-fold limit** on ordinary laws, since the union bound rests on it. L5 to L8 are the declared exceptions: their fold tails are above nominal at finite `n`, so they gate the claim that ships, and their page and the docs give the fold tails.
-L6 sits just inside the count, so it cannot show that the count is there. L7 and L8 can: M2 and M3 require the same fits to reject above 0.05 once the check is off. Their ceiling is 1.5 times nominal, the ratio
+L6 sits just inside the count, so it cannot show that the count is there. L7 and L8 can: M2 requires the same fits to reject above 0.05 once the unseen events are dropped, M3 once step 5 is off. Their ceiling is 1.5 times nominal, the ratio
 `inverse-weight-calibration` used for its redraw reference. Read on one fold per fit, so draws are independent. The tails run below nominal, so
 these cells would also pass a rule that forgot the split over `K`; W10 catches that, and the docs do not cite the study for it.
 
 **Sizing.** Allowed rejections and pass probabilities: L1, L3, L4 122 of 8,000 (0.986 at a true rate of exactly nominal, above 0.9999 at 0.009); L2 17 of 8,000
-(0.990 at 0.0012, above 0.9999 at 0.0006) and 42 of 16,000 (above 0.9999 at 0.0012); L5 to L8, M2 and M3 far inside their gates. At
+(0.990 at 0.0012, above 0.9999 at 0.0006) and 42 of 16,000 (above 0.9999 at 0.0012); L5 to L8, M2 and M3 far inside their gates; P2, each of its two laws gated alone, 0.03 against 0.15 at 400 draws, above 0.9999. At
 `n = 50,000` the tail should move toward nominal, so the design test sizes every cell on a pilot of its own law (2,000 draws; seeds apart) and must give a joint pass probability of at least 0.90 before the declaration; at the current pilot rates the product is above 0.97. If a pilot reads
 nearer the ceiling, `R` goes up, not the ceiling. If the pilot fold tail of L5 or L6 is above 0.05, or its combined rate above 0.01, the support rule goes back to review before any declaration.
 
