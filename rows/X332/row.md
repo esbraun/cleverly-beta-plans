@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether the learned rule's value needs a label for unsettled fold rules](scope.md)
-status: code of plan sections 3 and 4 is written on cleverly-tmle branch claude/project-thread-pzqu72, except the label (2b); waits for the owner's answer on the label
+status: the finished change waits for independent review; the label (2b) waits for the owner
 owner: thread "Build learned-rule interval repair [X332]"
-next: the label and registry edits once the owner has answered, then the implementation review, the independent review and the study (plan section 5)
+next: the independent review of cleverly-tmle `78037984`, the study's design test (plan section 5), docs, then the label and registry edits once the owner has answered
 ---
 
 ## Log
@@ -21,3 +21,5 @@ next: the label and registry edits once the owner has answered, then the impleme
 - 2026-12-25: plan rev 5 answers the check. The first label card was withdrawn, because it rested on the false claim, and the owner is asked again. The recommendation is now `experimental` at every fit.
 - 2026-12-25: [read of rev 5's fixes](plan-review-rev5.md): 1 major, 6 minors, 4 nits, all text. Plan rev 6 answers all. The plan phase is done.
 - 2026-12-25: claimed for the implementation. Code of plan sections 3 and 4 without the label is on cleverly-tmle branch `claude/project-thread-pzqu72` at `094b7d7f`. No PR yet.
+- 2026-12-25: [implementation review](implementation-review.md): 1 blocker (a clustered, weighted, stacked fit lost its variance on the clusters' weight), 1 major, 6 minor. [Re-read of the fixes](implementation-review-rev2.md): closed; 1 more major (the direct stacked contrast gave its interval the learned mean's variance without the term) and 2 minor. All are fixed at `78037984`, the last major with the fix that the re-read had tried, and each has a test that fails without it.
+- 2026-12-25: waiting for independent review of `78037984` against merge base `9d282be4`.
