@@ -12,7 +12,7 @@ def one(i):
     k=K[i]; f=law.fit(C,lrp._draw(k),k[0][6]); out=[]
     for p in law.PARAMETERS[C]:
         r=law.result_of(f,C,p); x=r[p.name]; v=np.asarray(r.nuisance.regimes.values,float)[:,:,0]; m=np.ones(len(v),bool) if p.stratum is None else np.array([f'S={p.stratum}'==r.data.stratum_label(int(c)) for c in r.data.strata])
-        out.append(dict(i=i,label=str(x.support.label),cond=''.join(RULE_CONDITIONS[t][:7] for t in rule_conditions(x.support.reason)),lab=p.label,share=1-v[m].mean(0).max(),psi=x.psi,se=x.std_error,lo=x.ci[0],hi=x.ci[1],theta=law.parameter_truth(C,p,law.split_rules(C,f,p.level)).value))
+        out.append(dict(i=i,label=str(x.support.label),cond=''.join(RULE_CONDITIONS[t][:7] for t in rule_conditions(x.support.reason)),lab=p.label,share=round(1-v[m].mean(0).max(),9),psi=x.psi,se=x.std_error,lo=x.ci[0],hi=x.ci[1],theta=law.parameter_truth(C,p,law.split_rules(C,f,p.level)).value))
     return out
 if __name__=="__main__":
     a,b=int(sys.argv[2]),int(sys.argv[3]); ids=pd.read_pickle(sys.argv[5]).tolist() if len(sys.argv)>5 else range(a,b)
