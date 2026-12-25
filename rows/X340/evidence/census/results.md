@@ -1,6 +1,6 @@
 # X340 census: the registered studies under the rule of rev 7
 
-Written by `results.py`. 20 draws of each cell, fewer where the study hit its time limit. *Clipped* is the largest share of a scored row set that the bound clips, *raw 0* the share of draws in which the estimate reads one. The last two columns are the shares of draws withheld by the 5% line and by the rule of rev 7. Only estimates that one of the two rules withholds in some draw are listed. The `structural-nested-mean` rows are the `LTMLE` inside `check_model`, which files no such status any more (plan section 3).
+Written by `results.py`. 20 draws of each cell, fewer where the study hit its time limit. A row is the largest over the fits that a cell makes of a draw, so a cell of `cumulative-bound-rate` shows its arm with the bound .01 and not `auto`. *Clipped* is the largest share of a scored row set that the bound clips, *raw 0* the share of draws in which the estimate reads one. The last two columns are the shares of draws withheld by the 5% line and by the rule of rev 7. Only estimates that one of the two rules withholds in some draw are listed. The `structural-nested-mean` rows are the `LTMLE` inside `check_model`, which files no such status any more (plan section 3).
 
 | study | cell | engine | estimate | draws | clipped | raw 0 | 5% line | new rule |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -82,13 +82,26 @@ Written by `results.py`. 20 draws of each cell, fewer where the study hit its ti
 | `structural-nested-mean` | `check_sp_f10` | I | `ate_regimen[r10 vs r00]` | 20 | 0.018 | 0.00 | 0.00 | 0.20 |
 | `structural-nested-mean` | `check_sp_f10` | I | `ey_regimen[r01]` | 20 | 0.016 | 0.00 | 0.00 | 0.55 |
 | `structural-nested-mean` | `check_sp_f10` | I | `ey_regimen[r10]` | 20 | 0.018 | 0.00 | 0.00 | 0.20 |
+| `survival-ctmle` | `or10_qcorrect_crossfit` | H | `ate_regimen[a1 vs a0 @ t=2]` | 8 | 0.006 | 0.00 | 0.00 | 0.25 |
+| `survival-ctmle` | `or10_qcorrect_crossfit` | H | `risk_regimen[a0 @ t=2]` | 8 | 0.006 | 0.00 | 0.00 | 0.25 |
+| `survival-ctmle` | `or15_qcorrect_n2000` | H | `ate_regimen[a1 vs a0 @ t=2]` | 8 | 0.003 | 0.00 | 0.00 | 0.38 |
+| `survival-ctmle` | `or15_qcorrect_n2000` | H | `risk_regimen[a0 @ t=2]` | 8 | 0.003 | 0.00 | 0.00 | 0.25 |
+| `survival-ctmle` | `or15_qcorrect_n2000` | H | `risk_regimen[a1 @ t=2]` | 8 | 0.001 | 0.00 | 0.00 | 0.12 |
+| `survival-ctmle` | `or15_qcorrect` | H | `ate_regimen[a1 vs a0 @ t=2]` | 8 | 0.006 | 0.00 | 0.00 | 0.25 |
+| `survival-ctmle` | `or15_qcorrect` | H | `risk_regimen[a0 @ t=2]` | 8 | 0.006 | 0.00 | 0.00 | 0.25 |
+| `survival-ctmle` | `s2_or10_qcorrect` | H | `ate_regimen[a1 vs a0 @ t=2]` | 8 | 0.007 | 0.00 | 0.00 | 0.38 |
+| `survival-ctmle` | `s2_or10_qcorrect` | H | `risk_regimen[a0 @ t=2]` | 8 | 0.007 | 0.00 | 0.00 | 0.12 |
+| `survival-ctmle` | `s2_or10_qcorrect` | H | `risk_regimen[a1 @ t=2]` | 8 | 0.003 | 0.00 | 0.00 | 0.25 |
+| `survival-ctmle` | `s2_or15_qcorrect` | H | `ate_regimen[a1 vs a0 @ t=2]` | 8 | 0.015 | 0.00 | 0.00 | 0.38 |
+| `survival-ctmle` | `s2_or15_qcorrect` | H | `risk_regimen[a0 @ t=2]` | 8 | 0.015 | 0.00 | 0.00 | 0.25 |
+| `survival-ctmle` | `s2_or15_qcorrect` | H | `risk_regimen[a1 @ t=2]` | 8 | 0.004 | 0.00 | 0.00 | 0.12 |
 | `weighted-ltmle-crossfit` | `discarded_learner_weight_control` | I | `ate_regimen[always vs never]` | 20 | 0.016 | 0.05 | 0.00 | 0.05 |
 | `weighted-ltmle-crossfit` | `discarded_learner_weight_control` | I | `ey_regimen[always]` | 20 | 0.016 | 0.05 | 0.00 | 0.05 |
 | `weighted-ltmle-crossfit` | `weighted_learners` | I | `ate_regimen[always vs never]` | 20 | 0.016 | 0.05 | 0.00 | 0.05 |
 | `weighted-ltmle-crossfit` | `weighted_learners` | I | `ey_regimen[always]` | 20 | 0.016 | 0.05 | 0.00 | 0.05 |
 
-**The bound clips and neither rule withholds (cells):** `cumulative-bound-rate` 6, `longitudinal-sdr` 1, `point-treatment-survival-policies` 1.
+**The bound clips and neither rule withholds (cells):** `cumulative-bound-rate` 6, `longitudinal-sdr` 1, `point-treatment-survival-policies` 1, `survival-ctmle` 1.
 
 **No scored row clipped:** `long-horizon-ltmle`, `mtp-pricing`, `mtp-tuning-extensions`, `mtp-tuning`, `point-survival-curve`, `refuter-calibration-longitudinal`, `separable-effects`.
 
-**Stopped by its time limit, so not every cell has 20 draws:** `cumulative-bound-rate`, `full-refit-bootstrap-and-derived-contrasts`, `long-horizon-ltmle`, `longitudinal-repeated-crossfit`, `mtp-pricing`, `mtp-tuning-extensions`, `mtp-tuning`, `point-survival-curve`, `refuter-calibration-longitudinal`, `separable-effects`.
+**Stopped by its time limit, so not every cell has 20 draws:** `cumulative-bound-rate`, `full-refit-bootstrap-and-derived-contrasts`, `long-horizon-ltmle`, `longitudinal-repeated-crossfit`, `mtp-pricing`, `mtp-tuning-extensions`, `mtp-tuning`, `point-survival-curve`, `refuter-calibration-longitudinal`, `separable-effects`, `survival-ctmle`.
