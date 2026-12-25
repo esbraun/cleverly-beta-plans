@@ -34,3 +34,4 @@ next: Final tests, a review of the rerun registrations, and the PR. The rerun of
 - 2026-12-24: Revision X313 of `sparse-arm-support` is registered at `3bdec25cec2`; every gate passes.
 - 2026-12-24: X315 (`codex/x315-variance` @ 4acf85dd4e6) shares _arm_leverage.py with X313 (`claude/project-thread-751ciw` @ 894c73e2147). First ready lands first. X315 takes earlier merges and checks pooled weights and labels before PR.
 - 2026-12-25: Every rerun of 5.3 but `few_cluster_point_estimands` is registered on the branch (`eabe15c5ecb`).
+- 2026-12-25: Repeat of the independent review, on the fixes of the first one, and its check landed ([check](independent-review-2-check.md)). No blocker and no major. Nothing must change before the merge, and no study runs again.
