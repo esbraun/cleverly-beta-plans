@@ -4,10 +4,10 @@
 
 - State: finished but for the merge. The study ran at `b5268477` in four shards; all 261 gates pass. It is registered, and a fresh review of the registration found no blocker; its three wording majors are fixed.
 - Branches: cleverly-tmle `claude/project-thread-95tudv`. Plans: the same name.
-- Open PRs: cleverly-tmle [1316](https://github.com/esbraun/cleverly-tmle/pull/1316), label `full-ci`. Its merge waits for green CI and for the repeat independent review of the fixes from `410c9018` to `b5268477`.
+- Open PRs: cleverly-tmle [1316](https://github.com/esbraun/cleverly-tmle/pull/1316), label `full-ci`. The repeat independent review found no blocker and three majors ([check](independent-review-2-check.md)); commit `1652ab22` fixes them. The merge waits for green CI and for a review of that commit alone.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: fix what the repeat review confirms, merge 1316 as a merge commit, delete the branches `claude/x319-projection-thin-s1-ckpt` to `-s4-ckpt` and `claude/x319-sizing-ckpt`, then `close-row X319`. X327 waits for the merge.
+- Next step: when that review answers clean, merge 1316 as a merge commit, delete the branches `claude/x319-projection-thin-s1-ckpt` to `-s4-ckpt` and `claude/x319-sizing-ckpt`, then `close-row X319`. X327 waits for the merge.
 - Probes: done. 22 studies move and stand ([reading.csv](probes/reading.csv), rows and notes written by [ledger.py](probes/ledger.py)). The largest median SE shift is 2.4%, no interval is lost and no gate limit is crossed. `few_cluster_point_estimands` is pending a rerun already ([reading](probes/few-cluster-reading.md)).
 - The raw `LinAlgError` under `targeting_scheme="fold"` is filed as X333.
 
@@ -16,7 +16,7 @@
 What the plan left open, or what the code does differently from it.
 
 1. Each projection estimate carries `deciding`, one `DecidingCombination` per split. A contrast combines them, so it reads its own units. Inputs of different designs (blip nodes) read the smallest df.
-2. The unestimable share is the larger of the share one unit sets alone and the share of a direction that no scored row reads.
+2. The unestimable share is the share one unit sets alone. Any loading above rounding on a direction that no informative row sets withholds, because it leaves out a bias and not a variance. No registered study has such a loading ([probe](probes/unread_probe.py), [reading](probes/unread-reading.txt)).
 3. A residual that no equation solved (`ScorePiece.solves=False`: SDR sums, continuous doses) has no pull and no cluster factor.
 4. The marginal fluctuation of a stratified fit is a block for each fold and stratum, except for the marginal `effect_modification_ratio`. A stratum's estimates read a subset record.
 5. No correction for jackknife or replicate-weight variances, or where the fit's status already withholds inference.
