@@ -1,5 +1,5 @@
 {
- "complete": false,
+ "complete": true,
  "declared": true,
  "head": "b52684770e05a4dc46463a07e1ce6e5640b2727c",
  "index": 4,
@@ -30,8 +30,13 @@
    "scipy": "1.18.1"
   }
  },
- "runs": [],
- "seconds": 0,
+ "runs": [
+  {
+   "seconds": 30880.7,
+   "started": "2026-12-24T16:06:32+00:00"
+  }
+ ],
+ "seconds": 30880.7,
  "shard": "4/4",
  "slug": "projection-thin-cells",
  "total": 4
