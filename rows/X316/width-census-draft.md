@@ -1,13 +1,32 @@
-# X316 paired width census · PRIORITY: fix study
+# X316 historical width census continuation · PRIORITY: fix study
 
-**For independent review. No launch authority here.** Require clean review
-of this brief and the design, explicit coordinator go and assigned plans
-main SHA, and fresh checks below. Historical §4 only under rev 3. Read
-[design](width-design.md), [width plan](width-plan.md), [smoke](width-smoke.md),
-[measurements](smoke-readout.md) and [independent acceptance](smoke-evidence-review.md)
-at plans `6a4c0aec720a` including readout `577bf83f1135`. The accepted two IDs lost the scored visit-three
-support label on head. That observation decides neither the 1,600-ID gate
-nor any change in deployment. No repeat of the 94 passed checks or smoke.
+**Stopped. Pending the actual V commit and file hash, final interface
+comparison, clean implementation, independent study-design and operations
+reviews, plans PR and explicit coordinator reassignment.** No transfer,
+reservation or run from this revision. Read [design rev 2](width-design.md)
+(blob `5513187cf4c75471c03e9cf750befacc7f2672c8`), [width plan §4](width-plan.md),
+[response](rejection-response.md), [first attempt](census-attempt.md),
+[smoke](width-smoke.md), [measurements](smoke-readout.md) and
+[acceptance](smoke-evidence-review.md) at plans
+`d9d4c22ca3e3ecafc6eef6d47c2ae5d50bda7827`. Supply the reviewed
+post-merge assignment SHA separately. No direct push to plans main.
+
+Attempt a stopped on base index 3 after publishing ID 44. Archive
+coverage/rejection 1/1 versus current 1/0 failed the original comparison.
+No capture loss. The other five workers exited −15. Preserve that failure,
+its original declaration, private logs and receipts, all 85 inherited
+census files and six accepted smoke files. This is the sole reviewed
+continuation of those stopped prefixes, never an exception for ID 44.
+No head work ran. No old entry point, override, deletion, smoke repeat,
+repeat of the 94 passed checks or refit of a published side/ID.
+
+Require V to reconstruct archive identity Wald intervals and p at alpha
+.05 on archived and each side's own values, inclusive truth coverage and
+strict p < .05. Require current flags exactly match inclusive saved-limit
+coverage and strict exclusion of zero, exact current pairing and unchanged
+numerical checks. Stop on ambiguity or unexplained movement. Actual current
+scale and p are unavailable. The full confidence ledger and width gates
+are separate. No new statistical verdict or label change.
 
 One assigned Sol 6.2 medium run-only operator owns the private console,
 single GCP Spot worker, both waves, checkpoints, recovery, merge, reduction,
@@ -24,43 +43,91 @@ watch the upload stream separately. Idle sessions can restart.
 GCP-only by assignment. One Spot c3d-standard-8. Six independent single-thread
 indices at once, base then head. The launcher does no partitioning.
 
-* Fresh smoke including startup gave 2,439.9 and 2,867.6 fits/hour per
-  process. Longest indices project to 267 × (2.951 + 2.511) / 2 = 729.2 s
-  combined. Budget twice this, 24.4 min, for contention and startup. Six
-  times peak RSS is 2.04 GiB before overhead. Check free memory against
-  32 GiB and disk against 40 GB. The conservative 290 MB for captures
-  includes repeated headers. Allow 4 GiB for archives, copies and reports
-  beyond the locked trees and caches. Monitor actual free space and RSS.
-* Keep 60 min for serial inventory, merge, verification and both report
-  passes. Add one hour for setup, transfers and deletion. Allow 10 min for
-  setup (ready/copy, setup and helpers took 163.62 s combined), 40 min for
-  four wave receipts and two final receipts, 10 min for cleanup. Full-sized
-  transfers, concurrency and merge are estimates. Reforecast on first
-  receipt. Expected planning allowance 144.4 min after a slot and operator
-  become available. Reserve **3 hours** rounded up, USD 0.39 at USD 0.13/h.
-* Recovery requires new assignment, same shape and a fresh preview. Allow
-  15 min for reconciling, restoring and rechecking a prefix in place of the
-  10 min setup, plus remaining work. At most another 3 hours, USD 0.39
-  if needed, no automatic booking. Census plus replacement USD 0.78,
-  USD 1.04 including the earlier smoke reservation ceiling, before storage
-  and transfers. Charge actual ledger hours and check billing privately.
-  Do not reserve an idle worker. Delete promptly on verified completion.
+* Two-ID smoke wall times 2.951/2.511 s imply 2,439.9/2,867.6 fits/hour
+  including startup. Remaining longest base is 259 draws and longest head
+  267, approximately 717.4 s serial across waves at those rates. Budget
+  25 min with contention. The interrupted 6.003 s supplies no throughput
+  estimate. Six times peak is 2.04 GiB before overhead. Monitor RSS against
+  32 GiB. Allow at least 8 GiB free beyond checkouts and caches on both
+  machines for cumulative copies and review. Recheck actual space throughout.
+* Allow 90 min for V preflight, content verification, receipt scans, merge,
+  ledger and both report passes. Add 35 min for extra cumulative receipts,
+  plus one hour for provisioning, transfers and deletion. Attempt a took
+  about 212 s through setup/restore and 92 s cleanup. Its 79-block archive
+  took 19.65 s backup, 64.59 s download/checks, 18.62 s push and 33.63 s
+  blob check. About 1 MB compressed already required 19.7 MB for private
+  inspection. Extrapolate storage for 3,200 blocks and multiple receipts,
+  not success or constant timing. Reforecast at receipt zero and first
+  live batch, including larger audits, ledger and Git.
+* Estimate 210 min after slot and operator availability. Reserve one
+  **4-hour** worker, USD 0.52 at USD 0.13/hour. Recovery after interruption
+  requires new review of remaining time and assignment. Allow 20 min extra
+  reconciliation and restoration, at most four more hours, never automatic.
+  Including prior 0.38 hours at USD 0.0494 this totals USD 1.0894 before
+  storage and transfers in the two-reservation case. Check actual billing,
+  Pacific month ledger, USD 40 stop, exact USD 50 shared cap, capacity and
+  three-VM fleet including starts before any booking. No overrides.
 
-## Placement and inputs
+## Operator · preflight and pinned inputs
 
-Apply smoke's Operator preflight, limits, 7.4+ native error handling, helper
-checks, bounded boot wait, IAP and private cleanup unchanged except for the
-following substitutions. Use `codex/x316-width-census-ckpt` for the **plans**
-checkpoint branch, `rows/X316/width-census` for $rel, temporary folder
-`x316-width-census`, fresh label `x316-width-census-a` (next assigned attempt
-`x316-width-census-b`). Use a fresh checkpoint worktree, ignoring smoke's
-old attempt labels and its one-time fast-forward instructions. Stop smoke's
-preflight before its preview and substitute the commands below. Only one launcher instance, without launcher shard flags. Recheck
-three-VM project limit, Spot capacity, Pacific month, USD 40 stop and USD 50
-cap before any wave. Never bypass a refusal. Require at least 600000 ms per
-Git transfer. The operator uses only a separate, clean checkpoint worktree
-of the one lean plans clone. No credentials, raw logs, private identifiers
-or CLI output in either repository or any report.
+Use smoke's PowerShell 7.4+ terminating native errors, private settings,
+durable receipt function, bounded boot wait, IAP, independent listing and
+cleanup. **Replace its checkout and branch preflight** below. Use the
+existing detached x316-census-op worktree. No switch to another operator
+branch. On reconnect require the already assigned SHA and inspect existing
+processes, private receipts and disks before any command that creates a
+resource. Never replay a launch. All Git transfers get ≥600000 ms.
+Keep private paths and raw diagnostics out of shared output at source.
+
+~~~powershell
+$ErrorActionPreference='Stop'
+if ($PSVersionTable.PSVersion -lt [version]'7.4') { throw 'Need 7.4+' }
+$PSNativeCommandUseErrorActionPreference=$true
+$plans=git rev-parse --show-toplevel
+$pin=$env:X316_ASSIGNED_PLANS_SHA
+$old='2d8aef39508ec001b3f9f8181c0d63352d5f6d65'
+$first='ffb443b058e9b34aa53018e64df35f911d4092a5'
+if ($pin -cnotmatch '^[0-9a-f]{40}$' -or (git status --porcelain)) { throw 'Assignment' }
+git fetch origin main
+git merge-base --is-ancestor $pin FETCH_HEAD
+if ((git rev-parse HEAD) -eq $old) {
+  git merge-base --is-ancestor $old $pin
+  git merge --ff-only $pin
+}
+if ((git rev-parse HEAD) -ne $pin -or (git status --porcelain)) { throw 'Operator tree' }
+if ((git rev-parse HEAD:tools/study_vm.py) -ne '7baf4e4aa671c6d42967e4a0e637c6c6109a713d') { throw 'Launcher' }
+if ((git rev-parse HEAD:rows/X316/width-design.md) -ne '5513187cf4c75471c03e9cf750befacc7f2672c8') { throw 'Design' }
+$branch='codex/x316-width-census-ckpt'
+$rel='rows/X316/width-census'
+git fetch origin "refs/heads/$branch"
+$tip=git rev-parse FETCH_HEAD
+git merge-base --is-ancestor $first $tip
+if ((git rev-parse "${first}:$rel") -ne 'd1acd45c81dfbcd1108001dfd4358ea28665a247') { throw 'Inherited tree' }
+if (@(git ls-tree -r --name-only "${first}:$rel").Count -ne 85) { throw 'Inherited count' }
+$scratch=Join-Path ([IO.Path]::GetTempPath()) 'x316-width-census-b'
+$ck=Join-Path $scratch 'checkpoint'
+if (-not (Test-Path $scratch)) { New-Item -ItemType Directory -Path $scratch }
+if (-not (Test-Path $ck)) { git worktree add --detach $ck $tip }
+if ((git -C $ck rev-parse HEAD) -ne $tip -or (git -C $ck status --porcelain)) { throw 'Inspect divergence' }
+git -C $ck sparse-checkout add 'rows/X316/**'
+$path=$env:TMLE_VM_SETTINGS
+$c=Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+$flags=@("--configuration=$($c.configuration)", "--project=$($c.project)")
+$label='x316-width-census-b'
+$vm="study-$label-s1-of-1"
+$ssh=@("--zone=$($c.zone)",'--tunnel-through-iap')
+~~~
+
+The old checkpoint worktree was removed. Initial tip **must equal** $first.
+On later recovery require every descendant and its private receipts accounted
+for. This branch descends from the old assignment. Never require the new
+plans assignment as ancestor of checkpoint evidence, merge it there, reset
+or recreate the branch. Retain the existing private receipt log. Reconcile
+attempt a including snap-dCOWvAG2 and its archive SHA256
+`2a0f5c00f3049b4ba413486a5daa7b53a87a349f654da55fd7f65a3be4a01d4f`
+against the prior receipt, original verifier and pinned Git blobs. Its
+worker and disk were deleted. No competing snapshot was reported. Resolve
+any newly discovered evidence before proceeding.
 
 Before booking pin the accepted smoke, never a floating tip. Keep its
 branch read-only. Before preflight point TMLE_VM_SETTINGS at the assigned private settings file with
@@ -73,6 +140,7 @@ $smoke = '6719a962452d970e8d21dc0560bb7333ca057476'
 if ($smoke -cnotmatch '^[0-9a-f]{40}$') { throw 'Missing accepted smoke' }
 git fetch origin refs/heads/codex/x316-width-smoke-ckpt
 git merge-base --is-ancestor $smoke FETCH_HEAD
+if ((git rev-parse "${smoke}:rows/X316/width-smoke") -ne '1703fea4efb0044fdaa5a8880ed71c06b7cd30ce') { throw 'Smoke tree' }
 $source = 'rows/X316/width-smoke'
 $expected = foreach ($side in 'base','head') {
   foreach ($file in 'part.json','0000.json.gz','0001.json.gz') { "smoke-$side-0001/$file" }
@@ -91,7 +159,7 @@ function Confirm-X316Census {
   gcloud @flags compute instances list
 }
 Confirm-X316Census
-python tools/study_vm.py $label --hours 3
+python tools/study_vm.py $label --hours 4
 ~~~
 
 Verify fleet (including starting workers), billing, ledger, green main and
@@ -101,7 +169,7 @@ launch. Only on assignment with an available slot and clean preview:
 ~~~powershell
 Confirm-X316Census
 # Reconfirm slot and budget before the following single launch
-python tools/study_vm.py $label --hours 3 --launch
+python tools/study_vm.py $label --hours 4 --launch
 ~~~
 
 Continue at smoke's boot deadline line, never execute its launch line.
