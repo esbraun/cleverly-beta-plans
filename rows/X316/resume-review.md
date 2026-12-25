@@ -61,3 +61,18 @@ authorization, docs check or claim of passing fixtures.
    releasing it on failed admission before peers inspect it. Test
    interleaved startup with a synthetic suffix and a waiting peer,
    plus a genuinely admitted active writer. No owner fit is needed.
+
+## Remediation
+
+| Finding | Decision | Library change |
+| --- | --- | --- |
+| 1. Re-enveloped numeric drift | Adopted | `34ffb139227` compares canonical bytes of rebuilt headers and merge against decoded P envelopes. It also compares canonical key, smoke, evidence, payload and second-pass bindings. The new interrupted-prepare control changes schema 1 to 1.0 before the first head receipt. The interrupted-merge control makes the same change before the ledger. Each re-envelopes the changed value and requires refusal before further publication. |
+| 2. Pending peer mistaken for active writer | Adopted | `8f693ae556ce` acquires the shard lock inside the exclusive snapshot, verifies the prefixes and transfers the lock to the writer only after successful admission. Failure releases the provisional lock before the snapshot ends. The synthetic contention control models a waiting peer with a recovered suffix, failed admission, a verified active peer and its subsequent exit. |
+
+Library `8f693ae556ce7615a5dd532ae39359d04d5b6bb8` pins V SHA256
+`c16604d4812dfd8c0cb8733af9f81c57b54b56acbddb6cf93abe16367e784085`.
+Startup scans serialize. Admitted writers still share the snapshot lock
+during fits. No change to the CLI, P, C, the confidence rules or output
+layout. Six synthetic recovery tests now replace the earlier count of four.
+Ruff and whitespace checks passed. No Python, tests, fits or probes ran.
+Independent re-review and the remaining launch gates still apply.
