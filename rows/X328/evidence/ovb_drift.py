@@ -8,6 +8,8 @@ studies' own learner has. FIT is `rule` (a rule learned in 10 folds, cv evaluati
 Law: W ~ N(0, I_p), logit g = -.4 + c (.4 W1 - .3 W2 + .2 W3) with c = 1 or 2, logit Q = -.5 + .8 A
 + .5 W1 - .4 W2 + .3 W4. The other covariates are noise that the main-terms logistic nuisances
 fit. The blip never changes sign, so the learned rule treats everyone and its value is E Q(1, W).
+The exception is PAIRS=1 at n = 2,000 with 10 covariates: the learned rule leaves about 1.5% untreated,
+and the drift of that fit holds its regret (plan-review.md, finding 4).
 The truths are quadratures. `drift` is the error of an end less the sample mean of its exact
 influence curve, so the first-order noise cancels and few draws give the bias.
 """

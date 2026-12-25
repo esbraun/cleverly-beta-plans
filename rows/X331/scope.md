@@ -16,7 +16,8 @@ the estimate falls short of it by the regret of the learned rule. With p covaria
 | 2,000 | 2 | -.11 | .950 | 634 |
 | 2,000 | 20 | -.74 | .853 | 754 |
 | 8,000 | 40 | -.79 | .849 | 598 |
-| 50,000 | 50 | -.42 | .935 | 232 |
+| 20,000 | 20 | -.25 | .940 | 3,046 |
+| 50,000 | 50 | -.41 | .930 | 1,272 |
 
 The value of the learned rule itself (`ey_learned_rule`) has no such bias: at most .02 SE on a law whose rule is constant (`ovb_drift.py`, multiplier 0).
 
