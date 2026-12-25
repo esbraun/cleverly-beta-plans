@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: waits for X340 in main; plan rev 4 needs a revision for X340's rule
-owner: thread "Fix unreliable working-model intervals [X338]"
-next: revise the plan for the decision recorded in [progress.md](progress.md)
+status: plan rev 5 in its repeat review
+owner: thread "Revise working-model interval plan [X338]"
+next: the repeat plan review, from [progress.md](progress.md)
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: revise the plan for the decision recorded in [progress.md](progress.md)
 - 2026-12-25: [third review](plan-review-3.md): no blocker, 2 majors. Rev 4 gives the inner coefficients of a blip's visit the same status as the blip's, and calls the kept-interval gate the identity check that it is.
 - 2026-12-25: [fourth review](plan-review-4.md): implement. The plan phase is done.
 - 2026-12-25: [X340](../X340/row.md) settled the rule: a coefficient is withheld by its own ratio, not by a share of clipped rows. The decision is in [progress.md](progress.md).
+- 2026-12-25: [plan](plan.md) rev 5: each coefficient is withheld by its own ratio. A blip's ratio also reads the retention before its visit.
