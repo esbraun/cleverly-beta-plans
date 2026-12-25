@@ -1,0 +1,19 @@
+# X333 Refuse a fold-targeted projection whose fold holds no row of a feature
+
+Opened on 2026-12-25 by X319, whose reviews found it. Not triaged.
+
+## Finding
+
+With `targeting_scheme="fold"`, a projection whose feature is on in few rows can meet a fold that holds none of them. The fold's Gram matrix is then singular, and the fit ends in a bare `numpy.linalg.LinAlgError: Singular matrix` from `EffectModificationSet.project` (`src/cleverly/effect_modification.py`, the `np.linalg.solve(gram, moment)` call). `src/cleverly/msm.py` solves the same system for a working model. The user learns neither the feature nor the fold, nor what to do. No estimate is wrong.
+
+## Evidence
+
+- 1,500 rows, 20 of them with the feature on, five folds: it came up within 12 draws.
+- 60 rows and 10 folds: it came up at once.
+- `main` before X319 did the same.
+
+## What to settle
+
+1. The refusal: a `DataError` that names the feature and the fold, and offers pooled targeting, fewer folds or a merged level.
+2. Whether folds should be stratified on a rare feature instead, as they are on other rare groups.
+3. Which routes reach it: the difference and log-ratio projections, `TMLE(msm=)`, `LTMLE(msm=)` and `BlipProjection`.
