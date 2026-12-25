@@ -3,11 +3,12 @@
 ## Current state
 
 - State: code and tests of plan sections 3 and 4 written and reviewed, without the label and the registry edits. A fit without the term already carries `no_fold_covariance`.
-- Branches: cleverly-tmle `claude/project-thread-pzqu72` at `db494c32` (`78037984` is the code under independent review; later commits add the study).
+- Branches: cleverly-tmle `claude/project-thread-pzqu72` at `3a73139d` (`78037984` is the code under independent review; later commits add the study, the docs and the recorded-before rows, and change no library code).
 - Open PRs: none. The cleverly-tmle PR opens when the study has passed.
-- Running jobs: the sizing pilot ([brief](pilot-brief.md)), four cloud runners requested. Scratch: named in the brief.
+- Running jobs: the sizing pilot ([brief](pilot-brief.md)), four cloud runners running since 2026-12-25 12:00 UTC, at `db494c32`. Scratch: named in the brief.
 - Open decisions: the label (plan section 2b), asked of the owner on 2026-12-25.
-- Next step: the docs, while the pilot and the independent review run; then the sizes and the chance-to-pass tests in `test_learned_rule_fold_covariance_design.py`, and `DECLARATION_PENDING` empty; label and registry edits (2b) after the answer.
+- Next step: when the pilot is in, collect the parts, run `python -m tests.studies.learned_rule_fold_covariance_pilot --parts DIR --summarize`, commit the CSV, size `CELL_REPLICATES` with `chance_to_pass` (all gated cells together at .90 or more) and empty `DECLARATION_PENDING`. Then the findings of the independent review. Label and registry edits (2b), and the docs and notebooks that name the label, after the owner's answer.
+- Committed studies: `tests/diagnostics/x332_fold_covariance/` refits their draws with the new term. Each has a row in `recorded-before.md`, except `learned_rule_ep` and `learned_rule_ep_declared`, whose refits still run, and `few_cluster_point_estimands`, which already waits on a rerun. No study reruns.
 
 Notes on the code:
 
@@ -31,3 +32,4 @@ One dated entry per step, newest last.
 - 2026-12-25: implementation: pair fits, storage, readers, notes, plots, and the tests of plan section 4 (`test_learned_rule_fold_pairs.py`, `test_learned_rule_fold_covariance.py`, `test_learned_rule_fold_covariance_readers.py`).
 - 2026-12-25: implementation review, its fixes, and a re-read of them.
 - 2026-12-25: the study, its design review and the pilot's brief.
+- 2026-12-25: the docs of the term, `chance_to_pass`, and the recorded-before rows of the committed learned-rule studies.
