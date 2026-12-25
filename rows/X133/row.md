@@ -1,7 +1,7 @@
 ---
 order: 114
 title: Falsification test of rate double robustness (Liu, Mukherjee and Robins HOIF test) for cross-fitted point TMLE fits (TMLE estimators only, Eric 2026-11-30); pilot and derivation gates; scope `rows/X133/scope.md`
-status: waiting for independent review. Plan rev 8 @ plans 6c8b5e8fc78485641f27f6749e37707d47306a2c (seven own reviews closed); gate 1 passes with two folds and is weak with ten; gate 2 derived in the plan; progress `rows/X133/progress.md`
+status: waiting for independent review. Plan rev 9 @ plans ccfe928314900883fc6972fab0b0aaf1f87cdb83 (seven own reviews closed); gate 1 passes at five folds in larger samples, best at two, weak at ten; gate 2 derived in the plan; progress `rows/X133/progress.md`
 owner: thread "Plan rate double-robustness test [X133]"
 next: check the independent review's findings and fix the confirmed ones (`guide/early-challenge.md`), then implementation; no library code before that
 feature: 19d | 5 | then X132 inverse-weight calibration and tested balance, then X133 rate double-robustness falsification test | Eric approved the split 2026-12-02; rows 112 to 114. Order follows the survey's priority (X131 high, X132 and X133 medium); none depends on an open row except X132 Part C's `mediation` (after X5)
@@ -18,3 +18,4 @@ feature: 19d | 5 | then X132 inverse-weight calibration and tested balance, then
 - 2026-12-25: fifth review: 1 blocker (a level left out of a coding escapes column-wise checks), 3 minors, 1 nit, all adopted in rev 6.
 - 2026-12-25: sixth review: 0 blockers, 2 majors (the final check blocked real rejections; a law no check can see), 2 minors, 1 nit, all adopted in rev 7.
 - 2026-12-25: seventh review: implement, 0 blockers, 0 majors; 2 minors and 2 nits adopted in rev 8. Waiting for independent review.
+- 2026-12-25: rev 9: X310's refusal of few folds moves the fold advice and the study to five folds.
