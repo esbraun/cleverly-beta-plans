@@ -26,3 +26,4 @@ One dated entry per step, newest last.
 - 2026-12-25: plan review 3 (no blocker, 2 majors) answered in rev 4. Plan phase finished.
 - 2026-12-25: implementation phase claimed.
 - 2026-12-25: library, tests, study code and docs draft pushed; implementation review 1 (1 blocker, 4 majors) answered.
+- 2026-12-25: repeat review (1 blocker) and independent review (2 majors, both closed before) answered; [pilot](pilot.md) read, sizes stay. Next: design review, runner brief.

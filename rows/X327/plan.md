@@ -292,6 +292,8 @@ One split of five folds, GLM nuisances, n = 2,000, targets per law as below. Fit
 
 Targets are the two thin estimates of each law: the first and modifier blips when the rare level is the reference, the modifier and the contrast otherwise.
 
+**Added in the implementation** (independent review, findings 7, 8 and 10): a `cases` gate on every decision cell, at least 5% constant and 5% varying samples among the returned ones; the `former` control computes the X231 root in full; `decisions.csv` gives each estimate's coverage over every returned fit that shows it, and the share of constant samples that a fit refused. A kept fit is one that returns and shows every estimate the cell reads, so the silent cells hold 10,000 shown fits.
+
 **Controls**, on the same fits:
 
 | control | reading | must |
