@@ -1,6 +1,6 @@
 # X133 plan: falsification test of the product-rate condition
 
-Rev 7, 2026-12-25
+Rev 9, 2026-12-25
 
 Code anchors are cleverly-tmle `eccc61e2`. Scope: `rows/X133/scope.md`. Pilots: `rows/X133/pilot.py` (statistic, level, power) and `rows/X133/pilot_dictionary.py` (the default
 dictionary); their tables are in 2a.
@@ -128,7 +128,8 @@ inequality. **This settles gate 2's third question.**
 at `O(n k²)` cost with no random draws. The plug-in variance over-rejects (one-sided rate up to 0.058 at nominal 0.025
 in the pilot). Subtracting the jackknife's known excess for the degenerate part held on ordinary inputs but gave
 0.059 on rare treatment with `k` large (2a.3). With the support checks of 2.5 the
-raw jackknife is below nominal on every ordinary input tried; its fold tail where the checks let a rejection through is up to 3 times nominal (2a.3). It is consistent when the linear part dominates. It doubles the second-order degenerate part and about triples
+raw jackknife is below nominal on every ordinary input tried; its fold tail where the checks let a rejection through is up to 5 times nominal on laws whose noise the sample shows (curved cost, log SD 1.5: 0.062),
+and up to 0.26 on the law under "What no check can see" (2a.3). It is consistent when the linear part dominates. It doubles the second-order degenerate part and about triples
 the third-order one, which is of lower order, so its asymptotic error is on the conservative side.
 
 **Normality at the boundary.** LMR need `k → ∞`. For a fixed `k` the boundary is still safe: there
@@ -186,9 +187,12 @@ The docs give both, and the report prints no per-fold verdict.
 
 The final check (2.5, step 5) reads evaluation rows. It cannot raise the rejection rate, because it only blocks a rejection; the proof covers the rule without it.
 
-**Cost of the rule.** `Σ w_v ŝ_v` grows like `√K` relative to quadrature, so power falls fast with `K` (2a.1). The report prints the threshold, and the docs tell users who want this test to run the **analysis itself**
-with `n_folds=2`, LMR's own design. A two-fold fit trains on half the rows, so its nuisance errors are larger than those of a ten-fold
-fit: a rejection on a second, two-fold fit says nothing about the ten-fold interval. The statement names the tested fit's fold count.
+**Cost of the rule.** `Σ w_v ŝ_v` grows like `√K` relative to quadrature, so power falls fast with `K` (2a.1). The report prints the threshold, and the docs give it by `K` and `n`.
+The test reads the fit's own folds and has no fold setting of its own: a second fit with other folds has other nuisance errors, so a rejection there says nothing about the first fit's interval. The statement names the tested fit's fold count.
+
+**Which fold counts exist, and what the docs advise.** X310 makes the library refuse one split of two to four folds for `TMLE`, because the two-fold interval lost coverage against ten folds with adaptive learners (`rows/X310/readings/round-2-stage-1.md`). A test must
+not steer users to a weaker interval. So the docs advise **five folds**, the smallest count that X310 lets an ordinary fit use and that passed its study, for an analysis that plans to use this test, and never advise two. Two folds stay reachable in one construction, `targeting_scheme="fold"` with `cv_evaluation=True`, which
+`fold-targeted-cvtmle` measured at two folds; there the test has its best power, and the docs say so without recommending it. A fit with several repeats is read at its first draw (2.5).
 
 ### 2.5 Other choices
 
@@ -281,11 +285,26 @@ The largest share blocked is 0.03 of the draws. Strong skewness costs power main
 | ridge 0.011 | 50,000 | 10 | 21 | 1.61 | 0.58 | 2.71 | 2.36 | 0.08 | 0 | 0 | 1 |
 | kNN, 4√n (8 draws) | 50,000 | 2 | 21 | 5.38 | | 8.64 | 1.72 | | 1 | | |
 
-**Answer: yes with two folds, hardly with the default ten.** At `K = 2` the test finds bias of about 2 to 2.5 SE at
+**Answer: yes with five folds in larger samples, best with two, hardly with the default ten.** At `K = 2` the test finds bias of about 2 to 2.5 SE at
 `n = 5,000` and 1.6 SE at `n = 50,000`, where the interval's coverage is 0.3 to 0.6. At `K = 10` it needs about 4 SE and
 2.4 SE. The knowing version (independent folds) shows the loss is the price of 2.4's guarantee, not of the
-statistic. The row ships for this use, states the threshold in every report, and recommends `n_folds=2`; below `n = 5,000` the docs
-say to expect little power.
+statistic. The two-fold rows of the table describe
+the construction that 2.4 names, and the rate at which folds cost power; an ordinary fit has five folds or more.
+
+**At five folds** (the shipped default dictionary, `δ = 0.75`, 80 draws at 5,000, 40 at 20,000 and 24 at 50,000; the numbers in brackets are the projected bias and the threshold, both in SEs):
+
+| learner | 5,000 | 20,000 | 50,000 |
+| --- | --- | --- | --- |
+| correct | 0 (0.10; 1.53) | | |
+| ridge 0.011 | | | 1 (1.87; 1.60) |
+| ridge 0.02 | 0 (1.34; 2.13) | 1 (2.66; 1.98) | 1 (4.18; 1.95) |
+| ridge 0.05 | 1 (3.40; 2.72) | 1 (6.82; 2.63) | |
+| kNN, 4√n | 0 (1.50; 2.59) | | |
+| kNN, 2√n | | 0 (0.92; 1.80) | |
+
+So at five folds the test needs a bias of about 2 to 3 SE at 5,000 rows, 2 at 20,000 and 1.6 at 50,000. The dictionary then has linear columns only, so it misses errors that are curved in the covariates: both kNN fits go unseen, though the fixed splines of the
+table above see one in five at 5,000. The docs say both, and that a user can pass a spline `basis=` inside the limits of 2.5. Below 5,000 rows they say to expect little power.
+The level at five folds, 5,000 rows, 4,000 draws a law, combined rule: 0 on an ordinary design, a level at the row limit, a rare outcome with 43 events per fold and arm, a left-out level with 2 or 20 events, and the curved cost law; 0.0018 on the law no check can see with `M` = 30, against 0.20 at two folds.
 
 ### 2. Which routes reach the code?
 
@@ -407,8 +426,10 @@ normal noise of SD 1. No column shows that level, so step 1 passes. Half treated
 **The laws of review 3** (`python pilot_dictionary.py reviewed`; a well-populated level with rare or lognormal noise). 45 events per fold and arm at 5,000: 0.0022 (arm mean), 0.0018 (ATE). 80 events at 50,000, ATE: 0.0010.
 Lognormal with log SD 2.5: 0.0015 (arm mean), 0.0005 (ATE). Before rev 4 these laws with few events gave 0.08 to 0.12.
 
-**Hardest inputs whose noise the sample shows:** by the combined rate, the curved cost law with log SD 1.5, 0.0057, then a level left out of the coding with 43 events per fold and arm, 0.0042. By one fold's tail alone, up to 0.48 where noise is very skewed, which step 5 then blocks; among laws it
-lets through, up to 3 times nominal (20 events, 0.037). L5 to L8 gate the combined rule.
+An outcome with a third value gets the three separate unseen events; the rare law with one event and five more covariates then gives 0.037 instead of 0.0020, all from samples without an event (review 7).
+
+**Hardest inputs whose noise the sample shows:** by the combined rate, the curved cost law with log SD 1.5, 0.0057, then a level left out of the coding with 43 events per fold and arm, 0.0042. By one fold's tail alone, up to 0.48 where noise is very skewed, which step 5 then blocks; among laws it lets through, up to 5 times nominal on laws whose noise the sample shows (curved cost, log SD 1.5: 0.062),
+and up to 0.26 on the law under "What no check can see". L5 to L8 gate the combined rule.
 
 **What no check can see** (review 6, finding 2). The hardest input overall. The errors sit in a level that half the rows hold. Its noise is normal with SD 0.4, but one row in 1,250 there carries a value `M` above the rest: about one treated row in the
 whole sample. In 0.37 of samples none occurs, and the residuals then look normal. With `M` = 25, 30 and 35, propensity error 8, 5,000 rows and two folds, the shipped rule rejects at rates of 0.11, 0.20 and 0.29 at the boundary. In all those draws the null is
@@ -426,7 +447,7 @@ excess-corrected jackknife (0.059 on "rare, `k` four times the budget"), and a d
 - The combination proof in 2.4 or the TMLE argument in 2.2 is wrong and has no repair that keeps an assumption-lean claim.
 - A reviewer shows a fixed law inside the null, with overlap and `k` within the default budget, where the rate stays above `alpha` as `n` grows, or a finite-sample one whose noise the sample shows, and no change of variance, checks or budget
   repairs it. The law under "What no check can see" does not end the row: every test of this form has such laws, and the docs disclose it.
-- Eric judges a test that needs two folds and about `n = 5,000` not worth its place (question 9.1).
+- Eric judges a test with the power of 2a.1 at five folds not worth its place (question 9.1).
 
 ## 3. Code
 
@@ -453,7 +474,7 @@ or the first draw's.
 {threshold} SE this test needs. The product-rate argument for this interval, with delta = {δ}, is falsified for this {K}-fold fit. This does not show how far
 the interval's coverage is off." Not rejected: "Not rejected. This is not evidence that the interval is valid: with {K} folds the
 test needs a projected bias of about {threshold} SE to reject." Blocked: "Not rejected. The statistic passed the threshold, but a few rows carry it (effective count {c}, {r/2} needed), so the test's error rate cannot be trusted here. This is not
-evidence for or against the interval." With `K > 2` the second text adds "An analysis planned with n_folds=2 gives this test the most power; a second fit with other folds would test that fit, not this one."
+evidence for or against the interval." With `K > 2` the second text adds "Fewer folds give this test more power, but a second fit with other folds would test that fit, not this one."
 
 ## 4. Tests
 
@@ -503,7 +524,7 @@ covariate plus this function. Splines plus this function have leverage 0.10 and 
 and a smallest count of 105 (L3) and 202 (L4) against 100 over 2,000. L3's margin is thin, so the design test reads both counts and shows
 that no pilot draw raises, and a raise in the run counts as a failed draw on the unfavourable side of its gate.
 
-**Rare-level law.** 2a.3's hardest input: one binary covariate, half treated in both levels, a level with 1.12 times the rows step 1 needs,
+**Rare-level law.** From 2a.3's level rows: one binary covariate, half treated in both levels, a level with 1.12 times the rows step 1 needs,
 propensity error 2 on the `1/g` scale and outcome noise 0.3 in it, against 1 elsewhere.
 
 **Rare-outcome law.** 2a.3's outcome rows: 75% of rows in one level with a binary outcome at 1.3 times the event limit (43 per fold and arm at 5,000, 77 at 50,000), half treated, propensity error 2 at 5,000 and 8 at 50,000.
@@ -513,6 +534,9 @@ the other two levels share the remaining rows.
 **Skewed-noise law (L8).** Declared `q_bounds = (−5,000, 5,000)`, because the noise has a long tail; the design test checks that no draw of the run can leave them. A fit that raises is a failed draw, not a refusal of the test.
 2a.3's curved cost law: `b = √2 cos(2πW1) sign(W2 − 1/2)`, noise lognormal with log SD 2.5 and SD 0.5, half treated, constant errors, propensity error 2.
 
+**Folds.** Every cell with `K = 2` fits `TMLE` with `targeting_scheme="fold"` and `cv_evaluation=True`, the one single-split construction that the library allows below five folds once X310 lands. Cells with `K = 5` and 10 use the default construction. The initial
+fits, and so `T` and `ŝ`, are the same in both; only the SE differs, and the design test's 2% check covers each.
+
 **Where the null sits.** Every boundary cell places `CS` at `δ` times the population SE `SE_n`. The fit's own SE varies around it, so each cell also reports the share of draws in which the null holds against the reported SE, and
 the rate of rejections with the null true by that reading.
 
@@ -520,6 +544,7 @@ the rate of rejections with the null true by that reading.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | L1 | boundary, arm mean, default | 5,000; 50,000 | 2 | 8,000 | fold 1's upper tail at 0.0125 | upper bound ≤ 0.01875 | 0.003 to 0.010 |
 | L2 | boundary, arm mean, default | 5,000; 50,000 | 10 | 16,000; 8,000 | fold 1's upper tail at 0.0025 | upper bound ≤ 0.00375 | 0.0000 to 0.0010 |
+| L9 | boundary, arm mean, default | 5,000; 50,000 | 5 | 16,000; 8,000 | fold 1's upper tail at 0.005; the shipped decision | upper bounds ≤ 0.0075 and ≤ 0.05 | 0.0005 to 0.003; 0 |
 | L3 | boundary, ATE, user | 5,000; 50,000 | 2 | 8,000 | as L1 | as L1 | 0.003 to 0.010 |
 | L4 | boundary, ATE, 25% missing outcomes, user | 5,000 | 2 | 8,000 | as L1 | as L1 | 0.003 to 0.010 |
 | L5 | rare level, arm mean, default | 5,000; 50,000 | 2 | 8,000; 4,000 | the shipped decision | upper bound ≤ 0.05 | below 0.001; fold tail reported, 0.005 to 0.02 |
@@ -530,31 +555,33 @@ the rate of rejections with the null true by that reading.
 | M3 | the fits of L8, no step 5 | | | | the mutated decision | lower bound ≥ 0.05 | 0.42 |
 | C1 to C4 | the same fits | as L1 to L4 | | | the shipped decision | upper bound ≤ 0.05 | below 0.004 |
 | M1 | the fits of L1 and L3, `critical_value` set to 0 | | | | the mutated decision | lower bound ≥ 0.40 | 0.46 to 0.58 |
-| N1 | correct parametric learners, ATE, default | 5,000; 50,000 | 2, 10 | 1,000 | the shipped decision | upper bound ≤ 0.05 | 0 |
+| N1 | correct parametric learners, ATE, default | 5,000; 50,000 | 2, 5, 10 | 1,000 | the shipped decision | upper bound ≤ 0.05 | 0 |
 | P1 | kNN with `4√n` neighbours, ATE, default | 5,000; 50,000 | 2 | 400; 200 | the shipped decision, `δ = 0.75` | lower bound ≥ 0.80 | 1.00 |
-| D1 | the fits of L1, default, not gated | | | | `Σ̂` from the evaluation fold; the third-order term dropped; the plus sign; no support checks on a level held by 2% of rows; the law under "What no check can see" with `M` = 30, read against both SEs | reported | |
+| P3 | ridge learners, ATE, default: penalty 0.05 at 5,000 and 0.02 at 20,000 | 5,000; 20,000 | 5 | 400; 200 | the shipped decision, `δ = 0.75` | lower bound ≥ 0.80 | 1.00 |
+| D1 | the fits of L1, default, not gated | | | | `Σ̂` from the evaluation fold; the third-order term dropped; the plus sign; no support checks on a level held by 2% of rows | reported | |
 | P2 | ridge learners, normal outcome with 14% treated, and gamma outcome (shape 4), ATE, default | 5,000 | 2 | 400 each | share of draws above the threshold that step 5 blocks | upper bound ≤ 0.15 | at most 0.03 |
+| D3 | the law under "What no check can see", arm mean, default: `M` = 30 at the boundary; `M` = 45 with `CS` = 0.22 population SEs; not gated | 5,000 | 2 | 8,000 each | the shipped decision, and with the null read against both SEs | reported | 0.20; 0.16 by both SEs |
 | D2 | the fits of P1, and P1 at `K = 5, 10`, not gated | 5,000 | 2, 5, 10 | 400 | power, TMLE bias/SE and coverage, for the docs | reported | |
 
 Bounds are one-sided 99% Clopper-Pearson. The scope expected the correct test to reject at `α/2` on the
-boundary. Under 2.4 the combined rule is far below that, so a combined rate alone would say little: **the fold-tail gates L1 to L4 are the
+boundary. Under 2.4 the combined rule is far below that, so a combined rate alone would say little: **the fold-tail gates L1 to L4 and L9 are the
 real test of the per-fold limit** on ordinary laws, since the union bound rests on it. L5 to L8 are the declared exceptions: their fold tails are above nominal at finite `n`, so they gate the claim that ships, and their page and the docs give the fold tails.
-L6 sits just inside the count, so it cannot show that the count is there. L7 and L8 can: M2 and M3 require the same fits to reject above 0.05 once the check is off. Their ceiling is 1.5 times nominal, the ratio
+L6 sits just inside the count, so it cannot show that the count is there. L7 and L8 can: M2 requires the same fits to reject above 0.05 once the unseen events are dropped, M3 once step 5 is off. Their ceiling is 1.5 times nominal, the ratio
 `inverse-weight-calibration` used for its redraw reference. Read on one fold per fit, so draws are independent. The tails run below nominal, so
 these cells would also pass a rule that forgot the split over `K`; W10 catches that, and the docs do not cite the study for it.
 
 **Sizing.** Allowed rejections and pass probabilities: L1, L3, L4 122 of 8,000 (0.986 at a true rate of exactly nominal, above 0.9999 at 0.009); L2 17 of 8,000
-(0.990 at 0.0012, above 0.9999 at 0.0006) and 42 of 16,000 (above 0.9999 at 0.0012); L5 to L8, M2 and M3 far inside their gates. At
+(0.990 at 0.0012, above 0.9999 at 0.0006) and 42 of 16,000 (above 0.9999 at 0.0012); L9 at five folds, 0.0075 against at most 0.003, above 0.9999; L5 to L8, M2 and M3 far inside their gates; P2, each of its two laws gated alone, 0.03 against 0.15 at 400 draws, above 0.9999. At
 `n = 50,000` the tail should move toward nominal, so the design test sizes every cell on a pilot of its own law (2,000 draws; seeds apart) and must give a joint pass probability of at least 0.90 before the declaration; at the current pilot rates the product is above 0.97. If a pilot reads
 nearer the ceiling, `R` goes up, not the ceiling. If the pilot fold tail of L5 or L6 is above 0.05, or its combined rate above 0.01, the support rule goes back to review before any declaration.
 
-**Red cells.** A red L1 to L8, C1 to C4 or N1 means the shipped level claim is false: stop, diagnose, no registration. A red M1 means the boundary law is not at the boundary, and a red M2 or M3 that its cell no longer tests the check. A red P1 withdraws the power sentence in the docs. A red P2 sends step 5's limit back to review. No cell may be reclassified as reporting.
+**Red cells.** A red L1 to L9, C1 to C4 or N1 means the shipped level claim is false: stop, diagnose, no registration. A red M1 means the boundary law is not at the boundary, and a red M2 or M3 that its cell no longer tests the check. A red P1 or P3 withdraws its power sentence in the docs. A red P2 sends step 5's limit back to review. No cell may be reclassified as reporting.
 
 **Comparator.** None. No maintained implementation of LMR's test was found; the paper's simulation code is not a package. This blocks
 nothing (`docs/architecture-invariants.md`, "Theory and comparators").
 
 **Budget.** From the pilot's timings: boundary fits about 0.3 s at 5,000 and 2 s at 50,000; kNN about 2 s and 35 s. The default dictionary adds 3.5 s a draw at
-50,000 with ten folds. Total about 38 core-hours, one cloud runner for about 9 hours on 4 cores. The brief is written after the smoke.
+50,000 with ten folds. Total about 50 core-hours, one cloud runner for about 13 hours on 4 cores. The brief is written after the smoke.
 
 **Existing studies.** None sits on a changed path: no estimator, SE or label changes.
 
@@ -573,7 +600,7 @@ kind in `KINDS`** and no entry in the plot matrix.
 | page | change |
 | --- | --- |
 | `docs/technical-reference/validation-methods.md` | section "Product-rate test" after "Inverse-weight calibration" (:820): null, statistic, fold rule with its proof, LMR's sign erratum, limits; the row in "Which operations each result family runs" (:1118) |
-| `docs/user-guide/assessment.md` | how to run it, the `delta` table, how many outcome events per arm and fold it needs beyond those the covariates predict, and that with skewed costs the test often says nothing, what a blocked rejection means, the law no check can see with its rates, why to fit with two folds, what each answer means |
+| `docs/user-guide/assessment.md` | how to run it, the `delta` table, how many outcome events per arm and fold it needs beyond those the covariates predict, and that with skewed costs the test often says nothing, what a blocked rejection means, the law no check can see with its rates, the fold advice of 2.4 with the power table by `n`, what each answer means |
 | `docs/user-guide/methods-learners.md` | one pointer beside the other learner tools: users pick and validate learners |
 | `docs/technical-reference/nuisance-learners.md` (:542, :621), `docs/technical-reference/cv-tmle.md` (:38, "cannot establish the product rate") | pointers to the test |
 | `docs/technical-reference/method-evidence/product-rate-test.md`, `validation-grid.md`, `method-evidence/index.md` (toctree), `evidence.md`, `index.md` | the study |
@@ -592,12 +619,12 @@ The abstract of LMR says that no assumption-lean test of this kind can be consis
 4. Implementation review, then the independent review of the finished change.
 5. Study design review, declaration, run, registration, PR.
 
-One PR. No dependency on another open row. X330 (support registry split) does not touch these files.
+One PR. X310's refusal of few folds comes first where it can: the docs page and the study cells follow it, and nothing here needs its code. No other dependency on an open row. X330 (support registry split) does not touch these files.
 
 ## 9. Open questions
 
-1. **Is a test worth shipping whose power needs `n_folds=2`?** Recommended: yes. It is the only tool found that reads the product condition on the
-   user's data, it catches intervals whose coverage is 0.3 to 0.6, and each report states what it could not have seen and which fit it tested.
+1. **Is a test worth shipping that, at five folds, finds a bias of 2 to 3 SE at 5,000 rows and 1.6 at 50,000?** Recommended: yes. It is the only tool found that reads the product condition on the user's data, the intervals it catches
+   cover at 0.6 or less, and each report states what it could not have seen.
 2. **A stronger rule for ten folds under a stated learner-stability condition?** Recommended: not in this row. It needs a limit theorem for
    dependent folds, which the project treats as a hard stop. The roadmap section names it.
 3. **A default `delta`?** Recommended: none. It is a tolerance, and a default would read as a standard.
