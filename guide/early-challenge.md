@@ -1,13 +1,14 @@
 # Early challenge
 
-Trial for five statistical rows (Eric, 2026-12-24). In the first five rows with an independent review of
-the finished change, all nine majors that its check confirmed were found after the code was written.
+Every new statistical plan gets one independent challenge before any library code, and the finished
+change gets one independent review (Eric, 2026-12-25). A trial on five rows came first. The challenge
+found 19 confirmed blockers and majors in their plans. The four rows built since had 4 in the finished
+change, against 9 in the five rows before the trial. It was small and had no control group.
 
 **Which rows.** A row is statistical when it adds or changes an estimator, variance, interval,
-critical value, support rule or decision rule, or needs a new study. The trial takes the first five
-whose first plan review starts after this rule merged. Each logs "early challenge trial, row n of 5"
-in its `row.md` when it joins. `grep -rl "early challenge trial, row" rows archive/closed` gives the count.
-A statistical row outside the trial still gets one independent review of its finished change.
+critical value, support rule or decision rule, or needs a new study. The rule holds for every
+statistical row whose first plan review starts after 2026-12-25 18:50Z. A row whose plan was reviewed
+before that keeps the path its `row.md` names, and still gets the independent review of its finished change.
 
 **The plan** answers four questions in section 2a ([template](step-prompts.md#1-planning)):
 
@@ -38,6 +39,5 @@ A statistical row outside the trial still gets one independent review of its fin
   estimate, standard error, interval, p-value, label or refusal, and to clear a hold. The repeat
   reads only the fix. Any other major is closed by a test that fails without the fix, or by the
   corrected text. A later code change, after the study launched, is a fix in this sense.
-- **Measuring.** The row's log names each major that a check confirmed from the independent review of
-  the finished change. After five rows, the coordinator compares their number with nine and asks Eric
-  whether to keep the challenge.
+- **Record.** The row's log names each major that a check confirmed, and says whether the challenge or
+  the review of the finished change found it.

@@ -1,0 +1,410 @@
+diff --git a/docs/technical-reference/longitudinal-tmle.md b/docs/technical-reference/longitudinal-tmle.md
+index 79a2921e5..1af59632f 100644
+--- a/docs/technical-reference/longitudinal-tmle.md
++++ b/docs/technical-reference/longitudinal-tmle.md
+@@ -296,8 +296,12 @@ residuals, so the second term would move the ceiling toward one in almost every
+ overshoots finds a false root.
+ 
+ The walks clip after every step at every setting. They also refuse a step that takes the loss above that of
+-the initial hazards ([targeting the hazards](#hazard-based-survival-targeting)). Both algorithms apply the
+-check, also under a fixed number.
++the initial hazards by more than 0.1% ([targeting the hazards](#hazard-based-survival-targeting)). Both
++algorithms apply the check, also under a fixed number. A bounded step without a search
++(`step_bound=`, `step_search=False`) is taken whole and has no check.
++
++With a covariate after baseline, the interval of a cross-fitted pass reads the events of every follower, held
++out or not. It is one scalar per node and no learner reads it.
+ 
+ ### Targeting options at each node
+ 
+@@ -1493,7 +1497,7 @@ Both algorithms take the targeting rules of point-treatment TMLE.
+ | --- | --- | --- |
+ | source | Moore and van der Laan (2009), Section 4.1. Benkeser, Carone and Gilbert (2018), Appendix. `survtmle` `method = "hazard"` | Cai and van der Laan (2020), Section 5, Algorithm 2. Rytgaard and van der Laan (2024), Sections 3.3 and 3.4 |
+ | targets | every regimen and cause at one horizon | every regimen, cause and reported horizon together |
+-| one update | a finite-difference Newton step on the target scores along the current clever covariates. This step departs from the source. When the step does not reduce the scores, or takes the walk loss above that of the initial hazards, the fit falls back to the maximum-likelihood fluctuation with $h$ held fixed (Moore and van der Laan 2009, (13)) | a step of length `step_size` along $\Sigma^{-1} s / \lVert s \rVert_\Sigma$, with $s = P_n D^{(1)}$. A step that raises $\lVert s \rVert_\Sigma$, or takes the walk loss above that of the initial hazards, is halved |
++| one update | a finite-difference Newton step on the target scores along the current clever covariates. This step departs from the source. When the step does not reduce the scores, or takes the walk loss more than 0.1% above that of the initial hazards, the fit falls back to the maximum-likelihood fluctuation with $h$ held fixed (Moore and van der Laan 2009, (13)) | a step of length `step_size` along $\Sigma^{-1} s / \lVert s \rVert_\Sigma$, with $s = P_n D^{(1)}$. A step that raises $\lVert s \rVert_\Sigma$, or takes the walk loss above that of the initial hazards, is halved |
+ | after each update | the fit rebuilds $h$ | the fit rebuilds $h$ |
+ | metric | none | $\Sigma = \operatorname{diag}(\max(P_n D_m^2, 10^{-12}))$ at the initial fit, fixed for the whole walk (Rytgaard and van der Laan 2024, Remark 2) |
+ | stop | every relative score at most `tol` or the declared `stopping=` rule met, or `max_iter` outer iterations | every relative score at most `tol` or the declared `stopping=` rule met, 20,000 accepted steps, or a step below $10^{-14}$ |
+diff --git a/docs/technical-reference/point-treatment-tmle.md b/docs/technical-reference/point-treatment-tmle.md
+index c12e563e8..800427d98 100644
+--- a/docs/technical-reference/point-treatment-tmle.md
++++ b/docs/technical-reference/point-treatment-tmle.md
+@@ -920,7 +920,7 @@ reading at [n = 1,000](method-evidence/two-phase-tmle-small.md) and at
+ | `g_bounds=` | the treatment-mechanism truncation. `"auto"` is target-aware | it changes the finite-sample procedure. Report it with the support diagnostics. A fixed bound narrower than the one the fit's studies ran, and than `"auto"` at the fit's sample size, makes the fit experimental: a bound inside the range of the true propensity leaves a first-order remainder that the interval does not include, and the estimate is no longer doubly robust |
+ | `nuisance_bound=` | the lower bound on the fitted outcome-missingness, treatment-missingness and intermediate mechanisms | it changes the finite-sample procedure. Every study ran 0.01. A higher floor on a fit with one of these mechanisms makes the fit experimental: a floor inside the range of the true probability leaves a first-order remainder that the interval does not include |
+ | `q_bounds=` | the outcome scaling | no. A cross-fitted fit of a continuous outcome refuses `q_bounds=None` |
+-| `submodel_alpha=` | the interval that holds the starting predictions of a logistic update on the unit scale. `"auto"` resolves it from the outcomes. See [the outcome floor](#the-outcome-floor) | no at `"auto"`, whose clip of the start vanishes faster than the standard error. A fixed number leaves a bias where a mean lies below it. The linear update ignores this bound |
++| `submodel_alpha=` | the interval that holds the starting predictions of a logistic update on the unit scale. `"auto"` resolves it from the outcomes. See [the outcome floor](#the-outcome-floor) | no at `"auto"`, whose clip of the start shrinks faster than the standard error until it reaches $10^{-12}$ of the range. A fixed number leaves a bias where a mean lies below it. The linear update ignores this bound |
+ | `screen_treatment=`, `min_retain=` | keeps the treatment-mechanism covariates that predict the outcome with the treatment held fixed. See [covariate screening](#covariate-screening) | no. It changes the treatment-mechanism estimator |
+ | `stopping=` | the rule that decides the score equation is solved. `"relative"` is the shipped test | it changes when the targeting stops and how the result judges the residual. See [stopping rules](#stopping-rules-step-bound-and-best-iterate) |
+ | `step_bound=`, `step_search=` | the longest step of one iteration, and whether a line search sets its length | it changes the path of the iteration. The score equation is the same |
+@@ -964,7 +964,10 @@ probability enters.
+ **Why this rate.** A clip at $f$ moves a group's plug-in mean by at most $f$. The first term of the
+ minimum is the group mean over $\sqrt{E}$, about the standard error of a rare mean, and the second
+ covers an outcome that the covariates nearly fix. Dividing by $\log E$ makes the clip small
+-against the standard error as events accumulate. A smaller floor would let a learner that
++against the standard error as events accumulate. Two cases fall outside this argument. The rule reads rows
++and not clusters, so with `id=` it does not cover residuals that cancel within the clusters of an arm. And no
++floor is below $10^{-12}$, so a `q_bounds` more than about $10^{10}$ times a mean can still move that mean without a
++convergence warning. A smaller floor would let a learner that
+ memorizes start at a logit that a few contrary rows drag back over a long way.
+ 
+ **What is clipped.** `"auto"` clips the start of the first update and nothing after it. A later
+diff --git a/src/cleverly/fluctuation/_score.py b/src/cleverly/fluctuation/_score.py
+index 5ec9c6474..47660832d 100644
+--- a/src/cleverly/fluctuation/_score.py
++++ b/src/cleverly/fluctuation/_score.py
+@@ -344,6 +344,11 @@ def separated_rows(x: FloatArray, y: FloatArray, w: FloatArray) -> BoolArray:
+     columns = columns[:, np.any(columns != 0.0, axis=0)]
+     columns = columns / np.max(np.abs(columns), axis=0)
+     columns = columns / np.max(np.abs(columns), axis=1, keepdims=True)
++    # Columns that nearly repeat each other leave no direction a visible move at coefficients of
++    # order one, so the search runs in an orthonormal basis of the same column space.
++    span, sizes, _ = np.linalg.svd(columns, full_matrices=False)
++    columns = span[:, sizes > max(columns.shape) * np.finfo(float).eps * sizes[0]]
++    columns = columns / np.max(np.abs(columns), axis=1, keepdims=True)
+     inside = (outcome > 0.0) & (outcome < 1.0)
+     # A row with an outcome inside the range holds every direction that moves it.
+     basis = _null_space(columns[inside]) if np.any(inside) else np.eye(columns.shape[1])
+diff --git a/src/cleverly/longitudinal/hazard.py b/src/cleverly/longitudinal/hazard.py
+index 170707ee1..71a67befa 100644
+--- a/src/cleverly/longitudinal/hazard.py
++++ b/src/cleverly/longitudinal/hazard.py
+@@ -379,8 +379,11 @@ _NEWTON_ITER = 50
+ #: The logit increment of the forward differences behind a per-horizon Newton step.
+ _DIFFERENCE = 1e-6
+ 
+-#: The relative rise above the loss of its start that a hazard walk reads as rounding.
+-_LOSS_SLACK = 1e-11
++#: The relative rise above the loss of its start that a hazard walk may take.  A root near a
++#: start that was already targeted, as in a later collaborative link, can lie slightly above it,
++#: and a refused step would leave only the slow maximum-likelihood fallback.  A run to a hazard
++#: of one raises the loss many times over.
++_LOSS_SLACK = 1e-3
+ 
+ #: The shortest one-step step before the walk gives up, as in ``solve_one_step``.
+ _MIN_STEP = 1e-14
+@@ -3498,7 +3501,7 @@ def walk_cells(
+ 
+ 
+ def loss_limit(initial: float) -> float:
+-    """The largest loss a hazard walk may reach: the loss of its start, with rounding slack.
++    """The largest loss a hazard walk may reach: the loss of its start, with a small slack.
+ 
+     Parameters
+     ----------
+diff --git a/src/cleverly/longitudinal/hazard_backward.py b/src/cleverly/longitudinal/hazard_backward.py
+index b47b84eb1..9240994aa 100644
+--- a/src/cleverly/longitudinal/hazard_backward.py
++++ b/src/cleverly/longitudinal/hazard_backward.py
+@@ -1252,7 +1252,9 @@ def fold_hazards(
+     """Each outer fold's node hazards on its training rows, and their held-out stitch.
+ 
+     Fold :math:`f`'s hazards are fitted on its training rows and predicted on every row, so its
+-    untargeted backward pass reads no held-out row (Díaz et al. 2023, Section 5.2, Steps 1-4).
++    untargeted backward pass fits on no held-out row (Díaz et al. 2023, Section 5.2, Steps 1-4).
++    Two things read every follower: the interval of the walk, one scalar per node, and the cells
++    held at zero or one.
+     The stitch takes each row from the fold that held it out, which is the out-of-fold fit of
+     :func:`~cleverly.longitudinal.hazard.fit_hazards`.
+ 
+diff --git a/src/cleverly/longitudinal/msm.py b/src/cleverly/longitudinal/msm.py
+index 132f27cb1..29cc4c389 100644
+--- a/src/cleverly/longitudinal/msm.py
++++ b/src/cleverly/longitudinal/msm.py
+@@ -760,7 +760,9 @@ def fit_regimens_msm(
+                     np.concatenate([prepared[k].fitted_on for k in live]),
+                     # One stacked solve, so one interval: the smallest over the live cells.
+                     floor=combined_floor(
+-                        floors, [int(np.sum(prepared[k].fitted_on)) for k in live]
++                        floors,
++                        [int(np.sum(prepared[k].fitted_on)) for k in live],
++                        [prepared[k].initial[prepared[k].fitted_on] for k in live],
+                     ),
+                     max_iter=max_iter,
+                     tol=tol,
+diff --git a/src/cleverly/longitudinal/separable.py b/src/cleverly/longitudinal/separable.py
+index b2fc8f662..b35dd268c 100644
+--- a/src/cleverly/longitudinal/separable.py
++++ b/src/cleverly/longitudinal/separable.py
+@@ -1404,13 +1404,15 @@ def _factor_floor(
+     )
+     floors: list[OutcomeFloor] = []
+     sizes: list[int] = []
++    scored: list[FloatArray] = []
+     for outcome, initial, risk, used in factors:
+         groups = [risk * (observed == level)[:, None] for level in sorted(used)]
+         floors.extend(
+             resolve_hazard_floors(alpha, outcome[:, :, None], initial[:, :, None], groups, horizons)
+         )
+         sizes.extend(int(np.count_nonzero(risk[:, :t])) for t in horizons)
+-    return combined_floor(floors, sizes)
++        scored.extend(initial[:, :t][risk[:, :t] > 0.0] for t in horizons)
++    return combined_floor(floors, sizes, scored)
+ 
+ 
+ def target_separable(
+diff --git a/src/cleverly/utils/bounds.py b/src/cleverly/utils/bounds.py
+index 97331bf23..e5a2fa46a 100644
+--- a/src/cleverly/utils/bounds.py
++++ b/src/cleverly/utils/bounds.py
+@@ -187,7 +187,11 @@ class OutcomeFloor:
+         return replace(self, clip_start=False)
+ 
+ 
+-def combined_floor(floors: Sequence[OutcomeFloor], sizes: Sequence[int]) -> OutcomeFloor:
++def combined_floor(
++    floors: Sequence[OutcomeFloor],
++    sizes: Sequence[int],
++    scored: Sequence[FloatArray] | None = None,
++) -> OutcomeFloor:
+     """One floor for several sets of rows: the widest interval, the fewest events, any warning.
+ 
+     Parameters
+@@ -196,6 +200,9 @@ def combined_floor(floors: Sequence[OutcomeFloor], sizes: Sequence[int]) -> Outc
+         The floor of each set.
+     sizes : sequence of int
+         The rows of each set, which weight the share moved.
++    scored : sequence of ndarray, optional
++        The scored initial predictions of each set, for one solve over all the sets.  The
++        share moved is then the one the common interval moves, not the mean over the sets.
+ 
+     Returns
+     -------
+@@ -203,12 +210,19 @@ def combined_floor(floors: Sequence[OutcomeFloor], sizes: Sequence[int]) -> Outc
+         The floor of one solve over all the sets, or the record of one solve per set.
+     """
+     known = [floor.events for floor in floors if np.isfinite(floor.events)]
++    lower = min(floor.lower for floor in floors)
++    upper = max(floor.upper for floor in floors)
++    shares = (
++        [floor.moved for floor in floors]
++        if scored is None
++        else [float(np.mean((q < lower) | (q > upper))) if q.size else 0.0 for q in scored]
++    )
+     return replace(
+         floors[0],
+-        lower=min(floor.lower for floor in floors),
+-        upper=max(floor.upper for floor in floors),
++        lower=lower,
++        upper=upper,
+         events=min(known) if known else float("nan"),
+-        moved=float(np.average([floor.moved for floor in floors], weights=sizes)),
++        moved=float(np.average(shares, weights=sizes)),
+         few_events=any(floor.few_events for floor in floors),
+     )
+ 
+diff --git a/tests/unit/test_outcome_floor.py b/tests/unit/test_outcome_floor.py
+index 523527f71..a36308b04 100644
+--- a/tests/unit/test_outcome_floor.py
++++ b/tests/unit/test_outcome_floor.py
+@@ -11,7 +11,7 @@ import numpy as np
+ import pytest
+ from scipy.optimize import linprog
+ 
+-from cleverly.fluctuation._score import finite_root
++from cleverly.fluctuation._score import finite_root, separated_rows
+ from cleverly.utils.bounds import (
+     LOGIT_GUARD,
+     OUTCOME_FLOOR_CAP,
+@@ -238,6 +238,19 @@ class TestFiniteRoot:
+             assert finite_root(x, y, w, np.full(n, 0.3)) is expected
+         assert min(seen.values()) > 60
+ 
++    @pytest.mark.parametrize("gap", [1e-3, 1e-6, 1e-8, 1e-10])
++    @pytest.mark.parametrize("repeats", [1, 200])
++    def test_rows_that_nearly_coincide_still_separate(self, gap: float, repeats: int) -> None:
++        x = np.repeat([[1.0, 1.0], [1.0, 1.0 + gap]], repeats, axis=0)
++        w, start = np.ones(len(x)), np.full(len(x), 0.5)
++        mixed = np.tile([0.0, 1.0], repeats)
++        for low in (0.0, 1.0):
++            y = np.repeat([low, 1.0 - low], repeats)
++            assert not finite_root(x, y, w, start)
++            assert np.all(separated_rows(x, y, w))
++        if repeats > 1:
++            assert finite_root(x, mixed, w, start)
++
+     def test_a_column_of_mixed_sign_has_a_root_when_every_outcome_is_zero(self) -> None:
+         x = np.array([[1.0], [-1.0], [2.0]])
+         assert finite_root(x, np.zeros(3), np.ones(3), np.full(3, 0.2))
+diff --git a/tests/unit/test_outcome_floor_groups.py b/tests/unit/test_outcome_floor_groups.py
+index c22b8fff6..1090257a5 100644
+--- a/tests/unit/test_outcome_floor_groups.py
++++ b/tests/unit/test_outcome_floor_groups.py
+@@ -20,11 +20,11 @@ from sklearn.base import BaseEstimator, RegressorMixin
+ 
+ from cleverly.estimators import TMLE, _outcome_floor
+ from cleverly.interventions import Rule, Static, Stochastic
+-from cleverly.longitudinal import LTMLE, DynamicRegimen, sequential
++from cleverly.longitudinal import LTMLE, DynamicRegimen, hazard, sequential
+ from cleverly.longitudinal import msm as longitudinal_msm
+ from cleverly.msm import MSM
+ from cleverly.utils.bounds import OUTCOME_FLOOR_CAP
+-from tests.unit.test_outcome_floor_fits import Known, half
++from tests.unit.test_outcome_floor_fits import Known, KnownClass, half
+ 
+ pytestmark = pytest.mark.filterwarnings("ignore")
+ 
+@@ -328,3 +328,68 @@ def test_the_floor_of_a_hazard_walk_is_the_rate_of_its_rarest_group(case: str) -
+     ]
+     assert expected < 0.9 * OUTCOME_FLOOR_CAP
+     assert min(floors) == pytest.approx(expected, rel=1e-9)
++
++
++@pytest.mark.parametrize("targeting", ["iterative", "one_step"])
++def test_the_hazard_walk_clips_at_the_floor_it_records(
++    targeting: str, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    """A hazard under every floor starts and stays at the recorded one."""
++    starts: list[np.ndarray] = []
++    original = hazard.HazardState.from_hazards.__func__  # type: ignore[attr-defined]
++
++    def spy(cls: Any, *args: Any, **kwargs: Any) -> Any:
++        state = original(cls, *args, **kwargs)
++        starts.append(state.hazards)
++        return state
++
++    monkeypatch.setattr(hazard.HazardState, "from_hazards", classmethod(spy))
++    rare, settings = HAZARD["early horizon"]
++    result = LTMLE(
++        **settings,
++        horizons=[2],
++        survival_model="hazard",
++        targeting=targeting,
++        outcome_learner=KnownClass(lambda x: np.full(len(x), 1e-9)),
++        treatment_learner=half(),
++        n_folds=1,
++        max_iter=1,
++    ).fit(hazard_frame(rare), outcome=["y1", "y2"], treatment="a", baseline=["s", "w"])
++    (floor,) = {
++        row.outcome_floor.lower
++        for row in result.diagnostics.score_equations().rows
++        if row.outcome_floor is not None
++    }
++    assert floor < 0.9 * OUTCOME_FLOOR_CAP
++    assert min(float(start.min()) for start in starts) == pytest.approx(floor, rel=1e-9)
++
++
++def test_a_shared_interval_reports_the_share_it_moves_itself(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    """One solve over the cells of a working model counts against the common pair."""
++    seen: list[tuple[Any, Any, Any]] = []
++    original = longitudinal_msm.combined_floor
++
++    def spy(floors: Any, sizes: Any, scored: Any = None) -> Any:
++        out = original(floors, sizes, scored)
++        seen.append((out, floors, scored))
++        return out
++
++    monkeypatch.setattr(longitudinal_msm, "combined_floor", spy)
++    rng = np.random.default_rng(2)
++    n = 40_000
++    s, w, a = rng.binomial(1, 0.5, n), rng.uniform(size=n), rng.binomial(1, 0.5, n)
++    risk = np.where(a == 1, 0.3, 0.0008)
++    frame = pd.DataFrame({"s": s, "w": w, "a": a, "y": (rng.random(n) < risk).astype(int)})
++    LTMLE(
++        {"always": 1, "never": 0},
++        msm=MSM(design=label_cells, terms=("c00", "c01", "c10", "c11"), design_kind="known"),
++        outcome_learner=KnownClass(lambda x: np.where(x[:, 1] < 0.5, 2e-4, 0.3)),
++        treatment_learner=half(),
++        n_folds=1,
++    ).fit(frame, outcome="y", treatment=["a"], baseline=["s", "w"])
++    (pair, floors, scored) = seen[0]
++    q = np.concatenate(scored)
++    assert pair.moved == pytest.approx(np.mean((q < pair.lower) | (q > pair.upper)))
++    assert pair.moved < np.mean([floor.moved for floor in floors]) - 0.1
+diff --git a/tests/unit/test_outcome_floor_hazard.py b/tests/unit/test_outcome_floor_hazard.py
+index 3bd7a77a8..26a05e070 100644
+--- a/tests/unit/test_outcome_floor_hazard.py
++++ b/tests/unit/test_outcome_floor_hazard.py
+@@ -7,9 +7,10 @@ from typing import Any
+ import numpy as np
+ import pandas as pd
+ import pytest
++from sklearn.linear_model import LogisticRegression
+ from sklearn.tree import DecisionTreeClassifier
+ 
+-from cleverly.longitudinal import LTMLE, LongitudinalData, separable
++from cleverly.longitudinal import LTMLE, LongitudinalData, SurvivalCTMLE, separable
+ from cleverly.longitudinal import hazard as hz
+ from tests.discrete_law_point_survival import survival_law
+ from tests.unit.test_outcome_floor_fits import KnownClass, half
+@@ -86,6 +87,27 @@ class TestTheLikelihoodCheck:
+         monkeypatch.setattr(hz, "loss_limit", lambda initial: np.inf)
+         assert max(risks(tree_fit(-5.0, 1000, 836))) > 0.9
+ 
++    @pytest.mark.parametrize("seed", [2, 12])
++    def test_it_lets_a_later_link_reach_a_root_just_above_its_start(self, seed: int) -> None:
++        """A collaborative link starts at a targeted fit, whose loss a nearby root can exceed."""
++        rng = np.random.default_rng(seed)
++        n = 400
++        w = rng.normal(size=(n, 3))
++        a = rng.binomial(1, expit(w[:, 0] + 0.6 * w[:, 1]))
++        hazard = 0.01 * np.exp(0.8 * w[:, 1] + 0.5 * w[:, 2] + 0.3 * a)
++        first = rng.random(n) < hazard
++        both = first | (rng.random(n) < hazard)
++        frame = pd.DataFrame(w, columns=["W1", "W2", "W3"]).assign(A=a, Y1=first * 1, Y2=both * 1)
++        result = SurvivalCTMLE(
++            {"a1": 1, "a0": 0},
++            reference="a0",
++            outcome_learner=LogisticRegression(),
++            horizons=[2],
++            random_state=0,
++            simultaneous=False,
++        ).fit(frame, outcome=["Y1", "Y2"], treatment="A", baseline=["W1", "W2", "W3"])
++        assert all(fit.hazard.converged for fit in result.fits.values())
++
+ 
+ def test_a_risk_near_one_keeps_its_ceiling() -> None:
+     rng = np.random.default_rng(0)
+diff --git a/tests/unit/test_outcome_floor_routes.py b/tests/unit/test_outcome_floor_routes.py
+index 2b17a8615..fb6fcfbbf 100644
+--- a/tests/unit/test_outcome_floor_routes.py
++++ b/tests/unit/test_outcome_floor_routes.py
+@@ -55,10 +55,21 @@ def missing(frame: pd.DataFrame) -> pd.DataFrame:
+     [
+         (DRTMLE, {"reduced_outcome_learner": LinearRegression(), "n_folds": 3}, False),
+         (DRTMLE, {"reduced_outcome_learner": LinearRegression(), "cross_fit": False}, True),
++        (
++            DRTMLE,
++            {
++                "reduced_outcome_learner": LinearRegression(),
++                "reduced_mechanism_residual_learner": LinearRegression(),
++                "reduced_treatment_learner": LogisticRegression(),
++                "cross_fit": False,
++                "randomized": True,
++            },
++            True,
++        ),
+         (CTMLE, {"strategy": "greedy", "selection_folds": 2}, False),
+         (CTMLE, {"strategy": "derivative"}, False),
+     ],
+-    ids=["drtmle", "drtmle, missing", "greedy", "derivative"],
++    ids=["drtmle", "drtmle, missing", "drtmle, trial with missing", "greedy", "derivative"],
+ )
+ def test_a_continued_call_keeps_the_pair_and_does_not_clip(
+     started: list[OutcomeFloor], cls: Any, settings: dict[str, Any], with_missing: bool
+@@ -77,11 +88,17 @@ def test_a_continued_call_keeps_the_pair_and_does_not_clip(
+     reported = result.fluctuations["mean"].outcome_floor
+     later = [floor for floor in started if not floor.clip_start]
+     assert later, "no call continued from a targeted fit"
+-    pair = (reported.lower, reported.upper)
+-    assert pair in {(floor.lower, floor.upper) for floor in started if floor.clip_start}
+     assert all(0.0 < floor.lower < OUTCOME_FLOOR_CAP for floor in started)
+-    # The pair, its counts and the share it moved are those of the first call.
+-    assert reported.events > 0 and reported.moved is not None
++    # Each continued call holds the pair, the counts and the share moved of the first call of
++    # its own branch, which is the last call before it that clipped a start.
++    first: OutcomeFloor | None = None
++    for floor in started:
++        if floor.clip_start:
++            first = floor
++        else:
++            assert first is not None and floor == first.continued()
++    assert reported.continued() == started[-1].continued()
++    assert reported.events > 0
+ 
+ 
+ def test_the_variance_stack_reads_the_pair_of_the_solver() -> None:

@@ -1,5 +1,8 @@
 # X133 plan: falsification test of the product-rate condition
 
+> **Parked (Eric, 2026-12-25). Do not implement rev 9 as written.** Its power numbers do not carry over to
+> ordinary learners, and six majors are open. See "If the row is reopened" in [progress.md](progress.md).
+
 Rev 9, 2026-12-25
 
 Code anchors are cleverly-tmle `eccc61e2`. Scope: `rows/X133/scope.md`. Pilots: `rows/X133/pilot.py` (statistic, level, power) and `rows/X133/pilot_dictionary.py` (the default

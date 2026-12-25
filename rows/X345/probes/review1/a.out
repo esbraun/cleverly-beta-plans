@@ -1,0 +1,14 @@
+cost experimental
+        quantity    q  estimate  std_error     lower     upper        status
+0            toc  0.1  0.548498   0.428399 -0.291149  1.388145  experimental
+1            toc  0.2  0.135719   0.261963 -0.377718  0.649157     supported
+24  group_effect  1.0  4.734189   0.291027  4.163787  5.304590     supported
+25         autoc  1.0  0.165908   0.157748 -0.143273  0.475088     supported
+26          qini  1.0  0.035708   0.037802 -0.038383  0.109798     supported
+yesno experimental
+        quantity    q  estimate  std_error     lower     upper        status
+0            toc  0.1 -0.009230   0.053945 -0.114960  0.096500  experimental
+1            toc  0.2 -0.030046   0.035328 -0.099287  0.039195     supported
+24  group_effect  1.0  0.402312   0.039824  0.324259  0.480365     supported
+25         autoc  1.0 -0.006629   0.016860 -0.039674  0.026416     supported
+26          qini  1.0  0.001392   0.004970 -0.008349  0.011133     supported

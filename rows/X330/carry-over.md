@@ -1,7 +1,7 @@
 # Carry a branch over the split of the support registry
 
 For a cleverly-tmle branch that edits `src/cleverly/_support_rows.py` and was cut before X330 part A. `SPLIT` is the merge commit
-of part A on main: *not merged yet*. A branch with no edit to that file merges main as usual.
+of part A on main: `1cc77dbac7d8075b1ac4386e1c419ca537dc165c`. A branch with no edit to that file merges main as usual.
 
 1. Merge the commit before the split, and write down what the registry says with your edits:
 

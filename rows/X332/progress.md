@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: code and tests of plan sections 3 and 4 written and reviewed, without the label and the registry edits. A fit without the term already carries `no_fold_covariance`.
-- Branches: cleverly-tmle `claude/project-thread-pzqu72` at `02c6b6d0` (the fixes of the independent review are `dc097133`, the last commit that changes the library).
+- State: code, tests and docs of plan sections 3 and 4 are written and reviewed. The study is declared and sized. The label (plan section 2b, option (a)) is in the library: no fit of the learned rule's value has a support row. The tests and docs that name the old label are being updated.
+- Branches: cleverly-tmle `claude/project-thread-pzqu72`, with main merged at `ecca747f`. The study runs at `98b6dd88`.
 - Open PRs: none. The cleverly-tmle PR opens when the study has passed.
-- Running jobs: the sizing pilot ([brief](pilot-brief.md)), four cloud runners running since 2026-12-25 12:00 UTC, at `db494c32`. Scratch: named in the brief.
-- Open decisions: the label (plan section 2b), asked of the owner on 2026-12-25.
-- Next step: when the pilot is in, collect the parts, run `python -m tests.studies.learned_rule_fold_covariance_pilot --parts DIR --summarize`, commit the CSV, size `CELL_REPLICATES` with `chance_to_pass` (all gated cells together at .90 or more) and empty `DECLARATION_PENDING`. Label and registry edits (2b), and the docs and notebooks that name the label, after the owner's answer.
+- Running jobs: the declared run waits for six cloud runners ([brief](study-brief.md)). Scratch: named in the brief.
+- Open decisions: none.
+- Next step: finish the label's tests and docs, rerun `treatment-rules.ipynb` and `conditional-effects.ipynb`, and when all six shards are in, merge them as the brief's last section says, read the gates by the study module's docstring, and register the study.
 - Committed studies: `tests/diagnostics/x332_fold_covariance/` refits their draws with the new term. Each has a row in `recorded-before.md`, except `few_cluster_point_estimands`, which already waits on a rerun. No study reruns. Two SE-ratio cells of `learned_rule_ovb_limits` (`S5_z1_*`) are forecast just past their ceiling, on the side of longer limits; the row says why that is no reason to rerun.
 
 Notes on the code:
@@ -35,3 +35,5 @@ One dated entry per step, newest last.
 - 2026-12-25: the docs of the term, `chance_to_pass`, and the recorded-before rows of the committed learned-rule studies.
 - 2026-12-25: the [independent review](independent-review.md)'s one blocker (B2 with M2) and its smaller findings are fixed at `dc097133` with the [check](independent-review-check.md)'s patch, read and tested again here: 112 tests of the change and 2,952 of its neighbours pass, and mypy passes. No repeat is due.
 - 2026-12-25: the pilot runs at `db494c32`, before those fixes. They change only a fit with a pair that cannot be fitted, so read the pilot's `failed` column: a cell with failed draws needs them again.
+- 2026-12-25: the pilot read cleanly and the study is sized. The weakest cells are the contrast with treating everyone under a constant effect (SE ratio .951, floor .93), fold-specific targeting (coverage .932) and the EP learner (.937 on 1,500 draws). A rehearsal of the split and the merge found a manifest key that would have stopped the declared run at its end. It is fixed and has a test.
+- 2026-12-25: the label of option (a) is in the library: the rows of family `P11` left the registry, their studies are exempt with a reason, and every such fit reads `experimental` with one reason.

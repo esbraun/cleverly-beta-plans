@@ -183,10 +183,12 @@ The findings are closed in `e9d5a494`, except the last. A second review read the
 | 2 | closed in part by the law, in part by the text. The effect of W is 2.0 and the bounds are 24 either way. Leaving the piece out moves the SE by 24% in `dense_jkn`, 13% in the risk difference and 10% to 15% in `proj_fill`, `msm_boot` (V) and `ltmle_jkn`. The other thin estimates move by 3% to 6%, which no gate sees. The docstring says so |
 | 3 | closed. `unmatched` carries the clustered fit's own record, and its joint test rejects .064 (.013) |
 | 4 | closed, with new numbers. The second review's simulation (520,000 draws) and its 871 library fits put the coverage near .939 to .941 and the bias at .11 SD. The docstring says .939 to .941, and the plan gives the sizing rule for this row. No band moved |
-| 5 | open until the sizing pilot, whose counts it needs |
+| 5 | closed in `89fd4bbc`. The design test computes the predicted misses of all 11 estimates, their SE ratios and the joint test from the pilot. They sum to .079 at the declared sizes, .109 with 160,000 fits in both larger cells, and above .25 with 60,000 |
 | 6, 7 | closed |
 
 At 60,000 fits the risk difference passes its band with probability .925 at .939, .975 at .9395, .993 at .940 and 1.000 at .941. The pilot decides its size.
+
+**Pilot** (20,000 fits a cell, `study/pilot-20000.txt`). Every gate passed and every control failed as it should, except the risk difference: .9389 (.9344 to .9432) against a band that starts at .935. That is the low end of what this page predicted, with the SE ratio at 1.012 and first-order coverage at .9379, so the correction is not the cause. The plan's rule gives it more fits. 160,000 leave the sum of misses at .109, above the plan's .10, so it keeps 240,000. `ltmle_jkn` V covered .9460 and keeps 160,000. No band, law or seed moved.
 
 **Second review, shipped rule under the final laws.** Coverage of the thin estimates is .939 to .958, all within 1.3 standard errors of .95. The joint test rejects .052 (80 of 1,550). No fit is withheld. The smallest degrees of freedom are 2.22, against a limit of 2. The largest width is 1.0026 against 1.005. It did not check `jack_msm` and `refit_msm`, the primary phase or sharding.
 

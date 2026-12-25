@@ -2,14 +2,21 @@
 
 ## Current state
 
-- State: implementation phase. S1 and S2 are declared and passed their [design review](design-review.md) and
-  [repeat](design-review-2.md): queue as is. Neither has run. The finished change needs one independent review before its PR merges.
-- Branches: `claude/project-thread-2mor0p` in cleverly-tmle at `2a4b6a21`. Only the runner pushes to it until the runs are in.
+- State: implementation phase. S1 and S2 ran once each and passed every gate, with no failed fit. The finished change needs one
+  independent review before its PR merges.
+- Branches: `claude/project-thread-2mor0p` in cleverly-tmle at `56041a75`, with the declarations and both committed records.
 - Open PRs: none.
-- Running jobs: none yet. One runner runs both studies from the [runner brief](runner-brief.md) (about 4.5 CPU-hours, Python, cloud).
+- Running jobs: none.
 - Open decisions: none.
-- Next step: read both gates by the plan's narrowing rule, which does not move. The registry edits wait for X330 parts A and B in
-  cleverly-tmle main ([plan](plan.md), section 8).
+- Next step: X330 part A is in main (`1cc77dba`). When part B (PR 1323) is in too, merge main and make the registry changes, tests,
+  registration and docs ([plan](plan.md), section 8, step 3).
+
+## Study results
+
+| study | commit | result | reading by the plan's rule |
+| --- | --- | --- | --- |
+| S1 `band-t-reference-stochastic` | `ecb21b2d` | all green; `t` band 0.945 (99% interval 0.937 to 0.953), normal 0.939, pointwise 0.667 | `G08.in_sample` keeps the `band` kind for static and stochastic plans, and cites S1 |
+| S2 `in-sample-design-width-clusters` | `56041a75` | all green; `j68_wide` read narrow as it must (SE ratio 0.787, coverage 0.886) | `studied_clusters` returns 40, so `T12` keeps `StudiedDesign(3, 40, "clusters")` and cites S2 |
 
 ## Log
 
@@ -23,3 +30,4 @@ One dated entry per step, newest last.
 - 2026-12-25: S1 and S2 declared. Plan rev 4 records two departures made before any run: S1's primary has 2,800 replicates, not 1,000,
   and a red pointwise control narrows `G08.in_sample` like a red band.
 - 2026-12-25: design review (0 blocker, 2 should-fix, 4 nit) and repeat (0, 0, 3 nit), all answered.
+- 2026-12-25: S1 and S2 ran on one cloud runner (13 and 35 minutes, no restart). Every gate passed. The declared pairs stand.

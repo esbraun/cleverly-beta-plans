@@ -6,8 +6,32 @@
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: none that block. Question 9.1 is settled by the coordinator, not by Eric (log, 2026-12-25).
-- Next step: the independent review of the plan. Each finding is checked, then confirmed blockers and majors are fixed. No library code before that. Then the implementation phase, plan section 8.
+- Open decisions: none. Eric parked the row on 2026-12-25.
+- Next step: none while parked. See "If the row is reopened".
+
+## If the row is reopened
+
+**Why it is parked.** The level holds, but the test rarely speaks. At 5,000 rows and five folds, through
+the public fit, it rejected none of 184 fits by boosting, forests and main-terms regression whose
+coverage was .54 or lower. The power table in plan 2a.1 comes from heavily penalized ridge fits, whose
+errors are linear, the one shape that the default dictionary sees. Evidence: M5 in
+[the check](independent-plan-review-check.md).
+
+**What could reopen it.** One pilot, before any library code: five folds; the default library, boosting,
+a forest and main-terms regression; 5,000 and 20,000 rows; at least three laws that were not used to
+choose the rules. Build only if the default dictionary rejects at least half of the fits in most cells
+where coverage is .5 or less, and at most 5% where the null holds. Let step 3 of plan 2.5 try smaller
+splines first.
+
+**What the plan must fix before code.** Rev 9 is not ready to implement. The check gives each change:
+
+- B2: read the outcome fit that targeting starts from (`shrunk(alpha)`), and state the conditions in 2.2.
+- B3: print the weaker sentence. A default fit without bias can be rejected.
+- B4: remove the missing treatment from what is covered, and replace cells L4 and C4.
+- M1: place each null at the limit of the standard error that the fit reports.
+- M5: let the spline size back off in step 3 of 2.5.
+- M6: size the gates at nominal, and let a red fold cell stop the study without a claim about the level.
+- B1, M2, M3, M4, M7, M8, m2: text and small study changes.
 
 ## Log
 
@@ -28,3 +52,4 @@ One dated entry per step, newest last.
 - 2026-12-25: seventh review: ready to implement, 2 minors and 2 nits closed in rev 8. Waiting for independent review.
 - 2026-12-25: X310 will refuse ordinary fits with 2 to 4 folds, so rev 9 advises five folds, gives the power there and adds five-fold study cells. Two-fold cells use the fold-targeted construction, which stays allowed.
 - 2026-12-25: question 9.1 (is the power at five folds enough to build it): the project's coordinator chose to build it, as recommended. This is not Eric's decision; Eric can still stop the row before code starts.
+- 2026-12-25: independent challenge checked: no blocker, six majors. Eric parked the row.

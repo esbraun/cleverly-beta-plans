@@ -1,0 +1,32 @@
+## yesno means
+  est {'ate': ('constant_arm_c', 'supp'), 'ey1': ('influence_curv', 'supp'), 'ey0': ('constant_arm_c', 'supp')}
+  fluct mean names ['h0', 'h1'] score [-0. -0.] thr None rooted False
+  failed [('ey0', 'influence curve', 8.261815003041665e-13, 1.399090535330298e-18)]
+## yesno regimes
+  est {'ey_regime[always 1]': ('influence_curv', 'expe'), 'ey_regime[always 0]': ('constant_arm_c', 'expe'), 'ate_regime[always 0 vs always 1]': ('constant_arm_c', 'expe')}
+  fluct regime names ['h_regime0', 'h_regime1'] score [-0. -0.] thr None rooted False
+  failed [('ey_regime[always 0]', 'influence curve', 8.261815003041664e-13, 1.4631994841853897e-18)]
+## yesno strata, arm 0 constant in V=0
+  est {'ate': ('influence_curv', 'expe'), 'ate[V=0]': ('constant_arm_c', 'expe'), 'ate[V=1]': ('influence_curv', 'expe'), 'ey1': ('influence_curv', 'expe'), 'ey1[V=0]': ('influence_curv', 'expe'), 'ey1[V=1]': ('influence_curv', 'expe'), 'ey0': ('influence_curv', 'expe'), 'ey0[V=0]': ('constant_arm_c', 'expe'), 'ey0[V=1]': ('influence_curv', 'expe')}
+  fluct mean names ['h0 | V=0', 'h1 | V=0', 'h0 | V=1', 'h1 | V=1'] score [-0. -0. -0.  0.] thr None rooted False
+  failed [('ey0[V=0]', 'influence curve', 6.841022077968298e-13, 1.948032338891236e-18)]
+## yesno fold targeting
+  est {'ate': ('constant_arm_c', 'expe'), 'ey1': ('influence_curv', 'expe'), 'ey0': ('constant_arm_c', 'expe')}
+  fluct mean names ['h0', 'h1'] score [-0.  0.] thr None rooted False
+  failed [('ey0', 'influence curve', 8.217870180009402e-13, 1.7020074042494736e-18)]
+## cost means
+  est {'ate': ('constant_arm_c', 'expe'), 'ey1': ('influence_curv', 'expe'), 'ey0': ('constant_arm_c', 'expe')}
+  fluct mean names ['h0', 'h1'] score [-0.  0.] thr None rooted False
+  failed [('ey0', 'influence curve', 8.665797902212441e-11, 1.194165783001692e-16)]
+## cost regimes
+  est {'ey_regime[always 1]': ('influence_curv', 'expe'), 'ey_regime[always 0]': ('constant_arm_c', 'expe'), 'ate_regime[always 0 vs always 1]': ('constant_arm_c', 'expe')}
+  fluct regime names ['h_regime0', 'h_regime1'] score [ 0. -0.] thr None rooted False
+  failed [('ey_regime[always 0]', 'influence curve', 8.665797902212441e-11, 1.2465483290996774e-16)]
+## cost strata, arm 0 constant in V=0
+  est {'ate': ('influence_curv', 'expe'), 'ate[V=0]': ('constant_arm_c', 'expe'), 'ate[V=1]': ('influence_curv', 'expe'), 'ey1': ('influence_curv', 'expe'), 'ey1[V=0]': ('influence_curv', 'expe'), 'ey1[V=1]': ('influence_curv', 'expe'), 'ey0': ('influence_curv', 'expe'), 'ey0[V=0]': ('constant_arm_c', 'expe'), 'ey0[V=1]': ('influence_curv', 'expe')}
+  fluct mean names ['h0 | V=0', 'h1 | V=0', 'h0 | V=1', 'h1 | V=1'] score [-0.  0. -0.  0.] thr None rooted False
+  failed [('ey0[V=0]', 'influence curve', 5.370579278950147e-11, 1.2771518010085317e-16)]
+## cost fold targeting
+  est {'ate': ('constant_arm_c', 'expe'), 'ey1': ('influence_curv', 'expe'), 'ey0': ('constant_arm_c', 'expe')}
+  fluct mean names ['h0', 'h1'] score [-0. -0.] thr None rooted False
+  failed [('ey0', 'influence curve', 6.808800688297287e-11, 9.410249450606707e-17)]

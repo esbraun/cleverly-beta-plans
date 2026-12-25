@@ -28,8 +28,8 @@ do (a blocked paper, an R run, a release tag).
    A docs-only row (its status says `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
    plan and the plan review: the scope is the plan. A docs row that adds code or a study takes the
    full path.
-3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean. A row in
-   the early challenge trial also passes the [early challenge](early-challenge.md) before any library code is written.
+3. **Plan review and remediation**, [repeated](#repeating-a-review) until clean. A
+   statistical row also passes the [early challenge](early-challenge.md) before any library code is written.
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
    remediation**, repeated the same way. Reviews happen on the branch, not on a PR.
 5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
@@ -59,7 +59,7 @@ each fix and what the fixes touched, and does not re-review unchanged work. A fi
 theory, the scope, a study or a statistical claim gets that repeat whatever the severity of its
 finding. It runs in a fresh context, never the one that did the remediation.
 
-A row in the [early challenge](early-challenge.md) trial follows the review counts there for its plan and
+A [statistical row](early-challenge.md) follows the review counts there for its plan and
 implementation reviews only. Study design and statistical-claims reviews keep the rule above.
 
 ### Phase threads

@@ -1,0 +1,164 @@
+diff --git a/src/cleverly/longitudinal/collaborative.py b/src/cleverly/longitudinal/collaborative.py
+index d47266e9c..d3c9b52ed 100644
+--- a/src/cleverly/longitudinal/collaborative.py
++++ b/src/cleverly/longitudinal/collaborative.py
+@@ -99,6 +99,7 @@ from .hazard import (
+     HazardState,
+     InitialHazards,
+     ScoredRows,
++    _held_cells,
+     fit_hazards,
+     hazard_floors,
+     hazard_inputs,
+@@ -1482,6 +1483,10 @@ class _Trials:
+             empty=self.whole.empty[:horizon, level],
+             full=self.whole.full[:horizon, level],
+         )
++        self.reference = HazardState(
++            np.ascontiguousarray(initial.logits[:, :horizon, level]),
++            None if initial.full is None else initial.full[:horizon, level],
++        )
+         self.rows = np.flatnonzero(self.inputs.at_risk[:, 0] & (weights != 0.0))
+         self.scored = replace(
+             self.inputs,
+@@ -1582,6 +1587,7 @@ class _Trials:
+                 max_iter=selector.max_iter,
+                 tol=selector.tol,
+                 warn=False,
++                reference=self.reference,
+             )
+         except FallbackNeeded:
+             return None
+@@ -1674,6 +1680,17 @@ class _HazardSelector:
+         if self._begun is None or self._begun[0] != key:
+             weights = self.data.weights * (1.0 if train is None else train.astype(float))
+             inputs = replace(self.base[plan.label], weights=weights)
++            if train is not None:
++                # The cells held at zero or one are those of the branch's own rows too.
++                empty, full, _ = _held_cells(
++                    inputs.at_risk,
++                    inputs.events,
++                    weights,
++                    inputs.observed,
++                    inputs.empty.shape[1],
++                    inputs.node_bounds,
++                )
++                inputs = replace(inputs, empty=empty, full=full)
+             floors = hazard_floors(self.alpha, inputs, self.initial.hazards, (horizon,))
+             inputs = replace(inputs, floor=floors[horizon])
+             start = HazardState.from_hazards(
+@@ -1689,8 +1706,12 @@ class _HazardSelector:
+         start: HazardState,
+         horizon: int,
+         begun: HazardInputs,
++        reference: HazardState,
+     ) -> tuple[HazardState, HazardFit, HazardInputs]:
+-        """Target arm ``plan`` alone at ``horizon`` from ``start``, on the rows of ``begun``."""
++        """Target arm ``plan`` alone at ``horizon`` from ``start``, on the rows of ``begun``.
++
++        ``reference`` is the branch's clipped initial hazards, whose loss limits every step.
++        """
+         inputs = replace(begun, inverse=candidate.inverse)
+         state, record = solve_per_horizon(
+             start,
+@@ -1700,6 +1721,7 @@ class _HazardSelector:
+             max_iter=self.max_iter,
+             tol=self.tol,
+             warn=False,
++            reference=reference,
+         )
+         return state, record, inputs
+ 
+@@ -1743,7 +1765,7 @@ class _HazardSelector:
+     ) -> _Position:
+         candidate = self.mechanisms.candidate(branch, train, terms[0], terms[1])
+         begun, initial = self.begin(plan, horizon, branch, train)
+-        state, record, inputs = self.target(plan, candidate, start, horizon, begun)
++        state, record, inputs = self.target(plan, candidate, start, horizon, begun, initial)
+         loss, penalty, clipped = self.score(plan, candidate, state, horizon, begun.weights, initial)
+         return _Position(move, candidate, state, record, inputs, n_steps, loss, penalty, clipped)
+ 
+diff --git a/src/cleverly/longitudinal/hazard_backward.py b/src/cleverly/longitudinal/hazard_backward.py
+index b47b84eb1..e18861208 100644
+--- a/src/cleverly/longitudinal/hazard_backward.py
++++ b/src/cleverly/longitudinal/hazard_backward.py
+@@ -623,6 +623,7 @@ def node_panel(
+     alpha: float | str,
+     node_bounds: HazardBounds | None,
+     drawn: FloatArray | None = None,
++    train: BoolArray | None = None,
+ ) -> NodePanel:
+     """The node panel of 2.5.4 on the rows entering the node.
+ 
+@@ -665,6 +666,9 @@ def node_panel(
+     drawn : FloatArray or None
+         ``(n,)`` the probability with which a policy draws the observed path through the node
+         (:meth:`~cleverly.longitudinal.regimen.Plan.drawn_probability`), ``None`` without one.
++    train : ndarray of bool or None
++        ``(n,)`` the training rows of a fold's untargeted pass, the only rows whose events set
++        the interval and the held cells.  ``None`` reads every row.
+ 
+     Returns
+     -------
+@@ -696,6 +700,7 @@ def node_panel(
+         inverse[:, 1:] = np.where(alive, h[:, None] * rho, 0.0)
+     weights = np.asarray(data.weights, dtype=float)[index]
+     loss_weight = weights[:, None] * inverse
++    read = loss_weight if train is None else loss_weight * train[index][:, None]
+     observed = np.where(h > 0.0, slots.observed[index], 0)
+     cells = slots.keys[index]
+     panel_bounds = None
+@@ -710,7 +715,7 @@ def node_panel(
+     empty, full, excluded = soft_held_cells(
+         at_risk,
+         events,
+-        loss_weight,
++        read,
+         cells[np.arange(index.size), observed],
+         slots.n_keys,
+         panel_bounds,
+@@ -736,8 +741,9 @@ def node_panel(
+     through = tuple(t - k + 1 for t in reported)
+     remaining = np.divide(inverse, h[:, None], out=np.zeros_like(inverse), where=(h > 0.0)[:, None])
+     share = remaining if drawn is None else remaining * drawn[index][:, None]
+-    floors = hazard_floors(alpha, inputs, hazards, through, drawn=share)
+-    inputs = replace(inputs, floor=walk_floor(floors, inputs, hazards))
++    scored = inputs if train is None else replace(inputs, weights=weights * train[index])
++    floors = hazard_floors(alpha, scored, hazards, through, drawn=share)
++    inputs = replace(inputs, floor=walk_floor(floors, scored, hazards))
+     held_empty, held_full = inputs.held_cells()
+     initial = HazardState.from_hazards(hazards, inputs.bounds, held_empty, held_full, panel_bounds)
+     return NodePanel(k, index, inputs, initial, through, reported)
+@@ -1022,6 +1028,7 @@ def backward_pass(
+     warn: bool = True,
+     node_bounds: HazardBounds | None = None,
+     slots: MTPSlots | None = None,
++    train: BoolArray | None = None,
+ ) -> BackwardFit:
+     """Run one regimen's backward pass: one walk per node, each after the later nodes are final.
+ 
+@@ -1066,6 +1073,8 @@ def backward_pass(
+         The data's bounded nodes.
+     slots : MTPSlots or None
+         The plan's slots at a continuous baseline node.
++    train : ndarray of bool or None
++        ``(n,)`` the training rows of a fold's untargeted pass (:func:`node_panel`).
+ 
+     Returns
+     -------
+@@ -1097,6 +1106,7 @@ def backward_pass(
+             alpha=alpha,
+             node_bounds=node_bounds,
+             drawn=None if drawn is None else drawn[:, k - 1],
++            train=train,
+         )
+         targets = tuple((plan.label, cause, t) for cause in causes for t in panel.reported)
+         state, fit = _walked(
+@@ -1664,6 +1674,7 @@ def _stitched_continuations(
+                 warn=False,
+                 node_bounds=node_bounds,
+                 slots=slots,
++                train=train,
+             )
+     return stitched
+ 
