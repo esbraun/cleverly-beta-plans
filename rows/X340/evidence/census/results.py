@@ -27,6 +27,6 @@ o.append("| study | cell | engine | estimate | draws | clipped | raw 0 | 5% line
 for r in A.itertuples(): o.append(f"| `{r.study}` | `{r.cell[:70]}` | {r.engine} | `{r.estimate}` | {r.draws} | {r.share:.3f} | {r.zero:.2f} | {r.old:.2f} | {r.new:.2f} |")
 c=T[(T.old==0)&(T.new==0)].groupby("study").cell.nunique()
 o.append("\n**The bound clips and neither rule withholds (cells):** "+(", ".join(f"`{k}` {v}" for k,v in c.items()) or "none")+".")
-o.append("\n**No scored row clipped:** "+", ".join(f"`{x}`" for x in none)+".")
+o.append("\n**No scored row clipped, in the cells that ran:** "+", ".join(f"`{x}`" for x in none)+".")
 o.append("\n**Stopped by its time limit, so not every cell has 20 draws:** "+", ".join(f"`{x}`" for x in cut)+".")
 open(sys.argv[1],"w").write("\n".join(o)+"\n"); print(len(A),"rows",len(seen),"studies"); print(A.groupby("study")[["old","new"]].agg(["mean","max"]).round(2).to_string())
