@@ -18,7 +18,11 @@ for f in sorted(glob.glob(os.path.join(sys.argv[1], "*.csv"))):
         for nm in ("value", "none", "all"):
             line(s, d, nm, d[nm + "_err"], d[nm + "_var"], d[nm + "_two_raw"], "two folds out"); line(s, d, nm, d[nm + "_err"], d[nm + "_var"], d.one_raw, "linear")
     elif "raw" in d:
-        for nm in ("value", "none", "all"): line(s, d, nm, d[nm + "_err"], d[nm + "_var"], d.raw, "two folds out" if d.learner[0] == "blip" else "linear")
+        for nm in ("value", "none", "all"):
+            line(s, d, nm, d[nm + "_err"], d[nm + "_var"], d.raw, "two folds out" if d.learner[0] == "blip" or "exact" in d else "linear")
+            if "exact" in d:
+                line(s, d, nm, d[nm + "_err"], d[nm + "_var"], d.exact, "two folds out, outcome model too")
+                if nm != "value": rows[-2] |= dict(contrast_call=d[nm + "_mover"].mean(), contrast_call_curve_correlation=d[nm + "_mover_curve"].mean())
     elif "two" in d:
         for c, h in (("two", "two folds out"), ("one", "linear")): line(s, d, "value", d.err, d["var"], d[c], h)
     elif "vavg" in d:
