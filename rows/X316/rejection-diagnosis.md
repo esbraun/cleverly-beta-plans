@@ -1,12 +1,21 @@
 # X316 historical rejection mismatch
 
-Base shard 3 stopped at `X316 replay: rejected` before head. The leading
-explanation is a change in the inference rule between publication and
-**both** replay pins. This is a replay contract problem unless the saved
-values show otherwise. The message alone establishes neither a damaged
-archive nor a width effect. This static review used source history only.
-It did not establish the failed ID, its numerical values or its actual
-interval branch. Keep the [declaration](width-design.md) stop in force.
+Base shard 3 stopped at `X316 replay: rejected` before head. The replay
+compares decisions under different interval rules. This is a contract
+error. Keep the [declaration](width-design.md) stop in force.
+
+The row thread reported checkpoint `ffb443b058e9`,
+`shard-base-0003/0044.json.gz`. Its estimate −0.05327539737371478 and
+SE 0.027132002123678035 match ID 44 in the original
+`35c27d86c80:tests/canonical/point_survival/property-replicates.csv.gz`.
+The latter records covered 1, rejected 1. Absolute z is 1.96356307,
+so the historical 95% Wald upper endpoint is −0.00009765038. The saved
+base interval [−0.10594175056885223, 0.00024715433080915034] contains
+zero and the truth −0.06651745003361109, consistent with covered 1,
+rejected 0. The endpoint change explains the flag. The source points
+to MOVER, though the checkpoint omits its scale. There is no evidence
+here of archive damage or a width effect. This static diagnosis makes
+no claim about other IDs.
 
 ## Where the flag comes from
 
@@ -50,13 +59,20 @@ Paths below use S for tests/studies and L for src/cleverly.
 
 ## Disposition for review
 
-Preserve the block, archive, logs and original failed declaration. Check
-the saved contrast's interval against zero and truth, and the archived
-estimate and SE against the publication Wald rule. For the latter use
-inclusive truth coverage and strict two-sided normal p < .05, with the
-original arithmetic at boundaries. Compare the same ID to the original
-CSV if a conversion discrepancy is suspected. Any unexplained difference
-remains a stop.
+At base, docs/technical-reference/method-evidence/point-treatment-survival.md:3–10
+explicitly preserves the symmetric Wald record after the interval change.
+The bounded level checks and asymptotic argument for MOVER support that
+published judgment. They do not promise per-ID agreement. The entry in
+tests/canonical/recorded-before.md:3–20,82 names limits and coverage.
+Rejection follows separately from inversion in the code above.
+
+Keep the original failed declaration, block and logs, the evidence page
+note and its ledger entry pinning manifest SHA256
+`c4a1c6844451d392a555d7e677f728b8f4210ddb5b237f27ab909462f14aec16`.
+This single rejection change gives no reason to rerun the owner study.
+A change intended to fix that study or strong evidence its pass is false
+for shipped code would instead require rerun classification and moving
+the entry to reruns-pending.md. Any unexplained difference remains a stop.
 
 For a reviewed revision, require exact reproduction of both historical
 bits from the publication rule for every original ID, alongside the
