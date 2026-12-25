@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: Waiting for G14 capacity and CI. Independent G51 decision concerns finite-size claims only. Keep all unproved estimated levels held. G17 excludes 3160503.
-- Branches: library `codex/x316-risks` @ 8f693ae556ce. Plans review pins in row.md.
+- State: No change to G14 pins or G51 labels. G51 spending stays held. G17 excludes 3160503. Awaiting G14 recovery capacity.
+- Branches: library `codex/x316-risks` @ 6c0303eb869. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: none. Census b assigned subject to preflight. Scratch: x316-width-census-b and VM ~/x316-width under width-census-draft.md.
 - Scratch: operator checkout and private diagnostics retained for recovery. Census ffb443b058e9 and smoke 6719a962452d immutable.
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Use reviewed assignment 8e279133f6bf once preflight clears. Keep G51 held pending the finite-size decision and visit-five audit.
+- Next step: Preserve G14 V at 8f693ae556ce under assignment 8e279133f6bf. Await X329 before shared G51 limits, then repeat claims review.

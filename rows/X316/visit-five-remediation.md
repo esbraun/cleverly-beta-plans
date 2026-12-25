@@ -1,0 +1,54 @@
+# X316 visit-five evidence corrections
+
+2026-12-24. [Review](visit-five-review.md) at plans `d30c68e67b59`. Library
+`6c0303eb869fa732a01a52062e47d7f30f11d98b` on `codex/x316-risks` changes only
+`docs/technical-reference/method-evidence/survival-dr-tmle.md`. The earlier
+theorem correction remains in place. Static source and diff inspection only.
+
+The page separates the 200,000-unit draw from its 16,000-unit standardization
+(archive `3f90bc5:X91-F-study-review.md:105–119`). The arm risks challenge
+targeting. The contrast still checks inference. The paired statistic is the
+absolute value of a cell mean after standardization, with no implication for
+individual draws or coverage differences (`tests/studies/survival_dr_tmle.py:394–411`
+and the nine known rows of `tests/canonical/survival_dr_tmle/paired-difference.csv`).
+The page distinguishes the guards, later interval scales, possible binding
+errors and the user's responsibility for nuisance checks.
+
+## Pending public limits after X329
+
+X329 goes first in `src/cleverly/_support_rows.py`. Once clear, update only
+the limits in `_survival_dr_tmle_rows` (lines 8492–8558 at the library pin).
+Keep the key, qualifiers, attribution, cells and verdicts unchanged. Proposed
+text follows, preserving the existing scope limits and calibration readings.
+
+**Shared.** Law L-S used two normal baseline covariates, one event type, binary
+baseline treatment held over five visits and right censoring. Primary checks
+covered both risks and their difference at visit five only, with ten folds
+and 6,000 draws at each of n = 1,000, 4,000 and 16,000. Reversing the difference
+uses the same evidence. Recorded intervals were symmetric Wald. Rechecking
+range-logit levels preserved passing verdicts. MOVER and skew-t had no new
+primary runs. No weights, clusters or external comparator. You choose and
+validate your learners using the tools in “Choosing and checking learners”
+in the user guide. The label cannot guarantee coverage on your law.
+
+**Estimated.** The observational study estimated every nuisance using logistic
+models correctly specified before bounding. Primary coverage was 0.9415–0.9525.
+The difference calibration check at n = 16,000 gave SE ratio 0.995 and coverage
+0.946 over 3,600 draws. Fits that warned at max_iter stayed in the readings
+(10.7% at 1,000 and 2.8% at 16,000). Fixed bounds can leave first-order error
+even with correct models. No verified bound shows negligible error for these
+fits. With any mechanism estimated, guard=() uses ordinary hazard LTMLE evidence.
+
+**Declared.** The randomized study declared assignment at visit one and
+retention at visits two through five. The hazard model omitted W2. Arm coverage
+was 0.9457–0.9550 and difference coverage 0.9485–0.9560. A binding floor can
+leave persistent drift with a wrong hazard. For a matching fully declared fit,
+guard=() shares this evidence because both guards target the same bounded
+hazard score. Stopping rules differ. Only the corrected fit faced primary checks.
+Hazard LTMLE was a paired reference.
+
+Retain the in-sample gradient-boosting warning as a separate descriptive
+control, without implying theory covers other fits. Recheck the returned
+limits and evidence page together in repeat statistical review. The
+[G51 hold](g51-revision.md) remains. No scope decision, label change,
+study authorization or rerun follows from these corrections.
