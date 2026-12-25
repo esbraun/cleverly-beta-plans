@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Decide which levels the plain omitted-variable limits may claim](scope.md)
-status: Part B, study phase: the pre-declaration pilot runs. Part A is merged (cleverly-tmle PR 1310)
+status: Part B, cleverly-tmle PR 1321 open (branch `claude/project-thread-slk783` @ 0bff01963185), reviews answered; it merges after #1318. Part A is merged (PR 1310)
 owner: thread "Check new omitted-variable limits in a study [X326]"
-next: the pilot's pass probability, the design review and the declaration, from [progress.md](progress.md).
+next: merge PR 1321 when its checks are green, then close the row; state in [progress.md](progress.md).
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: the pilot's pass probability, the design review and the declaration, from 
 - 2026-12-24: Part A merged in cleverly-tmle PR 1310 with the rule of plan rev 7. Part B is free.
 - 2026-12-24: claimed for Part B. The study module is on cleverly-tmle `claude/project-thread-slk783`.
 - 2026-12-25: Independent review of the Part B change (`9d282be4..21e357e4`, two passes) and its check landed ([check](independent-review-b-check.md)). One blocker to fix before the merge: a pipeline step that the column count does not read keeps a wide model licensed (S1). One major, text: limits at a benchmarked strength leave out the benchmark's own error (F1). No study reruns.
+- 2026-12-25: the declared run passed every gate and is registered. The blocker S1 and the major F1 of the independent review are fixed in cleverly-tmle PR 1321 ([remediation-b.md](remediation-b.md)). X341 opened for tree learners.

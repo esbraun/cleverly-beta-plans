@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Part B, step 5 of [brief-part-b.md](brief-part-b.md). `ovb-limit-plain` is declared at cleverly-tmle `d533fa17` and waits for its three runners ([runner-brief.md](runner-brief.md)).
-- Branches: cleverly-tmle `claude/project-thread-slk783` (the declared commit; it must not move during the runs) and `claude/project-thread-slk783-partb` (the registry rows, their tests, the registration and the docs). Plans `claude/x326-run-ckpt` (the runners' checkpoints).
-- Open PRs: none.
-- Running jobs: the eight shards of the declared run, once the runners start.
+- State: Part B, last step of [brief-part-b.md](brief-part-b.md). `ovb-limit-plain` ran once at `d533fa17`; all 100 primary tests and all gated property cells pass. Registered, reviewed and answered ([remediation-b.md](remediation-b.md)).
+- Branches: cleverly-tmle `claude/project-thread-slk783` @ 0bff01963185.
+- Open PRs: cleverly-tmle 1321, stacked on 1318.
+- Running jobs: none but CI.
 - Open decisions: none.
-- Waits for: the runners.
-- Next step: restore the eight shards, `--merge` them at the declared commit, read the gates, fill `_PLAIN_LOWEST` and the `@...@` blanks on the second branch, generate the evidence page, refresh the tutorials, implementation review, independent review, PR.
+- Waits for: the merge of 1318 and green checks.
+- Next step: merge 1321, close the row.
 - Settled while writing the module: the event floors of the binary rows (275 in both) are a function of the primary seeds alone, so they are fixed before the run; shards split every fit's draws evenly, as in `ovb-limit-default-level`, and not by fit, so the runner table of brief-part-b.md is replaced by the one in runner-brief.md; `C5` takes 60,000 draws; the pilot predicts that every gate passes with probability .98.
 - Follow-up: [X328](../X328/scope.md), whether other registry rows need a cap on p^2/n.
 
@@ -41,3 +41,5 @@ One dated entry per step, newest last.
 - 2026-12-25: pilot done, 4,000 draws a fit. It stopped once on a draw whose estimate of nu^2 is negative, where the package reports no bound at all: such a draw is now a counted refusal (3 of the 40,000 draws).
 - 2026-12-25: [design-review-2.md](design-review-2.md): 1 blocker (the declared run would have lost such a draw before the refusal gate), fixed. [design-review-3.md](design-review-3.md): queue as is.
 - 2026-12-25: declared at `d533fa17`; smoke and timing done (105 CPU-hours in all).
+- 2026-12-25: the run is complete and merged. Lowest coverage of a 95% and a 97.5% limit: .9406 and .9702 (continuous, cross-fitted), .9393 and .9691 (binary, cross-fitted), .9484 and .9733 (binary, in sample). At most 4 of 24,000 draws of a fit had no bound.
+- 2026-12-25: four implementation reviews and the independent review answered; PR 1321 opened.
