@@ -24,3 +24,11 @@ A cell near its limit fails, because `s` works against it. So no entry rests on 
 **Entry.** The smallest count from which every later count passes. If the last count read fails, two more are read. An entry never goes below the measured floor or the raises already declared. The record, its verdicts and its measured floors do not change.
 
 **Follow-up.** The affected low counts are rerun on the merged code as their own study run, which may lower an entry again.
+
+## Result (2026-12-25)
+
+65 of the 120 entries below 40 are raised, by 6 clusters at the median and at most 32. 14 of them now read 40. `diag/l3-rerun/raises.csv` has each one with its measured floor, its entry and the largest share of hidden intervals. Stage 2 took eight rounds, because two more counts are read whenever the last one fails.
+
+The rule is strict. On most cells one hidden interval in 100 draws is enough to fail, so a raise shows that a count was not proven to pass, and not that it fails. On the designs with two nodes of three levels the hidden share is still 4% to 5% at 39 clusters, so there the raises are real.
+
+Scripts: `diag/l3-register/probe-x319.py` refits, `next.py` lists the next counts, `raise-l3.py` applies the rule and `rerun-gates.py` writes the gates of the rerun.

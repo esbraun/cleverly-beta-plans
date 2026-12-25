@@ -12,7 +12,7 @@ Reviewed change: cleverly-tmle `48012281...ba354396`. Every finding is judged at
 | B2 | the study's known-mechanism fits read 40 themselves | confirmed as a fact; estimates and intervals are equal | blocker | minor, a sentence and a test | in part: `inference.md` says such a learner is not a declaration | text, with B1 |
 | B3 | equal saturated estimates have unequal intervals and labels | **confirmed**: coverage 0.85, and 0.78 in a simpler design | blocker | **blocker** for the label; the interval itself is older | no | before the merge |
 | M1 | a harmless change of weights reads 40 | confirmed | major | nit | the rule yes, the exact equality no | can wait |
-| M2 | the refusal test uses the wrong limit | confirmed | major | minor, one paragraph and its test | no | with B1 |
+| M2 | the paragraph and its test give the reason of each of the 14 red cells: coverage for eight, lost fits for the others |
 | M3 | the record test replays a sample of the keys | confirmed; I replayed all of them, no difference | major | nit | yes, finding M3 of the S-l2 check | can wait |
 | m1 | the grid overstates the degrees of freedom | confirmed | minor | nit, text | yes, the same sentence in the S-l2 reviews | with B1 |
 
@@ -214,7 +214,7 @@ The tried fix is [fix.patch](evidence-l3-review/fix.patch), against `25364f4d`. 
 | B1 | a coefficient whose deciding clusters number fewer than 0.75 of the fit's effective clusters reads 40. Below 3, X319 (cleverly-tmle #1316) withholds its interval |
 | B2 | a sentence on the page and in its limitations, and a test that the declared probabilities and the same probabilities through learners give equal intervals |
 | B3 | on an end-of-study design a coefficient compares with its entry the effective number of clusters that follow the plans it reads, and shows no interval below 3. On a curve it reads 40 below 0.4 of the fit's |
-| M2 | the paragraph and its test read the limit of the fit, 1% of the draws |
+| M2 | the paragraph and its test give the reason of each of the 14 red cells: coverage for eight, lost fits for the others |
 | m1 | text: the reference of the run, and the shipped one that counts the deciding clusters |
 | M1, M3 | left as they are, as judged above |
 

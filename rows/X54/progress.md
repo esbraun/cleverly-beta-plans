@@ -84,7 +84,7 @@
 - **Registration of S-l3** is its own phase: `register-l3-brief.md`, branch `claude/x54-l3-register`.
   Primary run passed. Implementation and independent reviews closed
   (`implementation-review-l3.md`, `independent-review-l3-check.md`). On the code with X319 (#1316) some low
-  counts no longer pass, so 65 entries are raised by `raise-rule-l3.md`. Those counts get a run of
+  counts are no longer proven to pass, so 65 entries are raised by `raise-rule-l3.md`. Those counts get a run of
   their own (`rerun-l3-low-brief.md`), which lands in its own PR. The registration PR opens after #1319, #1316,
   #1318 and X326's study PR have merged.
 - Next: the two registrations, in order.
