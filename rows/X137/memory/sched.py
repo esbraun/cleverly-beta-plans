@@ -27,7 +27,9 @@ for c in json.load(open(HERE + "/glm/cells-refit.json")):
         spec = f"{OUT}/glm/{c['id']}.case"; json.dump([dict(case, n_jobs=c["jobs"])], open(spec, "w")); args = ["traced", str(c["n"]), raw, "@" + spec]
     else: args = ["rss", raw, json.dumps(case, sort_keys=True), str(c["n"]), str(c["jobs"])]
     jobs.append(dict(name="glm/" + c["id"], out=f"{OUT}/glm/{c['id']}.json", size=c["bytes"], wall=c["cost"], alone=False, raw=raw, cell=c, cmd=[PY, HERE + "/glm/child.py", *args]))
-jobs = [j for j in jobs if not os.path.exists(j["out"])]; jobs.sort(key=lambda j: -j["wall"])
+# SCALE shrinks the reserved bytes, which were read before part A; SKIP_CELLS leaves out cells run elsewhere.
+for j in jobs: j["size"] *= float(os.environ.get("SCALE", 1))
+jobs = [j for j in jobs if not os.path.exists(j["out"]) and j["name"] not in os.environ.get("SKIP_CELLS", "").split(",")]; jobs.sort(key=lambda j: -j["wall"])
 print(len(jobs), "cells", flush=True); os.makedirs(OUT + "/log", exist_ok=True)
 head = subprocess.run(["git", "-C", CODE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 live = []
