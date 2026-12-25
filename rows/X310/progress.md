@@ -94,3 +94,5 @@ One dated entry per step, newest last.
   takes `--round`, and writes `tests/canonical/two_fold/round-1` and `round-2`. After the second look of `tmle:ad`: pack round 2, run `page --round 2`, and update the
   three bullets under the round 2 tables of `cv-tmle.md` by hand (coverage loss, five-fold excess with its bound, SE ratios). 16 tests of the committed packages fail until both rounds are packed.
 - 2026-12-25: round 2 read in full.
+- 2026-12-25: round 2 of `TMLE` packed at `36822f11` (`tests/canonical/two_fold/round-2`): the committed rows give [its reading](readings/round-2.md). The page has the final numbers. Round 1 is
+  packed after briefs 6 and 7 are read; 12 tests of its package fail until then.
