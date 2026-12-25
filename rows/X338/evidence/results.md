@@ -67,3 +67,7 @@ Loading does not separate the intervals that miss from the others: .047 misses o
 
 - the clipped share times the loading, cut at 5%: keeps 98% of the fits in the .21 row, where coverage is .885;
 - the same with each plan's share of the variance at the unclipped weights: still keeps 28% of them, covering .875.
+
+## 6. Registered studies that would meet the rule (`census.py`)
+
+Three registered studies that fit a working model over time under the default bound were replayed on fresh draws: `hazard-msm` (12 draws of each of 4 fits), `blip-projection` (6 draws of each of its 18 scenes) and `projection-thin-cells` of X319 (10 draws of each of its 7 longitudinal cells). None of their 60, 192 and 80 working-model fits clips more than 5%, and none admits a cumulative probability below .01. `few-cluster-longitudinal-msm` (X54 S-l3) was not replayed.
