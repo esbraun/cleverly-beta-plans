@@ -13,6 +13,9 @@
 | `exact.py` | expected corrected variance over the truth |
 | `equal.py` | how far standard errors and widths move |
 | `zero_rows.py` | rounding-level rows |
+| `silent2.py`, `silent3.py`, `one_value.py`, `exact_fit.py` | the silent rule of rev 2 on hard inputs. `exact_fit.py` is the review's candidate |
+| `round2.py` | the solve in an orthonormal basis |
+| `oracle.py` | the model check with the true covariance |
 | `pass.py` | pass probabilities of the coverage gates |
 
 "SE ratio" is the root mean square SE over the SD of the estimate. `d` is the median deciding df. "Today" is main.
@@ -156,3 +159,27 @@ One estimate of `structural-nested-mean`, three row orders inside `GLM.fit`. Bet
 | binary, thin, n = 2,000 | 7 | 284 | .039 | .145 | 32.2 |
 | cross-fitted comparison, n = 1,000 | 7 | 19 | .019 | .052 | 42.4 |
 | cross-fitted comparison, thin | 7 | 732 | .000 | .090 | 12.0 |
+
+## The silent rule of rev 2 (`silent3.py`)
+
+12 rare treated rows of 2,000. The flags match rev 1's rule on 112 of 112 node designs of the `h1` law, 19 of them with a flag. The hard inputs are in the plan, 2.4.
+
+With blip features A1 and a continuous L2, risk about .05 to .1: 700 draws, 554 returned, 86 with a constant rare cell. The rule withheld 86, the same ones. Today's interval covers .839 overall, .012 on the withheld fits and .991 on the shown ones.
+
+## Rounding with an ill-conditioned feature (`round2.py`)
+
+Node-2 features: a binary M, a covariate X, and M x X. The intercept's curve is 0 by algebra on 972 rows.
+
+| X | largest sum over its terms on those rows | smallest on real rows | left nonzero |
+| --- | --- | --- | --- |
+| mean 0, SD 1 | 4.8e-16 | .99 | 0 |
+| mean 60, SD 10 | 7.2e-15 | 4.8e-4 | 0 |
+| mean 2,020, SD 1 | 9.8e-11 | .19 | 0 |
+| mean 2,020, SD 5 | 6.5e-12 | .31 | 0 |
+| mean 100,000, SD 10,000 | 1.6e-14 | 1.7e-3 | 0 |
+
+Degrees of freedom for mean 2,020 and SD 1, four row orders: 117.699 today, 117.8 to 118.7 with a threshold of 1e-12 of the top, 121.0675 with the new solve.
+
+## The binary model check (`oracle.py`)
+
+In sample, seven binary contrasts at n = 1,000 reject .062 over 2,400 fits. With the true covariance in the statistic the size is .055 (standard error .0044) and the bias is at most .01 SD, so the estimates are fine. The check's covariance is too small in some directions: its mean over the true one has eigenvalues from .88 to 1.06.
