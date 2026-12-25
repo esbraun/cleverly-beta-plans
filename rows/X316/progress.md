@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: No change to G14 pins or G51 labels. G51 spending stays held. G17 excludes 3160503. Awaiting G14 recovery capacity.
-- Branches: library `codex/x316-risks` @ 6c0303eb869. Plans review pins in row.md.
+- State: Both historic G51 claims findings resolved on branch. G51 future scope pending. Retain V 8f693ae556ce and original P at 4332c5dfc772 for missing G14 IDs. G17 excludes 3160503.
+- Branches: library `codex/x316-risks` @ 42b6aabcc3b. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: none. Census b assigned subject to preflight. Scratch: x316-width-census-b and VM ~/x316-width under width-census-draft.md.
 - Scratch: operator checkout and private diagnostics retained for recovery. Census ffb443b058e9 and smoke 6719a962452d immutable.
@@ -50,4 +50,4 @@
 
 ## Next
 
-- Next step: Preserve G14 V at 8f693ae556ce under assignment 8e279133f6bf. Await X329 before shared G51 limits, then repeat claims review.
+- Next step: Recheck main, fleet and budget for G14 under frozen 8e279133f6bf assignment. No G51 runs without scope decision.
