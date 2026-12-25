@@ -31,7 +31,7 @@ A working model's slope over the same covariate covers .834 at the first line of
 
 ## Severity: S2
 
-A shown interval covers .76, more rows do not repair it, and under 5% the fit raises no `PositivityWarning`. It is not S1: the estimate is the documented one, and a raised fixed bound carries the label `experimental`, whose text names the remainder. The default bound hardly reaches it on the first law: .925 to .927, near the unclipped .930.
+A shown interval covers .76, more rows do not repair it, and under 5% the fit raises no `PositivityWarning`. It is not S1: the estimate is the documented one, and a raised fixed bound carries the label `experimental`, whose text names the remainder. The default bound hardly reaches it on the first law: .925 to .927, near the unclipped .930, which was measured at a0 = .4.
 
 ## Where to start
 
@@ -45,6 +45,6 @@ Take a history cell with probability $g$ under the plan, a correct cell mean as 
 
 ## Acceptance criteria
 
-- A rule, declared before its study, under which the intervals that a clipped fit shows cover at least .925 on laws with strong dependence on a covariate, and a clipped fit that covers keeps its interval.
+- A rule, declared before its study, under which the intervals that a clipped fit shows cover, on laws with strong dependence on a covariate, no less than the unclipped fit on the same draws by a declared margin, and at least .925 where the unclipped fit does, and a clipped fit that covers keeps its interval.
 - The same rule for means, contrasts and coefficients.
 - Or a documented limit with these numbers, if no rule separates the two.
