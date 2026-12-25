@@ -1,6 +1,6 @@
 # X345 plan: no interval for an estimate that reads an arm whose outcome never varies
 
-Rev 2, 2026-12-25, after the [first plan review](plan-review.md)
+Rev 3, 2026-12-25, after the [first](plan-review.md) and [second](plan-review-2.md) plan reviews
 
 Code is cited at cleverly-tmle `467d1647` (main). `X337:` marks a line on `6d0e6ed6` and `X336:` one on `2ad10a22`, because this row is built on both. `tmle` is `src/cleverly/estimators/tmle.py`. Numbers are in [probes/results.md](probes/results.md).
 
@@ -25,7 +25,7 @@ No paper was read. The plan makes no claim that needs one: section 2 is arithmet
 3. A controlled direct effect reads the rows at its fixed level. Today an arm that is constant only there is missed, for a yes/no outcome too.
 4. The same rule on the routes that build their own estimates: `AdaptiveIPTW`, mediation, the external-control ATMLE, and `assess_score`.
 5. A longitudinal mean whose followers all have one observed outcome at the last node takes `constant_node_plugin` at any value. Today only 0 and 1 on the unit scale count, which are the ends of the range.
-   A regimen that mixes treatment levels at the last node, such as an incremental, stochastic or shifted one, is checked level by level.
+   A regimen that mixes treatment levels at the last node, such as an incremental, stochastic or shifted one, is checked level by level. The rule holds at each reported horizon, for an end-of-study, a repeated and a survival or competing-risk outcome, and for the coefficients of a longitudinal working model that read a constant regimen.
 6. `targeting_curve()` withholds each row that reads an arm with one outcome value, for a yes/no outcome too. Today it covered 0 of 45 with the label `supported`.
 7. The label no longer hides an unsolved equation of an estimate that keeps its interval (section 2.4).
 
@@ -34,12 +34,14 @@ No paper was read. The plan makes no claim that needs one: section 2 is arithmet
 **Out of scope**
 
 - An arm with one or two different values. Its interval is shown; X337 labels it experimental when the predictions sit near an end of the range.
-- Pooled working models where one group of equal outcomes sets a coefficient: [X343](../X343/scope.md) for longitudinal models. F41 records the limit for point models.
+- Pooled working models where a group smaller than a regimen's followers at one level, or than an arm by modifier cell, sets a coefficient: [X343](../X343/scope.md) for longitudinal models. F41 records the limit for point models.
 - Structural nested means: [X327](../X327/plan.md).
 - The parametric g-formula when only one regimen's followers are constant. Its outcome model pools every history, so the followers do not decide its standard error. X343 gets this case.
 - A continuous dose has no levels, so a longitudinal fit of one is checked over the pooled followers only.
 
-**Already withheld or refused, checked on X336 and X337:** `BlipProjection` (`few_deciding_units_plugin` in 32 of 32 draws) and `LTMLE(msm=)` with one constant regimen (the same status inside the range, a refusal at its end; [probes](probes/results.md), section 7).
+- An earlier node of a survival fit at which one level has no event. The status sees it only when the whole carried target is constant, as for a static regimen today.
+
+**Already withheld, checked on X336 and X337:** `BlipProjection` (`few_deciding_units_plugin` in 32 of 32 draws).
 
 **Refused.** Nothing new. X337 refuses a mediation fit whose constant arm is at an end of the range, because its equation has no solution. That refusal applies only with `submodel_alpha="auto"`. With a set alpha, such as .9995, the fit runs and takes the status of this row.
 
@@ -55,7 +57,7 @@ The argument uses neither the range nor the value $c$. It holds for a control ar
 
 ### 2.2 The rule
 
-An estimate takes `constant_arm_cell_plugin` when an arm that it reads shows one outcome value over the scored rows. Values count as one when their spread is at most $8\varepsilon\max|Y|$ over those rows, with $\varepsilon$ the machine precision. That catches 0.1 + 0.2 beside 0.3, which reads `supported` today. A yes/no outcome is unaffected. A row is scored when its weight is positive, its outcome is observed, it lies in the estimate's stratum, and, for a direct effect, its intermediate has the fixed level.
+An estimate takes `constant_arm_cell_plugin` when an arm that it reads shows one outcome value over the scored rows. Values count as one when their spread is at most $8\varepsilon M$, where $\varepsilon$ is the machine precision and $M$ is the largest $|Y|$ over all scored rows of the fit, not of the arm alone. Every caller passes the outcome in its own units, never a longitudinal step mapped to 0 to 1. That catches 0.1 + 0.2 beside 0.3, which reads `supported` today. A yes/no outcome is unaffected. A row is scored when its weight is positive, its outcome is observed, it lies in the estimate's stratum, and, for a direct effect, its intermediate has the fixed level.
 
 An arm is **read** when its residual term has a nonzero weight in the curve:
 
@@ -68,20 +70,41 @@ An arm is **read** when its residual term has a nonzero weight in the curve:
 | an incremental mediation block | every arm with positive weight in its outcome term. The natural block reads none without an intermediate confounder, where its curve is $Y-\hat\psi$, and both arms with one, where the outcome residual carries a ratio that is not 1 (`_mediation_targeting.py:1286-1305`) |
 | ATMLE of the trial effect | both arms, over the trial rows. If the trial's rows vary, the arm varies |
 | `assess_score` | both arms for every row it reports, and the constant cells of X336's rule |
-| `targeting_curve()` | both arms, over the rows the quantity averages: every row for each quantity, and also the top fraction for a gain or TOC at $q$, and the group's rows for a group effect. An arm with no row in that set counts as constant. A difference of two scores is withheld when either side is |
+| `targeting_curve()` | both arms, over each set of rows that the quantity averages, by the table below |
+
+| targeting-curve quantity | sets of rows |
+| --- | --- |
+| ATE, gain at 1, AUTOC, Qini | every row. An arm that is constant in one part of the score only is not seen, as F41 records for a marginal mean |
+| gain at $q$ | the top fraction |
+| TOC at $q$ | the rows above the cut, and the rows below it: it is $(1-q)$ times the difference of the two means |
+| group effect | the group's rows |
+| difference of two scores | the sets of both scores |
+
+A constant arm over every row withholds every quantity. A set holds the tied blocks with a nonzero weight in the quantity, so a block that the cut divides belongs to both sides. An arm with no row in a set counts as constant. One withheld TOC removes the band of that score at every fraction, as the few-rows guard does today.
 
 The indirect effect in the probes reads arm 1 only, and its interval covered .935 with arm 0 constant. A rule that withheld the whole fit would lose it.
 
 The targeting curve's half-samples keep the doubly robust scores fixed and only draw rows. So a half-sample in which an arm happens to be constant is an ordinary draw. Only the full sample decides.
 
-### 2.2a A regimen that mixes levels at the last node
+### 2.2a The last node of a longitudinal fit, level by level
 
-Take the rows of the last node with a positive weight and a nonzero clever covariate, and split them by the treatment received there. The node is flagged when one level holds one outcome value. A static regimen reads one level, so this contains the rule above. The coefficient of a level's residuals is not zero, and their share of the variance is missing, exactly as in 2.1.
+Each reported horizon has a last node, whose target is an observed outcome: the end-of-study outcome, the repeated outcome of that time, or on a survival fit the event of the cause among the rows at risk. Take the rows of that node with a positive weight and a nonzero clever covariate, and split them by the treatment received there. The node is flagged when one level holds one outcome value. A static regimen reads one level, so this contains the rule above. The coefficient of a level's residuals is not zero, and their share of the variance is missing, exactly as in 2.1.
 
-- **A fit in reach of the boundary-node supplement** (`_boundary_reach` returns `None`): an `LTMLE` of a yes/no outcome under a static, dynamic, known stochastic or shifted regimen. Each constant level becomes one `BoundaryCell` with its own rows. The shipped supplement then adds $s_m\,|C_i|$ with $s_m^2=\hat h(1-\hat h)$ at the binomial bound for the $m$ units of that level. Its assumptions are those of the shipped cell: $m$ independent units, all 0 or all 1. It does not use how the regimen chose the rows, and the hazard fits already build their cells per level. A level at which only 0 was seen has an unknown but bounded variance, which is why a supplement is possible here and not for a cost.
-- **Any other fit** (`IPSI`, `SDR`, a cost): `constant_node_plugin`, as `BOUNDARY_NODE_OUT_OF_REACH` says for a constant node today.
+- **A cost, and any fit out of reach of the boundary-node supplement** (`IPSI`, `SDR` and the others in `BOUNDARY_NODE_OUT_OF_REACH`): `constant_node_plugin`.
+- **A coefficient of `LTMLE(msm=)`:** a regimen's followers at one level that hold one value form a constant cell. A coefficient whose projection row is nonzero on that regimen and horizon takes `constant_node_plugin`. This is the rule that `_modifier_cells` applies to a point `msm`. It holds for a cost and a yes/no outcome, and no supplement applies, because the targeting is pooled. A whole regimen at 0 or 1 is refused already, and stays so.
+- **A fit in reach** (`_boundary_reach` returns `None`): an `LTMLE` of a yes/no outcome or event under a static, dynamic, known stochastic or shifted regimen. Each constant level becomes one `BoundaryCell` with its own rows, in place of the pooled cell and never beside it.
 
-The probe of the supplement on a mixed regimen covered in 132 of 132 constant draws, with a mean standard error of .0166 against .0103 without it and a true spread of .0135. No registered study measures it, so an estimate whose supplement comes from a level of a mixed regimen reads `experimental`, and says so. The interval is never narrower than today's.
+**The supplement per level.** The shipped supplement adds $s_m\,|C_i|$ with $s_m^2=\hat h(1-\hat h)$ and $\hat h=1-(\alpha/2)^{1/m}$ for the $m$ units of the cell. A level at which only 0 was seen has an unknown but bounded risk, which is why a supplement is possible here and not for a cost. $\hat h(1-\hat h)$ is the largest variance for a risk up to $\hat h$ only while $\hat h\le 1/2$. Above that it falls again, and with one unit it is .024 while the variance can be .25. So a cell whose bound exceeds 1/2, which is five units or fewer at 95%, gives `constant_node_plugin` in place of the supplement. The rule also covers a static regimen with so few followers at that node.
+
+| units in the level | constant draws | covered without the cell | covered with it |
+| --- | --- | --- | --- |
+| 1, 2, 3 | 114 | 0 | 29 |
+| 6 | 92 | 0 | 92 |
+| 10 | 85 | 0 | 85 |
+| 20 | 94 | 1 | 94 |
+| 30 | 75 | 11 | 75 |
+
+The table is for a known stochastic regimen at n = 300 ([probes](probes/results.md), sections 7 and 8). The supplement is cautious, and it repairs intervals that cover almost never. No registered study measures it for a mixed regimen, so an estimate whose supplement holds a cell of one of several levels reads `experimental` and says so, as does a contrast that reads it. A static regimen in the same fit keeps its label. The hazard fits build cells per level already. This row changes neither their cells nor their labels.
 
 ### 2.3 Alternatives rejected
 
@@ -91,7 +114,8 @@ The probe of the supplement on a mixed regimen covered in 132 of 132 constant dr
 | X337's few-event label alone | the interval is still shown with coverage 0 |
 | drop the yes/no condition and nothing else (the review's second suggestion) | tried: `att` and `atc` stay shown, because on a cost they have no `bounds` and record no reads |
 | withhold by the arm's share of the variance, as X327 does | the share is estimated from the arm that shows no spread. X327 can pool a working variance over the cells; a TMLE does not assume one |
-| withhold a yes/no `LTMLE` when one level of a mixed regimen is constant | the shipped supplement applies level by level, and withholding would remove an interval that it can repair |
+| withhold a yes/no `LTMLE` whenever one level of a mixed regimen is constant | with six units or more the supplement repairs the interval, in 346 of 346 constant draws |
+| hold the variance at 1/4 for a level of five units or fewer | tried by the second review: 32 of 60 with one unit |
 | an interval from a bound on the missed values | F41: no source gives one for a TMLE, and a cost has no bound on the size |
 
 **When the constant is a fact.** Sometimes an arm costs nothing by design. Then its mean is known, and the effect is the other arm's mean minus that constant. The fit still shows the interval of `ey1`, and shifting it by the constant gives the interval of the `ate`. The status text says so, and adds that the constant must be known by design, not read from the data. For `att` the other arm's mean among the treated is a plain sample mean.
@@ -136,18 +160,19 @@ The row is outside the early challenge trial, so there is no separate challenge.
 | 9 | `src/cleverly/estimators/mediation.py:1353`, `:1402` | each block gets the status by the table in 2.2. `smooth_contrast` and `ratio_contrast` carry it to the effects |
 | 10 | `src/cleverly/estimators/atmle_result.py:1165` | the status in place of `WORKING_MODEL_STATUS`, over the trial rows. The replays and derived estimates that build a second estimate from the fit take the same |
 | 11 | X336: `src/cleverly/effect_curves.py:2909-2925` | `constant_arm` and `calibration` drop `_binary`, and `_cells` passes `binary=True`, which means "one value counts as constant". X336's bound for the risk rows already has a scale for an unbounded outcome |
-| 12 | `src/cleverly/longitudinal/sequential.py:5093` | `constant_nodes` also reports the last node of an end-of-study fit by the rule of 2.2a. The step keeps the received level of its rows for this. `constant_target` keeps its meaning, because it decides which node fits no learner and a change there would move estimates |
-| 13 | `longitudinal/baselines.py:671` | the same condition for the IPW and g-computation baselines, which read followers, through one helper beside `constant_nodes` |
+| 12 | `src/cleverly/longitudinal/sequential.py:5093` | `constant_nodes` also reports the last node of the fit's horizon by the rule of 2.2a, for an end-of-study, a repeated and a survival or competing-risk outcome. The step keeps the received level of its rows for this, and the check reads the outcome or event of `data`, not the scaled target. `constant_target` keeps its meaning, because it decides which node fits no learner and a change there would move estimates |
+| 12a | `longitudinal/estimator.py:6946` `_msm_estimates` | the constant cells of 2.2a over `msm_fit.fits`, read against the projection rows of each coefficient |
+| 13 | `longitudinal/baselines.py:657-671` | the same condition for the IPW and g-computation baselines, which read followers, on their survival branch too, through one helper beside `constant_nodes` |
 | 14 | `longitudinal/gformula.py:2606` | flag the last node when all rows of the pooled outcome model hold one value, at any value |
-| 15 | `sequential.py:5128` `boundary_cells`; `longitudinal/estimator.py:6681`; `_support.py` | one cell per constant level of the last node for a yes/no outcome, and a condition, beside `with_floor_condition`, that lowers the label of a fit whose cell covers one of several levels. `boundary_loadings` needs no change: it reads the rows of each cell |
-| 16 | `src/cleverly/targeting_curves.py:1334`, `:198`, `:1591` | `targeting_fit` finds the constant arms of the sample, of each top fraction and of each group from `data`. `_TargetingRows` withholds those rows through a new `WITHHELD` reason, which also removes the band and the p-value. Both entry points (`study.py`, `_curve_assessment.py:988`) end here |
+| 15 | `sequential.py:5128` `boundary_cells`; `longitudinal/estimator.py:6681` | one cell per constant level of the last node for a yes/no outcome or event, in place of the pooled cell. The choice between supplement and status is made before `boundary_loadings`, from the units of each cell. `boundary_loadings` itself does not change. The `experimental` label is set per estimate, as the sparse-arm label is, not through a condition of the whole fit |
+| 16 | `src/cleverly/targeting_curves.py:1334`, `:198`, `:1591` | `targeting_fit` finds the constant arms of each set of rows in 2.2 from `data` and the block weights. `_TargetingRows` withholds those rows through a new `WITHHELD` reason, which also removes the band and the p-value. Both entry points (`study.py`, `_curve_assessment.py:988`) end here |
 | 17 | `src/cleverly/_inference_status.py:2050`, `:1838`, `:1108` | the texts: any outcome, a cost as the example, the advice of 2.3 |
 
 An earlier node of a longitudinal fit is not read for interior constants. There the target is a prediction carried back, and a regression on an intercept makes it constant with no defect (`sequential.py:5255`, docstring).
 
-`BOUNDARY_NODE_OUT_OF_REACH` sends a continuous outcome to the status and not to the binomial supplement, so a cost never reaches it.
+`BOUNDARY_NODE_OUT_OF_REACH` sends a continuous outcome to the status and not to the binomial supplement, so a cost never reaches it. This decides lines 12 and 15.
 
-No new estimator, engine, option or status. The targeting curve gains one reason text, and the longitudinal label one condition.
+No new estimator, engine, option or status. The targeting curve gains one reason text, and a longitudinal estimate one label reason.
 
 ## 4. Tests
 
@@ -156,7 +181,7 @@ New module `tests/unit/test_constant_arm_any_outcome.py`. A helper draws a frame
 | test | asserts | mutation that must fail it |
 | --- | --- | --- |
 | T1 | `att` and `atc`, alone, together and beside `ate`: withheld, and so are `ate` and `ey0`; `ey1` is shown. The estimates and `plugin_std_error` equal those of the fit with the check off. A registered custom target that records no reads is withheld, and `ey_obs` is shown | restore the yes/no condition; restore the guard on `bounds` |
-| T2 | near miss: one row of arm 0 differs by 1e-9 of the range. No estimate takes the status. An arm that holds `.1 + .2` and `.3` does | a tolerance of 1e-8 of the range; an exact comparison |
+| T2 | near miss: one row of arm 0 differs by 1e-9 of the range. No estimate takes the status. An arm that holds `.1 + .2` and `.3` does, a change score of 5.6e-17 beside 0 does, and so does a longitudinal level with two such values near 100 and `q_bounds=(100, 1000)` | a tolerance of 1e-8 of the range; an exact comparison; the arm's own largest value as the scale; read the scaled step |
 | T3 | three arms with arm 2 constant: `att[1]` and `atc[1]` are shown, `att[2]` and `atc[2]` withheld, on a cost and on a yes/no outcome | drop `outcome_arms`, so every code is read |
 | T4 | the constant arm is the treated one | check only the reference |
 | T5 | a direct effect whose arm is constant only at the fixed level is withheld at that level and shown at the other; yes/no and cost. An arm constant only at the other level changes nothing | pass `data.observed`; ignore the level |
@@ -168,14 +193,15 @@ New module `tests/unit/test_constant_arm_any_outcome.py`. A helper draws a frame
 | T11 | mediation, constant inside the range: blocks and effects by 2.2, for natural, interventional and incremental effects. The indirect effect that reads the other arm is shown. The natural block without a confounder is shown, and with one it is withheld. At an end of the range with `submodel_alpha=.9995`, for a cost and a yes/no outcome, the same blocks are withheld | withhold every block; read $a'$ in place of $a$; the natural block always reads none |
 | T12 | ATMLE: constant over the trial rows with varying external rows is withheld; varying trial rows with constant external rows are shown | read all rows |
 | T13 | `assess_score` with a constant arm on a cost: every row withheld. A constant cell of a two-valued score withholds the coefficient that reads it | restore `_binary` |
-| T14 | `LTMLE`, `SDR`, a Riesz regimen fit, and the IPW and g-computation baselines, with learners under which those two show an interval: the regimen with one outcome value and its contrasts are withheld, and the other regimen is shown. The parametric g-formula: withheld when every row holds 5, shown when only one regimen's followers do | restore the 0 and 1 condition; give the g-formula the followers' condition |
-| T14a | mixed regimens with one constant level: `IPSI`, a known stochastic regimen, a dynamic rule and a shifted categorical treatment. A cost, and `IPSI` or `SDR` of a yes/no outcome: withheld. `LTMLE` of a yes/no outcome: the added variance equals the closed form $\sum_i s_m^2C_i^2/n^2$ computed in the test, unclustered and clustered, the label is `experimental` and names the reason, and `boundary_node_parameters` lists the estimate. A static regimen keeps its numbers and label bit for bit. A level that no row with a nonzero clever covariate holds is ignored | read only the pooled rows; use the pooled count for $m$; ignore the clever covariate; drop the condition |
+| T14 | `LTMLE`, `SDR`, a Riesz regimen fit, and the IPW and g-computation baselines, with learners under which those two show an interval: the regimen with one outcome value and its contrasts are withheld, and the other regimen is shown. The same at each time of a repeated cost. `LTMLE(msm=)` with two and with four regimens, "never" constant at 5: each coefficient that reads it is withheld. The parametric g-formula: withheld when every row holds 5, shown when only one regimen's followers do | restore the 0 and 1 condition; end-of-study only; leave the working model to the few-deciding-units check; give the g-formula the followers' condition |
+| T14a | mixed regimens with one constant level: `IPSI`, a known stochastic regimen, a dynamic rule and a shifted categorical treatment. Each for an end-of-study, a repeated and a survival outcome where the fit takes it. A cost, and `IPSI` or `SDR` of a yes/no outcome: withheld. A level that no row with a nonzero clever covariate holds is ignored | read only the pooled rows; ignore the clever covariate; end-of-study only |
+| T14b | the supplement per level, `LTMLE` of a yes/no outcome and of an event. The added variance equals the closed form $\sum_i s_m^2C_i^2/n^2$ computed in the test, unclustered and clustered. Levels of one and five units are withheld, a level of six is supplemented, and a cluster counts as one unit. Two levels constant at the same value give two cells and no pooled one. A static regimen with six followers or more, fitted beside the mixed one, keeps its numbers and label bit for bit. The mixed one and its contrast read `experimental` with the reason, and `boundary_node_parameters` lists them | no floor; count rows in place of clusters; use the pooled count for $m$; add the pooled cell; lower the label of the whole fit; do not lower it |
 | T15 | an earlier node with an intercept-only regression, whose carried target is constant inside the range: no status | read every node |
 | T16 | label, on a real fit whose stored score vector is set, not on a stubbed check, for a cost and a yes/no outcome. An unsolved column of the varying arm reads `experimental`, and the sentence names it with its own ratio. An unsolved column of the constant arm alone leaves `ey1` its row. An unsolved mechanism column always counts. An untouched yes/no fit with a constant arm keeps `ey1` `supported`. With an arm constant in one stratum, the marginal mean still reads its column | the whole-fit skip; no skip; leave out a column for a constant stratum; take the ratio over all rows |
 | T17 | X337's few-event flag ignores the constant arm on a cost, and still fires for the other arm | restore either condition |
 | T18 | `marginal_bounds`, the omitted-variable bound, simulated confounding, `contrast()` and the simultaneous band refuse or withhold with the status, for `att` on a cost. A saved and loaded result keeps it. One parametrized case per consumer | for each consumer, replace the status of the estimate by `influence_curve`: its case must fail |
 | T19 | the pattern limit of line 5 gives the same codes as no limit, on random designs with zero-weight cells | set the limit one too low |
-| T20 | `targeting_curve()` through both entry points, a cost and a yes/no outcome. With a constant arm every row loses its standard error, interval, band and p-value, and says why. With an arm constant in one group only, that group's effect is withheld and the others shown; the same for a top fraction. A difference of two scores is withheld when one side is. The estimates are unchanged. A half-sample with a constant arm stays a draw. The plot draws points with no interval or band | remove the check; check the whole sample only; count a constant half-sample as failed |
+| T20 | `targeting_curve()` through both entry points, a cost and a yes/no outcome. With a constant arm every row loses its standard error, interval, band and p-value, and says why. With an arm constant in one group only, that group's effect is withheld and the others shown. With an arm constant in the top fraction only, the gain and the TOC at that cut are withheld; constant below the cut only, the TOC is and the gain is not. The band goes with a withheld TOC. A tied block that the cut divides counts on both sides. A difference of two scores is withheld when one side is. The estimates are unchanged. A half-sample with a constant arm stays a draw. The plot draws points with no interval or band | remove the check; check the whole sample only; check the top only for a TOC; count a constant half-sample as failed |
 
 X337's `test_an_effect_among_the_treated_beside_a_free_arm_reads_experimental` pins the interval that this row withholds. It becomes a case of T1.
 
@@ -205,10 +231,15 @@ The supplement per level only widens an interval that is shown today, under an `
 | mediation, ATMLE | `mediation_static`, `mediation_incremental` and its slow variant, the `adaptive_tmle` pair | arm, trial rows |
 | `targeting_curve()` | `targeting-curves` | arm, top fraction, group |
 | mixed regimens | the `lmtp`, `longitudinal_mtp`, `mtp`, `stochastic`, `ipsi` and `incremental` families | level at the last node among rows with a nonzero clever covariate |
+| static longitudinal regimens of a cost, end-of-study and repeated | the `lmtp` parity, repeated-outcome and longitudinal families | level at the last node of each horizon |
+| survival and competing risks, mixed regimens, and any regimen with five or fewer units at a last node | the survival, `ipsi` and `boundary_node_ltmle` families | level among rows at risk at each reported horizon |
+| longitudinal working models | `ltmle_msm`, `lmtp_ltmle_msm` | level of each regimen and horizon |
+| baselines and the g-formula | `sequential_baselines`, `parametric_gformula_study` | followers by level; the pooled model |
+| `assess_score` | `score_assessment` | arm, cells of the score |
 | labels | every study that records a label of a fit with a constant arm | rows of 2.4 |
 | refits | studies of the jackknife and replicate refits | arm within each refit |
 
-Each line gives the exact probability of a constant cell or, where the law gives none, a count over the committed seeds: draws withheld, draws widened, labels changed. A study with a count above 0 is read again by its own rule. Nothing reruns unless a gated verdict changes; if one would, the row stops and the plan is revised. The implementation review checks the list.
+Each line gives the exact probability of a constant cell or, where the law gives none, a count over the committed seeds: draws withheld, draws widened, labels changed. A count of widened draws does not show whether a two-sided gate moves, so for such a study the list also gives the gated ratio of the standard error with the added variance, computed from the committed draws or from a refit of the widened draws alone. A study with a count above 0 is read again by its own rule. Nothing reruns unless a gated verdict changes; if one would, the row stops and the plan is revised. The implementation review checks the list.
 
 Budget: under 2 CPU-hours, for the counts. The counts draw data and fit nothing, except where the clever covariate needs the fitted mechanism.
 
@@ -221,7 +252,7 @@ No new estimator, engine, target or option, and no new status, so `KINDS` and th
 | forest and effect plots, `summary()`, `to_frame()` | the estimate is drawn with no interval, as for a yes/no outcome | one cost case in `test_plotting_result_matrix.py` |
 | mediation and ATMLE plots and summaries | the same, new for these results | one draw of each in that module |
 | targeting-curve plot, table and `summary()` | points with no interval or band, and the reason in the table and the note | T20 |
-| longitudinal curves and summaries with a supplement per level | unchanged: they read the supplement as on a static regimen | T14a, one plot |
+| longitudinal curves and summaries with a supplement per level | unchanged: they read the supplement as on a static regimen | T14b, one plot |
 | `contrast()`, `simultaneous_bands()`, omitted-variable and marginal bounds, simulated confounding, E-value | refused or withheld with the status's reason. `marginal.py:597` already checks for every outcome | T18 |
 | missingness tilt | withheld by inheritance: it copies the reported status (`_tilt_targeting.py:756`) | T18 |
 | `truncation_curve()` | withheld at every bound: each bound is estimated by the shared check. Probed | T18 |
