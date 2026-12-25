@@ -31,7 +31,13 @@ def sample(i):
         key = study.phase_jobs("pilot")[0][PANEL, i]
         frame, names = laws.draw("S", 4000 if PANEL == "S4000" else 8000, key.draw_seed)
         truth = laws.truths("S")
-        return frame, names, (truth["EY1"], truth["ATE"]), laws.c1.learners(), key.fold_seed
+        return (
+            frame,
+            names,
+            (truth["EY1"], truth["ATE"]),
+            laws.c1.learners(),
+            key.fold_seed,
+        )
     n = int(PANEL[1:])
     rng = np.random.default_rng(930000 + i)
     w = rng.standard_normal((n, 3))
@@ -60,7 +66,9 @@ def job(i):
 
         def ungated(*args):
             ratio, failure = check(*args)
-            return ratio, None if str(failure).startswith("treatment_ratio") else failure
+            return ratio, None if str(failure).startswith(
+                "treatment_ratio"
+            ) else failure
 
         path._displacement = ungated
     frame, names, truth, (outcome, treatment), seed = sample(i)
@@ -79,7 +87,9 @@ def job(i):
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            result = model.fit(frame, treatment="A", outcome="Y", covariates=names).single()
+            result = model.fit(
+                frame, treatment="A", outcome="Y", covariates=names
+            ).single()
     except cleverly.CleverlyError as error:
         record = getattr(error, "record", None)
         if record is None:
@@ -92,15 +102,54 @@ def job(i):
             "population": str(record.detail.get("population")),
             "group_rows": groups[0]["n"] if groups else None,
         }
-    row = {"i": i}
+    from cleverly.estimators.tmle import reported_mechanism
+
+    fm = result.repeats[0].fluctuations["mean"]
+    rec = fm.reduction
+    g = np.asarray(reported_mechanism(result.repeats[0].nuisance, fm, (0.0, 1.0)))
+    g = g if g.ndim == 1 else g[:, -1]
+    g0 = np.asarray(result.repeats[0].nuisance.propensity.arm(1.0))
+    if not os.path.exists(LIBRARY + "/src/cleverly/fluctuation/_treatment_segment.py"):
+        g, g0 = (
+            np.clip(g, *result.config.g_bounds),
+            np.clip(g0, *result.config.g_bounds),
+        )
+    low = (frame.v.to_numpy() == 0) if "v" in frame else np.ones(len(frame), bool)
+    a1 = frame.A.to_numpy()
+    lo = np.abs(np.log(g / (1 - g)) - np.log(g0 / (1 - g0)))
+    row = {
+        "i": i,
+        "exit": str(rec.exit_reason),
+        "conv": bool(rec.converged),
+        "rounds": int(rec.n_outer),
+        "ratio": float(g[low].mean() / g0[low].mean()),
+        "K": float((a1[low] / g[low]).mean()),
+        "K0": float((a1[low] / g0[low]).mean()),
+        "wall": int((lo > np.log(3) - 1e-6).sum()),
+        "scores": [
+            float(np.abs(np.asarray(x.score)).max())
+            for x in (fm, rec, fm.mechanism)
+            if x is not None
+        ],
+    }
     for name, value in zip(("ey1", "ate"), truth, strict=True):
         item = result[name]
-        row[name] = [float(item.psi), float(item.std_error), *map(float, item.ci), value]
+        row[name] = [
+            float(item.psi),
+            float(item.std_error),
+            *map(float, item.ci),
+            value,
+        ]
     return row
 
 
 if __name__ == "__main__":
-    first, last, out, workers = int(sys.argv[5]), int(sys.argv[6]), sys.argv[7], int(sys.argv[8])
+    first, last, out, workers = (
+        int(sys.argv[5]),
+        int(sys.argv[6]),
+        sys.argv[7],
+        int(sys.argv[8]),
+    )
     with get_context("spawn").Pool(workers) as pool, open(out, "a") as stream:
         for row in pool.imap_unordered(job, range(first, last)):
             stream.write(json.dumps(row) + "\n")

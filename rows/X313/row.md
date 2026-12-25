@@ -4,7 +4,7 @@ priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
 status: S3, implementation phase, on X318's branch until X318 merges; the 0.2.12 exception is closed; owns the held rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Take in the three open reruns of 5.3 as they land; then the PR.
+next: Final tests, a review of the rerun registrations, and the PR. The rerun of few_cluster_point_estimands lands in its own PR.
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: Take in the three open reruns of 5.3 as they land; then the PR.
 - 2026-12-24: X314 (`codex/x314-sparse` @ db64d09b1447) and X313 (`claude/project-thread-751ciw` @ d8cb83cba73) also share tests/tiers.py. First ready lands first within existing dependencies. X314 takes prior merges and preserves each study entry.
 - 2026-12-24: Revision X313 of `sparse-arm-support` is registered at `3bdec25cec2`; every gate passes.
 - 2026-12-24: X315 (`codex/x315-variance` @ 4acf85dd4e6) shares _arm_leverage.py with X313 (`claude/project-thread-751ciw` @ 894c73e2147). First ready lands first. X315 takes earlier merges and checks pooled weights and labels before PR.
+- 2026-12-25: Every rerun of 5.3 but `few_cluster_point_estimands` is registered on the branch (`eabe15c5ecb`).

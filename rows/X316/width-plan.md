@@ -1,5 +1,5 @@
 # X316 — Count the histories fitted by each regression
-Rev 3, 2026-12-24
+Rev 4, 2026-12-24
 
 Supplement to [plan rev 4](plan.md) §§1–5, [scope](scope.md), [nuisance review](nuisance-review.md)
 finding 1 at plans `b0170f47c228` and [Wave A](wave-a-nuisances.md) lines 170–298 at
@@ -124,8 +124,16 @@ ranking. Recompute all four and any other needed pairs. Never relabel 23 as 31 b
   difference. No pilot filtering, reduced walk, suppressed exceptions, substitute fit,
   successful-draw indexing or new seeds. Join to committed positive replicate and loss
   records and verify the target, n, truth, estimate, SE, confidence decision and verdict.
-  Paired base/head witnesses must agree numerically on identical inputs. Investigate
-  rounding against established tolerances. Any substantive discrepancy stops the audit.
+  Apply the [two confidence checks](width-design.md#confidence-checks) to every ID.
+  Reproduce both archived bits exactly under the original identity Wald rule from
+  archived and each side's numbers. Independently check both current flags against
+  each reported interval. Require exact current base/head decisions and paired
+  interval witnesses on identical inputs. Retain all numeric comparisons and
+  tolerances. Explain every transition between rules in a separate ledger. Any
+  unexplained discrepancy stops the audit. Use a separately pinned verifier for
+  all original and resumed blocks with the same capture driver and owner pins.
+  The [recorded-before judgment](rejection-diagnosis.md#disposition-for-review)
+  stands. This width audit does not establish calibration of current intervals.
 * On identical raw logs reproduce the old count from its original declaration, three-decimal
   units and original algorithm as a negative control. It must reproduce both CSV slices.
   Independently derive the corrected empirical designs on **unrounded** units using the
