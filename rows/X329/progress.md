@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: implemented, implementation review done, independent review waiting; plan rev 4.
+- State: implemented and reviewed twice; the caution waits for one independent reading; plan rev 7.
 - Branches: cleverly-tmle `claude/project-thread-eez8b3`.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: what users see on one-sided rules (plan.md, "Open choice").
-- Next step: apply the choice, then the PR from [pr-body.md](pr-body.md).
+- Open decisions: none.
+- Next step: the PR from [pr-body.md](pr-body.md).
 
 ## Log
 

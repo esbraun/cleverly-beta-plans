@@ -1,6 +1,6 @@
 # X329 plan: count the followers of a learned rule as one block
 
-Rev 7, 2026-12-24
+Rev 8, 2026-12-25
 
 Code is cited at cleverly-tmle `946392b3`.
 
@@ -53,14 +53,14 @@ So the old label is a real but partial warning with a false reason. A one-sided 
 **Scope item 2** (does the S5 row still match what it licenses): yes. After the fix all 8,000 estimates read `supported`, which is the population the registered numbers were computed on.
 **Scope item 3** (count and gate the share instead of stopping): not needed. `check_support` did its job: it caught a wrong label. It stays unchanged.
 
-**Open choice (Eric).** What a user sees on these fits: (a) `supported`, with a caution on the estimate that states the true reason, on the draws the old label marked; (b) `experimental` kept, with the true reason, so the study counts and gates its share of such draws; (c) `supported`, and the fact in the docs only (the branch today). Recommended: (a). The method's coverage is validated on average over samples, these draws included, which is what the status certifies, and the reader still learns that this sample is one where the value tends to be off. Section 3 changes with the choice.
+**Decided (Eric, 2026-12-24, card): (a).** The choice was: What a user sees on these fits: (a) `supported`, with a caution on the estimate that states the true reason, on the draws the old label marked; (b) `experimental` kept, with the true reason, so the study counts and gates its share of such draws; (c) `supported`, and the fact in the docs only (the branch today). Recommended: (a). The method's coverage is validated on average over samples, these draws included, which is what the status certifies, and the reader still learns that this sample is one where the value tends to be off. Section 3 changes with the choice.
 
-**Draft of (a) on the branch.** Two conditions on a learned rule's value, on a cross-fitted fit. Neither sets the label. They read the weighted share of rows that the rule gives another treatment than its most common one, in the value's stratum: the warning `one_sided_rule` where it is above 0 and at most 5%, the note `one_treatment_rule` where it is 0. With repeated splits any draw at or under 5% counts.
+**What (a) does.** Two conditions on a learned rule's value, on a cross-fitted fit. Neither sets the label. They read the weighted share of rows that the rule gives another treatment than its most common one, in the value's stratum: the warning `one_sided_rule` where it is above 0 and at most 5%, the note `one_treatment_rule` where it is 0. With repeated splits any draw at or under 5% counts.
 
 | S5 at z = 1, the two studies | draws | covered |
 | --- | --- | --- |
 | no one treated | 47 | 0.70 (0.51 to 0.86) |
-| above 0, at most 5% | 647 | 0.867 (0.829 to 0.899) |
+| above 0, at most 5% | 654 | 0.867 (0.829 to 0.899) |
 | 5% to 10%, limit study only | 171 | 0.930 |
 | over 10%, limit study only | 3,723 | 0.957 |
 
