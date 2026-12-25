@@ -1,8 +1,8 @@
 # X54 progress
 
-## Current state (2026-12-25, thread "Redesign X54 S-l2 and S-l3 studies")
+## Current state (2026-12-25, thread "Register X54 S-l3 minimum cluster counts")
 
-- Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). Open: S-l2 and S-l3.
+- Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). S-l2 (#1318) and S-l3 (#1324) merged too. Open: the rerun of S-l3's low counts.
 - Plan rev 7.3: sequential looks (5.8), budgets S-l2 1,770 and S-l3 3,200 CPU-h, and the step-6
   declarations in 5.9 (estimated mechanism learners, continuous designs on the estimated
   configuration and in S-l3, unfollowed regimens, declared pairs, unreadable cells, pilot
@@ -81,13 +81,14 @@
   of their key; 93 pass at a neighbouring look; 6 need a later look than their fit reached, and pass
   there (`bias_open.py`). No floor moves. With the normal-errors variance instead, one cell turns from pass to fail (cross-fitted
   `k3_l2_none_end` `msm_logit` at 6), below that key's floor of 10.
-- **Registration of S-l3** is its own phase: `register-l3-brief.md`, branch `claude/x54-l3-register`.
-  Primary run passed. Implementation and independent reviews closed
-  (`implementation-review-l3.md`, `independent-review-l3-check.md`). On the code with X319 (#1316) some low
-  counts are no longer proven to pass, so 65 entries are raised by `raise-rule-l3.md`. Those counts get a run of
-  their own (`rerun-l3-low-brief.md`), which lands in its own PR. The registration PR opens after #1319, #1316,
-  #1318 and X326's study PR have merged.
-- Next: the fixes of S-l3's independent review, then its PR.
+- **S-l3 is registered and merged** (12-25, cleverly-tmle #1324, `8d4b2260`). Part (l) left the roadmap; X54
+  keeps part (h). Reviews closed (`implementation-review-l3.md`, `independent-review-l3-check.md`). 65 entries are
+  raised by `raise-rule-l3.md`, because the run predates X319 (#1316).
+- **Rerun of S-l3's low counts** is running: `rerun-l3-low-brief.md` at `54a175bc1513`, branches
+  `claude/x54-l3-rerun-W0` to `-W7`.
+- Next: register that rerun in its own cleverly-tmle PR. It merges the new cells into the record and
+  recomputes the entries by the study's own pass rule. It removes `MODEL_ENTRY_RAISES`, the study's row in
+  `tests/canonical/reruns-pending.md`, row 7 of the roadmap's fixes and every "Rerun pending" note.
 - **S-l2 is registered and merged** (cleverly-tmle #1318, `4bf8bdd7`): study
   `few-cluster-longitudinal-designs`, 448 floors in `src/cleverly/_longitudinal_floors.py`, primary at
   coverage 0.943 on 8,000 draws. Two implementation reviews and the independent review with its repeat
