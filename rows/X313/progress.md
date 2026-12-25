@@ -2,7 +2,7 @@
 
 ## Current state
 
-**State.** Implementation phase. The rule of plan section 2 is written, tested and documented. **`clustered-arm-reference` (plan 5.1) finished on 2026-12-24 as declared, so the rule ships.**
+**State.** The implementation is merged into cleverly-tmle main (PR #1317, `9d282be41fe`). Only the rerun of `few_cluster_point_estimands` is open. The rule of plan section 2 is written, tested and documented. **`clustered-arm-reference` (plan 5.1) finished on 2026-12-24 as declared, so the rule ships.**
 
 **Its result** (cleverly-tmle 1f9daa0e, merged into the row's branch at 837c7446). Every gate and control reads as declared but one, the red declared before the run: `below` on the `site24` ATT covers 0.9363 with a lower end of 0.9325 against 0.935.
 It meets the declared diagnosis: at counts under 1.3 the ATT covers 0.911, at [1.3, 2) 0.967 with a lower end of 0.963, and the ATE and both arm means pass. SE ratios of the shipped rule are 0.974 to 1.032 on the three by-cluster laws, where the
@@ -10,7 +10,7 @@ former rule read 1.12 to 1.19.
 
 **Branches.** cleverly-tmle `claude/project-thread-751ciw`, with main taken in after #1300 and #1301.
 
-**Open PRs.** None in cleverly-tmle. It opens when the Python studies have passed.
+**Open PRs.** None in cleverly-tmle. The rerun of `few_cluster_point_estimands` opens the last one.
 
 **Running jobs.** `few_cluster_point_estimands` on Google Cloud, until about January 2.
 
@@ -76,4 +76,8 @@ A third fresh review at `7d484b44515` found no blocker; its ten findings (disclo
 
 **Main** was merged at `fe88d62e352` (eccc61e254d).
 
-**Next step.** All reruns of 5.3 but `few_cluster_point_estimands` are in; that one has its own later PR. Final tests, the docs pass, a fresh review of the rerun registrations, and the PR.
+**Final review and tests.** A fresh review of the rerun registrations found no blocker; its 5 majors and 12 minors, all in text, are fixed. The [repeat of the independent review](independent-review-2-check.md) found nothing that blocks, and its optional patch is taken whole at `21a9e1e6db0` (a contrast whose mean slope cancels keeps its fold slopes, a gradient that is not finite is refused). The `full` profile passed on that head.
+
+Lesson: a rerun can invalidate a study's clause-binding witnesses, its pinned readings in another study's design test, a tutorial's stored outputs and its memory allowance. None of these is in the study's own tests. Before the PR, run the witnesses of every rerun study (`tests/canonical/property_differential.py -k "binding_witness and <slug>"`), and execute the notebooks that fit the changed route.
+
+**Next step.** Register `few_cluster_point_estimands` when its run ends, about January 2, 2027 ([hold.md](rerun-fcpe/hold.md)), in its own PR: drop its entry in `reruns-pending.md` and the `X313-few-cluster-width` keys that clear, and add the slug's readings to the page. Then close the row.

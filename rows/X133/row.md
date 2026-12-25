@@ -19,3 +19,4 @@ feature: 19d | 5 | then X132 inverse-weight calibration and tested balance, then
 - 2026-12-25: sixth review: 0 blockers, 2 majors (the final check blocked real rejections; a law no check can see), 2 minors, 1 nit, all adopted in rev 7.
 - 2026-12-25: seventh review: implement, 0 blockers, 0 majors; 2 minors and 2 nits adopted in rev 8. Waiting for independent review.
 - 2026-12-25: rev 9: X310's refusal of few folds moves the fold advice and the study to five folds.
+- 2026-12-25: Independent challenge of plan rev 9 and its check landed ([check](independent-plan-review-check.md)). No blocker, six majors. The level holds, but with five folds and ordinary learners the test almost never rejects, down to coverage 0. The check recommends to park the row. Owner's decision needed before any code.
