@@ -1,8 +1,8 @@
 ---
 priority: S2
 title: [Decide whether registry rows need a cap on covariates squared over n](scope.md)
-status: plan approved (rev 5), and X326 Part B has merged (cleverly-tmle PR 1321)
-owner: thread "Cap covariates squared over sample size [X328]"
+status: implementation in progress since 2026-12-25, on cleverly-tmle branch `claude/project-thread-pq4e4o`
+owner: thread "Build covariates squared cap [X328]"
 next: code from [plan.md](plan.md) section 3
 ---
 
@@ -18,3 +18,4 @@ next: code from [plan.md](plan.md) section 3
 - 2026-12-25: early challenge done: [independent plan review](independent-plan-review.md), [checked](independent-plan-review-check.md): no blocker, one major. The stopping rule could not be read from the evidence; the missing probes now exist and no stop fires. Text and test changes follow in the plan; no cap or row moves.
 - 2026-12-25: [independent plan review](independent-plan-review.md), [checked](independent-plan-review-check.md): 0 blockers, 1 major (the stopping rule could not be read from the evidence), 6 minor. Plan rev 4 takes all eight changes and adds fits at weak overlap. No cap, row or label moved, and no stop fires up to 100,000 rows.
 - 2026-12-25: [repeat review](plan-review.md) of rev 4: accept, 0 majors, 9 wording fixes, all in plan rev 5. The major of the independent review is closed. Code waits for X326 Part B.
+- 2026-12-25: claimed for the implementation phase; X326 Part B has merged.
