@@ -1,6 +1,6 @@
-# X346 Read the fitted learners, not the live ones, when a result judges its own fit
+# X346 Make a result own its data and its learners
 
-Opened on 2026-12-25 from the independent review of [X328](evidence/x328-independent-review-check.md), finding 2. Not triaged.
+Opened on 2026-12-25 from the independent review of [X328](evidence/x328-independent-review-check.md), finding 2. Triaged on 2026-12-25: real, and the data frame has the same defect. [plan.md](plan.md), section 1, has the full list.
 
 ## Finding
 
