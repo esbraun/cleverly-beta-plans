@@ -16,3 +16,17 @@ part (findings 1 and 5 here).
 | 7 | minor | equality fails on `T12` (40 clusters against 80) | adopted: listed as a known mismatch |
 | 8 | minor | `POLICY_CELLS`: filter by `role`, and check the row of each cell | adopted |
 | 9 | nit | limit the restricted-mean reverse check to cited studies | adopted |
+
+## Second repeat review (rev 4)
+
+2026-12-25, in a fresh context. No blocker. Every finding is adopted in rev 5.
+
+| finding | severity | what |
+| --- | --- | --- |
+| 1 | major | the check for a passing band cell with no entry covered only the studies that a band row cites |
+| 2 | major | the three `.continuous` point rows hold the `derived` kind, and no ratio of a continuous outcome is licensed |
+| 3 | major | the cases of `T15`, `T21`, `T23`, `T31.incremental` and `C10.*` copy a configuration and do not run the study's fit |
+| 4 | minor | point `STUDIED_DESIGNS`: use the declared cluster counts and coverage cells, and drop designs that another covers |
+| 5 | minor | the band families of `T02.binary` are stated in `band_requirement` |
+| 6 | minor | `KNOWN` must compare for equality in both directions and give a reason |
+| 7 | nit | a lost `band_requirement` or point `targets` also widens a label |
