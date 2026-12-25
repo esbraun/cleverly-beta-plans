@@ -100,7 +100,7 @@ L0 and R1 the same with CatBoost. Preserve these for regression separately from 
 | X160-F2 | First p08_many_candidates 20k × 20 at m=25,50. Long E/X136/X160-scale/R0-rank100.json | Toggle keep_fits only at each m. Compare fit counts, estimates, retained bytes and transient planning peak. |
 | X161-F1 | Long. rule_routes, scale/specs/L0-plugin-n300k and L0-ate-n300k | Switch target only, plug-in vs ATE. Compare duplicates on matched frames. |
 | X162-F2 | Long. E/X136/X162-scale/mediation_route:build, multi mediator natural n ladder | Binary mediator only. Compare bytes per row above input. |
-| X163-F9 | Long. ltmle_route:build, longitudinal codes R1 and threads. Also rows/X137/X163-scale/ltmle_route.py at E revision | Jobs 1 vs 4 with CatBoost one thread in both. Report peaks and effective threads. |
+| X163-F9 | Long. ltmle_route:build, longitudinal codes R1 and threads. Also external-review/library-audit-2026-12-06/evidence/X137/X163-scale/ltmle_route.py at E revision | Jobs 1 vs 4 with CatBoost one thread in both. Report peaks and effective threads. |
 | X163-F10 | Long. Same route, default group, smaller ladder plus R0 cost preflight | Replace default library by L0. Inspect pre-fit warning separately from learner time. |
 | X164-F6 | Long. sdr_route:build, five nodes, repeated=true n ladder | Disable repeated outcomes. Compare bytes per widest history. |
 | X165-F11 | Long. E/X165/scale/run_r0.sh defines SNMM, blip and learned-regimen calls. Extract individually | Vary nodes alone per route. Keep original censoring flag. Report fit and design bytes. |

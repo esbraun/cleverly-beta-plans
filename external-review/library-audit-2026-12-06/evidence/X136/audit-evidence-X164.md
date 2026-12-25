@@ -1,6 +1,6 @@
 # X136 evidence from audit row X164 (SDR, repeated outcome)
 
-Plan section 7. Cells in [rows/X137/audit-evidence-X164.md](../../../../rows/X137/audit-evidence-X164.md)
+Plan section 7. Cells in [external-review/library-audit-2026-12-06/evidence/X137/audit-evidence-X164.md](../X137/audit-evidence-X164.md)
 (cleverly-tmle `7f92b9e2`, route `external-review/library-audit-2026-12-06/evidence/X136/probes/sdr_route.py:build` with `repeated=true`,
 10 folds, 5 nodes, CatBoost 500 iterations at R1 = 100k x 100).
 

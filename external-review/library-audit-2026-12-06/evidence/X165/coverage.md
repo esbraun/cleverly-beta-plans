@@ -105,7 +105,7 @@ to 100k), p 0.80 (20 to 100). All under the 1.3 and 1.5 lines. Estimated R1 wall
 43 min and separable about 56 min, so both defaults are usable (under 1 h on 4 cores) by the
 estimate, separable at the edge. SNMM, BlipProjection and learned regimens have no public
 `planned_fits`; SNMM and BlipProjection take no `max_memory_bytes` and have no memory guard
-(evidence to X141). Evidence notes: [X137](../../../../rows/X137/audit-evidence-X165.md),
+(evidence to X141). Evidence notes: [X137](../X137/audit-evidence-X165.md),
 [X141](../../../../external-review/library-audit-2026-12-06/evidence/X141/audit-evidence-X165.md).
 
 ## C7 API consistency
