@@ -347,3 +347,62 @@ All five findings are adopted.
 | S3 | Cell F names its horizons and adds a rare first visit for the per-horizon, one-step and separable walks, under the same gates. A new separable pilot has no runaway in 170 draws |
 | S4 | 2.4: shares are computed per record |
 | S5 | 2.2: one pair per node panel, with weight wρ |
+
+## Third repeat review (rev 4)
+
+**Verdict: amend then implement.** Counts: 0 blockers, 1 major, 2 minor. S1, S2, S3 and S4 are closed. S5 has a rule now, but the rule names a wrong group for one kind of public fit (T1).
+
+Plan read: rev 4, plans `0b701a66`. Code: `9d282be4`, read only.
+
+### T1. Major: the new row for the backward walk pools the arms of a stochastic policy
+
+The row gives "one pair per node panel ... with weight wρ". A regimen with a known stochastic policy also takes this walk (`refuse_multinode_time_varying`, `hazard.py:5285`, admits it). Its panel holds every row whose observed arm the policy can draw. With weight wρ, a policy that rarely draws the common-outcome arm counts that arm in full. This is the third failure of S1, which rev 4 repairs for `LTMLE` only. The row for the other hazard walks is safe because it also has the observed treatment levels. This row has none.
+
+Public one-step fit, n = 3,000, covariate after baseline, policy that draws arm 1 with probability .00001: the panel of node 1 has 1,513 rows of arm 0 and 1,487 rows of arm 1, all with nonzero weight.
+
+Calculation at one node without later sub-nodes: n = 200,000, about 12 events in the rare arm, a risk of .3 in the other arm, true hazard, constant propensity, 60 draws:
+
+| pair | mean floor | bias / SD |
+| --- | ---: | ---: |
+| the row of rev 4 (wρ) | 8.4e-5 | **-.79** |
+| weighted by the policy too | 1.4e-5 | -.14 |
+| 1e-9 | 1e-9 | -.12 |
+
+The row also does not say that the pair is the smallest over causes and over the panel's reported horizons, although `walk_curve` moves them all at once. A pair pooled over all sub-nodes is dominated by later common events. The cost there is small: about .1 to .2 SD at 12 first-visit events, because fractional events make E large.
+
+"The definition decides, not the table" does not repair this, because the row states an explicit formula. No test in section 4 covers the backward walk.
+
+**Fix.** State the row as: per node panel, the smallest r over causes and over the panel's reported horizons, from the sub-nodes up to that horizon, with weight wρ times the regimen's cumulative policy probability at the node (`cumulative_numerator`), and no inverse propensity. Add a policy that rarely draws the common arm, with a covariate after baseline, to the group test of section 4.
+
+### T2. Minor: cell F needs a step cap that no public fit offers, and one law has no hazard
+
+- 5.1 caps the steps of the one-step and separable walks. `walk_curve` and `walk_separable` have `max_steps`, but `_target` (`hazard.py:4547`) and `target_separable` (`separable.py:1367`) do not pass it, and the estimator does not expose it. The pilot replaced the function (`early.py`).
+- "In both arms" has no meaning in F, which has no control arm.
+- The one-step law gives n = 1,000 and "a rare first visit" only. The pilot at that n used a first hazard of .003, not the .001 of the per-horizon law.
+
+**Fix.** Name the cap (the pilot used 1,000) and say how the study sets it: a study-side wrapper, or an argument passed through in section 3. Give the first and later hazards of the one-step and separable laws.
+
+### T3. Minor: two text errors
+
+- 2.4 says "The SD at the last horizon moved by −4% to 2%", and now counts the 170 separable draws. `results.md` gives ratios of .98 and 1.03 for the common cause there, and 1.17 and 1.21 for the rare cause (at a twentieth of the rule). **Fix.** Report the separable ratios separately, with the rare cause.
+- Section 4, group test: a comma is missing between "a rare modifier level" and "a rare first visit".
+
+### Status of S1 to S5
+
+| finding | status |
+| --- | --- |
+| S1 | Closed. The three rows name the right sets, and the anchors `targeted_rows` and `cumulative_numerator` are right. The three fits are in the group test |
+| S2 | Closed. I simulated horizon 6 of the new law: 600 draws, about 183 and 39 events, risks .0124 and .0076. Bias / SD under the rule is between -.10 and .12 (treated) and between -.03 and .22 (untreated) in four blocks of 150 draws, with means -.01 and .09, and within .005 of the floor 1e-9. The .9995 control gives -1.25 to -1.58 for the untreated risk, so it fails as declared |
+| S3 | Closed. The horizons are named, and the rare first visit is under the same gates for all three walks. T2 is about the text |
+| S4 | Closed |
+| S5 | Open in part: T1 |
+
+## Remediation of the third repeat review (rev 5)
+
+All three findings are adopted.
+
+| finding | change |
+| --- | --- |
+| T1 | 2.2: the backward-walk weight includes the cumulative policy probability; the smallest pair over causes and horizons. 4: the case joins the group test, which closes it |
+| T2 | 5.1: the two laws are named, and the public `step_size` replaces a cap on steps |
+| T3 | 2.4 and 4: text corrected |

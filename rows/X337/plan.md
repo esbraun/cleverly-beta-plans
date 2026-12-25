@@ -1,6 +1,6 @@
 # X337 plan: a targeting floor that follows the outcome's events
 
-Rev 4, 2026-12-25
+Rev 5, 2026-12-25
 
 Code is cited at cleverly-tmle `9d282be4`. Pilot numbers are in [evidence/results.md](evidence/results.md).
 
@@ -54,7 +54,7 @@ Then floor = min(cap, r(y) over groups) and ceiling = 1 − min(cap, r(1 − y) 
 | a node of `LTMLE`, blips, SDR | the rows followed at that node, per regimen (and stratum). A stochastic regimen weights its rows by its cumulative policy probability (`cumulative_numerator`), with no inverse propensity |
 | longitudinal working model | the rows followed at that node, per regimen-by-horizon cell of the stack, each within the levels of a discrete baseline modifier |
 | hazard walks | per reported horizon: each cause by followed regimen and by observed treatment level, over the person-visits at risk up to that horizon. A hazard working model splits these by a discrete baseline modifier |
-| backward hazard walk | one pair per node panel (`node_panel`, `hazard_backward.py:610`), from its fractional events and risk set ρ with weight wρ |
+| backward hazard walk | one pair per node panel (`node_panel`, `hazard_backward.py:610`), the smallest over causes and the panel's horizons, each from the sub-nodes up to that horizon. Events and the risk set ρ are fractional, with weight wρ times the cumulative policy probability (`cumulative_numerator`), and no inverse propensity |
 | mediation | the observed arms for outcome-scale fits, and the arms for the intermediate probability, each within a stratum |
 
 The definition decides, not the table. The implementation lists every public estimate label and names the group behind it.
@@ -82,7 +82,7 @@ The definition decides, not the table. The implementation lists every public est
 - `HazardInputs.bounds` stays a scalar interval, so no array bounds are needed.
 - `_bounded_records` (`hazard.py:4398`) stamps one set of clipped shares on every horizon. It must compute them per record, at that record's pair.
 
-A common cause then sits under the floor of a rarer one. A floor for a cause 20 times rarer gave no runaway in 300 draws, and the SD moved by −6% to 3%. A rare first visit before common ones gave none in 119 per-horizon, 48 one-step and 170 separable draws, most with the floor at a tenth or a twentieth of the rule. The SD at the last horizon moved by −4% to 2%.
+A common cause then sits under the floor of a rarer one. A floor for a cause 20 times rarer gave no runaway in 300 draws, and the SD moved by −6% to 3%. A rare first visit before common ones gave none in 119 per-horizon, 48 one-step and 170 separable draws, most with the floor at a tenth or a twentieth of the rule. The SD of the common risks at the last horizon moved by −4% to 3%. For the rare cause of the separable fits it rose by 17% and 21%, at a floor of a twentieth of the rule.
 
 **Ceiling.** It stays at .9995. A hazard near 1 leaves almost nobody at risk, so its clip moves the risk by at most .0005 of those still at risk. An early probe that raised the ceiling to .9999 had 2 runaways that reported convergence.
 
@@ -165,7 +165,7 @@ One new type and one resolver in `utils/bounds.py`: `OutcomeFloor(lower, upper)`
 | rare binary outcome, true Q, wrong g | the rule applies only to declared ranges |
 | the pair from integer weights equals the pair from repeated rows for m, and E follows its formula | the weights are ignored |
 | two arms with risks .00005 and .3, arm means and a working model with an intercept: the pair is the low arm's, and the low arm is within .5 SE of the same draw at a floor of 1e-9 | the arms are pooled |
-| the same comparison for a rule with rare followers, a rare stratum, a rare modifier level a rare first visit (both hazard algorithms), an intermediate level, a modifier level of a longitudinal working model, and a stochastic `LTMLE` policy that rarely draws the common arm, each inside common arms | a group of 2.2 is missing. The arm-only floor must miss by more than 1 SE |
+| the same comparison for a rule with rare followers, a rare stratum, a rare modifier level, a rare first visit (both hazard algorithms), an intermediate level, a modifier level of a longitudinal working model, and a stochastic `LTMLE` policy that rarely draws the common arm (also on the backward hazard walk), each inside common arms | a group of 2.2 is missing. The arm-only floor must miss by more than 1 SE |
 | on every route, the resolved floor is never above that route's floor today, 1e-5 for the dose curve | the cap is wrong |
 | sequential node: the pair does not move with the propensity | `loss_weights` enters m or E |
 | `check_direction` and the solve receive the same object | the pre-check refuses a fit that can be solved |
@@ -200,7 +200,7 @@ No comparator: R `tmle` has the defect. The reference is the known truth.
 
 **Why 1.25 at a risk of .001.** That arm has about 10 events and a learner that memorizes. Three pilot blocks gave 1.12, 1.09 and 1.14 (77 draws). The limit is set now, before the study, and the page reports the ratio.
 
-**Sizes.** The rule has a small designed bias: −.05 SD in cell C (8,455 draws by the plan review). At 4,000 draws the 99% half-width is .041 SD, so a cell with that bias passes with probability .9999; at .08 SD it is .97. So A, C, D, G and H take 4,000 draws. B and E take 3,200, raised if the design test needs it. F takes 2,100 fits per law: the gates then allow 10 runaways and 3 that report convergence, and pass with probability above .99 at true rates of .2% and 1 in 4,000. I takes 2,000 pairs per law. The design test computes the product over all gated cells with the pilot biases of A, D, G and H at a few hundred draws each, and raises the sizes until it reaches .90. That pilot runs before the declaration. It also runs 300 fits at each new law of F, with the rule's own floor, and caps the steps of the one-step and separable walks at the same number in both arms, because some tree fits need more than 20,000 steps today.
+**Sizes.** The rule has a small designed bias: −.05 SD in cell C (8,455 draws by the plan review). At 4,000 draws the 99% half-width is .041 SD, so a cell with that bias passes with probability .9999; at .08 SD it is .97. So A, C, D, G and H take 4,000 draws. B and E take 3,200, raised if the design test needs it. F takes 2,100 fits per law: the gates then allow 10 runaways and 3 that report convergence, and pass with probability above .99 at true rates of .2% and 1 in 4,000. I takes 2,000 pairs per law. The design test computes the product over all gated cells with the pilot biases of A, D, G and H at a few hundred draws each, and raises the sizes until it reaches .90. That pilot runs before the declaration. It also runs 300 fits at each new law of F, with the rule's own floor. The one-step and separable laws are those of `early.py` (first hazard .003, later .05) and `seph1.py`. The pilot picks their public `step_size`, so that at least 95% of fits end before the 20,000-step limit: at .01 some tree fits reach it today.
 
 **Budget.** 30 to 45 CPU-hours at the pilots' .1 to 4 s a fit, most of it in D, E, F and I. Python only, on the placement of guide/studies.md.
 
