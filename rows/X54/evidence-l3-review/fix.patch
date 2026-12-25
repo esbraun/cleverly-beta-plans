@@ -1,0 +1,619 @@
+diff --git a/docs/technical-reference/inference.md b/docs/technical-reference/inference.md
+index 4d2cb5687..ad6a6965e 100644
+--- a/docs/technical-reference/inference.md
++++ b/docs/technical-reference/inference.md
+@@ -1871,15 +1871,22 @@ its bound in `MEASURED_MODEL_PLANS`, with the same limit on the probabilities as
+ needs the classifier ratio route and a size within its bound. Any other model reads 40 with the reason
+ `"outside the measured magnitudes"`, or with the reason of its unmeasured plan.
+ 
+-Three more conditions keep a coefficient off its entry:
++More conditions keep a coefficient off its entry:
+ 
+ - A combination of the terms varies only between clusters, such as a site-level covariate. Its
+   coefficient is learned from one point per cluster, and its interval covers too little.
++- Too few clusters decide the coefficient, such as one of a subgroup that two of ten clusters hold. The
++  clusters that decide it must number at least 0.75 of the fit's effective clusters.
++- On a curve, the clusters that follow the plans it reads number fewer than 0.4 of the fit's.
+ - The truncation of a plan would give that plan's mean the status `"truncated_cumulative_plugin"`. A
+   coefficient takes no truncation status of its own.
+ - The coefficient reads two rules or stochastic plans and no static plan. It is then their contrast, which
+   reads 40 with the reason `"two non-static regimens"`.
+ 
++On an end-of-study design the coefficient compares with its entry the effective number of clusters that
++follow the plans it reads, as the plans' means do. Below 3 such clusters the interval is withheld, as
++theirs is. Otherwise only the label changes: the interval's degrees of freedom keep the design's count.
++
+ On the survival and competing-risks designs, most of these floors say where the fit starts to run
+ reliably. `LTMLE` refuses a working-model fit when all followers at risk of one plan have the same
+ outcome at a horizon, and the study counts a refused fit as a miss. The
+diff --git a/docs/technical-reference/method-evidence/few-cluster-longitudinal-msm.md b/docs/technical-reference/method-evidence/few-cluster-longitudinal-msm.md
+index a05874781..83c65f72c 100644
+--- a/docs/technical-reference/method-evidence/few-cluster-longitudinal-msm.md
++++ b/docs/technical-reference/method-evidence/few-cluster-longitudinal-msm.md
+@@ -110,12 +110,17 @@ label also needs a study of that kind of fit, and most of these fits have none.
+ 
+ **Entries above the measured floor.** The study read one working model. Under the identity link, a
+ model with one coefficient per plan reports the plan means and their differences themselves, with
+-the same intervals. An identity entry is therefore at least the largest entry of the design's plan
+-means and contrasts, and that raises five entries. On one binary node the intercept of the measured
++the same standard errors. An identity entry is therefore at least the largest entry of the design's
++plan means and contrasts, and that raises five entries. On one binary node the intercept of the measured
+ model is the mean under never on the link's scale. In sample
+ [`few-cluster-arm-means`](few-cluster-arm-means.md) read that mean red at 11 clusters, on a law that
+ this study did not run, so all three links take its entry of 12.
+ 
++With one coefficient per plan, the intervals also agree when the clusters follow
++the plans alike. When few clusters follow a plan, the plan's own interval takes fewer degrees of
++freedom and the coefficient's keeps the design's count, so the coefficient's is narrower. The
++coefficient then takes a few-cluster label ([what the entries cover](#what-was-fitted)).
++
+ | fit | design | kind | measured here | entry |
+ | --- | --- | --- | --- | --- |
+ | in-sample | `k1_l2_none_end` | `msm_identity` | 6 | 12 |
+@@ -155,8 +160,11 @@ The refused share at 39 clusters goes up to 77% on `k3_l3_censored_competing`, 5
+ `k3_l3_none_competing` and 15% on `k3_l3_censored_survival`. It is 2% to 8.4% on the other designs
+ that read 40.
+ 
+-On the end-of-study designs one floor rests on refusals alone, the cross-fitted `msm_identity` of
+-`k2_l2_censored_end`, and it is the family's smallest count, 5.
++No end-of-study floor rests on refusals alone. The closest is the cross-fitted `msm_identity` of
++`k2_l2_censored_end`, whose floor of 5 is the family's smallest count. At 4 clusters it has 14 red
++coefficients, all with unequal clusters and all read at 3,000 draws. Eight lost 32 fits, fewer than
++the 50 that make a cell red there, and are red for their coverage, 0.861 to 0.879. It is short
++because the fits with fewer than 3 effective clusters show no interval. The other six lost 54 fits.
+ 
+ **Where the floors reach 40.** 60 of the 180 keys read 40, on ten designs: the six with three nodes
+ of three levels, and the competing-risks designs `k2_l3_none`, `k2_l3_censored`, `k3_l2_none` and
+@@ -212,6 +220,21 @@ reads 40. In a diagnostic of 1,200 draws of `k2_l2_none_end` at 6 clusters, in s
+ of the two coefficients of an independent cluster-level covariate covered 0.80 and 0.82. With a
+ covariate drawn by row they covered 0.92 and 0.94 on 600 draws.
+ 
++**Coefficients that few clusters decide.** A cluster's part in a coefficient is the sum of its rows'
++squared weights in the least-squares projection. The effective number of parts must be at least 0.75
++of the fit's effective clusters. The study's own coefficients stay above that on about 99% of draws.
++In 1,500 fits of `k2_l2_none_end` at 10 clusters, cross-fitted, with a subgroup that two clusters
++hold, the intervals of the subgroup's two coefficients covered 0.59 and 0.68. With the subgroup in
++all ten clusters they covered 0.95 on 600 fits.
++
++**Plans that few clusters follow.** The study assigned treatment by row. When whole clusters are
++treated at the first node, few clusters may follow a plan. On an end-of-study design a coefficient
++therefore compares with its entry the effective number of clusters that follow the plans it reads,
++as a plan's mean does, and shows no interval below 3. With 3 of 6 clusters treated at the first node, in sample, the interval of an
++intercept covered 0.78 on 500 fits. On a curve the followers fall with the events, in the study's
++draws too, so there a coefficient reads 40 only when they are fewer than 0.4 of the fit's effective
++clusters.
++
+ A coefficient that reads two rules or stochastic plans and no static plan is their contrast. That
+ contrast has no entry among the [means and contrasts](few-cluster-longitudinal-designs.md), so the
+ coefficient has none.
+@@ -295,7 +318,7 @@ here come from unequal clusters whose effective number is below 3, at 4 or 5 clu
+ <!-- generated: accuracy -->
+ | law | estimand | what was tested | implementation | bias (99% interval) | coverage | SE ratio | result |
+ | --- | --- | --- | --- | --- | --- | --- | --- |
+-| 10 clusters of 40, two binary treatment nodes with censoring and an end-of-study outcome, whose cluster latent moves the outcome of the units treated first against the others, a cross-fitted LTMLE of a five-term identity-link working model over five treatment plans, with the treatment and censoring mechanisms declared, the shipped report (a withheld interval counts as a miss) | `msm_regimen[s]` | slope of the mean outcome in the share of nodes a fixed plan treats, at a covariate of zero | `cleverly` | -0.0036 to 0.0044 | 0.9400 | 0.9646 | pass |
++| 10 clusters of 40, two binary treatment nodes with censoring and an end-of-study outcome, whose cluster latent moves the outcome of the units treated first against the others, a cross-fitted LTMLE of a five-term identity-link working model over five treatment plans, with learners that return the true treatment and censoring probabilities, the shipped report (a withheld interval counts as a miss) | `msm_regimen[s]` | slope of the mean outcome in the share of nodes a fixed plan treats, at a covariate of zero | `cleverly` | -0.0036 to 0.0044 | 0.9400 | 0.9646 | pass |
+ <!-- /generated -->
+ 
+ ## Agreement with the canonical implementation
+@@ -564,7 +587,14 @@ the committed results and checked at the precision printed.
+ - **No truncation label.** From 40 clusters up, a heavily truncated coefficient shows its interval
+   without a label. Read the fit's truncation diagnostics beside it.
+ - **Covariates that vary within clusters.** A covariate that varies mostly, but not only, between
+-  clusters was not measured, and takes the entry.
++  clusters was not measured, and can take the entry. With half of the variance between clusters, at
++  6 clusters, the intervals of its two coefficients covered 0.89 and 0.90 on 500 fits.
++- **Small subgroups.** A subgroup of few rows that is spread over all clusters can take the entry.
++  With a tenth of the rows, at 6 clusters, its two coefficients covered 0.81 and 0.84 on 500 fits.
++  With a fifth they covered 0.91 and 0.93.
++- **Known probabilities through learners.** The study gave the true mechanism as learners under a
++  bound of `1e-8`, and such a fit reads 40. The same probabilities declared give the same estimates
++  and intervals and read the entry.
+ - **Two truncation settings.** An estimated mechanism was fitted under `g_bounds="auto"` alone. A
+   smaller fixed bound reads 40 unless every mechanism factor is declared known.
+ - **Curves by iterated means.** `LTMLE` refuses `msm=` with `isotonic=True`, and with
+diff --git a/docs/technical-reference/method-evidence/validation-grid.md b/docs/technical-reference/method-evidence/validation-grid.md
+index e1bffe534..d5aadee19 100644
+--- a/docs/technical-reference/method-evidence/validation-grid.md
++++ b/docs/technical-reference/method-evidence/validation-grid.md
+@@ -76,7 +76,7 @@ to a registered study.
+ | Clustered data | the clustered interval floor of the cross-fitted LTMLE regimen means | none claimed. No other implementation computes this interval at these counts, so a zero-row equivalence artifact records the absence | the always-treat and never-treat means of a cross-fitted clustered `LTMLE` on t with J - 2 degrees of freedom at 4 clusters to 30; three regimen means and two contrasts on the primary at 10 clusters | [5/5 implementation-estimand tests against known truth pass using 99% confidence bounds](few-cluster-arm-means-cross-fitted-ltmle.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](few-cluster-arm-means-cross-fitted-ltmle.md) | [142/144 cells pass: the arm-mean floor is 5, every red below it; other estimates read floors from other studies](few-cluster-arm-means-cross-fitted-ltmle.md#theory-properties) | 1,000 replications x n=400 on one law (property cells at 6,000 draws on two size laws); worst standardized bias 0.0098, lowest coverage 0.9310 | [four declared limits; reporting, not gated: two regimen means on one design, parametric learners, one law, and no comparator](few-cluster-arm-means-cross-fitted-ltmle.md#limitations) |
+ | Clustered data | the clustered interval floors of the other point estimates | none claimed. No other implementation computes these intervals at these counts, so a zero-row equivalence artifact records the absence | every other estimate of in-sample, stacked and fold-evaluated `TMLE` and declared-mechanism `DRTMLE`: the ATT and ATC, risk and odds ratios, the observed-treatment mean, attributable risk and fraction, working-model and projection coefficients, regime, shift, tilt and incremental-propensity means and contrasts, learned-rule means and contrasts, three-arm means and contrasts and the stratum estimates, with the ATE and arm means measured again, on t with J - 2 degrees of freedom from 6 to 39 clusters; the stacked ATT on the primary at 10 clusters | [0/1 implementation-estimand tests against known truth pass using 99% confidence bounds; the 10-cluster unequal-share stacked ATT over-covers (0.981, SE ratio 1.78) under `X313-few-cluster-width`](few-cluster-point-estimands.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](few-cluster-point-estimands.md) | [34239/45360 cells pass: one floor per estimate kind and family, raised to the family's ATE floor where a kind measured lower; shipped ATE floors 9 (in-sample, stacked and `DRTMLE`) and 8 (fold-evaluated), the pre-X151 measurement kept under `X313-few-cluster-width`; the regenerated record reads ATE floors 30 (in-sample, `DRTMLE`) and 40 (stacked, fold-evaluated) from over-wide positives alone; every red is below its key's shipped floor, an IID control unpowered by its law, or an IID control of an over-wide positive, under `X313-few-cluster-width`](few-cluster-point-estimands.md#theory-properties) | 3,000 replications x n=100 on one law (property cells at 8,000 draws on 24 laws, committed as cell moments); worst standardized bias 0.0896, lowest coverage 0.9807 | [six declared limits; reporting, not gated: measured magnitudes, parametric learners, binary outcomes without weights, `DRTMLE` inside its bound, no comparator, and over-width under `X313-few-cluster-width`](few-cluster-point-estimands.md#limitations). **Rerun pending.** |
+ | Clustered data | the clustered interval floors of the longitudinal designs | none claimed. No comparator has been run, so a zero-row equivalence artifact records the absence; R `ltmle` or `lmtp` evidence is pending | the means of static plans, known rules, one stochastic plan and shifts, and their contrasts, of in-sample and cross-fitted `LTMLE` on 30 panel designs (1 to 3 nodes, 2 or 3 levels or a continuous dose, with and without censoring, end-of-study, survival and competing-risks outcomes), on t with J - 2 degrees of freedom from 4 to 39 clusters; the known rule against never on the primary at 10 clusters | [1/1 implementation-estimand tests against known truth pass using 99% confidence bounds](few-cluster-longitudinal-designs.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](few-cluster-longitudinal-designs.md) | [191436/222976 cells pass, counting the interval and its control apart (97,092 of 111,488 pairs pass): one floor per fit family, design and kind. The two shipped contrast floors, 6 in sample and 5 cross-fitted, stay; 81 of 448 keys read 40, all on three nodes of three levels; every red is below its key's floor or a control its law cannot power; 31,466 further cells are not decided](few-cluster-longitudinal-designs.md#theory-properties) | 8,000 replications x n=400 on one law (property cells at 1,000 to 8,000 draws on 30 designs with two size laws, committed as cell moments); worst standardized bias 0.0043, lowest coverage 0.9433 | [nine declared limits; reporting, not gated: 30 designs, measured plans, two truncation settings, one stochastic plan, separate floors for rules and static plans, curves by iterated means, parametric learners, binary outcomes without weights, and no comparator yet](few-cluster-longitudinal-designs.md#limitations) |
+-| Clustered data | the clustered interval floors of the longitudinal working models | none claimed. No comparator has been run, so a zero-row equivalence artifact records the absence; R `ltmle` evidence is pending | the coefficients of a five-term or six-term working model (`msm=`), with the identity, log and logit links, of in-sample and cross-fitted `LTMLE` on the same 30 panel designs, on t with J - 2 degrees of freedom from 4 to 39 clusters; the coefficient of the treated share of the nodes on the primary at 10 clusters | [1/1 implementation-estimand tests against known truth pass using 99% confidence bounds](few-cluster-longitudinal-msm.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](few-cluster-longitudinal-msm.md) | [45769/64770 cells pass, counting the interval and its control apart (27,129 of 32,385 pairs pass): one floor per fit family, design and link. 60 of 180 keys read 40, and on 90 of the 96 survival and competing-risks keys the floor rests on refused fits alone; every red is below its key's floor or a control its law cannot power; 58,833 further cells are not decided](few-cluster-longitudinal-msm.md#theory-properties) | 8,000 replications x n=400 on one law (property cells at 1,000 to 8,000 draws on 30 designs with two size laws, committed as cell moments); worst standardized bias 0.0030, lowest coverage 0.9400 | [eleven declared limits; reporting, not gated: one working model per design, constant projection weights, measured plans, floors from refused fits that depend on the event rate, no truncation label, covariates that vary within clusters, two truncation settings, curves by iterated means, parametric learners, binary outcomes without sampling weights, no comparator](few-cluster-longitudinal-msm.md#limitations) |
++| Clustered data | the clustered interval floors of the longitudinal working models | none claimed. No comparator has been run, so a zero-row equivalence artifact records the absence; R `ltmle` evidence is pending | the coefficients of a five-term or six-term working model (`msm=`), with the identity, log and logit links, of in-sample and cross-fitted `LTMLE` on the same 30 panel designs, on t with two fewer degrees of freedom than effective clusters (J - 2 for equal clusters), from 4 to 39 clusters; the coefficient of the treated share of the nodes on the primary at 10 clusters | [1/1 implementation-estimand tests against known truth pass using 99% confidence bounds](few-cluster-longitudinal-msm.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](few-cluster-longitudinal-msm.md) | [45769/64770 cells pass, counting the interval and its control apart (27,129 of 32,385 pairs pass): one floor per fit family, design and link. 60 of 180 keys read 40, and on 90 of the 96 survival and competing-risks keys the floor rests on refused fits alone; every red is below its key's floor or a control its law cannot power; 58,833 further cells are not decided](few-cluster-longitudinal-msm.md#theory-properties) | 8,000 replications x n=400 on one law (property cells at 1,000 to 8,000 draws on 30 designs with two size laws, committed as cell moments); worst standardized bias 0.0030, lowest coverage 0.9400 | [thirteen declared limits; reporting, not gated: one working model per design, constant projection weights, measured plans, floors from refused fits that depend on the event rate, no truncation label, covariates that vary within clusters, small subgroups, known probabilities through learners, two truncation settings, curves by iterated means, parametric learners, binary outcomes without sampling weights, no comparator](few-cluster-longitudinal-msm.md#limitations) |
+ | Collaborative TMLE | C-TMLE candidate sequences | R `ctmle` 0.1.2 at commit `18de559` (`r-ctmle`): comparator-backed by the replay gates, which rebuild R's construction and final step in `cleverly` on R's own arrays | the binary-outcome ATE of `strategy="lasso"` and `strategy="learners"`, reporting point estimates and a working-mechanism plug-in diagnostic. The package publishes no interval and no p-value for these paths, and `F18` in the roadmap is the condition that reopens that | [3/4 implementation-strategy tests against known truth pass using 99% confidence bounds: both declared-learner rows and R's lasso row are green, and the package's lasso row's coverage is red as declared, a plug-in variance shortfall that plain TMLE shares](c-tmle-candidate-sequences.md#accuracy-against-known-truth) | comparator-backed: [descriptive paired rows using 99% confidence bounds and no verdict, because R's cross-validation leaks (quirk 2); both replay gates pass](c-tmle-candidate-sequences.md#agreement-with-the-canonical-implementation) | [8/11 cells pass their own and family verdicts: double robustness and the multi-arm pair are green; the declared-learner necessity cell is the declared expected red on its bias clause, and its RMSE bound, the discriminating gate, passes, so the necessity family is red by its joint clause](c-tmle-candidate-sequences.md#theory-properties) | 800 replications x n=2,000 on two candidate sequences; worst standardized bias 0.0247, lowest coverage 0.9250 | [reporting, not gated: eight declared limits; the lasso coverage row is red under `X16-plugin-variance`; the first run declared an unordered learner sequence, which the fixture README records](c-tmle-candidate-sequences.md#limitations) |
+ | Collaborative TMLE | C-TMLE0 derivative covariate | R `ctmle` 0.1.2 at commit `18de559` (`r-ctmle`) | the binary-treatment ATE from one TMLE update that adds the derivative of each arm's clever covariate, at a declared lasso penalty pair, at the package's own penalty cross-validation, and with a constant outcome regression; ordinary pointwise 95% Wald intervals of the TMLE status | [6/6 implementation-scenario tests against known truth pass using 99% confidence bounds](ctmle-derivative.md#accuracy-against-known-truth) | comparator-backed: [3/3 paired similarity and non-inferiority tests pass using 99% confidence bounds](ctmle-derivative.md#agreement-with-the-canonical-implementation) | [21/21 cells pass: interval calibration in sample, cross-fitted, with three arms and with missing outcomes; cluster-robust inference against its IID control; null size; power; three sizes and two root-n rates; six double-robustness cells, including the both-wrong control; and targeting necessity](ctmle-derivative.md#theory-properties) | 800 replications x n=2,000 on one law and three scenarios; worst standardized bias 0.0401, lowest coverage 0.9275 | [reporting, not gated: five declared limits; the pipeline scenario compares two pipelines; parity is binary, two-arm, complete-outcome, non-cross-fitted ATE with a lasso pair; the interval is measured under a correct outcome regression](ctmle-derivative.md#limitations) |
+ | Collaborative TMLE | cross-fitted outcome-adaptive per-arm C-TMLE with a parametric outcome | none claimed. R `drtmle` with `adapt_g = TRUE` reports the shipped curve, so no R program measures the stacked curve, and a zero-row equivalence artifact records the absence of a comparator. Python property evidence, no comparator | the arm means, ATE, RR and OR of a binary outcome from `CTMLE(strategy="oat", oat_design="per_arm", cross_fit=True, n_folds=5)` with `ParametricOutcome` and `ParametricMechanism`, at one draw, and the arm means and ATE at the median of three draws. The interval is the V-fold stacked-equation curve. It covers the arm mean under a correct outcome model and its limit psi* otherwise | [5/5 implementation-estimand tests against known truth pass using 99% confidence bounds](outcome-adaptive-per-arm-c-tmle-parametric-crossfit.md#accuracy-against-known-truth) | [0/0 external comparisons; no comparator measures the stacked curve](outcome-adaptive-per-arm-c-tmle-parametric-crossfit.md) | [32/32 cells pass: SE ratio and coverage calibrate at five folds from n = 500 to 8,000 and at the median of three draws, the generated-design pair and the sharp null pass, and both shipped-curve negative controls read red as declared](outcome-adaptive-per-arm-c-tmle-parametric-crossfit.md#theory-properties) | 1,200 replications x n=1,500 for the primary rows and 1,200 to 64,800 replications for each property group; worst standardized bias 0.0181, lowest coverage 0.9425 | [gated; ten declared limits, including five folds only, one and three draws, two arms with a binary outcome and complete unweighted data, two parametric learners, a covered limit psi* under a wrong outcome model, the default `alpha` only, balanced folds, a split-adjustment term that a unit test pins, and no band](outcome-adaptive-per-arm-c-tmle-parametric-crossfit.md#limits). |
+diff --git a/src/cleverly/_inference_status.py b/src/cleverly/_inference_status.py
+index fdf1a44b5..dba7181c6 100644
+--- a/src/cleverly/_inference_status.py
++++ b/src/cleverly/_inference_status.py
+@@ -475,10 +475,10 @@ def _model_floor(family: str, design: _longitudinal_floors.Design, kind: str, me
+     mean or a contrast whose own entry is higher.
+ 
+     Under the identity link the coefficients of a model saturated in its plans are those means and
+-    contrasts, with the same interval, so the entry is at least the largest of the design. On one
+-    binary node the intercept of the measured model is the never mean under every link. In sample
+-    ``few-cluster-arm-means`` read that mean red at 11 clusters on a law the working-model study did
+-    not run, so there every link takes the mean's entry.
++    contrasts, with the same standard error, so the entry is at least the largest of the design. On
++    one binary node the intercept of the measured model is the never mean under every link. In
++    sample ``few-cluster-arm-means`` read that mean red at 11 clusters on a law the working-model
++    study did not run, so there every link takes the mean's entry.
+     """
+     rows = {(name, key): floors for name, key, floors in _longitudinal_floors.FLOORS}
+     entries = dict(zip(_longitudinal_kinds(design), rows[(family, design)], strict=True))
+@@ -565,6 +565,12 @@ KIND_RANGES: Final[Mapping[str, object]] = MappingProxyType(
+         "projection_terms": 2,
+         "end_msm_terms": 5,
+         "curve_msm_terms": 6,
++        # The least share of the fit's effective clusters that decides a coefficient. The study's
++        # own coefficients stay above it on about 99% of draws at every measured count.
++        "msm_cluster_share": 0.75,
++        # The same share of the clusters that follow a curve model's plans, whose rows fall out
++        # of a plan at an event. About the lowest hundredth of the study's draws with an entry.
++        "msm_curve_follower_share": 0.4,
+     }
+ )
+ 
+diff --git a/src/cleverly/longitudinal/_estimand_kinds.py b/src/cleverly/longitudinal/_estimand_kinds.py
+index 4cb1ff1c6..2cdfc4488 100644
+--- a/src/cleverly/longitudinal/_estimand_kinds.py
++++ b/src/cleverly/longitudinal/_estimand_kinds.py
+@@ -187,6 +187,7 @@ class FloorScope:
+         it (:func:`regimen_kind`). The study gave every plan and row the same projection weight, and
+         its covariates vary within clusters, so a model with unequal weights or a term that varies
+         only between clusters (:func:`_between_cluster_term`) is outside the measured magnitudes.
++        So is a coefficient that too few of the clusters decide (:func:`_cluster_shares`).
+         A coefficient that reads two rules or densities and no static plan is their contrast, which
+         has no kind of its own (:func:`contrast_kind`), so it has none here.
+ 
+@@ -242,15 +243,19 @@ class FloorScope:
+                 inside = follow is not None and follow >= bound
+             if not inside:
+                 return outside
+-        if len(moving) < 2:
+-            return [(kind, None)] * terms
+-        reads = _plans_read(model)
+-        return [
+-            (None, TWO_NON_STATIC)
+-            if not plans & static and len(plans & moving) > 1
+-            else (kind, None)
+-            for plans in reads
+-        ]
++        reads = cells_read(model, data)
++        labels = np.array([cell.label for cell in model.cells], dtype=object)
++        shares = _cluster_shares(model, data)
++        out: list[tuple[str | None, str | None]] = []
++        for term in range(terms):
++            plans = set(labels[reads[:, term]])
++            if not plans & static and len(plans & moving) > 1:
++                out.append((None, TWO_NON_STATIC))
++            elif shares[term] < cast(float, KIND_RANGES["msm_cluster_share"]):
++                out.append((None, OUTSIDE))
++            else:
++                out.append((kind, None))
++        return out
+ 
+ 
+ def _between_cluster_term(design: Any, data: Any) -> bool:
+@@ -297,31 +302,60 @@ def _between_cluster_term(design: Any, data: Any) -> bool:
+     return False
+ 
+ 
+-def _plans_read(model: Any) -> list[set[str]]:
+-    """The plans each coefficient of an equally weighted working model reads.
++def _loadings(model: Any, data: Any) -> np.ndarray:
++    """The ``(n, cells, terms)`` weight of each row and plan in each least-squares coefficient.
+ 
+     A least-squares coefficient is a sum over cells and rows of the plan's mean times
+-    :math:`(X^\\top X)^{-1} x_{c,i}`. A plan whose every such weight is zero does not move it.
++    :math:`(X^\\top W X)^{-1} w_{c,i} x_{c,i}`. Each column is scaled to a largest entry of one,
++    which changes no comparison inside a coefficient.
++    """
++    design = np.asarray(model.design, dtype=float)
++    design = design / np.maximum(np.abs(design).max(axis=(0, 1)), np.finfo(float).tiny)
++    weights = np.asarray(data.weights, dtype=float)[:, None] * np.asarray(model.weights, float)
++    gram = np.einsum("ic,icp,icq->pq", weights, design, design, optimize=True)
++    return np.asarray(weights[:, :, None] * (design @ np.linalg.pinv(gram)), dtype=float)
++
++
++def cells_read(model: Any, data: Any) -> np.ndarray:
++    """The cells of a working model that each coefficient reads.
+ 
+     Parameters
+     ----------
+     model : RegimenMSM
+         The evaluated working model.
++    data : LongitudinalData
++        The fit's prepared panel.
+ 
+     Returns
+     -------
+-    list of set of str
+-        For each term in order, the labels of the plans it reads.
++    ndarray of bool
++        ``(cells, terms)``. A cell whose every weight (:func:`_loadings`) is zero does not move the
++        coefficient.
+     """
+-    design = np.asarray(model.design, dtype=float)
+-    gram = np.einsum("icp,icq->pq", design, design)
+-    loads = np.abs(design @ np.linalg.pinv(gram)).max(axis=0)
+-    largest = loads.max(axis=0)
+-    out: list[set[str]] = [set() for _ in range(design.shape[2])]
+-    for cell, load in zip(model.cells, loads, strict=True):
+-        for term in np.flatnonzero(load > _FLAT * largest):
+-            out[term].add(cell.label)
+-    return out
++    loads = np.abs(_loadings(model, data)).max(axis=0)
++    return np.asarray(loads > _FLAT * loads.max(axis=0), dtype=bool)
++
++
++def _cluster_shares(model: Any, data: Any) -> np.ndarray:
++    """The clusters that decide each coefficient, as a share of the fit's effective count.
++
++    A cluster's part in a coefficient is the sum of its squared weights (:func:`_loadings`), and
++    the effective number of the parts is :math:`(\\sum_g p_g)^2 / \\sum_g p_g^2`. The intercept of
++    an intercept-only model reads the fit's own count, a share of one. The interaction of a plan
++    with a subgroup that two of ten clusters hold reads about 0.2.
++    """
++    loads = _loadings(model, data)
++    if data.cluster is None:
++        return np.ones(loads.shape[2])
++    weights = np.asarray(data.weights, dtype=float)
++    codes = np.unique(np.asarray(data.cluster), return_inverse=True)[1]
++
++    def count(parts: np.ndarray) -> float:
++        by_cluster = np.bincount(codes, weights=parts)
++        return float(by_cluster.sum() ** 2 / np.sum(by_cluster**2))
++
++    fit = count(weights**2)
++    return np.array([count(part) / fit for part in np.sum(loads**2, axis=1).T])
+ 
+ 
+ def measured_cumulative_bounds(data: Any, g_bounds: tuple[float, float]) -> bool:
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index ab4c3e78f..cb2b56fef 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -388,6 +388,7 @@ from ..utils.parallel import map_parallel
+ from ..utils.phases import PhaseProfile, phase, profile_phases
+ from ._estimand_kinds import (
+     FloorScope,
++    cells_read,
+     contrast_kind,
+     level_kind,
+     measured_cumulative_bounds,
+@@ -6925,6 +6926,9 @@ def _msm_estimates(
+     reference_df = _reference_df(data, inference)
+     fit_status = inference
+     family, design = scope.family, scope.design
++    effective_of: dict[str, EffectiveClusters | None] = {}
++    fit_effective = _effective(data)
++    follow_bound = cast(float, KIND_RANGES["msm_curve_follower_share"])
+     floor_records: dict[str, tuple[int | None, str | None]] = {}
+     for msm_fit in msm_fits:
+         terms = len(msm_fit.model.terms)
+@@ -6935,6 +6939,7 @@ def _msm_estimates(
+         kinds = [outside] * terms
+         if terms == measured_terms:
+             kinds = scope.read_model(f"msm_{msm_fit.model.link}", msm_fit.model, msm_fit.fits, data)
++            reads = cells_read(msm_fit.model, data)
+         flags = [_cumulative_truncation(fit) for fit in msm_fit.fits]
+         for column, term in enumerate(msm_fit.model.terms):
+             curve = msm_fit.influence_curves[:, column]
+@@ -6949,12 +6954,30 @@ def _msm_estimates(
+                 cluster=data.cluster,
+             )
+             kind, reason = kinds[column] if truncated == "influence_curve" else outside
++            effective = fit_effective
++            if kind is not None and design is not None and fit_effective is not None:
++                # The clusters that follow the plans the coefficient reads. At the end of study
++                # they are the count the label compares, as for the plans' own means. On a curve
++                # they fall with the events, which the study's draws did too, so there only a
++                # share below the study's takes the coefficient off its entry. An interval keeps
++                # the design's count.
++                arms = tuple(
++                    arm
++                    for fit, read in zip(msm_fit.fits, reads[:, column], strict=True)
++                    if read
++                    for arm in _follow_arms(data, (fit,))
++                )
++                followed = cast(EffectiveClusters, _effective(data, arms))
++                if design.outcome == "end":
++                    effective = followed
++                elif followed.effective < follow_bound * fit_effective.effective:
++                    kind, reason = outside
+             floor, below, why = estimand_interval_floor(
+                 family, kind, longitudinal=True, design=design, reason=reason
+             )
+             inference = unmeasured_estimand_status(
+                 fit_status,
+-                _effective(data),
++                effective,
+                 longitudinal=True,
+                 floor=floor,
+                 below=below,
+@@ -6964,6 +6987,7 @@ def _msm_estimates(
+             inside = term if msm_fit.cause is None else f"{term}{CAUSE_INFIX}{msm_fit.cause}"
+             name = f"msm_regimen[{inside}]"
+             floor_records[name] = (floor, why)
++            effective_of[name] = effective
+             # Every cell of this cause, because the projection is pooled across them: no
+             # coefficient is a statement about one regimen or one horizon alone.
+             contributors[name] = tuple(msm_fit.fits)
+@@ -6989,7 +7013,7 @@ def _msm_estimates(
+         floors={name: floor for name, (floor, _) in floor_records.items()},
+     )
+     return _Reported(
+-        estimates=_with_floors(estimates, family, data, floor_records),
++        estimates=_with_floors(estimates, family, data, floor_records, effective_of),
+         index=None,
+         contributors=contributors,
+     )
+diff --git a/tests/studies/evidence/descriptions.py b/tests/studies/evidence/descriptions.py
+index 56db66fce..399d27b32 100644
+--- a/tests/studies/evidence/descriptions.py
++++ b/tests/studies/evidence/descriptions.py
+@@ -14719,8 +14719,8 @@ STUDY_SCENARIOS[(_LONGITUDINAL_MSM_SLUG, "longitudinal_msm_k2_l2_censored_end_j1
+     "10 clusters of 40, two binary treatment nodes with censoring and an end-of-study outcome, "
+     "whose cluster latent moves the outcome of the units treated first against the others, a "
+     "cross-fitted LTMLE of a five-term identity-link working model over five treatment plans, with "
+-    "the treatment and censoring mechanisms declared, the shipped report (a withheld interval "
+-    "counts as a miss)"
++    "learners that return the true treatment and censoring probabilities, the shipped report (a "
++    "withheld interval counts as a miss)"
+ )
+ STUDY_ESTIMANDS[(_LONGITUDINAL_MSM_SLUG, "msm_regimen[s]")] = (
+     "slope of the mean outcome in the share of nodes a fixed plan treats, at a covariate of zero"
+diff --git a/tests/unit/test_estimand_floors.py b/tests/unit/test_estimand_floors.py
+index 028636cc4..70c16de8a 100644
+--- a/tests/unit/test_estimand_floors.py
++++ b/tests/unit/test_estimand_floors.py
+@@ -1165,19 +1165,21 @@ class TestTheWorkingModelScope:
+     def saturated(
+         labels: tuple[str, ...], *, link: str = "identity", weights: Any = None, extra: int = 0
+     ) -> Any:
+-        """One indicator per plan but the first, an intercept, and ``W1`` terms up to five."""
++        """One indicator per plan but the first, an intercept, and signs of the covariates up to
++        five. A few extreme rows would decide the coefficient of a power of ``W1``."""
+         from cleverly.msm import MSM
+ 
+         fill = 5 - len(labels) + extra
+ 
+         def design(label: Any, horizon: int, w: pd.DataFrame) -> np.ndarray:
+-            w1 = w["W1"].to_numpy(float)
++            one, two = np.sign(w["W1"].to_numpy(float)), np.sign(w["W2"].to_numpy(float))
++            signs = [one, two, one * two, np.sign(w["W1"].abs().to_numpy(float) - 0.67)]
+             marks = [np.full(len(w), float(str(label) == name)) for name in labels[1:]]
+-            return np.column_stack([np.ones(len(w)), *marks, *(w1 ** (k + 1) for k in range(fill))])
++            return np.column_stack([np.ones(len(w)), *marks, *signs[:fill]])
+ 
+         return MSM(
+             design=design,
+-            terms=("1", *labels[1:], *(f"W1^{k + 1}" for k in range(fill))),
++            terms=("1", *labels[1:], *(f"sign {k + 1}" for k in range(fill))),
+             link=link,
+             design_kind="known",
+             weights=weights,
+@@ -1346,6 +1348,121 @@ class TestTheWorkingModelScope:
+         want = (self.ENTRY, None) if form == "row" else (FEW_CLUSTER_THRESHOLD, self.OUTSIDE)
+         assert self.reads(result) == want
+ 
++    @pytest.mark.parametrize(("holding", "measured"), [(2, False), (14, True)])
++    def test_a_subgroup_of_few_clusters_reads_no_entry(
++        self, monkeypatch: pytest.MonkeyPatch, holding: int, measured: bool
++    ) -> None:
++        """The two coefficients of a subgroup that two clusters hold are learned from those two.
++        The other coefficients of the model keep the entry."""
++        from cleverly.msm import MSM
++
++        name = "k2_l2_none_end"
++        self.ship(monkeypatch, name)
++        frame = law.draw(law.DESIGNS_BY_NAME[name], 14, "equal40", 3)
++        draws = np.random.default_rng(5).uniform(size=len(frame))
++        frame["V"] = ((frame[law.ID] < holding) & (draws < 0.3)).astype(float)
++
++        def design(label: Any, horizon: int, w: pd.DataFrame) -> np.ndarray:
++            treated = float(str(label) == "always")
++            v, w1 = w["V"].to_numpy(float), w["W1"].to_numpy(float)
++            return np.column_stack([np.ones(len(w)), np.full(len(w), treated), w1, v, treated * v])
++
++        model = MSM(design=design, terms=("1", "s", "W1", "V", "sV"), design_kind="known")
++        result = self.fit(name, {"never": 0, "always": 1}, model, frame=frame)
++        for term in model.terms:
++            own = measured or term not in ("V", "sV")
++            want = (self.ENTRY, None) if own else (FEW_CLUSTER_THRESHOLD, self.OUTSIDE)
++            estimate = result[f"msm_regimen[{term}]"]
++            assert (estimate.estimand_floor, estimate.floor_reason) == want, term
++
++    @staticmethod
++    def treated_by_cluster(name: str, holding: int) -> pd.DataFrame:
++        """A draw whose first ``holding`` clusters alone hold the rows treated at node one."""
++        frame = law.draw(law.DESIGNS_BY_NAME[name], 14, "equal40", 3)
++        frame["A1"] = (frame[law.ID] < holding).astype(float)
++        frame["V"] = 0.5 * frame["W1"]
++        return frame
++
++    @pytest.mark.parametrize(
++        ("holding", "want"),
++        [
++            (2, "no_cluster_variance_plugin"),
++            (3, "few_cluster_estimand_plugin"),
++            (7, "influence_curve"),
++        ],
++    )
++    def test_a_plan_followed_in_few_clusters_is_labelled_as_its_mean(
++        self, holding: int, want: str
++    ) -> None:
++        """With the shipped tables, a coefficient that reads a plan followed in few clusters takes
++        the status that the plan's own contrast takes."""
++        name, plans = "k2_l2_none_end", {"never": 0, "always": 1}
++        frame = self.treated_by_cluster(name, holding)
++        fitted = self.fit(name, plans, self.saturated(tuple(plans)), frame=frame)
++        coefficient = fitted["msm_regimen[always]"]
++        twin = self.fit_means(name, plans, frame=frame)["ate_regimen[always vs never]"]
++        assert coefficient.inference == twin.inference == want
++        assert coefficient.effective_clusters == twin.effective_clusters == holding
++        if holding < 3:
++            return
++        # Only the status reads the followers: the interval keeps the design's count.
++        assert coefficient.reference_df == 12
++        assert twin.reference_df == holding - 2
++
++    def test_a_curve_plan_followed_in_few_clusters_reads_no_entry(self) -> None:
++        name, plans = "k2_l2_none_survival", {"never": 0, "always": 1}
++        base = self.saturated(tuple(plans))
++
++        def design(label: Any, horizon: int, w: pd.DataFrame) -> np.ndarray:
++            return np.column_stack([base.design(label, horizon, w), np.full(len(w), horizon)])
++
++        model = replace(base, design=design, terms=(*base.terms, "t"))
++        want = {2: (FEW_CLUSTER_THRESHOLD, self.OUTSIDE), 14: (12, None)}
++        for holding, reading in want.items():
++            frame = self.treated_by_cluster(name, holding)
++            if holding == 14:
++                frame["A1"] = law.draw(law.DESIGNS_BY_NAME[name], 14, "equal40", 3)["A1"]
++            assert self.reads(self.fit(name, plans, model, frame=frame)) == reading
++
++    @pytest.mark.parametrize("family", ["ltmle_in_sample", "ltmle_cross_fitted"])
++    def test_the_declared_mechanism_reads_the_entry_of_the_known_fits(self, family: str) -> None:
++        """The study's known fits give the true probabilities as learners, which read 40. The same
++        probabilities declared give the same numbers and read the entry."""
++        name = "k2_l2_censored_end"
++        design = law.DESIGNS_BY_NAME[name]
++        nodes: dict[str, Any] = law.columns(design)
++        outcome = nodes.pop("outcome")
++        frame = law.draw(design, 10, "equal40", 102)
++        earlier = [np.zeros(len(frame)), frame["L2"].fillna(0.0).to_numpy()]
++        w1, w2 = frame["W1"].to_numpy(), frame["W2"].to_numpy()
++        declared = {
++            "treatment_probabilities": np.stack(
++                [law.treatment_probabilities(design, w2, past) for past in earlier], axis=1
++            ),
++            "censoring_probabilities": np.column_stack(
++                [1.0 - law.censoring_probability(w1, past) for past in earlier]
++            ),
++        }
++        results = [
++            working_models.subject(design, 10, f"{family}_known_identity").fit(
++                frame, outcome=outcome, id=law.ID, **nodes, **extra
++            )
++            for extra in ({}, declared)
++        ]
++        for name_, learned in results[0].estimates.items():
++            known = results[1][name_]
++            np.testing.assert_allclose(
++                (learned.psi, learned.std_error, *learned.ci),
++                (known.psi, known.std_error, *known.ci),
++                rtol=1e-9,
++                atol=1e-12,
++            )
++        entry = _inference_status.LONGITUDINAL_ESTIMAND_FLOORS[
++            (family, design.package, "msm_identity")
++        ]
++        assert self.reads(results[0]) == (FEW_CLUSTER_THRESHOLD, self.OUTSIDE)
++        assert self.reads(results[1]) == (entry, None)
++
+     def test_a_contrast_of_two_moving_plans_has_no_entry(
+         self, monkeypatch: pytest.MonkeyPatch
+     ) -> None:
+@@ -1399,7 +1516,7 @@ class TestTheWorkingModelScope:
+ 
+     def test_an_identity_entry_covers_the_means_it_can_equal(self) -> None:
+         """A saturated identity model reports the plan means and contrasts with their own
+-        intervals, so its entry is no lower than theirs, on every design."""
++        standard errors, so its entry is no lower than theirs, on every design."""
+         name = "k2_l2_none_end"
+         plans = {
+             "never": 0,
+@@ -1408,7 +1525,7 @@ class TestTheWorkingModelScope:
+             "last": Regimen("last", (0, 1)),
+         }
+         result = self.fit(name, plans, self.saturated(tuple(plans)))
+-        # The W1 column keeps the count at five and moves the coefficients off the plan means, so
++        # The covariate column keeps the count at five and moves the coefficients off the plan means, so
+         # compare the interval where the model is saturated.
+         exact = self.fit(name, plans, self.saturated(tuple(plans), extra=-1))
+         apart = self.fit_means(name, plans)
+@@ -1423,17 +1540,26 @@ class TestTheWorkingModelScope:
+             if not kind.startswith("msm_"):
+                 assert entries[(family, design, "msm_identity")] >= entry, (family, design, kind)
+ 
+-    def fit_means(self, name: str, plans: dict[str, Any], **overrides: Any) -> Any:
++    def fit_means(
++        self,
++        name: str,
++        plans: dict[str, Any],
++        *,
++        frame: pd.DataFrame | None = None,
++        **overrides: Any,
++    ) -> Any:
+         design = law.DESIGNS_BY_NAME[name]
+         nodes: dict[str, Any] = law.columns(design)
++        if frame is None:
++            frame = law.draw(design, 14, "equal40", 3)
++        else:
++            nodes["baseline"] = [*nodes["baseline"], "V"]
+         outcome = nodes.pop("outcome")
+         estimator = designs.subject(design, 14, self.FAMILY, "estimated", **overrides)
+         estimator.regimens = plans
+         with warnings.catch_warnings():
+             warnings.simplefilter("ignore")
+-            return estimator.fit(
+-                law.draw(design, 14, "equal40", 3), outcome=outcome, id=law.ID, **nodes
+-            )
++            return estimator.fit(frame, outcome=outcome, id=law.ID, **nodes)
+ 
+ 
+ # ------------------------------------------------------------ test 8, derived estimates
+diff --git a/tests/unit/test_few_cluster_longitudinal_committed_record.py b/tests/unit/test_few_cluster_longitudinal_committed_record.py
+index 476f713a5..5ba8ab054 100644
+--- a/tests/unit/test_few_cluster_longitudinal_committed_record.py
++++ b/tests/unit/test_few_cluster_longitudinal_committed_record.py
+@@ -324,14 +324,23 @@ def test_the_working_model_primary_reads_the_property_fit() -> None:
+ 
+ def test_the_page_names_the_floors_that_rest_on_refused_fits() -> None:
+     """The page's counts of the keys whose floor comes from lost fits: on 90 of the 96 curve keys
+-    every red cell at the deciding count, and every red below it, lost more than its allowance."""
++    every red cell at the deciding count, and every red below it, was red for its lost fits. Before
++    the last look that takes a lower bound of the lost share above the limit, not the allowance."""
+     columns = ["cell", "j", "design", "family", "link", "gated_decision", "lost"]
+     table = pd.read_csv(msm.STUDY.artifact(record.PROPERTIES))
+     parts = table["cell"].str.extract(
+         r"^(?P<family>ltmle_(?:in_sample|cross_fitted))_(?:known|estimated)_(?P<link>[a-z]+)-"
+         r"(?P<design>[^-]+)-.*__j(?P<j>\d+)__[a-z_]+$"
+     )
+-    table = table.assign(**parts, lost=table["decision_lost"] > table["allowance"])[columns]
++    draws = table[["decision_lost", "decision_look"]].drop_duplicates().itertuples(index=False)
++    reads = {
++        (lost, look): lost > seq.allowance(look)
++        if look == seq.LOOKS[-1]
++        else look >= seq.FIRST_FAIL_LOOK and seq.lost_bounds(lost, look)[0] > seq.LOST_SHARE
++        for lost, look in draws
++    }
++    pairs = zip(table["decision_lost"], table["decision_look"], strict=True)
++    table = table.assign(**parts, lost=[reads[pair] for pair in pairs])[columns]
+     assert table.notna().all().all()
+     red = table[table["gated_decision"] == "fail"].astype({"j": int})
+     keys = ["family", "design", "link"]
+@@ -348,9 +357,17 @@ def test_the_page_names_the_floors_that_rest_on_refused_fits() -> None:
+         ("ltmle_cross_fitted", "k2_l2_censored_competing", "msm_identity"),
+         ("ltmle_in_sample", "k2_l3_none_survival", "msm_identity"),
+     }
+-    assert list(at_top.index[~on_curve & at_top.to_numpy()]) == [
+-        ("ltmle_cross_fitted", "k2_l2_censored_end", "identity")
++    # No end-of-study floor rests on refusals alone. On the one whose reds all lost more than the
++    # allowance, 8 of the 14 lost 32 draws of 3,000, where a red needs 50.
++    assert not at_top[~on_curve].any()
++    cells = table[
++        (table["family"] == "ltmle_cross_fitted")
++        & (table["design"] == "k2_l2_censored_end")
++        & (table["link"] == "identity")
++        & (table["gated_decision"] == "fail")
+     ]
++    cells = cells.assign(cell=cells["cell"].str.rsplit("__", n=1).str[0]).drop_duplicates("cell")
++    assert (len(cells), int(cells["lost"].sum())) == (14, 6)
+ 
+ 
+ @pytest.mark.parametrize("study", [designs.STUDY, msm.STUDY], ids=["s-l2", "s-l3"])
