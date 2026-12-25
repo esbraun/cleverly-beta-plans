@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: triage done (real, S2). [plan.md](plan.md) rev 4 answers the checked independent review ([check](independent-plan-review-check.md)).
+- State: planned. [plan.md](plan.md) rev 5 has passed its own review and the independent one.
 - Branches: none.
 - Open PRs: none.
-- Running jobs: none. `Scratch: ~/x328`
+- Running jobs: none.
 - Open decisions: none.
-- Next step: the repeat review of the new evidence and the stopping table (section 2a, question 4), then code once X326 Part B has merged. Evidence: [drift.csv](evidence/drift.csv) and [pit.csv](evidence/pit.csv), made by the scripts beside them.
+- Next step: code from section 3 of the plan, once X326 Part B has merged (it adds the axis). Evidence: [drift.csv](evidence/drift.csv) and [pit.csv](evidence/pit.csv), made by the scripts beside them.
 
 ## Log
 
@@ -19,3 +19,4 @@ One dated entry per step, newest last.
 - 2026-12-25: plan rev 2 after the plan review. All probes are done.
 - 2026-12-25: repeat review accepted the plan; rev 3 takes its five wording fixes.
 - 2026-12-25: plan rev 4 after the independent review; new fits up to 100,000 rows, weak overlap included.
+- 2026-12-25: repeat review accepted; plan rev 5. The plan phase is done.
