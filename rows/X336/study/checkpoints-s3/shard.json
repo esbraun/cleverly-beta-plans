@@ -1,5 +1,5 @@
 {
- "complete": false,
+ "complete": true,
  "declared": true,
  "head": "89fd4bbcc6d848a1890e859511153a81bf3cfc33",
  "index": 3,
@@ -30,8 +30,13 @@
    "scipy": "1.18.1"
   }
  },
- "runs": [],
- "seconds": 0,
+ "runs": [
+  {
+   "seconds": 8696.9,
+   "started": "2026-12-25T19:39:10+00:00"
+  }
+ ],
+ "seconds": 8696.9,
  "shard": "3/4",
  "slug": "replicate-thin-projections",
  "total": 4
