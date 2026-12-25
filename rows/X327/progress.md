@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: the library, its tests, the study code and the first draft of the docs are on the branch. Implementation review 1 is answered ([review and remediation](implementation-review-1.md)). A repeat review of the fixes and the independent review are running.
-- Branches: `claude/project-thread-b4vxmq` in cleverly-tmle, at 7996c4de01a5, merge base 36006ebb4c60.
+- State: library, tests, docs and study code are on the branch. Every review is answered. The registration code and the notes on the older studies are pushed ([paired probes](moved-studies.md)).
+- Branches: `claude/project-thread-b4vxmq` in cleverly-tmle. The study runs at de96b5af6be1.
 - Open PRs: none.
-- Running jobs: the pilot of `snmm-few-rows` (10,000 fits a cell, in the implementation session), and a one-replicate probe of every registered study for moved row counts.
+- Running jobs: the declared run of `snmm-few-rows` ([brief](runner-brief.md)), in a run-only thread.
 - Open decisions: none.
-- Next step: read the pilot, set the study's sizes and the joint pass test, the design review, the runner brief. Then the probes of plan 5.2, the registration after the run, and `_support_rows.py` once X330's split is in main.
+- Next step: take the artifacts, write the evidence page and the numbers in the docs, update `_support_families/_structural.py`, then the PR.
 
 Decisions made in the implementation:
 
@@ -28,3 +28,4 @@ One dated entry per step, newest last.
 - 2026-12-25: library, tests, study code and docs draft pushed; implementation review 1 (1 blocker, 4 majors) answered.
 - 2026-12-25: repeat review (1 blocker) and independent review (2 majors, both closed before) answered; [pilot](pilot.md) read, sizes stay. Next: design review, runner brief.
 - 2026-12-25: [design review](design-review.md) answered, main merged, [runner brief](runner-brief.md) written. The run of `snmm-few-rows` waits for a runner.
+- 2026-12-25: runner brief handed over; older studies probed, all stand; registration code pushed.
