@@ -6,3 +6,6 @@ x__common_df_copula_diagnostic 0.9542 0.0
 x__common_df_mvt_diagnostic 0.9529 0.0
 x__pointwise_joint_control 0.8475 0.0
 ('ey_regimen[low]', 'ey_regimen[mix]', 'ey_regimen[taper]', 'ate_regimen[mix vs low]', 'ate_regimen[taper vs low]') 156.866450548172
+S1 fit 150 {'min_df': 107.9186} median min_df 107.6 16
+static study fit 150 {'min_df': 63.7309} median min_df 64.5 15
+static+stochastic, 13 members 2000 {'x__t_band': 0.949, 'x__normal_reference_control': 0.94, 'x__model_df_diagnostic': 0.945, 'x__moment_df_diagnostic': 0.944, 'x__common_df_copula_diagnostic': 0.957, 'x__common_df_mvt_diagnostic': 0.956, 'x__pointwise_joint_control': 0.6515, 'min_df': 63.5626} median min_df 63.3 339
