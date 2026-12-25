@@ -68,8 +68,28 @@ A first prototype only dropped the yes/no condition. It left `att` and `atc` sho
 | 132 with a constant level | 1.000, mean SE .0103 | 1.000, mean SE .0166 |
 | 1,166 with none in the untreated level | .954, mean SE .0134 | .955, mean SE .0141 |
 
-The spread of the estimate over all draws is .0135. Two earlier laws (n = 300 with risks .01 and .3, n = 600 with .005 and .02, 660 draws each, one row in two and about one in seven treated) agree: at least .973 without the cell and .993 with it on the constant draws. So here the cell is cautious and no draw needed it. The reviewer's `IPSI` fits did need a repair (15 of 23), and they are out of the supplement's reach.
+The spread of the estimate over all draws is .0135. Two earlier laws (n = 300 with risks .01 and .3, n = 600 with .005 and .02, 660 draws each, one row in two and about one in seven treated) agree: at least .973 without the cell and .993 with it on the constant draws. Here the cell is cautious and no draw needed it, because the constant level held about 135 rows and little of the variance. Section 8 has laws where it is needed.
 
-[regimen_msm.py](regimen_msm.py): `LTMLE(msm=)` over two regimens, where "never" has one outcome value. At 5 inside the range both coefficients read `few_deciding_units_plugin`. At 0, an end of the range, the fit is refused. So this route is closed on X336 and X337.
+[regimen_msm.py](regimen_msm.py): `LTMLE(msm=)` over two regimens, where "never" has one outcome value. At 5 inside the range both coefficients read `few_deciding_units_plugin`. At 0, an end of the range, the fit is refused. That holds for two regimens only. With four regimens nothing withholds: 20 of 20 constant draws show both coefficients and cover 0 ([review2/msm.py](review2/msm.py)).
 
 `TMLE` with a constant arm on the prototype (cost 5 in arm 0): `truncation_curve()` shows no interval at any bound, and `refute()` runs and reads `descriptive`, as for a yes/no outcome.
+
+## 8. The supplement for a level with few units
+
+[small_level.py](small_level.py) (6 to 30 units) and [review2/small.py](review2/small.py) (1 to 3): `LTMLE` of a yes/no outcome at one node, n = 300, a known stochastic regimen, `m` treated rows, untreated risk .1. Only draws in which all treated rows have the same outcome.
+
+| m | treated risk | share treated by the regimen | draws | covered without the cell | with it | mean SE without | with |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | .5 | .5 | 60 | 0 | 0 | | |
+| 2 | .5 | .5 | 35 | 0 | 18 | | |
+| 3 | .5 | .5 | 19 | 0 | 11 | | |
+| 6 | .22 | .5 | 46 | 0 | 46 | .009 | .101 |
+| 6 | .22 | .8 | 46 | 0 | 46 | .004 | .161 |
+| 10 | .14 | .5 | 51 | 0 | 51 | .009 | .075 |
+| 10 | .3 | .5 | 34 | 0 | 34 | .009 | .075 |
+| 20 | .075 | .5 | 49 | 1 | 49 | .009 | .044 |
+| 20 | .14 | .5 | 45 | 0 | 45 | .009 | .044 |
+| 30 | .05 | .5 | 40 | 11 | 40 | .009 | .031 |
+| 30 | .095 | .5 | 35 | 0 | 35 | .009 | .031 |
+
+At 1 to 5 units the bound exceeds 1/2, and `h(1-h)` is then not the largest variance.
