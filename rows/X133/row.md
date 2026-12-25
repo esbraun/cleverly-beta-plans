@@ -1,7 +1,7 @@
 ---
 order: 114
 title: Falsification test of rate double robustness (Liu, Mukherjee and Robins HOIF test) for cross-fitted point TMLE fits (TMLE estimators only, Eric 2026-11-30); pilot and derivation gates; scope `rows/X133/scope.md`
-status: waiting for independent review of plan rev 8 (seven own reviews closed); gate 1 passes with two folds and is weak with ten; gate 2 derived in the plan; progress `rows/X133/progress.md`
+status: waiting for independent review. Plan rev 8 @ plans 6c8b5e8fc78485641f27f6749e37707d47306a2c (seven own reviews closed); gate 1 passes with two folds and is weak with ten; gate 2 derived in the plan; progress `rows/X133/progress.md`
 owner: thread "Plan rate double-robustness test [X133]"
 next: check the independent review's findings and fix the confirmed ones (`guide/early-challenge.md`), then implementation; no library code before that
 feature: 19d | 5 | then X132 inverse-weight calibration and tested balance, then X133 rate double-robustness falsification test | Eric approved the split 2026-12-02; rows 112 to 114. Order follows the survey's priority (X131 high, X132 and X133 medium); none depends on an open row except X132 Part C's `mediation` (after X5)
