@@ -1,5 +1,7 @@
 """Synthetic checkpoint controls. No package imports, draws or fits."""
 
+from concurrent.futures import Future
+import io
 import json
 import os
 from pathlib import Path
@@ -75,6 +77,62 @@ class TestResume(unittest.TestCase):
         (self.role / "manifest.json").unlink()
         with self.assertRaises(driver.Invalid):
             self.load()
+
+    def test_worker_failure_and_success_in_same_batch(self):
+        tasks = {}
+        for name, key in driver.schedule("smoke").items():
+            if key[1] == 1 and key[0] in ("mar", "multimar", "ord_Q_only"):
+                future = Future()
+                if key[0] == "mar":
+                    future.set_exception(RuntimeError("private details"))
+                else:
+                    future.set_result(record(*key))
+                tasks[future] = (name, key)
+        # Deterministically deliver the failed future first.
+        order = sorted(tasks, key=lambda f: f.exception() is None)
+        with patch.object(driver, "as_completed", return_value=order), \
+                patch("sys.stderr", new_callable=io.StringIO) as log, \
+                patch("sys.stdout", new_callable=io.StringIO), \
+                self.assertRaisesRegex(driver.Invalid, "diagnosis"):
+            driver.drain(self.root, self.role, self.meta, tasks, [])
+        marker, = self.role.glob("*.failure.json")
+        self.assertEqual(marker.read_bytes(), log.getvalue().encode())
+        self.assertNotIn("private details", log.getvalue())
+        failure = json.loads(marker.read_bytes())
+        self.assertEqual([failure[k] for k in ("phase", "role", "sc", "i", "stage")],
+                         ["smoke", "D", "mar", 1, "worker"])
+        for future, (name, key) in tasks.items():
+            if future.exception() is None:
+                self.assertEqual((self.role / name).read_bytes(),
+                                 driver.envelope(self.meta, record(*key), *key))
+        with self.assertRaisesRegex(driver.Invalid, "diagnosis"):
+            self.load()
+
+    def test_publication_failure_preserves_marker_and_log(self):
+        name = next(n for n, k in driver.schedule("smoke").items() if k == ("mar", 1))
+        future = Future()
+        future.set_result(record("mar", 1))
+        with patch.object(driver, "publish", side_effect=OSError("private path")), \
+                patch("sys.stderr", new_callable=io.StringIO) as log, \
+                self.assertRaisesRegex(driver.Invalid, "diagnosis"):
+            driver.drain(self.root, self.role, self.meta, {future: (name, ("mar", 1))}, [])
+        marker, = self.role.glob("*.failure.json")
+        self.assertEqual(marker.read_bytes(), log.getvalue().encode())
+        self.assertEqual(json.loads(log.getvalue())["stage"], "publication")
+        self.assertNotIn("private path", log.getvalue())
+        with self.assertRaisesRegex(driver.Invalid, "diagnosis"):
+            self.load()
+
+    def test_storage_failure_keeps_independent_log(self):
+        future = Future()
+        future.set_result({})
+        with patch.object(Path, "open", side_effect=OSError("private path")), \
+                patch("sys.stderr", new_callable=io.StringIO) as log, \
+                self.assertRaisesRegex(driver.Invalid, "marker write failed"):
+            driver.drain(self.root, self.role, self.meta,
+                         {future: (self.key.name, ("mar", 0))}, [])
+        self.assertEqual(json.loads(log.getvalue())["stage"], "validation")
+        self.assertNotIn("private path", log.getvalue())
 
     def test_smoke_loss_blocks_full(self):
         smoke = panel()

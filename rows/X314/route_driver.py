@@ -4,6 +4,8 @@ Use Python -I -B. Fetch plans origin/main before each authorized collect.
 Run one collector at a time. Snapshot only the published JSON tree, keeping
 logs and reports outside it. A restart uses the identical command and the
 latest verified snapshot. Smoke and full have independent directories.
+Preserve stderr separately. A failure marker or failure log requires
+diagnosis before any retry, even if snapshot storage itself failed.
 """
 
 import argparse
@@ -130,6 +132,8 @@ def read_role(folder, meta):
     if not folder.exists():
         return {}
     files = {p.name: p for p in folder.iterdir()}
+    require(not any(name.endswith(".failure.json") for name in files),
+            "failed attempt requires diagnosis before retry")
     jobs = schedule(meta["phase"])
     require(all(not p.is_symlink() and p.is_file() for p in files.values())
             and files.keys() <= jobs.keys() | {"manifest.json"}, "unexpected checkpoint")
@@ -207,6 +211,51 @@ def check_smoke(smoke):
     # require independent resolution before authorizing the full phase.
 
 
+def mark_failure(folder, meta, name, key, stage, exc):
+    # Keep two independent channels. Do not use the publication mechanism
+    # that may just have failed. Even a truncated marker blocks resume.
+    kind, i = key
+    marker = dict(phase=meta["phase"], role=meta["role"], sc=kind, i=i,
+                  stage=stage, manifest_sha256=digest(meta),
+                  exception_sha256=digest([type(exc).__module__, type(exc).__qualname__]))
+    raw = encode(marker)
+    try:
+        print(raw.decode().rstrip(), file=sys.stderr, flush=True)
+    except OSError:
+        pass
+    try:
+        with (folder / name).with_suffix(".failure.json").open("xb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except OSError:
+        return "marker write failed"
+    return "marked"
+
+
+def drain(root, folder, meta, tasks, failures):
+    for future in as_completed(tasks):
+        if future.cancelled():
+            continue
+        name, key = tasks[future]
+        stage = "worker"
+        try:
+            row = future.result()
+            stage = "validation"
+            raw = envelope(meta, row, *key)
+            stage = "publication"
+            publish(root, folder / name, raw)
+        except Exception as exc:
+            failures.append(mark_failure(folder, meta, name, key, stage, exc))
+            for task in tasks:
+                task.cancel()
+            # Preserve other attempts already running when the failure arose.
+            continue
+        print(meta["role"], *key, flush=True)
+    require(not failures, "diagnosis required, preserve stderr and snapshot: " +
+            ", ".join(sorted(set(failures))))
+
+
 def collect(args):
     root, phase, role = args.root, args.phase, args.version
     library = args.library.resolve(strict=True)
@@ -224,24 +273,18 @@ def collect(args):
     done = {(r["sc"], r["i"]) for r in records[role]}
     jobs = schedule(phase)
     with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context("spawn")) as pool:
-        tasks = {pool.submit(capture_one, library, *key): (name, key)
-                 for name, key in jobs.items() if key not in done}
-        failed = []
-        for future in as_completed(tasks):
-            if future.cancelled():
+        tasks, failures = {}, []
+        for name, key in jobs.items():
+            if key in done:
                 continue
-            name, (kind, i) = tasks[future]
             try:
-                raw = envelope(meta, future.result(), kind, i)
-                publish(root, folder / name, raw)
-            except Exception:
-                failed.append(f"{role} {kind} {i}")
+                tasks[pool.submit(capture_one, library, *key)] = (name, key)
+            except Exception as exc:
+                failures.append(mark_failure(folder, meta, name, key, "submission", exc))
                 for task in tasks:
                     task.cancel()
-                # Drain running tasks and preserve all completed records.
-                continue
-            print(role, kind, i, flush=True)
-        require(not failed, "collection interrupted " + ", ".join(failed))
+                break
+        drain(root, folder, meta, tasks, failures)
     check_collect(library, role)
     require(len(read_role(folder, meta)) == len(jobs), "incomplete role")
 
