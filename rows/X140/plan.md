@@ -1,6 +1,6 @@
 # X140 plan: collaborative covariate searches at wide p
 
-Rev 6, 2026-12-25 (rev 5 with one part B step dropped: the node padding, which X137's hazard walk makes needless)
+Rev 7, 2026-12-25. Rev 6 dropped the node padding of part B, which X137's hazard walk makes needless. Rev 7 names the comparison baseline of the acceptance runs as the code with X137, and the `cv_risk` tolerance of part A
 
 Comparison plan under the
 [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md). Baseline and
@@ -163,8 +163,8 @@ today's bits, so each step below is stated by what it leaves out, and nothing ma
   new coefficients, then again at the same coefficients for the score and information. One sweep computes all of them, and the
   largest linear predictor that the separation check reads after the loop. The sums, halvings, stopping rule and
   least-squares fallback are the same operations in the same order, so the coefficients and `converged` are the same bits.
-  It applies to every fit of the search. The deviance keeps its own `errstate` scope inside the sweep, so a user who asks
-  NumPy to raise sees the errors of today. A rejected halving also computes sums that nobody reads; a comment says so.
+  It applies to every fit of the search. The linear predictor and the deviance have their own `errstate` scope inside the sweep, and a
+  rejected or last step makes no score and information, so no step raises or warns about a sum that today's code does not make.
 
 **Considered and dropped.** A cheaper score that is only close to today's, with today's score deciding among the best (rev 1 to 3), failed three reviews,
 each time on data where close was not enough; the exact trial is as fast. Warm starts of the Newton fits change the estimate for near-collinear covariates
@@ -231,7 +231,8 @@ New tests:
 Fixed now, before any candidate run. Fresh process per run, baseline and candidate alternating, 3 pairs per
 cell, one BLAS thread, `n_jobs=1`; report every pair, the median ratio and the range. A
 cell passes when its median meets the limit and no pair is worse than 1.10 times the limit. Budget: 60 min
-and 14 GB a run. Every cell must also give the baseline's selection, `cv_risk` and estimates, exactly.
+and 14 GB a run. Every cell must also give the baseline's selection, `cv_risk` and estimates, exactly; in the A cells `cv_risk` within 1e-12 relative (A4, section 3).
+**The baseline of these runs is the code with X137 and without X140**: cleverly-tmle `394c8a57`, or main once X137 is on it. X137 moves the last digits of survival fits (at most 4.4e-12) and their speed, and neither belongs to this row. No limit changes.
 
 **Fixtures.** Part A: `make(n, p, seed=1)` of `probes/prof_point_common.py`, a binary outcome and treatment on normal covariates,
 `estimands=["ate"]`, default folds (5 outer, 5 selection), `random_state=0`, outcome learner scikit-learn

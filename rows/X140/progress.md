@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: parts A and B are written and tested at cleverly-tmle `952b54d5`; the implementation review is next. Plan rev 6. Baseline: cleverly-tmle `eccc61e2`.
+- State: parts A and B are written and tested at cleverly-tmle `952b54d5`; the first implementation review is remediated (`implementation-review.md`, code at `a36ce9bc`) and its repeat is next. Plan rev 7. Baseline: cleverly-tmle `eccc61e2`.
 - Branches: cleverly-tmle `claude/project-thread-96g4e3`. It holds a merge of X137's branch at 394c8a57 (hazard walk), so X140 merges after X137.
 - Open PRs: none.
 - Running jobs: none.
@@ -24,3 +24,4 @@ One dated entry per step, newest last.
 - 2026-12-25: implementation claimed; part B goes on top of X137's part E, which merges first.
 - 2026-12-25: part A: 27 pinned fits equal bit for bit; the traced peak of a discrete search is the same for 14 and 28 positions.
 - 2026-12-25: part B: every trial compared with its whole position is equal (14 test designs, and 3,569 more trials with n 200 to 4,000 and T 10 to 20, 481 of them at 4 BLAS threads). Rev 6 drops the node padding.
+- 2026-12-25: implementation review 1: two blockers (a lost refusal, a new warning) and three majors, no estimate differs. Fixed at `a36ce9bc`; plan rev 7.
