@@ -33,7 +33,7 @@ def one(i):
         w=g.rows(p.stratum); share=float((w*law.combined_regime(g,s)[:,1]).sum()/w.sum())
         v=np.asarray(q.nuisance.regimes.values,float); j=next(int(c) for c,n_ in q.nuisance.regimes.labels.items() if n_=='learned rule'); v=v[:,:,j]
         m=np.ones(len(v),bool) if p.stratum is None else np.array([f'S={p.stratum}'==q.data.stratum_label(int(c)) for c in q.data.strata])
-        out.append(dict(i=i,real=1-v[m].mean(0).max(),lab=p.label,psi=x.psi,se=x.std_error,lo=x.ci[0],hi=x.ci[1],lo0=y.ci[0],hi0=y.ci[1],theta=t,psi0=y.psi,se0=y.std_error,theta0=t0,share=share))
+        out.append(dict(i=i,real=round(1-v[m].mean(0).max(),9),lab=p.label,psi=x.psi,se=x.std_error,lo=x.ci[0],hi=x.ci[1],lo0=y.ci[0],hi0=y.ci[1],theta=t,psi0=y.psi,se0=y.std_error,theta0=t0,share=share))
     return out
 if __name__=="__main__":
     M,LOW,RAND=(int(x) for x in sys.argv[2:5]); t=time.time()

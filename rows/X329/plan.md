@@ -1,6 +1,6 @@
 # X329 plan: count the followers of a learned rule as one block
 
-Rev 7, 2026-12-24
+Rev 8, 2026-12-25
 
 Code is cited at cleverly-tmle `946392b3`.
 
@@ -60,7 +60,7 @@ So the old label is a real but partial warning with a false reason. A one-sided 
 | S5 at z = 1, the two studies | draws | covered |
 | --- | --- | --- |
 | no one treated | 47 | 0.70 (0.51 to 0.86) |
-| above 0, at most 5% | 647 | 0.867 (0.829 to 0.899) |
+| above 0, at most 5% | 654 | 0.867 (0.829 to 0.899) |
 | 5% to 10%, limit study only | 171 | 0.930 |
 | over 10%, limit study only | 3,723 | 0.957 |
 

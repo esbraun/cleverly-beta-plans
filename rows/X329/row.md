@@ -3,7 +3,7 @@ priority: S3
 title: [Let the learned-rule limit study run again on its S5 cell](scope.md)
 status: waiting for independent review
 owner: project thread "Fix learned-rule limits study rerun [X329]"
-next: Independent reading of the caution at cleverly-tmle `701d4410`, then the PR.
+next: cleverly-tmle PR 1315: CI, then merge.
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: Independent reading of the caution at cleverly-tmle `701d4410`, then the P
 - 2026-12-24: second independent review: no blocker; its findings are fixed on the branch (cluster test, coverage read with the library's interval, texts, copies of the estimate). Plan rev 7.
 - 2026-12-24: Eric chose `supported` plus a caution that gives the true reason.
 - 2026-12-24: [third independent review](independent-review-3.md) of `701d4410`, on the caution only, [checked](independent-review-3-check.md): no blocker or major. The texts must say that the 5% is by weight. Independent review is done.
+- 2026-12-25: the wording and the exact 5% edge are fixed at `8edc2e2b`. PR 1315 opened.
