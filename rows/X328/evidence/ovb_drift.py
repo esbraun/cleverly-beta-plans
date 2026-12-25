@@ -46,6 +46,7 @@ SCALE = {"moderate": 1.0, "weak": 2.0}[OVERLAP]
 B = SCALE * np.array([0.4, -0.3, 0.2, 0.0])
 C = np.array([0.5, -0.4, 0.0, 0.3])
 SIGNAL = int(os.environ.get("SIGNAL", "4"))
+assert P >= SIGNAL, "the law needs its signal covariates"
 B, C = B * (np.arange(4) < SIGNAL), C * (np.arange(4) < SIGNAL)
 STRENGTHS = ((0.03, 0.03), (0.3, 0.2))
 # Parameter: its weights on the arms (0, 1).

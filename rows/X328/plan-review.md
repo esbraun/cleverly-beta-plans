@@ -281,3 +281,5 @@ Read: the diff of rev 4 against its parent, its two files of evidence, the raw d
 Run in the library with scratch outside both repos: a loop that pairs each line at 100,000 rows with its cell;
 `summarize.py` on a copy; `SIGNAL=2 FIRST_SEED=900000 ovb_drift.py OUT 20 4 regime weak 2000 2` and `OUT 40 4 regime weak
 100000 14`; the tipping and robustness fits with main terms and products of the treatment.
+
+**Remediation.** All nine are adopted, in plan rev 5. They are text, one assertion and three docstrings.
