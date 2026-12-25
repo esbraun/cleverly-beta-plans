@@ -1,6 +1,6 @@
 # X337 plan: a targeting floor that follows the outcome's events
 
-Rev 3, 2026-12-25
+Rev 4, 2026-12-25
 
 Code is cited at cleverly-tmle `9d282be4`. Pilot numbers are in [evidence/results.md](evidence/results.md).
 
@@ -48,12 +48,16 @@ Then floor = min(cap, r(y) over groups) and ceiling = 1 − min(cap, r(1 − y) 
 | stochastic policies and tilts over a discrete treatment | the arms, and for each policy all rows, weighted by its probability of the observed arm (no inverse propensity) |
 | baseline strata (`strata=`) | each group above within each stratum |
 | working models over arms | the arms, each within the levels of a discrete modifier. A continuous modifier adds none |
+| controlled direct effect (`intermediate=`) | each arm at each level of the intermediate variable, from the rows of `targeted_rows` (`direct_effect.py:365`), not all observed rows |
 | continuous dose: shifts, working models, curves | one group, or one per stratum. No arm has its own mean there |
 | natural course | one group, or one per stratum |
-| a node of `LTMLE`, blips, SDR | the rows followed at that node, per regimen (and stratum) |
-| longitudinal working model | the rows followed at that node, per regimen-by-horizon cell of the stack |
-| hazard walks | per reported horizon: each cause by followed regimen and by observed treatment level, over the person-visits at risk up to that horizon |
+| a node of `LTMLE`, blips, SDR | the rows followed at that node, per regimen (and stratum). A stochastic regimen weights its rows by its cumulative policy probability (`cumulative_numerator`), with no inverse propensity |
+| longitudinal working model | the rows followed at that node, per regimen-by-horizon cell of the stack, each within the levels of a discrete baseline modifier |
+| hazard walks | per reported horizon: each cause by followed regimen and by observed treatment level, over the person-visits at risk up to that horizon. A hazard working model splits these by a discrete baseline modifier |
+| backward hazard walk | one pair per node panel (`node_panel`, `hazard_backward.py:610`), from its fractional events and risk set ρ with weight wρ |
 | mediation | the observed arms for outcome-scale fits, and the arms for the intermediate probability, each within a stratum |
+
+The definition decides, not the table. The implementation lists every public estimate label and names the group behind it.
 
 **Weights.** m and E use observation weights only. They never include the inverse-probability weight that the sequential solver receives inside `loss_weights`, or the clever covariate.
 
@@ -76,7 +80,9 @@ Then floor = min(cap, r(y) over groups) and ceiling = 1 − min(cap, r(1 − y) 
 - `solve_per_horizon` solves each horizon alone, so each gets its own floor. The shared start is built at the smallest floor and clipped again for each horizon.
 - The one-step and separable walks move all horizons at once, so they take the smallest floor over horizons.
 - `HazardInputs.bounds` stays a scalar interval, so no array bounds are needed.
- A common cause then sits under the floor of a rarer one. A floor for a cause 20 times rarer gave no runaway in 300 draws, and the SD moved by −6% to 3%. A rare first visit before common ones gave none in 119 per-horizon draws and 48 one-step draws, also with the floor at a tenth of the rule. The SD at the last horizon moved by −4% to 2%.
+- `_bounded_records` (`hazard.py:4398`) stamps one set of clipped shares on every horizon. It must compute them per record, at that record's pair.
+
+A common cause then sits under the floor of a rarer one. A floor for a cause 20 times rarer gave no runaway in 300 draws, and the SD moved by −6% to 3%. A rare first visit before common ones gave none in 119 per-horizon, 48 one-step and 170 separable draws, most with the floor at a tenth or a twentieth of the rule. The SD at the last horizon moved by −4% to 2%.
 
 **Ceiling.** It stays at .9995. A hazard near 1 leaves almost nobody at risk, so its clip moves the risk by at most .0005 of those still at risk. An early probe that raised the ceiling to .9999 had 2 runaways that reported convergence.
 
@@ -159,7 +165,7 @@ One new type and one resolver in `utils/bounds.py`: `OutcomeFloor(lower, upper)`
 | rare binary outcome, true Q, wrong g | the rule applies only to declared ranges |
 | the pair from integer weights equals the pair from repeated rows for m, and E follows its formula | the weights are ignored |
 | two arms with risks .00005 and .3, arm means and a working model with an intercept: the pair is the low arm's, and the low arm is within .5 SE of the same draw at a floor of 1e-9 | the arms are pooled |
-| the same comparison for a rule with rare followers, a rare stratum, a rare modifier level and a rare first visit (both hazard algorithms), each inside common arms | a group of 2.2 is missing. The arm-only floor must miss by more than 1 SE |
+| the same comparison for a rule with rare followers, a rare stratum, a rare modifier level a rare first visit (both hazard algorithms), an intermediate level, a modifier level of a longitudinal working model, and a stochastic `LTMLE` policy that rarely draws the common arm, each inside common arms | a group of 2.2 is missing. The arm-only floor must miss by more than 1 SE |
 | on every route, the resolved floor is never above that route's floor today, 1e-5 for the dose curve | the cap is wrong |
 | sequential node: the pair does not move with the propensity | `loss_weights` enters m or E |
 | `check_direction` and the solve receive the same object | the pre-check refuses a fit that can be solved |
@@ -182,9 +188,9 @@ No comparator: R `tmle` has the defect. The reference is the known truth.
 | A | cost (gamma, shape 4), bounds 0 to 1,000,000, point TMLE, 5 folds, declared true outcome function, constant propensity, n = 5,000 | 99% interval of bias/SD inside ±.15, each arm mean and ATE | .9995; `ey0` and `ate` |
 | B | the same outcome, fitted log-link outcome model and logistic propensity, n = 5,000 | SE ratio and coverage gates | none |
 | C | binary, risks .0001 and .02, as A, n = 20,000 | as A | .9995; `ey1` and `ate` |
-| D | hazard `LTMLE`, 6 visits, risks .0075 and .0046, true hazard, constant propensity, n = 20,000, horizons 1 and 6 | as A, at both horizons | .9995; the untreated risk at horizon 6 |
+| D | hazard `LTMLE`, 6 visits, the hazard of the pilots (c = −8) with the first visit's hazard five times higher (about 94 and 20 first-visit events), true hazard, constant propensity, n = 20,000, horizons 1 and 6 | as A, at both horizons | .9995; the untreated risk at horizon 6 |
 | E | the same law, fitted pooled logistic hazard and propensity | as B | none |
-| F | unpruned tree hazards, n = 1,000 and 4,000 (hazard c = −5 and −7), and separable effects | runaways (risk above .5): the 99% upper limit of the rate is at most 1%. Runaways that report convergence: at most .5% | none; the two seeds of section 4 witness the check |
+| F | unpruned tree hazards. Per-horizon walk: c = −5, n = 1,000 and c = −7, n = 4,000, horizon 6; and a rare first visit (hazard .001, later .05, n = 3,000), horizons 1 and 4. One-step walk (n = 1,000) and separable walk (n = 1,500): a rare first visit, first and last horizon | runaways (risk above .5), at every law: the 99% upper limit of the rate is at most 1%. Runaways that report convergence: at most .5% | none; the two seeds of section 4 witness the check |
 | G | two-visit `LTMLE`, cost to 1,000,000, true regressions, constant propensity, n = 5,000 | as A | .9995; the untreated mean |
 | H | working model with an intercept, arm risks .002 and .3, true outcome model, constant propensity, n = 50,000 | as A, low-risk arm | pooled groups in a test, not here: at this law pooling does little harm |
 | I | 1-NN point fits, risks .005 (n = 4,000) and .001 (n = 20,000) in the low arm | SD over its SD at .9995: at most 1.10, and at most 1.25 at the risk of .001 | the floor 1e-9 (ratios 2.2 and 1.8 to 3.3) |
@@ -194,9 +200,9 @@ No comparator: R `tmle` has the defect. The reference is the known truth.
 
 **Why 1.25 at a risk of .001.** That arm has about 10 events and a learner that memorizes. Three pilot blocks gave 1.12, 1.09 and 1.14 (77 draws). The limit is set now, before the study, and the page reports the ratio.
 
-**Sizes.** The rule has a small designed bias: −.05 SD in cell C (8,455 draws by the plan review). At 4,000 draws the 99% half-width is .041 SD, so a cell with that bias passes with probability .9999; at .08 SD it is .97. So A, C, D, G and H take 4,000 draws. B and E take 3,200, raised if the design test needs it. F takes 2,100 fits per law: the gates then allow 10 runaways and 3 that report convergence, and pass with probability above .99 at true rates of .2% and 1 in 4,000. I takes 2,000 pairs per law. The design test computes the product over all gated cells with the pilot biases of A, D, G and H at a few hundred draws each, and raises the sizes until it reaches .90. That pilot runs before the declaration.
+**Sizes.** The rule has a small designed bias: −.05 SD in cell C (8,455 draws by the plan review). At 4,000 draws the 99% half-width is .041 SD, so a cell with that bias passes with probability .9999; at .08 SD it is .97. So A, C, D, G and H take 4,000 draws. B and E take 3,200, raised if the design test needs it. F takes 2,100 fits per law: the gates then allow 10 runaways and 3 that report convergence, and pass with probability above .99 at true rates of .2% and 1 in 4,000. I takes 2,000 pairs per law. The design test computes the product over all gated cells with the pilot biases of A, D, G and H at a few hundred draws each, and raises the sizes until it reaches .90. That pilot runs before the declaration. It also runs 300 fits at each new law of F, with the rule's own floor, and caps the steps of the one-step and separable walks at the same number in both arms, because some tree fits need more than 20,000 steps today.
 
-**Budget.** 15 to 25 CPU-hours at the pilots' .1 to 2 s a fit, most of it in D, E and I. Python only, on the placement of guide/studies.md.
+**Budget.** 30 to 45 CPU-hours at the pilots' .1 to 4 s a fit, most of it in D, E, F and I. Python only, on the placement of guide/studies.md.
 
 ### 5.2 Registered studies
 

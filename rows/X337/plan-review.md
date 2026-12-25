@@ -267,3 +267,83 @@ All six findings are adopted.
 | R4 | 3: call sites resolve the pair through one shared helper |
 | R5 | 5.2: seven studies added, visits counted, the SE bound limited to binary outcomes |
 | R6 | 4: compared with the same draw at 1e-9 |
+
+## Second repeat review (rev 3)
+
+**Verdict: amend then implement.** Counts: 0 blockers, 3 major, 2 minor. The definition of a group in 2.2 is right, and one floor per horizon can be built on the present code. The table still leaves out groups that the definition covers, and two gates of section 5.1 do not fit the new rule.
+
+Plan read: rev 3, plans `19cb568b`. Code: `9d282be4`, read only. "Own group" is the smallest floor over the table's groups and the missing one. The outcome model is the truth and the propensity is a constant where the true one depends on the covariate, as in R1.
+
+### S1. Major: three public fits still have a reported mean without a row
+
+The helper of section 3 "builds the groups of 2.2", so a group that is absent from the table is not built.
+
+- **Controlled direct effect** (`intermediate=`). The fit reports each arm's mean at each level of the intermediate variable (`tmle.py:3046`). Rows at the other level have a clever covariate of zero, but the solver gets `data.observed` as its mask (`tmle.py:10531`), so "the observed arms" pools the two levels. The set to use is `targeted_rows` (`direct_effect.py:365`).
+- **Working model over regimens with a baseline modifier**, by recursion or by hazard. `RegimenMSM` evaluates its design on the baseline frame. The row for working models over arms splits by a discrete modifier. The longitudinal row does not, and neither does the hazard row, which `hazard_msm` uses.
+- **Stochastic policy inside `LTMLE`.** "Followed" means a positive policy probability (`regimen.py:1083`), so a policy that rarely draws the common-outcome arm pools it with full weight. The point row weights by the policy. The `LTMLE` row does not. The hazard walk is safe where its groups also include the observed treatment levels.
+
+Public fits, n = 200,000, common risk .3. Bias is in units of the mean reported SE:
+
+| reported mean | truth | draws | plan's groups | own group | 1e-9 |
+| --- | ---: | ---: | --- | --- | --- |
+| untreated mean at intermediate level 0 | .00004 | 5 | **3.30, coverage 0** | .27 | .95 |
+| modifier level 0 in a saturated `LTMLE` working model | .00004 | 5 | **4.46, coverage 0** | -.12 | -.14 |
+| `LTMLE` policy that draws the common arm with probability .00001 | .00006 | 12 | **1.14** | .02 | -.03 |
+
+In the first two rows the estimate is pinned at the plan's floor: .000127 in every draw, with an SD of 3e-7. These groups hold about 2 to 7 events, as in R1. The severity is major and not blocker because the general definition is already right and only its table is short.
+
+**Fix.** Add rows for arm by intermediate level, and for regimen by horizon by level of a discrete baseline modifier (recursion and hazard). Weight the rows of a stochastic regimen by its cumulative policy probability (`cumulative_numerator`), with no inverse propensity. Add the three fits to the group test of section 4.
+
+### S2. Major: cell D will fail its new gate at horizon 1
+
+At n = 20,000 the untreated arm has 4.0 events at the first visit, and 1.6% of draws have none. The plan itself promises nothing below about 10. I simulated the first visit of that law, where the hazard fluctuation is a point fluctuation:
+
+| n | untreated events | draws | untreated bias / SD, rule | 1e-9 | .9995 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 20,000 | 4.0 | 4,400 | **-.13** (error .015) | .01 | -.73 |
+| 45,000 | 8.8 | 700 | -.04 (error .04) | -.01 | -1.68 |
+| 60,000 | 12.0 | 900 | .03 (error .03) | .04 | -2.05 |
+
+With 4,000 draws the gate needs an observed bias within .109 SD. At -.13 it passes about 1 time in 8. The size search cannot repair this, because more draws do not move a bias. The treated arm is fine at every size (.02 to .04).
+
+**Fix.** Run cell D at n = 60,000, or raise its first-visit hazard until each arm expects at least 12 events. Update the budget. The .9995 control can then be required to fail at horizon 1 too.
+
+### S3. Major: no gate covers the stability of the smaller floors
+
+R1 lowers the hazard floor most where a rare first visit comes before common ones. Cell F has two constant-hazard laws and does not name its horizons. If it runs at the last horizon only, as the earlier pilots did (`hz11.py`, `sep.py`), the floor of rev 3 is the floor of rev 2 there. The new evidence is good but small: 0 runaways in 119 per-horizon draws and 48 one-step draws give 99% upper limits of 3.8% and 9.2%, against the 1% of cell F. No separable fit was run at such a law.
+
+**Fix.** Add a law with a rare first visit to cell F, for example that of `early.py` (first hazard .001, later .05, horizons 1 and 4), with both hazard algorithms and the separable walk, under the same two gates. State the horizons of every law in F.
+
+### S4. Minor: one record of clipped shares serves all horizons
+
+`_bounded_records` (`hazard.py:4398`) computes one set of shares from one `HazardInputs` and stamps it on every horizon's record. With one floor per horizon it would report the shares at the wrong pair.
+
+**Fix.** Say that shares are computed per record, at the pair that record stores.
+
+### S5. Minor: the rule is not defined for the backward walk
+
+`hazard_backward.py` gives `walk_curve` one panel per node. Later sub-nodes hold fractional events p/ρ on a fractional risk set ρ, and ρ sits in `loss_weight` together with the inverse-propensity weight (`node_panel`, `:610`). 2.2 excludes `loss_weights`, so it is unclear whether ρ counts.
+
+**Fix.** State one pair per node panel, with weight wρ and without the inverse propensity.
+
+### Checked, no finding
+
+- **One floor per horizon.** `_target` (`hazard.py:4547`) solves each horizon from the same start and keeps only that horizon's slice. For free cells, clipping at the smallest floor and then at a larger one equals one clip, since `clip_logits` acts on each logit under an unchanged ceiling. The collaborative walk solves one regimen and horizon at a time through the same function.
+- **Walks that move all horizons.** One-step, separable and `target_hazard_msm` each hold one state, so the smallest floor is the only consistent choice.
+- **The one-step check** can be built: the initial loss is `losses[0]`, and a refused step uses the present halving.
+- **ATT, ATC and shifts.** Their target weights are bounded by positivity relative to the arm, so the arm floor changes only the constant. They need no row.
+- **Study names.** The seven added names are real studies.
+
+Closed: R2, R3, R4, R5, R6. Closed except for the points named: R1 (S1, S2, S3).
+
+## Remediation of the second repeat review (rev 4)
+
+All five findings are adopted.
+
+| finding | change |
+| --- | --- |
+| S1 | 2.2: rows for the controlled direct effect, modifiers of longitudinal and hazard working models, and weighted stochastic regimens. The definition decides over the table. 4: the three fits join the group test |
+| S2 | Cell D raises the first visit's hazard five times: about 20 untreated events, and a simulated bias under .01 SD |
+| S3 | Cell F names its horizons and adds a rare first visit for the per-horizon, one-step and separable walks, under the same gates. A new separable pilot has no runaway in 170 draws |
+| S4 | 2.4: shares are computed per record |
+| S5 | 2.2: one pair per node panel, with weight wρ |

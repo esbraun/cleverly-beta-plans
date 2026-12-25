@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: plan rev 3 written, its last fixes in review; no library code
+status: plan rev 4 written, its last fixes in review; no library code
 owner: thread "Fix wrong intervals from wide outcome bounds [X337]"
 next: the repeat review of the fixes, then the independent challenge ([plan.md](plan.md))
 ---
@@ -14,3 +14,4 @@ next: the repeat review of the fixes, then the independent challenge ([plan.md](
 - 2026-12-25: [plan](plan.md) rev 1: a floor of mean / (√E log E), with E the effective events, and a likelihood check in the hazard walk. Rare-event hazard fits had the same bias. Two simpler rules failed on stability ([pilots](evidence/results.md)).
 - 2026-12-25: [plan review](plan-review.md): amend, 1 blocker and 8 major, all adopted. Rev 2 sets the floor by arm, resolves it in the caller, caps it at each route's floor today, and compares the hazard walk's loss with the initial fit's.
 - 2026-12-25: repeat review: 1 blocker, 1 major, 4 minor, all adopted in rev 3. A rule, stratum or early horizon inside a common arm needs its own floor, so a group is now the set of rows behind one reported mean.
+- 2026-12-25: second repeat: 0 blockers, 3 major, 2 minor, all adopted in rev 4 (three missing groups; cells D and F).

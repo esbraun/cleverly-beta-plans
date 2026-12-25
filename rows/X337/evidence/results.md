@@ -118,3 +118,17 @@ No runaway. No one-step walk had a loss above its start at any step. The SD at h
 | .004, 10,000 | 30, 30 | 1.00, 1.00 and 1.00, 1.00 | .95, 1.17 and .94, 1.02 |
 
 A rule, a stratum and a first visit that are rare inside common arms: see R1 of [plan-review.md](../plan-review.md).
+
+## Added for rev 4
+
+**First visit of cell D** (`h1.py`, true hazard, constant propensity, n = 20,000, 2,000 draws). Bias in SDs, treated and untreated:
+
+| first-visit hazard | events | .9995 | rule |
+| --- | --- | --- | --- |
+| as piloted | 18.6, 3.9 | .28, -.77 | -.02, -.15 |
+| three times | 56.5, 11.7 | .06, -.31 | -.01, -.04 |
+| five times | 94.2, 19.7 | .02, -.12 | -.01, .00 |
+
+The first row agrees with the plan review's own script (-.73 and -.13).
+
+**Separable walk with a rare first visit** (`seph1.py`, trees, 3 visits, n = 1,500, first hazards a tenth of the later ones, horizons 1 and 3, floor at a twentieth of the rule): 170 draws, no risk above .14 with either floor. SD ratios .98 and 1.03 for the common cause at the last horizon, 1.17 and 1.21 for the rare cause.
