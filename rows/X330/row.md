@@ -1,8 +1,8 @@
 ---
 title: Split the support registry by estimator family and derive each label's scope from its study
-status: part A (the split) reviewed, waits for cleverly-tmle PRs 1318 and 1321; no result changes
+status: part A (the split) in CI as cleverly-tmle PR #1322; no result changes
 owner: Claude thread "Split the support registry [X330]"
-next: Rebuild part A by script on main after PRs 1318 and 1321, and merge it. Then part B, tests only ([plan](plan.md)).
+next: Merge PR #1322 once CI is green, and tell the open branches to follow [carry-over.md](carry-over.md). Part B, tests only, has its own thread ([plan](plan.md)).
 ---
 
 ## Log
