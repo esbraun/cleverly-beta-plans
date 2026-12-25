@@ -225,3 +225,239 @@ The old-rule controls cover `.87792` and `.87604`, against `.947625` and `.94675
 I did not fetch or read either parquet file, run a test or study, import the library or its numerical dependencies, or modify the workspace. Consequently, I could not independently reconstruct draw-level flags, bootstrap SE-ratio intervals, the exact plug-in one-sided minimum, or realized fit behavior from execution. I could verify the summary tables, numerical identities, gate logic and source-level routing.
 
 I read only `plan.md` rev 7 and `scope.md` in the specified planning directory.
+_Second pass, 2026-12-25 (UTC). Row X326, Part B, cleverly-tmle 9abbff7f..21e357e4. The text below is unedited._
+
+**Verdict — Request changes.** The new width cap can be bypassed, and the study's published scope verdicts no longer agree with the registry.
+
+**4 blockers · 2 major · 0 minor**
+
+## Findings
+
+### 1. Blocker — An unrecognized pipeline hides a wide logistic regression
+
+`src/cleverly/_design_width.py:513–514`, `src/cleverly/validation/_interpretation.py:1173–1175`
+
+**Input.** A supported five-fold binary TMLE with 2,500 observations, ten covariates, sufficient events, an ordinary logistic outcome regression, and this treatment learner:
+
+```python
+make_pipeline(
+    MinMaxScaler(),
+    PolynomialFeatures(2, include_bias=False),
+    LogisticRegression(max_iter=2000),
+)
+```
+
+The treatment regression fits 65 columns. Its squared width is **1.69**, against the permitted 0.05.
+
+`donsker()` recognizes only a limited set of pipeline transformations. `MinMaxScaler` makes this pipeline adaptive, so `_countable` returns `None` before examining its logistic regression. The outcome regression supplies a count of ten, giving 0.04 and allowing the measured row.
+
+Replacing `MinMaxScaler` with `StandardScaler` causes the cap to work. The same escape exists for `FunctionTransformer`, other preprocessing wrappers and pipelines ending in a mixed Super Learner. It also affects a plug-in fit with an eligible treatment learner and an expanded outcome regression.
+
+The new test at `tests/unit/test_ovb_limit_plain_registry.py:211` exercises only a recognized pipeline.
+
+**Confidence:** High.
+
+**Smallest fix.** Separate recognition of a column-fitting final estimator from recognition of its statistical class. Return an unreadable width when a linear final estimator has an unsupported transformation. Add a test using the pipeline above alongside the existing polynomial test.
+
+### 2. Blocker — An undeclared width is treated as an exact count
+
+`src/cleverly/_design_width.py:516–520`, `src/cleverly/_design_width.py:674–682`
+
+**Input.** A cross-fitted treatment learner declaring `cleverly_learner_family = "parametric"` that internally constructs pairwise products, without implementing `cleverly_design_columns`.
+
+With ten covariates and 2,000 observations, the learner can fit 55 distinct main and interaction terms. Its actual squared width is 1.5125.
+
+`_declared` correctly returns a `DesignColumns` record with `lower_bound=True`. The new `_countable` discards that flag and returns ten. The fit passes at exactly 0.05.
+
+This contradicts the new function's promise at lines 475–477 that unreadable linear widths are infinite. The existing in-sample width machinery already distinguishes a lower bound from a measured count.
+
+`tests/unit/test_design_width.py:129` even supplies an `UndeclaredLogistic` fixture. The new parameterization tests a broken declaration and omits this case.
+
+**Confidence:** High.
+
+**Smallest fix.** Retain the `DesignColumns` object and return `math.inf` when `lower_bound` is true. Test both a missing declaration and a declaration that raises.
+
+### 3. Blocker — Excluding the treatment column removes a real interaction when the main effect is absent
+
+`src/cleverly/_design_width.py:520`, `src/cleverly/_design_width.py:741–765`
+
+**Input.** A supported cross-fitted binary TMLE with 4,000 observations, five covariates, a main-terms propensity regression and this outcome learner:
+
+```python
+make_pipeline(
+    PolynomialFeatures(
+        degree=(2, 2),
+        interaction_only=True,
+        include_bias=False,
+    ),
+    LogisticRegression(max_iter=2000),
+)
+```
+
+There are ten covariate pairs and five treatment-by-covariate products. There is no standalone treatment column.
+
+The existing polynomial reader correctly calculates fifteen total columns. `_countable` always subtracts the original treatment count, yielding fourteen.
+
+| Count | Squared width | Reading |
+|---|---:|---|
+| Actual 15 | 0.05625 | Descriptive |
+| Recorded 14 | 0.04900 | Licensed |
+
+All fifteen terms involve covariates. This violates the new rule that treatment-by-covariate products count.
+
+**Confidence:** High.
+
+**Smallest fix.** Track how many standalone treatment directions survive the transformation and subtract that number. Add a boundary test for an interaction-only expansion with its first degree excluded.
+
+### 4. Blocker — Forty adaptive coverage cells pass an impossible registry-scope gate
+
+`src/cleverly/validation/_interpretation.py:3528–3529`, `docs/technical-reference/method-evidence/ovb-limit-plain.md:166,175,805,925`
+
+**Input.** The study's own AC10 and AB10 fits at either gated strength.
+
+The revised page correctly says their spline models construct eighteen covariate columns. At 2,000 observations,
+
+\[
+d^2/n=18^2/2000=0.162>0.05.
+\]
+
+Consequently **zero draws** of either adaptive design can satisfy the current registry row.
+
+Nevertheless, the committed default-level results report:
+
+| Cell | Published in-scope share across ends and strengths | Actual registry share |
+|---|---:|---:|
+| AC10 | 99.9208%–99.9792% | 0% |
+| AB10 | 99.7917%–99.8833% | 0% |
+
+The gate requires a 99% lower confidence bound of at least 90%.
+
+`tests/studies/ovb_limit_plain.py:617–625` checks the estimate label and event count alone, assuming the design fixes every remaining axis inside the row. That assumption ceased to hold in this diff. The design test at `tests/unit/test_ovb_limit_plain_design.py:170–184` does not check the new width axis.
+
+This affects 40 default-level positives, two designs × ten ends × two strengths. Their empirical coverage remains useful. Their published registry-scope verdict is false. The adaptive designs do not supply the three parametric registry rows, so this finding does not invalidate those rows' measured coverage.
+
+**Confidence:** High.
+
+**Smallest fix.** Distinguish the adaptive study's support-and-events diagnostic from registry membership. Correct the gate description, published tables and verdict accounting under an explicit evidence revision. Test actual registry membership on the adaptive designs as well as on the licensing designs.
+
+## Major findings
+
+### 5. Major — Equivalent main-terms regressions can lose their measured reading
+
+`src/cleverly/_design_width.py:516–520,584–589,709–721`
+
+**Input.** The C5 continuous design with 2,000 observations and ten covariates. Replace its unpenalized linear outcome regression with:
+
+```python
+make_pipeline(
+    PolynomialFeatures(1, include_bias=False),
+    SplineTransformer(
+        n_knots=2,
+        degree=1,
+        include_bias=True,
+        extrapolation="linear",
+    ),
+    LinearRegression(),
+)
+```
+
+The first transformation is the identity. The second supplies two affine basis functions per input that sum to one. With an intercept and linear extrapolation, the outcome regression spans exactly the original main-terms regression, including on held-out observations.
+
+The width reader marks the identity transformation as an expansion. The spline reader then counts both basis functions per input and loses the indicator treatment flag. It returns 22 total columns, and the new reader subtracts one, leaving 21.
+
+The recorded width is 0.2205 instead of 0.05. A fit equivalent to the measured C5 regression becomes descriptive.
+
+The existing design-width reader uses conservative spanning counts for some compositions. Reusing those counts as the exact number of fitted covariate columns introduces this discrepancy.
+
+**Confidence:** High for the count and mathematical equivalence. I could not execute the fit.
+
+**Smallest fix.** Preserve the untransformed state through identity polynomial steps. Add an equivalence test comparing predictions and registry readings with the original C5 learner.
+
+### 6. Major — The fixed-strength evidence also licenses estimated benchmark strengths without stating the condition
+
+`src/cleverly/validation/_interpretation.py:3481–3485,3543–3549,3619–3621`
+
+**Input.** A supported C5 fit with `benchmark=` computed on the same observations, whose resulting multiplier is below 0.273861.
+
+The study fixes the strengths before sampling. The row's theory also expressly concerns fixed strengths. The benchmark instead estimates both gains from the data. `_benchmark_strengths` hands those gains to the ordinary bound calculation, and `_limit_reading` receives only their realized multiplier.
+
+For a population benchmark target, the first-order expansion of the upper end contains
+
+\[
+IF_\psi+S\,IF_{\sigma\nu}+\sigma\nu\,IF_S.
+\]
+
+The reported fixed-strength variance omits the last term. The lower end has the corresponding negative signs.
+
+There is a legitimate narrower interpretation in which the observed benchmark supplies a sensitivity scenario and is subsequently held fixed. The new coverage sentence does not explain that restriction. No study cell checks coverage of a population benchmark-calibrated end.
+
+**Confidence:** High on the routing and variance distinction. Medium on how users intend to interpret benchmark calibration.
+
+**Smallest fix.** State explicitly that the reading treats benchmark gains as fixed and excludes uncertainty in their estimation. If the reading is intended to cover a population benchmark target, make that use descriptive pending separate evidence. Test both benchmark and declared-strength calls.
+
+## Checks with no finding
+
+### Registry and consumers
+
+No finding in the routing for ordinary supported fits, apart from the width and benchmark issues above.
+
+| Row | Outcome | Folds | Estimands | Minimum \(n\) | Maximum multiplier | One-sided levels |
+|---|---|---|---|---:|---:|---|
+| Plain | Continuous | 5, 10 | ATE, ATT, ATC, EY1, EY0 | 2,000 | 0.273861 | .95, .975 |
+| Plain | Binary | 5, 10 | Same | 2,000 | 0.273861 | .95, .975 |
+| Plain | Binary | In sample | Same | 2,000 | 0.707107 | .95, .975 |
+| Plug-in | Continuous | 5 | ATE, ATT, ATC | 1,000 | 0.707107 | .975 |
+
+The binary rows require 275 events and non-events in each arm. The estimator, known-mechanism, inference, targeting, weighting, clustering, missingness, strata and repeat restrictions are consistent with the intended plain rows. Experimental estimates withdraw the license.
+
+The robustness-value reading uses its own inverted strength. Plain E-values continue to read the estimate's width fault independently. I found no leakage of these new rows into E-values.
+
+The numerical caps equal the maximum main-terms widths of the licensing cells. Applying them to other bases is a theory-based extrapolation. The study does not establish that equal column counts guarantee equal finite-sample bias across bases, penalties, conditioning and covariate distributions.
+
+### Theory
+
+No finding in the unchanged numerical limit calculations within the requested scope.
+
+I checked the multiplier, the signed bound ends, the signed influence-curve combination including covariance, the one-sided critical value, the zero-strength reduction, the moved binary-mean rule, and inversion of the same limit for robustness values.
+
+The study targets each population bound end separately, including ends outside the outcome range. Its coverage indicator uses the correct outer side. The primary two-sided interval about an end is distinguished from the reported one-sided limit.
+
+### Independent recomputation
+
+I integrated the four outcome/law combinations independently using standard-library Python. The largest absolute discrepancy from any committed property target was **\(1.06\times10^{-12}\)**.
+
+The coverage minima recomputed from the licensing cells are:
+
+| Registry row | 95% | 97.5% |
+|---|---:|---:|
+| Cross-fitted continuous | 0.940583 | 0.970250 |
+| Cross-fitted binary | 0.939292 | 0.969083 |
+| In-sample binary | 0.948400 | 0.973300 |
+
+The added shortfall table agrees with the committed estimates and confidence bounds, including the endpoints whose rounded confidence limits appear to equal nominal coverage.
+
+I also independently checked the exact binomial tails of the published coverage, refusal, scope-share and level-gain intervals. The largest tail-probability discrepancy was below \(1.1\times10^{-12}\).
+
+| Check | Recomputed result |
+|---|---|
+| Primary accuracy | 100/100 pass |
+| 95% positive coverage intervals | 210/210 within 0.92–0.98 |
+| 97.5% positive coverage intervals | 210/210 above 0.955 |
+| Low-level controls | 100/100 pass |
+| High-level controls | 100/100 pass |
+| Old-rule controls | 2/2 pass |
+| Maximum refusal upper bound | 0.000525 |
+| Minimum level-gain lower bound | 0.015762 |
+| Recorded failed property replicates | 0 |
+
+These reproduce the **622 arithmetic verdicts under the recorded definitions**, subject to finding 4.
+
+The 97.5% gate is a coverage floor only. An excessively wide 97.5% limit could pass it, including the paired-level gain check. That is a limitation of the preceding study design, explicitly reflected in its declared gate. I found no evidence of such inflation in the committed results. The largest positive-cell 97.5% coverage was 0.9848.
+
+I found no evidence that the new numerical width thresholds were selected by optimizing the coverage estimates they judge. The event threshold is derived from primary-draw event counts under a declared rule, independently of the property coverage stream.
+
+## What I could not check
+
+I did not run the library, tests or studies, or read the excluded parquet files. I could verify the twelve cited plug-in cells' published calibration intervals, but could not independently reconstruct their claimed minimum one-sided coverage from the two-sided summaries. That requires the replicate-level data.
+
+The pipeline counterexamples are static derivations from the final code. The end-to-end support labels and numerical equivalence of those particular fitted examples remain unexecuted.
