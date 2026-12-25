@@ -6,12 +6,12 @@ Opened on 2026-12-24 by the X326 plan (section 9, last question). Not triaged.
 
 A registry row caps the adjustment columns as a share of the rows, p/n (`covariates_per_row_max`), and most rows set no `n_max`. For the ends of the
 omitted-variable bound with cross-fitting, the bias in standard errors grows with the strength times p/sqrt(n), not with p/n
-([X326 plan](../X326/plan.md), section 2, "Finite-sample bias"). So at a fixed p/n cap the bias that a row admits grows with sqrt(n), and
+(X326 plan (archived), section 2, "Finite-sample bias"). So at a fixed p/n cap the bias that a row admits grows with sqrt(n), and
 a large fit can sit inside a row whose cells never measured it. X326 caps p^2/n on its own rows, which bounds both.
 
 ## Evidence
 
-[X326 pilot.csv](../X326/evidence/pilot.csv): GLM nuisances, multiplier .274, 10 folds. Largest bias over the five estimands, both outcomes and both ends, 450 to 750 draws a fit (error of a bias about .04 to .05 SE):
+[X326 pilot.csv](evidence/x326-pilot.csv): GLM nuisances, multiplier .274, 10 folds. Largest bias over the five estimands, both outcomes and both ends, 450 to 750 draws a fit (error of a bias about .04 to .05 SE):
 
 | n | p | p/n | p/sqrt(n) | largest bias, SE |
 | ---: | ---: | ---: | ---: | ---: |

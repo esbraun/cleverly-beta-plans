@@ -216,4 +216,4 @@ So the license is on the safe side and the limits are not far too wide.
 
 The tried fix is `fix.patch`, against `21e357e4`. The probes are beside it.
 
-The tried fix is [fix.patch](evidence-review-b/fix.patch), against `21e357e4`. The probe scripts are beside it; those that write a table need a folder `data`.
+The tried fix is `fix.patch`, against `21e357e4`. The probe scripts are in the archived row, and `nc_coverage.py` is beside this file; those that write a table need a folder `data`.
