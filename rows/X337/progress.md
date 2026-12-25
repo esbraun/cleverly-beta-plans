@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: the code, its tests and the docs are written and pushed. The implementation review is running.
-- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `9d41f90b`, merge base with main `36006ebb`.
+- State: the findings of the [implementation review](implementation-review.md) are fixed and pushed. A repeat review is next.
+- Branches: cleverly-tmle `claude/project-thread-mf2t03`, merge base with main `36006ebb`.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
 - Running jobs: none.
 - Open decisions: plan section 9, each with a default.
-- Next step: fix the review's findings, then hand the commit to the independent review. Support-row labels move last, after X330 is on main (`_support_rows.py` derivative rows, G27, G39 and their tests).
+- Next step: the repeat review, then hand the commit to the independent review. Support-row labels move last, after X330 is on main (`_support_rows.py` derivative rows, G27, G39 and their tests).
 
 ## Decisions made while building
 
@@ -18,7 +18,8 @@
 - Hazard groups are the followers of each regimen, weighted by policy probability, and on held designs each observed baseline level. A bounded node uses event means on the raw scale. The joint stack takes the widest of its two pairs.
 - The likelihood check of the hazard walks also runs at an explicit number.
 - Mediation: an explicit number skips the root check. The incremental loop checks once, after its last pass. Strata do not exist there.
-- A constant arm cell explains a fit without a root per estimate. Otherwise every estimate of the solve takes `separated_score_plugin`. When one fold of a fold-specific fit has no root, the fit reports `converged=False` and a warning, and keeps its interval.
+- An estimate takes `separated_score_plugin` when its own score column, or one it reads, has no solution on the rows of the solve. A linear program decides. Other estimates of the solve keep their intervals. A fold-specific fit with one such fold reports `converged=False`, and the same rule withholds.
+- Hazard walks clip after every step, so their group tests read the resolved pair and not the estimate.
 - The floor of a working model stacked over cells is the smallest over the cells, so it can differ from the per-regimen fits in the start clip.
 - The four missing-outcome comparisons with R `tmle` pass .9995. The other comparisons with R `tmle` at its default stay on "auto" until the screen of plan 5.2 shows whether a draw clips. A leg that moves gets the number.
 
@@ -36,3 +37,4 @@ One dated entry per step, newest last.
 - 2026-12-25: review of rev 6 answered; plan rev 7.
 - 2026-12-25: repeat review of rev 7 answered; plan rev 8.
 - 2026-12-25: code, tests and docs pushed at `9d41f90b`; implementation review started.
+- 2026-12-25: implementation review: 4 blockers, 5 majors, 6 minors, 2 nits; all fixed, B2 in part ([table](implementation-review.md#remediation)).
