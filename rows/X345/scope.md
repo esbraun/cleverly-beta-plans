@@ -12,7 +12,7 @@ S1. On main, `att` or `atc` asked for alone reads `supported` under row T02.cont
 
 ## Evidence
 
-[probes/repro.py](probes/repro.py): 480 draws of n = 1,000, `q_bounds=(0, 3000)`, default folds, linear outcome model. The cost has mean 5 in arm 1. In arm 0 it is positive with probability .002 and then has mean 1,000, so the true control mean is 2 and every true effect is 3. One draw was refused because a cost lay outside the declared bounds.
+[probes/cost_arm.py](probes/cost_arm.py): 480 draws of n = 1,000, `q_bounds=(0, 3000)`, default folds, linear outcome model. The cost has mean 5 in arm 1. In arm 0 it is positive with probability .002 and then has mean 1,000, so the true control mean is 2 and every true effect is 3. One draw was refused because a cost lay outside the declared bounds.
 
 | arm 0 | draws | estimate | coverage | mean estimate | mean SE |
 | --- | --- | --- | --- | --- | --- |
