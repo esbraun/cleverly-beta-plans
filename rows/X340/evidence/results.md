@@ -4,9 +4,9 @@ Code: cleverly-tmle `36e56a91`. Every draw is fitted at its bound and again at $
 
 $R$ is the reading of plan section 2: the SE of the curve at the bound, over the root of the squared SE and the squared mean of the same curve at the raw weights.
 
-## 1. Pooled over 71 configurations with a numeric bound
+## 1. Pooled over 71 estimates of 30 configurations with a numeric bound
 
-Only configurations whose unclipped fit covers at least .925 (`pool.py`, 10,940 intervals).
+Only estimates whose unclipped fit covers at least .925 (`pool.py`, 10,940 intervals from 4,660 draws, up to three correlated ones a draw).
 
 | $R$ | intervals | clipped fit covers | unclipped fit, same draws |
 | --- | --- | --- | --- |
@@ -69,9 +69,16 @@ It separates the two strata of X338's finding 8 and withholds the smooth modifie
 
 ## 5. Where the reading is weak
 
-- **Few followers in the clipped cells.** Law D at 16,000 rows has about 8 followers in its rare cell. The unclipped fit covers .860 there, the clipped one .750. The .21 of the fits that the cut shows cover .651, because a draw with few or no followers in the cell reads $R$ near 1. The reading sees followers only.
+- **Few followers in the clipped cells.** Law D at 16,000 rows has about 8 followers in its rare cell. The unclipped fit covers .860 there, the clipped one .750. The .21 of the fits that the cut shows cover .651, and the unclipped fit covers .651 on the same draws, because a draw with few or no followers in the cell reads $R$ near 1. The reading sees followers only.
 - **Near the cut.** Law G with q .5, estimate `always`, .1% clipped: median $R$ .898, coverage .875 (.950 unclipped). The cut shows .30 of the fits, 24 of them, which cover .833.
+
+- **On the cut.** Five configurations with median ratios of .92 to .97 (law F at .12; law G with a0 0 and slope .2 or .3, a wrong outcome model, bounds .10 and .11): 1,128 shown intervals cover .942, the unclipped fit .948 on the same draws. 11 are lost and 5 gained.
+- **A derived contrast** (`shared.py`, written by the plan review: law D with p .2, g .12, a shared covariate of effect 24, bound .04, 16,000 rows, 100 draws). Median ratio .965 for `always`, 1 for `never`, .681 for the contrast. Both levels pass in .88 of the draws, and there the contrast covers .818 (.955 unclipped).
 
 ## 6. Routes
 
 `hz.py`: the score term of a hazard fit is linear in the inverse mechanism to $10^{-15}$, so the reading of a hazard fit is a second evaluation of that term. No coverage was measured on a hazard fit.
+
+## 7. Commands
+
+`probe.py OUT LAW ENGINE FOLDS BOUND ROWS DRAWS SEED key=value`, with `exactp.py` (law F), `cellp.py` (law D) and `msmp.py` (coefficients) alike. The first column of [table.txt](table.txt) holds the arguments from ENGINE to ROWS and the keys. The seed is 1, except 7 for `G tmle 1 .02 8000` and `MSM G .03 4000 a0=-1`, and 5 for the last twelve lines. `law5p.py OUT LAW ARM ROWS DRAWS FOLDS` seeds draw s with 9,000,000 + s. The draws are not kept.
