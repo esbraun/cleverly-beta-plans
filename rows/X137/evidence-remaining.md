@@ -1,6 +1,6 @@
 # X137 evidence for the remaining parts (A to E)
 
-Baseline cleverly-tmle `eccc61e2`, candidate `37a7d723`. The later commits change the baselines' memory guard, its records and documents only, no estimate. Acceptance lines: [plan-remaining.md](plan-remaining.md), section 4. Script and records: `acceptance/`.
+Baseline cleverly-tmle `eccc61e2`, candidate `37a7d723`. The later X137 commits change the baselines' memory guard, its records and documents only, no estimate. Acceptance lines: [plan-remaining.md](plan-remaining.md), section 4. Script and records: `acceptance/`.
 
 ## Speed, memory and agreement
 
