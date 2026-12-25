@@ -21,7 +21,7 @@ The committed draws of `projection-thin-cells`, `hazard-msm`, `blip-projection` 
 
 Updated: `inference.md`, `replicate-weights.md`, `conditional-effects.md`, `msm-projections.md`, `blip-projections.md`, `longitudinal-tmle.md`, `scope-and-refusals.md`, `architecture-invariants.md`, and the user guide's `conditional-effects.md` and `data-design.md`.
 
-Docs-waiver: docs/technical-reference/point-treatment-tmle.md: it describes arm means and contrasts, whose variance and references do not change, and links the leverage section for coefficients
+Docs-waiver: docs/technical-reference/point-treatment-tmle.md: it describes arm means and contrasts, whose variance and references do not change, and it states no interval rule of a coefficient
 Docs-waiver: docs/user-guide/estimands.md: it says how to choose an estimand and names no interval rule of a projection
 Docs-waiver: docs/user-guide/longitudinal-estimators.md: its rule for a feature few people share is unchanged and now also holds under replicate weights
 Docs-waiver: docs/user-guide/longitudinal-plans.md: its rule for a trait few people have is unchanged and now also holds under replicate weights

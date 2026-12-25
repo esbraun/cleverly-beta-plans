@@ -2,7 +2,7 @@
 title: [Withhold score calibration at a constant arm, and projections at an empty arm under replicate weights](scope.md)
 status: implementation
 owner: implementation thread, branch `claude/project-thread-i9wihp`
-next: Study code, then the implementation review's fixes and the independent review.
+next: Study code and its design review, while the independent review runs.
 ---
 
 ## Log
@@ -13,3 +13,4 @@ next: Study code, then the implementation review's fixes and the independent rev
 - 2026-12-25: Claimed for the implementation phase.
 - 2026-12-25: The last check of the plan's third remediation found 1 major and 4 minors. Rev 5 closes them.
 - 2026-12-25: Code, tests and documentation pushed. The implementation review started.
+- 2026-12-25: The [implementation review](implementation-review.md) found 1 blocker, 3 majors, 4 minors and 1 nit. All are closed. [X343](../X343/row.md) opened for a gap in the longitudinal working models that is older than this row.
