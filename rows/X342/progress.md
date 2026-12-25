@@ -2,9 +2,9 @@
 
 ## Current state
 
-- State: the plan phase is done. Plan rev 3 passed its [review](plan-review.md) and [repeat review](plan-review-rev2.md) with no blocker or
+- State: implementation phase, claimed 2026-12-25; S1 and S2 are being declared. Plan rev 3 passed its [review](plan-review.md) and [repeat review](plan-review-rev2.md) with no blocker or
   major left. The finished change needs one independent review before its PR merges.
-- Branches: none in cleverly-tmle.
+- Branches: `claude/project-thread-2mor0p` in cleverly-tmle (no commits yet).
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
@@ -19,3 +19,4 @@ One dated entry per step, newest last.
 - 2026-12-25: all five effects reproduced, pilots run ([scripts and numbers](pilot/)), plan rev 1.
 - 2026-12-25: plan review (0 blocker, 3 major), plan rev 2.
 - 2026-12-25: repeat review (0 blocker, 0 major, 3 minor, 2 nit), plan rev 3. Plan phase done.
+- 2026-12-25: implementation phase claimed.

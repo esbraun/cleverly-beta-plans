@@ -1,0 +1,666 @@
+diff --git a/docs/technical-reference/inference.md b/docs/technical-reference/inference.md
+index e60aa0696..4714e3f90 100644
+--- a/docs/technical-reference/inference.md
++++ b/docs/technical-reference/inference.md
+@@ -871,7 +871,9 @@ the factor $(1-s_c)\sqrt{J/(J-1)}$ in place of that division.
+ **Replicate weights.** A replicate variance is a quadratic form in the totals of the sampling units.
+ Let $m_{gr}$ be the multiplier of unit $g$ in replicate $r$, the mean over its rows where they differ,
+ and let $c_g$ be the center of the design. With $L_{gr} = \sqrt{\text{scale}\cdot\text{rscale}_r}\,(m_{gr}-c_g)$
+-and $A = LL^\top$, the variance is $n^{-2}\sum_{gh}A_{gh}t_gt_h^\top$ for fitted unit totals $t_g$. A form
++and $A = LL^\top$, the variance is $n^{-2}\sum_{gh}A_{gh}t_gt_h^\top$ for fitted unit totals $t_g$. This
++and the expectations below are exact when all rows of a unit have the same multipliers, as in a
++jackknife, BRR or bootstrap of whole units, and approximate otherwise ([limits](#leverage-of-a-projection-coefficient)). A form
+ that subtracts stratum means already pays for part of the leverage of units that share a stratum. The
+ correction above would count that part twice, so the curve takes one matrix for the whole fit instead.
+ 
+@@ -885,7 +887,7 @@ C = V_A^{1/2}\left(V_A^{-1/2}E_1V_A^{-1/2}\right)^{-1/2}V_A^{-1/2},
+ \qquad\text{so that}\qquad CE_1C^\top = V_A .
+ $$
+ 
+-The variance of every combination of the coefficients then has the right expectation under the working
++The variance of every combination of the coefficients then has the right expectation under that working
+ covariance, and a recoding of the basis changes no fitted value's interval. The degrees of freedom of a
+ combination are $\nu = (\operatorname{tr}S)^2/\operatorname{tr}S^2$, where $S = L^\top\Sigma L$ and
+ $\Sigma$ holds the covariances of the corrected unit totals of that combination. They count the strata:
+@@ -1099,8 +1101,11 @@ $$
+ - **A stopping rule.** The test reads $\max(0, T-m)^2$, with $m$ the margin of
+   [stopping rules](point-treatment-tmle.md#stopping-rules-step-bound-and-best-iterate).
+ 
+-A fit with replicate weights reads the same law through its own design. The unit totals are drawn as
+-above, and $S$ is the replicate variance of the corrected totals, scaled to its expectation $V_A$. The
++A fit with replicate weights reads the same law through its own design. It draws $b$ apart from $S$,
++which is right when a unit's pull is proportional to its working variance, as with equal weights, and
++an approximation with unequal weights. In simulated fits with 40 units, lognormal unit weights of log
++standard deviation 0.6 and a level in 8 units, the test rejected 4.5% and 5.4% of samples at 0.05. The
++unit totals are drawn as above, and $S$ is the replicate variance of the corrected totals, scaled to its expectation $V_A$. The
+ p-value is the largest of that law's, the chi-square's and Hotelling's at the design's degrees of
+ freedom. A refit variance reads the law of its design, and a jackknife the law of its clusters. `tests/unit/test_joint_reference.py`
+ checks the size at 0.05 and 0.01 on exact finite designs, dense and thin, on rows and on clusters,
+@@ -2386,6 +2391,10 @@ role, in sample, with no df floor; `LTMLE`, `SDR` and `IPSI` read the linearized
+ stored curves ([longitudinal fits](replicate-weights.md#longitudinal-and-survival-fits)). A ratio
+ or contrast of replicate estimates reads the replicate records of its inputs under either route.
+ 
++A coefficient that [too few units decide](#leverage-of-a-projection-coefficient) is withheld but keeps the
++refitted values, so a contrast in which the thin level cancels has the refitted variance too. The
++cluster jackknife does the same.
++
+ The operator does not re-centre a curve, so $t_0$ is the score the targeting left unsolved. A
+ converged fit bounds it: with $\tau_j$ the threshold of score column $j$ (the declared rule's, or
+ the tolerance times the column's score scale under `stopping="relative"`) and $\lambda$ the
+@@ -2403,7 +2412,8 @@ each interval, and that widening adds to the replicate half-width.
+ $B_r=\sqrt{\text{scale}\cdot\text{rscale}_r}\,(t_r-c)$, so $Z$ has covariance $\hat\Sigma$. Two-point
+ multipliers over $R$ rows are not Gaussian, so `multiplier_kind` is not read. Under `"refit"` the
+ band draws from the refitted covariance through its symmetric square root. `band_reference="t"`
+-puts each critical value on the estimate's design df. A fit reports no default band, as a
++puts each critical value on the estimate's `reference_df`, so the band of one estimate is its interval.
++A normal band over a coefficient that few sampling units decide is refused. A fit reports no default band, as a
+ clustered fit with a t reference does.
+ 
+ Study [`replicate-weight-tmle`](method-evidence/replicate-weight-tmle.md) supports intervals for point
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index c587b83ca..eb2a53dee 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -251,6 +251,7 @@ from ..inference.cluster_jackknife import (
+     jackknife_learner_refusal,
+     leave_one_cluster_out,
+     positive_mass_clusters,
++    reads_refits,
+     refit_folds,
+ )
+ from ..inference.influence import (
+@@ -5973,7 +5974,7 @@ class TMLE:
+         assert data.cluster is not None
+         weights = data.weights if data.is_weighted else None
+         codes = positive_mass_clusters(data.cluster, weights)
+-        if codes.size < 2 or not any(item.supplies_inference for item in estimates.values()):
++        if codes.size < 2 or not any(reads_refits(item) for item in estimates.values()):
+             return estimates
+         refitter = copy.copy(self)
+         refitter.keep_learners = False
+@@ -12176,7 +12177,9 @@ def _coefficients_on_constant_cells(
+         inverse = np.linalg.inv(np.vstack(cells))
+     except np.linalg.LinAlgError:
+         return frozenset()
+-    reads = np.abs(inverse) > 1e-10 * np.abs(inverse).max()
++    # Each coefficient against its own largest weight: another one can be in other units.
++    size = np.abs(inverse)
++    reads = size > 1e-10 * size.max(axis=1, keepdims=True)
+     hit = np.asarray(flags, dtype=bool)
+     return frozenset(float(j) for j in range(terms) if bool(np.any(reads[j] & hit)))
+ 
+diff --git a/src/cleverly/inference/_projection_leverage.py b/src/cleverly/inference/_projection_leverage.py
+index 8dbb96429..c69967913 100644
+--- a/src/cleverly/inference/_projection_leverage.py
++++ b/src/cleverly/inference/_projection_leverage.py
+@@ -709,12 +709,18 @@ class ReplicateForm:
+         return out
+ 
+     def unseen_shares(self, coefficients: FloatArray, working: UnitVariances) -> FloatArray:
+-        """The share of each combination's variance under the design that :attr:`unseen` holds."""
++        """The share of each combination's variance under the design that the totals do not show.
++
++        It holds :attr:`unseen`, and the part of the variance that is outside :attr:`whole`: a
++        direction below :data:`_OFF_RANGE` can be all that is left of a combination whose large
++        terms cancel, such as the paired row of two scores that nearly agree.
++        """
+         a = np.atleast_2d(np.asarray(coefficients, dtype=float))
+         total = np.concatenate(
+             [self.weight @ working.quadratic(a[at]) for at in _tiles(a.shape[0], working.count)]
+         )
+         held = np.einsum("mp,pq,mq->m", a, self.unseen, a)
++        held += np.clip(total - np.sum((a @ self.whole) ** 2, axis=1), 0.0, None)
+         return np.asarray(np.divide(held, total, out=np.zeros_like(held), where=total > 0.0))
+ 
+ 
+diff --git a/src/cleverly/inference/cluster_jackknife.py b/src/cleverly/inference/cluster_jackknife.py
+index 6e2f86ab1..572bbf68c 100644
+--- a/src/cleverly/inference/cluster_jackknife.py
++++ b/src/cleverly/inference/cluster_jackknife.py
+@@ -87,8 +87,10 @@ __all__ = [
+     "jackknife_learner",
+     "jackknife_learner_refusal",
+     "jackknife_summary_line",
++    "keep_withheld",
+     "leave_one_cluster_out",
+     "positive_mass_clusters",
++    "reads_refits",
+     "refit_folds",
+     "refit_withheld",
+     "with_jackknife",
+@@ -666,6 +668,42 @@ def refit_withheld(estimate: Any) -> bool:
+     )
+ 
+ 
++def reads_refits(estimate: Any) -> bool:
++    """Whether a full-sample estimate takes a covariance over the refits.
++
++    One that supplies inference does.  So does a coefficient that too few units decide: its own
++    interval stays withheld, but a function of it can rest on many units, and its variance then
++    comes from the refits as every other of the fit does.
++
++    Parameters
++    ----------
++    estimate : ParameterEstimate
++        The full-sample estimate.
++    """
++    return bool(estimate.supplies_inference) or (
++        estimate.inference == FEW_DECIDING_UNITS_STATUS
++        and bool(estimate.deciding)
++        and supplies_inference(estimate.design_status or "influence_curve")
++    )
++
++
++def keep_withheld(estimate: Any, read: Any, **record: Any) -> Any:
++    """A coefficient that too few units decide, with the ``record`` of its refits.
++
++    Parameters
++    ----------
++    estimate : ParameterEstimate
++        The withheld coefficient, whose interval stays withheld.
++    read : ParameterEstimate
++        The same one as it would be if enough units decided it.  A status that withholds it is what
++        a function of the coefficient takes.
++    **record : object
++        The field that holds the record of the refits.
++    """
++    status = estimate.design_status if read.supplies_inference else read.inference
++    return replace(estimate, variance=read.variance, design_status=status, **record)
++
++
+ def jackknife_estimates(
+     estimates: Mapping[str, Any],
+     refits: Sequence[tuple[int, Mapping[str, Any] | None, str]],
+@@ -691,9 +729,11 @@ def jackknife_estimates(
+         The estimates. One that supplies inference and whose every refit gives a finite value
+         (:func:`refit_withheld`) carries :class:`JackknifeVariance` and stores its jackknife
+         variance. One whose refit failed
+-        takes ``"jackknife_refit_plugin"``. One that supplies no inference is unchanged.
++        takes ``"jackknife_refit_plugin"``. A coefficient that too few units decide stays withheld
++        and carries the record, which its contrasts read (:func:`reads_refits`). Any other that
++        supplies no inference is unchanged.
+     """
+-    names = tuple(name for name, estimate in estimates.items() if estimate.supplies_inference)
++    names = tuple(name for name, estimate in estimates.items() if reads_refits(estimate))
+     codes = np.array([code for code, _, _ in refits], dtype=np.int64)
+     values = np.full((len(refits), len(names)), np.nan)
+     failed: dict[str, list[int]] = {name: [] for name in names}
+@@ -743,7 +783,11 @@ def jackknife_estimates(
+             ),
+             failed_refits=tuple(failed[name]),
+         )
+-        out[name] = with_jackknife(estimate, record, support_of=support_of)
++        if estimate.supplies_inference:
++            out[name] = with_jackknife(estimate, record, support_of=support_of)
++            continue
++        before = replace(estimate, inference=estimate.design_status or "influence_curve")
++        out[name] = keep_withheld(estimate, with_jackknife(before, record), jackknife=record)
+     return out
+ 
+ 
+diff --git a/src/cleverly/inference/multiplier.py b/src/cleverly/inference/multiplier.py
+index f49604cd3..a971d8b5b 100644
+--- a/src/cleverly/inference/multiplier.py
++++ b/src/cleverly/inference/multiplier.py
+@@ -217,14 +217,20 @@ T_REFERENCE_BAND_REFUSAL = Refusal(
+     "simultaneous_bands() has no joint result for an estimate with a Student t reference. "
+     f"The estimate reads fewer than {FEW_CLUSTER_THRESHOLD} effective clusters (the count "
+     "of clusters with positive weight mass, corrected for how unevenly the mass is spread), "
+-    "fewer than that many clusters or rows decide it, "
++    "fewer than that many clusters or rows, or few sampling units of a replicate design, decide "
++    "it, "
+     "or it is averaged over cross-fitting folds, and no source read here gives a "
+     "simultaneous band calibrated to a t reference.",
+     alternative="Report the pointwise intervals, which use the t reference. On a fit with no "
+-    "clusters, band_reference='t' gives each estimate its own t critical value.",
++    "clusters, or with replicate weights, band_reference='t' gives each estimate its own t "
++    "critical value.",
+     roadmap="F28",
+ )
+ 
++#: The widening of a coefficient's own t quantile over its replicate design's above which a normal
++#: band is refused.  A term that every sampling unit decides stays below 1%.
++_FEW_UNITS_WIDENING = 0.05
++
+ #: Why no band covers an estimate of a fit with ``variance="policy_weighted"``.
+ POLICY_VARIANCE_BAND_REFUSAL = Refusal(
+     RefusalReason.INFERENCE_GAP,
+@@ -1203,7 +1209,7 @@ def _replicate_bands(
+ ) -> SimultaneousBands:
+     r"""The band of a replicate fit at a normal-reference critical value.
+ 
+-    ``band_reference="t"`` puts each estimate's critical value on its own design df.
++    ``band_reference="t"`` puts each estimate's critical value on its own ``reference_df``.
+     """
+     if band_reference == "normal":
+         bands, scales = _band_endpoints(items, critical, band_scale)
+@@ -1217,7 +1223,12 @@ def _replicate_bands(
+             scales=scales,
+             draw_critical_values=draw_critical_values,
+         )
+-    nus = [float(estimate.replicate.df) for _, estimate in items if estimate.replicate is not None]
++    # A projection coefficient that few sampling units decide holds their smaller count.
++    nus = [
++        float(estimate.replicate.df if estimate.reference_df is None else estimate.reference_df)
++        for _, estimate in items
++        if estimate.replicate is not None
++    ]
+     values = [_t_quantile(critical, nu) for nu in nus]
+     bands = {}
+     scales = {}
+@@ -1643,6 +1654,20 @@ def out_of_range(estimates: Mapping[str, ParameterEstimate], band_scale: str) ->
+     return tuple(out)
+ 
+ 
++def _few_sampling_units(estimate: ParameterEstimate) -> bool:
++    """Whether few sampling units decide a projection coefficient, for the size of its design.
++
++    A normal band reads no degrees of freedom of a replicate design, so it is refused only where the
++    coefficient's own t quantile is more than :data:`_FEW_UNITS_WIDENING` above the design's.
++    """
++    if estimate.replicate is None or not estimate.deciding or estimate.reference_df is None:
++        return False
++    from scipy import stats
++
++    own, design = stats.t.ppf(0.975, [estimate.reference_df, estimate.replicate.df])
++    return bool(own > (1.0 + _FEW_UNITS_WIDENING) * design)
++
++
+ def _refuse_few_deciding(
+     items: Sequence[tuple[str, ParameterEstimate]], band_reference: str
+ ) -> None:
+@@ -1651,7 +1676,9 @@ def _refuse_few_deciding(
+     A repeated fit reads only the combined estimates here: a draw that few rows decide lowers
+     the df of the combined estimate, which then carries it.
+     """
+-    if band_reference == "normal" and any(item.deciding_df is not None for _, item in items):
++    if band_reference == "normal" and any(
++        item.deciding_df is not None or _few_sampling_units(item) for _, item in items
++    ):
+         raise CapabilityError.from_refusal(T_REFERENCE_BAND_REFUSAL)
+ 
+ 
+diff --git a/src/cleverly/inference/replicate.py b/src/cleverly/inference/replicate.py
+index 3fd16478b..2670515e1 100644
+--- a/src/cleverly/inference/replicate.py
++++ b/src/cleverly/inference/replicate.py
+@@ -62,7 +62,7 @@ from .._inference_status import (
+ from .._refusal import Refusal, RefusalReason
+ from .._typing import BoolArray, FloatArray
+ from ..data.replicates import ReplicateWeights, replicate_df
+-from .cluster_jackknife import refit_withheld
++from .cluster_jackknife import keep_withheld, reads_refits, refit_withheld
+ 
+ __all__ = [
+     "BOOTSTRAP_REFUSAL",
+@@ -1011,13 +1011,15 @@ def refit_estimates(
+         reads only finite refits stores its refitted variance and takes its design df. One
+         whose refit failed takes ``"replicate_refit_plugin"``, and one below ``floor`` takes
+         ``"replicate_refit_floor_plugin"``; both keep the curve's replicate variance as the
+-        plug-in diagnostic.
++        plug-in diagnostic. A coefficient that too few units decide stays withheld and carries
++        the record, which its contrasts read
++        (:func:`~cleverly.inference.cluster_jackknife.reads_refits`).
+     """
+     linear = {
+         name: with_linearized(item, rw, weights=weights, psu_floor=psu_floor)
+         for name, item in estimates.items()
+     }
+-    names = tuple(name for name, item in linear.items() if item.supplies_inference)
++    names = tuple(name for name, item in linear.items() if reads_refits(item))
+     values = np.full((len(refits), len(names)), np.nan)
+     full = np.array([float(linear[name].inference_value) for name in names])
+     failed: dict[str, list[int]] = {name: [] for name in names}
+@@ -1057,7 +1059,11 @@ def refit_estimates(
+             gradient=gradient,
+             failed_replicates=tuple(failed[name]),
+         )
+-        out[name] = with_refit(item, record, support_of=support_of, floor=floor)
++        if item.supplies_inference:
++            out[name] = with_refit(item, record, support_of=support_of, floor=floor)
++            continue
++        before = replace(item, inference=item.design_status or "influence_curve")
++        out[name] = keep_withheld(item, with_refit(before, record, floor=floor), replicate=record)
+     return out
+ 
+ 
+diff --git a/src/cleverly/inference/results.py b/src/cleverly/inference/results.py
+index 34181d628..33f4b7e32 100644
+--- a/src/cleverly/inference/results.py
++++ b/src/cleverly/inference/results.py
+@@ -601,8 +601,10 @@ def shared_replicates(estimates: Mapping[str, ParameterEstimate], names: Sequenc
+     first = present[0]
+     for record in present[1:]:
+         same = record.design is first.design and record.route == first.route
+-        if same and first.covariance is not None:
+-            same = record.covariance is not None and first.covariance.same_as(record.covariance)
++        if first.covariance is None or record.covariance is None:
++            same = same and first.covariance is record.covariance
++        elif same:
++            same = first.covariance.same_as(record.covariance)
+         if not same:
+             raise CapabilityError(
+                 f"the selected estimates {list(names)} read the replicate variances of "
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index 3c46dfc2f..be33d1619 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -235,6 +235,7 @@ from ..inference.cluster_jackknife import (
+     jackknife_learner_refusal,
+     leave_one_cluster_out,
+     positive_mass_clusters,
++    reads_refits,
+     refit_folds,
+ )
+ from ..inference.delta import Transform
+@@ -7631,7 +7632,7 @@ class _SequentialEstimator:
+         assert data.cluster is not None
+         weights = data.weights if data.is_weighted else None
+         codes = positive_mass_clusters(data.cluster, weights)
+-        if codes.size < 2 or not any(item.supplies_inference for item in estimates.values()):
++        if codes.size < 2 or not any(reads_refits(item) for item in estimates.values()):
+             return estimates
+         folds, seed = draw
+         refitter = copy.copy(self)
+diff --git a/tests/unit/test_replicate_projection_fits.py b/tests/unit/test_replicate_projection_fits.py
+index 29316d93d..65647b547 100644
+--- a/tests/unit/test_replicate_projection_fits.py
++++ b/tests/unit/test_replicate_projection_fits.py
+@@ -28,8 +28,10 @@ from cleverly.bases import Linear, Modifiers, UserBasis
+ from cleverly.data import CausalData
+ from cleverly.effect_modification import EffectModification
+ from cleverly.estimators import DRTMLE, TMLE
+-from cleverly.inference import cluster_jackknife
++from cleverly.exceptions import CapabilityError
++from cleverly.inference import cluster_jackknife, simultaneous_bands
+ from cleverly.inference.influence import make_estimate
++from cleverly.inference.multiplier import median_bands
+ from cleverly.inference.replicate import (
+     replicate_centring_warning,
+     replicate_variance,
+@@ -222,6 +224,33 @@ def test_a_band_reads_the_smallest_reference_of_its_grid(mixed: Any) -> None:
+     assert critical > stats.t.ppf(0.975, PAIRS) + 0.2
+ 
+ 
++@pytest.mark.parametrize("repeats", [1, 3])
++def test_a_band_over_coefficients_reads_their_own_references(repeats: int) -> None:
++    folds: dict[str, Any] = {} if repeats == 1 else {"cross_fit": True, "n_folds": 2}
++    result = point(*design(units()), repeats=repeats, **folds)
++    thin = named(result, "V")
++
++    def band(estimates: dict[str, Any], reference: Any) -> Any:
++        if repeats == 1:
++            return simultaneous_bands(estimates, band_reference=reference, random_state=0)
++        draws = [draw.estimates for draw in result.repeats]
++        return median_bands(draws, estimates, band_reference=reference, random_state=0)
++
++    alone = band({thin.name: thin}, "t")
++    assert alone.bands[thin.name] == pytest.approx(thin.ci, rel=1e-9)
++    assert alone.reference_df[thin.name] == thin.reference_df < 10.0
++    joint = band(dict(result.estimates), "t").bands[thin.name]
++    assert joint[0] < thin.ci[0] and joint[1] > thin.ci[1]
++    with pytest.raises(CapabilityError, match="few sampling units"):
++        band({thin.name: thin}, "normal")
++
++
++def test_a_normal_band_stays_where_every_unit_decides_the_terms() -> None:
++    result = point(*design(units(tuple(range(0, 40, 2)))), terms=("V",))
++    assert named(result, "V").reference_df > 17.0
++    assert len(simultaneous_bands(result.estimates, random_state=0).bands) == 2
++
++
+ def test_a_point_that_one_unit_decides_is_withheld_in_any_coding() -> None:
+     frame, rep = design(units((0,)), "JK1")
+ 
+@@ -351,6 +380,72 @@ def test_a_refit_variance_reads_the_first_order_curve(variance: str) -> None:
+         assert linear == pytest.approx(named(spread(THIN, "linearized"), "V").variance, rel=1e-9)
+ 
+ 
++def three_levels(variance: str, reference: tuple[int, ...]) -> tuple[Any, pd.DataFrame]:
++    """A working model of three levels: the units ``reference``, the four of ``V``, the others."""
++    held = (6, 9, 12, 15)
++    frame, rep = design(units(held), "JK1")
++    frame["Z"] = (~frame["psu"].isin((*reference, *held))).astype(float)
++    settings = VARIANCES[variance] | {
++        "msm": MSM.linear(modifiers=("V", "Z", "X")),
++        "estimands": ["msm"],
++    }
++    return point(frame, None if variance == "jackknife" else rep, **settings), frame
++
++
++@pytest.mark.parametrize("variance", ["refit", "jackknife"])
++def test_a_contrast_that_cancels_a_thin_level_reads_the_refits(variance: str) -> None:
++    result, frame = three_levels(variance, (0, 3))
++    level, other = (named(result, f"a:{end}") for end in "VZ")
++    assert other.inference == FEW
++    first = result.contrast(lambda t: t[0] - t[1], [level.name, other.name])
++    second = result.contrast(lambda t: t[1] - t[0], [other.name, level.name])
++    assert first.ci == pytest.approx(second.ci, rel=1e-9)
++    assert first.supplies_inference and 2.0 < first.reference_df < 6.0
++    record = first.replicate if variance == "refit" else first.jackknife
++    names = record.covariance.names
++    kept = record.covariance.values if variance == "refit" else record.covariance.leave_one_out
++    gap = kept[:, names.index(level.name)] - kept[:, names.index(other.name)]
++    if variance == "refit":
++        # The values are the estimates of fits on each column of weights.
++        settings = {"msm": MSM.linear(modifiers=("V", "Z", "X")), "estimands": ["msm"]}
++        for column in (0, 6):
++            part = frame.assign(wt=frame[f"r{column}"])
++            refit = point(part, **settings)
++            own = named(refit, "a:V").psi - named(refit, "a:Z").psi
++            assert gap[column] == pytest.approx(own, abs=1e-6)
++    centre = first.psi if variance == "refit" and record.design.mse else gap.mean()
++    expected = 39.0 / 40.0 * np.sum((gap - centre) ** 2)
++    assert first.variance == pytest.approx(expected, rel=1e-9)
++    # The first-order curve of the fit is another number.
++    curve = np.asarray(first.influence_curve)
++    totals = np.bincount(frame["psu"], weights=curve) / len(frame)
++    assert expected > 1.2 * np.sum(totals**2)
++
++
++@pytest.mark.parametrize("variance", ["refit", "jackknife"])
++def test_a_contrast_is_withheld_where_a_refit_loses_the_level(variance: str) -> None:
++    """Without the one unit of the reference level no refit has the coefficients."""
++    result, _ = three_levels(variance, (0,))
++    names = [named(result, f"a:{end}").name for end in "VZ"]
++    assert not any(result.estimates[name].supplies_inference for name in names)
++    for order in (names, names[::-1]):
++        contrast = result.contrast(lambda t: t[0] - t[1], order)
++        assert (
++            contrast.inference == f"{'replicate' if variance == 'refit' else variance}_refit_plugin"
++        )
++
++
++def test_an_estimate_without_refits_has_no_contrast_in_either_order() -> None:
++    result, _ = three_levels("refit", (0, 3))
++    names = [named(result, f"a:{end}").name for end in "VX"]
++    estimate = result.estimates[names[0]]
++    bare = replace(estimate, replicate=replace(estimate.replicate, covariance=None, gradient=None))
++    object.__setattr__(result, "estimates", {**result.estimates, names[0]: bare})
++    for order in (names, names[::-1]):
++        with pytest.raises(CapabilityError, match="different fits"):
++            result.contrast(lambda t: t[0] - t[1], order)
++
++
+ def test_a_half_sample_refit_with_thin_units_shows_its_interval() -> None:
+     """Half of the eight units leave about three, whose own variance is not read."""
+     result = spread(tuple(range(8)), "refit", kind="BRR")
+@@ -423,6 +518,7 @@ def longitudinal(estimator: Any, thin: tuple[int, ...], **settings: Any) -> Any:
+     if hazard:
+         settings["targeting"] = "one_step"
+     outcome = settings.pop("outcome", "Y")
++    clustered = settings.pop("clustered", False)
+     frame, rep = panel(thin, events=hazard)
+     data = LongitudinalData.from_frame(
+         frame,
+@@ -431,7 +527,7 @@ def longitudinal(estimator: Any, thin: tuple[int, ...], **settings: Any) -> Any:
+         baseline=["W", "V"],
+         time_varying=None if hazard else [[], ["L"]],
+         weights="wt",
+-        replicates=rep,
++        **({"id": "psu"} if clustered else {"replicates": rep}),
+     )
+     binary = hazard or outcome == "B"
+     options: dict[str, Any] = {
+@@ -494,6 +590,25 @@ def test_each_route_keeps_what_decides_its_terms(route: str) -> None:
+             assert {e.inference for e in read} == {FEW}
+ 
+ 
++@pytest.mark.parametrize("route", ["LTMLE", "hazard", "SDR", "IPSI", "blip"])
++def test_each_sequential_route_reports_the_corrected_variance(route: str) -> None:
++    """A delete-one design gives the clustered variance, which holds the correction."""
++    settings: dict[str, Any] = {
++        "hazard": {"survival_model": "hazard"},
++        "IPSI": {"leading": [Incremental(0.5), Incremental(2.0)]},
++        "blip": {"leading": [2], "features": {2: ["V"]}},
++    }.get(route, {})
++    estimator = {"SDR": SDR, "IPSI": IPSI, "blip": BlipProjection}.get(route, LTMLE)
++    clustered = longitudinal(estimator, THIN, clustered=True, **settings)
++    result = longitudinal(estimator, THIN, **settings)
++    level = [name for name in result.estimates if _of_level(name)]
++    assert level
++    for name in level:
++        estimate, other = result.estimates[name], clustered.estimates[name]
++        assert estimate.psi == pytest.approx(other.psi, rel=1e-9)
++        assert estimate.variance == pytest.approx(other.variance, rel=1e-4)
++
++
+ def _of_level(name: str) -> bool:
+     return any(end in name for end in ("[V]", "[v]", ":V]", ":v]"))
+ 
+diff --git a/tests/unit/test_replicate_projection_leverage.py b/tests/unit/test_replicate_projection_leverage.py
+index 06c52732b..34580575f 100644
+--- a/tests/unit/test_replicate_projection_leverage.py
++++ b/tests/unit/test_replicate_projection_leverage.py
+@@ -436,6 +436,25 @@ def test_a_design_without_variance_gives_no_degrees_of_freedom() -> None:
+     assert level == 0.0 and dense > 15.0
+ 
+ 
++def test_a_combination_outside_the_kept_range_is_withheld() -> None:
++    """Two columns that nearly agree leave a difference below the cut, in one unit alone."""
++    count, small = 40, 1e-6
++    noise = np.zeros(count)
++    noise[0] = 1.0
++    x = np.full(count, 1.0 / np.sqrt(count))
++    working = leverage.UnitVariances(count, 2)
++    pairs = np.array([[[a, a], [a, a]] for a in x**2])
++    pairs[:, 1, 1] += small**2 * noise
++    working.add(np.arange(count), pairs)
++    free = np.zeros((count, 2, 2))
++    law = leverage.FormBlock(np.arange(count), free + np.eye(2), pairs, free)
++    columns = np.sqrt((count - 1) / count) * (np.eye(count) * count / (count - 1) - 1 / (count - 1))
++    form = leverage.ReplicateForm(columns, [law], working)
++    read = np.array([[1.0, 0.0], [1.0, -1.0]])
++    shares = form.unseen_shares(read, working)
++    assert shares[0] < 1e-6 and shares[1] > 0.9
++
++
+ # ---- The joint test ---------------------------------------------------------------------------
+ 
+ 
+diff --git a/tests/unit/test_replicate_weights.py b/tests/unit/test_replicate_weights.py
+index b6810bebb..be2008ab2 100644
+--- a/tests/unit/test_replicate_weights.py
++++ b/tests/unit/test_replicate_weights.py
+@@ -1785,7 +1785,8 @@ def test_t17_median_bands_draw_each_split_from_its_replicate_covariance() -> Non
+     bands = median_bands(per_draw, combined, random_state=0, band_reference="t")
+     assert bands.kind == "normal" and bands.reference == "t"
+     assert bands.support == UNCLASSIFIED
+-    assert set(bands.reference_df.values()) == {16.0}
++    assert bands.reference_df == {name: result.estimates[name].reference_df for name in names}
++    assert max(bands.reference_df.values()) < 16.0
+     expected = [
+         replicate_critical_value(
+             _replicate_units([(name, draw[name]) for name in names]),
+diff --git a/tests/unit/test_score_silent_cells.py b/tests/unit/test_score_silent_cells.py
+index 151b81cd5..e895074d8 100644
+--- a/tests/unit/test_score_silent_cells.py
++++ b/tests/unit/test_score_silent_cells.py
+@@ -15,7 +15,7 @@ from cleverly import CausalStudy, ConditionalContrast, PointTreatment, Replicate
+ from cleverly import _score_cells as cells
+ from cleverly import effect_curves as ec
+ from cleverly.bases import Modifiers
+-from cleverly.exceptions import CapabilityError
++from cleverly.exceptions import CapabilityError, DataError
+ from tests.unit.test_replicate_weights import _jk1
+ 
+ FEW = "few_deciding_units_plugin"
+@@ -126,13 +126,15 @@ def test_each_curve_is_the_explicit_correction(scale: str, monkeypatch: pytest.M
+             e, total = expit(phi @ beta), q.sum(axis=1)
+             sign, direction, slope = -1.0, np.where(treated, e - 1.0, e), total * e * (1.0 - e)
+             left, jacobian = total * e - q[:, 0], phi.T @ (slope[:, None] * phi) / n
+-        if scale == "difference":
+-            # The projection's working variance is constant, as its pull is.
+-            bracket = direction * residual + left / np.sqrt(1.0 - leverage(phi, slope))
+-            expected = sign * np.linalg.solve(jacobian, (phi * bracket[:, None]).T).T
+-            for column, label in enumerate(("(intercept)", name)):
+-                shown = report[f"calibration[{label}]"].influence_curve
+-                np.testing.assert_allclose(shown, expected[:, column], rtol=1e-7, atol=1e-9)
++        # The working variance of the projection is constant, and its pull is the slope.
++        along = np.linalg.solve(phi.T @ (slope[:, None] * phi), phi.T).T
++        fitted = 1.0 - 2.0 * slope * np.sum(phi * along, axis=1)
++        fitted += slope**2 * np.sum((along @ (phi.T @ phi)) * along, axis=1)
++        bracket = direction * residual + left / np.sqrt(fitted)
++        expected = sign * np.linalg.solve(jacobian, (phi * bracket[:, None]).T).T
++        for column, label in enumerate(("(intercept)", name)):
++            shown = report[f"calibration[{label}]"].influence_curve
++            np.testing.assert_allclose(shown, expected[:, column], rtol=1e-7, atol=1e-9)
+     paired = found[f"{RISK}[S - Z]"]
+     np.testing.assert_allclose(paired.influence_curve, risks[0] - risks[1], rtol=1e-7, atol=1e-9)
+     (part,) = paired.deciding
+@@ -152,6 +154,27 @@ def test_the_working_variance_of_a_paired_row_reads_the_covariance_of_two_scores
+     assert 0.0 < held[0] < 0.01 * held[1]
+ 
+ 
++@pytest.mark.parametrize("scale", SCALES)
++def test_a_paired_row_of_two_scores_that_nearly_agree(scale: str) -> None:
++    """Its variance falls with the square of the distance, down to where no digit is left."""
++    n = 1_200
++    rng = np.random.default_rng(100)
++    s, noise = rng.uniform(size=n), rng.normal(size=n)
++    columns = pd.DataFrame(_jk1(np.arange(n) % 40), columns=[f"r{j}" for j in range(40)])
++    design = ReplicateDesign(tuple(columns), "JK1")
++
++    def row(distance: float) -> Any:
++        data = pd.concat([frame(s, z=s + distance * noise), columns], axis=1)
++        return assess(data, scale, weights="wt", replicates=design)[f"{RISK}[S - Z]"]
++
++    limit = row(1e-3).std_error / 1e-3
++    assert row(1e-5).std_error == pytest.approx(1e-5 * limit, rel=0.01)
++    for distance in (1e-6, 3e-7, 1e-8, 1e-10):
++        found = row(distance)
++        if found.supplies_inference:
++            assert found.std_error == pytest.approx(distance * limit, rel=0.01)
++
++
+ def test_a_replicate_design_reads_the_units_of_each_row() -> None:
+     n = 800
+     data = frame(pattern(n, 0.0, 1.0))
+@@ -233,6 +256,27 @@ def test_a_constant_cell_of_a_binary_score(arm: int) -> None:
+     assert set(shown(assess(data)).values()) == {None}
+ 
+ 
++@pytest.mark.parametrize("unit", [1e-6, 5e-11, 1e10])
++def test_the_unit_of_a_score_moves_no_label_of_its_calibration(unit: float) -> None:
++    data = frame(pattern(1_200, 0.0, 1.0))
++    data.loc[(data["S"] == 0.0) & (data["A"] == 0), "Y"] = 1
++    labels = shown(assess(data))
++    assert labels["calibration[(intercept)]"] == labels["calibration[S]"] == CONSTANT
++    scaled = shown(assess(data.assign(S=unit * data["S"])))
++    assert {k: v for k, v in scaled.items() if k != RISK} == {
++        k: v for k, v in labels.items() if k != RISK
++    }
++
++
++@pytest.mark.parametrize("arm", [0, 1])
++def test_a_constant_cell_of_a_binary_score_stops_a_log_ratio(arm: int) -> None:
++    """Its fluctuation reads the cell alone, so it diverges and no row is reported."""
++    data = frame(pattern(1_200, 0.0, 1.0))
++    data.loc[(data["S"] == 1.0) & (data["A"] == arm), "Y"] = 1
++    with pytest.raises(DataError, match="separation_suspected"):
++        assess(data, "log_ratio")
++
++
+ @pytest.mark.parametrize("scale", SCALES)
+ @pytest.mark.parametrize("arm", [0, 1])
+ @pytest.mark.parametrize("kind", ["empty", "constant"])
