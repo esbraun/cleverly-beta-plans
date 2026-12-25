@@ -70,7 +70,8 @@ tools/               tracker.py (prints the open and closed rows),
                      branches.py and branch-keep.txt (weekly stale-branch cleanup),
                      scratch.py (weekly leftover-scratch sweep),
                      tracker_drift.py (row files against git and GitHub, every three hours)
-                     wait_run.py (a runner's hour-long blocking check)
+                     wait_run.py (a runner's hour-long blocking check),
+                     merge_pr.py (merges a plans PR once plans-check is green)
 .claude/             Claude Code hooks that run the checker during a session
 cloud-setup.sh       the cloud environment's setup script
 ```
