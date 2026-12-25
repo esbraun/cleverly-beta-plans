@@ -4,7 +4,7 @@
 
 - State: part A is built and reviewed twice, with no blocker or major left. It waits for its merge slot after cleverly-tmle PRs
   1318 and 1321, and after X54 S-l3 if that is open first. Part B's plan is rev 5 (section 5, after two [repeat reviews](part-b-plan-review.md)). Its tests are written and
-  [reviewed](part-b-implementation-review.md), with a repeat review of the fixes to come.
+  [reviewed](part-b-implementation-review.md) twice, with no blocker or major left. They pass on part A's branch too.
 - Branches: cleverly-tmle `claude/project-thread-62oys1` @ f13512fc95fe9d557c5ff97437da2e58a700ef0c, cut from `36e56a91`.
   Part B: cleverly-tmle `claude/project-thread-81yrvy`, cut from `36e56a91`, tests only. It merges after part A.
 - Open PRs: none.

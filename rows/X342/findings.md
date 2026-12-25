@@ -1,14 +1,15 @@
 # X342: scopes wider than their studies
 
 Found by X330 part B at cleverly-tmle `36e56a91`. `tests/unit/test_support_scope_sources.py` pins each pair in `KNOWN`, so a
-change to a scope or to a study must update it.
+change to a scope or to a study must update it. The effects were read off fits, except for `T31`, which was read off the code.
 
 | row | scope | the registry states | the study measured | effect on a fitted result |
 | --- | --- | --- | --- | --- |
-| `G08.in_sample`, `G08.cross_fitted` | `t` band | static and stochastic plans | static plans | a `t` band over stochastic plans reads `supported` |
-| `C11.binary` | derived ratios | families P1, P2 and P4 | P1 and P2 | a ratio from a fit that also holds P4 may read `supported`. Check it on a fit first |
+| `G08.in_sample` | `t` band | static and stochastic plans | static plans | a `t` band over stochastic plans reads `supported` |
+| `G08.cross_fitted` | `t` band | static and stochastic plans | static plans | none today: the row declares no level of the stochastic plan, so the member check makes the band `experimental` |
+| `C11.binary` | derived ratios | families P1, P2 and P4 | P1 and P2 | the risk ratio and the odds ratio of a fit that also holds P4 read `supported` |
 | `T31` | bootstrap | P1 to P3 | P1 | none: `cleverly.inference.results` restricts the printed interval (`_ATE_ONLY_PERCENTILE_ROWS`) |
-| `T12` | clustered design | 3 columns on 40 clusters | 3 columns on 80 | a regression on 40 to 79 clusters may read `supported`. The registry comment argues for the pair |
+| `T12` | clustered design | 3 columns on 40 clusters | 3 columns on 80 | the difference and the risk ratio read `supported` at 50 to 78 clusters when treatment varies within clusters. With 80 in the registry the difference reads `experimental`. The registry comment argues for the pair |
 
 Not in scope:
 

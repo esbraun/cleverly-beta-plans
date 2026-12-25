@@ -1,6 +1,6 @@
 ---
 title: Narrow the support scopes that are wider than their studies
-status: free; four scopes found by X330 part B, each pinned in a test
+status: free; five scopes found by X330 part B, each pinned in a test
 owner: none
 next: plan. Decide each scope in the findings: narrow the label, or run the missing cell ([findings](findings.md))
 ---
