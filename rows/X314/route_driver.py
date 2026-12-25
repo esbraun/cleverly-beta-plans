@@ -36,7 +36,7 @@ COMMITS = {
 DRAWS = {"smoke": 2, "full": 40}
 THREADS = dict.fromkeys((
     "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
-    "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "CLEVERLY_THREAD_LIMIT",
 ), "1")
 # All three commits share this uv.lock. These are its Linux Python 3.13
 # resolutions for the library dependencies and the pandas input backend.
@@ -77,6 +77,11 @@ def checkout(repo, sha):
     require(not git(repo, "status", "--porcelain", "--untracked-files=all"), "dirty checkout")
 
 
+def check_threads():
+    require("NOGATE" not in os.environ and THREADS.items() <= os.environ.items(),
+            "wrong thread or gate settings")
+
+
 def check_collect(library, role):
     row = git(PLANS, "show", "refs/remotes/origin/main:rows/X314/row.md")
     require(row.startswith("---\n") and "\n---\n" in row and
@@ -84,8 +89,7 @@ def check_collect(library, role):
     require(sys.platform == "linux" and platform.machine() == "x86_64"
             and Path(sys.prefix).resolve() == (library / ".venv").resolve(),
             "wrong platform or environment")
-    require("NOGATE" not in os.environ and THREADS.items() <= os.environ.items(),
-            "wrong thread or gate settings")
+    check_threads()
     checkout(library, COMMITS[role])
     require({pkg: version(pkg) for pkg in VERSIONS} == VERSIONS, "dependency mismatch")
     files = {"uv.lock": LOCK, **{f"tests/studies/{s}.py": b for s, b in STUDIES.items()}}
@@ -108,7 +112,7 @@ def manifest(plans, phase, workers, role):
     return dict(schema=1, plans=plans, phase=phase, draws=DRAWS[phase], workers=workers,
                 kinds=list(route_capture.KINDS), role=role, commits=COMMITS, studies=STUDIES,
                 python=platform.python_version(), system="linux-x86_64", lock=LOCK,
-                versions=VERSIONS, threads=THREADS, nogate=False)
+                versions=VERSIONS, threads=THREADS.copy(), nogate=False)
 
 
 def schedule(phase):
@@ -177,6 +181,7 @@ def check_imports(library):
 
 
 def capture_one(library, kind, i):
+    check_threads()
     if "cleverly" not in sys.modules:
         # Import once before recording fit warnings. Import-time warnings
         # must not be attributed to whichever key a worker receives first.
@@ -193,6 +198,7 @@ def capture_one(library, kind, i):
 def check_smoke(smoke):
     summary = route_compare.compare(smoke, draws=2)
     require(summary["complete"], "incomplete smoke")
+    require(not summary["shape_defects"], "smoke shape defect")
     for route in summary["routes"].values():
         for label in ("R_to_C", "D_to_C"):
             require(not route["pairs"][label]["losses"]["union"]["count"],
