@@ -1,6 +1,6 @@
 # X330 plan: split the support registry, and check each scope against its study both ways
 
-Rev 3, 2026-12-25
+Rev 5, 2026-12-25
 
 Code is cited at cleverly-tmle `36e56a91`. `R` is `src/cleverly/_support_rows.py` (10,985 lines). No label, limit, note,
 estimate, interval, refusal or study result changes. No study runs. There is no theory, estimand or new option, so the
@@ -97,29 +97,56 @@ so an edit for one family cannot widen the label of another.
 
 Scope item 2 offers a generated table or a two-way test. The choice is the **two-way test**. A generated table would make
 `src/` depend on a generator that imports the studies, and its diff would be as large as the entry it replaces. The tests
-already check most tables both ways. The gaps, corrected by the review:
+already check most tables both ways. Part B closes the gaps below.
 
-| table | a wider entry without a study fails | a study result without an entry fails | part B |
-| --- | --- | --- | --- |
-| `BAND_CELLS` | only that the cell exists and passed | yes | require that the cell's own fit has the row's key |
-| `POLICY_CELLS` | `passed` is read for 12 of 14 cells | no | derive both directions from the passed option rows |
-| `STUDIED_POLICY_MAPS` | form only | yes | compare with the maps that the row's own cases fit |
-| `RESTRICTED_CALIBRATIONS` | `passed` is read for the in-sample rows only | no | read `passed` for all, and list every passing restricted-mean cell |
-| `POINT_RATIOS` | against the artifacts | no | list every scored log-ratio cell of the cited studies |
-| measured bands | yes | no | list every passing band cell with a member no check scored alone |
-| `STUDIED_TUNERS` | `G41.sdr` is compared with a literal | the same | read its pair from the study |
-| point `STUDIED_DESIGNS` | one pair by equality, the rest by membership | no | equality for every pair |
-| `kind_families` of a row | no | no | compare with the families of the estimands in the cells that license the kind |
-| the `T21_*` grid constants | tests repeat 20 and 320 as literals | the same | read them from the study's declaration |
+**The rule for every check.** An expectation may read the registry only for the studies and cells that a row cites. It never
+reads the scope it checks, the row's limits, or a label the row produced. It comes from one of three sources:
 
-The other tables that license a label (targets, `T_BAND_CELLS`, `PROJECTION_BAND_CELLS`, `STUDIED_SHIFT_PAIRS`,
-`CLUSTER_LIMITS`, `CLUSTER_COUNTS`, `STUDIED_G_BOUNDS`, `BAND_OPTION_DRAWS`, longitudinal `STUDIED_DESIGNS`,
-`LEARNED_RULE_DESIGN`, `EXEMPT_STUDIES`) are checked both ways already.
+- **artifact**: a committed `summary.csv` or `properties.csv` of the study;
+- **declaration**: a constant or a cell map of the study module;
+- **study fit**: one fit of the cell, run by the study's own property loop. The test replaces
+  `replication.fit_replicates`, runs one key of each group that fills a wanted cell, and records the key that the package gives
+  the classifier. Nothing in an artifact states the key. A trial read all default-band cells this way, in under 10 seconds for
+  most studies. A `band-t-reference` cell is fitted through `band_t_reference_properties.fit_cell`.
+
+| scope | source | the check, both ways |
+| --- | --- | --- |
+| `BAND_CELLS`, `T_BAND_CELLS` | study fit | the fit of each cell reads its row. (Checked today for the studies that a band row cites. The new check covers every study that a row cites) |
+| `kind_families`, and a band, derived or bootstrap kind with no pair | study fit; for a ratio with a primary cell, the estimands in `summary.csv` | a point band compares with `band_requirement` too. `T01.continuous`, `T02.continuous` and `T05.continuous` are skipped for ratios, because no ratio of a continuous outcome is licensed; the families a kind covers equal the union of the families of the fits that license it. A kind with no pair covers every family of the row, so rows with no pair are checked too. `bootstrap_bca` is checked today |
+| `POLICY_CELLS` | artifact | the entries equal the passing positive cells whose name ends in `__option`, and each cell is on the row its name gives through `tests/end_of_study_targets.py` |
+| `STUDIED_POLICY_MAPS` | study's own fit through `support_cases.py` | the kinds of map in the plans or policies of the row's cases equal the entry. A case that only copies the study's configuration (`T15`, `T21`, `T23`, `T31.incremental`, `C10.*`) is read by study fit instead |
+| `tilt_ratio`, `rr_delta` in a row key | the same cases | the range over the row's cases equals the entry |
+| `RESTRICTED_CALIBRATIONS` | artifact and declaration | every cell passes, and every passing restricted-mean cell of a study that a row cites has an entry |
+| `POINT_RATIOS` | artifact | a primary scenario that scores a ratio and is a cell of a row with the `derived` kind has an entry with those ratios, and the reverse. Property cells are compared by name with the study's cells. That a row states the limit of a red cell is checked today (`test_support_dispositions.py`) |
+| measured bands | study fit and `test_measured_target_inventory._scored` | a band with a member that no cell scored alone is listed. Rows with no declared targets are named as skipped |
+| `STUDIED_TUNERS` | declaration | `G41.sdr` reads its pair from the scenario it cites, not from a literal |
+| point `STUDIED_DESIGNS` | declaration and artifact | the pairs equal the largest passing clustered designs past the limit. Only coverage cells count, a design that another one covers is dropped, and the number of clusters is the declared one. `T12` gives 3 columns on 80 clusters |
+| `T21_*` constants | declaration | equal to the grid and target of the shift study |
+| `derivative_target`, `stacked_score_learners` | cases | equal to what the study's fit holds, on every row that the option reaches |
+
+`wald_estimands` and `band_requirement` are compared with their study today
+(`test_case_control_known_prevalence_design.py`, `test_band_cell_mapping.py`). So are targets, `PROJECTION_BAND_CELLS`,
+`STUDIED_SHIFT_PAIRS`, `CLUSTER_LIMITS`, `CLUSTER_COUNTS`, `STUDIED_G_BOUNDS`, `BAND_OPTION_DRAWS`, longitudinal
+`STUDIED_DESIGNS`, `LEARNED_RULE_DESIGN` and `EXEMPT_STUDIES`.
 
 **A lost entry can widen a label.** This holds for `SHORTFALLS`, a longitudinal `TARGETS` entry, `STUDIED_POLICY_MAPS`,
-`STUDIED_TUNERS` and `STUDIED_SHIFT_PAIRS`. Existing tests fail on each loss: `test_support_dispositions.py`,
-`test_measured_target_inventory.py`, `test_policy_map_label.py` and `test_measured_targets.py`. Part B adds a mutation to each
-of these that has none. For every other table a missing entry reads `experimental`.
+`STUDIED_TUNERS`, `STUDIED_SHIFT_PAIRS`, `kind_families`, `derivative_target` and `stacked_score_learners`, and for a lost
+`band_requirement` or point `targets`, which `test_band_cell_mapping.py` and `test_point_measured_targets.py` check. For the first five,
+existing tests fail on each loss: `test_support_dispositions.py`, `test_measured_target_inventory.py`,
+`test_policy_map_label.py` and `test_measured_targets.py`. For the last three the new checks fail. For every other table a
+missing entry reads `experimental`.
+
+**Mismatches.** A check that finds one does not get looser and the label stays. The test names the exact pair of values in a
+`KNOWN` table with its reason, and fails when the pair changes or no longer differs. Row X342 owns the
+ones that are wider than their study. Known before the code:
+
+- `T31` covers the bootstrap for P1 to P3, and its study scored the ATE alone. `inference/results.py` restricts the printed
+  interval, so no fitted result is wrong.
+- `C11.binary` covers derived ratios for a fit that holds P4, and its ratio cell scored P1 and P2.
+- `T12` cites 3 columns on 40 clusters, and its own cell ran 80. The registry comment argues for the pair.
+- `G08.in_sample` and `G08.cross_fitted` hold a `t` band for stochastic plans, and their `t` cells fitted static plans alone.
+  The new tests found this one.
+- `G33.cross_fitted` is licensed by a band over a wider grid than its tilt range. X157-F3 decided this, so it needs no row.
 
 **What part B leaves out, with the reason.** A check that places every passing cell of every study on a row would need a
 new hand list. No `properties.csv` states the target or row of its cells: 485 of the 1,207 passing calibration cells are
@@ -127,8 +154,12 @@ named by no citing row, and 224 of those are point cells that no declaration res
 give the target are in the inventory already. The 242 point rows that declare no targets keep their family axis as their scope. Giving point
 studies a declared target per cell is new work, and opens its own row when part B closes.
 
-The checks live in `tests/unit/test_support_scope_sources.py`, in the `once` tier with an entry in `tests/tiers.py`. Each reads
-the study's declaration or its committed artifact, never a new hand list of results, and has one mutation in each direction. The
+The other direction is pinned in `KNOWN` too: passing cells that no row licenses. They are the band cells of `T08`,
+`D10.outcome`, `D10.outcome_treatment`, `D10.three_arm` and `T15`, and the percentile level of `G05.in_sample`, whose
+difference is red. A label narrower than its study is no error.
+
+The checks live in `tests/unit/test_support_scope_sources.py`, in the `once` tier with an entry in `tests/tiers.py`. Each check is a
+function of the table it reads, and has one mutation in each direction. The
 notes and `MEASURED_LIMITS` explain a label and never widen one, so part B leaves them.
 
 ## 6. How an open branch carries its edits over
