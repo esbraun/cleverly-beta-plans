@@ -2,9 +2,9 @@
 order: 298
 priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
-status: S3, implementation phase, on X318's branch until X318 merges; the 0.2.12 exception is closed; owns the held rerun of few_cluster_point_estimands
+status: S3, merged in cleverly-tmle #1317; open only for the rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Final tests, a review of the rerun registrations, and the PR. The rerun of few_cluster_point_estimands lands in its own PR.
+next: Register the rerun of few_cluster_point_estimands when it ends (about January 2, 2027), in its own PR, then close the row.
 ---
 
 ## Log
@@ -35,3 +35,5 @@ next: Final tests, a review of the rerun registrations, and the PR. The rerun of
 - 2026-12-24: X315 (`codex/x315-variance` @ 4acf85dd4e6) shares _arm_leverage.py with X313 (`claude/project-thread-751ciw` @ 894c73e2147). First ready lands first. X315 takes earlier merges and checks pooled weights and labels before PR.
 - 2026-12-25: Every rerun of 5.3 but `few_cluster_point_estimands` is registered on the branch (`eabe15c5ecb`).
 - 2026-12-25: Repeat of the independent review, on the fixes of the first one, and its check landed ([check](independent-review-2-check.md)). No blocker and no major. Nothing must change before the merge, and no study runs again.
+- 2026-12-24: X313 #1317 21a9e1e6db04 precedes X316 (codex/x316-risks @ 42b6aabcc3b) on shared files. X316 takes the merge before its PR. No action for X313.
+- 2026-12-25: Merged as cleverly-tmle #1317 (`9d282be41fe`). The rows that wait on it may go. The rerun of `few_cluster_point_estimands` keeps this row open.

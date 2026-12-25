@@ -2,12 +2,23 @@
 
 ## Current state
 
-- State: plan rev 5 answers the independent challenge.
-- Branches: none.
-- Open PRs: none.
+- State: code, tests and docs of plan sections 2b, 3, 4, 6 and 7 are written. No study declared.
+- Branches: cleverly-tmle `claude/project-thread-bfil0o`, from main `102bf605`.
+- Open PRs: none. The code PR waits for the study.
 - Running jobs: none.
-- Open decisions: the label (plan section 2b), asked of the owner on 2026-12-25.
-- Next step: the owner's answer, then implementation. The library base is cleverly-tmle PR 1315 (X329).
+- Open decisions: none.
+- Next step: implementation review and independent review. Then wait for X332, rebase, declare the study (plan section 5).
+
+## Deviations from the plan
+
+| plan | done | why |
+| --- | --- | --- |
+| the estimate lives in `estimators/_regret.py` | `src/cleverly/inference/regret.py` | targets, contrasts and limits read it, and inference may not import estimators |
+| with fewer than 5 folds the allowance "runs low" | the text says "unreliable" | simulated at V = 2 and 3 it runs high for a linear model (1.28 and 1.11 times the regret) |
+| a clustered interval ends at the estimate's end plus the allowance | it also stays inside the parameter's range | a mean of a binary outcome could end above 1 |
+| nothing on the license of omitted-variable limits | no limit of the optimal value is licensed any more | a limit is never labelled better than its estimate. The registry row `learned_rule+optimal_rule` stays as a record of what its cells measured, and the printed reading names the estimate as the cause |
+| `ep_rule_condition` not named | removed | only the withdrawn rows read it |
+| recorded studies stand on a theory argument | also a paired diagnostic, `tests/diagnostics/x331_regret_allowance` | it gives the size of the change in every recorded cell |
 
 ## Log
 
@@ -19,3 +30,5 @@ One dated entry per step, newest last.
 - 2026-12-25: repeat plan review and plan rev 3, with pilots of very small effects and of the EP rule.
 - 2026-12-25: check of rev 3, plan rev 4, closing check. Waiting for the independent challenge.
 - 2026-12-25: independent challenge checked, plan rev 5.
+- 2026-12-25: the owner chose `experimental` at every fit (plan section 2b).
+- 2026-12-25: implementation. The interval code, the limits, the notes and their tests; every fit of the value reads `experimental`; the older limit studies' checks add the allowance; docs, tutorial and the ledger of recorded studies.

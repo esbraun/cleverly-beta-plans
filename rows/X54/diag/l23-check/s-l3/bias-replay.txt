@@ -1,0 +1,33 @@
+1231 keys, 32066 cells read, {'pass': 27129, 'fail': 4836, 'open': 101}
+normal: 1 verdicts change, 20 deciding looks change, 49 cells would need a later look than their fit reached
+                                                                                   cell                          key stored  stored_look normal  normal_look   own  own_look larger  larger_look
+29362  ltmle_cross_fitted_estimated_logit-k3_l2_none_end-msm_regimen[W1_s]__equal40__j6  k3_l2_none_end__equal40__j6   pass         8000   fail         8000  pass      8000   fail         8000
+own: 3 verdicts change, 93 deciding looks change, 6 cells would need a later look than their fit reached
+                                                                                       cell                                 key stored  stored_look normal  normal_look   own  own_look larger  larger_look
+8693             ltmle_in_sample_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j13        k1_lc_none_end__equal40__j13   pass         1000   open         1000  open      1000   open         1000
+8798          ltmle_cross_fitted_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j17        k1_lc_none_end__equal40__j17   pass         1000   pass         1000  open      1000   open         1000
+9068           ltmle_cross_fitted_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j8         k1_lc_none_end__equal40__j8   pass         2000   open         2000  open      2000   open         2000
+9203           ltmle_in_sample_estimated_log-k1_lc_none_end-msm_regimen[d2]__unequal40__j12      k1_lc_none_end__unequal40__j12   pass         1000   pass         1000  open      1000   open         1000
+9416         ltmle_in_sample_estimated_logit-k1_lc_none_end-msm_regimen[W1]__unequal40__j19      k1_lc_none_end__unequal40__j19   pass         1000   open         1000  open      1000   open         1000
+25671   ltmle_cross_fitted_estimated_log-k2_lc_censored_end-msm_regimen[d2]__unequal40__j15  k2_lc_censored_end__unequal40__j15   pass         1000   pass         1000  open      1000   open         1000
+26370        ltmle_cross_fitted_known_logit-k3_l2_censored_end-msm_regimen[s]__equal40__j10    k3_l2_censored_end__equal40__j10   fail         8000   fail         8000  pass      8000   fail         8000
+27017  ltmle_cross_fitted_estimated_logit-k3_l2_censored_end-msm_regimen[W1_s]__equal40__j8     k3_l2_censored_end__equal40__j8   fail         8000   fail         8000  pass      8000   fail         8000
+27120     ltmle_in_sample_estimated_logit-k3_l2_censored_end-msm_regimen[s]__unequal40__j10  k3_l2_censored_end__unequal40__j10   fail         8000   fail         8000  pass      8000   fail         8000
+larger: 1 verdicts change, 20 deciding looks change, 52 cells would need a later look than their fit reached
+                                                                                   cell                          key stored  stored_look normal  normal_look   own  own_look larger  larger_look
+29362  ltmle_cross_fitted_estimated_logit-k3_l2_none_end-msm_regimen[W1_s]__equal40__j6  k3_l2_none_end__equal40__j6   pass         8000   fail         8000  pass      8000   fail         8000
+
+The six open cells, fitted further (cell, look, lost, bias in SD, reading):
+ltmle_in_sample_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j13 1000 0 -0.1262 open
+ltmle_in_sample_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j13 2000 0 -0.1514 pass
+ltmle_cross_fitted_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j17 1000 0 -0.1245 open
+ltmle_cross_fitted_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j17 2000 0 -0.1233 pass
+ltmle_cross_fitted_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j8 1000 0 -0.1608 open
+ltmle_cross_fitted_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j8 2000 0 -0.1621 open
+ltmle_cross_fitted_estimated_log-k1_lc_none_end-msm_regimen[d2]__equal40__j8 3000 0 -0.1666 pass
+ltmle_in_sample_estimated_log-k1_lc_none_end-msm_regimen[d2]__unequal40__j12 1000 0 -0.1246 open
+ltmle_in_sample_estimated_log-k1_lc_none_end-msm_regimen[d2]__unequal40__j12 2000 0 -0.1422 pass
+ltmle_in_sample_estimated_logit-k1_lc_none_end-msm_regimen[W1]__unequal40__j19 1000 0 0.1268 open
+ltmle_in_sample_estimated_logit-k1_lc_none_end-msm_regimen[W1]__unequal40__j19 2000 0 0.0985 pass
+ltmle_cross_fitted_estimated_log-k2_lc_censored_end-msm_regimen[d2]__unequal40__j15 1000 0 -0.1219 open
+ltmle_cross_fitted_estimated_log-k2_lc_censored_end-msm_regimen[d2]__unequal40__j15 2000 0 -0.1344 pass

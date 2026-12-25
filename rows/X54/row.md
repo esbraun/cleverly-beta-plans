@@ -3,10 +3,12 @@ order: 109
 title: Few-cluster intervals: part (l), cells for the other estimates below the default floors
 status: claimed 2026-11-29 after parts (j) and (k) closed (cleverly-tmle #921, plans #1077); roadmap X54 part (l): ATT, ATC, `rr`/`or`, a second `LTMLE` contrast, dynamic regime mean, survival and competing-risk curves, working-model coefficients, other panel designs. Plan `rows/X54/plan.md` (studies S-l1 `few-cluster-point-estimands`, S-l2 `few-cluster-longitudinal-designs`, S-l3 `few-cluster-longitudinal-msm`; three PRs). Progress `rows/X54/progress.md`
 owner: cloud thread "Redesign X54 S-l2 and S-l3 studies"
-next: PR 0, PR 1 (#949) and S-l1 (#1001) merged. S-l2/S-l3: plan rev 7.12; S-l2 property run finished, its resolution, record and registration next; S-l3 property run going; code on cleverly-tmle `claude/x54-l23-code`. State in progress.md "Current state".
+next: PR 0, PR 1 (#949) and S-l1 (#1001) merged. S-l2/S-l3: plan rev 7.12; both property runs finished, recorded and rechecked; S-l2's registration going, S-l3's next (`register-l3-brief.md`); code on cleverly-tmle `claude/x54-l23-code`. State in progress.md "Current state".
 ---
 
 ## Log
 
+- 2026-12-24: X54 #1318 at d378e9b13337 goes first on _support_rows.py, inference, evidence registry and tiers. X314 at 26a892ca2a3 takes prior merges.
 - 2026-12-25: Independent review of the S-l2 change (`eccc61e2...3b61fe58`) and its check landed ([check](independent-review-l2-check.md)). No blocker. Two majors to fix before the merge: equal plans get different floors (B1), and a stochastic plan near "always" reads the measured density's floor (M5). No measured floor moves. The repeat reads that fix only.
 - 2026-12-25: Repeat of the independent review, on the fix `b3233f21...72155316`, and its check landed ([check](independent-review-l2-2-check.md)). One major to fix before the merge: a constant rule on a continuous dose crashes `ParametricGFormula`. The cap stays. No further repeat is needed after a fix of that kind.
+- 2026-12-24: X54 #1318 d378e9b13337 precedes X316 (codex/x316-risks @ 42b6aabcc3b) on shared files. X316 takes the merge before its PR. No action for X54.

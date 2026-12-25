@@ -1,13 +1,13 @@
 # X331 plan: extend the optimal rule's interval by its estimated regret
 
-Rev 5, 2026-12-25
+Rev 6, 2026-12-25. Rev 6 records the owner's decision on the label and changes nothing else
 
 Code is cited at cleverly-tmle `8edc2e2b`, the head of PR 1315 (X329), which this row builds on. `influence` is `src/cleverly/inference/influence.py`.
 
 **In short.** The value of the optimal rule is estimated by the value of a rule learned from the data, which is lower. That gap, the regret, is ignored by the interval, so with many covariates the interval sits too low: at 2,000 rows with 20 covariates a `supported` 95% interval covers .85.
 The fit already holds what is needed to estimate the regret: how much the fold rules' effect estimates differ. This row adds that estimate to the end of the interval that faces the optimal value. Coverage goes to .95. The new interval always contains today's, so it never covers less. The point estimate and standard error stay.
 Every fit that gets the extension reads `experimental` (section 2b). When effects are small, no reading of the same sample tells the intervals that miss from the others.
-**Waiting for the owner:** section 2b holds the whole label decision. The rest of the plan stands under any answer, except the lines that section 2b lists.
+The owner decided this on 2026-12-25 (section 2b).
 
 ## 0. What was checked, and sources
 
@@ -125,7 +125,9 @@ If b_v(W_i) is normal around b(W_i) with that variance, its expected loss at the
 What remains. For correct parametric fits with at least 5 folds the estimate runs 15% to 20% low when the regret is large and up to 37% low for small effects. It is 35% low with 2 folds and 42% low under the ridge penalty. With BIC it is under a tenth of the regret: the interval is then hardly longer than today's, and the user-facing text says so. The forest, boosting and lasso lines of the file have 16 to 64 draws and show only that the estimate is of the right size.
 **4. What ends the row?** The extension is judged on all draws. If P1, P2 or the primary fails its floor, the extension does not ship and the fallback of section 1 does. This rule was written after the pilots, so the study reads it on fresh draws. The label has no gate, because no evidence in this row can earn it (section 2b).
 
-## 2b. The label (the owner's decision)
+## 2b. The label
+
+**Decided by the owner on 2026-12-25: always `experimental`,** out of the three options below. No new row to earn the label back was asked for.
 
 **Every fit whose target is the optimal value reads `experimental`,** contrasts and in-sample fits included. This is the independent check's recommendation, and it replaces the label conditions of revs 1 to 4.
 
@@ -140,7 +142,7 @@ Cost: fits on which the word was right lose it, such as all of them on the study
 
 **How.** `T46`, `T51.optimal` and all `T57` rows leave the support registry (`_support_rows.py`), so family `P12` matches no row and reads `experimental` by the ordinary rule. The reason printed for `P12` is its own: the interval can miss when effects are small, whatever the fit shows. The text points to U and the allowance. The removed rows' measured limits move to the reference page. No constant, no learner class and no setting is read.
 
-**What the owner may pick instead**
+**Options not taken**
 
 | option | what changes in this plan |
 | --- | --- |
@@ -261,7 +263,6 @@ No new estimator, engine, target, estimand, result class or support key. One new
 
 ## 8. Order and dependencies
 
-0. The owner answers section 2b.
 1. [X332](../X332/scope.md) takes the label of `ey_learned_rule` where effects are small, by the standard of section 2b. It should be decided soon after, because that value stays `supported` with an interval that covers .887 with no effect.
 1. The [independent challenge](independent-plan-review.md) is [checked](independent-plan-review-check.md) and answered in section 10.
 2. X329 merges (`_own_regime`).
@@ -281,7 +282,7 @@ X328 edits the license of the same limits in `_interpretation.py`: no shared lin
 
 | finding | checked severity | answer | where |
 | --- | --- | --- | --- |
-| 1 the label selects misses | major | adopted: no label from the sample. Closed when the owner answers | 2b, 0 (finding 9) |
+| 1 the label selects misses | major | adopted: no label from the sample. Closed by the owner's decision | 2b, 0 (finding 9) |
 | 10 no gate tests the label; missing outcomes | major | adopted: label gates and conditions are gone, every gated cell and the primary has one outcome | 2a.4, 5 |
 | 2 MOVER | minor | adopted: the exact claim, and real pairs in the test | 3.4, 4 |
 | 3 repeats | minor | adopted: the mean record; `median_estimates` refuses a record | 2a.2, 3.5, 4 |

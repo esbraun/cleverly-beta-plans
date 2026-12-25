@@ -1,0 +1,23 @@
+calls 30412266 time 31.4
+ctmle.py _nuisances 1 0.00 28.27
+ctmle.py _forward_path 132 0.01 28.01
+ctmle.py _candidate 1494 0.01 27.99
+ctmle.py propensity 1494 0.00 22.99
+ctmle.py _fit_propensity 1266 0.00 22.96
+ctmle.py _fit_propensity_with 1266 0.07 22.95
+_nuisance.py cross_fit_companion 1266 0.12 22.87
+_nuisance.py cross_fit_predictions 1265 0.02 22.78
+_nuisance.py fit 5275 0.02 19.39
+_nuisance.py fit_on_rows 5275 0.07 19.36
+_fitting.py fit_learner 5275 0.08 19.03
+prof_point_common.py fit 5250 0.03 18.00
+ctmle.py cross_validate 1 0.00 17.65
+_logistic.py fit 5275 0.18 16.14
+ctmle.py analysis_path 1 0.00 10.51
+_lbfgsb_py.py _minimize_lbfgsb 5275 0.23 6.37
+ctmle.py _fluctuate 1494 0.14 5.00
+ctmle.py target 1494 0.04 3.50
+_label.py fit 5275 0.01 1.12
+ctmle.py penalty 1494 0.00 0.60
+ctmle.py submodel 1494 0.01 0.53
+ctmle.py influence 1599 0.04 0.50

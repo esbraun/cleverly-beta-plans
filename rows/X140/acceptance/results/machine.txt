@@ -1,0 +1,16 @@
+nproc: 4
+Model name:                              Intel(R) Xeon(R) Processor @ 2.30GHz
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          15           0           0          15
+Swap:              0           0           0
+python 3.13.14
+numpy 2.5.4
+scipy 1.18.1
+scikit-learn 1.9.1
+
+Two machine types. The environment restarted at about 06:02 UTC on 2026-12-25, during the B-large cell.
+Before it: Intel(R) Xeon(R) Processor @ 2.10GHz. Cells A-small-ordered, A-small-lasso, B-small, A-greedy,
+A-lasso, A-ordered, A-ordered-300k, A-oat, B-uncensored, B-overlap and B-redundant ran there.
+After it: the 2.30GHz machine above. B-large (all three pairs, started again, its four earlier files deleted
+as the brief says), B-main, B-wide-fit, the slope cells and B-wide-trials ran there.
+No pair mixes machines. The session's worker process also restarted twice; the driver kept running both times.

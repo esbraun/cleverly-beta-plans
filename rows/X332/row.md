@@ -1,10 +1,22 @@
 ---
-title: Decide whether the learned rule's value needs a label for unsettled fold rules
-status: free
-owner: none
-next: plan
+priority: S2
+title: [Decide whether the learned rule's value needs a label for unsettled fold rules](scope.md)
+status: plan rev 6 is ready for code; waits for the owner's answer on the label
+owner: thread "Correct learned rule's own interval [X332]"
+next: the code (plan sections 3 and 4). The owner's answer on the label (2b) changes only that section and the registry edits, unless the owner picks the wider allowance, which needs a new plan of the term
 ---
 
 ## Log
 
 - 2026-12-25: X332 opened.
+- 2026-12-25: claimed for the plan and the plan review. The change is statistical: early challenge trial, row 4 of 5.
+- 2026-12-25: triage: real, S2. The miss is variance, not bias: the reported variance leaves out the covariance between folds.
+- 2026-12-25: [plan](plan.md) rev 1: estimate that covariance from fits without each pair of folds and add it. Coverage at laws with no or small effects goes from .83-.90 to .93-.94. The label is section 2b alone. X335 opened for learned regimens.
+- 2026-12-25: [plan review](plan-review.md) of rev 1: 1 blocker, 8 majors, 7 smaller. The repair holds. Plan rev 2 answers all; new pilot of the shipped term with 40,000 to 64,000 draws at the three deciding laws.
+- 2026-12-25: agreed with X331's threads that X332 merges first and X331's study waits for it.
+- 2026-12-25: [repeat review](plan-review-rev2.md) of rev 2: no blocker, 3 majors, 5 smaller, all in how other parts of the package read the new SE (frozen rules without folds, the subset refutation, `contrast()` at SE 0). Plan rev 3 answers all.
+- 2026-12-25: [read of rev 3's fixes](plan-review-rev3.md): 1 major, 3 minors, 1 nit. Plan rev 4 answers all; the plan has passed its own review.
+- 2026-12-25: X331's code is ready on cleverly-tmle branch `claude/project-thread-bfil0o` and waits for this row to merge. Its field on `ParameterEstimate` is `regret`. Its inventory of construction sites is `test_every_construction_site_carries_the_allowance_or_says_why_not` in `tests/unit/test_optimal_rule_regret.py` (lists `WAIVED` and `CARRIED`): reuse it here. Tell X331's owner when X332 is on main, so that its study can start.
+- 2026-12-25: [independent challenge](independent-plan-review.md) of rev 4 and its [check](independent-plan-review-check.md): 1 blocker (section 2b's claim about which learners still miss is false), 4 majors, the rest minor. The repair stands. No library code before these are closed.
+- 2026-12-25: plan rev 5 answers the check. The first label card was withdrawn, because it rested on the false claim, and the owner is asked again. The recommendation is now `experimental` at every fit.
+- 2026-12-25: [read of rev 5's fixes](plan-review-rev5.md): 1 major, 6 minors, 4 nits, all text. Plan rev 6 answers all. The plan phase is done.

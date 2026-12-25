@@ -1,9 +1,9 @@
 ---
 order: 121
 title: Collaborative covariate searches (C-TMLE, survival C-TMLE) at wide p (scaling review 2026-12-03)
-status: priority (Eric 2026-12-03; rank in "Scaling at wide p"); plan `rows/X140/plan.md` rev 7, implementation reviewed on cleverly-tmle branch `claude/project-thread-96g4e3`; not a statistical row
+status: priority (Eric 2026-12-03; rank in "Scaling at wide p"); plan `rows/X140/plan.md` rev 7, implementation reviewed and acceptance runs read on cleverly-tmle branch `claude/project-thread-96g4e3`; not a statistical row
 owner: thread "Build faster C-TMLE searches [X140]", claimed 2026-12-25
-next: acceptance runs (`rows/X140/acceptance/brief.md`) (`rows/X140/progress.md`)
+next: open the cleverly-tmle PR once X137 (#1319) is on main (`rows/X140/progress.md`)
 scaling: S7 | X140 Collaborative covariate searches | greedy C-TMLE p(p+1)/2 fits per branch and unbounded cache; SurvivalCTMLE 2p^2 solves | mostly guards and memory; the search is the analysis
 ---
 

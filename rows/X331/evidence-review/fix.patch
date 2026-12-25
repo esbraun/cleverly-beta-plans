@@ -1,0 +1,416 @@
+diff --git a/docs/technical-reference/inference.md b/docs/technical-reference/inference.md
+index 58c733d7a..6cfc15a2f 100644
+--- a/docs/technical-reference/inference.md
++++ b/docs/technical-reference/inference.md
+@@ -153,7 +153,9 @@ out by an estimate of the regret of its fold rules, after the rules above and on
+ The end stays in the parameter's range. `ParameterEstimate.regret` holds the amounts, and
+ `interval_scale`, `std_error` and `effective_df` do not change. The p-value is the one without the
+ allowance at the value of $[h - \hat R_{\rm above},\ h + \hat R_{\rm below}]$ nearest
+-$\hat\psi$, with $h$ the null, so it is below $\alpha$ exactly when $h$ lies outside the interval.
++$\hat\psi$, with $h$ the null, so it is below $\alpha$ exactly when $h$ lies outside the interval,
++wherever the interval without the allowance grows with its level. With an allowance above 0, a null
++outside the parameter's range has p-value 0.
+ The statistic is the one at that value, and 0 when the range holds $\hat\psi$. `to_dict()` and
+ `to_frame()` add `regret_below`, `regret_above` and `unsettled_share`. The median over repeated
+ splits refuses such an estimate, because a learned-rule fit combines its splits by the mean.
+diff --git a/docs/technical-reference/method-evidence/learned-rule-ep-declared.md b/docs/technical-reference/method-evidence/learned-rule-ep-declared.md
+index cbcd14a27..e7ea68351 100644
+--- a/docs/technical-reference/method-evidence/learned-rule-ep-declared.md
++++ b/docs/technical-reference/method-evidence/learned-rule-ep-declared.md
+@@ -5,9 +5,9 @@
+ value. On 100 new draws of each optimal cell at n = 2,000 the allowance averages 0.31 to 0.32
+ standard errors ([paired
+ readings](https://github.com/esbraun/cleverly-tmle/blob/main/tests/diagnostics/x331_regret_allowance/reading.csv)).
+-By the normal approximation that adds about 0.02 to the recorded coverage of 0.947, which is at
+-n = 16,000. It never lowers a coverage, and the gated cell stays
+-below its ceiling of 0.98, so the result stands. The [recorded-before
++The recorded cells are at n = 16,000, where no run measured the interval with the allowance. It
++never lowers a coverage. By the normal approximation an allowance of that size would add less than
++0.02 to the recorded coverage of 0.947, which is short of the ceiling of 0.98, so the result stands. The [recorded-before
+ ledger](https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/recorded-before.md)
+ identifies the recorded run.
+ 
+diff --git a/docs/technical-reference/method-evidence/learned-rule-ep.md b/docs/technical-reference/method-evidence/learned-rule-ep.md
+index 49730c7b7..dc96d2cc5 100644
+--- a/docs/technical-reference/method-evidence/learned-rule-ep.md
++++ b/docs/technical-reference/method-evidence/learned-rule-ep.md
+@@ -13,9 +13,9 @@ The run also predates the [allowance for the regret](../point-treatment-tmle.md#
+ which X331 added to the upper end of the interval of the optimal value. On 100 new draws of the
+ optimal cell at n = 2,000 the allowance averages 0.35 standard errors ([paired
+ readings](https://github.com/esbraun/cleverly-tmle/blob/main/tests/diagnostics/x331_regret_allowance/reading.csv)).
+-By the normal approximation that adds about 0.02 to the recorded coverage of 0.947, which is at
+-n = 16,000. It never lowers a coverage, and the cell stays below
+-its ceiling of 0.98, so the result stands.
++The recorded cell is at n = 16,000, where no run measured the interval with the allowance. It never
++lowers a coverage. By the normal approximation an allowance of that size would add less than 0.02 to
++the recorded coverage of 0.947, which is short of the ceiling of 0.98, so the result stands.
+ 
+ This study validates the interval of `LearnedRuleValue` when the EP curve sets each fold's rule.
+ The estimator is `TMLE(learned_rule=LearnedRule(loss="ep", modifiers=Modifiers(["W1", "W2"],
+diff --git a/docs/technical-reference/method-evidence/learned-rule-ovb-limits.md b/docs/technical-reference/method-evidence/learned-rule-ovb-limits.md
+index f83ea8bad..cdd2a6905 100644
+--- a/docs/technical-reference/method-evidence/learned-rule-ovb-limits.md
++++ b/docs/technical-reference/method-evidence/learned-rule-ovb-limits.md
+@@ -15,8 +15,8 @@ The run also predates the [allowance for the regret](../point-treatment-tmle.md#
+ which X331 added to the upper limit of the optimal value (S7). It averages about 0.10 standard
+ errors there ([paired
+ readings](https://github.com/esbraun/cleverly-tmle/blob/main/tests/diagnostics/x331_regret_allowance/reading.csv)).
+-It never lowers a coverage, and that end, the lowest of the study, stays below its
+-ceiling, so the result stands.
++No run measured the limit with it. It never lowers a coverage, and that end has the lowest one of
++the study, so an allowance of that size leaves it short of its ceiling and the result stands.
+ 
+ The study measures the one-sided confidence limits of the omitted-variable bound of a learned-rule
+ value, of its strata, levels and contrasts, and of the value of the optimal rule.
+diff --git a/docs/technical-reference/method-evidence/ovb-limit-default-level.md b/docs/technical-reference/method-evidence/ovb-limit-default-level.md
+index 9cff6dcc0..aabbf26bd 100644
+--- a/docs/technical-reference/method-evidence/ovb-limit-default-level.md
++++ b/docs/technical-reference/method-evidence/ovb-limit-default-level.md
+@@ -15,8 +15,9 @@ The run also predates the [allowance for the regret](../point-treatment-tmle.md#
+ which X331 added to the upper limit of the optimal value (S7). It averages about 0.10 standard
+ errors there ([paired
+ readings](https://github.com/esbraun/cleverly-tmle/blob/main/tests/diagnostics/x331_regret_allowance/reading.csv)).
+-That adds about 0.01 to a one-sided coverage of 0.934 to 0.937, and the control read at
+-the level 0.85 stays below 0.92, so the result stands.
++No run measured the limits with it. By the normal approximation it adds about 0.01 to a one-sided
++coverage of 0.934 to 0.937 and about 0.02 to that of the control read at the level 0.85, recorded at
++0.83, which is short of its limit of 0.92. So the result stands.
+ 
+ The run also predates X329, which counts all rows that follow a learned
+ rule as one weight ([arm leverage correction](../inference.md#arm-leverage-correction)). The committed
+diff --git a/docs/technical-reference/point-treatment-tmle.md b/docs/technical-reference/point-treatment-tmle.md
+index 6bef63ec3..585f9793a 100644
+--- a/docs/technical-reference/point-treatment-tmle.md
++++ b/docs/technical-reference/point-treatment-tmle.md
+@@ -2802,12 +2802,15 @@ share of rows on which a fold's rule could go either way
+   range, on every sample. Wherever the interval without it has asymptotic coverage of at least
+   $1-\alpha$, so has this one, for any learner. This says nothing where the other fails, as at
+   effects of about one standard error.
+-- *Accuracy.* Where the true effect has a bounded density at 0 and the fitted effects are close to
+-  normal around it, the mean of $\hat R$ is close to the mean regret
+-  (`tests/unit/test_optimal_rule_regret.py`, 1,600 simulated fits). At a row whose true effect is
+-  0 the regret is 0 and $\hat R$ has mean $.117 s$. A learner that selects variables gives folds
+-  that agree with one another, so its $\hat R$ can be far too low. In the same file, a learner that
+-  keeps a constant effect only when BIC prefers it gives about 2% of the mean regret at an effect of
++- *Accuracy.* Where the density of the true effect is about flat over several $s$ around 0, and the
++  fitted effects are close to normal around the true one with that spread, the mean of $\hat R$ is
++  close to the mean regret (`tests/unit/test_optimal_rule_regret.py`, 1,600 simulated fits). It is
++  not right row by row. With $s$ held fixed, a row whose true effect is 0 has no regret and
++  $\hat R$ has mean $.117 s$ there, and a row whose effect is $s$ has regret $.159 s$ and
++  $\hat R$ has mean $.103 s$. So $\hat R$ runs about a third low when most effects are near one
++  $s$, and high when they are near 0.
++- *Learners that select, and few folds.* A learner that selects variables gives folds that agree
++  with one another, so its $\hat R$ can be far too low. In the same file, a learner that keeps a constant effect only when BIC prefers it gives about 2% of the mean regret at an effect of
+   .05 outcome standard deviations and 1,000 rows, 5% at .1 and 20% at .2.
+   With 2 or 3 folds the spread is read from too few fits to be reliable, and it can run high or low.
+ - *A rule that never uses the treatment.* Where every fold gives an effect of exactly 0, the row adds
+@@ -2817,17 +2820,22 @@ share of rows on which a fold's rule could go either way
+ - *Fits without it.* A regret estimate needs effects from several folds on two arms. An in-sample
+   fit, a fit on more than two arms, `loss="weighted_classification"` (whose score is no effect)
+   and a frozen-rule replay have none, `estimate.regret` is `None`, and the full summary says why.
+-- *Its test.* The p-value inverts the interval. It is the largest p-value without the allowance over
+-  the nulls from the tested null minus the upper allowance to the null plus the lower one, so it is
+-  1 when that range holds the estimate. A null outside the parameter's range has p-value 0.
++- *Its test.* The p-value is the largest one without the allowance over the nulls from the tested
++  null minus the upper allowance to the null plus the lower one, so it is 1 when that range holds
++  the estimate. It inverts the interval wherever the interval without the allowance grows with its
++  level. A MOVER interval of two nearly equal means with a correlation near 1 can shrink instead.
++  With an allowance above 0, a null outside the parameter's range has p-value 0.
+ - *Functions of estimates.* A contrast, a ratio or a transform takes the allowance by its gradient
+   on the reported scale, and a negative slope swaps the ends. This is a first-order step. Odds bend
+   upward, so an odds ratio with the optimal value on top gains less than the full move of that value
+-  would give: .50 for .63 at a value of .90, a comparator of .80 and an allowance of .02. Two inputs
+-  that share one regret both add it, even where it would cancel. Strata, folds and splits average it
+-  with the weights of the estimate. A simultaneous band and the
++  would give: .50 for .63 at a value of .90, a comparator of .80 and an allowance of .02. Strata, folds and splits average it with the weights of the estimate. A
++  simultaneous band and the
+   [omitted-variable limits](validation-methods.md#omitted-variable-bounds-robustness-value-benchmark-and-contours)
+   add it once at the finished end.
++- *A shared regret.* Two inputs that share one regret both add it, even where it would cancel: the
++  difference of two contrasts with the optimal value gains the allowance at both ends. Write such a
++  comparison from the values themselves in one `result.contrast()` call, where the optimal value
++  drops out.
+ 
+ **The label.** Every fit of the optimal value reads experimental, its contrasts, compositions and the
+ in-sample fit included. Where the effects are about one standard error or smaller, the interval can
+diff --git a/src/cleverly/_summary/_estimates.py b/src/cleverly/_summary/_estimates.py
+index 056432d14..a11ea57f2 100644
+--- a/src/cleverly/_summary/_estimates.py
++++ b/src/cleverly/_summary/_estimates.py
+@@ -441,7 +441,7 @@ def _regret_note(estimates: Mapping[str, Any]) -> Note:
+     Parameters
+     ----------
+     estimates : mapping of str to ParameterEstimate
+-        The rows with a positive allowance
++        The rows with a positive allowance or an unsettled share above 0
+         (:attr:`~cleverly.inference.ParameterEstimate.regret`).
+ 
+     Returns
+@@ -462,7 +462,7 @@ def _regret_note(estimates: Mapping[str, Any]) -> Note:
+             for end, amount in (("lower", record.below), ("upper", record.above))
+             if amount > 0.0
+         )
+-        parts.append(f"{name} {ends}, unsettled on {record.unsettled:.0%} of the rows")
++        parts.append(f"{name} {ends or '0'}, unsettled on {record.unsettled:.0%} of the rows")
+     return note(
+         "regret_allowance", vocabulary.NOTE_TEXTS["regret_allowance"].format(rows="; ".join(parts))
+     )
+@@ -760,7 +760,10 @@ def estimates_table(
+     allowed = {
+         name: estimate
+         for name, estimate in items
+-        if inferential[name] and estimate.regret is not None and estimate.regret.total > 0.0
++        if inferential[name]
++        and estimate.regret is not None
++        # An amount of 0 with unsettled rows is the case where the 0 says least.
++        and (estimate.regret.total > 0.0 or estimate.regret.unsettled > 0.0)
+     }
+     if allowed:
+         notes.append(_regret_note(allowed))
+diff --git a/src/cleverly/_support.py b/src/cleverly/_support.py
+index 983d6eff5..a5d69e792 100644
+--- a/src/cleverly/_support.py
++++ b/src/cleverly/_support.py
+@@ -2503,13 +2503,18 @@ def _point_families(estimator: Any, estimands: Sequence[str]) -> frozenset[str]:
+     """The target families of a point fit: its parameter axis and, on the arm axis, its names.
+ 
+     On the learned-rule axis, a fit of the value of the optimal rule is :data:`OPTIMAL_RULE_FAMILY`.
++    The estimator's own declaration decides it, so a retarget that names only the contrast or a
++    known regime keeps the family of its fit.
+     On the effect-modification axis, a log-CRR projection is :data:`LOG_CRR_PROJECTION_FAMILY`.
+     """
+     axis = str(estimator._axis)
+     if axis == "arm":
+         return frozenset(_ARM_FAMILIES.get(str(name), f"?{name}") for name in estimands)
+-    if axis == "learned_rule" and "ey_optimal_rule" in estimands:
+-        return frozenset({OPTIMAL_RULE_FAMILY})
++    if axis == "learned_rule":
++        from .interventions.learned import optimal_rule_requested
++
++        if optimal_rule_requested(estimator) or "ey_optimal_rule" in estimands:
++            return frozenset({OPTIMAL_RULE_FAMILY})
+     if axis == "effect_modification" and "log_crr_projection" in estimands:
+         return frozenset({LOG_CRR_PROJECTION_FAMILY})
+     if axis == "regime" and any(
+diff --git a/src/cleverly/inference/influence.py b/src/cleverly/inference/influence.py
+index dc5cf8230..e274b3a09 100644
+--- a/src/cleverly/inference/influence.py
++++ b/src/cleverly/inference/influence.py
+@@ -3012,11 +3012,13 @@ class ParameterEstimate:
+             and not self.bounds[0] <= null <= self.bounds[1]
+         ):
+             return away, 0.0
++        if self._plugin_std_error() == 0.0:
++            # The finished ends, and not a moved null: the subtraction can round past the end.
++            low, high = self._with_allowance(low, high)
++            return (0.0, 1.0) if low <= null <= high else (away, 0.0)
+         nearest = min(max(self.psi, null - self.regret.above), null + self.regret.below)
+         if nearest == self.psi:
+             return 0.0, 1.0
+-        if self._plugin_std_error() == 0.0:
+-            return (0.0, 1.0) if low <= nearest <= high else (away, 0.0)
+         return self._test_value(self._null_inference_value(nearest)[1])
+ 
+     def _test_value(self, mapped: float) -> tuple[float, float]:
+diff --git a/src/cleverly/interventions/learned.py b/src/cleverly/interventions/learned.py
+index 2f0f7930a..d578c46e9 100644
+--- a/src/cleverly/interventions/learned.py
++++ b/src/cleverly/interventions/learned.py
+@@ -1644,8 +1644,9 @@ class LearnedRuleRecord:
+         )
+         if comparators:
+             out += (
+-                " Each contrast ate_optimal_rule[...] targets the optimal value minus the "
+-                f"value of a comparator ({', '.join(comparators)}), and it inherits "
++                " Each contrast ate_optimal_rule[...] targets the difference, in the order its "
++                "name gives, between the optimal value and the value of a comparator "
++                f"({', '.join(comparators)}), and it inherits "
+                 "the regret of the learned rules, while the comparator's value carries "
+                 "none."
+             )
+diff --git a/tests/canonical/recorded-before.md b/tests/canonical/recorded-before.md
+index 3623e3776..f434c5415 100644
+--- a/tests/canonical/recorded-before.md
++++ b/tests/canonical/recorded-before.md
+@@ -50,14 +50,14 @@ primary draws of each study are bit-identical in both versions. X151-F18 owns th
+ | `learned_rule_contrast` | `bd6c0868047e95fe917ddbe261852ad4ebd8db75e5668f071da18bda12bb5038` | `learned-rule-contrast.md#learned-rule-contrasts-with-known-regimes` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`) | interval limits and coverage | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n |
+ | `learned_rule_cvtmle` | `1907baa2d86616833b3e89202acc1fde7c9b590dca0bb2bd4c557d99c2b4ef64` | `learned-rule-cvtmle.md#cv-tmle-of-the-fold-local-learned-rule-value` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`) | interval limits and coverage | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n |
+ | `learned_rule_cvtmle_boundary` | `a329af80af1332de81f31f7a91da00090797da512147a40d1277f78df6867298` | `learned-rule-cvtmle-boundary.md#cv-tmle-of-the-fold-local-learned-rule-value-at-exceptional-and-weak-blip-laws` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`) | interval limits and coverage | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n |
+-| `learned_rule_ep` | `bafd6de662acc4b3ede59c50101039d9a7b5f9a1ef0ee396bcd6e72b186ddf8c` | `learned-rule-ep.md#learned-rule-value-ep-rule-learner` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`); X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage; interval limits and coverage of the optimal value | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n; on 100 new draws of the optimal cell's fit at n = 2,000 (`tests/diagnostics/x331_regret_allowance/reading.csv`; the recorded cell is at n = 16,000) the allowance is 0.35 standard errors on one end. By the normal approximation that adds about 0.02 to a coverage of 0.947. It never lowers a coverage, and the cell stays below its ceiling of 0.98 |
+-| `learned_rule_ep_declared` | `8009aa29325d09fd26887eeae9798287d8c190e749b6f883273a5e0760782a24` | `learned-rule-ep-declared.md#learned-rule-value-ep-rule-with-a-declared-sieve-or-learner` | X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage of the optimal value | on 100 new draws of each optimal cell's fit at n = 2,000 (`tests/diagnostics/x331_regret_allowance/reading.csv`; the recorded cells are at n = 16,000) the allowance is 0.31 to 0.32 standard errors on one end. By the normal approximation that adds about 0.02 to a coverage of 0.947. It never lowers a coverage, and the gated cell stays below its ceiling of 0.98 |
++| `learned_rule_ep` | `bafd6de662acc4b3ede59c50101039d9a7b5f9a1ef0ee396bcd6e72b186ddf8c` | `learned-rule-ep.md#learned-rule-value-ep-rule-learner` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`); X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage; interval limits and coverage of the optimal value | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n; on 100 new draws of the optimal cell's fit at n = 2,000 (`tests/diagnostics/x331_regret_allowance/reading.csv`; the recorded cell is at n = 16,000) the allowance is 0.35 standard errors on one end. No run measured the interval at the recorded size. It never lowers a coverage, and by the normal approximation it would add less than 0.02 to a coverage of 0.947, short of the ceiling of 0.98 |
++| `learned_rule_ep_declared` | `8009aa29325d09fd26887eeae9798287d8c190e749b6f883273a5e0760782a24` | `learned-rule-ep-declared.md#learned-rule-value-ep-rule-with-a-declared-sieve-or-learner` | X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage of the optimal value | on 100 new draws of each optimal cell's fit at n = 2,000 (`tests/diagnostics/x331_regret_allowance/reading.csv`; the recorded cells are at n = 16,000) the allowance is 0.31 to 0.32 standard errors on one end. No run measured the interval at the recorded size. It never lowers a coverage, and by the normal approximation it would add less than 0.02 to a coverage of 0.947, short of the ceiling of 0.98 |
+ | `learned_rule_in_sample` | `4e2c79e423186bfd43330b24dcc872c3f833dbe45da4404ccfbb2d774fbf555a` | `learned-rule-in-sample.md#in-sample-learned-rule-value` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`) | interval limits and coverage | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n |
+ | `learned_rule_intermediate` | `7b58a1bb309821430e8c81811db0f7d405a8808fda383b0c0f1865272a5efb88` | `learned-rule-intermediate.md#learned-treatment-rules-with-an-intermediate-held-at-each-level` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`) | interval limits and coverage | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n |
+ | `learned_rule_learners` | `76f39d407bc31b1481cc1dfd3af99ca8c8a160e1cec80d86ee159f0a3794324c` | `learned-rule-learners.md#learned-rule-value-rule-learners` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`) | interval limits and coverage | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n |
+ | `learned_rule_optimal_compositions` | `97aed5fa5f5f49d4694c6b1cf929f35de5984c12cb67466dac92b77b13cd1cfa` | `learned-rule-optimal-compositions.md#compositions-of-the-value-of-the-optimal-rule` | X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage of the optimal value | on 1,000 new draws a setting (`tests/diagnostics/x331_regret_allowance/reading.csv`) the allowance is 0.07 to 0.11 standard errors, and 0 in the in-sample fit, and moves the coverage by 0 to +0.010. It never lowers a coverage, and every gated cell stays below its ceiling of 0.98 |
+ | `learned_rule_optimal_value` | `3912f801881b48da902035fffea1da1c46f5dae482f85a48bab54ddcc69f975f` | `learned-rule-optimal-value.md#the-value-of-the-optimal-rule` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`); X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage; interval limits and coverage of the optimal value | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n; on 1,000 new draws a cell (`tests/diagnostics/x331_regret_allowance/reading.csv`) the allowance is 0.06 to 0.25 standard errors and moves the coverage by +0.004 to +0.023. It never lowers a coverage, the gated cell stays below its ceiling of 0.98, and the target control still reads 0.11 |
+-| `learned_rule_ovb_limits` | `c86b1692c5a7850bcbe22e6979d17e5b6840554313576aba85a4d9f8f826068b` | `learned-rule-ovb-limits.md#learned-rule-omitted-variable-bound-limits` | #1310 (X326), the limits of the omitted-variable bound of a binary mean; X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage; interval limits and coverage of the optimal value | a paired probe of 1,000 committed draws a cell (`tests/diagnostics/x326_moved_mean_limits/paired-learned-rule-*.csv`) moves the two-sided coverage by -0.004 to +0.008, and the 99% interval of every gated cell stays inside its band; the allowance moves the upper limit of S7 outward by about 0.10 standard errors, as in the `non_exceptional` row of `tests/diagnostics/x331_regret_allowance/reading.csv`. It never lowers a coverage, and that end, the lowest of the study, stays below its ceiling |
++| `learned_rule_ovb_limits` | `c86b1692c5a7850bcbe22e6979d17e5b6840554313576aba85a4d9f8f826068b` | `learned-rule-ovb-limits.md#learned-rule-omitted-variable-bound-limits` | #1310 (X326), the limits of the omitted-variable bound of a binary mean; X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage; interval limits and coverage of the optimal value | a paired probe of 1,000 committed draws a cell (`tests/diagnostics/x326_moved_mean_limits/paired-learned-rule-*.csv`) moves the two-sided coverage by -0.004 to +0.008, and the 99% interval of every gated cell stays inside its band; the allowance moves the upper limit of S7 outward by about 0.10 standard errors, as in the `non_exceptional` row of `tests/diagnostics/x331_regret_allowance/reading.csv`. No run measured the limit with it. It never lowers a coverage, and that end has the lowest one of the study, so it is left short of its ceiling |
+ | `learned_rule_split_mean` | `bb02ed2e569e54858f662db554139f4c3a310b8f85466caacafccf61bba5c80f` | `learned-rule-split-mean.md#learned-rule-value-mean-over-splits` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`) | interval limits and coverage | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n |
+ | `learned_rule_strata` | `a71d6ea25eb45d8d09a0996ebd082d510b505078e8cdac9f40a5017bed5e7c7a` | `learned-rule-strata.md#learned-rule-value-inside-baseline-strata` | the range-logit, MOVER and skew-t interval scales (`ParameterEstimate.interval_scale`) | interval limits and coverage | recomputing the committed bounded level intervals on the range-logit scale turns no passing coverage-gated verdict red; the MOVER and skew-t limits differ from Wald by terms that vanish with n |
+ | `learner_assessment_longitudinal` | `b674f9ff501e50c89935eb86c4792f73d6145b106e375bf20c2c588b33793474` | `learner-assessment-longitudinal.md#learner-assessment-readings-on-longitudinal-fits` | withheld inference for an LTMLE or SDR regimen estimate at a near positivity violation | standard errors and coverage readings | a reporting study that licenses no row or label; the claim follows the code |
+@@ -141,7 +141,7 @@ primary draws of each study are bit-identical in both versions. X151-F18 owns th
+ | `option_stopping_point` | `24d0064485bad2f4492754571a19b003c52938f29c92e6da707b368765033933` | `option-stopping-point.md#stopping-rules-on-point-tmle` | X151's F5 and F18, the smaller sparse-arm leverage correction and the calibrated variance propensity | standard errors, interval limits and coverage | a paired probe of one draw of both versions moves the standard errors by factors of 1.001 to 1.012, and no passing verdict turns red when the committed rows are rescaled by them |
+ | `option_treatment_adjustment` | `c55daefe1f50e14234f4d262583fc8c167c5575f54cebd47e2fc7a81339b3e70` | `option-treatment-adjustment.md#treatment-mechanism-covariates-on-point-tmle` | X151's F5 and F18, the smaller sparse-arm leverage correction and the calibrated variance propensity | standard errors, interval limits and coverage | a paired probe of one draw of both versions moves the standard errors by factors of 0.918 to 1.021, and no passing verdict turns red when the committed rows are rescaled by them |
+ | `ovb_limit_coverage` | `b5cad286cf205ae4ab3bbf0a11894f3263764857d4446894009b5d23ca916ec9` | `ovb-limit-coverage.md#omitted-variable-bound-limit-coverage` | X151's F5 and F18, the smaller sparse-arm leverage correction and the calibrated variance propensity | standard errors, interval limits and coverage | a paired probe of one draw of both versions moves the standard errors by less than 0.05 percent, and no passing verdict turns red when the committed rows are rescaled by them |
+-| `ovb_limit_default_level` | `79fb1ffa970c4344e19e70bbf9f26f7c2ee828b7689d3d57e08db1bc6b2a2acf` | `ovb-limit-default-level.md#omitted-variable-bound-limits-at-the-default-level` | #1310 (X326), the limits of the omitted-variable bound of a binary mean; X329, the count of a learned rule's followers as one weight; X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage; the share of draws in scope and in-scope coverage in S4 and S5; interval limits and coverage of the optimal value | a paired probe of 1,000 committed draws a cell, 4,000 of S7 (`tests/diagnostics/x326_moved_mean_limits/paired-default-level-*.csv`), moves the one-sided coverage by 0 to +0.009, and the 99% interval of every gated cell stays inside its band. X329 moves no estimate, standard error or limit; refitting every draw it relabels puts all of them in scope (0.970 to 0.993 of the reported S5 draws at Z = 1), and in-scope coverage moves by at most 0.004, so no verdict turns; the allowance moves the upper limit of S7 outward by about 0.10 standard errors, as in the `non_exceptional` row of `tests/diagnostics/x331_regret_allowance/reading.csv`, about +0.01 on a one-sided coverage of 0.934 to 0.937. The control read at the level 0.85 stays below 0.92 |
++| `ovb_limit_default_level` | `79fb1ffa970c4344e19e70bbf9f26f7c2ee828b7689d3d57e08db1bc6b2a2acf` | `ovb-limit-default-level.md#omitted-variable-bound-limits-at-the-default-level` | #1310 (X326), the limits of the omitted-variable bound of a binary mean; X329, the count of a learned rule's followers as one weight; X331, the allowance for the regret in the interval of the value of the optimal rule | interval limits and coverage; the share of draws in scope and in-scope coverage in S4 and S5; interval limits and coverage of the optimal value | a paired probe of 1,000 committed draws a cell, 4,000 of S7 (`tests/diagnostics/x326_moved_mean_limits/paired-default-level-*.csv`), moves the one-sided coverage by 0 to +0.009, and the 99% interval of every gated cell stays inside its band. X329 moves no estimate, standard error or limit; refitting every draw it relabels puts all of them in scope (0.970 to 0.993 of the reported S5 draws at Z = 1), and in-scope coverage moves by at most 0.004, so no verdict turns; the allowance moves the upper limit of S7 outward by about 0.10 standard errors, as in the `non_exceptional` row of `tests/diagnostics/x331_regret_allowance/reading.csv`, which by the normal approximation, and in no run, is about +0.01 on a one-sided coverage of 0.934 to 0.937 and about +0.02 on the 0.83 of the control read at the level 0.85, whose limit is 0.92 |
+ | `refuter_calibration_point` | `d17e733e6d13c328d6c5e020d09da5ed3025ff0fecd828e3e05f87286579c155` | `refuter-calibration-point.md#point-treatment-refutation-verdict-rules` | X151's F5 and F18, the smaller sparse-arm leverage correction and the calibrated variance propensity | standard errors, interval limits and coverage | a paired probe of one draw of both versions moves the standard errors by a factor of 0.990, and no passing verdict turns red when the committed rows are rescaled by them |
+ | `refuter_sampled` | `187ce09268e27456c6481906387e4d5946fef59582a3f581fbefe13eb7f37f95` | `refuter-sampled.md#sampled-refutation-verdict-rules` | X151's F5 and F18, the smaller sparse-arm leverage correction and the calibrated variance propensity | standard errors, interval limits and coverage | a paired probe of one draw of both versions moves the standard errors by a factor of 0.987, and no passing verdict turns red when the committed rows are rescaled by them |
+ | `repeated_crossfit` | `70eccc13aed36c1475eafbd4811deb351df43a9d188004e8ac7b2daae4ae383a` | `repeated-cross-fitting.md#repeated-point-treatment-cross-fitted-tmle` | X151's F5 and F18, the smaller sparse-arm leverage correction and the calibrated variance propensity | standard errors, interval limits and coverage | a paired probe of 20 draws of both versions moves the standard errors by factors of 0.986 to 1.022, and no passing verdict turns red when the committed rows are rescaled by them |
+diff --git a/tests/unit/test_learned_rule_optimal_compositions.py b/tests/unit/test_learned_rule_optimal_compositions.py
+index 50230bc5d..38c011329 100644
+--- a/tests/unit/test_learned_rule_optimal_compositions.py
++++ b/tests/unit/test_learned_rule_optimal_compositions.py
+@@ -704,7 +704,7 @@ class TestWf3cTheContrast:
+     def test_the_summary_names_the_contrast_target(self) -> None:
+         _, optimal = _pairs("known_regimes")
+         line = optimal.extra["learned_rule"].describe()
+-        assert "Each contrast ate_optimal_rule[...] targets the optimal value minus" in line
++        assert "Each contrast ate_optimal_rule[...] targets the difference, in the order" in line
+ 
+ 
+ # ===================================================================== W-f3z
+diff --git a/tests/unit/test_optimal_rule_regret.py b/tests/unit/test_optimal_rule_regret.py
+index 01162f52b..bbc197a9d 100644
+--- a/tests/unit/test_optimal_rule_regret.py
++++ b/tests/unit/test_optimal_rule_regret.py
+@@ -22,6 +22,7 @@ rule that the same assertion must reject:
+ from __future__ import annotations
+ 
+ import ast
++import itertools
+ import warnings
+ from collections.abc import Callable
+ from dataclasses import replace
+@@ -94,6 +95,14 @@ def _fit(frame: Any = None, fit: dict[str, Any] | None = None, **overrides: Any)
+         )
+ 
+ 
++def _known() -> Any:
++    """The contrast fit with the treatment probabilities of the law."""
++    frame = support.law_frame(400, 1)
++    treated = expit(0.3 * frame["W1"] - 0.2 * frame["W2"])
++    frame = frame.assign(g1=treated, g0=1.0 - treated)
++    return _fit(frame, {"treatment_probabilities": {0: "g0", 1: "g1"}}, interventions=[Static(1)])
++
++
+ FITS: dict[str, Callable[[], Any]] = {
+     "contrast": lambda: _fit(interventions=[Static(1)]),
+     "reversed": lambda: _fit(interventions=[Static(1)], reference="learned rule"),
+@@ -104,6 +113,8 @@ FITS: dict[str, Callable[[], Any]] = {
+         interventions=[Static(1), NaturalCourse()], reference="learned rule"
+     ),
+     "strata": lambda: _fit(fit={"strata": ["W2"]}),
++    "stacked": lambda: _fit(interventions=[Static(1)], cv_evaluation=False),
++    "known": lambda: _known(),
+     "repeats": lambda: _fit(interventions=[Static(1)], repeats=3),
+ }
+ 
+@@ -206,9 +217,12 @@ class TestTheEstimateByHand:
+         assert copied.psi == copied.std_error == 0.0
+         assert copied.ci == (0.0, 0.0)
+         assert np.isnan(copied.pvalue)
+-        codes = [item.code for item in estimates_table(result.estimates, level=0.95)[1]]
+-        assert "regret_copied" in codes
+-        assert "regret_allowance" not in codes
++        notes = {item.code: item for item in estimates_table(result.estimates, level=0.95)[1]}
++        assert "regret_copied" in notes
++        assert f"{VALUE} 0, unsettled on 100% of the rows" in str(notes["regret_allowance"])
++        alone = _fit(outcome_learner=support.CovariatesOnly(max_iter=1000))
++        assert alone[VALUE].std_error > 0.0
++        assert "unsettled on 100% of the rows" in " ".join(str(alone.summary()).split())
+ 
+ 
+ class TestTheEstimateAgainstTheRegret:
+@@ -537,6 +551,9 @@ class TestThePValue:
+         estimate = _scales()[scale]
+         low, high = estimate.ci
+         today = replace(estimate, regret=None)
++        # The p-value inverts the interval only where the limits are nested in the level.
++        nested = [replace(today, alpha=float(a)).ci for a in np.linspace(0.005, 0.5, 60)]
++        assert all(a[0] <= b[0] and b[1] <= a[1] for a, b in itertools.pairwise(nested))
+         width = high - low
+         edges = [end + step for end in (*estimate.ci, *today.ci) for step in (-1e-4, 1e-4)]
+         nulls = np.array([*np.linspace(low - width, high + width, 60), *edges])
+@@ -591,6 +608,27 @@ class TestThePValue:
+         assert estimate.wald_test(-0.01).pvalue == 0.0
+         assert estimate.wald_test(-0.01).statistic == np.inf
+ 
++    def test_the_ends_of_an_interval_without_spread_are_inside_it(self) -> None:
++        """``psi + above - above`` can round past ``psi``, so the finished ends are compared."""
++        allowance = RegretAllowance(0.025, 0.05, 0.3)
++        rounded = 0
++        for psi in np.linspace(0.01, 0.99, 99):
++            estimate = make_estimate(
++                CONTRAST,
++                float(psi),
++                np.zeros(8),
++                n=8,
++                scale="difference",
++                rule_widened=False,
++                regret=allowance,
++            )
++            low, high = estimate.ci
++            rounded += high - allowance.above > psi or low + allowance.below < psi
++            assert estimate.wald_test(low).pvalue == estimate.wald_test(high).pvalue == 1.0
++            assert estimate.wald_test(float(np.nextafter(low, -1.0))).pvalue == 0.0
++            assert estimate.wald_test(float(np.nextafter(high, 2.0))).pvalue == 0.0
++        assert rounded > 0
++
+ 
+ # ------------------------------------------------------------------------- how it travels
+ 
+@@ -708,6 +746,24 @@ class TestPropagation:
+         assert estimates[VALUE].support.label == "experimental"
+         assert estimates[VALUE].support.reason == OPTIMAL_RULE_REASON
+ 
++    @pytest.mark.parametrize("fit", ["contrast", "reversed", "natural", "stacked", "known"])
++    def test_a_retarget_of_one_name_keeps_the_label(self, fit: str) -> None:
++        """The contrast alone, or a comparator alone, is still a part of the optimal rule's fit."""
++        result = _of(fit)
++        for name, reported in result.estimates.items():
++            stem = name.split("[")[0]
++            alone, _ = result.estimator.retarget(
++                result.data,
++                result.nuisance,
++                estimands=(stem,),
++                conditions=result.config.support_conditions,
++            )
++            assert alone[name].support == reported.support
++            assert alone[name].support.label == "experimental"
++            assert alone[name].ci == reported.ci
++            frame = result.diagnostics.truncation_curve(bounds=[0.01], estimands=[name])
++            assert set(frame["support"]) == {"experimental"}
++
+     def test_a_model_for_each_arm(self) -> None:
+         """``outcome_by_arm=True`` reads the effect of two models, refitted here by hand."""
+         result = _fit(outcome_by_arm=True)
+@@ -906,12 +962,13 @@ class TestTheBandAndTheLimits:
+             reference = rule(estimate, **options)
+             return replace(reference, upper=reference.upper + record.above)
+ 
+-        monkeypatch.setattr(limits_module, "interval_reference", twice)
+-
+         def check() -> None:
+-            ours = omitted_variable_bounds(_of("contrast"), VALUE, cf_y=0.0, cf_d=0.0)
++            # A one-sided 97.5% limit is the end of the two-sided 95% interval.
++            ours = omitted_variable_bounds(_of("contrast"), VALUE, cf_y=0.0, cf_d=0.0, level=0.975)
+             assert ours.ci_upper == pytest.approx(_of("contrast")[VALUE].ci[1], abs=1e-9)
+ 
++        check()
++        monkeypatch.setattr(limits_module, "interval_reference", twice)
+         _rejected(check)
+ 
+ 
+@@ -963,6 +1020,9 @@ class TestTheFitsWithoutAnAllowance:
+         assert f"{VALUE} {value.regret.above:.2g}" in text
+         assert "at the upper end" in text
+         assert "at the lower end" in text
++        full = " ".join(result.extra["learned_rule"].describe().split())
++        assert "minus the value of a comparator" not in full
++        assert "in the order its name gives" in full
+         row = contrast.to_dict()
+         assert row["regret_below"] == contrast.regret.below > 0.0
+         assert row["regret_above"] == 0.0

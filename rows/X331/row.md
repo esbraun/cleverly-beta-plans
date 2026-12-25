@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Say how far the optimal rule's value interval can be trusted as covariates grow](scope.md)
-status: plan rev 5, waiting for the owner's decision on the label (plan section 2b)
-owner: thread "Correct optimal-rule value support label [X331]"
-next: the owner's answer; then implementation after X329 merges. No library code before the answer
+status: code written and reviewed, waiting for independent review; the study waits for X332
+owner: thread "Build optimal-rule interval fix [X331]"
+next: the independent review of the code, then the study of plan section 5 once [X332](../X332/row.md) is on main
 ---
 
 ## Log
@@ -17,3 +17,9 @@ next: the owner's answer; then implementation after X329 merges. No library code
 - 2026-12-25: [check of rev 3](plan-review-rev3.md): 2 majors, 4 smaller; plan rev 4 answers them and a closing check found five text errors, corrected. Independent challenge of the plan asked for at 4793afe8d.
 - 2026-12-25: Independent challenge of plan rev 4 and its check landed ([check](independent-plan-review-check.md)). No blocker. Two majors, both about the label, to close before any code: its conditions select intervals that miss (1), and no gate would show it (10). The extension stands. Owner's decision needed: keep the label with corrected limits, or `experimental` at every fit that gets the extension.
 - 2026-12-25: plan rev 5 answers all eleven checked findings (plan section 10). It is written on the check's recommendation, `experimental` at every fit of the optimal value, in-sample included. Only section 2b changes under another answer. X334 opened for MOVER limits of nearly equal means.
+- 2026-12-25: owner's decision: the optimal rule's value always reads `experimental`, in-sample fits included. This closes the challenge's two majors. Plan rev 6 records it.
+- 2026-12-25: implementation started from plan rev 6 (sections 2b, 3, 4, 6).
+- 2026-12-25: order agreed with X332: X332 merges first. It adds a variance term to this value too, so this row's study is not declared or launched before X332 is on main, and the study's pass chances (the .98 ceiling included) are computed again with the new standard error. The user text on small effects (plan section 7) and the printed reason are written from those numbers.
+- 2026-12-25: code, tests and docs of sections 2b, 3, 4, 6 and 7 pushed to cleverly-tmle, branch `claude/project-thread-bfil0o`. Deviations from the plan are in [progress.md](progress.md).
+- 2026-12-25: [implementation review](implementation-review.md): 0 blockers, 2 majors, 10 minors, all answered. The independent review of commit `2a11b1fc` is asked for.
+- 2026-12-25: Independent review of the change `102bf605...9b09bc6b` and its check landed ([check](independent-review-check.md)). No blocker. One major to fix before the merge: a retarget to the optimal-rule contrast alone reads `supported`. No repeat is needed.

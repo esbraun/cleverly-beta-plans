@@ -4,7 +4,7 @@ priority: S1
 title: [Correct projection and working-model intervals that rest on few rows or clusters](scope.md)
 status: S1 fix, in review. cleverly-tmle [1316](https://github.com/esbraun/cleverly-tmle/pull/1316) is open; the study passed all 261 gates
 owner: Claude thread "Implement few-row interval correction [X319]"
-next: Merge 1316 after green CI and the repeat independent review, then close the row ([progress.md](progress.md)).
+next: Merge 1316 after green CI, then close the row ([progress.md](progress.md)).
 ---
 
 ## Log
@@ -26,3 +26,6 @@ next: Merge 1316 after green CI and the repeat independent review, then close th
 - 2026-12-25: study read and registered, all 261 gates pass. PR 1316 opened. X333 opened for the fold-targeting error.
 - 2026-12-25: Second independent review, of the fixes in `f419db36...b5268477`, and its check landed ([check](independent-review-2-check.md)). No blocker. Three majors to fix before the merge: a coefficient or joint test that reads an empty cell is still shown below the 1% share (1, 2), and separated cells of bounded outcomes that touch an end of the link's range are shown (7). The study stands.
 - 2026-12-25: Third independent review, of the fix `1652ab22`, and its check landed ([check](independent-review-3-check.md)). One major, found by the check: a working model still shows an empty cell when the modifier is far from 0. It is fixed before the merge together with two minor findings (a supported level withheld by rounding, and a real loading that passes) by one rule. The study stands. A last repeat reads that fix only.
+- 2026-12-25: Fourth independent review, of `a35d6dd1..91e82a0d`, and its check landed ([check](independent-review-4-check.md)). One major to fix before the merge: a point working model can still show an empty cell, with coverage 0. The tried patch reads the empty directions from the scored rows, which ends the tolerance question. The study stands. No further independent repeat is needed.
+- 2026-12-24: X319 #1316 91e82a0d1f24 precedes X316 (codex/x316-risks @ 42b6aabcc3b) on shared files. X316 takes the merge before its PR. No action for X319.
+- 2026-12-25: The fourth check's fix is in `92c4b048`. A fresh check of it found two gaps beside it (calibration at an empty arm, and a blip projection that withheld every node), fixed in `482e8188` and checked again. X336 opened for two older gaps. No further review is needed.
