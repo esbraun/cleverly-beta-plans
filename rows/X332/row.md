@@ -16,3 +16,4 @@ next: the independent challenge of plan rev 4 (`plan.md` at the commit that set 
 - 2026-12-25: agreed with X331's threads that X332 merges first and X331's study waits for it.
 - 2026-12-25: [repeat review](plan-review-rev2.md) of rev 2: no blocker, 3 majors, 5 smaller, all in how other parts of the package read the new SE (frozen rules without folds, the subset refutation, `contrast()` at SE 0). Plan rev 3 answers all.
 - 2026-12-25: [read of rev 3's fixes](plan-review-rev3.md): 1 major, 3 minors, 1 nit. Plan rev 4 answers all; the plan has passed its own review.
+- 2026-12-25: [independent challenge](independent-plan-review.md) of rev 4 and its [check](independent-plan-review-check.md): 1 blocker (section 2b's claim about which learners still miss is false), 4 majors, the rest minor. The repair stands. No library code before these are closed.
