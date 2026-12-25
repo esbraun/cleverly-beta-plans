@@ -1,6 +1,6 @@
 # X331 plan: extend the optimal rule's interval by its estimated regret
 
-Rev 3, 2026-12-25
+Rev 4, 2026-12-25
 
 Code is cited at cleverly-tmle `8edc2e2b`, the head of PR 1315 (X329), which this row builds on. `influence` is `src/cleverly/inference/influence.py`.
 
@@ -23,7 +23,7 @@ Numbers are in [regret.csv](evidence/regret.csv) and [labelled.csv](evidence/lab
 | 6 | Moving the point estimate up by the estimate is worse: .848 on the `exceptional` law with 20 covariates, against .915 today and .943 for the extended interval | `covers_shifted` |
 | 7 | **The extension is not enough when the effect is small.** With 2 covariates at n = 2,000 it covers .915 on the weak-effect law and .903 where everyone gains a little (blip .15). The contrasts with treating everyone or no one do worse, .840 and .842 on the weak-effect law (.80 today). The learned rules' own value fails there too (.900 and .915): the fold rules do not settle | `weak_blip`, `small_constant`, `no_one_extended`, `everyone_extended` |
 | 8 | **The fit mostly shows when that happens.** The share of rows on which a fold's rule could go either way (U, section 2) is .12 with 2 covariates on the study's law and .32 with 20, but .46 on the weak-effect law and .50 with no effect. Reading `supported` only at U of at most .35 labels all, 79%, 25% and 18% of those fits. The labelled fits cover .955, .968 and .928 on the first three laws | `unsettled`, `labelled.csv` |
-| 9 | **Not when the effect is very small.** With blip .05 W1, which meets every condition of the theory, 18% of fits are labelled and they cover .858 (5,314 fits), and their contrasts .848 and .840. With a constant blip of .05: 21%, .889 and .870. U is then low only when chance made the estimated effects large, and the same chance made the value too high. The share of all fits that read `supported` and miss still falls, from .115 to .026 | `tiny_blip`, `tiny_constant`, `labelled_misses` |
+| 9 | **Not when the effect is very small.** With blip .05 W1, which meets every condition of the theory, 18% of fits are labelled and they cover .858 (5,314 fits), and their contrasts .848 and .840. With a constant blip of .05: 21%, .889 and .870. U is then low only when chance made the estimated effects large, and the same chance made the value too high. The share of all fits that read `supported` and miss falls from .115 to .026, but mostly because fewer fits are labelled: taking the label from the same number of fits at random would give .017 | `tiny_blip`, `tiny_constant`, `labelled_misses` |
 
 Sources: `docs/technical-reference/point-treatment-tmle.md:2742-2765` (the licence and conditions C3f, C7, C8, from van der Laan and Luedtke 2015, *Journal of Causal Inference*, section 7.2 and Lemma 1, as that page cites them). No paper was read for this plan and none is cited for the regret estimate, which is the package's own step. The proof that the interval stays valid needs none (section 2).
 
@@ -128,17 +128,16 @@ If b_v(W_i) is normal around b(W_i) with that variance, its expected loss at the
 | everyone benefits, 2 and 20 covariates | 0 and .13, 0 and .23 | .944, .943 | .944, .956 | 20 covariates: 1.00, .953 | .048 |
 
 What remains. For correct parametric fits with at least 5 folds the estimate runs 15% to 20% low when the regret is large and up to 37% low for small effects. It is 35% low with 2 folds and 42% low under the ridge penalty. The forest, boosting and lasso lines of the file have 16 to 64 draws and show only that the estimate is of the right size.
-**What the label does and does not do.** The labelled coverage is partly selection: the label keeps the samples whose effects look settled. On most laws those are the better samples (constant effect .2: .958 inside the label, .810 outside). On very small effects they are the worse ones, .858 against .922. So labelled coverage is not evidence that the interval works on a law, and every place that prints it, the `limits`, the docs and the study, prints the coverage over all fits beside it, for the value and for each contrast. The limits say that with a very small effect a `supported` value covers about .86 and its contrasts about .84 to .87.
+**What the label does and does not do.** The labelled coverage is partly selection: the label keeps the samples whose effects look settled. On most laws those are the better samples (constant effect .2: .958 inside the label, .810 outside). On very small effects they are the worse ones, .858 against .922. So labelled coverage is not evidence that the interval works on a law, and every place that prints it, the `limits`, the docs and the study, prints the coverage over all fits beside it, for the value and for each contrast. The limits say that with a very small effect the coverage of a `supported` value can fall to about .82, and that of its contrasts to about .78. The pilots' lowest are .840 and .815 (blip .02 W1, [last check](plan-review-rev3.md)), and .823 and .780 with no effect at all.
 No limit on U repairs this. At .30 the very small effect still labels 10% of fits, and the law with 20 covariates keeps 34%.
 
-**4. What ends the row?** Rev 1 had a stop rule: drop the extension if a law meeting C3f, C7 and C8 covers below .92 with an estimated regret of at most .8 SE. Its own weak-effect line met that rule. The rule asked the extension to repair a shortfall that is not regret, and rev 1 had no label condition for it. The rule was rewritten in rev 2 after those numbers were seen, and part (c) was added in rev 3, after finding 9 was seen. So neither part is a prediction, and the study tests both on fresh draws.
-The row falls back to option A if one of these holds:
+**4. What ends the row?** Rev 1 had a stop rule: drop the extension if a law meeting C3f, C7 and C8 covers below .92 with an estimated regret of at most .8 SE. Its own weak-effect line met that rule. The rule asked the extension to repair a shortfall that is not regret, and rev 1 had no label condition for it. The rule was rewritten in rev 2 after those numbers were seen, and part (c) in revs 3 and 4, after finding 9 was seen. So neither part is a prediction. The study reads both on fresh draws.
 
-- (a) P1 or P2 fails its floor in the study;
-- (b) at a law that meets C3f, C7 and C8, with a correctly specified parametric fit, **most fits read `supported`** and those that do cover the optimal value less than .92, over at least 3,000 labelled draws. This does not judge laws where few fits are labelled;
-- (c) at any such law, the share of **all** fits that read `supported` and miss, for the value or a contrast, is above .08 over at least 8,000 draws. For a law whose fits are all labelled this is the floor of .92. The largest in the pilots is .056, and .026 on very small effects.
+- (a) P1 or P2 fails its floor in the study: the extension ends, fallback A.
+- (b) At a law that meets C3f, C7 and C8, with a correctly specified parametric fit, **most fits read `supported`** and those that do cover the optimal value less than .92, over at least 3,000 labelled draws: the extension ends, fallback A. The challenge may bring any such law. In the study P1 and P2 are read this way. P4, P6, the C cells and E1 have a narrower outcome in section 5, and that one holds.
+- (c) At D5 or D6 the observed coverage of the labelled fits is less than the limits tell users, .82 for the value or .78 for a contrast: the label goes, not the extension. Every row that gets the extension reads `experimental` at every fit.
 
-Part (c) accepts a law where few fits are labelled and those miss often. The reason is that U, read from one sample, does not separate them (finding 9), and that the total of wrong `supported` intervals falls to about a quarter of today's (.115 to .026), although the fits that keep the label cover .858 where today's cover .885. If the challenge finds that not good enough, the alternative is to make these rows `experimental` for every fit. A lower limit on U does not help.
+**A choice, not a test.** Keeping the label while very small effects cover .858 inside it is a choice. Part (c) only checks that the stated numbers are not too kind. The reasons for the choice: U, read from one sample, cannot separate these fits (finding 9); today every one of them is labelled, at .885 for the value and .81 for the contrasts; and the label's other uses, many covariates and moderate effects, are where it works. The alternative is `experimental` at every fit. A lower limit on U makes it worse: at .30 the labelled fits of blip .05 W1 cover .821. The independent challenge is asked to accept or reject this choice.
 
 ## 3. Code
 
@@ -147,7 +146,7 @@ Part (c) accepts a law where few fits are labelled and those miss often. The rea
 3. **`src/cleverly/estimators/_regret.py`** (new): from the mean, the spread, the weights and the rows it returns R_hat and U, with U = 1 at a row where both are 0. It joins an area of `tests/docs_map.py`.
 4. **`ParameterEstimate.regret: RegretAllowance | None = None`** (`influence:1945`), a frozen record of `below`, `above` and `unsettled`.
    - `_interval_limits` (`influence:2811`) forms today's interval, then moves the ends on the reported scale and clips them to `bounds`. It serves `ci` and `plugin_interval`.
-   - `_plugin_wald_test`: the largest of today's p-values over nulls from null - above to null + below. That is today's p-value at the point of the range nearest the estimate, and 1 when the range holds the estimate. The caller's null is checked against the domain of the scale or transform first, as today, so a null outside it is still refused; then the range is clipped to that domain. The `WaldTest` keeps the caller's null. Its statistic is the one at the null that gave the p-value, and 0 when the range holds the estimate.
+   - `_plugin_wald_test`: the largest of today's p-values over nulls from null - above to null + below. That is today's p-value at the point of the range nearest the estimate, and 1 when the range holds the estimate. The caller's null is read first, as today (`_null_inference_value`, `influence:2869`): one outside the domain of a transform or a ratio is refused, and on the range-logit scale one at or past a bound has p-value 0. New, for an estimate with an allowance above 0: a null strictly outside `bounds` has p-value 0 on every scale, because the clipped interval excludes it (a clustered fit reads the identity scale and has no such rule today). Then the range is clipped to the open domain. A null exactly on a bound uses that range, because the clipped interval can now end there; an estimate with no allowance keeps today's p-value everywhere. The `WaldTest` keeps the caller's null. Its statistic is the one at the null that gave the p-value, and 0 when the range holds the estimate.
    - `_band_endpoints` (`inference/multiplier.py:1656`) moves its ends the same way.
    - **The omitted-variable limits add it once.** `bound_limits` and `moved_mean_half_width` (`sensitivity/_limits.py`) call `interval_reference`, which calls `_interval_limits`, and the second multiplies what it reads by a ratio of standard errors. So `_clamped_limit` reads an estimate with `regret=None` and adds the allowance to its finished limit, at both of its returns (`sensitivity/omitted_variable.py:4058`, `:4059`). The robustness value solves the same function.
 5. **Where it is set.** In the target builders `_ey_optimal_rule` and `_ate_optimal_rule` (`targets/builtin.py`), through `ctx.finish` and `make_estimate` (`influence:4383`). They run once per draw, fold and stratum, so draws, fold reports and strata all hold it. What combines estimates carries it:
@@ -157,7 +156,7 @@ Part (c) accepts a law where few fits are labelled and those miss often. The rea
    | fold average (`tmle.py:12246`) | mean over the folds, which is the reported weighting |
    | strata marginal (`_strata.py:930`) | the same share mixture as the estimate |
    | mean over repeats, `mean_over_splits` (`interventions/learned.py:1649`), which a learned-rule estimate uses | the mean of `below`, `above` and U over the draws |
-   | median over repeats, `median_derived` (`influence:4750`), which `contrast()` uses | the largest of each |
+   | median over repeats, `median_estimates` (`influence:4750`), which `contrast()` uses through `median_derived` | the largest of each |
    | stratum embedding, `embedded` (`tmle.py:11313`), which rebuilds every stratum's estimate from named fields | carried unchanged |
    | contrasts (`results.py:1050`, `:1268`, `:1939`) | the side rule of section 2, the largest U |
 
@@ -175,7 +174,7 @@ Part (c) accepts a law where few fits are labelled and those miss often. The rea
 | scale | a bounded continuous outcome under each of the three losses: outcome and bounds times 10 give the allowance times 10 and the same U | apply the range to `ep`; leave it off the plug-in |
 | the side | the optimal value, `ate_optimal_rule`, and the same with `reference=` the learned rule | swap below and above |
 | contains today's | every scale: range-logit, MOVER, identity, transform, ratio; ends inside `bounds` | subtract in place of add |
-| p-value | below alpha exactly when the null is outside the interval, on a grid of nulls, each scale, and nulls near the edge of a transform's domain; a null outside it is refused; the statistic is finite, 0 when the range holds the estimate | leave the p-value at today's |
+| p-value | below alpha exactly when the null is outside the interval, on a grid of nulls, each scale, and nulls near the edge of a transform's domain; a null outside a transform's or ratio's domain is refused; one outside a value's bounds has p-value 0, on the range-logit and the identity scale (estimate .95, above .3, null 1.2); one on a bound agrees with the interval; the statistic is finite whenever the clipped range is not empty, 0 when it holds the estimate | leave the p-value at today's |
 | propagation | difference of two strata, whose allowances sit on opposite sides; each stratum and the marginal of a stratified fit against hand values; a repeated fit whose draws have different allowances, its own estimate (the mean) and its `contrast()` (the largest); a stored fit; a retarget | drop the field at each construction site in turn; take the first draw's record for the mean |
 | band and limits | the band contains today's; the omitted-variable limit moves by exactly the allowance at zero and at nonzero strength, for a value and a MOVER contrast | add it again inside `interval_reference` |
 | label | each condition just under and over; a contrast past .8 of its own SE beside a value inside; 4 and 5 folds | raise each limit by 1%; read the value's SE for the contrast |
@@ -205,7 +204,7 @@ Law `non_exceptional` of `_learned_rule_law.py` with independent normal noise co
 | L3 | P1 | label positive: the lower end of that share above .95 |
 | D1 | L2's draws: value and both contrasts, all and labelled draws | reported, no verdict |
 | D2 | small constant effect (blip .15), 2,000 with 2, the same readings | reported |
-| D5, D6 | very small effects, blip .05 W1 and constant .05, 2,000 with 2, the same readings | reported, and read by stop rule (c) with D1 and D2 |
+| D5, D6 | very small effects, blip .05 W1 and constant .05, 2,000 with 2, the same readings | reported, and read by stop rule (c) |
 | D3, D4 | ridge with 20; exceptional with 20 | reported |
 
 - **Why coverage and not the SE ratio.** The interval is no longer the estimate plus or minus 1.96 SE. The regret adds spread that the SE does not hold, and the allowance is there to absorb it. The SE ratio is reported against the learned rules' value, and is expected near .93 with 20 covariates. Both tails are reported in every cell: with 20 covariates the target lies above the interval in more samples than below it (4.2% of samples in the pilot).
@@ -218,18 +217,19 @@ Law `non_exceptional` of `_learned_rule_law.py` with independent normal noise co
 
   | red cell | what happens |
   | --- | --- |
-  | P1 or P2, or stop rule (c) on D1, D2, D5 or D6 | the extension ends: fallback A |
-  | P3 | the limit on the allowance goes to .65, **new limit** |
+  | P1 or P2 | the extension ends: fallback A (stop rules a and b) |
+  | D5 or D6 under stop rule (c) | every row that gets the extension reads `experimental` |
+  | P3 | the extension stays, and the limits say that the interval over all fits fails with 30 covariates at 2,000 rows. The label stays if P3's labelled draws have a lower end at or above .92; otherwise every row that gets the extension reads `experimental` |
   | P4 | the fewest folds become 10 |
   | P5 | the label needs 2,000 rows, as `T57.in_sample` does |
-  | P6 | the row waits: the scaling claim of section 2 is wrong and gets a diagnosis |
-  | a C cell or E1 | that `T57` row (`T46` for the contrasts, `T51.optimal` for E1) reads `experimental`, or a lower limit is declared for it, **new limit** |
+  | P6, stop rule (b) included | the row waits: the scaling claim of section 2 is wrong and gets a diagnosis |
+  | a C cell or E1 | that `T57` row (`T46` for the contrasts, `T51.optimal` for E1) reads `experimental` |
   | a C cell or E1 with fewer than 4,000 labelled draws | undecided: the row reads `experimental` |
   | N1, N2 | the study cannot see the allowance: void, redesign |
-  | L1, L2, L3 | another limit on U, **new limit**; if none can satisfy all three, the row returns to its plan |
+  | L1, L2, L3 | the condition on U does not do its work: no label ships, and the row returns to its plan |
   | a positive cell above .98 | the label stays, and the limits state the over-coverage |
 
-  **New limit** means that this run no longer supports the label. The new value is chosen on this run's draws, written into the declaration, and then the cell itself, L1 to L3, all C cells and E1 run again on fresh seeds. There is one such rerun. If it is red too, the rows concerned read `experimental`. P4 needs none: the 10-fold cells are already evidence for the narrower claim.
+  **No limit is chosen from this run.** The limits .35, .8 and 5 folds stay as declared or the label goes. The two exceptions are declared above and only narrow the claim: P4 (10 folds) and P5 (2,000 rows). A better limit found in these draws needs a new declaration with its own review and fresh seeds.
 
 - **Budget:** .07 to .15 s a fit at 2,000 rows and about .7 s at 10,000: under 10 CPU-hours (measured on the pilots' copy and three package fits). E1 takes about 3.3 s a fit, 8 more hours. One cloud runner.
 - **Comparator:** none exists, as for `learned-rule-optimal-value`.
@@ -277,6 +277,6 @@ X328 edits the license of the same limits in `_interpretation.py`: no shared lin
 | 1. Should the weak-effect cell gate on coverage? | No. Most of its shortfall is not regret (the true regret restores .92). It gates the label instead (L2), and the limits state the coverage of the fits that stay labelled and of all fits |
 | 2. Correct the 15% to 20% that the estimate runs low? | No. Any factor would be fitted to this law. A bound that holds for any effect size (.17 s at every row) reaches only .91 to .94 on the weak laws (`covers_bound`) and adds .43 SE where .10 is right (`upper_bound`) |
 | 3. Report a longer interval or move the estimate? | Longer interval (finding 6) |
-| 4. Is .35 the right limit on U? | Provisional, from the pilots: .30 loses two thirds of the fits with 20 covariates, .40 keeps 37% of weak-effect fits (`labelled_30`, `labelled_40`). The study tests it on fresh draws |
+| 4. Is .35 the right limit on U? | Yes, from the pilots: .30 loses two thirds of the fits with 20 covariates, .40 keeps 37% of weak-effect fits (`labelled_30`, `labelled_40`). The study tests it on fresh draws |
 
-**For the independent challenge.** Please test the estimate itself with examples of your own: where it is noisy (few folds, small n, adaptive learners), and where the value is not biased downward (no effect, one treatment best for everyone, a rule learned almost perfectly). Also whether the label's conditions, which read the same sample, select samples whose interval misses, and whether U separates laws where the interval works from those where it does not. Finding 9 is a law where it does not: is stop rule (c) a fair way to accept it, or should the label be lost more widely?
+**For the independent challenge.** Please test the estimate itself with examples of your own: where it is noisy (few folds, small n, adaptive learners), and where the value is not biased downward (no effect, one treatment best for everyone, a rule learned almost perfectly). Also whether the label's conditions, which read the same sample, select samples whose interval misses, and whether U separates laws where the interval works from those where it does not. Finding 9 is a law where it does not: should the label be kept on the reasons in 2a.4, or should every fit read `experimental`?
