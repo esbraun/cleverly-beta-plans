@@ -26,6 +26,9 @@
 - Few-events label at registered sizes: isotonic-binding (G31.isotonic) at n = 2,000 takes it in 19 of 20 draws, through a visit-2 regression with 1 to 9 events. The label is set for the whole fit, so the visit-1 risk takes it too. The screen counts how many cells lose their label only through another visit. If there are more, set it per estimate before the merge; no number changes.
 - T25, T26.*, T27.continuous and T29.* cite cells fitted at .9995. Six draws of each of the 14 primary scenarios, refitted at "auto", are identical ([script](evidence/mar_default_refit.py)). The rows state the number and this check.
 
+- Frozen while the study and the screen run at `12fe60a9` on `claude/project-thread-31bgud`: no change that moves an estimate or an interval. A label per estimate is allowed.
+- Before the merge the docs must name one limit, from the study's reported cell `visits_fixed` (two visits, an outcome nearly fixed by a covariate, risks .0002 and .9998, n = 20,000). Pilot: ATE bias .36 SD, coverage 78 of 100. Without the residual term 1.37 SD and 52 of 100. Every fit takes the few-events label. If the label is set per estimate, a test must show that this case keeps it, for both risks and the contrast.
+
 ## Log
 
 One dated entry per step, newest last.
