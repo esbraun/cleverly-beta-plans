@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: fourth independent review of [plan rev 11](plan.md) done at library 68579f9b8f07, hold kept. The complete-data step is sound, the missing-outcome routes refuse registered fits.
+status: implementing [rev 12](plan.md) stopping repairs from library `codex/x314-segment` @ 68579f9b8f0. Movement decision in review.
 hold: no launched run and no cleverly-tmle merge until the candidate no longer refuses the registered missing-outcome fits, by leaving the shared-route checks out or by showing no loss, and findings 2 and 3 are answered, see [the fourth review](independent-plan-review-4.md)
 owner: Codex X314
-next: Owner, take the shared-route checks out of the candidate (recommended) or cure them, set the outcome step's inner tolerance from the column scale, and decide what a fit held at the movement limit reports. Then ask for a repeat with the commit. It needs only [route_probe.py](route_probe.py) and ordinary keys 15 and 165.
+next: Pin both repairs for the focused outside repeat on [route_probe.py](route_probe.py) and ordinary keys 15 and 165. No launch or further route fixtures.
 ---
 
 ## Log
@@ -37,3 +37,4 @@ next: Owner, take the shared-route checks out of the candidate (recommended) or 
 - 2026-12-24: X329 #1315 at 8edc2e2b2456 goes first on _support_rows.py, arm leverage, TMLE, inference, summaries and docs. X314 at 68579f9b8f0 will take that merge before editing shared files and preserve the learned-rule caution. No action for X329.
 - 2026-12-24: Pinned library `codex/x314-segment` @ 68579f9b8f072983fda64a1fa2a3c109cfbe8614 for the outside availability check. [Fit](probe-fit-review.md), [numerical](probe-numeric-review.md) and [caller](probe-wire-review.md) reviews complete, minors addressed. 46 fixed fit and segment checks passed. No study or shared extension. Hold retained.
 - 2026-12-25: [Fourth independent review](independent-plan-review-4.md): 1 blocker, 2 majors. The limited step returns 458 of 460 ordinary and canonical fits (245 before), matches today's intervals there and does not displace S. The shared-route checks refuse 79 of 80 `mar-drtmle` and `multi-arm-mar-drtmle` fits that today's code returns. Hold kept.
+- 2026-12-24: [Rev 12](plan.md) through 815c35c8af06 answers [review 4](independent-plan-review-4.md). Keep shared safeguards, fix [missing](missing-review-12.md) and [outcome](outcome-review-12.md) stopping first. Movement decision under review. Hold retained.

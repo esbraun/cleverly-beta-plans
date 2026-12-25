@@ -139,3 +139,12 @@ largest leftover score and the final to entry ratio. `route_probe.py LIBRARY DRA
 counts. Seeds are as in the third review, plus 970000 + i and 980000 + i for the one-guard fits. The cure in finding 2 replaces the
 `tol` of `cleverly.fluctuation.iterative._newton_logistic` by at most $10^{-15}$, for diagnosis only. Python 3.13, one BLAS thread per
 process. These are diagnostic counts on small panels, not evidence for a registered claim.
+
+## Owner response
+
+1. Keep the missing checks and continue recovery on premature stops. [Missing-data repair](missing-safety.md) leaves a certified assembled root alone and retries the full active block only when the mapped check rejects that assembly. Removing the checks would allow known bad intermediate updates to enter later fits. Require the four 40-key comparisons before further controls.
+2. [Outcome repair](legacy-safety.md) translates each active column scale to the inner gradient units. Keep tighter caps, recheck small steps and pin M1000 key 15 and M2000 key 165 in the repeat. No relaxation of the outer rule.
+3. [Movement limit](movement-limit.md) adds a separate interpretation and acceptance checks. Keep the actual score, warning and nonconvergence. Evaluate the impact on clear yield without changing that requirement.
+4. [Route sequencing](plan.md#required-coupled-updates-on-shared-paths) requires the first 40 paired returns per route before further fixtures. Check dependent outputs separately. This also applies to [AdaptiveIPTW](adaptive-safety.md).
+
+The complete-data treatment update remains fixed at 68579f9b8f07. The repeat is pending. Neither these decisions nor a diagnostic return clears the hold.

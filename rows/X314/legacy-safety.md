@@ -1,9 +1,99 @@
 # X314 outcome failures on shared routes
-Rev 2, 2026-12-24
+Rev 3, 2026-12-24
 
 [B2](route-audit.md#b2-an-exhausted-outcome-solve-can-disappear-in-the-next-round)
 at library `066b8519f64`. Paths below start in `src/cleverly/` unless specified.
 This is a static analysis and a prospective repair. No launch or verdict follows.
+
+## Match the inner outcome solve to the returned score
+
+[Fourth review](independent-plan-review-4.md), findings 2 and 4, at library
+`68579f9b8f07`. Repair the stopping mismatch before acceptance. In ordinary
+key 165 at n = 2,000, (10) stops at about 9.66e−13 against a column limit
+of 9.52e−13. Repeating with the same absolute threshold accepts zero again.
+The review's fixed 1e−15 probe was diagnostic only.
+
+**Scope.** Thread a private opt-in through `estimators/targeting.py`
+`solve_submodel`, `_solve_submodel` and `_solve_submodel_ruled` to the two
+Newton calls in `fluctuation/iterative.py:743,896`. Set it for these outcome
+calls only, independent of warnings, transaction presence and treatment policy.
+
+* `_solve_reduction_outcome` (1999), including prime, both orders, either
+  single guard, composite and separate missing outcomes and single or joint
+  closing (2497, 2552, 2579, 2627, 2653, 3092, 3981, 4047).
+* Initial and subsequent solves of `solve_with_mechanism` (1182, 1198)
+  and `solve_with_projection` (1009, 1027).
+
+Activate only for iterative logistic, no step bound, relative stopping,
+last or best. Preserve the public default and the plain single solve including
+empty guard and known tilt. Leave declared stopping rules, bounded walks,
+one-step and linear fits, other users of the Newton kernel, CTMLE, pooled,
+Riesz, longitudinal and the specialized `fluctuation/_stacked.py` solver
+unchanged. Joint DR closing stacks columns in the ordinary outcome solver.
+The [missing mechanism repair](missing-safety.md) has its own certificate.
+
+**Units.** For each design and fitting split use the existing `score_scale`
+on scoring columns H and original weights w. Thus s_j is the sum of
+|w_i H_ij| on observed rows divided by full split size n. Let M be
+`fit_weights[mask].sum()` after `fitting_form`, including any attached
+scale or target weighting. The two forms have the same weighted columns
+(`fluctuation/submodel.py:201–210,1673–1677`). Newton divides its gradient
+by M, so its column scales are s_j n/M. Carries contribute neither rows
+nor mass. For positive M and positive scales use
+
+```
+inner_tol = min(1e-12, tol, tol * min(s_j for s_j > 0) * n / M)
+```
+
+This keeps any tighter original cap and in the usual M = n case gives
+the review's rule at default tol. In exact arithmetic at the Newton
+prediction, |gradient_j|/M ≤ inner_tol implies |score_j| ≤ tol s_j for
+each active column. Compute the product and ratio with safe scaling.
+Never round an underflowed threshold up to a positive floor. Preserve
+the actual post-update score check including shrinkage and the existing
+denominator floor. It alone judges relative convergence.
+
+Exclude exact zero columns from the minimum and keep their zero updates.
+Allow identity for empty support only after verifying exact zero weighted
+design, zero scores and valid inputs, including the existing objective
+handling for a skipped solve. Never divide by zero. Reject invalid mass,
+nonfinite scales or inconsistent zero support. A nonzero weighted column
+whose scale underflows needs a zero absolute bar or explicit failure.
+Replace the approximate `allclose` zero-design shortcuts for opted-in
+Newton and its skipped-objective check (iterative.py:1461 and
+targeting.py:2005–2014) with exact checks.
+
+**Retries.** Apply the same tighter bound at entry and on every internal
+restart at the current offset. In opted-in Newton a small coefficient
+step alone cannot certify a root (1507). Recheck the gradient and continue
+if needed within the existing budget. After applying the accepted step,
+recompute the actual score before any small-step exit (758, 922). If it
+misses and predictions changed, continue within the original fluctuation
+budget even for a tiny step. An unchanged state with the same failed score
+can stop as a failure. Preserve backtracking, failure detail, best-iterate
+selection, carry alignment and all returned checks. No second call from
+the coupled driver after a rejected return.
+
+## Availability before further fixtures
+
+Pair each route's first 40 registered draws (0–39) against `e8935ffeb594`
+on identical data, folds and settings. Require **zero newly lost fits per
+route**, including dependent outputs and inference previously available.
+Record paired keys, exits, first rejected component and reasons. Gains
+cannot offset losses. Stop on any loss before expanding that route's
+fixtures. For the narrow repeat use all nine [route probe](route_probe.py)
+kinds separately and ordinary automatic keys 15 (1,000) and 165 (2,000)
+from [fit probe](fit_probe.py). Inspect actual availability beyond the
+probe's first point. Apply the same gate to incremental and log-ratio
+registrations before their own fixtures. Missing coverage stays pending.
+These are diagnostic checks, separate from frozen acceptance and studies.
+
+Pin both ordinary keys, especially the failing (10) column at 165. Require
+an actual passing returned score and preserved fit. Test mixed and all-zero
+columns, tiny nonzero designs, masked and rescaled weights with M above
+and below n, attached fitting forms, target weighting, a tiny Newton step
+with outstanding gradient, a zero restart, last/best and exhausted budgets.
+Spy on the opt-in and tolerance at every restart and on unchanged controls.
 
 ## Two reproducible designs
 

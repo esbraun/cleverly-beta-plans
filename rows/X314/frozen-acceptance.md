@@ -1,10 +1,9 @@
 # X314 frozen check of the targeting repair
-Rev 4, 2026-12-24
+Rev 5, 2026-12-24
 
-Prospective decision for [review 2](independent-plan-review-2.md) and
-[review 3](independent-plan-review-3.md), findings 1–4.
-The third review
-read the free step on ordinary, canonical and pilot keys. Preserve those
+Prospective decision for [review 2](independent-plan-review-2.md),
+[review 3](independent-plan-review-3.md) and
+[review 4](independent-plan-review-4.md). Preserve all prior probe
 results as diagnostics. This is a regression check. Passing it cannot establish
 calibration, set a support threshold, replace independent studies or clear
 the [hold](../../guide/process.md#holds). No launch under hold. Pin the chosen
@@ -35,6 +34,41 @@ the same recorded dependencies and the `e8935ffeb594` study harness.
 Verify modules, requested and resolved configurations, data, row order,
 fold vectors, raw predictions and truths by key before pairing. Preserve
 warnings and failures even where the probe suppresses output.
+
+**Required outside repeat before further route controls.** On the pushed
+candidate compare with the original `e8935ffeb594`. Use the probes at
+plans `8e279133f6bf:rows/X314/`, `NOGATE` unset, fresh files per version
+and scenario and identical inputs, folds, learners and settings.
+
+* [Fit probe](fit_probe.py) on M1000 auto [15,16) and M2000 auto
+  [165,166). Both fits must return. Verify (10) independently at its
+  returned outcome solve against the actual column scales and tolerance.
+  Record the worst column and score on each key, including the formerly
+  premature stop at 165. Read final (9) and convergence separately.
+* [Route probe](route_probe.py) with 40 draws, indices 0–39 **each**
+  for `mar`, `multimar`, both composite scenarios, all three canonical
+  regimes and `ord_g_only` and `ord_Q_only`. Expect 360 unique pairs.
+  Verify identical draw and fit definitions in the two package roots.
+  Record every refusal, including the first failed step. Require zero
+  new fit losses by key and kind. The first point alone cannot verify
+  availability of all requested outputs.
+
+**Separate availability check before further fixtures.** Preserve the
+same pairs and instrument the readout for warnings and all outputs.
+Require zero new losses of a fit, point, SE or interval by route,
+key, target, dependent output and union. Preserve expected refusals.
+Investigate any discrepancy, missing or duplicate key or changed
+eligibility. Recheck a changed route before extending its fixtures.
+Apply [the same requirement](plan.md#required-coupled-updates-on-shared-paths)
+to each further affected registration, setting and size before its own
+controls. The nine kinds do not cover AdaptiveIPTW or all callers.
+
+Only the focused outside repeat above is requested for the fourth review
+while the treatment step is unchanged. It does not authorize a panel run.
+Before acceptance
+verify D as above. Retain the wider diagnostic requirements below for
+the separately authorized comparison. Count overlapping witnesses once
+per specification and keep all probes out of the five acceptance cells.
 
 | Cell in reading order | Diagnostic indices i | Acceptance indices i (inclusive) |
 | --- | --- | --- |
@@ -142,6 +176,42 @@ once per cell. Share indices across targets and fits. Apply the same
 invalid-reading rule. Test that a singleton new loss, paired coverage
 drop of .10 and one-sided SE rescaling by .70 or 1.40 each fail.
 
+**Final scores and counts.** Use [the movement-limit definition and
+budget](movement-limit.md). On all keys read the actual outer exit,
+closing cap, final convergence, failure, public score check and support
+separately. Cross-tabulate D against C by cell, target and union. Split
+nonconvergence into witnessed movement limits and other reasons. D has
+no new segment disposition. Count all losses and gains separately,
+including score-check failures and exits from clear support. Give exact
+two-sided 99% rate intervals and paired differences with the same indices
+as above. Show the signed scores, both shares, (9) subtotal, maximum,
+quantiles and worst keys, and paired interval results on the held keys.
+Keep empty incidental strata explicit. Do not select the full-cell
+decision on the basis of any of these strata.
+
+In **each** 800-key cell require all three conditions.
+
+1. Zero transitions from D converged to C nonconverged without a
+   verified movement-limit exit. Require the count of other C
+   nonconvergences no higher than D's nonconvergence count. Investigate
+   every other case, even when D also failed. No unexplained miss passes.
+2. Require **more than half** of the full cell to converge on **both**
+   fits (at least 401 keys). A method that typically loses the original
+   solved fit cannot pass on the strength of small residuals alone.
+   This is a finite-panel minimum for retaining a typical solved pair,
+   independent of the observed size of the held group. It supplies no
+   population guarantee and does not replace the stricter later
+   [clear-yield requirements](boundary-design.md).
+3. Zero C nonconvergences over the 0.10 SE budget on either share for
+   any required target. An unavailable required share also fails. Count
+   held fits within budget as **nonconverged**. Retain all warnings,
+   experimental qualifications and existing withholding.
+
+Test 400 versus 401 jointly converged pairs, a swapped loss and gain,
+a fabricated held exit and one over-budget arm despite an in-budget
+difference. The count comparison permits more raw nonconvergences only
+under these conditions and all availability and interval gates.
+
 **Resolution.** For context, the nine Cleverly rows in
 `eccc61e254dc:tests/canonical/drtmle/summary.csv` have coverage .929–.958
 and reported mean SE ratios .977–1.038 (rounded). The review's M2000
@@ -245,6 +315,12 @@ through the fitted updates.
   caps, warnings and contract changes as in [bound analysis](bound-analysis.md).
   False success, a missing required diagnostic or an unexplained numerical
   failure blocks acceptance. A smaller score cannot offset displacement.
+* On S and S4000 separately retain the same final disposition, share
+  and transition tables for O, L, C and P. Apply the 0.10 SE budget to
+  **every** C and P nonconvergence, including those outside solved masks.
+  Diagnose every other exit. Keep the original solved-mask minima below.
+  The ordinary majority comparison uses D only. O's known defect makes
+  it unsuitable as a convergence standard.
 
 ## Matched interval decision
 
