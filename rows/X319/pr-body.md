@@ -31,7 +31,11 @@ Coverage given a low count can be far below 95%: 0.79 on the 6% of the binary-ou
 
 **Tests.** After the last merge of `main`: 17,550 passed, 2 skipped and 1 failed over the affected modules. The failure was one paragraph-length finding in the user guide. That is fixed, and the 11,442 tests of the support, documentation, grid and study-design modules pass. The whole suite is left to CI, and this pull request asks for the `full` profile, because library code that study summaries call and shared evidence code both changed.
 
-**A later fix, `1652ab22`.** An independent review found that a coefficient reading a cell without data kept its interval when the cell carried under 1% of its variance. Such an estimate is now always withheld, and so is one that reads cells of zeros under a log link. No study reruns: 358 study samples refitted with the fix are identical, and a refit of two samples a cell in 33 study phases found no estimate that reads such a cell. After it, 246 tests of the six modules nearest to the fix pass.
+**Later fixes, after three independent reviews.** An estimate that reads a cell without data is withheld however small the part it reads; before, it kept its interval under 1% of the variance. Cells of zeros under a log link count too. A working model also finds the empty cell when its modifier lies far from 0, such as a temperature of 36.6 or 36.7, where rounding hid it. Many equal rows in a cell add up their rounding error in the sums of squares, so a weak direction is read from the scored rows themselves. A level that both arms hold keeps its interval. No study reruns: 1,680 fresh samples, and 1,260 more after the last fix, from the study's 42 cells gave identical numbers, and a refit of two samples a cell in 33 phases of other studies found no estimate that reads such a cell. After the last fix, 3,411 tests of the projection, working-model, hazard, bootstrap and serialization modules pass.
+
+**Two defects that CI found.** The truncation curve of a longitudinal working model refused when few rows decide a coefficient, and `BlipProjection.blip()` raised when one coefficient has no interval. Both are fixed, each with a test that fails without the fix.
+
+**Two gaps that the last check found.** A calibration coefficient of a two-valued score kept its interval when everyone at one value got the same treatment; it is now withheld. A blip projection withheld every node when few rows decided one node's stage-A coefficients; now each blip coefficient reads its own rows. Both have mutation controls.
 
 ## Docs
 
