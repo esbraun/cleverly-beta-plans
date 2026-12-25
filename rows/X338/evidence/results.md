@@ -123,8 +123,35 @@ Censoring at visit 1 depends on W, treatment at visit 2 is a fair coin, 4,000 ro
 | .25 | .163 | .817, .69 | .902, .81 |
 | 1e-6 | 0 | .947, .99 | .972, 1.00 |
 
+**Which loading** (`kap.py`, the coefficient of W at visit 2). At bound .05, 150 draws: plain share .049; squared share .134 with the loading $G^{-1}\varphi w$ and .008 with $\kappa$ in it; coverage .880, SE/SD .82, against .920 with no clipping. At bound .04 on another law, 300 draws: .001 and .053, coverage .937. The loading without $\kappa$ is right in both.
+
+**A law with correct nuisances** (`blip_exact.py`, law H of the plan, 6,000 rows, 100 draws; coverage is of the truth).
+
+| c0, visit 2 | bound | clipped, own cells | clipped, retention | `intercept`: coverage, SE/SD | `W`: coverage, SE/SD | withheld |
+| --- | --- | --- | --- | --- | --- | --- |
+| -1, coin | .35 | .015 | .441 | .740, .61 | .680, .52 | 1.000 |
+| -1, coin | 1e-6 | 0 | 0 | .960, 1.03 | .950, 1.01 | 0 |
+| 1.5, a2 = -1 | .35 | .428 | 0 | .850, .75 | .770, .62 | 1.000 |
+| 1.5, a2 = -1 | 1e-6 | 0 | 0 | .960, 1.02 | .910, .89 | 0 |
+| 1.5, a2 = -.5, 4,000 rows, 200 draws | default | 0 | 0 | .945, .98 | .955, .97 | 0 |
+
 `few.py 5` shows that the truncation status hides the few-cluster status: with 5 clusters the mean reads `truncated_cumulative_plugin` at a clipping bound and `few_cluster_plugin` otherwise, and `design_status` is `None` in both.
 
 ## 9. Under the 5% line
 
 With 2% of the rows clipped (`smooth.py`, `lin`, bound .04, a0 .4, slope 1.0) the slope term covers .834 at 4,000 rows and .844 at 16,000, and the contrast of the plan means, fitted without a working model, covers .896 and .912. With no clipping they cover .946 and .930 at 4,000 rows. The rule keeps all of them. The means' own line causes this, so row X340 holds it.
+
+On another law the contrast of means that the rule keeps covers .758 at 16,000 rows (row X340).
+
+## 10. Four plans on the discrete law (`four.py`, `means.py`, 12,000 rows)
+
+The dose covers .910 at the bound .095 (400 draws), and .907 on the 343 fits at or under 5%. With a0 = -2.5 and shift 0 it covers .735 at the default bound and .830 with no clipping, because about one follower cell in a draw is empty.
+
+With a0 = .4, no shift and 6,000 rows, only `never` clips more than 5% in every fit (200 draws).
+
+| bound | `never` | dose | `first` | `second` | `always` |
+| --- | --- | --- | --- | --- | --- |
+| .12 | .860, withheld 1.000 | .840, withheld 1.000 | .950, withheld .450 | .980, 0 | .940, 0 |
+| 1e-6 | .965 | .940 | .950 | .980 | .940 |
+
+With the stratum shift of section 7 the unclipped `never` and dose cover .915 and .920, so that setting is too thin for a control of four plans.

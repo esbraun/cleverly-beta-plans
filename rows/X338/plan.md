@@ -1,6 +1,6 @@
 # X338 plan: a working-model or blip coefficient takes the truncation status of the rows it reads
 
-Rev 2, 2026-12-25
+Rev 3, 2026-12-25
 
 Code is cited at cleverly-tmle `482e8188`, the head of PR 1316 (X319), which this row builds on. `estimator` is `src/cleverly/longitudinal/estimator.py`, `msm` is `src/cleverly/longitudinal/msm.py`, `blip` is `src/cleverly/longitudinal/blip.py`.
 
@@ -23,7 +23,7 @@ Numbers, laws and scripts are in [results.md](evidence/results.md).
 | 9 | Where the loading varies smoothly, the plain share keeps intervals that cover .77 and the loading-weighted share keeps intervals that cover .61. The larger of the two withholds both | 7 |
 | 10 | A blip coefficient also divides by the retention before its visit. With 16% of that clipped, it covers .82 while the visit's own cells show no clipping | 8 |
 | 11 | The gap needs no wrong outcome model: with cell means for every nuisance, a clipped coefficient covers .84, and .94 with no clipping | 7 |
-| 12 | The 5% line itself is too loose for some laws, for plan means as much as for coefficients: 2% clipped, the contrast of the means covers .90. That is row X340, not this row | 9 |
+| 12 | The 5% line itself is too loose for some laws, for plan means as much as for coefficients: with 4% clipped, a contrast of means that the rule keeps covers .76 at 16,000 rows. That is row X340, not this row | 9 |
 | 13 | No replayed fit of `hazard-msm`, `blip-projection` or `projection-thin-cells` meets the rule | 6 |
 
 Sources: the withheld status and its reason are the library's own ([longitudinal-tmle.md, "Finite-sample choices"](https://github.com/esbraun/cleverly-tmle/blob/main/docs/technical-reference/longitudinal-tmle.md)), measured by the registered study `cumulative-bound-rate`. The curve of a coefficient is Petersen et al. (2014), Appendix B, Corollary 1, as `msm:1117-1134` cites it. No paper was read for this plan, and it claims no result beyond those pages.
@@ -70,9 +70,11 @@ T2 reads the first-order curve, not X319's corrected one, because the constant w
 
 **The blip.** A coefficient at visit $t$ reads three sources, and any of them can meet the rule:
 
-1. the cell of its level and the cell of the reference, at the visits $t$ and later, with the loading $G^{-1}\varphi_i w_i$, $G$ the feature Gram matrix;
+1. the cell of its level and the cell of the reference, at the visits $t$ and later, with the loading $G^{-1}\varphi_i w_i$, $G$ the feature Gram matrix that the coefficient inverts;
 2. the retention $\hat{\bar\pi}_s$, $s<t$, on the rows followed to $t$, whose residuals it divides, with the same loading;
 3. the retention at each $s<t$ on the rows that the stage before the visit scores there. The features are not known yet for a row lost before $t$, so this share is unweighted and every coefficient of the visit reads it.
+
+The loading leaves out $\kappa$, the inverse retention, although the visit's curve carries it. $\kappa$ is an inverse probability like $1/g$: it is part of what the bound clips, and not of what the coefficient asks for. With $\kappa$ in it the squared share falls from .134 to .008 on a law where the interval covers .88 ([results](evidence/results.md), section 8), because a row with a small $g$ there has a large retention.
 
 Source 3 can withhold a sound stratum coefficient when only the other stratum's retention clips. That errs on the safe side, and the docs say it.
 
@@ -90,8 +92,8 @@ The row is outside the trial, whose fifth row is X337. The questions are answere
 
 1. **Can it work at all?** Yes. The rule was applied to the public fits (results, section 5). On the law where the default bound covers .829 it withholds every such coefficient and none of the two that cover .95 and .98. At the edge of the 5% rule the intervals that it keeps cover .942.
 2. **Which routes reach the code?** Section 3 lists them, each with its test.
-3. **Which input would break it?** (a) A plan that is read a little and is very rare: this ended the weighted rule. (b) Clipping under 5% on several plans at once: at the bound .12 three plans clip 2% to 7%, and the coefficients cover .93 to .94. Nearly all those fits are withheld, through the one plan above 5%. A law with every plan just under 5% was not found, and the study's edge cell looks for it. (c) A smooth modifier with little clipping: at 2% clipped the slope term covers .83 and the plain contrast of means .90. The rule keeps both, as it keeps the mean today. That is X340. (d) A small sample under `"auto"`, where neither trigger fires: that is the few-row problem of X319.
-4. **What ends the row?** The study's selectivity cell fails with the rule in place, so that good coefficients are withheld. Or a gated cell of a registered study turns out to be withheld (section 5), which the census did not find.
+3. **Which input would break it?** (a) A plan that is read a little and is very rare: this ended the weighted rule. (b) Clipping under 5% on several plans at once: at the bound .12 three plans clip 2% to 7%, and the coefficients cover .93 to .94. Nearly all those fits are withheld, through the one plan above 5%. A law with every plan just under 5% was not found, and the study's reported cell at the bound .095 looks for it. (c) A smooth modifier with little clipping: at 2% clipped the slope term covers .83 and the plain contrast of means .90, and on another law with 4% clipped the contrast covers .76. The rule keeps both, as it keeps the mean today. That is X340. (d) A small sample under `"auto"`, where neither trigger fires: that is the few-row problem of X319.
+4. **What ends the row?** A "rule keeps" gate of the study fails, so that good coefficients are withheld. Or a gated cell of a registered study turns out to be withheld (section 5), which the census did not find.
 
 ## 3. Code
 
@@ -99,11 +101,11 @@ The row is outside the trial, whose fifth row is X337. The questions are answere
 | --- | --- |
 | `msm`, a new method on `MSMRegimenFit` | `loadings()`: the $(n, \text{cells}, p)$ array $\ell$ from `projection.jacobian` and `model.weighted_design`, with entries under the tolerance set to 0. A cell is read when any of its entries is nonzero. It replaces `_plans_read` of X54's S-l3 branch (`src/cleverly/longitudinal/_estimand_kinds.py`), which assumes equal weights and the identity link. `FloorScope.read_model` then calls it |
 | `estimator`, beside `_cumulative_truncation` | that function takes an optional `(n,)` loading and returns the two flags over the rows with a nonzero loading, with the larger share. With no loading it is today's function, bit for bit |
-| `estimator:6873` `_msm_estimates` | a `truncation` argument, default `"off"`. Each coefficient's status is `_truncation_status(...)` of its floor status, before `make_estimate`, the deciding-units correction and the cluster restamp. So `design_status` stays `None` on it: `_status_before_deciding` (`results.py:935`) reads that field, and a contrast would lose the withholding if it held the earlier status. The floor statuses from before this step are kept per term in a new field of `MSMRegimenFit`, `floor_status`. The S-l3 branch reads a clipped coefficient as "outside the measured magnitudes": that code goes, because the status now says it at every count |
+| `estimator:6873` `_msm_estimates` | a `truncation` argument, default `"off"`. Each coefficient's status is `_truncation_status(...)` of its floor status, before `make_estimate`, the deciding-units correction and the cluster restamp. `design_status` stays `None` on it, because that field is documented as the status before the deciding-units rule only (`influence.py:2416`). The floor statuses from before this step are kept per term in a new field of `MSMRegimenFit`, `floor_status`. The S-l3 branch reads a clipped coefficient as "outside the measured magnitudes": that code goes, because the status now says it at every count |
 | `estimator:11141` `_truncation_mode` | drop the `self.msm is not None` branch and its docstring paragraph. The truncation warning then says that the estimates take the status |
 | `estimator:10576` and `estimator:14909` | the fit and the replay pass `truncation`, the replay through `_replay_truncation_mode` (`estimator:14741`) as for means |
 | `estimator:11421` `_warn_on_truncation` | the text says "The estimates that read these regimens take ...", which stays true for coefficients |
-| `blip:651` `_read_node`, `blip:476` `_NodePieces` | the two flags of each coefficient over the three sources of section 2, from the visit's working-model fit and from `PrefixRetention.factors` and `.cumulative` (`_prefix.py:235`) |
+| `blip:651` `_read_node`, `blip:476` `_NodePieces` | the two flags of each coefficient over the three sources of section 2. The clip flags come from the visit's working-model fit and from `PrefixRetention.factors` and `.cumulative` (`_prefix.py:235`). The loading is built here from `gram`, `phi` and `weight`, and not by `loadings()` of the visit's fit, whose weight is `weight * kappa` |
 | `blip:1764` `_estimates` | `_truncation_status` for each coefficient, with its own first-order curve |
 | `blip`, a new `_truncation_mode` | `"auto"` when the projection's own `g_bounds` is a string, else `"fixed"`. In `refit` at an explicit pair, `"auto"` when that pair is the fitted one and the fit was `"auto"`, as `_replay_truncation_mode` does. So a replay at the fitted bound equals the fit |
 | `blip:2319` `_node_status` | when the visit's fit carries the truncation status, read `floor_status` of its working-model fits in its place. The visit's few-cluster status then survives, and one clipped visit does not withhold the coefficients of the others |
@@ -138,49 +140,62 @@ In `tests/unit/test_longitudinal_bounds.py` and `tests/unit/test_blip_projection
 6. Repeats: one draw above 5% withholds the reported coefficient.
 7. 39 and 40 clusters, and no clusters: withheld at each, and the reason is the bound.
 8. The jackknife and a replicate design keep the status. A coefficient that is shown on the full sample and withheld in one refit behaves as a plan mean does in the same fit.
-9. A contrast of a withheld and a shown coefficient is withheld, also when the shown one is replaced by one that too few units decide. Control: the earlier status stored in `design_status`. A contrast of two dummies whose shared reference plan clips is withheld although it does not read that plan; the test pins this as the documented limit. The band leaves the withheld coefficient out, as it does for means. `summary()`, `to_frame()` and the forest plot run on a mixed fit.
+9. A contrast of a withheld and a shown coefficient is withheld, also when the shown one is replaced by one that too few units decide. Control: the truncation status dropped from the first coefficient. A contrast of two dummies whose shared reference plan clips is withheld although it does not read that plan; the test pins this as the documented limit. The band leaves the withheld coefficient out, as it does for means. `summary()`, `to_frame()` and the forest plot run on a mixed fit.
 10. The truncation curve equals the fit at the fitted bound and moves the status with the bound. `save()` and `load()` keep it.
 11. T2 for a coefficient: the outlier frame that the mean's T2 test uses, with a control that drops T2.
 12. **Only the rows that are read.** With the terms `S0, S1, always:S0, always:S1` and clipping in one stratum, `always:S1` is withheld and `always:S0` is shown, at a whole-plan share under 5%. Control: the share over the whole plan. With a linear modifier and with a soft stratum, one frame each where exactly one of the two shares is above 5%. Controls: drop either share.
-13. Blip with censoring before the visit where only the retention clips: withheld, and the warning names the retention. Control: sources 2 and 3 dropped, each on a frame that only it catches. One frame with a competing event. A replay of an `"auto"` fit at its fitted bound equals the fit under T2.
-14. `refute()` runs on a withheld coefficient (section 6).
+13. Blip with censoring before the visit where only the retention clips: withheld, and the warning names the retention. Control: sources 2 and 3 dropped, each on a frame that only it catches. A frame of `kap.py` where the squared share is above 5% without $\kappa$ and under it with $\kappa$. Control: the loading of the visit's fit. One frame with a competing event. A replay of an `"auto"` fit at its fitted bound equals the fit under T2.
+14. The assessment lines of section 6, on a withheld coefficient beside a shown one: `refute()`, simulated confounding, the refusals and the simulation report.
 15. A term with rounding noise of $10^{-12}$ in a loading is not read, and one of $10^{-6}$ is.
 
 ## 5. Study `msm-cumulative-bound`
 
 A new registered Python study, **gated**. Declared after a pilot and its design review.
 
-**Law F (gated).** That of `exact.py`: a stratum S with P(S=1) = .2, W uniform on -1, 0 and 1, a binary covariate at the second visit, a binary outcome, treatment log-odds `a0 + shift S + .6 W + .6 L`. Every variable is discrete and every nuisance is a cell mean, so each outcome and treatment model is correct. The truths are finite sums. Two plans, `never` and `always`, with the terms `S0, S1, always:S0, always:S1`; and four plans with one dummy each, and a dose.
+**The claim it gates.** Where the bound clips the rows that a coefficient reads, today's interval misses because of the clipping, and the rule withholds it. Where it does not, the rule keeps the interval, and the interval is as good as with no clipping. The study does not gate how good the 5% line is: plan means share it, and X340 holds it.
 
-**Law G (reported).** That of `plans.py`, with a normal covariate and GLM learners that only approximate the outcome regressions. It shows the same readings in the setting that users have. It does not gate.
+**Law F** (`exact.py`, `four.py`). A stratum S with P(S=1) = .2, W uniform on -1, 0 and 1, a binary covariate at the second visit, a binary outcome, treatment log-odds `a0 + shift S + .6 W + .6 L`. Models: with a0 = -.15, shift .8 and 12,000 rows, two plans with the terms `S0, S1, always:S0, always:S1`; with a0 = .4, no shift and 6,000 rows, four plans with one dummy each and **no** intercept, so that no dummy reads a reference plan; and four plans with a dose.
 
-| cell | fit on law F | reading | gate |
+**Law H** (`blip_exact.py`). W uniform on -1, 0 and 1, a fair coin at visit 1, stay log-odds `c0 + W`, a binary covariate, treatment at visit 2 with log-odds `a2 + .8 W` or a fair coin, 6,000 rows. The outcome's log-odds hold `.6 A2 W`. The coefficients are those of visit 2 on 1 and W, with the weight 1. The truth projects the effect given the history, over the law of the histories with censoring prevented and visit 1 as observed: (.0975, .1095), a finite sum.
+
+On both laws every variable is discrete and every nuisance is a cell mean, so each model is correct. Empty history cells are counted and reported. **Law G** is that of `plans.py`, with a normal covariate and GLM learners that only approximate the outcome regressions. It reports and does not gate.
+
+Every configuration is fitted twice on the same draws, at its bound and at $10^{-6}$. The second fit is its reference.
+
+| cell | fit | terms | pilot: coverage clipped, unclipped, share withheld |
 | --- | --- | --- | --- |
-| R | bound $10^{-6}$, every other setting of C | coverage of all gated terms with no clipping | the lower 99% limit at least .925: the law itself is sound. Pilot .940 and .955 at 8,000 rows |
-| C1, C2, C3 | `LTMLE` in sample, five folds, and `SDR`: bound .08, a0 = -.15, shift .8, 12,000 rows | today's interval of `always:S1` | **control:** the upper 99% limit of its coverage is under .90. Pilot .840 on 400 draws |
-| W1, W2, W3 | the same fits | share withheld for `always:S1` | at least .99. Pilot 1.000 |
-| S1, S2, S3 | the same fits | `always:S0`, whose rows do not clip | shown in at least .99 of fits, coverage at least .935 by the lower 99% limit. Pilot .997 and .943 |
-| M | the four-plan model, one plan clipped | a dummy that reads the clipped plan, one that does not, and the dose | as C and W; as S; as C and W |
-| D | default bound, a0 low enough that `always` is rare | the control and the withheld share of the dose | as C and W. Pilot on law G: .829 |
-| E | the four-plan model at a bound that clips about 5% of one plan | the intervals that the rule keeps | coverage at least .925 by the lower 99% limit, the floor of `cumulative-bound-rate`. Pilot on law G: .942 on 189 fits |
-| N | default bound, a0 = 0 | share withheld, coverage | withheld in at most .01 of fits, coverage at least .935 by the lower 99% limit |
-| B1, B2 | `BlipProjection`, two folds, a visit's own cells clipped, then the default bound | the control and the withheld share; then coverage | as C and W; as N. Pilot on law G: .830 and .950 |
-| B3 | `BlipProjection`, a fair coin at visit 2 and censoring before it, bound .25 | the control and the withheld share where only the retention clips | as C and W. Pilot with GLMs: .817 |
+| C1, C2, C3 | law F, two plans, bound .08: `LTMLE` in sample, five folds, `SDR` | `always:S1` | in sample .840, .940 (at 8,000 rows), 1.000; folds .850, .970, 1.000; `SDR` .830, .960, 1.000 |
+| C4 | law F, dummies, bound .12 | `never` | .860, .965, 1.000 |
+| C5 | law F, dose, bound .12 | the dose | .840, .940, 1.000 |
+| C6 | law H, a2 = -1, c0 = 1.5, bound .35: only the visit's own cells clip | W | .770, .910, 1.000 |
+| C7 | law H, a fair coin, c0 = -1, bound .35: the retention clips | W | .680, .950, 1.000 |
+| S1, S2, S3 | the fits of C1 to C3 | `always:S0` | in sample .943, .955 (at 8,000 rows), .003; folds and `SDR` .950, .950, 0 |
+| S4 | the fit of C4 | `second`, `always` | .980 and .940, the same, 0 |
+| N1, N2 | law F's two-plan model, and law H with a2 = -.5 and c0 = 1.5, default bound | all | law H: .945 and .955, the same, 0 |
 
-The pilot fixes the free values (a0 of D, the bounds of M, E, B1 and B3) so that R holds and each control shows. No gate moves after the pilot.
+| gate | on | statement |
+| --- | --- | --- |
+| reference | C, S, N | the unclipped fit covers at least .925 by its lower 99% limit |
+| control | C | the clipped fit covers under .90 by its upper 99% limit, and at least .03 less than its reference by the paired 99% limit |
+| rule withholds | C | the share withheld is at least .99 |
+| rule keeps | S, N | the share shown is at least .99 |
+| kept interval | S, N | the coverage of the clipped fit, over all draws, is at most .015 under its reference by the paired 99% limit |
 
-**Reading a red cell, declared now.** The study gates the registration of this change.
+Reported and not gated, with X340 as owner of what they show: law F's stratum setting with four plans at the bound .095, where about 5% of a plan clips (the dose covers .907 where it is shown, the contrast of means .904, and .945 with no clipping); and law G at the bounds of the results, sections 1, 2 and 4, with the default bound and a rare plan (.829). The default bound has no gated control, because on a discrete law it clips only histories that are nearly empty, and there the interval misses without clipping too (.830 at a0 = -2.5). Test 11 holds the `"auto"` branch.
 
-- **R:** the law is thin without clipping. Fix the law and repeat the pilot. The other cells of that run say nothing.
-- **C:** the control does not miss, so the cell cannot test the rule. The design goes back to its review.
-- **W or a withheld share:** the rule or its code is wrong. The change does not ship.
-- **S or N, share shown:** the rule withholds sound coefficients. That ends the row as planned (section 2a, question 4). **Coverage:** if R is green, the clipping of other rows reaches a coefficient that does not read them, so section 2 is wrong and the plan reopens.
-- **E:** a coverage under .925 means that the 5% line is too loose here. It is X340's finding, for means and coefficients alike. The cell is then recorded with X340 as its owner, only if the contrast of plan means on the same draws, which the cell also records, misses the same floor. If the means pass and the coefficients do not, the rule here is wrong and the plan reopens.
-- **B1 to B3:** as C, W and N.
+The pilot, at 2,000 draws a cell, checks the references. A cell whose reference covers under .94 there gets more rows before the declaration. C6 is the likely one. No gate moves after the pilot.
 
-**Sizing.** With exact 99% limits, a cell at true coverage .95 clears .935 with probability .81 at 3,000 draws, .975 at 5,000 and .99 at 6,000. A cell at .942 clears .925 with .87 at 3,000 kept fits, .96 at 4,000 and .996 at 6,000. If its truth is .935 it passes with .68 at 6,300, and at .93 with .13: E can go red, and its reading is above. The S, N, R, M and B2 cells take 6,000 draws, and E about 10,000. The controls need far fewer. Twelve fit configurations share the draws of their terms. The pilot measures 2,000 draws of each, and the design test computes the joint pass probability from the pilot's values, which must reach .90. If it does not, the draws rise and no gate moves.
+**Reading a red cell, declared now.**
 
-**Cost.** About 1 CPU-second a fit at 12,000 rows, measured on `LTMLE` in sample; folds and the blip cost more. Twelve configurations at about 6,000 draws, and E at 10,000, is 25 to 40 CPU-hours with the pilot, or under 10 hours on 4 CPUs. It runs in a cloud session.
+- **Reference:** the law is thin without clipping, and the cell says nothing about the rule. Its law gets more rows, and the pilot, its review and the declaration repeat before a new run with new seeds.
+- **Control:** the cell cannot test the rule. The design goes back to its review.
+- **Rule withholds:** the rule or its code is wrong. The change does not ship.
+- **Rule keeps:** the rule withholds sound coefficients. The plan reopens (section 2a, question 4).
+- **Kept interval:** the same draws cover less with clipping, on a coefficient that reads almost no clipped row. Then section 2 is wrong and the plan reopens.
+
+**Sizing.** 6,000 draws a cell. A reference whose truth is .94 clears .925 with probability .98, and one at .935 with .66, so the pilot must show .94 or better. The controls pass with near certainty at .86 or less. The paired readings of S and N compare fits that differ on few draws, so .015 is wide for them. The design test computes the joint pass probability from the pilot's values, which must reach .90. If it does not, the draws or the rows rise.
+
+**Cost.** About 1 CPU-second a fit on law F in sample, and about the same for a blip fit on law H; folds and `SDR` cost more. Nine configurations, each fitted twice at 6,000 draws, is 30 to 45 CPU-hours with the pilot. It runs in a cloud session with checkpoints.
 
 **Comparator.** None. R `ltmle` ships no such rule.
 
@@ -199,10 +214,11 @@ No estimator, engine, target or option is added, so no kind joins `KINDS` or the
 | overlap, weight and nuisance plots | unchanged: they read the mechanism, not the status |
 | influence and diagnostic plots | supported: the plug-in standard error, named as a diagnostic (`plotting/_diagnostics.py:1128`, `:1307`). Test 9 |
 | `summary()`, `to_frame()`, `assess()` | supported: they print the status and its record's note. Test 9 |
-| `refute()` | supported where it takes the coefficient today: the bias reading stays, the SE-ratio and coverage readings go (`refute.py:4793`), and the spread is called a plug-in (`:4987`). A negative control on a refit that withholds has no Wald test and says so (`:7691`). Test 14, and `_refute_summary.py:352` in it |
+| `refute()` | a blip coefficient is refused today, with a pointer to `node_fit(t).refute(...)`, and that does not change. The inner coefficients of `node_fit(t)` take the status by this rule and read as below. A working-model coefficient is supported where it is today: the bias reading stays, the SE-ratio and coverage readings go (`refute.py:4793`), and the spread is called a plug-in (`:4987`). A negative control on a refit that withholds has no Wald test and says so (`:7691`). Test 14, and `_refute_summary.py:352` in it |
 | truncation curve | supported: point estimates and an `inference_status` column, with no interval at any bound (`estimator:15427`, `blip.py`, `truncation_curve`). Only that column changes. Test 10 |
 | simulation-based validation | supported: `simulation.py:561` marks a cell whose status withholds as diagnostic. Unchanged code. Test 14 calls it once |
-| E-values, omitted-variable bounds, tilts and simulated confounding | unchanged for a longitudinal projection: refused today by the target, before the status is read (`projection_sensitivity_refusal`, `projection_evalue_refusal`, `assessment.py:414`, `:463`). Test 14 checks that the refusal is the same on a withheld coefficient |
+| simulated confounding | supported where it runs today: on a working-model coefficient of a panel with no time-varying covariate (`sc2.py`). It reads point estimates, and a plug-in spread is a diagnostic, as for a withheld mean. With time-varying covariates the panel refuses it, unchanged. For a blip coefficient the refusal is the blip's own, unchanged. Test 14 runs it on a withheld mean and a withheld coefficient, and requires the same columns and no interval in both |
+| E-values and omitted-variable bounds | refused, unchanged: no longitudinal sensitivity derivation is registered, and the blip has its own text. The refusal does not read the status. Test 14 checks that a withheld and a shown coefficient get the same one |
 
 The implementer confirms each line on a real fit before writing its test, and a line that is wrong comes back to this section.
 

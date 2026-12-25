@@ -1,6 +1,6 @@
 # X340 Plan means and contrasts that miss under the 5% clipping line
 
-Fix, S3. Opened on 2026-12-25 from the plan work of X338. Measured on cleverly-tmle `482e8188` (X319).
+Fix, S2. Opened on 2026-12-25 from the plan work of X338. Measured on cleverly-tmle `482e8188` (X319).
 
 ## Finding
 
@@ -16,15 +16,26 @@ Two visits, GLM learners, in sample, no working model, the contrast of `always` 
 | .0095 (the default at 4,000) | -.5, 1.0 | 4,000 | 400 | .001 | never | .927 | .97 |
 | .0095 | -1, .8 | 4,000 | 400 | .003 | never | .925 | .92 |
 
-A working model's slope over the same covariate covers .834 at the first line and .844 at the second. X338 gives coefficients the plan means' rule, so they follow whatever this row decides.
+A second law, where half of a covariate's range has a rare plan ([contrast_soft.py](evidence/contrast_soft.py), slope 1.2, a0 1.0), misses by more:
 
-## Severity: S3
+| bound | rows | draws | withheld | coverage, SE/SD | coverage of the kept |
+| --- | --- | --- | --- | --- | --- |
+| .04 | 4,000 | 300 | .157 | .757, .63 | .759 |
+| .04 | 16,000 | 100 | .010 | .750, .62 | .758 |
+| 1e-6 | 4,000 | 150 | 0 | .880, .92 | .880 |
+| 1e-6 | 16,000 | 100 | 0 | .910, .91 | .910 |
 
-The default bound hardly reaches it: .925 to .927, near the unclipped .930. A raised fixed bound carries the label `experimental`, whose text names the remainder. The miss is .90, not .80.
+With correct cell means for every nuisance the contrast covers .905 at the bound .095 and .945 with no clipping (400 draws, [contrast_exact.py](evidence/contrast_exact.py)).
+
+A working model's slope over the same covariate covers .834 at the first line of the first table and .844 at the second. X338 gives coefficients the plan means' rule, so they follow whatever this row decides.
+
+## Severity: S2
+
+A shown interval covers .76, more rows do not repair it, and under 5% the fit raises no `PositivityWarning`. It is not S1: the estimate is the documented one, and a raised fixed bound carries the label `experimental`, whose text names the remainder. The default bound hardly reaches it on the first law: .925 to .927, near the unclipped .930.
 
 ## Where to start
 
-With correct cell means as the outcome model, a clipped row's true contribution to the variance is $\ell^2\sigma^2/g$ and the curve reports $\ell^2\sigma^2 g/g_b^2$. So the shortfall of the variance depends on $\ell^2(1/g - g/g_b^2)$ over the clipped rows, and not on their count. A share of that kind can be computed from the fit. It was not tried. It says nothing directly about a parametric outcome model, whose extrapolation error is another quantity.
+Take a history cell with probability $g$ under the plan, a correct cell mean as the outcome model, and outcome variance $\sigma^2$ in that cell. Averaged over all rows of the cell, its true contribution to the variance is $\ell^2\sigma^2/g$ and the curve reports $\ell^2\sigma^2 g/g_b^2$. A sum over the scored rows, which followed the plan and each stand for $1/g$ rows, needs $\ell^2\sigma^2(1/g^2 - 1/g_b^2)$. So the shortfall depends on how far $g$ lies under the bound, and not on the count of clipped rows. $\sigma^2$ varies by cell and must be estimated. A share of that kind can be computed from the fit. It was not tried. It says nothing directly about a parametric outcome model, whose extrapolation error is another quantity.
 
 ## Not covered by another row
 
