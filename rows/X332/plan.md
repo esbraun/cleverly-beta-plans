@@ -1,6 +1,6 @@
 # X332 plan: add the covariance between folds to the learned rule's variance
 
-Rev 3, 2026-12-25
+Rev 4, 2026-12-25
 
 Code is cited at cleverly-tmle `102bf605` (main, with X329). `nuisance` is `src/cleverly/estimators/_nuisance.py`, `influence` is `src/cleverly/inference/influence.py`, `learned` is `src/cleverly/interventions/learned.py`.
 
@@ -54,7 +54,7 @@ Every number is for the shipped form of the term (method `two folds out`) unless
 | `benchmark` and `simulated_confounding` (`frozen_rules_in_place`) | no term: only the point is read |
 | `ey_known_regime`, `ey_natural_course` | unchanged bit for bit |
 
-**Answers to the scope file.** (1) No label reads U. (2) Yes, a variance that holds the missing part is possible. (3) The [0, 0] contrast is right for the learned rule (finding 8), unlike for the optimal rule. It keeps its interval and gets the note. In a sample where a rule and its comparator differ only on unseen covariates the truth is not exactly 0, by at most .0001 in the pilots.
+**Answers to the scope file.** (1) No label reads U. (2) Yes, a variance that holds the missing part is possible. (3) The contrast with SE 0 is right for the learned rule (finding 8), unlike for the optimal rule. It keeps today's interval, [0, 0] for `ate_learned_rule`, and gets the note. In a sample where a rule and its comparator differ only on unseen covariates the truth is not exactly 0, by at most .0001 in the pilots.
 
 **Not claimed.** That the interval is valid at an exceptional law. There the added term does not settle to a constant as n grows, so no limit theorem is at hand, and F27 keeps that request. The text says what was measured.
 
@@ -94,7 +94,7 @@ For a difference of two learned values under MOVER (two strata, two levels) each
 **Contrasts, strata and transforms.** T is linear in the estimate, like the influence curve. A contrast c has T^c = sum_k c_k T^k, with T = 0 for a known regime and the natural course, and C is computed from T^c. A transform multiplies T by its slope. So `ate_learned_rule` has the T of the value, up to sign.
 **Mean over R splits.** C is the mean of the splits' C before the clip. Splits share rows, so the covariance between splits is not separated. Measured with 5 splits: needed .52 and .41, added .58 and .51, coverage .942 and .949 (cheap version, no effect and blip .15 W1).
 **Stacked report.** The same with n_v/n in place of 1/V.
-**SE 0.** Where the curve variance of a contrast is 0 the rule equals the comparator on every row, the learned contrast is 0, and C is set to 0.
+**SE 0.** Where the curve variance of a contrast is 0 up to rounding (section 3.6), the rule equals the comparator on every row, the learned contrast is 0, and C is set to 0. The result is today's interval and p-value.
 
 **Linear remainder.** The form does not arise. No regression is fitted on an estimated index.
 
@@ -168,13 +168,14 @@ For a difference of two learned values under MOVER (two strata, two levels) each
    A test lists every construction site of `ParameterEstimate` in `src/` that can hold a learned value and fails on one that neither carries nor waives the record. X331 plans the same test: whichever merges second extends it.
 6. **MOVER.** `result.contrast()` on a binary outcome reads the two means' intervals and the correlation implied by three variances. All three stay the full variances, as the code does when `variance` holds the sum (`influence:2557`, `:2661`). The added term then cancels in the implied covariance, and the symmetric case has variance today's + C. The curves' correlation would lose most of the term where the rule nearly copies the comparator (constant .05 against all: .896 in place of .943; no effect against none: .896 in place of .933; `contrast_call`).
    With two learned values the implied correlation can leave [-1, 1] and the clip then binds (.2% to .5% of random inputs). The comment in `implied_correlation` (`delta.py:572`), which says that it binds at round-off only, changes.
-   **A difference that has a record and whose own curve variance is 0 is [psi, psi]**, widened by the margin alone, in `_mover_interval` and in `_grid_limits`. Without that branch the value has variance s^2 + C, the comparator s^2 and the difference 0, the implied correlation is clipped at 1, and a contrast that is exactly 0 gets an interval of up to -.019 to .016. The pilot has this branch: it drops C from both means when the contrast's variance is 0. The branch asks for a record so that no other difference moves.
+   **SE 0 is decided once, where a contrast is built** (`smooth_contrast`, `results.py:904`, and the ratio builder): the term is dropped when the contrast's curve variance is at most 1e-12 times the sum over its inputs of slope squared times the input's curve variance. A test for exactly 0 would never pass: the gradient is a central difference and leaves 1e-36 to 1e-23, where one row that differs gives far more than the bound. The record stores that the term was dropped. `_mover_interval` and `_grid_limits` then read both means' curve variances, as the pilot does, so every scale gives today's interval and p-value. Without this the value would have variance s^2 + C beside a difference of 0, and a contrast that is exactly 0 would get an interval of up to -.019 to .016.
 7. **Bands.** With a record in the family, the critical value is Sidak's, which is not below the critical value of any normal family of that size, because the multiplier draws do not hold the added part.
 8. **Omitted-variable limits.** `_clamped_limit` (`omitted_variable.py:4008`) reads three standard errors: of the end, of the estimate, and of the bias curve alone. The term goes into the first two and never into the third, so `_bound_std_error` (`:3846`) takes it as an argument. The bias curve's own dependence between folds is not estimated, and the page says so. At zero strength the limit equals the estimate's, and it is continuous there.
-9. **Numerical tolerances read the curve's SE.** `score_check` and `residual_se` (`validation/score.py:629`, `:789`, `fluctuation/_score.py:591`) scale by `plugin_std_error`, and a longer interval must not loosen them. They read the curve's part.
-   **So does every test that compares a scatter under fixed rules with an SE.** Fixed rules carry no covariance between folds, so with the full SE the subset test would call a correct SE too large: its p-value is below .05 in .22 to .28 of samples with no effect ([review of rev 2](plan-review-rev2.md), finding 2). In `refute.py` that is the reference SE at `:7107`, which feeds the subset reading, its ladder (`:7492-7560`) and the placebo's numerical floor. The estimate gets one accessor for the curve's SE, and these sites use it. The records that describe the fit itself (`:6954`, `:7025`) and a negative control's own Wald test (`:7609`), which learns the rules again, read the full SE.
-10. **Counts and memory.** `_plan_rule` and `plan_nuisances` (`tmle.py:3527-3600`) count the pair fits and their arrays, so the announced number of fits and the memory guard are right.
-11. **`FrozenLearnedRule`** gets two fields, `pair_rules` and `pair_folds`, one entry per split, set together or not at all. They do not use `fold_rules` and `folds`, which a default freeze leaves empty (`learned:798`, `:903-924`). Only `freeze_learned_rule` fills them, never `frozen_rules_in_place`. `rows` (`:749`) and `_in_place_replay` (`refute.py:5592`), which copy the rule with `replace`, set both to `None`, and a helper `unbound()` does it in one place. A replay computes the term only when its folds equal `pair_folds` row by row. Otherwise it reads `no_fold_covariance` and warns.
+9. **Numerical tolerances read the curve's SE.** `score_check` and `residual_se` (`validation/score.py:629`, `:639`, `:789`, `:1081`, `fluctuation/_score.py:591`) scale by `plugin_std_error`, and a longer interval must not loosen them. They read the curve's part.
+   **So does every test that compares a scatter under fixed rules with an SE.** Fixed rules carry no covariance between folds, so with the full SE the subset test would call a correct SE too large: its p-value is below .05 in .22 to .28 of samples with no effect ([review of rev 2](plan-review-rev2.md), finding 2). The estimate gets one accessor for the curve's SE. In `refute.py` a second value beside `std_error` (`:7107`) holds it and goes to `_subset_scatter`, for the record and its ladder (`:7492-7560`), and to the placebo's numerical floor. `:7107` itself stays the full SE. It is the unit in which the noise test (`random_common_cause`) prints its shift. That test holds the rules fixed too, but it compares paired refits and has no verdict, so its unit is the reported SE.
+   The placebo refits learn the rules again, so they compute their own term and `:7185` reads their full SE. Its estimates, t and p-value stay; its printed SEs and their ratio to the scatter change. The records that describe the fit itself (`:6954`, `:7025`) and a negative control's own Wald test (`:7609`) read the full SE too.
+10. **Counts and memory.** `_plan_rule` and `plan_nuisances` (`tmle.py:3527-3600`) count the pair fits and their arrays, also in each placebo draw of the refit plan, so the announced number of fits and the memory guard are right.
+11. **`FrozenLearnedRule`** gets two fields, `pair_rules` and `pair_folds`, one entry per split, set together or not at all. They do not use `fold_rules` and `folds`, which a default freeze leaves empty (`learned:798`, `:903-924`). Only `freeze_learned_rule` fills them, never `frozen_rules_in_place`. `rows` (`:749`) and `_in_place_replay` (`refute.py:5592`), which copy the rule with `replace`, set both to `None`, and a helper `unbound()` does it in one place. A replay computes the term only when its folds equal `pair_folds` row by row. Otherwise it reads `no_fold_covariance`, warns, and stores no pair rules, so that freezing it again carries none.
     The internal refits of `refute` hold a rule without pair rules by design. They produce readings, not a report, so they do not warn.
 12. **Support.** `fold_covariance=False`, 2 folds and an unfittable pair key the qualifier `no_fold_covariance`, which no row declares.
 
@@ -189,7 +190,7 @@ For a difference of two learned values under MOVER (two strata, two levels) each
 | scale | outcome and bounds times 10: C times 100 | leave T on the [0, 1] scale |
 | linearity | contrast, reverse contrast, two strata, the marginal, ratio, transform, against T by hand | drop the record at each construction site in turn; take the absolute value |
 | contains today's | value and contrasts with a known regime, each scale, clustered `t`, the band and the omitted-variable limits at zero and nonzero strength; for two learned values under MOVER, the variance is not below today's and the limits are finite when the implied correlation is clipped | subtract C |
-| SE 0 | the rule copies the comparator though a pair rule differs: [0, 0], the note and no term, for `ate_learned_rule` and for `result.contrast()` in both directions, at a binary and a continuous outcome, and the inverted p-value is 1 | keep the term; drop the branch in `_mover_interval`, then in `_grid_limits` |
+| SE 0 | the rule copies the comparator though a pair rule differs: interval and p-value equal today's bit for bit, with the note and no term, for `ate_learned_rule` (fold-evaluated and stacked) and for `result.contrast()` as difference and ratio, in both directions, at a binary and a continuous outcome. A rule that differs in one row keeps its term | keep the term; compare the variance with exactly 0; let MOVER read the full variances |
 | splits | T of each split, their mean, and a contrast | take the first split's; clip each split |
 | MOVER | the symmetric case has variance today's + C; `contrast()` at a law whose rule nearly copies the comparator | the curves' correlation |
 | omitted-variable limits | equal the estimate's at strength 0 and continuous as the strength goes to 0 | the term in every call |
@@ -200,7 +201,7 @@ For a difference of two learned values under MOVER (two strata, two levels) each
 | fit plan | the announced number of fits equals the number counted | |
 | nothing else moves | points, curves, known regimes, natural course, fits with `False` | |
 | labels | each row of 1 and 2b; an unfittable pair warns and keeps the fit | |
-| refits | the subset record, its ladder and the placebo record of one fit are equal with and without the term; `benchmark` runs on a corrected fit | read the full SE at `refute.py:7107` |
+| refits | the subset record and its ladder are equal with and without the term; the placebo's estimates, t and p-value are equal and its SEs are the refits' full ones; the noise shift is the raw shift over `std_error`; `benchmark` runs on a corrected fit | the full SE in the subset reading; the curve's SE at `:7185` |
 
 Tests that pin a learned-rule SE or interval change to the new value and pin the curve's part to the old one. The comparison of `variance` with the curve's second moment in `test_learned_rule_split_mean.py` compares the curve's part. No threshold is loosened.
 
@@ -262,7 +263,7 @@ No new estimator, engine, target, estimand or result class. One option (`fold_co
 | `repeat_spread`, and shifts that `refute` prints in SE units | they read the full SE, so the same shift reads smaller. The page says so |
 | omitted-variable bound, contour, robustness value | supported: limits move outward; the point bound does not |
 | `benchmark()`, `simulated_confounding` | unchanged: points; refits skip the term |
-| `refute` | the tests that hold the rules fixed (subset and its ladder, placebo) read the curve's SE and give the numbers of today (section 3.9). A test that learns the rules again and reads a p-value takes the term |
+| `refute` | the subset test and its ladder hold the rules fixed, read the curve's SE and give the numbers of today. The placebo and a negative control learn the rules again and take the term. The noise shift is in units of the reported SE (section 3.9) |
 | `CoverageStudy` | supported: reads `ci`; a fit costs more, and its page says so |
 | E-value, missingness | refused already (F27) |
 
@@ -318,9 +319,11 @@ The [review of rev 2](plan-review-rev2.md) read those fixes: 14 of 16 closed, fi
 | --- | --- | --- |
 | 1 a frozen rule holds no folds | pair rules and their folds in fields of their own; no term on other folds; cleared on every unbinding | 1, 3.11, 4 |
 | 2 the subset refutation | tests under fixed rules read the curve's SE | 3.9, 4, 6 |
-| 3 `contrast()` at SE 0 | the branch the pilot had | 3.6, 4 |
+| 3 `contrast()` at SE 0 | the term is dropped where the contrast is built | 2, 3.6, 4 |
 | 4 the joint matrix | its diagonal can exceed the reported variance; the docs say so | 2a.2, 4, 7 |
 | 5 containment | claimed for symmetric scales and one learned value | 2, 3.6, 4 |
 | 6 the red-cell table | `contrast()` in B4 has an outcome; red means that the interval misses the gate | 2a.4, 5 |
 | 7 the condition for m_vu | the regret's rate | 2 |
 | 8 numbers | corrected, or named as not in a table | 0, 2, 2b |
+
+The [read of rev 3's fixes](plan-review-rev3.md) found 1 major, 3 minors and 1 nit in them. All are adopted: the test for SE 0 has a tolerance and is made once, where a contrast is built; MOVER then gives today's interval and not a point; the placebo learns its rules again; the noise test keeps the reported SE; two more tolerances are listed (3.6, 3.9, 3.11, 4, 6). The major is closed by the corrected text and by the SE 0 test, which fails without it.
