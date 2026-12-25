@@ -218,3 +218,66 @@ Run in the library with `PYTHONPATH=.`, scratch outside both repos.
 - Rows: a loop over `VERDICT_EVIDENCE` printing instrument, rule, `n_min` and `covariates_per_row_max`.
 
 **Remediation.** All five are adopted as written, in plan rev 3.
+
+## Repeat review of rev 4
+
+**Verdict: accept. 0 blockers, 0 majors, 3 minors, 6 nits.** The stopping rule can now be read from the evidence, and
+no comparison stops the row. No finding moves a cap, a row or a label. All fixes are wording, one docstring and one guard.
+Read: the diff of rev 4 against its parent, its two files of evidence, the raw draws, and the library at `eccc61e2`.
+
+### What was checked
+
+| check | result |
+| --- | --- |
+| Table of question 4 against the files | All drifts, errors and draws match `drift.csv`, and all rates match `pit.csv`. One rounding: finding 9. `summarize.py` run again on the raw draws gives both files byte for byte |
+| Verdicts, on every line at 100,000 rows | 65 readings, also the ends, strengths, gammas and estimands the table leaves out. (a): no excess passes 2 errors, and excess plus 2 errors is at most .041. (b), one-sided: the worst excess is .050 (error .006), the weak-overlap contrast's upper end, which the table shows. (b), two-sided: at most .123 (error .006). (c): at most .042 plus 2 errors, .073. No line left out reads worse, and none is inconclusive |
+| Signs | Lower end up and upper end down is inward. "Move outward" and "inward by" are right on every row |
+| The rule | Sound. "Holds" under (a) means an excess below .1 SE, about .011 of one-sided coverage; the evidence is tighter, below .045. .3 SE costs .010 of two-sided coverage, as stated. The plan says that the .1 was set after the fits |
+| PIT text | 440,000 rows with 670 covariates, 89,000 with 133, 9 instead of 30 and 6 instead of 12 all follow from the caps. The statistic is now described as implemented |
+| Regret, orthogonality | f(0) times the mean squared error over 2 is right. The orthogonality reason is right: the outcome error is linear in residuals with mean zero given treatment and covariates |
+| CF1 rows | `n_min` 4,000 and 8,000, p/n caps 3/4,000 and 3/8,000; CF1 is named by both rows at 2,000. The exception in the test is right, and containment takes the smaller kind |
+| Tilt note | `studied_tilts` returns `None` for any mismatch but gamma and level, `_tilt_of` subsets `readings` and `studied` only, and `_tipping_qualification` prints one generic clause. Tilt rows are in sample or 10 folds, so 5 folds gives the generic note |
+| Tipping test, fresh fits | 6 samples of the tilt's law, n = 5,000, null .03 below: a crossing in all 12 fits, all licensed today with 2 and with 10 covariates. With 5 folds no study covers the fit |
+| Robustness test, one fresh sample | n = 8,000, 4 and 5 covariates: unlicensed at null 0; licensed today at .5 and at .65 |
+| Scripts | They do what their docstrings say, except findings 3 and 7. New seeds overlap no old ones |
+
+### Findings
+
+1. **Minor. Section 2a, question 4, "Not probed, by analogy".** The list is incomplete and partly wrong. "Policy and MSM
+   designs of the learned rule" do not exist: `shift` and `msm` are in-sample `_sg_rows`, as are `response` and
+   `intermediate`, none of them probed. Of the 17 tilt rows only the level of `ey1`, unweighted, was read: not the
+   contrast, ratio, conditional, natural-course, `par`, weighted or `cv_evaluation` rows. The rule contrast and the
+   stacked report are missing too. The in-sample regime with main terms at weak overlap, a rule (a) comparison, is
+   neither in the table nor in the list. Fresh draws of it do not stop the row (636 in the cell, 92 at 100,000 with 14;
+   contrast, lower and upper end at .274): -.011 (.006) and .015 (.005) in the cell, -.008 (.004) and .007 (.004) at the cap.
+   **Fix:** name these rows in the list, and say "none of the probed fits stops the row".
+2. **Minor. Section 2, "What the cap does not hold", and the docs sentence of section 7.** Both give ".11 SE at 100,000
+   rows with 20 covariates" as the size of the drift. The table's in-sample tilt reads -.123 (.006) at the same size, so
+   the docs would state less than the evidence shows. The range 300,000 to 900,000 still holds for it (about 600,000).
+   **Fix:** ".11 to .12 SE" in both places.
+3. **Minor. `summarize.py` and `drift.csv`, optimal rule at 2,000 with 2.** The two upper-end lines give 1,684 draws, but
+   their drift comes from the 1,050 new draws only, since the older file has no `updrift`. The coverage uses all 1,684.
+   The drift and its error are right. **Fix:** one sentence in the docstring, or a column with the drift's own count.
+4. **Nit. Section 2a, question 4.** Only the .1 for (a) is called set after the fits. The "2 Monte Carlo errors" of (a) and
+   the whole of (c) are also new in rev 4, after the fits; rev 3 said "beyond Monte Carlo error" and had no PIT
+   criterion. Nothing turns on it: .075 is the study's own ceiling. **Fix:** say so in the same sentence.
+5. **Nit. The same rule, (a).** "The direction that loses coverage" is undefined for the tilt, whose interval is two-sided.
+   **Fix:** "for a two-sided interval, the size of the drift".
+6. **Nit. Section 3, item 4.** The field says "the covariates are the only mismatch" but is set whatever the gamma and
+   level, so a 99% interval at gamma 3 would be blamed on the covariates alone. **Fix:** define it as "apart from gamma
+   and level", and word the note as a cause and not as the only one, or print the other causes beside it.
+7. **Nit. `ovb_drift.py`.** With `B[:P]`, a run at P = 2 without `SIGNAL=2` no longer fails: it draws from the two-covariate
+   law and reads it against the four-covariate truth. No stored run did this. **Fix:** `assert P >= SIGNAL`. In
+   `optimal_drift.py`, `updrift` subtracts the estimate's influence curve and not the end's. That adds noise and no
+   first-order bias; one clause in the docstring is enough.
+8. **Nit. Section 4, tipping row.** "Both cross near .93" is not general: on the tilt's law the 12 fits cross at .47 to .63.
+   The test needs only a crossing off zero. The confidence limit sits about .026 below the estimate there, so a null
+   .03 below leaves little room. **Fix:** drop the number, declare the law and seed, and assert a nonzero crossing.
+9. **Nit. Typing.** The error of the censoring rate with 20 covariates is .015 and not .016 (7 of 168). Finding 9 of
+   section 0 lacks a full stop after "inside the old scope".
+
+### Commands
+
+Run in the library with scratch outside both repos: a loop that pairs each line at 100,000 rows with its cell;
+`summarize.py` on a copy; `SIGNAL=2 FIRST_SEED=900000 ovb_drift.py OUT 20 4 regime weak 2000 2` and `OUT 40 4 regime weak
+100000 14`; the tipping and robustness fits with main terms and products of the treatment.
