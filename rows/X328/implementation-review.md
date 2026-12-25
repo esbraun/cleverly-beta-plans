@@ -91,3 +91,31 @@ All eight are fixed in cleverly-tmle `8978dd6f`.
 | 6, 7, 8 | Text corrected |
 
 The 15 affected test modules pass (9,080 tests), and mypy, ruff and the documentation checks are clean.
+
+## Repeat review of the fixes
+
+2026-12-25. Read: cleverly-tmle `d17551ff..8978dd6f`, plan rev 7 against rev 6, `rows/X344/`, `pit-basis.csv`.
+
+**Verdict: accept. 0 blockers, 0 majors, 4 minors, 1 nit.** All eight findings of this file and all six of the plan review are closed, except that the change to X341 is only asked for.
+
+### Verified, no finding
+
+- **The count.** 288 real in-sample `TMLE` fits (3 covariates; 2 and 3 arms; with and without an intermediate, missing outcomes, missing treatments and `outcome_by_arm`; degree 1, 2 or 3 in one learner at a time) with the design of every logistic fit captured. `fitted_columns` equals the largest number of distinct columns beside the treatment's in all 288. The square of a binary intermediate in the outcome model counts although it repeats the column: that is older than this diff and errs on the safe side. The engine refuses an intermediate with a missing treatment (the other 96).
+- **Nothing else moved.** Old and new count on data without an intermediate, 2 to 4 arms, 7,200 learner settings, half with a declared mechanism: equal, except 474 with a missing treatment, all lower. Those are the recorded-treatment fix.
+- **The new tests can fail.** Seven mutants, each killed: Z counted again; the recorded-treatment model given a treatment column; the intermediate or the response model given none; `causes` returning `crowding` always, or never beside a width; the dose row said to be counted. The two modules pass unmutated (308).
+- **Sentences.** Every row with a column cap from this change says that a model past it, or one that cannot be counted, is not covered. The dose row and the six global calibration readings say that they count no columns. The rates .15 and .18 of 387 fits match `pit-basis.csv`.
+- **The stopping rule and its table agree.** From the two drift files, 5 of the 39 ends at the column cap pass 2 errors: the four at .274 that the plan names (.014 to .020 SE, 2.8 to 4.5 errors) and `ey_regime`, lower, at .0305 (.006, 2.1). None is near .1 SE, so rule (a) as written passes every line, and the plan says that it was written after the fits.
+
+### Leaving the column count of the calibration tests to X344
+
+Acceptable. It is not a deferral to save study time. A cap at the cells' 3 columns takes the verdict from the default library, whose interaction model has 6 for 3 covariates, and a wider cap needs cells that no study has. `docs/architecture-invariants.md` ("Support labels do not track nuisance learners") also puts a learner failure in the row's limits as information and not in a gate. The fault is a false alarm on a correct model, it is disclosed, and no interval depends on it. Findings 1 and 2 make the disclosure reach the reader who needs it.
+
+### Findings
+
+1. **Minor. The row sentences do not state the rate.** `src/cleverly/validation/_interpretation.py:2465`. `_crowding_of_a_test` says that such a model "can fail this test". The 15% and 18% are in `validation-methods.md` only, while the remediation of finding 2 in `plan-review.md` says that they are in the row sentences. **Fix:** for the two `censored_pit` rows add "in simulations with 45 columns at n = 2,000, 15% to 18% of correct fits failed". The `path_pit` rows were not run, so they keep the general clause.
+2. **Minor. The combined report omits the caveat exactly on a rejection.** `src/cleverly/assessment.py:5125`, the survival nuisance row: a non-rejection prints "not rejected; see its scope_sentence and caveats", and a rejection prints "rejected". The new clause matters only on a rejection. **Fix:** "rejected; see its scope_sentence".
+3. **Minor. The reason given for the calibration tests is wrong.** `docs/technical-reference/validation-methods.md:2267`, "Two kinds of row cap p^2/n and count no columns, because the count is defined for a treatment with arms". The calibration rows require a discrete treatment with 2 arms. **Fix:** "because the count is defined for the models of a point treatment with arms, and not for a dose or for the hazard models of a survival or longitudinal fit".
+4. **Minor. X341 does not yet own the learned-rule and tilt rows.** `rows/X341/scope.md` still names the plain `ovb_limit` rows only; the plan says that its owner "was asked". **Fix:** add the two groups to that scope before X328 closes.
+5. **Nit. Module docstring.** `src/cleverly/sensitivity/missingness.py:63`: "So does every row of a fit" includes gamma = 0, which is the estimate itself. The function's docstring says "every nonzero `gamma`". **Fix:** use the same words. In `plan.md`, "None of the probed fits stops the row" lacks a comma between two file links.
+
+**Remediation.** All four minors and the nit are fixed, in cleverly-tmle `39071355` and in the scope of X341.
