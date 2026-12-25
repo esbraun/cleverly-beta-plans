@@ -13,7 +13,9 @@ One session measured these numbers in short probes. Repeat them before the plan 
 
 ## First step
 
-Wait for [X319](../X319/plan.md) to merge. It adds `empty_cells` and the deciding units.
+X319 is merged ([PR 1316](https://github.com/esbraun/cleverly-tmle/pull/1316), [the rule](https://github.com/esbraun/cleverly-tmle/blob/main/docs/technical-reference/inference.md#leverage-of-a-projection-coefficient)). It added `empty_cells` and the deciding units. Repeat the probes, then plan.
+
+A small point that X319 left, for the same change or any later one: the fast evidence test of `projection-thin-cells` recomputes the gate values of one pair of readings in four, and the weekly run recomputes only the verdicts. A test marked `verification` can compare all of `gates.csv`.
 
 ## Acceptance criteria
 

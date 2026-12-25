@@ -1,8 +1,8 @@
 ---
 title: [Size plain SNMM intervals and the SNMM model check by the rows that decide them](scope.md)
-status: free; planning waits for X319 in main
+status: free
 owner: none
-next: After X319 merges, measure the interval and the model check, then plan (scope.md).
+next: Measure the interval and the model check, then plan (scope.md).
 ---
 
 ## Log
