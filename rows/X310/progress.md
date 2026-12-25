@@ -14,9 +14,9 @@
   In `tmle:cs`, all 12,000 draws: the two-fold excess goes from a pass to 0.07, a defect; five folds still pass. In `tmle:ad`, 240 draws: the excess rises by 0.06 at two folds
   and by 0.01 at five. The gates disagree, so the registration plan (section 5) asks for a
   new declared run of `TMLE`: round 2, on new seeds.
-- **Round 2 of `TMLE`** ([declaration](round-2/declaration.md)) runs at `5c34d8f9` on `claude/x310-run-3`, which nobody pushes to. Stage 1 is read
-  ([reading](readings/round-2-stage-1.md)): five folds pass, two folds are a K defect. [Brief 9](runner-brief-9.md) is the last stage, the second look of `tmle:ad`. Rows on plans
-  `claude/x310-run-3-ckpt`; keep it. Then run `read` at that commit over its eight `look-2-*/ad-2` directories and the twelve of stage 1. Never mix them with round 1's.
+- **Round 2 of `TMLE`** ([declaration](round-2/declaration.md)) runs at `5c34d8f9` on `claude/x310-run-3`, which nobody pushes to. It is read in full
+  ([reading](readings/round-2.md)): two folds are a K defect, five folds pass. Rows on plans `claude/x310-run-3-ckpt`; keep it. To read again: `read` at that commit over its eight
+  `look-2-*/ad-2` directories and the twelve of stage 1, about 9 minutes. Never mix them with round 1's.
 - `claude/x310-run-1` and its checkpoint branch hold the first launch, which stopped unread. Nothing in them is used.
 - Stage 1 is read: [readings/stage-1.md](readings/stage-1.md). Its rows are on plans `claude/x310-run-2-ckpt`; keep that branch
   until the study registers.
@@ -93,3 +93,4 @@ One dated entry per step, newest last.
 - 2026-12-25: the page reports round 2 of `TMLE` from [its stage 1](readings/round-2-stage-1.md), and the refusal's message now says that two folds covered less often. The packaging command
   takes `--round`, and writes `tests/canonical/two_fold/round-1` and `round-2`. After the second look of `tmle:ad`: pack round 2, run `page --round 2`, and update the
   three bullets under the round 2 tables of `cv-tmle.md` by hand (coverage loss, five-fold excess with its bound, SE ratios). 16 tests of the committed packages fail until both rounds are packed.
+- 2026-12-25: round 2 read in full.

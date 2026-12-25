@@ -3,7 +3,7 @@ order: 294
 title: [Audit two-fold single-split coverage](scope.md)
 status: five folds pass for `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`, two folds do not; `BlipProjection` second look and the last repeated fits to run
 owner: thread "Build two-fold coverage study (X310)"
-next: eight cloud runners draw the second look of `TMLE` round 2 (`rows/X310/runner-brief-9.md`); Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.md`) and the laptop the repeated fits (`rows/X310/runner-brief-7.md`, `queue/85.md`); then the row thread reads all three and the registration thread packs the study and opens the library PR.
+next: Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.md`) and the laptop finishes the repeated fits (`rows/X310/runner-brief-7.md`, `queue/85.md`); then the row thread reads both and the registration thread packs the study and opens the library PR.
 ---
 
 ## Log
@@ -29,3 +29,4 @@ next: eight cloud runners draw the second look of `TMLE` round 2 (`rows/X310/run
 - 2026-12-24: Eric: the G66 rows keep support at more folds than their studies measured, in spite of the fold reversal in `blip:cs` ([plan](plan.md), section 5.2, amended). The review's other findings are answered ([registration plan](registration-plan.md), section 9). `TMLE` gets a second declared round at its present standard error.
 - 2026-12-24: `TMLE` runs again at its present standard error, on new seeds ([round 2](round-2/declaration.md), reviewed twice): the refit of the first draws moved a gate, and five folds with adaptive learners were never read at that standard error.
 - 2026-12-25: round 2, stage 1 read ([reading](readings/round-2-stage-1.md)): all controls hold, five folds pass every gate in both cells, two folds under-cover against ten with adaptive learners. The declared second look of `tmle:ad` remains ([brief 9](runner-brief-9.md)).
+- 2026-12-25: round 2 of `TMLE` read in full ([reading](readings/round-2.md)): two folds a K defect, five folds pass every gate, all controls hold.
