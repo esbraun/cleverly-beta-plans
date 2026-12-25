@@ -225,6 +225,7 @@ The old-rule controls cover `.87792` and `.87604`, against `.947625` and `.94675
 I did not fetch or read either parquet file, run a test or study, import the library or its numerical dependencies, or modify the workspace. Consequently, I could not independently reconstruct draw-level flags, bootstrap SE-ratio intervals, the exact plug-in one-sided minimum, or realized fit behavior from execution. I could verify the summary tables, numerical identities, gate logic and source-level routing.
 
 I read only `plan.md` rev 7 and `scope.md` in the specified planning directory.
+
 _Second pass, 2026-12-25 (UTC). Row X326, Part B, cleverly-tmle 9abbff7f..21e357e4. The text below is unedited._
 
 **Verdict — Request changes.** The new width cap can be bypassed, and the study's published scope verdicts no longer agree with the registry.
