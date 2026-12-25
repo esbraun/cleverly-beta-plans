@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: Recovery verifier implementation and operator review complete. No launch, G51, adaptive work or registration. G17 excludes 3160503.
+- State: Require clean receipts before each step. Preserve any adverse confidence or width evidence. No adaptive work or registration. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 8f693ae556ce. Plans review pins in row.md.
 - Open PRs: none for the library.
-- Running jobs: none. First census stopped on the ID 44 archive check. Worker and disk gone.
+- Running jobs: none. Census b assigned subject to preflight. Scratch: x316-width-census-b and VM ~/x316-width under width-census-draft.md.
 - Scratch: operator checkout and private diagnostics retained for recovery. Census ffb443b058e9 and smoke 6719a962452d immutable.
 - Open decisions: proposed G51 finite-size interpretation under review, no G51 runs. Historical G14 scope decision only on measured conflict.
 
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Review the revised declaration and executable brief before any GCP continuation. Preserve all original blocks including ID 44.
+- Next step: Use this handoff merge as the operator pin. Require current USD 50 preview, VM guards, 45 tests and full validation of the two inherited trees before fitting missing IDs.
