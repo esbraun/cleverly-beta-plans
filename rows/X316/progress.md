@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: Recovery verifier implementation and operator review complete. No launch, G51, adaptive work or registration. G17 excludes 3160503.
+- State: Waiting for G14 capacity and CI. Independent G51 decision concerns finite-size claims only. Keep all unproved estimated levels held. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 8f693ae556ce. Plans review pins in row.md.
 - Open PRs: none for the library.
-- Running jobs: none. First census stopped on the ID 44 archive check. Worker and disk gone.
+- Running jobs: none. Census b assigned subject to preflight. Scratch: x316-width-census-b and VM ~/x316-width under width-census-draft.md.
 - Scratch: operator checkout and private diagnostics retained for recovery. Census ffb443b058e9 and smoke 6719a962452d immutable.
 - Open decisions: proposed G51 finite-size interpretation under review, no G51 runs. Historical G14 scope decision only on measured conflict.
 
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Review the revised declaration and executable brief before any GCP continuation. Preserve all original blocks including ID 44.
+- Next step: Use reviewed assignment 8e279133f6bf once preflight clears. Keep G51 held pending the finite-size decision and visit-five audit.
