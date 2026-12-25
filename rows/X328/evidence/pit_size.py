@@ -5,6 +5,9 @@ The fit and the reading are those of `survival-calibration-continuous`
 (tests/studies/survival_calibration_continuous.py), with P - 3 noise covariates that every
 nuisance also fits. LAW is one of its size laws. `<curve>_p` is the global test and
 `<curve>_local_p` the local one (default regressor), read from the same fit.
+BASIS=1 adds P - 3 bounded functions of the three covariates, cos(W omega + phase), in place of
+noise: the hazard models then hold P columns of three covariates, main terms included, so they
+stay correct. The treatment model reads the columns too, and the tests do not read that model.
 """
 
 import os
@@ -26,11 +29,18 @@ from tests.studies import survival_calibration_continuous as study
 
 OUT, SECONDS, JOBS, LAW = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
 N, P = int(sys.argv[5]), int(sys.argv[6])
+BASIS = os.environ.get("BASIS") == "1"
 
 
 def one(seed):
     frame = laws.draw(LAW, N, 328_100_000 + seed)
-    noise = np.random.default_rng([3283, seed, N, P]).normal(size=(N, P - 3))
+    rng = np.random.default_rng([3283, seed, N, P])
+    if BASIS:
+        omega = rng.normal(scale=12.0, size=(3, P - 3))
+        phase = rng.uniform(0.0, 2.0 * np.pi, size=P - 3)
+        noise = np.cos(frame[list(laws.COVARIATES)].to_numpy(float) @ omega + phase)
+    else:
+        noise = rng.normal(size=(N, P - 3))
     names = [f"X{i}" for i in range(P - 3)]
     frame = pd.concat([frame, pd.DataFrame(noise, columns=names)], axis=1)
     result = study.estimator(LAW, seed).fit(

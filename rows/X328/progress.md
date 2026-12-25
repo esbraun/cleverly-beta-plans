@@ -3,12 +3,12 @@
 ## Current state
 
 - State: implementation. Caps, notes, tests and documentation are on the cleverly-tmle branch, pushed.
-- Plan: [plan.md](plan.md) rev 6 adds a cap on the columns a model builds, because X326 Part B added that axis. The change waits for its repeat review.
+- Plan: [plan.md](plan.md) rev 7, after the repeat review of the column cap.
 - Branches: `claude/project-thread-pq4e4o` in cleverly-tmle, from main `467d1647`.
 - Open PRs: none. The cleverly-tmle PR opens when it is ready to merge.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: repeat review of plan rev 6, then the implementation review and the independent review of the pushed commit.
+- Next step: repeat review of the fixes, the independent review, then the pull request ([pr-body.md](pr-body.md)).
 
 ## Log
 
@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-25: plan rev 4 after the independent review; new fits up to 100,000 rows, weak overlap included.
 - 2026-12-25: repeat review accepted; plan rev 5. The plan phase is done.
 - 2026-12-25: X326 Part B is in main. Code written against it; plan rev 6 caps the columns too, with new fits at the column cap ([drift-columns.csv](evidence/drift-columns.csv)): no stop fires.
+- 2026-12-25: both reviews in and answered: plan rev 7, cleverly-tmle `8978dd6f`.

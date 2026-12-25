@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [Decide whether registry rows need a cap on covariates squared over n](scope.md)
-status: waiting for independent review of cleverly-tmle commit `d17551ff` (merge base `467d1647`)
+status: waiting for independent review of cleverly-tmle commit `8978dd6f` (merge base `467d1647`)
 owner: thread "Build covariates squared cap [X328]"
 next: fix the findings of the implementation review, the independent review and the repeat review of [plan.md](plan.md) rev 6
 ---
@@ -21,3 +21,5 @@ next: fix the findings of the implementation review, the independent review and 
 - 2026-12-25: claimed for the implementation phase; X326 Part B has merged.
 - 2026-12-25: plan rev 6: the rows also cap the square of a model's columns over n, the axis that X326 Part B added. New fits at that cap up to 100,000 rows fire no stop. Awaits its repeat review.
 - 2026-12-25: finished change pushed as `d17551ff`. Its implementation review and its independent review start together.
+- 2026-12-25: [repeat plan review](plan-review.md) of rev 6: 0 blockers, 2 majors, 4 minors, all adopted in plan rev 7. No cap moved. [X344](../X344/scope.md) opened for a column count of hazard and dose models.
+- 2026-12-25: [implementation review](implementation-review.md): 0 blockers, 2 majors, 6 minors, all fixed in `8978dd6f`. Major first found in the finished change: `fitted_columns` counted the intermediate variable in models that never read it. The other: three row sentences still covered any other learner.
