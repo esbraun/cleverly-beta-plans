@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Separate historical and current verification approved for implementation on `codex/x316-risks` @ 4332c5dfc772.
+status: Historical verifier reviewed and awaiting continuation design review on `codex/x316-risks` @ 8f693ae556ce.
 owner: Codex X316
-next: Implement the versioned verifier without changing the pinned capture routine. Independent implementation and recovery design reviews before any continuation.
+next: Review the revised declaration and executable brief before any GCP continuation. Preserve all original blocks including ID 44.
 ---
 
 ## Log
@@ -31,3 +31,4 @@ next: Implement the versioned verifier without changing the pinned capture routi
 - 2026-12-24: Launched census a via the reviewed launcher from 2d8aef39508e. USD 18.40 left in the capped preview. Main eccc61e254d green. X329 order merged #2648. No new study or label permission. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Preserved 79 base captures and six headers at ffb443b058e9. ID 44 historical rejection differs from current with identical estimate and SE. Diagnosis c3c5414b0938 and response 106f421c35c6. Worker and disk removed, no head or reduction. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Confidence plan repeat ac358c5f1489 passed at 99e32db353da. Retain ffb443b058e9 and 6719a962452d, no repeat of captured IDs. Both repos checked, #2648 order holds. Library `codex/x316-risks` @ 4332c5dfc772.
+- 2026-12-24: Verifier repeat aad5a48bf6ca and operations repeat b1be5da50af3 clean after corrections to canonical bytes, worker admission and receipt handling. Brief 3c06584cf897 requires 45 fixture checks before continuing. Pinned owners unchanged. Library `codex/x316-risks` @ 8f693ae556ce.
