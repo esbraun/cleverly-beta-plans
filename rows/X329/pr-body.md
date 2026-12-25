@@ -21,7 +21,7 @@ Row: X329
 - **Studies.** None reruns. `ovb-limit-default-level` stands: every draw with a relabelled estimate was refitted (489 of S5, 27 of S4), the share in scope rises (0.970 to 0.993 at S5 z = 1), in-scope coverage moves by at most 0.004, and no verdict turns. Its `recorded-before.md` row and page note say so. No artifact changed.
 - Targeted tests pass. The full suite is left to CI.
 
-**Edits to shared tests.** Two stubs in `test_arm_leverage_compositions.py` take the new argument and keep their mutations. No threshold, floor or allow-list moved.
+**Edits to shared tests.** Two stubs in `test_arm_leverage_compositions.py` take the new argument and keep their mutations. In `test_design_width_longitudinal.py`, the list of steps that write a support record names the new shared helper `_with_condition` in place of `with_cluster_condition`, which now calls it; a new test checks that the helper writes beneath the width. In `test_omitted_variable_refusals.py`, the list of public fields of `SensitivityBounds` gains the new optional `rule_conditions`, so its count of optional fields is 17; the required ones are unchanged. No threshold or floor moved.
 
 ## Docs
 
