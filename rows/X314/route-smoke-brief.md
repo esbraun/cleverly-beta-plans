@@ -26,7 +26,8 @@ credentials or personal information in Git, CI or messages.
 
 ## Placement and first checkpoint
 
-The operator requires Google Spot for every study, including smoke.
+The operator requires Google Spot for every study, including smoke,
+as in [X314 placement](extension-brief.md#placement-and-limits).
 Other compute and local queues are excluded. Allow the actual wait for
 an operator and a shared slot, then 75 minutes to a confirmed final push
 and cleanup. This includes 60 minutes for boot, locked environments,
@@ -48,31 +49,33 @@ reservation or launch a second copy.
 
 Use private PowerShell on a configured machine with Git, Google CLI, Python
 3.11+ with Pacific tzdata and an available CPython 3.13.18 for offline
-integrity checks. Use a clean current plans main worktree of the one lean
-clone. Start each session by restoring the same private variables, paths,
+integrity checks. Start in a plans worktree of the one lean clone.
+Use a new detached launcher worktree. Never switch, pull or edit any
+existing worktree. Start each session by restoring the same private variables, paths,
 receipts and ledger. Stop at any error or denied permission. Never bypass
 a guard. Read the fresh row at every step and immediately before each
 launch, including replacement. On hold, back up already running work only.
 
 ```powershell
 $ErrorActionPreference = "Stop"
-$main = (Get-Location).Path
+$plans = (Get-Location).Path
 $brief = $env:X314_BRIEF
 $reader = "b5444a071bd6ba960feccdd7393b495a6b7c38d2"
 $branch = "codex/x314-route-smoke-ckpt"
-$base = Split-Path $main
+$base = Split-Path $plans
+$main = Join-Path $base codex-x314-route-launcher
 $ck = Join-Path $base codex-x314-route-smoke-ckpt
 $ro = Join-Path $base codex-x314-route-reader
 $transfer = Join-Path $base codex-x314-route-transfer
 $py = uv python find 3.13.18
 if ($LASTEXITCODE -or $brief -cnotmatch '^[0-9a-f]{40}$') { throw "Check assignment" }
 function Confirm-X314Row {
-    git -C $main fetch origin main:refs/remotes/origin/main
+    git -C $plans fetch origin main:refs/remotes/origin/main
     if ($LASTEXITCODE) { throw "Fetch failed" }
-    $row = git -C $main show origin/main:rows/X314/row.md
+    $row = git -C $plans show origin/main:rows/X314/row.md
     if ($LASTEXITCODE -or !$row -or $row[0] -ne "---" -or ($row -match '^\s*hold\s*:')) { throw "Missing or held row" }
     $row
-    git -C $main merge-base --is-ancestor $brief origin/main
+    git -C $plans merge-base --is-ancestor $brief origin/main
     if ($LASTEXITCODE) { throw "Unmerged brief" }
 }
 Confirm-X314Row
@@ -86,6 +89,12 @@ sparse checkout there. Never reset an unconfirmed push.
 
 ```powershell
 New-Item -ItemType Directory -Path $transfer | Out-Null
+git -C $plans worktree add --no-checkout --detach $main origin/main
+if ($LASTEXITCODE) { throw "Launcher worktree" }
+git -C $main sparse-checkout set --cone tools guide
+if ($LASTEXITCODE) { throw "Launcher scope" }
+git -C $main checkout --detach origin/main
+if ($LASTEXITCODE) { throw "Launcher checkout" }
 git -C $main worktree add --no-checkout --detach $ro $reader
 if ($LASTEXITCODE) { throw "Reader checkout" }
 git -C $main worktree add --no-checkout -b $branch $ck $brief
@@ -101,8 +110,9 @@ foreach ($tree in $ro,$ck) {
 
 ## One Spot VM, index 1 of 1
 
-Reserve two hours including setup, transfer and deletion, USD 0.26 at
-USD 0.13/h plus storage and transfer. Use the current launcher's preview.
+Reserve two hours including setup, transfer and deletion, USD 0.26 per
+attempt at USD 0.13/h, USD 0.52 for both reservations plus storage and
+transfer. Use the current launcher's preview.
 Check spend and reservations privately, including billing lag, the shared
 USD 50 Pacific month cap, the USD 40 stop and at most three concurrent
 VMs project-wide. Never raise limits, cross the month, clear locks, use
@@ -128,8 +138,10 @@ function Show-X314Inventory {
 Set-Location $main
 Show-X314Inventory
 Confirm-X314Row
-git pull --ff-only origin main
+git checkout --detach origin/main
 if ($LASTEXITCODE) { throw "Refresh launcher" }
+$launcher = git rev-parse HEAD
+if ($LASTEXITCODE) { throw "Launcher pin" }
 python tools/study_vm.py @wave
 if ($LASTEXITCODE) { throw "Preview blocked" }
 ```
@@ -142,6 +154,10 @@ readiness on normal boot delay. Keep GitHub write access off the VM.
 ```powershell
 Show-X314Inventory
 Confirm-X314Row
+$current = git rev-parse origin/main
+if ($LASTEXITCODE -or $launcher -ne $current) { throw "Repeat preview on current main" }
+$dirty = git status --porcelain
+if ($LASTEXITCODE -or $dirty) { throw "Inspect launcher" }
 python tools/study_vm.py @wave --launch
 if ($LASTEXITCODE) { throw "Inspect launch state" }
 ```
@@ -173,22 +189,109 @@ Any marker (even truncated), failure on stderr, failed collection or
 ambiguous process state blocks advancement and retry. Preserve the whole
 failed archive including markers privately, never remove a marker to
 stage a subset. Report for diagnosis. If either transfer fails, still
-attempt the other independent backup.
+attempt the other independent backup. Record the begin label before
+upload, both object exits, audit and snapshot exit separately. Keep
+native exit codes observable in these private PowerShell blocks.
 
 ```powershell
+$PSNativeCommandUseErrorActionPreference = $false
 $dir = (New-Item -ItemType Directory -Path (Join-Path $transfer ([guid]::NewGuid().ToString()))).FullName
 gcloud @flags compute scp --recurse --zone=$zone --tunnel-through-iap "${vm}:x314/private" $dir
 $logExit = $LASTEXITCODE
 ```
 
+Immediately verify each available object, including stopped or unknown
+attempts, marker-bearing archives, failed audits and failed log copies.
+Do this independently of staging. If the receipt is absent, use the
+private fallback below before reconciling the bucket.
+
 ```powershell
-if ($snapshot -cnotmatch '^[a-z0-9][a-z0-9T-]{1,79}$' -or $sha -cnotmatch '^[0-9a-f]{64}$') { throw "Bad receipt" }
-foreach ($ext in "tgz","sha256") {
-    gcloud @flags storage cp "$($c.artifacts)/$vm/$snapshot/$snapshot.$ext" $dir
-    if ($LASTEXITCODE) { throw "Download failed" }
+function Confirm-X314Object($folder,$ext) {
+    $file = Join-Path $folder "$snapshot.$ext"
+    if ($ext -eq 'tgz') {
+        if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $sha) { throw "Archive digest" }
+    } else {
+        $expected = [Text.Encoding]::ASCII.GetBytes("$sha  $snapshot.tgz`n")
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($file)) -cne [Convert]::ToBase64String($expected)) { throw "Sidecar bytes" }
+    }
 }
-if ($logExit) { throw "Preserve archive and recover logs" }
+if ($snapshot -cnotmatch '^[rdc]-(running|finished|stopped|unknown)-[0-9]{8}T[0-9]{15}$' -or $sha -cnotmatch '^[0-9a-f]{64}$') { throw "Recover exact snapshot" }
+$bad = @()
+foreach ($ext in "tgz","sha256") {
+    try {
+        gcloud @flags storage cp "$($c.artifacts)/$vm/$snapshot/$snapshot.$ext" $dir
+        if ($LASTEXITCODE) { throw "Download failed" }
+        Confirm-X314Object $dir $ext
+    } catch { $bad += $ext }
+}
+if ($bad.Count -or $logExit) { throw "Private recovery required" }
 ```
+
+### Private fallback for any interrupted or rejected attempt
+
+Keep every failed copy. On the original VM, after the snapshot writer
+has exited, identify the exact begin label against receipts and the
+directory list. Record the printed inventory digest as $inventory and
+the label as $snapshot. This includes partial files, the copied tree
+and all markers. Compare with the original inventory if emitted. Keep
+all values private. Preserve also the private logs by repeating the
+independent SCP block in a new directory if needed.
+
+```bash
+source "$HOME/route.env"
+ls -la "$BASE/snapshots"
+cat "$LOG/receipts"
+read -r snap
+[[ $snap =~ ^[rdc]-(running|finished|stopped|unknown)-[0-9]{8}T[0-9]{15}$ ]]
+cd "$BASE/snapshots/$snap"
+tree_digest "$PWD"
+for file in "$snap.tgz" "$snap.sha256"; do
+  if [[ -f $file ]]; then sha256sum "$file"; fi
+done
+```
+
+```powershell
+if ($snapshot -cnotmatch '^[rdc]-(running|finished|stopped|unknown)-[0-9]{8}T[0-9]{15}$' -or $inventory -cnotmatch '^[0-9a-f]{64}$') { throw "Unverified label or inventory" }
+$rescue = (New-Item -ItemType Directory -Path (Join-Path $transfer ([guid]::NewGuid().ToString()))).FullName
+gcloud @flags compute scp --recurse --zone=$zone --tunnel-through-iap "${vm}:x314/snapshots/$snapshot" $rescue
+if ($LASTEXITCODE) { throw "Keep incomplete copies and report gap" }
+$saved = Join-Path $rescue $snapshot
+$digest = @'
+import hashlib, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+def inventory(folder):
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError("invalid directory")
+    for item in folder.iterdir():
+        if item.is_symlink():
+            raise ValueError("unexpected link")
+        if item.is_dir():
+            yield from inventory(item)
+        elif item.is_file():
+            yield item.relative_to(root).as_posix(), hashlib.sha256(item.read_bytes()).hexdigest()
+        else:
+            raise ValueError("unexpected entry")
+print(hashlib.sha256(b"".join(k.encode()+b"\0"+h.encode()+b"\n"
+                              for k,h in sorted(inventory(root)))).hexdigest())
+'@
+$actual = $digest | & $py -I -B - $saved
+if ($LASTEXITCODE -or $actual -cne $inventory) { throw "Backup mismatch" }
+```
+
+For a complete pair use $sha from the original VM archive digest,
+check against any prior receipt, then run `Confirm-X314Object $saved tgz`
+and `Confirm-X314Object $saved sha256`. Compare every existing bucket
+object to its VM counterpart using the same download checks. Reconcile
+even a lone object before deletion. Preserve partial files under the
+inventory digest even if they cannot form a pair. A missing receipt,
+upload or audit error, mismatch or failure signal blocks staging and
+resume. If private recovery cannot establish the original bytes,
+record the gap and escalate immediately, including any impending VM
+expiry. Never substitute a newer snapshot or claim verified deletion
+readiness for missing evidence.
+
+### Clean snapshots only
 
 After clean VM audit and private review for failure and sensitive content,
 run the following on the operator. This reads only the pinned stdlib
@@ -261,6 +364,10 @@ if new:
 check(set(git("diff","--cached","--name-only").decode().splitlines()) == new)
 for k in files:
     check(git("show",":"+k) == files[k])
+items = sorted((k.removeprefix(base+"/"), hashlib.sha256(raw).hexdigest())
+               for k,raw in files.items())
+print("restore", hashlib.sha256(b"".join(k.encode()+b"\0"+h.encode()+b"\n"
+                                       for k,h in items)).hexdigest())
 print({r:len(v) for r,v in rows.items()}, len(files), len(new))
 '@
 $verify | & $py -I -B - $dir $snapshot $sha $ro $reader $ck $branch $role $state
@@ -313,8 +420,8 @@ pairs in creation order using the download and audit steps above, with
 their original receipts and stderr. Never mistake a failed attempt for
 unstarted work. Missing logs, unverifiable receipts, partial uploads,
 unknown termination, altered bytes or any failure indication require
-row diagnosis before resume. On transfer-only failure retake a fresh
-snapshot on the same VM after inspection. Never restart to fix transport.
+row diagnosis before resume. Use the private fallback on the original
+snapshot before any fresh observation. Never restart to fix transport.
 
 Only after confirmed Spot preemption with reconciled clean evidence,
 or confirmed no capacity before creation, may the operator use
@@ -325,17 +432,37 @@ building $wave. No second replacement. After fresh VM setup restore
 the latest verified cumulative tree only. Recheck the remote SHA, then
 rerun the verifier with the original receipt and same archive in a fresh
 scratch directory (copy just the two downloaded files) against the
-confirmed checkpoint HEAD. Require zero additions. With $dir pointing
-to that reverified directory and $vm now the replacement, require empty
-OUT before copying.
+confirmed checkpoint HEAD. Require zero additions and the original
+restore digest. This digest covers sorted relative file paths and their
+SHA-256 values including every manifest. With $dir pointing to that
+reverified directory and $vm now the replacement, first run in the
+replacement's Bash shell. A failed listing must abort.
+
+```bash
+source "$HOME/route.env"
+[[ -d "$OUT" && ! -L "$OUT" ]]
+listing=$(ls -A -- "$OUT") || exit 1
+[[ -z $listing ]] || exit 1
+```
+
+Only after success transfer from PowerShell.
 
 ```powershell
-gcloud @flags compute ssh $vm --zone=$zone --tunnel-through-iap --command='source ~/route.env && test -d ~/x314/out && test -z "$(ls -A ~/x314/out)"'
-if ($LASTEXITCODE) { throw "Unsafe destination" }
 gcloud @flags compute scp --recurse --zone=$zone --tunnel-through-iap (Join-Path $dir verified/smoke) "${vm}:x314/out/"
 if ($LASTEXITCODE) { throw "Restore transfer" }
-gcloud @flags compute ssh $vm --zone=$zone --tunnel-through-iap --command='source ~/route.env && audit_tree "$OUT"'
-if ($LASTEXITCODE) { throw "Restore audit" }
+gcloud @flags compute ssh $vm --zone=$zone --tunnel-through-iap
+```
+
+In Bash, supply the operator verifier's exact restore digest on stdin
+at the read prompt. Stop before collect if either check fails.
+
+```bash
+source "$HOME/route.env"
+read -r expected
+[[ $expected =~ ^[0-9a-f]{64}$ ]] || exit 1
+actual=$(tree_digest "$OUT") || exit 1
+[[ $actual == "$expected" ]] || exit 1
+audit_tree "$OUT"
 ```
 
 Require identical counts, clean prior receipts and matching settings.
@@ -371,10 +498,10 @@ labels, interruptions and deletion status. Provide the separate report
 and retained failure evidence privately for independent review. A complete
 join gives no clearance. Stop here regardless of outcome.
 
-Scratch: operator siblings `codex-x314-route-reader`,
+Scratch: operator siblings `codex-x314-route-launcher`, `codex-x314-route-reader`,
 `codex-x314-route-smoke-ckpt`, `codex-x314-route-transfer`, plus VM
 scratch in the companion brief. After verified push and private review
-handoff check both worktrees clean including ignored files, confirm no
-unpublished work, remove the two owned worktrees with git worktree remove
+handoff return to $plans, check all three owned worktrees clean including
+ignored files, confirm no unpublished work, remove those worktrees with git worktree remove
 and delete only verified owned transfer scratch. Keep required evidence
 in private custody. Report any denied cleanup without retry.

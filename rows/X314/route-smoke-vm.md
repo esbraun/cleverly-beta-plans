@@ -1,5 +1,7 @@
 # X314 smoke only on the assigned VM
 
+Rev 2, 2026-12-25
+
 PRIORITY: fix study
 
 Use with the [operator brief](route-smoke-brief.md) only after its clearance
@@ -47,6 +49,27 @@ live_row() {
     refs/heads/main:refs/remotes/origin/main
   git -C "$OPS" show refs/remotes/origin/main:rows/X314/row.md
 }
+tree_digest() {
+  "$PY" -I -B - "$1" <<'HASH'
+import hashlib, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+def inventory(folder):
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError("invalid directory")
+    for item in folder.iterdir():
+        if item.is_symlink():
+            raise ValueError("unexpected link")
+        if item.is_dir():
+            yield from inventory(item)
+        elif item.is_file():
+            yield item.relative_to(root).as_posix(), hashlib.sha256(item.read_bytes()).hexdigest()
+        else:
+            raise ValueError("unexpected entry")
+print(hashlib.sha256(b"".join(k.encode()+b"\0"+h.encode()+b"\n"
+                              for k,h in sorted(inventory(root)))).hexdigest())
+HASH
+}
 audit_tree() {
   "$PY" -I -B - "$1" <<'CHECK'
 import os, platform, sys
@@ -66,21 +89,32 @@ snapshot() (
   state=$2
   [[ $role =~ ^[RDC]$ && $state =~ ^(running|finished|stopped|unknown)$ ]]
   snap=${role,,}-$state-$(date -u +%Y%m%dT%H%M%S%N)
+  printf 'begin %s\n' "$snap" | tee -a "$LOG/receipts"
   mkdir "$BASE/snapshots/$snap"
   cd "$BASE/snapshots/$snap"
+  trap 'rc=$?; printf "snapshot %s exit %s\n" "$snap" "$rc" | tee -a "$LOG/receipts"; exit "$rc"' EXIT
   mkdir tree
   cp -a "$OUT/." tree/
   tar -C tree -czf "$snap.tgz" .
   sha256sum "$snap.tgz" > "$snap.sha256"
+  printf '%s %s\n' "$snap" "$(cut -d' ' -f1 "$snap.sha256")" | tee -a "$LOG/receipts"
+  printf 'inventory %s ' "$snap"
+  tree_digest "$PWD"
   bucket=$(curl -fsS -H 'Metadata-Flavor: Google' \
     http://metadata.google.internal/computeMetadata/v1/instance/attributes/study-artifacts)
   dest="${bucket:?}/$(hostname -s)/$snap"
+  upload=0
   for ext in tgz sha256; do
+    code=0
     gcloud storage cp "$snap.$ext" "$dest/" --if-generation-match=0 \
-      >> "$LOG/$snap.upload" 2>&1
+      >> "$LOG/$snap.upload" 2>&1 || code=$?
+    printf '%s %s exit %s\n' "$snap" "$ext" "$code" | tee -a "$LOG/receipts"
+    if (( code )); then upload=1; fi
   done
-  printf '%s %s\n' "$snap" "$(cut -d' ' -f1 "$snap.sha256")" | tee -a "$LOG/receipts"
-  audit_tree "$PWD/tree" 2>"$LOG/$snap.audit"
+  audit=0
+  audit_tree "$PWD/tree" 2>"$LOG/$snap.audit" || audit=$?
+  printf '%s audit exit %s\n' "$snap" "$audit" | tee -a "$LOG/receipts"
+  (( upload == 0 && audit == 0 ))
 )
 ENV
 set +C
@@ -227,8 +261,11 @@ Inspect privately with `ps -eo pid,ppid,args`, PID, arguments, logs,
 done marker and all operator receipts after any lost acknowledgement.
 Missing PID or missing failure marker alone authorizes nothing. A failed
 publication can leave only stderr. Preserve all attempts for diagnosis.
+If packaging, upload, audit or receipt logging fails, first recover the
+exact snapshot via the operator's private fallback, even if incomplete.
+Use the original immutable directory, never reconstruct its contents.
 For a confirmed transfer-only interruption, take another fresh snapshot
-by repeating the observation after reconciliation. Never repeat fits
+by repeating the observation only after reconciliation. Never repeat fits
 to recover an upload. Return unresolved issues to the row.
 
 ## Terminal report
