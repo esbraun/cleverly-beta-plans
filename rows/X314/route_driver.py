@@ -9,6 +9,7 @@ latest verified snapshot. Smoke and full have independent directories.
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import hashlib
+from importlib import import_module
 from importlib.metadata import version
 import json
 import multiprocessing
@@ -166,19 +167,38 @@ def publish(root, path, data):
         os.link(tmp.name, path)
 
 
-def capture_one(library, kind, i):
-    if "cleverly" not in sys.modules:
-        sys.path[:0] = [str(library / "src"), str(library)]
-    result = route_capture.capture(kind, i)
+def check_imports(library):
     for package, source in (("cleverly", library / "src"), ("tests", library)):
-        if package == "tests" and kind.startswith("ord_") and package not in sys.modules:
-            continue
         require(package in sys.modules, "missing import")
         for name, module in tuple(sys.modules.items()):
             if name == package or name.startswith(package + "."):
                 require(Path(module.__file__).resolve().is_relative_to(source / package),
                         "foreign import")
+
+
+def capture_one(library, kind, i):
+    if "cleverly" not in sys.modules:
+        # Import once before recording fit warnings. Import-time warnings
+        # must not be attributed to whichever key a worker receives first.
+        sys.path[:0] = [str(library / "src"), str(library)]
+        import_module("cleverly")
+        for name in STUDIES:
+            import_module(f"tests.studies.{name}")
+    check_imports(library)
+    result = route_capture.capture(kind, i)
+    check_imports(library)
     return result
+
+
+def check_smoke(smoke):
+    summary = route_compare.compare(smoke, draws=2)
+    require(summary["complete"], "incomplete smoke")
+    for route in summary["routes"].values():
+        for label in ("R_to_C", "D_to_C"):
+            require(not route["pairs"][label]["losses"]["union"]["count"],
+                    "new loss in smoke")
+    # Warnings, baseline differences and all other discrepancies still
+    # require independent resolution before authorizing the full phase.
 
 
 def collect(args):
@@ -188,7 +208,7 @@ def collect(args):
     require(not root.resolve().is_relative_to(library), "output inside source")
     if phase == "full":
         smoke = load_records(root, args.plans, "smoke", args.workers)
-        require(route_compare.compare(smoke, draws=2)["complete"], "incomplete smoke")
+        check_smoke(smoke)
     records = load_records(root, args.plans, phase, args.workers)
     folder = root / phase / role
     folder.mkdir(parents=True, exist_ok=True)
@@ -200,16 +220,22 @@ def collect(args):
     with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         tasks = {pool.submit(capture_one, library, *key): (name, key)
                  for name, key in jobs.items() if key not in done}
+        failed = []
         for future in as_completed(tasks):
+            if future.cancelled():
+                continue
             name, (kind, i) = tasks[future]
             try:
                 raw = envelope(meta, future.result(), kind, i)
                 publish(root, folder / name, raw)
             except Exception:
+                failed.append(f"{role} {kind} {i}")
                 for task in tasks:
                     task.cancel()
-                raise Invalid(f"collection interrupted {role} {kind} {i}") from None
+                # Drain running tasks and preserve all completed records.
+                continue
             print(role, kind, i, flush=True)
+        require(not failed, "collection interrupted " + ", ".join(failed))
     check_collect(library, role)
     require(len(read_role(folder, meta)) == len(jobs), "incomplete role")
 

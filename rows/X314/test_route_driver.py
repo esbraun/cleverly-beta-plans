@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 import route_driver as driver
-from test_route_compare import record
+from test_route_compare import panel, record
 
 
 class TestResume(unittest.TestCase):
@@ -61,6 +61,14 @@ class TestResume(unittest.TestCase):
         (self.role / "manifest.json").unlink()
         with self.assertRaises(driver.Invalid):
             self.load()
+
+    def test_smoke_loss_blocks_full(self):
+        smoke = panel()
+        driver.check_smoke(smoke)
+        target = next(iter(smoke["C"][0]["targets"].values()))
+        target["ci"] = None
+        with self.assertRaisesRegex(driver.Invalid, "new loss"):
+            driver.check_smoke(smoke)
 
 
 if __name__ == "__main__":
