@@ -54,14 +54,21 @@
   `tests/canonical/few_cluster_longitudinal_msm/`). Its run follows `property-l3-brief.md`,
   branches `claude/x54-l3-property-W0` to `-W13`.
 - **S-l2's property run is finished** (12-24): 1,379 keys, 2,053 CPU-h, no gaps or duplicates.
-  Deferral left four cells without a verdict or a standing red, all `ltmle_cross_fitted`,
-  `k3_l2_censored_end`, `stochastic_contrast`, 14 clusters; the resolution run decides them.
+  Deferral left four cells without a verdict or a standing red. The resolution run (branch
+  `claude/x54-l2-property-resolution`) decided them: `ltmle_cross_fitted`, `k3_l2_censored_end`,
+  `stochastic_contrast` is red at 14, so its floor is 15.
   The reds that set each floor read as plan 5.4 expects: coverage short at small counts, over-wide
   standard errors (clause 2) on the two-level competing designs at 9 to 19, and the six
   three-level, three-node designs short of 0.90 up to 39. No defect found.
-- **Recheck**: `diag/l23-check/refit_sample.py` refits 12 random keys of a finished run and judges
-  them with separately written code. It runs from a checkout at the study's commit.
-- Next, per study: resolution run, combine (`few_cluster_longitudinal_record --resolution`), recheck,
+- **S-l2's record** is on cleverly-tmle `claude/x54-l2-record` (one commit on `e5c227d3`, about 495 MB):
+  448 floors, 128 kept and 320 raised, 81 at 40; 31,466 cells not decided; no shipped entry moves.
+  `test_a_committed_record_is_its_moments[s-l2]` passes on it.
+- **Recheck of S-l2 passes** (`diag/l23-check/`): 12 random keys refitted on another machine and judged
+  with separate code (1,101 readings): no decision and no lost count differs, and every statistic agrees to
+  2e-14 relative. One of the 12 fits nothing, because all its gated cells are deferred.
+- **S-l3**: 12 of 14 assignments done; W12 and W13 are running. A first read shows the reds that plan 5.9
+  expected. Its recheck uses `--fitted`.
+- Next, for S-l3: resolution run, combine (`few_cluster_longitudinal_record --resolution`), recheck,
   registration (plan section 7, 8 step 9), independent review, PR. No key was listed below target, so no rerun.
   Each study's runs, resolution and record use its own declared commit.
 - **Registration of S-l2** is its own phase: `register-l2-brief.md`, branch `claude/x54-l2-register`.

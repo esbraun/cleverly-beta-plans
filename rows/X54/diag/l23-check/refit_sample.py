@@ -1,9 +1,11 @@
 """Refit a random sample of a finished S-l2 or S-l3 property run's keys and judge them again.
 
-    PYTHONPATH=src:. python refit_sample.py {s-l2,s-l3} RUN GATES --output DIR [--keys 12] [--jobs 4]
+    PYTHONPATH=src:. python refit_sample.py {s-l2,s-l3} RUN GATES --output DIR [--keys 12] [--jobs 4] [--fitted]
 
 Run it from a cleverly-tmle checkout at the study's declared commit, on a machine that ran none of
-the keys. The sample is drawn from the sorted key names with the seed below. The fits come from the
+the keys. The sample is drawn from the sorted names of the declared keys with the seed below; with
+`--fitted` only from keys that have a configuration to run (603 of S-l3's 1,231 have none). A sampled key the
+run has not finished is reported and left out, so a second call completes the check. The fits come from the
 study's `key_rows`; everything after them is computed here from the per-draw rows, without the
 study's moments or decision code: each statistic from the draws themselves, lost draws by appending
 the unfavourable points, and the ratios' standard errors from per-draw influence values. The gates,
@@ -188,16 +190,30 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--keys", type=int, default=12)
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--fitted", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    names = sorted(p.parent.name for p in args.run.glob("*/done"))
+    from tests.studies import few_cluster_longitudinal_designs as designs
+    from tests.studies import few_cluster_longitudinal_looks as looks
+
+    spec, table = specs()[args.study], pd.read_csv(args.gates)
+    gates = looks.gates_of(table, spec)
+    names = sorted(
+        designs.key_label(key) for key in looks.property_keys(spec, table)
+        if not args.fitted or any(looks.holding(looks.stems_by_fit(key, spec, gates), gates)))
     sample = np.random.default_rng(SEED).choice(names, size=args.keys, replace=False)
     print("sample of", len(names), "keys:", *sample, sep="\n  ", flush=True)
+    late = [k for k in sample if not (args.run / k / "done").exists()]
+    print("not finished in the run:", *(late or ["none"]), flush=True)
+    sample = [k for k in sample if k not in late]
     tasks = [(args.study, args.run, args.gates, str(k), args.output) for k in sample]
     with ProcessPoolExecutor(args.jobs) as pool:
         for label in pool.map(one, tasks):
             print("done", label, flush=True)
-    cells = pd.concat([pd.read_csv(args.output / f"{k}.csv").assign(key=k) for k in sample])
+    # A key whose every gated cell is deferred fits nothing and reads no cell.
+    read = [k for k in sample if (args.output / f"{k}.csv").stat().st_size > 1]
+    print("fitted nothing in the run:", *(sorted(set(sample) - set(read)) or ["none"]))
+    cells = pd.concat([pd.read_csv(args.output / f"{k}.csv").assign(key=k) for k in read])
     cells.to_csv(args.output / "cells.csv", index=False)
     print(len(cells), "readings;", (cells["lost"] != cells["lost_stored"]).sum(), "lost counts differ")
     print((cells["decision"] != cells["decision_stored"]).sum(), "decisions differ")
