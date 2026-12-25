@@ -1,0 +1,594 @@
+{
+ "A-small-ordered": {
+  "pairs": 3,
+  "equal": true,
+  "other": {
+   "measure": "wall",
+   "median": 0.994,
+   "range": [
+    0.5537,
+    1.4
+   ],
+   "limit": 1.1,
+   "pass": true,
+   "baseline": [
+    0.85,
+    0.46,
+    0.45
+   ],
+   "candidate": [
+    0.47,
+    0.64,
+    0.45
+   ]
+  },
+  "pass": true
+ },
+ "A-small-lasso": {
+  "pairs": 3,
+  "equal": true,
+  "other": {
+   "measure": "wall",
+   "median": 0.8882,
+   "range": [
+    0.586,
+    1.6072
+   ],
+   "limit": 1.1,
+   "pass": true,
+   "baseline": [
+    3.99,
+    7.5,
+    3.96
+   ],
+   "candidate": [
+    3.55,
+    4.4,
+    6.36
+   ]
+  },
+  "pass": true
+ },
+ "B-small": {
+  "pairs": 3,
+  "equal": true,
+  "other": {
+   "measure": "wall",
+   "median": 0.755,
+   "range": [
+    0.488,
+    0.767
+   ],
+   "limit": 1.1,
+   "pass": true,
+   "baseline": [
+    2.89,
+    4.86,
+    2.82
+   ],
+   "candidate": [
+    2.18,
+    2.37,
+    2.16
+   ]
+  },
+  "pass": true
+ },
+ "A-greedy": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "rss_above_mb",
+   "median": 0.571,
+   "range": [
+    0.5579,
+    0.5725
+   ],
+   "limit": 1.05,
+   "pass": true,
+   "baseline": [
+    39.55,
+    38.41,
+    38.86
+   ],
+   "candidate": [
+    22.06,
+    21.93,
+    22.25
+   ]
+  },
+  "other": {
+   "measure": "wall",
+   "median": 1.0893,
+   "range": [
+    0.8375,
+    1.0904
+   ],
+   "limit": 1.05,
+   "pass": false,
+   "baseline": [
+    43.69,
+    47.14,
+    65.17
+   ],
+   "candidate": [
+    47.64,
+    51.35,
+    54.58
+   ]
+  },
+  "pass": false
+ },
+ "A-lasso": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "rss_above_mb",
+   "median": 0.1116,
+   "range": [
+    0.108,
+    0.1122
+   ],
+   "limit": 0.3,
+   "pass": true,
+   "baseline": [
+    2103.55,
+    2200.64,
+    2096.7
+   ],
+   "candidate": [
+    234.7,
+    237.7,
+    235.27
+   ]
+  },
+  "other": {
+   "measure": "wall",
+   "median": 0.9733,
+   "range": [
+    0.9127,
+    0.9784
+   ],
+   "limit": 1.1,
+   "pass": true,
+   "baseline": [
+    156.54,
+    141.62,
+    120.2
+   ],
+   "candidate": [
+    142.87,
+    138.56,
+    117.0
+   ]
+  },
+  "pass": true
+ },
+ "A-ordered": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "rss_above_mb",
+   "median": 0.3859,
+   "range": [
+    0.3556,
+    0.3979
+   ],
+   "limit": 0.6,
+   "pass": true,
+   "baseline": [
+    714.45,
+    692.88,
+    692.09
+   ],
+   "candidate": [
+    275.71,
+    275.67,
+    246.09
+   ]
+  },
+  "other": {
+   "measure": "wall",
+   "median": 0.9545,
+   "range": [
+    0.8993,
+    0.9675
+   ],
+   "limit": 1.05,
+   "pass": true,
+   "baseline": [
+    157.65,
+    174.99,
+    159.34
+   ],
+   "candidate": [
+    141.77,
+    167.02,
+    154.16
+   ]
+  },
+  "pass": true
+ },
+ "A-ordered-300k": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "rss_above_mb",
+   "median": 0.4025,
+   "range": [
+    0.3996,
+    0.4226
+   ],
+   "limit": 0.65,
+   "pass": true,
+   "baseline": [
+    1092.4,
+    1094.0,
+    1081.02
+   ],
+   "candidate": [
+    436.5,
+    462.27,
+    435.09
+   ]
+  },
+  "other": {
+   "measure": "wall",
+   "median": 0.9643,
+   "range": [
+    0.927,
+    1.0153
+   ],
+   "limit": 1.05,
+   "pass": true,
+   "baseline": [
+    211.36,
+    209.73,
+    217.56
+   ],
+   "candidate": [
+    203.82,
+    212.94,
+    201.69
+   ]
+  },
+  "pass": true
+ },
+ "A-oat": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "rss_above_mb",
+   "median": 0.3275,
+   "range": [
+    0.3155,
+    0.3304
+   ],
+   "limit": 0.9,
+   "pass": true,
+   "baseline": [
+    338.81,
+    341.18,
+    341.35
+   ],
+   "candidate": [
+    111.93,
+    111.73,
+    107.71
+   ]
+  },
+  "other": {
+   "measure": "wall",
+   "median": 0.997,
+   "range": [
+    0.9818,
+    1.0823
+   ],
+   "limit": 1.05,
+   "pass": true,
+   "baseline": [
+    24.16,
+    25.17,
+    23.06
+   ],
+   "candidate": [
+    26.15,
+    24.71,
+    22.99
+   ]
+  },
+  "pass": true
+ },
+ "B-uncensored": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "wall",
+   "median": 0.3268,
+   "range": [
+    0.3245,
+    0.3444
+   ],
+   "limit": 0.5,
+   "pass": true,
+   "baseline": [
+    224.82,
+    190.13,
+    202.48
+   ],
+   "candidate": [
+    73.48,
+    61.7,
+    69.74
+   ]
+  },
+  "other": {
+   "measure": "rss_peak_mb",
+   "median": 0.9726,
+   "range": [
+    0.9669,
+    0.9733
+   ],
+   "limit": 1.1,
+   "pass": true,
+   "baseline": [
+    360.18,
+    356.18,
+    355.74
+   ],
+   "candidate": [
+    348.24,
+    346.68,
+    345.98
+   ]
+  },
+  "pass": true
+ },
+ "B-overlap": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "wall",
+   "median": 0.4192,
+   "range": [
+    0.4131,
+    0.4317
+   ],
+   "limit": 0.55,
+   "pass": true,
+   "baseline": [
+    416.09,
+    420.58,
+    437.2
+   ],
+   "candidate": [
+    174.42,
+    173.75,
+    188.74
+   ]
+  },
+  "other": {
+   "measure": "rss_peak_mb",
+   "median": 0.9641,
+   "range": [
+    0.9587,
+    0.9664
+   ],
+   "limit": 1.1,
+   "pass": true,
+   "baseline": [
+    362.38,
+    363.73,
+    361.26
+   ],
+   "candidate": [
+    349.37,
+    348.72,
+    349.14
+   ]
+  },
+  "pass": true
+ },
+ "B-redundant": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "wall",
+   "median": 0.3701,
+   "range": [
+    0.3546,
+    0.3759
+   ],
+   "limit": 0.55,
+   "pass": true,
+   "baseline": [
+    434.81,
+    376.12,
+    357.64
+   ],
+   "candidate": [
+    154.2,
+    141.4,
+    132.37
+   ]
+  },
+  "other": {
+   "measure": "rss_peak_mb",
+   "median": 0.9654,
+   "range": [
+    0.9593,
+    0.9674
+   ],
+   "limit": 1.1,
+   "pass": true,
+   "baseline": [
+    360.77,
+    363.38,
+    359.55
+   ],
+   "candidate": [
+    348.29,
+    348.59,
+    347.84
+   ]
+  },
+  "pass": true
+ },
+ "B-large": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "wall",
+   "median": 0.3814,
+   "range": [
+    0.3721,
+    0.3929
+   ],
+   "limit": 0.6,
+   "pass": true,
+   "baseline": [
+    480.08,
+    481.54,
+    528.97
+   ],
+   "candidate": [
+    178.63,
+    183.64,
+    207.82
+   ]
+  },
+  "other": {
+   "measure": "rss_peak_mb",
+   "median": 0.908,
+   "range": [
+    0.9033,
+    0.914
+   ],
+   "limit": 1.1,
+   "pass": true,
+   "baseline": [
+    854.39,
+    848.73,
+    848.51
+   ],
+   "candidate": [
+    775.81,
+    766.67,
+    775.52
+   ]
+  },
+  "pass": true
+ },
+ "B-main": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "wall",
+   "median": 0.3662,
+   "range": [
+    0.3615,
+    0.409
+   ],
+   "limit": 0.5,
+   "pass": true,
+   "baseline": [
+    1358.52,
+    1242.18,
+    1358.59
+   ],
+   "candidate": [
+    497.49,
+    449.0,
+    555.64
+   ]
+  },
+  "other": {
+   "measure": "rss_peak_mb",
+   "median": 0.96,
+   "range": [
+    0.9409,
+    0.9625
+   ],
+   "limit": 1.1,
+   "pass": true,
+   "baseline": [
+    340.03,
+    338.28,
+    346.25
+   ],
+   "candidate": [
+    326.44,
+    325.61,
+    325.79
+   ]
+  },
+  "pass": true
+ },
+ "B-wide-fit": {
+  "pairs": 3,
+  "equal": true,
+  "primary": {
+   "measure": "wall",
+   "median": 0.6692,
+   "range": [
+    0.6527,
+    0.8811
+   ],
+   "limit": 0.9,
+   "pass": true,
+   "baseline": [
+    15.61,
+    18.26,
+    16.13
+   ],
+   "candidate": [
+    13.75,
+    11.92,
+    10.79
+   ]
+  },
+  "pass": true
+ },
+ "B-wide-trials": {
+  "5": {
+   "median": 0.082,
+   "limit": 0.25,
+   "range": [
+    0.0739,
+    0.0848
+   ],
+   "equal": true
+  },
+  "10": {
+   "median": 0.115,
+   "limit": 0.25,
+   "range": [
+    0.078,
+    0.1218
+   ],
+   "equal": true
+  },
+  "20": {
+   "median": 0.158,
+   "limit": 0.25,
+   "range": [
+    0.1539,
+    0.1802
+   ],
+   "equal": true
+  }
+ },
+ "traced MB, baseline, (20k,25) (40k,25) (20k,50) (40k,50)": [
+  42.0,
+  82.0,
+  70.3,
+  138.8
+ ],
+ "traced MB, candidate, (20k,25) (40k,25) (20k,50) (40k,50)": [
+  16.8,
+  36.2,
+  25.8,
+  50.8
+ ],
+ "failed runs": []
+}
