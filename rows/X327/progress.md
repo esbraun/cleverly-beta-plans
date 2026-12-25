@@ -27,3 +27,4 @@ One dated entry per step, newest last.
 - 2026-12-25: implementation phase claimed.
 - 2026-12-25: library, tests, study code and docs draft pushed; implementation review 1 (1 blocker, 4 majors) answered.
 - 2026-12-25: repeat review (1 blocker) and independent review (2 majors, both closed before) answered; [pilot](pilot.md) read, sizes stay. Next: design review, runner brief.
+- 2026-12-25: [design review](design-review.md) answered, main merged, [runner brief](runner-brief.md) written. The run of `snmm-few-rows` waits for a runner.
