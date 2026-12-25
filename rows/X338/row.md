@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: plan rev 5 in its repeat review
+status: plan rev 6 in its repeat review
 owner: thread "Revise working-model interval plan [X338]"
 next: the repeat plan review, from [progress.md](progress.md)
 ---
@@ -17,3 +17,4 @@ next: the repeat plan review, from [progress.md](progress.md)
 - 2026-12-25: [fourth review](plan-review-4.md): implement. The plan phase is done.
 - 2026-12-25: [X340](../X340/row.md) settled the rule: a coefficient is withheld by its own ratio, not by a share of clipped rows. The decision is in [progress.md](progress.md).
 - 2026-12-25: [plan](plan.md) rev 5: each coefficient is withheld by its own ratio. A blip's ratio also reads the retention before its visit.
+- 2026-12-25: [fifth review](plan-review-5.md): amend, 1 major. Rev 6 corrects the ratio of the coefficients that a visit's fit shows.
