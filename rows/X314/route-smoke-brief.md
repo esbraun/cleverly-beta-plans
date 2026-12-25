@@ -1,6 +1,6 @@
 # X314 nine-route smoke operator
 
-Rev 1, 2026-12-25
+Rev 2, 2026-12-25
 
 PRIORITY: fix study
 
@@ -23,6 +23,26 @@ Only commit and push the declared manifest and sanitized JSON envelopes
 to plans `codex/x314-route-smoke-ckpt`. Keep reports separate for review.
 No raw CLI output, logs, private paths, cloud identifiers, settings,
 credentials or personal information in Git, CI or messages.
+
+## Placement and first checkpoint
+
+The operator requires Google Spot for every study, including smoke.
+Other compute and local queues are excluded. Allow the actual wait for
+an operator and a shared slot, then 75 minutes to a confirmed final push
+and cleanup. This includes 60 minutes for boot, locked environments,
+snapshots, three role pushes, report and cleanup. No shard merge.
+[Review 4](independent-plan-review-4.md) reports 360 route calls in about
+five minutes on three cores (about 72 fits per minute). This is a proxy
+only. No Google rate exists yet for this exact reader. The remaining
+15 minutes for the three collections include worker startup, capture
+and polling. Reserve two hours after launch. Recheck at the first
+checkpoint using newly completed keys per elapsed collection minute
+and actual overhead so far. Record the measured rate by role for later
+planning. If running with no progress, or if projected time from launch
+exceeds 112.5 minutes (50% over estimate), report immediately for
+reassessment while continuing monitoring and backup. Escalate earlier
+if verification and deletion time would be at risk. Never extend the
+reservation or launch a second copy.
 
 ## Operator setup
 
