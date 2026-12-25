@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: waiting for independent review of cleverly-tmle `claude/project-thread-mf2t03` at `759b5935`, merge base `36006ebb`
+status: independent review closed, fixed in cleverly-tmle `claude/project-thread-mf2t03` at `dea6004e`; study phase open
 owner: thread "Build wide-bounds interval fix [X337]"
-next: the independent review and its check, then the size pilot, the study and the screen of registered studies
+next: the size pilot, the study and the screen of registered studies, then full CI and the merge
 ---
 
 ## Log
@@ -25,3 +25,4 @@ next: the independent review and its check, then the size pilot, the study and t
 - 2026-12-25: [repeat review](implementation-review-r2.md): 2 blockers, 1 major, all fixed. A fold-specific fit now withholds an arm that one fold cannot solve, and a mean that averages a stratum without events reads experimental.
 - 2026-12-25: [third round](implementation-review-r3.md): 1 blocker, fixed. A cost arm that is all zero had let the effect among the treated read supported.
 - 2026-12-25: Independent review of the change (`36006ebb...6d0e6ed6`) and its check landed ([check](independent-review-check.md)). No blocker. The check found one major: the likelihood check refuses good steps in survival C-TMLE; settle its slack before the merge and before the study is declared. No repeat is needed.
+- 2026-12-25: [independent review](independent-review.md) and its [check](independent-review-check.md): 0 blockers, 1 major. The hazard walk refused good steps in survival C-TMLE. Fixed at `dea6004e` with the checker's patch, as are 1, 2, 4, 5, 6, 8 and 9. Point 3 is older than the change and has its own row, X347. Point 7 is documented behavior. No repeat needed.
