@@ -17,3 +17,4 @@ next: check the independent review's findings and fix the confirmed ones ([early
 - 2026-12-25: repeat review: 1 blocker, 1 major, 4 minor, all adopted in rev 3. A rule, stratum or early horizon inside a common arm needs its own floor, so a group is now the set of rows behind one reported mean.
 - 2026-12-25: second repeat: 0 blockers, 3 major, 2 minor, all adopted in rev 4 (three missing groups; cells D and F).
 - 2026-12-25: third repeat: 0 blockers, 1 major, 2 minor, all adopted in rev 5. The major (weights of a stochastic policy on the backward walk) takes the review's own tested fix and a test, so the row's reviews stop here and the independent review reads the whole plan.
+- 2026-12-25: [independent challenge](independent-plan-review.md) of rev 5 and its [check](independent-plan-review-check.md): no blocker, 5 majors. Keep the plan, add the residual size to the floor, pilot a clip of the start only. No library code before the majors are closed.
