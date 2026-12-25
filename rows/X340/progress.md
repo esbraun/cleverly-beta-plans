@@ -4,10 +4,10 @@
 
 - State: [plan.md](plan.md) rev 10 is final ([last review](plan-review-8.md), [answers](plan-remediation-8.md)). Library change, tests, reference pages, study module, design test and pilot script are on the branch, which holds main up to 2026-12-25. No PR.
 - Branches: `claude/project-thread-qairtg` in cleverly-tmle, from main `467d1647`.
-- Open PRs: none in cleverly-tmle.
+- Open PRs: cleverly-tmle [1329](https://github.com/esbraun/cleverly-tmle/pull/1329), first CI run. Not to be merged before the study is registered.
 - Running jobs: the second pass of the census (`run4.sh`, 18 then 27 studies, 20 draws a cell). `evidence/census/results.py` applies the rule of the plan to its files and writes `results.md`, which holds the studies finished so far.
 - Open decisions: none.
-- Next step: the pilot in its own thread ([brief](brief-pilot.md)). Meanwhile the rest of the census, the study registration, the evidence pages and the implementation review. Then the declaration.
+- Next step: CI green on PR 1329, then the implementation review and the independent review of the finished change. Then the pilot in its own thread ([brief](brief-pilot.md), its commit is set again after the reviews), the declaration, the run and the registration.
 
 ## Log
 
@@ -25,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-25: [review 6](plan-review-6.md) of rev 7: no blocker, 1 major, 6 minors. Rev 8 answers them, and the missing tests are written.
 - 2026-12-25: [review 7](plan-review-7.md) and the [design review](design-review.md). Rev 9: a stop rule read on 1,000 draws, larger C and E cells, new pilot rules.
 - 2026-12-25: [review 8](plan-review-8.md), rev 10 and the pilot's brief. Main merged into the branch: its new rule for working-model coefficients reads the 5% line, and the branch gives it that line.
+- 2026-12-25: ten evidence pages got a Recorded before note with a ledger row. PR 1329 opened. The pilot waits for both reviews of the change, as section 8 of the plan says.
