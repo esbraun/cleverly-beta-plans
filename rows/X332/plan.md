@@ -4,7 +4,7 @@ Rev 1, 2026-12-25
 
 Code is cited at cleverly-tmle `102bf605` (main, with X329). `nuisance` is `src/cleverly/estimators/_nuisance.py`, `influence` is `src/cleverly/inference/influence.py`, `learned` is `src/cleverly/interventions/learned.py`.
 
-**In short.** The learned rule's value is the average, over validation folds, of the value of the rule learned on the other folds. Its standard error treats the folds as independent. They are not: fold u's rows help choose the rule that is scored on fold v, and the reverse. When effects are clear this does not matter. When they are small or zero, the rule depends on which rows it saw, and the variance is about 50% too small: a `supported` 95% interval covers .89, and .84 for a contrast.
+**In short.** The learned rule's value is the average, over validation folds, of the value of the rule learned on the other folds. Its standard error treats the folds as independent. They are not: fold u's rows help choose the rule that is scored on fold v, and the reverse. When effects are clear this does not matter. When they are small or zero, the rule depends on which rows it saw, and the reported variance is about a third too small: a `supported` 95% interval covers .89, and .84 for a contrast.
 The missing covariance can be estimated without knowing the learner or the law: fit the rule once more without each pair of folds, and see how much each fold's result moves. Adding it (never subtracting) gives coverage of .94, and .93 for contrasts, and leaves the interval 2% longer where rules are settled.
 So a repair is possible, which the scope file prefers to a label. The point estimate stays.
 **The label is section 2b, alone.** It follows the standard that the owner is asked about in [X331](../X331/plan.md).
