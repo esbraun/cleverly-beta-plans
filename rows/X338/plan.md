@@ -2,6 +2,8 @@
 
 Rev 4, 2026-12-25
 
+> **Superseded in part by row X340. Do not implement this revision.** X340 decided that the first trigger of the status is no longer the clipped share of rows. A coefficient is withheld when its own ratio $R$ is under .95. See [progress.md](progress.md), "Decision from X340". This plan needs a revision and a repeat review first.
+
 Code is cited at cleverly-tmle `482e8188`, the head of PR 1316 (X319), which this row builds on. `estimator` is `src/cleverly/longitudinal/estimator.py`, `msm` is `src/cleverly/longitudinal/msm.py`, `blip` is `src/cleverly/longitudinal/blip.py`.
 
 **In short.** A plan mean withholds its interval when the cumulative bound clips more than 5% of a visit's scored rows. A coefficient of a working model never reads that rule, and its interval then covers about .80. This row gives each coefficient the same rule, read over the plans and rows that the coefficient uses and no others. The estimate does not change. No new interval is proposed.
