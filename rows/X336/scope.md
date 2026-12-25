@@ -9,7 +9,7 @@ Code at cleverly-tmle `482e8188` (PR 1316). The law: 2,000 rows, a binary outcom
 - *A constant arm in `assess_score()`.* With one untreated row at `S = 1`, `calibration[S]` covers the truth in 0 of 60 samples, and with 2 or 3 such rows in 37% and 45%. On one shared sample `cate_projection[S]` is withheld as `constant_arm_cell_plugin`, and the calibration is shown. X319 withholds the calibration when the arm is empty (`_corrected_calibration` in `effect_curves.py`). The score route has no counterpart of `_coefficients_on_constant_cells` in `estimators/tmle.py`.
 - *An empty arm under replicate weights.* With no untreated row at `S = 1` and 40 JK1 replicates, `calibration[S]` covers in 0 of 60 samples. The correction does not run on a replicate design, so the check of empty cells does not either. The check reports the same gap for `cate_projection[S]`.
 
-One session measured these numbers in short probes. Repeat them before the plan rests on them.
+Both were repeated on main and are real. The plan found two more gaps beside them, the risk difference of a score and thin levels under replicate weights ([plan.md](plan.md), section 0).
 
 ## First step
 

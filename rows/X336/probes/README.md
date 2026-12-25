@@ -1,0 +1,14 @@
+# X336 probes
+
+Run on 2026-12-25 at cleverly-tmle `36e56a91`. The scripts read each other from `/tmp/x336`, so copy them there. "Prototype" is that commit with [prototype.patch](prototype.patch), run by putting its `src` first on `PYTHONPATH`. The patch is a probe and not the implementation: it has no tests, and it has the traps that section 3 of the plan lists.
+
+| script | what it answers |
+| --- | --- |
+| `law.py` | the law of the scope's evidence, and the shared fits |
+| `r1.py`, `sim.py` | findings 1, 2 and 8: one sample, then coverage over 200 samples |
+| `rd.py` | finding 3, and the corrected risk difference |
+| `thin.py`, `thin2.py`, `patchc.py` | finding 4: today, the cap alone, and the correction, by design type and units |
+| `r2.py`, `r3.py`, `r4.py`, `r6.py` | findings 5, 6 and 7: every other route |
+| `r5.py` | the traps: contrasts, curve points and the heterogeneity test beside the coefficients |
+| `pilot.py` | the study's cells. `pilot-results.txt` holds its tables |
+| `score.py` | the risk difference with a declared propensity |
