@@ -1,5 +1,5 @@
 # X342 plan: support scopes wider than their studies
-Rev 2, 2026-12-25
+Rev 3, 2026-12-25
 
 Code is cited at cleverly-tmle `36006ebb`. The tests of X330 part B are cited at `1bc3063d` (branch
 `claude/project-thread-81yrvy`), in `tests/unit/test_support_scope_sources.py`, called "the scope test" below. X330 part A splits
@@ -72,15 +72,17 @@ All in the support registry, after X330 parts A and B are in main. Items 1 and 4
    section 5.
 5. The limits of `T12` state the lowest coverage at 40 and 60 clusters as 0.934, 0.932 and 0.924. The committed `properties.csv` reads
    0.953 (`ey0`, equal clusters, 60), 0.959 (`ey0`, informative sizes, 60) and 0.956 (`ey0`, cluster-randomized, 60). That run is itself
-   older than X313, which narrows the clustered interval by up to 5% (`tests/canonical/recorded-before.md`, entry
-   `clustered_in_sample_tmle`). On current code the lowest SE ratios at 60 clusters are 0.984, 0.982 and 0.978, against 1.047, 1.056 and
+   older than three changes in the entry `clustered_in_sample_tmle` of `tests/canonical/recorded-before.md`: X151's F5 and F18, whose
+   SE factors are 0.959 to 1.023, and X313, whose factors are 0.951 to 1. On current code the lowest SE ratios at 60 clusters are
+   0.984, 0.982 and 0.978, against 1.047, 1.056 and
    1.020 recorded, and the lowest coverage on equal clusters is 0.944 (3,000 draws, [review](plan-review.md)). So the limits quote the
-   committed coverages with the words "recorded before X313, which narrows the interval by up to 5%", quote no SE ratio, and do not
+   committed coverages as recorded before X151-F5, X151-F18 and X313, with both ranges of factors, quote no SE ratio, and do not
    call the interval wide. The page `clustered-in-sample-tmle.md` gets the same numbers in its limit table and the same note where it
    says that the correction errs wide. A test reads the numbers from `properties.csv`, and requires the note while the ledger holds
    the entry. No label changes and the study does not rerun, because no verdict turns.
-6. The limit "No observed cluster-level covariate" of `T12` is rewritten: `clustered-in-sample-tmle` observed none, and S2 has two. The
-   limits also name what S2 fitted: equal clusters, mean risks of 0.4 and 0.5, and covariates that affect neither treatment nor
+6. Three limits of `T12` go stale with S2 and are rewritten to name the study each one describes: "No observed cluster-level covariate"
+   (S2 has two), "Cluster sizes at most 18" (S2 has 20 and 200), and assignment "only at treatment probability 1/2 with sizes 2 to 18"
+   (S2 treats 41 of 110). The limits also name what S2 fitted: equal clusters, mean risks of 0.4 and 0.5, and covariates that affect neither treatment nor
    outcome. The review found a harder law that `T12` labels, with mean risks of 1/15 and 1/10 on 55 clusters: `ey0` covers 0.932. It
    covers 0.935 with no covariate at all, so its width is not the cause.
 7. The shortfall sentence of `G08.in_sample` names S1 beside `band-t-reference`.
@@ -112,7 +114,9 @@ Both are Python only, gated, with no comparator (`reference=None`), and new. No 
 - **Fit and law.** One in-sample fit at n = 2,000 with the five static plans of `canonical-categorical-ltmle` and the known stochastic
   plans `mix` and `taper` of `stochastic-categorical-ltmle`, on the law that both share: 13 members. It reads `G08.in_sample`. The
   stochastic study's own fit has five members and a smallest df near 108, where the normal reference passes the same gate, so it could
-  not show that the `t` reference does anything. Here the smallest df is 63, as in the static study.
+  not show that the `t` reference does anything. Here the smallest df is 63, as in the static study. The gate tests the `t` band's own
+  coverage. It does not separate the two references: at the pilot's 0.940 the normal one passes it with probability 0.96. Only the
+  paired gain shows the difference (0.009 in the pilot), and it is declared as reported and gates nothing, as in `band-t-reference`.
 - **Cells.** Those of `t_band_rows`, as in `band-t-reference`: the `t` band (gated, 99% interval of joint coverage inside 0.92 to
   0.98), the pointwise control (gated, joint coverage below 0.95), the normal-reference control with the paired gain of `t` and its
   interval, and the df diagnostics (reported). It uses the `Declaration` class, as `band-t-reference-held-out` does, with its own seed
@@ -151,12 +155,11 @@ Both are Python only, gated, with no comparator (`reference=None`), and new. No 
   to 1.07, 99% coverage interval inside 0.92 to 0.98, and the interval of the bias inside .25 SD. The pair answers for all five
   targets, and the parent gated the ATE alone.
 - **Controls.** `j68_wide`: the clusters of `j68` with 20 covariates (21 columns) and the constant propensity. The upper end of the SE
-  ratio of the ATE must be below 0.95. It shows that the study can see a width that is too large. Pilot at 2,000 draws: 0.782, coverage
-  0.884 ([numbers](pilot/control-pilot.txt)). Ten covariates read 0.913, and with a fitted propensity the effect is weaker, so neither
-  is the control. Each ATE cell also carries the shrunken-SE control. The share of draws that read `supported` is reported and not
+  ratio of the ATE must be below 0.95. It makes one draw per replicate, with no redraw, as its pilot did. It shows that the study can see a width that is too large. Pilot at 2,000 draws: 0.782, coverage
+  0.884 ([numbers](pilot/control-pilot.txt)). Ten covariates read 0.913, closer to the gate, so they are not the control. Each ATE cell also carries the shrunken-SE control. The share of draws that read `supported` is reported and not
   gated: 0.997 to 1 in the pilot, short of 1 through the sparse-arm rule.
 - **Pilot.** 4,000 draws per cell ([numbers](pilot/width-pilot.txt)). SE ratios run from 0.970 to 1.014 and coverage from 0.941 to 0.957.
-  Bias is at most 0.04 SD in the `by_row` cells.
+  Bias is at most 0.04 SD in the `by_row` cells and 0.01 SD in the `whole` cells.
 - **Size.** 28,000 replicates per cell, and 8,000 for the control. With the pilot's own error carried through, the misses of the 25
   gated SE-ratio and coverage readings sum to 0.062, so all pass with probability at least 0.93 ([script](pilot/pp.py)). At 20,000 the
   sum is 0.11. The lowest readings are the ATE at `j40` (0.970) and `ey1` at `j110` (0.971). The design test recomputes the sum from the
