@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: plan rev 4 reviewed; waits for X319 (PR 1316) and X54 S-l3 in main
+status: plan rev 4 reviewed; waits for X54 S-l3 in main
 owner: thread "Fix unreliable working-model intervals [X338]"
 next: implementation, from [progress.md](progress.md)
 ---
