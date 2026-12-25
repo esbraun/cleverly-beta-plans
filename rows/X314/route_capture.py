@@ -208,29 +208,74 @@ def _interval(pair):
     return [low, high] if low is not None and high is not None else None
 
 
-def _target(estimate, band, name):
+def _family_omission(result, members):
+    """Read TMLE._with_simultaneous's checks in order for these singleton draws."""
+    from cleverly.estimators.tmle import (
+        constant_arm_members,
+        has_t_reference,
+        known_regime_estimates,
+        out_of_range,
+        supplies_inference,
+    )
+
+    if result.estimator.simultaneous is False:
+        return "disabled"
+    if result.simultaneous is not None:
+        # A family was built. A missing eligible member has no family excuse.
+        return "unexplained"
+    if constant_arm_members(result.estimates):
+        return "constant_arm"
+    if len(members) < 2:
+        return "too_few_members"
+    if not supplies_inference(result.inference_status):
+        return "fit_inference"
+    if has_t_reference(members):
+        return "t_reference"
+    if known_regime_estimates(members):
+        return "known_regime"
+    if out_of_range(members, result.estimator.band_scale):
+        return "out_of_range"
+    if any(est.jackknife is not None for est in members.values()):
+        return "jackknife"
+    return "unexplained"
+
+
+def _target(estimate, band, name, member, family):
     eligible = bool(estimate.supplies_inference)
-    limits = None if band is None else band.bands.get(name)
+    # Keep an actual member with nonfinite limits distinguishable from
+    # an omission. Its name and support survive even when limits are null.
+    present = band is not None and name in band.bands
+    omission = None if present else family
+    if not present and family != "disabled" and not member:
+        omission = "node" if estimate.node is not None else "withheld"
     return dict(
         psi=_number(estimate.psi),
         se=_number(estimate.std_error) if eligible else None,
         ci=_interval(estimate.ci) if eligible else None,
-        band=_interval(limits),
+        band=_interval(band.bands[name]) if present else None,
         status=str(estimate.inference),
         support=str(estimate.support.label),
         supplies_inference=eligible,
-        band_support=str(band.support.label) if limits is not None else None,
+        band_support=str(band.support.label) if present else None,
+        band_member=member,
+        band_omission=omission,
     )
 
 
 def _outputs(result):
+    from cleverly.inference.multiplier import band_member
+
     repeat, = result.repeats
+    members = {name: est for name, est in result.estimates.items() if band_member(est)}
+    family = _family_omission(result, members)
+    band = result.simultaneous
     exits = []
     for name, fluctuation in repeat.fluctuations.items():
         reduction = fluctuation.reduction
         exits.append(dict(name=name, exit=str(reduction.exit_reason), conv=bool(reduction.converged)))
     return dict(
-        targets={name: _target(est, result.simultaneous, name)
+        band_names=[] if band is None else sorted(band.bands),
+        targets={name: _target(est, band, name, name in members, family)
                  for name, est in result.estimates.items()},
         exits=exits,
         scores=[
@@ -276,7 +321,7 @@ def capture(kind, i):
     if kind not in KINDS or type(i) is not int or not 0 <= i < 40:
         raise ValueError("unknown route key")
     record = dict(sc=kind, i=i, fold_hash=None, prediction_hash=None,
-                  config_hash=None, error=None, targets={}, exits=[], scores=[])
+                  config_hash=None, error=None, targets={}, band_names=[], exits=[], scores=[])
     with warnings.catch_warnings(record=True) as seen:
         warnings.simplefilter("always")
         import cleverly
