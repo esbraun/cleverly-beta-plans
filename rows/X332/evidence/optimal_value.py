@@ -1,9 +1,9 @@
 """The optimal value's interval with X331's allowance, without and with X332's added variance.
-python optimal_value.py DIR > optimal_value.csv, DIR with the outputs of linear_pilot.py. `labelled`: X331 rev 4's screen."""
+python optimal_value.py DIR > optimal_value.csv, DIR with the outputs of shipped_pilot.py, named s_*. `labelled`: X331 rev 4's screen."""
 import glob, os, sys
 import numpy as np, pandas as pd
 rows = []
-for f in sorted(glob.glob(os.path.join(sys.argv[1], "[fgk]*.csv"))):
+for f in sorted(glob.glob(os.path.join(sys.argv[1], "s_*.csv"))):
     d = pd.read_csv(f); a = d.iloc[0]; e = d.value_err - d.regret; v = d.value_var; w = v + d.raw.clip(lower=0); r = d.reg
     if a.learner != "main": continue
     lab = (d.U <= .35) & (r / np.sqrt(v) <= .8)
