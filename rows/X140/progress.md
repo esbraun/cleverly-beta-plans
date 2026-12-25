@@ -2,14 +2,13 @@
 
 ## Current state
 
-- State: implementation in progress (part A first). The plan phase is done. `plan.md` rev 5 passed `plan-review-5.md` (no blocker, major or minor). Baseline: cleverly-tmle `eccc61e2`.
-- Branches: cleverly-tmle `claude/project-thread-96g4e3`.
+- State: parts A and B are written and tested at cleverly-tmle `952b54d5`; the implementation review is next. Plan rev 6. Baseline: cleverly-tmle `eccc61e2`.
+- Branches: cleverly-tmle `claude/project-thread-96g4e3`. It holds a merge of X137's branch at 394c8a57 (hazard walk), so X140 merges after X137.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the implementation phase, in the order of plan section 8. Pinned baseline tests first, then part A (A4, A1, A2, A3), then B3, then B1 and B2.
-- For part B: read X137's state first (both edit `hazard.py`), start from `probes/exact_common.py`, and rerun `probes/exact_check.py` on the merged code.
-- After the implementation review: a run-only brief for the acceptance runs of section 5 (at most about 30 core-hours), then the price calibration and the memory guard check, then docs and the PR.
+- Pins: `python -m tests.unit._ctmle_search_pins --exact` compares 27 point searches with the numbers recorded at the baseline. All are equal. Do not record the file again.
+- Next: implementation review and fixes; then the run-only brief for the acceptance runs of section 5 (at most about 30 core-hours); then the price calibration and the memory guard check, docs and the PR. Rerun `--exact` and `tests/unit/test_survival_ctmle_search_speed.py` after main is merged in.
 
 ## Log
 
@@ -23,3 +22,5 @@ One dated entry per step, newest last.
 - 2026-12-24: plan review 4: the exact trial score holds in 15,653 more trials; one major on the B-wide limit. Rev 5 defines it.
 - 2026-12-25: plan review 5: implement; three nits fixed. Plan phase done.
 - 2026-12-25: implementation claimed; part B goes on top of X137's part E, which merges first.
+- 2026-12-25: part A: 27 pinned fits equal bit for bit; the traced peak of a discrete search is the same for 14 and 28 positions.
+- 2026-12-25: part B: every trial compared with its whole position is equal (14 test designs, and 3,569 more trials with n 200 to 4,000 and T 10 to 20, 481 of them at 4 BLAS threads). Rev 6 drops the node padding.

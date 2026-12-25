@@ -1,6 +1,6 @@
 # X140 plan: collaborative covariate searches at wide p
 
-Rev 5, 2026-12-24
+Rev 6, 2026-12-25 (rev 5 with one part B step dropped: the node padding, which X137's hazard walk makes needless)
 
 Comparison plan under the
 [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md). Baseline and
@@ -140,8 +140,8 @@ today's bits, so each step below is stated by what it leaves out, and nothing ma
     (`hazard.py:3747`), so dropping them changes the step.
   - **Scores.** A row with `A != a`, no weight or no person-node at risk has an exactly zero score and scale. The score
     terms are computed on the other rows and written into arrays of zeros of the shipped length and memory order, and the shipped mean runs over those.
-  - **Sums over nodes** (the scale row of `_score_block`) run over a zero-padded array of all T nodes. A sum of 10 numbers and a sum of the same 10 and 10 zeros
-    group their terms differently in NumPy.
+  - **Sums over nodes.** At the baseline the scale row of `_score_block` was one NumPy sum over the nodes, which groups 10 numbers and the same 10 with 10 zeros
+    differently, so a trial needed padding. X137 (`_closed_scale`, f6c19d1f) adds the nodes one after another, which gives the same bits on t nodes as on T. Part B is built on it, so there is no padding.
   - **The loss** is summed over the shipped `(n, T)` array. The cells of the other arm do not move within a pass, so they are filled once per pass; a trial
     writes its own cells. `selection_loss` has a clipped and an unclipped form, chosen by the clip count over all rows; both forms of the other arm's cells are kept.
 
@@ -182,15 +182,15 @@ coexists with a second candidate under construction; the loss cells of a pass, t
 ### Files
 
 `ctmle.py`, `collaborative.py`, `_selection_cost.py`, `hazard.py`, and `_memory_guard.py` only if its check fails. No edit to `glm.py`.
-In `hazard.py`: `HazardInputs` gains one optional field, `cut` (the rows that score and the shipped node count), `None` everywhere but in a trial. `_score_parts` hands a cut input
-to a new function that does B1's scores, `_score_block` sums its scale row through a helper that pads when `cut` is set, and `solve_per_horizon` raises a private exception
+In `hazard.py`: `HazardInputs` gains one optional field, `cut` (the rows that score), `None` everywhere but in a trial. `_score_parts` hands a cut input
+through a branch that does B1's scores, `_score_block` is unchanged, and `solve_per_horizon` raises a private exception
 instead of the fallback when `cut` is set. With `cut=None` every path runs the lines it runs now.
 
 **Shared files.** Batch H row X230 (docs) edits the width rule in "The search's cost" of
 `collaborative-tmle.md`, and batch E row X279 edits the clustered refusal text in `ctmle.py`. Neither touches a
 function this plan changes; `crossfit.py` is batch E and H's, not this row's. Whoever merges second resolves
 text only. X137's remaining parts work in the hazard walk, the sequential baselines, the g-formula and panel
-ingestion. They meet X140 in `_memory_guard.py`, where X140 touches only `SELECTION`, and in `hazard.py`, where X140 touches the three functions
+ingestion. They meet X140 in `_memory_guard.py`, where X140 touches only `SELECTION`, and in `hazard.py`, where X140 touches the two functions
 named above. X137 is being built now: read its state before part B, and rerun `exact_check.py` on the merged code.
 
 ## 4. Tests
@@ -219,7 +219,7 @@ New tests:
 | A: traced peak of a path of L and of 2L positions at fixed n and p (`discrete`), and of 20 and 40 penalties | an array per position returns |
 | A: a NaN first option in a pass and in `final_step`, and all options NaN | the non-finite rule is lost |
 | B: trial against `position()`: risk, iteration count and `converged` **equal**, over every trial of small searches on every design of section 2, and: horizon 1, middle and T, with T on both sides of 8 and 16; both arms; weights with zeros; an outer split; a held empty cell and a held full cell; a node with no censoring and one with all censored; the clipped loss; the fallback; `max_iter=1`; `penalty=False`; more rows than one row block. The heavy-tailed design asserts that a trial reaches the iteration limit | any bit of a trial moves |
-| B: mutations, each of which must break the test above: rows with `A != a` dropped; no node padding; the off-arm loss left out; the penalty over the arm's rows only; nodes cut at t - 1; the baseline product shared between nodes | the comparison is blind |
+| B: mutations, each of which must break the test above: rows with `A != a` dropped; the off-arm loss left out; the off-arm clip count left out; the penalty over the arm's rows only; nodes cut at t - 1; the baseline product shared between nodes | the comparison is blind |
 | B: pinned `SurvivalSelection` (with `cv_risk`) and estimates, bit for bit within a run: the new search against a search with every trial scored by `position()`, on the same designs, with B3 in both. Each redundant or uncensored design first asserts that a trial ties `current` exactly | a decision or a kept array changes |
 | B: a trial risk changed by one unit in the last place on the best trial triggers the rescoring, `full` counts it, no key repeats, and the result is unchanged | the self-check is dead |
 | B: a trial makes no array of the shipped `(n, T, L)` size: at T 40 and horizon 5 the traced peak of a later trial of a pass is below a quarter of `position()`'s, and of the first trial below half | the cut is lost |
