@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: Require clean receipts before each step. Preserve any adverse confidence or width evidence. No adaptive work or registration. G17 excludes 3160503.
+- State: Waiting for G14 capacity and CI. Independent G51 decision concerns finite-size claims only. Keep all unproved estimated levels held. G17 excludes 3160503.
 - Branches: library `codex/x316-risks` @ 8f693ae556ce. Plans review pins in row.md.
 - Open PRs: none for the library.
 - Running jobs: none. Census b assigned subject to preflight. Scratch: x316-width-census-b and VM ~/x316-width under width-census-draft.md.
@@ -33,4 +33,4 @@
 
 ## Next
 
-- Next step: Use this handoff merge as the operator pin. Require current USD 50 preview, VM guards, 45 tests and full validation of the two inherited trees before fitting missing IDs.
+- Next step: Use reviewed assignment 8e279133f6bf once preflight clears. Keep G51 held pending the finite-size decision and visit-five audit.

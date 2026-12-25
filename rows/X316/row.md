@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 continuation cleared for operator preflight on `codex/x316-risks` @ 8f693ae556ce.
+status: G14 recovery awaiting a shared slot and main CI on `codex/x316-risks` @ 8f693ae556ce.
 owner: Codex X316
-next: Use this handoff merge as the operator pin. Require current USD 50 preview, VM guards, 45 tests and full validation of the two inherited trees before fitting missing IDs.
+next: Use reviewed assignment 8e279133f6bf once preflight clears. Keep G51 held pending the finite-size decision and visit-five audit.
 ---
 
 ## Log
@@ -33,3 +33,4 @@ next: Use this handoff merge as the operator pin. Require current USD 50 preview
 - 2026-12-24: Confidence plan repeat ac358c5f1489 passed at 99e32db353da. Retain ffb443b058e9 and 6719a962452d, no repeat of captured IDs. Both repos checked, #2648 order holds. Library `codex/x316-risks` @ 4332c5dfc772.
 - 2026-12-24: Verifier repeat aad5a48bf6ca and operations repeat b1be5da50af3 clean after corrections to canonical bytes, worker admission and receipt handling. Brief 3c06584cf897 requires 45 fixture checks before continuing. Pinned owners unchanged. Library `codex/x316-risks` @ 8f693ae556ce.
 - 2026-12-24: Study design repeat 8e260bc0ff63 passed on 3f74a7e3eb2e. Assign one Sol runner to continue from ffb443b058e9 with V and both original owners. Four hours maximum. No replacement draws, no G51. Library `codex/x316-risks` @ 8f693ae556ce.
+- 2026-12-24: Three slots in use. Main e3862e42889 CI pending. No reservation. Rev 4 cleared at 8b0bd6a636de. Request the G51 scope decision under g51-revision.md. No G51 runs. Library `codex/x316-risks` @ 8f693ae556ce.
