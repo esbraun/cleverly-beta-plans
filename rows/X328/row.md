@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether registry rows need a cap on covariates squared over n](scope.md)
-status: plan approved (rev 5), waiting for X326 Part B
+status: plan approved (rev 5), and X326 Part B has merged (cleverly-tmle PR 1321)
 owner: thread "Cap covariates squared over sample size [X328]"
-next: code from [plan.md](plan.md) section 3, once X326 Part B has merged
+next: code from [plan.md](plan.md) section 3
 ---
 
 ## Log

@@ -11,7 +11,7 @@ Commits are on cleverly-tmle `claude/project-thread-slk783`, PR 1321.
 | [third](implementation-review-3.md) | 1 major (subclasses and wrappers escape), 2 minors, 3 nits | `e3a9064a`: only a learner known to build no columns, or one whose columns are counted, reads a row |
 | [fourth](implementation-review-4.md) | 1 major (a search over a `GLM`), 1 minor, 3 nits | `0bff0196`: a search counts only around a scikit-learn linear model; networks and boosters that can hold a linear model are refused. Not adopted: a test of the arm codes in the `ey[...]` mapping, because both arms read one row |
 
-## Independent review ([report](independent-review-b.md), [check](independent-review-b-check.md))
+## Independent review ([report](independent-review-b.md), [check](../X341/evidence/x326-independent-review-check.md))
 
 | finding | answer |
 | --- | --- |
