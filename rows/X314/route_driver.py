@@ -221,7 +221,7 @@ def mark_failure(folder, meta, name, key, stage, exc):
     raw = encode(marker)
     try:
         print(raw.decode().rstrip(), file=sys.stderr, flush=True)
-    except OSError:
+    except (OSError, ValueError):
         pass
     try:
         with (folder / name).with_suffix(".failure.json").open("xb") as stream:
@@ -234,6 +234,8 @@ def mark_failure(folder, meta, name, key, stage, exc):
 
 
 def drain(root, folder, meta, tasks, failures):
+    # The runner counts published files. A broken progress pipe must
+    # never interrupt the drain or hide another worker's failure.
     for future in as_completed(tasks):
         if future.cancelled():
             continue
@@ -249,9 +251,6 @@ def drain(root, folder, meta, tasks, failures):
             failures.append(mark_failure(folder, meta, name, key, stage, exc))
             for task in tasks:
                 task.cancel()
-            # Preserve other attempts already running when the failure arose.
-            continue
-        print(meta["role"], *key, flush=True)
     require(not failures, "diagnosis required, preserve stderr and snapshot: " +
             ", ".join(sorted(set(failures))))
 

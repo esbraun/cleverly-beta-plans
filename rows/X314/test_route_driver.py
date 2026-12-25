@@ -79,6 +79,12 @@ class TestResume(unittest.TestCase):
             self.load()
 
     def test_worker_failure_and_success_in_same_batch(self):
+        self.check_mixed_batch(broken_streams=False)
+
+    def test_broken_stdout_and_closed_stderr_still_drain(self):
+        self.check_mixed_batch(broken_streams=True)
+
+    def check_mixed_batch(self, broken_streams):
         tasks = {}
         for name, key in driver.schedule("smoke").items():
             if key[1] == 1 and key[0] in ("mar", "multimar", "ord_Q_only"):
@@ -88,16 +94,23 @@ class TestResume(unittest.TestCase):
                 else:
                     future.set_result(record(*key))
                 tasks[future] = (name, key)
-        # Deterministically deliver the failed future first.
         order = sorted(tasks, key=lambda f: f.exception() is None)
+        log = io.StringIO()
+        if broken_streams:
+            # Deliver success, failure, success with both channels down.
+            order[0], order[1] = order[1], order[0]
+            log.close()
         with patch.object(driver, "as_completed", return_value=order), \
-                patch("sys.stderr", new_callable=io.StringIO) as log, \
-                patch("sys.stdout", new_callable=io.StringIO), \
+                patch("sys.stderr", log), patch("sys.stdout") as out, \
                 self.assertRaisesRegex(driver.Invalid, "diagnosis"):
+            if broken_streams:
+                out.write.side_effect = BrokenPipeError()
             driver.drain(self.root, self.role, self.meta, tasks, [])
+        out.write.assert_not_called()
         marker, = self.role.glob("*.failure.json")
-        self.assertEqual(marker.read_bytes(), log.getvalue().encode())
-        self.assertNotIn("private details", log.getvalue())
+        if not broken_streams:
+            self.assertEqual(marker.read_bytes(), log.getvalue().encode())
+        self.assertNotIn(b"private details", marker.read_bytes())
         failure = json.loads(marker.read_bytes())
         self.assertEqual([failure[k] for k in ("phase", "role", "sc", "i", "stage")],
                          ["smoke", "D", "mar", 1, "worker"])
