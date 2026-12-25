@@ -1,0 +1,18 @@
+j40 attempts 1.12475 sec 87.5
+  ate cov 0.9467 SEratio 0.9701 bias/sd 0.029 sup 1.000 normal 1.000
+  ey1 cov 0.9425 SEratio 0.9753 bias/sd 0.013 sup 1.000 normal 1.000
+  ey0 cov 0.9505 SEratio 0.9949 bias/sd -0.028 sup 1.000 normal 1.000
+  rr cov 0.9497 SEratio 0.9721 bias/sd 0.039 sup 1.000 normal 1.000
+  or cov 0.9480 SEratio 0.9702 bias/sd 0.037 sup 1.000 normal 1.000
+j50 attempts 1.29675 sec 50.7
+  ate cov 0.9537 SEratio 1.0137 bias/sd -0.014 sup 1.000 normal 1.000
+  ey1 cov 0.9430 SEratio 0.9895 bias/sd -0.026 sup 1.000 normal 1.000
+  ey0 cov 0.9465 SEratio 1.0072 bias/sd -0.007 sup 1.000 normal 1.000
+  rr cov 0.9567 SEratio 1.0135 bias/sd -0.000 sup 1.000 normal 1.000
+  or cov 0.9543 SEratio 1.0136 bias/sd -0.003 sup 1.000 normal 1.000
+j68 attempts 3.18575 sec 114.5
+  ate cov 0.9485 SEratio 0.9951 bias/sd -0.006 sup 0.999 normal 1.000
+  ey1 cov 0.9450 SEratio 0.9871 bias/sd -0.004 sup 1.000 normal 1.000
+  ey0 cov 0.9500 SEratio 1.0012 bias/sd 0.004 sup 0.999 normal 1.000
+  rr cov 0.9527 SEratio 0.9958 bias/sd 0.005 sup 0.999 normal 1.000
+  or cov 0.9500 SEratio 0.9948 bias/sd 0.004 sup 0.999 normal 1.000
