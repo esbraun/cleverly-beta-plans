@@ -3,11 +3,11 @@
 ## Current state
 
 - State: implementation and design tests pushed, study outstanding. The CI repair centres both variances on sampling mass and tests the unequal-weight case. The withheld targets are pinned and historical checks use the plug-in spread. The pilot and declared run remain separate work. Check the current state with the row owner before starting any runner.
-- Branches: `claude/project-thread-qairtg` in cleverly-tmle. CI repair at `93253c53`.
+- Branches: `claude/project-thread-qairtg` in cleverly-tmle. CI repair at `93253c53`. Resolved the X327 conflicts in the ledger, model check and notes at `72a83545`. All 608 targeted checks passed.
 - Open PRs: [cleverly-tmle #1329](https://github.com/esbraun/cleverly-tmle/pull/1329).
-- Running jobs: see the PR checks. No study was started by the CI repair.
+- Running jobs: [CI passed](https://github.com/esbraun/cleverly-tmle/actions/runs/52000117078). No study was started by the CI repair.
 - Open decisions: none for the CI repair.
-- Next step: Follow the [pilot brief](brief-pilot.md), reviews, declaration, run and registration before merge. The previous handoff reported census pass two (`run4.sh`, 18 then 27 studies, 20 draws a cell). Verify its completion in `evidence/census/results.md` before resuming. See [plan rev 10](plan.md) and [review 8](plan-review-8.md). X327 also changes the model check and the recorded-before ledger.
+- Next step: Follow the [pilot brief](brief-pilot.md), reviews, declaration, run and registration before merge. The previous handoff reported census pass two (`run4.sh`, 18 then 27 studies, 20 draws a cell). Verify its completion in `evidence/census/results.md` before resuming. See [plan rev 10](plan.md) and [review 8](plan-review-8.md).
 
 ## Log
 

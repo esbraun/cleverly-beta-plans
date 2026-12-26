@@ -4,10 +4,10 @@
 
 - State: snmm-few-rows registered with 87 passing gates. The [run](runner-brief.md) used `de96b5af6be1`. See [paired probes](moved-studies.md). The independent review fixes landed at `d099df35`. The power test uses the checked beta quantile. All 49 targeted tests passed.
 - Branches: `claude/project-thread-b4vxmq` in cleverly-tmle. CI repair at `6091bb30`.
-- Open PRs: [cleverly-tmle #1328](https://github.com/esbraun/cleverly-tmle/pull/1328).
-- Running jobs: see the PR checks. No study was started by the CI repair.
+- Open PRs: none. [cleverly-tmle #1328](https://github.com/esbraun/cleverly-tmle/pull/1328) passed CI and merged at `21689855`.
+- Running jobs: none on the PR. No study was started by the CI repair.
 - Open decisions: none for the CI repair.
-- Next step: Check CI and the merge, then close the row if complete.
+- Next step: Confirm close-out with the row owner and archive when complete.
 
 Decisions made in the implementation:
 
