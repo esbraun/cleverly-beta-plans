@@ -60,6 +60,8 @@ def session_start() -> int:
     if behind not in ("0", "unknown"):
         note.append(f"This checkout is {behind} commit(s) behind plans main; pull before reading it.")
     note.append(f"plans-check on this checkout: {len(errors)} error(s).")
+    note.append("Run python tools/plans_check.py in this worktree after the last edit and fix errors "
+                "before opening or updating a plans PR.")
     note.append("Before working on a row, read the open \"TRACKER drift\" issue in esbraun/cleverly-beta-plans "
                 "and fix what it lists for that row; land every row-file change through a plans "
                 "PR before going idle (guide/process.md, \"Keeping row files current\").")

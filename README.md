@@ -78,8 +78,8 @@ cloud-setup.sh       the cloud environment's setup script
 
 ## Keeping this repo in order
 
-These rules are enforced: `tools/plans_check.py` runs in the `plans-check` CI job on every PR, in
-the session hooks, and in a weekly hygiene check.
+Before opening a plans PR or pushing an update to one, run `python tools/plans_check.py` and
+fix any errors. The same checker runs in CI, in the session hooks and weekly.
 
 - A row's state, claim and log are in `rows/<ID>/row.md`, never in a shared file, so PRs on
   different rows do not conflict ([row files](guide/process.md#row-files)).
