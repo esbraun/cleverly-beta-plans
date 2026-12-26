@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: implementation; the plan passed its last review (rev 10), the pilot is next
+status: implementation and design tests pushed, study outstanding (cleverly-tmle PR #1329)
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: implementation, from [progress.md](progress.md)
+next: Follow the [pilot brief](brief-pilot.md), reviews, declaration, run and registration before merge.
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: implementation, from [progress.md](progress.md)
 - 2026-12-25: [review 6](plan-review-6.md) of rev 7: no blocker, 1 major (a registered joint-band cell reads the shipped band). Rev 8 [answers it](plan-remediation-6.md).
 - 2026-12-25: [review 7](plan-review-7.md) (1 major: the stop rule) and the [design review](design-review.md) of the study (3 blockers: thin cells, pilot rules, pilot files). Rev 9 [answers both](plan-remediation-7.md).
 - 2026-12-25: [review 8](plan-review-8.md) of rev 9: no blocker, 1 major (wording of the stop rule), no further review needed. Rev 10 [answers it](plan-remediation-8.md). The pilot has its [runner brief](brief-pilot.md).
+- 2026-12-26: CI repair on cleverly-tmle #1329 at `93253c53`. See [progress](progress.md).
