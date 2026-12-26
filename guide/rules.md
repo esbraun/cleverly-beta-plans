@@ -67,7 +67,9 @@ never block a merge.
   commits, never squash or rebase, because study records name commits on the branch.
 - Open PRs must not pile up. When something systemic blocks merging (a red main, stuck CI, a
   permission problem), open no new PRs and fix that first.
-- Plans never enter a cleverly-tmle commit or PR.
+- Plans never enter a cleverly-tmle commit or PR. Before opening a plans PR or updating an open
+  one, run `python tools/plans_check.py` from the plans worktree and fix errors. Run it after
+  the last edit. The session stop hook runs too late to catch a broken PR.
 
 ## Both repos are public
 

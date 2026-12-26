@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -321,6 +322,32 @@ class PlansGitTests(unittest.TestCase):
         self.git("commit", "-q", "-m", "copy")
         self.git("update-ref", "refs/remotes/origin/main", "main")
         self.git("update-ref", "refs/remotes/origin/feat", "feat")
+
+    def test_commit_only_history_checks_ancestry_and_subjects_without_diffs(self):
+        def sha(ref):
+            return subprocess.check_output(["git", "-C", str(self.root), "rev-parse", ref], text=True).strip()
+
+        self.git("config", "uploadpack.allowFilter", "true")
+        self.git("checkout", "-q", "feat")
+        self.git("commit", "--allow-empty", "-m", "X332 checkpoint", "-m", "mentions X6")
+        self.git("branch", "ancestor", "main^")
+        tips = {"main": sha("main"), "ancestor": sha("ancestor"), "claude/thread": sha("feat")}
+        with tempfile.TemporaryDirectory() as folder:
+            history = td.CommitHistory(folder, self.root.as_uri(), tips, "main")
+            self.assertEqual(history.subjects(tips["main"]), [])
+            self.assertEqual(history.subjects(tips["ancestor"]), [])
+            self.assertEqual(history.subjects(tips["claude/thread"]), ["work", "X332 checkpoint"])
+            # No dates or compare results in the API fixture. Only the subjects (not
+            # the body mentioning X6) should govern the closed-row exclusion.
+            repo = td.Repo(FakeGitHub(td.TMLE, branches=tips, dates={}, ahead=[]))
+            now = history.tip_date(tips["claude/thread"]) + dt.timedelta(days=1)
+            args = repo, "tmle", now, dt.timedelta(hours=6), dt.timedelta(days=14), set(), set()
+            findings = td.branch_findings(*args, history=history)
+            self.assertEqual([f.subject for f in findings], ["`claude/thread`"])
+            self.assertEqual(td.branch_findings(*args, history=history, closed_ids=frozenset({"x332"}),
+                                                open_norm=frozenset({"x6"})), [])
+            with self.assertRaises(subprocess.CalledProcessError):
+                history.subjects("0" * 40)
 
     def tearDown(self):
         self.tmp.cleanup()
