@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: library, tests, docs and study code are on the branch. Every review is answered. The registration code and the notes on the older studies are pushed ([paired probes](moved-studies.md)).
-- Branches: `claude/project-thread-b4vxmq` in cleverly-tmle. The study runs at de96b5af6be1.
-- Open PRs: none.
-- Running jobs: the declared run of `snmm-few-rows` ([brief](runner-brief.md)), in a run-only thread.
-- Open decisions: none.
-- Next step: take the artifacts, write the evidence page and the numbers in the docs, update `_support_families/_structural.py`, then the PR.
+- State: snmm-few-rows registered with 87 passing gates. The [run](runner-brief.md) used `de96b5af6be1`. See [paired probes](moved-studies.md). The independent review fixes landed at `d099df35`. The power test uses the checked beta quantile. All 49 targeted tests passed.
+- Branches: `claude/project-thread-b4vxmq` in cleverly-tmle. CI repair at `6091bb30`.
+- Open PRs: [cleverly-tmle #1328](https://github.com/esbraun/cleverly-tmle/pull/1328).
+- Running jobs: see the PR checks. No study was started by the CI repair.
+- Open decisions: none for the CI repair.
+- Next step: Check CI and the merge, then close the row if complete.
 
 Decisions made in the implementation:
 

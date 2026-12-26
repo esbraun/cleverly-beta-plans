@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan.md](plan.md) rev 10 is final ([last review](plan-review-8.md), [answers](plan-remediation-8.md)). Library change, tests, reference pages, study module, design test and pilot script are on the branch, which holds main up to 2026-12-25. No PR.
-- Branches: `claude/project-thread-qairtg` in cleverly-tmle, from main `467d1647`.
-- Open PRs: none in cleverly-tmle.
-- Running jobs: the second pass of the census (`run4.sh`, 18 then 27 studies, 20 draws a cell). `evidence/census/results.py` applies the rule of the plan to its files and writes `results.md`, which holds the studies finished so far.
-- Open decisions: none.
-- Next step: the pilot in its own thread ([brief](brief-pilot.md)). Meanwhile the rest of the census, the study registration, the evidence pages and the implementation review. Then the declaration.
+- State: implementation and design tests pushed, study outstanding. The CI repair centres both variances on sampling mass and tests the unequal-weight case. The withheld targets are pinned and historical checks use the plug-in spread. The pilot and declared run remain separate work. Check the current state with the row owner before starting any runner.
+- Branches: `claude/project-thread-qairtg` in cleverly-tmle. CI repair at `93253c53`.
+- Open PRs: [cleverly-tmle #1329](https://github.com/esbraun/cleverly-tmle/pull/1329).
+- Running jobs: see the PR checks. No study was started by the CI repair.
+- Open decisions: none for the CI repair.
+- Next step: Follow the [pilot brief](brief-pilot.md), reviews, declaration, run and registration before merge. The previous handoff reported census pass two (`run4.sh`, 18 then 27 studies, 20 draws a cell). Verify its completion in `evidence/census/results.md` before resuming. See [plan rev 10](plan.md) and [review 8](plan-review-8.md). X327 also changes the model check and the recorded-before ledger.
 
 ## Log
 
