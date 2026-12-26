@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: implementation and design tests pushed, study outstanding (cleverly-tmle PR #1329)
+status: CI passed after integrating X327, study outstanding (cleverly-tmle PR #1329)
 owner: thread "Build clipping rule for plan contrasts [X340]"
 next: Follow the [pilot brief](brief-pilot.md), reviews, declaration, run and registration before merge.
 ---
