@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: Eric allowed the G14 exception and the measured-only G51 claim. Scope amendment next, after verified census on `codex/x316-risks` @ 42b6aabcc3b.
+status: G14 amendment reviewed and cleared for implementation with corrections, on `codex/x316-g14`
 owner: Codex X316
-next: Read Eric's answers in g14-decision.md. Owner writes the G14 scope amendment, then asks for a fresh independent review of the exact change. Preserve the hold until it clears.
-hold: G14 deployed width failed. No study, registration, adaptive implementation or merge until a fresh independent review clears the exact G14 change. See g14-decision.md.
+next: correct findings 1 to 6 of the review, implement exactly that change, then ask for the review of the finished change with the commit
+hold: no merge, launch, registration, G51 or other adaptive work. Only the G14 change of [the amendment](g14-amendment.md), corrected by [its review](g14-review.md), may be implemented; the finished change then needs its independent review
 ---
 
 ## Log
@@ -29,3 +29,4 @@ hold: G14 deployed width failed. No study, registration, adaptive implementation
 - 2026-12-24: The first and second G14 base checkpoints dbd99ec2d5c0 and ecb861b1e381 preserve all 1600 IDs. Head headers at a5390430f096 on codex/x316-width-census-ckpt. No registration.
 - 2026-12-24: Verified G14 report dd68127d496a. Both passes failed only deployed retention, 0 of 1600 against 1592 required. Reviews b57d5570aa37 and 64ef00eb0950 support the stop. Decision record dad0f4812ce0. VMs and disks removed. Library `codex/x316-risks` @ 42b6aabcc3b.
 - 2026-12-27: **Eric's decisions** (two decision cards), recorded in [g14-decision.md](g14-decision.md#erics-answers-2026-12-27). G14: allow the exception, only for arm 2 against arm 0, either direction, at visit 3. G51: allow a new label at visits 1 to 4 as measured only. Estimated-mechanism levels stay held, and no run starts from this. The hold stays until the review of the G14 change.
+- 2026-12-27: [Fresh independent review](g14-review.md) of the [G14 amendment](g14-amendment.md): 0 blockers, 2 majors, 4 minors. It clears exactly this change for implementation once findings 1 and 2 are corrected as the review writes them. The rest of the hold stays.
