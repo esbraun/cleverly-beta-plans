@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: implemented. The [implementation review](implementation-review.md) is closed; the independent review of `c5d1f5fd8bef` is still out. [plan.md](plan.md) rev 3 is what was built.
-- Branches: cleverly-tmle `claude/project-thread-97kvnt` at `3669e165e6eb`, with main at `45645f68` merged in.
-- Open PRs: cleverly-tmle 1332, held until the independent review is closed.
+- State: implemented. The [implementation review](implementation-review.md) is closed, and the findings of the [independent review](independent-review-check.md) are fixed. A repeat that reads only the isotonic fix is due.
+- Branches: cleverly-tmle `claude/project-thread-97kvnt` at `c176e42c14bb`, with main at `45645f68` merged in.
+- Open PRs: cleverly-tmle 1332, held until the repeat is closed.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: fix the findings of both reviews, then open the PR.
+- Next step: the repeat review of the isotonic fix, then merge when CI is green, then close the row.
 
 ## Differences from the plan
 
@@ -34,3 +34,4 @@ One dated entry per step, newest last.
 - 2026-12-25: the last plan review: 2 minors and 2 nits, fixed. Plan phase done.
 - 2026-12-25: implemented with tests, docs and the committed probe summary. Every test of the plan has its mutation control. Both reviews asked for.
 - 2026-12-27: implementation review closed: no blocker, 2 majors in the docs, all fixed.
+- 2026-12-27: independent review checked: 0 blockers, 2 majors, fixed at `c176e42c14bb`.
