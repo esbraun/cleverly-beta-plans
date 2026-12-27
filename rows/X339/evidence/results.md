@@ -33,7 +33,8 @@ no draw is without a label, and the shown intervals cover .963 to .983.
 | stacked | log `msm[V]`, `msm[aV]` | 20 | 20 | .936, .951 | .954, .960 |
 | in sample | logit `msm[V]`, `msm[aV]` | 30 | 30 | .958, .959 | .947, .945 |
 
-DR-TMLE (declared mechanism, 10 rows a cluster, 1,000 draws a cell at 20 and 30 clusters): running.
+`cate_projection[V]` of DR-TMLE (declared mechanism, 10 rows a cluster, 1,000 draws, entry 20): site .959 and
+.951 at 20 and 30 clusters, row .947 at 20 (30 not finished).
 
 ## Harder covariates, equal weights
 
@@ -49,27 +50,38 @@ Stacked logit at 15 clusters (`msm[V]`), in-sample `log_crr_projection` at 15, a
 | held in 8 clusters | .970 | .975 | .955 |
 | held in 10 clusters | .961 | .969 | not run |
 | held in 12 clusters | .953 | .970 | not run |
-| by row, t with 3 df | .957 | running | not run |
+| by row, t with 3 df | .957 | .955 | .945 |
 
-## What the planned checks take off an entry
+## Skewed covariates, by the share of clusters that decide V
 
-[labelled.py](labelled.py), 500 draws of the design alone, clusters of 40.
+Coverage of the intervals that carry no label today, with the number of intervals ([byshare.py](byshare.py)). V is drawn by row.
 
-| V | clusters | between-cluster term | deciding share below .65 | median share |
+| V, fit, clusters | draws | below .5 | .5 to .65 | .65 to .75 | above .75 |
+| --- | --- | --- | --- | --- | --- |
+| lognormal, in-sample CATE, 30 | 6,000 | .813 (535) | .895 (1,157) | .923 (898) | .923 (235) |
+| lognormal, stacked logit `msm[V]`, 15 | 6,000 | .869 (199) | .860 (307) | .909 (372) | .930 (359) |
+| lognormal, stacked logit `msm[aV]`, 15 | 6,000 | .879 (330) | .892 (622) | .917 (710) | .951 (673) |
+| lognormal, in-sample log CRR, 15 | 6,000 | .830 (147) | .895 (228) | .904 (293) | .928 (345) |
+| t with 3 df, in-sample CATE, 30 | 4,000 | .885 (288) | .924 (488) | .922 (734) | .954 (1,675) |
+
+Over all shown intervals, labelled ones included, the same cells cover .933, .964, .958, .966 and .945.
+
+## What each bound of the share takes off an entry
+
+[cost.py](cost.py), share of draws below each bound. W1 is the study's own covariate, on its own laws (1,500 draws). The others have 40
+rows a cluster (500 draws).
+
+| V | clusters | .65 | .75 | .85 |
 | --- | --- | --- | --- | --- |
-| row | 15 / 30 | 0 / 0 | 0 / 0 | .96 / .95 |
-| t with 3 df, by row | 15 / 30 | 0 / 0 | .25 / .39 | .78 / .71 |
-| 50% between | 15 / 30 | 0 / 0 | .21 / .29 | .74 / .70 |
-| 90% between | 15 / 30 | 0 / 0 | .97 / 1.00 | .47 / .42 |
-| 99% between | 15 / 30 | 0 / 0 | 1.00 / 1.00 | .41 / .37 |
-| site | 15 / 30 | 1.00 / 1.00 | 1.00 / 1.00 | .41 / .37 |
-| held in 10 clusters | 15 / 30 | 0 / 0 | 0 / 1.00 | .88 / .43 |
-| held in 4 clusters | 15 / 30 | 0 / 0 | 1.00 / 1.00 | .33 / .15 |
+| W1, `equal10` | 9 / 15 / 20 / 30 / 39 | .005 / .001 / 0 / 0 / 0 | .061 / .036 / .031 / .011 / .009 | .42 to .60 |
+| W1, `unequal_informative` | 9 / 15 / 20 / 30 / 39 | .009 / .005 / .001 / 0 / 0 | .078 / .062 / .033 / .026 / .012 | .32 to .36 |
+| normal by row | 15 / 30 | 0 / 0 | 0 / 0 | 0 / 0 |
+| t with 3 df | 15 / 30 | .25 / .39 | .42 / .60 | .74 / .90 |
+| lognormal | 15 / 30 | .55 / .80 | .83 / .97 | .98 / 1.00 |
+| 50% between clusters | 15 / 30 | .21 / .29 | .53 / .74 | .89 / .98 |
 
-The bound .65 comes from the study's own draws of W1 ([shares.py](shares.py), 4,000 draws a
-count, clusters of 10 or of 2 to 18 rows). The 1st percentile of the share is .652 at 9 clusters and
-rises to .749 at 39. At .75, `LTMLE`'s bound, 1% to 7% of the study's draws would leave their entry. At
-.65 fewer than 1% do.
+[labelled.py](labelled.py), 500 draws: V with 90% or 99% of its variance between clusters, a site V, and V held in 4 clusters fall
+below .65 on 97% to 100% of draws. The exact between-cluster check fires on the site V alone.
 
 ## Treatments that the study did not run
 

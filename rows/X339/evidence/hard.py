@@ -3,7 +3,7 @@
 python hard.py OUT FAMILY KIND LEVEL J REPS [SEED]
 Set TMLE_REPO to a cleverly-tmle checkout, and M to the rows per cluster (40; 10 for drtmle).
 FAMILY in_sample|stacked|drtmle (declared mechanism); KIND cate|crr|identity|logit|log, with _w for
-projection weights exp(W), _ow for the same as observation weights; LEVEL site | row | icc<x> (between-cluster share x) | t3 (row-level, t with 3 df) | in<k> (a row-level
+projection weights exp(W), _ow for the same as observation weights; LEVEL site | row | icc<x> (between-cluster share x) | t3 (row-level, t with 3 df) | logn (row-level, lognormal) | in<k> (a row-level
 indicator held only in k clusters, by half of their rows).
 """
 import os, sys, warnings
@@ -28,6 +28,7 @@ def make(g, J, level, m=int(os.environ.get("M", 40))):
     n = J * m; c = np.repeat(np.arange(J), m); W = g.normal(size=n)
     if level == "site": V = g.normal(size=J)[c]
     elif level == "row": V = g.normal(size=n)
+    elif level == "logn": V = np.exp(g.normal(size=n))
     elif level == "t3": V = g.standard_t(3, size=n)
     elif level.startswith("icc"):
         r = float(level[3:]); V = np.sqrt(r) * g.normal(size=J)[c] + np.sqrt(1 - r) * g.normal(size=n)
