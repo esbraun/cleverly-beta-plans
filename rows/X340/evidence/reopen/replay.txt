@@ -1,0 +1,10 @@
+unmatched 0 []
+keys x J 1792 at or above floor 1313 R newly > .05: 93 rev12 newly >0: 25 >.05 3
+            design  J  size          fam            kind  floor   n  draws    R   new   low   cov  cov5  cov12  zero
+k3_l3_censored_end 39 unequ    in_sample stochastic_mean     39 100    100 0.63 0.260 0.177 0.885 0.950   0.72   0.0
+k3_l3_censored_end 39 equal    in_sample stochastic_mean     39 100    100 0.62 0.190 0.118 0.789 0.820   0.67   0.0
+    k3_l3_none_end 39 equal cross_fitted stochastic_mean     14 100    100 0.45 0.060 0.022 1.000 0.940   0.88   0.0
+    k3_l3_none_end 20 equal cross_fitted stochastic_mean     14 100    100 0.56 0.050 0.016 0.800 0.960   0.92   0.0
+    k3_l3_none_end 39 unequ cross_fitted stochastic_mean     14 100    100 0.45 0.050 0.016 0.800 0.960   0.92   0.0
+    k3_l3_none_end 39 unequ cross_fitted       rule_mean     20 200    100 0.09 0.035 0.014 1.000 0.625   0.59   0.0
+    k3_l3_none_end 39 equal    in_sample stochastic_mean     10 100    100 0.38 0.030 0.006 1.000 0.900   0.87   0.0
