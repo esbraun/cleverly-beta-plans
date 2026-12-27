@@ -2,12 +2,23 @@
 
 ## Current state
 
-- State: planned. [plan.md](plan.md) rev 3 answers the [first](plan-review.md) and the [repeat](plan-review-rev2.md) plan review. The [last review](plan-review-rev3.md) found no blocker or major. No code yet.
-- Branches: none in cleverly-tmle.
-- Open PRs: none.
-- Running jobs: none that a decision waits for.
+- State: implemented; the implementation review and the independent review are due on the same commit. [plan.md](plan.md) rev 3 is what was built.
+- Branches: cleverly-tmle `claude/project-thread-97kvnt` at `c5d1f5fd8bef`, merge base `7a92b8cf66ba`.
+- Open PRs: none. The cleverly-tmle PR opens when both reviews are closed.
+- Running jobs: none.
 - Open decisions: none.
-- Next step: the implementation, once X328 has merged. Start from plan section 3 and check the names against X328's final form.
+- Next step: fix the findings of both reviews, then open the PR.
+
+## Differences from the plan
+
+X328 merged after `d17551ff`, the commit that the plan cites (cleverly-tmle PR 1326, row file `archive/closed/2026-12-25-X328.md`), so the line numbers of the plan have moved.
+
+- **The uncounted models are recorded when the fit runs**, in `TMLEConfig.uncounted_models` beside `fitted_columns`, and not read from the live learner. The result keeps the user's own learner, which can change later. A test changes it both ways.
+- **A search** is in the set only when every setting that it tries stays without a count. One that can put a linear model in a tree's place has an infinite count, as X328 set it, so it is outside the rows as `uncounted`.
+- **The in-sample width fault.** The plan expected an in-sample fit with the default library to name the width alone. Today it names no width: it is outside the row through the Donsker condition, and still is. The test holds the rule on a configuration with a width fault.
+- The clause of `limits_descriptive_crowding` is also printed for covariates and columns past the caps of an `ovb_limit` row, as section 3 item 6 says. These fits printed the generic note before.
+- 15 tutorials that print these limits were rerun. No stored output changed.
+- Bounds, standard errors, limits, robustness values and tilted intervals of 11 fits are equal bit for bit before and after.
 
 ## Log
 
@@ -21,3 +32,4 @@ One dated entry per step, newest last.
 - 2026-12-25: plan rev 2: a row asks for a column count only for the model whose squared error its interval carries.
 - 2026-12-25: the repeat review found 1 major and 7 minors, all fixed in rev 3. The learned-rule probe was rerun with a corrected reference curve.
 - 2026-12-25: the last plan review: 2 minors and 2 nits, fixed. Plan phase done.
+- 2026-12-25: implemented with tests, docs and the committed probe summary. Every test of the plan has its mutation control. Both reviews asked for.

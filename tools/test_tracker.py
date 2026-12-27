@@ -205,6 +205,34 @@ class Checker(Repo):
     def test_clean(self) -> None:
         self.assertEqual(self.messages(), "")
 
+    def test_preflight_names_bad_encoding_and_still_checks_other_files(self) -> None:
+        (self.root / "rows/X1/row.md").write_bytes(b"bad \xa7")
+        self.write("guide/one.md", "[link](two.md#missing)")
+        (self.root / "guide/two.md").write_bytes(b"\xff")
+        self.write("rows/X2/row.md", row("t") + "x" * 8001)
+        self.write("queue/84.md", tracker.dump({k: ["v"] for k in tracker.QUEUE_KEYS[0]}) + "extra\n")
+        self.write("rows/X10/row.md", row("t").replace("next: go", "next: go\nnext: go"))
+        self.write("guide/big.md", "x" * 32001)
+        findings = plans_check.run(self.root)
+        for path, why in (("rows/X1/row.md", "invalid UTF-8 at byte 4"),
+                          ("guide/two.md", "invalid UTF-8 at byte 0"),
+                          ("rows/X2/row.md", "over the 8,000 budget"),
+                          ("guide/big.md", "over the 32,000 budget"),
+                          ("queue/84.md", "nothing may follow"),
+                          ("rows/X10/row.md", "appears twice")):
+            self.assertTrue(any(f.path == path and why in f.message and f.level == "error"
+                                for f in findings), (path, why, findings))
+
+    def test_index_verifies_commit_type_and_names_the_missing_commit(self) -> None:
+        head = self.git("rev-parse", "HEAD").stdout.strip()
+        blob = self.git("rev-parse", "HEAD:rows/X1/row.md").stdout.strip()
+        for name, missing in ((head, False), (head[:10], False), (blob, True), ("0" * 40, True)):
+            self.write("archive/INDEX.md", INDEX.replace("ec9823b", name))
+            warnings = [f.message for f in plans_check.check_index(self.root) if f.level == "warning"]
+            self.assertEqual(bool(warnings), missing, (name, warnings))
+            if missing:
+                self.assertIn(name, warnings[0])
+
     def test_old_style_edits_are_refused(self) -> None:
         for line in ("| 190 | X207 title | s | o | n |", "- 2026-12-22: X207 claimed.",
                      "| 84 | X6 / boot | b | c | d | e | queued |", "| S1.5 | X207 | a |",

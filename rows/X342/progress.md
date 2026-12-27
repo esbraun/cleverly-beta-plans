@@ -2,14 +2,12 @@
 
 ## Current state
 
-- State: implementation phase. S1 and S2 ran once each and passed every gate, with no failed fit. The finished change needs one
-  independent review before its PR merges.
-- Branches: `claude/project-thread-2mor0p` in cleverly-tmle at `56041a75`, with the declarations and both committed records.
-- Open PRs: none.
-- Running jobs: none.
-- Open decisions: none.
-- Next step: X330 part A is in main (`1cc77dba`). When part B (PR 1323) is in too, merge main and make the registry changes, tests,
-  registration and docs ([plan](plan.md), section 8, step 3).
+- State: both studies registered and scope changes merged. The two study records now have seven verified clause witnesses. The interval screen needs no exception for the diagnostic label. Its counts and verdicts stay the same. The scope checks cover same-number controls, the study citations and the T12 limits.
+- Branches: `claude/project-thread-2mor0p` in cleverly-tmle. CI repair at `4e5fb952`.
+- Open PRs: none. [cleverly-tmle #1330](https://github.com/esbraun/cleverly-tmle/pull/1330) passed CI and merged at `9147709c`.
+- Running jobs: none on the PR. No study was started by the CI repair.
+- Open decisions: none for the CI repair.
+- Next step: Confirm close-out with the row owner and archive when complete.
 
 ## Study results
 

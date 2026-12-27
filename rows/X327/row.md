@@ -1,8 +1,8 @@
 ---
 title: [Size plain SNMM intervals and the SNMM model check by the rows that decide them](scope.md)
-status: implementation
+status: snmm-few-rows registered with 87 passing gates (cleverly-tmle #1328 merged)
 owner: implementation thread, branch `claude/project-thread-b4vxmq`
-next: Implement plan.md rev 4 in the order of its section 8.
+next: Confirm close-out with the row owner and archive when complete.
 ---
 
 ## Log
@@ -16,3 +16,5 @@ next: Implement plan.md rev 4 in the order of its section 8.
 - 2026-12-25: [Plan review 3](plan-review-3.md) found no blocker and 2 majors, answered in rev 4. Plan phase finished. Released for the implementation phase.
 - 2026-12-25: Claimed for the implementation phase.
 - 2026-12-25: Independent review of the change (`36006ebb...f94d0682`) and its check landed ([check](independent-review-check.md)). No blocker. Both majors are closed at `7996c4de`. Open: three minors for the merge (2, 3, 5), and three points of the study before it is declared (7, 8, 10). No repeat is needed.
+- 2026-12-26: CI repair on cleverly-tmle #1328 at `6091bb30`. See [progress](progress.md).
+- 2026-12-26: Review and CI complete. Merged at `21689855`. [#1331](https://github.com/esbraun/cleverly-tmle/pull/1331) now checks beta quantiles before the test matrix.

@@ -253,6 +253,15 @@ def check_folders(root: Path, files: list[str], open_ids: set[str]) -> list[Find
     return findings
 
 
+def read_markdown(root: Path, path: Path, findings: list[Finding]) -> str:
+    """Report the offending file and keep checking other files after a bad encoding."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        findings.append(Finding(path.relative_to(root).as_posix(), f"invalid UTF-8 at byte {exc.start}"))
+        return ""
+
+
 def check_tracker(root: Path) -> list[Finding]:
     """TRACKER.md and batches.md hold no row state, and every row, queue and batch file parses."""
     findings: list[Finding] = []
@@ -264,7 +273,7 @@ def check_tracker(root: Path) -> list[Finding]:
     for name in ("TRACKER.md", "handoffs/batches.md"):
         if not (root / name).exists():
             continue
-        for number, line in enumerate((root / name).read_text(encoding="utf-8").splitlines(), 1):
+        for number, line in enumerate(read_markdown(root, root / name, findings).splitlines(), 1):
             if STATE_LINE.match(line):
                 findings.append(Finding(f"{name}:{number}", "no row state or log here since 2026-12-22: keep main's "
                                         "version of this file and put your change in rows/<ID>/row.md, "
@@ -305,7 +314,7 @@ def check_index(root: Path) -> list[Finding]:
     findings: list[Finding] = []
     dates: list[str] = []
     commits: set[str] = set()
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in read_markdown(root, path, findings).splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if line.startswith("|") and cells and DATE.fullmatch(cells[0] or ""):
             dates.append(cells[0])
@@ -318,14 +327,23 @@ def check_index(root: Path) -> list[Finding]:
                                                     "own file in archive/closed/"))
     commits |= {r.get("commit") for r in tracker.load(root, "archive/closed/*.md", tracker.CLOSED_KEYS)
                 if re.fullmatch(r"[0-9a-f]{7,40}", r.get("commit"))}
-    for commit in sorted(commits):
+    # Keep the pre-PR check cheap even with hundreds of archive entries. Peel each
+    # name as before so that a blob or tree cannot satisfy the commit check.
+    names = sorted(commits)
+    if names:
         try:
-            ok = subprocess.run(["git", "-C", str(root), "cat-file", "-e", f"{commit}^{{commit}}"],
-                                capture_output=True, timeout=15).returncode == 0
-        except (OSError, subprocess.SubprocessError):
-            continue
-        if not ok:
-            findings.append(Finding("archive/INDEX.md", f"commit {commit} not found (shallow clone?)", "warning"))
+            result = subprocess.run(
+                ["git", "-C", str(root), "cat-file", "--batch-check=%(objecttype)"],
+                input="".join(f"{name}^{{commit}}\n" for name in names),
+                text=True, capture_output=True, timeout=30, check=True,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            findings.append(Finding("archive/INDEX.md", f"cannot check archive commits: {exc}", "warning"))
+        else:
+            types = result.stdout.splitlines()
+            for i, name in enumerate(names):
+                if i >= len(types) or types[i] != "commit":
+                    findings.append(Finding("archive/INDEX.md", f"commit {name} not found (shallow clone?)", "warning"))
     return findings
 
 
@@ -346,7 +364,7 @@ def check_links(root: Path, files: list[str]) -> list[Finding]:
         f in ("README.md", "TRACKER.md") or f.startswith(("guide/", "archive/INDEX", "handoffs/batches", "queue/"))
         or re.fullmatch(r"rows/[^/]+/row\.md", f))]
     for f in scope:
-        text = (root / f).read_text(encoding="utf-8")
+        text = read_markdown(root, root / f, findings)
         for target in LINK.findall(text):
             if re.match(r"^[a-z]+:", target) or target.startswith("#") and not target[1:]:
                 continue
@@ -356,7 +374,7 @@ def check_links(root: Path, files: list[str]) -> list[Finding]:
                 findings.append(Finding(f, f"broken link: {target}"))
                 continue
             if anchor and dest.is_file() and dest.suffix == ".md":
-                if anchor not in heading_slugs(dest.read_text(encoding="utf-8")):
+                if anchor not in heading_slugs(read_markdown(root, dest, findings)):
                     findings.append(Finding(f, f"link to a missing heading: {target}"))
     return findings
 
@@ -367,7 +385,7 @@ def check_banned(root: Path) -> list[Finding]:
         path = root / f
         if not path.exists():
             continue
-        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        for number, line in enumerate(read_markdown(root, path, findings).splitlines(), 1):
             for pattern, why in BANNED:
                 if pattern.search(line):
                     findings.append(Finding(f"{f}:{number}", f"superseded wording `{pattern.pattern}`: {why}"))
@@ -378,11 +396,12 @@ def check_readme(root: Path) -> list[Finding]:
     path = root / "README.md"
     if not path.exists():
         return [Finding("README.md", "missing")]
-    lines = path.read_text(encoding="utf-8").count("\n")
+    findings: list[Finding] = []
+    lines = read_markdown(root, path, findings).count("\n")
     if lines > README_MAX_LINES:
         return [Finding("README.md", f"{lines} lines, over the {README_MAX_LINES}-line budget; "
                                      "move detail into guide/")]
-    return []
+    return findings
 
 
 def run(root: Path = ROOT, today: dt.date | None = None) -> list[Finding]:
@@ -398,7 +417,7 @@ def run(root: Path = ROOT, today: dt.date | None = None) -> list[Finding]:
     findings += check_readme(root)
     findings += check_links(root, files)
     findings += check_banned(root)
-    return findings
+    return list(dict.fromkeys(findings))
 
 
 def main(argv: list[str] | None = None) -> int:

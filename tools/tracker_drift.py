@@ -58,6 +58,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 from dataclasses import dataclass
@@ -293,6 +294,41 @@ def pages_until(gh: GitHub, path: str, limit: int) -> list:
     return out[:limit]
 
 
+def subject_ids(subjects: list[str]) -> set[str]:
+    return {norm_id(m.group(0)) for s in subjects for m in SUBJECT_ID.finditer(s)}
+
+
+class CommitHistory:
+    """Judge the public library's branches from one commit-only fetch.
+
+    GitHub compare builds a file diff even when we only ask about ancestry. Large
+    checkpoint diffs time out with HTTP 422. Fetch no trees, blobs or tags, and use
+    the exact branch tips already read from GitHub. A failed read fails the check.
+    """
+
+    def __init__(self, directory: str, url: str, tips: dict[str, str], default: str):
+        self.directory = directory
+        self.main = tips[default]
+        self.git("init", "--quiet", "--bare")
+        self.git("fetch", "--quiet", "--no-tags", "--filter=tree:0", "--stdin", url,
+                 lines=sorted(set(tips.values())))
+
+    def git(self, *args: str, lines: list[str] | None = None) -> str:
+        return subprocess.run(["git", "-C", self.directory, *args], check=True, stdout=subprocess.PIPE,
+                              input=None if lines is None else "".join(s + "\n" for s in lines).encode(),
+                              timeout=90).stdout.decode("utf-8", errors="replace")
+
+    def tip_date(self, sha: str) -> dt.datetime:
+        return dt.datetime.fromtimestamp(int(self.git("log", "-1", "--format=%ct", sha)), dt.timezone.utc)
+
+    def subjects(self, sha: str) -> list[str]:
+        """The first 100 branch-only commit subjects, as in the paginated compare."""
+        messages = self.git("log", "--reverse", "-z", "--format=%B", f"{self.main}..{sha}")
+        if not messages:
+            return []
+        return [m.split("\n", 1)[0] for m in messages.rstrip("\0").split("\0")[:100]]
+
+
 class Repo:
     """What the checks need from one repository, fetched once."""
 
@@ -334,7 +370,7 @@ class Repo:
         cmp = self.compare(name) or {}
         subjects = [(c.get("commit", {}).get("message") or "").split("\n", 1)[0]
                     for c in cmp.get("commits", [])]
-        return {norm_id(m.group(0)) for s in subjects for m in SUBJECT_ID.finditer(s)}
+        return subject_ids(subjects)
 
     def tip_date(self, name: str) -> dt.datetime:
         """The branch's last activity: its last push this month, else its tip's commit date."""
@@ -552,7 +588,8 @@ def branch_findings(repo: Repo, label: str, now: dt.datetime, grace: dt.timedelt
                     plans_git: PlansGit | None = None,
                     closed_ids: frozenset[str] = frozenset(),
                     open_norm: frozenset[str] = frozenset(),
-                    archived_names: frozenset[str] = frozenset()) -> list[Finding]:
+                    archived_names: frozenset[str] = frozenset(),
+                    history: CommitHistory | None = None) -> list[Finding]:
     findings = []
     rules = keep_rules(repo.gh.repo.split("/")[1])
 
@@ -566,16 +603,26 @@ def branch_findings(repo: Repo, label: str, now: dt.datetime, grace: dt.timedelt
         if label == "tmle" and ({name, base} & names or any(name.startswith(p) for p in prefixes)):
             continue
         local = label == "plans" and plans_git is not None
-        date = (repo.pushed.get(name) or plans_git.tip_time(name)) if local else None
-        date = date or repo.tip_date(name)
+        date = repo.pushed.get(name)
+        if date is None and local:
+            date = plans_git.tip_time(name)
+        if date is None:
+            date = history.tip_date(sha) if history else repo.tip_date(name)
         if not (now - window < date < now - grace):
             continue
-        ahead = plans_git.ahead(name) if local else None
-        if not (repo.ahead(name) if ahead is None else ahead):
-            continue
+        if history:
+            subjects = history.subjects(sha)
+            if not subjects:
+                continue
+        else:
+            ahead = plans_git.ahead(name) if local else None
+            if not (repo.ahead(name) if ahead is None else ahead):
+                continue
         if label == "tmle":
             # The name's row ids, else those of its own commits' subjects (a project-thread branch).
-            carried = branch_row_ids(name) or repo.subject_ids(name)
+            carried = branch_row_ids(name)
+            if not carried:
+                carried = (subject_ids(subjects) if history else repo.subject_ids(name))
             if carried & open_norm:
                 pass  # an open row's branch (a reopened row's old branch too) must be named
             elif carried & closed_ids or {name, base} & archived_names:
@@ -714,6 +761,7 @@ def run(args: argparse.Namespace, now: dt.datetime,
     root = args.root
     tracker = view.render(root)
     open_ids = view.open_ids(root)
+    live_repos = repos is None
     if repos is None:
         token = os.environ.get("GH_TOKEN")
         repos = {"plans": Repo(GitHub(PLANS, token)), "tmle": Repo(GitHub(TMLE, token))}
@@ -727,9 +775,13 @@ def run(args: argparse.Namespace, now: dt.datetime,
     closed = frozenset(archived_ids(root) - {norm_id(i) for i in open_ids})
     findings += branch_findings(repos["plans"], "plans", now, grace, window, names, prefixes,
                                 plans_git=plans_git)
-    findings += branch_findings(repos["tmle"], "tmle", now, grace, window, names, prefixes,
-                                closed_ids=closed, archived_names=archive_names(root),
-                                open_norm=frozenset(norm_id(i) for i in open_ids))
+    tmle = repos["tmle"]
+    with tempfile.TemporaryDirectory() as directory:
+        history = (CommitHistory(directory, f"https://github.com/{TMLE}.git", tmle.branches, tmle.default)
+                   if live_repos else None)
+        findings += branch_findings(tmle, "tmle", now, grace, window, names, prefixes, history=history,
+                                    closed_ids=closed, archived_names=archive_names(root),
+                                    open_norm=frozenset(norm_id(i) for i in open_ids))
     findings += merge_findings(repos["tmle"], root, tracker, row_ids, now, grace, window)
     findings += untracked_pr_findings(repos["tmle"], live, now, grace)
     findings += listed_open_findings(tracker, repos)

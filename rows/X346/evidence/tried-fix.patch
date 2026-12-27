@@ -1,0 +1,447 @@
+diff --git a/src/cleverly/data/causal_data.py b/src/cleverly/data/causal_data.py
+index 39791786..0bbcde9c 100644
+--- a/src/cleverly/data/causal_data.py
++++ b/src/cleverly/data/causal_data.py
+@@ -841,7 +841,7 @@ class CausalData:
+             treatment=(
+                 np.column_stack([frame[name].to_numpy() for name in components])
+                 if components
+-                else frame[treatment_name].to_numpy()
++                else np.array(frame[treatment_name].to_numpy())
+             ),
+             covariates=w_matrix,
+             covariates_owned=True,
+@@ -850,8 +850,8 @@ class CausalData:
+             weights=column_array(frame, weights) if weights is not None else None,
+             weights_type=weights_type,
+             weights_estimated=weights_estimated,
+-            cluster=frame[id].to_numpy() if id is not None else None,
+-            intermediate=(frame[intermediate].to_numpy() if intermediate is not None else None),
++            cluster=np.array(frame[id].to_numpy()) if id is not None else None,
++            intermediate=(np.array(frame[intermediate].to_numpy()) if intermediate is not None else None),
+             family=family,
+             treatment_kind="discrete" if treatment_kind is None else treatment_kind,
+             outcome_name=outcome,
+@@ -955,7 +955,7 @@ class CausalData:
+                 f"treatment has {raw_treatment.shape[1]} columns. A vector treatment names "
+                 "its columns with treatment_name=[...]"
+             )
+-        w = np.asarray(covariates, dtype=float)
++        w = np.array(covariates, dtype=float)
+         if w.ndim == 1:
+             w = w.reshape(-1, 1)
+         if covariate_names is None:
+@@ -963,16 +963,16 @@ class CausalData:
+         else:
+             names = list(covariate_names)
+         return cls._build(
+-            outcome=np.asarray(outcome),
+-            treatment=np.asarray(treatment),
++            outcome=np.array(outcome),
++            treatment=np.array(treatment),
+             covariates=w,
+             covariate_names=names,
+-            delta=None if delta is None else np.asarray(delta),
+-            weights=None if weights is None else np.asarray(weights),
++            delta=None if delta is None else np.array(delta),
++            weights=None if weights is None else np.array(weights),
+             weights_type=weights_type,
+             weights_estimated=weights_estimated,
+-            cluster=None if id is None else np.asarray(id),
+-            intermediate=None if intermediate is None else np.asarray(intermediate),
++            cluster=None if id is None else np.array(id),
++            intermediate=None if intermediate is None else np.array(intermediate),
+             family=family,
+             treatment_kind="discrete" if treatment_kind is None else treatment_kind,
+             outcome_name=outcome_name,
+@@ -981,12 +981,12 @@ class CausalData:
+             weights_name="weights" if weights is not None else None,
+             cluster_name="id" if id is not None else None,
+             intermediate_name="Z" if intermediate is not None else None,
+-            strata=None if strata is None else np.asarray(strata),
++            strata=None if strata is None else np.array(strata),
+             strata_names=tuple(strata_names or ()),
+             strata_levels=(),
+             encodings=(),
+             backend=None,
+-            treatment_delta=None if treatment_delta is None else np.asarray(treatment_delta),
++            treatment_delta=None if treatment_delta is None else np.array(treatment_delta),
+             treatment_delta_name="DeltaA" if treatment_delta is not None else None,
+             treatment_probabilities=treatment_probabilities,
+             mechanism_law=mechanism_law,
+diff --git a/src/cleverly/estimators/dose_response.py b/src/cleverly/estimators/dose_response.py
+index 160710e6..0cb1f352 100644
+--- a/src/cleverly/estimators/dose_response.py
++++ b/src/cleverly/estimators/dose_response.py
+@@ -26,6 +26,7 @@ from typing import Any, ClassVar, Final, Literal, get_args
+ import numpy as np
+ from joblib import effective_n_jobs
+ 
++from ..learners._settled import fits_a_copy
+ from .._assessment_cache import AssessmentCache, result_cache_token
+ from .._cost_check import cost_checked, fit_threads
+ from .._inference_status import STATUS_RECORDS
+@@ -1716,6 +1717,7 @@ class DoseResponseTMLE:
+             n_jobs=self.n_jobs,
+         )
+ 
++    @fits_a_copy
+     @keeps_learners
+     @records_fit
+     @carries_threads
+diff --git a/src/cleverly/estimators/ep.py b/src/cleverly/estimators/ep.py
+index 953ba612..518c3ec7 100644
+--- a/src/cleverly/estimators/ep.py
++++ b/src/cleverly/estimators/ep.py
+@@ -50,6 +50,7 @@ from typing import TYPE_CHECKING, Any
+ import numpy as np
+ from scipy.special import expit, logit
+ 
++from ..learners._settled import fits_a_copy
+ from .._cost_check import cost_checked, fit_threads, nested
+ from .._support import truncation_reason
+ from .._typing import FloatArray, IntArray
+@@ -1804,6 +1805,7 @@ class EPEstimator:
+         chosen = sizes[int(np.argmin(risks))]
+         return chosen, risks, tuple(seeds), tuple(dict.fromkeys(messages))
+ 
++    @fits_a_copy
+     @keeps_learners
+     @carries_threads
+     @cost_checked()
+diff --git a/src/cleverly/estimators/mediation.py b/src/cleverly/estimators/mediation.py
+index ca7cfabe..a9d1ba1e 100644
+--- a/src/cleverly/estimators/mediation.py
++++ b/src/cleverly/estimators/mediation.py
+@@ -54,6 +54,7 @@ from typing import Any, ClassVar, Final, Literal, NamedTuple
+ 
+ import numpy as np
+ 
++from ..learners._settled import fits_a_copy
+ from .._assessment_cache import AssessmentCache, result_cache_token
+ from .._cost_check import cost_checked, fit_threads, nested
+ from .._planned_fits import PlanBuilder, PlannedFits, count_learner, point_shapes
+@@ -1163,6 +1164,7 @@ class MediationTMLE:
+ 
+     # ------------------------------------------------------------------ fit
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index 0019758d..df8d6638 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -94,6 +94,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Final, Literal, cast, get_args
+ import numpy as np
+ from joblib import effective_n_jobs
+ 
++from ..learners._settled import fits_a_copy
+ from .._cost_check import cost_checked, fit_threads, nested
+ from .._design_width import arm_model_columns
+ from .._inference_status import (
+@@ -2790,6 +2791,7 @@ class TMLE:
+ 
+     # ------------------------------------------------------------------- fit
+ 
++    @fits_a_copy
+     @records_fit
+     @keeps_learners
+     @carries_threads
+@@ -2992,6 +2994,7 @@ class TMLE:
+         with continued_by(resolved):
+             return resolved._fit_prepared(prepared)
+ 
++    @fits_a_copy
+     @carries_threads
+     @cost_checked("_planned_fit_levels")
+     def _fit_levels(self, data: CausalData, levels: Sequence[float]) -> TMLEResultSet:
+@@ -4073,6 +4076,7 @@ class TMLE:
+             draws.append((folds, nuisance, seed))
+         return scaler, tuple(draws)
+ 
++    @fits_a_copy
+     @carries_threads
+     @nested
+     def refit(
+diff --git a/src/cleverly/learners/_settled.py b/src/cleverly/learners/_settled.py
+new file mode 100644
+index 00000000..9e5e184a
+--- /dev/null
++++ b/src/cleverly/learners/_settled.py
+@@ -0,0 +1,75 @@
++"""The settings a fit keeps: a copy whose learners are not the caller's own (X346).
++
++PROTOTYPE of the X346 plan, not reviewed code.
++"""
++
++from __future__ import annotations
++
++import copy
++import functools
++from collections.abc import Callable
++from typing import Any, TypeVar
++
++F = TypeVar("F", bound=Callable[..., Any])
++
++__all__ = ["fits_a_copy", "own_copy", "settled"]
++
++
++def _is_learner(value: Any) -> bool:
++    if isinstance(value, type):
++        return False
++    from ..survival.cox import CoxHazard, StratifiedNelsonAalen
++
++    return isinstance(value, (CoxHazard, StratifiedNelsonAalen)) or (
++        callable(getattr(value, "fit", None)) and callable(getattr(value, "get_params", None))
++    )
++
++
++def own_copy(value: Any, memo: dict[int, Any]) -> Any:
++    """``value`` with every learner cloned; itself when it holds no learner and no list or dict."""
++    if id(value) in memo:
++        return memo[id(value)][1]
++    out = value
++    if _is_learner(value):
++        from ..survival.cox import _clone
++
++        try:
++            out = _clone(value)
++        except Exception:
++            out = value  # the fit names a learner that cannot be cloned, if it reads it
++    elif type(value) is dict:
++        out = {key: own_copy(item, memo) for key, item in value.items()}
++    elif type(value) is list:
++        out = [own_copy(item, memo) for item in value]
++    elif type(value) is tuple:
++        items = tuple(own_copy(item, memo) for item in value)
++        if any(new is not old for new, old in zip(items, value, strict=True)):
++            out = items
++    elif type(value).__module__.partition(".")[0] == "cleverly" and hasattr(value, "__dict__"):
++        state = {key: own_copy(item, memo) for key, item in vars(value).items()}
++        if any(state[key] is not item for key, item in vars(value).items()):
++            out = copy.copy(value)
++            for key, item in state.items():
++                object.__setattr__(out, key, item)
++    memo[id(value)] = (value, out)
++    return out
++
++
++def settled(estimator: Any) -> Any:
++    """A shallow copy of ``estimator`` whose attributes are :func:`own_copy` of its own."""
++    out = copy.copy(estimator)
++    memo: dict[int, Any] = {}
++    for key, item in vars(estimator).items():
++        object.__setattr__(out, key, own_copy(item, memo))
++    return out
++
++
++def fits_a_copy(method: F) -> F:
++    """Run a fit on :func:`settled` settings, so the result keeps no object of the caller's."""
++
++    @functools.wraps(method)
++    def wrapper(self: Any, *args: Any, **kwargs: Any) -> Any:
++        return method(settled(self), *args, **kwargs)
++
++    wrapper.fits_a_copy = True  # type: ignore[attr-defined]
++    return wrapper  # type: ignore[return-value]
+diff --git a/src/cleverly/longitudinal/blip.py b/src/cleverly/longitudinal/blip.py
+index 6878ab17..80ee140c 100644
+--- a/src/cleverly/longitudinal/blip.py
++++ b/src/cleverly/longitudinal/blip.py
+@@ -71,6 +71,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Literal, overload
+ 
+ import numpy as np
+ 
++from ..learners._settled import fits_a_copy
+ from .._assessment_cache import AssessmentCache
+ from .._cost_check import cost_checked, fit_threads, nested
+ from .._inference_status import (
+@@ -1209,6 +1210,7 @@ class BlipProjection:
+ 
+     # ------------------------------------------------------------------ fit
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+diff --git a/src/cleverly/longitudinal/data.py b/src/cleverly/longitudinal/data.py
+index 6c15b1f3..84160758 100644
+--- a/src/cleverly/longitudinal/data.py
++++ b/src/cleverly/longitudinal/data.py
+@@ -1040,7 +1040,7 @@ class LongitudinalData:
+                     matrix_from_columns(frame, block) if block else None for block in blocks
+                 ],
+                 time_varying_names=blocks,
+-                cluster=None if id is None else frame[id].to_numpy(),
++                cluster=None if id is None else np.array(frame[id].to_numpy()),
+                 cluster_name=id,
+                 weights=None if weights is None else column_array(frame, weights),
+                 weights_type=weights_type,
+@@ -1919,7 +1919,7 @@ class LongitudinalData:
+             censoring_names=censoring_names if has_censoring else [],
+             time_varying=[None] * n_times,
+             time_varying_names=[[] for _ in range(n_times)],
+-            cluster=None if id is None else frame[id].to_numpy(),
++            cluster=None if id is None else np.array(frame[id].to_numpy()),
+             cluster_name=id,
+             weights=None if weights is None else column_array(frame, weights),
+             weights_type=weights_type,
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index 9f99e1b2..a8bff0bc 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -86,6 +86,7 @@ from typing import (
+ import numpy as np
+ from sklearn.base import clone
+ 
++from ..learners._settled import fits_a_copy
+ from .._assessment_cache import AssessmentCache, result_cache_token
+ from .._cost_check import cost_checked, fit_threads, in_fit, nested
+ from .._design_width import RegressionWidth, longitudinal_advice
+@@ -8310,6 +8311,7 @@ class _SequentialEstimator:
+         """
+         return profile_phases()
+ 
++    @fits_a_copy
+     @records_fit
+     @keeps_learners
+     @carries_threads
+@@ -13347,6 +13349,7 @@ class IPSI(_SequentialEstimator):
+             **refused,
+         )
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+diff --git a/src/cleverly/longitudinal/structural.py b/src/cleverly/longitudinal/structural.py
+index 57687819..8c76d953 100644
+--- a/src/cleverly/longitudinal/structural.py
++++ b/src/cleverly/longitudinal/structural.py
+@@ -40,6 +40,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Literal
+ import numpy as np
+ from scipy import stats
+ 
++from ..learners._settled import fits_a_copy
+ from .._assessment_cache import AssessmentCache
+ from .._cost_check import cost_checked, fit_threads, nested
+ from .._inference_status import (
+@@ -1972,6 +1973,7 @@ class StructuralNestedMean:
+ 
+     # ------------------------------------------------------------------ fit
+ 
++    @fits_a_copy
+     @records_fit
+     @keeps_learners
+     @carries_threads
+diff --git a/src/cleverly/study.py b/src/cleverly/study.py
+index 6e211f7e..68c17b6e 100644
+--- a/src/cleverly/study.py
++++ b/src/cleverly/study.py
+@@ -8859,7 +8859,9 @@ class IdentifiedEffect:  # numpydoc ignore=PR01
+         >>> sorted(result.estimates)
+         ['ate']
+         """
+-        normalized = self._checked_method(method, overrides)
++        from .learners._settled import settled
++
++        normalized = settled(self._checked_method(method, overrides))
+         assert self._study is not None
+         if self.functional.axis == "trial":
+             return self._estimate_trial(normalized)
+diff --git a/src/cleverly/survival/_longitudinal_data.py b/src/cleverly/survival/_longitudinal_data.py
+index 5f84ba4f..7a0d9086 100644
+--- a/src/cleverly/survival/_longitudinal_data.py
++++ b/src/cleverly/survival/_longitudinal_data.py
+@@ -284,11 +284,11 @@ class ContinuousLongitudinalData:  # numpydoc ignore=PR01
+                 "ContinuousLongitudinalTMLE names at least one time-varying covariate; with "
+                 "none, ContinuousSurvivalTMLE fits a baseline treatment."
+             )
+-        ids_raw = frame[names[0]].to_numpy()
++        ids_raw = np.array(frame[names[0]].to_numpy())
+         starts = numeric_column(frame, names[1], "start")
+         stops = numeric_column(frame, names[2], "stop")
+         codes = numeric_column(frame, names[3], "event")
+-        levels = frame[names[4]].to_numpy()
++        levels = np.array(frame[names[4]].to_numpy())
+         W = np.column_stack([numeric_column(frame, b, "baseline covariate") for b in baseline])
+         L = np.column_stack(
+             [numeric_column(frame, c, "time-varying covariate") for c in time_varying]
+diff --git a/src/cleverly/survival/data.py b/src/cleverly/survival/data.py
+index 30d5a60b..2ace6722 100644
+--- a/src/cleverly/survival/data.py
++++ b/src/cleverly/survival/data.py
+@@ -124,7 +124,7 @@ class ContinuousSurvivalData:
+             raise DataError(
+                 f"event codes {sorted(set(codes) - set(causes))} are not named by causes"
+             )
+-        A = frame[names[2]].to_numpy()
++        A = np.array(frame[names[2]].to_numpy())
+         return cls(
+             T,
+             D.astype(int),
+diff --git a/src/cleverly/survival/engine.py b/src/cleverly/survival/engine.py
+index 5a9e4318..3cd8a257 100644
+--- a/src/cleverly/survival/engine.py
++++ b/src/cleverly/survival/engine.py
+@@ -28,6 +28,7 @@ from typing import TYPE_CHECKING, Any, Final, Literal
+ 
+ import numpy as np
+ 
++from ..learners._settled import fits_a_copy
+ from .._cost_check import cost_checked
+ from .._refusal import NO_ALTERNATIVE, RefusalReason
+ from .._support import Support, donsker
+@@ -1019,6 +1020,7 @@ class ContinuousSurvivalTMLE:
+ 
+     # --------------------------------------------------------------------- fit
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+@@ -1122,6 +1124,7 @@ class ContinuousSurvivalTMLE:
+         """
+         return self._fit_data(data)
+ 
++    @fits_a_copy
+     @carries_threads
+     def refit(
+         self,
+diff --git a/src/cleverly/survival/longitudinal.py b/src/cleverly/survival/longitudinal.py
+index eea08d6f..d0bd713d 100644
+--- a/src/cleverly/survival/longitudinal.py
++++ b/src/cleverly/survival/longitudinal.py
+@@ -42,6 +42,7 @@ from typing import Any, Final, Literal
+ 
+ import numpy as np
+ 
++from ..learners._settled import fits_a_copy
+ from .._cost_check import cost_checked
+ from .._refusal import NO_ALTERNATIVE, RefusalReason
+ from .._survival_time import time_token as _t
+@@ -851,6 +852,7 @@ class ContinuousLongitudinalTMLE:
+ 
+     # ------------------------------------------------------------------ fit
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+diff --git a/src/cleverly/utils/frames.py b/src/cleverly/utils/frames.py
+index 12c5b826..f017eeef 100644
+--- a/src/cleverly/utils/frames.py
++++ b/src/cleverly/utils/frames.py
+@@ -220,8 +220,8 @@ def column_array(frame: nw.DataFrame[Any], name: str, *, dtype: Any = float) ->
+                 f"column {name!r} is read as numbers and holds values that are not ({detail}). "
+                 "Code it numerically first, for example a yes/no outcome as 1/0."
+             ) from None
+-        return np.asarray(cast.to_numpy(), dtype=float)
+-    return np.asarray(series.to_numpy(), dtype=dtype)
++        return np.array(cast.to_numpy(), dtype=float)
++    return np.array(series.to_numpy(), dtype=dtype)
+ 
+ 
+ def numeric_column(frame: nw.DataFrame[Any], name: str, role: str) -> FloatArray:

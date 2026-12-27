@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan.md](plan.md) rev 10 is final ([last review](plan-review-8.md), [answers](plan-remediation-8.md)). Library change, tests, reference pages, study module, design test and pilot script are on the branch, which holds main up to 2026-12-25. No PR.
-- Branches: `claude/project-thread-qairtg` in cleverly-tmle, from main `467d1647`.
-- Open PRs: cleverly-tmle [1329](https://github.com/esbraun/cleverly-tmle/pull/1329), first CI run. Not to be merged before the study is registered.
-- Running jobs: the second pass of the census (`run4.sh`, 18 then 27 studies, 20 draws a cell). `evidence/census/results.py` applies the rule of the plan to its files and writes `results.md`, which holds the studies finished so far.
+- State: [plan.md](plan.md) rev 10 is final ([last review](plan-review-8.md), [answers](plan-remediation-8.md)). Library change, tests, docs, study module, design test and pilot script are on the branch. The CI repair `93253c53` centres both variances of the ratio on the sampling mass of a weighted clustered fit, and pins the estimates that the rule now withholds in older tests.
+- Branches: `claude/project-thread-qairtg` in cleverly-tmle, green at `72a83545`, with main of 2026-12-27 merged after it.
+- Open PRs: cleverly-tmle [1329](https://github.com/esbraun/cleverly-tmle/pull/1329). Not to be merged before the study is registered.
+- Running jobs: the last 11 studies of the census (`run4.sh`, 20 draws a cell), and the implementation review. The pilot has not started.
 - Open decisions: none.
-- Next step: CI green on PR 1329, then the implementation review and the independent review of the finished change. Then the pilot in its own thread ([brief](brief-pilot.md), its commit is set again after the reviews), the declaration, the run and the registration.
+- Next step: the implementation review and the independent review of the finished change. Then the pilot in its own thread ([brief](brief-pilot.md), its commit is set again after the reviews), the declaration, the run and the registration.
 
 ## Log
 
@@ -26,3 +26,5 @@ One dated entry per step, newest last.
 - 2026-12-25: [review 7](plan-review-7.md) and the [design review](design-review.md). Rev 9: a stop rule read on 1,000 draws, larger C and E cells, new pilot rules.
 - 2026-12-25: [review 8](plan-review-8.md), rev 10 and the pilot's brief. Main merged into the branch: its new rule for working-model coefficients reads the 5% line, and the branch gives it that line.
 - 2026-12-25: ten evidence pages got a Recorded before note with a ledger row. PR 1329 opened. The pilot waits for both reviews of the change, as section 8 of the plan says.
+- 2026-12-26: CI repair by another session: `93253c53`, and X327 merged at `72a83545`. CI passed.
+- 2026-12-27: work resumed after a pause.
