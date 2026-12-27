@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: plan rev 2 answers the first plan review and waits for its repeat.
+- State: plan rev 3 answers the second plan review and waits for its repeat.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
@@ -17,3 +17,4 @@ One dated entry per step, newest last.
 - 2026-12-27: claimed for the plan phase, S2.
 - 2026-12-27: [plan](plan.md) rev 1 and its [probes](probes/results.md).
 - 2026-12-27: [plan review](plan-review.md), verdict replan. Plan rev 2 with new [probes](probes/results.md).
+- 2026-12-27: [second plan review](plan-review-2.md), verdict replan. Plan rev 3, all probes run again.
