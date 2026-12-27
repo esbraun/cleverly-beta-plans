@@ -34,7 +34,7 @@ no draw is without a label, and the shown intervals cover .963 to .983.
 | in sample | logit `msm[V]`, `msm[aV]` | 30 | 30 | .958, .959 | .947, .945 |
 
 `cate_projection[V]` of DR-TMLE (declared mechanism, 10 rows a cluster, 1,000 draws, entry 20): site .959 and
-.951 at 20 and 30 clusters, row .947 at 20 (30 not finished).
+.951 at 20 and 30 clusters, row .947 and .953.
 
 ## Harder covariates, equal weights
 
