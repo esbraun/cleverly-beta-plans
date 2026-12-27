@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: plan not started.
-- Branches: none.
+- State: planning.
+- Branches: plans `claude/project-thread-gxy9op`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
