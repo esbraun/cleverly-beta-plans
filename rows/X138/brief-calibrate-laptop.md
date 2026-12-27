@@ -39,15 +39,20 @@ Before launch, first save the old values, which the restore step reads:
 ```powershell
 $KEY = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance"
 $OLD = "$env:USERPROFILE\local-queue\x138-old-settings.txt"
-powercfg /getactivescheme | Out-File $OLD
-powercfg /query SCHEME_CURRENT SUB_SLEEP | Out-File $OLD -Append
-powercfg /query SCHEME_CURRENT SUB_BUTTONS LIDACTION | Out-File $OLD -Append
-"MaintenanceDisabled = $((Get-ItemProperty $KEY -ErrorAction SilentlyContinue).MaintenanceDisabled) (blank: absent)" | Out-File $OLD -Append
-powercfg /powerthrottling list | Out-File $OLD -Append
+if (-not (Test-Path $OLD)) {
+  powercfg /getactivescheme | Out-File $OLD
+  powercfg /qh SCHEME_CURRENT SUB_SLEEP | Out-File $OLD -Append
+  powercfg /qh SCHEME_CURRENT SUB_BUTTONS LIDACTION | Out-File $OLD -Append
+  "MaintenanceDisabled = $((Get-ItemProperty $KEY -ErrorAction SilentlyContinue).MaintenanceDisabled) (blank: absent)" | Out-File $OLD -Append
+  powercfg /powerthrottling list | Out-File $OLD -Append
+}
 ```
 
 Add by hand the power mode shown in Settings, whether updates were already paused and until when,
-and whether Docker Desktop was running. If the file exists from an earlier start, keep it.
+and whether Docker Desktop was running. The block keeps a file from an
+earlier start. Do not change a setting whose old value is not in the file. Settle before launch how
+the elevated lines of "Restore the laptop" will run: if the session has no admin rights, they are
+Eric's step, and the request for his go-ahead names it.
 
 - Mains power on, lid open; Windows power mode **Best performance** (Settings > System > Power).
 - Sleep, hibernate and the lid-close action off while it runs :
@@ -68,7 +73,8 @@ local clones of cleverly-tmle and cleverly-beta-plans (a worktree of a lean clon
 False, the clones were renamed: use `cleverly-tmle` and `cleverly-beta-plans` in the same folder.
 
 The setup writes the variables to a file. A new tool call does not keep them, so start **every**
-later PowerShell call with `. "$env:TEMP\x138-vars.ps1"`.
+later PowerShell call with
+`Invoke-Expression (Get-Content -Raw "$env:TEMP\x138-vars.ps1")`. If `$PW` is empty after it, stop.
 
 ```powershell
 $TM = "C:\Users\erics\Documents\Projects\cleverly-tmle-lean"
@@ -96,6 +102,7 @@ $BASE = & $PY -c "import sys; print(sys._base_executable)"
 @"
 `$TM = "$TM"; `$PL = "$PL"; `$TW = "$TW"; `$PW = "$PW"; `$PY = "$PY"; `$BASE = "$BASE"
 `$OUT = "$OUT"; `$DRY = "`$env:TEMP\x138-dry"; `$LOG = "`$env:TEMP\p02c-run.log"; `$ERR = "`$env:TEMP\p02c-run.err"
+`$OLD = "`$env:USERPROFILE\local-queue\x138-old-settings.txt"
 Set-Location `$PW
 "@ | Set-Content "$env:TEMP\x138-vars.ps1"
 powercfg /powerthrottling disable /path $BASE
@@ -118,7 +125,7 @@ report its output.
 With the laptop idle as above:
 
 ```powershell
-. "$env:TEMP\x138-vars.ps1"
+Invoke-Expression (Get-Content -Raw "$env:TEMP\x138-vars.ps1")
 & $PY rows/X138/probes/p02c_calibrate.py idle --minutes 15
 ```
 
@@ -138,7 +145,7 @@ None of the harness's Windows path except `idle` has run before. Run a dry queue
 folder with an injected crash, then relaunch it:
 
 ```powershell
-. "$env:TEMP\x138-vars.ps1"
+Invoke-Expression (Get-Content -Raw "$env:TEMP\x138-vars.ps1")
 Remove-Item -Recurse -Force $DRY -ErrorAction SilentlyContinue
 & $PY rows/X138/probes/p02c_calibrate.py queue --designs rows/X138/probes/p02c-designs --out $DRY --dry
 & $PY rows/X138/probes/p02c_calibrate.py run --out $DRY --inject '{\"crash_after_fits\": 30}'   # ends with INJECTED CRASH
@@ -158,7 +165,7 @@ The run is one process, about 15-20 h. Start it through WMI so it is not a child
 session's process tree and survives the session ending:
 
 ```powershell
-. "$env:TEMP\x138-vars.ps1"
+Invoke-Expression (Get-Content -Raw "$env:TEMP\x138-vars.ps1")
 $cmd = "cmd.exe /c $PY rows/X138/probes/p02c_calibrate.py run --out $OUT > $LOG 2> $ERR"
 $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine = $cmd; CurrentDirectory = $PW}
 $r.ReturnValue          # must be 0
@@ -183,7 +190,7 @@ is detached, so wait as you do for your other detached runs. Run the check below
 checkpoint at least once an hour: a crash must be relaunched within 2 h of the last ledger line.
 
 ```powershell
-. "$env:TEMP\x138-vars.ps1"
+Invoke-Expression (Get-Content -Raw "$env:TEMP\x138-vars.ps1")
 $id = [int](Get-Content "$env:TEMP\p02c.pid")
 if (Get-Process -Id $id -ErrorAction SilentlyContinue) { "running" } else { "ended" }
 & $PY rows/X138/probes/p02c_calibrate.py status --out $OUT
@@ -191,7 +198,7 @@ Get-Content $LOG -Tail 5
 # hourly checkpoint:
 git add -f rows/X138/probes/p02c-records
 Get-ChildItem rows/X138/probes -Directory -Filter "p02c-attempt-*" | ForEach-Object { git add -f $_.FullName }
-git commit -qm "X138 p02c checkpoint"; git push -q origin claude/x138-calibrate-g
+git commit -qm "X138 p02c checkpoint"; git push -q -u origin claude/x138-calibrate-g
 git status -s; git ls-files $OUT; git status -sb | Select-Object -First 1
 ```
 
@@ -239,7 +246,7 @@ trimming; a restart too late, on different hardware or cores, or a third restart
 reached 20 h before the top-up began. After any `STOP:`:
 
 ```powershell
-. "$env:TEMP\x138-vars.ps1"
+Invoke-Expression (Get-Content -Raw "$env:TEMP\x138-vars.ps1")
 & $PY rows/X138/probes/p02c_calibrate.py status --out $OUT   # save this line for the report
 & $PY rows/X138/probes/p02c_calibrate.py archive --out $OUT --attempt 4
 ```
@@ -268,10 +275,12 @@ Do not report any sealed timing (the log has none). The X138 thread closes `queu
 
 ## Restore the laptop
 
-Once the final push has landed (or at once, if you did not launch), with `$OLD` open:
+Once the final push has landed (or at once, if you did not launch), with `$OLD` open. If setup never
+ran there is no variables file: skip the first three lines. The `powerthrottling` lines may need the
+elevated shell too.
 
 ```powershell
-. "$env:TEMP\x138-vars.ps1"
+Invoke-Expression (Get-Content -Raw "$env:TEMP\x138-vars.ps1")
 powercfg /powerthrottling reset /path $BASE
 powercfg /powerthrottling reset /path $PY
 powercfg /change standby-timeout-ac <old minutes>; powercfg /change hibernate-timeout-ac <old minutes>
@@ -282,7 +291,7 @@ Set-ItemProperty $KEY MaintenanceDisabled <old value> -Type DWord
 Remove-Item "$env:USERPROFILE\local-queue\HOLD"
 ```
 
-`powercfg /query` prints timeouts in seconds, in hex; `/change` takes minutes. Skip a `reset` line
+`powercfg` prints the old timeouts (in seconds) and the lid index in hex; `/change` takes minutes. Skip a `reset` line
 for a path that `$OLD` lists as already disabled. Set the power mode back, resume Windows Update
 unless it was paused before, and start Docker Desktop if it was running. Then read every value
 again, compare with `$OLD`, and say in the report that they match or which one does not.
