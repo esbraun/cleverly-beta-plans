@@ -2,15 +2,16 @@
 
 ## Current state
 
-- State: planning.
+- State: [plan.md](plan.md) rev 1, in review. The change is statistical (a support rule), so the independent challenge follows. No library code before it is closed.
 - Branches: plans `claude/project-thread-gxy9op`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: write the plan.
+- Next step: close the plan review.
 
 ## Log
 
 One dated entry per step, newest last.
 
 - 2026-12-25: row opened.
+- 2026-12-27: claimed, pilots run, plan rev 1.
