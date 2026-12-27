@@ -1,6 +1,6 @@
 ---
 title: Narrow the support scopes that are wider than their studies
-status: merged (cleverly-tmle #1330); one follow-up PR of text and tests from the independent review is open
+status: open for one follow-up PR of text and tests from the independent review (the change itself is in main, cleverly-tmle #1330)
 owner: X342 implementation thread
 next: apply [the tried patch](evidence-review/fix.patch) in a follow-up PR, build the docs, then close the row
 ---
