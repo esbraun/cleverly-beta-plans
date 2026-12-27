@@ -18,3 +18,4 @@ next: Merge cleverly-tmle PR 1333 on green CI, then close the row.
 - 2026-12-25: All findings of the independent review are fixed in `f31a0e55`. The study is written and its [design reviewed twice](design-review.md): no blocker. The sizing pilot is next.
 - 2026-12-25: Sizing pilot done. The study is declared at `89fd4bbc`, with 240,000 fits for the score cell and 160,000 for the longitudinal one. The declared run is next.
 - 2026-12-27: Declared run merged: all 54 gates pass. cleverly-tmle PR 1333 opened.
+- 2026-12-27: Done. PR 1333 merged as `5156b22e`, every CI job green. All 54 gates of `replicate-thin-projections` pass.

@@ -23,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-25: every finding of the independent review is fixed in `f31a0e55`. The study `replicate-thin-projections` is written. Its design review found five points to fix, and a second review of the changes one more, in the text. Four are closed, and the fifth needs the pilot.
 - 2026-12-25: main merged at `2ad10a22`. The sizing pilot is read and the study declared (design-review.md, "Remediation and repeat").
 - 2026-12-27: the four shards of the declared run were merged. All 54 gates pass and every control fails as declared. The rows are committed at `b73fea7a`, and 405 fits replayed on the code after the merge of main are identical. The study is registered at `018cb821`. cleverly-tmle PR 1333 is open and waits for CI.
+- 2026-12-27: main merged again and the declared run published. PR 1333 merged as `5156b22e` with every CI job green.
