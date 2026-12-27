@@ -1,9 +1,9 @@
 ---
 order: 294
 title: [Audit two-fold single-split coverage](scope.md)
-status: five folds pass for `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`, two folds do not; `BlipProjection` second look and the last repeated fits to run
+status: five folds pass for `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`, two folds do not; every repeated fit is read; only the `BlipProjection` second look is left to run
 owner: thread "Build two-fold coverage study (X310)"
-next: Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.md`) and the laptop finishes the repeated fits (`rows/X310/runner-brief-7.md`, `queue/85.md`); then the row thread reads both and the registration thread packs the study and opens the library PR.
+next: Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.md`, due about December 31); then the row thread reads it, and the registration thread packs round 1 and opens the library PR.
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: Google draws the `BlipProjection` second look (`rows/X310/runner-brief-6.m
 - 2026-12-24: `TMLE` runs again at its present standard error, on new seeds ([round 2](round-2/declaration.md), reviewed twice): the refit of the first draws moved a gate, and five folds with adaptive learners were never read at that standard error.
 - 2026-12-25: round 2, stage 1 read ([reading](readings/round-2-stage-1.md)): all controls hold, five folds pass every gate in both cells, two folds under-cover against ten with adaptive learners. The declared second look of `tmle:ad` remains ([brief 9](runner-brief-9.md)).
 - 2026-12-25: round 2 of `TMLE` read in full ([reading](readings/round-2.md)): two folds a K defect, five folds pass every gate, all controls hold.
+- 2026-12-27: repeated two-fold fits of `SequentialDR` and `LongitudinalIPSI` read ([reading](readings/repeat-sdr-ipsi.md)): a clean repair for `LongitudinalIPSI`, not for `SequentialDR`, which withholds 5.8% of its standard errors. The refusal stays as built.

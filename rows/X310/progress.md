@@ -6,7 +6,7 @@
   registration ([registration-plan.md](registration-plan.md), section 9 for what is built).
 - Eric, 2026-12-24, on a card: one split of two to four folds is refused for `TMLE`, `LTMLE`, `SequentialDR` and `LongitudinalIPSI`. It is on the library branch, with an error
   that names five folds.
-- cleverly-tmle branch `claude/x310-two-fold` (no PR: it waits for briefs 6 and 7). It holds the declaration, driver, sizing and design test ([declaration.md](declaration.md)), the
+- cleverly-tmle branch `claude/x310-two-fold` (no PR: it waits for brief 6). It holds the declaration, driver, sizing and design test ([declaration.md](declaration.md)), the
   fold-count support key ([report](fold-axis-report.md), [review](fold-axis-review.md)), the packaging command, the results section, the refusal and the registered `five-fold-cvtmle`.
   `claude/x310-run-2` pins the run commit `feec0717`: do not push to it. Do not run briefs 6 or 7 from the library branch: it refuses their fits.
 - **`TMLE`'s standard error changed on main after the run commit** (PR #1257, X151-F18). Its estimates and every other estimator's fits reproduce bit for bit on the merged
@@ -24,8 +24,8 @@
 - `TMLE` has its outcome: [readings/stage-3-tmle.md](readings/stage-3-tmle.md). Rows on plans `claude/x310-stage-3-ckpt`; keep it.
 - Stage 2 is read in full: [readings/stage-2.md](readings/stage-2.md), with the repeats of `TMLE` and `LTMLE` ([reading](readings/repeat-tmle-ltmle.md)).
   Keep every checkpoint branch (`claude/x310-run-2-ckpt`, `claude/x310-stage-2-ckpt`, `claude/x310-stage-3-ckpt`, `claude/x310-repeat-ckpt`) until the study registers.
-- To run: [brief 6](runner-brief-6.md) (Google, `blip:ad` second look) and [brief 7](runner-brief-7.md) (laptop, repeats for `SequentialDR` and
-  `LongitudinalIPSI`). They are the last runs of round 1.
+- The repeats of `SequentialDR` and `LongitudinalIPSI` ([brief 7](runner-brief-7.md)) are read ([reading](readings/repeat-sdr-ipsi.md)). To run: only
+  [brief 6](runner-brief-6.md) (Google, `blip:ad` second look), the last run of round 1.
 - Then check out the pinned commit and run `python -m tests.studies.two_fold_run read --inputs <every directory that holds a run.json> --output <dir>`:
   about 30 minutes for the cloud part, so run it in the background. Then register the study.
 - `read` works only on the commit that drew the rows. Later stages must keep `src`, `tests/studies`,
@@ -96,3 +96,4 @@ One dated entry per step, newest last.
 - 2026-12-25: round 2 read in full.
 - 2026-12-25: round 2 of `TMLE` packed at `36822f11` (`tests/canonical/two_fold/round-2`): the committed rows give [its reading](readings/round-2.md). The page has the final numbers. Round 1 is
   packed after briefs 6 and 7 are read; 12 tests of its package fail until then.
+- 2026-12-27: brief 7 read.
