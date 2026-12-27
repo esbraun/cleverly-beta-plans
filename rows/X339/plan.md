@@ -1,6 +1,6 @@
 # X339 plan: point working-model floors hold only for the models that the study ran
 
-Rev 2, 2026-12-27
+Rev 3, 2026-12-27
 
 Code is cited at cleverly-tmle `45645f68`. `_kinds` is `src/cleverly/estimators/_estimand_kinds.py`,
 `_lkinds` is `src/cleverly/longitudinal/_estimand_kinds.py`, `_status` is
@@ -53,7 +53,7 @@ status name from `few_cluster_estimand_plugin` to `unmeasured_estimand_plugin`; 
   default floor of 10 for every estimate. That is X54's rule for all kinds, not a working-model entry.
 - Observation weights. They lower the effective count that every kind compares with its floor. With `exp(W)`
   that count still reaches the stacked logit entry of 15 on 46% of draws at 20 clusters and 87% at 30, and a few of
-  those intervals carry no label (6% and 19% of the two V coefficients at 30, covering .932 and .957). The study
+  those intervals carry no label (6% and 19% of the two V coefficients at 30, covering .932 and .957; [plan-review.md](plan-review.md), finding 8). The study
   ran no weights, for any kind, and its page says so. This is X54's rule for all kinds.
 - 40 clusters or more. No floor of any kind reaches past 40.
 
@@ -97,9 +97,9 @@ all that this rule gives those intervals. It does not repair them.
 | `retarget`, truncation curve, refutations | covered: they pass the same call and the stored arrays (tests 9 and 10) |
 | saved and loaded results | covered: the arrays are stored, no callable is read (test 9) |
 | two-phase and case-control designs | refuse both models (`two_phase.py:1057-1070`) |
-| missing outcomes and treatments | covered: the projection averages over all rows, and so do the checks (test 7) |
+| missing outcomes and treatments | covered: the projection averages over all rows, and so do the checks (test 9) |
 | contrasts after the fit | read 40 already ("derived after the fit") |
-| jackknife | covered for a stacked `msm`, the one combination that it runs (test 7). In sample, and for a stacked projection, it is refused |
+| jackknife | covered for a stacked `msm`, the one combination that it runs (test 9). In sample, and for a stacked projection, it is refused |
 | replicate weights | treat the two floor statuses as one set (`replicate.py:115`) |
 | data without clusters | returns before the checks, no floor applies |
 | the study's own call (`few_cluster_point_estimands.py:769`) | must pass the model too (section 3) |
@@ -137,8 +137,9 @@ or site terms at an entry's count, the check for that condition goes.
 1. **New `src/cleverly/_model_scope.py`.** Move `_between_cluster_term`, `_loadings`, `cells_read` and
    `_cluster_shares` there from `_lkinds:261-355`, with `_FLAT`, unchanged in arithmetic, and add
    `equal_weights(weights, rows)` from `_lkinds:215`. Their arguments become arrays (`design`, `weights`,
-   `cluster`, `observation_weights`), because the point and longitudinal containers differ. `_lkinds` and
-   `longitudinal/estimator.py:395` import them. This is the one shared check of the acceptance criteria.
+   `cluster`, `observation_weights`), because the point and longitudinal containers differ. `_lkinds` keeps a thin
+   `cells_read(model, data)` that unpacks the arrays, so the import (`:395`) and the call (`:6974`) in
+   `longitudinal/estimator.py` do not change, and other rows edit that function. This is the one shared check of the acceptance criteria.
    - B reads rows with positive observation weight in both estimators. Today `LTMLE` reads all rows, so an
      unequal projection weight on a row that counts for nothing took the model off its entry. That is the only `LTMLE` label
      that can move, from 40 to its entry, and test 7 pins it.
@@ -155,7 +156,8 @@ or site terms at an entry's count, the check for that condition goes.
    Update the module docstring (`:3-10`).
 3. **`tmle.py`.** Build the record beside `family` (`:9898`) when `family` is not `None` and the data have
    clusters, and pass it at `:9927`. Without a family every kind reads the default floor, and without clusters no floor
-   applies. In both cases the call skips the classifier's model branches through a scope that sets no reason.
+   applies. In both cases pass `PointModelScope.unread()`, a record without any reason: the link and the
+   name count are read as today, and nothing else is. `None` is only for a fit that has no such model.
 4. **`_status`.** No new constant. The comment on `"msm_cluster_share"` (`:544`) says that both estimators read it, and why
    the point study's lower percentile is not used. Bring the comment on the table (`:525-528`) and the status
    reason (`:1751`) up to date.
@@ -176,16 +178,16 @@ the status. Each row names the mutation that must make it fail.
 | test | case | fails when |
 | --- | --- | --- |
 | 1 | one term and three strata: the whole-sample coefficient reads 40 | T is dropped |
-| 2 | weights absent and constant keep the entry; weights by row, and by arm, read 40 | B returns true |
+| 2 | weights absent and constant keep the entry; weights by row, and by arm, read 40, and `estimate.support` is experimental | B returns true |
 | 3 | V by row keeps the entry on every coefficient. With V by site, and with V by site plus W beside a W term, every coefficient reads 40, the intercept and `a` too. The test asserts that the share of the intercept is above .75 at its seed, so that D cannot stand in for C. The site case runs for `msm` and both projections, the combined case for `msm` | C returns false; C tests one column at a time |
 | 4 | V an indicator held in 6 of 32 clusters: `msm[V]` and `msm[aV]` read 40, `msm[1]` and `msm[a]` keep the entry. Held in 2 clusters the interval is withheld already, which hides the status. A lognormal V at a seed whose share is below .75 reads 40 | D returns ones; D is applied to the whole model |
 | 5 | three arms, for `msm` and for a projection of one pair, read 40 | A is dropped |
 | 6 | a dose reads 40 (`density_bins=4`, GLM). It is a route case: without A it reaches B, so it does not isolate A | the dose raises |
 | 7 | an unequal projection weight on a row of observation weight 0 keeps the entry, point and `LTMLE` | B reads all rows |
 | 8 | tests 2 to 4 in sample and stacked, and 3 and 4 for `DRTMLE` with a declared mechanism | a family skips the call |
-| 9 | the reading holds after `retarget`, after `save` and `load`, with the jackknife on a stacked `msm`, with a missing outcome, with a missing treatment, and on the composite missing-data route | a route drops the scope |
+| 9 | the reading holds after `retarget`, after `save` and `load`, with the jackknife on a stacked `msm`, with a missing outcome, with a missing treatment, and on the composite missing-data route (in sample: a missing treatment refuses cross-fitting). An `msm=` fit without clusters, and one with clusters and `repeats=2`, run and read what they read today | a route drops the scope, or passes `None` |
 | 10 | psi, SE, interval, p-value, `reference_df`, one contrast and a truncation curve equal those of the same fit with the checks patched out, exactly | the label moves a number |
-| 11 | on 200 draws of the study's `equal10` and `unequal_informative` laws at 9, 15 and 30 clusters, at most 10% of W1's coefficients leave their entry (8% at most in 1,500; at .85 it is 31% or more) | the bound is set too high |
+| 11 | on 1,000 draws, with seeds declared before the run, of the study's `equal10` and `unequal_informative` laws at 9, 15 and 30 clusters, at most 10% of W1's coefficients leave their entry (8% at most in 1,500; at .85 it is 32% or more). It reads the design and fits nothing | the bound is set too high |
 | 12 | the shared functions give the arrays of explicit small matrices for a longitudinal model, and a longitudinal fit reads what it read before | the move changes `LTMLE` |
 
 Existing stubs (`:222`, `:232`) pass a small `PointModelScope`. The snapshot test
@@ -237,7 +239,7 @@ review. The table was read from the branches on 2026-12-27.
 | X341 (PR 1332) | one line of `tmle.py` (`:5217`) | either order |
 | X337 | `tmle.py` in many places, none at the call, `_status`, `_msm_estimates`, `docs_map.py`, `inference.md`, `msm-projections.md`, `conditional-effects.md` | either order; whoever is second merges the text of the pages |
 | X332 | `tmle.py` up to `:9828`, just above the call that this row edits, and from `:11055`, and `inference.md` | either order; learned rules never reach the changed branches |
-| X340 (PR 1329) | `longitudinal/estimator.py`, which imports `cells_read`, `_status`, `inference.md` | either order; if it lands first, take its `_msm_estimates` and change the import alone |
+| X340 (PR 1329) | `longitudinal/estimator.py`, which imports `cells_read`, `_status`, `inference.md` | either order; if it lands first, take its `_msm_estimates` as it is |
 | X338 (waits for X340) | will edit the same `_msm_estimates` | this row should land first, since it only moves the helper |
 
 After each merge of main, rerun the docs-map test. None of these branches edits `_kinds`, `_lkinds` or `test_estimand_floors.py`.
