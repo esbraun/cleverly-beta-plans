@@ -83,6 +83,46 @@ index 39791786..2df906ec 100644
              treatment_delta_name="DeltaA" if treatment_delta is not None else None,
              treatment_probabilities=treatment_probabilities,
              mechanism_law=mechanism_law,
+diff --git a/src/cleverly/data/known_mechanism.py b/src/cleverly/data/known_mechanism.py
+index 08515bbc..f3f8eada 100644
+--- a/src/cleverly/data/known_mechanism.py
++++ b/src/cleverly/data/known_mechanism.py
+@@ -667,6 +667,9 @@ class KnownMechanism:
+         if self.source not in ("array", "mapping", "columns"):
+             raise ValueError(f"source must be 'array', 'mapping' or 'columns'; got {self.source!r}")
+         check_mechanism_law(self.law)
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
+ 
+     @property
+     def n(self) -> int:
+@@ -974,6 +977,9 @@ class KnownNodeMechanisms:
+ 
+     def __post_init__(self) -> None:
+         check_mechanism_law(self.law)
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
+ 
+     @property
+     def declares_treatment(self) -> bool:
+diff --git a/src/cleverly/data/replicates.py b/src/cleverly/data/replicates.py
+index 684d7b51..aff602ca 100644
+--- a/src/cleverly/data/replicates.py
++++ b/src/cleverly/data/replicates.py
+@@ -424,6 +424,11 @@ class ReplicateWeights:
+     indicator: BoolArray | None
+     positive: BoolArray
+ 
++    def __post_init__(self) -> None:
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
++
+     @property
+     def n_replicates(self) -> int:
+         """The number of replicate columns, :math:`R`."""
 diff --git a/src/cleverly/estimators/dose_response.py b/src/cleverly/estimators/dose_response.py
 index 160710e6..302070da 100644
 --- a/src/cleverly/estimators/dose_response.py
@@ -181,10 +221,10 @@ index 0019758d..5d541597 100644
      def refit(
 diff --git a/src/cleverly/learners/_settled.py b/src/cleverly/learners/_settled.py
 new file mode 100644
-index 00000000..ace89529
+index 00000000..bc0be729
 --- /dev/null
 +++ b/src/cleverly/learners/_settled.py
-@@ -0,0 +1,133 @@
+@@ -0,0 +1,141 @@
 +"""The settings a fit keeps: a copy whose learners are not the caller's own (X346).
 +
 +PROTOTYPE of the X346 plan, not reviewed code.
@@ -198,6 +238,7 @@ index 00000000..ace89529
 +from collections.abc import Callable, Iterator
 +from contextlib import contextmanager
 +from contextvars import ContextVar
++from dataclasses import is_dataclass
 +from enum import Enum
 +from types import MappingProxyType
 +from typing import Any, TypeVar
@@ -219,6 +260,10 @@ index 00000000..ace89529
 +    )
 +
 +
++def _is_ours(kind: type) -> bool:
++    return kind.__module__.partition(".")[0] == "cleverly"
++
++
 +def _is_container(value: Any) -> bool:
 +    """A prepared data container or a study: it owns its arrays, and they are read-only."""
 +    return hasattr(type(value), "from_frame") or type(value).__name__ == "CausalStudy"
@@ -231,6 +276,7 @@ index 00000000..ace89529
 +
 +    def keep(out: Any) -> Any:
 +        memo[id(value)] = (value, out)  # ``value`` too, so that its id is not used again
++        memo[id(out)] = (out, out)
 +        return out
 +
 +    kind = type(value)
@@ -239,8 +285,10 @@ index 00000000..ace89529
 +
 +        try:
 +            return keep(_clone(value))
-+        except (TypeError, RuntimeError):
++        except Exception:  # the fit refuses such a learner by name if it uses it
 +            return keep(value)
++    if kind.__name__ in ("Series", "DataFrame") and kind.__module__.startswith("pandas"):
++        return keep(value.copy())
 +    if isinstance(value, np.ndarray):
 +        if value.flags.owndata and not value.flags.writeable:
 +            return value
@@ -267,7 +315,7 @@ index 00000000..ace89529
 +            return value
 +        return keep(kind._make(items) if hasattr(kind, "_make") else kind(items))
 +    if (
-+        kind.__module__.partition(".")[0] == "cleverly"
++        (_is_ours(kind) or (is_dataclass(value) and any(map(_is_ours, kind.__mro__))))
 +        and not isinstance(value, (type, Enum))
 +        and hasattr(value, "__dict__")
 +        and not _is_container(value)
@@ -281,24 +329,24 @@ index 00000000..ace89529
 +    return value
 +
 +
-+#: Whether the caller of the next fit settled its engine already.
-+_HELD: ContextVar[bool] = ContextVar("cleverly_settled", default=False)
++#: What the caller of the next fit copied already, by the ``memo`` of :func:`own_copy`.
++_HELD: ContextVar[Any] = ContextVar("cleverly_settled", default=None)
 +
 +
 +@contextmanager
-+def already_settled() -> Iterator[None]:
-+    """The first :func:`fits_a_copy` call inside runs on its engine itself."""
-+    token = _HELD.set(True)
++def already_settled(memo: Any) -> Iterator[None]:
++    """A :func:`fits_a_copy` call inside keeps the copies in ``memo`` and copies only the rest."""
++    token = _HELD.set(memo)
 +    try:
 +        yield
 +    finally:
 +        _HELD.reset(token)
 +
 +
-+def settled(estimator: Any) -> Any:
++def settled(estimator: Any, memo: Any = None) -> Any:
 +    """A shallow copy of ``estimator`` whose attributes are :func:`own_copy` of its own."""
 +    out = copy.copy(estimator)
-+    memo: dict[int, Any] = {}
++    memo = {} if memo is None else memo
 +    for key, item in vars(estimator).items():
 +        object.__setattr__(out, key, own_copy(item, memo))
 +    return out
@@ -310,9 +358,9 @@ index 00000000..ace89529
 +    @functools.wraps(method)
 +    def wrapper(self: Any, *args: Any, **kwargs: Any) -> Any:
 +        held = _HELD.get()
-+        token = _HELD.set(False)
++        token = _HELD.set(None)
 +        try:
-+            return method(self if held else settled(self), *args, **kwargs)
++            return method(settled(self, held), *args, **kwargs)
 +        finally:
 +            _HELD.reset(token)
 +
@@ -421,7 +469,7 @@ index 75eabed5..f99d5677 100644
      @keeps_learners
      @carries_threads
 diff --git a/src/cleverly/study.py b/src/cleverly/study.py
-index 6e211f7e..9f0bfba6 100644
+index 6e211f7e..619fdf4e 100644
 --- a/src/cleverly/study.py
 +++ b/src/cleverly/study.py
 @@ -7300,6 +7300,9 @@ class CausalStudy:
@@ -444,7 +492,7 @@ index 6e211f7e..9f0bfba6 100644
 +        memo: dict[int, Any] = {}
 +        normalized = own_copy(self._checked_method(method, overrides), memo)
 +        effect = own_copy(self, memo)
-+        with already_settled():
++        with already_settled(memo):
 +            return effect._run_method(normalized)
 +
 +    def _run_method(self, normalized: EstimationMethod) -> Any:
