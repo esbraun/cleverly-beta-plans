@@ -28,7 +28,8 @@ before that keeps the path its `row.md` names, and still gets the independent re
 
 - **Reviewer.** From outside the row, on a different model family when one is available. It forms its
   findings before it opens the row's reviews, and tries small numerical examples of its own.
-- **Asking.** Set the status to "waiting for independent review" with the commit. The coordinator
+- **Asking.** Set the status to "waiting for independent review" with the commit. For a finished change, set the
+  [hold](process.md#holds) in the same PR. The coordinator
   starts it from [step-prompts.md](step-prompts.md) section 2 or 5; with no coordinator, the row's session does.
   The report goes in `independent-plan-review.md` or `independent-review.md`.
 - **Checking.** A session that did not write the change checks each finding before anyone acts on it,
