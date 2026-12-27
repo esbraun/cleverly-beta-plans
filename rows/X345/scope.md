@@ -30,7 +30,7 @@ A constant inside the range is shown as well: with arm 0 at 5 in every row and b
 
 - [X336](../X336/scope.md): score calibration of a yes/no outcome, and empty arms under replicate weights.
 - [X343](../X343/scope.md): longitudinal working models under a linear link.
-- [X327](../X327/scope.md): structural nested means only.
+- [X327](https://github.com/esbraun/cleverly-beta-plans/blob/1d7f3c3b926cde32cde52e436c9c4214b039aa89/rows/X327/scope.md): structural nested means only.
 - X319 (closed): projection coefficients that few rows decide.
 
 ## First step

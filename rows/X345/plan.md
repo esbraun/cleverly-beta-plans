@@ -35,7 +35,7 @@ No paper was read. The plan makes no claim that needs one: section 2 is arithmet
 
 - An arm with one or two different values. Its interval is shown; X337 labels it experimental when the predictions sit near an end of the range.
 - Pooled working models where a group smaller than a regimen's followers at one level, or than an arm by modifier cell, sets a coefficient: [X343](../X343/scope.md) for longitudinal models. F41 records the limit for point models.
-- Structural nested means: [X327](../X327/plan.md).
+- Structural nested means: [X327](https://github.com/esbraun/cleverly-beta-plans/blob/1d7f3c3b926cde32cde52e436c9c4214b039aa89/rows/X327/plan.md).
 - The parametric g-formula when only one regimen's followers are constant. Its outcome model pools every history, so the followers do not decide its standard error. X343 gets this case.
 - A continuous dose has no levels, so a longitudinal fit of one is checked over the pooled followers only.
 
