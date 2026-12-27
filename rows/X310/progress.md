@@ -97,3 +97,5 @@ One dated entry per step, newest last.
 - 2026-12-25: round 2 of `TMLE` packed at `36822f11` (`tests/canonical/two_fold/round-2`): the committed rows give [its reading](readings/round-2.md). The page has the final numbers. Round 1 is
   packed after briefs 6 and 7 are read; 12 tests of its package fail until then.
 - 2026-12-27: brief 7 read.
+- 2026-12-27: the page reports the repeated fits of all four estimators, with their three limits. The refusal stays as built: two or more distinct splits run, and the message names five folds. Left: brief 6,
+  then the full read, the package of round 1, the roadmap item, a last merge of main and the PR.
