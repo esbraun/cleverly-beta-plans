@@ -25,10 +25,10 @@ Findings are proposals until verified. The fixes land in cleverly-tmle pull requ
 | 02 | backends_and_api to categorical_incremental_design | [read](batch-02.md) |
 | 03 | categorical_incremental_exact to continuous_msm_weighted_fluctuation | [read](batch-03.md) |
 | 04 | continuous_survival to cumulative_bound_rate_design | [read](batch-04.md) |
-| 05 | curve_assessment to drtmle_missing | not started |
-| 06 | drtmle_missing_multi_arm to few_cluster_point_laws | not started |
-| 07 | few_cluster_reference to incremental_tilt_range_support | not started |
-| 08 | inference to learned_regimen_three_node_adaptive_design | not started |
+| 05 | curve_assessment to drtmle_missing | [read](batch-05.md) |
+| 06 | drtmle_missing_multi_arm to few_cluster_point_laws | [read](batch-06.md) |
+| 07 | few_cluster_reference to incremental_tilt_range_support | [read](batch-07.md) |
+| 08 | inference to learned_regimen_three_node_adaptive_design | [read](batch-08.md) |
 | 09 | learned_regimen_three_node_design to learned_rule_strata_design | not started |
 | 10 | learned_rule_strata_harness to longitudinal_masks | not started |
 | 11 | longitudinal_memory_guard to mediation_registry | not started |
