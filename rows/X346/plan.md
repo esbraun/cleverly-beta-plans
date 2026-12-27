@@ -1,8 +1,8 @@
 # X346 plan: a result owns its data and its settings
 
-Rev 1, 2026-12-25
+Rev 2, 2026-12-27
 
-Code is cited at cleverly-tmle `7a92b8cf`, paths under `src/cleverly/`. Probes and the tried fix are in [evidence/](evidence/).
+Code is cited at cleverly-tmle `45645f68` (`longitudinal/structural.py` lines at `7a92b8cf`), paths under `src/cleverly/`. Probes and the tried fix are in [evidence/](evidence/).
 
 ## 0. Sources
 
@@ -16,7 +16,8 @@ Two parts, one PR each.
 | part | the caller changes | what moves today | severity |
 | --- | --- | --- | --- |
 | **A. data** | the data frame, in place, such as `df.loc[df.A == 1, "Y"] = 0` | **the next estimate from the same study: 1.48 becomes -1.94, with no warning.** A refit of a kept result moves the same way, and so does every refutation | S1: a silent wrong estimate from ordinary pandas code |
-| **B. settings** | a learner, in place or replaced on the estimator; any other setting of a point estimator | the license of an in-sample tilt, the learner names, notes and summary, every refit | S2, as opened |
+| **B. settings and question** | a learner, in place or replaced on the estimator; any other setting of a point estimator | the license of an in-sample tilt, the learner names, notes and summary, every refit | S2, as opened |
+| | the declared question: a regimen dict or array, the learner inside a learned rule | **the next estimate from the same `effect`: 0.676 becomes 0.797, and 0.578 becomes 0.628, with no warning** | S1, the same symptom as A |
 
 Part A was found while triaging the row. It is the same defect in another object, so it is fixed here (`guide/science.md`, "Defects found along the way").
 
@@ -53,12 +54,11 @@ One path is safe already: the longitudinal replay recipe clones its learners (`l
 
 **Out of scope.**
 
-- A caller who edits the result itself, such as `result.estimator.outcome_learner = x` or `result.data.outcome[0] = 5`. `result.estimator` is the
-  result's own, so this is the way to change a refit on purpose. The docs say so.
+- A caller who edits the settings on the result, such as `result.estimator.outcome_learner = x`. `result.estimator` is the result's own, so this is
+  the way to change a refit on purpose, and it reaches no other result of the study. The docs say so.
+- A caller who forces a write into a container, through `.base` or `setflags`. An ordinary write into its arrays is refused.
 - State inside an object that cleverly cannot copy: a user's own policy class or function, the values a function reads, and a
-  learner that cannot be cloned. A fit that uses the last one is refused already.
-- `result.identified_effect`, the declared question, which several fits share. After a fit no refit or reading takes a learner from it.
-  A test holds that.
+  learner that cannot be cloned.
 
 ## 2. Theory
 
@@ -72,15 +72,17 @@ The row follows the statistical path, because after a changed learner a license 
 
 | check | result |
 | --- | --- |
-| estimates, variances, influence curves, statuses, labels and summaries of all 253 sweep kinds (850 estimates), against main ([same_numbers.py](evidence/same_numbers.py)) | equal bit for bit |
+| estimates, variances, influence curves, statuses, labels and summaries of all 253 sweep kinds (850 estimates), against main `45645f68` ([same_numbers.py](evidence/same_numbers.py)) | equal bit for bit |
 | kinds that still reach a learner or an estimator of the caller's, hazard libraries counted | 0 of the 251 the probe can walk |
 | readings after the caller's change ([readers.py](evidence/readers.py)) | none move; on main 7 of 11 do |
+| `simulated_confounding` on a learned rule and on a tuned policy cap that hold a learner ([operations_after_fit.py](evidence/operations_after_fit.py)) | equal to main. Rev 1's design refused both |
+| a second estimate and a refit after edits of the declared question, array regimens included ([caller_edits.py](evidence/caller_edits.py), [caller_edits_2.py](evidence/caller_edits_2.py)) | do not move |
+| a refit after `fit_data` and an edited hazard learner ([fit_data_edits.py](evidence/fit_data_edits.py)) | does not move; on main .0951 becomes .0908 |
+| `study.data.outcome[:300] = 0` | refused, as on main |
+| two results of one `effect` ([own_each.py](evidence/own_each.py)) | share no learner with each other or with the study's question; the estimator and the effect of one result hold the same one |
 | data after an in-place edit ([data_edit.py](evidence/data_edit.py), [study_edit.py](evidence/study_edit.py)) | does not move |
-| cost of the copy, per fit | 0.13 ms with default learners, 0.6 ms with a Super Learner of four |
-| about 8,300 targeted tests | two fail for a reason: they assert that the learner is the caller's own object (section 4). The other failures need study files that the lean checkout lacks |
-
-One run of 373 modules hit its time limit at 8% with one failure that was not identified. The later runs cover the modules that spy on an
-estimator or a learner. The implementation finds that test, through CI at the latest.
+| cost of the copy, per fit | 0.13 ms with default learners, 0.6 ms with a Super Learner of four, and 0.14 ms for the question on the study route |
+| 7,600 tests in 147 modules, the memory guards and all of `test_simulated_confounding*` included | three fail for a reason: they assert the old sharing or write into a container (section 4, test 7). Every other failure is a committed study file that the lean checkout lacks |
 
 **2. Which routes reach the code?**
 
@@ -88,6 +90,8 @@ estimator or a learner. The implementation finds that test, through CI at the la
 | --- | --- |
 | folds, repeats, weights, clusters, strata, replicate weights, two-phase and case-control data | covered: sweep kinds, tests 1 and 6 |
 | `refit()` on every engine | covered. `TMLE.refit` and `ContinuousSurvivalTMLE.refit` do not pass through `fit`, so each takes the copy itself |
+| `fit_data` of the two exact-time engines | covered: decorated, test 2 |
+| operations after the fit that compare the estimator with the declared question | covered: both hold the same copies, test 8 |
 | bootstrap, jackknife and replicate refits inside a fit | untouched: they run on the copy the fit made |
 | two levels of an intermediate | covered: both results hold the one copy the fit made |
 | saved and loaded results | covered: test 3. A learner changed before the save used to be saved |
@@ -106,6 +110,8 @@ estimator or a learner. The implementation finds that test, through CI at the la
 | a learner without working `get_params` | refused | refused, same error |
 | `CoxHazard`, which `sklearn.clone` cannot copy | refit moves | does not move, through `survival/cox.py:1116` |
 | a learned rule, a tuned policy or a dict of settings that holds a learner | shared | copied, one level at a time |
+| a regimen given as arrays; a dict or list subclass; a mapping proxy; a named tuple | shared | copied by kind; the arrays read-only |
+| a list or dict that contains itself | runs | runs: the memo is filled before the items |
 
 **4. What ends the row?** For either part: a number of an unchanged fit moves and the cause is the copy, or the copy costs more than 1% of
 the cheapest fit in the refutation loops. Neither happened.
@@ -114,29 +120,62 @@ the cheapest fit in the refutation loops. Neither happened.
 
 ### Part A
 
-1. `utils/frames.py`, `column_array`: `np.array(...)` in place of `np.asarray(...)`, on both returns.
+1. `utils/frames.py`, `column_array`: copy when the array does not own its memory, on both returns. A cast that already made a new array is not copied again.
 2. The reads that skip it: `data/causal_data.py:842-886` (treatment, cluster, intermediate, replicate columns), `longitudinal/data.py:1043` and `:1922`,
-   `survival/data.py:127`, `survival/_longitudinal_data.py:287-291`, `survival/engine.py:1100`.
-3. `CausalData.from_arrays` and the array forms of `treatment_probabilities` and `censoring_probabilities`: copy on entry.
+   `survival/data.py:127`, `survival/_longitudinal_data.py:287-291`, `survival/engine.py:1100`. The same rule there.
+3. `CausalData.from_arrays` and the array forms of `treatment_probabilities` and `censoring_probabilities`: copy on entry, with `np.shares_memory` for the covariate matrix.
 4. The `with_*` methods that take a caller's array (`with_outcome`, `with_treatment`, `with_weights`, `with_extra_covariate`, and the longitudinal
    ones): copy when the stored array would share memory. Internal callers hand over fresh arrays, so test with `np.shares_memory` which need it.
+5. **The containers refuse writes.** `freeze_arrays(self)` in `__post_init__` of `CausalData` (and so `MediationData`), `LongitudinalData`,
+   `ContinuousSurvivalData` and `ContinuousLongitudinalData` stores a read-only view of each array, and of each array in a tuple. A view costs no memory and
+   leaves the flags of the array that was passed in alone. Main refuses such a write only for the columns that pandas happened to share, so without this step
+   part A would turn a refusal into a silent wrong estimate.
 
-The copies hold 8 bytes per row for each column that was shared, at most two. The memory guards' tests pass on the tried fix.
+**What step 5 costs.** `learners/_fitting.py:729`, `owned`, copies read-only learner input, because a learner may write to it. The covariate matrix is now read-only, so a
+learner call on it makes one short-lived copy: 2.5 ms for 100,000 rows by 20 columns. In return, a learner that writes to its input can no longer
+corrupt the study's covariates. The longitudinal designs work this way already. The implementation measures peak memory at the largest cell of the point
+memory guard and updates its model if a learner's copy is missing from it.
+
+A saved result may load with writable arrays. They are that result's own.
 
 ### Part B
 
 1. **New module `learners/_settled.py`**, in the learners area of `tests/docs_map.py`:
-   - `own_copy(value, memo)`: a learner becomes an unfitted clone (`survival.cox._clone`, which handles the hazard learners and calls
-     `sklearn.clone` for the rest). A list or dict is rebuilt. A tuple, or an object of a cleverly class, is copied only when something inside it was.
-     Everything else is returned as it is. The memo keeps two roles that shared one learner sharing one copy.
-   - A learner that cannot be cloned is kept as it is. The fit names it if it uses it (`clone_learner`), and today's fits that never use it still run.
+   - `own_copy(value, memo)`, by kind:
+
+     | value | result |
+     | --- | --- |
+     | a learner | an unfitted clone (`survival.cox._clone`, which handles the hazard learners and calls `sklearn.clone` for the rest) |
+     | a NumPy array | a read-only copy, unless it owns its memory and is read-only already |
+     | a dict, list, deque or set, or a subclass | a copy of the same type, item by item; the memo is filled first |
+     | a mapping proxy, a tuple, a named tuple | rebuilt; a tuple only when something inside it changed |
+     | an object of a cleverly class | copied only when something inside it changed |
+     | a data container or a `CausalStudy` | itself: part A makes it safe |
+     | anything else | itself; the module's docstring lists what this leaves shared |
+
+   - The memo keeps two roles that shared one learner sharing one copy.
+   - Only `TypeError` and `RuntimeError`, which `sklearn.clone` raises for an object that it cannot copy, keep the learner as it is. The fit refuses such a learner
+     already (`clone_learner`), so this only keeps today's error and its text.
    - `settled(estimator)`: a shallow copy with `own_copy` applied to each attribute.
-   - `fits_a_copy`: a decorator that runs a method on `settled(self)`.
+   - `fits_a_copy`: a decorator that runs a method on `settled(self)`, and `already_settled()`, a context in which it runs on `self` instead.
 2. **`@fits_a_copy`, outermost**, on `fit` of `TMLE`, `_SequentialEstimator`, the parametric g-formula (`longitudinal/estimator.py:13353`),
    `BlipProjection`, `StructuralNestedMean`, `MediationTMLE`, `EPEstimator`, `DoseResponseTMLE`, `ContinuousSurvivalTMLE` and
-   `ContinuousLongitudinalTMLE`; on `TMLE._fit_levels`; on `refit` of `TMLE` and `ContinuousSurvivalTMLE`. Outermost, so that the cost check, the kept-learner
-   frame (which knows its owner by `id`) and the fit all see one object.
-3. **`IdentifiedEffect.estimate`** (`study.py`): `settled(...)` around the checked method. This covers `result.method` and the trial's `.learners`.
+   `ContinuousLongitudinalTMLE`; on `fit_data` of the last two; on `TMLE._fit_levels`; on `refit` of `TMLE` and `ContinuousSurvivalTMLE`. Outermost, so that the
+   cost check, the kept-learner frame (which knows its owner by `id`) and the fit all see one object.
+3. **`CausalStudy.identify`** copies the estimand before the provider reads it, so the estimand and the functional built from it hold one set of copies, and the study's
+   question no longer follows the caller's objects.
+4. **`IdentifiedEffect.estimate`** copies the checked method and the effect with one memo, and runs the copy of the effect inside `already_settled()`. The engine is built
+   from those copies and is not copied again. So the estimator, `result.method` and `result.identified_effect` of one result hold the same objects, and two results of
+   one effect share none.
+
+The helper that step 4 adds must not be named `_estimate_*`: `test_planned_fits_parity.py:315` counts those as routes.
+
+**Why step 4 does not copy twice.** `simulated_confounding` refuses a result whose estimator and declared question differ
+(`sensitivity/_simulated_confounding_learned.py:181`, `_simulated_confounding_request.py:981`), and two scikit-learn learners are equal only when they are one object. A second
+copy inside the fit would make it refuse fits that work today. The checks stay as strict as they are.
+
+**How the context stays narrow.** The flag is a context variable. The decorated method clears it while it runs, so a fit nested inside a fit copies as usual, and a
+fit in another thread never sees it.
 
 **Why at the start of the fit, not where the result is built.** The result reaches the learners by many paths (section 1). One copy at entry
 closes all of them, and what the fit ran is what the result holds. Copying at each construction site would leave the next path open.
@@ -145,26 +184,34 @@ closes all of them, and what the fit ran is what the result holds. Copying at ea
 `config.fitted_columns` stays: it is counted once per fit and costs nothing.
 
 **What a user who changes a learner on purpose sees.** `estimator.outcome_learner = x` affects the next `fit`, never an earlier result. This is what
-the longitudinal docs promise already.
+the longitudinal docs promise already. A subclass that records on `self` during a fit now finds its record on `result.estimator`, not on the object it called.
 
 ## 4. Tests
 
-Every new test fails on main. Part A: 5 and 6. Part B: the rest.
+Every new test fails on main, except test 8, the unclonable learner of test 4 and the columns of test 5 that main already guards. Those fail on rev 1's design or without part A's step 5.
+Part A: 5, and the frame edits of 6. Part B: the rest.
 
-1. **The sweep.** For each kind in `KINDS`, record the learners and estimators handed in, walk the result, and find none of them. An allow-list, empty but for
-   `FrozenEstimator`, names what may be shared. **Control:** with `settled` replaced by `copy.copy` the test fails on at least one kind per result class.
-2. **The list of engines.** Every class with a public `fit` that returns a result carries the mark `fits_a_copy`, found the way
-   `test_every_engine_defines_a_preview_beside_its_fit` finds them. A new engine cannot forget it.
+1. **The sweep.** For each kind in `KINDS`, record every learner, estimator, array, list, dict and set handed in, walk the result, `identified_effect` included, and find none
+   of them, by identity or by shared memory. An allow-list names what may be shared: a `FrozenEstimator`, and a container the caller prepared, which refuses writes.
+   **Control:** with `settled` and `own_copy` replaced by `copy.copy` the test fails on at least one kind per result class.
+2. **The list of engines.** For every class in `engine_classes()` and `standalone_engines()`, every name in `ENGINE_ENTRIES` that builds a result, `_fit_levels`, and each `refit`
+   that does not call `fit` carries the mark `fits_a_copy` or is reached only through one that does. A new engine cannot forget it.
 3. **What a user sees**, one fit per family: the license of an in-sample forest after the learner is replaced; the refit after an in-place change, equal bit for
-   bit; the same after a save and a load; `cross_fit` and `g_bounds` set on a point estimator after the fit.
-4. The copy itself: one object in two roles stays one; an unclonable learner that is not used does not stop the fit; the caller's estimator and learners are unchanged
-   by the fit; a `RandomState` that advances later.
+   bit; the same after a save and a load; the same after `fit_data`; `cross_fit` and `g_bounds` set on a point estimator after the fit.
+4. The copy itself: one object in two roles stays one; the caller's estimator and learners are unchanged by the fit; a `RandomState` that advances later; an array regimen,
+   an `OrderedDict`, a `defaultdict`, a named tuple and a mapping proxy; a list that contains itself. A learner without `get_params` is refused with main's error, used or not.
 5. **The data**, per container and frame layout (mixed, one float block, one covariate, continuous dose, known probabilities, polars): no array shares memory with
-   the caller's. `from_arrays` and `with_*` too.
-6. **The estimate**: the second estimate of a study after `.loc` equals the first; a kept result's refit after `.loc` equals the fit, point and longitudinal.
+   the caller's, and a write to each stored array raises. `from_arrays` and `with_*` too. The array a caller passes in stays writable. A learner that centres its input in
+   place leaves `study.data.covariates` unchanged.
+6. **The estimate**: the second estimate of a study equals the first after `.loc` on the frame, after an edit of a regimen dict and of an array regimen, and after `set_params` on the
+   learner of a learned rule; `result.identified_effect` still names what was fitted; a kept result's refit equals the fit, point and longitudinal.
+   Two results of one effect share no learner.
 7. Rewritten, because they assert the old sharing: `test_crowded_fits_registry.py:459` (assert that the result's learner is *not* the caller's, and set the
    copy's degree to show that the recorded count still answers) and `test_continuous_longitudinal.py:953` (compare type and parameters).
-8. No test reads a learner from `identified_effect`: a static check over `validation/`, `sensitivity/`, `_summary/` and `estimators/`.
+   `test_continuous_survival_refute.py:387` writes into a container: write into the array that was passed in, and assert that the container refuses.
+8. **Operations after the fit.** Every operation of `validation/` and `sensitivity/` that main runs on it, on two fits through a study whose question holds a learner:
+   `LearnedRule(loss="blip", learner=<forest>)` and `Shift(cap=SupportBoundary(<boosting>))`. Each returns, and equals the same operation on a fit whose learners are shared
+   as on main (`own_copy` patched to return its input). Once more on a saved and loaded result. **Control:** a second copy inside the fit makes `simulated_confounding` refuse.
 
 ## 5. Studies
 
@@ -173,7 +220,7 @@ None. No fit moves, so no study has a reason to rerun and none needs a **Recorde
 ## 6. Plots and assessment
 
 No estimator, engine, target, option, result class or support-key value is added. Every plot and every operation reads the same values for a fit whose inputs were not
-changed. `KINDS` and the plot matrix stay as they are.
+changed. Test 8 holds this for the operations that compare the estimator with the declared question, the one place where rev 1 broke it. `KINDS` and the plot matrix stay as they are.
 
 ## 7. Docs
 
@@ -181,6 +228,8 @@ changed. `KINDS` and the plot matrix stay as they are.
 - `docs/user-guide/methods-learners.md:456`: the sentence on cloned candidates, extended to the result.
 - `docs/user-guide/data-design.md`: the study copies the columns it reads. Edit the frame, then build a new study.
 - `docs/technical-reference/validation-methods.md:5282`: true for every family, and for the learners inside.
+- `docs/technical-reference/continuous-time-survival.md:615` and `docs/technical-reference/validation-methods.md:5366`: what a result stores of its estimator.
+- What stays shared (section 1, "Out of scope") and where a subclass finds its record: in the first page above and in the release notes.
 - `docs/architecture-invariants.md`, "Public causal workflow": the rule, its two mechanisms and tests 1, 2 and 5.
 - The release notes: both changes, the data one first.
 
@@ -191,7 +240,7 @@ The row has no roadmap item.
 1. **Part A first, as its own PR, now.** It waits for nothing. Its files (`utils/frames.py`, `data/`, `survival/data.py`) are in none of the branches of X332, X337, X340, X341 and X342, checked on 2026-12-25.
 2. **Part B after X341 merges.** Both change what `fit_configuration` reads of a learner, and both edit `test_crowded_fits_registry.py`.
 3. **Part B does not wait for X332, X337, X340 or X342.** They change bodies in `tmle.py`, `longitudinal/estimator.py`, `study.py` and others, and part B adds one line above a
-   `def` there. Whoever merges second merges main and runs tests 1 and 2, which catch a new fit route.
+   `def` there, and a few lines in `identify` and `estimate`. Whoever merges second merges main and runs tests 1 and 2, which catch a new fit route.
 
 ## 9. Open questions
 
