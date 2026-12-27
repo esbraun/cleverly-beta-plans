@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Measure the plain omitted-variable limits with tree and boosting learners](scope.md)
-status: waiting for independent review (cleverly-tmle c5d1f5fd8bef, merge base 7a92b8cf66ba)
+status: waiting for independent review (cleverly-tmle 3669e165e6eb, merge base 45645f68)
 owner: thread "Build omitted-variable label fix [X341]"
-next: close the findings of both reviews, then open the PR; hand-over in [progress.md](progress.md)
+next: close the independent review, then merge the PR; hand-over in [progress.md](progress.md)
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: close the findings of both reviews, then open the PR; hand-over in [progre
 - 2026-12-25: plan rev 2 after the first plan review. The rule names the model that needs a count: the treatment model for a bound, the outcome model for a tilted interval.
 - 2026-12-25: plan rev 3; the [last review](plan-review-rev3.md) found no blocker or major. Plan phase done.
 - 2026-12-25: implemented on `claude/project-thread-97kvnt`; implementation review started.
+- 2026-12-27: implementation review closed, findings fixed.
