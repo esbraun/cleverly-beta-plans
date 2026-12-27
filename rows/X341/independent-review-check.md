@@ -148,3 +148,11 @@ The patch applies to a clean `deaf7055`. The design-width, crowding, uncounted-l
 ## Is a repeat review due?
 
 **Yes, a narrow one.** The rule asks for a repeat when a fix changes any label. The fix of finding 1 withdraws a license from isotonic-calibrated models. The repeat reads that fix only: the calibrator branch of `_reading`, the clause and its tests. Finding 3 changes no estimate, limit, label or study, so the corrected text and its test close it. The minors need no repeat. No finding is a confirmed blocker. The hold stays for the repeat, because the fix changes a label.
+
+## Answers of the row
+
+The tried patch was read and taken at cleverly-tmle `c176e42c14bb`, with one bullet of the page reworded.
+
+- 1, 3, 4, 5, 7 and 8: fixed as proposed. Finding 5 of the plan is corrected. The files in the plan's `evidence/` stay as they ran; the corrected probes and summary are in `tests/diagnostics/x341_uncounted_learners/`.
+- 2: no change, for the reason given.
+- 6: the default-strength figure is now held. No second set of fixed witnesses.

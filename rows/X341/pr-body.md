@@ -5,7 +5,8 @@ _Requested by **Eric** · [project thread](https://claude.ai/code/project/chan_0
 
 An omitted-variable limit and a tilted interval no longer carry a supported label when a nuisance
 model whose error they carry was fitted with a learner that has no column count: a tree, a forest,
-boosting, neighbours, a network, or the default library. The studies behind those labels cap the
+boosting, neighbours, a network, isotonic
+calibration, or the default library. The studies behind those labels cap the
 columns of each nuisance model per row of data, and a learner with no count has nothing to hold to
 that cap. In the probes of `tests/diagnostics/x341_uncounted_learners/`, bounds with boosting or a
 forest for the treatment model fell below the coverage that the label states. Tilted intervals and
@@ -36,7 +37,8 @@ Row: X341
 
 ## Evidence
 
-- 11 fits before and after the change give the same numbers bit for bit. Only the label moves.
+- 11 fits, and 15 more in the independent check, give the same numbers bit for bit before and after
+  the change. Only the label moves.
 - No validation study was regenerated: the change withdraws labels and moves no number that a study
   records.
 - The 15 tutorials that print these limits were rerun, and no stored output changes.
@@ -45,7 +47,8 @@ Row: X341
 - Shared tests edited: `tests/tiers.py` (two new modules), `test_design_width.py`,
   `test_crowded_fits_registry.py`, `test_ovb_limit_plain_registry.py`,
   `test_ovb_limit_plugin_registry.py`, `test_learned_rule_ovb_limits_registry.py`,
-  `test_missingness_tilt_interval_registry.py` and `test_check_summaries.py`. One test of the
+  `test_missingness_tilt_interval_registry.py`, `test_check_summaries.py` and
+  `summary_fixtures/coverage.py` (a fixture for the new note). One test of the
   learned-rule rows is turned round: a forest for the held intermediate now loses the label.
 
 ## Docs
