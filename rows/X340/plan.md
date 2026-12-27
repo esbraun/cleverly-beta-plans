@@ -1,10 +1,10 @@
 # X340 plan: withhold an interval by what the bound leaves out of it, not by the rows it clips
 
-Rev 10, 2026-12-25. Rev 5 changed raw zeros, the hazard code, the structural model check and the warning, after the census of the registered studies (section 5a). Rev 6 answered [plan-review-4.md](plan-review-4.md). Rev 7 answers [plan-review-5.md](plan-review-5.md): a raw 0 gives $R=0$ again, as in rev 4, and the study cells for it are new. Rev 8 answers [plan-review-6.md](plan-review-6.md): the joint-band cell of a registered study, the list of gated cells that lose intervals, and the tests. Rev 9 answers [plan-review-7.md](plan-review-7.md) (the stop rule) and the [design review](design-review.md) of the study (larger cells, pilot rules). Rev 10 answers [plan-review-8.md](plan-review-8.md): the scope of the stop rule
+Rev 11, 2026-12-27: a second condition, the **reach** (section 2), after the [implementation review](implementation-review.md) found a registered study that the ratio alone breaks (finding 12). Rev 10 is dated 2026-12-25. Rev 5 changed raw zeros, the hazard code, the structural model check and the warning, after the census of the registered studies (section 5a). Rev 6 answered [plan-review-4.md](plan-review-4.md). Rev 7 answers [plan-review-5.md](plan-review-5.md): a raw 0 gives $R=0$ again, as in rev 4, and the study cells for it are new. Rev 8 answers [plan-review-6.md](plan-review-6.md): the joint-band cell of a registered study, the list of gated cells that lose intervals, and the tests. Rev 9 answers [plan-review-7.md](plan-review-7.md) (the stop rule) and the [design review](design-review.md) of the study (larger cells, pilot rules). Rev 10 answers [plan-review-8.md](plan-review-8.md): the scope of the stop rule
 
 Code is cited at cleverly-tmle `36e56a91` (main, after PR 1316). `estimator` is `src/cleverly/longitudinal/estimator.py`, `sequential`, `sdr`, `msm`, `hazard`, `hazard_backward`, `separable` and `blip` are its neighbours. `results` and `influence` are the modules of those names in `src/cleverly/inference/`.
 
-**In short.** Today an `LTMLE` or `SDR` estimate loses its interval when the cumulative bound clips more than 5% of a visit's scored rows. This row replaces that count with a ratio $R$ that the fit can compute: its standard error, over the error that the same residuals give at the unclipped weights. An estimate with $R<.95$ is withheld. The estimate, its curve and every interval that is still shown keep their values. A contrast that a user derives from the estimates reads its own ratio too. X338 reads the same ratio for coefficients.
+**In short.** Today an `LTMLE` or `SDR` estimate loses its interval when the cumulative bound clips more than 5% of a visit's scored rows. This row replaces that count with a ratio $R$ that the fit can compute: its standard error, over the error that the same residuals give at the unclipped weights. An estimate is withheld when $R<.95$ **and** the clipped part of the population is large enough to hide an error of .329 standard errors, the size at which the cut of the ratio sits. The estimate, its curve and every interval that is still shown keep their values. A contrast that a user derives from the estimates reads its own ratio too. X338 reads the same ratio for coefficients.
 
 ## 0. What was checked, and sources
 
@@ -49,11 +49,25 @@ $$R=\frac{\widehat{SE}(D_b)}{\sqrt{\widehat{SE}(D_b+O)^2+\bar O^{\,2}}},$$
 
 with $\widehat{SE}$ the square root of `influence_variance`, over cluster sums when the fit has clusters. $R=1$ when no scored row is clipped.
 
-**Raw zeros.** A learner that saw nobody follow in some cell of its training rows predicts exactly 0 there, and a held-out row of the cell can still follow. Then $1/g$ does not exist and nothing measures what the bound left out, so $R=0$ for each estimate that reads a scored follower with a raw cumulative probability of 0. A 0 of the retention counts in the same way. A row that did not follow the plan, or whose event came before the visit, does not count.
+**The reach (rev 11).** The ratio is noisy where few followers are clipped: two rows with large raw weights can put $R$ at .5 although the bound hides nearly nothing. No reading of the followers' residuals tells this from harm (rejected alternatives). The size of the clipped part of the population does, and the rows *at risk* give it with little noise. The part of the error that the bound leaves is
+$$-\sum_t E\Big[\omega_{t-1}\Big(1-\frac{g_t}{g_{b,t}}\Big)(Q^*_t-Q_{0,t})\Big],\qquad \omega_{t-1}=\frac{I_{t-1}}{g_{t-1}},$$
+whatever made $Q^*$ wrong, a bad model or too few followers. So it is at most $\sum_t m_t\,\delta_t$, with $\delta_t$ the mean absolute error of $Q^*_t$ over the clipped histories and
+$$m_t=P_n\big[w\,\omega_{b,t-1}\,\rho_t\,(1-g_t/g_{b,t})_+\big]$$
+over the rows at risk at $t$ that followed the plan until $t-1$. At a static or rule node $g_t$ is the raw probability of the plan's arm, which every such row has, followed or not, and $\rho_t=1$. At a policy node it is that of the observed arm, and $\rho_t$ is the node's policy density over its raw probability. A raw 0 counts as $1-0=1$ at a static or rule node, and makes the reach infinite at a policy node.
+
+$\delta_t$ is not known. Its stand-in $s_t$ is the larger of two root mean squares of the residual $e_t$: over the followers, weighted by $1/g_{b,t}$, and over the clipped followers. A mean squared residual is the outcome's variance plus the squared error of $Q^*$, so $s_t$ exceeds the error that the residuals can show. On a hazard fit, which has no $e_t$, $s_t=.5$, the largest standard deviation of a binary outcome. The reach is
+$$C=\frac{\sum_t m_t s_t}{\widehat{SE}(D_b)}.$$
+For a contrast or another derived estimate the numerators add with the absolute slopes.
+
+**The rule.** An estimate is withheld when $R<.95$ and $C\ge.329$. The value is not new: at $R=.95$ a pure bias is .329 standard errors and covers .937. Under $C<.329$ the clipped part cannot cost more than that, as long as $Q^*$ errs there by no more than $s_t$.
+
+**What the reach can miss.** A small clipped group in which the outcome model is far worse than elsewhere, with no clipped follower to show it. Law Q was built for this: 3% of the rows, treated with probability .03, have the outcome with probability .9 and the rest with .03, and the outcome model is a constant. With the first root mean square alone, .38 of the draws are shown at 2,000 rows and cover .49. With the larger of the two, .21 are shown and cover .13, against .20 and .09 for the ratio alone. Those are draws in which few or no followers sit in the group, and there the ratio is near 1 as well. At 8,000 rows both show .01.
+
+**Raw zeros.** A learner that saw nobody follow in some cell of its training rows predicts exactly 0 there, and a held-out row of the cell can still follow. Then $1/g$ does not exist and the followers cannot measure what the bound left out, so $R=0$, and the reach decides, for each estimate that reads a scored follower with a raw cumulative probability of 0. A 0 of the retention counts in the same way. A row that did not follow the plan, or whose event came before the visit, does not count.
 
 - **This is the limit of the rule, not an exception.** As $g\to0$ on a follower with a nonzero residual, $O$ grows without bound and $R\to0$. A saturated logistic regression gives about 1e-9 where a cell mean gives 0, and its ratio is near 0 too. A number put in place of the 0 would treat an exact 0 more leniently than a tiny one.
 - **Every number tried in its place hid biased intervals** (rejected alternatives below, finding 10).
-- **The cost is known.** Most intervals that are withheld for a 0 would have covered: in the three registered cells of section 5a, 1,190 estimates in 2% to 13% of the draws, which cover .954 to .976. The user's remedy is another mechanism: fewer strata, larger leaves or a smoother learner for the treatment and the censoring. A lower bound does not help, and the reason text and the docs say so.
+- **The cost falls with the reach.** Under rev 10 every such estimate was withheld. Now a 0 on a small part of the population leaves the interval. The numbers that follow are those of rev 10, an upper limit: in the three registered cells of section 5a, 1,190 estimates in 2% to 13% of the draws, which cover .954 to .976. The user's remedy is another mechanism: fewer strata, larger leaves or a smoother learner for the treatment and the censoring. A lower bound does not help, and the reason text and the docs say so.
 
 **Derived estimates.** The omitted curve combines by the gradient, as the influence curve does. So a contrast, a ratio or a transformed estimate has its own $R$, and a change of scale does not move it.
 
@@ -66,6 +80,12 @@ with $\widehat{SE}$ the square root of `influence_variance`, over cluster sums w
 **What the ratio cannot see.** It reads followers. If a clipped cell holds almost none, $O$ is near 0 although the cell matters (finding 7). The unclipped fit fails on those draws as well. T2 covers part of that under `"auto"`. The docs state it, and the study reports one such cell.
 
 ### Rejected alternatives
+
+- **A lower cut for the ratio alone** (finding 12). At .80 it still withholds .06 of the registered 30-cluster contrasts, which cover, and shows .22 of the draws of C5's law at 4,000 rows, which are in the harmful part of the range.
+- **Statistical evidence that the ratio is under the cut** (its test statistic $z$, by the delta method). It does not separate: the median $z$ is .3 to .6 in the 30-cluster study, .65 to 1.1 in C5's law and 1.0 in law D with five folds at 4,000 rows. A limit of 1.5 shows .81 of that last law, which covers .51.
+- **The 5% line for small samples only.** The harmful laws are as harmful at 1,500 rows as the good ones are good.
+- **The reach alone, without the ratio.** It withholds nearly right models with many clipped rows: on E1's law it shows .11 where the two together show .44, with the same coverage.
+- **The reach with an error of 1**, a strict bound on the outcome's scale. It doubles the reach of a binary outcome, and for a continuous one the range is many standard deviations.
 
 - **A lower share, such as 1%.** A cell with .1% clipped misses, and one with 4.5% covers.
 - **The ratio beside the 5% line.** It would keep withholding intervals that cover (finding 4), and X338 would need its counts of read rows, its loadings and its two shares for nothing.
@@ -88,12 +108,14 @@ The row is outside the trial. The questions are answered because they are cheap.
 
 1. **Can it work at all?** Yes: finding 3, and neither these runs nor the review's own search found a configuration where many intervals with $R\ge.95$ miss while the unclipped fit covers.
 2. **Which routes reach the code?** The table of section 3.
-3. **Which input would break it?** Few followers in the clipped cells (law D at 16,000 rows): the .21 of fits that it shows cover .65, and so does the unclipped fit on those draws. No fit works there. A law at the cut: finding 9, and the pool of the review, where cells that show .10 to .35 of their fits cover .944 (.946 unclipped, 425 fits). Pruned trees with five folds: noisy raw weights withhold every fit. Boosted trees with five folds were run on one law only (results, section 6a): under `"auto"` the two rules withhold the same share, .05 of 40 contrasts. A nearly right parametric model: an estimate that covers .955 is withheld in .56 of the draws (law G, a0 1.0, `always`), and a lower bound gives it an interval.
+3. **Which input would break it?** Law Q, built against the reach (section 2). Few followers in the clipped cells (law D at 16,000 rows): the .21 of fits that it shows cover .65, and so does the unclipped fit on those draws. No fit works there. A law at the cut: finding 9, and the pool of the review, where cells that show .10 to .35 of their fits cover .944 (.946 unclipped, 425 fits). Pruned trees with five folds: noisy raw weights withhold every fit. Boosted trees with five folds were run on one law only (results, section 6a): under `"auto"` the two rules withhold the same share, .05 of 40 contrasts. A nearly right parametric model: an estimate that covers .955 is withheld in .56 of the draws (law G, a0 1.0, `always`), and a lower bound gives it an interval.
 4. **What ends the row?** A "rule keeps" gate fails, or the census finds a gated cell of a registered study that the ratio withholds and the 5% line shows. The plan then reopens. If no cut separates, the row ends as a documented limit with these numbers. **The census did find such cells** (finding 10), and the plan reopened. The answer is to accept them. They are listed in section 5a with what each gate reads. Most is lost to raw zeros of the cell-mean study learner on small cells, and no rule tried could tell these from a thin cell. In `cumulative-bound-rate`, `parametric-gformula`, `survival-ctmle` and `law_s` the ratio alone also withholds some. The gates on estimates, standard errors and coverage read the plug-in numbers of all draws, and the joint band reads the plug-in band over the declared family, so they do not move. The `trigger` and `floor` gates of `cumulative-bound-rate` read the status, and section 5 says what becomes of them.
+
+   **Rev 10 met the stop condition below** in a study that the census had not replayed (finding 12), and the plan reopened. The condition stays as it is, for the rule of rev 11.
 
    **What still ends the row.** The rule reads each estimate whose interval, coverage or standard error a gate of a registered study checks as a claim. It is read on at least 1,000 draws of the cell's registered stream. Count the draws in which the estimate reads no raw 0, the 5% line and the second trigger showed its interval, and the ratio withholds it. The row ends when they make up more than 5% of all draws (by the lower 95% exact limit of their share) and cover at least .925. This leaves out: the `LTMLE` arms of `survival-ctmle`, which only its comparisons of bias and RMSE read; the arm with the bound .01 of `cumulative-bound-rate`, a control that is declared to fail (the ratio newly withholds .236 of 246 draws there, and they cover .845 and .879); and the ungated `LTMLE` arms of `parametric-gformula`.
 
-   The estimates nearest the line are those of C1 of `cumulative-bound-rate` under `auto`, at 32,000 rows. On the first 1,000 declared draws of `LTMLE` the ratio newly withholds `never` at t=5 in 40 (.040, lower limit .029) and the contrast in 26 (.026). These draws cover .95 and .85, and the same fits without a bound cover the same. On the first 1,000 declared draws of `SDR` it newly withholds `never` in 41 (.041, lower limit .030) and the contrast in 28 (.028), which cover .93 and .86. So the row goes on, and this cost at the default bound is accepted: the older rules already withhold .20 and .27 there, and the ratio does not know which of the clipped draws are lucky. On `law_s`, .0175 of 1,600 draws are of this kind.
+   With the reach, the first 300 declared draws of C1 with five folds lose no interval, where the ratio alone withholds .09 to .12. The numbers of the next paragraph are those of the ratio alone, so they are upper limits. The estimates nearest the line were those of C1 of `cumulative-bound-rate` under `auto`, at 32,000 rows. On the first 1,000 declared draws of `LTMLE` the ratio newly withholds `never` at t=5 in 40 (.040, lower limit .029) and the contrast in 26 (.026). These draws cover .95 and .85, and the same fits without a bound cover the same. On the first 1,000 declared draws of `SDR` it newly withholds `never` in 41 (.041, lower limit .030) and the contrast in 28 (.028), which cover .93 and .86. So the row goes on, and this cost at the default bound is accepted: the older rules already withhold .20 and .27 there, and the ratio does not know which of the clipped draws are lucky. On `law_s`, .0175 of 1,600 draws are of this kind.
 
 ## 3. Code
 
@@ -117,6 +139,20 @@ The row is outside the trial. The questions are answered because they are cheap.
 | `structural:5016` `check_model` | the check compares the structural fit with an `LTMLE` contrast and refuses when that contrast is withheld. It keeps its present condition: the bound clips more than 5% of a scored row set, or T2, or any other withholding status. Its internal `LTMLE` is fitted with the mode `"off"`, so the ratio files no status that could hide a later one of the table, and a helper reads the clipped share and T2 from the contrast's fits. The check reads the curve and not the interval, and its registered size was measured under that condition (section 5a, finding 11). The refusal stops recommending more clusters for this status |
 | `_inference_status.py:1400`, `:1424`, `:2196`, `:2329` and `_support_rows.py:10571` | the reason, the comments and the `cumulative-bound-rate` note say the new rule, and the reason names `bound_ratio` and the two other ways to the status. The note's study predates the rule |
 | `estimator:12256` | the `g_bounds` docstring |
+
+**The reach, rev 11.**
+
+| where | change |
+| --- | --- |
+| `sequential`, `RegimenFit` | a field `omission_reach_scaled: float \| None`, the numerator $\sum_t m_t s_t$ on the $[0,1]$ scale. `None` never means "not filed": the assertion of `omitted_curve_scaled` covers it too |
+| `sequential`, a new `clipped_mass(data, plan, mechanism, g_bounds, horizon, at_risk)` | the $m_t$ from `Mechanism.cumulative_with_unbounded(data, plan, bounds)`, which gives the raw and the bounded probability of the *plan's* arm on every row, for every engine. The arrays on a hazard fit's record hold the observed arm and do not serve. The rows at risk come from the data and the plan: not censored, no earlier event, and the plan followed until the node before |
+| `sequential`, `sdr`, `msm` finishes | multiply $m_t$ by $s_t$ from the retained steps. A fold-average plan uses its row factor in place of the weight |
+| `hazard`, `hazard_backward`, `separable` | $s_t=.5$. A separable target adds the parts of the arms that it reads |
+| `influence`, `ParameterEstimate` | a field `omission_reach: float \| None` on the inference scale, beside `bound_ratio`. It is `None` where the rule does not run |
+| `influence`, `bound_hides(ratio, reach, curve, cluster, centring)` | the one place that applies the rule, called by `_truncation_status` and `_derived_omission`. The constant `REACH_CUT = 0.329` sits beside `BOUND_RATIO_CUT` |
+| `results`, `_derived_omission` | adds the inputs' reaches with the absolute slopes and the outer factor |
+| repeats | each draw is judged by both conditions, and the median reports the ratio and the reach of the withheld draw with the smallest ratio, or of the draw with the smallest ratio when none is withheld |
+| the warning, the reason text, the docs | print and name both numbers |
 
 The ratio reads the first-order curve, not the reported SE, for the reason T2 does: an enlarged SE (policy-weighted, node supplement, leverage) is not evidence that the bound left nothing out.
 
@@ -161,6 +197,11 @@ In `tests/unit/test_longitudinal_bounds.py`. Each control patches the named piec
 11. **Derived estimates.** On the law of `shared.py`, where a covariate drives both levels, a draw with both levels at $R\ge.95$ and the difference under it: `ate_regimen`, `result.contrast()` and `ratio()` are all withheld, and the first two have the same $R$, support record and `reference_df`. `ratio()` agrees in the same way with `result.contrast(..., scale="ratio")`. The support record is compared with that of `ate_regimen`, which catches a status decided too late. A restricted mean and a transformed contrast read the combined curve. Control: the derived omitted curve dropped. A contrast of a `TMLE` fit is unchanged.
 12. **The structural model check.** On a draw of `sp_f10` whose nonparametric contrast has $R<.95$ with under 5% clipped, `check_model` returns the statistic and the p-value that it returns with the ratio switched off, bit for bit. The reviewer found the same on 28 draws of main. With 5% clipped it refuses. Controls: the check that reads `supplies_inference`; and a fit that would have the ratio's status and a constant-node status, which it still refuses.
 
+13. **The reach by hand.** $m_t$ and $s_t$ rebuilt from the frame and the learners' predictions, for a static plan with two visits, a rule, a stochastic policy, weights, a fold-average plan, dropout, an event before the visit, the hazard engine and a separable target. Controls: followers in place of the rows at risk; the observed arm in place of the plan's; $\omega$ left out; one visit dropped; the smaller of the two root mean squares; a rule that reads only the first of them on law Q.
+14. **Both conditions decide.** A draw of the 30-cluster study with $R<.95$ and a reach under .329 is shown, and one of C5's law is withheld. A contrast adds the reaches of its levels: two levels under the line whose sum is over it. A raw 0 on one small stratum is shown, and one on a stratum of a fifth of the rows is withheld. Control: each condition removed.
+
+Test 8 keeps its witnesses for `bound_ratio`; its statuses now follow from the reach. The review's findings M1, M2 and its minors are fixed in `26816f20`, with a test for each mutant.
+
 **Tests that pin the old rule.** Each gets the status that the new rule gives, checked against its $R$, and none loses its control.
 
 | test | what it reads now | change |
@@ -193,6 +234,8 @@ Every configuration is fitted twice on the same draws, at its bound and at $10^{
 | K1 | law D, p .2, g .7, bound .37, 12,000 rows: the 5% line withholds | `always` | .947, .950, .010, computed (by the 5% line .99) |
 | K2 | law F, bound .08, 4,000 rows | contrast | .955, .960, 0 |
 | K3 | law K at K1's settings | `always` | .947, .950, .004, computed |
+| K4 | `k2_l3_censored_end` of `few-cluster-longitudinal-designs`, 30 clusters of 40 rows, five folds, `"auto"` | `always` against `never` | .940, .937, 0; by the ratio alone .23 |
+| Q1 | law Q, bound .1, 8,000 rows: a wrong model that the overall residual hides | `always` | .020, .990, .99 |
 | E1 | law F, bound .12, 4,000 rows: on the cut, right models | `never` | .932, .948, .588, computed; the shown intervals cover .9373 (.945) |
 | E2 | law G, a0 0, slope .3, q .3, bound .10, 8,000 rows: on the cut, wrong model | `always` | .933, .947, .46 |
 | A1 | `law5_nv` of `cumulative-bound-rate`, `"auto"`, 8,000 and 32,000 rows | both of its estimates | at 32,000 rows .600, .800, 1.00 |
@@ -212,6 +255,8 @@ Every configuration is fitted twice on the same draws, at its bound and at $10^{
 | derived | D1 | on the draws where both levels have $R\ge.95$, the clipped interval covers under .90 by its upper 99% limit and at least .03 less than the unclipped one by the paired limit, and the derived contrast is withheld by its own ratio in at least .99. The unclipped fit covers .93 on this law, which the page says; D1 has no reference gate |
 
 A 99% limit of a coverage is an end of the two-sided exact interval. A paired limit is an end of Tango's score interval.
+
+K4 reads the few-cluster study's own law and its t reference with $J-2$ degrees of freedom, on a new stream. Q1 is a C cell and K4 a K cell in every gate. K4's reference gate asks for .90, the line of its own study, and its shown intervals for the same. Q1 and K4 get the draws of their groups. Rev 11 changes no other cell: on the laws of C, Z, E, D1 and A1 the reach is above the line in nearly every draw with $R<.95$ (evidence/reopen). The hazard cells C6 and K3 and the pass probability of the whole study are computed again in the design test, and the design review reads the new cells.
 
 **Law Z** (review 5): W uniform on (0, 1), one visit, treatment probability .02 where W < .15 and .4 elsewhere, P(Y=1) = .25 + .3 (W < .15) + .1 A, and an outcome model that is logistic in W and A, which is wrong. The truth is a finite sum.
 
@@ -304,6 +349,37 @@ On law D the withheld draws cover about as the reference does, and some of these
 
 The table is final when the second pass of the census ends. A cell that it adds is read by the rule of section 2a.
 
+**Finding 12: a registered study that the ratio alone breaks** (implementation review, B1). `few-cluster-longitudinal-designs` counts a withheld interval as a miss, and its readings set the interval floors of clustered fits. The census had not replayed its property phase, which stopped on an error. At 30 clusters the ratio alone newly withholds .12 to .24 of the contrasts, which cover .94 to .96. Coverage is high at every value of $R$ there, below .5 too, with a right outcome model and with a constant in its place. The bound clips about 2 rows of 1,200, each a little under .01, and its median mass $m$ is .02. With the reach (`fccap.py`, 100 to 300 draws):
+
+| design, 30 clusters | estimate | the ratio alone newly withholds | with the reach |
+| --- | --- | --- | --- |
+| `k2_l3_censored_end`, five folds | `always` against `never` | .237 | 0 |
+| the same | rule contrasts | .187 | .020 |
+| the same | stochastic contrast | .233 | .023 |
+| `k2_l3_censored_end`, in sample | `always` against `never` | .153 | 0 |
+| `k2_l3_none_end`, five folds | `always` against `never` | .150 | 0 |
+| `k2_l3_none_end`, five folds | rule contrasts | .108 | .008 |
+
+On `k3_l3_none_end` at 30 clusters both rules withhold about .21 of all draws for the contrast, which cover .83. The 5% line withholds .29 there and the cell covers .815, so it holds no claim at 30 clusters.
+
+**Before the merge** the study's property phase is replayed by its own runner for every key at its committed floor and at 40 clusters, with 1,000 draws where the first 200 newly withhold more than .02, and read by the stop rule of section 2a. The census also lists every study whose property phase ended in an error, and each is replayed or its fits are shown to be complete.
+
+**What the reach does to the harmful laws** (share shown, coverage of the shown, coverage of the unclipped fit on the same draws):
+
+| law | all draws, clipped and unclipped | ratio alone | ratio and reach |
+| --- | --- | --- | --- |
+| law D, cell means in sample, 4,000 rows, `always` | .483, .757 | .26: .234, .234 | the same |
+| C5's law, 4,000 rows, `never` | .720, .925 | 0 | 0 |
+| C5's law, 1,500 rows, `never` | .840, .918 | .09: .722, .750 | the same |
+| C5's law, 1,500 rows, `always` | .935, .948 | .69: .953, .953 | .94: .934, .944 |
+| *even*, *many*, *tree*, law Z at 1,500 to 12,000 rows | .32 to .93, .68 to .98 | 0 | 0 |
+| E1 | .947, .957 | .44: .955, .955 | the same |
+| E2 | .953, .960 | .51: .935, .935 | .52: .936, .936 |
+| D:.05:.1, 2,000 rows, bound .01, raw zeros | .913, .893 | .48: .924, .924 | .67: .915, .900 |
+| C1 of `cumulative-bound-rate`, `"auto"`, five folds | .937, .933 | .88 to .93 | 1.00: .937, .933 |
+
+Scripts, jobs and the whole table: [evidence/reopen](evidence/reopen/).
+
 **Finding 11: the structural model check.** `StructuralNestedMean.check_model` refuses when its `LTMLE` contrast is withheld, which rev 4 did not list. In `sp_f10__model_check` the ratio is under .95 for some contrast in .68 of 1,200 draws, and the 5% line refuses none. The check rejects a true model in .069 of the draws: .061 of the 819 draws with $R<.95$, and .087 of the other 381. So the cut at .95 does not separate the draws on which the check errs. A much lower cut would, on this law: below $R=.6$ it rejects 25 of 211, elsewhere 58 of 989. No study measured the check on a contrast that the bound biases. In `sp_f10` there is almost no such bias, and on the second law that was tried it is .007 standard errors, so that run is no evidence (review 5). A biased contrast enters the statistic in full, and the check can then reject a true model. The check keeps its present condition because this row then changes nothing in it. Its docs page states the limit.
 
 **Results per study:** [results.md](evidence/census/results.md).
@@ -324,7 +400,7 @@ No estimator, engine, target, option or status is added, so no kind joins `KINDS
 
 ## 7. Docs
 
-- `docs/technical-reference/longitudinal-tmle.md:158-172`: the rule, the ratio, its derivation, the cut, and the limits of section 2 ("what the ratio cannot see", and the parametric model).
+- `docs/technical-reference/longitudinal-tmle.md:158-172`: the rule, the ratio and the reach, their derivation, the two cuts, and the limits of section 2 ("what the ratio cannot see", and the parametric model).
 - `docs/technical-reference/inference.md:1511`: the row of the status.
 - `docs/user-guide/longitudinal-estimators.md`: a withheld estimate can have few clipped rows; lower the bound.
 - `docs/technical-reference/method-evidence/cumulative-bound-rate.md`: the note. A new evidence page, the validation grid and the index.
@@ -336,10 +412,10 @@ No estimator, engine, target, option or status is added, so no kind joins `KINDS
 
 1. Wait for cleverly-tmle PR 1318 (X54), which edits `estimator.py`, `msm.py` and `hazard.py`. PRs 1320 (X140, `hazard.py`) and 1321 (X326, `estimator.py`) touch other functions of the same files. They need no wait, only a merge of main.
 2. The census, before any library code.
-3. Code and tests 1 to 12, the fast suite green in CI, the implementation review, then one independent review of the finished change.
+3. Rev 11: a plan review, then an independent challenge, before its code. Then code and tests 1 to 14, the fast suite green in CI, the implementation review, then one independent review of the finished change.
 4. Pilot, design review, declaration, run, registration, docs review, PR.
 
-**X338 comes after this row.** The interface that it reads is that of rev 4: `sequential.omitted_curve(steps, unbounded, bounded, factor)`, and `omitted_ratio`, which returns 0 for a curve that is not finite. The ratio prints in the status warning, so X338 writes no warning of its own. For a blip the raw retention and cell probabilities can be 0 as well. The same rule serves them: a cell with an infinite curve gives $R=0$ to each coefficient that loads on it, by the exact-zero test of the loading. The first trigger of its rule becomes: a coefficient is withheld when its own $R$ is under .95. By linearity its omitted curve is $M^{-1}\sum_c h_c\varphi_c O_c$ over the cells' `omitted_curve_scaled`. That replaces the clipped shares and the larger of the two. The second trigger still asks whether a row *that the coefficient reads* admits a probability under .01, so X338 keeps its exact-zero test of the loading for that flag. For a blip, $O$ is the curve at the raw retention and the raw cell probabilities minus the shown one, which covers its sources 2 and 3 and leaves no question about $\kappa$. A coefficient that equals a contrast has the contrast's own ratio. The two statuses can differ in one case: a contrast also takes the status of a withheld level. X338's plan needs a revision and a repeat review for this. Its laws and its study cells still serve.
+**X338 comes after this row.** The interface that it reads is that of rev 4: `sequential.omitted_curve(steps, unbounded, bounded, factor)`, and `omitted_ratio`, which returns 0 for a curve that is not finite. The ratio prints in the status warning, so X338 writes no warning of its own. For a blip the raw retention and cell probabilities can be 0 as well. The same rule serves them: a cell with an infinite curve gives $R=0$ to each coefficient that loads on it, by the exact-zero test of the loading. The first trigger of its rule becomes: a coefficient is withheld when its own $R$ is under .95 and its own reach is at least .329. The reach of a coefficient is $\sum_c|M^{-1}h_c\varphi_c|$ times the cells' `omission_reach_scaled`. By linearity its omitted curve is $M^{-1}\sum_c h_c\varphi_c O_c$ over the cells' `omitted_curve_scaled`. That replaces the clipped shares and the larger of the two. The second trigger still asks whether a row *that the coefficient reads* admits a probability under .01, so X338 keeps its exact-zero test of the loading for that flag. For a blip, $O$ is the curve at the raw retention and the raw cell probabilities minus the shown one, which covers its sources 2 and 3 and leaves no question about $\kappa$. A coefficient that equals a contrast has the contrast's own ratio. The two statuses can differ in one case: a contrast also takes the status of a withheld level. X338's plan needs a revision and a repeat review for this. Its laws and its study cells still serve.
 
 ## 9. Open questions
 

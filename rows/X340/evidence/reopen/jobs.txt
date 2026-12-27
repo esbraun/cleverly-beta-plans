@@ -1,0 +1,51 @@
+advcap.py D:0.02:0.05 tmle 8000 0.01 5 200 0 1
+advcap.py D:0.05:0.1 tmle 2000 0.01 5 300 0 1
+advcap.py D:0.05:0.12 tmle 2000 0.05 5 300 0 1
+advcap.py D:0.1:0.15 tmle 2000 0.05 5 300 0 1
+advcap.py D:0.2:0.12 tmle 2000 0.05 5 300 0 1
+advcap.py even tmle 4000 0.1 5 200 0 1
+advcap.py many tmle 4000 0.02 5 200 0 1
+advcap.py many tmle 4000 0.1 5 200 0 1
+advcap.py quiet tmle 1000 0.1 1 300 0 1
+advcap.py quiet tmle 2000 0.1 1 200 0 1
+advcap.py quiet tmle 2000 0.1 1 300 0 1
+advcap.py quiet tmle 4000 0.1 1 200 0 1
+advcap.py quiet tmle 8000 0.1 1 200 0 1
+advcap.py quietc tmle 2000 0.1 1 200 0 1
+advcap.py quietc tmle 2000 0.1 1 300 0 1
+advcap.py tree sdr 2000 0.1 5 120 0 1
+advcap.py tree tmle 2000 0.1 5 200 0 1
+advcap.py tree1 tmle 12000 0.05 5 100 0 1
+advcap.py tree1 tmle 1500 0.05 5 200 0 1
+advcap.py tree1 tmle 4000 0.05 5 200 0 1
+c1cap.py c1_cf ltmle 0 120
+c1cap.py c1_cf ltmle 0 150
+c1cap.py c1_cf ltmle 120 240
+c1cap.py c1_cf ltmle 150 300
+c1cap.py c1_cf sdr 0 150
+c1cap.py c1_is ltmle 0 150
+cellscap.py a1_8k_never 8000 80 a
+cellscap.py c1 12000 200 a
+cellscap.py c1 16000 200 a p=0.05
+cellscap.py c1 4000 300 a
+cellscap.py c2 4000 200 a
+cellscap.py c4 1000 300 a
+cellscap.py c4 4000 150 a
+cellscap.py c5 1500 400 a
+cellscap.py c5 16000 100 a
+cellscap.py c5 4000 200 a
+cellscap.py c6 12000 100 a
+cellscap.py d1 16000 100 a
+cellscap.py e1 4000 300 a
+cellscap.py e2 8000 150 a
+cellscap.py k1 12000 100 a
+cellscap.py k3 12000 60 a
+cellscap.py z1 1500 300 a
+cellscap.py z1 4000 200 a
+fccap.py k1_l3_censored_end 30 200 right
+fccap.py k2_l2_censored_competing 30 60 right
+fccap.py k2_l2_censored_end 30 200 right
+fccap.py k2_l3_censored_end 30 300 right
+fccap.py k2_l3_censored_survival 30 60 right
+fccap.py k2_l3_none_end 30 200 right
+fccap.py k3_l3_none_end 30 100 right
