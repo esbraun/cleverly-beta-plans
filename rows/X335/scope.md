@@ -1,6 +1,6 @@
 # X335 Check the learned regimen's variance for the covariance between folds
 
-Opened on 2026-12-25 by [X332](../X332/plan.md), section 1. Not triaged.
+Opened on 2026-12-25 by [X332](../X332/plan.md), section 1. Triaged on 2026-12-27, below.
 
 ## Finding
 
@@ -14,3 +14,11 @@ For the point rule that variance is about a third too small when effects are zer
 3. The label, by the standard that X331 and X332 settle.
 
 It follows X332.
+
+## Triage
+
+Checked on 2026-12-27 at cleverly-tmle `0c2e4d0b` with [null_law.py](evidence/null_law.py). **S1**: the interval misses and reads `supported`.
+
+The law of `learned-regimen-ltmle` with every treatment effect set to 0, its own learners, 2,000 rows and ten folds. Over 664 fits the 95% interval covers **.873** (Monte Carlo SE .013). The mean SE is .80 of the estimates' SD, and the bias is under .0001. So the variance is too small, as at the point rule. The label is `supported` (row `G47`).
+
+Settles question 1 for effects of zero at both nodes. Small effects, one node only and three nodes are still open. Statistical.
