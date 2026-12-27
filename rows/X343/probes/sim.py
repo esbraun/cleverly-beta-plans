@@ -71,16 +71,18 @@ def final(contr,IC):
                 r2.append(SC*(f.steps[t-1].pseudo_outcome-f.steps[t-1].targeted)[m])
             if not r2: continue
             s2=np.mean(np.concatenate(r2)**2); v=eta**2; hid+=s2*(fe**2).sum(); evs.append((v[v>0],y[v>0]))
-        rep=((IC@a)**2).sum()
+        rep=REP(IC@a)
         vals=np.unique(np.concatenate([q for _,q in evs]))
         if len(vals)>30: vals=pd.Series(np.concatenate([q for _,q in evs])).value_counts().index[:3]
         e=min(sum(v[q!=u].sum()*v.sum()/(v**2).sum() for v,q in evs) for u in vals)
         out.append((hid/(hid+rep) if hid+rep>0 else 1.,e))
     return out
 SC=1.
+CL=None
+def REP(c): return (c**2).sum() if CL is None else (np.bincount(CL,c)**2).sum()
 SDRMODE=False
 def fit(f,cols,terms,link='identity',mods=('V','X'),q=(0,2),n_folds=1,regs=None,learner=None,**k):
-    d=LongitudinalData.from_frame(f,outcome='Y',treatment=['A','A2'],baseline=list(mods),time_varying=[[],[]])
+    d=LongitudinalData.from_frame(f,outcome='Y',treatment=['A','A2'],baseline=list(mods),time_varying=[[],['L']] if 'L' in f else [[],[]],**({'weights':'WT'} if 'WT' in f else {}),**({'id':'ID'} if 'ID' in f else {}))
     def des(label,h,data):
         dose={'never':0.,'always':1.}[next(t for t in('never','always') if t in str(label))]
         return np.column_stack(cols(dose,{m:np.asarray(data[m],float) for m in mods}))
@@ -97,7 +99,53 @@ def summ(res,contr,truth):
         # shipped status of this combination through its deciding design
         from cleverly.inference._projection_leverage import DecidingCombination
         dc=DecidingCombination(es[0].deciding[0].design,np.asarray(a,float)); df=dc.deciding_df
-        se=np.sqrt(np.sum((IC@a)**2)/n**2); v=est@a
+        se=np.sqrt(REP(IC@a)/n**2); v=est@a
         crit=stats.t.ppf(.975,df) if 0<df<39 else 1.96
         out.append(dict(shown=df>=2,A=A,s=s,e=e,rows=nr,s2=s2,e2=e2,se=se,est=v,truth=t,cov=abs(v-t)<=crit*se))
+    return out
+CUTS=(.5,.7,.8,.9,.95)
+ATOM=True
+def leading(l,y,c,sides=True):
+    """entries of a one-valued leading set, by side of the loading"""
+    out=np.zeros(len(l),bool)
+    top=np.abs(l).max(initial=0)
+    for sg in ((1,-1) if sides else (0,)):
+        ix=np.flatnonzero((l*sg>1e-9*top) if sg else (np.abs(l)>1e-9*top))
+        if not len(ix): continue
+        o=ix[np.argsort(-np.abs(l[ix]),kind='stable')]; q=l[o]**2; cs=np.cumsum(q)
+        m=np.searchsorted(cs,c*cs[-1]*(1-1e-12)); m=min(m,len(o)-1)
+        G=ix[np.abs(l[ix])>=abs(l[o[m]])*(1-1e-9)]
+        if np.ptp(y[G])<=1e-14*max(1,np.abs(y).max()) and (not ATOM or np.sum(np.abs(y-y[G][0])<=1e-14*max(1,np.abs(y).max()))>1): out[G]=True
+    return out
+def share2(blocks,rep):
+    """blocks: (l, eta, eta_silent_cells, y, s2) per node; returns s for each cut"""
+    r=[]
+    for c in CUTS:
+        hid=0.
+        for l,eta,fe,y,s2 in blocks:
+            G=leading(l,y,c); hid+=s2*np.sum(np.where(G,eta,fe)**2)
+        r.append(hid/(hid+rep) if hid+rep>0 else 1.)
+    return r
+def blocks_long(a):
+    data,model,fits=CAP['a']; jac=CAP['p'][1]; n,C,p=model.design.shape; w=np.asarray(data.weights); g=np.linalg.inv(jac).T@a
+    obs,val=M.cell_outcomes(data,fits); obs=obs&(w[:,None]*model.weights>0)
+    F=np.zeros_like(obs); F[obs]=one_value_rows(model.design[obs],np.ones(int(obs.sum())),val[obs]); B=[]
+    for t in range(1,max(f.horizon for f in fits)+1):
+        eta=np.zeros(n); fe=np.zeros(n); hm=np.zeros(n); r2=[]; y=np.full(n,np.nan)
+        for k,f in enumerate(fits):
+            if f.horizon<t or (not data.is_survival and f.horizon!=t): continue
+            nd=[q for q in f.scored_nodes if q.time==t][0]; m=nd.trained_on&(nd.clever!=0)&(model.weights[:,k]>0)
+            lk=w*model.weights[:,k]*(model.design[:,k]@g)*m; z=lk*nd.clever; hm=np.maximum(hm,w*np.abs(nd.clever)*m); eta+=z
+            sh=(data.event_by(t)>0)|(f.horizon==t) if data.is_survival else np.ones(n,bool); fe+=z*(F[:,k]&sh)
+            yy=np.asarray(data.event_by(t,f.cause) if data.is_survival else data.outcome_at(t),float); y[m]=yy[m]
+            r2.append(SC*(f.steps[t-1].pseudo_outcome-f.steps[t-1].targeted)[m])
+        if not r2: continue
+        l=np.divide(eta,hm,out=np.zeros(n),where=hm>0); m=np.isfinite(y); B.append((l[m],eta[m],fe[m],y[m],np.mean(np.concatenate(r2)**2)))
+    return B
+_summ=summ
+def summ(res,contr,truth):
+    out=_summ(res,contr,truth); IC=np.column_stack([np.asarray(e.influence_curve) for e in res.estimates.values()])
+    for o,a in zip(out,np.atleast_2d(contr)):
+        for c,v in zip(CUTS,share2(blocks_long(np.asarray(a,float)),REP(IC@a))): o['c%g'%c]=v
+        # largest one-valued: exact silent part only
     return out

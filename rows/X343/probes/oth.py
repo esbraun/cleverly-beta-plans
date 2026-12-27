@@ -4,6 +4,12 @@ from sim import *
 import cleverly.longitudinal.hazard as H, cleverly.longitudinal.blip as B
 from cleverly.longitudinal import SDR, BlipProjection
 HC={}
+def pc_model(): return None
+def M_CAP(): return CAP2['a']
+CAP2={}
+_hr=H.read_constant_cells
+def hrc(data,model,fits): CAP2['a']=(data,model,fits); return _hr(data,model,fits)
+H.read_constant_cells=hrc
 _h=H.correct_working_model
 def hc(pieces,jac,data,**k): HC['h']=(pieces,jac,data); return _h(pieces,jac,data,**k)
 H.correct_working_model=hc
@@ -24,10 +30,24 @@ def hazone(name,seed):
     for t in range(U.shape[1]):
         risk=~np.isnan(np.asarray(data.event_by(t+1),float)); ev=np.asarray(data.event_by(t+1),float); v=h[:,t]**2
         cols.append((v[v>0],ev[v>0]))
-    o['e']=evcount(cols); o['law']='haz-'+name; o['A']=False; return [o]
+    B_=[]; model=pc_model(); g=np.linalg.inv(jac).T@np.eye(3)[2]; data2,model,fits=M_CAP(); w=np.asarray(data.weights); n=data.n
+    obs,val=M.cell_outcomes(data2,fits); obs=obs&(w[:,None]*model.weights>0); F=np.zeros_like(obs); F[obs]=one_value_rows(model.design[obs],np.ones(int(obs.sum())),val[obs])
+    res=np.asarray(pc.residual)
+    for t in range(1,U.shape[1]+1):
+        l=np.zeros(n); sil=np.zeros(n,bool)
+        for k,f in enumerate(fits):
+            m=[q for q in f.scored_nodes if q.time==t][0].trained_on; l+=w*model.weights[:,k]*(model.design[:,k]@g)*m; sil|=m&F[:,k]
+        ev=np.asarray(data.event_by(t),float); m=l!=0; e1=h[:,t-1]
+        B_.append((l[m],e1[m],(e1*sil)[m],ev[m],np.mean(res[m,t-1]**2)))
+    rep=(o['se']*n)**2
+    for c,v in zip(sim.CUTS,sim.share2(B_,rep)): o['c%g'%c]=v
+    o['s2']=0; o['e2']=evcount(cols); o['e']=0; o['law']='haz-'+name; o['A']=False; return [o]
 def end(kind,law,seed):
+    K=12
+    if '@' in law: law,K=law.split('@'); K=int(K)
+    law0=law+'@%d'%K
     warnings.simplefilter('ignore'); HC.clear()
-    r=np.random.default_rng(seed); n=600;k=12; b=law[0]=='b'; l=law.lstrip('b')
+    r=np.random.default_rng(seed); n=600;k=K; b=law[0]=='b'; l=law.lstrip('b')
     a=r.binomial(1,.5,n)*1.; a2=r.binomial(1,.5,n)*1.; x=r.normal(size=n); v=np.zeros(n); v[:k]=1
     if l=='dose': v=r.uniform(0,.02,n); v[:k]=r.uniform(.9,1,k)
     if l=='eff': pr=np.where(v==1,.1+.4*a2,.3+.2*a2); t=.2
@@ -37,8 +57,17 @@ def end(kind,law,seed):
     d=LongitudinalData.from_frame(f,outcome='Y',treatment=['A','A2'],baseline=['V','X'],time_varying=[[],[]])
     kw=dict(outcome_learner=LogisticRegression(C=1e6) if b else LinearRegression(),treatment_learner=LogisticRegression(),n_folds=1,random_state=0,simultaneous=False)
     if not b: kw['q_bounds']=(0,2)
-    nm=f'{kind}-{law}'
+    nm=f'{kind}-{law0}'
     try:
+        if kind=='ips':
+            from cleverly.longitudinal import IPSI; from cleverly.interventions import Incremental
+            inter=law0.startswith('x') 
+            def des(label,h,data):
+                V=np.asarray(data['V'],float); s=1. if 'hi' in str(label) else 0.; return np.column_stack([np.ones_like(V),np.full_like(V,s),V,s*V])
+            kw['pseudo_learner']=LinearRegression()
+            res=IPSI({'lo':Incremental(.5),'hi':Incremental(2.)},msm=MSM(design=des,terms=('1','d','v','dv'),design_kind='known',link='identity'),**kw).fit(d)
+            sim.SDRMODE=True; sim.SC=1. if b else 2.
+            return [dict(law=nm,coef=i,seed=seed,**z) for i,z in enumerate(summ(res,np.eye(4)[[2,3]],[{'plain':-.4,'dose':-.2}[l],0.]))]
         if kind=='sdr':
             def des(label,h,data):
                 V=np.asarray(data['V'],float); return np.column_stack([np.ones_like(V),np.full_like(V,1. if 'always' in str(label) else 0.),V])
@@ -54,6 +83,8 @@ def end(kind,law,seed):
         h=(np.asarray(pc.score)[:,:,None]*np.asarray(pc.design))@g; rr=pc.residual; s2=(rr[np.asarray(pc.score)!=0]**2).mean()
         vi=(h**2*s2).sum(1); D=np.column_stack([np.ones(n),v,x]); D=np.hstack([D*(a2==1)[:,None],D*(a2==0)[:,None]])
         fl=one_value_rows(D,np.ones(n),y); p1=pieces[-1]; root=L._piece_block(p1,np.arange(n))[1]; o=((root@(p1.loading.T@np.linalg.inv(jac).T@cb))**2).sum()
-        ic=e.influence_curve; se=np.sqrt(np.sum(ic**2))/n; df=cor.design.deciding_dfs(cb[None])[0]; crit=stats.t.ppf(.975,df) if df<39 else 1.96
-        return [dict(law=nm,coef=0,seed=seed,shown=e.supplies_inference,A=False,s=vi[fl].sum()/(vi.sum()+o),e=evcount([(vi[vi>0],y[vi>0])]),rows=0,se=se,est=e.psi,truth=t,s2=0.,e2=9.,cov=abs(e.psi-t)<=crit*se)]
+        ic=e.influence_curve; ph=(np.column_stack([np.ones(n),v,x])@cb); l=ph*(2*a2-1); eta=h.sum(1)
+        cc=sim.share2([(l,eta,eta*fl,y,s2)],np.sum(ic**2))
+        se=np.sqrt(np.sum(ic**2))/n; df=cor.design.deciding_dfs(cb[None])[0]; crit=stats.t.ppf(.975,df) if df<39 else 1.96
+        return [dict(law=nm,coef=0,seed=seed,shown=e.supplies_inference,A=False,s=vi[fl].sum()/(vi.sum()+o),e=evcount([(vi[vi>0],y[vi>0])]),rows=0,se=se,est=e.psi,truth=t,s2=0.,e2=evcount([(vi[vi>0],y[vi>0])]),**{'c%g'%c:q for c,q in zip(sim.CUTS,cc)},cov=abs(e.psi-t)<=crit*se)]
     except Exception as ex: return [dict(law=nm,coef=-1,seed=seed,err=repr(ex)[:200])]

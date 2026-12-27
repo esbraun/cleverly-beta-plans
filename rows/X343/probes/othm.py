@@ -7,4 +7,4 @@ for l in sys.argv[2].split(','):
     jobs+= [delayed(oth.hazone)(r,s) for s in range(N)] if k=='haz' else [delayed(oth.end)(k,r,s) for s in range(N)]
 t=pd.DataFrame(sum(Parallel(4)(jobs),[]))
 if 'err' in t: print(t.err.value_counts().head())
-t=t[t.coef>=0]; laws.show(t); laws.ALL=True; print('ALL'); laws.show(t); print(time.time()-t0)
+t=t[t.coef>=0]; laws.show(t); print(time.time()-t0)

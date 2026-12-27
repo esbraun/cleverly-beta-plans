@@ -19,8 +19,10 @@ def cc(pieces,jac,n,**k):
     r=_c(pieces,jac,n,**k); CAP['p']=(pieces,jac,r); return r
 I.correct=cc
 def one(kind,law,seed):
+    law0=law
     warnings.simplefilter('ignore')
     r=np.random.default_rng(seed); n=600;k=12
+    if '@' in law: law,k=law.split('@'); k=int(k)
     a=r.binomial(1,.5,n)*1.; x=r.normal(size=n); v=np.zeros(n); v[:k]=1; u=r.uniform(0,2,n); b=law[0]=='b'
     l=law.lstrip('b')
     if l=='plain': pr=np.where(v==1,.1,.5); t=-.4
@@ -53,7 +55,9 @@ def one(kind,law,seed):
     df=cor.design.deciding_dfs(np.eye(p)[j][None])[0]
     se=np.sqrt(np.sum(cor.curve[:,j]**2))/n; crit=stats.t.ppf(.975,df) if df<39 else 1.96
     ev=events_behind(v0,np.unique(y,return_inverse=True)[1])
-    return dict(kind=kind,law=law,shown=e.supplies_inference,status=e.inference,s=v0[fl].sum()/tot,e=ev,cov=abs(e.psi-t)<=crit*se,se=se,est=e.psi)
+    ll=(W@np.linalg.inv(jac).T@np.eye(p)[j])*(2*a-1) if kind=='cate' else D@np.linalg.inv(jac).T@np.eye(p)[j]
+    import sim; V=np.sum(cor.curve[:,j]**2); cs=sim.share2([(ll,h,h*fl,y,s2)],V)
+    return dict(law=kind+'-'+law0,coef=0,s2=v0[fl].sum()/tot,e2=ev,**{'c%g'%c:q for c,q in zip(sim.CUTS,cs)},kind=kind,shown=e.supplies_inference,status=e.inference,s=v0[fl].sum()/tot,e=ev,cov=abs(e.psi-t)<=crit*se,se=se,est=e.psi)
 if __name__=='__main__':
     t0=time.time()
     R=Parallel(4)(delayed(one)(k,l,s) for k in('cate','msm') for l in('plain','bplain','dose','bdose','mods','bmods') for s in range(int(sys.argv[1])))
