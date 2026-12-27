@@ -1,28 +1,35 @@
 # X138 local brief: calibration run p02c, attempt 4 on the laptop (plan A1 rev 7.2)
 
-For the local queue thread on eudaimonia ("Run the local Study queue"). Eric chose on 12-12 to run
-the X138 cost calibration on the laptop after three cloud attempts stopped. The design is
-`rows/X138/plan-a1-rev7.md` (rev 7.2; section 12 covers the laptop). This brief runs attempt 4, a
-fresh run, on branch `claude/x138-calibrate-g`. Do not check out, merge or push to
-`claude/x138-calibrate-c`, `-d`, `-e` or `-f`, and do not use their records.
+For the thread that runs the laptop (eudaimonia), "Set up GCP for study runs". Queue item
+`queue/87.md`. Eric chose on 12-12 to run the X138 cost calibration on the laptop after three
+cloud attempts stopped. The design is `rows/X138/plan-a1-rev7.md` (rev 7.2; section 12 covers the
+laptop). This is attempt 4, a fresh run; use no record of attempts 1-3.
 
-Run-only. Do not change code, the harness, `queue.json`, `heavy.json`, the designs or any setting;
-do not rerun anything to change a result. Never open, print, summarise, `type`, `cat`,
+**Do not launch, or change any Windows setting, before Eric's go-ahead for this run reaches you.**
+The X138 thread sends it with his own message or card answer attached.
+
+Run-only. Do not change code, the harness, `queue.json`, `heavy.json`, the designs or any setting
+of the run; do not rerun anything to change a result. Never open, print, summarise, `type`, `cat`,
 `Get-Content`, `Select-String` or diff `sealed.jsonl` (in `p02c-records\` or any
-`p02c-attempt-<i>\`): the X138 thread opens it once, after its model is frozen. Report once, to
-the X138 thread ("Finish X138 part A"), when the run finishes or stops (through the coordinator,
-as usual for this queue).
+`p02c-attempt-<i>\`): the X138 thread opens it once, after its model is frozen. Report to the
+X138 thread ("Calibrate the cost model [X138]") when the run has launched, and when it finishes or
+stops.
 
 You may commit and push only the files the run writes (`rows/X138/probes/p02c-records/` and
-`rows/X138/probes/p02c-attempt-<i>/`) to `claude/x138-calibrate-g`, and open one results PR into
-`claude/x138-plan`. Nothing else.
+`rows/X138/probes/p02c-attempt-<i>/`) to `claude/x138-calibrate-g`, and open one results PR from it
+into plans `main`. Do not merge that PR: the X138 thread does, after it has read the run.
 
 ## The laptop must be otherwise idle, about 15-20 h
 
 The run times CPU work, so nothing else may run on the laptop while it runs: no other local-queue
 job, no Docker containers, no builds, no interactive use. Start it only when the queue is empty,
 and hold every other local job until it ends. Other processes' CPU on the run cores discards
-windows, and too many discards stop the run.
+windows, and too many discards stop the run. Short checks of the Google runs are fine, at most
+once an hour; no large copies, installs, tests or paper reads.
+
+The weekly local sweep runs on Mondays at 06:00 and would land inside the run. Write
+`~/local-queue/HOLD` before launch (one line: `X138 calibration, until its results are pushed`)
+and delete it at the end.
 
 Before launch:
 
@@ -42,23 +49,23 @@ Before launch:
 
 ## Setup (PowerShell)
 
-Use separate worktrees so the queue's own checkouts are untouched. `$TM` and `$PL` are the
-existing local checkouts of cleverly-tmle and cleverly-beta-plans; adjust `$PL` if the plans
-checkout lives elsewhere.
+Use separate worktrees so the queue's own checkouts are untouched. `$TM` and `$PL` are the lean
+local clones of cleverly-tmle and cleverly-beta-plans (a worktree of a lean clone is lean); if they
+have been renamed, use their new paths.
 
 ```powershell
-$TM = "C:\Users\erics\Documents\Projects\cleverly-tmle"
-$PL = "C:\Users\erics\Documents\Projects\cleverly-beta-plans"
+$TM = "C:\Users\erics\Documents\Projects\cleverly-tmle-lean"
+$PL = "C:\Users\erics\Documents\Projects\cleverly-beta-plans-lean"
 $TW = "C:\Users\erics\Documents\Projects\x138-tmle"
 $PW = "C:\Users\erics\Documents\Projects\x138-plans"
-git -C $TM fetch origin claude/x138-cost
-git -C $TM worktree add --detach $TW d59c86c86ca579b6c26676357bb2cdab58c3b33a
+git -C $TM fetch origin main
+git -C $TM worktree add --detach $TW 45645f681277d86eeb02caeaabf3206d14cba452
 Set-Location $TW; uv venv --python 3.13; uv sync --locked --extra dev
 $PY = "$TW\.venv\Scripts\python.exe"
-git -C $PL fetch origin claude/x138-plan
-git -C $PL worktree add -B claude/x138-calibrate-g $PW origin/claude/x138-plan
+git -C $PL fetch origin main
+git -C $PL worktree add -B claude/x138-calibrate-g $PW origin/main
 Set-Location $PW
-git log -1 --format=%H    # write into the report; must contain plan rev 7.2 (PLANS_COMMIT below or later)
+git log -1 --format=%H    # write into the report; must contain this brief
 $OUT = "rows/X138/probes/p02c-records"
 Get-ChildItem env: | Where-Object { $_.Name -match '^(OMP|OPENBLAS|MKL|VECLIB_MAXIMUM|NUMEXPR|BLIS)_NUM_THREADS$|^P02C_TEST_' }
 Get-ChildItem $OUT    # only queue.json and heavy.json
@@ -70,8 +77,9 @@ powercfg /powerthrottling disable /path $BASE
 powercfg /powerthrottling disable /path $PY
 ```
 
-PIN: cleverly-tmle commit `d59c86c86ca579b6c26676357bb2cdab58c3b33a`. PLANS_COMMIT: the head of
-`claude/x138-plan` when this brief was sent (named in the coordinator's message), or later.
+PIN: cleverly-tmle commit `45645f681277d86eeb02caeaabf3206d14cba452` (main on 2026-12-27) with its `uv.lock`
+(scikit-learn 1.9.1). `& $PY -c "import cleverly, sklearn; print(cleverly.__file__, sklearn.__version__)"`
+must print a path under `$TW` and `1.9.1`; otherwise do not launch.
 
 Thread variables: leave every OMP/BLAS thread variable **unset** (the harness limits threads
 itself and refuses to start if one is set). If the `env:` line lists any, remove them in the
@@ -145,10 +153,9 @@ recorded only and is not a fault.
 
 ## Waiting, checking and checkpoints
 
-Do not use `tools/wait_run.py` on Windows (its liveness check would kill the process). Never end
-your turn while the process is alive: an idle session stops. Wait with foreground calls of
-`Start-Sleep -Seconds 540` (each its own tool call, under the 10-minute limit). After every 4th
-sleep run the check below; after every 6th also push the checkpoint:
+Do not use `tools/wait_run.py` on Windows (its liveness check would kill the process). The process
+is detached, so wait as you do for your other detached runs. Run the check below and push the
+checkpoint at least once an hour: a crash must be relaunched within 2 h of the last ledger line.
 
 ```powershell
 Set-Location $PW
@@ -163,8 +170,8 @@ git commit -qm "X138 p02c checkpoint"; git push -q origin claude/x138-calibrate-
 ```
 
 If the checkpoint push fails, fix the git problem (never the data). The process is detached and
-keeps running if the session drops, but a session that drops must resume the sleep-and-check
-loop as soon as it is back.
+keeps running if the session drops, but a session that drops must resume the hourly checks
+as soon as it is back.
 
 ## When the process ends
 
@@ -212,7 +219,7 @@ start a new attempt or relaunch a stopped one.
 ## Final push, PR, report, cleanup
 
 Run the checkpoint commands once more, then open one PR from `claude/x138-calibrate-g` into
-`claude/x138-plan`, titled "X138 calibration records (p02c attempt 4, laptop)". Report once to the
+plans `main`, titled "X138 calibration records (p02c attempt 4, laptop)". Report once to the
 X138 thread with:
 
 - the PR link, the plans commit and the CPU model, and the `idle` output's core plan, clock step
@@ -229,4 +236,5 @@ X138 thread with:
 Do not report any sealed timing (the log has none). Then restore the power settings, unpause
 Windows Update, delete the logs and pid file in `$env:TEMP`, and remove both worktrees
 (`git -C $PL worktree remove $PW`, `git -C $TM worktree remove $TW`) once the final push has
-landed. Release the laptop to the rest of the queue.
+landed, delete `~/local-queue/HOLD`, and set `status:` in `queue/87.md` through the results PR.
+Release the laptop to the rest of the queue.
