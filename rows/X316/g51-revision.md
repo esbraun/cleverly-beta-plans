@@ -3,6 +3,8 @@ Rev 3, 2026-12-24
 
 ## Decision before any G51 spending
 
+**Answered 2026-12-27: yes, as measured only.** See [Eric's answers](g14-decision.md#erics-answers-2026-12-27).
+
 This is the proposed G51 part of [the plan](plan.md), covering the two rows in
 [the inventory](inventory.md). The question for Eric is whether a **measured finite-size
 claim** may earn a new G51 level under the screen below. Recommend yes for a claim
