@@ -13,3 +13,7 @@ passing cell on a row, or list it as unlicensed with a reason. No label changes.
 **Already covered.** `tests/unit/test_support_scope_sources.py` (cleverly-tmle PR 1323) compares the bands, families, ratios, tilts,
 policy maps and designs of the rows with their studies. So this row covers only the target of each cell. Its value is small if
 the plan finds that the family axis already separates the point targets.
+
+## Triage
+
+Checked on 2026-12-27 at cleverly-tmle `0c2e4d0b`. **S4**: 242 of 251 point rows still declare no targets, but no wrong label is known. The work is declarations and tests, and is not statistical. The count of cells that no row names was not repeated. A label that proves wrong gets its own row and its own severity.

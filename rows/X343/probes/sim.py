@@ -103,7 +103,7 @@ def summ(res,contr,truth):
         crit=stats.t.ppf(.975,df) if 0<df<39 else 1.96
         out.append(dict(shown=df>=2,A=A,s=s,e=e,rows=nr,s2=s2,e2=e2,se=se,est=v,truth=t,cov=abs(v-t)<=crit*se))
     return out
-CUTS=(.5,.7,.8,.9,.95)
+CUTS=(.8,.9)
 ATOM=True
 def leading(l,y,c,sides=True):
     """entries of a one-valued leading set, by side of the loading"""
@@ -117,26 +117,58 @@ def leading(l,y,c,sides=True):
         G=ix[np.abs(l[ix])>=abs(l[o[m]])*(1-1e-9)]
         if np.ptp(y[G])<=1e-14*max(1,np.abs(y).max()) and (not ATOM or np.sum(np.abs(y-y[G][0])<=1e-14*max(1,np.abs(y).max()))>1): out[G]=True
     return out
+def part(D,y,g):
+    """the part of the loading D g that lies in directions which rows of one value alone read"""
+    out=np.zeros(len(D)); L_=np.linalg.norm(D,axis=0); L_=np.where(L_>0,L_,1.)
+    U,S,Vt=np.linalg.svd(D/L_,full_matrices=False); k=S>1e-6*S[0]; Q=U[:,k]; c=Q.T@(D@g)
+    codes=np.unique(y,return_inverse=True)[1]; cnt=np.bincount(codes)
+    for v in np.flatnonzero(cnt>1):
+        m=codes==v; own=Q[m]
+        if np.vdot(own,own)<=1-1e-6: continue
+        h,W=np.linalg.eigh(own.T@own); A=W[:,h>1-1e-6]
+        if A.shape[1]: out[m]+=own@A@(A.T@c)
+    return out
+Z=1.; NET=True; BOUND=True; ENT=True
+def eff(x): return (x@x)**2/np.sum(x**4)
+def one(l,eta,ep,y,s2,c):
+    """per side: silent variance, excess of the varying leading set, its variance"""
+    r=[]; top=np.abs(l).max(initial=0); vy=np.var(y); used=np.zeros(len(l),bool); tol=1e-14*max(1,np.abs(y).max())
+    def vb(x,v):
+        if not BOUND: return s2
+        o=np.abs(y-v)>tol
+        return min(s2,3/eff(x)*np.mean((y[o]-v)**2)) if o.any() else s2
+    for sg in(1,-1):
+        S=E=V=0.; ix=np.flatnonzero(l*sg>1e-9*top)
+        if len(ix):
+            o=ix[np.argsort(-np.abs(l[ix]),kind='stable')]; cs=np.cumsum(l[o]**2); m=min(np.searchsorted(cs,c*cs[-1]*(1-1e-12)),len(o)-1)
+            G=ix[np.abs(l[ix])>=abs(l[o[m]])*(1-1e-9)]; v=y[G][0]; same=np.abs(y-v)<=tol
+            if np.ptp(y[G])<=tol and ((len(G)>2) or same.mean()>=.05):
+                S+=vb(l[G],v)*np.sum(eta[G]**2); used[G]=True
+            elif np.ptp(y[G])>tol:
+                e=eta[G]**2*((y[G]-y[G].mean())**2-vy); E=e.sum(); V=np.sum((eta[G]**2*(y[G]-y[G].mean())**2)**2)
+        for v in np.unique(y[(ep!=0)&~used]):
+            q=(ep*sg>0)&~used&(np.abs(y-v)<=tol)
+            if q.any(): S+=vb(ep[q],v)*np.sum(ep[q]**2)
+        r.append((S,E,V))
+    return np.array(r)
 def share2(blocks,rep):
-    """blocks: (l, eta, eta_silent_cells, y, s2) per node; returns s for each cut"""
-    r=[]
+    out=[]
     for c in CUTS:
-        hid=0.
-        for l,eta,fe,y,s2 in blocks:
-            G=leading(l,y,c); hid+=s2*np.sum(np.where(G,eta,fe)**2)
-        r.append(hid/(hid+rep) if hid+rep>0 else 1.)
-    return r
+        t=sum(one(*b,c) for b in blocks); hid=0.
+        for S,E,V in t: hid+=max(0.,S-(max(0.,E+Z*np.sqrt(V)) if NET else 0.))
+        out.append(hid/(hid+rep) if hid+rep>0 else 1.)
+    return out
 def blocks_long(a):
     data,model,fits=CAP['a']; jac=CAP['p'][1]; n,C,p=model.design.shape; w=np.asarray(data.weights); g=np.linalg.inv(jac).T@a
     obs,val=M.cell_outcomes(data,fits); obs=obs&(w[:,None]*model.weights>0)
-    F=np.zeros_like(obs); F[obs]=one_value_rows(model.design[obs],np.ones(int(obs.sum())),val[obs]); B=[]
+    F=np.zeros(obs.shape); F[obs]=part(model.design[obs],val[obs],g); B=[]
     for t in range(1,max(f.horizon for f in fits)+1):
         eta=np.zeros(n); fe=np.zeros(n); hm=np.zeros(n); r2=[]; y=np.full(n,np.nan)
         for k,f in enumerate(fits):
             if f.horizon<t or (not data.is_survival and f.horizon!=t): continue
             nd=[q for q in f.scored_nodes if q.time==t][0]; m=nd.trained_on&(nd.clever!=0)&(model.weights[:,k]>0)
             lk=w*model.weights[:,k]*(model.design[:,k]@g)*m; z=lk*nd.clever; hm=np.maximum(hm,w*np.abs(nd.clever)*m); eta+=z
-            sh=(data.event_by(t)>0)|(f.horizon==t) if data.is_survival else np.ones(n,bool); fe+=z*(F[:,k]&sh)
+            sh=(data.event_by(t)>0)|(f.horizon==t) if data.is_survival else np.ones(n,bool); fe+=w*model.weights[:,k]*nd.clever*F[:,k]*(sh&m)
             yy=np.asarray(data.event_by(t,f.cause) if data.is_survival else data.outcome_at(t),float); y[m]=yy[m]
             r2.append(SC*(f.steps[t-1].pseudo_outcome-f.steps[t-1].targeted)[m])
         if not r2: continue

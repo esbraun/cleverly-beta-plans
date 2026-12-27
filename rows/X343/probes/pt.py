@@ -56,8 +56,11 @@ def one(kind,law,seed):
     se=np.sqrt(np.sum(cor.curve[:,j]**2))/n; crit=stats.t.ppf(.975,df) if df<39 else 1.96
     ev=events_behind(v0,np.unique(y,return_inverse=True)[1])
     ll=(W@np.linalg.inv(jac).T@np.eye(p)[j])*(2*a-1) if kind=='cate' else D@np.linalg.inv(jac).T@np.eye(p)[j]
-    import sim; V=np.sum(cor.curve[:,j]**2); cs=sim.share2([(ll,h,h*fl,y,s2)],V)
-    return dict(law=kind+'-'+law0,coef=0,s2=v0[fl].sum()/tot,e2=ev,**{'c%g'%c:q for c,q in zip(sim.CUTS,cs)},kind=kind,shown=e.supplies_inference,status=e.inference,s=v0[fl].sum()/tot,e=ev,cov=abs(e.psi-t)<=crit*se,se=se,est=e.psi)
+    import sim; V=np.sum(cor.curve[:,j]**2); g0=np.linalg.inv(jac).T@np.eye(p)[j]; lp=sim.part(D,y,np.concatenate([g0,-g0]) if kind=='cate' else g0); cs=sim.share2([(ll,h,np.divide(h*lp,ll,out=np.zeros(n),where=ll!=0),y,s2)],V)
+    vr=f['V'].to_numpy(float); Zr=np.column_stack([np.ones(n),x]+([a] if kind!='cate' else [])); rv=np.abs(vr-Zr@np.linalg.lstsq(Zr,vr,rcond=None)[0])
+    thin=vr>.5; sets=[thin&(a==q) for q in(0,1)] if kind=='cate' else [thin]
+    cst=any(np.ptp(y[q])==0 for q in sets if q.any()); tp=any(np.ptp(y[q&(rv>=np.quantile(rv[q],.25))])==0 for q in sets if q.any())
+    return dict(const=cst,top=tp,law=kind+'-'+law0,coef=0,s2=v0[fl].sum()/tot,e2=ev,**{'c%g'%c:q for c,q in zip(sim.CUTS,cs)},kind=kind,shown=e.supplies_inference,status=e.inference,s=v0[fl].sum()/tot,e=ev,cov=abs(e.psi-t)<=crit*se,se=se,est=e.psi)
 if __name__=='__main__':
     t0=time.time()
     R=Parallel(4)(delayed(one)(k,l,s) for k in('cate','msm') for l in('plain','bplain','dose','bdose','mods','bmods') for s in range(int(sys.argv[1])))

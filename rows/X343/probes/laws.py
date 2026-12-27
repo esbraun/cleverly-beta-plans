@@ -66,6 +66,14 @@ def law(name,seed):
         q=None; n=1000; x=r.normal(size=n); a=r.binomial(1,.5,n)*1.; a2=r.binomial(1,.5,n)*1.
         f=dict(X=x,A=a,A2=a2,Y=r.binomial(1,.02,n)*1.); mods=('X',)
         cols=lambda s,m:[np.ones(n),np.full(n,s),m['X']]; terms=('1','d','x'); C=np.eye(3)[[1,2]]; T=[0,0]
+    elif base.startswith('many'):
+        _,nn,K_,pv,rk=base.split('_'); n=int(nn); K_=int(K_); q=None; a=r.binomial(1,.5,n)*1.; a2=r.binomial(1,.5,n)*1.
+        B=r.binomial(1,float(pv),(n,K_))*1.; f={'B%d'%z:B[:,z] for z in range(K_)}; mods=tuple(f); f.update(A=a,A2=a2,Y=r.binomial(1,float(rk),n)*1.)
+        cols=lambda s,m:[np.ones(n),np.full(n,s)]+[m[z] for z in mods]; terms=('1','d')+tuple(z.lower() for z in mods); C=np.eye(K_+2)[[1,2]]; T=[0,0]
+    elif base.startswith('zero'):
+        _,nn,pv,rk=base.split('_'); n=int(nn); a=r.binomial(1,.5,n)*1.; a2=r.binomial(1,.5,n)*1.; u=r.uniform(0,2,n); x=r.normal(size=n); v=np.zeros(n); v[:int(n*float(pv))]=1
+        f=dict(V=v,X=x,A=a,A2=a2,Y=r.binomial(1,np.where(v==1,float(rk),.3))*u); mods=('V','X')
+        cols=lambda s,m:[np.ones(n),np.full(n,s),m['V']]; terms=('1','d','v'); C=np.eye(3)[[1,2]]; T=[0,float(rk)-.3]
     elif base.startswith('heavy'):
         # lognormal modifier; normal outcome (heavyn) or a yes/no one with risk .3 (heavyb), .05 (heavyr)
         q=None; x=np.exp(r.normal(size=n)*(1.5 if base.endswith('2') else 1.)); kd=base[5]
@@ -135,7 +143,7 @@ def show(t):
         q=lambda m: f"{int(m.sum())}:{cv[m].mean():.3f}" if m.any() else '0'
         r=dict(law=l,coef=c,n=len(d),shown=q(sh.se>-1),rev1W=q((sh.s2>.1)|(sh.e2<.5)))
         for k in sim.CUTS: r['W%g'%k]=q(sh['c%g'%k]>.1)
-        for k in sim.CUTS[1:4]: r['K%g'%k]=q(~(sh['c%g'%k]>.1))
+        for k in sim.CUTS: r['K%g'%k]=q(~(sh['c%g'%k]>.1))
         rows.append(r)
     pd.set_option('display.width',260); pd.set_option('display.max_columns',30); print(pd.DataFrame(rows).to_string(index=False))
 if __name__=='__main__':
