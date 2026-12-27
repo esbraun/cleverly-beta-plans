@@ -2,9 +2,9 @@
 
 ## Current state
 
-- State: implemented; the implementation review and the independent review are due on the same commit. [plan.md](plan.md) rev 3 is what was built.
-- Branches: cleverly-tmle `claude/project-thread-97kvnt` at `c5d1f5fd8bef`, merge base `7a92b8cf66ba`.
-- Open PRs: none. The cleverly-tmle PR opens when both reviews are closed.
+- State: implemented. The [implementation review](implementation-review.md) is closed; the independent review of `c5d1f5fd8bef` is still out. [plan.md](plan.md) rev 3 is what was built.
+- Branches: cleverly-tmle `claude/project-thread-97kvnt` at `3669e165e6eb`, with main at `45645f68` merged in.
+- Open PRs: cleverly-tmle 1332, held until the independent review is closed.
 - Running jobs: none.
 - Open decisions: none.
 - Next step: fix the findings of both reviews, then open the PR.
@@ -33,3 +33,4 @@ One dated entry per step, newest last.
 - 2026-12-25: the repeat review found 1 major and 7 minors, all fixed in rev 3. The learned-rule probe was rerun with a corrected reference curve.
 - 2026-12-25: the last plan review: 2 minors and 2 nits, fixed. Plan phase done.
 - 2026-12-25: implemented with tests, docs and the committed probe summary. Every test of the plan has its mutation control. Both reviews asked for.
+- 2026-12-27: implementation review closed: no blocker, 2 majors in the docs, all fixed.

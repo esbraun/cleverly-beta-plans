@@ -7,14 +7,26 @@ An omitted-variable limit and a tilted interval no longer carry a supported labe
 model whose error they carry was fitted with a learner that has no column count: a tree, a forest,
 boosting, neighbours, a network, or the default library. The studies behind those labels cap the
 columns of each nuisance model per row of data, and a learner with no count has nothing to hold to
-that cap. The probes in `tests/diagnostics/x341_uncounted_learners/` show such fits below the
-coverage that the label states.
+that cap. In the probes of `tests/diagnostics/x341_uncounted_learners/`, bounds with boosting or a
+forest for the treatment model fell below the coverage that the label states. Tilted intervals and
+the default library showed no clear shortfall, and neighbours and networks were not probed. Those
+labels go because the condition of their row cannot be checked.
 
 - Each registry row that caps columns now names the models that need a count: the treatment model
-  for the omitted-variable bounds (with the intermediate model when it is held), and the outcome
+  for the omitted-variable bounds (with the intermediate model when it is held and the response
+  model when outcomes are missing), and the outcome
   model for a tilted interval and for the `+optimal_rule` rows.
 - The fit records which of its models had no count, in `TMLEConfig.uncounted_models`.
-- The summary says that the limit is descriptive, and names the model.
+- The summary says that the limit is descriptive, and names the model. A bound past its caps on
+  covariates or columns now prints its cause too, where it printed a general note.
+- A `PolynomialFeatures` step that returns its input adds no columns to the count. An in-sample fit
+  near the width limit can gain a supported label through this. It is the one place where a label
+  can widen.
+- **For Eric:** two pages list what the support code may read of a learner. This change adds the
+  column count to that list, as a condition of the theorem: `docs/architecture-invariants.md`
+  ("Support labels do not track nuisance learners") and
+  `docs/technical-reference/nuisance-learners.md`. The rule treats every learner without a count
+  alike, and reads no measured performance.
 
 No estimate, standard error, bound, limit, robustness value or tilted interval changes. Read
 `src/cleverly/validation/_interpretation.py` first, then the section "Learners with no column count"
@@ -51,6 +63,7 @@ Docs-waiver: uncounted_models: a record that the label reads, and the user guide
 Docs-waiver: flexible_treatment: an internal cause, which the summary prints as a sentence
 Docs-waiver: flexible_intermediate: an internal cause, which the summary prints as a sentence
 Docs-waiver: flexible_outcome: an internal cause, which the summary prints as a sentence
+Docs-waiver: flexible_response: an internal cause, which the summary prints as a sentence
 
 ## Checks
 
