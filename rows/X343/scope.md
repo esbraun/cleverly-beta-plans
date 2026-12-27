@@ -21,6 +21,6 @@ The continuous modifier is not needed. The shown intervals carry the status `spa
 
 ## What to build on
 
-[X327's plan](../X327/plan.md) solves the same problem for nested mean models: the events behind an estimate, and the share of its variance in directions that only rows of one value read. Check first whether that rule fits a working model as it stands.
+[X327's plan](https://github.com/esbraun/cleverly-beta-plans/blob/1d7f3c3b926cde32cde52e436c9c4214b039aa89/rows/X327/plan.md) solves the same problem for nested mean models: the events behind an estimate, and the share of its variance in directions that only rows of one value read. Check first whether that rule fits a working model as it stands.
 
 Open points: the blip projection and the point projection of a continuous outcome read the same kind of variance and were not run; and the .88 of the groups that are not all zero is a cost of 12 skewed rows, not of this gap.
