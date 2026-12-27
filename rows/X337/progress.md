@@ -52,3 +52,4 @@ One dated entry per step, newest last.
 - 2026-12-25: the stored hazard-walk record of a synthetic case moved under the likelihood check. The test now compares it without the check. Branch at the test-only commit after `dea6004e`; the studies keep `dea6004e`.
 - 2026-12-25: size pilot read, sizes settled; briefs for the study (3 shards) and the screen (4 shards) at `12fe60a9` ([study phase](study-phase.md)).
 - 2026-12-25: label tests and limits of the missing-outcome rows at `dde3195d`, on top of the study branch at `41303f43`.
+- 2026-12-27: rerun of `ctmle-derivative` read and registered at `e59fdeb8` of the study branch; queue item 86 done ([study phase](study-phase.md)).
