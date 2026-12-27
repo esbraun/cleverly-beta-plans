@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: implementation; cleverly-tmle PR 1329 passed CI, the reviews of the change run, then the pilot
+status: plan reopened by the implementation review; do not merge cleverly-tmle PR 1329 or run the pilot
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: implementation, from [progress.md](progress.md)
+next: plan rev 11, from [implementation-review.md](implementation-review.md), finding B1
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: implementation, from [progress.md](progress.md)
 - 2026-12-25: [review 7](plan-review-7.md) (1 major: the stop rule) and the [design review](design-review.md) of the study (3 blockers: thin cells, pilot rules, pilot files). Rev 9 [answers both](plan-remediation-7.md).
 - 2026-12-25: [review 8](plan-review-8.md) of rev 9: no blocker, 1 major (wording of the stop rule), no further review needed. Rev 10 [answers it](plan-remediation-8.md). The pilot has its [runner brief](brief-pilot.md).
 - 2026-12-26: CI repair on cleverly-tmle #1329 at `93253c53`. See [progress](progress.md).
+- 2026-12-27: [implementation review](implementation-review.md): 1 blocker, 2 majors, 5 minors. In a registered study with 30 clusters the ratio withholds .12 to .24 of the contrasts, which cover .94 to .96, and the 5% line shows them. The stop condition of plan section 2a is met, so the plan reopens. X338 reads the same ratio and should wait for rev 11.
