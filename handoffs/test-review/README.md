@@ -1,0 +1,43 @@
+# Review of every cleverly-tmle test
+
+Eric asked for it on 2026-12-27: keep tests of a seam a user meets, of a result a user sees or of a
+fundamental algorithm, and remove or redesign the rest. cleverly-tmle PR 1336 took the checks that
+broke CI. This folder holds the read of all other tests, one file per batch of modules, against
+commit 9045b978 of that PR. No statistical check, threshold, seed or registered study result may
+change.
+
+## How a batch is read
+
+A reviewer reads each test function's name, purpose and assertions from a digest, and opens the code
+wherever a test looks weak, duplicated or tied to internals. The categories:
+
+- **remove**: trivial, or covered by another test that is named;
+- **redesign**: a real concern tested through an internal detail that a refactor breaks, or by a
+  fragile measure (wall time, exact message text, call counts, source text);
+- **merge**: several tests that repeat one setup or one claim;
+- **gap**: a user-facing seam or an algorithm with no good test.
+
+Findings are proposals until verified. The fixes land in cleverly-tmle pull requests, listed here.
+
+| batch | modules | state |
+| --- | --- | --- |
+| 01 | access_summaries to available_memory | not started |
+| 02 | backends_and_api to categorical_incremental_design | not started |
+| 03 | categorical_incremental_exact to continuous_msm_weighted_fluctuation | not started |
+| 04 | continuous_survival to cumulative_bound_rate_design | not started |
+| 05 | curve_assessment to drtmle_missing | not started |
+| 06 | drtmle_missing_multi_arm to few_cluster_point_laws | not started |
+| 07 | few_cluster_reference to incremental_tilt_range_support | not started |
+| 08 | inference to learned_regimen_three_node_adaptive_design | not started |
+| 09 | learned_regimen_three_node_design to learned_rule_strata_design | not started |
+| 10 | learned_rule_strata_harness to longitudinal_masks | not started |
+| 11 | longitudinal_memory_guard to mediation_registry | not started |
+| 12 | mediation_result to omitted_variable_fold_limits | not started |
+| 13 | omitted_variable_part_g to plotting_confounding | not started |
+| 14 | plotting_core to projection_deciding_units | not started |
+| 15 | projection_evidence_design to repeated_outcome_ipsi_mutations | not started |
+| 16 | repeated_outcome_refusals to score_silent_cells | not started |
+| 17 | sdr_below_tail_size_reading to skew_interval_sites | not started |
+| 18 | small_sample_reference to study_source_columns | not started |
+| 19 | summary_and_message_accuracy to variable_importance_design | not started |
+| 20 | variants to zepid_runner_failures | not started |
