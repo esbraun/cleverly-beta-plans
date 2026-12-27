@@ -229,7 +229,12 @@ carry.
 - **Clear.** The reviewer, a fresh session that repeats the review, or the session that [checks its findings](early-challenge.md)
   deletes the `hold:` line when no blocker is left.
 
-A review with no blocker sets no hold. It adds a log line that says which findings must be fixed before which step.
+**Waiting for the review of a finished change.** A [statistical row](early-challenge.md) also carries a hold from the moment it asks
+for its independent review of the finished change: `hold: no launch and no merge until the independent review is checked`. The row
+sets it in the PR that sets the status. The session that checks the findings deletes it when no blocker is
+left. So no session can merge the change early, whatever it was asked to repair. X342 was merged that way on 2026-12-26.
+
+Any other review with no blocker sets no hold. It adds a log line that says which findings must be fixed before which step.
 
 ## Working habits
 

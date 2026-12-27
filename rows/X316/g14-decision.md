@@ -5,7 +5,24 @@ The two independent reviews agree. The frozen deployment rule fails the
 only historical Wald comparison for G14.three_arm. Changing which fits may
 receive support exceeds the audit's arm-level scope.
 
+## Eric's answers, 2026-12-27
+
+Both were given on decision cards. They settle the two questions below. Neither lifts the hold.
+
+**G14: "Allow the exception".** The exception covers only what the study measured: arm 2 against
+arm 0, either direction, at visit 3. Those labels stay. Future fits of the same kind with 24 to 31
+columns can also read supported if all other checks pass. The steps this page sets after approval
+still apply: write the scope amendment, then get a fresh independent review of the exact change
+before the baseline changes or the hold goes.
+
+**G51: "Allow, as measured only".** A new survival-curve label at visits 1 to 4 may rest on
+"measured at these sizes, on these simulated populations". Levels with a declared mechanism can go
+to a study after screening and review. Levels with an estimated mechanism stay on hold. The answer
+starts no run by itself.
+
 ## Decision for Eric
+
+Answered yes, above. The question as it was put:
 
 May X316 make a separate historical correction for the measured arm 2
 versus arm 0 difference and its reverse at visit 3? Recommend yes, subject
@@ -82,8 +99,8 @@ There are no remaining X316 VMs or disks.
 ## Separate G51 decision
 
 The [visit-five review](visit-five-review2.md) accepted the corrected
-historical qualifications. A separate decision on the
-[finite-size claim](g51-revision.md) remains open. Recommend allowing a
+historical qualifications. The separate decision on the
+[finite-size claim](g51-revision.md) is [answered](#erics-answers-2026-12-27), as measured only. Recommend allowing a
 measured claim limited to the stated laws and sizes only after the screen,
 all empirical gates and review. Estimated-mechanism levels remain held
-without a fitted bound. No G51 run is authorized.
+without a fitted bound. No G51 run is authorized yet.

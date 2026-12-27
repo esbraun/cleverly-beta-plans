@@ -35,8 +35,8 @@ No paper was read. The plan makes no claim that needs one: section 2 is arithmet
 
 - An arm with one or two different values. Its interval is shown; X337 labels it experimental when the predictions sit near an end of the range.
 - Pooled working models where a group smaller than a regimen's followers at one level, or than an arm by modifier cell, sets a coefficient: [X343](../X343/scope.md) for longitudinal models. F41 records the limit for point models.
-- Structural nested means: [X327](../X327/plan.md).
-- The parametric g-formula when only one regimen's followers are constant. Its outcome model pools every history, so the followers do not decide its standard error. X343 gets this case.
+- Structural nested means: [X327](https://github.com/esbraun/cleverly-beta-plans/blob/1d7f3c3b926cde32cde52e436c9c4214b039aa89/rows/X327/plan.md).
+- The parametric g-formula when only one regimen's followers are constant. Its outcome model pools every history, so the followers do not decide its standard error. [X343](../X343/plan.md) ran this case: the interval of an additive cost model covers .93 among the constant fits, and no rule is needed.
 - A continuous dose has no levels, so a longitudinal fit of one is checked over the pooled followers only.
 
 - `LTMLE(survival_model="hazard")`, with or without `msm=`. It fits no last-node regression by level, builds its own cells, and keeps them, its status and its label.
@@ -286,7 +286,7 @@ No new estimator, engine, target or option, and no new status, so `KINDS` and th
 3. Lines 1 to 7 with T1 to T9 and T16 to T19. Then lines 8 to 11 and 16, then 12 to 15, 17 and 18.
 4. Implementation review, then one independent review of the finished change before the PR merges.
 
-X327 and X343 touch `_inference_status.py` and the longitudinal texts. First ready lands first. X343 should read section 2.2 before it plans, because it extends the same idea to pooled cells, and takes the g-formula case of section 1.
+X327 and X343 touch `_inference_status.py` and the longitudinal texts. First ready lands first. X343's plan has read section 2.2 and names where the two meet (its section 8).
 
 ## 9. Open questions
 

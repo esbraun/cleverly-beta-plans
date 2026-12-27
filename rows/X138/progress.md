@@ -2,6 +2,32 @@
 
 ## Current state
 
+- **Now (2026-12-27):** #1098 is on cleverly-tmle main with `COSTS` empty. The plan is final (rev
+  7.2, reviews 1-12). Calibration attempt 4 is `queue/87.md`, brief `brief-calibrate-laptop.md`,
+  on the laptop, pinned to cleverly-tmle main 45645f68. It
+  waits for a stretch of about 20 h in which nothing else uses the laptop (builds and reviews run there
+  since 2026-12-27 21:41Z), and then for Eric's agreement to the time. No card is open. To resume: re-check that the
+  pin still matches main's timed path (next point), then send `queue/87.md` to the laptop thread.
+- **Why the new pin changes nothing in the design:** between d59c86c8 and 45645f68 the lock keeps
+  scikit-learn 1.9.1, numpy, scipy and joblib. `library.py` now requests weights through metadata
+  routing and builds the logistic lasso in `_sklearn_logistic.py`; `fit_learner` checks the routing
+  before it fits. On five designs (500 to 5,000 rows, width 12 and 106) the default-library fits
+  give the same prediction sums and lasso iteration counts at both commits, with CPU times alike up to the
+  noise of a busy cloud VM (one forest fit 1.4x apart, its repeat 0.9x). On the new pin `hull` prints HULL OK, the dry crash-and-relaunch ends RUN COMPLETE, and
+  `p03c_fit.py --smoke` round-trips its literals through main's `_cost.py`.
+- **After the run:** `p03c_fit.py --records rows/X138/probes/p02c-records --queue
+  rows/X138/probes/p02c-records/queue.json --out rows/X138/probes --tmle <tmle>/src` (after a STOP
+  there is nothing to fit). Commit `p03c-frozen.json` and `p03c-fit.txt`, then run the same with
+  `--final` once. Then a new cleverly-tmle PR from main: `COSTS`, `UNPRICED`, the docstring naming
+  the laptop, an implementation review of the merged cost code and that commit, the docs check, the
+  learner-choice notebook, the witnesses (`brief-witnesses.md`).
+- Not statistical: the row prices computing time and changes no estimate, interval, label or refusal,
+  and its first plan review was on 2026-12-07, so [the early challenge](../../guide/early-challenge.md) does not apply.
+- Scratch: `~/Documents/Projects/x138-tmle`, `~/Documents/Projects/x138-plans`, `$env:TEMP/x138-dry`,
+  `$env:TEMP/p02c-run*`, `$env:TEMP/p02c.pid` (laptop).
+
+## Earlier state (to 2026-12-13)
+
 - State (history): p02b calibration finished 12-11 05:38Z (plans #1574, merged into `claude/x138-plan`).
   p03b `--final` (one-thread forms; laptop arm not passed) FAILS the declared holdout gate for
   5 of 6 (member, task): only forest regression is within 1.5x on every holdout and engine
@@ -93,3 +119,6 @@ One dated entry per step, newest last.
 - 2026-12-13 23:01Z: Eric: 0.2.11 deploys once the active cloud runners finish, without the laptop calibration. X163-F10 ships OPEN in 0.2.11 (main has no cost statement; #1098 stays unmerged, COSTS empty). The laptop run is pulled from the pre-release local queue. RESUME AFTER 0.2.11 (only with Eric's OK; all work stops at release): start the local brief `rows/X138/brief-calibrate-laptop.md` (plans head of this branch, tmle pin d59c86c8, results `claude/x138-calibrate-g`), then the "Next step" list above. #1098 then needs main merged in with the COSTS commit (conflicted since 12-12). Target release: 0.2.12.
 - 2026-12-13 23:40Z: Eric merged the attempt 1-3 archives (plans #1589, #1592, #1596) into `claude/x138-plan` as records; their data is still never used for prices and no sealed.jsonl is opened. Main merged into tmle #1098 (a77530e9, memory-guard conflict in longitudinal/estimator.py resolved; cost and memory-guard tests pass) and into this branch at Eric's request; neither PR is merged (X138 paused).
 - 2026-12-13 23:49Z: Eric merged cleverly-tmle #1098 (merge 909efea7) and plans #1481 (c344158d). Main now carries `CostWarning`, the rev 6.3 forms, NotPriced/UNPRICED and the X169-F1 serial-work hooks, with `COSTS` EMPTY: the warning never fires, so X163-F10 stays OPEN in 0.2.11. Branches `claude/x138-cost` and `claude/x138-plan` are deleted on merge. RESUME (after 0.2.11, with Eric's OK): pin the laptop brief to current tmle main instead of d59c86c8 (re-check that `fit_learner` timing paths are unchanged), run `brief-calibrate-laptop.md`, then p03c fit + `--final`; open a NEW tmle PR from a fresh branch off main with the COSTS/UNPRICED/docstring commit, Opus implementation review of the merged cost code + that commit, docs_impact waivers, learner-choice notebook re-execution, witnesses p04/p06/p08 (`brief-witnesses.md`), results plans PR. Target 0.2.12.
+- 2026-12-27: row claimed again; laptop brief re-pinned to 45645f68 after the checks above; queue/87.md added.
+- 2026-12-27: fresh review of the re-pinned brief: 1 blocker (the lean clone leaves out the designs and records), 4 majors (settings not all restored, twice; harness refusals read as crashes; a stale queue entry), 5 minors. All fixed.
+- 2026-12-27: repeat review of the brief: no blocker, 3 majors (script policy, saved settings overwritten, a branch check that always fails) and 3 minors, all fixed as the reviewer proposed. The laptop is in use, so the run is on hold.

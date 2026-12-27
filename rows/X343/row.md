@@ -1,10 +1,15 @@
 ---
+priority: S2
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: free
-owner: none
-next: plan
+status: plan rev 2, in repeat plan review
+owner: thread "Plan working-model fix for all-zero rows [X343]"
+hold: the first [plan review](plan-review.md) found 2 blockers; plan rev 2 answers them and waits for the repeat
+next: the repeat of the plan review, then the independent challenge
 ---
 
 ## Log
 
 - 2026-12-25: X343 opened, found by the thread of X327 and confirmed by X336. The [scope](scope.md) has the reproduction. Severity not set yet.
+- 2026-12-27: Claimed for the plan phase. Severity S2: the interval misses by a wide margin (.57), and its label reads `experimental` (`sparse_arm_plugin`), not `supported`.
+- 2026-12-27: [Plan](plan.md) rev 1: X327's two rules for every working-model and projection coefficient. The defect also reaches point, SDR, survival, hazard and blip fits, and yes/no outcomes. [X349](../X349/row.md) opened for averages that the older rule withholds although they cover.
+- 2026-12-27: The [plan review](plan-review.md) found 2 blockers and 4 majors: the event count withheld good intervals on confounded data and missed larger dose groups. Plan rev 2 replaces it with a rule on the rows with the largest loadings.

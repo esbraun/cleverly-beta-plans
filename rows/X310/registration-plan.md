@@ -121,7 +121,7 @@ With the fold count in the key, a plain ATE `TMLE` at five folds goes from `supp
   the page says they are unmeasured. The other subclasses with their own correction, and the nuisance fits inside EP, dose-response and blip, are not refused either.
 - `TMLE` runs at two to four folds only with fold targeting and fold evaluation together (`fold-targeted-cvtmle` measured it) or where the strata of replicate weights cap five or more
   declared folds (`replicate-weight-tmle` measured it). `cv_evaluation=True` alone is refused. The three longitudinal estimators have no such exception.
-- Two or more distinct splits run. If brief 7 reads the repeats of `SequentialDR` and `LongitudinalIPSI` red, revisit this.
+- Two or more distinct splits run. Brief 7 read no excess variance or lost coverage in the repeats of `SequentialDR` and `LongitudinalIPSI`, so this stays (2026-12-27).
 - The refusal covers `T-point-shift-learned-density` at three folds, which its study passed at n = 3,000. G48, G49, G50 and that row keep their table counts, so their five-fold
   fits read `supported`; only their fits below five folds are gone. This is milder than section 4 and the card say.
 
