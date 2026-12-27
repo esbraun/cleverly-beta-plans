@@ -1,0 +1,850 @@
+diff --git a/src/cleverly/data/causal_data.py b/src/cleverly/data/causal_data.py
+index 397917864..fc8471883 100644
+--- a/src/cleverly/data/causal_data.py
++++ b/src/cleverly/data/causal_data.py
+@@ -594,6 +594,11 @@ class CausalData:
+ 
+     # ------------------------------------------------------------------ build
+ 
++    def __post_init__(self) -> None:
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
++
+     @classmethod
+     @records_data
+     def from_frame(
+@@ -841,7 +846,7 @@ class CausalData:
+             treatment=(
+                 np.column_stack([frame[name].to_numpy() for name in components])
+                 if components
+-                else frame[treatment_name].to_numpy()
++                else np.array(frame[treatment_name].to_numpy())
+             ),
+             covariates=w_matrix,
+             covariates_owned=True,
+@@ -850,8 +855,10 @@ class CausalData:
+             weights=column_array(frame, weights) if weights is not None else None,
+             weights_type=weights_type,
+             weights_estimated=weights_estimated,
+-            cluster=frame[id].to_numpy() if id is not None else None,
+-            intermediate=(frame[intermediate].to_numpy() if intermediate is not None else None),
++            cluster=np.array(frame[id].to_numpy()) if id is not None else None,
++            intermediate=(
++                np.array(frame[intermediate].to_numpy()) if intermediate is not None else None
++            ),
+             family=family,
+             treatment_kind="discrete" if treatment_kind is None else treatment_kind,
+             outcome_name=outcome,
+@@ -955,7 +962,7 @@ class CausalData:
+                 f"treatment has {raw_treatment.shape[1]} columns. A vector treatment names "
+                 "its columns with treatment_name=[...]"
+             )
+-        w = np.asarray(covariates, dtype=float)
++        w = np.array(covariates, dtype=float)
+         if w.ndim == 1:
+             w = w.reshape(-1, 1)
+         if covariate_names is None:
+@@ -963,16 +970,16 @@ class CausalData:
+         else:
+             names = list(covariate_names)
+         return cls._build(
+-            outcome=np.asarray(outcome),
+-            treatment=np.asarray(treatment),
++            outcome=np.array(outcome),
++            treatment=np.array(treatment),
+             covariates=w,
+             covariate_names=names,
+-            delta=None if delta is None else np.asarray(delta),
+-            weights=None if weights is None else np.asarray(weights),
++            delta=None if delta is None else np.array(delta),
++            weights=None if weights is None else np.array(weights),
+             weights_type=weights_type,
+             weights_estimated=weights_estimated,
+-            cluster=None if id is None else np.asarray(id),
+-            intermediate=None if intermediate is None else np.asarray(intermediate),
++            cluster=None if id is None else np.array(id),
++            intermediate=None if intermediate is None else np.array(intermediate),
+             family=family,
+             treatment_kind="discrete" if treatment_kind is None else treatment_kind,
+             outcome_name=outcome_name,
+@@ -981,12 +988,12 @@ class CausalData:
+             weights_name="weights" if weights is not None else None,
+             cluster_name="id" if id is not None else None,
+             intermediate_name="Z" if intermediate is not None else None,
+-            strata=None if strata is None else np.asarray(strata),
++            strata=None if strata is None else np.array(strata),
+             strata_names=tuple(strata_names or ()),
+             strata_levels=(),
+             encodings=(),
+             backend=None,
+-            treatment_delta=None if treatment_delta is None else np.asarray(treatment_delta),
++            treatment_delta=None if treatment_delta is None else np.array(treatment_delta),
+             treatment_delta_name="DeltaA" if treatment_delta is not None else None,
+             treatment_probabilities=treatment_probabilities,
+             mechanism_law=mechanism_law,
+@@ -2428,7 +2435,7 @@ class CausalData:
+         """
+         if self.treatment_kind == "vector":
+             return self._with_components(treatment)
+-        a = np.asarray(treatment, dtype=float).reshape(-1)
++        a = np.array(treatment, dtype=float).reshape(-1)
+         if a.size != self.n:
+             raise DataError(f"replacement treatment has length {a.size}, expected {self.n}")
+         known = (
+@@ -2477,7 +2484,7 @@ class CausalData:
+         declaration.
+         """
+         assert self.treatment_components is not None
+-        components = np.asarray(values, dtype=float)
++        components = np.array(values, dtype=float)
+         expected = self.treatment_components.shape
+         if components.shape != expected:
+             raise DataError(
+@@ -2526,7 +2533,7 @@ class CausalData:
+         DataError
+             If length, observed values, family, or family support is invalid.
+         """
+-        values = np.asarray(outcome)
++        values = np.array(outcome)
+         if values.ndim == 0 or values.reshape(-1).size != self.n:
+             actual = 1 if values.ndim == 0 else values.reshape(-1).size
+             raise DataError(f"{name} has length {actual}, expected {self.n}")
+diff --git a/src/cleverly/data/known_mechanism.py b/src/cleverly/data/known_mechanism.py
+index 08515bbc9..8c845b7cf 100644
+--- a/src/cleverly/data/known_mechanism.py
++++ b/src/cleverly/data/known_mechanism.py
+@@ -667,6 +667,9 @@ class KnownMechanism:
+         if self.source not in ("array", "mapping", "columns"):
+             raise ValueError(f"source must be 'array', 'mapping' or 'columns'; got {self.source!r}")
+         check_mechanism_law(self.law)
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
+ 
+     @property
+     def n(self) -> int:
+@@ -974,6 +977,9 @@ class KnownNodeMechanisms:
+ 
+     def __post_init__(self) -> None:
+         check_mechanism_law(self.law)
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
+ 
+     @property
+     def declares_treatment(self) -> bool:
+@@ -1250,7 +1256,7 @@ def _node_matrix(
+     ``levels``, ``columns`` and ``second_arm_only`` name the invalid arms, as
+     :func:`_invalid_arms` reads them.
+     """
+-    matrix = np.asarray(values, dtype=float)
++    matrix = np.array(values, dtype=float)
+     given = np.isfinite(matrix)
+     rows = np.all(given, axis=1)
+     partial = np.any(given, axis=1) & ~rows
+@@ -1284,7 +1290,7 @@ def _node_matrix(
+ 
+ def _retention(values: FloatArray, node: str, n: int) -> FloatArray:
+     """Check one censoring node's ``(n,)`` retention probability where it is finite."""
+-    column = np.asarray(values, dtype=float).reshape(-1)
++    column = np.array(values, dtype=float).reshape(-1)
+     if column.shape[0] != n:
+         raise DataError(
+             f"censoring_probabilities[{node!r}] has {column.shape[0]} rows; expected {n}"
+diff --git a/src/cleverly/data/replicates.py b/src/cleverly/data/replicates.py
+index 684d7b51f..aff602ca0 100644
+--- a/src/cleverly/data/replicates.py
++++ b/src/cleverly/data/replicates.py
+@@ -424,6 +424,11 @@ class ReplicateWeights:
+     indicator: BoolArray | None
+     positive: BoolArray
+ 
++    def __post_init__(self) -> None:
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
++
+     @property
+     def n_replicates(self) -> int:
+         """The number of replicate columns, :math:`R`."""
+diff --git a/src/cleverly/estimators/dose_response.py b/src/cleverly/estimators/dose_response.py
+index 160710e66..302070dae 100644
+--- a/src/cleverly/estimators/dose_response.py
++++ b/src/cleverly/estimators/dose_response.py
+@@ -71,6 +71,7 @@ from ..inference.multiplier import (
+ from ..learners._fitting import refuse_classifier_outcome
+ from ..learners._keeping import check_keep_learners, keeps_learners
+ from ..learners._keeping import draw as keeping_draw
++from ..learners._settled import fits_a_copy
+ from ..learners._threads import carries_threads, check_threads_per_fit
+ from ..learners.crossfit import Folds
+ from ..learners.density import (
+@@ -1716,6 +1717,7 @@ class DoseResponseTMLE:
+             n_jobs=self.n_jobs,
+         )
+ 
++    @fits_a_copy
+     @keeps_learners
+     @records_fit
+     @carries_threads
+diff --git a/src/cleverly/estimators/ep.py b/src/cleverly/estimators/ep.py
+index 953ba612f..72593ad43 100644
+--- a/src/cleverly/estimators/ep.py
++++ b/src/cleverly/estimators/ep.py
+@@ -73,6 +73,7 @@ from ..learners._keeping import (
+     kept_as,
+     not_kept,
+ )
++from ..learners._settled import fits_a_copy
+ from ..learners._threads import carries_threads, check_threads_per_fit
+ from ..learners.parametric import logistic_newton
+ from .two_phase import refuse_design_estimator
+@@ -1804,6 +1805,7 @@ class EPEstimator:
+         chosen = sizes[int(np.argmin(risks))]
+         return chosen, risks, tuple(seeds), tuple(dict.fromkeys(messages))
+ 
++    @fits_a_copy
+     @keeps_learners
+     @carries_threads
+     @cost_checked()
+diff --git a/src/cleverly/estimators/mediation.py b/src/cleverly/estimators/mediation.py
+index ca7cfabe2..d62100b72 100644
+--- a/src/cleverly/estimators/mediation.py
++++ b/src/cleverly/estimators/mediation.py
+@@ -76,6 +76,7 @@ from ..inference.results import (
+ )
+ from ..interventions import Incremental
+ from ..learners._fitting import refuse_classifier_outcome
++from ..learners._settled import fits_a_copy
+ from ..learners._threads import carries_threads, check_threads_per_fit
+ from ..learners.crossfit import Folds
+ from ..learners.super_learner import resolve_learner
+@@ -1163,6 +1164,7 @@ class MediationTMLE:
+ 
+     # ------------------------------------------------------------------ fit
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index 0019758df..5d5415977 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -379,6 +379,7 @@ from ..learners._keeping import (
+     reopened,
+ )
+ from ..learners._keeping import draw as keeping_draw
++from ..learners._settled import fits_a_copy
+ from ..learners._threads import carries_threads, check_threads_per_fit
+ from ..learners.crossfit import (
+     _POST_DRAW_REMEDY,
+@@ -2790,6 +2791,7 @@ class TMLE:
+ 
+     # ------------------------------------------------------------------- fit
+ 
++    @fits_a_copy
+     @records_fit
+     @keeps_learners
+     @carries_threads
+@@ -2992,6 +2994,7 @@ class TMLE:
+         with continued_by(resolved):
+             return resolved._fit_prepared(prepared)
+ 
++    @fits_a_copy
+     @carries_threads
+     @cost_checked("_planned_fit_levels")
+     def _fit_levels(self, data: CausalData, levels: Sequence[float]) -> TMLEResultSet:
+@@ -4073,6 +4076,7 @@ class TMLE:
+             draws.append((folds, nuisance, seed))
+         return scaler, tuple(draws)
+ 
++    @fits_a_copy
+     @carries_threads
+     @nested
+     def refit(
+diff --git a/src/cleverly/estimators/two_phase.py b/src/cleverly/estimators/two_phase.py
+index 101077acf..1c34637a2 100644
+--- a/src/cleverly/estimators/two_phase.py
++++ b/src/cleverly/estimators/two_phase.py
+@@ -464,6 +464,11 @@ class TwoPhaseRecord:
+     treatment_in_phase_one: bool
+     outcome_in_phase_one: bool
+ 
++    def __post_init__(self) -> None:
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
++
+     @property
+     def n_phase_two(self) -> int:
+         """The phase-two rows."""
+diff --git a/src/cleverly/learners/_settled.py b/src/cleverly/learners/_settled.py
+new file mode 100644
+index 000000000..52de45a21
+--- /dev/null
++++ b/src/cleverly/learners/_settled.py
+@@ -0,0 +1,186 @@
++"""The settings a fit keeps: a copy whose learners are not the caller's own (X346).
++
++PROTOTYPE of the X346 plan, not reviewed code.
++"""
++
++from __future__ import annotations
++
++import copy
++import functools
++from collections import deque
++from collections.abc import Callable, Iterator
++from contextlib import contextmanager
++from contextvars import ContextVar
++from dataclasses import is_dataclass
++from enum import Enum
++from types import MappingProxyType
++from typing import Any, TypeVar
++
++import numpy as np
++
++F = TypeVar("F", bound=Callable[..., Any])
++
++__all__ = ["already_settled", "fits_a_copy", "own_copy", "settled"]
++
++
++def _is_learner(value: Any) -> bool:
++    if isinstance(value, type):
++        return False
++    from ..survival.cox import CoxHazard, StratifiedNelsonAalen
++
++    return isinstance(value, (CoxHazard, StratifiedNelsonAalen)) or (
++        callable(getattr(value, "fit", None)) and callable(getattr(value, "get_params", None))
++    )
++
++
++def _is_ours(kind: type) -> bool:
++    return kind.__module__.partition(".")[0] == "cleverly"
++
++
++def _is_container(value: Any) -> bool:
++    """A prepared data container or a study: it owns its arrays, and they are read-only."""
++    return hasattr(type(value), "from_frame") or type(value).__name__ == "CausalStudy"
++
++
++#: Types with nothing to change, which :func:`own_copy` returns without a further look.
++_PLAIN = frozenset({type(None), bool, int, float, complex, str, bytes, np.float64, np.int64})
++
++
++def _thaw(model: Any) -> Any:
++    """``model``, a clone, with a private copy of each part that ``clone`` hands back as it is.
++
++    ``FrozenEstimator`` answers ``clone`` with itself, fitted state included, at any depth.
++    """
++    from sklearn.frozen import FrozenEstimator
++
++    if isinstance(model, FrozenEstimator):
++        return copy.deepcopy(model)
++    if isinstance(model, (list, tuple)):
++        items = [_thaw(item) for item in model]
++        same = all(new is old for new, old in zip(items, model, strict=True))
++        return model if same or hasattr(model, "_make") else type(model)(items)
++    if callable(getattr(model, "get_params", None)) and hasattr(model, "__dict__"):
++        for name, item in list(vars(model).items()):
++            if type(item) not in _PLAIN and (out := _thaw(item)) is not item:
++                object.__setattr__(model, name, out)
++    return model
++
++
++def own_copy(value: Any, memo: dict[int, Any]) -> Any:
++    """``value`` with nothing in it that a caller could still change (see the module)."""
++    if type(value) in _PLAIN:
++        return value
++    if id(value) in memo:
++        return memo[id(value)][1]
++
++    def keep(out: Any) -> Any:
++        memo[id(value)] = (value, out)  # ``value`` too, so that its id is not used again
++        memo[id(out)] = (out, out)
++        return out
++
++    kind = type(value)
++    if _is_learner(value):
++        from ..survival.cox import _clone
++
++        try:
++            return keep(_thaw(_clone(value)))
++        except Exception:  # the fit refuses such a learner by name if it uses it
++            return keep(value)
++    if kind.__name__ in ("Series", "DataFrame") and kind.__module__.startswith("pandas"):
++        return keep(value.copy())
++    if isinstance(value, np.ndarray):
++        # A read-only array can own its memory and still have a writable view elsewhere.
++        out = value.copy()
++        out.flags.writeable = False
++        return keep(out)
++    if isinstance(value, dict):
++        out = keep(copy.copy(value))
++        for key, item in value.items():
++            dict.__setitem__(out, key, own_copy(item, memo))
++        return out
++    if isinstance(value, MappingProxyType):
++        return keep(MappingProxyType(own_copy(dict(value), memo)))
++    if isinstance(value, (list, deque)):
++        out = keep(copy.copy(value))
++        for index, item in enumerate(value):
++            out[index] = own_copy(item, memo)
++        return out
++    if isinstance(value, (set, frozenset)):
++        items = [own_copy(item, memo) for item in value]
++        same = isinstance(value, frozenset) and all(i in value for i in items)
++        return value if same else keep(kind(items))
++    if isinstance(value, (np.random.RandomState, np.random.Generator)):
++        return keep(copy.deepcopy(value))
++    if isinstance(value, tuple):
++        items = [own_copy(item, memo) for item in value]
++        if all(new is old for new, old in zip(items, value, strict=True)):
++            return value
++        return keep(kind._make(items) if hasattr(kind, "_make") else kind(items))
++    if (
++        (_is_ours(kind) or (is_dataclass(value) and any(map(_is_ours, kind.__mro__))))
++        and not isinstance(value, (type, Enum))
++        and hasattr(value, "__dict__")
++        and not _is_container(value)
++    ):
++        state = {key: own_copy(item, memo) for key, item in vars(value).items()}
++        if any(state[key] is not item for key, item in vars(value).items()):
++            out = copy.copy(value)
++            for key, item in state.items():
++                object.__setattr__(out, key, item)
++            return keep(out)
++    return value
++
++
++#: The settings that a ``refit`` takes as arguments and installs on the estimator it keeps.
++_SETTINGS = frozenset({"frozen_folds", "frozen_seeds", "_frozen_folds", "_frozen_plan"})
++
++#: What the caller of the next fit copied already, by the ``memo`` of :func:`own_copy`.
++_HELD: ContextVar[Any] = ContextVar("cleverly_settled", default=None)
++
++
++@contextmanager
++def already_settled(memo: Any) -> Iterator[None]:
++    """A :func:`fits_a_copy` call inside keeps the copies in ``memo`` and copies only the rest."""
++    token = _HELD.set(memo)
++    try:
++        yield
++    finally:
++        _HELD.reset(token)
++
++
++def settles_once(loop: F) -> F:
++    """Run ``loop``, whose refits are dropped, so that they all share one copy of the settings."""
++
++    @functools.wraps(loop)
++    def wrapper(*args: Any, **kwargs: Any) -> Any:
++        with already_settled({}):
++            return loop(*args, **kwargs)
++
++    return wrapper  # type: ignore[return-value]
++
++
++def settled(estimator: Any, memo: Any = None) -> Any:
++    """A shallow copy of ``estimator`` whose attributes are :func:`own_copy` of its own."""
++    out = copy.copy(estimator)
++    memo = {} if memo is None else memo
++    for key, item in vars(estimator).items():
++        object.__setattr__(out, key, own_copy(item, memo))
++    return out
++
++
++def fits_a_copy(method: F) -> F:
++    """Run a fit on :func:`settled` settings, so the result keeps no object of the caller's."""
++
++    @functools.wraps(method)
++    def wrapper(self: Any, *args: Any, **kwargs: Any) -> Any:
++        held = _HELD.get()
++        token = _HELD.set(None)
++        try:
++            for name in _SETTINGS & kwargs.keys():
++                kwargs[name] = own_copy(kwargs[name], {})  # not held: a loop passes new folds
++            return method(settled(self, held), *args, **kwargs)
++        finally:
++            _HELD.reset(token)
++
++    wrapper.fits_a_copy = True  # type: ignore[attr-defined]
++    return wrapper  # type: ignore[return-value]
+diff --git a/src/cleverly/longitudinal/blip.py b/src/cleverly/longitudinal/blip.py
+index 6878ab172..788e22544 100644
+--- a/src/cleverly/longitudinal/blip.py
++++ b/src/cleverly/longitudinal/blip.py
+@@ -133,6 +133,7 @@ from ..inference.results import (
+     smooth_contrast,
+     sole_estimate,
+ )
++from ..learners._settled import fits_a_copy
+ from ..learners._threads import carries_threads, check_threads_per_fit
+ from ..learners.crossfit import Folds, _fresh_seed, check_integrity, random_partition
+ from ..learners.library import _validate_learner
+@@ -1209,6 +1210,7 @@ class BlipProjection:
+ 
+     # ------------------------------------------------------------------ fit
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+diff --git a/src/cleverly/longitudinal/data.py b/src/cleverly/longitudinal/data.py
+index 6c15b1f3e..046383596 100644
+--- a/src/cleverly/longitudinal/data.py
++++ b/src/cleverly/longitudinal/data.py
+@@ -701,6 +701,11 @@ class LongitudinalData:
+ 
+     # ------------------------------------------------------------------ build
+ 
++    def __post_init__(self) -> None:
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
++
+     @classmethod
+     @records_data
+     def from_frame(
+@@ -1040,7 +1045,7 @@ class LongitudinalData:
+                     matrix_from_columns(frame, block) if block else None for block in blocks
+                 ],
+                 time_varying_names=blocks,
+-                cluster=None if id is None else frame[id].to_numpy(),
++                cluster=None if id is None else np.array(frame[id].to_numpy()),
+                 cluster_name=id,
+                 weights=None if weights is None else column_array(frame, weights),
+                 weights_type=weights_type,
+@@ -1919,7 +1924,7 @@ class LongitudinalData:
+             censoring_names=censoring_names if has_censoring else [],
+             time_varying=[None] * n_times,
+             time_varying_names=[[] for _ in range(n_times)],
+-            cluster=None if id is None else frame[id].to_numpy(),
++            cluster=None if id is None else np.array(frame[id].to_numpy()),
+             cluster_name=id,
+             weights=None if weights is None else column_array(frame, weights),
+             weights_type=weights_type,
+@@ -2954,7 +2959,7 @@ class LongitudinalData:
+                 alternative=NO_ALTERNATIVE,
+                 roadmap="X82",
+             )
+-        values = np.asarray(treatment, dtype=float)
++        values = np.array(treatment, dtype=float)
+         if values.shape != self.treatment.shape:
+             raise DataError(
+                 f"the replacement treatment has shape {values.shape}; the container holds "
+@@ -3075,7 +3080,7 @@ class LongitudinalData:
+                 f"{list(self.eliminated)}, whose events are recoded as censoring; draw on "
+                 "the data built without eliminate="
+             )
+-        events = np.asarray(event, dtype=bool)
++        events = np.array(event, dtype=bool)
+         kept = np.asarray(uncensored, dtype=bool)
+         shape = (self.n, self.n_times)
+         if events.shape != shape or kept.shape != shape:
+@@ -3099,7 +3104,7 @@ class LongitudinalData:
+         )
+         causes = None
+         if self.cause_event is not None:
+-            causes = np.asarray(cause_event, dtype=bool)
++            causes = np.array(cause_event, dtype=bool)
+             if causes.shape != self.cause_event.shape or np.any(causes.any(axis=2) != events):
+                 raise DataError("with_events needs per-cause events that add up to the event")
+         names = self.censoring_names or tuple(
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index 9f99e1b27..03ca9e5ff 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -318,6 +318,7 @@ from ..inference.sparse import (
+     warn_sparse_influence,
+ )
+ from ..interventions import RiskRatioTilt
++from ..learners._settled import fits_a_copy
+ from ..utils.memory import check_max_memory_bytes
+ from ..utils.random import note_fresh_entropy
+ from . import _baseline_memory, _memory_guard
+@@ -8310,6 +8311,7 @@ class _SequentialEstimator:
+         """
+         return profile_phases()
+ 
++    @fits_a_copy
+     @records_fit
+     @keeps_learners
+     @carries_threads
+@@ -13347,6 +13349,7 @@ class IPSI(_SequentialEstimator):
+             **refused,
+         )
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+diff --git a/src/cleverly/longitudinal/structural.py b/src/cleverly/longitudinal/structural.py
+index 75eabed53..f99d5677f 100644
+--- a/src/cleverly/longitudinal/structural.py
++++ b/src/cleverly/longitudinal/structural.py
+@@ -145,6 +145,7 @@ from ..inference.results import (
+ from ..learners._fitting import only_classifies, refuse_classifier_outcome
+ from ..learners._keeping import check_keep_learners, keeps_learners, kept_as
+ from ..learners._keeping import draw as keeping_draw
++from ..learners._settled import fits_a_copy
+ from ..learners._threads import carries_threads, check_threads_per_fit
+ from ..learners.crossfit import (
+     CrossFitPlan,
+@@ -2227,6 +2228,7 @@ class StructuralNestedMean:
+ 
+     # ------------------------------------------------------------------ fit
+ 
++    @fits_a_copy
+     @records_fit
+     @keeps_learners
+     @carries_threads
+diff --git a/src/cleverly/study.py b/src/cleverly/study.py
+index 6e211f7ee..0f9c0cb64 100644
+--- a/src/cleverly/study.py
++++ b/src/cleverly/study.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++import pickle
+ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence, Sized
+ from dataclasses import dataclass, field, fields, replace
+ from types import MappingProxyType
+@@ -7182,6 +7183,10 @@ class CausalStudy:
+     ) -> None:
+         if protocol is not None and not isinstance(protocol, StudyProtocol):
+             raise MethodConfigurationError("protocol must be a StudyProtocol or None")
++        from .learners._settled import own_copy
++
++        # A repeated outcome is declared as a list, which the caller could still edit.
++        design = own_copy(design, {})
+         self._design = design
+         self._data = design.prepare(data)
+         self._protocol = protocol
+@@ -7300,6 +7305,9 @@ class CausalStudy:
+                     + "."
+                 ),
+             )
++        from .learners._settled import own_copy
++
++        estimand = own_copy(estimand, {})
+         effect = (provider or ExplicitAdjustmentProvider()).identify(self, estimand)
+         return replace(effect, protocol=self.protocol, _study=self)
+ 
+@@ -8859,7 +8867,15 @@ class IdentifiedEffect:  # numpydoc ignore=PR01
+         >>> sorted(result.estimates)
+         ['ate']
+         """
+-        normalized = self._checked_method(method, overrides)
++        from .learners._settled import already_settled, own_copy
++
++        memo: dict[int, Any] = {}
++        normalized = own_copy(self._checked_method(method, overrides), memo)
++        effect = own_copy(self, memo)
++        with already_settled(memo):
++            return effect._run_method(normalized)
++
++    def _run_method(self, normalized: EstimationMethod) -> Any:
+         assert self._study is not None
+         if self.functional.axis == "trial":
+             return self._estimate_trial(normalized)
+@@ -9827,7 +9843,11 @@ def _unused_columns(data: Any, design: StudyDesign) -> Any:
+     if not unused:
+         return None
+     native = frame[:, unused].to_native()
+-    return native.copy() if nw.dependencies.is_pandas_dataframe(native) else native
++    if nw.dependencies.is_pandas_dataframe(native):
++        return native.copy()
++    # A polars or Arrow column can be a view of a NumPy array the caller still holds, and
++    # neither library offers a copy of its buffers.
++    return pickle.loads(pickle.dumps(native))
+ 
+ 
+ def _design_score(design: StudyDesign, data: CausalData, column: str) -> FloatArray:
+diff --git a/src/cleverly/survival/_longitudinal_data.py b/src/cleverly/survival/_longitudinal_data.py
+index 5f84ba4fc..ec7f5002b 100644
+--- a/src/cleverly/survival/_longitudinal_data.py
++++ b/src/cleverly/survival/_longitudinal_data.py
+@@ -180,6 +180,11 @@ class ContinuousLongitudinalData:  # numpydoc ignore=PR01
+     #: by their mass (as X70's tests pass law (M)).  No public argument reaches it.
+     _weight: FloatArray | None = field(default=None, repr=False)
+ 
++    def __post_init__(self) -> None:
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
++
+     @property
+     def n(self) -> int:
+         """The number of units."""
+@@ -284,11 +289,11 @@ class ContinuousLongitudinalData:  # numpydoc ignore=PR01
+                 "ContinuousLongitudinalTMLE names at least one time-varying covariate; with "
+                 "none, ContinuousSurvivalTMLE fits a baseline treatment."
+             )
+-        ids_raw = frame[names[0]].to_numpy()
++        ids_raw = np.array(frame[names[0]].to_numpy())
+         starts = numeric_column(frame, names[1], "start")
+         stops = numeric_column(frame, names[2], "stop")
+         codes = numeric_column(frame, names[3], "event")
+-        levels = frame[names[4]].to_numpy()
++        levels = np.array(frame[names[4]].to_numpy())
+         W = np.column_stack([numeric_column(frame, b, "baseline covariate") for b in baseline])
+         L = np.column_stack(
+             [numeric_column(frame, c, "time-varying covariate") for c in time_varying]
+diff --git a/src/cleverly/survival/data.py b/src/cleverly/survival/data.py
+index 30d5a60bb..661d70d8d 100644
+--- a/src/cleverly/survival/data.py
++++ b/src/cleverly/survival/data.py
+@@ -61,6 +61,11 @@ class ContinuousSurvivalData:
+     causes: dict[int, str] | None
+     backend: str | None = None
+ 
++    def __post_init__(self) -> None:
++        from ..utils.frames import freeze_arrays
++
++        freeze_arrays(self)
++
+     @property
+     def n(self) -> int:
+         """The number of units."""
+@@ -124,7 +129,7 @@ class ContinuousSurvivalData:
+             raise DataError(
+                 f"event codes {sorted(set(codes) - set(causes))} are not named by causes"
+             )
+-        A = frame[names[2]].to_numpy()
++        A = np.array(frame[names[2]].to_numpy())
+         return cls(
+             T,
+             D.astype(int),
+diff --git a/src/cleverly/survival/engine.py b/src/cleverly/survival/engine.py
+index 5a9e43183..3f8978ddf 100644
+--- a/src/cleverly/survival/engine.py
++++ b/src/cleverly/survival/engine.py
+@@ -51,6 +51,7 @@ from ..inference.multiplier import (
+     check_band_draws,
+ )
+ from ..learners._fitting import seed_unset
++from ..learners._settled import fits_a_copy
+ from ..learners._threads import carries_threads, check_threads_per_fit, thread_limit
+ from ..provenance import build as provenance_build
+ from ..provenance import design_fingerprint, fingerprint_array, fold_fingerprint
+@@ -1019,6 +1020,7 @@ class ContinuousSurvivalTMLE:
+ 
+     # --------------------------------------------------------------------- fit
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+@@ -1105,6 +1107,7 @@ class ContinuousSurvivalTMLE:
+         )
+         return container
+ 
++    @fits_a_copy
+     @records_fit
+     @cost_checked("_planned_fit_data")
+     def fit_data(self, data: Any) -> ContinuousSurvivalResult:
+@@ -1122,6 +1125,7 @@ class ContinuousSurvivalTMLE:
+         """
+         return self._fit_data(data)
+ 
++    @fits_a_copy
+     @carries_threads
+     def refit(
+         self,
+diff --git a/src/cleverly/survival/longitudinal.py b/src/cleverly/survival/longitudinal.py
+index eea08d6f5..3138834b1 100644
+--- a/src/cleverly/survival/longitudinal.py
++++ b/src/cleverly/survival/longitudinal.py
+@@ -50,6 +50,7 @@ from .._warnings import records_fit
+ from .._warnings import warn as _warn
+ from ..exceptions import CapabilityError, DataError, MethodConfigurationError, PositivityWarning
+ from ..learners._fitting import seed_unset
++from ..learners._settled import fits_a_copy
+ from ..learners._threads import carries_threads, check_threads_per_fit
+ from ..utils.memory import check_max_memory_bytes
+ from ..utils.random import note_fresh_entropy
+@@ -851,6 +852,7 @@ class ContinuousLongitudinalTMLE:
+ 
+     # ------------------------------------------------------------------ fit
+ 
++    @fits_a_copy
+     @records_fit
+     @carries_threads
+     @cost_checked()
+@@ -1054,6 +1056,7 @@ class ContinuousLongitudinalTMLE:
+ 
+         raise CapabilityError.from_refusal(replay_refusal("refit()"))
+ 
++    @fits_a_copy
+     @records_fit
+     @cost_checked("_planned_fits_data")
+     def fit_data(self, data: ContinuousLongitudinalData) -> Any:
+diff --git a/src/cleverly/utils/frames.py b/src/cleverly/utils/frames.py
+index 12c5b826a..ffa324585 100644
+--- a/src/cleverly/utils/frames.py
++++ b/src/cleverly/utils/frames.py
+@@ -194,6 +194,29 @@ def _require(frame: nw.DataFrame[Any], names: Sequence[str]) -> None:
+         raise KeyError(f"columns {missing} not found; available columns: {list(frame.columns)}")
+ 
+ 
++def own_array(values: Any) -> Any:
++    """``values``, copied when it is a view of memory someone else holds."""
++    return values if values.flags.owndata else values.copy()
++
++
++def freeze_arrays(container: Any) -> None:
++    """Hold each array of ``container`` through a read-only view."""
++
++    def frozen(value: Any) -> Any:
++        if isinstance(value, np.ndarray) and value.flags.writeable:
++            view = value.view()
++            view.flags.writeable = False
++            return view
++        if type(value) is tuple and any(isinstance(item, np.ndarray) for item in value):
++            return tuple(frozen(item) for item in value)
++        return value
++
++    for name, value in list(vars(container).items()):
++        out = frozen(value)
++        if out is not value:
++            object.__setattr__(container, name, out)
++
++
+ def column_array(frame: nw.DataFrame[Any], name: str, *, dtype: Any = float) -> FloatArray:
+     """Extract one column as a 1-d numpy array.
+ 
+@@ -220,8 +243,8 @@ def column_array(frame: nw.DataFrame[Any], name: str, *, dtype: Any = float) ->
+                 f"column {name!r} is read as numbers and holds values that are not ({detail}). "
+                 "Code it numerically first, for example a yes/no outcome as 1/0."
+             ) from None
+-        return np.asarray(cast.to_numpy(), dtype=float)
+-    return np.asarray(series.to_numpy(), dtype=dtype)
++        return own_array(np.asarray(cast.to_numpy(), dtype=float))
++    return own_array(np.asarray(series.to_numpy(), dtype=dtype))
+ 
+ 
+ def numeric_column(frame: nw.DataFrame[Any], name: str, role: str) -> FloatArray:
+diff --git a/src/cleverly/validation/refute.py b/src/cleverly/validation/refute.py
+index e790d045f..123110c26 100644
+--- a/src/cleverly/validation/refute.py
++++ b/src/cleverly/validation/refute.py
+@@ -116,6 +116,7 @@ from ..exceptions import (
+ )
+ from ..inference.bootstrap import Resampling, _bootstrap_design
+ from ..inference.influence import _INVERSION_GRID, spread_name
++from ..learners._settled import settles_once
+ from ..utils.frames import emit_frame
+ from ..utils.random import generator_state, note_learner_fit, replay, resolve_assessment_seed
+ from . import _interpretation
+@@ -6521,6 +6522,7 @@ def checkpoint_session(
+     return CheckpointSession(checkpoint, parts, progress, read_only=read_only, drawn=drawn)
+ 
+ 
++@settles_once
+ def refute(
+     result: TMLEResult,
+     *,
