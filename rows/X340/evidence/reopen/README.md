@@ -8,3 +8,5 @@ All on cleverly-tmle `77e5cae9`, seeds in the scripts. `jobs.txt` lists every ru
 - `B1_floor_replay.py`: the implementation review's script, 1,000 draws a design.
 
 Each entry of the table is the share shown, the coverage of the shown intervals, and the coverage of the unclipped fit on the same draws. `old5` is the 5% line, `R` the ratio alone, `capmax.329` the rule of rev 11, and `cap only` the reach (first root mean square) without the ratio.
+
+**Rev 12.** `cap3.py` is the reach of section 2. `v3/table.txt` (from `cut.py`) gives, for the cuts .329, .5, .66 and .75, the share shown, the coverage of the shown intervals and of the unclipped fit on the same draws, and the share newly withheld with its coverage. `sim3.py` is the simulation of review 9 with this reach, and `sim3.txt` its output for `v3/jobs-sim3.txt`. `replay.py` replays the few-cluster study's property stream and `replayread.py` reads it against the committed floors.

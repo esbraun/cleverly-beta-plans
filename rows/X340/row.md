@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: plan rev 11 under review; do not merge cleverly-tmle PR 1329 or run the pilot
+status: plan rev 12 under review; do not merge cleverly-tmle PR 1329 or run the pilot
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: the review of [plan](plan.md) rev 11, then its independent challenge, then its code
+next: the repeat review of [plan](plan.md) rev 12, then its independent challenge, then its code
 ---
 
 ## Log
@@ -23,4 +23,5 @@ next: the review of [plan](plan.md) rev 11, then its independent challenge, then
 - 2026-12-25: [review 8](plan-review-8.md) of rev 9: no blocker, 1 major (wording of the stop rule), no further review needed. Rev 10 [answers it](plan-remediation-8.md). The pilot has its [runner brief](brief-pilot.md).
 - 2026-12-26: CI repair on cleverly-tmle #1329 at `93253c53`. See [progress](progress.md).
 - 2026-12-27: [implementation review](implementation-review.md): 1 blocker, 2 majors, 5 minors. In a registered study with 30 clusters the ratio withholds .12 to .24 of the contrasts, which cover .94 to .96, and the 5% line shows them. The stop condition of plan section 2a is met, so the plan reopens. X338 reads the same ratio and should wait for rev 11.
-- 2026-12-27: [plan](plan.md) rev 11: an estimate is withheld when the ratio is under .95 and the clipped part of the population can hide an error of .329 standard errors. In the 30-cluster study the share newly withheld falls from .24 to 0, and the harmful laws stay withheld. The majors and minors of the review are fixed in cleverly-tmle `26816f20` (not pushed yet).
+- 2026-12-27: [plan](plan.md) rev 11: an estimate is withheld when the ratio is under .95 and the clipped part of the population can hide an error of .329 standard errors. In the 30-cluster study the share newly withheld falls from .24 to 0, and the harmful laws stay withheld. The majors and minors of the review are fixed in cleverly-tmle `26816f20`.
+- 2026-12-27: [review 9](plan-review-9.md) of rev 11: 2 blockers, 5 majors. The reach left out the errors of later visits, and one three-visit estimate still lost good intervals. Rev 12 [answers it](plan-remediation-9.md) with a corrected formula and a cut of .65. The census is finished and names no further study.
