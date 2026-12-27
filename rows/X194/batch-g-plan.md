@@ -1,6 +1,6 @@
 # Batch G, stage 1
 
-Local source under `tmle/src/cleverly`. Git refused to identify HEAD (dubious ownership).
+Local source under `tmle/src/cleverly`. Reviewed at library commit `45645f68127`.
 All four rows stay in scope. None changes statistical behavior on an admitted fit.
 
 ## X194 — Real, docs only
@@ -70,9 +70,13 @@ and warning behavior intact.
 and coordinate_descent entries separately on the cases above. Assert upper rows,
 reasons, frame, printed “at most”, minima and totals (theorem 24–144, total
 26–146, fixed total 6 exact, appendix 48–960 plus two learners). Today's exact
-claims fail. Check fixed appendix and a limited pass count, repeats and regimen
-aggregation in `test_riesz_longitudinal.py`. Compare penalties, estimates and warnings
-with uninstrumented fits. Explain attempts, skipped levels and passes in
+claims fail. **Review minor accepted.** Independently pin the default witness's
+chosen penalties above, ATE 0.2352531921 within rounding tolerance, one unfinished
+inner solve with its convergence warning and all four converged final fits. A
+comparison with an uninstrumented fit alone misses a common regression. With
+fixed appendix penalty 1.25 and pass limits 1 and 2 assert exactly 4 and 8
+calls respectively (6 and 10 total). Cover repeats and regimen aggregation in
+`test_riesz_longitudinal.py`. Explain attempts, skipped levels and passes in
 `docs/user-guide/run-time-and-memory.md` and `docs/technical-reference/riesz-tmle.md`.
 
 ## X298 — Original wide miss gone, band omission still real
@@ -87,25 +91,101 @@ three columns, Linear on two modifiers, two folds, one/two draws admitted at
 496,801/799,200 bytes produce three estimates, 6/12 fits and bands. Observed
 `_fill_multipliers` alone uses a 256 × 1,000 double buffer (2,048,000 bytes).
 
-**Change.** In `estimators/tmle.py::TMLE._point_memory_prediction` use resolved
-`len(self.effect_modification.terms)` for reported width times strata and levels
-in preview and admission, including potential bands per `_with_simultaneous`.
-Avoid materializing a design just to size it. Retain basis validation in
-`_plan_draw` and fit. In `estimators/_memory.py` reconcile `vector_count`,
-`coefficient_vectors` and `predict` by peak live phase. Count prior draws plus
-the current design, weighted rank check and Gram workspace, targeting arrays,
-X159-F5's one influence matrix plus bounded solve blocks, and leverage factors
-or packed triangles, corrected curves and scratch as they overlap. Count shared
-column views once. Compare with retained draws plus one band workspace including
-stacked curves and multiplier draws. Keep prepared data and learner internals
-outside the estimate. Show projection width and peak phase in preview and refusal.
+### Levels and refusal order (both review majors accepted)
 
-**Checks and docs.** Extend `tests/unit/test_point_memory_guard.py` with both
-widths and one/two draws. Assert the observed buffer fits the prediction (fails
-today), band-off control, disjoint backing bytes, both old wide refusals and
-prediction minus one before learning. At prediction and ample budget compare
-fit totals, coefficients, inference and bands. Use compact interaction fits for
-boundary runs. Check notes against guard bytes. Update the memory sections of
-`docs/user-guide/run-time-and-memory.md` and `docs/technical-reference/point-treatment-tmle.md`.
-Keep actual allocations, band selection, inference and nonprojection paths unchanged.
-No RSS guarantee.
+In `estimators/tmle.py`, pass `len(levels)` from the shared path in
+`TMLE._plan_prepared` through `_plan_memory_note` to `_point_memory_prediction`,
+matching `_prepare_shared` and `_check_point_memory`. Keep one for a single fit.
+Count all retained levels, but size each band for one level. Test two levels
+and three terms at the same preview and admission boundary (today 799,200
+versus 6,458,400 bytes). Check the displayed phase, terms, levels and total.
+
+Keep preflight and `EffectModificationSet.evaluate` in their current order,
+including in prediction. Use the validated design's `n_terms`. Invalid pair,
+modifier or rank still fails before budget comparison, which precedes learning.
+Test collinearity plus a one-byte budget on low-level `TMLE.fit` and the study
+route for DataError, and valid data for PointMemoryError. The forecast includes
+validation workspace even though the guard cannot prevent that first allocation.
+
+### Peak arithmetic (review major accepted)
+
+In `estimators/_memory.py` extend PointCounts, vector_count, coefficient_vectors,
+band_bytes and predict for projections only. Use byte counts below. Keep existing
+nonprojection terms, fold/job logic and margin. For each phase sum distinct
+simultaneously live backing arrays, then take the maximum and apply the margin
+once. Exclude prepared arrays and learner internals. Never count a view twice.
+
+- Let n be rows, p terms, S reported strata including pooled, L levels, R draws,
+  J distinct clusters (n without clusters), T=p(p+1)/2. Keep the generic base
+  `8n[16 + R(2 keys + 3 stem_count)]` with the existing strata and level factors
+  in stem_count. Do not multiply those three generic vectors by p.
+- Per draw retain `8np` per independent design (once across shared levels), plus
+  per level and reported block `8[2np + m min(rp,T) + clustered × jT + p²]`
+  for first-order and corrected curves, deciding record and coefficient directions.
+  Here m and j are rows and clusters in that record, r is the sum of residual
+  ranks plus one for a fixed correction (`_row_ranks`, normally two). No second
+  record when by_unit aliases by_row. Use actual backing lengths for subset or
+  padded curves. Sum over R draws and L levels, adding only distinct pooled
+  outputs. For n=10,000 and p=466 the unclustered row factors cost 74,560,000
+  bytes, not the 8,704,880,000-byte triangle.
+- Add completed draws and levels to each active phase, counting the current
+  output only as it is built. For basis evaluation compare `8n(2p+d)` for
+  component/product columns, final stack and d additional live component columns
+  in interactions (d=0 for plain Linear), with `8(2np+p²)` for design, weighted
+  copy and Gram. Include distinct modifier copies. Compare targeting's live
+  design and observed/counterfactual matrices (8np each) with the coefficient
+  solve in `inference/influence.py::effect_modification_coefficients`. X159-F5
+  uses one 8np result, 8p² LU and blocks of h=min(n,4096) rows. Add 8hp per
+  live contribution, product, correction or solve buffer, excluding transposes.
+- In `inference/_projection_leverage.py::correct` keep first-order, curve and
+  free (8mp each), record, piece inputs and any fixed curve live. For each
+  piece with a residuals and q columns use b=min(m,_block_rows(a,q,p)),
+  enlarged for the largest whole cluster in _unit_blocks. Budget the tile
+  `8b(5aq+6q²+ap+p²)` from _block_rows plus fold totals `8(2F+1)q²` for F
+  folds. Check against _totals' simultaneous own, spread and indexed copy
+  (at least `3 × 8bq²` when the block is one fold), and the clustered reduction
+  and root matrices. Take the larger live set. Compare separately with the
+  contiguous output copy while the corrected matrix still lives.
+- For a possible multiplier band use k=pS potential members per level,
+  B multiplier draws, u=_block_size(J,B). Follow `_with_simultaneous` and
+  `inference/multiplier.py`. Disabled or known ineligible bands cost zero.
+  Otherwise add one workspace across sequential levels and repeated draws to
+  retained storage. Stack and centre for `8(n+J)k` plus any separate centring
+  masses and cluster reduction scratch. Normal adds `8(3k²+3Bk+B)` for
+  covariance, eigenvectors, factor, draws and standardization with statistics,
+  no multiplier block. Two-point adds `8(uJ+B)` plus the larger of fill and
+  scoring scratch. Fill costs `5uJ` for Mammen or `u(ceil(J/8)+J)` for
+  Rademacher. Allow `8 × 3uk` for scoring and account for live prior-block
+  draws and standardized values during refill. Include quantile copy at its
+  own peak. Use the replicate path's dimensions when it replaces multipliers.
+- Compare nuisance, validation, targeting, correction, band and resampling
+  peaks. Bootstrap adds `min(jobs,n_bootstrap) × (resampled data + max(fold
+  work, projection work))` plus worker startup and retained bootstrap results
+  to the parent's retained bytes. Each worker processes one level, keeps prior
+  repeat estimates and runs one active draw at a time, without a public band
+  (`_bootstrap_point_estimates`). Apply the corresponding concurrency to
+  jackknife and replicate refits. Do not multiply the parent by worker count.
+
+**New refusals.** Only budgets (explicit or available) in [old, new) when
+the forecast rises. This includes previously missed single/repeated multi-term
+bands, normal draws and genuine band-off workspace. Already banded strata or
+levels rise only for missing live storage. No blanket increase for wide fits.
+
+### Acceptance (review minor accepted)
+
+In `tests/unit/test_point_memory_guard.py` require zero learner calls and refusal
+at fixed 496,801 and 799,200 bytes on the Linear examples above. The default
+buffer alone exceeds both. Verify Mammen's extra 1,280,000 bytes, normal's
+720,000-byte three-column draw workspace at B=10,000, and the ten-term,
+1,000-row band-off case at 1,285,200 bytes (own plus spread alone 1,600,000).
+Trace shapes and disjoint spans independently of the predictor. Replace the
+triangle-only assertion with factor, packed, clustered and repeated cases.
+Check no band charge when disabled, one workspace across draws, no inflated
+wide triangle or duplicate views, and concurrent bootstrap scaling.
+
+Keep both old wide refusals and prediction minus one as controls. Compare
+at-boundary and ample-budget estimates, intervals, bands, totals and notes on
+Linear and interaction bases, one and two draws and the two-level case.
+Update the memory sections of `docs/user-guide/run-time-and-memory.md` and
+`docs/technical-reference/point-treatment-tmle.md`. Keep allocations, band
+selection, inference and nonprojection paths unchanged. No RSS guarantee.
