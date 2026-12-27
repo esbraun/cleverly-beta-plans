@@ -12,7 +12,7 @@ index 9bd0779b..a1522c65 100644
      return any(
          step.fluctuation is not None and not step.fluctuation.rooted and step.time not in constant
 diff --git a/src/cleverly/longitudinal/hazard.py b/src/cleverly/longitudinal/hazard.py
-index edf14a8f..96753358 100644
+index edf14a8f..d28f3a1d 100644
 --- a/src/cleverly/longitudinal/hazard.py
 +++ b/src/cleverly/longitudinal/hazard.py
 @@ -674,6 +674,12 @@ class HazardInputs:
@@ -169,7 +169,7 @@ index edf14a8f..96753358 100644
 +                        (barred if bad else one)[r, j, t] = True
 +                    elif not some[j, t]:
 +                        if (low[: t + 1, j][here[: t + 1]] > 0).any(): barred[r, j, t] = True
-+                        elif not held[: t + 1].all(): zero[r, j, t] = True
++                        else: zero[r, j, t] = True
 +        gone = zero | one
 +        inputs = replace(inputs, barred=barred, ones=one)
 +        return replace(inputs, dropped=gone | barred) if (gone | barred).any() else inputs
@@ -358,6 +358,84 @@ index edf14a8f..96753358 100644
                      cumulative_numerator=numerator,
                      node_ratio=node_ratio,
                      at_risk_support=support,
+diff --git a/src/cleverly/longitudinal/hazard_backward.py b/src/cleverly/longitudinal/hazard_backward.py
+index 9240994a..54c1c7e1 100644
+--- a/src/cleverly/longitudinal/hazard_backward.py
++++ b/src/cleverly/longitudinal/hazard_backward.py
+@@ -1082,6 +1082,7 @@ def backward_pass(
+     states: list[HazardState] = []
+     fits: list[HazardFit] = []
+     pseudo: FloatArray | None = None
++    lim = LIMS[plan.label] = _limits(data, weight, node_bounds)
+     for k in range(t_max, 0, -1):
+         node = node_slots(data, plan, k, initial, slots)
+         nu = None if pseudo is None else continuation(k, node, pseudo)
+@@ -1099,6 +1100,9 @@ def backward_pass(
+             drawn=None if drawn is None else drawn[:, k - 1],
+         )
+         targets = tuple((plan.label, cause, t) for cause in causes for t in panel.reported)
++        if lim is not None:
++            cut = (lim[0] | lim[1] | lim[2])[None, :, k - 1 :]
++            panel = replace(panel, inputs=replace(panel.inputs, dropped=cut, barred=cut, ones=np.zeros_like(cut)))
+         state, fit = _walked(
+             panel,
+             targets,
+@@ -1116,7 +1120,44 @@ def backward_pass(
+     panels.reverse()
+     states.reverse()
+     fits.reverse()
+-    return _assemble(data, plan, panels, states, fits, horizons, causes)
++    out = _assemble(data, plan, panels, states, fits, horizons, causes)
++    if lim is not None:
++        levels, curves = out.levels.copy(), out.curves.copy()
++        for h, t in enumerate(horizons):
++            for j in range(len(causes)):
++                if lim[0][j, t - 1] or lim[1][j, t - 1]:
++                    levels[j, h] = float(lim[1][j, t - 1]); curves[j, h] = 0.0
++        out = replace(out, levels=levels, curves=curves)
++    return out
++
++
++LIMS = {}
++
++
++def _limits(data, weight, b):
++    import os
++    if os.environ.get("X347") != "drop":
++        return None
++    at, events = event_indicators(data)
++    f = at & (weight > 0) & (np.asarray(data.weights) > 0)[:, None]
++    ev = events > 0
++    T, J = ev.shape[1], ev.shape[2]
++    T = min(T, weight.shape[1]); f = f[:, :T]; ev = ev[:, :T]
++    bd = np.zeros(T, bool) if b is None else np.asarray(b.bounded)[:T]
++    low = np.zeros((T, J)) if b is None else np.where(bd[:, None], b.lower[:T], 0.0)
++    here = f.any(axis=0)
++    some = np.logical_or.accumulate((f[:, :, None] & ev).any(axis=0), axis=0).T
++    full = np.array([here[k] and ev[f[:, k], k].any(axis=1).all() for k in range(T)])
++    zero, one, barred = (np.zeros((J, T), bool) for _ in range(3))
++    for j in range(J):
++        for t in range(T):
++            if full[: t + 1].any() and not np.delete(some, j, axis=0)[:, t].any():
++                free = [k for k in range(t + 1) if full[k] and not bd[k]]
++                bad = not free or (np.delete(low, j, axis=1)[: free[0] + 1][here[: free[0] + 1]] > 0).any()
++                (barred if bad else one)[j, t] = True
++            elif not some[j, t]:
++                (barred if (low[: t + 1, j][here[: t + 1]] > 0).any() else zero)[j, t] = True
++    return (zero, one, barred) if (zero | one | barred).any() else None
+ 
+ 
+ def _assemble(
+@@ -1701,7 +1742,9 @@ def _regimen_fits(
+                 for panel in fit.panels
+                 if panel.node <= t and panel.inputs.constant_nodes(0, t - panel.node + 1)
+             )
++            lim = LIMS.get(plan.label) if __import__("os").environ.get("X347") == "drop" else None
+             out[(plan.label, cause, t)] = RegimenFit(
++                hazard_barred=bool(lim is not None and lim[2][j, t - 1]),
+                 regimen=plan.regimen,
+                 psi_scaled=float(fit.levels[j, h]),
+                 influence_curve_scaled=np.asarray(fit.curves[j, h], dtype=float),
 diff --git a/src/cleverly/longitudinal/sequential.py b/src/cleverly/longitudinal/sequential.py
 index 8c2cf23c..faeede20 100644
 --- a/src/cleverly/longitudinal/sequential.py
