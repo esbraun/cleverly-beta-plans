@@ -4,7 +4,10 @@
 
 - **Now (2026-12-27):** #1098 is on cleverly-tmle main with `COSTS` empty. The plan is final (rev
   7.2, reviews 1-12). Calibration attempt 4 is `queue/87.md`, brief `brief-calibrate-laptop.md`,
-  on the laptop, pinned to cleverly-tmle main 45645f68. It waits for Eric's go-ahead.
+  on the laptop, pinned to cleverly-tmle main 45645f68. It
+  waits for a stretch of about 20 h in which nothing else uses the laptop (builds and reviews run there
+  since 2026-12-27 21:41Z), and then for Eric's agreement to the time. No card is open. To resume: re-check that the
+  pin still matches main's timed path (next point), then send `queue/87.md` to the laptop thread.
 - **Why the new pin changes nothing in the design:** between d59c86c8 and 45645f68 the lock keeps
   scikit-learn 1.9.1, numpy, scipy and joblib. `library.py` now requests weights through metadata
   routing and builds the logistic lasso in `_sklearn_logistic.py`; `fit_learner` checks the routing
