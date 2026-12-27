@@ -2,7 +2,7 @@
 title: [Withhold score calibration at a constant arm, and projections at an empty arm under replicate weights](scope.md)
 status: implementation
 owner: implementation thread, branch `claude/project-thread-i9wihp`
-next: Declared run in four shards (study/brief.md), then registration and the PR.
+next: Merge cleverly-tmle PR 1333 on green CI, then close the row.
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: Declared run in four shards (study/brief.md), then registration and the PR
 - 2026-12-25: Independent review of the change (`36006ebb...afbc610f`) and its check landed ([check](independent-review-check.md)). One blocker to fix before the merge: a contrast of withheld coefficients under refits shows too small a standard error (2). Two majors: bands called directly read the design's degrees of freedom (3), and a dropped variance direction gets an ordinary interval (1). No repeat is needed.
 - 2026-12-25: All findings of the independent review are fixed in `f31a0e55`. The study is written and its [design reviewed twice](design-review.md): no blocker. The sizing pilot is next.
 - 2026-12-25: Sizing pilot done. The study is declared at `89fd4bbc`, with 240,000 fits for the score cell and 160,000 for the longitudinal one. The declared run is next.
+- 2026-12-27: Declared run merged: all 54 gates pass. cleverly-tmle PR 1333 opened.
