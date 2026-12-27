@@ -1,6 +1,6 @@
 # X333 Refuse a fold-targeted projection whose fold holds no row of a feature
 
-Opened on 2026-12-25 by X319, whose reviews found it. Not triaged.
+Opened on 2026-12-25 by X319, whose reviews found it. Triaged on 2026-12-27, below.
 
 ## Finding
 
@@ -17,3 +17,15 @@ With `targeting_scheme="fold"`, a projection whose feature is on in few rows can
 1. The refusal: a `DataError` that names the feature and the fold, and offers pooled targeting, fewer folds or a merged level.
 2. Whether folds should be stratified on a rare feature instead, as they are on other rare groups.
 3. Which routes reach it: the difference and log-ratio projections, `TMLE(msm=)`, `LTMLE(msm=)` and `BlipProjection`.
+
+## Triage
+
+Checked on 2026-12-27 at cleverly-tmle `0c2e4d0b` with [empty_fold.py](evidence/empty_fold.py). **S3**: an unhelpful error on an option the user chose, and no estimate is wrong. A refusal alone is not statistical. Folds stratified on the feature would change estimates, so that choice would be.
+
+| rows | with the feature | pooled targeting | fold targeting, difference and log ratio |
+| ---: | ---: | --- | --- |
+| 300 | 6 | 20 of 20 fits run | 19 of 20 end in `LinAlgError: Singular matrix` |
+| 1,500 | 20 | 20 of 20 fits run | 1 of 20 ends in the same error |
+
+- `TMLE(msm=)` under fold targeting already raises a `DataError`. Its text blames terms that are collinear "across the arms" and names no fold, so it misleads.
+- `LTMLE` and `BlipProjection` have no `targeting_scheme`. Whether another fold loop of theirs solves such a system was not checked.
