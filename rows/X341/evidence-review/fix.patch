@@ -1,0 +1,658 @@
+diff --git a/docs/technical-reference/validation-methods.md b/docs/technical-reference/validation-methods.md
+index 6aca541..a0c8949 100644
+--- a/docs/technical-reference/validation-methods.md
++++ b/docs/technical-reference/validation-methods.md
+@@ -2114,10 +2114,13 @@ class that `cleverly` does not know. A class of your own that declares its famil
+ columns with `cleverly_design_columns`.
+ 
+ A tree, a forest, boosting, nearest neighbors, a neural network and the default library have no such
+-count. A fit whose treatment model holds one of them is outside every row of a bound in this section,
+-because the limits can then cover too little. The bound of a fit with `intermediate=` asks the same
+-of the model of the intermediate. The bound of the value of the optimal rule asks it of the outcome
+-model instead. For any other model such a learner is covered under the rate condition of the bound.
++count. Nor has a model calibrated by isotonic regression, whose steps the data choose. A fit whose
++treatment model holds one of them is outside every row of a bound in this section, because the limits
++can then cover too little.
++
++The bound of a fit with `intermediate=` asks the same of the model of the intermediate. The bound of
++the value of the optimal rule asks it of the outcome model instead. For any other model such a learner
++is covered under the rate condition of the bound.
+ [Learners with no column count](#learners-with-no-column-count) gives the reason and what was measured.
+ 
+ The event floor is the smallest count of events, or of non-events, in either arm.
+@@ -2267,9 +2270,11 @@ to 0.967.
+   on a cross-fitted fit, with $s$ the bias multiplier. The two parts have opposite signs and offset
+   each other in part. The offset is small where one model holds most of the columns.
+ - The value of a learned rule falls short of the value of the optimal rule by the rule's regret,
+-  which nothing offsets. The regret is of order $d/n$ when the difference between the arms' risks has
+-  a bounded density at zero, where the rule switches. The upper limit of `ey_optimal_rule` covers too
+-  little as it grows. In simulations with 50 covariates at $n = 50{,}000$, a fit inside the old cap
++  which nothing offsets. For a correct linear or logistic outcome model with $d$ columns the regret is
++  of order $d/n$ when the difference between the arms' risks has a bounded density at zero, where the
++  rule switches. For another model that density is not enough, because an error that sits near the
++  switch can give a regret much larger than the mean squared error. The upper limit of
++  `ey_optimal_rule` covers too little as it grows. In simulations with 50 covariates at $n = 50{,}000$, a fit inside the old cap
+   on $p/n$, the one-sided 95% upper limit covered 0.88.
+ 
+ A model whose columns cannot be counted is outside these rows. The columns are counted
+@@ -2286,15 +2291,15 @@ not show that the model is wrong.
+ 
+ ### Learners with no column count
+ 
+-For a tree, a forest, boosting, a neural network or the default library there is no $d$ to cap, and
+-the data show neither the error of the model nor its rate. So each row that caps $d^2/n$ names the
+-models whose squared error its interval carries in a direction that can lose coverage, and it covers
++For a tree, a forest, boosting, a neural network, isotonic calibration or the default library there is
++no $d$ to cap, and the data show neither the error of the model nor its rate. So each row that caps
++$d^2/n$ names the models whose squared error its interval carries in a direction that can lose coverage, and it covers
+ a fit only when those models have a count.
+ 
+ | interval | models that need a count | reason |
+ | --- | --- | --- |
+ | an end of a bound | the treatment model, with the model of the intermediate where one is held and the model of which outcomes are recorded where some are missing | $\lVert\hat{\alpha} - \alpha\rVert^2$ pulls both ends toward the estimate. $\lVert\hat{Q} - Q\rVert^2$ pushes them out |
+-| an end of the bound of `ey_optimal_rule` | the outcome model, because the row needs a declared treatment mechanism | the regret of the learned rule is of the order of the squared error of the outcome model |
++| an end of the bound of `ey_optimal_rule` | the outcome model, because the row needs a declared treatment mechanism | the regret of the learned rule lowers the estimate, so the upper limit can cover too little. The regret comes from the error of the outcome model where the rule switches, and it can be larger than the mean squared error |
+ | an end of a plug-in bound | the treatment model | the curve of the end corrects its first-order error only for a model with a score |
+ | a [tilted interval](#targeted-missingness-tilt) | the outcome model | the remainder squares the error of $\hat{Q}$. The other two models enter it through products |
+ 
+@@ -2305,8 +2310,10 @@ estimate, bound and limits. The summary prints a note that names the model.
+ A simulation measured the 95% one-sided limits at $c_y = 0.3$ and $c_d = 0.2$, on the laws of [the
+ study of plain fits](method-evidence/ovb-limit-plain.md). Each draw was fitted twice in the same folds, once with
+ the learner and once with the true nuisance functions, so the sampling noise cancels in the
+-difference. *Shift* is the bias of the ATC estimate. In the last four columns the first number is the
+-bias that the bound adds to that of its own estimate, and the second is the coverage. Biases are in standard errors.
++difference. *Shift* is the bias of the ATC estimate in its standard errors. In the last four columns the
++first number is the bias of the end in standard errors of the end, less that of its own estimate in
++standard errors of the estimate, and the second is the coverage. Dividing both by the standard error
++of the end instead moves no entry by more than 0.03.
+ A positive added bias at a lower limit, or a negative one at an upper limit, loses coverage.
+ 
+ | outcome | learner | $n$ | draws | shift | ATC lower | ATC upper | ATE lower | ATE upper |
+@@ -2330,7 +2337,9 @@ learning rate of 0.05. A forest has 100 trees with at least 20 rows in each leaf
+ much worse, as the default booster below shows.
+ 
+ The nonlinear law has 3 covariates and the other two have 10. The standard error of a coverage is
+-0.005 at 4,000 draws, 0.010 at 1,000, 0.018 at 400 and 0.03 to 0.04 at 100 or fewer.
++0.005 at 4,000 draws, 0.010 at 1,000, 0.018 at 400 and 0.03 to 0.04 at 100 or fewer. Boosting for both
++models got no ATC bound in 2 of the 4,000 continuous draws and 1 of the 600 nonlinear ones, and these
++are left out.
+ 
+ - With boosting at $n = 2{,}000$ the ATC limits cover 0.85 to 0.92 and the ATE limits 0.90 to 0.95,
+   against about 0.95 with the true nuisance functions. The treatment model causes this, and a
+@@ -2348,8 +2357,11 @@ The nonlinear law has 3 covariates and the other two have 10. The standard error
+   got no bound, because $\hat\nu^2$ was negative. The mean without treatment got none in 63. In the
+   other 87 its lower limit covered 0.483 and its upper limit 0.586, and both covered 0.851 at the
+   default strengths.
+-- For the value of a learned rule, boosting moved the ends in by 0.15 to 0.26 standard errors. The
+-  limits covered 0.945 on the study's own law, and 0.923 and 0.930 on a second one.
++- For the value of a learned rule, a limit starts from the mean of the fold norms and not from the
++  printed end. On the study's own law boosting moved that start in by 0.02 standard errors more than the
++  study's learners, beyond the move of the estimate, and the limits covered 0.945 in 1,499 draws. On a
++  second law it moved it in by 0.20 to 0.21, and they covered 0.923 and 0.930 in the 874 of 1,160 draws
++  that report limits. In 284 the package withheld the limits, and in 2 it refused the bound.
+ - Tilted intervals at $\gamma = 2$ drifted by 0.09 to 0.38 standard errors with boosting or forests, and
+   covered 0.93 to 0.97 at a two-sided 95%. That is no clear shortfall. The rows leave these fits out
+   because their condition cannot be checked.
+diff --git a/docs/user-guide/sensitivity.md b/docs/user-guide/sensitivity.md
+index 8991cc4..9ce9bd2 100644
+--- a/docs/user-guide/sensitivity.md
++++ b/docs/user-guide/sensitivity.md
+@@ -495,8 +495,8 @@ With more covariates, or more such terms, for the number of rows, the limits can
+ often than their level says, so the summary calls them descriptive.
+ 
+ The same holds when the model of who gets treated is a tree, a random forest, boosting, a neural
+-network or the default library. With such a model the limits can be too short. In [one
+-simulation](../technical-reference/validation-methods.md#learners-with-no-column-count) with
++network, the default library or a model calibrated by isotonic regression. With such a model the
++limits can be too short. In [one simulation](../technical-reference/validation-methods.md#learners-with-no-column-count) with
+ boosting at 2,000 rows and small trees, 95% limits for the effect on the untreated held in 85% to
+ 92% of samples. Boosting with scikit-learn's default settings did much worse. The error of these
+ models cannot be read from their size, as it can for a regression, so the summary prints a note and
+diff --git a/src/cleverly/_design_width.py b/src/cleverly/_design_width.py
+index 0ac05d7..fc3b322 100644
+--- a/src/cleverly/_design_width.py
++++ b/src/cleverly/_design_width.py
+@@ -540,10 +540,10 @@ def uncounted_models(
+ ) -> frozenset[ModelName]:
+     """The nuisance models of a point fit that hold a part with no column count.
+ 
+-    Such a part is a tree, a forest, boosting, neighbors, a neural network or the default
+-    library. A Super Learner has one when any of its candidates does. A search has one when every
+-    setting that it tries does. A model whose columns cannot be read is not in the set:
+-    :func:`fitted_columns` is infinite there.
++    Such a part is a tree, a forest, boosting, neighbors, a neural network, an isotonic calibrator
++    or the default library. A Super Learner has one when any of its candidates does. A search has
++    one when every setting that it tries does. A model whose columns cannot be read is otherwise
++    not in the set: :func:`fitted_columns` is infinite there.
+ 
+     Parameters
+     ----------
+@@ -582,7 +582,8 @@ def arm_model_columns(estimator: Any, data: Any) -> tuple[float | None, frozense
+         The count, which is defined for arms only and ``None`` for any other fit. Infinite where
+         it cannot be read.
+     uncounted : frozenset of {"outcome", "treatment", "response", "intermediate"}
+-        The models with no count, empty for any other fit and beside a count that cannot be read.
++        The models with a part that has no count. Empty for any other fit, and where the
++        learners cannot be read at all.
+     """
+     from .data.known_mechanism import divides_by_declaration
+ 
+@@ -650,12 +651,14 @@ def _reading(
+         inner = getattr(last, "estimator", None)
+         if inner is None or (steps and type(inner).__module__.startswith(_NETWORKS)):
+             return math.inf, False
++        # An isotonic calibrator fits a step function whose steps the data choose, behind any model.
++        stepped = getattr(last, "method", None) == "isotonic"
+         count = _countable(_piped(steps, inner), columns, treatment, indicators=indicators)
+         if count is None:
+             stays = _stays_without_columns(last, steps, columns, treatment)
+-            return (None, True) if stays else (math.inf, False)
++            return (None, True) if stays else (math.inf, stepped)
+         fixed = type(inner).__module__.startswith("sklearn.linear_model.")
+-        return (count if fixed else math.inf), False
++        return (count if fixed else math.inf), stepped
+     if not donsker(last):
+         if not type(last).__module__.startswith("sklearn.linear_model.") or hasattr(
+             last, "estimator"
+diff --git a/src/cleverly/validation/_interpretation.py b/src/cleverly/validation/_interpretation.py
+index 14a9ae8..cfbb22e 100644
+--- a/src/cleverly/validation/_interpretation.py
++++ b/src/cleverly/validation/_interpretation.py
+@@ -3144,7 +3144,8 @@ def _uncounted_clause(models: Iterable[str]) -> str:
+     names = " or ".join(_in_order(models))
+     return (
+         f"{'An' if names[0] in 'aeiou' else 'A'} {names} model with no column count, such as a "
+-        "tree, a forest, boosting, a network or the default library, is not covered."
++        "tree, a forest, boosting, a network, isotonic calibration or the default library, is not "
++        "covered."
+     )
+ 
+ 
+@@ -3506,8 +3507,8 @@ def _lr_rows() -> tuple[VerdictEvidence, ...]:
+     rows: list[VerdictEvidence] = []
+     for rule, (kinds, family, _outcome, folds, known, events, fit, cells) in _LR_OVB_CELLS.items():
+         covariates = 3 if family == "gaussian" else 2
+-        # The regret of the learned rule against the optimal one is of the order of the squared
+-        # error of the outcome model, and the study declares the treatment mechanism.
++        # The regret of the learned rule against the optimal one grows with the squared error of the
++        # outcome model near the switch of the rule. The study declares the treatment mechanism.
+         counted = (
+             frozenset({"outcome"})
+             if "optimal" in rule
+@@ -4406,8 +4407,8 @@ Crowding = Literal[
+     "uncounted",
+ ]
+ _FLEXIBLE: Final = (
+-    "the {model} model has no column count to check, as with a tree, a forest, boosting or the "
+-    "default library"
++    "the {model} model has no column count to check, as with a tree, a forest, boosting, isotonic "
++    "calibration or the default library"
+ )
+ _FLEXIBLE_KINDS: Final[Mapping[str, Crowding]] = {
+     "treatment": "flexible_treatment",
+diff --git a/tests/diagnostics/x341_uncounted_learners/__init__.py b/tests/diagnostics/x341_uncounted_learners/__init__.py
+index 576da6b..cbfa3d0 100644
+--- a/tests/diagnostics/x341_uncounted_learners/__init__.py
++++ b/tests/diagnostics/x341_uncounted_learners/__init__.py
+@@ -4,16 +4,18 @@ The rows of ``ovb-limit-plain`` cap the bias of a cross-fitted bound through the
+ models, and a tree has none. These probes measured what the limits then do. They ran on commit
+ ``467d1647``, before the rows asked for a count, so ``licensed`` in ``summary.csv`` is the share of
+ draws that the registry licensed at that time. They are a measurement, not a registered study, and
+-they license nothing.
++they license nothing. The ``shift`` and ``beyond`` of the learned-rule rows were computed again on
++``deaf7055`` with the same draws, whose coverages did not move, because the first run read the
++printed end and not the center of the limit.
+ 
+ ``tree_probe.py``
+     A bound with no feature on the laws of the study, with a learner and with the true nuisance
+     functions in the same folds. The sampling noise cancels in the difference of the two.
+ ``lr_probe.py``, ``rule_probe.py``
+     A bound of a learned rule: on the study's own law against its own learners, and on a second law
+-    against the exact influence curve. The file holds the draws that report limits. On the second
+-    law those are 874 of 1,160. In 284 more the package withheld the limits, and in 2 it refused
+-    the bound.
++    against the exact influence curve. The file holds the draws that report limits: 1,499 of 1,500
++    on the study's law, and 874 of 1,160 on the second. There the package withheld the limits of 284
++    more, because the norm of a fold could not be told from zero, and refused 2 bounds.
+ ``tilt_probe.py``
+     A tilted interval with a flexible outcome, treatment and response model.
+ ``rescale.py``
+@@ -22,9 +24,12 @@ they license nothing.
+ ``summarize.py``
+     Writes ``summary.csv``, one row per end, from the raw files, which are not kept.
+ 
+-In ``summary.csv``, ``shift`` is the bias of an end in standard errors, ``beyond`` is that shift
+-less the shift of its own estimate, ``coverage`` is one-sided at 95% (two-sided for a tilt), and
+-``refused`` counts the draws with no bound.
++In ``summary.csv``, ``shift`` is the bias of an end in standard errors. For a learned rule it is the
++bias of the center of the limit, which stands on the mean of the fold norms and not on the printed
++end. ``beyond`` is that shift less the shift of its own estimate. In the plain rows each of the two
++is in its own standard errors, and in the rows of a learned rule both are in those of the end.
++``coverage`` is one-sided at 95% (two-sided for a tilt). ``refused`` counts the draws with no bound,
++and a target with none in any draw has no row for its ends.
+ ``tests/unit/test_x341_uncounted_learners_reading.py`` holds the reference page to the file.
+ """
+ 
+diff --git a/tests/diagnostics/x341_uncounted_learners/lr_probe.py b/tests/diagnostics/x341_uncounted_learners/lr_probe.py
+index 6153004..4db2e41 100644
+--- a/tests/diagnostics/x341_uncounted_learners/lr_probe.py
++++ b/tests/diagnostics/x341_uncounted_learners/lr_probe.py
+@@ -4,7 +4,9 @@
+     PYTHONPATH=. python lr_probe.py OUT.csv DRAWS JOBS
+ Each draw is fitted with the study's learners (`declared`) and with boosting for both models
+ (`boost`), in the same folds. An end targets the value of the rule that the fit itself learned, as
+-in the study. `error` is the end less its target, over its standard error.
++in the study. A limit of a learned rule stands on the mean of the fold norms and not on the norm of the
++combined rule, which gives the printed end. `error` is that center of the limit less its target, over the
++standard error of the center, and `own` is the error of the estimate over the same standard error.
+ """
+ 
+ import os
+@@ -41,6 +43,7 @@ def one(r):
+             try:
+                 b = law.ov.omitted_variable_bounds(fit, parameter.name, cf_y=cf_y, cf_d=cf_d)
+                 limits = b.ci_lower, b.ci_upper
++                elements = law.ov.sensitivity_elements(fit, parameter.name)
+             except CapabilityError as error:
+                 rows.append(
+                     {"draw": r, "learner": kind, "strength": name, "failed": str(error)[:50]}
+@@ -48,7 +51,7 @@ def one(r):
+                 continue
+             for side, end, limit in ((-1, "lower", limits[0]), (1, "upper", limits[1])):
+                 target = truth.target(end, strength)
+-                point = getattr(b, end)
++                read = law.end_reading("S1", fit, parameter, elements, b, end)
+                 rows.append(
+                     {
+                         "draw": r,
+@@ -56,7 +59,8 @@ def one(r):
+                         "strength": name,
+                         "end": end,
+                         "failed": "",
+-                        "error": (point - target) / (abs(limit - point) / 1.6448536),
++                        "error": (read.center - target) / read.std_error,
++                        "own": (fit[parameter.name].psi - truth.value) / read.std_error,
+                         "covered": float(side * (limit - target) >= 0),
+                         "licensed": float(b.limit_reading.licensed),
+                         "supported": float(fit[parameter.name].support.label == "supported"),
+diff --git a/tests/diagnostics/x341_uncounted_learners/rule_probe.py b/tests/diagnostics/x341_uncounted_learners/rule_probe.py
+index 689e1b7..b82d525 100644
+--- a/tests/diagnostics/x341_uncounted_learners/rule_probe.py
++++ b/tests/diagnostics/x341_uncounted_learners/rule_probe.py
+@@ -4,7 +4,10 @@
+ Run in a cleverly-tmle venv: SIGNAL=2 python rule_probe.py OUT.csv SECONDS JOBS rule moderate 3000 2
+ The law is binary with a positive effect everywhere, but a boosted rule leaves some rows untreated. So
+ each fit is scored against its own fold rules, read on its rows: the value that they lose is taken off
+-E Q(1, W), and the scale is the mean over the folds. The curve reads each row's own-fold rule. Both nuisances are boosted. `drift` is the error of an end less the sample mean of its exact influence curve.
++E Q(1, W), and the scale is the mean over the folds. The curve reads each row's own-fold rule and the norm
++of that fold. Both nuisances are boosted. `drift` is the error of the center of a limit, the estimate plus or
++minus the strength times the fold-norm scale, less the sample mean of its exact influence curve,
++and `own` is that of the estimate.
+ """
+ 
+ import os
+@@ -140,23 +143,24 @@ def one(seed):
+     w1 = treated.mean(axis=1)
+     w0 = 1.0 - w1
+     # A row's curve reads the rule of its own fold, the only one that did not see its outcome.
+-    own = np.full(N, np.nan)
++    own, fold = np.full(N, np.nan), np.zeros(N, dtype=int)
+     for v, (_, test) in enumerate(result.nuisance.folds):
+-        own[test] = treated[test, v]
++        own[test], fold[test] = treated[test, v], v
+     assert np.isfinite(own).all()
+     for name in TARGETS:
+         psi, s2, nu2 = TRUTH[name]
+         lost = np.mean(w0 * (risk(1, eta) - risk(0, eta)))
+         psi -= lost
+         full = np.mean(1 / g)
+-        nu = np.mean([np.sqrt(np.mean(d / g + (1 - d) / (1 - g)) / full) for d in treated.T])
+-        nu2 *= nu**2
++        norms = np.array([nu2 * np.mean(d / g + (1 - d) / (1 - g)) / full for d in treated.T])
++        nu, own_norm = np.sqrt(norms).mean(), norms[fold]
+         weight = np.where(a == 1, own, 1 - own)
+         inverse = weight / np.where(a == 1, g, 1 - g)
+         phi = inverse * (y - q) + (1 - own) * risk(0, eta) + own * risk(1, eta) - psi
+         moment = 2 * ((1 - own) / (1 - g) + own / g) - inverse**2
+-        scale = np.sqrt(s2 * nu2)
+-        phi_b = (nu2 * ((y - q) ** 2 - s2) + s2 * (moment - nu2)) / (2 * scale)
++        scale = np.sqrt(s2) * nu
++        phi_b = nu * ((y - q) ** 2 - s2) / (2 * np.sqrt(s2))
++        phi_b = phi_b + np.sqrt(s2) * (moment - own_norm) / (2 * np.sqrt(own_norm))
+         rows.append(
+             {
+                 "estimand": name,
+@@ -183,11 +187,12 @@ def one(seed):
+                     continue
+                 try:
+                     limits = b.ci_lower, b.ci_upper
+-                except CapabilityError:  # a refused limit has no coverage
+-                    limits = np.nan, np.nan
++                    read = ov.sensitivity_elements(result, name).max_bias_limit
++                except CapabilityError:  # a refused limit has no coverage and no scale
++                    limits, read = (np.nan, np.nan), np.nan
+                 for side, end in ((-1, "lower"), (1, "upper")):
+                     curve, target = phi + side * s * phi_b, psi + side * s * scale
+-                    point = getattr(b, end)
++                    point = result[name].psi + side * s * read
+                     limit = limits[0] if side < 0 else limits[1]
+                     rows.append(
+                         {
+@@ -196,6 +201,7 @@ def one(seed):
+                             "end": end,
+                             "level": level,
+                             "drift": point - target - curve.mean(),
++                            "own": result[name].psi - psi - phi.mean(),
+                             "sd": curve.std() / np.sqrt(N),
+                             "covered": np.nan
+                             if np.isnan(limit)
+diff --git a/tests/diagnostics/x341_uncounted_learners/summarize.py b/tests/diagnostics/x341_uncounted_learners/summarize.py
+index 32acd5f..a79d122 100644
+--- a/tests/diagnostics/x341_uncounted_learners/summarize.py
++++ b/tests/diagnostics/x341_uncounted_learners/summarize.py
+@@ -6,7 +6,8 @@ RAW_DIR holds the files of tree_probe.py (`<cell>_<learner>_<n>.csv`), `lr.csv`
+ `shift` is in standard errors: against the fit with the true nuisances (tree_probe), against the
+ study's own learners (lr_probe), or against the exact influence curve (the other two).
+ `coverage` is one-sided at 95%, and two-sided at 95% on a tilt. `coverage_true` is that of the
+-paired fit. `beyond` is the shift of an end less that of its own estimate. `coverage_licensed` leaves out the draws that the registry does not license.
++paired fit. `beyond` is the shift of an end, in standard errors of that end, less the shift of its own
++estimate, in standard errors of that estimate. For a learned rule both are in standard errors of the end. `coverage_licensed` leaves out the draws that the registry does not license.
+ """
+ 
+ import re
+@@ -43,7 +44,10 @@ def true(s):
+ 
+ 
+ def beyond_estimate(x, own):
+-    """The shift of an end less that of the estimate itself, draw by draw: what the bound adds."""
++    """The shift of an end less that of the estimate itself, draw by draw.
++
++    Each shift is over its own standard error, and that of an end is the larger by 1% to 7%.
++    """
+     gap = x["shift"].to_numpy() - own.loc[x["draw"]].to_numpy()
+     return {"beyond": gap.mean(), "beyond_error": gap.std() / np.sqrt(len(gap))}
+ 
+@@ -89,6 +93,8 @@ for path in sorted(raw.glob("*.csv")):
+         )
+         for (s, end), x in wide.groupby(["strength", "end"], sort=False):
+             y = pd.DataFrame({"a": x[("error", "boost")]})
++            shift = x[("error", "boost")] - x[("error", "declared")]
++            gap = shift - (x[("own", "boost")] - x[("own", "declared")])
+             add(
+                 {
+                     "group": "learned_rule",
+@@ -101,14 +107,17 @@ for path in sorted(raw.glob("*.csv")):
+                     "end": end,
+                 },
+                 y,
+-                x[("error", "boost")] - x[("error", "declared")],
++                shift,
+                 x[("covered", "boost")],
+                 x[("licensed", "boost")],
++                beyond=gap.mean(),
++                beyond_error=gap.std() / np.sqrt(len(gap)),
+                 coverage_true=x[("covered", "declared")].mean(),
+             )
+     elif path.name.startswith("rule_"):
+         d = d[(d["level"] == 0.95) & d["covered"].notna()]
+         for (s, end), x in d.groupby(["strength", "end"], sort=False):
++            gap = (x["drift"] - x["own"]) / x["sd"]
+             add(
+                 {
+                     "group": "learned_rule",
+@@ -124,6 +133,8 @@ for path in sorted(raw.glob("*.csv")):
+                 x["drift"] / x["sd"],
+                 x["covered"],
+                 true(x["licensed"]),
++                beyond=gap.mean(),
++                beyond_error=gap.std() / np.sqrt(len(gap)),
+             )
+     elif path.name.startswith("tilt_"):
+         learner = path.name.split("_")[1]
+diff --git a/tests/diagnostics/x341_uncounted_learners/summary.csv b/tests/diagnostics/x341_uncounted_learners/summary.csv
+index dc3f973..b4ca305 100644
+--- a/tests/diagnostics/x341_uncounted_learners/summary.csv
++++ b/tests/diagnostics/x341_uncounted_learners/summary.csv
+@@ -403,14 +403,14 @@ plain,C5,library,2000,10,ey0,default,lower,75,-0.006896,0.008197,0.9333,0.0288,1
+ plain,C5,library,2000,10,ey0,default,upper,75,-0.005403,0.008317,0.9333,0.0288,1,0.9333,0.0007674,0.0004712,0.9333,0,0.1977,0.08014
+ plain,C5,library,2000,10,ey0,measured,lower,75,-0.01254,0.0085,0.9333,0.0288,1,0.9333,-0.006368,0.004235,0.9333,0,0.1977,0.08014
+ plain,C5,library,2000,10,ey0,measured,upper,75,0.0002802,0.009573,0.92,0.03133,1,0.92,0.006451,0.004053,0.92,0,0.1977,0.08014
+-learned_rule,S1,boost,2000,2,ey_learned_rule,default,lower,1499,0.06423,0.01416,0.946,0.00584,0.98,0.9517,,,0.958,,,
+-learned_rule,S1,boost,2000,2,ey_learned_rule,default,upper,1499,0.001256,0.01467,0.9426,0.006006,0.98,0.9415,,,0.94,,,
+-learned_rule,S1,boost,2000,2,ey_learned_rule,measured,lower,1499,0.2567,0.0125,0.9453,0.005873,0.98,0.9496,,,0.9613,,,
+-learned_rule,S1,boost,2000,2,ey_learned_rule,measured,upper,1499,-0.1506,0.01399,0.9453,0.005873,0.98,0.9442,,,0.9373,,,
+-learned_rule,constant rule,boost,3000,2,ey_learned_rule,default,lower,874,0.02708,0.007316,0.9462,0.00763,1,0.9462,,,,,,
+-learned_rule,constant rule,boost,3000,2,ey_learned_rule,default,upper,874,-0.02422,0.007422,0.9508,0.007316,1,0.9508,,,,,,
+-learned_rule,constant rule,boost,3000,2,ey_learned_rule,measured,lower,874,0.2211,0.01116,0.9233,0.008999,1,0.9233,,,,,,
+-learned_rule,constant rule,boost,3000,2,ey_learned_rule,measured,upper,874,-0.229,0.01211,0.9302,0.008619,1,0.9302,,,,,,
++learned_rule,S1,boost,2000,2,ey_learned_rule,default,lower,1499,0.02948,0.0147,0.946,0.00584,0.98,0.9517,0.002261,0.0002997,0.958,,,
++learned_rule,S1,boost,2000,2,ey_learned_rule,default,upper,1499,0.02526,0.01475,0.9426,0.006006,0.98,0.9415,-0.002271,0.0003011,0.94,,,
++learned_rule,S1,boost,2000,2,ey_learned_rule,measured,lower,1499,0.04553,0.01456,0.9453,0.005873,0.98,0.9496,0.01973,0.002614,0.9613,,,
++learned_rule,S1,boost,2000,2,ey_learned_rule,measured,upper,1499,0.007856,0.01502,0.9453,0.005873,0.98,0.9442,-0.02057,0.002723,0.9373,,,
++learned_rule,constant rule,boost,3000,2,ey_learned_rule,default,lower,874,0.02453,0.007314,0.9462,0.00763,1,0.9462,0.02303,0.001019,,,,
++learned_rule,constant rule,boost,3000,2,ey_learned_rule,default,upper,874,-0.02166,0.007417,0.9508,0.007316,1,0.9508,-0.02316,0.001025,,,,
++learned_rule,constant rule,boost,3000,2,ey_learned_rule,measured,lower,874,0.1991,0.01099,0.9233,0.008999,1,0.9233,0.1976,0.008726,,,,
++learned_rule,constant rule,boost,3000,2,ey_learned_rule,measured,upper,874,-0.2062,0.01192,0.9302,0.008619,1,0.9302,-0.2076,0.009222,,,,
+ tilt,missingness tilt,boost,1000,2,ey1,gamma -1,both,416,-0.04157,0.01343,0.976,0.00751,0.9784,0.9754,,,,,,
+ tilt,missingness tilt,boost,1000,2,ey1,gamma 1,both,416,0.08907,0.01664,0.9784,0.007133,0.9784,0.9779,,,,,,
+ tilt,missingness tilt,boost,1000,2,ey1,gamma 2,both,416,0.1886,0.01954,0.9639,0.009141,0.9784,0.9631,,,,,,
+diff --git a/tests/unit/test_crowded_fits_registry.py b/tests/unit/test_crowded_fits_registry.py
+index d1c6e7f..117e780 100644
+--- a/tests/unit/test_crowded_fits_registry.py
++++ b/tests/unit/test_crowded_fits_registry.py
+@@ -506,7 +506,8 @@ def test_a_tilt_needs_a_column_count_for_its_outcome_model_alone(
+     text = tilt.summary().note("tilt_descriptive_crowding").text
+     assert text == (
+         "No validation study licenses the interval off a gamma of zero for ate: the outcome model "
+-        "has no column count to check, as with a tree, a forest, boosting or the default library. "
++        "has no column count to check, as with a tree, a forest, boosting, isotonic calibration or "
++        "the default library. "
+         "This can add a bias that a tilted interval leaves out, so read those rows as descriptive."
+     )
+     # Mutation controls: a row that reads another model, and one that reads none.
+@@ -631,7 +632,7 @@ def test_the_optimal_rule_needs_few_covariates_for_its_rows(
+ def test_the_optimal_rule_needs_a_column_count_for_its_outcome_model(
+     monkeypatch: pytest.MonkeyPatch,
+ ) -> None:
+-    """The regret of the learned rule follows the squared error of that model (X341)."""
++    """The regret of the learned rule follows the error of that model where the rule switches."""
+     fit = _optimal(2, boosted=True)
+     assert _optimal_licences(fit) == (False, False, False)
+     reading = ov.omitted_variable_bounds(fit, OPTIMAL).limit_reading
+diff --git a/tests/unit/test_design_width.py b/tests/unit/test_design_width.py
+index 808386b..75c7578 100644
+--- a/tests/unit/test_design_width.py
++++ b/tests/unit/test_design_width.py
+@@ -1308,6 +1308,11 @@ def _hidden(learner: Any) -> Any:
+     return make_pipeline(basis, learner)
+ 
+ 
++def _isotonic(learner: Any) -> Any:
++    """``learner`` calibrated by a step function whose steps the data choose."""
++    return CalibratedClassifierCV(learner, method="isotonic")
++
++
+ class SubclassedLogistic(LogisticRegression):
+     """A linear model whose class the count does not know."""
+ 
+@@ -1417,6 +1422,9 @@ def _swapping(models: list[Any]) -> Any:
+         (LogisticRegression(), _products(SubclassedLogistic()), float("inf")),
+         (LogisticRegression(), HoldsAModel(), float("inf")),
+         (LogisticRegression(), CalibratedClassifierCV(), float("inf")),
++        (LogisticRegression(), CalibratedClassifierCV(LogisticRegression()), 4.0),
++        (LogisticRegression(), _isotonic(LogisticRegression()), 4.0),
++        (LogisticRegression(), _isotonic(GLM(interactions=2)), float("inf")),
+         (LogisticRegression(), BaggingClassifier(_products(LogisticRegression())), float("inf")),
+         (LogisticRegression(), VotingClassifier([("a", LogisticRegression())]), float("inf")),
+         (_products(TransformedTargetRegressor()), LogisticRegression(), float("inf")),
+@@ -1451,6 +1459,11 @@ FLEXIBLE: tuple[Any, ...] = (
+     _swapping([RandomForestClassifier(max_depth=2)]),
+     GridSearchCV(RandomForestClassifier(), {"min_samples_leaf": [5, 50]}),
+     CalibratedClassifierCV(RandomForestClassifier()),
++    # The calibrator's steps have no count, whatever model it calibrates.
++    _isotonic(LogisticRegression()),
++    _isotonic(GLM()),
++    _products(_isotonic(LogisticRegression())),
++    SuperLearner([LogisticRegression(), _isotonic(LogisticRegression())]),
+ )
+ #: Learners with a count, and learners whose columns cannot be read, which every cap refuses.
+ NOT_FLEXIBLE: tuple[Any, ...] = (
+@@ -1470,6 +1483,7 @@ NOT_FLEXIBLE: tuple[Any, ...] = (
+     GradientBoostingClassifier(init=LogisticRegression()),
+     HoldsAModel(),
+     CalibratedClassifierCV(),
++    CalibratedClassifierCV(LogisticRegression()),
+     BaggingClassifier(_products(LogisticRegression())),
+     LinearSVC(),
+ )
+@@ -1530,18 +1544,24 @@ def test_the_response_and_intermediate_models_are_named_too() -> None:
+         assert uncounted_models(only, whole) == set()
+ 
+ 
+-@pytest.mark.parametrize("step", [(1, False), ((1, 1), False), (1, True)], ids=str)
+ @pytest.mark.parametrize(
+-    "rest",
++    "step",
++    [(1, False), ((1, 1), False), (1, True), ((1, 1), True), ((0, 1), False), ((0, 1), True)],
++    ids=str,
++)
++@pytest.mark.parametrize(
++    ("rest", "bound"),
+     [
+-        [SplineTransformer(n_knots=2, degree=1), LogisticRegression()],
+-        [SplineTransformer(n_knots=5, degree=3), LogisticRegression()],
+-        [PolynomialFeatures(2, include_bias=False), LogisticRegression()],
+-        [GLM(interactions=2)],
++        ([SplineTransformer(n_knots=2, degree=1), LogisticRegression()], 20),
++        ([SplineTransformer(n_knots=5, degree=3), LogisticRegression()], 70),
++        ([PolynomialFeatures(2, include_bias=False), LogisticRegression()], 65),
++        ([GLM(interactions=2)], 65),
+     ],
+     ids=["two knots", "cubic", "products", "GLM"],
+ )
+-def test_a_step_that_returns_its_input_adds_no_column(step: Any, rest: list[Any]) -> None:
++def test_a_step_that_returns_its_input_adds_no_column(
++    step: Any, rest: list[Any], bound: int
++) -> None:
+     """The count is the rank that the model spans beside its intercept, as without the step."""
+     degree, bias = step
+     first = PolynomialFeatures(degree, include_bias=bias)
+@@ -1553,8 +1573,9 @@ def test_a_step_that_returns_its_input_adds_no_column(step: Any, rest: list[Any]
+     rank = np.linalg.matrix_rank(np.column_stack([np.ones(len(x)), built])) - 1
+     assert alone == rank
+     counted = design_columns(make_pipeline(first, *rest), 10).total
+-    # With the constant column the design is another one, whose count stays an upper bound.
+-    assert counted >= rank if bias else counted == rank
++    # Any other form is read as an expansion, whose count stays the upper bound that it was.
++    skipped = not bias and degree in (1, (1, 1))
++    assert counted == (rank if skipped else bound) and rank <= bound
+ 
+ 
+ def test_a_step_that_returns_its_input_keeps_the_treatment_columns() -> None:
+diff --git a/tests/unit/test_uncounted_learner_limits_registry.py b/tests/unit/test_uncounted_learner_limits_registry.py
+index 005a737..8909e10 100644
+--- a/tests/unit/test_uncounted_learner_limits_registry.py
++++ b/tests/unit/test_uncounted_learner_limits_registry.py
+@@ -17,6 +17,7 @@ from functools import cache
+ from typing import Any
+ 
+ import pytest
++from sklearn.calibration import CalibratedClassifierCV
+ from sklearn.ensemble import (
+     HistGradientBoostingClassifier,
+     HistGradientBoostingRegressor,
+@@ -142,7 +143,10 @@ TREATMENTS = {
+     "default library": lambda: None,
+     "Super Learner": lambda: SuperLearner([_logistic(), _forest()], n_folds=2),
+     "search": lambda: GridSearchCV(_forest(), {"max_depth": [2, 4]}, cv=2),
++    "isotonic calibration": lambda: CalibratedClassifierCV(_logistic(), method="isotonic"),
+ }
++#: Treatment learners with a count, beside the plain logistic model.
++COUNTED = {"sigmoid calibration": lambda: CalibratedClassifierCV(_logistic())}
+ OUTCOMES = {
+     "boosting": lambda: HistGradientBoostingRegressor(
+         max_iter=20, max_leaf_nodes=4, random_state=0
+@@ -159,7 +163,7 @@ def _fit(outcome: str = "linear", treatment: str = "logistic") -> Any:
+     """The study's fit of its cell C5, with other learners."""
+     estimator = TMLE(
+         outcome_learner=OUTCOMES.get(outcome, LinearRegression)(),
+-        treatment_learner=TREATMENTS.get(treatment, _logistic)(),
++        treatment_learner={**TREATMENTS, **COUNTED}.get(treatment, _logistic)(),
+         n_folds=5,
+         q_bounds=study.Q_BOUNDS,
+         estimands=("ate",),
+@@ -226,6 +230,13 @@ def test_a_flexible_treatment_model_withdraws_the_limits(
+     assert (loose.ci_lower, loose.ci_upper) == (bound.ci_lower, bound.ci_upper)
+ 
+ 
++def test_a_sigmoid_calibrated_logistic_model_keeps_the_limits() -> None:
++    """A sigmoid adds two coefficients and no part without a count, so only the isotonic one loses."""
++    fit = _fit(treatment="sigmoid calibration")
++    assert fit.config.uncounted_models == frozenset()
++    assert ov.omitted_variable_bounds(fit, "ate").limit_reading.licensed
++
++
+ @pytest.mark.parametrize("outcome", OUTCOMES)
+ def test_a_flexible_outcome_model_keeps_the_limits(
+     outcome: str, monkeypatch: pytest.MonkeyPatch
+diff --git a/tests/unit/test_x341_uncounted_learners_reading.py b/tests/unit/test_x341_uncounted_learners_reading.py
+index 06d225d..49d87ac 100644
+--- a/tests/unit/test_x341_uncounted_learners_reading.py
++++ b/tests/unit/test_x341_uncounted_learners_reading.py
+@@ -47,7 +47,11 @@ def test_the_page_states_the_boosted_coverages(section: str) -> None:
+         assert f"{target.upper()} limits" in section or f"the {target.upper()} limits" in section
+         assert f"{low:.2f} to {high:.2f}" in section, target
+     default = _rows("plain", n=2000, strength="default", learner="boost")
+-    assert default["coverage"].min() == pytest.approx(0.925, abs=5e-4)
++    stated = re.search(
++        r"\$c_y = c_d = 0\.03\$, .* at 2,000 rows cover (0\.\d+) or more", " ".join(section.split())
++    )
++    assert stated is not None
++    assert default["coverage"].min() == pytest.approx(float(stated[1]), abs=5e-4)
+ 
+ 
+ def test_the_page_states_the_default_booster(section: str) -> None:
+@@ -71,19 +75,39 @@ def test_the_page_states_the_default_booster(section: str) -> None:
+ 
+ def test_the_page_states_the_other_two_groups(section: str) -> None:
+     rule = _rows("learned_rule", strength="measured").set_index(["law", "end"])
+-    moves = rule["shift"].abs()
+-    assert f"{moves.min():.2f} to {moves.max():.2f} standard errors" in section
++    moves = rule["beyond"].abs().round(2)
++    text = " ".join(section.split())
++    assert set(moves["S1"]) == {0.02} and "start in by 0.02 standard errors more" in text
++    low, high = moves["constant rule"].min(), moves["constant rule"].max()
++    assert f"it moved it in by {low:.2f} to {high:.2f}, and they covered" in text
++    for law, stated in (("S1", "in 1,499 draws"), ("constant rule", "in the 874 of 1,160 draws")):
++        draws = set(rule.loc[law, "draws"])
++        assert draws == {int(re.findall(r"[\d,]+", stated)[0].replace(",", ""))} and stated in text
+     for law, stated in (("S1", ("0.945",)), ("constant rule", ("0.923", "0.930"))):
+         found = {f"{value:.3f}" for value in rule.loc[law, "coverage"]}
+         assert found == set(stated) and all(value in section for value in stated)
+     # An end moves toward the estimate: up at the lower one and down at the upper one.
+-    assert (rule.xs("lower", level="end")["shift"] > 0).all()
+-    assert (rule.xs("upper", level="end")["shift"] < 0).all()
++    assert (rule.xs("lower", level="end")["beyond"] > 0).all()
++    assert (rule.xs("upper", level="end")["beyond"] < 0).all()
+     tilt = _rows("tilt", strength="gamma 2")
+     assert f"{tilt['shift'].min():.2f} to {tilt['shift'].max():.2f} standard errors" in section
+     assert f"{tilt['coverage'].min():.2f} to {tilt['coverage'].max():.2f}" in section
+ 
+ 
++def test_the_page_states_the_draws_with_no_bound(section: str) -> None:
++    """The table prints the draws of the ATE, and two of its lines have fewer for the ATC."""
++    rows = diagnostic.summary().set_index(["law", "learner", "n", "target", "strength", "end"])
++    missed = {}
++    for law, learner, n, *_ in diagnostic.LINES:
++        for target in ("ate", "atc"):
++            lost = int(rows.loc[(law, learner, n, target, "measured", "lower"), "refused"])
++            if lost:
++                missed[law, learner, target] = lost
++    assert missed == {("C5", "boost", "atc"): 2, ("AC10", "boost", "atc"): 1}
++    text = " ".join(section.split())
++    assert "no ATC bound in 2 of the 4,000 continuous draws and 1 of the 600 nonlinear ones" in text
++
++
+ def test_the_treatment_model_alone_pulls_the_ends_in() -> None:
+     """The direction that the rows rest on, for each estimand of the table."""
+     for learner, sign in (("boost_g", 1), ("forest_g", 1), ("boost_q", -1)):
