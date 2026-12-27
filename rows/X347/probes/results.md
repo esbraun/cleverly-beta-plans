@@ -43,6 +43,27 @@ Rejected variants: when only one level or some nodes are empty of follower event
 
 `disc.py`, `disc2.py`: 86 of 86 intervals of the difference cover, on the hazard and the iterated-mean route.
 
+## After the first review
+
+The prototype was changed for the review's findings and measured again. `f1.py`, `e1.py`, `e3.py`, `e7.py`, `e8.py`, `e8i.py`, `e9.py`, `e10.py`, `e12.py` and `e16.py`; most take a law of 600 to 800 rows.
+
+| case | shipped | prototype |
+| --- | --- | --- |
+| lower bound .002 at two nodes, rule without events, horizon 2 | .004493 (.00418 to .00483) | .003996, `separated_score_plugin` |
+| the control beside it, horizon 2 | .07396, unconverged | .07136, converged, as in the fit without the rule |
+| 30 such data sets | 0 converged, shift .21 SE on average and .48 at most (excluded target kept in the step) | 30 converged, shift 0 |
+| full node 2 for a rule, bound on the partial node 1 only | .99969 (.9997 to .9997) | 1, `out_of_range_plugin` |
+| full node 2 for a rule, node 2 bounded by .6 | .955 (.951 to .959) | .719, `separated_score_plugin`. The upper bound is below the control's data too, so that walk does not converge with or without the rule |
+| 60 weighted static arms with a full last node | 24 show an interval | 0 do. The iterated mean: 0 |
+| stochastic regimen, limit 0 and limit 1 | .001 and .9997 with tight intervals | 0 and 1, withheld, as the iterated mean |
+| covariates after baseline, no bound | 0, `constant_node_plugin` | not touched |
+| covariates after baseline, lower bound .002 | .00200 (.00190 to .00212) | not built in the prototype |
+| restricted mean whose first visit alone has no event | 2.8707 (2.8416 to 2.8998) | withheld |
+
+Working models (`e10.py`, 200 rows, regimens rule, never and always): with one term per regimen the rule's coefficient is `few_deciding_units_plugin`, and the other two show ordinary intervals (SE .028 and .026) from a step that did not converge. A linear trend across the three converges with ordinary intervals on the identity and logit links.
+
+On 40 new data sets of `rare` the changed prototype again gives the same estimate and standard error in all 312 targets with a follower event, and withholds all 16 without.
+
 ## Tests
 
-The 11 hazard and boundary-node test modules with `X347=drop`: 385 passed and 3 failed. `test_a_held_dose_cell_holds_every_slot` fails because the rule catches its mutation. `test_the_loss_is_weighted_by_omega[False]` and `[True]` raise "the walk's floor is not resolved", also on a clean `e59fdeb8`.
+Seven hazard and boundary-node test modules with the final prototype: 271 passed and 3 failed. The 11 modules with the first one: 385 passed and the same 3 failed. `test_a_held_dose_cell_holds_every_slot` fails because the rule catches its mutation. `test_the_loss_is_weighted_by_omega[False]` and `[True]` raise "the walk's floor is not resolved", also on a clean `e59fdeb8`.
