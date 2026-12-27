@@ -21,10 +21,10 @@ Findings are proposals until verified. The fixes land in cleverly-tmle pull requ
 
 | batch | modules | state |
 | --- | --- | --- |
-| 01 | access_summaries to available_memory | not started |
-| 02 | backends_and_api to categorical_incremental_design | not started |
-| 03 | categorical_incremental_exact to continuous_msm_weighted_fluctuation | not started |
-| 04 | continuous_survival to cumulative_bound_rate_design | not started |
+| 01 | access_summaries to available_memory | [read](batch-01.md) |
+| 02 | backends_and_api to categorical_incremental_design | [read](batch-02.md) |
+| 03 | categorical_incremental_exact to continuous_msm_weighted_fluctuation | [read](batch-03.md) |
+| 04 | continuous_survival to cumulative_bound_rate_design | [read](batch-04.md) |
 | 05 | curve_assessment to drtmle_missing | not started |
 | 06 | drtmle_missing_multi_arm to few_cluster_point_laws | not started |
 | 07 | few_cluster_reference to incremental_tilt_range_support | not started |
