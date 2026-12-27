@@ -9,7 +9,7 @@ screen and the label rows whose evidence they decide.
 | --- | --- | --- |
 | size pilot | `tests/studies/outcome_floor_targeting_pilot.py` | done, 16,200 samples and none lost, [brief](brief-pilot.md) |
 | new study | `tests/studies/outcome_floor_targeting.py`, not registered yet | [brief](brief-study.md), three shards, commit `12fe60a9`, about 44 CPU-hours |
-| derivative C-TMLE (plan 5.3) | `ctmle-derivative`, property cells at "auto" | whole rerun, `queue/86.md` |
+| derivative C-TMLE (plan 5.3) | `ctmle-derivative`, property cells at "auto" | rerun and registered at `e59fdeb8` of the study branch; 21 of 21 property cells, 6 of 6 truth tests and 3 of 3 comparisons pass |
 | screen of the registered studies (plan 5.2) | `tests/diagnostics/x337_outcome_floor/screen.py`, list in `studies.csv` beside it | reviewed four times; [brief](brief-screen.md), four shards, commit `12fe60a9`, about 62 CPU-hours |
 
 ## Choices made here
@@ -37,6 +37,13 @@ screen and the label rows whose evidence they decide.
   bias of .36 SD and covers .78 of 100 samples. Without the residual term it is 1.37 SD and .52. Every such fit takes the few-events label, so it reads experimental.
   The page must say so.
 
+## The rerun of `ctmle-derivative`
+
+Its primary estimates repeat the committed ones, and its standard errors are up to 2.2% smaller. X337 is not the cause. Four fits, the three largest shifts and the
+one whose coverage changed, were refitted at three commits. `daf64b25`, which wrote the old record, gives the old standard errors. `1cc77dba`, the library before X337,
+and the study branch both give the new ones. The cause is the smaller leverage correction for sparse arms of X151, which `recorded-before.md` already named for
+this study with factors of .978 to 1.000. That row is gone, since the study has now run.
+
 ## The few-events label
 
 - In the screen, count for every supported cell how often its fits take this label, and how many lose it only through the regression of another visit. If that is more
@@ -46,7 +53,7 @@ screen and the label rows whose evidence they decide.
 ## Label rows
 
 - **C10** (derivative C-TMLE) matches the default and cites the property cells alone. The comparison with R keeps .995 and says that it does not cover the
-  default. True only after the rerun lands, so the row must not merge before it.
+  default. The rerun landed and passes.
 - **G27** already had its interval cells at the default. Only the comparison with R sets .9999.
 - **G39.ltmle.tau2, tau3, tau5:** the primary cells of `mtp-pricing` set .99999. The price_up calibration cells are at the default. The
   `policy_weighted` interval of tau2 and tau5 rests on cells at .99999 until `pricing_2` and `pricing_5` of the new study pass. If they do not run or
