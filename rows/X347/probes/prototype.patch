@@ -1,0 +1,307 @@
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index 9bd0779b..a1522c65 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -6689,6 +6689,8 @@ def _separated(fit: RegimenFit) -> bool:
+ 
+     A constant node is excluded: its status and its supplement already describe it.
+     """
++    if fit.hazard_barred:
++        return True
+     constant = set(constant_nodes(fit))
+     return any(
+         step.fluctuation is not None and not step.fluctuation.rooted and step.time not in constant
+diff --git a/src/cleverly/longitudinal/hazard.py b/src/cleverly/longitudinal/hazard.py
+index edf14a8f..9c3550a1 100644
+--- a/src/cleverly/longitudinal/hazard.py
++++ b/src/cleverly/longitudinal/hazard.py
+@@ -674,6 +674,12 @@ class HazardInputs:
+     observed_cells: IntArray | None = None
+     weight: FloatArray | None = None
+     cut: ScoredRows | None = None
++    unit_empty: BoolArray | None = None
++    unit_full: BoolArray | None = None
++    split: tuple | None = None
++    dropped: BoolArray | None = None  # (R, J, T)
++    ones: BoolArray | None = None
++    barred: BoolArray | None = None
+ 
+     @property
+     def n(self) -> int:
+@@ -859,6 +865,8 @@ class HazardInputs:
+             observed_cells=rows(self.observed_cells),
+             weight=None if self.weight is None else self.weight[:, start:stop],
+             cut=None,
++            unit_empty=rows(self.unit_empty),
++            unit_full=rows(self.unit_full),
+         )
+ 
+     def path_weight(self) -> FloatArray:
+@@ -919,6 +927,9 @@ class HazardInputs:
+         tuple of BoolArray
+             The held-at-zero and held-at-one arrays.
+         """
++        if self.unit_empty is not None:
++            base_e, base_f = replace(self, unit_empty=None, unit_full=None).held_cells()
++            return _per_unit(base_e, 4) | self.unit_empty, _per_unit(base_f, 3) | self.unit_full
+         if self.cells is None:
+             return self.empty, self.full
+         if self.cells.ndim == 3:
+@@ -943,6 +954,9 @@ class HazardInputs:
+         :func:`~cleverly.longitudinal.sequential.constant_nodes` reports.  A cell of a
+         bounded node that the bound excludes is not held, so it is left out.
+         """
++        import os
++        if os.environ.get("X347", "off") != "off":
++            return tuple(sorted({c.time for c in self.boundary_cells(regimen, horizon)}))
+         held = self.empty.any(axis=2) | self.full
+         if self.cells is not None and self.cells.ndim == 3:
+             owned = self.q[regimen] > 0.0  # (n, U)
+@@ -968,6 +982,9 @@ class HazardInputs:
+         dropped residuals are the causes held at zero, plus one when the all-cause hazard is
+         held at one.
+         """
++        import os
++        if os.environ.get("X347", "off") != "off":
++            return _follower_cells(self, regimen, horizon)
+         if self.cells is not None and self.cells.ndim == 3:
+             return self._multinode_boundary_cells(regimen, horizon)
+         if self.cells is None:
+@@ -2958,6 +2975,133 @@ def _path_structure(
+     )
+ 
+ 
++def _follow(inputs, r):
++    if inputs.multinode:
++        w = inputs.path_weight()[r]
++    elif inputs.weighted:
++        w = np.where(inputs.at_risk, inputs.loss_weight, 0.0)
++    else:
++        w = np.where(inputs.at_risk, inputs.q_observed()[r][:, None] * inputs.inverse_observed(), 0.0)
++    return (w > 0) & (inputs.weights > 0)[:, None]
++
++
++def _keys(inputs):
++    if inputs.multinode:
++        return inputs.observed_cells
++    k = inputs.observed if inputs.cells is None else inputs.cells[:, 0]
++    return np.broadcast_to(k[:, None], inputs.at_risk.shape)
++
++
++def _follower_cells(inputs, r, horizon, cause=0):
++    import os
++    if os.environ.get("X347") == "drop":
++        if inputs.dropped is not None and inputs.dropped[r, cause, horizon - 1]:
++            f = _follow(inputs, r)
++            v = bool(inputs.ones[r, cause, horizon - 1]); return tuple(BoundaryCell(k + 1, f[:, k], float(v), 1) for k in range(horizon) if f[:, k].any() and (not v or (inputs.events[f[:, k], k] > 0).any(axis=1).all()))
++        os.environ["X347"] = "off"
++        try:
++            return inputs.boundary_cells(r, horizon)
++        finally:
++            os.environ["X347"] = "drop"
++    follow, keys = _follow(inputs, r), _keys(inputs)
++    e, f = inputs.held_cells()
++    n = inputs.n
++    e = inputs.at_observed(np.broadcast_to(_per_unit(e, 4), (n, *e.shape[-3:])))
++    f = inputs.at_observed(np.broadcast_to(_per_unit(f, 3), (n, *f.shape[-2:])))
++    out = []
++    for k in range(min(horizon, inputs.n_times)):
++        for c in np.unique(keys[follow[:, k], k]):
++            rows = follow[:, k] & (keys[:, k] == c)
++            combos, inv = np.unique(np.column_stack([e[rows, k], f[rows, k]]), axis=0, return_inverse=True)
++            idx = np.flatnonzero(rows)
++            for u, combo in enumerate(combos):
++                terms = int(combo.sum())
++                if not terms:
++                    continue
++                m = np.zeros(n, bool); m[idx[np.ravel(inv) == u]] = True
++                full = bool(combo[-1]); em = int(combo[:-1].sum())
++                out.append(BoundaryCell(k + 1, m, 1.0 if full and not em else 0.0, terms))
++    if inputs.split is not None:
++        for (rr, k, c, j) in inputs.split:
++            if rr == r and k < horizon:
++                pass
++    return tuple(out)
++
++
++def with_follower_holds(inputs):
++    import os
++    mode = os.environ.get("X347", "off")
++    if mode == "drop":
++        gone = np.zeros((inputs.n_regimens, inputs.n_causes, inputs.n_times), bool)
++        for r in range(inputs.n_regimens):
++            f = _follow(inputs, r)
++            some = np.stack([(f & (inputs.events[:, :, j] > 0)).any(axis=0) for j in range(inputs.n_causes)])
++            gone[r] = ~np.logical_or.accumulate(some, axis=1)
++            for j in range(inputs.n_causes):
++                held = inputs.empty[:, np.any(inputs.q[r] > 0, axis=0), j].all(axis=1) if inputs.cells is None else np.zeros(inputs.n_times, bool)
++                gone[r, j] &= ~np.logical_and.accumulate(held)
++        ones = np.zeros_like(gone)
++        for r in range(inputs.n_regimens):
++            f = _follow(inputs, r)
++            allc = np.any(inputs.events > 0, axis=2)
++            full = np.array([f[:, k].any() and allc[f[:, k], k].all() for k in range(inputs.n_times)])
++            some = np.stack([(f & (inputs.events[:, :, j] > 0)).any(axis=0) for j in range(inputs.n_causes)])
++            some = np.logical_or.accumulate(some, axis=1)
++            for j in range(inputs.n_causes):
++                others = np.delete(some, j, axis=0).any(axis=0)
++                ones[r, j] = np.logical_or.accumulate(full) & ~others
++        gone = gone & ~ones
++        barred = np.zeros_like(gone)
++        if inputs.node_bounds is not None:
++            b = inputs.node_bounds
++            for r in range(inputs.n_regimens):
++                f = _follow(inputs, r).any(axis=0)
++                low = np.logical_or.accumulate((b.bounded & f)[None] & (b.lower.T > 0), axis=1)
++                high = np.logical_or.accumulate(b.bounded & f)
++                barred[r] = (gone[r] & low) | (ones[r] & high[None])
++        gone, ones = gone & ~barred, ones & ~barred
++        inputs = replace(inputs, barred=barred)
++        return replace(inputs, dropped=gone | ones, ones=ones) if (gone | ones).any() else inputs
++    if mode == "off" or inputs.weighted or inputs.node_bounds is not None:
++        return inputs
++    keys = _keys(inputs)
++    n, T, L, J = inputs.n, inputs.n_times, inputs.n_levels, inputs.n_causes
++    ue = np.zeros((n, T, L, J), bool); uf = np.zeros((n, T, L), bool)
++    slot_keys = inputs.cells if inputs.multinode else np.broadcast_to(np.arange(L)[None, None], (n, T, L))
++    for r in range(inputs.n_regimens):
++        follow = _follow(inputs, r)
++        own = inputs.q[r] > 0
++        gone = np.zeros(J, bool)
++        for k in range(T):
++            here = follow[:, k]
++            if not here.any():
++                continue
++            groups = [np.unique(keys[here, k])] if mode in ("prefix",) else [[c] for c in np.unique(keys[here, k])]
++            if mode == "prefix":
++                gone |= (inputs.events[here, k] > 0).any(axis=0)
++            for g in groups:
++                rows = here & np.isin(keys[:, k], g)
++                empty = ~(inputs.events[rows, k] > 0).any(axis=0)
++                if mode == "prefix":
++                    empty = ~gone
++                full = (inputs.events[rows, k] > 0).any(axis=1).all()
++                slot = own & np.isin(slot_keys[:, k], g)
++                ue[:, k] |= slot[:, :, None] & empty[None, None]
++                uf[:, k] |= slot & full
++    if inputs.multinode:
++        def share(a):
++            flat = a.reshape(n * T * L, -1)
++            tot = np.zeros(flat.shape)
++            ids = inputs.prefix.reshape(-1)
++            for j in range(flat.shape[1]):
++                tot[:, j] = np.bincount(ids, weights=flat[:, j], minlength=ids.size)
++            return (tot[inputs.prefix] > 0).reshape(a.shape)
++        ue, uf = share(ue), share(uf)
++    if not (ue.any() or uf.any()):
++        return inputs
++    return replace(inputs, unit_empty=ue, unit_full=uf)
++
++
+ def _held_cells(
+     at_risk: BoolArray,
+     events: FloatArray,
+@@ -3304,7 +3448,10 @@ def scores(
+         would give.
+     """
+     terms, scale = _score_terms(state, inputs, horizons)
+-    return np.asarray((terms * inputs.weights).mean(axis=-1), dtype=float), scale
++    score = np.asarray((terms * inputs.weights).mean(axis=-1), dtype=float)
++    if inputs.dropped is not None:
++        score = np.where(inputs.dropped[:, :, [t - 1 for t in horizons]], 0.0, score)
++    return score, scale
+ 
+ 
+ def influence(
+@@ -3333,12 +3480,18 @@ def influence(
+     # both read, so the state's incidence is never held whole.
+     mixtures = state.mixtures(inputs.q)
+     levels = _levels_of(mixtures, inputs.weights)[:, :, index]
++    if inputs.dropped is not None:
++        gone = inputs.dropped[:, :, index]
++        levels = np.where(gone, inputs.ones[:, :, index].astype(float), levels)
++        mixtures = np.where(gone.any(), mixtures, mixtures)
+     curves = np.empty_like(terms)
+     for r in range(inputs.n_regimens):
+         for j in range(inputs.n_causes):
+             plug = mixtures[r, j][:, index].T  # (H, n)
+             curves[r, j] = terms[r, j] + plug - levels[r, j][:, None]
+     del mixtures
++    if inputs.dropped is not None:
++        curves[gone] = 0.0
+     return levels, curves * inputs.weights
+ 
+ 
+@@ -3901,6 +4054,8 @@ def solve_per_horizon(
+         del leading
+         for m in range(1, size):
+             basis[m] = direction(state, inputs, horizons, np.eye(size)[m].reshape(shape))
++        if inputs.dropped is not None:
++            basis[inputs.dropped[:, :, horizon - 1].reshape(-1)] = 0.0
+         if step_bound is not None:
+             moved = _bounded_hazard_step(state, inputs, basis, score, step_bound, step_search)
+             if moved is None:
+@@ -3912,7 +4067,10 @@ def solve_per_horizon(
+             # back to the maximum-likelihood fluctuation with h held fixed (Moore (13)).
+             if inputs.cut is not None:
+                 raise FallbackNeeded
+-            epsilon = _newton(state, inputs, _clever_observed(state, inputs, horizon), inner_tol)
++            clever = _clever_observed(state, inputs, horizon)
++            if inputs.dropped is not None:
++                clever[inputs.dropped[:, :, horizon - 1].reshape(-1)] = 0.0
++            epsilon = _newton(state, inputs, clever, inner_tol)
+             if not np.all(np.isfinite(epsilon)):
+                 break
+             moved = state.moved(np.tensordot(epsilon, basis, axes=1), bounds)
+@@ -4908,7 +5066,7 @@ def target_regimens(
+         One :class:`~cleverly.longitudinal.sequential.RegimenFit` per
+         ``(regimen, cause, horizon)``, regimen-outer, then cause, then horizon.
+     """
+-    inputs = hazard_inputs(data, plans, cumulative, alpha=alpha, node_bounds=node_bounds)
++    inputs = with_follower_holds(hazard_inputs(data, plans, cumulative, alpha=alpha, node_bounds=node_bounds))
+     # The inputs hold the reciprocals; nothing below reads the columns (X137 part 2c).
+     cumulative.clear()
+     if trimmed is not None:
+@@ -4922,9 +5080,7 @@ def target_regimens(
+             inputs.share_copies(initial.hazards), inputs.bounds, empty, full, node_bounds
+         )
+     else:
+-        start = HazardState.from_hazards(
+-            initial.hazards, inputs.bounds, inputs.empty, inputs.full, node_bounds
+-        )
++        start = HazardState.from_hazards(initial.hazards, inputs.bounds, *inputs.held_cells(), node_bounds)
+     # Handed over in a list that ``_target`` empties, so the walk holds the only reference
+     # and the start state is released at its first accepted step.
+     handoff = [start]
+@@ -5111,6 +5267,7 @@ def target_mtp(
+         One :class:`~cleverly.longitudinal.sequential.RegimenFit` per ``(regimen, cause,
+         horizon)``, cause-outer, then horizon.
+     """
++    inputs = with_follower_holds(inputs)
+     hazards = initial.hazards if inputs.cells is None else initial.slots[plan.label]
+     empty, full = inputs.held_cells()
+     horizons = tuple(horizons)
+@@ -5216,8 +5373,9 @@ def _cell_fits(
+                     policy=plan.policy,
+                     hazard=record,
+                     hazard_clever=clever,
+-                    hazard_constant_nodes=inputs.constant_nodes(r, t),
+-                    hazard_boundary=inputs.boundary_cells(r, t),
++                    hazard_barred=bool(inputs.barred is not None and inputs.barred[r, j, t - 1]),
++                    hazard_constant_nodes=tuple(sorted({c.time for c in _follower_cells(inputs, r, t, j)})) if __import__('os').environ.get('X347')=='drop' else inputs.constant_nodes(r, t),
++                    hazard_boundary=_follower_cells(inputs, r, t, j) if __import__('os').environ.get('X347')=='drop' else inputs.boundary_cells(r, t),
+                     cumulative_numerator=numerator,
+                     node_ratio=node_ratio,
+                     at_risk_support=support,
+diff --git a/src/cleverly/longitudinal/sequential.py b/src/cleverly/longitudinal/sequential.py
+index 8c2cf23c..faeede20 100644
+--- a/src/cleverly/longitudinal/sequential.py
++++ b/src/cleverly/longitudinal/sequential.py
+@@ -1287,6 +1287,7 @@ class RegimenFit:
+     #: all hold an event.  :func:`constant_nodes` reports them.  Empty on an iterated-mean
+     #: fit.
+     hazard_constant_nodes: tuple[int, ...] = ()
++    hazard_barred: bool = False
+     #: The cells of :attr:`hazard_constant_nodes` at the levels the regimen reads, each with
+     #: its rows, for the boundary-node supplement (:func:`boundary_cells`).  Empty on an
+     #: iterated-mean fit.
