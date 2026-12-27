@@ -1,0 +1,363 @@
+diff --git a/docs/technical-reference/inference.md b/docs/technical-reference/inference.md
+index c0b3a2f99..e402274a6 100644
+--- a/docs/technical-reference/inference.md
++++ b/docs/technical-reference/inference.md
+@@ -1156,7 +1156,8 @@ For 3 columns on few effective clusters, the [study of
+ clusters](method-evidence/in-sample-design-width-clusters.md) fitted five designs that read `T12`,
+ from 40 clusters with nearly equal treatment shares to 110 clusters with 41 treated whole. The
+ intervals of both arm means, the ATE and both ratios covered between .946 and .952, and the ratios of
+-SE to SD lay between .986 and 1.002. With 21 columns on 68 clusters the ATE interval covered .886.
++SE to SD lay between .986 and 1.002. With 21 columns and a constant treatment model on 68 clusters
++the ATE interval covered .886.
+ 
+ For rare outcomes, the [study of
+ events](method-evidence/in-sample-design-width-events.md) fitted four designs at one column per 12.5
+diff --git a/docs/technical-reference/method-evidence/band-t-reference-held-out.md b/docs/technical-reference/method-evidence/band-t-reference-held-out.md
+index 9f6bf8759..6aaeb279d 100644
+--- a/docs/technical-reference/method-evidence/band-t-reference-held-out.md
++++ b/docs/technical-reference/method-evidence/band-t-reference-held-out.md
+@@ -33,7 +33,7 @@ comparator.
+ | budget | 5,600 replications, the declared count of the main study. The predicted pass probability at that count, from this study's 800-replication pilot, was 0.990 |
+ | declared reading | green: the rule holds out of sample. Red with the coverage of fits that hold no constant arm cell inside $[0.92, 0.98]$: the shortfall is the refusal rate. Red with that coverage also outside: a finding against the rule |
+ | primary scenario | `t_reference_fit`: the primary fit of the main study on this study's own seeds. $n = 1000$, 1,000 replications |
+-| Monte Carlo inference | exact 99% intervals around every coverage rate and paired gain, and 99% intervals around every primary endpoint |
++| Monte Carlo inference | exact 99% intervals around every coverage rate, percentile-bootstrap 99% intervals around every paired gain, and 99% intervals around every primary endpoint |
+ 
+ The module docstring of `tests/studies/band_t_reference_held_out.py` states the cell and the
+ declared reading. `tests/unit/test_band_t_reference_design.py` checks its seeds and its pass
+diff --git a/docs/technical-reference/method-evidence/band-t-reference-stochastic.md b/docs/technical-reference/method-evidence/band-t-reference-stochastic.md
+index fbabf403d..14e3fc96e 100644
+--- a/docs/technical-reference/method-evidence/band-t-reference-stochastic.md
++++ b/docs/technical-reference/method-evidence/band-t-reference-stochastic.md
+@@ -23,7 +23,7 @@ comparator.
+ | budget | 5,600 replications, the declared count of the main study, checked against this study's own pilot of 2,000 draws |
+ | declared reading | green: row `G08.in_sample` keeps the band for static and known stochastic plans. Red in the `t` band or in the pointwise control: the row keeps the band for static plans alone |
+ | primary scenario | the same fit at $n = 2000$, 2,800 replications on its own seeds, read one estimate at a time |
+-| Monte Carlo inference | exact 99% intervals around every coverage rate and paired gain, and 99% intervals around every primary endpoint |
++| Monte Carlo inference | exact 99% intervals around every coverage rate, percentile-bootstrap 99% intervals around every paired gain, and 99% intervals around every primary endpoint |
+ 
+ The cell, the budget, the reading and the seeds were fixed before the run.
+ `tests/unit/test_band_t_reference_stochastic_design.py` recomputes the truths, the plans of the fit
+@@ -135,7 +135,7 @@ from the committed results and checked at the precision printed.
+ | One law, one size and two stochastic plans | Another known policy takes the same label on the theory alone |
+ | In-sample fits only | A cross-fitted fit keeps the `t` band for static plans. A `t` band over a stochastic plan reads `experimental` there |
+ | Known policies only | A policy that is estimated from the data is not measured |
+-| Joint coverage only | Over-coverage of one estimate can offset under-coverage of another |
++| Joint coverage only | Each estimate covers at least as often as the band. The gate does not show how the misses divide between estimates, so the limits of one can be too narrow for its share of the misses while those of another are wider than needed |
+ | No comparator | No pinned implementation publishes a band with a per-estimate t reference |
+ 
+ ## Reproduction
+diff --git a/docs/technical-reference/method-evidence/band-t-reference.md b/docs/technical-reference/method-evidence/band-t-reference.md
+index c403d5f76..e6fd2fa7f 100644
+--- a/docs/technical-reference/method-evidence/band-t-reference.md
++++ b/docs/technical-reference/method-evidence/band-t-reference.md
+@@ -42,7 +42,7 @@ comparator.
+ | constant arm cell | a replication whose band family holds a treatment arm with a single observed outcome in a stratum counts as not covered, whatever band the fit shows |
+ | budget | 5,600 replications for each cell: the larger of the arm-pooled predictive rule on coverage alone over the eleven cells (2,400) and over the three red shapes (5,600), sized on an 800-replication pilot on a salted stream |
+ | primary scenario | `t_reference_fit`: `TMLE()` with two main-terms logistic learners, `random_state=0` and `band_reference="t"`, every other argument at its default, on the binary law of the [ordinary point-treatment study](canonical-point-treatment-tmle.md). $n = 1000$, 1,000 replications. The `t` band changes no estimate, standard error or pointwise interval |
+-| Monte Carlo inference | exact 99% intervals around every coverage rate and paired gain, and 99% intervals around every primary endpoint |
++| Monte Carlo inference | exact 99% intervals around every coverage rate, percentile-bootstrap 99% intervals around every paired gain, and 99% intervals around every primary endpoint |
+ 
+ The table gives each cell, the support rows its verdict licenses, and the gain value declared for
+ it before the run. The red group holds the three shapes whose default band is red in
+@@ -285,7 +285,7 @@ from the committed results and checked at the precision printed.
+ | --- | --- |
+ | Each cell is measured at one law and one or two sizes | A licence covers every family that the band of its support row covers, as a default-band licence does. The band of `G08.cross_fitted` covers static plans alone. A law, size or learner the study did not run is not measured |
+ | Plain fits only | No cell is clustered, weighted or repeated. A `t` band of any of those shapes reads experimental on every row |
+-| Joint coverage only | The gate reads the joint coverage of the band. Over-coverage of a sparse coordinate can offset under-coverage elsewhere, and per-coordinate tails are recorded, not gated |
++| Joint coverage only | The gate reads the joint coverage of the band. Each coordinate covers at least as often as the band, but the gate does not show how the misses divide between coordinates. Per-coordinate tails are recorded, not gated |
+ | The paired gains are reported, not gated | The study does not show as a gate that the `t` reference widens the band where the default band is red. The deterministic widening check and the reported gains are that evidence |
+ | The default band has its own evidence | The registered default-band cells for `categorical_ltmle` and `cde_z0` remain red. The `strata` cell of the [stratified point-treatment study](stratified-point-treatment-tmle.md) passes after regeneration and licenses the default band of `T13` |
+ | No comparator | No pinned implementation publishes a band with a per-estimate t reference |
+diff --git a/docs/technical-reference/method-evidence/in-sample-design-width-clusters.md b/docs/technical-reference/method-evidence/in-sample-design-width-clusters.md
+index b77e9e3d4..885d0ebfe 100644
+--- a/docs/technical-reference/method-evidence/in-sample-design-width-clusters.md
++++ b/docs/technical-reference/method-evidence/in-sample-design-width-clusters.md
+@@ -29,7 +29,7 @@ against an exact truth. A zero-row equivalence artifact records the absence of a
+ | designs on the edge | `j40`, `j50` and `j68`: 40, 50 and 68 clusters, treated by row at a share that varies more in each. `j80` and `j110`: 80 and 110 clusters, 40 and 41 of them treated whole. R = 28,000 each |
+ | conditioning | a draw of `j40`, `j50` or `j68` repeats its treatment until the shares differ by the package's test and at least 40 effective clusters remain, the fits that `T12` labels. The rule reads the treatment and the clusters and never the outcome |
+ | gated intervals | the ATE, both arm means and the logarithms of the risk ratio and the odds ratio |
+-| control past the width | `j68_wide`: the clusters of `j68` with 20 covariates, 21 columns, R = 8,000. Its SE ratio must end below 0.95 |
++| control past the width | `j68_wide`: the clusters of `j68` with 20 covariates, 21 columns, R = 8,000. Its treatment model is the constant observed share, and its draws are not conditioned. Its SE ratio must end below 0.95 |
+ | truth | exact |
+ | declared reading | `T12` keeps 3 columns on the fewest clusters at which that design and every larger one passed. It keeps no such pair when `j110` or `j68_wide` is red |
+ | primary budget | 2,800 replications of `j50` on their own stream |
+@@ -111,9 +111,15 @@ sampling SD lies between 0.9868 and 1.0014 over the 25 intervals, and they cover
+ ratio of the ATE does not fall with the number of clusters: it is 0.9910 on `j40` and 0.9916 on
+ `j110`.
+ 
+-With 21 columns on 68 clusters the ratio falls to 0.7867 and the interval covers 0.8859, so the
+-study can see a regression that is too wide. All five intervals read `supported` on at least 99.83%
+-of the draws on the edge. The other draws fail another rule of the label, the one on sparse arms.
++With 21 columns and a constant treatment model on 68 clusters the ratio falls to 0.7867 and the
++interval covers 0.8859, so the study can see an interval that is too narrow. The width is not the only
++cause of that size. In exploratory simulations on the same clusters, the ratio was 0.98 to 0.99 with 3
++columns and the constant treatment model, and 0.93 with 21 columns and the logistic treatment model
++that the designs on the edge fit. A ratio of 0.93 is too low for the calibration rule, but it is at the
++edge of what the rule of the control can detect.
++
++All five intervals read `supported` on at least 99.83% of the draws on the edge. The other draws fail
++another rule of the label, the one on sparse arms.
+ 
+ ## Measured values
+ 
+@@ -174,8 +180,9 @@ from the committed results and checked at the precision printed.
+ | --- | --- |
+ | Equal clusters of 20 or 200 rows | Unequal clusters are not measured past the general limit, and row `T12` still covers them there. Cluster weights are not measured either |
+ | Common outcomes | The mean risks are 0.4 and 0.5. Rarer outcomes on this few clusters are not measured. In an exploratory simulation with mean risks of 1/15 and 1/10, the interval of the arm-0 mean covered less than 0.95 with these covariates and without them, so the width did not look like the main cause |
++| Cluster risks with no rare kind | The cluster risks are uniform, so every draw holds clusters from the whole range. A rare kind of cluster is a separate problem that the width does not cause ([a population of clusters](../inference.md#a-population-of-clusters)). In an exploratory simulation on the clusters and treatment of `j40`, 4% of the clusters had an untreated risk of 1 and the others 0.375, with the same mean of 0.4. The interval of the arm-0 mean covered 0.827 and that of the ATE 0.890, and with one covariate instead of two they covered 0.822 and 0.875. Every interval read `supported` |
+ | Covariates with no effect | The two covariates are noise for the treatment and the outcome, so both regressions are correct. A wrong outcome regression at this width is not measured |
+-| One regression class | Unpenalized logistic regressions |
++| One regression class | Unpenalized logistic regressions, for the outcome and the treatment. A constant treatment model hides less of the loss from the width, and `T12` covers it too. With it, the SE ratio of the ATE lay between 0.97 and 1.00 on `j40`, `j50`, `j80` and `j110` in exploratory simulations |
+ | No comparator | No pinned implementation reports this interval with these nuisances |
+ 
+ ## Reproduction
+diff --git a/docs/technical-reference/method-evidence/validation-grid.md b/docs/technical-reference/method-evidence/validation-grid.md
+index b124f80d6..0de2368fc 100644
+--- a/docs/technical-reference/method-evidence/validation-grid.md
++++ b/docs/technical-reference/method-evidence/validation-grid.md
+@@ -50,7 +50,7 @@ to a registered study.
+ | Point-treatment TMLE | The case-control TMLE with a known prevalence | none claimed. No package fits this estimator with this variance, so a zero-row equivalence artifact records the absence | the arm means, ATE and log risk ratio of point `TMLE` with `CaseControl` sampling at a declared prevalence, on independent case and control samples at one and three controls per case (stratified variance) and on matched sets of two controls per case (set variance); `cleverly` pointwise 95% Wald intervals | [12/12 implementation-estimand tests against known truth pass using 99% confidence bounds](case-control-known-prevalence.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](case-control-known-prevalence.md) | [49/52 cells pass: interval calibration of every target and design with shrunken-SE and noise controls, inflated-SE controls for the i.i.d.-row variance, and design-bias controls for the unweighted fit and for matched sets weighted as unmatched; 3 design-I calibration cells (`ey0` at one and three controls per case, `rr` at one) are over-wide under `X315-calibrated-variance`, with SE ratios of 1.044 to 1.065 and upper ends of 1.076 to 1.098 against 1.07; 8 cells report](case-control-known-prevalence.md#theory-properties) | 1,200 replications x 2,000 cases per design on one population, calibration at 3,600; worst standardized bias 0.0996, lowest coverage 0.9367 | [seven declared limits; no comparator, slightly wide design-I intervals, a prevalence declared exactly, one population at one size, a matched fit covered only at 2,000 matched sets or more, correct models, and in-sample fits only](case-control-known-prevalence.md#limitations). |
+ | Point-treatment TMLE | the events of in-sample outcome regressions | none claimed. The study asks how many columns a rare outcome can support before the package's own interval is too narrow, so a zero-row equivalence artifact records the absence | the ATE of in-sample point TMLE whose correctly specified logistic outcome regression holds one column per 12.5 effective events, over all rows, within each treatment group and with sampling weights; the arm means beside it; `cleverly` pointwise 95% Wald intervals | [3/3 implementation-estimand tests against known truth pass using 99% confidence bounds](in-sample-design-width-events.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](in-sample-design-width-events.md) | [16/16 cells pass: interval calibration of four designs at the limit, with two designs past it whose intervals must be too narrow; the label at the limit and past it; the arm means reported but not gated](in-sample-design-width-events.md#theory-properties) | 2,800 replications x n=4,000 on one law (property cells at 20,000); worst standardized bias 0.0226, lowest coverage 0.9471 | [seven declared limits; the ATE only, randomized treatment, correct unpenalized logistic regressions, a band that does not bound the loss at two percent, uncertain outcomes in a few rows, at most 8,000 rows, and no comparator](in-sample-design-width-events.md#limitations) |
+ | Point-treatment TMLE | the width of in-sample outcome regressions | none claimed. The study asks how wide an outcome regression may be before the package's own interval is too narrow, so a zero-row equivalence artifact records the absence | the ATE of in-sample point TMLE whose correctly specified least-squares, ridge or logistic outcome regression holds one column per 50 effective rows or clusters, .20 columns per cluster where treatment shares do not differ, or 3 columns on 40 and 80 clusters treated whole; the arm means beside it; `cleverly` pointwise 95% Wald intervals | [3/3 implementation-estimand tests against known truth pass using 99% confidence bounds](in-sample-design-width.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](in-sample-design-width.md) | [73/73 cells pass: interval calibration of 22 designs inside or at a limit, with six designs past it whose intervals must be too narrow and a rule scored on its own rows that must be biased; the label at the limits and past them; the arm means and two ridge penalties reported but not gated](in-sample-design-width.md#theory-properties) | 2,800 replications x n=1,000 on one law (property cells at 20,000 or 8,000); worst standardized bias 0.0316, lowest coverage 0.9525 | [eight declared limits; the ATE only, equal clusters of 20 rows, one design on few effective clusters, the .20 cap at 100 clusters only, weights that do not test the Kish size, at most 8,000 rows, correct outcome regressions, and no comparator](in-sample-design-width.md#limitations) |
+-| Point-treatment TMLE | the width of in-sample outcome regressions on few effective clusters | none claimed. The study asks whether the package's own interval keeps its calibration with 3 outcome-regression columns on few effective clusters, so a zero-row equivalence artifact records the absence | the arm means, ATE, RR and OR of in-sample clustered point TMLE with a 3-column logistic outcome regression and a logistic propensity, on five designs of 40 to 110 equal clusters treated by row at shares that differ by cluster or treated whole; `cleverly` pointwise 95% Wald intervals on the normal reference, with RR and OR on the log scale | [5/5 implementation-estimand tests against known truth pass using 99% confidence bounds](in-sample-design-width-clusters.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](in-sample-design-width-clusters.md) | [31/31 cells pass: interval calibration of five targets on five designs, with a shrunken-SE control on each design and one design of 21 columns whose interval must be too narrow; the share of draws that read `supported` is reported but not gated](in-sample-design-width-clusters.md#theory-properties) | 2,800 replications x n=1,000 on one law (property cells at 28,000 or 8,000); worst standardized bias 0.0111, lowest coverage 0.9446 | [five declared limits; equal clusters of 20 or 200 rows, common outcomes, covariates with no effect, unpenalized logistic regressions, and no comparator](in-sample-design-width-clusters.md#limitations) |
++| Point-treatment TMLE | the width of in-sample outcome regressions on few effective clusters | none claimed. The study asks whether the package's own interval keeps its calibration with 3 outcome-regression columns on few effective clusters, so a zero-row equivalence artifact records the absence | the arm means, ATE, RR and OR of in-sample clustered point TMLE with a 3-column logistic outcome regression and a logistic propensity, on five designs of 40 to 110 equal clusters treated by row at shares that differ by cluster or treated whole; `cleverly` pointwise 95% Wald intervals on the normal reference, with RR and OR on the log scale | [5/5 implementation-estimand tests against known truth pass using 99% confidence bounds](in-sample-design-width-clusters.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](in-sample-design-width-clusters.md) | [31/31 cells pass: interval calibration of five targets on five designs, with a shrunken-SE control on each design and one design of 21 columns whose interval must be too narrow; the share of draws that read `supported` is reported but not gated](in-sample-design-width-clusters.md#theory-properties) | 2,800 replications x n=1,000 on one law (property cells at 28,000 or 8,000); worst standardized bias 0.0111, lowest coverage 0.9446 | [six declared limits; equal clusters of 20 or 200 rows, common outcomes, no rare kind of cluster, covariates with no effect, unpenalized logistic regressions, and no comparator](in-sample-design-width-clusters.md#limitations) |
+ | Point-treatment TMLE | TMLE on a declared known treatment mechanism | R `tmle` 2.1.1 on a digest-pinned R 4.5.2 image, with `g1W` set to the declared mechanism and this package's initial outcome regression as `Q` | arm means, ATE, RR and OR at a correct and a wrong outcome regression, and the ATT and ATC at the correct one, on a mechanism declared by `treatment_probabilities=`; pointwise 95% Wald intervals, with RR and OR on the log scale | [24/24 implementation-estimand tests against known truth pass using 99% confidence bounds](known-treatment-mechanism.md#accuracy-against-known-truth) | comparator-backed: [12/12 paired similarity and non-inferiority tests pass using 99% confidence bounds](known-treatment-mechanism.md#agreement-with-the-canonical-implementation) | [21/21 cells pass: accuracy of the ATE, ATT, ATC, CV-TMLE, incremental and three-arm fits at a wrong outcome regression with an estimated-mechanism control, percentile-bootstrap coverage, interval calibration with its controls, and the root-n rate; the variance direction is reported](known-treatment-mechanism.md#theory-properties) | 1,000 replications x n=2,000 on one law; worst standardized bias 0.0955, lowest coverage 0.9330 | [five declared limits include percentile coverage for the ATE alone, parametric outcome regressions, the ATT and ATC paired at the correct outcome regression only, one binary and one three-arm law, and a reported variance direction](known-treatment-mechanism.md#limitations) |
+ | Cross-fitting and CV-TMLE | Fold-evaluated CV-TMLE with baseline strata | none claimed. No pinned comparator reports a fold-averaged stratified estimate, so a zero-row equivalence artifact records the absence | `ate`, `ey[0]` and `ey[1]` in each of three baseline strata of shares 0.2, 0.35 and 0.45 and marginally, under `cv_evaluation=True` with `strata=`; five folds, a pooled update, each stratum estimate the $1/V$ average of its fold plug-ins with a fold-local stratum share, the marginal the share mixture, and pointwise 95% Wald intervals, on a bounded and a binary outcome, rows only and with a known weight | [48/48 implementation-estimand tests against known truth pass using 99% confidence bounds](fold-evaluated-strata.md#accuracy-against-known-truth) | [0/0 external comparisons; the row rests on the other two columns](fold-evaluated-strata.md) | [202/202 cells pass: interval calibration of 48 parameters with shrunken-SE and noise controls, an unnormalised-curve control on each of 36 stratum parameters that fails by construction, a share-dropped control on 4 marginal parameters of the bounded outcome, and targeting necessity with a stratum-blind outcome learner; 12 sparse-event diagnostic cells state no verdict](fold-evaluated-strata.md#theory-properties) | 2,000 replications x n=1,000 on four settings; worst standardized bias 0.0612, lowest coverage 0.9440 | [twelve declared limits; no comparator, one size with five folds and a smallest stratum share of 0.2, the arm means and the ATE only, pointwise intervals, `repeats=1`, rows with complete data and pooled targeting, correctly specified parametric learners, one known weight, a share term tested on the bounded outcome only, sparse events on a binary outcome, a normalisation control that resolves a gross error only, and a stratum-blind targeting control](fold-evaluated-strata.md#limitations) |
+ | Cross-fitting and CV-TMLE | fold-evaluated point-treatment CV-TMLE | none claimed. No maintained package pairs a pooled targeting update with fold plug-in evaluation, so a zero-row equivalence artifact records the absence | arm means, ATE, ATT, and ATC; ten-fold nuisance fitting, a pooled update, equal-fold plug-in evaluation, cross-validated variance, and pointwise 95% Wald intervals | [10/10 implementation-estimand tests against known truth pass using 99% confidence bounds](fold-evaluated-point-treatment-cv-tmle.md) | [0/0 external comparisons; the row rests on the other two columns](fold-evaluated-point-treatment-cv-tmle.md) | [14/14 cells pass on bounded laws: double robustness and its control, bias, coverage, and SE checks at three sizes, two root-n rates, interval calibration, null and power controls, and flexible-learner cross-fit versus in-sample controls](fold-evaluated-point-treatment-cv-tmle.md) | 1,600 replications x n=1,000 on two laws; worst standardized bias 0.0393, lowest coverage 0.9475 | [four declared limits; bounded to one unstratified ten-fold split and a known continuous outcome support, and this is not parity evidence for stacked R CV-TMLE](fold-evaluated-point-treatment-cv-tmle.md) |
+diff --git a/tests/studies/_design_width_clusters_law.py b/tests/studies/_design_width_clusters_law.py
+index 456d70308..405a49db1 100644
+--- a/tests/studies/_design_width_clusters_law.py
++++ b/tests/studies/_design_width_clusters_law.py
+@@ -100,9 +100,10 @@ EDGE: Mapping[str, ClusterDesign] = {
+     "j110": ClusterDesign("whole", 110, 20, ("fixed", 41)),
+ }
+ #: The clusters of ``j68`` with 21 columns.  It also differs in the constant propensity and in
+-#: drawing once.  Neither is the cause of its low SE ratio: with 3 columns and the constant
+-#: propensity the same clusters read .96 without redraws and .98 with them, in 1,500 and 4,500
+-#: draws of the design review.
++#: drawing once.  Its low SE ratio needs both the width and the constant propensity.  On the same
++#: clusters, 3 columns with the constant propensity read .98 and .99 (3,000 and 6,000 draws,
++#: after the run), and 21 columns with the logistic propensity read .93, with redraws (8,000 draws)
++#: and without (5,000).
+ WIDE: Mapping[str, ClusterDesign] = {
+     "j68_wide": ClusterDesign(
+         "by_row", 68, 20, ("beta", 0.25, 0.25), covariates=20, mechanism="prior"
+diff --git a/tests/unit/test_support_same_numbers.py b/tests/unit/test_support_same_numbers.py
+index 1d71e8f8d..da59405b8 100644
+--- a/tests/unit/test_support_same_numbers.py
++++ b/tests/unit/test_support_same_numbers.py
+@@ -3,18 +3,20 @@
+ A study's label belongs to a number. When a fit reports the same estimate, standard error and
+ limits, bit for bit, whether or not other targets are requested, the study of the smaller request
+ measured the number of the larger one. ``SAME_NUMBERS`` in ``test_support_scope_sources.py`` names
+-the rows that rest on this rule and the test here that shows it. Each test has a control: a change
+-that must move the numbers, so that an equality of constants cannot pass.
++the rows that rest on this rule and the test here that shows it. :func:`shows` binds each test to
++its row and to the families that its larger fit adds, and the test checks both on its own fits. Each
++test has a control: a change that must move the numbers, so that an equality of constants cannot
++pass.
+ """
+ 
+ from __future__ import annotations
+ 
+-from collections.abc import Iterable
++from collections.abc import Callable, Iterable
+ from typing import Any
+ 
+ import pytest
+ 
+-from cleverly._support import registered_rows
++from cleverly._support import _ARM_FAMILIES, registered_rows
+ from tests.studies import canonical_ctmle_oat_per_arm_parametric as c11
+ from tests.studies import known_mechanism_law
+ from tests.studies.canonical_known_mechanism import fit_cleverly
+@@ -27,6 +29,26 @@ POPULATION = ("ey_obs", "par", "paf")
+ ARM_TARGETS = ("ate", "ey1", "ey0", "rr", "or", "att", "atc")
+ 
+ 
++#: The row, and the families that the larger fit adds, by the name of the test that shows the rule.
++SHOWN: dict[str, tuple[str, frozenset[str]]] = {}
++
++
++def shows(row: str, *extra: str) -> Callable[[Callable[..., None]], Callable[..., None]]:
++    """Record in :data:`SHOWN` that a test compares a fit of ``row`` with one that adds ``extra``."""
++
++    def register(test: Callable[..., None]) -> Callable[..., None]:
++        SHOWN[test.__name__] = (row, frozenset(extra))
++        return test
++
++    return register
++
++
++def added(larger: Any, small: Any) -> frozenset[str]:
++    """The families that only the larger fit reports."""
++    families = [{_ARM_FAMILIES[name] for name in fit.estimates} for fit in (larger, small)]
++    return frozenset(families[0] - families[1])
++
++
+ def numbers(result: Any, names: Iterable[str]) -> dict[str, tuple[float, ...]]:
+     """The estimate, the standard error and both limits of each target."""
+     return {
+@@ -35,6 +57,7 @@ def numbers(result: Any, names: Iterable[str]) -> dict[str, tuple[float, ...]]:
+     }
+ 
+ 
++@shows("C11.binary", "P4")
+ @pytest.mark.parametrize(("n", "seed"), [(500, 0), (1_500, 1), (1_500, 2)])
+ def test_the_c11_ratios_do_not_read_the_population_targets(n: int, seed: int) -> None:
+     """``C11.binary``: each arm mean solves its own equation, and ``ey_obs`` adds another one."""
+@@ -45,6 +68,7 @@ def test_the_c11_ratios_do_not_read_the_population_targets(n: int, seed: int) ->
+     )
+     assert set(small.estimates) == set(c11.BINARY_ESTIMANDS)
+     assert set(larger.estimates) == {*c11.BINARY_ESTIMANDS, *POPULATION}
++    assert added(larger, small) == {"P4"}
+     assert numbers(larger, c11.BINARY_ESTIMANDS) == numbers(small, c11.BINARY_ESTIMANDS)
+     for name in ("rr", "or"):
+         assert (larger[name].support.label, larger[name].support.row) == ("supported", "C11.binary")
+@@ -62,28 +86,29 @@ def percentile(result: Any) -> tuple[float, ...]:
+     return (*wald, *result["ate"].bootstrap.ci)
+ 
+ 
++@shows("T31", "P2", "P3")
+ def test_the_t31_percentile_interval_does_not_read_the_other_targets() -> None:
+-    """``T31``: a refit draws the same rows, and each arm mean has its own fluctuation."""
+-    frame = known_mechanism_law.sample(1_000, 3)
++    """``T31``: a refit draws the same rows, and each arm mean has its own fluctuation.
++
++    Both fits run the refits that the study ran, so the ATE reads its supported label in both.
++    """
++    frame = known_mechanism_law.sample(3_000, 3)
+ 
+     def fit(estimands: tuple[str, ...], random_state: int = 5) -> Any:
+-        return fit_cleverly(frame, estimands=estimands, n_bootstrap=20, random_state=random_state)
++        return fit_cleverly(frame, estimands=estimands, n_bootstrap=200, random_state=random_state)
+ 
+     assert ROWS["T31"].key.family == {"P1", "P2", "P3"}
+     small, larger = fit(("ate",)), fit(ARM_TARGETS)
+     assert set(small.estimates) == {"ate"}
+     assert set(larger.estimates) == set(ARM_TARGETS)
++    assert added(larger, small) == {"P2", "P3"}
+     assert percentile(larger) == percentile(small)
++    # The ATE alone has a supported percentile interval, whatever else the fit reports.
++    assert small["ate"].bootstrap.support.label == "supported"
++    labels = {name: larger[name].bootstrap.support.label for name in ARM_TARGETS}
++    assert labels == {name: "supported" if name == "ate" else "experimental" for name in labels}
++    assert larger["ate"].support.row == "T31"
+     # Control: another bootstrap seed keeps the Wald numbers and moves the percentile limits.
+     other = fit(("ate",), random_state=6)
+     assert numbers(other, ("ate",)) == numbers(small, ("ate",))
+     assert percentile(other) != percentile(small)
+-
+-
+-def test_the_ate_alone_has_a_supported_t31_percentile_interval() -> None:
+-    """At the refits that the study ran, and for a fit that reports every target of the row."""
+-    frame = known_mechanism_law.sample(3_000, 3)
+-    result = fit_cleverly(frame, estimands=ARM_TARGETS, n_bootstrap=200, random_state=5)
+-    labels = {name: result[name].bootstrap.support.label for name in ARM_TARGETS}
+-    assert labels == {name: "supported" if name == "ate" else "experimental" for name in labels}
+-    assert result["ate"].support.row == "T31"
+diff --git a/tests/unit/test_support_scope_sources.py b/tests/unit/test_support_scope_sources.py
+index 4877dda1b..ee778c70d 100644
+--- a/tests/unit/test_support_scope_sources.py
++++ b/tests/unit/test_support_scope_sources.py
+@@ -769,6 +769,24 @@ def sdr_tuner(table: Mapping[str, frozenset[tuple[str, str]]]) -> Differences:
+ # ------------------------------------------------------------------- designs, grids and row fields
+ 
+ 
++def _kept_edge_designs() -> tuple[str, ...]:
++    """The designs of ``in-sample-design-width-clusters`` that its declared reading keeps.
++
++    A design counts when all of its targets and its shrunken control pass, and so do those of every
++    larger design. No design counts when the wide control is red.
++    """
++    from tests.studies import _design_width_clusters_law as law
++    from tests.studies import canonical_in_sample_design_width_clusters as study
++    from tests.studies import in_sample_design_width_clusters_properties as properties
++
++    rows = artifact("in-sample-design-width-clusters", "properties.csv")
++    summary = pd.DataFrame(rows).assign(passed=[row["passed"] == "True" for row in rows])
++    fewest = study.studied_clusters(properties.design_verdicts(summary))
++    if fewest is None:
++        return ()
++    return tuple(name for name, design in law.EDGE.items() if design.clusters >= fewest)
++
++
+ @functools.cache
+ def _clustered_designs() -> Mapping[str, frozenset[StudiedDesign]]:
+     """The designs past a width limit that a passing clustered cell ran, without dominated ones.
+@@ -781,9 +799,15 @@ def _clustered_designs() -> Mapping[str, frozenset[StudiedDesign]]:
+         if design.law in ("whole", "by_row", "site")
+     )
+     ran: dict[str, set[StudiedDesign]] = defaultdict(set)
++    # Every gated cell of a design of the study of clusters must pass, so one cell is not enough.
++    edge = "|".join(_kept_edge_designs())
+     for slug, pattern in (
+         ("in-sample-design-width", rf"^interval_calibration/({names})__"),
+-        ("in-sample-design-width-clusters", r"^interval_calibration/"),
++        *(
++            [("in-sample-design-width-clusters", rf"^interval_calibration/({edge})__")]
++            if edge
++            else []
++        ),
+         ("clustered-few-cluster-tmle", r"^few_cluster_reference/tmle_in_sample__"),
+         ("clustered-in-sample-tmle", r"^few_cluster_reference/tmle_in_sample-ate__"),
+     ):
+@@ -1178,9 +1202,12 @@ def test_each_scope_of_the_same_numbers_names_its_test() -> None:
+ 
+     assert "band_families" not in SAME_NUMBERS
+     assert SAME_NUMBERS.keys() <= {check.__name__ for check in CHECKS}
+-    for entries in SAME_NUMBERS.values():
+-        for _, test in entries.values():
+-            assert callable(getattr(module, test))
++    named = {
++        test: (row, extra)
++        for entries in SAME_NUMBERS.values()
++        for row, (extra, test) in entries.items()
++    }
++    assert named == module.SHOWN
+ 
+ 
+ def test_an_entry_of_the_same_numbers_must_explain_its_difference() -> None:
+@@ -1223,6 +1250,41 @@ def test_a_lost_kind_is_found(monkeypatch: pytest.MonkeyPatch) -> None:
+     assert measured
+ 
+ 
++@pytest.mark.parametrize(
++    ("cell", "kept"),
++    [
++        ("j40__rr__correctly_specified", ("j50", "j68", "j80", "j110")),
++        ("j40__ate__shrunken_se_control", ("j50", "j68", "j80", "j110")),
++        ("j68__ey0__correctly_specified", ("j80", "j110")),
++        ("j68_wide", ()),
++    ],
++)
++def test_one_red_cell_removes_its_clustered_design(
++    monkeypatch: pytest.MonkeyPatch, cell: str, kept: tuple[str, ...]
++) -> None:
++    """The audit reads the pair of ``T12`` as the study declared it, and not from one cell."""
++    slug = "in-sample-design-width-clusters"
++    rows = tuple(
++        {**row, "passed": "False"} if row["cell"] == cell else row
++        for row in artifact(slug, "properties.csv")
++    )
++    assert sum(row["passed"] == "False" for row in rows) == 1
++    real = artifact
++    monkeypatch.setattr(
++        sys.modules[__name__],
++        "artifact",
++        lambda study, name: (
++            rows if (study, name) == (slug, "properties.csv") else real(study, name)
++        ),
++    )
++    assert _kept_edge_designs() == kept
++    _clustered_designs.cache_clear()
++    try:
++        assert "T12" in point_designs(_DESIGNS)
++    finally:
++        _clustered_designs.cache_clear()
++
++
+ def test_every_check_has_a_mutation_in_each_direction() -> None:
+     # A cell that no table names is the only thing that the check of unlisted bands can find.
+     assert {check for check, _, _ in WIDER} == CHECKS.keys() - {unlisted_bands}
