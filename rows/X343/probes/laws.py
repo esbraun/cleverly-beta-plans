@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from sim import *
-import time
+import time, sim
 def ols(X,m,w): return np.linalg.solve((X*w[:,None]).T@X,(X*w[:,None]).T@m)
 def law(name,seed):
     r=np.random.default_rng(seed); n=600; k=12; link='identity'; q=(0,2); nf=1
@@ -48,6 +48,31 @@ def law(name,seed):
         q=(1,5); y=r.integers(1,6,n)*1.; y[:k]=np.where(r.binomial(1,.9,k)==1,4,r.integers(1,6,k))
         f=dict(V=v,X=x,A=a,A2=a2,Y=y); mods=('V','X')
         cols=lambda s,m:[np.ones(n),np.full(n,s),m['V']]; terms=('1','d','v'); C=np.eye(3)[[1,2]]; T=[0,.9*4+.1*3-3]
+    elif base.startswith('conf'):
+        _,bb,rk,nn=base.split('_'); bb=float(bb); rk=float(rk); n=int(nn); q=None; ex=lambda z:1/(1+np.exp(-z))
+        x=r.normal(size=n); L_=.5*x+r.normal(size=n); a=r.binomial(1,ex(bb*x))*1.; a2=r.binomial(1,ex(bb*L_+bb*(a-.5)))*1.; v=r.binomial(1,.5,n)*1.
+        y=r.binomial(1,np.minimum(rk*np.exp(.5*L_),1))*1.
+        f=dict(V=v,X=x,L=L_,A=a,A2=a2,Y=y); mods=('V','X'); C=np.eye(3)[[1,2]]; T=[0,0]
+        cols=lambda s,m:[np.ones(n),np.full(n,s),m['V']]; terms=('1','d','v')
+    elif base=='dint':
+        q=None; v=r.uniform(0,.02,n); v[:k]=r.uniform(.9,1,k)
+        f=dict(V=v,X=x,A=a,A2=a2,Y=r.binomial(1,.35-.25*v)*1.); mods=('V','X')
+        cols=lambda s,m:[np.ones(n),np.full(n,s),m['V'],s*m['V']]; terms=('1','d','v','dv'); C=np.eye(4)[[2,3]]; T=[-.25,0]
+    elif base.startswith('big'):
+        q=None; pl=.3-.25*0; v=r.uniform(0,.02,n); v[:k]=r.uniform(.9,1,k)
+        f=dict(V=v,X=x,A=a,A2=a2,Y=r.binomial(1,.3-.27*v)*1.); mods=('V','X')
+        cols=lambda s,m:[np.ones(n),np.full(n,s),m['V']]; terms=('1','d','v'); C=np.eye(3)[[1,2]]; T=[0,-.27]
+    elif base=='slope':
+        q=None; n=1000; x=r.normal(size=n); a=r.binomial(1,.5,n)*1.; a2=r.binomial(1,.5,n)*1.
+        f=dict(X=x,A=a,A2=a2,Y=r.binomial(1,.02,n)*1.); mods=('X',)
+        cols=lambda s,m:[np.ones(n),np.full(n,s),m['X']]; terms=('1','d','x'); C=np.eye(3)[[1,2]]; T=[0,0]
+    elif base.startswith('heavy'):
+        # lognormal modifier; normal outcome (heavyn) or a yes/no one with risk .3 (heavyb), .05 (heavyr)
+        q=None; x=np.exp(r.normal(size=n)*(1.5 if base.endswith('2') else 1.)); kd=base[5]
+        y=.5+.1*r.normal(size=n) if kd=='n' else r.binomial(1,.3 if kd=='b' else .05,n)*1.
+        if kd=='n': q=(0,1); y=y.clip(0,1)
+        f=dict(X=x,A=a,A2=a2,Y=y); mods=('X',)
+        cols=lambda s,m:[np.ones(n),np.full(n,s),m['X']]; terms=('1','d','x'); C=np.eye(3)[[1,2]]; T=[0,0]
     elif base=='logmid':
         link='log'; q=(0,4); y=r.poisson(1,n).clip(0,4)*1.; 
         y[:k]=np.where(r.binomial(1,.9,k)==1,2,0.)
@@ -85,6 +110,9 @@ def law(name,seed):
         f=dict(V=v,X=x,A=a,A2=a2,Y=r.binomial(1,np.where(v==1,.1,.5))*1.); mods=('V','X'); q=None
         cols=lambda s,m:[np.ones(n),np.full(n,s),m['V']]; terms=('1','d','v'); C=np.eye(3)[[1,2]]; T=[0,-.4]
     f=pd.DataFrame(f)
+    import sim; sim.CL=None
+    if name.endswith('-wt'): f['WT']=np.exp(.5*r.normal(size=n))
+    if name.endswith('-cl'): f['ID']=np.arange(n)//2; sim.CL=np.arange(n)//2
     kw={}
     if base=='bin': kw['learner']=lambda: LogisticRegression(C=1e6)
     try: 
@@ -93,24 +121,28 @@ def law(name,seed):
             kw['learner']=LinearRegression
         import sim; sim.SC=(q[1]-q[0]) if q else 1.
         res=fit(f,cols,terms,link,mods,q,nf,**kw)
-        return [dict(law=name,coef=i,seed=seed,**o) for i,o in enumerate(summ(res,C,T))]
+        if 'V' in f and 'A2' in f:
+            z=f[(f.V>.5)&(f.A==f.A2)]; q_=z.V.quantile(.25); hi_=z[z.V>=q_]
+            C1=dict(const=np.ptp(z.Y)==0,top=np.ptp(hi_.Y)==0)
+        else: C1={}
+        return [dict(law=name,coef=i,seed=seed,**C1,**o) for i,o in enumerate(summ(res,C,T))]
     except Exception as e: return [dict(law=name,coef=-1,seed=seed,err=type(e).__name__+str(e)[:150])]
 ALL=len(sys.argv)>4
 def show(t):
-    g=t.groupby(['law','coef'])
-    def f(d):
-        sh=d if ALL else d[d.shown.astype(bool)]; A=sh.A.astype(bool); 
-        q=lambda m: f"{int(m.sum())}:{sh['cov'][m].mean():.3f}" if m.any() else '0'
-        e=sh.e<.5; s10=sh.s>.1; s01=sh.s>.01
-        ok=~(A|e)
-        return pd.Series(dict(n=len(d),shown=q(sh.e>-1),A=q(A),notA=q(~A),s10=q(s10),A_s_lt10=q(A&~s10),e=q(e),e_notA=q(e&~A),A_not_e=q(A&~e),kept_Ae=q(ok),kept_s10e=q(~(s10|e)),NEW=q(~((sh.s2>.1)|(sh.e2<.5))),newW=q((sh.s2>.1)|(sh.e2<.5)),flip=int((((sh.s2>.1)|(sh.e2<.5))!=(s10|e)).sum()),sesd=round(sh.se[~A].median()/d.est.std(),2)))
-    pd.set_option('display.width',250); pd.set_option('display.max_columns',30)
-    print(g.apply(f,include_groups=False).to_string())
+    rows=[]
+    for (l,c),d in t.groupby(['law','coef']):
+        sh=d[d.shown.astype(bool)]; cv=sh['cov'].astype(float)
+        q=lambda m: f"{int(m.sum())}:{cv[m].mean():.3f}" if m.any() else '0'
+        r=dict(law=l,coef=c,n=len(d),shown=q(sh.se>-1),rev1W=q((sh.s2>.1)|(sh.e2<.5)))
+        for k in sim.CUTS: r['W%g'%k]=q(sh['c%g'%k]>.1)
+        for k in sim.CUTS[1:4]: r['K%g'%k]=q(~(sh['c%g'%k]>.1))
+        rows.append(r)
+    pd.set_option('display.width',260); pd.set_option('display.max_columns',30); print(pd.DataFrame(rows).to_string(index=False))
 if __name__=='__main__':
     names=sys.argv[2].split(','); N=int(sys.argv[1])
     t0=time.time()
     out=Parallel(4)(delayed(law)(nm,s) for nm in names for s in range(N))
-    t=pd.DataFrame(sum(out,[])); t.to_pickle('./%s.pkl'%sys.argv[3])
+    t=pd.DataFrame(sum(out,[])); t.to_pickle('%s.pkl'%sys.argv[3])
     if 'err' in t: print(t.err.value_counts().head())
     t=t[t.coef>=0]
     print('time',time.time()-t0)
