@@ -1,6 +1,6 @@
 # X347 plan: report a regimen whose followers have no event at its limit, and withhold its interval
 
-Rev 2, 2026-12-27. Reviews: [1](plan-review.md)
+Rev 3, 2026-12-27. Reviews: [1](plan-review.md), [2](plan-review-2.md)
 
 Code is cited at cleverly-tmle `e59fdeb8` (the X337 branch), because this row is built on X337. `hazard`, `sequential` and `estimator` are the modules of `src/cleverly/longitudinal/`. Numbers are in [probes/results.md](probes/results.md).
 
@@ -20,21 +20,23 @@ No paper was read. Section 2 is arithmetic on the score and on the plug-in varia
 
 ## 1. Scope
 
-**Ships**, for `LTMLE(survival_model="hazard")` without a working model and with baseline covariates only, for every regimen kind the fit accepts (static, dynamic, stochastic, and a modified policy):
+**Ships**, for `LTMLE(survival_model="hazard")` without a working model, for every regimen kind the fit accepts (static, dynamic, stochastic, and a modified policy):
 
 1. **Limit 0.** No follower of the regimen has the cause at any node through the horizon. The estimate is 0.
 2. **Limit 1.** At some node through the horizon every follower at risk has an event, and no follower has an event of another cause through the horizon. The estimate is 1.
 3. Both are withheld by statuses that ship already, with every contrast, ratio, restricted mean or lost time that reads them. A restricted mean loses its interval when any horizon it sums is at a limit, as it does today for a static arm and for the iterated mean, even when its later horizons are ordinary.
 4. The target leaves the targeting step. The other targets are solved as if it had not been asked for.
 5. Where the user's `node_bounds` exclude the limit, the estimate is the value at the bound, its interval is withheld with `separated_score_plugin`, and the target leaves the targeting step too.
-6. Item 5 also holds for covariates after baseline. That route already withholds the two limits themselves, but with a lower bound of .002 it showed .0020 (.0019 to .0021) for a true risk of 0.
+6. All of this holds with covariates after baseline too. That route withholds most limits today, but not always at 0 or 1 (it gave .0066 and .867 where the limits are 0 and 1), and with a lower bound of .002 it showed .0020 (.0019 to .0021) for a true risk of 0. Its status there is `constant_node_plugin`, because the supplement does not reach it.
 7. A rule with no follower left at a node beyond its last treatment gets the refusal a static arm gets. Today it raises an `IndexError` on both survival models.
 
 A follower is a unit at risk at a node, with a positive observation weight, to whose observed treatment history the regimen gives positive probability. Item 5 also covers a static arm: a lower bound above 0 hides the empty cell from the shipped rule today. So does item 2: with observation weights the shipped level of a full cell can round to just below 1, and 24 of 60 such static fits showed an interval, one of them 0 to 1.
 
 **This is wider than the row's title.** The title says "withhold". Withholding alone would leave the estimate at an arbitrary floor, the neighbour's equation unsolved, and the walk running for 20,000 useless steps (section 2.3).
 
-**Unchanged.** Working models (`msm=`), and covariates after baseline without `node_bounds`: both have their own rules, and no false interval was found (section 2a, question 2). `SurvivalCTMLE`, separable effects and `drift` take static arms only. Hazard fits of learned rules are refused already (`learned.py:386`, `:420`).
+**A rule can assign a treatment that nobody took.** If the rule asks some units for treatment 1 and none of them takes it, all followers sit at treatment 0. Followers can then have no event although the plug-in also reads treatment 1, where others had events. On 800 such rows the shipped fit gives .0059 (.0024 to .0144) for a true risk of about .1, and the iterated mean gives 0, withheld. The rule reads followers only, so it covers this case.
+
+**Unchanged.** Working models (`msm=`): they have their own rule, and no false interval was found (section 2a, question 2). `SurvivalCTMLE`, separable effects and `drift` take static arms only. Hazard fits of learned rules are refused already (`learned.py:386`, `:420`).
 
 **Recorded, not repaired.** A *combination* of targets can have no joint solution although each target has events: two horizons with no follower event between them, or two regimens that share the only events. Such a fit still reports that it did not converge and reads `experimental`. Its intervals covered .98 in 162 cases, and it differs from the iterated-mean estimate by .089 standard errors on average, against .093 for converged fits. The same holds for the other coefficients of a working model whose design isolates an empty regimen: the empty one is withheld, and the others come from a step that did not converge.
 
@@ -69,9 +71,11 @@ The rule returns what the iterated-mean estimator returns on the same rows. With
 - Limit 0 is excluded when the *target's own cause* has a lower bound above 0 at a node through the horizon that has followers.
 - Limit 1 is excluded when every full node through the horizon is bounded, or when *another* cause has a lower bound above 0 at a node with followers up to the first unbounded full node. A bound on an earlier, partial node excludes nothing when a later full node is free.
 
-The value is then the one the bounded walk runs to, computed directly instead of walked. It starts from the hazards the other targets reach. For limit 0 it puts the cause's hazard at its lower bound (0 at a free node) at every node with followers. For limit 1 it puts the cause at its upper bound at the full nodes and the other causes at their lower bounds. With lower bounds of .002 at two nodes this is .003996, where today's walk stops at .004493, one floor above.
+The estimate is then the plug-in with the cause at its bound. It starts from the hazards the other targets reach. For limit 0 it puts the cause's hazard at its lower bound (0 at a free node) at every node with followers. For limit 1 it puts the full node at the bound: the cause at its upper bound and the other causes at their lower bounds. With lower bounds of .002 at two nodes this is .003996, where today's walk stops at .004493, one floor above. For limit 1 after a free partial node it is a definition, not the end of the walk: the unsolvable score would push the partial node to 1 as well. The partial node keeps the hazard of the other targets, so the two algorithms can differ (.698 against .720 in one example). The interval is withheld in every case.
 
-**The cells.** A limit target carries boundary cells, so its plug-in standard error includes the binomial supplement. It is printed as a diagnostic and gives no interval. The cells sit at the nodes the limit rests on: every node with followers for limit 0, the full nodes for limit 1. Where the shipped rule already holds the node for all followers, its cells stay. Elsewhere there is one cell with all followers. For limit 0 the standard error equals the iterated mean's. For limit 1 after a partial node it is smaller (.00490 against .00695), because the iterated mean also counts the partial node, where the hazard did vary.
+With covariates after baseline a hazard at the bound does not give the level directly, because later nodes are regressions. There the excluded target keeps today's estimate, from a pass of its own (code item 6).
+
+**The cells.** A limit target carries boundary cells, so its plug-in standard error includes the binomial supplement. It is printed as a diagnostic and gives no interval. The cells sit at the nodes the limit rests on: every node with followers for limit 0, the full nodes for limit 1. Every cell the shipped rule files through the horizon stays. At a node the limit rests on that the shipped rule does not hold for all followers, one cell with all followers replaces them. When no cell is shipped, the standard error for limit 0 equals the iterated mean's. For limit 1 after a partial node it is smaller (.00490 against .00695), because the iterated mean also counts the partial node, where the hazard did vary.
 
 **A target is defined per regimen, cause and horizon.** One follower event at node 3 leaves horizons 1 and 2 at their limit and horizon 3 an ordinary estimate.
 
@@ -89,8 +93,8 @@ The value is then the one the bounded walk runs to, computed directly instead of
 
 ### 2.4 Ties with existing rules
 
-- **Limit 0, held already.** When the shipped rule holds the target's own cause for all followers at every node through the horizon, as for a static arm, its level is exactly 0. The rule skips the target, and the fit stays bit-identical.
-- **Limit 1 is never skipped.** The shipped path sums a held hazard of 1 over other terms, and can round below 1. The rule sets the level to exactly 1. Unweighted static arms keep their estimate, their cells and their diagnostic.
+- **No target is skipped because cells are held already.** Every exception tried left a false interval. For limit 0 the held cells of the followers say nothing about a level that the rule assigns and nobody took. For limit 1 a held hazard of 1 can round below 1.
+- **Static arms do not change** where the shipped rule is right. A held cell has score 0, level 0 and its own cells already, and the rule sets the same values. A probe gave the same estimates, standard errors and neighbours to the last digit.
 - `constant_node_plugin` comes before `separated_score_plugin`, as in `_parameter_status` today.
 - A regimen with no follower at a node of the horizon is refused before the walk, as today (item 7 repairs the message).
 
@@ -115,20 +119,23 @@ The value is then the one the bounded walk runs to, computed directly instead of
    | `stopping=`, `iterate="best"`, `step_bound=` | false interval | covered: T1 |
    | saved results, replayed bounds, jackknife and replicate refits | not probed | T10 |
    | `msm=` | a coefficient that only the empty regimen determines is withheld already (`few_deciding_units_plugin`). A trend across regimens converges, with ordinary widths | untouched: T11 |
-   | covariates after baseline | holds cells over followers already, and withholds | untouched: T11 |
-   | covariates after baseline with a lower bound above 0 | false interval at the bound | `separated_score_plugin`: T8 |
+   | covariates after baseline | withheld, but at .0066 or .867 instead of 0 or 1 when a rule assigns a treatment nobody took | covered: T16 |
+   | covariates after baseline with a lower bound above 0 | false interval at the bound | `separated_score_plugin`: T16 |
+   | a rule that assigns a treatment nobody took | false interval | covered: T1 |
    | stochastic regimen | false interval | covered: T5 |
 3. **Which input would break the rule?** The hardest tried: a law whose first two visits have almost no events (278 empty targets), a rule whose followers have no event at one level only, a node with none between two that have some, all followers with an event but split between two causes, and a contrast whose discordant followers have no event. In the last, both arms have events and the interval of the difference covered in 86 of 86. In the split-cause case the interval has an ordinary width (standard error .020). Neither needs the rule.
 4. **What ends the row?** A registered study that would lose more fits than its rules allow (section 5), if no narrower rule keeps them. None is expected.
 
 ## 3. Code
 
-1. **`HazardInputs`** (`hazard:580`): a frozen record `limits` of three boolean arrays by regimen, cause and time: `zero`, `one` and `excluded` (section 2.2). A method `follows(regimen)` returns followers by node from `path_weight()` on several treatment nodes, `loss_weight` on a policy, and the regimen's probability of the observed level times the inverse weight otherwise, each with a positive observation weight. The record is computed once, where the inputs are built for `target_regimens` (`:4835`) and `target_mtp` (`:5040`), and never for `target_hazard_msm` (`:5302`). `limits` is `None` when no target is at a limit, and every new branch is skipped then.
+1. **The limits.** One function takes the followers by node, the event indicators and the bounds, and returns a frozen record `limits` of three boolean arrays by regimen, cause and time: `zero`, `one` and `excluded` (section 2.2), or `None` when all are empty. It lives in `hazard` and serves all routes. `HazardInputs` (`hazard:580`) carries the record. A method `follows(regimen)` returns the followers from `path_weight()` on several treatment nodes, `loss_weight` on a policy, and the regimen's probability of the observed level times the inverse weight otherwise, each with a positive observation weight. The record is computed where the inputs are built for `target_regimens` (`:4835`) and `target_mtp` (`:5040`), and never for `target_hazard_msm` (`:5302`). Every new branch is skipped when it is `None`.
 2. **The walk.** `scores` (`:3286`) returns 0 for every target in `limits`, the excluded ones too, so it leaves the direction, the norm and the convergence test. `solve_per_horizon` (`:3800`) also zeroes its direction and its clever column, for the Newton step (`:4021`) and the bounded step (`:4147`). The one-step walk (`:4953`) needs only the score. If every target of a walk is in `limits`, the walk stops at once as converged.
-3. **The estimate.** `influence` (`:3310`) returns level 0 or 1 and a zero curve. For an excluded target, `_target` (`:4953`) builds the state at the bound from the state the walk returns, and reads the level and the curve of that one target there. Both algorithms report `initial_levels` of a limit target as the untargeted plug-in: today the one-step record would take it from `influence` and the other from the state, and the two would differ.
+3. **The estimate.** `influence` (`:3310`) returns level 0 or 1 and a zero curve. For an excluded target, `_target` (`:4953`) builds the state at the bound from the state the walk returns, and reads the level and the curve of that one target there. It moves every slot that the plug-in reads and the slot that the residual reads. For a policy at a continuous node these differ, since the observed slot has plug-in probability 0 (`mtp_inputs`, `:2455`). A free full node whose limit another cause's bound excludes needs the state's `full` flag, because no finite logit gives a hazard of 1. Both algorithms report `initial_levels` of a limit target as the untargeted plug-in: today the one-step record would take it from `influence` and the other from the state, and the two would differ.
 4. **The record.** `HazardFit` (`:1422`) keeps the target in `targets` with score 0 and gains `limit_targets`, a tuple of (label, cause, horizon, value). It must stay in `targets`: `_hazard_score_row` (`validation/longitudinal.py:1299`) looks a missing target up under another regimen's name and would report that one's score. The row says that the target is at its limit and was not solved.
 5. **The cells.** `_cell_fits` (`:5152`) files the cells of section 2.2 in `hazard_boundary` and `hazard_constant_nodes` (`sequential:1289`), so `constant_nodes`, `boundary_loadings` (`sequential:5244`) and `_parameter_status` (`estimator:6664`) need no change. An excluded target files none.
-6. **The excluded limit.** `RegimenFit` gains `hazard_limit_excluded: bool`, and `_separated` (`estimator:6687`) returns true for it. `_regimen_fits` (`hazard_backward.py:1673`) sets it as well, from the same `limits` function on the plan, the outcomes and the bounds. Each target has its own backward pass there, so nothing else changes on that route.
+6. **The excluded limit.** `RegimenFit` gains `hazard_limit_excluded: bool`, and `_separated` (`estimator:6687`) returns true for it. 
+
+   **Covariates after baseline** (`hazard_backward.py:1008`). One pass serves all causes and horizons of a regimen, with one walk per node. `backward_pass` computes `limits` from `weight` and the observation weights before its loop, and gives each node panel the part from that node on, so `scores` drops the targets. `_assemble` (`:1122`) sets the level and the curve of a limit target, and `_regimen_fits` (`:1673`) sets the flag and, for a limit target, at least its follower nodes as constant nodes. When a target is excluded, a second pass without the mask gives that target's estimate and curve, as today. The masked pass alone would give the untargeted fit: .081 in a sample without events. The second pass runs only then.
 7. **Messages.** `HazardFit.bound_excludes_data` lists a node and cause for item 6 as it does for a cell. The warning of `_warn_parameter_statuses` (`estimator:6819`) names the regimen and says that none of its followers had the event through the horizon, or all did, and that a later horizon may give an interval.
 
 8. **The refusal.** `_rule_hint` (`sequential`) returns an empty hint for a node beyond the plan's last treatment, so the shipped refusal is raised.
@@ -141,29 +148,30 @@ One module, `tests/unit/test_hazard_limit_targets.py`, library tier. Each test n
 
 | test | asserts | mutation |
 | --- | --- | --- |
-| T1 | on the review's example, both algorithms: estimate 0, status, plug-in standard error and contrasts equal the iterated-mean fit's; the walk converges; also with `stopping="scaled_var"`, `iterate="best"` and `step_bound=` | drop the rule |
-| T2 | the mirror: estimate exactly 1, withheld, as the iterated mean. A second law with an earlier partial node. A static arm with a full node and observation weights, on a sample where the shipped level rounds below 1. An unweighted static arm keeps its cells and plug-in standard error | compute limit 1 at the last node only; skip limit 1 when the cells are held |
+| T1 | on the review's example, and on a law where the rule assigns a treatment nobody took, both algorithms: estimate 0, status, and contrasts equal the iterated-mean fit's, and on the first law the plug-in standard error too; the walk converges; also with `stopping="scaled_var"`, `iterate="best"` and `step_bound=` | drop the rule; skip a target whose followers' cells are held |
+| T2 | the mirror: estimate exactly 1, withheld, as the iterated mean. A second law with an earlier partial node. A static arm with a full node and observation weights, on a sample where the shipped level rounds below 1. An unweighted static arm keeps its cells and plug-in standard error, with two causes too. Followers of weight 0 who survive a full node 1: horizon 2 is exactly 1, by hand, since the iterated mean refuses that sample | compute limit 1 at the last node only; skip limit 1 when the cells are held |
 | T3 | two causes, one absent among followers: only that cause is at its limit. All followers have an event but of two causes: neither is at limit 1 | read any event instead of the cause's; drop the "no other cause" clause |
 | T4 | first follower event at node 3: horizons 1 and 2 at the limit, horizon 3 an ordinary estimate, equal to the fit that asks only for horizon 3. Treatment at two nodes, where only the joint history separates followers | make the rule per regimen instead of per horizon; read the first node's follower mask |
 | T5 | a policy that equals the rule, and a stochastic regimen with mass on the followers' levels only, give the iterated mean's estimate and status | use the numerator without its positivity |
 | T6 | a follower with an event but weight 0 does not lift the limit; with a small positive weight it does. Clustered supplement counts clusters, and equals the iterated mean's | drop the weight clause |
 | T7 | `repeats=2` and isotonic give `constant_node_plugin` | skip the boundary cells |
-| T8 | lower bound 0: as T1. Lower bound .002 at two nodes: the rule and a static arm read .003996 by hand, with `separated_score_plugin`, and the control equals the fit without the target. Two causes: a lower bound on the other cause does not exclude limit 0. Limit 1: a bound on the partial node only gives exactly 1 and `out_of_range_plugin`; a bound on the only full node excludes it; so does a lower bound on another cause before the full node. A bounded node after the horizon changes nothing. Covariates after baseline with a lower bound: withheld | drop `excluded`; keep the excluded target in the step; read bounds over all nodes; read the other cause's bound; count any bounded node for limit 1 |
+| T8 | lower bound 0: as T1. Lower bound .002 at two nodes: the rule and a static arm read .003996 by hand, with `separated_score_plugin`, and the control equals the fit without the target. Two causes: a lower bound on the other cause does not exclude limit 0. Limit 1: a bound on the partial node only gives exactly 1 and `out_of_range_plugin`; a bound on the only full node excludes it; so does a lower bound on another cause before the full node. A bounded node after the horizon changes nothing. One bounded policy at a continuous node, with the plug-in and its standard error by hand. For limit 1 the expected values are written per algorithm | drop `excluded`; keep the excluded target in the step; read bounds over all nodes; read the other cause's bound; count any bounded node for limit 1 |
 | T9 | `rmst`, `rmtl`, differences (0 minus 0 too) and ratios that read the target are withheld, and those that do not are not. A restricted mean with only its first horizon at a limit is withheld | return an unflagged fit |
 | T10 | save and load, replayed `g_bounds`, a bootstrap draw at the limit is kept, and a jackknife refit at the limit counts as other withheld refits do | drop the field from the copy |
-| T11 | bit-identity with the code before the change: static, dynamic, stochastic and policy fits without a limit target; a static arm with an empty cell; `msm=`; covariates after baseline without bounds | apply the rule to held static cells or to the working model |
+| T11 | bit-identity with the code before the change: static, dynamic, stochastic and policy fits without a limit target; a static arm with an empty cell; `msm=`; covariates after baseline without a limit target | apply the rule to held static cells or to the working model |
 | T12 | the neighbour: control estimates and standard errors beside an empty rule equal the fit without the rule, to solver tolerance | keep the target's direction in the step |
 | T13 | near miss: one follower event keeps an ordinary interval | test `<= 1` |
 | T14 | `validate()` finds the score row of a limit target and says that it was not solved. `converged`, `n_iter` and `initial_levels` agree between the algorithms' definitions, and a fit with only limit targets reports 0 steps | drop the target from `HazardFit.targets`; read `initial_levels` after the limit is set |
+| T16 | covariates after baseline: limits 0 and 1 are exact and withheld, on the law of T1's second case too; a lower bound gives `separated_score_plugin` with today's estimate; horizon 2 beside an excluded horizon 1 converges and equals the fit that asks for horizon 2 alone, in sample and cross-fitted | drop the mask; drop the second pass; read all rows instead of followers |
 | T15 | a rule whose followers all fail at node 1, asked for horizon 2, raises the refusal of a static arm, on both survival models | drop the guard |
 
-`test_hazard_mtp.py::test_a_held_dose_cell_holds_every_slot` changes. Its mutation removes a hold, and the new rule now catches that law too, so the test needs a law with one follower event. With the prototype the other failures in 388 tests of 11 modules were two of `test_the_loss_is_weighted_by_omega`, which fail on `e59fdeb8` without it too.
+`test_hazard_mtp.py::test_a_held_dose_cell_holds_every_slot` changes. Its mutation removes a hold, and the new rule now catches that law too, so the test needs a law with one follower event. With the prototype the other failures in 388 tests of 11 modules were two of `test_the_loss_is_weighted_by_omega`, which fail on `e59fdeb8` without it too. The two modules on covariates after baseline pass with it.
 
 ## 5. Studies
 
 **No new study.** The row shows no interval that is hidden today and derives none. It removes intervals and returns the estimate of a method whose rule ships.
 
-**First step: count the existing draws.** A registered study could lose fits. From the laws and seeds alone, without fitting, count, for each registered hazard study, the draws with a limit target (limit 0 not held already, limit 1, or excluded). A draw counts whole, because the other estimates beside such a target move. Include static arms with a full node, stochastic regimens, bounded fits with covariates after baseline, and restricted means, which read every horizon. The likely ones have a rule, a policy or `node_bounds`: `point_survival_curve_properties`, `hazard_multinode_properties`, `hazard_mtp_properties`, `survival_node_bounds_properties`, `option_ratio_trim_hazard`, and their `canonical_*` partners. List any other from `git grep` over `tests/studies` for hazard fits. The table goes in `studies.md`.
+**First step: count the existing draws.** A registered study could lose fits. From the laws and seeds alone, without fitting, count, for each registered hazard study, the draws with a limit target. Leave out limit 0 only when the shipped rule holds the cause in every cell the regimen *reads*, taken or not, since nothing changes there. A draw counts whole, because the other estimates beside such a target move. Include static arms with a full node, stochastic regimens, bounded fits with covariates after baseline, and restricted means, which read every horizon. The likely ones have a rule, a policy or `node_bounds`: `point_survival_curve_properties`, `hazard_multinode_properties`, `hazard_mtp_properties`, `survival_node_bounds_properties`, `option_ratio_trim_hazard`, and their `canonical_*` partners. List any other from `git grep` over `tests/studies` for hazard fits. The table goes in `studies.md`.
 
 | count in a study | reading |
 | --- | --- |
@@ -199,12 +207,12 @@ No new estimator, engine, target, option, status or support key, so `KINDS` and 
 
 1. **Needs X337 on main**, for the outcome floor and `_separated`. Start in a fresh thread from main after it lands.
 2. **Independent of X345 and X336.** X345 states that it leaves `LTMLE(survival_model="hazard")` alone, and X336 changes replicate refits. The overlap is text: `_parameter_status`, the reasons in `_inference_status.py`, the longitudinal page, F31 and F41. The first that is ready lands first, and the later one takes main. If X345 lands first, its `constant_node_plugin` text already speaks of any constant, and this row adds only the hazard sentence.
-3. Steps: the count of section 5; code items 1 to 6 with T1 to T9, T12 and T13; then the rest with T10, T11, T14 and T15; docs; implementation review; one independent review of the finished change; merge.
+3. Steps: the count of section 5; code items 1 to 6 for baseline covariates with T1 to T9, T12 and T13; then covariates after baseline with T16; then the rest with T10, T11, T14 and T15; docs; implementation review; one independent review of the finished change; merge.
 
 ## 9. Open questions
 
 | question | recommended answer |
 | --- | --- |
 | 1. Should the fit give an upper limit such as 3 divided by the number of followers? | Not in this row. F41 owns an interval at a bound, for all estimators at once |
-| 2. Should the plug-in diagnostic of a limit target count followers per node or per treatment level? | Per node, at the nodes the limit rests on. For limit 0 that equals the iterated mean. No interval reads it |
+| 2. Should the plug-in diagnostic of a limit target count followers per node or per treatment level? | Per node, at the nodes the limit rests on. No interval reads it |
 | 3. Should the combination case be repaired by dropping one of the targets? | No. No target is at a limit there, and its intervals behaved. The record in the docs is enough |
