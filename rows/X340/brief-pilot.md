@@ -11,14 +11,14 @@ anything to change a result.
 
 ## Setup
 
-The run uses commit `f1fe16cfb24cf6492b647eae4183f3843e2e3a87` of cleverly-tmle, on the row's branch `claude/project-thread-qairtg`.
+The run uses commit `a3c27f4bf0b55b3d3c8b99e43cc9ccff8443cc6c` of cleverly-tmle, on the row's branch `claude/project-thread-qairtg`.
 Run it on **your own session's development branch**, which stays at that commit. Every push of results goes to `<your branch>-ckpt`.
 
 ```bash
 cd /home/user/cleverly-tmle
 BR=<your development branch>
 git fetch origin claude/project-thread-qairtg
-git checkout -B $BR f1fe16cfb24cf6492b647eae4183f3843e2e3a87
+git checkout -B $BR a3c27f4bf0b55b3d3c8b99e43cc9ccff8443cc6c
 git push -u origin $BR
 uv sync --locked --extra dev
 cat > $HOME/x340.env <<ENV
