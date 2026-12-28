@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: waiting for independent review of plan rev 10 (the sections its header names); implementation in progress on cleverly-tmle `claude/project-thread-e1wmkx`
+status: independent review of the plan closed (rev 9 read, rev 10 checked: 0 blockers, 0 majors, 2 minors); implementation in progress on cleverly-tmle `claude/project-thread-e1wmkx`
 owner: X343 implementation thread
 next: code in the order of plan section 8, then the census of section 5.2 and the implementation reviews
 ---
@@ -22,3 +22,4 @@ next: code in the order of plan section 8, then the census of section 5.2 and th
 - 2026-12-28: [review of the separated top group](independent-plan-review-3.md), rev 7, [checked](independent-plan-review-3-check.md): 0 blockers, 1 major, 1 minor, no hold. Two small changes, both run in the check. No further plan review if both are taken as written.
 - 2026-12-28: The [review of the top group](independent-plan-review-3-check.md) found 0 blockers and 1 major: one or two rows above the group hid it. Plan rev 8 takes both changes as written, so no further plan review is due. The plan is final.
 - 2026-12-28: Claimed for the implementation phase.
+- 2026-12-28: [independent review 4](independent-plan-review-4.md) and its [check](independent-plan-review-4-check.md): keep the rule, the red route is fair. Two minors: two numbers for the study page and a table of the five noise bounds. No further plan review is due.
