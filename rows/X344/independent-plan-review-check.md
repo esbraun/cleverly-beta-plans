@@ -74,7 +74,15 @@ Correct that d is a count and not the effective number of parameters. Five colum
 
 **Plan change.** Section 2: "for a fit whose information per coefficient stays bounded below, d^2/n bounds the order of the squared standardized bias. The rejection rate need not follow it." Finding 1: "grew with d^2/n in these designs".
 
-SCALING
+My runs at the proposed cap agree with the scaling, also beyond the size of S5. Law C, products alone, d^2/n = .125 to .128, correct model:
+
+| rows | columns | fits | survival: rejects, statistic over df | censoring: rejects, statistic over df |
+| ---: | ---: | ---: | --- | --- |
+| 2,000 | 16 | 400 | .038 (.010), .88 (.03) | .030 (.009), .81 (.03) |
+| 8,000 | 32 | 80 | .013 (.012), .77 (.04) | .050 (.024), .91 (.05) |
+| 20,000 | 50 | 48 | .021 (.021), .85 (.06) | .042 (.029), .82 (.07) |
+
+The rates are too rough to read alone. The mean statistic is not, and it does not grow.
 
 ## 4. Power of the default library (minor)
 
@@ -95,7 +103,7 @@ At the larger errors, where the plan's power cells will run, the default library
 
 S5 is one size cell at 8,000 rows. A rate of .02 at 2,000 and .06 at 8,000 would pass both gates. That is acceptable for the claim, which is a ceiling of .075 at every licensed size, and not equal rates. "Cell S5 settles it" says too much.
 
-**Plan change.** "Cell S5 checks the ceiling at a second size." No equality gate is needed. The page states that sizes above 8,000 rest on the scaling. The remark on S4 is already in the plan (section 5: P1 to P4 hold the covariate cap).
+**Plan change.** "Cell S5 checks the ceiling at a second size." No equality gate is needed. The page states that sizes above 8,000 rest on the scaling, which the 48 fits at 20,000 rows support (table in 3). The remark on S4 is already in the plan (section 5: P1 to P4 hold the covariate cap).
 
 ## 6. The rank test on O5 (minor)
 
