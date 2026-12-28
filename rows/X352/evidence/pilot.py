@@ -1,6 +1,9 @@
 """Package fits: the ratio of two policies under today's interval and under the repair (rules named as in search.py)."""
 import sys,warnings;warnings.filterwarnings("ignore")
 import numpy as np,pandas as pd
+from pathlib import Path
+sys.path[:0]=[str(Path(__file__).parents[2]/"X334/evidence")]
+from hidden_variance import group
 from dataclasses import replace
 from multiprocessing import get_context
 from scipy import stats
@@ -15,17 +18,19 @@ LR=lambda:LogisticRegression(C=1e6,max_iter=500)
 IX=lambda:make_pipeline(PolynomialFeatures(2,interaction_only=True),LR())
 #        rows, share of S, treated, risk outside S untreated and treated, risks in S untreated and treated, fits
 LAWS={"skewed":(4000,.05,.1,(.2,.2),(.05,.2),4000),"skewed_or":(4000,.05,.1,(.2,.2),(.05,.2),4000),"hidden_side":(4000,.05,.1,(.2,.2),(.1,.1),4000),"empty_side":(4000,.01,.1,(.2,.2),(.1,.4),2000),
- "shared_rare":(3000,.106,.1,(.0254,.0072),(.0527,.8737),4000),"natural":(3000,.3,.9,(.0124,.0172),(.0106,.2774),4000),"tilt":(4000,0.,.5,(.0045,.045),(.0045,.045),4000),"large":(4000,.3,.5,(.2,.2),(.1,.2),4000),"two_ways":(2000,.4,.5,(.1,.13),(.1,.13),4000),"regimens":(4000,.10,.3,(.2,.2),(.1,.03),4000)}
+ "shared_rare":(3000,.106,.1,(.0254,.0072),(.0527,.8737),4000),"two_parts":(6000,.03,.1,(.2,.2),None,4000),"natural":(3000,.3,.9,(.0124,.0172),(.0106,.2774),4000),"tilt":(4000,0.,.5,(.0045,.045),(.0045,.045),4000),"large":(4000,.3,.5,(.2,.2),(.1,.2),4000),"two_ways":(2000,.4,.5,(.1,.13),(.1,.13),4000),"regimens":(4000,.10,.3,(.2,.2),(.1,.03),4000)}
 def rule(W): return (np.asarray(W["S"])==0).astype(float)
 def adapt(h): return (np.asarray(h["S"])==0).astype(float)
 def r1(W): return (np.asarray(W["X"])<.4).astype(float)
 def r2(W): return (np.asarray(W["X"])>.98).astype(float)
-def top(m): return 1-.025**(1/m) if m else 1.
 def one(a):
-    c,i=a;n,pw,g,qo,qs,_=LAWS[c];rng=np.random.default_rng([352,list(LAWS).index(c),i]);S=rng.binomial(1,pw,n);A=rng.binomial(1,g,n);q=np.where(S==1,np.where(A==1,qs[1],qs[0]),np.where(A==1,qo[1],qo[0]))
-    X=rng.uniform(size=n);Y=rng.binomial(1,q);f=pd.DataFrame(dict(Y=Y,A=A,S=S,X=X));kw=dict(treatment_learner=LR(),cross_fit=False,simultaneous=False,estimands=None,random_state=0);base=np.zeros(n);earlier=1.
+    c,i=a;n,pw,g,qo,qs,_=LAWS[c];rng=np.random.default_rng([352,list(LAWS).index(c),i]);S=rng.binomial(1,pw,n);A=rng.binomial(1,g,n);qs=qs or (0,0);q=np.where(S==1,np.where(A==1,qs[1],qs[0]),np.where(A==1,qo[1],qo[0]))
+    if c=="two_parts":  # a part of 1% with chance .5 and risk .3, and a part of 2% with chance .05 and risks .2 untreated and .1 treated
+        S2=S*rng.binomial(1,2/3,n);A=np.where(S==0,A,rng.binomial(1,np.where(S2==1,.05,.5)));q=np.where(S==0,.2,np.where(S2==0,.3,np.where(A==1,.1,.2)))
+    else: S2=0*S
+    X=rng.uniform(size=n);Y=rng.binomial(1,q);f=pd.DataFrame(dict(Y=Y,A=A,S=S,S2=S2,X=X));kw=dict(treatment_learner=LR(),cross_fit=False,simultaneous=False,estimands=None,random_state=0);base=np.zeros(n);earlier=1.
     kind="or" if c.endswith("_or") else "rr";mean=lambda p,s:p*(qs if s else qo)[1]+(1-p)*(qs if s else qo)[0];pop=lambda po,ps:(1-pw)*mean(po,0)+pw*mean(ps,1)
-    gh=np.where(S==1,A[S==1].mean() if (S==1).any() else g,A[S==0].mean())
+    gh=pd.Series(A).groupby(S+S2).transform("mean").to_numpy(float)
     if c=="tilt":
         f["g1"]=.5;f["g0"]=.5;r=TMLE(outcome_learner=LR(),**kw,incremental=[Incremental(1.),Incremental(2.)]).fit(f,outcome="Y",treatment="A",covariates=["X"],treatment_probabilities={0:"g0",1:"g1"}).single();d=(np.full(n,2/3),np.full(n,.5));nm=("ey_ipsi[odds x2]","ey_ipsi[natural course]");t=(pop(2/3,2/3),pop(.5,.5));gh=np.full(n,.5)
     elif c=="two_ways":
@@ -39,7 +44,7 @@ def one(a):
         r=LTMLE({"always":(1,1),"adapt":DynamicRegimen("adapt",(1,adapt),rule_kind="known")},reference="always",n_folds=1,simultaneous=False,random_state=0,outcome_learner=IX(),pseudo_learner=LinearRegression(),treatment_learner=LR()).fit(f,outcome="Y",treatment=("A1","A2"),baseline=("W",),time_varying=((),("S",)))
         d=(1.-S,np.ones(n));nm=[next(k for k in r.estimates if k.startswith("ey") and x in k) for x in("adapt","always")];t=(pop(1,0),pop(1,1))
     else:
-        r=TMLE(outcome_learner=IX(),**kw,interventions=[Static(1),Rule(rule,name="rule",rule_kind="known")]).fit(f,outcome="Y",treatment="A",covariates=["S"]).single();d=(1.-S,np.ones(n));nm=("ey_regime[rule]","ey_regime[always 1]");t=(pop(1,0),pop(1,1))
+        r=TMLE(outcome_learner=IX(),**kw,interventions=[Static(1),Rule(rule,name="rule",rule_kind="known")]).fit(f,outcome="Y",treatment="A",covariates=["S","S2"] if c=="two_parts" else ["S"]).single();d=(1.-S,np.ones(n));nm=("ey_regime[rule]","ey_regime[always 1]");t=(pop(1,0),pop(1,1)) if c!="two_parts" else (.97*.2+.01*.3+.02*.2,.97*.2+.01*.3+.02*.1)
     e1,e0=(r.estimates[k] for k in nm)
     s=(lambda p:p*(1-p)) if kind=="or" else (lambda p:p);link=(lambda p:np.log(p/(1-p))) if kind=="or" else np.log
     e=r.ratio(*nm,kind=kind);lab=e.support.label+("" if e.supplies_inference else " withheld")
@@ -53,9 +58,10 @@ def one(a):
             u=(np.sign(np.round(H1-H0,12))==sg)&(H1+H0>0)
             if not u.any(): continue
             y=Y[u&(A==a)]
-            if y.size and y.min()!=y.max(): continue
-            if sg: state="empty" if not y.size else state if state=="empty" else "constant"
-            add=(top(y.size)/Z*np.sum(abs(H1/s(p1)-H0/s(p0))[u]*np.broadcast_to(ga,n)[u]))**2;hd+=add;ho+=add*(sg!=0)
+            if sg and not y.size: state="empty"
+            elif sg and y.min()==y.max() and state!="empty": state="constant"
+            GA=np.broadcast_to(ga,n);took=u&(A==a);res=np.where(took,Y-pd.Series(np.where(took,Y,np.nan)).groupby(S+S2).transform("mean").to_numpy(float),0.)
+            add=n**2*group(np.where(u,abs(H1/s(p1)-H0/s(p0))*GA,0.),GA,np.where(took,Y.astype(float),np.nan),res,n);hd+=add;ho+=add*(sg!=0)
     y=replace(x,variance=v+hd/n**2);M=lambda lo,hi:(float(lo>tr),float(hi<tr));sd=np.sqrt(v)
     now=np.log(e.plugin_interval)
     back=lambda z:tuple(2*est-np.array(z._interval_limits(.05,0.))[::-1]);w=replace(x,variance=v+ho/n**2);corr=(v1+v0-vd)/2/np.sqrt(v1*v0)

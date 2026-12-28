@@ -1,6 +1,6 @@
 """Coverage of intervals for the ratio of two policies, over random laws. Numpy draws of the influence curve, saturated outcome model.
 
-Three strata: shared rows, S1 and S2. Kinds: the policies differ one way ("one"), both ways ("two"), one is the natural course
+Three strata: shared rows, S1 and S2, with one treatment chance (half of the laws) or a chance each. Kinds: the policies differ one way ("one"), both ways ("two"), one is the natural course
 ("natural"), one tilts every row's odds of treatment against the natural course ("tilt"), or both are static ("static").
 Rules for log(psi1/psi0), and for the log odds ratio with the suffix _or:
   wald  the interval of today;  skew  the skew-widened t of the log curve;  skewh  the same with the added variance
@@ -16,22 +16,22 @@ from multiprocessing import get_context
 Z=stats.norm.ppf(.975);K=2*Z*Z+1
 def top(m): return np.where(m>0,1-.025**(1/np.maximum(m,1)),1.)  # the largest risk that m rows without the outcome leave possible
 def draw(kind,n,w,g,q,odds,R,seed):
-    rng=np.random.default_rng(seed);Nk=rng.multinomial(n,w,R).astype(float).T;ti=odds*g/(1-g+odds*g)
-    pol={"one":([1,1,1],[1,0,1]),"two":([1,1,0],[1,0,1]),"natural":([1,0,1],[g]*3),"tilt":([ti]*3,[g]*3),"static":([1]*3,[0]*3)}[kind]
+    rng=np.random.default_rng(seed);Nk=rng.multinomial(n,w,R).astype(float).T;g=np.asarray(g);ti=odds*g/(1-g+odds*g)
+    pol={"one":([1,1,1],[1,0,1]),"two":([1,1,0],[1,0,1]),"natural":([1,0,1],g),"tilt":(ti,g),"static":([1]*3,[0]*3)}[kind]
     c=[];I1=[];I0=[];p1h=p0h=0;t1=t0=0;G={};M={};Yv={};arm={0:[0,0],1:[0,0]}
     for k in range(3):
-        N=Nk[k];A=rng.binomial(N.astype(int),g).astype(float);B=rng.binomial(A.astype(int),q[k][1]).astype(float);U=rng.binomial((N-A).astype(int),q[k][0]).astype(float)
+        N=Nk[k];gk=g[k];A=rng.binomial(N.astype(int),gk).astype(float);B=rng.binomial(A.astype(int),q[k][1]).astype(float);U=rng.binomial((N-A).astype(int),q[k][0]).astype(float)
         h1=np.where(A>0,B/np.maximum(A,1),np.where(N-A>0,U/np.maximum(N-A,1),.5));h0=np.where(N-A>0,U/np.maximum(N-A,1),h1)
         a1,a0=pol[0][k],pol[1][k];t1+=w[k]*(a1*q[k][1]+(1-a1)*q[k][0]);t0+=w[k]*(a0*q[k][1]+(1-a0)*q[k][0])
         m1=a1*h1+(1-a1)*h0;m0=a0*h1+(1-a0)*h0;p1h=p1h+N/n*m1;p0h=p0h+N/n*m0
         for cnt,a,y in((B,1,1),(A-B,1,0),(U,0,1),(N-A-U,0,0)):
-            Q=h1 if a else h0;f1=a1/g if a else (1-a1)/(1-g);f0=a0/g if a else (1-a0)/(1-g);c.append(cnt);I1.append(f1*(y-Q)+m1);I0.append(f0*(y-Q)+m0)
+            Q=h1 if a else h0;f1=a1/gk if a else (1-a1)/(1-gk);f0=a0/gk if a else (1-a0)/(1-gk);c.append(cnt);I1.append(f1*(y-Q)+m1);I0.append(f0*(y-Q)+m0)
         for a,rows,ev in((1,A,B),(0,N-A,U)):
-            ga=g if a else 1-g;H1=(a1 if a else 1-a1)/ga;H0=(a0 if a else 1-a0)/ga
+            ga=gk if a else 1-gk;H1=(a1 if a else 1-a1)/ga;H0=(a0 if a else 1-a0)/ga
             if H1 or H0: arm[a][0]=arm[a][0]+rows;arm[a][1]=arm[a][1]+ev
             if H1==H0==0: continue
             # a group is a level and the sign of the difference's gap, 0 for shared rows; x * |loading| is its mass on the scale read
-            key=(a,np.sign(H1-H0));G.setdefault(key,[]).append((N*ga,H1,H0));M[key]=M.get(key,0)+rows;Yv[key]=Yv.get(key,0)+ev
+            key=(a,np.sign(np.round(H1-H0,12)));G.setdefault(key,[]).append((N*ga,H1,H0,rows,ev,ev*(rows-ev)/np.maximum(rows,1)));M[key]=M.get(key,0)+rows;Yv[key]=Yv.get(key,0)+ev
     I1=[x-p1h for x in I1];I0=[x-p0h for x in I0]
     ok=(p1h>1e-9)&(p1h<1-1e-9)&(p0h>1e-9)&(p0h<1-1e-9)
     for a in(0,1):
@@ -43,7 +43,12 @@ def draw(kind,n,w,g,q,odds,R,seed):
         o=0.
         for key,L in G.items():
             if key[1]==0 and not shared: continue
-            z=(Yv[key]==0)|(Yv[key]==M[key]);o=o+np.where(z,(top(M[key])/Z*sum(x*abs(l1*H1-l0*H0) for x,H1,H0 in L))**2,0)
+            # cuts by weight: at each stratum's weight, the rows at or above it. A cut whose outcomes take one value can hide its whole mass
+            C=[abs(l1*H1-l0*H0)*np.ones(R) for _,H1,H0,*_ in L];reach=0.
+            for cj in C:
+                on=[ci>=cj*(1-1e-9) for ci in C];m=sum(u*l[3] for u,l in zip(on,L));y=sum(u*l[4] for u,l in zip(on,L))
+                reach=np.maximum(reach,np.where((y==0)|(y==m),top(m)*sum(u*l[0]*ci for u,l,ci in zip(on,L,C)),0))
+            o=o+np.maximum((reach/Z)**2-sum(ci**2*l[5] for ci,l in zip(C,L)),0)
         return o/n/n
     P1=np.where(ok,p1h,.5);P0=np.where(ok,p0h,.5);v1=mom(I1)[0];v0=mom(I0)[0];vd=mom([x-y for x,y in zip(I1,I0)])[0];zero=vd<=1e-12*np.maximum(v1,v0);ok&=(v1>0)&(v0>0)
     r=np.clip((v1+v0-vd)/2/np.sqrt(np.maximum(v1*v0,1e-300)),-1,1);const=np.zeros(R,bool)
@@ -72,8 +77,8 @@ RULES="wald waldh skew skew2h skewh fie fieh dif difh mover wald_or waldh_or ske
 def one(j):
     kind,n,w,g,q,odds,R,seed=j;D=draw(*j);T=len(D)
     if T<R*.5: return None
-    ti=odds*g/(1-g+odds*g);o=dict(kind=kind,n=n,w=str(np.round(w,4).tolist()),g=g,q=str(np.round(q,4).tolist()),odds=odds,ok=T/R,r=D.r.median(),const=D.const.mean(),zero=D.zero.mean(),len=D.len.median(),rejW=D.rejW.mean(),rejS=D.rejS.mean(),len_or=D.len_or.median(),
-        events=n*sum(w[k]*(g*q[k][1]+(1-g)*q[k][0]) for k in range(3)),nonev=n*sum(w[k]*(g*(1-q[k][1])+(1-g)*(1-q[k][0])) for k in range(3)))
+    g=np.asarray(g);o=dict(kind=kind,n=n,w=str(np.round(w,4).tolist()),g=str(g.tolist()),tied=len(set(g))==1,small=n*min(np.dot(w,g),1-np.dot(w,g)),q=str(np.round(q,4).tolist()),odds=odds,ok=T/R,r=D.r.median(),const=D.const.mean(),zero=D.zero.mean(),len=D.len.median(),rejW=D.rejW.mean(),rejS=D.rejS.mean(),len_or=D.len_or.median(),
+        events=n*sum(w[k]*(g[k]*q[k][1]+(1-g[k])*q[k][0]) for k in range(3)),nonev=n*sum(w[k]*(g[k]*(1-q[k][1])+(1-g[k])*(1-q[k][0])) for k in range(3)))
     seen=~D.const
     for s in RULES:
         lo,hi=D[s+"_lo"],D[s+"_hi"];o[s]=1-lo.mean()-hi.mean();o[s+"_side"]=max(lo.mean(),hi.mean());o[s+"_seen"]=1-(lo|hi)[seen].mean() if seen.mean()>.05 else np.nan
@@ -81,7 +86,7 @@ def one(j):
 def laws(m,seed,R):
     rng=np.random.default_rng(seed);J=[];kinds=["one","two","natural","tilt","static"]
     for s in range(m):
-        kind=kinds[s%5];n=int(rng.choice([1000,3000,8000,20000]));w1=10**rng.uniform(-2.3,-.4);w2=0 if kind not in("two","tilt","static") else 10**rng.uniform(-2.3,-.5);g=float(rng.choice([.05,.1,.2,.3,.5,.7,.9]))
+        kind=kinds[s%5];n=int(rng.choice([1000,3000,8000,20000]));w1=10**rng.uniform(-2.3,-.4);w2=0 if kind not in("two","tilt","static") else 10**rng.uniform(-2.3,-.5);g=tuple(rng.choice([.05,.1,.2,.3,.5,.7,.9],3).tolist()) if s//5%2 else (float(rng.choice([.05,.1,.2,.3,.5,.7,.9])),)*3
         q=[tuple(float(1/(1+np.exp(-rng.uniform(-5,3)))) for _ in range(2)) for _ in range(3)];J.append((kind,n,(1-w1-w2,w1,w2),g,q,float(rng.choice([.5,.8,1.05,1.25,2.,4.])),R,seed*100000+s))
     return J
 def report(D):

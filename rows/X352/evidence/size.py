@@ -7,7 +7,7 @@ floor=k[lo>=.92].min();ceil=k[hi<=.98].max();side=k[lo<=.04].max()
 print("floor passes from %d (%.4f); [.92,.98] up to %d (%.5f); a side passes up to %d (%.5f)"%(floor,floor/n,ceil,ceil/n,side,side/n))
 ge=lambda p,c:stats.binom.sf(c-1,n,p);le=lambda p,c:stats.binom.cdf(c,n,p)
 #       coverage, below, above of the new rule; coverage of the declared control (None: no control on the floor)
-C={"mediation_rare":(.978,.0005,.022,.744),"skewed":(.9803,.0112,.0085,.9118),"skewed_or":(.9780,.0110,.0110,.9085),"hidden_side":(.9925,.0003,.0073,.8507),"empty_side":(.9690,.0195,.0115,.7155),"shared_rare":(.9810,.0190,0.,.8847),"natural":(.9915,.0085,0.,.8858),"tilt":(.9770,.0168,.0063,None),"large":(.9485,.0290,.0225,None),"two_ways":(.9450,.0290,.0260,None),"regimens":(.9760,.0040,.0200,None)}
+C={"mediation_rare":(.990,0.,.010,.753),"skewed":(.9815,.0100,.0085,.9118),"skewed_or":(.9788,.0103,.0110,.9085),"hidden_side":(.9925,.0003,.0073,.8507),"empty_side":(.9750,.0180,.0070,.7155),"two_parts":(.9968,0.,.0032,.8638),"shared_rare":(.9810,.0190,0.,.8847),"natural":(.9697,.0061,0.,.8657),"tilt":(.9765,.0180,.0055,None),"large":(.9497,.0283,.0220,None),"two_ways":(.9532,.0200,.0267,None),"regimens":(.9775,.0075,.0150,None)}
 tot=1.
 for c,(p,b,a,w) in C.items():
     g=[ge(p,floor)]
@@ -19,5 +19,5 @@ for c,(p,b,a,w) in C.items():
 def paired(d,p,q,m):
     """Lower 99% end of a paired difference of miss rates over m, one rate nested in the other."""
     v=d-(p-q)**2;s=np.sqrt(v/n);return stats.norm.cdf((p-q-m)/s-stats.norm.ppf(.995))
-for nm,p,q,m in(("tilt, below: today over new",.0665,.0168,.03),("tilt, below: reversed sign over new",.0450,.0168,.015)): x=paired(p-q,p,q,m);tot-=1-x;print(nm,"%.4f"%x)
+for nm,p,q,m in(("tilt, below: today over new",.0668,.0180,.03),("tilt, below: reversed sign over new",.0483,.0180,.015)): x=paired(p-q,p,q,m);tot-=1-x;print(nm,"%.4f"%x)
 print("all gates together at least %.3f"%tot)
