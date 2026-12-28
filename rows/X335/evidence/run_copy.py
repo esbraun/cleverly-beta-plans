@@ -14,6 +14,8 @@ LAWS = {  # node-2 blip (1, L2, A1), node-1 effect (1, W1), effect of A1 on L2
     "weak": dict(blip2=(0, 0.15, 0), blip1=(0, 0.15)),
     "const05": dict(blip2=(0.05, 0, 0), blip1=(0.05, 0)),
     "const1": dict(blip2=(0.1, 0, 0), blip1=(0.1, 0)),
+    "rare": dict(g1=(0.8, -2.5), g2=(-2, 0.3, 0.4)),               # a rare arm at both nodes, no effect
+    "confounded": dict(g1=(3, -1), g2=(-0.2, 1.5, 0.8), main=(-0.2, 1.5, -0.5, 1)),
     "const2": dict(blip2=(0.2, 0, 0), blip1=(0.2, 0)),
 }
 CELLS = {k: dict(law=k) for k in LAWS}
@@ -24,6 +26,8 @@ CELLS |= {
     "const05_mean": dict(law="const05", node1="mean", node2="mean"),
     "const2_mean": dict(law="const2", node1="mean", node2="mean"),
     "null_mean1": dict(law="null", node1="mean"),
+    "rare_known": dict(law="rare", known=True), "rare_n8000": dict(law="rare", n=8000),
+    "rare_v5": dict(law="rare", V=5),
     "null_binary": dict(law="null", node1="binary", node2="binary"),
     "const05_binary": dict(law="const05", node1="binary", node2="binary"),
     "const1_binary": dict(law="const1", node1="binary", node2="binary"),

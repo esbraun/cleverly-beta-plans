@@ -1,6 +1,6 @@
 """The three-node copy: law, learners and folds of ``_learned_regimen_k3_law`` in numpy.
 
-Same term as regimen_copy (forms ``exact`` and ``kept``). The value of each fold's rules is summed
+Same term as regimen_copy (forms ``exact``, ``exactg`` and ``kept``). The value of each fold's rules is summed
 over (W2, L2, L3) and a grid of W1. Arguments: name, seconds, processes, offset, folder.
 """
 import os, sys, time, json, itertools
@@ -66,13 +66,13 @@ def one(job):
         truth[v] = np.sum(MASS * pr * K3.qbar0(a1, a2, a3, *g.T))
     d = d[:, :n]; X = [x[:n] for x in X]
     # mechanism
-    cum = np.ones((n, V)); GG = []
+    cum = np.ones((n, J)); GG = []
     for t in range(3):
         rows = np.ones(n, bool) if t == 0 else C[:, t - 1]
         h = np.column_stack([np.ones(n), W[:, :2 + t], A[:, :t]])
-        p = expit(h @ R.logistic(h[rows], A[rows, t], S[rows][:, :V]))
+        p = expit(h @ R.logistic(h[rows], A[rows, t], S[rows]))
         h = np.column_stack([h, A[:, t]])
-        c = expit(h @ R.logistic(h[rows], C[rows, t].astype(float), S[rows][:, :V]))
+        c = expit(h @ R.logistic(h[rows], C[rows, t].astype(float), S[rows]))
         cum = cum * np.where(A[:, t][:, None] == 1, p, 1 - p) * c; GG.append(np.clip(cum, .01, 1))
 
     def recursion(rl, tr):
@@ -85,10 +85,10 @@ def one(job):
             c = C[:, t]; Q[t] = np.clip(X[t] @ R.least_squares(X[t][c], Q[t + 1][c], (St * F[t])[c]), 0, 1)
         return F, Q
 
-    def curve(F, Q, r, col, v):
+    def curve(F, Q, r, col, g):
         out = Q[0][r, col]; nxt = [Q[1][r, col], Q[2][r, col], y[r]]
         for t in range(3):
-            out = out + F[t][r, col] / GG[t][r, v] * (nxt[t] - Q[t][r, col])
+            out = out + F[t][r, col] / GG[t][r, g] * (nxt[t] - Q[t][r, col])
         return out
 
     F, Q = recursion(np.arange(V), np.arange(V)); r = np.arange(n)
@@ -106,18 +106,18 @@ def one(job):
     ov = [(v, u) for v in range(V) for u in range(V) if u != v]
     PF, PQ = recursion(np.arange(V, J), np.arange(V, J))
     KF, KQ = recursion(np.array([index[o] for o in ov]), np.array([o[0] for o in ov]))
-    for name_, (FF, QQ) in {"exact": (PF, PQ), "kept": (KF, KQ)}.items():
+    for name_, (FF, QQ) in {"exact": (PF, PQ), "exactg": (PF, PQ), "kept": (KF, KQ)}.items():
         T = np.zeros((V, V))
         for k, (v, u) in enumerate(ov):
             rr = np.flatnonzero(fold == v)
-            T[v, u] = size[v] * np.mean(base[rr] - curve(FF, QQ, rr, index[v, u] - V if name_ == "exact" else k, v))
+            T[v, u] = size[v] * np.mean(base[rr] - curve(FF, QQ, rr, k if name_ == "kept" else index[v, u] - V,
+                                                           index[v, u] if name_ == "exactg" else v))
         out[name_] = np.sum(T * T.T); out[name_ + "_sq"] = np.sum(T * T)
     return out
 
 
 if __name__ == "__main__":
     import run_copy
-    run_copy.FORMS = ("exact", "kept")
     name, secs, procs, off = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
     t0, rows, i = time.time(), [], off
     with Pool(procs) as pool:

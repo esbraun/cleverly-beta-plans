@@ -1,7 +1,8 @@
 """The term computed with the package's own regressions, for any learner and node count.
 
 ``fit(...)`` runs the shipped LTMLE fit, then learns the rules without each pair of folds and runs
-their recursion on the same rows (form ``exact``). Arguments: learner, law, folds, rows, seconds,
+their recursion on the same rows, with the fold's own mechanism (form ``exact``) and with the
+mechanism refitted on those rows too (form ``exactg``, the shipped one). Arguments: learner, law, folds, rows, seconds,
 seed offset, folder. Learners: declared, boost, forest.
 """
 import os, sys, time, json, warnings
@@ -10,7 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, pandas as pd
 import regimen_copy as R
 from cleverly.longitudinal import LTMLE, LearnedRegimen, estimator as M, learned as LR
-from cleverly.longitudinal.sequential import untargeted_recursion
+from cleverly.longitudinal.sequential import fit_mechanism, untargeted_recursion
+from cleverly.learners.crossfit import Folds
 L = R.L
 HOLD = {}
 _learn, _fit = M.learn_fold_rules, M.fit_learned_regimen
@@ -63,7 +65,7 @@ def term():
     a = np.asarray(folds.assignment)
     y = LR.seed_carried(data, k["scaler"], horizon=data.n_times)
     own = curve(data, plan, mech, k["g_bounds"], {s.time: np.asarray(s.initial) for s in out.steps}, y)
-    T = np.zeros((V, V))
+    T, TG = np.zeros((V, V)), np.zeros((V, V))
     for u in range(V):
         for v in range(u + 1, V):
             train = (a != u) & (a != v)
@@ -74,9 +76,12 @@ def term():
                 cause=None, outcome_learner=k["outcome_learner"], pseudo_learner=k["pseudo_learner"], fit_rows=train,
                 bounds=k["node_bounds"])
             initial = {data.n_times - i: np.asarray(node.initial) for i, node in enumerate(nodes)}
-            moved = own - curve(data, pair, mech, k["g_bounds"], initial, y)
-            T[v, u] = moved[a == v].sum() / data.n; T[u, v] = moved[a == u].sum() / data.n
-    return float(np.sum(T * T.T)), float(np.sum(T * T))
+            refit = fit_mechanism(data, [pair], treatment_learner=L.nuisance_learner(),
+                censoring_learner=L.nuisance_learner(), folds=Folds.single(data.n), fit_rows=train)
+            for into, m in ((T, mech), (TG, refit)):
+                moved = own - curve(data, pair, m, k["g_bounds"], initial, y)
+                into[v, u] = moved[a == v].sum() / data.n; into[u, v] = moved[a == u].sum() / data.n
+    return tuple(float(np.sum(x)) for x in (T * T.T, T * T, TG * TG.T, TG * TG))
 
 
 def learners(name):
@@ -103,7 +108,7 @@ if __name__ == "__main__":
         o, p = learners(name)
         r = LTMLE(LearnedRegimen(), n_folds=V, random_state=i, outcome_learner=o, pseudo_learner=p,
                   treatment_learner=L.nuisance_learner(), censoring_learner=L.nuisance_learner()).fit(L.draw(n, i), **L.COLUMNS)
-        e = r.estimates[L.ESTIMAND]; c, sq = term()
-        rows.append(dict(psi=e.psi, var=e.std_error**2, truth=truth, exact=c, exact_sq=sq)); i += 1
+        e = r.estimates[L.ESTIMAND]; c, sq, cg, sqg = term()
+        rows.append(dict(psi=e.psi, var=e.std_error**2, truth=truth, exact=c, exact_sq=sq, exactg=cg, exactg_sq=sqg)); i += 1
     d = pd.DataFrame(rows); d.to_csv(f"{folder}/pkg_{name}_{V}_{n}_{off}.csv", index=False)
     print(len(d), (time.time() - t0) / len(d))

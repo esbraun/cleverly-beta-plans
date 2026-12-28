@@ -23,8 +23,12 @@ L.MASS = np.full(101, 0.02); L.MASS[[0, -1]] /= 2.0; L.MASS *= 0.25
 Z = 1.959963984540054
 
 
-def set_law(blip2=(0, 0, 0), blip1=(0, 0), l2a=0.0):
+G1, G2, MAIN = L.G1, L.G2, L.Y_MAIN
+
+
+def set_law(blip2=(0, 0, 0), blip1=(0, 0), l2a=0.0, g1=G1, g2=G2, main=MAIN):
     L.Y_BLIP2, L.Y_BLIP1, L.L2_MEAN = tuple(blip2), tuple(blip1), (0.5, 0.2, l2a)
+    L.G1, L.G2, L.Y_MAIN = tuple(g1), tuple(g2), tuple(main)
 
 
 def logistic(X, y, M, tol=1e-9, ridge=1e-6, start=None):
@@ -94,7 +98,7 @@ def select(X, y, M, solve, kind):
     return np.where(out[0] + (X.shape[1] - 1) * np.log(m) < out[1], full, null)
 
 
-def fit(frame, fold, V, node1="declared", node2="declared", truth=True, forms=("exact",), bic=False):
+def fit(frame, fold, V, node1="declared", node2="declared", truth=True, forms=("exact",), bic=False, known=False):
     n = len(frame)
     w1, w2 = frame.W1.to_numpy(), frame.W2.to_numpy()
     a1, c1 = frame.A1.to_numpy(), frame.C1.to_numpy() == 1
@@ -140,8 +144,9 @@ def fit(frame, fold, V, node1="declared", node2="declared", truth=True, forms=("
     cols = J if "exactg" in forms else V
     P = []
     for rows, X, t in parts:
-        p = expit(X @ logistic(X[rows], t[rows], S[rows][:, :cols]))
-        P.append(p)
+        P.append(expit(X @ logistic(X[rows], t[rows], S[rows][:, :cols])))
+    if known:
+        P = [np.tile(p[:, None], (1, cols)) for p in (L.g1(w1, w2), L.c1(w1), L.g2(l2, a1), L.c2(l2))]
     p1 = np.where(a1[:, None] == 1, P[0], 1 - P[0]) * P[1]
     p12 = p1 * np.where(a2[:, None] == 1, P[2], 1 - P[2]) * P[3]
     g1, g12 = np.clip(p1, 0.01, 1), np.clip(p12, 0.01, 1)
