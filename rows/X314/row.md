@@ -4,7 +4,7 @@ title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
 status: waiting for independent review of [plan rev 13](plan.md) at library 770aa786cdda
 hold: no launched run and no cleverly-tmle merge until no registered property cell of the affected studies loses fits that today's code returns, and the movement-limit rule can be passed, see [the fifth review](independent-plan-review-5.md)
 owner: Codex X314
-next: Independent reviewer, check [the responses](independent-plan-review-5-response.md), the remaining likelihood refusals, all affected cells and movement rule. Keep the hold pending resolution including finding 4.
+next: Independent reviewer, check [the responses](independent-plan-review-5-response.md), the two refusals left, all affected cells and the movement rule. Finding 4 is open.
 ---
 
 ## Log
@@ -40,4 +40,4 @@ next: Independent reviewer, check [the responses](independent-plan-review-5-resp
 - 2026-12-24: Pushed `codex/x314-availability-fix` @ 26a892ca2a3b0dbeae753083b1e5956a1c09a555 for the focused outside repeat. [Missing](missing-code-review-12.md), [outcome](outcome-code-review-12.md) and [movement](movement-review-12.md) reviews clean. [Caller review](coupling-review-12.md) requires X141 trace synchronization before harness use or release. No fixture expansion, study or clearance.
 - 2026-12-25: X140 (cleverly-tmle #1320 at 38840381b4dd) goes first on `docs/roadmap.md`. X314 at 26a892ca2a3b remains held. Build its later F44(f) edit on the merged roadmap.
 - 2026-12-25: [Fifth independent review](independent-plan-review-5.md): 2 blockers, 1 major. The repairs work, but two registered studies lose fits that today's code returns: 33 of 40 in `composite-missing-drtmle` `mechanism_drift`, 19 of 240 in `projection-methods`. Hold kept.
-- 2026-12-27: [Rev 13](plan.md) and [answers to review 5 findings 1–3](independent-plan-review-5-response.md) at 770aa786cdda. Targeted checks only. Hold retained pending independent review.
+- 2026-12-27: [Rev 13](plan.md) and [answers to findings 1 to 3](independent-plan-review-5-response.md) at 770aa786cdda. Hold kept.
