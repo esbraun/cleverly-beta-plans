@@ -1,2 +1,0 @@
-{('arms', 'exact'): 112, ('arms', 'high'): 5, ('arms', 'large'): 26, ('arms', 'refused'): 86, ('dose', 'exact'): 124, ('dose', 'high'): 5, ('dose', 'large'): 35, ('dose', 'refused'): 73, ('panel', 'exact'): 97, ('panel', 'high'): 38, ('panel', 'large'): 23, ('panel', 'refused'): 76}
-{('arms', 'exact'): 116, ('arms', 'high'): 8, ('arms', 'large'): 25, ('arms', 'refused'): 79, ('dose', 'exact'): 131, ('dose', 'high'): 1, ('dose', 'large'): 38, ('dose', 'refused'): 68, ('panel', 'exact'): 86, ('panel', 'high'): 45, ('panel', 'large'): 28, ('panel', 'refused'): 75}

@@ -1,5 +1,0 @@
-CW 1.3 n=2000 default d=16 draws=120 err=0 78s | survival 0.0083 (0.0083) stat/df 0.705 (0.038) | censoring 0.8750 (0.0302) stat/df 4.463 (0.226)
-CWc 1.5 n=2000 default d=16 draws=120 err=0 102s | survival 0.0333 (0.0164) stat/df 0.695 (0.048) | censoring 0.8750 (0.0302) stat/df 5.005 (0.245)
-C  n=20000 inter d=50 draws=48 err=0 571s | survival 0.0208 (0.0206) stat/df 0.852 (0.057) | censoring 0.0417 (0.0288) stat/df 0.822 (0.070)
-C  n=8000 inter d=32 draws=80 err=0 183s | survival 0.0125 (0.0124) stat/df 0.771 (0.042) | censoring 0.0500 (0.0244) stat/df 0.914 (0.053)
-C  n=2000 inter d=16 draws=400 err=0 76s | survival 0.0375 (0.0095) stat/df 0.882 (0.026) | censoring 0.0300 (0.0085) stat/df 0.812 (0.025)
