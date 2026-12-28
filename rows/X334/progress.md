@@ -2,9 +2,9 @@
 
 ## Current state
 
-- State: plan rev 10 is ready for implementation. The independent challenge and its repeat are closed, and no hold is set. No library code exists.
-- Branches: none in cleverly-tmle.
+- State: the code is built and needs a repair run. Plan rev 11 settles the questions of the build. No hold is set.
+- Branches: `codex/x334` in cleverly-tmle, at `ffab8a24`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: code and tests (sections 3 and 4 of the plan). Before any code, find the gates that read an SE or a length, and check the list of groups with a low r (section 5).
+- Next step: the repair run against plan rev 11 (section 3 item 6, T11), then the review of the finished change.

@@ -267,7 +267,7 @@ No estimand, family or engine is added. The key of a declared fit holds the guar
 | --- | --- |
 | [X356](../X356/plan.md), same code, plan stage | **build X359 first.** X356 exists for two causes. D2, the alternation reading raw columns, disappears here together with the bars, the stall rule and most of the record mapping of its section 3.4. D1 stays: a tree fitted to `φ_j · residual` depends on the coding, so its canonical basis is still needed as the target of `fit_reduced`, a much smaller change. If X356 is built first, that mapping is written and then deleted. X356 rev 3 states the opposite order; its thread has paused it, and it returns to planning when this plan is final |
 | [X351](../../archive/closed/2026-12-28-X351.md), merged as cleverly-tmle 1349 | no conflict: it clears its flag in the DR loops, and the projection loop goes away. The second to merge drops the flag's line and the sentence that `DRTMLE` projections still read raw steps |
-| [X333](../X333/plan.md), cleverly-tmle PR 1344 | its R2 refuses an unidentified update of (8) before any learner, and must keep running for both forms. The span step is for (9) and (10) only and never hides a rank failure of (8). Build on its merge |
+| [X333](../../archive/closed/2026-12-28-X333.md), cleverly-tmle PR 1344 | its R2 refuses an unidentified update of (8) before any learner, and must keep running for both forms. The span step is for (9) and (10) only and never hides a rank failure of (8). Build on its merge |
 | [X361](../X361/scope.md) | takes E2 to arm means, and can reuse the shift form |
 
 ## 9. Settled in review
