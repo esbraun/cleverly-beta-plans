@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Say how far the optimal rule's value interval can be trusted as covariates grow](scope.md)
-status: X332 merged in; study declared at cleverly-tmle 7245d8dd, design reviewed, ready to run in three shards
+status: study passed and registered; cleverly-tmle PR 1358 open, waiting for CI
 owner: thread "Build optimal-rule interval fix [X331]"
-next: run the study ([brief](study-brief.md)), merge the shards, read the gates
+next: merge PR 1358 when CI is green, then close the row
 ---
 
 ## Log
@@ -28,3 +28,5 @@ next: run the study ([brief](study-brief.md)), merge the shards, read the gates
 - 2026-12-28: X332 is on main and merged into the branch. No row of either rule is left in the support registry, and one source scan covers both additions to an estimate.
 - 2026-12-28: study declared at cleverly-tmle 7245d8dd with X332's standard error ([plan](plan.md) section 5a). A pilot of 29,500 package fits: the six gated settings cover .958 to .970, the controls .885 and .889, and all pass together with a chance of .999. The primary moved to 2 covariates.
 - 2026-12-28: [design review](design-review.md): 0 blockers, 4 should-fix, 7 nits, answered; the repeat review found one text nit, fixed. Next is the run.
+- 2026-12-28: study run at 7245d8dd in three shards, 98,000 fits, none failed. The primary and all 8 cells with a verdict pass: coverage .957 to .971, .840 to .949 without the allowance, controls .889 and .893. Reported without a gate: .911 to .976 at small effects and .206 to .552 with a model whose terms BIC picks.
+- 2026-12-28: study registered, and its claims [reviewed](claims-review.md): 0 blockers, 5 should-fix, 5 nits. cleverly-tmle PR 1358 opened.

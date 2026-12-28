@@ -1,7 +1,7 @@
 ---
 priority: S3
 title: [Read the stored policy in the longitudinal balance table](scope.md)
-status: free; after X362 merges
+status: free
 owner: none
 next: confirm it, rank it, then the small fix ([scope](scope.md))
 ---

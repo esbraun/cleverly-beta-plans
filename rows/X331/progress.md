@@ -5,7 +5,7 @@
 - State: code, tests and docs of plan sections 2b, 3, 4 and 6 are written. The study is declared and reviewed, not run.
 - Branches: cleverly-tmle `claude/project-thread-bfil0o`, from main `102bf605`, with main `f51e492a` merged in, head `7245d8dd`.
 - Open PRs: none. The code PR waits for the study.
-- Running jobs: none.
+- Running jobs: three shards of `learned-rule-optimal-regret` asked for (checkpoint branches `claude/x331-s1-ckpt` to `s3-ckpt`).
 - Open decisions: none.
 - Next step: three runner shards ([brief](study-brief.md)), merge them at the pinned commit, read the gates, register the study, write its evidence page, the small-effects text (plan section 7) and the printed reason from the numbers.
 - For the code PR: label `full-ci`. The documentation check wants a waiver for the user-guide pages data-design, estimands, policies, refutation and sensitivity (none mentions the optimal rule) and for the names `fold_effect_spread`, `fold_effect_spread_by_level`, `fold_spread` and `reported_slope` (internal helpers).
@@ -36,3 +36,5 @@ One dated entry per step, newest last.
 - 2026-12-25: implementation review and independent review, both answered; head `eb9eb8a0`.
 - 2026-12-25: main `1cc77dba` merged, head `0fd0349e`. X319's `_reported_slope` in `inference/results.py` is this branch's property `ParameterEstimate.reported_slope`.
 - 2026-12-28: X332 merged in; study written, piloted, declared at `7245d8dd` and design-reviewed. The pilot parts were scratch; the summary is in the study's pilot file.
+- 2026-12-28: the hand-resolved merge of X332 (`5979df3d`) was [reviewed](merge-review.md): the combined code is correct; one wrong docs sentence, one repeated note and three nits, all fixed after the pinned commit. No run result depends on them. Three runners asked for.
+- 2026-12-28: run merged and committed (`085b8f1e`), study registered, main merged, claims reviewed, PR 1358 opened. The printed reason and the guide name models that choose their own terms as the worst case.

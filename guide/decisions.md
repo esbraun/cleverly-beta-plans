@@ -8,7 +8,8 @@ same plans PR.
 
 | date | decision |
 | --- | --- |
-| 2026-12-25 | Every new statistical plan gets an independent challenge before any library code. The row reviews itself once and gets one independent review at each of the two steps, with repeats only where the rule asks for one ([early challenge](early-challenge.md)). A five-row trial came first (Eric, decision card). |
+| 2026-12-28 | A statistical plan goes to its independent challenge from the first complete draft, for at most two rounds, with no review by its own row before that. Its code may be built by another agent than the plan's author ([early challenge](early-challenge.md); Eric, decision card). |
+| 2026-12-25 | Every new statistical plan gets an independent challenge before any library code. The finished change gets one independent review ([early challenge](early-challenge.md)). A five-row trial came first (Eric, decision card). |
 | 2026-12-24 | The support registry is reorganized once (X330), with every label unchanged (Eric, decision card). Done in cleverly-tmle PRs 1322 and 1323. [Carry an older branch over](registry-split.md). |
 | 2026-12-22 | CI must stay under 1.5 hours, and its checks must stay meaningful. A PR re-verifies only the studies it changes (Eric, decision card). Heavy checks of the rest run on main, and not more often than a library needs, since it is not an app in production: the full matrix daily, every cell of the largest studies weekly and before a release ([runs on main](process.md#runs-on-main)). |
 | 2026-12-21 | A study reruns only when a change is meant to fix it, or on strong reason to believe its passing result is false ("we dont rerun just if a change might move it"). In doubt, the result stands. A seeding-only change is the usual case of one that stands. Rule: [studies](studies.md#when-a-study-reruns). |

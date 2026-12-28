@@ -68,7 +68,8 @@ checkouts and second clones filled the local disk in 2026-12: a full cleverly-tm
 3.9 GB and a full clone's history 8 to 14 GB, against 0.4 GB and 0.25 GB for lean ones.
 
 - **One clone of each repo per machine**, lean and blobless. A study, an audit, a queue or a probe
-  gets a worktree of it, never a clone of its own. To make the clone (Git Bash on Windows):
+  gets a worktree of it, never a clone of its own. The one exception is a
+  [throwaway clone](#throwaway-clones-for-bulk-data). To make the clone (Git Bash on Windows):
 
   ```bash
   git clone --filter=blob:none --no-checkout <repo url> <folder> && cd <folder>
@@ -94,8 +95,11 @@ checkouts and second clones filled the local disk in 2026-12: a full cleverly-tm
   `.gitignore` drops them: use `git add -f --sparse <path>`. In cleverly-tmle it exits 1 on a new
   file that the patterns leave out and stages the rest: bring the study back, then add again. In
   both, read `git status --ignored` before you commit results.
-- **Reading old data.** `git show <commit>:<path>` fetches one file. Never run `git ls-tree -l`,
-  or `git log -p` without a path: they fetch every left-out file, one at a time.
+- **Reading old data.** The clone delays a download, it does not avoid it: a command that needs a
+  file's content or size fetches the file, and `.git` keeps it for good. `git gc` does not remove
+  it. `git show <commit>:<path>` fetches one file. Never run `git ls-tree -l`, `git grep` over an
+  old commit, or `git log -p` or `git diff` across study data without a path. For names and hashes
+  use `git ls-tree -r` without `-l`: two files with one hash are the same file.
 - **Remove the worktree when its branch merges or its job ends**: check that `git status
   --ignored` shows only tool caches and that its HEAD is pushed, then `git worktree remove <path>`.
   That command deletes ignored files without a warning, uncommitted `.gz` results included.
@@ -103,6 +107,37 @@ checkouts and second clones filled the local disk in 2026-12: a full cleverly-tm
   ([scratch and caches](studies.md#scratch-and-caches)), or the weekly sweep cannot clear them.
 - **Environments.** Build each worktree's `.venv` with `uv` on the same drive as the uv cache: the
   files are hard links, so a new one costs about 0.1 GB. `pip` copies them instead.
+
+### Throwaway clones for bulk data
+
+Every worktree of a clone shares its `.git`, so bulk data that passes through one worktree stays
+after the worktree is gone. By 2026-12-28, six days after they were made, the two lean clones on
+the local machine held 5.0 and 5.5 GB in `.git`: pushed study results in one, downloaded row data
+in the other. So on a machine that outlives a session, use a throwaway clone when a job
+
+- commits more than about 100 MB of results or checkpoints in all, or
+- reads the row data of many files or old commits, such as a check of a run branch against main.
+
+This is the one exception to the single-clone rule in cleverly-tmle's `CLAUDE.md`. Make it with the
+lean clone commands above and bring back only the data the job uses. Name its folder on the job's
+`Scratch:` line ([scratch and caches](studies.md#scratch-and-caches)). Never put it under
+`cleverly/runs`, where the weekly sweep deletes idle folders without a git check. On the local
+machine put it directly in `~/x151-regen`, where the sweep lists it. Commit and push
+from it, and make the job's checkpoint worktree from it too. A small job keeps using a worktree of
+the lean clone.
+
+**Before you delete any clone**, this one or an old one, check in every tree that `git worktree
+list` shows:
+
+- `git status --ignored` shows only tool caches. Uncommitted `.gz` results show up only there.
+- HEAD, detached or not, is on GitHub.
+
+Then check in the clone that `git stash list` is empty and that every local branch is on GitHub.
+Remove the linked worktrees first, then the clone. A throwaway clone goes when the run is
+registered, or when the check has reported.
+
+If a lean clone's `.git` has grown past about 2 GB, only a new clone in its place shrinks it.
+Replace it when no process or open job uses it or its worktrees, and it passes the same checks.
 
 ## The local machine
 

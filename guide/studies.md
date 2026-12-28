@@ -39,7 +39,9 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
 - the branch and the exact commit (the run guard needs HEAD equal to a pushed upstream and a clean
   tree), in a worktree of the machine's one clone, with the `git sparse-checkout add` line for this
   study and for each other study the run reads
-  ([checkouts](environment.md#checkouts-and-disk-space));
+  ([checkouts](environment.md#checkouts-and-disk-space)). On the local machine, a run that commits
+  more than about 100 MB, checkpoints included, uses a
+  [throwaway clone](environment.md#throwaway-clones-for-bulk-data) instead;
 - the cells, the exact commands, and `nproc --all` for the job count;
 - `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS` and
   `NUMEXPR_NUM_THREADS` set to 1;
@@ -182,10 +184,12 @@ someone notices a full disk.
   row thread confirmed receipt, deletes its `Scratch:` folders. A declared run with `--keep-cache`
   keeps its run scratch for audit until its results PR merges; the row thread (or the local queue
   thread, for a local job) then deletes it. A subagent deletes its `{SCRATCH}` before it returns,
-  unless its report cites a file there.
+  unless its report cites a file there. A throwaway clone goes later, when the run is registered,
+  and only after [its checks](environment.md#throwaway-clones-for-bulk-data).
 - **Delete at row close.** `tools/plans.py close-row` prints every `Scratch:` line in the row's
   files before deleting them; the closing thread deletes each folder that still exists (or asks
-  the local queue thread to, for the local machine) and its worktrees.
+  the local queue thread to, for the local machine) and its worktrees. A throwaway clone goes only
+  after [its checks](environment.md#throwaway-clones-for-bulk-data).
 - **Keep on purpose.** To hold scratch past those points (an audit Eric asked for, a red cell
   under diagnosis), put a `.keep-scratch` file in the folder that says why and until when.
 - **Weekly sweep.** `python tools/scratch.py <folder>...` lists each top-level entry: entries named
@@ -226,7 +230,9 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
 - **Reading the log.** The local queue thread reads each Monday's log, deals with every `keep ...
   (uncommitted changes)` and `(HEAD is on no remote branch)` line older than a month (push, or
   ask the owner), and mentions the freed space in its next report. It also clears the
-  "checkouts" list: makes each full checkout lean, moves a second clone's work to a worktree, and
+  "checkouts" list: makes each full checkout lean, leaves a live job's
+  [throwaway clone](environment.md#throwaway-clones-for-bulk-data), deletes a finished job's after its
+  checks, moves any other second clone's work to a worktree, and
   deletes the scratch of closed rows ([checkouts](environment.md#checkouts-and-disk-space)). Run it by hand with
   `python tools/local_sweep.py` (a dry run) before any large first sweep.
 
