@@ -8,9 +8,9 @@ screen and the label rows whose evidence they decide.
 | part | code | state |
 | --- | --- | --- |
 | size pilot | `tests/studies/outcome_floor_targeting_pilot.py` | done, 16,200 samples and none lost, [brief](brief-pilot.md) |
-| new study | `tests/studies/outcome_floor_targeting.py`, not registered yet | [brief](brief-study.md), three shards, commit `12fe60a9`, about 44 CPU-hours |
+| new study | `tests/studies/outcome_floor_targeting.py` | registered at `8ae8ec3f` of the study branch, [brief](brief-study.md) |
 | derivative C-TMLE (plan 5.3) | `ctmle-derivative`, property cells at "auto" | rerun and registered at `e59fdeb8` of the study branch; 21 of 21 property cells, 6 of 6 truth tests and 3 of 3 comparisons pass |
-| screen of the registered studies (plan 5.2) | `tests/diagnostics/x337_outcome_floor/screen.py`, list in `studies.csv` beside it | reviewed four times; [brief](brief-screen.md), four shards, commit `12fe60a9`, about 62 CPU-hours |
+| screen of the registered studies (plan 5.2) | `tests/diagnostics/x337_outcome_floor/screen.py`, list in `studies.csv` beside it | 3 of 4 shards read, [brief](brief-screen.md); probe: [brief](brief-probe.md), three shards |
 
 ## Choices made here
 
@@ -70,6 +70,12 @@ Shards 1 to 3 of 4 are read (158 studies), all with the tool at `df7b4bcf` or la
 - `learner-assessment-longitudinal`, `long-horizon-sdr` and `long-horizon-categorical-ltmle` read "defect": some draws have no standard error, in both trees alike.
   The library withheld them before X337, and their rows in `recorded-before.md` say so.
 - `learner-assessment-reassignment` reads "incomplete" and is read by hand.
+- `structural-nested-mean` reads "defect" as well: its six two-fold cells are refused in both trees alike, by a guard newer than the record. Its other cells do not move.
+- **The screen fits the committed draws.** Each of the 15,101 primary estimates of the old tree with a standard error equals the committed one to 1e-6 SE, except in `blip-projection-ladder`. In 27 of 158 studies some
+  property estimates of the old tree differ from the record, mostly in band cells and by at most .27 SE outside the studies with a missing standard error, `blip-projection-ladder` and `variable-importance`.
+  X337 cannot be the cause, since the old tree has none of it.
+- **Open, not X337:** in `blip-projection-ladder` the learned estimates of all 17 samples differ from the record by up to .35 SE, with no bias to one side. Its row in
+  `recorded-before.md` says that no point estimate moves. Both trees of the screen agree with each other, within 2e-5.
 - **Shard 4 runs** (relaunched 12-28 02:18Z, 78 studies). `deep-ltmle-stack` was taken out: its property loop is not one of those that the tool
   captures, so the tool fitted the whole declared run. It needs a small paired reading of its own.
 
