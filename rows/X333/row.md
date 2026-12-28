@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: first part reviewed, nothing open, PR 1344 in CI. Second part (R1, R4) built, implementation review closed, not pushed: [part2.patch](part2.patch) on cleverly-tmle `2b5d3a921751`
+status: first part merged (cleverly-tmle PR 1344). Second part (R1, R4): waiting for independent review at cleverly-tmle `390cb8f355e0`, merge base `df2ab600c6d9`
 owner: thread "Build rare-feature fix for working models"
-next: merge PR 1344 with green CI. Then push the second part to `claude/project-thread-mb414w`, set the hold, and ask for its independent review. A hold set earlier would stop PR 1344 too
+next: close the findings of the independent review, then open the second PR from `claude/project-thread-mb414w` with [pr-body-2.md](pr-body-2.md) and merge it with green CI
+hold: no launch and no merge until the independent review of the second part is checked
 ---
 
 ## Log
@@ -27,6 +28,7 @@ next: merge PR 1344 with green CI. Then push the second part to `claude/project-
 - 2026-12-28: [repeat of the independent review](independent-review-repeat.md) at `99c12bd2` and its [check](independent-review-repeat-check.md): 1 major. The fix of finding 2 also stopped counting a stratum that the model's own rank check refuses. A tested patch is in `evidence-review/stratum_count.patch`. The hold stays until it is on the branch.
 - 2026-12-28: hold cleared. The commit `99c12bd2..56342e9b` was read against `evidence-review/stratum_count.patch` and is the same.
 - 2026-12-28: Eric chose the direction on a card: "Report, leave out that fold's values". R1 and R4 of plan rev 6 can be built, and merged after their reviews.
-- 2026-12-28: R1 and R4 built and tested on top of `56342e9b77fa` ([part2.patch](part2.patch)). They are pushed after PR 1344 merges.
+- 2026-12-28: R1 and R4 built and tested on top of `56342e9b77fa` (a patch, since pushed). They are pushed after PR 1344 merges.
 - 2026-12-28: implementation review of the second part ([report](implementation-review-part2.md), [repeat](implementation-review-part2-r2.md)): 1 blocker and 2 majors, all closed. It found a fault on main outside this row, opened as X366.
 - 2026-12-28: cleverly-tmle 1343 merged; main taken into PR 1344 at `2b5d3a921751`. The second part is rebased on that commit.
+- 2026-12-28: first part (R2, R3, R5, R6) merged as cleverly-tmle PR 1344, `df2ab600c6d9`. The second part is pushed at `390cb8f355e0` and waits for its independent review.
