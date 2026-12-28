@@ -135,6 +135,7 @@ The shift of the unit and level is the smaller of this and $\sum_c\sigma_c|m_c|$
 
 - **It does not assume equal predictions.** The regressions of two policies are fitted on their own followers, and those can differ. The second term pays for the difference. It is 0 when the predictions agree.
 - **Only at the last visit.** At an earlier visit the regression predicts the estimate of the later visits under the policy's own future, so two policies have two targets, and the sum stays. Two horizons have two outcomes, and the sum stays between them.
+- **Not in sequential IPW.** It has no outcome regression. A weighted mean predicts its own value in an empty history, so the errors of two policies differ. With a late start of no effect and two policies that differ in who stays treated, netting showed an interval that covered .41 of 200 samples, and the sum withholds it.
 - **Not where the last visit is a fitted tilt, not in a working-model coefficient, not at a level that an isotonic projection pooled, and not on the paths of the hazard model.** Those keep the sum, which is on the safe side.
 - **Rounding.** Two equal policies leave a shift near $10^{-16}$. What is left of a sum after a saving counts as 0 when it is at most $10^{-12}$ of the sum.
 - **A single mean does not change**, so no reported mean, and no contrast with a policy that has no empty history, is judged differently.
@@ -565,3 +566,7 @@ After the build, the 84 samples of `sdr_policy_k5` with an empty history were fi
 | 2 (minor) rounding of equal policies | adopted (2.2, T12) |
 | 3 (minor) T12 | adopted, with a mutant for each branch |
 | 4, 5 (nits) | adopted |
+
+### The implementation review of rev 10
+
+It found that the code netted a sequential IPW contrast too (the bullet in 2.2). It also found that a share was read as 0 when the treatment model gives no finite prediction, as the default model of `SequentialGComputation` does at an empty level. Such a share is now unknown, and it withholds. [implementation-review.md](implementation-review.md) has the table.

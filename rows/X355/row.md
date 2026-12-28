@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: waiting for independent review of the change at cleverly-tmle `452e02c1`, branch `claude/project-thread-wxqcm9`, merge base `f22542f3`
+status: waiting for independent review of the change at cleverly-tmle `6ff98ba7`, branch `claude/project-thread-wxqcm9`, merge base `59921343`
 hold: no launch and no merge until the independent review is checked
 owner: thread "Build interval rule for unseen histories [X355]"
 next: check the independent review's findings, finish the replay of the registered studies ([progress](progress.md)), then the PR
@@ -30,3 +30,4 @@ next: check the independent review's findings, finish the replay of the register
 - 2026-12-28: The rule, the warning, the tests and the docs are built. The [implementation review](implementation-review.md) found 1 blocker, 5 majors, 5 minors and 2 nits; the blocker (a jackknife fit with restricted means stopped once a risk was withheld) and the majors are fixed. The independent review is asked for.
 - 2026-12-28: The repeat of the implementation review found one more case of the blocker, on replicate designs with unequal units, fixed in `1ba609f0`.
 - 2026-12-28: The stopping rule applied. The replay of the registered studies turned a verdict: in `long-horizon-sdr`, the difference of two policies that share their empty histories lost 30 of 1,200 intervals, because each policy's possible error was added. Plan rev 10 counts an error at the last visit once, when the policies share the history. The [seventh plan review](plan-review-7.md) confirmed the derivation and found a case that meets the condition set beforehand for giving the change up, with an error of more than two standard deviations. The condition was restated for errors of at most one, openly in the plan's section 17. Built in `452e02c1`. The 84 affected samples were fitted again and lose nothing. The independent review is asked to read this part and to judge the restated condition.
+- 2026-12-28: The two independent reviews are back and wait for their check. The change is now `6ff98ba7`, PR 1352, and the replay of the registered studies is written in [studies.md](studies.md).

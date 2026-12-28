@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: waiting for independent review of one change, the netting that `6ad822cd` repairs (cleverly-tmle, against `d2ae27d3`)
+status: waiting for independent review of one change, the netting that `6ad822cd` repairs (cleverly-tmle, merge base `59921343`)
 owner: X343 implementation thread
 next: two texts and one cost line from the [check](independent-review-check.md); the reviewer reads the repaired netting once; then the sizes of the two larger hazard cells, the repeat of the design review and the runner brief
 hold: no launch and no merge until the reviewer has read the netting at `6ad822cd`, see [the check](independent-review-check.md), section 3
@@ -27,4 +27,5 @@ hold: no launch and no merge until the reviewer has read the netting at `6ad822c
 - 2026-12-28: [independent review of plan rev 9](independent-plan-review-4.md), [checked](independent-plan-review-4-check.md) against rev 10: 0 blockers, 0 majors, 2 minors. The rule stays. The finished change waits for its reviews.
 - 2026-12-28: [implementation review](implementation-review.md): 1 blocker (a crash in small arms), 6 majors, 4 minors, all fixed at `440a2eeb`, which the independent review reads.
 - 2026-12-28: [design review](design-review.md): 1 blocker and 7 should-fix, handled at `d2ae27d3`. The library code under the independent review did not change.
+- 2026-12-28: the independent review of `440a2eeb` found a silent cell that hides itself, and two errors in the study's gates. Repaired at `6ad822cd`, [plan](plan.md) rev 11. The repair waits for its check.
 - 2026-12-28: [independent review of the finished change](independent-review.md) of `440a2eeb`, [checked](independent-review-check.md): 0 blockers, 1 major, 7 minors. The review found the major: a silent cell beside cells with little noise cancels its own evidence, so its interval shows, as on main. The repair at `6ad822cd` closes it and moves 21 of 63,281 intervals in the cells of the studies. A repeat on the netting alone is due.
