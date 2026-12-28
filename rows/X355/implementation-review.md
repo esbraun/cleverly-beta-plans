@@ -77,3 +77,17 @@ Done by the implementing session on 2026-12-28. The findings refer to `417045cf`
 | m5 | fixed. Both refusals have a test |
 | n1, n2 | fixed |
 | docs impact | `msm-projections.md` has its sentence |
+
+## Short repeat of the fixes, commit `6a882dd8`
+
+By a session that did not write them. No blocker.
+
+| finding | severity | what became of it |
+| --- | --- | --- |
+| with `replicate_variance="refit"` and restricted means, a fit still stops when the withheld estimate had a cluster-count status before the rule (unequal sampling units, or two of them) | major | fixed in `1ba609f0`: `with_linearized` reads that earlier status on the replicate design. New test with one unit that holds nine of ten rows |
+| a modified treatment policy is described as giving treatment by chance | minor | reworded |
+| the summary chose its wording from any policy node and not from the nodes above 5% | nit | fixed |
+| a docstring on contrasts | nit | fixed |
+| an isotonic average can show an interval that the band leaves out | nit | no change: the band is then the stricter of the two |
+
+Right: the band over the estimates that are left, the printed shares, and each new test fails when its fix is taken out.
