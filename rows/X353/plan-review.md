@@ -125,3 +125,21 @@ With the right variance the cell's own interval already reaches the error at one
 | 9 section 2a | findings 1 and 3 |
 | 10 docs and open questions | finding 10. Question 2: no finding. Question 1 stays reasonable only once finding 1 is repaired, because the failing estimates read `supported` |
 | 11 order | no finding |
+
+## What rev 2 of the plan does with each finding
+
+| finding | rev 2 |
+| --- | --- |
+| 1 blocker, unequal weights | fixed, with cuts by the policy's share, the device of X334, in place of the proposed weighted limit. On random laws of one visit the cuts leave 21 of 1,205 above a miss rate of .03, the weighted limit 52 and rev 1 160. The claim is restated and its limits are named with numbers (2.2). The law is in 2a.3 and T1 has the mutation. The gap at horizons 2 and 3 is few events: samples without a flagged cell fall short as much |
+| 2 major, blind study | fixed: cell `unequal`, read at horizon 1, with today's form and the one-cut rule as controls (section 5) |
+| 3 major, a path with nobody left | fixed: such paths become a cell without a follower, on several treatment nodes and on held treatments, with their loading spread over all units (2.2, T9) |
+| 4 major, the primary's gate | fixed: legs named, coverage on all samples, whole-study probability about .97 |
+| 5 major, lost fits | fixed: treated share .003, new pilots of 1,000 fits, 0 to 6 lost |
+| 6 minor, T8 | fixed: two mutations that narrow |
+| 7 minor, iterated-mean mass | text corrected and the limit stated. The alternative needs the horizon before, which a fit may not report, so it is not used |
+| 8 minor, missing routes | added to 2a.2 and T2 |
+| 9 minor, other studies | classified by replaying committed seeds: no flagged cell (section 5) |
+| 10 minor, declared red legs | numbers and the two roadmap places added |
+| 11 minor, `rare_zero` | piloted |
+| 12 minor, control of `rare_high` | dropped |
+| 13, 14 nits | corrected |

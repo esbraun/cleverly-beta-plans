@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: plan rev 1 written, plan review next
+status: plan rev 2 written, repeat of the plan review next
 owner: thread "Plan fix for event-free thin nodes [X353]"
-next: review of [plan.md](plan.md), then the independent challenge
+next: repeat review of [plan.md](plan.md), then the independent challenge
 ---
 
 ## Log
@@ -12,3 +12,5 @@ next: review of [plan.md](plan.md), then the independent challenge
 - 2026-12-28: claimed for the plan phase.
 - 2026-12-28: Triage: S1. A `supported` fit of a policy reaches one to three followers in an event-free cell, and its interval covers .56 to .87 there. The form that the scope proposes repairs only a part.
 - 2026-12-28: [Plan](plan.md) rev 1. It bounds the hidden error, not the variance. [X357](../X357/scope.md) opened for the label of a policy that rests on few followers.
+- 2026-12-28: [Plan review](plan-review.md): 1 blocker, 4 majors, all found by the plan review. The bound failed when a few followers carry most of the weight. The study could not see that. A path with nobody left was not named. The primary's gate was undefined. Two study cells lost too many fits.
+- 2026-12-28: Plan rev 2 answers them: cuts by the policy's share, as in X334, a cell for a path with nobody left, and seven piloted study cells.
