@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: waiting for independent review of the change at cleverly-tmle `f8848395`, branch `claude/project-thread-wxqcm9`, PR 1352, merge base `a94a4998`; only the fold weights of a fitted policy are new
+status: waiting for independent review of the change at cleverly-tmle `f0a75a97`, branch `claude/project-thread-wxqcm9`, PR 1352, merge base `a94a4998`; only the fold weights of a fitted policy are new
 hold: no launch and no merge until the independent review is checked
 owner: thread "Build interval rule for unseen histories [X355]"
 next: close the findings of the short repeat, then merge PR 1352 once CI is green
