@@ -128,7 +128,7 @@ def part(D,y,g):
         h,W=np.linalg.eigh(own.T@own); A=W[:,h>1-1e-6]
         if A.shape[1]: out[m]+=own@A@(A.T@c)
     return out
-Z=1.; NET=True; BOUND=True; ENT=True
+TIE=.8; Z=1.; CAPE=True; NET=True; BOUND=True; ENT=True
 def eff(x): return (x@x)**2/np.sum(x**4)
 def one(l,eta,ep,y,s2,c):
     """per side: silent variance, excess of the varying leading set, its variance"""
@@ -141,7 +141,7 @@ def one(l,eta,ep,y,s2,c):
         S=E=V=0.; ix=np.flatnonzero(l*sg>1e-9*top)
         if len(ix):
             o=ix[np.argsort(-np.abs(l[ix]),kind='stable')]; cs=np.cumsum(l[o]**2); m=min(np.searchsorted(cs,c*cs[-1]*(1-1e-12)),len(o)-1)
-            G=ix[np.abs(l[ix])>=abs(l[o[m]])*(1-1e-9)]; v=y[G][0]; same=np.abs(y-v)<=tol
+            G=ix[np.abs(l[ix])>=abs(l[o[m]])*min(TIE,1-1e-9)]; v=y[G][0]; same=np.abs(y-v)<=tol
             if np.ptp(y[G])<=tol and ((len(G)>2) or same.mean()>=.05):
                 S+=vb(l[G],v)*np.sum(eta[G]**2); used[G]=True
             elif np.ptp(y[G])>tol:
@@ -155,7 +155,7 @@ def share2(blocks,rep):
     out=[]
     for c in CUTS:
         t=sum(one(*b,c) for b in blocks); hid=0.
-        for S,E,V in t: hid+=max(0.,S-(max(0.,E+Z*np.sqrt(V)) if NET else 0.))
+        for S,E,V in t: hid+=max(0.,S-(max(0.,(min(E,np.sqrt(V)) if CAPE else E)+Z*np.sqrt(V)) if NET else 0.))
         out.append(hid/(hid+rep) if hid+rep>0 else 1.)
     return out
 def blocks_long(a):
