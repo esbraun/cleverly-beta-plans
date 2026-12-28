@@ -42,9 +42,14 @@ Row: X346
 - Cost: the copy is 0.31% to 0.35% of a refit in `refute` at n = 600 with in-sample `Ridge` and
   `LogisticRegression` (limit 1%).
 
-Shared tests edited: `test_crowded_fits_registry.py` and `test_continuous_longitudinal.py` asserted
-that a result or a fit uses the caller's own learner object, and now assert a copy with its
-parameters.
+Shared tests edited, because they asserted or used the old sharing: `test_crowded_fits_registry.py`
+and `test_continuous_longitudinal.py` now assert a copy with the caller's parameters;
+`canonical_adaptive_iptw_pairing.py` reads what its subclass captured from `result.estimator`;
+`test_reassignment.py` patches the defaults of `refute` under its decorator; and
+`test_learner_assessment_dose.py` lists `__sklearn_clone__` as no declaration of a learner.
+
+`test_learners.py` is a repair of main: scikit-learn 1.10 made `LogisticRegressionCV.C_` a property
+without a setter, so the test now sets the penalty that the installed version reads.
 
 ## Docs
 

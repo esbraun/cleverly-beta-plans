@@ -3,11 +3,11 @@
 ## Current state
 
 - State: part A is on main (pull request 1342). Part B is reviewed, checked and in CI (pull request 1348).
-- Branches: cleverly-tmle `claude/project-thread-uxahvn` (part B, `c7a05ae9c`).
+- Branches: cleverly-tmle `claude/project-thread-uxahvn` (part B, `e103987d7`).
 - Open PRs: 1348, body in [pr-body.md](pr-body.md).
 - Running jobs: none.
 - Open decisions: none.
-- Next step: once 1343 is on main, take main in, run CI once more, merge 1348, then close the row.
+- Next step: merge 1348 once CI is green, then close the row.
 
 ## Log
 
@@ -29,3 +29,4 @@ One dated entry per step, newest last.
 - 2026-12-28: minors 5 to 7 of the independent review closed at `16edcbdd7`, on top of `d2798f322` and main: a series is copied without its `attrs`; a refit inside a fit reuses the copies of that fit (tests count one copy per learner); the user guide lists the attributes of a user's subclass. The release notes are in the pull request body. Findings 1 to 4 wait for the check.
 - 2026-12-28: CI's torch job found a defect that the reviews missed, closed at `c7a05ae9c`: `TDTransformer` has `fit_panel` but no `fit`, so a fit did not copy it as a learner. With a hook set the copy raised, and without one the result kept the caller's object. Four joint fits give the same estimates with and without the copy. Run the `torch`-marked tests locally after any later change to `_settled.py`.
 - 2026-12-28: 1348 waits for pull request 1343, because both change `estimators/tmle.py`. A local merge of `e4da3c0f5`, main and 1343 has no conflict, and its static tier and 1,124 targeted tests pass.
+- 2026-12-28: the first full CI run of part B found one more defect: `refute` copied `result.estimator` itself, which a user's wrapper with its own `__getattr__` does not survive. It now copies only the attributes. The other failures were tests of the old sharing, one test of the row that depended on the order of tests (a cached fit hands nothing in), and one test on main that scikit-learn 1.10 breaks. 1343 is merged and taken in.
