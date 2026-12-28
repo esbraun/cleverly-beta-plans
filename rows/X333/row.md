@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: first part reviewed, nothing open at cleverly-tmle `56342e9b77fa` (PR 1344); merges after cleverly-tmle 1340. Second part (R1, R4) built, in review, not pushed; branch `claude/project-thread-mb414w`
+status: first part reviewed, nothing open, PR 1344 in CI. Second part (R1, R4) built, implementation review closed, not pushed: [part2.patch](part2.patch) on cleverly-tmle `2b5d3a921751`
 owner: thread "Build rare-feature fix for working models"
-next: merge PR 1344 after cleverly-tmle 1340 with green CI. Then push the second part and send it to the independent review, with a hold until its findings are closed
+next: merge PR 1344 with green CI. Then push the second part to `claude/project-thread-mb414w`, set the hold, and ask for its independent review. A hold set earlier would stop PR 1344 too
 ---
 
 ## Log
@@ -28,3 +28,5 @@ next: merge PR 1344 after cleverly-tmle 1340 with green CI. Then push the second
 - 2026-12-28: hold cleared. The commit `99c12bd2..56342e9b` was read against `evidence-review/stratum_count.patch` and is the same.
 - 2026-12-28: Eric chose the direction on a card: "Report, leave out that fold's values". R1 and R4 of plan rev 6 can be built, and merged after their reviews.
 - 2026-12-28: R1 and R4 built and tested on top of `56342e9b77fa` ([part2.patch](part2.patch)). They are pushed after PR 1344 merges.
+- 2026-12-28: implementation review of the second part ([report](implementation-review-part2.md), [repeat](implementation-review-part2-r2.md)): 1 blocker and 2 majors, all closed. It found a fault on main outside this row, opened as X366.
+- 2026-12-28: cleverly-tmle 1343 merged; main taken into PR 1344 at `2b5d3a921751`. The second part is rebased on that commit.

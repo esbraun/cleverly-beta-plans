@@ -1,0 +1,17 @@
+LTMLE ; 1 ; fold(s) | ; policy, then shift ; | ; ValueError: zero-size array to reduction operation maximu
+LTMLE ; 1 ; fold(s) | ; random draw, then shift ; | ; ok
+LTMLE ; 1 ; fold(s) | ; fixed level, then shift ; | ; ok
+LTMLE ; 1 ; fold(s) | ; shift, then policy ; | ; ok
+LTMLE ; 1 ; fold(s) | ; policy, then level and dose ; | ; CapabilityError: node 'F+D' at time 2 is a vector with a conti
+LTMLE ; 1 ; fold(s) | ; policy, then policy (no dose) ; | ; ok
+LTMLE ; 4 ; fold(s) | ; policy, then shift ; | ; ValueError: zero-size array to reduction operation maximu
+LTMLE ; 4 ; fold(s) | ; random draw, then shift ; | ; ok
+LTMLE ; 4 ; fold(s) | ; fixed level, then shift ; | ; ok
+SDR ; 1 ; fold(s) | ; policy, then shift ; | ; ValueError: zero-size array to reduction operation maximu
+SDR ; 1 ; fold(s) | ; random draw, then shift ; | ; ok
+SDR ; 1 ; fold(s) | ; fixed level, then shift ; | ; ok
+SDR ; 1 ; fold(s) | ; shift, then policy ; | ; ok
+SDR ; 1 ; fold(s) | ; policy, then level and dose ; | ; CapabilityError: node 'F+D' at time 2 is a vector with a conti
+SDR ; 1 ; fold(s) | ; policy, then policy (no dose) ; | ; ok
+SDR ; 4 ; fold(s) | ; policy, then shift ; | ; ValueError: zero-size array to reduction operation maximu
+SDR ; 4 ; fold(s) | ; random draw, then shift ; | ; ok

@@ -1,0 +1,7 @@
+influence_curve () {'risk_regimen[always @ t=1]': 'influence_curve', 'risk_regimen[always @ t=2]': 'truncated_cumulative_plugin', 'risk_regimen[always @ t=3]': 'truncated_cumulative_plugin'}
+   contrast fits
+influence_curve (3,) {'risk_regimen[always @ t=1]': 'influence_curve', 'risk_regimen[always @ t=2]': 'truncated_cumulative_plugin', 'risk_regimen[always @ t=3]': 'truncated_cumulative_plugin', 'rmst_regimen[always @ t=3]': 'truncated_cumulative_plugin', 'rmtl_regimen[always @ t=3]': 'truncated_cumulative_plugin'}
+   contrast fits
+jackknife () {'risk_regimen[always @ t=1]': 'influence_curve', 'risk_regimen[always @ t=2]': 'truncated_cumulative_plugin', 'risk_regimen[always @ t=3]': 'truncated_cumulative_plugin'}
+jackknife () RAISED CapabilityError the selected estimates ['risk_regimen[always @ t=2]', 'risk_regimen[always @ t=1]'] mix a cluster jackknife variance with an influence-curve variance, so no joint variance is defined. Select estimates of one cluster_variance='jack
+jackknife (3,) RAISED CapabilityError the selected estimates ['risk_regimen[always @ t=1]', 'risk_regimen[always @ t=2]'] mix a cluster jackknife variance with an influence-curve variance, so no joint variance is defined. Select estimates of one cluster_variance='jack

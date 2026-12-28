@@ -1,0 +1,102 @@
+skew 2400
+  contrast: corr(psi, se) 0.94, median B 0.54, median B of rev 9 3.46
+    k -1.0  all 0.940 of 2400; newly shown 0.644 of 278; withheld 0.979 of 2122
+    k -0.3  all 0.960 of 2400; newly shown 0.838 of 278; withheld 0.975 of 2122
+    k  0.0  all 0.958 of 2400; newly shown 0.892 of 278; withheld 0.967 of 2122
+    k  0.3  all 0.953 of 2400; newly shown 0.928 of 278; withheld 0.956 of 2122
+    k  1.0  all 0.929 of 2400; newly shown 0.968 of 278; withheld 0.924 of 2122
+  mean hi: corr(psi, se) 0.87, median B 1.63, median B of rev 9 1.63
+    k -1.0  all 0.663 of 2400; shown - of 0; withheld 0.663 of 2400
+    k -0.3  all 0.910 of 2400; shown - of 0; withheld 0.910 of 2400
+    k  0.0  all 0.925 of 2400; shown - of 0; withheld 0.925 of 2400
+    k  0.3  all 0.897 of 2400; shown - of 0; withheld 0.897 of 2400
+    k  1.0  all 0.683 of 2400; shown - of 0; withheld 0.683 of 2400
+  mean lo: corr(psi, se) 0.06, median B 2.07, median B of rev 9 2.07
+    k -1.0  all 0.455 of 2400; shown - of 0; withheld 0.455 of 2400
+    k -0.3  all 0.882 of 2400; shown - of 0; withheld 0.882 of 2400
+    k  0.0  all 0.927 of 2400; shown - of 0; withheld 0.927 of 2400
+    k  0.3  all 0.872 of 2400; shown - of 0; withheld 0.872 of 2400
+    k  1.0  all 0.461 of 2400; shown - of 0; withheld 0.461 of 2400
+normal 1000
+  contrast: corr(psi, se) -0.01, median B 0.54, median B of rev 9 3.46
+    k -1.0  all 0.893 of 1000; newly shown 1.000 of 4; withheld 0.893 of 996
+    k -0.3  all 0.934 of 1000; newly shown 1.000 of 4; withheld 0.934 of 996
+    k  0.0  all 0.940 of 1000; newly shown 1.000 of 4; withheld 0.940 of 996
+    k  0.3  all 0.926 of 1000; newly shown 1.000 of 4; withheld 0.926 of 996
+    k  1.0  all 0.904 of 1000; newly shown 1.000 of 4; withheld 0.904 of 996
+  mean hi: corr(psi, se) -0.00, median B 1.63, median B of rev 9 1.63
+    k -1.0  all 0.644 of 1000; shown - of 0; withheld 0.644 of 1000
+    k -0.3  all 0.890 of 1000; shown - of 0; withheld 0.890 of 1000
+    k  0.0  all 0.909 of 1000; shown - of 0; withheld 0.909 of 1000
+    k  0.3  all 0.871 of 1000; shown - of 0; withheld 0.871 of 1000
+    k  1.0  all 0.581 of 1000; shown - of 0; withheld 0.581 of 1000
+  mean lo: corr(psi, se) -0.01, median B 2.08, median B of rev 9 2.08
+    k -1.0  all 0.494 of 1000; shown - of 0; withheld 0.494 of 1000
+    k -0.3  all 0.893 of 1000; shown - of 0; withheld 0.893 of 1000
+    k  0.0  all 0.923 of 1000; shown - of 0; withheld 0.923 of 1000
+    k  0.3  all 0.878 of 1000; shown - of 0; withheld 0.878 of 1000
+    k  1.0  all 0.402 of 1000; shown - of 0; withheld 0.402 of 1000
+binary 1000
+  contrast: corr(psi, se) -0.02, median B 0.52, median B of rev 9 3.32
+    k -1.0  all 0.913 of 1000; newly shown 0.938 of 16; withheld 0.913 of 984
+    k -0.3  all 0.945 of 1000; newly shown 0.750 of 16; withheld 0.948 of 984
+    k  0.0  all 0.951 of 1000; newly shown 0.750 of 16; withheld 0.954 of 984
+    k  0.3  all 0.945 of 1000; newly shown 0.562 of 16; withheld 0.951 of 984
+    k  1.0  all 0.907 of 1000; newly shown 0.500 of 16; withheld 0.914 of 984
+  mean hi: corr(psi, se) 0.76, median B 1.98, median B of rev 9 1.98
+    k -1.0  all 0.446 of 1000; shown - of 0; withheld 0.446 of 1000
+    k -0.3  all 0.867 of 1000; shown - of 0; withheld 0.867 of 1000
+    k  0.0  all 0.918 of 1000; shown - of 0; withheld 0.918 of 1000
+    k  0.3  all 0.870 of 1000; shown - of 0; withheld 0.870 of 1000
+    k  1.0  all 0.534 of 1000; shown - of 0; withheld 0.534 of 1000
+  mean lo: corr(psi, se) 0.70, median B 1.43, median B of rev 9 1.43
+    k -1.0  all 0.685 of 1000; shown - of 0; withheld 0.685 of 1000
+    k -0.3  all 0.933 of 1000; shown - of 0; withheld 0.933 of 1000
+    k  0.0  all 0.963 of 1000; shown - of 0; withheld 0.963 of 1000
+    k  0.3  all 0.941 of 1000; shown - of 0; withheld 0.941 of 1000
+    k  1.0  all 0.738 of 1000; shown - of 0; withheld 0.738 of 1000
+rare 2000
+  contrast: corr(psi, se) -0.00, median B 0.48, median B of rev 9 1.48
+    k -1.0  all 0.916 of 2000; newly shown 0.968 of 1451; withheld 0.781 of 549
+    k -0.3  all 0.936 of 2000; newly shown 0.964 of 1451; withheld 0.863 of 549
+    k  0.0  all 0.934 of 2000; newly shown 0.950 of 1451; withheld 0.891 of 549
+    k  0.3  all 0.934 of 2000; newly shown 0.937 of 1451; withheld 0.925 of 549
+    k  1.0  all 0.910 of 2000; newly shown 0.893 of 1451; withheld 0.956 of 549
+  mean hi: corr(psi, se) 0.95, median B 0.99, median B of rev 9 0.99
+    k -1.0  all 0.777 of 2000; shown - of 0; withheld 0.777 of 2000
+    k -0.3  all 0.912 of 2000; shown - of 0; withheld 0.912 of 2000
+    k  0.0  all 0.932 of 2000; shown - of 0; withheld 0.932 of 2000
+    k  0.3  all 0.922 of 2000; shown - of 0; withheld 0.922 of 2000
+    k  1.0  all 0.846 of 2000; shown - of 0; withheld 0.846 of 2000
+  mean lo: corr(psi, se) 0.93, median B 0.50, median B of rev 9 0.50
+    k -1.0  all 0.907 of 2000; shown 0.884 of 885; withheld 0.926 of 1115
+    k -0.3  all 0.950 of 2000; shown 0.944 of 885; withheld 0.955 of 1115
+    k  0.0  all 0.957 of 2000; shown 0.954 of 885; withheld 0.959 of 1115
+    k  0.3  all 0.955 of 2000; shown 0.963 of 885; withheld 0.949 of 1115
+    k  1.0  all 0.941 of 2000; shown 0.974 of 885; withheld 0.915 of 1115
+even 2000
+  contrast: corr(psi, se) -0.00, median B 0.48, median B of rev 9 1.48
+    k -1.0  all 0.912 of 2000; newly shown 0.915 of 1993; withheld 0.286 of 7
+    k -0.3  all 0.942 of 2000; newly shown 0.944 of 1993; withheld 0.286 of 7
+    k  0.0  all 0.946 of 2000; newly shown 0.947 of 1993; withheld 0.429 of 7
+    k  0.3  all 0.944 of 2000; newly shown 0.945 of 1993; withheld 0.429 of 7
+    k  1.0  all 0.910 of 2000; newly shown 0.912 of 1993; withheld 0.429 of 7
+  mean hi: corr(psi, se) 0.77, median B 0.99, median B of rev 9 0.99
+    k -1.0  all 0.806 of 2000; shown - of 0; withheld 0.806 of 2000
+    k -0.3  all 0.920 of 2000; shown - of 0; withheld 0.920 of 2000
+    k  0.0  all 0.935 of 2000; shown - of 0; withheld 0.935 of 2000
+    k  0.3  all 0.923 of 2000; shown - of 0; withheld 0.923 of 2000
+    k  1.0  all 0.818 of 2000; shown - of 0; withheld 0.818 of 2000
+  mean lo: corr(psi, se) 0.75, median B 0.50, median B of rev 9 0.50
+    k -1.0  all 0.926 of 2000; shown 0.917 of 707; withheld 0.932 of 1293
+    k -0.3  all 0.951 of 2000; shown 0.946 of 707; withheld 0.953 of 1293
+    k  0.0  all 0.955 of 2000; shown 0.960 of 707; withheld 0.952 of 1293
+    k  0.3  all 0.955 of 2000; shown 0.967 of 707; withheld 0.948 of 1293
+    k  1.0  all 0.930 of 2000; shown 0.950 of 707; withheld 0.920 of 1293
+skewd 2600
+  mean hi: corr(psi, se) 0.85, median B 0.50, median B of rev 9 0.50
+    k -1.0  all 0.935 of 2600; shown 0.901 of 1360; withheld 0.973 of 1240
+    k -0.3  all 0.951 of 2600; shown 0.957 of 1360; withheld 0.945 of 1240
+    k  0.0  all 0.951 of 2600; shown 0.969 of 1360; withheld 0.931 of 1240
+    k  0.3  all 0.945 of 2600; shown 0.980 of 1360; withheld 0.906 of 1240
+    k  1.0  all 0.920 of 2600; shown 0.990 of 1360; withheld 0.843 of 1240

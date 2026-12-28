@@ -3,7 +3,8 @@ order: 109
 title: Few-cluster intervals: part (l), cells for the other estimates below the default floors
 status: claimed 2026-11-29 after parts (j) and (k) closed (cleverly-tmle #921, plans #1077); roadmap X54 part (l): ATT, ATC, `rr`/`or`, a second `LTMLE` contrast, dynamic regime mean, survival and competing-risk curves, working-model coefficients, other panel designs. Plan `rows/X54/plan.md` (studies S-l1 `few-cluster-point-estimands`, S-l2 `few-cluster-longitudinal-designs`, S-l3 `few-cluster-longitudinal-msm`; three PRs). Progress `rows/X54/progress.md`
 owner: cloud thread "Register X54 S-l3 minimum cluster counts"
-next: S-l1 (#1001), S-l2 (#1318) and S-l3 (#1324) merged, so part (l) is delivered. Open: the rerun of S-l3's low counts (`rerun-l3-low-brief.md`, running), then its registration PR. Part (h) stays. State in progress.md "Current state".
+next: S-l1 (#1001), S-l2 (#1318) and S-l3 (#1324) merged, so part (l) is delivered. The rerun of S-l3's low counts is done and on cleverly-tmle `claude/x54-l3-rerun-register`; its review asks for a second rerun (`rerun2-l3-brief.md`). Open: that run, then the registration PR. Part (h) stays. State in progress.md "Current state".
+hold: no merge of the registration of S-l3's rerun until the second rerun is in it and a repeat of the independent review is clean (independent-review-l3-rerun-check.md). The second rerun itself may launch
 ---
 
 ## Log
@@ -15,3 +16,5 @@ next: S-l1 (#1001), S-l2 (#1318) and S-l3 (#1324) merged, so part (l) is deliver
 - 2026-12-25: Independent review of the S-l3 change (`48012281...ba354396`) and its check at `25364f4d` landed ([check](independent-review-l3-check.md)). Two blockers to fix before the merge: a coefficient that few clusters decide (B1) and a saturated model with few followers (B3) lose their few-cluster label. No recorded floor moves and no study reruns.
 - 2026-12-25: S-l2 merged (cleverly-tmle #1318, `4bf8bdd7`): 367 of 448 estimate kinds have a measured floor below 40 clusters, 81 read 40. The reviews are closed. Follow-ups are in progress.md.
 - 2026-12-25: S-l3 merged (cleverly-tmle #1324, `8d4b2260`). 65 entries are raised until the rerun of the low counts is registered.
+- 2026-12-28: The first rerun of S-l3's low counts finished: 8,398 of 8,806 cells pass and 38 floors rise. The implementation review of its registration found three floors that were not rerun and fail on the changed code ([review](implementation-review-l3-rerun.md)). A second rerun reads every remaining count that a floor rests on.
+- 2026-12-28: The independent review of the rerun's registration (`7780ae27...3bfad3c2`) and its check landed ([check](independent-review-l3-rerun-check.md)): 1 blocker, 0 majors, 3 minors, all found by the review of the finished change. The blocker, that floors which were not rerun can fail on the changed code, is also finding 1 of the implementation review. The second rerun is needed, and 654 of its 2,896 configurations settle it. Hold set for the merge only. A repeat is due after it.

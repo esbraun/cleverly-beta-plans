@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Say how far the optimal rule's value interval can be trusted as covariates grow](scope.md)
-status: code written, both reviews answered, main merged at cleverly-tmle 0fd0349e; the study waits for X332
+status: X332 merged in; study declared at cleverly-tmle 7245d8dd, design reviewed, ready to run in three shards
 owner: thread "Build optimal-rule interval fix [X331]"
-next: the study of plan section 5 once [X332](../../archive/closed/2026-12-28-X332.md) is on main
+next: run the study ([brief](study-brief.md)), merge the shards, read the gates
 ---
 
 ## Log
@@ -25,3 +25,6 @@ next: the study of plan section 5 once [X332](../../archive/closed/2026-12-28-X3
 - 2026-12-25: Independent review of the change `102bf605...9b09bc6b` and its check landed ([check](independent-review-check.md)). No blocker. One major to fix before the merge: a retarget to the optimal-rule contrast alone reads `supported`. No repeat is needed.
 - 2026-12-25: independent review answered at cleverly-tmle `eb9eb8a0`. The checked fix for all nine findings was applied to the branch. Its eight new test cases fail on the older source and pass now, with 14,119 tests of the affected files. Two parts can wait, as the check allows: a shared regret that does not cancel, and the reading of the committed rows in the diagnostic.
 - 2026-12-25: merged cleverly-tmle main `1cc77dba` (X313, X319, X326 and X330's registry split) into the branch, head `0fd0349e`. The registry dump is the same before and after the split. 19,332 tests of the affected files pass. Still waits for X332.
+- 2026-12-28: X332 is on main and merged into the branch. No row of either rule is left in the support registry, and one source scan covers both additions to an estimate.
+- 2026-12-28: study declared at cleverly-tmle 7245d8dd with X332's standard error ([plan](plan.md) section 5a). A pilot of 29,500 package fits: the six gated settings cover .958 to .970, the controls .885 and .889, and all pass together with a chance of .999. The primary moved to 2 covariates.
+- 2026-12-28: [design review](design-review.md): 0 blockers, 4 should-fix, 7 nits, answered; the repeat review found one text nit, fixed. Next is the run.
