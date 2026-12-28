@@ -1,5 +1,12 @@
 # X314. Repair DR-TMLE treatment targeting and assess sparse arm support
-Rev 15, 2026-12-28
+Rev 16, 2026-12-28
+
+**Stop for design review. The full gate cannot pass as things stand.**
+The revised complete-data comparison is testable. The separate first-40
+availability rule still fails on composite n_500 key 38. Nothing here
+repairs that loss. Explicit sparse inference remains weak. Accepting
+that limitation for release would be a scope decision this plan does
+not take. No build, launch or release clearance.
 
 ## 0. Sources read
 
@@ -11,7 +18,7 @@ Rev 15, 2026-12-28
 
 ## 1. Decision and scope
 
-**First fix the estimator.** On complete discrete DR-TMLE with the Q guard solve for a certified free logistic proposal. Restrict each row’s cumulative odds change to a factor of three in either direction, intersecting with any requested numeric bounds. If projection changes the production proposal, solve (9) with rowwise clipping. Only proved infeasibility permits the existing projected segment. Rev 15 below takes precedence over conflicting instructions in the linked specifications. Use the same coefficient and segment fraction per block on each carry’s own projected path. Automatic entry uses the original safe interior probabilities. Explicit entry projects before reductions. Keep the separate reduced probability rule for gr1. Use one effective treatment probability in every denominator, score and correction. Withhold on invalid solves and unsafe returns. A segment stop may leave an unsolved equation. Preserve the full score, warning, exit and eligibility rules.
+**First fix the estimator.** On complete discrete DR-TMLE with the Q guard solve for a certified free logistic proposal. Restrict each row’s cumulative odds change to a factor of three in either direction, intersecting with any requested numeric bounds. If projection changes the production proposal, solve (9) with rowwise clipping. Only proved infeasibility at score tolerance permits the existing projected segment. Rev 16 below takes precedence over conflicting instructions in the linked specifications. Use the same coefficient and segment fraction per block on each carry’s own projected path. Automatic entry uses the original safe interior probabilities. Explicit entry projects before reductions. Keep the separate reduced probability rule for gr1. Use one effective treatment probability in every denominator, score and correction. Withhold on failed free solves and safety failures. A safe limited search miss returns identity as specified below. A segment stop may leave an unsolved equation. Preserve the full score, warning, exit and eligibility rules.
 
 **Why this step.** The reviewer found 153 of 400 S fits with final low-region mean propensity over three times its starting value even after objective and root repairs. Removing the stall exit from the objective repair alone gave ATE coverage .767. In the supplied traces, exact bounded inner roots on draws 7 and 44 raised the mean ratio to 6.75 and 15.06 where the free proposals clipped for comparison gave 1.31 and 1.68. On draw 35 a failed search first pinned every low row, then successive steps moved the ratio to 12.5. Final contact and small scores can both miss the failure. These selected traces motivate the choice. Only the paired test in §5 can settle the frozen regression.
 
@@ -162,7 +169,8 @@ Kept from rev 13:
 * Keep complete treatment entry, cumulative odds walls, likelihood segment,
   free gradient, strict margin, correction and final score checks. Check
   the numerical exclusion zone at consumption. The free proposal only
-  supplies a direction, score and likelihood. Use the finite-logit and
+  supplies a direction, score and likelihood. Keep the likelihood
+  segment only for certified exclusion as specified below. Use the finite-logit and
   rounding rules in [targeting repair](targeting-repair.md). Test saturation,
   separation, near-boundary entry, and an unsafe realized endpoint separately.
 * For coupled relative logistic outcomes, a final successful free Newton
@@ -184,13 +192,15 @@ Kept from rev 13:
 * Apply [movement limit rev 2](movement-limit.md) and frozen rev 6. Report
   certified shortened segments and full free caps separately. Preserve
   actual nonconvergence, warnings, the two 0.10 SE budgets on every
-  target, majority jointly solved and all paired interval gates.
+  target, majority jointly solved and all paired interval gates in the
+  frozen comparison. Rev 16 adds one disposition and specifies the
+  separate fresh gate by panel.
   Check the [decision fixtures](test_movement_rule.py) before integration.
 
-### Rev 15. Solve (9) inside the frozen limits
+### Rev 16. Solve (9) inside the frozen limits
 
 [Review 6](independent-plan-review-6.md) closes findings 1 and 2.
-Finding 3 stays open. This is a design for review, not authority to build or run.
+Finding 3 stays open. Follow [review 7](independent-plan-review-7.md) with the checks below.
 
 **Root.** Work per positive-mass production indicator and stratum.
 Freeze H, weights and current logit x for this solve. Never reset the
@@ -206,7 +216,7 @@ continuously and never increase. Thus M is concave and differentiable,
 with gradient F above. Every finite root maximizes M globally and
 conversely. This says nothing about joint convergence after H changes.
 
-**Existence differs from the review.** Use the **closed** box. For an
+**Existence (review 6 corrected).** Use the **closed** box. For an
 intercept, one treated in four and limits [.1,.25], the upper wall
 solves exactly without strict feasibility. The objective then flattens.
 Necessity of $H^T W(A-v)=0$, $l\le v\le u$ is immediate. For sufficiency
@@ -219,33 +229,23 @@ logit(v)−x equals He inside, is at least He at lower walls and at most
 He at upper walls. This is precisely the clipped tilt. Fixed rows impose
 no restriction on e. Rank loss can leave coefficients unidentified.
 
-**Search and proof.** Preserve the certified free solve first. Use it
-unchanged if no row projects. Otherwise solve the box feasibility LP above.
-Verify a feasible witness by rational substitution on stored inputs
-(repair basic variables exactly, use exact LP if ambiguous). For
-infeasibility require a separating direction d from the dual with
+**Search first.** Keep the certified free solve. Use it unchanged if
+no row projects. Otherwise start at zero. In a weighted orthonormal
+basis U of the existing independent span set $f=U^T W(A-q)$ and
 
-$$\sum_i w_i[(H_i d)A_i-\max\{(H_i d)l_i,(H_i d)u_i\}]>0$$
+$$B=U^T\operatorname{diag}(wq(1-q)1_{l<q<u})U,\qquad
+d=(B+.01\|f\|_2 I)^{-1} f.$$
 
-by exact arithmetic. Separation from the compact convex image gives
-such a d precisely outside it. Along d even the limiting slope is positive.
-Only this proof permits the existing projected likelihood segment,
-including identity, original gain checks and unsolved score reporting.
-No certificate, unsafe free solve or failed feasible search means rollback
-and withholding, never a substitute line. Preserve zero-mass identity.
-
-On feasible projected blocks start at zero in the existing independent
-span, whitened as in the free solve. Recompute
-$B=H^T\operatorname{diag}(wq(1-q)1_{l<q<u})H$ in those coordinates.
-Use $(B+\lambda I)^{-1}F$ with positive damping
-$\lambda=\sqrt{\epsilon_{mach}}\sum w$ in working units. This changes
-only the direction d. It has positive slope away from a root even with
-singular active information. Since clipped expit is 1/4-Lipschitz,
-sufficiently short steps satisfy Armijo. Start at one and halve for
-$\Delta M\ge10^{-4}\alpha F^T d$, with rev 14's rowwise arithmetic
-allowance only, requiring score improvement on roundoff ties. Use
-at most 50 Newton updates and 30 trials per update for this solve.
-No finite-budget guarantee. Preserve every existing cap.
+The slope is positive for nonzero f even with singular active information.
+Recompute the active set each time. Damping falls with the score so a
+thin active set does not face a fixed penalty close to a root. Start
+at one and halve for $\Delta M\ge10^{-4}\alpha f^T d$ with rev 14's
+arithmetic allowance and score improvement on roundoff ties. Clipped
+expit is 1/4-Lipschitz so small enough steps work in exact arithmetic.
+Allow 30 trials per update, 200 updates instead of 50 for this **new
+inner search only**, checking zero and the last iterate. This improves
+the solver for the same equation. No change to free, outer or closing
+budgets, tolerances or limits. Zero f alone never certifies a return.
 
 Map back by the free design's deterministic minimum-norm lift in original
 units. Replay the actual tilt and projection. Require finite M gain
@@ -260,66 +260,116 @@ sign proof (rev 14 independent overlap allowed). Reassemble by arm and
 stratum, divide by full n and check full-mass tolerance, then restate
 with updated denominators and vintage. Never test only whitened scores.
 
-**Inference.** A positive-weight production row at a requested numeric
-endpoint after any committed (9) update, including a retained line or
-identity, makes affected outputs at most experimental across repeats.
-Include exact ties because the derivative changes there. Keep points,
-SEs and intervals where otherwise eligible. Preserve stricter actions.
-Propagate through dependent contrasts, curves, summaries, save and replay.
-Report first step, arm, count and weight, wall, branch and both gains.
-“An explicit treatment limit held observations. Other rows may carry
-their imbalance. Standard errors can be too small even when targeting
-converges. Treat this interval as experimental.” Entry alone, rejected
-trials, zero weights and odds-only contact do not trigger this rule.
-Training contacts alone are diagnostic because they do not impose
-the production moment. Qualify evaluation contacts on their own
-outputs only. Never feed evaluation status into production.
-This safety decision cannot certify unflagged intervals or replace
-the separate count study.
+**Only after search exhaustion.** A verified root needs no feasibility
+LP. Otherwise test $|H^T W(A-v)|_j\le t_j$ in the closed box, with
+$t_j=tol\min(n,\sum w)$ on the original unnormalized block scale.
+Require exact substitution on stored inputs, repairing basic variables
+or solving exactly if ambiguous. For exclusion require a dual direction
+d satisfying, in exact arithmetic,
 
-**Cost of the rule.** Apply [the scratch patch](box_root_probe.patch)
-only to a copy of e0ec98b1fa4. Run [explicit_probe.py](explicit_probe.py)
-with absolute copy and e8935ffeb594 harness paths, panel S, M1000
-or M2000, then `b01 0 40 OUT 4` with separate new files and one BLAS
-thread per worker. Count returned fits with explicit > 0. On S it
-catches 40/40, including all four converged supported fits (1, 6,
-10, 19) whose SEs review 6 puts at .48–.74 of reference. EY1 covered
-30/40 overall. The same rule costs supported labels on 4/40 M1000
-and 7/40 M2000. All 80 converged. Both intervals covered on 39 and
-34 respectively, including all 11 flagged. That is 11/73 observed
-joint covers downgraded, no intervals deleted. Individual coverage
-does not prove calibration. Decline to tune a minimum count here.
-These measure production decisions on the probe, not the final solver.
+$$\sum_i w_i[(H_i d)A_i-\max\{(H_i d)l_i,(H_i d)u_i\}]
+-\sum_j |d_j|t_j>0.$$
 
-**Changes to rev 14 and linked instructions, exhaustive.** Replace
-mandatory segment selection and its Bernoulli ascent veto for feasible
-projected blocks by the root and M test because clipping breaks the
-likelihood derivative. Replace segment replay there by root replay with
-fraction one. Replace the blanket contact exemption only for the
-explicit endpoints above because drift can survive convergence. Change
-the two caller expectations below for feasibility. Keep the old line
-tests at the segment interface. All other requirements stand, including
-the no-transition rule for projections. A capped or stalled fit with
-all inner roots stays unconverged if final scores miss. Report the
-first reopened equation and residuals after each change of denominator,
-outcome or reduction. Do not call a full clipped root a movement limit
-or free cap. An unexplained exit under movement-limit rev 2 still fails.
+The first term minimizes the directional score, the second maximizes
+it over the tolerance rectangle. Strict separation of compact convex
+sets proves the alternative. Equality is insufficient. This concerns
+one fixed design only. Feasible moments to tolerance alone certify
+neither a tilt nor the correction, nor joint solvability.
+
+* Only verified exclusion permits the existing projected likelihood
+  segment, identity included, with its gain and replay checks.
+* On verified feasibility and a missed search, discard trials. Return
+  the incoming safe probabilities with zero increment and fraction,
+  unchanged carries and the full incoming and restated scores. Stop
+  targeting at a consistent boundary, preserving the incoming joint
+  state across blocks. Record search exhaustion, leave unconverged
+  and experimental, keep eligible points and uncertainty. No retry
+  or later promotion. Zero-mass identity is unchanged.
+* Failed free solve or failed safety check (including unresolved
+  certificate, invalid endpoint or unsafe carry) still rolls back and
+  withholds. Never consume a failed trial. A safe identity above is
+  not a failed endpoint.
+
+**Explicit limits.** After the last committed treatment update including
+closing, read back the returned probabilities, even after identity.
+Per affected indicator and repeat use the sum of positive production
+weights at either requested endpoint divided by the corresponding
+total positive weight on its fitting population. Pool strata by weight,
+count a binary row once, check both stored arms, and compare exactly
+by cross multiplication. More than 1% makes dependent inference at
+most experimental. Equality does not. Keep stricter restrictions
+including those for tighter limits. Propagate through repeats, contrasts,
+curves, frames, summaries, save and replay. Keep eligible numbers.
+
+Show arm, share, counts, wall, branch and gains. “An explicit treatment
+limit held more than 1% of the fitting weight at return. Standard
+errors can be too small even after convergence. Treat the interval as
+experimental.” Search, earlier updates, training, zero weights and
+odds-only contacts are diagnostic only. Check evaluation separately
+on its own weights without changing production. This addresses final
+imbalance, not the separate sparse count study.
+
+**Diagnostic replay of review 7.** Use [the probe variants](review7_probe.py)
+from the workspace root with an empty scratch output directory.
+Apply [the patch](box_root_probe.patch) only on a scratch copy of
+e0ec98b1fa4. Give absolute paths, one BLAS thread, three workers.
+For search.py use the root_search_probe arguments COPY 0 100 OUT 3
+with tmle on PYTHONPATH for unit fixtures. For sparse.py use
+COPY BASE S b01 0 40 OUT 3 and for contact.py the same arguments
+with each panel, bounds and exclusive end below. BASE is e8935ffeb594.
+Use separate files. These are numerical probes, not exact certificates.
+
+Retry only failed searches with LP multiple at most one on identical
+blocks, leaving later steps unchanged. Law P had 474 misses, 412
+outside tolerance. All 62 retries reached tolerance by update 169.
+On S (.01) 858 of 860 misses were outside tolerance. Of the two
+retries, key 10 took 11 updates and key 0 still missed. Test safe
+identity there. A search budget cannot establish infeasibility.
+
+Equal weights, first index zero. Count fits with explicit > 0,
+last > 0 and 100 × last > n. The patch, not the retry, produced
+these endpoints. b01, b005 and b002 use symmetric bounds with
+lower limits .01, .005 and .002 respectively.
+
+| Panel | End | Ever | At return | Over 1% |
+| --- | ---: | ---: | ---: | ---: |
+| M1000 b01 | 100 | 17 | 2 | 0 |
+| M2000 b01 | 100 | 16 | 6 | 0 |
+| M8000 b01 | 40 | 8 | 0 | 0 |
+| S b01 | 40 | 40 | 40 | 40 |
+| S b005 | 20 | 20 | 5 | 5 |
+| S b002 | 20 | 3 | 0 | 0 |
+
+These counts agree with review 7. At .005 the five flags include
+three converged fits. Contact is an imperfect proxy for harm.
+
+The .48–.74 in rev 15 was sparse-region mean A/g (reference one).
+Review 7 gives EY1 SE ratios .55, .61, .63 and .78 against matched
+automatic fits for the four converged S (.01) cases. A ratio to the
+known mechanism was never measured by that statistic.
+
+**Final misses.** Keep movement_limit and free_cap as defined in
+[movement limit](movement-limit.md). Add a third disposition in both
+fresh and frozen readers, after testing those two, because refitting
+changes the equations. “Each treatment solve reached a root. The
+equations did not settle together.” Independently replay **every**
+positive block at each prime, round and closing solve with its own
+incoming design and the free or clipped root proof. Require successful
+outcome solves, a safe transaction, actual stall or cap, missed final
+test and a trace from a solved equation to its first reopening after
+a denominator, outcome or vintage change. Rebuild final signed scores
+on returned rows. Exclude fallback lines, missed searches and missing
+proofs. Keep all three counts disjoint, by key and target, all as
+misses with original exits and warnings. Count search exhaustion and
+other unexplained exits separately. Neither passes a required
+disposition check. Test by deleting a root, swapping vintages, forcing
+identity and hiding an over-budget contrast.
 
 ### Basis terms are a release gate
 
-**Stop.** The complete treatment step fails on supported projections.
-Do not extend the claim or release this change until an independently
-reviewed treatment design passes. Excluding projections changes the
-promised scope. No production limit changes in rev 14.
-
-For every registered DR projection group and size require more than
-half the paired keys jointly converged, both absolute signed and
-pre-cancellation shares at most .10 SE per coefficient on every
-candidate miss, and no supported-to-experimental transition by key.
-Keep stronger restrictions including withheld inference. A held exit
-is still a miss. Preserve the other movement and availability gates.
-Include all slow ladder sizes. Review 5 repeat saw 8/40 and 6/40
-misses at 16k and 64k. Those counts cannot establish passage.
+Keep all six sizes and settings under the fresh gate below. A held
+exit remains a miss. Retain stronger inference restrictions. The
+following is historical diagnosis of the rev 14 segment.
 
 Diagnostic property keys 0–39, same seeds and folds. For each coefficient
 apply the inverse empirical basis Gram matrix to (8) minus the treated
@@ -366,7 +416,9 @@ No alternative here meets the gate.
 1. After independent design review, pin e0ec98b1fa4, today's code
    and the shipping reference separately. Keep the free solver. Test
    closed-face feasibility, a strict dual gap and zero gap, bad LP
-   status, forced feasible search exhaustion, rank and rescaling,
+   status, gap equal to and one ulp above the tolerance support,
+   a verified root with the feasibility LP disabled,
+   forced feasible exhaustion with safe identity and full score, rank and rescaling,
    and one-ulp score and correction failures. Compare small random
    blocks with independent primal and dual certificates. Reject the
    mutation that calls a Newton miss infeasible.
@@ -400,57 +452,134 @@ No alternative here meets the gate.
    reduction vintage separately. Perturb evaluation data and require
    identical production. Inject training rollback and isolated evaluation
    failure. Test status through repeats and serialization, including
-   identity, odds-only, explicit and withheld controls. Run §4 and the
+   identity, odds-only, transient, exact 1%, adjacent weights,
+   final explicit and withheld controls. Run §4 and the
    independent reader checks. Stop on any unexplained difference,
    uncertified return, broken control or new loss. Baseline failures
    remain open, including test_recovery_checks_only_assembled_blocks
    (1,041 checks versus one in review 6).
-5. Before the fresh gate review the existing round cap, **without
-   increasing it**. On dr_glm_4k key 4 replay both orders, per-round
-   objectives, score scales, refit vintages, closing and final support.
-   An inner root need not survive a refit. The observed 3e−6 residual
-   and support loss block passage. Preserve zero transitions. If the
-   cap is correct and the loss persists, stop for design review.
-   No joint solver, scope reduction or replacement key is authorized.
+5. Replay dr_glm_4k draw 4 in both orders. Check per-round objectives,
+   scores, refit vintages, closing and final support against the
+   independent reader. Require convergence on the original call.
+   Review 7 resolved the miss by changing the search. Remove the cap
+   review because an inner numerical failure must be isolated before
+   blaming outer stopping. Do not change the cap.
 
-### Additional fresh regression gate
+### Fresh gate and paper check
 
-Keep the frozen comparisons and ordering below. Pin candidate, reader,
-harness, seed manifest and reviews before reading any new result.
-Use disjoint keys even where a historical prefix was only diagnostic.
+Freeze candidate, references, harness, reader, review and a disjoint
+seed manifest before any new readings. Keep all existing controls and
+the frozen acceptance order. Stop at any failed line for design review.
+Never tune on the fresh panel or substitute keys.
 
-* Used or reserved, inclusive. Projection property 0–39 all six,
-  through 459 for glm and slow 4k, 600–799 all four 4k (including
-  600–699 glm). Law P 0–459 and 1000–1149 in all four settings, plus unit seed 20261121.
-  Ordinary 0–199, 200–399 auto, 0–39 explicit and M2000 loose
-  0–199. Reserve through 999 for frozen auto. Also exclude the earlier
-  normal seeds 920000–920099, route indices 0–39 per kind, registered
-  first 40 per cell and canonical 0–1599 including frozen comparisons.
-  S and S4000 pilot 0–399 include sentinels 7,35,44 and the S prefixes
-  0–39 explicit and 0–59 auto. Exclude all smoke, archived and
-  registration streams. Check actual seed and data collisions against
-  every prior manifest including unit fixtures. Stop on overlap or
-  uncertain provenance before reading outcomes.
-* Take 200 pairs per cell, indices 20000–20199. Use the property
-  driver with explicit replicate indices for dr_glm_4k, dr_both_4k,
-  dr_known_4k and dr_slow_{4,16,64}k. Use refusal_probe asis for
-  law P, estimated and declared at 600 and 2000. Use fit_probe M1000
-  and M2000 auto. After ordinary and canonical clearance add S at 8000
-  auto and (.01,.99), same rows and folds across policies. Use
-  fit_probe.sample's S construction with draw seed 314150000+i and
-  fold seed 314250000+i instead of pilot lookup. Total 14 cells,
-  2,800 pairs. Pair against e8935ffeb594, reconcile D as in frozen
-  acceptance and show changes from e0ec98b1fa4 separately.
-* Require complete keys and no newly unavailable fit, point, SE or
-  interval by key, output or union. Require at least 101 jointly
-  converged per cell and both residual shares at most .10 SE on
-  every miss for every target, including experimental fits. Preserve
-  movement classifications and projection support gate above. Require
-  correct explicit qualification even on convergence. Show all label
-  transitions, coverage, spread and SE ratios by target, branch and
-  policy. A warning cannot excuse a failed gate. Review 6's explicit
-  S results would fail. If confirmed, stop here. Preserve all existing
-  frozen interval and safety gates. No threshold fitting or rerolling.
+**Used or reserved, inclusive.** Projection property 0–39 all six
+(including slow 64k contact check 0–23), through 459 for glm and slow
+4k, 600–799 all four 4k including glm 600–699. Law P 0–459 including
+0–99 for search, 1000–1149 all four and unit seed 20261121.
+Ordinary M1000 and M2000 auto 0–399, (.01,.99) 0–99, M2000 loose
+0–199, M8000 explicit 0–39. Reserve through 999 for frozen auto.
+Exclude normal seeds 920000–920099, route 0–39 each (one-guard
+970000+i and 980000+i), first 40 per registered cell and canonical
+0–1599 including reserved controls. S and S4000 pilot 0–399 include
+7,35,44. S prefixes include auto 0–59, .01 through 39 and .005
+and .002 through 19. Exclude smoke, archive, registration and all
+prior unit and probe seeds. Verify against manifests and row hashes
+including folds. Stop on collisions or uncertain provenance.
+
+**Schedule.** 200 keys per cell against e8935ffeb594. Reconcile
+shipping D as in frozen acceptance and show e0ec98b1fa4 separately.
+Use 20000–20199 except M. Preserve intentional pairing across policies.
+
+* Projection property dr_glm_4k, dr_both_4k, dr_known_4k, dr_slow_4k,
+  dr_slow_16k and dr_slow_64k with explicit replicate indices.
+  Law P refusal_probe asis, estimated and declared at 600 and 2000.
+* fit_probe M1000 and M2000 auto. Use 120000–120199 on M throughout
+  because 930000+20000 reuses the frozen 950000+j bootstrap seeds.
+  Retire 20000–20199 on M. After ordinary and canonical clearance,
+  use fit_probe S at 8000, draw 314150000+i and fold 314250000+i
+  instead of pilot lookup, auto and (.01,.99). Total 2,800 pairs.
+* Confirm 1% separately on those S pairs and on M1000, M2000 and
+  M8000 (.01,.99) against matching auto. Add M8000 auto and S
+  (.005,.995) and (.002,.998) on the same respective keys. Six
+  additional cells, 1,200 pairs. Preserve eligibility and availability
+  checks throughout. Report label costs and SE ratios on the two
+  wider S settings, including false alarms. These are sensitivity
+  checks, not an opportunity to select a different cut.
+
+**Rev 15 replacements.** Search before the LP because a verified root
+is its own witness. Use adaptive damping and the longer search for
+thin information. Test exclusion at tolerance to avoid false fallback.
+Replace automatic withholding on feasible exhaustion by safe identity
+because no unsafe update is needed. Replace any historical contact by
+returned weight because transients need not affect final imbalance.
+Replace the cap review by replay and move M seeds as explained above.
+Retain the rev 15 root objective, carries, caller tests, actual gains
+and all unmodified safeguards.
+
+**Gate changes and paper check.** Apply to the actual
+returned state and all targets, including experimental ones. Keep all
+other rules. Historical probes mix search versions and cannot pass
+any fresh requirement.
+
+1. Zero newly lost fits, points, SEs or intervals by key, target or
+   union. Never trade losses for recoveries. The law P retries remove
+   the observed numerical obstacle, with final safety still untested.
+   Review 6 retained 360 route pairs and 1,400 outputs. The separate
+   registration check below **fails** on composite key 38. Stop.
+2. Majority jointly converged (101/200) per main cell except explicit
+   S. Retain a typical solved pair. Law P joint counts 56,77,79,92
+   per 100 and review 7's 160/160 candidate 4k solves are compatible.
+   Review 6 saw 199 and 198/200 ordinary, 40/40 on each larger rung
+   and 60/60 S auto. Full paired counts remain unverified.
+3. Require an independently explained disposition for every main
+   miss except explicit S. A verified reopened equation now counts
+   because sequential roots do not imply simultaneous roots. The
+   third disposition also supplements the two in frozen rev 6 without
+   changing its budgets. On law P 36/50 misses are candidates. Replay
+   all 50, including the other 14. A failed search flag is no proof.
+4. Keep signed and pre-cancellation shares at most .10 SE per target
+   on every miss for ordinary, projection and automatic S, including
+   all basis terms. No cancellation credit. Unavailable shares fail.
+   For law P compare the count of keys with any breach against today
+   on identical pairs per setting and union. Require no increase and
+   report both maxima, worst keys and all crossings both ways. This
+   compares residual risk under a difficult projection law without
+   declaring a large residual safe. Review 7 saw 10 versus 14 at 600
+   pooled. Per-setting, 2000 and other panels still need verification.
+5. Zero supported-to-experimental transitions per key in all four
+   4k cells. Retain zero on both larger rungs to protect existing
+   supported uses throughout the registered ladder. A required
+   downgrade must be shown even when that fails the gate.
+   Review 7 found no terminal contact in 64 larger fits despite four
+   transient hits. This removes the label conflict. All other causes
+   of changes still need checking.
+6. Explicit S is a stress test of bounds that may exclude the truth.
+   Replace convergence, disposition and residual pass conditions
+   there by reporting all three, both residual shares, coverage and
+   SEs beside today's on all keys, including search misses. Require availability and every
+   over-cut fit experimental or more restricted. A warning cannot
+   recover coverage. At .01 only 4/40 converged, 23/36 misses broke
+   .10 SE and EY1 coverage was .75 versus .875. This is a serious
+   method limitation. The proposed diagnostic gate could pass even
+   with this harm. It cannot settle release scope.
+7. Confirm the cut before adoption. Require correct classification
+   at every share including equality. On S (.01,.99) require the
+   rule to catch every EY1 SE below .75 of matched auto, with at
+   least one such witness. Use the frozen quarter-scale discrepancy
+   as a gross shrinkage control, not an oracle for calibration.
+   Require no ordinary .01 control flagged by this new reason,
+   since ordinary use should not lose qualification for negligible
+   movement. Check the reason independently of other restrictions.
+   Review 7's controls separate, but a finite panel cannot establish
+   a universal boundary. Missing comparisons, no positive control or
+   any failure leave the cut unconfirmed. Stop without retuning.
+8. Keep every existing frozen availability, movement, interval,
+   calibration, tail, yield and safety gate, including the full paired
+   S and S4000 comparison with loose controls. These are separate
+   from explicit S above. No full reading exists for this solver.
+   The frozen M 200–399 overlap is historical regression only.
+   Finding 4 of review 5, the missing-mechanism gain check and the
+   full route check remain open. No automatic release on passage.
 
 **Availability before additional fixtures.** Run no study under hold. Ask the outside reviewer for the focused repeat at the pushed commit. Require all nine [route probe](route_probe.py) kinds on indices 0 through 39 each and M1000 key 15 and M2000 key 165 on automatic bounds. Pair the identical inputs against e8935ffeb594, verify the shipping reference in [the protocol](frozen-acceptance.md) before acceptance and preserve differences. Require zero new fit losses by key. The two witnesses must return and meet the outcome solver tolerance. Report equation (9) separately. The route probe alone measures returns and exits. It cannot verify all target outputs. Require a separate paired check of every dependent output before further fixtures. If a route changes again, repeat its availability check. Before building more route fixtures require each affected registration's first 40 draws per affected setting and sample size with no new losses. Use the original declarations and full fit calls with all dependent outputs. Preserve expected refusals, warnings, exits and all failures. Check newly unavailable points, SEs and intervals individually and in union. A replacement success elsewhere never offsets a loss. For registrations with fewer keys preserve the full set and seek design review before extending it. Review the exact schedule before any launch. These are diagnostics only.
 
@@ -467,8 +596,8 @@ Follow [targeting repair](targeting-repair.md) for the exact arithmetic, policy,
 - Resolve treatment policy before reduction inputs in `estimators/drtmle.py:1162–1202,1443–1490,1607–1711`. Carry the requested policy and effective treatment, reduction and reference limits separately through fit, config, serialization and replay. Never infer “auto” by equality of numeric limits. Preserve raw fitted values and declarations. Record initialization separately. Refuse unsafe automatic entry, including exact zero or one, before taking any inverse. For explicit bounds apply the numerical check to the projected entry. Preserve stricter validation of declarations.
 - Audit `estimators/reduced.py:934–1000` and `fluctuation/reduced.py:95–280`. Use the same effective treatment state for the first (8), the index of the reduced outcome, the signed target, the bivariate design, and every later treatment design and inverse. Keep the fitted reduction vintage and its own `bounded_gr1` rule. This separation matters even when the treatment never contacts a limit.
 - In `estimators/targeting.py:1571,1818–1870,1919,3252` and `fluctuation/mechanism.py:412–493,650–810` fit on production rows only. Preserve update order, refit schedule, outer and final score rulers, masks, strata, weight convention and caps. Apply each coefficient and segment fraction after rowwise projection on each carried array's own offset and design, including evaluation in closing. Check training arrays before they feed another fit. Evaluation cannot change the production fit. Compute actual likelihood gain on the correct comparison state, accounting for offset and objective guards. Check original-column gradients, rank, separation and deterministic carry coefficients independently. An optimizer success or a forced small step cannot establish safety.
-- Check displacement from entry on fixed initial-risk groups throughout, including closing. Track both directions, first and worst excursions, accepted and rejected endpoints, final value and inverse-weight mass reconstruction. Measure the two former vetoes on the full proposal with only the explicit pair applied if present, before the envelope and fraction. Mark skipped carries unevaluable. Enforce the cumulative odds limits directly as in [targeting repair](targeting-repair.md#cumulative-gate-and-transaction). Mass reconstruction is descriptive. Keep the study's true regions out of production. Separate actual treatment, initialization and reduced-probability contacts from hypothetical contact with the former automatic threshold. Report contact, proximity and distance using the correction diagnostics without a refit. Apply the rev 15 explicit endpoint rule. Contact alone never withholds.
-- Treat a failed inner endpoint, an invalid segment decision, or a breach of the path or numerical safety rules as unsafe. Never feed that proposal to a later round. Roll back the whole transaction, preserve the failure and withhold affected points and uncertainty, including dependent contrasts and bands. Retain the last safe state for diagnosis alone. Do not drop failed repeats, replicates or arms. An evaluation-only failure disables the affected evaluation output and leaves production unaffected. If no state is valid, preserve an explicit failure. Keep separate final-score and exit diagnostics. A converged closing pass cannot erase a safety failure. Record the equation, stage and original reason. Report `drtmle_targeting_unsafe` on treatment failure with “DR-TMLE inference is withheld because the treatment update failed a targeting safety check.” For outcome failure use “DR-TMLE inference is withheld because the outcome update failed a targeting safety check.” Preserve stronger restrictions.
+- Check displacement from entry on fixed initial-risk groups throughout, including closing. Track both directions, first and worst excursions, accepted and rejected endpoints, final value and inverse-weight mass reconstruction. Measure the two former vetoes on the full proposal with only the explicit pair applied if present, before the envelope and fraction. Mark skipped carries unevaluable. Enforce the cumulative odds limits directly as in [targeting repair](targeting-repair.md#cumulative-gate-and-transaction). Mass reconstruction is descriptive. Keep the study's true regions out of production. Separate actual treatment, initialization and reduced-probability contacts from hypothetical contact with the former automatic threshold. Report contact, proximity and distance using the correction diagnostics without a refit. Apply the rev 16 returned weight rule. Contact alone never withholds.
+- Except for the safe search-miss identity above, treat a failed inner endpoint, an invalid segment decision, or a breach of the path or numerical safety rules as unsafe. Never feed that proposal to a later round. Roll back the whole transaction, preserve the failure and withhold affected points and uncertainty, including dependent contrasts and bands. Retain the last safe state for diagnosis alone. Do not drop failed repeats, replicates or arms. An evaluation-only failure disables the affected evaluation output and leaves production unaffected. If no state is valid, preserve an explicit failure. Keep separate final-score and exit diagnostics. A converged closing pass cannot erase a safety failure. Record the equation, stage and original reason. Report `drtmle_targeting_unsafe` on treatment failure with “DR-TMLE inference is withheld because the treatment update failed a targeting safety check.” For outcome failure use “DR-TMLE inference is withheld because the outcome update failed a targeting safety check.” Preserve stronger restrictions.
 - Read the returned state in `estimators/tmle.py:9200–9245,9324,11440–11523`, `inference/influence.py:5192–5257` and `validation/drtmle.py`. Audit every remaining propensity and bound reader, including the ordinary curve, leverage, corrections, validation, refits and sensitivity. Never reapply the old automatic floor to an automatic result. Keep ordinary and reduced denominators distinct. A fixed-reduction retarget cannot represent a full refit.
 
 ### Additional support only if qualified
@@ -491,7 +620,7 @@ Safety and warning decisions are independent. Retain every applicable reason eve
 
 Force finite failed (8) prime, intermediate (10) and joint closing outcome returns with small restated scores. Preserve the declared outcome criterion. Before splitting columns or consuming the endpoint, reject each failed step, verify the transaction snapshot, original failure and correct equation in the audit, no subsequent use, and accurate public reason even when (9) never ran. Control with successful inner steps and ordinary stall or closing cap. Include the numerical rank, separation and gradient witnesses in [targeting repair](targeting-repair.md).
 
-Pin both [two-group fixtures](targeting-options.md#an-exact-failure-at-frozen-reductions) with 200 rows per group and one treated in each, incoming (.01,.011), signed treated reductions (.01,−c). At c=.00055 verify the exact constrained second probability .105 and the likelihood loss. At c=.1/19 verify successive constrained steps would give $t_k=.1-.089(.95)^k$ without a veto. Solve the free roots independently, reverse arms and add a distinct carry. Require failure of the legacy acceptance behavior. Verify the old line alone returns an unchanged boundary stop in both cases. At the caller use the rev 15 feasibility decisions. Pin the diluted numeric witnesses and all three scalar optimum cases in the targeting repair. Separate hard failures from the hypothetical prior vetoes. Test zero-step identity, guard edges, exact boundary inputs, separation, rank loss, actual gradient and stable gain, changed reductions, asymmetric bounds, both update orders, training-only and evaluation-only failures, both closing and outer rollback. Mutate signs, masks, complement, active guard, reduction vintage, carry routing and the old automatic clip at each reader. Trace unsafe and contact-only cases through all reporting paths in §6. Verify no unsafe inference can be restored by reconstruction. Include the independent reader mutations in [frozen acceptance](frozen-acceptance.md).
+Pin both [two-group fixtures](targeting-options.md#an-exact-failure-at-frozen-reductions) with 200 rows per group and one treated in each, incoming (.01,.011), signed treated reductions (.01,−c). At c=.00055 verify the exact constrained second probability .105 and the likelihood loss. At c=.1/19 verify successive constrained steps would give $t_k=.1-.089(.95)^k$ without a veto. Solve the free roots independently, reverse arms and add a distinct carry. Require failure of the legacy acceptance behavior. Verify the old line alone returns an unchanged boundary stop in both cases. At the caller use the rev 16 feasibility decisions. Pin the diluted numeric witnesses and all three scalar optimum cases in the targeting repair. Separate hard failures from the hypothetical prior vetoes. Test zero-step identity, guard edges, exact boundary inputs, separation, rank loss, actual gradient and stable gain, changed reductions, asymmetric bounds, both update orders, training-only and evaluation-only failures, both closing and outer rollback. Mutate signs, masks, complement, active guard, reduction vintage, carry routing and the old automatic clip at each reader. Trace unsafe and contact-only cases through all reporting paths in §6. Verify no unsafe inference can be restored by reconstruction. Include the independent reader mutations in [frozen acceptance](frozen-acceptance.md).
 
 Extend `tests/unit/test_influence_gateaux_drtmle.py:371–455,505–544` with independent population arithmetic for the rejected shared substitution (both terms, including recomputed reductions) and delivered curve against `law.eif`. Check point, score, row identity and probability-weighted SD ratios within $10^{-12}$ on each of six cells. Use the full empirical distribution, not equally weighted support points. Mutate main alone and pin the nonunit ratios about 1.010, 0.884 and 0.956 for EY1, EY0 and ATE. Include the three-cell H1 falsifier, a nonzero Q correction, wrong subtraction, dropped guard and both corrections live on an off-truth fit.
 
@@ -506,7 +635,7 @@ Extend `tests/unit/test_influence_gateaux_drtmle.py:371–455,505–544` with in
 
 ### First decision on the frozen panel
 
-Use [frozen acceptance, rev 6](frozen-acceptance.md) in full and without the proposed count screen. First submit the pushed candidate for the outside diagnostic probe. Before inspecting S acceptance, require the ordinary 1,000 and 2,000 and three explicit canonical cells to preserve availability, paired coverage and SE ratios against the current default. Under separate effective clearance only, reproduce the 400 archived keys at each of S and S4000. Run all four full fits on identical inputs and folds at each key. O and L here denote the original default and loose controls at `e8935ffeb594`. C and P denote the new automatic and explicit loose policies on the reviewed solver. A loose numeric fit can change both the treatment and reduced bounds. Do not presume inactivity or substitute a retarget. Reproduce O and the adverse witnesses first.
+Use [frozen acceptance, rev 6](frozen-acceptance.md) with the third disposition above and without the proposed count screen. First submit the pushed candidate for the outside diagnostic probe. Before inspecting S acceptance, require the ordinary 1,000 and 2,000 and three explicit canonical cells to preserve availability, paired coverage and SE ratios against the current default. Under separate effective clearance only, reproduce the 400 archived keys at each of S and S4000. Run all four full fits on identical inputs and folds at each key. O and L here denote the original default and loose controls at `e8935ffeb594`. C and P denote the new automatic and explicit loose policies on the reviewed solver. A loose numeric fit can change both the treatment and reduced bounds. Do not presume inactivity or substitute a retarget. Reproduce O and the adverse witnesses first.
 
 Check each accepted and final region-by-arm mass ratio against [1/3,3] for C and P, and the final inverse-weight reconstruction errors against L. Independently audit production safety, rejected trials, tolerances and all stopping decisions. Apply the exact specified common masks based on outer tolerance and final convergence, including the original solved subsets. Require every minimum group size and all paired coverage, mean, median and RMS scale comparisons of C to L, C to P and P to L, with their 99% paired intervals, gross-error vetoes and tail reductions. No deleted fits, pooled sizes, relaxed thresholds or substitutions. Withholding is required when unsafe and cannot earn a pass by removing an interval. A miss, missing required endpoint or unexplained adverse trace stops work for diagnosis and independent review. Passing is a regression result only. It grants no launch permission or population claim.
 
@@ -569,8 +698,8 @@ Add method evidence and generated index, validation grid and links. Run `tests.d
 ## 8. Order and dependencies
 
 1. Merge this plans revision and obtain independent review of the combined choice, frozen protocol, evidence scope and selection criteria. Resolve blockers and majors. Read the row on plans main at each step and immediately before any launch, results PR or merge. No launch or library merge under the present [hold](row.md). Only the independent reviewer may clear it. Never dispatch the three supplied traces or old forecast.
-2. Preserve the separate objective and recovery commits. Review the rev 15 changes and unresolved cases under hold. Pin the pushed commit for the outside repeat under hold. Require the movement decision to be reviewed before implementation and its output checks before acceptance. On loss, stop for diagnosis. Build the independent reader separately. Complete applicable §4 checks, implementation and design reviews and the initial evidence reassessment. Obtain effective reviewer clearance for the exact frozen run and review the mechanical brief before dispatch. A remaining launcher hold blocks dispatch. Restricted clearance applies only to the named fixed keys.
-3. Require a passing [frozen comparison](frozen-acceptance.md), reviewed interpretation, renewed evidence assessment and full independent clearance before any standing audit, development, pilot or registration. Freeze solver, policy and safety precedence. Review each design before its separate run. Complete the audit and development, select once, then use independent sizing and confirmation. Review implementation and numerical identity of any warning on the identical repaired estimator. Retain all results if a phase fails.
+2. Preserve the separate objective and recovery commits. Review the rev 16 changes and unresolved cases under hold. Pin the pushed commit for the outside repeat under hold. Require the movement decision to be reviewed before implementation and its output checks before acceptance. On loss, stop for diagnosis. Build the independent reader separately. Complete applicable §4 checks, implementation and design reviews and the initial evidence reassessment. Obtain effective reviewer clearance for the exact frozen run and review the mechanical brief before dispatch. A remaining launcher hold blocks dispatch. Restricted clearance applies only to the named fixed keys.
+3. Require passage of the fresh gate and [frozen comparison](frozen-acceptance.md), reviewed interpretation, renewed evidence assessment and full independent clearance before any standing audit, development, pilot or registration. Freeze solver, policy and safety precedence. Review each design before its separate run. Complete the audit and development, select once, then use independent sizing and confirmation. Review implementation and numerical identity of any warning on the identical repaired estimator. Retain all results if a phase fails.
 4. Resolve the [shared-file dependencies](coordination.md), including earlier X317, X325 and X326 changes and X329 first under #2655. Coordinate X315 calibration and preserve X313 evidence. Reconcile the full diff with current main and affected registrations. Complete required regenerations, targeted checks, reviews, documentation impact, lint, types and docs build. Open the library PR only with committed passing Python evidence and when ready to merge. Record “waiting for independent review” with the final commit. Require clean outside change review in the row folder, no hold and green CI before merging. Notify the coordinator and close delivered work through plans.
 
 ## 9. Decisions awaiting evidence
