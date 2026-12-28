@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: the declared study is registered, the screen of registered studies is read, and most probe parts are read. The probe found one defect, in fits with `node_bounds=`; it is fixed at `d6dc58b6`.
-- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `3c04a6b5`, which holds the study branch `claude/project-thread-31bgud` up to `e699880e`.
+- State: the declared study is registered, and the screen and its probe are closed. All reviews are closed. The probe found one defect, in fits with `node_bounds=`; it is fixed at `d6dc58b6`.
+- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `ad53fe10`, which holds the study branch `claude/project-thread-31bgud` up to `173c6ca0`.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: the rest of the probe (shard 5, with `cumulative-bound-rate`), and a [rerun](brief-rerun-mtp.md) of the `crossfit_overfitting/in_sample_control` pair of `longitudinal-mtp` (about 10 hours, asked for by the study phase).
+- Running jobs: the [rerun](brief-rerun-mtp.md) of the `crossfit_overfitting/in_sample_control` pair of `longitudinal-mtp` (about 10 hours). It alone holds the merge.
 - Frozen until that rerun is in: no library change that moves an estimate.
-- Open decisions: whether `d6dc58b6` needs a short independent review (asked), and the owner of that control if it comes out red.
-- Next step: read the two jobs, merge the study branch and main, docs review, a merge slot, the PR and full CI.
+- Open decisions: the owner of that control if it comes out red. Proposal: a roadmap row for a new in-sample control, threshold unchanged.
+- Next step: read the rerun, merge the study branch and main, docs review, a merge slot, the PR and full CI.
 
 ## Decisions made while building
 
@@ -66,3 +66,4 @@ One dated entry per step, newest last.
 - 2026-12-28: review of the first version of that fix: 3 majors, 1 minor, all fixed at `d6dc58b6`. Repeat: 0 blockers, 0 majors, 3 minors, taken at `3c04a6b5`. One stays a stated limit: a bounded group about 400 times the size of a group at a free node can hide a false solution there. That fit reports `converged=False`.
 - 2026-12-28: `longitudinal-mtp`, `in_sample_control`: over 300 draws its SE ratio moves from .66 to 1.18 and its coverage from .65 to .96. The learner repeats every outcome in sample, and the old clip at .005 turned that fit into false residuals. The cross-fitted cell does not move and no support row cites the pair. It is rerun.
 - 2026-12-28: probe shards 4 and 5 read, so the probe is closed. Only the rerun of `longitudinal-mtp` holds the merge.
+- 2026-12-28: independent review of `d6dc58b6` checked: no blocker or major left, no estimate moves, no repeat due. Its patch (a sentence on the fallback without a limit, and tests that read the likelihood) is taken unchanged at `ad53fe10`.
