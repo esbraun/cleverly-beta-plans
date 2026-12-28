@@ -4,9 +4,17 @@
   The list checks the target against two-phase and case-control restrictions and excludes
   longitudinal baselines with replicate weights. For fixed continuous doses, the parametric
   g-formula remains available without replicates when its covariate laws are specified.
-  The list gives settings for separable effects, missing treatments or outcomes, direct
-  Riesz learning and two-fold DR-TMLE. Check `effect.planned_fits()` with the selected method and settings
-  before training. Listing cannot predict problems that depend on the actual split.
+  An available row without an `only` hint accepts the method defaults. A hint gives
+  settings to use when the defaults refuse. Check `effect.planned_fits()` before training.
+  A particular split or fitted model can still fail.
+- The hints cover separable effects, direct Riesz learning, two-fold DR-TMLE and
+  continuous longitudinal outcomes. For ordinary static regimens, TMLE, SDR and IPSI
+  accept declared outcome bounds or in-sample fitting. G-computation with its default
+  learners and longitudinal Riesz TMLE need bounds for a continuous outcome.
+- When treatment and outcome are missing on the same rows, adaptive IPTW needs
+  `cross_fit=False`. Collaborative TMLE is unavailable because per-arm outcome-adaptive
+  selection needs a missing outcome among rows with recorded treatment. Learned-rule
+  reports require a design that admits the target and method.
 - The list flags targets that require a binary outcome and rules out collaborative
   TMLE when clusters and baseline strata occur together. It shows the bounds
   needed for conditional contrasts and for natural-course means and attributable
@@ -17,8 +25,10 @@
 - For a controlled direct effect of a conditional contrast, the list shows DR-TMLE and
   collaborative TMLE as unavailable. Every such fit was already refused.
 - Clustered collaborative TMLE refusals identify the selected strategy and keep the
-  clusters in the suggested alternatives. They also account for the target, outcome family
-  and missing treatments. A split-plan mismatch reports what the data
+  clusters in the suggested alternatives. Derivative advice accounts for the whole
+  request, including natural-course targets with missing outcomes. Malformed target
+  declarations retain the clustered refusal and ordinary TMLE advice.
+  A split-plan mismatch reports what the data
   fingerprints establish without assuming that every row moved.
 - The identified effect’s return type now includes continuous-time survival results.
   The guide distinguishes the causal question’s method names from the availability
