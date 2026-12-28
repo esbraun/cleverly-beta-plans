@@ -4,7 +4,7 @@ priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
 status: S3, merged in cleverly-tmle #1317; open only for the rerun of few_cluster_point_estimands
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Register the rerun of few_cluster_point_estimands when it ends (about January 2, 2027), in its own PR, then close the row.
+next: The rerun of few_cluster_point_estimands finished on 2026-12-28. Read the coefficient entries again on today's code (rerun-fcpe/coefficients/raise-rule.md), register the record in its own PR, then close the row.
 ---
 
 ## Log
