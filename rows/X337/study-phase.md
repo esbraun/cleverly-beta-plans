@@ -44,6 +44,19 @@ one whose coverage changed, were refitted at three commits. `daf64b25`, which wr
 and the study branch both give the new ones. The cause is the smaller leverage correction for sparse arms of X151, which `recorded-before.md` already named for
 this study with factors of .978 to 1.000. That row is gone, since the study has now run.
 
+## What the screen shows so far
+
+Shards 1 and 2 of 4 are read (79 studies). The rows stand on `claude/project-thread-0bl39l-ckpt` at `60f17fc1` and
+`claude/project-thread-34tmpl-ckpt` at `41219391` of cleverly-tmle. `compare` now ignores wall-clock columns, which had marked four studies
+that did not move, so read all four shards again with the tool at the branch head.
+
+- The largest shifts are in cells meant to fail, the in-sample controls: .97 SE in `cross-fitted-longitudinal-msm` and .65 SE in
+  `canonical-ltmle-crossfit`. Next come `canonical-drtmle` with the treatment model correct (.11 SE, one of five draws of the 1,500-row cell
+  changes its coverage) and the in-sample control of `stochastic-categorical-ltmle` (.11 SE). Every other cell moves less than .04 SE.
+- `learner-assessment-longitudinal` reads "defect": three draws of `property:longitudinal_direct/P-slow__n4000` have no standard error, in both
+  trees alike. The library has withheld it since before X337, and the study's row in `recorded-before.md` says so.
+- Every study whose committed rows differ from the old tree by over .0001 SE already has a row in that ledger for an earlier change.
+
 ## The few-events label
 
 - In the screen, count for every supported cell how often its fits take this label, and how many lose it only through the regression of another visit. If that is more
