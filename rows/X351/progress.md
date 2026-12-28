@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 3, its own reviews nearly closed. No library code.
+- State: plan rev 3, its own reviews closed. No library code.
 - Branches: `claude/project-thread-ajdwu6` in both repos.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: check of the blocker's fix, then the independent challenge.
+- Next step: the independent challenge.
 
 ## Log
 

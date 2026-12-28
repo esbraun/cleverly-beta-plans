@@ -112,3 +112,48 @@ It is "the units of the block" and then the units of the whole fit in `√K / lo
 | 6 | adopted: the flag is set on the outer submodel only | 3.1, 4 |
 
 Rev 3 also hands the stopping rule of the log-ratio alternation (D4 of rev 2) to X333, as its rule R6.
+
+## Check of rev 3
+
+**Verdict: amend then implement.** Read at plans commit `61b49bae`, code at `581e1a3a`. Only the changes since rev 2 were read. Blockers 0, majors 0, minors 3.
+The blocker is closed. The three minors are text and test fixes, and none needs another review.
+
+**Earlier findings.** 1 is closed: no solver can now call a fit converged on a loose `tol` under a declared rule, and sections 2, 3.5 and 4 give the same cap for the test, the thresholds and `rule_ratio`.
+[tol.py](evidence/tol.py) was rerun: 1.01496339 under `scaled_var` and 1.01388085 under `sample_size`, at three values of `tol` and both codings. It covers the one-step walk only. For the other solvers the code was read.
+2, 4, 5 and 6 are closed. 3 is closed as to where the warning goes; its condition needs a change (R3-2).
+
+### R3-1. Minor: a declared rule still reads `tol` in two exits, so the *Loose `tol`* test fails as written
+
+Section 2 says that a declared rule does not read `tol` today and that the fixed cap holds "in every solver". Two exits read it, today and in the plan:
+
+- *The stall exit of the iterative solver* (`iterative.py:1264`, and `:917` for Newton): `max|step| <= tol`. With `step_search=False` a loose `tol` ends the walk after its first step. It is also measured on raw columns, so it reads the coding.
+  Run on the shipped code, `age` law, 1,000 rows, `scaled_var`, `step_bound=0.05`, fixed step: 0.546452 after 500 steps at `tol` 1e-10 and 1e-3, and 1.698114 after 1 step at 0.05. Both read unconverged and warn, so nothing is hidden.
+- *The log-ratio alternation* (`targeting.py:1012`): `shift <= spec.tol`. X333's R6 keeps that `tol`. Run on 1,000 rows, binary modifier, Newton, `scaled_var`: 5 rounds and 0.128594 at 1e-10, 2 rounds and 0.128593 at 1e-3 and 0.05. That is about 6e-5 of a standard error, above the 1e-6 of section 4.
+
+**Fix.** For a free basis under a declared rule, let the stall exit read the whitened length of the step against `min(tol, 1e-10)`. Say in section 2 that the alternation keeps `tol`, and run the log-ratio case of the test at one `tol`. Or cap both.
+
+### R3-2. Minor: the new warning would fire on an alternation that settled
+
+Section 3.7 warns from `projection.failure`. That field is set when the last shift is above 1e-6, whatever `tol` is (`targeting.py:1029`), while `converged` reads `tol`. In the runs above at `tol` 1e-3 and 0.05 the record holds
+`converged=True` and `failure="max_iter_reached"` together, after 2 rounds. The text "did not settle" would be wrong there, for every solver and rule.
+
+**Fix.** Warn when `failure` is set and `converged` is false. Add a settled fit at `tol=1e-3` to the test.
+
+### R3-3. Minor: some statements hold only if X333 merges first
+
+The plan lets this row merge first and carry R6. Only the replay test and the overlap table allow for that. Otherwise these are untrue:
+
+- section 1: default log-ratio projections are unchanged "bit for bit";
+- section 4: a targeting curve is compared "bit for bit", although R6 also changes `effect_curves.py`;
+- section 5: "no study may count";
+- section 7: the PR's list of moved fits leaves out default log-ratio fits;
+- section 8: the order has no step for R6.
+
+The patch is also not enough "as it stands". Its header says that it was tried on unstratified fits only, and it does not touch `effect_curves.py`. Rule and scope are in X333's plan, sections 1 and 3.3.
+In 2a.1, "all converge, the log-ratio alternation included" comes from `after.py`, which applies the R6 shift (without its positive-weight filter). The text there does not say so.
+
+**Fix.** Add one sentence to "With X333": if this row carries R6, sections 1, 4, 5 and 7 take its moves as exceptions, and the implementation covers strata and `effect_curves.py` as X333's section 3.3 says, not the patch alone. Name R6 in 2a.1. Or simply let X333 merge first.
+
+**Other edits.** The log-ratio claims are otherwise marked as resting on R6 (2a, "The log ratio"). The hazard `G`, the fold bound, the dose flag and the controls read correctly. No other error was found.
+
+All three are adopted in the plan (sections 2, 2a.1, 3.4, 3.7, "With X333" and 4).

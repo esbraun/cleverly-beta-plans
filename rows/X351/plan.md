@@ -97,7 +97,9 @@ sample covariance (`ddof=1`), and `n_u` the units.
 - *Solved is met.* When `s` is outside the range of `C`, the joint ratio is infinite. When one row carries a direction
   the ratio is `log n_u` however small the score is. So a rule is also met when the default test is met. The bound above does
   not hold for such a direction, but its residual is then at solver tolerance.
-- *The tolerance of that test is fixed.* Under a declared rule it reads `min(tol, 1e-10)`, not the user's `tol`, in every solver. Today a declared rule does not
+- *The tolerance of that test is fixed.* Under a declared rule it reads `min(tol, 1e-10)`, not the user's `tol`, in every solver.
+  The exit of the iterative loops for a step that no longer moves (`iterative.py:917`, `:1264`) reads the whitened length `√(ΔεᵀAΔε)` of a projection's step, against the same fixed
+  tolerance under a declared rule and against `tol` otherwise. The log-ratio alternation keeps `tol`, as now. Today a declared rule does not
   read `tol` (`one_step.py:221`), and this keeps it so. With the raw `tol` a loose one ends the walk early and calls it converged: at `tol=0.05` the review got −0.0001 where
   the fit is 1.01, SE 0.03. With the fixed one the fit is the same number at `tol` 1e-10, 1e-3 and 0.05, under both rules and at both codings ([tol.py](evidence/tol.py)).
 - *Rank.* `C` is formed in the whitened basis. Eigenvalues below 1e-10 of the largest are dropped, and the ratio is infinite when more than 1e-10 of
@@ -130,7 +132,7 @@ coefficient.
    | 1,000 rows, mean 0 SD 1; mean 50 SD 10; mean 0 SD 1,000, default test | 0.938, **0.299**, 0.936, SE 0.07 | 0.938 at all |
 
    In-sample and fold fits, `msm=` and the log scales do the same. [after.py](evidence/after.py) runs the
-   repair on 54 settings (2 laws, 4 axes, 3 schemes, 3 rules; the log scales on the first law only) at 3 codings each. All converge, the log-ratio alternation included, and
+   repair on 54 settings (2 laws, 4 axes, 3 schemes, 3 rules; the log scales on the first law only) at 3 codings each. All converge, the log-ratio alternation included (`after.py` applies R6 as well), and
    the estimates of a setting differ by at most 5e-12.
 
    Coverage of the slope for an age-like modifier (mean 50, SD 10), 300 rows, in sample
@@ -211,7 +213,7 @@ and the reason why the claims of this row for the log-ratio scale need R6 on mai
    which serves the default, the declared rules and `iterate="best"`. The two shipped bodies stay as they are for
    every other fit.
    `_classify_one_step` reads the length of the whitened coefficient there, so the failure label is free of the units too.
-4. `fluctuation/iterative.py`: `_bounded_step` (`:1085`) takes an optional `Whitening` for its direction. The two
+4. `fluctuation/iterative.py`: for a free basis the stall exits at `:917` and `:1264` read the whitened step length (section 2). `_bounded_step` (`:1085`) takes an optional `Whitening` for its direction. The two
    `iterate_norm` calls (`:914`, `:1258`) rank by the whitened norm. `_rule_state` (`:793`) calls the joint
    rule for a free basis. Newton steps are not touched.
 5. `fluctuation/_score.py`: `joint_rule_ratio(score, contributions, gram, stop, stopping)`. `Fluctuation.thresholds` keeps the per-column
@@ -220,11 +222,13 @@ and the reason why the claims of this row for the log-ratio scale need R6 on mai
    (`validation/score.py:899`) already reports a ratio that the columns do not reproduce against a bar of 1.
    `ruled_warning` says "largest score over its threshold, over every combination of the terms".
 6. `longitudinal/hazard.py:3965`: `_rule_state` uses the joint rule when `combination` is set. The walk itself stays.
-7. `estimators/tmle.py`, `_solve_projection` (`:10725`): one warning when the alternation did not settle, from `projection.failure` of the joined record. The folds are solved with `warn=False`, so a
+7. `estimators/tmle.py`, `_solve_projection` (`:10725`): one warning when the alternation did not settle: `projection.converged` of the joined record is false. `failure` alone is not enough, because it is set above a fixed 1e-6 and a
+   settled fit at `tol=1e-3` holds it too. The folds are solved with `warn=False`, so a
    warning inside `solve_with_projection` would be lost or shown once a fold.
 
 **With X333** (its plan rev 5). X333 decides which fits are identified and when the log-ratio alternation stops; this row decides how an identified fit is walked.
-Either can merge first.
+Either can merge first. The statements on what stays bit for bit (sections 1 and 4), on studies (5), and on the fits whose numbers change (7) are for this row without R6.
+If it carries R6, default log-ratio projections, and curves on that scale, move by up to 2.6e-4 of a standard error, R6 is a step of its own after step 5 of section 8, and the PR body lists those fits.
 
 | point | what each assumes |
 | --- | --- |
@@ -232,7 +236,7 @@ Either can merge first.
 | R1 (a fold that lacks the feature) | with `A` singular the walk moves on the span only, so it runs on such a fold whether X333 reports or refuses the fit. If X333 turns back to refusing, nothing here changes |
 | X333's exemption of `one_step` from its coding claim | it can be dropped once both are on main. The row that lands second adds the test: an empty fold, `one_step`, four codings, equal headline |
 | X333's test "R1 leaves the `one_step` headline equal to the shipped one" | it must patch R1 out on the same solver, not compare with a recorded number |
-| R6 (the stop of the log-ratio alternation, in `solve_with_projection` and `effect_curves.py`) | X333 owns it. If this row merges first, it takes the text and the patch of R6 as they stand (`rows/X333/evidence-review/fix-b1.patch`), with X333's test of it and its `recorded-before.md` rows, and X333 drops them |
+| R6 (the stop of the log-ratio alternation, in `solve_with_projection` and `effect_curves.py`) | X333 owns it. If this row merges first, it takes the text and the patch of R6 as they stand (`rows/X333/evidence-review/fix-b1.patch`), with X333's tests and its `recorded-before.md` rows, and X333 drops them. The patch was tried on unstratified fits only and leaves out `effect_curves.py`, so the strata block and that file are written from X333's text |
 | the warning of an alternation that did not settle | this row owns it. X333 changes no warning there |
 
 ## 4. Tests (`tests/unit/test_projection_basis.py`)
@@ -243,8 +247,8 @@ Either can merge first.
   zeros under `one_step`. A full mixing `B`, not only shift and scale.
 - *Controls that must fail:* `T` replaced by the identity; `T` without its rotation (diagonal scaling only); one raw threshold per column; the raw
   norm in the acceptance step, under the default test on the rare-outcome or poor-overlap law, because it passes on easier ones.
-- *Loose `tol`.* Under each declared rule and each solver, `tol=0.05` gives the fit of `tol=1e-10`. Mutation: the raw `tol`.
-- *The alternation's warning.* One pooled and one fold fit whose `beta` cycles each warn once, and a settled fit does not. Mutation: the warning inside the fold solve.
+- *Loose `tol`.* Under each declared rule and each solver, `tol=0.05` gives the fit of `tol=1e-10`, a fixed `step_bound=0.05` that never settles included. Not on the log-ratio scale, whose alternation reads `tol`. Mutations: the raw `tol` in the rule, and in the stall exit.
+- *The alternation's warning.* One pooled and one fold fit whose `beta` cycles each warn once. A settled fit does not, at the default `tol` and at 1e-3. Mutation: the warning inside the fold solve.
 - *The metric itself.* The tests above pass under any metric built from the design. So the first two steps, a bounded length and both ratios, those of the hazard walk included, are compared with a reference written in
   `numpy` from section 2. Mutations that must fail it: `G` for `A`; `q(1−q)` dropped; `T` from the scoring covariate of a dose `msm=`; `A` for `G` in `sample_size`; the hazard `G` rebuilt at the current state, or summed over
   levels. A cheap check of `h`: `P_n w Σ h · residual` equals `_walk_scores`.
