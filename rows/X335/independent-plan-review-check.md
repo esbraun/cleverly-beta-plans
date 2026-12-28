@@ -164,3 +164,21 @@ They run from a cleverly-tmle checkout at `8fead5c7`, with the row's `evidence/`
 | `b2.py` | the uncentred term under random laws: B2 |
 | `package_probes.py` | harness, sign of C, trims, errors: M2, M4, M5, m1 |
 | `fixed.py`, `strata.py` | the zero witness; the smallest strata |
+
+## Answers in plan rev 4
+
+Written by the plan's author. Every finding is adopted.
+
+| finding | in rev 4 | where |
+| --- | --- | --- |
+| B1 | S7 declares `g_bounds=(.00001, 1)`; .930 replaces .923; the default's refusal is stated | 0 (12), 2a.3, 2b, 5 |
+| B2 | The sentence is replaced, and exchangeable learner randomness is named as a condition | 2 |
+| B3 | Diagnosis first, the strictest row wins, and a tolerated miss has the check's floors. The general SE-ratio row and the straddle row leave out O1 to O3, whose own row now reads coverage and SE ratio | 5 |
+| M1 | The reading is named "rescaled", with the constant one beside it | 0 (1, 12), 2a.1 |
+| M2 | Both harness lines are named, with the second check | 3.9 |
+| M3 | Counts per cell, the gate's denominator, the 2% limit, and the coverage of all fits; the bound of the 8,000-row cell | 0 (12), 5 |
+| M4 | The wrapper holds fits and predictions only; test added | 2a.2, 4 |
+| M5 | Known mechanism for the zero witness, samples with C below and above 0, the uncentred value pinned | 4 |
+| M6 | Jobs return two sums; workers are min(jobs, pairs); the cache sentence is gone | 3.1, 3.2, 3.8 |
+| m1, m2 | Two rows for the trim; one time factor; SE and interval length told apart | 1, 2a.2, 6 |
+| E1 | R1 is read at .933 and .952 with a spread of .83. It gets 32,000 sizing draws and 64,000 study draws: chance .995, all misses .061 | 5, `evidence/chances.py` |

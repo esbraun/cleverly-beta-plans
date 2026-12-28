@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: Check the learned regimen's variance for the covariance between folds
-status: plan challenged and checked; plan rev 4 is next
+status: waiting for independent review (plan rev 4, repeat on its changes only)
 owner: thread "Plan learned regimen interval fix [X335]"
-next: amend the plan by [the check](independent-plan-review-check.md) (3 majors, 9 minors, all text), then one short repeat of the challenge on section 5. The code waits for [X332](../X332/row.md) on main
+next: one short repeat of the challenge on rev 4 (section 5 and the changed sentences of section 2). The code waits for [X332](../X332/row.md) on main
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: amend the plan by [the check](independent-plan-review-check.md) (3 majors,
 - 2026-12-28: [plan review](plan-review.md) of rev 1: amend then implement, 5 majors. A pair without followers would stop a fit that runs today; a rare arm at both nodes reads .930 and was not in the plan; the study sizes missed the .90 chance; a straddling SE ratio had no end; constant .05 at three nodes had no cell. Rev 2 answers all 16 findings. The mechanism is now refitted for each pair of folds, the study has cells for the rare arm and for .05 at three nodes, and its gated cells pass together with a chance of .94.
 - 2026-12-28: the plan review's repeat found all 16 answers good and 4 minors, fixed in rev 3. The review is closed. Plan rev 3 (the commit that adds this line) waits for its independent challenge.
 - 2026-12-28: [independent challenge](independent-plan-review.md) of rev 3 and its [check](independent-plan-review-check.md): 0 blockers, 3 majors, 9 minors, so no hold. The challenge found the three majors, all in the study: the rare arm with a known mechanism is a fit that the package refuses at its default bound; red cells for a rare arm and three options would ship at any value; fits that show no interval are not counted, and one such draw would stop the run. They close before the study is declared. The repair itself reproduces with new seeds.
+- 2026-12-28: plan rev 4 (the commit that adds this line) answers all 12 checked findings. The study diagnoses every red cell, floors a tolerated miss, counts fits without an interval, and gives the rare arm 64,000 draws. It waits for the repeat of the challenge.
