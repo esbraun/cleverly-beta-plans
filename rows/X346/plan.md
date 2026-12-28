@@ -133,9 +133,9 @@ small savings of section 3 are in neither: a tuple of integers returned whole, a
 - **Rev 3's rule was met.** It said "more than 1% of the cheapest fit in the refutation loops" and named no fit, size or repeat count. Rev 3 reported that this had not happened. The independent
   challenge measured the copy at 2.0% to 2.8% of a refit with linear learners at n = 200 and 600: 0.24 ms of 9 to 12 ms.
 - **The copy is cheaper now.** Plain values return at once, and `refute`, which drops its refits, shares one copy among them. The same benchmark gives 0.3% to 0.4% at n = 600 and 0.4% to 0.6% at n = 200.
-- **The proposed rule**, written after that result: part B ends when the median copy is above 1% of the median refit in `refute` with placebo, random common cause and subset, 40 refits each,
+- **The rule now**, written after that result and accepted by the owner on 2026-12-28: part B ends when the median copy is above 1% of the median refit in `refute` with placebo, random common cause and subset, 40 refits each,
   five batches, n = 600, in-sample `Ridge` and `LogisticRegression`, one thread. The limit of 1% stays. Ten of 223 kinds would still be above 1% on their own refit, the highest 2.4% (0.04 ms of 1.6 ms).
-- **A rule reworded after its result is a decision for the owner.** Part B does not start before the row's log holds it. Part A is not affected: it costs about 0.01 ms per container.
+- **Part A is not affected:** it costs about 0.01 ms per container.
 
 ## 3. Code
 
@@ -283,11 +283,10 @@ The row has no roadmap item.
 
 1. **Part A first, as its own PR, now** (steps 1 to 6). It waits for nothing. On 2026-12-27 no open pull request and no branch of X332 or X337 touched `utils/frames.py`, `data/`, `longitudinal/data.py` or `survival/`.
    X336 (#1333) edits `study.py` far from `_unused_columns`.
-2. **Part B after X341 merges and the decision of section 2a.4 is logged.** Both change what `fit_configuration` reads of a learner, and both edit `test_crowded_fits_registry.py`.
+2. **Part B after X341 merges.** Both change what `fit_configuration` reads of a learner, and both edit `test_crowded_fits_registry.py`.
 3. **Part B does not wait for X332, X336, X337, X340 or X342.** They change bodies in `tmle.py`, `longitudinal/estimator.py`, `study.py` and others, and part B adds one line above a
    `def` there, and a few lines in `identify` and `estimate`. Whoever merges second merges main and runs tests 1 and 2, which catch a new fit route.
 
 ## 9. Open questions
 
-One for the owner: does part B go on under the reworded limit of section 2a.4? The plan recommends it. The defect is a silent wrong estimate, and the copy now costs a third to a half of the limit.
-The scope's two questions are answered: the result holds copies, in every family.
+None. The owner chose on 2026-12-28 to go on with part B under the reworded limit of section 2a.4. The scope's two questions are answered: the result holds copies, in every family.
