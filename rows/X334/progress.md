@@ -2,9 +2,9 @@
 
 ## Current state
 
-- State: plan rev 1 is written. No library code exists.
+- State: plan rev 3 answers the second pass of the plan review. No library code exists.
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: plan review, then the independent challenge of the plan.
+- Next step: repeat of the plan review, then the independent challenge of the plan.
