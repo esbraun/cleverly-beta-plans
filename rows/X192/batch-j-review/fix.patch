@@ -1,0 +1,100 @@
+diff --git a/docs/technical-reference/adaptive-tmle.md b/docs/technical-reference/adaptive-tmle.md
+index 9650ce761..38b331b68 100644
+--- a/docs/technical-reference/adaptive-tmle.md
++++ b/docs/technical-reference/adaptive-tmle.md
+@@ -689,7 +689,7 @@ reporting-only binary stress scenario `b1y`.
+ The [study A page](method-evidence/adaptive-tmle-trial.md) lists every row of study A. The study declares no
+ property cell and no registered comparator, so the
+ [implementation validation grid](method-evidence/validation-grid.md) does not list it, and the
+-method has no grid row. Study S6 is declared the same way, under `reporting`. A property cell declared before a run,
++method has no grid row. Study S6 is declared the same way, also under the `gated` policy. A property cell declared before a run,
+ or the R `atmle` pairing record, would give the method a row.
+ 
+ ### Unit tests
+diff --git a/src/cleverly/_summary/_estimates.py b/src/cleverly/_summary/_estimates.py
+index c596230d2..a65a4e6da 100644
+--- a/src/cleverly/_summary/_estimates.py
++++ b/src/cleverly/_summary/_estimates.py
+@@ -185,7 +185,8 @@ def plain_status_reason(estimate: ParameterEstimate) -> str:
+     estimate says which case it is: its variance carries the leverage correction, it keeps a
+     jackknife or replicate-weight variance, few rows decide the coefficient, a
+     part of its variance comes from cells whose outcome never varies, its estimand has no derived
+-    correction, or its fit has no count of the arm's rows.
++    correction, or its fit has no count of the arm's rows. A contrast of a trial with external
++    data names the function its interval targets.
+ 
+     Parameters
+     ----------
+@@ -218,6 +219,8 @@ def plain_status_reason(estimate: ParameterEstimate) -> str:
+             return vocabulary.SPARSE_RULE_UNCORRECTED
+         if estimate.support != UNCLASSIFIED:
+             return vocabulary.SPARSE_ARM_UNCORRECTED
++    if vocabulary.WORKING_MODEL_CONTRAST_REASON in estimate.support.reason:
++        return vocabulary.WORKING_MODEL_CONTRAST
+     return status_record(estimate.inference).plain_reason
+ 
+ 
+diff --git a/src/cleverly/_summary/vocabulary.py b/src/cleverly/_summary/vocabulary.py
+index f0992560e..1d7227e95 100644
+--- a/src/cleverly/_summary/vocabulary.py
++++ b/src/cleverly/_summary/vocabulary.py
+@@ -153,6 +153,17 @@ SPARSE_RULE_UNCORRECTED: Final = (
+     "follow the treatment rule, so cleverly marks its interval experimental: no validation study "
+     "supports it there. Its standard error carries no correction for the leverage of those rows."
+ )
++#: Opens the support reason of a contrast of an adaptive TMLE estimate. The summary, which reads
++#: ``support.reason``, recognizes the case by this text.
++WORKING_MODEL_CONTRAST_REASON: Final = (
++    "The interval targets the supplied function of the working-model projection."
++)
++WORKING_MODEL_CONTRAST: Final = (
++    "The interval is valid for the supplied function of the effect within the model the fit "
++    "selected. It is valid for that function of the trial effect itself only if that model is "
++    "rich enough to describe how the external data differ from the trial, which the data cannot "
++    "confirm."
++)
+ SPARSE_ARM_OWN_VARIANCE: Final = (
+     "The inverse-propensity weights behind this estimate sit on few effective rows of one "
+     "treatment arm, or mostly on one row or cluster, so cleverly marks its interval experimental: "
+diff --git a/src/cleverly/estimators/atmle_result.py b/src/cleverly/estimators/atmle_result.py
+index 21922db7c..4be255aaa 100644
+--- a/src/cleverly/estimators/atmle_result.py
++++ b/src/cleverly/estimators/atmle_result.py
+@@ -835,8 +835,8 @@ def _support(*, contrast: bool = False) -> Support:
+     assert shown is not None
+     if contrast:
+         shown = (
+-            "The interval targets the supplied function of the working-model projection. "
+-            "It covers the same function of the trial effect only when the selected working "
++            f"{vocabulary.WORKING_MODEL_CONTRAST_REASON} It covers the same function of the trial "
++            "effect only when the selected working "
+             "model approximates the true conditional effect and bias well enough (the "
+             "oracle-approximation condition of arXiv:2405.07186v2, Theorem 1), and no data "
+             "check can confirm that. F40 in docs/roadmap.md holds the testable condition "
+diff --git a/tests/canonical/adaptive_tmle_selective/README.md b/tests/canonical/adaptive_tmle_selective/README.md
+index dd906f6a2..a90876d5f 100644
+--- a/tests/canonical/adaptive_tmle_selective/README.md
++++ b/tests/canonical/adaptive_tmle_selective/README.md
+@@ -1,4 +1,4 @@
+-# adaptive-tmle-selective (X90 T3, run 2 accepted by a named exception)
++# adaptive-tmle-selective (X90 T3, rerun at `65a9ed7f`, accepted by a named exception)
+ 
+ The gated study of cell S6 (selective enrollment, a large wiggly bias, Super Learner nuisances,
+ both forms) and control K6 (main-terms GLM nuisances on the same draws, reported only: a pilot found it does not under-cover at n = 3,200).
+diff --git a/tests/unit/test_atmle_workflow.py b/tests/unit/test_atmle_workflow.py
+index 34b207df0..3cf86977f 100644
+--- a/tests/unit/test_atmle_workflow.py
++++ b/tests/unit/test_atmle_workflow.py
+@@ -731,7 +731,12 @@ def test_trial_contrast_interval_target(form: str) -> None:
+                 assert "function of the working-model projection" in reason
+                 assert "same function of the trial effect" in reason
+                 assert "oracle-approximation" in reason
++            # The default summary has its own plain sentences for the same two targets.
++            plain = derived.summary().note("experimental").text
++            assert "supplied function of the effect within the model" in plain
++            assert "valid for the trial effect itself" not in plain
+     assert result.estimate.support.reason == base.support.reason
++    assert "valid for the trial effect itself" in base.summary().note("experimental").text
+ 
+ 
+ def test_the_cv_form_reads_its_folds_centred(result: AdaptiveTMLEResult) -> None:
