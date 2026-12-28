@@ -3,7 +3,7 @@
 ## Current state
 
 - State: built, reviewed, checked, and the replay of the registered studies is done ([studies.md](studies.md)). Rev 10 stays ([check](independent-review-check.md)). One change after the check waits for a short independent repeat: the fold weights of a fitted policy with the fold-average target.
-- Branches: `claude/project-thread-wxqcm9` in cleverly-tmle, head `f8848395`, merge base `a94a4998`.
+- Branches: `claude/project-thread-wxqcm9` in cleverly-tmle, head `f0a75a97`, merge base `a94a4998`.
 - Open PRs: cleverly-tmle 1352. Its row-hold check stays red until the hold in [row.md](row.md) is cleared.
 - Running jobs: none.
 - Open decisions: none.
@@ -32,3 +32,4 @@
 - 2026-12-28: plan rev 10 built (`452e02c1`) and reviewed, PR 1352 opened, the replay finished: one cell of `few_cluster_longitudinal_designs` turns, by 4 of 8,000 intervals.
 - 2026-12-28: the independent reviews: 3 blockers, 3 majors and 3 minors as rated. Two blockers and the majors but one are fixed.
 - 2026-12-28: docs passage, study drivers that record a withheld interval as a miss, T6 with the fold weights.
+- 2026-12-28: the independent repeat is on branch `claude/x355-independent-repeat`, in two parts. Its test gap is closed in `f0a75a97` (tests only) and its text findings in plan sections 2.2 and 18. Open for the check: a fold whose weights are all zero stops with `ZeroDivisionError`, which is older than this change.
