@@ -19,13 +19,14 @@ def reach(data,plan,horizon,slots=None,r=0,rows=None):
         else:
             L=len(data.treatment_levels[k-1]); obs=np.nan_to_num(data.node_codes(k),nan=0.).astype(int); q=np.zeros((n,L))
             if plan.is_policy_node(k): q=np.asarray(plan.policy_at(k),float)
-            elif plan.is_tilt_node(k): q[np.arange(n),obs]=1.          # the observed shares stand in for the tilt
+            elif plan.is_tilt_node(k): q[np.arange(n),obs]=1.          # observed shares, tilted below
             else: q[np.arange(n),np.nan_to_num(plan.arm(k),nan=0.).astype(int)]=1.
         K=share.size; m=np.bincount(code[risk],minlength=K)
         if own is not None and L>1:
             new=pcode*L+vals[:,k-1,:].astype(int); s2=np.bincount(new.ravel(),weights=W.ravel(),minlength=K*L)/pos.sum(); pcode=new
         else:
             qb=np.column_stack([np.bincount(code[risk],weights=q[risk,a],minlength=K) for a in range(L)])/np.maximum(m,1)[:,None]
+            if plan.is_tilt_node(k): qb=qb*np.asarray(plan.tilt_factors(k),float).reshape(1,-1); qb=qb/np.maximum(qb.sum(1,keepdims=True),1e-300)   # the tilt of the observed shares
             s2=(share[:,None]*qb).ravel()
         al=np.where(m>0,alive,0.); al2=np.repeat(al,L); new=code*L+obs
         F=np.bincount(new[fol],minlength=K*L)
@@ -43,7 +44,7 @@ def reach(data,plan,horizon,slots=None,r=0,rows=None):
     return total,parts,int(pos.sum())
 _orig=S.preflight_policy_support
 def draws(plan): 
-    f=getattr(plan.regimen,"has_policy",False); return bool(f) or plan.has_policy
+    f=getattr(plan.regimen,"has_policy",False); return bool(f) or plan.has_policy or plan.has_tilt
 def patched(data,plans,horizons,folds):
     _orig(data,plans,horizons,folds)
     slots=H.path_slots(data,plans,capped=False) if MODE=="hazard" and data.is_survival and H.is_multinode(data) and not later_covariates(data) else None
