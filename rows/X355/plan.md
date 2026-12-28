@@ -1,12 +1,12 @@
 # X355 plan: no interval when a policy uses treatment histories that no unit has
 
-Rev 5, 2026-12-28. Rev 1 refused the fit. The [first review](plan-review.md) showed that its count let harmful cases through and stopped sound ones. Rev 2 withholds the interval by a share of the policy's population. The [second review](plan-review-2.md) confirmed that rule for means and reported contrasts, and found that quantities computed from them escaped it. The [third review](plan-review-3.md) read only the changes. The [independent challenge](independent-plan-review.md) of rev 4 was [checked](independent-plan-review-check.md) finding by finding: the share was averaged over the wrong population, and a working-model coefficient could escape. Rev 5 takes the share from the fit's own weights, unit by unit. Sections 10 to 13 say what became of each finding.
+Rev 6, 2026-12-28. Rev 1 refused the fit. The [first review](plan-review.md) showed that its count let harmful cases through and stopped sound ones. Rev 2 withholds the interval by a share of the policy's population. The [second review](plan-review-2.md) confirmed that rule for means and reported contrasts, and found that quantities computed from them escaped it. The [third review](plan-review-3.md) read only the changes. The [independent challenge](independent-plan-review.md) of rev 4 was [checked](independent-plan-review-check.md) finding by finding: the share was averaged over the wrong population, and a working-model coefficient could escape. Rev 5 takes the share from the fit's own weights, unit by unit. The [fourth review](plan-review-4.md) read those changes and found two narrow gaps, weights cut by a bound and tilts with declared probabilities, which rev 6 closes. Sections 10 to 14 say what became of each finding.
 
 Code is cited at cleverly-tmle main `e5b8b2c1`. `sequential`, `hazard`, `estimator`, `frequency` and `regimen` are modules of `src/cleverly/longitudinal/`. Scripts are in [probes/](probes/), with commands and numbers in [probes/results.md](probes/results.md).
 
 **In short.** A stochastic policy can use a treatment that no unit received after a given treatment history. The outcome model then makes up the answer there, and the fit shows a narrow interval. In the first case below that interval covers the truth in 0 of 100 samples and reads `supported`. The shipped check does not see it, because the level itself was observed, only after other histories.
 
-This row computes the share $U$ of the policy's own population that ends up in treatment histories that no unit has. If the outcome model were wrong there by one standard deviation of the outcome, the estimate would move by about $U$ standard deviations, provided the treatment and censoring models are right. When that is half the reported standard error or more, the estimate stays and its interval is withheld, under a new status that names the history. The row also extends the shipped warning about nearly impossible treatments, which skips policies today, to policies.
+This row computes the share $U$ of the policy's own population that ends up in treatment histories that no unit following the policy has. If the outcome model were wrong there by one standard deviation of the outcome, the estimate would move by about $U$ standard deviations, provided the treatment and censoring models are right. When that is half the reported standard error or more, the estimate stays and its interval is withheld, under a new status that names the history. The row also extends the shipped warning about nearly impossible treatments, which skips policies today, to policies.
 
 ## 0. Sources read
 
@@ -49,11 +49,11 @@ When 15% of the eligible units do start late, both models cover in 95 of 100. Fi
 
 **The status text** (`reason`; the fit's warning adds the names and the largest history):
 
-> An estimate reports no confidence interval, no p-value and no standard error when its policy uses treatment histories that no unit in the sample has, and an error of the outcome model there could move the estimate by half its standard error or more. The error counted is one standard deviation of the outcome. The influence curve cannot see it, because it sums over units and these histories have none. The point estimate stands and depends on the outcome model in those histories.
+> An estimate reports no confidence interval, no p-value and no standard error when its policy uses treatment histories that no unit following the policy has, and an error of the outcome model there could move the estimate by half its standard error or more. The error counted is one standard deviation of the outcome. The influence curve cannot see it, because it sums over units and these histories have none. The point estimate stands and depends on the outcome model in those histories.
 
 For `SequentialIPW`, which has no outcome model, the last sentence of the reason is "The estimate leaves out the part of the policy's population that is in those histories." Only `GLM` learners show an interval there today.
 
-> Regimen 'late' at horizon 3: 23.7% of its population is in treatment histories that no unit has. The largest is A2 = 1 at time 2 after (A1 = 0).
+> Regimen 'late' at horizon 3: 23.7% of its population is in treatment histories that no unit following the regimen has. The largest is A2 = 1 at time 2 after (A1 = 0).
 
 **Alternative in the text:** report an earlier horizon, choose a policy that gives these histories no probability, or use a sample that holds them.
 
@@ -71,7 +71,7 @@ If $U$ is the policy's share in such histories and $\delta$ the mean error of th
 
 Rows of observation weight 0 are left out throughout, and $w_i$ is the observation weight scaled to mean 1. Only categorical visits enter a history. Whether a history has holders is read from the whole sample.
 
-**The missing mass of a unit.** Let $h_i$ be the treatments of unit $i$ before visit $k$, and $q_k(a\mid H_i)$ what the plan gives level $a$ at the unit's own history. Let $W_{i,k-1}$ be the cumulative weight that the fit itself uses for the unit through the visit before: its clever weight, bounds and tilts included, and 1 at the first visit. A follower is a unit in `masks.following(k)`: it follows the regimen through $k$ and is uncensored there. Then
+**The missing mass of a unit.** Let $h_i$ be the treatments of unit $i$ before visit $k$, and $q_k(a\mid H_i)$ what the plan gives level $a$ at the unit's own history. Let $W_{i,k-1}$ be the fit's cumulative weight for the unit through the visit before, tilts included and before any bound or trim, and 1 at the first visit. A follower is a unit in `masks.following(k)`: it follows the regimen through $k$ and is uncensored there. A history can have units and no follower, when the policy gives those units no such treatment at their own covariates. Then no residual enters for it either, and it counts as empty. Then
 
 $$u_i(t)=\sum_{k\le t}W_{i,k-1}\sum_a q_k(a\mid H_i)\,1\{\text{no follower holds }(h_i,a)\},\qquad U(t)=\frac1n\sum_i w_i\,u_i(t),$$
 
@@ -88,9 +88,11 @@ where visit $k$ counts only units at risk there (`masks.at_risk(k)`). There is n
 | | iterated mean | | .1901 | .1893 | .19 |
 | late start, 3 visits | iterated mean, `SDR` | .2375 | .2368 | .2366, .2364 | |
 
-**It needs the treatment and censoring models.** With a constant treatment learner in the law above $U$ is .0088 while the estimate moves by .014, because the outcome regressions then pass on a part that the weights do not see. Bounds on the weights lower $U$ too. This is stated in the docs, and $U$ is an estimate, not a bound.
+**The weight before its bound.** A bound makes the weight smaller and not the move, because the regression of the earlier visit passes the error on by itself when it is flexible enough. In the law above with an interaction in that regression and `g_bounds=.1`, the bounded weight gives $U=.032$, the raw one .195, and the estimate moves by .196 (`LTMLE` and `SDR`, 3 samples). With a main-effects regression the move is .06, so the raw weight errs on the safe side. The fit stores both (`cumulative_unbounded`). A trimmed ratio (`ratio_trim=`) is undone in the same way.
 
-**The hazard model with several treatment visits and no later covariates evaluates the policy at every history, also for units that do not have it.** There the mass is read from the fit's own paths (`PathSlots`, `hazard:2511`). For unit $i$ and visit $k$, it is the probability that the policy gives the unit a path whose history to $k-1$ has holders and to $k$ has none, times the unit's own chance of no event before $k$ along that path, from the fit's hazards. Rev 4 multiplied by the survival of the holders, which is wrong when the holders differ from the policy's population (.103 for a truth of .19 in one variant of the law, .188 for .10 in another; per unit it gives .190 and .102).
+**It needs the treatment and censoring models.** With a constant treatment learner in the law above $U$ is .0088 while the estimate moves by .014, because the outcome regressions then pass on a part that the weights do not see. This is stated in the docs, and $U$ is an estimate, not a bound.
+
+**The hazard model with several treatment visits and no later covariates evaluates the policy at every history, also for units that do not have it.** There the mass is read from the fit's own paths (`PathSlots`, `hazard:2511`). For unit $i$ and visit $k$, it is the probability that the policy gives the unit a path whose history to $k-1$ has holders and to $k$ has none, times the unit's own chance of no event before $k$ along that path. That chance comes from the fit's initial hazards with its held cells: where every unit of a history has the event, the library holds the hazard at one, and where none has it, at zero. Without that step a strongly smoothed learner gives $U=.47$ in a law where nobody of the history survives and the move is 0. Rev 4 multiplied by the survival of the holders, which is wrong when the holders differ from the policy's population (.103 for a truth of .19 in one variant of the law, .188 for .10 in another; per unit it gives .190 and .102).
 
 **The cutoff.** Let $\sigma$ be the standard deviation of the outcome: $\sqrt{\hat\psi(1-\hat\psi)}$ for a risk or a binary outcome, and otherwise the weighted standard deviation of the observed outcome at that horizon. The interval of a regimen's estimate is withheld when
 
@@ -121,23 +123,33 @@ When both policies use the same empty history, an error there cancels in part an
 | --- | --- |
 | policy node | `fit.policy[k - 1]` of the draw's own plan. For a fitted policy that is the stitched plan, where each unit has the policy of its fold |
 | label or rule node, also one that `_resolve_plan` collapsed from a policy | 1 at `plan.arm(k)`, 0 elsewhere |
-| tilt node | nothing is added at this visit. The history goes on, and later visits carry the tilt in $W$ |
+| tilt node, declared treatment probabilities | the tilted density, as for a policy |
+| tilt node, fitted treatment model | the net term below. Later visits carry the tilt in $W$ |
 | held visit (repeats an earlier decision) | no new level: $h$ stays |
 | continuous or mixed node | left out of the history, as a held visit. The density-ratio diagnostics cover it. A mixed node is recognised by its kind, because its two learner routes store different matrices |
 
-**Why a tilt visit adds nothing.** There the outcome regression of a level enters twice, in the mean over levels and in the term for the treatment model. For two levels, odds $\delta$, fitted probability $\hat\pi$ of the missing level and $D=\delta\hat\pi+1-\hat\pi$, a move $\Delta$ leaves $\Delta\,\delta(\delta-1)\hat\pi^2/D^2$. That is 0 for the natural course and second order in $\hat\pi$ otherwise, and $\hat\pi$ is itself the error of the treatment model, since nobody has the level. So a regimen whose drawn visits are all tilts has $U=0$ for every learner. A fixed level or a policy after a tilt has no such term and counts in full:
+**What a tilt visit adds.** With a fitted treatment model the outcome regression of a level enters an `IPSI` estimate twice, in the mean over levels and in the term for the treatment model, and most of an error cancels. Let $\hat\pi$ be the fitted probabilities, $q$ the tilted ones, and $\hat\pi_\circ$ and $q_\circ$ their sums over the levels that are empty after the unit's history. What is left is
 
-| plan, nobody starts late | treatment learner | $U$ | real move per unit of error |
+$$q_\circ\,\frac{|q_\circ-\hat\pi_\circ|}{1-\hat\pi_\circ}$$
+
+per unit, in place of $\sum_a q\,1\{\cdot\}$. (An observed level $A$ contributes $q_a(1-\delta_A/D)$ for an empty level $a$, with $D=\sum_b\delta_b\hat\pi_b$. The formula is its mean over the levels that do occur, in proportion to $\hat\pi$.) It is 0 for the natural course and small for a mild tilt. With declared probabilities the estimator has no such term (`ipsi.py:417`), nothing cancels, and $q_\circ$ counts in full.
+
+| plan, nobody has the level at visit 2 after A1 = 0 | treatment model | $U$ | real move per unit of error |
 | --- | --- | --- | --- |
-| tilt 2, then treat all | constant | .2180 | .2180 |
+| tilt 2, then treat all | constant learner | .2180 | .2180 |
 | | logistic | .2722 | .2723 |
 | tilt 2, then a policy | constant | .1308 | .1308 |
 | | logistic | .1633 | .1634 |
-| natural course at both visits | constant | 0 | 0 |
-| a policy, then tilt 2 | logistic | 0 | 0 |
-| | constant | 0 | .0624 |
+| a policy, then tilt 2 | constant | .0624 | .0624 |
+| | logistic | 0 | 0 |
+| tilt .5, 1, 2 and 100 at both visits | constant | .0210, 0, .0272, .0053 | -.0210, 0, .0272, .0053 |
+| | logistic | 0 | 0 |
+| tilt .2, then 20, level possible (.05) and empty by chance, n = 300, 12 samples | declared | .171 | .183 |
+| | learner that returns the truth | .083 | .087 |
+| tilt .2, then 5, the same | declared | .069 | .074 |
+| | learner that returns the truth | .012 | .013 |
 
-The last row, and an extreme tilt (odds of 100), are errors of the treatment model and belong to its warnings. Section 2.6 names them.
+In the declared case with odds of 20 the possible bias is 3 standard errors, and the interval is shown today.
 
 | case | $U$, hazard model | $U$, iterated mean | $B$ |
 | --- | --- | --- | --- |
@@ -177,13 +189,13 @@ The challenge's law with the risk in the missing history set higher than elsewhe
 | --- | --- | --- | --- | --- |
 | each level near one half | 3 to 5 | 0, 0 | 0, 0 | 0, 0 |
 | seldom starts | 3 | .05 [.12], .08 [.17] | 0, 0 | 0, 0 |
-| | 4 | .28 [.68], .31 [.75] | .04 [.08], .14 [.25] | 0, 0 |
-| | 5 | .21 [.40], .19 [.33] | .03 [.04], .06 [.08] | 0, 0 |
-| almost never starts | 3 | .23 [.48], .25 [.67] | .05 [.12], .08 [.17] | 0, 0 |
-| | 4 | .48 [1], .64 [1] | .29 [.68], .47 [.92] | 0, 0 |
-| | 5 | .56 [.80], .78 [.83] | .47 [.92], .75 [.92] | .01 [.04], 0 |
+| | 4 | .32 [.72], .33 [.83] | .08 [.20], .14 [.25] | 0, 0 |
+| | 5 | .24 [.40], .19 [.33] | .03 [.04], .06 [.08] | 0, 0 |
+| almost never starts | 3 | .23 [.48], .25 [.67] | .07 [.12], .08 [.17] | 0, 0 |
+| | 4 | .60 [1], .64 [1] | .45 [.84], .50 [.92] | 0, 0 |
+| | 5 | .65 [.80], .78 [.83] | .75 [.96], .78 [.92] | .04 [.12], 0 |
 
-At 5 visits the shipped status for small cumulative weights already withholds part of these. The flagged intervals are also the worse ones: those shown today cover .74 of 203 (iterated mean) and .82 of 135 (hazard) when flagged, against .87 of 1,239 and .91 of 545 when not. So the loss is in small panels with three to five visits where treatment seldom starts, and there it falls on intervals that are too short on average. The data cannot tell a history that is empty by chance from one that is impossible.
+At 5 visits the shipped status for small cumulative weights already withholds part of these. The flagged intervals are also the worse ones: those shown today cover .75 of 263 (iterated mean) and .82 of 138 (hazard) when flagged, against .88 of 1,179 and .90 of 542 when not. So the loss is in small panels with three to five visits where treatment seldom starts, and there it falls on intervals that are too short on average. The data cannot tell a history that is empty by chance from one that is impossible.
 
 ### 2.3 Which sample decides, and when
 
@@ -223,21 +235,22 @@ A modified treatment policy at a categorical node takes the same formula, with $
 - **The scope's law under the iterated mean.** $U$ is 0 there, and moving the outcome model in the missing history does not move that estimate. It extrapolates one step earlier, at $W=1$ and A1 = 0, which no unit holds. That model asks each unit only for what the policy gives it at its own covariates. This is a positivity failure in the covariates, and the warning names it when the treatment model sees $W$.
 - **A learner can change the answer**, through the weights in $U$ and through the standard error. Which histories are empty does not depend on a learner, and the support table shows $U$ and the largest one whether or not the interval is withheld.
 - **An outcome model that is off by more than one standard deviation of the outcome** in the empty histories. $\sigma$ is one number per mean, so a baseline group whose outcome varies more can have a larger error.
-- **A wrong treatment or censoring model**, or weights cut by their bounds, make $U$ wrong too (2.2). That includes a tilt after a policy with a learner that gives a level nobody took a clear probability, and an extreme tilt.
+- **A wrong treatment or censoring model** makes $U$ wrong too (2.2).
+- **A few holders of the history before an empty one** make $U$ itself uncertain, since it is a mean of their weights. With a true share of .059 and 1,000 units, where 1% of those with $W=1$ are untreated first, 13 of 100 intervals are shown. They cover .69 without any error in the empty history, which is the ordinary problem of a rare treatment that the warning names.
 
 ## 2a. Four questions
 
-1. **Can it work at all?** Yes. The [prototype](probes/proto3.py) computes $U$ from the weights of the fit, and with it the rule flags every harmful case of section 1 and the challenge's law, and passes the late-start law with 15% late starters. A check that knew which histories are impossible would flag the same cases and spare the ones of the cost table.
+1. **Can it work at all?** Yes. The [prototype](probes/proto3.py) computes $U$ from the weights of the fit, and with it the rule flags every harmful case of section 1, the challenge's law and the bounded weights of the fourth review, and passes the late-start law with 15% late starters. A check that knew which histories are impossible would flag the same cases and spare the ones of the cost table.
 2. **Which routes reach the code?**
 
    | route | with the rule |
    | --- | --- |
    | hazard model, several visits, both algorithms | from the paths and each unit's own survival: T1, T2 |
-   | hazard model with covariates after baseline, or one treatment visit | from the weights (`hazard_clever`): T2, T3 |
-   | iterated mean, SDR, IPW, g-computation, `IPSI` | from the weights (`step.clever`): T2, T3. IPW has its own reason text |
+   | hazard model with covariates after baseline, or one treatment visit | from the weights (`hazard_clever`, before the bound): T2, T3 |
+   | iterated mean, SDR, IPW, g-computation, `IPSI` | from the weights (`step.clever`, before the bound): T2, T3. A tilt visit by its net term or, with declared probabilities, in full: T5. IPW has its own reason text |
    | outcome that is not survival, repeated outcomes, competing risks, more than two levels | the same function: T3 |
    | one baseline treatment, censoring | flagged at the visit where the level is lost: T4 |
-   | rule node after a draw, a policy collapsed to a rule | T5 |
+   | rule node after a draw, a policy collapsed to a rule | T5 | a draw at visit 1, then the rule "treat if untreated before": flagged. A policy that is one-hot at the observed histories and draws elsewhere, on the hazard paths: flagged. A modified policy that moves a level where nobody is: flagged. Every row of the tilt table in 2.2, against the move of the estimate, and a tilt of three levels with two of them empty. A mixed node on both learner routes leaves the history | skip rule nodes; test `plan.has_policy` only; leave regimens with a tilt out; leave tilt visits out; count a fitted tilt in full; use the net term for declared probabilities; weights without the tilt; read a mixed node's stored matrix |
    | modified policy at a categorical node | T5 |
    | folds, repeats, imputations | each draw has its own $U$; one draw with the status is enough: T6 |
    | fitted policies, tuned plans | the draw's own plan, stitched over the folds: T6 |
@@ -250,21 +263,24 @@ A modified treatment policy at a categorical node takes the same formula, with $
    | bootstrap | reads no status, and does not reopen the interval: T8c |
    | jackknife and replicate refits | a refit that takes the status does not count as failed (code 5). Its point estimate enters the variance, so the jump when a history empties widens the interval: T8c |
    | truncation replay | $U$ again, from the replay's own weights: T8b |
-   | `isotonic=True`, `sensitivity` that recomputes estimates | the stored $U$ with the new standard error: T8b |
+   | `isotonic=True` | a block of horizons that is averaged gets the same average of its shifts: T8b |
+   | `sensitivity` that recomputes estimates | the stored $U$ with the new standard error: T8b |
+   | `g_bounds=`, `ratio_trim=` | the weight before the bound or trim: T2 |
    | saved results | the shifts are stored: T8b |
    | `SurvivalCTMLE`, `SurvivalDRTMLE`, separable effects, learned rules | refuse a known policy. T9 holds one refusal test for each |
    | `RieszLTMLE` | stops with `KeyError: 1.0` (`riesz/longitudinal.py:679`) on every known policy, also with full support. An older fault with its own row, not touched here |
    | unconverged fits | the unconverged status comes first |
 
-3. **Which input would break the rule?** Three to five visits with a treatment that seldom starts, in a small sample (2.2). One to three units in a history (2.6). A level missing for one covariate value only (2.6).
+3. **Which input would break the rule?** Three to five visits with a treatment that seldom starts, in a small sample (2.2). One to three units in a history (2.6). A level missing for one covariate value only, where followers elsewhere hold it (2.6).
 4. **What ends the row?** The one stopping rule of section 5: a registered verdict or floor that could turn. None has been found.
 
 ## 3. Code
 
-1. **`_unseen_history(data, plan, fit)`** in `sequential`, beside `_check_policy_arm_support` (`:3735`). It returns the missing mass per unit and visit (rows by visits, as a running sum over the visits) and, for each visit, a small frozen record: $U$, and the visit, history, level and share of the largest empty history. It returns `None` for a regimen without a drawn visit, and for one whose drawn visits are all tilts. The weights are `fit.steps[k - 2].clever`, or `fit.hazard_clever[:, k - 2]` where the hazard fit has no steps, and `fit.policy[k - 1]` is $q$. At a tilt node only the history goes on. Keys of the observed history are built visit by visit and made dense again after each, and sums use `np.bincount`, so memory is linear in the rows. `by_steps` in [proto3.py](probes/proto3.py) is the model.
-2. **From the paths**, for a hazard fit with several treatment visits and no covariates after baseline. `PathSlots` gives `q`, `cells`, `observed_cells` and `owner`, the policy's probability of each path per row. A path counts once, at the first visit where its history has no holders, times the row's own chance of no event before that visit on that path, from the initial hazards of the fit. It applies when any of the regimen's slots draws (`slots.draws`), which also catches a policy that `_resolve_plan` (`regimen:1236`) collapsed. `by_paths` in the prototype is the model, with a separate survival model in place of the fit's hazards.
+1. **`_unseen_history(data, plan, fit, mechanism, paths=None)`** in `sequential`, beside `_check_policy_arm_support` (`:3735`). It returns the missing mass per unit and visit (rows by visits, as a running sum over the visits) and, for each visit, a small frozen record: $U$, and the visit, history, level and share of the largest empty history. It returns `None` for a regimen without a drawn visit. `fit.policy[k - 1]` is $q$. The weight is `fit.steps[k - 2].clever`, or `fit.hazard_clever[:, k - 2]` where the hazard fit has no steps, times `cumulative / cumulative_unbounded` at $k-1$ where the weight is not zero. On a fit with `ratio_trim=` `cumulative_unbounded` holds the trimmed mechanism, so the raw one is read from `mechanism` without its `ratio_trims`. At a tilt node in `mechanism.known_treatment_nodes` $q$ counts as for a policy, and at another the net term of 2.2, from `plan.tilt_factors(k)`. Keys of the observed history are built visit by visit and made dense again after each, and sums use `np.bincount`, so memory is linear in the rows. `by_steps`, `raw` and `tilt_net` in [proto3.py](probes/proto3.py) are the model.
+
+2. **From the paths**, for a hazard fit with several treatment visits and no covariates after baseline. `PathSlots` gives `q`, `cells`, `observed_cells` and `owner`, the policy's probability of each path per row. A path counts once, at the first visit where its history has no holders, times the row's own chance of no event before that visit on that path, from the draw's initial hazards with the held cells of `HazardInputs` (`empty`, `full`, read through `cells`) applied. So `paths` carries the slots, the initial hazards and the held cells, which exist where a draw is built, and in a replay as `draw.initial_hazards`. It applies when any of the regimen's slots draws (`slots.draws`), which also catches a policy that `_resolve_plan` (`regimen:1236`) collapsed. `by_paths` in the prototype is the model, with a separate survival model in place of the fit's hazards.
 3. **The constant** `UNSEEN_HISTORY_BIAS: Final = 0.5`, with section 2.2 in its comment.
-4. **When it runs and what is stored.** After a draw's fits return and before anything is composed, one function computes the mass with the draw's own plan and sets the new field `RegimenFit.unseen_history` with `dataclasses.replace`, by regimen and horizon, for every cause. It must reach four sets of fits: `fits`; the tuple `MSMRegimenFit.fits`, itself replaced; the unprojected fits that `isotonic=True` keeps (above `estimator:10630`, composed at `:10667`), so it runs before the projection; and the fits that a truncation replay builds (`:14941` on), which have other weights and are computed again. The array per unit is needed only by a working model. The working model's shifts are formed while it exists, and it is dropped before the result is stored. The record keeps one number per mean and one per coefficient. The array has the size of the clever weights that the fit already keeps, for each policy regimen and draw. `ParametricGFormula` does not set the field.
+4. **When it runs and what is stored.** After a draw's fits return and before anything is composed, one function computes the mass with the draw's own plan and sets the new field `RegimenFit.unseen_history` with `dataclasses.replace`, by regimen and horizon, for every cause. It must reach four sets of fits: `fits`; the tuple `MSMRegimenFit.fits`, itself replaced; the unprojected fits that `isotonic=True` keeps (above `estimator:10630`, composed at `:10667`), so it runs before the projection, and the projection averages the shifts $U\sigma$ of a block of horizons as it averages their levels (`_project_fits`, `:4974`); and the fits that a truncation replay builds (`:14941` on), which have other weights and are computed again. The array per unit is needed only by a working model. The working model's shifts are formed while it exists, and it is dropped before the result is stored. The record keeps one number per mean and one per coefficient. The array has the size of the clever weights that the fit already keeps, for each policy regimen and draw. `ParametricGFormula` does not set the field.
 5. **The shift travels as the boundary-node supplement does.** `ParameterEstimate` gets a record with one vector of shifts $b$ for the means of the fit, shared, and the gradient $\lambda$ of the estimate over them. `_estimates` and `_policy_estimates` give a mean the unit vector and a contrast 1 and -1. One function takes the record, the curve and the covariance rule, forms $\sum_i|\lambda_i|b_i$, and compares it with the analytic standard error of that rule, before a jackknife or refit variance replaces it. It returns `precedent_status((inference, UNSEEN_HISTORY_STATUS))` where the interval must go, and the record keeps the status from before. The callers run it before they build the support record (`estimator:6176`, `:6251` and the others, and the derived functions), because that record depends on the final status and a withheld estimate must not read `supported`. `make_estimate` (`influence:4798`) carries the record and refuses one that disagrees with the status it is given. In `inference/results.py` the gradient goes through `_reported_stack` and `_split_stack` like `node_gradient`, and through `transform_estimate`, `linear_functional`, `ratio_contrast` and `smooth_contrast`, so every derived quantity is tested in the same place. For `msm=` the loading of a unit and cell is the shipped `projection.jacobian` solved against the shipped `RegimenMSM.weighted_design` (`msm.py:312`, used at `:1448`), with no further link derivative. Its absolute value times the unit's missing mass is averaged with the observation weights, which enter once (2.2). For a function of several coefficients the shifts of the coefficients themselves take the place of $b$, added in absolute value, which is on the safe side. `restamp_cluster_reference` and the other later stamps must go through `precedent_status`.
    - **The registry.** `UNSEEN_HISTORY_STATUS = "unseen_history_plugin"` in `_inference_status`: the `InferenceStatus` literal, a `StatusRecord` with a withheld interval placed just before `truncated_cumulative_plugin` so that this reason wins when both apply, and `PARAMETER_STATUSES`.
    - **The truncation status keeps its way to a contrast.** `estimator:6227` and `:6440` read the level's final status, and the new one could now stand there in place of the truncation status. Both functions hand on the status from before the new test.
@@ -282,19 +298,19 @@ Each has a mutation that must make it fail.
 | test | content | mutation |
 | --- | --- | --- |
 | T1 | the late-start sample: the record equals hand-computed numbers (share, visit, history, level), and $B$ equals $U\sigma/$SE from the reported numbers. At horizon 3 the interval is withheld, at horizon 1 it stays, in one fit. Estimate and plug-in standard error equal main's. The withheld estimate, on the settings of row `G62.three_node`, does not read `supported` | drop the call; check the level only; take horizon 3's $U$ for all |
-| T2 | the challenge's law: $U$ near .19 on the iterated mean, `SDR`, five folds and the hazard model, against the move of the estimate when the outcome model moves in the missing history. The same law with event rates at visit 1 of .5 and .05, and exchanged: .19 and .10 on the hazard model. The scope's law on the hazard model: .18 by hand. The iterated mean of it: 0. The rare-first-treatment law: flagged | the mean over the holders (rev 4); the holders' survival; the marginal survival; use the weights in place of the paths |
+| T2 | the challenge's law: $U$ near .19 on the iterated mean, `SDR`, five folds and the hazard model, against the move of the estimate when the outcome model moves in the missing history. The same law with event rates at visit 1 of .5 and .05, and exchanged: .19 and .10 on the hazard model. The scope's law on the hazard model: .18 by hand. The iterated mean of it: 0. The rare-first-treatment law: flagged. The challenge's law with `g_bounds=(.1, 1)` and an interaction in the earlier regression, and with `ratio_trim=`: near .19, against the move. The same law where units with $W=0$ do start late and the policy starts only $W=1$: .19, although units hold the history | the mean over the holders (rev 4); the holders' survival; the marginal survival; use the weights in place of the paths; the bounded weight; any unit in place of a follower |
 | T3 | the late start on: hazard with a later covariate (`one_step`), iterated mean, SDR, IPW with its own text, g-computation, a mean outcome, a repeated outcome. One fixture with three levels and two causes. The five-level law, with a sample where no single history reaches the cutoff. Each compares $U$ with a number computed by hand from the weights, not only the status | drop the shared call; weights of the wrong visit; build the key with two levels; take the largest in place of the sum; read one cause's events; IPW with the common text |
 | T4 | one baseline treatment, a level lost to censoring at visit 2: withheld at horizon 2 on both models, shown at horizon 1 | read treatment visits only; ignore censoring |
 | T5 | a draw at visit 1, then the rule "treat if untreated before": flagged. A policy that is one-hot at the observed histories and draws elsewhere, on the hazard paths: flagged. A modified policy that moves a level where nobody is: flagged. Tilt 2 and then "treat all", and then a policy: the four numbers of the table in 2.2, each against the move of the estimate. Tilts at every visit, the natural course with a constant learner, and a policy followed by a tilt: $U=0$. A mixed node on both learner routes leaves the history | skip rule nodes; test `plan.has_policy` only; leave regimens with a tilt out; count a tilt visit; weights without the tilt; read a mixed node's stored matrix |
 | T6 | a history held by one unit: not flagged in sample or on five folds. Without the unit: flagged in both. Three repeats: each draw's $U$ equals the one from its own weights, and one flagged draw flags the median. A fitted policy with another plan in each fold: $q$ is the unit's own fold's | holders from the training rows; the first draw's $U$ for all; the first fold's plan |
 | T7 | the late starters present with weight 0 only: flagged. Unequal weights: $U$ equals the hand-computed value. Rows repeated twice and weights of 2 give the same $U$. All of it on the hazard paths and on the weights | drop the mask; drop the observation weights; use them twice |
 | T8a | two policies whose means are shown and whose reported contrast, `contrast()`, `ratio()`, restricted-mean difference and working-model slope are withheld, on both models, with the shifts by hand. The four routes of `ratio()` (risk or odds, risk or survival) and one nonlinear `contrast()`, against derivatives by hand. The policy that starts late only in a tenth of the units: the shift of "late times $W$" is .076 (identity) and .467 (logit), against the coefficient of a refit. A level that is withheld and a reported contrast that is shown. A contrast of contrasts that cancels a regimen has none of its shift | inherit only; drop the gradient in each derived route; `sum` without the absolute value; the mean over units before the absolute value; the marginal $U$ in place of the unit's mass; an extra link derivative |
-| T8b | the band leaves the estimate out. The policy covariance, the truncation replay, `isotonic=True`, and a saved and loaded result give the same status. A few-cluster fit takes the new status in place of `few_cluster_plugin`. A contrast that has the truncation status today keeps a withheld interval when its level takes the new status too | skip each of the four sets of fits; read the level's final status |
+| T8b | the band leaves the estimate out. A curve that `isotonic=True` averages over a horizon with $U=0$ and one with $U>0$ gives both the average shift. The policy covariance, the truncation replay, and a saved and loaded result give the same status. A few-cluster fit takes the new status in place of `few_cluster_plugin`. A contrast that has the truncation status today keeps a withheld interval when its level takes the new status too | skip each of the four sets of fits; read the level's final status |
 | T8c | one cluster holds the only units of a history. The full fit has $U=0$. The jackknife and `replicate_variance="refit"` fits keep their interval, wider than the analytic one. A bootstrap with draws that lose the history does not fail. A refit with the new status and a constant node counts as failed | read the final status in `refit_withheld`; let the new status hide the other |
-| T9 | $B$ just below .5 is shown and at .5 withheld, on hand-made densities. A continuous outcome times 100 gives the same answer. A clustered fit uses the clustered standard error. Survival: a history whose holders all had the event before adds nothing. Fits without a policy, and fits whose histories all have units, are bit-identical to main. `SurvivalCTMLE`, `SurvivalDRTMLE`, separable effects and learned rules each refuse a known policy. The status is in the registry's own tests | `>` for `>=`; another constant; count units after their event; $\sigma=1$; the unclustered error |
+| T9 | $B$ just below .5 is shown and at .5 withheld, on hand-made densities. A continuous outcome times 100 gives the same answer. A clustered fit uses the clustered standard error. Survival: a history whose holders all had the event before adds nothing, on the iterated mean and on the hazard paths with a strongly smoothed learner. Fits without a policy, and fits whose histories all have units, are bit-identical to main. `SurvivalCTMLE`, `SurvivalDRTMLE`, separable effects and learned rules each refuse a known policy. The status is in the registry's own tests | `>` for `>=`; another constant; count units after their event; the raw initial hazards without the held cells; $\sigma=1$; the unclustered error |
 | T10 | the at-risk warning: a policy that gives .3 to a level of probability .001 for half the units warns with a share of .15, by hand, on both models. A policy that is one-hot in all but one far-off row gives the rule's share. A policy that gives the rare level 0 is silent. Overlap is silent. A held visit reads censoring. Unequal observation weights, and an explicit bound of .05 | ignore the explicit bound; drop the observation weights; keep the skip; read the observed arm's probability; drop $q$ from the sum |
 
-**Shipped tests that change.** A withheld interval breaks no fit, so few tests can move. A plugin that logs $U$ without changing anything ran over the 124 modules of `tests/unit` that hold a policy and a longitudinal estimator. Five tests hold a fit with $U\ge .5/\sqrt n$:
+**Shipped tests that change.** A withheld interval breaks no fit, so few tests can move. A plugin that logs $U$ without changing anything ran over the 124 modules of `tests/unit` that hold a policy and a longitudinal estimator. This was done with rev 4's $U$ and the cutoff $.5/\sqrt n$, and the implementer repeats it. Five tests hold a fit above it:
 
 | test | expected effect |
 | --- | --- |
@@ -320,9 +336,9 @@ The table comes from a search of `tests/studies` for the policy classes and for 
 | studies | treatment in the manifest |
 | --- | --- |
 | `hazard_multinode_law`, `canonical_hazard_time_varying_multinode`, `canonical_hazard_time_varying`, the long-horizon studies (`categorical_ltmle`, `ltmle`, `sdr`, and the parity studies `ltmle_parity` and `lmtp_parity`), `few_cluster_longitudinal_designs`, `few_cluster_longitudinal_msm`, `_inverse_weight_longitudinal_laws`, `_option_trim_hazard_law`, `_design_width_longitudinal_law`, `canonical_sequential_baselines`, `canonical_parametric_gformula` (its LTMLE comparisons), `canonical_stochastic_categorical_ltmle`, `band_t_reference` and `band_t_reference_stochastic`, `support_cases` | counted: a stochastic policy or a modified policy at a categorical visit |
-| `canonical_hazard_mtp`, `canonical_longitudinal_mtp`, `longitudinal_mtp_common` and `_properties`, `canonical_mtp_tuning` and `_extensions`, `mtp_tuning_properties`, `mtp_boundaries_common`, `mtp_density_tails_fits`, `mtp_pricing_common`, `mtp_tail_size_common`, `vector_mtp_common`, `_learner_assessment_longitudinal_laws` with `learner_assessment_longitudinal` and its witnesses, `refuter_calibration_band` | counted where a visit is categorical. $U=0$ by construction where every drawn visit is continuous or mixed, and the manifest says which |
-| `canonical_ipsi_repeated`, `canonical_longitudinal_incremental` and its dropout study, `canonical_categorical_incremental` with `categorical_incremental_common`, `canonical_stratified_incremental_msm`, `inverse_weight_calibration_longitudinal`, `refuter_calibration_longitudinal`, `_mediation_incremental_law` | exempt where every drawn visit is a tilt: $U=0$ (2.2). The manifest names any other plan they hold |
-| studies whose estimator is for one treatment (`TMLE`, AIPTW, point survival, learned rules): `canonical_adaptive_iptw`, `canonical_stochastic_regimes`, `canonical_policy_point_mtp`, `canonical_shift_policies`, `canonical_point_mtp_tuning`, `canonical_point_survival_policies`, `canonical_known_mechanism`, `few_cluster_point_estimands`, `learner_assessment_dose`, `ovb_limit_coverage`, `riesz_study_tools`, the two-phase and learned-rule laws, and the like | exempt: they do not reach the longitudinal routes. The manifest lists each by name |
+| `canonical_hazard_mtp`, `canonical_longitudinal_mtp`, `longitudinal_mtp_common` and `_properties`, `canonical_mtp_tuning` and `_extensions`, `mtp_tuning_properties`, `mtp_boundaries_common`, `mtp_density_tails_fits`, `mtp_pricing_common`, `mtp_tail_size_common`, `canonical_mtp_policy_variance`, `canonical_mtp_pricing_censored`, `vector_mtp_common`, `_learner_assessment_longitudinal_laws` with `learner_assessment_longitudinal` and its witnesses, `refuter_calibration_band` | counted where a visit is categorical. $U=0$ by construction where every drawn visit is continuous or mixed, and the manifest says which |
+| `canonical_ipsi_repeated`, `canonical_longitudinal_incremental` and its dropout study, `canonical_categorical_incremental` with `categorical_incremental_common`, `canonical_stratified_incremental_msm`, `inverse_weight_calibration_longitudinal`, `refuter_calibration_longitudinal`, `_mediation_incremental_law` | counted. No history that is possible at its last visit had fewer than 69 rows in 40 samples (10 at n = 80,000 and more) of the repeated, categorical, longitudinal and dropout studies and of `refuter_calibration_longitudinal`, so $U=0$ there |
+| studies whose estimator is for one treatment (`TMLE`, AIPTW, point survival, learned rules): `canonical_adaptive_iptw`, `canonical_stochastic_regimes`, `canonical_policy_point_mtp`, `canonical_shift_policies`, `canonical_point_mtp_tuning`, `canonical_point_survival_policies`, `canonical_known_mechanism`, `canonical_incremental_interventions`, `few_cluster_point_estimands`, `learner_assessment_dose`, `ovb_limit_coverage`, `riesz_study_tools`, the two-phase and learned-rule laws, and the like | exempt: they do not reach the longitudinal routes. The manifest lists each by name |
 
 **The count so far.** The samples with an empty history are the same under rev 4 and rev 5, so the zeros of the first count stand.
 
@@ -338,8 +354,8 @@ The table comes from a search of `tests/studies` for the policy classes and for 
 
 | clusters | samples with an empty history, of 1,200 | samples with a withheld estimate, by fit |
 | --- | --- | --- |
-| 10 | 59 | 6 to 9: up to 5 of 100 in `censored_survival` with unequal clusters, 2 in `censored_competing`, 1 in `censored_end` |
-| 14, 16, 20 | 11, 9, 1 | none. $B$ is at most .43 |
+| 10 | 59 | 6 to 10: up to 5 of 100 in `censored_survival` with unequal clusters, 2 in `censored_competing`, 1 in `censored_end` |
+| 14, 16, 20 | 11, 9, 1 | none. The largest $B$ is just under .5, at 16 clusters |
 | 30, 39 | 0 | none |
 
 The package shows few-cluster intervals from a floor upward (`point-floors.csv`), and the lowest floor of a stochastic estimate in these designs is 10 for `none_end`, where no sample had an empty history, and 16 for the survival and competing designs. So no floor or licensed cell moves in these samples. Below a floor the package shows the interval today with a label that says so, and the flagged samples lose it. The designs with fewer visits or levels, and 4 to 8 clusters, were counted by empty histories only (0 to 2 of 40 for the former at 4 clusters, up to 23 of 40 for the latter). The manifest fits them.
@@ -431,10 +447,24 @@ The check's verdicts are in brackets. A check by hand or by a refit is named in 
 | --- | --- |
 | 1 (blocker) the share is averaged over the holders | adopted: the missing mass of each unit comes from the fit's own weights, and on the hazard paths from the unit's own survival (2.2, code 1, 2 and 4, T2). Every sample of the challenge's law is now withheld |
 | 2 (blocker) the shift of a working-model coefficient | adopted: loading times missing mass per unit, no extra link derivative (2.2, code 5, T8a) |
-| 3 (major) the tilt | adopted: a tilt visit adds nothing, later visits count with the tilt's weights (2.2, T5) |
+| 3 (major) the tilt | adopted: a tilt visit adds only what the term for the treatment model does not cancel, later visits count with the tilt's weights (2.2, T5; section 14, finding 2) |
 | 4 (minor) the cutoff | adopted: called a chosen tolerance, with its assumptions (2.2) |
 | 5 (minor) gradients | adopted: first order, stated; four ratio routes and a nonlinear contrast in T8a |
 | 6 (minor) the cost table | adopted: real fits, reported limits, a policy that treats .9 (2.2) |
 | 7 (major) the study count | adopted: one stopping rule, a list of every study with a policy, every draw fitted on the study's own call (5) |
 | 8 (minor) routes | adopted: a text for IPW, per-draw plans, mixed nodes, refusal tests (1, 2a, T5, T6, T9). The `RieszLTMLE` fault is older and gets its own row |
 | 9 (nit) the threshold | adopted: the shipped functions (2.4, T10) |
+
+## 14. Remediation of the fourth review
+
+| finding | answer |
+| --- | --- |
+| 1 (blocker) bounded weights | adopted: the weight before its bound (2.2, code 1, T2). In the review's law with a bound of .1, 0 of 100 intervals are now shown, where 34 were |
+| 2 (blocker) tilts with declared probabilities, or a level that is empty by chance | adopted: in full when declared, and otherwise the part that does not cancel. It agrees with the move of the estimate in every row of the table (2.2), and closes the case that rev 5 left open |
+| 3 (major) held cells on the hazard paths | adopted (2.2, code 2, T9). $U=0$ in the review's law |
+| 4 (major) tests | adopted: T2, T5, T9 |
+| 5 (minor) "no unit has" | adopted: "that no unit following the policy has" (1, 2.2, T2) |
+| 6 (minor) `isotonic=True` | adopted: the shifts are averaged as the levels are (code 4, T8b) |
+| 7 (minor) $U$ is noisy with few holders | stated (2.6) |
+| 8 (minor) the signature | adopted (code 1 and 2) |
+| 9 (nit) leftovers | adopted (4, 5, 2.6) |

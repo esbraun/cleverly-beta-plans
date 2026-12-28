@@ -1,9 +1,10 @@
 ---
 priority: S3
 title: [Count the columns of hazard and dose models, so the global calibration tests and the dose bound can cap them](scope.md)
-status: implementation and study design reviews running; branch `claude/project-thread-57b0wa` in cleverly-tmle
+status: waiting for independent review of the finished change, cleverly-tmle `fcc4c4cb`, merge base `9055fced`, branch `claude/project-thread-57b0wa`
 owner: X344 implementation thread
-next: fix the review findings, then see [progress.md](progress.md). Hold the merge for the independent review of the finished change and the study `calibration-columns` (about 45 core-hours in the cloud)
+next: close the findings of the independent review, then run [study-brief.md](study-brief.md) (three cloud shards, about 45 core-hours), then the final caps, the pages and the PR ([progress.md](progress.md))
+hold: no launch and no merge until the independent review is checked
 ---
 
 ## Log
@@ -19,3 +20,5 @@ next: fix the review findings, then see [progress.md](progress.md). Hold the mer
 - 2026-12-28: plan rev 5 is final. It writes in the three minors of the repeat. The plan phase is done and the row is free for its implementation.
 - 2026-12-28: claimed for the implementation.
 - 2026-12-28: steps 1 to 4 built and pushed (`e75d2025`); both reviews started.
+- 2026-12-28: [implementation review](implementation-review.md) (0 blockers, 1 major, 2 minors, 2 nits) and [study design review](design-review.md) (0 blockers, 4 should-fix, 3 nits). All fixed at `78f40089`.
+- 2026-12-28: [repeat](reviews-repeat.md) of both reviews: 1 blocker (lost fits of ungated readings were not accounted), 1 should-fix, 1 nit. Fixed, and clean at `fcc4c4cb`. The [study brief](study-brief.md) is written. Asked for the independent review of the finished change, with the hold.
