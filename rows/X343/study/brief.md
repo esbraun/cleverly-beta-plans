@@ -1,6 +1,6 @@
 # Runner brief: X343, the study `working-model-few-events` and the rerun of two cells of `projection-thin-cells`, four shards
 
-Draft, 2026-12-28: the marks between `@` signs are filled in when the study is declared. **Do not start while `rows/X343/row.md` has a `hold:` line that says "no launch".**
+Rev 1, 2026-12-28. **Do not start while `rows/X343/row.md` has a `hold:` line.**
 
 PRIORITY: fix study
 
@@ -13,13 +13,13 @@ personal details in a commit or a log.
 
 | run | module | keys in a shard |
 | --- | --- | --- |
-| `new` | `tests.canonical.working_model_few_events.regenerate` | @NEW@ |
+| `new` | `tests.canonical.working_model_few_events.regenerate` | about 1,000 primary and 89,250 property fits |
 | `rerun` | `tests.canonical.projection_thin_cells.rerun` | 1,000 primary and 55,000 property fits |
 
 Python only: no R, no Docker, no Google VM and no local machine.
 
 **Placement:** four Claude Cloud runners with 4 cores each, one per shard, started together. The pilot's rates give about
-@CPU@ CPU-hours in all: **about @WALL@ hours of wall time** a shard, plus 45 minutes of setup and pushing. If the rate puts the
+45 plus 33 CPU-hours in all: **about 5 to 7 hours of wall time** a shard, plus 45 minutes of setup and pushing. If the rate puts the
 finish more than 50% later, say so to the row thread and carry on.
 
 ## Setup
@@ -32,7 +32,7 @@ export I=1   # your shard: 1, 2, 3 or 4
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export PYTHONWARNINGS=ignore
 export TMLE=/home/user/cleverly-tmle PLANS=/home/user/cleverly-beta-plans   # correct these if the clones are elsewhere
-export SHA=@SHA@
+export SHA=363cc3d89c0e713cb86f1ee420228f7a991da5f1
 export CKPT=$HOME/x343-ckpt BASE=$HOME/x343-s$I BR=claude/x343-few-events-s$I-ckpt
 run_env() {   # run_env new, or run_env rerun
   export RUN=$1 OUT=$BASE-$1 LOG=$HOME/x343-$1.log DONE=$HOME/x343-$1.done PID=$HOME/x343-$1.pid
@@ -54,10 +54,10 @@ If the fetch does not bring the commit, run `git fetch origin $SHA`. Start every
 
 - `git status --short` is empty, and `git rev-parse HEAD @{u}` prints the commit above twice;
 - `.venv/bin/python -c "import cleverly; print(cleverly.__file__)"` prints a path in `$TMLE/src`;
-- `.venv/bin/python -m pytest -q tests/unit/test_working_model_few_events_design.py` passes (about 2 minutes), and so does
-  `.venv/bin/python -m pytest -q tests/unit/test_projection_thin_cells_design.py -k "rerun or replay or joined or moved or audit"`;
+- `.venv/bin/python -m pytest -q tests/unit/test_working_model_few_events_design.py` passes (about 4 minutes), and so does
+  `.venv/bin/python -m pytest -q tests/unit/test_projection_thin_cells_design.py -k "rerun or moved or shards"`;
 - `$CKPT/rows/X343/study/ckpt.py` exists (if `$CKPT` is a lean checkout, `git -C $CKPT sparse-checkout add 'rows/X343/**'`);
-- `df -h ~ && df -i ~` shows at least 10 GB and 500,000 inodes free. The two runs of a shard write about @FILES@ small files.
+- `df -h ~ && df -i ~` shows at least 10 GB and 500,000 inodes free. The two runs of a shard write about 146,000 small files.
 
 **Library versions must match.** The merge refuses shards that ran under different versions, and the rerun is compared with a
 committed run of these versions. If this line differs from the expected one, stop and report it before you start.
@@ -129,5 +129,5 @@ If `git push` fails server-side ("commit_refs"), push the files through the REST
 ## The merge (row thread, not the runners)
 
 The row thread restores the four shards of each run and runs `--merge` at the same commit and library versions. The merge of
-`new` fits nothing. That of `rerun` fits again up to 4,000 moved property fits and every moved primary fit with the rule off,
-195 witnesses, and draws 170,000 samples again for the audit: about one hour on 4 cores, 8 GB of memory and 10 GB of disk.
+`new` fits nothing. That of `rerun` fits every moved primary fit and up to 4,000 moved property fits again twice, with the rule on and off,
+200 witnesses, and draws 170,000 samples again for the audit: about one hour on 4 cores, 8 GB of memory and 10 GB of disk.

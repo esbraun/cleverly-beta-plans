@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: implementation; the independent repeat on the netting is done, and its patch has to be taken
+status: ready to run: study `working-model-few-events` and the rerun of two `projection-thin-cells` cells, cleverly-tmle `363cc3d8`
 owner: X343 implementation thread
-next: apply [net_parts.patch](evidence-review/net_parts.patch) and the texts of both checks ([first](independent-review-check.md), [repeat](independent-repeat-check.md)); read the pilot counts of `loss_terms`, `loss_nodes` and `hazard_causes` again; then the sizes of the two larger hazard cells, the repeat of the design review and the runner brief
-hold: no launch and no merge until the branch has `net_parts.patch` unchanged; the row's thread then deletes this line, see [the check](independent-repeat-check.md), section 4
+next: four shards by [the brief](study/brief.md); then the merge, the [page](study/page-draft.md), the registration and the PR
 ---
 
 ## Log
@@ -30,3 +29,4 @@ hold: no launch and no merge until the branch has `net_parts.patch` unchanged; t
 - 2026-12-28: the independent review of `440a2eeb` found a silent cell that hides itself, and two errors in the study's gates. Repaired at `6ad822cd`, [plan](plan.md) rev 11. The repair waits for its check.
 - 2026-12-28: [independent review of the finished change](independent-review.md) of `440a2eeb`, [checked](independent-review-check.md): 0 blockers, 1 major, 7 minors. The review found the major: a silent cell beside cells with little noise cancels its own evidence, so its interval shows, as on main. The repair at `6ad822cd` closes it and moves 21 of 63,281 intervals in the cells of the studies. A repeat on the netting alone is due.
 - 2026-12-28: [independent repeat on the netting](independent-repeat.md) of `6ad822cd`, [checked](independent-repeat-check.md): 0 blockers, 1 major, 2 minors. The repeat found the major: more noise in one other cell still hides a silent cell, as on main. A patch closes it and withholds 66 more of 63,281 intervals. No further repeat is due if the patch is taken unchanged.
+- 2026-12-28: `net_parts.patch` is taken unchanged at `57b29341`, with the texts of both checks, and the hold ends ([repeat check](independent-repeat-check.md), section 4). The [design review](design-review-2.md) was repeated until it had no finding, at `363cc3d8`. The study is declared there.
