@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: plan rev 3 written, second repeat of the plan review next
+status: plan rev 4 written, short repeat of the plan review next
 owner: thread "Plan fix for event-free thin nodes [X353]"
 next: repeat review of [plan.md](plan.md), then the independent challenge
 ---
@@ -16,3 +16,4 @@ next: repeat review of [plan.md](plan.md), then the independent challenge
 - 2026-12-28: Plan rev 2 answers them: cuts by the policy's share, as in X334, a cell for a path with nobody left, and seven piloted study cells.
 - 2026-12-28: [Repeat of the plan review](plan-review-2.md): 1 blocker, 4 majors. The cuts by share fail when the risk sits with the smaller share. Static plans have the same fault. Empty paths were counted by rows and not by followers. A few-cluster study was classified wrongly. The study could not see the first fault.
 - 2026-12-28: Plan rev 3 answers them: cuts by the weight at the plan, for static plans too, and a study cell with the shares swapped.
+- 2026-12-28: [Second repeat](plan-review-3.md): 0 blockers, 1 major. The order of the cuts used the bounded treatment chance. Plan rev 4 answers it.

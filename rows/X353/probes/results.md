@@ -203,3 +203,20 @@ By horizon:
 | always | .487 | 1.360 | 1.750 | 1.665 / 1.631 | .957, .957 |
 | never (primary) | .110 | .956 | .980 | .974 / .973 | .923, .927 |
 | contrast | .547 | 1.222 | 1.507 | 1.443 / 1.419 | .953, .953 |
+
+## 9. The chance before the bound (plan rev 4)
+
+[proto4.py](proto4.py) and [laws4.py](laws4.py) order by the treatment chance before `g_bounds`, count a path once and give one cut to a drawing node of the iterated mean. On 80 fits of each of the seven pilot laws with a true hazard above 0 (240 estimates a law, the seeds of section 7) no standard error changes, so section 7 stands for rev 4. `boundary-node-ltmle` ([bn4.py](bn4.py), 300 fits): SE over SD 1.753, .980 and 1.509, coverage .957, .927 and .953.
+
+| law | fits | horizon | flagged | today | rev 4 | not flagged |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| `GB=.05 INT=1`, q .2, p .04 / .004, h 0 / .5: two groups under the bound, all samples, `experimental` | 250 | 1, 2, 3 | all samples | .288, .384, .660 | .412, .604, .888 | |
+| `TL=1 INT=1`, the law of `swapped`, treatment model without W | 200 | 1 | 38 | .000 | .000 | .494 |
+| `STATIC=1`, p .3 / .004, h 0 / .4 | 500 | 2 | 89 | .461 | .472 | .808 |
+| | | 3 | 214 | .393 | .491 | .485 |
+| `STATIC=1`, p .3 / .01, h 0 / .2 | 200 | 2 | 49 | .980 | 1.000 | .929 |
+| | | 3 | 92 | .957 | .978 | .896 |
+
+Estimates that the package withholds, because no follower has had an event yet, are left out: 1% to 23% on the static laws.
+
+Standard error over today's in flagged samples, at the study's horizon (rev 3 pilots), median and 95% point: `primary` 1.10, 1.52; `rare` 1.39, 3.84; `rare_mid` 1.24, 2.85; `rare_high` 1.51, 3.42; `rare_low` 1.18, 2.68; `rare_zero` 1.19, 2.73; `unequal` 2.50, 8.45; `swapped` 4.03, 7.39.
