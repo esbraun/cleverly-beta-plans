@@ -1,5 +1,5 @@
 {
- "complete": false,
+ "complete": true,
  "declared": true,
  "head": "009bf1f92468f09a3477853ea8580dce89b787fb",
  "index": 3,
@@ -29,8 +29,13 @@
    "scipy": "1.18.1"
   }
  },
- "runs": [],
- "seconds": 0,
+ "runs": [
+  {
+   "seconds": 12610.5,
+   "started": "2026-12-28T07:52:31+00:00"
+  }
+ ],
+ "seconds": 12610.5,
  "shard": "3/3",
  "slug": "calibration-columns",
  "total": 3
