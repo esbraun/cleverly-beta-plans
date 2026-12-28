@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [One-step targeting of a projection depends on the units of its basis](scope.md)
-status: waiting for independent review: repeat of the plan challenge on the amendments of rev 4, before any code; branch `claude/project-thread-ajdwu6`
+status: plan final (rev 5), its own reviews and the independent challenge with its repeat closed; ready for code; branch `claude/project-thread-ajdwu6`
 owner: thread "Plan fix for coding-dependent one-step estimates"
-next: the repeat; it reads the amendments for B1, B2, M1 and the ridge only
+next: implementation by section 8 of the plan, starting with the inputs that broke rev 3 (section 4)
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: the repeat; it reads the amendments for B1, B2, M1 and the ridge only
 - 2026-12-28: independent challenge of plan rev 3 ([report](independent-plan-review.md)) and [its check](independent-plan-review-check.md): 0 blockers, 3 majors, 6 minors, by the check's severity. Majors, all found by the challenge: the default test still reads the coding at a loose `tol` (B1), `target_weights=True` left out of the theory (B2), the hazard rule reads another curve than the reported one (M1). A repeat on their fixes is due.
 - 2026-12-28: plan rev 4 answers the challenge: 3 majors and 6 minors adopted. New here: a floor in the default test, because the tried test cannot be met when a row of tiny weight carries a feature alone.
 - 2026-12-28: [repeat of the independent plan review](independent-plan-review-repeat.md) on rev 4, [checked](independent-plan-review-repeat-check.md): 0 blockers, 1 major, 2 minors, no hold. Two changes, both run in the check: sum the score in the whitened basis and drop the floor; a ridge that a recoding carries along. No further plan review if both are taken as written.
+- 2026-12-28: repeat of the challenge checked: 1 major, 2 minors. Rev 5 takes both of its changes as written, and `evidence/ridge_real.py` confirms the second with the design's own matrix. The plan is final.
