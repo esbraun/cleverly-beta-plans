@@ -41,3 +41,19 @@ Findings are proposals until verified. The fixes land in cleverly-tmle pull requ
 | 18 | small_sample_reference to study_source_columns | [read](batch-18.md) |
 | 19 | summary_and_message_accuracy to variable_importance_design | [read](batch-19.md) |
 | 20 | variants to zepid_runner_failures | [read](batch-20.md) |
+
+## Pull requests
+
+- cleverly-tmle PR 1336, merged 2026-12-28: list and wording checks removed, the `static` tier and the
+  `preflight` job.
+- cleverly-tmle PR 1337: the findings of all 20 batches, and five small library faults they showed.
+  Four independent reviews: no blocker, one major (fixed), nine minor (fixed or stated in the PR).
+
+## Left open, no owner yet
+
+- Choices for Eric: the `PRE_CHANGE` pins in `test_learned_rule_arms.py` and
+  `test_longitudinal_design_rows.py`; the report-text tests of `test_long_horizon_pilots.py`;
+  `tests/canonical/atmle_equivalence.py` with its test module. Kept as they are.
+- Small clean-ups listed under "Left for others" in the four `applied-*.md` files: the pending state
+  of the option fixtures, `file::function` sources in `support_cases.py`, `POINT_QUALIFIERS`, a
+  shared `fits_differ_reading`, and `stamp` in the `ipsi_repeated` pilot.
