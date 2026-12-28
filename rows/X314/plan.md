@@ -1,5 +1,5 @@
 # X314. Repair DR-TMLE treatment targeting and assess sparse arm support
-Rev 12, 2026-12-24
+Rev 13, 2026-12-27
 
 ## 0. Sources read
 
@@ -7,7 +7,7 @@ Rev 12, 2026-12-24
 - New targeting anchors use library `613d6582743`. Original support, exact-law and documentation anchors use `b8da26d12e79` unless otherwise pinned. Reconcile both with the implementation base. The sign and conditioning audit is in “The conditioning terms are linear in one error” of `theorem.md` under `docs/technical-reference/dr-tmle/`, lines 468–526 and 566–579. The current calibration failure is in `docs/technical-reference/inference.md:773–799`. `docs/roadmap.md:225–258,364–403,2848–2927` allows a count for the label in F44(f). Follow `CLAUDE.md`, `docs/architecture-invariants.md:10–67` and `docs/development/{contributing:273–303,testing-strategy:249–265,method-benchmarking:437–520}.md`.
 - `rows/X314/scope.md` and plans `861e276f:rows/X151/fixes/F18/step8/drtmle-raw/{README.md,drraw.py}`. These 800 reused draws give ATE and EY1 coverage 0.929 and 0.944, median SE/SD 0.84 and 0.85 and one label. The earlier calibrated run flagged about one fifth **and changed the SE**. Its conditional coverage cannot be assigned to a count-only change.
 - The [second independent review](independent-plan-review-2.md) and [frozen traces](frozen-traces.md) identify the faulty treatment step. The [derivation](targeting-options.md) and [review](targeting-options-review.md) establish the limits of root search. The [selection options](selection-options.md) and [repeat review](selection-review-2.md) explain the error and yield criteria. The [third independent review](independent-plan-review-3.md) measured unacceptable loss of routine fits. Use [the proposed treatment step](treatment-options-10.md) and [numeric diagnosis](numeric-options-10.md) at library `a0e7ec11fe2`.
-- The binding specifications are [targeting repair](targeting-repair.md), [frozen acceptance, rev 5](frozen-acceptance.md), [boundary design, rev 3](boundary-design.md) and [targeting evidence](targeting-evidence.md). [Objective repair](solver-scope.md) and [root recovery](root-remedy.md) govern the separate underlying numerical changes. A solver return is a proposal to the targeting loop. Its acceptance, diagnostic and inference rules come from the targeting repair. Use the [bound analysis](bound-analysis.md) for derivations and diagnostics only.
+- The binding specifications are [targeting repair](targeting-repair.md), [frozen acceptance, rev 6](frozen-acceptance.md), [boundary design, rev 3](boundary-design.md) and [targeting evidence](targeting-evidence.md). [Objective repair](solver-scope.md) and [root recovery](root-remedy.md) govern the separate underlying numerical changes. A solver return is a proposal to the targeting loop. Its acceptance, diagnostic and inference rules come from the targeting repair. Use the [bound analysis](bound-analysis.md) for derivations and diagnostics only.
 
 ## 1. Decision and scope
 
@@ -97,9 +97,38 @@ Use library `066b8519f64` for these anchors. Preserve the equations and allowed 
 - For [coupled outcome solves](legacy-safety.md) distinguish a failed intermediate from a visible diagnostic on a terminal single solve. Include incremental callers and check coupled log-ratio projections through the final coefficient and curve solves. Preserve ordinary terminal eligibility rules. Never advertise a failed fold as successful on the strength of a pooled score.
 - For [AdaptiveIPTW](adaptive-safety.md) retain the original key dependencies. A failed update cannot feed the next regression or a targeted estimate. Only independently available outputs survive. Stage retained learners and their counters so a rejected refit cannot leave a partial fold set.
 
-The [fourth review](independent-plan-review-4.md) accepts the complete treatment update. Leave its odds walls, objective, interpolation and score tests unchanged. For the narrow repeat fix the missing mechanism stopping rule and the coupled outcome stopping mismatch together. Keep the existing safeguards because [the audit](route-audit.md) identifies real failed updates and silently returning them would leave the problem in place. Continue the bounded solve to its own certificate. Do not transfer the complete treatment update to missing data. The missing displacement and overshoot vetoes remain provisional. Report every veto and stop for diagnosis on any newly lost fit. No extension of these vetoes to other routes.
+**Rev 13 after [review 5](independent-plan-review-5.md).** See the
+[diagnosis, limits and remaining refusals](independent-plan-review-5-response.md).
+This revision supersedes earlier stopping and availability instructions where they conflict.
 
-Use the [movement limit decision](movement-limit.md) for interpretation and acceptance. The full equation still judges convergence. A held fit must retain its actual residual, exit history and warning. Never treat contact alone as evidence of a blocked update.
+* Keep complete treatment entry, cumulative odds walls, likelihood segment,
+  free gradient, strict margin, correction and final score checks. Check
+  the numerical exclusion zone at consumption. The free proposal only
+  supplies a direction, score and likelihood. Use the finite-logit and
+  rounding rules in [targeting repair](targeting-repair.md). Test saturation,
+  separation, near-boundary entry, and an unsafe realized endpoint separately.
+* Missing-data group ratios become diagnostics on both routes. Preserve
+  direction, weighted mass, group and inverse reconstruction. The entry
+  product can be wrong by more than three. Keep actual probability,
+  root, overshoot, gain, carry and transaction checks. Audit every remaining
+  refusal, including negative gain and clipped overshoot, before clearance.
+* For coupled relative logistic outcomes, a final successful free Newton
+  step can still miss after shrinkage. Within the last step's remaining
+  Newton budget refine the clipped score at its fixed offset. For fitting
+  design X and clipped q, solve for the correction using all residuals
+  and information X' diag(w q(1-q) I(raw strictly interior)) X. This is the
+  derivative of the score with sign reversed away from knots. Recompute
+  the active set and require decreasing maximum absolute gradient, the
+  existing inner tolerance and no fitted log likelihood loss from the
+  shrunk solve entry. Discard failed refinements. Apply one coefficient
+  to all arms and carries and retain the original returned-score test,
+  failure and rollback rules. No partial solve can feed another regression.
+  Test a pinned nonzero residual, independent root, carry and descending control.
+* Apply [movement limit rev 2](movement-limit.md) and frozen rev 6. Report
+  certified shortened segments and full free caps separately. Preserve
+  actual nonconvergence, warnings, the two 0.10 SE budgets on every
+  target, majority jointly solved and all paired interval gates.
+  Check the [decision fixtures](test_movement_rule.py) before integration.
 
 **Availability before additional fixtures.** Run no study under hold. Ask the outside reviewer for the focused repeat at the pushed commit. Require all nine [route probe](route_probe.py) kinds on indices 0 through 39 each and M1000 key 15 and M2000 key 165 on automatic bounds. Pair the identical inputs against e8935ffeb594, verify the shipping reference in [the protocol](frozen-acceptance.md) before acceptance and preserve differences. Require zero new fit losses by key. The two witnesses must return and meet the outcome solver tolerance. Report equation (9) separately. The route probe alone measures returns and exits. It cannot verify all target outputs. Require a separate paired check of every dependent output before further fixtures. If a route changes again, repeat its availability check. Before building more route fixtures require each affected registration's first 40 draws per affected setting and sample size with no new losses. Use the original declarations and full fit calls with all dependent outputs. Preserve expected refusals, warnings, exits and all failures. Check newly unavailable points, SEs and intervals individually and in union. A replacement success elsewhere never offsets a loss. For registrations with fewer keys preserve the full set and seek design review before extending it. Review the exact schedule before any launch. These are diagnostics only.
 
@@ -155,7 +184,7 @@ Extend `tests/unit/test_influence_gateaux_drtmle.py:371–455,505–544` with in
 
 ### First decision on the frozen panel
 
-Use [frozen acceptance, rev 5](frozen-acceptance.md) in full and without the proposed count screen. First submit the pushed candidate for the outside diagnostic probe. Before inspecting S acceptance, require the ordinary 1,000 and 2,000 and three explicit canonical cells to preserve availability, paired coverage and SE ratios against the current default. Under separate effective clearance only, reproduce the 400 archived keys at each of S and S4000. Run all four full fits on identical inputs and folds at each key. O and L here denote the original default and loose controls at `e8935ffeb594`. C and P denote the new automatic and explicit loose policies on the reviewed solver. A loose numeric fit can change both the treatment and reduced bounds. Do not presume inactivity or substitute a retarget. Reproduce O and the adverse witnesses first.
+Use [frozen acceptance, rev 6](frozen-acceptance.md) in full and without the proposed count screen. First submit the pushed candidate for the outside diagnostic probe. Before inspecting S acceptance, require the ordinary 1,000 and 2,000 and three explicit canonical cells to preserve availability, paired coverage and SE ratios against the current default. Under separate effective clearance only, reproduce the 400 archived keys at each of S and S4000. Run all four full fits on identical inputs and folds at each key. O and L here denote the original default and loose controls at `e8935ffeb594`. C and P denote the new automatic and explicit loose policies on the reviewed solver. A loose numeric fit can change both the treatment and reduced bounds. Do not presume inactivity or substitute a retarget. Reproduce O and the adverse witnesses first.
 
 Check each accepted and final region-by-arm mass ratio against [1/3,3] for C and P, and the final inverse-weight reconstruction errors against L. Independently audit production safety, rejected trials, tolerances and all stopping decisions. Apply the exact specified common masks based on outer tolerance and final convergence, including the original solved subsets. Require every minimum group size and all paired coverage, mean, median and RMS scale comparisons of C to L, C to P and P to L, with their 99% paired intervals, gross-error vetoes and tail reductions. No deleted fits, pooled sizes, relaxed thresholds or substitutions. Withholding is required when unsafe and cannot earn a pass by removing an interval. A miss, missing required endpoint or unexplained adverse trace stops work for diagnosis and independent review. Passing is a regression result only. It grants no launch permission or population claim.
 
@@ -218,7 +247,7 @@ Add method evidence and generated index, validation grid and links. Run `tests.d
 ## 8. Order and dependencies
 
 1. Merge this plans revision and obtain independent review of the combined choice, frozen protocol, evidence scope and selection criteria. Resolve blockers and majors. Read the row on plans main at each step and immediately before any launch, results PR or merge. No launch or library merge under the present [hold](row.md). Only the independent reviewer may clear it. Never dispatch the three supplied traces or old forecast.
-2. Preserve the separate objective and recovery commits. The complete Q probe is in review 4. Implement only the two narrow stopping repairs first. Pin the pushed commit for the outside repeat under hold. Require the movement decision to be reviewed before implementation and its output checks before acceptance. On loss, stop for diagnosis. Build the independent reader separately. Complete applicable §4 checks, implementation and design reviews and the initial evidence reassessment. Obtain effective reviewer clearance for the exact frozen run and review the mechanical brief before dispatch. A remaining launcher hold blocks dispatch. Restricted clearance applies only to the named fixed keys.
+2. Preserve the separate objective and recovery commits. Review the rev 13 changes and unresolved cases under hold. Pin the pushed commit for the outside repeat under hold. Require the movement decision to be reviewed before implementation and its output checks before acceptance. On loss, stop for diagnosis. Build the independent reader separately. Complete applicable §4 checks, implementation and design reviews and the initial evidence reassessment. Obtain effective reviewer clearance for the exact frozen run and review the mechanical brief before dispatch. A remaining launcher hold blocks dispatch. Restricted clearance applies only to the named fixed keys.
 3. Require a passing [frozen comparison](frozen-acceptance.md), reviewed interpretation, renewed evidence assessment and full independent clearance before any standing audit, development, pilot or registration. Freeze solver, policy and safety precedence. Review each design before its separate run. Complete the audit and development, select once, then use independent sizing and confirmation. Review implementation and numerical identity of any warning on the identical repaired estimator. Retain all results if a phase fails.
 4. Resolve the [shared-file dependencies](coordination.md), including earlier X317, X325 and X326 changes and X329 first under #2655. Coordinate X315 calibration and preserve X313 evidence. Reconcile the full diff with current main and affected registrations. Complete required regenerations, targeted checks, reviews, documentation impact, lint, types and docs build. Open the library PR only with committed passing Python evidence and when ready to merge. Record “waiting for independent review” with the final commit. Require clean outside change review in the row folder, no hold and green CI before merging. Notify the coordinator and close delivered work through plans.
 

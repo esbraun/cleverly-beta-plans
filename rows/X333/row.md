@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: waiting for independent review: the challenge of plan rev 4, before any code; branch `claude/project-thread-xxz89r`
+status: independent challenge and its repeat checked, no blocker; five points to write into the plan, then code; the owner chooses the direction
 owner: thread "Replace singular matrix error for rare features"
-next: independent challenge of [plan.md](plan.md), then a check of its findings
+next: rev 6 by [the check of the repeat](independent-plan-review-repeat-check.md); no further plan review; code starts once Eric has chosen the direction
 ---
 
 ## Log
@@ -15,3 +15,6 @@ next: independent challenge of [plan.md](plan.md), then a check of its findings
 - 2026-12-28: direction changed from refusing to reporting the estimate without the singular fold's own values. The coordinator chose it on the thread's recommendation. Eric was asked, has not answered, and has not approved it; he can choose the refusal until the code merges. The row is now statistical (plan rev 3).
 - 2026-12-28: the triage line "never a wrong number" is wrong. `TMLE(msm=)` with an arm-by-feature term depends on the coding of the feature under fold targeting when a fold holds it in one arm only, and at any targeting when only rows of weight 0 carry the feature.
 - 2026-12-28: plan review of rev 3: 5 majors, all adopted in rev 4. The refusal of an unidentified update now also covers pooled and in-sample fits, which report coding-dependent numbers today. X351 opened for the one-step walk.
+- 2026-12-28: independent challenge of plan rev 4 ([report](independent-plan-review.md)) and [its check](independent-plan-review-check.md): 0 blockers, 2 majors, 6 minors, by the check's severity. Majors found by the challenge: the bootstrap interval after R2 drops most replicates (M3), and C-TMLE and DR-TMLE left out although the default scheme reports coding-dependent numbers there (M4). No registered study draw is refused. The direction is still open.
+- 2026-12-28: plan rev 5 answers the check. Eric was asked again for the direction and has not answered.
+- 2026-12-28: [repeat](independent-plan-review-repeat.md) on rev 5 and its [check](independent-plan-review-repeat-check.md): 0 blockers, 2 majors, 3 minors, all found by the repeat. Both majors are in R5: resamples that lost the feature are not counted, and a derived estimate shows the withheld interval.

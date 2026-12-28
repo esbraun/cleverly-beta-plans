@@ -61,7 +61,7 @@ def fit_reach(result, fit):
     tail = np.cumsum(size[::-1])[::-1]
     out = {"plan": float(np.dot(plan, tail)), "arm": float(np.dot(arm, tail)), "follow": float(np.dot(follow, tail))}
     out["stop"] = np.inf if (blind or upper) and any(((fit.cumulative_unbounded[:, s.time - 1] != fit.cumulative[:, s.time - 1]) & s.trained_on).any() for s in fit.steps) else out["plan"]
-    out["mass"] = float(np.sum(plan)); out["mass_arm"] = float(np.sum(arm)); out["mass_follow"] = float(np.sum(follow)); return out
+    out["mass"] = float(np.sum(plan)); out["mass_arm"] = float(np.sum(arm)); out["mass_follow"] = float(np.sum(follow)); out["by_visit"] = arm; out["upper"] = upper; return out
 
 
 VARIANTS = ("plan", "arm", "follow", "stop")
