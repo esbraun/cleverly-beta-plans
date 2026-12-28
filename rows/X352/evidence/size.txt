@@ -13,6 +13,7 @@ two_ways gates 1.0000
 regimens gates 1.0000
 part_first gates 1.0000 control fails its floor 1.0000
 early_event gates 1.0000 control fails its floor 1.0000
+two_stochastic gates 1.0000 control fails its floor 1.0000
 shared_event gates 1.0000 control fails its floor 1.0000
 incremental_rare gates 1.0000 control fails its floor 1.0000
 paf_rare gates 1.0000

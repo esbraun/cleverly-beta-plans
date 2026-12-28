@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: waiting for independent review of plan rev 5, commit `10feee245a08`
+status: plan rev 6 takes over the repair of X334's challenge (B3); its check and X334's plan rev 9 are due before the independent challenge
 owner: thread "Plan fix for ratios of similar policies [X352]"
-next: the independent challenge of the plan and its check, then the code once X334 is on main
+next: check of rev 6, then the independent challenge, then the code once X334 is on main
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: the independent challenge of the plan and its check, then the code once X3
 - 2026-12-28: plan rev 3 follows X334's plan rev 7 and takes over `par` and the indirect mediation effect as a difference from X334. Finding for a new row: the ratio and difference of two static arms where few rows of one stratum decide (evidence/static_sparse.txt).
 - 2026-12-28: [second review](plan-review-2.md), of rev 3: 0 blockers, 4 majors, 5 minors. All adopted in rev 4, which takes in the effects of incremental mediation, a third `supported` route.
 - 2026-12-28: [third review](plan-review-3.md), of rev 4: implement, 1 minor on wording, fixed in rev 5. Waiting for the independent challenge.
+- 2026-12-28: X334's [checked challenge](../X334/independent-plan-review-check.md) reaches this row. B3 (one unit in two groups) reaches the longitudinal ratios: .670 at worst in a search and .826 in package fits, .935 and .999 with the repair, in rev 6. B1 (policies that agree on every row) reaches `ratio()`, which reads `experimental` already and gets the reason. M4 (audit of registered studies) is taken over. B2 and m2 come with X334's formula. M1 to M3 and m1 concern X334's own text and evidence.
