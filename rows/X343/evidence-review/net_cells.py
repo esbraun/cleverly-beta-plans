@@ -1,8 +1,8 @@
 """What each netting withholds in the cells of the new study and of projection-thin-cells.
 
-Usage: python net_cells.py FITS CELL ..., from a cleverly-tmle checkout at 6ad822cd with src, the root
-and this folder on PYTHONPATH.  It draws the first attempt of each replicate: of the pilot stream in the
-new study, and of the declared stream in projection-thin-cells.
+Usage: python net_cells.py FITS CELL ..., from a cleverly-tmle checkout with src, the root
+and this folder on PYTHONPATH, and BEFORE set (net_before.py).  It draws the first attempt of each
+replicate: of the pilot stream in the new study, and of the declared stream in projection-thin-cells.
 """
 
 import os
