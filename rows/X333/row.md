@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: first part merged (cleverly-tmle PR 1344). Second part (R1, R4): independent review checked at cleverly-tmle `1c5290060b3f`, 0 blockers and 2 majors open, fix built and not pushed
+status: first part merged (cleverly-tmle PR 1344). Second part (R1, R4) in PR 1356 at `41be5c578656`: the findings of the independent review are fixed, waiting for independent review of that commit
 owner: thread "Build rare-feature fix for working models"
-next: push the fix with the tests and texts named in [the check](independent-part2-check.md), have that commit's repeat read, then open the second PR from `claude/project-thread-mb414w` with [pr-body-2.md](pr-body-2.md) and merge it with green CI
+next: the repeat of the independent review reads `1c529006..41be5c57` and clears the hold; then rerun `row-hold` and merge PR 1356 with green CI
 hold: no launch and no merge until the fix of findings 1 and 2 in [the check](independent-part2-check.md) has had its repeat
 ---
 
@@ -34,3 +34,4 @@ hold: no launch and no merge until the fix of findings 1 and 2 in [the check](in
 - 2026-12-28: first part (R2, R3, R5, R6) merged as cleverly-tmle PR 1344, `df2ab600c6d9`. The second part is pushed at `390cb8f355e0` and waits for its independent review.
 - 2026-12-28: main with X351 (PR 1349) taken in at `1c5290060b3f`. `Submodel.singular` now acts only in the default Newton solve; the other solvers whiten the columns. A fold without the feature gives the same estimate at four codings under 11 solver options and four scales (at most 4e-11 standard errors).
 - 2026-12-28: [independent review of the second part](independent-part2.md) and its [check](independent-part2-check.md) at `1c5290060b3f`: 0 blockers, 2 majors, 4 minors. Both majors were found by the independent review of the finished change: with a fold whose modifier barely varies, the default solve and the log-ratio loop drop a direction the rows do identify, and the slope reads the coding. The author's patch closes both. The hold stays for its repeat.
+- 2026-12-28: both majors of [the check](independent-part2-check.md) fixed at `41be5c578656` with the author's patch, their tests, the test of finding 4, one wording for the warning, and the texts. A repeat on that commit is due.
