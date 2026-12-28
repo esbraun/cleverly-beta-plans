@@ -6,7 +6,7 @@
 - Branches: cleverly-tmle `claude/project-thread-1csfm8` (part A, `d28908bc0`).
 - Open PRs: none. The draft body of part A is [pr-body.md](pr-body.md).
 - Running jobs: none.
-- Open decisions: the owner's, on part B's time limit (plan.md, 2a.4).
+- Open decisions: none.
 - Next step: close the findings of the implementation review and the independent review, then open the pull request.
 
 ## Log
