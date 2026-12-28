@@ -8,9 +8,9 @@ screen and the label rows whose evidence they decide.
 | part | code | state |
 | --- | --- | --- |
 | size pilot | `tests/studies/outcome_floor_targeting_pilot.py` | done, 16,200 samples and none lost, [brief](brief-pilot.md) |
-| new study | `tests/studies/outcome_floor_targeting.py`, not registered yet | [brief](brief-study.md), three shards, commit `12fe60a9`, about 44 CPU-hours |
+| new study | `tests/studies/outcome_floor_targeting.py` | registered at `8ae8ec3f` of the study branch, [brief](brief-study.md) |
 | derivative C-TMLE (plan 5.3) | `ctmle-derivative`, property cells at "auto" | rerun and registered at `e59fdeb8` of the study branch; 21 of 21 property cells, 6 of 6 truth tests and 3 of 3 comparisons pass |
-| screen of the registered studies (plan 5.2) | `tests/diagnostics/x337_outcome_floor/screen.py`, list in `studies.csv` beside it | reviewed four times; [brief](brief-screen.md), four shards, commit `12fe60a9`, about 62 CPU-hours |
+| screen of the registered studies (plan 5.2) | `tests/diagnostics/x337_outcome_floor/screen.py`, list in `studies.csv` beside it | read, [brief](brief-screen.md); probe: [brief](brief-probe.md), three shards |
 
 ## Choices made here
 
@@ -61,26 +61,47 @@ Run, merged and registered on `claude/project-thread-31bgud` of cleverly-tmle at
 
 ## What the screen shows
 
-Shards 1 to 3 of 4 are read (158 studies), all with the tool at `df7b4bcf` or later, which ignores wall-clock columns. Archives:
-`claude/project-thread-0bl39l-ckpt` at `60f17fc1`, `claude/project-thread-34tmpl-ckpt` at `41219391`, `claude/project-thread-shyx50-ckpt` at `38318610`.
+All 4 shards are read (236 studies), all with the tool at `df7b4bcf` or later, which ignores wall-clock columns. Archives:
+`claude/project-thread-0bl39l-ckpt` at `60f17fc1`, `claude/project-thread-34tmpl-ckpt` at `41219391`, `claude/project-thread-shyx50-ckpt` at `38318610`,
+`claude/project-thread-bqifhe-ckpt` at `f49d03a4`.
 
 - 27 studies have cells for the probe, 1,230 cells in all, about 60 CPU-hours: [the probe brief](brief-probe.md), in three shards.
 - The largest shifts are in few-cluster DR-TMLE cells (1.03 SE at 5 clusters, .72 SE at 8), in the in-sample controls that are meant to fail (.65 to .97 SE), and in
   DR-TMLE projections with a declared treatment (.39 SE). Coverage changed on some draw in 61 cells, all but one of them with few clusters.
 - `learner-assessment-longitudinal`, `long-horizon-sdr` and `long-horizon-categorical-ltmle` read "defect": some draws have no standard error, in both trees alike.
   The library withheld them before X337, and their rows in `recorded-before.md` say so.
-- `learner-assessment-reassignment` reads "incomplete" and is read by hand.
-- **Shard 4 runs** (relaunched 12-28 02:18Z, 78 studies). `deep-ltmle-stack` was taken out: its property loop is not one of those that the tool
-  captures, so the tool fitted the whole declared run. It needs a small paired reading of its own.
+- `learner-assessment-reassignment` reads "incomplete", since its own runner writes its cells. Read by hand: three samples of each of its 19 arms at both versions, with 10 refits a sample.
+  One of the 57 changes, by less than 1e-6, and no verdict does.
+- 32 of the 58 studies that move need no probe: no estimate moves by more than .002 SE there and no interval changes whether it covers. One of them was rerun already (`ctmle-derivative`), one waits in
+  `reruns-pending.md` (`few-cluster-point-estimands`). The others have their rows in `recorded-before.md` and their page notes, at `60ba3cf3` of the study branch.
+- `structural-nested-mean` reads "defect" as well: its six two-fold cells are refused in both trees alike, by a guard newer than the record. Its other cells do not move.
+- **The screen fits the committed draws.** Each of the 15,101 primary estimates of the old tree with a standard error equals the committed one to 1e-6 SE, except in `blip-projection-ladder`. In 27 of 158 studies some
+  property estimates of the old tree differ from the record, mostly in band cells and by at most .27 SE outside the studies with a missing standard error, `blip-projection-ladder` and `variable-importance`.
+  X337 cannot be the cause, since the old tree has none of it.
+- **Open, not X337:** in `blip-projection-ladder` the learned estimates of all 17 samples differ from the record by up to .35 SE, with no bias to one side. Its row in
+  `recorded-before.md` says that no point estimate moves. Both trees of the screen agree with each other, within 2e-5.
+- **Shard 4** (78 studies): 33 studies move, and 15 of them have cells for the probe, 264 cells: shards 4 and 5 of [the probe brief](brief-probe.md). The largest shift is 1.92 SE, in
+  `longitudinal-mtp`. The coverage of one interval changes. `long-horizon-ltmle` reads "defect": five draws have no standard error in both trees alike, as its row in `recorded-before.md` says.
+- `deep-ltmle-stack` was taken out of the screen, since the tool does not capture its property loop. Read by hand: five primary and five property samples at both versions. The primary estimates are
+  equal to the last digit. Two secondary arms (`JS0`, `XS2`) move, by at most .00012 SE.
+
+## What the probe shows
+
+- Shard 1 (`claude/project-thread-2qhz8i-ckpt` at `a7d2637c`): every verdict stands in `canonical-ltmle-competing`, `canonical-ltmle-competing-crossfit`, `canonical-multi-arm-drtmle`,
+  `drtmle-foldwise` and `drtmle-foldwise-n1500`. The rate and noise-control cells of the two competing-risk studies are derived from the fits. Their readings lie far from their limits.
+- `few-cluster-arm-means` is too large to project at once and runs in 12 parts.
 
 ## The few-events label
 
-- The flag is set for the whole fit. Refits of the marked supported cells (20 draws each) show estimates that take it only through a solve they do not use:
-  `boot_risk2_survival` of `full-refit-bootstrap-and-derived-contrasts` (4 of 6, through later visits), and in the two competing-risk studies up to 12 of 20 draws, through
-  another cause or regimen. With `isotonic-binding` that is more than one cell, so the library thread was asked to set the label per estimate.
-- It fires through the estimate's own solve in `cross-fitted-longitudinal-msm` (20 of 20, row G20), `survival-node-bounds` (5 of 20) and
-  `canonical-ltmle-survival` (1 of 20).
-- The screen's own count reads inner solves too, so it overstates the label. Count it from the fit's score report.
+Set per estimate since `f48f605a` of the library branch. Counts at that commit for the marked cells with a positive or primary role in shards 1 to 3, 10 draws a cell, each study row
+matched to the label of the estimate that wrote it. An earlier count (12-27) marked a cell when any fit on its sample took the label, so it read controls too. It is void.
+
+- More than half of the draws: `boot_rmst_survival` (8 of 10) and `boot_risk4_survival` (6 of 10) of `full-refit-bootstrap-and-derived-contrasts`. The law has four
+  visits and 1,000 rows, so the last visits have few events. The library thread decides how their support rows read.
+- Fewer: `canonical-ltmle-competing` (up to 4), `canonical-ltmle-competing-crossfit` (up to 3), `canonical-stratified-incremental-msm` (3),
+  `canonical-ltmle-survival` (1), and two cross-fitted bootstrap cells (1).
+- None: `cross-fitted-longitudinal-msm`, `boundary-node-ltmle`, `survival-node-bounds`, `continuous-time-longitudinal`, and the five few-cluster studies. The estimates of the few-cluster studies
+  match no support row, so they read experimental without this label.
 
 ## Label rows
 
