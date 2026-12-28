@@ -6,7 +6,7 @@
 - Branches: `claude/project-thread-qairtg` in cleverly-tmle, with main `6c3037ae` merged.
 - Open PRs: cleverly-tmle [1329](https://github.com/esbraun/cleverly-tmle/pull/1329). Not to be merged before the study is registered. It needs the `full-ci` label before the final merge.
 - Running jobs: none.
-- Open decisions: the owner's answer on a coverage of about .90 for intervals with a small reach.
+- Open decisions: none.
 - Next step: the short repeat of the independent review. Then the pilot in its own thread ([brief](brief-pilot.md)), the declaration, the run and the registration.
 
 ## Log

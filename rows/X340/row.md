@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: the reach is coded, reviewed and pushed (cleverly-tmle `f1fe16cf`, PR 1329); all six findings of the independent review are fixed; its short repeat is due, and the owner's answer on a coverage of about .90 is open
+status: the reach is coded, reviewed and pushed (cleverly-tmle `f1fe16cf`, PR 1329); all six findings of the independent review are fixed; its short repeat is due, and Eric accepted a coverage of about .90 for intervals with a small reach
 hold: no launch and no merge until the short repeat of the independent review ([check](independent-review-check.md)) is clean
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: the short repeat, then the pilot ([brief](brief-pilot.md)), the declaration, the run and the registration. If the owner refuses .90, the reach comes out and the ratio decides alone
+next: the short repeat, then the pilot ([brief](brief-pilot.md)), the declaration, the run and the registration.
 ---
 
 ## Log
@@ -34,3 +34,4 @@ next: the short repeat, then the pilot ([brief](brief-pilot.md)), the declaratio
 - 2026-12-28: [second repeat](independent-plan-review-repeat-2.md) on rev 15 and its [check](independent-plan-review-repeat-2-check.md): 0 blockers, 1 major, 1 minor. The new definition closes the blocker, and a new seed repeats the numbers. The major is text: the variance bound of section 2 is false (1.25 against 1.20) and goes. The ban on code is lifted.
 - 2026-12-28: [independent review](independent-review.md) of the finished change (`6952f661`) and its [check](independent-review-check.md): 0 blockers, 1 major, 5 minors, all found by the review of the finished change. The major: no test fails when the reading of the followers with a raw 0 is removed from the reach. The end condition of the reach is not met. The fixes change study gates and the plug-in error of withheld estimates, so a short repeat is due before the pilot.
 - 2026-12-28: the reach is in the library and passed the repeat of the implementation review. Its replays ([results](evidence/final/README.md)) raise three cluster floors to 40 and move no gate. `f1fe16cf` fixes the six findings of the independent review: a gate on the added draws of B1, a gate `decision`, a pilot rule, the standard error of withheld estimates, a pinned test and the rounding of the warning.
+- 2026-12-28: Eric accepted a coverage of about .90 for the intervals that the reach shows, with the limit stated on the method page. The reach stays, and the [scope](scope.md) stands as amended.
