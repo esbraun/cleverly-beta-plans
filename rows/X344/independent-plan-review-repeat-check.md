@@ -23,3 +23,7 @@ settings of O5, and assert that the recorded maximum is 3.
 **3.** A control is read on the survival and on the censoring curve. **Change, section 2a question 4:** "A control passes when both of its readings pass. One failed reading is a failed
 control, gives the caps of the committed cells to both curves, and stops the row, also when an ordinary gate fails too." This is the strict reading, and the one the stop rule needs. Test 12 plants each one-sided
 failure, and a failed control together with a failed ordinary gate. Name the criterion for K1 and K2 (the lower Wilson limit) in the same place.
+
+## Remediation (plan rev 5)
+
+All three changes are in the plan: finding 1 in section 3 item 3 and test 3, finding 2 in test 3, finding 3 in section 2a question 4 and test 12.
