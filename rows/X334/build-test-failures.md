@@ -322,3 +322,18 @@ Library commit `ffab8a242`, Python 3.13, Windows, lean checkout. 230 test files 
 - `tests/unit/test_survival_guard_support.py::test_the_study_route_labels_an_empty_guard_as_the_fit`
 - `tests/unit/test_survival_guard_support.py::test_the_two_guards_cite_different_studies[crossfit_1k]`
 - `tests/unit/test_survival_guard_support.py::test_the_two_guards_cite_different_studies[crossfit_4k]`
+
+## After the repair, library commit `575534839`
+
+The 311 tests above pass. Six more tests, in files that the 230 did not include, fail on this commit and pass on the base. Each also fails when run alone.
+
+| Test | What it reads |
+| --- | --- |
+| `test_longitudinal_memory_guard.py::test_the_prediction_bounds_the_traced_peak_and_a_dropped_term_breaks_it[one_node]` | the traced peak is 20,697,025 bytes, the prediction 19,817,836 |
+| the same test, `[end_of_study]` | 9,684,227 bytes, the prediction 9,044,482 |
+| `test_longitudinal_memory_guard.py::test_the_two_cause_survival_bound` | 9,720,116 bytes, the prediction 9,695,763 |
+| `test_survival_memory.py::test_the_memory_test_sees_a_whole_stack_built_twice[iterated_mean]` | the pooled excess is .094, the test asks for at least .5 |
+| the same test, `[hazard]` | .846, the test asks for at least 1.0 |
+| `test_longitudinal_mixed_node_sites.py::test_every_level_set_read_sits_in_a_reviewed_function` | `_initial_predictions` of `longitudinal/hazard.py` reads the treatment levels and is not on the reviewed list |
+
+The first five measure memory in longitudinal fits.
