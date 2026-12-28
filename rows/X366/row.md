@@ -2,7 +2,7 @@
 title: [A validation fold of weight 0 breaks the fold report of an ordinary fit](scope.md)
 status: free
 owner: none
-next: triage, after X333's second part merges
+next: triage
 ---
 
 ## Log
