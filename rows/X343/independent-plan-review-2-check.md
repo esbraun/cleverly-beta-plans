@@ -100,3 +100,14 @@ The census of section 5.2 must run with the clause in the rule.
 The shared helpers (code rows 1 and 13) and the record of the loadings do not depend on the clause and need not wait.
 
 **Not checked.** The clause was measured in sample with the plan's probes, and with five folds for scores only. Clusters, survey weights, several horizons with spread doses, and the registered studies were not run with it.
+
+## Remediation in plan rev 7
+
+| finding | answer |
+| --- | --- |
+| 1 | the clause is adopted: "A separated top group" in 2.2, its two constants in code row 13, the alternatives in 2.4, the cost in section 1, the miss (k) in 2a, six tests, and the study cells `score_spread` and `dose_spread`. The opening no longer says "every". It was also run with survey weights, clusters and two horizons (`probes/wide.py`). With two horizons most fits with one silent node stay shown, which is the miss (i), and the plan gives the numbers |
+| 2 | adopted: `probes/routes.py` reads the loading from the calibration basis and carries the silent parts by the fitted weights. The boundary case is a test |
+| 3 | adopted: `probes/hz.py` takes the coefficient-wise size, and $v - vh$ is in the rounding test |
+| 4 | adopted, in the words of the check |
+
+All probes were run again with the clause.

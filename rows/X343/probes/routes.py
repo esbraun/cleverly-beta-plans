@@ -1,7 +1,7 @@
 """Two routes of the point fit: a dose-response model of a continuous dose, and the calibration slope of an external score.
 usage: routes.py <draws> <law,...>
   dose_<rows>_<risk in the group>_<elsewhere>   600 rows, uniform dose, model 1, a, v over the doses .1 to .9, the coefficient of v
-  score_<high scores>_<rows>_<risk, untreated>_<treated>_<elsewhere>[_cv]  the slope of the effect on the score"""
+  score_<high scores>_<rows>_<risk, untreated>_<treated>_<elsewhere>[_<top of the low scores, .02>][_cv]  the slope of the effect on the score"""
 import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import numpy as np,pandas as pd,warnings; from joblib import Parallel,delayed
 C={}
@@ -29,14 +29,15 @@ def dose(law,seed):
     return dict(law=law,case='silent' if np.ptp(y[:k][on[:k]])==0 else 'varies',label=e.support.label,s=s_,shown=e.supplies_inference,cov=float(lo<=tv<=up) if e.supplies_inference else np.nan)
 def score(law,seed):
     import sim; from cleverly import CausalStudy,ConditionalContrast,PointTreatment; from cleverly.bases import Linear,Modifiers; from sklearn.linear_model import LogisticRegression
-    z=law.split('_'); k,n=int(z[1]),int(z[2]); q0,q1,qe=map(float,z[3:6]); kw=dict(n_folds=5) if z[-1]=='cv' else dict(cross_fit=False)
-    r=np.random.default_rng(seed); a=r.permutation(np.arange(n)%2); v=r.uniform(0,.02,n); v[:k]=r.uniform(.9,1,k); hi=v>.5
+    z=law.split('_'); k,n=int(z[1]),int(z[2]); q0,q1,qe=map(float,z[3:6]); low=float(z[6]) if len(z)>6 and z[6]!='cv' else .02; kw=dict(n_folds=5) if z[-1]=='cv' else dict(cross_fit=False)
+    r=np.random.default_rng(seed); a=r.permutation(np.arange(n)%2); v=r.uniform(0,low,n); v[:k]=r.uniform(.9,1,k); hi=v>.5
     y=r.binomial(1,np.where(hi,q0+(q1-q0)*a,qe))*1.; Z=np.c_[np.ones(n),v]; tv=np.linalg.lstsq(Z,(q1-q0)*hi,rcond=None)[0][1]
     e=CausalStudy(pd.DataFrame(dict(W=v,S=v,A=a,Y=y)),design=PointTreatment(outcome='Y',treatment='A',adjustment=('W',))).identify(ConditionalContrast(Modifiers(['W']),scale='difference',model=Linear(['W'])))
     s=e.assess_score('S',computed_from=['W'],score_kind='external',scale='difference',outcome_learner=LogisticRegression(C=1e6),treatment_learner=LogisticRegression(),random_state=0,**kw); c=s.estimates['calibration[S]']
     d,sc,q,V=loading(2,n); eta=(d*sc).sum(1); B=np.c_[np.ones(n),v-v.mean()]
-    l=(B@np.linalg.lstsq(B,eta/np.where(a==1,2.,-2.),rcond=None)[0])*(2*a-1); D=np.c_[Z*(a==1)[:,None],Z*(a==0)[:,None]]
-    s_=sim.share2([(l,eta,2*sim.part(D,y,np.linalg.lstsq(D,l,rcond=None)[0]),y,np.mean(q**2))],V)[-1]
+    l=n*(B@np.linalg.inv(B.T@B)[:,1])*(2*a-1); H=eta/l; assert (H>0).all()              # H: the fitted weights
+    D=np.c_[Z*(a==1)[:,None],Z*(a==0)[:,None]]; g=np.linalg.lstsq(D,l,rcond=None)[0]
+    s_=sim.share2([(l,eta,H*sim.part(D,y,g),y,np.mean(q**2))],V)[-1]
     lo,up=(c.ci_lower,c.ci_upper) if hasattr(c,'ci_lower') else c.ci; h=[np.ptp(y[:k][a[:k]==w])==0 for w in(0,1)]
     return dict(law=law,case='both arms silent' if all(h) else 'one arm silent' if any(h) else 'varies',label=c.support.label,s=s_,shown=c.supplies_inference,cov=float(lo<=tv<=up) if c.supplies_inference else np.nan)
 def one(law,seed):
