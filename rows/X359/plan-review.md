@@ -130,3 +130,64 @@ Every finding was taken. The scripts of this review are in [evidence-review](evi
 | 13 `_plan_extras` | section 3.8 |
 | other checks | weights and the wrong-mechanism remark in section 2, pages in section 7 |
 | open questions | section 9 |
+
+## Repeat review of rev 2
+
+**Verdict: amend then implement.** Read: plans commit `4d08b65f6`, code cleverly-tmle `6c3037aeb`, the changed text only. 11 of 13 findings are closed and 2 are closed in part. New: 0 blockers, 1 major, 4 minors. Each fix is a few lines of text and changes no theory. A check of those lines is enough, without a third review.
+
+| finding | state |
+| --- | --- |
+| 1 the study's own checks | closed in part. The run no longer stops at the first-run check. New findings 15, 16 and 17 are about the same table |
+| 2 in-sample `Q_r` that follows single rows | closed. The condition stands beside the claim in sections 2, 6 and 7, and the numbers and the label test are there |
+| 3 the four readers | closed for those four. Other readers of the guard remain: new finding 14 |
+| 4 `g_bounds` | closed |
+| 5 `stopping=` | closed in part. The term as written does not give the right threshold: see below |
+| 6 `guard=()` | closed |
+| 7 sizing of the new cell | closed |
+| 8 comparison with the prototype | closed |
+| 9 budget | closed |
+| 10 small samples | closed as an evidence gap. The new probe rule needs work: new finding 18 |
+| 11 tree range | closed. One detail: the `strong` tree run in `results.txt` is the cross-fitted one, so say so |
+| 12 order against X356 | closed |
+| 13 `_plan_extras` | closed |
+
+**What is left of finding 5 (minor).** Three points of section 3.4 do not match `_rule_state` and `rule_contributions`.
+- The solver receives only the shifted response `Y − h c`, so it cannot "form its contributions from the observed response".
+- For a projection a contribution is the score column `h (Y − Q̄)`. It leaves out the plug-in part `φ(τ − φᵀβ)`, so it is not the reported curve, today or after the change.
+- `stopping="sample_size"` has the threshold `1/n` and reads no curve, so the mutation "`C` left out of the rule" cannot fail there.
+
+Fix: let the optional term be `w (C − h hᵀc)`, one row by `p` columns on the scaled outcome, multiplied by `span`, and subtract it from the contributions at the shifted response. That equals `w (h (Y − Q̄) − C)`. `StopContext.restrict` must slice it. Write "the score column less `C`" instead of "the reported curve" in 2a.2, 3.4 and 4, and run the mutation under `scaled_var` only.
+
+### New findings
+
+**14. Major. The guard in force does not reach every reader, and the registered row would stop matching.**
+- *The support row.* Section 3.10 puts the guard in force in the key, so a declared fit has `guard=("Q",)`. Section 6 says that `T49.drtmle.known` "keeps its key". That row takes `guard=("Q", "g")` from `default_options` (`_support_families/_build.py:77`), and rows with different guards are different rows (`_support_families/_drtmle.py:140-145`). As written, every declared projection would lose `supported`.
+- *`("g",)` against `guard=()`.* Section 4 asks for the same label. These readers use the declared guard: `_foldwise()` sets `reduced_crossfit` in the key (`_support.py:2817`), and it also fits the leave-two-out designs and refuses fewer than three folds. `_uses_corrections()` sets `solved_corrections`, which `assessment.py:1523` and `:1824`, `positivity.py:1478` and `_tilt_targeting.py:423` read. `_inference_status` withholds the interval under weights declared estimated.
+- *The fit record.* `validation/_fit_record.py:493` prints "guard Q and g".
+
+Fix: add one method on `DRTMLE`, `guard_in_force(data)`, and use it in all of these for projections. `_foldwise` and `_uses_corrections` take no data today, so say how they get it. Give `T49.drtmle.known` and `T49.drtmle.known.continuous` the option `guard=("Q",)`, and correct section 6. Run the equality test of `("g",)` and `guard=()` cross-fitted, with two folds, and with estimated weights too.
+
+**15. Minor. Regenerating the probe files deletes the history that the plan keeps.** `PLANNING_RATIO`, `pooled_ratio()`, `planning_rungs()`, the spread constant and the page's quotes are all read from the two files that section 5 regenerates. After that, `pooled_ratio()` would pool the first run of the old estimator with probes of the new one, and the tests that pin 1.108 and 0.681 fail. Fix: keep the old blocks under their own names with their commit, write the new probes as new blocks, and say which test reads which.
+
+**16. Minor. The new band of `test_equation_10_moves_the_conservative_ratio` comes from a number of another kind.** 1.134 is a Monte Carlo ratio at 4,000 rows. The test reads the mean of two fits at 200,000 rows, each the reported SD of the curve over its SD without the mechanism scores. The one-pass prototype on that construction gives 1.141, 1.135, 1.182 and 1.171 on four draws, so single fits differ by up to 0.05. E2 stays in this form, so the limit is random.
+Command, 200,000 rows a draw: `python lim.py <plans>/rows/X356/evidence <plans>/rows/X359/evidence` in `/tmp/x359-review`.
+Fix: set the band from this construction, and assert what the test is for: the mean lies above 1.07 and below the 1.189 of the guard `("Q",)`.
+
+**17. Minor. One more test of the study fails and is not in the table.** `test_the_d_star_reading_adds_back_a_live_correction` asserts that the mean of `D*` alone is zero to 1e-6 on `dr_known_4k`. In the shift form that mean is `M⁻¹ P_n C` by step 4, which is not zero. Fix: add it to the table. It should assert that the mean equals `M⁻¹` times the stored `shift`, on the outcome's scale. That is also a good witness of `C`.
+
+**18. Minor. The few-cluster probe rule is not yet a rule.**
+- *Which reading.* "Its 8-cluster cell" is 14 cells: seven laws and two coefficients (`properties.csv`, `drtmle_known-projection_difference-*__j8__t_reference`). The rule does not say whether one failing cell is enough.
+- *Noise.* At 400 draws one coverage has an error of 0.011. A true loss of 0.03 passes half of the time in a cell, whatever the pairing.
+- *Consequence.* The count at which the label changes is a floor in the package. Below 8 clusters the snapshot reads `few_cluster_plugin`, and at 8 and 9 `few_cluster_estimand_plugin`. "Smaller counts read `experimental`" therefore needs a change of that floor for this fit and of the study's ladder, which contradicts the size "registered".
+
+Fix: name the 14 cells. Use the same draws for both fits, and enough of them that the upper 99% limit of the paired loss can fall below 0.03 when there is no loss, computed from the first 400. A count fails when any cell's limit is above 0.03 after that. Name the floor and the ladder entry that move if it fails.
+
+## Remediation in rev 3
+
+| finding | where fixed in [plan.md](plan.md) |
+| --- | --- |
+| 5, remainder | section 3.4 with the term given here; the mutation runs under `scaled_var` only |
+| 11, detail | 2a.1 says that the `strong` run is cross-fitted |
+| 14 guard in force | section 3.10, one method and its readers; section 6, the option of both support rows; section 4, the wider equality test |
+| 15, 16, 17 | section 5, the table of the study's own checks |
+| 18 few-cluster probe | section 5, "The few-cluster probe": 14 cells, a rule on the 99% limit of the paired loss, at 20 clusters, where this fit's projection interval is first shown, and the floor that moves |
