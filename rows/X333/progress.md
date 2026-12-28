@@ -3,16 +3,17 @@
 ## Current state
 
 - **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are in PR 1344, reviewed, nothing open. R1 and R4 are built on
-  top of it with docs and tests, and not pushed: [part2.patch](part2.patch) holds both commits, for `git am` on
-  `56342e9b77fa`.
+  top of it with docs and tests, reviewed, nothing open, and not pushed: [part2.patch](part2.patch) holds the five commits,
+  for `git am` on main once cleverly-tmle 1343 and 1344 are both on it.
 - **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `b1423a92` (main merged in after 1340). It takes no commit of the second part
   before PR 1344 merges.
 - **Open PRs:** cleverly-tmle 1344, with the body [pr-body.md](pr-body.md). The second PR's body is [pr-body-2.md](pr-body-2.md).
 - **Running jobs:** none.
-- **Reviews due:** the implementation review and the independent review of the second part.
+- **Reviews due:** the independent review of the second part.
 - **Open decisions:** none. On 2026-12-28 Eric chose to report the estimate without the singular fold's values (R1, R4).
-- **Next step:** when cleverly-tmle 1340 is on main, merge main into the branch, merge PR 1344 with green CI, restart the
-  branch from main with the second part, and send it to the independent review.
+- **Next step:** when cleverly-tmle 1343 is on main, merge main into the branch, merge PR 1344 with green CI, restart the
+  branch from main with the second part, and send it to the independent review. The one conflict of that merge is in
+  `msm-projections.md`: keep both sides.
 
 ## Where the build differs from the plan
 

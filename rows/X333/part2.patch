@@ -1,4 +1,4 @@
-From 542d6a98913cd1fb549fcacf58a5484b6c55141a Mon Sep 17 00:00:00 2001
+From 2d484aca50d72976f23fb39507c6e10c6e263494 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 07:05:53 +0000
 Subject: [PATCH 1/5] fix(tmle): report past a validation fold that does not
@@ -21,7 +21,7 @@ Claude-Session: https://claude.ai/code/session_01Ln1E4aVyVfxsYcBKoBSitm
  docs/technical-reference/cv-tmle.md           |   2 +-
  docs/technical-reference/msm-projections.md   |  24 +-
  .../point-treatment-tmle.md                   |   2 +-
- docs/user-guide/methods-learners.md           |  15 +-
+ docs/user-guide/methods-learners.md           |  18 +-
  src/cleverly/estimators/_projection_rank.py   | 112 ++++++++-
  src/cleverly/estimators/base.py               |   3 +-
  src/cleverly/estimators/iptw.py               |   7 +-
@@ -29,10 +29,10 @@ Claude-Session: https://claude.ai/code/session_01Ln1E4aVyVfxsYcBKoBSitm
  src/cleverly/estimators/tmle.py               | 104 ++++++--
  src/cleverly/methods.py                       |   3 +-
  tests/unit/test_projection_fold_rank.py       | 235 +++++++++++++++++-
- 12 files changed, 501 insertions(+), 46 deletions(-)
+ 12 files changed, 503 insertions(+), 47 deletions(-)
 
 diff --git a/docs/technical-reference/conditional-effects.md b/docs/technical-reference/conditional-effects.md
-index cf9362fe..6b6068d2 100644
+index 41d4db68..8cbb539e 100644
 --- a/docs/technical-reference/conditional-effects.md
 +++ b/docs/technical-reference/conditional-effects.md
 @@ -187,7 +187,9 @@ pair of a three-arm treatment, repeats and the full-refit bootstrap.
@@ -47,7 +47,7 @@ index cf9362fe..6b6068d2 100644
  cross-fitted fit with a per-arm outcome regression at both levels on both scales, with a control
  for each vanishing term, so that fit reads `supported` on rows `T49.intermediate` and
 diff --git a/docs/technical-reference/cv-tmle.md b/docs/technical-reference/cv-tmle.md
-index 46053d3b..4e8c34d7 100644
+index 8ec2ae1d..fef31e3a 100644
 --- a/docs/technical-reference/cv-tmle.md
 +++ b/docs/technical-reference/cv-tmle.md
 @@ -198,7 +198,7 @@ and
@@ -60,7 +60,7 @@ index 46053d3b..4e8c34d7 100644
  | `treatment_probabilities=` | the declared design mechanism replaces every fold's treatment model. Each fold reads the declaration at its own rows, and only the outcome regression is cross-fitted. See [known treatment mechanism](point-treatment-tmle.md#known-treatment-mechanism) | no. Every CV-TMLE shape above admits it |
  
 diff --git a/docs/technical-reference/msm-projections.md b/docs/technical-reference/msm-projections.md
-index e09bc604..b50488cf 100644
+index 822e0971..011b2bcf 100644
 --- a/docs/technical-reference/msm-projections.md
 +++ b/docs/technical-reference/msm-projections.md
 @@ -356,7 +356,7 @@ pattern.
@@ -72,7 +72,7 @@ index e09bc604..b50488cf 100644
  | point-treatment `"fold"` against longitudinal `n_folds` | point-treatment fold targeting is supported. A longitudinal fit never targets inside a fold: above one fold it pools the update over every follower |
  
  ### Baseline strata
-@@ -539,6 +539,28 @@ compares the `TMLE` fits with pooled targeting and with an additive model at thr
+@@ -544,6 +544,28 @@ compares the `TMLE` fits with pooled targeting and with an additive model at thr
  modifier. `DRTMLE` keeps a small dependence on the units, because its own alternation stops on scores
  in those units.
  
@@ -102,23 +102,23 @@ index e09bc604..b50488cf 100644
  ([limits](inference.md#leverage-of-a-projection-coefficient)).
  
 diff --git a/docs/technical-reference/point-treatment-tmle.md b/docs/technical-reference/point-treatment-tmle.md
-index d5a29a50..d1b996fb 100644
+index ce4ab1fe..ea93d4ac 100644
 --- a/docs/technical-reference/point-treatment-tmle.md
 +++ b/docs/technical-reference/point-treatment-tmle.md
-@@ -2007,7 +2007,7 @@ regime.
+@@ -2130,7 +2130,7 @@ regime.
  
  | setting | what changes | source |
  | --- | --- | --- |
 -| `targeting_scheme="fold"` | each validation fold fits its own $\varepsilon_v$ on its own rows, so each fold's score is solved exactly. The estimate and the variance keep the form above | Montoya (2023b), Section 3.2, Step 2(c), and Section 4.2. That each fold's remainder is then its own second-order term under C3 and C4 is this package's step |
 +| `targeting_scheme="fold"` | each validation fold fits its own $\varepsilon_v$ on its own rows, so each fold's score is solved exactly. The estimate and the variance keep the form above, also when a fold [does not identify a projection](msm-projections.md#a-validation-fold-without-the-feature) | Montoya (2023b), Section 3.2, Step 2(c), and Section 4.2. That each fold's remainder is then its own second-order term under C3 and C4 is this package's step |
  | `weights=` | the target is the fold-average value in the weighted population of [weights, strata, and clusters](#weights-strata-and-clusters). The rule is the plug-in of the weighted outcome regression, so it is the rule of the weighted population. Each validation fold normalises its weights, its estimate $\psi^*_{nv}$ is the weighted mean over its rows, and its curve term is $(w_i/\bar w_v) D_i$ | the shipped weighted fold-evaluated fit. Weighted and unweighted rules differ in the limit only when the outcome regression is misspecified or the weight depends on the outcome |
- | `id=` | the cluster is the unit. Folds move whole clusters, so each rule is learned on training clusters. Each fold term is the centred variance of the fold's cluster totals, with a $t$ reference on $J-V$ degrees of freedom at every cluster count ([CV-TMLE](cv-tmle.md#the-algorithm-as-implemented)). The fit stays experimental at unequal cluster sizes | the shipped clustered fold-evaluated fit |
+ | `id=` | the cluster is the unit. Folds move whole clusters, so each rule is learned on training clusters. Each fold term is the centred variance of the fold's cluster totals, with a $t$ reference on $J-V$ degrees of freedom at every cluster count ([CV-TMLE](cv-tmle.md#the-algorithm-as-implemented)). | the shipped clustered fold-evaluated fit |
  
 diff --git a/docs/user-guide/methods-learners.md b/docs/user-guide/methods-learners.md
-index 5fa8f66f..07785312 100644
+index f3587265..5d5c5bad 100644
 --- a/docs/user-guide/methods-learners.md
 +++ b/docs/user-guide/methods-learners.md
-@@ -1231,12 +1231,15 @@ are refused for a third reason, which the fold and outcome-scale rules give.
+@@ -1231,13 +1231,17 @@ are refused for a third reason, which the fold and outcome-scale rules give.
  
  By default the correction step runs once over the stacked held-out predictions of every fold
  (`targeting_scheme="pooled"`). `targeting_scheme="fold"` runs it inside each validation fold, so
@@ -127,15 +127,18 @@ index 5fa8f66f..07785312 100644
 -message suggests `"pooled"`. `fold_evaluation=True` (keyword
 -`cv_evaluation=True`) reports the fold-evaluated estimate: each fold's estimate on its own rows,
 -averaged over the folds, with a variance computed the same way. A learned-rule value can be
--scored this way too ([learned treatment rules](estimands.md)). Both are point-treatment settings. Under
-+no fold's correction reads another fold's rows. A model of how the effect varies can then meet a fold with too few people from a rare
-+group. If the fold holds some of them but only under one treatment, the fit can stop before it trains
-+any model, and the message suggests `"pooled"`. If the fold holds none of them, you still get the
-+overall estimate, and a warning says that the fold-by-fold report leaves the model out.
+-scored this way too, and its variance also counts how the folds move together
+-([what the interval allows for](learned-rules.md#what-the-interval-allows-for)). Both are point-treatment settings. Under
++no fold's correction reads another fold's rows. A model of how the effect varies can then meet a fold
++with too few people from a rare group. If the fold holds some of them but only under one treatment,
++the fit can stop before it trains any model, and the message suggests `"pooled"`. If the fold holds
++none of them, you still get the overall estimate, and a warning says that the fold-by-fold report
++leaves the model out.
 +
 +`fold_evaluation=True` (keyword `cv_evaluation=True`) reports the fold-evaluated estimate: each
 +fold's estimate on its own rows, averaged over the folds, with a variance computed the same way. A
-+learned-rule value can be scored this way too ([learned treatment rules](estimands.md)). Both are
++learned-rule value can be scored this way too, and its variance also counts how the folds move
++together ([what the interval allows for](learned-rules.md#what-the-interval-allows-for)). Both are
 +point-treatment settings. Under
  `fold_evaluation=True` the risk ratio, odds ratio and MSM coefficients are refused;
  [variations](../technical-reference/cv-tmle.md) gives the estimators and their refusals. With both
@@ -399,10 +402,10 @@ index 20a8f303..e637516c 100644
      return submodel, replace(fluctuation, projection=projection)
  
 diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
-index 2edaae9d..572b769e 100644
+index 65ba4514..f25dea22 100644
 --- a/src/cleverly/estimators/tmle.py
 +++ b/src/cleverly/estimators/tmle.py
-@@ -198,7 +198,6 @@ from ..exceptions import (
+@@ -199,7 +199,6 @@ from ..exceptions import (
      Refusal,
      RefusalReason,
      WeightingWarning,
@@ -410,7 +413,7 @@ index 2edaae9d..572b769e 100644
      refuse_after_repeats,
  )
  from ..fluctuation._score import (
-@@ -461,6 +460,7 @@ from ._nuisance import (
+@@ -475,6 +474,7 @@ from ._nuisance import (
  from ._option_support import point_option_conditions
  from ._projection_rank import (
      ProjectionRows,
@@ -418,7 +421,7 @@ index 2edaae9d..572b769e 100644
      projection_rows,
      refuse_unidentified_projection,
  )
-@@ -516,6 +516,7 @@ from .targeting import (
+@@ -530,6 +530,7 @@ from .targeting import (
      ProjectionFluctuation,
      ReductionSpec,
      TargetingSpec,
@@ -426,7 +429,7 @@ index 2edaae9d..572b769e 100644
      build_submodel,
      needs_projection,
      needs_reduction,
-@@ -1605,7 +1606,10 @@ class TMLE:
+@@ -1619,7 +1620,10 @@ class TMLE:
          outcomes in a validation fold are used to fit the coefficient that fluctuates
          that fold; sample splitting applies to the initial nuisance fits, not to epsilon.
          With ``msm=`` or ``effect_modification=`` the rows of every fold must identify
@@ -438,7 +441,7 @@ index 2edaae9d..572b769e 100644
  
          =========================================== ==============================
          setting                                      estimator
-@@ -5117,6 +5121,7 @@ class TMLE:
+@@ -5223,6 +5227,7 @@ class TMLE:
                  g_bounds=config.g_bounds,
                  g_bounds_conditional=config.g_bounds_conditional,
                  classification=classification,
@@ -446,7 +449,7 @@ index 2edaae9d..572b769e 100644
              )
              # The record is read before the median, so each draw keeps its own status. A
              # targeting step that refits a nuisance (a reduced regression) files into the draw.
-@@ -9496,6 +9501,7 @@ class TMLE:
+@@ -9660,6 +9665,7 @@ class TMLE:
          nuisance_bound: float | None = None,
          alpha_sig: float | None = None,
          classification: Classification | None = None,
@@ -454,7 +457,7 @@ index 2edaae9d..572b769e 100644
      ) -> tuple[dict[str, ParameterEstimate], dict[str, Fluctuation], CVTargeting | None]:
          """:meth:`retarget`, plus the fold-level report when targeting went fold by fold.
  
-@@ -9504,6 +9510,9 @@ class TMLE:
+@@ -9668,6 +9674,9 @@ class TMLE:
          with the default support, which a bootstrap replicate wants because it reports
          point estimates only.
  
@@ -464,7 +467,7 @@ index 2edaae9d..572b769e 100644
          The extra return value is what :meth:`fit` puts on ``result.cv_targeting``.  It
          is kept out of :meth:`retarget` so that the sensitivity analyses, which call
          that method on every perturbed input, keep their two-value signature.
-@@ -9537,6 +9546,7 @@ class TMLE:
+@@ -9701,6 +9710,7 @@ class TMLE:
                  nuisance_bound=nuisance_bound,
                  alpha_sig=alpha_sig,
                  classification=classification,
@@ -472,7 +475,7 @@ index 2edaae9d..572b769e 100644
              )
          self._refuse_undeclared_functions()
          requested = tuple(estimands)
-@@ -9960,8 +9970,14 @@ class TMLE:
+@@ -10132,8 +10142,14 @@ class TMLE:
                  fold_estimates.update(per_fold_values)
                  estimates.update(fold_evaluated)
                  continue
@@ -488,7 +491,7 @@ index 2edaae9d..572b769e 100644
                      data,
                      targeted,
                      group,
-@@ -9972,7 +9988,7 @@ class TMLE:
+@@ -10144,7 +10160,7 @@ class TMLE:
                      index,
                      raw_submodel=None if raw is None else raw[0],
                  )
@@ -497,15 +500,15 @@ index 2edaae9d..572b769e 100644
              ]  # regimes ride along on `nuisance`, and are sliced per fold below
              fold_evaluated = _carry_cell_status(
                  _average_over_folds(
-@@ -9983,6 +9999,7 @@ class TMLE:
-                     cluster=data.cluster,
+@@ -10156,6 +10172,7 @@ class TMLE:
                      alpha=level,
                      centring=_fold_centring(self, data, pooled, reference),
+                     folds=equal,
 +                    left_out=tuple(left_out.values()),
                  ),
                  pooled,
              )
-@@ -10685,6 +10702,7 @@ class TMLE:
+@@ -10867,6 +10884,7 @@ class TMLE:
                          ),
                      ),
                      submodel.group,
@@ -513,7 +516,7 @@ index 2edaae9d..572b769e 100644
                  )
              # Only reachable when resolve_n_folds collapsed the split -- too few units
              # in the rarer treatment arm to stratify. The constructor already warned
-@@ -10906,7 +10924,24 @@ class TMLE:
+@@ -11088,7 +11106,24 @@ class TMLE:
                  per_fold.append(record)
                  return fold_submodel, fold_fluctuation
  
@@ -539,7 +542,7 @@ index 2edaae9d..572b769e 100644
              # There is no single beta the covariate was built at here -- each fold had its
              # own, which is the point -- but there is a single beta the coefficients are
              # *reported* at: the projection of the stitched targeted fit, which is the
-@@ -10964,12 +10999,35 @@ class TMLE:
+@@ -11146,12 +11181,35 @@ class TMLE:
              return None
          return StopContext(data.cluster, nuisance.scaler.range)
  
@@ -575,7 +578,7 @@ index 2edaae9d..572b769e 100644
      ) -> tuple[Submodel, Fluctuation]:
          """The optional fold-specific targeting extension.
  
-@@ -10999,6 +11057,10 @@ class TMLE:
+@@ -11181,6 +11239,10 @@ class TMLE:
          index, so the pooled score is taken against the covariate each row was actually
          fluctuated by and stays exactly zero.  Where the covariate is the same on every
          fold, restricting and stitching returns the array that went in, value for value.
@@ -586,7 +589,7 @@ index 2edaae9d..572b769e 100644
          """
          n = data.n
          observed = np.empty(n)
-@@ -11015,7 +11077,13 @@ class TMLE:
+@@ -11197,7 +11259,13 @@ class TMLE:
          iterations = 0
  
          for _, test in nuisance.folds:
@@ -601,7 +604,7 @@ index 2edaae9d..572b769e 100644
              pieces.append((test, fold_submodel))
              if fold_fluctuation.absolute_score_weights is None:  # pragma: no cover - invariant
                  raise RuntimeError("a newly solved fold did not retain its absolute score weights")
-@@ -11278,15 +11346,7 @@ class TMLE:
+@@ -11464,15 +11532,7 @@ class TMLE:
              regimes = None if regimes is None else regimes.subset(index)
              policies = None if policies is None else policies.subset(index)
              incremental = None if incremental is None else incremental.subset(index)
@@ -618,15 +621,15 @@ index 2edaae9d..572b769e 100644
              msm_initial = None if msm_initial is None else msm_initial[index]
              contrast = None if contrast is None else contrast.subset(index)
              corrections = (
-@@ -12465,6 +12525,7 @@ def _average_over_folds(
-     cluster: IntArray | None,
+@@ -12761,6 +12821,7 @@ def _average_over_folds(
      alpha: float,
      centring: Mapping[str, FloatArray] | None = None,
+     folds: Mapping[str, FoldTransfer] | None = None,
 +    left_out: Sequence[str] = (),
  ) -> dict[str, ParameterEstimate]:
      """Assemble the original fold-evaluated CV-TMLE from its fold-wise pieces.
  
-@@ -12491,6 +12552,8 @@ def _average_over_folds(
+@@ -12790,6 +12851,8 @@ def _average_over_folds(
      this average: its request refuses first (:func:`fold_evaluated_cluster_refusal`). The
      ``cv_targeting`` diagnostic of a fold-targeted fit with ``cv_evaluation=False`` still
      averages here.
@@ -635,7 +638,7 @@ index 2edaae9d..572b769e 100644
      """
      out: dict[str, ParameterEstimate] = {}
      dropped: list[str] = []
-@@ -12554,7 +12617,16 @@ def _average_over_folds(
+@@ -12859,7 +12922,16 @@ def _average_over_folds(
              score_offset=float(np.mean([part.score_offset for part in parts])),
          )
  
@@ -914,7 +917,7 @@ index 383bbb44..e67b472a 100644
 2.43.0
 
 
-From bcfee24b54f9ad1e00e77efbd13e8540ccb6eec2 Mon Sep 17 00:00:00 2001
+From 4bc2d8ae238e891a3560e6fd682360bdbe874fa4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 07:05:53 +0000
 Subject: [PATCH 2/5] perf(tmle): build no fold report in a bootstrap replicate
@@ -934,10 +937,10 @@ Claude-Session: https://claude.ai/code/session_01Ln1E4aVyVfxsYcBKoBSitm
  4 files changed, 44 insertions(+), 4 deletions(-)
 
 diff --git a/docs/technical-reference/inference.md b/docs/technical-reference/inference.md
-index a068cfe8..eb209dda 100644
+index d75e12b0..ed04dacc 100644
 --- a/docs/technical-reference/inference.md
 +++ b/docs/technical-reference/inference.md
-@@ -3039,6 +3039,7 @@ measures the longitudinal intervals and their derived contrasts.
+@@ -3107,6 +3107,7 @@ measures the longitudinal intervals and their derived contrasts.
  | the resampled unit | a row, or with `id=` a whole cluster (`bootstrap_resampling="auto"`; `"iid"` or `"cluster"` overrides it). Each drawn occurrence of a cluster gets its own code, so two draws of one source cluster are two clusters in the replicate |
  | weights | resampled with their rows and renormalized within the replicate. They are not derived again, so on weights from a fitted selection or calibration model the bootstrap interval conditions on that fit, as the influence-curve interval does |
  | a replicate that cannot run | dropped, not drawn again, and counted in `n_failed`. The interval is conditional on the replicates that ran. Under a rare arm the dropped replicates are those in which the arm is rarest, so the surviving spread can be narrower than the unconditional one |
@@ -969,10 +972,10 @@ index 00aae591..53382c43 100644
          requested = tuple(estimands)
          off_axis = [
 diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
-index 572b769e..d450d1dd 100644
+index f25dea22..7a0965a7 100644
 --- a/src/cleverly/estimators/tmle.py
 +++ b/src/cleverly/estimators/tmle.py
-@@ -9501,6 +9501,7 @@ class TMLE:
+@@ -9665,6 +9665,7 @@ class TMLE:
          nuisance_bound: float | None = None,
          alpha_sig: float | None = None,
          classification: Classification | None = None,
@@ -980,7 +983,7 @@ index 572b769e..d450d1dd 100644
          repeat: int | None = None,
      ) -> tuple[dict[str, ParameterEstimate], dict[str, Fluctuation], CVTargeting | None]:
          """:meth:`retarget`, plus the fold-level report when targeting went fold by fold.
-@@ -9510,7 +9511,9 @@ class TMLE:
+@@ -9674,7 +9675,9 @@ class TMLE:
          with the default support, which a bootstrap replicate wants because it reports
          point estimates only.
  
@@ -991,7 +994,7 @@ index 572b769e..d450d1dd 100644
          draw among several, which a warning about one of its folds names.
  
          The extra return value is what :meth:`fit` puts on ``result.cv_targeting``.  It
-@@ -9546,6 +9549,7 @@ class TMLE:
+@@ -9710,6 +9713,7 @@ class TMLE:
                  nuisance_bound=nuisance_bound,
                  alpha_sig=alpha_sig,
                  classification=classification,
@@ -999,7 +1002,7 @@ index 572b769e..d450d1dd 100644
                  repeat=repeat,
              )
          self._refuse_undeclared_functions()
-@@ -9930,7 +9934,7 @@ class TMLE:
+@@ -10099,7 +10103,7 @@ class TMLE:
                  pooled_report.update(stratified)
              group_indices = (
                  [record.index for record in fluctuation.folds]
@@ -1008,7 +1011,7 @@ index 572b769e..d450d1dd 100644
                  else (validation_indices if self.cv_evaluation else [])
              )
              if not group_indices:
-@@ -11940,6 +11944,7 @@ class TMLE:
+@@ -12206,6 +12210,7 @@ class TMLE:
                  nuisance,
                  estimands=estimands,
                  intermediate_value=intermediate_value,
@@ -1061,7 +1064,7 @@ index e67b472a..054e1457 100644
 2.43.0
 
 
-From 3c454333f1cc484045815d594a224e3f8c2328e4 Mon Sep 17 00:00:00 2001
+From 65b92147ff9bf2631fe4c6b48f104be9b0d188df Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 07:34:20 +0000
 Subject: [PATCH 3/5] fix(tmle): solve a dependent fold update without the
@@ -1088,10 +1091,10 @@ Claude-Session: https://claude.ai/code/session_01Ln1E4aVyVfxsYcBKoBSitm
  7 files changed, 176 insertions(+), 33 deletions(-)
 
 diff --git a/docs/technical-reference/msm-projections.md b/docs/technical-reference/msm-projections.md
-index b50488cf..e6614bd6 100644
+index 011b2bcf..86186d50 100644
 --- a/docs/technical-reference/msm-projections.md
 +++ b/docs/technical-reference/msm-projections.md
-@@ -539,6 +539,9 @@ compares the `TMLE` fits with pooled targeting and with an additive model at thr
+@@ -544,6 +544,9 @@ compares the `TMLE` fits with pooled targeting and with an additive model at thr
  modifier. `DRTMLE` keeps a small dependence on the units, because its own alternation stops on scores
  in those units.
  
@@ -1101,7 +1104,7 @@ index b50488cf..e6614bd6 100644
  ### A validation fold without the feature
  
  Under `targeting_scheme="fold"` a validation fold can hold no row of a rare level. Its projection
-@@ -546,8 +549,9 @@ then has no unique solution, although its update is identified: every row it pre
+@@ -551,8 +554,9 @@ then has no unique solution, although its update is identified: every row it pre
  span of its fitted rows. The fit reports the coefficients, their influence curves and their standard
  errors, because each one projects the stitched targeted predictions of the whole sample and reads no
  fold's coefficients. It leaves the projection out of the fold-evaluated report
@@ -1113,7 +1116,7 @@ index b50488cf..e6614bd6 100644
  
  The same holds for a fold whose rows all have weight 0, which also keeps its initial predictions. A
  fold is judged on the unit-diagonal Gram matrix of its rows of positive weight, whose reciprocal
-@@ -555,15 +559,16 @@ condition number must exceed $10^{-10}$, and for `msm=` on the unscaled matrix t
+@@ -560,15 +564,16 @@ condition number must exceed $10^{-10}$, and for `msm=` on the unscaled matrix t
  contrast reads the fold's fitted $\varphi^\top\beta$ in its covariate. That fold solves for it on
  columns that span the others, so the covariate is unique, and its recorded coefficients are `NaN`.
  
@@ -1178,10 +1181,10 @@ index e637516c..303547b2 100644
      beta = project(initial)
      trace: list[tuple[int, float, float]] = []
 diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
-index d450d1dd..32d9af46 100644
+index 7a0965a7..0280f5fc 100644
 --- a/src/cleverly/estimators/tmle.py
 +++ b/src/cleverly/estimators/tmle.py
-@@ -463,6 +463,7 @@ from ._projection_rank import (
+@@ -477,6 +477,7 @@ from ._projection_rank import (
      folds_without_projection,
      projection_rows,
      refuse_unidentified_projection,
@@ -1189,7 +1192,7 @@ index d450d1dd..32d9af46 100644
  )
  from ._propensity_calibration import VarianceMechanism, variance_mechanism
  from ._strata import (
-@@ -6646,7 +6647,15 @@ class TMLE:
+@@ -6752,7 +6753,15 @@ class TMLE:
          first = present[0]
          if len(present) == 1:
              return first
@@ -1206,7 +1209,7 @@ index d450d1dd..32d9af46 100644
          pooled = (
              median_estimates([detail.pooled for detail in present])
              if self.learned_rule is None
-@@ -10690,21 +10699,29 @@ class TMLE:
+@@ -10872,21 +10881,29 @@ class TMLE:
          scaled = nuisance.scaler.scale(data.outcome)
          if self.targeting_scheme == "fold" and self.cross_fit:
              if not nuisance.folds.is_single:
@@ -1248,7 +1251,7 @@ index d450d1dd..32d9af46 100644
                      submodel.group,
                      partial(restrict, submodel),
                  )
-@@ -12624,10 +12641,11 @@ def _average_over_folds(
+@@ -12929,10 +12946,11 @@ def _average_over_folds(
  
      if left_out:
          stems = ", ".join(repr(stem) for stem in dict.fromkeys(map(parameter_stem, dropped)))
@@ -1498,7 +1501,7 @@ index 054e1457..bf889319 100644
 2.43.0
 
 
-From 2bc39fcdfac732ba38268a3d43082aa55ff16d6e Mon Sep 17 00:00:00 2001
+From eef26351ef8953e4f4564f502b8f19094a541b2c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 08:10:43 +0000
 Subject: [PATCH 4/5] fix(tmle): keep the full update of a badly scaled fold
@@ -1597,10 +1600,10 @@ index 303547b2..9bca0707 100644
      beta = project(initial)
      trace: list[tuple[int, float, float]] = []
 diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
-index 32d9af46..efd603df 100644
+index 0280f5fc..5cfe06e1 100644
 --- a/src/cleverly/estimators/tmle.py
 +++ b/src/cleverly/estimators/tmle.py
-@@ -460,10 +460,10 @@ from ._nuisance import (
+@@ -474,10 +474,10 @@ from ._nuisance import (
  from ._option_support import point_option_conditions
  from ._projection_rank import (
      ProjectionRows,
@@ -1612,7 +1615,7 @@ index 32d9af46..efd603df 100644
  )
  from ._propensity_calibration import VarianceMechanism, variance_mechanism
  from ._strata import (
-@@ -10705,9 +10705,9 @@ class TMLE:
+@@ -10887,9 +10887,9 @@ class TMLE:
                      along, weights = restrict(submodel, test), data.weights[test]
                      observed = data.observed[test]
                      if projects:
@@ -1679,7 +1682,7 @@ index bf889319..9240ba96 100644
 2.43.0
 
 
-From 2def3eab92cbc422f1f6fafe5fd85ae16e66b646 Mon Sep 17 00:00:00 2001
+From 0b4a9092cf94f60b4a680478d9f40b85a7d63c4d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 08:15:17 +0000
 Subject: [PATCH 5/5] fix(tmle): cut a dependent direction further from
@@ -1692,7 +1695,7 @@ Claude-Session: https://claude.ai/code/session_01Ln1E4aVyVfxsYcBKoBSitm
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/cleverly/fluctuation/iterative.py b/src/cleverly/fluctuation/iterative.py
-index 3842d795..14ac48cb 100644
+index 3842d795..3622e69d 100644
 --- a/src/cleverly/fluctuation/iterative.py
 +++ b/src/cleverly/fluctuation/iterative.py
 @@ -1512,8 +1512,8 @@ def _newton_logistic(
@@ -1701,7 +1704,7 @@ index 3842d795..14ac48cb 100644
  #: Eigenvalues of a unit-diagonal Hessian below this share of the largest count as zero, when the
 -#: caller knows that the columns are dependent.  A dependent direction sits at rounding, near 1e-16.
 -_SINGULAR_RCOND = 1e-14
-+#: caller knows that the columns are dependent.  A dependent direction sits at rounding, below 1e-14.
++#: caller knows that the columns are dependent.  Such a direction sits at rounding, below 1e-14.
 +_SINGULAR_RCOND = 1e-12
  
  
