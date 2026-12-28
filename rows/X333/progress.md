@@ -5,15 +5,14 @@
 - **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are merged (cleverly-tmle PR 1344). R1 and R4 are built with docs
   and tests, and their implementation review is closed ([report](implementation-review-part2.md),
   [repeat](implementation-review-part2-r2.md)).
-- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `41be5c578656`: five commits on `df2ab600c6d9`, a merge of main with X351, and the fix of the independent review. The
+- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `c1208ed3c0fa`: five commits on `df2ab600c6d9`, a merge of main with X351, and the fixes of the independent review and its repeat. The
   reviews name `562143a6`; the diff was carried over to the new main. `ruff`, `mypy`, the static tier (11,896), the docs build and
   `docs_impact` pass there.
-- **Open PRs:** cleverly-tmle 1356, with the body [pr-body-2.md](pr-body-2.md). Its `row-hold` check fails while the hold stands.
+- **Open PRs:** cleverly-tmle 1356, with the body [pr-body-2.md](pr-body-2.md).
 - **Running jobs:** none.
-- **Reviews due:** the independent review of the second part. `hold:` stays until its findings are checked.
+- **Reviews due:** none.
 - **Open decisions:** none. On 2026-12-28 Eric chose to report the estimate without the singular fold's values (R1, R4).
-- **Next step:** the repeat of the independent review clears the hold; then rerun `row-hold`, merge PR 1356 with green CI, and
-  close the row.
+- **Next step:** merge PR 1356 with green CI and close the row.
 
 ## Where the build differs from the plan
 

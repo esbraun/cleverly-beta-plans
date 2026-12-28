@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: first part merged (cleverly-tmle PR 1344). Second part (R1, R4) in PR 1356 at `41be5c578656`: the findings of the independent review are fixed, waiting for independent review of that commit
+status: first part merged (cleverly-tmle PR 1344). Second part (R1, R4) in PR 1356 at `c1208ed3c0fa`, every review closed
 owner: thread "Build rare-feature fix for working models"
-next: the repeat of the independent review reads `1c529006..41be5c57` and clears the hold; then rerun `row-hold` and merge PR 1356 with green CI
-hold: no launch and no merge until the fix of findings 1 and 2 in [the check](independent-part2-check.md) has had its repeat
+next: merge PR 1356 with green CI, then close the row
 ---
 
 ## Log
@@ -36,3 +35,4 @@ hold: no launch and no merge until the fix of findings 1 and 2 in [the check](in
 - 2026-12-28: [independent review of the second part](independent-part2.md) and its [check](independent-part2-check.md) at `1c5290060b3f`: 0 blockers, 2 majors, 4 minors. Both majors were found by the independent review of the finished change: with a fold whose modifier barely varies, the default solve and the log-ratio loop drop a direction the rows do identify, and the slope reads the coding. The author's patch closes both. The hold stays for its repeat.
 - 2026-12-28: both majors of [the check](independent-part2-check.md) fixed at `41be5c578656` with the author's patch, their tests, the test of finding 4, one wording for the warning, and the texts. A repeat on that commit is due.
 - 2026-12-28: [repeat](independent-part2-repeat.md) of the fix `41be5c57`, [checked](independent-part2-repeat-check.md): 0 blockers, 0 majors, 2 minors. One patch closes them. The row's session deletes the hold when the branch has it unchanged; no further repeat.
+- 2026-12-28: [part2-repeat.patch](evidence-review/part2-repeat.patch) taken unchanged at `c1208ed3c0fa`. [The check of the repeat](independent-part2-repeat-check.md) asks for no further repeat, so the hold is cleared.
