@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: waiting for a short repeat on the tilt formula of plan rev 7
-hold: no code until a fresh session has read the tilt formula of [plan.md](plan.md) rev 7 (finding 3 of the [repeat](independent-plan-review-repeat.md))
-owner: thread "Plan refusal of unseen policy levels [X355]"
-next: the short repeat, then the implementation (plan, section 8)
+status: implementation started; branch `claude/project-thread-wxqcm9` in cleverly-tmle
+owner: thread "Build interval rule for unseen histories [X355]"
+next: the count of plan section 5, then code 1 to 7 with T1 to T9
 ---
 
 ## Log
@@ -24,3 +23,6 @@ next: the short repeat, then the implementation (plan, section 8)
 - 2026-12-28: Plan rev 6 adopts all of it: the weight before its bound, the part of a tilt that the treatment model's term does not cancel, and the held cells of the hazard paths. The share now agrees with the move of the refitted estimate in every case tried with a treatment model that fits, and in all tilt cases.
 - 2026-12-28: The [repeat](independent-plan-review-repeat.md) of the challenge closed the finding on working models. Its [check](independent-plan-review-repeat-check.md) confirmed 1 blocker: the part of the rule for tilts failed with three or more levels, and also, which the repeat had not seen, where every unit that takes a level is censored (coverage .48 with the interval shown). It also confirmed that the few-cluster count had left out contrasts the study composes itself.
 - 2026-12-28: Plan rev 7 takes the check's formula and edits unchanged. All 8,000 registered draws at 16 clusters were run for two designs, and no verdict on coverage turns.
+- 2026-12-28: The [fifth plan review](plan-review-5.md), a short repeat on the tilt formula, found it right without a binding bound, and 1 blocker of narrow reach: after a weight that a bound cuts, the rule said that no shift was possible where the estimate moves by up to 5.7 standard errors. Plan rev 8 takes its correction unchanged.
+- 2026-12-28: The [sixth plan review](plan-review-6.md), by a session that wrote neither the plan nor the correction, read only that correction: no blocker or major, and the hold can be lifted. Plan rev 9 states the limit it found (a bound that cuts together with an earlier regression without the needed interactions). The hold is cleared and the plan is final.
+- 2026-12-28: claimed for the implementation.

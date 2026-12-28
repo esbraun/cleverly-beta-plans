@@ -142,3 +142,19 @@ Not run: competing causes, cross-fitting, replicate weights, the jackknife and r
 ## Repeat challenge
 
 **One short repeat is due** under [early-challenge.md](../../guide/early-challenge.md): the amendments of B1 (theory, standard errors), B3 (scope) and M1 (study) change what that page names. It reads only those three and E1, before the library code. M2 closes with its test. B2, M3, M4 and m1 close with text. The count of flagged fits (section 8, first step) can start now.
+
+## What rev 6 of the plan does with each finding
+
+Written by the plan's author, not by the check.
+
+| finding | rev 6 |
+| --- | --- |
+| B1 major | option (a): with `id=`, cuts by the cluster total beside the cuts by weight, with their argument (2.2). On 12,075 random laws of clusters that fail together the cuts by row miss more than .03 of the time in 502, and with the cluster cuts none does. One condition is new: the cluster cuts need a cluster with two rows in the cell, so that `id=` with one row for each value changes nothing. T5 has the example and the mutations. The ratios of `few-cluster-longitudinal-designs` are read again |
+| B2 minor | the claim says "with a known mass"; limit (b) has the law; T3 has the case of 8 survivors |
+| B3 major | the refusal of the matrix, the loss of the band and the diagnostic bootstrap are accepted and stated: sections 1, 2a.2 and 7. T9 asserts the four outcomes |
+| M1 major | gated cell `static_late` at horizon 2 with the floor, the paired gain and today's form as control, after a pilot of 1,000 fits (.255 today, 1.000 with the rule). The adverse static law is in 2.2 |
+| M2 major | T1 has the witness and the mutation "order 1/g"; the reach equals a hand-computed R in the cases with two groups |
+| M3 minor | the table of empty paths and the held example are read again; T9 has three nodes, a node held at 1 and a held mixed dose; the code item names the missing branch |
+| M4 minor | section 3 points to the prototype that matches the text; pass probability .94 over nine cells; section 8 says T9 |
+| m1 minor | the sentence is gone |
+| E1 major | the shipped cells stay with reach 0 when a regimen would have none left (2.2, code item 2). T5 has the case |

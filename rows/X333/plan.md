@@ -4,10 +4,9 @@ Rev 6, 2026-12-28. Code read at cleverly-tmle `0c2e4d0b`. This row is statistica
 ([early challenge](../../guide/early-challenge.md)): it reports estimates that fail today, and moves the
 bootstrap interval of some fits.
 
-**Direction, not approved by Eric.** The row was opened to refuse these fits. This plan reports the
-estimate and leaves out the fold's own values instead (R1, R4). The row's thread recommended that and the
-coordinator chose it on 2026-12-28. Eric has been asked on a card and has not answered. He can still choose
-the refusal until the code merges. R2, R3, R5 and R6 are the same under either direction.
+**Direction, chosen by Eric on 2026-12-28.** The row was opened to refuse these fits. Asked on a card, he
+chose "Report, leave out that fold's values": the fit reports the estimate and leaves out the fold's own
+values (R1, R4). R2, R3, R5 and R6 do not depend on that choice.
 
 ## 1. Scope
 

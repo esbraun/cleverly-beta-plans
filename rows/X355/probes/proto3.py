@@ -1,6 +1,6 @@
-"""Rev 7 rule. cells(fit): signed missing mass s of each unit, one record per visit, treatment history and empty level.
+"""Rev 8 rule. cells(fit): signed missing mass s of each unit, one record per visit, treatment history and empty level.
 shift(cells, loading) is the one place where terms are summed: within a history and level, units with a loading of one sign
-cancel; histories, levels, visits and the two signs of the loading add in absolute value. unit(fit) is kept for scripts that
+cancel; at a fitted tilt s has two rows, the ends with the raw and with the bounded weight, and the larger absolute sum counts; histories, levels, visits and the two signs of the loading add in absolute value. unit(fit) is kept for scripts that
 need an array and is valid only where no tilt visit has signed terms (it returns the mean's own masses). Masses come from the fit's own weights (steps) or from the paths times the unit's own survival (hazard model, several visits, no later covariates).
 Import before fitting. LTMLE/SDR/IPW/IPSI fits: read(result) -> rows (label, cause, horizon, U, B)."""
 import warnings; warnings.filterwarnings("ignore")
@@ -18,6 +18,9 @@ def _nocat(data,k): return data.node_kind(k)!="categorical" or _held(data,k)
 def draws(plan): return bool(getattr(plan.regimen,"has_policy",False) or plan.has_policy or plan.has_tilt)
 KNOWN=set()   # tilt visits whose treatment probabilities are declared: set it before read()
 MECH={}       # id(fit) -> the draw's mechanism, for a ratio trim; read() fills it
+def used(fit,j):
+    """the cumulative weight through visit j that the fit itself uses"""
+    return np.asarray(fit.steps[j-1].clever) if fit.steps else np.asarray(fit.hazard_clever)[:,j-1]
 def raw(fit,j):
     """the cumulative weight through visit j before its bound and before a ratio trim"""
     if getattr(fit,"ratio_trim",None) is not None:   # clever and cumulative_unbounded can hold the trimmed mechanism, and which one does differs by estimator
@@ -27,12 +30,13 @@ def raw(fit,j):
     c=np.asarray(fit.steps[j-1].clever) if fit.steps else np.asarray(fit.hazard_clever)[:,j-1]
     a=np.asarray(fit.cumulative)[:,j-1]; b=np.asarray(fit.cumulative_unbounded)[:,j-1]
     return np.where((c!=0)&(b>0),c*a/np.where(b>0,b,1),0.)
-def tilt_signed(q,delta,obs):
-    """what one unit passes on per unit of error at each level (n, L), a fitted tilt: the prediction's own part q_a, less the
-    part that the term for the treatment model takes back, plus the unit's own prediction where it has the level itself"""
+def tilt_signed(q,delta,obs,W,Wb):
+    """(2, n, L): what one unit passes on per unit of error at each level, at a fitted tilt. The term for the treatment model,
+    r(1{A=a}-q_a), always has the weight Wb that the fit uses. The prediction's own part q_a has the raw weight W where the
+    earlier regression passes the error on, and Wb where it passes nothing on. Without a binding bound the two rows are equal."""
     p=q/delta; p=p/p.sum(1,keepdims=True); r=np.asarray(delta)[obs]/(p@np.asarray(delta))
-    s=q*(1-r)[:,None]; s[np.arange(len(q)),obs]+=r
-    return s
+    t=-q*r[:,None]; t[np.arange(len(q)),obs]+=r
+    return np.stack([W[:,None]*q+Wb[:,None]*t,Wb[:,None]*(q+t)])
 def cells_steps(data,plan,fit):
     """[(visit, history group of each unit, level, s)], s without observation weights, 0 off the risk set. s is signed at a fitted tilt."""
     n=data.n; ow=np.asarray(data.weights,float); pos=ow>0; m=plan.masks(data); code=np.zeros(n,int); out=[]
@@ -42,12 +46,12 @@ def cells_steps(data,plan,fit):
             L=len(data.treatment_levels[k-1]); obs=np.nan_to_num(data.node_codes(k)).astype(int); q=np.zeros((n,L)); p=fit.policy[k-1] if fit.policy else None
             if p is not None: q=np.asarray(p,float)
             else: q[np.arange(n),np.nan_to_num(plan.arm(k)).astype(int)]=1
-        W=np.ones(n) if k==1 else raw(fit,k-1)
+        W=np.ones(n) if k==1 else raw(fit,k-1); Wb=np.ones(n) if k==1 else used(fit,k-1)
         r=m.at_risk(k)&pos; f=m.following(k)&pos
         F=np.bincount((code*L+obs)[f],minlength=(code.max()+1)*L).reshape(-1,L)
-        e=F[code]==0; s=tilt_signed(q,plan.tilt_factors(k),obs) if plan.is_tilt_node(k) and k not in KNOWN else q
+        e=F[code]==0; s=tilt_signed(q,plan.tilt_factors(k),obs,W,Wb) if plan.is_tilt_node(k) and k not in KNOWN else W[:,None]*q
         for a in range(L):
-            if (e[:,a]&r).any(): out.append((k,code,a,np.where(r&e[:,a],W*s[:,a],0.)))
+            if (e[:,a]&r).any(): out.append((k,code,a,np.where(r&e[:,a],s[...,a],0.)))
         _,code=np.unique(code*L+obs,return_inverse=True)
     return out
 def shift(cells,ow,loading=None,by_visit=None):
@@ -55,12 +59,12 @@ def shift(cells,ow,loading=None,by_visit=None):
     n=len(ow); ow=ow/ow.mean(); l=np.ones(n) if loading is None else loading; t=0.; v={}
     for k,code,a,s in cells:
         for side in (l>0,l<0):
-            c=np.abs(np.bincount(code[side],weights=(ow*l*s)[side],minlength=1))/n; c=c[c>1e-12].sum(); t+=c; v[k]=v.get(k,0.)+c
+            c=np.max([np.abs(np.bincount(code[side],weights=(ow*l*x)[side],minlength=1)) for x in np.atleast_2d(s)],0)/n; c=c[c>1e-12].sum(); t+=c; v[k]=v.get(k,0.)+c
     return v if by_visit else t
 def by_steps(data,plan,fit):
     """array form: each unit's mass where no term is signed; with a fitted tilt, a constant column whose mean is the U of shift()."""
     c=cells_steps(data,plan,fit); ow=np.asarray(data.weights,float); w=ow/ow.mean(); out=np.zeros((data.n,fit.horizon))
-    if all((s>=0).all() for *_,s in c):
+    if all(s.ndim==1 for *_,s in c):
         for k,_,_,s in c: out[:,k-1]+=w*s
     else:
         for k,v in shift(c,ow,by_visit=True).items(): out[:,k-1]=v
