@@ -1,7 +1,20 @@
-# X368: the learner table fails when one visit is a dose
+# X368 Four refuter calibration studies cannot run on current main
 
-Opened on 2026-12-28 from the [review of X362](../X362/independent-review.md).
+Opened on 2026-12-28 from [X355](../X355/studies.md)'s replay of the registered studies. This page is the short plan.
 
-**What is wrong.** `result.diagnostics.learners()` stops with `ValueError: zero-size array` on an `LTMLE` fit with a categorical modified policy at visit 1 and a plain `Shift` at visit 2. The place is `_weight_longitudinal.py:1590`, where a dose visit has no level probabilities. The estimate is not affected.
+## Finding
 
-**The work.** Confirm it on main. Skip or report the dose visit as the table does elsewhere, and test both orders of the two visits, for `LTMLE` and `SDR`. Check the neighbouring diagnostics for the same gap.
+`_replicate` in `tests/studies/refuter_calibration_longitudinal_properties.py` and `tests/studies/refuter_calibration_band_properties.py` calls `json.dumps(result.configuration, sort_keys=True)`. Commit `e4d742a3` (X341) added `uncounted_models`, a `frozenset`, to the fit configuration (`src/cleverly/validation/_interpretation.py`). Each trial now raises `TypeError: Object of type frozenset is not JSON serializable`. All nine longitudinal and band placebo cells tried did.
+
+`refuter_calibration_point_properties.py` and `refuter_sampled_properties.py` have the same call. By reading only, they fail too.
+
+Rank S4: only a future rerun is affected. The committed results stand.
+
+## Fix
+
+Write the configuration in one place that these studies share, with a set as a sorted list. The committed rows hold the old text, so the reader that checks for one configuration per cell must not compare old and new text of different runs.
+
+## Acceptance
+
+1. One trial of one cell of each of the four studies runs in the fast tier, or in the study smoke test if the repository has one. The mutation that puts back plain `json.dumps` fails.
+2. No committed artifact changes.

@@ -20,4 +20,4 @@
 
 On `ab5b4c29` with the new tests alone, 3 of the 4 cases of `test_categorical_fold_level_support` fail, as the review says. With the patch, all 80 tests of `test_fitted_policy.py` pass, and ruff and mypy are clean. A wider run of the longitudinal and policy tests hit my time limit without a verdict, so the wider evidence is the review's 784 tests and CI.
 
-The two older defects in the review have their own rows, [X368](../X368/scope.md) and [X369](../X369/scope.md).
+The two older defects in the review have their own rows, X369 (jackknife) and X370 (learner table).
