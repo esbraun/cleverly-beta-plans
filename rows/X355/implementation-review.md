@@ -118,3 +118,11 @@ By a session that did not write it. No blocker, no major. The blockers, the zero
 | one fitted probability of zero withholds, however small the possible move (.007 SE in one case) | minor | no change: the raw weight is not known there, and the bounded one is no upper limit. The docs say so |
 | no test holds the guard for a level that a tilt never gives | minor | test added |
 | `result.bootstrap.interval(name)` reads no status, for any withheld status | minor | older than this row; left to the check of the independent review |
+
+## Review of the study drivers, commits `7fa142a1` and `acdc47f2`
+
+By a session that did not write them. The first commit records a withheld interval as a miss instead of stopping. One finding changed the code: draws of a joint band with a withheld member could count as covered. They now count as missed, and limits that are not numbers are accepted only for the subject's rows (`acdc47f2`). Not changed: derived calibration controls compute their own coverage, without effect on a verdict.
+
+## Review of the fold weights, commit `cb0c6f37`
+
+By a session that did not write them. No blocker, no major. On 170 fits without a fold-average target nothing changes, and the share equals the move of the refitted `SDR` in all cases tried. Minor: no test combined observation weights with the fold-average target; added in `f8848395`. Minor: the branch for hazard paths cannot be reached today, because hazard fits refuse fitted policies. The independent repeat and its [check](independent-review-repeat-check.md) came after it.

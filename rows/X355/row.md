@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: independent repeat checked, no blocker or major open; cleverly-tmle PR 1352 at `f0a75a97` waits for CI
+status: done; merged as cleverly-tmle PR 1352, merge commit `e9daf368`
 owner: thread "Build interval rule for unseen histories [X355]"
-next: merge PR 1352 once CI is green
+next: close the row
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: merge PR 1352 once CI is green
 - 2026-12-28: The docs passage and the exact last-visit test of the check are in `43cd9710`. CI then found that the long-horizon study drivers stopped at a withheld interval; they now record a miss (`7fa142a1`, `acdc47f2`).
 - 2026-12-28: X362 merged first, so this row added the test on a fitted policy (T6). It found a fault in the rule: the estimate averages the folds with equal weight, and the share averaged over the units (.109 for a move of .145 with folds of 600, 300 and 300). Fixed in `cb0c6f37`, for the fold-average target only. The number that the rule tests changed, so the row is on hold again for a short independent repeat of this change (plan rev 11, sections 2.2 and 18).
 - 2026-12-28: The [check](independent-review-repeat-check.md) of the [independent repeat](independent-review-repeat.md) of the finished change: 0 blockers, 0 majors, 6 minors, one of them found by the check. The repeat had rated two as major. Its test gap is closed in `f0a75a97` and its text findings in plan sections 2.2 and 18. The weights are right. The hold is deleted and no repeat is due. A fold without weight is older and is [X375](../X375/scope.md).
+- 2026-12-28: merged as cleverly-tmle PR 1352, merge commit `e9daf368`. Left to other rows: [X368](../X368/scope.md), [X371](../X371/scope.md) and [X375](../X375/scope.md), which also adds the test on the population target.
