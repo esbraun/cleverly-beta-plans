@@ -46,10 +46,11 @@ Findings are proposals until verified. The fixes land in cleverly-tmle pull requ
 
 - cleverly-tmle PR 1336, merged 2026-12-28: list and wording checks removed, the `static` tier and the
   `preflight` job.
-- cleverly-tmle PR 1337: the findings of all 20 batches.
-  Four independent reviews: no blocker, one major (fixed), nine minor (fixed or stated in the PR).
-- cleverly-tmle PR 1338: five small library faults that the review showed. Waiting for independent
-  review, because two refusals change.
+- cleverly-tmle PR 1337, merged 2026-12-28: the findings of all 20 batches. Four independent reviews: no
+  blocker, one major (fixed), nine minor (fixed or stated in the PR). A mutation check of the removed
+  tests (about 110 faults, 388 tests read) found 11 gaps, each now tested.
+- cleverly-tmle PR 1338, merged 2026-12-28: five small library faults that the review showed, with an
+  independent review. The free function `simulated_confounding` now refuses a regimen `riesz_tmle` fit.
 
 ## Left open, no owner yet
 

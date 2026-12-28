@@ -5,7 +5,7 @@
 - State: the declared study is registered, the screen of registered studies is read, and most probe parts are read. The probe found one defect, in fits with `node_bounds=`; it is fixed at `d6dc58b6`.
 - Branches: cleverly-tmle `claude/project-thread-mf2t03` at `3c04a6b5`, which holds the study branch `claude/project-thread-31bgud` up to `e699880e`.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: probe part 5 (half of `cumulative-bound-rate`), and a rerun of the `crossfit_overfitting/in_sample_control` pair of `longitudinal-mtp` (about 10 hours, asked for by the study phase).
+- Running jobs: the rest of the probe (shard 5, with `cumulative-bound-rate`), and a [rerun](brief-rerun-mtp.md) of the `crossfit_overfitting/in_sample_control` pair of `longitudinal-mtp` (about 10 hours, asked for by the study phase).
 - Frozen until that rerun is in: no library change that moves an estimate.
 - Open decisions: whether `d6dc58b6` needs a short independent review (asked), and the owner of that control if it comes out red.
 - Next step: read the two jobs, merge the study branch and main, docs review, a merge slot, the PR and full CI.
@@ -60,6 +60,7 @@ One dated entry per step, newest last.
 - The few-events label belongs to an estimate in longitudinal fits without a working model. A risk reads the solves of its own regimen, cause and horizon, a contrast both regimens, an isotonic level its whole curve, and a band everything. Before, a competing risk lost its label through the other cause (canonical-ltmle-competing). Point fits and working models keep one label. No number changes. The first per-cell counts of the screen are void: they marked a cell when any estimator of its key took the label.
 - 2026-12-28: screen shard 4 and probe shard 1 read, probe shards 4 to 7 filed; 31 studies recorded as standing at `60ba3cf3` ([study phase](study-phase.md)).
 - 2026-12-28: probe shards 2 and 6 read, shard 3 nearly; the probe found that the likelihood check of the hazard walks breaks fits with node bounds. The merge waits for the fix ([study phase](study-phase.md)).
+- 2026-12-28: probe shards 3 and 7 read. The node-bound defect is fixed and its 300 draws refitted. `longitudinal-mtp` needs a rerun: its overfitting control failed only through the old clip ([brief](brief-rerun-mtp.md)).
 - 2026-12-28: label per estimate reviewed (weak tests, fixed at `c4a21b71`) and reviewed independently ([evidence](evidence-review/label)): clear. Two tests of that check are taken. An older gap it found is X363.
 - 2026-12-28: the probe found 28 of 300 `survival-node-bounds` fits that did not converge. The likelihood check read the quasi-binomial loss, which climbs steeply near a declared bound, and refused right steps. At a bounded node it now reads the likelihood of the hazards and allows 5% (`_BOUNDED_LOSS_SLACK`); without a bound the 0.1% limit and the loss are as before. All 300 draws converge and equal the library before the change. The same holds for 4,101 simulated samples in 9 other bounded settings.
 - 2026-12-28: review of the first version of that fix: 3 majors, 1 minor, all fixed at `d6dc58b6`. Repeat: 0 blockers, 0 majors, 3 minors, taken at `3c04a6b5`. One stays a stated limit: a bounded group about 400 times the size of a group at a free node can hide a false solution there. That fit reports `converged=False`.
