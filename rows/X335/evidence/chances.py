@@ -1,7 +1,7 @@
 """Chance that each gated cell of the study passes, from the pilots in summary.csv.
 
 The true value is drawn around the pilot's reading with the error of the declared sizing draws, and
-the study's reading around the true value. SE ratio: standard error .707 / sqrt(draws) of its value (.83 in R1),
+the study's reading around the true value. SE ratio: standard error .707 / sqrt(draws) of its value (.872 in R1),
 99% interval inside .93 to 1.07; P1 and P2 may also read conservative (interval wholly above 1, lower
 end at or below 1.07, coverage floor met). Coverage: exact 99% interval, lower end at or above .92,
 and for P1 and P2 upper end at or below .98. Prints one row per cell and the sum of the misses.
@@ -19,8 +19,8 @@ CELLS = {
     "R1": ("rare", 32000, 64000, 2.6), "O1": ("null_v10", 4000, 8000, 2.6), "O2": ("null_v10", 4000, 8000, 2.6),
     "O3": ("null_v10", 4000, 8000, 2.6),
 }
-# R1: three sets of draws together (this pilot, the plan review, the check), and their measured spread
-READ = {"R1": (.933, .952, .83)}
+# R1: three sets of draws together (this pilot, the plan review, the check), and their measured spread over the ratio (.83 / .952)
+READ = {"R1": (.933, .952, .872)}
 Z, DRAWS = 2.5758, 400_000
 rng = np.random.default_rng(335)
 table = pd.read_csv(Path(__file__).with_name("summary.csv")).set_index("cell")
