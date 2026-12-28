@@ -102,13 +102,19 @@ All 4 shards are read (236 studies), all with the tool at `df7b4bcf` or later, w
 - Shard 7 (`claude/project-thread-dugk8x-ckpt` at `5cc515c5`): 12 of its 13 studies stand, and **`longitudinal-mtp` needs a rerun** ([brief](brief-rerun-mtp.md)).
   - Its control `crossfit_overfitting/in_sample_control` must understate the standard error (ratio below .75) and cover at least .15 less than the cross-fitted fit. On 300 draws the ratio goes from .66 to
     1.18 and coverage from .65 to .96. The cross-fitted fit does not move.
-  - Why: the learner reproduces every outcome in sample. The old fixed clip at .005 turned that perfect fit into false residuals, and targeting then moved the estimate by about 1.7 standard errors. The
+  - Why: the learner reproduces every outcome in sample. The old fixed clip at .0005 turned that perfect fit into false residuals, and targeting then moved the estimate by about 1.7 standard errors. The
     resolved floor does not clip it, so the estimate is the plug-in. The control failed because of the clip and not because of overfitting.
   - The rerun will most likely publish the control red. No support row cites the pair: the `G10` rows cite `interval_calibration`. A control that shows overfitting under the new floor needs a new design.
 - Shards 4 and 5 (`claude/project-thread-o2q9ek-ckpt` at `f6acb7e0`, `claude/project-thread-13sia1-ckpt` at `811c2a58`): `cumulative-bound-rate` stands. No estimate moves by more than .0012 standard
   errors. One fit of a draw writes every cell of this study, so both shards fitted the same draws, and their results are equal to the last digit. Split such a study by draw and not by cell.
 - **All seven shards are read.** 92 studies move in the screen. 89 have their X337 row in `recorded-before.md` at `173c6ca0` of the study branch. `ctmle-derivative` was rerun, `few-cluster-point-estimands` waits
-  in `reruns-pending.md`, and `longitudinal-mtp` is being rerun.
+  in `reruns-pending.md`, and `longitudinal-mtp` was rerun.
+- **The rerun of `longitudinal-mtp` is registered** at `70b16911` of the study branch (runner commit `922092f2`, about 5.5 hours, no failed fit). One verdict changes, as projected.
+  - `crossfit_overfitting/in_sample_control` is red: SE ratio 1.199 (99% 1.177 to 1.221, ceiling .75), coverage .9604, paired coverage gain .009 to .020 (floor .15).
+  - The cross-fitted cell is unchanged (SE ratio 1.162) and passes its own rule. It is red through the joint clause of its family.
+  - Every other cell keeps its verdict. Truth is 44 of 44 and paired 22 of 22.
+  - Owner: the roadmap row `X337-overfitting-control`, which closes with a new in-sample control. Margins unchanged. No support row cites the pair.
+  - A cell that turns red also needs an entry in `tests/studies/evidence/support_dispositions.py`, which the ledger tests do not say.
 
 ## The few-events label
 
