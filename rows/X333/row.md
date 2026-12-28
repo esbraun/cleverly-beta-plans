@@ -1,9 +1,9 @@
 ---
-priority: S3
+priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: plan rev 6 reviewed and ready to build; the owner has not chosen the direction; no code yet; branch `claude/project-thread-xxz89r`
-owner: thread "Replace singular matrix error for rare features"
-next: implementation ([progress.md](progress.md)), starting with R2, R3, R5 and R6, which hold in every option
+status: claimed: implementation of R2, R3, R5 and R6; the owner has not chosen the direction for R1 and R4; branch `claude/project-thread-mb414w`
+owner: thread "Build rare-feature fix for working models"
+next: build R2, R3, R5 and R6 ([progress.md](progress.md)), then R1 and R4 as separate commits that wait for the owner's choice
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: implementation ([progress.md](progress.md)), starting with R2, R3, R5 and 
 - 2026-12-28: plan rev 5 answers the check. Eric was asked again for the direction and has not answered.
 - 2026-12-28: [repeat](independent-plan-review-repeat.md) on rev 5 and its [check](independent-plan-review-repeat-check.md): 0 blockers, 2 majors, 3 minors, all found by the repeat. Both majors are in R5: resamples that lost the feature are not counted, and a derived estimate shows the withheld interval.
 - 2026-12-28: plan rev 6 writes in the five points of [the check of the repeat](independent-plan-review-repeat-check.md). The plan phase is done.
+- 2026-12-28: claimed for implementation. Rank raised from S3 to S2 by the audit's own scale: default-scheme fits report a wrong number (one `DRTMLE` fit gave 33.89 or -0.18 by the coding of the feature alone), and the label reads `experimental`, not `supported`. X351 has the same rank for the same reason. The S3 of the triage rested on "never a wrong number", which the plan reviews disproved.
