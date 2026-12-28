@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: plan rev 10 is ready for implementation; its challenge and the repeat are closed
-owner: thread "Fix intervals of near-equal contrasts [X334]"
-next: code and tests, in the order of section 8 of the plan
+status: implementation started on branch `codex/x334` from cleverly-tmle `ad1a0f39`; plan rev 10 is final
+owner: local builds
+next: code, tests and the study's declaration (section 8 of the plan, steps 2 and 3), then the review of the finished change; no study runs yet
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: code and tests, in the order of section 8 of the plan
 - 2026-12-28: plan rev 9 answers the check. A patient in two groups is credited only with what the curve holds, and the nodes add as standard errors: over 9,996 new laws with two stochastic policies one is under .93 (.929), and the new cell covers 1.000 against .682 without the repair. Policies that no row tells apart read `experimental`. 97 registered groups are listed for refits. The hold stays until the repeat is clean.
 - 2026-12-28: the [repeat](independent-plan-review-repeat.md) of the challenge, on rev 9, gave 1 blocker and 3 majors. Its [check](independent-plan-review-repeat-check.md) confirmed no blocker, 2 majors and 2 minors, all found by the repeat. Majors: ordering by the treatment chance before its bound can remove an added variance that the old order gave (coverage .942 to .755 at one law, repaired by reading both orders), and the first 200 replicates cannot settle a registered verdict. Hold cleared.
 - 2026-12-28: plan rev 10 takes both repairs of that check unchanged: the node weights are ordered by the bounded chance and by the chance before the bound, and the refits read every registered replicate that can turn. The plan phase is complete.
+- 2026-12-28: claimed for the build. The gates that read an SE or a length, and the groups with a low r, are listed before any library code (plan section 5).
