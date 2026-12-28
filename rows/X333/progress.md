@@ -75,3 +75,4 @@ One dated entry per step, newest last.
 - 2026-12-28: R1 and R4 built on `56342e9b77fa`, saved as [part2.patch](part2.patch).
 - 2026-12-28: [implementation review of the second part](implementation-review-part2.md): 1 blocker, 1 major, 4 minors. Blocker, major and three minors fixed; the fourth minor is on main and outside the row. The repeat is due.
 - 2026-12-28: cleverly-tmle 1340 merged; main merged into PR 1344 at `b1423a92`, CI running.
+- 2026-12-28: [repeat](implementation-review-part2-r2.md) of the second part: blocker closed, 1 major (badly scaled folds), fixed and checked. The implementation review of the second part is done; its independent review waits for PR 1344 to merge, because the branch holds that PR.

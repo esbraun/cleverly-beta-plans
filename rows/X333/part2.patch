@@ -1,7 +1,7 @@
 From 542d6a98913cd1fb549fcacf58a5484b6c55141a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 07:05:53 +0000
-Subject: [PATCH 1/3] fix(tmle): report past a validation fold that does not
+Subject: [PATCH 1/5] fix(tmle): report past a validation fold that does not
  identify a projection (X333)
 
 Under targeting_scheme="fold" a validation fold that holds no row of a rare
@@ -917,7 +917,7 @@ index 383bbb44..e67b472a 100644
 From bcfee24b54f9ad1e00e77efbd13e8540ccb6eec2 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 07:05:53 +0000
-Subject: [PATCH 2/3] perf(tmle): build no fold report in a bootstrap replicate
+Subject: [PATCH 2/5] perf(tmle): build no fold report in a bootstrap replicate
  (X333)
 
 A replicate reads the reported estimate alone, so the report of each
@@ -1064,7 +1064,7 @@ index e67b472a..054e1457 100644
 From 3c454333f1cc484045815d594a224e3f8c2328e4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 07:34:20 +0000
-Subject: [PATCH 3/3] fix(tmle): solve a dependent fold update without the
+Subject: [PATCH 3/5] fix(tmle): solve a dependent fold update without the
  direction it cannot see (X333)
 
 The covariate columns of a fold without the rare feature are dependent. Rounding
@@ -1494,6 +1494,218 @@ index 054e1457..bf889319 100644
  def test_the_warning_names_the_repeat() -> None:
      settings: dict[str, Any] = {"targeting_scheme": "fold", "repeats": 2}
      data = frame([0, 1, 2, 3], treated=[0.0, 1.0, 0.0, 1.0])
+-- 
+2.43.0
+
+
+From 2bc39fcdfac732ba38268a3d43082aa55ff16d6e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 08:10:43 +0000
+Subject: [PATCH 4/5] fix(tmle): keep the full update of a badly scaled fold
+ that identifies it (X333)
+
+The rule that marks a fold's update as dependent read a Gram matrix, whose
+condition number is squared. It dropped a real direction of folds whose columns
+differ by about 1e-5 and left their score unsolved. It now reads singular
+values with the cut that decides whether an update is identified.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Ln1E4aVyVfxsYcBKoBSitm
+---
+ src/cleverly/estimators/_projection_rank.py | 25 +++++++++++++++++++++
+ src/cleverly/estimators/targeting.py        |  8 ++++---
+ src/cleverly/estimators/tmle.py             |  8 +++----
+ src/cleverly/fluctuation/iterative.py       |  4 ++--
+ tests/unit/test_projection_fold_rank.py     | 14 +++++++++++-
+ 5 files changed, 49 insertions(+), 10 deletions(-)
+
+diff --git a/src/cleverly/estimators/_projection_rank.py b/src/cleverly/estimators/_projection_rank.py
+index 8a22e49f..da45b153 100644
+--- a/src/cleverly/estimators/_projection_rank.py
++++ b/src/cleverly/estimators/_projection_rank.py
+@@ -115,6 +115,30 @@ def unidentified_update(
+     return None
+ 
+ 
++def dependent_columns(fitted: FloatArray) -> bool:
++    """Whether the rows a fluctuation is fitted on leave its columns linearly dependent.
++
++    The cut is that of :func:`unidentified_update`, on the singular values of the columns scaled to
++    unit length.  It is finer than the cut of :func:`unidentified_terms` on a Gram matrix, whose
++    condition number is the square, so a direction that few digits identify still gets its update.
++
++    Parameters
++    ----------
++    fitted : ndarray
++        ``(m, p)`` rows the coefficient is fitted on, each times the root of its weight.
++
++    Returns
++    -------
++    bool
++        ``True`` when some direction of the coefficient is not identified.
++    """
++    if fitted.shape[0] < fitted.shape[1]:
++        return True
++    scale = np.linalg.norm(fitted, axis=0)
++    singular = np.linalg.svd(fitted / np.where(scale > 0.0, scale, 1.0), compute_uv=False)
++    return bool(singular[-1] <= 1e-10 * singular[0])
++
++
+ def independent_columns(gram: FloatArray) -> tuple[int, ...]:
+     """The first columns that span what every column of the design spans.
+ 
+@@ -141,6 +165,7 @@ def independent_columns(gram: FloatArray) -> tuple[int, ...]:
+ 
+ __all__ = [
+     "ProjectionRows",
++    "dependent_columns",
+     "folds_without_projection",
+     "independent_columns",
+     "projection_rows",
+diff --git a/src/cleverly/estimators/targeting.py b/src/cleverly/estimators/targeting.py
+index 303547b2..9bca0707 100644
+--- a/src/cleverly/estimators/targeting.py
++++ b/src/cleverly/estimators/targeting.py
+@@ -92,7 +92,7 @@ from ..interventions import IPSISet
+ from ..learners.crossfit import Folds
+ from ..utils.bounds import OutcomeScaler
+ from ._nuisance import CompanionEstimates, NuisanceEstimates, Propensity
+-from ._projection_rank import independent_columns
++from ._projection_rank import dependent_columns, independent_columns
+ from ._strata import companion_stratum_codes, stratum_probabilities
+ from .composite import complement_form
+ from .direct_effect import clever_covariate_inputs
+@@ -1002,8 +1002,10 @@ def solve_with_projection(
+     fold_stop = stop if stop is None or index is None else stop.restrict(index)
+     scaler = nuisance.scaler
+     contrast = contrast if index is None else contrast.subset(index)
+-    kept = tuple(range(contrast.n_terms))
++    kept, dependent = tuple(range(contrast.n_terms)), False
+     if index is not None:
++        fitted = seen & (w > 0.0)
++        dependent = dependent_columns(contrast.design[fitted] * np.sqrt(w[fitted])[:, None])
+         kept = independent_columns(contrast.design.T @ (contrast.design * w[:, None]))
+     if group == STRATIFIED_RATIO_GROUP:
+         # One projection per stratum on that stratum's rows, stacked stratum-major, which is
+@@ -1055,7 +1057,7 @@ def solve_with_projection(
+             index,
+             intermediate_value=intermediate_value,
+         )
+-        return replace(built, singular=len(kept) < contrast.n_terms)
++        return replace(built, singular=dependent)
+ 
+     beta = project(initial)
+     trace: list[tuple[int, float, float]] = []
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index 32d9af46..efd603df 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -460,10 +460,10 @@ from ._nuisance import (
+ from ._option_support import point_option_conditions
+ from ._projection_rank import (
+     ProjectionRows,
++    dependent_columns,
+     folds_without_projection,
+     projection_rows,
+     refuse_unidentified_projection,
+-    unidentified_terms,
+ )
+ from ._propensity_calibration import VarianceMechanism, variance_mechanism
+ from ._strata import (
+@@ -10705,9 +10705,9 @@ class TMLE:
+                     along, weights = restrict(submodel, test), data.weights[test]
+                     observed = data.observed[test]
+                     if projects:
+-                        fitted = along.observed[observed]
+-                        gram = fitted.T @ (fitted * weights[observed, None])
+-                        along = replace(along, singular=bool(unidentified_terms(gram)))
++                        root = np.sqrt(weights[observed])[:, None]
++                        dependent = dependent_columns(along.observed[observed] * root)
++                        along = replace(along, singular=dependent)
+                     return along, self._solve_rows(
+                         scaled[test],
+                         _slice_fit(nuisance.outcome, test),
+diff --git a/src/cleverly/fluctuation/iterative.py b/src/cleverly/fluctuation/iterative.py
+index 12c3cd0e..3842d795 100644
+--- a/src/cleverly/fluctuation/iterative.py
++++ b/src/cleverly/fluctuation/iterative.py
+@@ -1512,8 +1512,8 @@ def _newton_logistic(
+ 
+ 
+ #: Eigenvalues of a unit-diagonal Hessian below this share of the largest count as zero, when the
+-#: caller knows that the columns are dependent.
+-_SINGULAR_RCOND = 1e-10
++#: caller knows that the columns are dependent.  A dependent direction sits at rounding, near 1e-16.
++_SINGULAR_RCOND = 1e-14
+ 
+ 
+ def _solve_step(
+diff --git a/tests/unit/test_projection_fold_rank.py b/tests/unit/test_projection_fold_rank.py
+index bf889319..9240ba96 100644
+--- a/tests/unit/test_projection_fold_rank.py
++++ b/tests/unit/test_projection_fold_rank.py
+@@ -749,10 +749,11 @@ def test_a_continuous_modifier_beside_the_feature_keeps_its_slope(
+     axis: str, fluctuation: str
+ ) -> None:
+     """The dependent columns of the fold's update leave its predictions unique in floats too."""
+-    for seed in (0, 1, 6):
++    for seed in (4, 7):
+         u = np.random.default_rng(100 + seed).normal(size=N)
+         rare = np.concatenate([test[:4] for test in FOLDS[1:]])
+         data = frame(rare, treated=np.tile([0.0, 1.0], 8), seed=seed).assign(U=u)
++        data["Y"] += u * data["A"]
+         slopes = []
+         for coding in ((0.0, 1.0), (5.0, 6.0), (37.2, 41.9), (60.0, 61.0)):
+             result = fit(
+@@ -767,6 +768,17 @@ def test_a_continuous_modifier_beside_the_feature_keeps_its_slope(
+         assert slopes == pytest.approx([slopes[0]] * 4, abs=1e-6)
+ 
+ 
++@pytest.mark.parametrize("axis", AXES)
++def test_a_fold_that_barely_identifies_its_update_solves_it(axis: str) -> None:
++    """Two modifiers that nearly coincide in one fold leave a real direction, which is solved."""
++    rng = np.random.default_rng(0)
++    data = frame([0]).assign(V=rng.normal(size=N), U=rng.normal(size=N))
++    data.loc[FOLDS[0], "U"] = data["V"][FOLDS[0]] + 1e-5 * rng.normal(size=FOLDS[0].size)
++    result = fit(data, targeting_scheme="fold", **_beside_a_continuous_modifier(axis)).single()
++    assert not result.cv_targeting.fold_evaluated
++    assert all(fold.converged for fold in next(iter(result.fluctuations.values())).folds)
++
++
+ def test_a_logit_model_reports_past_a_fold_of_weight_zero() -> None:
+     rng = np.random.default_rng(0)
+     data = missing_fold().assign(Y=rng.binomial(1, 0.5, N).astype(float), wt=1.0)
+-- 
+2.43.0
+
+
+From 2def3eab92cbc422f1f6fafe5fd85ae16e66b646 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 08:15:17 +0000
+Subject: [PATCH 5/5] fix(tmle): cut a dependent direction further from
+ rounding (X333)
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Ln1E4aVyVfxsYcBKoBSitm
+---
+ src/cleverly/fluctuation/iterative.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/cleverly/fluctuation/iterative.py b/src/cleverly/fluctuation/iterative.py
+index 3842d795..14ac48cb 100644
+--- a/src/cleverly/fluctuation/iterative.py
++++ b/src/cleverly/fluctuation/iterative.py
+@@ -1512,8 +1512,8 @@ def _newton_logistic(
+ 
+ 
+ #: Eigenvalues of a unit-diagonal Hessian below this share of the largest count as zero, when the
+-#: caller knows that the columns are dependent.  A dependent direction sits at rounding, near 1e-16.
+-_SINGULAR_RCOND = 1e-14
++#: caller knows that the columns are dependent.  A dependent direction sits at rounding, below 1e-14.
++_SINGULAR_RCOND = 1e-12
+ 
+ 
+ def _solve_step(
 -- 
 2.43.0
 

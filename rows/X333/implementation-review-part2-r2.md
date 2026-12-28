@@ -63,3 +63,20 @@ own row and n2 as it is are both acceptable.
 
 Gates: `test_projection_fold_rank.py` and `test_sweep_coverage.py` 102 passed; `docs_impact` PASS; ruff check and format pass. Not run here:
 mypy, `nox -s docs`, the static tier.
+
+## Check of the M1 fix
+
+**Merge.** 0 blockers, 0 majors, 1 minor (optional). Read `git diff 3c454333..2bc39fcd` alone.
+
+- **M1 closed.** Every case of the M1 table (two modifiers 1e-5 or 3e-6 apart, 12 seeds; one modifier of small spread at four shifts; four axes)
+  converges without a warning, and all estimates and variances have the same bits as at `bcfee24b`.
+- **B1 still closed.** Six codings, four axes: at most 2.5e-10 standard errors (7 seeds, constant propensity) and 1.8e-10 (4 seeds, varying with
+  `W`). No fold is unconverged.
+- **m1 closed.** With the truncated solve off, 7 of the 8 cells of the coding test fail, `logistic-difference` among them (`linear-difference` passes).
+  With every column kept in the log-ratio projection, both log-ratio cells fail. With the old cuts restored, all 4 cells of the new test fail.
+- **Minor, optional.** The cut of 1e-14 leaves little room above rounding. In Hessians I built with dependent columns (up to 2,000,000 rows) the zero
+  eigenvalue was mostly below 3.3e-15 of the largest, and 7.3e-15 once, at 100,000 rows; none passed the cut. `_SINGULAR_RCOND = 1e-12` is safer, and
+  costs little: the flag is set only when a direction is below 1e-20 on this scale. I did not run the tests with it.
+- `test_projection_fold_rank.py`: 96 passed; `ruff check` passes. Not run: mypy, docs, the static tier.
+
+The optional minor is adopted at `2def3eab92cb`: the cut is 1e-12, and the module tests and the scan of the coding pass (at most 3e-10 standard errors).
