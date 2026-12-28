@@ -107,11 +107,11 @@ The plot answers are right: no plot compares with `"log"` or `"skew_t"`. Docs: a
 2. **Static arms too?** No. Exact coverage is .9347 or more there and the rule costs length. A row for sparse strata should read both scales, as the plan says.
 3. **`supported` after the study?** Not in this row. I agree. Finding 1 shows that one such ratio is `supported` already, under the name `paf`.
 
-## Remediation (plan rev 2)
+## Remediation (plan revs 2 and 3)
 
 | finding | answer | section | reason |
 | --- | --- | --- | --- |
-| 1 `paf` | adopted | 1, 2, 2a.1 to 2a.4, 3 item 3, T12, 5 | The skew-widened t with the added variance, on its own identity scale. The log scale covers the same within .01 at six laws, so the documented scale stays. `par` is handed to X334 |
+| 1 `paf` | adopted, with `par` since rev 3 | 1, 2, 2a.1 to 2a.4, 3 item 3, T12, 5 | The skew-widened t with the added variance, on its own identity scale. The log scale covers the same within .01 at six laws, so the documented scale stays. X334 handed `par` back to this row, with the indirect mediation effect as a difference |
 | 2 sign of the statistic | adopted | 3 item 4, T7 | `_inverted_test` and `_policy_grid` read `inference_value` |
 | 3 transforms | adopted | 2a.2, 3 item 3, T8 | An untransformed contrast keeps the shared mark and the added part in a private field |
 | 4 several nodes | adopted | 2, 2a.3, 3 item 1, T9, 5 | One group of shared rows over the whole follow-up, read by full weight. Two new cells part at node 1 with means over 3 times apart. Swapping the early slopes covers .871 in the pilot. `regimens` stays as the check of the last node, without a control |
@@ -121,3 +121,5 @@ The plot answers are right: no plot compares with `"log"` or `"skew_t"`. Docs: a
 | 8 readers | adopted | 3 item 4, 4 | Listed |
 | 9 evidence | adopted | 4 | `static_arms.txt` is committed. T1 is named as the test of the odds slopes |
 | 10 regimens | adopted | 1, 2a.2 | "static regimens that differ at some node" |
+
+Rev 3 also carries the third set of cuts of X334's plan rev 7, by the predicted outcome, and repeats every number with it.

@@ -29,7 +29,7 @@ def one(a):
         S2=S*rng.binomial(1,2/3,n);A=np.where(S==0,A,rng.binomial(1,np.where(S2==1,.05,.5)));q=np.where(S==0,.2,np.where(S2==0,.3,np.where(A==1,.1,.2)))
     else: S2=0*S
     X=rng.uniform(size=n);Y=rng.binomial(1,q);f=pd.DataFrame(dict(Y=Y,A=A,S=S,S2=S2,X=X));kw=dict(treatment_learner=LR(),cross_fit=False,simultaneous=False,estimands=None,random_state=0);base=np.zeros(n);earlier=1.
-    kind="or" if c.endswith("_or") else "rr";mean=lambda p,s:p*(qs if s else qo)[1]+(1-p)*(qs if s else qo)[0];pop=lambda po,ps:(1-pw)*mean(po,0)+pw*mean(ps,1)
+    pred=None;kind="or" if c.endswith("_or") else "rr";mean=lambda p,s:p*(qs if s else qo)[1]+(1-p)*(qs if s else qo)[0];pop=lambda po,ps:(1-pw)*mean(po,0)+pw*mean(ps,1)
     gh=pd.Series(A).groupby(S+S2).transform("mean").to_numpy(float)
     if c=="tilt":
         f["g1"]=.5;f["g0"]=.5;r=TMLE(outcome_learner=LR(),**kw,incremental=[Incremental(1.),Incremental(2.)]).fit(f,outcome="Y",treatment="A",covariates=["X"],treatment_probabilities={0:"g0",1:"g1"}).single();d=(np.full(n,2/3),np.full(n,.5));nm=("ey_ipsi[odds x2]","ey_ipsi[natural course]");t=(pop(2/3,2/3),pop(.5,.5));gh=np.full(n,.5)
@@ -46,6 +46,8 @@ def one(a):
     else:
         r=TMLE(outcome_learner=IX(),**kw,interventions=[Static(1),Rule(rule,name="rule",rule_kind="known")]).fit(f,outcome="Y",treatment="A",covariates=["S","S2"] if c=="two_parts" else ["S"]).single();d=(1.-S,np.ones(n));nm=("ey_regime[rule]","ey_regime[always 1]");t=(pop(1,0),pop(1,1)) if c!="two_parts" else (.97*.2+.01*.3+.02*.2,.97*.2+.01*.3+.02*.1)
     e1,e0=(r.estimates[k] for k in nm)
+    # the initial outcome prediction of every row at each level, from the same learner and columns as the fit
+    cols={"tilt":["X"],"two_ways":["X"],"two_parts":["S","S2"],"regimens":["W","A1","S"]}.get(c,["S"]);tn="A2" if c=="regimens" else "A";mod=(LR() if c in("tilt","two_ways") else IX()).fit(f[[tn]+cols].to_numpy(float),Y);pred=[mod.predict_proba(np.column_stack([np.full(n,float(a)),f[cols].to_numpy(float)]))[:,1] for a in(0,1)]
     s=(lambda p:p*(1-p)) if kind=="or" else (lambda p:p);link=(lambda p:np.log(p/(1-p))) if kind=="or" else np.log
     e=r.ratio(*nm,kind=kind);lab=e.support.label+("" if e.supplies_inference else " withheld")
     p1,p0=e1.psi,e0.psi;I=np.asarray(e1.influence_curve)/s(p1)-np.asarray(e0.influence_curve)/s(p0);est=link(p1)-link(p0);tr=link(t[0])-link(t[1]);v=I.var()/n
@@ -61,7 +63,7 @@ def one(a):
             if sg and not y.size: state="empty"
             elif sg and y.min()==y.max() and state!="empty": state="constant"
             GA=np.broadcast_to(ga,n);took=u&(A==a);res=np.where(took,Y-pd.Series(np.where(took,Y,np.nan)).groupby(S+S2).transform("mean").to_numpy(float),0.)
-            add=n**2*group(np.where(u,abs(H1/s(p1)-H0/s(p0))*GA,0.),GA,np.where(took,Y.astype(float),np.nan),res,n);hd+=add;ho+=add*(sg!=0)
+            add=n**2*group(np.where(u,abs(H1/s(p1)-H0/s(p0))*GA,0.),GA,np.where(took,Y.astype(float),np.nan),res,n,Q=pred[a]);hd+=add;ho+=add*(sg!=0)
     y=replace(x,variance=v+hd/n**2);M=lambda lo,hi:(float(lo>tr),float(hi<tr));sd=np.sqrt(v)
     now=np.log(e.plugin_interval)
     back=lambda z:tuple(2*est-np.array(z._interval_limits(.05,0.))[::-1]);w=replace(x,variance=v+ho/n**2);corr=(v1+v0-vd)/2/np.sqrt(v1*v0)

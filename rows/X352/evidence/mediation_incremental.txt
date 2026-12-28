@@ -1,0 +1,18 @@
+risk .01, mediator .30 to .50 | de_ipsi[odds x2] supported identity 500 | today 0.904 (0.002, 0.094) | skew-widened t 0.918 (0.000, 0.082) | bias 0.00002
+risk .01, mediator .30 to .50 | ie_ipsi[odds x2] supported identity 500 | today 0.952 (0.010, 0.038) | skew-widened t 0.974 (0.004, 0.022) | bias 0.00002
+risk .01, mediator .30 to .50 | te_ipsi[odds x2] supported identity 500 | today 0.950 (0.004, 0.046) | skew-widened t 0.966 (0.004, 0.030) | bias 0.00004
+risk .02, mediator .30 to .50 | de_ipsi[odds x2] supported identity 500 | today 0.924 (0.006, 0.070) | skew-widened t 0.940 (0.002, 0.058) | bias -0.00002
+risk .02, mediator .30 to .50 | ie_ipsi[odds x2] supported identity 500 | today 0.942 (0.022, 0.036) | skew-widened t 0.954 (0.022, 0.024) | bias -0.00000
+risk .02, mediator .30 to .50 | te_ipsi[odds x2] supported identity 500 | today 0.944 (0.008, 0.048) | skew-widened t 0.964 (0.008, 0.028) | bias -0.00002
+risk .02, mediator .10 to .20 | de_ipsi[odds x2] supported identity 500 | today 0.948 (0.020, 0.032) | skew-widened t 0.948 (0.020, 0.032) | bias -0.00003
+risk .02, mediator .10 to .20 | ie_ipsi[odds x2] supported identity 500 | today 0.948 (0.024, 0.028) | skew-widened t 0.956 (0.020, 0.024) | bias 0.00007
+risk .02, mediator .10 to .20 | te_ipsi[odds x2] supported identity 500 | today 0.964 (0.016, 0.020) | skew-widened t 0.966 (0.016, 0.018) | bias 0.00004
+risk .05, mediator .02 to .06 | de_ipsi[odds x2] supported identity 500 | today 0.964 (0.012, 0.024) | skew-widened t 0.970 (0.008, 0.022) | bias 0.00001
+risk .05, mediator .02 to .06 | ie_ipsi[odds x2] supported identity 500 | today 0.932 (0.052, 0.016) | skew-widened t 0.952 (0.040, 0.008) | bias 0.00007
+risk .05, mediator .02 to .06 | te_ipsi[odds x2] supported identity 500 | today 0.956 (0.026, 0.018) | skew-widened t 0.956 (0.026, 0.018) | bias 0.00007
+risk .30, mediator .30 to .50 | de_ipsi[odds x2] supported identity 500 | today 0.948 (0.024, 0.028) | skew-widened t 0.950 (0.024, 0.026) | bias -0.00035
+risk .30, mediator .30 to .50 | ie_ipsi[odds x2] supported identity 500 | today 0.948 (0.022, 0.030) | skew-widened t 0.948 (0.022, 0.030) | bias 0.00010
+risk .30, mediator .30 to .50 | te_ipsi[odds x2] supported identity 500 | today 0.960 (0.024, 0.016) | skew-widened t 0.962 (0.022, 0.016) | bias -0.00025
+risk .01, 4,000 rows | de_ipsi[odds x2] supported identity 500 | today 0.944 (0.016, 0.040) | skew-widened t 0.962 (0.010, 0.028) | bias -0.00002
+risk .01, 4,000 rows | ie_ipsi[odds x2] supported identity 500 | today 0.962 (0.022, 0.016) | skew-widened t 0.964 (0.020, 0.016) | bias 0.00000
+risk .01, 4,000 rows | te_ipsi[odds x2] supported identity 500 | today 0.954 (0.026, 0.020) | skew-widened t 0.960 (0.022, 0.018) | bias -0.00002

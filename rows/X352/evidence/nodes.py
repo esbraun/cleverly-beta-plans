@@ -34,13 +34,16 @@ def one(a):
     G1=pd.Series(A1).groupby(S).transform("mean").to_numpy();risky=Y1==0;G2=np.where(risky,A2[risky].mean(),1.);fol=(Y1==1)|(A2==1);H=np.where(A1==1,1/G1,1/(1-G1))/np.where(risky,G2,1.)*fol
     # the part of the curve from node 1 on, at the saturated fit: H (Y - Q2) + (Q2 - Q1) / g1
     k=S*2+A1;at2=risky&(A2==1);Q2=np.where(risky,pd.Series(np.where(at2,Y2,np.nan)).groupby(k).transform("mean").fillna(0).to_numpy(),1.);m1=pd.Series(Y1).groupby(k).transform("mean").to_numpy();q2=pd.Series(np.where(at2,Y2,np.nan)).groupby(k).transform("mean").fillna(0).to_numpy();Q1=m1+(1-m1)*q2;res=H*np.where(risky,Y2-q2,0.)+np.where(A1==1,1/G1,1/(1-G1))*(Q2-Q1)
+    last=np.where(risky,q2,m1)  # the prediction at the last node that a row reached
+    def full(d,w): y=Y2[w].astype(float);return max(reach(d,d,y,n),reach(-last[w],d,y,n,0),reach(last[w],d,y,n,1))
     def early(lv,sl):
         ga=G1 if lv else 1-G1;took=(S==1)&(A1==lv);y=np.where(took&fol,Y2.astype(float),np.nan);mass=sl*(S==1).astype(float)
         c_=mass/ga;use=S==1;R=reach(c_[use],mass[use],y[use],n);w=took&fol
-        if w.any(): R=max(R,reach(sl*H[w],sl*H[w],y[w],n))
+        # the prediction at node 1 takes one value in S at a level, so the cuts by prediction are the first set's
+        if w.any(): R=max(R,full(sl*H[w],w))
         return max(0.,(R/Z)**2-np.sum((sl*res*took)**2)/n**2)
     def shared():
-        w=(S==0)&(A1==1)&fol;d=abs(l1-l0);R=reach(d*H[w],d*H[w],Y2[w].astype(float),n);return max(0.,(R/Z)**2-np.sum((d*res*((S==0)&(A1==1)))**2)/n**2)
+        w=(S==0)&(A1==1)&fol;d=abs(l1-l0);R=full(d*H[w],w);return max(0.,(R/Z)**2-np.sum((d*res*((S==0)&(A1==1)))**2)/n**2)
     M=lambda z,q=tr:(float(z[0]>q),float(z[1]<q));sh=shared();h=early(1,l0)+early(0,l1);sw=early(1,l1)+early(0,l0);lim=lambda h:replace(x,variance=v+h)._interval_limits(.05,0.)
     now=np.log(e.plugin_interval);L=lim(h+sh)
     return c,e.support.label+("" if e.supplies_inference else " withheld"),max(p0/p1,p1/p0),int(Y2[(S==1)&(A1==1)&fol].sum()),int(Y2[(S==1)&(A1==0)&fol].sum()),int(Y2[(S==0)&(A1==1)&fol].sum()),*M(now),*M(lim(0.)),*M(L),*M(lim(sw+sh)),*M(lim(h)),(L[1]-L[0])/(now[1]-now[0]),(L[1]-L[0])/np.diff(lim(0.))[0]
