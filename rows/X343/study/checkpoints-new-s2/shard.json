@@ -1,0 +1,38 @@
+{
+ "complete": false,
+ "declared": true,
+ "head": "363cc3d89c0e713cb86f1ee420228f7a991da5f1",
+ "index": 2,
+ "key": "93ad3fc5dc271e4365e168dfb80d2c7e5f02fdb6f1ee20ad18a0192013428aaf",
+ "keys": 90250,
+ "machine": {
+  "blas": [
+   "openblas 0.3.31.dev SkylakeX",
+   "openblas 0.3.34.106.0 SkylakeX"
+  ],
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz"
+ },
+ "n": 2000,
+ "replicates": 2000,
+ "run_key": {
+  "declaration": "3865e0ea5ed3fcc59eaedc65d8a56011ecfb89d05039766777406b1c07d64bf1",
+  "git": {
+   "clean": true,
+   "head": "363cc3d89c0e713cb86f1ee420228f7a991da5f1"
+  },
+  "n": 2000,
+  "replicates": 2000,
+  "versions": {
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "python": "3.13.18",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "runs": [],
+ "seconds": 0,
+ "shard": "2/4",
+ "slug": "working-model-few-events",
+ "total": 4
+}
