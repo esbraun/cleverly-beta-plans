@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Make a result own its data and its learners](scope.md)
-status: "part A is pull request 1342, in CI; part B is waiting for independent review of `002977eb0` on `claude/project-thread-uxahvn`"
+status: "part A is on main (pull request 1342); part B is pull request 1348, in CI"
 owner: part A thread "Stop results reading edited data [X346]"; part B thread "Stop results reading edited learners [X346]"
-next: "part B: no merge until its independent review is checked. A `hold:` line would also fail the check of 1342, so set it only once 1342 is on main. Then the findings and the pull request."
+next: "part B: merge pull request 1348 once every CI job on its head is green, then close the row"
 ---
 
 ## Log
@@ -24,3 +24,7 @@ next: "part B: no merge until its independent review is checked. A `hold:` line 
 - 2026-12-28: the owner decided to keep part B under the named benchmark of plan section 2a.4 (copy at most 1% of a refit in `refute` at n = 600), knowing that the limit was reworded after the first prototype broke it.
 - 2026-12-28: part B claimed. X341 is on main, so nothing blocks it.
 - 2026-12-28: part B built at `002977eb0`. 850 estimates in 253 kinds equal the base bit for bit. The stop rule is not met: the copy is 0.30% to 0.33% of a refit in `refute` at n = 600, limit 1%.
+- 2026-12-28: part A merged, pull request 1342, merge commit `7780ae27`, every CI job green on `23f9b92d`.
+- 2026-12-28: [implementation review](implementation-review-part-b.md) of part B: 0 blockers, 2 majors (a prefitted learner inside a dict stayed shared; two tests could not fail), 7 minors, all closed at `d2798f322`.
+- 2026-12-28: [independent review](independent-review-b.md) of the finished part B and its [check](independent-review-b-check.md) at `16edcbdd`: 0 blockers, 2 majors, 6 minors. The review of the finished change found the majors: a prefitted model in a dict stayed shared (main does the same; closed at `d2798f32`), and the parity test of `refute` compared a one-line text (closed by the [patch](evidence-review/part-b-fix.patch), for `16edcbdd`). Hold lifted, no repeat.
+- 2026-12-28: part B: the checked patch taken unchanged at `e4da3c0f5`; pull request 1348 opened. Stop rule on `16edcbdd`: 0.31% to 0.35%, limit 1%. Left open by the check as optional: items of an object Series and a `bytearray` regimen stay shared, and the learner label of a `RandomState` holds its address.

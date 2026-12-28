@@ -1,6 +1,6 @@
 # X343 plan: no interval for a working-model estimate that rows of one outcome value decide
 
-Rev 9, 2026-12-28. Rev 9 answers the census of 5.2, which met its stop: it adds one line to 2.4 and rewrites the `projection-thin-cells` line of 5.2 and the paragraph below it. The rule is that of rev 8.
+Rev 10, 2026-12-28. Rev 9 answered the census of 5.2, which met its stop, by moving the two cells to more thin rows. The [fifth review](plan-review-5.md) refused that. Rev 10 leaves both cells as they are and publishes them red. It changes 1 (two lines on the cost), 2a (question 4), 2.4 (two lines), 5.1 (three cells), 5.2, 7 and 8. The rule is that of rev 8.
 
 Code is cited at cleverly-tmle `018cb821`, the head of PR 1333 (X336), which is on main since. `leverage` is `src/cleverly/inference/_projection_leverage.py`, `influence` is `src/cleverly/inference/influence.py`, `msm`, `blip` and `hazard` are in `src/cleverly/longitudinal/`. Numbers are in [probes/results.md](probes/results.md).
 
@@ -38,6 +38,7 @@ No paper was read. The plan makes no claim that needs one: section 2 is arithmet
 | the same slope or a dose, with the other values spread out | the same fits, and where the others have common events all of them covered: 83% of the intervals with low scores to .15 and a risk of .4 there, 78% with low scores to .25 | .957, .964 |
 | an average over many modifiers of a rare outcome | 1% to 17% | .47 to .82 |
 | a group of 100 to 300 rows whose risk is near 0 | up to 60% (200 of 1,000 rows, risk .5%); none at 500 of 1,000 | .95 |
+| a thin group over four visits of a hazard fit with a held treatment (rev 10) | 60 thin rows, about 24 of them treated: 8% of the intervals of A V, and with two causes 22% of the fits lose at least one interval of the group. With a lower risk in the group (log odds -.8) 41% of A V. About 140 rows for one cause, or 200 for two, bring it under 1% when the group has the risk of the others; 140 still lose 2.6% when it is lower | good ones are lost: all intervals cover .95 there today, the withheld ones .81 to .93, and their standard errors are not short (5.2) |
 | dense data with few events | a confounded fit: none at a risk of 2%, 5% at 1% and 1,000 rows. 10 modifiers and about 15 followers with an event: 4% to 6%. 20 nodes: 5% | .72 to 1.00 |
 
 **Out of scope**
@@ -181,8 +182,9 @@ The 22 silent fits of the late law that are shown all covered: their early event
 | extend `constant_cells` to every outcome value, no more | misses every dose law, and point fits |
 | the working variance of the fluctuation pieces as the denominator of $s$ | `SDR` and `IPSI` have one piece for the whole transform. The decisions differ in at most 5% of the draws for a thin group |
 | a cut of .20 for $s$ | the theory gives .92 at .20 and .937 at .10. The cut stays X327's, fixed before the probes |
-| a cut of .20, .30 or .50, to lose less in the registered hazard cells (rev 9, after the census; results, section 10) | none of them passes there and holds elsewhere. In `rows_hazard` they withhold 4.9%, 2.8% and .7% of the shown intervals of `a_V` in place of 8.1%, and in `rows_competing` 8.9%, 5.8% and 3.8% of `a_V_2` in place of 13%. Only .50 brings one of the two cells under 1%, and on `surv-early40` it keeps 299 of 300 intervals that cover .913, where .10 keeps 268 that cover .951 |
+| a cut of .20, .30 or .50, to lose less in the registered hazard cells (rev 9, after the census; results, section 10) | none of them passes there and holds on the laws with an early risk, `surv-early40` and `surv-early60`. In `rows_hazard` they withhold 4.9%, 2.8% and .7% of the shown intervals of `a_V` in place of 8.1%, and in `rows_competing` 8.9%, 5.8% and 3.8% of `a_V_2` in place of 13%. Only .50 brings one of the two cells under 1%, and on `surv-early40` it keeps 299 of 300 intervals that cover .913, where .10 keeps 268 that cover .951 |
 | a larger noise bound $D$ that adds the noise of the silent sets (rev 9) | in `rows_hazard` five versions withhold 218 to 227 of 3,000 in place of 243. The version that helps most on `late24` withholds none of the 300 fits of `surv-early40`, which then cover .910 |
+| a rate of $1/m$ or $1.5/m$ in place of $3/m$; or a longer standard error, times $1/\sqrt{1-s}$, for every $s>.10$ or up to .30 ([fifth review](plan-review-5.md)) | the three that withhold still lose 2.6% to 5.5% of `rows_hazard`, and $1/m$ shows 36 fits of `surv-early60` that cover .750. The longer standard error alone loses none, and what the rule withholds covers .54 to .79 on three early laws |
 
 ### 2.5 Where the kept intervals are not .95
 
@@ -229,7 +231,7 @@ The rest is skewness and the few rows themselves, which F44 holds.
 
 | when | what is counted | the row stops, and goes back to section 2, when |
 | --- | --- | --- |
-| census (5.2), before the code is final | new withholdings among the first 400 fits of a registered gated cell that main shows. A new label removes no interval and is reported only | there are 5 or more (above 1%) |
+| census (5.2), before the code is final | new withholdings among the first 400 fits of a registered gated cell that main shows. A new label removes no interval and is reported only | there are 5 or more (above 1%). **Met on 2026-12-28** by two hazard cells. The rule was kept on the evidence of the other laws (2.4), and the two cells are published red (5.2) |
 | pilot (5.1), before the declaration | the averaged pass probability of a gated or loss cell | a cell is sent back for the second time |
 | study (5.1) | the declared gates | a decision or loss gate is red. A red coverage gate or control is read as 5.1 says |
 
@@ -343,6 +345,8 @@ One split of five folds unless noted, GLM nuisances with the terms of the law. T
 | `loss_confounded` | `LTMLE(msm=)`, X normal, L = .5X + noise, logit P(A1) = X, logit P(A2) = L + A1 - .5, risk .02 exp(.5L), a modifier of prevalence .5, n = 4,000, fitted treatment models | loss, limit 1%. Coverage reported |
 | `loss_terms` | `LTMLE(msm=)` on d and 10 binary modifiers of prevalence .2, risk 3%, n = 1,000 | loss of d and of the first modifier, limit 12%. Coverage reported |
 | `loss_nodes` | the hazard fit on 20 nodes of risk .5%, treatment kept with probability .98 at each node, a modifier of prevalence .3, n = 1,000, in sample | loss of d and v, limit 10%. Coverage reported |
+| `hazard_140`, `competing_200` (rev 10) | the laws of `rows_hazard` and `rows_competing` of `projection-thin-cells` with 140 and 200 thin rows, under new names and seed codes | those of that study, unchanged: coverage in [.94, .97], SE ratio in [.93, 1.07], width of the intercept, at most 1% of attempts withheld |
+| `hazard_60_low` (rev 10) | the hazard law with 60 thin rows and a log odds of -.8 for V at every visit | reported: withheld share, coverage today and kept |
 | `average` | `LTMLE(msm=)`, risk .05, three binary modifiers and their products | reported: withheld, labelled and shown rates, and their coverage |
 | `cost_12` | `ltmle_group` with 12 thin rows, P .1 | reported: the limit of 2.5 |
 
@@ -372,6 +376,8 @@ At those rates the coverage and control gates of all 18 cells pass jointly with 
 
 **Pilot before the declaration.** Half of every sample, on excluded seeds, and all 2,000 in each loss cell. The design test computes each cell's pass probability averaged over the pilot's error, and the joint one. A gated cell goes on when its own is at least .95, which means a pilot coverage of .952 or more and a control of .937 or less. A cell with a true .957 is sent back in 5% of pilots, one with .960 in under 1%, and a control with a true .930 in 2%. A loss cell goes on by the same rule. A cell that is sent back goes to the design review for its law, or to section 2 when its kept coverage is the reason. The misses of all cells may sum to .10 at most.
 
+**The two larger hazard cells (rev 10).** Pilot of 20,000 fits each, on seeds outside every published stream. The kept count is the smallest of 60,000, 100,000 and 160,000 at which the predicted probability of passing all gates of the cell, averaged over the pilot's error, is at least .95; its miss enters the sum of .10. A cell that reaches .95 at none of them is published as reported, and its size, law and bands do not move. A red gate in the declared run is published red with an owner row. First draws of the author and the fifth review, pooled, cover .956 and .947 (V, A V at 140, 3,600 fits) and .947, .943, .950, .950 (V_1, a_V_1, V_2, a_V_2 at 200, 1,700 fits). A gate of 60,000 fits passes with probability .30 at a true .942, .71 at .943 and .95 at .944, so the pilot decides. Budget: 7.5 CPU-hours for the pilot, 22 to 60 for the run, 1 for `hazard_60_low`.
+
 **The floor of 5% silent fits** is computed from each law and not from the pilot: the chance that a set of the assigned size has no event. The lowest are `dose_spread`, 11%, `survival_early`, 16%, and `ipsi_dose` and the other cells of 24 doses, 22%. The lowest share of varying fits is that of `score_slope`, 17%.
 
 **Budget.** The probes ran at .03 to .35 s a fit. A shown fit needs 1.1 to 2.6 attempts, and 5 to 6 in `score_slope` and `score_spread`. About 440,000 fits, 26 CPU-hours, and 13 for the pilot. It shards by replicate key. A Python run, placed by `guide/studies.md`.
@@ -382,7 +388,7 @@ No estimate or standard error moves, so a study can only change where the rule w
 
 | study | judgement |
 | --- | --- |
-| `projection-thin-cells` | **rerun of two cells, reason: invalidated.** `rows_binary`, `packed_ratio` and `dense_hazard` stand: no new withholding in 400. `rows_hazard` and `rows_competing` fail their `withheld` gate of 1% under the rule, see below |
+| `projection-thin-cells` | **targeted rerun of `rows_hazard` and `rows_competing`, reason: invalidated** (the census is a probe that projects a failed `withheld` verdict). The other cells stand and take the `recorded-before` row: no new withholding in 2,000 attempts of `rows_binary`, 1,000 of `packed_ratio` and 400 of `dense_hazard` |
 | `replicate-thin-projections`, `few-cluster-longitudinal-msm`, `hazard-msm`, `blip-projection`, `blip-projection-ladder`, `projection-evidence`, `projection-methods`, `projection-compositions`, `conditional-projection`, `ltmle_msm`, `tmle3_msm`, `tmle3_stratified_msm`, `lmtp_ltmle_msm` | expected to stand: many rows and events behind each gated estimate |
 | `score_assessment`, `score_assessment_compositions` | census: the calibration rows of the yes/no cells |
 | X336's new study | the same census |
@@ -392,16 +398,18 @@ No estimate or standard error moves, so a study can only change where the rule w
 
 **Outcome of the census, 2026-12-28** (results, section 10). The stop was met. Among the first 400 shown intervals of each coefficient the rule withholds 39 of `a_V` in `rows_hazard`, and 40 of `a_V_1`, 48 of `a_V_2`, 3 of `V_1` and 6 of `V_2` in `rows_competing`. All other census cells, the score cells included, have none.
 
-*Why.* The cells have 60 thin rows, four visits and a held treatment, so about 24 thin rows are treated, and at some visit none of them has an event. That is the defect of 2.1, inside a registered cell. The cells pass today because the bad fits are few: in 3,000 fits of `rows_hazard` all intervals of `a_V` cover .951, the 243 that the rule withholds .868, and the 2,757 it keeps .958. For `a_V_2` of `rows_competing`, 898 fits, the three figures are .939, .807 (119) and .959.
+*Why, and what it does not show.* The cells have 60 thin rows, four visits and a held treatment, so about 24 thin rows are treated, and at some visit none of them has an event. The intervals of these cells are right today: in 3,000 fits of `rows_hazard` all intervals of `a_V` cover .951. The 243 that the rule withholds cover .868, but that is selection and no defect. They are the samples with few events, their estimates are low, and their standard error is as long as in the others (ratio 1.01). With the true standard deviation in its place they cover .860. For `a_V_2` of `rows_competing` the figures are .807, 1.13 and .790. On the laws of 2.1 it is otherwise: there the standard error of the withheld fits is .44 to .83 of that of the kept ones, and the true standard deviation brings their coverage to .87 to 1.00 (results, section 10). So the rule is conservative in these two cells, and its reason is the other laws. It stays, because the data do not tell these fits from those of the early laws, and no other cut or rate tried does (2.4).
 
-*What it costs.* Not every withheld interval is bad. Those of `rows_hazard` with $s$ from .10 to .30 cover .969 (159), those above .30 cover .679 (84). The rule gives up the first group. No other cut does better on all laws (2.4).
+*What it costs* is in section 1. In `rows_hazard` 4.9% of all fits show an interval that misses today, and 3.9% with the rule. For that the user loses 211 intervals that cover and 32 that miss in 3,000 fits.
 
-*Decision of rev 9.* The rule stays, and the two cells change. This is a change made after a failed check, so the review of rev 9 has to accept or refuse it, and the study page says it in these words: the rule withholds about a tenth of the intervals for A V at 60 thin rows and four visits.
+**What happens to the two cells.**
 
-1. The laws of 60 thin rows stay in the study as reported cells, `rows_hazard_60` and `rows_competing_60`, 10,000 fits each, with their withheld share published. They have no gate.
-2. `rows_hazard` moves to 140 thin rows and `rows_competing` to 200. All gates and limits stay as they are, the 1% included. In 2,400 and 1,200 fits, .17% and .08% of the attempts lost an interval.
-3. The coverage at the new sizes is not settled by these fits. In `rows_competing` at 200 rows the four coefficients cover .941, .939, .947 and .947, with a Monte Carlo error of .007, and the gate needs an exact 99% interval above .94. So a pilot of 20,000 fits a cell comes first, on excluded seeds, and sets the kept fits as the study's first sizing pilot did. A cell whose pilot does not predict a pass goes to the design review. Its size, law or band is not changed again to make it pass.
-4. Both cells are regenerated as a targeted rerun with its record (`method-benchmarking.md`, "Targeted regeneration record"). At .37 and .97 CPU-seconds a fit, 160,000 and 60,000 kept fits, the pilots and the reported cells take about 45 CPU-hours. The other cells keep their rows.
+1. Both stay as they are: names, laws, seed codes, 60 thin rows, sizes and gates. They are run again as a targeted rerun with its record (`method-benchmarking.md`), all their keys, and the other rows are inherited.
+2. They are expected to read red, and this is declared before the run: `withheld` for certain. It counts attempts, so it covers the rows of V, V_1 and V_2 too. The SE ratio of `a_V_2` may follow (1.10 in the 779 kept draws, against 1.07). The diagnosis is "no defect, a finite-sample limit". The study becomes `reporting`, with an owner row in the roadmap that says that the rule withholds there by design. No size, law or band moves.
+3. The page of the study says that a kept fit shows every interval, so the coverage at 60 rows is conditional on that, and gives beside it the share of attempts lost and the coverage under main's rule.
+4. The evidence rows for V in `rows_hazard` and V_1 and V_2 in `rows_competing` (`support_dispositions.py:154-155`) no longer pass at 60 rows. After the run the hazard projection cites the new cells of 5.1 at 140 and 200 rows, if they pass, and its claim starts at those counts. If they do not pass, the label follows the evidence that is left.
+
+Budget: 160,000 fits at .37 CPU-seconds and 60,000 at .97, 33 CPU-hours.
 
 ## 6. Plots and assessment
 
@@ -420,7 +428,9 @@ No result class, engine, estimator, target, estimand, method, status or support-
 
 - `docs/technical-reference/inference.md`, "Leverage of a projection coefficient": the rule, the entry table, the known misses, the costs of section 1, and the text on silent cells (966-993). The definitions stay in one place: `structural-dynamic-effects.md`, "Rare events and constant cells", links to it for what the two share.
 - `docs/technical-reference/msm-projections.md`, `conditional-effects.md`, `longitudinal-tmle.md`, `scope-and-refusals.md`, `evidence.md`.
-- `docs/user-guide/conditional-effects.md` and `longitudinal-plans.md`: one sentence each on a thin group without an event, and what to do.
+- `docs/user-guide/conditional-effects.md` and `longitudinal-plans.md`: one sentence each on a thin group without an event, and what to do. For a hazard fit over several visits: use fewer visits or wider intervals, a coarser group, or read the point estimate.
+- The cost over several visits (section 1, the line of rev 10) stands in the rule's section of `inference.md`, the hazard part of `msm-projections.md`, `scope-and-refusals.md` and the pages of both studies. They say that good intervals are lost, and do not cite the coverage of the withheld set as proof of a defect.
+- `docs/roadmap.md`: the owner row of the two red cells.
 - `docs/roadmap.md` F41: the paragraph "A model with more cells than terms pools them ... no check reads it" and the kept claim on pooled coefficients. The claim narrows to whole-sample means over a constant stratum. F44 gains the limits of 2.5.
 - A page for the study under `method-evidence/`, `tests/docs_map.py`, `tests/tiers.py`, `tests/canonical/recorded-before.md`.
 - `python -m tests.docs_impact` and `nox -s docs`.
@@ -430,7 +440,7 @@ No result class, engine, estimator, target, estimand, method, status or support-
 1. **X336 (PR 1333) and X327 are on main.** The row starts from main. It edits `correct`, `DecidingDesign` and `_corrected_scores`, which X336 rewrote.
 2. Move the shared helpers (code 1 and 13), with the SNMM tests green.
 3. The record and the rule, with the sum test of section 4 first on each route: longitudinal, hazard, blip, point, score. The score route and the continuous dose are probed (results, section 5).
-4. The census of 5.2 (done), and the two changed cells of `projection-thin-cells`.
+4. The census of 5.2 (done). The rerun of the two cells of `projection-thin-cells` runs beside the new study.
 5. Implementation review, then the independent review of the finished change.
 6. Pilot, design review, declaration, run, registration, docs review, one PR.
 

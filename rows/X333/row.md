@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: first part reviewed, nothing open at cleverly-tmle `56342e9b77fa` (PR 1344); merges after cleverly-tmle 1340; branch `claude/project-thread-mb414w`
+status: first part reviewed, nothing open at cleverly-tmle `56342e9b77fa` (PR 1344); merges after cleverly-tmle 1340. Second part (R1, R4) built, in review, not pushed; branch `claude/project-thread-mb414w`
 owner: thread "Build rare-feature fix for working models"
-next: merge PR 1344 after cleverly-tmle 1340 with green CI. Then build R1 and R4, whose direction Eric chose on 2026-12-28
+next: merge PR 1344 after cleverly-tmle 1340 with green CI. Then push the second part and send it to the independent review, with a hold until its findings are closed
 ---
 
 ## Log
@@ -27,3 +27,4 @@ next: merge PR 1344 after cleverly-tmle 1340 with green CI. Then build R1 and R4
 - 2026-12-28: [repeat of the independent review](independent-review-repeat.md) at `99c12bd2` and its [check](independent-review-repeat-check.md): 1 major. The fix of finding 2 also stopped counting a stratum that the model's own rank check refuses. A tested patch is in `evidence-review/stratum_count.patch`. The hold stays until it is on the branch.
 - 2026-12-28: hold cleared. The commit `99c12bd2..56342e9b` was read against `evidence-review/stratum_count.patch` and is the same.
 - 2026-12-28: Eric chose the direction on a card: "Report, leave out that fold's values". R1 and R4 of plan rev 6 can be built, and merged after their reviews.
+- 2026-12-28: R1 and R4 built and tested on top of `56342e9b77fa` ([part2.patch](part2.patch)). They are pushed after PR 1344 merges.
