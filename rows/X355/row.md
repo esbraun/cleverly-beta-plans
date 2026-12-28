@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: waiting for independent review of the change at cleverly-tmle `f0a75a97`, branch `claude/project-thread-wxqcm9`, PR 1352, merge base `a94a4998`; only the fold weights of a fitted policy are new
-hold: no launch and no merge until the independent review is checked
+status: independent repeat checked, no blocker or major open; cleverly-tmle PR 1352 at `f0a75a97` waits for CI
 owner: thread "Build interval rule for unseen histories [X355]"
-next: close the findings of the short repeat, then merge PR 1352 once CI is green
+next: merge PR 1352 once CI is green
 ---
 
 ## Log
@@ -30,3 +29,4 @@ next: close the findings of the short repeat, then merge PR 1352 once CI is gree
 - 2026-12-28: The [check](independent-review-check.md) of the two independent reviews ([main](independent-review.md), [shared last visit](independent-review-shared.md)). No blocker is left; 4 majors and 5 minors confirmed, all found by the review of the finished change. Majors: a coefficient whose terms cancel in the mean, a contrast's copies of withheld means, a fitted probability of zero (all three closed in `53582ce2`), and the docs on the coverage of the shown intervals (open, text only). Rev 10 stays: in 597 fresh samples of the registered design the 190 newly shown intervals cover .937, and those that rev 9 shows .936. The hold is deleted and no repeat is due. The bootstrap interval without a status is older and is [X371](../X371/scope.md).
 - 2026-12-28: The docs passage and the exact last-visit test of the check are in `43cd9710`. CI then found that the long-horizon study drivers stopped at a withheld interval; they now record a miss (`7fa142a1`, `acdc47f2`).
 - 2026-12-28: X362 merged first, so this row added the test on a fitted policy (T6). It found a fault in the rule: the estimate averages the folds with equal weight, and the share averaged over the units (.109 for a move of .145 with folds of 600, 300 and 300). Fixed in `cb0c6f37`, for the fold-average target only. The number that the rule tests changed, so the row is on hold again for a short independent repeat of this change (plan rev 11, sections 2.2 and 18).
+- 2026-12-28: The [check](independent-review-repeat-check.md) of the [independent repeat](independent-review-repeat.md) of the finished change: 0 blockers, 0 majors, 6 minors, one of them found by the check. The repeat had rated two as major. Its test gap is closed in `f0a75a97` and its text findings in plan sections 2.2 and 18. The weights are right. The hold is deleted and no repeat is due. A fold without weight is older and is [X375](../X375/scope.md).
