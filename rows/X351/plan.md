@@ -42,7 +42,8 @@ badly scaled basis (V coded 50,000 to 70,000) also stays: it is a refusal, not a
 
 **Range of the claim.** Freedom from the coding is claimed for recodings that the shipped rank check accepts, on fits that pass X333's R2, with no whole design below 1e-6 of unit
 size and no modifier shifted by more than 1,000 of its SDs. At 10,000 SDs the largest move seen in the hazard walk was 1.0e-6 standard errors. Newton keeps two inner tests on raw columns (`iterative.py:1470`, `:1502`): the whole design times 1e-8 moves a slope by 0.001 standard errors, on main as well. Keeping the default
-solver bit for bit is worth more than that case.
+solver bit for bit is worth more than that case. The default test of the hazard walk reads the raw columns too, on main and here: with 120 subjects, an event-free group of 8 at weight 0.001
+and `alpha=0.9999995`, a feature coded 1/2 reads converged at 0.0058 and one coded 0/1 unconverged at 0.2170. That path stays bit for bit. A declared rule no longer has this fault.
 
 ## 2. Theory
 
