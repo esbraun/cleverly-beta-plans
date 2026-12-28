@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: plan rev 15, waiting for independent review (narrow repeat on its changes); cleverly-tmle PR 1329 stays open
-hold: no launch, no merge and no code of the reach until rev 15 has the repaired error size and a narrow repeat, see [the check](independent-plan-review-repeat-check.md)
+status: plan rev 15 is final; the reach is being coded on the recommended option while the owner's answer on a coverage of about .90 is open; cleverly-tmle PR 1329 stays open
+hold: no merge of cleverly-tmle PR 1329 and no launch until the reach is coded and the finished change has its independent review
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: the narrow repeat on [plan](plan.md) rev 15, and the owner's answer on a coverage of about .90 for the intervals that the reach adds; then the code
+next: code and tests of the reach, the replay of the clustered study, the implementation review, then the independent review of the finished change. If the owner refuses, the reach comes out and the ratio decides alone
 ---
 
 ## Log
@@ -31,3 +31,4 @@ next: the narrow repeat on [plan](plan.md) rev 15, and the owner's answer on a c
 - 2026-12-28: [plan](plan.md) rev 14 [answers the challenge](plan-remediation-11.md). The retention is predicted at each arm of a random plan, a hazard fit counts an error of 1, and the ratio decides alone where the upper bound clips, on separable effects, continuous doses, trims and declared retentions. [Scope](scope.md) is amended, pending the owner.
 - 2026-12-28: [repeat of the challenge](independent-plan-review-repeat.md) on rev 14 and its [check](independent-plan-review-repeat-check.md): 1 blocker, 1 major, 2 minors, all in the plan, found by the repeat; the check found the wider form of the blocker. With folds, one follower with a raw 0 hides the error of the other clipped followers, and the shown intervals cover as little as .68. The repair is one definition and was measured. The ratio alone is not the better end unless the owner refuses .90 or another blocker is found in the reach.
 - 2026-12-28: [plan](plan.md) rev 15 [answers the repeat](plan-remediation-12.md). The error size is the largest of four root mean squares, so that no single follower hides the others. One more confirmed blocker in the reach ends it, and the ratio then ships alone.
+- 2026-12-28: [second repeat](independent-plan-review-repeat-2.md) on rev 15 and its [check](independent-plan-review-repeat-2-check.md): 0 blockers, 1 major, 1 minor. The new definition closes the blocker, and a new seed repeats the numbers. The major is text: the variance bound of section 2 is false (1.25 against 1.20) and goes. The ban on code is lifted.

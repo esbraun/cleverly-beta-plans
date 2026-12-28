@@ -1,0 +1,53 @@
+--- a/regimen_copy.py
++++ b/regimen_copy.py
+@@ -14,6 +14,7 @@
+ os.environ.setdefault("OMP_NUM_THREADS", "1")
+ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+ import numpy as np
++from cleverly.inference.sparse import influence_row
+ from scipy.special import expit, logit
+ from scipy.stats import norm
+ import tests.studies._learned_regimen_law as L
+@@ -21,6 +22,7 @@
+ L.GRID = np.linspace(-1.0, 1.0, 101)
+ L.MASS = np.full(101, 0.02); L.MASS[[0, -1]] /= 2.0; L.MASS *= 0.25
+ Z = 1.959963984540054
++LOW = 0.01
+ 
+ 
+ G1, G2, MAIN = L.G1, L.G2, L.Y_MAIN
+@@ -149,7 +151,7 @@
+         P = [np.tile(p[:, None], (1, cols)) for p in (L.g1(w1, w2), L.c1(w1), L.g2(l2, a1), L.c2(l2))]
+     p1 = np.where(a1[:, None] == 1, P[0], 1 - P[0]) * P[1]
+     p12 = p1 * np.where(a2[:, None] == 1, P[2], 1 - P[2]) * P[3]
+-    g1, g12 = np.clip(p1, 0.01, 1), np.clip(p12, 0.01, 1)
++    g1, g12 = np.clip(p1, LOW, 1), np.clip(p12, LOW, 1)
+ 
+     def recursion(rule, train):
+         """Untargeted Q2, Q1 of the rules in columns ``rule`` on training columns ``train``."""
+@@ -185,6 +187,14 @@
+     ic = f2 / h12 * (y - q2t) + f1 / h1 * (q2t - q1t) + q1t - psi
+     out = {"psi": psi, "var": np.mean(ic**2) / n, "onestep": D[at].mean()}
+     size = np.bincount(fold, minlength=V) / n
++    out["low_rows"] = int((p1[c1, 0] < .01).sum() + (p12[c2, 0] < .01).sum()) if known else -1
++    at2 = (np.arange(n), fold)
++    out["t1"] = bool((p12[at2][f2] < LOW).mean() > .05 or (p1[at2][f1] < LOW).mean() > .05)
++    low = min(h12[f2].min(), h1[f1].min())
++    out["t2"] = bool(LOW < .01 and low < .01 and influence_row("x", ic).variance_rel_sd > .125)
++    out["relsd"] = float(influence_row("x", ic).variance_rel_sd)
++    out["clip2"] = float((p12[at2][f2] < LOW).mean()); out["minp"] = float(p12[at2][f2].min())
++    dn = D[at]; out["var_one"] = float(np.sum((dn - dn.mean())**2)) / n / (n - 1)
+     ov = np.array([(v, u) for v in range(V) for u in range(V) if u != v])
+     pc = index[ov[:, 0], ov[:, 1]]
+ 
+--- a/run_copy.py
++++ b/run_copy.py
+@@ -37,7 +37,7 @@
+     "const1_mean_v5": dict(law="const1", node1="mean", node2="mean", V=5),
+     "study_n500": dict(law="study", n=500, V=5),
+ }
+-FORMS = ("exact", "exactg", "kept")
++FORMS = ("exactg",)
+ 
+ 
+ def one(job):

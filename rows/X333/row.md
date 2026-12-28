@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: waiting for independent review: the repeat of the challenge on plan rev 5, before any code; branch `claude/project-thread-xxz89r`
+status: plan rev 6 reviewed and ready to build; the owner has not chosen the direction; no code yet; branch `claude/project-thread-xxz89r`
 owner: thread "Replace singular matrix error for rare features"
-next: repeat of the challenge on the changed text of [plan.md](plan.md); Eric chooses the direction
+next: implementation ([progress.md](progress.md)), starting with R2, R3, R5 and R6, which hold in every option
 ---
 
 ## Log
@@ -17,3 +17,5 @@ next: repeat of the challenge on the changed text of [plan.md](plan.md); Eric ch
 - 2026-12-28: plan review of rev 3: 5 majors, all adopted in rev 4. The refusal of an unidentified update now also covers pooled and in-sample fits, which report coding-dependent numbers today. X351 opened for the one-step walk.
 - 2026-12-28: independent challenge of plan rev 4 ([report](independent-plan-review.md)) and [its check](independent-plan-review-check.md): 0 blockers, 2 majors, 6 minors, by the check's severity. Majors found by the challenge: the bootstrap interval after R2 drops most replicates (M3), and C-TMLE and DR-TMLE left out although the default scheme reports coding-dependent numbers there (M4). No registered study draw is refused. The direction is still open.
 - 2026-12-28: plan rev 5 answers the check. Eric was asked again for the direction and has not answered.
+- 2026-12-28: [repeat](independent-plan-review-repeat.md) on rev 5 and its [check](independent-plan-review-repeat-check.md): 0 blockers, 2 majors, 3 minors, all found by the repeat. Both majors are in R5: resamples that lost the feature are not counted, and a derived estimate shows the withheld interval.
+- 2026-12-28: plan rev 6 writes in the five points of [the check of the repeat](independent-plan-review-repeat-check.md). The plan phase is done.
