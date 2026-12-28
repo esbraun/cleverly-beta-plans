@@ -2,16 +2,17 @@
 
 ## Current state
 
-- **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are built, documented and pushed. R1 and R4 are not written.
-- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `99c12bd271e9`, merge base `e5b8b2c1`.
-- **Open PRs:** cleverly-tmle 1344, with the body [pr-body.md](pr-body.md). It must not merge while the row has a hold.
+- **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are in PR 1344, reviewed, nothing open. R1 and R4 are built on
+  top of it with docs and tests, and not pushed: [part2.patch](part2.patch) holds both commits, for `git am` on
+  `56342e9b77fa`.
+- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `b1423a92` (main merged in after 1340). It takes no commit of the second part
+  before PR 1344 merges.
+- **Open PRs:** cleverly-tmle 1344, with the body [pr-body.md](pr-body.md). The second PR's body is [pr-body-2.md](pr-body-2.md).
 - **Running jobs:** none.
-- **Reviews due:** the repeat of the [implementation review](implementation-review.md), whose findings are fixed, and the independent review, which should read the
-  bootstrap accounting (R5).
-- **Open decisions:** none. On 2026-12-28 Eric chose to report the estimate without the singular fold's values
-  (R1, R4).
-- **Next step:** fix the findings of both reviews, clear the hold, merge the first PR. Then build R1 and R4 as
-  separate commits, which merge after their own reviews.
+- **Reviews due:** the implementation review and the independent review of the second part.
+- **Open decisions:** none. On 2026-12-28 Eric chose to report the estimate without the singular fold's values (R1, R4).
+- **Next step:** when cleverly-tmle 1340 is on main, merge main into the branch, merge PR 1344 with green CI, restart the
+  branch from main with the second part, and send it to the independent review.
 
 ## Where the build differs from the plan
 
@@ -31,7 +32,20 @@ Two consequences the plan does not state as plainly:
   used to fail only for the coefficients that read the cell. It is kept, because on an unsaturated basis the other
   coefficients read the arbitrary prediction too.
 
+The second part:
+
+- An `effect_modification=` or `msm=` fold is judged by `folds_without_projection`, outside `_fold_estimates`, because the
+  warning needs the reason. A term is named as not varying when it is constant in the fold and not in the sample; otherwise
+  the message names all the terms of the direction as collinear.
+- The warning says "does not use the coefficients of a single fold", since several folds can be left out.
+- `_estimates_for` no longer turns the model's own rank refusal into a plain `DataError`: no fold reaches it now, and a
+  stratum still raises the counted class.
+
 ## Evidence of the build
+
+- Second part: 32 fits whose folds all hold the feature (both contrast scales, `msm=` with identity and log links, three
+  codings, iterative and one-step, fold and pooled, some with a bootstrap) give the same bytes as `56342e9b`. 4,318 tests of
+  the related modules and the static tier (11,768) pass.
 
 - R6: [stopping_rule.py](evidence-build/stopping_rule.py), X351's 240 fits at four codings. Largest spread over the codings
   in standard errors, before and after: pooled 2.2e-10 and 4.7e-11 (150 rows), 1.6e-10 and 4.9e-14 (300 rows); by fold
@@ -58,3 +72,6 @@ One dated entry per step, newest last.
 - 2026-12-28: implementation review: 1 blocker, 3 majors, 3 minors; all fixed at `f7f3e0afcec0`; PR 1344 opened.
 - 2026-12-28: [repeat review](implementation-review-r2.md) of the fixes: merge, 0 blockers, 0 majors, 1 minor (a test, added). Main is merged in locally; PR 1344 waits for the findings of the independent review and for cleverly-tmle 1340, which merges first and conflicts in the imports of `_strata.py`. The next push holds the merge of main, the added test and the change that names a stratum only when a refusal needs it.
 - 2026-12-28: the patch of [the check](independent-review-check.md) applied and pushed at `99c12bd271e9`; its new test fails without the `tmle.py` part. The commit is `git diff 7a19cda9..99c12bd271e9`.
+- 2026-12-28: R1 and R4 built on `56342e9b77fa`, saved as [part2.patch](part2.patch).
+- 2026-12-28: [implementation review of the second part](implementation-review-part2.md): 1 blocker, 1 major, 4 minors. Blocker, major and three minors fixed; the fourth minor is on main and outside the row. The repeat is due.
+- 2026-12-28: cleverly-tmle 1340 merged; main merged into PR 1344 at `b1423a92`, CI running.
