@@ -14,11 +14,11 @@ def reach(order,mass,y,n,value=None,alpha=.05):
     m,v=m[k],np.where(m[k]>0,lo[k],0.);q=np.where(m>0,1-(alpha/2)**(1/np.maximum(m,1)),1.);return float(np.max(q*np.maximum(v,1-v)*M[k])/n)
 def group_reach(mass,g,y,n,H=None,Q=None,last=None,alpha=.05,free=None):
     """mass: w s |gap| of each unit, 0 outside the group. g: chance of the level. y: outcome of the followers, nan elsewhere.
-    free: the same chance before the bound of the mechanism, which sets the order alone (g if not given). H: full weight to the end of each follower, 0 elsewhere, where nodes remain after the group's own. Q: predicted outcome of each unit at
+    free: the same chance before the bound of the mechanism. The node weights are ordered by both chances, and the larger reach counts. H: full weight to the end of each follower, 0 elsewhere, where nodes remain after the group's own. Q: predicted outcome of each unit at
     the level, at this node. last: prediction of the last node at the followers' own treatments."""
     use=mass>0
     if not use.any(): return 0.
-    c=mass/np.broadcast_to(g if free is None else free,mass.shape);R=reach(c[use],mass[use],y[use],n,None,alpha)
+    R=max(reach((mass/np.broadcast_to(x,mass.shape))[use],mass[use],y[use],n,None,alpha) for x in((g,) if free is None else (g,free)))
     if Q is not None: R=max(R,reach(-Q[use],mass[use],y[use],n,0,alpha),reach(Q[use],mass[use],y[use],n,1,alpha))
     if H is not None:
         f=use&~np.isnan(y)&(H>0)

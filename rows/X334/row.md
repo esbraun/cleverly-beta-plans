@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: plan rev 9 answers the checked challenge; its amendments wait for the repeat review
-hold: no code, launch or merge until the repair of B3 is reviewed again (independent-plan-review-check.md)
+status: plan rev 10 is ready for implementation; its challenge and the repeat are closed
 owner: thread "Fix intervals of near-equal contrasts [X334]"
-next: the repeat, which reads the amendments for B3, B1 and M4 only, then implementation
+next: code and tests, in the order of section 8 of the plan
 ---
 
 ## Log
@@ -22,3 +21,5 @@ next: the repeat, which reads the amendments for B3, B1 and M4 only, then implem
 - 2026-12-28: seventh pass: no blocker, no major, 3 minors, 1 nit ([review](plan-review-7.md)). Plan rev 8 closes them by text and tests. The plan at commit `3edd4ebb96d7598aec95187cb7f1eb19503eb912` waits for independent review.
 - 2026-12-28: the [independent challenge](independent-plan-review.md) of plan rev 8 gave 3 blockers, 4 majors and 2 minors. Its [check](independent-plan-review-check.md) confirmed 1 blocker, 2 majors and 6 minors, all found by the challenge. Blocker: with several nodes a patient can sit in two groups whose weights cancel, and the added variance is then lost (coverage .733, against 1.000 today). A one-factor repair restored it. Majors: policies that coincide on the sample read `supported` with an interval near (0, 0), and the audit of registered studies can skip a cell whose interval changes. Hold set.
 - 2026-12-28: plan rev 9 answers the check. A patient in two groups is credited only with what the curve holds, and the nodes add as standard errors: over 9,996 new laws with two stochastic policies one is under .93 (.929), and the new cell covers 1.000 against .682 without the repair. Policies that no row tells apart read `experimental`. 97 registered groups are listed for refits. The hold stays until the repeat is clean.
+- 2026-12-28: the [repeat](independent-plan-review-repeat.md) of the challenge, on rev 9, gave 1 blocker and 3 majors. Its [check](independent-plan-review-repeat-check.md) confirmed no blocker, 2 majors and 2 minors, all found by the repeat. Majors: ordering by the treatment chance before its bound can remove an added variance that the old order gave (coverage .942 to .755 at one law, repaired by reading both orders), and the first 200 replicates cannot settle a registered verdict. Hold cleared.
+- 2026-12-28: plan rev 10 takes both repairs of that check unchanged: the node weights are ordered by the bounded chance and by the chance before the bound, and the refits read every registered replicate that can turn. The plan phase is complete.

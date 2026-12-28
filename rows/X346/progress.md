@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: part A built and pushed, in review. Part B not started.
-- Branches: cleverly-tmle `claude/project-thread-1csfm8` (part A, `d28908bc0`).
-- Open PRs: none. The draft body of part A is [pr-body.md](pr-body.md).
+- State: part A is pull request 1342. Part B built and pushed, in review.
+- Branches: cleverly-tmle `claude/project-thread-1csfm8` (part A), `claude/project-thread-uxahvn` (part B, `002977eb0`, merge base with main `58e878ae1`; part A's head `23f9b92df` is an ancestor).
+- Open PRs: 1342 (part A, body in [pr-body-part-a.md](pr-body-part-a.md)). The draft body of part B is [pr-body.md](pr-body.md).
 - Running jobs: none.
 - Open decisions: none.
-- Next step: close the findings of the implementation review and the independent review, then open the pull request.
+- Next step: close the findings of the implementation review and the independent review of part B, then open its pull request once 1342 is on main.
 
 ## Log
 
@@ -19,3 +19,8 @@ One dated entry per step, newest last.
 - 2026-12-27: repeat review of rev 2, closed in rev 3.
 - 2026-12-28: independent challenge closed in rev 4.
 - 2026-12-28: part A implemented; `tests/unit/test_data_ownership.py` is its test module.
+- 2026-12-28: part B implemented on `claude/project-thread-uxahvn`, on top of part A; `tests/unit/test_settings_ownership.py` is its test module. Three differences from plan section 3, part B:
+  - A fit entry that the running fit calls on its own estimator (`super().fit`, a bootstrap refit) copies nothing again. This replaces handing on the memo of `IPSI`, and covers the refits inside a fit too.
+  - A fit works on a copy of the memo it is handed and never extends it. Engines whose `refit` stores the fold labels and then calls `fit` would otherwise keep the labels of every replicate in the shared memo of `refute`. `settles_once` therefore fills the memo from `result.estimator` before the loop.
+  - A learner without `get_params` is refused only where it is used, as on main; test 4 of the plan said "used or not".
+- 2026-12-28: stop rule: `stop_rule.py` at n = 600, in-sample `Ridge` and `LogisticRegression`, one thread, five batches of 40: placebo 0.31%, random common cause 0.30%, subset 0.33%. Limit 1%, not met.

@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: waiting for independent review of plan rev 7, commit `2be7195bf130`
+status: paused; the independent challenge of the plan is back and its check against plan rev 8 (commit `92c416e3bd43`) waits for a free slot
 owner: thread "Plan fix for ratios of similar policies [X352]"
-next: the independent challenge of the plan and its check, then the code once X334 is on main
+next: check the challenge (branch `claude/x352-independent-plan-review`, commit `d615c8420a6b`) against plan rev 8, close the confirmed findings, then the code once X334 is on main
 ---
 
 ## Log
@@ -18,3 +18,5 @@ next: the independent challenge of the plan and its check, then the code once X3
 - 2026-12-28: [third review](plan-review-3.md), of rev 4: implement, 1 minor on wording, fixed in rev 5. Waiting for the independent challenge.
 - 2026-12-28: X334's [checked challenge](../X334/independent-plan-review-check.md) reaches this row. B3 (one unit in two groups) reaches the longitudinal ratios: .670 at worst in a search and .826 in package fits, .935 and .999 with the repair, in rev 6. B1 (policies that agree on every row) reaches `ratio()`, which reads `experimental` already and gets the reason. M4 (audit of registered studies) is taken over. B2 and m2 come with X334's formula. M1 to M3 and m1 concern X334's own text and evidence.
 - 2026-12-28: [fourth review](plan-review-4.md), of rev 6: implement, 5 minors on wording and order, all adopted in rev 7. Rev 7 matches X334's plan rev 9 (`189f025f`); its reference formula gives the same output as before in the row's one-group scripts (small runs of nodes, pilot, mediation and paf, compared line by line). Waiting for the independent challenge.
+- 2026-12-28: plan rev 8 takes the two repairs of X334's [checked repeat](../X334/independent-plan-review-repeat-check.md) unchanged: both orders of the node weights, and refits of every replicate that can turn.
+- 2026-12-28: the independent challenge is back, on branch `claude/x352-independent-plan-review` at `d615c8420a6b`, not yet checked. The row is paused, because fewer rows are to be open at once. The check must come from a session that did not write the plan. X334's plan is now rev 10 (`712507b9`), and its rule is the one that plan rev 8 states. The plan's next revision should cite rev 10.
