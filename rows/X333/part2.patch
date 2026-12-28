@@ -1,7 +1,7 @@
 From 542d6a98913cd1fb549fcacf58a5484b6c55141a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 07:05:53 +0000
-Subject: [PATCH 1/2] fix(tmle): report past a validation fold that does not
+Subject: [PATCH 1/3] fix(tmle): report past a validation fold that does not
  identify a projection (X333)
 
 Under targeting_scheme="fold" a validation fold that holds no row of a rare
@@ -917,7 +917,7 @@ index 383bbb44..e67b472a 100644
 From bcfee24b54f9ad1e00e77efbd13e8540ccb6eec2 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 07:05:53 +0000
-Subject: [PATCH 2/2] perf(tmle): build no fold report in a bootstrap replicate
+Subject: [PATCH 2/3] perf(tmle): build no fold report in a bootstrap replicate
  (X333)
 
 A replicate reads the reported estimate alone, so the report of each
@@ -1057,6 +1057,443 @@ index e67b472a..054e1457 100644
 +    assert result.bootstrap.n_failed == 0
 +    assert len(calls) == len(FOLDS)
 +    assert result.cv_targeting.fold_evaluated
+-- 
+2.43.0
+
+
+From 3c454333f1cc484045815d594a224e3f8c2328e4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 07:34:20 +0000
+Subject: [PATCH 3/3] fix(tmle): solve a dependent fold update without the
+ direction it cannot see (X333)
+
+The covariate columns of a fold without the rare feature are dependent. Rounding
+left the Hessian just invertible, so the Newton step was about 1e14 and moved
+estimates by up to 1.08 standard errors with the coding of the feature when the
+model had a continuous modifier too. Such a fold now drops the null direction.
+
+One draw with such a fold no longer adds a warning with causes that do not
+apply, and the docs state the conditions of the coding claim.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Ln1E4aVyVfxsYcBKoBSitm
+---
+ docs/technical-reference/msm-projections.md | 23 +++---
+ src/cleverly/estimators/_projection_rank.py |  6 +-
+ src/cleverly/estimators/targeting.py        |  3 +-
+ src/cleverly/estimators/tmle.py             | 48 ++++++++----
+ src/cleverly/fluctuation/iterative.py       | 37 ++++++++-
+ src/cleverly/fluctuation/submodel.py        |  7 +-
+ tests/unit/test_projection_fold_rank.py     | 85 ++++++++++++++++++++-
+ 7 files changed, 176 insertions(+), 33 deletions(-)
+
+diff --git a/docs/technical-reference/msm-projections.md b/docs/technical-reference/msm-projections.md
+index b50488cf..e6614bd6 100644
+--- a/docs/technical-reference/msm-projections.md
++++ b/docs/technical-reference/msm-projections.md
+@@ -539,6 +539,9 @@ compares the `TMLE` fits with pooled targeting and with an additive model at thr
+ modifier. `DRTMLE` keeps a small dependence on the units, because its own alternation stops on scores
+ in those units.
+ 
++A few rows in the cell satisfy the rule, and the interval can still cover below its level there
++([limits](inference.md#leverage-of-a-projection-coefficient)).
++
+ ### A validation fold without the feature
+ 
+ Under `targeting_scheme="fold"` a validation fold can hold no row of a rare level. Its projection
+@@ -546,8 +549,9 @@ then has no unique solution, although its update is identified: every row it pre
+ span of its fitted rows. The fit reports the coefficients, their influence curves and their standard
+ errors, because each one projects the stitched targeted predictions of the whole sample and reads no
+ fold's coefficients. It leaves the projection out of the fold-evaluated report
+-(`result.cv_targeting.fold_evaluated`, `fold_estimates` and `variance`), as it leaves out an ATT
+-that some fold cannot evaluate. A warning names the fold and the terms.
++(`result.cv_targeting.fold_evaluated` and `variance`), as it leaves out an ATT that some fold cannot
++evaluate. Under `repeats=` one such draw is enough for that. `fold_estimates` describes the first draw
++and leaves the projection out when that draw has such a fold. A warning names the fold and the terms.
+ 
+ The same holds for a fold whose rows all have weight 0, which also keeps its initial predictions. A
+ fold is judged on the unit-diagonal Gram matrix of its rows of positive weight, whose reciprocal
+@@ -555,15 +559,16 @@ condition number must exceed $10^{-10}$, and for `msm=` on the unscaled matrix t
+ contrast reads the fold's fitted $\varphi^\top\beta$ in its covariate. That fold solves for it on
+ columns that span the others, so the covariate is unique, and its recorded coefficients are `NaN`.
+ 
+-With the iterative fluctuation the estimate then does not depend on how the modifier is coded,
+-beyond the solver's tolerance; `tests/unit/test_projection_fold_rank.py` compares three codings of
+-each scale and link. One-step targeting walks in steps that read the units of the modifier, with or
+-without such a fold. No registered study covers a fold-targeted projection, so its estimates read
++The covariate columns of such a fold are linearly dependent, so its Newton steps leave out the
++direction that its rows do not see. With the iterative fluctuation the estimate then does not depend
++on how the modifier is coded, beyond the solver's tolerance. This needs learners whose predictions do
++not depend on the coding, one split, and no separated cells of a binary outcome.
++`tests/unit/test_projection_fold_rank.py` compares codings of both scales and of `msm=` links, alone
++and beside a continuous modifier. Under `repeats=` the median is taken coefficient by coefficient, so
++an intercept that a shift of the modifier mixes with a slope can move. One-step and bounded steps
++read the units of the modifier, with or without such a fold. No registered study covers a fold-targeted projection, so its estimates read
+ `experimental`.
+ 
+-A few rows in the cell satisfy the rule, and the interval can still cover below its level there
+-([limits](inference.md#leverage-of-a-projection-coefficient)).
+-
+ ## Assessing a projection
+ 
+ A projection fit runs the assessment operations of its result family, point-treatment or
+diff --git a/src/cleverly/estimators/_projection_rank.py b/src/cleverly/estimators/_projection_rank.py
+index 7a42f406..8a22e49f 100644
+--- a/src/cleverly/estimators/_projection_rank.py
++++ b/src/cleverly/estimators/_projection_rank.py
+@@ -448,10 +448,12 @@ def folds_without_projection(
+         if gap:
+             # A constant column of the model is not what the fold is missing.
+             still = [k for k in gap if low[k] == high[k] and not _constant(model, k)]
++            where = fold if rows.size == test.size else f"the rows of positive weight of {fold}"
++            verb = "does" if len(still) == 1 else "do"
+             out[index] = (
+-                f"{_names(model.terms, still)} does not vary in {fold}"
++                f"{_names(model.terms, still)} {verb} not vary in {where}"
+                 if still
+-                else f"{_names(model.terms, gap)} are collinear in {fold}"
++                else f"{_names(model.terms, gap)} are collinear in {where}"
+             )
+             continue
+         try:
+diff --git a/src/cleverly/estimators/targeting.py b/src/cleverly/estimators/targeting.py
+index e637516c..303547b2 100644
+--- a/src/cleverly/estimators/targeting.py
++++ b/src/cleverly/estimators/targeting.py
+@@ -1045,7 +1045,7 @@ def solve_with_projection(
+             return solved
+ 
+     def submodel_at(coefficients: FloatArray) -> Submodel:
+-        return _projection_submodel(
++        built = _projection_submodel(
+             data,
+             nuisance,
+             group,
+@@ -1055,6 +1055,7 @@ def solve_with_projection(
+             index,
+             intermediate_value=intermediate_value,
+         )
++        return replace(built, singular=len(kept) < contrast.n_terms)
+ 
+     beta = project(initial)
+     trace: list[tuple[int, float, float]] = []
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index d450d1dd..32d9af46 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -463,6 +463,7 @@ from ._projection_rank import (
+     folds_without_projection,
+     projection_rows,
+     refuse_unidentified_projection,
++    unidentified_terms,
+ )
+ from ._propensity_calibration import VarianceMechanism, variance_mechanism
+ from ._strata import (
+@@ -6646,7 +6647,15 @@ class TMLE:
+         first = present[0]
+         if len(present) == 1:
+             return first
+-        fold_evaluated = self._combine_repeats([detail.fold_evaluated for detail in present])
++        # A draw whose folds could not evaluate a name has warned about it by now, with its cause.
++        shared = [
++            name
++            for name in first.fold_evaluated
++            if all(name in detail.fold_evaluated for detail in present)
++        ]
++        fold_evaluated = self._combine_repeats(
++            [{name: detail.fold_evaluated[name] for name in shared} for detail in present]
++        )
+         pooled = (
+             median_estimates([detail.pooled for detail in present])
+             if self.learned_rule is None
+@@ -10690,21 +10699,29 @@ class TMLE:
+         scaled = nuisance.scaler.scale(data.outcome)
+         if self.targeting_scheme == "fold" and self.cross_fit:
+             if not nuisance.folds.is_single:
++                projects = nuisance.msm is not None or nuisance.effect_modification is not None
++
++                def one_fold(test: IntArray) -> tuple[Submodel, Fluctuation]:
++                    along, weights = restrict(submodel, test), data.weights[test]
++                    observed = data.observed[test]
++                    if projects:
++                        fitted = along.observed[observed]
++                        gram = fitted.T @ (fitted * weights[observed, None])
++                        along = replace(along, singular=bool(unidentified_terms(gram)))
++                    return along, self._solve_rows(
++                        scaled[test],
++                        _slice_fit(nuisance.outcome, test),
++                        along,
++                        weights,
++                        observed,
++                        warn=False,
++                        stop=None if stop is None else stop.restrict(test),
++                    )
++
+                 return self._solve_by_fold(
+                     data,
+                     nuisance,
+-                    lambda test: (
+-                        restrict(submodel, test),
+-                        self._solve_rows(
+-                            scaled[test],
+-                            _slice_fit(nuisance.outcome, test),
+-                            restrict(submodel, test),
+-                            data.weights[test],
+-                            data.observed[test],
+-                            warn=False,
+-                            stop=None if stop is None else stop.restrict(test),
+-                        ),
+-                    ),
++                    one_fold,
+                     submodel.group,
+                     partial(restrict, submodel),
+                 )
+@@ -12624,10 +12641,11 @@ def _average_over_folds(
+ 
+     if left_out:
+         stems = ", ".join(repr(stem) for stem in dict.fromkeys(map(parameter_stem, dropped)))
++        where = "that fold" if len(left_out) == 1 else "those folds"
+         _warn(
+             f"{stems} is omitted from the fold-evaluated report: {'; '.join(left_out)}, so the "
+-            "projection has no unique solution there. The reported estimate reads every row and "
+-            "does not use the coefficients of a single fold.",
++            f"projection has no unique solution in {where}. The reported estimate reads every row "
++            "and does not use the coefficients of a single fold.",
+             UserWarning,
+             stacklevel=3,
+         )
+diff --git a/src/cleverly/fluctuation/iterative.py b/src/cleverly/fluctuation/iterative.py
+index 5e0e59a5..12c3cd0e 100644
+--- a/src/cleverly/fluctuation/iterative.py
++++ b/src/cleverly/fluctuation/iterative.py
+@@ -741,6 +741,7 @@ def solve_fluctuation(
+             logit(current.observed[mask]),
+             fit_weights[mask],
+             tol=min(tol, 1e-12),
++            singular=submodel.singular,
+         )
+         epsilon = epsilon + step
+         current = apply_logistic(current, fit_submodel, step, alpha)
+@@ -894,6 +895,7 @@ def _solve_fluctuation_ruled(
+             logit(current.observed[mask]),
+             fit_weights[mask],
+             tol=min(tol, 1e-12),
++            singular=submodel.singular,
+         )
+         epsilon = epsilon + step
+         current = apply_logistic(current, fit_submodel, step, alpha)
+@@ -1443,6 +1445,7 @@ def _newton_logistic(
+     *,
+     max_iter: int = 50,
+     tol: float = 1e-12,
++    singular: bool = False,
+ ) -> tuple[FloatArray, bool, NewtonDetail]:
+     """Weighted logistic MLE with an offset and no intercept.
+ 
+@@ -1450,6 +1453,9 @@ def _newton_logistic(
+     :class:`NewtonDetail` recording *how* it stopped.  The quasi-binomial
+     log-likelihood is valid for any ``y`` in ``[0, 1]``, which is what lets the same
+     routine target a scaled continuous outcome (Gruber & van der Laan, 2010).
++
++    ``singular`` says that the columns of ``x`` are linearly dependent, which :func:`_solve_step`
++    reads.
+     """
+     k = x.shape[1]
+     epsilon = np.zeros(k)
+@@ -1474,7 +1480,7 @@ def _newton_logistic(
+         variance = weights * p * (1.0 - p)
+         hessian = x.T @ (x * variance[:, None])
+         detail.observe(hessian)
+-        step = _solve_step(hessian, gradient)
++        step = _solve_step(hessian, gradient, singular=singular)
+         if step is None:
+             detail.failure = "nonfinite_step"
+             return epsilon, False, detail
+@@ -1505,8 +1511,31 @@ def _newton_logistic(
+     return epsilon, False, detail
+ 
+ 
+-def _solve_step(hessian: FloatArray, gradient: FloatArray) -> FloatArray | None:
+-    """Newton step, falling back to a pseudo-inverse for a singular Hessian."""
++#: Eigenvalues of a unit-diagonal Hessian below this share of the largest count as zero, when the
++#: caller knows that the columns are dependent.
++_SINGULAR_RCOND = 1e-10
++
++
++def _solve_step(
++    hessian: FloatArray, gradient: FloatArray, *, singular: bool = False
++) -> FloatArray | None:
++    """Newton step, falling back to a pseudo-inverse for a singular Hessian.
++
++    Rounding usually leaves the Hessian of dependent columns just invertible, and the plain solve
++    then returns a huge step along the direction the rows do not see.  ``singular`` says that the
++    columns are dependent, and the step then leaves out the zero eigenvalues of the Hessian scaled
++    to a unit diagonal, so it does not read the units of the columns.
++    """
++    if singular:
++        scale = np.sqrt(np.clip(np.diag(hessian), 0.0, None))
++        scale = np.where(scale > 0.0, scale, 1.0)
++        scaled = hessian / np.outer(scale, scale)
++        if not np.all(np.isfinite(scaled)):
++            return None
++        values, vectors = np.linalg.eigh(scaled)
++        kept = values > _SINGULAR_RCOND * values[-1]
++        basis = vectors[:, kept]
++        return np.asarray(basis @ (basis.T @ (gradient / scale) / values[kept]) / scale)
+     try:
+         step = np.linalg.solve(hessian, gradient)
+     except np.linalg.LinAlgError:
+@@ -1541,7 +1570,7 @@ def _solve_linear(
+     w = fit_weights[mask]
+     lhs = x.T @ (x * w[:, None])
+     rhs = x.T @ (w * residual)
+-    step = _solve_step(lhs, rhs)
++    step = _solve_step(lhs, rhs, singular=submodel.singular)
+     epsilon = np.zeros(submodel.dim) if step is None else step
+ 
+     def moved(fit: InitialFit, along: Submodel) -> InitialFit:
+diff --git a/src/cleverly/fluctuation/submodel.py b/src/cleverly/fluctuation/submodel.py
+index e36efe9e..0a237fdd 100644
+--- a/src/cleverly/fluctuation/submodel.py
++++ b/src/cleverly/fluctuation/submodel.py
+@@ -281,6 +281,10 @@ class Submodel:
+         :class:`FittingForm` its fluctuation is fitted and moved along, with ``observed``
+         and ``arms`` kept as the scoring covariate.  Only the continuous-dose working model
+         sets one (:func:`~cleverly.estimators.targeting.build_submodel`).
++    singular:
++        Whether the rows the fluctuation is fitted on are known to leave the covariate columns
++        linearly dependent, as in a validation fold that holds no row of a rare feature.  The
++        Newton solvers then leave out the direction those rows do not see.
+     """
+ 
+     observed: FloatArray
+@@ -290,6 +294,7 @@ class Submodel:
+     arm_columns: dict[float, int] = field(default_factory=dict)
+     contrast_columns: dict[float, int] = field(default_factory=dict)
+     fitting: FittingForm | None = None
++    singular: bool = False
+ 
+     def __post_init__(self) -> None:
+         check_arms(self.observed, self.arms, "submodel")
+@@ -1766,7 +1771,7 @@ def stitch(pieces: Sequence[tuple[IntArray, Submodel]], n: int) -> Submodel:
+             ),
+             scale,
+         )
+-    return replace(first, observed=observed, arms=arms, fitting=fitting)
++    return replace(first, observed=observed, arms=arms, fitting=fitting, singular=False)
+ 
+ 
+ def derivative_columns(
+diff --git a/tests/unit/test_projection_fold_rank.py b/tests/unit/test_projection_fold_rank.py
+index 054e1457..bf889319 100644
+--- a/tests/unit/test_projection_fold_rank.py
++++ b/tests/unit/test_projection_fold_rank.py
+@@ -89,7 +89,7 @@ def fit(data: pd.DataFrame, estimator: Any = TMLE, columns: Any = None, **settin
+         "simultaneous": False,
+         "q_bounds": (0.0, 20.0),
+     }
+-    covariates = [name for name in ("V", "W", "S") if name in data]
++    covariates = [name for name in ("V", "W", "S", "U") if name in data]
+     with warnings.catch_warnings():
+         warnings.simplefilter("ignore")
+         return estimator(**(options | settings)).fit(
+@@ -729,6 +729,44 @@ def test_a_fold_of_weight_zero_keeps_its_initial_fit(axis: Any, stopping: str) -
+         assert len(fluctuation.projection.folds) == len(FOLDS)
+ 
+ 
++def _two_modifiers(arm: Any, data: Any) -> np.ndarray:
++    one, a, v, av = _interaction(arm, data).T
++    u = np.asarray(data["U"], dtype=float)
++    return np.column_stack([one, a, v, av, u, a * u])
++
++
++def _beside_a_continuous_modifier(axis: str) -> dict[str, Any]:
++    if axis in ("difference", "log_ratio"):
++        both = ["V", "U"]
++        return {"effect_modification": EffectModification(Linear(both), Modifiers(both), axis)}
++    terms = (*TERMS, "U", "a:U")
++    return {"msm": MSM(design=_two_modifiers, terms=terms, link=axis, design_kind="known")}
++
++
++@pytest.mark.parametrize("axis", AXES)
++@pytest.mark.parametrize("fluctuation", ["logistic", "linear"])
++def test_a_continuous_modifier_beside_the_feature_keeps_its_slope(
++    axis: str, fluctuation: str
++) -> None:
++    """The dependent columns of the fold's update leave its predictions unique in floats too."""
++    for seed in (0, 1, 6):
++        u = np.random.default_rng(100 + seed).normal(size=N)
++        rare = np.concatenate([test[:4] for test in FOLDS[1:]])
++        data = frame(rare, treated=np.tile([0.0, 1.0], 8), seed=seed).assign(U=u)
++        slopes = []
++        for coding in ((0.0, 1.0), (5.0, 6.0), (37.2, 41.9), (60.0, 61.0)):
++            result = fit(
++                coded(data, coding),
++                targeting_scheme="fold",
++                fluctuation=fluctuation,
++                **_beside_a_continuous_modifier(axis),
++            ).single()
++            assert all(f.converged for f in next(iter(result.fluctuations.values())).folds)
++            last = list(result.estimates.values())[-1]
++            slopes.append(last.psi / last.plugin_std_error)
++        assert slopes == pytest.approx([slopes[0]] * 4, abs=1e-6)
++
++
+ def test_a_logit_model_reports_past_a_fold_of_weight_zero() -> None:
+     rng = np.random.default_rng(0)
+     data = missing_fold().assign(Y=rng.binomial(1, 0.5, N).astype(float), wt=1.0)
+@@ -779,6 +817,51 @@ def test_collinear_terms_are_named_together() -> None:
+     assert found == {2: "['u', 'v'] are collinear in validation fold 2 of repeat 1"}
+ 
+ 
++def test_a_feature_that_varies_only_at_weight_zero_is_named_so() -> None:
++    from cleverly.estimators._projection_rank import folds_without_projection
++    from cleverly.msm import MSMSet
++
++    design = np.column_stack([np.ones(N), np.arange(N) % 2])
++    model = MSMSet(
++        terms=("one", "u"), design=design[:, None, :], weights=np.ones((N, 1)), arms=(0.0,)
++    )
++    weights = np.ones(N)
++    weights[FOLDS[1][design[FOLDS[1], 1] == 1.0]] = 0.0
++    found = folds_without_projection(model, weights, FOLDS)
++    assert found == {1: "['u'] does not vary in the rows of positive weight of validation fold 1"}
++
++
++def test_one_draw_with_such_a_fold_leaves_the_combined_report_out() -> None:
++    data = frame(np.arange(8))
++    causes = []
++    for seed in range(6):
++        with warnings.catch_warnings(record=True) as caught:
++            warnings.simplefilter("always")
++            result = (
++                TMLE(
++                    outcome_learner=LinearRegression(),
++                    treatment_learner=DummyClassifier(),
++                    targeting_scheme="fold",
++                    n_folds=5,
++                    repeats=2,
++                    q_bounds=(0.0, 20.0),
++                    random_state=seed,
++                    simultaneous=False,
++                    **contrast(),
++                )
++                .fit(data, outcome="Y", treatment="A", covariates=["V", "W"])
++                .single()
++            )
++        messages = [str(item.message) for item in caught]
++        omitted = [text for text in messages if "fold-evaluated report" in text]
++        causes.append(len(omitted))
++        assert bool(omitted) != bool(result.cv_targeting.fold_evaluated)
++        assert not any("in some cross-fitting repeats" in text for text in messages)
++        assert result.estimates
++    # One of the two draws alone has such a fold for some seed.
++    assert 1 in causes
++
++
+ def test_the_warning_names_the_repeat() -> None:
+     settings: dict[str, Any] = {"targeting_scheme": "fold", "repeats": 2}
+     data = frame([0, 1, 2, 3], treated=[0.0, 1.0, 0.0, 1.0])
 -- 
 2.43.0
 
