@@ -12,7 +12,11 @@ former rule read 1.12 to 1.19.
 
 **Open PRs.** None in cleverly-tmle. The rerun of `few_cluster_point_estimands` opens the last one.
 
-**Running jobs.** `few_cluster_point_estimands` on Google Cloud, until about January 2.
+**Running jobs.** None on Google Cloud. The rerun of `few_cluster_point_estimands` finished on 2026-12-28 (branches `claude/x151-rerun-fcpe-1` to `-15`, 736 keys at 8,000 draws, 1,228 CPU-h). Its record is on cleverly-tmle `claude/project-thread-751ciw` (`fbc862c5c77`).
+
+**Its result.** Red cells 11,121 to 6,381. The primary ATT covers 0.959 (was 0.981). At or above the package's entries every positive passes. Four `DRTMLE` entries rise (`par`, `rr` 9 to 10, `arms3_mean` 10 to 15, `stratum_arm_mean` 15 to 20). The 4,829 lost fits equal the previous run's, key by key.
+
+**Open before the registration.** X319 and X336 merged after the run and hide a coefficient's interval that fewer than 3 clusters decide. The coefficient fits at and above the entries are read again on today's code under [this rule](rerun-fcpe/coefficients/raise-rule.md), in the cloud container of the row's thread (2 to 4 hours). The study then stays in `reruns-pending.md` for those coefficients alone.
 
 The first launch (d20c8782) stopped before any fit: the module lacked `PRIMARY_N`, and its configuration used a key the record owns, which would have stopped the run at the manifest, after the last fit. Both are fixed, and
 `declared_run.declared` ran end to end at 40 fits a cell, twice, the second from its checkpoints. Lesson: run the declared driver itself at a small size before a brief is pinned; a smoke of the module's own functions does not reach these.
