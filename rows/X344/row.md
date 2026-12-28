@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Count the columns of hazard and dose models, so the global calibration tests and the dose bound can cap them](scope.md)
-status: implementation claimed; branch `claude/project-thread-57b0wa` in cleverly-tmle
+status: implementation and study design reviews running; branch `claude/project-thread-57b0wa` in cleverly-tmle
 owner: X344 implementation thread
-next: build [plan.md](plan.md) rev 5 in the order of its section 8. Hold the merge for the independent review of the finished change and the study `calibration-columns` (about 70 core-hours in the cloud)
+next: fix the review findings, then see [progress.md](progress.md). Hold the merge for the independent review of the finished change and the study `calibration-columns` (about 45 core-hours in the cloud)
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: build [plan.md](plan.md) rev 5 in the order of its section 8. Hold the mer
 - 2026-12-28: [repeat](independent-plan-review-repeat.md) on rev 4 and its [check](independent-plan-review-repeat-check.md): 0 blockers, 0 majors, 3 minors (the classifier-ratio route, the settings of test 3, two readings of a control).
 - 2026-12-28: plan rev 5 is final. It writes in the three minors of the repeat. The plan phase is done and the row is free for its implementation.
 - 2026-12-28: claimed for the implementation.
+- 2026-12-28: steps 1 to 4 built and pushed (`e75d2025`); both reviews started.
