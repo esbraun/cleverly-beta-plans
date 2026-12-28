@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: implementation started; branch `claude/project-thread-wxqcm9` in cleverly-tmle
+status: waiting for independent review of the change at cleverly-tmle `6a882dd8`, branch `claude/project-thread-wxqcm9`, merge base `f22542f3`
+hold: no launch and no merge until the independent review is checked
 owner: thread "Build interval rule for unseen histories [X355]"
-next: the count of plan section 5, then code 1 to 7 with T1 to T9
+next: check the independent review's findings, finish the replay of the registered studies ([progress](progress.md)), then the PR
 ---
 
 ## Log
@@ -26,3 +27,4 @@ next: the count of plan section 5, then code 1 to 7 with T1 to T9
 - 2026-12-28: The [fifth plan review](plan-review-5.md), a short repeat on the tilt formula, found it right without a binding bound, and 1 blocker of narrow reach: after a weight that a bound cuts, the rule said that no shift was possible where the estimate moves by up to 5.7 standard errors. Plan rev 8 takes its correction unchanged.
 - 2026-12-28: The [sixth plan review](plan-review-6.md), by a session that wrote neither the plan nor the correction, read only that correction: no blocker or major, and the hold can be lifted. Plan rev 9 states the limit it found (a bound that cuts together with an earlier regression without the needed interactions). The hold is cleared and the plan is final.
 - 2026-12-28: claimed for the implementation.
+- 2026-12-28: The rule, the warning, the tests and the docs are built. The [implementation review](implementation-review.md) found 1 blocker, 5 majors, 5 minors and 2 nits; the blocker (a jackknife fit with restricted means stopped once a risk was withheld) and the majors are fixed. The independent review is asked for.
