@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: waiting for independent review (plan rev 3 @ COMMIT)
+status: waiting for independent review (plan rev 3 @ `a28057039`)
 owner: thread "Rank and plan unconverged DR-TMLE intervals"
 next: the independent challenge of plan rev 3, before any code
 ---
