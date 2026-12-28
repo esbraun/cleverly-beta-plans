@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan not started.
-- Branches: none.
+- State: claimed, S2. The plan is being written.
+- Branches: `claude/project-thread-4ydajo` in this repo. No library branch.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: write the plan.
+- Next step: plan rev 1.
 
 ## Log
 
