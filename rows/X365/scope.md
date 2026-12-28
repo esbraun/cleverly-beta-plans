@@ -1,6 +1,6 @@
 # X365 A jackknife fit with restricted means stops when one risk is withheld
 
-Opened on 2026-12-28 from the [implementation review](../X355/implementation-review.md) of X355, finding B1. This page is the short plan.
+Opened on 2026-12-28 from the [implementation review](https://github.com/esbraun/cleverly-beta-plans/blob/a5053a9bb8f22cd39f1a378d07d744b75e363d2b/rows/X355/implementation-review.md) of X355, finding B1. This page is the short plan.
 
 ## Finding
 

@@ -16,4 +16,4 @@ A longitudinal estimate reads `experimental` when fewer than 20 rows follow its 
 2. Whether the iterated mean, `SDR` and `IPSI` show the same.
 3. Which registered rows would lose the label.
 
-[X334](../X334/plan.md) leaves sparse arms out. [X355](../X355/scope.md) covers histories that nobody took.
+[X334](../X334/plan.md) leaves sparse arms out. [X355](https://github.com/esbraun/cleverly-beta-plans/blob/a5053a9bb8f22cd39f1a378d07d744b75e363d2b/rows/X355/scope.md) covers histories that nobody took.

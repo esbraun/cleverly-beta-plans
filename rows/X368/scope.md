@@ -1,6 +1,6 @@
 # X368 Four refuter calibration studies cannot run on current main
 
-Opened on 2026-12-28 from [X355](../X355/studies.md)'s replay of the registered studies. This page is the short plan.
+Opened on 2026-12-28 from [X355](https://github.com/esbraun/cleverly-beta-plans/blob/a5053a9bb8f22cd39f1a378d07d744b75e363d2b/rows/X355/studies.md)'s replay of the registered studies. This page is the short plan.
 
 ## Finding
 
