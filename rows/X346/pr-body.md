@@ -15,7 +15,8 @@ warning.
   object the fit ran is the one the result holds.
 - `CausalStudy` copies the design, `identify` the question, and `estimate` the method and the
   question under one memo, so the estimator, method and question of one result hold the same objects.
-- The refits of `refute` share one copy, because it drops them.
+- The refits of `refute` share one copy, because it drops them, and a refit inside a fit reuses the
+  copies of that fit.
 
 Read `src/cleverly/learners/_settled.py` first. Part A of the row (#1342) made the data the study's own.
 
@@ -24,8 +25,8 @@ result reported and refitted, and an edited regimen changed the next estimate of
 **Changed:** `result.estimator` is the result's own copy, so set a learner there to change a refit on
 purpose, and a subclass that records on `self` during a fit finds the record there.
 `result.identified_effect == effect` is `False` when the question holds a learner, and comparing
-questions that hold arrays can raise, as NumPy does. A function, an object of a user's own class and
-a learner that cannot be cloned stay shared.
+questions that hold arrays can raise, as NumPy does. A function, an object of a user's own class, a
+learner that cannot be cloned and a prefitted model that cannot be deep-copied stay shared.
 
 Row: X346
 
@@ -38,7 +39,7 @@ Row: X346
   of the 12 result classes.
 - Operations on questions that hold a learner answer as before, and refuse if the fit makes a second,
   independent copy.
-- Cost: the copy is 0.30% to 0.33% of a refit in `refute` at n = 600 with in-sample `Ridge` and
+- Cost: the copy is 0.31% to 0.35% of a refit in `refute` at n = 600 with in-sample `Ridge` and
   `LogisticRegression` (limit 1%).
 
 Shared tests edited: `test_crowded_fits_registry.py` and `test_continuous_longitudinal.py` asserted

@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: part A is on main (pull request 1342, `7780ae27`). Part B built and pushed, in review.
-- Branches: cleverly-tmle `claude/project-thread-1csfm8` (part A), `claude/project-thread-uxahvn` (part B, `d2798f322`, merge base with main `58e878ae1`; part A's head `23f9b92df` is an ancestor).
-- Open PRs: none. The body of 1342 (part A) is [pr-body-part-a.md](pr-body-part-a.md). The draft body of part B is [pr-body.md](pr-body.md).
+- State: part A is on main (pull request 1342). Part B is reviewed, checked and in CI (pull request 1348).
+- Branches: cleverly-tmle `claude/project-thread-uxahvn` (part B, `e4da3c0f5`).
+- Open PRs: 1348, body in [pr-body.md](pr-body.md).
 - Running jobs: none.
 - Open decisions: none.
-- Next step: close the findings of the implementation review and the independent review of part B, then open its pull request.
+- Next step: merge 1348 once CI is green, then close the row.
 
 ## Log
 
