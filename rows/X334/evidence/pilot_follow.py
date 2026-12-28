@@ -28,7 +28,8 @@ def one(a):
     add={"any":0.,"heavy":0.}
     for lev in(1,0):
         gl=G1 if lev else 1-G1;p2=np.where(A2==1,u,1-u);fol=(S==1)&(A1==lev)&(p2>0);H=np.where(fol,p2/np.where(A2==1,G2,1-G2)/gl,0.);y=np.where(fol,Y,np.nan);res=np.where(fol,Y-Q,0)
-        add["any"]+=group((S==1)*1.,gl,y,res*np.where(fol,H*gl,0),n);add["heavy"]+=group((S==1)*1.,gl,y,res,n,H)
+        QL=pd.Series(np.where((A1==lev)&(A2==1),Y,np.nan)).groupby(S+B).transform('mean').fillna(.5).to_numpy()
+        add["any"]+=group((S==1)*1.,gl,y,res*np.where(fol,H*gl,0),n,None,QL);add["heavy"]+=group((S==1)*1.,gl,y,res,n,H,QL)
     rr=implied_correlation(e._default_variance(),e.components[0].variance,e.components[1].variance);x=replace(e,components=None,skew_interval=True) if rr>.3 else e
     cv=lambda z:float(z.ci[0]<=tr<=z.ci[1])
     return c,e.support.label,cv(e),cv(x),cv(replace(x,variance=e.variance+add["any"])),cv(replace(x,variance=e.variance+add["heavy"])),float(add["heavy"]>0),rr,x.std_error,e.std_error

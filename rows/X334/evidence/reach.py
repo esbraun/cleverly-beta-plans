@@ -38,6 +38,8 @@ def draw(n,w,g,q,p1,p0,R,seed,above=True):
                 m=m+rows[a,k];y=y+ev[a,k];S=S+Nk[k]*abs(gap[k])
                 if j+1<len(ks) and np.isclose(abs(gap[k])/ga[k],abs(gap[ks[j+1]])/ga[ks[j+1]]): continue
                 z=(y==0)|(y==m);x=np.where(z,bound(m)*S/n,0);best=np.maximum(best,x)
+            for v in(0,1): # the order by predicted outcome: with a saturated model the strata that show only v come first
+                only=[(rows[a,k]>0)&(ev[a,k]==v*rows[a,k]) for k in ks];m=sum(np.where(o,rows[a,k],0) for o,k in zip(only,ks));S=sum(np.where(o,Nk[k]*abs(gap[k]),0) for o,k in zip(only,ks));best=np.maximum(best,np.where(m>0,bound(m)*S/n,0))
             V=sum(see[a,k] for k in ks);tot+=np.maximum((best/Z)**2-V,0)
     def miss(v): 
         l,h=candidates(psi1-psi0,np.sqrt(v),psi1,np.sqrt(v1),psi0,np.sqrt(v0),r,acc,nu)["skew_t"];return ~((l<=tr)&(tr<=h))
