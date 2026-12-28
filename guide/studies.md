@@ -39,7 +39,9 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
 - the branch and the exact commit (the run guard needs HEAD equal to a pushed upstream and a clean
   tree), in a worktree of the machine's one clone, with the `git sparse-checkout add` line for this
   study and for each other study the run reads
-  ([checkouts](environment.md#checkouts-and-disk-space));
+  ([checkouts](environment.md#checkouts-and-disk-space)). On the local machine, a run that commits
+  more than about 100 MB uses a
+  [throwaway clone](environment.md#throwaway-clones-for-bulk-data) instead;
 - the cells, the exact commands, and `nproc --all` for the job count;
 - `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS` and
   `NUMEXPR_NUM_THREADS` set to 1;
@@ -226,7 +228,8 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
 - **Reading the log.** The local queue thread reads each Monday's log, deals with every `keep ...
   (uncommitted changes)` and `(HEAD is on no remote branch)` line older than a month (push, or
   ask the owner), and mentions the freed space in its next report. It also clears the
-  "checkouts" list: makes each full checkout lean, moves a second clone's work to a worktree, and
+  "checkouts" list: makes each full checkout lean, moves a second clone's work to a worktree
+  (unless it is a [throwaway clone](environment.md#throwaway-clones-for-bulk-data) of a live job), and
   deletes the scratch of closed rows ([checkouts](environment.md#checkouts-and-disk-space)). Run it by hand with
   `python tools/local_sweep.py` (a dry run) before any large first sweep.
 
