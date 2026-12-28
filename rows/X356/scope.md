@@ -1,11 +1,11 @@
 # X356 A doubly robust projection depends on the coding of its basis
 
-Opened on 2026-12-28 by [X351](../X351/plan.md), whose route check found it. Not triaged.
+Opened on 2026-12-28 by [X351](../../archive/closed/2026-12-28-X351.md), whose route check found it. Not triaged.
 
 ## Finding
 
 `DRTMLE(effect_modification=)` changes with the units of the modifier at default settings.
-[drtmle_coding.py](../X351/evidence/drtmle_coding.py), 600 rows, difference scale, in sample, the slope per
+[drtmle_coding.py](evidence/drtmle_coding.py), 600 rows, difference scale, in sample, the slope per
 standard deviation of one modifier at cleverly-tmle `581e1a3a`:
 
 | coding of the modifier (mean, SD) | slope | warning |

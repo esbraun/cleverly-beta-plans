@@ -84,7 +84,7 @@ Several cells of the *shipped* fit are below 0.95, while the TMLE projection cov
 (`reduced_regression_plugin`) and kept with a declared one. No label rule changes.
 
 **Exit bars.** All rules of the alternation, and `step_bound=`, `stopping=` and `iterate="best"` of its outcome equation, read the canonical columns. Each has unit weighted mean square, so a bar means the same for every term. This also closes for `DRTMLE` the gap that
-[X351](../X351/plan.md) leaves: its flag `free_basis` stays off in these loops and is not needed.
+[X351](../../archive/closed/2026-12-28-X351.md) leaves: its flag `free_basis` stays off in these loops and is not needed.
 
 ## 2a. Early challenge
 

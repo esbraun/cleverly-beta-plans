@@ -40,7 +40,7 @@ by how the feature is coded. Four rules replace that:
 Out of scope: stratifying folds on a feature (it reads a covariate to draw the split);
 `cv_evaluation=True` on either axis (refused, X61); strata with fold targeting
 (refused); a missing outcome with fold targeting (refused, X53); `targeting="one_step"`, whose walk depends
-on the units of the basis even with full folds ([X351](../X351/scope.md)).
+on the units of the basis even with full folds ([X351](../../archive/closed/2026-12-28-X351.md)).
 
 ## 2. Theory
 
@@ -265,10 +265,10 @@ repeats the fold is "validation fold 2 of repeat 1".
 
 ## 4a. Overlap with X351
 
-[X351](../X351/plan.md) changes the `one_step` walk. It planned the same change as R6 (its D4); its thread agreed on
+[X351](../../archive/closed/2026-12-28-X351.md) changes the `one_step` walk. It planned the same change as R6 (its D4); its thread agreed on
 2026-12-28 that this row keeps R6, `effect_curves.py` included, and X351 cites it. If X351 lands first it takes
 the R6 text and patch, and this row drops them. X351 keeps a warning for a log-ratio alternation that does not
-settle. Its `rows/X351/evidence/stall.py` (with `probe.py` beside it) compares the shipped and repaired loop at
+settle. Its `stall.py` (the closed row's archive page names the commit that holds it; [stopping_rule.py](evidence-build/stopping_rule.py) runs the same 240 fits) compares the shipped and repaired loop at
 four codings, 60 seeds each at 150 and 300 rows, pooled and by fold: use it to test R6. The row
 that lands second reuses the first one's column-scaled SVD helper and adds the `one_step` coding test on an
 empty fold.
