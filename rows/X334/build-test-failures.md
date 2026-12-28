@@ -337,3 +337,21 @@ The 311 tests above pass. Six more tests, in files that the 230 did not include,
 | `test_longitudinal_mixed_node_sites.py::test_every_level_set_read_sits_in_a_reviewed_function` | `_initial_predictions` of `longitudinal/hazard.py` reads the treatment levels and is not on the reviewed list |
 
 The first five measure memory in longitudinal fits.
+
+## After the separable step and a merge of main
+
+Checked on library commit `0010c88af` and on a local merge of it with main at `7c945f6e0`.
+
+These four fail on `0010c88af` itself. Its own runs did not include their files. They pass on main.
+
+| Test | What fails |
+| --- | --- |
+| `test_learned_rule_bound_limits.py::TestTheSplitMeanLimitScale::test_a_refused_split_mean_has_no_limit_scale` | the fit itself: `mean_over_splits` raises a `RuntimeError`, because the splits of `ate_learned_rule[always 1 vs learned rule]` have different statuses or support records |
+| `test_summary_contract.py::test_a_summary_has_a_heading_a_table_and_fits_the_width[full-longitudinal:ipsi]` and `[short-longitudinal:ipsi]` | a line of the summary is 81 characters wide, the limit is 78 |
+| `test_inference_status_registry.py::TestVarianceSourcesAreDocumented::test_every_variance_source_is_named_where_the_page_routes_them` | `inference.md` does not name `"hidden_variance"` where it routes the variance sources |
+
+These four cases came with main and fail only on the merge. Each expects `interval_scale == "mover"` and reads `"skew_t"`.
+
+- `test_optimal_rule_regret.py::TestTheIntervalContainsTodays::test_the_scales_are_the_ones_named`
+- `test_optimal_rule_regret.py::TestTheBandAndTheLimits::test_a_moved_mover_contrast_keeps_the_allowance`
+- `test_unseen_history_status.py::test_a_shown_contrast_can_read_a_withheld_mean[influence_curve]` and `[policy_weighted]`
