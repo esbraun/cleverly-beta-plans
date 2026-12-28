@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: waiting for independent review of plan rev 4, commit `bfa2ff4dc408`
+status: plan rev 5 in review
+hold: no code until a repeat of the [independent challenge](independent-plan-review.md) has read the fixes to its findings 1 to 3
 owner: thread "Plan refusal of unseen policy levels [X355]"
-next: independent challenge of [plan.md](plan.md) rev 4
+next: own review of the changes in [plan.md](plan.md) rev 5, then a repeat of the independent challenge on them
 ---
 
 ## Log
@@ -16,3 +17,6 @@ next: independent challenge of [plan.md](plan.md) rev 4
 - 2026-12-28: The [second plan review](plan-review-2.md) confirmed the rule for means and reported contrasts and found 1 blocker and 3 majors: ratios, user contrasts and working-model coefficients only inherited the status (a ratio of two similar policies covers 0 of 30), a tilt followed by a fixed level was left out, few-cluster labels show their interval, and refits with the status would have counted as failed.
 - 2026-12-28: Plan rev 3. Every derived quantity carries its own possible shift through its gradient, tilts count as draws, and refits with the status do not fail.
 - 2026-12-28: The [third plan review](plan-review-3.md) read only the changes: no blocker, 1 major, 3 minors, all adopted in rev 4. The major is a working-model coefficient that compares baseline groups, whose shift cancelled.
+- 2026-12-28: The [independent challenge](independent-plan-review.md) of rev 4, [checked](independent-plan-review-check.md) by a session that did not write the plan: 2 blockers, 2 majors, 4 minors and 1 nit confirmed. The share was averaged over the units that hold a history and not over the policy's population (.011 for a true .19), and a working-model coefficient could escape when the missing history sits in one baseline group. The row is on hold until a repeat has read the fixes.
+- 2026-12-28: Plan rev 5. The share comes from the fit's own weights, unit by unit, and matches the move of the refitted estimate on every law tried with a fitting treatment model. A tilt visit adds nothing. Cost and harm were measured again with real fits, and the registered long-horizon contrasts and few-cluster cells from 14 clusters on lose nothing in the samples fitted.
+- 2026-12-28: Found on the way: `RieszLTMLE` stops with `KeyError: 1.0` on every known policy, also with full support (`riesz/longitudinal.py:679`). It needs a clear refusal and its own row.
