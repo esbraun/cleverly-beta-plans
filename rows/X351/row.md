@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [One-step targeting of a projection depends on the units of its basis](scope.md)
-status: plan rev 3 challenged and checked; amend it, then a repeat on the amendments, before any code; branch `claude/project-thread-ajdwu6`
+status: waiting for independent review: repeat of the plan challenge on the amendments of rev 4, before any code; branch `claude/project-thread-ajdwu6`
 owner: thread "Plan fix for coding-dependent one-step estimates"
-next: write B1, B2, M1 and the minors of [the check](independent-plan-review-check.md) into plan rev 4, then ask for the repeat
+next: the repeat; it reads the amendments for B1, B2, M1 and the ridge only
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: write B1, B2, M1 and the minors of [the check](independent-plan-review-che
 - 2026-12-28: repeat review of rev 2: 1 blocker, 3 minors, 2 nits ([plan-review-r2.md](plan-review-r2.md)). All adopted in rev 3. The log-ratio stopping rule moves to X333 as its R6.
 - 2026-12-28: check of rev 3: the blocker is closed, 3 minors adopted. The plan's own review is closed.
 - 2026-12-28: independent challenge of plan rev 3 ([report](independent-plan-review.md)) and [its check](independent-plan-review-check.md): 0 blockers, 3 majors, 6 minors, by the check's severity. Majors, all found by the challenge: the default test still reads the coding at a loose `tol` (B1), `target_weights=True` left out of the theory (B2), the hazard rule reads another curve than the reported one (M1). A repeat on their fixes is due.
+- 2026-12-28: plan rev 4 answers the challenge: 3 majors and 6 minors adopted. New here: a floor in the default test, because the tried test cannot be met when a row of tiny weight carries a feature alone.
