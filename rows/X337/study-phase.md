@@ -57,6 +57,11 @@ that did not move, so read all four shards again with the tool at the branch hea
   trees alike. The library has withheld it since before X337, and the study's row in `recorded-before.md` says so.
 - Every study whose committed rows differ from the old tree by over .0001 SE already has a row in that ledger for an earlier change.
 
+## Shards of the declared study
+
+- Shard 3 of 3: `claude/project-thread-fogzoq-ckpt` at `3e353729`, 28,261 keys, complete. It stopped once on a usage limit and resumed from its
+  checkpoints with the same command and commit; its log records only the resumed part. No result is read before all three are in.
+
 ## The few-events label
 
 - In the screen, count for every supported cell how often its fits take this label, and how many lose it only through the regression of another visit. If that is more
