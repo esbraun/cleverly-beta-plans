@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: plan rev 4 waiting for independent review
+status: waiting for independent review of plan rev 4, commit `bfa2ff4dc408`
 owner: thread "Plan refusal of unseen policy levels [X355]"
 next: independent challenge of [plan.md](plan.md) rev 4
 ---
