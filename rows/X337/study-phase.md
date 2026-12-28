@@ -109,6 +109,9 @@ All 4 shards are read (236 studies), all with the tool at `df7b4bcf` or later, w
   errors. One fit of a draw writes every cell of this study, so both shards fitted the same draws, and their results are equal to the last digit. Split such a study by draw and not by cell.
 - **All seven shards are read.** 92 studies move in the screen. 89 have their X337 row in `recorded-before.md` at `173c6ca0` of the study branch. `ctmle-derivative` was rerun, `few-cluster-point-estimands` waits
   in `reruns-pending.md`, and `longitudinal-mtp` was rerun.
+- **Six studies that `main` added later are screened** at `768035f6` of the study branch (base `ad1a0f39`, head `3267dcb4`; 5 to 25 draws a cell, every cell). `learned-rule-fold-covariance`,
+  `replicate-thin-projections`, `in-sample-design-width-clusters`, `snmm-few-rows` and `band-t-reference-stochastic` do not move. `few-cluster-longitudinal-msm` moves in 1 of 25 draws, by 4e-5
+  standard errors, and is in `reruns-pending.md` already. No probe, ledger row or page note is needed. A study that `main` registers before the merge needs the same screen (minutes each).
 - **The rerun of `longitudinal-mtp` is registered** at `70b16911` of the study branch (runner commit `922092f2`, about 5.5 hours, no failed fit). One verdict changes, as projected.
   - `crossfit_overfitting/in_sample_control` is red: SE ratio 1.199 (99% 1.177 to 1.221, ceiling .75), coverage .9604, paired coverage gain .009 to .020 (floor .15).
   - The cross-fitted cell is unchanged (SE ratio 1.162) and passes its own rule. It is red through the joint clause of its family.
