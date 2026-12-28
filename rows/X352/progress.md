@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: claimed, S1. Plan rev 7 waits for the independent challenge.
+- State: claimed, S1. Plan rev 8 waits for the independent challenge.
 - Branches: `claude/project-thread-4ydajo` in this repo. No library branch.
 - Open PRs: none.
 - Running jobs: none.
@@ -21,3 +21,4 @@ One dated entry per step, newest last.
 - 2026-12-28: third plan review and plan rev 5.
 - 2026-12-28: plan rev 6, after X334's challenge.
 - 2026-12-28: plan rev 7, after the fourth review and X334's plan rev 9.
+- 2026-12-28: plan rev 8, both orders of the node weights.
