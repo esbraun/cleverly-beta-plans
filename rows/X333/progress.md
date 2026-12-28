@@ -57,3 +57,4 @@ One dated entry per step, newest last.
 - 2026-12-28: repeat of the challenge checked: 0 blockers, 2 majors; rev 6 written. Plan phase done.
 - 2026-12-28: claimed for implementation. R2, R3, R5 and R6 built, with docs and tests, and pushed at `e10062d36b03`.
 - 2026-12-28: implementation review: 1 blocker, 3 majors, 3 minors; all fixed at `f7f3e0afcec0`; PR 1344 opened.
+- 2026-12-28: [repeat review](implementation-review-r2.md) of the fixes: merge, 0 blockers, 0 majors, 1 minor (a test, added). Main is merged in locally; PR 1344 waits for the findings of the independent review and for cleverly-tmle 1340, which merges first and conflicts in the imports of `_strata.py`. The next push holds the merge of main, the added test and the change that names a stratum only when a refusal needs it.
