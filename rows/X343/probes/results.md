@@ -104,7 +104,7 @@ The hazard entries and residuals come from `walk_piece`. More nodes, 100 draws u
 | the same, 80 rows, 200 draws | 200: .935 | 102: .971 | 98: .898 |
 | `LTMLE`, 2 nodes, `early60`, 300 draws | 300: .950 | 17: .647 | 283: .968 |
 | `LTMLE`, 2 nodes, `early40`, 300 draws | 300: .910 | 32: .562 | 268: .951 |
-| hazard, 8 nodes, the same with 24 rows | 100: .960 | 93: .989 | 7: .575 |
+| hazard, 8 nodes, the same with 24 rows | 100: .960 | 93: .989 | 7: .571 |
 | hazard, two causes, 2 nodes, 24 rows, risk .15, the group's risk of the cause at .3 of it | 82: 1.000 | 58: 1.000 | 24: 1.000 |
 | the same, 40 rows, risk .2, both causes at .2 of it | 92: .957 | 59: .932 | 33: 1.000 |
 | hazard, two causes, 300 of 1,000 rows, equal risks: 2 nodes at .05; 10 nodes at .01 | 100: .990; 100: .990 | 0; 1: 1.000 | 100: .990; 99: .990 |
@@ -196,7 +196,7 @@ With the survey weight left in $\ell$, `k40-wt` withholds 105: .905 and `bdose@2
 
 With whole rows in place of their silent part, d is withheld in 92 of 200 fits of `many_1000_10_.2_.03`, covering .978.
 
-**The shares .9 and .8.** A thin group does not depend on .9. Before the .8 and the netting were added, `heavyr` withheld 167: .760 with a share of .8 in place of .9, 116: .655 with .9 and 75: .533 with .95. With .9 kept, the second factor gave on `heavyr`: 116: .655 without it, 108: .639 at .9, 92: .609 at .8 and 52: .442 at .5. On `slope`: 59: .797, 43: .767, 36: .750 and 19: .579.
+**The shares .9 and .8.** A thin group does not depend on .9. Before the .8 and the netting were added, `heavyr` withheld 167: .760 with a share of .8 in place of .9, 116: .655 with .9 and 75: .533 with .95. With .9 kept, the second factor gave on `heavyr`: 116: .655 without it, 108: .639 at .9, 92: .609 at .8 and 52: .442 at .5. On `slope`: 59: .797, 43: .767, 36: .750 and 19: .579. With the .9 alone, `gate.py` withheld 25 of 1,848 varying fits of `msm-low5@24`, all covering, and 20% of the dose fits whose only event sits in the lowest quarter of the high doses.
 
 **Against the thin rows themselves** (`gate.py`), 500 draws a law, 1,000 for the point, projection and blip laws. The classes are those of plan section 2.3. `low`: yes/no, risk .3, falling to .05 with the dose. `low5`: a group at .05 against .5. `ipq`, `ips`: `IPSI` without and with the interaction. `beff9`: risks .9 and .1 by arm in the group. `effw`: the same for a cost and a blip. `early`: node risks in the group and elsewhere, node 1 and node 2.
 
