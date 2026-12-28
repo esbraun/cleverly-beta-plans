@@ -42,7 +42,8 @@ def solve(outcome,initial,submodel,weights,observed=None,*,target_weights=False,
         s=S.score_columns(y,c.observed,H,w,mask); return s,Tm.T@s
     scale=S.score_scale(H,w,mask); s,z=score(cur);first=s;norm=np.linalg.norm(z)
     trace=[S.relative_score(s,scale)];steps=0;tries=0
-    met=lambda:(trace[-1]<=tol and norm<=tol) or (stopping!="relative" and joint_ratio(y,cur.observed,H,w,mask,stop,stopping,Tm,Gm)<=1)
+    cap=tol if stopping=='relative' else min(tol,1e-10)  # a declared rule does not read a looser tol
+    met=lambda:(trace[-1]<=cap and norm<=cap) or (stopping!="relative" and joint_ratio(y,cur.observed,H,w,mask,stop,stopping,Tm,Gm)<=1)
     ok=met()
     while not ok and steps<max_steps and norm>0:
         step=dx*(Tm@(z/norm)); c=apply_logistic(cur,fs,step,alpha); s2,z2=score(c);n2=np.linalg.norm(z2);tries+=1
