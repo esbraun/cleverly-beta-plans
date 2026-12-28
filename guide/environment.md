@@ -121,7 +121,8 @@ in the other. So on a machine that outlives a session, use a throwaway clone whe
 This is the one exception to the single-clone rule in cleverly-tmle's `CLAUDE.md`. Make it with the
 lean clone commands above and bring back only the data the job uses. Name its folder on the job's
 `Scratch:` line ([scratch and caches](studies.md#scratch-and-caches)). Never put it under
-`cleverly/runs`, where the weekly sweep deletes idle folders without a git check. Commit and push
+`cleverly/runs`, where the weekly sweep deletes idle folders without a git check. On the local
+machine put it directly in `~/x151-regen`, where the sweep lists it. Commit and push
 from it, and make the job's checkpoint worktree from it too. A small job keeps using a worktree of
 the lean clone.
 
@@ -136,7 +137,7 @@ Remove the linked worktrees first, then the clone. A throwaway clone goes when t
 registered, or when the check has reported.
 
 If a lean clone's `.git` has grown past about 2 GB, only a new clone in its place shrinks it.
-Replace it when no process uses it and it passes the same checks.
+Replace it when no process or open job uses it or its worktrees, and it passes the same checks.
 
 ## The local machine
 
