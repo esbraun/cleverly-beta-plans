@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan.md](plan.md) rev 15 is coded with tests, docs, study module, design test and pilot script at cleverly-tmle `a3c27f4b`. The implementation review is clean, and the findings of the independent review and its repeat are fixed.
-- Branches: `claude/project-thread-qairtg` in cleverly-tmle, with main `6c3037ae` merged.
+- State: the rule is final at rev 15 of [plan.md](plan.md), reviewed and piloted ([pilot](evidence/pilot/README.md)). The study is declared at cleverly-tmle `1af7b0df`: `canonical_cumulative_bound_omission.py`, `cumulative_bound_omission_properties.py` and `tests/canonical/cumulative_bound_omission/regenerate.py`, which holds the reading of a red cell.
+- Branches: `claude/project-thread-qairtg` in cleverly-tmle, with main `f8088a90` merged.
 - Open PRs: cleverly-tmle [1329](https://github.com/esbraun/cleverly-tmle/pull/1329). Not to be merged before the study is registered. It needs the `full-ci` label before the final merge.
-- Running jobs: none.
+- Running jobs: the declared run in three shards ([brief](brief-run.md)), once handed over. No commit that changes library or study code goes on the run's branches meanwhile.
 - Open decisions: none.
-- Next step: the hold goes once the checking session has compared `a3c27f4b` with its patch. Then the pilot in its own thread ([brief](brief-pilot.md)), the declaration, the run and the registration.
+- Next step: merge the shards (end of the brief), read the gates, then register: `registry.py`, `descriptions.py`, `document.py`, the evidence page with its place in the index, the per-family entries of `test_method_evidence.py`, a test that binds the committed truths, the two audits and `clause-bindings.csv`.
 
 ## Log
 
@@ -30,3 +30,4 @@ One dated entry per step, newest last.
 - 2026-12-27: work resumed after a pause.
 - 2026-12-28: the reach coded and reviewed; [replays with the final code](evidence/final/README.md); the independent review answered at `f1fe16cf`.
 - 2026-12-28: the patch of the repeat applied unchanged at `a3c27f4b`, with one older test (`test_ltmle_multivalue.py`) back at main's version, because the reach shows that interval again.
+- 2026-12-28: pilot read, main merged, study declared. The review of the declaration: no blocker, 1 major (the red-cell reading differed from the plan on two gates), 6 minors, all fixed at `1af7b0df`. The whole path (shards, merge, gates, accounting, publication) was rehearsed on six draws a cell of a separate stream.
