@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Stop point working-model floors from covering unequal weights and site-level terms](scope.md)
-status: free; plan rev 4 final; implementation next
-owner: none
-next: implement [plan.md](plan.md) in a fresh thread, in the order of its section 8. No study run is needed. The finished change needs the independent review before it merges.
+status: implementation in progress (plan rev 4); cleverly-tmle branch claude/project-thread-dc656r
+owner: thread "Correct few-cluster warnings on working models [X339]"
+next: implement [plan.md](plan.md), in the order of its section 8. No study run is needed. The finished change needs the independent review before it merges.
 ---
 
 ## Log
@@ -14,3 +14,4 @@ next: implement [plan.md](plan.md) in a fresh thread, in the order of its sectio
 - 2026-12-27: [plan review](plan-review.md): 0 blockers, 5 majors, 9 smaller, all adopted in rev 2. A one-term model with three strata also read a four-term entry. Skewed covariates cover .81 to .92 without a label when few clusters decide them, so the share check takes `LTMLE`'s bound of .75.
 - 2026-12-27: [repeat review](plan-review-2.md) of rev 2: no blocker or major, 4 minors and 2 nits, all in rev 3. Waiting for the independent challenge.
 - 2026-12-28: the independent challenge found 2 majors and no blocker after its check. [Answers](independent-plan-review-answers.md): plan rev 4. The site-level check now reads both arms together and by singular values, since a site part that differs by arm, or is nearly collinear, passed it. These coefficients already read experimental, so the row moves the floor, status and reason, not the label. The challenge also found the missed recursive call for strata. The plan is final.
+- 2026-12-28: claimed for the implementation phase.
