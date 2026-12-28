@@ -1,13 +1,13 @@
 # X344 plan: count the columns of hazard and dose models, and cap them on the global calibration tests and the dose bound
 
-Rev 1, 2026-12-28
+Rev 2, 2026-12-28
 
 Code is cited at cleverly-tmle `0c2e4d0b`. `interp` is `src/cleverly/validation/_interpretation.py`, `width` is `src/cleverly/_design_width.py`. "Licensed" means that the registry tells
 the user a study measured the reading. p is the number of covariates of a row's scope and d the most columns that one model builds beside the treatment's own.
 
 **In short.** The global calibration tests of the survival and longitudinal fits print `passed=False` for a correct model when that model has many columns for its rows. The bound of a dose shift has the same gap, and it is mild inside today's scope: its limits lose about .007 of coverage when the
 outcome model alone is wide. Both answer to a cap on p and count no columns, because the count of [X328](../../archive/closed/2026-12-25-X328.md) is defined for a point treatment with arms. This row defines the count for hazard, censoring, visit, panel and dose
-models, records it when the fit runs, and gives these rows X328's second cap, d^2/n. A cap at the current cells would take the verdict from the default hazard library, so one new study, `calibration-columns`, measures the tests with that library.
+models, records it when the fit runs, and gives these rows X328's second cap, d^2/n. A cap at the current cells would take the verdict from the default hazard library, so one new study, `calibration-columns`, measures the tests with models as wide as that library can choose.
 No test statistic, p-value, estimate or limit changes. What changes is which readings are licensed.
 
 ## 0. What was checked, and sources
@@ -20,13 +20,15 @@ A rejection rate is that of a **correct** model at level .05 unless the line say
 | 1 | **The rejection rate grows with d^2/n.** Law C, 2,000 rows, `ContinuousSurvivalTMLE`. The cells of `survival-calibration-continuous` have 3 columns | survival, censoring: 3 columns .016, .015 (3,000 fits); 6 (default library, 3 covariates) .022, .013 (600); 20 .032, .022 (600); 30 .058, .078 (.010; 600); 45 .150, .184 (.019; 387). stat/df: .74, .91, 1.07, 1.38 at 6, 20, 30, 45 columns (survival) |
 | 2 | **The columns count, not the covariates.** 20 columns that are 20 covariates, 17 bounded functions of 3 covariates, or the products of 10 covariates and the treatment | survival .030, .032, .045 (.007 to .009); censoring .033, .022, .033; stat/df .83 to .91 in all six |
 | 3 | **16 columns at 2,000 rows hold the size**, also on the laws with heavy censoring (Ch) and a competing cause (Cc). 20 columns come close to .05 | Ch, 16 main terms: .026, .020 (1,200 fits); Ch, 8 covariates with products: .035, .012 (600); Ch, 20 main terms: .052 (.009), .017 (600); Cc, 20 main terms: .032, .040 (600) |
-| 4 | **The same d^2/n at 8,000 rows** (32 columns) gives a similar result | 32 main terms: survival .038 (.015), censoring .031 (.014), stat/df .86 and .83 (160 fits), against .82 to .89 at 16 columns and 2,000 rows |
+| 4 | **The same d^2/n at 8,000 rows** (32 columns) is consistent with the same rate | 32 main terms: survival .038 (.015), censoring .031 (.014), stat/df .86 and .83 (160 fits), against .82 to .89 at 16 columns and 2,000 rows |
 | 5 | **The panel test is far more sensitive.** `LTMLE`, six nodes, 2,000 rows. The cells of `longitudinal-calibration` have 7 columns | survival, censoring: 7 columns .018, .015 (3,000); 16 columns .030, **.058** (.010; 600); 45 columns **.973**, **.997** (300) |
-| 6 | **Power at 16 columns, on the wrong laws.** With main terms it equals that of the 3-column cells. With the default library, or products, one law of four loses half | main terms: NPH .955, CW .91, CWc .92 (200 each). Default library: NPHc .933, CWc **.55** (.045) (120 each); the 3-column cells read .934, .879, .943 (NPHc), .881 (CWc). With the switch of CWc raised from 1.2 to 1.6 the default library reads .95 (.022; 100) |
+| 6 | **Power at 16 columns, on the wrong laws.** With main terms it equals that of the 3-column cells. With products, or with the default library that may choose them, the censoring test loses a quarter to a half | 3-column cells: NPH .934, NPHc .943, CW .879, CWc .881. 16 main terms: NPH .955, CW .91, CWc .92 (200 each). Products alone: NPH , NPHc .910, CW **.56**, CWc **.52** (.035) (200 each). Default library: NPHc .933, CWc **.55**, CW **.64** (.045; 120 each; CW from the [plan review](plan-review.md)). With the switch of CWc raised from 1.2 to 1.6 the default library reads .95 (.022; 100) |
 | 7 | **The dose bound** (cell O5's law, 2,000 rows; 95% limits at the stronger strength; drift in standard errors; "inward" loses coverage). Equal widths drift outward. A wide outcome model alone drifts inward, and its limits cover too little | cell: .06 outward. Pairwise products of 10 covariates in both models: 1.9 outward, coverage 1.0 (300). The same in the outcome model alone: .19 to .24 **inward**, coverage .900 to .935 (.013; 400). Inside every scope of main, so **licensed today**: 20,000 rows, 6 covariates, every product of three inputs in the outcome model (104 columns by the count of section 3), a density with none of the extra covariates: .062 to .082 inward (.005 to .009; 120), 7 errors or more at each end. That costs a 95% limit about .007 of coverage |
 | 8 | **Many density bins** drift outward, so those limits cover more. All these fits are licensed on main | contrast, 4, 13 and 25 atoms with 2 covariates: .08, .22, .41 outward; coverage .944 to .992 (1,500, 800, 600) |
-| 9 | **The nuisance phase alone gives the reading of the full fit** | statistic and p-value equal to the last digit at 3 and at 20 columns; about 1.2 s against 3.5 s |
-| 10 | **Continuous-time longitudinal fits** hold the size with 14 to 16 columns and keep their power with the default library | size at 2,000 rows, survival and censoring: 16 main terms .007, .013 (300); default library, 14 columns, .020, .000 (100). Power, default library: .98 (survival, 4,000 rows, 60), 1.00 (censoring, 8,000 rows, 32) |
+| 9 | **The default library mostly fits the narrower model.** It chooses one member per fold. On a correct main-terms law that is main terms, so a cell with the default library records 16 columns and fits 8 | law C, 8 covariates: 315 of 320 choices were main terms; law CT: 143 of 160 ([plan review](plan-review.md), finding 1) |
+| 10 | **16 columns that matter hold the size too**: added columns with effects, lognormal columns, indicators of 3% prevalence, on laws C, Cc and Ch | six laws, both curves: .020 to .040 (.006 to .008; 600 each) ([plan review](plan-review.md), numerical checks) |
+| 11 | **The nuisance phase alone gives the reading of the full fit** | statistic and p-value equal to the last digit at 3 and at 20 columns; about 1.2 s against 3.5 s |
+| 12 | **Continuous-time longitudinal fits** hold the size with 14 to 16 columns and keep their power. Many more columns do move the test | size at 2,000 rows, survival and censoring: 16 main terms .007, .013 (300); 16 columns with products .005, .015 (200); 45 main terms **.33, .45** (.05; 100), visit .05. Power at 14 columns: products alone .98 (survival, 4,000 rows, 60) and .97 (censoring, 8,000, 32); default library .98 (survival, 4,000 rows, 60), 1.00 (censoring, 8,000, 32) |
 
 The scope file says that the drift of the dose bound "rests on theory and was not run". It has now been run, and finding 7 replaces that sentence.
 
@@ -52,14 +54,14 @@ The scope file says that the drift of the dose bound "rests on theory and was no
 **What a user sees.** A default `ContinuousSurvivalTMLE` with up to 8 covariates at 2,000 rows (3 today) gets a verdict. The default library of a continuous-time longitudinal fit with 3 covariates keeps its verdict at the sizes that the rows allow. A fit past a cap, or with a learner whose columns cannot be read, keeps its
 statistic and p-value, prints no verdict, and names the cause.
 
-**Refused**, each with the existing texts of the plain-word mismatches (`interp:5140`): "a model with more columns for this number of rows than studied" and "a model whose columns for this number of rows cleverly cannot count". No new refusal text is needed.
+**Refused**, each with the existing texts of the plain-word mismatches (`interp:5135` to `:5152`): "a model with more columns for this number of rows than studied" and "a model whose columns for this number of rows cleverly cannot count". No new refusal text is needed.
 
 **Out of scope**
 
 - A test corrected for the estimation of the curves. Its null distribution with d growing is a new limit theorem, so it is a method of its own.
 - `path_step` and `censored_pit_local`. More nuisance error makes them reject less, and a rejection is their only verdict (X328, finding 9).
 - The bins of a dose density. Their own columns are not counted, because they move the limits outward (finding 8).
-- A dose bound through a classifier ratio. No row covers it (`ratio_routes`, `interp:3060`).
+- A dose bound through a classifier ratio. No row covers it (`ratio_routes` in `_SG_DESIGNS`).
 
 **How it fits with X328.** X328 (merged, cleverly-tmle PR 1326) put p^2/n on these seven rows and d^2/n on the arm rows only, and named this row for the rest. X344 completes it: the same axis, the same slack (`exceeds_studied`), the same rule that a cap is the largest value of the row's own cells, the same treatment of
 unknown learners, and the same recording at fit time. It changes no arm row and no cap that X328 set elsewhere. X328 raised no cap because it ran no study; the raised p^2/n of `censored_pit` comes from the new cells.
@@ -74,11 +76,11 @@ X336 touched none of `_interpretation.py`, `_design_width.py` and `survival/`. N
 **What the estimate of F adds.** Let e = F_hat - F for a correct model with d columns, fitted on the other folds. A bin's mass moves by a term linear in e and one of order e^2.
 
 - The linear part has mean zero over the training samples to first order. The held-out rows that it moves also serve as training rows for the other folds, and the two effects offset, as they do when a goodness-of-fit test uses fitted parameters. That is why the committed cells reject .009 to .016 and not .05.
-- The second-order part has mean of order E[e^2] = O(d/n) and one sign across units. Over the standard error n^(-1/2) it is a shift of order d/sqrt(n), so the noncentrality of the Wald statistic is of order d^2/n.
+- The second-order part follows the curvature of F in the fitted index. Its mean is of order E[e^2] = O(d/n), and nothing makes it vanish within a bin. Over the standard error n^(-1/2) it is a shift of order d/sqrt(n), so the noncentrality of the Wald statistic is of order d^2/n.
 
 At a fixed cap on d^2/n the noncentrality is bounded at every n. At a fixed cap on d/n, or on p, it is not. Finding 1 shows the shape: stat/df grows with d^2/n, and at equal d it does not matter whether the columns are covariates, functions of three covariates or products with the treatment (finding 2).
 
-**The panel.** An `LTMLE` survival curve is a product over nodes, each node fits its own d coefficients on its own shrinking risk set, and the second-order errors add. The constant in front of d^2/n is therefore larger and depends on the number of nodes. The row allows six nodes only (`interp:2790`), so the constant is that of its cells.
+**The panel.** An `LTMLE` survival curve is a product over nodes, each node fits its own d coefficients on its own shrinking risk set, and the second-order errors add. The constant in front of d^2/n is therefore larger and depends on the number of nodes. The row allows six nodes only (`interp:2792`), so the constant is that of its cells.
 
 **The dose bound.** The row covers in-sample fits. In sample, a wide outcome model makes the residual variance sigma^2 too small by O(d_Q/n), which pulls both ends inward. A wide density model makes nu^2 too large by O(d_g/n), which pushes them outward. Which one wins depends on the two widths. The cells had both, and
 with equal widths the outward part wins on this law (finding 7). The dangerous fit has a wide outcome model beside a narrow density. The cap takes the larger of the two counts, so it bounds both.
@@ -93,7 +95,7 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 
 - *No cap both holds the size and spares the default fit.* It does: with 16 columns at 2,000 rows the two tests reject at most .035 (finding 3), against a ceiling of .075 and a nominal level of .05. The default library with 3 covariates has 6.
 - *A version that knows the truth is no better.* The true curves reject .048 to .064 (committed cells O1 to O3), which is the best any repair can do. The capped test rejects less than that, so a corrected test would gain nothing in size inside the cap.
-- *The d^2/n law fails at other sizes, so that a cap measured at 2,000 rows does not carry.* It carries to 8,000 rows with 32 columns (finding 4).
+- *The d^2/n law fails at other sizes, so that a cap measured at 2,000 rows does not carry.* At 8,000 rows with 32 columns the pilot is consistent with the law (finding 4, 160 fits). Cell S5 settles it.
 
 **2. Which routes reach the code?** The count is read once per fit and compared once, in `CalibrationScope.mismatches`.
 
@@ -102,7 +104,8 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 | folds | covered: ten-fold only, as today. In-sample readings are withheld before the registry |
 | repeats, clusters, weights, competing panels, other node counts | refused already: no affected row covers them |
 | `SurvivalCTMLE`, iterated means, a joint network, an end-of-study outcome | refused already by method and procedure; the count reads infinite where it is asked |
-| default libraries of the Cox estimators | covered: counted, and run by the new study |
+| default libraries of the Cox estimators | covered: counted by the widest member, and run by the new study |
+| selection inside a library | covered. The count is what the library *may* fit, and the fold's choice is often narrower (finding 9). So the cells that support a cap use one member that always builds the columns, and default-library cells run beside them |
 | default library of `LTMLE` or of a dose (Super Learner with trees and a lasso) | counts no column, as in X328; the covariate cap answers |
 | a user's Cox subclass, a stratified Nelson-Aalen on a covariate, any other class | refused as uncounted unless it declares `cleverly_design_columns`. Tests: section 4 |
 | stored copies | the count is stored with the fit. A learner changed after the fit does not change it (test 5) |
@@ -111,7 +114,7 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 | empty cells, unconverged Cox fits | untouched: the fit refuses or warns before a reading. The pilots had 0 errors |
 | the clock that was not wide | covered: each clock reads its own library only, so a wide visit model does not withdraw the survival reading |
 
-**3. Which input would break the rule?** Tried: columns that are covariates, bounded functions, or products (findings 2, 3); heavy censoring and a competing cause (finding 3); 8,000 rows (finding 4); the panel (finding 5); a wide outcome model beside a narrow density (finding 7); many bins (finding 8).
+**3. Which input would break the rule?** Tried: columns that are covariates, bounded functions, or products (findings 2, 3, 10); heavy censoring and a competing cause (finding 3); 8,000 rows (finding 4); the panel (finding 5); a wide outcome model beside a narrow density (finding 7); many bins (finding 8).
 
 - The panel broke the idea of one cap for all tests. With 16 columns at 2,000 rows its censoring test already rejects .058, and with 45 it rejects .997. It keeps the cap of its own cells.
 - The products of the treatment and the covariates cost power on one wrong law (finding 6). The size holds there. The study measures it, and the row says it.
@@ -119,23 +122,27 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 **4. What ends the row?**
 
 - A size cell of the study fails. Its row then falls back to the cap that its remaining cells support: 3^2/2,000 for `censored_pit`, 7^2/4,000 and 7^2/8,000 for continuous-time `path_pit`. The default library loses its verdict there, which is a correct outcome and not a reason to move the ceiling.
-- The control at 45 columns does *not* over-reject. Then columns are not the cause, and the row stops with no change.
+- The control K1 at 45 columns does *not* over-reject. Then columns are not the cause, and the row stops with no change.
+- No switch size passes the step-up rule of section 5 for a curve. Then that curve has no wide power cell, and its cap falls back as above.
 - The count cannot be read at fit time for one of the five kinds without fitting. Then that kind is infinite, and the row ships for the others.
 
 ## 3. Code
 
 1. **`width`: the Cox count.** `hazard_columns(library, covariates) -> float`, the widest member. `CoxHazard` by exact type: 0, q or 2q for `terms` "treatment", "main" and "interaction", with q the columns of the design beside the treatment (`survival/cox.py`). The penalty is ignored. `StratifiedNelsonAalen` by exact
-   type: 0 when `by` names the treatment alone, else infinite. Any other class: its `cleverly_design_columns(columns)` declaration, less the treatment's column, else infinite. An exception reads infinite, as in `arm_model_columns` (`width:516`).
+   type: 0 when `by` names the treatment alone, else infinite. Any other class: its `cleverly_design_columns` declaration, read by `_declared` (`width:848`) as
+   the larger of the total less the treatment's column and the count without the treatment, as `_countable` does; else infinite. An exception reads infinite, as in `arm_model_columns` (`width:516`).
 2. **`width`: the panel count.** `node_columns(learner, data)`: the largest `_countable(learner, columns, treatment, indicators=True)` (`width:546`) over the nodes, on `data.history_design(t, include_current=True)`. The survival clock reads the learner that fits the node hazards, and the censoring clock the learner that fits the
    censoring nodes, with the fallback that the fit itself uses. A joint network reads infinite.
 3. **`width`: the dose count.** `arm_model_columns` becomes `model_columns`, with a branch for a continuous dose.
    - Outcome model: the covariates and the dose block (`CausalData.treatment_block`). When every recorded dose is a declared atom, the block of k atoms counts as k arms, because the dose is a linear combination of their indicators. This gives 9 for the cell (2 covariates, 4 atoms, all pairwise products).
-   - Density model: the hazard table of `learners/density.py` (`_long_expansion`), with the bin block in the place of the treatment block and `indicators=True`. The bins' own columns are left out and their products with the covariates count. The cell gives 9 again.
+   - Density model: the hazard table of `learners/density.py` (`_long_expansion`), with the bins in the place of the treatment and `indicators=True`. With h hazards the block holds the index and h - 1 indicators, and one of these h columns repeats the intercept, so
+     h - 1 columns are passed. A learner that takes the index alone (`_index_only`, `density.py:1491`) has one numeric column and `indicators=False`. The bins' own columns are left out and their products with the covariates count. The cell gives 7, below the 9 of its outcome model.
    - A classifier ratio reads infinite. A vector treatment stays `None`: no affected row covers it.
 4. **Recording.** `ContinuousSurvivalRecord` (`survival/engine.py:260`) gains `hazard_columns` and `censoring_columns`; `ContinuousLongitudinalRecord` (`survival/longitudinal.py:235`) those and `visit_columns`; `LongitudinalConfig` (`longitudinal/estimator.py:2064`) `hazard_columns` and `censoring_columns`, set on a fit with
-   `survival_model="hazard"`. Each is filled where the record is built (`engine.py:2352`, `survival/longitudinal.py:2377`, `estimator.py:8626`). The default is `"unread"`, and a reader that meets it counts the live estimator, as `fit_configuration` does (`interp:524`). `TMLE` records through the renamed function (`estimators/tmle.py:5225`).
+   `survival_model="hazard"`. Each is filled where the record is built (`engine.py:2352`, `survival/longitudinal.py:2377`, `estimator.py:8626`). The fields of the two records are required, because each record is built in one place; the study's stand-in results
+   (`longitudinal_calibration.py:639`, `:694`) fill them too. On `LongitudinalConfig` the default is `"unread"`, for a fit without a hazard model, and it reads infinite. `TMLE` records through the renamed function (`estimators/tmle.py:5225`).
 5. **`interp`.** `censored_pit_configuration` (`:969`) and `path_calibration_configuration` (`:1062`) set `fitted_columns` from the clock's own count. `_censored_pit_rows`, `_path_calibration_rows` and `_SG_COLUMNS["O5"]` take the caps of section 1, each written as d^2 / n of its cells beside the comment that names them.
-   `path_step` and `censored_pit_local` keep `None`. `_crowding_of_a_test` says what is capped, with the 45-column figures as the reason, and `_crowding` loses its `counted=False` form, which no row uses any more.
+   `path_step` and `censored_pit_local` keep `None`. `_crowding_of_a_test` says what is capped and takes its reason from the row's own test: the 45-column figures of K1 for `censored_pit`, those of K2 for continuous-time `path_pit`, finding 5 for the panel. And `_crowding` loses its `counted=False` form, which no row uses any more.
 6. **Study cells.** The four Cox rows cite the new cells beside the committed ones (`StudyCells`). `check_scope_containment` (`:5256`) then reads the largest passing value of each kind of cell and takes the smaller of the two.
 7. **Docstrings** of `FitConfiguration.fitted_columns` (`:233`) and `CalibrationScope.columns_squared_per_row_max` name the five kinds. The methods page gets the declaration for a hazard class.
 
@@ -147,61 +154,74 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 | --- | --- | --- | --- |
 | 1 | the Cox count | the count equals the number of coefficients of the fitted member less the treatment's, for each `terms` value, 1 to 5 covariates, both Cox estimators, and the default library | count q for "interaction"; leave the interaction member out of the library |
 | 2 | the panel count | the count equals the largest coefficient count over the fitted node models, less the treatment, on law LD and with degree-2 features | read the first node only |
-| 3 | the dose count | the count equals the rank of the fitted design less that of the treatment or bin block with the intercept, for the cell, for 13 atoms, and for a dose with no atoms | drop the bin products; count the atoms as the raw block |
-| 4 | unknown classes | a Cox subclass, a stratified Nelson-Aalen on a covariate, a `ColumnTransformer` and a user class read infinite and are descriptive; the same user class with a declaration is counted | `None` in place of infinite |
+| 3 | the dose count | the count equals the rank of the fitted design less that of the treatment or bin block with the intercept, for the cell, for 13 atoms, for a dose with no atoms, and for a density learner that takes the bin index alone | drop the bin products; count the atoms as the raw block; count h bin columns |
+| 4 | unknown classes | a Cox subclass, a stratified Nelson-Aalen on a covariate, a `ColumnTransformer` and a user class read infinite and are descriptive; the same user class with a declaration is counted, and so is one that drops the treatment's column and keeps its products | `None` in place of infinite; the total less one alone |
 | 5 | the record | a fit whose library is changed afterwards, and one that is saved and loaded, keep their count | read the live estimator |
 | 6 | each clock reads its own library | a fit with a wide visit library keeps its survival verdict and loses the visit reading's coverage only | one maximum for all clocks |
 | 7 | each cap | every configuration that main licenses among the committed cells stays licensed; a fit inside every other axis and past the cap is descriptive and names the columns. One per row | drop the axis from each row in turn |
 | 8 | the cap equals the cells | recomputed from the recorded configurations | raise each cap by 1% |
 | 9 | at the cap | every integer (d, n) on a cap up to 100,000 rows is inside, and d + 1 is outside | remove the slack |
 | 10 | the failing fits of section 0 | law C with 45 columns of 3 covariates, and the wide outcome model of finding 7, are descriptive on the columns axis alone | the scope of main |
-| 11 | what must not move | statistic, p-value and limits are bitwise equal to main on one fit of each kind | |
+| 11 | **the cells fit what they claim** | every size or power cell cited for a columns cap fits that many columns on every fold, read from the fitted models | the default-library cell, which must fail this test |
+| 12 | what must not move | statistic, p-value and limits are bitwise equal to main on one fit of each kind | |
 
-`test_crowded_fits_registry.py:173`, `test_survival_calibration_continuous_registry.py`, `test_longitudinal_calibration_registry.py`, `test_sensitivity_limit_coverage_registry.py`, `test_design_width.py` and `test_check_summaries.py` hold sentences or caps that change. Test 1 to 4 are fast; fits use small n.
+`test_crowded_fits_registry.py` (`:173`, `test_the_survival_calibration_page_states_the_boundary`, `test_a_capped_row_says_which_models_it_leaves_out`), `test_survival_calibration_continuous_registry.py`, `test_longitudinal_calibration_registry.py`, `test_sensitivity_limit_coverage_registry.py`, `test_design_width.py` and `test_check_summaries.py` hold sentences or caps that change. Test 1 to 4 are fast; fits use small n.
 
 ## 5. Study: `calibration-columns`
 
 A new registered study in `tests/studies/calibration_columns.py` and `tests/canonical/calibration_columns`. Laws, folds, bins, reading and thresholds are those of `survival-calibration-continuous` and `longitudinal-calibration`; only the columns change. Extra covariates are independent standard normal, in no hazard.
 
-| cell | law | n | covariates | library | d | role | draws |
+| cell | law | n | covariates | library | d fitted | role | draws |
 | --- | --- | ---: | ---: | --- | ---: | --- | ---: |
-| S1, S2, S3 | C, Cc, Ch | 2,000 | 8 | default | 16 | size, both curves | 3,000 each |
+| S1, S2, S3 | C, Cc, Ch | 2,000 | 8 | interaction alone | 16 | size, both curves | 3,000 each |
 | S4 | C | 2,000 | 3, and 13 bounded functions of them | main | 16 | size, both curves | 3,000 |
-| S5 | C | 8,000 | 16 | interaction | 32 | size, both curves | 3,000 |
-| P1, P2 | NPH, NPHc | 2,000 | 8 | default | 16 | power, survival | 1,000 each |
-| P3, P4 | CW, CWc | 2,000 | 8 | default | 16 | power, censoring | 1,000 each |
-| R1 | CWc at the switch of `survival-calibration-continuous` | 2,000 | 8 | default | 16 | reading, no gate | 1,000 |
+| S5 | C | 8,000 | 16 | interaction alone | 32 | size, both curves | 3,000 |
+| D1, D2, D3 | C, Cc, Ch | 2,000 | 8 | default | 8 or 16 | size, both curves | 3,000 each |
+| P1, P2 | NPH, NPHc, switch by the rule below | 2,000 | 8 | interaction alone | 16 | power, survival | 1,000 each |
+| P3, P4 | CW, CWc, switch by the rule below | 2,000 | 8 | interaction alone | 16 | power, censoring | 1,000 each |
+| R1 to R4 | NPH, NPHc, CW, CWc at the registered switches (.8, 1.2, 1.1, 1.2) | 2,000 | 8 | default | 8 or 16 | reading, no gate | 1,000 each |
 | K1 | C | 2,000 | 3, and 42 bounded functions | main | 45 | control: must over-reject, both curves | 1,000 |
-| T1 | CT | 2,000 | 3 | default | 14 | size, survival and censoring; visit is a reading | 3,000 |
-| T2 | CTn-d | 4,000 | 3 | default | 14 | power, survival | 1,000 |
-| T3 | CTn-c | 8,000 | 3 | default | 14 | power, censoring | 1,000 |
+| T1 | CT | 2,000 | 3 | interaction alone | 14 | size, survival and censoring; visit is a reading | 3,000 |
+| T2 | CTn-d | 4,000 | 3 | interaction alone | 14 | power, survival | 1,000 |
+| T3 | CTn-c | 8,000 | 3 | interaction alone | 14 | power, censoring | 1,000 |
+| T4 | CT | 2,000 | 3 | default | 7 or 14 | size, survival and censoring | 3,000 |
+| K2 | CT | 2,000 | 41 | main | 45 | control: must over-reject, survival and censoring; visit is a reading | 1,000 |
 
-S4 passes the covariate cap as a passed design of 16 inputs, so its recorded p is 16; it supports the columns axis and is not used for the covariate cap. The registry reads that cap from S1 to S3, where p = 8.
+The rows cite S1 to S5, P1 to P4 and T1 to T3 for the columns cap, because only those fit the width. D1 to D3 and T4 are gated and cited beside them, since the default library is what users run. The study publishes, per cell, the share of folds that chose each member.
+S4 records p = 16, but containment takes the smaller of the size and the power cells, so P1 to P4 hold the covariate cap at 8^2/2,000 and p/n at 8/2,000.
 
-**Gates**, unchanged from the two studies: size, 95% Wilson upper limit at most .075; power, 95% Wilson lower limit at least .75. Control K1: Wilson lower limit above .075 on both curves. It targets the failure that a cap does nothing because the study cannot see over-rejection.
+**Gates**, unchanged from the two studies: size, 95% Wilson upper limit at most .075; power, 95% Wilson lower limit at least .75. K1: Wilson lower limit above .075 on both curves. It targets the failure that a cap does nothing because the study cannot see over-rejection. K2 is the same control for the continuous-time path test, with the same gate.
 
-**The switch of the wrong laws.** `survival-calibration-continuous` declared, for each wrong law, the first switch size whose median noncentrality reaches 20 at 2,000 rows (`survival_calibration_continuous_switch.py`). The same search, with the same target, pairs and step, runs with the default library and 8 covariates before the declaration,
-on seeds of its own. Its result is declared with the study. This is the published rule applied to the fit under test, and not a law tuned to pass: R1 keeps the old switch, and its rate is printed in the row's sentence whatever it is.
+**The switch of the wrong laws.** At the registered switches the wide models detect less (finding 6), so a power cell there would fail, and that says something true about the test. Power is therefore measured at a stated larger error, and the loss is published.
 
-**What the fits run.** The reading takes the curves before targeting, so the study runs the nuisance phase alone, as `longitudinal-calibration` does for its CT cells (`ct_fit`). The equality of the two routes is a test (as `ct_standin_matches`): 20 keys per estimator, statistic and p-value bitwise equal. It already holds on the pilots (finding 9).
+- The registered study chose its sizes in two steps: a large-sample noncentrality search (`survival_calibration_continuous_switch.py`), and a step-up of .1 for NPH and NPHc after pilots read .77 and .81.
+- The rule here, fixed before any pilot of it runs: start at the registered switch; run 400 fits of the cell on seeds of their own; if they reject less than .85, raise the switch by .1 and run 400 new ones; stop at the first size that reads .85 or more, or after 10 steps. The declaration states the size reached and every pilot rate.
+  One pilot was seen before the rule was written: CWc at 1.6 with the default library, .95 (finding 6). It is not used.
+- If no size passes, that curve has no wide power cell and section 2a, question 4 applies.
+- R1 to R4 keep the registered switches. Their rates go in the row's sentence whatever they are, so a reader learns how much less the default library detects of the same error.
 
-**Pass probability** (`size_pass_probability`, `power_pass_probability` of the registered module). Twelve size readings, six power readings and two controls are gated.
+T2 and T3 keep the registered laws CTn-d and CTn-c, where finding 12 shows no loss.
+
+**What the fits run.** The reading takes the curves before targeting, so the study runs the nuisance phase alone, as `longitudinal-calibration` does for its CT cells (`ct_fit`). The equality of the two routes is a test (as `ct_standin_matches`): 20 keys per estimator, statistic and p-value bitwise equal. It already holds on the pilots (finding 11).
+
+**Pass probability** (`size_pass_probability`, `power_pass_probability` of the registered module). Twenty size readings, six power readings and four controls are gated.
 
 | gate | rate assumed | from | probability |
 | --- | ---: | --- | ---: |
-| each size reading, 3,000 fits | .05 | above every pilot at 16 columns or fewer (highest .035) | .9999 |
+| each size reading, 3,000 fits | .05 | above every pilot at 16 columns or fewer (highest .045, at 20 columns of finding 2; .040 at 16) | .9999 |
 | the same | .055 | a worse case | .993 |
-| each power reading, 1,000 fits | .85 | the switch search aims at the noncentrality whose committed cells read .879 to .943 | above .9999 |
+| each power reading, 1,000 fits | .85 | the step-up rule accepts no pilot below it | above .9999 |
 | the same | .80 | a worse case | .967 |
 | each K1 reading, 1,000 fits | .15; .13 | finding 1; a worse case | above .9999; .9999 |
+| each K2 reading, 1,000 fits | .33; .20 | finding 12; a worse case | above .9999 |
 
-Joint, at the assumed rates: .999. With two size readings at .055 and one power reading at .80: .95. Both are above .90. A design test computes the joint figure again from the declared numbers, and after the switch search a pilot of 200 fits per power cell must read at least .85 before the declaration.
+Joint, at the assumed rates: .998. With two size readings at .055 and one power reading at .80: .95. Both are above .90. A switch whose true power is .80 passes one pilot of 400 with probability below .01. A design test computes the joint figure again from the declared numbers.
 
-**Cost** in core-hours, from the pilots' times: S1 to S3 10, S4 1, S5 11, P1 to P4 and R1 6, K1 1, T1 9, T2 7, T3 13, the switch search about 2. In all about 60; budget 90. Cloud shards, no Google Cloud spending.
+**Cost** in core-hours, from the pilots' times: S1 to S3 3, S4 1, S5 11, D1 to D3 10, P1 to P4 1, R1 to R4 5, K1 1, T1 5, T2 3, T3 8, T4 9, K2 3, the step-up pilots at most 5. In all about 65; budget 90. Cloud shards, no Google Cloud spending.
 
 **Comparator.** None. No maintained package computes a censored calibration test; `equivalence.csv` stays empty and valid, as in the two studies.
 
-**Declared reading of a red cell.** A size cell that fails is confirmed on 3,000 fresh draws once. A confirmed failure is a result: the cap falls back as section 2a, question 4 says, and the page prints the failed cell. No ceiling moves. A red power cell leaves the row without its wider cap. A red K1 stops the row.
+**Declared reading of a red cell.** A size cell that fails is a result: the cap falls back as section 2a, question 4 says, and the page prints the failed cell. No ceiling moves. A red power cell leaves the row without its wider cap. A red K1 stops the row. A red K2 leaves the continuous-time path rows at today's caps. If a default-library cell fails while the wide cells pass, the wide cap does not ship, because it would license the fit that failed.
 
 **Registered studies on the changed path.** `survival-calibration-continuous`, `longitudinal-calibration`, `ovb-limit-coverage` and `ovb-limit-default-level` **stand**: no number that they record moves. Each gains a configuration axis that is recomputed from its declared learners (test 7). Nothing reruns.
 
@@ -212,10 +232,10 @@ cap. Every other refutation, validation and sensitivity operation is unchanged, 
 
 ## 7. Docs
 
-- `docs/technical-reference/validation-methods.md`, "Covariates and columns against the rows" (:2245): the count for the five kinds, the caps, and why the panel's is tighter.
-- `continuous-time-survival.md` (~:750), `continuous-time-longitudinal.md` (~:322) and the panel page of the same test: which columns count, and that a rejection past the cap is no verdict.
+- `docs/technical-reference/validation-methods.md`, "Covariates and columns against the rows" (:2245): the count for the five kinds, the caps, and why the panel's is tighter. Its line "Two kinds of row ... count no columns" (:2276) goes.
+- `continuous-time-survival.md` (:749 to :752, which also states the caps in words), `continuous-time-longitudinal.md` (~:322) and `longitudinal-tmle.md`, "Calibration of the fitted hazards": which columns count, and that a rejection past the cap is no verdict.
 - `method-evidence/survival-calibration-continuous.md` (:141, :228), `longitudinal-calibration.md` (:226) and `ovb-limit-coverage.md` (:168): replace "not counted".
-- A new page `method-evidence/calibration-columns.md`, its entries in `evidence.md` and the technical index, and the study registry.
+- A new page `method-evidence/calibration-columns.md`, its row in `method-evidence/validation-grid.md`, its entries in `evidence.md` and the technical index, and the study registry.
 - `user-guide/methods-learners.md` (:559): `cleverly_design_columns` for a hazard class.
 - `docs/roadmap.md` has no X344 entry. `tests.docs_impact` lists the rest.
 
@@ -223,7 +243,7 @@ cap. Every other refutation, validation and sensitivity operation is unchanged, 
 
 1. The counts and their tests (section 3, items 1 to 4).
 2. The axis on the panel and dose rows, whose caps need no study.
-3. The study module, the switch search, the design test with the joint pass probability, then the declaration.
+3. The study module, the step-up pilots, the design test with the joint pass probability, then the declaration.
 4. Implementation review and the independent review of the finished change, then the study in a run-only thread.
 5. The caps of the four Cox rows, the sentences and the pages, from the committed cells.
 
@@ -231,6 +251,6 @@ Until step 5 the Cox rows keep today's caps on main: one pull request holds all 
 
 ## 9. Open questions
 
-1. **Should `censored_pit` get wider covariate caps in this row?** Yes. The cells that support d = 16 must hold 8 covariates to run the default library, so the wider cap costs no fit. Without it, a cap on columns that the default library reaches at 8 covariates would never bind.
+1. **Should `censored_pit` get wider covariate caps in this row?** Yes. The cells that support d = 16 with products hold 8 covariates, so the wider cap costs no fit. Without it, a cap on columns that the default library reaches at 8 covariates would never bind.
 2. **Should the panel get a study for a wider cap?** No. The pilot at 16 columns rejects .058, too near the ceiling to declare a cell on.
 3. **Should the bins of a dose count?** No (finding 8). Counting them would withdraw the row from every dose with the default bins up to about a million rows, for an error on the safe side.
