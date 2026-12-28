@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan.md](plan.md) rev 15 is coded with tests, docs, study module, design test and pilot script at cleverly-tmle `f1fe16cf`. The implementation review is clean, and the six findings of the independent review are fixed.
+- State: [plan.md](plan.md) rev 15 is coded with tests, docs, study module, design test and pilot script at cleverly-tmle `a3c27f4b`. The implementation review is clean, and the findings of the independent review and its repeat are fixed.
 - Branches: `claude/project-thread-qairtg` in cleverly-tmle, with main `6c3037ae` merged.
 - Open PRs: cleverly-tmle [1329](https://github.com/esbraun/cleverly-tmle/pull/1329). Not to be merged before the study is registered. It needs the `full-ci` label before the final merge.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the short repeat of the independent review. Then the pilot in its own thread ([brief](brief-pilot.md)), the declaration, the run and the registration.
+- Next step: the hold goes once the checking session has compared `a3c27f4b` with its patch. Then the pilot in its own thread ([brief](brief-pilot.md)), the declaration, the run and the registration.
 
 ## Log
 
@@ -29,3 +29,4 @@ One dated entry per step, newest last.
 - 2026-12-26: CI repair by another session: `93253c53`, and X327 merged at `72a83545`. CI passed.
 - 2026-12-27: work resumed after a pause.
 - 2026-12-28: the reach coded and reviewed; [replays with the final code](evidence/final/README.md); the independent review answered at `f1fe16cf`.
+- 2026-12-28: the patch of the repeat applied unchanged at `a3c27f4b`, with one older test (`test_ltmle_multivalue.py`) back at main's version, because the reach shows that interval again.
