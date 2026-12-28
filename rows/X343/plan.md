@@ -1,10 +1,10 @@
 # X343 plan: no interval for a working-model estimate that rows of one outcome value decide
 
-Rev 5, 2026-12-28
+Rev 6, 2026-12-28
 
-Code is cited at cleverly-tmle `018cb821`, the head of PR 1333 (X336), because this row is built on it. `leverage` is `src/cleverly/inference/_projection_leverage.py`, `influence` is `src/cleverly/inference/influence.py`, `msm`, `blip` and `hazard` are in `src/cleverly/longitudinal/`. Numbers are in [probes/results.md](probes/results.md).
+Code is cited at cleverly-tmle `018cb821`, the head of PR 1333 (X336), which is on main since. `leverage` is `src/cleverly/inference/_projection_leverage.py`, `influence` is `src/cleverly/inference/influence.py`, `msm`, `blip` and `hazard` are in `src/cleverly/longitudinal/`. Numbers are in [probes/results.md](probes/results.md).
 
-**In short.** When the rows that decide a coefficient all have the same outcome, the data show no noise there and the standard error leaves it out. X327 closed this for structural nested means. This row closes it for every working-model and projection coefficient. At each node it asks whether the rows with the largest loadings on either side share one outcome value, and it withholds the interval when more than a tenth of the variance would lie in such rows. The defect is wider than the scope says: it also hits point fits, `SDR`, `IPSI`, survival and hazard fits, blips, yes/no outcomes, and continuous modifiers with a few high values. Where the deciding rows share one value, today's intervals covered .01 to .86 on 17 laws. No estimate and no shown standard error changes.
+**In short.** When the rows that decide a coefficient all have the same outcome, the data show no noise there and the standard error leaves it out. X327 closed this for structural nested means. This row closes it for every working-model and projection coefficient. At each node it asks whether the rows with the largest loadings on either side share one outcome value, and it withholds the interval when more than a tenth of the variance would lie in such rows. The defect is wider than the scope says: it also hits point fits, `SDR`, `IPSI`, survival and hazard fits, blips, yes/no outcomes, continuous doses, continuous modifiers with a few high values, and the calibration slope of a score, whose interval reads `supported` today. Where the deciding rows share one value, today's intervals covered .01 to .86 on 17 laws, and 0 to .30 for the slope of a score whose high values have no event. No estimate and no shown standard error changes.
 
 ## 0. Sources read
 
@@ -22,7 +22,7 @@ No paper was read. The plan makes no claim that needs one: section 2 is arithmet
 
 1. An estimate takes `few_deciding_units_plugin`, and no interval, when more than a tenth of its variance would lie in rows whose outcome never varies, as section 2.2 defines them.
 2. An estimate with 1% to 10% there keeps its interval under `sparse_arm_plugin`, with the reason `CONSTANT_OUTCOME_REASON`.
-3. Both hold for `LTMLE(msm=)`, `SDR(msm=)` and `IPSI(msm=)`, `LTMLE(survival_model="hazard", msm=)`, `BlipProjection`, point `msm`, `effect_modification` projections of every point estimator, and the calibration coefficients of `assess_score()`. They hold for every outcome type and link, and for contrasts, curve points and groups of these.
+3. Both hold for `LTMLE(msm=)`, `SDR(msm=)` and `IPSI(msm=)`, `LTMLE(survival_model="hazard", msm=)`, `BlipProjection`, point `msm` with a discrete or a continuous dose, `effect_modification` projections of every point estimator, and the calibration coefficients of `assess_score()`. They hold for every outcome type and link, and for contrasts, curve points and groups of these.
 
 **Changes for a user.** Good intervals are lost with the bad ones. The rule sees that no noise was observed, not whether the interval misses.
 
@@ -33,6 +33,8 @@ No paper was read. The plan makes no claim that needs one: section 2 is arithmet
 | a thin group over four nodes, or with two causes | four nodes: 51% with 80 rows, 65% with 24. Two causes: 64% to 71% with 24 to 40 | .89 to .97 with four nodes, where the kept half covers less (.90). .93 to 1.00 with two causes |
 | an interaction of a thin group with the regimen | one side without an event is enough: 41% to 88% | .91 to .98 |
 | a projection of an effect on a thin group | one arm without an event is enough: 31% to 49% with 24 rows | .88 to .97 |
+| a difference between two causes of a hazard fit, thin group | one cause without an event at one node is enough: 56% to 92% | .92 to 1.00 |
+| the calibration slope of a score with 24 high values | one arm without an event among them is enough: 58% to 67% | .94 to .97. With no event in either arm: 0 to .34 |
 | an average over many modifiers of a rare outcome | 1% to 17% | .47 to .82 |
 | a group of 100 to 300 rows whose risk is near 0 | up to 60% (200 of 1,000 rows, risk .5%); none at 500 of 1,000 | .95 |
 | dense data with few events | a confounded fit: none at a risk of 2%, 5% at 1% and 1,000 rows. 10 modifiers and about 15 followers with an event: 4% to 6%. 20 nodes: 5% | .72 to 1.00 |
@@ -75,32 +77,34 @@ $c$ runs over the cells whose outcome node $t$ shows, $h$ is the projection weig
 | blip | the node of the stage-A model | its entries | the outcome |
 | point fit | one | the observed rows with a nonzero covariate | the outcome |
 
-Entries of weight 0 are left out. For a hazard fit $\eta$ comes from the solved design of `walk_piece` (`hazard.py:4245`), which is $P_t - A_{t}$ and not the plan's weight $q/(gG)$ that `scored_nodes` holds. A coefficient of cause $j$ then has one loading for the residual of its own cause and one for each competing cause. For the other longitudinal fits `scored_nodes` (`longitudinal/sequential.py:1319`) gives the rows and $H$.
+Entries of weight 0 are left out. The outcomes that a cell shows, and at which node, are those of `cell_outcomes` (`msm.py:1241`): a row whose event of any cause came before the horizon shows its outcome at the node of that event. For the longitudinal fits other than the hazard fit `scored_nodes` (`longitudinal/sequential.py:1319`) gives the rows and $H$. For a continuous dose the design row and the projection weight of an entry are those at its own dose, `observed_design` and `observed_weights` (`msm.py:1454-1467`), and not a node of the integration grid. Rows with a dose outside the model's range have weight 0.
+
+**Hazard fits.** A hazard walk solves all causes and horizons at once, and its loading is not the plan's weight $q/(gG)$ that `scored_nodes` holds. For the residual of cause $l$ at node $t$ it is linear in the coefficients of every cause:
+
+$$\eta_{itl} = w_i\sum_c\Bigl\{P_{ict}\,\varphi_{ic}^\top g_l - \sum_j A_{ictj}\,\varphi_{ic}^\top g_j\Bigr\} = \mathcal{L}_{itl}\bigl[\varphi^\top g\bigr],$$
+
+with $g_j$ the part of $g$ that belongs to cause $j$, and $P$ and $A$ the two arrays that `_walk_design` returns, taken cell by cell with the projection weight $h$ inside them (`hazard.py:4189-4295`). A coefficient of one cause so has a loading for its own residual and one for each competing cause, and a contrast over causes or horizons has the sum. A walk in which the loadings of two cells cancel in the plan's weight can still have $\eta \ne 0$. So the plan's weight is not read anywhere in the rule.
 
 **Leading rows.** The weights are taken out of the loading:
 
 $$\ell_{it} = \frac{\eta_{it}}{w_i \max_c H^c_{it}} .$$
 
-For a row that follows one regimen this is $h\,\varphi^\top g$. For the hazard fit it is $\sum_c h_{ic} H^c_{it}\varphi_{ic}^\top g/\max_c H^c_{it}$ with the plan's weight, the same for every cause. In each block take the entries with $\ell > 0$ and those with $\ell < 0$ apart. On each side let $\ell_0$ be the smallest loading in the smallest set of largest $|\ell|$ that holds .9 of that side's $\sum \ell^2$. The leading set is all entries of the side with $|\ell| \ge .8\,|\ell_0|$. It is **silent** when all its outcomes are one value, and the set has at least three entries or at least 5% of the block's entries hold that value.
+For a row that follows one regimen this is $h\,\varphi^\top g$. For the hazard fit $\eta$ is the solved loading above and $H$ the clever weight of `scored_nodes`, the same for every cause. In each block take the entries with $\ell > 0$ and those with $\ell < 0$ apart. On each side let $\ell_0$ be the smallest loading in the smallest set of largest $|\ell|$ that holds .9 of that side's $\sum \ell^2$. The leading set is all entries of the side with $|\ell| \ge .8\,|\ell_0|$. It is **silent** when all its outcomes are one value, and the set has at least three entries or at least 5% of the block's entries hold that value.
 
 - *Why without the weights.* The set answers one question: did the outcome vary where the estimate looks? An event answers it whatever its weight. With the weights in, an event in a row of low weight does not count, and dense confounded fits lose good intervals (2.4).
 - *Why by side.* Rows that push an estimate up and rows that push it down are two samples: a group and the rest, or two arms. Events in one say nothing about the noise of the other.
 - *Why by block.* An event at an early node says nothing about a later one.
 - *Why the .8.* In a thin group with other terms in the model, or among doses of .9 to 1, the loadings are nearly equal. The .9 alone would leave out the lowest tenth of such a group and ignore an event there. The .8 takes in all rows that look alike, and none of the low doses.
 - *Why the last condition.* One row alone always has one value, and two rows of a rounded normal outcome sometimes share one. Neither says that the outcome is constant, and the leverage correction handles such rows. A single 0 of a yes/no outcome or a cost does say so, because many rows hold it.
-- Loadings below $10^{-9}$ of the block's largest count as 0. Outcomes within $10^{-14}$ of the outcome's scale are one value.
+- Loadings $\eta$ below $10^{-9}$ of the largest one of the fit before cancellation, $\max \sum_k |\eta_{itk}a_k|$ over the coefficients $k$, all entries and all blocks, count as 0. In a contrast a whole block can cancel to rounding. Outcomes within $10^{-14}$ of the outcome's scale are one value.
 
 **Silent directions.** No leading set shows the thin cells of an average. Let $\Phi$ hold the design rows $\varphi_{ic}$ of the cells whose final outcome is observed, for a projection of a contrast the basis times each arm's indicator. Let $Q$ be an orthonormal basis of its columns and $U_y$ the directions of $Q$ that only rows of outcome value $y$ read, the ones `one_value_rows` finds. The silent part of a loading is
 
 $$\varphi_{ic}^\top g \;\to\; Q_{ic} U_y U_y^\top Q^\top \Phi g \quad\text{for a row of value } y,$$
 
-times $w_i h_{ic} H_{ic}$, at the block that shows the final outcome. Only this part counts, not the whole row. When a model has about as many terms as there are events, the events do not span the terms, and nearly every row reads some silent direction a little. A direction needs a value that two rows of the design hold. The condition on the size of a leading set does not apply here: a level with one row is read by that row alone, and its residual is 0 whatever its outcome.
+carried by the weights to the block that shows the final outcome. Only this part counts, not the whole row. When a model has about as many terms as there are events, the events do not span the terms, and nearly every row reads some silent direction a little. A direction needs a value that two rows of the design hold. The condition on the size of a leading set does not apply here: a level with one row is read by that row alone, and its residual is 0 whatever its outcome.
 
-**The variance of silent rows.** A silent set $G$, or the silent parts of one value $y$ on one side of a block, adds $\sigma_G^2 \sum_{i\in G} (\eta^s_{it})^2$. For a leading set $\eta^s = \eta$. For the silent parts
-
-$$\eta^s_{it} = \eta_{it}\,\frac{\sum_c h_{ic}H^c_{it}\,\tilde\varphi_{ic}}{\sum_c h_{ic}H^c_{it}\,\varphi_{ic}^\top g},$$
-
-with $\tilde\varphi_{ic}$ the silent part of $\varphi_{ic}^\top g$ defined above and the sums over the cells of the block. Outside the hazard fit this is the part with its weights, $w_i\sum_c h_{ic}H^c_{it}\tilde\varphi_{ic}$, and it is computed so, because the quotient has no value where $\eta_{it}=0$. Its own sign gives its side. The entries of a silent leading set are left out of the parts, so nothing counts twice. Here
+**The variance of silent rows.** A silent set $G$, or the silent parts of one value $y$ on one side of a block, adds $\sigma_G^2 \sum_{i\in G} (\eta^s_{it})^2$. For a leading set $\eta^s = \eta$. For the silent parts $\eta^s$ is what $\eta$ becomes when each $\varphi_{ic}^\top g$ is replaced by its silent part $\tilde\varphi_{ic}$ defined above, at the cells whose outcome the block shows. Outside the hazard fit this is $w_i\sum_c h_{ic}H^c_{it}\tilde\varphi_{ic}$. For the hazard fit it is $\mathcal{L}_{itl}[\tilde\varphi]$, with the silent directions of the outcomes of cause $l$ and the part of every $g_j$ along them. Both are linear in $a$, so one matrix for each block serves every contrast. Its own sign gives its side. The entries of a silent leading set are left out of the parts, so nothing counts twice. Here
 
 $$\sigma_G^2 = \min\Bigl(\hat\sigma_t^2,\; \frac{3}{m_G}\,\overline{(Y-y)^2}\Bigr), \qquad m_G = \frac{(\sum_G z^2)^2}{\sum_G z^4},$$
 
@@ -112,13 +116,13 @@ $\hat\sigma_t^2$ is the mean squared outcome residual over the block, and the av
 
 $$\hat V^s(a) = n^{-2}\sum_{\text{sides}} \max\Bigl(0,\; S - \max\bigl(0,\min(E, D) + D\bigr)\Bigr), \qquad s = \frac{\hat V^s}{\hat V^s + \hat V},$$
 
-with $\hat V$ the reported variance. What counts is silence that the noise of the rows that vary cannot explain. The excess enters up to one standard deviation $D$, because chance makes no more. A larger one is a real difference: a thin group with a higher risk at node 1 has a large $E$ in every sample, and that says nothing about node 2. A silent leading set at a single node has $E = D = 0$ and counts in full. A late node with a large inverse weight still counts, because few early events with small weights leave a small $D$. A large late share is not always caught (2a, 3 (i)). A hazard fit nets within one cause. **$s > .10$ withholds, $.01 < s \le .10$ takes the label.** A missing share $s$ shortens the standard error by $\sqrt{1-s}$, so a 95% interval covers .944 at .05 and .937 at .10.
+with $\hat V$ the reported variance. What counts is silence that the noise of the rows that vary cannot explain. The excess enters up to the noise bound $D$. That is a choice, made on the probe laws (2.4), and not a limit of what chance can do. A larger excess is read as a real difference: a thin group with a higher risk at node 1 has a large $E$ in every sample, and that says nothing about node 2. A silent leading set at a single node has $E = D = 0$ and counts in full. A late node with a large inverse weight still counts, because few early events with small weights leave a small $D$. A large late share is not always caught (2a, 3 (i)). A hazard fit nets within one cause. **$s > .10$ withholds, $.01 < s \le .10$ takes the label.** If a share $s$ of the variance were truly missing, the standard error would be short by $\sqrt{1-s}$, and a normal 95% interval would cover .944 at .05 and .937 at .10.
 
-$\hat V^s$ is a cautious figure and no estimate: the rate behind it is an upper limit or the rate of other rows. Several cells of one row are taken to share their residual.
+$\hat V^s$ is a cautious figure and no estimate: the rate behind it is an upper limit or the rate of other rows. Several cells of one row are taken to share their residual, although at a node that several horizons read each cell has its own. Two causes of one row have the covariance $-p_1p_2$, which the sum over the causes leaves out: for the sum of two causes at the rule-of-three rate of 24 rows the figure is 17% too high. $D$ is the root of the raw fourth moment, a bound on the noise of $E$ and not its standard deviation.
 
 A combination that cancels the outcome terms has $\hat V^s \approx 0$ against the projection's own spread in $\hat V$, so it needs no guard. When every outcome is one value, $\hat\sigma^2_t = 0$ and $s = 0$; `constant_cells` withholds that fit today.
 
-**Clusters and replicate weights.** Leading sets and $\hat V^s$ go by rows: the question is whether any outcome differs. With outcomes correlated inside a cluster $\hat V^s$ is too small, never too large. $\hat V$ is the quadratic form of the variance that the fit reports, from the corrected curve: over clusters with the centring mass when it has them, and `replicate_covariance` of the curve under a replicate design. A jackknife or a design whose replicates are refitted has its reported variance only later, so there the linearized form of the corrected curve stands in (`linearized`, which exists).
+**Clusters and replicate weights.** Leading sets and $\hat V^s$ go by rows: the question is whether any outcome differs. The figure goes by rows also in a clustered fit. With outcomes correlated inside a cluster it can be too small, when the loadings of a cluster have one sign, or too large, when they have two: two rows with loadings 1 and -1 add $2-2\rho$ and not 2. No data identify the correlation of rows that show no event. $\hat V$ is the quadratic form of the variance that the fit reports, from the corrected curve: over clusters with the centring mass when it has them, and `replicate_covariance` of the curve under a replicate design. A jackknife or a design whose replicates are refitted has its reported variance only later, so there the linearized form of the corrected curve stands in (`linearized`, which exists).
 
 **Repeats.** One split that withholds withholds the estimate, as the smallest count does today.
 
@@ -130,12 +134,16 @@ A combination that cancels the outcome terms has $\hat V^s \approx 0$ against th
 | high doses without an event, any number, the others near 0 | finds it | misses it: every dose reads the slope a little |
 | an average over many cells, some silent | misses it | measures the share |
 
-**Against the thin rows themselves** (results, section 7). A fit is *silent* when at some node, or in some arm of a projection, all thin rows have one value. For `IPSI` the loading follows the treatment path: a row on an unmixed path has .6 of the loading of a mixed one. There a fit goes *either way* when its thin rows vary but those on mixed paths, or those outside the lowest quarter of the doses, do not. All 53 that were withheld come from the model with the interaction, which the study does not use.
+**Against the thin rows themselves** (results, section 7). A fit is *silent* when at some node, or in some arm of a projection, all thin rows have one value; for a score its high values in each arm, for two causes the thin rows for each cause. For `IPSI` the loading follows the treatment path: a row on an unmixed path has .6 of the loading of a mixed one. There a fit goes *either way* when its thin rows vary but those on mixed paths, or those outside the lowest quarter of the doses, do not. All 53 that were withheld come from the model with the interaction, which the study does not use.
 
 | fits | silent, withheld | either way, withheld | varying, withheld |
 | --- | --- | --- | --- |
 | one node: `LTMLE`, `SDR`, `IPSI`, blip, weights and clusters, 11 laws | 1,797 of 1,797 | 53 of 336 | 0 of 3,849 |
 | point fits and projections with X in the model, 3 laws | 1,000 of 1,000 | | 0 of 2,000 |
+| a continuous dose, 2 laws | 283 of 283 | | 0 of 717 |
+| the calibration slope of a score, 4 laws, in sample and with five folds | 1,294 of 1,296 | | 0 of 304 |
+| hazard fits: the difference between two causes, 7 laws | 1,211 of 1,253 | | 0 of 482 |
+| hazard fits: the group by horizon, 2 laws | 243 of 243 | | 0 of 192 |
 | two nodes: survival and hazard, 3 laws | 645 of 672 | | 0 of 819 |
 | two nodes, a higher risk in the group at node 1, 2 laws | 98 of 146 | | 0 of 854 |
 
@@ -174,7 +182,7 @@ The rest is skewness and the few rows themselves, which F44 holds.
 
 ## 2a. Four questions
 
-1. **Can it work at all?** Yes. A rule that knows which fits have thin rows of one value is matched in 3,442 of 3,469 silent fits and in all 6,668 varying ones (2.3), the early-risk laws of 3 (i) apart, and what it keeps covers .97 to 1.00 there.
+1. **Can it work at all?** Yes. A rule that knows which fits have thin rows of one value is matched in 6,473 of 6,544 silent fits and in all 8,363 varying ones (2.3), the early-risk laws of 3 (i) apart, and what it keeps covers .97 to 1.00 there.
 2. **Which routes reach the code?**
 
 | route | handling |
@@ -183,9 +191,14 @@ The rest is skewness and the few rows themselves, which F44 holds.
 | repeats | covered, section 2.2; test |
 | clusters, weights, rows of weight 0 | covered; tests. Probed: the decisions of a weighted and a clustered fit are those of the plain one (results, section 6) |
 | replicate weights, jackknife | covered, section 2.2: $\hat V$ is the replicate form of the curve, or its linearized form when the replicates are refitted; test for each |
-| `contrast()`, `effect_curve()`, groups | covered: they read the same `DecidingDesign` with their own combination |
+| `contrast()`, `effect_curve()`, groups from one design | covered: they read the same `DecidingDesign` with their own combination |
+| a contrast over causes or horizons of a hazard fit | covered: one record for the walk, its loadings from the walk's own linear map (2.2). Probed (results, section 3); a study cell and tests |
+| the same contrast with replicate refits | today each cause gets a design object of its own, so the contrast has no record. Code row 14 keeps one; test |
+| a contrast of estimates from different designs: separate fits, separate blip nodes | outside the rule: `derived_deciding` (`influence:1184`) reads each input by itself and takes the worse one, as today. Test, and a line in the docs |
+| point `msm` with a continuous dose | covered, with the design row at the row's own dose. Probed (results, section 5); a study cell and a test at a dose that is no node of the grid |
+| the calibration slope of `assess_score()` | covered. Probed (results, section 5); a study cell and tests. On the log-ratio scale a high group without an event stops earlier, with the error `separation_suspected` |
 | joint test and simultaneous band | unchanged code: they refuse or leave out a withheld coefficient today; test |
-| several horizons, repeated outcomes, competing causes | covered, blocks by node and cause; probed with two causes and with 2 to 8 horizons (results, section 3); tests |
+| several horizons, repeated outcomes, competing causes | covered, blocks by node and cause; probed with two causes and with 2 to 8 horizons (results, section 3), also on an average over many cells with two causes; tests |
 | incremental and stochastic regimens | covered: a row that enters several cells has one $\ell$; probed for `IPSI`, test for both |
 | `BlipProjection` with a pre-node stage | covered: the stage-A weights carry the retention; test |
 | fold and stratum targeting of point fits | flags read all rows. An arm that is constant in one fold only is chance |
@@ -196,25 +209,32 @@ The rest is skewness and the few rows themselves, which F44 holds.
 | the parametric g-formula | untouched, run once (section 1) |
 
 3. **Which input would break the rule?** (a) A single event among many silent rows: the set varies, the variance is read from one event, and the interval is shown. That is a few-events problem and not this one; the kept rows of 2.5 hold it. (b) A group read only through a product, such as V times X without V (`nomain`), kept 20 of 164, .95. (c) A direction read together by an all-0 and an all-1 cell. (d) High doses among doses spread evenly to .1 (`dose1`): kept .93. (e) An event only at a loading below .8 of the group's: `IPSI` rows on unmixed paths (2.3). (f) An average with $s$ near .10. (g) Dense data with few events: 4% to 6% withheld with 10 modifiers and about 15 followers with an event, 5% to 8% with 20 nodes, 5% on a confounded fit at 1% and 1,000 rows, 12% to 16% with 20 modifiers at 2% and 2,000 rows (.86 to .92). (h) A thin group over many nodes. With 80 rows and four nodes the kept intervals cover .90, from few events and not from silence. With 24 rows and eight nodes of a hazard fit the rule withholds 93 of 100 intervals that cover .99: the group shows almost no event after the first nodes. (i) A silent late node after an early node with a high risk in the group. The cap withholds 37 of 58 and 61 of 88 of these fits on two laws. The share depends on the law: on nine others in the [fourth review](plan-review-4.md) it ran from 0 to 89%, lowest for a group of 12 and for groups of 100 and more. The credit is at most $2D$, so with $m$ equal early events a missing share of up to .44 ($m=9$), .34 (25) or .24 (100) can go unseen, where a normal interval covers .86, .89 and .91. On the two laws 20 of 21 and 24 of 27 of the shown rest covered. (j) A few rows with loadings a little below a silent group and another risk: 80 rows at dose 1 (risk .03) and 14 at .82 (risk .5). The .8 lets an event there speak for the group. It shows 45 of 396 fits that the .9 alone withholds (.867); all 396 cover .929. Those rows hold less than a tenth of the side's $\sum\ell^2$, and their own variance enters $\hat V$. Each of (b) to (e) and (h) to (j) gets a test that pins today's answer, and a line in the docs.
-4. **What ends the row?** If the pilot sends a gated cell back twice (5.1), if a loss cell is over its limit, or if the census of 5.2 finds a registered gated cell in which the rule withholds more than 1% of the fits, stop and return to section 2.
+4. **What ends the row?** One table; section 5 refers to it.
+
+| when | what is counted | the row stops, and goes back to section 2, when |
+| --- | --- | --- |
+| census (5.2), before the code is final | new withholdings among the first 400 fits of a registered gated cell that main shows. A new label removes no interval and is reported only | there are 5 or more (above 1%) |
+| pilot (5.1), before the declaration | the averaged pass probability of a gated or loss cell | a cell is sent back for the second time |
+| study (5.1) | the declared gates | a decision or loss gate is red. A red coverage gate or control is read as 5.1 says |
 
 ## 3. Code
 
 | # | file | change |
 | --- | --- | --- |
 | 1 | `longitudinal/_structural_leverage.py:364` | the search for the directions that one value alone reads moves to `leverage` as `one_value_directions(design, weights, values)`. It returns $Q$ and $U_y$. `one_value_rows` stays, reads it, and returns what it returns today. `events_behind` stays where it is |
-| 2 | `leverage` | new frozen `OutcomeRows`, one for each block: the `(m, p)` loadings $\eta$ in coefficient space, the `(k, p)` silent parts for the rows that have one, $w\max H$, the outcome codes and values, $\hat\sigma^2$, and the cause. `silent_variance(blocks, a)` finds the leading sets of each combination, nets over the blocks of a cause and returns $\hat V^s$. It takes combinations one at a time and costs one sort of the entries |
+| 2 | `leverage` | new frozen `OutcomeRows`, one for each block: the `(m, p)` loadings $\eta$ in coefficient space, the `(k, p)` silent parts for the rows that have one, $w\max H$ (their quotient is $\ell$), the outcome codes and values, $\hat\sigma^2$, and the cause. `silent_variance(blocks, a)` finds the leading sets of each combination, nets over the blocks of a cause and returns $\hat V^s$. It takes combinations one at a time and costs one sort of the entries |
 | 3 | `leverage:735` `DecidingDesign` | a field `outcomes: tuple[OutcomeRows, ...]` and the `(p, p)` form of the reported variance (2.2). New `silent_shares(a)`, and `withheld(a)`, which joins it with `unestimable_shares` |
 | 4 | `leverage:861` `deciding_df`; `effect_curves.py:621` | read `withheld` in place of the comparison with `UNESTIMABLE_SHARE`. These are the only two readers |
 | 5 | `leverage`, new predicate `silent_label(a)`, apart from `sparse`; its readers `estimators/base.py:2399`, `_summary/_estimates.py:207`, `effect_curves.py:652-656` | the label for $.01 < s \le .10$ with the reason `CONSTANT_OUTCOME_REASON`. `sparse_rows_note` (`leverage:916`) keeps its row count and gets a second sentence of its own, so no text gives a row count as the reason for a silent share. Both reasons show when both hold |
 | 6 | `leverage:1480` `correct`, `correct_working_model` | take `outcomes=` and store it with the variance form of 2.2, for rows, clusters with `centring`, and `replicates` |
-| 7 | `msm` | `outcome_rows(data, model, fits)` beside `cell_outcomes`, for the two callers of `read_constant_cells` (`msm.py:889`, `:1454`). `hazard.py:5250` builds its own from the design and residuals of `walk_piece`, with $\ell$ from `_walk_design` read by the plan's weight |
+| 7 | `msm` | `outcome_rows(data, model, fits)` beside `cell_outcomes`, for the two callers of `read_constant_cells` (`msm.py:889`, `:1454`). `hazard.py:5250` builds its own, one for the walk: $\eta$ and the residuals from `walk_piece`, the silent parts from the arrays of `_walk_design` cell by cell, $\max H$ from `scored_nodes`. $p$ counts the coefficients of all causes there |
 | 8 | `blip:782` `_corrected` | maps the stage-A entries through the block loading that the pieces take |
-| 9 | `influence:6495` `msm_coefficients`, `:6774` `effect_modification_coefficients` | build the record from the covariate, the outcome in its own units and the received arm. `msm_coefficients` does not get the treatment today, so its callers `targets/base.py:651` and `:665` pass it |
-| 10 | `effect_curves.py`, `_corrected_scores` | the calibration columns; the risk and paired columns get a loading of 0 there, because X336 decides them |
+| 9 | `influence:6495` `msm_coefficients`, `:6774` `effect_modification_coefficients` | build the record from the covariate, the outcome in its own units and the received arm. `msm_coefficients` does not get the treatment today, so its caller (`targets/base.py:665`) passes it. For a continuous dose the received dose does not index the design: `estimators/tmle.py:11173` passes `observed_design` and `observed_weights` of the `MSMSet` as well, and the record reads those |
+| 10 | `effect_curves.py`, `_corrected_scores` | the calibration columns; the risk and paired columns get a loading of 0 there, because X336 decides them. `SCORE_REASONS` (`:1532`) gets a reason of its own for a silent share, set by the share and not by the row count; today's text would say that fewer than 40 rows decide the estimate, with 92 of them |
 | 11 | `_inference_status.py` | the text of `few_deciding_units_plugin` (`:1646`) gets a sentence of its own for projections and working models: the rows with the largest loadings share one outcome value. The sentence on X327's event count stays with structural nested means; `CONSTANT_OUTCOME_REASON` loses "structural nested mean" in its comment |
 | 12 | `estimators/_memory.py:361` and the longitudinal estimate | the record's size: at most $2p + 2$ numbers for each entry |
 | 13 | constants | `_WITHHELD_SHARE` and `_LABELLED_SHARE` move from `structural.py:973-984` to `leverage`, so there is one of each. The new `_LEADING_SHARE = .9` and `_NEAR_LEADING = .8` sit beside them |
+| 14 | `longitudinal/estimator.py:6968`, `_msm_estimates` | one corrected record for all causes of a walk also under replicate refits. A [patch](evidence-review/shared-record.patch) was tried: every estimate, standard error, status and count of six fits stayed the same to the bit |
 
 A second status can meet the estimate: `constant_arm_cell_plugin` (point) and X345's `constant_node_plugin`. `precedent_status` decides, as today.
 
@@ -222,7 +242,7 @@ A second status can meet the estimate: `constant_arm_cell_plugin` (point) and X3
 
 | test | fails when |
 | --- | --- |
-| $\eta$ times the residual, summed over the entries and blocks, equals the outcome part of the shipped first-order curve, for `LTMLE`, `SDR`, `IPSI`, hazard, blip, point `msm` and projection; for the survival and hazard fits with three nodes and two causes | an entry, a weight or a covariate is wrong; the hazard record reads `scored_nodes` |
+| $\eta_{ic}$ times the residual of its cell, summed over the cells, entries and blocks, equals the outcome part of the shipped first-order curve, for `LTMLE`, `SDR`, `IPSI`, hazard, blip, point `msm` and projection; for the survival and hazard fits with three nodes and two causes | an entry, a weight or a covariate is wrong; the hazard record reads `scored_nodes` |
 | $\hat V^s$ and $s$ by hand on 12 rows and three blocks, one silent, one varying and one in which every outcome is the same value, with a row that is in the silent set and also reads a silent direction | a row counts twice; a block, a side, $\hat\sigma^2$, the excess or the noise is wrong |
 | 12 modifiers and 8 events, risk the same for all: the regimen coefficient is shown | the whole row counts |
 | a hazard fit of 15 nodes with a dense group in which some nodes are silent by chance: shown. The same with the silent node last and carrying half of the variance: withheld | no netting; netting without regard to the weights |
@@ -248,13 +268,22 @@ A second status can meet the estimate: `constant_arm_cell_plugin` (point) and X3
 | a contrast without outcome terms keeps its interval | $\hat V$ holds the outcome terms only |
 | $s$ of .05: the note, the summary and the curve name the silent rows and no row count; with few rows too, both | one predicate for both labels |
 | a clustered fit, a replicate design with and without refits, a jackknife: $\hat V$ is the variance of 2.2 | the row form is used |
-| a competing event is not an event of the cause | the outcome of the entry |
+| a competing event is not an event of the cause, and shows the outcome 0 of the later nodes at its own node | the outcome of the entry |
 | two horizons on one panel: the same row counts once at a node | entries go by cell |
 | a row of weight 0 with another value changes nothing; a row that was censored is no entry | the masks |
 | scale the outcome by 1e-6 and 1e6, and shift it: the same decisions | the units enter |
 | rows permuted, terms rescaled: the same decisions | the rank test |
 | repeats: withheld in 1 of 3 splits | the median |
 | save, load, `contrast()` | the record is not stored |
+| a hazard fit with two causes and a group without an event of one: the difference of the two group coefficients is withheld, and their sum | $\ell$ reads the plan's weight, which cancels |
+| the walk's map applied to $\varphi^\top g$ equals $\eta$, for one cause, a difference of causes, and a group by horizon with two horizons | a sign or an index of $A$ |
+| a hazard fit whose early node is silent only through the outcomes of the last node: the cells of `cell_outcomes` are read | rows with an earlier event are left out |
+| replicate refits, a contrast of two causes: it has one record, and the silent one is withheld | code row 14 is missing |
+| a continuous dose, 24 thin rows, no row at a node of the grid: withheld without an event, shown with one | the grid is read |
+| a score with 24 high values, difference scale: no event, one arm without an event, both arms with one. Status, support and the reason text of each | the score route; the reason names the row count |
+| the same score on the log-ratio scale: `separation_suspected` | the order of the checks |
+| two rows of one cluster with loadings 1 and -1, and 1 and 1: $\hat V^s$ is that of two rows in both | the text and the code part ways |
+| a contrast of two separate fits: the worse of the two statuses | the fallback |
 | the misses (b) to (e) and (h) to (j) of 2a (3), asserted as they are | the docs and the code part ways |
 | every estimate and standard error equals main's to the bit on the fits above | the row changes a number |
 | the SNMM decisions of `test_structural_few_rows.py` unchanged | the shared helper moved them |
@@ -271,31 +300,34 @@ One split of five folds unless noted, GLM nuisances with the terms of the law. T
 | cell | fit and law | gates |
 | --- | --- | --- |
 | `ltmle_group` | `LTMLE(msm=)`, cost, P(cost) .05 in 40 thin rows and .5 elsewhere, n = 600 | decision, coverage, control |
-| `ltmle_dose` | the same, yes/no outcome, 40 high doses, risk .3 to .05 | the same |
-| `ltmle_large_dose` | the same, 60 high doses, risk .3 to .03 | the same |
-| `sdr_dose`, `ipsi_dose` | `SDR(msm=)` on the law of `ltmle_dose`; `IPSI(msm=)` at odds .5 and 2 on that law with 24 high doses, model 1, d, v | the same |
-| `survival_dose` | `LTMLE(msm=)` on two event nodes, 40 high doses, node risk .25 to .05, n = 1,000 | the same |
-| `survival_late` | the same, 24 high doses, node risk .15, falling to .05 with the dose at node 2 only | the same |
+| `ltmle_dose` | the same, yes/no outcome, 40 high doses, risk .3 to .05 | decision, coverage, control |
+| `ltmle_large_dose` | the same, 60 high doses, risk .3 to .03 | decision, coverage, control |
+| `sdr_dose`, `ipsi_dose` | `SDR(msm=)` on the law of `ltmle_dose`; `IPSI(msm=)` at odds .5 and 2 on that law with 24 high doses, model 1, d, v | decision, coverage, control |
+| `survival_dose` | `LTMLE(msm=)` on two event nodes, 40 high doses, node risk .25 to .05, n = 1,000 | decision, coverage, control |
+| `survival_late` | the same, 24 high doses, node risk .15, falling to .05 with the dose at node 2 only | decision, coverage, control |
 | `survival_early` | the same, 40 thin rows, node 1 risk .2 in the group and .05 elsewhere, node 2 risk .1 for all | decision, silent limit .45. Coverage and control reported |
-| `hazard_dose` | the hazard fit on the law of `survival_dose`, in sample | the same |
-| `blip_group` | `BlipProjection`, node 2, V and a continuous feature, a cost uniform on .5 to 1.5, its probability .1 and .9 by arm in the group and .3 and .5 elsewhere, 24 thin rows | the same |
-| `point_group`, `point_dose` | point `msm` on A, V and X, yes/no outcome, 24 thin rows or 24 high doses, risk .05 there against .5 or .3 | the same |
-| `projection_group` | `effect_modification` on V and X, yes/no, risks .9 and .1 by arm in the group and .5 and .3 elsewhere, 24 thin rows | the same |
-| `clustered_dose`, `weighted_dose` | `point_dose` with its 24 high doses in 12 clusters that share a normal effect with correlation .5 on the scale of the outcome's threshold, so the risks stay as they are; with weights of log SD .5 | the same |
+| `hazard_dose` | the hazard fit on the law of `survival_dose`, in sample | decision, coverage, control |
+| `hazard_causes` | the hazard fit with two causes, two nodes, 40 thin rows, node risk .25 of each cause, that of the first .05 in the group, n = 1,000, in sample. The difference of the two group coefficients | decision. Coverage and control reported |
+| `blip_group` | `BlipProjection`, node 2, V and a continuous feature, a cost uniform on .5 to 1.5, its probability .1 and .9 by arm in the group and .3 and .5 elsewhere, 24 thin rows | decision, coverage, control |
+| `point_group`, `point_dose` | point `msm` on A, V and X, yes/no outcome, 24 thin rows or 24 high doses, risk .05 there against .5 or .3 | decision, coverage, control |
+| `projection_group` | `effect_modification` on V and X, yes/no, risks .9 and .1 by arm in the group and .5 and .3 elsewhere, 24 thin rows | decision, coverage, control |
+| `continuous_dose` | point `msm`, linear in a dose uniform on 0 to 1 and in the group, over the doses .1 to .9; 24 thin rows, risk .05 against .35, n = 600 | decision, coverage, control |
+| `score_slope` | `assess_score()` with an external score, difference scale, 24 high scores among 2,000 rows, risk .02 untreated and .12 treated there, .4 elsewhere. The calibration slope | decision, coverage, control |
+| `clustered_dose`, `weighted_dose` | `point_dose` with its 24 high doses in 12 clusters that share a normal effect with correlation .5 on the scale of the outcome's threshold, so the risks stay as they are; with weights of log SD .5 | decision, coverage, control |
 | `loss_confounded` | `LTMLE(msm=)`, X normal, L = .5X + noise, logit P(A1) = X, logit P(A2) = L + A1 - .5, risk .02 exp(.5L), a modifier of prevalence .5, n = 4,000, fitted treatment models | loss, limit 1%. Coverage reported |
 | `loss_terms` | `LTMLE(msm=)` on d and 10 binary modifiers of prevalence .2, risk 3%, n = 1,000 | loss of d and of the first modifier, limit 12%. Coverage reported |
 | `loss_nodes` | the hazard fit on 20 nodes of risk .5%, treatment kept with probability .98 at each node, a modifier of prevalence .3, n = 1,000, in sample | loss of d and v, limit 10%. Coverage reported |
 | `average` | `LTMLE(msm=)`, risk .05, three binary modifiers and their products | reported: withheld, labelled and shown rates, and their coverage |
 | `cost_12` | `ltmle_group` with 12 thin rows, P .1 | reported: the limit of 2.5 |
 
-- **Decision gate.** *The deciding rows* are, for each node, the thin rows at risk there that follow a declared regimen; for `ipsi_dose` all thin rows; for `projection_group` the thin rows of each arm; for `blip_group` the thin rows of each arm of node 2. A fit is *silent* when one of these sets has one value. In `ipsi_dose` it is *either way* when it is not silent but the thin rows on mixed treatment paths are, whose loading is the larger by the declared probabilities. All other fits *vary*. The study reports the either-way fits. Two gates: the exact 99% lower limit of the withheld share among silent fits is at least .98, or .85 in `survival_late`, `survival_dose` and `hazard_dose`, where netting may show a silent node, and .45 in `survival_early`; and the exact 99% upper limit of the withheld share among varying fits is at most 1%. The estimate that reads no thin row is always shown. At least 5% of the returned fits are silent and 5% vary.
-- **Coverage gate.** The exact 99% interval of the shown coverage has its lower limit at .94 or above: 9,461 of 10,000. No upper limit: the shown fits are the ones with an event, so they run wide.
-- **Control.** Main's rule on the same fits, statuses of the new rule ignored: the 99% upper limit of its coverage is below .95, at most 9,442 of 10,000.
+- **Decision gate.** *The deciding rows* are, for each node, the thin rows at risk there that follow a declared regimen; for `ipsi_dose` all thin rows; for `projection_group` the thin rows of each arm; for `score_slope` the high scores of each arm; for `continuous_dose` the thin rows with a dose in the range; for `hazard_causes` the thin rows at each node for each cause; for `blip_group` the thin rows of each arm of node 2. A fit is *silent* when one of these sets has one value. In `ipsi_dose` it is *either way* when it is not silent but the thin rows on mixed treatment paths are, whose loading is the larger by the declared probabilities. All other fits *vary*. The study reports the either-way fits. The pilot, the declaration and the report use this one definition. Two gates: the exact 99% lower limit of the withheld share among silent fits is at least .98, or .85 in `survival_late`, `survival_dose`, `hazard_dose` and `hazard_causes`, where netting may show a silent node, and .45 in `survival_early`; and the exact 99% upper limit of the withheld share among varying fits is at most 1%. The estimate that reads no thin row is always shown. At least 5% of the returned fits are silent and 5% vary. The first gate reads the first 1,500 silent fits that main shows (500 in `survival_early`), the second the first 8,000 varying ones (3,000 in `survival_early` and `hazard_causes`).
+- **Coverage gate.** The exact 99% interval of the shown coverage has its lower limit at .94 or above: 9,461 of 10,000. It reads the first 10,000 fits that the new rule shows, in the order of the replicate keys. No upper limit: the shown fits are the ones with an event, so they run wide.
+- **Control.** Main's rule: the 99% upper limit of the coverage of the first 10,000 fits that main shows, whatever the new rule says of them, is below .95, at most 9,442 of 10,000. Coverage, control and decision each have a fixed sample of their own from one stream, so each limit is an exact binomial one.
 - **Loss gate.** The exact 99% upper limit of the share of today's shown intervals that the rule withholds is at most the cell's limit, for each coefficient named.
-- **Red reading, declared before the run.** A red decision gate points at the entries or the leading set, a red coverage gate at the reference of few rows, a red control at a law that cannot show the defect, a red loss gate at a weight left in $\ell$ (`loss_confounded`), at whole rows in place of parts (`loss_terms`) or at the netting (`loss_nodes`), and a red `survival_early` at the cap. None moves a cut, a law, a size or a seed.
+- **Red reading, declared before the run.** A red decision gate points at the entries or the leading set, a red coverage gate at the reference of few rows, a red control at a law that cannot show the defect, a red loss gate at a weight left in $\ell$ (`loss_confounded`), at whole rows in place of parts (`loss_terms`) or at the netting (`loss_nodes`), a red `survival_early` at the cap, and a red `hazard_causes` at the walk's map. None moves a cut, a law, a size or a seed.
 - **Comparator.** None. No package gives this rule for a targeted projection.
 
-**Sizes.** 10,000 shown fits in each cell with a coverage gate or a report, 2,000 in each loss cell, 4,000 in `survival_early`. A coverage gate passes with probability .964 at a true .950, .9994 at .953 and above .9999 at .955. A control passes with .964 at .940 and .9999 at .935. In the probes, which run in sample with the treatment models fitted, today's intervals and the kept ones of each gated cell covered:
+**Sizes.** Attempts run until every sample of the cell is full: 10,000 shown fits in each cell with a coverage gate or a report, 2,000 in each loss cell, and the samples of the decision gate, with at least 4,000 shown fits, in `survival_early` and `hazard_causes`. A coverage gate passes with probability .964 at a true .950, .9994 at .953 and above .9999 at .955. A control passes with .964 at .940 and .9999 at .935. In the probes, which run in sample with the treatment models fitted, today's intervals and the kept ones of each gated cell covered:
 
 | cell | today | kept |
 | --- | --- | --- |
@@ -304,17 +336,18 @@ One split of five folds unless noted, GLM nuisances with the terms of the law. T
 | `survival_dose`, `survival_late`, `hazard_dose` | .854, .908, .904 | .981, .990, .990 |
 | `blip_group` | .915 | .966 |
 | `point_group`, `point_dose`, `projection_group` | .819, .776, .910 | .999, .995, .990 |
+| `continuous_dose`, `score_slope` (five folds) | .792, .807 | .997, 1.000 |
 | `clustered_dose`, `weighted_dose` (as `LTMLE`) | .666, .720 | .992, .988 |
 
-At those rates the coverage and control gates of all 14 cells pass jointly with probability above .99.
+At those rates the coverage and control gates of all 16 cells pass jointly with probability above .99.
 
-**Decision gates.** In a cell with 10,000 shown fits and 1,600 or more silent ones, the silent limit of .98 allows 17 misses or more, and the varying limit about 60 of 8,500. Averaged over a pilot of half the size (Jeffreys prior), the silent gate passes with probability above .99 after up to 2 misses in 800, and the varying one with .996 after 15 in 4,250. The probes had no miss on any one-node cell of the study. The limit of .85 passes with above .99 at the 1% to 7% of silent fits shown in the probes. `survival_early` withheld 61 of 88, and at that rate its limit of .45 passes with 4,000 shown fits and above .99; without the cap it withheld 12 of 44 in the [third review](plan-review-3.md). All of these enter the joint probability. The loss cells stood in the probes at 0 of 500 (`loss_confounded`, both coefficients), 18 of 499 for d and 26 of 472 for the modifier (`loss_terms`), and 0 of 300 for d and 16 of 300 for v (`loss_nodes`). At those rates each passes with probability above .99. Whole rows in place of parts would put `loss_terms` near 46%, and no netting `loss_nodes` near 75%.
+**Decision gates.** Of 1,500 silent fits the limit of .98 allows 16 misses, and that of .85 allows 189. Of 8,000 varying fits the limit allows 57, of 3,000 it allows 16. Averaged over a pilot of half the size (Jeffreys prior), the silent gate at .98 passes with .987 after 2 misses in 750, and the varying one with .995 after 14 in 4,000. The probes had no miss on any one-node cell of the study, and the varying gate no miss at all. The limit of .85 passes with above .99 at the 1% to 7% of silent fits shown in the probes; `hazard_causes` withheld 159 of 160. `survival_early` withheld 61 of 88, and at that rate its limit of .45, which allows 245 of 500, passes with above .99; without the cap it withheld 12 of 44 in the [third review](plan-review-3.md). All of these enter the joint probability. The loss cells stood in the probes at 0 of 500 (`loss_confounded`, both coefficients), 18 of 499 for d and 26 of 472 for the modifier (`loss_terms`), and 0 of 300 for d and 16 of 300 for v (`loss_nodes`). At those rates each passes with probability above .99. Whole rows in place of parts would put `loss_terms` near 46%, and no netting `loss_nodes` near 75%.
 
-**Pilot before the declaration.** 5,000 shown fits a cell on excluded seeds, 2,000 in each loss cell and in `survival_early`. The design test computes each cell's pass probability averaged over the pilot's error, and the joint one. A gated cell goes on when its own is at least .95, which means a pilot coverage of .952 or more and a control of .937 or less. A cell with a true .957 is sent back in 5% of pilots, one with .960 in under 1%, and a control with a true .930 in 2%. A loss cell goes on by the same rule. A cell that is sent back goes to the design review for its law, or to section 2 when its kept coverage is the reason. The misses of all cells may sum to .10 at most.
+**Pilot before the declaration.** Half of every sample, on excluded seeds, and all 2,000 in each loss cell. The design test computes each cell's pass probability averaged over the pilot's error, and the joint one. A gated cell goes on when its own is at least .95, which means a pilot coverage of .952 or more and a control of .937 or less. A cell with a true .957 is sent back in 5% of pilots, one with .960 in under 1%, and a control with a true .930 in 2%. A loss cell goes on by the same rule. A cell that is sent back goes to the design review for its law, or to section 2 when its kept coverage is the reason. The misses of all cells may sum to .10 at most.
 
-**The floor of 5% silent fits** is computed from each law and not from the pilot: the chance that a set of the assigned size has no event. The lowest are `survival_early`, 16%, and `ipsi_dose` and the other cells of 24 doses, 22%.
+**The floor of 5% silent fits** is computed from each law and not from the pilot: the chance that a set of the assigned size has no event. The lowest are `survival_early`, 16%, and `ipsi_dose` and the other cells of 24 doses, 22%. The lowest share of varying fits is that of `score_slope`, 17%.
 
-**Budget.** The probes ran at .03 to .12 s a fit. A shown fit needs 1.1 to 2.6 attempts, most on the survival laws. About 280,000 cross-fitted fits, 13 CPU-hours, and 7 for the pilot. It shards by replicate key. A Python run, placed by `guide/studies.md`.
+**Budget.** The probes ran at .03 to .35 s a fit. A shown fit needs 1.1 to 2.6 attempts, and 6 in `score_slope`. About 370,000 fits, 20 CPU-hours, and 10 for the pilot. It shards by replicate key. A Python run, placed by `guide/studies.md`.
 
 ### 5.2 Registered studies on the changed path
 
@@ -325,10 +358,10 @@ No estimate or standard error moves, so a study can only change where the rule w
 | `projection-thin-cells` | census first. `rows_binary`, `rows_hazard`, `rows_competing` and `packed_ratio` have discrete outcomes and 30 to 60 thin rows. `rows_binary` withholds .46% of its attempts today, for a constant cell. Its gate allows 1% |
 | `replicate-thin-projections`, `few-cluster-longitudinal-msm`, `hazard-msm`, `blip-projection`, `blip-projection-ladder`, `projection-evidence`, `projection-methods`, `projection-compositions`, `conditional-projection`, `ltmle_msm`, `tmle3_msm`, `tmle3_stratified_msm`, `lmtp_ltmle_msm` | expected to stand: many rows and events behind each gated estimate |
 | `score_assessment`, `score_assessment_compositions` | census: the calibration rows of the yes/no cells |
-| X336's new study, in PR 1333 | the same census |
+| X336's new study | the same census |
 | `snmm-few-rows` | unaffected: the moved helper returns the same numbers |
 
-**Census**, before the code is final: 400 replicates of each gated cell with a discrete outcome, on the study's own seeds, counting new withholdings and labels. A cell above 1% ends the row's plan as it stands (2a, question 4). A study that the rule moves without a verdict at risk gets its `recorded-before` row.
+**Census**, before the code is final: 400 replicates of each gated cell with a discrete outcome, on the study's own seeds, counting new withholdings, and labels apart. The stop is the first line of the table in 2a, question 4. A study that the rule moves without a verdict at risk gets its `recorded-before` row.
 
 ## 6. Plots and assessment
 
@@ -354,9 +387,9 @@ No result class, engine, estimator, target, estimand, method, status or support-
 
 ## 8. Order of work and dependencies
 
-1. **X336 (PR 1333) is on main first.** This row edits `correct`, `DecidingDesign` and `_corrected_scores`, which X336 rewrites. X327 is on main already.
+1. **X336 (PR 1333) and X327 are on main.** The row starts from main. It edits `correct`, `DecidingDesign` and `_corrected_scores`, which X336 rewrote.
 2. Move the shared helpers (code 1 and 13), with the SNMM tests green.
-3. The record and the rule, with the sum test of section 4 first on each route: longitudinal, hazard, blip, point, score. Before the score route, run the dose law on `assess_score()`, which the probes did not cover; if today's calibration covers there, the route still takes the rule, for one definition.
+3. The record and the rule, with the sum test of section 4 first on each route: longitudinal, hazard, blip, point, score. The score route and the continuous dose are probed (results, section 5).
 4. The census of 5.2.
 5. Implementation review, then the independent review of the finished change.
 6. Pilot, design review, declaration, run, registration, docs review, one PR.
@@ -367,4 +400,4 @@ No result class, engine, estimator, target, estimand, method, status or support-
 
 ## 9. Open questions
 
-None needs an answer before the code. Two choices are worth stating. First, the row covers point fits, which the scope named as an open point: the gap there is as large, and the code is the same. Second, the cuts of $s$ are X327's and were not tuned here. The .9 and .8 of the leading set and the one standard deviation of noise are new. They were chosen on the probe laws, and the study checks them on other sizes and on loss cells.
+None needs an answer before the code. Two choices are worth stating. First, the row covers point fits, which the scope named as an open point: the gap there is as large, and the code is the same. Second, the cuts of $s$ are X327's and were not tuned here. The .9 and .8 of the leading set and the noise bound of the netting are new. They were chosen on the probe laws, and the study checks them on other sizes and on loss cells.
