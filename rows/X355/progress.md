@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: built and reviewed once; the fixes of the review are on the branch. Waiting for the independent review and for the replay of the registered studies.
-- Branches: `claude/project-thread-wxqcm9` in cleverly-tmle.
-- Open PRs: none yet.
-- Running jobs: none outside the session. [studies/replay.py](studies/replay.py) runs in the session, study by study.
-- Open decisions: none.
-- Next step: finish the replay (plan section 5), write `studies.md`, close the independent review's findings, open the PR.
+- State: built, reviewed, and the replay of the registered studies is done ([studies.md](studies.md)). The two independent reviews are back: `independent-review.md` on branch `claude/x355-independent-review` (`cd2dfa0b`) and `independent-review-shared.md` on `claude/x355-independent-shared` (`9d252a0b`). Their findings are answered in `6ff98ba7`, except the blocker on the coverage of the differences that rev 10 newly shows, which waits for the check. Evidence for it is in studies.md, last section.
+- Branches: `claude/project-thread-wxqcm9` in cleverly-tmle, merge base `59921343`.
+- Open PRs: cleverly-tmle 1352. Its row-hold check stays red until the hold in [row.md](row.md) is cleared.
+- Running jobs: none.
+- Open decisions: whether rev 10 stays. If it is dropped, `long-horizon-sdr`, `sdr_policy_k5`, loses 30 of 1,200 intervals and its verdict turns.
+- Next step: act on the check of the independent reviews, then merge.
 
 ## What differs from the plan
 
@@ -29,3 +29,5 @@
 
 - 2026-12-28: code, tests, docs and the roadmap item built.
 - 2026-12-28: [implementation review](implementation-review.md): 1 blocker, 5 majors, 5 minors, 2 nits. Every blocker and major is fixed with a test.
+- 2026-12-28: plan rev 10 built (`452e02c1`) and reviewed, PR 1352 opened, the replay finished: one cell of `few_cluster_longitudinal_designs` turns, by 4 of 8,000 intervals.
+- 2026-12-28: the independent reviews: 3 blockers, 3 majors and 3 minors as rated. Two blockers and the majors but one are fixed.
