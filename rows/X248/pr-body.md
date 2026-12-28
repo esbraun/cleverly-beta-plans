@@ -1,18 +1,24 @@
 ## Release notes
 
 - Call `study.identify(target).available_methods()` to check which methods fit a design.
-  The list now accounts for fixed continuous doses, sampling designs and replicate weights.
-  It gives settings for separable effects, missing outcomes, direct Riesz learning and
-  two-fold DR-TMLE. Check `effect.planned_fits()` with the selected method and settings
+  The list checks the target against two-phase and case-control restrictions and excludes
+  longitudinal baselines with replicate weights. For fixed continuous doses, the parametric
+  g-formula remains available without replicates when its covariate laws are specified.
+  The list gives settings for separable effects, missing treatments or outcomes, direct
+  Riesz learning and two-fold DR-TMLE. Check `effect.planned_fits()` with the selected method and settings
   before training. Listing cannot predict problems that depend on the actual split.
 - The list flags targets that require a binary outcome and rules out collaborative
   TMLE when clusters and baseline strata occur together. It shows the bounds
   needed for conditional contrasts and for natural-course means and attributable
-  risks with missing continuous outcomes.
+  risks with missing continuous outcomes. A negative observed outcome rules out the
+  conditional log ratio. Restricted treatment adjustment rules out per-arm outcome-adaptive
+  selection and incremental interventions. For a difference projection with an estimated
+  weight-tilted declaration, the empty DR guard gives ordinary TMLE.
 - For a controlled direct effect of a conditional contrast, the list shows DR-TMLE and
   collaborative TMLE as unavailable. Every such fit was already refused.
 - Clustered collaborative TMLE refusals identify the selected strategy and keep the
-  clusters in the suggested alternatives. A split-plan mismatch reports what the data
+  clusters in the suggested alternatives. They also account for the target, outcome family
+  and missing treatments. A split-plan mismatch reports what the data
   fingerprints establish without assuming that every row moved.
 - The identified effect’s return type now includes continuous-time survival results.
   The guide distinguishes the causal question’s method names from the availability
@@ -20,6 +26,8 @@
 
 ## Documentation review
 
+Docs-waiver: docs/technical-reference/conditional-effects.md: The zero lower bound and the projection equations are unchanged.
+Docs-waiver: docs/user-guide/conditional-effects.md: The guide already requires nonnegative outcomes and bounds starting at zero for log ratios.
 Docs-waiver: docs/technical-reference/dr-tmle/index.md: The DR estimator and its evidence are unchanged.
 Docs-waiver: docs/technical-reference/dr-tmle/supported-estimands.md: Existing missing-outcome and fold limits still apply.
 Docs-waiver: docs/technical-reference/longitudinal-tmle.md: The hazard and fixed-dose guards still enforce the documented rules.
