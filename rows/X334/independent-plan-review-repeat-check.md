@@ -86,3 +86,14 @@ Confirmed. The ceiling of a calibration group passes at 3,895 covered of 4,000 a
 ## Limits
 
 The searches have one node and up to three parts. They draw chances from .0025 to .4, which is harsher than most data. The repaired order was not run in fits with several nodes. The audit's new steps were not run.
+
+## Remediation, plan rev 10
+
+| finding | answer | where in the plan |
+| --- | --- | --- |
+| 1 | adopted unchanged: the patch is applied to the reference, `both_orders_test.py` passes, and T11 has the example with a mutation for each order. The sentence on chances under the bound is corrected | 2, 2a.2, 2a.3, T11 |
+| 2 | adopted: the plan names the pilot's calculation and gives the numbers with fitted regressions | 2a.3 |
+| 3 | adopted: the replicates that can turn are refitted, and all of them for length and SE gates | 5 |
+| 4 | adopted: chances bounded away from 0, uniformly | 2 |
+
+The repair of finding 1 is taken as the check tested it, so no repeat is due.
