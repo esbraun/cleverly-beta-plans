@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: every study, screen and probe is closed. Main (`ad1a0f39`) is merged in, which joins this change with X351. The independent look at that merge reports 2 blockers and 1 minor; a checker is writing a patch.
-- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `a40e3fc1`.
-- Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: none.
-- Open decisions: whether the floor's dependence on how a user codes a discrete column is closed or stated as a limit. A new grouping rule moves working-model fits and needs refits.
-- Next step: take the patch, docs check, ask for a merge slot, the PR and full CI. Then tell the coordinator, because X345 and X347 wait.
+- State: in full CI as cleverly-tmle PR 1359. Every study, screen, probe and review is closed. The patches of both looks at the merge are in, unchanged, and main at `635c98ff` (X333 part 2) is merged in.
+- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `5d1c26c2`.
+- Open PRs: cleverly-tmle 1359. Body: [pr-body.md](pr-body.md).
+- Running jobs: CI of PR 1359 (label `full-ci`).
+- Open decisions: none.
+- Next step: fix what CI finds, then merge as a merge commit once every check is green. Then tell the coordinator, because X345 and X347 wait, and close the row.
 
 ## Decisions made while building
 
