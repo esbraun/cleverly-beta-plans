@@ -2,12 +2,13 @@
 
 ## Current state
 
-- State: all reviews are closed. The declared study is registered, with one red cell that has an owner. The screen of registered studies is read. Its probe is in for 4 of 7 shards, and it found one library defect: the likelihood check of the hazard walks refuses correct steps at bounded nodes.
-- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `e2168c34`, with the study branch `claude/project-thread-31bgud` merged up to `60ba3cf3`. The runs use `12fe60a9`: change nothing that moves an estimate, an interval or the floor rule before the probe ends.
+- State: the declared study is registered, the screen of registered studies is read, and most probe parts are read. The probe found one defect, in fits with `node_bounds=`; it is fixed at `d6dc58b6`.
+- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `3c04a6b5`, which holds the study branch `claude/project-thread-31bgud` up to `e699880e`.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: probe shards 4, 5 and 7 ([study phase](study-phase.md)).
-- Open decisions: none. The few-events label is set per estimate since `f48f605a`.
-- Next step: fix the likelihood check at bounded nodes, refit the 300 draws of `survival-node-bounds`, and read the last probe shards ([the brief](brief-probe.md)). Then the remaining rows of `recorded-before.md`, main merged, docs review, a merge slot, the PR and full CI.
+- Running jobs: probe part 5 (half of `cumulative-bound-rate`), and a rerun of the `crossfit_overfitting/in_sample_control` pair of `longitudinal-mtp` (about 10 hours, asked for by the study phase).
+- Frozen until that rerun is in: no library change that moves an estimate.
+- Open decisions: whether `d6dc58b6` needs a short independent review (asked), and the owner of that control if it comes out red.
+- Next step: read the two jobs, merge the study branch and main, docs review, a merge slot, the PR and full CI.
 
 ## Decisions made while building
 
@@ -59,3 +60,7 @@ One dated entry per step, newest last.
 - The few-events label belongs to an estimate in longitudinal fits without a working model. A risk reads the solves of its own regimen, cause and horizon, a contrast both regimens, an isotonic level its whole curve, and a band everything. Before, a competing risk lost its label through the other cause (canonical-ltmle-competing). Point fits and working models keep one label. No number changes. The first per-cell counts of the screen are void: they marked a cell when any estimator of its key took the label.
 - 2026-12-28: screen shard 4 and probe shard 1 read, probe shards 4 to 7 filed; 31 studies recorded as standing at `60ba3cf3` ([study phase](study-phase.md)).
 - 2026-12-28: probe shards 2 and 6 read, shard 3 nearly; the probe found that the likelihood check of the hazard walks breaks fits with node bounds. The merge waits for the fix ([study phase](study-phase.md)).
+- 2026-12-28: label per estimate reviewed (weak tests, fixed at `c4a21b71`) and reviewed independently ([evidence](evidence-review/label)): clear. Two tests of that check are taken. An older gap it found is X363.
+- 2026-12-28: the probe found 28 of 300 `survival-node-bounds` fits that did not converge. The likelihood check read the quasi-binomial loss, which climbs steeply near a declared bound, and refused right steps. At a bounded node it now reads the likelihood of the hazards and allows 5% (`_BOUNDED_LOSS_SLACK`); without a bound the 0.1% limit and the loss are as before. All 300 draws converge and equal the library before the change. The same holds for 4,101 simulated samples in 9 other bounded settings.
+- 2026-12-28: review of the first version of that fix: 3 majors, 1 minor, all fixed at `d6dc58b6`. Repeat: 0 blockers, 0 majors, 3 minors, taken at `3c04a6b5`. One stays a stated limit: a bounded group about 400 times the size of a group at a free node can hide a false solution there. That fit reports `converged=False`.
+- 2026-12-28: `longitudinal-mtp`, `in_sample_control`: over 300 draws its SE ratio moves from .66 to 1.18 and its coverage from .65 to .96. The learner repeats every outcome in sample, and the old clip at .005 turned that fit into false residuals. The cross-fitted cell does not move and no support row cites the pair. It is rerun.
