@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: the rule, its tests and its docs are finished on the branch. The implementation review and the independent review read commit `184f042a`, merge base `f51e492a`. The plan reviews are closed.
+- State: the rule, its tests and its docs are finished on the branch. The implementation review is closed. The independent review reads commit `440a2eeb`, merge base `f51e492a`. The plan reviews are closed.
 - Branches: cleverly-tmle `claude/project-thread-e1wmkx`.
 - Open PRs: none.
 - Running jobs: the pilot of `working-model-few-events` (`probes/pilot.py`), in the row's own session, resumable by block.
 - Open decisions: none.
-- Next step: findings of the two reviews; then sizes from the pilot, design review, declaration, runner brief.
+- Next step: findings of the independent review; then sizes from the pilot, design review, declaration, runner brief.
 - Draft of the PR body: [pr-body.md](pr-body.md).
 
 ## Log
@@ -30,3 +30,4 @@ One dated entry per step, newest last.
 - 2026-12-28: [fifth plan review](plan-review-5.md) of rev 9, verdict amend: 1 blocker, 4 majors, all accepted. Plan rev 10. The two registered cells keep their law and are published red; larger laws become new cells of the new study.
 - 2026-12-28: [independent review of the plan](independent-plan-review-4-check.md): 0 blockers, 0 majors, 2 minors. The table of the noise bounds is in [results](probes/results.md), section 10. The page of the thin-cell study gets the withheld share of each coefficient beside the share of lost fits, and the coverage of the withheld intervals split at .30 (.969 below, .679 above). `inference.md` says that 140 and 200 rows are no minimum.
 - 2026-12-28: the code of the new study `working-model-few-events` and its design test. Where it goes beyond section 5.1: (1) hazard fits estimate the treatment, because a hazard fit cannot declare one at several nodes, and use `tol=1e-3`, because one two-cause fit took up to 73 s at the default. (2) A replicate draws samples until the rule shows the interval. The coverage gate reads that fit, and the control the first fit that main shows. (3) 16,000 replicates for `ipsi_dose` and `dose_spread` and 4,500 for `survival_early` and `hazard_causes`. (4) `dose_spread` has no gate on the intercept, because the high doses reach it. (5) The intercept gate reads "withheld in at most 1% (exact 99% limit)" in place of "always shown". In the dose cells the intercept shares its slope with the high doses, so it reads them a little: one of 87 smoke fits of `continuous_dose` lost it at a share of .15, and none of 1,500 others.
+- 2026-12-28: [implementation review](implementation-review.md), 1 blocker, 6 majors, 4 minors, all fixed at `440a2eeb`.

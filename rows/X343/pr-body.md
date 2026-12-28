@@ -9,8 +9,6 @@ A coefficient of a working model or projection had a short interval when the row
 
 Docs-waiver: docs/development/pull-requests.md: the change to `tests/tiers.py` adds one module to a list. The page describes the tiers and not their members.
 Docs-waiver: docs/development/testing-strategy.md: the change to `tests/tiers.py` adds one module to a list. The page describes the tiers and not their members.
-Docs-waiver: docs/technical-reference/point-treatment-tmle.md: the page sends the coefficients of a working model to `inference.md`, which holds the new rule. The memory check it describes keeps its form, with one more term for the record of the outcomes.
-Docs-waiver: docs/user-guide/longitudinal-estimators.md: the page compares estimators and says nothing on the intervals of working-model coefficients.
 Docs-waiver: docs/user-guide/results-assessment.md: the page lists the operations of a result, and none was added or changed.
 Docs-waiver: docs/user-guide/run-time-and-memory.md: the page names the coefficients of a working model among what the check counts, and it still does.
 Docs-waiver: docs/user-guide/survival-competing-events.md: the page fits no working model.
