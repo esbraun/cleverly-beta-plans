@@ -320,3 +320,41 @@ With whole rows in place of their silent part, d is withheld in 92 of 200 fits o
 | confounded, 1,000 rows, risk .02 | | 198: .939 | 2 |
 | confounded, 1,000 rows, risk .05 | | 200: .945 | 0 |
 | confounded, 4,000 rows, risk .01 | | 200: .980 | 0 |
+
+## 10. The census, and other cuts (`census.py`, `diag4.py`, `parts.py`, `r9.py`, `size.py`)
+
+Run on 2026-12-28 with the finished rule on the row's branch. The scripts read their helpers and saved draws from one scratch folder, so paths need a change to run them again.
+
+**Census.** The first 400 fits that main shows, on the study's own seeds.
+
+| cell | new withholdings | new labels |
+| --- | --- | --- |
+| `rows_binary`, `packed_ratio`, `dense_hazard` | 0 | 0 |
+| `rows_hazard`: V, A V | 0, 39 | 0, 36 |
+| `rows_competing`: V_1, V_2, a_V_1, a_V_2 | 3, 6, 40, 48 | 13, 8, 81, 65 |
+| `score_assessment`: `paired_2k`, `paired_trial_2k`, `paired_crr_4k`, `paired_dr_4k`, `paired_crr_dr_4k`, `single_crr_4k` | 0 | 0 |
+| `score_assessment_compositions`: all five groups | 0 | 0 |
+| `replicate-thin-projections`: `score_brr` | 0 | 0 |
+
+**Coverage by cut.** Each entry is count: coverage. "Lost" are the shown intervals of main with $s$ above the cut.
+
+| law | all | lost at .1 | kept | lost at .2 | kept | lost at .3 | kept | lost at .5 | kept |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `rows_hazard`, a_V | 3000: .951 | 243: .868 | .958 | 146: .795 | .959 | 84: .679 | .959 | 20: .200 | .956 |
+| `rows_competing`, a_V_1 | 900: .948 | 79: .886 | .954 | 40: .775 | .956 | 19: .632 | .955 | 9: .667 | .951 |
+| `rows_competing`, a_V_2 | 898: .939 | 119: .807 | .959 | 80: .762 | .956 | 52: .635 | .957 | 34: .471 | .957 |
+| `rows_competing`, V_1 | 900: .962 | 4: .500 | .964 | 0 | .962 | 0 | .962 | 0 | .962 |
+| `rows_competing`, V_2 | 900: .947 | 11: .455 | .953 | 7: .429 | .951 | 3: .000 | .950 | 1: .000 | .948 |
+| `surv-early40` | 300: .910 | 32: .562 | .951 | 21: .429 | .946 | 11: .273 | .934 | 1: .000 | .913 |
+| `surv-early60` | 300: .950 | 17: .647 | .968 | 10: .500 | .966 | 1: .000 | .953 | 0 | .950 |
+| `surv-late24` | 296: .912 | 162: .852 | .985 | 155: .845 | .986 | 141: .830 | .987 | 96: .750 | .990 |
+| `haz-late24` | 297: .923 | 167: .874 | .985 | 156: .865 | .986 | 141: .851 | .987 | 94: .777 | .990 |
+
+**Larger cells** (`size.py`, seeds of their own). "Lost" is the share of returned fits without one of the gated intervals.
+
+| law | fits | lost | coverage |
+| --- | --- | --- | --- |
+| `rows_hazard`, 100 thin rows | 800 | 1.00% | V .924, a_V .948 |
+| 140 | 2,400 | .17% | V .953, a_V .948 |
+| `rows_competing`, 140 | 240 | .83% | .938 to .971 |
+| 200 | 1,200 | .08% | V_1 .941, a_V_1 .939, V_2 .947, a_V_2 .947 |
