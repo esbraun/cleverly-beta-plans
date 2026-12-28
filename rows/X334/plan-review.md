@@ -133,7 +133,7 @@ The plan asks whether the arms of `test_a_p_value_below_alpha_always_means_outsi
 
 | finding | answer | where in the plan |
 | --- | --- | --- |
-| 1 | adopted. Contrasts on the new rule read `experimental` when the df of their own curve is under 20, the smallest floor that marks all 63 failing laws of a wider search. Cells `subset_pair` and `sparse_pair` added | 1, 2, 2a.3, 3 item 6, T11, 5 |
+| 1 | superseded by the answer to the [second pass](plan-review-2.md), blocker 1. Rev 2 said: contrasts on the new rule read `experimental` when the df of their own curve is under 20, the smallest floor that marks all 63 failing laws of a wider search. Cells `subset_pair` and `sparse_pair` added | 1, 2, 2a.3, 3 item 6, T11, 5 |
 | 2 | adopted. The claim is gone, and keeping MOVER rests on what was measured | 2, 9 |
 | 3 | adopted. The choice is computed from the arms, and the stored field is dropped | 3 items 2 to 4, T10 |
 | 4 | adopted, with another cell. The proposed law has 30 treated rows, so an in-sample fit carries the sparse-arm label. `thin_tilt` has 200 and stays `supported`. Wald and the reversed sign are compared with the rule on paired draws, because the tail gate alone fails the reversed sign with a chance near .26 | 5 |
