@@ -3,15 +3,15 @@
 ## Current state
 
 - **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are built, documented and pushed. R1 and R4 are not written.
-- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `e10062d36b03`, merge base `e5b8b2c1`.
-- **Open PRs:** none in cleverly-tmle. The body of the first one is [pr-body.md](pr-body.md).
+- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `f7f3e0afcec0`, merge base `e5b8b2c1`.
+- **Open PRs:** cleverly-tmle 1344, with the body [pr-body.md](pr-body.md). It must not merge while the row has a hold.
 - **Running jobs:** none.
-- **Reviews due:** the implementation review by a fresh session, and the independent review, which should read the
+- **Reviews due:** the repeat of the [implementation review](implementation-review.md), whose findings are fixed, and the independent review, which should read the
   bootstrap accounting (R5).
 - **Open decisions:** Eric has not chosen between reporting the estimate without the singular fold's values
   (recommended, what the plan describes), refusing such fits, and shipping only R2, R3, R5 and R6 now. A card is open in
   the thread "Replace singular matrix error for rare features". Nothing may say or imply that he approved one.
-- **Next step:** fix the findings of both reviews, clear the hold, open and merge the first PR. Then build R1 and R4 as
+- **Next step:** fix the findings of both reviews, clear the hold, merge the first PR. Then build R1 and R4 as
   separate commits, which must not merge before he has chosen.
 
 ## Where the build differs from the plan
@@ -56,3 +56,4 @@ One dated entry per step, newest last.
 - 2026-12-28: rev 5 written from [the check](independent-plan-review-check.md).
 - 2026-12-28: repeat of the challenge checked: 0 blockers, 2 majors; rev 6 written. Plan phase done.
 - 2026-12-28: claimed for implementation. R2, R3, R5 and R6 built, with docs and tests, and pushed at `e10062d36b03`.
+- 2026-12-28: implementation review: 1 blocker, 3 majors, 3 minors; all fixed at `f7f3e0afcec0`; PR 1344 opened.
