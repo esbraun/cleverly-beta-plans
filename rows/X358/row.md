@@ -1,4 +1,5 @@
 ---
+priority: S4
 title: Count the bootstrap's replicate records in the memory checks of working-model and blip fits
 status: free
 owner: none
