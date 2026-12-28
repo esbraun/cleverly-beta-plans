@@ -1,4 +1,4 @@
-# X368 The learner diagnostics stop on a policy visit followed by a dose visit
+# X370 The learner diagnostics stop on a policy visit followed by a dose visit
 
 Opened on 2026-12-28 from the [independent review](../X362/independent-review.md) of X362. This page gives the finding and its limits. It is not a plan.
 
