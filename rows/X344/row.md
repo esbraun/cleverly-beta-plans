@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Count the columns of hazard and dose models, so the global calibration tests and the dose bound can cap them](scope.md)
-status: the finished change passed its independent review at cleverly-tmle `009bf1f9` (merge base `6c3037ae`, branch `claude/project-thread-57b0wa`); the study can run
+status: the study passed every gate; cleverly-tmle PR 1357 is open and waits for CI
 owner: X344 implementation thread
-next: run [study-brief.md](study-brief.md) (three cloud shards, about 45 core-hours, pinned at `009bf1f9`), then merge the shards, then the final caps, the pages and the PR ([progress.md](progress.md))
+next: merge cleverly-tmle PR 1357 when CI is green, then close the row ([progress.md](progress.md))
 ---
 
 ## Log
