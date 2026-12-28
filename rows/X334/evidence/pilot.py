@@ -16,9 +16,9 @@ def ate_law(n,rng):   # one strong binary covariate, rare in the rest: r about .
 ATE_TRUTH=.2*-.35
 def lt_law(n,rng):
     w=rng.normal(size=n);a1=rng.binomial(1,expit(.3*w));l=.4*w-.4*a1+rng.normal(size=n);a2=rng.binomial(1,expit(.3*l+.3*a1))
-    y=rng.binomial(1,expit(-4.4+.5*w+.8*l+1.6*a2+.3*a1));return pd.DataFrame(dict(W=w,A1=a1,L2=l,A2=a2,Y=y))
+    y=rng.binomial(1,expit(-3.4+.5*w+.8*l+1.6*a2+.3*a1));return pd.DataFrame(dict(W=w,A1=a1,L2=l,A2=a2,Y=y))
 def lt_truth():
-    rng=np.random.default_rng(5);n=8_000_000;w=rng.normal(size=n);l=.4*w-.4+rng.normal(size=n);f=lambda a2:expit(-4.4+.5*w+.8*l+1.6*a2+.3).mean()
+    rng=np.random.default_rng(5);n=8_000_000;w=rng.normal(size=n);l=.4*w-.4+rng.normal(size=n);f=lambda a2:expit(-3.4+.5*w+.8*l+1.6*a2+.3).mean()
     return f(1)-f((l>-.4).astype(float))
 def one(a):
     c,i,tr=a;rng=np.random.default_rng([8,["ate","lt"].index(c),i])

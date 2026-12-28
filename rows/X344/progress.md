@@ -2,12 +2,15 @@
 
 ## Current state
 
-- State: the plan is final, rev 5 ([plan.md](plan.md)). The plan review, the independent challenge and both repeats are closed. No library code exists.
-- Branches: none.
-- Open PRs: none.
+- State: the counts, the caps that need no study, the study module, its pilots and its declaration are built. Both reviews and their repeat are clean. The change waits for its independent review, with a hold.
+- Branches: `claude/project-thread-57b0wa` in cleverly-tmle, commit `fcc4c4cb`, merge base `9055fced`.
+- Open PRs: none. The cleverly-tmle PR opens when the study is committed.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: a fresh implementation thread starts at plan section 8, step 1. The step-up pilots and the declaration come before the study `calibration-columns` (about 70 core-hours in the cloud, a run-only thread).
+- Caps in the code now: panel 7^2/2,000 and dose 9^2/2,000 (final); the Cox tests hold the caps of their committed cells, 3^2/2,000, 7^2/4,000 and 7^2/8,000, until the study passes.
+- Pilots (400 fits each) set the switches: NPH .8, NPHc 1.2, CW 1.3, CWc 1.5 (`tests/studies/calibration_columns_pilot.json`).
+- Measured cost: about 45 core-hours, three cloud shards of 4 jobs.
+- Next step: close the independent review, then start [study-brief.md](study-brief.md), then merge the three shards at the pinned commit. After the study: the final caps and sentences, plan test 8 and the rest of test 9, the registration, the pages of plan section 7, the PR.
 
 ## Log
 
@@ -21,3 +24,5 @@ One dated entry per step, newest last.
 - 2026-12-28: independent challenge of rev 3, checked: 0 blockers, 1 major, 9 minors. The fix of the dose count was tried on ten fits (`evidence-review/`).
 - 2026-12-28: plan rev 4 after the independent challenge.
 - 2026-12-28: plan rev 5, final. The plan phase ends here.
+- 2026-12-28: built steps 1 to 4 of plan section 8. Took in X341, which asks each bound for a column count of the models it squares: the dose row now asks it of its mechanism, and the calibration tests keep the plan's choice (the covariate caps answer for a tree).
+- 2026-12-28: both reviews and the repeat closed at `fcc4c4cb`. Study brief written.

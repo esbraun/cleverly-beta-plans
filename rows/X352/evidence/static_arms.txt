@@ -1,0 +1,6 @@
+events 5 to 10 RR 75 laws | lowest wald 0.9347 skew 0.9538 | wald under .93: 0 | wald side 0.0563 | rejects 1: 0.769 0.718 | length 1.191, largest 1.337
+events 5 to 10 OR 75 laws | lowest wald 0.9501 skew 0.9723 | wald under .93: 0 | wald side 0.0328 | rejects 1: 0.771 0.728 | length 1.171, largest 1.319
+events 10 to 30 RR 112 laws | lowest wald 0.9421 skew 0.9512 | wald under .93: 0 | wald side 0.0499 | rejects 1: 0.837 0.824 | length 1.085, largest 1.188
+events 10 to 30 OR 112 laws | lowest wald 0.9499 skew 0.9609 | wald under .93: 0 | wald side 0.0308 | rejects 1: 0.837 0.825 | length 1.072, largest 1.167
+events 30 to 1e+09 RR 136 laws | lowest wald 0.9460 skew 0.9503 | wald under .93: 0 | wald side 0.0383 | rejects 1: 0.816 0.815 | length 1.022, largest 1.077
+events 30 to 1e+09 OR 136 laws | lowest wald 0.9482 skew 0.9504 | wald under .93: 0 | wald side 0.0279 | rejects 1: 0.816 0.815 | length 1.022, largest 1.064

@@ -1,5 +1,5 @@
 import warnings; warnings.filterwarnings("ignore")
-import proto, numpy as np, sys
+import proto2 as proto, numpy as np, sys
 from cleverly.longitudinal import sequential as S
 class Stop(BaseException): pass
 _p=S.preflight_policy_support
@@ -12,8 +12,8 @@ def run(tag,draw,fit,mode,n,k):
         try: fit(d); bad+=1
         except Stop: pass
         except Exception as e: bad+=1; last=repr(e)[:200]
-        if proto.LOG: v.append(max(x[2] for x in proto.LOG))
-    v=np.array(v or [np.nan]); print(f"{tag:45s} n={n} draws={len(v)} bad={bad} any unseen={np.mean(v>0):.3f} max D={v.max():.2f} >=5 {np.mean(v>=5):.3f} >=10 {np.mean(v>=10):.3f}",(last if bad and 'last' in dir() else ''),flush=True)
+        if proto.LOG: v.append(max(x[1]*np.sqrt(x[2]) for x in proto.LOG))
+    v=np.array(v or [np.nan]); print(f"{tag:45s} n={n} draws={len(v)} bad={bad} any unseen={np.mean(v>0):.3f} max U√n={v.max():.2f} >=.25 {np.mean(v>=.25):.3f} >=.5 {np.mean(v>=.5):.3f}",(last if bad and 'last' in dir() else ''),flush=True)
 K=int(sys.argv[1])
 def go(f):
     try: f()
@@ -34,4 +34,4 @@ def e():
     run("stochastic_categorical survival",p.survival_sample,p.survival_fit,"iter",1000,K)
     from tests.studies import longitudinal_mtp_common as m, longitudinal_mtp_properties as q
     run("longitudinal_mtp survival",q.survival_sample,q.survival_fit,"iter",1000,K)
-for f in (a,b,g,e): go(f)
+go(dict(a=a,b=b,g=g,e=e)[sys.argv[2]])
