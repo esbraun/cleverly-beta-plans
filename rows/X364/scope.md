@@ -50,3 +50,5 @@ All differences, arm means and policy means are on the outcome scale. `paf` is a
 5. Remove each entry from `EXCEPTIONS` when its row is fixed. The test fails on a stale entry.
 
 **Not too wide.** These rows were checked and need no change: `T02.continuous`, `T03.continuous`, `T05.continuous`, `T08`, `T25`, `D09`, all `C10` rows, `T15`, `T16.natural_course`, `T22`, `T33.density`, `T35.cross_fitted`, `T53.in_sample.binary`, `T54.in_sample`, `T55.stacked`, `T56`, the rows that already declare targets, and the other known-mechanism rows of `adaptive-iptw` and its repeats.
+
+**Also in this registry, from [X275](../X275/scope.md).** The three `T11` rows (in-sample, stacked, fold-evaluated) in `src/cleverly/_support_families/_tmle.py` cite only `clustered-few-cluster-tmle`, which scores the ATE. Add `few-cluster-arm-means` and `few-cluster-point-estimands` as auxiliary evidence for the arm means. No row or label changes.
