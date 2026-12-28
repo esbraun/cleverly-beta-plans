@@ -2,12 +2,13 @@
 
 ## Current state
 
-- State: the rule and its tests are on the branch, with main taken in. The census met the plan's stop. Plan rev 10 answers it and waits for its independent review.
-- Branches: cleverly-tmle `claude/project-thread-e1wmkx`, from main `6c3037ae`.
+- State: the rule, its tests and its docs are finished on the branch. The implementation review and the independent review read commit `184f042a`, merge base `f51e492a`. The plan reviews are closed.
+- Branches: cleverly-tmle `claude/project-thread-e1wmkx`.
 - Open PRs: none.
-- Running jobs: none.
+- Running jobs: the pilot of `working-model-few-events` (`probes/pilot.py`), in the row's own session, resumable by block.
 - Open decisions: none.
-- Next step: the independent review of rev 10 (the sections its header names). Beside it, the code of the new study `working-model-few-events`. No launch before the reviews are closed.
+- Next step: findings of the two reviews; then sizes from the pilot, design review, declaration, runner brief.
+- Draft of the PR body: [pr-body.md](pr-body.md).
 
 ## Log
 
@@ -27,3 +28,5 @@ One dated entry per step, newest last.
 - 2026-12-28: where the code goes beyond the text of the plan. The rule has its own module, `inference/_silent_outcomes.py`. A leading set of fewer than three entries counts only when at least two rows hold its value, beside the 5% of the block. The reported variance is the centred form. A contrast of two causes under replicate refits reads `replicate_refit_plugin`, because the refits lose the group. A group read only through a product (2a, 3 (b)) was withheld on all 60 seeds tried, and its test pins that.
 - 2026-12-28: [census](probes/results.md), section 10: `rows_hazard` and `rows_competing` lose about a tenth of the intervals of A V. Five other bounds and three other cuts were compared, and none passes there without showing bad intervals elsewhere. Plan rev 9 keeps the rule and changes the two cells.
 - 2026-12-28: [fifth plan review](plan-review-5.md) of rev 9, verdict amend: 1 blocker, 4 majors, all accepted. Plan rev 10. The two registered cells keep their law and are published red; larger laws become new cells of the new study.
+- 2026-12-28: [independent review of the plan](independent-plan-review-4-check.md): 0 blockers, 0 majors, 2 minors. The table of the noise bounds is in [results](probes/results.md), section 10. The page of the thin-cell study gets the withheld share of each coefficient beside the share of lost fits, and the coverage of the withheld intervals split at .30 (.969 below, .679 above). `inference.md` says that 140 and 200 rows are no minimum.
+- 2026-12-28: the code of the new study `working-model-few-events` and its design test. Where it goes beyond section 5.1: (1) hazard fits estimate the treatment, because a hazard fit cannot declare one at several nodes, and use `tol=1e-3`, because one two-cause fit took up to 73 s at the default. (2) A replicate draws samples until the rule shows the interval. The coverage gate reads that fit, and the control the first fit that main shows. (3) 16,000 replicates for `ipsi_dose` and `dose_spread` and 4,500 for `survival_early` and `hazard_causes`. (4) `dose_spread` has no gate on the intercept, because the high doses reach it. (5) The intercept gate reads "withheld in at most 1% (exact 99% limit)" in place of "always shown". In the dose cells the intercept shares its slope with the high doses, so it reads them a little: one of 87 smoke fits of `continuous_dose` lost it at a share of .15, and none of 1,500 others.
