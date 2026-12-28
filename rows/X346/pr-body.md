@@ -29,19 +29,22 @@ Row: X346
 
 - Estimates, variances, influence curves, statuses, labels and summaries of all 253 kinds of the
   capability sweep (850 estimates) equal main bit for bit. No study can move, so none is rerun.
-- Containers in those 253 kinds with a writable array: 0, against 238 on main.
-- `tests/unit/test_data_ownership.py` edits the frame or array after the build, for 14 containers in
-  six frame layouts and 16 array routes. On main 87 of its 123 cases fail.
+- Containers in those 253 kinds with a writable array: 0, against 251 on main.
+- `tests/unit/test_data_ownership.py` edits the frame or array after the build, for 15 containers in
+  six frame layouts and 18 array routes. On main 90 of the 132 cases that main can run fail.
 - Traced peak of a point fit at 100,000 rows by 20 covariates: 77.1 MB against 76.3 MB in sample,
   81.7 MB against 80.9 MB cross-fitted.
 
 Shared tests edited: `test_capability_row_sweep.py` gains the writable-array assertion on every kind.
 `test_continuous_survival_refute.py` wrote into a container and now asserts the refusal.
+`test_history_rows.py`, `test_riesz_persistence.py` and `test_rank_exposures_retention.py` wrote into a
+container or compared its array by identity, and now assert the refusal or compare shared memory.
 `test_covariate_frame.py` drops its assertion that the covariates are writable.
 
 ## Docs
 
-Updated: `docs/user-guide/data-design.md`, `docs/architecture-invariants.md`.
+Updated: `docs/user-guide/data-design.md`, `docs/architecture-invariants.md`,
+`docs/technical-reference/nuisance-learners.md`.
 
 Docs-waiver: docs/technical-reference/continuous-time-longitudinal.md: no estimate, option or refusal of the fit changes, only who owns the data arrays
 Docs-waiver: docs/technical-reference/continuous-time-survival.md: no estimate, option or refusal of the fit changes, only who owns the data arrays
@@ -56,6 +59,9 @@ Docs-waiver: docs/user-guide/longitudinal-plans.md: the page describes treatment
 Docs-waiver: docs/user-guide/longitudinal.md: the data design page owns the copy rule for every design
 Docs-waiver: docs/user-guide/mediation.md: the data design page owns the copy rule for every design
 Docs-waiver: docs/user-guide/survival-exact-times.md: the data design page owns the copy rule for every design
+Docs-waiver: docs/technical-reference/validation-methods.md: exposure ranking gives the same fits and numbers, and only a skipped check moved
+Docs-waiver: docs/user-guide/methods-learners.md: only the docstring of an internal helper changed, and learners get the same input
+Docs-waiver: docs/user-guide/rank-exposures.md: the ranking gives the same fits and numbers, and only a skipped check moved
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 

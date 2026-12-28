@@ -3,7 +3,7 @@
 ## Current state
 
 - State: part A built and pushed, in review. Part B not started.
-- Branches: cleverly-tmle `claude/project-thread-1csfm8` (part A, `d28908bc5`).
+- Branches: cleverly-tmle `claude/project-thread-1csfm8` (part A, `d28908bc0`).
 - Open PRs: none. The draft body of part A is [pr-body.md](pr-body.md).
 - Running jobs: none.
 - Open decisions: the owner's, on part B's time limit (plan.md, 2a.4).

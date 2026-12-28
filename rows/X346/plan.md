@@ -174,7 +174,7 @@ A saved result may load with writable arrays. They are that result's own.
      | a learner | an unfitted clone (`survival.cox._clone`, which handles the hazard learners and calls `sklearn.clone` for the rest). Each `FrozenEstimator` inside, at any depth, becomes a deep copy, because `clone` returns it as it is |
      | None, a bool, a number, a string | itself, before any other check |
      | a `RandomState` or `Generator` | a deep copy |
-     | a pandas Series or DataFrame | a copy |
+     | a pandas Series, or a dataframe of any backend, such as `DRTMLE(evaluation=)` | a copy; a dataframe through `utils.frames.own_frame` |
      | a NumPy array | a read-only copy, always: an array that owns its memory and is read-only can still have a writable view |
      | a dict, list, deque or set, or a subclass | a copy of the same type, item by item; the memo is filled first |
      | a mapping proxy, a tuple, a named tuple | rebuilt; a tuple only when something inside it changed |

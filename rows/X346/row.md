@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Make a result own its data and its learners](scope.md)
-status: part A built, waiting for independent review of d28908bc5 (merge base 581e1a3a); part B waits for X341 and the owner's decision on its time limit
+status: part A built, waiting for independent review of d28908bc0 (merge base 581e1a3a); part B waits for X341 and the owner's decision on its time limit
 owner: part A thread "Stop results reading edited data [X346]"; part B thread "Stop results reading changed learners [X346]"
 next: check the two reviews of part A, then open its pull request
 hold: no launch and no merge until the independent review is checked
@@ -20,3 +20,4 @@ hold: no launch and no merge until the independent review is checked
 - 2026-12-27: [independent challenge](independent-plan-review.md) of rev 3 and its [check](independent-plan-review-check.md): 0 blockers, 3 majors, 8 minors. The challenge of the plan found the majors: the 1% stop rule was met by the prototype and names no benchmark, `refit` keeps the caller's fold labels, and a frozen learner stays shared. No hold, no repeat.
 - 2026-12-28: rev 4 closes the challenge. The first prototype broke rev 3's 1% time limit (2.0% to 2.8%). The cheaper copy costs 0.3% to 0.4% at n = 600. The limit is reworded with a named benchmark after that result, so the owner decides whether part B goes on under it.
 - 2026-12-28: part A built on `claude/project-thread-1csfm8`. 850 estimates in 253 kinds equal main bit for bit. The read-through of rev 4 and the tests found four gaps in part A, closed in the code: `owndata` misses a nullable pandas column, which returns its own array; the mediation confounder and the arrays of `CaseControlRecord` were in no step; and a pickle round trip fails on a polars object column.
+- 2026-12-28: [implementation review](implementation-review.md) of part A: 0 blockers, 1 major (five older tests wrote into a container), 6 minors, all closed or, for `DRTMLE(evaluation=)`, in part B's plan.
