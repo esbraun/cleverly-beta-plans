@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: plan rev 8 is final and its reviews are closed. No code yet.
-- Branches: none.
+- State: implementation phase claimed. Plan rev 8 is final and its reviews are closed.
+- Branches: cleverly-tmle `claude/project-thread-e1wmkx`, from main `6c3037ae`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.

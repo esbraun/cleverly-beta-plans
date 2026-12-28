@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: free; plan rev 8 final
-owner: none
-next: the code, from main, in the order of plan section 8. X338 and X345 do not have to wait for it, nor it for them
+status: implementation in progress on cleverly-tmle `claude/project-thread-e1wmkx`; plan rev 8 final
+owner: X343 implementation thread
+next: code in the order of plan section 8, then the census of section 5.2 and the implementation reviews
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: the code, from main, in the order of plan section 8. X338 and X345 do not 
 - 2026-12-28: The [repeat](independent-plan-review-2-check.md) found 0 blockers and 1 major: a silent top group among spread values kept its interval. Plan rev 7 adds a separated top group to the rule, with two study cells.
 - 2026-12-28: [review of the separated top group](independent-plan-review-3.md), rev 7, [checked](independent-plan-review-3-check.md): 0 blockers, 1 major, 1 minor, no hold. Two small changes, both run in the check. No further plan review if both are taken as written.
 - 2026-12-28: The [review of the top group](independent-plan-review-3-check.md) found 0 blockers and 1 major: one or two rows above the group hid it. Plan rev 8 takes both changes as written, so no further plan review is due. The plan is final.
+- 2026-12-28: Claimed for the implementation phase.

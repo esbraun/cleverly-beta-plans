@@ -46,8 +46,8 @@ def one(a):
     def shared():
         w=(S==0)&(A1==1)&fol;d=abs(l1-l0);R=full(d*H[w],w);return max(0.,(R/Z)**2-np.sum((d*res*((S==0)&(A1==1)))**2)/n**2)
     M=lambda z,q=tr:(float(z[0]>q),float(z[1]<q));sh=shared();h=early(1,l0)+early(0,l1);sw=early(1,l1)+early(0,l0);lim=lambda h:replace(x,variance=v+h)._interval_limits(.05,0.)
-    now=np.log(e.plugin_interval);L=lim(h+sh)
-    return c,e.support.label+("" if e.supplies_inference else " withheld"),max(p0/p1,p1/p0),int(Y2[(S==1)&(A1==1)&fol].sum()),int(Y2[(S==1)&(A1==0)&fol].sum()),int(Y2[(S==0)&(A1==1)&fol].sum()),*M(now),*M(lim(0.)),*M(L),*M(lim(sw+sh)),*M(lim(h)),(L[1]-L[0])/(now[1]-now[0]),(L[1]-L[0])/np.diff(lim(0.))[0]
+    now=np.log(e.plugin_interval);L=lim((np.sqrt(h)+np.sqrt(sh))**2)  # the totals of the two nodes add as standard errors
+    return c,e.support.label+("" if e.supplies_inference else " withheld"),max(p0/p1,p1/p0),int(Y2[(S==1)&(A1==1)&fol].sum()),int(Y2[(S==1)&(A1==0)&fol].sum()),int(Y2[(S==0)&(A1==1)&fol].sum()),*M(now),*M(lim(0.)),*M(L),*M(lim((np.sqrt(sw)+np.sqrt(sh))**2)),*M(lim(h)),(L[1]-L[0])/(now[1]-now[0]),(L[1]-L[0])/np.diff(lim(0.))[0]
 if __name__=="__main__":
     N=int(sys.argv[1]);names=sys.argv[2:] or list(LAWS)
     with get_context("spawn").Pool(4) as P:D=pd.DataFrame(P.map(one,[(c,i) for c in names for i in range(N)],chunksize=10),columns="c label ratio e1 e0 es wl wh nl nh al ah sl sh ol oh len lenn".split())

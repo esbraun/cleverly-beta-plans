@@ -7,7 +7,7 @@ floor=k[lo>=.92].min();ceil=k[hi<=.98].max();side=k[lo<=.04].max()
 print("floor passes from %d (%.4f); [.92,.98] up to %d (%.5f); a side passes up to %d (%.5f)"%(floor,floor/n,ceil,ceil/n,side,side/n))
 ge=lambda p,c:stats.binom.sf(c-1,n,p);le=lambda p,c:stats.binom.cdf(c,n,p)
 #       coverage, below, above of the new rule; coverage of the declared control (None: no control on the floor)
-C={"mediation_rare":(.990,0.,.010,.753),"skewed":(.9815,.0100,.0085,.9118),"skewed_or":(.9788,.0103,.0110,.9085),"hidden_side":(.9925,.0003,.0073,.8507),"empty_side":(.9750,.0180,.0070,.7155),"two_parts":(.9968,0.,.0032,.8638),"shared_rare":(.9810,.0190,0.,.8847),"natural":(.9697,.0061,0.,.8657),"tilt":(.9860,.0085,.0055,None),"large":(.9497,.0283,.0220,None),"two_ways":(.9555,.0198,.0248,None),"regimens":(.9868,.0027,.0105,None),"part_first":(.9652,0.,.0348,.8710),"early_event":(.9768,0.,.0232,.8830),"shared_event":(.9820,.0180,0.,.8953),"incremental_rare":(.9995,0.,.0005,.9030),"paf_rare":(.9698,.0097,.0205,None)}
+C={"mediation_rare":(.990,0.,.010,.753),"skewed":(.9815,.0100,.0085,.9118),"skewed_or":(.9788,.0103,.0110,.9085),"hidden_side":(.9925,.0003,.0073,.8507),"empty_side":(.9750,.0180,.0070,.7155),"two_parts":(.9968,0.,.0032,.8638),"shared_rare":(.9810,.0190,0.,.8847),"natural":(.9697,.0061,0.,.8657),"tilt":(.9860,.0085,.0055,None),"large":(.9497,.0283,.0220,None),"two_ways":(.9555,.0198,.0248,None),"regimens":(.9868,.0027,.0105,None),"part_first":(.9652,0.,.0348,.8710),"early_event":(.9768,0.,.0232,.8830),"two_stochastic":(.9990,0.,.0010,.8255),"shared_event":(.9820,.0180,0.,.8953),"incremental_rare":(.9995,0.,.0005,.9030),"paf_rare":(.9698,.0097,.0205,None)}
 tot=1.
 for c,(p,b,a,w) in C.items():
     g=[ge(p,floor)]
