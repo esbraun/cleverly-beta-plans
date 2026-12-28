@@ -1,5 +1,5 @@
 """X356 prototype, not library code: DRTMLE's projection in a basis built from the design alone, coefficients mapped back.
-BASIS: raw; mix (the basis times B: a recoding that nothing else in the fit can see); canon (weighted orthonormal: the constant first when the span holds it, then the generalised principal axes of the 4th moment, sign by skewness; equal axes and zero skewness are settled by the first rows that span them).
+BASIS: raw; mix (the basis times B: a recoding that nothing else in the fit can see); canon (weighted orthonormal: the constant first when the span holds it, then the generalised principal axes of the 4th moment, sign by skewness; equal axes and zero skewness are settled by the user's terms in their declared order).
 DIGITS rounds the canonical columns, so that the rounding of a coding cannot reach a learner. JITTER perturbs them by that relative size."""
 import numpy as np
 from dataclasses import replace
@@ -8,7 +8,8 @@ CFG=dict(BASIS="canon",DIGITS=None,JITTER=0.);LAST={};_ev=EM.EffectModificationS
 def canon(phi,w):
     """T with phi T orthonormal under w. Depends on the span of phi only."""
     w=w/w.mean();n,p=phi.shape;s=np.sqrt((w[:,None]*phi**2).mean(0));X=phi/s
-    q,r=np.linalg.qr(np.sqrt(w/n)[:,None]*X);U=q/np.sqrt(w/n)[:,None]            # orthonormal in the span
+    r=np.linalg.qr(np.sqrt(w/n)[:,None]*X,mode='r');U=np.linalg.solve(r.T,X.T).T
+    r2=np.linalg.qr(np.sqrt(w/n)[:,None]*U,mode='r');U=np.linalg.solve(r2.T,U.T).T;r=r2@r    # twice, so an ill-conditioned coding stays orthonormal; a row of weight zero takes no part; orthonormal in the span
     c=(w[:,None]*U).mean(0)                                                       # projection of 1 on the span
     if abs(c@c-1)<1e-10:                                                          # the constant is in the span
         Q,_=np.linalg.qr(np.column_stack([c,np.eye(p)]));Q=Q[:,:p];Q[:,0]=c
@@ -18,17 +19,18 @@ def canon(phi,w):
     Z=U@rest
     if Z.shape[1]:
         m=(w[:,None]*Z).T@(Z*(Z**2).sum(1)[:,None])/n                              # rotates with Z, eigenvectors are functions of the span
+        P=(w[:,None]*Z).T@X/n;P=P/np.maximum(np.linalg.norm(P,axis=0),1e-8)        # the terms, seen in Z
         ev,V=np.linalg.eigh(m);k=0;cols=[]
         while k<len(ev):                                                          # a block of equal eigenvalues has no axes of its own
             e=k+1
-            while e<len(ev) and ev[e]-ev[e-1]<=1e-8*max(abs(ev[-1]),1e-300): e+=1
+            while e<len(ev) and ev[e]-ev[e-1]<=1e-5*max(abs(ev[-1]),1e-300): e+=1
             A=Z@V[:,k:e];sk=(w*A[:,0]**3).mean()
             if e-k==1 and abs(sk)>1e-8: cols.append(V[:,k:e]*np.sign(sk))
-            else:                                                                 # the first rows that span it, in the order of the data
-                O=np.zeros((e-k,0));lim=1e-6*np.sqrt((A**2).sum(1).max())
-                for z in A:
-                    d=z-O@(O.T@z);nd=np.linalg.norm(d)
-                    if nd>lim: O=np.column_stack([O,(d-O@(O.T@d))/np.linalg.norm(d-O@(O.T@d))])
+            else:                                                                 # the terms that span it, in their declared order
+                O=np.zeros((e-k,0))
+                for c in (V[:,k:e].T@P).T:
+                    d=c-O@(O.T@c)
+                    if np.linalg.norm(d)>1e-6: d=d/np.linalg.norm(d);d=d-O@(O.T@d);O=np.column_stack([O,d/np.linalg.norm(d)])
                     if O.shape[1]==e-k: break
                 cols.append(V[:,k:e]@O)
             k=e

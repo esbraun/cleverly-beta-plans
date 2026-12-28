@@ -1,24 +1,123 @@
 Output of the scripts here at cleverly-tmle 581e1a3a, one thread each, 2026-12-28. Each == line gives the script and its arguments.
-== coding 3 linear,tree
-linear both normal 2 user basis: median 5.2e-01 max 5.1e+00 canonical basis: median 4.1e-15 max 5.2e-15 | SE ratio over codings, user: max 1.30 {'stall', 'cap', 'tolerance'}
-linear both binary 2 user basis: median 4.3e-02 max 1.4e-01 canonical basis: median 2.3e-14 max 3.4e-14 | SE ratio over codings, user: max 1.01 {'cap', 'tolerance'}
-linear both normal 3 user basis: median 3.1e-02 max 7.9e-01 canonical basis: median 2.3e-13 max 2.5e-13 | SE ratio over codings, user: max 1.04 {'stall', 'cap'}
-linear q_wrong normal 2 user basis: median 5.4e-02 max 3.6e-01 canonical basis: median 2.7e-15 max 3.7e-15 | SE ratio over codings, user: max 1.24 {'stall', 'cap', 'tolerance'}
-linear q_wrong binary 2 user basis: median 3.6e-01 max 7.9e-01 canonical basis: median 1.6e-14 max 2.0e-14 | SE ratio over codings, user: max 1.08 {'cap', 'tolerance'}
-linear q_wrong normal 3 user basis: median 5.9e-03 max 4.6e-01 canonical basis: median 7.8e-14 max 1.4e-13 | SE ratio over codings, user: max 1.11 {'stall', 'cap', 'tolerance'}
-linear g_wrong normal 2 user basis: median 4.9e-02 max 7.4e-02 canonical basis: median 4.6e-15 max 4.8e-15 | SE ratio over codings, user: max 1.08 {'cap', 'tolerance'}
-linear g_wrong binary 2 user basis: median 1.4e-01 max 2.5e-01 canonical basis: median 2.1e-14 max 2.9e-14 | SE ratio over codings, user: max 1.06 {'cap', 'stall', 'tolerance'}
-linear g_wrong normal 3 user basis: median 7.9e-05 max 3.1e-03 canonical basis: median 2.0e-13 max 2.2e-13 | SE ratio over codings, user: max 1.00 {'cap', 'tolerance'}
-tree both normal 2 user basis: median 1.1e+00 max 1.2e+00 canonical basis: median 3.4e-15 max 4.0e-15 | SE ratio over codings, user: max 1.28 {'stall', 'cap', 'tolerance'}
-tree both binary 2 user basis: median 1.3e+00 max 2.8e+00 canonical basis: median 2.5e-14 max 3.2e-14 | SE ratio over codings, user: max 1.45 {'cap'}
-tree both normal 3 user basis: median 5.1e-01 max 3.8e+00 canonical basis: median 1.9e-13 max 2.7e-13 | SE ratio over codings, user: max 6.88 {'cap'}
-tree q_wrong normal 2 user basis: median 8.8e-01 max 1.3e+00 canonical basis: median 2.1e-15 max 2.6e-15 | SE ratio over codings, user: max 1.22 {'cap', 'tolerance'}
-tree q_wrong binary 2 user basis: median 2.1e+00 max 2.5e+00 canonical basis: median 1.6e-14 max 1.8e-14 | SE ratio over codings, user: max 1.63 {'stall', 'cap', 'tolerance'}
-tree q_wrong normal 3 user basis: median 1.6e+00 max 1.9e+00 canonical basis: median 1.2e-13 max 1.2e-13 | SE ratio over codings, user: max 4.61 {'stall', 'cap'}
-tree g_wrong normal 2 user basis: median 1.2e+00 max 1.3e+00 canonical basis: median 4.2e-15 max 5.8e-15 | SE ratio over codings, user: max 1.22 {'cap', 'tolerance'}
-tree g_wrong binary 2 user basis: median 8.7e-01 max 1.6e+00 canonical basis: median 1.8e-14 max 3.4e-14 | SE ratio over codings, user: max 1.56 {'cap', 'tolerance'}
-tree g_wrong normal 3 user basis: median 1.2e+00 max 2.3e+00 canonical basis: median 1.6e-13 max 3.0e-13 | SE ratio over codings, user: max 8.79 {'stall', 'cap'}
-== truth
+study_law.py and jitter.py ran before canon.py took its last tie rule and its second orthonormalisation; their designs have no tie.
+== coding.py 3 linear
+linear both normal 2 user basis: median 5.2e-01 max 5.1e+00 canonical basis: median 3.1e-15 max 3.9e-15 | SE ratio over codings, user: max 1.30 {'tolerance', 'stall', 'cap'}
+linear both binary 2 user basis: median 4.3e-02 max 1.4e-01 canonical basis: median 4.6e-15 max 5.6e-15 | SE ratio over codings, user: max 1.01 {'tolerance', 'cap'}
+linear both normal 3 user basis: median 3.1e-02 max 7.9e-01 canonical basis: median 1.7e-13 max 2.3e-13 | SE ratio over codings, user: max 1.04 {'stall', 'cap'}
+linear q_wrong normal 2 user basis: median 5.4e-02 max 3.6e-01 canonical basis: median 1.6e-15 max 1.8e-15 | SE ratio over codings, user: max 1.24 {'tolerance', 'stall', 'cap'}
+linear q_wrong binary 2 user basis: median 3.6e-01 max 7.9e-01 canonical basis: median 3.5e-15 max 4.4e-15 | SE ratio over codings, user: max 1.08 {'tolerance', 'cap'}
+linear q_wrong normal 3 user basis: median 5.9e-03 max 4.6e-01 canonical basis: median 9.7e-14 max 1.3e-13 | SE ratio over codings, user: max 1.11 {'tolerance', 'stall', 'cap'}
+linear g_wrong normal 2 user basis: median 4.9e-02 max 7.4e-02 canonical basis: median 1.9e-15 max 2.3e-15 | SE ratio over codings, user: max 1.08 {'tolerance', 'cap'}
+linear g_wrong binary 2 user basis: median 1.4e-01 max 2.5e-01 canonical basis: median 4.4e-15 max 5.4e-15 | SE ratio over codings, user: max 1.06 {'tolerance', 'stall', 'cap'}
+linear g_wrong normal 3 user basis: median 7.9e-05 max 3.1e-03 canonical basis: median 1.9e-13 max 2.0e-13 | SE ratio over codings, user: max 1.00 {'tolerance', 'cap'}
+== coding.py 3 tree
+tree both normal 2 user basis: median 1.1e+00 max 1.2e+00 canonical basis: median 2.0e-15 max 2.9e-15 | SE ratio over codings, user: max 1.28 {'cap', 'tolerance', 'stall'}
+tree both binary 2 user basis: median 1.3e+00 max 2.8e+00 canonical basis: median 3.7e-15 max 5.7e-15 | SE ratio over codings, user: max 1.45 {'cap'}
+tree both normal 3 user basis: median 5.1e-01 max 3.8e+00 canonical basis: median 1.7e-13 max 2.5e-13 | SE ratio over codings, user: max 6.88 {'cap'}
+tree q_wrong normal 2 user basis: median 8.8e-01 max 1.3e+00 canonical basis: median 7.3e-16 max 1.4e-15 | SE ratio over codings, user: max 1.22 {'cap', 'tolerance'}
+tree q_wrong binary 2 user basis: median 2.1e+00 max 2.5e+00 canonical basis: median 3.1e-15 max 3.5e-15 | SE ratio over codings, user: max 1.63 {'cap', 'tolerance', 'stall'}
+tree q_wrong normal 3 user basis: median 1.6e+00 max 1.9e+00 canonical basis: median 3.0e-14 max 1.1e-13 | SE ratio over codings, user: max 4.61 {'cap', 'stall'}
+tree g_wrong normal 2 user basis: median 1.2e+00 max 1.3e+00 canonical basis: median 3.9e-15 max 4.2e-15 | SE ratio over codings, user: max 1.22 {'cap', 'tolerance'}
+tree g_wrong binary 2 user basis: median 8.7e-01 max 1.6e+00 canonical basis: median 3.5e-15 max 6.2e-15 | SE ratio over codings, user: max 1.56 {'cap', 'tolerance'}
+tree g_wrong normal 3 user basis: median 1.2e+00 max 2.3e+00 canonical basis: median 1.7e-13 max 2.8e-13 | SE ratio over codings, user: max 8.79 {'cap', 'stall'}
+== routes.py
+cross-fitted, pooled linear moves, SE: user 8.2e-08, canonical 1.5e-15
+cross-fitted, pooled tree moves, SE: user 6.6e-02, canonical 1.8e-15
+cross-fitted, foldwise linear moves, SE: user 2.7e-03, canonical 8.2e-16
+cross-fitted, foldwise tree moves, SE: user 3.6e-01, canonical 6.7e-16
+weights linear moves, SE: user 2.0e-01, canonical 0.0e+00
+weights tree moves, SE: user 3.6e-01, canonical 4.1e-16
+clusters linear moves, SE: user 1.5e-02, canonical 7.8e-16
+clusters tree moves, SE: user 3.7e-01, canonical 7.0e-16
+three arms linear moves, SE: user 8.7e-07, canonical 7.8e-16
+three arms tree moves, SE: user 4.1e-02, canonical 1.2e-15
+known mechanism linear moves, SE: user 2.4e-01, canonical 2.6e-16
+known mechanism tree moves, SE: user 1.2e+00, canonical 1.7e-15
+scaled_var linear moves, SE: user 1.4e-02, canonical 7.6e-16
+scaled_var tree moves, SE: user 3.8e-01, canonical 7.3e-16
+step_bound linear moves, SE: user 2.9e+00, canonical 9.7e-16
+step_bound tree moves, SE: user 2.5e+00, canonical 6.8e-16
+order benkeser linear moves, SE: user 7.4e-03, canonical 7.6e-16
+order benkeser tree moves, SE: user 8.4e-02, canonical 1.4e-15
+== ties.py
+1, V                               any recoding (199) 9e-14 | units and origins (200) 2e-15 | row orders 2e-15 | orthonormal 2e-15, constant first True
+1, V                      weights  any recoding (199) 7e-14 | units and origins (200) 2e-15 | row orders 3e-15 | orthonormal 1e-15, constant first True
+1, V                      zeros    any recoding (199) 9e-14 | units and origins (200) 2e-15 | row orders 2e-15 | orthonormal 2e-15, constant first True
+1, V, V2, V3                       any recoding (200) 2e-12 | units and origins (200) 2e-14 | row orders 3e-14 | orthonormal 7e-16, constant first True
+1, V, V2, V3              weights  any recoding (200) 4e-12 | units and origins (200) 1e-14 | row orders 2e-14 | orthonormal 2e-15, constant first True
+1, V, V2, V3              zeros    any recoding (200) 2e-12 | units and origins (200) 2e-14 | row orders 2e-14 | orthonormal 1e-15, constant first True
+factor of 3, equal groups          any recoding (200) 3e+00 | units and origins (200) 3e-14 | row orders 4e-16 | orthonormal 3e-16, constant first True
+factor of 3, equal groups weights  any recoding (200) 6e-14 | units and origins (200) 3e-14 | row orders 8e-15 | orthonormal 4e-16, constant first True
+factor of 3, equal groups zeros    any recoding (200) 2e+00 | units and origins (200) 4e-13 | row orders 4e-13 | orthonormal 3e-15, constant first True
+factor of 6, equal groups          any recoding (199) 4e+00 | units and origins (200) 6e-13 | row orders 2e-15 | orthonormal 3e-16, constant first True
+factor of 6, equal groups weights  any recoding (199) 8e-13 | units and origins (200) 3e-13 | row orders 5e-14 | orthonormal 1e-15, constant first True
+factor of 6, equal groups zeros    any recoding (199) 4e+00 | units and origins (200) 1e-12 | row orders 5e-13 | orthonormal 4e-15, constant first True
+factor of 4, unequal               any recoding (200) 2e-13 | units and origins (200) 7e-14 | row orders 3e-15 | orthonormal 4e-15, constant first True
+factor of 4, unequal      weights  any recoding (200) 3e-13 | units and origins (200) 4e-14 | row orders 3e-15 | orthonormal 1e-15, constant first True
+factor of 4, unequal      zeros    any recoding (200) 5e-13 | units and origins (200) 4e-14 | row orders 3e-15 | orthonormal 5e-15, constant first True
+two balanced binaries              any recoding (200) 2e+00 | units and origins (200) 8e-15 | row orders 5e-15 | orthonormal 2e-15, constant first True
+two balanced binaries     weights  any recoding (200) 2e-13 | units and origins (200) 4e-14 | row orders 4e-14 | orthonormal 1e-15, constant first True
+two balanced binaries     zeros    any recoding (200) 3e+00 | units and origins (200) 2e-12 | row orders 2e-12 | orthonormal 3e-16, constant first True
+symmetric V                        any recoding (199) 5e+00 | units and origins (200) 2e-15 | row orders 7e-16 | orthonormal 2e-16, constant first True
+symmetric V               weights  any recoding (199) 7e-14 | units and origins (200) 2e-15 | row orders 9e-16 | orthonormal 2e-15, constant first True
+symmetric V               zeros    any recoding (199) 1e-13 | units and origins (200) 2e-15 | row orders 9e-16 | orthonormal 2e-16, constant first True
+no constant: V, W                  any recoding (199) 1e-13 | units and origins (200) 2e-14 | row orders 6e-14 | orthonormal 4e-16, constant first False
+no constant: V, W         weights  any recoding (199) 3e-13 | units and origins (200) 6e-14 | row orders 2e-13 | orthonormal 2e-16, constant first False
+no constant: V, W         zeros    any recoding (199) 1e-13 | units and origins (200) 3e-14 | row orders 9e-14 | orthonormal 2e-16, constant first False
+calendar year                      any recoding (199) 9e-08 | units and origins (200) 5e-13 | row orders 4e-15 | orthonormal 1e-13, constant first True
+calendar year             weights  any recoding (199) 4e-08 | units and origins (200) 3e-13 | row orders 2e-13 | orthonormal 3e-14, constant first True
+calendar year             zeros    any recoding (199) 7e-08 | units and origins (200) 3e-13 | row orders 1e-13 | orthonormal 3e-14, constant first True
+two normals and a factor           any recoding (200) 2e-13 | units and origins (200) 2e-13 | row orders 1e-13 | orthonormal 6e-16, constant first True
+two normals and a factor  weights  any recoding (200) 2e-13 | units and origins (200) 5e-14 | row orders 7e-14 | orthonormal 2e-15, constant first True
+two normals and a factor  zeros    any recoding (200) 2e-13 | units and origins (200) 1e-13 | row orders 1e-13 | orthonormal 2e-15, constant first True
+skewed binary                      any recoding (199) 1e-13 | units and origins (200) 7e-15 | row orders 4e-15 | orthonormal 5e-14, constant first True
+skewed binary             weights  any recoding (199) 2e-14 | units and origins (200) 6e-15 | row orders 2e-15 | orthonormal 7e-16, constant first True
+skewed binary             zeros    any recoding (199) 6e-14 | units and origins (200) 7e-15 | row orders 5e-15 | orthonormal 1e-14, constant first True
+one term, not constant             any recoding (200) 2e-15 | units and origins (200) 1e-15 | row orders 9e-16 | orthonormal 2e-16, constant first False
+one term, not constant    weights  any recoding (200) 9e-16 | units and origins (200) 9e-16 | row orders 1e-15 | orthonormal 2e-16, constant first False
+one term, not constant    zeros    any recoding (200) 9e-16 | units and origins (200) 9e-16 | row orders 9e-16 | orthonormal 4e-16, constant first False
+one term                           any recoding (200) 2e-16 | units and origins (200) 2e-16 | row orders 0e+00 | orthonormal 0e+00, constant first True
+one term                  weights  any recoding (200) 9e-16 | units and origins (200) 9e-16 | row orders 7e-16 | orthonormal 0e+00, constant first True
+one term                  zeros    any recoding (200) 2e-16 | units and origins (200) 2e-16 | row orders 2e-16 | orthonormal 4e-16, constant first True
+== orders.py 3
+tree no weights estimated | largest move, SE: user orders 1e-13, user units 2e+00, canonical orders 5e-14, canonical units 9e-14
+tree no weights declared | largest move, SE: user orders 8e-14, user units 1e+00, canonical orders 1e-13, canonical units 5e-14
+tree weights 0 and 1 estimated | largest move, SE: user orders 6e-14, user units 3e+00, canonical orders 2e-13, canonical units 2e-13
+tree weights 0 and 1 declared | largest move, SE: user orders 3e-14, user units 2e+00, canonical orders 1e-13, canonical units 1e-13
+linear no weights estimated | largest move, SE: user orders 4e-11, user units 3e-07, canonical orders 5e-11, canonical units 2e-14
+linear no weights declared | largest move, SE: user orders 1e-10, user units 5e-07, canonical orders 5e-11, canonical units 2e-14
+linear weights 0 and 1 estimated | largest move, SE: user orders 7e-02, user units 3e-01, canonical orders 1e-01, canonical units 4e-14
+linear weights 0 and 1 declared | largest move, SE: user orders 3e-02, user units 3e-01, canonical orders 1e-01, canonical units 9e-14
+== trip.py 3
+canonical columns kept largest 2.3e-13 SE, above 0.01 SE in 0 of 24
+through the user's columns largest 5.0e+00 SE, above 0.01 SE in 13 of 24
+== few.py 8
+drtmle_known projection_difference equal10 8 draws 8 | move, SE: median [0. 0.] max [0.1036 0.002 ] | fits above 0.01: 1
+drtmle_known projection_difference equal10_arms 8 draws 8 | move, SE: median [0. 0.] max [0. 0.] | fits above 0.01: 0
+drtmle_known projection_difference equal10_crd 8 draws 8 | move, SE: median [0. 0.] max [0. 0.] | fits above 0.01: 0
+drtmle_known projection_difference equal10_share 8 draws 8 | move, SE: median [0. 0.] max [0.0101 0.2513] | fits above 0.01: 1
+drtmle_known projection_difference unequal_arms 8 draws 8 | move, SE: median [1.e-07 0.e+00] max [0.1087 0.1308] | fits above 0.01: 2
+drtmle_known projection_difference unequal_informative 8 draws 8 | move, SE: median [0. 0.] max [0.2176 0.1098] | fits above 0.01: 1
+drtmle_known projection_difference unequal_share 8 draws 8 | move, SE: median [0. 0.] max [0.0001 0.0001] | fits above 0.01: 0
+== cover.py 40 1000 0 linear,tree,cubic, then 60 1000 0 linear,tree,cubic ate
+cubic canon n 1000 draws 40 | bias/sd [-0.21 -0.18  0.37] | mean SE/sd [2.201 1.991 1.985] | IQR sd/sd [0.71 0.75 0.68] | coverage [0.875 0.7   0.875]
+cubic raw n 1000 draws 40 | bias/sd [-0.15  0.    0.22] | mean SE/sd [5.364 4.003 5.157] | IQR sd/sd [0.77 0.84 0.88] | coverage [0.925 0.775 0.775]
+cubic tmle n 1000 draws 40 | bias/sd [ 0.02 -0.08  0.04] | mean SE/sd [1.149 0.903 1.134] | IQR sd/sd [1.02 1.21 1.1 ] | coverage [1.   0.95 0.95]
+linear canon n 1000 draws 40 | bias/sd [-0.07  0.13 -0.07] | mean SE/sd [0.948 0.662 0.742] | IQR sd/sd [0.68 0.93 0.94] | coverage [0.95  0.875 0.95 ]
+linear raw n 1000 draws 40 | bias/sd [-0.11  0.07 -0.01] | mean SE/sd [0.963 0.68  0.78 ] | IQR sd/sd [0.71 0.97 0.89] | coverage [0.95  0.875 0.95 ]
+linear tmle n 1000 draws 40 | bias/sd [ 0.02 -0.08  0.04] | mean SE/sd [1.149 0.903 1.134] | IQR sd/sd [1.02 1.21 1.1 ] | coverage [1.   0.95 0.95]
+tree canon n 1000 draws 40 | bias/sd [-0.16  0.06  0.5 ] | mean SE/sd [0.347 0.351 0.506] | IQR sd/sd [1.12 0.47 0.94] | coverage [0.475 0.8   0.725]
+tree raw n 1000 draws 40 | bias/sd [-0.14 -0.22  0.39] | mean SE/sd [0.383 0.569 0.579] | IQR sd/sd [1.11 0.65 1.16] | coverage [0.45  0.8   0.625]
+tree tmle n 1000 draws 40 | bias/sd [ 0.02 -0.08  0.04] | mean SE/sd [1.149 0.903 1.134] | IQR sd/sd [1.02 1.21 1.1 ] | coverage [1.   0.95 0.95]
+cubic ate n 1000 draws 60 | bias/sd [0.11] | mean SE/sd [1.021] | IQR sd/sd [1.07] | coverage [0.967]
+linear ate n 1000 draws 60 | bias/sd [0.03] | mean SE/sd [1.132] | IQR sd/sd [1.15] | coverage [1.]
+tree ate n 1000 draws 60 | bias/sd [-0.04] | mean SE/sd [0.618] | IQR sd/sd [0.96] | coverage [0.783]
+== cover.py 40 4000 0 linear,cubic raw,canon
+cubic canon n 4000 draws 40 | bias/sd [-0.07  0.01 -0.05] | mean SE/sd [1.641 1.717 1.495] | IQR sd/sd [0.78 0.75 0.87] | coverage [0.95  0.95  0.825]
+cubic raw n 4000 draws 40 | bias/sd [-0.06  0.02 -0.05] | mean SE/sd [1.628 1.796 1.495] | IQR sd/sd [0.75 0.71 0.87] | coverage [0.925 0.975 0.825]
+linear canon n 4000 draws 40 | bias/sd [-0.3  -0.11  0.01] | mean SE/sd [1.306 0.918 0.908] | IQR sd/sd [0.74 0.81 0.78] | coverage [1.    0.875 0.925]
+linear raw n 4000 draws 40 | bias/sd [-0.27 -0.06 -0.02] | mean SE/sd [1.319 0.867 0.892] | IQR sd/sd [0.7  0.8  0.92] | coverage [1.    0.85  0.925]
+== truth 24
 both linear canon 50+10V n 24 bias +0.132 sd 0.225 rmse 0.261 mean se 0.123
 both linear canon own n 24 bias +0.132 sd 0.225 rmse 0.261 mean se 0.123
 both linear mix 50+10V n 24 bias +0.114 sd 0.217 rmse 0.245 mean se 0.124
@@ -37,27 +136,6 @@ g_wrong tree canon 50+10V n 24 bias +0.068 sd 0.164 rmse 0.178 mean se 0.118
 g_wrong tree canon own n 24 bias +0.068 sd 0.164 rmse 0.178 mean se 0.118
 g_wrong tree mix 50+10V n 24 bias +0.047 sd 0.273 rmse 0.277 mean se 0.137
 g_wrong tree mix own n 24 bias +0.072 sd 0.306 rmse 0.315 mean se 0.122
-== ties
-1, V                                 recodings 200, largest difference 1.0e-13, orthonormal to 2e-15, constant first True
-1, V                        weights  recodings 200, largest difference 7.1e-14, orthonormal to 2e-15, constant first True
-1, V, V2, V3                         recodings 199, largest difference 1.1e-12, orthonormal to 5e-16, constant first True
-1, V, V2, V3                weights  recodings 199, largest difference 3.2e-12, orthonormal to 2e-15, constant first True
-factor of 3, equal groups            recodings 200, largest difference 2.3e-11, orthonormal to 2e-16, constant first True
-factor of 3, equal groups   weights  recodings 200, largest difference 4.0e-13, orthonormal to 1e-15, constant first True
-factor of 6, equal groups            recodings 200, largest difference 1.5e-11, orthonormal to 3e-16, constant first True
-factor of 6, equal groups   weights  recodings 200, largest difference 5.3e-13, orthonormal to 1e-15, constant first True
-factor of 4, unequal                 recodings 199, largest difference 9.5e-13, orthonormal to 5e-15, constant first True
-factor of 4, unequal        weights  recodings 199, largest difference 2.7e-13, orthonormal to 1e-15, constant first True
-two balanced binaries                recodings 200, largest difference 4.8e-11, orthonormal to 5e-15, constant first True
-two balanced binaries       weights  recodings 200, largest difference 8.0e-13, orthonormal to 7e-16, constant first True
-symmetric V                          recodings 200, largest difference 1.6e-13, orthonormal to 7e-16, constant first True
-symmetric V                 weights  recodings 200, largest difference 1.3e-13, orthonormal to 4e-15, constant first True
-no constant: V, W                    recodings 200, largest difference 8.9e-14, orthonormal to 2e-15, constant first False
-no constant: V, W           weights  recodings 200, largest difference 1.5e-13, orthonormal to 1e-15, constant first False
-calendar year                        recodings 200, largest difference 6.5e-08, orthonormal to 1e-13, constant first True
-calendar year               weights  recodings 200, largest difference 1.9e-08, orthonormal to 5e-14, constant first True
-one term                             recodings 200, largest difference 6.7e-16, orthonormal to 0e+00, constant first True
-one term                    weights  recodings 200, largest difference 2.2e-16, orthonormal to 2e-16, constant first True
 == study_law 4
 ['dr_known_4k', 'dr_both_4k', 'dr_slow_4k', 'dr_glm_4k']
 dr_known_4k user coding moves, SE: median 1.2e-04 max 1.6e-03 | jitter median 1.0e-05 max 2.9e-04 ['cap', 'tolerance']
