@@ -1,6 +1,6 @@
 # X359 The alternation of a doubly robust projection is unstable
 
-Opened on 2026-12-28 by [X356](../X356/plan.md). Not triaged. Suggested S2. S1 if triage confirms that a fit whose alternation did not solve shows an interval that covers too little.
+Opened on 2026-12-28 by [X356](../X356/plan.md). **Triaged on 2026-12-28: S2** ([Triage](#triage)). The plan is [plan.md](plan.md).
 
 ## Finding
 
@@ -53,3 +53,12 @@ That is a large gain under guard `("Q",)`, but most of those fits then exit on "
 2. A solve of equations (9) and (10) that never follows a direction whose score is negligible, with a bound on what that leaves in the influence curve.
 3. Whether a guarded fit whose record has `failure` set, or that fails `score_check`, must warn and withhold its interval. This can ship before the loop is repaired.
 4. Whether the tree case, which arm means share at 1e-4, belongs here or is a property of trees.
+
+## Triage
+
+At cleverly-tmle `6c3037aeb`, by [measure.py](evidence/measure.py) ([output](evidence/results.txt), and the [rule](evidence/severity-rule.txt) fixed before the deciding run).
+
+- **Label.** A fit that fails `score_check` already reads `experimental` and names the unsolved equations. Fits with a continuous outcome or trees read `experimental` too. What can read `supported` is an in-sample fit with a binary outcome, declared probabilities and linear or cubic reductions that solved.
+- **Those cover near 0.95.** Law `strong`, 2,600 fresh draws: 0.942, 0.920, 0.932 at 1,000 rows (878 intervals) and 0.926, 0.959, 0.967 at 4,000 (338). The TMLE projection covers 0.94 to 0.95.
+- **Not solving is not what loses coverage.** Failing fits cover 0.958, 0.941, 0.943 at 1,000 rows, the passing ones 0.937, 0.926, 0.933. The losses come from equation (10), which has nothing to correct when the probabilities are declared, and which solved fits carry too. The 40 draws above did not show this: over 193 intervals the cubic cell at 1,000 rows covers 0.964, 0.907, 0.896.
+- **The questions above.** 1: the loop follows collinear columns (its unsolved equation is (9) in nearly every failing fit). 2 and 4: the plan drops the loop for projections. The tree case belongs here for projections, and arm means go to [X361](../X361/scope.md). 3: no.
