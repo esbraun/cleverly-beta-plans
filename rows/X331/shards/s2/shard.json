@@ -1,0 +1,37 @@
+{
+ "complete": false,
+ "declared": true,
+ "head": "7245d8ddc15d28f5d2ef45040bd836be3059805a",
+ "index": 2,
+ "key": "796f0443416b00747d03bfd4fe73b6f4b673845967889d6ff3ab8612c990159e",
+ "keys": 31999,
+ "machine": {
+  "blas": [
+   "openblas 0.3.31.dev SkylakeX",
+   "openblas 0.3.34.106.0 SkylakeX"
+  ],
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+ },
+ "replicates": 2000,
+ "run_key": {
+  "declaration": "789cc8e38d39fd5ad4df72837b2b9f63ec9a62ae89e1d215e0333208d7e7203a",
+  "git": {
+   "clean": true,
+   "head": "7245d8ddc15d28f5d2ef45040bd836be3059805a"
+  },
+  "n": 2000,
+  "replicates": 2000,
+  "versions": {
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "python": "3.13.14",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "runs": [],
+ "seconds": 0,
+ "shard": "2/3",
+ "slug": "learned-rule-optimal-regret",
+ "total": 3
+}
