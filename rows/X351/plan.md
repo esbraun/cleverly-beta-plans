@@ -1,6 +1,6 @@
 # X351 plan: targeting steps that do not depend on the units of a projection's basis
 
-Rev 1, 2026-12-28. Code read at cleverly-tmle `581e1a3a`. S2, statistical
+Rev 2, 2026-12-28. Code read at cleverly-tmle `581e1a3a`. S2, statistical
 ([early challenge](../../guide/early-challenge.md)): it changes estimates, intervals and convergence verdicts of the
 fits section 1 lists.
 
@@ -16,7 +16,7 @@ The journal version was not read. The step rule of `tmle3` is as cleverly-tmle's
 ## 1. Scope
 
 A *projection* here is a coefficient vector whose columns the user codes: `effect_modification=` (both scales,
-with `strata=` too) and `msm=` on `TMLE`, and `msm=` on `LTMLE`. Four rules in the targeting step read the raw
+with `strata=` too) and `msm=` on `TMLE`, `effect_modification=` on `CTMLE`, and `msm=` on `LTMLE`. Four rules in the targeting step read the raw
 columns, so the result depends on whether age is in years, or centred:
 
 | | where | what reads the units |
@@ -31,7 +31,7 @@ unchanged. Nothing is refused, and no option is added.
 
 **Unchanged, bit for bit:** arm means, ATT, policies and every other fit whose columns the user does not code; every
 projection under the default solver (`iterative`, `relative`, no step bound, `last`), except on the log-ratio scale,
-where D4 moves the last digits. The hazard walk of `LTMLE` keeps its path, because it already
+where D4 moves the last digits, and by up to 2.6e-4 of a standard error where the shipped loop stops too early. The hazard walk of `LTMLE` keeps its path, because it already
 weights by the full covariance (`_full_metric`, `longitudinal/hazard.py:4323`).
 
 **Out of scope.** `DRTMLE` projections: their reduced regressions are fitted one basis column at a time, so the
@@ -55,6 +55,8 @@ invertible `B` turns `H` into `HB`, `s` into `Bᵀs` and `ε` into `B⁻¹ε`.
   covariate row lies in the span of the scored rows. That is X333's rule R2.
 - *Still the universal least favourable walk.* It is Section 3.3 of the source with `Σ = A`. The quasi-likelihood rises
   at rate `√(sᵀA⁺s)`, which is 0 only at `s = 0`.
+- *Each block has its own fixed metric.* A fold, a node and each outer round build `A` from their own rows and initial fit, and keep it
+  for the whole solve.
 - *Same endpoint as Newton.* `H` is fixed, so the walk is an ascent of one concave function, and a full solve ends at its
   maximiser under any metric. So D1 changes no converged default fit beyond solver tolerance. The exception
   is a fit whose predictions meet the clip at `α`: there the end depends on the path, which is now free of the
@@ -64,31 +66,52 @@ invertible `B` turns `H` into `HB`, `s` into `Bᵀs` and `ε` into `B⁻¹ε`.
 expectation. The empirical covariance holds the initial residuals, so it is nearly singular when a direction rests on a row that
 the initial fit nearly interpolates. Section 2a.3 shows that it then stalls. `A` reads the design and the initial fit only.
 
-**The step bound.** `δ` bounds the length in the same metric: `√(ΔεᵀAΔε) ≤ δ`, which is the root mean square
-change of the logit, weighted by `w q(1−q)`. This is a declared difference from `tmle3`, for projections only.
+**The two step lengths.** `δ` of `step_bound=` and `step_size=` are lengths in this metric: `√(ΔεᵀAΔε) ≤ δ`, the root mean
+square change of the logit with each row weighted by `w q(1−q)`. So the same `δ` allows a larger change of the logit
+where risks are near 0 or 1: at a risk of 0.1%, `δ = 0.05` allows about 1.6. This is a declared difference from `tmle3`, for
+projections only. A fixed step (`step_search=False`) still steps past the solution when `δ` is long, warns, and is far off (1.7576
+against 0.9371 in one fit), but by the same amount at every coding.
 
 **The declared rules.** Let `c_u` be the per-unit contributions of the score columns in outcome units, `C` their
 sample covariance (`ddof=1`), and `n_u` the units.
 
 - `scaled_var`: met when `√(sᵀC⁻¹s) · √n_u · min(log n_u, 10) ≤ 1`, with `s` in outcome units. The left side is the largest value,
   over all combinations `a`, of today's ratio for the column `Ha`. So it is today's rule asked of every coding at
-  once: whenever it is met, today's rule is met for every column and every coefficient. A coefficient's residual is one such combination,
-  `M⁻¹s`, so the score part of its error is within `1/min(log n_u, 10)` of that part's standard error. Today's rule
-  does not give this: it was met with a residual of 3.7 standard errors.
-- `sample_size`: met when `n_u · span · √(sᵀG⁺s) ≤ 1`, with `G = P_n w H Hᵀ` over the scored rows. It asks today's rule of
-  every combination whose covariate has unit weighted mean square. A bar in outcome units needs such a scale.
+  once: whenever it is met, today's rule is met for every column. In one block that solves an update, a coefficient's
+  residual is one such combination, `M⁻¹s`. So it is at most `1/min(log n_u, 10)` times the standard error of its score part, with `n_u` the
+  units of the block. Today's rule does not give this: it was met with a residual of 3.7 standard errors. Under fold
+  targeting each of `K` folds meets the rule on its own units and the residuals can add up, to about
+  `√K / log(n_u/K)`: the review measured a median of 0.36 at 300 rows and 5 folds, and 0.68 at 10 folds. Today's rule has the same
+  property for one column. The interval adds the residual that is left, so it stays honest.
+- `sample_size`: met when `n_u · span · √(sᵀG⁺s) ≤ 1`, with `G = P_n w H Hᵀ` over the scored rows. It asks today's bar of
+  every combination whose covariate has unit weighted mean square. A bar in outcome units needs such a scale. It implies
+  `|s_j| ≤ √G_jj / n_u` for column `j`, so it is looser than today for a column with `√G_jj > 1`, which is the usual case. It leaves a
+  coefficient residual of up to 0.10 standard errors on a moderate binary law and 0.39 to 0.48 on rare outcomes, uneven weights and poor
+  overlap ([rare_rule.py](evidence/rare_rule.py), 500 rows, 40 draws a law), where `scaled_var` keeps its bound of 0.161 (largest 0.154).
+- *The hazard walk of `LTMLE(msm=)`.* `C` reads the contributions that the hazard rule reads today: whole influence curves under unit weights, score
+  parts otherwise. Both are linear in the design, so the ratio is free of the coding, and the bound is then against the standard error of the whole curve.
+  Its `G` is the same matrix on person-time: `P_n w Σ_{k,l} h_m h_m'` over the nodes `k` where the unit is at risk and the causes `l`, with `h` the clever
+  covariate of each coefficient at the initial hazards, held fixed. `direction` (`hazard.py:3218`) gives `h_m` when it is called with the `m`-th unit vector.
 - *Solved is met.* When `s` is outside the range of `C`, the joint ratio is infinite. When one row carries a direction
-  the ratio is `log n_u` however small the score is. So a rule is also met when the default test is met.
+  the ratio is `log n_u` however small the score is. So a rule is also met when the default test is met. The bound above does
+  not hold for such a direction, but its residual is then at solver tolerance.
+- *Rank.* `C` is formed in the whitened basis. Eigenvalues below 1e-10 of the largest are dropped, and the ratio is infinite when more than 1e-10 of
+  the whitened score lies outside the span that is kept.
 
 **The default test.** The relative score of each raw column must stay at most `tol`, as now, so `converged` agrees with
-the score table. The walk of D1 also needs `√(sᵀA⁺s) ≤ tol`, so that a nearly collinear coding cannot end it early.
+the score table. The one-step and the bounded walk of a projection also need `√(sᵀA⁺s) ≤ tol`, so that a nearly collinear coding cannot end them
+early. `converged` is true only when both hold, and "the default test" means both there. Newton and the hazard walk keep the raw test alone:
+Newton lands on the solution, and the hazard walk gave 0.368028 at every coding tried.
 
 **D4.** The shift becomes `max_i |φ_iᵀ(β' − β)| / (1 + max_i |φ_iᵀβ|)`, the change in the fitted log ratio, over the
-rows of the block and per stratum. The covariate reads `β` only through `φᵀβ`.
+rows of the block and per stratum. The covariate reads `β` only through `φᵀβ`. Under a declared rule the walk ends at a whole step, so the
+alternation can cycle and never settle: 1 of 33 fits in the review, before and after the repair alike, and without a warning. The
+row adds that warning.
 
 **Influence curve, remainder, label.** Unchanged. The curve is the one of the solved fit, the remainder is not of the
-linear-remainder form, and every fit here reads `experimental` before and after unless it already matched a row
-under the default solver. Under a declared rule the interval still adds the residual of its own
+linear-remainder form. No label rule changes. One group of labels moves: a projection with `step_bound=` under the default test already
+matches the rows of the Newton fit (`T49.pooled`, `T50.pooled`), and only its unsolved score made it `experimental`. Solved, it reads
+`supported`, which is right because it is the fit those rows measured. `one_step` projections of `TMLE` read `experimental`, solved or not. Under a declared rule the interval still adds the residual of its own
 coefficient.
 
 ## 2a. Early challenge
@@ -103,7 +126,7 @@ coefficient.
    | 1,000 rows, mean 0 SD 1; mean 50 SD 10; mean 0 SD 1,000, default test | 0.938, **0.299**, 0.936, SE 0.07 | 0.938 at all |
 
    In-sample and fold fits, `msm=` and the log scales do the same. [after.py](evidence/after.py) runs the
-   repair on 54 settings (2 laws, 4 axes, 3 schemes, 3 rules; the log scales on the first law only) at 3 codings each. All converge, and
+   repair on 54 settings (2 laws, 4 axes, 3 schemes, 3 rules; the log scales on the first law only) at 3 codings each. All converge, the log-ratio alternation included, and
    the estimates of a setting differ by at most 5e-12.
 
    Coverage of the slope for an age-like modifier (mean 50, SD 10), 300 rows, in sample
@@ -124,16 +147,17 @@ coefficient.
    | route | answer |
    | --- | --- |
    | pooled, in-sample, fold targeting; both axes; every link and scale | covered |
-   | a dose `msm=` (weighted fitting form) | covered: `A` and `G` read the fitting covariate and fitting weights, whose product with the residual is the same score |
+   | a dose `msm=` (weighted fitting form) | covered, with its own constructors (section 3.1): `A` and `G` read the fitting covariate and fitting weights, whose product with the residual is the same score |
    | `strata=` | covered: the stacked blocks give a block-diagonal `A`. A recoding within one stratum is covered as well |
    | `intermediate=`, missing outcomes, weights | covered: `A` reads the scored rows and their weights |
    | clusters | covered: `C` and `n_u` are per unit. With fewer units than columns `C` is singular, so the walk runs to the default test |
    | repeats, bootstrap, delete-one-cluster and replicate-weight refits, `retarget`, truncation curves, sensitivity sweeps | covered: each calls the same solver, and builds its own `A`. The bootstrap stays refused under a declared rule |
    | `LTMLE(msm=)`, iterated mean | D2 and D3 at each node. Shipped with `step_bound=0.05`, 500 iterations: 0.367, **0.012**, 0.320 at three codings; Newton gives 0.367 at each ([routes.py](evidence/routes.py)) |
    | `LTMLE(msm=)`, hazard walk | D3 only. Default test: 0.368028 at every coding. `scaled_var`: 0.3578, 0.3433, 0.3578, SE 0.12 |
-   | `CTMLE` | takes `msm=` over a dose only, by the same solver: covered |
+   | `CTMLE` | refuses every `msm=`. Takes `effect_modification=` with `strategy="oat", oat_design="per_arm"`: covered. Shipped `one_step`: 1.032, **0.372**, 1.032 at three codings; Newton and the repair give 1.032 at each ([ctmle_coding.py](evidence/ctmle_coding.py)) |
    | `DRTMLE` | not changed, see section 1 |
-   | `effect_curves.py`, blips, SNMMs, the dose-response curve | untouched: their columns are not user-coded, or no walk solves them |
+   | `score_assessment` and targeting curves (`_pooled_targeting.solve_pooled`, `:192`) | untouched: they build an effect-modification submodel on columns of their own, with the fit's targeting settings. The flag is not set there |
+   | survival and `SDR` estimators, blips, SNMMs, Riesz fits, the dose-response curve | untouched: no walk solves a user-coded projection there |
    | a fold or node with no scored row of positive weight | `A = 0`: no step, the initial fit is kept |
    | an unconverged fit | as now: a warning, and the interval is shown. The repair makes it rare and does not change what follows from it |
 
@@ -164,12 +188,16 @@ more than 1e-10 ([stall.py](evidence/stall.py)).
 
 ## 3. Code
 
-1. `fluctuation/submodel.py`: `Submodel` gains `free_basis: bool = False`, "the columns are a basis the user codes".
-   `msm_submodel` (`:860`) sets it, and so do the effect-modification builders that call it (`:1270`). `restrict`,
-   `stratify`, `map_arms`, `weighted_form` and the tiled node forms must carry it. The implementation checks each of the
-   `Submodel(` and `replace(` calls. `_stacked` (`targeting.py:3653`) and the `DRTMLE` routes clear it.
-   `longitudinal/msm.py:731` sets it on the node submodel, whose group is `"sequential"`, so a group name cannot
-   be the test.
+1. `fluctuation/submodel.py`: `Submodel` gains `free_basis: bool = False`, "the columns are a basis the user codes". The *estimators* set it,
+   not the shared builders, which other tools call on columns of their own:
+   - `estimators/targeting.build_submodel` (`:427`) sets it for the groups `msm`, `effect_modification` and `effect_modification_ratio`. That
+     includes both constructors of the dose `msm=` (`:518`, `:535`). `_stratified_ratio_submodel` builds its pieces there.
+   - `longitudinal/msm.py:731` sets it on the node submodel, whose group is `"sequential"`, so a group name cannot be the test.
+   - The `DRTMLE` loops (`solve_with_reduction`, `:1883`, `_solve_missing_outcome_reduction`, `:2609`, and `_close_at_frozen_reductions`, `:3244`) clear it
+     on every submodel they build, in one helper.
+
+   `restrict`, `stratify`, `map_arms`, `weighted_form` and the tiled node forms carry it. The implementation checks each
+   `Submodel(` and `replace(` call.
 2. New `fluctuation/_basis.py`: `Whitening`, built from `(x, weights)` on the scored rows. It scales each column to unit
    weighted mean square, takes the SVD, and drops directions below 1e-10 of the largest singular value. It gives `T` with
    `TᵀAT = I`, so `A⁺s = T(Tᵀs)`, and offers `norm(s)` and `direction(s)`. Coefficients and scores stay in the
@@ -183,12 +211,12 @@ more than 1e-10 ([stall.py](evidence/stall.py)).
    `iterate_norm` calls (`:914`, `:1258`) rank by the whitened norm. `_rule_state` (`:793`) calls the joint
    rule for a free basis. Newton steps are not touched.
 5. `fluctuation/_score.py`: `joint_rule_ratio(score, contributions, gram, stop, stopping)`. `Fluctuation.thresholds` keeps the per-column
-   thresholds, each raised to `tol · span · score_scale` where that is larger, so the solved-is-met case agrees with them.
-   `rule_ratio` holds the joint ratio, or the relative score over `tol` when that is smaller. `_ratio_bar`
+   thresholds, `√G_jj / n_u` for `sample_size`, each raised to `tol · span · score_scale` where that is larger, so the solved-is-met case agrees with them.
+   `rule_ratio` holds the joint ratio, or the statistic of the default test over `tol` when that is smaller, so it is at most 1 exactly when `converged` is true. `_ratio_bar`
    (`validation/score.py:899`) already reports a ratio that the columns do not reproduce against a bar of 1.
    `ruled_warning` says "largest score over its threshold, over every combination of the terms".
 6. `longitudinal/hazard.py:3965`: `_rule_state` uses the joint rule when `combination` is set. The walk itself stays.
-7. `estimators/targeting.py:1010`: the shift of D4, through the contrast's design, per stratum.
+7. `estimators/targeting.py:1010`: the shift of D4, through the contrast's design, per stratum, and one warning when `projection.failure` is set.
 
 **With X333.** X333 decides which fits are identified; this row decides how an identified fit is walked. Neither needs the other to
 merge first.
@@ -204,18 +232,23 @@ merge first.
 ## 4. Tests (`tests/unit/test_projection_basis.py`)
 
 - *Coding.* Each axis, link and scheme, at 0/1, 1/0, 37.2/41.9 and an age-like modifier at three scales: `one_step`, `step_bound=` with
-  and without the search, both declared rules, `iterate="best"`: equal estimate, standard error, interval, `converged` and
-  `n_iter`, at 1e-7 of the standard error. A full mixing `B` (not only shift and scale) at the solver level.
+  and without the search, both declared rules, `iterate="best"`: equal estimate, standard error, interval and `converged`, at
+  1e-6 of the standard error, and `n_iter` within one step a solve. A dose `msm=`, `CTMLE` per-arm, `strata=`, a third arm, `intermediate=`, clusters and weights with
+  zeros under `one_step`. A full mixing `B`, not only shift and scale.
 - *Controls that must fail:* `T` replaced by the identity; `T` without its rotation (diagonal scaling only); the raw
   norm in the acceptance step; one raw threshold per column; the raw shift of D4 on a seed where it stalls.
-- *Endpoint.* `one_step` and a searched `step_bound=` equal Newton at 1e-7 of the standard error, on a law whose initial score is far from 0.
-- *Joint rule.* Against a direct maximisation over 10,000 random combinations plus the closed-form maximiser; clusters by hand with `pandas`; the rule met implies every column's
-  and every coefficient's bound; a one-row feature converges; fewer units than columns.
+- *The metric itself.* The tests above pass under any metric built from the design. So the first two steps, a bounded length and both ratios are compared with a reference written in
+  `numpy` from section 2. Mutations that must fail it: `G` for `A`; `q(1−q)` dropped; `T` from the scoring covariate of a dose `msm=`; `A` for `G` in `sample_size`; the hazard `G` rebuilt at the current state.
+- *Endpoint.* `one_step` and a searched `step_bound=` equal Newton at 1e-6 of the standard error, on a law whose initial score is far from 0 and whose predictions stay off the clip.
+- *Joint rule.* Against a direct maximisation over 10,000 random combinations plus the closed-form maximiser; clusters by hand with `pandas`; the rule met implies every column's bound, and every coefficient's
+  bound in one block. A fold fit passes the fold bound of section 2 and fails the one-block bound; a one-row feature converges; fewer units than columns.
 - *Rank.* An empty feature, a block of weight 0, a one-row feature.
-- *Flag.* Each builder and each transform carries `free_basis`; `DRTMLE` and arm submodels do not have it. A mutation that drops it in `restrict` fails
-  the fold test.
+- *Flag.* Each constructor of section 3.1 sets it and each transform carries it; `DRTMLE`, arm means, `score_assessment` and targeting curves do not have it. Mutations: dropped in `restrict`
+  (fails the fold test), dropped in either dose constructor.
+- *Label.* A bounded projection reads the same label at 0/1 and at mean 50, SD 10, on both scales.
 - *Nothing else moves.* The replay of `architecture-invariants.md` ("Option defaults keep the shipped code path") over all committed studies at
-  `--rtol 0`. Expected differences: log-ratio projections only.
+  `--rtol 0`. Expected differences: log-ratio projections only. The committed studies use the default solver, so `score_assessment`, a targeting curve, `DRTMLE` projections and arm means are also compared under
+  `one_step` and `step_bound=`, bit for bit.
 - `LTMLE(msm=)`: iterated mean with `step_bound=`, hazard with both rules, three codings.
 - Existing tests that compare a projection's path with a hand-written raw walk (`test_step_bound.py`, `test_stopping_rule*.py`,
   `test_best_iterate.py`, `test_continuous_msm_weighted_fluctuation.py`) are read one by one. Each that uses a
@@ -240,21 +273,20 @@ new rule. Every other operation reads the targeted fit and is unchanged.
 
 ## 7. Docs
 
-`point-treatment-tmle.md` (the three rules, the step bound, best iterate, and the declared differences from `tmle3`: new D5, projections
+`point-treatment-tmle.md` (the three rules, `:1005-1031` on working-model columns, the step bound, best iterate, and the declared differences from `tmle3`: new D5, projections
 use the design's own scale), `longitudinal-tmle.md` (the `msm=` row of the node options, and the hazard walk's rules), `msm-projections.md:133`,
-`conditional-effects.md`, `settings.md` (`step_bound`), `references.md` (Remark 3 and Section 4.3), the module docstring of `one_step.py`, and
+`conditional-effects.md`, `collaborative-tmle.md:344`, `evidence.md:524-530`, `settings.md` (`step_bound`, `step_size`), the docstrings of both (`iterative.py:654`, `_score.py:315`, `targeting.py:380`, `one_step.py:86`), `references.md` (Remark 3 and Section 4.3), the module docstring of `one_step.py`, and
 what `tests.docs_impact` lists. The docs do not tell users to centre a modifier: they no longer need to. The PR body lists the fits
-whose numbers change: projections under `one_step`, `step_bound=`, a declared rule or `iterate="best"`, and log-ratio
-projections in their last digits.
+whose numbers change: projections under `one_step`, `step_bound=`, a declared rule or `iterate="best"`, log-ratio
+projections (last digits, and up to 2.6e-4 standard errors in some fold-targeted fits), and the `step_bound=` projections whose label moves to `supported`.
 
 ## 8. Order
 
 1. `_basis.py`, the flag and its tests. 2. D1. 3. D2 and D3 on `TMLE`. 4. `LTMLE`. 5. D4. 6. Docs. One PR. No dependency on another
 row; see "With X333" for the overlap.
 
-## 9. Open questions
+## 9. Settled questions
 
-1. Should `δ` of `step_bound=` change its meaning for projections? Recommended: yes. A length in raw columns has no
-   meaning a user can set, and the alternative is a refusal.
-2. Should an unconverged targeting withhold its interval? The shipped table in 2a.1 covers 0.000 with a warning. Recommended: not
-   here, because it would bind every estimator. A separate row should decide it.
+1. `δ` and `step_size` change their meaning for projections. A length in raw columns has no meaning a user can set, and the
+   alternative is a refusal. The plan review agreed.
+2. An unconverged targeting keeps its interval and its warning. Withholding it would bind every estimator, so it needs a row of its own.

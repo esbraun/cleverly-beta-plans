@@ -15,11 +15,11 @@ def whiten(x,w):
     u,s,vt=np.linalg.svd(a/d/np.sqrt(n),full_matrices=False)
     k=s>1e-10*s[0]
     return (vt[k].T/s[k])/d[:,None]
-def joint_ratio(y,q,h,w,mask,stop,rule,T):
+def joint_ratio(y,q,h,w,mask,stop,rule,T,G):
     r=np.where(mask,y-q,0.)
     if rule=="sample_size":
         n=len(y) if stop.units is None else len(np.unique(stop.units))
-        return np.linalg.norm((w*r)@(h@T))/len(y)*stop.span*n
+        return np.linalg.norm((w*r)@(h@G))/len(y)*stop.span*n  # the plan's G, not the walk's metric
     c,n=S.unit_influence((w*r)[:,None]*(h@T),stop.units)
     s=c.mean(0); cc=c-s
     u,sv,vt=np.linalg.svd(cc/np.sqrt(n-1),full_matrices=False)
@@ -36,12 +36,13 @@ def solve(outcome,initial,submodel,weights,observed=None,*,target_weights=False,
     base={"gram":fw*mask,"sigma":fw*mask*np.where(mask,(y-cur.observed)**2,0)*1.,"info":fw*mask*cur.observed*(1-cur.observed)}[METRIC]
     if METRIC=="sigma": base=base*fw  # (w h r)^2
     Tm=whiten(fs.observed,base)
+    Gm=whiten(fs.observed,fw*mask)
     eps=np.zeros(fs.dim);dx=step_size
     def score(c): 
         s=S.score_columns(y,c.observed,H,w,mask); return s,Tm.T@s
     scale=S.score_scale(H,w,mask); s,z=score(cur);first=s;norm=np.linalg.norm(z)
     trace=[S.relative_score(s,scale)];steps=0;tries=0
-    met=lambda:(trace[-1]<=tol and norm<=tol) or (stopping!="relative" and joint_ratio(y,cur.observed,H,w,mask,stop,stopping,Tm)<=1)
+    met=lambda:(trace[-1]<=tol and norm<=tol) or (stopping!="relative" and joint_ratio(y,cur.observed,H,w,mask,stop,stopping,Tm,Gm)<=1)
     ok=met()
     while not ok and steps<max_steps and norm>0:
         step=dx*(Tm@(z/norm)); c=apply_logistic(cur,fs,step,alpha); s2,z2=score(c);n2=np.linalg.norm(z2);tries+=1
@@ -53,7 +54,7 @@ def solve(outcome,initial,submodel,weights,observed=None,*,target_weights=False,
     LOG.append((steps,tries,ok)); th=None;rr=None
     if stopping!='relative':
         from cleverly.fluctuation.iterative import _rule_state
-        th,_=_rule_state(y,cur,submodel,w,mask,s,stop,stopping); rr=float(joint_ratio(y,cur.observed,H,w,mask,stop,stopping,Tm))
+        th,_=_rule_state(y,cur,submodel,w,mask,s,stop,stopping); rr=float(joint_ratio(y,cur.observed,H,w,mask,stop,stopping,Tm,Gm))
     return Fluctuation(epsilon=eps,targeted=cur,score=s,converged=bool(ok),n_iter=steps,trace=tuple(trace),method="one_step",names=submodel.names,score_scale=scale,score_initial=first,failure=None if ok else "max_iter_reached",loglik=0.,absolute_score_weights=S.absolute_score_weights(H,w,mask),stopping=stopping,thresholds=th,rule_ratio=rr)
 def install(metric):
     global METRIC; METRIC=metric; T.solve_one_step=solve
