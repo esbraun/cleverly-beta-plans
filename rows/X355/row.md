@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: claimed for the plan and its review; branch `claude/project-thread-5p28g9`
+status: plan rev 4 waiting for independent review
 owner: thread "Plan refusal of unseen policy levels [X355]"
-next: second repeat of the plan review, on the changes of [plan.md](plan.md) rev 3, then the independent challenge
+next: independent challenge of [plan.md](plan.md) rev 4
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: second repeat of the plan review, on the changes of [plan.md](plan.md) rev
 - 2026-12-28: Plan rev 2. It carries the policy's share forward through every visit, compares the error it could cause with the fit's own standard error, and withholds the interval instead of refusing the fit. A cutoff by sample size alone was tried and dropped, because it hides sound intervals in registered long-horizon cells.
 - 2026-12-28: The [second plan review](plan-review-2.md) confirmed the rule for means and reported contrasts and found 1 blocker and 3 majors: ratios, user contrasts and working-model coefficients only inherited the status (a ratio of two similar policies covers 0 of 30), a tilt followed by a fixed level was left out, few-cluster labels show their interval, and refits with the status would have counted as failed.
 - 2026-12-28: Plan rev 3. Every derived quantity carries its own possible shift through its gradient, tilts count as draws, and refits with the status do not fail.
+- 2026-12-28: The [third plan review](plan-review-3.md) read only the changes: no blocker, 1 major, 3 minors, all adopted in rev 4. The major is a working-model coefficient that compares baseline groups, whose shift cancelled.
