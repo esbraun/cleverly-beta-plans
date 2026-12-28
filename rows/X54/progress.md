@@ -1,8 +1,8 @@
 # X54 progress
 
-## Current state (2026-12-25, thread "Register X54 S-l3 minimum cluster counts")
+## Current state (2026-12-28, thread "Register X54 S-l3 minimum cluster counts")
 
-- Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). S-l2 (#1318) and S-l3 (#1324) merged too. Open: the rerun of S-l3's low counts.
+- Part (l): PR 0, PR 1 and S-l1 merged (#942, #949, #1001). S-l2 (#1318) and S-l3 (#1324) merged too. The first rerun of S-l3's low counts is on cleverly-tmle `claude/x54-l3-rerun-register`, not merged. Open: the second rerun (`rerun2-l3-brief.md`, runners V0 to V7), then one registration PR. To add it: extend `add_rerun` to a record that already holds a rerun.
 - Plan rev 7.3: sequential looks (5.8), budgets S-l2 1,770 and S-l3 3,200 CPU-h, and the step-6
   declarations in 5.9 (estimated mechanism learners, continuous designs on the estimated
   configuration and in S-l3, unfollowed regimens, declared pairs, unreadable cells, pilot
