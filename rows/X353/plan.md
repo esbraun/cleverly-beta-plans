@@ -1,6 +1,6 @@
 # X353 plan: bound the hidden error of a node with few followers and no event
 
-Rev 2, 2026-12-28. The [plan review](plan-review.md) of rev 1 gave one blocker and four majors; its last section says what changed.
+Rev 3, 2026-12-28. Two plan reviews ([first](plan-review.md), [second](plan-review-2.md)) each gave one blocker and four majors. The last section of each says what changed.
 
 Code is cited at cleverly-tmle `e5b8b2c1` (main). `hazard`, `sequential` and `estimator` are the modules of `src/cleverly/longitudinal/`, and `node_variance` is `src/cleverly/inference/node_variance.py`. Numbers are in [probes/results.md](probes/results.md).
 
@@ -23,12 +23,12 @@ No paper was read. The bound is the exact binomial limit for zero events, and th
 
 1. The added variance of an event-free cell is at least the square of its hidden error over z (section 2.2).
 2. The count m is the number of units that carry the regimen's weight in the cell. Today it is every unit at risk with that treatment, also those who do not follow the regimen.
-3. The count and the hidden error are read again above each size of the policy's share, so that many followers of little weight cannot stand in for a few of large weight.
+3. The count and the hidden error are read again above each size of the weight, so that many followers of little weight cannot stand in for a few of large weight. This holds for policies, rules and static plans.
 4. The hidden error reads the share of the plug-in that rests on the cell, not the clever weights alone.
-5. On the hazard walk, a treatment path or level that the policy uses and on which nobody is left at risk becomes a cell without followers. Its hidden error is its whole share. Today it adds nothing and is not named.
+5. On the hazard walk, a treatment path or level that the policy uses and on which no follower is left at risk becomes a cell without followers. Its hidden error is its whole share. Today it adds nothing and is not named.
 6. The mirror case, a cell in which everyone has the event, takes the same rule.
 
-**Changes for a user.** Intervals with an event-free cell of fewer than 50 units get wider. For equal weights the added standard error grows by a factor of 3.2 with one unit, 1.7 with two, 1.4 with three, 1.2 with five, 1.08 with ten and 1.03 with 20. It grows more where the clever weights understate the cell's share, where a policy's share differs between units (at any number of followers), and where a path has nobody left. No interval gets narrower. In the pilots of section 5 the intervals of all samples are on average 1.1 to 1.7 times as long as today. No estimate, label, status or refusal changes.
+**Changes for a user.** Intervals with an event-free cell get wider. For equal weights the added standard error grows by a factor of 3.2 with one unit, 1.7 with two, 1.4 with three, 1.2 with five, 1.08 with ten, 1.03 with 20 and 1 from 50 on. Where the weights differ it grows at any number of followers, because the heaviest few are read on their own: with equal hazards and smoothly varying weights by 1.07 to 1.18 in the median, and by 1.3 to 1.7 at the 95% point, for 5 to 200 units. It also grows where the clever weights understate the cell's share and where a path has no follower left. No interval gets narrower. In the pilots of section 5 the intervals of all samples are on average 1.1 to 1.7 times as long as today. In `boundary-node-ltmle`, static plans of 200 rows with 11% to 49% of samples flagged, the mean standard error grows by 2% (never treated) and 29% (always treated). No estimate, label, status or refusal changes.
 
 **Out of scope**
 
@@ -36,7 +36,6 @@ No paper was read. The bound is the exact binomial limit for zero events, and th
 - A cell with one or two events, and a stratum of a rule whose few followers have no event while others with the same treatment do. No cell is event-free there. Such fits read `supported` with coverage of .62 to .91 in the probes, because the count behind the sparse label is taken over all followers of a policy. That is a defect of the label and not of this variance: [X357](../X357/scope.md).
 - Regimens whose followers have no event at all: X347.
 - A policy that asks for a level that no unit at risk received after a history: [X355](../X355/plan.md) refuses that fit when at least 10 units would get it. Under 10 the fit stands, and item 5 gives its interval the hidden share.
-- A static plan or a rule whose followers have very unequal chances of treatment and unlike hazards. Each follower's share is 1, so there is nothing to order by. Section 2.2 gives the size of this limit.
 - The labels. The `G62` rows measured no draw with an event-free cell (`refuse_held_cells`, `tests/studies/canonical_hazard_multinode.py:474`). The study of section 5 is the first evidence for such draws under a policy.
 
 **Refused.** Nothing new.
@@ -60,14 +59,14 @@ There is a second gap, and it does not end at five units. The fit holds the haza
 For level fit r and a flagged cell at node t let
 
 - $C_i$ be the weighted clever covariate of row i, and $C_u$ its sum over the rows of unit u in the cell;
-- $\sigma_i$ be the **share**: the regimen's probability, for row i, of the cell's level or path. It is 1 for a static plan and a rule, 1 for a cell that all policy levels share (a continuous dose), and 1 on the iterated mean;
-- $M_i$ be the **plug-in mass** of row i, over all rows of the sample: $w_i \sigma_i$ times the fitted probability of being event-free before node t under the regimen, with the weights scaled to mean 1.
+- $\omega_i$ be the **weight at the plan**: the clever weight that the regimen would give row i if the row were in the cell, with the observation weight. On the hazard walk it is $w_i\sum_s q_{is}\,/\,(\bar g_{is})$ over the slots s with the cell's key, where $\bar g$ is the bounded chance of the treatments and of staying observed through t. On the iterated mean it is $w_i$ times the cumulative numerator over the bounded cumulative probability at t. For a follower it is $|C_i|$, before `ratio_trim=`. Every row at risk has it, also one that does not follow. A continuous or mixed dose takes 1: the package holds the ratio at the observed dose only, not at the policy's dose;
+- $M_i$ be the **plug-in mass** of row i, over all rows of the sample: $w_i$ times the regimen's probability of the cell's level or path for the row, times the fitted probability of being event-free before node t under the regimen, with the weights scaled to mean 1.
 
-For a cut $\sigma$, let $m(\sigma)$ be the number of units with a row in the cell that has $C_i \ne 0$ and $\sigma_i \ge \sigma$, let $\hat h(m) = 1-(\alpha/2)^{1/m}$ with $\hat h(0) = 1$, and
+For a cut c, let $m(c)$ be the number of units with a row in the cell that has $C_i \ne 0$ and $\omega_i \ge c$, let $\hat h(m) = 1-(\alpha/2)^{1/m}$ with $\hat h(0) = 1$, and
 
-$$R = \max_\sigma\; \hat h(m(\sigma))\, \max\Big( n^{-1}\!\!\sum_{\sigma_i \ge \sigma} M_i,\;\; n^{-1}\!\!\sum_{\text{cell},\, \sigma_i \ge \sigma} |C_i| \Big).$$
+$$R = \max_c\; \hat h(m(c))\, \max\Big( n^{-1}\!\!\sum_{\omega_i \ge c} M_i,\;\; n^{-1}\!\!\sum_{\text{cell},\, \omega_i \ge c} |C_i| \Big).$$
 
-The cuts are the distinct values of $\sigma_i$ over all rows, so the last cut is the whole cell. With equal shares there is one cut.
+The cuts are the distinct values of $\omega_i$ over all rows with mass or a follower, rounded to nine digits, so the last cut is the whole cell. With equal weights there is one cut.
 
 The unit loadings of the cell are $\ell_u = \kappa\, k \sqrt{p(1-p)}\,|C_u|$. Here $p = \min(\hat h(m),1/2)$ at the full count m, k is the number of dropped residuals as today, and $\kappa \ge 1$ is the smallest number with
 
@@ -75,26 +74,27 @@ $$z\, n^{-1}\Big(\sum_u \ell_u^2\Big)^{1/2} \;\ge\; R .$$
 
 z is the normal quantile of the fit's alpha. A cell without a follower has $\ell_u$ equal over all units of positive weight, scaled to reach R. That adds no less than one unit's loading would to a contrast or a sum over cells, because the inner product of two nonnegative loadings is not negative. Everything after the loadings stays: they add over the cells of a node, over levels with the absolute gradient, over nodes inside a cluster, and in squares over nodes for independent rows (`NodeLoadings.bound`).
 
-**Cells without a follower.** On the hazard walk, take the keys (level or path) that the regimen gives mass at node t and that no row at risk of positive weight holds. All such keys of a node that were not already empty at an earlier node form one cell with m = 0. A key whose path was empty before is not counted again: the first cell already holds the largest error of the whole later path, because the risk after node t lies in [0, 1].
+**Cells without a follower.** On the hazard walk, take the keys (level or path) that the regimen gives mass at node t and that no row at risk with $C_i \ne 0$ holds. A row of the same path that the policy gives weight 0 is not a follower, so an event of such a row does not remove the cell. All such keys of a node that were not already without a follower at an earlier node form one cell with m = 0 and one cut. A key whose path was empty before is not counted again: the first cell already holds the largest error of the whole later path, because the risk after node t lies in [0, 1].
 
-**Why it bounds the error.** Take one cut. Let the hazards of the causes held at 0 be $d_1, d_2, \dots$ The chance that none of the m units above the cut shows any of these events is at most $(1-\bar d)^m$ with $\bar d$ the mean over these units of $\sum_j d_j$, because $\log(1-d)$ is concave. So $\bar d \le \hat h(m)$ except with probability $\alpha/2$. The risk of one cause by horizon t changes with its own hazard at node k by the survival before k times a factor in [0, 1], and with a competing hazard by minus such a term. So the error hidden above the cut is at most $\bar d$ times the mass above it, whatever the number of causes, when the hazard and the weights within the part above the cut are unrelated. That is why k is not in the bound on the error. A cell held at 1 is the mirror image: the sum of the hazards is at least $1-\hat h$. With clusters, the chance that a cluster shows no event is at most 1 minus the hazard of any one of its rows, as shipped.
+**Why the order by weight.** Write the hidden error as a sum over groups of rows, $\sum_j \mu_j d_j$, with $d_j$ the hidden hazard of group j and $\mu_j$ its mass. The number of its rows that are at risk in the cell is about $n\mu_j/\omega_j$. "No event" therefore limits $\sum_j n\mu_j d_j/\omega_j$, to $\log(2/\alpha)$ at level $\alpha/2$ when the cell is large. The error is at most the weight of the heaviest group that holds risk times that sum. A cut that ends at that group has mass at least its weight times $m(c)/n$, so its reach is at least $\omega\, m(c)\hat h(m(c))/n$, and $m\hat h(m)$ tends to $\log(2/\alpha)$. So for a cell of many units the largest cut bounds the error for every pattern of hazards. An order by the policy's share, rev 2 of this plan, does not have this property: many followers of large share and no risk hid a few of small share and all the risk, and flagged intervals covered 0 of 64.
 
-**What it claims.** Consider one hidden cell beside a known rest, in which followers with the same share have hazards that do not vary with their weight. If one part of the shares holds the hidden risk, the interval misses because of the cell with probability at most $\alpha/2$ on that side, at any m and any hazard. With hidden risk in several parts, each cut bounds its own, and R is the largest and not their sum. With several cells the squares are added, and the hidden errors could add in full; a bound for the joint error was tried and changed nothing (section 2.3).
+For few units, take one cut whose rows share one hidden hazard $d = \sum_j d_j$ over the causes. The chance that none of the m units shows any event is $(1-d)^m$, so $d \le \hat h(m)$ except with probability $\alpha/2$. The risk of one cause by horizon t changes with its own hazard at node k by the survival before k times a factor in [0, 1], and with a competing hazard by minus such a term. So the error is at most $\hat h(m)$ times the mass, whatever the number of causes. That is why k is not in the bound on the error. A cell held at 1 is the mirror image: the sum of the hazards is at least $1-\hat h$. With clusters, the chance that a cluster shows no event is at most 1 minus the hazard of any one of its rows, as shipped.
 
-**Limits, stated in the docs.** (a) Within one share, the units' weights 1/g and hazards can go together. The mean $\bar d$ is unweighted, and a stratum with mass but few followers can hide more. This holds for static plans too. (b) The mass reads the fitted hazards of earlier nodes. (c) The bound is built at the fit's alpha and stays when the interval is read at another level, as today. (d) Outside the reach of the supplement a cell without a follower is not named.
+**What it claims.** On the scale of the risk, for one hidden cell beside a known rest and with true treatment chances, the error exceeds R with probability at most $\alpha/2$ when the rows of the cell share one hidden hazard, at any m, and approximately, for a cell of many units, for any hazards. Between the two (few units with unlike hazards) the claim rests on the simulations below. With several cells the squares are added, and the hidden errors could add in full; a bound for the joint error was tried and changed nothing (section 2.3).
 
-How much (a) matters ([unequal.py](probes/unequal.py)): random laws of one visit with two to four strata, each with its own size, share, chance of treatment (.003 to .5) and hazard (.003 to .9), true treatment chances, 500 to 8,000 rows. A miss is a sample without an event whose hidden error exceeds R. The allowance is .025.
+[order.py](probes/order.py): random laws of one visit with two to four groups, each with its own size, policy share (.003 to 1), chance of treatment (.003 to .5) and hazard (.003 to .9), true treatment chances, 500 to 8,000 rows. A miss is a sample without an event whose hidden error exceeds R. The allowance is .025.
 
-| laws | rule | worst miss rate | laws over .03 | over .05 | length over the unweighted limit: median |
-| --- | --- | ---: | ---: | ---: | ---: |
-| policy (1,205) | one limit for the cell (rev 1) | .773 | 160 | 118 | 1.00 |
-| | **cuts by share (chosen)** | .419 | **21** | **14** | 1.68 |
-| | largest weighted error, weights C | .746 | 52 | 38 | 1.77 |
-| | largest weighted error, weights the share | .754 | 88 | 67 | 1.31 |
-| static plan (1,256), only misses that read `supported` | one limit for the cell (chosen: no shares to cut) | .248 | 96 | 59 | 1.00 |
-| | largest weighted error, weights C | .248 | 27 | 19 | 1.67 |
+| laws | rule | worst miss rate | laws over .03 | over .05 | over .03 when only samples with a Kish count of 20 or more count | length over one limit: median |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| policy (1,205) | one limit for the cell (rev 1) | .775 | 160 | 119 | 78 | 1.00 |
+| | cuts by share (rev 2) | .415 | 21 | 14 | 17 | 1.67 |
+| | **cuts by weight (chosen)** | .227 | **3** | **3** | **2** | 2.14 |
+| static plan (1,256) | one limit for the cell | .486 | 150 | 104 | 97 | 1.00 |
+| | **cuts by weight (chosen)** | .018 | **0** | **0** | **0** | 1.89 |
 
-These laws are far harsher than those of a study. The static misses are strata in which almost nobody has the treatment, which is the subject of X357.
+In the three laws left, a group that expects .1 to .4 treated rows holds nearly all of the error, its hazard is above .8, and a second group adds a few percent. The error is then just above the first group's whole mass.
+
+**Limits, stated in the docs.** (a) The weights are fitted. Where the treatment model gives a thin stratum too large a chance of treatment, the order and the clever part of the reach are wrong; the mass is not. (b) The mass reads the fitted hazards of earlier nodes. (c) The bound is built at the fit's alpha and stays when the interval is read at another level, as today. (d) A continuous or mixed dose has one cut. (e) Outside the reach of the supplement a cell without a follower is not named. (f) The claim is on the scale of the risk. The shipped interval of a risk is on the logit scale, where the side toward 1/2 is longer and the other shorter. A cell held at 1 needs the shorter side: in `rare_high` at horizon 1, 12 flagged intervals of 1,000 samples missed there and 7 would on the plain scale. Both are inside the allowance.
 
 **Large samples.** At a law with hazards inside (0, 1) and cells that grow with n, a flagged cell has a probability that falls exponentially, as for the shipped rule.
 
@@ -110,8 +110,10 @@ Coverage of one, two and three units, and of all estimates, on the law of the fi
 | the reach with a in place of $M_c$ | .85, .93, .94; .902 | with one unit the clever weight is capped by `g_bounds` or set by a mechanism fitted to that unit |
 | **the reach with the plug-in mass (chosen)** | **.91, .98, 1.00; .925** | without a flagged cell the same law covers .906, so the rest is not this defect |
 | the true mass, which no fit knows | 1.00, 1.00, 1.00; .945 | the ceiling |
-| the largest weighted error the data allow, in place of cuts (the review's proposal) | the unequal law of 2a.3: about the same at horizon 1, and .881, .838 at horizons 2 and 3 where cuts give .951, .884. Table of 2.2: 52 laws over .03 against 21 | weaker for policies, longer, and it would widen every static fit in which 1/g varies: by 1.2 to 2.4 times for 20 to 300 units with a log-normal weight of sd .6 |
-| order the units by weight C and not by share | not run here | [X334](../X334/plan.md) tried it and its intervals became 1.46 times as long |
+| order the cuts by the policy's share (rev 2) | 21 of 1,205 policy laws over .03, and nothing for static plans; 0 of 64 flagged intervals cover on the law with the shares swapped | "no event" limits the rows treated and not the policy's share. [X334](../X334/plan.md) met the same fault and orders by weight since its rev 6 |
+| cut only where the weight falls by a factor of 1.5 or 2 | the same laws over .03. `boundary-node-ltmle`, always treated: SE ratio 1.67 and 1.63 against 1.75 | it saves 5 to 7% of length there, and its bound can fall short by the factor when the weights vary smoothly |
+| the largest weighted error the data allow (the first review's proposal) | 52 policy laws over .03 against 3, and 27 of the static laws that read `supported` against 0 ([unequal.py](probes/unequal.py)) | weaker, because it does not see groups with mass and no follower, and longer for many units |
+| one limit for static plans | 150 of 1,256 laws over .03, 97 of them `supported` | the fitted chance of treatment orders the rows of a static plan as well, and it is known for every row |
 | the joint reach of all cells of an estimate | over 2,206 laws, 38 under .93 against 39 | 3% wider, no gain |
 | multiply the mass by the survival after the cell | 55 laws under .93 against 39 | narrower by 8%, but it leans on hazards fitted to even fewer units |
 | withhold below six units, as X345 does for mixed regimens on the iterated path | not run as a rule | it takes away intervals that cover: 1,557 of 1,570 in `boundary-node-ltmle` (X345, 2.2a), and it removes the estimate's interval although the cell may hold 1% of it |
@@ -119,7 +121,7 @@ Coverage of one, two and three units, and of all estimates, on the law of the fi
 
 ## 2a. Four questions
 
-1. **Can it work at all?** Yes. A version that knows the true mass covers .945 over all estimates of the first law. The chosen rule reaches .925, and today's .836. (With one share the cuts do nothing, so these numbers of rev 1 stand. A path without anybody left widens a few more.) On known weights ([emul.py](probes/emul.py)) the lowest coverage over 2,206 laws goes from .000 to .886, and laws under .90 from 322 to 4. On the logit scale of the shipped interval it goes from .000 to .891.
+1. **Can it work at all?** Yes. A version that knows the true mass covers .945 over all estimates of the first law. The chosen rule reaches .925, and today's .836. (These numbers are of rev 1. On this law the policy's share is constant, so rev 3 changes them little: section 5, cell `rare`.) On known weights ([emul.py](probes/emul.py)) the lowest coverage over 2,206 laws goes from .000 to .886, and laws under .90 from 322 to 4. On the logit scale of the shipped interval it goes from .000 to .891.
 
 2. **Which routes reach the code?**
 
@@ -127,16 +129,16 @@ Coverage of one, two and three units, and of all estimates, on the law of the fi
    | --- | --- |
    | hazard walk, several treatment nodes, policy (`G62`, `supported`) | covered: the defect was measured here. T1, study |
    | hazard walk, held treatment with three levels, rule or policy (`G31.three_arm`, `supported`) | covered: T2 |
-| a path or level with mass and nobody left at risk | covered on the hazard walk, held and several nodes: T9. On the iterated mean the cell is the whole node, and an empty node is refused |
+| a path or level with mass and no follower left at risk | covered on the hazard walk, held and several nodes: T9 and results, section 5. On the iterated mean the cell is the whole node, and an empty node is refused |
 | modified policies: a categorical dose | covered like a policy: T2 |
-| modified policies: a continuous or mixed dose (`mtp_inputs`, `hazard:2258`) | covered. All policy slots of a unit read the shared cell, and the observed slot has probability 0, so the mass sums the policy slots. No cuts: T2 |
+| modified policies: a continuous or mixed dose (`mtp_inputs`, `hazard:2258`) | covered. All policy slots of a unit read the shared cell, and the observed slot has probability 0, so the mass sums the policy slots. One cut, because the ratio is known at the observed dose only: T2 |
 | `ratio_trim=` | covered. It trims the clever weights and leaves the plug-in, so the mass keeps the full share: T2 |
 | two-phase designs, missing baseline data | no such option in `LTMLE`. A missing outcome is censoring |
    | both algorithms, one-step and iterative | covered: T2 |
    | static or dynamic plan on the iterated mean | covered. Under 20 followers at the last node it reads `experimental` (`estimator:5418`), and followers at an earlier node are at least as many. T3 |
    | stochastic plan on the iterated mean | covered. Its cell is the whole node, so m is under 20 only when the label is `experimental`. After X345 its last node has a cell per level: section 8 |
    | contrasts, ratios, restricted means | covered: they read the loadings through the gradient. T4 |
-   | clusters | covered: m and the sums go by cluster. T5. A cell with few clusters and 20 rows or more was not met in the probes, but nothing excludes it |
+   | clusters | covered: m and the sums go by cluster. T5. A cell can hold one cluster and many rows: `few-cluster-longitudinal-designs` has such cells (section 5) |
    | observation weights, rows of weight 0 | covered: $C$ and $M_c$ hold the weights. T5 |
    | cross-fitted fits | covered: the cell is read on all rows, as today. T3 |
    | replicate weights, cluster jackknife | covered: each adds `node_variance` to its own part (`replicate.py:862`, `:1116`, `cluster_jackknife.py:828`). T6 |
@@ -150,8 +152,9 @@ Coverage of one, two and three units, and of all estimates, on the law of the fi
 3. **Which input would break the rule?**
    - A rule whose followers in a cell are few while others with the same treatment are many. Today m counts all of them. The rule counts the followers.
    - A regimen that gives weight to a level at a node where only rows with weight 0 for it are at risk: m is 0 and the bound is the whole mass.
-   - **A policy whose share depends on a covariate** (the review's law): the share is .3 when W is 1 and .003 when W is 0, .5% and 6% are treated there, and the treated hazards are .3 and .01. Cells have 37 to 76 followers, and about five carry the estimate. Flagged estimates that read `supported`, 300 samples: today .67, .75, .73 at the three horizons, now 1.00, .95, .88. Estimates without a flagged cell cover .83, .82 and .74 on the same law, because about 1.5 events carry them. That is what remains at horizons 2 and 3, and it is X357's subject.
-   - **Paths without anybody left** (1% to 29% of samples on the laws of section 5 at horizon 3): .39 to .85 today, .75 to 1.00 now.
+   - **A policy whose share depends on a covariate, and the few followers that carry the estimate are hidden among many.** Flagged estimates at horizon 1, 1,000 samples each: with the large weight on the large share (cell `unequal`) today covers .66 and the rule 1.00. With the large weight on the small share (cell `swapped`; a treatment given often where it works and rarely elsewhere) today covers .005 and the rule 1.00. Cells there have about 60 and 300 followers. At horizons 2 and 3 the flagged estimates of `swapped` cover 1.00 and .94 (today .79 and .83), and those of `unequal` .95 and .88 (today .79 and .74). Estimates without a flagged cell cover .67 to .89 on these laws, because one or two events carry them. That is X357's subject.
+   - **A path held only by units that the policy gives weight 0.** Policy share .2 when W is 1 and 0 when W is 0, 200 samples of 2,000 rows: when no follower is left, today covers .22 and .52 at horizons 2 and 3 (18 and 60 samples), and the rule .94 and .78. The rest cover .80 to .82.
+   - **Paths without a follower left**, a treatment held over three visits with a level that .6% took, 150 samples of 1,000 rows: .81 today and .97 with the rule at horizon 3 (31 samples). The numbers for several treatment nodes are in results, section 5.
    - Very small cells in which the units left at a late node depend on earlier events. With one unit coverage stays at .80 on the law with a policy share of .05, where the error of the earlier nodes dominates.
    - Three rows and hazards of .5 and .3: .891 in the emulator, from few events.
    - A mean above 1/2 on the logit scale, where the upper side is shorter: at a rest of .8 the lowest coverage is .894, the same as on the plain scale.
@@ -161,16 +164,16 @@ Coverage of one, two and three units, and of all estimates, on the law of the fi
 
 | # | file | change |
 | --- | --- | --- |
-| 1 | `sequential:825` `BoundaryCell` | two new fields without defaults: `share` and `mass`, the vectors $\sigma_i$ and $M_i$ over all rows. They are stored with the cell, as `rows` is today, because `boundary_loadings` needs them with the clusters and the alpha, also in a replay |
-| 2 | `hazard:951`, `:982` `boundary_cells`, `_multinode_boundary_cells` | take the survival before each node from the reported state and compute $\sigma_i$ and $M_i$ over the slots that carry the cell's key, with `q[regimen]` and the observation weights. One pass per cell over the rows. Append the cells without a follower. `constant_nodes` does not change: outside the reach it decides which intervals are withheld |
+| 1 | `sequential:825` `BoundaryCell` | two new fields without defaults: `order` and `mass`, the vectors $\omega_i$ and $M_i$ over all rows. They are stored with the cell, as `rows` is today, because `boundary_loadings` needs them with the clusters and the alpha, also in a replay. A constant is stored as a scalar. Horizons that read one state share `order`, and `mass`, which do not depend on the horizon there |
+| 2 | `hazard:951`, `:982` `boundary_cells`, `_multinode_boundary_cells` | take the survival before each node from the reported state and compute $\omega_i$ and $M_i$ over the slots that carry the cell's key, with `q[regimen]`, `inverse` (`(n, T, U)`, so every row has it) and the observation weights. A weighted walk (a continuous dose) takes 1 for $\omega_i$. One pass per cell over the rows. Append the cells without a follower. `constant_nodes` does not change: outside the reach it decides which intervals are withheld |
 | 3 | `hazard:4851` `_Report`; built at `:4824`, `:4845`, `:5230` | carries the boundary cells of each regimen, built where the state is at hand, so that the state itself is not kept. `_cell_fits` (`:5039`) passes them on. |
-| 4 | `sequential:5128` `boundary_cells` | the mass of section 2.2 for an iterated-mean cell, from the step before, with a share of 1 |
-| 5 | `node_variance` | a function `cell_reach(units, share, mass, coefficient, alpha)` that returns R, in one sort by share. `hazard_bound` stays, and accepts no m of 0; the function handles it. X334 has the same cuts for outcomes of two policies; whichever row lands second calls the shared function. The module text gets the new derivation and drops "at most $\hat h(1-\hat h)$" |
+| 4 | `sequential:5128` `boundary_cells` | the mass of section 2.2 for an iterated-mean cell, from the step before, and $\omega_i$ from `cumulative_numerator` and `cumulative` of the fit at the cell's node |
+| 5 | `node_variance` | a function `cell_reach(units, order, mass, coefficient, alpha)` that returns R, in one sort by the rounded weight. `hazard_bound` stays, and accepts no m of 0; the function handles it. [X334](../X334/plan.md)'s `hidden_variance` has the same cuts by weight, plus parts for groups that show some events. Whichever row lands second reuses the first one's cuts. The module text gets the new derivation and drops "at most $\hat h(1-\hat h)$" |
 | 6 | `sequential:5178` `boundary_loadings` | count the units with a nonzero coefficient, apply $\kappa$ cell by cell, spread evenly over the units when a cell has no follower. `BoundaryNode` gains `reach`, R on the estimate's scale |
 | 7 | `estimator:6824` `_warn_boundary_nodes`, `_inference_status.py:1931` | "bounds the error that the node can hide" in place of "adds the node's variance". The warning lists the reach beside the units, and says "nobody left" for a cell without a follower |
-| 8 | the docstrings of `boundary_coefficient`, `boundary_loadings`, `NodeLoadings` | the new rule |
+| 8 | the docstrings of `boundary_coefficient`, `boundary_loadings`, `NodeLoadings`, `boundary_node_parameters` (`estimator:6856`) | the new rule. The last one and the warning say "read as a constant 0 or 1", which is not true of a cell without a follower |
 
-The prototype [proto2.py](probes/proto2.py) patches lines 2 to 6 at run time ([proto.py](probes/proto.py) is rev 1's). It is for probes only.
+The prototype [proto3.py](probes/proto3.py) patches lines 2 to 6 at run time ([proto.py](probes/proto.py) and [proto2.py](probes/proto2.py) are those of rev 1 and 2). It spreads the loading of a cell without a follower over all rows, also those of weight 0; the package must leave those out (T5). It is for probes only.
 
 ## 4. Tests
 
@@ -178,15 +181,15 @@ In `tests/unit/test_boundary_node_variance.py` unless named.
 
 | test | witness | fails when |
 | --- | --- | --- |
-| T1 the bound | units 1 to 6, 20, 50 and 200 with one share: z times the added SE is at least the hidden error, equal to it when $\kappa > 1$, and equal to the shipped form at 200. Then 3 units of share 1 beside 100 of share .01, where R is the limit for 3 units times their mass, and a stratum with share but no follower | $\hat h(1-\hat h)$ in place of the capped form; $\kappa$ fixed at 1; the last cut only (rev 1); cuts over the followers only, which skip the empty stratum |
+| T1 the bound | units 1 to 6, 20, 50 and 200 with one weight: z times the added SE is at least the hidden error, equal to it when $\kappa > 1$, and equal to the shipped form at 200. Then, by hand, two groups: 3 units of large weight beside 100 of small, once with the large weight on the large share and once on the small share; and a group with mass but no follower | $\hat h(1-\hat h)$ in place of the capped form; $\kappa$ fixed at 1; one cut (rev 1); cuts by share (rev 2); cuts over the followers only, which skip the empty group |
 | T2 the mass | a three-node policy fit and a held three-level fit with saturated learners: set the held hazard of one cell to d in the reported state, recompute the plug-in, and compare the change with $d M_c$. At the last node they agree to 1e-10. At an earlier node the change is no larger. Both algorithms, a cell held at 1, two causes held at 0 together, a continuous dose, and `ratio_trim=` | the mass of the wrong level; the observed slot in place of the policy slots; survival through the node in place of before it; q left out; k in the bound |
 | T3 iterated mean | static, dynamic and cross-fitted fits with a thin event-free node: the mass and m against a hand count | the last weights in place of those before; count rows that do not follow |
 | T4 readers | difference, ratio, restricted mean: the added variance equals the closed form from the cells | the factor applied after the sum over levels |
-| T5 units | clusters with two thin cells, observation weights, rows of weight 0, a rule with 3 followers among 40 rows of the level, and a level with rows but no follower | count rows for clusters; count all rows of the level; skip a cell with no follower |
+| T5 units | clusters with two thin cells, observation weights, rows of weight 0, a rule with 3 followers among 40 rows of the level, and a level with rows but no follower, beside rows of weight 0 | count rows for clusters; count all rows of the level; skip a cell with no follower; load rows of weight 0 |
 | T6 variance routes | replicate weights, jackknife, a replay at other bounds: each adds the new part | any of them keeps the old one |
 | T7 no change | a fit without an event-free cell, and one whose bound excludes the limit: bit-identical numbers | the rule reads a cell that is not held |
-| T8 never narrower | 200 random fits: the added variance is at least the shipped one, with cells of 1 to 5 units and policies of unequal share among them | a $\kappa$ allowed under 1; $\hat h(1-\hat h)$ past 1/2 without $\kappa$ |
-| T9 nobody left | a two-node policy and a held three-level policy in which the last follower of a path is censored: the added SE times z is the path's mass, the warning names the node, the next node adds nothing, and a contrast with another level carries it | no cell for the empty path; a second cell at the next node; the loading on no unit |
+| T8 never narrower | 200 random fits: the added variance is at least the shipped one, with cells of 1 to 5 units and unequal weights among them | a $\kappa$ allowed under 1; $\hat h(1-\hat h)$ past 1/2 without $\kappa$ |
+| T9 no follower left | a two-node policy and a held three-level policy in which the last follower of a path is censored: the added SE times z is the path's mass, the warning names the node, the next node adds nothing, and a contrast with another level carries it. Then the same with one row on the path to which the policy gives weight 0, with and without an event: the same reach both times | no cell for the empty path; a key set by rows in place of followers; a second cell at the next node; the loading on no unit |
 
 T8 holds because fewer units give a larger $\hat h$, and $p(1-p)$ grows with $\hat h$ up to 1/2.
 
@@ -194,7 +197,7 @@ The existing tests that rebuild the shipped formula (`_loading` and its callers,
 
 ## 5. Studies
 
-**New: `thin-node-supplement`.** The law of [laws2.py](probes/laws2.py): three treatment nodes, 2,000 rows, a policy that draws at node 1 and then keeps the arm, 3% dropout a visit, correct logistic learners, `g_bounds=1e-3` as in `hazard-multinode`. The target is the risk under the policy. Each cell has its own seed stream, and today's form and the new one are read off the same fit. "Flagged" is a sample with an event-free cell or an empty path. Pilot: 1,000 fits a cell ([results](probes/results.md), section 7).
+**New: `thin-node-supplement`.** The law of [laws3.py](probes/laws3.py): three treatment nodes, 2,000 rows, a policy that draws at node 1 and then keeps the arm, 3% dropout a visit, correct logistic learners, `g_bounds=1e-3` as in `hazard-multinode`. The target is the risk under the policy. Each cell has its own seed stream, and today's form and the new one are read off the same fit. "Flagged" is a sample with an event-free cell or an empty path. Pilot: 1,000 fits a cell ([results](probes/results.md), section 7).
 
 | cell | share treated, policy share, hazard among the treated | horizon | role | flagged | covers there today | new | all samples, new |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
@@ -205,30 +208,33 @@ The existing tests that rebuild the shipped formula (`_loading` and its callers,
 | `rare_low` | .003, .2, .05 | 3 | gated | .99 | .973 | .991 | .989 |
 | `rare_zero` | .003, .2, 0 | 3 | gated | 1.00 | 1.000 | 1.000 | 1.000 |
 | `unequal` | W = 1: .004, .3, .3. W = 0: .06, .003, .002 | 1 | gated | .29 | .663 | 1.000 | .910 |
+| `swapped` | W = 1: .3, .6, 0. W = 0: .004, .15, .4 | 1 | gated | .20 | .005 | 1.000 | .909 |
 
-- **Why horizon 1 for `unequal`.** Its other horizons rest on about one event among the few followers that matter, and samples without a flagged cell cover about .70 there. That would test X357 and not this rule. Horizons 2 and 3 are published for every cell.
+- **Which horizon is gated.** Horizon 3 in the cells with equal weights, because it is the target of the fit and has the most flagged samples, among them the empty paths. Horizon 1 in `unequal` and `swapped`: their other horizons rest on about one event among the few followers that matter, and samples without a flagged cell cover .67 to .84 there. That would test X357 and not this rule. All three horizons are published for every cell. At horizon 1 flagged samples cover less in `rare_high` (.88) and `rare` (.91), because a sample that shows no event at a hazard of .4 or .5 is itself an unlucky one; over all samples these misses are 1% (results, section 7).
 - **The primary's legs**, on all samples: the harness's three. Bias within a quarter of the SD, the exact 99% lower end of coverage at least .90, and the SE ratio within .80 to 1.20. The pilot reads -.02, .972 and 1.11.
-- **The gated cells' leg**, on flagged samples: the same floor of .90 for coverage. The bias over all samples is published and not gated, because the row does not change an estimate: it is under .05 SD in every cell but `unequal`, where it is -.18. The SE ratio is published and not gated, because the added part bounds an error and is wide by design (1.2 to 2.6, and more when the true hazard is 0).
-- **The gain.** For `rare`, `rare_mid`, `rare_high` and `unequal` the exact 99% McNemar lower end of the paired gain over today's form is above 0. In the pilot every discordant sample is covered by the new form alone (80 to 182 of 1,000 samples).
-- **Negative controls.** Today's form has its coverage's 99% upper end under .90 in `rare`, `rare_mid` and `unequal`. In `unequal` the rule with one cut, rev 1 of this plan, is a second control: it covers .667 there (147 flagged samples), and its upper end must be under .90 too. `rare_high` has no control.
-- **Lost fits.** At a treated share of .003 nobody is treated in about .25% of samples, and the fit is refused. The pilot lost 1 to 6 of 1,000. The harness's bound of .01 stands.
+- **The gated cells' leg**, on flagged samples: the same floor of .90 for coverage. The bias over all samples is published and not gated, because the row does not change an estimate: it is at most .05 SD in every cell but `unequal` (-.18) and `swapped` (-.09). The SE ratio is published and not gated, because the added part bounds an error and is wide by design (1.0 to 2.6 over all samples, and more when the true hazard is 0).
+- **The gain.** For `rare`, `rare_mid`, `rare_high`, `unequal` and `swapped` the exact 99% McNemar lower end of the paired gain over today's form is above 0. In the pilot every discordant sample is covered by the new form alone (80 to 201 of 1,000 samples).
+- **Negative controls**, each with its coverage's exact 99% upper end under .90 on flagged samples: today's form in `rare`, `rare_mid`, `unequal` and `swapped`; one cut (rev 1) in `unequal`, where it covers .667 (147 flagged samples); and cuts by share (rev 2) in `swapped`, where it covers .000 (56 flagged samples). `rare_high` has no control.
+- **Lost fits.** At a treated share of .003 nobody is treated in about .25% of samples, and the fit is refused. The pilot lost 0 to 6 of 1,000. The harness's bound of .01 stands.
 - **Size.** 2,400 fits a cell. By beta-binomial prediction from the pilot, which carries the pilot's own error, each coverage floor passes with probability above .98, the lowest being `rare_mid` at .987, and each control with .995 or more. The primary's bias and SE ratio and the gains pass in every resample. The whole study passes with probability about .97.
 - **Published, not gated.** Coverage over all samples of the gated cells, by units in the smallest cell and by empty path, and the length over the interval with the true hazards. X357 owns samples without a flagged cell.
 - **Red reading.** A failed coverage gate stops the row (2a.4). A failed control or gain means the law no longer shows the defect, and the row stops for a new design.
 - **Comparator.** None: no package has such a supplement.
-- **Cost.** 16,800 fits at about .6 CPU-seconds: under 3 CPU-hours. It runs in the cloud.
+- **Cost.** 19,200 fits at about .6 CPU-seconds: under 4 CPU-hours. It runs in the cloud.
 
-**Registered studies on the changed path.** Replaying the committed seeds (results, section 8) found no flagged cell and no empty path outside `boundary-node-ltmle`.
+**Registered studies on the changed path.** Replaying the committed seeds (results, section 8) found flagged cells in `boundary-node-ltmle` and `few-cluster-longitudinal-designs` only.
 
 | study | class | reason |
 | --- | --- | --- |
-| `boundary-node-ltmle` | stands | every coverage gate and the paired gain can only rise, because no interval narrows. In 300 paired fits of `interior_n200` the primary row `never` keeps its coverage (.923) and its SE ratio moves from .956 to .958. The two SE-ratio legs that are red by declaration stay red: the always risk moves from 1.36 to 1.49 and the contrast from 1.22 to 1.32 |
-| `hazard-multinode` | stands | a sample with a flagged cell is a lost replicate: 4 of 8,000 in its pilot, against an allowance of 80. Empty paths now count too. None was seen in 60 replayed samples. Its design test is run with the change |
+| `boundary-node-ltmle` | stands | every coverage gate and the paired gain can only rise, because no interval narrows. In 300 paired fits of `interior_n200` the primary row `never` covers .923 today and .927 with the rule, and its SE ratio moves from .956 to .980, inside the band. The two SE-ratio legs that are red by declaration stay red and move further out: the always risk from 1.36 to 1.75 and the contrast from 1.22 to 1.51. Its oracle arm reads an empty cell as 0; an iterated mean has none |
+| `hazard-multinode` | stands | a sample with a flagged cell is a lost replicate: 4 of 8,000 in its pilot, against an allowance of 80. Empty paths now count too. None was seen in 119 replayed samples. Its design test is run with the change |
 | `hazard-mtp`, `point-survival-hazard`, `point-survival-curve` and its cross-fitted form, `survival-dr-tmle` (its hazard LTMLE arm), `survival-ctmle` (the same arm), `eliminated-competing-events`, `ltmle-survival`, `ltmle-competing` | unaffected | 5 to 12 samples of each replayed scenario: no flagged cell. Their arms hold hundreds of units |
 | `hazard-msm`, `separable-effects`, the subject arm of `survival-dr-tmle` | unaffected | they never ask for a supplement |
 | `hazard-time-varying` and its multinode form | unaffected | later covariates are outside the reach |
 | `survival-node-bounds`, `option-ratio-trim-hazard` | unaffected | a constant node is a lost replicate, or only the point estimate is read |
-| studies with few clusters | unaffected | none of them fits an `LTMLE` of an event over time: the implementation confirms this from their registry entries, with the option-stopping and long-horizon studies, which were not replayed |
+| `few-cluster-longitudinal-designs` | stands | 16 of its 30 designs are survival or competing-risk curves on the iterated path, and cells with one to six clusters occur. In 8 to 20 replayed samples of six designs with 7 to 40 clusters, 1% to 11% of the estimates are flagged, and their standard error grows by 1.0 to 1.8 times in the median and up to 2.4. The positive cells gate a lower end of coverage and bias. Coverage can only rise. The control reads the row-wise standard error over the clustered one of the same fit, which can only fall. So no passing cell turns, and no shipped floor rises. A floor could be lower with the new rule; that is not claimed without a new run. A row in `recorded-before.md` says so |
+| `point-survival`, its policies and cross-fitted forms, `ltmle-survival` and `ltmle-competing` cross-fitted | unaffected | 6 to 8 replayed samples of each scenario: no flagged cell |
+| other studies that fit an `LTMLE`: working models, end-of-study outcomes, calibration of nuisances | unaffected or stands | a working model is outside the reach. An end-of-study mean is flagged only when every follower has one outcome value. The implementation counts flagged fits in the option-stopping, long-horizon, replicate-weight, cluster-mass and thin-projection studies, which were not replayed, before the code merges. The rule for each is the one above: a lower coverage leg can only rise, and a study with an upper leg on a flagged row is named in the change |
 
 `boundary-node-ltmle` gets a **Recorded before** note with the numbers above.
 
@@ -251,9 +257,9 @@ No new estimator, engine, target, option, status or support key. `KINDS` and the
 | row | where it meets X353 | order |
 | --- | --- | --- |
 | X337 | edits the hazard walks; merges soon | X337 first |
-| [X347](../X347/plan.md) | replaces the cells of a regimen at its limit (its code items 3 and 5) and withholds the interval there. It needs the new field `mass` on its cells. Its standard error at a limit is a printed diagnostic | X353 first. X347 then sets the share and mass of its cells: every follower of the regimen, so the mass of section 2.2 for the whole node with a share of 1 |
-| [X345](../X345/plan.md) | splits the last node of a mixed regimen on the iterated path into a cell per level, and withholds a level with five units or fewer because the shipped term fails there (29 of 114) | X353 first. X345's reason for the floor is then open: its row should run its own probe again with the new bound before it builds the floor. Its plan stays valid either way. Its cells per level then take the level's probability as the share, so that the cuts apply |
-| [X334](../X334/plan.md) | reuses `hazard_bound` and the record `NodeVariance`, and takes the larger of its part and this one. It bounds the hidden error with the same cuts, by the policies' difference without the weights 1/g, so both rows use one device | either order. The second to land calls the first one's function for the cuts. `hazard_bound` keeps its meaning |
+| [X347](../X347/plan.md) | replaces the cells of a regimen at its limit (its code items 3 and 5) and withholds the interval there. It needs the new field `mass` on its cells. Its standard error at a limit is a printed diagnostic | X353 first. X347 then sets the share and mass of its cells: every follower of the regimen, so the mass and the weight of section 2.2 for the whole node |
+| [X345](../X345/plan.md) | splits the last node of a mixed regimen on the iterated path into a cell per level, and withholds a level with five units or fewer because the shipped term fails there (29 of 114) | X353 first. X345's reason for the floor is then open: its row should run its own probe again with the new bound before it builds the floor. Its plan stays valid either way. Its cells per level then take the weight and the mass at the level |
+| [X334](../X334/plan.md) | reuses `hazard_bound` and the record `NodeVariance`, and takes the larger of its part and this one. Since its rev 6 it bounds the hidden error with cuts by the same weight. It subtracts the variance that the curve already shows and adds two more orders. Both concern groups that show some events, and an event-free cell shows none, so neither changes anything here | either order. The second to land reuses the first one's cuts. `hazard_bound` keeps its meaning |
 | [X355](../X355/plan.md) | refuses a policy that would give at least 10 units at risk a level that none of them received. It counts units at risk, so it passes a path on which nobody is left. Item 5 of section 1 covers that case, and a demand under 10 | either order. No sample is refused by one row and widened by the other: a refused fit has no interval |
 | [X343](../X343/plan.md) | working models, which this supplement does not reach | none, apart from nearby lines in the docs |
 
