@@ -1,6 +1,6 @@
 # X352 plan: the interval of a ratio of two policies that share rows
 
-Rev 4, 2026-12-28
+Rev 5, 2026-12-28
 
 Code is cited at cleverly-tmle `581e1a3a`. Scripts and their output are in [evidence/](evidence/). "Correlation", or r, is the correlation of the two estimated means. It is the same number on the difference, log and logit scales.
 
@@ -122,7 +122,7 @@ At `natural` the library withholds 97 fits, which the table leaves out of the mi
 | `result.ratio()` of a point fit: rules, stochastic policies, tilts, modified policies | covered, T3 |
 | `paf` and `par` of every point estimator that reports them, in sample, cross-fitted, with missing outcomes, and in `sensitivity/_tilt_targeting.py:867` | covered, T3. They share `_paf` and `_par` or copy their flag |
 | longitudinal `ratio()`, `rr` and `or`, risk and survival view | covered, T3. The survival view maps each mean to 1 minus itself, which flips the sign of both slopes and not the groups |
-| mediation: indirect effect on both scales, and `ratio()` of two blocks of one arm | covered, T3. X334 plans no record for these means, so this row adds one (section 3, item 5) |
+| mediation: static indirect effect on both scales, the three incremental effects, and `ratio()` of two blocks of one arm | covered, T3. X334 plans no record for these means, so this row adds one (section 3, item 5) |
 | `contrast(..., scale="ratio")` and `contrast(..., transform=)` of two means; `transform_estimate` of a difference | covered, T3 and T8. The slopes are the function's gradient times the scale's slope. An untransformed contrast keeps what the rule needs, so a later transform finds it (section 3, item 3) |
 | two static arms, `rr` and `or` targets, tilt sensitivity's arm ratios, continuous-time survival's two arms | untouched: no shared row. T2 pins them bit for bit |
 | case-control ratios of two arms | untouched for the same reason, T2 |
@@ -160,7 +160,7 @@ At `natural` the library withholds 97 fits, which the table leaves out of the mi
 
 A red cell is diagnosed first, on its committed draws. After a confirmed shortfall:
 
-- `mediation_rare`, `skewed`, `skewed_or`, `hidden_side`, `empty_side`, `two_parts`, `tilt` or `paf_rare`: no merge, and a new plan.
+- `mediation_rare`, `skewed`, `skewed_or`, `hidden_side`, `empty_side`, `two_parts`, `tilt`, `paf_rare` or `incremental_rare`: no merge, and a new plan.
 - `shared_rare`, `natural`, `regimens`, `part_first`, `early_event` or `shared_event`: no merge until the route is repaired or taken out of scope with its label and docs.
 - `large` or `two_ways` too long, or `hidden_side` outside its length band: the added variance reads the wrong rows or has the wrong size. Repair it before any merge.
 - X334 closes without its record of weights: this row builds the record itself, after a new plan review.
@@ -199,10 +199,10 @@ New file `tests/unit/test_policy_ratio_interval.py`, in the tier that runs on ev
 | T7 inversion | p below alpha exactly when 1, or another null, lies outside, on a grid of levels; limits widen with the level; swapping the means inverts the interval The statistic is negative for a ratio below the null and positive above it, at the nulls 1 and .5 and under a decreasing transform | the test and the interval read different scales |
 | T8 one idea | `scale="ratio"`, `transform=Transform.log()` and `ratio()` give the same standard error, interval and p-value on two policies, on one split and on three. So does `transform_estimate` of the plain contrasts `p1 / p0` and `p1 - p0` | one of the mechanisms is left out |
 | T9 groups | built records: a constant side beside shared rows of both values; constant shared rows with unequal means; an empty side; two parts with unlike treatment chances, one constant; a curve of 0. Mutations: order by the mass and not by the weight, leave out the cuts by prediction, group by the sign of `l1 p1 - l0 p0`, drop the shared group, drop one side, swap the slopes, flip the sign of a. Two-node records that part at node 1 with means 3 times apart, one of them with shared events at time 1. Mutations: swap the early slopes, drop the shared rows with an early event | a group is wrong |
-| T13 bands and `covariance()` | a fit with `ey0`, `ey_obs`, `par` and `paf`, the last two with an added part: the critical value equals that of the four curves alone, the limits of the two means do not move, each half-width is the critical value times `std_error`, and the diagonal equals each `std_error` squared | the band standardizes by the sum, or the matrix loses the part |
+| T13 bands and `covariance()` | a fit with `ey0`, `ey_obs`, `par` and `paf`, the last two with an added part: the critical value equals that of the four curves alone, the limits of the two means do not move, each half-width is the critical value times `std_error`, and the diagonal equals each `std_error` squared. The diagonal is also read on a static and an incremental mediation fit | the band standardizes by the sum, or the matrix loses the part |
 | T12 `paf`, `par`, the indirect difference and the incremental effects | a hand formula for limits and part of each; `paf` and `ratio(ey0, ey_obs)` reject no effect on the same side; the mutation with the acceleration's sign kept | the slope or the sign is wrong |
 | T10 containment | over 2,000 built estimates the limits hold today's | a part or the t can shrink a side |
-| T11 no record | two means without one: today's interval, and `experimental` unless both are static arms | the missing check goes unseen |
+| T11 no record | two means without one: today's interval, and `experimental` unless both are static arms or static regimens that part at the first node | the missing check goes unseen |
 
 `skewed_or` cannot tell the odds slopes from the risk slopes at its gate, so T1 is what tests them. `tests/unit/_inference_status_support.py:267` rebuilds intervals by scale and gets the new names. `TestTransforms` in `tests/unit/test_contrast_conveniences.py` reads static arms and stays. The PR lists any shared test that changes.
 
@@ -264,7 +264,7 @@ No estimator, engine, target family, estimand, support-key value or result class
 | refuters | supported, T6. `_z_clause` (`validation/refute.py:5790`) reads `_skew_reference` |
 | influence and support plots | unchanged: the curve does not change |
 | simultaneous bands | a derived ratio joins no band. `par` and `paf` are members of the default band and follow X334's rule: the half-width reads the sum, and the critical value the curves alone, T13 |
-| `covariance()` | supported: the part of `par` and `paf` is added to the diagonal, as X334 does, T13 |
+| `covariance()` | supported: the part of `par`, `paf` and the mediation differences is added to the diagonal, as X334 does, T13 |
 | bootstrap | the note of section 2a.2 |
 | `CoverageStudy` | unchanged: it reads `ci` |
 
@@ -273,7 +273,7 @@ No estimator, engine, target family, estimand, support-key value or result class
 - `docs/technical-reference/inference.md`: "Small-sample scale" (the rule for ratios, the shared rows, static arms, the limit of section 2a.3) and the table row "a ratio: it keeps its log scale" (2754).
 - `docs/user-guide/inference.md`: the table of `ratio()` and `contrast()`, and why a ratio of two similar policies can have a wide interval.
 - `docs/user-guide/reading-output.md`: the new `interval_scale` words.
-- `docs/technical-reference/longitudinal-tmle.md:2391` and the mediation page: the interval of `ratio()`.
+- `docs/technical-reference/longitudinal-tmle.md:2391` and the mediation page: the interval of `ratio()`, and on the mediation page also the indirect effect as a difference and the incremental effects.
 - The `paf` row of the table at `docs/technical-reference/inference.md:2755` and the transform row of the same table; `docs/user-guide/survival.md` and `docs/user-guide/assessment.md`, which describe log-scale intervals.
 - `docs/technical-reference/validation-methods.md`: the E-value's limit.
 - A method-evidence page for the study, a **Recorded before** note per moved study, and a changelog entry.
