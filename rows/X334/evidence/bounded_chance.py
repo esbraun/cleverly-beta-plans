@@ -1,6 +1,7 @@
 """Two parts of S whose treatment chances both lie under the bound of the mechanism. "Treat all" against "treat all except in S", 6,000 rows,
-cell means as the outcome model. Weights and curves read the bounded chance. The order reads the bounded chance (tied) or the chance before
-the bound (free). Q leaves the third set of cuts in or out. Fits with an empty treated cell keep the mean .5 there, as the pilots do."""
+cell means as the outcome model. Weights and curves read the bounded chance. The node weights are ordered by the bounded chance alone
+(tied), or by both the bounded chance and the chance before the bound (free). Q leaves the third set of cuts in or out. Fits with an empty
+treated cell keep the mean .5 there, as the pilots do."""
 import sys,warnings;warnings.filterwarnings("ignore");sys.path.insert(0,".")
 import numpy as np
 from multiprocessing import get_context
