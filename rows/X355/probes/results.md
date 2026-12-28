@@ -48,7 +48,7 @@ Run on cleverly-tmle main `e5b8b2c1`, Python 3.13, scikit-learn below 1.10. Ever
 
 ## Rev 2: the share U and B = U sigma / SE
 
-`proto2.py` computes U (function `reach`) and logs (regimen, U, n) for each regimen with a policy. B needs the fit's standard error, and sigma is sqrt(psi (1 - psi)). Scripts that import `late*.py` need it on the path. The tables above belong to rev 1's count.
+`proto2.py` computes U (function `reach`) and logs (regimen, U, n) for each regimen with a policy or a tilt. B needs the fit's standard error, and sigma is sqrt(psi (1 - psi)). Scripts that import `late*.py` need it on the path. The tables above belong to rev 1's count.
 
 | script | what it does | result |
 | --- | --- | --- |
@@ -60,6 +60,8 @@ Run on cleverly-tmle main `e5b8b2c1`, Python 3.13, scikit-learn below 1.10. Ever
 | `rows.py 0 1` | U on the study case of every longitudinal support row (at most 4,000 rows each) | U = 0, but for the five-visit, three-level long-horizon rows, whose registered size is 116,000 |
 | `horizon.py 0 1 6` | U in the long-horizon studies at every registered size | plan, section 5 |
 | `horizon32.py S2 calibration:policy_vs_ref__k5 40 3`, and `S2 crossfit_overfitting:k5` | the two sizes with U above 0: U sqrt(n) at most .90 and 2.75, B of the mean .27 and .26 times that, of the contrast .09 and .10 times | plan, section 5 |
+| `tilt2.py` | a strong tilt of a rare level, then a policy | U .301, by hand .301, coverage .13 of 30 |
+| `derived.py` | two policies that differ only in a late start of .01 or .0005: B of the mean, the difference and the ratio | mean .28 and .01, difference 25, ratio 30. `ratio()` covers 0 of 80, `contrast()` .7 and .5 at .01 |
 | `clusters.py none_end` and so on | `few_cluster_longitudinal_designs`, `k3_l3` designs, 10 to 39 clusters, 100 samples | plan, section 5 |
 | `count.py 40 a` (`b`, `g`, `e`) | the other registered studies | no empty history in any sample |
 | `protoplug.py` | a pytest plugin that names the tests whose fits have U of .5 / sqrt(n) or more, and changes nothing | plan, section 4 |
