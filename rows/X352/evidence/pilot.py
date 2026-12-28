@@ -71,7 +71,7 @@ if __name__=="__main__":
     with get_context("spawn").Pool(4) as P:D=pd.DataFrame(P.map(one,[(c,i) for c in names for i in range(int(LAWS[c][-1]*share))],chunksize=10),columns="c label state rl rh ol oh sl sh wl wh nl nh al ah r se len scale".split())
     for c,g in D.groupby("c",sort=False):
         cov=lambda d,a:1-d[a+"l"].mean()-d[a+"h"].mean();k=g.state!="both"
-        print(c,len(g),g.label.value_counts().to_dict(),g.state.value_counts().to_dict(),list(g.scale.unique()),"r %.3f"%g.r.median(),"| today %.4f (below %.4f above %.4f) | skew-t %.4f | with added %.4f (below %.4f above %.4f) length over Wald median %.3f mean %.3f"%(cov(g,"w"),g.wl.mean(),g.wh.mean(),cov(g,"n"),cov(g,"a"),g.al.mean(),g.ah.mean(),g.len.median(),g.len.mean()))
+        print(c,len(g),g.label.value_counts().to_dict(),g.state.value_counts().to_dict(),list(g.scale.unique()),"r %.3f"%g.r.median(),"| today %.4f (below %.4f above %.4f) | skew-t %.4f | with added %.4f (below %.4f above %.4f) length over Wald median %.3f mean %.3f; over nothing added mean %.3f SD %.3f"%(cov(g,"w"),g.wl.mean(),g.wh.mean(),cov(g,"n"),cov(g,"a"),g.al.mean(),g.ah.mean(),g.len.median(),g.len.mean(),g.se.mean(),g.se.std()))
         print("    controls: sign of the skew reversed %.4f (below %.4f above %.4f) | shared rows left out %.4f | only where r is over .3 %.4f"%(cov(g,"r"),g.rl.mean(),g.rh.mean(),cov(g,"o"),cov(g,"s")))
         for st in g.state.unique():
             h=g[g.state==st];print("    side:",st,len(h),"today %.3f skew-t %.3f added %.3f"%(cov(h,"w"),cov(h,"n"),cov(h,"a")))

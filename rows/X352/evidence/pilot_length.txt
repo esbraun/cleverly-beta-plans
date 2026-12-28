@@ -1,0 +1,4 @@
+hidden_side 4000 {'experimental': 4000} {'both': 3458, 'constant': 542} ['skew_t'] r 0.985 | today 0.8507 (below 0.1405 above 0.0088) | skew-t 0.8575 | with added 0.9925 (below 0.0003 above 0.0073) length over Wald median 1.437 mean 1.827; over nothing added mean 1.426 SD 1.151
+    controls: sign of the skew reversed 0.9970 (below 0.0003 above 0.0027) | shared rows left out 0.9925 | only where r is over .3 0.9925
+    side: both 3458 today 0.984 skew-t 0.992 added 0.992
+    side: constant 542 today 0.000 skew-t 0.002 added 0.998
