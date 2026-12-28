@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: plan rev 8 is ready; waiting for independent review of plan commit 3edd4ebb
+status: the independent challenge of plan rev 8 is checked; amendments of the plan are due before any code
+hold: no code, launch or merge until the repair of B3 is reviewed again (independent-plan-review-check.md)
 owner: thread "Fix intervals of near-equal contrasts [X334]"
-next: the independent challenge of the plan, then its check; no library code before that
+next: amend the plan for B3, B1 and M4 and the six minors, then the repeat, which reads those amendments only
 ---
 
 ## Log
@@ -19,3 +20,4 @@ next: the independent challenge of the plan, then its check; no library code bef
 - 2026-12-28: fifth pass: 1 blocker, 1 major, 3 minors, 1 nit ([review](plan-review-5.md)). Two parts of the deciding rows with unlike treatment chances still hid the variance. Plan rev 6 orders the rows by weight. It also takes a finding of X352: two policies with a low correlation fail today too, so MOVER stays only for means that share no row. Over 9,749 laws 90 are under .93, from 2,156 with today's interval.
 - 2026-12-28: sixth pass: 1 blocker, 3 minors, 1 nit ([review](plan-review-6.md)). Two parts of the deciding rows with one treatment chance and unlike risks still hid the variance when the treatment model is constant. Plan rev 7 also orders the rows by the predicted outcome. Over 9,749 laws 27 are under .93, from 2,156 with today's interval.
 - 2026-12-28: seventh pass: no blocker, no major, 3 minors, 1 nit ([review](plan-review-7.md)). Plan rev 8 closes them by text and tests. The plan at commit `3edd4ebb96d7598aec95187cb7f1eb19503eb912` waits for independent review.
+- 2026-12-28: the [independent challenge](independent-plan-review.md) of plan rev 8 gave 3 blockers, 4 majors and 2 minors. Its [check](independent-plan-review-check.md) confirmed 1 blocker, 2 majors and 6 minors, all found by the challenge. Blocker: with several nodes a patient can sit in two groups whose weights cancel, and the added variance is then lost (coverage .733, against 1.000 today). A one-factor repair restored it. Majors: policies that coincide on the sample read `supported` with an interval near (0, 0), and the audit of registered studies can skip a cell whose interval changes. Hold set.
