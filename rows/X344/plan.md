@@ -1,6 +1,6 @@
 # X344 plan: count the columns of hazard and dose models, and cap them on the global calibration tests and the dose bound
 
-Rev 2, 2026-12-28
+Rev 3, 2026-12-28
 
 Code is cited at cleverly-tmle `0c2e4d0b`. `interp` is `src/cleverly/validation/_interpretation.py`, `width` is `src/cleverly/_design_width.py`. "Licensed" means that the registry tells
 the user a study measured the reading. p is the number of covariates of a row's scope and d the most columns that one model builds beside the treatment's own.
@@ -121,8 +121,8 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 
 **4. What ends the row?**
 
-- A size cell of the study fails. Its row then falls back to the cap that its remaining cells support: 3^2/2,000 for `censored_pit`, 7^2/4,000 and 7^2/8,000 for continuous-time `path_pit`. The default library loses its verdict there, which is a correct outcome and not a reason to move the ceiling.
-- The control K1 at 45 columns does *not* over-reject. Then columns are not the cause, and the row stops with no change.
+- A cell that a cap names (section 5), or a default-library cell beside it, fails. The curve then falls back to the cap of its committed cells: 3^2/2,000 for `censored_pit`, 7^2/4,000 and 7^2/8,000 for continuous-time `path_pit`. The default library loses its verdict there, which is a correct outcome and not a reason to move the ceiling.
+- A control at 45 columns does *not* over-reject: K1 for `censored_pit`, K2 for continuous-time `path_pit`. The study then cannot show that columns move that test, and its rows stay as they are on main. The panel and dose caps do not depend on it, because their failures are measured on their own fits (findings 5 and 7).
 - No switch size passes the step-up rule of section 5 for a curve. Then that curve has no wide power cell, and its cap falls back as above.
 - The count cannot be read at fit time for one of the five kinds without fitting. Then that kind is infinite, and the row ships for the others.
 
@@ -159,7 +159,7 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 | 5 | the record | a fit whose library is changed afterwards, and one that is saved and loaded, keep their count | read the live estimator |
 | 6 | each clock reads its own library | a fit with a wide visit library keeps its survival verdict and loses the visit reading's coverage only | one maximum for all clocks |
 | 7 | each cap | every configuration that main licenses among the committed cells stays licensed; a fit inside every other axis and past the cap is descriptive and names the columns. One per row | drop the axis from each row in turn |
-| 8 | the cap equals the cells | recomputed from the recorded configurations | raise each cap by 1% |
+| 8 | the cap equals the cells | recomputed from the recorded configurations of the cells that section 5 names for it, all of which must have passed | raise each cap by 1%; name the default-library cells in their place; mark S5 as failed |
 | 9 | at the cap | every integer (d, n) on a cap up to 100,000 rows is inside, and d + 1 is outside | remove the slack |
 | 10 | the failing fits of section 0 | law C with 45 columns of 3 covariates, and the wide outcome model of finding 7, are descriptive on the columns axis alone | the scope of main |
 | 11 | **the cells fit what they claim** | every size or power cell cited for a columns cap fits that many columns on every fold, read from the fitted models | the default-library cell, which must fail this test |
@@ -187,7 +187,8 @@ A new registered study in `tests/studies/calibration_columns.py` and `tests/cano
 | T4 | CT | 2,000 | 3 | default | 7 or 14 | size, survival and censoring | 3,000 |
 | K2 | CT | 2,000 | 41 | main | 45 | control: must over-reject, survival and censoring; visit is a reading | 1,000 |
 
-The rows cite S1 to S5, P1 to P4 and T1 to T3 for the columns cap, because only those fit the width. D1 to D3 and T4 are gated and cited beside them, since the default library is what users run. The study publishes, per cell, the share of folds that chose each member.
+The columns cap of `censored_pit` rests on S1 to S5 with P1 and P2 (survival) or P3 and P4 (censoring), and that of continuous-time `path_pit` on T1 with T2 (survival) or T3 (censoring), because only those cells fit the width. Every named cell must pass.
+`check_scope_containment` alone does not enforce this: it would take the same cap from one passing cell, or from a default-library cell. Test 8 does. D1 to D3 and T4 are gated and cited beside them, since the default library is what users run. The study publishes, per cell, the share of folds that chose each member.
 S4 records p = 16, but containment takes the smaller of the size and the power cells, so P1 to P4 hold the covariate cap at 8^2/2,000 and p/n at 8/2,000.
 
 **Gates**, unchanged from the two studies: size, 95% Wilson upper limit at most .075; power, 95% Wilson lower limit at least .75. K1: Wilson lower limit above .075 on both curves. It targets the failure that a cap does nothing because the study cannot see over-rejection. K2 is the same control for the continuous-time path test, with the same gate.
@@ -196,7 +197,8 @@ S4 records p = 16, but containment takes the smaller of the size and the power c
 
 - The registered study chose its sizes in two steps: a large-sample noncentrality search (`survival_calibration_continuous_switch.py`), and a step-up of .1 for NPH and NPHc after pilots read .77 and .81.
 - The rule here, fixed before any pilot of it runs: start at the registered switch; run 400 fits of the cell on seeds of their own; if they reject less than .85, raise the switch by .1 and run 400 new ones; stop at the first size that reads .85 or more, or after 10 steps. The declaration states the size reached and every pilot rate.
-  One pilot was seen before the rule was written: CWc at 1.6 with the default library, .95 (finding 6). It is not used.
+- Each step recomputes the law's t80 (`laws.t80`), the target time of the fit, because a larger switch moves it (CWc: .8755 at 1.2, .817 at 1.6). The declared cell uses the time of its final switch. R1 to R4 keep the registered times.
+- Pilots seen before the rule was written, none of them used: the four starting sizes with products (finding 6), CWc at 1.6 with the default library, and, from the plan review, CW at 1.3 (.86) and CWc at 1.5 (.85) with products. All kept the registered time.
 - If no size passes, that curve has no wide power cell and section 2a, question 4 applies.
 - R1 to R4 keep the registered switches. Their rates go in the row's sentence whatever they are, so a reader learns how much less the default library detects of the same error.
 
@@ -208,7 +210,7 @@ T2 and T3 keep the registered laws CTn-d and CTn-c, where finding 12 shows no lo
 
 | gate | rate assumed | from | probability |
 | --- | ---: | --- | ---: |
-| each size reading, 3,000 fits | .05 | above every pilot at 16 columns or fewer (highest .045, at 20 columns of finding 2; .040 at 16) | .9999 |
+| each size reading, 3,000 fits | .05 | above every pilot of 600 fits or more at 16 columns (highest .040). Two of 200 fits read .045 and .050 (.015) | .9999 |
 | the same | .055 | a worse case | .993 |
 | each power reading, 1,000 fits | .85 | the step-up rule accepts no pilot below it | above .9999 |
 | the same | .80 | a worse case | .967 |
@@ -221,7 +223,8 @@ Joint, at the assumed rates: .998. With two size readings at .055 and one power 
 
 **Comparator.** None. No maintained package computes a censored calibration test; `equivalence.csv` stays empty and valid, as in the two studies.
 
-**Declared reading of a red cell.** A size cell that fails is a result: the cap falls back as section 2a, question 4 says, and the page prints the failed cell. No ceiling moves. A red power cell leaves the row without its wider cap. A red K1 stops the row. A red K2 leaves the continuous-time path rows at today's caps. If a default-library cell fails while the wide cells pass, the wide cap does not ship, because it would license the fit that failed.
+**Declared reading of a red cell.** A failed cell is a result, and section 2a, question 4 says what follows for each kind: a size, power or default-library cell gives the fallback cap, and a control leaves its test's rows unchanged. A failed default-library cell counts even when the wide cells pass, because the wide cap would license the fit that failed. The wider covariate cap of `censored_pit` falls with its columns cap.
+The page prints every failed cell. No ceiling moves and no cell reruns.
 
 **Registered studies on the changed path.** `survival-calibration-continuous`, `longitudinal-calibration`, `ovb-limit-coverage` and `ovb-limit-default-level` **stand**: no number that they record moves. Each gains a configuration axis that is recomputed from its declared learners (test 7). Nothing reruns.
 
