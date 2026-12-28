@@ -33,7 +33,7 @@ Row: X351
 ## Evidence
 
 - `tests/unit/test_projection_basis.py` (113 tests) and `tests/unit/test_projection_basis_longitudinal.py` (33): the steps, ratios and thresholds against a `numpy` reference; fits of each axis, scale and targeting scheme at three codings, equal within 1e-6 of a standard error; weights, clusters and two causes; and mutation controls for the metric, the step test, the ranking, the rules, the solved test, the thresholds and the flag, each of which fails.
-- No study is rerun. An A/B replay of the committed studies before and after the change is identical bit for bit, and no study reaches the new code. (In progress.)
+- No study is rerun. All 241 committed studies were replayed at 2 replicates each, before and after the change, on one machine. Every row is equal bit for bit, and no study reaches the new code. `deep-ltmle-stack` stopped on both sides because PyTorch is not installed there; it fits no working model.
 - Existing tests edited: `test_stopping_rule_engines.py` and `test_stopping_rule_longitudinal.py` expect the `sample_size` threshold of a coded column, computed by hand, and the second now compares the joint ratio at nodes that stop short of the root; `test_rule_widened_interval.py` uses a law on which a joint and a diagonal margin still differ; `test_step_bound.py` and `test_best_iterate.py` follow renamed source lines in their mutation controls.
 
 ## Docs
