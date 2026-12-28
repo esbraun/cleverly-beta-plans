@@ -2,15 +2,12 @@
 
 ## Current state
 
-- State: the counts, the caps that need no study, the study module, its pilots and its declaration are built. All reviews are answered. The last fix is `repeat-fix.patch`, applied unchanged. The study starts when the hold is gone.
-- Branches: `claude/project-thread-57b0wa` in cleverly-tmle, commit `009bf1f9`, merge base `6c3037ae`.
-- Open PRs: none. The cleverly-tmle PR opens when the study is committed.
-- Running jobs: none.
+- State: everything is built, reviewed and documented. The study passed every gate, and the four Cox rows hold their new caps.
+- Branches: `claude/project-thread-57b0wa` in cleverly-tmle, head `d6455d29`.
+- Open PRs: cleverly-tmle 1357, label `full-ci`.
+- Running jobs: the CI of 1357.
 - Open decisions: none.
-- Caps in the code now: panel 7^2/2,000 and dose 9^2/2,000 (final); the Cox tests hold the caps of their committed cells, 3^2/2,000, 7^2/4,000 and 7^2/8,000, until the study passes.
-- Pilots (400 fits each) set the switches: NPH .8, NPHc 1.2, CW 1.3, CWc 1.5 (`tests/studies/calibration_columns_pilot.json`).
-- Measured cost: about 45 core-hours, three cloud shards of 4 jobs.
-- Next step: close the independent review, then start [study-brief.md](study-brief.md), then merge the three shards at the pinned commit. After the study: the final caps and sentences, plan test 8 and the rest of test 9, the registration, the pages of plan section 7, the PR.
+- Next step: merge 1357 as a merge commit when every job on its head is green, check main, then close the row and delete the three `claude/x344-s*-ckpt` branches.
 
 ## Log
 
@@ -28,3 +25,5 @@ One dated entry per step, newest last.
 - 2026-12-28: both reviews and the repeat closed at `fcc4c4cb`. Study brief written.
 - 2026-12-28: independent review answered at `848d8ce6`; main taken in up to `6c3037ae`.
 - 2026-12-28: applied `evidence-review/repeat-fix.patch` unchanged as `009bf1f9` (same patch-id) and pinned it in the study brief.
+- 2026-12-28: study done in three shards, about 46 core-hours, all at `009bf1f9`: 30 gated readings pass, no suspect, no width fault. All four Cox rows take the new caps.
+- 2026-12-28: final caps, registration and pages reviewed twice (1 blocker, 4 majors, all in the text; caps confirmed), fixed. cleverly-tmle PR 1357 opened.
