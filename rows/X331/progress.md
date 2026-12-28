@@ -37,3 +37,4 @@ One dated entry per step, newest last.
 - 2026-12-25: main `1cc77dba` merged, head `0fd0349e`. X319's `_reported_slope` in `inference/results.py` is this branch's property `ParameterEstimate.reported_slope`.
 - 2026-12-28: X332 merged in; study written, piloted, declared at `7245d8dd` and design-reviewed. The pilot parts were scratch; the summary is in the study's pilot file.
 - 2026-12-28: the hand-resolved merge of X332 (`5979df3d`) was [reviewed](merge-review.md): the combined code is correct; one wrong docs sentence, one repeated note and three nits, all fixed after the pinned commit. No run result depends on them. Three runners asked for.
+- 2026-12-28: run merged and committed (`085b8f1e`), study registered, main merged, claims reviewed, PR 1358 opened. The printed reason and the guide name models that choose their own terms as the worst case.
