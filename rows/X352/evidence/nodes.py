@@ -19,7 +19,8 @@ PX=lambda:make_pipeline(PolynomialFeatures(2,interaction_only=True),LinearRegres
 #       kind, rows, share of S, P(A1=1) outside and in S, P(A2=1), risk of the event at time 1 and at time 2 (0 in the first place: one outcome at the end)
 #       as (outside S untreated, treated), (in S untreated, treated); the untreated row outside S is on neither policy
 LAWS={"part_first":("end",6000,.10,(.5,.05),.5,((0,0),(0,0)),((.01,.01),(.70,.15))),
-      "early_event":("event",6000,.10,(.5,.05),.5,((.007,.007),(.40,.07)),((.003,.003),(.50,.08)))}
+      "early_event":("event",6000,.10,(.5,.05),.5,((.007,.007),(.40,.07)),((.003,.003),(.50,.08))),
+      "shared_event":("event",4000,.106,(.1,.1),.5,((.0036,.0036),(.0267,.60)),((.0036,.0036),(.0267,.68)))}
 def adapt(h): return (np.asarray(h["S"])==0).astype(float)
 def one(a):
     c,i=a;kind,n,pw,g1,g2,h1,h2=LAWS[c];rng=np.random.default_rng([3523,list(LAWS).index(c),i]);S=rng.binomial(1,pw,n);A1=rng.binomial(1,np.array(g1)[S]);A2=rng.binomial(1,g2,n);h1,h2=np.array(h1),np.array(h2)
