@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: Check the learned regimen's variance for the covariance between folds
-status: free; plan rev 5 final; ready for its code
-owner: none
-next: code and tests by plan sections 3 and 4, in a fresh session, from cleverly-tmle `58e878ae` or later; then the implementation review, the independent review, the sizing pilot and the study
+status: implementation started on branch `codex/x335` from cleverly-tmle `e9daf368`; plan rev 5 is final
+owner: local builds
+next: code, tests and the study declaration by plan sections 3 to 5 and 7, then the review of the finished change; no study or pilot runs yet
 ---
 
 ## Log
@@ -19,3 +19,4 @@ next: code and tests by plan sections 3 and 4, in a fresh session, from cleverly
 - 2026-12-28: [repeat of the independent plan review](independent-plan-review-repeat.md) [checked](independent-plan-review-repeat-check.md): 0 blockers, 0 majors, 4 minors. Four sentences to write in, no further plan review.
 - 2026-12-28: the repeat of the challenge is [checked](independent-plan-review-repeat-check.md): 4 minors, taken in plan rev 5, which is final. The study needs about 104 CPU-hours for the sizing pilot and 235 for its cells.
 - 2026-12-28: [X332](../../archive/closed/2026-12-28-X332.md) is on cleverly-tmle main (`58e878ae`). Its `fold_covariance.py` is unchanged from the commit that the plan read: C is the sum of T * T', and the variance adds max(0, C). So the plan stands and nothing blocks the code. Take the other `X332:` line numbers again from main.
+- 2026-12-28: claimed for the build, from cleverly-tmle `e9daf368`. X334, X331 and X340 are not on main yet and edit some of the same files; the build keeps its edits there small.
