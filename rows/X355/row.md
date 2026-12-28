@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: plan rev 5 in review
+status: waiting for independent review of the changes in plan rev 6 (repeat)
 hold: no code until a repeat of the [independent challenge](independent-plan-review.md) has read the fixes to its findings 1 to 3
 owner: thread "Plan refusal of unseen policy levels [X355]"
-next: own review of the changes in [plan.md](plan.md) rev 5, then a repeat of the independent challenge on them
+next: a repeat of the independent challenge on the fixes to its findings 1 to 3 in [plan.md](plan.md) rev 6
 ---
 
 ## Log
@@ -20,3 +20,5 @@ next: own review of the changes in [plan.md](plan.md) rev 5, then a repeat of th
 - 2026-12-28: The [independent challenge](independent-plan-review.md) of rev 4, [checked](independent-plan-review-check.md) by a session that did not write the plan: 2 blockers, 2 majors, 4 minors and 1 nit confirmed. The share was averaged over the units that hold a history and not over the policy's population (.011 for a true .19), and a working-model coefficient could escape when the missing history sits in one baseline group. The row is on hold until a repeat has read the fixes.
 - 2026-12-28: Plan rev 5. The share comes from the fit's own weights, unit by unit, and matches the move of the refitted estimate on every law tried with a fitting treatment model. A tilt visit adds nothing. Cost and harm were measured again with real fits, and the registered long-horizon contrasts and few-cluster cells from 14 clusters on lose nothing in the samples fitted.
 - 2026-12-28: Found on the way: `RieszLTMLE` stops with `KeyError: 1.0` on every known policy, also with full support (`riesz/longitudinal.py:679`). It needs a clear refusal and its own row.
+- 2026-12-28: The [fourth plan review](plan-review-4.md) read rev 5's changes: 2 blockers with a narrow reach, 2 majors, 4 minors, 1 nit. Weights cut by an explicit bound hid most of the share (34 of 100 harmful intervals shown), and a tilt with declared probabilities was counted as nothing.
+- 2026-12-28: Plan rev 6 adopts all of it: the weight before its bound, the part of a tilt that the treatment model's term does not cancel, and the held cells of the hazard paths. The share now agrees with the move of the refitted estimate in every case tried with a treatment model that fits, and in all tilt cases.
