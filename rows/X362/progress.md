@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan not started.
+- State: planned in [the scope](scope.md), not started.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: write the plan.
+- Next step: claim the row and build the scope.
 
 ## Log
 

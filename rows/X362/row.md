@@ -1,12 +1,11 @@
 ---
-priority: S3
-title: [Narrow the labels of point rows to what their studies measured](scope.md)
-status: free; statistical, 80 labels in 18 rows, no wrong number known
+priority: S2
+title: [A fitted policy at a categorical visit gives every unit the policy of fold 1](scope.md)
+status: free
 owner: none
-next: triage and plan ([scope](scope.md)); after X348 part 1 merges, since its test pins four of the rows
+next: build it from [the scope](scope.md), which holds the plan
 ---
 
 ## Log
 
-- 2026-12-28: X362 opened.
-- 2026-12-28: found by the review of X348 part 1. The same check is still due for the point rows that its 241 cells do not reach.
+- 2026-12-28: X362 opened from X355's tests and ranked S2. `LTMLE` with a `FittedPolicy` at a categorical visit returns the mean under fold 1's policy (1.0122) in place of the fold average (about .5), with an interval and no warning. `SDR` gives .51. The fix is to stitch the policy and its level maps by fold.

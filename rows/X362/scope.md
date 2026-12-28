@@ -1,52 +1,59 @@
-# X362: point support rows whose label is wider than their evidence
+# X362 A fitted policy at a categorical visit gives every unit the policy of fold 1
 
-Opened on 2026-12-28 from the review of [X348](../X348/independent-review.md), at cleverly-tmle `ed5ff4fb402` (main `6c3037ae`).
+Opened on 2026-12-28 from the tests of [X355](../X355/plan.md). Confirmed on cleverly-tmle main `6c3037ae`. This page is the short plan: a builder needs nothing else.
 
-**What is wrong.** A support row without declared targets gives `supported` to every estimate of its target family. In 18 point rows, a study measured only some of these estimates. The other estimates read `supported` and cite the study, but no passing calibration cell and no passing primary scenario measured them under that configuration. There are 80 such labels. No calibration failure is known for any of them. The claim is too wide, and the numbers are not known to be wrong.
+## Finding
 
-**How to see it.** Fit the study's own estimator on a draw of the study's own law. Ask for every estimand of the row's family. Read `support.label` and `support.row` of each estimate. Compare the names with the passing `interval_calibration` rows of `properties.csv` and the passing rows of `performance-tests.csv`. `supported()` and `EXCEPTIONS` in `tests/point_targets.py` do this for the first four rows marked "pinned" below. The other 14 rows are not in any test.
+`FittedPolicy(name, fit=..., target="fold_average")` calls its fitting step on the training rows of each outer fold. Each unit should then get the policy of the fold that holds it out. At a categorical treatment visit of an `LTMLE` fit, every unit gets the policy of fold 1. No warning says so, and the fit shows an interval.
 
-**Scope of the search.** The 64 rows that a point cell with a declared estimand reaches. All other point rows still need the same check, and 242 of the 251 point rows declare no targets.
+Two visits, 4,000 rows, levels 0, 1 and 2 at visit 2, `Y = A2 + noise`, four folds. The step returns "leave the treatment as it is" for two folds and "set it to 0" for the other two, so the fold average is about .5.
 
-## The labels
+| policy at visit 2 | `LTMLE` | `SDR` |
+| --- | --- | --- |
+| as is, for everybody | 1.0122 | 1.0122 |
+| 0, for everybody | -.0003 | -.0003 |
+| as is in folds 1 and 3, 0 in folds 2 and 4 | **1.0122** (standard error .0131) | .5145 |
+| 0 in folds 1 and 3, as is in folds 2 and 4 | **-.0004** (standard error .0027) | .4974 |
 
-All differences, arm means and policy means are on the outcome scale. `paf` is a fraction of the outcome mean. `V` is the baseline stratum.
+Rank S2: the number is wrong without a word, and its interval is many standard errors away. The label is `experimental`, and few users fit a policy at a categorical visit, so it is not S1.
 
-| row | labels that are too wide | number | cells that support the row, and what they measured |
-| --- | --- | --- | --- |
-| `T13` (pinned), stratified, in sample, binary | pooled `ate`, `att`, `atc`, `par`, `ey[0]`, `ey[1]`; `ey_obs` and `paf`, pooled and in V = 0, 1, 2 | 14 | `canonical-stratified-tmle`: `v0`, `v1` and `v2` with `ate`, `att`, `atc`, `ey0`, `ey1`, `par`; primary `stratified_binary` for `ate` and arm means in each stratum |
-| `T14` (pinned), stratified, cross-fitted, binary | pooled `ate`; `ey[0]` and `ey[1]`, pooled and in V = 0, 1, 2 | 9 | `canonical-stratified-tmle`: `v0_ate_crossfit`, `v1_ate_crossfit`, `v2_ate_crossfit`, only the stratum differences |
-| `T35.strata` (pinned), categorical odds tilt with strata | `ey_ipsi` of the natural course, `T_a` and `T_b`, pooled and in V = 0, 1; `ate_ipsi[T_b vs natural course]`, pooled and in V = 0, 1; `ate_ipsi[T_a vs natural course]`, pooled and in V = 0 | 14 | `categorical-incremental`: `point_stratified_t_a_v1`, only `T_a` against the natural course in V = 1 |
-| `T52.scaled_var.one_step.binary` (pinned) | `ey0` | 1 | `option-stopping-point`: `binary_sv_one_step__widened` for `ate`; primary `binary` for `ate` and `ey1` |
-| `T52.scaled_var.newton.binary` | `ey0`, `ey1` | 2 | `binary_sv_newton__widened`, `ate` only |
-| `T52.sample_size.one_step.binary` | `ey0`, `ey1` | 2 | `binary_ss_one_step__widened`, `ate` only |
-| `T52.sample_size.newton.binary` | `ey0`, `ey1` | 2 | `binary_ss_newton__widened`, `ate` only |
-| `AI.known_stratified` | `ey0` and `ey1`, pooled and in V = 0, 1, 2 | 8 | `adaptive-iptw`: `ate`, `ate_v0`, `ate_v1`, `ate_v2` with `known_stratified`, only differences |
-| `T35.known`, categorical odds tilt, known mechanism | `ate_ipsi[T_b vs natural course]`; `ey_ipsi` of the natural course, `T_a` and `T_b` | 4 | `categorical-incremental`: `point_known_t_a`, only `T_a` against the natural course |
-| `T33.classifier`, vector policy with a classifier ratio | `ey_policy[natural course]`, `ey_policy[flag scaled]` | 2 | `vector-mtp`: `point_vector_classifier`, only the difference |
-| `C03.stacked`, stacked outcome-adaptive C-TMLE | `ey0`, `ey1` | 2 | `canonical-ctmle-oat`: `correctly_specified` and `crossfit_overfitting`, `ate` only. The arm means were scored in the binary primary, which is another row |
-| `D03`, stratified DR-TMLE | pooled `ey[0]`, `ey[1]` | 2 | `canonical-stratified-drtmle`: `marginal_ate`, `v0_ate`, `v1_ate`; primary `stratified_both_correct` for `ate` and arm means in each stratum |
-| `T-point-mtp-tuning` | `ey_policy[natural course]`, `ate_policy[natural course vs tuned]` | 2 | `point-mtp-tuning`: `population_quantile_tau2`, only the tuned policy mean |
-| `T-point-mtp-tuning.atoms` | the same two | 2 | `population_quantile_atoms_tau2`, only the tuned policy mean |
-| `T-point-mtp-tuning.missing` | the same two | 2 | `population_quantile_missing_tau2`, only the tuned policy mean |
-| `T-point-mtp-tuning.intermediate` | the same two, at each intermediate level | 2 | `population_quantile_level0_tau2` and `level1`, only the tuned policy mean |
-| `T-point-mtp-tuning.fitted` | `ey_policy[natural course]`, `ate_policy[natural course vs fitted, fold average]` | 2 | `fold_average_fitted_tau2`, only the fitted policy mean |
-| `T-point-mtp-tuning.strata` | the same natural course mean and difference, pooled and in S = 0, 1, 2 | 8 | `population_quantile_stratum0`, `1`, `2` and `strata_marginal`, only the tuned policy means |
+## Reproduction
 
-## Points to decide for single rows
+[evidence/probe.py](evidence/probe.py), a few seconds. Its output on main is [here](evidence/output-main-6c3037ae.txt).
 
-- **Stopping rules.** The limits of the `T52` rows say that the study measured "the ATE and the arm means". This is wrong for `ey0` in every row, and for `ey1` in every row except the two one-step `scaled_var` rows. The text must change even if the labels stay. For the two Newton rows, the limits also say that the fit cannot be told apart from the default fit. The study `canonical-tmle` measured both arm means for that default fit, so a stated argument may be enough there. No such argument exists for the one-step rows.
-- **The four continuous `T52` rows.** They have the same gap for the arm means, but every estimate of them reads experimental now, because no outcome bounds are declared. They need the correct text and targets, and no label is too wide today.
-- **Bands.** The pooled `ate`, `att`, `atc`, `par` and arm means of `T13`, and the pooled `ate` and arm means of `T14`, belong to bands whose joint coverage was measured. This does not measure the single interval. `ey_obs` and `paf` of `T13` have no record of any kind.
-- **`T14` cites the wrong scenario.** Its only cell is `stratified_binary`, which is an in-sample run. It should cite the three `ate_crossfit` calibration cells.
-- **`T04` in the inventory.** `POINT_SCORED` names the calibration cell of `fold-targeted-cvtmle` as a source of `T04`. That cell draws a bounded outcome, and its fit reaches no row. The label stays valid through the binary primary scenario.
+## Cause
 
-## The work
+`_stitched_plan` (`src/cleverly/longitudinal/regimen.py:1826`) starts from fold 1's plan and replaces only `policy_targets`, row by row. Those exist at a dose visit and at a mixed visit. A categorical visit has no targets. Its policy is in two other fields, which stay fold 1's:
 
-1. Give each of the 18 rows declared targets (`SupportRow.targets`), so that an unmeasured estimate reads experimental. Today only arm-indexed names can be declared on a point row. ATT, ATC, population, policy, odds-tilt and stratum names need an extension of the declaration, or a restriction of another kind. This affects `T13`, `T14`, `D03` and `AI.known_stratified` for the strata, and all `T35`, `T33` and `T-point-mtp-tuning` rows.
-2. For a label that users need, a new calibration cell is the alternative. Decide this for each row. The pooled `ate` of `T13` and `T14` is the most likely one.
-3. Correct the `T52` limits and the `T14` citation.
-4. Check the other point rows in the same way.
-5. Remove each entry from `EXCEPTIONS` when its row is fixed. The test fails on a stale entry.
+- `Plan.policy`: the `(n, K)` weights of the levels the policy sends a unit to. The regression carries them.
+- `Plan.mtp_assignments`: the level maps of each branch. `_mtp_numerators` reads them for the ratio's numerator, so the clever weight is fold 1's too.
 
-**Not too wide.** These rows were checked and need no change: `T02.continuous`, `T03.continuous`, `T05.continuous`, `T08`, `T25`, `D09`, all `C10` rows, `T15`, `T16.natural_course`, `T22`, `T33.density`, `T35.cross_fitted`, `T53.in_sample.binary`, `T54.in_sample`, `T55.stacked`, `T56`, the rows that already declare targets, and the other known-mechanism rows of `adaptive-iptw` and its repeats.
+`SDR` reads `plan.fold_plans[k]` in fold `k` and is right in its mean. Whether its weight or its stored `RegimenFit.policy` reads the top plan is to be checked. `RegimenFit.policy` is read by the support report, by the at-risk warning and by X355's rule.
+
+Which declarations reach it:
+
+- `FittedPolicy` at a categorical visit: yes.
+- A data-tuned cap (`DoseQuantile`, `SupportBoundary`) with `target="fold_average"`: read from the code, no. A tuned cap needs a dose, so its visit has targets, and those are stitched. A categorical visit in the same plan has a fixed policy, which is the same in every fold. The builder confirms it with a test of a plan that has a tuned dose at visit 1 and a fixed policy at a categorical visit 2.
+- A mixed visit (a level and a dose) with a `JointPolicy` from the step: right on `ratio="density"` (.4906 and .4878). On `ratio="classifier"` the fit ends in a bare `AssertionError`, in both estimators.
+
+## Fix
+
+Stitch, do not refuse: the fold plans are there, `SDR` already gives the right mean, and the target is documented (`longitudinal-tmle.md`, "Fitted policies").
+
+1. In `_stitched_plan`, build `policy` row by row from the plan of the fold that holds the row out. The probe does this in a trial, and `LTMLE` then gives .5127 and .4992.
+2. Do the same for `mtp_assignments`. The number of branches and their probabilities can differ between folds, so the simplest form pads each fold's branches with branches of probability 0, or adds each fold's branches with a per-row probability. If neither fits the readers, compute `_mtp_numerators` from each fold's plan and take the row's own, as `_continuous_node_ratios` does through `fold_plans`. The trial of step 1 leaves this out, so its weights are still fold 1's. A test on the mean alone does not see it.
+3. A fold's plan can have a visit resolved as a rule (`collapse=True`), and another fold's not. Then `policy` is `None` in one of them. Give the collapsed one its one-hot matrix before stitching. The same holds for `mtp_nodes`, `point_mass_nodes` and `values`: check each field of `Plan` and say in the function which ones are the same in all folds.
+4. The mixed visit with `ratio="classifier"`: find the assertion. Either pass the folds' own maps, or refuse before any learner with a record that names `ratio="density"`.
+
+## Acceptance
+
+1. `LTMLE` and `SDR` on the case above, for an alternating step and for the reversed one, against the fold average by hand (each fold's mean outcome under its own policy). The mutation that keeps fold 1's `policy` must fail.
+2. The numerator: with a wrong outcome model (a constant learner) and right treatment probabilities, the estimate still matches the fold average. The mutation that keeps fold 1's `mtp_assignments` must fail. A step whose folds return a different number of branches is one of the cases.
+3. One step that returns a policy that collapses to a rule in one fold only.
+4. A survival outcome (iterated mean), and a later visit after the fitted one, so that the weight of the fitted visit enters another visit.
+5. The tuned plan of "Which declarations reach it", unchanged to the last digit.
+6. **The test that needs X355**, in `tests/unit/test_unseen_history_share.py` once X355 is on main: two visits with `(A1, A2)` counts (0, 0): 200, (0, 1): 300, (1, 0): 150, (1, 1): 150, (1, 2): 200. The step returns "one level up, at most 2" for two of four folds and "as is" for the others. Nobody has level 2 after `A1 = 0`, so `RegimenFit.unseen_history.share` must equal the weighted share of the units at (0, 1) in the two folds that move up, about .15. Read with fold 1's policy it is 0 or .3. If this row merges first, X355 adds the test.
+7. No study reruns: the registered uses (`canonical_mtp_tuning_extensions`, `canonical_point_mtp_tuning`, `point_mtp_tuning_properties`) shift a dose. Confirm it.
+8. A release note that says which fits gave a wrong number.
+
+The change corrects an estimate, so it needs the reviews of a statistical row.
