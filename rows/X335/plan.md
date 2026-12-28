@@ -1,31 +1,32 @@
 # X335 plan: add the covariance between folds to the learned regimen's variance
 
-Rev 1, 2026-12-28
+Rev 2, 2026-12-28. Rev 2 answers the [plan review](plan-review.md); its table at the end says where. The main changes: the mechanism is refitted for each pair of folds, a pair without followers falls back, and the study has two more cells, larger sizes and no open outcome.
 
 Code is cited at cleverly-tmle `0c2e4d0b` (main). `X332:` marks a path on X332's branch `claude/project-thread-pzqu72` at `8fead5c7`, which this row needs on main first. `learned` is `src/cleverly/longitudinal/learned.py`, `sequential` is `src/cleverly/longitudinal/sequential.py`, `estimator` is `src/cleverly/longitudinal/estimator.py`.
 
 **In short.** `LTMLE(regimens=LearnedRegimen())` learns a sequence of treatment rules without each fold and scores it on that fold. Its standard error treats the folds as independent. They are not, because each fold's rows help choose the rules that the other folds score. Where effects are zero or small, the variance is about .6 of what it should be, and a `supported` 95% interval covers .86 to .88.
-[X332](../X332/plan.md) repaired the same defect for a point treatment: learn the rule once more without each pair of folds, see how much each fold's result moves, and add the product. That repair carries over to any number of nodes, and its identity is exact there too. It gives coverage of .947 with no effect at two nodes and .948 at three. The interval gets 30% to 32% longer where there is no effect, and 4% to 6% longer on the laws of the committed studies.
-A learner with one coefficient per arm still misses a little (.915 to .933). The label is section 2b: `experimental` at every fit, the coordinator's choice for now.
+[X332](../X332/plan.md) repaired the same defect for a point treatment: learn the rule once more without each pair of folds, see how much each fold's result moves, and add the product. That repair carries over to any number of nodes, and its identity is exact there too. It gives coverage of .949 with no effect at two nodes and .953 at three. The interval gets about 30% longer where there is no effect, and 4% to 6% longer on the laws of the committed studies.
+Two cases still miss a little: a learner with one coefficient per arm (.917 to .936), and an arm that few people take at both nodes (.935, from .863). The label is section 2b: `experimental` at every fit, the coordinator's choice for now.
 
 ## 0. What was checked, and sources
 
-Every number is from [evidence/](evidence): `regimen_copy.py` and `run_copy.py` (two nodes), `three_node.py`, `package_prototype.py` (the package's own regressions, any learner) and `enumerate_identity.py`. Table: [summary.csv](evidence/summary.csv). The copies are the committed studies' laws, learners and folds in numpy. With a tight solver they give the package's estimate to 1e-9 at two nodes and to 1e-5 at three, and its SE up to the factor n against n - 1. The added term agrees with the package prototype up to the solver's tolerance. Unless stated: n = 2,000, 10 folds, the study's declared learners (logistic regression in each arm stratum at the last node, a cubic at node 1), estimated and correct treatment and censoring models. "Needed" is the mean squared error over the mean reported variance, less 1. "Added" is the mean of C over the same, before the clip.
+Every number is from [evidence/](evidence): `regimen_copy.py` and `run_copy.py` (two nodes), `three_node.py`, `package_prototype.py` (the package's own regressions, any learner) and `enumerate_identity.py`. Table: [summary.csv](evidence/summary.csv). The copies are the committed studies' laws, learners and folds in numpy. With a tight solver they give the package's estimate to 1e-9 at two nodes and to 1e-5 at three, and its SE up to the factor n against n - 1. The added term, with the mechanism refitted, agrees with the package prototype to 7 digits on three samples (no effect, rare arm, the study's law). Unless stated: n = 2,000, 10 folds, the study's declared learners (logistic regression in each arm stratum at the last node, a cubic at node 1), estimated and correct treatment and censoring models. "Needed" is the mean squared error over the mean reported variance, less 1. "Added" is the mean of C over the same, before the clip. Both are for the shipped form, which refits the mechanism too (`exactg` in the table), except in finding 10.
 
 | # | finding | evidence |
 | --- | --- | --- |
 | 1 | **The defect is variance, not bias.** No effect: needed .64, bias .03 of an SD, coverage today .878 (7,680 draws). With the true variance it would cover .95 | cell `null_v10` |
 | 2 | **It appears with small effects, and with no effect at one node only.** Today: .879 (blips of .15 times a covariate), .875 (.05 everywhere), .890 (.2 everywhere), .913 (effect at node 1 only), .916 (effect at node 2 only) | `weak`, `const05`, `const2`, `only1`, `only2` |
-| 3 | **The added term matches what is missing.** Needed and added: .64 and .69 (no effect), .61 and .66 (.15), .64 and .68 (.05), .45 and .57 (.2), .31 and .34 (node 1 only), .29 and .33 (node 2 only) | the same |
-| 4 | **Coverage after**: .947, .947, .946, .953, .950, .950, in that order | the same |
-| 5 | It holds at 5 folds (.891 to .949), 20 folds (.858 to .947, 704 draws), 500 rows (.905 to .962) and 8,000 rows (.880 to .944) | `null_v5`, `null_v20`, `null_n500`, `null_n8000` |
-| 6 | **Three nodes**, n = 3,200: no effect .877 to .948, effects of .05 .862 to .943 | `null3`, `const05_3` |
-| 7 | **Where rules settle it costs little.** The two-node study's law: .942 to .951, 5.6% longer. The three-node study's law: .953 to .960, 3.5% longer. At 500 rows and 5 folds the two-node law gets 20% longer (.938 to .966) | `study`, `study3`, `study_n500` |
-| 8 | **It does not fully repair a rule with one or two coefficients.** Intercept-only learners at both nodes, so each rule treats everyone or no one: .888 to .915 with no effect, .901 to .921 at .05. At .1: .912 to .927, and .923 to .933 at 5 folds. One binary covariate at both nodes: .879 to .930 (no effect), .881 to .936 (.05), .882 to .930 (.1). An intercept at node 1 alone: .894 to .937 | `*_mean`, `*_binary`, `null_mean1` |
-| 9 | Learners that pick a model by BIC: with no effect .885 to .949 and at .2 .910 to .956; at 5 folds .914 to .965 and .918 to .960. Unlike a point rule, this learner is repaired | `*_bic` |
-| 10 | Boosted trees and forests, no effect, 1,000 rows, 5 folds: boosting .899 to .957 (207 draws), forest .83 to .93 (108 draws). Size only, a few hundred draws | `package_prototype.py` |
-| 11 | **Which pair fit to use does not matter.** The recursion refitted without both folds, the same with the mechanism refitted too, and the recursion on the fold's own training rows give coverage within .003 of each other in every cell | columns `exact`, `exactg`, `kept` |
-| 12 | The sum of squares T^2 in place of the products covers .97 to .998: too long, as in X332 | `exact_sq` |
+| 3 | **The added term matches what is missing.** Needed and added: .64 and .70 (no effect), .61 and .67 (.15), .64 and .69 (.05), .45 and .58 (.2), .31 and .35 (node 1 only), .29 and .34 (node 2 only) | the same |
+| 4 | **Coverage after**: .949, .947, .946, .953, .950, .950, in that order | the same |
+| 5 | It holds at 5 folds (.891 to .950), 20 folds (.858 to .947, 704 draws), 500 rows (.905 to .965) and 8,000 rows (.880 to .944) | `null_v5`, `null_v20`, `null_n500`, `null_n8000` |
+| 6 | **Three nodes**, n = 3,200: no effect .876 to .953, effects of .05 .873 to .951 | `null3`, `const05_3` |
+| 7 | **Where rules settle it costs little.** The two-node study's law: .942 to .951, 6% longer. The three-node study's law: .952 to .958, 4% longer. At 500 rows and 5 folds the two-node law gets 23% longer (.938 to .969) | `study`, `study3`, `study_n500` |
+| 8 | **It does not fully repair a rule with one or two coefficients.** Intercept-only learners at both nodes, so each rule treats everyone or no one: .888 to .917 with no effect, .901 to .923 at .05. At .1: .912 to .926, and .923 to .936 at 5 folds. One binary covariate at both nodes: .879 to .932 (no effect), .881 to .938 (.05), .882 to .931 (.1). An intercept at node 1 alone: .894 to .935 | `*_mean`, `*_binary`, `null_mean1` |
+| 9 | Learners that pick a model by BIC: with no effect .885 to .947 and at .2 .910 to .957; at 5 folds .914 to .965 and .918 to .960. Unlike a point rule, this learner is repaired | `*_bic` |
+| 10 | Boosted trees and forests, no effect, 1,000 rows, 5 folds: boosting .899 to .957 (207 draws), forest .83 to .93 (108 draws). Size only, a few hundred draws, with the fold's own mechanism | `package_prototype.py` |
+| 11 | **Refitting the mechanism for each pair helps where an arm is rare.** Coverage .932 without and .935 with it on the same 4,480 draws at 10 folds, .938 and .944 on 4,864 at 5 folds, where it adds .56 of the .62 needed and the fold's own mechanism adds .47. Under strong confounding .946 and .949. Elsewhere the forms differ by at most .005, and the refitted one never covers more than .003 less | `rare`, `rare_v5`, `confounded`; columns `exact`, `exactg`, `kept` |
+| 12 | **A rare arm at both nodes is the hardest input for the study's learners**: .863 to .935, SE ratio .96, needed .69 (error .04), added .66. The true variance would cover .940. With 8,000 rows .861 to .938. With a known mechanism .855 to .923 (needed .76, error .06; added .59) | `rare`, `rare_n8000`, `rare_known` |
+| 13 | The sum of squares T^2 in place of the products covers .97 to .998: too long, as in X332 | `exact_sq` |
 
 **Sources.** The target, the stacked weights and the interval's conditions are cited as `docs/technical-reference/longitudinal-tmle.md:2184-2215` cites them (van der Laan and Luedtke 2015, Theorem 6 and Corollary 3). No paper was read for this plan. The added term is the package's own step. Its proof is in section 2.
 
@@ -35,16 +36,17 @@ Every number is from [evidence/](evidence): `regimen_copy.py` and `run_copy.py` 
 
 **What ships**
 
-1. For every `LearnedRegimen` fit with at least 3 folds: the rules, and the outcome recursion under them, fitted once more without each pair of folds, and the added variance of section 2. It enters the SE, the interval, the p-value and everything derived from them.
+1. For every `LearnedRegimen` fit with at least 3 folds: the rules, the outcome recursion under them and the mechanism, fitted once more without each pair of folds, and the added variance of section 2. It enters the SE, the interval, the p-value and everything derived from them.
 2. `LearnedRegimen(fold_covariance=True)`, keyword-only, the default. `False` skips those fits, returns today's variance and reads `experimental`.
 3. The summary note of X332 with both parts of the SE.
 4. The label of section 2b.
 
-**Cost.** V(V - 1)/2 more Q-learnings and recursions. At K nodes one is 2^(K+1) - 2 rule regressions and K recursion regressions. With 10 folds that is 360 more beside today's 80 at two nodes, and 765 beside 170 at three. The study's fit takes .6 s today and about 1.7 s after (one core). The pairs use `n_jobs`. The treatment and censoring models are not refitted.
+**Cost.** V(V - 1)/2 more Q-learnings and recursions. At K nodes one is 2^(K+1) - 2 rule regressions and K recursion regressions. With 10 folds that is 360 more beside today's 80 at two nodes, and 765 beside 170 at three. The treatment and censoring models add up to 2K fits a pair: 180 at two nodes and 270 at three, each on every row still in the study. A node declared known adds none. The study's fit takes about .45 s today and 2.3 s after (one core, with .75 s of that for the mechanism). The pairs use `n_jobs`.
 
 | fit | after |
 | --- | --- |
-| two, three or more nodes; censored or uncensored; binary outcome, or continuous with `q_bounds=`; known or estimated mechanism; `node_bounds=`, `ratio_trim=`, a stopping rule, `step_bound=`, `iterate=` | corrected |
+| two, three or more nodes; censored or uncensored; binary outcome, or continuous with `q_bounds=`; known or estimated mechanism; `node_bounds=`, a stopping rule, `step_bound=`, `iterate=` | corrected |
+| `ratio_trim=` | no interval is reported today (`trimmed_ratio_plugin`), and none after. `plugin_std_error` holds the term. The trim's threshold is a quantile over all rows, so the identity is not exact there |
 | 2 folds | not possible: a fit without both folds has no rows. Today's interval, `experimental` |
 | a pair without which some regression cannot be fitted | today's interval for the whole result, `experimental`, with a warning that names the pair |
 | every other plan of `LTMLE`, and `DynamicRegimen` beside or without a learned one | unchanged bit for bit |
@@ -69,26 +71,26 @@ with H_t the follower indicator through node t over the cumulative mechanism. Th
 
 because E[F_v^u F_u] = E[F_v F_u^v] = E[F_v^u F_u^v] = 0, each by the same conditioning. It holds in any sample size, at any law and for any learner, with independent rows, folds drawn without reading the data, and learner randomness that does not depend on the data. Enumeration of a two-node law with 3 folds of one row (all 4,096 samples): E[F_u F_v] = .190265067412, and the refitted form equals it to 1e-15 (`enumerate_identity.py`).
 
-**The shipped term.** P is not known, so T is not centred, and the mechanism stays that of the fold:
+**The shipped term.** P is not known, so T is not centred. Everything else is the identity's:
 
-    T_vu = P_v[ D(d_v; Q_v, g_v) - D(d_uv; Q_uv, g_v) ],   C = sum_{u != v} w_v w_u T_vu T_uv,   variance = today's + max(0, C),
+    T_vu = P_v[ D(d_v; Q_v, g_v) - D(d_uv; Q_uv, g_uv) ],   C = sum_{u != v} w_v w_u T_vu T_uv,   variance = today's + max(0, C),
 
-with untargeted regressions in both parts. d_uv and Q_uv are fitted without u and v.
+with untargeted regressions in both parts. d_uv, Q_uv and g_uv are fitted without u and v.
 
 - **Why Q_uv, where X332 keeps Q_v.** X332 has one outcome model for every rule, and keeping it leaves known regimes beside the learned one a term of 0. Here each rule sequence has regressions of its own: Q_2 averages over the followers of d_uv, and Q_1 regresses Q_2 at d_uv. So D(d_uv; ...) needs a recursion under d_uv in any case. Fitted without both folds it is the exact form, and one recursion serves (u, v) and (v, u). Fitted on fold v's own rows it needs two and is not exact. No known regime can stand beside a learned regimen, so X332's reason does not arise. The two agree in every pilot (finding 11).
-- **Why the mechanism stays.** It does not depend on the rule. Replacing g_uv by g_v moves F_v^u by a mean-zero average of terms of size |g_v - g_uv|, so the effect on E[T_uv T_vu] is o(1/n) as soon as g converges, whatever the rules do. Refitting it changes nothing measurable (`exactg`). With a known mechanism nothing is set aside.
-- **Why not centred.** The part left in is m_vu = P[D(d_v; Q_v, g_v) - D(d_uv; Q_uv, g_v)], close to Psi(d_v) - Psi(d_uv). Given the rows outside u and v, m_vu reads only fold u and m_uv only fold v, and at equal fold sizes both have one law, so E[m_vu m_uv] is a mean of squares and not negative. The term is therefore a little too large at effects of the size of a fold's SE (finding 3: .57 added where .45 is needed at .2), which is the safe side. Centring with estimated effects runs low (X332, section 2).
+- **Why the mechanism is refitted, where X332 keeps g_v.** With g_uv the only step away from the identity is the centring. Keeping g_v moves F_v^u by a mean-zero average of terms of size |g_v - g_uv|. That is o(1/n) in E[T_uv T_vu] once g converges, but it is not small at 2,000 rows when an arm is rare: the kept form adds .61 against .66 at 10 folds and .47 against .56 at 5 (finding 11). The refit costs four regressions a pair at two nodes and never measurably lowers coverage, so it ships. With a known mechanism the two forms are the same.
+- **Why not centred.** The part left in is m_vu = P[D(d_v; Q_v, g_v) - D(d_uv; Q_uv, g_uv)], close to Psi(d_v) - Psi(d_uv). Given the rows outside u and v, m_vu reads only fold u and m_uv only fold v, and at equal fold sizes both have one law, so E[m_vu m_uv] is a mean of squares and not negative. The cross terms, such as E[m_vu (F_u - F_u^v)], have no known sign, because both factors read fold u. So theory does not say which way the uncentred term errs. In the pilots it is too large by up to .13 of the variance at effects of the size of a fold's SE (.58 added where .45 is needed at .2), and within the error of the draws at the rare arm with an estimated mechanism. Centring with estimated effects runs low (X332, section 2).
 - **Containment.** The variance is never below today's, and the reported interval is symmetric on the logit scale (on the identity scale for a continuous outcome), so it contains today's. Where today's interval covers in the limit, so does the new one.
 - **Where C goes to 0.** Under the study's margin condition at every node, the centred part of n T_vu T_uv goes to 0. The rest does if the value of the fold rules settles faster than n^-1/2. Otherwise the interval stays longer than it needs to be. So the text claims containment and no more.
-- **At a law where rules do not settle** the mean of C is right and C stays random. That is why coverage is .94 and not .95, and lower where a rule has one coefficient, because all rows of a fold then switch together.
+- **At a law where rules do not settle** the mean of C is right and C stays random. That is why coverage can stay a little under .95, and lower still where a rule has one coefficient, because all rows of a fold then switch together, or where an arm is rare, because a few heavy rows then carry the regressions.
 
-**What is not in the term.** The shared fluctuation, and the drift P D(d_v; Q_v, g_v) - Psi(d_v), which is 0 with a known mechanism (sequential double robustness) and otherwise the remainder that Theorem 6 sets aside. The mechanism's own first-order term (Corollary 3) is omitted today as well, which is conservative with a correct maximum-likelihood mechanism.
+**What is not in the term.** The threshold of `ratio_trim=`, which reads all rows. The shared fluctuation, and the drift P D(d_v; Q_v, g_v) - Psi(d_v), which is 0 with a known mechanism (sequential double robustness) and otherwise the remainder that Theorem 6 sets aside. The mechanism's own first-order term (Corollary 3) is omitted today as well, which is conservative with a correct maximum-likelihood mechanism.
 
 **Linear remainder.** The form does not arise. No regression is fitted on an estimated index.
 
 ## 2a. Early challenge
 
-**1. Can it work at all?** Yes. Coverage with no effect must rise by .072. An SE that knows the true mean squared error covers .950. The estimate covers .947.
+**1. Can it work at all?** Yes. Coverage with no effect must rise by .072. An SE that knows the true mean squared error covers .950. The estimate covers .949.
 
 **2. Which routes reach the code?**
 
@@ -97,13 +99,15 @@ with untargeted regressions in both parts. d_uv and Q_uv are fitted without u an
 | folds | 5 and 10 in the study, 20 in the pilot, 3 and unequal folds by unit test. 2 has no term |
 | nodes | 2 and 3 in the study, 4 by unit test against a longhand |
 | repeats, weights, clusters, replicate weights, bootstrap, refits, contrasts, bands | refused today for a learned regimen; one test that each still refuses |
-| the mechanism of a pair | **`Mechanism.cumulative` looks a plan up by its label (`sequential`, `_cumulative_with_unbounded`), and a pair's plan has the fit's label. It would return the probabilities of the wrong rules without an error** (C .00156 against .00123 on one sample). The term reads `treatment_observed` and `censoring_observed` at the observed arms, which a follower of the pair's rules took. Test with a mutation |
-| `ratio_trim=` | the trim is per plan too. The pair's ratios are capped at the fit's threshold, which is held as the mechanism is. Unit test |
+| the mechanism of a pair | **The probabilities are looked up by the plan's label (`Mechanism._cumulative_with_unbounded`), and a pair's plan has the fit's label. The fit's mechanism would return the probabilities of the wrong rules without an error** (C .00156 against .00123 on one sample). The pair's mechanism is fitted with the pair's plan (`fit_mechanism(fit_rows=)`), so its own entry under that label is the right one. Test with a mutation |
+| known treatment or retention probabilities, `hazard_pooling="pooled"` | `fit_mechanism` handles both under `fit_rows=`: a known node fits nothing. One test each |
+| `ratio_trim=` | no interval is reported. For `plugin_std_error` the pair's ratios are capped at the fit's threshold. Unit test |
 | `g_bounds` | the fit's cumulative bounds, applied to the pair's product |
 | `node_bounds=` | the same bounds go to the pair's Q-learning and recursion |
-| a boundary node supplement (`ParameterEstimate.node`) | the term is added to the variance that holds the supplement. Unit test |
+| a constant node | its status is withheld today (`_boundary_reach`, key `learned_rule`) and stays so, and its supplement never meets the term. Unit test |
 | continuous outcome | T is on the unit scale and is multiplied by the outcome's range once. Unit test |
-| a pair that cannot be fitted | an arm prefix without followers in the pair's complement, a stratum with one outcome class, or any `ValueError` of a subset, fit or prediction (`DataError` and `CapabilityError` are both one). The whole result then falls back. Any other exception propagates |
+| a pair that cannot be fitted | the whole result falls back. Three ways there: an arm prefix without followers in the pair's complement, found for every pair before any learner runs; a pair whose own learned rules have no follower at a node, found after its rules are learned, which raises `LongitudinalError`; and a `ValueError` of a subset, fit or prediction (`DataError` and `CapabilityError` are both one). `LongitudinalError` is not a `ValueError`, so X332's `pair_errors` alone would let it through and stop a fit that runs today. Any other exception propagates |
+| a stratum of a pair with one outcome class | not a failure: the package fits that constant (`constant_target`, `sequential:5255`), and the pair has its term. Unit test |
 | unconverged pair fits | the learner's own warnings, once per kind |
 | random learners | one fit per pair, so (u, v) and (v, u) read one rule. The learners keep the split's seed, as the fold fits do |
 | stored copies | the record is on the estimate. Pickle test. The pair rules are not stored: no replay or retarget of a learned regimen exists |
@@ -113,24 +117,29 @@ with untargeted regressions in both parts. d_uv and Q_uv are fitted without u an
 
 | input | needed, added | today | after |
 | --- | --- | --- | --- |
-| no effect, 20 folds | .78, .84 | .858 | .947 |
-| no effect, 500 rows, 5 folds | .41, .53 | .905 | .962 |
-| the study's law, 500 rows, 5 folds: strata of about 60 rows | .13, .38 | .938 | .966, SE ratio 1.13 |
-| **intercept-only learners, no effect; .05; .1; .2** | .55, .66 (no effect) | .888; .901; .912; .946 | **.915; .921; .927; .958** |
-| **BIC picks an intercept or the full model, no effect and .2** | .52, .56; .40, .48 | .885; .910 | **.949; .956** |
+| no effect, 20 folds | .78, .86 | .858 | .947 |
+| no effect, 500 rows, 5 folds | .41, .67 | .905 | .965, SE ratio 1.09 |
+| the study's law, 500 rows, 5 folds: strata of about 60 rows | .13, .48 | .938 | .969, SE ratio 1.15 |
+| **intercept-only learners, no effect; .05; .1; .2** | .55, .68 (no effect) | .888; .901; .912; .946 | **.917; .923; .926; .958** |
+| **BIC picks an intercept or the full model, no effect and .2** | .52, .57; .40, .49 | .885; .910 | **.947; .957** |
 | boosting; forest (1,000 rows, 5 folds) | .46, .40; .60, .56 | .899; .833 | .957; .926 (207 and 108 draws) |
-| three nodes, no effect: strata of about 300 rows | .63, .72 | .877 | .948 |
+| three nodes, no effect: strata of about 300 rows | .62, .73 | .876 | .953 |
+| three nodes, .05 everywhere | .62, .73 | .873 | .951 |
+| **a rare arm at both nodes, no effect**: logit P(A1 = 1) = .8 W1 - 2.5 W2, logit P(A2 = 1) = -2 + .3 L2 + .4 A1 | .69, .66 | .863 | **.935**, SE ratio .96 |
+| the same, 5 folds; 8,000 rows; known mechanism | .62, .56; .66, .61; .76, .59 | .878; .861; .855 | .944; .938; **.923** |
+| strong confounding, no effect, weights at the bound | .41, .36 | .889 | .949 |
+| from the plan review, with the fold's own mechanism: a rare outcome; A1 moves L2; opposite effects; 3 folds | .63, .62; .51, .60; .54, .62; .38, .39 | .873; .894; .885; .906 | .942; .949; .943; .960 |
 
 **4. What ends the row?**
 
-- If a coverage gate of U1 to U7 (section 5) fails, the term does not ship. The fallback is today's interval, `experimental` at every fit, whatever 2b says.
+- If a coverage gate of U1 to U7 or U9 (section 5) fails, the term does not ship. The fallback is today's interval, `experimental` at every fit, whatever 2b says.
 - If X332's study fails its own gates at unsettled laws and its term does not ship, this row stops and plans again: the two share the term. If X332 fails only in a composition (weights, clusters, `contrast()`, a rule learner), nothing here changes, because none of these reaches a learned regimen. If X332 changes the formula (another clip, or squares), section 2 and the pilots are redone with it before any code.
 
 ## 2b. The label
 
 X332's owner decision of 2026-12-25 is `experimental` at every fit of a point learned rule. Its reason has two parts: some common learners still miss at small effects, and the user cannot see that effects are small. The nuisance standard forbids a label that reads the learner, and a label that reads the sample would pick the fits that miss.
 
-**The second part holds here unchanged. The first holds in a weaker form.** The common learner that fails for a point rule, a main-terms model, does not fail here: the regressions are fitted in each arm stratum, so every model has treatment-by-covariate terms. What still misses is a learner with one coefficient per arm (.915 to .933) and one with two coefficients per arm (.93). Both are rare choices for an individual rule, but the fit cannot tell the user which side they are on.
+**The second part holds here unchanged. The first holds in a weaker form.** The common learner that fails for a point rule, a main-terms model, does not fail here: the regressions are fitted in each arm stratum, so every model has treatment-by-covariate terms. What still misses is a learner with one coefficient per arm (.917 to .936), one with two (.93), and a rare arm at both nodes (.935, and .923 with a known mechanism). The first two are rare choices for an individual rule, but the fit cannot tell the user which side they are on.
 
 | option | what changes |
 | --- | --- |
@@ -143,15 +152,15 @@ These read `experimental` in any case, with the qualifier `no_fold_covariance`: 
 
 ## 3. Code
 
-1. **`pair_fold_transfer`** (new, in `learned`). Input: the panel, the learned plan, the mechanism, `LearnedRules`, the untargeted stitched steps, the learners, scaler, bounds, node bounds, trim and `n_jobs`. For each u < v, one job: `_learn_in_fold` (`learned`, from line 722) with `train` = rows outside u and v and `fold=None`; `plan.with_assignment(codes)`; `untargeted_recursion(..., fit_rows=train)` (`sequential:5868`); the curve of section 2 at the rows of u and v. It returns those rows' curves, so memory holds one n-vector per worker and an (n, V) array of moves. Phase name `fold_pairs`, and `not_kept("learned rule's inner cross-fit")`, as the fold fits use.
+1. **`pair_fold_transfer`** (new, in `learned`). Input: the panel, the learned plan, the mechanism, `LearnedRules`, the untargeted stitched steps, the learners (the mechanism's included), scaler, bounds, node bounds, trim and `n_jobs`. For each u < v, one job: `_learn_in_fold` (`learned`, from line 722) with `train` = rows outside u and v and `fold=None`; `plan.with_assignment(codes)`; `fit_mechanism(data, [pair plan], folds=Folds.single(n), fit_rows=train)` with the fit's learners, `hazard_pooling` and known factors; `untargeted_recursion(..., fit_rows=train)` (`sequential:5868`); the curve of section 2 at the rows of u and v. It returns those rows' curves, so memory holds one n-vector per worker and an (n, V) array of moves. Phase name `fold_pairs`, and `not_kept("learned rule's inner cross-fit")`, as the fold fits use.
    The curve is one function that also computes the fold's own part from the untargeted `steps[].initial`. A test pins it to the package: with the targeted predictions it equals `influence_curve_scaled + psi_scaled`.
-2. **The mechanism at the observed arms**: a method on `Mechanism` that forms the cumulative product from `treatment_observed` and `censoring_observed`, bounded as `_cumulative_with_unbounded` does and capped under a trim. Its docstring says why the label lookup must not be used. On the fit's own followers it equals `cumulative`.
+2. **The pair's cumulative probabilities** come from the pair's own `Mechanism`, whose entry under the label is the pair's plan. The function takes a plan and a mechanism as one object, so that a pair's plan cannot be read against the fit's mechanism. `Mechanism.cumulative` caches by plan: the job calls the uncached form, so that 45 pairs do not stay in memory.
 3. **`fold_transfer`** (`X332:src/cleverly/inference/fold_covariance.py`) splits in two: the part that turns arm blocks and codes into moves, and `transfer_from_moves(moves, weights, assignment, rows=None)`, which the regimen calls. No second record class.
 4. **`RegimenFit.folds: FoldTransfer | None`** (`sequential:1186`), on the unit scale, set by `fit_learned_regimen` (`learned:962`). The level's `make_estimate` call (`estimator:6176`) passes `folds=fit.folds.scaled(scaler.range)`; `X332:influence.py` (`make_estimate(folds=)`) does the rest. The contrast call beside it needs nothing, because a learned regimen has no contrast.
-5. **Declaration.** `LearnedRegimen.fold_covariance`, validated as X332 validates its own, in the plan's fingerprint and the config's repr.
-6. **Failures.** X332's `PairFitError` and `pair_errors` move to a module both paths import. The warning names the folds and the message.
-7. **Label.** `_declines_fold_covariance` and `resolved_fold_covariance` (`X332:_support.py:5869-5910`) read the point estimator. The longitudinal classification (`estimator:8497`) gets the same qualifier from the declaration, and again after the fit when a pair failed. Under (a), `LEARNED_RULE_REASON` is the reason of family `learned` as well.
-8. **Counts and memory.** `learned_nodes` in `_memory_guard.py:2499` gets the (n, V) moves and one recursion per worker. `planned_fits` refuses a learned regimen today and still does. The run-time page gives the count.
+5. **Declaration.** `LearnedRegimen.fold_covariance`, validated as X332 validates its own, in the config and its repr. `_plan_fingerprint` (`estimator:1760`) digests the assigned arms only, so the option is recorded with the plan's declaration in the result's config and provenance, and a test checks that `True` and `False` differ there.
+6. **Failures.** X332's `PairFitError` and `pair_errors` move to a module both paths import. Before any learner, the follower check of `branch_plans` runs on every pair's complement and raises `PairFitError`. The longitudinal pair loop also turns `LongitudinalError` into `PairFitError`. The warning names the folds and the message.
+7. **Label.** `_declines_fold_covariance` and `resolved_fold_covariance` (`X332:_support.py:5869-5910`) read the point estimator. The longitudinal classification (`estimator:8497`) gets the same qualifier from the declaration, and again after the fit when a pair failed. Under (a), `LEARNED_RULE_REASON` is the reason of family `learned` as well. The registry commit also moves what pins the two rows: `_support_rows.py:614`, `tests/end_of_study_targets.py:190` and `:616`, `tests/unit/test_measured_target_inventory.py:1009`, `tests/unit/test_measured_targets.py:183` and `:1065`, `tests/unit/test_support_rows.py:196`, `tests/studies/support_cases.py:2995-3018`, `test_longitudinal_learned_regimen.py:732`, `test_longitudinal_learned_regimen_k.py:1035`, and the design tests of the three studies.
+8. **Counts and memory.** `learned_nodes` enters `_memory_guard.py` at `:411` and `:2916`; both get the (n, V) moves and one recursion and one mechanism per worker. `planned_fits` refuses a learned regimen today and still does. The run-time page gives the count.
 9. **Readers.** `result.refit()`-style readings refuse. `estimator:11348` reads the curve's SE for a frequency refit that a learned regimen refuses; it takes `curve_std_error` so that no path mixes the two. `_summary.py` prints X332's `fold_covariance` note for longitudinal fits. `learned_regimen.describe()` does not change.
 
 ## 4. Tests
@@ -160,17 +169,18 @@ These read `experimental` in any case, with the qualifier `no_fold_covariance`: 
 | --- | --- | --- |
 | the identity | the enumeration of `enumerate_identity.py` with the package's curve function: 1e-12 | leave out one fold in place of two; take the regressions of node 2 from the fold's fit |
 | the term | the shipped C against a scikit-learn-only longhand (`tests/studies/_learned_regimen_k.py` learns the rules) at 2, 3 and 4 nodes, censored, with unequal folds, 3 folds | T * T; V^-2 at unequal folds; no clip |
-| the mechanism of a pair | C on a law whose pair rules differ from the fold rules, against the longhand | `mechanism.cumulative(data, pair_plan)`, the label lookup |
+| the mechanism of a pair | C on the rare-arm law, where the pair rules and the pair mechanisms both differ from the fold's, against the longhand; a known node fits nothing | the fit's mechanism at the pair's plan (the label lookup); the fold's mechanism at the observed arms |
 | the pair's rules and regressions | equal to a direct fit on the complement; a changed outcome in fold u or v moves neither | train on the rows outside v only |
 | nodes | an effect at node 1 only, and at node 2 only: each node's part of T by hand | drop one node's residual from the curve |
 | zero where it should be | known rules in place of learned ones (the stub of `test_longitudinal_learned_regimen.py`) and constant regressions: C = 0 | T without its second part |
 | scale | a continuous outcome with range 10: C times 100 | leave T on the unit scale |
-| options | `node_bounds=`, `ratio_trim=`, a known mechanism, an uncensored panel, a boundary supplement: C against the longhand, or variance = part + C | ignore the bound or the cap |
+| options | `node_bounds=`, a known mechanism, pooled retention, an uncensored panel, and `ratio_trim=` for `plugin_std_error`: C against the longhand. A constant node: status withheld as before | ignore the bound or the cap |
 | contains today's | `fold_covariance=False` gives today's numbers bit for bit; the default's interval contains it | subtract C |
-| fallback | a panel where one pair's complement lacks a prefix, and one whose stratum has one class: estimate unchanged, today's SE, warning, qualifier. A `RuntimeError` in a learner propagates | let the error through; drop only that pair |
+| fallback | (a) a panel whose stratum (1, 1) is empty in one pair's complement, with no learner called for any pair; (b) a pair whose own rules have no follower at node 2, forced by a stub learner: estimate unchanged, today's SE, warning, qualifier. A `RuntimeError` in a learner propagates | catch `ValueError` only; drop only that pair |
+| one outcome class | a pair stratum that holds only 1: no fallback, C against the longhand | treat it as a failure |
 | workers, seeds | equal with 1 and 2 workers; one fit per pair with a random learner | a new seed for (v, u) |
 | nothing else moves | static, dynamic and stochastic `LTMLE` fits, and the learned fit's estimate, curve and scores | |
-| readers | `score_check` gives the same verdict and numbers with and without the term; the summary note; pickle; `estimate_covariance` | read the full SE |
+| readers | `score_check` gives the same verdict and numbers with and without the term; the summary note; pickle; `estimate_covariance`, `covariance()`, `wald_test()`; `result.contrast(logit, ...)` scales C by the squared slope, and `1 - value` leaves it | read the full SE; scale C by the slope |
 | labels | each row of 1 and 2b | |
 
 Tests that pin a learned regimen's SE or interval take the new value and pin the curve's part to the old one. No threshold is loosened.
@@ -181,7 +191,7 @@ Truth: the value of the fit's own fold rules, by the quadratures of `_learned_re
 
 | cell | law, n, folds | gate |
 | --- | --- | --- |
-| P1 | the two-node study's law, 2,000, 10 | coverage (99% Clopper-Pearson) inside .92 to .98, SE ratio inside .93 to 1.07 |
+| P1 | the two-node study's law, 2,000, 10 | coverage (99% Clopper-Pearson) inside .92 to .98, SE ratio inside .93 to 1.07, or the conservative reading below |
 | P2 | the three-node study's law, 3,200, 10 | the same |
 | U1 | two nodes, no effect, 2,000, 10 | lower end of coverage at or above .92, SE ratio |
 | U2 | blips .15 L2 and .15 W1 | the same |
@@ -189,29 +199,35 @@ Truth: the value of the fit's own fold rules, by the quadratures of `_learned_re
 | U4, U5 | the study's effect at node 1 only; at node 2 only | the same |
 | U6 | three nodes, no effect, 3,200, 10 | the same |
 | U7 | no effect, 5 folds | the same |
-| U8 | no effect, 500 rows, 5 folds | lower end at or above .92. The SE ratio is reported: the pilot reads 1.06 |
-| O1, O2, O3 | no effect: a continuous outcome with `q_bounds=`; a known mechanism; no censoring | lower end at or above .92, SE ratio |
+| U8 | no effect, 500 rows, 5 folds | lower end at or above .92. The SE ratio is reported and gates nothing at any value: the pilot reads 1.09 |
+| U9 | three nodes, constant .05, 3,200, 10 | as U1 |
+| R1 | the rare arm of 2a.3, 2,000, 10 | as U1 |
+| O1, O2, O3 | no effect: a continuous outcome with `q_bounds=(0, 10)`; a known mechanism; no censoring | lower end at or above .92, SE ratio |
 | S1, S2, S3 | intercept-only learners, constant .05 at 10 and 5 folds; one binary covariate, no effect at 10 | reported |
 | S4, S5 | BIC between the intercept and the full model, no effect and constant .2 | reported |
 | S6 | boosting, no effect, 1,000 rows, 5 folds | reported |
-| N1 | U1's draws without the term | control: upper end below .92 |
-| N2 | U1's draws with T * T | control: SE ratio above 1.07 |
+| N1 | U1's cell, own seeds, `fold_covariance=False` | control: upper end below .92 |
+| N2 | U1's cell, own seeds, T * T in place of T_vu T_uv | control: SE ratio above 1.07 |
 
 - **Primary:** its own seeds, U1's cell, 2,000 draws: coverage floor .90, bias inside .25 SD, SE sanity band.
-- **Replications, provisional:** 8,000 in every gated cell, 16,000 in P2. S1 to S5: 4,000. S6: 1,000.
-- **Chance to pass.** The weakest reading in the pilots is .946 at two nodes (constant .05, 7,744 draws, error .0026) and .943 at three (constant .05, 1,904 draws, error .005). At 8,000 draws both pass the .92 floor with a chance above .99, that error averaged in. Before the declaration a sizing pilot of the shipped code (4,000 draws a gated cell) averages its own error in and sizes every cell, so that the misses of all gated readings sum to at most .10. A cell whose pilot reads below .927 is diagnosed first; its floor stays. The likeliest to need more draws is P2's SE ratio, 1.042 in 4,800 draws (error .010) against a ceiling of 1.07. The cause is the clip: C averages .026 of the variance there and max(0, C) .075. If 16,000 draws do not give P2 its share, the declaration uses the conservative reading of [studies](../../guide/studies.md) for its ceiling, with this diagnosis. The coverage ceiling of .98 stays.
+- **O1's law:** U1's, with Y = 10 B, B from Beta(4q, 4(1 - q)) and q the law's mean of the binary Y. So the value of a rule is 10 times the binary law's, from the same quadrature. Node 2: least squares on a quadratic polynomial of (W1, W2, L2) in each stratum, clipped to the bounds by the package. It is close to q and not equal to it; the mechanism models are correct. O1 has no pilot of its own.
+- **Replications, provisional:** 8,000 in U1, U2, U3, U8 and O1 to O3; 16,000 in P1, P2, U4 to U7 and U9; 32,000 in R1. S1 to S5: 4,000. S6: 1,000. N1 and N2: 2,000.
+- **Sizing pilot** of the shipped code before the declaration, on its own seeds: half the study's draws in every gated cell. It averages its own error in and sizes every cell again. A cell that cannot reach its share gets more pilot fits. A cell whose pilot reads below .927 is diagnosed first; its floor stays.
+- **Chance to pass** (`chances.py`: the pilots' readings, the error of the sizing draws averaged in, coverage and SE ratio of all fifteen gated cells): the misses sum to .057. The least likely to pass are U9 .985, U6 .988, U2 .993, U1 .996. The limit is .10.
+- **The conservative reading** of [studies](../../guide/studies.md) is declared for P1 and P2 alike, the two calibration cells. The diagnosis, from the pilots: at settled laws C averages .036 of the variance in P2 and max(0, C) .081, so the clip makes the SE a little too long, and no defect is found. A cell reads conservative when the 99% interval of its SE ratio lies wholly above 1 with its lower end at or below 1.07, and its coverage floor is met. It is then published as "conservative, by up to about 10%", with a shortfall row and an owner, and is no green calibration row. The chances of each reading: P1 calibrated .998, conservative only .002; P2 .962 and .038. A true ratio of 1.10 reads conservative with chance .010 at 16,000 draws. The coverage ceiling of .98 stays.
 - **Red-cell reading, declared before the run.** A leg is red when its interval does not meet the gate.
 
   | red cell | what happens |
   | --- | --- |
-  | U1 to U7 or the primary, coverage | the term does not ship; the fallback of 2a.4 |
-  | P1 or P2, coverage; any gated SE ratio wholly outside its band; the primary's bias leg | the row waits for a diagnosis |
-  | a gated SE-ratio interval that straddles an edge | inconclusive, and the term waits. No draws are added to a finished run |
-  | U8, coverage | the term ships; the docs say that it fails at 500 rows |
+  | U1 to U7, U9 or the primary, coverage | the term does not ship; the fallback of 2a.4 |
+  | P1 or P2, coverage; any gated SE ratio wholly outside its band (P1 and P2: and not conservative); the primary's bias leg or SE band | the row waits for a diagnosis. A defect is fixed and the cell runs again under a fresh declaration. With no defect found, the fallback of 2a.4 |
+  | a gated SE-ratio interval that straddles an edge | no draws are added. A diagnosis, then one fresh declaration of that cell alone, on new seeds, sized from both runs. If it straddles again at the lower edge: the fallback of 2a.4. At the upper edge, with the coverage floor met: the term ships, and the docs give the ratio as longer than needed, with an owner |
+  | U8, coverage | the term ships; the docs say that it fails at 500 rows. Its SE ratio gates nothing |
+  | R1, coverage or SE ratio | the term ships, because without it the same cell covers .86; the docs name a rare arm with the number, with an owner. A straddle reads the same way, with no second run |
   | O1, O2, O3, coverage | the term ships; the docs name that option with its number until it is diagnosed, with an owner |
   | N1, N2 | the study cannot see the term: void, redesign |
 
-- **Budget:** about 1.7 s a fit at two nodes and 10 folds, about 5 s at three, .5 s at 5 folds, plus the harness. About 90 CPU-hours for the study and 32 for the sizing pilot. Python only, on cloud runners (`guide/studies.md`, placement).
+- **Budget:** about 2.6 s a fit at two nodes and 10 folds, 6.5 s at three, .8 s at 5 folds, harness included. About 184 CPU-hours for the gated cells, 25 for the rest, and 92 for the sizing pilot. Python only, on cloud runners (`guide/studies.md`, placement).
 - **Comparator:** none computes this variance. That blocks nothing.
 
 **Studies that stand.** `learned-regimen-ltmle`, `learned-regimen-ltmle-three-node` and its adaptive companion. Their SEs grow by about 4% to 6%. Read with an SE that much longer, the calibration positives go from .979, 1.000 and .966 to about 1.03, 1.04 and 1.00, inside the band, and the shrunken-SE controls from .78, .80 and .77 to about .83, still outside it. The implementation refits a sample of their committed draws, as `X332:tests/diagnostics/x332_fold_covariance` does, and gives each a row in `tests/canonical/recorded-before.md`. A forecast that turns a gated verdict is raised with the owner before the PR.
@@ -228,7 +244,10 @@ No new estimator, engine, target, estimand or result class. One option on `Learn
 | `score_equations` | unchanged: reads the curve's SE |
 | `refute`, the truncation curve, `refit()`, `benchmark` | refused today (F27, X11 (b2)) and still |
 | `CoverageStudy` | supported: reads `ci`; a fit takes about 3 times as long |
-| bands, contrasts | none exist for a learned regimen |
+| `result.contrast(logit, ...)` and `1 - value` | supported: the variance and its added part pass through the slope (X332 combines the records in `smooth_contrast`); one test |
+| `diagnostics.learners()` | its header prints the reported SE (`_learner_assessment.py:3272`), so the longer one |
+| `wald_test()`, `covariance()` | supported: they read the reported variance; one test |
+| bands, reported contrasts between regimens | none exist for a learned regimen |
 
 ## 7. Docs
 
@@ -237,7 +256,8 @@ No new estimator, engine, target, estimand or result class. One option on `Learn
 - User guide `longitudinal-plans.md`: the paragraph that says no study measures an indifferent rule gets the numbers, how to skip the fits, and the label. `longitudinal.md`, `capabilities.md`, `run-time-and-memory.md`, `reading-output.md`.
 - `scope-and-refusals.md`, `evidence.md`, `index.md`, the grid, the three method-evidence pages (their recorded-before notes and limits), and the new page.
 - `two-decision-rules.ipynb` runs again: its interval, its `supported` sentences (cells 0, 20 to 22, 29, 30) and its account of the study change.
-- Roadmap: F27's text names the new measurement. X335 has no roadmap section to delete.
+- Roadmap: F27's text names the new measurement, and X11 part (b) (`docs/roadmap.md:941-957`) no longer says that both fits read `supported`. X335 has no roadmap section to delete.
+- `nuisance-learners.md:399-401`: the pair fits join the fits that are not kept. `docs/development/example-notebooks.md`: the notebook's description.
 - `docs/api` follows from the docstrings of `LearnedRegimen` and `RegimenFit`.
 
 ## 8. Order and dependencies
@@ -251,6 +271,6 @@ No new estimator, engine, target, estimand or result class. One option on `Learn
 
 | question | recommended answer |
 | --- | --- |
-| 1. Refit the pairs by default at 5.5 times the outcome regressions? | Yes, as in X332. Without it the interval covers .86 to .88 with no effect. `False` is there for a costly learner |
+| 1. Refit the pairs by default at 5.5 times the outcome regressions and 180 mechanism fits? | Yes, as in X332. Without it the interval covers .86 to .88 with no effect. `False` is there for a costly learner |
 | 2. The label | (a), the coordinator's choice, open to the owner until the merge (section 2b) |
 | 3. One study or an extension of X332's? | One of its own: another engine, other laws and another harness. X332's is running and its declaration is closed |
