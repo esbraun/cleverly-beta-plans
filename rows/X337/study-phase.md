@@ -80,7 +80,7 @@ All 4 shards are read (236 studies), all with the tool at `df7b4bcf` or later, w
   X337 cannot be the cause, since the old tree has none of it.
 - **Open, not X337:** in `blip-projection-ladder` the learned estimates of all 17 samples differ from the record by up to .35 SE, with no bias to one side. Its row in
   `recorded-before.md` says that no point estimate moves. Both trees of the screen agree with each other, within 2e-5.
-- **Shard 4** (78 studies): 33 studies move, and 15 of them have cells for the probe, 264 cells: shards 4 and 5 of [the probe brief](brief-probe.md). The largest shift is 1.92 SE, in
+- **Shard 4** (78 studies): 33 studies move, and 15 of them have cells for the probe, 264 cells: shards 4 to 7 of [the probe brief](brief-probe.md). The largest shift is 1.92 SE, in
   `longitudinal-mtp`. The coverage of one interval changes. `long-horizon-ltmle` reads "defect": five draws have no standard error in both trees alike, as its row in `recorded-before.md` says.
 - `deep-ltmle-stack` was taken out of the screen, since the tool does not capture its property loop. Read by hand: five primary and five property samples at both versions. The primary estimates are
   equal to the last digit. Two secondary arms (`JS0`, `XS2`) move, by at most .00012 SE.
