@@ -1,6 +1,6 @@
 # X375 A fold-average target stops with ZeroDivisionError when a fold has no weight
 
-Opened on 2026-12-28 from the [check](../X355/independent-review-repeat-check.md) of X355's independent repeat, finding 1.2. This page is the short plan.
+Opened on 2026-12-28 from the [check](https://github.com/esbraun/cleverly-beta-plans/blob/a5053a9bb8f22cd39f1a378d07d744b75e363d2b/rows/X355/independent-review-repeat-check.md) of X355's independent repeat, finding 1.2. This page is the short plan.
 
 ## Finding
 
@@ -18,7 +18,7 @@ Rank S4: no wrong number comes out, and the data are rare.
 
 ## Reproduction
 
-[zero_fold.py](../X355/evidence-review/repeat/zero_fold.py) and [zero_point.py](../X355/evidence-review/repeat/zero_point.py), under a minute.
+[zero_fold.py](probes/zero_fold.py) and [zero_point.py](probes/zero_point.py), under a minute.
 
 ## Fix
 
@@ -33,4 +33,4 @@ Raise a `DataError` that names the folds and the remedy, before any learner. To 
 - `LTMLE`, `SDR` and the point fit raise the `DataError` before a learner is fitted, for a `FittedPolicy` and for a tuned cap. The tests fail without the check.
 - The population target with such a fold fits as before.
 - No other estimate changes.
-- [test_population_target.py](../X355/evidence-review/repeat/test_population_target.py) joins `tests/unit/test_unseen_history_share.py`, unless X355 has added it.
+- [test_population_target.py](probes/test_population_target.py) joins `tests/unit/test_unseen_history_share.py`, which X355 did not add.
