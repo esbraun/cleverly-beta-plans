@@ -1,7 +1,7 @@
 """Finding 2: do the committed loss rows reconcile with the moments, and what do the reviewer's two mutations change?"""
 import sys,json; sys.path.insert(0,'.')
 import numpy as np,pandas as pd
-D='tests/canonical/few_cluster_longitudinal_msm/'; B='/tmp/base/'
+D='tests/canonical/few_cluster_longitudinal_msm/'; B='BASE/'
 L=pd.read_parquet(D+'property-lost.parquet'); O=pd.read_parquet(B+'property-lost.parquet'); print(L.columns.tolist(),len(L),len(O)); print(L.head(3).to_string())
 R=set(json.load(open(D+'property-run.json'))['rerun']['configurations'])
 cf=lambda f:f.fit+'-'+f.design+'__'+f.sizes+'__j'+f.clusters.astype(str)

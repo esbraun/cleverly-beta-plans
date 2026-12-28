@@ -3,7 +3,7 @@ control clause (C2, SE ratio with lost fits imputed) turns it red; and how far i
 import sys,json,numpy as np,pandas as pd
 sys.path.insert(0,'.')
 from tests.studies import few_cluster_sequential as seq
-D='tests/canonical/few_cluster_longitudinal_msm/'; B='/tmp/base/'
+D='tests/canonical/few_cluster_longitudinal_msm/'; B='BASE/'
 R=set(json.load(open(D+'property-run.json'))['rerun']['configurations'])
 def conf(c): 
     x=c.str.extract(r"^([^-]+-[^-]+)-.*?(__[^_]+(?:_step)?__j[0-9]+)$"); return x[0]+x[1]
@@ -30,7 +30,7 @@ def c2(r,mult=None):
     return seq.imputed_bounds(r,int(r['decision_look']),int(r['decision_lost']),z,('C2',))['C2']
 if __name__=='__main__':
     new=load(D+'property-moments.parquet',D+'properties.csv'); old=load(B+'property-moments.parquet',B+'properties.csv')
-    new.to_pickle('/tmp/ck/new.pkl'); old.to_pickle('/tmp/ck/old.pkl')
+    new.to_pickle('WORK/new.pkl'); old.to_pickle('WORK/old.pkl')
     chk=new.sample(400,random_state=1); d=[abs(c2(r)-r.se_ratio_bound) for _,r in chk.iterrows()]; print('replay of C2 bound, max gap',np.nanmax(d))
     F=floors(); new['floor']=new.key.map(F); print('floors missing',new.floor.isna().sum())
     a=new[(~new.conf.isin(R))&(new.j>=new.floor)&(new.gated_decision=='pass')]; print('retained cells at/above floor',len(a),'with a lost fit',(a.decision_lost>0).sum())
@@ -43,7 +43,7 @@ if __name__=='__main__':
             if c2(r,mid)<=1.2: lo=mid
             else: hi=mid
         return hi
-    b['need']=[need(r) for _,r in b.iterrows()]; b.to_pickle('/tmp/ck/need.pkl')
+    b['need']=[need(r) for _,r in b.iterrows()]; b.to_pickle('WORK/need.pkl')
     print(b.need.describe(percentiles=[.001,.01,.05,.25,.5]).round(1).to_string())
     for t in (5,10,20,30,50,100): print('needs <',t,':',(b.need<t).sum(),'cells',b[b.need<t].conf.nunique(),'configs',b[b.need<t].key.nunique(),'keys; at the measured floor',((b.need<t)&(b.j==b.floor)).sum())
     print(b.sort_values('need')[['decision_lost','decision_look','rel','se_ratio_bound','floor','need']].head(25).round(3).to_string())

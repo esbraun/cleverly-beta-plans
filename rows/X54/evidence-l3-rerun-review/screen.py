@@ -1,9 +1,9 @@
 """Out-of-sample error of the probe: counts of the 65 rerun keys that the probe cleared, read in full by the rerun."""
 import pandas as pd,numpy as np,json
-D='/home/user/wt/tests/canonical/few_cluster_longitudinal_msm/'
-r=pd.read_csv('/home/user/cleverly-beta-plans/rows/X54/diag/l3-rerun/raises.csv'); r['key']=r.family+'_'+r.kind.str[4:]+'-'+r.design
+D='tests/canonical/few_cluster_longitudinal_msm/'
+r=pd.read_csv('PLANS/rows/X54/diag/l3-rerun/raises.csv'); r['key']=r.family+'_'+r.kind.str[4:]+'-'+r.design
 R=set(json.load(open(D+'property-run.json'))['rerun']['configurations'])
-n=pd.read_pickle('/tmp/ck/new.pkl'); pp=pd.read_csv(D+'properties.csv',usecols=['cell','role','gated_decision']); pp=pp[pp.role=='positive']; pp.index=pp.cell.str.replace('__t_reference',''); n['cov_red']=pp.gated_decision.reindex(n.index)=='fail'; n['any']=n.cov_red|(n.gated_decision=='fail'); q=n[n.conf.isin(R)].copy(); q['entry']=q.key.map(r.set_index('key').entry); print('no entry',q.entry.isna().sum())
+n=pd.read_pickle('WORK/new.pkl'); pp=pd.read_csv(D+'properties.csv',usecols=['cell','role','gated_decision']); pp=pp[pp.role=='positive']; pp.index=pp.cell.str.replace('__t_reference',''); n['cov_red']=pp.gated_decision.reindex(n.index)=='fail'; n['any']=n.cov_red|(n.gated_decision=='fail'); q=n[n.conf.isin(R)].copy(); q['entry']=q.key.map(r.set_index('key').entry); print('no entry',q.entry.isna().sum())
 q['cleared']=q.j>=q.entry
 g=q.groupby(['cleared','key','j']).agg(cells=('rel','size'),red=('any','sum'),cov=('cov_red','sum')).reset_index()
 print(g.groupby('cleared').agg(counts=('j','size'),redcounts=('red',lambda s:(s>0).sum()),cells=('cells','sum'),red=('red','sum'),cov=('cov','sum')).to_string()); print(g[g.cleared&(g.red>0)].to_string())
