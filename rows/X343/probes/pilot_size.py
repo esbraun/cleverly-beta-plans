@@ -40,14 +40,12 @@ def rule_cell(cell, rows):
             out.append((cell.name, target, gate, int(hits), int(fits), size, passes(hits, fits, size, band)))
 
         if cell.silent_limit is not None:
-            total = 0
             for case, size, band in (
                 (study.SILENT, cell.silent_sample, (cell.silent_limit, 1.0)),
                 (study.VARIES, cell.varies_sample, (0.0, study.VARIES_LIMIT)),
                 (study.EITHER, 0, None),
             ):
                 found = study.decisions(kept, case)
-                total += len(found)
                 if size:
                     add(case, found.sum(), len(found), size, band)
                     # Whether the run fills the sample: the pilot's count for each replicate, normal.
@@ -56,8 +54,9 @@ def rule_cell(cell, rows):
                     chance = stats.norm.sf((size - r * mean) / max(sd * np.sqrt(r + r * r / n), 1e-9))
                     out.append((cell.name, target, f"fill {case}", int(per.sum()), n, size, float(chance)))
             if cell.bystander is not None:
-                size = round(total * cell.replicates / n)
-                add("bystander", kept["bystander"].sum(), total, size, (0.0, study.VARIES_LIMIT))
+                # The gate reads one fit for each replicate. The pilot counted every attempt, so its count
+                # is at least that of those fits.
+                add("bystander", kept["bystander"].sum(), n, cell.replicates, (0.0, study.VARIES_LIMIT))
         if cell.coverage:
             add("coverage", kept["covered"].sum(), n, study.SAMPLE, (study.COVERAGE_FLOOR, 1.0))
             add("control", today["covered"].sum(), n, study.SAMPLE, (0.0, study.NOMINAL - 1e-12))
@@ -94,9 +93,10 @@ def thin_cell(cell, rows, size):
         n = len(own)
         if target in cell.widths:
             ratio = own["width"].to_numpy() - thin.WIDTH_LIMIT * plain["width"].to_numpy()
-            p = stats.norm.cdf(0.0, ratio.mean(), ratio.std() * np.sqrt(1 / n + 1 / size))
+            read = min(size, study.SAMPLE)
+            p = stats.norm.cdf(0.0, ratio.mean(), ratio.std() * np.sqrt(1 / n + 1 / read))
             value = own["width"].mean() / plain["width"].mean()
-            out.append((cell.name, target, "width", value, n, size, float(p)))
+            out.append((cell.name, target, "width", value, n, read, float(p)))
             continue
         hits = int(own["covered"].sum())
         out.append((cell.name, target, "coverage", hits, n, size, passes(hits, n, size, cell.band(target))))
