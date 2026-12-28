@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: waiting for independent review of plan rev 9 (sections 2.4 and 5.2 only); implementation in progress on cleverly-tmle `claude/project-thread-e1wmkx`
+status: waiting for independent review of plan rev 10 (the sections its header names); implementation in progress on cleverly-tmle `claude/project-thread-e1wmkx`
 owner: X343 implementation thread
 next: code in the order of plan section 8, then the census of section 5.2 and the implementation reviews
 ---

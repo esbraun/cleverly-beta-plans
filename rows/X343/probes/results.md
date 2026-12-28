@@ -358,3 +358,21 @@ Run on 2026-12-28 with the finished rule on the row's branch. The scripts read t
 | 140 | 2,400 | .17% | V .953, a_V .948 |
 | `rows_competing`, 140 | 240 | .83% | .938 to .971 |
 | 200 | 1,200 | .08% | V_1 .941, a_V_1 .939, V_2 .947, a_V_2 .947 |
+
+The [fifth review](../plan-review-5.md) added attempts 400 to 1,999 of `rows_binary` and 400 to 999 of `packed_ratio`: no new withholding.
+
+**Is the standard error short?** (`v.py` for the first five lines; the others are those of the fifth review.) The coverage of the withheld fits with their own standard error, and with the standard deviation of the estimate over all draws in its place.
+
+| law | withheld | SE, withheld over kept | own SE | true SD |
+| --- | --- | --- | --- | --- |
+| `rows_hazard`, a_V | 243 of 3,000 | 1.01 | .868 | .860 |
+| `rows_competing`, a_V_1 | 79 of 900 | 1.07 | .886 | .835 |
+| a_V_2 | 119 of 898 | 1.13 | .807 | .790 |
+| V_1 | 4 of 900 | 1.15 | .500 | .500 |
+| V_2 | 11 of 900 | 1.18 | .455 | .364 |
+| `surv-early40` | 61 of 500 | .73 | .656 | .918 |
+| `haz-late24` | 291 of 500 | .66 | .856 | .990 |
+| `surv-dose40` | 142 | .60 | .648 | .993 |
+| 30 thin rows, node risks .05 and .1 | 95 | .44 | .453 | 1.000 |
+
+At least one of the four intervals of `rows_competing` is lost in 198 of 900 fits. With a log odds of -.8 for V in the hazard law (60 thin rows, 1,300 fits, the review's draws) the rule withholds 536 intervals of a_V and 113 of V; all of a_V cover .955 today, the withheld ones .933.
