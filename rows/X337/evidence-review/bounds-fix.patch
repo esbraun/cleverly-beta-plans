@@ -1,0 +1,188 @@
+diff --git a/docs/technical-reference/longitudinal-tmle.md b/docs/technical-reference/longitudinal-tmle.md
+index 1baf115cf..a7429053a 100644
+--- a/docs/technical-reference/longitudinal-tmle.md
++++ b/docs/technical-reference/longitudinal-tmle.md
+@@ -298,7 +298,8 @@ overshoots finds a false root.
+ The walks clip after every step at every setting. They also refuse a step that takes the loss above that of
+ the initial hazards by more than 0.1%, or 5% with a bounded node ([targeting the hazards](#hazard-based-survival-targeting)). Both
+ algorithms apply the check, also under a fixed number. A bounded step without a search
+-(`step_bound=`, `step_search=False`) is taken whole and has no check.
++(`step_bound=`, `step_search=False`) is taken whole and has no check. With a bounded node, the maximum-likelihood
++fallback of the per-horizon walk has no check either.
+ 
+ With a covariate after baseline, the interval of a cross-fitted pass reads the events of every follower, held
+ out or not. It is one scalar per node and no learner reads it.
+@@ -1520,12 +1521,17 @@ above that of the start. In `tests/unit/test_outcome_floor_hazard.py` a tree-lea
+ condition reports a risk of one where the truth is below 0.11.
+ 
+ The condition reads the negative log-likelihood of the hazards themselves, also at a node with
+-`node_bounds=`. The quasi-binomial walk loss does not serve there: it grows without limit as a hazard nears
+-its bound, although the hazard hardly moves. The step at a bounded node lowers that walk loss and not the
+-likelihood, so the likelihood can rise on the way to the right solution. With a bounded node the limit is
+-therefore 5% in place of 0.1%. In simulated samples the right solution raised it by at most 1.7%, and a
++`node_bounds=`. The quasi-binomial walk loss does not serve there: it can take either sign, and it can change
++by much as a hazard nears its bound, although the hazard hardly moves. The update at a bounded node solves
++the score of that loss and not of the likelihood, so the likelihood can rise on the way to the right
++solution. With a bounded node the limit is therefore 5% in place of 0.1%. In simulated samples the right solution raised it by at most 1.7%, and a
+ hazard driven to one in the draw above raises it by 872%.
+ 
++The limit holds for the Newton step and the one-step walk. The maximum-likelihood fallback of the per-horizon
++walk has no limit. Without a bounded node it cannot raise the loss. With a bounded node it can pass 5% and
++converge. In simulated samples these fits had the bias and coverage of the Newton step without the limit,
++so refusing them would lose a solved score equation.
++
+ The limit is a share of the loss over all nodes and rows. A much larger group at a bounded node can therefore
+ hide a false solution in a small group at a free node. That took a bounded group of 10,000 rows beside 25
+ targeted rows in a constructed sample. The walk then stopped with `converged=False`.
+diff --git a/src/cleverly/longitudinal/hazard.py b/src/cleverly/longitudinal/hazard.py
+index d20b475c7..ff1498d67 100644
+--- a/src/cleverly/longitudinal/hazard.py
++++ b/src/cleverly/longitudinal/hazard.py
+@@ -387,7 +387,8 @@ _LOSS_SLACK = 1e-3
+ 
+ #: The same rise when a node is bounded.  The fluctuation there follows the quasi-binomial loss,
+ #: so the likelihood can rise on the way to the right root: by up to 1.7% in simulated samples
+-#: under tight bounds, against several times its start for a run to a hazard of one.
++#: under tight bounds, against several times its start for a run to a hazard of one.  The
++#: maximum-likelihood fallback of :func:`solve_per_horizon` is not held to it.
+ _BOUNDED_LOSS_SLACK = 5e-2
+ 
+ #: The shortest one-step step before the walk gives up, as in ``solve_one_step``.
+@@ -3509,9 +3510,10 @@ def event_loss(state: HazardState, inputs: HazardInputs) -> float:
+     """The loss that :func:`loss_limit` bounds: minus the log-likelihood of the hazards.
+ 
+     It is :func:`walk_loss` without a bounded node.  At a bounded node the walk loss is
+-    quasi-binomial on the scale of the bounds, and it grows without limit as a hazard nears its
+-    bound, although the hazard itself hardly moves.  A right step that puts more units on the
+-    bound then raises it past the limit.  This loss reads the hazard :math:`l + s p` itself.
++    quasi-binomial on the scale of the bounds.  It can take either sign, and it can change by
++    much as a hazard nears its bound, although the hazard itself hardly moves.  A right step that
++    puts more units on the bound can then raise it past the limit.  This loss reads the hazard
++    :math:`l + s p` itself.
+ 
+     Parameters
+     ----------
+@@ -3869,8 +3871,9 @@ def solve_per_horizon(
+     Newton step on the scores themselves (:func:`_secant_step`).  When that step does not
+     reduce the scores, or takes the loss past :func:`loss_limit`, the iteration takes the
+     maximum-likelihood fluctuation with :math:`h` held fixed instead (Moore and van der Laan
+-    2009, (13)).  It stops when every target's relative score is at most ``tol``, or after
+-    ``max_iter`` iterations.
++    2009, (13)).  That fluctuation has no limit of its own.  Without a bounded node it cannot raise
++    the loss.  With one it can take the loss past the limit, also at a solution.  The loop stops
++    when every target's relative score is at most ``tol``, or after ``max_iter`` iterations.
+ 
+     Under a declared ``stopping`` rule the loop stops when the largest score over its
+     threshold is at most one (:func:`~cleverly.fluctuation._score.rule_ratio_at`), and the
+diff --git a/tests/unit/test_outcome_floor_hazard.py b/tests/unit/test_outcome_floor_hazard.py
+index 96330a911..91eb94312 100644
+--- a/tests/unit/test_outcome_floor_hazard.py
++++ b/tests/unit/test_outcome_floor_hazard.py
+@@ -155,6 +155,107 @@ class TestTheLikelihoodCheckWithDeclaredBounds:
+         monkeypatch.setattr(hz, "loss_limit", lambda initial, **_: exact(initial))
+         assert any(not self.record(self.bounded_fit(seed)).converged for seed in range(8))
+ 
++    @staticmethod
++    def capped_fit(seed: int, **settings: Any) -> Any:
++        """The law of :meth:`bounded_fit` with the true hazard of visit 2 cut at its bound."""
++        rng = np.random.default_rng(seed)
++        n = 500
++        w = rng.normal(size=n)
++        a = rng.binomial(1, expit(w))
++        frame = {"W": w, "A": a.astype(float)}
++        y = np.zeros(n)
++        for visit in range(1, 4):
++            hazard = expit(-2.3 + 0.8 * w + 0.5 * a + 0.1 * visit)
++            y = np.maximum(y, rng.random(n) < np.minimum(hazard, 0.12 if visit == 2 else 1.0))
++            frame[f"Y{visit}"] = y.copy()
++        return survival(
++            pd.DataFrame(frame),
++            3,
++            n_folds=1,
++            outcome_learner=LogisticRegression(C=100),
++            treatment_learner=LogisticRegression(C=100),
++            node_bounds={2: (0.0, 0.12)},
++            **settings,
++        )
++
++    @pytest.mark.parametrize("targeting", ["iterative", "one_step"])
++    def test_it_reads_the_likelihood_and_not_the_walk_loss(
++        self, targeting: str, monkeypatch: pytest.MonkeyPatch
++    ) -> None:
++        """A draw whose walk loss rises past 5% while its likelihood falls by under 1%."""
++        settings: dict[str, Any] = {"targeting": targeting}
++        if targeting == "one_step":
++            settings["step_size"] = 0.1
++        states: list[tuple[Any, Any]] = []
++        exact = hz._start_limit
++
++        def spy(state: Any, inputs: Any) -> float:
++            states.append((state, inputs))
++            return exact(state, inputs)
++
++        with monkeypatch.context() as patch:
++            patch.setattr(hz, "_start_limit", spy)
++            record = self.record(self.capped_fit(1074, **settings))
++        assert record.converged
++        ((state, inputs),) = states
++        if targeting == "one_step":
++            # The trace keeps the walk loss, which the check no longer reads.
++            trace = record.walk_loss_trace
++            assert trace[0] == pytest.approx(hz.walk_loss(state, inputs))
++            assert 0.05 < (trace[-1] - trace[0]) / abs(trace[0]) < 0.5
++        monkeypatch.setattr(hz, "event_loss", hz.walk_loss)
++        assert not self.record(self.capped_fit(1074, **settings)).converged
++
++    def test_a_one_step_walk_never_passes_the_limit(self, monkeypatch: pytest.MonkeyPatch) -> None:
++        """Without slack, the walk of a draw whose solution lies above the start stops short."""
++        ends: list[tuple[float, float]] = []
++        exact = hz.walk_curve
++
++        def spy(state: Any, inputs: Any, *args: Any, **kwargs: Any) -> Any:
++            end, record = exact(state, inputs, *args, **kwargs)
++            ends.append((hz.event_loss(state, inputs), hz.event_loss(end, inputs)))
++            return end, record
++
++        monkeypatch.setattr(hz, "walk_curve", spy)
++        monkeypatch.setattr(hz, "loss_limit", lambda initial, **_: initial)
++        self.capped_fit(1074, targeting="one_step", step_size=0.1)
++        ((start, end),) = ends
++        assert end <= start
++
++    def test_the_fallback_can_pass_the_limit_at_the_right_solution(
++        self, monkeypatch: pytest.MonkeyPatch
++    ) -> None:
++        """The limit reads the Newton step alone: a refused fallback would lose this solution."""
++        frame = pd.DataFrame(
++            {
++                "W": np.tile(np.repeat([0.0, 1.0], 20), 2),
++                "A": np.repeat([0.0, 1.0], 40),
++                # Fourteen events of 20 in the upper stratum, over its bound of one half.
++                "Y1": np.tile(np.r_[np.zeros(26), np.ones(14)], 2),
++            }
++        )
++        losses: list[float] = []
++        exact = hz.solve_per_horizon
++
++        def spy(state: Any, inputs: Any, *args: Any, **kwargs: Any) -> Any:
++            end, record = exact(state, inputs, *args, **kwargs)
++            losses.extend([hz.event_loss(state, inputs), hz.event_loss(end, inputs)])
++            return end, record
++
++        monkeypatch.setattr(hz, "solve_per_horizon", spy)
++        result = survival(
++            frame,
++            1,
++            n_folds=1,
++            outcome_learner=KnownClass(lambda x: 0.08 + 0.38 * x[:, 0]),
++            treatment_learner=half(),
++            node_bounds={1: (0.0, 0.5)},
++        )
++        assert self.record(result).converged
++        assert losses[1] > 1.05 * losses[0]
++        for arm in ("treated", "control"):
++            assert result[f"risk_regimen[{arm} @ t=1]"].psi == pytest.approx(14 / 40)
++
+     def test_it_refuses_hazards_driven_to_a_high_bound(
+         self, monkeypatch: pytest.MonkeyPatch
+     ) -> None:
