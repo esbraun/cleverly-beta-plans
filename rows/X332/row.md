@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Decide whether the learned rule's value needs a label for unsettled fold rules](scope.md)
-status: the study is read and registered: every gated cell passes; the PR to cleverly-tmle is next
+status: merged
 owner: thread "Build learned-rule interval repair [X332]"
-next: open the cleverly-tmle PR from `claude/project-thread-pzqu72` (text in pr-body.md), take its place in the merge order, merge, then tell the owner of X331
+next: none
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: open the cleverly-tmle PR from `claude/project-thread-pzqu72` (text in pr-
 - 2026-12-25: the [sizing pilot](pilot-brief.md) is in: 633,500 fits, none failed, and every gated coverage is between .930 and .957. The study is sized at 432,000 fits, which gives all gated cells together a chance of .90 or more. [Study brief](study-brief.md): `98b6dd88`, six runners, about 11 hours each. The library labels every learned-rule fit `experimental`.
 - 2026-12-28: the study `learned-rule-fold-covariance` is in: 434,000 fits, none failed. The primary (coverage .936) and all 47 cells with a verdict pass, so the term ships. Where the rules do not settle the gated cells cover .930 to .947, against .832 to .902 without the term. Main-terms and BIC outcome models still miss (as low as .862 and .885), as reported cells. [Claims review and its repeat](study-claims-review.md): 0 blockers, 3 majors, all text, all fixed.
 - 2026-12-28: [independent review of the support label](independent-label-review.md) at 5af1a8ba and its [check](independent-label-review-check.md): 0 blockers, 0 majors, 2 minors (text of the comparator's reason, and a docstring). The label holds on every fit tried. The merge can go once the two texts are corrected; no repeat.
+- 2026-12-28: merged as cleverly-tmle PR 1340 (`58e878ae`), every job of the full CI profile green. The interval adds the covariance between folds; every fit of the learned rule's own value and its contrasts reads `experimental`. Left as reported: main-terms and BIC outcome models still cover as low as .862 and .885 where the rules do not settle. X331 and X335 can start from main.
