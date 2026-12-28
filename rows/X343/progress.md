@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: the rule and its tests are on the branch. The census met the plan's stop. Plan rev 9 answers it and waits for a review.
+- State: the rule and its tests are on the branch, with main taken in. The census met the plan's stop. Plan rev 10 answers it and waits for its independent review.
 - Branches: cleverly-tmle `claude/project-thread-e1wmkx`, from main `6c3037ae`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the review of plan rev 9 (5.2 and the two new lines of 2.4). Then the two changed cells of `projection-thin-cells`, the new study, and the implementation review.
+- Next step: the independent review of rev 10 (the sections its header names). Beside it, the code of the new study `working-model-few-events`. No launch before the reviews are closed.
 
 ## Log
 
@@ -26,3 +26,4 @@ One dated entry per step, newest last.
 - 2026-12-28: the rule, its memory prediction and 133 tests, on the branch at `4bfe8a20` and one commit after it. No estimate, influence curve or standard error differs from main in 154 estimates on all routes.
 - 2026-12-28: where the code goes beyond the text of the plan. The rule has its own module, `inference/_silent_outcomes.py`. A leading set of fewer than three entries counts only when at least two rows hold its value, beside the 5% of the block. The reported variance is the centred form. A contrast of two causes under replicate refits reads `replicate_refit_plugin`, because the refits lose the group. A group read only through a product (2a, 3 (b)) was withheld on all 60 seeds tried, and its test pins that.
 - 2026-12-28: [census](probes/results.md), section 10: `rows_hazard` and `rows_competing` lose about a tenth of the intervals of A V. Five other bounds and three other cuts were compared, and none passes there without showing bad intervals elsewhere. Plan rev 9 keeps the rule and changes the two cells.
+- 2026-12-28: [fifth plan review](plan-review-5.md) of rev 9, verdict amend: 1 blocker, 4 majors, all accepted. Plan rev 10. The two registered cells keep their law and are published red; larger laws become new cells of the new study.
