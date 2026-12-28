@@ -376,3 +376,16 @@ The [fifth review](../plan-review-5.md) added attempts 400 to 1,999 of `rows_bin
 | 30 thin rows, node risks .05 and .1 | 95 | .44 | .453 | 1.000 |
 
 At least one of the four intervals of `rows_competing` is lost in 198 of 900 fits. With a log odds of -.8 for V in the hazard law (60 thin rows, 1,300 fits, the review's draws) the rule withholds 536 intervals of a_V and 113 of V; all of a_V cover .955 today, the withheld ones .933.
+
+**Five larger noise bounds** (`parts.py`; section 2.4 of the plan). Let $N=\sum\eta^4(Y-\bar Y)^4$ over the sets that vary, so $D=\sqrt N$ in the rule, and $Q$ the same noise of the silent sets at their assumed rate. The same saved draws, 3,000, 900, 898, 300, 300 and 296 fits. Each entry is the count withheld, and in brackets how many intervals come back and their coverage.
+
+| bound $D$ | `rows_hazard` a_V | `rows_competing` a_V_1 | a_V_2 | `surv-early40` | `surv-early60` | `surv-late24` |
+| --- | --- | --- | --- | --- | --- | --- |
+| $\sqrt N$, the rule | 243 | 79 | 119 | 32 | 17 | 162 |
+| $\sqrt{N+\min(Q,N)}$ | 227 (16: 1.00) | 69 (10: 1.00) | 112 (7: 1.00) | 16 (16: .75) | 9 (8: .63) | 153 (9: 1.00) |
+| $\sqrt{N+\min(Q,2N)}$ | 226 (17: 1.00) | 69 (10: 1.00) | 110 (9: 1.00) | 10 (22: .73) | 1 (16: .69) | 144 (18: 1.00) |
+| $\sqrt{N+\min(Q,3N)}$ | 223 (20: 1.00) | 69 (10: 1.00) | 109 (10: 1.00) | 9 (23: .74) | 1 (16: .69) | 132 (30: 1.00) |
+| $\sqrt{N+\min(Q,8N)}$ | 218 (25: .96) | 67 (12: 1.00) | 107 (12: 1.00) | 1 (31: .58) | 0 (17: .65) | 99 (63: 1.00) |
+| $\sqrt{N+Q}$ where $N>0$ | 218 (25: .96) | 66 (13: 1.00) | 107 (12: 1.00) | 0 (32: .56) | 0 (17: .65) | 71 (91: .99) |
+
+**The withheld intervals of `rows_hazard` a_V by share.** 159 with $s$ from .10 to .30 cover .969, and 84 above .30 cover .679.
