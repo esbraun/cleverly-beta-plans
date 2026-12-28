@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 4 ([plan.md](plan.md)) adopts the plan review, its repeat and the checked findings of the independent challenge.
+- State: the plan is final, rev 5 ([plan.md](plan.md)). The plan review, the independent challenge and both repeats are closed. No library code exists.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: a short repeat of the challenge on two fixes, then a fresh implementation thread. The study run it needs is `calibration-columns`, about 70 core-hours in the cloud (plan section 5).
+- Next step: a fresh implementation thread starts at plan section 8, step 1. The step-up pilots and the declaration come before the study `calibration-columns` (about 70 core-hours in the cloud, a run-only thread).
 
 ## Log
 
@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-28: repeat review of rev 2: implement, 5 minors, all adopted in rev 3. The plan waits for its independent challenge.
 - 2026-12-28: independent challenge of rev 3, checked: 0 blockers, 1 major, 9 minors. The fix of the dose count was tried on ten fits (`evidence-review/`).
 - 2026-12-28: plan rev 4 after the independent challenge.
+- 2026-12-28: plan rev 5, final. The plan phase ends here.

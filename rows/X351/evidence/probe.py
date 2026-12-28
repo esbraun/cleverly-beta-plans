@@ -34,6 +34,7 @@ def job(t):
               **({"cross_fit":False} if scheme=="in_sample" else {"targeting_scheme":scheme}),**axis(ax)).fit(f,outcome="Y",treatment="A",covariates=["V","W"]).single()
             e=list(r.estimates.values())[-1];fl=next(iter(r.fluctuations.values()))
             conv=[x.converged for x in (fl.folds or (fl,))] if hasattr(fl,"folds") else [fl.converged]
+            if getattr(fl,"projection",None) is not None: conv.append(fl.projection.converged)
             return t,e.psi*(hi-lo),e.plugin_std_error*abs(hi-lo),str(e.inference)+" ci "+",".join(f"{x*(hi-lo):.6f}" for x in sorted(e.confidence_interval() if callable(getattr(e,"confidence_interval",None)) else e.ci)) + " "+str(e.support_status if hasattr(e,"support_status") else ""),all(conv),fl.n_iter,sum("argeting" in str(w.message) for w in ws),time.time()-s
         except Exception as x: return t,type(x).__name__+str(x)[:150]
 if __name__=="__main__":

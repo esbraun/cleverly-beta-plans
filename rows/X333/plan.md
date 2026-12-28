@@ -1,6 +1,6 @@
 # X333 plan: a validation fold that does not identify the projection
 
-Rev 5, 2026-12-28. Code read at cleverly-tmle `0c2e4d0b`. This row is statistical
+Rev 6, 2026-12-28. Code read at cleverly-tmle `0c2e4d0b`. This row is statistical
 ([early challenge](../../guide/early-challenge.md)): it reports estimates that fail today, and moves the
 bootstrap interval of some fits.
 
@@ -29,9 +29,9 @@ by how the feature is coded. Four rules replace that:
   refused before any learner. It fails or reports arbitrary coefficients today.
 - **R4, refits.** A bootstrap replicate computes no fold report, so a singular fold no longer drops it. R2
   and R3 do run in a replicate, and drop it when it fails them.
-- **R5, bootstrap interval.** When R2 or R3 drops more than half of the requested replicates, the bootstrap
-  interval and standard error of every coefficient of the fit are withheld, with the reason. The estimate, the
-  draws and the counts stay. These drops are counted apart from other failures. Half is a reporting policy, not
+- **R5, bootstrap interval.** When the rank rules (R2, R3 and the shipped check of the whole sample)
+  drop more than half of the requested replicates, the bootstrap interval and standard error of every coefficient of the fit are withheld, with the reason. The estimate, the
+  draws and the counts stay, as long as some replicate is left. These drops are counted apart from other failures. Half is a reporting policy, not
   a calibrated limit. The rule holds for this route only.
 - **R6, the log-ratio stopping rule.** The alternation stops on the shift of the linear predictor
   `phi' beta` over rows of positive weight, not on the shift of `beta`, which reads the units of the basis.
@@ -200,10 +200,14 @@ rare rows and many folds could keep its interval, and it would then rest on the 
 4. `tmle.py`, `_solve_by_fold`: a fold with no positive weight is skipped here, the path every axis and link
    shares. It keeps its initial fit, and its record has a zero update and one trace row.
 5. `src/cleverly/inference/bootstrap.py`: R2 and R3 raise a private subclass of `DataError`.
-   `_run_draws` counts it in a new field `BootstrapResult.n_unidentified`, part of `n_failed`. Above half of
+   The existing check of the whole sample (`msm.py:226`) raises the same private subclass, with its text
+   unchanged, so a resample that lost the feature counts too. A replicate counts once. Failures of a learner, of
+   convergence or of positivity stay apart. `_run_draws` counts it in a new field `BootstrapResult.n_unidentified`, part of `n_failed`. Above half of
    `n_requested`, `interval()` returns NaN limits and standard error with the reason, as it returns NaN for
    fewer than two draws today, and a band built from the draws refuses. The dropped-replicate warning names
-   the count.
+   the count. `derived_bootstrap` (`results.py:2284`) passes `n_unidentified` on, and a derived summary keeps the
+   withheld state and the reason. When every replicate is lost, `_run_draws` raises as it does today; if the rank
+   rules caused any of the losses, the error says so ("no resample identified the terms" when they caused all).
 
 Texts:
 
@@ -233,7 +237,8 @@ repeats the fold is "validation fold 2 of repeat 1".
   logit link on a binary law without separated cells, at its own tolerance.
 - R1 leaves every other fit alone: a split that spreads the feature gives today's results bit for bit.
 - Repeats: the slope is equal across codings; the intercept is not asserted.
-- R1 under `one_step`: the headline equals the shipped one at a coding where the fit completes today.
+- R1 under `one_step`: the headline equals the one with R1 patched out on the same solver, at a coding where
+  that fit completes.
 - R1 under a declared stopping rule, clusters, `intermediate=` and a dose `msm=`.
 - R2: a one-arm fold with `a:V` is refused, before learners that raise if called. Control: with the check
   patched out the estimate moves by more than 1% across codings. An additive `msm=` on the same split
@@ -242,17 +247,32 @@ repeats the fold is "validation fold 2 of repeat 1".
   level of `intermediate=` (a two-level fit too), and outside the dose range. Pooled with no treated rare row,
   in sample with treated rare rows that all miss `Y`, and one stratum. A predicted row of weight 0 does not
   refuse.
-- R3: whole sample and stratum, both links, at 0/1 and 37.2/41.9.
+- R3: whole sample and stratum, the identity, log and logit links, at 0/1 and 37.2/41.9.
 - R2 for `DRTMLE` and per-arm `CTMLE`: refused with rare rows only in a third arm, free of the coding with
   rare rows in every arm. A plain `CTMLE` fit without either axis still runs.
 - R4: without an interaction, no replicate is lost at either coding on a law whose replicates have singular
   folds, and the draws agree. With `a:V`, the *sets* of surviving replicates are equal across codings.
 - R5: one fit just below half and one above. Below, the interval is reported; above, it is NaN with the
   reason, for every coefficient, while the estimate, draws and counts stay. Other failures do not count.
+  At the line: 100 of 200 is reported, 101 of 200 is withheld. One rare row in each arm of 300: resamples lost to
+  the whole-sample check and to R2 are each below half and together above, and the interval is withheld.
+  `contrast()` of one coefficient, above half, is NaN with the reason. Every replicate lost: the error names the
+  cause.
 - R6: codings 0/1, 0/50,000 and 0/250,000 agree to 1e-9 relative, pooled, by fold with an empty fold, and stratified.
-  Control: with the shift read on `beta` they differ.
+  Control: with the shift read on `beta` they differ. The loop in `effect_curves.py` has its own test, on a fixed
+  score, that fails when the shift is read on the coefficients.
 - The logit link on a fold with no positive weight.
 - Weight-0 folds on all four axes. A fold that fails only the unscaled rank rule is left out with the warning. A whole-sample collinear model keeps the shipped text.
+
+## 4a. Overlap with X351
+
+[X351](../X351/plan.md) changes the `one_step` walk. It planned the same change as R6 (its D4); its thread agreed on
+2026-12-28 that this row keeps R6, `effect_curves.py` included, and X351 cites it. If X351 lands first it takes
+the R6 text and patch, and this row drops them. X351 keeps a warning for a log-ratio alternation that does not
+settle. Its `rows/X351/evidence/stall.py` (with `probe.py` beside it) compares the shipped and repaired loop at
+four codings, 60 seeds each at 150 and 300 rows, pooled and by fold: use it to test R6. The row
+that lands second reuses the first one's column-scaled SVD helper and adds the `one_step` coding test on an
+empty fold.
 
 ## 5. Studies
 
