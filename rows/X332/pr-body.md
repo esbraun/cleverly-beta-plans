@@ -20,3 +20,6 @@ Shared test edits to list in the PR:
 
 - `tests/unit/test_summary_contract.py`, `WIDER_THAN_WIDTH`: the all-experimental contrast of a learned rule prints 79 columns against 78.
 - `tests/prose-report.md`: two accepted findings on `treatment-rules.ipynb`.
+- `tests/unit/test_method_evidence.py`: the per-row rule of the study's gated families (`FOLD_COVARIANCE_PROPERTIES`), and its two reported families in `DIAGNOSTIC_PROPERTIES`.
+- `tests/studies/evidence/`: the study's registration, descriptions, printed statistics and audit entry.
+- `tests/canonical/`: one row in each audit screen and 11 in `clause-bindings.csv`.
