@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Make a result own its data and its learners](scope.md)
-status: part A built and reviewed at d88c3254, no blocker or major open, three small fixes left; part B waits for X341 and the owner's decision on its time limit
+status: part A in cleverly-tmle PR 1342, both reviews closed, waiting for CI; part B waits for X341 and the owner's decision on its time limit
 owner: part A thread "Stop results reading edited data [X346]"; part B thread "Stop results reading changed learners [X346]"
-next: part A: close findings 1, 2 and 4 of [the check](independent-review-check.md), then open its pull request
+next: part A: merge PR 1342 when every CI job is green
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: part A: close findings 1, 2 and 4 of [the check](independent-review-check.
 - 2026-12-28: part A built on `claude/project-thread-1csfm8`. 850 estimates in 253 kinds equal main bit for bit. The read-through of rev 4 and the tests found four gaps in part A, closed in the code: `owndata` misses a nullable pandas column, which returns its own array; the mediation confounder and the arrays of `CaseControlRecord` were in no step; and a pickle round trip fails on a polars object column.
 - 2026-12-28: [implementation review](implementation-review.md) of part A: 0 blockers, 1 major (five older tests wrote into a container), 6 minors, all closed or, for `DRTMLE(evaluation=)`, in part B's plan.
 - 2026-12-28: [independent review](independent-review.md) of the finished part A and its [check](independent-review-check.md): 0 blockers, 0 majors, 4 minors, 1 not a defect. The review of the finished change found the minors; the Arrow slice is closed at `d88c3254`. Hold lifted, no repeat.
+- 2026-12-28: findings 1, 2 and 4 of the check closed at `1fc158a2`, main merged, PR 1342 opened.

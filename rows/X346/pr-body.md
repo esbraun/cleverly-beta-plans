@@ -31,9 +31,13 @@ Row: X346
   capability sweep (850 estimates) equal main bit for bit. No study can move, so none is rerun.
 - Containers in those 253 kinds with a writable array: 0, against 251 on main.
 - `tests/unit/test_data_ownership.py` edits the frame or array after the build, for 15 containers in
-  six frame layouts and 18 array routes. On main 90 of the 132 cases that main can run fail.
+  six frame layouts and 18 array routes. It has 134 cases. On main most of those that main can run fail, the
+  learner that writes to its input included.
 - Traced peak of a point fit at 100,000 rows by 20 covariates: 77.1 MB against 76.3 MB in sample,
   81.7 MB against 80.9 MB cross-fitted.
+
+Not covered: a container built with `dataclasses.replace` or its constructor shares the arrays it was
+given, as before. `docs/architecture-invariants.md` now says so.
 
 Shared tests edited: `test_capability_row_sweep.py` gains the writable-array assertion on every kind.
 `test_continuous_survival_refute.py` wrote into a container and now asserts the refusal.
