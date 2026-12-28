@@ -1,0 +1,39 @@
+# Batch 05: test_curve_assessment.py to test_drtmle_missing.py
+Read: 77 modules, 1570 test functions; opened code of 28 modules (parts, where a test looked weak). No tests were run. All paths are under `tests/unit/` unless shown.
+
+## Remove
+| test (path:line::name) | why | covered by | confidence |
+|---|---|---|---|
+| test_datasets_longitudinal.py:82::test_the_truth_is_deterministic | `longitudinal_truth` is decorated with `@cache`, so the test compares a cached number with itself. It cannot fail. | test_datasets_longitudinal.py::test_it_has_converged_in_the_number_of_nodes and ::test_it_agrees_with_plain_monte_carlo pin the value. | high |
+| test_datasets.py:115::test_truth_is_deterministic | It calls the same cached quadrature twice. | test_datasets.py::test_the_default_grid_is_the_rule_the_truth_is_integrated_with recomputes the same law's `ey1` from `quadrature()`, outside the cache, and requires exact equality. | high |
+| test_drtmle_crossfit.py:1217::test_the_module_under_test_is_the_one_imported | It asserts that a name imported in two modules is one object. Its stated reason is gone: nothing in the file monkeypatches `fit_inner_designs`. | test_drtmle_crossfit.py::test_every_reduction_is_bit_for_bit_the_pooled_one calls the function, and ::test_the_initial_designs_are_the_production_ones reads what `DRTMLE` builds with it. | high |
+| test_drtmle_crossfit.py:588::test_the_pooled_fit_builds_no_slabs | The one assertion appears again, on the same module fixture. | test_drtmle_crossfit.py::test_the_default_is_foldwise ends with the identical line. | high |
+| test_drtmle_fit.py:1046::test_the_bivariate_reduction | It constructs `DRTMLE(reduction="bivariate")` and reads the argument back. It sits among refusals but refuses nothing. | test_drtmle_fit.py::test_it_solves_and_reports_the_bivariate_correction fits that estimator and checks the reduction and its score equations. | high |
+| test_cv_targeting.py:630::test_a_pooled_fit_reports_no_cross_validated_variance_as_headline | Each assertion repeats another test on the same two fixtures. | Same file: ::test_the_pooled_report_uses_the_stitched_influence_curve (headline variance, for more estimands), ::test_both_reports_are_kept_whichever_one_is_headline (`cv_targeting is None`, `cv.pooled` variance), ::test_the_two_variances_are_not_interchangeable (the two differ). | high |
+| test_curve_assessment.py:203::test_a_curve_without_its_fit_refuses | One call of a refusal that is tested for every call. | test_curve_assessment.py::test_a_curve_without_its_fit_refuses_every_reading_by_its_replay_record removes the fit the same way, and its loop includes `calibration`. | high |
+| test_dose_response_npcausal_design.py:461::test_the_seeds_are_no_registered_studys_seeds | It repeats a repository-wide rule for one study. | test_study_seed_roots.py::test_no_two_owners_share_a_root_unless_listed scans every registered study's seeds, pilots and helpers. No listed exemption names this study. | medium |
+| test_density_ratio_stack.py:45::test_stack_blocks_are_the_declared_size | It records block sizes through an `ndarray` subclass, so another way of slicing breaks it. | test_density_ratio_stack.py::test_stacked_design_holds_one_block_besides_the_design fails if the declared block size is ignored; ::test_stacked_design_matches_vstack_bitwise covers values at blocks of 1, 3 and 7 rows. | medium |
+| test_drift_retention.py:554::test_the_cache_is_empty_before_the_targeting_loop | It reads the private `_cache` through two spies. | test_drift_retention.py::test_the_reductions_die_before_the_targeting_loop checks at the same point that the object that owns the cache is gone. | medium |
+| test_drift_retention.py:513::test_the_public_fit_is_the_baseline_fit | It swaps four private functions for verbatim retired code and compares pickled bytes of a whole fit. | Same file: ::test_target_drift_is_the_baseline_target_drift makes the same swap one level down. The products, covariates, binning and leave-one-out scan each have their own bitwise test. | medium |
+
+## Redesign
+| test | problem | replacement | confidence |
+|---|---|---|---|
+| test_density_reconstruction.py:1684::test_w12_the_knots_are_computed_once_per_density_and_never_pickled | `assert elapsed < 30.0` is wall time around a 20,000-row fit. A busy runner can break it. | Delete the timer. `len(records) == 1` already counts the work, and the next test is its control. Keep the pickle checks. | high |
+| test_documentation_api.py:231::test_pages_workflow_builds_and_deploys_the_sphinx_site | It pins action versions (`@v5`, `@v4`) as text, so a routine version bump turns CI red. | Match the action names without versions. Keep the `-W` build command and the two permissions. | high |
+| test_dose_response_npcausal_design.py:221 (gaussian bandwidth) and :237 (range widening) | Both also search the Python source with `inspect.getsource`. An equivalent rewrite fails. | Delete only the `getsource` assertions. The pinned bandwidth value and test_the_grid_holds_every_dose_and_spans_every_declared_draw check the Python side by number. Keep every check of the R runner's text. | high |
+| test_drtmle_foldwise_fix6_design.py:326::test_the_finite_sample_owners_are_named_before_the_run | The loop searches three module docstrings for an owner's name. | Delete the loop. Keep the two owner constants. | high |
+| test_drtmle_foldwise_fix6_design.py:111, :637 | Single lines check that some names and files stay absent: `PRIMARY_DESIGN_OPEN`, `ladder.STUDY`, and a `stratified_drtmle_foldwise_ladder/regenerate.py` file. | Delete those lines only. Keep every declaration check. | medium |
+| test_degenerate_weights_and_names.py:27::test_the_floor_is_three_effective_units | Its first line asserts that a constant equals 3.0. | Delete that line. The calls at three units (accepted) and two (refused) show the floor. | high |
+| test_documentation_runtime.py:1172::test_the_slow_tier_is_deselected_by_default_and_run_by_its_own_job | It splits `ci.yml` on indentation and comments, and pins one exact `if:` text and one exact command. | Parse the YAML. Assert that one job runs pytest with `-m slow`, that the main test job passes no `-m`, and that the slow job has no path filter. | medium |
+| test_density_projection.py:502::test_history_rates | It fakes four private functions and pins the exact draw/project call order and which arrays are alive at each step. | Keep the fake clock and the two rate assertions, including the slow-block cases. Drop the order string and the weak-reference checks. | medium |
+
+## Merge
+| tests | change | confidence |
+|---|---|---|
+| test_deep_ltmle_stack_design.py:543, test_dose_response_design.py:731, test_dose_response_npcausal_design.py:431 | Each checks that `StudyRecord.modules` holds the study's imports, through `_required_from` of test_study_provenance.py. More than ten other design modules hold copies. Add one test there, parametrized over `registered()`, that reads the record and honours the existing gap lists. Then drop the copies. The present test there reads the manifest, not the record, so the copies are not redundant until it exists. | medium |
+
+## Verdict
+The batch is healthy. The dataset, density, dose-response and DR-TMLE tests are mostly exact truths, independent oracles, refusals and mutation controls, and none of those should change. The weak spots are a few repeated assertions, one wall-time bound, and checks of workflow or source text. The `*_design` modules pin different registered studies, so only a repeated repository-wide rule is proposed there. No user-facing gap was confirmed; gaps were not searched for exhaustively.
+
+Two tests may move with a runner or library version, and are left alone because their limits are out of scope: test_drtmle_missing.py:842 (a fit pinned at `rel=1e-12`) and test_density_projection.py:612 and :620 (measured CPU time against a predicted bound).
