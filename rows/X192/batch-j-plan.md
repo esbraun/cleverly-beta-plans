@@ -33,6 +33,13 @@ Status readers to exercise or leave intact:
   HTML uses the same summaries. `_combined_candidate_item` reads status for rankings only.
   Capability and refusal paths read separate capability statuses.
 
+- The build found one more reader. The assessment cell in
+  `docs/examples/trial-with-external-data.ipynb` counts passed rows, and its assessment
+  reading and concluding text say all four passed. The tutorial callback
+  `tests/unit/tutorial_semantics/trial_with_external_data.py:_check_assessment` expects
+  four passes. The correct reading is three passed checks and one completed model inventory.
+  Done: the prose and the callback say so, and the notebook was executed again.
+
 Extend the workflow battery tests with both learners, a held-out error difference and the
 four-role missingness case. Require completed rows and results grouping (fail today),
 intact names/counts and a visible overlap warning. Preserve the experimental projection caveat.
@@ -58,6 +65,12 @@ Check these summaries against the keyed measurement tables and CSVs in review. T
 control summary also fails today against `controls.csv`. Use K2 projection/effect
 0.9536/0.0175, K3 targeted/omitted 0.9325/0.5311 and K5 pooled against trial 0.0225.
 Prefer links over duplicate numbers. Keep gates, exception, reporting rows and verdicts.
+
+Build adjustments shared with X192 and X201. The docs impact check routed the trial guide,
+so clarify the inventory grouping and the bias exception there. Remove the obsolete S6 owner
+paragraph in the handwritten part of `method-evidence/red-cells.md`. It conflicts with that
+page's exception summary and `test_the_selective_row_is_unowned_and_the_green_stratified_row_is_released`.
+The ledger and its generated tables stay unchanged.
 
 ## X201 · S6 outcome solver
 
