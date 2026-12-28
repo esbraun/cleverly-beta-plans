@@ -1,6 +1,6 @@
 # X334 Shorten the asymmetric interval of a contrast between two nearly equal means
 
-Opened on 2026-12-25 by [X331](../X331/independent-plan-review-check.md), "Existing behaviour of the library found on the way", item 1. Triaged on 2026-12-27, below.
+Opened on 2026-12-25 by [X331](../../archive/closed/2026-12-28-X331.md) (its `independent-plan-review-check.md`), "Existing behaviour of the library found on the way", item 1. Triaged on 2026-12-27, below.
 
 ## Finding
 
