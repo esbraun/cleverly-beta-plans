@@ -1,6 +1,6 @@
 # X353 Bound the variance of a node with 1 to 5 followers and no event
 
-Opened on 2026-12-28 by [X334](../X334/plan.md), which reuses the same bound. Not triaged.
+Opened on 2026-12-28 by [X334](../X334/plan.md), which reuses the same bound. S1, triaged on 2026-12-28 ([plan](plan.md), [probes](probes/results.md)).
 
 ## Finding
 
