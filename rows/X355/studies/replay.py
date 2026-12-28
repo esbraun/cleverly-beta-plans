@@ -22,6 +22,7 @@ from tests.studies.evidence.registry import registered
 a = argparse.ArgumentParser(); a.add_argument("slugs"); a.add_argument("out")
 a.add_argument("--draws", type=int, default=3); a.add_argument("--seconds", type=float, default=120)
 a.add_argument("--cells", default=""); a.add_argument("--first", type=int, default=0)
+a.add_argument("--pick", default="", help="comma-separated replicates to fit, instead of the first ones")
 A = a.parse_args(); OUT = open(A.out, "a"); NOW = {}; SEEN = [0, 0]
 
 
@@ -107,11 +108,12 @@ def replicates(keys, fit_one, *, label, implementation, cell_of, replicate_of, d
         if A.cells and not re.search(A.cells, f"{cell} {cells} {n}"): continue
         members = sorted(members, key=replicate_of)
         start = time.time(); used = errors = 0; SEEN[:] = [0, 0]
-        for key in members[A.first:A.first + A.draws]:
+        chosen = [k for k in members if str(replicate_of(k)) in A.pick.split(",")] if A.pick else members[A.first:A.first + A.draws]
+        for key in chosen:
             NOW.update(phase=label, cell=cell, cells=cells[:300], size=str(n), replicate=int(replicate_of(key)))
             try: fit_one(key, None if draw is None else draw(key))
             except Exception as e:
-                errors += 1; log(what="error", error=f"{type(e).__name__}: {e}"[:200], trace=traceback.format_exc()[-500:])
+                errors += 1; log(what="error", error=f"{type(e).__name__}: {e}"[:200], trace=traceback.format_exc()[-3500:])
             used += 1
             if SEEN[1] == 0 or time.time() - start > A.seconds: break
         log(what="cell", registered=len(members), used=used, fits=SEEN[0], drawn=SEEN[1], errors=errors, seconds=round(time.time() - start, 1))
