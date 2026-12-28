@@ -1,4 +1,5 @@
 ---
+priority: S3
 title: [Decide whether the cluster jackknife may refit a fitted policy](scope.md)
 status: free; after X362 merges
 owner: none

@@ -1,4 +1,5 @@
 ---
+priority: S3
 title: [Stop the longitudinal learner table from failing beside a dose visit](scope.md)
 status: free; after X362 merges
 owner: none
