@@ -1,5 +1,5 @@
 # X314 frozen check of the targeting repair
-Rev 5, 2026-12-24
+Rev 6, 2026-12-27
 
 Prospective decision for [review 2](independent-plan-review-2.md),
 [review 3](independent-plan-review-3.md) and
@@ -180,7 +180,7 @@ drop of .10 and one-sided SE rescaling by .70 or 1.40 each fail.
 budget](movement-limit.md). On all keys read the actual outer exit,
 closing cap, final convergence, failure, public score check and support
 separately. Cross-tabulate D against C by cell, target and union. Split
-nonconvergence into witnessed movement limits and other reasons. D has
+nonconvergence into witnessed movement limits, free caps and other reasons. D has
 no new segment disposition. Count all losses and gains separately,
 including score-check failures and exits from clear support. Give exact
 two-sided 99% rate intervals and paired differences with the same indices
@@ -191,10 +191,10 @@ decision on the basis of any of these strata.
 
 In **each** 800-key cell require all three conditions.
 
-1. Zero transitions from D converged to C nonconverged without a
-   verified movement-limit exit. Require the count of other C
-   nonconvergences no higher than D's nonconvergence count. Investigate
-   every other case, even when D also failed. No unexplained miss passes.
+1. Every C nonconvergence must have a verified movement limit or
+   free cap under movement-limit rev 2, even when D also failed.
+   Report both counts and transitions separately. Use condition 3
+   for both. A matched D miss cannot excuse an unexplained C miss.
 2. Require **more than half** of the full cell to converge on **both**
    fits (at least 401 keys). A method that typically loses the original
    solved fit cannot pass on the strength of small residuals alone.
@@ -204,7 +204,7 @@ In **each** 800-key cell require all three conditions.
    [clear-yield requirements](boundary-design.md).
 3. Zero C nonconvergences over the 0.10 SE budget on either share for
    any required target. An unavailable required share also fails. Count
-   held fits within budget as **nonconverged**. Retain all warnings,
+   held and free-cap fits within budget as **nonconverged**. Retain all warnings,
    experimental qualifications and existing withholding.
 
 Test 400 versus 401 jointly converged pairs, a swapped loss and gain,
