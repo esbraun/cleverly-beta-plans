@@ -14,12 +14,10 @@ gave 1.51286512 and [1.42186332, 1.60389410]. The README prose and both tables
 (README and `docs/user-guide/reading-output.md`) agree at their precision, including
 1.513 [1.422, 1.604]. The reading guide and `docs/getting-started/quickstart.md`
 round the limits to 1.42 and 1.60. X188 is closed. No public edit or new test.
-The illustrative return strings in `estimators/_point_summary.point_repr` and
-`inference/_summaries.estimate_repr` still show 1.603. They are private examples,
-independent of the seeded example and absent from rendered fit output. Leave them unchanged.
-Verify the same display against a built wheel outside the source tree at handoff.
-Only source was available here (editable install, no offline Hatchling). Compare at display
-precision, without dependency pins or changes to inference.
+The two repr examples in `estimators/_point_summary.point_repr` and
+`inference/_summaries.estimate_repr` also quote this seeded fit. Per the build brief,
+change only their upper limits from 1.603 to 1.604.
+Checked on 2026-12-28: the example run from a built wheel gives 1.513 [1.422, 1.604].
 
 ## X257 | Already repaired in the same quickstart change
 
@@ -62,7 +60,10 @@ Distinguish omitted scale from an explicit difference at `contrast` entry. Use a
 default marker normalized to the existing difference scale before computation. Carry a
 display-only flag on `inference/influence.ParameterEstimate` through
 `inference/results.smooth_contrast`, replacements and repeated draws. Keep it out of
-`to_dict`, frames and inference. Forward omission through `estimators/base.py`,
+`to_dict`, frames and inference. Keep the displayed default readable as `'difference'`.
+Exclude the hint from comparison, hashing, repr and assessment cache keys. A pickled
+estimate records it only when it is set, so a saved custom contrast keeps its label and a
+fit saves as before. Forward omission through `estimators/base.py`,
 `mediation.py`, `atmle_result.py`, longitudinal `estimator.py`, `blip.py`, `structural.py`
 and survival `result.py` and `longitudinal_result.py` custom paths. Preserve explicit scales,
 built-in effects and differences with recorded components. Never infer meaning from a name,
@@ -71,7 +72,7 @@ a log transform or a matching point value.
 In `plotting/_forest.py` pass this bit through `_row` to `_panel` and `_axis_label`.
 Use “Contrast” for an unknown quantity, including a shared axis with a custom row.
 Keep caller overrides, panel grouping, numeric annotations, transforms and null logic.
-Explain in `forest` and `docs/user-guide/plots.md`, pointing to `ratio()` for ratio semantics.
+Explain in `forest`, `docs/api/plotting.md` and `docs/user-guide/plots.md`, pointing to `ratio()` for ratio semantics.
 Extend the X245 tests with the three live/restored controls above (neutral axis fails now),
 an untransformed unknown, explicit difference and ratio, mixed rows, custom name and
 xlabel, and a withheld greedy fit. Compare annotations and references to each source,
@@ -101,8 +102,9 @@ draw caveats and `estimated_mechanism_plugin` withholding of CI and p-value.
 `inference/results.py::smooth_contrast` still promises equal p-values unconditionally.
 Specify in both the same positive quotient x/y, analytic gradient (1/y, −x/y²),
 log slope 1/h and same null on the original scale. Show both `scale="ratio"` and
-`transform=Transform.log()` with `wald_test(null=1)`. The user guide already explains
-the defaults. On X267's fit these two custom calls agree at 1 (7.09188e-7) and 1.2
+`transform=Transform.log()` with `wald_test(null=1)`. Put the executable comparison in the existing
+`docs/user-guide/inference.md` example, which supplies the two risks, and link it from
+the technical reference. On X267's fit these two custom calls agree at 1 (7.09188e-7) and 1.2
 (.00335561). Implicit zero for the transformed call raises ValueError and exports NaN.
 Run the worked comparison as a documentation check (the unqualified default comparison
 fails today). Extend `test_contrast_conveniences.py::TestTransforms` to the second null,
@@ -132,9 +134,10 @@ In `sensitivity/missingness.py::missingness_tilt` materialize X286's readings on
 pass the same triples into `sensitivity/_objects.py::MissingnessTilt.build`. Append
 `interval_status` to the column tuples before shared frame emission. Use `original`
 at zero when the fit supplies inference, `diagnostic` for plug-in spreads including
-withheld zero rows, and `targeted_licensed` or `targeted_descriptive` from
+withheld zero rows, and `targeted` or `targeted_descriptive` from
 `Resolution.licensed` keyed by exact (estimand, nonzero gamma). Reuse a reading for
-duplicates. Use per-estimate statuses at zero. Leave `_tilt_payload`, tipping searches,
+duplicates. Document all four values and that `descriptive` lists the
+`targeted_descriptive` pairs. Use per-estimate statuses at zero. Leave `_tilt_payload`, tipping searches,
 registry, support, summary and plot logic unchanged. Document the column on the function,
 object, facade, `docs/user-guide/sensitivity.md` and `technical-reference/validation-methods.md`.
 
