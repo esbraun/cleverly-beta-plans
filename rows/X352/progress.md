@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: claimed, S1. Plan rev 3 answers the first review.
+- State: claimed, S1. Plan rev 4 answers both reviews.
 - Branches: `claude/project-thread-4ydajo` in this repo. No library branch.
 - Open PRs: none.
 - Running jobs: none.
@@ -17,3 +17,4 @@ One dated entry per step, newest last.
 - 2026-12-28: plan rev 1, with a random search of 11,000 laws and package fits of 11 cells.
 - 2026-12-28: plan review of rev 1 and plan rev 2.
 - 2026-12-28: plan rev 3, all numbers repeated with X334's plan rev 7.
+- 2026-12-28: second plan review and plan rev 4.
