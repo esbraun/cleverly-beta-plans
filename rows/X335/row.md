@@ -3,7 +3,7 @@ priority: S1
 title: Check the learned regimen's variance for the covariance between folds
 status: free; plan rev 5 final; waits for the code of X332 in cleverly-tmle main
 owner: none
-next: code and tests by plan sections 3 and 4, in a fresh session, once [X332](../X332/row.md) is on main; then the implementation review, the independent review, the sizing pilot and the study
+next: code and tests by plan sections 3 and 4, in a fresh session, once [X332](../../archive/closed/2026-12-28-X332.md) is on main; then the implementation review, the independent review, the sizing pilot and the study
 ---
 
 ## Log
