@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: implementation started on branch `codex/x334` from cleverly-tmle `ad1a0f39`; plan rev 10 is final
+status: implementation started on branch `codex/x334` from cleverly-tmle `ad1a0f39`; plan rev 11 is final
 owner: local builds
 next: code, tests and the study's declaration (section 8 of the plan, steps 2 and 3), then the review of the finished change; no study runs yet
 ---
@@ -24,3 +24,4 @@ next: code, tests and the study's declaration (section 8 of the plan, steps 2 an
 - 2026-12-28: the [repeat](independent-plan-review-repeat.md) of the challenge, on rev 9, gave 1 blocker and 3 majors. Its [check](independent-plan-review-repeat-check.md) confirmed no blocker, 2 majors and 2 minors, all found by the repeat. Majors: ordering by the treatment chance before its bound can remove an added variance that the old order gave (coverage .942 to .755 at one law, repaired by reading both orders), and the first 200 replicates cannot settle a registered verdict. Hold cleared.
 - 2026-12-28: plan rev 10 takes both repairs of that check unchanged: the node weights are ordered by the bounded chance and by the chance before the bound, and the refits read every registered replicate that can turn. The plan phase is complete.
 - 2026-12-28: claimed for the build. The gates that read an SE or a length, and the groups with a low r, are listed before any library code (plan section 5).
+- 2026-12-28: plan rev 11 answers three questions of the build: which chance to be observed orders the units and what to do where a fit has none at the other level, the one repeated-split route that records its two means (the mean over splits of a learned rule), and when the groups with a low r are decided. The first two define cases that rev 10 left open, so the review of the finished change reads them.
