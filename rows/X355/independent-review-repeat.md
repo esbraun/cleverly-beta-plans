@@ -188,3 +188,153 @@ One persistent Bash shell through `exec_command` and `write_stdin`. The full com
 - `history`, `history -w`, `tail -1` for the command transcript
 
 Nothing was pushed. All temporary dependencies and scripts were removed from the working tree.
+
+# Part 2: the plan passage
+
+# Verdict — Correct weighting rule, incomplete specification and numerical evidence
+
+**0 blockers · 1 major · 2 minor**
+
+Commits reviewed
+
+- `cleverly-tmle` — `f8848395875a7e1fcb0f2703288898a7709c9222`
+- `cleverly-beta-plans` — `81103bc4669fdf47d5984288260fce2730c045d9`, X355 revision 11
+
+## Findings
+
+### Major — Section 18 omits the inputs needed to reproduce its numbers
+
+The fold sizes and late-start probabilities alone do not determine either number. They also require the weighted proportion untreated at the first visit in each fold, and the fold weight totals for the old calculation.
+
+With equal observation weights and untreated counts of 307, 150 and 143, I obtain
+
+\[
+U_{\mathrm{new}}
+=\frac{0+.3(150/300)+.6(143/300)}3
+=.145333,
+\]
+
+\[
+U_{\mathrm{old}}
+=\frac{.3(150)+.6(143)}{1200}
+=.109.
+\]
+
+These reproduce the passage. With exactly half untreated in each fold, the answers would instead be .150 and .1125.
+
+There is also a discrepancy with the pinned implementation's test, `tests/unit/test_unseen_history_share.py:676–723`. It uses late-start probabilities **.1, .3, .6** and unequal observation weights. Reconstructing its inputs gives .161907 and .160902. The test asserts agreement with the refitted move for SDR only.
+
+**Confidence:** High.  
+**Smallest fix:** Give the untreated counts and equal-weight assumption for the original example. Distinguish that example from the current test and specify which estimator produced the reported move.
+
+### Minor — Section 2.2 omits the positive-fold-mass condition
+
+The formula requires \(M_v=\sum_{i\in v}\omega_i>0\) for every fold.
+
+For two folds with weights \((1,1)\) and \((0,0)\), the second fold's weights are \(0/0\). The fold estimate itself is undefined. Globally positive weight does not suffice.
+
+`unseen_history.py:202–214` divides by the fold masses directly. The estimate constructors likewise require a defined weighted mean in each fold.
+
+**Confidence:** High.  
+**Smallest fix:** State that every evaluation fold must have positive total observation weight.
+
+### Minor — Section 2.2 overstates the scope of “every sum below”
+
+The working-model coefficient formulas are outside the supported fold-average target.
+
+`_coefficient_shifts` uses `fit.obs_weights` for both ordinary and signed loading sums. For equal observation weights and folds of 600, 300 and 300, these weights are 1 throughout, whereas the fold-average weights would be \(2/3,4/3,4/3\).
+
+This creates no incorrect supported result. `estimator.py:12273–12295` explicitly refuses `msm=` with the fold-average target.
+
+**Confidence:** High.  
+**Smallest fix:** Say “in every applicable unit-level sum for that target” and exclude working-model fits explicitly.
+
+## What I found sound
+
+### 1. Derivation and normalization — no finding
+
+Write \(z_i\) for the unit contribution to the estimate. Then
+
+\[
+\hat\psi
+=\frac1V\sum_v\frac{\sum_{i\in v}\omega_i z_i}{M_v}
+=\frac1n\sum_i
+\underbrace{\frac{n\omega_i}{VM_{v(i)}}}_{w_i}z_i.
+\]
+
+Consequently, if an empty-history prediction error of size \(\Delta\) changes the unit contribution by \(u_i\Delta\), its aggregate effect is \(U\Delta\).
+
+Each fold contributes \(n/V\) to the sum of weights. Thus
+
+\[
+\frac1n\sum_iw_i
+=\frac1V\sum_v\frac{M_v}{M_v}=1.
+\]
+
+This holds for every positive integer \(V\) and every admissible weighting with positive fold masses.
+
+Both `sequential.py:5443–5496` and `sdr.py:934–978` implement that fold-average estimate.
+
+The aggregation identity is exact. Agreement between \(U\) and the actual movement of a refitted estimator remains subject to the regression and weighting qualifications already stated in section 2.2.
+
+### 2. Audit of the subsequent sums
+
+| Form | Mathematical and implementation assessment |
+|---|---|
+| Ordinary \(U\) | **No finding.** `_weight_visits` obtains `_mean_weights` and `_cell_means` applies them before dividing by \(n\). |
+| Hazard paths | **No finding.** `_path_visits` uses `_mean_weights` for the overall and individual-history contributions. The hazard estimator separately refuses fitted policies and tuned caps. |
+| Tilt, raw and bounded | **No finding.** Both signed endpoints receive the same outer unit weights before absolute values and the maximum. The inner treatment-level sums defining \(D_i,q_{ia},r_i\) stay unchanged. Fitted-treatment tilts are outside the supported fitted-policy combination. |
+| Working model, ordinary | Scope finding above. The code uses ordinary observation weights. |
+| Working model, signed | Same scope finding. The two loading signs use ordinary observation weights. |
+| Contrast, ratio and restricted mean | **No finding.** Each component carries its own weighted \(U_c\). The outer sum \(\sum_c|\lambda_c|b_c\) needs no additional fold weighting. |
+| Shared last visit | **No finding.** `_weight_visits` stores weighted level contributions. `_last_visit` divides them by \(n\). The inference code multiplies each component's mass by its own gradient and computes the shared-error saving. |
+| Outcome SD and cutoff | **No finding.** The continuous-outcome SD retains its observation-weight definition. Neither the cutoff nor its standard-error comparison gets another fold-weight multiplier. |
+
+In particular, a contrast can compare a fold-average target with an ordinary target. Its two components must retain their respective weights, as the implementation does.
+
+### 3. Other targets — no finding
+
+`_mean_weights` branches on `plan.fold_average`. Otherwise it returns `weights / weights.mean()`.
+
+The distinction is by target, including fold-average tuned policies. A population-target tuned policy retains ordinary weights even when it has fold-specific nuisance fits.
+
+### 4. Equal folds and unchanged rule — no finding
+
+The two weight formulas coincide whenever every fold has the same total observation weight. Equal sizes and equal observation weights are sufficient.
+
+The cutoff, definition of empty histories, accumulation over visits, tilt treatment and shared-error calculation remain unchanged. Changing the weights can, of course, change whether a particular interval crosses the cutoff.
+
+### 5. Remaining boundary cases
+
+| Case | Assessment |
+|---|---|
+| One fold | **No finding.** Algebraically the formula reduces to ordinary weights. The fitted-policy target refuses one fold in `regimen.py:1525–1529,1583–1587`. |
+| Clusters | **No finding.** Clusters stay together in folds. The averaging remains over observation-weighted units within folds, with clustering handled in inference. Cluster imbalance can make fold masses substantially unequal. |
+| Repeated splits | **No finding.** `estimator.py:9348–9363` refuses `repeats > 1` for this split-dependent target. |
+| Individual zero weights | **No finding** provided each fold retains positive mass. Such rows contribute zero and do not establish history support. |
+
+## What I could not check
+
+I did not run the estimator or independently reproduce the actual refitted movement of .145. The arithmetic establishes the missing mass for the reconstructed example. The pinned test uses different inputs. I did not inspect any other file under `rows/X355`.
+
+## Commands and tools used
+
+One persistent Bash shell, Git, `grep`, `sed`, `head`, `tail`, Python and NumPy. No pushes.
+
+```bash
+git clone --filter=blob:none --no-checkout \
+  https://github.com/esbraun/cleverly-tmle.git /dev/shm/tmle2
+cd /dev/shm/tmle2
+git sparse-checkout set --no-cone '/*' '!/tests/canonical/*'
+git checkout --detach f8848395875a7e1fcb0f2703288898a7709c9222
+
+git clone --filter=blob:none \
+  https://github.com/esbraun/cleverly-beta-plans.git /dev/shm/plans2
+cd /dev/shm/plans2
+git checkout --detach 81103bc4669fdf47d5984288260fce2730c045d9
+git rev-parse HEAD
+
+sed -n '70,237p;576,$p' rows/X355/plan.md
+```
+
+Used `grep`, `git grep` and `sed` to trace the estimate constructors, weighting functions, inference calculations, target restrictions and the implementation's unit-test inputs. Short Python calculations checked the normalization, alternative untreated proportions and both numerical examples.
