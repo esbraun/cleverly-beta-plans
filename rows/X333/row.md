@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: waiting for independent review: the challenge of plan rev 4, before any code; branch `claude/project-thread-xxz89r`
+status: plan rev 5 due: the independent challenge of rev 4 is checked, 0 blockers and 2 majors; no code; branch `claude/project-thread-xxz89r`
 owner: thread "Replace singular matrix error for rare features"
-next: independent challenge of [plan.md](plan.md), then a check of its findings
+next: rev 5 closes M3 and M4 of [the check](independent-plan-review-check.md), the owner chooses the direction, then a repeat of the challenge on the changed text
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: independent challenge of [plan.md](plan.md), then a check of its findings
 - 2026-12-28: direction changed from refusing to reporting the estimate without the singular fold's own values. The coordinator chose it on the thread's recommendation. Eric was asked, has not answered, and has not approved it; he can choose the refusal until the code merges. The row is now statistical (plan rev 3).
 - 2026-12-28: the triage line "never a wrong number" is wrong. `TMLE(msm=)` with an arm-by-feature term depends on the coding of the feature under fold targeting when a fold holds it in one arm only, and at any targeting when only rows of weight 0 carry the feature.
 - 2026-12-28: plan review of rev 3: 5 majors, all adopted in rev 4. The refusal of an unidentified update now also covers pooled and in-sample fits, which report coding-dependent numbers today. X351 opened for the one-step walk.
+- 2026-12-28: independent challenge of plan rev 4 ([report](independent-plan-review.md)) and [its check](independent-plan-review-check.md): 0 blockers, 2 majors, 6 minors, by the check's severity. Majors found by the challenge: the bootstrap interval after R2 drops most replicates (M3), and C-TMLE and DR-TMLE left out although the default scheme reports coding-dependent numbers there (M4). No registered study draw is refused. The direction is still open.
