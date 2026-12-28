@@ -129,3 +129,18 @@ Revise the plan (rev 6) and keep the rule, its cuts and its study. Before any co
 No blocker, so no hold.
 
 **Not checked.** Several horizons and two causes together, replicate weights on the new contrasts, a weighted or confounded continuous dose, a score assessment with clusters, and the census of registered studies.
+
+## Remediation in plan rev 6
+
+| finding | answer |
+| --- | --- |
+| 1 | adopted. $\ell$ is the solved loading over $w\max H$, and the silent parts go through the walk's own linear map (2.2). The probes use it (`probes/hz.py`): no decision on the published hazard laws moved. On seven laws with two causes 1,211 of 1,253 silent differences are withheld and none of 482 varying ones. Study cell `hazard_causes`, three tests, the cost in section 1 |
+| 8 | adopted. The record reads `observed_design` and `observed_weights` (code row 9). Probed: 283 of 283 silent fits withheld, 0 of 717 varying. Study cell `continuous_dose` and a test. Contrasts from different designs are named as outside the rule, with a test |
+| E1 | adopted. Probed with the rule: every fit without an event is withheld and no varying one. Study cell `score_slope` at 2,000 rows with five folds, tests, S1 |
+| 2 | adopted: code row 14 with the tried patch, and a test on a contrast of two causes |
+| 3 | adopted: the probe reads `cell_outcomes`, which 2.2 names. The averages with two causes are in the results |
+| 4 | adopted: a reason of its own in `SCORE_REASONS` (code row 10), tests, and the log-ratio case |
+| 5 | adopted: the text says that the figure goes by rows and can err both ways |
+| 6 | adopted: the sum test goes by cell, the covariance of two causes is named, $D$ is called a bound and its cap a choice |
+| 7 | adopted: each gate has a fixed sample of its own, and one definition of "either way" serves pilot and study |
+| 9 | adopted: one table in 2a (4). It counts withholdings |
