@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: first part merged (cleverly-tmle PR 1344). Second part (R1, R4) in PR 1356 at `c1208ed3c0fa`, every review closed
+status: merged, cleverly-tmle PRs 1344 and 1356
 owner: thread "Build rare-feature fix for working models"
-next: merge PR 1356 with green CI, then close the row
+next: none
 ---
 
 ## Log
@@ -36,3 +36,4 @@ next: merge PR 1356 with green CI, then close the row
 - 2026-12-28: both majors of [the check](independent-part2-check.md) fixed at `41be5c578656` with the author's patch, their tests, the test of finding 4, one wording for the warning, and the texts. A repeat on that commit is due.
 - 2026-12-28: [repeat](independent-part2-repeat.md) of the fix `41be5c57`, [checked](independent-part2-repeat-check.md): 0 blockers, 0 majors, 2 minors. One patch closes them. The row's session deletes the hold when the branch has it unchanged; no further repeat.
 - 2026-12-28: [part2-repeat.patch](evidence-review/part2-repeat.patch) taken unchanged at `c1208ed3c0fa`. [The check of the repeat](independent-part2-repeat-check.md) asks for no further repeat, so the hold is cleared.
+- 2026-12-28: second part (R1, R4) merged as cleverly-tmle PR 1356, `635c98ffc23b`. Two remainders have their own rows: X356 (`DRTMLE` reads the coding of a modifier) and X366 (a validation fold of weight 0 in a fit without a working model).
