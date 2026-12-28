@@ -89,7 +89,14 @@ All 4 shards are read (236 studies), all with the tool at `df7b4bcf` or later, w
 
 - Shard 1 (`claude/project-thread-2qhz8i-ckpt` at `a7d2637c`): every verdict stands in `canonical-ltmle-competing`, `canonical-ltmle-competing-crossfit`, `canonical-multi-arm-drtmle`,
   `drtmle-foldwise` and `drtmle-foldwise-n1500`. The rate and noise-control cells of the two competing-risk studies are derived from the fits. Their readings lie far from their limits.
-- `few-cluster-arm-means` is too large to project at once and runs in 12 parts.
+- `few-cluster-arm-means`: every verdict stands (759 cells). Eight cells change status through one sample with four clusters and no event, whose estimate is now withheld as `constant_arm_cell_plugin`.
+- Shard 2 (`claude/project-thread-f6xayy-ckpt` at `a9d8e516`): none of its 11 studies needs a rerun. Two verdicts lie so near a limit that a resample of the draws changes them, and the change moves them by
+  less than their noise: the bias interval of `canonical-drtmle` `treatment_correct/ate` (.00492 against .00498) and the slope cell of `projection-methods` (read on 300 draws; 100 gave a false alarm).
+- Shard 3 (`claude/project-thread-5amm8k-ckpt` at `ce4e9ac4`): eight studies stand. `few-cluster-floor-tmle` is still being projected.
+- **Library defect found in `survival-node-bounds`.** 28 of 300 fits of the hazard model with node bounds no longer converge, against none before, and the study allows 1%. The likelihood check
+  (`loss_limit` in `hazard.py`) refuses correct Newton steps there. With the check off, all 300 converge and equal the library before the change. The committed result is right, so the library needs
+  the fix and the study needs no rerun. The library thread has the finding. After the fix, refit the 300 draws.
+- Shard 6 (`claude/project-thread-gec1dw-ckpt` at `4598f825`): `stratified-drtmle-foldwise` stands. Single estimates move by up to 1 SE, the mean by at most .007 SE.
 
 ## The few-events label
 
