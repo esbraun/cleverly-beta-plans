@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [One-step targeting of a projection depends on the units of its basis](scope.md)
-status: independent review closed at `09eeead5`; implementation review running; branch `claude/project-thread-w2yxc7`
+status: fixed after both reviews and a repeat, at `d8f23eef187a`; branch `claude/project-thread-w2yxc7`; a short repeat of the independent review is due
+hold: no launch and no merge until `evidence-review/repair.patch` is on the branch unchanged ([check](independent-review-check.md)), or a short repeat of what differs is clean
 owner: thread "Build coding-free one-step estimates fix"
-next: close the implementation review; then the PR, after cleverly-tmle 1344
+next: the short repeat of what differs from the patch; then the PR, after cleverly-tmle 1344
 ---
 
 ## Log
@@ -22,4 +23,4 @@ next: close the implementation review; then the PR, after cleverly-tmle 1344
 - 2026-12-28: claimed for implementation. It is built on X333's branch (cleverly-tmle PR 1344), whose R6 and rank helper it uses.
 - 2026-12-28: built and pushed at `52d55c52100a`, on top of X333's `56342e9b77fa`. The review diff is between those two commits. The implementation review and the independent review are due.
 - 2026-12-28: [independent review](independent-review.md) of the finished change, [checked](independent-review-check.md): 0 blockers, 1 major, 5 minors, by the check's severity. Major, found by the review of the finished change: under a declared rule, a shifted feature can hide an unsolved hazard equation. A tested patch closes it and two minors. The hold stays until the patch is taken.
-- 2026-12-28: repair patch compared: `6fde924b` equals it, and `09eeead5` changes only docstrings in `src/`, docs and tests. Hold deleted. A later change of the rule in `src/` needs a short repeat.
+- 2026-12-28: the patch is on the branch unchanged. The [implementation review and its repeat](implementation-review.md) found 3 majors, 2 in tests and 1 in a diagnostic that the patch recorded wrongly. All are fixed at `d8f23eef187a`, which changes `iterative.py` after the patch, so the hold stays for a short repeat.

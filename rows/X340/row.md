@@ -3,7 +3,7 @@ priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
 status: the patch of the repeat review is applied unchanged at cleverly-tmle `a3c27f4b` (PR 1329); Eric accepted a coverage of about .90 for intervals with a small reach
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: the pilot ([brief](brief-pilot.md)), the declaration, the run and the registration
+next: the pilot ([brief](brief-pilot.md)), the declaration, the run and the registration. PR 1329 merges after that
 ---
 
 ## Log
@@ -36,4 +36,4 @@ next: the pilot ([brief](brief-pilot.md)), the declaration, the run and the regi
 - 2026-12-28: Eric accepted a coverage of about .90 for the intervals that the reach shows, with the limit stated on the method page. The reach stays, and the [scope](scope.md) stands as amended.
 - 2026-12-28: [repeat](independent-review-repeat.md) of the independent review on `f1fe16cf` and its [check](independent-review-repeat-check.md): 0 blockers, 0 majors, 5 minors, all found by the repeat. The three raised floors stand: they fail at 3,000 draws by the study's own rule. No further repeat is due if the patch is taken unchanged.
 - 2026-12-28: the patch is on the branch at `a3c27f4b`, the brief pins it, and the 1% list is confirmed ([list](evidence/final/README.md)).
-- 2026-12-28: the repeat's patch compared at `a3c27f4b`: the commit equals the patch, and the only other commit since `f1fe16cf` puts one test back to main's version. Hold deleted.
+- 2026-12-28: `a3c27f4b` compared with the patch: identical. The one other commit since `f1fe16cf` puts a test back to main's version. The hold is deleted.

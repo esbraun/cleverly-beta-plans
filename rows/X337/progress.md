@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: all reviews are closed. The declared study is registered, with one red cell that has an owner. The screen of registered studies is read. Its probe is in for 4 of 7 shards, and it found one library defect: the likelihood check of the hazard walks refuses correct steps at bounded nodes.
+- State: all reviews are closed. The declared study is registered, with one red cell that has an owner. The screen of registered studies is read. Its probe is read for 5 of 7 shards. It found one library defect, fixed at `d6dc58b6`, and one study that needs a rerun, `longitudinal-mtp`.
 - Branches: cleverly-tmle `claude/project-thread-mf2t03` at `e2168c34`, with the study branch `claude/project-thread-31bgud` merged up to `60ba3cf3`. The runs use `12fe60a9`: change nothing that moves an estimate, an interval or the floor rule before the probe ends.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: probe shards 4, 5 and 7 ([study phase](study-phase.md)).
+- Running jobs: the rest of the probe (shard 5) and the rerun of `longitudinal-mtp` ([study phase](study-phase.md)).
 - Open decisions: none. The few-events label is set per estimate since `f48f605a`.
-- Next step: fix the likelihood check at bounded nodes, refit the 300 draws of `survival-node-bounds`, and read the last probe shards ([the brief](brief-probe.md)). Then the remaining rows of `recorded-before.md`, main merged, docs review, a merge slot, the PR and full CI.
+- Next step: run [the rerun](brief-rerun-mtp.md), read `cumulative-bound-rate` and the other studies of probe shards 4 and 5. Then the remaining rows of `recorded-before.md`, main merged, docs review, a merge slot, the PR and full CI.
 
 ## Decisions made while building
 
@@ -59,3 +59,4 @@ One dated entry per step, newest last.
 - The few-events label belongs to an estimate in longitudinal fits without a working model. A risk reads the solves of its own regimen, cause and horizon, a contrast both regimens, an isotonic level its whole curve, and a band everything. Before, a competing risk lost its label through the other cause (canonical-ltmle-competing). Point fits and working models keep one label. No number changes. The first per-cell counts of the screen are void: they marked a cell when any estimator of its key took the label.
 - 2026-12-28: screen shard 4 and probe shard 1 read, probe shards 4 to 7 filed; 31 studies recorded as standing at `60ba3cf3` ([study phase](study-phase.md)).
 - 2026-12-28: probe shards 2 and 6 read, shard 3 nearly; the probe found that the likelihood check of the hazard walks breaks fits with node bounds. The merge waits for the fix ([study phase](study-phase.md)).
+- 2026-12-28: probe shards 3 and 7 read. The node-bound defect is fixed and its 300 draws refitted. `longitudinal-mtp` needs a rerun: its overfitting control failed only through the old clip ([brief](brief-rerun-mtp.md)).

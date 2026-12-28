@@ -92,11 +92,19 @@ All 4 shards are read (236 studies), all with the tool at `df7b4bcf` or later, w
 - `few-cluster-arm-means`: every verdict stands (759 cells). Eight cells change status through one sample with four clusters and no event, whose estimate is now withheld as `constant_arm_cell_plugin`.
 - Shard 2 (`claude/project-thread-f6xayy-ckpt` at `a9d8e516`): none of its 11 studies needs a rerun. Two verdicts lie so near a limit that a resample of the draws changes them, and the change moves them by
   less than their noise: the bias interval of `canonical-drtmle` `treatment_correct/ate` (.00492 against .00498) and the slope cell of `projection-methods` (read on 300 draws; 100 gave a false alarm).
-- Shard 3 (`claude/project-thread-5amm8k-ckpt` at `ce4e9ac4`): eight studies stand. `few-cluster-floor-tmle` is still being projected.
-- **Library defect found in `survival-node-bounds`.** 28 of 300 fits of the hazard model with node bounds no longer converge, against none before, and the study allows 1%. The likelihood check
-  (`loss_limit` in `hazard.py`) refuses correct Newton steps there. With the check off, all 300 converge and equal the library before the change. The committed result is right, so the library needs
-  the fix and the study needs no rerun. The library thread has the finding. After the fix, refit the 300 draws.
+- Shard 3 (`claude/project-thread-5amm8k-ckpt` at `ce4e9ac4`): none of its ten studies needs a rerun.
+  - `few-cluster-floor-tmle`: the change withholds the `DRTMLE` interval as `separated_score_plugin` on five of 100 draws of `drtmle_known__equal10__j4__t_reference`, and the study counts a withheld
+    interval as a miss. So that cell would likely fail its .90 bound. No rerun: the interval is withheld by design, the count of 4 already fails on the other size law, and the shipped floor is 9.
+  - `survival-node-bounds` showed a library defect. 28 of 300 fits of the hazard model with node bounds no longer converged, against none before: the likelihood check (`loss_limit` in `hazard.py`)
+    refused correct Newton steps. Fixed at `d6dc58b6` of the library branch. All 300 draws were refitted there: every fit converges and every estimate and standard error equals the one before the
+    change. The fix changes no walk without node bounds, so the other probe readings hold.
 - Shard 6 (`claude/project-thread-gec1dw-ckpt` at `4598f825`): `stratified-drtmle-foldwise` stands. Single estimates move by up to 1 SE, the mean by at most .007 SE.
+- Shard 7 (`claude/project-thread-dugk8x-ckpt` at `5cc515c5`): 12 of its 13 studies stand, and **`longitudinal-mtp` needs a rerun** ([brief](brief-rerun-mtp.md)).
+  - Its control `crossfit_overfitting/in_sample_control` must understate the standard error (ratio below .75) and cover at least .15 less than the cross-fitted fit. On 300 draws the ratio goes from .66 to
+    1.18 and coverage from .65 to .96. The cross-fitted fit does not move.
+  - Why: the learner reproduces every outcome in sample. The old fixed clip at .005 turned that perfect fit into false residuals, and targeting then moved the estimate by about 1.7 standard errors. The
+    resolved floor does not clip it, so the estimate is the plug-in. The control failed because of the clip and not because of overfitting.
+  - The rerun will most likely publish the control red. No support row cites the pair: the `G10` rows cite `interval_calibration`. A control that shows overfitting under the new floor needs a new design.
 
 ## The few-events label
 
