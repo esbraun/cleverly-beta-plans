@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: waiting for independent review of cleverly-tmle `e10062d36b03` (merge base `e5b8b2c1`): R2, R3, R5 and R6; branch `claude/project-thread-mb414w`
+status: first part reviewed, nothing open at cleverly-tmle `56342e9b77fa` (PR 1344); merges after cleverly-tmle 1340; branch `claude/project-thread-mb414w`
 owner: thread "Build rare-feature fix for working models"
-hold: no launch and no merge until the independent review is checked
-next: close the findings of the implementation review and the independent review, then open the first PR ([progress.md](progress.md)); R1 and R4 wait for the owner's choice
+next: merge PR 1344 after cleverly-tmle 1340 with green CI. R1 and R4 wait for the owner's choice
 ---
 
 ## Log
@@ -22,3 +21,8 @@ next: close the findings of the implementation review and the independent review
 - 2026-12-28: plan rev 6 writes in the five points of [the check of the repeat](independent-plan-review-repeat-check.md). The plan phase is done.
 - 2026-12-28: claimed for implementation. Rank raised from S3 to S2 by the audit's own scale: default-scheme fits report a wrong number (one `DRTMLE` fit gave 33.89 or -0.18 by the coding of the feature alone), and the label reads `experimental`, not `supported`. X351 has the same rank for the same reason. The S3 of the triage rested on "never a wrong number", which the plan reviews disproved.
 - 2026-12-28: R2, R3, R5 and R6 built and pushed at `e10062d36b03`. The implementation review and the independent review are due; the second should read the bootstrap accounting (R5).
+- 2026-12-28: [implementation review](implementation-review.md) at `e10062d36b03`: 1 blocker, 3 majors, 3 minors, all fixed at `f7f3e0afcec0`. The blocker: rank failures of a conditional contrast inside a stratum were not counted for R5, so a stratified fit showed an interval the rule withholds. A repeat review of the fixes is due.
+- 2026-12-28: [independent review](independent-review.md) of the first part and its [check](independent-review-check.md) at `f7f3e0af`: 1 blocker, closed there, 1 major, 3 minors. The blocker is the one the implementation review found as well. The major was found by the independent review of the finished change and is open: under fold targeting the failure of a fold's own report counts as a lost working model, and withholds an interval that the plan's R5 does not cover. The hold stays for the repeat on that fix.
+- 2026-12-28: the open major and two minors of [the check](independent-review-check.md) are fixed at `99c12bd271e9` with its tried patch. The repeat that reads finding 2 and clears the hold is due.
+- 2026-12-28: [repeat of the independent review](independent-review-repeat.md) at `99c12bd2` and its [check](independent-review-repeat-check.md): 1 major. The fix of finding 2 also stopped counting a stratum that the model's own rank check refuses. A tested patch is in `evidence-review/stratum_count.patch`. The hold stays until it is on the branch.
+- 2026-12-28: hold cleared. The commit `99c12bd2..56342e9b` was read against `evidence-review/stratum_count.patch` and is the same.

@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: plan rev 2 written, repeat of the plan review next
+status: waiting for independent review of the plan, commit `af877fed`
 owner: thread "Plan fix for event-free thin nodes [X353]"
-next: repeat review of [plan.md](plan.md), then the independent challenge
+next: independent challenge of [plan.md](plan.md) rev 5, then its checked findings
 ---
 
 ## Log
@@ -14,3 +14,7 @@ next: repeat review of [plan.md](plan.md), then the independent challenge
 - 2026-12-28: [Plan](plan.md) rev 1. It bounds the hidden error, not the variance. [X357](../X357/scope.md) opened for the label of a policy that rests on few followers.
 - 2026-12-28: [Plan review](plan-review.md): 1 blocker, 4 majors, all found by the plan review. The bound failed when a few followers carry most of the weight. The study could not see that. A path with nobody left was not named. The primary's gate was undefined. Two study cells lost too many fits.
 - 2026-12-28: Plan rev 2 answers them: cuts by the policy's share, as in X334, a cell for a path with nobody left, and seven piloted study cells.
+- 2026-12-28: [Repeat of the plan review](plan-review-2.md): 1 blocker, 4 majors. The cuts by share fail when the risk sits with the smaller share. Static plans have the same fault. Empty paths were counted by rows and not by followers. A few-cluster study was classified wrongly. The study could not see the first fault.
+- 2026-12-28: Plan rev 3 answers them: cuts by the weight at the plan, for static plans too, and a study cell with the shares swapped.
+- 2026-12-28: [Second repeat](plan-review-3.md): 0 blockers, 1 major. The order of the cuts used the bounded treatment chance. Plan rev 4 answers it.
+- 2026-12-28: [Third repeat](plan-review-4.md): 0 blockers, 1 major, a rounding that merged the cuts beside a fitted chance of 0. Closed in plan rev 5 by the corrected rule and a test. The plan review is done; rev 5 (`af877fed`) waits for the independent challenge.

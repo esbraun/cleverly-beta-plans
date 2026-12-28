@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: Check the learned regimen's variance for the covariance between folds
-status: waiting for independent review (plan rev 4, repeat on its changes only)
-owner: thread "Plan learned regimen interval fix [X335]"
-next: one short repeat of the challenge on rev 4 (section 5 and the changed sentences of section 2). The code waits for [X332](../X332/row.md) on main
+status: free; plan rev 5 final; waits for the code of X332 in cleverly-tmle main
+owner: none
+next: code and tests by plan sections 3 and 4, in a fresh session, once [X332](../X332/row.md) is on main; then the implementation review, the independent review, the sizing pilot and the study
 ---
 
 ## Log
@@ -16,3 +16,5 @@ next: one short repeat of the challenge on rev 4 (section 5 and the changed sent
 - 2026-12-28: the plan review's repeat found all 16 answers good and 4 minors, fixed in rev 3. The review is closed. Plan rev 3 (the commit that adds this line) waits for its independent challenge.
 - 2026-12-28: [independent challenge](independent-plan-review.md) of rev 3 and its [check](independent-plan-review-check.md): 0 blockers, 3 majors, 9 minors, so no hold. The challenge found the three majors, all in the study: the rare arm with a known mechanism is a fit that the package refuses at its default bound; red cells for a rare arm and three options would ship at any value; fits that show no interval are not counted, and one such draw would stop the run. They close before the study is declared. The repair itself reproduces with new seeds.
 - 2026-12-28: plan rev 4 (the commit that adds this line) answers all 12 checked findings. The study diagnoses every red cell, floors a tolerated miss, counts fits without an interval, and gives the rare arm 64,000 draws. It waits for the repeat of the challenge.
+- 2026-12-28: [repeat of the independent plan review](independent-plan-review-repeat.md) [checked](independent-plan-review-repeat-check.md): 0 blockers, 0 majors, 4 minors. Four sentences to write in, no further plan review.
+- 2026-12-28: the repeat of the challenge is [checked](independent-plan-review-repeat-check.md): 4 minors, taken in plan rev 5, which is final. The study needs about 104 CPU-hours for the sizing pilot and 235 for its cells.

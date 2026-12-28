@@ -67,3 +67,25 @@ Run on cleverly-tmle main `e5b8b2c1`, Python 3.13, scikit-learn below 1.10. Ever
 | `protoplug.py` | a pytest plugin that names the tests whose fits have U of .5 / sqrt(n) or more, and changes nothing | plan, section 4 |
 
 `rows.py` does not reach nine working-model rows (G42), whose cases do not stop at the first fit.
+
+## Rev 6: the share from the fit's own weights
+
+`proto3.py` is the rule of rev 6: the weight before its bound, the net term of a tilt, the held cells. Rev 5's version is in git, and the numbers here are of rev 6. The scripts below import it and need `PYTHONPATH` with this folder, the checkout's `src` and its root. Where a script of an earlier revision has a successor here, the plan uses the successor.
+
+| script | what it does | result |
+| --- | --- | --- |
+| `proto3.py` | the mass per unit from the weights or the hazard paths, and $B$ of each mean. On the paths a separate survival model stands in for the fit's hazards | used by the others |
+| `detect.py` | $U$ and $B$ on each law of the plan | plan, 2.2, case table |
+| `hzl.py 5` | the challenge's law with a covariate after baseline, hazard model (`one_step`) and iterated mean | $U$ .1901, real move .1893, $B$ 6.9, both models |
+| `doses5.py 20`, `few_holders5.py 20` | the laws of the first review | every sample flagged; coverage today .70 and .55 (five levels, n = 300), .70 and .70 (1,000); .65 and .65 (rare first treatment, n = 500), .25 and .05 (2,000), hazard and iterated mean |
+| `harm5.py iter 40 4`, `harm5.py hazard 30 4` | coverage of the reported limits by $B$, on the late-start law and the challenge's law | plan, 2.2, harm tables |
+| `cost5.py iter 25 4`, `cost5.py hazard 12 4` | real fits where every history is possible, reported limits and `supplies_inference`. `sum.py` reads its output | plan, 2.2, cost table |
+| `horizon5.py TAG FITSET FIRST LAST` | the registered long-horizon arms, every draw fitted by the study's own call | plan, 5. $B$ of the registered contrast at most .31 |
+| `cluster5.py DESIGN DRAWS CLUSTERS` | `few_cluster_longitudinal_designs`, each sample with an empty history fitted by the study's four fits | plan, 5 |
+| `htv.py` | `canonical_hazard_time_varying`, three levels | no empty history in 120 samples |
+| `tr.py 3` | the challenge's law with bounds of .1 and .2: $U$ against the move | .195 against .196 with an interaction in the earlier regression, .06 and .04 without. Read the column U |
+| `bounded.py .25 2000 .98 .1 100` | the fourth review's law with a true share of .059: intervals still shown | 0 of 100. With `500 .98 auto` 19, coverage .95, and with `1000 .99 auto` 13, coverage .69 |
+| `tilt_known.py`, `tiltm.py` | the net term of a tilt, with declared and fitted probabilities. `tiltm.py` needs `uw.py` of the check | plan, 2.2, tilt table |
+| `ipsicount.py` | the smallest treatment history in the tilt studies | at least 69 rows |
+
+The comparisons of $U$ with the real move of an estimate, for the challenge's law, tilts and working models, are in the scripts printed in [the check of the challenge](../independent-plan-review-check.md).
