@@ -1,0 +1,80 @@
+diff --git a/tests/studies/few_cluster_longitudinal_record.py b/tests/studies/few_cluster_longitudinal_record.py
+index 42dac4f3..b10c99d2 100644
+--- a/tests/studies/few_cluster_longitudinal_record.py
++++ b/tests/studies/few_cluster_longitudinal_record.py
+@@ -1151,6 +1151,7 @@ def record_differences(
+     lost = lost.assign(estimand=lost["estimand"].fillna(""))
+     chosen = everything if replayed is None else list(replayed)
+     moments = read_rows(here / MOMENTS)
++    out += _draw_differences(moments, lost, timing)
+     split = {
+         PROPERTIES: _by_key(
+             summary.assign(stem=summary["cell"].str.rsplit("__", n=1).str[0]), "stem"
+@@ -1194,6 +1195,33 @@ def record_differences(
+     return out
+ 
+ 
++def _draw_differences(
++    moments: pd.DataFrame, lost: pd.DataFrame, timing: pd.DataFrame
++) -> list[str]:
++    """The cells of the whole record whose kept and lost draws are not each requested draw once,
++    read off the counts and the two sums of the draw ids. No key is replayed for it."""
++    kept = moments.groupby("cell")[["present", "rid1", "rid2"]].sum()
++    parts = pd.Series(kept.index, index=kept.index).str.extract(
++        r"^([^-]+-[^-]+)-(.*)(__[^_]+(?:_step)?__j[0-9]+)$"
++    )
++    owner, estimand = parts[0] + parts[2], parts[1]
++    ids = lost["replicate"].astype(float)
++    rows = pd.DataFrame({"present": 1.0, "rid1": ids, "rid2": ids**2})
++    whole = lost["estimand"] == ""
++    fits = _configurations(lost)
++    gone = rows[whole].groupby(fits[whole]).sum().reindex(owner).fillna(0.0).to_numpy()
++    alone = rows[~whole].groupby([fits[~whole], lost.loc[~whole, "estimand"]]).sum()
++    both = pd.MultiIndex.from_arrays([owner, estimand])
++    gone = gone + alone.reindex(both).fillna(0.0).to_numpy()
++    draws = pd.Series(timing["replicates"].to_numpy(dtype=float), index=_configurations(timing))
++    n = draws.reindex(owner).to_numpy()
++    want = np.column_stack([n, n * (n - 1) / 2, (n - 1) * n * (2 * n - 1) / 6])
++    wrong = kept.index[~np.isclose(kept.to_numpy() + gone, want, rtol=0, atol=0.5).all(axis=1)]
++    if not len(wrong):
++        return []
++    return [f"{len(wrong)} cells of the record miss draws, e.g. {list(wrong[:3])}"]
++
++
+ def _looks_differences(
+     all_looks: pd.DataFrame, summary: pd.DataFrame, timing: pd.DataFrame
+ ) -> list[str]:
+diff --git a/tests/unit/test_few_cluster_longitudinal_record.py b/tests/unit/test_few_cluster_longitudinal_record.py
+index 985fac65..a6eddea7 100644
+--- a/tests/unit/test_few_cluster_longitudinal_record.py
++++ b/tests/unit/test_few_cluster_longitudinal_record.py
+@@ -533,8 +533,10 @@ def _rerun(settings: dict, chosen, first: Path, root: Path) -> SimpleNamespace:
+     scripted = _script
+ 
+     def script(own: str, sizes: str, clusters: int, estimand: str, position: int) -> dict:
+-        scale = {"scale": 0.3} if position == 2 else {}
+-        return scripted(own, sizes, clusters, estimand, position) | scale
++        change = {"scale": 0.3} if position == 2 else {}
++        if clusters == 5:
++            change["whole"] = 90  # the first run lost no fit here
++        return scripted(own, sizes, clusters, estimand, position) | change
+ 
+     with pytest.MonkeyPatch.context() as patch:
+         patch.setattr(looks, "_commit", lambda: "b" * 40)
+@@ -593,6 +595,16 @@ def test_a_rerun_replaces_its_configurations_and_no_other(run, rerun) -> None:
+     ]
+ 
+ 
++def test_a_record_with_the_first_runs_losses_is_caught(run, rerun, tmp_path: Path) -> None:
++    """No key is replayed, so the check of the whole record alone must see it."""
++    here = tmp_path / "record"
++    shutil.copytree(rerun.here, here)
++    settings = run.settings | {"replayed": []}
++    assert record.record_differences(here, **settings) == []
++    shutil.copy(run.here / record.LOST, here / record.LOST)
++    assert any("miss draws" in text for text in record.record_differences(here, **settings))
++
++
+ def test_a_reruns_reds_raise_the_floor(run, rerun) -> None:
+     """The third estimate reads red at 6 clusters in the rerun alone."""
+     spec = run.settings["spec"]

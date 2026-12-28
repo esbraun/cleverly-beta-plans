@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: study registered, 106 of 108 gates pass; screen read; a defect with node_bounds= fixed; one control of longitudinal-mtp to rerun; change at cleverly-tmle `claude/project-thread-mf2t03` `3c04a6b5`
+status: study registered, 106 of 108 gates pass; screen, probe and reviews closed; one control of longitudinal-mtp in rerun; change at cleverly-tmle `claude/project-thread-mf2t03` `ad53fe10`
 owner: thread "Build wide-bounds interval fix [X337]"
-next: the last probe part and that rerun, then the docs review, full CI and the merge
+next: read that rerun, then the docs review, full CI and the merge
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: the last probe part and that rerun, then the docs review, full CI and the 
 - 2026-12-28: the few-events label is set per estimate in longitudinal fits (`f48f605a`). No estimate or interval changes, so the study and the screen stay valid.
 - 2026-12-28: [independent review of the label change](independent-review-label.md) (`e2168c34`) and its [check](independent-review-label-check.md) at `c4a21b71`: 0 blockers, 1 major, fixed there. The change may merge from this side. An optional [patch](evidence-review/label/fix.patch) corrects one docstring and adds two tests. The few-rows label of copies inside a contrast is [X363](../X363/scope.md).
 - 2026-12-28: the probe of registered studies found that the likelihood check refused right steps in fits with `node_bounds=` (28 of 300 `survival-node-bounds` draws). Fixed at `d6dc58b6`, reviewed twice: all 300 converge and equal the library before the change. Only fits with `node_bounds=` can move.
+- 2026-12-28: [independent review of `d6dc58b6`](independent-review-bounds.md) (bounded hazard nodes) and its [check](independent-review-bounds-check.md) at `3c04a6b5`: 0 blockers, 1 major (tests), 2 minors. No estimate or converged flag needs to move. Take [the patch](evidence-review/bounds-fix.patch) (text and tests); the commit may merge from this side.

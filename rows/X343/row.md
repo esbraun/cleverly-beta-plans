@@ -3,7 +3,7 @@ priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
 status: waiting for independent review of the finished change, cleverly-tmle `440a2eeb`, merge base `f51e492a`
 owner: X343 implementation thread
-next: findings of the implementation review and the independent review, then the study's sizes, design review and runner brief
+next: findings of the independent review; sizes of the two larger hazard cells; repeat of the design review; runner brief
 hold: no launch and no merge until the independent review is checked
 ---
 
@@ -26,3 +26,4 @@ hold: no launch and no merge until the independent review is checked
 - 2026-12-28: [independent review 4](independent-plan-review-4.md) and its [check](independent-plan-review-4-check.md): keep the rule, the red route is fair. Two minors: two numbers for the study page and a table of the five noise bounds. No further plan review is due.
 - 2026-12-28: [independent review of plan rev 9](independent-plan-review-4.md), [checked](independent-plan-review-4-check.md) against rev 10: 0 blockers, 0 majors, 2 minors. The rule stays. The finished change waits for its reviews.
 - 2026-12-28: [implementation review](implementation-review.md): 1 blocker (a crash in small arms), 6 majors, 4 minors, all fixed at `440a2eeb`, which the independent review reads.
+- 2026-12-28: [design review](design-review.md): 1 blocker and 7 should-fix, handled at `d2ae27d3`. The library code under the independent review did not change.
