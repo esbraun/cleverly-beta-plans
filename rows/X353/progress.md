@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 5, reviewed, waiting for the independent challenge.
+- State: plan rev 5, challenged and checked. 0 blockers, 5 majors.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: independent challenge, then close its checked findings.
+- Next step: rev 6 with the amendments of [the check](independent-plan-review-check.md), then a short repeat.
 
 ## Log
 
@@ -19,3 +19,4 @@ One dated entry per step, newest last.
 - 2026-12-28: repeat review: 1 blocker, 4 majors. Rev 3 orders the cuts by weight; all pilots run again.
 - 2026-12-28: second repeat: 1 major. Rev 4 orders by the chance before the bound; no pilot changes.
 - 2026-12-28: third repeat: 1 major, closed in rev 5. Plan sent for the independent challenge.
+- 2026-12-28: independent challenge checked: 0 blockers, 5 majors, 4 minors. No hold.
