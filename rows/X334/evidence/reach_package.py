@@ -40,7 +40,7 @@ def one(a):
     e=[v for kk,v in r.estimates.items() if kk.startswith("ate")][0]
     if "[st" in e.name: tr=-tr
     gap=(p1-p0)[k];gh=pd.Series(A).groupby(k).transform("mean").to_numpy();lb=5/(np.sqrt(n)*np.log(n));gh=np.clip(gh,lb,1-lb);Q=pd.Series(Y).groupby([k,A]).transform("mean").to_numpy();res=Y-Q
-    ad=sum(group(np.maximum(sg*(gap if lv else -gap),0),gl,np.where(A==lv,Y,np.nan),np.where(A==lv,res,0),n) for lv,gl in((1,gh),(0,1-gh)) for sg in(-1,1))
+    ad=sum(group(np.maximum(sg*(gap if lv else -gap),0),gl,np.where(A==lv,Y,np.nan),np.where(A==lv,res,0),n,None,pd.Series(np.where(A==lv,Y,np.nan)).groupby(k).transform('mean').fillna(.5).to_numpy()) for lv,gl in((1,gh),(0,1-gh)) for sg in(-1,1))
     sl,sc="",np.nan
     if i<200:
         keep=np.abs(gap)>1e-9;fs=f[keep].reset_index(drop=True);cs=[c for c in C3 if fs[c].nunique()>1]
