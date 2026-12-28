@@ -1,10 +1,13 @@
 ---
-title: A doubly robust projection depends on the coding of its basis
-status: free
-owner: none
-next: plan
+priority: S2
+title: [A doubly robust projection depends on the coding of its basis](scope.md)
+status: claimed: triage and plan; branch `claude/project-thread-ajdwu6`
+owner: thread "Fix coding-dependent doubly robust projections"
+next: plan review of rev 1
 ---
 
 ## Log
 
 - 2026-12-28: X356 opened.
+- 2026-12-28: claimed. Triage at cleverly-tmle `581e1a3a`: real, S2, statistical. Recoding the basis alone moves the slope by a median of up to 2 standard errors and at most 5, also with a declared mechanism, where the interval is shown.
+- 2026-12-28: plan rev 1. X359 opened for the unstable alternation, which the trial runs found.

@@ -1,0 +1,100 @@
+Output of the scripts here at cleverly-tmle 581e1a3a, one thread each, 2026-12-28. Each == line gives the script and its arguments.
+== coding 3 linear,tree
+linear both normal 2 user basis: median 5.2e-01 max 5.1e+00 canonical basis: median 4.1e-15 max 5.2e-15 | SE ratio over codings, user: max 1.30 {'stall', 'cap', 'tolerance'}
+linear both binary 2 user basis: median 4.3e-02 max 1.4e-01 canonical basis: median 2.3e-14 max 3.4e-14 | SE ratio over codings, user: max 1.01 {'cap', 'tolerance'}
+linear both normal 3 user basis: median 3.1e-02 max 7.9e-01 canonical basis: median 2.3e-13 max 2.5e-13 | SE ratio over codings, user: max 1.04 {'stall', 'cap'}
+linear q_wrong normal 2 user basis: median 5.4e-02 max 3.6e-01 canonical basis: median 2.7e-15 max 3.7e-15 | SE ratio over codings, user: max 1.24 {'stall', 'cap', 'tolerance'}
+linear q_wrong binary 2 user basis: median 3.6e-01 max 7.9e-01 canonical basis: median 1.6e-14 max 2.0e-14 | SE ratio over codings, user: max 1.08 {'cap', 'tolerance'}
+linear q_wrong normal 3 user basis: median 5.9e-03 max 4.6e-01 canonical basis: median 7.8e-14 max 1.4e-13 | SE ratio over codings, user: max 1.11 {'stall', 'cap', 'tolerance'}
+linear g_wrong normal 2 user basis: median 4.9e-02 max 7.4e-02 canonical basis: median 4.6e-15 max 4.8e-15 | SE ratio over codings, user: max 1.08 {'cap', 'tolerance'}
+linear g_wrong binary 2 user basis: median 1.4e-01 max 2.5e-01 canonical basis: median 2.1e-14 max 2.9e-14 | SE ratio over codings, user: max 1.06 {'cap', 'stall', 'tolerance'}
+linear g_wrong normal 3 user basis: median 7.9e-05 max 3.1e-03 canonical basis: median 2.0e-13 max 2.2e-13 | SE ratio over codings, user: max 1.00 {'cap', 'tolerance'}
+tree both normal 2 user basis: median 1.1e+00 max 1.2e+00 canonical basis: median 3.4e-15 max 4.0e-15 | SE ratio over codings, user: max 1.28 {'stall', 'cap', 'tolerance'}
+tree both binary 2 user basis: median 1.3e+00 max 2.8e+00 canonical basis: median 2.5e-14 max 3.2e-14 | SE ratio over codings, user: max 1.45 {'cap'}
+tree both normal 3 user basis: median 5.1e-01 max 3.8e+00 canonical basis: median 1.9e-13 max 2.7e-13 | SE ratio over codings, user: max 6.88 {'cap'}
+tree q_wrong normal 2 user basis: median 8.8e-01 max 1.3e+00 canonical basis: median 2.1e-15 max 2.6e-15 | SE ratio over codings, user: max 1.22 {'cap', 'tolerance'}
+tree q_wrong binary 2 user basis: median 2.1e+00 max 2.5e+00 canonical basis: median 1.6e-14 max 1.8e-14 | SE ratio over codings, user: max 1.63 {'stall', 'cap', 'tolerance'}
+tree q_wrong normal 3 user basis: median 1.6e+00 max 1.9e+00 canonical basis: median 1.2e-13 max 1.2e-13 | SE ratio over codings, user: max 4.61 {'stall', 'cap'}
+tree g_wrong normal 2 user basis: median 1.2e+00 max 1.3e+00 canonical basis: median 4.2e-15 max 5.8e-15 | SE ratio over codings, user: max 1.22 {'cap', 'tolerance'}
+tree g_wrong binary 2 user basis: median 8.7e-01 max 1.6e+00 canonical basis: median 1.8e-14 max 3.4e-14 | SE ratio over codings, user: max 1.56 {'cap', 'tolerance'}
+tree g_wrong normal 3 user basis: median 1.2e+00 max 2.3e+00 canonical basis: median 1.6e-13 max 3.0e-13 | SE ratio over codings, user: max 8.79 {'stall', 'cap'}
+== truth
+both linear canon 50+10V n 24 bias +0.132 sd 0.225 rmse 0.261 mean se 0.123
+both linear canon own n 24 bias +0.132 sd 0.225 rmse 0.261 mean se 0.123
+both linear mix 50+10V n 24 bias +0.114 sd 0.217 rmse 0.245 mean se 0.124
+both linear mix own n 24 bias +0.115 sd 0.215 rmse 0.244 mean se 0.123
+both tmle   n 24 bias +0.127 sd 0.168 rmse 0.210 mean se 0.182
+both tree canon 50+10V n 24 bias +0.166 sd 0.175 rmse 0.242 mean se 0.146
+both tree canon own n 24 bias +0.166 sd 0.175 rmse 0.242 mean se 0.146
+both tree mix 50+10V n 24 bias +0.158 sd 0.146 rmse 0.215 mean se 0.154
+both tree mix own n 24 bias +0.170 sd 0.119 rmse 0.207 mean se 0.146
+g_wrong linear canon 50+10V n 24 bias +0.026 sd 0.115 rmse 0.118 mean se 0.110
+g_wrong linear canon own n 24 bias +0.026 sd 0.115 rmse 0.118 mean se 0.110
+g_wrong linear mix 50+10V n 24 bias +0.031 sd 0.115 rmse 0.119 mean se 0.110
+g_wrong linear mix own n 24 bias +0.026 sd 0.115 rmse 0.118 mean se 0.110
+g_wrong tmle   n 24 bias -0.052 sd 0.175 rmse 0.182 mean se 0.193
+g_wrong tree canon 50+10V n 24 bias +0.068 sd 0.164 rmse 0.178 mean se 0.118
+g_wrong tree canon own n 24 bias +0.068 sd 0.164 rmse 0.178 mean se 0.118
+g_wrong tree mix 50+10V n 24 bias +0.047 sd 0.273 rmse 0.277 mean se 0.137
+g_wrong tree mix own n 24 bias +0.072 sd 0.306 rmse 0.315 mean se 0.122
+== ties
+1, V                                 recodings 200, largest difference 1.0e-13, orthonormal to 2e-15, constant first True
+1, V                        weights  recodings 200, largest difference 7.1e-14, orthonormal to 2e-15, constant first True
+1, V, V2, V3                         recodings 199, largest difference 1.1e-12, orthonormal to 5e-16, constant first True
+1, V, V2, V3                weights  recodings 199, largest difference 3.2e-12, orthonormal to 2e-15, constant first True
+factor of 3, equal groups            recodings 200, largest difference 2.3e-11, orthonormal to 2e-16, constant first True
+factor of 3, equal groups   weights  recodings 200, largest difference 4.0e-13, orthonormal to 1e-15, constant first True
+factor of 6, equal groups            recodings 200, largest difference 1.5e-11, orthonormal to 3e-16, constant first True
+factor of 6, equal groups   weights  recodings 200, largest difference 5.3e-13, orthonormal to 1e-15, constant first True
+factor of 4, unequal                 recodings 199, largest difference 9.5e-13, orthonormal to 5e-15, constant first True
+factor of 4, unequal        weights  recodings 199, largest difference 2.7e-13, orthonormal to 1e-15, constant first True
+two balanced binaries                recodings 200, largest difference 4.8e-11, orthonormal to 5e-15, constant first True
+two balanced binaries       weights  recodings 200, largest difference 8.0e-13, orthonormal to 7e-16, constant first True
+symmetric V                          recodings 200, largest difference 1.6e-13, orthonormal to 7e-16, constant first True
+symmetric V                 weights  recodings 200, largest difference 1.3e-13, orthonormal to 4e-15, constant first True
+no constant: V, W                    recodings 200, largest difference 8.9e-14, orthonormal to 2e-15, constant first False
+no constant: V, W           weights  recodings 200, largest difference 1.5e-13, orthonormal to 1e-15, constant first False
+calendar year                        recodings 200, largest difference 6.5e-08, orthonormal to 1e-13, constant first True
+calendar year               weights  recodings 200, largest difference 1.9e-08, orthonormal to 5e-14, constant first True
+one term                             recodings 200, largest difference 6.7e-16, orthonormal to 0e+00, constant first True
+one term                    weights  recodings 200, largest difference 2.2e-16, orthonormal to 2e-16, constant first True
+== study_law 4
+['dr_known_4k', 'dr_both_4k', 'dr_slow_4k', 'dr_glm_4k']
+dr_known_4k user coding moves, SE: median 1.2e-04 max 1.6e-03 | jitter median 1.0e-05 max 2.9e-04 ['cap', 'tolerance']
+dr_known_4k canon coding moves, SE: median 8.8e-16 max 1.8e-15 | jitter median 1.0e-05 max 2.9e-04 ['cap', 'tolerance']
+dr_known_4k canonical against the study's coding, SE: median 1.1e-10 max 1.7e-08
+dr_both_4k user coding moves, SE: median 2.8e-06 max 5.9e-06  ['stall', 'tolerance']
+dr_both_4k canon coding moves, SE: median 5.0e-16 max 2.1e-15  ['stall', 'tolerance']
+dr_both_4k canonical against the study's coding, SE: median 1.5e-11 max 8.1e-11
+dr_slow_4k user coding moves, SE: median 3.9e-05 max 2.4e-04  ['cap', 'stall', 'tolerance']
+dr_slow_4k canon coding moves, SE: median 2.2e-16 max 1.7e-15  ['cap', 'stall', 'tolerance']
+dr_slow_4k canonical against the study's coding, SE: median 5.2e-09 max 3.2e-08
+dr_glm_4k user coding moves, SE: median 1.6e-04 max 4.0e-02  ['stall', 'tolerance']
+dr_glm_4k canon coding moves, SE: median 9.0e-16 max 1.8e-15  ['stall', 'tolerance']
+dr_glm_4k canonical against the study's coding, SE: median 1.6e-10 max 6.7e-08
+== jitter 5 Q
+slope linear both moves, SE (median, max) at eps 1e-12: 1e-02, 9e-02 1e-09: 6e-02, 5e-01 1e-06: 1e-02, 1e-01 0.0001: 4e-02, 4e-01 ['tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance']
+slope linear q_wrong moves, SE (median, max) at eps 1e-12: 1e-01, 4e-01 1e-09: 6e-02, 2e-01 1e-06: 1e-02, 2e-01 0.0001: 6e-02, 2e-01 ['tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance']
+slope tree both moves, SE (median, max) at eps 1e-12: 1e-12, 3e-12 1e-09: 1e-09, 3e-09 1e-06: 2e-06, 1e-01 0.0001: 2e-01, 4e-01 ['tolerance', 'stall', 'tolerance', 'tolerance', 'tolerance']
+slope tree q_wrong moves, SE (median, max) at eps 1e-12: 6e-13, 1e-12 1e-09: 6e-10, 1e-09 1e-06: 6e-07, 1e-06 0.0001: 6e-02, 2e-01 ['tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance']
+== jitter 5 Qg
+slope linear both moves, SE (median, max) at eps 1e-12: 2e-02, 1e+00 1e-09: 5e-04, 3e-01 1e-06: 3e-02, 7e-01 0.0001: 3e-02, 7e+00 ['cap', 'stall', 'cap', 'tolerance', 'stall']
+slope linear q_wrong moves, SE (median, max) at eps 1e-12: 5e-04, 3e-01 1e-09: 9e-04, 4e-01 1e-06: 5e-04, 8e-01 0.0001: 2e-03, 3e-01 ['cap', 'stall', 'cap', 'stall', 'stall']
+slope tree both moves, SE (median, max) at eps 1e-12: 2e-12, 3e-12 1e-09: 2e-09, 3e-09 1e-06: 2e-06, 2e-01 0.0001: 6e-01, 1e+00 ['cap', 'cap', 'stall', 'tolerance', 'stall']
+slope tree q_wrong moves, SE (median, max) at eps 1e-12: 7e-13, 6e-12 1e-09: 7e-10, 6e-09 1e-06: 1e-01, 2e-01 0.0001: 2e-01, 1e+00 ['cap', 'tolerance', 'cap', 'cap', 'cap']
+== jitter 5 g
+slope linear both moves, SE (median, max) at eps 1e-12: 2e-12, 4e-12 1e-09: 2e-09, 5e-09 1e-06: 2e-06, 5e-06 0.0001: 2e-04, 5e-04 ['cap', 'cap', 'cap', 'cap', 'cap']
+slope linear q_wrong moves, SE (median, max) at eps 1e-12: 5e-12, 2e-11 1e-09: 5e-09, 2e-08 1e-06: 5e-06, 2e-05 0.0001: 4e-04, 2e-03 ['cap', 'cap', 'cap', 'cap', 'cap']
+slope tree both moves, SE (median, max) at eps 1e-12: 1e-12, 3e-12 1e-09: 1e-09, 3e-09 1e-06: 1e-06, 9e-02 0.0001: 2e-01, 8e-01 ['tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance']
+slope tree q_wrong moves, SE (median, max) at eps 1e-12: 1e-12, 4e-12 1e-09: 1e-09, 4e-09 1e-06: 1e-06, 1e-01 0.0001: 4e-01, 1e+00 ['cap', 'cap', 'tolerance', 'tolerance', 'tolerance']
+== jitter 10 Qg ate
+ate linear both moves, SE (median, max) at eps 1e-12: 2e-12, 3e-12 1e-09: 2e-09, 3e-09 1e-06: 2e-06, 3e-06 0.0001: 2e-04, 3e-04 ['stall', 'stall', 'tolerance', 'stall', 'tolerance', 'tolerance', 'stall', 'tolerance', 'tolerance', 'tolerance']
+ate linear q_wrong moves, SE (median, max) at eps 1e-12: 8e-13, 1e-11 1e-09: 8e-10, 1e-08 1e-06: 8e-07, 1e-05 0.0001: 8e-05, 1e-03 ['tolerance', 'tolerance', 'tolerance', 'stall', 'tolerance', 'stall', 'cap', 'tolerance', 'tolerance', 'tolerance']
+ate tree both moves, SE (median, max) at eps 1e-12: 4e-13, 1e-12 1e-09: 4e-10, 1e-09 1e-06: 4e-07, 1e-06 0.0001: 2e-01, 4e+00 ['tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance', 'stall', 'tolerance', 'tolerance', 'tolerance', 'stall']
+ate tree q_wrong moves, SE (median, max) at eps 1e-12: 3e-13, 1e-12 1e-09: 3e-10, 1e-09 1e-06: 3e-07, 1e-06 0.0001: 1e-01, 3e-01 ['tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance', 'tolerance']
+== RANK=1e-10,1e-3 jitter 8 Q slope, linear
+slope linear both moves, SE (median, max) at eps 1e-12: 2e-12, 4e-03 1e-09: 1e-09, 6e-03 1e-06: 1e-06, 9e-03 0.0001: 1e-04, 6e-03 ['stall', 'tolerance', 'stall', 'stall', 'stall', 'stall', 'stall', 'stall']
+slope linear q_wrong moves, SE (median, max) at eps 1e-12: 9e-12, 9e-04 1e-09: 5e-10, 1e-03 1e-06: 5e-07, 5e-03 0.0001: 5e-05, 6e-03 ['stall', 'stall', 'stall', 'stall', 'stall', 'stall', 'stall', 'stall']
+== RANK=1e-10,1e-3 jitter 5 Qg slope, linear
+slope linear both moves, SE (median, max) at eps 1e-12: 3e-12, 2e-03 1e-09: 3e-09, 5e-03 1e-06: 3e-06, 2e-02 0.0001: 3e-04, 6e-01 ['cap', 'stall', 'cap', 'stall', 'stall']
+slope linear q_wrong moves, SE (median, max) at eps 1e-12: 2e-03, 4e-01 1e-09: 3e-03, 4e-01 1e-06: 3e-04, 7e-02 0.0001: 4e-04, 5e-02 ['cap', 'stall', 'cap', 'stall', 'stall']
