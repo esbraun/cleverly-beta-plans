@@ -35,3 +35,4 @@ One dated entry per step, newest last.
 - 2026-12-28: rev 5 after the checked repeat.
 - 2026-12-28: claimed for implementation.
 - 2026-12-28: built at `52d55c52100a`: the solvers, the longitudinal nodes, the hazard rule, the warning, two test modules and the docs. 3,200 existing tests that touch the change and the static tier pass.
+- 2026-12-28: independent review of the finished change checked; `evidence-review/repair.patch` closes findings 1 to 3.

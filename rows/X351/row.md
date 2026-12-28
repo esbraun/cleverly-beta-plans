@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [One-step targeting of a projection depends on the units of its basis](scope.md)
-status: waiting for independent review at cleverly-tmle `52d55c52100a`; branch `claude/project-thread-w2yxc7`
-hold: no launch and no merge until the independent review is checked
+status: independent review of `52d55c52100a` checked: 1 major, 5 minors, no blocker; branch `claude/project-thread-w2yxc7`
+hold: no launch and no merge until `evidence-review/repair.patch` is on the branch unchanged ([check](independent-review-check.md)), or a short repeat of what differs is clean
 owner: thread "Build coding-free one-step estimates fix"
-next: implementation review and independent review; then the PR, after cleverly-tmle 1340 and 1344
+next: apply the patch, close findings 4 to 6 and the implementation review; then the PR, after cleverly-tmle 1340 and 1344
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: implementation review and independent review; then the PR, after cleverly-
 - 2026-12-28: repeat of the challenge checked: 1 major, 2 minors. Rev 5 takes both of its changes as written, and `evidence/ridge_real.py` confirms the second with the design's own matrix. The plan is final.
 - 2026-12-28: claimed for implementation. It is built on X333's branch (cleverly-tmle PR 1344), whose R6 and rank helper it uses.
 - 2026-12-28: built and pushed at `52d55c52100a`, on top of X333's `56342e9b77fa`. The review diff is between those two commits. The implementation review and the independent review are due.
+- 2026-12-28: [independent review](independent-review.md) of the finished change, [checked](independent-review-check.md): 0 blockers, 1 major, 5 minors, by the check's severity. Major, found by the review of the finished change: under a declared rule, a shifted feature can hide an unsolved hazard equation. A tested patch closes it and two minors. The hold stays until the patch is taken.
