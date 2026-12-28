@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: study registered, 106 of 108 gates pass; screen of registered studies half done; change at cleverly-tmle `claude/project-thread-mf2t03` `5adcb904`
+status: study registered, 106 of 108 gates pass; screen of registered studies half done; change at cleverly-tmle `claude/project-thread-mf2t03` `34d6c2ef`
 owner: thread "Build wide-bounds interval fix [X337]"
 next: the screen and its count of the few-events label, then the docs review, full CI and the merge
 ---
@@ -27,3 +27,4 @@ next: the screen and its count of the few-events label, then the docs review, fu
 - 2026-12-25: Independent review of the change (`36006ebb...6d0e6ed6`) and its check landed ([check](independent-review-check.md)). No blocker. The check found one major: the likelihood check refuses good steps in survival C-TMLE; settle its slack before the merge and before the study is declared. No repeat is needed.
 - 2026-12-25: [independent review](independent-review.md) and its [check](independent-review-check.md): 0 blockers, 1 major. The hazard walk refused good steps in survival C-TMLE. Fixed at `dea6004e` with the checker's patch, as are 1, 2, 4, 5, 6, 8 and 9. Point 3 is older than the change and has its own row, X347. Point 7 is documented behavior. No repeat needed.
 - 2026-12-28: the declared study is registered: 106 of 108 gates pass and all 23 controls fail as declared. The two red gates are one cell, the untreated risk by visit 1 of `hazard_fitted` (SE ratio .949, coverage .9275 on about 13 effective events), and the floor does not cause it. The few-events limit stays at 10, and the docs state that intervals just above it can be too narrow.
+- 2026-12-28: the few-events label is set per estimate in longitudinal fits (`f48f605a`). No estimate or interval changes, so the study and the screen stay valid.

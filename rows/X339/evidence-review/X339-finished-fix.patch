@@ -1,0 +1,73 @@
+--- a/src/cleverly/_model_scope.py
++++ b/src/cleverly/_model_scope.py
+@@ -73,7 +73,9 @@
+     rows = np.asarray(observation_weights, dtype=float) > 0
+     codes = np.unique(np.asarray(cluster)[rows], return_inverse=True)[1]
+     counted = np.asarray(values, dtype=float)[rows]
+-    centred = counted - counted.mean(axis=0)
++    # One row comes off first: the mean of a shifted column rounds at the size of the shift.
++    centred = counted - counted[0]
++    centred = centred - centred.mean(axis=0)
+     spread = np.sqrt(np.mean(centred**2, axis=0))
+     varies = spread > _FLAT * np.abs(counted).max(axis=0)
+     if not varies.any():
+--- a/src/cleverly/estimators/_estimand_kinds.py
++++ b/src/cleverly/estimators/_estimand_kinds.py
+@@ -343,7 +343,8 @@
+     if between_cluster_direction(design.reshape(len(design), -1), data.cluster, observation):
+         return outside
+     shares = cluster_shares(design, weights, data.cluster, observation)
+-    least = cast(float, KIND_RANGES["msm_cluster_share"])
++    # A share of exactly the bound, which arithmetic can round down, meets it.
++    least = cast(float, KIND_RANGES["msm_cluster_share"]) * (1.0 - 1e-12)
+     return PointModelScope(
+         {
+             term: OUTSIDE if share < least else None
+--- a/src/cleverly/longitudinal/_estimand_kinds.py
++++ b/src/cleverly/longitudinal/_estimand_kinds.py
+@@ -251,12 +251,14 @@
+         reads = cells_read(model, data)
+         labels = np.array([cell.label for cell in model.cells], dtype=object)
+         shares = cluster_shares(model.design, model.weights, data.cluster, data.weights)
++        # A share of exactly the bound, which arithmetic can round down, meets it.
++        least = cast(float, KIND_RANGES["msm_cluster_share"]) * (1.0 - 1e-12)
+         out: list[tuple[str | None, str | None]] = []
+         for term in range(terms):
+             plans = set(labels[reads[:, term]])
+             if not plans & static and len(plans & moving) > 1:
+                 out.append((None, TWO_NON_STATIC))
+-            elif shares[term] < cast(float, KIND_RANGES["msm_cluster_share"]):
++            elif shares[term] < least:
+                 out.append((None, OUTSIDE))
+             else:
+                 out.append((kind, None))
+--- a/tests/unit/test_estimand_floors.py
++++ b/tests/unit/test_estimand_floors.py
+@@ -2256,6 +2256,27 @@
+             rtol=1e-12,
+         )
+ 
++    @pytest.mark.parametrize("shift", [1.0, 1.1, 1.3, 1.7])
++    def test_a_shifted_and_rescaled_copy_is_no_direction(self, shift: float) -> None:
++        """The mean of a shifted column rounds at the size of the shift, and that is no site term."""
++        cluster = np.repeat(np.arange(32), 40)
++        sign = np.tile([-1.0, 1.0], 640)
++        pair = np.column_stack([shift + 2.0**-25 * sign, sign])
++        assert not _model_scope.between_cluster_direction(pair, cluster, np.ones(1280))
++
++    @pytest.mark.parametrize("clusters", [4, 12, 32])
++    def test_a_share_of_exactly_the_bound_keeps_the_entry(self, clusters: int) -> None:
++        """Three of every four clusters hold a balanced sign, which arithmetic can read below .75."""
++        cluster = np.repeat(np.arange(clusters), 40)
++        sign = np.tile([-1.0, 1.0], 20 * clusters) * (cluster < 3 * clusters // 4)
++        design = np.column_stack([np.ones(len(sign)), sign])
++        nuisance = SimpleNamespace(
++            msm=None, effect_modification=SimpleNamespace(terms=("1", "V"), design=design)
++        )
++        data = SimpleNamespace(n_arms=2, cluster=cluster, weights=np.ones(len(sign)))
++        scope = point_model_scope(nuisance, data)
++        assert scope is not None and scope.reason("V") is None
++
+     def test_an_exact_copy_is_no_direction(self) -> None:
+         """Two contrasts within two clusters leave only the site as a further direction, so a copy
+         read as one would be a term that varies only between clusters."""

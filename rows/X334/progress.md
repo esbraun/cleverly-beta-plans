@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: plan rev 5 answers the fourth pass of the plan review. No library code exists.
+- State: plan rev 7 answers the sixth pass of the plan review. No library code exists.
 - Branches: none in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.

@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Stop point working-model floors from covering unequal weights and site-level terms](scope.md)
-status: implementation in progress (plan rev 4); cleverly-tmle branch claude/project-thread-dc656r
+status: independent review checked, no blocker or major; cleverly-tmle `011e89d3` on `claude/project-thread-dc656r`
 owner: thread "Correct few-cluster warnings on working models [X339]"
-next: implement [plan.md](plan.md), in the order of its section 8. No study run is needed. The finished change needs the independent review before it merges.
+next: take or decline the two small repairs in [independent-review-check.md](independent-review-check.md) (M1 and m1), then the PR ([body](pr-body.md)). No study run is needed.
 ---
 
 ## Log
@@ -16,3 +16,6 @@ next: implement [plan.md](plan.md), in the order of its section 8. No study run 
 - 2026-12-28: the independent challenge found 2 majors and no blocker after its check. [Answers](independent-plan-review-answers.md): plan rev 4. The site-level check now reads both arms together and by singular values, since a site part that differs by arm, or is nearly collinear, passed it. These coefficients already read experimental, so the row moves the floor, status and reason, not the label. The challenge also found the missed recursive call for strata. The plan is final.
 - 2026-12-28: claimed for the implementation phase.
 - 2026-12-28: the [independent challenge](independent-plan-review.md) of rev 3 and its written [check](independent-plan-review-check.md) are in: 0 blockers, 2 majors, 9 minors. M3 was found by the challenge, and the check found E1, which rev 4 does not answer yet: the new status replaces the "few rows decide this coefficient" warning in the summary. It closes with three lines and a test in the implementation.
+- 2026-12-28: implemented at `555522f0`, with E1 of the [check](independent-plan-review-check.md): the summary keeps the few-rows and the sparse-arm sentences beside the new status. Both reviews of the finished change started.
+- 2026-12-28: [implementation review](implementation-review.md): no blocker or major, 4 minors and 2 nits, all fixed.
+- 2026-12-28: the [independent review](independent-review.md) of the finished change and its [check](independent-review-check.md) are in: 0 blockers, 0 majors, 6 minors after the check, one of them already fixed on the branch by the row's own review. The review rated 2 blockers and 3 majors. Its site parts near 1e-10 move no estimate by more than 1.1e-11. Two repairs with tests are tried in `evidence-review/X339-finished-fix.patch`. No repeat is due. The hold is lifted.

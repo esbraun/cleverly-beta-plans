@@ -1,6 +1,6 @@
 # X344 plan: count the columns of hazard and dose models, and cap them on the global calibration tests and the dose bound
 
-Rev 4, 2026-12-28
+Rev 5, 2026-12-28
 
 Code is cited at cleverly-tmle `0c2e4d0b`. `interp` is `src/cleverly/validation/_interpretation.py`, `width` is `src/cleverly/_design_width.py`. "Licensed" means that the registry tells
 the user a study measured the reading. p is the number of covariates of a row's scope and d the most columns that one model builds beside the treatment's own.
@@ -130,6 +130,8 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 - A cell that a cap names (section 5), or a default-library cell beside it, fails. The curve then falls back to the cap of its committed cells: 3^2/2,000 for `censored_pit`, 7^2/4,000 and 7^2/8,000 for continuous-time `path_pit`. The default library loses its verdict there, which is a correct outcome and not a reason to move the ceiling.
 - A control at 45 columns does *not* over-reject: K1 for `censored_pit`, K2 for continuous-time `path_pit`. The study then cannot see the failure that the pilots saw. That does not make wide models safe. The outcome is in this table, per test. The panel and dose caps do not depend on it, because their failures are measured on their own fits (findings 5 and 7).
 
+A control passes when both of its readings, survival and censoring, have a 95% Wilson lower limit above .075. One failed reading is a failed control. It gives the caps of the committed cells to both curves and stops the row, also when an ordinary gate fails too.
+
 | control of the test | size, power and default-library cells of the curve | outcome |
 | --- | --- | --- |
 | over-rejects | all pass | the new caps |
@@ -149,6 +151,7 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 3. **`width`: the dose count.** `arm_model_columns` becomes `model_columns`, with a branch for a continuous dose.
    - When every recorded dose is a declared atom, the fit has two models. The outcome model reads the covariates and k atoms, which count as k arms with `indicators=True`, because the dose is a linear combination of their indicators. The mechanism is one classifier of the atoms on the covariates, and it counts its covariate
      columns alone. The cell gives 9 (2 covariates, 4 atoms, all pairwise products in the outcome model) and 3 in the mechanism, so 9.
+   - The count of the mechanism holds for the density route, read from the route that the fit resolved. A classifier ratio reads infinite: its mechanism is a stacked classifier over dose and covariates, one per policy.
    - Any other dose, one with a continuous part or with no declared atoms, reads infinite. The bound refuses it, and no row covers it.
    - A vector treatment stays `None`: no affected row covers it.
    - [fix.patch](evidence-review/fix.patch) is a tried prototype and not a reviewed change. Its limits are bit-identical to main.
@@ -168,7 +171,7 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 | --- | --- | --- | --- |
 | 1 | the Cox count | the count equals the number of coefficients of the fitted member less the treatment's, for each `terms` value, 1 to 5 covariates, both Cox estimators, and the default library | count q for "interaction"; leave the interaction member out of the library |
 | 2 | the panel count | the count equals the largest coefficient count over the fitted node models, less the treatment, on law LD and with degree-2 features | read the first node only |
-| 3 | the dose count | on independent covariates the count of each model equals the rank of its fitted design, less that of the atoms with the intercept in the outcome model and less the intercept in the mechanism: 9 at 4 atoms and 27 at 13. On O5's own law the count is 9 and the rank 8, because `W1` and `W2` exclude each other, so the test there is "at most the count". A fit with 2,000 rows, 2 covariates, 13 atoms, a main-terms outcome model and a pairwise mechanism keeps its label (3 columns in the mechanism). A dose with a continuous part reads infinite | count the mechanism as a table of bins by covariates (25 columns for that fit); count the atoms as the raw block; leave the outcome model out |
+| 3 | the dose count | on independent covariates the count of each model equals the rank of its fitted design, less that of the atoms with the intercept in the outcome model and less the intercept in the mechanism: 9 at 4 atoms and 27 at 13. On O5's own law the count is 9 and the rank 8, because `W1` and `W2` exclude each other, so the test there is "at most the count". A fit with 2,000 rows, 2 covariates, 13 atoms, a main-terms outcome model and a pairwise mechanism, fitted with `density_bins=13` and the other settings of O5, records 3 and keeps its label. The same fit on the default route records infinity: the test asserts the recorded value, because O5 withholds the label there on another axis. A dose with a continuous part reads infinite | count the mechanism as a table of bins by covariates (25 columns for that fit); count the atoms as the raw block; leave the outcome model out |
 | 4 | unknown classes | a Cox subclass, a stratified Nelson-Aalen on a covariate, a `ColumnTransformer` and a user class read infinite and are descriptive; the same user class with a declaration is counted, and so is one that drops the treatment's column and keeps its products | `None` in place of infinite; the total less one alone |
 | 5 | the record | a fit whose library is changed afterwards, and one that is saved and loaded, keep their count | read the live estimator |
 | 6 | each clock reads its own library | a wide censoring library beside a narrow survival library withdraws the censoring verdict alone, and the reverse; a wide visit library changes no verdict | one maximum for all clocks |
@@ -177,7 +180,7 @@ with equal widths the outward part wins on this law (finding 7). The dangerous f
 | 9 | at the cap | every integer (d, n) on a cap up to 100,000 rows is inside, and d + 1 is outside. A value one `np.nextafter` above each cap is inside, which tests the slack | remove the slack |
 | 10 | the failing fits of section 0 | law C with 45 columns of 3 covariates, and the wide outcome model of finding 7, are descriptive on the columns axis alone | the scope of main |
 | 11 | **the cells fit what they claim** | every size or power cell cited for a columns cap fits that many columns on every fold, read from the fitted models | the default-library cell, which must fail this test |
-| 12 | the declared outcomes | the table of section 2a, question 4 read from planted gate results, each line of it | send a failed control to the rows of main |
+| 12 | the declared outcomes | the table of section 2a, question 4 read from planted gate results: each line of it, a control that fails on one curve only (each curve in turn), and a failed control beside a failed ordinary gate | send a failed control to the rows of main |
 | 13 | what must not move | statistic, p-value and limits are bitwise equal to main on one fit of each kind | |
 
 `test_crowded_fits_registry.py` (`:173`, `test_the_survival_calibration_page_states_the_boundary`, `test_a_capped_row_says_which_models_it_leaves_out`), `test_survival_calibration_continuous_registry.py`, `test_longitudinal_calibration_registry.py`, `test_sensitivity_limit_coverage_registry.py`, `test_design_width.py` and `test_check_summaries.py` hold sentences or caps that change. Test 1 to 4 are fast; fits use small n.

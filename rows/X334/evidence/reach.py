@@ -1,11 +1,11 @@
 """The added variance of plan section 2 on random laws in which two policies differ, by equal or unequal amounts.
 
 Four strata with their own size, treatment chance and risks. A policy is its chance to treat in each stratum. Kinds: one way (all against all
-but S), two ways, natural course, graded (a stochastic policy against treat all), tilt (odds against the natural course). The mechanism is
-known and the outcome model saturated. For each level and sign the units are ordered by the size of the gap between the two policies. At
-each cut above which the outcomes seen at that level take one value, or there are none, the reach is q sum |gap| / n, q = 1 - .025^(1/m).
-The group adds the largest (reach / z)^2 less what the curve already shows of the group, rows below the cut counted by (gap / gap at cut)^2.
-Columns: none = nothing added, added = the chosen rule, whole_sum = the same without the subtraction. Arguments: laws, seed.
+but S), two ways, natural course, graded (a stochastic policy against treat all), tilt (odds against the natural course). In "one2" and "two2"
+the differing rows of one direction are two strata. The mechanism is known and the outcome model saturated. For each level and sign the units
+are ordered by the weight |gap| / g. At each cut above which the outcomes seen at that level take one value, or there are none, the reach is
+q sum |gap| / n, q = 1 - .025^(1/m). The group adds the largest (reach / z)^2 less the variance V that the curve shows for the group.
+Columns: none = nothing added, added = the chosen rule. Printed: laws under .93, under .92, lowest. Arguments: laws, seed.
 """
 import sys,warnings;warnings.filterwarnings("ignore");sys.path.insert(0,".")
 import numpy as np,pandas as pd
@@ -27,40 +27,46 @@ def draw(n,w,g,q,p1,p0,R,seed,above=True):
     v1=mom(I1)[0];v0=mom(I0)[0];vd,acc,s2,s4=mom([x-y for x,y in zip(I1,I0)]);ok=(v1>0)&(v0>0)&(vd>1e-12*v1)&(psi1>0)&(psi1<1)&(psi0>0)&(psi0<1)
     for a in(0,1): # the library withholds the interval when a whole arm shows one value
         t=sum(rows[a,k] for k in range(K));e=sum(ev[a,k] for k in range(K));ok&=(e>0)&(e<t)
-    nu=2/np.maximum(s4/s2**2-1/n,1e-12);r=np.clip((v1+v0-vd)/2/np.sqrt(v1*v0),-1,1);add=np.zeros(R);total=np.zeros(R);hid=np.zeros(R,bool)
+    nu=2/np.maximum(s4/s2**2-1/n,1e-12);r=np.clip((v1+v0-vd)/2/np.sqrt(v1*v0),-1,1);add=np.zeros(R);tot=np.zeros(R);hid=np.zeros(R,bool)
     for a in(0,1):
         ga=[g[k] if a else 1-g[k] for k in range(K)];gap=[(p1[k]-p0[k])*(1 if a else -1) for k in range(K)]
         for s in(-1,1):
-            ks=sorted([k for k in range(K) if gap[k]*s>1e-12],key=lambda k:-abs(gap[k]))
+            ks=sorted([k for k in range(K) if gap[k]*s>1e-12],key=lambda k:-abs(gap[k])/ga[k])
             if not ks: continue
-            m=y=S=0.;best=np.zeros(R);bd=np.zeros(R)
+            m=y=S=0.;best=np.zeros(R);
             for j,k in enumerate(ks):
                 m=m+rows[a,k];y=y+ev[a,k];S=S+Nk[k]*abs(gap[k])
-                if j+1<len(ks) and np.isclose(abs(gap[k]),abs(gap[ks[j+1]])): continue
-                z=(y==0)|(y==m);x=np.where(z,bound(m)*S/n,0);best=np.maximum(best,x);hc=abs(gap[k]);evid=sum(see[a,i]*min(1,abs(gap[i])/hc)**2 for i in ks);bd=np.maximum(bd,np.where(z,(x/Z)**2-evid,0))
-            add+=(best/Z)**2;hid|=best>0;total+=bd
+                if j+1<len(ks) and np.isclose(abs(gap[k])/ga[k],abs(gap[ks[j+1]])/ga[ks[j+1]]): continue
+                z=(y==0)|(y==m);x=np.where(z,bound(m)*S/n,0);best=np.maximum(best,x)
+            for v in(0,1): # the order by predicted outcome: with a saturated model the strata that show only v come first
+                only=[(rows[a,k]>0)&(ev[a,k]==v*rows[a,k]) for k in ks];m=sum(np.where(o,rows[a,k],0) for o,k in zip(only,ks));S=sum(np.where(o,Nk[k]*abs(gap[k]),0) for o,k in zip(only,ks));best=np.maximum(best,np.where(m>0,bound(m)*S/n,0))
+            V=sum(see[a,k] for k in ks);tot+=np.maximum((best/Z)**2-V,0)
     def miss(v): 
         l,h=candidates(psi1-psi0,np.sqrt(v),psi1,np.sqrt(v1),psi0,np.sqrt(v0),r,acc,nu)["skew_t"];return ~((l<=tr)&(tr<=h))
     M=candidates(psi1-psi0,np.sqrt(vd),psi1,np.sqrt(v1),psi0,np.sqrt(v0),r,acc,nu)["mover"]
-    return pd.DataFrame(dict(r=r,none=miss(vd),added=miss(vd+total),whole_sum=miss(vd+add),mover=~((M[0]<=tr)&(tr<=M[1])),len=np.sqrt(1+total/vd),slen=np.sqrt(1+add/vd),mlen=(M[1]-M[0])/(2*Z*np.sqrt(vd)),hid=hid)).loc[ok&((r>.3)|(not above))]
+    return pd.DataFrame(dict(r=r,none=miss(vd),added=miss(vd+tot),mover=~((M[0]<=tr)&(tr<=M[1])),len=np.sqrt(1+tot/vd),mlen=(M[1]-M[0])/(2*Z*np.sqrt(vd)),hid=tot>0)).loc[ok&((r>.3)|(not above))]
+
 def law(s,R,seed0):
-    rng=np.random.default_rng([seed0,s]);kind=["one","two","natural","graded","tilt"][s%5];n=int(rng.choice([1000,3000,8000,20000]))
-    w=10**rng.uniform(-2.3,-.4,K);w[0]=1.;w=w/w.sum();G=[.05,.1,.2,.3,.5,.7,.9,.95];g=np.full(K,rng.choice(G)) if rng.random()<.5 else rng.choice(G,K)
+    rng=np.random.default_rng([seed0,s]);kind=["one","two","natural","graded","tilt","one2","two2"][s%7];n=int(rng.choice([1000,3000,8000,20000]))
+    w=10**rng.uniform(-2.3,-.4,K);w[0]=1.;w=w/w.sum();G=[.05,.1,.2,.3,.5,.7,.9,.95];g=np.full(K,rng.choice(G)) if rng.random()<.4 else rng.choice(G,K)
     e=lambda x:1/(1+np.exp(-x));q=[(e(rng.uniform(-5,3)),e(rng.uniform(-5,3))) for _ in range(K)];one=np.ones(K)
     if kind=="one": p1,p0=one,np.array([1,0,1,1.])
+    elif kind=="one2": p1,p0=one,np.array([1,0,0,1.])
     elif kind=="two": p1,p0=np.array([1,1,0,1.]),np.array([1,0,1,1.])
-    elif kind=="natural": p1,p0=np.array([1,0,1,1.])*rng.choice([1,1]),g.copy()
+    elif kind=="two2": p1,p0=np.array([1,1,1,0.]),np.array([1,0,0,1.])
+    elif kind=="natural": p1,p0=np.array([1,0,1,1.]),g.copy()
     elif kind=="graded": p1,p0=one,rng.choice([1,.99,.95,.8,.5,0.],K)
     else: od=rng.choice([.2,.5,.8,1.05,1.25,2,5]);p1,p0=od*g/(od*g+1-g),g.copy()
     return kind,n,w,g,q,p1,p0,R,int(s+10**6*seed0)
+C=["mover","none","added"]
 def one(a):
-    kind,*b=a;D=draw(*b)
+    kind,*b=a;D=draw(*b,False)
     if len(D)<b[-2]*.5: return None
-    return dict(kind=kind,n=b[0],w=str(np.round(b[1],3)),g=str(np.round(b[2],2)),q=str(np.round(b[3],2).tolist()),p0=str(np.round(b[5],2)),p1=str(np.round(b[4],2)),r=D.r.median(),hid=D.hid.mean(),len=D.len.mean(),len_hid=D.len[D.hid].median() if D.hid.any() else 1.,mlen=D.mlen.mean(),slen=D.slen.mean(),**{k:1-D[k].mean() for k in("none","added","whole_sum","mover")})
+    return dict(kind=kind,s=b[-1]%10**6,r=D.r.median(),**{k:1-D[k].mean() for k in C},len=D.len.mean(),mlen=D.mlen.mean(),law=str([np.round(x,3).tolist() if not isinstance(x,int) else x for x in b[:6]]))
 if __name__=="__main__":
     N,seed=int(sys.argv[1]),int(sys.argv[2])
     with get_context("spawn").Pool(4) as P:D=pd.DataFrame([x for x in P.map(one,[law(s,4000,seed) for s in range(N)],chunksize=16) if x])
-    D.to_csv(f"/tmp/reach{seed}.csv",index=False);print("seed",seed,len(D),"laws")
-    for k,g in [("all",D)]+list(D.groupby("kind")):
-        print("%-8s %5d"%(k,len(g))," | ".join("%s: under .93 %d, .92 %d, lowest %.3f"%(c,(g[c]<.93).sum(),(g[c]<.92).sum(),g[c].min()) for c in("mover","none","added","whole_sum")),"| mean SE factor of the chosen rule: median law %.3f, 95%% %.2f; of the sum %.3f, %.2f; MOVER length %.2f, %.2f"%(g.len.median(),g.len.quantile(.95),g.slen.median(),g.slen.quantile(.95),g.mlen.median(),g.mlen.quantile(.95)))
-    print(D.sort_values("added").head(6)[["kind","n","w","g","q","p1","p0","r","hid","none","added","whole_sum","mover"]].to_string())
+    D.to_csv(f"/tmp/reach{seed}.csv",index=False)
+    for t,E in(("r at most .3",D[D.r<=.3]),("r above .3",D[D.r>.3]),("all",D)):
+        for k,g in [("all",E)]+(list(E.groupby("kind")) if t!="all" else []):
+            print("%-13s %-8s %5d"%(t,k,len(g))," | ".join("%s: %d, %d, %.3f"%(c,(g[c]<.93).sum(),(g[c]<.92).sum(),g[c].min()) for c in C),"| mean SE factor: median law %.3f, 75%% %.3f, 95%% %.2f"%tuple(g.len.quantile([.5,.75,.95])),"| MOVER length over nothing added, median %.3f"%g.mlen.median())
