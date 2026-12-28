@@ -13,6 +13,7 @@ LAWS = {  # node-2 blip (1, L2, A1), node-1 effect (1, W1), effect of A1 on L2
     "only2": dict(blip2=(-0.1, 1.2, 0), blip1=G),                  # effect at node 2 only
     "weak": dict(blip2=(0, 0.15, 0), blip1=(0, 0.15)),
     "const05": dict(blip2=(0.05, 0, 0), blip1=(0.05, 0)),
+    "const1": dict(blip2=(0.1, 0, 0), blip1=(0.1, 0)),
     "const2": dict(blip2=(0.2, 0, 0), blip1=(0.2, 0)),
 }
 CELLS = {k: dict(law=k) for k in LAWS}
@@ -23,6 +24,13 @@ CELLS |= {
     "const05_mean": dict(law="const05", node1="mean", node2="mean"),
     "const2_mean": dict(law="const2", node1="mean", node2="mean"),
     "null_mean1": dict(law="null", node1="mean"),
+    "null_binary": dict(law="null", node1="binary", node2="binary"),
+    "const05_binary": dict(law="const05", node1="binary", node2="binary"),
+    "const1_binary": dict(law="const1", node1="binary", node2="binary"),
+    "null_bic": dict(law="null", bic=True), "const2_bic": dict(law="const2", bic=True),
+    "null_bic_v5": dict(law="null", bic=True, V=5), "const2_v5_bic": dict(law="const2", bic=True, V=5),
+    "const1_mean": dict(law="const1", node1="mean", node2="mean"),
+    "const1_mean_v5": dict(law="const1", node1="mean", node2="mean", V=5),
     "study_n500": dict(law="study", n=500, V=5),
 }
 FORMS = ("exact", "exactg", "kept")
@@ -41,7 +49,8 @@ def one(job):
 
 
 def summary(d, label):
-    e = d.psi - d.truth; mse = np.mean(e**2); v = d["var"].mean(); row = dict(cell=label, draws=len(d))
+    e = d.psi - d.truth  # target: the value of the fit's own fold rules
+    mse = np.mean(e**2); v = d["var"].mean(); row = dict(cell=label, draws=len(d))
     row |= dict(bias_sd=e.mean() / e.std(), needed=mse / v - 1, needed_se=(e**2).std() / v / len(d)**.5)
     row["today"] = R.covers(d.psi, d["var"], d.truth).mean()
     row["true_sd"] = R.covers(d.psi, d["var"] * mse / v, d.truth).mean()

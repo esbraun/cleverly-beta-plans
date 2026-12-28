@@ -69,15 +69,32 @@ def least_squares(X, Y, M):
 BASES = {
     "declared": lambda w1, w2: np.stack([np.ones_like(w1), w1, w1**2, w1**3, w2, w1 * w2, w1**2 * w2], 1),
     "linear": lambda w1, w2: np.stack([np.ones_like(w1), w1, w2], 1),
+    "binary": lambda w1, w2: np.stack([np.ones_like(w1), w2], 1),
     "mean": lambda w1, w2: np.ones((len(w1), 1)),
 }
 SECOND = {
     "declared": lambda w1, w2, l2: np.stack([np.ones_like(w1), w1, w2, l2], 1),
+    "binary": lambda w1, w2, l2: np.stack([np.ones_like(w1), w2], 1),
     "mean": lambda w1, w2, l2: np.ones((len(w1), 1)),
 }
 
 
-def fit(frame, fold, V, node1="declared", node2="declared", truth=True, forms=("exact",)):
+def select(X, y, M, solve, kind):
+    """Coefficients of the intercept or of the full model, whichever has the smaller BIC (per column)."""
+    full = solve(X, y, M)
+    null = np.zeros_like(full); null[0] = solve(X[:, :1], y, M)[0]
+    m = M.sum(0); out = []
+    for B in (full, null):
+        eta = X @ B; t = y[:, None] if y.ndim == 1 else y
+        if kind == "logistic":
+            loss = -2 * np.sum(M * (t * eta - np.logaddexp(0, eta)), 0)
+        else:
+            loss = m * np.log(np.maximum(np.sum(M * (t - eta) ** 2, 0) / m, 1e-300))
+        out.append(loss)
+    return np.where(out[0] + (X.shape[1] - 1) * np.log(m) < out[1], full, null)
+
+
+def fit(frame, fold, V, node1="declared", node2="declared", truth=True, forms=("exact",), bic=False):
     n = len(frame)
     w1, w2 = frame.W1.to_numpy(), frame.W2.to_numpy()
     a1, c1 = frame.A1.to_numpy(), frame.C1.to_numpy() == 1
@@ -101,12 +118,14 @@ def fit(frame, fold, V, node1="declared", node2="declared", truth=True, forms=("
         q = []
         for b in (0, 1):
             rows = c2 & (a1 == a) & (a2 == b)
-            coef[a, b] = logistic(X2[rows], y[rows], S[rows])
+            coef[a, b] = (select(X2[rows], y[rows], S[rows], logistic, "logistic") if bic
+                          else logistic(X2[rows], y[rows], S[rows]))
             q.append(expit(X2 @ coef[a, b]))
         r2[:, a] = q[1] > q[0]
         target = np.where(r2[:, a], q[1], q[0])
         rows = c1 & (a1 == a)
-        coef[a] = least_squares(X1[rows], target[rows], S[rows])
+        coef[a] = (select(X1[rows], target[rows], S[rows], least_squares, "squares") if bic
+                   else least_squares(X1[rows], target[rows], S[rows]))
         value[:, a] = np.clip(X1 @ coef[a], 0, 1)
     d1 = value[:, 1] > value[:, 0]
     d2 = np.where(d1, r2[:, 1], r2[:, 0])
@@ -196,8 +215,9 @@ def fit(frame, fold, V, node1="declared", node2="declared", truth=True, forms=("
                 slope[lev], off[lev] = {}, {}
                 for a in (0, 1):
                     d = coef[a, 1][:, v] - coef[a, 0][:, v]
-                    if node2 == "mean":
-                        slope[lev][float(a)], off[lev][float(a)] = 0.0, np.full(g.size, d[0])
+                    if node2 != "declared":
+                        slope[lev][float(a)] = 0.0
+                        off[lev][float(a)] = np.full(g.size, d[0] + (d[1] * lev if len(d) > 1 else 0.0))
                     else:
                         slope[lev][float(a)] = d[3]; off[lev][float(a)] = d[0] + d[1] * g + d[2] * lev
             t[v], ov_[v] = L.rule_value(L.RulePair(first, slope, off))
