@@ -2,17 +2,18 @@
 
 ## Current state
 
-- **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are in PR 1344, reviewed, nothing open. R1 and R4 are built on
-  top of it with docs and tests, reviewed, nothing open, and not pushed: [part2.patch](part2.patch) holds the five commits,
-  for `git am` on `2b5d3a921751`, the head of PR 1344.
-- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `2b5d3a921751` (main merged in after 1343). It takes no commit of the second part
-  before PR 1344 merges.
-- **Open PRs:** cleverly-tmle 1344, with the body [pr-body.md](pr-body.md). The second PR's body is [pr-body-2.md](pr-body-2.md).
+- **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are merged (cleverly-tmle PR 1344). R1 and R4 are built with docs
+  and tests, and their implementation review is closed ([report](implementation-review-part2.md),
+  [repeat](implementation-review-part2-r2.md)).
+- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `390cb8f355e0`, five commits on `df2ab600c6d9`. The
+  reviews name `562143a6`; the diff was carried over to the new main. `ruff`, `mypy`, the static tier (11,890), the docs build and
+  `docs_impact` pass there.
+- **Open PRs:** none. The second PR's body is [pr-body-2.md](pr-body-2.md).
 - **Running jobs:** none.
-- **Reviews due:** the independent review of the second part.
+- **Reviews due:** the independent review of the second part. `hold:` stays until its findings are checked.
 - **Open decisions:** none. On 2026-12-28 Eric chose to report the estimate without the singular fold's values (R1, R4).
-- **Next step:** merge PR 1344 with green CI, restart the branch from main with the second part and push it, set the hold,
-  and ask for the independent review. A hold set earlier would stop PR 1344 too.
+- **Next step:** close the findings, take in main (X351's PR touches the same solver), open the PR, merge it with green CI, and
+  close the row.
 
 ## Where the build differs from the plan
 
