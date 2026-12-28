@@ -244,3 +244,33 @@ For documentation and wording rows, use the failing live comparisons above
 as review checks, without permanent sentence pins. Run prose checks on touched
 pages and the targeted documentation and notebook checks after implementation.
 No restricted support file is needed. No open questions.
+
+## Build departures
+
+- Neither public class has a `plan()` method here. Compare both public
+  `planned_fits` entry points, and stop `estimate` at `_run_method` after admission.
+- The existing `refuse_continuous_assignments` already checks normalized nodes
+  without training or calling a rule. Reuse it directly. The public listing
+  refines the functional records after admission so the engine still owns the
+  order and text of its refusals. The direct split check stays in `methods.py`,
+  which raises R_D1. Only the outcome scale determines the default Riesz note.
+- X277 uses `resolve_estimands` for binary outcome requirements, including
+  controlled direct effects. Use the default cluster refusal when strata or a
+  conditional contrast also rule out the derivative strategy.
+- X278 shares the missing natural-course bounds check and the conditional
+  log ratio scale check. Exercise all listed methods and their settings against
+  real previews for nine designs and both outcome families. Declare the modifier
+  domain so EP reaches its method checks.
+- Count positive PSUs using the same layout as the fold draw. On 100,000 rows,
+  50 warm listings per timing, the best of three averaged 3.39 ms per listing
+  for paired BRR and 0.11 ms for binary and missing-outcome ATEs.
+- The impact review also calls for explaining `only` in
+  `docs/user-guide/methods-learners.md`. The seven offline notebooks whose
+  method notes changed need fresh outputs. TWINS downloads its inputs and
+  cannot be regenerated offline. Its existing bounds or in-sample advice
+  remains correct but lacks the added explanation of `cross_fit=False`.
+- A controlled direct effect of a conditional contrast is a further case. The first
+  build stopped with an error there, and `main` lists DR-TMLE and collaborative TMLE for it
+  although every such fit is refused. The list now gives the engines' refusals, and the
+  matrix test holds the case on both scales. Matrix rows whose first refusal is a missing
+  outcome scale are checked again with `q_bounds`.
