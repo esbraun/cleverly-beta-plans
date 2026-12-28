@@ -15,7 +15,10 @@ result preserves the original numbers.
   probabilities when training a dose classifier.
 - With a different number of branches across folds, a dose classifier could
   stop with a length error. A mixed visit with a fitted joint policy could
-  stop with an assertion error. Both estimators now handle these cases.
+  stop with an assertion error, and `SDR` with `ratio="density"` with a shape
+  error. Both estimators now handle these cases.
+- The check for treatment levels without a training row now reads each fold's
+  own policy.
 
 ## Documentation
 
