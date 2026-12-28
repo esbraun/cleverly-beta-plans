@@ -37,7 +37,7 @@ Findings are proposals until verified. The fixes land in cleverly-tmle pull requ
 | 14 | plotting_core to projection_deciding_units | [read](batch-14.md) |
 | 15 | projection_evidence_design to repeated_outcome_ipsi_mutations | [read](batch-15.md) |
 | 16 | repeated_outcome_refusals to score_silent_cells | [read](batch-16.md) |
-| 17 | sdr_below_tail_size_reading to skew_interval_sites | not started |
-| 18 | small_sample_reference to study_source_columns | not started |
-| 19 | summary_and_message_accuracy to variable_importance_design | not started |
-| 20 | variants to zepid_runner_failures | not started |
+| 17 | sdr_below_tail_size_reading to skew_interval_sites | [read](batch-17.md) |
+| 18 | small_sample_reference to study_source_columns | [read](batch-18.md) |
+| 19 | summary_and_message_accuracy to variable_importance_design | [read](batch-19.md) |
+| 20 | variants to zepid_runner_failures | [read](batch-20.md) |
