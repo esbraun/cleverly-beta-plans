@@ -3,7 +3,7 @@ priority: S2
 title: [Withhold the hazard-survival interval of a regimen whose followers have no event](scope.md)
 status: free; plan rev 6 final; waits for the code of X337 in cleverly-tmle main
 owner: none
-next: implement by [plan.md](plan.md), section 8, once X337 is on main. The policy-level refusal of rev 6 (scope item 7) gets a short repeat review beside the code, and the merge waits for it
+next: implement by [plan.md](plan.md), section 8, once X337 is on main. Add the two T15 cases of [the check of the second repeat](independent-plan-review-repeat-2-check.md). No further plan review is due
 ---
 
 ## Log
