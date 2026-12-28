@@ -1,10 +1,10 @@
 # X346 part B: check of the independent review
 
-Checked: the [review](independent-review-b.md) of `002977eb0`, judged at the branch's present head `d2798f32`, merge base `23f9b92d`, which holds part A and is "main" below.
+Checked: the [review](independent-review-b.md) of `002977eb0`, judged at `d2798f32` and at the branch's present head `16edcbdd`, merge base `23f9b92d`, which holds part A and is "main" below.
 Environment: Python 3.13, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0, one BLAS thread.
-Scripts are the `part_b_*.py` files in [evidence-review/](evidence-review/). [part-b-fix.patch](evidence-review/part-b-fix.patch) applies to `d2798f32`.
+Scripts are the `part_b_*.py` files in [evidence-review/](evidence-review/). [part-b-fix.patch](evidence-review/part-b-fix.patch) applies to `16edcbdd`.
 
-**0 blockers, 2 majors, 6 minors. One major is closed at `d2798f32`, the patch closes the other. No hold, and no repeat if the patch is taken unchanged.**
+**0 blockers, 2 majors, 6 minors. One major is closed at `d2798f32`, the patch closes the other. The hold is lifted: no blocker is left. No repeat if the patch is taken unchanged.**
 
 | finding | their rating | verdict | checked severity | new or older | must close before the merge |
 | --- | --- | --- | --- | --- | --- |
@@ -13,9 +13,9 @@ Scripts are the `part_b_*.py` files in [evidence-review/](evidence-review/). [pa
 | 2 items of an object array, an object Series, a `bytearray` | major | confirmed; arrays and `array.array` closed, the other two open | minor | older | no |
 | 3 the learner label holds the address of a `RandomState` | major | confirmed | minor | **new** between two fits, older after a load | no |
 | 4 the refute parity test cannot see a changed number | major | confirmed; the design test beside it is closed | major | **new** | yes, in the patch |
-| 5 `Series.attrs` that cannot be copied stop a regimen | minor | confirmed | minor | **new** | no |
-| 6 a longitudinal bootstrap copies a prefitted model per draw | minor | confirmed | minor | **new** | no |
-| 7 compatibility notes | minor | partly: the notes are in [pr-body.md](pr-body.md), the guide's list is not complete | minor | new | no |
+| 5 `Series.attrs` that cannot be copied stop a regimen | minor | confirmed, closed at `16edcbdd` | minor | **new** | closed |
+| 6 a longitudinal bootstrap copies a prefitted model per draw | minor | confirmed, closed at `16edcbdd` | minor | **new** | closed |
+| 7 compatibility notes | minor | partly: the notes are in [pr-body.md](pr-body.md), the guide's list was not complete; closed at `16edcbdd` | minor | new | closed |
 
 ## 1. Prefitted models
 
@@ -67,26 +67,28 @@ The design test now builds a real study. With the copy in `CausalStudy.__init__`
 
 ## 5 to 7
 
-- **5.** Main fits, here `TypeError: cannot pickle '_thread.lock' object`. Ordinary `attrs` copy. A loud failure on a constructed input. Clearing `attrs` on the new frame in `own_series` does not help, because `to_frame` raises first; build the column from the array, index and name.
-- **6.** Four draws with a 32 MiB prefitted model: 5 copies against 0. The peak rises from 0.5 to 64.5 MiB, one kept copy and one live draw at a time. The time is about the same (1.2 to 1.3 s).
-- **7.** `identified_effect == effect` raises `ValueError` for an array regimen, as the notes in the pull request body say. This project has no changelog file, so that is their place. The guide leaves out only the attributes that a user's subclass adds to a dict, a list or a hazard learner, which the docstring names.
+- **5.** Main fits, `d2798f32` raises `TypeError: cannot pickle '_thread.lock' object`. `16edcbdd` builds the column from its array, and fits.
+- **6.** Four draws with a 32 MiB prefitted model: 0 copies on main, 5 at `d2798f32`, 1 at `16edcbdd`. The peak is 0.5, 64.5 and 32.5 MiB. The one copy is the result's own.
+- **7.** `identified_effect == effect` raises `ValueError` for an array regimen, as the notes in the pull request body say. This project has no changelog file, so that is their place. The guide's list now has the missing entry.
 
 ## Beyond the review
 
+- `16edcbdd` makes the refits inside a fit read the copies of that fit, code that the review did not see. Forests that share a `RandomState`, point fits in sample and cross-fitted and a longitudinal fit,
+  four draws, one and two workers: estimates and every draw equal main's bit for bit. A fit that a learner starts on an object of the caller's still makes its own copy. No finding.
 - Taking `frozen_seeds`, `_frozen_folds` or `_frozen_plan` out of `_INSTALLED` still fails no fold-label test, as the review's table says. Each is copied again further in, or private. No finding.
 - Object arrays of lists, arrays, pipelines and of no dimension copy correctly at `d2798f32`.
 
-## The patch
+## The patch, on `16edcbdd`
 
 | check | result |
 | --- | --- |
 | all 253 sweep kinds, 850 estimates, against `58e878ae1`, main before part A | equal bit for bit, no error |
-| `test_settings_ownership.py` | 352 passed |
-| `static` tier | 11,828 passed |
+| `test_settings_ownership.py` | 355 passed |
+| `static` tier | 11,836 passed |
 | ruff, mypy on the changed module | clean |
 | source change taken out | the new prefitted-model test fails |
 
 ## Recommendation
 
 Apply the patch, then merge once CI is green. No repeat is due: neither open fix changes a scope, a study, or any number or label of a fit whose inputs were not edited,
-and each is closed by a test that fails without it. A different fix than the patch needs only its own test. Findings 2, 3, 5, 6 and 7 may be closed in the same pull request or left.
+and each is closed by a test that fails without it. A different fix than the patch needs only its own test. Findings 2 and 3 may be closed in the same pull request or left.

@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Make a result own its data and its learners](scope.md)
-status: "part A is on main (pull request 1342); part B is reviewed and checked at `d2798f32` on `claude/project-thread-uxahvn`, one major open with a tested patch"
+status: "part A is on main (pull request 1342); part B is reviewed and checked at `16edcbdd` on `claude/project-thread-uxahvn`, one major open with a tested patch"
 owner: part A thread "Stop results reading edited data [X346]"; part B thread "Stop results reading edited learners [X346]"
 next: "part B: apply evidence-review/part-b-fix.patch, then the pull request and the merge. No repeat review if the patch is taken unchanged."
 ---
@@ -25,4 +25,5 @@ next: "part B: apply evidence-review/part-b-fix.patch, then the pull request and
 - 2026-12-28: part B claimed. X341 is on main, so nothing blocks it.
 - 2026-12-28: part B built at `002977eb0`. 850 estimates in 253 kinds equal the base bit for bit. The stop rule is not met: the copy is 0.30% to 0.33% of a refit in `refute` at n = 600, limit 1%.
 - 2026-12-28: part A merged, pull request 1342, merge commit `7780ae27`, every CI job green on `23f9b92d`.
-- 2026-12-28: [independent review](independent-review-b.md) of the finished part B and its [check](independent-review-b-check.md) at `d2798f32`: 0 blockers, 2 majors, 6 minors. The review of the finished change found the majors: a prefitted model in a dict stayed shared (main does the same; closed at `d2798f32`), and the parity test of `refute` compared a one-line text (closed by the [patch](evidence-review/part-b-fix.patch)). No hold, no repeat.
+- 2026-12-28: [implementation review](implementation-review-part-b.md) of part B: 0 blockers, 2 majors (a prefitted learner inside a dict stayed shared; two tests could not fail), 7 minors, all closed at `d2798f322`.
+- 2026-12-28: [independent review](independent-review-b.md) of the finished part B and its [check](independent-review-b-check.md) at `16edcbdd`: 0 blockers, 2 majors, 6 minors. The review of the finished change found the majors: a prefitted model in a dict stayed shared (main does the same; closed at `d2798f32`), and the parity test of `refute` compared a one-line text (closed by the [patch](evidence-review/part-b-fix.patch), for `16edcbdd`). Hold lifted, no repeat.

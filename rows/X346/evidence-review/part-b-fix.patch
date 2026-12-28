@@ -13,24 +13,24 @@ index cf9c7fc7..f390b10f 100644
  **Evidence.** `tests/unit/test_ctmle_candidate_sequences.py` holds the scripted construction rule,
  the solver residual, the path ends, the row-identity audits, the refusals, and forced selection.
 diff --git a/docs/user-guide/results-assessment.md b/docs/user-guide/results-assessment.md
-index 23026ade..31cfb53d 100644
+index 88ec8e47..51f86e14 100644
 --- a/docs/user-guide/results-assessment.md
 +++ b/docs/user-guide/results-assessment.md
-@@ -106,8 +106,10 @@ This affects later refits and summaries of `result`, and no other result of the
- A few objects cannot be copied and stay shared, so do not change them after a fit: a function you
+@@ -107,8 +107,10 @@ A few objects cannot be copied and stay shared, so do not change them after a fi
  wrote and the values it reads, an object of a class of your own, such as a policy or a method, a
  `UserDict` or `SimpleNamespace`, a tuple or set class with a constructor of its own, an object
--stored in a cell of a frame or as the key of a dictionary, and a learner that scikit-learn's
+ stored in a cell of a frame or as the key of a dictionary, an attribute that your subclass adds to
+-a dict, a list or a hazard learner, and a learner that scikit-learn's
 -`clone` refuses. If you subclass an estimator and store something on `self` during the fit, read it from `result.estimator`.
-+stored in a cell of a frame or as the key of a dictionary, a learner that scikit-learn's `clone`
-+refuses, and a prefitted model in a `FrozenEstimator` that Python's `copy.deepcopy` refuses, such as
-+one that holds a lock or an open file. If you subclass an estimator and store something on `self`
-+during the fit, read it from `result.estimator`.
++a dict, a list or a hazard learner, a learner that scikit-learn's `clone` refuses, and a prefitted
++model in a `FrozenEstimator` that Python's `copy.deepcopy` refuses, such as one that holds a lock or
++an open file. If you subclass an estimator and store something on `self` during the fit, read it
++from `result.estimator`.
  
  ## Save and load a result
  
 diff --git a/src/cleverly/learners/_settled.py b/src/cleverly/learners/_settled.py
-index f24df47b..b9ee005e 100644
+index 52d9e7df..61ce0cb5 100644
 --- a/src/cleverly/learners/_settled.py
 +++ b/src/cleverly/learners/_settled.py
 @@ -11,8 +11,9 @@ an object of a class outside the package that derives from no dataclass of it (a
@@ -67,18 +67,10 @@ index f24df47b..b9ee005e 100644
              memo[id(out)] = (out, out)
          return memo[id(part)][1]
 diff --git a/tests/unit/test_settings_ownership.py b/tests/unit/test_settings_ownership.py
-index cdf4b50f..d6570d6f 100644
+index 35bb5b53..03274fc9 100644
 --- a/tests/unit/test_settings_ownership.py
 +++ b/tests/unit/test_settings_ownership.py
-@@ -9,6 +9,7 @@ and ``estimate`` copies the declared question with it (``cleverly.learners._sett
- from __future__ import annotations
- 
- import contextvars
-+import threading
- import warnings
- from array import array
- from collections import OrderedDict, defaultdict, deque, namedtuple
-@@ -517,15 +518,16 @@ def test_refute_reports_the_same_with_one_copy_as_with_one_per_refit(
+@@ -518,15 +518,16 @@ def test_refute_reports_the_same_with_one_copy_as_with_one_per_refit(
      clone = cox_module._clone
      monkeypatch.setattr(cox_module, "_clone", lambda value: copies.append(value) or clone(value))
  
@@ -98,14 +90,14 @@ index cdf4b50f..d6570d6f 100644
      assert once == 2  # the outcome and the treatment learner
      assert many > once
  
-@@ -616,6 +618,20 @@ def test_a_prefitted_model_fitted_again_moves_no_refit(wrap: Any) -> None:
+@@ -617,6 +618,20 @@ def test_a_prefitted_model_fitted_again_moves_no_refit(wrap: Any) -> None:
      assert _refitted(result) == _numbers(result)
  
  
 +def test_a_prefitted_model_that_cannot_be_copied_is_the_only_part_shared() -> None:
 +    design = np.column_stack([FRAME["A"], FRAME[list(W)]])
 +    model = LinearRegression().fit(design, FRAME["Y"])
-+    model.lock_ = threading.Lock()
++    model.lock_ = Lock()
 +    ridge = Ridge()
 +    learner = ByName({"prior": FrozenEstimator(model), "ridge": ridge})
 +    _, result = _point_fit(outcome_learner=learner)
