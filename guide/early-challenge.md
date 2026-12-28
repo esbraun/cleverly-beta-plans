@@ -23,22 +23,34 @@ before that keeps the path its `row.md` names, and still gets the independent re
 
 | step | when | reviews |
 | --- | --- | --- |
-| plan | before any library code | one by a fresh session of the row, then one independent challenge |
-| finished change | after the code is done, before its study launches | one by a fresh session of the row, then one independent review |
+| plan | from its first complete draft, before any library code | one independent challenge, and one more round when its fix changes the rule. The row does not review its own plan first |
+| finished change | after the code is done, before its study launches | one independent review. When the session that wrote the plan, or one of the same model family, also wrote the code, a fresh session of the row reviews it once before that |
+
+Until 2026-12-28 a row also reviewed its own plan before the challenge. That took four to seven passes on
+several rows, and the challenge still found blockers (Eric, 2026-12-28, decision card).
 
 - **Reviewer.** From outside the row, on a different model family when one is available. It forms its
   findings before it opens the row's reviews, and tries small numerical examples of its own.
+- **Scripts.** Each blocker or major comes with a short seeded script that shows the failure, compares it with
+  today's `main` and says how often it occurs, and with the smallest fix that was tried. A finding about
+  theory, a claim or a study rule may bring a derivation or a source instead. One with neither counts as minor
+  until somebody reproduces it.
 - **Asking.** Set the status to "waiting for independent review" with the commit. For a finished change, set the
   [hold](process.md#holds) in the same PR. The coordinator
   starts it from [step-prompts.md](step-prompts.md) section 2 or 5; with no coordinator, the row's session does.
   The report goes in `independent-plan-review.md` or `independent-review.md`.
-- **Checking.** A session that did not write the change checks each finding before anyone acts on it,
-  because the reviewer's own severities run high. Whoever started the review starts the check. Its verdicts go in a `-check.md` file beside the
-  report. The checked severity counts: a confirmed blocker sets a [hold](process.md#holds), and the checking
-  session deletes a hold whose finding it did not rate a blocker.
-- **Repeats.** Repeat the review that raised a finding when its fix changes the theory, the scope or a study, or changes any
-  estimate, standard error, interval, p-value, label or refusal, and to clear a hold. The repeat
-  reads only the fix. Any other major is closed by a test that fails without the fix, or by the
-  corrected text. A later code change, after the study launched, is a fix in this sense.
+- **Checking.** For a plan, the plan's own session runs the scripts and writes a verdict on each finding in a
+  `-check.md` file beside the report. It never dismisses or downgrades a blocker or major alone: a fresh session that wrote
+  neither side checks each one it disputes, and that verdict counts. For a finished change, the reviewer reproduces its
+  findings itself when it can run the code, and otherwise a session that did not write the change checks them. A
+  confirmed blocker sets a [hold](process.md#holds). The builder of a change and the author of a plan never clear a hold on it.
+- **Stop.** When a blocker is still open after the second round on a plan, stop amending. Propose the simplest safe form
+  (withhold the interval, or label it `experimental`), or park the row. Eric decides when that changes what a user sees.
+- **Repeats of a finished-change review.** Repeat it when a fix changes the theory, the scope or a study, or changes any
+  estimate, standard error, interval, p-value, label or refusal, and to clear a hold. A small patch that the reviewer wrote
+  and tested itself, taken unchanged, needs none. The repeat reads only the fix. Any other major is closed by a test that
+  fails without the fix, or by the corrected text. A later code change, after the study launched, is a fix in this sense.
+- **Building.** The code may be written by another agent than the plan's author. It builds from the final plan's commit, lists every departure
+  from it, and sends a question about the rule back to the author. It does not settle one itself.
 - **Record.** The row's log names each major that a check confirmed, and says whether the challenge or
   the review of the finished change found it.
