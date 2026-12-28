@@ -27,3 +27,4 @@ One dated entry per step, newest last.
 - 2026-12-28: applied `evidence-review/repeat-fix.patch` unchanged as `009bf1f9` (same patch-id) and pinned it in the study brief.
 - 2026-12-28: study done in three shards, about 46 core-hours, all at `009bf1f9`: 30 gated readings pass, no suspect, no width fault. All four Cox rows take the new caps.
 - 2026-12-28: final caps, registration and pages reviewed twice (1 blocker, 4 majors, all in the text; caps confirmed), fixed. cleverly-tmle PR 1357 opened.
+- 2026-12-28: CI found that the column count stopped every fit of a treatment vector with a dose. The count is now absent there, with a fit as its test. A dose test expected the older reason and names both now. PR 1357 merged as `b0174a1b`.

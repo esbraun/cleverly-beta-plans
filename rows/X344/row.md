@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Count the columns of hazard and dose models, so the global calibration tests and the dose bound can cap them](scope.md)
-status: the study passed every gate; cleverly-tmle PR 1357 is open and waits for CI
+status: done; cleverly-tmle PR 1357 merged as `b0174a1b`
 owner: X344 implementation thread
-next: merge cleverly-tmle PR 1357 when CI is green, then close the row ([progress.md](progress.md))
+next: none
 ---
 
 ## Log
