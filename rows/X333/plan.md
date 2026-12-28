@@ -266,8 +266,11 @@ repeats the fold is "validation fold 2 of repeat 1".
 
 ## 4a. Overlap with X351
 
-[X351](../X351/plan.md) changes the `one_step` walk and planned the same change as R6 (its D4). This row has
-proposed to keep R6 and that X351 cites it; no answer yet, so read X351's current plan before coding R6. The row
+[X351](../X351/plan.md) changes the `one_step` walk. It planned the same change as R6 (its D4); its thread agreed on
+2026-12-28 that this row keeps R6, `effect_curves.py` included, and X351 cites it. If X351 lands first it takes
+the R6 text and patch, and this row drops them. X351 keeps a warning for a log-ratio alternation that does not
+settle. Its `rows/X351/evidence/stall.py` (with `probe.py` beside it) compares the shipped and repaired loop at
+four codings, 60 seeds each at 150 and 300 rows, pooled and by fold: use it to test R6. The row
 that lands second reuses the first one's column-scaled SVD helper and adds the `one_step` coding test on an
 empty fold.
 
