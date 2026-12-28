@@ -1,0 +1,79 @@
+"""Prototype of plan rev 3: the reach by cuts of the clever weight that the regimen would give each row, and paths without a follower. Probes only."""
+import numpy as np
+from scipy.stats import norm
+import cleverly.longitudinal.hazard as hz, cleverly.longitudinal.sequential as sq, cleverly.longitudinal.estimator as est
+from cleverly.inference.node_variance import BoundaryNode, NodeLoadings, hazard_bound
+import os; BAND=float(os.environ.get("BAND","0"))
+STATE={}; CELL={}; INFO=[]; SHIPPED=None; ABSENT=True; CUTS=True
+_infl=hz.influence; _bc=hz.HazardInputs.boundary_cells; _ship=est.boundary_loadings
+def influence(state,inputs,horizons):
+    for t in horizons: STATE[int(t)]=state
+    return _infl(state,inputs,horizons)
+hz.influence=influence
+def boundary_cells(self,r,t):
+    cells=list(_bc(self,r,t)); w=self.weights/self.weights.mean(); q=self.q[r]; S=None
+    multi=self.cells is not None and self.cells.ndim==3
+    def file(rows,k,sel):
+        nonlocal S
+        if S is None: S=STATE[int(t)].survival
+        before=np.ones(q.shape) if k==0 else S[:,k-1]
+        iv=self.inverse[:,k,:]; one=np.ones(len(w)) if getattr(self,'weighted',False) else (w*(q*np.where(np.isfinite(iv),iv,0)*sel).sum(1)); CELL[id(rows)]=(rows,one,w*(q*before*sel).sum(1)/len(w))
+    for c in cells:
+        k=c.time-1; i=np.flatnonzero(c.rows)[0]
+        if self.cells is None: sel=np.zeros(q.shape,bool); sel[:,self.observed[i]]=True
+        elif multi: sel=self.cells[:,k,:]==self.observed_cells[i,k]
+        else: sel=self.cells==self.cells[i,0]
+        file(c.rows,k,sel)
+    if ABSENT and self.cells is None:
+        gone=np.zeros(q.shape,bool); lv=np.arange(q.shape[1]); hit=self.observed[:,None]==lv
+        for k in range(min(t,self.n_times)):
+            fol=self.at_risk[:,k]&(self.weights>0); have=(hit&(q>0)&fol[:,None]).any(0); new=(q>0)&~have[None,:]&~gone
+            if new.any():
+                rows=np.zeros(len(w),bool); file(rows,k,new); cells.append(sq.BoundaryCell(k+1,rows,0.,1)); gone|=new
+    if multi and ABSENT:
+        gone=np.zeros(q.shape,bool)
+        for k in range(min(t,self.n_times)):
+            key=self.cells[:,k,:]; fol=self.at_risk[:,k]&(self.weights>0)&((q*self.observed_match[:,k,:]*self.inverse[:,k,:])>0).any(1); have=np.unique(self.observed_cells[fol,k])
+            new=(q>0)&~np.isin(key,have)&~gone
+            if new.any():
+                rows=np.zeros(len(w),bool); file(rows,k,new); cells.append(sq.BoundaryCell(k+1,rows,0.,1)); gone|=new
+    return tuple(cells)
+hz.HazardInputs.boundary_cells=boundary_cells
+def reach(share,mass,units,has,alpha):
+    """max over cuts c of h(units with a follower and share>=c) * mass(share>=c)"""
+    keep=(share>0)|has; share,mass,units,has=share[keep],mass[keep],units[keep],has[keep]
+    if not CUTS: share=np.ones_like(share)
+    if BAND: share=np.exp(np.floor(np.log(np.maximum(share,1e-12)/share.max())/np.log(BAND)+1e-9)*np.log(BAND))
+    o=np.argsort(-share,kind="stable"); s=np.round(share[o]/max(share.max(),1e-300),9); cum=np.cumsum(mass[o])
+    first=np.zeros(len(o),bool); u=units[o]; hv=has[o]; idx=np.flatnonzero(hv); _,f=np.unique(u[idx],return_index=True); first[idx[f]]=True
+    m=np.cumsum(first); end=np.append(s[1:]<s[:-1],True); m,cum=m[end],cum[end]
+    h=np.where(m>0,1-(alpha/2)**(1/np.maximum(m,1)),1.); return float((h*cum).max())
+def boundary_loadings(levels,*,weights,cluster,alpha,scale=1.0):
+    global SHIPPED
+    F=[(a,f,sq.boundary_cells(f)) for a,f in levels]; F=[x for x in F if x[2]]
+    SHIPPED=None
+    if not F: return None
+    w=np.asarray(weights,float); n=len(w)
+    units=np.arange(n) if cluster is None else np.unique(np.asarray(cluster),return_inverse=True)[1]; U=units.max()+1
+    times=tuple(sorted({c.time for _,_,cs in F for c in cs})); col={t:i for i,t in enumerate(times)}
+    L=np.zeros((U,len(F),len(times))); L0=np.zeros_like(L); nodes=[]; z=norm.ppf(1-alpha/2)
+    for p,(name,f,cs) in enumerate(F):
+        for c in cs:
+            rows=np.asarray(c.rows,bool)&(w>0); coef=np.abs(sq.boundary_coefficient(f,c.time))*rows; has=coef>0
+            m=np.unique(units[has]).size; h=hazard_bound(m,alpha) if m else 1.
+            v=np.bincount(units,weights=coef,minlength=U)
+            if rows.any(): h0=hazard_bound(np.unique(units[rows]).size,alpha); L0[:,p,col[c.time]]+=abs(scale)*c.terms*np.sqrt(h0*(1-h0))*v
+            if f.hazard_clever is not None: _,share,mass=CELL[id(c.rows)]
+            else:
+                st={s.time:s for s in f.steps}; W=np.asarray(f.obs_weights); num=np.ones(n) if f.cumulative_numerator is None else f.cumulative_numerator[:,c.time-1]; share=np.nan_to_num(W*num/f.cumulative[:,c.time-1],posinf=0)
+                mass=W/n if c.time==1 else W*st[c.time-1].clever*st[c.time].at_risk/n
+            R=max(reach(share,mass,units,has,alpha),reach(share,coef/n,units,has,alpha))/z
+            pc=min(h,.5); vec=c.terms*np.sqrt(pc*(1-pc))*v
+            if not vec.any(): vec=np.full(U,1e-12)
+            b=np.sqrt((vec**2).sum())/n
+            if R>b: vec=vec*R/b
+            L[:,p,col[c.time]]+=abs(scale)*vec; assert has.sum()==0 or (share[has]>0).all(); nodes.append(BoundaryNode(name,c.time,c.value,m,h)); INFO.append((name,c.time,m,int(rows.sum()),R*z,float(mass.sum())))
+    mk=lambda A:NodeLoadings(levels=tuple(x[0] for x in F),loadings=A,times=times,clustered=cluster is not None,n=n,nodes=tuple(nodes))
+    SHIPPED=mk(L0); return mk(L)
+est.boundary_loadings=boundary_loadings
+def use(kind): est.boundary_loadings=_ship if kind=="ship" else boundary_loadings

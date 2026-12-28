@@ -1,9 +1,9 @@
 ---
-priority: S2
+priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: waiting for independent review (plan rev 5)
-owner: thread "Plan working-model fix for all-zero rows [X343]"
-next: the independent challenge of the plan, its check, then the code after PR 1333
+status: waiting for independent review of plan rev 9 (sections 2.4 and 5.2 only); implementation in progress on cleverly-tmle `claude/project-thread-e1wmkx`
+owner: X343 implementation thread
+next: code in the order of plan section 8, then the census of section 5.2 and the implementation reviews
 ---
 
 ## Log
@@ -15,3 +15,10 @@ next: the independent challenge of the plan, its check, then the code after PR 1
 - 2026-12-27: The [second plan review](plan-review-2.md) found 2 blockers and 3 majors: good intervals lost in models with many terms and in fits with many nodes. Plan rev 3 counts only the silent part of a loading and nets the nodes.
 - 2026-12-28: The [third plan review](plan-review-3.md) found 1 blocker and 3 majors: a high early risk in the thin group hid a silent late node. Plan rev 4 caps what one node can offset, and takes near-equal loadings into the leading set.
 - 2026-12-28: The [fourth plan review](plan-review-4.md) says implement: no blocker, no major, 5 minors. Plan rev 5 has the corrections. The hold is cleared.
+- 2026-12-28: [independent challenge](independent-plan-review.md) of rev 5 and its [check](independent-plan-review-check.md): 0 blockers, 3 majors, 7 minors. The challenge of the plan found two majors: a contrast between two causes of a hazard fit is never withheld, and a continuous dose has no usable record. The check found the third (E1): a score's calibration slope is shown as `supported` and covers 0 to .30, so the row is S1 now. The slip in the competing-risk probe changes no decision, so nothing measured has to be redone. No hold. A repeat on the changes is due.
+- 2026-12-28: Plan rev 6 closes the confirmed findings of the [challenge](independent-plan-review-check.md): contrasts over causes, continuous doses and the slope of a score, each probed and with a study cell. The shared helpers (code rows 1 and 13) can start.
+- 2026-12-28: [repeat of the independent plan review](independent-plan-review-2.md) [checked](independent-plan-review-2-check.md): 0 blockers, 1 major, 3 minors, no hold. A silent top group spread below a gap keeps its interval; the check has a clause that closes it. If the plan takes the clause, one short review reads only that.
+- 2026-12-28: The [repeat](independent-plan-review-2-check.md) found 0 blockers and 1 major: a silent top group among spread values kept its interval. Plan rev 7 adds a separated top group to the rule, with two study cells.
+- 2026-12-28: [review of the separated top group](independent-plan-review-3.md), rev 7, [checked](independent-plan-review-3-check.md): 0 blockers, 1 major, 1 minor, no hold. Two small changes, both run in the check. No further plan review if both are taken as written.
+- 2026-12-28: The [review of the top group](independent-plan-review-3-check.md) found 0 blockers and 1 major: one or two rows above the group hid it. Plan rev 8 takes both changes as written, so no further plan review is due. The plan is final.
+- 2026-12-28: Claimed for the implementation phase.

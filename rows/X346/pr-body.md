@@ -1,72 +1,76 @@
 <!-- claude-projects-attribution: {"github_login":"esbraun"} -->
-_Requested by **Eric** · [project thread](https://claude.ai/code/project/chan_013CscbJrJhves7imeu355zq?thread=cmsg_013CscbJrJhves7imeu355zqFEcnQeWMLvMfnRuzgFy235)_
+_Requested by **Eric** · [project thread](https://claude.ai/code/project/chan_013CscbJrJhves7imeu355zq?thread=cmsg_013CscbJrJhves7imeu355zq4N88EDdLqEQBJ35gyqFmow)_
 
 ## What this changes
 
-A study now owns its data. Before this change a container held views of the caller's frame, so
-ordinary pandas code such as `df.loc[df.A == 1, "Y"] = 0` moved the next estimate of a study
-already built from `df` (1.48 became -1.94 in the reproduction), every refit of a kept result and
-every refutation, with no warning.
+A result now owns its learners, its settings and the question it was fitted with. Before this change
+it kept the caller's own objects. `learner.set_params(...)` after a fit moved every refit and
+refutation of a kept result, and could turn an unlicensed in-sample tilt into a licensed one. An
+edit of a declared regimen moved the next estimate of the same effect (0.676 became 0.797), with no
+warning.
 
-- Every column or array a container reads from the caller is copied, through `column_array` and at
-  each read that skips it. `matrix_from_columns` already built a new matrix and does not copy twice.
-- `CausalData`, `MediationData`, `LongitudinalData`, `ContinuousSurvivalData` and
-  `ContinuousLongitudinalData`, and the records inside them, refuse an ordinary write to their arrays
-  (`utils.frames.freeze_arrays`). A learner that writes to its input can no longer change the study's
-  covariates.
-- The columns a study keeps for `assess_score` and `targeting_curve` are copied for polars and Arrow
-  too (`utils.frames.own_frame`). Neither library copies its buffers on request.
+- `cleverly.learners._settled` copies settings by kind: learners as unfitted clones, frozen learners
+  and generators as deep copies, arrays read-only, collections item by item.
+- Each engine entry that builds a result carries `fits_a_copy` as its outermost decorator, so the
+  object the fit ran is the one the result holds.
+- `CausalStudy` copies the design, `identify` the question, and `estimate` the method and the
+  question under one memo, so the estimator, method and question of one result hold the same objects.
+- The refits of `refute` share one copy, because it drops them.
 
-Read `src/cleverly/utils/frames.py` first. This is part A of the row. Part B, the learners and
-settings a result holds, is a later pull request.
+Read `src/cleverly/learners/_settled.py` first. Part A of the row (#1342) made the data the study's own.
 
-For the release notes: **Fixed:** an in-place edit of the data frame after a study was built changed
-its later estimates and refits. **Changed:** writing to an array of a study's data raises `ValueError`.
+For the release notes: **Fixed:** a learner, setting or regimen changed after a fit changed what the
+result reported and refitted, and an edited regimen changed the next estimate of the same effect.
+**Changed:** `result.estimator` is the result's own copy, so set a learner there to change a refit on
+purpose, and a subclass that records on `self` during a fit finds the record there.
+`result.identified_effect == effect` is `False` when the question holds a learner, and comparing
+questions that hold arrays can raise, as NumPy does. A function, an object of a user's own class and
+a learner that cannot be cloned stay shared.
 
 Row: X346
 
 ## Evidence
 
 - Estimates, variances, influence curves, statuses, labels and summaries of all 253 kinds of the
-  capability sweep (850 estimates) equal main bit for bit. No study can move, so none is rerun.
-- Containers in those 253 kinds with a writable array: 0, against 251 on main.
-- `tests/unit/test_data_ownership.py` edits the frame or array after the build, for 15 containers in
-  six frame layouts and 18 array routes. It has 134 cases. On main most of those that main can run fail, the
-  learner that writes to its input included.
-- Traced peak of a point fit at 100,000 rows by 20 covariates: 77.1 MB against 76.3 MB in sample,
-  81.7 MB against 80.9 MB cross-fitted.
+  capability sweep (850 estimates) equal the base bit for bit. No study can move, so none is rerun.
+- `tests/unit/test_settings_ownership.py` walks the result of each kind and finds no learner,
+  estimator, array or collection of the caller's. With the copy removed, the same walk fails for each
+  of the 12 result classes.
+- Operations on questions that hold a learner answer as before, and refuse if the fit makes a second,
+  independent copy.
+- Cost: the copy is 0.30% to 0.33% of a refit in `refute` at n = 600 with in-sample `Ridge` and
+  `LogisticRegression` (limit 1%).
 
-Not covered: a container built with `dataclasses.replace` or its constructor shares the arrays it was
-given, as before. `docs/architecture-invariants.md` now says so.
-
-Shared tests edited: `test_capability_row_sweep.py` gains the writable-array assertion on every kind.
-`test_continuous_survival_refute.py` wrote into a container and now asserts the refusal.
-`test_history_rows.py`, `test_riesz_persistence.py` and `test_rank_exposures_retention.py` wrote into a
-container or compared its array by identity, and now assert the refusal or compare shared memory.
-`test_covariate_frame.py` drops its assertion that the covariates are writable.
+Shared tests edited: `test_crowded_fits_registry.py` and `test_continuous_longitudinal.py` asserted
+that a result or a fit uses the caller's own learner object, and now assert a copy with its
+parameters.
 
 ## Docs
 
-Updated: `docs/user-guide/data-design.md`, `docs/architecture-invariants.md`,
-`docs/technical-reference/nuisance-learners.md`.
+Updated: `docs/user-guide/results-assessment.md`, `docs/user-guide/methods-learners.md`,
+`docs/technical-reference/validation-methods.md`,
+`docs/technical-reference/continuous-time-survival.md`,
+`docs/technical-reference/collaborative-tmle.md`, `docs/architecture-invariants.md`.
 
-Docs-waiver: docs/technical-reference/continuous-time-longitudinal.md: no estimate, option or refusal of the fit changes, only who owns the data arrays
-Docs-waiver: docs/technical-reference/continuous-time-survival.md: no estimate, option or refusal of the fit changes, only who owns the data arrays
-Docs-waiver: docs/technical-reference/inference.md: no variance or interval changes, and the page says nothing of array ownership
-Docs-waiver: docs/technical-reference/longitudinal-tmle.md: no estimate or option changes, and the page says nothing of array ownership
-Docs-waiver: docs/technical-reference/mediation.md: only the confounder column is now copied, and no result changes
-Docs-waiver: docs/technical-reference/point-treatment-tmle.md: no estimate or option changes, and the page says nothing of array ownership
-Docs-waiver: docs/technical-reference/replicate-weights.md: the replicate record only becomes read-only, and its values are the same
+Docs-waiver: docs/technical-reference/blip-projections.md: no estimate, option or refusal of the fit changes, only whose learners its result holds
+Docs-waiver: docs/technical-reference/conditional-effects.md: no estimate, option or refusal of the fit changes, only whose learners its result holds
+Docs-waiver: docs/technical-reference/continuous-time-longitudinal.md: no estimate, option or refusal of the fit changes, and the page does not say what a result keeps of its estimator
+Docs-waiver: docs/technical-reference/dose-response.md: no estimate, option or refusal of the fit changes, only whose learners its result holds
+Docs-waiver: docs/technical-reference/longitudinal-tmle.md: no estimate or option changes, and the replay recipe it describes cloned its learners already
+Docs-waiver: docs/technical-reference/mediation.md: no estimate, option or refusal of the fit changes, only whose learners its result holds
+Docs-waiver: docs/technical-reference/nuisance-learners.md: how a learner is fitted does not change, and the results page says whose copy a result keeps
+Docs-waiver: docs/technical-reference/point-treatment-tmle.md: no estimate or option changes, and the page does not say what a result keeps of its estimator
+Docs-waiver: docs/technical-reference/structural-dynamic-effects.md: no estimate, option or refusal of the fit changes, only whose learners its result holds
+Docs-waiver: docs/user-guide/conditional-effects.md: the results page owns the rule on what a result keeps, for every estimator
+Docs-waiver: docs/user-guide/data-design.md: the page covers the data, and a declared design is copied without any change to its use
 Docs-waiver: docs/user-guide/estimands.md: the page describes estimands, and none of them changes
 Docs-waiver: docs/user-guide/longitudinal-estimators.md: the page describes estimator choices, and none of them changes
-Docs-waiver: docs/user-guide/longitudinal-plans.md: the page describes treatment plans, and none of them changes
-Docs-waiver: docs/user-guide/longitudinal.md: the data design page owns the copy rule for every design
-Docs-waiver: docs/user-guide/mediation.md: the data design page owns the copy rule for every design
-Docs-waiver: docs/user-guide/survival-exact-times.md: the data design page owns the copy rule for every design
-Docs-waiver: docs/technical-reference/validation-methods.md: exposure ranking gives the same fits and numbers, and only a skipped check moved
-Docs-waiver: docs/user-guide/methods-learners.md: only the docstring of an internal helper changed, and learners get the same input
-Docs-waiver: docs/user-guide/rank-exposures.md: the ranking gives the same fits and numbers, and only a skipped check moved
+Docs-waiver: docs/user-guide/longitudinal-plans.md: the page describes treatment plans, and how they are declared does not change
+Docs-waiver: docs/user-guide/longitudinal.md: the results page owns the rule on what a result keeps, for every estimator
+Docs-waiver: docs/user-guide/mediation.md: the results page owns the rule on what a result keeps, for every estimator
+Docs-waiver: docs/user-guide/refutation.md: the refutations and their numbers are the same, and only the copy that their refits share is new
+Docs-waiver: docs/user-guide/survival-exact-times.md: the results page owns the rule on what a result keeps, for every estimator
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-https://claude.ai/code/session_01Ln1E4b54LR9N1RP7sd2XQJ
+https://claude.ai/code/session_01Ln1E4ZdebGW9Xa9LzJUQqJ

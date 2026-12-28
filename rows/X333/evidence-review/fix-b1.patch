@@ -1,0 +1,9 @@
+Tried on a scratch copy at 0c2e4d0b, unstratified fits only. The stratified fluctuation stacks one
+coefficient block per stratum, so there each block needs its own design.
+
+--- a/src/cleverly/estimators/targeting.py
++++ b/src/cleverly/estimators/targeting.py
+@@ solve_with_projection
+-        shift = float(np.max(np.abs(solved - beta))) / (1.0 + float(np.max(np.abs(beta))))
++        phi = contrast.design[w > 0]
++        shift = float(np.max(np.abs(phi @ (solved - beta)))) / (1.0 + float(np.max(np.abs(phi @ beta))))

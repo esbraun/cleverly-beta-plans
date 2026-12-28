@@ -1,0 +1,25 @@
+floor passes from 3724 (0.9310); [.92,.98] up to 3895 (0.97375); a side passes up to 193 (0.04825)
+mediation_rare gates 1.0000 control fails its floor 1.0000
+skewed gates 1.0000 control fails its floor 1.0000
+skewed_or gates 1.0000 control fails its floor 1.0000
+hidden_side gates 1.0000 control fails its floor 1.0000
+empty_side gates 1.0000 control fails its floor 1.0000
+two_parts gates 1.0000 control fails its floor 1.0000
+shared_rare gates 1.0000 control fails its floor 1.0000
+natural gates 1.0000 control fails its floor 1.0000
+tilt gates 1.0000
+large gates 1.0000
+two_ways gates 1.0000
+regimens gates 1.0000
+part_first gates 1.0000 control fails its floor 1.0000
+early_event gates 1.0000 control fails its floor 1.0000
+two_stochastic gates 1.0000 control fails its floor 1.0000
+shared_event gates 1.0000 control fails its floor 1.0000
+incremental_rare gates 1.0000 control fails its floor 1.0000
+paf_rare gates 1.0000
+tilt, below: today over new 1.0000
+tilt, below: reversed sign over new 0.9955
+paf_rare, paf, above: today over new 0.9999
+paf_rare, par, above: today over new 0.9989
+hidden_side, length over nothing added in 1.426 +- .084: 1.0000
+all gates together at least 0.994

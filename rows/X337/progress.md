@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: all reviews are closed and the declared study is registered. The screen of registered studies is half done.
-- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `5adcb904`, with the study's commits merged. The study and the screen run at `12fe60a9`: change nothing that moves an estimate, an interval or the floor rule before the screen ends.
+- State: all reviews are closed. The declared study is registered, with one red cell that has an owner. The screen of registered studies is read. Its probe is in for 4 of 7 shards, and it found one library defect: the likelihood check of the hazard walks refuses correct steps at bounded nodes.
+- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `e2168c34`, with the study branch `claude/project-thread-31bgud` merged up to `60ba3cf3`. The runs use `12fe60a9`: change nothing that moves an estimate, an interval or the floor rule before the probe ends.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: the screen ([study phase](study-phase.md)).
-- Open decisions: whether the few-events label is set per estimate. The screen's count decides (see the few-events item below).
-- Next step: read the screen, settle the label, merge main, docs review, ask for a merge slot, then open the PR and run full CI.
+- Running jobs: probe shards 4, 5 and 7 ([study phase](study-phase.md)).
+- Open decisions: none. The few-events label is set per estimate since `f48f605a`.
+- Next step: fix the likelihood check at bounded nodes, refit the 300 draws of `survival-node-bounds`, and read the last probe shards ([the brief](brief-probe.md)). Then the remaining rows of `recorded-before.md`, main merged, docs review, a merge slot, the PR and full CI.
 
 ## Decisions made while building
 
@@ -55,3 +55,7 @@ One dated entry per step, newest last.
 - 2026-12-27: rerun of `ctmle-derivative` read and registered at `e59fdeb8` of the study branch; queue item 86 done ([study phase](study-phase.md)).
 - The few-events limit stays at 10. The red cell sits at about 13 effective events, where the influence curve of the true nuisance functions covers .9385, and .9505 at four times the rows. The docs state the limitation, and the roadmap ledger owns it as `X337-few-events`.
 - G39.ltmle.tau2 and tau5 cite the price cells of outcome-floor-targeting at "auto" beside mtp-policy-variance, so the study is no longer exempt from the support rows. Its red cell has a disposition: experimental, since the pooled hazard fit matches no row.
+- 2026-12-28: declared study merged and registered at `8ae8ec3f`: 106 of 108 gates, one red cell from few events. Screen shards 1 to 3 read; probe brief filed ([study phase](study-phase.md)).
+- The few-events label belongs to an estimate in longitudinal fits without a working model. A risk reads the solves of its own regimen, cause and horizon, a contrast both regimens, an isotonic level its whole curve, and a band everything. Before, a competing risk lost its label through the other cause (canonical-ltmle-competing). Point fits and working models keep one label. No number changes. The first per-cell counts of the screen are void: they marked a cell when any estimator of its key took the label.
+- 2026-12-28: screen shard 4 and probe shard 1 read, probe shards 4 to 7 filed; 31 studies recorded as standing at `60ba3cf3` ([study phase](study-phase.md)).
+- 2026-12-28: probe shards 2 and 6 read, shard 3 nearly; the probe found that the likelihood check of the hazard walks breaks fits with node bounds. The merge waits for the fix ([study phase](study-phase.md)).

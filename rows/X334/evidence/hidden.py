@@ -1,8 +1,8 @@
-"""When to withhold a contrast of two policies: laws in which they differ one way, both ways, or against the natural course.
+"""How often withholding a contrast with a constant or empty side would take away a sound interval: laws in which they differ one way, both ways, or against the natural course.
 
 Three strata: shared rows, S1 (policy one treats, policy two does not) and S2 (the reverse). In the third kind policy two is the
 natural course. A group is a treatment level and a sign of the weight gap. Its hidden variance, when its outcomes are constant or it has no
-row, is G p(1 - p): G is the sum over units of (pi1 - pi0)^2 / g at that level, and p = 2 / (m + 4) with m its observed rows.
+row, is weighed by G, the sum over units of (pi1 - pi0)^2 / g at that level. The plan's rule itself is searched in reach.py.
 """
 import sys,warnings;warnings.filterwarnings("ignore");sys.path.insert(0,".")
 import numpy as np,pandas as pd

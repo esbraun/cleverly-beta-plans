@@ -1,0 +1,265 @@
+diff --git a/src/cleverly/inference/influence.py b/src/cleverly/inference/influence.py
+index fdd22e10..d2dfc7b6 100644
+--- a/src/cleverly/inference/influence.py
++++ b/src/cleverly/inference/influence.py
+@@ -71,6 +71,7 @@ from .._inference_status import (
+     MINIMUM_T_REFERENCE_CLUSTERS,
+     OUT_OF_RANGE_STATUS,
+     PARAMETER_STATUSES,
++    TRUNCATED_CUMULATIVE_STATUS,
+     UNREPORTED_INTERVAL_STATUSES,
+     InferenceStatus,
+     is_labelled,
+@@ -1326,6 +1327,9 @@ def restamp_cluster_reference(
+     for name, built in estimates.items():
+         estimate = replace(built, sampled_clusters=reference.sampled(name))
+         if not supplies_inference(estimate.inference):
++            if estimate.inference == TRUNCATED_CUMULATIVE_STATUS:
++                # The bound's rule moves no standard error: a contrast of the estimate reads it.
++                estimate = replace(estimate, **_restamped_variances(estimate, reference))
+             out[name] = estimate
+             continue
+         curve = np.asarray(estimate.influence_curve, dtype=float).reshape(-1)
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index e9df6438..33e548d2 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -5907,10 +5907,18 @@ def _admits_small(fit: RegimenFit) -> bool:
+ 
+ 
+ def _omission_text(estimate: ParameterEstimate) -> str:
+-    """The two numbers of the bound's rule for the warning, the second where it is defined."""
+-    text = f"bound_ratio {estimate.bound_ratio:.2f}"
++    """The two numbers of the bound's rule for the warning, the second where it is defined.
++
++    Both are rounded down, so that a printed number lies on the side of its cut that the rule read.
++    """
++
++    def down(value: float) -> str:
++        return f"{np.floor(100.0 * value + 1e-9) / 100.0:.2f}"
++
++    assert estimate.bound_ratio is not None
++    text = f"bound_ratio {down(estimate.bound_ratio)}"
+     reach = estimate.omission_reach
+-    return text if reach is None or np.isinf(reach) else f"{text}, omission_reach {reach:.2f}"
++    return text if reach is None or np.isinf(reach) else f"{text}, omission_reach {down(reach)}"
+ 
+ 
+ def _omitted_of(
+diff --git a/tests/studies/cumulative_bound_omission.py b/tests/studies/cumulative_bound_omission.py
+index 24547083..bde30898 100644
+--- a/tests/studies/cumulative_bound_omission.py
++++ b/tests/studies/cumulative_bound_omission.py
+@@ -77,6 +77,7 @@ OPEN: Final = (1e-6, 1.0)
+ ARMS: Final = ("bounded", "open")
+ #: The cut of the shipped rule and the clipped share of the former one, restated.
+ CUT: Final = 0.95
++REACH_CUT: Final = 0.65
+ OLD_LINE: Final = 0.05
+ 
+ #: The lines of the gates.
+@@ -596,6 +597,14 @@ def cell_gates(cell: Cell, rows: pd.DataFrame) -> list[dict[str, Any]]:
+     draws = len(frame)
+     shown = frame.loc[frame["withheld"] == 0]
+     withheld_share = float(frame["withheld"].mean())
++    if role != "reported":
++        # A draw past both cuts is withheld.  A level under a fixed bound has no other reason to
++        # be: a contrast also takes the status of a level, and "auto" has the second trigger.
++        past = (frame["ratio"] < CUT) & (frame["reach"] >= REACH_CUT)
++        wrong = past & (frame["withheld"] == 0)
++        if cell.estimate != "contrast" and cell.bound != "auto":
++            wrong |= ~past & (frame["withheld"] == 1)
++        gate("decision", not wrong.any(), "unexplained = 0", draws, unexplained=float(wrong.sum()))
+     if role in ("clipped", "kept", "edge"):
+         reference = _coverage("open", frame["covered_open"])
+         gate(
+@@ -631,7 +640,7 @@ def cell_gates(cell: Cell, rows: pd.DataFrame) -> list[dict[str, Any]]:
+              shown=1.0 - withheld_share)  # fmt: skip
+     if role in ("kept", "edge"):
+         covers_alike("shown", shown)
+-    if cell.name == "k4":
++    if cell.name == "k4" or role == "price":
+         covers_the_price("added", shown.loc[shown["ratio"] < CUT])
+     if role == "price":
+         covers_the_price("price", shown)
+diff --git a/tests/studies/cumulative_bound_omission_pilot.py b/tests/studies/cumulative_bound_omission_pilot.py
+index e2a3611a..4389fc75 100644
+--- a/tests/studies/cumulative_bound_omission_pilot.py
++++ b/tests/studies/cumulative_bound_omission_pilot.py
+@@ -148,7 +148,7 @@ def fit(
+ 
+ 
+ #: The gates that read shares, whose verdict in the pilot decides as it stands.
+-SHARE_GATES: Final = frozenset({"withheld", "old_line", "kept", "selection", "derived"})
++SHARE_GATES: Final = frozenset({"withheld", "old_line", "kept", "selection", "derived", "decision"})
+ 
+ 
+ def decisions(rows: pd.DataFrame, failures: pd.DataFrame | None = None) -> pd.DataFrame:
+@@ -176,7 +176,11 @@ def decisions(rows: pd.DataFrame, failures: pd.DataFrame | None = None) -> pd.Da
+         if red & SHARE_GATES or failed.get(name) or (role in ("clipped", "derived") and covers):
+             reasons.append("design review")
+         least = study.PRICE_FLOOR if priced or role == "price" else SHOWN_FLOOR
+-        added = shown.loc[shown["ratio"] < study.CUT, "covered"] if priced else shown["covered"]
++        apart = priced or role == "price"
++        added = shown.loc[shown["ratio"] < study.CUT, "covered"] if apart else shown["covered"]
++        if apart and added.empty and "design review" not in reasons:
++            # The cell exists to measure these draws.
++            reasons.append("design review")
+         if role in ("kept", "edge", "price") and min(shown["covered"].mean(), added.mean()) < least:
+             reasons.append("reopen the plan")
+         out.append(
+diff --git a/tests/unit/test_cumulative_bound_omission.py b/tests/unit/test_cumulative_bound_omission.py
+index 41b15293..0f7f8eb0 100644
+--- a/tests/unit/test_cumulative_bound_omission.py
++++ b/tests/unit/test_cumulative_bound_omission.py
+@@ -750,6 +750,8 @@ def test_a_cluster_jackknife_keeps_the_status() -> None:
+ 
+ 
+ def test_the_status_warning_prints_the_ratio_under_five_percent_clipped() -> None:
++    from cleverly.longitudinal.estimator import _omission_text
++
+     frame = _few()
+     with warnings.catch_warnings(record=True) as caught:
+         warnings.simplefilter("always")
+@@ -764,10 +766,7 @@ def test_the_status_warning_prints_the_ratio_under_five_percent_clipped() -> Non
+     texts = [str(item.message) for item in caught]
+     assert not any(text.startswith("Cumulative mechanism truncation") for text in texts)
+     always = result[ALWAYS]
+-    ratio = (
+-        f"{ALWAYS} (bound_ratio {always.bound_ratio:.2f}, "
+-        f"omission_reach {always.omission_reach:.2f})"
+-    )
++    ratio = f"{ALWAYS} ({_omission_text(always)})"
+     assert sum(ratio in text for text in texts) == 1
+     assert NEVER not in next(text for text in texts if ratio in text)
+ 
+diff --git a/tests/unit/test_cumulative_bound_omission_design.py b/tests/unit/test_cumulative_bound_omission_design.py
+index f3e1b32e..bf32ca9e 100644
+--- a/tests/unit/test_cumulative_bound_omission_design.py
++++ b/tests/unit/test_cumulative_bound_omission_design.py
+@@ -118,12 +118,17 @@ def _rows(cell: str, draws: int = 4_000, **given: Any) -> pd.DataFrame:
+         "truth": 0.0,
+         "zero": 0,
+         "ratio": given.get("ratio", 1.0),
+-        "reach": 1.0,
++        "reach": given.get("reach", 1.0),
+         "level_ratio": 1.0,
+         "seconds": 0.0,
+         "withheld": (u * 7919.0 % 1.0 < given.get("withheld", 0.0)).astype(int),
+         "clipped": given.get("clipped", 0.0),
+     }
++    if "reach" not in given and 0.0 < given.get("withheld", 0.0) < 1.0:
++        # Some draws are shown and some are not, and the two numbers say which.
++        low = np.minimum(shared["ratio"], 0.9)
++        shared["ratio"] = np.where(shared["withheld"] == 1, low, shared["ratio"])
++        shared["reach"] = np.where(shared["withheld"] == 1, 1.0, 0.3)
+     bounded = pd.DataFrame({**shared, "arm": "bounded", "covered": (u < covered).astype(int)})
+     opened = pd.DataFrame({**shared, "arm": "open", "covered": (u < open_covered).astype(int)})
+     return pd.concat([bounded, opened], ignore_index=True)
+@@ -141,8 +146,9 @@ GOOD: dict[str, dict[str, Any]] = {
+     "e1": {"withheld": 0.5},
+     "a1_8k_never": {"withheld": 1.0, "ratio": 0.5},
+     "d1": {"covered": 0.8, "withheld": 1.0, "ratio": 0.5},
+-    "k4": {"covered": 0.935, "open": 0.935, "ratio": 0.9},
++    "k4": {"covered": 0.935, "open": 0.935, "ratio": 0.9, "reach": 0.3},
+     "b1": {"covered": 0.92, "withheld": 0.6, "ratio": 0.8},
++    "s1": {"covered": 0.1, "withheld": 1.0, "ratio": 0.5, "clipped": 0.02},
+ }
+ 
+ 
+@@ -179,6 +185,9 @@ def test_every_gate_passes_on_a_cell_that_behaves(cell: str) -> None:
+         ("k4", {"withheld": 0.1}, "kept"),
+         ("b1", {"covered": 0.90}, "price"),
+         ("b1", {"withheld": 0.95}, "selection"),
++        ("s1", {"reach": 0.01}, "decision"),
++        ("k4", {"reach": 1.0}, "decision"),
++        ("b1", {"reach": 0.01}, "decision"),
+     ],
+ )
+ def test_each_gate_turns_red_for_the_reason_it_names(
+@@ -365,3 +374,22 @@ def test_a_draw_whose_fit_raises_is_recorded_and_sends_its_cell_back(
+     assert pilot.decisions(rows, failures)["decision"].tolist() == ["design review"]
+     # Also when no draw is left.
+     assert pilot.decisions(pd.DataFrame(), failures)["decision"].tolist() == ["design review"]
++
++
++def test_the_added_gate_of_the_price_cell_reads_its_own_draws() -> None:
++    """Draws with a high ratio that all cover lift the shown coverage over the line."""
++    rows = _rows("b1", 30_000, withheld=0.63, ratio=0.8, covered=1.0)
++    shown = np.flatnonzero((rows["withheld"] == 0) & (rows["arm"] == "bounded"))
++    high = shown[: len(shown) // 10]
++    rows.loc[high, "ratio"] = 1.0
++    rest = shown[len(high) :]
++    rows.loc[rest[: round(0.101 * len(rest))], "covered"] = 0
++    table = study.gate_table(rows).set_index("gate")
++    assert table.loc["price", "verdict"] == "pass" and table.loc["added", "verdict"] == "red"
++    assert pilot.decisions(rows)["decision"].tolist() == ["reopen the plan"]
++
++
++@pytest.mark.parametrize("cell", ["k4", "b1"])
++def test_the_pilot_does_not_declare_a_cell_with_no_added_draw(cell: str) -> None:
++    rows = _rows(cell, **{**GOOD[cell], "ratio": 1.0})
++    assert pilot.decisions(rows)["decision"].tolist() == ["design review"]
+diff --git a/tests/unit/test_cumulative_bound_omission_reach.py b/tests/unit/test_cumulative_bound_omission_reach.py
+index 17bf59d8..88682cf2 100644
+--- a/tests/unit/test_cumulative_bound_omission_reach.py
++++ b/tests/unit/test_cumulative_bound_omission_reach.py
+@@ -979,3 +979,58 @@ def test_a_change_of_scale_keeps_the_reach() -> None:
+         always, Transform("turned", lambda x: -x, lambda x: -x, lambda x: -1.0)
+     )
+     assert turned.omission_error == pytest.approx(always.omission_error)
++
++
++def test_the_followers_with_a_raw_zero_have_a_reading_of_their_own(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    """Their residuals are the largest, and the other clipped followers would dilute them."""
++    frame = _groups(4)
++    treated = frame["A"] == 1
++    frame.loc[treated & (frame["W"] == 1), "Y"] -= 2.0
++    frame.loc[treated & (frame["W"] >= 2), "Y"] = 3.0
++
++    def always() -> Any:
++        return _one_node(frame, 0.1, folds=5, q_bounds=(-11.0, 11.0))[ALWAYS]
++
++    kept = always()
++    assert kept.omission_reach == pytest.approx(0.7767, abs=0.002) and kept.inference == TRUNCATED
++    monkeypatch.setattr(omission_module, "residual_size", _without("zero"))
++    changed = always()
++    assert changed.omission_reach == pytest.approx(0.6308, abs=0.002)
++    assert changed.inference == SHOWN
++
++
++def test_a_withheld_estimate_of_a_weighted_clustered_fit_keeps_its_standard_error() -> None:
++    """The rule decides which intervals are shown and moves no standard error."""
++    frame = _groups(4, 6_000)
++    frame["id"] = np.arange(len(frame)) // 100
++    frame["v"] = np.where(frame["id"] == 1, 5.0, 1.0)
++    result = _one_node(frame, 0.1, columns={"weights": "v", "id": "id"})
++    derived = result.contrast(lambda x: x[0] - x[1], [ALWAYS, NEVER], name="d")
++    for estimate in (result[ALWAYS], result[CONTRAST], derived):
++        assert estimate.inference == TRUNCATED
++        variance = influence_variance(
++            estimate.influence_curve, result.data.cluster, result.data.weights
++        )
++        assert estimate.plugin_std_error == pytest.approx(np.sqrt(variance), rel=1e-9)
++    assert derived.bound_ratio == pytest.approx(result[CONTRAST].bound_ratio, rel=1e-6)
++    assert derived.omission_reach == pytest.approx(result[CONTRAST].omission_reach, rel=1e-6)
++
++
++@pytest.mark.parametrize(
++    ("ratio", "reach", "text"),
++    [
++        (0.949, 0.651, "bound_ratio 0.94, omission_reach 0.65"),
++        (0.95, 0.649, "bound_ratio 0.95, omission_reach 0.64"),
++        (0.57, 0.65, "bound_ratio 0.57, omission_reach 0.65"),
++    ],
++)
++def test_the_warning_prints_each_number_on_its_side_of_the_cut(
++    ratio: float, reach: float, text: str
++) -> None:
++    from types import SimpleNamespace
++
++    from cleverly.longitudinal.estimator import _omission_text
++
++    assert _omission_text(SimpleNamespace(bound_ratio=ratio, omission_reach=reach)) == text

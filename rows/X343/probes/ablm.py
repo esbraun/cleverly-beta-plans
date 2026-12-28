@@ -1,5 +1,5 @@
 import sim,laws,surv,oth
-V={'final':{},'tie1':dict(TIE=1.),'nocap':dict(CAPE=False), 'z0':dict(Z=0.),'z2':dict(Z=2.),'nonet':dict(NET=False),'nobound':dict(BOUND=False)}
+V={'final':{},'nogap':dict(GAP=0.),'tie1':dict(TIE=1.),'nocap':dict(CAPE=False), 'z0':dict(Z=0.),'z2':dict(Z=2.),'nonet':dict(NET=False),'nobound':dict(BOUND=False)}
 _s=sim.share2
 def multi(blocks,rep):
     blocks=list(blocks); out=[]; keep=sim.CUTS; sim.CUTS=(.8,.9)

@@ -1,0 +1,322 @@
+# X352 plan: the interval of a ratio of two policies that share rows
+
+Rev 8, 2026-12-28
+
+Code is cited at cleverly-tmle `581e1a3a`. Scripts and their output are in [evidence/](evidence/). "Correlation", or r, is the correlation of the two estimated means. It is the same number on the difference, log and logit scales.
+
+## 0. Sources
+
+| source | read | gives |
+| --- | --- | --- |
+| [X334's plan](../X334/plan.md), rev 9 (plans `189f025f`), its `hidden_variance.py`, and the [checked repeat of its challenge](../X334/independent-plan-review-repeat-check.md) with two repairs that this plan takes | yes | the skew-widened t for a difference, the added variance of rows that decide a contrast and show one outcome value or none (its section 2, "groups" and "reach"), and the record of each policy that it needs |
+| `src/cleverly/inference/delta.py:453` (`skew_widened_ci`), `influence.py:2895` (`_takes_skew`), `results.py:1923` (`ratio_contrast`) | yes | the interval rule and the function that builds a ratio of two means of a result; `targets/builtin.py:667` (`_paf`) |
+| `src/cleverly/inference/node_variance.py` | yes | the binomial limit behind the added variance: exact for rows of equal weight, a chosen measure otherwise (X334, section 2) |
+| DiCiccio and Efron (1996), display (6.6); Fay and Graubard's Appendix A | **not read by this row** | cited by the library's docs for the acceleration and the df. This plan adds no claim that rests on them |
+
+## 1. Scope
+
+**Ships.** Three things, all with X334's skew-widened t and added variance. First, a ratio of two means of one fit whose policies share rows takes the skew-widened t on the log scale, with the added variance carried to that scale. Second, the attributable fraction `paf` and the attributable risk `par` take the same rule on their own scales. Third, so do the indirect effect of a static mediation fit as a difference and the three effects of an incremental one. X334 leaves the last two to this row, because their means carry no components. "Share rows" has X334's meaning: some row has a positive weight in both means at some node. The rule holds at every correlation, and the p-value inverts the same interval. Estimates and influence curves do not change. The standard error grows only by the added variance.
+
+**Reaches** every ratio that `ratio_contrast` builds: `result.ratio()` of point, longitudinal and mediation fits, for `rr`, `or` and the survival view, and the indirect effect of a mediation fit with `scale="ratio"`. A two-mean `result.contrast()` with `scale="ratio"` or `transform=` takes the same rule through `smooth_contrast`.
+
+**The attributable fraction and risk.** `paf` is `1 - E[Y^a0] / E[Y]` and `par` is `E[Y] - E[Y^a0]`. Their two means share the rows of the reference arm. `paf` is a ratio of this kind under another name, and `par` is a difference that X334's rule does not reach. Each keeps its identity scale. Both read `supported` today and keep that label.
+
+**The indirect mediation effect as a difference** compares the same two means as its ratio. It takes X334's rule for a difference with the record of section 3, item 5. It reads `supported` too.
+
+**The effects of an incremental mediation fit** are differences of means that share every row, and read `supported`. They take the same rule and the same record. The largest fault is in the direct effect.
+
+**Keeps today's interval.** Two static arms, and two regimens that part at the first node for everybody, never share a row. So `rr` and `or` of arms, `always` against `never`, and the direct and total mediation effects do not change. Section 2 gives the reason.
+
+**Out of scope.** Clustered estimates, replicate weights and any estimate with its own t reference keep it, as in X334. A function of three or more means keeps its interval and its `experimental` label. A ratio of one regimen's risks at two times, or of means over two populations, takes the skew-widened t with nothing added. It reads `experimental` as today, with X334's reason that the check could not be made. Nothing is newly refused or withheld.
+
+**Labels.** No support row changes. A `ratio()` or `contrast()` of two policies stays `experimental`: no registered row declares it. The indirect mediation ratio of a yes/no outcome with a mediator-outcome confounder reads `supported` today and keeps that label with a corrected interval.
+
+**Assumed of X334**, whose plan is not final. The code of this row starts after X334 is on main.
+
+1. Each mean of a point or longitudinal fit carries a private record: its policy's chance of each level at each node, with the treatments, the outcome, the mechanism and the followed rows (its section 3, item 6).
+2. `hidden_variance(record1, record0, alpha)` turns two records into the added variance. This row gives it two slopes (section 3, item 1).
+3. An estimate holds the curve's variance and the added variance as two parts. The skew-widened t and the standard error read the sum. The acceleration and the df read the curve.
+
+4. X334 decides "share a row" from the same records: some row has a positive weight in both means at some node. This row uses that one function. So the regimens (1, 1) and (1, 0) share rows at node 1, and their ratio takes the rule.
+
+This row does not read X334's limit of .3. If a later revision of X334 changes the added variance, section 2a.1 is run again with the new one before any code.
+
+## 2. Theory
+
+**What does not change.** The estimand, the influence curve and the remainder. The linear-remainder question does not arise, because no nuisance and no index changes.
+
+**The curve.** Write `U_j` for the average of `I_j / psi_j`, the relative error of mean j. The log ratio's error is `L - (U1^2 - U0^2) / 2 + ...` with `L = U1 - U0`. The first term is the average of the curve that the package already stores. Its skewness is the skewness of the rows where the two policies differ, and the Wald interval does not correct it.
+
+**The curved term is small when the policies share rows.** Its mean is `-(var U1 - var U0) / 2 = -cov(L, U1 + U0) / 2`. By Cauchy-Schwarz its size is at most `sd(L)` times the larger relative standard error of the two means. So, in units of the interval's own standard error, the bias it adds is at most the relative standard error of a mean. That is small when each mean rests on many events, however few decide the ratio. An interval that has no curved term at all, Fieller's with the same skew-widened t, covers the same: section 2a.1.
+
+**The rule.** With `e` the log ratio, `sd` its standard error, a and df the acceleration and moment df of its own curve and `K = 2 z^2 + 1`, the limits are `exp(e - sd max(t, t - aK))` and `exp(e + sd max(t, t + aK))`. It holds today's interval on every sample, because the variance and the critical value only grow. So its coverage is never lower, and to first order it agrees with today's.
+
+**The added variance on the log scale.** Let `p1` and `p0` be the two policies' chances of a level. X334 forms a group from a level and a sign of the gap `p1 - p0`. Unit i of a group has the mass `M_i`, which is its share of the contrast, and the weight `c_i = M_i / g_i`. The weight only orders the units. They are ordered twice, with the chance `g_i` after the bound of the mechanism and before it, and the group keeps the larger reach. Either order alone can hide the deciding rows behind a few others: in X334's check one law falls from .942 to .755 when only the chance before the bound is read. The mass, the full weights and V keep the bounded chance. Where no chance lies under the bound the two orders are the same. The second order can only add, so no interval of this plan gets shorter. A gap and a tie are read with X334's relative tolerances. A cut is the set of units at or above a weight, and it is hidden when its m followers show one outcome value, or m is 0. The units are also cut by the fit's initial outcome prediction: the units at or below a prediction whose followers show no event, and those at or above one whose followers show only events. Its reach is `R = q sum M_i / n`, with q the largest risk that m rows without another value leave possible. The group adds `max(0, (R_max / z)^2 - V)`, with V the variance that the curve already shows for the group.
+
+The contrast here is `l1 psi1 - l0 psi0`, with slopes `1 / psi_j` for a risk ratio and `1 / (psi_j (1 - psi_j))` for an odds ratio. So the mass of a unit is `|l1 p1 - l0 p0|` in place of `|p1 - p0|`, times its observation weight. The mass enters R and the order by weight, the predictions do not change, and the residuals in V take the same slopes. Two points differ from the difference.
+
+1. **The groups come from the sign of the gap `p1 - p0`, not from the sign of `l1 p1 - l0 p0`.** On the log scale a shared row has a small mass that is not 0. Grouped by the other sign, shared rows would join a deciding side and hide that it holds no event.
+2. **The shared rows are a group of their own at each level.** Their mass is `p |l1 - l0|`. It is 0 for a difference and near 0 for two similar means. When one policy's mean is many times the other's and the shared rows hold almost no event, it carries much of the variance. A fit of that kind covers .885 without this group and .981 with it (`shared_rare` below).
+
+**Several nodes.** X334 writes the difference as a sum over the nodes, with the share `s_k` that both policies still have in common before node k. On the log scale the sum has three kinds of group.
+
+- **A gap group before the last node** has the mass `w s_k |p1 - p0|` times the slope of the policy with the larger chance of the level, because its rows follow that policy afterwards.
+- **A gap group at the last node** has the mass `w s_K |l1 p1 - l0 p0|`.
+- **The shared rows are one group over the whole follow-up.** These are the rows that both policies follow to the end or to an event, and that have no gap at the last node if they reach it. The group is read by full weight, and by the prediction at the last node that a row reached, only. A follower's weight and mass is `w |l1 - l0|` times the product, over the nodes that it reached, of the policies' smaller chance over the bounded mechanism and the chance to be observed. Its outcome is the final one, so an event at an early time counts. A group per node would add a part for every interval without an event. A shared row with an early event is at risk at no later node, so it would belong to no level there.
+
+**One unit in two groups.** With several nodes a unit can sit in a group at each node, and on the log scale also in the group of the shared rows. Two consequences follow, and this row takes X334's answer to both.
+
+- *V must credit no more than the curve holds.* Let `e_ig` be all that group g adds to the log ratio's curve for unit i, and `t_i` the signed sum of the `e_ig`. In V each `e_ig^2` is multiplied by `min(1, t_i^2 / sum_g e_ig^2)`. Without the factor, weights of opposite sign cancel in the curve and still count in V.
+- *The hidden errors of one unit add as errors.* The parts within a node are summed as variances. The totals of different nodes are then added as standard errors, `(sum_k sqrt(T_k))^2`. The group of the shared rows counts with the last node, because its rows are followed to the end.
+
+With one node nothing changes, and a mediation fit has one group per unit. Section 2a.1 gives the measurements.
+
+With one node the third group is read per level, as above. If both policies have shared mass at the last node and no row follows both, the mass is the sum of `w s_K p |l1 - l0|` and q is 1. At equal slopes all of this is X334's sum. The signed weights of all groups add up to the contrast's weight on every path, to 2e-15 over 1,400 random pairs of policies on two and three nodes ([ratio_nodes_search.py](evidence/ratio_nodes_search.py)).
+
+**No curve at all.** If S has no event at either level, the two estimates agree and the curve is 0, while the policies differ. Today the interval is the single point 1. The added variance is then the whole variance, with a = 0 and n - 1 df, as in X334. If the policies agree on every row, the records show no gap and nothing is added. The interval stays (1, 1), and the ratio reads `experimental` with X334's reason that no row of the sample tells the policies apart.
+
+**The attributable fraction and risk.** With `r = psi0 / psi_obs`, the curve of `paf` is `-r` times the curve of `log r`. So the rule above applies with the sign of the acceleration reversed, and the added variance is `r^2` times the one on the log scale. For `par` the slopes are 1 and 1. The natural course gives a row the level a with its own chance `g_a`. The scale stays the identity, as documented for `paf`. On the log scale the coverage was the same to within .01 at six laws ([paf.txt](evidence/paf.txt)), so there is no reason to change the scale of a supported interval.
+
+**Why static arms keep the log Wald interval.** Over 646 exact laws of two arms with 5 or more expected outcomes of the rarer kind ([static_arms.py](evidence/static_arms.py)), it covers .9347 or more. The new rule would be 1.17 to 1.19 times as long in the median law with 5 to 10 such outcomes, and would reject a ratio of 1 in .72 to .73 of samples against .77. In the random search, where strata can hold a handful of treated rows, 116 of 2,200 static laws are under .93 today (lowest .688) and 5 would be with the new rule (lowest .827). In those laws a few treated rows of one stratum carry most of the variance. The interval of the difference has the same fault, and no pair of similar policies is involved. Five of these laws were fitted through the package ([static_sparse.py](evidence/static_sparse.py)): the ratio covers .72 to .91 and every fit reads `experimental`. That is a finding for its own row (section 9, question 2).
+
+**Why no limit on r.** X334 changes the rule of a difference at r of .3, because MOVER is better below it. A ratio has no such rival. Of the 652 policy pairs with r at most .3, today's ratio covers under .93 at 96, down to .505, and the new rule at none (lowest .938).
+
+## 2a. Early challenge
+
+### 1. Can it work at all?
+
+Yes. All intervals were compared on the same draws ([search.py](evidence/search.py), 11,000 random laws, 3,000 draws each, output in [search.txt](evidence/search.txt)). The counts are in [search_read.txt](evidence/search_read.txt). 8,489 laws compare two policies that share rows: they differ one way, both ways, by an odds tilt, or from the natural course. Laws have 1,000 to 20,000 rows, three strata, one treatment chance (half of the laws) or a chance of .05 to .9 per stratum, and risks of .007 to .95. Left out are the samples where a mean is 0 or 1 or a whole arm shows one outcome value, which the package withholds, and the laws that lose over half their samples to this.
+
+| interval of the ratio | laws under .93, risk ratio | lowest | laws under .93, odds ratio |
+| --- | ---: | ---: | ---: |
+| log Wald (today) | 1,445 | .196 | 1,356 |
+| log Wald with the added variance | 346 | .720 | 321 |
+| skew-widened t, nothing added | 665 | .197 | not kept |
+| skew-widened t, added variance without the shared group | 24 | .802 | not kept |
+| **skew-widened t with the added variance (chosen)** | **12** | **.802** | **13** |
+| Fieller with the same two parts | 3 | .863 | none exists |
+
+Both parts are needed. All 12 laws left rest on few rows: one side of a deciding stratum expects at most 14 rows, in most of them under 3. At the 7,286 laws with more than 200 rows in the smaller arm, today's interval is under .93 at 877 and the chosen one at 2. The median length is 1.04 times today's, and 2.23 at the 95% point. The mean chance to reject a ratio of 1 goes from .844 to .797. Fieller's interval gains little, needs a search for its limits and has no form for the odds ratio.
+
+**Several nodes** ([ratio_nodes_search.txt](evidence/ratio_nodes_search.txt)). Random laws with known chances and no covariate, 1,500 or 2,000 draws each, 1,000 to 8,000 rows. "Summed as variances" is the rule without the two answers of section 2. Cells give laws under .93 and the lowest coverage. The search drops samples with an empty path that a policy needs, or a mean of 0 or 1, and laws that lose over 20% of their samples this way.
+
+| policies | laws | today | nothing added | summed as variances | chosen |
+| --- | ---: | --- | --- | --- | --- |
+| 2 nodes, any two stochastic policies | 2,953 | 1,184, .118 | 639, .149 | 6, .670 | 0, .935 |
+| 2 nodes, one path has equal chance under both | 1,500 | 241, .306 | 104, .308 | 5, .868 | 0, .936 |
+| 3 nodes, any two stochastic policies | 500 | 169, .365 | 75, .383 | 1, .869 | 0, .937 |
+| 3 nodes, one policy treats more at every node | 400 | 137, .355 | 60, .512 | 0, .931 | 0, .931 |
+| 2 nodes, "always" against a policy that treats less at one node | 1,393 | 520, .044 | 312, .044 | 54, .882 | 54, .882 |
+| the same, both means expect 10 outcomes of each kind | 808 | 285, .089 | 149, .090 | 1, .924 | 1, .924 |
+| 3 nodes, the same policies and condition | 131 | 74, .063 | 48, .063 | 0, .940 | 0, .940 |
+| 2 nodes, two static plans | 389 | 1, .911 | 0, .942 | 0, .942 | 0, .942 |
+
+The 53 further laws of the fifth row expect fewer than 10 outcomes of one kind for a mean. Without that condition the seventh row has 272 laws, and the chosen rule is under .93 at 15 of them (lowest .885). The curve of such a mean is itself uncertain, which section 2a.3 names as a limit. The [fourth review](plan-review-4.md) kept the samples with an empty path. Two nodes gave the same result, but at three nodes coverage within such samples fell to .74 in one law and to .19 in another. The docs name an empty path as part of the limit. The chosen rule's extra standard error is 1.4% in the median law of the first row.
+
+**Package fits** ([pilot.py](evidence/pilot.py), [pilot.txt](evidence/pilot.txt); [mediation.py](evidence/mediation.py), [mediation.txt](evidence/mediation.txt); [nodes.py](evidence/nodes.py), [nodes.txt](evidence/nodes.txt); [ratio_nodes_package.py](evidence/ratio_nodes_package.py), [ratio_nodes_package.txt](evidence/ratio_nodes_package.txt); [paf.py](evidence/paf.py), [paf.txt](evidence/paf.txt)). "Today" is `ratio().ci`, leverage correction included.
+
+| cell | fits | today | skew-widened t, nothing added | chosen rule | misses below, above | length over today, median and mean | label today |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| `mediation_rare` | 1,500 | .753 | .775 | .990 | .000, .010 | 2.72, - | `supported` |
+| `skewed` | 4,000 | .912 | .969 | .982 | .010, .009 | 1.22, 1.39 | `experimental` |
+| `skewed_or` | 4,000 | .909 | .966 | .979 | .010, .011 | 1.22, 1.39 | `experimental` |
+| `hidden_side` | 4,000 | .851 | .858 | .993 | .000, .007 | 1.44, 1.83 | `experimental` |
+| `empty_side` | 2,000 | .716 | .727 | .975 | .018, .007 | 1.35, 11.2 | `experimental` |
+| `two_parts` | 4,000 | .864 | .871 | .997 | .000, .003 | 2.64, 2.75 | `experimental` |
+| `shared_rare` | 4,000 | .854 | .885 | .981 | .019, .000 | 1.52, 1.93 | `experimental` |
+| `natural` (r of .27) | 4,000 | .887 | .931 | .994 | .006, .000 | 1.56, 2.28 | `experimental` |
+| `tilt` | 4,000 | .927 | .977 | .986 | .009, .006 | 1.17, 1.20 | `experimental` |
+| `regimens`, `LTMLE` | 4,000 | .951 | .963 | .987 | .003, .011 | 1.39, 1.48 | `experimental` |
+| `two_ways` | 4,000 | .950 | .951 | .956 | .020, .025 | 1.02, 1.02 | `experimental` |
+| `large` | 4,000 | .950 | .950 | .950 | .028, .022 | 1.00, 1.00 | `experimental` |
+| `part_first` | 4,000 | .856 | .866 | .965 | .000, .035 | -, 1.99 | `experimental` |
+| `early_event` | 4,000 | .883 | .940 | .977 | .000, .023 | -, 2.21 | `experimental` |
+| `two_stochastic` | 4,000 | .657 | .735 | .999 | .000, .001 | -, 4.04 | `experimental` |
+| `shared_event` | 4,000 | .850 | .895 | .982 | .018, .000 | -, 3.21 | `experimental` |
+| `paf_rare` | 4,000 | .928 | .970 | .970 | .010, .021 | -, 1.15 | `supported` |
+| `incremental_rare`, direct effect | 1,000 | .903 | .915 | 1.000 | .000, .000 | -, 2.40 | `supported` |
+
+At `natural` the library withholds 97 fits, which the table leaves out of the misses. Section 5 gives the laws. The first row makes the fault S1: a `supported` interval covers .753. At the five other mediation laws of that script, all `supported`, today's interval covers .896 to .943 and the chosen rule .944 to .981. The three incremental effects cover .903 to .970 today at the six mediation laws and .939 to 1.000 with the rule ([mediation_incremental.txt](evidence/mediation_incremental.txt)). At three laws with a rare treatment, almost all `supported`, `paf` covers .928 to .941 and `par` .933 to .943 today, with the misses on one side, and .970 to .976 with the rule. At two ordinary laws both cover .947 to .951 today and .948 to .954 with the rule, at 1.00 to 1.02 times the length.
+
+### 2. Which routes reach the code?
+
+| route | state |
+| --- | --- |
+| `result.ratio()` of a point fit: rules, stochastic policies, tilts, modified policies | covered, T3 |
+| `paf` and `par` of every point estimator that reports them, in sample, cross-fitted, with missing outcomes, and in `sensitivity/_tilt_targeting.py:867` | covered, T3. They share `_paf` and `_par` or copy their flag |
+| longitudinal `ratio()`, `rr` and `or`, risk and survival view | covered, T3. The survival view maps each mean to 1 minus itself, which flips the sign of both slopes and not the groups |
+| mediation: static indirect effect on both scales, the three incremental effects, and `ratio()` of two blocks of one arm | covered, T3. X334 plans no record for these means, so this row adds one (section 3, item 5) |
+| `contrast(..., scale="ratio")` and `contrast(..., transform=)` of two means; `transform_estimate` of a difference | covered, T3 and T8. The slopes are the function's gradient times the scale's slope. An untransformed contrast keeps what the rule needs, so a later transform finds it (section 3, item 3) |
+| two static arms, `rr` and `or` targets, tilt sensitivity's arm ratios, continuous-time survival's two arms | untouched: no shared row. T2 pins them bit for bit |
+| case-control ratios of two arms | untouched for the same reason, T2 |
+| in sample, stacked, cross-fitted, fold-evaluated | covered: the rule reads the reported curve, T3 |
+| repeated splits | covered. Each split's ratio carries the rule and its summed variance, and `median_estimates` already keeps `skew_interval` when every split has it (`influence.py:5569`). The median reads the averaged curve. The median has one variance, the sum. The leverage correction that `ratio()` puts back (`base.py:203`) multiplies that sum, which can only widen, T5 |
+| observation weights, missing outcomes | covered: the record holds the observed rows of positive weight, T3 |
+| two-phase fits | covered where X334 passes the record on, else no record |
+| clusters, replicate weights, any `reference_df`, `curve_t_reference` | untouched, T4 |
+| arm leverage correction | covered: on one split it multiplies the curve's part only and caps the df, as today, T4 |
+| a stopping rule's margin, `variance="policy_weighted"` | covered: both are read on the log scale, as today, T4 |
+| boundary-node supplement | covered. As in X334, the estimate takes the larger of the two and not their sum, T5 |
+| `interval_reference`, E-value, omitted-variable bounds of a ratio | covered: they read the estimate's rule, T6 |
+| bootstrap summary of a ratio | untouched. It takes the note that X334 words for a contrast with an added part |
+| saved results | the choice is stored on a derived estimate that is built when asked for. A saved ratio keeps the interval that it was saved with |
+| a mean on its bound, or an arm with one outcome value | untouched: the interval is withheld first |
+| a mean without a record | overlap is unknown. The ratio keeps today's interval. It reads `experimental` with that reason unless both means are static arms, or static regimens that part at the first node. The implementation lists such routes, and none may be `supported` |
+| unconverged fits | the same rule reads the same curve; status and warnings do not change |
+
+### 3. Which input would break the rule?
+
+- **Few deciding rows.** These are the 12 laws left. Seven differ on two strata in two directions. A side that expects one row or none is often empty in one stratum while its group is not, and neither its weight nor its prediction shows that. The other five have one deciding stratum with 1 to 14 expected rows on its smaller side, whose number is itself uncertain. X334 states both limits for a difference, and the docs name them for ratios: a contrast that rests on fewer than about 25 rows should not be trusted.
+- **Deciding rows with unlike treatment chances.** Few rows of high weight show one value, and many rows of low weight show both. The order by weight finds them: `two_parts`, and half of the search. Where the weights tie, the order by prediction does: it takes 7 laws off the list of the search. Read as a whole group, or ordered by the gap, they stay hidden (X334, section 2a.3).
+- **One side of the deciding rows has no event, or no row**: `hidden_side`, `empty_side`, `mediation_rare`. In `hidden_side`, the 542 samples with a constant side cover .998, against .000 today.
+- **Two means of very different size**: `shared_rare`, whose risks differ about eightfold.
+- **Two stochastic policies that differ at both nodes**: `two_stochastic`. One row sits in a group at each node with weights of opposite sign. Without the two answers of section 2 the rule covers .826 there, and with them .999. The factor on V alone gives .999 too, so the cell tests the factor. The sum of standard errors rests on the argument, on X334's search (.918 to .937 at three nodes) and on T9.
+- **A mean whose weight rests on few outcomes or few rows, whatever its total.** In the search over two nodes these are the laws where a mean expects fewer than 10 outcomes of one kind: the chosen rule is under .93 at 53 of 585, down to .882, and today's interval at 235. With two stochastic policies the total can mislead. In one law of the fourth review each mean expects 68 outcomes, but most of the weight lies on a path that expects 1.3. The chosen rule covers .910 there, and today's interval .647. The mean's own interval covers .71, so the fault is not one of the ratio. We know no rule on this curve that repairs it. The docs name the limit in these words.
+- **Policies that part at the first of two nodes, with means over 3 times apart**: `part_first` and `early_event`. Each early group must take the slope of its own policy. These two test the early groups only: without the shared group they cover the same.
+- **Shared rows with hardly an event over the whole follow-up**: `shared_event`. It covers .982, and .895 without the shared group.
+- **A rare treatment and the attributable fraction**: `paf_rare`. Skewness alone, under a `supported` label.
+- **A low correlation**: `natural`, r of .27. A rule that starts at r of .3 leaves it unrepaired in most samples.
+- **Policies that swap on many rows**: `two_ways`. The rule must cost almost nothing: 1.02 times today's length.
+- **A curve that is 0 while the policies differ**: in up to 24% of samples at a law of the search. These samples are in every table above.
+- **Many treatment chances under the bound of the mechanism.** The mean of such rows rests on fewer of them than the bounded weights say, and the interval cannot be trusted. X334's check finds coverage down to .70 at the default bound with over 25% of the rows there, where today's interval covers less. The docs carry X334's sentence for ratios too.
+- **A continuous mediator or dose.** A group is a sign of the gap over the observed rows, and an empty side cannot be seen. The docs say so.
+- **A continuous outcome.** The skew-widened t applies. Nothing is added, because no binomial bound exists.
+
+### 4. What ends the row?
+
+A red cell is diagnosed first, on its committed draws. After a confirmed shortfall:
+
+- `mediation_rare`, `skewed`, `skewed_or`, `hidden_side`, `empty_side`, `two_parts`, `tilt`, `paf_rare` or `incremental_rare`: no merge, and a new plan.
+- `shared_rare`, `natural`, `regimens`, `part_first`, `early_event`, `shared_event` or `two_stochastic`: no merge until the route is repaired or taken out of scope with its label and docs.
+- `large` or `two_ways` too long, or `hidden_side` outside its length band: the added variance reads the wrong rows or has the wrong size. Repair it before any merge.
+- X334 closes without its record of weights: this row builds the record itself, after a new plan review.
+
+## 3. Code
+
+1. **The added variance with slopes.** `hidden_variance` takes `slopes=(1.0, 1.0)`. At the last node a unit's mass is `w s_K |l1 p1 - l0 p0|`, and the units with `p1 = p0 > 0` form a third group per level. With several nodes that third group is the one of section 2, over the whole follow-up. Before the last node a group's mass is multiplied by the slope of the policy with the larger chance. V reads the residuals times the same slopes. At equal slopes the third group has mass 0, so a difference does not change. The third group takes part in X334's factor on V and counts with the last node.
+2. **Sharing rows** is read by X334's function from the two records. Without records the answer is unknown.
+3. **`ratio_contrast` (`results.py:1923`)** and **`smooth_contrast`**, for two level inputs of one unclustered result: when the policies share rows, set `skew_interval=True` and pass the added part, computed with the slopes that `ratio_contrast` already forms (its variable `slopes`). `smooth_contrast` does so for `scale="ratio"` and `transform=`. An untransformed two-mean contrast of an unclustered fit keeps its own interval and holds one private field: the shared mark and the added variance at the slopes of its gradient. `transform_estimate` multiplies that part by the square of its slope and sets `skew_interval`. So the two forms stay equal bit for bit (`results.py:1281`), also where a fit with repeated splits builds the plain contrast first and maps the median (`base.py:1323`, `longitudinal/estimator.py:2897`, `results.py:1516`). `median_estimates` combines the field as it combines the variance.
+   `_paf` and `_par` set `skew_interval` and their added part with the slopes of section 2, and `_takes_skew` accepts the `"fraction"` scale.
+4. **`ParameterEstimate`** (`influence.py`).
+   - `_takes_skew` (2895): an estimate that declares `skew_interval` may have the `"ratio"` scale or a transform. A continuous outcome alone still may not.
+   - `_asymmetric_interval` (2981), `_grid_limits` (3037), `_policy_union`, `_policy_grid` and the sign at the end of `_inverted_test` read `inference_value` in place of `psi` and return limits on the inference scale. The two agree for every estimate that reaches them today.
+   - `_interval_limits` (3193) maps the limits back through `exp`, or the transform's inverse with its sort. `_inverted_test` gets the null on the inference scale. Its sign compares `psi` with it today, which would give every ratio below 1 a positive statistic.
+   - A curve that is 0 up to 1e-12 of the larger mean's variance, with an added part, reads n - 1 df and no acceleration.
+   - `interval_scale` reads `"log_skew_t"` for such a ratio and the transform's name with `"_skew_t"` for a transform. One property, `reads_skew_t`, serves the readers that compare with `"skew_t"` now: `inference/_summaries.py:120,319,343`, `_summary/_estimates.py:389,515`, `influence.py:3651,4742` and the vocabulary. `_summaries.py:167` words every `skew_interval` as a dose response; it gets a cause for two policies that share rows.
+   - The added part is a field of the estimate and is copied wherever `skew_interval` is: `survival/result.py:1335,2068`, `_strata.py:944`, `tmle.py:11494,12268`, `iptw.py:2069`, `two_phase.py:1432`, `_tilt_targeting.py:765,785`. `paf` reaches the point ones, and a survival ratio the first two. `_strata.py` sums the parts of its strata with the squares of their weights. The implementation checks each with T3.
+   - The comparison with `"log"` in `_point_ratio` (`base.py:1595`) stays. It concerns two static arms.
+5. **Mediation** (`estimators/mediation.py:1346`). Each static block takes a record of its weight on each observed row, read from the targeting step. This is X334's case without discrete levels: a group is a sign of the difference of the two weights over the observed rows, only the cuts over followers are read, by weight and by prediction, with `|l1 H1 - l0 H0|` as weight and mass, and an empty group cannot be seen. The weight is `h_y`, which the block loop of `_mediation_targeting.py` computes for either submodel beside `final["b[k]"]`. The record holds the outcome rows only. Few mediator events among the controls are not read; a law with 3 of them covers .966 ([review](plan-review.md), verified claims). The docs say so. The difference form of the indirect effect sets `skew_interval` with the same record at slopes 1 and 1. The blocks of an incremental fit take the same record, with the outcome weight of the last pass of the targeting loop, and its three effects set `skew_interval` at slopes 1 and 1. They have no ratio scale. The residuals of the treatment, the mediator and the confounder hold no outcome that a constant group could hide.
+6. **Repeated splits**: `median_estimates` reads each split's summed variance, and the median keeps that one number as its curve variance.
+7. **Words.** `summary()` says why the interval is asymmetric: few outcomes decide the ratio, because the two policies share most rows. When a part is added it says so, with X334's words.
+8. **Docstrings** of `ratio_contrast`, `ratio()` in its three classes, `skew_interval`, `interval_scale`, `ci` and `interval_reference`.
+
+## 4. Tests
+
+New file `tests/unit/test_policy_ratio_interval.py`, in the tier that runs on every interpreter.
+
+| test | witness | fails when |
+| --- | --- | --- |
+| T1 formula | a fixed fit with a constant side: limits equal `exp` of `skew_widened_ci` at the hand-summed variance, for `rr`, `or` and the survival view | a slope, a map or a part is wrong |
+| T2 static arms | `rr`, `or`, reciprocals, regimens `always` and `never`, survival arms: limits, p-value, `interval_scale` and label equal the values of today's code, recomputed in the test from the curve | the overlap test is dropped or reversed |
+| T3 routes | one fit per covered route of section 2a.2: the scale is the one of its route, and the added part equals a hand sum. `ratio()` reads `log_skew_t`, a transform its name with `_skew_t`, and `par`, `paf` and the mediation differences `skew_t`. The regimens (1, 1) and (1, 0) are one of the routes, and a ratio of risks at two times has no added part | a builder skips the rule |
+| T4 options | leverage, margin, policy union, clusters, reference df, each against a hand formula | a branch drops a term or takes the rule by mistake |
+| T5 parts | a boundary node and a constant side at once take the larger part; one split with leverage: the multiplier leaves the part alone; three splits: the multiplier acts on the sum | a part is added twice or lost |
+| T6 readers | `interval_reference` at the estimate's own point equals `ci`; the E-value's limit reads `ci`; a refuter's test agrees with the interval | a reader rebuilds a Wald interval |
+| T7 inversion | p below alpha exactly when 1, or another null, lies outside, on a grid of levels; limits widen with the level; swapping the means inverts the interval. The statistic is negative for a ratio below the null and positive above it, at the nulls 1 and .5 and under a decreasing transform | the test and the interval read different scales |
+| T8 one idea | `scale="ratio"`, `transform=Transform.log()` and `ratio()` give the same standard error, interval and p-value on two policies, on one split and on three. So does `transform_estimate` of the plain contrasts `p1 / p0` and `p1 - p0` | one of the mechanisms is left out |
+| T9 groups | built records: a constant side beside shared rows of both values; constant shared rows with unequal means; an empty side; two parts with unlike treatment chances, one constant; a curve of 0. One record has chances under the bound, with X334's example (a reach of .01424736 at slopes 1 and 1). Mutations: read one order of the weights alone, each in turn; order by the mass and not by the weight, leave out the cuts by prediction, group by the sign of `l1 p1 - l0 p0`, drop the shared group, drop one side, swap the slopes, flip the sign of a. Two-node records that part at node 1 with means 3 times apart, one of them with shared events at time 1. Mutations: swap the early slopes, drop the shared rows with an early event, leave out the factor on V, add the nodes as variances. One record has two stochastic policies with weights that cancel, against a value worked out from the path weights. Two policies that agree on every row: (1, 1), nothing added, and `experimental` with X334's reason, beside two that differ and have a curve of 0. Mutation: drop that label | a group is wrong |
+| T13 bands and `covariance()` | a fit with `ey0`, `ey_obs`, `par` and `paf`, the last two with an added part: the critical value equals that of the four curves alone, the limits of the two means do not move, each half-width is the critical value times `std_error`, and the diagonal equals each `std_error` squared. The diagonal is also read on a static and an incremental mediation fit | the band standardizes by the sum, or the matrix loses the part |
+| T12 `paf`, `par`, the indirect difference and the incremental effects | a hand formula for limits and part of each; `paf` and `ratio(ey0, ey_obs)` reject no effect on the same side; the mutation with the acceleration's sign kept | the slope or the sign is wrong |
+| T10 containment | over 2,000 built estimates the limits hold today's | a part or the t can shrink a side |
+| T11 no record | two means without one: today's interval, and `experimental` unless both are static arms or static regimens that part at the first node | the missing check goes unseen |
+
+`skewed_or` cannot tell the odds slopes from the risk slopes at its gate, so T1 is what tests them. `tests/unit/_inference_status_support.py:267` rebuilds intervals by scale and gets the new names. `TestTransforms` in `tests/unit/test_contrast_conveniences.py` reads static arms and stays. The PR lists any shared test that changes.
+
+## 5. Study
+
+**`policy-ratio-interval`**, gated, 4,000 fits a cell, new seeds, each cell its own stream.
+
+Except where the table says so, A has a known chance and an estimated mechanism, and the pair is "treat all except in S" against "treat all". The outcome model is a logistic model with the product of A and S.
+
+| cell | law | rows | role |
+| --- | --- | ---: | --- |
+| `mediation_rare`, primary | interventional indirect risk ratio, cross-fitted in 5 folds; A .3, one yes/no mediator at .3 or .5, risk .005 or .02 by the mediator | 2,000 | the `supported` route |
+| `skewed` | S 5%, A .1; risk .2 outside S; in S .05 untreated and .2 treated: 4 expected treated events in S | 4,000 | the skewness |
+| `skewed_or` | the same, odds ratio | 4,000 | the other slopes |
+| `hidden_side` | S 5%, A .1, risk .1 in S: 2 expected treated events | 4,000 | a constant side |
+| `empty_side` | S 1%, A .1, risks .1 and .4 in S | 4,000 | an empty side |
+| `two_parts` | S has a part of 1% with A .5 and risk .3, and a part of 2% with A .05 and risks .2 untreated and .1 treated; outside S A .1 and risk .2 | 6,000 | the order by weight |
+| `shared_rare` | S 10.6%, A .1, risks .0254 and .0072 outside S, .0527 and .8737 in S | 3,000 | the shared group |
+| `natural` | "treat all except in S" against the known chance .9, S 30%, risks .0124 and .0172 outside S, .0106 and .2774 in S | 3,000 | r under .3 |
+| `tilt` | odds x2 against the natural course, known chance .5, risks .0045 and .045 | 4,000 | a route without S, only skewness |
+| `regimens` | `LTMLE`, always treat against treat at node 2 only outside S; S 10%, A2 .3 | 4,000 | parting at the last node; no control, because today's interval covers .951 |
+| `part_first` | `LTMLE`, always treat at two nodes against no treatment at node 1 in S; S 10%, A1 .5 outside S and .05 in S, A2 .5; risks .01 outside S, .70 untreated and .15 treated in S | 6,000 | the slopes of early groups |
+| `early_event` | the same with an event at time 1 or 2: outside S .007 and .003; in S .40 and .50 untreated, .07 and .08 treated | 6,000 | early groups with a survival outcome |
+| `two_stochastic` | `LTMLE`, no covariate but noise; A .2 then .5; policies that treat with chances .4 and .4 against .9 and .2; risks .0009, .0007, .0012 and .2371 for the paths 00, 01, 10 and 11 | 8,000 | one row in two groups |
+| `shared_event` | as `early_event` with S 10.6% and A1 .1; event risks at each time .0036 outside S, .0267 untreated in S, .60 and .68 treated in S | 4,000 | the shared rows over the whole follow-up |
+| `incremental_rare`, primary | the direct effect of an incremental mediation fit, odds times 2, at the law of `mediation_rare`; the indirect and total effects are read too | 2,000 | the third `supported` route |
+| `paf_rare`, primary | `paf` and `par`, A .02, risks .05 untreated and .15 treated, one yes/no covariate | 4,000 | the second `supported` route |
+| `two_ways` | treat when X is under .4 against treat when X is over .98, A .5, risks .1 and .13 | 2,000 | must cost almost nothing |
+| `large` | S 30%, A .5, risks .1 and .2 in S: 60 or more events a side | 4,000 | must equal Wald |
+
+**Nuisances.** Correct parametric models. The rule reads the reported curve and no learner, so no learner is certified.
+
+**Gates.** A lost or withheld fit is a miss.
+
+- Coverage, every cell: the 99% lower end is at least .92. That passes from .9310.
+- Tails, every cell: each side's 99% lower end is at most .04. That passes up to .04825.
+- `large` and `two_ways`: also a 99% upper end of at most .98, and a mean length of at most 1.03 and 1.05 times today's. The other cells have no ceiling, because the bound makes them wide by design. Their mean length is reported.
+- `hidden_side`: the mean length over the same interval with nothing added lies in [1.34, 1.51]. The pilot's mean is 1.426 with an SD of 1.15 ([pilot.txt](evidence/pilot.txt)), so a reach that is a third too large or too small fails. One that is a fifth off lands on the limits ([second review](plan-review-2.md), finding 5).
+- Controls on the same draws. Today's interval fails the floor at `mediation_rare`, `skewed`, `skewed_or`, `hidden_side`, `empty_side`, `two_parts`, `natural`, `part_first`, `early_event`, `shared_event` and `incremental_rare` (direct effect). The rule with the early slopes swapped fails it at `part_first` (.871 in the pilot). The rule without the shared group fails it at `shared_event` too. The rule that sums the groups as variances without the factor fails it at `two_stochastic`. The rule without the shared group fails it at `shared_rare`. At `tilt`, the misses below exceed the new rule's by over .03 for today's interval and by over .015 for the rule with the sign of a reversed, each by the 99% lower end. At `paf_rare`, today's misses above exceed the new rule's by over .02, by the 99% lower end, for `paf` and for `par`. The indirect difference is read at `mediation_rare` with the coverage and tail gates and no control.
+
+**Sizes** ([size.py](evidence/size.py), [size.txt](evidence/size.txt), from the pilot's rates). Every cell passes its own gates with chance .999 or more. Every floor control fails with chance above .999. The paired controls and the length gate each pass with chance .995 or more. All together: at least .99. A withheld fit counts as a miss there, which takes `natural` to .970.
+
+**Comparator.** None is known for this rule on a TMLE curve. The truths are exact sums. `lmtp_contrast(type = "rr")` gives today's interval, so it is no comparator for the new one.
+
+**Budget.** About 6 core-hours, measured from the pilot.
+
+**Red cells.** Section 2a.4.
+
+**Registered studies.** The declared ratios of all 24 registered targets compare two static arms or regimens, so they do not move unless two regimens part after the first node, which the implementation checks. Four groups need a check: the effects of the `mediation_incremental` studies; the band cells of studies with `par` or `paf`; the `paf` and `par` cells of `canonical_adaptive_iptw`, its pairing study, the four `canonical_ctmle_oat_per_arm` studies, `canonical_mar_attributable`, `mar_attributable_properties`, `canonical_tmle`, `canonical_cvtmle` and `missingness_tilt_inference`; the calibration rows of the indirect effect on both scales in the static mediation studies (`_mediation_static_law.py:226`), and any stored ratio of two policies that the implementation finds. The new interval holds the old one, so coverage floors stand. Ceilings, length and power readings are computed again from the committed curves' summaries, or from refits where no acceleration is stored. Before code, the implementation lists every registered cell whose interval takes the new rule and has a ceiling, length, power or rejection gate. X334's `audit_groups.py` finds the groups whose verdict a wider interval can turn. After the code it refits what can turn, unless its design shows that no cut can be hidden: every cut by weight or by prediction expects 10 or more outcomes of the rarer kind. This is X334's amended audit. The added part only widens, about one estimate, so only some replicates can turn. A coverage gate needs every replicate that still misses under the rule without the added part, computed from the committed columns. A power or rejection gate needs those that still reject, and a length or SE gate needs all. If a column is missing, all replicates of the group are refitted. A red verdict at a `supported` row stops the merge. A study that moves gets its row in `recorded-before.md`. A verdict that turns red goes to section 2a.4.
+
+## 6. Plots and assessment
+
+No estimator, engine, target family, estimand, support-key value or result class is added, so `KINDS` and the plot result matrix gain no entry.
+
+| operation | answer |
+| --- | --- |
+| forest and contrast plots | unchanged: they draw `ci`. No plot compares with `"log"` or `"skew_t"` (`plotting/_diagnostics.py:1394` reads `"range_logit"` alone) |
+| E-value and its plot | supported, T6: it reads the limit nearest 1, which moves toward 1 |
+| omitted-variable, tilt and marginal bounds | the tilt bounds of static arms do not change. Those of `par` and `paf` (`_tilt_targeting.py:867`) take the flag and the part, T3. The others read `interval_reference`, T6 |
+| refuters | supported, T6. `_z_clause` (`validation/refute.py:5790`) reads `_skew_reference` |
+| influence and support plots | unchanged: the curve does not change |
+| simultaneous bands | a derived ratio joins no band. `par` and `paf` are members of the default band and follow X334's rule: the half-width reads the sum, and the critical value the curves alone, T13 |
+| `covariance()` | supported: the part of `par`, `paf` and the mediation differences is added to the diagonal, as X334 does, T13 |
+| bootstrap | the note of section 2a.2 |
+| `CoverageStudy` | unchanged: it reads `ci` |
+
+## 7. Docs
+
+- `docs/technical-reference/inference.md`: "Small-sample scale" (the rule for ratios, the shared rows, static arms, the limit of section 2a.3) and the table row "a ratio: it keeps its log scale" (2754).
+- `docs/user-guide/inference.md`: the table of `ratio()` and `contrast()`, and why a ratio of two similar policies can have a wide interval.
+- `docs/user-guide/reading-output.md`: the new `interval_scale` words.
+- `docs/technical-reference/longitudinal-tmle.md:2391` and the mediation page: the interval of `ratio()`, and on the mediation page also the indirect effect as a difference and the incremental effects.
+- The `paf` row of the table at `docs/technical-reference/inference.md:2755` and the transform row of the same table; `docs/user-guide/survival.md` and `docs/user-guide/assessment.md`, which describe log-scale intervals.
+- `docs/technical-reference/validation-methods.md`: the E-value's limit.
+- A method-evidence page for the study, a **Recorded before** note per moved study, and a changelog entry.
+- `python -m tests.docs_impact` settles what is left.
+
+## 8. Order of work
+
+1. Plan review, then the independent challenge and its check. No library code before that.
+2. X334 on main.
+3. The list of registered cells of section 5.
+4. Code and tests of sections 3 and 4, then the refits of that list.
+5. Implementation review, then the independent review of the finished change.
+6. The study, its design review first; registration, docs, PR.
+
+## 9. Open questions
+
+1. **Ship before X334?** Recommended: no. The supported fault is S1, but the repair needs X334's record and its added variance, and X334 is itself S1 and ahead.
+2. **Should static arms take the rule too?** Recommended: not in this row. Where the arms are not sparse it costs length and power for nothing. Where a few rows of one stratum decide the contrast, ratios and differences fail alike under an `experimental` label, and a new row should read both.
+3. **Should a ratio of two policies become `supported` after the study?** Recommended: not in this row, apart from `paf`, `par` and the mediation effects, which are supported now. It needs declared targets per row, which is a feature.

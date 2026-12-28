@@ -1,6 +1,6 @@
 # X343 probe results
 
-Run on 2026-12-27 against cleverly-tmle `018cb821` (the head of PR 1333, X336), in sample unless a line says otherwise. Every script takes the number of draws first, then the laws. They run with `PYTHONPATH=<checkout>/src:<checkout>`.
+Run on 2026-12-27 and 28 against cleverly-tmle `018cb821` (the head of PR 1333, X336), in sample unless a line says otherwise. Every script takes the number of draws first, then the laws. They run with `PYTHONPATH=<checkout>/src:<checkout>`.
 
 - "Shown", "withheld" and "kept" are counts of intervals and the coverage of the nominal 95% interval. "Withheld" and "kept" split today's shown intervals by the rule of [plan](../plan.md) section 2.2, $s > .10$.
 - A coverage from 150 draws has a Monte Carlo error up to .04, from 300 up to .03.
@@ -37,9 +37,9 @@ Run on 2026-12-27 against cleverly-tmle `018cb821` (the head of PR 1333, X336), 
 | `nomain`: V only through V times X | 164: .890 | 144: .882 | 20: .950 | 116: .888 |
 | `heavyn`: a normal outcome, a lognormal modifier | 294: .901 | 0 | 294: .901 | 0 |
 | `heavyb`: the same modifier, yes/no, risk .3 | 298: .889 | 1: 1.000 | 297: .889 | 17: .824 |
-| `heavyb2`: log SD 1.5 | 294: .874 | 21: .714 | 273: .886 | 58: .793 |
+| `heavyb2`: log SD 1.5 | 294: .874 | 24: .708 | 270: .889 | 58: .793 |
 | `heavyr`: risk .05 | 292: .853 | 92: .609 | 200: .965 | 181: .796 |
-| `heavyr2`: log SD 1.5 | 271: .830 | 159: .723 | 112: .982 | 219: .795 |
+| `heavyr2`: log SD 1.5 | 271: .830 | 160: .725 | 111: .982 | 219: .795 |
 | `slope`: a normal modifier, risk .02, 1,000 rows | 296: .949 | 36: .750 | 260: .977 | 4: 1.000 |
 
 The interaction of 12 high doses with the regimen (`dint`): 274: .912 today, 242: .909 withheld, 32: .938 kept. The regimen coefficient reads no thin group. No law withholds it, and it covers .93 to .96.
@@ -91,7 +91,7 @@ The interaction of 12 high doses with the regimen (`dint`): 274: .912 today, 242
 | hazard, `late40` | 149: .946 | 68: .897 | 81: .988 | 0 |
 | hazard, `group` | 126: 1.000 | 79: 1.000 | 47: 1.000 | 3: 1.000 |
 
-The hazard entries and residuals come from `walk_piece`. More nodes, 100 draws unless noted:
+The hazard entries and residuals come from `walk_piece`, the silent parts from its linear map (`hz.py`). More nodes, 100 draws unless noted:
 
 | fit | shown today | withheld | kept |
 | --- | --- | --- | --- |
@@ -111,6 +111,42 @@ The hazard entries and residuals come from `walk_piece`. More nodes, 100 draws u
 | `LTMLE`, repeated yes/no outcome, 2 horizons, 24 of 600 rows, risk .1 against .3 | 99: .939 | 35: .857 | 64: .984 |
 | the same, 300 of 1,000 rows, equal risks: 4 horizons at .02; 8 horizons at .01 | 100: .940; 86: .977 | 1: .000; 3: .667 | 99: .949; 83: .988 |
 
+**Contrasts of a hazard fit** (`contrasts.py`), 300 draws. `two_<k>_<r>_<f>_<g>`: two causes of node risk r, two nodes, 1,000 rows, k thin rows whose risks are f and g of it. `hor_<k>_<r>_<f>`: one cause, horizons 1 and 2 and their product with the group. `avg_<r>_<s>`: two causes of risks r and s, 600 rows, three modifiers and their products with the regimen. Silent: at some node and for some cause the thin rows that follow a regimen have one value, also for the estimate of one cause, which does not read the other cause alone.
+
+| law and estimate | shown today | withheld | kept | silent, withheld | varies, withheld |
+| --- | --- | --- | --- | --- | --- |
+| `two_24_.15_.3_1.`, one cause | 238: .996 | 161: .994 | 77: 1.000 | 160 of 193 | 1 of 45 |
+| `two_24_.15_.3_1.`, difference | 238: .950 | 172: .936 | 66: .985 | 172 of 193 | 0 of 45 |
+| `two_24_.15_.3_1.`, sum | 238: .945 | 177: .932 | 61: .984 | 177 of 193 | 0 of 45 |
+| `two_40_.2_.2_.2`, one cause | 271: .970 | 150: .953 | 121: .992 | 150 of 224 | 0 of 47 |
+| `two_40_.2_.2_.2`, difference | 249: .996 | 200: .995 | 49: 1.000 | 200 of 202 | 0 of 47 |
+| `two_40_.2_.2_.2`, sum | 249: .960 | 199: .950 | 50: 1.000 | 199 of 202 | 0 of 47 |
+| `two_40_.25_.1_.1`, one cause | 236: 1.000 | 164: 1.000 | 72: 1.000 | 164 of 222 | 0 of 14 |
+| `two_40_.25_.1_.1`, difference | 180: 1.000 | 166: 1.000 | 14: 1.000 | 166 of 166 | 0 of 14 |
+| `two_40_.25_.1_.1`, sum | 180: .983 | 166: .988 | 14: .929 | 166 of 166 | 0 of 14 |
+| `hor_24_.15_.2`, group by horizon | 166: .759 | 127: .685 | 39: 1.000 | 127 of 127 | 0 of 39 |
+| `hor_24_.15_.2`, group at horizon 2 | 193: 1.000 | 145: 1.000 | 48: 1.000 | 145 of 153 | 0 of 40 |
+| `hor_40_.25_.2`, group by horizon | 269: .755 | 116: .431 | 153: 1.000 | 116 of 116 | 0 of 153 |
+| `hor_40_.25_.2`, group at horizon 2 | 284: .958 | 130: .923 | 154: .987 | 130 of 131 | 0 of 153 |
+| `avg_.05_.10`, average effect | 244: .980 | 0 | 244: .980 |  | |
+| `avg_.05_.10`, average mean | 271: .956 | 0 | 271: .956 |  | |
+| `avg_.03_.20`, average effect | 144: .979 | 4: .750 | 140: .986 |  | |
+| `avg_.03_.20`, average mean | 201: .940 | 5: .400 | 196: .954 |  | |
+| `two_40_.25_.2_1.`, one cause | 283: .965 | 151: .940 | 132: .992 | 151 of 160 | 0 of 123 |
+| `two_40_.25_.2_1.`, difference | 283: .954 | 159: .943 | 124: .968 | 159 of 160 | 0 of 123 |
+| `two_40_.25_.2_1.`, sum | 283: .958 | 150: .947 | 133: .970 | 150 of 160 | 0 of 123 |
+| `two_24_.3_.2_1.`, one cause | 264: .981 | 183: .978 | 81: .988 | 183 of 196 | 0 of 68 |
+| `two_24_.3_.2_1.`, difference | 264: .936 | 188: .920 | 76: .974 | 188 of 196 | 0 of 68 |
+| `two_24_.3_.2_1.`, sum | 264: .932 | 187: .914 | 77: .974 | 187 of 196 | 0 of 68 |
+| `two_60_.25_.1_1.`, one cause | 264: .992 | 161: .988 | 103: 1.000 | 161 of 161 | 0 of 103 |
+| `two_60_.25_.1_1.`, difference | 264: .970 | 152: .961 | 112: .982 | 152 of 161 | 0 of 103 |
+| `two_60_.25_.1_1.`, sum | 264: .970 | 142: .965 | 122: .975 | 142 of 161 | 0 of 103 |
+| `two_40_.35_.1_1.`, one cause | 257: .992 | 173: .988 | 84: 1.000 | 173 of 175 | 0 of 82 |
+| `two_40_.35_.1_1.`, difference | 257: .961 | 174: .954 | 83: .976 | 174 of 175 | 0 of 82 |
+| `two_40_.35_.1_1.`, sum | 257: .953 | 161: .957 | 96: .948 | 161 of 175 | 0 of 82 |
+
+With $\ell$ from the plan's weight, which cancels, none of the differences is withheld ([check](../evidence-review/contrasts.py)). The walk's map gives the solved loading to a relative $10^{-15}$.
+
 ## 4. SDR, IPSI and blips (`othm.py`)
 
 | fit | shown today | withheld | kept | withheld by the count |
@@ -119,11 +155,11 @@ The hazard entries and residuals come from `walk_piece`. More nodes, 100 draws u
 | `SDR`, cost dose, 24 | 200: .670 | 50: .120 | 150: .853 | 62: .242 |
 | `SDR`, yes/no dose, 24 | 200: .755 | 50: .060 | 150: .987 | 62: .242 |
 | `SDR`, yes/no dose, 40 | 200: .890 | 16: .000 | 184: .967 | 17: .000 |
-| `IPSI` at .5 and 2, yes/no dose, 24 | 200: .860 | 28: .107 | 172: .983 | 31: .161 |
-| `IPSI`, yes/no group, 24 | 188: .947 | 14: .429 | 174: .989 | 13: .462 |
-| `IPSI`, cost dose, 24 | 200: .795 | 28: .071 | 172: .913 | 31: .097 |
-| `IPSI`, cost group, 12 | 147: .918 | 13: .615 | 134: .948 | 54: .833 |
-| `IPSI`, interaction with the yes/no dose, 24 | 200: .975 | 132: .977 | 68: .971 | 49: .980 |
+| `IPSI` at .5 and 2, yes/no dose, 24 | 200: .860 | 29: .138 | 171: .982 | 31: .161 |
+| `IPSI`, yes/no group, 24 | 188: .947 | 15: .467 | 173: .988 | 13: .462 |
+| `IPSI`, cost dose, 24 | 200: .795 | 29: .069 | 171: .918 | 31: .097 |
+| `IPSI`, cost group, 12 | 147: .918 | 17: .706 | 130: .946 | 54: .833 |
+| `IPSI`, interaction with the yes/no dose, 24 | 200: .975 | 153: .967 | 47: 1.000 | 49: .980 |
 | blip, node 2, V and X, cost, an effect in the group, 12 rows | 195: .913 | 99: .869 | 96: .958 | 5: .400 |
 | the same, 20 | 200: .930 | 65: .923 | 135: .933 | 0 |
 | the same, 40 | 200: .925 | 26: .846 | 174: .937 | 0 |
@@ -145,7 +181,42 @@ Main withholds the constant yes/no groups already (`constant_cells`), so a yes/n
 | projection, cost, the same, 12 | 300: .923 | 180: .911 | 120: .942 | 180: .911 |
 | projection, yes/no group without an effect, 24 | 300: .987 | 148: .973 | 152: 1.000 | 148: .973 |
 | projection, yes/no dose without an effect, 24 | 300: .953 | 140: .900 | 160: 1.000 | 21: .905 |
-| projection, the same, 40 | 300: .953 | 44: .795 | 256: .980 | 0 |
+| projection, the same, 40 | 300: .953 | 47: .809 | 253: .980 | 0 |
+
+**A continuous dose, and the slope of a score** (`routes.py`). `dose_<k>_<r>_<s>`: 600 rows, a dose uniform on 0 to 1, `MSM.linear` in the dose and the group over the doses .1 to .9, k thin rows of risk r against s, 500 draws. `score_<k>_<n>_.02_.12_.4`: n rows, k scores of .9 to 1 with risks .02 and .12 by arm, the others 0 to .02 with risk .4, 500 draws at 600 rows and 300 at 2,000; `cv` has five folds. The slope is that of `assess_score()` on the difference scale. "One arm silent" means that the high scores of one arm have no event.
+
+| law | shown today | withheld | kept | no event: withheld | one arm silent: withheld | varies: withheld |
+| --- | --- | --- | --- | --- | --- | --- |
+| `dose_24_.05_.35` | 500: .792 | 181: .431 | 319: .997 | 181 of 181, .431 | | 0 of 319 |
+| `dose_40_.05_.35` | 500: .864 | 102: .363 | 398: .992 | 102 of 102, .363 | | 0 of 398 |
+| `score_24_600` | 500: .842 | 431: .817 | 69: 1.000 | 96 of 96, .32 | 335 of 335, .96 | 0 of 69 |
+| `score_24_600`, `cv` | 500: .854 | 431: .831 | 69: 1.000 | 96 of 96, .33 | 335 of 335, .97 | 0 of 69 |
+| `score_24_2000`, `cv` | 300: .807 | 250: .768 | 50: 1.000 | 50 of 50, .000 | 200 of 200, .960 | 0 of 50 |
+| `score_48_2000`, `cv` | 300: .940 | 184: .913 | 116: .983 | 9 of 9, .000 | 175 of 175, .960 | 0 of 116 |
+| low scores to .13 with risk .05, 24 of 2,000, `cv`, 500 draws | 500: .858 | 403: .824 | 97: 1.000 | 75 of 75, .27 | 328 of 339, .951 | 0 of 86 |
+| low scores to .15 with risk .4, the same | 500: .960 | 414: .957 | 86: .977 | 75 of 75, .88 | 339 of 339, .973 | 0 of 86 |
+| low scores to .25 with risk .4, the same | 500: .960 | 392: .964 | 108: .944 | 75 of 75, .96 | 317 of 339, .965 | 0 of 86 |
+
+Of the 251 fits without any event on the first four score laws, 224 read `supported` today.
+
+**A few high doses while the others are spread out** (`wide.py`), 400 draws. `lt_2000_48_<c>_<r>_<b>`: a yes/no outcome at the end of two nodes, 2,000 rows, 48 doses of .9 to 1 and the others uniform on 0 to c, risk r + b v. `sv` is a survival outcome with that node risk, horizons 1 and 2 and a term for the horizon. `wt`: survey weights of log SD .5. `cl`: pairs as clusters. `o2`: two of the high doses are 2. Silent: at some node the high doses that follow a regimen have one value.
+
+| law | shown today | silent and shown without the top group of plan 2.2 | withheld | kept | silent, withheld | varies, withheld |
+| --- | --- | --- | --- | --- | --- | --- |
+| `sv_2000_48_.3_.03_.06` | 400: .922 | 58: .776 | 4: .000 | 396: .932 | 4 of 58 | 0 of 342 |
+| `sv_2000_48_.3_.05_0` | 400: .925 | 153: .869 | 62: .710 | 338: .964 | 62 of 153 | 0 of 247 |
+| `sv_2000_48_.3_.15_-.12` | 400: .943 | 220: .927 | 222: .928 | 178: .961 | 222 of 223 | 0 of 177 |
+| `lt_2000_48_.3_.03_.06_wt` | 400: .858 | 50: .240 | 49: .224 | 351: .946 | 49 of 50 | 0 of 350 |
+| `lt_2000_48_.3_.03_.06_cl` | 400: .865 | 60: .233 | 60: .233 | 340: .976 | 60 of 60 | 0 of 340 |
+| `lt_2000_48_.3_.03_.06` | 400: .863 | 60: .217 | 60: .217 | 340: .976 | 60 of 60 | 0 of 340 |
+| `lt_2000_48_.3_.05_0` | 400: .880 | 136: .684 | 136: .684 | 264: .981 | 136 of 136 | 0 of 264 |
+| `lt_2000_48_.3_.3_-.25` | 400: .930 | 103: .835 | 103: .835 | 297: .963 | 103 of 103 | 0 of 297 |
+| `lt_2000_48_.3_.03_.06_o2` | 400: .850 | 56: .179 | 59: .169 | 341: .968 | 59 of 59 | 0 of 341 |
+| `lt_2000_48_.3_.05_0_o2` | 400: .865 | 122: .631 | 136: .640 | 264: .981 | 136 of 136 | 0 of 264 |
+| `lt_2000_48_.3_.03_.06_o2cl` | 400: .860 | 56: .232 | 59: .220 | 341: .971 | 59 of 59 | 0 of 341 |
+| `lt_2000_48_.3_.05_0_o2cl` | 400: .870 | 122: .639 | 136: .654 | 264: .981 | 136 of 136 | 0 of 264 |
+
+On the laws of sections 1 to 6 the top group moves few decisions. Taking the first gap whose group qualifies, in place of the first gap, moves none of them in these runs. It adds 3 withheld fits on `heavyb2`, 1 on `heavyr2`, 1 to 4 on each `IPSI` average law, 20 to 21 on `IPSI` interactions, and 3 on the projection of a dose with 40 high ones. All others stay the same.
 
 ## 6. Confounded treatment, weights, clusters and large groups (`laws.py`)
 
@@ -184,10 +255,10 @@ With the survey weight left in $\ell$, `k40-wt` withholds 105: .905 and `bdose@2
 | `LTMLE`, `late24` | 198: .909 | 114: .851 | 114: .851 | 113: .850 | 123: .862 | 90: .811 | 123: .862 | 114: .851 |
 | `LTMLE`, 4 nodes, 24 rows | 200: .910 | 130: .892 | 130: .892 | 130: .892 | 182: .912 | 76: .816 | 191: .906 | 130: .892 |
 | the same, 80 rows | 200: .935 | 102: .971 | 102: .971 | 102: .971 | 140: .964 | 58: .948 | 144: .938 | 136: .963 |
-| hazard, 12 nodes, 500 rows | 100: .980 | 0 | 0 | 0 | 2: 1.000 | 0 | 13: .923 | 0 |
-| hazard, 20 nodes, 1,000 rows | 100: .990 | 7: .857 | 7: .857 | 7: .857 | 30: .967 | 2: 1.000 | 75: .987 | 7: .857 |
-| hazard, 8 nodes, 24 rows | 100: .960 | 93: .989 | 93: .989 | 93: .989 | 96: .990 | 79: .987 | 100: .960 | 93: .989 |
-| hazard, 20 nodes, 2,000 rows | 100: 1.000 | 8: 1.000 | 8: 1.000 | 8: 1.000 | 30: 1.000 | 0 | 65: 1.000 | 8: 1.000 |
+| hazard, 12 nodes, 500 rows | 100: .980 | 0 | 0 | 0 | 2: 1.000 | 0 | 12: .917 | 0 |
+| hazard, 20 nodes, 1,000 rows | 100: .990 | 7: .857 | 11: .909 | 7: .857 | 30: .967 | 2: 1.000 | 75: .987 | 7: .857 |
+| hazard, 8 nodes, 24 rows | 100: .960 | 93: .989 | 92: .989 | 93: .989 | 96: .990 | 79: .987 | 100: .960 | 93: .989 |
+| hazard, 20 nodes, 2,000 rows | 100: 1.000 | 8: 1.000 | 5: 1.000 | 8: 1.000 | 30: 1.000 | 0 | 65: 1.000 | 8: 1.000 |
 | `big@40` | 200: .840 | 86: .628 | 91: .648 | 86: .628 | 86: .628 | 86: .628 | 86: .628 | 86: .628 |
 | `mods`, average effect | 200: .930 | 29: .828 | 29: .828 | 29: .828 | 45: .889 | 17: .765 | 64: .906 | 29: .828 |
 | `mods`, average mean | 200: .880 | 34: .412 | 31: .355 | 34: .412 | 57: .649 | 22: .227 | 66: .697 | 34: .412 |
@@ -223,7 +294,7 @@ With whole rows in place of their silent part, d is withheld in 92 of 200 fits o
 | `lt-late24-identity` | 491: .908 | 278 of 300, .857 | 0 of 191, .990 |
 
 `ipq-low@24`: 0 of 168 either-way fits withheld, 1.000.  
-`ips-low@24`: 53 of 168 either-way fits withheld, .929.  
+`ips-low@24`: 56 of 168 either-way fits withheld, .929.  
 
 ## 8. The parametric g-formula (`gf.py`)
 
@@ -249,3 +320,41 @@ With whole rows in place of their silent part, d is withheld in 92 of 200 fits o
 | confounded, 1,000 rows, risk .02 | | 198: .939 | 2 |
 | confounded, 1,000 rows, risk .05 | | 200: .945 | 0 |
 | confounded, 4,000 rows, risk .01 | | 200: .980 | 0 |
+
+## 10. The census, and other cuts (`census.py`, `diag4.py`, `parts.py`, `r9.py`, `size.py`)
+
+Run on 2026-12-28 with the finished rule on the row's branch. The scripts read their helpers and saved draws from one scratch folder, so paths need a change to run them again.
+
+**Census.** The first 400 fits that main shows, on the study's own seeds.
+
+| cell | new withholdings | new labels |
+| --- | --- | --- |
+| `rows_binary`, `packed_ratio`, `dense_hazard` | 0 | 0 |
+| `rows_hazard`: V, A V | 0, 39 | 0, 36 |
+| `rows_competing`: V_1, V_2, a_V_1, a_V_2 | 3, 6, 40, 48 | 13, 8, 81, 65 |
+| `score_assessment`: `paired_2k`, `paired_trial_2k`, `paired_crr_4k`, `paired_dr_4k`, `paired_crr_dr_4k`, `single_crr_4k` | 0 | 0 |
+| `score_assessment_compositions`: all five groups | 0 | 0 |
+| `replicate-thin-projections`: `score_brr` | 0 | 0 |
+
+**Coverage by cut.** Each entry is count: coverage. "Lost" are the shown intervals of main with $s$ above the cut.
+
+| law | all | lost at .1 | kept | lost at .2 | kept | lost at .3 | kept | lost at .5 | kept |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `rows_hazard`, a_V | 3000: .951 | 243: .868 | .958 | 146: .795 | .959 | 84: .679 | .959 | 20: .200 | .956 |
+| `rows_competing`, a_V_1 | 900: .948 | 79: .886 | .954 | 40: .775 | .956 | 19: .632 | .955 | 9: .667 | .951 |
+| `rows_competing`, a_V_2 | 898: .939 | 119: .807 | .959 | 80: .762 | .956 | 52: .635 | .957 | 34: .471 | .957 |
+| `rows_competing`, V_1 | 900: .962 | 4: .500 | .964 | 0 | .962 | 0 | .962 | 0 | .962 |
+| `rows_competing`, V_2 | 900: .947 | 11: .455 | .953 | 7: .429 | .951 | 3: .000 | .950 | 1: .000 | .948 |
+| `surv-early40` | 300: .910 | 32: .562 | .951 | 21: .429 | .946 | 11: .273 | .934 | 1: .000 | .913 |
+| `surv-early60` | 300: .950 | 17: .647 | .968 | 10: .500 | .966 | 1: .000 | .953 | 0 | .950 |
+| `surv-late24` | 296: .912 | 162: .852 | .985 | 155: .845 | .986 | 141: .830 | .987 | 96: .750 | .990 |
+| `haz-late24` | 297: .923 | 167: .874 | .985 | 156: .865 | .986 | 141: .851 | .987 | 94: .777 | .990 |
+
+**Larger cells** (`size.py`, seeds of their own). "Lost" is the share of returned fits without one of the gated intervals.
+
+| law | fits | lost | coverage |
+| --- | --- | --- | --- |
+| `rows_hazard`, 100 thin rows | 800 | 1.00% | V .924, a_V .948 |
+| 140 | 2,400 | .17% | V .953, a_V .948 |
+| `rows_competing`, 140 | 240 | .83% | .938 to .971 |
+| 200 | 1,200 | .08% | V_1 .941, a_V_1 .939, V_2 .947, a_V_2 .947 |

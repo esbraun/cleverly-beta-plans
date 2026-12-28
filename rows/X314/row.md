@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: fifth independent review of [plan rev 12](plan.md) done at library 26a892ca2a3b, hold kept. The three repairs work. Two registered studies still lose fits.
-hold: no launched run and no cleverly-tmle merge until no registered property cell of the affected studies loses fits that today's code returns, and the movement-limit rule can be passed, see [the fifth review](independent-plan-review-5.md)
+status: independent review of plan rev 15 (`codex/x314-plan15` @ dbb64a83bce7) done, 2 blockers and 1 major, hold kept
+hold: no build, no launched run and no cleverly-tmle merge until findings 1 to 3 of [review 7](independent-plan-review-7.md) are answered in the plan and checked. No run or merge until finding 4 of [the fifth review](independent-plan-review-5.md) and the full route check are closed too
 owner: Codex X314
-next: Owner, fix findings 1 to 3 of the review. Check with [cell_probe.py](cell_probe.py) and [route_probe.py](route_probe.py), then ask for a repeat with the commit.
+next: Owner, answer findings 1 to 3 of [review 7](independent-plan-review-7.md) in the plan (search, label, gate), land it on main and ask for a repeat, before any build. Probe: [root_search_probe.py](root_search_probe.py).
 ---
 
 ## Log
@@ -28,15 +28,13 @@ next: Owner, fix findings 1 to 3 of the review. Check with [cell_probe.py](cell_
 - 2026-12-24: X314 and X330 share `_support_rows.py`. Before X330 branches, a ready X314 may land first. Once X330 starts the split, X330 lands first. The later change builds on the merged registry and preserves earlier labels. X314 historical edits at `codex/x314-sparse` @ b8036ff0f3dc are not ready.
 - 2026-12-24: [Third independent review](independent-plan-review-3.md): 2 blockers, 2 majors. The free step cures the displacement on S, but the repair withholds 69 of 200 ordinary fits at n = 2,000 and 44 of 60 canonical fits that the current code returns. Hold kept.
 - 2026-12-24: [Rev 10](plan.md) at #2612 (3a2111a5125c) addresses [review 3](independent-plan-review-3.md). Shared work paused. Ordinary and canonical panels first. No launch.
-- 2026-12-24: [Rev 11](plan.md) #2613 (32919362e7a2) clarifies [old diagnostics](panels-review-10.md). [Numeric review](numerical-review-10.md) clean. No launch.
-- 2026-12-24: [Diagnostic repeat](attribution-review-11.md) clean at 32919362e7a2. Candidate work on `codex/x314-segment` from a0e7ec11fe2. Shared routes paused.
-- 2026-12-24: Independent reader components at b53abdd3e5b6. [Panel](panel-review.md) fixtures strengthened, [former](former-review.md) attribution corrected, [paired repeat](paired-repeat.md) clean. 21 fixed checks passed. Replaced stale pins from #897. Outside probe pending on the same candidate.
 - 2026-12-24: X329 #1315 at 8edc2e2b2456 goes first on _support_rows.py, arm leverage, TMLE, inference, summaries and docs. X314 at 68579f9b8f0 will take that merge before editing shared files and preserve the learned-rule caution. No action for X329.
-- 2026-12-24: Pinned library `codex/x314-segment` @ 68579f9b8f072983fda64a1fa2a3c109cfbe8614 for the outside availability check. [Fit](probe-fit-review.md), [numerical](probe-numeric-review.md) and [caller](probe-wire-review.md) reviews complete, minors addressed. 46 fixed fit and segment checks passed. No study or shared extension. Hold retained.
 - 2026-12-25: [Fourth independent review](independent-plan-review-4.md): 1 blocker, 2 majors. The limited step returns 458 of 460 ordinary and canonical fits (245 before). The shared-route checks refuse 79 of 80 `mar-drtmle` and `multi-arm-mar-drtmle` fits. Hold kept.
 - 2026-12-24: [Rev 12](plan.md) through 815c35c8af06 answers [review 4](independent-plan-review-4.md). Keep shared safeguards, fix [missing](missing-review-12.md) and [outcome](outcome-review-12.md) stopping first. Movement decision under review. Hold retained.
-- 2026-12-24: [Separate availability reader](route-availability.md) at 57ce1c3a0cbf. [Design](route-design-repeat.md), [capture](route-capture-repeat.md) and [driver](route-driver-repeat-2.md) repeats clean. 26 synthetic reader checks passed. No estimator fixtures or launch. Outside repeat pending on the same candidate.
-- 2026-12-25: [Smoke brief](route-smoke-brief.md) at 12f744032977. [Operator](route-operator-repeat.md) and [VM](route-vm-repeat.md) repeats clean. [Handoff](../../handoffs/X314.md) updated. No launch. Outside repeat still pending.
 - 2026-12-24: Pushed `codex/x314-availability-fix` @ 26a892ca2a3b0dbeae753083b1e5956a1c09a555 for the focused outside repeat. [Missing](missing-code-review-12.md), [outcome](outcome-code-review-12.md) and [movement](movement-review-12.md) reviews clean. [Caller review](coupling-review-12.md) requires X141 trace synchronization before harness use or release. No fixture expansion, study or clearance.
 - 2026-12-25: X140 (cleverly-tmle #1320 at 38840381b4dd) goes first on `docs/roadmap.md`. X314 at 26a892ca2a3b remains held. Build its later F44(f) edit on the merged roadmap.
 - 2026-12-25: [Fifth independent review](independent-plan-review-5.md): 2 blockers, 1 major. The repairs work, but two registered studies lose fits that today's code returns: 33 of 40 in `composite-missing-drtmle` `mechanism_drift`, 19 of 240 in `projection-methods`. Hold kept.
+- 2026-12-27: [Rev 13](plan.md) and [answers](independent-plan-review-5-response.md).
+- 2026-12-28: [Repeat of the fifth review](independent-plan-review-5-repeat.md) at 770aa786cdda: 1 blocker, 2 majors. The displacement veto is gone and the movement rule works on ordinary fits. `projection-methods` still loses 3 of 400 new draws, and about half of its fits no longer converge. Hold kept.
+- 2026-12-28: [Independent review 6](independent-plan-review-6.md) at e0ec98b1fa4: findings 1 and 2 of the repeat closed, 0 of 2,840 fits refused. Not releasing the treatment step is right, but a solution exists inside the threefold limits and the step misses it. A row-limited step converges on 39, 40, 40 and 40 of 40 in the 4k cells (17, 15, 26, 27 before). Hold kept.
+- 2026-12-28: [Independent review 7](independent-plan-review-7.md) of plan rev 15: the no-root certificate is sound, but the search misses roots and would withhold 5 of 400 law P fits. The label should read the returned state. The gate cannot be passed as written. Hold kept, now for the build too.

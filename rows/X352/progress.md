@@ -2,15 +2,24 @@
 
 ## Current state
 
-- State: plan not started.
-- Branches: none.
+- State: paused, S1. The independent challenge is back; its check against plan rev 8 waits.
+- Branches: `claude/project-thread-4ydajo` in this repo. No library branch.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: write the plan.
+- Next step: the check of the challenge, see row.md. Then close its confirmed findings. The code waits for X334 on main.
 
 ## Log
 
 One dated entry per step, newest last.
 
 - 2026-12-28: row opened.
+- 2026-12-28: plan rev 1, with a random search of 11,000 laws and package fits of 11 cells.
+- 2026-12-28: plan review of rev 1 and plan rev 2.
+- 2026-12-28: plan rev 3, all numbers repeated with X334's plan rev 7.
+- 2026-12-28: second plan review and plan rev 4.
+- 2026-12-28: third plan review and plan rev 5.
+- 2026-12-28: plan rev 6, after X334's challenge.
+- 2026-12-28: plan rev 7, after the fourth review and X334's plan rev 9.
+- 2026-12-28: plan rev 8, both orders of the node weights.
+- 2026-12-28: paused before the check of the challenge.

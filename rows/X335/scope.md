@@ -1,6 +1,6 @@
 # X335 Check the learned regimen's variance for the covariance between folds
 
-Opened on 2026-12-25 by [X332](../X332/plan.md), section 1. Triaged on 2026-12-27, below.
+Opened on 2026-12-25 by [X332](../../archive/closed/2026-12-28-X332.md), section 1. Triaged on 2026-12-27, below.
 
 ## Finding
 
