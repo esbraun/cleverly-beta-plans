@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: three rounds of implementation review and the [independent review](independent-review.md) ([check](independent-review-check.md)) are closed. The study phase may start.
-- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `dea6004e`, with main merged. The studies use this commit.
+- State: the implementation review and the [independent review](independent-review.md) ([check](independent-review-check.md)) are closed. The declared study is merged and registered, with one red cell that has an owner. The screen of the registered studies is in for 3 of 4 shards.
+- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `dea6004e`, with main merged, and the study branch `claude/project-thread-31bgud` at `8ae8ec3f`. The runs use library commit `12fe60a9`.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: [study phase](study-phase.md).
+- Running jobs: screen shard 4, and the probe once its three runners start ([study phase](study-phase.md)).
 - Open decisions: plan section 9, each with a default.
-- Next step: the size pilot. The brief for the screen of registered studies needs the list of plan 5.2, one line per study. The rows C10, G27 and G39.ltmle move with their evidence, in the study phase: a row without `submodel_alpha` claims "auto". The label tests pass since `dde3195d`, at sample sizes close to their studies.
+- Next step: start the three probe shards of [the brief](brief-probe.md). Then `project`, the rows of `recorded-before.md`, and the PR. The merge waits for both.
 
 ## Decisions made while building
 
@@ -53,3 +53,4 @@ One dated entry per step, newest last.
 - 2026-12-25: size pilot read, sizes settled; briefs for the study (3 shards) and the screen (4 shards) at `12fe60a9` ([study phase](study-phase.md)).
 - 2026-12-25: label tests and limits of the missing-outcome rows at `dde3195d`, on top of the study branch at `41303f43`.
 - 2026-12-27: rerun of `ctmle-derivative` read and registered at `e59fdeb8` of the study branch; queue item 86 done ([study phase](study-phase.md)).
+- 2026-12-28: declared study merged and registered at `8ae8ec3f`: 106 of 108 gates, one red cell from few events. Screen shards 1 to 3 read; probe brief filed ([study phase](study-phase.md)).

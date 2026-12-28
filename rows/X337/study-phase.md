@@ -44,30 +44,43 @@ one whose coverage changed, were refitted at three commits. `daf64b25`, which wr
 and the study branch both give the new ones. The cause is the smaller leverage correction for sparse arms of X151, which `recorded-before.md` already named for
 this study with factors of .978 to 1.000. That row is gone, since the study has now run.
 
-## What the screen shows so far
+## The declared study
 
-Shards 1 and 2 of 4 are read (79 studies). The rows stand on `claude/project-thread-0bl39l-ckpt` at `60f17fc1` and
-`claude/project-thread-34tmpl-ckpt` at `41219391` of cleverly-tmle. `compare` now ignores wall-clock columns, which had marked four studies
-that did not move, so read all four shards again with the tool at the branch head.
+Run, merged and registered on `claude/project-thread-31bgud` of cleverly-tmle at `8ae8ec3f`. Page: `outcome-floor-targeting.md`.
 
-- The largest shifts are in cells meant to fail, the in-sample controls: .97 SE in `cross-fitted-longitudinal-msm` and .65 SE in
-  `canonical-ltmle-crossfit`. Next come `canonical-drtmle` with the treatment model correct (.11 SE, one of five draws of the 1,500-row cell
-  changes its coverage) and the in-sample control of `stochastic-categorical-ltmle` (.11 SE). Every other cell moves less than .04 SE.
-- `learner-assessment-longitudinal` reads "defect": three draws of `property:longitudinal_direct/P-slow__n4000` have no standard error, in both
-  trees alike. The library has withheld it since before X337, and the study's row in `recorded-before.md` says so.
-- Every study whose committed rows differ from the old tree by over .0001 SE already has a row in that ledger for an earlier change.
+- Shards: `claude/project-thread-jxqnd9-ckpt` at `5d6c03b7` (28,274 keys), `claude/project-thread-ul14xj-ckpt` at `9a62506c` (28,265),
+  `claude/project-thread-fogzoq-ckpt` at `3e353729` (28,261). Each stopped once or twice and resumed from its checkpoints at the same commit.
+- 106 of 108 gates pass, and all 23 controls fail as declared. The two red gates are the SE ratio (.949) and the coverage (.9275) of one estimate, the untreated
+  risk by visit 1 in `hazard_fitted`.
+- **Diagnosis: few events, no defect found.** About 20 events, worth 13 under the inverse probability weights. The oracle has about half of the lost coverage
+  on the same samples. Targeting adds .75 points, and its cost to the SE falls from .56% to .20% at four times the rows. At 80,000 rows the published
+  fit covers .951. The floor moves the estimate by at most .001 SE. Tables and script: `tests/diagnostics/x337_outcome_floor`.
+- **Published under `reporting`**, owner row `X337-few-events`. The shards ran under `gated`. The merge accepts a later commit that changes only that
+  word and files that no fit reads (`policy_change` in `tests/canonical/primary_shards.py`), so nothing was refitted.
+- Three independent reviews. The last one found no blocker or major.
 
-## Shards of the declared study
+## What the screen shows
 
-- Shard 1 of 3: `claude/project-thread-jxqnd9-ckpt` at `5d6c03b7`, 28,274 keys, complete. It also stopped once and resumed the same way.
-- Shard 3 of 3: `claude/project-thread-fogzoq-ckpt` at `3e353729`, 28,261 keys, complete. It stopped once on a usage limit and resumed from its
-  checkpoints with the same command and commit; its log records only the resumed part. No result is read before all three are in.
+Shards 1 to 3 of 4 are read (158 studies), all with the tool at `df7b4bcf` or later, which ignores wall-clock columns. Archives:
+`claude/project-thread-0bl39l-ckpt` at `60f17fc1`, `claude/project-thread-34tmpl-ckpt` at `41219391`, `claude/project-thread-shyx50-ckpt` at `38318610`.
+
+- 27 studies have cells for the probe, 1,230 cells in all, about 60 CPU-hours: [the probe brief](brief-probe.md), in three shards.
+- The largest shifts are in few-cluster DR-TMLE cells (1.03 SE at 5 clusters, .72 SE at 8), in the in-sample controls that are meant to fail (.65 to .97 SE), and in
+  DR-TMLE projections with a declared treatment (.39 SE). Coverage changed on some draw in 61 cells, all but one of them with few clusters.
+- `learner-assessment-longitudinal`, `long-horizon-sdr` and `long-horizon-categorical-ltmle` read "defect": some draws have no standard error, in both trees alike.
+  The library withheld them before X337, and their rows in `recorded-before.md` say so.
+- `learner-assessment-reassignment` reads "incomplete" and is read by hand.
+- **Shard 4 runs** (relaunched 12-28 02:18Z, 78 studies). `deep-ltmle-stack` was taken out: its property loop is not one of those that the tool
+  captures, so the tool fitted the whole declared run. It needs a small paired reading of its own.
 
 ## The few-events label
 
-- In the screen, count for every supported cell how often its fits take this label, and how many lose it only through the regression of another visit. If that is more
-  than `isotonic-binding` (19 of 20 draws at 2,000 rows, 8 of 20 at 8,000), the library thread sets the label per estimate before the merge.
-- It fired in no fitted draw of `longitudinal-repeated-outcome` (40 a cell) or `longitudinal-repeated-crossfit` (5 a cell).
+- The flag is set for the whole fit. Refits of the marked supported cells (20 draws each) show estimates that take it only through a solve they do not use:
+  `boot_risk2_survival` of `full-refit-bootstrap-and-derived-contrasts` (4 of 6, through later visits), and in the two competing-risk studies up to 12 of 20 draws, through
+  another cause or regimen. With `isotonic-binding` that is more than one cell, so the library thread was asked to set the label per estimate.
+- It fires through the estimate's own solve in `cross-fitted-longitudinal-msm` (20 of 20, row G20), `survival-node-bounds` (5 of 20) and
+  `canonical-ltmle-survival` (1 of 20).
+- The screen's own count reads inner solves too, so it overstates the label. Count it from the fit's score report.
 
 ## Label rows
 
@@ -75,10 +88,4 @@ that did not move, so read all four shards again with the tool at the branch hea
   default. The rerun landed and passes.
 - **G27** already had its interval cells at the default. Only the comparison with R sets .9999.
 - **G39.ltmle.tau2, tau3, tau5:** the primary cells of `mtp-pricing` set .99999. The price_up calibration cells are at the default. The
-  `policy_weighted` interval of tau2 and tau5 rests on cells at .99999 until `pricing_2` and `pricing_5` of the new study pass. If they do not run or
-  fail, that support is withdrawn.
-
-## At registration of the new study
-
-- Add its slug to the studies with a failure bound of zero, and check the property differential against the CI budget (about 5,700 perturbations).
-- Two names in plan 5.2, `long_horizon_lmtp_parity` and `long_horizon_ltmle_parity`, are parity folders and no registered study.
+  `policy_weighted` interval of tau2 and tau5 now rests on `pricing_2` and `pricing_5` at the default, which pass.
