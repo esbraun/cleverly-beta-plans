@@ -148,3 +148,19 @@ The identity is right: a fixed error in the representer pulls nu^2 inward, and o
 ## Is a repeat challenge due?
 
 **Yes, a short one, under `guide/early-challenge.md`:** the fix of finding 1 changes which dose fits keep their label, and that of finding 2 changes the declared reading of the study. It reads only section 3, item 3 with test 3, and the outcome table of finding 2. No hold is set. The work on the hazard, censoring, visit and panel counts does not wait for it.
+
+## Remediation (plan rev 4)
+
+| finding | result | plan section | reason |
+| --- | --- | --- | --- |
+| 1 | adopted | 1, 2, 3 item 3, 4 (test 3), 9.3 | the mechanism is counted as one classifier on the covariates; a dose with a continuous part reads infinite; the 13-atom fit must keep its label |
+| 2 | adopted | 2a question 4, 4 (test 12), 5 | the outcome table; a failed control gives the caps of the committed cells and stops the row |
+| 3 | adopted | 0 (findings 1, 4), 2 | conditions named; the fits at 20,000 rows are cited |
+| 4 | adopted | 0 (finding 6), 5 | readings R5 to R8 with the default library at the final switches; the sentence names the model whose power is gated |
+| 5 | adopted | 2a question 1, 7 | "checks the ceiling at a second size" |
+| 6 | adopted | 4 (test 3) | rank 8, count 9 on O5's law |
+| 7 | adopted | 1, 2 | both effects named; the penalty is out of scope |
+| 8 | adopted | 2a question 2, 4 (test 7) | `repeats=2` is covered |
+| 9 | adopted | 1, 3 item 4, 4 (test 6) | no visit count, because no capped visit verdict exists |
+| 10 | adopted | 4 (test 9) | `np.nextafter` tests the slack |
+| missed 1 | adopted | 1, 7 | the density route is named beside the cap |
