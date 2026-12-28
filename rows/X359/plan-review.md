@@ -191,3 +191,44 @@ Fix: name the 14 cells. Use the same draws for both fits, and enough of them tha
 | 14 guard in force | section 3.10, one method and its readers; section 6, the option of both support rows; section 4, the wider equality test |
 | 15, 16, 17 | section 5, the table of the study's own checks |
 | 18 few-cluster probe | section 5, "The few-cluster probe": 14 cells, a rule on the 99% limit of the paired loss, at 20 clusters, where this fit's projection interval is first shown, and the floor that moves |
+
+## Check of rev 3
+
+Read: plans commit `4edc64665`, the changed lines only, against cleverly-tmle `6c3037aeb`. No simulation was run. **Findings 5, 15, 16 and 17 are closed. 14 is closed with two corrections. 18 stays open for its consequence: three sentences are false about the package or the study.** With the text below, both close.
+
+| finding | state |
+| --- | --- |
+| 5, remainder | closed. `h (Y − hᵀc − Q̄) − (C − h hᵀc) = h (Y − Q̄) − C`. For the implementer: `StopContext.restrict` returns `self` at once when `units` is `None` (`_score.py:400`), so the new term must also be sliced in that case. The restricted test must include data without clusters |
+| 14 guard in force | closed in design. Corrections A and B |
+| 15 old blocks kept | closed |
+| 16 band of the equation (10) test | closed. The four ratios have mean 1.157, and every pair of them lies between 1.07 and 1.189 |
+| 17 mean of `D*` | closed |
+| 18 few-cluster probe | the rule is closed: 14 cells, 20 clusters, 2,000 paired draws. `2.576 · sqrt(0.05 / 2000)` is 0.013, and `7 · 2000 · 2 · 0.5 s` is 3.9 CPU hours. The consequence is open. Correction C |
+
+**A. The two-fold case (14, section 3.10).** The three-fold minimum is asked in the constructor too (`_validate_drtmle_settings`, `drtmle.py:1022`), where there are no data. `DRTMLE(guard=("g",), n_folds=2, cross_fit=True)` raises there and `guard=()` does not, so the two-fold test of section 4 cannot pass by an argument `data` alone. Guard `("Q",)` still needs three folds at the default `reduced_crossfit="foldwise"`. Add after the table of 3.10:
+
+> The constructor has no data, so with `effect_modification=` set it leaves the three-fold minimum to the fit (`_check_drtmle`), which asks it with the guard in force. `_uses_corrections` changes its signature on `TMLE`, `AdaptiveIPTW` and `DRTMLE`.
+
+In section 4, replace "cross-fitted with five folds and with two" by:
+
+> cross-fitted with five folds, and with two (`("Q", "g")` against `("Q",)` with `reduced_crossfit="pooled"`, since the default refuses both)
+
+**B. Two more readers (14, section 3.10).** `_reduction_configuration_refusal` compares declared guards at `:962`, but `:974` compares `_foldwise()` with the stored inner designs, and it receives no data. `_nuisances` asks `refuse_untrainable_stratum_folds` whenever `self.guard` is not empty (`:1092`). Replace "`_reduction_configuration_refusal` keeps comparing declared guards." by:
+
+> `_reduction_configuration_refusal` keeps comparing declared guards, and gains `data` for its comparison of `reduced_crossfit`, which reads `_foldwise`. The branches on `self.guard` in `_nuisances` read the guard in force, the refusal of untrainable stratum folds included.
+
+**C. The consequence of the few-cluster probe (18, section 5).** The floor of 20 is right (`_inference_status.py:659`, and both `point-floors.csv` and `point-floors-registered.csv`). My finding 18 took 8 from the snapshot test, which runs on older tables. That was my error. These three statements are false:
+
+- *"the floor from which this fit's projection interval is shown".* Below 20 the interval is still shown, under the experimental label `few_cluster_estimand_plugin` (`interval="shown"`). From 20 it has no few-cluster label.
+- *"the default floor does if none passes".* The default floor is `DEFAULT_POINT_INTERVAL_CLUSTERS`, 10. That would lower the floor from 20 to 10 after a failure. The study's own rule goes to `FEW_CLUSTER_THRESHOLD`, 40, when the top count fails (`kind_floor`).
+- *"declared as readings of a withheld interval, as its 8, 9, 10 and 15 are today".* The study declares no cell by the floor. Its 14 `t_reference` cells are gated positives at each of the seven counts, and all pass. At 8 clusters 111,880 of 112,000 requested intervals were shown. The floor is read from the results afterwards (`kind_floor`), and a red below it is held under `X54-estimand-floor`. The 20 comes from the control cells, not from low coverage.
+
+Also, "never lower it" is not automatic. `kind_floor` can return a smaller count. The package table is held to `point-floors-registered.csv` by `test_the_package_tables_are_the_registered_floors`, so that file has to move with the floor.
+
+In the first paragraph, replace "the floor from which this fit's projection interval is shown" by "the floor from which this fit's projection interval has no few-cluster label". Replace the second paragraph up to "never lower it." by:
+
+> If it does not, the study's next counts, 30 and 39, are probed in turn. The first that passes becomes that floor, and 40 (`FEW_CLUSTER_THRESHOLD`) does if none passes. The new floor goes into `POINT_ESTIMAND_FLOORS` and into the study's `point-floors-registered.csv`, which a test holds equal, with the reason. Below it the interval is still shown, under the experimental label `few_cluster_estimand_plugin`. The study's cells do not change: every count keeps its gated `t_reference` cells and its controls, and a red below the floor that the run reads is held under `X54-estimand-floor`, as today. That is a stricter label, set before the run and named in the declaration. After the run the floor is the largest of 20, the probe's count and the count that the study's own rule (`kind_floor`) reads, so the run can raise it and never lower it.
+
+In the table row of that study, "registered, unless the probe moves the floor" becomes "registered; the probe can move the floor, not the cells".
+
+**Taken as written after this check:** A, B and C, and the note on `StopContext.restrict`, in rev 3.

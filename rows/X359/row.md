@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: plan rev 3 in check of its fixes; branch `claude/project-thread-p3th42`
+status: waiting for independent review (plan rev 3 @ COMMIT)
 owner: thread "Rank and plan unconverged DR-TMLE intervals"
-next: the repeat review of the fixes, then the independent challenge, before any code
+next: the independent challenge of plan rev 3, before any code
 ---
 
 ## Log
