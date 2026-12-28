@@ -103,17 +103,17 @@ The shares swapped, q .6 and .15, p .3 and .004, h 0 and .4 (cell `swapped`), ho
 
 A path held only by units of weight 0: q .2 and 0, p .005 and .1, h .4 and .1, 198 fits. No follower left at horizon 2 / 3: 18 / 60 samples, today .222 / .517, rev 3 .944 / .783. The rest: .806 / .804.
 
-A treatment with three levels held over three visits, a policy with 20% on a level that .6% took, hazard .4, 10% dropout ([held.py](held.py)), 149 fits of 1,000 rows, all `experimental`. No follower left at horizon 3: 31 samples, today .806, rev 3 .968. Event-free cells at horizons 1 to 3: today .611, .667, .740, rev 3 .889, .841, .938.
+A treatment with three levels held over three visits, a policy with 20% on a level that .6% took, hazard .4, 10% dropout ([held.py](held.py)), 149 fits of 1,000 rows, all `experimental`. Paths without a follower at horizon 3: 8 samples, 1.000 today and with the rule. Event-free cells at horizons 1 to 3 (18, 66 and 119 samples): today .611, .652, .739, with the rule .889, .848, .941. (Read again with [proto6.py](proto6.py), which counts a path without a follower only when it has mass.)
 
-Samples with an empty path at horizon 3, 1,000 fits each, rev 3:
+Samples with an empty path at horizon 3, 1,000 fits each, with [proto6.py](proto6.py). Only paths with mass count: a path after a hazard held at 1 has none.
 
-| p, q, h | samples | today | rev 3 |
+| p, q, h | samples | today | rule |
 | --- | ---: | ---: | ---: |
-| .004, .05, .3 | 70 | .857 | .957 |
-| .003, .2, .4 | 189 | .534 | .931 |
-| .003, .15, .5 | 352 | .844 | .983 |
-| .003, .15, .25 | 73 | .397 | .877 |
-| .003, .2, .05 | 23 | .652 | .826 |
+| .004, .05, .3 | 36 | .972 | .972 |
+| .003, .2, .4 | 59 | .627 | .864 |
+| .003, .15, .5 | 81 | .864 | .951 |
+| .003, .15, .25 | 32 | .656 | .875 |
+| .003, .2, .05 | 17 | .882 | 1.000 |
 | .003, .2, 0 | 13 | 1.000 | 1.000 |
 
 ## 6. Which rule for unequal weights
@@ -185,16 +185,16 @@ By horizon:
 | `ltmle-survival`, `ltmle-competing`, cross-fitted | 6 | 0 |
 | `hazard-multinode` with rev 3's key set: `base` and `four`, further samples | 34, 25 | 0 |
 
-`few-cluster-longitudinal-designs` does have flagged cells ([few3.py](few3.py), 8 samples a design, in sample, known treatment; the second review replayed 20). Ratio of the standard error of rev 3 to today's among flagged estimates:
+`few-cluster-longitudinal-designs` does have flagged cells ([few5.py](few5.py), 40 samples a design, in sample, known treatment). Ratio of the standard error of the rule to today's among flagged estimates, without and with the cuts by cluster total:
 
-| design, clusters | flagged estimates | median | largest |
-| --- | ---: | ---: | ---: |
-| `k2_l2_none_survival`, 7 | .045 | 1.01 | 1.18 |
-| `k2_l2_censored_survival`, 7 | .074 | 1.11 | 1.68 |
-| `k3_l2_none_survival`, 9 | .008 | 1.00 | 1.00 |
-| `k2_l3_none_competing`, 9 | .111 | 1.03 | 1.34 |
-| `k3_l3_none_survival`, 16 | .091 | 1.21 | 2.07 |
-| `k3_l3_censored_survival`, 40 | .023 | 1.80 | 2.37 |
+| design, clusters | flagged estimates | median, cuts by row | median, with cluster cuts | largest, both |
+| --- | ---: | ---: | ---: | ---: |
+| `k2_l2_none_survival`, 7 | .018 | 1.07 | 1.08 | 1.20 |
+| `k2_l2_censored_survival`, 7 | .028 | 1.06 | 1.10 | 1.68 |
+| `k3_l2_none_survival`, 9 | .026 | 1.09 | 1.09 | 1.52 |
+| `k2_l3_none_competing`, 9 | .140 | 1.08 | 1.13 | 2.67 |
+| `k3_l3_none_survival`, 16 | .101 | 1.26 | 1.26 | 3.79 |
+| `k3_l3_censored_survival`, 40 | .030 | 1.42 | 1.42 | 2.82 |
 
 `boundary-node-ltmle`, `interior_n200`, 300 paired fits ([bn3.py](bn3.py)), horizon 4:
 
@@ -222,3 +222,28 @@ The `STATIC=1` and `TL=1` rows are `supported` estimates only. Over all reported
 Estimates that the package withholds, because no follower has had an event yet, are left out: 1% to 23% on the static laws.
 
 Standard error over today's in flagged samples, at the study's horizon (rev 3 pilots), median and 95% point: `primary` 1.10, 1.52; `rare` 1.39, 3.84; `rare_mid` 1.24, 2.85; `rare_high` 1.51, 3.42; `rare_low` 1.18, 2.68; `rare_zero` 1.19, 2.73; `unequal` 2.50, 8.45; `swapped` 4.03, 7.39.
+
+## 10. After the independent challenge (plan rev 6)
+
+The scripts of the check are in [evidence-review](../evidence-review/run.sh). [proto6.py](proto6.py) replaces `proto5.py` there under that name.
+
+**Clusters.** [cluster_laws.py](cluster_laws.py) `30000`: random laws of one visit, clusters that fail together, two to four groups (3 to 500 clusters, 1 to 60 rows a cluster, equal weights or 1 to 30), hazards 0 or .003 to .9, known masses. The chance of no event is exact. 12,075 laws show no event in at least .2% of samples. A miss is a hidden error above R, and the allowance is .025.
+
+| cuts | worst miss | laws over .03 | over .05 | worst where every group at risk has 20 clusters or more (4,201 laws) |
+| --- | ---: | ---: | ---: | ---: |
+| by row only | .770 | 502 | 367 | .454 |
+| with cluster totals | .025 | 0 | 0 | .025 |
+
+The reach is 1.15 times as long in the median and 4.47 at the 95% point.
+
+**The static cell** `static_late` (`laws5.py`, seed 81, 1,000 fits, no lost and no withheld fit): always treated, 2,000 rows, treated .3 / .004 by W, treated hazards .15, 0, 0 / .02, .4, .4 by visit.
+
+| horizon | flagged | today | rule | not flagged | all: today | rule |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 0 | | | .866 | .866 | .866 |
+| 2 | 294 | .255 | 1.000 | .857 | .680 | .899 |
+| 3 | 664 | .672 | .881 | .753 | .699 | .838 |
+
+At horizon 2: 252 of the flagged estimates read `experimental` and 42 `supported` (today .290 and .048). Bias -.24 SD. SE over SD .62 today and 1.32 with the rule. Median ratio of the standard errors 4.7. The 300 fits of the check (seed 73) have 74 flagged samples, .257 and .973, 62 of them `experimental`.
+
+**The other eight pilots** were run again with `proto6.py` and give the numbers of section 7 at the gated horizon. [joint6.py](joint6.py): the whole study passes with probability .94 (primary .946, `rare_mid` .990, the others 1.000).
