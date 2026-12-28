@@ -1,5 +1,5 @@
 {
- "complete": false,
+ "complete": true,
  "declared": true,
  "head": "363cc3d89c0e713cb86f1ee420228f7a991da5f1",
  "index": 1,
@@ -30,8 +30,13 @@
    "scipy": "1.18.1"
   }
  },
- "runs": [],
- "seconds": 0,
+ "runs": [
+  {
+   "seconds": 10303.1,
+   "started": "2026-12-28T13:38:51+00:00"
+  }
+ ],
+ "seconds": 10303.1,
  "shard": "1/4",
  "slug": "working-model-few-events",
  "total": 4
