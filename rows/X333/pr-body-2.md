@@ -19,7 +19,7 @@ With `targeting_scheme="fold"`, a validation fold can hold no row of a rare feat
 
 The log-ratio contrast projects such a fold on columns that span the others, and that fold's recorded coefficients are `NaN`. Fits whose folds all identify the projection do not change.
 
-One-step targeting and `step_bound=` still depend on the units of the feature, with or without such a fold. X351 holds that.
+One-step targeting, `step_bound=` and the declared stopping rules solve in the whitened basis of PR 1349, which already leaves out the direction such a fold does not see. The test of that fold now runs at four codings, both contrast scales and `msm=`, where the fold's own report raised at 0/1 before.
 
 Row: X333
 

@@ -1,7 +1,7 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: first part merged (cleverly-tmle PR 1344). Second part (R1, R4): waiting for independent review at cleverly-tmle `390cb8f355e0`, merge base `df2ab600c6d9`
+status: first part merged (cleverly-tmle PR 1344). Second part (R1, R4): waiting for independent review at cleverly-tmle `1c5290060b3f`, merge base `f8088a90`
 owner: thread "Build rare-feature fix for working models"
 next: close the findings of the independent review, then open the second PR from `claude/project-thread-mb414w` with [pr-body-2.md](pr-body-2.md) and merge it with green CI
 hold: no launch and no merge until the independent review of the second part is checked
@@ -32,3 +32,4 @@ hold: no launch and no merge until the independent review of the second part is 
 - 2026-12-28: implementation review of the second part ([report](implementation-review-part2.md), [repeat](implementation-review-part2-r2.md)): 1 blocker and 2 majors, all closed. It found a fault on main outside this row, opened as X366.
 - 2026-12-28: cleverly-tmle 1343 merged; main taken into PR 1344 at `2b5d3a921751`. The second part is rebased on that commit.
 - 2026-12-28: first part (R2, R3, R5, R6) merged as cleverly-tmle PR 1344, `df2ab600c6d9`. The second part is pushed at `390cb8f355e0` and waits for its independent review.
+- 2026-12-28: main with X351 (PR 1349) taken in at `1c5290060b3f`. `Submodel.singular` now acts only in the default Newton solve; the other solvers whiten the columns. A fold without the feature gives the same estimate at four codings under 11 solver options and four scales (at most 4e-11 standard errors).
