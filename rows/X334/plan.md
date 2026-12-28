@@ -1,8 +1,8 @@
 # X334 plan: the interval of a contrast between two means that share rows
 
-Rev 6, 2026-12-28
+Rev 8, 2026-12-28
 
-Code is cited at cleverly-tmle `0c2e4d0b`. Scripts and their data are in [evidence/](evidence/). "Correlation", or r, is the correlation of the two estimated means, as `implied_correlation` reads it. Two means **share rows** when some row has a positive weight in both. Two static arms never do. Two policies nearly always do.
+Code is cited at cleverly-tmle `0c2e4d0b`. Scripts and their data are in [evidence/](evidence/). "Correlation", or r, is the correlation of the two estimated means, as `implied_correlation` reads it. Two means **share rows** when some row has a positive weight in both at any node. Rows are compared by their index in the whole data, so a stratum and the whole sample share rows. Two static arms never do. Two policies nearly always do.
 
 ## 0. Sources
 
@@ -28,7 +28,7 @@ The p-value inverts the same interval, as it does now for both rules. Point esti
 
 **Reaches** every builder that records `components`: point TMLE contrasts (`ate`, strata, policies, tilts), longitudinal contrasts, two-phase fits, and `result.contrast()`.
 
-**Out of scope.** Ratios, transformed contrasts, clustered estimates, estimates with their own t reference and contrasts without components never reach MOVER. A simultaneous band uses no MOVER limits, today or after this change. No composition is newly refused, and no interval is newly withheld. The ratio of two policies has the same missing variance and goes to [X352](../X352/scope.md). A contrast of two contrasts records no components. It keeps the identity interval and its `experimental` label, and the docs say that it carries no added variance.
+**Out of scope.** Ratios, transformed contrasts, clustered estimates, estimates with their own t reference and contrasts without components never reach MOVER. A simultaneous band uses no MOVER limits, today or after this change. No composition is newly refused, and no interval is newly withheld. The ratio of two policies has the same missing variance and goes to [X352](../X352/scope.md). So do contrasts of two means that record no components, such as the population attributable risk. A contrast of two contrasts records no components. It keeps the identity interval and its `experimental` label, and the docs say that it carries no added variance.
 
 **Not repaired.** MOVER stays for two static arms with r at most .3.
 
@@ -67,20 +67,22 @@ With several nodes, let `s_k(i)` be the product over the nodes j before k of `mi
 - the node weight is `c_i = M_i / g_a(i)`, with the bounded mechanism, and also over the chance to be observed when the outcome can be missing;
 - a **follower** took the level a and then, at every later node, a treatment that has a positive chance under the policy with the larger chance of a, and its outcome is known. A unit whose event, or competing event, ended its follow-up stays a follower with that outcome, and its later factors are 1. A censored unit is none;
 - the full weight of a follower is `H_i`: c_i times, at each later node, the followed policy's chance of the treatment taken over the bounded mechanism and the chance to be still observed. It is 0 for all other units;
+- the prediction `P_i` is the fit's own initial outcome prediction for the unit at level a, before targeting, and from the fold that predicts the unit. With later nodes it is the sequential regression at node k under the followed policy;
 - `e_i` is H_i times the outcome residual, plus the residuals of the later nodes at their own partial weights. It is what the group adds to the curve from node k on. It is 0 for units that are not at level a.
 
-Outcomes are read on the unit scale. Two sets of cuts are read.
+Outcomes are read on the unit scale. Three sets of cuts are read.
 
 1. **By node weight.** Order all units of the group by c_i, ties together. At each cut, let m be the number of followers at or above it. The cut is hidden when their outcomes take one value, or m is 0. Its reach is `R = q d sum M_i / sum_i w_i` over the units at or above the cut.
 2. **By full weight**, only when nodes remain after k or the treatment has no discrete levels. Order the followers by H_i. A cut is hidden when the m outcomes at or above it take one value. Its reach is `R = q d sum H_i / sum_i w_i` over them.
+3. **By prediction.** Order the units of the group by P_i, ties together. Upward, a cut is hidden when every follower at or below it has the outcome 0. Downward, it is hidden when every follower at or above it has the outcome 1. The reach is that of set 1. Where set 2 is read, its followers are also ordered in these two ways by the outcome prediction of their last node, with the reach of set 2.
 
 Here `q = 1 - (alpha/2)^(1/m)`, and 1 when m is 0 (`hazard_bound`), and d is the larger distance from the one value to 0 and to 1, so 1 for a binary outcome and for m of 0. The group adds
 
-`max(0, (R_max / z)^2 - V)`, with R_max the largest reach of both sets and `V = n^-2 sum_i e_i^2`.
+`max(0, (R_max / z)^2 - V)`, with R_max the largest reach of all sets and `V = n^-2 sum_i e_i^2`.
 
 z is the normal quantile of the fit's alpha. So each group's variance is raised to at least `(R_max / z)^2`, and stays as it is when the curve already shows that much. The groups' parts are summed, because outcomes of different rows are independent given treatments and covariates. [hidden_variance.py](evidence/hidden_variance.py) is a reference implementation for one group.
 
-**Why this form.** q is the exact upper limit for the chance of another outcome value after m rows without one, so R is the largest error that these rows can hide at that limit. With m of 0 the outcome model extrapolates, and an outcome in [0, 1] can move the contrast by the whole mass. The order is by weight because the variance of a row grows with the square of its weight: the first cuts hold the rows that decide the contrast, and light rows with events cannot stand in for them. The second set exists because later weights differ too. The unlikely followers of a stochastic policy, or the followers of a part with a high later chance, may show events while the heavy followers show none.
+**Why this form.** q is the exact upper limit for the chance of another outcome value after m rows without one, so R is the largest error that these rows can hide at that limit. With m of 0 the outcome model extrapolates, and an outcome in [0, 1] can move the contrast by the whole mass. The order is by weight because the variance of a row grows with the square of its weight: the first cuts hold the rows that decide the contrast, and light rows with events cannot stand in for them. The second set exists because later weights differ too. The unlikely followers of a stochastic policy, or the followers of a part with a high later chance, may show events while the heavy followers show none. The third set exists because weights can tie, or carry no information on the risk, as with a constant treatment model in a randomized trial. Then a part of the group with a high risk shows events, and the order by weight cannot set it apart from a part that shows none. The outcome model has set them apart already: a part that shows only zeros has the lowest predictions.
 
 What follows:
 
@@ -90,7 +92,9 @@ What follows:
 4. A group of small mass adds almost nothing, so no threshold is needed.
 5. The part carries no skewness. It is computed at the fit's alpha and stays when the interval is read at another level, as the boundary-node supplement does. A test and an interval therefore read one variance. At 99% the interval then reaches at least .91 of its own limit.
 
-Three limits are stated in the docs. The count m ignores unequal observation weights. Units with exactly the same weight are read together, so with a known mechanism that is equal over two strata with unlike risks and few rows of an arm, one stratum can hide the other. A static contrast of those rows has the same weakness today (section 2a.3). Without discrete levels a group is a sign of the difference of the two weights, only the second set of cuts is read, and an empty group cannot be seen.
+Five limits are stated in the docs. The count m ignores unequal observation weights. The third set is as good as the outcome model: a part that neither the weights nor the predictions set apart stays hidden, and so does a part without any row of the level when its weight does not show that. A static contrast of those rows has the same weakness. Without discrete levels a group is a sign of the difference of the two weights, only the cuts over followers are read, and an empty group cannot be seen. When two policies differ on fewer than about 25 rows, the number of those rows is itself uncertain, and the interval can be too short although the label is `supported`.
+
+**Means of different outcomes or populations.** The sum compares two policies on one outcome and one population. A record therefore names its outcome (time and cause) and its population. When two records differ in either, as for one regimen's risk at two times or an overall mean less a stratum's, nothing is added. Such a contrast reads `experimental`, as it does today. When it takes the new rule, the reason says that the check could not be made.
 
 **Why sharing rows decides.** MOVER fails for two reasons, and both come from shared rows. The cross moments of the two curves are large, and the arms' intervals read events in rows that say nothing about the difference. r does not find these pairs: a policy can share many rows with another and still have r of .1, because the rows where they differ carry most of the variance. Over 727 such pairs with r at most .3, MOVER covers under .93 at 134 (section 2a.3).
 
@@ -171,34 +175,43 @@ The test agreed with the interval on every fit.
   | two `LTMLE` regimens that differ at node 2 in S, 6,000 rows | 1,000 | .992 | .756 | .986 | 2.54 |
   | two `LTMLE` regimens that differ at node 1 in S, S .8%, 5% treated | 966 | 1.000 | .291 | .999 | 21.1 |
 
-  Risks in S are given for treated, then untreated. Fits that the library withholds are left out. Four more laws with two unlike parts in S were fitted ([reach_package.py](evidence/reach_package.py), 600 fits each, `supported`): MOVER covers .895 to .987, nothing added .648 to .920, and the new rule .993 to 1.000.
+  Risks in S are given for treated, then untreated. Fits that the library withholds are left out. Five more laws with two unlike parts in S were fitted ([reach_package.py](evidence/reach_package.py), 400 fits each, `supported` in 97% or more): MOVER covers .890 to .990, nothing added .628 to .910, and the new rule .995 to 1.000.
 
   Two regimens that part at node 1 and share node 2 ([pilot_follow.py](evidence/pilot_follow.py), 6,000 rows, 1,000 fits a law):
 
-  | node 2 | MOVER | nothing added | first set of cuts only | new rule |
+  | node 2 | MOVER | nothing added | without the cuts over followers | new rule |
   | --- | ---: | ---: | ---: | ---: |
-  | treat with chance .99, observed chance .10 | .993 | .899 | .899 | .997 |
-  | treat with chance .95, observed chance .10 | .975 | .891 | .891 | .998 |
-  | treat with chance .90, observed chance .50 | .995 | .804 | .928 | .993 |
-  | always treat; S holds two parts with chances .60 and .05 there | .839 | .850 | .939 | .969 |
+  | treat with chance .99, observed chance .10 | .993 | .899 | .899 | .999 |
+  | treat with chance .95, observed chance .10 | .975 | .891 | .891 | .999 |
+  | treat with chance .90, observed chance .50 | .995 | .804 | .964 | .994 |
+  | always treat; S holds two parts with chances .60 and .05 there | .839 | .850 | .975 | .975 |
 
   The misses without the added part sit in the samples where one side of S has no event or no row. MOVER's cover there is luck: it reads the shared rows, which say nothing about the difference. In the last row MOVER is 27 times as long as the rule with nothing added.
 
-  **The search** ([reach.py](evidence/reach.py)): random laws with four strata, each with its own share, treatment chance (.05 to .95) and risks (.007 to .95), 1,000 to 20,000 rows, and 4,000 draws each. The policies differ one way or two ways, on one or two strata each way, from the natural course, by unequal amounts (a stochastic policy against "treat all"), or by a tilt of the odds of .2 to 5. The mechanism is known. Samples that the library withholds are left out, and samples with an empty side are in. Laws under .93, laws under .92, and the lowest coverage, at both seeds that were run:
+  **The search** ([reach.py](evidence/reach.py)): random laws with four strata, each with its own share, treatment chance (.05 to .95) and risks (.007 to .95), 1,000 to 20,000 rows, and 4,000 draws each. The policies differ one way or two ways, on one or two strata each way, from the natural course, by unequal amounts (a stochastic policy against "treat all"), or by a tilt of the odds of .2 to 5. The mechanism is known. Samples that the library withholds are left out, and samples with an empty side are in. Laws under .93, laws under .92, and the lowest coverage, at both seeds that were run (`reach.py 4900 1` and `reach.py 4900 2`):
 
   | rule | r at most .3: 362 and 365 laws | r above .3: 4,517 and 4,505 laws |
   | --- | --- | --- |
   | MOVER (today) | 74, 46, .526 and 60, 42, .763 | 997, 793, .195 and 1,025, 797, .315 |
   | new rule, nothing added | 29, 21, .550 and 24, 18, .692 | 817, 680, .199 and 801, 667, .168 |
-  | **new rule (chosen)** | **3, 0, .926 and 4, 1, .861** | **43, 28, .675 and 40, 25, .732** |
+  | **new rule (chosen)** | **0, 0, .935 and 0, 0, .939** | **12, 7, .786 and 15, 7, .881** |
 
-  The part multiplies the SE by 1.004 in the median law, by 1.2 at the 75% point and by 3.2 at the 95% point. On 796 further laws whose smaller side expects 1.5 to 12 rows ([reach_small.py](evidence/reach_small.py)) the lowest coverage is .937, where nothing added leaves 300 under .93 and MOVER 61.
+  The part multiplies the SE by 1.006 in the median law, by 1.2 at the 75% point and by 3.3 at the 95% point. On 796 further laws whose smaller side expects 1.5 to 12 rows ([reach_small.py](evidence/reach_small.py)) the lowest coverage is .937, where nothing added leaves 300 under .93 and MOVER 61. On 4,729 laws in which S holds two or three parts with one common treatment chance and unlike risks ([reach_ties.py](evidence/reach_ties.py)) no law is under .93 and the lowest is .930. MOVER leaves 57 and nothing added 637.
 
-  **What the 90 laws are** ([reach_static.py](evidence/reach_static.py)). Each was set beside the static contrast, treated against untreated, of the rows where the policies differ most, with MOVER as today. At 17 laws there are 4 to 26 such rows; the lowest coverage there is .777. At 71 of the other 73 the static contrast covers under .93 too, and at all 73 it covers no more than .02 above the new rule. The lowest is .638 beside .668. Most of these laws hold two strata with exactly the same weight and unlike risks. The tie comes from the known mechanism. With a fitted one the strata get their own weights and are read apart: ten of the lowest laws with unlike strata, fitted through the package, cover .975 to 1.000 ([reach_package.py](evidence/reach_package.py), 200 fits each), against .34 to .95 for MOVER. The library labels a static contrast of so few rows `experimental`, and the policy contrast can read `supported`. The label is not changed here, because through the package no `supported` law was found under .92.
+  **What the 27 laws are** ([reach_static.py](evidence/reach_static.py)). At 15 of them the policies differ mostly on 5 to 26 rows; the lowest coverage there is .780. Each was also set beside the static contrast, treated against untreated, of the rows where the policies differ most, with MOVER as today. At 11 of the other 12 that contrast covers under .93 too. The lowest of the 12 covers .886. One of the 15, seed 2 law 724 with 9 such rows of 1,000, was fitted 1,500 times through the package. 1,388 fits read `supported`, and there the new rule covers .856, MOVER .632 and nothing added .344. The user guide states this limit.
 
-  **The cost where nothing is hidden** ([reach_cost.py](evidence/reach_cost.py), [pilot_reach_covariates.py](evidence/pilot_reach_covariates.py)). For tilts with a normal covariate the median factor on the SE is 1.000 for risks of .05 and more from 1,000 rows on (95% point 1.31 at .05 and 1,000 rows). With rare events it is not free: a tilt of x2 at a risk of .01 has a median factor of 1.98 with 1,000 rows (10 events), 1.13 with 4,000 and 1.00 with 16,000. For the two longitudinal policies below it is 1.04, and for the static pair 1.000. With 15 events in the deciding rows of the same longitudinal law, it was 1.31, at a coverage of .989.
+  **Two parts of S with one treatment chance, through the package** ([pilot_ties.py](evidence/pilot_ties.py)). The chance is .1 for everybody, and the risk outside S is .20. All fits read `supported`.
 
-  **Variants that were tried.** Reading a group only as a whole covers .842 at the law of the second row. Ordering by the gap alone covers .65 to .92 at the laws with unlike parts in S. Discounting light rows in V changes the count of weak laws little (39 in place of 46 at seed 1) and costs length. Adding the reach without subtracting V costs up to 1.55 for a tilt with a risk of .05. A bound on the variance, `p (1 - p)` at the limit p, leaves a side of 2 to 5 rows short, because the hidden error is the risk itself.
+  | law | treatment learner | fits | MOVER (today) | nothing added | without the third set | new rule |
+  | --- | --- | ---: | ---: | ---: | ---: | ---: |
+  | 6,000 rows, parts of .33% and 5% with risks .95 and .04 | constant | 4,000 | .994 | .745 | .790 | .996 |
+  | the same | L1 logistic, C .02 | 1,000 | .984 | .737 | .798 | .994 |
+  | 6,000 rows, parts of .33% and 5% with risks .80 and .04 | constant | 1,000 | .978 | .824 | .899 | .993 |
+  | 10,000 rows, parts of .2% and 3% with risks .95 and .04 | constant | 1,000 | .994 | .771 | .811 | .998 |
+
+  **The cost where nothing is hidden** ([reach_cost.py](evidence/reach_cost.py), [pilot_reach_covariates.py](evidence/pilot_reach_covariates.py)). For tilts with a normal covariate the median factor on the SE is 1.000 for risks of .05 and more from 1,000 rows on (95% point 1.31 at .05 and 1,000 rows). With rare events it is not free: a tilt of x2 at a risk of .01 has a median factor of 1.98 with 1,000 rows (10 events), 1.13 with 4,000 and 1.00 with 16,000. For the two longitudinal policies below the mean factor is 1.05, and for the static pair 1.000. With 15 events in the deciding rows of the same longitudinal law, it was 1.31, at a coverage of .989. Two nearly static policies also pay: "treat all" against a rule that treats 2% of the rows, with r of .01 ([pilot_nearstatic.py](evidence/pilot_nearstatic.py)). With 4,000 rows and a risk of .02 the new interval is 1.47 times as long as MOVER's (coverage .992 against .948), and with a risk of .10 1.02 times. The docs and the changelog say so.
+
+  **Variants that were tried.** Reading a group only as a whole covers .842 at the law of the second row. Ordering by the gap alone covers .65 to .92 at the laws with unlike parts in S. Leaving out the third set leaves 90 of the 9,749 laws under .93 in place of 27. Discounting light rows in V changes the count of weak laws little and costs length. Adding the reach without subtracting V costs up to 1.55 for a tilt with a risk of .05. A bound on the variance, `p (1 - p)` at the limit p, leaves a side of 2 to 5 rows short, because the hidden error is the risk itself.
 
   **Other answers do worse.** A label or a refusal when the df of the difference's curve is low misses the failures, because a hidden side leaves the df high. Withholding the interval whenever a side is constant also takes it away where the side carries 1% of the variance: 2,234 of 4,667 laws lose it in over 10% of samples ([hidden.py](evidence/hidden.py) with arguments 6000 and 1). Asking for 2 or more events on each side selects on the outcome and lowers the coverage of the samples that pass.
 - **Sparse arms.** With 8 and 7 expected events the new rule covers .979 and Wald .924.
@@ -214,7 +227,7 @@ A red cell is diagnosed first, on its committed draws: lost fits, bias, SE again
 
 - `rare_tilt`, `rare_tilt_down`, `small_tilt`, `thin_tilt` or `subset_pair`: no merge, and a new plan. The limit .3 is not moved after the run.
 - `policy_pair` or `static_pair` only: contrasts of that route that take the new rule read `experimental` until a new row repairs them.
-- `hidden_side`, `empty_side`, `graded_pair`, `two_parts`, `low_correlation` or `two_ways`: the added variance does not do its work, so no merge and a new plan for it.
+- `hidden_side`, `empty_side`, `graded_pair`, `two_parts`, `tied_parts`, `low_correlation` or `two_ways`: the added variance does not do its work, so no merge and a new plan for it.
 - The implementation finds a committed cell whose verdict turns red under the new rule: diagnose it before the study is declared.
 
 ## 3. Code
@@ -227,7 +240,7 @@ All in `src/cleverly/inference/influence.py` unless named.
 4. **`interval_reference` (4583).** When the estimate reads the new rule, build the end point with `components=None` and `skew_interval=True`, whether or not `components` are passed. The end then keeps the rule and reads its own curve when one is given. Its added part is the one of the estimate it starts from, and is added to the square of a `std_error` that the caller computed from the end's curve. For any other estimate, the check that raises unless the end reads `"mover"` asks instead whether the end has valid `_difference_arms`. An end with valid means is never `transported`: with means that share rows, or r above the limit, it reads the new rule from its own curve. `sensitivity/_limits.py` needs no change.
 5. **Words.** `_summaries.py` and `_summary/_estimates.py` choose the cause of the skew note. Add one for this case: the two means share rows, or are strongly correlated. The MOVER note stays for the contrasts that keep it.
 6. **The added variance.** Reuse `hazard_bound` (`inference/node_variance.py:69`) and follow the record of `NodeVariance` beside it.
-   - Each mean of a fit carries a private record: its policy's chance of each level at each node, with one shared copy of the treatments, the outcome, the bounded mechanism, the chance to be observed, the observation weights, who is still followed, and the weighted residuals of the fit's own nodes. One function, `hidden_variance(record1, record0, alpha)`, computes the sum of section 2 from two records. [X352](../X352/row.md) extends it to two slopes for the log scale, so it takes the two records and forms the gaps itself.
+   - Each mean of a fit carries a private record: its policy's chance of each level at each node, with one shared copy of the treatments, the outcome, the bounded mechanism, the chance to be observed, the observation weights, who is still followed, the outcome (time and cause) and population it is about, and the weighted residuals of the fit's own nodes. The predictions belong to the mean and not to the shared copy, because the regression at a node depends on the policy that is followed afterwards: each record holds its own prediction for every unit at each node and level that its policy can give, and that of the last node at the treatment taken. A point fit can share them. One function, `hidden_variance(record1, record0, alpha)`, computes the sum of section 2 from two records. [X352](../X352/row.md) extends it to two slopes for the log scale, so it takes the two records and forms the gaps itself.
    - `with_components` computes the sum when it records the arms, so every route that rebuilds a difference recomputes it. The two-phase rebuild, the stratum embedding and tilt sensitivity pass the record of each mean on.
    - The difference holds the curve's variance and the added variance as two parts. MOVER, the acceleration and the df read the curve alone, and r reads what `implied_correlation` reads today. The new rule reads the sum, with the leverage multiplier on the curve's part only. `variance` holds the curve's part, and `std_error` is the root of the sum whenever the estimate reads the new rule. `variance_source` names it, and `to_dict` gives both parts, as for a boundary node.
    - An estimate that already carries the boundary-node supplement bounds some of the same outcomes twice. It takes the larger of the two parts and not their sum.
@@ -245,7 +258,7 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 | --- | --- | --- |
 | T1 scale identity | tilt contrast with a known constant g and no covariates: the interval equals `(m - g)` times `skew_widened_ci` of the ATE curve, to 1e-12, and `mover_ci` misses it by over 5% | MOVER is read at high r |
 | T2 both faults | two fixed fits, one rare with x2 and one with x1.05: each half-width is at least Wald's in the first, and the length is under 1.05 of Wald's in the second | either fault returns |
-| T3 routes | tilt, policy, regimen, stratum, weighted, stacked and `contrast()` fits: the scale is `skew_t` for every pair that shares rows and for a static pair with r above .3, and `mover` for the other static pairs | a builder skips the choice |
+| T3 routes | tilt, policy, regimen, stratum, weighted, stacked and `contrast()` fits: the scale is `skew_t` for every pair that shares rows and for a static pair with r above .3, and `mover` for the other static pairs. The regimens (1, 1) and (1, 0) share rows at node 1. An overall mean and the mean of a stratum of 5% share rows by their index and read `skew_t`; the fixture asserts r of at most .3. The means of two separate strata share none and read `mover`. Mutation: compare rows by their position | a builder skips the choice |
 | T4 options | leverage, stopping margin, policy union, clusters, reference df: each against a hand formula | a branch drops a term or takes the rule by mistake |
 | T5 bound ends | at strength 0 the omitted-variable limits equal `ci`; at another end with its curve they equal `skew_widened_ci` there; tilt sensitivity at tilt 0 equals `ci`; a static pair with r of .28 takes an end with means of r .32, whose limits equal `skew_widened_ci` there. A fixture with an added part keeps it at strength 0 and at an end with its own curve and SE | the end falls back to the identity interval, or loses the added part |
 | T6 inversion and widening | p below alpha exactly when the null is outside, on a grid of levels and nulls; the limits widen with the level | the test and the interval read different rules |
@@ -253,7 +266,7 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 | T8 the choice | built curves without a shared row, with r of .29 and .31; the same with one shared row and r of .1; and mutations that delete either test, reverse the comparison, or read one arm's variance twice | the guard is wrong |
 | T9 zero spread | two known policies that agree on every row: MOVER's limits and a p-value of 1. The same with a tilt of odds 1 + 1e-12 | the choice reads r of 1 as the new rule |
 | T10 live choice | `replace(e, components=None)` restores the identity interval, and replaced components are read again | the choice is stored |
-| T11 added variance | the sum against a hand formula, on each route of item 6: a constant side, its mirror with only events, an empty side, m of 1 to 6, two directions, three levels, observation weights, missing outcomes, and a bounded outcome that is constant at .3. Light rows with events beside heavy rows without: by the gap (a stochastic policy) and by the weight (two parts of S with unlike chances). Two regimens with an empty side at node 1; two that share a stochastic node 2 whose unlikely followers show the events; two stochastic regimens that differ at both nodes; and a survival contrast whose events end follow-up at node 1. More outcomes of the other kind among the heavy rows remove the part. `ci`, `pvalue` and `std_error` agree with it, and r does not move. Mutations: drop one sign, read all rows, use the observed level only, read each group as a whole, order by the gap, leave out V, leave out the share `s`, leave out the second set of cuts, drop the units whose event ended follow-up, add it to a contrast that reads MOVER | a route skips the term, or reads the wrong rows |
+| T11 added variance | the sum against a hand formula, on each route of item 6: a constant side, its mirror with only events, an empty side, m of 1 to 6, two directions, three levels, observation weights, missing outcomes, and a bounded outcome that is constant at .3. Light rows with events beside heavy rows without: by the gap (a stochastic policy) by the weight (two parts of S with unlike chances), and by the prediction alone (two parts with one chance, one with only events, and the mirror). Two means of different times, which add nothing and keep `experimental` with the reason. Two regimens with an empty side at node 1; two that share a stochastic node 2 whose unlikely followers show the events, and the same with equal full weights, where only the last node's prediction sets the followers apart; two stochastic regimens that differ at both nodes; and a survival contrast whose events end follow-up at node 1. More outcomes of the other kind among the heavy rows remove the part. `ci`, `pvalue` and `std_error` agree with it, and r does not move. Mutations: drop one sign, read all rows, use the observed level only, read each group as a whole, order by the gap, leave out V, leave out the third set or either of its directions, order the followers by the prediction of node k, leave out the share `s`, leave out the second set of cuts, drop the units whose event ended follow-up, add it to a contrast that reads MOVER | a route skips the term, or reads the wrong rows |
 | T12 bands and covariance | four contrasts, three of them with an added part: the critical value equals that of the four curves alone, the fourth member's limits do not move, and each half-width is the critical value times `std_error`. The diagonal of `covariance()` equals each `std_error` squared | the band standardizes by the summed SE, or the matrix loses the part |
 | T13 both supplements | an estimate with a boundary node and a hidden side takes the larger part, not the sum | the same outcomes are bounded twice |
 
@@ -276,6 +289,7 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 | `empty_side` | the same with S .8%, chance .05, risks .40 and .10 | 6,000 | the added variance for an empty side |
 | `graded_pair` | the law of `hidden_side`: treat all against a known stochastic policy that treats .99 outside S and nobody in S | 6,000 | gaps of unequal size: light rows with events must not hide the heavy rows |
 | `two_parts` | treat all against treat all except in S. S has a part of 1% with chance .5 and risk .30, and a part of 2% with chance .05 and risks .10 and .20. Chance .10 and risk .20 elsewhere | 6,000 | the same for weights of unequal size |
+| `tied_parts` | treat all against treat all except in S. S has a part of .33% with risk .95 and a part of 5% with risk .04. Chance .10 for all, fitted by a constant. Risk .20 elsewhere | 6,000 | the same for equal weights, where only the outcome model sets the parts apart |
 | `low_correlation` | treat all except in S against the known natural course, S 20%, chance .05, risks (treated, untreated) .40 and .01 in S and .01 and .10 elsewhere | 4,000 | two means that share rows at r of .10 |
 | `two_ways` | treat when X is under .4 against treat when X is over .98, X uniform, chance .5, risks .13 and .10 | 2,000 | a small constant side that must cost almost nothing |
 
@@ -285,9 +299,9 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 
 - Coverage: the 99% Clopper-Pearson interval lies within [.92, .98]. The count passes from .931 to .97375.
 - Tails: each side's 99% lower end is at most .040. A side passes up to .04825.
-- `hidden_side`, `empty_side`, `graded_pair`, `two_parts` and `low_correlation`: the coverage floor alone, a 99% lower end of at least .92. The bound makes these intervals too wide by design, so a ceiling or a tail gate says nothing there. Control on the same draws: the rule with nothing added fails the floor. At `low_correlation` MOVER fails it too.
+- `hidden_side`, `empty_side`, `graded_pair`, `two_parts`, `tied_parts` and `low_correlation`: the coverage floor alone, a 99% lower end of at least .92. The bound makes these intervals too wide by design, so a ceiling or a tail gate says nothing there. Control on the same draws: the rule with nothing added fails the floor. At `low_correlation` MOVER fails it too.
 - `hidden_side`: the mean length is at most 1.5 times that of the rule with nothing added. The prediction is 1.42 with a standard error of .016. A reach that is 1.25 times too large gives 1.57 and fails.
-- `two_ways`, beside the coverage and tail gates: the mean length is at most 1.03 times that of the rule with nothing added. The prediction is 1.015. A reach 1.5 times too large gives 1.045 and fails.
+- `two_ways`, beside the coverage and tail gates: the mean length is at most 1.03 times that of the rule with nothing added. The prediction is 1.019. A reach 1.5 times too large gives 1.057 and fails.
 - The skew part, paired on the draws of `thin_tilt`: the upper misses of Wald exceed those of the new rule by more than .015, and the upper misses of the rule with the sign of a reversed exceed them by more than .010, each by the 99% lower end. Without these two the study would pass with plain Wald.
 - Controls, read on the same draws: MOVER fails its lower tail at `rare_tilt` and its upper tail at `rare_tilt_down`, and MOVER is over 1.5 times as long as the new rule at `small_tilt`.
 
@@ -296,7 +310,7 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 | `rare_tilt`, primary | .955 | .019, .026 | over .999 each | MOVER .859, .139 below: fails with chance over .999 |
 | `rare_tilt_down` | .957 | .025, .018 | over .999 | MOVER .912, .083 above: fails with chance over .999 |
 | `small_tilt` | .951 | .024, .025 | over .999 | length ratio 1.87 |
-| `policy_pair` | .963 | .013, .025 | over .999 | none |
+| `policy_pair` | .964 | .013, .024 | over .999 | none |
 | `static_pair` | .955 | .024, .022 | over .999 | none |
 | `thin_tilt` | .964 | .016, .021 | over .99 | above: Wald .052 and the reversed sign .043, against .021. Each paired gate passes with chance over .99 |
 | `subset_pair` | .960 | .024, .016 | over .999 | none: MOVER covers .958 too |
@@ -304,10 +318,11 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 | `empty_side` | .998 | .000, .002 | over .999 | nothing added .483: fails with chance over .999 |
 | `graded_pair` | .998 | .000, .002 | over .999 | nothing added .850: fails with chance over .999. Reading each group as a whole adds nothing there and fails too |
 | `two_parts` | .996, and .963 with the withheld fits as misses | .000, .004 | over .999 | nothing added .865: fails with chance over .999 |
+| `tied_parts` | .996 | under .003 each | over .999 | nothing added .745, and .790 without the third set: each fails with chance over .999 |
 | `low_correlation` | .997, and .983 with the withheld fits as misses | .001, .002 | over .999 | MOVER .857 and nothing added .901: each fails with chance over .999 |
-| `two_ways` | .959 | .021, .020 | over .999. Length ratio 1.015 | none |
+| `two_ways` | .960 | .020, .020 | over .999. Length ratio 1.019 | none |
 
-The first three rows come from 200,000 numpy draws ([size.py](evidence/size.py)), whose estimate and SE equal the package's to four decimals on the fits compared. The others come from 4,000 package fits each ([pilot_reach_covariates.py](evidence/pilot_reach_covariates.py) for `policy_pair` and `static_pair`, [pilot_added_cells.py](evidence/pilot_added_cells.py) for `thin_tilt`, [pilot_reach.py](evidence/pilot_reach.py) for the rest). All gates together pass with a chance above .95.
+The first three rows come from 200,000 numpy draws ([size.py](evidence/size.py)), whose estimate and SE equal the package's to four decimals on the fits compared. The others come from 4,000 package fits each ([pilot_reach_covariates.py](evidence/pilot_reach_covariates.py) for `policy_pair` and `static_pair`, [pilot_added_cells.py](evidence/pilot_added_cells.py) for `thin_tilt`, [pilot_ties.py](evidence/pilot_ties.py) for `tied_parts`, [pilot_reach.py](evidence/pilot_reach.py) for the rest). All gates together pass with a chance above .95.
 
 **Comparator.** None is known for this rule on a TMLE curve. The truths are exact or by quadrature.
 
@@ -341,7 +356,7 @@ No estimator, engine, target family, estimand, support-key value or result class
 
 - `docs/technical-reference/inference.md`: "Small-sample scale" (the two rules and why), the widening caveat, and the band nesting table.
 - The same page: line 172, which says the arms of a difference are nearly uncorrelated on the registered laws, and the added variance, with its link to the boundary-node supplement.
-- `docs/user-guide/inference.md`: the `interval_scale` words, and why a contrast of two policies can have a wide interval when few of the rows where they differ had the event.
+- `docs/user-guide/inference.md`: the `interval_scale` words, and why a contrast of two policies can have a wide interval when few of the rows where they differ had the event, and why a contrast that rests on fewer than about 25 rows should not be trusted.
 - `method-evidence/asymmetric-wald-intervals.md`: the limits table, on MOVER's scope and on a correlation near 1.
 - `longitudinal-tmle.md:2523`, and the study pages that say a policy contrast takes MOVER: `stochastic-categorical-longitudinal-tmle.md`, `cross-fitted-weighted-end-of-study-longitudinal-tmle.md` and `mtp-density-tails.md`. The shared **Recorded before** text on MOVER as well.
 - `docs/technical-reference/point-treatment-tmle.md`, `cv-tmle.md` and `collaborative-tmle.md`, where they say a difference takes MOVER; `validation-methods.md`, where it describes the bound ends; `docs/references.md`, where it says what MOVER is used for.

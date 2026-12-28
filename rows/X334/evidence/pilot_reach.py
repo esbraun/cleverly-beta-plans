@@ -58,10 +58,13 @@ def one(a):
     X_=dict(two_ways=lambda:X[:,None],smooth_tilt=lambda:V[:,None]).get(c,lambda:S[:,None])();b=seen;Q=np.zeros(n);Z_=np.column_stack([A,X_])
     if c in("two_ways","smooth_tilt"): Q=LR().fit(Z_,Y).predict_proba(Z_)[:,1]
     else: Q=pd.Series(np.where(b,Y,np.nan)).groupby([A,S+B]).transform("mean").fillna(0).to_numpy()
+    
+    if c in("two_ways","smooth_tilt"): qm=LR().fit(Z_,Y);QL=lambda lev:qm.predict_proba(np.column_stack([np.full(n,lev),X_]))[:,1]
+    else: QL=lambda lev:pd.Series(np.where((A==lev)&seen,Y,np.nan)).groupby(S+B).transform("mean").fillna(.5).to_numpy()
     late=c=="node_one";add=0.
     for lev,gl in((1,gh),(0,1-gh)):
         for s in(-1,1):
-            mass=np.maximum(s*(gap if lev else -gap)*np.ones(n),0);fol=(A==lev)&seen;add+=group(mass,gl,np.where(fol,Y,np.nan),np.where(fol,Y-Q,0),n,np.where(fol,mass/gl/.5,0) if late else None)
+            mass=np.maximum(s*(gap if lev else -gap)*np.ones(n),0);fol=(A==lev)&seen;add+=group(mass,gl,np.where(fol,Y,np.nan),np.where(fol,Y-Q,0),n,np.where(fol,mass/gl/.5,0) if late else None,QL(lev),QL(lev) if late else None)
     rr=implied_correlation(e._default_variance(),e.components[0].variance,e.components[1].variance);x=y=e
     if rr>.3 or c=="low_corr": x=replace(e,components=None,skew_interval=True);y=replace(x,variance=e.variance+add)
     M=lambda z:(float(z.ci[0]>tr),float(z.ci[1]<tr))

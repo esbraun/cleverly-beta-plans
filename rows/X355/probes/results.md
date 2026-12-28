@@ -45,3 +45,25 @@ Run on cleverly-tmle main `e5b8b2c1`, Python 3.13, scikit-learn below 1.10. Ever
 | 3% | all | .93 | .03 |
 
 **Shipped tests with the rule on** (`-p protoplug`, 34 modules with a policy): 1,818 pass, 3 fail. The plan, section 4, says why.
+
+## Rev 2: the share U and B = U sigma / SE
+
+`proto2.py` computes U (function `reach`) and logs (regimen, U, n) for each regimen with a policy or a tilt. B needs the fit's standard error, and sigma is sqrt(psi (1 - psi)). Scripts that import `late*.py` need it on the path. The tables above belong to rev 1's count.
+
+| script | what it does | result |
+| --- | --- | --- |
+| `t2.py`, `held2.py` | U on the late-start law, the scope's law and the held visit | plan, 2.2, first table |
+| `harm3.py 60 hazard` | the late-start law with the share of late starts varied: bias and coverage by B | plan, 2.2, harm table |
+| `cost3.py` | B where every history is possible, no fits, 150 samples per cell | plan, 2.2, cost table |
+| `sound.py 80 hazard`, `soundeven.py 40 iter` | fits of such laws with a wrong outcome model: coverage, U sqrt(n) and the share withheld today. B from the saved `se` with sigma = .5 | plan, 2.2, last table |
+| `few_holders.py`, `doses.py`, `tilt.py` | the laws of the first review | coverage .64 and .20 (hazard), .56 and .08 (iterated mean) at n = 500 and 2,000; .68 and .78, .55 and .75 at n = 300 and 1,000; .308 and .426. All have B above .5 |
+| `rows.py 0 1` | U on the study case of every longitudinal support row (at most 4,000 rows each) | U = 0, but for the five-visit, three-level long-horizon rows, whose registered size is 116,000 |
+| `horizon.py 0 1 6` | U in the long-horizon studies at every registered size | plan, section 5 |
+| `horizon32.py S2 calibration:policy_vs_ref__k5 40 3`, and `S2 crossfit_overfitting:k5` | the two sizes with U above 0: U sqrt(n) at most .90 and 2.75, B of the mean .27 and .26 times that, of the contrast .09 and .10 times | plan, section 5 |
+| `tilt2.py` | a strong tilt of a rare level, then a policy | U .301, by hand .301, coverage .13 of 30 |
+| `derived.py` | two policies that differ only in a late start of .01 or .0005: B of the mean, the difference and the ratio | mean .28 and .01, difference 25, ratio 30. `ratio()` covers 0 of 80, `contrast()` .7 and .5 at .01 |
+| `clusters.py none_end` and so on | `few_cluster_longitudinal_designs`, `k3_l3` designs, 10 to 39 clusters, 100 samples | plan, section 5 |
+| `count.py 40 a` (`b`, `g`, `e`) | the other registered studies | no empty history in any sample |
+| `protoplug.py` | a pytest plugin that names the tests whose fits have U of .5 / sqrt(n) or more, and changes nothing | plan, section 4 |
+
+`rows.py` does not reach nine working-model rows (G42), whose cases do not stop at the first fit.
