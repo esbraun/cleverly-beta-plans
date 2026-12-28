@@ -1,6 +1,6 @@
 # X359 The alternation of a doubly robust projection is unstable
 
-Opened on 2026-12-28 by [X356](../X356/plan.md). Not triaged. Suggested S1 if the coverage below holds up in a triage run, since that interval is shown; S2 otherwise.
+Opened on 2026-12-28 by [X356](../X356/plan.md). Not triaged. Suggested S2. S1 if triage confirms that a fit whose alternation did not solve shows an interval that covers too little.
 
 ## Finding
 
@@ -15,22 +15,21 @@ A guarded `DRTMLE(effect_modification=)` fit can move by a standard error when i
 | projection, guard `("g",)`, linear | up to 5e-12, 2e-11 | 4e-4, 2e-3 |
 | projection, any guard, trees | up to 2e-12, 6e-12 | 6e-2 to 6e-1, 1 |
 
-## The shown interval
+## An unsolved alternation shows its interval
 
-With a declared mechanism the interval is reported. [cover.py](../X356/evidence/cover.py): `V`, `W` independent normals, basis `(1, V, W)`, an outcome regression that omits `VW`, in sample, nominal 0.95, coverage of the three coefficients:
+With a declared mechanism the interval is reported, also when the alternation stops without solving its equations. [cover.py](../X356/evidence/cover.py): `V`, `W` independent normals, basis `(1, V, W)`, an outcome regression that omits `VW`, in sample, 40 draws, nominal 0.95.
+Coverage of the three coefficients by the plain Wald interval, split by `score_check` in the [repeat review of X356](../X356/plan-review-r2.md) (finding 14):
 
-| fit | rows (draws) | coverage | mean SE over SD |
-| --- | --- | --- | --- |
-| `DRTMLE` projection, cubic reductions | 1,000 (40) | 0.93, 0.78, 0.78 | 5.4, 4.0, 5.2 |
-| | 4,000 (40) | 0.93, 0.98, 0.83 | 1.6, 1.8, 1.5 |
-| linear reductions | 1,000 (40) | 0.95, 0.88, 0.95 | 0.96, 0.68, 0.78 |
-| | 4,000 (40) | 1.00, 0.85, 0.93 | 1.3, 0.87, 0.89 |
-| trees, 40 rows a leaf | 1,000 (40) | 0.45, 0.80, 0.63 | 0.38, 0.57, 0.58 |
-| TMLE projection | 1,000 (40) | 1.00, 0.95, 0.95 | 1.1, 0.90, 1.1 |
-| `DRTMLE` arm-mean contrast, cubic; linear; trees | 1,000 (60) | 0.97; 1.00; 0.78 | 1.0; 1.1; 0.62 |
+| reductions, rows | `score_check` fails | all | where it passes | where it fails |
+| --- | --- | --- | --- | --- |
+| cubic, 1,000 | **31 of 40** | 0.93, 0.78, 0.78 | 1.00, 0.89, 1.00 | 0.90, 0.74, 0.71 |
+| cubic, 4,000 | **18 of 40** | 0.93, 0.98, 0.83 | 0.95, 1.00, 0.86 | 0.89, 0.94, 0.78 |
+| linear, 1,000 | 2 of 40 | 0.95, 0.88, 0.95 | 1.00, 0.92, 0.97 | 0, 0, 0.5 |
 
-The draws are few: a cell at 0.95 has a standard error of 0.034. Linear reductions are not consistent on this law, and the docs say that the variance is then misstated. The cubic ones are closer, and the mean standard error there is several times the spread, so single fits carry a very large one.
-The registered study covers one law, with 4,000 rows, two terms and cubic reductions, and is calibrated there.
+- In the first cell 30 of 40 records carry `failure="max_iter_reached"`, 2 fits raise a convergence warning, and the interval is shown in about 9 of 10. The interval as the library reports it, with its own corrections, covers 0.92, 0.78, 0.80 where shown.
+- The mean standard error of the cubic cells is 1.5 to 5.4 times the spread, so a few fits carry a very large one. Trees with 40 rows a leaf cover 0.45, 0.80, 0.63, and the arm-mean contrast shares part of that (0.78 in 60 draws).
+- On the same draws the TMLE projection covers 1.00, 0.95, 0.95, and the arm-mean contrast of `DRTMLE` 0.97 (cubic) and 1.00 (linear).
+- Limits: a cell at 0.95 has a standard error of 0.034. Linear reductions show no fault within that. "Cubic" sets two of the three reduced learners, and the residual learner stays linear, while the registered study sets all three. That study covers one law with two terms at 4,000 rows and is calibrated there.
 
 ## Likely cause of the linear case
 
@@ -52,5 +51,5 @@ That is a large gain under guard `("Q",)`, but most of those fits then exit on "
 
 1. Whether the loop has several solutions, or one that it fails to reach.
 2. A solve of equations (9) and (10) that never follows a direction whose score is negligible, with a bound on what that leaves in the influence curve.
-3. Whether the shown interval holds at more laws than the registered one, and if not, which fits must withhold it until the loop is repaired.
+3. Whether a guarded fit whose record has `failure` set, or that fails `score_check`, must warn and withhold its interval. This can ship before the loop is repaired.
 4. Whether the tree case, which arm means share at 1e-4, belongs here or is a property of trees.

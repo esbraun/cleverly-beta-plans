@@ -1,6 +1,6 @@
 # X356 plan: a doubly robust projection in a basis of its own
 
-Rev 2, 2026-12-28 (fixes every finding of the [plan review](plan-review.md)). Code read at cleverly-tmle `581e1a3a`. S2, statistical ([early challenge](../../guide/early-challenge.md)): it changes the
+Rev 3, 2026-12-28 (fixes every finding of the [plan review](plan-review.md) and its [repeat](plan-review-r2.md)). Code read at cleverly-tmle `581e1a3a`. S2, statistical ([early challenge](../../guide/early-challenge.md)): it changes the
 estimates, standard errors and intervals of every guarded `DRTMLE(effect_modification=)` fit.
 
 ## 0. Sources
@@ -31,8 +31,9 @@ projections, so no other route has the fault.
 
 **What the row promises.** Three limits go in the docs.
 
-1. *Units and origins* never matter: rescaling a term, or shifting it when the constant is in the span, changes nothing. *Any other recoding* of the same span (another reference level, rotated terms) changes nothing either, unless the design has an exact tie (section 2, step 4),
-   as a factor with equal groups has. At a tie the declared order of the terms and the reference level still matter, as today. No rule that reads only the span and the weights can remove that, since the levels of a balanced factor are exchangeable.
+1. *Units and origins* never matter: rescaling a term, or shifting it when the constant is in the span, changes nothing. For a modifier with powers or products this needs each of those terms declared after its factors.
+   *Any other recoding* of the same span (another reference level, rotated terms) changes nothing either, unless the design has a tie: two eigenvalues of step 3 within 1e-5, as a factor with equal groups, or with weights raked to equal groups, has. At a tie the declared order of the terms and the reference level still matter, as today.
+   No rule that reads only the span and the weights can remove that, since the levels of a balanced factor are exchangeable.
 2. The promise holds when the primary regressions predict the same numbers at both codings. The modifier is also a covariate of those regressions, and a solver tolerance there can change the predictions by 1e-4 to 1e-6.
    The alternation can turn that, and even 1e-12, into a move of a standard error or more. That is a fault of the alternation, with its own row ([X359](../X359/scope.md)).
 3. A canonical value can land on a rounding edge (about 1 row in 20,000 between Celsius and Fahrenheit). Two codings then differ by 1e-10 in that row, with the effect of point 2.
@@ -61,11 +62,13 @@ Settling a tie by the first rows (rev 1) made the estimate depend on the order o
 argument is made for it. Write `T = T_1 O` with `T_1` convergent and `O` in the compact group of rotations, of fixed dimension.
 
 - *Uniformity.* The expansion of the theorem at a fixed rotation holds uniformly over `O`. The weights `φ_1 O` are bounded linear combinations of `p` fixed functions, so each empirical-process term and each remainder is a maximum over `p` terms times a constant, given reductions that converge uniformly over the weights `φ_1 O`.
-- *Reductions with a limit that rotates* (consistent ones, and any learner that is linear in its target): the limits for `φ_1 O` are those for `φ_1` times `O`, and so are the solutions of equations (8) to (10). The curve of `β` is the same for each `O`, and a random `T` changes nothing at first order.
-- *Other reductions* (trees with a fixed leaf size): the page already says that the variance is then misstated and the point is not biased. That stays the status, and `T` adds no bias. With a declared mechanism the curves of two rotations differ by terms `(1{A = a} − g_a) f(V, W)` and `1{A = a}(Y − Q_0) h(V, W)`, with mean zero given `(V, W)`.
-  `T` is a function of `(V, w)`, so the difference is centred given `T`, and the variance is the one at the realised rotation. The law of the ratio is then a mixture and need not be exactly normal. No claim is made for this case.
+- *Reductions linear in their target* (under every guard), *and consistent ones under guard `("Q",)`*: the limits for `φ_1 O` are those for `φ_1` times `O`, and so are the solutions of the equations. The curve of `β` is the same for each `O`, and a random `T` changes nothing at first order.
+- *Consistent reductions that are not linear, under a guard with `"g"` and a declared mechanism.* `g_r2` tends to zero, so equation (10) tilts `Q̄` along its noise, which does not rotate with the basis. The page already says that this moves the limit of `Q̄*` by an amount that does not vanish. So the curves of two rotations differ:
+  by terms `(1{A = a} − g_a) f(V, W)` and `1{A = a}(Y − Q_0) h(V, W)`, with mean zero given `(V, W)`. The part of the curve that reads `(V, W)` only is the same at each rotation. `T` is a function of `(V, w)`, so the error stays centred, and the reported variance is the one at the realised rotation.
+  The studentised error is normal when that variance does not depend on the rotation, and a mixture over it otherwise. The [repeat review](plan-review-r2.md) measured it (finding 13): a turn of 45 degrees under trees with growing leaves moves the slopes by a median of 0.34 SE at 16,000 rows, and the standard errors by at most 5%. The interval stays shown, as today, and the docs name this case.
+- *Inconsistent reductions* (trees with a fixed leaf size): the page already says that the variance is then misstated and the point is not biased. That stays the status, and by the argument above `T` adds no bias.
 
-[cover.py](evidence/cover.py) tries it: `V`, `W` independent normals, basis `(1, V, W)`, a declared mechanism, an outcome regression that is wrong. The canonical and the user's basis give the same coverage within the noise of 40 draws a cell, at 1,000 and 4,000 rows:
+[cover.py](evidence/cover.py) tries it: `V`, `W` independent normals, basis `(1, V, W)`, a declared mechanism, an outcome regression that is wrong. The plain Wald interval, not the one with the library's own corrections. The canonical and the user's basis give the same coverage within the noise of 40 draws a cell, at 1,000 and 4,000 rows:
 
 | reductions | rows | user's basis | canonical |
 | --- | --- | --- | --- |
@@ -75,7 +78,7 @@ argument is made for it. Write `T = T_1 O` with `T_1` convergent and `O` in the 
 | linear | 4,000 | 1.00, 0.85, 0.93 | 1.00, 0.88, 0.93 |
 | cubic | 4,000 | 0.93, 0.98, 0.83 | 0.95, 0.95, 0.83 |
 
-Several cells of the *shipped* fit are below 0.95, while the TMLE projection covers at 0.95 to 1.00 and the arm mean of `DRTMLE` with linear or cubic reductions at 0.97 to 1.00 on the same draws. The repair neither causes nor cures this. It is evidence for X359, which takes it up.
+Several cells of the *shipped* fit are below 0.95, while the TMLE projection covers at 0.95 to 1.00 and the arm mean of `DRTMLE` with linear or cubic reductions at 0.97 to 1.00 on the same draws. Most of the failing cubic fits also fail `score_check`: their alternation did not solve. No effect of the repair on this is visible in 40 draws. X359 takes it up.
 
 **Influence curve, remainder, status.** As on the page: `β` has the curve `T·IC(β̃)`, which is the shipped formula with `Q_r = Q̃_r T⁻¹` and `g_r2 = g̃_r2 T⁻¹`. The remainder is linear in one error, as before. The interval is withheld with an estimated mechanism
 (`reduced_regression_plugin`) and kept with a declared one. No label rule changes.
@@ -131,7 +134,7 @@ Several cells of the *shipped* fit are below 0.95, while the TMLE projection cov
 
 ## 3. Code
 
-1. `effect_modification.py`: `canonical_basis(design, weights) -> (columns, T)`, pure `numpy`, steps 1 to 5. [canon.py](evidence/canon.py) is the prototype. `EffectModificationSet` gains two fields, `canonical` (rounded columns) and `transform` (`T`), filled once by `evaluate`, after the rank check.
+1. `effect_modification.py`: `canonical_basis(design, weights) -> (columns, T)`, pure `numpy`, steps 1 to 5. [canon.py](evidence/canon.py) is the prototype. `EffectModificationSet` gains two fields, `canonical` (rounded columns) and `transform` (`T`), `None` by default. The nuisance step of a `DRTMLE` with a guard fills them once, before the first `fit_reduced`; `evaluate` does not, so a `TMLE` or `CTMLE` projection holds `None`.
    `subset` slices `canonical` and keeps `transform`. A refit inside the loop reads the stored columns and never builds them again.
 2. `estimators/drtmle.py:1718`: `_fit_reduced_at` passes `canonical` as `basis`. `fit_reduced` does not change.
 3. `NuisanceEstimates.reduced` holds the canonical set bit for bit as the learners returned it. `ReducedSet` gains `transform: FloatArray | None` (`None` for arm means) and `in_terms()`, which returns the set in the user's columns (`Q̃_r T⁻¹`, `g̃_r2 T⁻¹`, `transform=None`). The docstring of `result.nuisance.reduced` says which one it is.
@@ -142,9 +145,11 @@ Several cells of the *shipped* fit are below 0.95, while the TMLE projection cov
    | --- | --- |
    | `ReductionFluctuation.reduced` | `in_terms()` |
    | `epsilon` of the outcome, mechanism and reduction records | `T` on the term axis |
-   | `score`, `score_initial`, `score_scale`, `absolute_score_weights` | recomputed from the user's submodel at the same `Q` and `g` by the functions that make them today |
+   | `score`, `score_initial` | `S = T⁻ᵀ S̃` on the term axis, since a score is linear in the columns. The state behind `score_initial` is gone at the exit |
+   | `score_scale`, `absolute_score_weights` | recomputed from the user's submodel at the exit state by the functions that make them today, since they take absolute values |
+   | the returned `Submodel` | the user's, which the estimates and the support report read |
    | `thresholds` (both records) | recomputed from the user's columns with the rule of `stopping=` |
-   | `epsilon_std_error` | from the full covariance, `T Σ Tᵀ`; `None` where the solve kept no covariance |
+   | `epsilon_std_error` | root of the diagonal of `T Σ Tᵀ`. `NewtonDetail` (`fluctuation/iterative.py`) keeps only the diagonal today and gains the covariance `Σ` |
    | `converged`, `exit_reason`, `trace`, `rule_trace`, `rule_ratio`, `hessian_condition`, `ill_conditioned` | as the canonical solve judged them, and the docstrings say so |
 
    The mechanism record is laid out by term at two arms and by arm above two (`validation/drtmle.py`, `_term_rows`); the helper reads the layout from the same function as `correction_check`.
@@ -153,13 +158,14 @@ Several cells of the *shipped* fit are below 0.95, while the TMLE projection cov
 
 ## 4. Tests (`tests/unit/test_drtmle_canonical_basis.py`)
 
-- *Basis.* On the designs of `ties.py`: orthonormal; the constant first; free of units, origins and row order; free of any recoding without a tie; a constant basis gives 1 exactly; one term that is not the constant; zero weights, with other values in those rows. Mutations: no sign rule; no tie rule; the first-rows tie rule; `M` replaced by the Gram matrix; division by `√w`.
-- *Coding.* The basis recoded by shift, scale and a full mix, the primary predictions held by a learner that does not see the modifier: equal estimate, standard error and exit reason at 1e-9 of a standard error, for linear and tree reductions, on every route of 2a.2 with the ones not run there. Mutations: raw columns in `fit_reduced`; raw columns in the loop; no rounding;
+- *Basis.* On the designs of `ties.py`: orthonormal; the constant first; free of units, origins and row order, a negative unit up to the sign of a column; free of any recoding without a tie; a constant basis gives 1 exactly; one term that is not the constant; zero weights, with other values in those rows. Mutations: no sign rule; no tie rule; the first-rows tie rule; `M` replaced by the Gram matrix; division by `√w`.
+- *Coding.* The basis recoded by shift, scale and a full mix, the primary predictions held by a learner that does not see the modifier: equal estimate, standard error and exit reason at 1e-9 of a standard error, for linear and tree reductions, a negative unit included, on every route of 2a.2 with the ones not run there. Mutations: raw columns in `fit_reduced`; raw columns in the loop; no rounding;
   the reductions stored in the user's columns (linear reductions, guard `("Q",)`, where it fails; trees do not show it).
 - *Row order.* A balanced factor of 3 under trees, permuted rows: equal at 1e-9. Two balanced binaries would pass for the wrong reason, since the rows only permute their axes.
 - *Mapping.* With three terms and correlated modifiers, so that `T` is not symmetric: `β` and its curve equal those of a fit that is handed `φ̃` as the user's basis, mapped by `T` in the test. `in_terms()` equals `Q̃_r T⁻¹`, and equations (8) to (10) recomputed from the record in the user's columns are solved. Mutations: `T` for `T⁻¹`, `Tᵀ` for `T`.
 - *Record.* Each field of the table in section 3.4 against a recomputation, at two and three arms, with and without `stopping=`; the support report, `score_check` and `correction_check` read it. Mutation: each field left canonical.
-- *Nothing else moves.* `guard=()`, an arm-mean fit and a stratified fit, byte for byte.
+- *Random `T`.* Two normal modifiers, a declared mechanism, guard `("g",)`, linear reductions: the canonical basis turned by 45 degrees gives the same `β` and curve at 1e-9 SE. Mutation: `T` applied to the point and not to the curve.
+- *Nothing else moves.* `guard=()`, an arm-mean fit and a stratified fit, byte for byte. A `TMLE` projection holds no canonical columns. The two tests that read the stored set by term (`test_drtmle_projection.py:439`, `:656`) read `in_terms()`.
 - `test_reduced_projection.py` and `test_drtmle_projection.py` are read one by one. Exact-law tests on `fit_reduced` keep their form, since its interface does not change. If the `drtmle_known | projection` entry of `tests/unit/_estimand_floor_snapshot.json` moves, the PR body lists the edit.
 
 ## 5. Studies
@@ -169,9 +175,9 @@ No new study and no rerun is caused by this row. Two registered studies fit the 
 | study | evidence | where it is recorded |
 | --- | --- | --- |
 | `projection-methods` | its cubic reductions are linear in the target, so their fixed point does not depend on the basis. 16 fits move by at most 7e-8 SE. The committed probe has 200 draws a cell, with the ladder cells above 4,000 rows at 20 draws. If a fit moves by more than 0.01 SE, the DR cells rerun | `tests/canonical/recorded-before.md` |
-| `few_cluster_point_estimands`, fit `drtmle_known`, option `projection_difference` | linear reductions and 8 clusters: [few.py](evidence/few.py), 56 fits, the median move is below 1e-6 SE, 5 fits move by more than 0.01 SE and the largest by 0.25 SE. Those are fits in the reach of X359, and neither basis is the right one | its row in `tests/canonical/reruns-pending.md` (fix 6), which already reruns these cells. The row gains this change, so the rerun runs on the new code |
+| `few_cluster_point_estimands`, fit `drtmle_known`, option `projection_difference` | linear reductions and 8 clusters: [few.py](evidence/few.py), 56 fits, the median move is below 1e-6 SE, 5 fits move by more than 0.01 SE and the largest by 0.25 SE. Those are fits in the reach of X359, and neither basis is the right one | its row in `tests/canonical/reruns-pending.md` (fix 6), which already reruns these cells. The row gains this change, so the rerun runs on the new code. If that rerun merges first and the row is gone, the study gets a row in `recorded-before.md` instead, with this probe extended to 200 draws and read against the registered floor |
 
-The reading of the second study is declared now: its registered floor stands until that rerun, and the rerun's own gates decide it. A move of a quarter of a standard error in 1 of 11 fits is no strong reason to think its passing result false.
+The reading of the second study is declared now: its registered floor stands until that rerun, and the rerun's own gates decide it. Moves above 0.01 SE in 5 of 56 fits, the largest 0.25 SE, are no strong reason to think its passing result false.
 
 What they cannot see: every cell of both has a basis of two terms, where the canonical basis has no axes to choose. Steps 3 and 4 rest on the exact argument of section 2 and the tests. The `recorded-before.md` row says so. No study covers tree or super learner reductions, before or after this row, and no label claims it.
 
@@ -181,7 +187,7 @@ No result class, option, family, estimand or support-key value is added. `correc
 
 ## 7. Docs
 
-`docs/technical-reference/conditional-effects.md` ("The DR-TMLE projection": the canonical basis, the random `T`, and the three limits of section 1; no sentence that suggests that the repair makes tree reductions precise), `docs/user-guide/conditional-effects.md` (`method="drtmle"`: one sentence on what still depends on the coding),
+`docs/technical-reference/conditional-effects.md` ("The DR-TMLE projection": the canonical basis, the random `T`, the reductions for which the interval's variance depends on `T`, and the three limits of section 1; no sentence that suggests that the repair makes tree reductions precise), `docs/user-guide/conditional-effects.md` (`method="drtmle"`: one sentence on what still depends on the coding),
 `nuisance-learners.md` (the kept key `term`), the method-evidence pages of both studies, `dr-tmle/targeting.md` (the loop's basis and its bars), `point-treatment-tmle.md` where X351 says that `DRTMLE` keeps raw steps, the docstrings of `fit_reduced` and `solve_with_reduction`, and what `tests.docs_impact` lists.
 The PR body names the fits whose numbers change: every guarded projection.
 
