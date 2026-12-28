@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: waiting for a last reading of two lines of plan rev 8
-hold: no code until a fresh session has read the correction for a bound before a tilt (finding 1 of the [fifth review](plan-review-5.md)) in [plan.md](plan.md) rev 8
-owner: thread "Plan refusal of unseen policy levels [X355]"
-next: that reading, then the implementation (plan, section 8)
+status: plan final, ready to implement
+owner: none
+next: implementation (plan, section 8)
 ---
 
 ## Log
@@ -25,3 +24,4 @@ next: that reading, then the implementation (plan, section 8)
 - 2026-12-28: The [repeat](independent-plan-review-repeat.md) of the challenge closed the finding on working models. Its [check](independent-plan-review-repeat-check.md) confirmed 1 blocker: the part of the rule for tilts failed with three or more levels, and also, which the repeat had not seen, where every unit that takes a level is censored (coverage .48 with the interval shown). It also confirmed that the few-cluster count had left out contrasts the study composes itself.
 - 2026-12-28: Plan rev 7 takes the check's formula and edits unchanged. All 8,000 registered draws at 16 clusters were run for two designs, and no verdict on coverage turns.
 - 2026-12-28: The [fifth plan review](plan-review-5.md), a short repeat on the tilt formula, found it right without a binding bound, and 1 blocker of narrow reach: after a weight that a bound cuts, the rule said that no shift was possible where the estimate moves by up to 5.7 standard errors. Plan rev 8 takes its correction unchanged.
+- 2026-12-28: The [sixth plan review](plan-review-6.md), by a session that wrote neither the plan nor the correction, read only that correction: no blocker or major, and the hold can be lifted. Plan rev 9 states the limit it found (a bound that cuts together with an earlier regression without the needed interactions). The hold is cleared and the plan is final.
