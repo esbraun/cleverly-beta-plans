@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 5 is final. No library code before X332 is on main.
+- State: plan rev 5 is final and X332 is on cleverly-tmle main (`58e878ae`), with the formula of section 2. The code can start.
 - Branches: plans only. None in cleverly-tmle.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none. The label (plan section 2b) is the coordinator's choice, and the owner can change it until the code merges.
-- Next step: the implementation, in a fresh session, once X332 is on main. Check first that X332 landed with the formula of section 2 (2a.4).
+- Next step: the implementation, in a fresh session.
 
 ## Log
 
