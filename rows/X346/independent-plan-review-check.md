@@ -180,3 +180,25 @@ Not checked: trials with external data beyond their sweep kinds, PyTorch and boo
 **No, under `guide/early-challenge.md`.** No blocker is confirmed. No fix changes the theory or a study, and none changes an estimate, standard error, interval, p-value, label or refusal of a fit whose inputs were not edited. B4 and B5 are closed by tests that fail without the fix, and B2 by corrected text and a logged decision. The amended plan still gets its ordinary reading before code, and the finished change its independent review.
 
 One condition: if rev 4 changes the row's scope beyond this list, or drops the stop rule instead of restating it, the repeat is due and reads only that change.
+
+## Remediation, plan rev 4
+
+Run again on `evidence-review/fix.patch` by the row: 253 kinds equal main bit for bit with no writable array in their data; `findings.py` shows no move; `stop_rule.py` gives 0.30% to 0.38% at n = 600.
+
+| finding | decision | section changed |
+| --- | --- | --- |
+| B1 | adopted: the promise is narrowed | 1, 7 |
+| B2 | adopted; the reworded rule waits for the owner's decision | 2a.4, 3 (part B, steps 1 and 2), 4 (test 9), 9 |
+| B3 | adopted | 3 (part B, step 1), 4 (test 4) |
+| B4 | adopted | 2a.2, 3 (part B, step 1), 4 (test 3) |
+| B5 | adopted, the preferred change: copy | 2a.3, 3 (part B, step 1), 4 (tests 1 and 4), 7 |
+| B6 | adopted | 3 (part A, step 6), 4 (test 5) |
+| B7 | adopted | 3 (part A, step 5), 4 (test 5) |
+| M1 | adopted | 3 (part A, step 4), 4 (test 5) |
+| M2 | adopted | 1, 3 (part B, step 1), 4 (test 4) |
+| M3 | adopted: the sentence is corrected | 3 (part B), 4 (test 4) |
+| M4 | adopted: the strict script replaces three, and the scripts that read missing files read their neighbours | 2a.1, 4 (test 1) |
+| extra 1 | adopted | 3 (part A, step 7), 4 (test 6) |
+| extra 2 | adopted | 3 (part B, step 1) |
+| extra 3 | adopted | 3 (part B) |
+| extra 4 | adopted: the table is corrected | 2a.2 |

@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Stop point working-model floors from covering unequal weights and site-level terms](scope.md)
-status: plan rev 2, in its repeat review
-owner: thread "Stop working-model intervals borrowing unmeasured floors [X339]"
-next: close the [plan](plan.md) review, then ask for the independent challenge.
+status: implementation in progress (plan rev 4); cleverly-tmle branch claude/project-thread-dc656r
+owner: thread "Correct few-cluster warnings on working models [X339]"
+next: implement [plan.md](plan.md), in the order of its section 8. No study run is needed. The finished change needs the independent review before it merges.
 ---
 
 ## Log
@@ -12,3 +12,7 @@ next: close the [plan](plan.md) review, then ask for the independent challenge.
 - 2026-12-27: claimed for the plan phase; X319 and X54's S-l3 PR are in cleverly-tmle main.
 - 2026-12-27: [plan](plan.md) rev 1: the floor holds only for two arms, equal projection weights, terms that vary within clusters, and coefficients that enough clusters decide. Unequal weights cover .916 to .95 without a label; site terms cover about .95 since X319. Three arms and a dose also read the two-arm floor ([pilots](evidence/results.md)).
 - 2026-12-27: [plan review](plan-review.md): 0 blockers, 5 majors, 9 smaller, all adopted in rev 2. A one-term model with three strata also read a four-term entry. Skewed covariates cover .81 to .92 without a label when few clusters decide them, so the share check takes `LTMLE`'s bound of .75.
+- 2026-12-27: [repeat review](plan-review-2.md) of rev 2: no blocker or major, 4 minors and 2 nits, all in rev 3. Waiting for the independent challenge.
+- 2026-12-28: the independent challenge found 2 majors and no blocker after its check. [Answers](independent-plan-review-answers.md): plan rev 4. The site-level check now reads both arms together and by singular values, since a site part that differs by arm, or is nearly collinear, passed it. These coefficients already read experimental, so the row moves the floor, status and reason, not the label. The challenge also found the missed recursive call for strata. The plan is final.
+- 2026-12-28: claimed for the implementation phase.
+- 2026-12-28: the [independent challenge](independent-plan-review.md) of rev 3 and its written [check](independent-plan-review-check.md) are in: 0 blockers, 2 majors, 9 minors. M3 was found by the challenge, and the check found E1, which rev 4 does not answer yet: the new status replaces the "few rows decide this coefficient" warning in the summary. It closes with three lines and a test in the implementation.

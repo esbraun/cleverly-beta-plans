@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Make a result own its data and its learners](scope.md)
-status: independent challenge of plan rev 3 checked, 0 blockers and 3 majors, all in part B; amend the plan
-owner: thread "Stop results reading changed learners [X346]"
-next: rev 4 by [the check](independent-plan-review-check.md). Part A may start once its text names the two-phase record, the score columns and the mapping form; part B waits for B2, B4 and B5
+status: part A built and reviewed at d88c3254, no blocker or major open, three small fixes left; part B waits for X341 and the owner's decision on its time limit
+owner: part A thread "Stop results reading edited data [X346]"; part B thread "Stop results reading changed learners [X346]"
+next: part A: close findings 1, 2 and 4 of [the check](independent-review-check.md), then open its pull request
 ---
 
 ## Log
@@ -17,3 +17,7 @@ next: rev 4 by [the check](independent-plan-review-check.md). Part A may start o
 - 2026-12-27: repeat review of rev 2: the blocker is closed; two majors in routes it had not reached (a user's own method class, a pandas Series regimen). Rev 3 closes them.
 - 2026-12-27: takes the statistical path: the fix leaves every rule as it is, but the label and the refits that a kept result reports after an edit change.
 - 2026-12-27: [independent challenge](independent-plan-review.md) of rev 3 and its [check](independent-plan-review-check.md): 0 blockers, 3 majors, 8 minors. The challenge of the plan found the majors: the 1% stop rule was met by the prototype and names no benchmark, `refit` keeps the caller's fold labels, and a frozen learner stays shared. No hold, no repeat.
+- 2026-12-28: rev 4 closes the challenge. The first prototype broke rev 3's 1% time limit (2.0% to 2.8%). The cheaper copy costs 0.3% to 0.4% at n = 600. The limit is reworded with a named benchmark after that result, so the owner decides whether part B goes on under it.
+- 2026-12-28: part A built on `claude/project-thread-1csfm8`. 850 estimates in 253 kinds equal main bit for bit. The read-through of rev 4 and the tests found four gaps in part A, closed in the code: `owndata` misses a nullable pandas column, which returns its own array; the mediation confounder and the arrays of `CaseControlRecord` were in no step; and a pickle round trip fails on a polars object column.
+- 2026-12-28: [implementation review](implementation-review.md) of part A: 0 blockers, 1 major (five older tests wrote into a container), 6 minors, all closed or, for `DRTMLE(evaluation=)`, in part B's plan.
+- 2026-12-28: [independent review](independent-review.md) of the finished part A and its [check](independent-review-check.md): 0 blockers, 0 majors, 4 minors, 1 not a defect. The review of the finished change found the minors; the Arrow slice is closed at `d88c3254`. Hold lifted, no repeat.

@@ -48,27 +48,30 @@ def end(kind,law,seed):
     if '@' in law: law,K=law.split('@'); K=int(K)
     law0=law+'@%d'%K
     warnings.simplefilter('ignore'); HC.clear()
-    r=np.random.default_rng(seed); n=600;k=K; b=law[0]=='b'; l=law.lstrip('b')
+    r=np.random.default_rng(seed); n=600;k=K; b=law[0]=='b' or law=='low'; l=law.lstrip('b')
     a=r.binomial(1,.5,n)*1.; a2=r.binomial(1,.5,n)*1.; x=r.normal(size=n); v=np.zeros(n); v[:k]=1
-    if l=='dose': v=r.uniform(0,.02,n); v[:k]=r.uniform(.9,1,k)
-    if l=='eff': pr=np.where(v==1,.1+.4*a2,.3+.2*a2); t=.2
-    else: pr=(.3-.2*v if l=='dose' else np.where(v==1,.1,.5)); t=0
-    y=r.binomial(1,pr)*(1. if b else r.uniform(0,2,n))
+    if l in('dose','low'): v=r.uniform(0,.02,n); v[:k]=r.uniform(.9,1,k)
+    u_=r.uniform(.5,1.5,n) if l=='effn' else r.uniform(0,2,n)
+    if l=='effw': u_=r.uniform(.5,1.5,n); pr=np.where(v==1,.1+.8*a2,.3+.2*a2); t=.6
+    if l in('eff','effn'): pr=np.where(v==1,.1+.4*a2,.3+.2*a2); t=.2
+    elif l!='effw': pr=(.3-.25*v if l=='low' else .3-.2*v if l=='dose' else np.where(v==1,.1,.5)); t=0
+    y=r.binomial(1,pr)*(1. if b else u_)
     f=pd.DataFrame(dict(V=v,X=x,A=a,A2=a2,Y=y))
     d=LongitudinalData.from_frame(f,outcome='Y',treatment=['A','A2'],baseline=['V','X'],time_varying=[[],[]])
     kw=dict(outcome_learner=LogisticRegression(C=1e6) if b else LinearRegression(),treatment_learner=LogisticRegression(),n_folds=1,random_state=0,simultaneous=False)
     if not b: kw['q_bounds']=(0,2)
     nm=f'{kind}-{law0}'
     try:
-        if kind=='ips':
+        if kind in('ips','ipq'):
             from cleverly.longitudinal import IPSI; from cleverly.interventions import Incremental
             inter=law0.startswith('x') 
             def des(label,h,data):
-                V=np.asarray(data['V'],float); s=1. if 'hi' in str(label) else 0.; return np.column_stack([np.ones_like(V),np.full_like(V,s),V,s*V])
+                V=np.asarray(data['V'],float); s=1. if 'hi' in str(label) else 0.; return np.column_stack([np.ones_like(V),np.full_like(V,s),V]+([s*V] if kind=='ips' else []))
             kw['pseudo_learner']=LinearRegression()
-            res=IPSI({'lo':Incremental(.5),'hi':Incremental(2.)},msm=MSM(design=des,terms=('1','d','v','dv'),design_kind='known',link='identity'),**kw).fit(d)
+            res=IPSI({'lo':Incremental(.5),'hi':Incremental(2.)},msm=MSM(design=des,terms=('1','d','v','dv') if kind=='ips' else ('1','d','v'),design_kind='known',link='identity'),**kw).fit(d)
             sim.SDRMODE=True; sim.SC=1. if b else 2.
-            return [dict(law=nm,coef=i,seed=seed,**z) for i,z in enumerate(summ(res,np.eye(4)[[2,3]],[{'plain':-.4,'dose':-.2}[l],0.]))]
+            hi=v>.5; mx=hi&(a!=a2); q0=np.quantile(v[hi],.25); G0=dict(const=np.ptp(y[hi])==0,top=bool(np.ptp(y[hi&(v>=q0)])==0 or (mx.any() and np.ptp(y[mx])==0)))
+            return [dict(law=nm,coef=i,seed=seed,**G0,**z) for i,z in enumerate(summ(res,np.eye(4)[[2,3]] if kind=='ips' else np.eye(3)[[2]],[{'plain':-.4,'dose':-.2,'low':-.25}[l],0.]))]
         if kind=='sdr':
             def des(label,h,data):
                 V=np.asarray(data['V'],float); return np.column_stack([np.ones_like(V),np.full_like(V,1. if 'always' in str(label) else 0.),V])
@@ -76,7 +79,8 @@ def end(kind,law,seed):
             else: kw['pseudo_learner']=LinearRegression()
             res=SDR({'never':0,'always':1},msm=MSM(design=des,terms=('1','d','v'),design_kind='known',link='identity'),**kw).fit(d)
             sim.SDRMODE=True; sim.SC=1. if b else 2.
-            return [dict(law=nm,coef=0,seed=seed,**summ(res,np.eye(3)[[2]],[{'plain':-.4,'dose':-.2}[l]])[0])]
+            z=(v>.5)&(a==a2); q0=np.quantile(v[z],.25); G0=dict(const=np.ptp(y[z])==0,top=np.ptp(y[z&(v>=q0)])==0)
+            return [dict(law=nm,coef=0,seed=seed,**G0,**summ(res,np.eye(3)[[2]],[{'plain':-.4,'dose':-.2,'low':-.25}[l]])[0])]
         kw['pseudo_learner']=LinearRegression()
         res=BlipProjection(nodes=[2],features={2:['V','X']},**kw).fit(d)
         key=[q for q in res.estimates if 'V' in q][0]; e=res.estimates[key]; cb=e.deciding[0].coefficients
