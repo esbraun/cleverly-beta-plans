@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: independent review of the first part checked at cleverly-tmle `f7f3e0af` (PR 1344, merge base `e5b8b2c1`): 1 major to fix before the merge; branch `claude/project-thread-mb414w`
+status: waiting for the repeat of the independent review at cleverly-tmle `99c12bd271e9` (PR 1344, merge base `e5b8b2c1`); every finding of the first is fixed; branch `claude/project-thread-mb414w`
 owner: thread "Build rare-feature fix for working models"
-hold: no merge until the fix of finding 2 is pushed and read ([check](independent-review-check.md))
-next: fix finding 2 of [the check](independent-review-check.md) (a tried patch is beside it), then a repeat that reads only that fix, beside the repeat of the implementation review, then merge; R1 and R4 wait for the owner's choice
+hold: no merge until the pushed fix of finding 2 is read ([check](independent-review-check.md))
+next: a repeat that reads only the fix of finding 2, commit `7a19cda9..99c12bd2`, clears the hold; then merge PR 1344 after cleverly-tmle 1340. The repeat of the implementation review is done. R1 and R4 wait for the owner's choice
 ---
 
 ## Log
@@ -24,3 +24,4 @@ next: fix finding 2 of [the check](independent-review-check.md) (a tried patch i
 - 2026-12-28: R2, R3, R5 and R6 built and pushed at `e10062d36b03`. The implementation review and the independent review are due; the second should read the bootstrap accounting (R5).
 - 2026-12-28: [implementation review](implementation-review.md) at `e10062d36b03`: 1 blocker, 3 majors, 3 minors, all fixed at `f7f3e0afcec0`. The blocker: rank failures of a conditional contrast inside a stratum were not counted for R5, so a stratified fit showed an interval the rule withholds. A repeat review of the fixes is due.
 - 2026-12-28: [independent review](independent-review.md) of the first part and its [check](independent-review-check.md) at `f7f3e0af`: 1 blocker, closed there, 1 major, 3 minors. The blocker is the one the implementation review found as well. The major was found by the independent review of the finished change and is open: under fold targeting the failure of a fold's own report counts as a lost working model, and withholds an interval that the plan's R5 does not cover. The hold stays for the repeat on that fix.
+- 2026-12-28: the open major and two minors of [the check](independent-review-check.md) are fixed at `99c12bd271e9` with its tried patch. The repeat that reads finding 2 and clears the hold is due.
