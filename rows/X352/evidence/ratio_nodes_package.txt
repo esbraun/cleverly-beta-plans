@@ -1,0 +1,4 @@
+2,1361,1,any rows 8000 g [0.2 0.5] policies [0.4 0.4] [0.9 0.2] risks [0.0009 0.0007 0.0012 0.2371] 4000 {'experimental': 4000}
+   today 0.6573 (below 0.3407 above 0.0020) | none 0.7345 (below 0.2645 above 0.0010) | plan 0.8255 (below 0.1735 above 0.0010) | credit 0.9990 (below 0.0000 above 0.0010) | chosen 0.9990 (below 0.0000 above 0.0010) | length over today, mean 4.04
+2,639,1,any rows 3000 g [0.3 0.5] policies [0.7 0.3] [0.3 0.6] risks [0.0242 0.0012 0.0046 0.3569] 4000 {'experimental': 4000}
+   today 0.8938 (below 0.0035 above 0.1027) | none 0.9088 (below 0.0015 above 0.0897) | plan 0.9090 (below 0.0015 above 0.0895) | credit 0.9955 (below 0.0013 above 0.0032) | chosen 0.9978 (below 0.0013 above 0.0010) | length over today, mean 1.54
