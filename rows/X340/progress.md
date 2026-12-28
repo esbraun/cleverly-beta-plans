@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: the rule is final at rev 15 of [plan.md](plan.md), reviewed and piloted ([pilot](evidence/pilot/README.md)). The study is declared at cleverly-tmle `1af7b0df`: `canonical_cumulative_bound_omission.py`, `cumulative_bound_omission_properties.py` and `tests/canonical/cumulative_bound_omission/regenerate.py`, which holds the reading of a red cell.
-- Branches: `claude/project-thread-qairtg` in cleverly-tmle, with main `f8088a90` merged.
-- Open PRs: cleverly-tmle [1329](https://github.com/esbraun/cleverly-tmle/pull/1329). Not to be merged before the study is registered. It needs the `full-ci` label before the final merge.
-- Running jobs: the declared run in three shards ([brief](brief-run.md)), once handed over. No commit that changes library or study code goes on the run's branches meanwhile.
+- State: the study is run ([result](evidence/run/README.md)), registered and reviewed. cleverly-tmle `dd90e3d4` holds everything.
+- Branches: `claude/project-thread-qairtg` in cleverly-tmle.
+- Open PRs: cleverly-tmle [1329](https://github.com/esbraun/cleverly-tmle/pull/1329), with the `full-ci` label.
+- Running jobs: CI on `dd90e3d4`.
 - Open decisions: none.
-- Next step: merge the shards (end of the brief), read the gates, then register: `registry.py`, `descriptions.py`, `document.py`, the evidence page with its place in the index, the per-family entries of `test_method_evidence.py`, a test that binds the committed truths, the two audits and `clause-bindings.csv`.
+- Next step: merge PR 1329 when every job is green, tell X338, close the row, delete worktrees and scratch.
 
 ## Log
 
@@ -31,3 +31,4 @@ One dated entry per step, newest last.
 - 2026-12-28: the reach coded and reviewed; [replays with the final code](evidence/final/README.md); the independent review answered at `f1fe16cf`.
 - 2026-12-28: the patch of the repeat applied unchanged at `a3c27f4b`, with one older test (`test_ltmle_multivalue.py`) back at main's version, because the reach shows that interval again.
 - 2026-12-28: pilot read, main merged, study declared. The review of the declaration: no blocker, 1 major (the red-cell reading differed from the plan on two gates), 6 minors, all fixed at `1af7b0df`. The whole path (shards, merge, gates, accounting, publication) was rehearsed on six draws a cell of a separate stream.
+- 2026-12-28: run merged and registered; main with X355 merged; review of the registration and its repeat done.

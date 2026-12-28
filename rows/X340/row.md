@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: the pilot passes every gate; the study is declared and reviewed at cleverly-tmle `1af7b0df` (PR 1329); the declared run is next
+status: the [run](evidence/run/README.md) passes all 84 gates and is registered; the reviews are clean; cleverly-tmle PR 1329 waits for CI at `dd90e3d4`
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: the declared run ([brief](brief-run.md)), then the merge of its shards and the registration. PR 1329 merges after that
+next: merge PR 1329 once every CI job is green, then close the row
 ---
 
 ## Log
@@ -38,3 +38,4 @@ next: the declared run ([brief](brief-run.md)), then the merge of its shards and
 - 2026-12-28: the patch is on the branch at `a3c27f4b`, the brief pins it, and the 1% list is confirmed ([list](evidence/final/README.md)).
 - 2026-12-28: `a3c27f4b` compared with the patch: identical. The hold is deleted.
 - 2026-12-28: the [pilot](evidence/pilot/README.md) passes every gate. The run is declared at `1af7b0df`, and its review found no blocker.
+- 2026-12-28: the [run](evidence/run/README.md) passes every gate, and the study is registered. Main is merged with X355. The review of the registration: 1 major (a jackknife fit with restricted means could stop), fixed at `dd90e3d4`, and its repeat is clean.
