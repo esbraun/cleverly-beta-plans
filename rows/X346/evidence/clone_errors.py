@@ -1,4 +1,4 @@
-s=open("b1.py").read(); exec(s[:s.index("@dataclass(frozen=True)\nclass MyFun")])
+s=__import__("pathlib").Path(__file__).with_name("user_methods.py").read_text(); exec(s[:s.index("@dataclass(frozen=True)\nclass MyFun")])
 class V(Ridge):
     def __init__(self,alpha=1.):
         if type(alpha) is str: raise ValueError("alpha must be a number")
