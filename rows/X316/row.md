@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: G14 amendment reviewed and cleared for implementation with corrections, on `codex/x316-g14`
+status: G14 change [reviewed](independent-review.md) at library `codex/x316-g14` @ 7a7542d6ce9e, no fault in it, but the branch must not be merged as it is
 owner: Codex X316
-next: correct findings 1 to 6 of the review, implement exactly that change, then ask for the review of the finished change with the commit
-hold: no merge, launch, registration, G51 or other adaptive work. Only the G14 change of [the amendment](g14-amendment.md), corrected by [its review](g14-review.md), may be implemented; the finished change then needs its independent review
+next: [X354](../X354/scope.md) merges the G14 change alone and closes minor findings 2 to 4; here, bring `progress.md` up to date (finding 5)
+hold: no merge of `codex/x316-g14`, whose 63 earlier commits have no review from outside the row ([review](independent-review.md), finding 1), and no launch, registration, G51 or other adaptive work ([decision](g14-decision.md))
 ---
 
 ## Log
@@ -29,4 +29,8 @@ hold: no merge, launch, registration, G51 or other adaptive work. Only the G14 c
 - 2026-12-24: The first and second G14 base checkpoints dbd99ec2d5c0 and ecb861b1e381 preserve all 1600 IDs. Head headers at a5390430f096 on codex/x316-width-census-ckpt. No registration.
 - 2026-12-24: Verified G14 report dd68127d496a. Both passes failed only deployed retention, 0 of 1600 against 1592 required. Reviews b57d5570aa37 and 64ef00eb0950 support the stop. Decision record dad0f4812ce0. VMs and disks removed. Library `codex/x316-risks` @ 42b6aabcc3b.
 - 2026-12-27: **Eric's decisions** (two decision cards), recorded in [g14-decision.md](g14-decision.md#erics-answers-2026-12-27). G14: allow the exception, only for arm 2 against arm 0, either direction, at visit 3. G51: allow a new label at visits 1 to 4 as measured only. Estimated-mechanism levels stay held, and no run starts from this. The hold stays until the review of the G14 change.
+- 2026-12-27: [G14 scope amendment](g14-amendment.md) ready for independent review. Rechecked the 1,600 recorded fits against the study. Frozen deployment keeps zero and the proposal keeps 1,592. Baseline and hold unchanged.
 - 2026-12-27: [Fresh independent review](g14-review.md) of the [G14 amendment](g14-amendment.md): 0 blockers, 2 majors, 4 minors. It clears exactly this change for implementation once findings 1 and 2 are corrected as the review writes them. The rest of the hold stays.
+- 2026-12-27: Corrected all six review findings and implemented the G14 exception at library 7a7542d6ce9e. Only the full width derivation joins the census. Partial counts stay local to their input. The finished change awaits independent review under the existing hold.
+- 2026-12-28: [Independent review of the finished G14 change](independent-review.md) at library 7a7542d6ce9e: 1 blocker, 0 majors, 4 minors. The change does exactly what was allowed and regains 1,592 of 1,600 labels. The blocker is the branch, which carries 63 earlier commits. The hold stays.
+- 2026-12-28: the approved G14 change moved to its own row, X354, so that it can merge while this row's hold stays.

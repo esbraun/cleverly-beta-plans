@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [Withhold the hazard-survival interval of a regimen whose followers have no event](scope.md)
-status: waiting for independent review (repeat of B2, B3 and B4 on plan rev 5)
-hold: no library code and no launch until the amendments for B2, B3 and B4 have their repeat review, see [the check](independent-plan-review-check.md)
-owner: thread "Plan survival fix for event-free followers [X347]", branch `claude/project-thread-o1lq7o`
-next: the repeat reads only those three amendments; [plan.md](plan.md)
+status: free; plan rev 6 final; waits for the code of X337 in cleverly-tmle main
+owner: none
+next: implement by [plan.md](plan.md), section 8, once X337 is on main. The policy-level refusal of rev 6 (scope item 7) gets a short repeat review beside the code, and the merge waits for it
 ---
 
 ## Log
@@ -17,3 +16,5 @@ next: the repeat reads only those three amendments; [plan.md](plan.md)
 - 2026-12-27: Third plan review: no blocker, 2 majors. Plan rev 4 answers them.
 - 2026-12-27: [independent challenge](independent-plan-review.md) of rev 4 and its [check](independent-plan-review-check.md): 1 blocker, 2 majors, 6 minors. The challenge of the plan found them: a withheld horizon can move an ordinary one under the isotonic projection (B2), the bootstrap band drops draws at the limit (B3), and followers with weight 0 count as support (B4). Go on with amendments; no new study.
 - 2026-12-27: Plan rev 5 answers the challenge. X350 opened for the total of causes at its limit.
+- 2026-12-28: [repeat](independent-plan-review-repeat.md) of B2, B3 and B4 on rev 5 and its [check](independent-plan-review-repeat-check.md): 0 blockers, 1 major, 3 minors, all found by the repeat. The major: a policy can give most of its mass to a level that only rows of weight 0 received. The hold rested on B2, whose repair is sound, so it is lifted. The refusal that the fix adds gets its own short repeat on rev 6. Code need not wait for it, the merge does.
+- 2026-12-28: Plan rev 6, final. No study run needed. Owner released for the implementation.
