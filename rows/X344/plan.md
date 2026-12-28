@@ -163,7 +163,7 @@ A control passes when both of its readings, survival and censoring, have a 95% W
 6. **Study cells.** The four Cox rows cite the new cells beside the committed ones (`StudyCells`). `check_scope_containment` (`:5256`) then reads the largest passing value of each kind of cell and takes the smaller of the two.
 7. **Docstrings** of `FitConfiguration.fitted_columns` (`:233`) and `CalibrationScope.columns_squared_per_row_max` name the five kinds. The methods page gets the declaration for a hazard class.
 
-[X346](../X346/row.md) will make a result own its learners. The recorded count does not depend on it, and neither row waits for the other.
+X346 ([closed](../../archive/closed/2026-12-28-X346.md)) made a result own its learners. The recorded count does not depend on it.
 
 ## 4. Tests
 
