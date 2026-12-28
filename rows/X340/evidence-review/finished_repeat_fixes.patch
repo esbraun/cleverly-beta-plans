@@ -1,0 +1,268 @@
+diff --git a/docs/technical-reference/method-evidence/few-cluster-longitudinal-designs.md b/docs/technical-reference/method-evidence/few-cluster-longitudinal-designs.md
+index 44de0751..ef464d2d 100644
+--- a/docs/technical-reference/method-evidence/few-cluster-longitudinal-designs.md
++++ b/docs/technical-reference/method-evidence/few-cluster-longitudinal-designs.md
+@@ -140,19 +140,21 @@ mechanisms declared, where almost nothing is withheld, because its standard erro
+ 
+ Three entries of `stochastic_mean` are 40 in the tables above and lower in `point-floors.csv`.
+ 
+-| design | fit | measured | shipped | newly withheld, equal sizes | coverage with a withheld interval as a miss |
+-| --- | --- | --- | --- | --- | --- |
+-| `k3_l3_censored_end` | in sample | 39 | 40 | 0.222 | 0.711 |
+-| `k3_l3_none_end` | in sample | 10 | 40 | 0.040 to 0.061 | 0.877 to 0.905 |
+-| `k3_l3_none_end` | cross-fitted | 14 | 40 | 0.081 to 0.098 | 0.852 to 0.880 |
++| design | fit | measured | shipped | newly withheld | coverage with a withheld interval as a miss | its upper end at $z = 3.29$ |
++| --- | --- | --- | --- | --- | --- | --- |
++| `k3_l3_censored_end` | in sample | 39 | 40 | 0.231 | 0.710 | 0.737 |
++| `k3_l3_none_end` | in sample | 10 | 40 | 0.063 | 0.879 | 0.898 |
++| `k3_l3_none_end` | cross-fitted | 14 | 40 | 0.104 | 0.851 | 0.871 |
+ 
+ The replay read 100 of the run's draws per configuration at 12, 20 and 39 clusters, and 1,000 where
+-the new rule withheld more than 5%. The last two columns are the readings of 1,000 draws at the
+-measured floor or above it, with the mechanisms estimated. On these designs the cumulative bound
+-clips part of the population that the stochastic plan reaches, and the study counts a withheld
+-interval as a miss. The coverage at 39 clusters of equal size is below 0.90, so no lower count
+-passes. The bound withholds these intervals, not the number of clusters: the same mean can lose its
+-interval above 40 clusters too.
++the new rule withheld more than 1%. The three entries were chosen from that replay, after the run.
++Each was then read at the run's first 3,000 draws, the first look at which a cell can fail
++([looks](#how-a-cell-passes)). The last three columns are those readings, at 39 clusters
++of equal size with the mechanisms estimated. All three cells fail: the upper end is below 0.90. A
++floor needs every later count to pass, so no lower count can be one. On these designs the cumulative
++bound clips part of the population that the stochastic plan reaches, and the study counts a withheld
++interval as a miss. The bound withholds these intervals, not the number of clusters: the same mean
++can lose its interval above 40 clusters too.
+ 
+ ### Floors set by a wide interval
+ 
+diff --git a/src/cleverly/_longitudinal_floors.py b/src/cleverly/_longitudinal_floors.py
+index a7a7b8bb..160e6d64 100644
+--- a/src/cleverly/_longitudinal_floors.py
++++ b/src/cleverly/_longitudinal_floors.py
+@@ -229,8 +229,9 @@ MODEL_FLOORS: Final[tuple[tuple[str, Design, tuple[int, int, int]], ...]] = (
+ #: Entries of :data:`FLOORS` raised after the run, as ``(family, design, kind, floor)``. The run
+ #: predates the bound ratio and the omission reach (X340), and it counts a withheld interval as a
+ #: miss. On these designs the cumulative bound clips a true part of the population of a random plan.
+-#: The rule then withholds the mean in 5% to 23% of the draws at 39 clusters, so no count under 40
+-#: passes. 1,000 draws of each affected count were fitted on the shipped code.
++#: The rule then withholds the mean in 6% to 23% of the draws at 39 clusters of equal size. That
++#: cell fails the study's coverage test at 3,000 of the run's draws fitted on the shipped code, the
++#: first look at which a cell can fail, so no count under 40 is a floor.
+ ENTRY_RAISES: Final[tuple[tuple[str, Design, str, int], ...]] = (
+     ("ltmle_in_sample", (3, 3, "none", "end"), "stochastic_mean", 40),
+     ("ltmle_in_sample", (3, 3, "censored", "end"), "stochastic_mean", 40),
+diff --git a/src/cleverly/inference/results.py b/src/cleverly/inference/results.py
+index bbada9f5..4b29fe14 100644
+--- a/src/cleverly/inference/results.py
++++ b/src/cleverly/inference/results.py
+@@ -1205,8 +1205,9 @@ def _derived_omission(
+     cluster : ndarray or None
+         The cluster codes of the fit.
+     centring : ndarray or None
+-        The mass shared by the input estimates.  A withheld input holds none, so the ratio of
+-        a function of one is then read without it.  Its status is withheld either way.
++        The mass shared by the input estimates.  An input that the cumulative bound withholds
++        holds it too.  One withheld for another reason can hold none, and the ratio of a function
++        of it is then read without the mass.  Its status is withheld either way.
+ 
+     Returns
+     -------
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index 33e548d2..7c63cad9 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -69,6 +69,7 @@ from abc import ABCMeta, abstractmethod
+ from collections.abc import Callable, Container, Iterable, Iterator, Mapping, Sequence
+ from contextlib import AbstractContextManager, contextmanager
+ from dataclasses import dataclass, field, fields, is_dataclass, replace
++from decimal import ROUND_FLOOR, Decimal
+ from itertools import pairwise
+ from types import MappingProxyType
+ from typing import (
+@@ -5913,7 +5914,8 @@ def _omission_text(estimate: ParameterEstimate) -> str:
+     """
+ 
+     def down(value: float) -> str:
+-        return f"{np.floor(100.0 * value + 1e-9) / 100.0:.2f}"
++        # Of the shortest decimal of the float: 100 * 0.57 is a little under 57.
++        return str(Decimal(repr(float(value))).quantize(Decimal("0.01"), ROUND_FLOOR))
+ 
+     assert estimate.bound_ratio is not None
+     text = f"bound_ratio {down(estimate.bound_ratio)}"
+diff --git a/tests/studies/cumulative_bound_omission.py b/tests/studies/cumulative_bound_omission.py
+index b20da4c2..ff857e0d 100644
+--- a/tests/studies/cumulative_bound_omission.py
++++ b/tests/studies/cumulative_bound_omission.py
+@@ -42,15 +42,17 @@ gate             role of the cell            statement
+ ``shown``        kept, edge                  the shown intervals cover at least .925 (lower
+                                              limit), or .90 on ``k4``, and at most .015 less than
+                                              the open fit on the same draws (paired limit)
+-``decision``     all but reported            no draw past both cuts of the rule is shown, and at a
+-                                             level under a fixed bound no other is withheld
+-``added``        ``k4``, price               the shown intervals whose ratio is below .95 cover
+-                                             at least .90 (lower limit)
++``decision``     all but reported            both numbers of every draw are finite and not
++                                             negative, no draw past both cuts of the rule is
++                                             shown, and under a fixed bound no other is withheld,
++                                             unless a contrast reads a level with a ratio below .95
++``added``        ``k4``, price               the shown intervals whose ratio is below .95 and whose
++                                             reach is below .65 cover at least .90 (lower limit)
+ ``selection``    edge, price                 between .15 and .85 of the draws are shown
+ ``price``        price                       the shown intervals cover at least .90 (lower limit)
+ ``derived``      derived                     where both levels have a ratio of .95 or more, the
+-                                             bounded contrast covers as in ``control``, and its
+-                                             own ratio withholds at least .99
++                                             bounded contrast covers as in ``control``, and at
++                                             least .99 are withheld and are past both cuts
+ ===============  ==========================  ==================================================
+ """
+ 
+@@ -537,6 +539,17 @@ def _old_withheld(frame: pd.DataFrame) -> pd.Series:
+     return frame["clipped"] > OLD_LINE
+ 
+ 
++def past_cuts(frame: pd.DataFrame) -> pd.Series:
++    """The draws whose ratio and reach both lie past their cuts, so that the rule withholds."""
++    return (frame["ratio"] < CUT) & (frame["reach"] >= REACH_CUT)
++
++
++def added_draws(frame: pd.DataFrame) -> pd.DataFrame:
++    """The shown draws that the ratio alone would withhold and a small reach keeps."""
++    low = (frame["ratio"] < CUT) & (frame["reach"] < REACH_CUT)
++    return frame.loc[(frame["withheld"] == 0) & low]
++
++
+ def cell_gates(cell: Cell, rows: pd.DataFrame) -> list[dict[str, Any]]:
+     """Every gate of ``cell``: the numbers it reads, its line and its verdict."""
+     frame = pairs(rows, cell.name)
+@@ -600,12 +613,16 @@ def cell_gates(cell: Cell, rows: pd.DataFrame) -> list[dict[str, Any]]:
+     shown = frame.loc[frame["withheld"] == 0]
+     withheld_share = float(frame["withheld"].mean())
+     if role != "reported":
+-        # A draw past both cuts is withheld.  A level under a fixed bound has no other reason to
+-        # be: a contrast also takes the status of a level, and "auto" has the second trigger.
+-        past = (frame["ratio"] < CUT) & (frame["reach"] >= REACH_CUT)
+-        wrong = past & (frame["withheld"] == 0)
+-        if cell.estimate != "contrast" and cell.bound != "auto":
+-            wrong |= ~past & (frame["withheld"] == 1)
++        # Every plan of the study has a reach, so a draw without one is a fault of the fit.
++        numbers = frame[["ratio", "reach"]]
++        wrong = ~(np.isfinite(numbers) & (numbers >= 0.0)).all(axis=1)
++        # A draw past both cuts is withheld.  Under a fixed bound nothing else withholds one,
++        # except that a contrast takes the status of a level, whose own ratio is then low.
++        past = past_cuts(frame)
++        wrong |= past & (frame["withheld"] == 0)
++        if cell.bound != "auto":
++            own = cell.estimate != "contrast" or frame["level_ratio"] >= CUT
++            wrong |= ~past & (frame["withheld"] == 1) & own
+         gate("decision", not wrong.any(), "unexplained = 0", draws, unexplained=float(wrong.sum()))
+     if role in ("clipped", "kept", "edge"):
+         reference = _coverage("open", frame["covered_open"])
+@@ -643,7 +660,7 @@ def cell_gates(cell: Cell, rows: pd.DataFrame) -> list[dict[str, Any]]:
+     if role in ("kept", "edge"):
+         covers_alike("shown", shown)
+     if cell.name == "k4" or role == "price":
+-        covers_the_price("added", shown.loc[shown["ratio"] < CUT])
++        covers_the_price("added", added_draws(frame))
+     if role == "price":
+         covers_the_price("price", shown)
+     if role in ("edge", "price"):
+@@ -656,9 +673,9 @@ def cell_gates(cell: Cell, rows: pd.DataFrame) -> list[dict[str, Any]]:
+         floor = WITHHELD_FLOOR["clipped"]
+         values = {
+             "withheld": float(both["withheld"].mean()) if len(both) else 0.0,
+-            "below_cut": float((both["ratio"] < CUT).mean()) if len(both) else 0.0,
++            "past_cuts": float(past_cuts(both).mean()) if len(both) else 0.0,
+         }
+-        line = f"withheld >= {floor}, below_cut >= {floor}"
++        line = f"withheld >= {floor}, past_cuts >= {floor}"
+         gate("derived", min(values.values()) >= floor, line, len(both), **values)
+     return out
+ 
+@@ -680,7 +697,7 @@ def reading_table(rows: pd.DataFrame) -> pd.DataFrame:
+             "all": frame,
+             "shown": frame.loc[frame["withheld"] == 0],
+             "withheld": frame.loc[frame["withheld"] == 1],
+-            "added": frame.loc[(frame["withheld"] == 0) & (frame["ratio"] < CUT)],
++            "added": added_draws(frame),
+             "raw 0": zero,
+         }
+         for part, chosen in parts.items():
+diff --git a/tests/studies/cumulative_bound_omission_pilot.py b/tests/studies/cumulative_bound_omission_pilot.py
+index 4389fc75..ea8c511f 100644
+--- a/tests/studies/cumulative_bound_omission_pilot.py
++++ b/tests/studies/cumulative_bound_omission_pilot.py
+@@ -177,7 +177,7 @@ def decisions(rows: pd.DataFrame, failures: pd.DataFrame | None = None) -> pd.Da
+             reasons.append("design review")
+         least = study.PRICE_FLOOR if priced or role == "price" else SHOWN_FLOOR
+         apart = priced or role == "price"
+-        added = shown.loc[shown["ratio"] < study.CUT, "covered"] if apart else shown["covered"]
++        added = study.added_draws(frame)["covered"] if apart else shown["covered"]
+         if apart and added.empty and "design review" not in reasons:
+             # The cell exists to measure these draws.
+             reasons.append("design review")
+diff --git a/tests/unit/test_cumulative_bound_omission_design.py b/tests/unit/test_cumulative_bound_omission_design.py
+index 807065d7..84447d98 100644
+--- a/tests/unit/test_cumulative_bound_omission_design.py
++++ b/tests/unit/test_cumulative_bound_omission_design.py
+@@ -188,6 +188,13 @@ def test_every_gate_passes_on_a_cell_that_behaves(cell: str) -> None:
+         ("s1", {"reach": 0.01}, "decision"),
+         ("k4", {"reach": 1.0}, "decision"),
+         ("b1", {"reach": 0.01}, "decision"),
++        ("d1", {"reach": 0.01}, "decision"),
++        ("d1", {"reach": 0.01}, "derived"),
++        ("d1", {"reach": math.inf}, "decision"),
++        ("k4", {"reach": math.nan}, "decision"),
++        ("k4", {"reach": -1.0}, "decision"),
++        ("k4", {"ratio": math.nan}, "decision"),
++        ("k4", {"reach": math.nan}, "added"),
+     ],
+ )
+ def test_each_gate_turns_red_for_the_reason_it_names(
+@@ -198,7 +205,7 @@ def test_each_gate_turns_red_for_the_reason_it_names(
+ 
+ def test_the_added_gate_reads_only_the_draws_that_the_ratio_would_withhold() -> None:
+     """Added draws that miss often are hidden among all shown draws, and their own gate sees them."""
+-    rows = _rows("k4", covered=0.95, open=0.95)
++    rows = _rows("k4", covered=0.95, open=0.95, reach=0.3)
+     late = rows["replicate"] >= 3_600
+     rows.loc[late, "ratio"] = 0.9
+     table = study.gate_table(rows).set_index("gate")
+@@ -245,11 +252,24 @@ def test_the_pilot_never_declares_a_cell_whose_gate_reads_a_wrong_share() -> Non
+         ("b1", {}, "declare"),
+         ("b1", {"covered": 0.89}, "reopen the plan"),
+         ("b1", {"withheld": 0.99}, "design review"),
++        # Every other gate passes, so the decision gate alone sends these back.
++        ("s1", {"reach": 0.01}, "design review"),
++        ("d1", {"reach": 0.01}, "design review"),
++        ("k4", {"reach": math.nan}, "design review"),
++        ("k4", {"reach": -1.0}, "design review"),
+     ):
+         rows = _rows(cell, **{**GOOD[cell], **change})
+         assert pilot.decisions(rows)["decision"].tolist() == [want], (cell, change)
+ 
+ 
++def test_a_contrast_takes_the_status_of_a_level_with_a_low_ratio() -> None:
++    """``c4`` can be withheld by a level alone, and ``decision`` allows that only there."""
++    rows = _rows("c4", covered=0.8, withheld=1.0, ratio=0.97)
++    assert study.gate_table(rows).set_index("gate").loc["decision", "verdict"] == "red"
++    rows["level_ratio"] = 0.9
++    assert study.gate_table(rows).set_index("gate").loc["decision", "verdict"] == "pass"
++
++
+ def _covers(draws: int, coverage: float, floor: float = study.COVERAGE_FLOOR) -> float:
+     """The probability that the lower limit of a coverage reaches the floor."""
+     low, high = 0, draws
+diff --git a/tests/unit/test_cumulative_bound_omission_reach.py b/tests/unit/test_cumulative_bound_omission_reach.py
+index 88682cf2..22f82d31 100644
+--- a/tests/unit/test_cumulative_bound_omission_reach.py
++++ b/tests/unit/test_cumulative_bound_omission_reach.py
+@@ -1024,6 +1024,8 @@ def test_a_withheld_estimate_of_a_weighted_clustered_fit_keeps_its_standard_erro
+         (0.949, 0.651, "bound_ratio 0.94, omission_reach 0.65"),
+         (0.95, 0.649, "bound_ratio 0.95, omission_reach 0.64"),
+         (0.57, 0.65, "bound_ratio 0.57, omission_reach 0.65"),
++        (np.nextafter(0.95, 0), np.nextafter(0.65, 0), "bound_ratio 0.94, omission_reach 0.64"),
++        (np.nextafter(0.95, 1), np.nextafter(0.65, 1), "bound_ratio 0.95, omission_reach 0.65"),
+     ],
+ )
+ def test_the_warning_prints_each_number_on_its_side_of_the_cut(

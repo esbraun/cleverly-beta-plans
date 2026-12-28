@@ -29,3 +29,5 @@ No gate reads any of these intervals. The runs of `longitudinal-repeated-crossfi
 | `k3_l3_none_end` | in sample | 20 / 39 equal / 39 unequal | .040 / .061 / .048 | .900 / .877 / .905 |
 
 So their floors of 39, 14 and 10 clusters go to 40 (`_longitudinal_floors.ENTRY_RAISES`).
+
+**Read again at 1,000 draws**, because a reading at or above its recorded floor newly lost more than 1% of 100 draws (`rpread.py`, with the recorded floors): `k3_l3_censored_end` in sample at 39 equal and 39 unequal; `k3_l3_none_end` in sample and cross-fitted at 20 equal, 39 equal and 39 unequal; `k3_l3_none_competing` cross-fitted at 39 unequal. These nine are the whole list. The [check of the repeat](../../independent-review-repeat-check.md) then read the three raised floors at 3,000 draws.
