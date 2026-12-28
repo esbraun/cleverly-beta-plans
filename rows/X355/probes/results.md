@@ -68,9 +68,9 @@ Run on cleverly-tmle main `e5b8b2c1`, Python 3.13, scikit-learn below 1.10. Ever
 
 `rows.py` does not reach nine working-model rows (G42), whose cases do not stop at the first fit.
 
-## Rev 6: the share from the fit's own weights
+## Rev 7: the share from the fit's own weights
 
-`proto3.py` is the rule of rev 6: the weight before its bound, the net term of a tilt, the held cells. Rev 5's version is in git, and the numbers here are of rev 6. The scripts below import it and need `PYTHONPATH` with this folder, the checkout's `src` and its root. Where a script of an earlier revision has a successor here, the plan uses the successor.
+`proto3.py` is the rule of rev 7: the weight before its bound or trim, the signed terms of a tilt, the held cells. Earlier versions are in git. The numbers of `cost5.py`, `harm5.py` and `horizon5.py` were run with rev 6's version, and `same.py` and `same2.py` found no difference in 84 fits. The scripts below import it and need `PYTHONPATH` with this folder, the checkout's `src` and its root. Where a script of an earlier revision has a successor here, the plan uses the successor.
 
 | script | what it does | result |
 | --- | --- | --- |
@@ -89,3 +89,14 @@ Run on cleverly-tmle main `e5b8b2c1`, Python 3.13, scikit-learn below 1.10. Ever
 | `ipsicount.py` | the smallest treatment history in the tilt studies | at least 69 rows |
 
 The comparisons of $U$ with the real move of an estimate, for the challenge's law, tilts and working models, are in the scripts printed in [the check of the challenge](../independent-plan-review-check.md).
+
+Scripts of the check of the repeat. Its numbers are in [the check](../independent-plan-review-repeat-check.md).
+
+| script | what it does |
+| --- | --- |
+| `base.py`, `a1.py`, `a2.py` | the law with three levels, and $U$ against the move for one or two empty levels, unequal weights, random data, five folds |
+| `msm.py`, `noise.py`, `decl3.py`, `censcov.py`, `tiltm2.py` | working models over tilts, noise by chance, declared probabilities, holders who are all censored, the plan's tilt table |
+| `h1.py`, `h3.py`, `h7.py` | held cells on the hazard paths |
+| `t1b.py`, `t1c.py` | ratio trim, in sample and on five folds |
+| `same.py`, `same2.py` | rev 6 against rev 7 on the laws without tilts. They need rev 6's `proto3.py` beside them |
+| `cl.py`, `cushion.py`, `full.py`, `cluster5.py` | the few-cluster count with composed contrasts, the margins of the passing cells, and all 8,000 draws at 16 clusters |

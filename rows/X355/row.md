@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: waiting for independent review of the changes in plan rev 6 (repeat)
-hold: no code until a repeat of the [independent challenge](independent-plan-review.md) has read the fixes to its findings 1 to 3
+status: waiting for a short repeat on the tilt formula of plan rev 7
+hold: no code until a fresh session has read the tilt formula of [plan.md](plan.md) rev 7 (finding 3 of the [repeat](independent-plan-review-repeat.md))
 owner: thread "Plan refusal of unseen policy levels [X355]"
-next: a repeat of the independent challenge on the fixes to its findings 1 to 3 in [plan.md](plan.md) rev 6
+next: the short repeat, then the implementation (plan, section 8)
 ---
 
 ## Log
@@ -22,3 +22,5 @@ next: a repeat of the independent challenge on the fixes to its findings 1 to 3 
 - 2026-12-28: Found on the way: `RieszLTMLE` stops with `KeyError: 1.0` on every known policy, also with full support (`riesz/longitudinal.py:679`). It needs a clear refusal and its own row.
 - 2026-12-28: The [fourth plan review](plan-review-4.md) read rev 5's changes: 2 blockers with a narrow reach, 2 majors, 4 minors, 1 nit. Weights cut by an explicit bound hid most of the share (34 of 100 harmful intervals shown), and a tilt with declared probabilities was counted as nothing.
 - 2026-12-28: Plan rev 6 adopts all of it: the weight before its bound, the part of a tilt that the treatment model's term does not cancel, and the held cells of the hazard paths. The share now agrees with the move of the refitted estimate in every case tried with a treatment model that fits, and in all tilt cases.
+- 2026-12-28: The [repeat](independent-plan-review-repeat.md) of the challenge closed the finding on working models. Its [check](independent-plan-review-repeat-check.md) confirmed 1 blocker: the part of the rule for tilts failed with three or more levels, and also, which the repeat had not seen, where every unit that takes a level is censored (coverage .48 with the interval shown). It also confirmed that the few-cluster count had left out contrasts the study composes itself.
+- 2026-12-28: Plan rev 7 takes the check's formula and edits unchanged. All 8,000 registered draws at 16 clusters were run for two designs, and no verdict on coverage turns.
