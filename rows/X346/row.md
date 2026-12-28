@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Make a result own its data and its learners](scope.md)
-status: part A is pull request 1342, in CI; part B is being built on `claude/project-thread-uxahvn`, on top of part A
+status: "part A is pull request 1342, in CI; part B is waiting for independent review of `002977eb0` on `claude/project-thread-uxahvn`"
 owner: part A thread "Stop results reading edited data [X346]"; part B thread "Stop results reading edited learners [X346]"
-next: "part B: build plan.md section 3, part B, then the implementation review and the independent review"
+next: "part B: no merge until its independent review is checked. A `hold:` line would also fail the check of 1342, so set it only once 1342 is on main. Then the findings and the pull request."
 ---
 
 ## Log
@@ -23,3 +23,4 @@ next: "part B: build plan.md section 3, part B, then the implementation review a
 - 2026-12-28: [independent review](independent-review.md) of the finished part A and its [check](independent-review-check.md): 0 blockers, 0 majors, 4 minors, 1 not a defect. The review of the finished change found the minors; the Arrow slice is closed at `d88c3254`. Hold lifted, no repeat.
 - 2026-12-28: the owner decided to keep part B under the named benchmark of plan section 2a.4 (copy at most 1% of a refit in `refute` at n = 600), knowing that the limit was reworded after the first prototype broke it.
 - 2026-12-28: part B claimed. X341 is on main, so nothing blocks it.
+- 2026-12-28: part B built at `002977eb0`. 850 estimates in 253 kinds equal the base bit for bit. The stop rule is not met: the copy is 0.30% to 0.33% of a refit in `refute` at n = 600, limit 1%.
