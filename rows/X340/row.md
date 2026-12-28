@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: plan rev 13, waiting for independent review; do not merge cleverly-tmle PR 1329 or run the pilot
+status: plan rev 14, waiting for independent review (repeat on its changes only); cleverly-tmle PR 1329 stays open
+hold: no launch, no merge and no code of the reach until rev 14 has its repeat review, see [the check](independent-plan-review-check.md)
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: the independent challenge of [plan](plan.md) rev 13, then its code
+next: the repeat of the challenge on [plan](plan.md) rev 14, and the owner's answer on a coverage of about .90 for the intervals that the reach adds; then the code
 ---
 
 ## Log
@@ -26,3 +27,5 @@ next: the independent challenge of [plan](plan.md) rev 13, then its code
 - 2026-12-27: [plan](plan.md) rev 11: an estimate is withheld when the ratio is under .95 and the clipped part of the population can hide an error of .329 standard errors. In the 30-cluster study the share newly withheld falls from .24 to 0, and the harmful laws stay withheld. The majors and minors of the review are fixed in cleverly-tmle `26816f20`.
 - 2026-12-27: [review 9](plan-review-9.md) of rev 11: 2 blockers, 5 majors. The reach left out the errors of later visits, and one three-visit estimate still lost good intervals. Rev 12 [answers it](plan-remediation-9.md) with a corrected formula and a cut of .65. The census is finished and names no further study.
 - 2026-12-27: [review 10](plan-review-10.md) of rev 12: the formula and the cut hold; 1 blocker, 2 majors. Rev 13 [answers it](plan-remediation-10.md): the mean under a random plan on two designs with three visits and three arms loses .05 to .21 of its intervals at 39 clusters, and this is accepted by name.
+- 2026-12-28: [independent challenge](independent-plan-review.md) of rev 13 and its [check](independent-plan-review-check.md): 2 blockers, 5 majors, all found by the challenge of the plan. The reach underrates the hidden group when the policy mass is small (.480 against .964), and reads 0 where only the upper bound clips. Both have a small fix. The rule is worth keeping if the owner accepts coverage near .90.
+- 2026-12-28: [plan](plan.md) rev 14 [answers the challenge](plan-remediation-11.md). The retention is predicted at each arm of a random plan, a hazard fit counts an error of 1, and the ratio decides alone where the upper bound clips, on separable effects, continuous doses, trims and declared retentions. [Scope](scope.md) is amended, pending the owner.

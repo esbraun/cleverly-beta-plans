@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Make a result own its data and its learners](scope.md)
-status: independent challenge of plan rev 3 checked, 0 blockers and 3 majors, all in part B; amend the plan
+status: plan rev 4 final, independent challenge closed; part A free to build, part B waits for X341 and the owner's decision on its time limit
 owner: thread "Stop results reading changed learners [X346]"
-next: rev 4 by [the check](independent-plan-review-check.md). Part A may start once its text names the two-phase record, the score columns and the mapping form; part B waits for B2, B4 and B5
+next: implement part A ([plan.md](plan.md), section 3, steps 1 to 6)
 ---
 
 ## Log
@@ -17,3 +17,4 @@ next: rev 4 by [the check](independent-plan-review-check.md). Part A may start o
 - 2026-12-27: repeat review of rev 2: the blocker is closed; two majors in routes it had not reached (a user's own method class, a pandas Series regimen). Rev 3 closes them.
 - 2026-12-27: takes the statistical path: the fix leaves every rule as it is, but the label and the refits that a kept result reports after an edit change.
 - 2026-12-27: [independent challenge](independent-plan-review.md) of rev 3 and its [check](independent-plan-review-check.md): 0 blockers, 3 majors, 8 minors. The challenge of the plan found the majors: the 1% stop rule was met by the prototype and names no benchmark, `refit` keeps the caller's fold labels, and a frozen learner stays shared. No hold, no repeat.
+- 2026-12-28: rev 4 closes the challenge. The first prototype broke rev 3's 1% time limit (2.0% to 2.8%). The cheaper copy costs 0.3% to 0.4% at n = 600. The limit is reworded with a named benchmark after that result, so the owner decides whether part B goes on under it.

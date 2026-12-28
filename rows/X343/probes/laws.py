@@ -91,10 +91,10 @@ def law(name,seed):
         # v enters only through v*x
         f=dict(V=v,X=x,A=a,A2=a2,Y=r.binomial(1,np.where(v==1,.1,.5))*u); mods=('V','X')
         cols=lambda s,m:[np.ones(n),np.full(n,s),m['X'],m['V']*m['X']]; terms=('1','d','x','vx'); C=np.eye(4)[[1,3]]; T=[0,0]
-    elif base in('bdose','bdoselog'):
+    elif base in('bdose','bdoselog','low'):
         hi=.02; v=r.uniform(0,hi,n); v[:k]=r.uniform(.9,1,k); q=None
-        f=dict(V=v,X=x,A=a,A2=a2,Y=r.binomial(1,.3-.2*v)*1.); mods=('V','X')
-        T=[0,-.2]
+        f=dict(V=v,X=x,A=a,A2=a2,Y=r.binomial(1,.3-(.25 if base=='low' else .2)*v)*1.); mods=('V','X')
+        T=[0,-.25 if base=='low' else -.2]
         if base=='bdoselog': link='logit'; T=[0,np.nan]
         if base=='bdoselog':
             lo=np.log(.3/.7); f['Y']=r.binomial(1,1/(1+np.exp(-(lo-1.3*v))))*1.; T=[0,-1.3]

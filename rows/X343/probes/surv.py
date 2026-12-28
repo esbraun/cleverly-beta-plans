@@ -66,19 +66,21 @@ def one(name,seed):
     warnings.simplefilter('ignore'); kind,shape,link=name.split('-')
     if kind=='rp': return rept(name,seed)
     if shape.startswith('nodes'): return nodes(name,seed)
-    r=np.random.default_rng(seed); n=1000;k=40 if '40' in shape else 24
+    r=np.random.default_rng(seed); n=1000;k=int(shape[5:].split('_')[0]) if shape.startswith('early') else 40 if '40' in shape else 24
     late=shape.startswith('late')
     def vs(n,k):
         if 'dose' in shape: v=r.uniform(0,.02,n); v[:k]=r.uniform(.9,1,k)
         else: v=np.zeros(n); v[:k]=1
         return v
     h=lambda v,t=1: (.15-(0 if t==1 else .1)*v) if late else .25-.2*v
+    if shape.startswith('early'):  # early<k>_<node 1, group>_<elsewhere>_<node 2, group>_<elsewhere>
+        q_=[float(z) for z in shape.split('_')[1:]]; h=lambda v,t=1: np.where(v>.5,q_[2*t-2],q_[2*t-1])
     v=vs(n,k); x=r.normal(size=n)
     a=r.binomial(1,.5,n)*1.; a2=r.binomial(1,.5,n)*1.; y1=r.binomial(1,h(v,1))*1.; y2=r.binomial(1,h(v,2))*1.
     y2[y1==1]=np.nan; a2[y1==1]=np.nan
     f=pd.DataFrame(dict(V=v,X=x,A=a,A2=a2,Y1=y1,Y2=y2))
     # truth: projection of the risk at 2
-    vb=vs(200000,4000); R=1-(1-h(vb,1))*(1-h(vb,2)); Z=np.column_stack([np.ones(len(vb)),vb])
+    vb=vs(200000,200*k); R=1-(1-h(vb,1))*(1-h(vb,2)); Z=np.column_stack([np.ones(len(vb)),vb])
     if link=='identity': tv=np.linalg.lstsq(Z,R,rcond=None)[0][1]
     else:
         b=np.zeros(2)
