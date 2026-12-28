@@ -20,13 +20,15 @@ An `msm=` fit on discrete arms with an empty arm-by-feature cell used to keep it
 
 **Log ratio:** the alternation between the fluctuation and the projection stops on the shift of the fitted log ratio, not of the coefficients, whose size depends on the units of the feature.
 
+**Coefficient table:** `coefficients()` raised `KeyError` when one coefficient had no interval, on point-treatment and longitudinal fits. It now leaves that entry empty.
+
 Not in this change: a validation fold that holds no row of the feature still raises the singular-matrix error under `targeting_scheme="fold"`. The row stays open for it.
 
 Row: X333
 
 ## Evidence
 
-- `tests/unit/test_projection_fold_rank.py`: each refusal at three codings before any learner, beside a fit that must run and gives one answer at every coding; controls that turn the check off and show the estimate move; the withheld interval at 100 and 101 of 200 replicates.
+- `tests/unit/test_projection_fold_rank.py`: the refusals before any learner, at three codings except for a dose, each beside a fit that must run; `TMLE` fits with pooled targeting and with an additive model that give one answer at three codings; controls that turn the check off and show the estimate move; the interval reported at 100 of 200 lost replicates and withheld at 101.
 - Stopping rule, four codings, 60 seeds at 150 and 300 rows, pooled and by fold: the largest spread over the codings fell from 2.6e-4 to 9.9e-11 standard errors. At a 0/1 coding no estimate moved by more than 1e-10 standard errors.
 - No study is rerun. In 40 draws of the registered cell `pooled_crr_4k` the new stopping rule moved an estimate by at most 7.1e-11 standard errors, in 4 draws. The ten thin study cells with an interaction hold no empty arm-by-feature cell in their 234,000 registered draws, so none is newly refused.
 - Existing tests edited: `test_projection_deciding_units.py` and `test_replicate_projection_fits.py` expected estimates from the `msm=` fits that are now refused, and `test_msm_deferred_arrays.py` counts one more precheck.
@@ -37,7 +39,10 @@ The rule is in `docs/technical-reference/msm-projections.md`, "Rows that identif
 
 Docs-waiver: docs/api/plotting.md: the bootstrap plot raises for a withheld interval as it already did for survival fits, and its docstring says so
 Docs-waiver: docs/user-guide/plots.md: the page lists which figure reads which object, and neither changed
-Docs-waiver: docs/technical-reference/point-treatment-tmle.md: the new check applies only to working models, whose rules are in msm-projections.md
+Docs-waiver: docs/technical-reference/longitudinal-tmle.md: the only change is that coefficients() no longer raises when an interval is withheld, and the page never said that it does
+Docs-waiver: docs/user-guide/longitudinal-estimators.md: the only change is that coefficients() no longer raises when an interval is withheld, and the page never said that it does
+Docs-waiver: docs/user-guide/longitudinal-plans.md: the only change is that coefficients() no longer raises when an interval is withheld, and the page never said that it does
+Docs-waiver: docs/user-guide/longitudinal.md: the only change is that coefficients() no longer raises when an interval is withheld, and the page never said that it does
 
 ## Checks
 

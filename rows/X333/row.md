@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: waiting for independent review of cleverly-tmle `e10062d36b03` (merge base `e5b8b2c1`): R2, R3, R5 and R6; branch `claude/project-thread-mb414w`
+status: waiting for independent review of cleverly-tmle `f7f3e0afcec0` (merge base `e5b8b2c1`): R2, R3, R5 and R6; branch `claude/project-thread-mb414w`
 owner: thread "Build rare-feature fix for working models"
 hold: no launch and no merge until the independent review is checked
-next: close the findings of the implementation review and the independent review, then open the first PR ([progress.md](progress.md)); R1 and R4 wait for the owner's choice
+next: close the findings of the implementation review and the independent review, then merge the first PR, cleverly-tmle 1344 ([progress.md](progress.md)); R1 and R4 wait for the owner's choice
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: close the findings of the implementation review and the independent review
 - 2026-12-28: plan rev 6 writes in the five points of [the check of the repeat](independent-plan-review-repeat-check.md). The plan phase is done.
 - 2026-12-28: claimed for implementation. Rank raised from S3 to S2 by the audit's own scale: default-scheme fits report a wrong number (one `DRTMLE` fit gave 33.89 or -0.18 by the coding of the feature alone), and the label reads `experimental`, not `supported`. X351 has the same rank for the same reason. The S3 of the triage rested on "never a wrong number", which the plan reviews disproved.
 - 2026-12-28: R2, R3, R5 and R6 built and pushed at `e10062d36b03`. The implementation review and the independent review are due; the second should read the bootstrap accounting (R5).
+- 2026-12-28: [implementation review](implementation-review.md) at `e10062d36b03`: 1 blocker, 3 majors, 3 minors, all fixed at `f7f3e0afcec0`. The blocker: rank failures of a conditional contrast inside a stratum were not counted for R5, so a stratified fit showed an interval the rule withholds. A repeat review of the fixes is due.
