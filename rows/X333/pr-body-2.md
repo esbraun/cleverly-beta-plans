@@ -15,18 +15,19 @@ With `targeting_scheme="fold"`, a validation fold can hold no row of a rare feat
 - `result.cv_targeting.fold_evaluated` and `variance` no longer hold the projection when some fold does not identify it. At some codings they held arbitrary values. Under `repeats=`, `fold_estimates` still describes the first draw.
 - A bootstrap interval of a fold-targeted fit can move, because a replicate computes the reported estimate alone. A replicate with such a fold is now kept at every coding. Before, it was dropped at 0/1 and kept at other codings.
 
-- The estimate of a fold-targeted fit with such a fold can move at codings other than 0/1. The fold's covariate columns are linearly dependent, and rounding made its Newton step about 1e14. Beside a second, continuous modifier the reported slopes then moved by up to 1.08 standard errors with the coding. The solver now leaves out the direction the fold's rows do not see (`Submodel.singular`, `_solve_step`).
+- The estimate of a fold-targeted fit with such a fold can move at codings other than 0/1. The fold's covariate columns are linearly dependent, and rounding made its Newton step about 1e14. Beside a second, continuous modifier the reported slopes then moved by up to 1.08 standard errors with the coding. The solver now steps in the whitened basis of PR 1349, built from the fold's weighted rows, which leaves out only what those rows do not see (`Submodel.singular`).
 
-The log-ratio contrast projects such a fold on columns that span the others, and that fold's recorded coefficients are `NaN`. Fits whose folds all identify the projection do not change.
+The log-ratio contrast projects such a fold on a basis of the directions its rows determine, and that fold's recorded coefficients are `NaN`. Fits whose folds all identify the projection and its update do not change.
 
-One-step targeting and `step_bound=` still depend on the units of the feature, with or without such a fold. X351 holds that.
+One-step targeting, `step_bound=` and the declared stopping rules solve in the whitened basis of PR 1349, which already leaves out the direction such a fold does not see. The test of that fold now runs at four codings, both contrast scales and `msm=`, where the fold's own report raised at 0/1 before.
 
 Row: X333
 
 ## Evidence
 
 - `tests/unit/test_projection_fold_rank.py`: equal estimates and standard errors at codings 0/1, 1/0 and 37.2/41.9 for both contrast scales and for `msm=` with the identity and log links; a fold of weight 0 under each stopping rule and for the logit link; clusters, repeats, a controlled direct effect and a dose; a control that turns the fold check off and shows the fit raise.
-- Beside a continuous modifier, 8 seeds, six codings, logistic and linear fluctuation, both contrast scales and `msm=` with identity and log links: the largest move is 2.9e-10 standard errors. The test of this fails when the solver change or the log-ratio column choice is taken out.
+- Beside a continuous modifier, 8 seeds, six codings, logistic and linear fluctuation, both contrast scales and `msm=` with identity and log links: the largest move is 2.4e-10 standard errors. The test of this fails when the solver change or the log-ratio basis is taken out.
+- A fold that misses the feature and barely varies in the second modifier: the slope is the same with that modifier shifted by 1, at spreads 1e-5 and 1e-6 for every solver tested and at 1e-9 for the default one. An earlier version of this branch dropped that direction. The independent review found it.
 - Replicates: none is lost to a fold that misses the feature, and the draws agree at codings 0/1 and 1/0.
 - 32 fits whose folds all hold the feature gave the same bytes before and after: estimates, variances, fold values and bootstrap draws.
 - No study is rerun: no registered cell targets a projection by fold.

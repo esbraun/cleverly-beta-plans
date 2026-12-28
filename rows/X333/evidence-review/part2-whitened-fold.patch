@@ -1,0 +1,288 @@
+diff --git a/src/cleverly/estimators/_projection_rank.py b/src/cleverly/estimators/_projection_rank.py
+index 5c4b7a5e..88f102f3 100644
+--- a/src/cleverly/estimators/_projection_rank.py
++++ b/src/cleverly/estimators/_projection_rank.py
+@@ -139,35 +139,10 @@ def dependent_columns(fitted: FloatArray) -> bool:
+     return bool(singular[-1] <= 1e-10 * singular[0])
+ 
+ 
+-def independent_columns(gram: FloatArray) -> tuple[int, ...]:
+-    """The first columns that span what every column of the design spans.
+-
+-    Parameters
+-    ----------
+-    gram : ndarray
+-        ``(p, p)`` weighted Gram matrix of the design.
+-
+-    Returns
+-    -------
+-    tuple of int
+-        Every column when the matrix identifies each one.  Otherwise each column, in order, that
+-        the ones kept before it do not already span.
+-    """
+-    if not unidentified_terms(gram):
+-        return tuple(range(gram.shape[0]))
+-    kept: list[int] = []
+-    for j in range(gram.shape[0]):
+-        columns = [*kept, j]
+-        if not unidentified_terms(gram[np.ix_(columns, columns)]):
+-            kept = columns
+-    return tuple(kept)
+-
+-
+ __all__ = [
+     "ProjectionRows",
+     "dependent_columns",
+     "folds_without_projection",
+-    "independent_columns",
+     "projection_rows",
+     "refuse_unidentified_projection",
+ ]
+diff --git a/src/cleverly/estimators/targeting.py b/src/cleverly/estimators/targeting.py
+index 6ba5c1bd..e2017bd1 100644
+--- a/src/cleverly/estimators/targeting.py
++++ b/src/cleverly/estimators/targeting.py
+@@ -41,6 +41,7 @@ from .._typing import (
+ from .._warnings import warn as _warn
+ from ..data.causal_data import CausalData
+ from ..exceptions import CapabilityError, ConvergenceWarning, DataError, Refusal, RefusalReason
++from ..fluctuation._basis import Whitening
+ from ..fluctuation._score import (
+     STOP_CONTEXT_MISSING,
+     StopContext,
+@@ -92,7 +93,7 @@ from ..interventions import IPSISet
+ from ..learners.crossfit import Folds
+ from ..utils.bounds import OutcomeScaler
+ from ._nuisance import CompanionEstimates, NuisanceEstimates, Propensity
+-from ._projection_rank import dependent_columns, independent_columns
++from ._projection_rank import dependent_columns, unidentified_terms
+ from ._strata import companion_stratum_codes, stratum_probabilities
+ from .composite import complement_form
+ from .direct_effect import clever_covariate_inputs
+@@ -982,9 +983,9 @@ def solve_with_projection(
+     ``targeting_scheme="fold"``.  Each fold then gets its *own* :math:`\beta`, which is
+     what makes fold-wise targeting mean here what it means everywhere else: no row
+     contributes to any coefficient that fluctuates it.  A fold whose rows do not identify
+-    :math:`\beta` projects on the first columns that span the others
+-    (:func:`~cleverly.estimators._projection_rank.independent_columns`): its fitted log ratio, and
+-    so its covariate, is the same for every such choice, and its recorded coefficients are ``NaN``.
++    :math:`\beta` projects on a basis of the directions they do determine
++    (:class:`~cleverly.fluctuation._basis.Whitening`): its fitted log ratio, and so its covariate,
++    is unique, and its recorded coefficients are ``NaN``.
+     The covariate is built on the full sample at that fold's :math:`\beta` and then restricted,
+     rather than rebuilt from sliced nuisances, because the covariate is row-wise and the two agree.
+ 
+@@ -1010,11 +1011,16 @@ def solve_with_projection(
+     fold_stop = stop if stop is None or index is None else stop.restrict(index)
+     scaler = nuisance.scaler
+     contrast = contrast if index is None else contrast.subset(index)
+-    kept, dependent = tuple(range(contrast.n_terms)), False
++    # ``turn`` maps the coefficients the loop solves for to those of the declared columns.
++    dependent, identified = False, True
++    turn: FloatArray | None = None
+     if index is not None:
+         fitted = seen & (w > 0.0)
+         dependent = dependent_columns(contrast.design[fitted] * np.sqrt(w[fitted])[:, None])
+-        kept = independent_columns(contrast.design.T @ (contrast.design * w[:, None]))
++        identified = not unidentified_terms(contrast.design.T @ (contrast.design * w[:, None]))
++        if dependent or not identified:
++            rows_read = w > 0.0
++            turn = Whitening.of(contrast.design[rows_read], w[rows_read], w.shape[0]).transform
+     if group == STRATIFIED_RATIO_GROUP:
+         # One projection per stratum on that stratum's rows, stacked stratum-major, which is
+         # the layout the stratified covariate reads them in (``_stratified_ratio_submodel``).
+@@ -1037,22 +1043,19 @@ def solve_with_projection(
+             )
+ 
+     else:
+-        designs = [contrast.design[w > 0.0]]
+-        # The columns a singular fold identifies, which is every column of any other fold.
+-        spanning = contrast
+-        if len(kept) < contrast.n_terms:
+-            spanning = replace(
++        solved_for = contrast
++        if turn is not None:
++            solved_for = replace(
+                 contrast,
+-                terms=tuple(contrast.terms[j] for j in kept),
+-                design=contrast.design[:, list(kept)],
++                terms=tuple(f"direction {j}" for j in range(turn.shape[1])),
++                design=contrast.design @ turn,
+             )
++        designs = [solved_for.design[w > 0.0]]
+ 
+         def project(fit: InitialFit) -> FloatArray:
+-            solved = np.zeros(contrast.n_terms)
+-            if kept:
+-                raw = _raw_arms(fit, contrast.arms, scaler)
+-                solved[list(kept)] = spanning.project(raw, w).beta
+-            return solved
++            if solved_for.n_terms == 0:
++                return np.zeros(0)
++            return solved_for.project(_raw_arms(fit, contrast.arms, scaler), w).beta
+ 
+     def submodel_at(coefficients: FloatArray) -> Submodel:
+         built = _projection_submodel(
+@@ -1061,7 +1064,7 @@ def solve_with_projection(
+             group,
+             bounds,
+             nuisance_bound,
+-            coefficients,
++            coefficients if turn is None else turn @ coefficients,
+             index,
+             intermediate_value=intermediate_value,
+         )
+@@ -1095,9 +1098,10 @@ def solve_with_projection(
+ 
+     last = trace[-1][2] if trace else 0.0
+     failure = None if last <= _UNSOLVED else "max_iter_reached"
++    declared = beta if turn is None else turn @ beta
+     projection = ProjectionFluctuation(
+         # The fitted log ratio of a singular fold is unique, and its coefficients are not.
+-        beta=beta if len(kept) == contrast.n_terms else np.full_like(beta, np.nan),
++        beta=declared if identified else np.full_like(declared, np.nan),
+         trace=tuple(trace),
+         converged=bool(last <= spec.tol),
+         failure=failure,
+diff --git a/src/cleverly/fluctuation/iterative.py b/src/cleverly/fluctuation/iterative.py
+index eee0f886..b6a93a8b 100644
+--- a/src/cleverly/fluctuation/iterative.py
++++ b/src/cleverly/fluctuation/iterative.py
+@@ -33,7 +33,7 @@ from .._typing import BoolArray, FloatArray, FluctuationKind, IntArray
+ from .._warnings import warn as _warn
+ from ..exceptions import ConvergenceWarning, MethodConfigurationError
+ from ..utils.bounds import expit, logit, shrink_probabilities
+-from ._basis import RULE_TOL, FreeBasis, WalkState
++from ._basis import RULE_TOL, FreeBasis, WalkState, Whitening
+ from ._score import (
+     LINEAR_RULE_REFUSAL,
+     STOP_CONTEXT_MISSING,
+@@ -689,7 +689,7 @@ def solve_fluctuation(
+             step_search=step_search,
+             iterate=iterate,
+         )
+-    if stopping != "relative" or iterate == "best":
++    if stopping != "relative" or iterate == "best" or (submodel.singular and kind == "logistic"):
+         return _solve_fluctuation_ruled(
+             outcome,
+             initial,
+@@ -747,7 +747,6 @@ def solve_fluctuation(
+             logit(current.observed[mask]),
+             fit_weights[mask],
+             tol=min(tol, 1e-12),
+-            singular=submodel.singular,
+         )
+         epsilon = epsilon + step
+         current = apply_logistic(current, fit_submodel, step, alpha)
+@@ -907,7 +906,7 @@ def _solve_fluctuation_ruled(
+     current = initial.shrunk(alpha)
+     basis = (
+         FreeBasis(y, current, submodel, w, mask, target_weights=target_weights)
+-        if submodel.free_basis
++        if submodel.free_basis or submodel.singular
+         else None
+     )
+     carry_fits, carry_submodels = split_carry(carry, fit_submodel)
+@@ -945,8 +944,6 @@ def _solve_fluctuation_ruled(
+             logit(current.observed[mask]),
+             design_weights,
+             tol=inner_tol,
+-            # The whitened columns are independent: the metric leaves out what no row sees.
+-            singular=submodel.singular and basis is None,
+         )
+         if basis is not None:
+             step = basis.metric.transform @ step
+@@ -1541,7 +1538,6 @@ def _newton_logistic(
+     *,
+     max_iter: int = 50,
+     tol: float = 1e-12,
+-    singular: bool = False,
+ ) -> tuple[FloatArray, bool, NewtonDetail]:
+     """Weighted logistic MLE with an offset and no intercept.
+ 
+@@ -1549,9 +1545,6 @@ def _newton_logistic(
+     :class:`NewtonDetail` recording *how* it stopped.  The quasi-binomial
+     log-likelihood is valid for any ``y`` in ``[0, 1]``, which is what lets the same
+     routine target a scaled continuous outcome (Gruber & van der Laan, 2010).
+-
+-    ``singular`` says that the columns of ``x`` are linearly dependent, which :func:`_solve_step`
+-    reads.
+     """
+     k = x.shape[1]
+     epsilon = np.zeros(k)
+@@ -1576,7 +1569,7 @@ def _newton_logistic(
+         variance = weights * p * (1.0 - p)
+         hessian = x.T @ (x * variance[:, None])
+         detail.observe(hessian)
+-        step = _solve_step(hessian, gradient, singular=singular)
++        step = _solve_step(hessian, gradient)
+         if step is None:
+             detail.failure = "nonfinite_step"
+             return epsilon, False, detail
+@@ -1607,31 +1600,8 @@ def _newton_logistic(
+     return epsilon, False, detail
+ 
+ 
+-#: Eigenvalues of a unit-diagonal Hessian below this share of the largest count as zero, when the
+-#: caller knows that the columns are dependent.  Such a direction sits at rounding, below 1e-14.
+-_SINGULAR_RCOND = 1e-12
+-
+-
+-def _solve_step(
+-    hessian: FloatArray, gradient: FloatArray, *, singular: bool = False
+-) -> FloatArray | None:
+-    """Newton step, falling back to a pseudo-inverse for a singular Hessian.
+-
+-    Rounding usually leaves the Hessian of dependent columns just invertible, and the plain solve
+-    then returns a huge step along the direction the rows do not see.  ``singular`` says that the
+-    columns are dependent, and the step then leaves out the zero eigenvalues of the Hessian scaled
+-    to a unit diagonal, so it does not read the units of the columns.
+-    """
+-    if singular:
+-        scale = np.sqrt(np.clip(np.diag(hessian), 0.0, None))
+-        scale = np.where(scale > 0.0, scale, 1.0)
+-        scaled = hessian / np.outer(scale, scale)
+-        if not np.all(np.isfinite(scaled)):
+-            return None
+-        values, vectors = np.linalg.eigh(scaled)
+-        kept = values > _SINGULAR_RCOND * values[-1]
+-        basis = vectors[:, kept]
+-        return np.asarray(basis @ (basis.T @ (gradient / scale) / values[kept]) / scale)
++def _solve_step(hessian: FloatArray, gradient: FloatArray) -> FloatArray | None:
++    """Newton step, falling back to a pseudo-inverse for a singular Hessian."""
+     try:
+         step = np.linalg.solve(hessian, gradient)
+     except np.linalg.LinAlgError:
+@@ -1664,9 +1634,13 @@ def _solve_linear(
+     x = fit_submodel.observed[mask]
+     residual = y[mask] - initial.observed[mask]
+     w = fit_weights[mask]
+-    lhs = x.T @ (x * w[:, None])
+-    rhs = x.T @ (w * residual)
+-    step = _solve_step(lhs, rhs, singular=submodel.singular)
++    if submodel.singular:
++        # Rounding can leave the normal equations of dependent columns just invertible, with a
++        # huge step along the direction the rows do not see.  The whitened columns leave it out.
++        turn = Whitening.of(x, w, y.shape[0]).transform
++        step: FloatArray | None = turn @ ((x @ turn).T @ (w * residual) / y.shape[0])
++    else:
++        step = _solve_step(x.T @ (x * w[:, None]), x.T @ (w * residual))
+     epsilon = np.zeros(submodel.dim) if step is None else step
+ 
+     def moved(fit: InitialFit, along: Submodel) -> InitialFit:
+diff --git a/src/cleverly/fluctuation/submodel.py b/src/cleverly/fluctuation/submodel.py
+index 7f2d874c..0e07808c 100644
+--- a/src/cleverly/fluctuation/submodel.py
++++ b/src/cleverly/fluctuation/submodel.py
+@@ -283,8 +283,9 @@ class Submodel:
+         sets one (:func:`~cleverly.estimators.targeting.build_submodel`).
+     singular:
+         Whether the rows the fluctuation is fitted on are known to leave the covariate columns
+-        linearly dependent, as in a validation fold that holds no row of a rare feature.  The
+-        Newton solvers then leave out the direction those rows do not see.
++        linearly dependent, as in a validation fold that holds no row of a rare feature.  Every
++        solver then steps in a basis built from those rows, which leaves out the direction they
++        do not see (:class:`~cleverly.fluctuation._basis.Whitening`).
+     free_basis:
+         Whether the columns are a basis the user codes, as the terms of a working model or of a
+         conditional contrast are.  A solver then takes its steps, norms and stopping tests in a

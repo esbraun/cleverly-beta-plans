@@ -1,0 +1,5 @@
+cut -9.0000 | influence_curve | estimate 0.4458 se 0.0627 influence_curve | step called 4 times | fold policies [1 1 1 1] | refits with another policy in some fold: 0 of 0
+cut -9.0000 | jackknife | estimate 0.4458 se 0.0622 influence_curve | step called 244 times | fold policies [1 1 1 1] | refits with another policy in some fold: 0 of 60
+cut 0.4301 | influence_curve | estimate 0.2802 se 0.0557 influence_curve | step called 4 times | fold policies [1 0 1 1] | refits with another policy in some fold: 0 of 0
+cut 0.4301 | jackknife | estimate 0.2802 se 0.5177 influence_curve | step called 244 times | fold policies [1 0 1 1] | refits with another policy in some fold: 21 of 60
+bootstrap | CapabilityError target='fold_average' refuses the full-refit bootstrap (n_bootstrap=20). Each resample refits every fold's map, so each draw has a different target. The fit reports the fold-average variance of Hubbard, Kherad-Pajouh and van der Laan (2016), Theorem 1.

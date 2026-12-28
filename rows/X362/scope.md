@@ -34,6 +34,7 @@ Which declarations reach it:
 
 - `FittedPolicy` at a categorical visit: yes.
 - A data-tuned cap (`DoseQuantile`, `SupportBoundary`) with `target="fold_average"`: read from the code, no. A tuned cap needs a dose, so its visit has targets, and those are stitched. A categorical visit in the same plan has a fixed policy, which is the same in every fold. The builder confirms it with a test of a plan that has a tuned dose at visit 1 and a fixed policy at a categorical visit 2.
+- `FittedPolicy` at a visit of one continuous dose: **yes, when its policy is randomized and the probabilities or the number of branches differ by fold** (added on 2026-12-28, during the build). The sentence above on doses holds only when every fold draws its branches with the same probabilities: the targets are stitched, but the probabilities stayed fold 1's, in the regression, in the classifier's numerator and in the stored policy.
 - A mixed visit (a level and a dose) with a `JointPolicy` from the step: right on `ratio="density"` (.4906 and .4878). On `ratio="classifier"` the fit ends in a bare `AssertionError`, in both estimators.
 
 ## Fix
@@ -57,3 +58,19 @@ Stitch, do not refuse: the fold plans are there, `SDR` already gives the right m
 8. A release note that says which fits gave a wrong number.
 
 The change corrects an estimate, so it needs the reviews of a statistical row.
+
+## Added during the build: dose visits
+
+[evidence/dose_probe.py](evidence/dose_probe.py): two visits, 4,000 rows, a dose at visit 2, `Y = dose + .2 W + noise`, four folds. The step returns a randomized shift: up by 1 with the probability shown, else as is. Estimates minus the mean of `Y`, on the tree that had only the categorical repair:
+
+| probability of the shift, folds 1 to 4 | right | `LTMLE` classifier | `LTMLE` density | `SDR` classifier | `SDR` density |
+| --- | --- | --- | --- | --- | --- |
+| .9 in every fold | .9 | .895 | .898 | .895 | .898 |
+| .9, .1, .9, .1 | .5 | **.895** (standard error .019) | **.900** | .499 | .502 |
+| .1, .9, .1, .9 | .5 | **.100** | **.098** | .496 | .495 |
+| 0 (one branch), .9, 0, .9 | .45 | `ValueError` | **-.002** | `ValueError` | .445 |
+| .9, 0 (one branch), .9, 0 | .45 | `ValueError` | .452 | `ValueError` | .453 |
+
+After the repair all four columns give .446 to .453 in the last two rows and .495 to .502 in the two before them; the first row is unchanged. Point-treatment fits were right in the same cases: they keep each fold's policy whole and mask it to its held-out rows.
+
+The repair covers categorical, dose and mixed visits, which are all the kinds of visit that a `FittedPolicy` accepts. [build-notes.md](build-notes.md) lists the routes and the fields of `Plan`.

@@ -1,0 +1,213 @@
+diff --git a/docs/technical-reference/inference.md b/docs/technical-reference/inference.md
+index 2edeb45f6..87dc048e5 100644
+--- a/docs/technical-reference/inference.md
++++ b/docs/technical-reference/inference.md
+@@ -1110,11 +1110,17 @@ E = \sum\eta_{it}^2(d_{it}^2 - v_t), \qquad D = \Bigl(\sum\eta_{it}^4d_{it}^4\Bi
+ B = \max(0,\ \min(E, D) + D).
+ $$
+ 
+-$B$ is formed twice. The first time $d$ is the outcome less its mean in the leading set, and $v_t$ the variance of the
+-outcome at the node. The second time $d$ is the residual, and $v_t$ is $\hat\sigma_t^2$. The smaller $B$ counts. The
+-outcomes hold a fitted difference between two cells, which is no noise, and the residuals leave it out. At a node before
+-the last horizon the residuals of a thin group can exceed those of the other rows although it had no more events than its share.
+-There the outcomes give the smaller $B$. The variance of the silent rows is
++$B$ is formed three times, and the smallest one counts.
++
++- *Outcomes.* $d$ is the outcome less its mean in the leading set, and $v_t$ the variance of the outcome at the node.
++- *Residuals.* $d$ is the residual, and $v_t$ the mean of the squared residuals over the rows. A row that several
++  regimens or horizons read has the mean of their squares, also in a contrast that reads one horizon alone.
++- *Outcomes beside the silent part.* As the first, with $\eta$ less its part along a silent direction, because a row
++  that shows only a level apart shows no variation.
++
++The outcomes hold a fitted difference between two cells, which is no noise, and the residuals leave it out. At a node
++before the last horizon the residuals of a thin group can exceed those of the other rows although it had no more events
++than its share. There the outcomes give the smaller $B$. The variance of the silent rows is
+ 
+ $$
+ \hat V^s = \frac{1}{n^2}\sum_{\text{sides}}\max(0,\ S - B), \qquad
+@@ -1153,6 +1159,8 @@ made while the rule was built. No committed artifact holds them.
+ 
+ A group that cannot have the event is not told from one that had none by chance. With 24 such rows
+ among 600 the rule withheld the coefficient of the group in all of 100 fits, and 92 of those intervals covered.
++The same holds for rare small values. With a cost of 0.01 in one of 200 rows of a cell and costs near 0.1 elsewhere, a
++cell of 150 rows had no cost in 299 of 600 fits. The rule withheld all 299 intervals, and 298 of them covered.
+ 
+ The cost is highest in a hazard fit over several visits. There every interval of the group's
+ coefficients together covers 0.95 before the rule, and the withheld ones do not have a short standard error.
+@@ -1174,6 +1182,10 @@ point estimate without an interval. The other coefficients keep theirs.
+   group.
+ - A silent late node after early nodes with events in the group. The netting can leave a missing share of up
+   to 0.44 unseen after nine early events, and of 0.24 after 100.
++- A silent cell beside cells whose outcomes vary much more, or both differ in level and vary more. The netting can then
++  take off the whole variance of the silent cell, and the interval can be far too short without any label. In 600
++  samples with a rare cost in one cell of 150 rows, 249 showed no such cost. With nine times the noise in the cell beside
++  it, all 249 intervals were shown and none covered.
+ - A contrast of two separate fits, or of two blip nodes. It has no joint record and takes the worse status of its
+   inputs.
+ 
+diff --git a/src/cleverly/inference/_silent_outcomes.py b/src/cleverly/inference/_silent_outcomes.py
+index f675d9238..ce2a15bac 100644
+--- a/src/cleverly/inference/_silent_outcomes.py
++++ b/src/cleverly/inference/_silent_outcomes.py
+@@ -224,7 +224,7 @@ class OutcomeRows:
+     values : ndarray
+         The outcome of each code.
+     squares : ndarray
+-        ``(m,)``: the squared outcome residual of each row.
++        ``(m,)``: the squared outcome residual of each row, the mean over the cells that read it.
+     variance : float
+         The mean squared outcome residual over the block.
+     silent : ndarray of int
+@@ -376,10 +376,11 @@ def silent_variances(blocks: Sequence[OutcomeRows], coefficients: FloatArray) ->
+     the block.  On each side the sum :math:`S` over the blocks of a cause is netted against the
+     sets that vary: their squared deviations exceed the variance over the block by :math:`E` in sum,
+     with noise :math:`D`, and chance can explain :math:`\max(0, \min(E, D) + D)` of :math:`S`.
+-    That is read twice, and the smaller one counts.  The outcomes about their mean hold a fitted
+-    difference between two cells, which is no noise, and the residuals leave it out.  At a node
+-    with later horizons the residuals of a thin group can exceed those of the block with no event
+-    more than its share, and the outcomes do not.
++    That is read three times, and the smallest one counts.  The outcomes about their mean hold a
++    fitted difference between two cells, which is no noise, and the residuals leave it out.  At a
++    node with later horizons the residuals of a thin group can exceed those of the block with no
++    event more than its share, and the outcomes do not.  The third time the outcomes are read
++    without the part of each loading along a silent direction, which shows a level and no variation.
+ 
+     Parameters
+     ----------
+@@ -404,13 +405,13 @@ def silent_variances(blocks: Sequence[OutcomeRows], coefficients: FloatArray) ->
+         floor = _NO_LOADING * max(float(np.max(size, initial=0.0)) for size in whole)
+         if floor == 0.0 or not any(_may_be_silent(block, combination, floor) for block in blocks):
+             continue
+-        sums = {cause: np.zeros((2, 5)) for cause in causes}
++        sums = {cause: np.zeros((2, 7)) for cause in causes}
+         for block in blocks:
+             sums[block.cause] += _block_sums(block, combination, floor)
+         for held in sums.values():
+             for missing, *readings in held:
+                 explained = np.inf
+-                for excess, noise in (readings[:2], readings[2:]):
++                for excess, noise in zip(readings[::2], readings[1::2], strict=True):
+                     bound = float(np.sqrt(noise))
+                     explained = min(explained, max(0.0, min(excess, bound) + bound))
+                 out[at] += max(0.0, missing - explained)
+@@ -442,9 +443,10 @@ def _may_be_silent(block: OutcomeRows, combination: FloatArray, floor: float) ->
+ def _block_sums(block: OutcomeRows, combination: FloatArray, floor: float) -> FloatArray:
+     """For each side the silent variance, and the excess and the noise of the set that varies.
+ 
+-    The excess and the noise stand twice: of the outcomes about their mean, and of the residuals.
++    The excess and the noise stand three times: of the outcomes about their mean, of the residuals,
++    and of the outcomes without the part of a loading along a silent direction.
+     """
+-    out = np.zeros((2, 5))
++    out = np.zeros((2, 7))
+     if block.codes.size == 0:
+         return out
+     eta = block.loadings @ combination
+@@ -452,6 +454,9 @@ def _block_sums(block: OutcomeRows, combination: FloatArray, floor: float) -> Fl
+     mean = float(counts @ block.values) / block.codes.size
+     spread = float(counts @ (block.values - mean) ** 2) / block.codes.size
+     used = np.zeros(block.codes.size, dtype=bool)
++    part = block.parts @ combination
++    alone = np.zeros(block.codes.size)
++    alone[block.silent] = part
+     for side, sign in enumerate((1.0, -1.0)):
+         rows = np.flatnonzero(sign * eta > floor)
+         if not rows.size:
+@@ -466,16 +471,21 @@ def _block_sums(block: OutcomeRows, combination: FloatArray, floor: float) -> Fl
+         at = rows[varying]
+         own = block.values[block.codes[at]]
+         if own.size and np.any(own != own[0]):
+-            square = eta[at] ** 2
+-            deviations = (own - own.mean()) ** 2, block.squares[at]
+-            for column, far, level in zip(
+-                (1, 3), deviations, (spread, block.variance), strict=True
+-            ):
+-                out[side, column] = float(np.sum(square * (far - level)))
+-                out[side, column + 1] = float(np.sum((square * far) ** 2))
++            whole = eta[at]
++            left = whole - alone[at]
++            left[np.abs(left) <= floor] = 0.0
++            shown = own[left != 0.0]
++            readings = (
++                (whole, (own - own.mean()) ** 2, spread),
++                (whole, block.squares[at], float(np.mean(block.squares))),
++                (left, (own - (shown.mean() if shown.size else 0.0)) ** 2, spread),
++            )
++            for column, (loading, far, level) in enumerate(readings):
++                square = loading**2
++                out[side, 2 * column + 1] = float(np.sum(square * (far - level)))
++                out[side, 2 * column + 2] = float(np.sum((square * far) ** 2))
+     if not block.silent.size:
+         return out
+-    part = block.parts @ combination
+     free = ~used[block.silent]
+     codes = block.codes[block.silent]
+     for side, sign in enumerate((1.0, -1.0)):
+diff --git a/tests/unit/test_silent_outcome_routes.py b/tests/unit/test_silent_outcome_routes.py
+index dd969e4c0..9f3412fce 100644
+--- a/tests/unit/test_silent_outcome_routes.py
++++ b/tests/unit/test_silent_outcome_routes.py
+@@ -947,11 +947,17 @@ def test_one_split_that_withholds_withholds_the_estimate() -> None:
+     assert deciding_reference([varying, silent, varying])[0] == FEW
+ 
+ 
+-def test_the_costs_of_other_cells_do_not_hide_a_silent_cell() -> None:
+-    """Rare large costs in one of four cells, none of them seen, and costs near .1 elsewhere."""
++@pytest.mark.parametrize("wide", [1.0, 6.0])
++def test_the_costs_of_other_cells_do_not_hide_a_silent_cell(wide: float) -> None:
++    """Rare large costs in one of four cells, none of them seen, and costs near .1 elsewhere.
++
++    The costs of the cell that the estimate reads with it vary ``wide`` times as much as the rest.
++    """
+     data = frame(300, events=False)
+     silent = (data["V"] == 1.0) & (data["A1"] == 1.0)
+-    data["Y"] = np.where(silent, 0.0, np.random.default_rng(1).uniform(0.09, 0.11, ROWS))
++    noise = np.random.default_rng(1).uniform(-0.01, 0.01, ROWS)
++    noise = np.where((data["V"] == 0.0) & (data["A1"] == 0.0), wide * noise, noise)
++    data["Y"] = np.where(silent, 0.0, 0.1 + noise)
+     settings: dict[str, Any] = {
+         "outcome_learner": LinearRegression(),
+         "outcome_by_arm": True,
+diff --git a/tests/unit/test_silent_outcomes.py b/tests/unit/test_silent_outcomes.py
+index 61e3a428c..6c1ed4d11 100644
+--- a/tests/unit/test_silent_outcomes.py
++++ b/tests/unit/test_silent_outcomes.py
+@@ -360,7 +360,37 @@ def test_a_fitted_difference_between_two_cells_offsets_nothing() -> None:
+     found = hidden(block(eta, y, squares=noise, **settings))
+     assert found == pytest.approx(50 * variance - explained)
+     assert found > 0.8 * 50 * variance
+-    assert hidden(block(eta, y, **settings)) == 0.0
++
++
++def test_a_silent_cell_does_not_offset_itself_beside_a_noisy_one() -> None:
++    """The cell on its side has more noise than the block, so the residuals alone offset it all.
++
++    Its own distance from that cell is no variation, so the outcomes offset nothing.
++    """
++    eta = np.r_[np.ones(100), np.full(100, -1.0)]
++    y = np.r_[np.zeros(50), np.tile([8.0, 12.0], 25), np.tile([9.9, 10.1], 50)]
++    noise = np.r_[np.zeros(50), np.full(50, 4.0), np.full(100, 0.01)]
++    parts = np.r_[np.ones(50), np.zeros(150)]
++    variance = float(noise.mean())
++    settings: dict[str, Any] = {"squares": noise, "variance": variance}
++    assert hidden(block(eta, y, parts=parts, **settings)) == pytest.approx(50 * variance)
++    # Half of each silent loading lies along the direction: the other half still reads a level.
++    half = hidden(block(eta, y, parts=parts / 2, **settings))
++    assert half < 50 * variance / 4
++
++
++def test_the_residuals_are_read_against_their_own_mean() -> None:
++    """Rows of several cells hold the mean of their squares, whose mean is not the pooled one."""
++    silent = block(*group(40, 960))
++    eta, y = group(40, 960, events=2)
++    y[:40] = np.arange(40) % 2
++    squares = np.r_[np.full(40, 0.045), np.full(960, 0.04)]
++    excess = 40 * (0.045 - float(squares.mean()))
++    noise = 0.045 * np.sqrt(40)
++    assert 0.0 < excess < noise
++    for variance in (0.02, 0.0404, 0.06):
++        found = hidden(silent, block(eta, y, squares=squares, variance=variance))
++        assert found == pytest.approx(hidden(silent) - (excess + noise))
+ 
+ 
+ def test_the_smaller_reading_of_what_chance_explains_counts() -> None:

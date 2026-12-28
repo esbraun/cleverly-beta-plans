@@ -2,17 +2,17 @@
 
 ## Current state
 
-- **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are in PR 1344, reviewed, nothing open. R1 and R4 are built on
-  top of it with docs and tests, and not pushed: [part2.patch](part2.patch) holds both commits, for `git am` on
-  `56342e9b77fa`.
-- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `b1423a92` (main merged in after 1340). It takes no commit of the second part
-  before PR 1344 merges.
-- **Open PRs:** cleverly-tmle 1344, with the body [pr-body.md](pr-body.md). The second PR's body is [pr-body-2.md](pr-body-2.md).
+- **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are merged (cleverly-tmle PR 1344). R1 and R4 are built with docs
+  and tests, and their implementation review is closed ([report](implementation-review-part2.md),
+  [repeat](implementation-review-part2-r2.md)).
+- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `c1208ed3c0fa`: five commits on `df2ab600c6d9`, a merge of main with X351, and the fixes of the independent review and its repeat. The
+  reviews name `562143a6`; the diff was carried over to the new main. `ruff`, `mypy`, the static tier (11,896), the docs build and
+  `docs_impact` pass there.
+- **Open PRs:** cleverly-tmle 1356, with the body [pr-body-2.md](pr-body-2.md).
 - **Running jobs:** none.
-- **Reviews due:** the implementation review and the independent review of the second part.
+- **Reviews due:** none.
 - **Open decisions:** none. On 2026-12-28 Eric chose to report the estimate without the singular fold's values (R1, R4).
-- **Next step:** when cleverly-tmle 1340 is on main, merge main into the branch, merge PR 1344 with green CI, restart the
-  branch from main with the second part, and send it to the independent review.
+- **Next step:** merge PR 1356 with green CI and close the row.
 
 ## Where the build differs from the plan
 
@@ -72,7 +72,7 @@ One dated entry per step, newest last.
 - 2026-12-28: implementation review: 1 blocker, 3 majors, 3 minors; all fixed at `f7f3e0afcec0`; PR 1344 opened.
 - 2026-12-28: [repeat review](implementation-review-r2.md) of the fixes: merge, 0 blockers, 0 majors, 1 minor (a test, added). Main is merged in locally; PR 1344 waits for the findings of the independent review and for cleverly-tmle 1340, which merges first and conflicts in the imports of `_strata.py`. The next push holds the merge of main, the added test and the change that names a stratum only when a refusal needs it.
 - 2026-12-28: the patch of [the check](independent-review-check.md) applied and pushed at `99c12bd271e9`; its new test fails without the `tmle.py` part. The commit is `git diff 7a19cda9..99c12bd271e9`.
-- 2026-12-28: R1 and R4 built on `56342e9b77fa`, saved as [part2.patch](part2.patch).
+- 2026-12-28: R1 and R4 built on `56342e9b77fa`.
 - 2026-12-28: [implementation review of the second part](implementation-review-part2.md): 1 blocker, 1 major, 4 minors. Blocker, major and three minors fixed; the fourth minor is on main and outside the row. The repeat is due.
 - 2026-12-28: cleverly-tmle 1340 merged; main merged into PR 1344 at `b1423a92`, CI running.
 - 2026-12-28: [repeat](implementation-review-part2-r2.md) of the second part: blocker closed, 1 major (badly scaled folds), fixed and checked. The implementation review of the second part is done; its independent review waits for PR 1344 to merge, because the branch holds that PR.

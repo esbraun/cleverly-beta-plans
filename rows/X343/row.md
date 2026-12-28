@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: waiting for independent review of the finished change, cleverly-tmle `184f042a`, merge base `f51e492a`
+status: ready to run: study `working-model-few-events` and the rerun of two `projection-thin-cells` cells, cleverly-tmle `363cc3d8`
 owner: X343 implementation thread
-next: findings of the implementation review and the independent review, then the study's sizes, design review and runner brief
-hold: no launch and no merge until the independent review is checked
+next: four shards by [the brief](study/brief.md); then the merge, the [page](study/page-draft.md), the registration and the PR
 ---
 
 ## Log
@@ -25,3 +24,9 @@ hold: no launch and no merge until the independent review is checked
 - 2026-12-28: Claimed for the implementation phase.
 - 2026-12-28: [independent review 4](independent-plan-review-4.md) and its [check](independent-plan-review-4-check.md): keep the rule, the red route is fair. Two minors: two numbers for the study page and a table of the five noise bounds. No further plan review is due.
 - 2026-12-28: [independent review of plan rev 9](independent-plan-review-4.md), [checked](independent-plan-review-4-check.md) against rev 10: 0 blockers, 0 majors, 2 minors. The rule stays. The finished change waits for its reviews.
+- 2026-12-28: [implementation review](implementation-review.md): 1 blocker (a crash in small arms), 6 majors, 4 minors, all fixed at `440a2eeb`, which the independent review reads.
+- 2026-12-28: [design review](design-review.md): 1 blocker and 7 should-fix, handled at `d2ae27d3`. The library code under the independent review did not change.
+- 2026-12-28: the independent review of `440a2eeb` found a silent cell that hides itself, and two errors in the study's gates. Repaired at `6ad822cd`, [plan](plan.md) rev 11. The repair waits for its check.
+- 2026-12-28: [independent review of the finished change](independent-review.md) of `440a2eeb`, [checked](independent-review-check.md): 0 blockers, 1 major, 7 minors. The review found the major: a silent cell beside cells with little noise cancels its own evidence, so its interval shows, as on main. The repair at `6ad822cd` closes it and moves 21 of 63,281 intervals in the cells of the studies. A repeat on the netting alone is due.
+- 2026-12-28: [independent repeat on the netting](independent-repeat.md) of `6ad822cd`, [checked](independent-repeat-check.md): 0 blockers, 1 major, 2 minors. The repeat found the major: more noise in one other cell still hides a silent cell, as on main. A patch closes it and withholds 66 more of 63,281 intervals. No further repeat is due if the patch is taken unchanged.
+- 2026-12-28: `net_parts.patch` is taken unchanged at `57b29341`, with the texts of both checks, and the hold ends ([repeat check](independent-repeat-check.md), section 4). The [design review](design-review-2.md) was repeated until it had no finding, at `363cc3d8`. The study is declared there.

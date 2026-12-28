@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: first part reviewed, nothing open at cleverly-tmle `56342e9b77fa` (PR 1344); merges after cleverly-tmle 1340. Second part (R1, R4) built, in review, not pushed; branch `claude/project-thread-mb414w`
+status: first part merged (cleverly-tmle PR 1344). Second part (R1, R4) in PR 1356 at `c1208ed3c0fa`, every review closed
 owner: thread "Build rare-feature fix for working models"
-next: merge PR 1344 after cleverly-tmle 1340 with green CI. Then push the second part and send it to the independent review, with a hold until its findings are closed
+next: merge PR 1356 with green CI, then close the row
 ---
 
 ## Log
@@ -27,4 +27,12 @@ next: merge PR 1344 after cleverly-tmle 1340 with green CI. Then push the second
 - 2026-12-28: [repeat of the independent review](independent-review-repeat.md) at `99c12bd2` and its [check](independent-review-repeat-check.md): 1 major. The fix of finding 2 also stopped counting a stratum that the model's own rank check refuses. A tested patch is in `evidence-review/stratum_count.patch`. The hold stays until it is on the branch.
 - 2026-12-28: hold cleared. The commit `99c12bd2..56342e9b` was read against `evidence-review/stratum_count.patch` and is the same.
 - 2026-12-28: Eric chose the direction on a card: "Report, leave out that fold's values". R1 and R4 of plan rev 6 can be built, and merged after their reviews.
-- 2026-12-28: R1 and R4 built and tested on top of `56342e9b77fa` ([part2.patch](part2.patch)). They are pushed after PR 1344 merges.
+- 2026-12-28: R1 and R4 built and tested on top of `56342e9b77fa` (a patch, since pushed). They are pushed after PR 1344 merges.
+- 2026-12-28: implementation review of the second part ([report](implementation-review-part2.md), [repeat](implementation-review-part2-r2.md)): 1 blocker and 2 majors, all closed. It found a fault on main outside this row, opened as X366.
+- 2026-12-28: cleverly-tmle 1343 merged; main taken into PR 1344 at `2b5d3a921751`. The second part is rebased on that commit.
+- 2026-12-28: first part (R2, R3, R5, R6) merged as cleverly-tmle PR 1344, `df2ab600c6d9`. The second part is pushed at `390cb8f355e0` and waits for its independent review.
+- 2026-12-28: main with X351 (PR 1349) taken in at `1c5290060b3f`. `Submodel.singular` now acts only in the default Newton solve; the other solvers whiten the columns. A fold without the feature gives the same estimate at four codings under 11 solver options and four scales (at most 4e-11 standard errors).
+- 2026-12-28: [independent review of the second part](independent-part2.md) and its [check](independent-part2-check.md) at `1c5290060b3f`: 0 blockers, 2 majors, 4 minors. Both majors were found by the independent review of the finished change: with a fold whose modifier barely varies, the default solve and the log-ratio loop drop a direction the rows do identify, and the slope reads the coding. The author's patch closes both. The hold stays for its repeat.
+- 2026-12-28: both majors of [the check](independent-part2-check.md) fixed at `41be5c578656` with the author's patch, their tests, the test of finding 4, one wording for the warning, and the texts. A repeat on that commit is due.
+- 2026-12-28: [repeat](independent-part2-repeat.md) of the fix `41be5c57`, [checked](independent-part2-repeat-check.md): 0 blockers, 0 majors, 2 minors. One patch closes them. The row's session deletes the hold when the branch has it unchanged; no further repeat.
+- 2026-12-28: [part2-repeat.patch](evidence-review/part2-repeat.patch) taken unchanged at `c1208ed3c0fa`. [The check of the repeat](independent-part2-repeat-check.md) asks for no further repeat, so the hold is cleared.

@@ -1,6 +1,6 @@
 """The sizing pilot of ``working-model-few-events``: half of every sample, on the pilot's own root.
 
-Usage: ``python pilot.py OUT`` with ``PYTHONPATH=src:.`` in a cleverly-tmle checkout. Resumable: one
+Usage: ``python pilot.py OUT [CELL ...]`` with ``PYTHONPATH=src:.`` in a cleverly-tmle checkout. Resumable: one
 pickle per block of 250 replicates. The pilot is no part of the evidence.
 """
 
@@ -37,6 +37,7 @@ def block(name, start, stop, out):
 def main(out):
     from tests.studies import working_model_few_events as study
 
+    only = sys.argv[2:]
     sizes = {
         name: cell.replicates if cell.loss_limit is not None else cell.replicates // 2
         for name, cell in study.CELLS.items()
@@ -44,6 +45,7 @@ def main(out):
     blocks = [
         (name, start, min(start + BLOCK, size))
         for name, size in sizes.items()
+        if not only or name in only
         for start in range(0, size, BLOCK)
     ]
     Parallel(4)(delayed(block)(*item, out) for item in blocks)

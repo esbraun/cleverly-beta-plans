@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Hazard survival fits accept a policy level that nobody received after an unseen history](scope.md)
-status: implementation started; branch `claude/project-thread-wxqcm9` in cleverly-tmle
+status: reviewed; the change is cleverly-tmle `6ff98ba7`, branch `claude/project-thread-wxqcm9`, PR 1352, merge base `59921343`
 owner: thread "Build interval rule for unseen histories [X355]"
-next: the count of plan section 5, then code 1 to 7 with T1 to T9
+next: add the docs passage of [the check](independent-review-check.md), section 2, and the exact last-visit test, then merge PR 1352 once CI is green
 ---
 
 ## Log
@@ -26,3 +26,8 @@ next: the count of plan section 5, then code 1 to 7 with T1 to T9
 - 2026-12-28: The [fifth plan review](plan-review-5.md), a short repeat on the tilt formula, found it right without a binding bound, and 1 blocker of narrow reach: after a weight that a bound cuts, the rule said that no shift was possible where the estimate moves by up to 5.7 standard errors. Plan rev 8 takes its correction unchanged.
 - 2026-12-28: The [sixth plan review](plan-review-6.md), by a session that wrote neither the plan nor the correction, read only that correction: no blocker or major, and the hold can be lifted. Plan rev 9 states the limit it found (a bound that cuts together with an earlier regression without the needed interactions). The hold is cleared and the plan is final.
 - 2026-12-28: claimed for the implementation.
+- 2026-12-28: The rule, the warning, the tests and the docs are built. The [implementation review](implementation-review.md) found 1 blocker, 5 majors, 5 minors and 2 nits; the blocker (a jackknife fit with restricted means stopped once a risk was withheld) and the majors are fixed. The independent review is asked for.
+- 2026-12-28: The repeat of the implementation review found one more case of the blocker, on replicate designs with unequal units, fixed in `1ba609f0`.
+- 2026-12-28: The stopping rule applied. The replay of the registered studies turned a verdict: in `long-horizon-sdr`, the difference of two policies that share their empty histories lost 30 of 1,200 intervals, because each policy's possible error was added. Plan rev 10 counts an error at the last visit once, when the policies share the history. The [seventh plan review](plan-review-7.md) confirmed the derivation and found a case that meets the condition set beforehand for giving the change up, with an error of more than two standard deviations. The condition was restated for errors of at most one, openly in the plan's section 17. Built in `452e02c1`. The 84 affected samples were fitted again and lose nothing. The independent review is asked to read this part and to judge the restated condition.
+- 2026-12-28: The two independent reviews are back and wait for their check. The change is now `6ff98ba7`, PR 1352, and the replay of the registered studies is written in [studies.md](studies.md).
+- 2026-12-28: The [check](independent-review-check.md) of the two independent reviews ([main](independent-review.md), [shared last visit](independent-review-shared.md)). No blocker is left; 4 majors and 5 minors confirmed, all found by the review of the finished change. Majors: a coefficient whose terms cancel in the mean, a contrast's copies of withheld means, a fitted probability of zero (all three closed in `53582ce2`), and the docs on the coverage of the shown intervals (open, text only). Rev 10 stays: in 597 fresh samples of the registered design the 190 newly shown intervals cover .937, and those that rev 9 shows .936. The hold is deleted and no repeat is due. The bootstrap interval without a status is older and is [X371](../X371/scope.md).

@@ -79,4 +79,4 @@ mypy, `nox -s docs`, the static tier.
   costs little: the flag is set only when a direction is below 1e-20 on this scale. I did not run the tests with it.
 - `test_projection_fold_rank.py`: 96 passed; `ruff check` passes. Not run: mypy, docs, the static tier.
 
-The optional minor is adopted at `2def3eab92cb`: the cut is 1e-12, and the module tests and the scan of the coding pass (at most 3e-10 standard errors).
+The optional minor is adopted at `562143a6157d`: the cut is 1e-12, and the module tests and the scan of the coding pass (at most 3e-10 standard errors).
