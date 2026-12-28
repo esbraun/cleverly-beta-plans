@@ -54,3 +54,7 @@ were not repeated here.
 
 No. The two majors complete a rule that both reviews have read, and each closes with a test that fails without it. The independent review of the finished change should read the
 bootstrap accounting.
+
+## Remediation (rev 6)
+
+All five points adopted: 1 to 3 in R5 and section 3 item 5, their tests and 4 and 5 in section 4.
