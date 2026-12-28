@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [One-step targeting of a projection depends on the units of its basis](scope.md)
-status: implementation started; branch `claude/project-thread-w2yxc7`
+status: waiting for independent review at cleverly-tmle `52d55c52100a`; branch `claude/project-thread-w2yxc7`
+hold: no launch and no merge until the independent review is checked
 owner: thread "Build coding-free one-step estimates fix"
-next: implementation by section 8 of the plan, starting with the inputs that broke rev 3 (section 4)
+next: implementation review and independent review; then the PR, after cleverly-tmle 1340 and 1344
 ---
 
 ## Log
@@ -20,3 +21,4 @@ next: implementation by section 8 of the plan, starting with the inputs that bro
 - 2026-12-28: [repeat of the independent plan review](independent-plan-review-repeat.md) on rev 4, [checked](independent-plan-review-repeat-check.md): 0 blockers, 1 major, 2 minors, no hold. Two changes, both run in the check: sum the score in the whitened basis and drop the floor; a ridge that a recoding carries along. No further plan review if both are taken as written.
 - 2026-12-28: repeat of the challenge checked: 1 major, 2 minors. Rev 5 takes both of its changes as written, and `evidence/ridge_real.py` confirms the second with the design's own matrix. The plan is final.
 - 2026-12-28: claimed for implementation. It is built on X333's branch (cleverly-tmle PR 1344), whose R6 and rank helper it uses.
+- 2026-12-28: built and pushed at `52d55c52100a`, on top of X333's `56342e9b77fa`. The review diff is between those two commits. The implementation review and the independent review are due.
