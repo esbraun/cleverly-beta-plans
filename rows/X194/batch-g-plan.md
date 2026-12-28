@@ -137,6 +137,11 @@ once. Exclude prepared arrays and learner internals. Never count a view twice.
   solve in `inference/influence.py::effect_modification_coefficients`. X159-F5
   uses one 8np result, 8p² LU and blocks of h=min(n,4096) rows. Add 8hp per
   live contribution, product, correction or solve buffer, excluding transposes.
+- With H=S-1 baseline strata and A arms, each full observed and counterfactual
+  bundle costs C=8np(A+1). During stratify, count C(1+3H) for the marginal
+  model and H input, scaled and stacked bundles. The log ratio can keep a
+  previous stack and stratum designs as well, giving C(1+4H)+8np. During
+  coefficient inference keep C(1+H). Compare these phases separately.
 - In `inference/_projection_leverage.py::correct` keep first-order, curve and
   free (8mp each), record, piece inputs and any fixed curve live. For each
   piece with a residuals and q columns use b=min(m,_block_rows(a,q,p)),
@@ -144,8 +149,18 @@ once. Exclude prepared arrays and learner internals. Never count a view twice.
   `8b(5aq+6q²+ap+p²)` from _block_rows plus fold totals `8(2F+1)q²` for F
   folds. Check against _totals' simultaneous own, spread and indexed copy
   (at least `3 × 8bq²` when the block is one fold), and the clustered reduction
-  and root matrices. Take the larger live set. Compare separately with the
-  contiguous output copy while the corrected matrix still lives.
+  and root matrices. Compare separately with the contiguous output copy
+  while the corrected matrix still lives.
+- Pack the actual codes with _unit_blocks. The projection piece uses whole
+  clusters, so even with fold targeting the full batch can enter the solve.
+  Also check stratum subsets and, for the pooled difference, cluster parts
+  by stratum. Fold targeting excludes baseline strata. For U units in a
+  packed block and V in its largest solve group, keep 8b(p²+4p) for row
+  pull, score, root, design and factors plus 8p²(2U+18V). The two reductions
+  are spread_g and pull_g. Alongside prior matrices and maps, count variance,
+  pull, cross, fitted, vectors, half, inverse, inner, inner_vectors and root.
+  Dropped directions can keep basis, out, kept, shown and two product buffers.
+  Use the maximum across batches and compare with the row tile.
 - For a possible multiplier band use k=pS potential members per level,
   B multiplier draws, u=_block_size(J,B). Follow `_with_simultaneous` and
   `inference/multiplier.py`. Disabled or known ineligible bands cost zero.
@@ -157,19 +172,29 @@ once. Exclude prepared arrays and learner internals. Never count a view twice.
   scoring scratch. Fill costs `5uJ` for Mammen or `u(ceil(J/8)+J)` for
   Rademacher. Allow `8 × 3uk` for scoring and account for live prior-block
   draws and standardized values during refill. Include quantile copy at its
-  own peak. Use the replicate path's dimensions when it replaces multipliers.
+  own peak. Linearized replicate weights supply reference degrees of freedom
+  and exclude the band even at the default setting. Charge zero.
 - Compare nuisance, validation, targeting, correction, band and resampling
   peaks. Bootstrap adds `min(jobs,n_bootstrap) × (resampled data + max(fold
   work, projection work))` plus worker startup and retained bootstrap results
   to the parent's retained bytes. Each worker processes one level, keeps prior
   repeat estimates and runs one active draw at a time, without a public band
-  (`_bootstrap_point_estimates`). Apply the corresponding concurrency to
-  jackknife and replicate refits. Do not multiply the parent by worker count.
+  (`_bootstrap_point_estimates`). Projection jackknife and replicate refits
+  are already refused. Do not multiply the parent by worker count.
+- Bound a cluster worker by m=J times the largest cluster size. A draw gives
+  each occurrence a fresh code. IID keeps m=n. No generation or replay.
+  Use m for the sample, vectors, basis, training gather, held design, earlier
+  draws, retained level and correction. Bound whole units by the block row
+  limit divided by the smallest size (at least one, at most J). Stratum
+  parts and IID units can have one row. Strata together have m rows and at
+  most min(m,JH) cluster memberships. Unequal sizes can give a forecast over
+  twice the observed peak.
 
 **New refusals.** Only budgets (explicit or available) in [old, new) when
 the forecast rises. This includes previously missed single/repeated multi-term
-bands, normal draws and genuine band-off workspace. Already banded strata or
-levels rise only for missing live storage. No blanket increase for wide fits.
+bands, normal draws and genuine band-off workspace. Stratified targeting,
+singleton clusters and unequal cluster bootstraps can also raise the
+forecast. Linearized weights and packed multi-row clusters can lower it. No blanket increase for wide fits.
 
 ### Acceptance (review minor accepted)
 
@@ -189,3 +214,14 @@ Linear and interaction bases, one and two draws and the two-level case.
 Update the memory sections of `docs/user-guide/run-time-and-memory.md` and
 `docs/technical-reference/point-treatment-tmle.md`. Keep allocations, band
 selection, inference and nonprojection paths unchanged. No RSS guarantee.
+
+### Whole-batch review checks
+
+Trace real fits above prepared data with one job. Require preview to match
+admission and the forecast to cover the peak within 2 times for JK1 (one
+and two draws, no band), clusters of six, singleton clusters at two widths,
+binary and four-arm strata and a stratified log ratio. For the six-draw
+bootstrap with one cluster of 20 and 49 of 10, allow 2.5 times. Check the
+extreme 510-row cluster separately against the sample and training gather.
+These test limits apply only to the listed designs. Keep the 1.35 margin,
+largest-phase rule, refusal order and fitted results.
