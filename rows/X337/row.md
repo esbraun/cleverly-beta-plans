@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: study registered, 106 of 108 gates pass; repeat review of the merge patch checked, 0 blockers and 1 major with a tested patch; branch at cleverly-tmle `claude/project-thread-mf2t03` `3fee0cb8`
+status: in CI: cleverly-tmle PR 1359, branch `claude/project-thread-mf2t03` `5d1c26c2`; all reviews closed
 owner: thread "Build wide-bounds interval fix [X337]"
-next: take the [patch](evidence-review/merge-repeat/fix.patch) unchanged before the merge (no further repeat), then the docs review, full CI and the merge
+next: full CI green, then the merge and the close of the row
 ---
 
 ## Log
@@ -33,3 +33,4 @@ next: take the [patch](evidence-review/merge-repeat/fix.patch) unchanged before 
 - 2026-12-28: [independent review of `d6dc58b6`](independent-review-bounds.md) (bounded hazard nodes) and its [check](independent-review-bounds-check.md) at `3c04a6b5`: 0 blockers, 1 major (tests), 2 minors. No estimate or converged flag needs to move. Take [the patch](evidence-review/bounds-fix.patch) (text and tests); the commit may merge from this side.
 - 2026-12-28: [independent review of the merge with X351](independent-review-merge.md) (`3267dcb4`) and its [check](independent-review-merge-check.md) at `a40e3fc1`: 0 blockers, 1 major, 2 minors, by the check's severity. Major, found by the review of the finished change and widened by the check: a factor's level without an indicator has no group, so the floor can bias its mean by more than a standard error. A tested [patch](evidence-review/merge/fix.patch) closes all three. It moves no compared registered number. It changes estimates and labels elsewhere, so a short repeat on the patch is due.
 - 2026-12-28: [repeat review of the merge patch](independent-review-merge-repeat.md) (`e623d320`) and its [check](independent-review-merge-repeat-check.md): 0 blockers, 1 major, 4 minors, by the check's severity. Major, found by the repeat: past 20 cells the level that a factor leaves out was still no group, so the reference level could move its mean by more than two standard errors. The merge patch did not cause it. A tested [patch](evidence-review/merge-repeat/fix.patch) closes it with three of the minors, and the fourth needs no change. It touches no declared study, and no further repeat is due. The check removes the hold; the patch must be on the branch before the merge.
+- 2026-12-28: both merge patches are in and cleverly-tmle PR 1359 is open. Two tests compared with a fit at the old limit and now fit at that limit.
