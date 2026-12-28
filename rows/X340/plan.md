@@ -471,4 +471,4 @@ No estimator, engine, target, option or status is added, so no kind joins `KINDS
 
 ## 9. Open questions
 
-None. Eric accepted on 2026-12-28 that the intervals that the reach adds cover about .90, where the scope asked for .925, with the limits of section 7 stated on the method page. The ratio alone takes good intervals from 42 of 98 registered few-cluster readings.
+None. Eric accepted on 2026-12-28 that the intervals that the reach adds cover about .90, where the scope asked for .925, with the limits of section 7 stated on the method page. The ratio alone takes good intervals from 42 of 98 registered few-cluster readings. Also settled: replacing the 5% line shows some intervals that are withheld today. It is accepted, because they cover as the unclipped fit does (finding 4) and K1 gates it.
