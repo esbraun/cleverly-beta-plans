@@ -31,7 +31,7 @@ def draw(kind,n,w,g,q,odds,R,seed):
             if H1 or H0: arm[a][0]=arm[a][0]+rows;arm[a][1]=arm[a][1]+ev
             if H1==H0==0: continue
             # a group is a level and the sign of the difference's gap, 0 for shared rows; x * |loading| is its mass on the scale read
-            key=(a,np.sign(np.round(H1-H0,12)));G.setdefault(key,[]).append((N*ga,H1,H0,rows,ev,ev*(rows-ev)/np.maximum(rows,1)));M[key]=M.get(key,0)+rows;Yv[key]=Yv.get(key,0)+ev
+            key=(a,np.sign(np.round(H1-H0,12)));G.setdefault(key,[]).append((N*ga,H1,H0,rows,ev,ev*(rows-ev)/np.maximum(rows,1),h1 if a else h0));M[key]=M.get(key,0)+rows;Yv[key]=Yv.get(key,0)+ev
     I1=[x-p1h for x in I1];I0=[x-p0h for x in I0]
     ok=(p1h>1e-9)&(p1h<1-1e-9)&(p0h>1e-9)&(p0h<1-1e-9)
     for a in(0,1):
@@ -48,6 +48,11 @@ def draw(kind,n,w,g,q,odds,R,seed):
             for cj in C:
                 on=[ci>=cj*(1-1e-9) for ci in C];m=sum(u*l[3] for u,l in zip(on,L));y=sum(u*l[4] for u,l in zip(on,L))
                 reach=np.maximum(reach,np.where((y==0)|(y==m),top(m)*sum(u*l[0]*ci for u,l,ci in zip(on,L,C)),0))
+            # cuts by the outcome model's prediction: the strata at or below one with no event, and those at or above one with only events
+            for lj in L:
+                for value,sg in((0,1),(1,-1)):
+                    on=[sg*l[6]<=sg*lj[6]+1e-9 for l in L];m=sum(u*l[3] for u,l in zip(on,L));y=sum(u*l[4] for u,l in zip(on,L))
+                    reach=np.maximum(reach,np.where(y==value*m,top(m)*sum(u*l[0]*ci for u,l,ci in zip(on,L,C)),0))
             o=o+np.maximum((reach/Z)**2-sum(ci**2*l[5] for ci,l in zip(C,L)),0)
         return o/n/n
     P1=np.where(ok,p1h,.5);P0=np.where(ok,p0h,.5);v1=mom(I1)[0];v0=mom(I0)[0];vd=mom([x-y for x,y in zip(I1,I0)])[0];zero=vd<=1e-12*np.maximum(v1,v0);ok&=(v1>0)&(v0>0)

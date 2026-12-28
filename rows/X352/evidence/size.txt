@@ -11,6 +11,12 @@ tilt gates 1.0000
 large gates 1.0000
 two_ways gates 1.0000
 regimens gates 1.0000
-tilt, below: today over new 0.9984
-tilt, below: reversed sign over new 0.9989
-all gates together at least 0.997
+part_first gates 1.0000 control fails its floor 1.0000
+early_event gates 1.0000 control fails its floor 1.0000
+paf_rare gates 1.0000
+tilt, below: today over new 1.0000
+tilt, below: reversed sign over new 0.9955
+paf_rare, paf, above: today over new 0.9999
+paf_rare, par, above: today over new 0.9989
+hidden_side, length over nothing added in 1.426 +- .084: 1.0000
+all gates together at least 0.994

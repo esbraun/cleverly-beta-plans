@@ -18,7 +18,7 @@ LAWS={"risk .02, mediator .10 to .20":(2000,.5,.1,.2,.02,.06),"risk .05, mediato
 SEEN=[];solve=mt.solve_tilt
 def keep(offset,columns,y,w,**k):
     """Records each tilt's weights and residuals, from which the two weights of a row are read."""
-    s=solve(offset,columns,y,w,**k);SEEN.append((y,columns[:,0]*w,y-expit(offset+columns@np.atleast_1d(s.coefficients))));return s
+    s=solve(offset,columns,y,w,**k);SEEN.append((y,columns[:,0]*w,offset,y-expit(offset+columns@np.atleast_1d(s.coefficients))));return s
 mt.solve_tilt=keep
 L=lambda:make_pipeline(PolynomialFeatures(2,interaction_only=True),LogisticRegression(C=1e4,max_iter=500))
 def one(a):
@@ -32,12 +32,12 @@ def one(a):
     except Exception as x: return k,str(type(x).__name__)+str(x)[:80],*[np.nan]*13
     tr=np.log(t1/t0);lo,hi=np.log(e.ci);s=replace(e,psi=float(e.log_psi),scale="difference",log_psi=None,skew_interval=True);l2,h2=s.ci
     # groups of treated rows by the sign of the gap between the two weights; cuts by the weight in the contrast
-    h=hd=0.;p1,p0=b[0].psi,b[1].psi;const=0.;(H1,e1),(H0,e0)=[(w,u) for y,w,u in SEEN if np.array_equal(y,Y)][:2]
+    h=hd=0.;p1,p0=b[0].psi,b[1].psi;const=0.;(H1,q1,e1),(H0,_,e0)=[(w,o,u) for y,w,o,u in SEEN if np.array_equal(y,Y)][:2]
     for sg in(-1,1):
         u=(A==1)&(np.sign(H1-H0)==sg)
         if not u.any(): continue
         const=max(const,float(Y[u].min()==Y[u].max()))
-        def part(l1,l0): m=abs(l1*H1-l0*H0)[u];return max(0.,(reach(m,m,Y[u].astype(float),n)/1.959963984540054)**2-np.sum((l1*H1*e1-l0*H0*e0)[u]**2)/n**2)
+        def part(l1,l0): m=abs(l1*H1-l0*H0)[u];y=Y[u].astype(float);q=q1[u];return max(0.,(max(reach(m,m,y,n),reach(-q,m,y,n,0),reach(q,m,y,n,1))/1.959963984540054)**2-np.sum((l1*H1*e1-l0*H0*e0)[u]**2)/n**2)
         h+=part(1/p1,1/p0);hd+=part(1.,1.)
     l3,h3=replace(s,variance=s.variance+h).ci
     c=np.asarray(b[0].influence_curve)-np.asarray(b[1].influence_curve);sd=np.sqrt(c.var()/n);dd=p1-p0-(t1-t0);ds=replace(s,psi=dd,influence_curve=c,variance=sd**2+hd);l4,h4=ds.ci
