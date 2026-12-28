@@ -7,13 +7,14 @@ C    the smaller of old and the same reading of the residuals (6ad822cd)
 A    old, without the part of each loading that lies along a silent direction
 AC   the smaller of A and the residuals
 N    no netting
+P    the rule of the library on the path, to compare with net_parts.patch
 """
 
 import numpy as np
 
-import cleverly.inference._silent_outcomes as rule
+from net_before import rule
 
-MODES = ("old", "C", "A", "AC", "N")
+MODES = ("old", "C", "A", "AC", "N", "P")
 
 
 def _sums(block, combination, floor):
@@ -68,10 +69,10 @@ def _shares(design, combination):
         for missing, *read in sides:
             old, residual, apart = (_explained(*read[k : k + 2]) for k in (0, 2, 4))
             net = (old, min(old, residual), apart, min(apart, residual), 0.0)
-            for mode, value in zip(MODES, net, strict=True):
+            for mode, value in zip(MODES[:-1], net, strict=True):
                 found[mode] += max(0.0, missing - value)
     reported = max(combination @ design.variance @ combination, 0.0)
-    for mode in MODES:
+    for mode in MODES[:-1]:
         missing = found[mode] / design.rows.count**2
         found[mode] = missing / (missing + reported) if missing + reported > 0.0 else 0.0
     return found
@@ -81,6 +82,5 @@ def read(estimate):
     """The silent share of an estimate under each reading, the largest over its splits."""
     parts = [_shares(part.design, part.coefficients) for part in estimate.deciding]
     out = {mode: max(part[mode] for part in parts) for mode in MODES}
-    own = max(part.silent_share for part in estimate.deciding)
-    assert abs(out["C"] - own) < 1e-12, "C is not the rule of the library"
+    out["P"] = max(part.silent_share for part in estimate.deciding)
     return out
