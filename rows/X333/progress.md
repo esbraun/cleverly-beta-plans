@@ -8,11 +8,10 @@
 - **Running jobs:** none.
 - **Reviews due:** the repeat of the [implementation review](implementation-review.md), whose findings are fixed, and the independent review, which should read the
   bootstrap accounting (R5).
-- **Open decisions:** Eric has not chosen between reporting the estimate without the singular fold's values
-  (recommended, what the plan describes), refusing such fits, and shipping only R2, R3, R5 and R6 now. A card is open in
-  the thread "Replace singular matrix error for rare features". Nothing may say or imply that he approved one.
+- **Open decisions:** none. On 2026-12-28 Eric chose to report the estimate without the singular fold's values
+  (R1, R4).
 - **Next step:** fix the findings of both reviews, clear the hold, merge the first PR. Then build R1 and R4 as
-  separate commits, which must not merge before he has chosen.
+  separate commits, which merge after their own reviews.
 
 ## Where the build differs from the plan
 
