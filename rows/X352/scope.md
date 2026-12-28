@@ -4,7 +4,7 @@ Opened on 2026-12-28 by [X334](../X334/plan.md), whose search found it. Not tria
 
 ## Finding
 
-A risk ratio of two policies that agree on most rows takes the Wald interval on the log scale. The outcomes in the rows where the policies differ decide it, and their skewness is not corrected. Numpy draws of the influence curve, 6,000 a law ([cells.py](../X334/evidence/cells.py)), over the 4,074 laws of X334. Samples in which one side of those rows shows a single outcome value are left out, because X334 withholds their interval.
+A risk ratio of two policies that agree on most rows takes the Wald interval on the log scale. The outcomes in the rows where the policies differ decide it, and their skewness is not corrected. Numpy draws of the influence curve, 6,000 a law ([cells.py](../X334/evidence/cells.py)), over 4,074 laws. Samples in which one side of those rows shows a single outcome value are left out of the table. With them the lowest coverage is .449, because the curve holds nothing of that side's variance. X334 adds a bound on it for the difference only.
 
 | expected outcomes of the rarer kind, smaller side | laws | lowest coverage | laws under .93 |
 | --- | ---: | ---: | ---: |
@@ -21,4 +21,4 @@ The difference of the same two policies, on the skew-widened t of X334, covers .
 ## What to settle
 
 1. Whether package fits show the same, and under which label.
-2. Whether the skew-widened t of the log curve repairs it. That changes an interval, so the row is statistical.
+2. Whether the skew-widened t of the log curve, with the added variance of X334, repairs it. That changes an interval, so the row is statistical.
