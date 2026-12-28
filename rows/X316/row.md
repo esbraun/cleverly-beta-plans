@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
-status: waiting for independent review of the finished G14 change at library 7a7542d6ce9e
+status: G14 change [reviewed](independent-review.md) at library `codex/x316-g14` @ 7a7542d6ce9e, no fault in it, but the branch must not be merged as it is
 owner: Codex X316
-next: Independent review of the finished G14 change at library 7a7542d6ce9e.
-hold: no merge, launch, registration, G51 or other adaptive work. Only the G14 change of [the amendment](g14-amendment.md), corrected by [its review](g14-review.md), may be implemented; the finished change then needs its independent review
+next: open a pull request with only the G14 change, as [the review](independent-review.md#a-pull-request-with-only-the-g14-change) describes, best under a row of its own; fix minor findings 2 to 5 there
+hold: no merge of `codex/x316-g14`, whose 63 earlier commits have no review from outside the row ([review](independent-review.md), finding 1), and no launch, registration, G51 or other adaptive work ([decision](g14-decision.md))
 ---
 
 ## Log
@@ -32,3 +32,4 @@ hold: no merge, launch, registration, G51 or other adaptive work. Only the G14 c
 - 2026-12-27: [G14 scope amendment](g14-amendment.md) ready for independent review. Rechecked the 1,600 recorded fits against the study. Frozen deployment keeps zero and the proposal keeps 1,592. Baseline and hold unchanged.
 - 2026-12-27: [Fresh independent review](g14-review.md) of the [G14 amendment](g14-amendment.md): 0 blockers, 2 majors, 4 minors. It clears exactly this change for implementation once findings 1 and 2 are corrected as the review writes them. The rest of the hold stays.
 - 2026-12-27: Corrected all six review findings and implemented the G14 exception at library 7a7542d6ce9e. Only the full width derivation joins the census. Partial counts stay local to their input. The finished change awaits independent review under the existing hold.
+- 2026-12-28: [Independent review of the finished G14 change](independent-review.md) at library 7a7542d6ce9e: 1 blocker, 0 majors, 4 minors. The change does exactly what was allowed and regains 1,592 of 1,600 labels. The blocker is the branch, which carries 63 earlier commits. The hold stays.
