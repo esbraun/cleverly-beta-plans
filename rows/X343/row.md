@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: waiting for independent review (repeat on the changes of plan rev 6)
+status: waiting for independent review (the separated top group of plan rev 7 only)
 owner: thread "Plan working-model fix for all-zero rows [X343]"
-next: the repeat of the independent plan review, on the changes of rev 6 only, then the code
+next: the short review of that clause, its constants, tests and two study cells, then the code
 ---
 
 ## Log
@@ -18,3 +18,4 @@ next: the repeat of the independent plan review, on the changes of rev 6 only, t
 - 2026-12-28: [independent challenge](independent-plan-review.md) of rev 5 and its [check](independent-plan-review-check.md): 0 blockers, 3 majors, 7 minors. The challenge of the plan found two majors: a contrast between two causes of a hazard fit is never withheld, and a continuous dose has no usable record. The check found the third (E1): a score's calibration slope is shown as `supported` and covers 0 to .30, so the row is S1 now. The slip in the competing-risk probe changes no decision, so nothing measured has to be redone. No hold. A repeat on the changes is due.
 - 2026-12-28: Plan rev 6 closes the confirmed findings of the [challenge](independent-plan-review-check.md): contrasts over causes, continuous doses and the slope of a score, each probed and with a study cell. The shared helpers (code rows 1 and 13) can start.
 - 2026-12-28: [repeat of the independent plan review](independent-plan-review-2.md) [checked](independent-plan-review-2-check.md): 0 blockers, 1 major, 3 minors, no hold. A silent top group spread below a gap keeps its interval; the check has a clause that closes it. If the plan takes the clause, one short review reads only that.
+- 2026-12-28: The [repeat](independent-plan-review-2-check.md) found 0 blockers and 1 major: a silent top group among spread values kept its interval. Plan rev 7 adds a separated top group to the rule, with two study cells.

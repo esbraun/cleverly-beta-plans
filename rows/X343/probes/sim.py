@@ -128,7 +128,7 @@ def part(D,y,g):
         h,W=np.linalg.eigh(own.T@own); A=W[:,h>1-1e-6]
         if A.shape[1]: out[m]+=own@A@(A.T@c)
     return out
-TIE=.8; Z=1.; CAPE=True; NET=True; BOUND=True; ENT=True
+TIE=.8; GAP=.5; Z=1.; CAPE=True; NET=True; BOUND=True; ENT=True
 def eff(x): return (x@x)**2/np.sum(x**4)
 def one(l,eta,ep,y,s2,c):
     """per side: silent variance, excess of the varying leading set, its variance"""
@@ -145,7 +145,11 @@ def one(l,eta,ep,y,s2,c):
             if np.ptp(y[G])<=tol and ((len(G)>2) or same.mean()>=.05):
                 S+=vb(l[G],v)*np.sum(eta[G]**2); used[G]=True
             elif np.ptp(y[G])>tol:
-                e=eta[G]**2*((y[G]-y[G].mean())**2-vy); E=e.sum(); V=np.sum((eta[G]**2*(y[G]-y[G].mean())**2)**2)
+                K=G; q=np.abs(l[o]); j=np.flatnonzero(q[1:]<=GAP*q[:-1])   # a top group above the first gap, with half of the side
+                if len(j) and j[0]>1 and cs[j[0]]>=.5*cs[-1]:
+                    H=o[:j[0]+1]
+                    if np.ptp(y[H])<=tol: S+=vb(l[H],y[H][0])*np.sum(eta[H]**2); used[H]=True; K=np.setdiff1d(G,H)
+                if len(K) and np.ptp(y[K])>tol: e=eta[K]**2*((y[K]-y[K].mean())**2-vy); E=e.sum(); V=np.sum((eta[K]**2*(y[K]-y[K].mean())**2)**2)
         for v in np.unique(y[(ep!=0)&~used]):
             q=(ep*sg>0)&~used&(np.abs(y-v)<=tol)
             if q.any(): S+=vb(ep[q],v)*np.sum(ep[q]**2)
