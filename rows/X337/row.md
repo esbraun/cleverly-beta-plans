@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: study registered, 106 of 108 gates pass; screen, probe and reviews closed; one control of longitudinal-mtp in rerun; change at cleverly-tmle `claude/project-thread-mf2t03` `ad53fe10`
+status: all studies closed; main merged in at cleverly-tmle `claude/project-thread-mf2t03` `a40e3fc1`; two blockers of the independent look at the merge being checked
 owner: thread "Build wide-bounds interval fix [X337]"
-next: read that rerun, then the docs review, full CI and the merge
+next: take the checked patch, then a merge slot, the PR, full CI and the merge
 ---
 
 ## Log

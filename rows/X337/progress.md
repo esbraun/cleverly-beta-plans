@@ -2,13 +2,12 @@
 
 ## Current state
 
-- State: the declared study is registered, and the screen and its probe are closed. All reviews are closed. The probe found one defect, in fits with `node_bounds=`; it is fixed at `d6dc58b6`.
-- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `ad53fe10`. The study branch `claude/project-thread-31bgud` at `70b16911` holds it and the rerun, so it fast-forwards.
+- State: every study, screen and probe is closed. Main (`ad1a0f39`) is merged in, which joins this change with X351. The independent look at that merge reports 2 blockers and 1 minor; a checker is writing a patch.
+- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `a40e3fc1`.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: none. The [rerun](brief-rerun-mtp.md) of `longitudinal-mtp` is registered. The overfitting control is red, and nothing else changed ([study-phase.md](study-phase.md)).
-- Frozen: no library change that moves an estimate, because the recorded studies rest on this one.
-- Open decisions: none. The owner of the red control is the roadmap row `X337-overfitting-control`, threshold unchanged.
-- Next step: merge the study branch and main, docs review, a merge slot, the PR and full CI.
+- Running jobs: none.
+- Open decisions: whether the floor's dependence on how a user codes a discrete column is closed or stated as a limit. A new grouping rule moves working-model fits and needs refits.
+- Next step: take the patch, docs check, ask for a merge slot, the PR and full CI. Then tell the coordinator, because X345 and X347 wait.
 
 ## Decisions made while building
 
@@ -68,3 +67,6 @@ One dated entry per step, newest last.
 - 2026-12-28: probe shards 4 and 5 read, so the probe is closed. Only the rerun of `longitudinal-mtp` holds the merge.
 - 2026-12-28: independent review of `d6dc58b6` checked: no blocker or major left, no estimate moves, no repeat due. Its patch (a sentence on the fallback without a limit, and tests that read the likelihood) is taken unchanged at `ad53fe10`.
 - 2026-12-28: the rerun of `longitudinal-mtp` is registered at `70b16911`: the in-sample overfitting control is red (SE ratio 1.199, coverage .9604), and nothing else changes. The study phase is finished.
+- 2026-12-28: rerun of `longitudinal-mtp` registered: the in-sample overfitting control has lost its power (SE ratio 1.199, coverage .960). Owner on the roadmap: `X337-overfitting-control`, margins unchanged.
+- 2026-12-28: main merged at `3267dcb4`. The coding-free solves of X351 take the resolved floor and the check for a score without a solution. Six studies new on main are screened: five do not move, `few-cluster-longitudinal-msm` moves in one of 25 draws by 4e-5 SE.
+- 2026-12-28: own review of the merge: 0 blockers, 0 majors, 3 minors. A clustered estimate without a solution keeps its status, so no plug-in interval shows (`a40e3fc1`). The third point is older and is X374.
