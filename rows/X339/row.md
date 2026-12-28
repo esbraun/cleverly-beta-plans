@@ -1,8 +1,8 @@
 ---
 priority: S3
 title: [Stop point working-model floors from covering unequal weights and site-level terms](scope.md)
-status: free for implementation, plan final (rev 4)
-owner: thread "Stop working-model intervals borrowing unmeasured floors [X339]"
+status: free; plan rev 4 final; implementation next
+owner: none
 next: implement [plan.md](plan.md) in a fresh thread, in the order of its section 8. No study run is needed. The finished change needs the independent review before it merges.
 ---
 
