@@ -49,7 +49,7 @@ Take a history cell with probability $g$ under the plan, a correct cell mean as 
 - The same rule for means, contrasts and coefficients.
 - Or a documented limit with these numbers, if no rule separates the two.
 
-**Amended with plan rev 14, 2026-12-28; it waits for the owner's agreement.** The first line becomes:
+**Amended with plan rev 14, 2026-12-28; agreed by Eric the same day.** The first line becomes:
 
 - Intervals with a ratio of at least .95 cover at least .925 where the unclipped fit does, and no less than it by the declared margin.
 - An interval with a lower ratio is shown only when the clipped part of the population is small. It then covers about .90, and less where a dozen or fewer followers or clusters carry the clipped weight.
