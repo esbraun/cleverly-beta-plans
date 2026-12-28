@@ -3,7 +3,7 @@ priority: S2
 title: [Say how far the optimal rule's value interval can be trusted as covariates grow](scope.md)
 status: code written, both reviews answered, main merged at cleverly-tmle 0fd0349e; the study waits for X332
 owner: thread "Build optimal-rule interval fix [X331]"
-next: the study of plan section 5 once [X332](../X332/row.md) is on main
+next: the study of plan section 5 once [X332](../../archive/closed/2026-12-28-X332.md) is on main
 ---
 
 ## Log
