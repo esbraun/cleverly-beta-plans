@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: repeat of the independent review checked at cleverly-tmle `99c12bd271e9` (PR 1344): one tested patch to apply; branch `claude/project-thread-mb414w`
+status: first part reviewed, nothing open at cleverly-tmle `56342e9b77fa` (PR 1344); merges after cleverly-tmle 1340; branch `claude/project-thread-mb414w`
 owner: thread "Build rare-feature fix for working models"
-hold: no merge until the stratum fix is pushed and read ([check](independent-review-repeat-check.md))
-next: apply `evidence-review/stratum_count.patch`, then the hold is cleared; then merge PR 1344 after cleverly-tmle 1340. The repeat of the implementation review is done. R1 and R4 wait for the owner's choice
+next: merge PR 1344 after cleverly-tmle 1340 with green CI. R1 and R4 wait for the owner's choice
 ---
 
 ## Log
@@ -26,3 +25,4 @@ next: apply `evidence-review/stratum_count.patch`, then the hold is cleared; the
 - 2026-12-28: [independent review](independent-review.md) of the first part and its [check](independent-review-check.md) at `f7f3e0af`: 1 blocker, closed there, 1 major, 3 minors. The blocker is the one the implementation review found as well. The major was found by the independent review of the finished change and is open: under fold targeting the failure of a fold's own report counts as a lost working model, and withholds an interval that the plan's R5 does not cover. The hold stays for the repeat on that fix.
 - 2026-12-28: the open major and two minors of [the check](independent-review-check.md) are fixed at `99c12bd271e9` with its tried patch. The repeat that reads finding 2 and clears the hold is due.
 - 2026-12-28: [repeat of the independent review](independent-review-repeat.md) at `99c12bd2` and its [check](independent-review-repeat-check.md): 1 major. The fix of finding 2 also stopped counting a stratum that the model's own rank check refuses. A tested patch is in `evidence-review/stratum_count.patch`. The hold stays until it is on the branch.
+- 2026-12-28: hold cleared. The commit `99c12bd2..56342e9b` was read against `evidence-review/stratum_count.patch` and is the same.
