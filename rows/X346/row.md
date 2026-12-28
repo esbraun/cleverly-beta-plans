@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Make a result own its data and its learners](scope.md)
-status: "part A is on main (pull request 1342); part B is pull request 1348, in CI"
+status: "done: part A is pull request 1342, part B is pull request 1348"
 owner: part A thread "Stop results reading edited data [X346]"; part B thread "Stop results reading edited learners [X346]"
-next: "part B: merge pull request 1348 once every CI job on its head is green, then close the row"
+next: "none"
 ---
 
 ## Log
@@ -28,3 +28,5 @@ next: "part B: merge pull request 1348 once every CI job on its head is green, t
 - 2026-12-28: [implementation review](implementation-review-part-b.md) of part B: 0 blockers, 2 majors (a prefitted learner inside a dict stayed shared; two tests could not fail), 7 minors, all closed at `d2798f322`.
 - 2026-12-28: [independent review](independent-review-b.md) of the finished part B and its [check](independent-review-b-check.md) at `16edcbdd`: 0 blockers, 2 majors, 6 minors. The review of the finished change found the majors: a prefitted model in a dict stayed shared (main does the same; closed at `d2798f32`), and the parity test of `refute` compared a one-line text (closed by the [patch](evidence-review/part-b-fix.patch), for `16edcbdd`). Hold lifted, no repeat.
 - 2026-12-28: part B: the checked patch taken unchanged at `e4da3c0f5`; pull request 1348 opened. Stop rule on `16edcbdd`: 0.31% to 0.35%, limit 1%. Left open by the check as optional: items of an object Series and a `bytearray` regimen stay shared, and the learner label of a `RandomState` holds its address.
+- 2026-12-28: full CI on 1348 found two defects that both reviews missed, closed before the merge: a joint learner (`TDTransformer`, `fit_panel` and no `fit`) was not copied, and `refute` failed on a user's wrapper around an estimator. The local checks had left out the torch tests and `test_refutation_gate.py`.
+- 2026-12-28: part B merged, pull request 1348, merge commit `1866b62e`, every CI job green on `e103987d`. Merged with main at `a8c1f366`, the static tier and the targeted tests passed.
