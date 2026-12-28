@@ -26,3 +26,4 @@ One dated entry per step, newest last.
 - 2026-12-28: stop rule: `stop_rule.py` at n = 600, in-sample `Ridge` and `LogisticRegression`, one thread, five batches of 40: placebo 0.31%, random common cause 0.30%, subset 0.33%. Limit 1%, not met.
 - 2026-12-28: part A merged, pull request 1342.
 - 2026-12-28: implementation review of part B: 0 blockers, 2 majors, 7 minors, closed at `d2798f322`. Independent review back; its check is pending.
+- 2026-12-28: minors 5 to 7 of the independent review closed at `16edcbdd7`, on top of `d2798f322` and main: a series is copied without its `attrs`; a refit inside a fit reuses the copies of that fit (tests count one copy per learner); the user guide lists the attributes of a user's subclass. The release notes are in the pull request body. Findings 1 to 4 wait for the check.
