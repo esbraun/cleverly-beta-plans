@@ -19,3 +19,11 @@ Run from a cleverly-tmle checkout with `PYTHONPATH=src:.`, Python 3.13 and one B
 - `change_coverage.py ROWS ATOMS DEGREE DRAWS`: finding 3. Coverage of the limits.
 - `change_panel.py`: finding 4. `change_match.py`: finding 5, 20 keys.
 - `change_study_keys.py`: a hash of one key of every cell and one primary fit, equal before and after.
+
+# Scripts of the check of the repeat review
+
+"Before" is cleverly-tmle `848d8ce6`, "after" is that commit with `repeat-fix.patch`.
+
+- `repeat_fuzz.py SEED CASES`: random pipelines of one to three steps, each count against the rank of its design (seeds 1 and 2, 700 cases each, `repeat_fuzz-*.log`).
+- `repeat_monotone.py MAIN`: each repaired count is main's count or no count. `MAIN` is `src/cleverly/_design_width.py` of `6c3037ae`.
+- `repeat_public.py`: the review's cases through public fits. `change_study_keys.py` was run again.
