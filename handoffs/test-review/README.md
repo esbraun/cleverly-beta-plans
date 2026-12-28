@@ -46,8 +46,10 @@ Findings are proposals until verified. The fixes land in cleverly-tmle pull requ
 
 - cleverly-tmle PR 1336, merged 2026-12-28: list and wording checks removed, the `static` tier and the
   `preflight` job.
-- cleverly-tmle PR 1337: the findings of all 20 batches, and five small library faults they showed.
+- cleverly-tmle PR 1337: the findings of all 20 batches.
   Four independent reviews: no blocker, one major (fixed), nine minor (fixed or stated in the PR).
+- cleverly-tmle PR 1338: five small library faults that the review showed. Waiting for independent
+  review, because two refusals change.
 
 ## Left open, no owner yet
 
