@@ -91,3 +91,19 @@ By a session that did not write them. No blocker.
 | an isotonic average can show an interval that the band leaves out | nit | no change: the band is then the stricter of the two |
 
 Right: the band over the estimates that are left, the printed shares, and each new test fails when its fix is taken out.
+
+## Review of plan rev 10 in the code, commit `452e02c1`
+
+By a session that did not write it.
+
+| finding | severity | what became of it |
+| --- | --- | --- |
+| a sequential IPW contrast is netted, though a weighted mean predicts its own value in an empty history: coverage .41 where the sum withholds | blocker | fixed: a fit without outcome regressions keeps the sum. Test on the reviewer's law |
+| `SequentialGComputation` with its default models reports a share of 0 where the diagnostic treatment model is singular, so nothing is withheld. Older than rev 10 | major | fixed: a weight that is not finite makes the share unknown, which withholds, and the warning says so. A policy that gives nobody the empty level keeps a share of 0 |
+| an infinite shift of one mean could be read as 0 when two others share a saving | minor | fixed, with a test |
+| terms by unit and level are held at visits that no reported horizon ends at | minor | fixed: only at reported horizons |
+| the docs leave out some fits that keep the sum | minor | fixed: a list |
+| the two coverage numbers in the docs cite no test or artifact | minor | no change: the docs give the law, the sample size and the number of samples, and `plan.md` section 17 and `plan-review-7.md` have the rest |
+| the unit terms are stored on fits with no contrast to read them | nit | fixed |
+
+Right: the shift of reported and formed contrasts on `LTMLE`, `SDR`, ratio trims, bounds, clusters, jackknife, two causes, fitted and modified policies; the net mass against a moved outcome model; repeats, bootstrap, truncation replay and saved results.

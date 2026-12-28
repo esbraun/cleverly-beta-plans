@@ -6,7 +6,7 @@ An empty history is a level that the stochastic plan gives (0 or the top) after 
 levels that some unit at risk has, and that nobody received. With ``fit``, every draw with one is
 fitted by the study's own fits, and each declared estimate that the rule newly withholds is listed.
 """
-import sys, time, warnings
+import os, sys, time, warnings
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from tests.studies import clustered_panel_laws as law, few_cluster_longitudinal_designs as D
@@ -27,6 +27,7 @@ def empty(de, d):
 
 def main():
     out, names, js, span = sys.argv[1:5]; first, last = map(int, span.split(":")); fits = sys.argv[5:] == ["fit"]
+    if os.path.exists(out): return  # screened already
     for name in names.split(","):
         de = law.DESIGNS_BY_NAME[name]
         for sizes in ("equal40", "unequal40"):
