@@ -46,7 +46,9 @@ Changing the second to three arms yields two unlabelled predictions (68,472 and 
 `_planned_fits.py::PlanBuilder.absorb` scopes rows but `note` deduplicates bare text.
 
 Pass an optional candidate name from `exposure_ranking.py::rank_exposures_plan` through
-`estimators/tmle.py::_planned_fits` and its private planning helpers to `_plan_memory_note`.
+`estimators/tmle.py::_planned_fit_levels` and its private planning helpers to `_plan_memory_note`.
+Use this prepared-data route because `_fit_defaults` forwards every keyword
+of `_planned_fits` to data preparation and its signature must match `fit`.
 Label only the memory note before absorption. Explain once in the ranking plan, its
 docstring and `rank-exposures.md` that each check excludes joint adjustment and accumulated
 results. Keep the retention advice for both `keep_fits` modes. Leave standalone
