@@ -4,21 +4,21 @@ PRIORITY: fix study. Mid-size model, medium effort. Mechanical work only: change
 anything to change a result.
 
 - **Placement: one cloud runner with 4 cores.** Python only.
-- **Work, from trial fits on 4 busy cores:** about 18 CPU-hours, so 4.5 to 5 hours of fitting and about 6 hours to the pushed result.
+- **Work, from trial fits on 4 busy cores:** about 19 CPU-hours, so about 5 hours of fitting and about 6 hours to the pushed result.
   C2 is 5.2 of them, C6 4.7, C1 2.5 and C3 2.3. A process takes at most 330 MB.
 - It decides which cells the study declares, and is no part of its evidence.
 - **Budget stop:** when the run has fitted for more than 10 hours, stop it, push what it holds and report.
 
 ## Setup
 
-The run uses commit `ff82e245feada43d04ecdfa6b1954190fe888f28` of cleverly-tmle, on the row's branch `claude/project-thread-qairtg`.
+The run uses commit `f1fe16cfb24cf6492b647eae4183f3843e2e3a87` of cleverly-tmle, on the row's branch `claude/project-thread-qairtg`.
 Run it on **your own session's development branch**, which stays at that commit. Every push of results goes to `<your branch>-ckpt`.
 
 ```bash
 cd /home/user/cleverly-tmle
 BR=<your development branch>
 git fetch origin claude/project-thread-qairtg
-git checkout -B $BR ff82e245feada43d04ecdfa6b1954190fe888f28
+git checkout -B $BR f1fe16cfb24cf6492b647eae4183f3843e2e3a87
 git push -u origin $BR
 uv sync --locked --extra dev
 cat > $HOME/x340.env <<ENV
@@ -70,7 +70,7 @@ python3 /home/user/cleverly-beta-plans/tools/wait_run.py --pid $(cat $HOME/x340.
 
 - Never end your turn while the run goes on: an idle cloud machine restarts and kills it. If the long timeout is refused, use
   `--max-minutes 9` with timeout `600000`, and say so in the report.
-- The run has 2,232 blocks. The first ones are the slow cells, so their count is no measure of the time left.
+- The run has 2,952 blocks. The first ones are the slow cells, so their count is no measure of the time left.
 - **Relaunch after a stop.** Run the same command with the same `--output`: finished blocks are kept. A new machine first restores them:
   `git fetch origin $BR-ckpt && git show FETCH_HEAD:x340-pilot.tar.gz | tar -xz -C $HOME`. Keep the commit and the installed code as they
   are: a block's name holds a digest of the source, and another source starts from nothing.
@@ -78,7 +78,7 @@ python3 /home/user/cleverly-beta-plans/tools/wait_run.py --pid $(cat $HOME/x340.
 
 ## After the run
 
-1. The log holds `2,232 of 2,232 blocks` and ends with the tables of gates, readings, failures and decisions. `git status -s` must be empty.
+1. The log holds `2,952 of 2,952 blocks` and ends with the tables of gates, readings, failures and decisions. `git status -s` must be empty.
 2. Run `$HOME/x340-ckpt.sh` once more. If the push fails with "commit_refs", push through the REST git data API: `git/blobs`, `git/trees`,
    `git/commits`, then `-X PATCH git/refs/heads/<branch>-ckpt`.
 

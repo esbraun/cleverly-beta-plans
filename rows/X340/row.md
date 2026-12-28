@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: the independent review of the finished change (cleverly-tmle `6952f661`, PR 1329) is checked, 0 blockers and 1 major; its fixes are next, and the owner's answer on a coverage of about .90 is open
-hold: no launch and no merge of cleverly-tmle PR 1329 until the fixes of the [check](independent-review-check.md) have their short repeat
+status: the reach is coded, reviewed and pushed (cleverly-tmle `f1fe16cf`, PR 1329); all six findings of the independent review are fixed; its short repeat is due, and the owner's answer on a coverage of about .90 is open
+hold: no launch and no merge until the short repeat of the independent review ([check](independent-review-check.md)) is clean
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: the six fixes of the [check](independent-review-check.md), a short repeat on findings 1 to 4, a new [runner brief](brief-pilot.md), then the pilot. If the owner refuses, the reach comes out, the ratio decides alone, and findings 1, 3, 4 and 5 fall away
+next: the short repeat, then the pilot ([brief](brief-pilot.md)), the declaration, the run and the registration. If the owner refuses .90, the reach comes out and the ratio decides alone
 ---
 
 ## Log
@@ -33,3 +33,4 @@ next: the six fixes of the [check](independent-review-check.md), a short repeat 
 - 2026-12-28: [plan](plan.md) rev 15 [answers the repeat](plan-remediation-12.md). The error size is the largest of four root mean squares, so that no single follower hides the others. One more confirmed blocker in the reach ends it, and the ratio then ships alone.
 - 2026-12-28: [second repeat](independent-plan-review-repeat-2.md) on rev 15 and its [check](independent-plan-review-repeat-2-check.md): 0 blockers, 1 major, 1 minor. The new definition closes the blocker, and a new seed repeats the numbers. The major is text: the variance bound of section 2 is false (1.25 against 1.20) and goes. The ban on code is lifted.
 - 2026-12-28: [independent review](independent-review.md) of the finished change (`6952f661`) and its [check](independent-review-check.md): 0 blockers, 1 major, 5 minors, all found by the review of the finished change. The major: no test fails when the reading of the followers with a raw 0 is removed from the reach. The end condition of the reach is not met. The fixes change study gates and the plug-in error of withheld estimates, so a short repeat is due before the pilot.
+- 2026-12-28: the reach is in the library and passed the repeat of the implementation review. Its replays ([results](evidence/final/README.md)) raise three cluster floors to 40 and move no gate. `f1fe16cf` fixes the six findings of the independent review: a gate on the added draws of B1, a gate `decision`, a pilot rule, the standard error of withheld estimates, a pinned test and the rounding of the warning.
