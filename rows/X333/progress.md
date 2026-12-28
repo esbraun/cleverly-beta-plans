@@ -3,7 +3,7 @@
 ## Current state
 
 - **State:** R2, R3, R5 and R6 of [plan.md](plan.md) rev 6 are built, documented and pushed. R1 and R4 are not written.
-- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `f7f3e0afcec0`, merge base `e5b8b2c1`.
+- **Branches:** `claude/project-thread-mb414w` in cleverly-tmle, head `99c12bd271e9`, merge base `e5b8b2c1`.
 - **Open PRs:** cleverly-tmle 1344, with the body [pr-body.md](pr-body.md). It must not merge while the row has a hold.
 - **Running jobs:** none.
 - **Reviews due:** the repeat of the [implementation review](implementation-review.md), whose findings are fixed, and the independent review, which should read the
@@ -58,3 +58,4 @@ One dated entry per step, newest last.
 - 2026-12-28: claimed for implementation. R2, R3, R5 and R6 built, with docs and tests, and pushed at `e10062d36b03`.
 - 2026-12-28: implementation review: 1 blocker, 3 majors, 3 minors; all fixed at `f7f3e0afcec0`; PR 1344 opened.
 - 2026-12-28: [repeat review](implementation-review-r2.md) of the fixes: merge, 0 blockers, 0 majors, 1 minor (a test, added). Main is merged in locally; PR 1344 waits for the findings of the independent review and for cleverly-tmle 1340, which merges first and conflicts in the imports of `_strata.py`. The next push holds the merge of main, the added test and the change that names a stratum only when a refusal needs it.
+- 2026-12-28: the patch of [the check](independent-review-check.md) applied and pushed at `99c12bd271e9`; its new test fails without the `tmle.py` part. The commit is `git diff 7a19cda9..99c12bd271e9`.
