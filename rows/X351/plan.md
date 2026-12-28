@@ -1,6 +1,6 @@
 # X351 plan: targeting steps that do not depend on the units of a projection's basis
 
-Rev 4, 2026-12-28, after the independent challenge ([check](independent-plan-review-check.md)). Code read at cleverly-tmle `581e1a3a`. S2, statistical
+Rev 5, 2026-12-28, after the independent challenge ([check](independent-plan-review-check.md)) and its repeat ([check](independent-plan-review-repeat-check.md)). Code read at cleverly-tmle `581e1a3a`. S2, statistical
 ([early challenge](../../guide/early-challenge.md)): it changes estimates, intervals and convergence verdicts of the
 fits section 1 lists.
 
@@ -41,7 +41,7 @@ own answer ([X356](../X356/scope.md)), and `DRTMLE` keeps today's steps until th
 badly scaled basis (V coded 50,000 to 70,000) also stays: it is a refusal, not a wrong number.
 
 **Range of the claim.** Freedom from the coding is claimed for recodings that the shipped rank check accepts, on fits that pass X333's R2, with no whole design below 1e-6 of unit
-size. Newton keeps two inner tests on raw columns (`iterative.py:1470`, `:1502`): the whole design times 1e-8 moves a slope by 0.001 standard errors, on main as well. Keeping the default
+size and no modifier shifted by more than 1,000 of its SDs. At 10,000 SDs the largest move seen in the hazard walk was 1.0e-6 standard errors. Newton keeps two inner tests on raw columns (`iterative.py:1470`, `:1502`): the whole design times 1e-8 moves a slope by 0.001 standard errors, on main as well. Keeping the default
 solver bit for bit is worth more than that case.
 
 ## 2. Theory
@@ -107,8 +107,11 @@ sample covariance (`ddof=1`), and `n_u` the units.
   Its `G` is the same matrix on person-time: `P_n w Σ_{k,l} h_m h_m'` over the nodes `k` where the unit is at risk and the causes `l`, with `h` the clever
   covariate of each coefficient at the initial hazards, held fixed. `direction` (`hazard.py:3218`), called with the `m`-th unit vector, gives a row for every treatment level or path.
   `h_m` is the row at the unit's observed level, read through `inputs.at_observed` (`:735`) as the score reads it. A sum over levels is free of the coding too, but makes the rule looser.
-- *The ridge of the hazard walk.* The metric adds `1e-12 I` to a covariance in raw columns. Under a declared rule, where the walk stops short, it becomes `D(R + 1e-12 I)D`, with `D` the SDs and `R` the correlation matrix,
-  floored the same way. The default test keeps today's bits: its largest move was 2e-6 standard errors, with the whole design times 1e-6.
+- *The ridge of the hazard walk.* The metric adds `1e-12 I` to a covariance in raw columns. Under a declared rule, where the walk stops short, the metric becomes `C + 1e-12 t G`,
+  with `C` the covariance as today, `G` the matrix of the point above and `t = tr(G⁺C) / p`. A recoding `B` carries both terms along and leaves `t` alone. The floor on the variances is dropped there, because `G` does its work.
+  A ridge scaled to each column is not enough: a modifier shifted by 10,000 SDs moved the interaction by up to 0.014 standard errors. With `G` it moves by at most 7e-9 at 1,000 SDs and 1.0e-6 at 10,000, and by nothing with the
+  whole design times 1e-4 ([ridge_real.py](evidence/ridge_real.py), two seeds, the design's own `G`; `h` reproduces the walk's score to 6e-14). The default test keeps today's bits: its largest move was 2e-6 standard errors, with the
+  whole design times 1e-6, and 1e-9 with the shifts.
 - *Solved is met.* When `s` is outside the range of `C`, the joint ratio is infinite. When one row carries a direction
   the ratio is `log n_u` however small the score is. So a rule is also met when the default test is met. The bound above does
   not hold for such a direction, but its residual is then at solver tolerance.
@@ -122,15 +125,17 @@ sample covariance (`ddof=1`), and `n_u` the units.
 
 **The default test.** For a projection, the one-step walk and the bounded walk stop at
 
-`√(sᵀG⁺s) ≤ max(tol / L, 1e-13)`, with `L² = max_i h_iᵀG⁺h_i` over the scored rows of positive weight.
+`√(sᵀG⁺s) ≤ tol / L`, with `L² = max_i h_iᵀG⁺h_i` over the scored rows of positive weight.
 
 - *Why.* The relative score of a raw column reads the coding: in the column `V + 2` the intercept hides the score of a rare feature. With 2% to 5% of the rows carrying the feature, codings 0/1 and
   1/0 differed by up to 0.96 standard errors at `tol=1e-3` under rev 3, and by up to 5.8 on main.
 - *It implies the score table.* For any combination `a`, `|aᵀs| ≤ √(aᵀGa) √(sᵀG⁺s)`, and `aᵀGa ≤ max_i|h_iᵀa| · P_n w|Ha| ≤ L √(aᵀGa) · P_n w|Ha|`. So `|aᵀs| / P_n w|Ha| ≤ L√(sᵀG⁺s)`: the relative score of every
   column of every coding is at most `tol`, and `converged` agrees with the table.
-- *The floor.* `L` is large only when a row of tiny weight carries a direction alone. At a weight of 1e-6 of the mean, `tol/L` falls below what rounding leaves, and 9 of 20 recoded fits read as unsolved
-  ([tiny_weight.py](evidence/tiny_weight.py)). With the floor all 20 are solved. It acts only for `L` above 1,000 at the default `tol`, and there a column's relative score can stay above `tol`, at up to `1e-13 L`. At
-  weights of 1e-9 and less a recoded fit can still end unsolved, and warns. The predictions of all other rows then agree to 1e-11.
+- *The sum.* The whitened score is summed in the whitened basis, `mean of w r (H T)` with `math.fsum`, for the acceptance of a step and for the test alike. It may not come from the summed scores of the raw
+  columns: a shifted column leaves its rounding there, and whitening enlarges it. With one row of weight 1e-6 of the mean carrying a feature alone, the raw sum left 9 of 20 recoded fits unsolved
+  ([tiny_weight.py](evidence/tiny_weight.py)), and this one leaves none ([direct.py](evidence-review/direct.py)). A pairwise sum gave the same 20 of 20. The code may use it in place of `fsum` only if it also passes the two laws of
+  [one_row.py](evidence-review/one_row.py).
+- *The limit.* At weights of 1e-9 of the mean and less, on a row that carries a direction alone, a fit can end unsolved, and warns. The predictions of the other rows agree to 1e-14.
 - *What it does not do.* A loose `tol` still leaves a residual, now the same at every coding: up to 1.6 standard errors at 0.005.
 
 `converged` is true when this test, or the declared rule, holds. "The default test" means this one for those two walks, with the fixed tolerance above under a declared rule. Newton and the hazard walk keep the raw relative score:
@@ -215,7 +220,7 @@ coefficient.
    standard error under the repair and no rounding tie explains it, the theory above is wrong, and the options D1 to D3 are
    refused for projections instead.
 
-5. **After the challenge.** [fix.py](evidence-review/fix.py) adds the repairs of rev 4 to the prototype, without the floor. All 480 fits of `hard.py`, the 54 settings of `after.py` and 192 bounded fits at each of
+5. **After the challenge.** [fix.py](evidence-review/fix.py) adds the repairs of the default test and of `target_weights=True` to the prototype. All 480 fits of `hard.py`, the 54 settings of `after.py` and 192 bounded fits at each of
    `tol` 1e-10 and 1e-3 converge ([again.py](evidence-review/again.py), [bounded.py](evidence-review/bounded.py)). The prototype cut singular values where the plan cuts eigenvalues; with the planned cut the 54 estimates are the same.
 
 **The log ratio.** With the default solver and fold targeting, 7 of 60 log-ratio fits moved with the coding by up to 2.6e-4 of a standard error, because the
@@ -236,7 +241,7 @@ and the reason why the claims of this row for the log-ratio scale need R6 on mai
    `Submodel(` and `replace(` call.
 2. New `fluctuation/_basis.py`: `Whitening`, built from `(x, weights)` on the scored rows. It scales each column to unit
    weighted mean square, takes the SVD, and drops directions below 1e-10 of the largest singular value. It gives `T` with
-   `TᵀAT = I`, so `A⁺s = T(Tᵀs)`, and offers `norm(s)`, `direction(s)` and the largest leverage `L`. A second one is built for `G`. It also holds the column scaling of the `target_weights=True` form,
+   `TᵀAT = I`, so `A⁺s = T(Tᵀs)`, and offers `norm(s)`, `direction(s)`, the whitened score from the rows, and the largest leverage `L`. A second one is built for `G`. It also holds the column scaling of the `target_weights=True` form,
    in a helper beside `fitting_form` that only free-basis walks call. Coefficients and scores stay in the
    user's columns: only steps and norms use `T`. The rank cut is the one X333 plans for `update_identified`; the
    row that lands second reuses the first one's helper.
@@ -252,8 +257,8 @@ and the reason why the claims of this row for the log-ratio scale need R6 on mai
    `rule_ratio` holds the joint ratio, or the statistic of the default test over its bar at the fixed tolerance when that is smaller, so it is at most 1 exactly when `converged` is true. `_ratio_bar`
    (`validation/score.py:899`) already reports a ratio that the columns do not reproduce against a bar of 1.
    `ruled_warning` says "largest score over its threshold, over every combination of the terms".
-6. `longitudinal/hazard.py:3965`: when `combination` is set, `_rule_state` uses the joint rule on the contributions of section 2, which it takes from one helper shared with `:5254`. `_full_metric` (`:4323`) takes the
-   scaled ridge under a declared rule. The walk is otherwise the shipped one. In the check the rule cost 0 to 30 more steps in about 2,000.
+6. `longitudinal/hazard.py:3965`: when `combination` is set, `_rule_state` uses the joint rule on the contributions of section 2, which it takes from one helper shared with `:5254`. Under a declared rule the
+   metric is `C + 1e-12 t G`, built once at the initial hazards beside `_full_metric` (`:4323`), with the `G` that `sample_size` reads. The walk is otherwise the shipped one. In the check the rule cost 0 to 30 more steps in about 2,000.
 7. `estimators/tmle.py`, `_solve_projection` (`:10725`): one warning when the alternation did not settle: `projection.converged` of the joined record is false. `failure` alone is not enough, because it is set above a fixed 1e-6 and a
    settled fit at `tol=1e-3` holds it too. The folds are solved with `warn=False`, so a
    warning inside `solve_with_projection` would be lost or shown once a fold.
@@ -279,7 +284,8 @@ If it carries R6, default log-ratio projections, and curves on that scale, move 
   zeros under `one_step`. A full mixing `B`, not only shift and scale.
 - *First, the inputs that broke rev 3.* A feature in 2% and in 5% of the rows at 0/1, 1/0 and `V + 2`, `tol` 1e-3 and 0.005, on both walks (mutation: the raw relative score). One dose column in two units and four disjoint cells with
   one column times 0.1 and 10, `target_weights=True`, both declared rules (mutation: the scaling taken out). The hazard ratio against the covariance of the reported influence curves, on a law with a strong modifier (mutation: curves centred by cell).
-- *Default test.* A solved fit has every column's relative score at most `tol`, at each coding. The floor: one row of weight 1e-6 carries a feature, and both codings converge (mutation: no floor).
+- *Default test.* A solved fit has every column's relative score at most `tol`, at each coding. The sum: the two laws of `one_row.py`
+  at `V`, `V + 1.2` and `V + 1.3`, through the solver's own sum (mutation: whiten the raw sum).
 - *Controls that must fail:* `T` replaced by the identity; `T` without its rotation (diagonal scaling only); one raw threshold per column; the raw
   norm in the acceptance step, under the default test on the rare-outcome or poor-overlap law, because it passes on easier ones.
 - *Loose `tol`.* Under each declared rule and each solver, `tol=0.05` gives the fit of `tol=1e-10`, a fixed `step_bound=0.05` that never settles included. Not on the log-ratio scale, whose alternation reads `tol`. Mutations: the raw `tol` in the rule, and in the stall exit.
@@ -297,7 +303,8 @@ If it carries R6, default log-ratio projections, and curves on that scale, move 
 - *Nothing else moves.* The replay of `architecture-invariants.md` ("Option defaults keep the shipped code path") over all committed studies at
   `--rtol 0`. Expected differences: none, or those of R6 if this row carries it. The committed studies use the default solver, so `score_assessment`, a targeting curve, `DRTMLE` projections and arm means are also compared under
   `one_step` and `step_bound=`, bit for bit.
-- `LTMLE(msm=)`: iterated mean with `step_bound=`, hazard with both rules, three codings and the modifier times 1e-4 (mutation: the raw ridge).
+- `LTMLE(msm=)`: iterated mean with `step_bound=`, hazard with both rules, three codings, the modifier times 1e-4, the whole design times 1e-4, and shifts of 1,000 SDs at 1e-6 and 10,000 SDs at 1e-5 of a
+  standard error (mutation: the ridge scaled to each column).
 - Existing tests that compare a projection's path with a hand-written raw walk (`test_step_bound.py`, `test_stopping_rule*.py`,
   `test_best_iterate.py`, `test_continuous_msm_weighted_fluctuation.py`) are read one by one. Each that uses a
   projection gets its reference rewritten in the whitened basis, never a looser tolerance.
