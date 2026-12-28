@@ -176,3 +176,56 @@ needs a row for the study. In `test_crowded_fits_registry.py`, `test_the_surviva
 | 8 | adopted | 2 | the phrase is replaced |
 | 9 | adopted | 4, 7 | the pages and tests are named |
 | 10 | adopted | 1, 2 | anchors corrected |
+
+## Repeat review (rev 2)
+
+**Verdict: implement**, with minors 11 to 15 fixed in the text before the declaration. No blocker or major is open.
+
+Plans commit read: `2df8d7b8` (the diff of `plan.md` and `columns.csv` from `aa135db2`, and the remediation table). Counts of new findings: 0 blockers, 0 majors, 5 minors, 0 nits.
+
+| finding | state | check |
+| --- | --- | --- |
+| 1 | closed | S1 to S5, P1 to P4 and T1 to T3 use one member, so no selection runs and the fitted width is the recorded one. Test 11 reads it from the fits. What is left is minor 11 |
+| 2 | closed | the rule fixes start, step, pilot size, threshold and end, and R1 to R4 publish the loss. See (2) below and minors 13 and 14 |
+| 3 | closed | K2 covers both clocks, and each row's sentence takes its reason from its own test |
+| 4 | closed | see (5) |
+| 5 | closed | the maximum of the two readings, with a witness and a control in test 4 |
+| 6 | closed | required fields on the two records; `"unread"` stays for a fit without a hazard model and reads infinite |
+| 7, 8, 9, 10 | closed | the text is corrected as asked |
+
+### What was checked
+
+1. **Caps.** By the rule of `check_scope_containment` (largest passing value of each kind, then the smaller of the two): `censored_pit` size 16^2/2,000 = 32^2/8,000 = .128, power .128. `path_pit` survival: size 14^2/2,000 = .098, power 14^2/4,000 = .049. Censoring: power 14^2/8,000 = .0245.
+   Covariates: S4 gives .128 and .008, and P1 to P4 hold the row to 8^2/2,000 and 8/2,000. All equal section 1.
+2. **The step-up rule** changes the size of the error in the *wrong* laws only. No size cell, threshold, bin rule or correct law depends on it, so it cannot tune the test to hold its size, and the size reached is published beside the rates at the registered switches. It is reachable: with products alone, 200 draws each (`SWITCH=... pit_width.py OUT LAW 2000 inter 16 200 3`), CW at 1.3 rejects .860 (.025) and CWc at 1.5 rejects .850 (.025). NPH and NPHc read .915 and .910 at their starts.
+   A pilot of 400 at .85 or more has probability .006 at a true power of .80, .065 at .82, .53 at .85 and .90 at .87. The gate then passes with .967, .9998 and 1 at .80, .82 and .85. So the figures of the plan are right, and a lucky pilot does no harm unless the true power is below about .80.
+3. **Controls.** K1 passes with probability above .9999 at .15 and .9999 at .13. K2's pilot (`CF1-2000-main-38`) reads .33 (.047) and .45 (.050), 100 fits; at .24, two errors below the lower one, the gate still passes with probability above .9999. 38 noise covariates beside the 7 columns of the design make 45, and 41 covariates. Both are powered.
+4. **Joint pass probability.** 20 size, 6 power and 4 control readings match the cell table. .99991^20 x power^6 x control^4 = .998; with two size readings at .055 and one power reading at .80, .952. Both reproduce.
+5. **Density count.** With h - 1 bin columns the count equals the rank of the design less the bin block for 2, 3, 4 and 13 atoms at degrees 1, 2 and 3 (for 4 atoms: 2, 7, 9). The index-only form with `indicators=False` agrees at 3, 4 and 13 atoms. It overcounts only at 2 atoms (5 against 3 at degree 2), where the index is constant; that is on the safe side, and test 3 should not use that case.
+6. **Red cells.** Consistent on the ceiling, on power and on the default-library cells. Two gaps: minors 11 and 12.
+7. **Numbers.** All 68 rows of `columns.csv` recompute from the per-draw files with 0 mismatches, and findings 6 and 12 quote them correctly.
+
+### New findings
+
+**11. Minor. Containment alone does not enforce the declared fallback.** The rows also cite D1 to D3 and T4, which record 16 and 14 columns and pass as size cells. If S1 to S4 fail and D1 to D3 pass, `check_scope_containment` and test 8 still return .128. The same holds if S5 alone fails, since S1 to S4 give .128 too, although the failed cell is inside the scope at 8,000 rows.
+The plan's text gives the right outcome (3^2/2,000), but only by hand. *Fix:* in section 5 name the cells of each cap (S1 to S5 and P for `censored_pit`; T1 to T3 for `path_pit`), say that any red one of them, S5 included, moves that curve to the fallback, and make test 8 recompute the columns cap from those cells only and require all of them to pass. Control: swap in the default-library cells.
+
+**12. Minor. The red reading of the controls is incomplete.** Section 5 says a red K2 "leaves the continuous-time path rows at today's caps", but today these rows have no columns cap, while section 2a, question 4 does not name K2 or the D and T4 cells. A red K1 "stops the row with no change", which would also drop the panel and dose caps, whose evidence is their own (findings 5 and 7).
+*Fix:* a red K2 gives 7^2/4,000 and 7^2/8,000, or no columns axis; choose one and state it in both places. Add the D and T4 rule to question 4. Say whether a red K1 stops the two rows that need no study, and why.
+
+**13. Minor. The target time moves with the switch.** The study's target is each law's t80, fixed for the registered switch. At a larger switch it is earlier: CW 1.0815 at 1.1 and 1.039 at 1.3; CWc .8755 at 1.2 and .817 at 1.6 (`laws.t80`). The pilots here and in the plan kept the registered time, which `pit_width.py` reads from `TARGET_TIME`.
+*Fix:* say in the rule that each step recomputes t80 for the new law, in the pilots and in the declared cells, and that R1 to R4 keep the registered times. The knots do not move.
+
+**14. Minor. The pilots seen before the rule are understated.** Section 5 says one pilot was seen before the rule was written (CWc at 1.6). Finding 6 also reports the starting sizes of all four laws with products (.915, .910, .56, .52), and this review adds CW at 1.3 and CWc at 1.5. *Fix:* list them all as seen and unused. The fresh 400-fit pilots decide.
+
+**15. Minor. The assumed size rate is not "above every pilot".** The table says the highest rate is .045 at 20 columns and .040 at 16. `columns.csv` has .052 at 20 columns (Ch, survival, 600 fits) and, at 16 columns on a clock that is correct, .050 (.015; NPHc, censoring, 200 fits) and .045 (.015; CW, survival, 200 fits). These agree with a rate below .05 within their error, so the pass probability stands. *Fix:* quote them, or restrict the sentence to the pilots of 600 fits or more at 16 columns.
+
+### Remediation (rev 3)
+
+| finding | result | plan section | reason |
+| --- | --- | --- | --- |
+| 11 | adopted | 4 (test 8), 5 | each cap names its cells, all must pass, and the test reads those only |
+| 12 | adopted | 2a question 4, 5 | each control governs its own test. The panel and dose caps stand on their own measurements |
+| 13 | adopted | 5 | t80 is recomputed at each step |
+| 14 | adopted | 5 | all pilots seen are listed |
+| 15 | adopted | 5 | the sentence names the pilots it means |
