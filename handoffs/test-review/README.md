@@ -33,10 +33,10 @@ Findings are proposals until verified. The fixes land in cleverly-tmle pull requ
 | 10 | learned_rule_strata_harness to longitudinal_masks | [read](batch-10.md) |
 | 11 | longitudinal_memory_guard to mediation_registry | [read](batch-11.md) |
 | 12 | mediation_result to omitted_variable_fold_limits | [read](batch-12.md) |
-| 13 | omitted_variable_part_g to plotting_confounding | not started |
-| 14 | plotting_core to projection_deciding_units | not started |
-| 15 | projection_evidence_design to repeated_outcome_ipsi_mutations | not started |
-| 16 | repeated_outcome_refusals to score_silent_cells | not started |
+| 13 | omitted_variable_part_g to plotting_confounding | [read](batch-13.md) |
+| 14 | plotting_core to projection_deciding_units | [read](batch-14.md) |
+| 15 | projection_evidence_design to repeated_outcome_ipsi_mutations | [read](batch-15.md) |
+| 16 | repeated_outcome_refusals to score_silent_cells | [read](batch-16.md) |
 | 17 | sdr_below_tail_size_reading to skew_interval_sites | not started |
 | 18 | small_sample_reference to study_source_columns | not started |
 | 19 | summary_and_message_accuracy to variable_importance_design | not started |
