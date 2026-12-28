@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: claimed for the plan and its review; branch `claude/project-thread-4ydajo`
+status: waiting for independent review of plan rev 5, commit `10feee245a08`
 owner: thread "Plan fix for ratios of similar policies [X352]"
-next: check of plan rev 4 by its reviewer, then the independent challenge
+next: the independent challenge of the plan and its check, then the code once X334 is on main
 ---
 
 ## Log
@@ -15,3 +15,4 @@ next: check of plan rev 4 by its reviewer, then the independent challenge
 - 2026-12-28: [plan review](plan-review.md) of rev 1: 0 blockers, 4 majors, 6 minors. All adopted in rev 2, which adds `paf`, a second `supported` route.
 - 2026-12-28: plan rev 3 follows X334's plan rev 7 and takes over `par` and the indirect mediation effect as a difference from X334. Finding for a new row: the ratio and difference of two static arms where few rows of one stratum decide (evidence/static_sparse.txt).
 - 2026-12-28: [second review](plan-review-2.md), of rev 3: 0 blockers, 4 majors, 5 minors. All adopted in rev 4, which takes in the effects of incremental mediation, a third `supported` route.
+- 2026-12-28: [third review](plan-review-3.md), of rev 4: implement, 1 minor on wording, fixed in rev 5. Waiting for the independent challenge.
