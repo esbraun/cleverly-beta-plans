@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: independent review of the first part checked at cleverly-tmle `f7f3e0af` (PR 1344, merge base `e5b8b2c1`): 1 major to fix before the merge; branch `claude/project-thread-mb414w`
+status: waiting for the repeat of the independent review at cleverly-tmle `99c12bd271e9` (PR 1344, merge base `e5b8b2c1`); every finding of the first is fixed; branch `claude/project-thread-mb414w`
 owner: thread "Build rare-feature fix for working models"
-hold: no merge until the fix of finding 2 is pushed and read ([check](independent-review-check.md))
-next: fix finding 2 of [the check](independent-review-check.md) (a tried patch is beside it), then a repeat that reads only that fix, beside the repeat of the implementation review, then merge; R1 and R4 wait for the owner's choice
+hold: no merge until the pushed fix of finding 2 is read ([check](independent-review-check.md))
+next: a repeat that reads only the fix of finding 2, commit `7a19cda9..99c12bd2`, clears the hold; then merge PR 1344 after cleverly-tmle 1340. The repeat of the implementation review is done. R1 and R4 wait for the owner's choice
 ---
 
 ## Log
