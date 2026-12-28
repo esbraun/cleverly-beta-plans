@@ -1,6 +1,6 @@
 # X343 plan: no interval for a working-model estimate that rows of one outcome value decide
 
-Rev 8, 2026-12-28
+Rev 9, 2026-12-28. Rev 9 answers the census of 5.2, which met its stop: it adds one line to 2.4 and rewrites the `projection-thin-cells` line of 5.2 and the paragraph below it. The rule is that of rev 8.
 
 Code is cited at cleverly-tmle `018cb821`, the head of PR 1333 (X336), which is on main since. `leverage` is `src/cleverly/inference/_projection_leverage.py`, `influence` is `src/cleverly/inference/influence.py`, `msm`, `blip` and `hazard` are in `src/cleverly/longitudinal/`. Numbers are in [probes/results.md](probes/results.md).
 
@@ -181,6 +181,8 @@ The 22 silent fits of the late law that are shown all covered: their early event
 | extend `constant_cells` to every outcome value, no more | misses every dose law, and point fits |
 | the working variance of the fluctuation pieces as the denominator of $s$ | `SDR` and `IPSI` have one piece for the whole transform. The decisions differ in at most 5% of the draws for a thin group |
 | a cut of .20 for $s$ | the theory gives .92 at .20 and .937 at .10. The cut stays X327's, fixed before the probes |
+| a cut of .20, .30 or .50, to lose less in the registered hazard cells (rev 9, after the census; results, section 10) | none of them passes there and holds elsewhere. In `rows_hazard` they withhold 4.9%, 2.8% and .7% of the shown intervals of `a_V` in place of 8.1%, and in `rows_competing` 8.9%, 5.8% and 3.8% of `a_V_2` in place of 13%. Only .50 brings one of the two cells under 1%, and on `surv-early40` it keeps 299 of 300 intervals that cover .913, where .10 keeps 268 that cover .951 |
+| a larger noise bound $D$ that adds the noise of the silent sets (rev 9) | in `rows_hazard` five versions withhold 218 to 227 of 3,000 in place of 243. The version that helps most on `late24` withholds none of the 300 fits of `surv-early40`, which then cover .910 |
 
 ### 2.5 Where the kept intervals are not .95
 
@@ -380,13 +382,26 @@ No estimate or standard error moves, so a study can only change where the rule w
 
 | study | judgement |
 | --- | --- |
-| `projection-thin-cells` | census first. `rows_binary`, `rows_hazard`, `rows_competing` and `packed_ratio` have discrete outcomes and 30 to 60 thin rows. `rows_binary` withholds .46% of its attempts today, for a constant cell. Its gate allows 1% |
+| `projection-thin-cells` | **rerun of two cells, reason: invalidated.** `rows_binary`, `packed_ratio` and `dense_hazard` stand: no new withholding in 400. `rows_hazard` and `rows_competing` fail their `withheld` gate of 1% under the rule, see below |
 | `replicate-thin-projections`, `few-cluster-longitudinal-msm`, `hazard-msm`, `blip-projection`, `blip-projection-ladder`, `projection-evidence`, `projection-methods`, `projection-compositions`, `conditional-projection`, `ltmle_msm`, `tmle3_msm`, `tmle3_stratified_msm`, `lmtp_ltmle_msm` | expected to stand: many rows and events behind each gated estimate |
 | `score_assessment`, `score_assessment_compositions` | census: the calibration rows of the yes/no cells |
 | X336's new study | the same census |
 | `snmm-few-rows` | unaffected: the moved helper returns the same numbers |
 
 **Census**, before the code is final: in the order of the study's own seeds, until main has shown 400 intervals of each gated estimate of a cell with a discrete outcome, counting new withholdings, and labels apart. The stop is the first line of the table in 2a, question 4. A study that the rule moves without a verdict at risk gets its `recorded-before` row.
+
+**Outcome of the census, 2026-12-28** (results, section 10). The stop was met. Among the first 400 shown intervals of each coefficient the rule withholds 39 of `a_V` in `rows_hazard`, and 40 of `a_V_1`, 48 of `a_V_2`, 3 of `V_1` and 6 of `V_2` in `rows_competing`. All other census cells, the score cells included, have none.
+
+*Why.* The cells have 60 thin rows, four visits and a held treatment, so about 24 thin rows are treated, and at some visit none of them has an event. That is the defect of 2.1, inside a registered cell. The cells pass today because the bad fits are few: in 3,000 fits of `rows_hazard` all intervals of `a_V` cover .951, the 243 that the rule withholds .868, and the 2,757 it keeps .958. For `a_V_2` of `rows_competing`, 898 fits, the three figures are .939, .807 (119) and .959.
+
+*What it costs.* Not every withheld interval is bad. Those of `rows_hazard` with $s$ from .10 to .30 cover .969 (159), those above .30 cover .679 (84). The rule gives up the first group. No other cut does better on all laws (2.4).
+
+*Decision of rev 9.* The rule stays, and the two cells change. This is a change made after a failed check, so the review of rev 9 has to accept or refuse it, and the study page says it in these words: the rule withholds about a tenth of the intervals for A V at 60 thin rows and four visits.
+
+1. The laws of 60 thin rows stay in the study as reported cells, `rows_hazard_60` and `rows_competing_60`, 10,000 fits each, with their withheld share published. They have no gate.
+2. `rows_hazard` moves to 140 thin rows and `rows_competing` to 200. All gates and limits stay as they are, the 1% included. In 2,400 and 1,200 fits, .17% and .08% of the attempts lost an interval.
+3. The coverage at the new sizes is not settled by these fits. In `rows_competing` at 200 rows the four coefficients cover .941, .939, .947 and .947, with a Monte Carlo error of .007, and the gate needs an exact 99% interval above .94. So a pilot of 20,000 fits a cell comes first, on excluded seeds, and sets the kept fits as the study's first sizing pilot did. A cell whose pilot does not predict a pass goes to the design review. Its size, law or band is not changed again to make it pass.
+4. Both cells are regenerated as a targeted rerun with its record (`method-benchmarking.md`, "Targeted regeneration record"). At .37 and .97 CPU-seconds a fit, 160,000 and 60,000 kept fits, the pilots and the reported cells take about 45 CPU-hours. The other cells keep their rows.
 
 ## 6. Plots and assessment
 
@@ -415,7 +430,7 @@ No result class, engine, estimator, target, estimand, method, status or support-
 1. **X336 (PR 1333) and X327 are on main.** The row starts from main. It edits `correct`, `DecidingDesign` and `_corrected_scores`, which X336 rewrote.
 2. Move the shared helpers (code 1 and 13), with the SNMM tests green.
 3. The record and the rule, with the sum test of section 4 first on each route: longitudinal, hazard, blip, point, score. The score route and the continuous dose are probed (results, section 5).
-4. The census of 5.2.
+4. The census of 5.2 (done), and the two changed cells of `projection-thin-cells`.
 5. Implementation review, then the independent review of the finished change.
 6. Pilot, design review, declaration, run, registration, docs review, one PR.
 

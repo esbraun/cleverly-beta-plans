@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: claimed, S1. Plan rev 8 waits for the independent challenge.
+- State: paused, S1. The independent challenge is back; its check against plan rev 8 waits.
 - Branches: `claude/project-thread-4ydajo` in this repo. No library branch.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: close the checked findings of the challenge. The code waits for X334 on main.
+- Next step: the check of the challenge, see row.md. Then close its confirmed findings. The code waits for X334 on main.
 
 ## Log
 
@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-28: plan rev 6, after X334's challenge.
 - 2026-12-28: plan rev 7, after the fourth review and X334's plan rev 9.
 - 2026-12-28: plan rev 8, both orders of the node weights.
+- 2026-12-28: paused before the check of the challenge.

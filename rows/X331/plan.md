@@ -56,7 +56,7 @@ Sources: `docs/technical-reference/point-treatment-tmle.md:2742-2765` (the licen
 
 **Fallback, if the study rejects the extension** (section 2a.4): today's interval, with the label of section 2b and a note that the interval does not allow for the regret.
 
-**Refused or left out.** A correction at exceptional laws, where theory gives no interval (roadmap F27). `ey_learned_rule` keeps its own label where U is large: its interval covers .906 on the weak-effect law. That is condition C3 of row `T39`, already in its limits, and whether its label should read U too is a row of its own, [X332](../X332/scope.md), to be judged by the standard of section 2b. A gap that no fold spread shows: a learner whose limit rule is wrong (`wrong_limit` covers .09 and still will), and shrinkage bias (section 2a).
+**Refused or left out.** A correction at exceptional laws, where theory gives no interval (roadmap F27). `ey_learned_rule` keeps its own label where U is large: its interval covers .906 on the weak-effect law. That is condition C3 of row `T39`, already in its limits, and whether its label should read U too is a row of its own, [X332](../../archive/closed/2026-12-28-X332.md), to be judged by the standard of section 2b. A gap that no fold spread shows: a learner whose limit rule is wrong (`wrong_limit` covers .09 and still will), and shrinkage bias (section 2a).
 
 ## 2. Theory
 
@@ -263,7 +263,7 @@ No new estimator, engine, target, estimand, result class or support key. One new
 
 ## 8. Order and dependencies
 
-1. [X332](../X332/scope.md) takes the label of `ey_learned_rule` where effects are small, by the standard of section 2b. It should be decided soon after, because that value stays `supported` with an interval that covers .887 with no effect.
+1. [X332](../../archive/closed/2026-12-28-X332.md) takes the label of `ey_learned_rule` where effects are small, by the standard of section 2b. It should be decided soon after, because that value stays `supported` with an interval that covers .887 with no effect.
 1. The [independent challenge](independent-plan-review.md) is [checked](independent-plan-review-check.md) and answered in section 10.
 2. X329 merges (`_own_regime`).
 3. Code, tests, implementation review and independent review. Then the study's design review, the run, docs, one PR.
