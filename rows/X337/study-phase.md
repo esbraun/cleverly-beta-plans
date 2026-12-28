@@ -59,6 +59,7 @@ that did not move, so read all four shards again with the tool at the branch hea
 
 ## Shards of the declared study
 
+- Shard 1 of 3: `claude/project-thread-jxqnd9-ckpt` at `5d6c03b7`, 28,274 keys, complete. It also stopped once and resumed the same way.
 - Shard 3 of 3: `claude/project-thread-fogzoq-ckpt` at `3e353729`, 28,261 keys, complete. It stopped once on a usage limit and resumed from its
   checkpoints with the same command and commit; its log records only the resumed part. No result is read before all three are in.
 
