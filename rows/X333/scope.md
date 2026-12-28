@@ -29,3 +29,8 @@ Checked on 2026-12-27 at cleverly-tmle `0c2e4d0b` with [empty_fold.py](evidence/
 
 - `TMLE(msm=)` under fold targeting already raises a `DataError`. Its text blames terms that are collinear "across the arms" and names no fold, so it misleads.
 - `LTMLE` and `BlipProjection` have no `targeting_scheme`. Whether another fold loop of theirs solves such a system was not checked.
+
+**Corrected on 2026-12-28 by the plan review.** The runs above use a 0/1 feature. At other codings the
+fold-targeted projection completes with a sound headline and noise in the singular fold's diagnostic.
+And one route does give a wrong number: `TMLE(msm=)` where only rows of weight 0 carry a term reports
+arbitrary coefficients at any coding but 0/1. X333 refuses both ([plan.md](plan.md)).
