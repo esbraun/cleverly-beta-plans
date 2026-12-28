@@ -25,6 +25,11 @@ by `git ls-files -t`. Restore the whole named folder before building. Each lacks
 | X244 | longitudinal-modified-treatment-policies | longitudinal_mtp |
 | X266 | cumulative-bound-rate | cumulative_bound_rate |
 
+Build update. The eight folders and `adaptive_iptw_pairing` were supplied complete.
+Keep all new checks together in `test_method_evidence.py` because they verify publication
+against existing records without refitting (including the X244 and X275 checks). The
+generator also owns the affected setup and limitations rows outside the table markers.
+
 Use `tests/studies/evidence/document.py:fill(record)` on just each row's records
 from `registered()`. Keep `checkout.refuse_partial`. Avoid `main`'s global ledger and
 navigation writes. Refill twice for stability and diff only intended sections. In
@@ -114,7 +119,7 @@ Correct setup and use `STUDY_ARM_CELLS` for `longitudinal-mtp`, interval_calibra
 categorical_mtp, correctly_specified. Preserve the stream ID and `cell`'s separate
 exact-efficiency suffix and requirements (`EFFICIENCY_SD`, finite-law complex step).
 
-In `test_longitudinal_mtp_design.py` repeat direct substitution from
+In the publication test repeat direct substitution from
 `longitudinal_mtp_common._categorical_law` and `_minus_one`. At both doses zero the
 W by L2 odds cross-product is 16/17, violating unity. Summing mapped Q over g2 and
 L2 for W and A1 each 0 or 1 gives 0.335, 0.38775, 0.39775, 0.45150, mixed difference
@@ -175,9 +180,9 @@ on their own. Trace the retained pre-X151 floors through the point-estimands pag
 In-sample and stacked went from 10 to 15, fold-evaluated stayed 8. All three T11
 rows separately require at least 10 actual clusters.
 
-In `test_cluster_interval_floors.py` and `test_cluster_status.py` check each arm
-alone on otherwise eligible fits at and below rounded effective and raw minima,
-varying mass where allowed, respecting equal fold masses and other arm guards.
+Check the recorded levels and exercise the effective-count status and T11 raw-count
+reason independently at, above and below the constants. Use equal masses and the
+status functions directly because the build excludes refits.
 Check public reasons, including fold evaluation at 8 below the row minimum.
 Add a source-backed link check resolving both levels from the floor section
 (missing arm-means link today). No regeneration or regrading.
@@ -207,6 +212,7 @@ control totals and adjusts for residual arm leverage after centring (X313). Link
 also reflects critical values. Keep the separate supported EY0 coverage check apart
 from experimental joint ATT. No new coverage verdict or universal limit.
 
-Check each example against the keyed source at printed precision and resolve its
-evidence link (absent today). Use `test_cluster_centring.py`'s wrong-mass controls
-and targeted `test_documentation_links.py` checks. No generated page.
+Check each example against the keyed source at printed precision. Name the studies
+and library commits in prose instead of linking into plans. The technical-reference
+gate in `test_documentation_links.py` forbids those citations. Keep internal links to
+the current rules. No generated page.
