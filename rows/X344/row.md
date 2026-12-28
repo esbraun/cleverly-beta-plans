@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Count the columns of hazard and dose models, so the global calibration tests and the dose bound can cap them](scope.md)
-status: waiting for independent review, a short repeat on finding 3 and the width check, cleverly-tmle `848d8ce6`, merge base `6c3037ae`, branch `claude/project-thread-57b0wa`
+status: repeat of the independent review checked at cleverly-tmle `848d8ce6` (merge base `6c3037ae`, branch `claude/project-thread-57b0wa`); one tested patch to apply
 owner: X344 implementation thread
-next: fix finding 3 and add the width check of finding 1 ([check](independent-review-check.md)), ask for the short repeat, then pin the new commit in [study-brief.md](study-brief.md) and run it (three cloud shards, about 45 core-hours), then the final caps, the pages and the PR ([progress.md](progress.md))
-hold: no launch and no merge until finding 3 of the [check](independent-review-check.md) is fixed and its short repeat is clean
+next: apply [repeat-fix.patch](evidence-review/repeat-fix.patch) unchanged and push, have the hold deleted ([check](independent-review-repeat-check.md)), then pin the new commit in [study-brief.md](study-brief.md) and run it (three cloud shards, about 45 core-hours), then the final caps, the pages and the PR ([progress.md](progress.md))
+hold: no launch and no merge until the patch of the [repeat check](independent-review-repeat-check.md) is pushed unchanged and the checking session has compared it
 ---
 
 ## Log
@@ -24,3 +24,4 @@ hold: no launch and no merge until finding 3 of the [check](independent-review-c
 - 2026-12-28: [repeat](reviews-repeat.md) of both reviews: 1 blocker (lost fits of ungated readings were not accounted), 1 should-fix, 1 nit. Fixed, and clean at `fcc4c4cb`. The [study brief](study-brief.md) is written. Asked for the independent review of the finished change, with the hold.
 - 2026-12-28: [independent review](independent-review.md) of the finished change and its [check](independent-review-check.md): 0 blockers, 1 major, 4 minors, all found by the review of the finished change. The major: products of a dose without main terms are counted too low, so a fit past the cap keeps its label (its limits still cover). The hold stays for a short repeat of that fix.
 - 2026-12-28: findings of the [independent review check](independent-review-check.md) fixed at `848d8ce6`, with the answers in that file. Asked for the short repeat. The hold stays.
+- 2026-12-28: [repeat](independent-review-repeat.md) of the independent review at `848d8ce6` and its [check](independent-review-repeat-check.md): 0 blockers, 1 major, 4 minors, all found by the repeat. The major: a nonlinear step after products or a spline makes the count too low. The special cases give way to one rule that refuses to count such models. No further repeat if the patch is taken unchanged.
