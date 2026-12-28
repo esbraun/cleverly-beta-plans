@@ -1,0 +1,38 @@
+skewed 4000 {'experimental': 4000} {'both': 3922, 'constant': 78} ['skew_t'] r 0.974 | today 0.9118 (below 0.0790 above 0.0092) | skew-t 0.9688 | with added 0.9803 (below 0.0112 above 0.0085) length over Wald median 1.220 mean 1.387
+    controls: sign of the skew reversed 0.9625 (below 0.0307 above 0.0067) | shared rows left out 0.9803 | only where r is over .3 0.9803
+    side: both 3922 today 0.929 skew-t 0.988 added 0.988
+    side: constant 78 today 0.026 skew-t 0.026 added 0.615
+skewed_or 4000 {'experimental': 4000} {'both': 3926, 'constant': 74} ['skew_t'] r 0.974 | today 0.9085 (below 0.0788 above 0.0127) | skew-t 0.9662 | with added 0.9780 (below 0.0110 above 0.0110) length over Wald median 1.223 mean 1.385
+    controls: sign of the skew reversed 0.9605 (below 0.0312 above 0.0083) | shared rows left out 0.9780 | only where r is over .3 0.9780
+    side: both 3926 today 0.925 skew-t 0.984 added 0.984
+    side: constant 74 today 0.014 skew-t 0.014 added 0.649
+hidden_side 4000 {'experimental': 4000} {'both': 3458, 'constant': 542} ['skew_t'] r 0.985 | today 0.8507 (below 0.1405 above 0.0088) | skew-t 0.8575 | with added 0.9925 (below 0.0003 above 0.0073) length over Wald median 1.437 mean 1.805
+    controls: sign of the skew reversed 0.9970 (below 0.0003 above 0.0027) | shared rows left out 0.9925 | only where r is over .3 0.9925
+    side: both 3458 today 0.984 skew-t 0.992 added 0.992
+    side: constant 542 today 0.000 skew-t 0.002 added 0.998
+empty_side 2000 {'experimental': 2000} {'both': 1451, 'constant': 549} ['skew_t'] r 0.994 | today 0.7155 (below 0.1960 above 0.0885) | skew-t 0.7265 | with added 0.9690 (below 0.0195 above 0.0115) length over Wald median 1.348 mean 9.658
+    controls: sign of the skew reversed 0.9710 (below 0.0185 above 0.0105) | shared rows left out 0.9690 | only where r is over .3 0.9690
+    side: constant 549 today 0.087 skew-t 0.089 added 0.973
+    side: both 1451 today 0.953 skew-t 0.968 added 0.968
+shared_rare 4000 {'experimental': 4000} {'both': 3917, 'constant': 83} ['skew_t'] r 0.494 | today 0.8535 (below 0.0310 above 0.1155) | skew-t 0.8845 | with added 0.9810 (below 0.0190 above 0.0000) length over Wald median 1.517 mean 1.940
+    controls: sign of the skew reversed 0.9912 (below 0.0088 above 0.0000) | shared rows left out 0.8847 | only where r is over .3 0.8655
+    side: both 3917 today 0.853 skew-t 0.884 added 0.981
+    side: constant 83 today 0.880 skew-t 0.892 added 0.988
+natural 4000 {'experimental': 3890, 'experimental withheld': 110} {'both': 2246, 'constant': 1754} ['skew_t'] r 0.264 | today 0.8858 (below 0.0180 above 0.0963) | skew-t 0.9307 | with added 0.9915 (below 0.0085 above 0.0000) length over Wald median 1.554 mean 2.276
+    controls: sign of the skew reversed 0.9982 (below 0.0018 above 0.0000) | shared rows left out 0.9915 | only where r is over .3 0.9570
+    side: both 2246 today 0.970 skew-t 0.986 added 0.986
+    side: constant 1754 today 0.778 skew-t 0.860 added 0.999
+tilt 4000 {'experimental': 4000} {'both': 4000} ['skew_t'] r 0.989 | today 0.9267 (below 0.0665 above 0.0067) | skew-t 0.9770 | with added 0.9770 (below 0.0168 above 0.0063) length over Wald median 1.166 mean 1.183
+    controls: sign of the skew reversed 0.9520 (below 0.0450 above 0.0030) | shared rows left out 0.9770 | only where r is over .3 0.9770
+    side: both 4000 today 0.927 skew-t 0.977 added 0.977
+large 2000 {'experimental': 2000} {'both': 2000} ['skew_t'] r 0.749 | today 0.9480 (below 0.0290 above 0.0230) | skew-t 0.9485 | with added 0.9485 (below 0.0290 above 0.0225) length over Wald median 1.003 mean 1.004
+    controls: sign of the skew reversed 0.9485 (below 0.0290 above 0.0225) | shared rows left out 0.9485 | only where r is over .3 0.9485
+    side: both 2000 today 0.948 skew-t 0.949 added 0.949
+two_ways 1000 {'experimental': 1000} {'both': 834, 'constant': 166} ['skew_t'] r 0.548 | today 0.9430 (below 0.0300 above 0.0270) | skew-t 0.9450 | with added 0.9450 (below 0.0290 above 0.0260) length over Wald median 1.007 mean 1.010
+    controls: sign of the skew reversed 0.9440 (below 0.0290 above 0.0270) | shared rows left out 0.9450 | only where r is over .3 0.9450
+    side: both 834 today 0.950 skew-t 0.952 added 0.952
+    side: constant 166 today 0.910 skew-t 0.910 added 0.910
+regimens 1000 {'experimental': 1000} {'both': 839, 'constant': 161} ['skew_t'] r 0.978 | today 0.9390 (below 0.0270 above 0.0340) | skew-t 0.9550 | with added 0.9760 (below 0.0040 above 0.0200) length over Wald median 1.105 mean 1.220
+    controls: sign of the skew reversed 0.9900 (below 0.0020 above 0.0080) | shared rows left out 0.9760 | only where r is over .3 0.9760
+    side: both 839 today 0.957 skew-t 0.973 added 0.973
+    side: constant 161 today 0.845 skew-t 0.863 added 0.994

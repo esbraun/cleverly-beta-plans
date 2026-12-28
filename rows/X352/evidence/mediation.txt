@@ -1,0 +1,7 @@
+first run, without the added variance, 500 fits a law
+risk .02, mediator .10 to .20 500 fits {'supported': 500} r 0.932 | today 0.946 (below 0.008 above 0.046) | skew-t 0.970 (below 0.008 above 0.022) length 1.045
+risk .05, mediator .02 to .06 500 fits {'supported': 500} r 0.921 | today 0.938 (below 0.008 above 0.054) | skew-t 0.956 (below 0.008 above 0.036) length 1.068
+risk .30, mediator .30 to .50 500 fits {'supported': 500} r 0.875 | today 0.946 (below 0.016 above 0.038) | skew-t 0.950 (below 0.012 above 0.038) length 1.015
+risk .01, mediator .30 to .50 500 fits {'supported': 500} r 0.926 | today 0.784 (below 0.178 above 0.038) | skew-t 0.800 (below 0.174 above 0.026) length 1.317
+1,800 fits of the fourth law
+risk .01, mediator .30 to .50 1800 fits {'supported': 1800} r 0.929 | today 0.744 (below 0.212 above 0.043) | skew-t 0.768 (below 0.207 above 0.025) length 1.512 | with added 0.978 (below 0.000 above 0.022), one side constant in 0.225 | difference: today 0.927 (below 0.010), repaired 0.964
