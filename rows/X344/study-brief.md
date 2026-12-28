@@ -1,6 +1,6 @@
 # X344 runner brief: `calibration-columns`, three cloud shards
 
-Not to be started while `hold:` is in [row.md](row.md) on `main`. The commit below is final only when the hold is gone.
+Start only while [row.md](row.md) on `main` has no `hold:` line. The commit below passed its reviews.
 
 - Placement: cloud sessions of 4 cores, one shard each. The study needs about 45 core-hours, timed on a 4-core cloud machine, so each shard takes about 4 hours and shard 3, which also fits the primary phase, about 20 minutes more. Allow one hour more for setup and pushes.
 - Disk: under 2 GB beside the checkout and its environment. Memory: under 4 GB. No R, no container, no Google machine.
@@ -13,7 +13,7 @@ A runner changes no code, threshold, seed, test or artifact, never reruns a fini
 ```bash
 cat > /tmp/x344.env <<'EOF'
 export I=1                        # the shard of this runner: 1, 2 or 3
-export PIN=848d8ce6bc5722b714d1ac3d508f949a0b946534
+export PIN=009bf1f92468f09a3477853ea8580dce89b787fb
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export LIB=/home/user/cleverly-tmle PLANS=/home/user/cleverly-beta-plans
