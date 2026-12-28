@@ -81,7 +81,7 @@ The [independent review of plan rev 10](https://github.com/esbraun/cleverly-beta
 | quantity | shown of 2,550 | coverage of the shown, error 0 / .3 / 1 | coverage of all, error 0 / .3 / 1 |
 | --- | --- | --- | --- |
 | mean, q = .042 | 1,746 | .974 / .963 / .923 | .926 / .927 / .924 |
-| mean, q = .044 | 823 | .948 / .923 / .843 | .926 / .927 / .923 |
+| mean, q = .044 | 823 | .948 / .923 / .842 | .926 / .927 / .923 |
 | mean, q = .046 | 115 | .774 / .704 / .496 | .926 / .927 / .919 |
 | difference of the reviewer | 293 | .904 / .843 / .662 | .922 / .933 / .927 |
 
