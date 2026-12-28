@@ -89,3 +89,30 @@ below .65 on 97% to 100% of draws. The exact between-cluster check fires on the 
 a CATE projection of one pair of three arms both read the entry 30 without a reason and show no label.
 A continuous dose reads the same `msm_logit` entry from the classifier. `few-cluster-point-estimands`
 ran both only on two arms.
+
+## After the independent challenge (rev 4)
+
+[joint.py](joint.py), a prototype of check C on 32 clusters of 40 rows. "Now" is the longitudinal check at `45645f68`.
+
+| design | now | by SVD, per arm | by SVD, arms together | least share |
+| --- | --- | --- | --- | --- |
+| `(1, a, W, W + b S)`, S a site sign, b = 1 or 1e-4 | fires | fires | fires | .96 or more |
+| the same, b = 3e-5 or 1e-5 | **misses** | fires | fires | 1.00 |
+| `(1, a, U, aU)`, U = W + .1 a S | misses | misses | fires | .95 |
+| V a site sign, 1% noise in one site | misses | misses | misses | 1.00 |
+| V = W; V = 10,000 + W/1,000; `(1, a, W, W2)` | passes | passes | passes | .94 or more |
+
+On 1,000 draws of each of the study's two laws at 9, 15, 20, 30 and 39 clusters, the joint check never fires. The
+shares below .75 are 0 for the intercept and `a`. For `V` and `aV` they are .069, .038, .030, .011 and .007 (`equal10`) and .071,
+.070, .032, .029 and .012 (`unequal_informative`). The slope of the projection has the same shares.
+
+Coverage of a site sign with 1% noise in one site (`hard.py`, level `bin1`, 2,000 draws, SE about .005), against V by row:
+
+| fit | clusters | site sign | V by row |
+| --- | --- | --- | --- |
+| in-sample CATE | 30 | .945 | .945 |
+| stacked logit, `msm[V]` | 15 | .951 | .957 |
+| stacked logit, `msm[aV]` | 15 | .951 | .951 |
+
+`estimate.support.label` of the last coefficient of one CATE projection and one logit model, V by row, in sample and stacked, at 20, 32
+and 45 clusters: `experimental` in all 12 fits, whatever the status ("No registered study covers this configuration").
