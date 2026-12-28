@@ -217,6 +217,8 @@ By horizon:
 | `STATIC=1`, p .3 / .01, h 0 / .2 | 200 | 2 | 49 | .980 | 1.000 | .929 |
 | | | 3 | 92 | .957 | .978 | .896 |
 
+The `STATIC=1` and `TL=1` rows are `supported` estimates only. Over all reported estimates of the law .3 / .004: flagged .72 and .58 today, .81 and .71 with the rule, not flagged .66 and .44.
+
 Estimates that the package withholds, because no follower has had an event yet, are left out: 1% to 23% on the static laws.
 
 Standard error over today's in flagged samples, at the study's horizon (rev 3 pilots), median and 95% point: `primary` 1.10, 1.52; `rare` 1.39, 3.84; `rare_mid` 1.24, 2.85; `rare_high` 1.51, 3.42; `rare_low` 1.18, 2.68; `rare_zero` 1.19, 2.73; `unequal` 2.50, 8.45; `swapped` 4.03, 7.39.
