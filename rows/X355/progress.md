@@ -17,7 +17,7 @@
 - The roadmap item is F46.
 - The share of units at risk stays unweighted, as the shipped one is. The observation weights enter through the effective sample size of the threshold only.
 - An estimate with the new status reads `experimental` in the support table. It read `supported` on the settings of row `G62.three_node` until `_support.py` looked at the status.
-- The test on a fitted policy (T6) waits for [X362](../X362/scope.md). Today every unit gets the policy of fold 1 there. If X362 merges first, this row adds the test.
+- The test on a fitted policy (T6) waited for X362, which merged on 2026-12-28 (cleverly-tmle PR 1354). Today every unit gets the policy of fold 1 there. If X362 merges first, this row adds the test.
 - An estimate that the rule withholds keeps the record of its jackknife or replicate refits, so that contrasts and restricted means can be formed.
 
 ## Checks run
