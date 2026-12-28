@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Stop point working-model floors from covering unequal weights and site-level terms](scope.md)
-status: independent review checked, no blocker or major; cleverly-tmle `011e89d3` on `claude/project-thread-dc656r`
+status: done; cleverly-tmle PR #1343 merged as `d0610cb4`
 owner: thread "Correct few-cluster warnings on working models [X339]"
-next: take or decline the two small repairs in [independent-review-check.md](independent-review-check.md) (M1 and m1), then the PR ([body](pr-body.md)). No study run is needed.
+next: none
 ---
 
 ## Log
@@ -19,3 +19,5 @@ next: take or decline the two small repairs in [independent-review-check.md](ind
 - 2026-12-28: implemented at `555522f0`, with E1 of the [check](independent-plan-review-check.md): the summary keeps the few-rows and the sparse-arm sentences beside the new status. Both reviews of the finished change started.
 - 2026-12-28: [implementation review](implementation-review.md): no blocker or major, 4 minors and 2 nits, all fixed.
 - 2026-12-28: the [independent review](independent-review.md) of the finished change and its [check](independent-review-check.md) are in: 0 blockers, 0 majors, 6 minors after the check, one of them already fixed on the branch by the row's own review. The review rated 2 blockers and 3 majors. Its site parts near 1e-10 move no estimate by more than 1.1e-11. Two repairs with tests are tried in `evidence-review/X339-finished-fix.patch`. No repeat is due. The hold is lifted.
+- 2026-12-28: both repairs of the check (M1, the shifted copy, and m1, the .75 bound) taken as tried, with their tests, which fail without them, and the wording for B1 and B2 added to `inference.md`. M3 needs no change.
+- 2026-12-28: cleverly-tmle PR #1343 merged as `d0610cb4`, every CI job green on its head. No study run. The next run of `few-cluster-point-estimands` records the new `package_kind` (`reruns-pending.md`). X338 can start on the same function.
