@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
-status: repeat of the fifth independent review done at library 770aa786cdda and plan rev 13 (`codex/x314-review5-plans` @ 19f65d7d0923), hold kept
-hold: no launched run and no cleverly-tmle merge until findings 1 to 3 of [the repeat](independent-plan-review-5-repeat.md), finding 4 of [the fifth review](independent-plan-review-5.md) and the full route check are closed
+status: independent review of the repair at library e0ec98b1fa4 and plan rev 14 (`codex/x314-review5-plans` @ ea341b8c) done, hold kept
+hold: no launched run and no cleverly-tmle merge until finding 3 of [the repeat](independent-plan-review-5-repeat.md), finding 4 of [the fifth review](independent-plan-review-5.md) and the full route check are closed
 owner: Codex X314
-next: Owner, land plan rev 13 on main and fix findings 1 to 3 of the repeat. Check with [refusal_probe.py](refusal_probe.py) and [cell_probe.py](cell_probe.py) on new draws, then ask for a repeat with the commit.
+next: Owner, land rev 14 on main, then plan the row-limited treatment step of [review 6](independent-plan-review-6.md) with its six points and ask for the plan's review. A scratch version is in [box_root_probe.patch](box_root_probe.patch).
 ---
 
 ## Log
@@ -28,9 +28,6 @@ next: Owner, land plan rev 13 on main and fix findings 1 to 3 of the repeat. Che
 - 2026-12-24: X314 and X330 share `_support_rows.py`. Before X330 branches, a ready X314 may land first. Once X330 starts the split, X330 lands first. The later change builds on the merged registry and preserves earlier labels. X314 historical edits at `codex/x314-sparse` @ b8036ff0f3dc are not ready.
 - 2026-12-24: [Third independent review](independent-plan-review-3.md): 2 blockers, 2 majors. The free step cures the displacement on S, but the repair withholds 69 of 200 ordinary fits at n = 2,000 and 44 of 60 canonical fits that the current code returns. Hold kept.
 - 2026-12-24: [Rev 10](plan.md) at #2612 (3a2111a5125c) addresses [review 3](independent-plan-review-3.md). Shared work paused. Ordinary and canonical panels first. No launch.
-- 2026-12-24: [Rev 11](plan.md) #2613 (32919362e7a2) clarifies [old diagnostics](panels-review-10.md). [Numeric review](numerical-review-10.md) clean. No launch.
-- 2026-12-24: [Diagnostic repeat](attribution-review-11.md) clean at 32919362e7a2. Candidate work on `codex/x314-segment` from a0e7ec11fe2. Shared routes paused.
-- 2026-12-24: Independent reader components at b53abdd3e5b6. [Panel](panel-review.md) fixtures strengthened, [former](former-review.md) attribution corrected, [paired repeat](paired-repeat.md) clean. 21 fixed checks passed. Replaced stale pins from #897. Outside probe pending on the same candidate.
 - 2026-12-24: X329 #1315 at 8edc2e2b2456 goes first on _support_rows.py, arm leverage, TMLE, inference, summaries and docs. X314 at 68579f9b8f0 will take that merge before editing shared files and preserve the learned-rule caution. No action for X329.
 - 2026-12-25: [Fourth independent review](independent-plan-review-4.md): 1 blocker, 2 majors. The limited step returns 458 of 460 ordinary and canonical fits (245 before). The shared-route checks refuse 79 of 80 `mar-drtmle` and `multi-arm-mar-drtmle` fits. Hold kept.
 - 2026-12-24: [Rev 12](plan.md) through 815c35c8af06 answers [review 4](independent-plan-review-4.md). Keep shared safeguards, fix [missing](missing-review-12.md) and [outcome](outcome-review-12.md) stopping first. Movement decision under review. Hold retained.
@@ -41,3 +38,4 @@ next: Owner, land plan rev 13 on main and fix findings 1 to 3 of the repeat. Che
 - 2026-12-25: [Fifth independent review](independent-plan-review-5.md): 2 blockers, 1 major. The repairs work, but two registered studies lose fits that today's code returns: 33 of 40 in `composite-missing-drtmle` `mechanism_drift`, 19 of 240 in `projection-methods`. Hold kept.
 - 2026-12-27: [Rev 13](plan.md) and [answers](independent-plan-review-5-response.md).
 - 2026-12-28: [Repeat of the fifth review](independent-plan-review-5-repeat.md) at 770aa786cdda: 1 blocker, 2 majors. The displacement veto is gone and the movement rule works on ordinary fits. `projection-methods` still loses 3 of 400 new draws, and about half of its fits no longer converge. Hold kept.
+- 2026-12-28: [Independent review 6](independent-plan-review-6.md) at e0ec98b1fa4: findings 1 and 2 of the repeat closed, 0 of 2,840 fits refused. Not releasing the treatment step is right, but a solution exists inside the threefold limits and the step misses it. A row-limited step converges on 39, 40, 40 and 40 of 40 in the 4k cells (17, 15, 26, 27 before). Hold kept.
