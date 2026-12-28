@@ -1,6 +1,6 @@
 # X371 A bootstrap interval that is computed again loses the withheld status
 
-Opened on 2026-12-28 from the [check](../X355/independent-review-check.md) of X355's independent review, finding M2. This page is the short plan.
+Opened on 2026-12-28 from the [check](https://github.com/esbraun/cleverly-beta-plans/blob/a5053a9bb8f22cd39f1a378d07d744b75e363d2b/rows/X355/independent-review-check.md) of X355's independent review, finding M2. This page is the short plan.
 
 ## Finding
 
@@ -12,7 +12,7 @@ Rank S4: the fit, its summary and the estimate are right. The gap needs a second
 
 ## Reproduction
 
-[m2_base.py](../X355/evidence-review/m2_base.py), a few seconds.
+[m2_base.py](probes/m2_base.py), a few seconds.
 
 ## Fix
 

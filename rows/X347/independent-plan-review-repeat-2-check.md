@@ -4,7 +4,7 @@ Checked: the refusal of a policy level without weighted followers in plan rev 6 
 [independent-plan-review-repeat-2.md](independent-plan-review-repeat-2.md).
 
 **Recommendation: the amendment stands and closes its finding. Add two test cases to T15. The merge does not wait for another repeat.** The route that the report calls a
-blocker is a real fault of the shipped code, but weights play no part in it, so it gets its own row, [X355](../X355/scope.md).
+blocker is a real fault of the shipped code, but weights play no part in it, so it gets its own row, [X355](https://github.com/esbraun/cleverly-beta-plans/blob/a5053a9bb8f22cd39f1a378d07d744b75e363d2b/rows/X355/scope.md).
 
 | finding | their rating | verdict | checked severity | for this row |
 | --- | --- | --- | --- | --- |
