@@ -1,6 +1,6 @@
 # X344 runner brief: `calibration-columns`, three cloud shards
 
-Not to be started while `hold:` is in [row.md](row.md) on `main`. The commit below is final only when the hold is gone.
+Start only while [row.md](row.md) on `main` has no `hold:` line. The commit below passed its reviews.
 
 - Placement: cloud sessions of 4 cores, one shard each. The study needs about 45 core-hours, timed on a 4-core cloud machine, so each shard takes about 4 hours and shard 3, which also fits the primary phase, about 20 minutes more. Allow one hour more for setup and pushes.
 - Disk: under 2 GB beside the checkout and its environment. Memory: under 4 GB. No R, no container, no Google machine.
