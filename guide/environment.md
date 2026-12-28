@@ -119,14 +119,24 @@ in the other. So on a machine that outlives a session, use a throwaway clone whe
 - reads the row data of many files or old commits, such as a check of a run branch against main.
 
 This is the one exception to the single-clone rule in cleverly-tmle's `CLAUDE.md`. Make it with the
-lean clone commands above, in a folder that the job's `Scratch:` line names ([scratch and
-caches](studies.md#scratch-and-caches)), and bring back only the data the job uses. Commit and push
-from it. Delete it when the run is registered, or when the check has reported. First check that `git
-status --ignored` shows only tool caches, that `git stash list` is empty and that every local branch
-and a detached HEAD are on GitHub. A small job keeps using a worktree.
+lean clone commands above and bring back only the data the job uses. Name its folder on the job's
+`Scratch:` line ([scratch and caches](studies.md#scratch-and-caches)). Never put it under
+`cleverly/runs`, where the weekly sweep deletes idle folders without a git check. Commit and push
+from it, and make the job's checkpoint worktree from it too. A small job keeps using a worktree of
+the lean clone.
 
-If a lean clone's `.git` has already grown past about 2 GB, only a new clone in its place shrinks
-it. Replace it when no worktree or process uses it and everything in it is pushed.
+**Before you delete any clone**, this one or an old one, check in every tree that `git worktree
+list` shows:
+
+- `git status --ignored` shows only tool caches. Uncommitted `.gz` results show up only there.
+- HEAD, detached or not, is on GitHub.
+
+Then check in the clone that `git stash list` is empty and that every local branch is on GitHub.
+Remove the linked worktrees first, then the clone. A throwaway clone goes when the run is
+registered, or when the check has reported.
+
+If a lean clone's `.git` has grown past about 2 GB, only a new clone in its place shrinks it.
+Replace it when no process uses it and it passes the same checks.
 
 ## The local machine
 
