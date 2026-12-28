@@ -1,6 +1,6 @@
 # X333 plan: a validation fold that does not identify the projection
 
-Rev 3, 2026-12-28. Code read at cleverly-tmle `0c2e4d0b`. This row is statistical
+Rev 4, 2026-12-28. Code read at cleverly-tmle `0c2e4d0b`. This row is statistical
 ([early challenge](../../guide/early-challenge.md)): it reports estimates that fail today, and moves the
 bootstrap interval of some fits.
 
@@ -19,14 +19,21 @@ by how the feature is coded. Four rules replace that:
 - **R1, leave out.** A fold whose rows do not identify the projection reports no coefficients. The
   headline estimate stays. The fold-evaluated report omits the projection and a warning says why. This is
   what a fold that cannot evaluate an ATT already does (`tmle.py:10044-10055`, `12337-12340`).
-- **R2, refuse.** A fit in which some fold does not identify its *targeting update* at every contrasted
-  arm is refused before any learner. Its headline depends on the coding (section 2a).
+- **R2, refuse.** A fit is refused before any learner when some targeting update is not identified at every
+  row and arm it predicts. The headline then depends on the coding of the feature (section 2a). The rule
+  is applied to each block of rows that solves one update: each validation fold under fold targeting,
+  otherwise the whole sample, and each stratum under `strata=`. So it also refuses some fits of the
+  default pooled scheme and in-sample fits.
 - **R3, refuse.** An `msm=` fit, at any targeting, whose projection only rows of weight 0 identify is
   refused before any learner. It fails or reports arbitrary coefficients today.
-- **R4, refits.** A bootstrap replicate computes no fold report, so a singular fold no longer drops it.
+- **R4, refits.** A bootstrap replicate computes no fold report, so a singular fold no longer drops it. R2
+  and R3 do run in a replicate, and drop and count it when it fails them. That makes some intervals
+  conditional on the resamples that pass; section 2a gives rates.
 
 Out of scope: stratifying folds on a feature (it reads a covariate to draw the split);
-`cv_evaluation=True` on either axis (refused, X61); strata with fold targeting (refused).
+`cv_evaluation=True` on either axis (refused, X61); strata with fold targeting
+(refused); a missing outcome with fold targeting (refused, X53); `targeting="one_step"`, whose walk depends
+on the units of the basis even with full folds ([X351](../X351/scope.md)).
 
 ## 2. Theory
 
@@ -36,29 +43,33 @@ else pooled)`). Its influence curve inverts the whole-sample Gram matrix. Neithe
 projection, except that the log-ratio covariate reads the fold's fitted `phi' beta`. A fold enters
 through its targeted predictions.
 
-**When those predictions are unique.** Fold `v` fits `epsilon_v` on its informative rows (observed
-outcome, positive weight) with covariate rows `U_v`, and predicts at covariate rows `T_v`, one per row
-and contrasted arm. `epsilon_v` may be non-unique, but `T_v epsilon_v` is unique when the row space of
-`T_v` lies in that of `U_v`.
+**When those predictions are unique.** Take one block that solves an update. Its *informative rows* have an
+observed outcome, a positive weight and a nonzero clever covariate: the received arm is in the contrasted
+pair, the intermediate is at the level of a controlled direct effect, and the projection weight `h` at the
+received arm or dose is positive. Call their covariate rows `U`. The block predicts at covariate rows `T`,
+one per row of positive weight and contrasted arm or dose node with `h > 0`. The coefficient may be
+non-unique, but the prediction is unique when the row space of `T` lies in that of `U`: any two minimizers of
+the convex loss agree on `U`, so they agree on `T`. This assumes a finite minimizer exists; with separated
+cells of a binary outcome none does, and the capped solve is only nearly free of the coding.
 
-- `effect_modification=`, difference: the row at either arm is a nonzero multiple of `phi(V_i)`, so the
-  condition holds whenever each row's `phi(V_i)` is spanned by informative rows. On complete data with
-  positive weights it always holds. With missing outcomes it can fail: a fold whose rare rows all miss `Y`.
-- log ratio: the same, with `beta` replaced by `phi' beta`, which is unique on the fold.
-- `msm=`: the row at arm `a` is a multiple of `phi(a, V_i)`. With an interaction, a fold that holds the
-  feature in one arm only does not span the other arm. A fold with no row of the feature does, if both
-  arms are present.
+- `effect_modification=`, both scales: the row at either contrasted arm is a nonzero multiple of `phi(V_i)`.
+  With two arms, complete data and positive weights the condition always holds. It can fail with a third arm
+  (all rare rows of a fold in the third arm), at a level of `intermediate=` (all at the other level), and in
+  sample with missing outcomes. On the log ratio `beta` may be non-unique on a singular fold while
+  `phi' beta` is unique.
+- `msm=`: the row at arm `a` is a multiple of `phi(a, V_i)`. With an interaction, a block that holds the
+  feature in one arm only does not span the other arm. A block with no row of the feature does, if both arms
+  are present. A dose outside `doses=` is not informative.
 
-R2 is this condition, applied to both axes. It reads the design alone: `U_v` and `T_v` differ from
-`phi` by nonzero factors.
+R2 is this condition. It reads the design alone: `U` and `T` differ from `phi` by nonzero factors.
 
 **What the interval rests on.** The whole-sample influence curve at the stitched fit, as for every
 fold-targeted fit. No fold value enters the variance. Each fold solves its score on the span of its
 rows, and a column that is zero on the fold contributes zero there. For a feature of fixed probability
 `p` and a fixed number of folds `V`, the chance that some fold misses it is at most about
 `V (1-p)^(n/V)`, which vanishes. So the limit theory is the one the fold-targeted fit already had, and
-the row adds none. In a finite sample such a fold leaves its initial regression untargeted along the
-feature. That is a remainder, and the interval does not account for it.
+the row adds none. A fold that passes R2 is targeted in every
+direction that a prediction reads, so R1 adds no remainder of its own. The usual small-sample caveat stays.
 
 **The support label.** `experimental` before and after, on every route here: no registered study covers a
 fold-targeted projection. The label therefore still holds, and the row claims no more. The existing
@@ -75,17 +86,27 @@ rare rows and many folds could keep its interval, and it would then rest on the 
 
    | axis | change to the rare value at the four codings, seed 0 | |
    | --- | --- | --- |
-   | difference | 1.11413390 at all four, SE 0.75021517 | free of the coding |
+   | difference | 1.150208(98 to 99) at all four, SE 0.74249443 | free of the coding |
    | log ratio | 0.17759406 at three, 0.17759417 at one | free, to solver tolerance |
-   | `msm=` identity, with `a:V` | 0.900, 0.972, 1.012, 0.409 | **not free** |
-   | `msm=` log, with `a:V` | 0.108, 0.121, 0.128, 0.031 | **not free** |
+   | `msm=` identity, with `a:V` | 0.934, 1.130, 1.027, 0.968 | **not free** |
+   | `msm=` log, with `a:V` | 0.114, 0.149, 0.130, 0.121 | **not free** |
 
    The empty fold does not explain the `msm=` failure.
    [one_arm_fold.py](evidence/one_arm_fold.py) finds fits of the shipped code with no empty fold, but a
    fold that holds the feature in one arm: 0.328, 0.192 and 0.668 by coding, where pooled targeting gives
-   1.197 at each. So this wrong number ships today, and R2 refuses it. Whether an `msm=` fit with an empty
-   fold and no one-arm fold is free of the coding follows from the span condition but has not been run:
-   the first draws all had both. It is the first test to write.
+   1.197 at each. So this wrong number ships today, and R2 refuses it. With an empty fold and both arms in
+   every other fold ([empty_fold_both_arms.py](evidence/empty_fold_both_arms.py)) all four axes are free of
+   the coding: identity 1.21788619 and log 0.16332661 at all four codings, difference 1.18234345, log ratio
+   0.14853040. One log-ratio fit of eight differs in the sixth digit (0.11290938 against 0.11291032 to
+   0.11291034), which the independent-columns step of section 3 is there to remove.
+
+   R2 beyond fold targeting (plan review of rev 3, finding 3): stacked and in-sample fits of the default scheme
+   move with the coding too, in one in-sample `msm=` from -0.10 to -1.83 at a standard error of 0.58.
+
+   **What R2 costs.** By cell counts over 400 fold draws it refuses an `msm=` with `a:V` under fold targeting
+   in 89% of fits at 300 rows, a 5% feature and 5 folds; 78% at 1,000 rows and 10 folds; 12% at 2,000 rows
+   and 10 folds. An admitted fit loses 79% of its bootstrap replicates to R2 at 300 rows and 5 folds, and 16%
+   at 2,000 rows and 10 folds. Those estimates and draws are arbitrary today.
 
    Quality on the difference scale, truth 1, feature probability 0.05, 300 rows, 5 folds, 3,000 draws, of
    which 2,970 had at least 2 rare rows in each arm. The plug-in standard error is used here as a
@@ -107,15 +128,17 @@ rare rows and many folds could keep its interval, and it would then rest on the 
    | route | answer |
    | --- | --- |
    | difference, log ratio, `msm=` under every link, arms or a dose | covered |
-   | a controlled direct effect (`intermediate=`), a missing outcome | covered; R2 reads the informative rows |
+   | a controlled direct effect (`intermediate=`), a missing outcome | covered: the check receives the levels, and the message names one. `delta=` with fold targeting is refused already (X53), so it reaches R2 only pooled or in sample |
    | repeats, `split_plan=`, frozen folds | covered: the rules read each draw |
-   | bootstrap | R4. Today a replicate with a singular fold is dropped at 0/1 and kept at other codings |
+   | bootstrap | R4 for a singular fold; R2 and R3 drop and count a replicate. Today a replicate with a singular fold is dropped at 0/1 and kept at other codings |
    | delete-one-cluster and replicate-weight refits | R2 and R3 apply on their rows and weights; a refused refit is recorded as failed, as now |
    | clusters | headline variance unchanged; the omitted fold report needs none |
    | weight 0 | R3 on the whole sample and each stratum. A fold with no positive-weight row has nothing to target: it keeps its initial fit and reports nothing. Today the log ratio raises a false `DataError` and the logit `msm=` a `ValueError` |
-   | declared stopping rules, `targeting="one_step"` | covered: each gets a test |
+   | declared stopping rules with the iterative solver | covered, tested |
+   | `targeting="one_step"` | R1 to R4 apply. Its headline depends on the coding with full folds as well, so no coding claim is made for it (X351) |
    | saved results, plots, `cv_targeting` readers | the names are absent, as for a dropped ATT |
    | `retarget` and sensitivity sweeps | use the stored folds, so R1 applies. The fit passed R2 and R3 |
+   | a third arm, a dose outside `doses=` | covered by the definition of an informative row |
    | `CTMLE`, `DRTMLE` | refuse fold targeting |
    | `LTMLE(msm=)`, `BlipProjection` | untouched: no fold solves an update or a coefficient vector (`longitudinal/msm.py:59-66`, `645-646`; `blip.py:1546` reads all rows) |
 
@@ -125,7 +148,7 @@ rare rows and many folds could keep its interval, and it would then rest on the 
    the tests: a feature carried by one row of tiny weight, a feature constant and nonzero in a fold, and a
    one-arm fold in an additive `msm=`, where the span condition holds and the fit must still run.
 4. **What ends the row?** If an estimate R1 lets through changes with the coding by more than solver
-   tolerance on a design that satisfies R2, reporting is wrong and the row returns to refusing.
+   tolerance on a design that satisfies R2, under the iterative solver and without separated cells, reporting is wrong and the row returns to refusing.
 
 ## 3. Code
 
@@ -134,9 +157,10 @@ rare rows and many folds could keep its interval, and it would then rest on the 
    the column-scaled SVD of the informative rows with cut 1e-10 and a residual tolerance of 1e-6. Both work
    from per-node blocks `(design, h)`, so a continuous dose holds one node at a time.
 2. `src/cleverly/estimators/tmle.py`:
-   - `_preflight_projection_rank(data, folds)`, called last in `_repeat_draws`: the shipped whole-sample
-     check first, then R3, then R2 per validation fold under fold targeting. It returns at once without
-     either axis.
+   - `_preflight_projection_rank(data, folds, levels)`, called last in `_repeat_draws`, which gains the
+     intermediate levels: all of them from `_prepare_shared` (`tmle.py:4063`, whose folds every level
+     reuses) and `planned_fits`, one from the single fit and the bootstrap. Order: the shipped whole-sample
+     check, R3, then R2 per block. It returns at once without either axis.
    - `_fold_estimates`: returns no projection coefficient for a fold that fails `projection_identified` or
      has no positive weight (R1). `MSMSet.subset` runs its unscaled rank rule in its constructor
      (`msm.py:1319`), so the fold is judged before it is sliced, and a fold that fails only the unscaled
@@ -158,6 +182,9 @@ Texts:
   and validation fold 2 cannot update it at arm 1: its rows with an observed outcome do not identify the
   terms ['a:V'] there." Alternative: "Use one pooled fluctuation (`targeting_scheme='pooled'`), merge the
   rare level of the modifier into another, or drop the term."
+- R2 on the whole sample or a stratum: "the outcome regression cannot be updated at arm 1: no row that
+  received it, with an observed outcome and positive weight, identifies the terms ['a:V']." Alternative: "Merge
+  the rare level of the modifier into another, or drop the term." It does not offer pooled targeting.
 - R3 `DataError`: "the terms ['(intercept)', 'V'] are collinear over the rows of positive weight, so the
   projection they define is not a single coefficient vector." Alternative: "Drop the term, or give weight to
   rows where it varies."
@@ -168,16 +195,23 @@ repeats the fold is "validation fold 2 of repeat 1".
 
 ## 4. Tests (`tests/unit/test_projection_fold_rank.py`)
 
-- R1: both scales and both `msm=` links, an empty fold and no one-arm fold, at codings 0/1, 1/0 and
+- R1: both scales, and `msm=` with the identity and log links, an empty fold and no one-arm fold, at codings 0/1, 1/0 and
   37.2/41.9 with a constant propensity: equal headline and standard error across codings (`rtol` 1e-6),
-  the warning, and the projection absent from `cv_targeting`. Control: without the change 0/1 raises.
+  the warning, and the projection absent from `cv_targeting`. Control: without the change 0/1 raises. The
+  logit link on a binary law without separated cells, at its own tolerance.
 - R1 leaves every other fit alone: a split that spreads the feature gives today's results bit for bit.
-- R1 under `one_step`, a declared stopping rule, repeats, clusters, `intermediate=` and a dose `msm=`.
+- R1 under `one_step`: the headline equals the shipped one at a coding where the fit completes today.
+- R1 under a declared stopping rule, repeats, clusters, `intermediate=` and a dose `msm=`.
 - R2: a one-arm fold with `a:V` is refused, before learners that raise if called. Control: with the check
   patched out the estimate moves by more than 1% across codings. An additive `msm=` on the same split
-  fits, free of the coding. A fold whose rare rows all miss `Y` is refused.
+  fits, free of the coding.
+- R2 by definition of an informative row: rare rows of a fold all in a third arm (both scales), at the other
+  level of `intermediate=` (a two-level fit too), and outside the dose range. Pooled with no treated rare row,
+  in sample with treated rare rows that all miss `Y`, and one stratum. A predicted row of weight 0 does not
+  refuse.
 - R3: whole sample and stratum, both links, at 0/1 and 37.2/41.9.
-- R4: `n_failed` is 0 at both codings on a law whose replicates have singular folds, and the draws agree.
+- R4: without an interaction, `n_failed` is 0 at both codings on a law whose replicates have singular folds,
+  and the draws agree. With `a:V`, `n_failed` is equal and above 0 at both.
 - The income-scale modifier: a fold below 1e-10 unscaled, asserted, that still reports its fold values.
 - Weight-0 folds on all four axes. A whole-sample collinear model keeps the shipped text.
 
@@ -196,13 +230,13 @@ implementation runs each on an R1 fit and records it in the tests.
 
 `scope-and-refusals.md` (R2, R3), `conditional-effects.md` (Refusals, and the bootstrap paragraph),
 `msm-projections.md:359`, `cv-tmle.md` (fold-targeting rows), `inference.md` where it states what the
-fold report holds, `methods-learners.md:1230`, the `targeting_scheme` and `CVTargeting` docstrings, and
+fold report holds and at `:961-966` (an arm missing from one fold), `methods-learners.md:1230`,
+`settings.md:85`, `point-treatment-tmle.md:2009`, the `targeting_scheme` and `CVTargeting` docstrings, and
 whatever `tests.docs_impact` lists. The PR body lists the fits that change: newly reported (R1), newly
-refused (R2, R3), and moved bootstrap intervals (R4).
+refused (R2, R3), with the default-scheme fits named and the rates of 2a, and moved bootstrap intervals.
 
-## 8. Open question for the reviewers
+## 8. Open question for the challenge
 
-Does the condition of R2 also belong on the whole sample under pooled targeting, for an `msm=` whose
-interaction has no informative row at one arm anywhere? That is a positivity failure rather than a fold
-problem. Recommended: measure it in the implementation, and refuse with the same text if the estimate moves
-with the coding, since it is the same wrong number.
+An admitted `msm=` fit can lose most of its bootstrap replicates to R2. The plan keeps the shipped rule: the
+percentile interval is reported with `n_failed`. Should such an interval be withheld above some share of
+failures? Recommended: no new rule here, because it would bind every bootstrap in the library, not this row.
