@@ -1,0 +1,38 @@
+{
+ "complete": false,
+ "declared": true,
+ "head": "363cc3d89c0e713cb86f1ee420228f7a991da5f1",
+ "index": 4,
+ "key": "9ce3f29e23f60590efa05d51a8f1641453d9bce0ecc9412170286b9a24e90d55",
+ "keys": 56000,
+ "machine": {
+  "blas": [
+   "openblas 0.3.31.dev SkylakeX",
+   "openblas 0.3.34.106.0 SkylakeX"
+  ],
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+ },
+ "n": 2000,
+ "replicates": 2000,
+ "run_key": {
+  "declaration": "2c1f4961d50ca2e01418f8a59fc1429dd9a32b78f48280056d8919ffe77d04b7",
+  "git": {
+   "clean": true,
+   "head": "363cc3d89c0e713cb86f1ee420228f7a991da5f1"
+  },
+  "n": 2000,
+  "replicates": 2000,
+  "versions": {
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "python": "3.13.18",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "runs": [],
+ "seconds": 0,
+ "shard": "4/4",
+ "slug": "projection-thin-cells",
+ "total": 4
+}
