@@ -170,3 +170,17 @@ estimate that mostly comes without an interval, so option 2 is defensible if a s
 ## Not run
 
 `strata=`, dose models, sensitivity sweeps, a missing-outcome fit, and bootstrap coverage under other laws than the plan's.
+
+## Remediation (rev 5)
+
+| finding | answer | where |
+| --- | --- | --- |
+| B1 | adopted, with the stratum blocks and `effect_curves.py` | R6, 3, 4 |
+| B2 | adopted as text and test | 2, 4 |
+| M1 | adopted | 1 |
+| M2 | adopted | 5 |
+| M3 | adopted: above half, for this route only | R5, 2a, 3, 4 |
+| M4 | adopted: `CTMLE`, `DRTMLE`, NaN fold coefficients, the common path for a fold without weight, `retarget` at another level | 1, 2a.2, 3, 4 |
+| M5 | adopted. The promise to report a fold that fails only the unscaled rule is dropped | 3, 4 |
+| m1 | adopted | 2 |
+| direction | put to Eric on a card; no answer yet | header |

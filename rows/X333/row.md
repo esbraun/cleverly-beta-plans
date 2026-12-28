@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
-status: plan rev 5 due: the independent challenge of rev 4 is checked, 0 blockers and 2 majors; no code; branch `claude/project-thread-xxz89r`
+status: waiting for independent review: the repeat of the challenge on plan rev 5, before any code; branch `claude/project-thread-xxz89r`
 owner: thread "Replace singular matrix error for rare features"
-next: rev 5 closes M3 and M4 of [the check](independent-plan-review-check.md), the owner chooses the direction, then a repeat of the challenge on the changed text
+next: repeat of the challenge on the changed text of [plan.md](plan.md); Eric chooses the direction
 ---
 
 ## Log
@@ -16,3 +16,4 @@ next: rev 5 closes M3 and M4 of [the check](independent-plan-review-check.md), t
 - 2026-12-28: the triage line "never a wrong number" is wrong. `TMLE(msm=)` with an arm-by-feature term depends on the coding of the feature under fold targeting when a fold holds it in one arm only, and at any targeting when only rows of weight 0 carry the feature.
 - 2026-12-28: plan review of rev 3: 5 majors, all adopted in rev 4. The refusal of an unidentified update now also covers pooled and in-sample fits, which report coding-dependent numbers today. X351 opened for the one-step walk.
 - 2026-12-28: independent challenge of plan rev 4 ([report](independent-plan-review.md)) and [its check](independent-plan-review-check.md): 0 blockers, 2 majors, 6 minors, by the check's severity. Majors found by the challenge: the bootstrap interval after R2 drops most replicates (M3), and C-TMLE and DR-TMLE left out although the default scheme reports coding-dependent numbers there (M4). No registered study draw is refused. The direction is still open.
+- 2026-12-28: plan rev 5 answers the check. Eric was asked again for the direction and has not answered.
