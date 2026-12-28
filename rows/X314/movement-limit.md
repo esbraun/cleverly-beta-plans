@@ -1,5 +1,5 @@
 # X314. Reporting and judging a fit held at the treatment movement limit
-Rev 1, 2026-12-24
+Rev 2, 2026-12-27
 
 Binding answer to [review 4, finding 3](independent-plan-review-4.md).
 At library `68579f9b8f07` the reviewer saw 72/199 and 73/199 ordinary
@@ -11,7 +11,7 @@ No change to the [treatment step](targeting-repair.md).
 
 ## What stopped
 
-Use a separate final disposition `movement_limit` on a complete Q-guard
+Use separate final dispositions `movement_limit` and `free_cap` on a complete Q-guard
 fit. Keep the observed **outer** `exit_reason`, rounds, cap, closing steps,
 `closing_capped`, `failure`, warnings, actual scores, scales and
 `converged` exactly as computed. In particular a tolerance exit can precede
@@ -20,7 +20,7 @@ and public `score_check()` answer different questions. See
 `src/cleverly/estimators/targeting.py:237–247,1394–1419,2928–3010,3839–3960`
 at the library pin above.
 
-Require **all** of the following for this disposition, per reduction record.
+Require **all** of the following for either disposition, per reduction record.
 
 1. A valid committed fit, successful required inner solves and checks,
    capped closing treatment stage, `converged=False`, (8) and any (10)
@@ -28,25 +28,32 @@ Require **all** of the following for this disposition, per reduction record.
    and absolute tests. Reconstruct at the returned pair after the final
    outcome solve, including frozen regression vintage and actual denominators.
 2. For every positive production block contributing to the miss, verify
-   that its last closing (9) design, inputs and probabilities still equal
-   those at return. Include a block if any column exceeds either individual
+   its last closing (9) design at the incoming probabilities and replay
+   the accepted segment. Require its endpoint to equal the returned
+   probabilities. Rebuild the restated design with that denominator and
+   the same frozen reductions, masks, weights and treatment indicators.
+   Only the denominator may change in this design. Include a block if any column exceeds either individual
    bar when the equation as a whole fails. Use the original full divisors
    and masks. Preserve the equation's max-over-columns decision even when
    different columns miss the two bars.
-3. Within each such block the certified free proposal changes at least
-   one positive row past its allowed box. Projection either restores the
-   entire incoming vector (`blocked`) or leaves a nonzero direction
-   with a nonpositive initial likelihood derivative (`nonpositive`).
-   Require the existing derivative recheck, exact zero fraction and
-   unchanged stored probabilities. Record block, projected rows, active
-   odds or explicit bound or both, derivative and fraction. See
-   `fluctuation/_treatment_segment.py:188–215,254–288` under `src/cleverly/`.
+3. Reconstruct the maximizing segment on every such block. Verify the
+   derivative, gain, fraction, projected rows, odds or explicit contact
+   and stored endpoint. Apply [the block rule](movement_rule.py) only
+   after these independent checks.
+   * A held block requires projection of a positive-weight row and a
+     strict shortening. At zero require unchanged probabilities and
+     blockage or a nonpositive initial derivative. At an interior maximum
+     require actual movement and the existing two-sided derivative test.
+   * A free cap requires an unprojected full certified moving step.
+     Report separately as unfinished closing with no verified obstruction.
+   * Require unanimous offending blocks. Mixed, unverified, flat,
+     rounded identity and projected full steps remain unexplained.
 
-This says only that the permitted last segment could take no step.
-A nonzero move however small, a rounded identity, a flat free proposal,
-contact alone, an earlier obstruction, a carry-only event or missing proof
-cannot supply the explanation. Keep other nonconvergences distinct with
-their reasons. Keep solved fits distinct even if closing capped. Never
+At an interior maximum more movement on this segment would no longer
+improve likelihood. This establishes no general constrained optimum.
+No small-fraction threshold is needed. A free cap can also leave little
+imbalance. Judge both by the same target budget and retain both as misses.
+Keep solved fits distinct even if closing capped. Never
 stop earlier, retry an update or change a score to obtain this disposition.
 An unsafe transaction still rolls back and withholds all dependent outputs.
 An isolated evaluation failure retains its own refusal.

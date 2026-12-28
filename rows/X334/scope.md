@@ -37,13 +37,12 @@ The upper distance has `rho + kappa`. When the two means share most of their cur
 
 **Package fits** ([triage_package.py](evidence/triage_package.py)). Known treatment chance .5, odds times 2 against the natural course, 20,000 rows, risks .0091 and .00091 (about 100 events). The row is `T31.incremental` and the label is `supported`. Over 400 fits the interval covers **.86**, with every miss on the lower side. The Wald interval of the same fits covers .94.
 
-**Grid** ([triage_grid.py](evidence/triage_grid.py)): 1,062 laws with a known mechanism, 20,000 draws each, no learner. MOVER covers under .93 at 211 laws and Wald at 12.
+**Grid** ([grid.py](evidence/grid.py), then [grid_reachable.py](evidence/grid_reachable.py)). 1,184 laws of a tilt against the natural course with a known mechanism, 20,000 draws each, at least 5 expected events in each arm and odds from .5 to 2. MOVER covers under .93 at 42 of them, and Wald at 85, but MOVER falls much lower (.823 against .912). At 499 laws MOVER is over 1.5 times as long as Wald.
 
-| rows | events | risk ratio | treated | odds | MOVER | Wald | length, MOVER over Wald |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 20,000 | 20 | 1,000 | .5 | 3 | .593 | .939 | 1.15 |
-| 20,000 | 200 | 1,000 | .8 | 3 | .759 | .950 | 1.11 |
-| 20,000 | 100 | 10 | .5 | 2 | .869 | .949 | 1.09 |
-| 4,000 | 100 | 10 | .8 | 5 | .869 | .949 | 1.22 |
+| rows | events, treated and untreated | treated | odds | MOVER | Wald | length, MOVER over Wald |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 20,000 | 60 and 6 | .5 | 2 | .823 | .948 | 1.14 |
+| 1,000 | 60 and 6 | .5 | 2 | .846 | .944 | 1.10 |
+| 20,000 | 200 and 47 | .3 | 1.25 | .869 | .953 | 1.18 |
 
-Tilts above 2 read `experimental` today. The rest read `supported`.
+Corrected on 2026-12-28. The first version of this table had laws with almost no events in one arm, whose interval the package withholds, and a curve for the natural course that a known mechanism does not have.

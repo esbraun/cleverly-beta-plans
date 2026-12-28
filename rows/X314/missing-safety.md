@@ -1,12 +1,12 @@
 # X314. Guarded DR-TMLE with missing data
-Rev 3, 2026-12-25
+Rev 4, 2026-12-27
 
 **Keep the safety checks in X314.** The [fourth review](independent-plan-review-4.md)
 found 105 new refusals in 160 attempts. Removing the checks would again
 let an impossible bounded equation feed a refit. Repair the numerical
 stop and the [outcome tolerance](legacy-safety.md) together. Limit work
 to that repair and independent availability verification before further
-fixtures. The displacement and overshoot vetoes stay on for this check.
+fixtures. Record displacement and keep the overshoot and likelihood vetoes.
 Measure their effects and review them again before extension or release.
 
 Proposed remedy for [B1](route-audit.md). Static analysis at library
@@ -170,10 +170,10 @@ numerical exclusion zone to it.
   and $g_am_a$ over the population and additionally $m_a,g_am_a$ within
   arm, including missing outcomes. Use $w$ on each indicated population.
   Compare weighted mass against entry after **each** component, at commit
-  and final readout. Reject outside $[1/3,3]$. Two twofold increases
+  and final readout. Record exact high and low flags outside $[1/3,3]$. Two twofold increases
   multiply to four, while reciprocal changes can hide a factor failure.
-  These are prospective safeguards. They can reject valid corrections,
-  miss within-group cancellation and have no calibrated error rate.
+  Displacement cannot distinguish correction of a wrong product
+  from damage. Keep invalid statistics fatal.
 
 Stop at the first failed component before another arm, refit or closing.
 Rollback the whole staged transaction, including regression vintages,
@@ -263,9 +263,9 @@ this diagnostic gives neither study evidence nor launch clearance.
   At rates $(L/2,.5)$ the root $(L,.5-L/2)$ instead has negative gain.
   The first probability stays pinned and the second leaves the empirical
   rate. With original rates and column value 3 in the pinned group,
-  only the overshoot check should veto. Test rejection across rounds
+  only the overshoot check should veto. Test displacement flags across rounds
   at $.125\to.25\to.5$, in reverse, and with both factors moving from
-  $.25$ to $.5$ in one round. The last case fails only on the product.
+  $.25$ to $.5$ in one round. The last case flags only on the product.
   Include off-arm-only failures, exact limits, unequal weights, strata
   and zero mass.
 * Force a zero-score failure at each boundary including a later arm and

@@ -10,8 +10,8 @@ for f in sorted(glob.glob('/tmp/ev/v3/cap*/*')):
         b=g.R<.95; 
         if b.mean()<.03: continue
         r=[]
-        for q in (.329,.5,.6,.66,.75):
+        for q in (.329,.5,.65,.75):
             w=b&(g['max']>=q) if 'max' in g and not callable(g['max']) else b&(g['capmax']>=q)
             nw=w&(g['clip']<=.05)&(g.R>0); s=~w
             r.append(f"{q}: shown {s.mean():.2f} {g[s]['cov'].mean():.3f}/{g[s].open.mean():.3f} nw {nw.mean():.3f}"+(f"({g[nw]['cov'].mean():.2f})" if nw.any() else ''))
-        print(f.split('/')[-1][:24],str(k)[-34:],len(g),'|'.join(r[i] for i in (0,1,3,4)))
+        print(f.split('/')[-1][:24],str(k)[-34:],len(g),'|'.join(r[i] for i in range(4)))

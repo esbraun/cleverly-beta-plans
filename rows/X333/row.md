@@ -1,9 +1,9 @@
 ---
 priority: S3
-title: [Refuse a fold-targeted projection whose fold holds no row of a feature](scope.md)
-status: plan rev 1 in review; branch `claude/project-thread-xxz89r`
+title: [Fold-targeted projection when a fold holds no row of a feature](scope.md)
+status: plan rev 6 reviewed and ready to build; the owner has not chosen the direction; no code yet; branch `claude/project-thread-xxz89r`
 owner: thread "Replace singular matrix error for rare features"
-next: plan review ([plan.md](plan.md))
+next: implementation ([progress.md](progress.md)), starting with R2, R3, R5 and R6, which hold in every option
 ---
 
 ## Log
@@ -11,3 +11,11 @@ next: plan review ([plan.md](plan.md))
 - 2026-12-25: X333 opened, found by the X319 reviews.
 - 2026-12-27: triage at cleverly-tmle `0c2e4d0b`: real, S3. An unhelpful error, never a wrong number. Not statistical while the row only refuses ([scope.md](scope.md), Triage).
 - 2026-12-27: claimed.
+- 2026-12-28: the plan review found that `TMLE(msm=)` with a term carried only by rows of weight 0 reports arbitrary coefficients, a wrong number. The same check refuses it, so the row fixes both.
+- 2026-12-28: direction changed from refusing to reporting the estimate without the singular fold's own values. The coordinator chose it on the thread's recommendation. Eric was asked, has not answered, and has not approved it; he can choose the refusal until the code merges. The row is now statistical (plan rev 3).
+- 2026-12-28: the triage line "never a wrong number" is wrong. `TMLE(msm=)` with an arm-by-feature term depends on the coding of the feature under fold targeting when a fold holds it in one arm only, and at any targeting when only rows of weight 0 carry the feature.
+- 2026-12-28: plan review of rev 3: 5 majors, all adopted in rev 4. The refusal of an unidentified update now also covers pooled and in-sample fits, which report coding-dependent numbers today. X351 opened for the one-step walk.
+- 2026-12-28: independent challenge of plan rev 4 ([report](independent-plan-review.md)) and [its check](independent-plan-review-check.md): 0 blockers, 2 majors, 6 minors, by the check's severity. Majors found by the challenge: the bootstrap interval after R2 drops most replicates (M3), and C-TMLE and DR-TMLE left out although the default scheme reports coding-dependent numbers there (M4). No registered study draw is refused. The direction is still open.
+- 2026-12-28: plan rev 5 answers the check. Eric was asked again for the direction and has not answered.
+- 2026-12-28: [repeat](independent-plan-review-repeat.md) on rev 5 and its [check](independent-plan-review-repeat-check.md): 0 blockers, 2 majors, 3 minors, all found by the repeat. Both majors are in R5: resamples that lost the feature are not counted, and a derived estimate shows the withheld interval.
+- 2026-12-28: plan rev 6 writes in the five points of [the check of the repeat](independent-plan-review-repeat-check.md). The plan phase is done.

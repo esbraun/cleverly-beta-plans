@@ -1,6 +1,6 @@
 # X316 G14 historical width amendment · 2026-12-27
 
-**Waiting for independent review. The hold stays.** [Eric's decision](g14-decision.md#erics-answers-2026-12-27)
+**Corrected per [review](g14-review.md) for G14 implementation only. The hold stays.** [Eric's decision](g14-decision.md#erics-answers-2026-12-27)
 permits one exception to [plan rev 4 §§1, 9](plan.md) and the frozen deployment
 boundary in [width-plan §4](width-plan.md). This proposal changes no baseline yet.
 No registration, launch, adaptive implementation or merge. G51 and new levels
@@ -110,7 +110,7 @@ at the measured nodes. Keep the old registry for its wider timing domain.
 `constant_paths`, `no_regressions`) gives zero losses, constants, empty
 fits, inside draws or event-floor misses. Historical rounded, former raw,
 corrected empirical and restricted proposal each retain **1,592/1,600**,
-exactly the required 99.5%. Corrected widths under frozen deployment
+exactly the required 99.5%. The limits were set so that all but eight of the 1,600 fits qualify. Corrected widths under frozen deployment
 retain **0/1,600**, failing every ID. Both report passes exited 2
 ([decision record](g14-decision.md#reproduction-and-custody)).
 The other four readings miss exactly these arm-2 cases under the proposal.
@@ -155,10 +155,12 @@ comparator evidence or independent replication follows from the recount.
 > of 2,000 people. For Wald inference we allow each arm's separate visit-3
 > outcome regression for that horizon up to 31 columns, with at least
 > 348 effective plan rows and 41 effective events or non-events, whichever
-> is fewer. Both limits apply. They came from different fits. The study
-> used 31 columns and did not test every smaller width or both minima
-> together. With all width checks applied, 1,592 of 1,600 fits qualified.
-> This exception does not cover either arm's risk alone. The recorded
+> is fewer. Both limits apply. Every fit in the study had 31 columns at visit 3. No
+> smaller width was tested, and no fit was at both limits at once. Both limits come from arm 2. Arm 0
+> never had fewer than 443 plan rows or 63 events. The opposite direction is the same number with its
+> sign changed, and was not studied separately. The limits were set so that all but eight of the 1,600 fits
+> qualify. The regressions at visits 1 and 2 keep their tighter limits. Here arms 2 and 0 are the
+> third and the first treatment level in the data's order. This exception does not cover either arm's risk alone. The recorded
 > study used an earlier interval calculation. Support does not guarantee
 > coverage on your data. You choose and validate your nuisance fits.
 > Use the assessment tools to check them.
@@ -176,6 +178,9 @@ Paths here are under `src/cleverly` unless prefixed otherwise.
    conversion keeps only `fit.horizon` and a shared flag. Carry the node cause
    position and resolved plan with the read. Validate both unit records
    before filtering to past-limit ratios. Withhold extra credit on ambiguity.
+   Do the mate check once, when the reads are built and before filtering. A mate
+   inside the ordinary limit counts as present and passing. Store the outcome of the check on the estimate
+   scope. Later steps read that outcome and never infer a missing mate from the past-limit list.
 2. In `_support.py` store immutable estimate scope on `WidthLayer`, pass
    it through `with_width`, `under_width` and same-estimate replay including
    `longitudinal/estimator.py::_with_support_of`. Preserve all raw past-limit
@@ -246,7 +251,7 @@ decisions, with no simulated redraws.
 * The three terminal risks, 1 minus 0 and all four contrast components
   stay experimental. B → P changes 12,800 neighbour reasons and 12,798
   open lists per phase (two exceptions on 1112). P → amended changes
-  none of those fields. All 27,200 earlier checks stay identical.
+  none of those fields. All 28,800 earlier checks stay identical.
   Reject any other change, including in saved round trips, alternate
   reference, bands, bootstrap, point, split, suppressed, unprojected,
   derived and missing-identity paths. Preserve unrelated G11 later matches.
@@ -281,6 +286,11 @@ study floor using a synthetic 31/124 pair at 123.99999995 (live tolerance
 answers, exact study floor fails), 123.99 and 124. Mutate the column cap
 in each unit branch, remove each pair separately and widen scope to the
 generic later-node matcher. Require a failing witness for each mutant.
+
+Test the 7,000-person seed 5 fit, stored copy and replay with arm 0 rows inside
+and its events past the limit. Refit recorded IDs 0 (31 columns, supported)
+and 124 (156 event units, experimental). After release, a failure of this test or of the study's positive cell removes the two scoped pairs in the
+same change.
 
 **Withdraw the exception** if the exact live rule keeps fewer than 1,592,
 changes even one ID relative to the required membership, breaks a neighbour

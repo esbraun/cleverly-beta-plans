@@ -1,0 +1,40 @@
+# Batch 17: test_sdr_below_tail_size_reading to test_skew_interval_sites
+Read: 60 modules, 1367 test functions; opened code of about 95.
+
+Paths are under `tests/unit/` unless they start with `e2e/` or `tests/`. One read-only probe ran three tipping searches. No test was run.
+
+## Remove
+| test (path:line::name) | why | covered by | confidence |
+| --- | --- | --- | --- |
+| test_sensitivity_argument_edges.py:186, :190, :194 (the three `evalue_from_rr` tests) | Same function, same inputs. Keep :199, the fit's own path. | test_sensitivity_units.py::TestEValue: ::test_an_edge_ratio_has_an_infinite_e_value, ::test_invalid_input_is_refused, ::test_matches_the_published_formula, ::test_is_symmetric_under_inversion | high |
+| test_simulated_confounding_survival.py:842::test_the_refusal_texts_name_their_own_argument | Checks phrases in four refusal constants again. | test_simulated_confounding.py::test_each_missing_science_refusal_says_its_own_thing (same constants) and ::test_each_missing_science_refusal_cites_its_rows (X91) | high |
+| test_simulated_confounding.py:2432::test_the_public_result_protocol_declares_a_family_and_no_data | Reads a protocol's annotations to explain another test's fixture. | Same file, ::test_a_shapeless_point_object_refuses_rather_than_raises, through the public call | high |
+| test_shift_fit.py:101::test_the_parameters_are_named_by_the_policy_not_by_an_arm | Same fit; an exact set of names already excludes these four. | Same file, ::test_one_mean_per_shift_and_one_contrast_per_non_reference_shift | high |
+| test_shift_fit.py:535::test_support_dispatches_to_the_density_ratio_report | Its one assertion opens the next test, on the same fit. | Same file, ::test_shift_support_reports_the_density_ratio_per_shift | high |
+| test_sensitivity_summaries.py:753::test_the_tipping_gamma_stays_a_number | The search returns `None` here, so no number is checked. | test_missingness_tilt_part_g.py::TestTippingGamma::test_the_point_search_finds_the_moved_estimate; test_tipping_null.py::test_a_reported_ate_settles_the_bare_call (facade) | high |
+| test_sdr_repeated_method_study.py:120::test_the_regeneration_driver_skips_the_properties_on_request | Searches source text for a flag. | test_canonical_regenerate.py::test_a_run_at_another_budget_skips_the_property_study parses the flag | high |
+| test_sdr_repeated_method_study.py:66::test_the_study_seeds_are_unique; test_separable_effects_design.py:380::test_the_seed_streams_are_this_studys_own; test_sequential_baselines_design.py:400::test_the_seeds_are_the_studys_own, first two assertions only | Each repeats a repository-wide check for one study. Keep the `LARGE_SEED` assertion: the scan skips `tests/unit`. | test_study_seed_roots.py::test_no_two_owners_share_a_root_unless_listed; none of the three studies is exempt | high |
+| test_sequential_baselines_repeats.py:75::test_the_refusal_does_not_reach_the_cross_fitted_engines | Builds an `LTMLE` and reads its argument back. | test_longitudinal_repeats.py::test_each_draw_reproduces_a_single_draw_fit fits repeated engines | high |
+| test_sdr_repeated_method_study.py:107::test_the_module_list_holds_every_study_specific_import; test_separable_effects_design.py:343::test_the_record_lists_every_study_specific_module | Pre-run checks. Both manifests are now committed. | test_study_provenance.py::test_the_manifest_names_every_study_specific_module with test_method_evidence.py::test_the_subject_side_is_identified_rather_than_described; neither study has a listed gap | medium |
+| test_sdr_repeated_method_study.py:1381::test_each_clause_the_module_uses_has_a_witness_in_the_binding_table | Repeats a CI job for one study; 95 s. After removal, an edit to a shared rule may show only in the daily run. | tests/canonical/property_differential.py::test_the_rules_agree_with_the_study_on_each_perturbation, ::test_each_clause_a_subject_uses_has_its_own_binding_witness, ::test_each_binding_witness_decides_its_clause | medium |
+| test_simulated_confounding_continuous.py:1265::test_t14i_the_sweep_runs_the_row_on_both_continuous_kinds | Checks an entry in another test's table. | test_capability_row_sweep.py::test_every_row_a_request_resolves_available_answers_it runs both kinds and requires each `must_run` row | medium |
+| test_sensitivity_limit_causes.py:664::test_every_note_text_of_a_cause_has_its_slots | Looks for format slots in constants. | Same file, ::test_the_bound_is_descriptive_at_another_level and ::test_every_cause_prints_on_every_reader read the printed values | medium |
+| test_sensitivity_units.py:126::test_both_capability_rows_name_equal_strengths; test_shift_submodel.py:308::test_the_identification_text_limits_what_a_cap_secures | Wording tests; each also bans a retired phrase. The exact sentences would lose their check. | test_plotting_evalue.py::test_a_battery_row_keeps_every_qualification for the first; the cap warnings tested beside the second | medium |
+
+## Redesign
+| test | problem | replacement | confidence |
+| --- | --- | --- | --- |
+| e2e/test_sensitivity_and_validation.py:1147::test_the_interval_search_follows_the_targeted_limit | The check sits under `if tipping is not None`, so finding nothing passes. The search returns 0.185 today. | Assert the result is not `None`, then compare the limit. | high |
+| test_sensitivity_multi_arm.py:842::test_the_tipping_point_reads_a_multi_arm_name | "`None` or a float" passes for almost any answer. | Take the estimate at a nonzero gamma as the null, and require a crossing whose estimate equals it, as test_missingness_tilt_part_g.py does. | high |
+| test_simulated_confounding.py:2222::test_the_fit_wide_rule_table_declares_one_documented_order | Copies a private table's names and order. Its docstring relies on a test that no longer exists. | For each order that matters, build a result that breaks two rules and assert which refusal the public call gives. | medium |
+| test_simulated_confounding.py:2267::test_the_refusal_section_names_every_fit_wide_rule_and_counts_none | The last part searches the page for number words. | Keep the check that the page names every rule. Drop the count search. | medium |
+| test_shared_nuisances.py:104::test_the_base_estimator_shares, :107::test_ctmle_refits_per_level | Read a private flag. The comparison at :80 would also pass after a deterministic refit. | Count the fits of a treatment learner: `TMLE` fits once per fold for both levels, `CTMLE` again for the second. Keep :66. | medium |
+| test_sequential_design.py:263::test_fold_artifacts_cover_each_row_with_one_pooled_solve_per_node, last assertion | Checks that two removed field names stay removed. | Drop that assertion only. | medium |
+| test_sharding.py:66::test_the_ci_job_shards_each_tier_and_keeps_the_old_check_name | Writes the CI matrix out twice by hand (`events` and `listed` have the same keys). | Drop the second literal. Keep the relations: shards run 1 to N, and the verdict expects the listed groups. | medium |
+
+## Merge
+- test_sdr_repeated_method_study.py:1016::test_the_fit_sets_emit_exactly_the_declared_cells takes 423 s, the slowest in the batch. It fits every fit set twice: directly, and through `generate_property_rows`. One pass through `generate_property_rows` can supply the declared-cell and role checks; compare the direct path on one cheap fit set. Medium.
+- test_serialization.py:1097 and :1117 repeat, for three attributes, the memo sweep of ::test_no_saved_result_carries_a_value_it_derived. Join them into one test of the loaded result: equal verdict rows, equal capabilities, facades bound to it. Drop the `__dict__` and `__getstate__` reads. Medium.
+
+## Verdict
+The batch is strong. Exact laws, longhand rebuilds, manual refits and mutation controls carry it, and none of those should change. The upkeep sits in per-study copies of repository-wide checks, a few wording tests, and three tipping tests that can pass without checking a value. The repeated-outcome SDR design module holds the two slowest tests, so it is the best place to save CI time.
