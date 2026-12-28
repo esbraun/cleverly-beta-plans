@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Make a result own its data and its learners](scope.md)
-status: part A built and reviewed at d88c3254, no blocker or major open, three small fixes left; part B waits for X341
+status: part A built and reviewed at d88c3254, no blocker or major open, three small fixes left; part B is free to build once part A merges (X341 merged in cleverly-tmle #1332)
 owner: part A thread "Stop results reading edited data [X346]"; part B thread "Stop results reading changed learners [X346]"
 next: part A: close findings 1, 2 and 4 of [the check](independent-review-check.md), then open its pull request
 ---
