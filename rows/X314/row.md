@@ -4,7 +4,7 @@ title: [Give DR-TMLE a variance that holds in sparse regions](scope.md)
 status: independent review of the repair at library e0ec98b1fa4 and plan rev 14 (`codex/x314-review5-plans` @ ea341b8c) done, hold kept
 hold: no launched run and no cleverly-tmle merge until finding 3 of [the repeat](independent-plan-review-5-repeat.md), finding 4 of [the fifth review](independent-plan-review-5.md) and the full route check are closed
 owner: Codex X314
-next: Owner, land rev 14 on main, then plan the row-limited treatment step of [review 6](independent-plan-review-6.md) with its six points and ask for the plan's review. A scratch version is in [box_root_probe.patch](box_root_probe.patch).
+next: Owner, write plan rev 15 for the row-limited treatment step of [review 6](independent-plan-review-6.md) with its six points, then its independent review, before any build. A scratch version is in [box_root_probe.patch](box_root_probe.patch).
 ---
 
 ## Log
