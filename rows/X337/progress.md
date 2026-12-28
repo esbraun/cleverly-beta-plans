@@ -3,10 +3,10 @@
 ## Current state
 
 - State: all reviews are closed. The declared study is registered, with one red cell that has an owner. The screen of registered studies is in for 3 of 4 shards.
-- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `5adcb904`, with the study's commits merged up to `ab06eb9e`. The study branch `claude/project-thread-31bgud` is at `8ae8ec3f`. The runs use `12fe60a9`: change nothing that moves an estimate, an interval or the floor rule before the screen and the probe end.
+- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `34d6c2ef`, with the study's commits merged up to `ab06eb9e`. The study branch `claude/project-thread-31bgud` is at `8ae8ec3f`. The runs use `12fe60a9`: change nothing that moves an estimate, an interval or the floor rule before the screen and the probe end.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
 - Running jobs: screen shard 4, and the probe once its three runners start ([study phase](study-phase.md)).
-- Open decisions: whether the few-events label is set per estimate. The count so far says yes ([study phase](study-phase.md)).
+- Open decisions: none. The few-events label is set per estimate since `f48f605a` (last item of the decisions below).
 - Next step: start the three probe shards of [the brief](brief-probe.md) and settle the label. Then `project`, the rows of `recorded-before.md`, main merged, docs review, a merge slot, the PR and full CI.
 
 ## Decisions made while building
@@ -56,3 +56,4 @@ One dated entry per step, newest last.
 - The few-events limit stays at 10. The red cell sits at about 13 effective events, where the influence curve of the true nuisance functions covers .9385, and .9505 at four times the rows. The docs state the limitation, and the roadmap ledger owns it as `X337-few-events`.
 - G39.ltmle.tau2 and tau5 cite the price cells of outcome-floor-targeting at "auto" beside mtp-policy-variance, so the study is no longer exempt from the support rows. Its red cell has a disposition: experimental, since the pooled hazard fit matches no row.
 - 2026-12-28: declared study merged and registered at `8ae8ec3f`: 106 of 108 gates, one red cell from few events. Screen shards 1 to 3 read; probe brief filed ([study phase](study-phase.md)).
+- The few-events label belongs to an estimate in longitudinal fits without a working model. A risk reads the solves of its own regimen, cause and horizon, a contrast both regimens, an isotonic level its whole curve, and a band everything. Before, a competing risk lost its label through the other cause (canonical-ltmle-competing). Point fits and working models keep one label. No number changes. The first per-cell counts of the screen are void: they marked a cell when any estimator of its key took the label.
