@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: implementation started on branch `codex/x334` from cleverly-tmle `ad1a0f39`; plan rev 12 is final
+status: waiting for independent review; built in cleverly-tmle PR 1361 (draft, branch `codex/x334`), plan rev 12
 owner: local builds
-next: code, tests and the study's declaration (section 8 of the plan, steps 2 and 3), then the review of the finished change; no study runs yet
+next: full CI on the PR, the review of the finished change ([reports](build-report-final.md)), then the refits and the study (plan section 5)
+hold: the finished change waits for its independent review; no study or refit runs before it
 ---
 
 ## Log
@@ -26,3 +27,4 @@ next: code, tests and the study's declaration (section 8 of the plan, steps 2 an
 - 2026-12-28: claimed for the build. The gates that read an SE or a length, and the groups with a low r, are listed before any library code (plan section 5).
 - 2026-12-28: plan rev 11 answers three questions of the build: which chance to be observed orders the units and what to do where a fit has none at the other level, the one repeated-split route that records its two means (the mean over splits of a learned rule), and when the groups with a low r are decided. The first two define cases that rev 10 left open, so the review of the finished change reads them.
 - 2026-12-28: plan rev 12 defines the groups for separable effects, which rev 11 left open: one group per cause's hazard, level and sign, and one trial per unit and visit. The labels stay. Lowest coverage .9395 on the rerun laws, against .442 with nothing added. The review of the finished change reads this definition too.
+- 2026-12-28: built and repaired, cleverly-tmle PR 1361 at `e33d5e535`. The review reads rev 11 and 12 too, the wide margin of the new memory prediction, and the shortened interval text in summary tables. Open: which fold weights the record of a fold-averaged policy uses when a row uses only some of the folds.
