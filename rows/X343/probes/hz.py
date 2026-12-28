@@ -31,8 +31,8 @@ def shares(a,rep):
     fits=[f[2] for f in C['f']]; hm=np.zeros((n,T)); hid=np.zeros(len(sim.CUTS)); err=0.
     for f in fits[0]:
         for nd in f.scored_nodes: hm[:,nd.time-1]=np.maximum(hm[:,nd.time-1],np.abs(nd.clever)*nd.trained_on)
-    # the largest loading of any block before it cancels: rounding is read against it
-    top=max((w*sum(P[c][:,t]*np.abs(ph[l][:,c])+sum(np.abs(A[c][:,t,j]*ph[j][:,c]) for j in range(J)) for c in range(K))).max() for l in range(J) for t in range(T))
+    # the largest loading of the fit before the coefficients cancel: rounding is read against it
+    top=(w[:,None]*np.abs((pc.design(np.arange(n))@np.linalg.inv(C['j']).T)*a).sum(-1).reshape(n,-1)).max()
     for l in range(J):
         obs,val=M.cell_outcomes(data,fits[l]); obs=obs&(w[:,None]*model.weights>0); F=np.zeros((J,n,K)); B=[]
         for j in range(J):

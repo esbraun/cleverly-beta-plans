@@ -37,9 +37,9 @@ Run on 2026-12-27 and 28 against cleverly-tmle `018cb821` (the head of PR 1333, 
 | `nomain`: V only through V times X | 164: .890 | 144: .882 | 20: .950 | 116: .888 |
 | `heavyn`: a normal outcome, a lognormal modifier | 294: .901 | 0 | 294: .901 | 0 |
 | `heavyb`: the same modifier, yes/no, risk .3 | 298: .889 | 1: 1.000 | 297: .889 | 17: .824 |
-| `heavyb2`: log SD 1.5 | 294: .874 | 21: .714 | 273: .886 | 58: .793 |
+| `heavyb2`: log SD 1.5 | 294: .874 | 24: .708 | 270: .889 | 58: .793 |
 | `heavyr`: risk .05 | 292: .853 | 92: .609 | 200: .965 | 181: .796 |
-| `heavyr2`: log SD 1.5 | 271: .830 | 159: .723 | 112: .982 | 219: .795 |
+| `heavyr2`: log SD 1.5 | 271: .830 | 160: .725 | 111: .982 | 219: .795 |
 | `slope`: a normal modifier, risk .02, 1,000 rows | 296: .949 | 36: .750 | 260: .977 | 4: 1.000 |
 
 The interaction of 12 high doses with the regimen (`dint`): 274: .912 today, 242: .909 withheld, 32: .938 kept. The regimen coefficient reads no thin group. No law withholds it, and it covers .93 to .96.
@@ -155,11 +155,11 @@ With $\ell$ from the plan's weight, which cancels, none of the differences is wi
 | `SDR`, cost dose, 24 | 200: .670 | 50: .120 | 150: .853 | 62: .242 |
 | `SDR`, yes/no dose, 24 | 200: .755 | 50: .060 | 150: .987 | 62: .242 |
 | `SDR`, yes/no dose, 40 | 200: .890 | 16: .000 | 184: .967 | 17: .000 |
-| `IPSI` at .5 and 2, yes/no dose, 24 | 200: .860 | 28: .107 | 172: .983 | 31: .161 |
-| `IPSI`, yes/no group, 24 | 188: .947 | 14: .429 | 174: .989 | 13: .462 |
-| `IPSI`, cost dose, 24 | 200: .795 | 28: .071 | 172: .913 | 31: .097 |
-| `IPSI`, cost group, 12 | 147: .918 | 13: .615 | 134: .948 | 54: .833 |
-| `IPSI`, interaction with the yes/no dose, 24 | 200: .975 | 132: .977 | 68: .971 | 49: .980 |
+| `IPSI` at .5 and 2, yes/no dose, 24 | 200: .860 | 29: .138 | 171: .982 | 31: .161 |
+| `IPSI`, yes/no group, 24 | 188: .947 | 15: .467 | 173: .988 | 13: .462 |
+| `IPSI`, cost dose, 24 | 200: .795 | 29: .069 | 171: .918 | 31: .097 |
+| `IPSI`, cost group, 12 | 147: .918 | 17: .706 | 130: .946 | 54: .833 |
+| `IPSI`, interaction with the yes/no dose, 24 | 200: .975 | 153: .967 | 47: 1.000 | 49: .980 |
 | blip, node 2, V and X, cost, an effect in the group, 12 rows | 195: .913 | 99: .869 | 96: .958 | 5: .400 |
 | the same, 20 | 200: .930 | 65: .923 | 135: .933 | 0 |
 | the same, 40 | 200: .925 | 26: .846 | 174: .937 | 0 |
@@ -181,7 +181,7 @@ Main withholds the constant yes/no groups already (`constant_cells`), so a yes/n
 | projection, cost, the same, 12 | 300: .923 | 180: .911 | 120: .942 | 180: .911 |
 | projection, yes/no group without an effect, 24 | 300: .987 | 148: .973 | 152: 1.000 | 148: .973 |
 | projection, yes/no dose without an effect, 24 | 300: .953 | 140: .900 | 160: 1.000 | 21: .905 |
-| projection, the same, 40 | 300: .953 | 44: .795 | 256: .980 | 0 |
+| projection, the same, 40 | 300: .953 | 47: .809 | 253: .980 | 0 |
 
 **A continuous dose, and the slope of a score** (`routes.py`). `dose_<k>_<r>_<s>`: 600 rows, a dose uniform on 0 to 1, `MSM.linear` in the dose and the group over the doses .1 to .9, k thin rows of risk r against s, 500 draws. `score_<k>_<n>_.02_.12_.4`: n rows, k scores of .9 to 1 with risks .02 and .12 by arm, the others 0 to .02 with risk .4, 500 draws at 600 rows and 300 at 2,000; `cv` has five folds. The slope is that of `assess_score()` on the difference scale. "One arm silent" means that the high scores of one arm have no event.
 
@@ -189,12 +189,30 @@ Main withholds the constant yes/no groups already (`constant_cells`), so a yes/n
 | --- | --- | --- | --- | --- | --- | --- |
 | `dose_24_.05_.35` | 500: .792 | 181: .431 | 319: .997 | 181 of 181, .431 | | 0 of 319 |
 | `dose_40_.05_.35` | 500: .864 | 102: .363 | 398: .992 | 102 of 102, .363 | | 0 of 398 |
-| `score_24_600` | 500: .842 | 430: .816 | 70: 1.000 | 96 of 96, .32 | 334 of 335, .96 | 0 of 69 |
-| `score_24_600`, `cv` | 500: .854 | 430: .830 | 70: 1.000 | 96 of 96, .33 | 334 of 335, .97 | 0 of 69 |
+| `score_24_600` | 500: .842 | 431: .817 | 69: 1.000 | 96 of 96, .32 | 335 of 335, .96 | 0 of 69 |
+| `score_24_600`, `cv` | 500: .854 | 431: .831 | 69: 1.000 | 96 of 96, .33 | 335 of 335, .97 | 0 of 69 |
 | `score_24_2000`, `cv` | 300: .807 | 250: .768 | 50: 1.000 | 50 of 50, .000 | 200 of 200, .960 | 0 of 50 |
 | `score_48_2000`, `cv` | 300: .940 | 184: .913 | 116: .983 | 9 of 9, .000 | 175 of 175, .960 | 0 of 116 |
+| low scores to .13 with risk .05, 24 of 2,000, `cv`, 500 draws | 500: .858 | 403: .824 | 97: 1.000 | 75 of 75, .27 | 328 of 339, .951 | 0 of 86 |
+| low scores to .15 with risk .4, the same | 500: .960 | 414: .957 | 86: .977 | 75 of 75, .88 | 339 of 339, .973 | 0 of 86 |
+| low scores to .25 with risk .4, the same | 500: .960 | 392: .964 | 108: .944 | 75 of 75, .96 | 317 of 339, .965 | 0 of 86 |
 
-Of the 251 score fits without any event, 224 read `supported` today.
+Of the 251 fits without any event on the first four score laws, 224 read `supported` today.
+
+**A few high doses while the others are spread out** (`wide.py`), 400 draws. `lt_2000_48_<c>_<r>_<b>`: a yes/no outcome at the end of two nodes, 2,000 rows, 48 doses of .9 to 1 and the others uniform on 0 to c, risk r + b v. `sv` is a survival outcome with that node risk, horizons 1 and 2 and a term for the horizon. `wt`: survey weights of log SD .5. `cl`: pairs as clusters. Silent: at some node the high doses that follow a regimen have one value.
+
+| law | shown today | silent and shown without the top group of plan 2.2 | withheld | kept | silent, withheld | varies, withheld |
+| --- | --- | --- | --- | --- | --- | --- |
+| `sv_2000_48_.3_.03_.06` | 400: .922 | 58: .776 | 4: .000 | 396: .932 | 4 of 58 | 0 of 342 |
+| `sv_2000_48_.3_.05_0` | 400: .925 | 153: .869 | 62: .710 | 338: .964 | 62 of 153 | 0 of 247 |
+| `sv_2000_48_.3_.15_-.12` | 400: .943 | 220: .927 | 222: .928 | 178: .961 | 222 of 223 | 0 of 177 |
+| `lt_2000_48_.3_.03_.06_wt` | 400: .858 | 50: .240 | 49: .224 | 351: .946 | 49 of 50 | 0 of 350 |
+| `lt_2000_48_.3_.03_.06_cl` | 400: .865 | 60: .233 | 60: .233 | 340: .976 | 60 of 60 | 0 of 340 |
+| `lt_2000_48_.3_.03_.06` | 400: .863 | 60: .217 | 60: .217 | 340: .976 | 60 of 60 | 0 of 340 |
+| `lt_2000_48_.3_.05_0` | 400: .880 | 136: .684 | 136: .684 | 264: .981 | 136 of 136 | 0 of 264 |
+| `lt_2000_48_.3_.3_-.25` | 400: .930 | 103: .835 | 103: .835 | 297: .963 | 103 of 103 | 0 of 297 |
+
+On the laws of sections 1 to 6 the top group moves few decisions. It adds 3 withheld fits on `heavyb2`, 1 on `heavyr2`, 1 to 4 on each `IPSI` average law, 20 to 21 on `IPSI` interactions, and 3 on the projection of a dose with 40 high ones. All others stay the same.
 
 ## 6. Confounded treatment, weights, clusters and large groups (`laws.py`)
 
@@ -272,7 +290,7 @@ With whole rows in place of their silent part, d is withheld in 92 of 200 fits o
 | `lt-late24-identity` | 491: .908 | 278 of 300, .857 | 0 of 191, .990 |
 
 `ipq-low@24`: 0 of 168 either-way fits withheld, 1.000.  
-`ips-low@24`: 53 of 168 either-way fits withheld, .929.  
+`ips-low@24`: 56 of 168 either-way fits withheld, .929.  
 
 ## 8. The parametric g-formula (`gf.py`)
 

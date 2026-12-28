@@ -1,0 +1,4 @@
+part_first 4000 of 4000 {'experimental': 4000} ratio of means 3.39, events: S treated 2.3, S untreated 199.4, shared 13.5
+   today 0.8562 (below 0.0993 above 0.0445) | skew-t 0.8660 (below 0.0993 above 0.0348) | chosen 0.9652 (below 0.0000 above 0.0348) | early slopes swapped 0.8710 (below 0.0943 above 0.0348) | no shared group 0.9652 (below 0.0000 above 0.0348) | length over today, mean 1.992; over nothing added, mean 1.554 SD 1.761
+early_event 4000 of 4000 {'experimental': 4000} ratio of means 3.51, events: S treated 3.2, S untreated 313.4, shared 23.0
+   today 0.8830 (below 0.0840 above 0.0330) | skew-t 0.9400 (below 0.0367 above 0.0232) | chosen 0.9768 (below 0.0000 above 0.0232) | early slopes swapped 0.9405 (below 0.0362 above 0.0232) | no shared group 0.9768 (below 0.0000 above 0.0232) | length over today, mean 2.210; over nothing added, mean 1.630 SD 1.433
