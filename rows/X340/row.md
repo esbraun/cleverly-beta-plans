@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [Withhold plan contrasts that miss although the bound clips under 5%](scope.md)
-status: plan rev 15 checked, its blocker is closed; two corrections of text, then the code of the reach once the owner accepts a coverage of about .90; cleverly-tmle PR 1329 stays open
+status: plan rev 15 is final; the reach is being coded on the recommended option while the owner's answer on a coverage of about .90 is open; cleverly-tmle PR 1329 stays open
 hold: no merge of cleverly-tmle PR 1329 and no launch until the reach is coded and the finished change has its independent review
 owner: thread "Build clipping rule for plan contrasts [X340]"
-next: the two corrections of [the check](independent-plan-review-repeat-2-check.md), no further plan review; then the code, after the owner's answer
+next: code and tests of the reach, the replay of the clustered study, the implementation review, then the independent review of the finished change. If the owner refuses, the reach comes out and the ratio decides alone
 ---
 
 ## Log
