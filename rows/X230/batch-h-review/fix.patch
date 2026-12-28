@@ -1,0 +1,169 @@
+diff --git a/docs/technical-reference/dose-response.md b/docs/technical-reference/dose-response.md
+index 5b22aa5de..2bf00b5e4 100644
+--- a/docs/technical-reference/dose-response.md
++++ b/docs/technical-reference/dose-response.md
+@@ -243,8 +243,9 @@ node pass that follows it (the [refusal table](scope-and-refusals.md#doserespons
+ gives both counts).
+ 
+ The refusal lists both phases if both exceed the limit. Reducing `density_bins`
+-changes the fitted density model. Fewer concurrent folds reduce simultaneous tables,
+-but leave the knot reading unchanged. Dropping pairs changes the requested estimates
++changes the fitted density model. It can lower both counts, because the bin edges and centres
++also split the quadrature. Fewer concurrent folds (`n_jobs`) reduce simultaneous tables and the
++node predictions that parallel folds hold, but leave the knot reading unchanged. Dropping pairs changes the requested estimates
+ and lowering `nodes_per_piece` can reduce integration accuracy. These last two changes
+ only help the node pass.
+ 
+diff --git a/docs/technical-reference/scope-and-refusals.md b/docs/technical-reference/scope-and-refusals.md
+index e27ef0c20..4899c5fda 100644
+--- a/docs/technical-reference/scope-and-refusals.md
++++ b/docs/technical-reference/scope-and-refusals.md
+@@ -323,7 +323,7 @@ the method refusals that [the study route](dose-response.md#study-route) lists.
+ | an observed dose outside its row's declared support (`treatment_support=`) | `DataError` | the declaration contradicts the data |
+ | a declared support that excludes, on some row, a dose inside a pair's kernel | `CapabilityError`, `invalid_declaration` | positivity fails by declaration. Narrow the bandwidths or move the doses |
+ | `DoseResponseCurve` on a design other than `PointTreatment`, and a method other than `tmle` or a `TMLEMethod` field the curve does not read | `CapabilityError` or `MethodConfigurationError` | [the study route](dose-response.md#study-route) gives each code |
+-| either memory phase predicted above `max_memory_bytes=`, or above the memory available when it is `None` (where the platform reports none, nothing is checked): the density's fit, 1.35 (`MARGIN`, the point guard's) times `max(k M, reading + 2 kept)` from `density_fit_memory` (the largest fold's hazard table, its vectors and the output bin probabilities `M` once per fold fitted at the same time `k`, the knot reading after the fold loop, and what the fitted density keeps), or the node pass, `kept` plus `node_memory` (the held per-fold predictions plus 1.25 times the largest of the outcome stage with its parallel workers, one row tile with the cells' per-row arrays, and the band with them). The message names every phase over budget and ends with the point guard's sentence that a learner's own working memory is not counted | `DataError`, after the fold draw and before any learner is fitted | for density, fewer bins change the fitted model. For the node pass, fewer pairs change the request and fewer `nodes_per_piece` can lower accuracy. Free RAM or raise an explicit budget only with enough RAM |
++| either memory phase predicted above `max_memory_bytes=`, or above the memory available when it is `None` (where the platform reports none, nothing is checked): the density's fit, 1.35 (`MARGIN`, the point guard's) times `max(k M, reading + 2 kept)` from `density_fit_memory` (the largest fold's hazard table, its vectors and the output bin probabilities `M` once per fold fitted at the same time `k`, the knot reading after the fold loop, and what the fitted density keeps), or the node pass, `kept` plus `node_memory` (the held per-fold predictions plus 1.25 times the largest of the outcome stage with its parallel workers, one row tile with the cells' per-row arrays, and the band with them). The message names every phase over budget and ends with the point guard's sentence that a learner's own working memory is not counted | `DataError`, after the fold draw and before any learner is fitted | for either phase, fewer density bins change the fitted model, and fewer parallel folds (`n_jobs`) help where the parallel copies set the peak. For the node pass, fewer pairs change the request and fewer `nodes_per_piece` can lower accuracy. Free RAM or raise an explicit budget only with enough RAM |
+ | a fitted density of zero at an observed dose or a node where a weight is nonzero | `DataError`, raised after the nuisance fit | narrow the dose interval |
+ | an interval for the unsmoothed curve, or a band over every dose in an interval | not offered | [F39](../roadmap.md#f39-unsmoothed-dose-response-curve) |
+ | `diagnostics.refute`, and the omitted-variable and marginal bounds of `result.sensitivity` | `CapabilityError`, `implementation_gap` | [X82](../roadmap.md#x82-refutation-and-sensitivity-checks-for-every-estimator) part K. Each capability row reads `unavailable` before any call |
+diff --git a/docs/user-guide/run-time-and-memory.md b/docs/user-guide/run-time-and-memory.md
+index 2e122217d..4a4dda05a 100644
+--- a/docs/user-guide/run-time-and-memory.md
++++ b/docs/user-guide/run-time-and-memory.md
+@@ -207,6 +207,7 @@ In CatBoost 1.2.10, `CatBoostClassifier(thread_count=1)` limits training, while
+ `predict_proba` with just the data. Pass this adapter as your treatment learner to
+ set both limits while keeping `threads_per_fit=1` for the numerical libraries.
+ It needs CatBoost installed when you fit. Each fold gets a fresh model.
++`CatBoostRegressor.predict` has the same default, so an outcome regressor needs a similar adapter.
+ 
+ ```python
+ from sklearn.base import BaseEstimator, ClassifierMixin
+@@ -342,7 +343,7 @@ read it.
+ | exact event times | the check, and how much of the data it keeps in memory between passes | [exact event times](survival-exact-times.md#exact-event-times-without-a-grid); [memory](../technical-reference/continuous-time-survival.md#memory) |
+ | treatments over time with exact event times, set with `ContinuousLongitudinalTMLE(max_memory_bytes=...)` | the check, and how many blocks of rows it keeps between passes | [memory](../technical-reference/continuous-time-longitudinal.md#cost-and-memory) |
+ | a simple model of the effect over a continuous dose, `MSMProjection(MSM.linear(doses=...))` | the single-treatment check, which adds the arrays the fit holds at every dose where it evaluates the model; the fit grows with the number of rows and with `nodes_per_piece` and `density_bins` | [marginal structural models](estimands.md#marginal-structural-models); [memory](../technical-reference/msm-projections.md#the-algorithm-as-implemented) |
+-| the smoothed dose-response curve, `DoseResponseCurve` | the check after the folds are drawn and before the first model, which counts the binned density's table for each fold fit running at once and, after it, the node predictions with the fitted density; fewer bins change the density model. Fewer pairs or fewer `nodes_per_piece` can help only the later pass | [dose-response curves](../technical-reference/dose-response.md) |
++| the smoothed dose-response curve, `DoseResponseCurve` | the check after the folds are drawn and before the first model, which counts the binned density's table for each fold fit running at once and, after it, the node predictions with the fitted density; fewer `density_bins` can lower both counts but change the density model. Fewer pairs or fewer `nodes_per_piece` can help only the later pass | [dose-response curves](../technical-reference/dose-response.md) |
+ | a targeting curve, which checks how well a score sorts people by their effect | how many of its random draws it holds in memory at once, set by its own `max_memory_bytes=` keyword | [targeting curves](../technical-reference/conditional-effects.md#targeting-curves) |
+ 
+ Each check counts the arrays the fit itself holds. A learner's own working memory, the default
+diff --git a/src/cleverly/estimators/dose_response.py b/src/cleverly/estimators/dose_response.py
+index 222937a36..07c3ef329 100644
+--- a/src/cleverly/estimators/dose_response.py
++++ b/src/cleverly/estimators/dose_response.py
+@@ -2077,15 +2077,15 @@ class DoseResponseTMLE:
+         if budget is None:
+             return
+         cells = len(self.curve.pairs) * (1 if data.strata is None else int(data.n_strata))
+-        nodes = node_memory(
+-            n=data.n,
+-            n_nodes=n_nodes,
+-            rule_nodes=rule_nodes,
+-            width=data.covariates.shape[1] + 1,
+-            cells=cells,
+-            n_jobs=int(self.n_jobs),
+-            n_folds=int(self.n_folds) if self.cross_fit else 1,
+-        )
++        node_counts = {
++            "n": data.n,
++            "n_nodes": n_nodes,
++            "rule_nodes": rule_nodes,
++            "width": data.covariates.shape[1] + 1,
++            "cells": cells,
++            "n_folds": int(self.n_folds) if self.cross_fit else 1,
++        }
++        nodes = node_memory(**node_counts, n_jobs=int(self.n_jobs))
+         mechanism, reading, kept = density_fit_memory(
+             treatment_learner,
+             np.asarray(data.treatment, dtype=float),
+@@ -2105,7 +2105,8 @@ class DoseResponseTMLE:
+             return
+         source = "the budget max_memory_bytes sets" if explicit else "the memory available now"
+         failures = []
+-        advice = []
++        # Bins set the density's table and the breaks of the node rule, so they help both phases.
++        advice = ["Fewer density bins can reduce this memory but change the fitted model."]
+         if density > budget:
+             allocation = (
+                 f"hazard tables and vectors, concurrent folds: {parallel}"
+@@ -2116,11 +2117,8 @@ class DoseResponseTMLE:
+                 f"the treatment density's fit needs about {density / 1024**3:.2f} GiB "
+                 f"({allocation}, {n_bins} bins at {data.n} rows)"
+             )
+-            advice.append(
+-                "Fewer density bins can reduce density memory but change the fitted model."
+-            )
+             if parallel > 1 and tables > reading + 2 * kept:
+-                advice.append("Fewer concurrent folds reduce the space for hazard tables.")
++                advice.append("Fewer concurrent folds (n_jobs) reduce the space for hazard tables.")
+         if after > budget:
+             failures.append(
+                 f"the quadrature nodes need about {after / 1024**3:.2f} GiB "
+@@ -2130,6 +2128,8 @@ class DoseResponseTMLE:
+                 "For the node pass, fewer pairs change which estimates you request. "
+                 "Fewer nodes_per_piece can reduce quadrature accuracy."
+             )
++            if node_memory(**node_counts, n_jobs=1) < nodes:
++                advice.append("Fewer concurrent folds (n_jobs) reduce the node predictions held.")
+         advice.append(
+             "Raise max_memory_bytes= (in bytes) only if enough RAM is available."
+             if explicit
+diff --git a/tests/unit/test_dose_response_study.py b/tests/unit/test_dose_response_study.py
+index 600541a75..ce376a555 100644
+--- a/tests/unit/test_dose_response_study.py
++++ b/tests/unit/test_dose_response_study.py
+@@ -946,9 +946,52 @@ def test_curve_phase_remedies(monkeypatch: pytest.MonkeyPatch, explicit: bool) -
+                 call()
+             msg = str(error.value)
+             assert ("hazard tables" in msg) == density
+-            assert ("change the fitted model" in msg) == density
++            assert "Fewer density bins" in msg and "change the fitted model" in msg
+             assert ("quadrature nodes" in msg) == nodes
+             assert ("nodes_per_piece" in msg) == nodes
+             assert ("budget max_memory_bytes sets" in msg) == explicit
+             assert "working memory" in msg
+             assert not counting.COUNTS
++
++
++def test_each_node_pass_remedy_lowers_the_count_it_names() -> None:
++    from cleverly.estimators.dose_response import node_memory
++
++    def plan(**changes: Any) -> Any:
++        settings: dict[str, Any] = {
++            **_BASE,
++            "outcome_learner": counting.logistic("outcome"),
++            "treatment_learner": counting.logistic("density"),
++            # Above the node pass at four bins and below it at eight.
++            "max_memory_bytes": 30_000_000,
++            **changes,
++        }
++        return DoseResponseTMLE(_curve(), **settings)._planned_fits(_frame(), **COLUMNS)
++
++    with pytest.raises(DataError, match=r"quadrature nodes.*Fewer density bins") as raised:
++        plan()
++    assert "treatment density's fit" not in str(raised.value)
++    # One job already sets this peak, so the refusal does not name n_jobs.
++    assert "n_jobs" not in str(raised.value)
++    assert plan(density_bins=4).total_fits > 0
++    counts = {"n": 20_000, "n_nodes": 720, "rule_nodes": 480, "width": 20, "cells": 1}
++    assert node_memory(**counts, n_jobs=1, n_folds=5) < node_memory(**counts, n_jobs=2, n_folds=5)
++
++
++def test_the_node_refusal_names_n_jobs_where_the_workers_set_the_peak(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    from cleverly.estimators import dose_response as module
++
++    monkeypatch.setattr(module, "node_memory", lambda *, n_jobs, **_: 10_000_000 * n_jobs)
++    learners = {
++        "outcome_learner": counting.logistic("outcome"),
++        "treatment_learner": counting.logistic("density"),
++    }
++    for jobs, named in ((1, False), (2, True)):
++        estimator = DoseResponseTMLE(
++            _curve(), **{**_BASE, **learners, "max_memory_bytes": 5_000_000, "n_jobs": jobs}
++        )
++        with pytest.raises(DataError) as raised:
++            estimator._planned_fits(_frame(), **COLUMNS)
++        assert ("(n_jobs) reduce the node predictions" in str(raised.value)) == named

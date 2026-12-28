@@ -3,7 +3,7 @@ priority: S3
 title: [Calibrate the arm risks that no study scored](scope.md)
 status: G14 change [reviewed](independent-review.md) at library `codex/x316-g14` @ 7a7542d6ce9e, no fault in it, but the branch must not be merged as it is
 owner: Codex X316
-next: [X354](../X354/scope.md) merges the G14 change alone and closes minor findings 2 to 4; here, bring `progress.md` up to date (finding 5)
+next: the G14 change is merged (cleverly-tmle #1341, X354) and minor findings 2 to 4 are closed; here, bring `progress.md` up to date (finding 5)
 hold: no merge of `codex/x316-g14`, whose 63 earlier commits have no review from outside the row ([review](independent-review.md), finding 1), and no launch, registration, G51 or other adaptive work ([decision](g14-decision.md))
 ---
 
@@ -34,3 +34,4 @@ hold: no merge of `codex/x316-g14`, whose 63 earlier commits have no review from
 - 2026-12-27: Corrected all six review findings and implemented the G14 exception at library 7a7542d6ce9e. Only the full width derivation joins the census. Partial counts stay local to their input. The finished change awaits independent review under the existing hold.
 - 2026-12-28: [Independent review of the finished G14 change](independent-review.md) at library 7a7542d6ce9e: 1 blocker, 0 majors, 4 minors. The change does exactly what was allowed and regains 1,592 of 1,600 labels. The blocker is the branch, which carries 63 earlier commits. The hold stays.
 - 2026-12-28: the approved G14 change moved to its own row, X354, so that it can merge while this row's hold stays.
+- 2026-12-28: cleverly-tmle #1341 merged the G14 exception and closed X354. Eight of the 1,600 recorded fits stay experimental.
