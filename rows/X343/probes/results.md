@@ -199,7 +199,7 @@ Main withholds the constant yes/no groups already (`constant_cells`), so a yes/n
 
 Of the 251 fits without any event on the first four score laws, 224 read `supported` today.
 
-**A few high doses while the others are spread out** (`wide.py`), 400 draws. `lt_2000_48_<c>_<r>_<b>`: a yes/no outcome at the end of two nodes, 2,000 rows, 48 doses of .9 to 1 and the others uniform on 0 to c, risk r + b v. `sv` is a survival outcome with that node risk, horizons 1 and 2 and a term for the horizon. `wt`: survey weights of log SD .5. `cl`: pairs as clusters. Silent: at some node the high doses that follow a regimen have one value.
+**A few high doses while the others are spread out** (`wide.py`), 400 draws. `lt_2000_48_<c>_<r>_<b>`: a yes/no outcome at the end of two nodes, 2,000 rows, 48 doses of .9 to 1 and the others uniform on 0 to c, risk r + b v. `sv` is a survival outcome with that node risk, horizons 1 and 2 and a term for the horizon. `wt`: survey weights of log SD .5. `cl`: pairs as clusters. `o2`: two of the high doses are 2. Silent: at some node the high doses that follow a regimen have one value.
 
 | law | shown today | silent and shown without the top group of plan 2.2 | withheld | kept | silent, withheld | varies, withheld |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -211,8 +211,12 @@ Of the 251 fits without any event on the first four score laws, 224 read `suppor
 | `lt_2000_48_.3_.03_.06` | 400: .863 | 60: .217 | 60: .217 | 340: .976 | 60 of 60 | 0 of 340 |
 | `lt_2000_48_.3_.05_0` | 400: .880 | 136: .684 | 136: .684 | 264: .981 | 136 of 136 | 0 of 264 |
 | `lt_2000_48_.3_.3_-.25` | 400: .930 | 103: .835 | 103: .835 | 297: .963 | 103 of 103 | 0 of 297 |
+| `lt_2000_48_.3_.03_.06_o2` | 400: .850 | 56: .179 | 59: .169 | 341: .968 | 59 of 59 | 0 of 341 |
+| `lt_2000_48_.3_.05_0_o2` | 400: .865 | 122: .631 | 136: .640 | 264: .981 | 136 of 136 | 0 of 264 |
+| `lt_2000_48_.3_.03_.06_o2cl` | 400: .860 | 56: .232 | 59: .220 | 341: .971 | 59 of 59 | 0 of 341 |
+| `lt_2000_48_.3_.05_0_o2cl` | 400: .870 | 122: .639 | 136: .654 | 264: .981 | 136 of 136 | 0 of 264 |
 
-On the laws of sections 1 to 6 the top group moves few decisions. It adds 3 withheld fits on `heavyb2`, 1 on `heavyr2`, 1 to 4 on each `IPSI` average law, 20 to 21 on `IPSI` interactions, and 3 on the projection of a dose with 40 high ones. All others stay the same.
+On the laws of sections 1 to 6 the top group moves few decisions. Taking the first gap whose group qualifies, in place of the first gap, moves none of them in these runs. It adds 3 withheld fits on `heavyb2`, 1 on `heavyr2`, 1 to 4 on each `IPSI` average law, 20 to 21 on `IPSI` interactions, and 3 on the projection of a dose with 40 high ones. All others stay the same.
 
 ## 6. Confounded treatment, weights, clusters and large groups (`laws.py`)
 

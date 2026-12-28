@@ -1,6 +1,6 @@
 # X343 plan: no interval for a working-model estimate that rows of one outcome value decide
 
-Rev 7, 2026-12-28
+Rev 8, 2026-12-28
 
 Code is cited at cleverly-tmle `018cb821`, the head of PR 1333 (X336), which is on main since. `leverage` is `src/cleverly/inference/_projection_leverage.py`, `influence` is `src/cleverly/inference/influence.py`, `msm`, `blip` and `hazard` are in `src/cleverly/longitudinal/`. Numbers are in [probes/results.md](probes/results.md).
 
@@ -92,12 +92,13 @@ $$\ell_{it} = \frac{\eta_{it}}{w_i \max_c H^c_{it}} .$$
 
 For a row that follows one regimen this is $h\,\varphi^\top g$. For the hazard fit $\eta$ is the solved loading above and $H$ the clever weight of `scored_nodes`, the same for every cause. In each block take the entries with $\ell > 0$ and those with $\ell < 0$ apart. On each side let $\ell_0$ be the smallest loading in the smallest set of largest $|\ell|$ that holds .9 of that side's $\sum \ell^2$. The leading set is all entries of the side with $|\ell| \ge .8\,|\ell_0|$. It is **silent** when all its outcomes are one value, and the set has at least three entries or at least 5% of the block's entries hold that value.
 
-**A separated top group.** When the other rows have spread loadings, they hold more than a tenth of the side together, and the leading set takes some of them in. So when the leading set varies, look at the top alone. Order the side's entries by $|\ell|$ and take those above the first gap, the first place at which the next $|\ell|$ is at most .5 of the last one. If the group has at least three entries, holds at least half of the side's $\sum\ell^2$ and has one outcome value, it is silent and counts as a silent leading set does. The rest of the leading set then stands for the set that varies.
+**A separated top group.** When the other rows have spread loadings, they hold more than a tenth of the side together, and the leading set takes some of them in. So when the leading set varies, look at the top alone. Order the side's entries by $|\ell|$. The gaps are the places at which the next $|\ell|$ is at most .5 of the last one. Take the first gap whose entries above it are at least three and hold at least half of the side's $\sum\ell^2$. Both comparisons with .5 allow a relative $10^{-12}$, so an exact tie does not turn on the row order or the units. If the group above that gap has one outcome value, it is silent and counts as a silent leading set does. The rest of the leading set then stands for the set that varies.
 
 - *Why without the weights.* The set answers one question: did the outcome vary where the estimate looks? An event answers it whatever its weight. With the weights in, an event in a row of low weight does not count, and dense confounded fits lose good intervals (2.4).
 - *Why by side.* Rows that push an estimate up and rows that push it down are two samples: a group and the rest, or two arms. Events in one say nothing about the noise of the other.
 - *Why by block.* An event at an early node says nothing about a later one.
 - *Why the .8.* In a thin group with other terms in the model, or among doses of .9 to 1, the loadings are nearly equal. The .9 alone would leave out the lowest tenth of such a group and ignore an event there. The .8 takes in all rows that look alike, and none of the low doses.
+- *Why not simply the first gap.* One or two rows far above the group would hide it.
 - *Why a gap.* Without one, the top entries of a smooth range of loadings share a value by chance: the alternatives without the gap lose good intervals (2.4). A group that stands apart by a factor of two is one that the data themselves mark off.
 - *Why the last condition of the leading set.* One row alone always has one value, and two rows of a rounded normal outcome sometimes share one. Neither says that the outcome is constant, and the leverage correction handles such rows. A single 0 of a yes/no outcome or a cost does say so, because many rows hold it.
 - Loadings $\eta$ below $10^{-9}$ of the largest one of the fit before cancellation, $\max \sum_k |\eta_{itk}a_k|$ over the coefficients $k$, all entries and all blocks, count as 0. In a contrast a whole block can cancel to rounding. Outcomes within $10^{-14}$ of the outcome's scale are one value.
@@ -150,7 +151,7 @@ A combination that cancels the outcome terms has $\hat V^s \approx 0$ against th
 | hazard fits: the difference between two causes, 7 laws | 1,211 of 1,253 | | 0 of 482 |
 | hazard fits: the group by horizon, 2 laws | 243 of 243 | | 0 of 192 |
 | two nodes: survival and hazard, 3 laws | 645 of 672 | | 0 of 819 |
-| spread doses, 48 high ones, plain, weighted and clustered, 5 laws | 408 of 409 | | 0 of 1,591 |
+| spread doses, 48 high ones, plain, weighted, clustered, and with two of them far above the others, 9 laws | 798 of 799 | | 0 of 2,801 |
 | spread low scores, 24 high ones, five folds, 3 laws | 1,209 of 1,242 | | 0 of 258 |
 | spread doses, survival with horizons 1 and 2, 3 laws | 288 of 434 | | 0 of 766 |
 | two nodes, a higher risk in the group at node 1, 2 laws | 98 of 146 | | 0 of 854 |
@@ -172,6 +173,7 @@ The 22 silent fits of the late law that are shown all covered: their early event
 | the share held by the set at .8 or .95 in place of .9 | at .8 the fits it adds are mostly good: on a rare outcome and a lognormal modifier 51 more withheld, all covering. At .95 it shows bad ones: on the same law 41 more shown, .88. The laws of a thin group do not depend on it |
 | the set that holds .9 alone, without the .8 | it withheld 25 of 1,848 varying fits of `point_group` and 20% of the dose fits whose only event sits in the lowest quarter of the doses, all covering. On a normal modifier and a risk of .02 it withholds 59 of 296 in place of 36. A factor of .5 shows bad ones on a lognormal modifier: 40 more of 292, covering .83 |
 | no separated top group | 24 high scores of 2,000, the low ones spread to .13 with a risk of .05: the shown intervals cover .857, and those without an event among the high scores .267. A longitudinal dose spread to .3 has it too: .86 shown, .22 without an event |
+| the first gap alone, in place of the first one whose group qualifies | two of the 48 high doses at 2: 29 of 40 silent fits stay shown, and the kept intervals cover .862 in place of .967 |
 | a leading set of .5 beside that of .9, in place of the gap | it withholds 129 more fits of a rare outcome on a lognormal modifier, covering .930, 144 more on a normal modifier, covering .951, and 88 of 315 varying `IPSI` fits |
 | all entries within .8 of the largest loading, in place of the gap | the same, with 38, 61 and 100 |
 | a gap at .3 or .7 in place of .5 | on the spread scores the same decisions. On the lognormal modifiers .3 adds no loss and .7 loses 17 to 27 fits more |
@@ -194,7 +196,7 @@ The rest is skewness and the few rows themselves, which F44 holds.
 
 ## 2a. Four questions
 
-1. **Can it work at all?** Yes. A rule that knows which fits have thin rows of one value is matched in 8,092 of 8,195 silent fits and in all 10,212 varying ones (2.3), the early-risk laws and the spread doses with two horizons of 3 (i) apart, and what it keeps covers .94 to 1.00 there.
+1. **Can it work at all?** Yes. A rule that knows which fits have thin rows of one value is matched in 8,482 of 8,585 silent fits and in all 11,422 varying ones (2.3), the early-risk laws and the spread doses with two horizons of 3 (i) apart, and what it keeps covers .94 to 1.00 there.
 2. **Which routes reach the code?**
 
 | route | handling |
@@ -272,6 +274,8 @@ A second status can meet the estimate: `constant_arm_cell_plugin` (point) and X3
 | a score with 24 high values, low ones to .15 and a risk of .4 there, seeds 7 and 16 of the [second independent review](independent-plan-review-2.md): withheld | no separated top group |
 | 48 high doses, the others to .3, risk .03 + .06v, one draw without an event at the high doses and one with: withheld, shown. The same with survey weights and with clusters | the same; the group is not checked for one value |
 | a top group of two entries, one that holds .45 of the side, one below a ratio of .55, and one that varies: no change of the decision | the conditions of the top group |
+| two of the 48 high doses at 2, one draw without an event: withheld. A score with four levels, as in the [third independent review](independent-plan-review-3.md) | the first gap alone |
+| score levels in the ratio 10 to 5 to -1, and a top group with exactly half of a side, in several row orders and units: one decision | the tolerance is removed |
 | a silent top group with events in the rest of the leading set: $S$, $E$ and $D$ by hand | the group's entries count in both |
 | two arms of a score with one event each, in the row next to the cut of .8: the decision with the fitted weights | the loading is rebuilt with a weight of 2 |
 | $v - vh$ in a fit with two horizons: the rounding cut goes by the coefficients | the cut goes by the cells |

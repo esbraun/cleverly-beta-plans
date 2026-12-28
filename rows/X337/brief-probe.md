@@ -1,12 +1,12 @@
-# Runner brief: probe of the registered studies (X337), three shards
+# Runner brief: probe of the registered studies (X337), seven shards
 
 PRIORITY: fix study. Mid-size model, medium effort. Mechanical work only: change no code, seed, count, test or artifact, and never rerun
 anything to change a result.
 
-Three run-only threads, one shard each. A shard refits up to 300 committed draws of the cells that the screen marked, with the library before the
+Run-only threads, one shard each. Shards 1 to 3 come from the first three shards of the screen and shards 4 to 7 from its fourth. A shard refits up to 300 committed draws of the cells that the screen marked, with the library before the
 change and after it. It writes scratch files only: no results PR, no cleverly-tmle commit but the checkpoint branch.
 
-Expected: about 20 CPU-hours a shard, so about 5 hours on 4 cores. Budget 10 hours.
+Expected on 4 cores: shards 1 to 3 about 1 to 3 hours (shard 1 took 55 minutes, shard 2 took 2 hours 21 minutes), shards 4 to 7 about 3 to 6 hours each. Budget 12 hours.
 
 - Your development branch: `BR` below. The checkpoint branch is `$BR-ckpt`.
 - Library after the change: cleverly-tmle `12fe60a93a2c3062b1cc57c93a6aa219588af90a`.
@@ -20,7 +20,7 @@ Both trees need the committed rows of every study, so both are full checkouts of
 ```bash
 cd /home/user/cleverly-tmle
 BR=<your development branch>
-SHARD=<i>   # your shard, 1 to 3
+SHARD=<i>   # your shard, 1 to 7
 git fetch origin claude/project-thread-31bgud main
 git checkout -B $BR 12fe60a93a2c3062b1cc57c93a6aa219588af90a
 git push -u origin $BR
@@ -38,7 +38,8 @@ git -C $H rev-parse HEAD; git -C $B rev-parse HEAD; git -C $H status -s; git -C 
 ```
 
 If your branch exists on the remote with other commits, stop and report it. The hashes must equal the two commits above, and both `status -s`
-must be empty. If the plans clone lacks the cells file, fetch its `main`.
+must be empty. Shard 7 has studies with networks: if `$H/.venv/bin/python -c "import torch"` fails there, run
+`uv pip install torch --index-url https://download.pytorch.org/whl/cpu` in `$H`. If the plans clone lacks the cells file, fetch its `main`.
 
 Write the two scripts, the run and the checkpoint push:
 

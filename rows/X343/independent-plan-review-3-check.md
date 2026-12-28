@@ -36,3 +36,7 @@ Checked 2026-12-28 against plan rev 7 (1f632eaa) and cleverly-tmle 018cb821. The
 **Change.** Section 2.2: "Order the side's entries by |l|. The gaps are the places at which the next |l| is at most .5 of the last one. Take the first gap whose entries above it are at least three and hold at least half of the side's sum of squares." The rest of the clause stays. Tests: the report's four-level score, and one silent draw of `outlying_dose.py` with two doses at 2 (mutation: the first gap alone).
 
 Not measured: the change with clusters.
+
+## Remediation in plan rev 8
+
+Both changes are taken as written, in section 2.2 and in `probes/sim.py`, with their tests in section 4. All probes were run again with them. The change also holds with clusters, which the check had not measured: with two of 48 high doses at 2 it withholds 195 of 195 silent fits and 0 of 605 varying ones (results, section 5).

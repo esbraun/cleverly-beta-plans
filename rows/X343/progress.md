@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 7 waits for a short review of its one new clause.
+- State: plan rev 8 is final and its reviews are closed. No code yet.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: close its findings, then the code. Code rows 1 and 13 need not wait.
+- Next step: the code, from main, in the order of plan section 8. Then the implementation review, the independent review of the finished change, and the new study `working-model-few-events` (Python, about 13 CPU-hours for the pilot and 26 for the run).
 
 ## Log
 
@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-28: [fourth plan review](plan-review-4.md), verdict implement. Plan rev 5: text corrections.
 - 2026-12-28: [independent challenge](independent-plan-review-check.md) of rev 5: 0 blockers, 3 majors. Plan rev 6.
 - 2026-12-28: [repeat of the independent review](independent-plan-review-2-check.md): 0 blockers, 1 major. Plan rev 7, all probes run again.
+- 2026-12-28: [review of the top group](independent-plan-review-3-check.md): 0 blockers, 1 major. Plan rev 8, final.

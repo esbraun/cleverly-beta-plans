@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: all reviews are closed. The declared study is registered, with one red cell that has an owner. The screen of registered studies is in for 3 of 4 shards.
-- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `34d6c2ef`, with the study's commits merged up to `ab06eb9e`. The study branch `claude/project-thread-31bgud` is at `8ae8ec3f`. The runs use `12fe60a9`: change nothing that moves an estimate, an interval or the floor rule before the screen and the probe end.
+- State: all reviews are closed. The declared study is registered, with one red cell that has an owner. The screen of registered studies is read. Its probe is in for 1 of 7 shards.
+- Branches: cleverly-tmle `claude/project-thread-mf2t03` at `e2168c34`, with the study branch `claude/project-thread-31bgud` merged up to `60ba3cf3`. The runs use `12fe60a9`: change nothing that moves an estimate, an interval or the floor rule before the probe ends.
 - Open PRs: none. Draft body: [pr-body.md](pr-body.md).
-- Running jobs: screen shard 4, and the probe once its three runners start ([study phase](study-phase.md)).
-- Open decisions: none. The few-events label is set per estimate since `f48f605a` (last item of the decisions below).
-- Next step: start the three probe shards of [the brief](brief-probe.md) and settle the label. Then `project`, the rows of `recorded-before.md`, main merged, docs review, a merge slot, the PR and full CI.
+- Running jobs: probe shard 3; shards 4 to 7 once their runners start ([study phase](study-phase.md)).
+- Open decisions: none. The few-events label is set per estimate since `f48f605a`.
+- Next step: start probe shards 4 to 7 of [the brief](brief-probe.md) and read the probe. Then the remaining rows of `recorded-before.md`, main merged, docs review, a merge slot, the PR and full CI.
 
 ## Decisions made while building
 
@@ -57,3 +57,4 @@ One dated entry per step, newest last.
 - G39.ltmle.tau2 and tau5 cite the price cells of outcome-floor-targeting at "auto" beside mtp-policy-variance, so the study is no longer exempt from the support rows. Its red cell has a disposition: experimental, since the pooled hazard fit matches no row.
 - 2026-12-28: declared study merged and registered at `8ae8ec3f`: 106 of 108 gates, one red cell from few events. Screen shards 1 to 3 read; probe brief filed ([study phase](study-phase.md)).
 - The few-events label belongs to an estimate in longitudinal fits without a working model. A risk reads the solves of its own regimen, cause and horizon, a contrast both regimens, an isotonic level its whole curve, and a band everything. Before, a competing risk lost its label through the other cause (canonical-ltmle-competing). Point fits and working models keep one label. No number changes. The first per-cell counts of the screen are void: they marked a cell when any estimator of its key took the label.
+- 2026-12-28: screen shard 4 and probe shard 1 read, probe shards 4 to 7 filed; 31 studies recorded as standing at `60ba3cf3` ([study phase](study-phase.md)).
