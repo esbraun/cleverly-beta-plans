@@ -1,10 +1,10 @@
 ---
 priority: S3
 title: [Count the columns of hazard and dose models, so the global calibration tests and the dose bound can cap them](scope.md)
-status: waiting for independent review of the finished change, cleverly-tmle `fcc4c4cb`, merge base `9055fced`, branch `claude/project-thread-57b0wa`
+status: independent review of the finished change checked at cleverly-tmle `fcc4c4cb` (merge base `9055fced`, branch `claude/project-thread-57b0wa`); one major to fix
 owner: X344 implementation thread
-next: close the findings of the independent review, then run [study-brief.md](study-brief.md) (three cloud shards, about 45 core-hours), then the final caps, the pages and the PR ([progress.md](progress.md))
-hold: no launch and no merge until the independent review is checked
+next: fix finding 3 and add the width check of finding 1 ([check](independent-review-check.md)), ask for the short repeat, then pin the new commit in [study-brief.md](study-brief.md) and run it (three cloud shards, about 45 core-hours), then the final caps, the pages and the PR ([progress.md](progress.md))
+hold: no launch and no merge until finding 3 of the [check](independent-review-check.md) is fixed and its short repeat is clean
 ---
 
 ## Log
@@ -22,3 +22,4 @@ hold: no launch and no merge until the independent review is checked
 - 2026-12-28: steps 1 to 4 built and pushed (`e75d2025`); both reviews started.
 - 2026-12-28: [implementation review](implementation-review.md) (0 blockers, 1 major, 2 minors, 2 nits) and [study design review](design-review.md) (0 blockers, 4 should-fix, 3 nits). All fixed at `78f40089`.
 - 2026-12-28: [repeat](reviews-repeat.md) of both reviews: 1 blocker (lost fits of ungated readings were not accounted), 1 should-fix, 1 nit. Fixed, and clean at `fcc4c4cb`. The [study brief](study-brief.md) is written. Asked for the independent review of the finished change, with the hold.
+- 2026-12-28: [independent review](independent-review.md) of the finished change and its [check](independent-review-check.md): 0 blockers, 1 major, 4 minors, all found by the review of the finished change. The major: products of a dose without main terms are counted too low, so a fit past the cap keeps its label (its limits still cover). The hold stays for a short repeat of that fix.
