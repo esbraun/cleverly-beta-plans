@@ -68,9 +68,9 @@ Run on cleverly-tmle main `e5b8b2c1`, Python 3.13, scikit-learn below 1.10. Ever
 
 `rows.py` does not reach nine working-model rows (G42), whose cases do not stop at the first fit.
 
-## Rev 7: the share from the fit's own weights
+## Rev 8: the share from the fit's own weights
 
-`proto3.py` is the rule of rev 7: the weight before its bound or trim, the signed terms of a tilt, the held cells. Earlier versions are in git. The numbers of `cost5.py`, `harm5.py` and `horizon5.py` were run with rev 6's version, and `same.py` and `same2.py` found no difference in 84 fits. The scripts below import it and need `PYTHONPATH` with this folder, the checkout's `src` and its root. Where a script of an earlier revision has a successor here, the plan uses the successor.
+`proto3.py` is the rule of rev 8: the weight before its bound or trim, the two signed terms of a tilt, the held cells. Earlier versions are in git. The numbers of `cost5.py`, `harm5.py` and `horizon5.py` were run with rev 6's version, and `same.py` and `same2.py` found no difference in 84 fits. The scripts below import it and need `PYTHONPATH` with this folder, the checkout's `src` and its root. Where a script of an earlier revision has a successor here, the plan uses the successor.
 
 | script | what it does | result |
 | --- | --- | --- |
@@ -100,3 +100,10 @@ Scripts of the check of the repeat. Its numbers are in [the check](../independen
 | `t1b.py`, `t1c.py` | ratio trim, in sample and on five folds |
 | `same.py`, `same2.py` | rev 6 against rev 7 on the laws without tilts. They need rev 6's `proto3.py` beside them |
 | `cl.py`, `cushion.py`, `full.py`, `cluster5.py` | the few-cluster count with composed contrasts, the margins of the passing cells, and all 8,000 draws at 16 clusters |
+
+The scripts of the [fifth review](../plan-review-5.md) are in [bound/](bound/): run from there, with this folder on the path. `cov.py 2000 .01 .1 .4 60` and `cov.py 5000 .005 .1 .4 40` give the harm table, `b3.py 1` the bound at three visits, `mm.py` the working model. With rev 8's prototype the columns `U` and `Ufix` are the same.
+
+| case | $U$ | real move |
+| --- | --- | --- |
+| three visits, bound of .1, natural course; factors 1, 1, 4; factors 1, 4, 2 | .0341, .1009, .0243 | .0340, .1006, .0242 |
+| `cov.py`, n = 2,000, natural course, bounds of .05 and .1 | $B$ 1.8 and 3.0: none shown | covers .30 and .18 today |
