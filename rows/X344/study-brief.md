@@ -13,7 +13,7 @@ A runner changes no code, threshold, seed, test or artifact, never reruns a fini
 ```bash
 cat > /tmp/x344.env <<'EOF'
 export I=1                        # the shard of this runner: 1, 2 or 3
-export PIN=fcc4c4cb59af5b25530b49c6de9d11dea9db1fd2
+export PIN=848d8ce6bc5722b714d1ac3d508f949a0b946534
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export LIB=/home/user/cleverly-tmle PLANS=/home/user/cleverly-beta-plans

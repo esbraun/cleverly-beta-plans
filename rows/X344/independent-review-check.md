@@ -90,3 +90,13 @@ The review also asks for stored reference values between revisions. I advise aga
 1. Fix finding 3 with its tests, and add the width check of finding 1 to the declaration. Findings 2, 4 and 5 can go in the same push.
 2. A **short repeat is due** for finding 3, because the fix changes a label ([early-challenge.md](../../guide/early-challenge.md)). It reads only the fix. The width check can be read with it.
 3. Then delete the hold, pin the new commit in the [study brief](study-brief.md) and launch. No cell, law, seed, size, threshold or draw count changes. The study's fits do not read the count: the keys above are identical before and after.
+
+## Answers of the row, cleverly-tmle `848d8ce6`, merge base `6c3037ae`
+
+| finding | answer |
+| --- | --- |
+| 1 | `width_faults` as tried. `final_outcome` now takes the records and gives `STOP` to every row that cites a cell on that list, or whose control is on it. Declared in the module's docstring, with planted tests |
+| 2 | the sentence is in `methods-learners.md`, `inference.md` and the docstring of `design_columns` |
+| 3 | the fix as tried, with its two tests. The pull request will name the extra column of a two-arm fit of degrees 2 to 3 |
+| 4 | the sentence is in the docstring of `node_columns` |
+| 5 | T1 keeps 6 keys in the test, because 20 take about four minutes on every pull request that runs it. The 20 bit-equal keys above are the evidence that plan section 5 asks for |
