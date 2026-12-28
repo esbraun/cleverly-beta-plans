@@ -1,8 +1,8 @@
 ---
 priority: S2
 title: [One-step targeting of a projection depends on the units of its basis](scope.md)
-status: plan final (rev 5), its own reviews and the independent challenge with its repeat closed; ready for code; branch `claude/project-thread-ajdwu6`
-owner: thread "Plan fix for coding-dependent one-step estimates"
+status: implementation started; branch `claude/project-thread-w2yxc7`
+owner: thread "Build coding-free one-step estimates fix"
 next: implementation by section 8 of the plan, starting with the inputs that broke rev 3 (section 4)
 ---
 
@@ -19,3 +19,4 @@ next: implementation by section 8 of the plan, starting with the inputs that bro
 - 2026-12-28: plan rev 4 answers the challenge: 3 majors and 6 minors adopted. New here: a floor in the default test, because the tried test cannot be met when a row of tiny weight carries a feature alone.
 - 2026-12-28: [repeat of the independent plan review](independent-plan-review-repeat.md) on rev 4, [checked](independent-plan-review-repeat-check.md): 0 blockers, 1 major, 2 minors, no hold. Two changes, both run in the check: sum the score in the whitened basis and drop the floor; a ridge that a recoding carries along. No further plan review if both are taken as written.
 - 2026-12-28: repeat of the challenge checked: 1 major, 2 minors. Rev 5 takes both of its changes as written, and `evidence/ridge_real.py` confirms the second with the design's own matrix. The plan is final.
+- 2026-12-28: claimed for implementation. It is built on X333's branch (cleverly-tmle PR 1344), whose R6 and rank helper it uses.
