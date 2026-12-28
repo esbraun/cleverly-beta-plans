@@ -7,7 +7,8 @@
 - Open PRs: none in cleverly-tmle.
 - Running jobs: none.
 - Open decisions: none.
-- Waits for: X340's code, and X54's S-l3 pull request, both in cleverly-tmle main. The S-l3 pull request is not PR 1318, which is S-l2 and comes first.
+- X340's code is in main (PR 1329). It has a second condition, the omission reach, which plan rev 8 predates, so the plan needs a revision first. Read `_omission.py` and `with_omission_errors`. Main also has X355, whose status comes before the truncation status.
+- Waits for: X54's S-l3 pull request in cleverly-tmle main. The S-l3 pull request is not PR 1318, which is S-l2 and comes first.
 - Next step: in a fresh thread, take [plan.md](plan.md), section 8, step 2: check X340's interfaces, correct the anchors, repeat the first table of [results.md](evidence/results.md) on main, then the census. Then code and tests 1 to 16, the implementation review, and one independent review of the finished change before the pilot.
 
 What a new reader could miss:

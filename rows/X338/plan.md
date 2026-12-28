@@ -2,7 +2,7 @@
 
 Rev 8, 2026-12-25
 
-Code is cited at cleverly-tmle `36e56a91` (main, after PR 1316). `estimator` is `src/cleverly/longitudinal/estimator.py`, and `msm`, `blip`, `_prefix`, `hazard` and `_estimand_kinds` are its neighbours. `influence` and `results` are in `src/cleverly/inference/`. This row builds on the code of [X340](../X340/plan.md), which is not written yet: `omitted_ratio`, `BOUND_RATIO_CUT`, the function `omitted_curve`, and the fields `omitted_curve_scaled`, `omitted_curve` and `bound_ratio` are defined there.
+Code is cited at cleverly-tmle `36e56a91` (main, after PR 1316). `estimator` is `src/cleverly/longitudinal/estimator.py`, and `msm`, `blip`, `_prefix`, `hazard` and `_estimand_kinds` are its neighbours. `influence` and `results` are in `src/cleverly/inference/`. This row builds on the code of X340, in main since cleverly-tmle PR 1329 (`0bee25ff`; [record](../../archive/closed/2026-12-28-X340.md)): `omitted_ratio`, `BOUND_RATIO_CUT`, the function `omitted_curve`, and the fields `omitted_curve_scaled`, `omitted_curve` and `bound_ratio` are defined there.
 
 **In short.** X340 withholds a plan mean when its standard error is under .95 of the error at the unclipped weights. A coefficient of a working model reads no such rule, and its interval covers about .80 when the bound clips. This row gives each coefficient of `msm=` and of `BlipProjection` its own ratio and the same cut. The estimates and the shown intervals keep their values. No new interval is proposed.
 
