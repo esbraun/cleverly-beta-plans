@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: the counts, the caps that need no study, the study module, its pilots and its declaration are built. Both reviews and their repeat are clean. The change waits for its independent review, with a hold.
-- Branches: `claude/project-thread-57b0wa` in cleverly-tmle, commit `fcc4c4cb`, merge base `9055fced`.
+- State: the counts, the caps that need no study, the study module, its pilots and its declaration are built. All reviews are answered. The fix of finding 3 waits for its short repeat, with a hold.
+- Branches: `claude/project-thread-57b0wa` in cleverly-tmle, commit `848d8ce6`, merge base `6c3037ae`.
 - Open PRs: none. The cleverly-tmle PR opens when the study is committed.
 - Running jobs: none.
 - Open decisions: none.
@@ -26,3 +26,4 @@ One dated entry per step, newest last.
 - 2026-12-28: plan rev 5, final. The plan phase ends here.
 - 2026-12-28: built steps 1 to 4 of plan section 8. Took in X341, which asks each bound for a column count of the models it squares: the dose row now asks it of its mechanism, and the calibration tests keep the plan's choice (the covariate caps answer for a tree).
 - 2026-12-28: both reviews and the repeat closed at `fcc4c4cb`. Study brief written.
+- 2026-12-28: independent review answered at `848d8ce6`; main taken in up to `6c3037ae`.
