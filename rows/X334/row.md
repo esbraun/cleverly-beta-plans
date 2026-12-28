@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: the independent challenge of plan rev 8 is checked; amendments of the plan are due before any code
+status: plan rev 9 answers the checked challenge; its amendments wait for the repeat review
 hold: no code, launch or merge until the repair of B3 is reviewed again (independent-plan-review-check.md)
 owner: thread "Fix intervals of near-equal contrasts [X334]"
-next: amend the plan for B3, B1 and M4 and the six minors, then the repeat, which reads those amendments only
+next: the repeat, which reads the amendments for B3, B1 and M4 only, then implementation
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: amend the plan for B3, B1 and M4 and the six minors, then the repeat, whic
 - 2026-12-28: sixth pass: 1 blocker, 3 minors, 1 nit ([review](plan-review-6.md)). Two parts of the deciding rows with one treatment chance and unlike risks still hid the variance when the treatment model is constant. Plan rev 7 also orders the rows by the predicted outcome. Over 9,749 laws 27 are under .93, from 2,156 with today's interval.
 - 2026-12-28: seventh pass: no blocker, no major, 3 minors, 1 nit ([review](plan-review-7.md)). Plan rev 8 closes them by text and tests. The plan at commit `3edd4ebb96d7598aec95187cb7f1eb19503eb912` waits for independent review.
 - 2026-12-28: the [independent challenge](independent-plan-review.md) of plan rev 8 gave 3 blockers, 4 majors and 2 minors. Its [check](independent-plan-review-check.md) confirmed 1 blocker, 2 majors and 6 minors, all found by the challenge. Blocker: with several nodes a patient can sit in two groups whose weights cancel, and the added variance is then lost (coverage .733, against 1.000 today). A one-factor repair restored it. Majors: policies that coincide on the sample read `supported` with an interval near (0, 0), and the audit of registered studies can skip a cell whose interval changes. Hold set.
+- 2026-12-28: plan rev 9 answers the check. A patient in two groups is credited only with what the curve holds, and the nodes add as standard errors: over 9,996 new laws with two stochastic policies one is under .93 (.929), and the new cell covers 1.000 against .682 without the repair. Policies that no row tells apart read `experimental`. 97 registered groups are listed for refits. The hold stays until the repeat is clean.

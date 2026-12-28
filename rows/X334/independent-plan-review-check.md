@@ -109,3 +109,20 @@ One gap was tried and closed. When S has rows but one outcome value on both side
 ## Limits
 
 The longitudinal prototype has no covariates in its groups. Four-node laws were few, and the last weak one has about 8 rows a path. Survival, censoring and `IPSI` fits were not run with the repair.
+
+## Remediation, plan rev 9
+
+| finding | answer | where in the plan |
+| --- | --- | --- |
+| B3 | adopted, both halves. The factor is formed per unit from the whole amounts that the groups add to the curve, not from the weights of the outcome residual. The two are the same without a residual of an earlier node, and with one the whole amount is well defined although the two policies predict differently there. A search with a covariate between the nodes, a study cell with two stochastic policies, the cancelling path in T11 with a value worked out by hand, and mutations of both halves | 2, 2a.3, 4 (T11), 5 |
+| B1 | adopted: `experimental` with a reason, clustered contrasts included, and T9 pins the label. The label does not ask whether two policies differ by definition, because the data cannot say so and the reason is true in both cases. The sentence on the samples left out of the search is corrected | 1, 2a.2, 2a.3, 3 item 2, T9 |
+| M4 | adopted, and the list is made now: each of 549 groups was judged by its study's own rule at an endless width. The verdict can turn at 97, and these are refitted, whatever events they expect. A red verdict at a `supported` row stops the merge | 5, 2a.4 |
+| B2 | adopted: the reach is called a chosen measure, exact for equal weights and at least .82 of the limit otherwise | 2 |
+| M1 | adopted: the reference takes alpha, general outcomes and the whole amount of a unit. The fractional outcome is a test of the helper | 2, T11 |
+| M2 | adopted: the coverage and length with the fit's own predictions are reported, and T11 gains a cross-fitted fixture | 2a.3, T11 |
+| M3 | adopted, with a shorter argument: under positivity every reach is of order log n / n, whether or not another outcome value is possible | 2 |
+| m1 | adopted, with an alpha of .10 in T11 | 2, T11 |
+| m2 | adopted: relative ties only, the equality at .3, and the added part is computed again when components are replaced | 2, 3, T8, T10, T11 |
+| gap "zero spread" | adopted: the branch reads the records and not the variance | 3 item 2, T9 |
+
+One change comes from the review of X353 and not from this challenge: the order by weight reads the treatment chance before the bound of the mechanism ([bounded_chance.py](evidence/bounded_chance.py)).
