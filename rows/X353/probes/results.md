@@ -1,6 +1,6 @@
 # X353 probe results
 
-Code at cleverly-tmle `e5b8b2c1`. Sections 1 to 4 are of plan rev 1, sections 5 to 8 of rev 2. The scripts import each other from `/tmp/x353`; copy them there and run them with the venv of cleverly-tmle and `PYTHONWARNINGS=ignore`. "Today" is the shipped supplement. "Cap" is `p (1 - p)` with p at most 1/2, the form the scope proposes. "Reach" is the plan's rule with the mass read from the clever weights. "Plan" adds the mass read from the plug-in. "True mass" knows the mass.
+Code at cleverly-tmle `e5b8b2c1`. Sections 1 to 4 are of plan rev 1, sections 5 to 8 of rev 2 and 3. The scripts import each other from `/tmp/x353`; copy them there and run them with the venv of cleverly-tmle and `PYTHONWARNINGS=ignore`. "Today" is the shipped supplement. "Cap" is `p (1 - p)` with p at most 1/2, the form the scope proposes. "Reach" is the plan's rule with the mass read from the clever weights. "Plan" adds the mass read from the plug-in. "True mass" knows the mass.
 
 ## 1. A supported fit, by the units of its smallest event-free cell
 
@@ -97,9 +97,17 @@ The plan review's own rule, the largest weighted error, gave .955, .881 and .838
 
 A milder law, q .2 and .02, p .01 and .05, h .1 and .02 (300 fits): flagged .987 to 1.000, today .947 to 1.000.
 
-Samples with an empty path at horizon 3, 1,000 fits each:
+**Rev 3** ([proto3.py](proto3.py), [laws3.py](laws3.py)) orders the cuts by weight and sets the empty paths by followers.
 
-| p, q, h | samples | today | rev 2 |
+The shares swapped, q .6 and .15, p .3 and .004, h 0 and .4 (cell `swapped`), horizon 1, flagged estimates: today .000, rev 2 .000 (56 of 300 fits), rev 3 1.000. By hand ([claim.py](claim.py)), one visit, shares .5 and .2, treated .3 and .003, hazards 0 and .3: rev 2 misses .405.
+
+A path held only by units of weight 0: q .2 and 0, p .005 and .1, h .4 and .1, 198 fits. No follower left at horizon 2 / 3: 18 / 60 samples, today .222 / .517, rev 3 .944 / .783. The rest: .806 / .804.
+
+A treatment with three levels held over three visits, a policy with 20% on a level that .6% took, hazard .4, 10% dropout ([held.py](held.py)), 149 fits of 1,000 rows, all `experimental`. No follower left at horizon 3: 31 samples, today .806, rev 3 .968. Event-free cells at horizons 1 to 3: today .611, .667, .740, rev 3 .889, .841, .938.
+
+Samples with an empty path at horizon 3, 1,000 fits each, rev 3:
+
+| p, q, h | samples | today | rev 3 |
 | --- | ---: | ---: | ---: |
 | .004, .05, .3 | 70 | .857 | .957 |
 | .003, .2, .4 | 189 | .534 | .931 |
@@ -110,23 +118,53 @@ Samples with an empty path at horizon 3, 1,000 fits each:
 
 ## 6. Which rule for unequal weights
 
-`unequal.py`: 3,000 random laws each for a policy and a static plan, one visit, known treatment chances, 400 draws of the follower counts. Laws whose cell is without an event in fewer than .2% of samples are left out. The table is in the plan, section 2.2.
+[order.py](order.py) gives the table of the plan, section 2.2. [infl.py](infl.py) gives the length when all hazards are equal and weights vary smoothly. `unequal.py`: 3,000 random laws each for a policy and a static plan, one visit, known treatment chances, 400 draws of the follower counts. Laws whose cell is without an event in fewer than .2% of samples are left out. It compares the weighted worst case: policy laws over .03: one limit 160, cuts by share 21, weighted worst case with weights C 52, with the share as weight 88. Static plans, `supported` misses only: one limit 96, weighted worst case 27. Its printed line for static cuts by share cuts ties in arbitrary order and means nothing.
 
 The width of the largest weighted error over the shipped limit, for log-normal weights of sd .3 / .6 / 1: 1.19 / 1.18 / 1.16 with 5 units, 1.15 / 1.31 / 1.43 with 20, 1.25 / 1.59 / 1.90 with 50, 1.55 / 2.38 / 3.43 with 300.
 
 ## 7. Pilots of the study
 
-`laws2.py`, 1,000 fits a cell, seeds 31 to 37, read by `design.py 2400`. All labels. "Flagged" holds flagged cells and empty paths. SE over SD is the mean over the standard deviation, on the logit scale.
+`laws3.py`, 1,000 fits a cell, seeds 31 to 37 and 61, read by `design3.py 2400`. All labels. "Flagged" holds flagged cells and empty paths. SE over SD is the mean over the standard deviation, on the logit scale.
 
-| cell | p, q, h (W = 1 / W = 0) | horizon | lost fits | `supported` | flagged | flagged: today | rev 2 | all: today | rev 2 | covered by one rule only: rev 2 / today | SE over SD today | rev 2 | length over today |
+| cell | p, q, h (W = 1 / W = 0) | horizon | lost fits | `supported` | flagged | flagged: today | rev 3 | all: today | rev 3 | covered by one rule only: rev 3 / today | SE over SD today | rev 3 | length over today |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `primary` | .004, .05, .3 | 3 | 2 | 0.996 | 0.68 | .930 | .972 | .943 | .972 | 29 / 0 | 0.99 | 1.11 | 1.12 |
 | `rare` | .003, .2, .4 | 3 | 2 | 0.972 | 0.82 | .735 | .957 | .778 | .960 | 182 / 0 | 0.81 | 1.21 | 1.69 |
 | `rare_high` | .003, .15, .5 | 3 | 6 | 0.951 | 0.87 | .852 | .979 | .869 | .980 | 110 / 0 | 0.84 | 1.30 | 1.69 |
 | `rare_mid` | .003, .15, .25 | 3 | 1 | 0.992 | 0.82 | .845 | .943 | .849 | .929 | 80 / 0 | 0.92 | 1.25 | 1.44 |
-| `rare_low` | .003, .2, .05 | 3 | 2 | 0.999 | 0.99 | .973 | .991 | .971 | .989 | 18 / 0 | 1.91 | 2.56 | 1.43 |
-| `rare_zero` | .003, .2, 0 | 3 | 1 | 1.000 | 1.00 | 1.000 | 1.000 | 1.000 | 1.000 | 0 / 0 | 8.87 | 11.76 | 1.42 |
+| `rare_low` | .003, .2, .05 | 3 | 2 | 0.999 | 0.99 | .973 | .991 | .971 | .989 | 18 / 0 | 1.91 | 2.58 | 1.44 |
+| `rare_zero` | .003, .2, 0 | 3 | 1 | 1.000 | 1.00 | 1.000 | 1.000 | 1.000 | 1.000 | 0 / 0 | 8.87 | 11.86 | 1.43 |
 | `unequal` | .004 / .06, .3 / .003, .3 / .002 | 1 | 0 | 0.947 | 0.29 | .663 | 1.000 | .812 | .910 | 98 / 0 | 0.79 | 1.18 | 1.60 |
+| `swapped` | .3 / .004, .6 / .15, 0 / .4 | 1 | 0 | 0.992 | 0.20 | .005 | 1.000 | .708 | .909 | 201 / 0 | 0.71 | 1.02 | 1.66 |
+
+By horizon:
+
+| cell | horizon | flagged | flagged: today | rev 3 | not flagged | all: today | rev 3 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `primary` | 1 | 99 | 0.919 | 0.970 | 0.915 | 0.916 | 0.921 |
+| `primary` | 2 | 331 | 0.888 | 0.934 | 0.934 | 0.919 | 0.934 |
+| `primary` | 3 | 681 | 0.930 | 0.972 | 0.972 | 0.943 | 0.972 |
+| `rare` | 1 | 120 | 0.492 | 0.908 | 0.887 | 0.840 | 0.890 |
+| `rare` | 2 | 447 | 0.700 | 0.917 | 0.922 | 0.823 | 0.920 |
+| `rare` | 3 | 819 | 0.735 | 0.957 | 0.972 | 0.778 | 0.960 |
+| `rare_high` | 1 | 98 | 0.296 | 0.878 | 0.854 | 0.799 | 0.856 |
+| `rare_high` | 2 | 503 | 0.606 | 0.920 | 0.951 | 0.777 | 0.936 |
+| `rare_high` | 3 | 863 | 0.852 | 0.979 | 0.985 | 0.869 | 0.980 |
+| `rare_mid` | 1 | 242 | 0.909 | 0.971 | 0.882 | 0.889 | 0.904 |
+| `rare_mid` | 2 | 556 | 0.890 | 0.955 | 0.867 | 0.880 | 0.916 |
+| `rare_mid` | 3 | 819 | 0.845 | 0.943 | 0.867 | 0.849 | 0.929 |
+| `rare_low` | 1 | 732 | 0.999 | 0.999 | 0.872 | 0.965 | 0.965 |
+| `rare_low` | 2 | 953 | 0.973 | 0.991 | 0.822 | 0.966 | 0.983 |
+| `rare_low` | 3 | 993 | 0.973 | 0.991 | 0.600 | 0.971 | 0.989 |
+| `rare_zero` | 1 | 999 | 1.000 | 1.000 | nan | 1.000 | 1.000 |
+| `rare_zero` | 2 | 999 | 1.000 | 1.000 | nan | 1.000 | 1.000 |
+| `rare_zero` | 3 | 999 | 1.000 | 1.000 | nan | 1.000 | 1.000 |
+| `unequal` | 1 | 291 | 0.663 | 1.000 | 0.873 | 0.812 | 0.910 |
+| `unequal` | 2 | 605 | 0.788 | 0.947 | 0.739 | 0.769 | 0.865 |
+| `unequal` | 3 | 842 | 0.739 | 0.875 | 0.671 | 0.728 | 0.843 |
+| `swapped` | 1 | 202 | 0.005 | 1.000 | 0.886 | 0.708 | 0.909 |
+| `swapped` | 2 | 566 | 0.792 | 0.996 | 0.753 | 0.775 | 0.891 |
+| `swapped` | 3 | 846 | 0.826 | 0.940 | 0.838 | 0.828 | 0.924 |
 
 ## 8. Which registered studies carry a flagged cell
 
@@ -143,3 +181,25 @@ The width of the largest weighted error over the shipped limit, for log-normal w
 | `ltmle-survival`, `ltmle-competing` | 12 | 0 |
 | `hazard-multinode`: `base` and `four`, with the rule of rev 2, so that empty paths count | 34, 26 | 0 |
 | `hazard-msm`, `separable-effects`, the subject arm of `survival-dr-tmle` | 12 | never ask for a supplement |
+| `point-survival`, its policies, its cross-fitted form: each scenario | 8 | 0 |
+| `ltmle-survival`, `ltmle-competing`, cross-fitted | 6 | 0 |
+| `hazard-multinode` with rev 3's key set: `base` and `four`, further samples | 34, 25 | 0 |
+
+`few-cluster-longitudinal-designs` does have flagged cells ([few3.py](few3.py), 8 samples a design, in sample, known treatment; the second review replayed 20). Ratio of the standard error of rev 3 to today's among flagged estimates:
+
+| design, clusters | flagged estimates | median | largest |
+| --- | ---: | ---: | ---: |
+| `k2_l2_none_survival`, 7 | .045 | 1.01 | 1.18 |
+| `k2_l2_censored_survival`, 7 | .074 | 1.11 | 1.68 |
+| `k3_l2_none_survival`, 9 | .008 | 1.00 | 1.00 |
+| `k2_l3_none_competing`, 9 | .111 | 1.03 | 1.34 |
+| `k3_l3_none_survival`, 16 | .091 | 1.21 | 2.07 |
+| `k3_l3_censored_survival`, 40 | .023 | 1.80 | 2.37 |
+
+`boundary-node-ltmle`, `interior_n200`, 300 paired fits ([bn3.py](bn3.py)), horizon 4:
+
+| estimate | flagged | SE over SD today | rev 3 | with cuts only every factor 1.5 / 2 | coverage today, rev 3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| always | .487 | 1.360 | 1.750 | 1.665 / 1.631 | .957, .957 |
+| never (primary) | .110 | .956 | .980 | .974 / .973 | .923, .927 |
+| contrast | .547 | 1.222 | 1.507 | 1.443 / 1.419 | .953, .953 |
