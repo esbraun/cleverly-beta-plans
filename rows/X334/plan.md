@@ -448,7 +448,7 @@ No estimator, engine, target family, estimand, support-key value or result class
 4. Implementation review, then the independent review of the finished change.
 5. The study, its design review first; registration, docs, PR.
 
-It waits for no row. [X331](../X331/row.md) and [X332](../../archive/closed/2026-12-28-X332.md) also edit `influence.py`. Whichever merges later resolves the text conflict.
+It waits for no row. [X331](../../archive/closed/2026-12-28-X331.md) and [X332](../../archive/closed/2026-12-28-X332.md) also edit `influence.py`. Whichever merges later resolves the text conflict.
 
 ## 9. Open questions
 
