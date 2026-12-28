@@ -23,25 +23,26 @@ Run on 2026-12-27 against cleverly-tmle `018cb821` (the head of PR 1333, X336), 
 | `logmid`: log link, an interior value | 271: .871 | 120: .783 | 151: .940 | 135: .807 |
 | `score4`: a score of 1 to 5, the group at 4 | 265: .917 | 142: .937 | 123: .894 | 168: .946 |
 | `bin`: yes/no, 12 rows | 130: .885 | 0 | 130: .885 | 35: 1.000 |
-| `dose02@24`: cost, high doses, the others under .02 | 300: .693 | 95: .211 | 205: .917 | 103: .252 |
+| `dose02@24`: cost, high doses, the others under .02 | 300: .693 | 85: .129 | 215: .916 | 103: .252 |
 | `dose1`: the others under .1 | 294: .867 | 149: .805 | 145: .931 | 166: .825 |
 | `dose1c`: the same, events common elsewhere | 294: .864 | 138: .812 | 156: .910 | 139: .835 |
 | `bdose`: yes/no, risk .3 to .1 | 274: .464 | 153: .118 | 121: .901 | 187: .278 |
-| `bdose@24` | 299: .709 | 95: .116 | 204: .985 | 103: .194 |
-| `bdose@40` | 300: .887 | 34: .206 | 266: .974 | 28: .036 |
-| `big@40`: yes/no, risk .3 to .03 | 300: .827 | 135: .630 | 165: .988 | 123: .626 |
-| `big@60` | 300: .880 | 95: .653 | 205: .985 | 1: 1.000 |
-| `big@120` | 300: .960 | 30: .867 | 270: .970 | 0 |
+| `bdose@24` | 299: .709 | 85: .012 | 214: .986 | 103: .194 |
+| `bdose@40` | 300: .887 | 27: .000 | 273: .974 | 28: .036 |
+| `low@24`: yes/no, risk .3 to .05 | 300: .650 | 152: .322 | 148: .986 | 171: .404 |
+| `big@40`: yes/no, risk .3 to .03 | 300: .827 | 126: .603 | 174: .989 | 123: .626 |
+| `big@60` | 300: .880 | 83: .602 | 217: .986 | 1: 1.000 |
+| `big@120` | 300: .960 | 22: .909 | 278: .964 | 0 |
 | `bdoselog`: logit link | 251: .888 | 129: .860 | 122: .918 | 161: .882 |
-| `nomain`: V only through V times X | 164: .890 | 145: .883 | 19: .947 | 116: .888 |
+| `nomain`: V only through V times X | 164: .890 | 144: .882 | 20: .950 | 116: .888 |
 | `heavyn`: a normal outcome, a lognormal modifier | 294: .901 | 0 | 294: .901 | 0 |
 | `heavyb`: the same modifier, yes/no, risk .3 | 298: .889 | 1: 1.000 | 297: .889 | 17: .824 |
-| `heavyb2`: log SD 1.5 | 294: .874 | 27: .630 | 267: .899 | 58: .793 |
-| `heavyr`: risk .05 | 292: .853 | 116: .655 | 176: .983 | 181: .796 |
-| `heavyr2`: log SD 1.5 | 271: .830 | 173: .746 | 98: .980 | 219: .795 |
-| `slope`: a normal modifier, risk .02, 1,000 rows | 296: .949 | 59: .797 | 237: .987 | 4: 1.000 |
+| `heavyb2`: log SD 1.5 | 294: .874 | 21: .714 | 273: .886 | 58: .793 |
+| `heavyr`: risk .05 | 292: .853 | 92: .609 | 200: .965 | 181: .796 |
+| `heavyr2`: log SD 1.5 | 271: .830 | 159: .723 | 112: .982 | 219: .795 |
+| `slope`: a normal modifier, risk .02, 1,000 rows | 296: .949 | 36: .750 | 260: .977 | 4: 1.000 |
 
-The interaction of 12 high doses with the regimen (`dint`, 200 draws): 182: .940 today, 157: .936 withheld, 25: .960 kept. The regimen coefficient reads no thin group. No law withholds it, and it covers .93 to .96.
+The interaction of 12 high doses with the regimen (`dint`): 274: .912 today, 242: .909 withheld, 32: .938 kept. The regimen coefficient reads no thin group. No law withholds it, and it covers .93 to .96.
 
 ## 2. Averages, and models with many terms
 
@@ -49,14 +50,14 @@ The interaction of 12 high doses with the regimen (`dint`, 200 draws): 182: .940
 
 | estimate | shown today | withheld | kept | withheld by the count |
 | --- | --- | --- | --- | --- |
-| `mods`, average effect | 300: .940 | 51: .824 | 249: .964 | 116: .905 |
-| `mods`, average mean | 300: .897 | 47: .447 | 253: .980 | 99: .727 |
-| `mods`, the rare modifier | 300: .697 | 153: .464 | 147: .939 | 171: .515 |
+| `mods`, average effect | 300: .940 | 50: .820 | 250: .964 | 116: .905 |
+| `mods`, average mean | 300: .897 | 49: .469 | 251: .980 | 99: .727 |
+| `mods`, the rare modifier | 300: .697 | 152: .461 | 148: .939 | 171: .515 |
 | `mods`, the rare modifier by regimen | 300: .950 | 212: .934 | 88: .989 | 231: .939 |
 | `mods`, the regimen at 0 | 300: .947 | 31: .839 | 269: .959 | 58: .914 |
 | `mods2`, average effect | 300: .947 | 4: .750 | 296: .949 | 11: .909 |
 | `mods2`, average mean | 300: .930 | 12: .500 | 288: .948 | 32: .781 |
-| `mods2`, the rare modifier | 300: .703 | 77: .078 | 223: .919 | 77: .078 |
+| `mods2`, the rare modifier | 300: .703 | 76: .066 | 224: .920 | 77: .078 |
 | `mods2`, the rare modifier by regimen | 300: .957 | 124: .927 | 176: .977 | 124: .927 |
 | `mods2`, the regimen at 0 | 300: .963 | 2: .500 | 298: .966 | 4: .750 |
 
@@ -67,9 +68,9 @@ The interaction of 12 high doses with the regimen (`dint`, 200 draws): 182: .940
 | law | shown today | withheld | kept | withheld by the count |
 | --- | --- | --- | --- | --- |
 | `many_1000_10_.2_.03`, d | 499: .946 | 18: .722 | 481: .954 | 235: .949 |
-| `many_1000_10_.2_.03`, first modifier | 472: .962 | 34: .941 | 438: .963 | 199: .970 |
+| `many_1000_10_.2_.03`, first modifier | 472: .962 | 26: 1.000 | 446: .960 | 199: .970 |
 | `many_1000_10_.2_.05`, d | 500: .922 | 0 | 500: .922 | 38: .921 |
-| `many_1000_10_.2_.05`, first modifier | 495: .943 | 2: .000 | 493: .947 | 29: .966 |
+| `many_1000_10_.2_.05`, first modifier | 495: .943 | 0 | 495: .943 | 29: .966 |
 | `many_2000_20_.3_.02`, d | 300: .950 | 35: .857 | 265: .962 | 187: .941 |
 | `many_2000_20_.3_.02`, first modifier | 300: .950 | 48: .917 | 252: .956 | 187: .957 |
 
@@ -79,15 +80,15 @@ The interaction of 12 high doses with the regimen (`dint`, 200 draws): 182: .940
 
 | fit | shown today | withheld | kept | withheld by the count |
 | --- | --- | --- | --- | --- |
-| `LTMLE`, `dose24` | 300: .840 | 180: .739 | 120: .992 | 36: .167 |
-| `LTMLE`, `dose40` | 300: .850 | 121: .678 | 179: .966 | 0 |
-| `LTMLE`, `late24` | 296: .912 | 161: .851 | 135: .985 | 3: .000 |
-| `LTMLE`, `late40` | 298: .943 | 120: .883 | 178: .983 | 0 |
+| `LTMLE`, `dose24` | 300: .840 | 167: .719 | 133: .992 | 36: .167 |
+| `LTMLE`, `dose40` | 300: .850 | 105: .629 | 195: .969 | 0 |
+| `LTMLE`, `late24` | 296: .912 | 162: .852 | 134: .985 | 3: .000 |
+| `LTMLE`, `late40` | 298: .943 | 122: .885 | 176: .983 | 0 |
 | `LTMLE`, `group` | 256: .980 | 154: .968 | 102: 1.000 | 4: 1.000 |
-| hazard, `dose24` | 150: .860 | 96: .792 | 54: .981 | 23: .130 |
-| hazard, `dose40` | 150: .880 | 61: .738 | 89: .978 | 6: .000 |
+| hazard, `dose24` | 150: .860 | 91: .780 | 59: .983 | 23: .130 |
+| hazard, `dose40` | 150: .880 | 55: .709 | 95: .979 | 6: .000 |
 | hazard, `late24` | 149: .913 | 91: .868 | 58: .983 | 2: .000 |
-| hazard, `late40` | 149: .946 | 67: .896 | 82: .988 | 0 |
+| hazard, `late40` | 149: .946 | 68: .897 | 81: .988 | 0 |
 | hazard, `group` | 126: 1.000 | 79: 1.000 | 47: 1.000 | 3: 1.000 |
 
 The hazard entries and residuals come from `walk_piece`. More nodes, 100 draws unless noted:
@@ -99,9 +100,11 @@ The hazard entries and residuals come from `walk_piece`. More nodes, 100 draws u
 | hazard, 20 nodes, 20% of 2,000 rows, v | 100: 1.000 | 8: 1.000 | 92: 1.000 |
 | hazard, 12 nodes of risk 1%, 50% of 500 rows, v | 100: .980 | 0 | 100: .980 |
 | `LTMLE`, 10 nodes of risk 1%, 30% of 1,000 rows, v | 96: .958 | 2: .000 | 94: .979 |
-| `LTMLE`, 4 nodes of risk .15, a tenth of it in the group from node 3, 24 rows | 100: .930 | 65: .908 | 35: .971 |
-| the same, 80 rows | 100: .910 | 46: .935 | 54: .889 |
-| hazard, 8 nodes, the same with 24 rows | 100: .960 | 93: .989 | 7: .571 |
+| `LTMLE`, 4 nodes of risk .15, a tenth of it in the group from node 3, 24 rows, 200 draws | 200: .910 | 130: .892 | 70: .943 |
+| the same, 80 rows, 200 draws | 200: .935 | 102: .971 | 98: .898 |
+| `LTMLE`, 2 nodes, `early60`, 300 draws | 300: .950 | 17: .647 | 283: .968 |
+| `LTMLE`, 2 nodes, `early40`, 300 draws | 300: .910 | 32: .562 | 268: .951 |
+| hazard, 8 nodes, the same with 24 rows | 100: .960 | 93: .989 | 7: .575 |
 | hazard, two causes, 2 nodes, 24 rows, risk .15, the group's risk of the cause at .3 of it | 82: 1.000 | 58: 1.000 | 24: 1.000 |
 | the same, 40 rows, risk .2, both causes at .2 of it | 92: .957 | 59: .932 | 33: 1.000 |
 | hazard, two causes, 300 of 1,000 rows, equal risks: 2 nodes at .05; 10 nodes at .01 | 100: .990; 100: .990 | 0; 1: 1.000 | 100: .990; 99: .990 |
@@ -112,18 +115,18 @@ The hazard entries and residuals come from `walk_piece`. More nodes, 100 draws u
 
 | fit | shown today | withheld | kept | withheld by the count |
 | --- | --- | --- | --- | --- |
-| `SDR`, cost group, 12 rows | 184: .625 | 94: .404 | 90: .856 | 118: .525 |
-| `SDR`, cost dose, 24 | 200: .720 | 63: .270 | 137: .927 | 64: .281 |
-| `SDR`, yes/no dose, 24 | 200: .705 | 63: .127 | 137: .971 | 64: .141 |
-| `SDR`, yes/no dose, 40 | 200: .845 | 29: .103 | 171: .971 | 25: .040 |
-| `IPSI` at .5 and 2, yes/no dose, 24 | 200: .845 | 31: .226 | 169: .959 | 30: .167 |
-| `IPSI`, yes/no group, 24 | 190: .932 | 23: .565 | 167: .982 | 15: .467 |
-| `IPSI`, cost dose, 24 | 200: .810 | 31: .290 | 169: .905 | 30: .233 |
-| `IPSI`, cost group, 12 | 149: .919 | 28: .786 | 121: .950 | 59: .864 |
-| `IPSI`, interaction with the yes/no dose, 24 | 200: .980 | 138: .971 | 62: 1.000 | 55: .927 |
-| blip, node 2, V and X, cost, an effect in the group, 12 rows | 195: .892 | 112: .848 | 83: .952 | 4: .000 |
-| the same, 20 | 200: .945 | 73: .877 | 127: .984 | 0 |
-| the same, 40 | 200: .955 | 26: .885 | 174: .966 | 0 |
+| `SDR`, cost group, 12 rows | 185: .578 | 91: .352 | 94: .798 | 112: .429 |
+| `SDR`, cost dose, 24 | 200: .670 | 50: .120 | 150: .853 | 62: .242 |
+| `SDR`, yes/no dose, 24 | 200: .755 | 50: .060 | 150: .987 | 62: .242 |
+| `SDR`, yes/no dose, 40 | 200: .890 | 16: .000 | 184: .967 | 17: .000 |
+| `IPSI` at .5 and 2, yes/no dose, 24 | 200: .860 | 28: .107 | 172: .983 | 31: .161 |
+| `IPSI`, yes/no group, 24 | 188: .947 | 14: .429 | 174: .989 | 13: .462 |
+| `IPSI`, cost dose, 24 | 200: .795 | 28: .071 | 172: .913 | 31: .097 |
+| `IPSI`, cost group, 12 | 147: .918 | 13: .615 | 134: .948 | 54: .833 |
+| `IPSI`, interaction with the yes/no dose, 24 | 200: .975 | 132: .977 | 68: .971 | 49: .980 |
+| blip, node 2, V and X, cost, an effect in the group, 12 rows | 195: .913 | 99: .869 | 96: .958 | 5: .400 |
+| the same, 20 | 200: .930 | 65: .923 | 135: .933 | 0 |
+| the same, 40 | 200: .925 | 26: .846 | 174: .937 | 0 |
 
 Main withholds the constant yes/no groups already (`constant_cells`), so a yes/no blip cannot show the defect: 79: 1.000 shown, none withheld.
 
@@ -133,16 +136,16 @@ Main withholds the constant yes/no groups already (`constant_cells`), so a yes/n
 
 | fit | shown today | withheld | kept | withheld by the count |
 | --- | --- | --- | --- | --- |
-| `msm`, yes/no group, 12 | 300: .707 | 96: .083 | 204: 1.000 | 106: .170 |
-| `msm`, yes/no group, 24 | 300: .913 | 24: .125 | 276: .982 | 21: .048 |
-| `msm`, yes/no dose, 24 | 300: .890 | 28: .214 | 272: .960 | 21: .048 |
-| `msm`, yes/no dose, 40 | 300: .923 | 2: .500 | 298: .926 | 0 |
-| `msm`, cost group, 12 | 300: .677 | 96: .135 | 204: .931 | 106: .198 |
+| `msm`, yes/no group, 12 | 300: .707 | 88: .000 | 212: 1.000 | 106: .170 |
+| `msm`, yes/no group, 24 | 300: .913 | 20: .000 | 280: .979 | 21: .048 |
+| `msm`, yes/no dose, 24 | 300: .890 | 20: .000 | 280: .954 | 21: .048 |
+| `msm`, yes/no dose, 40 | 300: .923 | 1: .000 | 299: .926 | 0 |
+| `msm`, cost group, 12 | 300: .677 | 88: .068 | 212: .929 | 106: .198 |
 | projection, yes/no, risk .5 and .1 by arm, 24 | 300: .937 | 92: .880 | 208: .962 | 92: .880 |
 | projection, cost, the same, 12 | 300: .923 | 180: .911 | 120: .942 | 180: .911 |
-| projection, yes/no group without an effect, 24 | 300: .987 | 149: .973 | 151: 1.000 | 148: .973 |
+| projection, yes/no group without an effect, 24 | 300: .987 | 148: .973 | 152: 1.000 | 148: .973 |
 | projection, yes/no dose without an effect, 24 | 300: .953 | 140: .900 | 160: 1.000 | 21: .905 |
-| projection, the same, 40 | 300: .953 | 45: .800 | 255: .980 | 0 |
+| projection, the same, 40 | 300: .953 | 44: .795 | 256: .980 | 0 |
 
 ## 6. Confounded treatment, weights, clusters and large groups (`laws.py`)
 
@@ -158,50 +161,69 @@ Main withholds the constant yes/no groups already (`constant_cells`), so a yes/n
 | `conf_1.5_.05_1000`, v | 198: .970 | 0 | 198: .970 | 104: .962 |
 | `conf_1_.02_1000`, d | 196: .964 | 1: 1.000 | 195: .964 | 89: .966 |
 | `conf_1_.02_1000`, v | 196: .980 | 1: 1.000 | 195: .979 | 90: .978 |
+| `conf_1_.01_1000`, d | 182: .962 | 8: .875 | 174: .966 | 130: .954 |
+| `conf_1_.01_1000`, v | 178: .978 | 9: .889 | 169: .982 | 127: .984 |
 | `conf_1_.02_1000-wt`, d | 195: .949 | 0 | 195: .949 | 117: .923 |
 | `conf_1_.02_1000-wt`, v | 194: .990 | 0 | 194: .990 | 115: 1.000 |
-| `bdose@24-wt`, v | 190: .716 | 58: .121 | 132: .977 | 104: .500 |
-| `bdose@24-cl`, v | 198: .722 | 58: .103 | 140: .979 | 66: .227 |
+| `bdose@24-wt`, v | 190: .716 | 52: .038 | 138: .971 | 104: .500 |
+| `bdose@24-cl`, v | 198: .722 | 52: .000 | 146: .979 | 66: .227 |
 | `k40-wt`, v | 200: .945 | 79: .873 | 121: .992 | 104: .904 |
 | `zero_1000_.2_.005`, v | 200: .935 | 119: .950 | 81: .914 | 119: .950 |
+| `zero_1000_.5_.002`, v | 200: .955 | 0 | 200: .955 | 129: .938 |
+| `zero_2000_.5_.0005`, v | 200: .925 | 0 | 200: .925 | 144: .917 |
 
-`conf_1_.01_1000`: d 182: .962 today, 8: .875 withheld; v 178: .978, 9: .889. `zero_1000_.5_.002` and `zero_2000_.5_.0005`: none of 200 withheld. With the survey weight left in $\ell$, `k40-wt` withholds 105: .905 and `bdose@24-wt` 77: .325.
+With the survey weight left in $\ell$, `k40-wt` withholds 105: .905 and `bdose@24-wt` 77: .325.
 
 ## 7. The parts of the rule, and what it separates
 
 **Each part alone** (`abl.py`), withheld fits. "Final" is the rule. $z$ is the number of standard deviations of noise.
 
-| law | shown today | final | $z=0$ | $z=2$ | no netting | no rule of three |
-| --- | --- | --- | --- | --- | --- | --- |
-| `LTMLE`, `late24` | 99: .909 | 60: .850 | 62: .855 | 53: .830 | 63: .857 | 60: .850 |
-| `LTMLE`, 4 nodes, 24 rows | 100: .930 | 65: .908 | 91: .934 | 34: .824 | 98: .929 | 65: .908 |
-| the same, 80 rows | 100: .910 | 46: .935 | 69: .957 | 24: .875 | 74: .905 | 67: .955 |
-| hazard, 20 nodes, 1,000 rows | 100: .990 | 7: .857 | 30: .967 | 2: 1.000 | 75: .987 | 7: .857 |
-| hazard, 20 nodes, 2,000 rows | 100: 1.000 | 8: 1.000 | 28: 1.000 | 0 | 65: 1.000 | 8: 1.000 |
-| `mods`, average effect | 200: .930 | 29: .828 | 46: .891 | 17: .765 | 64: .906 | 29: .828 |
-| `mods`, average mean | 200: .880 | 31: .355 | 58: .655 | 22: .227 | 66: .697 | 31: .355 |
-| `zero_1000_.5_.002` | 200: .955 | 0 | 0 | 0 | 0 | 129: .938 |
+| law | shown today | final | no .8 | no cap on the excess | $z=0$ | $z=2$ | no netting | no rule of three |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `LTMLE`, `early60`: node risks .3 and .1 in the group, .05 and .1 elsewhere | 200: .945 | 10: .600 | 10: .600 | 1: .000 | 20: .750 | 2: .500 | 20: .750 | 10: .600 |
+| `LTMLE`, `late24` | 198: .909 | 114: .851 | 114: .851 | 113: .850 | 123: .862 | 90: .811 | 123: .862 | 114: .851 |
+| `LTMLE`, 4 nodes, 24 rows | 200: .910 | 130: .892 | 130: .892 | 130: .892 | 182: .912 | 76: .816 | 191: .906 | 130: .892 |
+| the same, 80 rows | 200: .935 | 102: .971 | 102: .971 | 102: .971 | 140: .964 | 58: .948 | 144: .938 | 136: .963 |
+| hazard, 12 nodes, 500 rows | 100: .980 | 0 | 0 | 0 | 2: 1.000 | 0 | 13: .923 | 0 |
+| hazard, 20 nodes, 1,000 rows | 100: .990 | 7: .857 | 7: .857 | 7: .857 | 30: .967 | 2: 1.000 | 75: .987 | 7: .857 |
+| hazard, 8 nodes, 24 rows | 100: .960 | 93: .989 | 93: .989 | 93: .989 | 96: .990 | 79: .987 | 100: .960 | 93: .989 |
+| hazard, 20 nodes, 2,000 rows | 100: 1.000 | 8: 1.000 | 8: 1.000 | 8: 1.000 | 30: 1.000 | 0 | 65: 1.000 | 8: 1.000 |
+| `big@40` | 200: .840 | 86: .628 | 91: .648 | 86: .628 | 86: .628 | 86: .628 | 86: .628 | 86: .628 |
+| `mods`, average effect | 200: .930 | 29: .828 | 29: .828 | 29: .828 | 45: .889 | 17: .765 | 64: .906 | 29: .828 |
+| `mods`, average mean | 200: .880 | 34: .412 | 31: .355 | 34: .412 | 57: .649 | 22: .227 | 66: .697 | 34: .412 |
+| `slope` | 198: .944 | 25: .720 | 40: .750 | 25: .720 | 25: .720 | 25: .720 | 25: .720 | 25: .720 |
+| `zero_1000_.5_.002` | 200: .955 | 0 | 0 | 0 | 0 | 0 | 0 | 129: .938 |
 
 With whole rows in place of their silent part, d is withheld in 92 of 200 fits of `many_1000_10_.2_.03`, covering .978.
 
-**The share .9.** A thin group does not depend on it. `heavyr` withholds 167: .760 at .8, 116: .655 at .9 and 75: .533 at .95 (the last on the rule before netting, which does not touch one node). The fits that .8 adds all cover, and those that .95 drops cover .88. On `bdose@40` .8 adds 14 fits that cover .93.
+**The shares .9 and .8.** A thin group does not depend on .9. Before the .8 and the netting were added, `heavyr` withheld 167: .760 with a share of .8 in place of .9, 116: .655 with .9 and 75: .533 with .95. With .9 kept, the second factor gave on `heavyr`: 116: .655 without it, 108: .639 at .9, 92: .609 at .8 and 52: .442 at .5. On `slope`: 59: .797, 43: .767, 36: .750 and 19: .579.
 
-**Against the thin rows themselves** (`gate.py`), 200 draws a law, 1,000 for the point fits. The three classes are those of plan section 2.3.
+**Against the thin rows themselves** (`gate.py`), 500 draws a law, 1,000 for the point, projection and blip laws. The classes are those of plan section 2.3. `low`: yes/no, risk .3, falling to .05 with the dose. `low5`: a group at .05 against .5. `ipq`, `ips`: `IPSI` without and with the interaction. `beff9`: risks .9 and .1 by arm in the group. `effw`: the same for a cost and a blip. `early`: node risks in the group and elsewhere, node 1 and node 2.
 
-| law | silent: withheld | either way: withheld | varies: withheld, coverage |
+| law | shown today | silent: withheld, coverage | varies: withheld, coverage |
 | --- | --- | --- | --- |
-| `bdose@24` | 52 of 52 | 6 of 18 | 0 of 129, .977 |
-| `bdose@40` | 18 of 18 | 5 of 25 | 0 of 157, .987 |
-| `big@40` | 86 of 86 | 5 of 29 | 0 of 85, 1.000 |
-| `big@60` | 61 of 61 | 8 of 22 | 0 of 117, .974 |
-| `blip-eff@20` | 73 of 73 | 0 of 20 | 0 of 107, .981 |
-| `haz-dose40-identity` | 69 of 70 | 9 of 32 | 0 of 98, .980 |
-| `k40` | 79 of 79 |  | 0 of 121, .983 |
-| `lt-dose40-identity` | 70 of 70 | 9 of 32 | 0 of 98, .959 |
-| `lt-late24-identity` | 113 of 123 |  | 0 of 75, .987 |
-| `cate-beff@24` | 281 of 281 | 2 of 121 | 0 of 598, .955 |
-| `msm-bdose@24` | 70 of 70 | 18 of 70 | 1 of 860, .973 |
-| `msm-bplain@24` | 53 of 53 | 11 of 61 | 3 of 886, .981 |
+| `blip-effw@24` | 1000: .915 | 288 of 288, .788 | 0 of 712, .966 |
+| `cate-beff9@24` | 1000: .910 | 475 of 475, .821 | 0 of 525, .990 |
+| `msm-low5@24` | 1000: .819 | 274 of 274, .343 | 0 of 726, .999 |
+| `msm-low@24` | 1000: .776 | 251 of 251, .124 | 0 of 749, .995 |
+| `bdose@24` | 498: .709 | 141 of 141, .007 | 0 of 357, .986 |
+| `bdose@40` | 500: .888 | 45 of 45, .022 | 0 of 455, .974 |
+| `big@60` | 500: .900 | 135 of 135, .681 | 0 of 365, .981 |
+| `k40` | 500: .904 | 187 of 187, .781 | 0 of 313, .978 |
+| `low@40` | 500: .800 | 148 of 148, .338 | 0 of 352, .994 |
+| `ipq-low@24` | 500: .828 | 107 of 107, .196 | 0 of 225, 1.000 |
+| `ips-low@24` | 500: .820 | 107 of 107, .271 | 0 of 225, 1.000 |
+| `low@24-cl` | 494: .666 | 249 of 249, .345 | 0 of 245, .992 |
+| `low@24-wt` | 490: .720 | 249 of 249, .462 | 0 of 241, .988 |
+| `sdr-low@40` | 500: .806 | 141 of 141, .376 | 0 of 359, .975 |
+| `haz-dose40-identity` | 500: .904 | 183 of 186, .758 | 0 of 314, .990 |
+| `lt-dose40-identity` | 500: .854 | 184 of 186, .640 | 0 of 314, .981 |
+| `lt-early40_.2_.05_.1_.1-identity` | 500: .922 | 61 of 88, .727 | 0 of 412, .964 |
+| `lt-early60_.3_.05_.1_.1-identity` | 500: .938 | 37 of 58, .810 | 0 of 442, .955 |
+| `lt-late24-identity` | 491: .908 | 278 of 300, .857 | 0 of 191, .990 |
+
+`ipq-low@24`: 0 of 168 either-way fits withheld, 1.000.  
+`ips-low@24`: 53 of 168 either-way fits withheld, .929.  
 
 ## 8. The parametric g-formula (`gf.py`)
 

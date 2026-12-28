@@ -1,5 +1,5 @@
-exec(open("leak.py").read().split("go(\"exact times")[0])
-src=open("leak.py").read()
+exec(__import__("pathlib").Path(__file__).with_name("caller_edits_2.py").read_text().split("go(\"exact times")[0])
+src=__import__("pathlib").Path(__file__).with_name("caller_edits_2.py").read_text()
 i=src.index("L,_=make_longitudinal"); j=src.index("def pol(")
 exec(src[i:j])
 # EP result identity, container layouts

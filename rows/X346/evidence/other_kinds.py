@@ -1,4 +1,4 @@
-src=open("b1.py").read(); exec(src[:src.index("@dataclass(frozen=True)\nclass MyMethod")])
+src=__import__("pathlib").Path(__file__).with_name("user_methods.py").read_text(); exec(src[:src.index("@dataclass(frozen=True)\nclass MyMethod")])
 from cleverly.interventions import *
 import cleverly.interventions as I
 def pol(kind,frame):

@@ -27,6 +27,10 @@ def one(kind,law,seed):
     l=law.lstrip('b')
     if l=='plain': pr=np.where(v==1,.1,.5); t=-.4
     if l=='dose': v=r.uniform(0,.02,n); v[:k]=r.uniform(.9,1,k); pr=.3-.2*v; t=-.2
+    if l=='low': b=True; v=r.uniform(0,.02,n); v[:k]=r.uniform(.9,1,k); pr=.3-.25*v; t=-.25
+    if l=='eff9': pr=np.where(v==1,.1+.8*a,.3+.2*a); t=.6
+    if l=='eff8': pr=np.where(v==1,.15+.7*a,.3+.2*a); t=.5
+    if l=='low5': b=True; pr=np.where(v==1,.05,.5); t=-.45
     if l=='mods':
         B=[r.binomial(1,q,n)*1. for q in(.5,.3,.1)]; pr=np.full(n,.05); t=0; v=B[2]
     if l=='eff': pr=np.where(v==1,.1+.4*a,.3+.2*a); t=.2
@@ -37,7 +41,7 @@ def one(kind,law,seed):
     kw=dict(outcome_learner=LinearRegression() if not b else LogisticRegression(C=1e6),treatment_learner=LogisticRegression(),cross_fit=False,random_state=0,simultaneous=False)
     if not b: kw['q_bounds']=(0,2)
     if kind=='cate':
-        kw['effect_modification']=EffectModification(Linear(cov),Modifiers(cov),'difference'); t={'eff':.2,'deff':.5}.get(l,0)
+        kw['effect_modification']=EffectModification(Linear(cov),Modifiers(cov),'difference'); t={'eff':.2,'deff':.5,'eff9':.6,'eff8':.5}.get(l,0)
     else:
         kw['msm']=MSM(design=lambda A,W: np.column_stack([np.ones(len(W)),np.full(len(W),float(A))]+[np.asarray(W[c],float) for c in cov]),terms=['1','a']+cov,design_kind='known')
     try: res=TMLE(**kw).fit(f,outcome='Y',treatment='A',covariates=cov).single()
