@@ -1,6 +1,6 @@
 # X331 plan: extend the optimal rule's interval by its estimated regret
 
-Rev 6, 2026-12-25. Rev 6 records the owner's decision on the label and changes nothing else
+Rev 7, 2026-12-28. Rev 7 sizes the study again with X332's standard error (section 5a) and changes nothing else
 
 Code is cited at cleverly-tmle `8edc2e2b`, the head of PR 1315 (X329), which this row builds on. `influence` is `src/cleverly/inference/influence.py`.
 
@@ -233,6 +233,37 @@ Law `non_exceptional` of `_learned_rule_law.py` with independent normal noise co
 
 - **Budget:** .07 to .15 s a fit at 2,000 rows and about .7 s at 10,000: under 10 CPU-hours (measured on the pilots' copy and three package fits). E1 takes about 3.3 s a fit, 4 more hours. One cloud runner.
 - **Comparator:** none exists, as for `learned-rule-optimal-value`.
+
+**Rev 7: section 5a replaces the sizes and chances above, which were computed before X332.**
+
+### 5a. The study as declared, with X332's standard error
+
+Declared at cleverly-tmle `7245d8dd`, after the [design review](design-review.md) of `a64fb690`. X332 adds the covariance between folds to the standard error, so every number above was measured again on fresh fits of the package itself (`tests/studies/learned_rule_optimal_regret_pilot.csv`, 29,500 fits, none failed).
+
+| cell | draws of the pilot | coverage | without the allowance | regret, allowance (SE) | chance to pass at 8,000 |
+| --- | ---: | ---: | ---: | --- | ---: |
+| P1 `covariates_2` | 4,000 | .958 | .951 | .09, .10 | 1.000 |
+| P2 `covariates_20` | 4,000 | .965 | .885 | .71, .60 | .9995 |
+| P3 `covariates_30` | 4,000 | .961 | .834 | .94, .77 | 1.000 |
+| P4 `covariates_20_5_folds` | 4,000 | .963 | .881 | .75, .61 | 1.000 |
+| P5 `covariates_10_500_rows` | 8,000 | .964 | .911 | .58, .47 | 1.000 |
+| P6 `covariates_40_10000_rows` | 1,500 | .970 | .903 | .70, .66 | 1.000 |
+| N1 no allowance, N2 wrong side (P2's draws) | 4,000 | .885, .889 | | | 1.000, 1.000 |
+
+- **All gated cells pass together with a chance of at least .999,** with the pilot's own error averaged in and the misses added. The .98 ceiling is not at risk, and the check of P5 that section 5 asked for is this pilot.
+- **The controls keep their power.** The longer standard error closes about .03 of the shortfall of .095 at 20 covariates and the allowance closes the rest.
+- **Changes from section 5.** The primary is P1's setting on its own seeds, not P2's. With 20 covariates the estimate is biased by design (-.71 error SDs), so the harness's bias leg would need an exemption; with 2 it is -.10 and the primary passes all its legs without one. P2 gates the 20-covariate claim, with the stricter floor of .92. C3 is two settings, one for each direction, and both contrasts are read in each.
+- **The red-cell table of section 5 is replaced by this list.** A coverage cell is red when its 99% interval does not meet the gate. When several readings apply, the first one holds, and 4 and 5 can both hold:
+  1. N1 or N2: the study is void.
+  2. The primary's coverage leg, P1 or P2 red at the floor: the extension does not ship (section 1, fallback).
+  3. The row waits for a diagnosis: P6, whose allowance is then too small at 10,000 rows; the primary's bias or SE-ratio leg; any cell or the primary with more than 1% failed fits.
+  4. P3, P4 or P5 red at the floor: the extension ships, and the reference page says that it fails with 30 covariates at 2,000 rows, with 5 folds or at 500 rows.
+  5. P1 to P5 red only above .98: the extension ships, and the page states the over-coverage.
+
+  A cell that ships red is diagnosed first. With no defect found, the study is registered as `reporting` with an owner row.
+- **What the gates can see:** the mean size of the allowance to about 40% either way. An allowance 1.2 times too large passes most cells. Its construction is tested by hand values in the unit tests. The primary covers the same with and without the allowance, so no page cites it for the allowance.
+- **D3's ridge learner** is a logistic model with penalty 20. D4 has 20 covariates and no effect.
+- **Budget, measured:** 33 CPU-hours, of which the EP cell takes 15 (14 s a fit, because the covariance refits the rule without each pair of folds). Three shards on 4-core cloud runners take about 3 hours each.
 
 **Studies that stand.** `learned-rule-optimal-value`, `learned-rule-optimal-compositions`, the optimal cells of `learned-rule-ep` and `learned-rule-ep-declared`, and S7 of the omitted-variable studies. Their intervals only get longer, so no passing coverage floor can fail for being too low. The over-coverage ceiling .98 is not at risk at an allowance of .1 SE (.946 becomes .954). Their verdicts do not read the label. With their rows gone from the registry they stay as evidence for the reference page. Each gets a row in `recorded-before.md`. Their negative controls miss by far more than the allowance.
 

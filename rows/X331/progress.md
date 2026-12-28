@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: code, tests and docs of plan sections 2b, 3, 4, 6 and 7 are written. No study declared.
-- Branches: cleverly-tmle `claude/project-thread-bfil0o`, from main `102bf605`, with main `1cc77dba` merged in.
+- State: code, tests and docs of plan sections 2b, 3, 4 and 6 are written. The study is declared and reviewed, not run.
+- Branches: cleverly-tmle `claude/project-thread-bfil0o`, from main `102bf605`, with main `f51e492a` merged in, head `7245d8dd`.
 - Open PRs: none. The code PR waits for the study.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: wait for X332, merge main, fold its new field into the construction-site test, compute the pass chances again, declare the study (plan section 5).
+- Next step: three runner shards ([brief](study-brief.md)), merge them at the pinned commit, read the gates, register the study, write its evidence page, the small-effects text (plan section 7) and the printed reason from the numbers.
 - For the code PR: label `full-ci`. The documentation check wants a waiver for the user-guide pages data-design, estimands, policies, refutation and sensitivity (none mentions the optimal rule) and for the names `fold_effect_spread`, `fold_effect_spread_by_level`, `fold_spread` and `reported_slope` (internal helpers).
 
 ## Deviations from the plan
@@ -35,3 +35,4 @@ One dated entry per step, newest last.
 - 2026-12-25: implementation. The interval code, the limits, the notes and their tests; every fit of the value reads `experimental`; the older limit studies' checks add the allowance; docs, tutorial and the ledger of recorded studies.
 - 2026-12-25: implementation review and independent review, both answered; head `eb9eb8a0`.
 - 2026-12-25: main `1cc77dba` merged, head `0fd0349e`. X319's `_reported_slope` in `inference/results.py` is this branch's property `ParameterEstimate.reported_slope`.
+- 2026-12-28: X332 merged in; study written, piloted, declared at `7245d8dd` and design-reviewed. The pilot parts were scratch; the summary is in the study's pilot file.
