@@ -40,7 +40,7 @@ which is why all three options in rev 14 failed. None of them changed the direct
 $$\sum_i w_i h_i\{a_i-q_i(\epsilon)\}=0,\qquad q_i(\epsilon)=\min\{u_i,\max(l_i,\operatorname{expit}(\operatorname{logit}p_i+h_i^\top\epsilon))\}.$$
 
 As in finding 1, the left side is the gradient of a concave function: the log likelihood inside the limits, continued as a straight line outside. So every
-root is a maximum, and a damped Newton search finds it. A root exists exactly when some probabilities strictly inside the limits solve the equation. (If none do, some direction never stops
+root is a maximum, and a damped Newton search finds it. A root exists exactly when some probabilities inside the limits solve the equation. (If none do, some direction never stops
 raising the function.) On 3,000 random blocks this matched a linear program each time: 2,633 with a root, 367 without.
 
 I put this into a scratch copy of e0ec98b1 ([patch](box_root_probe.patch)). It runs only when the free solution leaves the limits, keeps every limit, and falls back to the present line when no root exists.
@@ -78,7 +78,7 @@ this step fails its gate.
    | Unconverged with leftover scores over .10 SE | 23 | 9 | 8 |
    | Coverage of EY1 | .75 | .75 | .875 |
 
-   The four that converge report SEs of .48 to .74 of the known-mechanism value, so convergence alone must not make them supported. Rows held at an explicit limit
+   The four that converge report SEs of .55 to .78 of those with automatic limits (corrected in [review 7](independent-plan-review-7.md)), so convergence alone must not make them supported. Rows held at an explicit limit
    push their share of the equation onto the others, which is the drift that the second review found. The threefold limit now caps it, but does not remove it.
    Decide what label a root gets when an explicit limit holds rows, and when to keep the present line instead.
 2. **Tests that say the opposite.** Three cases in `test_treatment_fit.py` require the present result: both explicit-limit cases of the two-group example, and the
