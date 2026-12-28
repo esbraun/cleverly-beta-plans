@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Refuse a fold-targeted projection whose fold holds no row of a feature](scope.md)
-status: claimed, planning; branch `claude/project-thread-xxz89r`
+status: plan rev 1 in review; branch `claude/project-thread-xxz89r`
 owner: thread "Replace singular matrix error for rare features"
-next: plan the refusal ([scope.md](scope.md))
+next: plan review ([plan.md](plan.md))
 ---
 
 ## Log
