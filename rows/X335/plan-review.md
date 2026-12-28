@@ -126,3 +126,43 @@ Every finding is adopted. Checked by the plan's author on the scripts in [eviden
 | 16 (nit) `_memory_guard.py` | Corrected to `:411` and `:2916` | 3.8 |
 
 Findings 2 to 5 change the method or the study, so the review is repeated on the fix.
+
+## Repeat, rev 2
+
+**Verdict: amend the text, then go on to the independent challenge.** Read at plans `4d82d0ebed61b96a492484b69ce2369fa7f9a4f5`, rev 1 to rev 2 only. The refitted mechanism is right and works through the call that the plan names. All 16 findings are answered. The change brings 0 blocker, 0 major and 4 minor findings, all in the text of the plan. None needs a new pilot or another repeat.
+
+### Findings 1 to 16
+
+| finding | holds as answered? |
+| --- | --- |
+| 1 | Yes. Pairs are checked before any learner, `LongitudinalError` is caught in the pair loop, and "catch `ValueError` only" is the mutation |
+| 2 | Yes. The mechanism is refitted, and the rare arm is in 2a.3 and is cell R1. Finding 18 asks for its known-mechanism form too |
+| 3 | Yes. `chances.py` gives the plan's numbers, and its assumption holds (below) |
+| 4 | Yes. Each straddle now ends. One overlap between two rows is left (finding 19) |
+| 5 | Yes. U9 is gated as U6 |
+| 6 to 12, 14 to 16 | Yes, in the text at the places that the table names |
+| 13 | Yes for N1, N2 and the law of O1. The truth of O1 needs one more sentence (finding 20) |
+
+### Checks
+
+- **The refitted term, package against copy** (`rev2.py`, one new sample a law, tight solver): 6.2471866e-04 (no effect), 3.4449900e-03 (rare arm) and 4.3306287e-05 (the study's law), equal in all 8 digits. With the fold's own mechanism the rare arm gives 3.0103742e-03, so the mutation control of section 4 can fail there.
+- **The identity.** With g_uv the fitted parts of F_v^u all come from outside both folds, so the proof covers them, and the centring is the only step left. For `ratio_trim=` the plan now says that the threshold is another.
+- **A pair complement with nobody censored at a node** (`rev2.py`): `fit_mechanism(fit_rows=)` returns retention 1 there and does not raise. No new failure route.
+- **Chances** (`chances.py`): sum of the misses .0567, U9 .985, U6 .988, P2 calibrated .962 and conservative .038, a true ratio of 1.10 conservative with chance .0098, and 184 and 92 CPU-hours, as the plan says.
+- **Its standard error of .707/sqrt(R)** leaves out that the reported SE varies between samples. From new draws the constant is .709 (error .022; no effect, 3,168 draws) and .705 (error .031; three nodes at .05, 1,056 draws). At the rare arm it is .86 (error .065; 960 draws), and R1 has room for that. So .707 stands. The margin is thin: with .75 in every cell the sum is .105. The sizing pilot should therefore use the constant that it measures.
+- **The numbers of section 0 and 2a.3** match `summary.csv` where I compared them, and the largest spread between forms outside the rare arm is .0042, inside the stated .005.
+- **The rare arm, all draws.** The first review's second run read the refitted form at .932 with an SE ratio of .952 (7,232 draws). The plan's run reads .935 and .961 (4,480). Together they give about .933 and .955. R1's gates hold at those values too.
+
+### New findings
+
+17. **Minor. `hazard_pooling="pooled"` cannot reach a learned regimen.** `refuse_pooled_designs` refuses every design with a treatment decision at more than one node (`src/cleverly/longitudinal/pooled_hazards.py:69`), and a learned regimen has at least two. `pooled.py`, with and without a time-varying covariate: `CapabilityError`, "its node designs differ". So the route in 2a.2, "pooled retention" in the options row of section 4 and `hazard_pooling` in step 3.1 describe a test that cannot be built. Fix: mark the route as refused today, and drop the test and the argument.
+
+18. **Minor. The weakest reading of the study's own learners is in no cell.** The rare arm with a known mechanism reads .923 with an SE ratio of .922 (2,368 draws), under the band and under R1's .935. O2 measures a known mechanism only where no arm is rare. The plan names the number in 0, 2a.3 and 2b, but the page would rest on a pilot of a copy. Fix: add it as a reported cell beside S1 to S5, 4,000 draws, about 3 CPU-hours, and give its number in the limits.
+
+19. **Minor. Two rows of the red-cell table claim R1.** "Any gated SE ratio wholly outside its band" makes the row wait and can end in the fallback. R1's own row says that the term ships for coverage or SE ratio. The straddle row has the same overlap, which R1's row settles for a straddle only. Fix: write "any gated SE ratio but R1's" in the general row, and "but R1's" in the straddle row.
+
+20. **Minor. O1's truth does not come from the quadrature as written.** Its node-2 learner is quadratic in L2, so the sign of the blip can change twice. `RulePair` holds one slope and one offset (`tests/studies/_learned_regimen_law.py:397`), one threshold per row. The truth is still right at this law, because with no effect and L2 unmoved by A1 every rule has one value. Fix: say that the truth is that constant, and that `oracle_se` is not reported for O1. Otherwise use a node-2 basis that is linear in L2.
+
+### Remediation, rev 3
+
+All four are adopted: 17 in 2a.2, 3.1 and 4 (the route is marked as refused); 18 as reported cell S7; 19 in the red-cell table; 20 in O1's law. The sizing pilot also uses the spread of the SE ratio that it measures. Text only, so the review is closed.
