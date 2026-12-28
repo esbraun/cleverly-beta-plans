@@ -1,6 +1,6 @@
 # X346 plan: a result owns its data and its settings
 
-Rev 4, 2026-12-28
+Rev 4, 2026-12-28; part A corrected as built
 
 Code is cited at cleverly-tmle `45645f68` (`longitudinal/structural.py` lines at `7a92b8cf`), paths under `src/cleverly/`. Probes are in [evidence/](evidence/) and
 [evidence-review/](evidence-review/), which also holds the tried fix, [fix.patch](evidence-review/fix.patch).
@@ -141,20 +141,20 @@ small savings of section 3 are in neither: a tuple of integers returned whole, a
 
 ### Part A
 
-1. `utils/frames.py`, `column_array`: copy when the array does not own its memory, on both returns. A cast that already made a new array is not copied again.
+1. `utils/frames.py`, `column_array`: always copy. `owndata` cannot decide it: a nullable pandas column (`Float64`) returns the array it stores, which owns its memory. `matrix_from_columns` builds a new matrix and reads without the copy.
 2. The reads that skip it: `data/causal_data.py:842-886` (treatment, cluster, intermediate, replicate columns), `longitudinal/data.py:1043` and `:1922`,
-   `survival/data.py:127`, `survival/_longitudinal_data.py:287-291`, `survival/engine.py:1100`. The same rule there.
+   `survival/data.py:127`, `survival/_longitudinal_data.py:287-291`, `survival/engine.py:1100`, and the confounder in `data/mediation_data.py`. The same rule there.
 3. `CausalData.from_arrays` and the array forms of `treatment_probabilities` and `censoring_probabilities`: copy on entry, with `np.shares_memory` for the covariate matrix.
 4. The `with_*` methods that take a caller's array (`with_outcome`, `with_treatment`, `with_weights`, `with_extra_covariate`, and the longitudinal
    ones, `with_known_mechanisms` and `with_events` included): copy when the stored array would share memory. The mapping form of `censoring_probabilities` counts too. Internal callers hand over fresh arrays, so test with `np.shares_memory` which need it.
 5. **The containers refuse writes.** `freeze_arrays(self)` in `__post_init__` of `CausalData` (and so `MediationData`), `LongitudinalData`,
    `ContinuousSurvivalData` and `ContinuousLongitudinalData` stores a read-only view of each array, and of each array in a tuple. A view costs no memory and
    leaves the flags of the array that was passed in alone. `KnownMechanism`, `KnownNodeMechanisms`,
-   `ReplicateWeights` and `TwoPhaseRecord` (`estimators/two_phase.py:419`), the records a container holds, do the same. Main refuses such a write only for the columns that pandas happened to share, so without this step
+   `ReplicateWeights`, `TwoPhaseRecord` and `CaseControlRecord` (`estimators/two_phase.py`), the records a container holds, do the same. Main refuses such a write only for the columns that pandas happened to share, so without this step
    part A would turn a refusal into a silent wrong estimate.
 
 6. **The study's other columns.** `study.py`, `_unused_columns`, keeps the score columns that `assess_score` and `targeting_curve` read. It copies them for pandas only.
-   Polars and Arrow columns can be views of NumPy arrays that the caller holds, so copy them too. Neither library copies its buffers on request; a pickle round trip does.
+   Polars and Arrow columns can be views of NumPy arrays that the caller holds, so copy them too. Neither library copies its buffers on request; a pickle round trip does. A polars object column cannot be pickled, holds no view of numbers, and is kept.
 7. **The study's design.** `CausalStudy.__init__` copies `design`, whose repeated outcome is a list the caller can still edit. This uses `own_copy`, so it goes with part B.
 
 **What step 5 costs.** `learners/_fitting.py:729`, `owned`, copies read-only learner input, because a learner may write to it. The covariate matrix is now read-only, so a
