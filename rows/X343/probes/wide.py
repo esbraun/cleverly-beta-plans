@@ -1,16 +1,16 @@
 """A few high doses while the others are spread out: LTMLE(msm=), two nodes, never and always, the coefficient of the dose v.
-usage: wide.py <draws> <law,...>; law: <fit>_<rows>_<high doses>_<top of the other doses>_<risk at 0>_<slope>[_wt|_cl]
+usage: wide.py <draws> <law,...>; law: <fit>_<rows>_<high doses>_<top of the other doses>_<risk at 0>_<slope>[_wt|_cl|_o2|_o2cl]
 fit: lt  a yes/no outcome at the end, model 1, d, v
      sv  survival with the node risk <risk at 0> + <slope> v, horizons 1 and 2, model 1, d, v, h
-wt: survey weights of log SD .5. cl: pairs as clusters. silent: at some node the high doses that follow a regimen share one value"""
+wt: survey weights of log SD .5. cl: pairs as clusters. o2: two of the high doses are 2. silent: at some node the high doses that follow a regimen share one value"""
 import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import sim; from sim import *
 def one(law,s):
     warnings.simplefilter('ignore'); z=law.split('_'); n,k=int(z[1]),int(z[2]); c,r0,b=map(float,z[3:6]); mod=z[6] if len(z)>6 else ''; r=np.random.default_rng(s)
     dose=lambda n,k: np.r_[r.uniform(.9,1,k),r.uniform(0,c,n-k)]
-    v=dose(n,k); a=r.binomial(1,.5,n)*1.; a2=r.binomial(1,.5,n)*1.; p=r0+b*v; f=dict(V=v,X=r.normal(size=n)); hi=v>=.9; sim.CL=None; sim.SC=1.; kw={}
+    v=dose(n,k); v[:2]=np.where('o2' in mod,2.,v[:2]); a=r.binomial(1,.5,n)*1.; a2=r.binomial(1,.5,n)*1.; p=r0+b*v; f=dict(V=v,X=r.normal(size=n)); hi=v>=.9; sim.CL=None; sim.SC=1.; kw={}
     if mod=='wt': f['WT']=np.exp(.5*r.normal(size=n)); kw['weights']='WT'
-    if mod=='cl': f['ID']=np.arange(n)//2; kw['id']='ID'; sim.CL=f['ID']
+    if 'cl' in mod: f['ID']=np.arange(n)//2; kw['id']='ID'; sim.CL=f['ID']
     y=r.binomial(1,p)*1.; fol=hi&(a==a2)
     if z[0]=='lt':
         f.update(A=a,A2=a2,Y=y); silent=np.ptp(y[fol])==0; tv=b

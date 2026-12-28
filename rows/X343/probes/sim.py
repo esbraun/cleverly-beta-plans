@@ -145,8 +145,9 @@ def one(l,eta,ep,y,s2,c):
             if np.ptp(y[G])<=tol and ((len(G)>2) or same.mean()>=.05):
                 S+=vb(l[G],v)*np.sum(eta[G]**2); used[G]=True
             elif np.ptp(y[G])>tol:
-                K=G; q=np.abs(l[o]); j=np.flatnonzero(q[1:]<=GAP*q[:-1])   # a top group above the first gap, with half of the side
-                if len(j) and j[0]>1 and cs[j[0]]>=.5*cs[-1]:
+                K=G; q=np.abs(l[o]); j=np.flatnonzero(q[1:]<=GAP*q[:-1]*(1+1e-12))   # a top group: above the first gap that leaves three entries with half of the side
+                j=j[(j>1)&(cs[j]>=.5*cs[-1]*(1-1e-12))]
+                if len(j):
                     H=o[:j[0]+1]
                     if np.ptp(y[H])<=tol: S+=vb(l[H],y[H][0])*np.sum(eta[H]**2); used[H]=True; K=np.setdiff1d(G,H)
                 if len(K) and np.ptp(y[K])>tol: e=eta[K]**2*((y[K]-y[K].mean())**2-vy); E=e.sum(); V=np.sum((eta[K]**2*(y[K]-y[K].mean())**2)**2)
