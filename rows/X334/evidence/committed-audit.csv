@@ -1,0 +1,35 @@
+study,group,reading,refit_count
+deterministic-regimes,binary_dynamic_rule/ate_regime[rule vs never],"missing acceleration, effective_df, correlation, shared_rows, no_gap",800
+deterministic-regimes,double_robustness/both_correct,"missing acceleration, effective_df, correlation, shared_rows, no_gap",1200
+deterministic-regimes,double_robustness/outcome_correct,"missing acceleration, effective_df, correlation, shared_rows, no_gap",1200
+deterministic-regimes,double_robustness/treatment_correct,"missing acceleration, effective_df, correlation, shared_rows, no_gap",1200
+deterministic-regimes,interval_calibration/rule__correctly_specified,"missing acceleration, effective_df, correlation, shared_rows, no_gap",4000
+deterministic-regimes,power/alternative,"missing acceleration, effective_df, correlation, shared_rows, no_gap",800
+deterministic-regimes,root_n_and_efficiency/n_2000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",800
+deterministic-regimes,root_n_and_efficiency/n_8000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",800
+deterministic-regimes,rule_necessity/rule__declared,"missing acceleration, effective_df, correlation, shared_rows, no_gap",1200
+deterministic-regimes,targeting_necessity/rule__targeted,"missing acceleration, effective_df, correlation, shared_rows, no_gap",1200
+deterministic-regimes,type_i_error/sharp_null,"missing acceleration, effective_df, correlation, shared_rows, no_gap",800
+incremental-interventions,binary_incremental_odds/ate_ipsi[odds x0.5 vs natural course],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1600
+incremental-interventions,binary_incremental_odds/ate_ipsi[odds x2 vs natural course],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1600
+incremental-interventions,interval_calibration/contrast__correctly_specified,"missing acceleration, effective_df, correlation, shared_rows, no_gap",4000
+incremental-interventions,mechanism_requirement/both_correct,"missing acceleration, effective_df, correlation, shared_rows, no_gap",1200
+incremental-interventions,mechanism_requirement/outcome_wrong,"missing acceleration, effective_df, correlation, shared_rows, no_gap",1200
+incremental-interventions,power/alternative,"missing acceleration, effective_df, correlation, shared_rows, no_gap",800
+incremental-interventions,root_n_and_efficiency/contrast__n_2000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",800
+incremental-interventions,root_n_and_efficiency/contrast__n_8000,"missing acceleration, effective_df, correlation, shared_rows, no_gap",800
+incremental-interventions,targeting_necessity/mechanism__targeted,"missing acceleration, effective_df, correlation, shared_rows, no_gap",1200
+incremental-interventions,targeting_necessity/outcome__targeted,"missing acceleration, effective_df, correlation, shared_rows, no_gap",1200
+incremental-interventions,type_i_error/sharp_null,"missing acceleration, effective_df, correlation, shared_rows, no_gap",800
+mtp-pricing,pricing_ltmle_tau2/ate_regimen[price_down vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_ltmle_tau2/ate_regimen[price_up vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_ltmle_tau3/ate_regimen[price_down vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_ltmle_tau3/ate_regimen[price_up vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_ltmle_tau5/ate_regimen[price_down vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_ltmle_tau5/ate_regimen[price_up vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_sdr_tau2/ate_regimen[price_down vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_sdr_tau2/ate_regimen[price_up vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_sdr_tau3/ate_regimen[price_down vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_sdr_tau3/ate_regimen[price_up vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_sdr_tau5/ate_regimen[price_down vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
+mtp-pricing,pricing_sdr_tau5/ate_regimen[price_up vs natural_prices],"missing acceleration, effective_df, correlation, shared_rows, no_gap",1000
