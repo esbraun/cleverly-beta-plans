@@ -1,5 +1,5 @@
 {
- "complete": false,
+ "complete": true,
  "declared": true,
  "head": "7245d8ddc15d28f5d2ef45040bd836be3059805a",
  "index": 2,
@@ -29,8 +29,13 @@
    "scipy": "1.18.1"
   }
  },
- "runs": [],
- "seconds": 0,
+ "runs": [
+  {
+   "seconds": 10076.7,
+   "started": "2026-12-28T10:07:27+00:00"
+  }
+ ],
+ "seconds": 10076.7,
  "shard": "2/3",
  "slug": "learned-rule-optimal-regret",
  "total": 3
