@@ -1,6 +1,6 @@
 # Batch M on codex/batch-m at ecfaa5522
 
-No open questions. All seven repairs can stay within the batch. X358 applies only to the two working-model routes.
+No open questions. X373 became a row of its own. Six repairs remain. X358 applies only to the two working-model routes.
 The probes below used the checkout's source. Paths to code start at src/cleverly. No study, registry, support rule,
 threshold, seed or public option changes. If a repair requires a different fitted result, separate that row before proceeding.
 
@@ -27,12 +27,13 @@ In estimators/_memory.py predict after the projection dispatch, and longitudinal
 when msm is set, add parent storage once to the bootstrap phase before the existing margin.
 Use the existing bootstrap count B and coefficient count C including strata or causes. For C > 0 use a shared private
 byte calculation in inference/bootstrap.py of B × (1,024 + 320 × C), allowing 1 KiB for the design and row
-containers and 320 bytes per term for keys, pairs, numbers and the two arrays. This allowance adds 4,160,000 before margin here. With fresh term names per draw the no-fit control
+containers and 320 bytes per term for pairs, numbers and the two arrays. This base allowance adds 4,160,000 before margin here. With fresh term names per draw the no-fit control
 peaked at 12,815,316 bytes for 16 terms and 45,908,700 for 64, below 15,360,000 and 53,760,000 respectively.
+Measure long names and test equal counts with very different name lengths. Ordinary and projection bootstraps remain exposed and outside this repair.
 Check both full fits again after implementation. Keep the existing 1.35 margin.
 Keep concurrent workspace, projections, replicate weights, B=0, other fits and every admitted result bit-identical.
 Test B beyond the worker count, serial and parallel, and vary C. Dropping records, charging only active jobs,
-or using just the arrays must fail. Check preview and fit at the forecast and one byte under with a counting learner.
+or using just the arrays must fail. Assert an independent minimum increase beyond worker saturation first. Point preview only reports, longitudinal preview and both fits enforce the guard. Check each at the forecast and one byte under with a counting learner.
 Document the two storage terms in user-guide/run-time-and-memory.md and the point and longitudinal TMLE memory sections.
 
 ## X367 · S3 · Fitted policies in balance
@@ -71,6 +72,8 @@ and fixed visits leave the slot free, and two categorical visits have matrices t
 
 Let the first reason that prevents calculation replace IW_MTP at the noncategorical and both missing-matrix checks.
 Keep IW_CONTINUOUS_NODE, IW_MIXED_NODE or IW_NO_LEVELS as appropriate and preserve any earlier such reason.
+Use the mixed reason only when categorical cell members exist, otherwise the density-ratio reason.
+Check actual members on both nuisance routes, both missing matrices after IW_MTP and a nonidentity categorical map alongside identity.
 Use the existing empty omitted member. Skipping one factor changes the product. Using the dose ratio supplies
 only the observed value, while PairBuilder.step needs the full law, a maximum over labels and redraws.
 The per-visit loop and technical-reference/validation-methods.md reserve density ratios for ratio_balance.
@@ -97,25 +100,6 @@ Test shown and withheld names together, a boundary node and a floor, percentile 
 before and after save/load. Check raw results and the three survival counts. Removing storage, sharing flags
 across names or bypassing an early return must fail. Document re-reading in user-guide/inference.md and interval.
 
-## X373 · Raise S4 to S3 · Native thread limits
-
-The ordered assertion did not fail here. With torch 2.16.0+cpu, one pytest process ran dose_response_study then
-the serial thread checks (118 passed, 49 deselected to avoid workers). Both torch and the cache were present.
-Under limit 2 the pools were vcomp=2 and libiomp=4. _openmp reads only the first, so order hides the defect.
-A real TMLE outcome learner after building the controller and importing torch saw torch.get_num_threads()=4
-under threads_per_fit=2. The built-in fit_threads wrapper saw 2. After refresh_thread_pools the learner saw 2
-and exit restored 4. The gap affects a user's own learner. A fixture refresh alone would hide it.
-
-In learners/_threads.py let _controller notice a completed late torch import via sys.modules without importing it.
-Track whether the cached scan included torch. Recheck under _CONTROLLER_LOCK and rebuild once at the next
-outer limit, using the existing refresh lifecycle. Defer replacement during active blocks so the root snapshot
-can restore every changed pool. Preserve explicit refresh, fork reset, overlapping limits and the cached fast path.
-Keep already covered pools, default None and fit arithmetic unchanged. Check bitwise fit parity against explicit
-refresh. A learner whose numerical outputs change with thread count requires separate review outside this batch.
-Test a stale controller and both pool orders with a spy learner, including restoration on error and overlapping
-blocks. A first-pool-only spy, no refresh or a scan per entry must fail. Retain the torch wrapper test.
-Document import timing and manual refresh for other native backends in user-guide/run-time-and-memory.md.
-
 ## X375 · S4 · Weightless folds
 
 Confirmed using 180 rows, owner i % 3 and weights 1/0/1 by fold. All six previews returned and all six fits
@@ -123,8 +107,9 @@ raised ZeroDivisionError, weights sum to zero. These were LTMLE, SDR and point T
 or Shift(.2, cap=DoseQuantile(.9), target="fold_average"). The scope's point probe also stopped at influence.py:6454.
 Changing only the cap target to population gave estimates of -0.01665331, -0.01221524 and -0.02402004 in that order.
 The patch misses previews and can reach a tuner in an earlier regimen. Check the whole declaration before any
-tuner or learner. In longitudinal/regimen.py use declares_fold_average at entry to resolve_tuned_plans and
-plan_tuned_fits on actual splits (nominal_folds is None). In estimators/_tuned_policies.py use check_point_tunings for fit and preview.
+tuner or learner. In longitudinal/regimen.py finish all declaration checks across regimens before checking mass on real splits,
+then resolve or count tuners in resolve_tuned_plans and plan_tuned_fits. Test zero mass with an outcome-reading tuner
+and with a later mixed-target declaration in preview and fit. In estimators/_tuned_policies.py use check_point_tunings for fit and preview.
 Preserve one-fold and declaration refusals. Share the mass check beside Folds in learners/crossfit.py.
 For a multi-fold fold-average target use bincount on assignment with data.weights and minlength=n_folds.
 Raise DataError listing every zero-mass validation fold and suggest fewer folds or removing zero-weight units.
@@ -146,15 +131,16 @@ and the adjacent inner-split check. All admitted fits and listing text stay bit-
 Extend test_coincident_missingness_requires_recorded_nonrespondents to compare type, reason and condition across
 list, preview and fit in sample. At two folds both calls already raised CapabilityError for 118 missing treatments.
 Keep that earlier refusal. With treatment complete, hold out the only nonrespondent, then put enough
-in each training set to fit. This catches the old type and converting every split error.
+in each training set to fit. Compare admitted estimates and intervals bit for bit against base with identical split and seed. This catches the old type and converting every split error.
 Explain sample versus split failures in technical-reference/scope-and-refusals.md.
 
 ## Order and shared files
 
-Take X367 then X370 so public diagnostics exercise both. Follow with X373, X375, X376, X371 and X358.
+Take X367 then X370 so public diagnostics exercise both. Follow with X375, X376, X371 and X358.
 Keep one commit and acceptance check per row, one plan review, shared implementation review and one library PR.
 Recheck codex/x334 and codex/x335 for overlap in inference/results.py and longitudinal/estimator.py.
-Limit the first to X371's return in attach_bootstrap. The second needs no edit. Its with_bootstrap_target_check changes only support. Its _preflight and _plan_state
+Limit the first to X371's return in attach_bootstrap. In the second extend marks alongside draws in _with_restricted from each finished derived summary.
+Check a restricted name with a nondefault mark through both interval readers before and after save/load. Its with_bootstrap_target_check changes only support. Its _preflight and _plan_state
 already pass the realized splits to the regimen functions. Run the paired preview and fit checks after integration.
 
 ## Test files found by search
@@ -181,8 +167,6 @@ file names, fit declarations, public callers and the reviewed function lists. Ru
   Also check test_policy_map_label.py, test_plotting_diagnostics.py, test_plotting_result_matrix.py, test_point_contrast_support.py,
   test_projection_deciding_units.py, test_sweep_coverage.py, test_support_reason_text.py, test_support_review_fixes.py and
   test_case_control_known_prevalence_design.py.
-- X373 uses test_dose_response_study.py before test_threads_per_fit.py in one process, test_thread_limit.py,
-  test_torch_core.py, test_torch_joint_learner.py, test_cost_warning.py and test_continuous_survival_blocks.py.
 - X375 uses test_fitted_policy.py, test_mtp_tuned_caps.py, test_mtp_tuned_components.py, test_mtp_joint_tuning.py,
   test_mtp_tuned_compositions.py, test_point_tuned_caps.py, test_point_tuned_components.py, test_scope_tuned_caps.py,
   test_unseen_history_share.py, test_tuning_diagnostics.py and test_keep_learners.py.
