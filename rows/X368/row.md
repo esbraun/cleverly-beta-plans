@@ -3,7 +3,7 @@ priority: S4
 title: [Four refuter calibration studies cannot run on current main](scope.md)
 status: claimed in [batch N](../../handoffs/batches/N.md)
 owner: local builds
-next: confirm the finding on main, then the batch's short plan
+next: the build, from [the plan of batch N](../X363/batch-n-plan.md)
 ---
 
 ## Log

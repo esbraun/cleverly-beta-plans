@@ -3,7 +3,7 @@ priority: S4
 title: [Carry the few-rows label into the copy of an estimate inside a contrast](scope.md)
 status: claimed in [batch N](../../handoffs/batches/N.md)
 owner: local builds
-next: confirm the finding on main, then the batch's short plan
+next: the build, from [the plan of batch N](batch-n-plan.md)
 ---
 
 ## Log

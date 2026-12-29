@@ -1,5 +1,13 @@
 # Batch N on codex/batch-n at 7a2fd5a9
 
+## Decision before the build, 2026-12-29
+
+- **Rows built:** X363, X365 (tests only), X368 and X377 as written below, and X378 narrowed.
+- **X378 covers the longitudinal fits only.** There a clash of final names drops an estimate without a word. The point fits and the stratified working models already refuse the same clash, only later and after some policy calls, so no result is wrong there. The planned second check for them must wait for the realized draws and moves parts of the preflight, which is more risk than the gain. So build the check in `longitudinal/regimen.py` (`_check_tuned_declarations`), its tests on `LTMLE` and SDR, and the page `longitudinal-plans.md`. Leave `estimators/tmle.py`, the fold names of point fits and `_claim_names` as they are.
+- The narrowed check still covers every suffix that a longitudinal declaration can receive, in both orders, in the preview and in the fit, with no policy, tuner or learner called first.
+- **X368:** the fifth writer, for continuous survival, is included. No committed artifact changes.
+- X366, X373 and X379 are rows of their own again, with their evidence in their folders.
+
 ## Decisions and open questions
 
 Build X363, X365 (tests only), X368, X377 and X378. X366, X373 and X379 leave because a successful fit is affected.

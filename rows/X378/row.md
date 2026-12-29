@@ -3,7 +3,7 @@ priority: S3
 title: [Refuse two regimens whose final labels are the same](scope.md)
 status: claimed in [batch N](../../handoffs/batches/N.md)
 owner: local builds
-next: confirm the finding on main, then the batch's short plan
+next: the build, from [the plan of batch N](../X363/batch-n-plan.md)
 ---
 
 ## Log
