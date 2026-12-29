@@ -1,0 +1,7 @@
+     size  min  max
+A                  
+0.0    41  0.0  1.0
+1.0    29  1.0  1.0
+[('ate', 'constant_arm_cell_plugin', 'experimental'), ('att', 'constant_arm_cell_plugin', 'experimental'), ('atc', 'constant_arm_cell_plugin', 'experimental'), ('ey1', 'constant_arm_cell_plugin', 'experimental'), ('ey0', 'few_cluster_plugin', 'experimental'), ('ey_obs', 'few_cluster_plugin', 'experimental'), ('par', 'few_cluster_plugin', 'experimental'), ('paf', 'few_cluster_plugin', 'experimental'), ('rr', 'constant_arm_cell_plugin', 'experimental'), ('or', 'constant_arm_cell_plugin', 'experimental')]
+case cohort 0 0.03785344223169972 0.0987744444239318 [1.7427313316930826e-17, 9.224052304033866e-68]
+case cohort 1 0.1121465577680836 0.11372555557237872 [2.564254563037839e-52, 2.3199694796930615e-207]

@@ -1,0 +1,42 @@
+tmle3_stratified 180000 83 {2400: 67, 1200: 16}
+['v2_ate__both_correct', 'v2_ate__both_wrong', 'v2_ate__outcome_correct', 'v2_ate__treatment_correct', 'v2_ate__correctly_specified', 'v2_ate__noise_control', 'v2_ate__shrunken_se_control', 'v2_ate_crossfit__correctly_specified', 'v2_ate_crossfit__noise_control', 'v2_ate_crossfit__shrunken_se_control', 'v2_ate__marginal_fluctuation', 'v2_ate__stratified']
+['property', 'cell', 'role', 'replicate', 'n', 'requested_replicates', 'failed_replicates', 'truth', 'estimate', 'std_error', 'covered', 'rejected']
+                                          min   max  nunique
+cell                                                        
+crossfit_strata__pointwise_joint_control    0  2399     2400
+crossfit_strata__simultaneous_band          0  2399     2400
+adaptive_iptw 246200 122 {1200: 88, 4400: 31, 1400: 3}
+                   min   max  nunique
+cell                                 
+ate__clustered       0  1199     1200
+ate__composite_l1    0  1199     1200
+small_sample_wald 150986 78 {2000: 66, 1998: 7, 1000: 5}
+                                        min   max  nunique
+cell                                                      
+boundary_mean                             0  1999     2000
+boundary_mean__capped_t_binary_control    0  1999     2000
+asymmetric_wald 259970 65 {4000: 59, 3995: 6}
+                   min   max  nunique
+cell                                 
+boundary_1000_ate    0  3999     4000
+boundary_2000_ate    0  3999     4000
+outcome_floor_targeting 687200 210 {3000: 105, 4000: 26, 1000: 24, 2000: 18, 3600: 8, 6000: 8, 100: 6, 6400: 6, 9000: 6, 12800: 3}
+                  min   max  nunique
+cell                                
+cost__ate__auto     0  3999     4000
+cost__ate__fixed    0  3999     4000
+targeting_curves 282800 48 {6000: 47, 800: 1}
+                              min   max  nunique
+cell                                            
+B_autoc__correctly_specified    0  5999     6000
+B_qini__correctly_specified     0  5999     6000
+deep_ltmle_stack 237600 54 {3600: 54}
+                            min   max  nunique
+cell                                          
+ate_t3__main_terms_library    0  3599     3600
+ate_t3__network_initial       0  3599     3600
+sdr_repeated 2205000 111 {38000: 56, 1000: 55}
+                                       min    max  nunique
+cell                                                      
+all_reported__pointwise_joint_control    0  37999    38000
+all_reported__simultaneous_band          0  37999    38000

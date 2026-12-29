@@ -1,0 +1,13 @@
+full 18 62 115800 227 1
+top [(0.0009504, 'adaptive_iptw_pairing', 'st_known', '1/2'), (4.7910000000000004e-08, 'few_cluster_point_estimands', 'point_estimands_unequal_share_j10', '1.0/all'), (9.459e-09, 'few_cluster_point_estimands', 'point_estimands_unequal_share_j10', '0.0/all'), (7.0668e-15, 'few_cluster_adaptive_learners', 'equal10_j20_stacked', '0.0/all')]
+other 119 264 7920 557 0
+top [(2.2119999999999998e-05, 'few_cluster_floor_tmle', 'floor_unequal_informative_j10', '1.0/all'), (1.794e-07, 'few_cluster_floor_tmle', 'floor_unequal_informative_j10', '0.0/all'), (1.255e-07, 'few_cluster_floor_stacked', 'floor_stacked_d5_estimated_unequal_informative_j10', '1.0/all'), (4.6470000000000005e-08, 'few_cluster_floor_stacked', 'floor_stacked_d5_estimated_unequal_informative_j10', '0.0/all')]
+primary 66 593 142 5
+absent []
+cost 49 [['longitudinal_repeated_crossfit', 'primary', ['law_c'], ['always', 3, None, 'gaussian'], 1600, 3, 1047, 0.0, 0], ['longitudinal_repeated_crossfit', 'primary', ['law_c'], ['never', 3, None, 'gaussian'], 1600, 3, 1364, 0.0, 0], ['learner_assessment_longitudinal', 'primary', ['LC'], ['always', 3, None, 'gaussian'], 1000, 3, 149, 0.0, 0]] 0
+binary [['isotonic_binding', 'primary', ['LG2'], ['always', 2, None, 'binomial'], 1600, 3, 389, 0.7165827897850238, 2], ['boundary_node_ltmle', 'primary', ['interior_n200'], ['always', 4, None, 'binomial'], 1000, 3, 5, 0.28234765051091704, 2], ['boundary_node_ltmle', 'primary', ['interior_n200'], ['always', 2, None, 'binomial'], 1000, 3, 91, 0.04746717850004558, 1]]
+properties 63 2528 659 10
+absent ['deep_ltmle_stack', 'few_cluster_longitudinal_designs', 'few_cluster_longitudinal_msm']
+cost 269 [['ltmle_repeated', 'properties', ['small_sample_calibration', 'continuous_gaussian'], ['always', 3, None, 'gaussian'], 2000, 1, 219, 2.238345693183281e-25, 0], ['sdr_repeated', 'properties', ['small_sample_calibration', 'continuous'], ['always', 3, None, 'gaussian'], 2000, 1, 213, 8.96875060696154e-28, 0], ['sdr_repeated', 'properties', ['small_sample_calibration', 'continuous'], ['always', 2, None, 'gaussian'], 2000, 1, 464, 6.853160772845162e-47, 0]] 0
+binary [['few_cluster_arm_means_ltmle', 'properties', ['unequal40', 'property'], ['treat then continue if l2 positive', 2, None, 'binomial'], 108000, 1, 49, 0.12977382860954864, 0], ['boundary_node_ltmle', 'properties', ['interior_n100'], ['always', 2, None, 'binomial'], 4000, 1, 45, 1.0, 1], ['boundary_node_ltmle', 'properties', ['interior_n100'], ['never', 3, None, 'binomial'], 4000, 1, 22, 1.0, 1]]
+Counter({'binomial': 2803, 'gaussian': 318})
