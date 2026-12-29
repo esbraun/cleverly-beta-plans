@@ -23,18 +23,20 @@ This is the case of X54 S-l3 ([its rule](../../../X54/raise-rule-l3.md)), with m
 
 **Follow-up.** The study stays in `reruns-pending.md` for these coefficients, with the changes of X356 and X359 to the `DRTMLE` projection. Their declared rerun may lower an entry again.
 
-## Departures from the rule as first written
+## What was done instead: a screen
 
-Made on 2026-12-28 and 29. The code is cleverly-tmle `tests/diagnostics/x313_later_code/run.py`.
+Written on 2026-12-28 and 29, and corrected after the [check of the independent review](../../rerun-independent-review-check.md). The code is cleverly-tmle `tests/diagnostics/x313_later_code/run.py`.
 
-- **No raise was needed**, so the study does not stay in `reruns-pending.md`. It gets a row in `recorded-before.md`, as `few-cluster-longitudinal-designs` did for X355. X356, X359 and X337 therefore add their own change to that row.
-- **`DRTMLE` fits** start at 400 draws (200 after X337, below) and not 1,000, because one costs 2 CPU seconds a draw. Fewer draws make `U` larger, so the test is stricter. A cell that does not pass at 400 is read on more draws until `B - U` or the width test decides. It need not reach 8,000.
-- **X333** also postdates the run and moves the estimates of a few log-ratio projection draws at 9 and 10 clusters. The refits ran with it.
-- **The width test** scales the committed bound by the change of the mean standard error against the record, and by the change of the spread of the shown estimates. Where the paired change of the mean standard error has a lower upper end, that one is used. The pairs are the 100 audit draws, or refits of the same draws by the code before X337.
+**The reading is a screen, and not a pass of the study's gates.** It supports a row in `recorded-before.md`, whose bar is no strong reason to believe that a passing result is false ("The probe" in method benchmarking). It claims no error rate: some of its rules were set after readings were seen, a cell may pass on either of two bounds, and a cell may be read again on more draws. Only the cells with 8,000 draws were read by the study's own rule.
+
+**Result.** 487 fits, 1,719 cells, all stand. 92 cells were read on all 8,000 draws, with a control width of at most 1.193. No entry was raised, so the study leaves `reruns-pending.md`, as `few-cluster-longitudinal-designs` did for X355. X356 and X359 therefore add their own change to its row in `recorded-before.md`.
+
+How it departs from the rule above:
+
+- **Coverage below 8,000 draws.** `B - U` is gone, because it ignores a shown interval that stops covering. A cell stands when the committed lower bound, less the net share of paired draws that lose their hit, is at least 0.90, or when the lower bound of the new draws alone is. A withheld interval is a miss on both sides.
+- **Width below 8,000 draws.** The committed upper bound is scaled by the change of the mean standard error and of the spread of the estimates. The new draws' own upper bound is the other way to pass.
+- **At 8,000 draws** the study's own coverage, bias and width rules decide, on the new draws alone.
+- **Fits.** X333 and X337 also postdate the run. X337 moves many `DRTMLE` fits, so all 97 `DRTMLE` fits at or above an entry were fitted again on its code (merged as cleverly-tmle `15be3f69926`), at 200 draws first, because one fit costs up to 2 CPU seconds. The `TMLE` fits were read before X337, which moves them by about 0.0001 standard errors on average.
+- **Draws.** 7 `DRTMLE` fits were read at 600 draws on both codes, because rare very large standard errors dominate their mean. The three that stayed open ran all 8,000 draws and pass.
 - **The first control clause** counts only on a law that licenses it for the estimate, as in the study.
-- **Learned rules** are read at 400 draws. The added covariance is cut at zero, so an interval cannot shorten. A cell passes when no draw is withheld and no paired draw loses a hit.
-- **The bias clause** is read again only at 8,000 draws.
-- **A second way to pass below 8,000 draws**: the lower coverage bound of the refitted draws themselves is at least 0.90, with each withheld interval as a miss. This is the study's own test on fewer draws, so it is stricter. It was added after 1,800 draws of one `DRTMLE` cell showed a coverage of 0.929 and `U` = 0.0305 against a room of 0.0273.
-- **X337** merged on 2026-12-29 (cleverly-tmle `15be3f69926`), before this registration. It moves estimates and standard errors of many `DRTMLE` fits. So all 97 `DRTMLE` fits with a cell at or above an entry, of every option, were fitted again on its code, at 200 draws first. The `TMLE` fits were read before X337, which moves them by about 0.0001 standard errors.
-- **The width of `DRTMLE`.** A few draws carry very large standard errors, so 200 draws cannot settle the width of a cell near 1.20. Seven such fits were read at 600 draws on both codes and compared draw by draw. The three that stayed undecided ran all 8,000 draws, as step 2 says.
-- **What 200 draws do not show.** `B - U` counts withheld intervals, not a `DRTMLE` interval that X337 moves off the truth. No single cell can rule that out on 200 draws. Over all 651 cells, 98 of 91,100 paired draws lose a hit and 143 gain one, and no cell loses more than two net.
+- **Pooled counts** (113 of 84,100 `DRTMLE` pairs lose a hit, 132 gain one) are descriptive. They decide no cell.
