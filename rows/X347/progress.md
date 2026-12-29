@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: built, waits for independent review ([report](build-report.md)).
-- Branches: `codex/x347` in cleverly-tmle, with main `7a2fd5a9` merged in.
+- State: independent review done, hold lifted.
+- Branches: `codex/x347` in cleverly-tmle; the review's fixes sit on `claude/project-thread-5k0pz8` until the next push of `codex/x347`.
 - Open PRs: cleverly-tmle 1365, full CI.
 - Running jobs: none.
-- Open decisions: whether the iterated mean must also give exactly 1 while followers of weight 0 are in the sample (test T15; see section 4 on comparing the two models at a limit).
-- Next step: the independent review, then the merge.
+- Open decisions: none.
+- Next step: take main once PR 1363 is in, push, merge on green CI.
 
 ## Log
 
@@ -21,3 +21,4 @@ One dated entry per step, newest last.
 - 2026-12-27: plan rev 5. Two choices go past the check. The support check is repaired once for both survival models, so its extra finding E2 needs no row. And a node after a full one is refused as well when only rows of weight 0 are left, because today's rule refuses the same sample without those rows. Extra finding E1 is row X350, and E3 a sentence in the docs.
 - 2026-12-28: plan rev 6 takes over the eight changes of the repeat's check. Plan phase done.
 - 2026-12-29: built from plan rev 6. The full test suite did not run locally, so CI is its first run.
+- 2026-12-29: independent review and its fixes.
