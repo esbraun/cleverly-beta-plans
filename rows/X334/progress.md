@@ -7,7 +7,7 @@
 - Open PRs: cleverly-tmle 1361. It conflicts with main, and its CI is red at `d68f6ab2`: the hold, the docs check (pages to update or waive in the body), and the missing return type of the study driver. The last is fixed at `f850083a` on the second branch.
 - Running jobs: none. The scan of the registered contrasts is complete.
 - Open decisions: whether to accept the limit 1.3 of the flag although its test on fresh draws failed ([plan](plan.md#how-the-limit-of-the-flag-was-set-and-tested), section 9). It is with Eric. He chose form A on 2026-12-29 ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)).
-- Next step: the second and last round of the independent review, on the changes of plan rev 17, and Eric's answer. Then build, declare the three studies, review, run ([order](plan.md#8-order-of-work)).
+- Next step: Eric's answer. The plan (rev 18) is ready otherwise. Then build, declare the three studies, review, run ([order](plan.md#8-order-of-work)).
 
 ## Plan review passes
 
