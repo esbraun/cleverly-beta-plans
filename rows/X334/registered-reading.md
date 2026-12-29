@@ -90,7 +90,7 @@ At F = 1.4 the flagged fits of the last four cover .84 to .93 with nothing added
 | D. Several nodes: add nothing, and every policy contrast that shares rows reads `experimental` | no claim | takes `supported` from the policy contrasts of every study with several nodes, most of which are calibrated |
 | E. A sharper bound for several nodes | unknown | a new search, its challenge and a build, after nine review passes on the present form |
 
-**Recommended: A.** It keeps what the searches support at one node, makes no claim where the check fires, and its ingredients are built. A sharper bound can follow as its own row. Its limits:
+**Eric chose A on 2026-12-29, as recommended.** It keeps what the searches support at one node, makes no claim where the check fires, and its ingredients are built. A sharper bound can follow as its own row. Its limits:
 
 - F was looked at on the draws above. It must be fixed on the several-node laws of plan section 2a.3 before the build, and tested on fresh draws. Between 1 and F nothing is added, which those searches did not read.
 - A registered cell that reads the SE of every fit still turns red, since flagged fits are wide: 1.12 to 1.34 against 1.07 at F = 1.4. The claim is then about fits that read `supported`. `hazard-time-varying-multinode` and `mtp-policy-variance` must be declared again with that reading, before their run and with fresh seeds. The present results may not be read again in a way that passes.

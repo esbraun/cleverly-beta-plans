@@ -4,10 +4,10 @@
 
 - State: merge stopped by a blocker in the rule ([registered-reading.md](registered-reading.md)). Hold set.
 - Branches: `codex/x334` in cleverly-tmle, at `d68f6ab2`. `claude/project-thread-8cr0rq` holds the study run and its registration on top.
-- Open PRs: cleverly-tmle 1361.
+- Open PRs: cleverly-tmle 1361. It conflicts with main, and its CI is red at `d68f6ab2`: the hold, the docs check (pages to update or waive in the body), and the missing return type of the study driver. The last is fixed at `f850083a` on the second branch.
 - Running jobs: none. The scan of the registered contrasts is complete.
-- Open decisions: which form the repair takes ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)).
-- Next step: revise the plan's added variance, then challenge, build, rerun the study.
+- Open decisions: none. Eric chose form A on 2026-12-29 ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)).
+- Next step: revise the plan to form A, then challenge, build, declare the two red studies again, rerun.
 
 ## Plan review passes
 
