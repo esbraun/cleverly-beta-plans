@@ -1,0 +1,8 @@
+CapabilityError regimen 'x' holds NaturalCourse(), the observed course, beside known regimes. A regime fit has no natural-cour
+[[2, 2], [2, 2]] influence_curve
+ValueError This solver needs samples of at least 2 classes in the data, but the data contains only one class: 1
+[1.2175, 1.347] 1.28225 False
+[1.2, 1.4] 1.2999999999999998 False
+[1.2, 1.400000002] 1.300000001 False
+[1.2, 1.400000006] 1.300000003 True
+[1, 1.61] 1.3050000000000002 True
