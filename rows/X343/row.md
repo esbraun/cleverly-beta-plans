@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: ready to run: study `working-model-few-events` and the rerun of two `projection-thin-cells` cells, cleverly-tmle `363cc3d8`
+status: finished, cleverly-tmle PR 1363 waits for its checks
 owner: X343 implementation thread
-next: four shards by [the brief](study/brief.md); then the merge, the [page](study/page-draft.md), the registration and the PR
+next: merge PR 1363 when every check is green, then close the row
 ---
 
 ## Log
@@ -30,3 +30,4 @@ next: four shards by [the brief](study/brief.md); then the merge, the [page](stu
 - 2026-12-28: [independent review of the finished change](independent-review.md) of `440a2eeb`, [checked](independent-review-check.md): 0 blockers, 1 major, 7 minors. The review found the major: a silent cell beside cells with little noise cancels its own evidence, so its interval shows, as on main. The repair at `6ad822cd` closes it and moves 21 of 63,281 intervals in the cells of the studies. A repeat on the netting alone is due.
 - 2026-12-28: [independent repeat on the netting](independent-repeat.md) of `6ad822cd`, [checked](independent-repeat-check.md): 0 blockers, 1 major, 2 minors. The repeat found the major: more noise in one other cell still hides a silent cell, as on main. A patch closes it and withholds 66 more of 63,281 intervals. No further repeat is due if the patch is taken unchanged.
 - 2026-12-28: `net_parts.patch` is taken unchanged at `57b29341`, with the texts of both checks, and the hold ends ([repeat check](independent-repeat-check.md), section 4). The [design review](design-review-2.md) was repeated until it had no finding, at `363cc3d8`. The study is declared there.
+- 2026-12-29: both runs are joined and registered: the new study passes all gates, and the rerun is red in the six coefficients declared in advance. cleverly-tmle PR 1363 is open.
