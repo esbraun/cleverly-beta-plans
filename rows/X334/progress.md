@@ -2,9 +2,9 @@
 
 ## Current state
 
-- State: the code is built and needs a repair run. Plan rev 12 settles the questions of the build. No hold is set.
-- Branches: `codex/x334` in cleverly-tmle, at `e33d5e535` (main `7c945f6e0` merged in).
-- Open PRs: none.
+- State: the build and its repairs are done, for plan rev 13. One question is open. No hold is set.
+- Branches: `codex/x334` in cleverly-tmle, at `5e7583586` (main `0bee25ffd` merged in).
+- Open PRs: cleverly-tmle 1361.
 - Running jobs: none.
-- Open decisions: the record weights of a point policy with restricted fold rows ([report](build-report-final.md), "Open questions and limits").
-- Next step: open the draft PR with [pr-body.md](pr-body.md) and the label `full-ci`, then the review of the finished change.
+- Open decisions: hidden variance with the signed weights of a direct Riesz fit, rows RZ01 and RZ02 ([report](build-report-ci-2.md)).
+- Next step: CI on the new head, then the review of the finished change.
