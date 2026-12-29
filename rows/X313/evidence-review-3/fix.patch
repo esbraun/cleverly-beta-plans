@@ -1,0 +1,74 @@
+diff --git a/tests/diagnostics/x313_later_code/run.py b/tests/diagnostics/x313_later_code/run.py
+index 587f0ebf..dd766ee8 100644
+--- a/tests/diagnostics/x313_later_code/run.py
++++ b/tests/diagnostics/x313_later_code/run.py
+@@ -143,11 +143,12 @@ def _before(path: Path, key: str) -> pd.DataFrame:
+     return rows.set_index("replicate")
+ 
+ 
+-def _paired(rows: pd.DataFrame, audit: pd.DataFrame) -> tuple[dict[str, int], float]:
++def _paired(rows: pd.DataFrame, audit: pd.DataFrame) -> tuple[dict[str, int], float, float]:
+     """The refitted positive rows of a cell against the same draws on the earlier code, and the
+     upper 99% end of the ratio of their mean standard errors."""
+     now = rows.set_index("replicate").loc[audit.index]
+-    both = (now["withheld"] == 0) & (audit["trigger"].fillna("") == "")
++    shown_was = audit["trigger"].fillna("") == ""
++    both = (now["withheld"] == 0) & shown_was
+     was_hit, hit = _covers(audit), _covers(now)
+     moved = ~np.isclose(now["estimate"], audit["estimate"], rtol=1e-6, atol=1e-6)
+     new, old = now["std_error"][both], audit["std_error"][both]
+@@ -158,8 +159,18 @@ def _paired(rows: pd.DataFrame, audit: pd.DataFrame) -> tuple[dict[str, int], fl
+         "estimates_moved": int(moved.sum()),
+         "hits_lost": int((both & was_hit & ~hit).sum()),
+         "hits_gained": int((both & ~was_hit & hit).sum()),
++        # The coverage the change takes away, a withheld interval on either side as a miss.
++        "net_loss": int((shown_was & was_hit).sum() - ((now["withheld"] == 0) & hit).sum()),
+     }
+-    return counts, float(upper)
++    # The ratio divides by the spread of the estimates, which the change moves too.
++    return counts, float(upper), float(now["estimate"][both].std() / audit["estimate"][both].std())
++
++
++def _judged_fit(cell: str) -> str:
++    """The refit's name for a cell ``fit-option-estimand__law__jN__arm``."""
++    head, law, count, _ = cell.rsplit("__", 3)
++    fit, option, _ = head.split("-", 2)
++    return f"{fit}__{law}__{option}__{count.removeprefix('j')}"
+ 
+ 
+ def _read_fit(
+@@ -170,6 +181,9 @@ def _read_fit(
+     rows = pd.read_parquet(path)
+     rows = rows[rows["cell"].str.endswith((POSITIVE, CONTROL))].assign(requested_replicates=draws)
+     summary = properties.summarize_properties(rows).set_index("cell")
++    expected = {cell for cell in judged if _judged_fit(cell) == path.name.rsplit(".", 2)[0]}
++    if not expected <= set(summary.index):
++        raise SystemExit(f"{path.name}: {sorted(expected - set(summary.index))[:3]} are missing")
+     out: list[dict[str, object]] = []
+     for cell in summary.index[summary.index.isin(judged)]:
+         key = cell.removesuffix(POSITIVE)
+@@ -184,18 +198,17 @@ def _read_fit(
+         ceiling = was_control["paired_positive_se_ratio_ci_upper"]
+         # The record divides by the spread of the shown estimates, which withholding changes.
+         spread = mine["estimate"].std() / mine.loc[shown.index, "estimate"].std()
+-        paired, paired_change = _paired(mine, _before(path, key))
++        paired, paired_change, moved_spread = _paired(mine, _before(path, key))
+         change_upper = min(change + Z99 * error, paired_change)
+-        width = min(
+-            now_control["paired_positive_se_ratio_ci_upper"],
+-            ceiling * change_upper * spread,
+-        )
++        own_width = now_control["paired_positive_se_ratio_ci_upper"]
++        width = min(own_width, ceiling * change_upper * spread / moved_spread)
+         if draws == DRAWS:
+-            covers = bool(now["passed"])
++            covers, width = bool(now["passed"]), own_width
+         elif "-learned_rule-" in key:
+             covers = bool(was["passed"]) and withheld == paired["hits_lost"] == 0
+         else:
+-            lower = max(was["all_draw_ci_lower"] - upper, now["all_draw_ci_lower"])
++            projected = was["all_draw_ci_lower"] - paired["net_loss"] / paired["paired"]
++            lower = max(projected, now["all_draw_ci_lower"])
+             covers = lower >= floor.G1_FLOOR
+         narrow = width <= floor.CLAUSE_TWO_CEILING or ceiling > floor.CLAUSE_TWO_CEILING
+         before, after = (c["paired_se_ratio_ci_upper"] for c in (was_control, now_control))

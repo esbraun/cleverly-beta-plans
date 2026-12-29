@@ -2,9 +2,9 @@
 order: 298
 priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
-status: S3, merged in cleverly-tmle #1317; open only for the rerun of few_cluster_point_estimands
+status: S3, merged in cleverly-tmle #1317; the registration of the few_cluster_point_estimands rerun is reviewed and checked, two majors to fix before its merge
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: The rerun of few_cluster_point_estimands finished on 2026-12-28. Read the coefficient entries again on today's code (rerun-fcpe/coefficients/raise-rule.md), register the record in its own PR, then close the row.
+next: Fix the findings that [the check](rerun-independent-review-check.md) lists for the merge, read the last DRTMLE fit on 8,000 draws, merge the registration, then close the row.
 ---
 
 ## Log
@@ -37,3 +37,4 @@ next: The rerun of few_cluster_point_estimands finished on 2026-12-28. Read the 
 - 2026-12-25: Repeat of the independent review, on the fixes of the first one, and its check landed ([check](independent-review-2-check.md)). No blocker and no major. Nothing must change before the merge, and no study runs again.
 - 2026-12-24: X313 #1317 21a9e1e6db04 precedes X316 (codex/x316-risks @ 42b6aabcc3b) on shared files. X316 takes the merge before its PR. No action for X313.
 - 2026-12-25: Merged as cleverly-tmle #1317 (`9d282be41fe`). The rows that wait on it may go. The rerun of `few_cluster_point_estimands` keeps this row open.
+- 2026-12-29: Independent review of the rerun's registration and its [check](rerun-independent-review-check.md) landed. The review found 4 blockers, 4 majors and 4 minors; the check confirms no blocker, 2 majors and 10 minors or nits. Majors, both found by the review of the finished change: the coverage test of the later-code reading ignored shown intervals that stop covering, and the text claimed gates that were not established. The corrected test passes the same cells. No hold and no repeat, unless the last fit fails.
