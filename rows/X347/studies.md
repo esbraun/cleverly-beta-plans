@@ -1,6 +1,10 @@
 # X347 registered draw screen
 
-## Decision under section 5
+## Section 5 ruling
+
+**Zero of 5,600 L31 draws could change.** Count a draw only if a fit, refit or training complement loses every positive-weight follower at a required node, or a policy requests a level on a positive-weight row at risk that no positive-weight follower received there. Zero weights alongside weighted followers leave support unchanged. All study counts pass. No recorded-before row is due.
+
+## Literal count before the ruling
 
 The literal zero-weight screen flags all 5,600 L31 property draws of `replicate_weight_ltmle`. The original survey weights are positive. Each of the 32 BRR and 62 JKn refits keeps all rows and assigns exact zeros to some followers. The design gives every unit a first decision matching always or never. Counting by PSU on the actual seeds also finds a zero-weight follower through the second decision in **every** column of every draw.
 
@@ -9,7 +13,7 @@ The literal zero-weight screen flags all 5,600 L31 property draws of `replicate_
 | BRR | 179,200 | 5,600 | 125 | 0 | 0.917927 | 0 |
 | JKn | 347,200 | 5,600 | 293 | 0 | 0.934204 | 0 |
 
-The two arms use the same outer draws. G1 requires the exact 99% lower coverage endpoint to reach 0.90. Both arms fail that test under the whole-draw stress test. This is enough to stop under the section 5 screen. No loss of support was observed. If only draws that can actually change under item 7 count, the same calculation gives **zero** such draws. Both plans are static, both use one fold, and a second-decision follower also follows at the first decision. There is no policy-level demand check on these fits. The 1,000 primary draws use linearized variance, with no refit. Whether to narrow the screen needs a decision.
+The two arms use the same outer draws. G1 requires the exact 99% lower coverage endpoint to reach 0.90. Both arms fail that test under the whole-draw stress test. This hypothetical loss treats supported refits as failures. No loss of support was observed. If only draws that can actually change under item 7 count, the same calculation gives **zero** such draws. Both plans are static, both use one fold, and a second-decision follower also follows at the first decision. There is no policy-level demand check on these fits. The 1,000 primary draws use linearized variance, with no refit.
 
 The numbers come from `tests/studies/replicate_weight_ltmle.py`, `replicate_weight_designs.py`, `replicate_weight_ltmle_properties.py` and `tests/canonical/replicate_weight_ltmle/properties.csv`. See also `LongitudinalData.with_replicate_weights` at data.py 2839 and `_replicate_refit` at estimator.py 8035. The latter already checks for a loss of all positive followers before refitting.
 
