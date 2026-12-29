@@ -1,6 +1,6 @@
 # X382: a node that only rows of weight 0 keep from being constant
 
-Opened on 2026-12-29 from the [review of X347](../X347/independent-review.md), question 1. The defect is on cleverly-tmle main `7a2fd5a9` and older. X347 neither causes nor repairs it.
+Opened on 2026-12-29 from the [review of X347](../../archive/closed/2026-12-29-X347.md), question 1. The defect is on cleverly-tmle main `7a2fd5a9` and older. X347 neither causes nor repairs it.
 
 **What is wrong.** `constant_target` (`longitudinal/sequential.py:5419`) decides that a node regression is a constant 0 or 1 from every fitted row, also those with observation weight 0. When all followers of positive weight have the same outcome at a node and one of weight 0 has the other, the node does not count as constant. Rows of weight 0 carry no information, so the fit with them and the fit without them must agree.
 
