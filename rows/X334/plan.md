@@ -1,6 +1,6 @@
 # X334 plan: the interval of a contrast between two means that share rows
 
-Rev 14, 2026-12-29
+Rev 15, 2026-12-29
 
 Code is cited at cleverly-tmle `0c2e4d0b`. Scripts and their data are in [evidence/](evidence/). "Correlation", or r, is the correlation of the two estimated means, as `implied_correlation` reads it. Two means **share rows** when some row has a positive weight in both at any node. Rows are compared by their index in the whole data, so a stratum and the whole sample share rows. Two static arms never do. Two policies nearly always do.
 
@@ -381,6 +381,8 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 - Coverage: the 99% Clopper-Pearson interval lies within [.92, .98]. The count passes from .931 to .97375.
 - Tails: each side's 99% lower end is at most .040. A side passes up to .04825.
 - `hidden_side`, `empty_side`, `graded_pair`, `two_parts`, `tied_parts`, `low_correlation` and `two_stochastic`: the coverage floor alone, a 99% lower end of at least .92. The bound makes these intervals too wide by design, so a ceiling or a tail gate says nothing there. Control on the same draws: the rule with nothing added fails the floor. At `low_correlation` MOVER fails it too. At `two_stochastic` the added variance with plain squares and one sum fails it as well.
+- The two length gates of the added part read the mean over fits of the ratio of the two lengths, not the ratio of the two means (rev 15). The predictions below are of that statistic.
+- A lost fit counts as a miss of coverage and of each tail, and never as a miss of a control. A kept fit of a control cell that does not take the new rule stops the reading (rev 15).
 - `hidden_side`: the mean length is at most 1.5 times that of the rule with nothing added. The prediction is 1.42 with a standard error of .016. A reach that is 1.25 times too large gives 1.57 and fails.
 - `two_ways`, beside the coverage and tail gates: the mean length is at most 1.03 times that of the rule with nothing added. The prediction is 1.019. A reach 1.5 times too large gives 1.057 and fails.
 - The skew part, paired on the draws of `thin_tilt`: the upper misses of Wald exceed those of the new rule by more than .015, and the upper misses of the rule with the sign of a reversed exceed them by more than .010, each by the 99% lower end. Without these two the study would pass with plain Wald.
