@@ -1,0 +1,4 @@
+0 None () None True False influence_curve
+0 {1: (0.25, 0.9)} () bound_excludes_data True False influence_curve
+2 None () None True False influence_curve
+[40 40  0 40  0  0]

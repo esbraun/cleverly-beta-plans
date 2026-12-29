@@ -1,0 +1,4 @@
+0 0.00759 0.01489 experimental experimental experimental experimental False True
+1 0.00759 0.0149 experimental experimental experimental experimental False True
+2 0.00759 0.0149 experimental experimental experimental experimental False True
+3 0.00759 0.0149 experimental experimental experimental experimental False True

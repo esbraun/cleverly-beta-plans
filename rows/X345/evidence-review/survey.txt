@@ -1,0 +1,2 @@
+1 0.0565 influence_curve few_cluster_plugin influence_curve
+69 66 66 0
