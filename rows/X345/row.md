@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of an estimate that reads a treatment arm whose cost never varies](scope.md)
-status: the [independent challenge](independent-plan-review.md) of plan rev 6 is in and waits for its check
+status: waiting for independent review of plan rev 7, second round
 owner: plan thread (claude/project-thread-fbx5yy)
-next: one independent challenge of [plan rev 6](plan.md), at the commit in the log, before any library code
-hold: no library code until the independent challenge of plan rev 6 is settled
+next: the second and last round reads the amendment ([answers](independent-plan-review-check.md)). Then the build
+hold: no library code until the second round of the challenge is settled
 ---
 
 ## Log
@@ -20,3 +20,4 @@ hold: no library code until the independent challenge of plan rev 6 is settled
 - 2026-12-29: claimed for plan rev 6. Eric chose today to start this plan and X334's now.
 - 2026-12-29: plan rev 6. A constant level of a yes/no outcome costs the interval only when it may hide more than a tenth of the variance. A cost always loses it. The gated study keeps its verdicts, and one of its readers changes. The [count of studies](studies.md) is finished: no gated verdict moves, and about 20 few-cluster floors may rise. It waits for its independent challenge.
 - 2026-12-29: the [independent challenge](independent-plan-review.md) of plan rev 6 says amend: 3 blockers, 9 majors and 3 minors, not checked yet. The blockers concern the mixed-level rule of section 2.2a. It finds that the rule for a whole arm can go ahead on its own.
+- 2026-12-29: the challenge's scripts were run again and all 15 findings hold ([answers](independent-plan-review-check.md)). Plan rev 7 keeps the rule for whole arms and whole regimens. The part for regimens that mix treatment levels, with the 3 blockers and 6 of the 9 majors, is [X385](../X385/scope.md). One major changes section 2.4. One is Fix-22 and one X382.
