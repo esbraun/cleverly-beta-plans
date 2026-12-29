@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 5 is final and X332 is on cleverly-tmle main (`58e878ae`), with the formula of section 2. The code can start.
-- Branches: plans only. None in cleverly-tmle.
-- Open PRs: none.
+- State: code, tests, docs and the study's declaration are built ([build-report.md](build-report.md)). No study, pilot or refit has run.
+- Branches: cleverly-tmle `codex/x335` at `fe37d872`, and `f2fcbc43`, which merges main (`635c98ff`) into it.
+- Open PRs: none. It opens after PR 1359 (X337) merges.
 - Running jobs: none.
-- Open decisions: none. The label (plan section 2b) is the coordinator's choice, and the owner can change it until the code merges.
-- Next step: the implementation, in a fresh session.
+- Open decisions: where the provenance records `fold_covariance` (section 3.5). The result's config already tells the two settings apart.
+- Next step: CI on the PR, one repair, then the independent review. After it: the sizing pilot, the study, the forecast for the three older studies and the notebook `two-decision-rules.ipynb`.
 
 ## Log
 
@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-28: independent challenge and its check. New draws of the rare arm and no effect are described in the check; scripts in `evidence-review/`.
 - 2026-12-28: independent challenge, its check, and plan rev 4.
 - 2026-12-28: the challenge's repeat, 4 minors, plan rev 5 final.
+- 2026-12-28: built, pushed, and merged with main. The conflicts were text only: both sides' entries stay, and the support cases of G47 and T57 are gone.
