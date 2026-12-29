@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: stopped at the registered studies; cleverly-tmle PR 1361 (branch `codex/x334`) at `d68f6ab2`, plan rev 15
+status: plan rev 16 in progress; cleverly-tmle PR 1361 (branch `codex/x334`) stopped at `d68f6ab2`
 hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md))
-owner: local builds
+owner: plan thread (claude/project-thread-8cag7j)
 next: a plan revision to form A of the [reading](registered-reading.md#what-the-simplest-safe-forms-would-cost), which Eric chose
 ---
 
@@ -31,3 +31,4 @@ next: a plan revision to form A of the [reading](registered-reading.md#what-the-
 - 2026-12-29: the study `correlated-contrast-interval` ran at `d68f6ab2`: all 15 cells and the 4 primary gates pass. The scan of the registered studies found a blocker in the rule: at `hazard-time-varying-multinode` (`supported`) the new SE is 1.24 to 1.44 times the SD, limit 1.07, with coverage .99 ([reading](registered-reading.md)). Merge stopped, hold set.
 - 2026-12-29: the scan of all 85 registered studies is complete. Two turn red, both with several nodes: `hazard-time-varying-multinode` and `mtp-policy-variance`. At one node none turns on its SE. The [reading](registered-reading.md#what-the-simplest-safe-forms-would-cost) costs five simple forms.
 - 2026-12-29: Eric chose form A: with several nodes, only flagged fits get the added variance, and they read `experimental`. The plan revision fixes the limit F and tests it on fresh draws.
+- 2026-12-29: claimed for plan rev 16. Eric chose today to start this plan and X345's now.
