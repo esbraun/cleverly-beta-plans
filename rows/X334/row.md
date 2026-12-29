@@ -4,7 +4,7 @@ title: [Repair the interval of a contrast between two strongly correlated means]
 status: stopped at the registered studies; cleverly-tmle PR 1361 (branch `codex/x334`) at `d68f6ab2`, plan rev 15
 hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md))
 owner: local builds
-next: a plan revision that keeps the coverage and limits the length ([what it must show](registered-reading.md#what-a-repair-must-show)); the scan of the other registered studies goes on
+next: a plan revision, which starts from the [reading](registered-reading.md): the scan is complete, and form A is recommended there
 ---
 
 ## Log
@@ -29,3 +29,4 @@ next: a plan revision that keeps the coverage and limits the length ([what it mu
 - 2026-12-29: independent review of the finished change at `b57e86a0e`: 0 blockers, 1 major, 2 minors in the code ([review](implementation-review.md)). Major: a point contrast of two categorical modified policies orders its rows by the treatment taken and gets an interval 7 to 18 times too long. The [study design review](design-review.md) gave 3 blockers and 3 should-fix, all in the gate code and the runner. Plan rev 15 makes two gate statistics exact. The rule stands.
 - 2026-12-29: the [repair run](build-report-review.md) closes every finding of both reviews at `e1b1e7ee`, main merged at `d68f6ab2`. Checked: the script of the major exits 0, 120 estimates outside it are equal in every bit, and 3,690 draws of the control cells all take the new rule. Hold cleared.
 - 2026-12-29: the study `correlated-contrast-interval` ran at `d68f6ab2`: all 15 cells and the 4 primary gates pass. The scan of the registered studies found a blocker in the rule: at `hazard-time-varying-multinode` (`supported`) the new SE is 1.24 to 1.44 times the SD, limit 1.07, with coverage .99 ([reading](registered-reading.md)). Merge stopped, hold set.
+- 2026-12-29: the scan of all 85 registered studies is complete. Two turn red, both with several nodes: `hazard-time-varying-multinode` and `mtp-policy-variance`. At one node none turns on its SE. The [reading](registered-reading.md#what-the-simplest-safe-forms-would-cost) costs five simple forms.

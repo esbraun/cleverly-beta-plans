@@ -5,8 +5,8 @@
 - State: merge stopped by a blocker in the rule ([registered-reading.md](registered-reading.md)). Hold set.
 - Branches: `codex/x334` in cleverly-tmle, at `d68f6ab2`. `claude/project-thread-8cr0rq` holds the study run and its registration on top.
 - Open PRs: cleverly-tmle 1361.
-- Running jobs: the scan of the registered contrasts ([contrast_refits.py](evidence/contrast_refits.py)), 40 of 85 studies done.
-- Open decisions: none.
+- Running jobs: none. The scan of the registered contrasts is complete.
+- Open decisions: which form the repair takes ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)).
 - Next step: revise the plan's added variance, then challenge, build, rerun the study.
 
 ## Plan review passes
