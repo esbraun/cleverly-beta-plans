@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: Check the learned regimen's variance for the covariance between folds
-status: implementation started on branch `codex/x335` from cleverly-tmle `e9daf368`; plan rev 5 is final
+status: built on `codex/x335` (cleverly-tmle `fe37d872`, from `e9daf368`); main is merged in `f2fcbc43`; waits for CI and the independent review
 owner: local builds
-next: code, tests and the study declaration by plan sections 3 to 5 and 7, then the review of the finished change; no study or pilot runs yet
+next: open the PR after PR 1359 merges, repair what CI finds, then the review of the finished change; the open question of the [build report](build-report.md) (provenance) is part of it
+hold: the finished change waits for its independent review; no merge, pilot, study or refit runs before it
 ---
 
 ## Log
@@ -20,3 +21,4 @@ next: code, tests and the study declaration by plan sections 3 to 5 and 7, then 
 - 2026-12-28: the repeat of the challenge is [checked](independent-plan-review-repeat-check.md): 4 minors, taken in plan rev 5, which is final. The study needs about 104 CPU-hours for the sizing pilot and 235 for its cells.
 - 2026-12-28: [X332](../../archive/closed/2026-12-28-X332.md) is on cleverly-tmle main (`58e878ae`). Its `fold_covariance.py` is unchanged from the commit that the plan read: C is the sum of T * T', and the variance adds max(0, C). So the plan stands and nothing blocks the code. Take the other `X332:` line numbers again from main.
 - 2026-12-28: claimed for the build, from cleverly-tmle `e9daf368`. X334, X331 and X340 are not on main yet and edit some of the same files; the build keeps its edits there small.
+- 2026-12-28: built to plan rev 5 ([report](build-report.md)). All 21 planted faults were found, and the 11 fits compared outside the change are bit-identical. One question is open: the result's provenance has no place for the plan's declaration (section 3.5). The control that learns rules on the validation rows now shows its optimism on the fit without the correction only; the review reads that test.
