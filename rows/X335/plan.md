@@ -236,6 +236,11 @@ Truth: the value of the fit's own fold rules, by the quadratures of `_learned_re
   | more than 2% of a gated cell's fits without an interval, or more than 2% of its intervals on the fallback | the row waits for a diagnosis |
   | N1, N2 | the study cannot see the term: void, redesign |
 
+- **Dated note, 2026-12-29: the declaration (cleverly-tmle `5638348d`) replaces the sizes and chances above.** No gate or band moved.
+  - Sizes from the pilot: P2 32,000, U6 20,000, U9 26,000, O2 12,000, O3 11,000, N1 8,000. The others stay.
+  - New cell U10: the law and adaptive learners of `learned-regimen-ltmle-three-node-adaptive`, 4,000 draws, gated as U1.
+  - Two reds are declared. R1 loses 11% of its intervals to the omission reach, past the 2% limit. U10's SE ratio reads about 1.10. Either ends as a published limit with an owner when that leg alone is red, for that reason. So the study publishes under `reporting`.
+  - Chances: P1 calibrated .96, P2 .90; a true ratio of 1.10 reads conservative with chance .011 in P1 and about .00001 in P2. The chance of any action that is not declared is at most .055, over the primary, the 16 gated cells and the controls.
 - **Budget:** about 2.6 s a fit at two nodes and 10 folds, 6.5 s at three, .8 s at 5 folds, harness included. About 207 CPU-hours for the gated cells, 28 for the rest, and 104 for the sizing pilot. Python only, on cloud runners (`guide/studies.md`, placement).
 - **Comparator:** none computes this variance. That blocks nothing.
 
