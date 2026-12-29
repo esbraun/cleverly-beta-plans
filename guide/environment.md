@@ -133,6 +133,10 @@ list` shows:
 - HEAD, detached or not, is on GitHub.
 
 Then check in the clone that `git stash list` is empty and that every local branch is on GitHub.
+Check too that no other clone borrows its objects: a clone made with `--shared` or `--reference` names
+the lender in `.git/objects/info/alternates`, and breaks when the lender goes. Read that file in every
+other clone on the machine. To make a borrower stand alone, run `git repack -a -d` in it, delete the
+file, then run `git fsck --connectivity-only`.
 Remove the linked worktrees first, then the clone. A throwaway clone goes when the run is
 registered, or when the check has reported.
 
