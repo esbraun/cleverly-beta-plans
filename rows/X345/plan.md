@@ -34,9 +34,9 @@ No paper was read. The plan makes no claim that needs one: section 2 is arithmet
 **Out of scope**
 
 - An arm with one or two different values. Its interval is shown; X337 labels it experimental when the predictions sit near an end of the range.
-- Pooled working models where a group smaller than a regimen's followers at one level, or than an arm by modifier cell, sets a coefficient: [X343](../X343/scope.md) for longitudinal models. F41 records the limit for point models.
+- Pooled working models where a group smaller than a regimen's followers at one level, or than an arm by modifier cell, sets a coefficient: [X343](../../archive/closed/2026-12-29-X343.md) for longitudinal models. F41 records the limit for point models.
 - Structural nested means: [X327](https://github.com/esbraun/cleverly-beta-plans/blob/1d7f3c3b926cde32cde52e436c9c4214b039aa89/rows/X327/plan.md).
-- The parametric g-formula when only one regimen's followers are constant. Its outcome model pools every history, so the followers do not decide its standard error. [X343](../X343/plan.md) ran this case: the interval of an additive cost model covers .93 among the constant fits, and no rule is needed.
+- The parametric g-formula when only one regimen's followers are constant. Its outcome model pools every history, so the followers do not decide its standard error. [X343](../../archive/closed/2026-12-29-X343.md) ran this case: the interval of an additive cost model covers .93 among the constant fits, and no rule is needed.
 - A continuous dose has no levels, so a longitudinal fit of one is checked over the pooled followers only.
 
 - `LTMLE(survival_model="hazard")`, with or without `msm=`. It fits no last-node regression by level, builds its own cells, and keeps them, its status and its label.

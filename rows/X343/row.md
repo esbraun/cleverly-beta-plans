@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Withhold working-model coefficients that a group of equal outcomes sets under a linear link](scope.md)
-status: finished, cleverly-tmle PR 1363 waits for its checks
+status: merged in cleverly-tmle PR 1363 (`9cb06a45`)
 owner: X343 implementation thread
-next: merge PR 1363 when every check is green, then close the row
+next: none
 ---
 
 ## Log
@@ -31,3 +31,4 @@ next: merge PR 1363 when every check is green, then close the row
 - 2026-12-28: [independent repeat on the netting](independent-repeat.md) of `6ad822cd`, [checked](independent-repeat-check.md): 0 blockers, 1 major, 2 minors. The repeat found the major: more noise in one other cell still hides a silent cell, as on main. A patch closes it and withholds 66 more of 63,281 intervals. No further repeat is due if the patch is taken unchanged.
 - 2026-12-28: `net_parts.patch` is taken unchanged at `57b29341`, with the texts of both checks, and the hold ends ([repeat check](independent-repeat-check.md), section 4). The [design review](design-review-2.md) was repeated until it had no finding, at `363cc3d8`. The study is declared there.
 - 2026-12-29: both runs are joined and registered: the new study passes all gates, and the rerun is red in the six coefficients declared in advance. cleverly-tmle PR 1363 is open.
+- 2026-12-29: PR 1363 merged as `9cb06a45` after four full rounds of checks, all green on the head. A coefficient or contrast of a working model loses its interval when rows of one outcome value carry more than a tenth of its variance. Follow-ups: X349, X380 and X381.
