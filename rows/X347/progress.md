@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 6 is final. No study run is needed. The count of section 5 is the first build step.
-- Branches: none in cleverly-tmle. The prototype is [prototype.patch](probes/prototype.patch) on `e59fdeb8`, a sketch and not a start for the code.
-- Open PRs: none.
+- State: built, waits for independent review ([report](build-report.md)).
+- Branches: `codex/x347` in cleverly-tmle, with main `7a2fd5a9` merged in.
+- Open PRs: cleverly-tmle 1365, full CI.
 - Running jobs: none.
-- Open decisions: none.
-- Next step: implementation in a fresh session, from plan section 8, once X337 is on main. The refusal of a policy level without a weighted row gets a short repeat review beside the code, and the merge waits for it. Read [fix.patch](evidence-review/fix.patch) and [guard.py](evidence-review/guard.py) as sketches.
+- Open decisions: whether the iterated mean must also give exactly 1 while followers of weight 0 are in the sample (test T15; see section 4 on comparing the two models at a limit).
+- Next step: the independent review, then the merge.
 
 ## Log
 
@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-27: third plan review in, no blocker. Rev 4 answers it.
 - 2026-12-27: plan rev 5. Two choices go past the check. The support check is repaired once for both survival models, so its extra finding E2 needs no row. And a node after a full one is refused as well when only rows of weight 0 are left, because today's rule refuses the same sample without those rows. Extra finding E1 is row X350, and E3 a sentence in the docs.
 - 2026-12-28: plan rev 6 takes over the eight changes of the repeat's check. Plan phase done.
+- 2026-12-29: built from plan rev 6. The full test suite did not run locally, so CI is its first run.

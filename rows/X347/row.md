@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [Withhold the hazard-survival interval of a regimen whose followers have no event](scope.md)
-status: build started on branch `codex/x347` from cleverly-tmle `15be3f69`; plan rev 6 is final
+status: built; the finished change waits for independent review, cleverly-tmle PR 1365 (branch `codex/x347`)
 owner: local builds
-next: the count of studies (plan section 5), then code and tests with the two T15 cases of [the check of the second repeat](independent-plan-review-repeat-2-check.md), then the review of the finished change
+next: the independent review of the finished change, with the open question at the top of the [build report](build-report.md) and the ruling in plan section 5, then the merge
+hold: no merge until the independent review of the finished change is in
 ---
 
 ## Log
@@ -21,3 +22,4 @@ next: the count of studies (plan section 5), then code and tests with the two T1
 - 2026-12-28: [second repeat](independent-plan-review-repeat-2.md), on the refusal that rev 6 adds, and its [check](independent-plan-review-repeat-2-check.md): 0 blockers, 0 majors for this row, 2 minors. T15 gains two cases. The gap it found on unseen treatment histories exists without weights too and is the new row X355. The merge waits for no further plan review.
 - 2026-12-29: claimed for the build. X337 is on cleverly-tmle main (`15be3f69`).
 - 2026-12-29: the [count of studies](studies.md) is done. No registered hazard or band draw is affected. Taken literally, the screen for followers of weight 0 flags all 5,600 draws of `replicate_weight_ltmle`, whose survey refits set some weights to 0. Each refit keeps 125 or more weighted followers in both regimens, so the new check cannot refuse one. The plan's section 5 now says that such a draw counts only when the check could decide differently. The build must show on the first five draws that nothing moves, and the review of the finished change reads this ruling.
+- 2026-12-29: built ([report](build-report.md)), cleverly-tmle PR 1365. 40 planted faults each made a test fail, fits outside the change are bit-identical, and [no registered draw](studies.md) could change. One question on test T15 goes to the review. Hold set until that review.
