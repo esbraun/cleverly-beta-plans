@@ -1,6 +1,6 @@
 # X334: what the new interval does to the registered studies
 
-Read at `d68f6ab2`, 2026-12-29. 40 of the 85 studies with a contrast that could change are scanned. The scan goes on, so the table of studies is not final.
+Read at `d68f6ab2`, 2026-12-29. All 85 studies with a contrast that could change are scanned, 20 draws for each listed group.
 
 ## Result
 
@@ -41,19 +41,64 @@ This is not a proposal to drop a piece. The cuts over full weights and the sum a
 - The length cells of the new study have one node (`hidden_side`, `two_ways`). `policy_pair` has two nodes and a rare outcome.
 - The audit of plan section 5 found the cells that can turn, and left the reading to the refits.
 
-## Other studies scanned
+## The other registered studies
 
-[registered-margins.csv](evidence/registered-margins.csv) gives, for each contrast on the new rule, the mean factor that turns its verdict and the factor on 20 replicates ([contrast_margins.py](evidence/contrast_margins.py)). 154 groups in 12 studies take the new rule. Outside the study above:
+428 groups in 32 studies take the new rule. [registered-margins.csv](evidence/registered-margins.csv) gives, for each, the mean factor (new SE over the curve's SE) that turns its verdict and the factor on 20 draws ([contrast_margins.py](evidence/contrast_margins.py)). `covered` is held fixed there, so the file reads the gates on the SE only.
 
-- Open, too close to call on 20 replicates: `long-horizon-categorical-ltmle` `mix vs mixlast` at k = 5, in sample and cross-fitted (1.15, turns at 1.17), `hazard-mtp` `gaussian_classifier` at t = 1 (1.07, turns at 1.16), `hazard-time-varying` `up vs natural` at t = 1 (1.05, turns at 1.17).
-- The full refits of `canonical-ltmle`, `canonical-ltmle-crossfit` and `deterministic-regimes` moved no verdict.
-- The other groups have a factor far below the one that turns them.
+| study | contrast | factor | turns at | reading |
+| --- | --- | ---: | ---: | --- |
+| `hazard-time-varying-multinode` | three calibration cells and two primary rows at t = 3 | 1.30 to 1.49 | 1.05 to 1.19 | red, 200 draws for the calibration cells |
+| `mtp-policy-variance` | `pricing_ltmle_tau5`, policy-weighted variance | 1.57 | 1.15 | red on 20 draws. On 100 draws the SE over the SD is about 1.4 |
+| `mtp-policy-variance` | `pricing_sdr_tau5` | 1.31 | 1.15 | likely red. On 100 draws the SE over the SD is about 1.46 |
+| `mtp-policy-variance` | `boundaries_ltmle_p4` | 1.18 | 1.20 | open |
+| `mtp-pricing` | `price_down vs natural_prices`, five nodes, both estimators | 1.37 | 1.22 | likely over its limit. The committed row is red for other reasons |
+| `long-horizon-categorical-ltmle`, `long-horizon-sdr` | `mix vs mixlast` at k = 5, in sample and cross-fitted | 1.15 | 1.10 to 1.17 | open |
+| `long-horizon-sdr` | `respond vs low` at k = 5 | 1.09 | 1.13 | open |
+| `vector-mtp` | `longitudinal_vector_classifier` | 1.02 | 1.075 | open |
+| `hazard-mtp` | `gaussian_classifier` at t = 1 | 1.09 | 1.16 | stands, 200 draws (error .007) |
+
+Every red or open case but the last has several treatment nodes. At one node no verdict on the SE turns, and most groups have a factor of 1.00. The full refits of `canonical-ltmle`, `canonical-ltmle-crossfit` and `deterministic-regimes` moved no verdict. The coverage gates of the other groups are not refitted yet.
 
 A full refit of every listed group would take about 157 core-hours for the first 12 studies. Only a draw that misses under the normal interval can change a coverage verdict, because the new interval contains it. So after a repair: refit those draws for the coverage gates, and use the factor of a prefix of the draws for the gates on the SE.
 
+## What the simplest safe forms would cost
+
+No new search was run. The figures come from the 4,000 committed draws of each cell of `correlated-contrast-interval`, the scan, and the refitted draws above ([simple_forms.py](evidence/simple_forms.py), [simple_forms_probe.py](evidence/simple_forms_probe.py)). A fit is **flagged** when its factor is over a limit F.
+
+**The factor finds the fits that fail.** With nothing added, the fits that are not flagged cover well in every cell that has some, and the misses sit in the flagged ones. Coverage of the interval with nothing added:
+
+| cell | all fits | not flagged, F = 1.2 | not flagged, F = 1.4 | flagged, F = 1.4 |
+| --- | ---: | ---: | ---: | ---: |
+| `empty_side` | .485 | .999 | .999 | 52% of fits |
+| `hidden_side` | .837 | .998 | .998 | 17% |
+| `two_parts` | .849 | .990 | .990 | 54% |
+| `tied_parts` | .755 | .993 | .994 | 72% |
+| `two_stochastic` (two nodes) | .688 | 1.000 (.2% of fits) | 1.000 (.9%) | 99% |
+| `policy_pair` (two nodes) | .952 | .954 | .953 | .4% |
+| `multinode_rule`, 200 draws | .940 | .957 | .979 | 53% |
+| `multinode_policy`, 200 draws | .965 | .988 | .979 | 29% |
+| `crossfit_policy`, 200 draws | .955 | .958 | .971 | 30% |
+| `pricing_ltmle_tau5`, 100 draws | .900 | .964 | .978 | 55% |
+
+At F = 1.4 the flagged fits of the last four cover .84 to .93 with nothing added, so the flag is not noise there either.
+
+| form | coverage | cost |
+| --- | --- | --- |
+| A. One node: the rule as built. Several nodes: add nothing unless the fit is flagged. A flagged fit keeps the added variance and reads `experimental` | every fit that reads `supported` keeps the coverage in the table | at F = 1.4 the scan flags 19% of the fits of `hazard-time-varying-multinode`, 7% of `mtp-pricing`, 5% of `mtp-policy-variance` and about 1% or less elsewhere. At its worst cell half of the fits. Flagged intervals stay too long |
+| B. As A, but a flagged fit adds nothing | flagged fits show an interval that can cover almost never (`empty_side` type laws at a node) | the registered verdicts on the SE stand as they are |
+| C. As A, but a flagged fit shows no interval | as A | no interval in up to half of the fits of an ordinary law with three visits |
+| D. Several nodes: add nothing, and every policy contrast that shares rows reads `experimental` | no claim | takes `supported` from the policy contrasts of every study with several nodes, most of which are calibrated |
+| E. A sharper bound for several nodes | unknown | a new search, its challenge and a build, after nine review passes on the present form |
+
+**Recommended: A.** It keeps what the searches support at one node, makes no claim where the check fires, and its ingredients are built. A sharper bound can follow as its own row. Its limits:
+
+- F was looked at on the draws above. It must be fixed on the several-node laws of plan section 2a.3 before the build, and tested on fresh draws. Between 1 and F nothing is added, which those searches did not read.
+- A registered cell that reads the SE of every fit still turns red, since flagged fits are wide: 1.12 to 1.34 against 1.07 at F = 1.4. The claim is then about fits that read `supported`. `hazard-time-varying-multinode` and `mtp-policy-variance` must be declared again with that reading, before their run and with fresh seeds. The present results may not be read again in a way that passes.
+- The label then depends on the outcomes. Coverage among the fits that read `supported` is the claim to test.
+
 ## What a repair must show
 
-1. The three cells above back in the band of .93 to 1.07, and the primary rows under 1.20.
+1. The three cells above back in the band of .93 to 1.07, and the primary rows under 1.20. For form A this holds among the fits that read `supported`.
 2. Every law of the searches in section 2a.3 and all 15 cells of `correlated-contrast-interval` as good as now. The seven floor cells are the ones at risk.
-3. A length limit at laws without a hidden part, with several nodes and with a high and a low risk. It belongs in the plan's search and as a cell of the study.
+3. A length limit, or for form A a limit on the share of flagged fits, at laws without a hidden part, with several nodes and with a high and a low risk. It belongs in the plan's search and as a cell of the study.
 4. `correlated-contrast-interval` runs again, since its result would describe a rule that no longer ships. Its run at `d68f6ab2` passed all 15 cells and the four primary gates. It is registered on the branch of this thread, not in PR 1361.
