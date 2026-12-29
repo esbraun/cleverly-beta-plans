@@ -14,3 +14,4 @@ next: when X359's plan is final, cut this plan down to the basis of the reduced 
 - 2026-12-28: plan review of rev 1: 2 blockers, 4 majors. All fixed in rev 2. X359 gained a coverage finding on a shown interval.
 - 2026-12-28: repeat review: no blocker, 2 majors, 5 minors. All taken as written in rev 3.
 - 2026-12-28: on hold. X359 plan rev 1 takes projections out of the alternation, which removes cause D2 and most of the record mapping of section 3.4. Cause D1 (the basis given to the reduced regressions) stays here. A challenge report on rev 3, if one arrives, is kept for the shorter plan.
+- 2026-12-29: from X313: `few_cluster_point_estimands` leaves `reruns-pending.md` with cleverly-tmle PR 1366 and gets a row in `recorded-before.md`. A change here that moves its `DRTMLE` projections adds its own change to that row, with a paired probe.
