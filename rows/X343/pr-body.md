@@ -20,7 +20,7 @@ Row: X343
 - Good intervals are lost too, most in hazard fits over several visits: 40.8% for one coefficient with 60 rare rows, under 0.1% with 140. The docs state these numbers.
 - Both runs predate #1359. The first 100 draws of each cell of the new study were fitted again after it: only samples without variation in the deciding rows lose an interval, so the result stands (`recorded-before.md`).
 
-Shared files edited: `tests/tiers.py`, `tests/memory_budget.py` (one check reads 1.9 GB), one label in `tests/diagnostics/x337_outcome_floor/studies.csv`, and the study registry, descriptions, audits, red-cell owners and support dispositions under `tests/studies/evidence/`.
+Shared files edited: `tests/tiers.py`, two expectations in `tests/unit/test_score_silent_cells.py`, `tests/memory_budget.py` (three checks of the two studies need 1.6 to 1.9 GB), one label in `tests/diagnostics/x337_outcome_floor/studies.csv`, and the study registry, descriptions, audits, red-cell owners and support dispositions under `tests/studies/evidence/`.
 
 ## Docs
 

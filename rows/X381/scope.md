@@ -1,6 +1,6 @@
 # X381 scope
 
-**Problem.** `assess_score` gives a wrong calibration, with an interval and no warning, when the score is in extreme units. The calibration should not depend on the unit: the intercept keeps its value and the slope scales. It holds from 1e-8 to 1e6 and fails beyond.
+**Problem.** `assess_score` gives a wrong calibration, with an interval and no warning, when the score is in extreme units. The calibration should not depend on the unit: the intercept keeps its value and the slope scales. For a 0/1 score it holds from 2e-10 to 3e9, up to a small drift, and fails at 1e-10 and below and at 1e10.
 
 Found by [X343](../X343/scope.md) while its tests met `tests/unit/test_score_silent_cells.py`. The numbers are the same on cleverly-tmle main `15be3f69`. The data are `frame(pattern(1_200, 0.0, 1.0))` of that module, with `S` multiplied by the unit. The slope and its standard error are read back in the unit 1.
 
@@ -20,4 +20,4 @@ Found by [X343](../X343/scope.md) while its tests met `tests/unit/test_score_sil
 
 **After it.** `test_the_unit_of_a_score_moves_no_label_of_its_calibration` accepts two statuses in the extreme units because of this bug. Make it strict again.
 
-**Severity.** Not set. The interval is wrong, but only for units that few scores have.
+**Severity.** S1. At every unit tried (1, 1e8, 1e10, 5e-11) the assessment and each of its estimates read `supported`, and no warning appears. At 1e-10 the interval of the slope excludes the right value by hundreds of standard errors. The [severity rule](../../external-review/external-follow-up-audit.md#9-severity-and-confidence) has no discount for rare inputs, but the order of work can have one: a score needs values near 1e-10 or 1e10, such as a raw time stamp in nanoseconds or an unscaled density. Until the fix, a user can rescale the score.
