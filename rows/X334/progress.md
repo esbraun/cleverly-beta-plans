@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: the finished change is reviewed. One repair run is needed ([implementation-review.md](implementation-review.md)). The rule stands.
-- Branches: `codex/x334` in cleverly-tmle, at `b57e86a0e` (main `15be3f699` merged in).
+- State: reviewed, repaired and checked a second time ([implementation-review.md](implementation-review.md)). The hold is cleared.
+- Branches: `codex/x334` in cleverly-tmle, at `d68f6ab2`.
 - Open PRs: cleverly-tmle 1361.
-- Running jobs: none.
+- Running jobs: the scan of the registered contrasts ([contrast_refits.py](evidence/contrast_refits.py)), and the study once its runner starts.
 - Open decisions: none.
-- Next step: the repair run, a second look at it, then the refits and the study.
+- Next step: read the study, run the full refits that the scan names, judge the moved verdicts, merge.
 
 ## Plan review passes
 
