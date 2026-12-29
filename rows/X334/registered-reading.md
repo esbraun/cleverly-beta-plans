@@ -57,6 +57,8 @@ This is not a proposal to drop a piece. The cuts over full weights and the sum a
 | `vector-mtp` | `longitudinal_vector_classifier` | 1.02 | 1.075 | open |
 | `hazard-mtp` | `gaussian_classifier` at t = 1 | 1.09 | 1.16 | stands, 200 draws (error .007) |
 
+**Correction, 2026-12-29 (plan rev 16).** The factors of `mtp-policy-variance` divide by the SE of the curve. Its `option` rows report the policy-weighted SE, which is larger already, so the factors hold both. Against the reported SE without the added part, on 250 pilot fits each, the factor of `pricing_ltmle_tau5` is 1.30 and that of `pricing_sdr_tau5` 1.29. Both are still red under rev 15 (limit 1.15). `boundaries_ltmle_p4` is hardly moved by the added part, which is 0 in 85% of its draws.
+
 Every red or open case but the last has several treatment nodes. At one node no verdict on the SE turns, and most groups have a factor of 1.00. The full refits of `canonical-ltmle`, `canonical-ltmle-crossfit` and `deterministic-regimes` moved no verdict. The coverage gates of the other groups are not refitted yet.
 
 A full refit of every listed group would take about 157 core-hours for the first 12 studies. Only a draw that misses under the normal interval can change a coverage verdict, because the new interval contains it. So after a repair: refit those draws for the coverage gates, and use the factor of a prefix of the draws for the gates on the SE.
@@ -89,6 +91,8 @@ At F = 1.4 the flagged fits of the last four cover .84 to .93 with nothing added
 | C. As A, but a flagged fit shows no interval | as A | no interval in up to half of the fits of an ordinary law with three visits |
 | D. Several nodes: add nothing, and every policy contrast that shares rows reads `experimental` | no claim | takes `supported` from the policy contrasts of every study with several nodes, most of which are calibrated |
 | E. A sharper bound for several nodes | unknown | a new search, its challenge and a build, after nine review passes on the present form |
+
+The table of flagged fits above, at 1.2 and 1.4, is no test: F was then set and tested on other laws, and the test failed on two of four clauses ([plan](plan.md#how-the-limit-of-the-flag-was-set-and-tested)).
 
 **Eric chose A on 2026-12-29, as recommended.** It keeps what the searches support at one node, makes no claim where the check fires, and its ingredients are built. A sharper bound can follow as its own row. Its limits:
 

@@ -1,6 +1,6 @@
 # X334 plan: the interval of a contrast between two means that share rows
 
-Rev 15, 2026-12-29
+Rev 16, 2026-12-29. New in rev 16: with several treatment nodes only a flagged fit gets the added variance, and it reads `experimental` ([the flag](#the-flag-with-several-treatment-nodes), [how its limit was set and tested](#how-the-limit-of-the-flag-was-set-and-tested)). Its limit failed its test on fresh draws, on two of four clauses. Accepting that is Eric's choice, and the build waits for it.
 
 Code is cited at cleverly-tmle `0c2e4d0b`. Scripts and their data are in [evidence/](evidence/). "Correlation", or r, is the correlation of the two estimated means, as `implied_correlation` reads it. Two means **share rows** when some row has a positive weight in both at any node. Rows are compared by their index in the whole data, so a stratum and the whole sample share rows. Two static arms never do. Two policies nearly always do.
 
@@ -24,9 +24,9 @@ No source is claimed for MOVER at a high correlation. Section 2 derives what is 
 
 The p-value inverts the same interval, as it does now for both rules. Point estimates and influence curves do not change. A standard error changes only where the variance below is added.
 
-**An added variance.** The rows where two policies differ decide their contrast. When the rows that weigh most at one treatment level all show the same outcome, or there are none, the curve leaves out their variance. The library meets the same fault at a longitudinal node without events, and adds a bound on the missing variance there. The new rule adds such a part too (section 2). No interval is withheld for it.
+**An added variance.** The rows where two policies differ decide their contrast. When the rows that weigh most at one treatment level all show the same outcome, or there are none, the curve leaves out their variance. The library meets the same fault at a longitudinal node without events, and adds a bound on the missing variance there. The new rule adds such a part too (section 2). No interval is withheld for it. With one treatment node it is added to every fit. With several nodes it is added only where it is large, over 1.3 times the SE, and the contrast then reads `experimental`. Elsewhere nothing is added ([the flag](#the-flag-with-several-treatment-nodes)).
 
-**One label.** A contrast of two policies that agree on every row of the sample reads `experimental`, with the reason that no row tells them apart (section 3, item 2). No registered support row changes: the label is set per fit.
+**Two labels.** A contrast of two policies that agree on every row of the sample reads `experimental`, with the reason that no row tells them apart (section 3, item 2). A flagged contrast reads `experimental`, with the reason of section 3, item 7. No registered support row changes: both labels are set per fit.
 
 **Reaches** every builder that records `components`: point TMLE contrasts (`ate`, strata, policies, tilts), longitudinal contrasts, two-phase fits, and `result.contrast()`.
 
@@ -111,7 +111,28 @@ What follows:
 4. A group of small mass adds almost nothing, so no threshold is needed.
 5. The part carries no skewness. It is computed at the fit's alpha and stays when the interval is read at another level, as the boundary-node supplement does. A test and an interval therefore read one variance. Read at 99%, the interval of a 95% fit then reaches at least .915 of its own limit. For a fit at 90% or 80% that share is .885 or .873.
 
-Six limits are stated in the docs. The count m ignores unequal observation weights. The third set is as good as the outcome model: a part that neither the weights nor the predictions set apart stays hidden, and so does a part without any row of the level when its weight does not show that. A static contrast of those rows has the same weakness. Without discrete levels a group is a sign of the difference of the two weights, only the cuts over followers are read, and an empty group cannot be seen. When two policies differ on fewer than about 25 rows, the number of those rows is itself uncertain, and the interval can be too short although the label is `supported`. Where many rows have a treatment chance under the bound of the mechanism, the interval cannot be trusted. The outcome mean of such a part rests on fewer rows than its bounded weights say, and the added part repairs only some of that. With over 25% of the rows under the default bound, 104 of 269 random laws cover under .93 and the lowest covers .70. With a bound of .025 or .05 the lowest covers .11. Today's interval is worse there (.02 and .00). Of 3,000 package fits of such laws all but 4 read `experimental` ([check](independent-plan-review-repeat-check.md)).
+### The flag with several treatment nodes
+
+The form of rev 15 adds T to every fit. With several nodes that is too much at ordinary laws. The largest full weights of a sample often belong to 3 to 11 followers. With a high or a low risk these followers all show the same outcome by chance, and there are many nodes, levels, signs and cuts to find such a set in. At `hazard-time-varying-multinode`, whose rows are `supported`, the SE becomes 1.3 to 1.45 times too large ([reading](registered-reading.md)). Eric chose the repair on 2026-12-29 from five forms: widen only the fits where the check fires, and mark them `experimental`.
+
+**The rule.** Let V be the variance that the contrast reports without the added part: that of its curve, or the policy-weighted one where the fit reports that. Let T be the sum of the three steps above. The factor of a fit is `sqrt(1 + T / V)`: how much longer the SE would become.
+
+- **One treatment node:** as in rev 15. T is added, whatever its size, and the label does not change.
+- **Several treatment nodes:** a fit is **flagged** when its factor is over F = 1.3. A flagged fit keeps T and reads `experimental`. Any other fit adds nothing and reads what it reads without the check.
+
+The number of nodes is that of the record: the treatment nodes up to the time of the outcome. It is a property of the contrast and not of the sample. So the risk at the first visit of a longer study has one node, and so does a contrast of separable effects, which has one treatment at baseline. Two regimens that differ at one node of three have several.
+
+**What it does to the claims.** An unflagged fit reports the interval of the curve alone. Under the conditions of item 2 above, T / V goes to 0, so the chance of a flag goes to 0 at every fixed law, and the label costs nothing in the limit. In a finite sample there are three facts that the docs state.
+
+1. The flag reads the outcomes, so the unflagged fits are a selected sample. Their estimates are shifted, toward the side where the heavy followers show both outcomes. At the registered laws below the shift is .4 to .55 SD, and the misses of the unflagged fits then lie on one side. Coverage over the unflagged fits is the claim, not equal tails.
+2. Where most fits of a law are flagged, the few others can cover too little although the interval without T is right for all fits together. This holds for every F, also for F = 1, so it is a price of a label that reads the outcomes.
+3. Between 1 and F nothing is added. A hidden part of that size stays hidden.
+
+Swapping event and no event (q to 1 - q) changes neither T nor V. A law with high risks is therefore covered by its mirror with low risks.
+
+### Limits
+
+Six limits of T are stated in the docs. Those of the flag are in section 2a.3. The count m ignores unequal observation weights. The third set is as good as the outcome model: a part that neither the weights nor the predictions set apart stays hidden, and so does a part without any row of the level when its weight does not show that. A static contrast of those rows has the same weakness. Without discrete levels a group is a sign of the difference of the two weights, only the cuts over followers are read, and an empty group cannot be seen. When two policies differ on fewer than about 25 rows, the number of those rows is itself uncertain, and the interval can be too short although the label is `supported`. Where many rows have a treatment chance under the bound of the mechanism, the interval cannot be trusted. The outcome mean of such a part rests on fewer rows than its bounded weights say, and the added part repairs only some of that. With over 25% of the rows under the default bound, 104 of 269 random laws cover under .93 and the lowest covers .70. With a bound of .025 or .05 the lowest covers .11. Today's interval is worse there (.02 and .00). Of 3,000 package fits of such laws all but 4 read `experimental` ([check](independent-plan-review-repeat-check.md)).
 
 **Means of different outcomes or populations.** The sum compares two policies on one outcome and one population. A record therefore names its outcome (time and cause) and its population. When two records differ in either, as for one regimen's risk at two times or an overall mean less a stratum's, nothing is added. Such a contrast reads `experimental`, as it does today. When it takes the new rule, the reason says that the check could not be made.
 
@@ -175,6 +196,8 @@ The test agreed with the interval on every fit.
 | two policies that agree on every row of the sample | the interval stays MOVER's, as today: the curve of the difference is 0 and gives no df or acceleration. The label becomes `experimental` (section 3, item 2). Without it, two policies that differ on 5 expected rows of 4,000 cover .000 in the 1% of samples without such a row, with a p-value of 1 beside `supported` ([coincide.py](evidence-review/coincide.py)), T9 |
 | two stochastic policies that differ at several nodes | covered: a patient can sit in two groups whose weights cancel, T11 and the cell `two_stochastic` |
 | treatment chances under the bound of the mechanism | covered: the node weights are ordered by the bounded chance and by the chance before the bound, T11. With many rows under the bound the interval stays too short (section 2) |
+| several treatment nodes | the flag: T only over 1.3 times the SE, with `experimental`, T14. Longitudinal contrasts, survival contrasts at a time after the second treatment, and the mean over splits read it. Estimates without components do not |
+| an estimate that sits at 0 or 1, and one whose working model is decided by rows of one outcome value (both new on main) | untouched: the library withholds that interval first, so there is no flag |
 | unconverged fits | the same rule reads the same curve; status and warnings do not change |
 
 ### 3. Which input would break the rule?
@@ -278,6 +301,61 @@ The test agreed with the interval on every fit.
 - **Limits that do not widen with the level.** Over 400,000 random inputs with r at most .3, MOVER failed to widen on 4%, but on none of the 195,004 whose two logit SEs are under .5 ([mono.py](evidence/mono.py)). The docs keep the caveat for the rest.
 - **Limits outside (-1, 1).** The new rule can pass a bound, as Wald can. MOVER cannot. It needs a contrast near a bound together with r above .3, and no law here tests that. The limit is not clipped, and the docs say so.
 
+### How the limit of the flag was set and tested
+
+All rules, draws and results are in [flag_search.py](evidence/flag_search.py) and its three logs. "Coverage" is that of the interval with nothing added **among the unflagged fits**. The sums equal those of `hidden_variance.py` to 1e-13. The first rule and the pass rule of the test were committed before their draws. The second rule was written after the first had been read on `fix`, so `fix` cannot confirm it. Only `test` can.
+
+**The laws.** `fix` holds 27,247 laws with two to four nodes: the sets of the table "A patient in two groups" above, and their mirrors. `test` holds 22,118 new laws at new seeds, with kinds that `fix` does not have: a deterministic rule against a stochastic, tilted or static policy, policies that differ at node 1 alone or at node 2 alone, rules that part in 1% to 5% of the rows, two static plans with a common start, and a stochastic against a static plan. A law that looks weak is drawn again with a new stream, and only the new draws count.
+
+**First rule: no limit passes.** It took the largest F of a grid from 1.02 to 2 at which (a) no law with 10% or more unflagged fits covers under .92, (b) at most 1 in 200 of them covers under .93, and (c) at other laws at most 5% of all fits miss without a flag. Clause (a) fails at every F of the grid: 2 to 8 of about 25,000 laws read .898 to .919 up to F = 1.4 ([log](evidence/flag-fix-first.log)).
+
+**Second rule: F = 1.3.** At nearly all of those laws the interval with nothing added covers .95 to .97 over all fits, and 70% to 90% of the fits are flagged. The few that are left were picked by their outcomes. A new run with F = 1 in the grid shows it there too (5 laws under .92, lowest .889). So clause (a) of the first rule tests a property of every such label and cannot choose between values of F. The second rule reads what F does decide. It was committed after the first result and before any draw of `test`:
+
+- (a) no law where at least half of the fits are unflagged covers under .92;
+- (b) at no law more than 7% of all fits miss without a flag. This one counts misses against all fits, so selection cannot hide or cause them;
+- (c) at most 1 in 200 of the laws with 10% or more unflagged fits covers under .93.
+
+It is looser than the first rule on the rare laws, and that is its cost: the lowest coverage of (c) is a limit that the docs state. It is also looser than the words on which Eric chose this form (unflagged fits cover "about .95 or more"), which is why clause (d) was added to the test and why the result is his to accept. On `fix` ([log](evidence/flag-fix.log)):
+
+| F | fits flagged, mean over laws | (a) lowest | (b) largest share of misses | (c) laws under .93, under .92, lowest | passes |
+| ---: | ---: | ---: | ---: | --- | --- |
+| 1.00 | 46% | .934 | .063 | 13, 5, .889 | yes |
+| 1.05 | 26% | .932 | .067 | 15, 4, .902 | yes |
+| 1.10 | 22% | .931 | .067 | 13, 5, .916 | yes |
+| 1.20 | 18% | .930 | .068 | 18, 8, .898 | yes |
+| **1.30** | **15%** | **.922** | **.069** | **13, 2, .911** | **yes** |
+| 1.40 | 14% | .918 | .075 | 9, 6, .916 | no |
+| 1.60 | 11% | .900 | .086 | 22, 5, .900 | no |
+
+At F = 1.3 the unflagged fits cover .945 or more at 99.4% of the 25,640 laws that count, with a median of .955. The rule as built covers .932 or more at all laws, nothing added covers under .93 at 1,078 of them (lowest .341), and MOVER at 5,154 (lowest .278).
+
+**The test on fresh draws failed.** Its pass rule was committed before the draws: (a) to (c) as above and (d) at most 1 in 100 of the laws that count covers under .94. At F = 1.3 ([log](evidence/flag-test.log)):
+
+| clause | result | |
+| --- | --- | --- |
+| (a) | 1 of 18,827 laws covers .909 | **fails** |
+| (b) | 4 laws of 22,118 are over 7%, three of them clearly: .071, .075, .091 | **fails** |
+| (c) | 17 of 20,773 laws under .93, 8 under .92, lowest .882 | holds |
+| (d) | .3% of the laws under .94; .8% under .945 | holds |
+
+The failure stands. F was not moved, no third rule was tried on these draws, and the row went back to Eric.
+
+What failed: laws with 1,000 rows where most of the variance of the contrast sits on 2 to 15 rows. The rule as built covers .920 to .934 there and MOVER .897 to .914, so no interval of the library is good at them. T itself has 7 laws under .93 on `test`, lowest .891, where section 2a.3 found almost none. After the failure the same draws were also read at other limits. At F = 1.05 the lowest coverage of (a) is .930 and the largest share of misses .070, with 25% of the fits flagged. At F = 1.1 they are .913 and .085. That reading chooses nothing here. A stricter limit would need its own fresh test, and at 1.05 it flags 94% of the fits of `rule vs never` at t = 3 of `hazard-time-varying-multinode`, where the interval without T is right.
+
+**The choice.** The plan takes F = 1.3 with its failure stated, subject to Eric's answer. The reasons are statistical. On fresh laws 1 in 1,200 covers under .93 and 1 in 2,600 under .92. The laws that fail (a) and (b) are weak under every interval of the library, and the docs already warn about contrasts that rest on fewer than about 25 rows. The other weak ones come from the selection, which no F removes. A smaller F repairs them only in part and marks more sound fits `experimental`. The docs state the failed test and the rare low coverage (section 7).
+
+**At the registered laws,** package fits on pilot draws of their own ([flag_probe.py](evidence/flag_probe.py)), F = 1.3:
+
+| study, contrast | fits | flagged | SE over SD, nothing added | coverage, nothing added | coverage, rev 15 rule | SE over SD, rev 15 rule |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `hazard-time-varying-multinode`, in sample, `rule vs never`, t = 3 | 1,130 | 63% | .965 | .947 | .993 | 1.374 |
+| the same, `policy vs never`, t = 3 | 1,130 | 44% | .953 | .950 | .990 | 1.214 |
+| the same, seven other contrasts | 1,130 | 0% | .972 to 1.00 | .94 to .96 | the same | .973 to 1.00 |
+| `mtp-policy-variance`, `pricing_ltmle_tau5`, policy-weighted | 250 | 48% | 1.054 | .980 | .992 | 1.353 |
+| the same, `pricing_sdr_tau5` | 247 | 42% | 1.089 | .979 | 1.000 | 1.365 |
+
+The interval with nothing added is right over all fits at these laws, so most flags there are false. That is what form A costs. The factor of the reading for `pricing_ltmle_tau5` (1.57) divided by the SE of the curve and so held the policy-weighted variance too. Against the reported SE it is 1.30.
+
 ### 4. What ends the row?
 
 A red cell is diagnosed first, on its committed draws: lost fits, bias, SE against SD, and which side misses. With a correct rule the chance of any red gate is under .02. After a confirmed shortfall:
@@ -285,6 +363,8 @@ A red cell is diagnosed first, on its committed draws: lost fits, bias, SE again
 - `rare_tilt`, `rare_tilt_down`, `small_tilt`, `thin_tilt` or `subset_pair`: no merge, and a new plan. The limit .3 is not moved after the run.
 - `policy_pair` or `static_pair` only: contrasts of that route that take the new rule read `experimental` until a new row repairs them.
 - `hidden_side`, `empty_side`, `graded_pair`, `two_parts`, `tied_parts`, `low_correlation`, `two_ways` or `two_stochastic`: the added variance does not do its work, so no merge and a new plan for it.
+- `half_hidden` or `none_hidden`: the flag does not do its work, so no merge and a new plan. F is not moved after the run.
+- `hazard-time-varying-multinode` or `mtp-policy-variance`: a red gate on the SE without T is a fault of the variance and not of the flag. A red coverage among the unflagged fits stops the merge, and the row goes back to Eric. No limit, gate or seed is changed and run again.
 - The implementation finds a committed cell whose verdict turns red under the new rule: diagnose it before the study is declared. At a `supported` row a confirmed red verdict stops the merge.
 
 ## 3. Code
@@ -328,7 +408,17 @@ All in `src/cleverly/inference/influence.py` unless named.
    - **Covariance.** `estimate_covariance` promises a diagonal that agrees with each reported SE. The part is added to the diagonal, after the leverage scaling, so the diagonal is the square of `std_error`. A contrast that reads MOVER adds nothing. The entries off the diagonal stay the curves', and the docstring says that the part is not shared between contrasts. A contrast of two such contrasts carries no added part (section 1).
    - A bootstrap cannot see this variance. A studentized band divides each replicate by the SE of its own curve, without the added part, and its half-width reads the reported SE, which holds the part. A contrast with an added part takes the note that `BOUNDARY_NODE_BOOTSTRAP_NOTE` gives today, reworded for both cases.
    - A difference whose means carry no record reads `experimental` through `experimental_for`, with the reason that the check could not be made. The implementation lists such routes, and none may be a `supported` one.
-7. **Docstrings** of `components`, `interval_scale`, `effective_df`, `with_components`, `mover_ci` and `ci`.
+7. **The flag.** A constant `HIDDEN_FLAG: Final = 1.3` beside `MOVER_MAX_CORRELATION`, with the reason of section 2.
+   - `__post_init__` computes T as now. When the record holds one treatment node (`len(population.nodes) == 1`) or is one of separable effects, `_added` is T, as built. Otherwise `_added` is T when `sqrt(1 + T / variance) > HIDDEN_FLAG` (with a relative tolerance of 1e-9), and 0 when not. `variance` is what `std_error` reads without the part, so it holds the policy-weighted variance where the fit reports that. When it is not positive, a positive T flags the fit.
+   - A private field `_hidden` keeps T, also when nothing is added. The study and the tests read it. No public output shows it.
+   - A flagged estimate takes `experimental_for`, as the two reasons above it do, so both ways of the function that keep the earlier reason stay. The reason, for a user: "Few of the rows that decide this contrast show both outcomes, so its standard error was raised by a bound. With several treatment times that interval has no coverage evidence." The words can change in review. The facts cannot: why it is wide, and that no coverage is claimed.
+   - T minus an existing boundary-node supplement, as built, is what the flag reads, against the reported variance that holds the supplement.
+   - **Mean over splits:** T is `(mean over splits of sqrt(T_m))^2` as in item 6, and the flag is read once, on that T and the reported variance. The splits are not flagged one by one.
+   - **Bound ends** (`interval_reference`, item 4): an end takes the added part and the label of the estimate it starts from. Its flag is not decided again. The limits of one analysis then use one rule.
+   - **Another level.** T is computed at the fit's alpha and the flag with it. Neither moves when the interval is read at another level.
+   - **A band** with a flagged member carries that member's label, by the rule that bands already follow for labelled intervals.
+   - `experimental` on one contrast says nothing about the two means or the other contrasts of the fit.
+8. **Docstrings** of `components`, `interval_scale`, `effective_df`, `with_components`, `mover_ci` and `ci`.
 
 ## 4. Tests
 
@@ -349,12 +439,33 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 | T11 added variance | the sum against a hand formula, on each route of item 6: a constant side, its mirror with only events, an empty side, m of 1 to 6, two directions, three levels, observation weights, missing outcomes, and an alpha of .10. An outcome constant at .3, and one with the values .2 and .3, are tests of the helper alone, because a point fit of a fractional outcome never takes MOVER. Light rows with events beside heavy rows without: by the gap (a stochastic policy) by the weight (two parts of S with unlike chances), and by the prediction alone (two parts with one chance, one with only events, and the mirror). Two means of different times, which add nothing and keep `experimental` with the reason. Two regimens with an empty side at node 1; two that share a stochastic node 2 whose unlikely followers show the events, and the same with equal full weights, where only the last node's prediction sets the followers apart; two stochastic regimens that differ at both nodes; and a survival contrast whose events end follow-up at node 1. The cancelling path: policies (.8, .2) and (.4, .4), chances .5, 100 rows on each path and 50 events on (1, 1) alone. The expected value is worked out from the path weights by hand: the weight of that path is 0 in the curve, its residuals give no credit, and the added variance is 8.179e-5, against 4.082e-5 with plain squares and one sum. A fit with a residual of the node 1 regression. Two parts of S under a bound of .05 with unequal gaps: 600 rows with chance .04, gap 1 and 24 followers without an event, and 500 rows with chance .004, gap .2 and two followers, one with the event, of 6,000 rows. The largest reach must be `(1 - .025^(1/24)) 600 / 6000 = .01424736`. Weights of 1e-9 and 9e-9, which must not tie. Missing outcomes with a chance to be observed that depends on the treatment, at a point fit, a static or rule node, and a stochastic last node whose factor is left out. A mean over splits against the splits' own parts. Separable effects: 400 rows, no covariate, two visits, treatment chance .5, nobody censored. Of 200 treated, 10 have D at each visit and none has Y. Of 200 untreated, 20 have D and 18 Y at visit 1, then 12 and 15. The order counts D first. For the risk of Y by visit 2, (D 0, Y 1) against (D 1, Y 0) has a difference of -.176, a curve variance of 7.7353e-4 and an added variance of 7.795650e-5. Against static 0 the difference is -.165, the curve variance 6.88875e-4 and the added variance the same. By hand: the deciding cut is visit 1 of Y at level 1, with a mass of .9 and 190 trials, so it is `(.9 (1 - .025^(1/190)) / z)^2`. A cross-fitted `tied_parts` fixture that reads the fit's own fold predictions, with the selected cuts, V and the added SE against the reference. More outcomes of the other kind among the heavy rows remove the part. `ci`, `pvalue` and `std_error` agree with it, and r does not move. A fold-average policy: 1,200 rows in folds of 300, 400 and 500, chance 1/2 of each of two levels, half of each fold at each level. The policy keeps the treatment in folds 1 and 3 and sets it to 0 in fold 2, against always 0. Level 1 has 20 events, all in fold 2. The deciding cut is fold 1 at level 1: 150 followers and a mass of `300 (4/3) / 2 = 200` of 1,200, so `(R / z)^2 = (hazard_bound(150) 200 / 1200 / z)^2 = 4.267261e-6`, less the group's `V_g`. The record as built adds 0. A direct Riesz arm difference: on the fits of RZ01 and RZ02 the interval stays MOVER's and the label stays; a built record with r above .3, one follower of negative weight that shows the only event, and the heavy followers without one: the negative weight counts as an event in every cut that holds it. Mutations: drop followers of negative weight; use the maps of all folds; leave out r; apply r at every node; form the groups of two separable plans from the chances of the levels, which adds 0; read the chance to be observed at the treatment taken; drop set 2 where it is left out; keep the first split's record alone; drop the factor f; form f from the outcome weights alone; add the nodes as variances; leave out the order by the bounded chance, or the one by the chance before the bound; use cell averages for the predictions; drop one sign, read all rows, use the observed level only, read each group as a whole, order by the gap, leave out V, leave out the third set or either of its directions, order the followers by the prediction of node k, leave out the share `s`, leave out the second set of cuts, drop the units whose event ended follow-up, add it to a contrast that reads MOVER | a route skips the term, or reads the wrong rows |
 | T12 bands and covariance | four contrasts, three of them with an added part: the critical value equals that of the four curves alone, the fourth member's limits do not move, and each half-width is the critical value times `std_error`. The diagonal of `covariance()` equals each `std_error` squared | the band standardizes by the summed SE, or the matrix loses the part |
 | T13 both supplements | an estimate with a boundary node and a hidden side takes the larger part, not the sum | the same outcomes are bounded twice |
+| T14 the flag | records with two nodes and a T worked out by hand. With V set so that the factor is 1.3 exactly, nothing is added. At the next larger T the part is added, and the label and the reason are set. The same record cut to one node keeps T at any factor and its label. A separable contrast is as before. Two regimens that part at node 1 only of two read the flag. With `variance="policy_weighted"` a factor of 1.4 against the curve and 1.2 against the reported variance is not flagged. A mean over splits where one split alone is over the limit and the mean is not. An end at a strength over 0 whose own factor would fall on the other side of the limit keeps the part and the label. A fit read at 99% keeps both. A band with one flagged member carries `experimental`, and the interval of an unflagged member does not move. An unflagged fit equals, in every field, the fit with the check removed, but for `_hidden`. Mutations: compare T / V with F; use the curve's variance; flag at one node; drop the label; drop the part and keep the label; decide the flag again at an end | the flag reads the wrong variance, node count or side, or part and label come apart |
 
 `test_asymmetric_default.py::test_a_p_value_below_alpha_always_means_outside` asserts that some MOVER limits turn. Its 40 fixtures have r of .968 to .987, so they will read the new rule, whose limits never turn. Rebuild that witness on `mover_ci`. Other shared tests that pin `"mover"` change only where the means share rows or r exceeds .3, and the PR lists each one.
 
 ## 5. Study
 
-**`correlated-contrast-interval`**, gated. New laws and seeds, each cell its own stream.
+Three studies are declared, each before its run and with fresh seeds: `correlated-contrast-interval`, whose run at `d68f6ab2` read a rule that no longer ships, and the two registered studies that turned red.
+
+### What a flag does to a gate
+
+A contrast with several nodes has two kinds of fits, so one row per cell no longer says enough. For each contrast that can be flagged, the three studies read three rows from the same fits:
+
+| row | what it reads | gate |
+| --- | --- | --- |
+| `<cell>` | the SE and the interval **without T**, on every fit | the cell's gates as they are today: bias, SE over SD, efficiency, root-n rate, slope and controls |
+| `<cell>__reported` | the interval that the user gets, on every fit | the 99% Clopper-Pearson lower end is at least .92. No ceiling: flagged intervals are long by design |
+| `<cell>__unflagged` | the interval of the unflagged fits, over those fits alone | the 99% lower end is at least .92, on at least 400 unflagged fits. Fewer fail the row |
+
+- **Why the first row reads every fit.** The SE without T is what an unflagged fit reports. Whether it is the right size is a question about the estimator's sampling distribution, and only the full set of fits shows that distribution. The unflagged fits are picked by their outcomes, so the SD of their estimates is not the SD of the estimator.
+- **Why that cannot hide a fault of the flag.** The third row reads the fits behind the label `supported`, and the second what all users get. Both can fail while the first passes.
+- **Reported without a verdict, beside the rows:** the share of flagged fits; for the unflagged fits the mean SE over the SD and over the root mean squared error, the mean shift in SDs, and the misses on each side; for the flagged fits the coverage with and without T. On the pilots the SE of the unflagged fits is 1.05 to 1.29 times their SD and .96 to 1.17 times their root mean squared error. At `rule vs never` all their misses are on one side (.041 and 0). The method page prints this table and says so in words. The band of .93 to 1.07 would fail for the unflagged fits at three of these four contrasts, so no such claim is made.
+- **Flag, part and label agree** on every kept fit: a positive added part exactly when the reason of the flag is there. One mismatch fails the study.
+- A lost or withheld fit is a miss in the first two rows. It has no flag, so it is in no third row, and the count of such fits is printed.
+
+### `correlated-contrast-interval`
+
+Gated. New seeds, each cell its own stream.
 
 | cell | law | rows | role |
 | --- | --- | ---: | --- |
@@ -373,11 +484,16 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 | `low_correlation` | treat all except in S against the known natural course, S 20%, chance .05, risks (treated, untreated) .40 and .01 in S and .01 and .10 elsewhere | 4,000 | two means that share rows at r of .10 |
 | `two_ways` | treat when X is under .4 against treat when X is over .98, X uniform, chance .5, risks .13 and .10 | 2,000 | a small constant side that must cost almost nothing |
 | `two_stochastic` | `LTMLE` in sample, two binary nodes with fitted chances .2 and .3. One policy treats with chances .72 and .58, the other with .58 and .72, so the path (1, 1) has one chance under both. Risks .56, .0007, .0016 and .22 on the paths 00, 01, 10 and 11 | 3,000 | a patient in two groups whose weights cancel |
+| `half_hidden` | `LTMLE` in sample, a trial with two binary nodes and chances .3 and .2. One policy treats with chances .3 and .3, the other with .7 and .5. Risks .007, .004, .001 and .006 on the paths 00, 01, 10 and 11 | 3,000 | the flag where T is needed: it fires in about 4 fits of 10 |
+| `none_hidden` | the same with three nodes and chances .7. The policies treat with (.7, .6, .9) and (.3, .7, .4). Risks .005, .164, .004, .018, .001, .031, .039 and .03 on the paths 000 to 111 | 3,000 | the flag where T is not needed: a limit on how often it fires |
 
 **Nuisances.** Correct parametric models, except that `policy_pair` fits a linear model to the bounded node 1 regression, with a correct treatment model. The rule reads the reported curve and no learner, so no adaptive arm is claimed.
 
 **Gates,** on 4,000 fits per cell, and on 4,000 for the primary. A lost or withheld fit is a miss.
 
+- `policy_pair`, `two_stochastic`, `half_hidden` and `none_hidden` have several nodes and read the rows above. `policy_pair` keeps its coverage and tail gates on the first row. `two_stochastic` has almost no unflagged fit, so it has no third row.
+- `half_hidden`: controls on the same draws: the rule with nothing added fails the floor over all fits.
+- `none_hidden`: the 99% upper end of the share of flagged fits is at most .45. A reach that is 1.25 times too large flags 62% of the fits and fails. This is the length limit at a law without a hidden part that rev 15 did not have.
 - Coverage: the 99% Clopper-Pearson interval lies within [.92, .98]. The count passes from .931 to .97375.
 - Tails: each side's 99% lower end is at most .040. A side passes up to .04825.
 - `hidden_side`, `empty_side`, `graded_pair`, `two_parts`, `tied_parts`, `low_correlation` and `two_stochastic`: the coverage floor alone, a 99% lower end of at least .92. The bound makes these intervals too wide by design, so a ceiling or a tail gate says nothing there. Control on the same draws: the rule with nothing added fails the floor. At `low_correlation` MOVER fails it too. At `two_stochastic` the added variance with plain squares and one sum fails it as well.
@@ -405,18 +521,51 @@ New file `tests/unit/test_correlated_contrast_interval.py`, in the tier that run
 | `low_correlation` | .997, and .983 with the withheld fits as misses | .001, .002 | over .999 | MOVER .857 and nothing added .901: each fails with chance over .999 |
 | `two_ways` | .960 | .020, .020 | over .999. Length ratio 1.019 | none |
 | `two_stochastic` | 1.000 | under .001 each | over .999 | nothing added .682, and plain squares .682: each fails with chance over .999 |
+| `half_hidden` | reported 1.000, unflagged 1.000 | none | over .999 | nothing added .820: fails with chance over .999. Flagged share .43 |
+| `none_hidden` | reported .975, unflagged .967 | none | over .99 | share flagged .275, and .615 with the wide reach, which fails with chance over .999 |
 
-The first three rows come from 200,000 numpy draws ([size.py](evidence/size.py)), whose estimate and SE equal the package's to four decimals on the fits compared. The others come from 4,000 package fits each ([pilot_reach_covariates.py](evidence/pilot_reach_covariates.py) for `policy_pair` and `static_pair`, [pilot_added_cells.py](evidence/pilot_added_cells.py) for `thin_tilt`, [pilot_ties.py](evidence/pilot_ties.py) for `tied_parts`, [pilot_two_stochastic.py](evidence/pilot_two_stochastic.py) for `two_stochastic`, [pilot_reach.py](evidence/pilot_reach.py) for the rest). All gates together pass with a chance above .95.
+The last two rows come from 738 and 1,000 package fits ([flag_cells.py](evidence/flag_cells.py)). All four cells with several nodes read `experimental` for another reason too (stochastic plans or known densities), so they test the flag and not the label `supported`. The two studies below test that. The first three rows come from 200,000 numpy draws ([size.py](evidence/size.py)), whose estimate and SE equal the package's to four decimals on the fits compared. The others come from 4,000 package fits each ([pilot_reach_covariates.py](evidence/pilot_reach_covariates.py) for `policy_pair` and `static_pair`, [pilot_added_cells.py](evidence/pilot_added_cells.py) for `thin_tilt`, [pilot_ties.py](evidence/pilot_ties.py) for `tied_parts`, [pilot_two_stochastic.py](evidence/pilot_two_stochastic.py) for `two_stochastic`, [pilot_reach.py](evidence/pilot_reach.py) for the rest). All gates together pass with a chance above .95.
 
 **Comparator.** None is known for this rule on a TMLE curve. The truths are exact or by quadrature.
 
-**Budget.** Under 2 core-hours. For the reading of a red cell, see section 2a.4.
+**Budget.** Under 3 core-hours. For the reading of a red cell, see section 2a.4.
 
-**Registered studies.** One stored or refitted fit was read for each of 1,237 contrast groups that record components. In 326 of them r exceeds .3, over 30 studies ([list](evidence/committed-correlations.csv)).
+### The two red studies, declared again
+
+`hazard-time-varying-multinode` and `mtp-policy-variance` were registered with an interval that no longer ships for some of their contrasts. Under rev 15 they were red. Under this rule their reported SEs change again. So the reason for the reruns is *invalidated*, and the results at hand are not read a second time: the declaration, with new seeds and the rows above, is committed before the first draw, and the verdict comes from the new draws alone. Laws, learners, sizes, replicate counts and today's margins stay. No gate of today is removed. What changes is which SE the old gates read (the one without T), and the two new rows. The declaration says so in its first paragraph, with the results under rev 15.
+
+| study | contrasts with the three rows | first row, pilot: SE over SD, coverage | flagged | reported coverage | unflagged coverage, misses below and above |
+| --- | --- | --- | ---: | ---: | --- |
+| `hazard-time-varying-multinode` | `rule vs never`, t = 3, in sample | .965, .947 | 63% | .983 | .959; .041 and .000 |
+| | `policy vs never`, t = 3, in sample | .953, .950 | 44% | .985 | .976; .019 and .005 |
+| | `policy vs never`, t = 3, cross-fitted (87 fits) | 1.08, .966 | 46% | .989 | .979; .021 and .000 |
+| `mtp-policy-variance` | `pricing_ltmle_tau5`, option | 1.054, .980 | 48% | .992 | .985; .008 and .008 |
+| | `pricing_sdr_tau5`, option | 1.089, .979 | 42% | .996 | .993; .000 and .007 |
+| | `boundaries_{ltmle,sdr}_p4`, option | not piloted beyond 10 fits | about 10% | | |
+
+- **`hazard-time-varying-multinode`** (seeds 20261902 and 2026190201 are spent). The three rows are read at the calibration cells `multinode_rule`, `multinode_policy` and `crossfit_policy` (15,600 fits each) and at the primary `rule` and `policy` contrasts at t = 3 (2,400 fits each). The other primary contrasts, the ladder `multinode_policy` and the contrasts of the wrong-model cells read the first row and print their flagged share. The gate of `simultaneous_coverage` reads the band formed without T. A second row reads the reported band, with the floor alone, because a flagged member is wider there. The G63.multinode rows stay `supported` for unflagged fits when all three rows pass.
+- **`mtp-policy-variance`**. The three rows are read at `pricing_{ltmle,sdr}_tau5__ate__option` (6,000 fits each) and `boundaries_{ltmle,sdr}_p4__ate__option`. The clause on the SE (the 99% lower end between .93 and 1.25) reads the SE without T, as do the `__wald`, `__inflated_se_control`, `__shrunken_se_control` and `__coverage_floor_control` rows, because they test the power of that clause. The factors 1.16 to 1.18 that the [reading](registered-reading.md) lists for the `p4` contrasts are the policy-weighted variance over the curve's, which the study already holds. T is 0 in at least 85% of those draws. `pricing_ltmle_tau5` reads `experimental` for another reason at every fit (its submodel is not that of row G39.ltmle.tau5), so the evidence for the label there is that of `pricing_sdr_tau5`.
+- **Chance to pass.** With the pilot values, each new row passes with a chance over .99. The first rows have the chances of their first declaration. The pilots cannot tell whether a coverage near .95 is .94 or .96, and the floor of .92 leaves room for that.
+- **Budget.** `hazard-time-varying-multinode` 17 to 25 core-hours. `mtp-policy-variance` at least 16 core-hours by its last log, which leaves out a phase that was resumed: the builder smokes each phase and puts the figure in the brief before the run.
+- Each declaration takes the design review of `guide/studies.md` before its run.
+
+### The other registered studies
+
+One stored or refitted fit was read for each of 1,237 contrast groups that record components. In 326 of them r exceeds .3, over 30 studies ([list](evidence/committed-correlations.csv)).
 
 - Classification: *stands*. The new interval contains Wald on every sample, so a study recorded with Wald limits keeps its coverage floor.
 - The ceilings, the length gates, the power and rejection gates, and any study recorded with MOVER limits need a check. 22 power or rejection groups in six studies have r above .3 (`deterministic-regimes`, `hazard-mtp`, `incremental-interventions`, `longitudinal-mtp`, `policy-point-mtp`, `stochastic-regimes`). The implementation extends `tests/studies/evidence/asymmetric_audit.py` and `asymmetric_refit.py`, which recompute MOVER today, to the new rule. It then recomputes the limits from the committed estimate, SE, acceleration and df, and reads each verdict again. `tests/unit/_inference_status_support.py:267` rebuilds the expected interval by scale and changes too.
 - The groups with r at most .3 whose means share rows also change rule. The list above does not hold them, and the implementation finds them with the same reader.
+- **With several nodes** the reading uses the rule of this revision: a group's SE and interval are those of the flag. The probes of the reading predict:
+
+  | group | mean factor, rev 15 | verdict turns at | with the flag |
+  | --- | ---: | ---: | --- |
+  | `vector-mtp`, `longitudinal_vector_classifier` | 1.02 (20 draws) | 1.075 | 1.004 on 100 draws, 1 flagged: stands |
+  | `hazard-mtp`, `gaussian_classifier` at t = 1 | 1.09 | 1.16 | one node, so as in rev 15: stands |
+  | `long-horizon-categorical-ltmle` and `long-horizon-sdr`, `mix vs mixlast` and `respond vs low` | 1.09 to 1.15 | 1.10 to 1.17 | at most 1.12 for the first study, by the shares of the reading: stands. About 1.04 to 1.08 for the second, not settled: the refit decides |
+  | `mtp-pricing`, `price_down` at five nodes | 1.37 | 1.22 | red today for other reasons, and stays red |
+
+  These gates are not declared again. They read the reported SE of every fit, as they were registered, on their committed draws. A verdict that turns is red and goes to section 2a.4.
 - **Refits for the added variance.** It only widens, so coverage floors stand, but it cannot be recomputed from committed columns. No group is left out by a count of expected events: a group can expect 100 events in light rows and 2 in the heavy ones. Instead each group was judged by its study's own rule at an endless width ([audit_groups.py](evidence/audit_groups.py)). A group whose verdict stands even there needs no refit. Judged were the 331 groups with r above .3 and 218 with a lower r whose name says that a policy is not static. The verdict can turn at 97 of the 549, in 35 studies ([list](evidence/audit-groups.csv)): 82 calibration groups, 13 power groups and 2 comparisons in `mtp-pricing`. Most need an interval 10% to 25% wider on every fit.
   - The added part only widens, about one estimate. So it can change only a replicate that misses (coverage) or that rejects (power and rejection gates). First the new rule without the added part is recomputed from the committed columns for every replicate of the 97 groups. Where a column is missing, all replicates of the group are refitted.
   - Coverage gates: every replicate that still misses is refitted, about 5% of a group. This is exact, and a prefix of the replicates is not: a gate can turn on one replicate of 4,000.
@@ -440,7 +589,7 @@ No estimator, engine, target family, estimand, support-key value or result class
 | bootstrap | a contrast with an added part takes the note of section 3, item 6 |
 | refuters | unchanged: they read the estimate, or the test through `_z_clause` (`refute.py`), which handles both rules |
 | omitted-variable, tilt and marginal bounds | supported, T5 |
-| support label | a contrast that no row can tell apart reads `experimental`, T9 |
+| support label | a contrast that no row can tell apart reads `experimental`, T9. A flagged contrast too, T14 |
 | simultaneous bands | supported, symmetric on their own scale, as today. The half-width reads the sum and the critical value the curves alone, T12. The nesting table in the docs gains the case. A boundary-node estimate keeps its refusal |
 | `covariance()` | supported: the part is added to the diagonal, T12. A boundary-node estimate keeps its refusal |
 | coverage studies (`CoverageStudy`) | unchanged: they read `ci` |
@@ -453,20 +602,29 @@ No estimator, engine, target family, estimand, support-key value or result class
 - `method-evidence/asymmetric-wald-intervals.md`: the limits table, on MOVER's scope and on a correlation near 1.
 - `longitudinal-tmle.md:2523`, and the study pages that say a policy contrast takes MOVER: `stochastic-categorical-longitudinal-tmle.md`, `cross-fitted-weighted-end-of-study-longitudinal-tmle.md` and `mtp-density-tails.md`. The shared **Recorded before** text on MOVER as well.
 - `docs/technical-reference/point-treatment-tmle.md`, `cv-tmle.md` and `collaborative-tmle.md`, where they say a difference takes MOVER; `validation-methods.md`, where it describes the bound ends; `docs/references.md`, where it says what MOVER is used for.
+- The flag, in `docs/technical-reference/inference.md` and `docs/user-guide/inference.md`: when it fires, that the part is then added and the contrast reads `experimental`, and that with one treatment time the part is added without a label. Five limits stand beside it:
+  1. The limit 1.3 was set on 27,247 laws and failed its test on fresh ones, on two of four clauses. The unflagged fits cover .945 or more at 99.2% of the 20,773 laws read there, under .93 at 17, and .88 at the lowest.
+  2. The rare failures are contrasts that rest on a few rows, about 15 or fewer.
+  3. Unflagged fits are a selected sample. Their misses can lie on one side.
+  4. A flagged interval is too long at ordinary laws, and has no coverage claim.
+  5. The flag can fire often at a sound law: 63% of the fits of one contrast of `hazard-time-varying-multinode`.
+- The method pages of the two studies: the three rows, the table of the flagged and unflagged fits, and why the study was run again.
 - A method-evidence page for the study, a **Recorded before** note per moved study, and a changelog entry that says which intervals change and why.
 - `docs/roadmap.md`: check the line that mentions MOVER (about 2791). `python -m tests.docs_impact` settles what is left.
 
 ## 8. Order of work
 
-1. Plan review, the independent challenge and its check are done. So is the repeat on the amendments of rev 9, which left no blocker.
-2. Code and tests of sections 3 and 4.
-3. The recomputation of the committed cells.
-4. Implementation review, then the independent review of the finished change.
-5. The study, its design review first; registration, docs, PR.
+1. Eric's answer on the failed test (section 9). The independent review of this revision. The plan is final after both.
+2. Merge main into the build. At main `3447345d` the build at `d68f6ab2` conflicts in `inference/influence.py`, `longitudinal/_memory_guard.py`, `longitudinal/hazard.py` and `longitudinal/hazard_backward.py`. Main now withholds some intervals that the build reads: risks that sit at 0 or 1 on the hazard path, and working models that rows of one outcome value decide. Their contrasts have no flag. Main also keeps the sparse-history label of each contrast on a replay. The label of the flag must survive a replay in the same way.
+3. The flag and its tests (section 3, item 7, and T14), then the docs.
+4. The recomputation of the committed cells (section 5).
+5. The three declarations and their design reviews. Implementation review, then the independent review of the finished change.
+6. The three runs. Reading, registration, PR.
 
-It waits for no row. [X331](../../archive/closed/2026-12-28-X331.md) and [X332](../../archive/closed/2026-12-28-X332.md) also edit `influence.py`. Whichever merges later resolves the text conflict.
+It waits for no row. A sharper bound for several nodes, which would flag fewer sound fits, can follow as its own row.
 
 ## 9. Open questions
 
 1. **Use the skew-widened t everywhere and drop MOVER?** Recommended: no. For static arms with r at most .3 MOVER covers .947 or more at the 296 static laws, rejects no effect more often there (.515 against .498), and has its own study.
 2. **Withhold `supported` from contrasts of two policies until the study passes?** Recommended: no separate step for the general case, because the repair is small and its PR waits for the study anyway. The sparse case carries its added variance in this row.
+3. **Accept F = 1.3 although its test on fresh draws failed?** Open, with Eric. Recommended: yes, with the limits of section 7 in the docs. The other ways are F = 1.05 with a new test, `experimental` on every such contrast with several nodes, or a sharper rule first ([the choice](#how-the-limit-of-the-flag-was-set-and-tested)).
