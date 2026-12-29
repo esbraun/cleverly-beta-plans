@@ -1,0 +1,15 @@
+{
+  "attempts": 8000,
+  "intervals": 8000,
+  "corrected": 8000,
+  "pair_fallbacks": 0,
+  "shown_fallbacks": 0,
+  "withheld": 0,
+  "refused": 0,
+  "causes": {},
+  "plugin_coverage": 0.950625,
+  "provisional": 16000,
+  "pass_chance": 0.999155,
+  "relative_spread": 0.7125718934532698,
+  "smoke": false
+}

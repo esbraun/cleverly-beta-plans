@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: Check the learned regimen's variance for the covariance between folds
-status: the finished change and the study's registered form are reviewed ([review](implementation-review.md)); the sizing pilot runs; cleverly-tmle PR 1362, work on `claude/project-thread-o6u2nc`
+status: the study is declared at cleverly-tmle `5638348d` and its [design review](design-review.md) is clean; 8 runners take it ([brief](runner-brief-study.md)); cleverly-tmle PR 1362
 owner: cloud review thread
-next: the owner's answer on the older adaptive study; read the pilot and set the sizes, declare and run the study; the pull request does not merge before the study is read
+next: merge the 8 shards at the pinned commit, read and register the study, open the owner row for U10's long SE; the owner's answer on the older adaptive study; the pull request does not merge before the study is read
 ---
 
 ## Log
@@ -24,3 +24,4 @@ next: the owner's answer on the older adaptive study; read the pilot and set the
 - 2026-12-29: [review of the finished change](implementation-review.md): code 0 blockers, 0 majors, 3 minors; study 0 blockers, 1 major, 3 minors. An implementation written from the formula alone gives the same term on five other laws. The minors are fixed at `4b969a50`. The major: the study has no registered form (phases, regenerate, design test), so one repair run builds it. The open question on provenance is answered: the config holds the option, as for a point rule. The hold is cleared, and the pilot may run.
 - 2026-12-29: the three older studies are [forecast](implementation-review.md#the-older-studies) from refits. Two stand. The adaptive three-node one would read its SE as too long in both gated verdicts (ratio 1.13 and 1.07), so the owner is asked how to treat it. The pages say so at `45ae2b06`.
 - 2026-12-29: the [repair run](build-report-study.md) built the study's registered form. [Reviewed](implementation-review.md#the-repair-run): 0 blockers, 0 majors, 2 minors, fixed. N1 goes to 8,000 study draws.
+- 2026-12-29: the sizing pilot is read (`evidence/pilot/`; the draws are not kept, the sizing driver makes them again from their seeds). Every cell reads as planned except R1, whose interval the omission reach (X340's rule, newer than the plan) withholds in 11% of the fits, with and without the term. Declared with one new cell, U10. [Design review](design-review.md): 1 blocker and 4 should-fix, all fixed, and a clean repeat. main is merged into the work branch.
