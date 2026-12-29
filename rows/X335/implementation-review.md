@@ -37,3 +37,17 @@ The fixes change no library code, number, label, gate or seed.
 The laws, gates, bands and the red-cell table match plan section 5. The 15 gated cells split a miss of .10 evenly in the sizing pilot, which is stricter than their sum. Each control reaches its limit from the pilots: N1 covers about .88 with an upper end near .90 against .92. The sizing pilot may run.
 
 CPU time a draw here: 1.8 s at two nodes and 10 folds, 5.1 to 5.8 s at three nodes, .5 s at 5 folds. The pilot needs about 76 CPU-hours, against 104 in the plan.
+
+## The older studies
+
+40 committed draws of each cell refitted, and 200 and 276 primary draws for the first and third study. The estimates return to 6e-6 or better. The table is cleverly-tmle `tests/diagnostics/x335_fold_covariance/forecast.csv` at `45ae2b06`.
+
+| study | primary SE grows | calibration SE ratio | verdicts |
+| --- | --- | --- | --- |
+| `learned-regimen-ltmle` | 6.2% (SE of the figure .6) | .979 to about 1.04 | all hold |
+| `learned-regimen-ltmle-three-node` | 3.8% on 40 draws | 1.000 to about 1.03 | all hold |
+| `learned-regimen-ltmle-three-node-adaptive` | 10.4% (.8) | .966 to about 1.07 | **primary and calibration turn, both too long** |
+
+The adaptive primary goes from an SE ratio of 1.03 to about 1.13, with a 99% upper end near 1.20, the edge of its band, and from coverage .953 to about .974. Its two controls still fail as they should. This is not a fault in the code. A likely reason, not tested, is that the added term is not centred: where rules settle, moves of adaptive learners that share rows add to it although they add little to the real variance. The plan and the pages said 4% to 6% for all three; the pages and the ledger now give these figures.
+
+A forecast like this one goes to the owner before the pull request merges (plan section 5). Asked on 2026-12-29. Recommended: keep the old study as a record of the interval without the term, and measure the shipped interval on its law as one more cell of the new study, read as conservative. It costs about 8.6 CPU-seconds a draw, so 19 CPU-hours at 8,000 draws.
