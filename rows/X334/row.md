@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: plan rev 16 in progress; cleverly-tmle PR 1361 (branch `codex/x334`) stopped at `d68f6ab2`
+status: plan rev 16 waiting for independent review; cleverly-tmle PR 1361 (branch `codex/x334`) stopped at `d68f6ab2`
 hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md))
 owner: plan thread (claude/project-thread-8cag7j)
-next: a plan revision to form A of the [reading](registered-reading.md#what-the-simplest-safe-forms-would-cost), which Eric chose
+next: the independent review of [plan](plan.md) rev 16, and Eric's answer on the failed test of its limit (plan section 9, question 3). No build before both
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: a plan revision to form A of the [reading](registered-reading.md#what-the-
 - 2026-12-29: the scan of all 85 registered studies is complete. Two turn red, both with several nodes: `hazard-time-varying-multinode` and `mtp-policy-variance`. At one node none turns on its SE. The [reading](registered-reading.md#what-the-simplest-safe-forms-would-cost) costs five simple forms.
 - 2026-12-29: Eric chose form A: with several nodes, only flagged fits get the added variance, and they read `experimental`. The plan revision fixes the limit F and tests it on fresh draws.
 - 2026-12-29: claimed for plan rev 16. Eric chose today to start this plan and X345's now.
+- 2026-12-29: plan rev 16, form A: with several treatment nodes only a fit whose SE would grow by over 1.3 times gets the added variance, and it reads `experimental`. The first rule for the limit picked none, a second one picked 1.3, and the test on 22,118 fresh laws **failed** on two of four clauses (one law of 18,827 covers .909, and at three laws over 7% of the fits miss without a flag). The limit was not moved. Whether to accept it is open with Eric. The two red studies are declared again in the plan, with rows for the reported interval and for the unflagged fits.
