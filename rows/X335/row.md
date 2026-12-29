@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: Check the learned regimen's variance for the covariance between folds
-status: the finished change is reviewed, code clean ([review](implementation-review.md)); the sizing pilot runs; one repair run builds the registered form of the study; cleverly-tmle PR 1362, work on `claude/project-thread-o6u2nc` at `4b969a50`
+status: the finished change is reviewed, code clean ([review](implementation-review.md)); the sizing pilot runs; one repair run builds the registered form of the study; cleverly-tmle PR 1362, work on `claude/project-thread-o6u2nc` at `45ae2b06`
 owner: cloud review thread
-next: read the pilot and set the sizes, look at the repair, declare and run the study; the pull request does not merge before the study is read
+next: the owner's answer on the older adaptive study; read the pilot and set the sizes, look at the repair, declare and run the study; the pull request does not merge before the study is read
 ---
 
 ## Log
@@ -22,3 +22,4 @@ next: read the pilot and set the sizes, look at the repair, declare and run the 
 - 2026-12-28: claimed for the build, from cleverly-tmle `e9daf368`. X334, X331 and X340 are not on main yet and edit some of the same files; the build keeps its edits there small.
 - 2026-12-28: built to plan rev 5 ([report](build-report.md)). All 21 planted faults were found, and the 11 fits compared outside the change are bit-identical. One question is open: the result's provenance has no place for the plan's declaration (section 3.5). The control that learns rules on the validation rows now shows its optimism on the fit without the correction only; the review reads that test.
 - 2026-12-29: [review of the finished change](implementation-review.md): code 0 blockers, 0 majors, 3 minors; study 0 blockers, 1 major, 3 minors. An implementation written from the formula alone gives the same term on five other laws. The minors are fixed at `4b969a50`. The major: the study has no registered form (phases, regenerate, design test), so one repair run builds it. The open question on provenance is answered: the config holds the option, as for a point rule. The hold is cleared, and the pilot may run.
+- 2026-12-29: the three older studies are [forecast](implementation-review.md#the-older-studies) from refits. Two stand. The adaptive three-node one would read its SE as too long in both gated verdicts (ratio 1.13 and 1.07), so the owner is asked how to treat it. The pages say so at `45ae2b06`.
