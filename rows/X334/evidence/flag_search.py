@@ -32,8 +32,11 @@ of the fits are not flagged. F is the largest value of the grid at which, over t
  The lowest coverage of the laws that count is reported beside it, as a limit that the docs state.
  `test` reads one F, at new seeds and with new kinds. A third stage draws each law that stage 2 leaves under .93 or over
  6.5% again, until 40,000 fits are not flagged (at most 400,000 fits), so that no verdict rests on a noisy extreme.
- It passes when (a), (b) and (c) hold there too. If it fails, F is not moved: the row goes back to Eric with F = 1
- (every fit with an added part reads `experimental`) as the fallback.
+ It passes when (a), (b) and (c) hold there too, and
+   (d) at most 1 in 100 of the laws that count covers under .94.
+ (d) was added after `fix` was read again (F = 1.3, where 1 in 600 does) and before any draw of `test`: Eric chose this form
+ on a card that said "about .95 or more". A failure stands: F is not moved, no other rule is tried on these draws, and
+ the row goes back to Eric.
  `test` reads the same table at new seeds and at new kinds of laws for the F that `fix` gave. It passes when (a), (b)
  and (c) hold there too.
 
@@ -55,6 +58,7 @@ import numpy as np,pandas as pd
 from multiprocessing import get_context
 from cand import candidates
 import nodes_covariate as nc,nodes_search as ns
+SEED=101 # of `test`; a smoke run sets another
 GRID=(1.,1.02,1.05,1.1,1.2,1.3,1.4,1.6,2.)
 def judge(tr,I,ok,factor,out):
     """Add this batch's counts: fits, and for each F the fits not flagged and those that cover."""
@@ -127,17 +131,17 @@ def jobs(what,scale,only):
             for K,L,sets in((2,1360,(("any",1),("any",2),("same",1),("cancel",1))),(3,800,(("any",1),("same",1),("cancel",1))),(4,205,(("any",1),("cancel",1)))):
                 for kind,seed in sets: J+=[("path",K,s,1000,seed,kind,flip,None) for s in range(c(L if not flip else L//2))]
     else:
-        for kind in("any","tilt","cancel","rule","late","early","subset"): J+=[("cov",2,s,1000,101,kind,0,only) for s in range(c(2000))]
+        for kind in("any","tilt","cancel","rule","late","early","subset"): J+=[("cov",2,s,1000,SEED,kind,0,only) for s in range(c(2000))]
         for K,L in((2,1000),(3,1000),(4,300)):
-            for kind in("any","same","cancel","static","mixed"): J+=[("path",K,s,1000,101,kind,0,only) for s in range(c(L))]
+            for kind in("any","same","cancel","static","mixed"): J+=[("path",K,s,1000,SEED,kind,0,only) for s in range(c(L))]
     return J
 def read(T,F=None):
     print(len(T),"laws,",int((T.stage==2).sum()),"drawn twice; rule as built, laws under .93, under .92, lowest: %d, %d, %.3f; nothing added: %d, %d, %.3f; MOVER: %d, %d, %.3f"%tuple(x for c in("built","none","mover") for x in(((T[c]/T.fits)<.93).sum(),((T[c]/T.fits)<.92).sum(),(T[c]/T.fits).min())))
     rows=[]
     for f in GRID if F is None else (F,):
         u=T[f"u{f}"];share=u/T.fits;cov=T[f"c{f}"]/u.clip(lower=1);k=share>=.1;usual=share>=.5;miss=(u-T[f"c{f}"])/T.fits
-        rows.append(dict(F=f,counts=int(k.sum()),flagged_mean=1-share.mean(),flagged_median=1-share.median(),usual=int(usual.sum()),usual92=int((cov[usual]<.92).sum()),usual_low=cov[usual].min(),under93=int((cov[k]<.93).sum()),under92=int((cov[k]<.92).sum()),lowest=cov[k].min(),share93=(cov[k]<.93).mean(),others=int((~k).sum()),others_miss=miss[~k].max(),any_miss=miss.max(),reported_lowest=(T[f"r{f}"]/T.fits).min()))
-    t=pd.DataFrame(rows);t["passes"]=(t.usual92==0)&(t.any_miss<=.07)&(t.share93<=.005);print(t.round(4).to_string(index=False));return t
+        rows.append(dict(F=f,counts=int(k.sum()),flagged_mean=1-share.mean(),flagged_median=1-share.median(),usual=int(usual.sum()),usual92=int((cov[usual]<.92).sum()),usual_low=cov[usual].min(),share94=(cov[k]<.94).mean(),under93=int((cov[k]<.93).sum()),under92=int((cov[k]<.92).sum()),lowest=cov[k].min(),share93=(cov[k]<.93).mean(),others=int((~k).sum()),others_miss=miss[~k].max(),any_miss=miss.max(),reported_lowest=(T[f"r{f}"]/T.fits).min()))
+    t=pd.DataFrame(rows);t["passes"]=(t.usual92==0)&(t.any_miss<=.07)&(t.share93<=.005)&(t.share94<=.01);print(t.round(4).to_string(index=False));return t
 if __name__=="__main__":
     pd.set_option("display.width",250)
     if sys.argv[1]=="read":
@@ -145,6 +149,6 @@ if __name__=="__main__":
         for key,x in T.groupby(["family","K","kind","flip"]): print(key);read(x,F)
         sys.exit()
     scale=float(sys.argv[sys.argv.index("--scale")+1]) if "--scale" in sys.argv else 1.
-    only=float(sys.argv[sys.argv.index("--F")+1]) if "--F" in sys.argv else None;J=jobs(sys.argv[1],scale,only)
+    only=float(sys.argv[sys.argv.index("--F")+1]) if "--F" in sys.argv else None;SEED=int(sys.argv[sys.argv.index("--smoke-seed")+1]) if "--smoke-seed" in sys.argv else SEED;J=jobs(sys.argv[1],scale,only)
     with get_context("fork").Pool(4) as p: T=pd.DataFrame([x for x in p.imap_unordered(one,J,chunksize=4) if x])
     T.sort_values(["family","K","kind","flip","seed","s"]).to_csv(sys.argv[2],index=False);read(T,only)
