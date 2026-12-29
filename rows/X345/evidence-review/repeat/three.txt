@@ -1,0 +1,4 @@
+att[1.0 vs 0.0] constant_arm_cell_plugin influence_curve True [-0.1132  0.0214]
+att[2.0 vs 0.0] constant_arm_cell_plugin constant_arm_cell_plugin True [nan nan]
+atc[1.0 vs 0.0] constant_arm_cell_plugin influence_curve True [-0.1189  0.0155]
+atc[2.0 vs 0.0] constant_arm_cell_plugin constant_arm_cell_plugin True [nan nan]

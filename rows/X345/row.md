@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of an estimate that reads a treatment arm whose cost never varies](scope.md)
-status: waiting for independent review of plan rev 7, second round
+status: plan rev 8 is final; waiting for the hold to be cleared
 owner: plan thread (claude/project-thread-fbx5yy)
-next: the second and last round reads the amendment ([answers](independent-plan-review-check.md)). Then the build
-hold: no library code until the second round of the challenge is settled
+next: a session that did not write the plan reads the answer to the blocker and deletes the hold. Then the build from rev 8, which starts with steps 1 and 2 of plan section 5
+hold: no library code until a session other than the plan's author confirms that rev 8 answers the blocker of the second round ([report](independent-plan-review-repeat.md), [answers](independent-plan-review-repeat-check.md))
 ---
 
 ## Log
@@ -21,3 +21,4 @@ hold: no library code until the second round of the challenge is settled
 - 2026-12-29: plan rev 6. A constant level of a yes/no outcome costs the interval only when it may hide more than a tenth of the variance. A cost always loses it. The gated study keeps its verdicts, and one of its readers changes. The [count of studies](studies.md) is finished: no gated verdict moves, and about 20 few-cluster floors may rise. It waits for its independent challenge.
 - 2026-12-29: the [independent challenge](independent-plan-review.md) of plan rev 6 says amend: 3 blockers, 9 majors and 3 minors, not checked yet. The blockers concern the mixed-level rule of section 2.2a. It finds that the rule for a whole arm can go ahead on its own.
 - 2026-12-29: the challenge's scripts were run again and all 15 findings hold ([answers](independent-plan-review-check.md)). Plan rev 7 keeps the rule for whole arms and whole regimens. The part for regimens that mix treatment levels, with the 3 blockers and 6 of the 9 majors, is [X385](../X385/scope.md). One major changes section 2.4. One is Fix-22 and one X382.
+- 2026-12-29: the [second round](independent-plan-review-repeat.md), on rev 7, says amend. Its [check](independent-plan-review-repeat-check.md) confirmed 1 blocker, 3 majors and 5 minors, all found by the round. Blocker: the rule also gives intervals back (`att` and `atc` of a yes/no outcome with three or more arms), so "it only withholds" was no reason to skip their coverage. Majors: the study screen does not count the exact events, a dropped arm still supplies the failure message of a fold-targeted fit, and the test of repeated outcomes named engines that refuse them. Plan rev 8 answers all of them and is final. The coverage of the returned intervals is measured and holds. The hold stays until a session that did not write the plan clears it.

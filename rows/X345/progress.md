@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 7 answers the challenge and waits for its second round, which reads the amendment only.
+- State: plan rev 8 is final. The hold waits for a session that did not write the plan.
 - Branches: cleverly-tmle `codex/x345` at `15be3f69`, without a change. The build starts from main.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the second round. Then the build from the final plan.
+- Next step: the hold is cleared. Then the build from rev 8.
 
 ## Log
 
@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-29: the count of studies stopped the build. No library code.
 - 2026-12-29: plan rev 6: shares for a constant level of a yes/no outcome, `_separated` left alone, the count of studies finished with the probes in `probes/rev6/`.
 - 2026-12-29: challenge of rev 6: 3 blockers, 9 majors, 3 minors, all confirmed. Plan rev 7. X385 and Fix-22 opened.
+- 2026-12-29: second round on rev 7: 1 blocker, 3 majors, 5 minors, all confirmed. Plan rev 8, with the coverage of the returned intervals ([returned.py](probes/rev6/returned.py), [returned_refit.py](probes/rev6/returned_refit.py)).
