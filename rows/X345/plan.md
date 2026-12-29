@@ -12,7 +12,7 @@ Code is cited at cleverly-tmle `467d1647` (main). `X337:` marks a line on `6d0e6
 | --- | --- |
 | `docs/roadmap.md` F41; `docs/technical-reference/inference.md`, "Small-sample scale" | the shipped rule for a yes/no outcome, and its reason. On the registered boundary law such intervals covered in none of 191 samples |
 | `docs/architecture-invariants.md:296-327` | who sets each status, and the order of precedence |
-| the [third X337 review](../X337/implementation-review-r3.md), T1 and t1 | the finding |
+| the [third X337 review](../../archive/closed/2026-12-29-X337.md), T1 and t1 | the finding |
 
 No paper was read. The plan makes no claim that needs one: section 2 is arithmetic on the plug-in variance.
 

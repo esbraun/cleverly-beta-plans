@@ -1,6 +1,6 @@
 # X345 Withhold the interval of an estimate that reads an arm whose cost never varies
 
-Opened on 2026-12-25 from finding T1 of the [third X337 implementation review](../X337/implementation-review-r3.md). Checked on cleverly-tmle main `467d1647`.
+Opened on 2026-12-25 from finding T1 of the [third X337 implementation review](../../archive/closed/2026-12-29-X337.md). Checked on cleverly-tmle main `467d1647`.
 
 ## Finding
 
@@ -22,7 +22,7 @@ S1. On main, `att` or `atc` asked for alone reads `supported` under row T02.cont
 | all zero | 190 | `ey0` | .000 | 1.50 | .05 |
 | has a cost | 289 | `att` | .979 | 1.81 | 2.59 |
 
-`ate` and `ey0` sit on the targeting floor (.0005 of the declared range), which [X337](../X337/scope.md) removes. X337 withholds them when the constant is an end of the range, and labels `att` and `atc` experimental. It leaves their intervals.
+`ate` and `ey0` sit on the targeting floor (.0005 of the declared range), which [X337](../../archive/closed/2026-12-29-X337.md) removes. X337 withholds them when the constant is an end of the range, and labels `att` and `atc` experimental. It leaves their intervals.
 
 A constant inside the range is shown as well: with arm 0 at 5 in every row and bounds 0 to 100, `ey0` reads 5.000 with a standard error of 0.
 
