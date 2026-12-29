@@ -23,3 +23,6 @@ mtp/boundaries_ltmle_p4/option                ate_regimen[p4 vs natural]    62  
   cell       name  fits  factor  flagged  ratio_all  ratio_kept  ratio_rmse  bias_kept  ratio_built  ratio_A  cover_all  cover_kept   low  high  cover_flag_bare  cover_flag
 half_a difference   738   2.203    0.432      0.897       1.345       1.174     -0.498        1.440    1.422      0.820       1.000 0.000 0.000            0.583       1.000
 none_a difference  1000   1.197    0.275      0.998       1.046       1.028     -0.195        1.177    1.095      0.966       0.967 0.008 0.025            0.964       0.996
+
+long-horizon-categorical-ltmle, categorical_k5, mix vs mixlast, first 24 committed draws (contrast_probe.py): mean factor 1.136, flagged at 1.3 17%, mean factor with the flag 1.060 (the verdict turns at 1.17, and at 1.105 in long-horizon-sdr)
+vector-mtp, longitudinal_vector_classifier, first 100 committed draws: mean factor 1.004, flagged 1%
