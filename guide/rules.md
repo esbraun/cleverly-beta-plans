@@ -87,7 +87,8 @@ details, and send none to an external service.
   bulk data gets a second clone, which is deleted with its job
   ([checkouts](environment.md#checkouts-and-disk-space)).
 - Delete worktrees, scratch and caches of finished rows without asking, after checking that a
-  worktree is clean and its HEAD pushed ([studies](studies.md#scratch-and-caches)).
+  worktree is clean and its HEAD pushed. Always delete a study run's leftover files once the run is
+  finished ([studies](studies.md#scratch-and-caches)).
 - Save tokens on context and repetition, never on quality: do not thin a review, a source, a
   needed test, a study check or a replication count ([reading context](process.md#reading-context),
   [tokens](tokens.md)).
