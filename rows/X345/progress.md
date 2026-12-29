@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: back to the plan. The count of section 5 met the plan's own stop.
-- Branches: cleverly-tmle `codex/x345` at `15be3f69` (main), without a change.
+- State: plan rev 6 is complete and waits for one independent challenge before code.
+- Branches: cleverly-tmle `codex/x345` at `15be3f69`, without a change. The build starts from main.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: the two questions at the top of [build-report.md](build-report.md).
-- Next step: plan rev 6. Decide what the 16 draws of `longitudinal-repeated-sdr` mean for the rule or the study, keep `_separated` apart from the levels, and finish the count in [studies.md](studies.md) with the scripts in `evidence/`. The report's table gives today's place of each cited line.
+- Open decisions: none.
+- Next step: the challenge writes `independent-plan-review.md`. The plan's session runs its scripts and answers in `independent-plan-review-check.md`.
 
 ## Log
 
@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-25: plan review 3: 1 major, 6 minors, all adopted in plan rev 4.
 - 2026-12-25: plan review 4: no blocker or major. Plan rev 5 is final.
 - 2026-12-29: the count of studies stopped the build. No library code.
+- 2026-12-29: plan rev 6: shares for a constant level of a yes/no outcome, `_separated` left alone, the count of studies finished with the probes in `probes/rev6/`.
