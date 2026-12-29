@@ -13,7 +13,7 @@ Code is cited at cleverly-tmle `e5b8b2c1` (main). `hazard`, `sequential` and `es
 | `node_variance`, module text; `longitudinal-tmle.md:1306-1381`, "A node with no event" | the shipped bound, its derivation and what it claims |
 | `docs/technical-reference/method-evidence/boundary-node-ltmle.md` | the registered study of the bound: hazards near .08, static plans |
 | [X334's plan](../X334/plan.md) rev 5, section 2, "the reach" | the same idea for a contrast of two policies: bound the hidden error, not the hidden variance |
-| [X345's plan](../X345/plan.md) section 2.2a; [X347's plan](../X347/plan.md) sections 2.2 and 3; [X343's plan](../X343/plan.md) section 1 | the neighbours (section 8) |
+| [X345's plan](../X345/plan.md) section 2.2a; [X347's plan](../X347/plan.md) sections 2.2 and 3; [X343's plan](../../archive/closed/2026-12-29-X343.md) section 1 | the neighbours (section 8) |
 
 No paper was read. The bound is the exact binomial limit for zero events, and the rest is arithmetic on it. The plan claims no limit theorem beyond the shipped one.
 
@@ -289,7 +289,7 @@ No new estimator, engine, target, option, status or support key. `KINDS` and the
 | [X345](../X345/plan.md) | splits the last node of a mixed regimen on the iterated path into a cell per level, and withholds a level with five units or fewer because the shipped term fails there (29 of 114) | X353 first. X345's reason for the floor is then open: its row should run its own probe again with the new bound before it builds the floor. Its plan stays valid either way. Its cells per level then take the weight and the mass at the level |
 | [X334](../X334/plan.md) | reuses `hazard_bound` and the record `NodeVariance`, and takes the larger of its part and this one. Since its rev 6 it bounds the hidden error with cuts by the weight, taken with the bounded chance where X353 takes the chance before the bound. It subtracts the variance that the curve already shows and adds two more orders. Both concern groups that show some events, and an event-free cell shows none, so neither changes anything here | either order. The second to land reuses the first one's cuts and passes its own order. `hazard_bound` keeps its meaning |
 | [X355](https://github.com/esbraun/cleverly-beta-plans/blob/a5053a9bb8f22cd39f1a378d07d744b75e363d2b/rows/X355/plan.md) | refuses a policy that would give at least 10 units at risk a level that none of them received. It counts units at risk, so it passes a path on which nobody is left. Item 5 of section 1 covers that case, and a demand under 10 | either order. No sample is refused by one row and widened by the other: a refused fit has no interval |
-| [X343](../X343/plan.md) | working models, which this supplement does not reach | none, apart from nearby lines in the docs |
+| [X343](../../archive/closed/2026-12-29-X343.md) | working models, which this supplement does not reach | none, apart from nearby lines in the docs |
 
 Steps: first the count of flagged fits in the studies not yet replayed (section 5), with the prototype; then tests T1 and T2 with the code, then T3 to T9; the paired check of `boundary-node-ltmle`; the implementation review and the independent review; the study; the docs review; the merge. X353 is the smallest of the four and is S1, so it should not wait for X343 or X334.
 

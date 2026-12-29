@@ -2,7 +2,7 @@
 
 **Problem.** `assess_score` gives a wrong calibration, with an interval and no warning, when the score is in extreme units. The calibration should not depend on the unit: the intercept keeps its value and the slope scales. For a 0/1 score it holds from 2e-10 to 3e9, up to a small drift, and fails at 1e-10 and below and at 1e10.
 
-Found by [X343](../X343/scope.md) while its tests met `tests/unit/test_score_silent_cells.py`. The numbers are the same on cleverly-tmle main `15be3f69`. The data are `frame(pattern(1_200, 0.0, 1.0))` of that module, with `S` multiplied by the unit. The slope and its standard error are read back in the unit 1.
+Found by [X343](../../archive/closed/2026-12-29-X343.md) while its tests met `tests/unit/test_score_silent_cells.py`. The numbers are the same on cleverly-tmle main `15be3f69`. The data are `frame(pattern(1_200, 0.0, 1.0))` of that module, with `S` multiplied by the unit. The slope and its standard error are read back in the unit 1.
 
 | unit | intercept (SE) | slope (SE) |
 | --- | --- | --- |

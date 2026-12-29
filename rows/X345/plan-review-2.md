@@ -115,7 +115,7 @@ Section 1 (plan line 42) lists it under "Already withheld or refused, checked", 
   duration   shown 20  covered 0   mean 2.49,   truth 1.5
 ```
 
-[X343's scope](../X343/scope.md) describes a small group inside a two-regimen model. It does not name this case, and it can read this plan as saying that the case is closed. A point `msm` with a constant arm is withheld under this plan, so the two families would differ.
+[X343's scope](../../archive/closed/2026-12-29-X343.md) describes a small group inside a two-regimen model. It does not name this case, and it can read this plan as saying that the case is closed. A point `msm` with a constant arm is withheld under this plan, so the two families would differ.
 
 **Fix.** Remove the claim. Withhold every coefficient that reads a constant regimen here: at the last node of a horizon, a cell of the working model whose followers with positive weight hold one outcome value counts as a constant cell, and a coefficient whose projection row is nonzero on it takes the status. This is the rule that `_modifier_cells` applies to a point `msm`. Keep only the smaller group inside a regimen for X343. Add the four-regimen fit to T14, with "read only the few-deciding-units check" as the mutation. Correct section 7 of `probes/results.md`.
 
