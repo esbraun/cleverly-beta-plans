@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: the build and its repairs are done, for plan rev 13. One question is open. No hold is set.
+- State: the build and its repairs are done, for plan rev 13. Plan rev 14 answers the last question: direct Riesz fits need a record for r above .3. No hold is set.
 - Branches: `codex/x334` in cleverly-tmle, at `5e7583586` (main `0bee25ffd` merged in).
 - Open PRs: cleverly-tmle 1361.
 - Running jobs: none.
