@@ -2,9 +2,21 @@
 
 ## Current state
 
-- State: the build and its repairs are done, for plan rev 14. No question is open. The hold waits for the review.
+- State: the finished change is reviewed. One repair run is needed ([implementation-review.md](implementation-review.md)). The rule stands.
 - Branches: `codex/x334` in cleverly-tmle, at `b57e86a0e` (main `15be3f699` merged in).
 - Open PRs: cleverly-tmle 1361.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: CI on the new head, then the review of the finished change.
+- Next step: the repair run, a second look at it, then the refits and the study.
+
+## Plan review passes
+
+Moved from the log of row.md, 2026-12-29.
+
+- 2026-12-28: plan review: 0 blockers, 4 majors, 6 minors ([review](plan-review.md)). It found that two policies that differ on few rows can leave the new interval far too short. Plan rev 2 marks those contrasts `experimental`, computes the choice live, and adds three study cells.
+- 2026-12-28: second pass: 1 blocker, 3 minors ([review](plan-review-2.md)). The label of rev 2 missed the samples where one side of the deciding rows has no event. Plan rev 3 withholds the interval there, as the library does for a whole arm. The shown intervals then cover .937 or more at all 4,074 laws searched.
+- 2026-12-28: third pass: 2 blockers, 1 major, 3 minors ([review](plan-review-3.md)). Withholding missed an empty side and took away sound intervals. Plan rev 4 adds the hidden variance instead, with the bound of the library's boundary-node supplement. Over 4,019 laws the lowest coverage is .929, from .216 without it.
+- 2026-12-28: fourth pass: 1 blocker, 4 majors, 4 minors, 1 nit ([review](plan-review-4.md)). A few light events could hide a heavy part without any. Plan rev 5 reads the size of the policies' gap, bounds the hidden error itself, and forms the groups at every node. Over 9,172 laws 53 are under .93, from 1,830 with today's interval. At 41 of them the library's static contrast of the same rows is under .93 too.
+- 2026-12-28: fifth pass: 1 blocker, 1 major, 3 minors, 1 nit ([review](plan-review-5.md)). Two parts of the deciding rows with unlike treatment chances still hid the variance. Plan rev 6 orders the rows by weight. It also takes a finding of X352: two policies with a low correlation fail today too, so MOVER stays only for means that share no row. Over 9,749 laws 90 are under .93, from 2,156 with today's interval.
+- 2026-12-28: sixth pass: 1 blocker, 3 minors, 1 nit ([review](plan-review-6.md)). Two parts of the deciding rows with one treatment chance and unlike risks still hid the variance when the treatment model is constant. Plan rev 7 also orders the rows by the predicted outcome. Over 9,749 laws 27 are under .93, from 2,156 with today's interval.
+- 2026-12-28: seventh pass: no blocker, no major, 3 minors, 1 nit ([review](plan-review-7.md)). Plan rev 8 closes them by text and tests. The plan at commit `3edd4ebb96d7598aec95187cb7f1eb19503eb912` waits for independent review.
