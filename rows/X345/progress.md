@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan phase closed. Plan rev 5 is final. Free for the implementation phase.
-- Branches: none.
+- State: back to the plan. The count of section 5 met the plan's own stop.
+- Branches: cleverly-tmle `codex/x345` at `15be3f69` (main), without a change.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: none.
-- Next step: when X336 and X337 are on main, branch from main and write `studies.md` first, because it can stop the row ([plan.md](plan.md), sections 5 and 8). The finished change needs one independent review before its PR merges. [prototype.patch](probes/prototype.patch) is for probes only.
+- Open decisions: the two questions at the top of [build-report.md](build-report.md).
+- Next step: plan rev 6. Decide what the 16 draws of `longitudinal-repeated-sdr` mean for the rule or the study, keep `_separated` apart from the levels, and finish the count in [studies.md](studies.md) with the scripts in `evidence/`. The report's table gives today's place of each cited line.
 
 ## Log
 
@@ -19,3 +19,4 @@ One dated entry per step, newest last.
 - 2026-12-25: plan review 2: 4 majors, all adopted in plan rev 3. The supplement per level covers with six units or more and fails below.
 - 2026-12-25: plan review 3: 1 major, 6 minors, all adopted in plan rev 4.
 - 2026-12-25: plan review 4: no blocker or major. Plan rev 5 is final.
+- 2026-12-29: the count of studies stopped the build. No library code.

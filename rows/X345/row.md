@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of an estimate that reads a treatment arm whose cost never varies](scope.md)
-status: build started on branch `codex/x345` from cleverly-tmle `15be3f69`; plan rev 5 is final
-owner: local builds
-next: the list of studies (plan section 5), then code and tests, then the review of the finished change
+status: back to the plan: the count of studies stopped the build before any library code
+owner: none
+next: plan rev 6 answers the two questions of the [build report](build-report.md) and finishes [studies.md](studies.md)
+hold: no library code until plan rev 6 settles the study that the rule would stop
 ---
 
 ## Log
@@ -15,3 +16,4 @@ next: the list of studies (plan section 5), then code and tests, then the review
 - 2026-12-25: The [third plan review](plan-review-3.md) found 1 major: the floor on the supplement must not reach static regimens. Plan rev 4 answers it.
 - 2026-12-25: The [fourth plan review](plan-review-4.md) found no blocker or major. Plan rev 5 takes its edits and is final. The plan phase is closed and the row is free.
 - 2026-12-29: claimed for the build. X336 and X337 are on cleverly-tmle main (`15be3f69`).
+- 2026-12-29: the first step of the build stopped the row, as plan section 5 provides ([report](build-report.md), [studies](studies.md)). In the gated study `longitudinal-repeated-sdr` the rule withholds the visit-3 estimates in 16 of 1,000 draws of the control `correction_necessity`. That control reads the standard error, so the run would end with an error, and as failures the 16 draws exceed the 10 allowed. Second question: section 3, line 12 widens `constant_nodes`, which `_separated` also reads, so a constant level could hide a failed solve at another level. Also found: 6 primary draws of three studies get wider intervals, 4 change their label, and 2 draws of the reporting study `longitudinal-sdr` lose their intervals. The count of the other studies is not finished. No library code was written.
