@@ -1,7 +1,7 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: waiting for independent review; built in cleverly-tmle PR 1361 (branch `codex/x334`), plan rev 13
+status: waiting for independent review; built in cleverly-tmle PR 1361 (branch `codex/x334`), plan rev 14
 owner: local builds
 next: full CI on the PR, the review of the finished change ([reports](build-report-final.md)), then the refits and the study (plan section 5)
 hold: the finished change waits for its independent review; no study or refit runs before it
@@ -30,3 +30,4 @@ hold: the finished change waits for its independent review; no study or refit ru
 - 2026-12-28: built and repaired, cleverly-tmle PR 1361 at `e33d5e535`. The review reads rev 11 and 12 too, the wide margin of the new memory prediction, and the shortened interval text in summary tables. 
 - 2026-12-28: plan rev 13 sets the fold weights in the record of a fold-average policy: the estimate's own. The build at `e33d5e535` differs, and its added variance is too small there. The repair is under way. The review reads rev 11 to 13.
 - 2026-12-29: full CI at `e33d5e535` found 17 failing tests, seven tutorials with moved limits and a docs error. All repaired, PR 1361 at `5e7583586` with main merged in; the fold weights of rev 13 are in. Open: the rule for direct Riesz fits (RZ01, RZ02), which keep main's label and add nothing until it is settled ([report](build-report-ci-2.md)).
+- 2026-12-29: plan rev 14 answers the last question of the build. Arm differences from a direct Riesz fit share no row, so they keep MOVER and their label. Above r of .3 the rule holds with the size of the representer. The build at `5e7583586` keeps no record for them, and needs one for that case.
