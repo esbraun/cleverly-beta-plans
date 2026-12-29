@@ -1,1 +1,2 @@
 U6 {'attempts': 8000, 'intervals': 8000, 'corrected': 8000, 'pair_fallbacks': 0, 'shown_fallbacks': 0, 'withheld': 0, 'refused': 0, 'causes': {}, 'plugin_coverage': 0.95025, 'provisional': 20000, 'pass_chance': 0.9942075, 'relative_spread': 0.7058284023722472, 'smoke': False}
+U4 {'attempts': 8000, 'intervals': 8000, 'corrected': 8000, 'pair_fallbacks': 0, 'shown_fallbacks': 0, 'withheld': 0, 'refused': 0, 'causes': {}, 'plugin_coverage': 0.948625, 'provisional': 16000, 'pass_chance': 0.999975, 'relative_spread': 0.7107005403455401, 'smoke': False}
