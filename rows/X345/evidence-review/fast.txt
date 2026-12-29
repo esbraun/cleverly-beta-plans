@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "scratch\fast.py", line 22, in <module>
+    base=fit()
+  File "scratch\fast.py", line 21, in fit
+    return LTMLE({"mix":rule},outcome_learner=LinearRegression(),pseudo_learner=LinearRegression(),random_state=0,n_folds=1,n_bootstrap=30,n_jobs=1).fit(f,outcome="Y",treatment=["A"],baseline=["W"],treatment_probabilities=np.full((n,1),.5))
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tmle\src\cleverly\learners\_settled.py", line 337, in wrapper
+    return method(own, *args, **kwargs)
+  File "tmle\src\cleverly\_warnings.py", line 424, in wrapper
+    result = func(*args, **kwargs)
+  File "tmle\src\cleverly\learners\_keeping.py", line 259, in fit
+    return method(self, *args, **kwargs)
+  File "tmle\src\cleverly\learners\_threads.py", line 469, in carried
+    return method(self, *args, **kwargs)
+  File "tmle\src\cleverly\_cost_check.py", line 441, in wrapper
+    return fit(self, *args, **kwargs)
+  File "tmle\src\cleverly\longitudinal\estimator.py", line 9137, in fit
+    return state.estimator._fit_preflighted(state)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "tmle\src\cleverly\longitudinal\estimator.py", line 9545, in _fit_preflighted
+    result = self._attach_bootstrap(
+        result,
+    ...<10 lines>...
+        widths=fit_widths,
+    )
+  File "tmle\src\cleverly\learners\_threads.py", line 469, in carried
+    return method(self, *args, **kwargs)
+  File "tmle\src\cleverly\longitudinal\estimator.py", line 11458, in _attach_bootstrap
+    fast = self._frequency_replicate(
+        prepared,
+    ...<7 lines>...
+        names=tuple(result.estimates),
+    )
+  File "tmle\src\cleverly\longitudinal\estimator.py", line 11681, in _frequency_replicate
+    return FrequencyReplicate.build(
+           ~~~~~~~~~~~~~~~~~~~~~~~~^
+        prepared,
+        ^^^^^^^^^
+    ...<8 lines>...
+        targeting=self._targeting(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "tmle\src\cleverly\longitudinal\frequency.py", line 377, in build
+    data, inverse = distinct_rows(prepared)
+                    ~~~~~~~~~~~~~^^^^^^^^^^
+  File "tmle\src\cleverly\longitudinal\frequency.py", line 199, in distinct_rows
+    return data.subset(first[order]), np.asarray(rank[inverse.reshape(-1)], dtype=np.int64)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "tmle\src\cleverly\longitudinal\data.py", line 2793, in subset
+    raise DataError(f"subset has {idx.size} rows; need at least {MIN_OBSERVATIONS}")
+cleverly.exceptions.DataError: subset has 6 rows; need at least 10
