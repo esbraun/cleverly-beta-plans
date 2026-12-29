@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: the finished change is reviewed: one repair run is needed ([review](implementation-review.md), [study design](design-review.md)); cleverly-tmle PR 1361 (branch `codex/x334`), plan rev 15
+status: reviewed and repaired; cleverly-tmle PR 1361 (branch `codex/x334`) at `d68f6ab2`, plan rev 15
 owner: local builds
-next: the repair list of the review, a second look at the repair, then the refits and the study (plan section 5)
-hold: no study, refit or merge until the repairs of [implementation-review.md](implementation-review.md) and [design-review.md](design-review.md) are in and checked
+next: the study run ([brief](runner-brief-study.md)) and the scan of the registered contrasts ([script](evidence/contrast_refits.py)), then the full refits it names, then the merge
 ---
 
 ## Log
@@ -27,3 +26,4 @@ hold: no study, refit or merge until the repairs of [implementation-review.md](i
 - 2026-12-29: plan rev 14 answers the last question of the build. Arm differences from a direct Riesz fit share no row, so they keep MOVER and their label. Above r of .3 the rule holds with the size of the representer. The build at `5e7583586` keeps no record for them, and needs one for that case.
 - 2026-12-29: plan rev 14 (direct Riesz fits) is in, and main `15be3f69`: PR 1361 at `b57e86a0e`, no open question on the rule ([report](build-report-riesz.md)). Full CI runs again. The review reads rev 11 to 14.
 - 2026-12-29: independent review of the finished change at `b57e86a0e`: 0 blockers, 1 major, 2 minors in the code ([review](implementation-review.md)). Major: a point contrast of two categorical modified policies orders its rows by the treatment taken and gets an interval 7 to 18 times too long. The [study design review](design-review.md) gave 3 blockers and 3 should-fix, all in the gate code and the runner. Plan rev 15 makes two gate statistics exact. The rule stands.
+- 2026-12-29: the [repair run](build-report-review.md) closes every finding of both reviews at `e1b1e7ee`, main merged at `d68f6ab2`. Checked: the script of the major exits 0, 120 estimates outside it are equal in every bit, and 3,690 draws of the control cells all take the new rule. Hold cleared.

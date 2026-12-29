@@ -46,3 +46,15 @@ B1, B2, B3, S1, S2 and S3 of the [design review](design-review.md), and its nits
 - **Interval text `[.027,.077]`** in tables that mix references: accepted.
 - **Bound ratio and reach** (X340), the critical value of a band and a studentized bootstrap read the curve's SE alone. The plan asks for that. Accepted.
 - **Diagnostic flag of the bootstrap** for a contrast with an added part: right, a bootstrap cannot see that variance.
+
+## Second look, at `e1b1e7ee` and the merge `d68f6ab2`
+
+**Closed: F1, F2, F3, B1, B2, B3, S1, S2, S3 and the nits.** No new finding.
+
+- F1: the nuisance fit predicts the outcome, the response and the intermediate at every treatment level beside the policy columns, and the record reads those. `f1_check.py` exits 0. All added variances there are 0, and the intervals are .023 to .035 long instead of .23 to .42.
+- F2: the masks are combined when both records hold the same rows.
+- F3: a new test fails under mutation 15.
+- `bit.py`: all 120 entries equal those of `b57e86a0e` in every bit.
+- Study module: read in full. The gates follow rev 15. The runner completes a smoke run. On 3,690 draws of the 12 cells with a control or a wide interval, with other seeds, every fit takes the new rule and none is withheld, so the stop for a control on another scale should not fire.
+- The merge with main keeps the fields of both sides in `longitudinal/_memory_guard.py`.
+
