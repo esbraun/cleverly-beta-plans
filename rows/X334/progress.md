@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: merge stopped by a blocker in the rule ([registered-reading.md](registered-reading.md)). Hold set.
+- State: plan final, build not started. The merge was stopped by a blocker in the rule ([registered-reading.md](registered-reading.md)). Hold set.
 - Branches: `codex/x334` in cleverly-tmle, at `d68f6ab2`. `claude/project-thread-8cr0rq` holds the study run and its registration on top.
 - Open PRs: cleverly-tmle 1361. It conflicts with main, and its CI is red at `d68f6ab2`: the hold, the docs check (pages to update or waive in the body), and the missing return type of the study driver. The last is fixed at `f850083a` on the second branch.
 - Running jobs: none. The scan of the registered contrasts is complete.
-- Open decisions: whether to accept the limit 1.3 of the flag although its test on fresh draws failed ([plan](plan.md#how-the-limit-of-the-flag-was-set-and-tested), section 9). It is with Eric. He chose form A on 2026-12-29 ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)).
-- Next step: Eric's answer. The plan (rev 18) is ready otherwise. Then build, declare the three studies, review, run ([order](plan.md#8-order-of-work)).
+- Open decisions: none. On 2026-12-29 Eric chose form A ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)) and accepted the limit 1.3 although its test on fresh draws failed ([plan](plan.md#how-the-limit-of-the-flag-was-set-and-tested)).
+- Next step: the plan (rev 19) is final. Build from `codex/x334` with main merged first, declare the three studies, review, run ([order](plan.md#8-order-of-work)).
 
 ## Plan review passes
 
