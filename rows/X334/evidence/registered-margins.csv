@@ -1,0 +1,155 @@
+study,group,new_rule,needed,mean,upper,largest,added,width,note
+canonical-ltmle,double_robustness/dynamic__both_correct,1.0,inf,1.0,1.0,1.0,0.0,1.017761617159847,
+canonical-ltmle,double_robustness/dynamic__mechanism_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0089388761907125,
+canonical-ltmle,double_robustness/dynamic__outcome_correct,1.0,inf,1.0,1.0,1.0,0.0,1.004134186176589,
+canonical-ltmle,interval_calibration/dynamic__correctly_specified,1.0,1.05,1.0,1.0,1.0,0.0,1.018016263957857,
+canonical-ltmle,root_n_and_efficiency/dynamic__n_2000,1.0,1.3,1.0,1.0,1.0,0.0,1.0170586325481907,
+canonical-ltmle,root_n_and_efficiency/dynamic__n_8000,1.0,1.2,1.0,1.0,1.0,0.0,1.0059016994683403,
+canonical-ltmle,targeting_necessity/dynamic__targeted,1.0,inf,1.0,1.0,1.0,0.0,1.0094585830950114,
+canonical-ltmle,root_n_rate/dynamic__reported_se (other cell),,1.5,,,,,,
+canonical-ltmle-crossfit,double_robustness/dynamic__both_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0176034489221943,
+canonical-ltmle-crossfit,double_robustness/dynamic__mechanism_correct,1.0,inf,1.0,1.0,1.0,0.0,1.010936237564478,
+canonical-ltmle-crossfit,double_robustness/dynamic__outcome_correct,1.0,inf,1.0,1.0,1.0,0.0,1.004041286976601,
+canonical-ltmle-crossfit,interval_calibration/dynamic__correctly_specified,1.0,1.01,1.0,1.0,1.0,0.0,1.0176849153596117,
+canonical-ltmle-crossfit,root_n_and_efficiency/dynamic__n_2000,1.0,1.3,1.0,1.0,1.0,0.0,1.0160708327925705,
+canonical-ltmle-crossfit,root_n_and_efficiency/dynamic__n_8000,1.0,1.2,1.0,1.0,1.0,0.0,1.0059415697290899,
+canonical-ltmle-crossfit,targeting_necessity/dynamic__targeted,1.0,inf,1.0,1.0,1.0,0.0,1.0096532034855723,
+canonical-ltmle-crossfit,root_n_rate/dynamic__reported_se (other cell),,1.5,,,,,,
+canonical-stratified-incremental-msm,stratified_incremental/ate_ipsi[odds x0.5 vs natural course],1.0,1.1701651673976348,1.0,1.0,1.0,0.0,1.0010728050596334,"passed True, ratio 0.979, limit 1.025, margin 1.2"
+canonical-stratified-incremental-msm,stratified_incremental/ate_ipsi[odds x0.5 vs natural course][V=0],1.0,1.1589524613671853,1.0,1.0,1.0,0.0,1.0024337878089866,"passed True, ratio 0.989, limit 1.035, margin 1.2"
+canonical-stratified-incremental-msm,stratified_incremental/ate_ipsi[odds x0.5 vs natural course][V=1],1.0,1.1851106649644858,1.0,1.0,1.0,0.0,1.0036153923168856,"passed True, ratio 0.969, limit 1.013, margin 1.2"
+canonical-stratified-incremental-msm,stratified_incremental/ate_ipsi[odds x0.5 vs natural course][V=2],1.0,1.1675377101396462,1.0,1.0,1.0,0.0,1.0190075773373397,"passed True, ratio 0.979, limit 1.028, margin 1.2"
+canonical-stratified-incremental-msm,stratified_incremental/ate_ipsi[odds x2 vs natural course],1.0,1.1684240486726334,1.0,1.0,1.0,0.0,1.0022843009468847,"passed True, ratio 0.981, limit 1.027, margin 1.2"
+canonical-stratified-incremental-msm,stratified_incremental/ate_ipsi[odds x2 vs natural course][V=0],1.0,1.156938745163638,1.0,1.0,1.0,0.0,1.0031569829706366,"passed True, ratio 0.991, limit 1.037, margin 1.2"
+canonical-stratified-incremental-msm,stratified_incremental/ate_ipsi[odds x2 vs natural course][V=1],1.0,1.1853219372824855,1.0,1.0,1.0,0.0,1.0063020176520574,"passed True, ratio 0.968, limit 1.012, margin 1.2"
+canonical-stratified-incremental-msm,stratified_incremental/ate_ipsi[odds x2 vs natural course][V=2],1.0,1.1782475026144423,1.004691832992965,1.0157325561623678,1.0438684985992868,0.15,1.0222530229063373,"passed True, ratio 0.972, limit 1.018, margin 1.2"
+canonical-stratified-incremental-msm,interval_calibration/v0_ate_x05__correctly_specified,1.0,1.075,1.0,1.0,1.0,0.0,1.0024869053741985,
+canonical-stratified-incremental-msm,interval_calibration/v0_ate_x2__correctly_specified,1.0,1.075,1.0,1.0,1.0,0.0,1.0033476365226064,
+canonical-stratified-incremental-msm,interval_calibration/v1_ate_x05__correctly_specified,1.0,1.03,1.0,1.0,1.0,0.0,1.0035748451939528,
+canonical-stratified-incremental-msm,interval_calibration/v1_ate_x2__correctly_specified,1.0,1.02,1.0,1.0,1.0,0.0,1.0066640149895805,
+canonical-stratified-incremental-msm,interval_calibration/v2_ate_x05__correctly_specified,1.0,1.05,1.0,1.0,1.0,0.0,1.019763590638767,
+canonical-stratified-incremental-msm,interval_calibration/v2_ate_x2__correctly_specified,1.0,1.05,1.0093868281176828,1.0308389574921224,1.0809219194839232,0.2,1.02562583296427,
+deterministic-regimes,binary_dynamic_rule/ate_regime[rule vs never],1.0,1.1250453050251652,1.0,1.0,1.0,0.0,1.0037375246790368,"passed True, ratio 0.999, limit 1.067, margin 1.2"
+deterministic-regimes,double_robustness/both_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0076220264366158,
+deterministic-regimes,double_robustness/outcome_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0009562281062656,
+deterministic-regimes,double_robustness/treatment_correct,1.0,inf,1.0,1.0,1.0,0.0,1.001614299359842,
+deterministic-regimes,interval_calibration/rule__correctly_specified,1.0,1.03,1.0,1.0,1.0,0.0,1.0078614904425887,
+deterministic-regimes,power/alternative,1.0,inf,1.0,1.0,1.0,0.0,1.005367967963376,
+deterministic-regimes,root_n_and_efficiency/n_2000,1.0,1.2,1.0,1.0,1.0,0.0,1.0077655520377704,
+deterministic-regimes,root_n_and_efficiency/n_8000,1.0,1.3,1.0,1.0,1.0,0.0,1.0036670836451704,
+deterministic-regimes,rule_necessity/rule__declared,1.0,inf,1.0,1.0,1.0,0.0,1.007836614393462,
+deterministic-regimes,targeting_necessity/rule__targeted,1.0,inf,1.0,1.0,1.0,0.0,1.0017254506213251,
+deterministic-regimes,type_i_error/sharp_null,1.0,inf,1.0,1.0,1.0,0.0,1.0010172857371926,
+deterministic-regimes,root_n_rate/reported_se (other cell),,1.5,,,,,,
+hazard-mtp,gaussian_classifier/ate_regimen[shift vs natural @ t=1],1.0,1.1573444426142074,1.070514700557952,1.1619238934197063,1.3650568533597058,0.55,1.0738246843267698,"passed True, ratio 0.996, limit 1.037, margin 1.2"
+hazard-mtp,gaussian_classifier/ate_regimen[shift vs natural @ t=2],1.0,1.1741575430721192,1.0071764036133535,1.026734070384572,1.090120484158251,0.15,1.0511321108032892,"passed True, ratio 0.983, limit 1.022, margin 1.2"
+hazard-mtp,gaussian_classifier/ate_regimen[shift vs natural @ t=3],1.0,1.1761564514889304,1.0015359598540554,1.005829372597443,1.0196130526333174,0.1,1.0465985012148908,"passed True, ratio 0.979, limit 1.020, margin 1.2"
+hazard-mtp,gaussian_classifier/ate_regimen[shift vs natural @ t=4],1.0,1.1773113713605987,1.0020471327968548,1.0090960951134913,1.0360896066781489,0.1,1.0378625089450866,"passed True, ratio 0.980, limit 1.019, margin 1.2"
+hazard-mtp,gaussian_classifier/ate_regimen[shift vs natural @ t=5],1.0,1.175148553818202,1.0,1.0,1.0,0.0,1.0439689176908824,"passed True, ratio 0.982, limit 1.021, margin 1.2"
+hazard-mtp,gaussian_density/ate_regimen[shift vs natural @ t=1],1.0,1.160368825551767,1.0,1.0,1.0,0.0,1.0325214022415548,"passed True, ratio 0.994, limit 1.034, margin 1.2"
+hazard-mtp,gaussian_density/ate_regimen[shift vs natural @ t=2],1.0,1.1788051881102277,1.0,1.0,1.0,0.0,1.025851705247486,"passed True, ratio 0.981, limit 1.018, margin 1.2"
+hazard-mtp,gaussian_density/ate_regimen[shift vs natural @ t=3],1.0,1.1515624953022416,1.0,1.0,1.0,0.0,1.0216420667743609,"passed True, ratio 1.002, limit 1.042, margin 1.2"
+hazard-mtp,gaussian_density/ate_regimen[shift vs natural @ t=4],1.0,1.1581231850244191,1.0,1.0,1.0,0.0,1.0201107204298265,"passed True, ratio 0.997, limit 1.036, margin 1.2"
+hazard-mtp,gaussian_density/ate_regimen[shift vs natural @ t=5],1.0,1.1569625002513528,1.0,1.0,1.0,0.0,1.017777960300194,"passed True, ratio 0.997, limit 1.037, margin 1.2"
+hazard-mtp,levels/ate_regimen[shift vs natural @ t=1],1.0,1.1613429027641313,1.002722097408628,1.0064831369716152,1.010894659418008,0.35,1.022096646079623,"passed True, ratio 0.995, limit 1.033, margin 1.2"
+hazard-mtp,levels/ate_regimen[shift vs natural @ t=2],1.0,1.1706701606995609,1.0001774926600535,1.00059174928369,1.0016661134195728,0.35,1.0183669265406254,"passed True, ratio 0.985, limit 1.025, margin 1.2"
+hazard-mtp,levels/ate_regimen[shift vs natural @ t=3],1.0,1.1498349432275987,1.0,1.0,1.0,0.0,1.0178380996499026,"passed True, ratio 1.006, limit 1.044, margin 1.2"
+hazard-mtp,levels/ate_regimen[shift vs natural @ t=4],1.0,1.1503434726993338,1.0,1.0,1.0,0.0,1.0173542359274825,"passed True, ratio 1.006, limit 1.043, margin 1.2"
+hazard-mtp,levels/ate_regimen[shift vs natural @ t=5],1.0,1.1767892425413018,1.0,1.0,1.0,0.0,1.0160486833218108,"passed True, ratio 0.983, limit 1.020, margin 1.2"
+hazard-mtp,vector/ate_regimen[shift vs natural @ t=1],1.0,1.1856152780690297,1.005562045622632,1.0204871059175502,1.0560633719578263,0.1,1.0506103128055406,"passed True, ratio 0.973, limit 1.012, margin 1.2"
+hazard-mtp,double_robustness/gaussian_classifier_contrast__mechanism_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0136708931554659,
+hazard-mtp,double_robustness/gaussian_crossfit_contrast__mechanism_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0188152690947079,
+hazard-mtp,double_robustness/gaussian_density_contrast__mechanism_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0084720414690167,
+hazard-mtp,double_robustness/levels_contrast__both_correct,1.0,inf,1.0,1.0,1.0,0.0,1.015554138952366,
+hazard-mtp,double_robustness/levels_contrast__mechanism_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0107660583493534,
+hazard-mtp,double_robustness/levels_contrast__outcome_correct,1.0,inf,1.004721204892285,1.0229189151621143,1.0934031369710473,0.15,1.0110611059206325,
+hazard-mtp,double_robustness/vector_contrast__mechanism_correct,1.0,inf,1.001512258208447,1.0070114354229958,1.028244648821508,0.1,1.0541009421212377,
+hazard-mtp,interval_calibration/gaussian_classifier_contrast__correctly_specified,1.0,1.03,1.0,1.0,1.0,0.0,1.0349480151916928,
+hazard-mtp,interval_calibration/gaussian_crossfit_contrast__correctly_specified,1.0,1.05,1.0,1.0,1.0,0.0,1.0288394711983764,
+hazard-mtp,interval_calibration/gaussian_density_contrast__correctly_specified,1.0,1.05,1.0,1.0,1.0,0.0,1.0175334815975372,
+hazard-mtp,interval_calibration/levels_contrast__correctly_specified,1.0,1.05,1.0,1.0,1.0,0.0,1.015168564089048,
+hazard-mtp,interval_calibration/vector_contrast__correctly_specified,1.0,1.075,1.0019276701059607,1.0089382465426158,1.0360075166795935,0.1,1.0529866376239654,
+hazard-mtp,power/levels_contrast__alternative,1.0,inf,1.0,1.0,1.0,0.0,1.0145391873399334,
+hazard-mtp,root_n_and_efficiency/levels_contrast__n_2000,1.0,1.3,1.0000497058521447,1.0002434949395798,1.0009941170428933,0.05,1.0159347458861032,
+hazard-mtp,root_n_and_efficiency/levels_contrast__n_8000,1.0,1.3,1.0,1.0,1.0,0.0,1.006984035557715,
+hazard-mtp,targeting_necessity/levels_contrast__targeted,1.0,inf,1.0,1.0,1.0,0.0,1.011240744833338,
+hazard-mtp,root_n_rate/levels_contrast__reported_se (other cell),,1.5,,,,,,
+hazard-multinode,base/ate_regimen[policy vs never @ t=1],1.0,1.1568147129621986,1.0,1.0,1.0,0.0,1.004047369589265,"passed True, ratio 0.998, limit 1.037, margin 1.2"
+hazard-multinode,base/ate_regimen[policy vs never @ t=2],1.0,1.1583735576166112,1.0,1.0,1.0,0.0,1.0079298676655077,"passed True, ratio 0.999, limit 1.036, margin 1.2"
+hazard-multinode,base/ate_regimen[policy vs never @ t=3],1.0,1.1874871355651395,1.0001998842109452,1.0007362484403248,1.0020146386696143,0.1,1.018160186333267,"passed True, ratio 0.974, limit 1.011, margin 1.2"
+hazard-multinode,base/ate_regimen[rule vs never @ t=1],1.0,1.1677127556538132,1.0,1.0,1.0,0.0,1.0092657856155458,"passed True, ratio 0.989, limit 1.028, margin 1.2"
+hazard-multinode,base/ate_regimen[rule vs never @ t=2],1.0,1.1703608819348017,1.0,1.0,1.0,0.0,1.0078450388544602,"passed True, ratio 0.987, limit 1.025, margin 1.2"
+hazard-multinode,base/ate_regimen[rule vs never @ t=3],1.0,1.1846502758614659,1.0,1.0,1.0,0.0,1.0150787560874694,"passed True, ratio 0.974, limit 1.013, margin 1.2"
+hazard-multinode,base/ate_regimen[stay vs never @ t=1],1.0,1.1576927650545854,1.0,1.0,1.0,0.0,1.003926090215006,"passed True, ratio 0.999, limit 1.037, margin 1.2"
+hazard-multinode,base/ate_regimen[stay vs never @ t=2],1.0,1.1556731667663869,1.0,1.0,1.0,0.0,1.0071868929301253,"passed True, ratio 0.999, limit 1.038, margin 1.2"
+hazard-multinode,base/ate_regimen[stay vs never @ t=3],1.0,1.1844991331091217,1.0,1.0,1.0,0.0,1.0185637846900422,"passed True, ratio 0.975, limit 1.013, margin 1.2"
+hazard-multinode,four/ate_regimen[policy vs never @ t=1],1.0,1.1576090972475594,1.0,1.0,1.0,0.0,1.0115523222873901,"passed True, ratio 0.997, limit 1.037, margin 1.2"
+hazard-multinode,four/ate_regimen[policy vs never @ t=2],1.0,1.120161782260503,1.0,1.0,1.0,0.0,1.0238438175836673,"passed True, ratio 1.032, limit 1.071, margin 1.2"
+hazard-multinode,four/ate_regimen[policy vs never @ t=3],1.0,1.1660982376261086,1.0,1.0,1.0,0.0,1.0196477743112389,"passed True, ratio 0.989, limit 1.029, margin 1.2"
+hazard-multinode,four/ate_regimen[policy vs never @ t=4],1.0,1.153984717634503,1.0,1.0,1.0,0.0,1.0118883053765657,"passed True, ratio 1.000, limit 1.040, margin 1.2"
+hazard-time-varying,three_arm/ate_regimen[up vs natural @ t=1],1.0,1.1734888362138776,1.0484623356997376,1.1276537790429095,1.3364124095775236,0.55,1.0377792942625235,"passed True, ratio 0.986, limit 1.023, margin 1.2"
+hazard-time-varying,three_arm/ate_regimen[up vs natural @ t=2],1.0,1.1749008024736007,1.0002181323094264,1.0010685686134015,1.0043626461885298,0.05,1.0206742937573094,"passed True, ratio 0.984, limit 1.021, margin 1.2"
+hazard-time-varying,three_arm/ate_regimen[up vs natural @ t=3],1.0,1.1635659811209318,1.0,1.0,1.0,0.0,1.010134774978864,"passed True, ratio 0.995, limit 1.031, margin 1.2"
+hazard-time-varying,three_arm/ate_regimen[up vs natural @ t=4],1.0,1.1376533029860962,1.0,1.0,1.0,0.0,1.0042910374800187,"passed True, ratio 1.015, limit 1.055, margin 1.2"
+hazard-time-varying,three_arm/ate_regimen[up vs natural @ t=5],1.0,1.1720032376402894,1.0,1.0,1.0,0.0,1.0059351015030846,"passed True, ratio 0.986, limit 1.024, margin 1.2"
+hazard-time-varying,double_robustness/three_arm_contrast__mechanism_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0128953760604722,
+hazard-time-varying,interval_calibration/three_arm_contrast__correctly_specified,1.0,1.075,1.0,1.0,1.0,0.0,1.006640824039847,
+hazard-time-varying-multinode,multinode/ate_regimen[policy vs never @ t=1],1.0,1.1433349620274564,1.0,1.0,1.0,0.0,1.0167156137781022,"passed True, ratio 1.009, limit 1.050, margin 1.2"
+hazard-time-varying-multinode,multinode/ate_regimen[policy vs never @ t=2],1.0,1.1561744476219542,1.0011778825413469,1.003587195269813,1.0116919181850155,0.3,1.0382532806447098,"passed True, ratio 1.000, limit 1.038, margin 1.2"
+hazard-time-varying-multinode,multinode/ate_regimen[policy vs never @ t=3],1.0,1.1855897299401505,1.3035867101735028,1.5707954515258875,1.9836092860996133,0.85,1.0787383418581131,"passed True, ratio 0.974, limit 1.012, margin 1.2"
+hazard-time-varying-multinode,multinode/ate_regimen[rule vs never @ t=1],1.0,1.147479671037408,1.0,1.0,1.0,0.0,1.0209810724690995,"passed True, ratio 1.008, limit 1.046, margin 1.2"
+hazard-time-varying-multinode,multinode/ate_regimen[rule vs never @ t=2],1.0,1.1788085699524289,1.01324542161441,1.0376245405461195,1.106428661621738,0.3,1.0241041233224384,"passed True, ratio 0.981, limit 1.018, margin 1.2"
+hazard-time-varying-multinode,multinode/ate_regimen[rule vs never @ t=3],1.0,1.1491052440163299,1.405485772933021,1.6790602921399627,2.112529279178689,0.95,1.0303444571564293,"passed True, ratio 1.005, limit 1.044, margin 1.2"
+hazard-time-varying-multinode,double_robustness/multinode_policy__both_correct,1.0,inf,1.279520227774984,1.563017451578384,2.023751242274694,1.0,1.0940826457749715,
+hazard-time-varying-multinode,double_robustness/multinode_policy__continuation_wrong,1.0,inf,1.2153486258957806,1.4172517475375144,1.8471056513607773,0.85,1.1011560033503522,
+hazard-time-varying-multinode,double_robustness/multinode_policy__mechanism_correct,1.0,inf,1.0585868400470801,1.1520308022063248,1.4277724575663822,0.8,1.023436097803605,
+hazard-time-varying-multinode,double_robustness/multinode_policy__outcome_correct,1.0,inf,1.0209231488406243,1.0314333543245453,1.038594635577301,1.0,1.0246405172502122,
+hazard-time-varying-multinode,double_robustness/multinode_policy__outcome_correct_untargeted,1.0,inf,1.0040602285533526,1.0070498834901296,1.0146475295828585,0.95,1.0107149255818242,
+hazard-time-varying-multinode,double_robustness/multinode_rule__both_correct,1.0,inf,1.4399556399447713,1.7531165696539448,2.2729886572023403,1.0,1.0485553202276683,
+hazard-time-varying-multinode,double_robustness/multinode_rule__outcome_correct,1.0,inf,1.0758087207900648,1.1081466399477633,1.1270525867332324,1.0,1.0050814880279906,
+hazard-time-varying-multinode,double_robustness/multinode_rule__outcome_correct_untargeted,1.0,inf,1.015530549995801,1.0274313862037072,1.0384805053729667,0.95,1.0018606827571264,
+hazard-time-varying-multinode,interval_calibration/crossfit_policy__correctly_specified,1.0,1.075,1.3500153342243508,1.618564735435855,2.3377600204373965,1.0,1.0576531383065129,
+hazard-time-varying-multinode,interval_calibration/multinode_policy__correctly_specified,1.0,1.1,1.3049638380284807,1.5157830188894372,1.7236162031624107,0.95,1.1231086908142565,
+hazard-time-varying-multinode,interval_calibration/multinode_rule__correctly_specified,1.0,1.075,1.4853888608041692,1.716210249579822,2.0760405833077282,1.0,1.0630484072854,
+hazard-time-varying-multinode,root_n_and_efficiency/multinode_policy__n_2000,1.0,1.3,1.3278549843874112,1.5842960806609603,2.2323714202280565,0.95,1.1037902582490955,
+hazard-time-varying-multinode,root_n_and_efficiency/multinode_policy__n_8000,1.0,1.3,1.140116234683147,1.2838472186536671,1.4771403925494557,0.85,1.0702428160193207,
+hazard-time-varying-multinode,root_n_rate/multinode_policy__reported_se (other cell),,1.3,,,,,,
+incremental-interventions,binary_incremental_odds/ate_ipsi[odds x0.5 vs natural course],1.0,1.154619094363208,1.0,1.0,1.0,0.0,1.0050610033238572,"passed True, ratio 0.993, limit 1.039, margin 1.2"
+incremental-interventions,binary_incremental_odds/ate_ipsi[odds x2 vs natural course],1.0,1.1476406593958073,1.0,1.0,1.0,0.0,1.0064541665208,"passed True, ratio 0.999, limit 1.046, margin 1.2"
+incremental-interventions,interval_calibration/contrast__correctly_specified,1.0,1.05,1.0,1.0,1.0,0.0,1.0066022454919157,
+incremental-interventions,mechanism_requirement/both_correct,1.0,inf,1.0,1.0,1.0,0.0,1.0065253614791565,
+incremental-interventions,mechanism_requirement/outcome_wrong,1.0,inf,1.0,1.0,1.0,0.0,1.0010859227673097,
+incremental-interventions,power/alternative,1.0,inf,1.0,1.0,1.0,0.0,1.0046080990879591,
+incremental-interventions,root_n_and_efficiency/contrast__n_2000,1.0,1.2,1.0,1.0,1.0,0.0,1.0065773136848088,
+incremental-interventions,root_n_and_efficiency/contrast__n_8000,1.0,1.3,1.0,1.0,1.0,0.0,1.0031670003396478,
+incremental-interventions,targeting_necessity/mechanism__targeted,1.0,inf,1.0,1.0,1.0,0.0,1.0007118850710042,
+incremental-interventions,targeting_necessity/outcome__targeted,1.0,inf,1.0,1.0,1.0,0.0,1.0011638189500807,
+incremental-interventions,type_i_error/sharp_null,1.0,inf,1.0,1.0,1.0,0.0,1.000428539589004,
+incremental-interventions,root_n_rate/contrast__reported_se (other cell),,1.5,,,,,,
+learned-rule-contrast,conservative_coverage/misspecified_limit_stacked_contrast_0__declared,1.0,inf,1.0,1.0,1.0,0.0,1.0011753682700029,
+learned-rule-contrast,conservative_coverage/misspecified_limit_stacked_contrast_1__declared,1.0,inf,1.0,1.0,1.0,0.0,1.0028408888673406,
+learned-rule-contrast,interval_calibration/non_exceptional_stacked_contrast_0__declared,1.0,1.075,1.0,1.0,1.0,0.0,1.0011635810908566,
+learned-rule-contrast,interval_calibration/non_exceptional_stacked_contrast_1__declared,1.0,1.05,1.0,1.0,1.0,0.0,1.0027486667757128,
+long-horizon-categorical-ltmle,categorical_k3/ate_regimen[mix vs low],1.0,1.1558243312227465,1.0,1.0,1.0,0.0,1.0018914417845515,"passed True, ratio 0.997, limit 1.038, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k3/ate_regimen[mix vs mixlast],1.0,1.1434936462349494,1.0,1.0,1.0,0.0,1.0039297434302228,"passed True, ratio 1.004, limit 1.049, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k3/ate_regimen[mixlast vs low],1.0,1.1657205512080453,1.0,1.0,1.0,0.0,1.002177201379484,"passed True, ratio 0.988, limit 1.029, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k3/ate_regimen[respond vs low],1.0,1.1575986429624163,1.0,1.0,1.0,0.0,1.0036558408733243,"passed True, ratio 0.995, limit 1.037, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k4/ate_regimen[mix vs low],1.0,1.1635275993691714,1.0,1.0,1.0,0.0,1.0026072564962656,"passed True, ratio 0.987, limit 1.031, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k4/ate_regimen[mix vs mixlast],1.0,1.165029705856541,1.0058279759316653,1.0181565372705905,1.053534215269978,0.2,1.0051788258591128,"passed True, ratio 0.987, limit 1.030, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k4/ate_regimen[mixlast vs low],1.0,1.1774323750075624,1.0,1.0,1.0,0.0,1.001200499662369,"passed True, ratio 0.977, limit 1.019, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k4/ate_regimen[respond vs low],1.0,1.1589116585398929,1.0,1.0,1.0,0.0,1.00452437010077,"passed True, ratio 0.993, limit 1.035, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k5/ate_regimen[mix vs low],1.0,1.198988260494505,1.0006087595935431,1.0023541030363545,1.0086783934429602,0.2,1.0108218300092637,"passed True, ratio 0.960, limit 1.001, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k5/ate_regimen[mix vs mixlast],1.0,1.1715511958583353,1.1492323628027372,1.2642433360681102,1.4004309552141259,0.8,1.0370618408591006,"passed True, ratio 0.981, limit 1.024, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k5/ate_regimen[mixlast vs low],1.0,1.190653427478478,1.0,1.0,1.0,0.0,1.0086134309783528,"passed True, ratio 0.967, limit 1.008, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k5/ate_regimen[respond vs low],1.0,1.1649903240239123,1.0261255338871214,1.0578922955070715,1.1304834473790173,0.65,1.0188544971212532,"passed True, ratio 0.990, limit 1.030, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k5_crossfit/ate_regimen[mix vs low],1.0,1.1942462394052855,1.0005749853705272,1.0022245007699906,1.0082191652116577,0.2,1.010878136585918,"passed True, ratio 0.963, limit 1.005, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k5_crossfit/ate_regimen[mix vs mixlast],1.0,1.1726446178701224,1.1483174992228105,1.2626474641547796,1.3936778648477892,0.8,1.037398035563632,"passed True, ratio 0.980, limit 1.023, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k5_crossfit/ate_regimen[mixlast vs low],1.0,1.1868363004888878,1.0,1.0,1.0,0.0,1.0086153517088028,"passed True, ratio 0.970, limit 1.011, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k5_crossfit/ate_regimen[respond vs low],1.0,1.1602896195955112,1.0278336321225678,1.0605872377036836,1.1254066212444036,0.65,1.0194840705054529,"passed True, ratio 0.992, limit 1.034, margin 1.2"
+long-horizon-categorical-ltmle,categorical_k5_mix/ate_regimen[mix vs low],1.0,1.1471106668057343,1.0,1.0,1.0,0.0,1.0070965485165937,"passed True, ratio 1.002, limit 1.046, margin 1.2"
+long-horizon-ltmle,binary_k3/ate_regimen[respond vs never],1.0,1.160526305734073,1.0,1.0,1.0,0.0,1.0070795908647825,"passed True, ratio 1.000, limit 1.034, margin 1.2"
+long-horizon-ltmle,binary_k4/ate_regimen[respond vs never],1.0,1.160156260623786,1.0,1.0,1.0,0.0,1.0125134835196294,"passed True, ratio 1.000, limit 1.034, margin 1.2"
+long-horizon-ltmle,binary_k5/ate_regimen[coin vs coinlast],1.0,1.1637492523739723,1.0,1.0,1.0,0.0,1.005204600394423,"passed True, ratio 0.997, limit 1.031, margin 1.2"
+long-horizon-ltmle,binary_k5/ate_regimen[coin vs never],1.0,1.1177217302331894,1.0,1.0,1.0,0.0,1.0285284317499783,"passed True, ratio 1.038, limit 1.074, margin 1.2"
+long-horizon-ltmle,binary_k5/ate_regimen[coinlast vs never],1.0,1.111751650890289,1.0,1.0,1.0,0.0,1.0259369224601667,"passed True, ratio 1.044, limit 1.079, margin 1.2"
+long-horizon-ltmle,binary_k5/ate_regimen[respond vs never],1.0,1.135363499328465,1.0,1.0,1.0,0.0,1.0205695235922558,"passed True, ratio 1.020, limit 1.057, margin 1.2"
