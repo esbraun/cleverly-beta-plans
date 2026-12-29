@@ -2,9 +2,9 @@
 order: 298
 priority: S3
 title: [Soften the df hold at the arm count floor](scope.md)
-status: S3, merged in cleverly-tmle #1317; the registration of the few_cluster_point_estimands rerun is reviewed and checked, two majors to fix before its merge
+status: done, merged in cleverly-tmle #1317 and #1366
 owner: Claude thread "Implement narrower few-cluster intervals [X313]"
-next: Fix the findings that [the check](rerun-independent-review-check.md) lists for the merge, read the last DRTMLE fit on 8,000 draws, merge the registration, then close the row.
+next: nothing
 ---
 
 ## Log
@@ -39,3 +39,4 @@ next: Fix the findings that [the check](rerun-independent-review-check.md) lists
 - 2026-12-25: Merged as cleverly-tmle #1317 (`9d282be41fe`). The rows that wait on it may go. The rerun of `few_cluster_point_estimands` keeps this row open.
 - 2026-12-29: Independent review of the rerun's registration and its [check](rerun-independent-review-check.md) landed. The review found 4 blockers, 4 majors and 4 minors; the check confirms no blocker, 2 majors and 10 minors or nits. Majors, both found by the review of the finished change: the coverage test of the later-code reading ignored shown intervals that stop covering, and the text claimed gates that were not established. The corrected test passes the same cells. No hold and no repeat, unless the last fit fails.
 - 2026-12-29: the independent review of the rerun's registration is [checked](rerun-independent-review-check.md) and its findings are fixed. Every cell of the later-code screen stands. cleverly-tmle PR 1366 is open.
+- 2026-12-29: cleverly-tmle #1366 merged (`3447345d2c1`): the rerun of `few_cluster_point_estimands` is registered, and four `DRTMLE` entries rise. X343 landed first and was screened too: 38 of 215,600 draws lose a hit, and every cell stands. Two limits stay open, with no row: many entries read lower in the rerun than they ship, since a rerun never lowers one; and the `DRTMLE` label does not check the guard, the fold count or the reduced learners, which the study fixed.

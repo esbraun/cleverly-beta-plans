@@ -11,3 +11,4 @@ cleverly-tmle  claude/pgf-rule-rerun-hold  X119 (closed 2026-11-26) part (e): pa
 cleverly-tmle  claude/x165-few-folds-ckpt  X165-F10b (closed 2026-12-18): raw chunks and reps of the snmm_few_folds study, cited by sha256 in tests/canonical/snmm_few_folds/primary/{sizing,decision}.json on main
 cleverly-tmle  claude/x165-repeated-ckpt  X165-F10b (closed 2026-12-18): shard checkpoints and support records of the structural-nested-mean-repeated run (#1214)
 cleverly-beta-plans  tracker-view  the generated tracker, rebuilt by .github/workflows/tracker-view.yml
+cleverly-beta-plans  claude/x313-sas-out  X313 (closed 2026-12-29): carried units of sparse-arm-support revision X313, cited at 93a14ac6fc78 by its provenance.json in cleverly-tmle
