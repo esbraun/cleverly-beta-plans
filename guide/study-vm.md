@@ -160,8 +160,8 @@ transport files outside the driver's inputs. On the designated merge runner use 
 tree and environment and the driver's own `--merge D1 ... Dk` in index order, checking
 every key exactly once, no gaps, matching run keys and complete shards. Push only declared
 results to the named results branch. Report the commit and relative snapshot labels to
-the row for review. Keep the final review copy private. Clean up scratch and temporary
-copies after verification. The operator deletes each VM as soon as its work is backed up
+the row for review. Keep the final review copy private. Delete the run's snapshots, scratch and
+temporary copies once [the run is finished](studies.md#scratch-and-caches). The operator deletes each VM as soon as its work is backed up
 and checks for leftover disks, even after a budget stop.
 
 ```powershell
