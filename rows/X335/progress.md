@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 5 is final and X332 is on cleverly-tmle main (`58e878ae`), with the formula of section 2. The code can start.
-- Branches: plans only. None in cleverly-tmle.
-- Open PRs: none.
-- Running jobs: none.
-- Open decisions: none. The label (plan section 2b) is the coordinator's choice, and the owner can change it until the code merges.
-- Next step: the implementation, in a fresh session.
+- State: code reviewed and clean ([implementation-review.md](implementation-review.md)).
+- Branches: cleverly-tmle `claude/project-thread-o6u2nc` at `45ae2b06` holds `codex/x335` (`a764d66b`), the tutorial repair and the review's fixes. `codex/x335` takes it with the next push that is ready for CI.
+- Open PRs: cleverly-tmle 1362 (label full-ci). On its next head, read the 3.11 shard 5/6 of the tests: it timed out in checkout at `a764d66b`.
+- Running jobs: the sizing pilot, four runners, branches `x335-pilot-A` to `x335-pilot-D` of this repo, folder `evidence/pilot/`; the repair run for the study's registered form.
+- Open decisions: how to treat the older adaptive three-node study ([implementation-review.md](implementation-review.md), The older studies). A new cell on its law changes the study's cells, the pilot and the sizes.
+- Next step: read the pilot, set the sizes, look at the repair, declare, run, read, merge.
 
 ## Log
 
@@ -20,3 +20,6 @@ One dated entry per step, newest last.
 - 2026-12-28: independent challenge and its check. New draws of the rare arm and no effect are described in the check; scripts in `evidence-review/`.
 - 2026-12-28: independent challenge, its check, and plan rev 4.
 - 2026-12-28: the challenge's repeat, 4 minors, plan rev 5 final.
+- 2026-12-28: built, pushed, and merged with main. The conflicts were text only: both sides' entries stay, and the support cases of G47 and T57 are gone.
+- 2026-12-29: review of the finished change; fixes pushed; pilot briefed (about 76 CPU-hours).
+- 2026-12-29: forecast of the older studies finished; pages and ledger corrected at `45ae2b06`. The pilot still runs on `4b969a50`, whose library code is the same.

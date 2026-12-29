@@ -1,6 +1,6 @@
 # X347 Withhold the hazard-survival interval of a regimen whose followers have no event
 
-Opened on 2026-12-25 from finding 3 of the [independent review of X337](../X337/independent-review-check.md). Checked on cleverly-tmle `36006ebb` and `6d0e6ed6`: the defect is older than X337, and X337 does not repair it.
+Opened on 2026-12-25 from finding 3 of the [independent review of X337](../../archive/closed/2026-12-29-X337.md). Checked on cleverly-tmle `36006ebb` and `6d0e6ed6`: the defect is older than X337, and X337 does not repair it.
 
 ## Finding
 
@@ -12,7 +12,7 @@ S2. The interval is wrong, but every such fit reads `experimental`, reports `max
 
 ## Evidence
 
-Rule A = W, one visit ([f3.py](../X337/evidence-review/f3.py)):
+Rule A = W, one visit ([f3.py](probes/f3.py)):
 
 | input | before X337 | with X337 |
 | --- | --- | --- |

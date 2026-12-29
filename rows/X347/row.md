@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [Withhold the hazard-survival interval of a regimen whose followers have no event](scope.md)
-status: free; plan rev 6 final; waits for the code of X337 in cleverly-tmle main
-owner: none
-next: implement by [plan.md](plan.md), section 8, once X337 is on main. Add the two T15 cases of [the check of the second repeat](independent-plan-review-repeat-2-check.md). No further plan review is due
+status: build started on branch `codex/x347` from cleverly-tmle `15be3f69`; plan rev 6 is final
+owner: local builds
+next: the count of studies (plan section 5), then code and tests with the two T15 cases of [the check of the second repeat](independent-plan-review-repeat-2-check.md), then the review of the finished change
 ---
 
 ## Log
@@ -19,3 +19,5 @@ next: implement by [plan.md](plan.md), section 8, once X337 is on main. Add the 
 - 2026-12-28: [repeat](independent-plan-review-repeat.md) of B2, B3 and B4 on rev 5 and its [check](independent-plan-review-repeat-check.md): 0 blockers, 1 major, 3 minors, all found by the repeat. The major: a policy can give most of its mass to a level that only rows of weight 0 received. The hold rested on B2, whose repair is sound, so it is lifted. The refusal that the fix adds gets its own short repeat on rev 6. Code need not wait for it, the merge does.
 - 2026-12-28: Plan rev 6, final. No study run needed. Owner released for the implementation.
 - 2026-12-28: [second repeat](independent-plan-review-repeat-2.md), on the refusal that rev 6 adds, and its [check](independent-plan-review-repeat-2-check.md): 0 blockers, 0 majors for this row, 2 minors. T15 gains two cases. The gap it found on unseen treatment histories exists without weights too and is the new row X355. The merge waits for no further plan review.
+- 2026-12-29: claimed for the build. X337 is on cleverly-tmle main (`15be3f69`).
+- 2026-12-29: the [count of studies](studies.md) is done. No registered hazard or band draw is affected. Taken literally, the screen for followers of weight 0 flags all 5,600 draws of `replicate_weight_ltmle`, whose survey refits set some weights to 0. Each refit keeps 125 or more weighted followers in both regimens, so the new check cannot refuse one. The plan's section 5 now says that such a draw counts only when the check could decide differently. The build must show on the first five draws that nothing moves, and the review of the finished change reads this ruling.

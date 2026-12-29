@@ -10,11 +10,11 @@ Code is cited at cleverly-tmle `e59fdeb8` (the X337 branch), because this row is
 
 | source | what it gives |
 | --- | --- |
-| [finding 3 of the X337 review](../X337/independent-review-check.md) | the defect, on one node and one cause |
+| [finding 3 of the X337 review](../../archive/closed/2026-12-29-X337.md) | the defect, on one node and one cause |
 | `docs/technical-reference/longitudinal-tmle.md:1332`, "A node with no event", and `:1634`, "A hazard cell with no event" | the shipped rules: a node regression without events is held at a constant, and an estimate at its bound is withheld |
 | `docs/roadmap.md`, F31 and F41 | the limits those rules record |
 | [X345](../X345/plan.md), sections 1, 2.2 and 2.2a | the neighbour row. It leaves the hazard walks alone |
-| [X337](../X337/plan.md) | the outcome floor and the separation status that this row reads |
+| [X337](../../archive/closed/2026-12-29-X337.md) | the outcome floor and the separation status that this row reads |
 
 No paper was read. Section 2 is arithmetic on the score and on the plug-in variance.
 
@@ -188,7 +188,7 @@ One module, `tests/unit/test_hazard_limit_targets.py`, library tier. A test that
 
 **No new study.** The row shows no interval that is hidden today and derives none. It removes intervals and returns the estimate of a method whose rule ships. The critical value of the bootstrap band only rises, or the band is withheld. In 200-draw bands on 400 rows with rule risk .02, joint coverage was .864 with these draws left out, and .990 with them counted.
 
-**First step: count the existing draws.** A registered study could lose fits. From the laws and seeds alone, without fitting, count, for each registered hazard study, the draws with a limit target. Leave out limit 0 only when the shipped rule holds the cause in every cell the regimen *reads*, taken or not, since nothing changes there. Count also the draws with a zero standard error in the studies of the bootstrap band, on both survival models, and draws with a follower of weight 0 (none is expected without observation weights). A draw counts whole, because the other estimates beside such a target move. Include static arms with a full node, stochastic regimens, bounded fits with covariates after baseline, and restricted means, which read every horizon. The likely ones have a rule, a policy or `node_bounds`: `point_survival_curve_properties`, `hazard_multinode_properties`, `hazard_mtp_properties`, `survival_node_bounds_properties`, `option_ratio_trim_hazard`, and their `canonical_*` partners. List any other from `git grep` over `tests/studies` for hazard fits. The table goes in `studies.md`.
+**First step: count the existing draws.** A registered study could lose fits. From the laws and seeds alone, without fitting, count, for each registered hazard study, the draws with a limit target. Leave out limit 0 only when the shipped rule holds the cause in every cell the regimen *reads*, taken or not, since nothing changes there. Count also the draws with a zero standard error in the studies of the bootstrap band, on both survival models, and draws with a follower of weight 0 (none is expected without observation weights). A draw counts whole, because the other estimates beside such a target move. A draw with followers of weight 0 counts only when the new check could decide differently: a fit, refit or training complement in which a regimen has no follower of positive weight at a node it reads, or a policy asks, on a row of positive weight, for a level that no such follower received (ruling of 2026-12-29, after the first count). Include static arms with a full node, stochastic regimens, bounded fits with covariates after baseline, and restricted means, which read every horizon. The likely ones have a rule, a policy or `node_bounds`: `point_survival_curve_properties`, `hazard_multinode_properties`, `hazard_mtp_properties`, `survival_node_bounds_properties`, `option_ratio_trim_hazard`, and their `canonical_*` partners. List any other from `git grep` over `tests/studies` for hazard fits. The table goes in `studies.md`.
 
 | count in a study | reading |
 | --- | --- |
