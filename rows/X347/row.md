@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [Withhold the hazard-survival interval of a regimen whose followers have no event](scope.md)
-status: built; the finished change waits for independent review, cleverly-tmle PR 1365 (branch `codex/x347`)
-owner: local builds
-next: the independent review of the finished change, with the open question at the top of the [build report](build-report.md) and the ruling in plan section 5, then the merge
-hold: no merge until the independent review of the finished change is in
+status: reviewed, no blocker or major ([review](independent-review.md)); cleverly-tmle PR 1365 waits for PR 1363 (X343) and its CI
+owner: the review session
+next: merge main with X343, push, merge on green CI, then `close-row`
 ---
 
 ## Log
@@ -23,3 +22,4 @@ hold: no merge until the independent review of the finished change is in
 - 2026-12-29: claimed for the build. X337 is on cleverly-tmle main (`15be3f69`).
 - 2026-12-29: the [count of studies](studies.md) is done. No registered hazard or band draw is affected. Taken literally, the screen for followers of weight 0 flags all 5,600 draws of `replicate_weight_ltmle`, whose survey refits set some weights to 0. Each refit keeps 125 or more weighted followers in both regimens, so the new check cannot refuse one. The plan's section 5 now says that such a draw counts only when the check could decide differently. The build must show on the first five draws that nothing moves, and the review of the finished change reads this ruling.
 - 2026-12-29: built ([report](build-report.md)), cleverly-tmle PR 1365. 40 planted faults each made a test fail, fits outside the change are bit-identical, and [no registered draw](studies.md) could change. One question on test T15 goes to the review. Hold set until that review.
+- 2026-12-29: [independent review](independent-review.md) of the finished change: 0 blockers, 0 majors, 4 minors, fixed in `3bea0ad7`, which changes no number, label or refusal. The hold is lifted. The open question on T15 is an older defect of `constant_target` and is now X382.
