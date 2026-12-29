@@ -21,7 +21,7 @@ The limit was a blocker, or more than one missed major. One major was missed, so
 
 ## What was checked
 
-- **No fit changes.** 24 fits on both trees, three times each: point, `LTMLE` and `SDR`, tuned caps on both targets, fitted and randomized policies, and full-refit bootstraps of working models and regimens, with one and two workers, with and without clusters. Estimates, standard errors, curves, draws, summaries and warnings are equal.
+- **No fit changes.** 23 fits at `ecfaa552` and `17c139ab`, and 24 at main `15be3f69` and the merged head `133ce74f`, three times on each tree: point, `LTMLE` and `SDR`, tuned caps on both targets, fitted and randomized policies, and full-refit bootstraps of working models and regimens, with one and two workers, with and without clusters. Estimates, standard errors, curves, draws, summaries and warnings are equal.
 - **Refusals.** 1,440 declarations of `LTMLE` with one or two regimens. 1,342 give the same outcome as main. 88 differ after main had called a user's function (86) or a learner (2). The other 10 are finding 3. None that main accepts is refused, and none that main refuses is accepted.
 - **Pinned lists.** The entries lost from `test_planned_fits_parity.py` are earned: the preview now runs those checks itself.
 - **X371.** The marks of the fitted summary and of the interval read again agree for point, cross-fitted, stratified, working-model and survival fits, with restricted means and their differences, and with withheld estimates and estimates below the cluster floor. Point and working-model fits were also read after saving and loading. The limits of a restricted difference agree to 1e-14, because two sums order their terms differently. This is older than the batch.
