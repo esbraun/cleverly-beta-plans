@@ -1,0 +1,37 @@
+{
+ "complete": false,
+ "declared": true,
+ "head": "5638348d4f01a1da8106b3aa52d8e26e23d534c4",
+ "index": 1,
+ "key": "17c8cb1ee3a728835fad716d886538c68a7620bfbea9d7a84cbdea78abac0e07",
+ "keys": 38750,
+ "machine": {
+  "blas": [
+   "openblas 0.3.31.dev SkylakeX",
+   "openblas 0.3.34.106.0 SkylakeX"
+  ],
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+ },
+ "replicates": 2000,
+ "run_key": {
+  "declaration": "5eb77e0e24efb8df97614ff333bf04a0607addf8df08fadb663ef75b5dc3a350",
+  "git": {
+   "clean": true,
+   "head": "5638348d4f01a1da8106b3aa52d8e26e23d534c4"
+  },
+  "n": 2000,
+  "replicates": 2000,
+  "versions": {
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "python": "3.13.14",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "runs": [],
+ "seconds": 0,
+ "shard": "1/8",
+ "slug": "learned-regimen-fold-covariance",
+ "total": 8
+}
