@@ -1,5 +1,5 @@
 {
- "complete": false,
+ "complete": true,
  "declared": true,
  "head": "5638348d4f01a1da8106b3aa52d8e26e23d534c4",
  "index": 7,
@@ -29,8 +29,13 @@
    "scipy": "1.18.1"
   }
  },
- "runs": [],
- "seconds": 0,
+ "runs": [
+  {
+   "seconds": 33510.6,
+   "started": "2026-12-29T11:52:20+00:00"
+  }
+ ],
+ "seconds": 33510.6,
  "shard": "7/8",
  "slug": "learned-regimen-fold-covariance",
  "total": 8
