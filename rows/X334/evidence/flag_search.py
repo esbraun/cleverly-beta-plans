@@ -41,8 +41,8 @@ of the fits are not flagged. F is the largest value of the grid at which, over t
  and (c) hold there too.
 
 OUTCOME OF `test` (flag-test.log, run at plans commit 72caa45c): FAILED, on (a) and (b). (c) and (d) hold. One usual law of
-18,827 covers .909, and at three laws over 7% of all fits miss without a flag (.071, .075, .091). F was not moved.
-All of them have 1,000 rows, and most of the variance of their contrast sits on 2 to 15 rows. The rule as built covers .920
+18,827 covers .909, and at four laws over 7% of all fits miss without a flag (.071, .071, .075, .091). F was not moved.
+All of them have 1,000 rows (flag_test_failures.py says where their variance sits). The rule as built covers .920
 to .934 there.
 
 Laws. cov: two nodes with a covariate between them (nodes_covariate.py). path: K nodes without one (nodes_search.py).

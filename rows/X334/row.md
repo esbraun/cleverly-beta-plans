@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: plan rev 16 waiting for independent review; cleverly-tmle PR 1361 (branch `codex/x334`) stopped at `d68f6ab2`
+status: plan rev 17 waiting for the second round of the independent review; cleverly-tmle PR 1361 (branch `codex/x334`) stopped at `d68f6ab2`
 hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md))
 owner: plan thread (claude/project-thread-8cag7j)
-next: the independent review of [plan](plan.md) rev 16, and Eric's answer on the failed test of its limit (plan section 9, question 3). No build before both
+next: the second round of the review of [plan](plan.md), on the changes of rev 17, and Eric's answer on the failed test of its limit (plan section 9, question 3). No build before both
 ---
 
 ## Log
@@ -19,10 +19,8 @@ next: the independent review of [plan](plan.md) rev 16, and Eric's answer on the
 - 2026-12-28: the [repeat](independent-plan-review-repeat.md) of the challenge, on rev 9, gave 1 blocker and 3 majors. Its [check](independent-plan-review-repeat-check.md) confirmed no blocker, 2 majors and 2 minors, all found by the repeat. Majors: ordering by the treatment chance before its bound can remove an added variance that the old order gave (coverage .942 to .755 at one law, repaired by reading both orders), and the first 200 replicates cannot settle a registered verdict. Hold cleared.
 - 2026-12-28: plan rev 10 takes both repairs of that check unchanged: the node weights are ordered by the bounded chance and by the chance before the bound, and the refits read every registered replicate that can turn. The plan phase is complete.
 - 2026-12-28: claimed for the build. The gates that read an SE or a length, and the groups with a low r, are listed before any library code (plan section 5).
-- 2026-12-28: plan rev 11 answers three questions of the build: which chance to be observed orders the units and what to do where a fit has none at the other level, the one repeated-split route that records its two means (the mean over splits of a learned rule), and when the groups with a low r are decided. The first two define cases that rev 10 left open, so the review of the finished change reads them.
-- 2026-12-28: plan rev 12 defines the groups for separable effects, which rev 11 left open: one group per cause's hazard, level and sign, and one trial per unit and visit. The labels stay. Lowest coverage .9395 on the rerun laws, against .442 with nothing added. The review of the finished change reads this definition too.
+- 2026-12-28: plan rev 11 to 13 answer questions of the build: the chance to be observed, separable effects and fold weights ([detail](progress.md#plan-revisions-during-the-build)).
 - 2026-12-28: built and repaired, cleverly-tmle PR 1361 at `e33d5e535`. The review reads rev 11 and 12 too, the wide margin of the new memory prediction, and the shortened interval text in summary tables. 
-- 2026-12-28: plan rev 13 sets the fold weights in the record of a fold-average policy: the estimate's own. The build at `e33d5e535` differs, and its added variance is too small there. The repair is under way. The review reads rev 11 to 13.
 - 2026-12-29: full CI at `e33d5e535` found 17 failing tests, seven tutorials with moved limits and a docs error. All repaired, PR 1361 at `5e7583586` with main merged in; the fold weights of rev 13 are in. Open: the rule for direct Riesz fits (RZ01, RZ02), which keep main's label and add nothing until it is settled ([report](build-report-ci-2.md)).
 - 2026-12-29: plan rev 14 answers the last question of the build. Arm differences from a direct Riesz fit share no row, so they keep MOVER and their label. Above r of .3 the rule holds with the size of the representer. The build at `5e7583586` keeps no record for them, and needs one for that case.
 - 2026-12-29: plan rev 14 (direct Riesz fits) is in, and main `15be3f69`: PR 1361 at `b57e86a0e`, no open question on the rule ([report](build-report-riesz.md)). Full CI runs again. The review reads rev 11 to 14.
@@ -33,3 +31,4 @@ next: the independent review of [plan](plan.md) rev 16, and Eric's answer on the
 - 2026-12-29: Eric chose form A: with several nodes, only flagged fits get the added variance, and they read `experimental`. The plan revision fixes the limit F and tests it on fresh draws.
 - 2026-12-29: claimed for plan rev 16. Eric chose today to start this plan and X345's now.
 - 2026-12-29: plan rev 16, form A: with several treatment nodes only a fit whose SE would grow by over 1.3 times gets the added variance, and it reads `experimental`. The first rule for the limit picked none, a second one picked 1.3, and the test on 22,118 fresh laws **failed** on two of four clauses (one law of 18,827 covers .909, and at three laws over 7% of the fits miss without a flag). The limit was not moved. Whether to accept it is open with Eric. The two red studies are declared again in the plan, with rows for the reported interval and for the unflagged fits.
+- 2026-12-29: the [independent challenge](independent-challenge-rev-16.md) of plan rev 16 says stop, with 4 blockers. Its [check](independent-challenge-rev-16-check.md) confirmed 2 blockers, 4 majors and 2 minors, all found by the challenge. Blockers: the failed test of the limit, which only Eric can accept, and repeated splits that raise when their flags differ. Plan rev 17 answers the rest: the median over splits, held designs, replays, new study rows for the length and for `supported` fits, and a franker account of the limit. The rule and F did not change.
