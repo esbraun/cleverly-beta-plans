@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the interval of a contrast between two strongly correlated means](scope.md)
-status: plan rev 17 waiting for the second round of the independent review; cleverly-tmle PR 1361 (branch `codex/x334`) stopped at `d68f6ab2`
+status: plan rev 18, both rounds of the independent review answered, waiting for Eric's answer; cleverly-tmle PR 1361 (branch `codex/x334`) stopped at `d68f6ab2`
 hold: the added variance is 1.3 to 1.5 times too wide at a `supported` registered study ([reading](registered-reading.md))
 owner: plan thread (claude/project-thread-8cag7j)
-next: the second round of the review of [plan](plan.md), on the changes of rev 17, and Eric's answer on the failed test of its limit (plan section 9, question 3). No build before both
+next: Eric's answer on the failed test of its limit (plan section 9, question 3). No build before it
 ---
 
 ## Log
@@ -32,3 +32,4 @@ next: the second round of the review of [plan](plan.md), on the changes of rev 1
 - 2026-12-29: claimed for plan rev 16. Eric chose today to start this plan and X345's now.
 - 2026-12-29: plan rev 16, form A: with several treatment nodes only a fit whose SE would grow by over 1.3 times gets the added variance, and it reads `experimental`. The first rule for the limit picked none, a second one picked 1.3, and the test on 22,118 fresh laws **failed** on two of four clauses (one law of 18,827 covers .909, and at three laws over 7% of the fits miss without a flag). The limit was not moved. Whether to accept it is open with Eric. The two red studies are declared again in the plan, with rows for the reported interval and for the unflagged fits.
 - 2026-12-29: the [independent challenge](independent-challenge-rev-16.md) of plan rev 16 says stop, with 4 blockers. Its [check](independent-challenge-rev-16-check.md) confirmed 2 blockers, 4 majors and 2 minors, all found by the challenge. Blockers: the failed test of the limit, which only Eric can accept, and repeated splits that raise when their flags differ. Plan rev 17 answers the rest: the median over splits, held designs, replays, new study rows for the length and for `supported` fits, and a franker account of the limit. The rule and F did not change.
+- 2026-12-29: the [second round](independent-challenge-rev-17.md), on rev 17, says amend. Its [check](independent-challenge-rev-17-check.md) confirmed 1 blocker, 4 majors and 3 minors, all found by the round. Blocker: a contrast of a repeated contrast raises. Plan rev 18 keeps the flag beside the ordinary support, checks the applied part and the interval's ends, and names each check that gets easier. The rule did not change. X384 opened: the median over splits holds no added part.
