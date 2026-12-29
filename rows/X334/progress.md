@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: the code is built and needs a repair run. Plan rev 12 settles the questions of the build. No hold is set.
+- State: the build and its repairs are done, for plan rev 13. One question is open. No hold is set.
 - Branches: `codex/x334` in cleverly-tmle, at `5e7583586` (main `0bee25ffd` merged in).
 - Open PRs: cleverly-tmle 1361.
 - Running jobs: none.
