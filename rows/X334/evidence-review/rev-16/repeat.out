@@ -1,0 +1,3 @@
+3 policy [1.2175, 1.347] ate_regimen[policy vs never @ t=3] carries different support records across repeats; a median over draws estimates one configuration, and combining two would label the median with one draw's evidence
+mixed failures, any, both, rev15 median, normal adjusted, fixed, median has T
+80 [0.0625 0.6875 0.625  0.9375 0.9375 0.9375 0.    ]

@@ -1,0 +1,30 @@
+actual supported among retained 92
+rule 240 retained 93 flag,near,shift,SE/SD,SE/RMSE,below,above
+[0.6125 0.0292 0.4468 1.1107 1.0116 0.043  0.    ]
+supported shift,below,above,coverage, smooth SE/SD all [0.4625 0.0435 0.     0.9565 1.307 ]
+A,15,normal,B,U, A SE/SD,15 SE/SD,B SE/SD, A length/Wald
+[0.9792 0.9833 0.9542 0.9583 0.957  1.3211 1.3787 0.9922 1.3918]
+closest each side rep,factor,bare length,A length
+80209 1.299404 0.082265 0.082265
+80079 1.303417 0.08915 0.1162
+actual supported among retained 147
+policy 240 retained 148 flag,near,shift,SE/SD,SE/RMSE,below,above
+[0.3833 0.0167 0.4141 1.1652 1.0692 0.0203 0.0068]
+supported shift,below,above,coverage, smooth SE/SD all [0.4203 0.0204 0.0068 0.9728 1.2048]
+A,15,normal,B,U, A SE/SD,15 SE/SD,B SE/SD, A length/Wald
+[0.9833 0.9875 0.95   0.9583 0.973  1.2052 1.271  1.0241 1.2915]
+closest each side rep,factor,bare length,A length
+80106 1.299313 0.05516 0.05516
+80228 1.301001 0.045492 0.059185
+mixed, either 0.2375 0.6166666666666667
+14820 15600 0.94533
+15288 15600 0.97693
+5460 5850 0.92449
+2106 2250 0.92154
+400 382 power at .959, .95, .94 [0.711314 0.377067 0.120721]
+888 838 power at .959, .95, .94 [0.988751 0.827047 0.35379 ]
+1344 1262 power at .959, .95, .94 [0.999799 0.96926  0.590827]
+5772 5364 power at .959, .95, .94 [1.       1.       0.999616]
+15600 14439 power at .959, .95, .94 [1. 1. 1.]
+primary pass averaging random count
+0.9887504023733836
