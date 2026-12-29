@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 6 is complete and waits for one independent challenge before code.
+- State: plan rev 7 answers the challenge and waits for its second round, which reads the amendment only.
 - Branches: cleverly-tmle `codex/x345` at `15be3f69`, without a change. The build starts from main.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the challenge writes `independent-plan-review.md`. The plan's session runs its scripts and answers in `independent-plan-review-check.md`.
+- Next step: the second round. Then the build from the final plan.
 
 ## Log
 
@@ -21,3 +21,4 @@ One dated entry per step, newest last.
 - 2026-12-25: plan review 4: no blocker or major. Plan rev 5 is final.
 - 2026-12-29: the count of studies stopped the build. No library code.
 - 2026-12-29: plan rev 6: shares for a constant level of a yes/no outcome, `_separated` left alone, the count of studies finished with the probes in `probes/rev6/`.
+- 2026-12-29: challenge of rev 6: 3 blockers, 9 majors, 3 minors, all confirmed. Plan rev 7. X385 and Fix-22 opened.
