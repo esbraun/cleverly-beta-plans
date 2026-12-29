@@ -10,11 +10,11 @@ Code is cited at cleverly-tmle `e59fdeb8` (the X337 branch), because this row is
 
 | source | what it gives |
 | --- | --- |
-| [finding 3 of the X337 review](../X337/independent-review-check.md) | the defect, on one node and one cause |
+| [finding 3 of the X337 review](../../archive/closed/2026-12-29-X337.md) | the defect, on one node and one cause |
 | `docs/technical-reference/longitudinal-tmle.md:1332`, "A node with no event", and `:1634`, "A hazard cell with no event" | the shipped rules: a node regression without events is held at a constant, and an estimate at its bound is withheld |
 | `docs/roadmap.md`, F31 and F41 | the limits those rules record |
 | [X345](../X345/plan.md), sections 1, 2.2 and 2.2a | the neighbour row. It leaves the hazard walks alone |
-| [X337](../X337/plan.md) | the outcome floor and the separation status that this row reads |
+| [X337](../../archive/closed/2026-12-29-X337.md) | the outcome floor and the separation status that this row reads |
 
 No paper was read. Section 2 is arithmetic on the score and on the plug-in variance.
 

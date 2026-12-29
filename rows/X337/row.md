@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Keep targeting's outcome floor from biasing intervals under wide bounds or rare outcomes](scope.md)
-status: in CI: cleverly-tmle PR 1359, branch `claude/project-thread-mf2t03` `5d1c26c2`; all reviews closed
+status: merged as cleverly-tmle `15be3f69` (PR 1359)
 owner: thread "Build wide-bounds interval fix [X337]"
-next: full CI green, then the merge and the close of the row
+next: none
 ---
 
 ## Log
@@ -34,3 +34,4 @@ next: full CI green, then the merge and the close of the row
 - 2026-12-28: [independent review of the merge with X351](independent-review-merge.md) (`3267dcb4`) and its [check](independent-review-merge-check.md) at `a40e3fc1`: 0 blockers, 1 major, 2 minors, by the check's severity. Major, found by the review of the finished change and widened by the check: a factor's level without an indicator has no group, so the floor can bias its mean by more than a standard error. A tested [patch](evidence-review/merge/fix.patch) closes all three. It moves no compared registered number. It changes estimates and labels elsewhere, so a short repeat on the patch is due.
 - 2026-12-28: [repeat review of the merge patch](independent-review-merge-repeat.md) (`e623d320`) and its [check](independent-review-merge-repeat-check.md): 0 blockers, 1 major, 4 minors, by the check's severity. Major, found by the repeat: past 20 cells the level that a factor leaves out was still no group, so the reference level could move its mean by more than two standard errors. The merge patch did not cause it. A tested [patch](evidence-review/merge-repeat/fix.patch) closes it with three of the minors, and the fourth needs no change. It touches no declared study, and no further repeat is due. The check removes the hold; the patch must be on the branch before the merge.
 - 2026-12-28: both merge patches are in and cleverly-tmle PR 1359 is open. Two tests compared with a fit at the old limit and now fit at that limit.
+- 2026-12-29: merged as `15be3f69` (cleverly-tmle PR 1359), 53 checks green. CI found 27 test files that assumed the old limit, two tests that depended on the processor's rounding, and no fault in the change. A screen of the three studies that landed on main meanwhile (calibration-columns, learned-rule-optimal-regret, cumulative-bound-omission) moved no estimate by .0001 SE. One older defect became [X379](../../rows/X379/scope.md).
