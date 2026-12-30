@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: study run and registered, all gates pass (cleverly-tmle `76bac3d8`); the six floors are being measured
+status: study registered, all gates pass; the six floors are measured and [all six keep their number](six-floors.md)
 owner: build thread (claude/project-thread-qe7h19)
-next: read the six floors by the [brief](floor-measure-brief.md) when the run ends; one reading of the short diff and the six verdicts, then the PR and the merge ([progress](progress.md))
+next: one independent reading of the short diff and the [six verdicts](six-floors.md), then the PR and the merge
 hold: no merge until the diff `ff246d6b..5555df3d` of the tool and the six verdicts are read independently
 ---
 

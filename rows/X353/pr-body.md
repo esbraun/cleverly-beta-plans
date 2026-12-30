@@ -21,7 +21,9 @@ alone, now reads `experimental` instead of `supported`.
 **Floors for few clusters.** The study behind the longitudinal floors ran before this change and before
 the outcome limits of X337. A wider interval can fail its upper limit on the SE ratio. So 358 of the 364
 floors below 40 now read 40, with the status `unmeasured_estimand_plugin` and the reason "floor not
-verified for this version". Estimates and intervals do not depend on a floor. SIX_RESULT
+verified for this version". Estimates and intervals do not depend on a floor. The other six are the entries that
+can give an estimate a supported label. They were measured in full on this version, and all 912 gated cells pass,
+so they keep their number.
 
 Read `src/cleverly/inference/node_variance.py` first.
 
