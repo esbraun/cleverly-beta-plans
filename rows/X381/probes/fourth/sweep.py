@@ -1,6 +1,7 @@
-"""Two close or redundant scores: supported / experimental / failed by rank rule.  argv: out.json [more]
+"""Two close or redundant scores: supported / experimental / failed by rank rule.  argv: out.json [more] [rules]
 
-"old|1e-10" is today's fallback and cut, "new" the fallback from the widest rank.  "more" adds 200 draws of 18 pairs."""
+"old|1e-10" is today's fallback and cut, "new" the fallback from the widest rank.  "more" takes 200 other draws, of 18 pairs.
+"rules" also runs the trial with today's fallback and with other cuts."""
 import sys,numpy as np,warnings,json
 from concurrent.futures import ProcessPoolExecutor as P
 from cleverly import effect_curves as ec,_pooled_targeting as pt
@@ -13,8 +14,9 @@ def hold(d,scale,**kw):
     finally: ec.score_assessment=fn
     (f,D,_),k=calls[0]
     return lambda s,z:fn(f,D,dict(S=s,Z=z),**k)
-BASE=not hasattr(ec,"_Axis"); MORE=len(sys.argv)>2 and sys.argv[2]=="more"
-VAR=[("old",1e-10)] if BASE else [("old",1e-10),("old",1e-9),("new",1e-10),("new",1e-9),("new",1e-8)]
+BASE=not hasattr(ec,"_Axis"); MORE="more" in sys.argv
+RULES="rules" in sys.argv
+VAR=[("old",1e-10)] if BASE else [("old",1e-10),("old",1e-9),("new",1e-10),("new",1e-9),("new",1e-8)] if RULES else [("new",1e-10)]
 def designs(d,rng):
     w=d.W.to_numpy();n=w.size;s=.15+.25*w;e=rng.normal(size=n)
     for k in range(1,9): yield f"shift 1e-{k}",s,s+10.**-k
@@ -37,7 +39,7 @@ def one(a):
         if MORE and not name.startswith(("shift","binary","three")): continue
         for fall,cut in VAR:
             ec.FALL=fall; pt.TARGETING_SPAN_RTOL=cut
-            try: a=run(s,z); r=(a.compared.status if a.compared is not None else a.status, a.span["rank"],a.span["out_of_span"],[e.psi/(e.plugin_std_error or 1) for _,_,e in a.rows()])
+            try: a=run(s,z); r=(a.compared.status if a.compared is not None else a.status, a.span["rank"],a.span["out_of_span"],[(e.psi,e.plugin_std_error) for _,_,e in a.rows()])
             except (ec.DataError,np.linalg.LinAlgError) as x: r=("failed",0,0,None)
             st=[a.status,a.compared.status] if r[0]!="failed" else ["failed"]
             out[f"{name}|{fall}|{cut:g}"]=("failed" if "failed" in st else "supported" if set(st)=={"supported"} else "experimental",)+r[1:]

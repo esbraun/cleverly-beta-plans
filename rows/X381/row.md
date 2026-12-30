@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: plan rev 2 waits for its second independent review, of the amendments only; statistical
+status: plan rev 3 waits for an independent review of one rule, the refusal of a lost difference; statistical
 owner: plan thread of X381 (claimed 2026-12-30)
-next: the second review of [plan rev 2](plan.md) at cleverly-tmle `fcae02df`, then the build
-hold: no build, launch or merge until the second review finds the two blockers of [independent-plan-review.md](independent-plan-review.md) repaired
+next: the review of that rule in [plan rev 3](plan.md) (section 2, "When the difference is lost") at cleverly-tmle `fcae02df`, then the build
+hold: no build, launch or merge until an independent review finds the blocker of [independent-plan-review-repeat.md](independent-plan-review-repeat.md) repaired
 ---
 
 ## Log
@@ -23,3 +23,7 @@ hold: no build, launch or merge until the second review finds the two blockers o
 - 2026-12-30: the blockers that the review found: a supported fit of two close scores fails or loses its label, and the paired interval collapses to a supported point at 1e-20. Both are in today's code too, the first at other offsets.
 - 2026-12-30: the majors that the review found: row order changes the fit through rows of weight 0; the line at a high level cannot be read from the reported covariance; the coverage claim with wrong regressions held for two laws only; T8 rejected correct results; the replay of the study could not decide its stop.
 - 2026-12-30: [plan rev 2](plan.md). The fallback of the rank search starts from the widest rank, which removes the failures at every offset tried, where a looser cut only moved them. The paired row is built from the difference of the scores. All registered log-ratio draws of the study were refitted with the trial: no fit fails and no verdict changes.
+- 2026-12-30: the [second review](independent-plan-review-repeat.md): amend, 1 blocker, 4 majors, 1 minor. The two blockers of the first are closed. The [check](independent-plan-review-repeat-check.md) confirms all six.
+- 2026-12-30: the blocker that the second review found: for two scores about 1e-11 apart the fit drops the direction of their difference, and the paired interval is a sixth of its length and `supported`. Today's code has it too.
+- 2026-12-30: the majors that the second review found: the gate on ordinary fits did not say how it treats a change of rank; a value on a row of weight 0 switches off the check for a fitted curve; T8 passed a one-step in raw coordinates; the replay comparison kept committed values for missing draws.
+- 2026-12-30: [plan rev 3](plan.md). A comparison whose difference the fit has lost is refused, by two conditions that are read only when a direction was dropped. No registered draw and no ordinary fit meets it.
