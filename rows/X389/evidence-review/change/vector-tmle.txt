@@ -1,0 +1,6 @@
+False ['parametric_gformula']
+parametric_gformula CapabilityError the parametric g-formula simulates an odds tilt of a node with two levels only
+parametric_gformula CapabilityError the parametric g-formula simulates an odds tilt of a node with two levels only
+True ['tmle', 'gcomp', 'ipw', 'parametric_gformula']
+parametric_gformula CapabilityError the parametric g-formula simulates an odds tilt of a node with two levels only
+parametric_gformula CapabilityError the parametric g-formula simulates an odds tilt of a node with two levels only

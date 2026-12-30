@@ -1,0 +1,32 @@
+mutate False
+test_restricted_means_leave_ipsi_out (True,) pass
+test_restricted_means_leave_ipsi_out (False,) pass
+test_a_markov_order_leaves_the_parametric_gformula_out () pass
+test_mediation_scale_settings ('score',) pass
+test_mediation_scale_settings ('Y1',) pass
+test_a_known_baseline_treatment_is_tilted_over_a_time_grid () pass
+mutate True
+test_restricted_means_leave_ipsi_out (True,) TypeError IPSI got an unexpected keyword argument 'restricted_horizons'; see docs/user-guide/lo
+test_restricted_means_leave_ipsi_out (False,) TypeError IPSI got an unexpected keyword argument 'restricted_horizons'; see docs/user-guide/lo
+test_a_markov_order_leaves_the_parametric_gformula_out () CapabilityError the parametric g-formula simulates each covariate and outcome from a model of the ful
+test_mediation_scale_settings ('score',) DataError a continuous outcome is rescaled to [0, 1] by its known range; declare it with Target
+test_mediation_scale_settings ('Y1',) pass
+test_a_known_baseline_treatment_is_tilted_over_a_time_grid () IndexError tuple index out of range
+full
+test_the_levels_in_a_restricted_difference_follow_their_own_report (1,) pass
+test_the_levels_in_a_restricted_difference_follow_their_own_report (2,) pass
+copy
+test_the_levels_in_a_restricted_difference_follow_their_own_report (1,) AssertionError 
+test_the_levels_in_a_restricted_difference_follow_their_own_report (2,) pass
+restore
+test_the_levels_in_a_restricted_difference_follow_their_own_report (1,) AssertionError 
+test_the_levels_in_a_restricted_difference_follow_their_own_report (2,) pass
+rows
+test_the_levels_in_a_restricted_difference_follow_their_own_report (1,) pass
+test_the_levels_in_a_restricted_difference_follow_their_own_report (2,) pass
+lookup
+test_the_levels_in_a_restricted_difference_follow_their_own_report (1,) AssertionError 
+test_the_levels_in_a_restricted_difference_follow_their_own_report (2,) pass
+main
+test_the_levels_in_a_restricted_difference_follow_their_own_report (1,) pass
+test_the_levels_in_a_restricted_difference_follow_their_own_report (2,) pass

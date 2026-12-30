@@ -1,0 +1,661 @@
+
+=== /home/user/w/tmle/.venv/bin/python addform.py 4000 0 two continuous cubic 1000,4000
+
+two continuous cubic 1000 folds 1: fits 4000/4000
+  tmle cover 0.946 0.929 0.928 | bias/sd -0.005 -0.117 0.104 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.981 0.948 0.955 
+  raw  cover 0.934 0.933 0.940 | bias/sd -0.004 -0.032 0.044 | spread/tmle 0.885 0.873 0.784 | SE/spread 0.959 0.941 0.965 | recode 3e-14
+  y    cover 0.934 0.933 0.940 | bias/sd -0.004 -0.034 0.047 | spread/tmle 0.885 0.873 0.785 | SE/spread 0.959 0.941 0.964 | recode 7e-01
+  x    cover 0.938 0.930 0.934 | bias/sd -0.003 -0.165 0.166 | spread/tmle 0.882 0.876 0.792 | SE/spread 0.962 0.940 0.957 | recode 3e-14
+  xy   cover 0.938 0.930 0.934 | bias/sd -0.003 -0.165 0.166 | spread/tmle 0.882 0.876 0.791 | SE/spread 0.962 0.940 0.958 | recode 2e-01
+
+two continuous cubic 4000 folds 1: fits 4000/4000
+  tmle cover 0.949 0.952 0.939 | bias/sd -0.008 -0.073 0.064 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.989 1.001 0.981 
+  raw  cover 0.944 0.944 0.942 | bias/sd -0.002 -0.042 0.053 | spread/tmle 0.880 0.889 0.804 | SE/spread 0.978 0.986 0.969 | recode 2e-14
+  y    cover 0.944 0.944 0.942 | bias/sd -0.002 -0.042 0.053 | spread/tmle 0.880 0.889 0.804 | SE/spread 0.978 0.986 0.969 | recode 1e-01
+  x    cover 0.944 0.944 0.939 | bias/sd -0.001 -0.113 0.117 | spread/tmle 0.879 0.889 0.806 | SE/spread 0.978 0.985 0.967 | recode 2e-14
+  xy   cover 0.944 0.944 0.939 | bias/sd -0.001 -0.113 0.117 | spread/tmle 0.879 0.889 0.806 | SE/spread 0.978 0.985 0.967 | recode 7e-02
+
+=== /home/user/w/tmle/.venv/bin/python addform.py 1000 0 trial,strata,score,two,strong binary,continuous cubic 100,300,1000,4000
+
+trial binary cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.928 0.932 0.943 | bias/sd 0.016 -0.025 0.076 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.963 0.959 0.982 
+  raw  cover 0.928 0.924 0.941 | bias/sd 0.010 -0.017 0.072 | spread/tmle 1.009 1.009 1.009 | SE/spread 0.953 0.950 0.973 | recode 6e-16
+  y    cover 0.928 0.924 0.941 | bias/sd 0.010 -0.017 0.072 | spread/tmle 1.009 1.009 1.009 | SE/spread 0.953 0.950 0.973 | recode 6e-16
+  x    cover 0.928 0.924 0.941 | bias/sd 0.010 -0.017 0.072 | spread/tmle 1.009 1.009 1.009 | SE/spread 0.953 0.950 0.973 | recode 6e-16
+  xy   cover 0.928 0.924 0.941 | bias/sd 0.010 -0.017 0.072 | spread/tmle 1.009 1.009 1.009 | SE/spread 0.953 0.950 0.973 | recode 6e-16
+
+trial binary cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.953 0.951 0.951 | bias/sd 0.036 -0.020 -0.012 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.025 1.020 0.994 
+  raw  cover 0.954 0.950 0.950 | bias/sd 0.032 -0.015 -0.015 | spread/tmle 1.003 1.002 1.004 | SE/spread 1.022 1.018 0.990 | recode 8e-16
+  y    cover 0.954 0.950 0.950 | bias/sd 0.032 -0.015 -0.015 | spread/tmle 1.003 1.002 1.004 | SE/spread 1.022 1.018 0.990 | recode 8e-16
+  x    cover 0.954 0.950 0.950 | bias/sd 0.032 -0.015 -0.015 | spread/tmle 1.003 1.002 1.004 | SE/spread 1.022 1.018 0.990 | recode 8e-16
+  xy   cover 0.954 0.950 0.950 | bias/sd 0.032 -0.015 -0.015 | spread/tmle 1.003 1.002 1.004 | SE/spread 1.022 1.018 0.990 | recode 8e-16
+
+trial binary cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.956 0.961 0.954 | bias/sd 0.029 -0.031 0.022 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.009 1.014 1.016 
+  raw  cover 0.956 0.961 0.954 | bias/sd 0.027 -0.028 0.021 | spread/tmle 1.001 1.001 1.001 | SE/spread 1.008 1.013 1.015 | recode 8e-16
+  y    cover 0.956 0.961 0.954 | bias/sd 0.027 -0.028 0.021 | spread/tmle 1.001 1.001 1.001 | SE/spread 1.008 1.013 1.015 | recode 8e-16
+  x    cover 0.956 0.961 0.954 | bias/sd 0.027 -0.028 0.021 | spread/tmle 1.001 1.001 1.001 | SE/spread 1.008 1.013 1.015 | recode 8e-16
+  xy   cover 0.956 0.961 0.954 | bias/sd 0.027 -0.028 0.021 | spread/tmle 1.001 1.001 1.001 | SE/spread 1.008 1.013 1.015 | recode 8e-16
+
+trial binary cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.945 0.942 0.949 | bias/sd 0.083 -0.068 -0.022 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.980 0.988 1.018 
+  raw  cover 0.945 0.942 0.949 | bias/sd 0.082 -0.066 -0.023 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.980 0.988 1.018 | recode 2e-15
+  y    cover 0.945 0.942 0.949 | bias/sd 0.082 -0.066 -0.023 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.980 0.988 1.018 | recode 2e-15
+  x    cover 0.945 0.942 0.949 | bias/sd 0.082 -0.066 -0.023 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.980 0.988 1.018 | recode 2e-15
+  xy   cover 0.945 0.942 0.949 | bias/sd 0.082 -0.066 -0.023 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.980 0.988 1.018 | recode 2e-15
+
+trial continuous cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.918 0.923 0.946 | bias/sd 0.089 -0.094 0.058 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.934 0.943 1.005 
+  raw  cover 0.914 0.920 0.944 | bias/sd 0.073 -0.077 0.050 | spread/tmle 1.010 1.010 1.009 | SE/spread 0.925 0.932 0.996 | recode 1e-15
+  y    cover 0.914 0.920 0.944 | bias/sd 0.073 -0.077 0.050 | spread/tmle 1.010 1.010 1.009 | SE/spread 0.925 0.932 0.996 | recode 1e-15
+  x    cover 0.914 0.920 0.944 | bias/sd 0.073 -0.077 0.050 | spread/tmle 1.010 1.010 1.009 | SE/spread 0.925 0.932 0.996 | recode 1e-15
+  xy   cover 0.914 0.920 0.944 | bias/sd 0.073 -0.077 0.050 | spread/tmle 1.010 1.010 1.009 | SE/spread 0.925 0.932 0.996 | recode 1e-15
+
+trial continuous cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.944 0.950 0.957 | bias/sd -0.030 0.028 0.041 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.012 1.010 1.025 
+  raw  cover 0.944 0.948 0.956 | bias/sd -0.038 0.037 0.035 | spread/tmle 1.002 1.002 1.004 | SE/spread 1.009 1.008 1.021 | recode 1e-15
+  y    cover 0.944 0.948 0.956 | bias/sd -0.038 0.037 0.035 | spread/tmle 1.002 1.002 1.004 | SE/spread 1.009 1.008 1.021 | recode 1e-15
+  x    cover 0.944 0.948 0.956 | bias/sd -0.038 0.037 0.035 | spread/tmle 1.002 1.002 1.004 | SE/spread 1.009 1.008 1.021 | recode 1e-15
+  xy   cover 0.944 0.948 0.956 | bias/sd -0.038 0.037 0.035 | spread/tmle 1.002 1.002 1.004 | SE/spread 1.009 1.008 1.021 | recode 1e-15
+
+trial continuous cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.939 0.938 0.947 | bias/sd 0.014 -0.015 0.002 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.958 0.965 1.015 
+  raw  cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+  y    cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+  x    cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+  xy   cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+
+trial continuous cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.936 0.928 0.963 | bias/sd 0.062 -0.066 -0.003 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 
+  raw  cover 0.936 0.929 0.963 | bias/sd 0.059 -0.063 -0.004 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 | recode 3e-15
+  y    cover 0.936 0.929 0.963 | bias/sd 0.059 -0.063 -0.004 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 | recode 3e-15
+  x    cover 0.936 0.929 0.963 | bias/sd 0.059 -0.063 -0.004 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 | recode 3e-15
+  xy   cover 0.936 0.929 0.963 | bias/sd 0.059 -0.063 -0.004 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 | recode 3e-15
+
+strata binary cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.932 0.933 0.936 | bias/sd 0.041 -0.046 0.068 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.956 0.952 0.963 
+  raw  cover 0.925 0.922 0.928 | bias/sd 0.036 -0.041 0.065 | spread/tmle 1.023 1.024 1.026 | SE/spread 0.923 0.917 0.925 | recode 2e-14
+  y    cover 0.925 0.922 0.928 | bias/sd 0.036 -0.041 0.065 | spread/tmle 1.023 1.024 1.026 | SE/spread 0.923 0.917 0.925 | recode 2e-14
+  x    cover 0.925 0.922 0.928 | bias/sd 0.036 -0.041 0.065 | spread/tmle 1.023 1.024 1.026 | SE/spread 0.923 0.917 0.925 | recode 2e-14
+  xy   cover 0.925 0.922 0.928 | bias/sd 0.036 -0.041 0.065 | spread/tmle 1.023 1.024 1.026 | SE/spread 0.923 0.917 0.925 | recode 2e-14
+
+strata binary cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.938 0.939 0.945 | bias/sd 0.021 -0.009 -0.006 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.996 0.984 0.999 
+  raw  cover 0.939 0.935 0.941 | bias/sd 0.017 -0.002 -0.013 | spread/tmle 1.005 1.004 1.009 | SE/spread 0.986 0.975 0.986 | recode 8e-15
+  y    cover 0.939 0.935 0.941 | bias/sd 0.017 -0.002 -0.013 | spread/tmle 1.005 1.004 1.009 | SE/spread 0.986 0.975 0.986 | recode 8e-15
+  x    cover 0.939 0.935 0.941 | bias/sd 0.017 -0.002 -0.013 | spread/tmle 1.005 1.004 1.009 | SE/spread 0.986 0.975 0.986 | recode 8e-15
+  xy   cover 0.939 0.935 0.941 | bias/sd 0.017 -0.002 -0.013 | spread/tmle 1.005 1.004 1.009 | SE/spread 0.986 0.975 0.986 | recode 8e-15
+
+strata binary cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.946 0.950 0.944 | bias/sd 0.033 -0.040 0.011 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.981 1.005 0.976 
+  raw  cover 0.946 0.952 0.948 | bias/sd 0.031 -0.037 0.012 | spread/tmle 1.001 1.001 1.002 | SE/spread 0.979 1.002 0.973 | recode 7e-15
+  y    cover 0.946 0.952 0.948 | bias/sd 0.031 -0.037 0.012 | spread/tmle 1.001 1.001 1.002 | SE/spread 0.979 1.002 0.973 | recode 7e-15
+  x    cover 0.946 0.952 0.948 | bias/sd 0.031 -0.037 0.012 | spread/tmle 1.001 1.001 1.002 | SE/spread 0.979 1.002 0.973 | recode 7e-15
+  xy   cover 0.946 0.952 0.948 | bias/sd 0.031 -0.037 0.012 | spread/tmle 1.001 1.001 1.002 | SE/spread 0.979 1.002 0.973 | recode 7e-15
+
+strata binary cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.942 0.948 0.952 | bias/sd 0.051 -0.037 -0.026 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.975 0.989 1.001 
+  raw  cover 0.940 0.948 0.954 | bias/sd 0.051 -0.036 -0.027 | spread/tmle 1.002 1.002 0.998 | SE/spread 0.973 0.987 1.002 | recode 8e-15
+  y    cover 0.940 0.948 0.954 | bias/sd 0.051 -0.036 -0.027 | spread/tmle 1.002 1.002 0.998 | SE/spread 0.973 0.987 1.002 | recode 8e-15
+  x    cover 0.940 0.948 0.954 | bias/sd 0.051 -0.036 -0.027 | spread/tmle 1.002 1.002 0.998 | SE/spread 0.973 0.987 1.002 | recode 8e-15
+  xy   cover 0.940 0.948 0.954 | bias/sd 0.051 -0.036 -0.027 | spread/tmle 1.002 1.002 0.998 | SE/spread 0.973 0.987 1.002 | recode 8e-15
+
+strata continuous cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.926 0.930 0.954 | bias/sd 0.114 -0.125 0.055 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.943 0.952 1.010 
+  raw  cover 0.915 0.919 0.949 | bias/sd 0.100 -0.112 0.060 | spread/tmle 1.023 1.026 1.024 | SE/spread 0.909 0.914 0.973 | recode 5e-14
+  y    cover 0.915 0.919 0.949 | bias/sd 0.100 -0.112 0.060 | spread/tmle 1.023 1.026 1.024 | SE/spread 0.909 0.914 0.973 | recode 5e-14
+  x    cover 0.915 0.919 0.949 | bias/sd 0.100 -0.112 0.060 | spread/tmle 1.023 1.026 1.024 | SE/spread 0.909 0.914 0.973 | recode 5e-14
+  xy   cover 0.915 0.919 0.949 | bias/sd 0.100 -0.112 0.060 | spread/tmle 1.023 1.026 1.024 | SE/spread 0.909 0.914 0.973 | recode 5e-14
+
+strata continuous cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.934 0.933 0.952 | bias/sd 0.000 0.002 0.033 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.965 0.973 1.024 
+  raw  cover 0.928 0.937 0.947 | bias/sd -0.004 0.007 0.024 | spread/tmle 1.007 1.007 1.008 | SE/spread 0.953 0.961 1.011 | recode 2e-14
+  y    cover 0.928 0.937 0.947 | bias/sd -0.004 0.007 0.024 | spread/tmle 1.007 1.007 1.008 | SE/spread 0.953 0.961 1.011 | recode 2e-14
+  x    cover 0.928 0.937 0.947 | bias/sd -0.004 0.007 0.024 | spread/tmle 1.007 1.007 1.008 | SE/spread 0.953 0.961 1.011 | recode 2e-14
+  xy   cover 0.928 0.937 0.947 | bias/sd -0.004 0.007 0.024 | spread/tmle 1.007 1.007 1.008 | SE/spread 0.953 0.961 1.011 | recode 2e-14
+
+strata continuous cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.935 0.944 0.948 | bias/sd 0.019 -0.022 -0.002 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.969 0.979 0.992 
+  raw  cover 0.935 0.941 0.949 | bias/sd 0.016 -0.019 -0.004 | spread/tmle 1.001 1.001 1.000 | SE/spread 0.965 0.975 0.990 | recode 5e-15
+  y    cover 0.935 0.941 0.949 | bias/sd 0.016 -0.019 -0.004 | spread/tmle 1.001 1.001 1.000 | SE/spread 0.965 0.975 0.990 | recode 5e-15
+  x    cover 0.935 0.941 0.949 | bias/sd 0.016 -0.019 -0.004 | spread/tmle 1.001 1.001 1.000 | SE/spread 0.965 0.975 0.990 | recode 5e-15
+  xy   cover 0.935 0.941 0.949 | bias/sd 0.016 -0.019 -0.004 | spread/tmle 1.001 1.001 1.000 | SE/spread 0.965 0.975 0.990 | recode 5e-15
+
+strata continuous cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.946 0.937 0.946 | bias/sd 0.035 -0.037 0.008 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.983 0.984 1.000 
+  raw  cover 0.946 0.938 0.947 | bias/sd 0.034 -0.036 0.006 | spread/tmle 0.998 0.999 1.003 | SE/spread 0.983 0.984 0.997 | recode 1e-14
+  y    cover 0.946 0.938 0.947 | bias/sd 0.034 -0.036 0.006 | spread/tmle 0.998 0.999 1.003 | SE/spread 0.983 0.984 0.997 | recode 1e-14
+  x    cover 0.946 0.938 0.947 | bias/sd 0.034 -0.036 0.006 | spread/tmle 0.998 0.999 1.003 | SE/spread 0.983 0.984 0.997 | recode 1e-14
+  xy   cover 0.946 0.938 0.947 | bias/sd 0.034 -0.036 0.006 | spread/tmle 0.998 0.999 1.003 | SE/spread 0.983 0.984 0.997 | recode 1e-14
+
+score binary cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.922 0.922 0.936 | bias/sd -0.055 0.056 0.055 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.952 0.943 0.987 
+  raw  cover 0.901 0.898 0.918 | bias/sd -0.051 0.046 0.054 | spread/tmle 1.079 1.081 1.097 | SE/spread 0.852 0.837 0.891 | recode 2e-13
+  y    cover 0.905 0.899 0.924 | bias/sd -0.075 0.070 0.060 | spread/tmle 1.046 1.049 1.055 | SE/spread 0.871 0.856 0.920 | recode 1e+00
+  x    cover 0.903 0.894 0.927 | bias/sd -0.112 0.114 0.051 | spread/tmle 1.024 1.027 1.031 | SE/spread 0.883 0.867 0.935 | recode 2e-13
+  xy   cover 0.903 0.894 0.927 | bias/sd -0.112 0.114 0.051 | spread/tmle 1.024 1.027 1.031 | SE/spread 0.883 0.868 0.935 | recode 1e+00
+
+score binary cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.937 0.934 0.943 | bias/sd -0.027 0.047 -0.030 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.968 0.966 0.977 
+  raw  cover 0.936 0.931 0.932 | bias/sd -0.004 0.024 -0.035 | spread/tmle 1.004 1.004 1.017 | SE/spread 0.929 0.923 0.951 | recode 6e-14
+  y    cover 0.936 0.932 0.932 | bias/sd -0.011 0.032 -0.036 | spread/tmle 1.001 1.001 1.016 | SE/spread 0.930 0.925 0.952 | recode 4e-01
+  x    cover 0.940 0.933 0.938 | bias/sd -0.053 0.076 -0.039 | spread/tmle 0.993 0.993 1.012 | SE/spread 0.937 0.931 0.955 | recode 7e-14
+  xy   cover 0.940 0.933 0.938 | bias/sd -0.053 0.076 -0.039 | spread/tmle 0.993 0.993 1.012 | SE/spread 0.937 0.931 0.955 | recode 2e-01
+
+score binary cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.944 0.950 0.953 | bias/sd -0.006 0.006 0.010 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.978 0.984 1.001 
+  raw  cover 0.943 0.945 0.953 | bias/sd 0.007 -0.006 0.008 | spread/tmle 0.985 0.977 0.999 | SE/spread 0.965 0.974 0.999 | recode 4e-14
+  y    cover 0.943 0.945 0.953 | bias/sd 0.006 -0.005 0.008 | spread/tmle 0.985 0.977 0.999 | SE/spread 0.965 0.974 0.999 | recode 1e-01
+  x    cover 0.943 0.944 0.953 | bias/sd -0.025 0.027 0.006 | spread/tmle 0.982 0.976 0.997 | SE/spread 0.967 0.975 1.000 | recode 4e-14
+  xy   cover 0.943 0.944 0.953 | bias/sd -0.025 0.027 0.006 | spread/tmle 0.982 0.976 0.997 | SE/spread 0.967 0.975 1.000 | recode 4e-02
+
+score binary cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.939 0.944 0.958 | bias/sd 0.041 -0.032 -0.017 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.989 0.991 1.011 
+  raw  cover 0.945 0.946 0.958 | bias/sd 0.028 -0.018 -0.019 | spread/tmle 0.978 0.974 1.001 | SE/spread 0.984 0.986 1.008 | recode 4e-14
+  y    cover 0.945 0.946 0.958 | bias/sd 0.028 -0.018 -0.019 | spread/tmle 0.978 0.974 1.001 | SE/spread 0.984 0.986 1.008 | recode 1e-02
+  x    cover 0.944 0.945 0.958 | bias/sd 0.011 -0.001 -0.021 | spread/tmle 0.978 0.975 1.001 | SE/spread 0.984 0.985 1.008 | recode 4e-14
+  xy   cover 0.944 0.945 0.958 | bias/sd 0.011 -0.001 -0.021 | spread/tmle 0.978 0.975 1.001 | SE/spread 0.984 0.985 1.008 | recode 4e-14
+
+score continuous cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.895 0.900 0.935 | bias/sd -0.076 0.078 0.071 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.890 0.895 0.975 
+  raw  cover 0.887 0.890 0.905 | bias/sd -0.080 0.080 0.078 | spread/tmle 0.925 0.919 1.067 | SE/spread 0.826 0.826 0.884 | recode 2e-13
+  y    cover 0.887 0.886 0.914 | bias/sd -0.141 0.144 0.073 | spread/tmle 0.905 0.899 1.024 | SE/spread 0.839 0.840 0.911 | recode 2e+00
+  x    cover 0.877 0.874 0.924 | bias/sd -0.253 0.263 0.057 | spread/tmle 0.906 0.902 0.994 | SE/spread 0.835 0.835 0.929 | recode 2e-13
+  xy   cover 0.877 0.874 0.924 | bias/sd -0.251 0.261 0.057 | spread/tmle 0.907 0.902 0.994 | SE/spread 0.835 0.834 0.929 | recode 7e-01
+
+score continuous cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.908 0.909 0.956 | bias/sd -0.141 0.148 -0.014 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.940 0.943 0.980 
+  raw  cover 0.916 0.920 0.936 | bias/sd -0.108 0.111 -0.005 | spread/tmle 0.845 0.837 1.010 | SE/spread 0.913 0.913 0.937 | recode 2e-13
+  y    cover 0.912 0.918 0.938 | bias/sd -0.134 0.139 -0.006 | spread/tmle 0.846 0.838 1.008 | SE/spread 0.913 0.913 0.938 | recode 9e-01
+  x    cover 0.909 0.906 0.939 | bias/sd -0.266 0.276 -0.011 | spread/tmle 0.862 0.856 0.996 | SE/spread 0.900 0.898 0.947 | recode 2e-13
+  xy   cover 0.909 0.906 0.939 | bias/sd -0.265 0.275 -0.011 | spread/tmle 0.862 0.856 0.996 | SE/spread 0.900 0.899 0.947 | recode 5e-01
+
+score continuous cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.941 0.940 0.934 | bias/sd -0.062 0.061 0.001 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.980 0.983 0.973 
+  raw  cover 0.951 0.944 0.923 | bias/sd -0.072 0.073 -0.003 | spread/tmle 0.805 0.796 0.995 | SE/spread 0.976 0.979 0.957 | recode 1e-13
+  y    cover 0.952 0.943 0.923 | bias/sd -0.075 0.076 -0.003 | spread/tmle 0.807 0.797 0.995 | SE/spread 0.975 0.978 0.957 | recode 5e-01
+  x    cover 0.945 0.943 0.925 | bias/sd -0.179 0.183 -0.005 | spread/tmle 0.817 0.809 0.990 | SE/spread 0.966 0.968 0.961 | recode 1e-13
+  xy   cover 0.945 0.943 0.925 | bias/sd -0.179 0.183 -0.005 | spread/tmle 0.817 0.809 0.990 | SE/spread 0.966 0.968 0.961 | recode 3e-01
+
+score continuous cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.942 0.947 0.946 | bias/sd 0.063 -0.068 0.003 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.978 0.974 0.989 
+  raw  cover 0.943 0.941 0.950 | bias/sd 0.037 -0.038 -0.009 | spread/tmle 0.811 0.801 0.999 | SE/spread 0.964 0.960 0.982 | recode 2e-13
+  y    cover 0.943 0.941 0.950 | bias/sd 0.037 -0.038 -0.009 | spread/tmle 0.811 0.801 0.999 | SE/spread 0.964 0.960 0.982 | recode 1e-01
+  x    cover 0.945 0.941 0.950 | bias/sd -0.022 0.022 -0.010 | spread/tmle 0.817 0.808 0.998 | SE/spread 0.957 0.953 0.983 | recode 2e-13
+  xy   cover 0.945 0.941 0.950 | bias/sd -0.022 0.022 -0.010 | spread/tmle 0.817 0.808 0.998 | SE/spread 0.957 0.953 0.983 | recode 1e-01
+
+two binary cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.918 0.865 0.898 | bias/sd 0.005 -0.090 0.099 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.922 0.853 0.923 
+  raw  cover 0.887 0.824 0.870 | bias/sd 0.015 0.047 -0.015 | spread/tmle 1.100 1.112 1.110 | SE/spread 0.824 0.724 0.795 | recode 3e-14
+  y    cover 0.900 0.838 0.881 | bias/sd 0.001 -0.014 0.039 | spread/tmle 1.034 1.054 1.047 | SE/spread 0.868 0.758 0.834 | recode 1e+00
+  x    cover 0.899 0.844 0.887 | bias/sd 0.010 -0.113 0.114 | spread/tmle 1.007 1.021 1.021 | SE/spread 0.886 0.778 0.847 | recode 3e-14
+  xy   cover 0.898 0.845 0.887 | bias/sd 0.010 -0.112 0.114 | spread/tmle 1.007 1.020 1.021 | SE/spread 0.885 0.778 0.848 | recode 2e-01
+
+two binary cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.944 0.903 0.905 | bias/sd 0.009 -0.118 0.097 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.913 0.904 
+  raw  cover 0.933 0.896 0.903 | bias/sd 0.015 -0.044 0.036 | spread/tmle 0.994 0.993 0.984 | SE/spread 0.944 0.867 0.866 | recode 1e-14
+  y    cover 0.934 0.899 0.902 | bias/sd 0.013 -0.069 0.046 | spread/tmle 0.990 0.983 0.980 | SE/spread 0.947 0.874 0.869 | recode 9e-01
+  x    cover 0.936 0.895 0.901 | bias/sd 0.014 -0.143 0.120 | spread/tmle 0.983 0.985 0.976 | SE/spread 0.954 0.874 0.871 | recode 1e-14
+  xy   cover 0.936 0.895 0.900 | bias/sd 0.014 -0.139 0.119 | spread/tmle 0.983 0.984 0.976 | SE/spread 0.954 0.873 0.871 | recode 3e-01
+
+two binary cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.940 0.936 0.939 | bias/sd 0.000 -0.023 0.046 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.991 0.943 0.971 
+  raw  cover 0.941 0.920 0.938 | bias/sd 0.003 0.021 0.014 | spread/tmle 0.980 0.972 0.955 | SE/spread 0.992 0.930 0.964 | recode 1e-14
+  y    cover 0.941 0.920 0.938 | bias/sd 0.002 0.009 0.016 | spread/tmle 0.980 0.971 0.954 | SE/spread 0.992 0.931 0.965 | recode 3e-01
+  x    cover 0.942 0.923 0.934 | bias/sd 0.002 -0.044 0.070 | spread/tmle 0.978 0.972 0.955 | SE/spread 0.994 0.930 0.964 | recode 1e-14
+  xy   cover 0.941 0.922 0.934 | bias/sd 0.002 -0.042 0.069 | spread/tmle 0.978 0.972 0.955 | SE/spread 0.994 0.929 0.964 | recode 2e-01
+
+two binary cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.944 0.940 0.935 | bias/sd 0.019 0.018 0.028 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.977 0.977 0.974 
+  raw  cover 0.943 0.931 0.936 | bias/sd 0.015 0.048 0.005 | spread/tmle 0.982 0.995 0.966 | SE/spread 0.977 0.952 0.960 | recode 8e-15
+  y    cover 0.943 0.931 0.936 | bias/sd 0.015 0.046 0.005 | spread/tmle 0.982 0.995 0.966 | SE/spread 0.977 0.951 0.960 | recode 2e-01
+  x    cover 0.943 0.931 0.937 | bias/sd 0.015 0.014 0.034 | spread/tmle 0.982 0.993 0.965 | SE/spread 0.977 0.954 0.961 | recode 9e-15
+  xy   cover 0.943 0.931 0.937 | bias/sd 0.015 0.016 0.034 | spread/tmle 0.982 0.994 0.965 | SE/spread 0.977 0.952 0.961 | recode 1e-01
+
+two continuous cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.912 0.863 0.876 | bias/sd 0.020 -0.262 0.313 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.901 0.791 0.826 
+  raw  cover 0.871 0.836 0.878 | bias/sd 0.006 -0.002 0.126 | spread/tmle 0.989 0.944 0.864 | SE/spread 0.798 0.730 0.805 | recode 4e-14
+  y    cover 0.879 0.835 0.878 | bias/sd 0.009 -0.082 0.264 | spread/tmle 0.960 0.936 0.853 | SE/spread 0.815 0.733 0.805 | recode 3e+00
+  x    cover 0.889 0.821 0.848 | bias/sd 0.008 -0.317 0.412 | spread/tmle 0.930 0.936 0.867 | SE/spread 0.837 0.734 0.785 | recode 4e-14
+  xy   cover 0.890 0.821 0.848 | bias/sd 0.008 -0.316 0.411 | spread/tmle 0.929 0.936 0.867 | SE/spread 0.837 0.734 0.785 | recode 3e-01
+
+two continuous cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.945 0.895 0.904 | bias/sd 0.044 -0.206 0.187 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.979 0.872 0.895 
+  raw  cover 0.930 0.906 0.902 | bias/sd 0.057 -0.081 0.107 | spread/tmle 0.887 0.866 0.822 | SE/spread 0.956 0.871 0.874 | recode 3e-14
+  y    cover 0.932 0.903 0.900 | bias/sd 0.057 -0.097 0.138 | spread/tmle 0.885 0.870 0.821 | SE/spread 0.958 0.867 0.874 | recode 1e+00
+  x    cover 0.929 0.884 0.897 | bias/sd 0.055 -0.283 0.292 | spread/tmle 0.877 0.880 0.825 | SE/spread 0.968 0.862 0.872 | recode 3e-14
+  xy   cover 0.929 0.884 0.897 | bias/sd 0.055 -0.282 0.290 | spread/tmle 0.877 0.879 0.824 | SE/spread 0.967 0.862 0.873 | recode 6e-01
+
+two continuous cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.944 0.934 0.927 | bias/sd -0.024 -0.112 0.127 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.967 0.945 0.962 
+  raw  cover 0.937 0.931 0.927 | bias/sd -0.025 -0.032 0.084 | spread/tmle 0.873 0.870 0.800 | SE/spread 0.958 0.943 0.957 | recode 2e-14
+  y    cover 0.937 0.931 0.927 | bias/sd -0.025 -0.033 0.088 | spread/tmle 0.873 0.870 0.801 | SE/spread 0.958 0.943 0.956 | recode 7e-01
+  x    cover 0.939 0.926 0.927 | bias/sd -0.023 -0.171 0.209 | spread/tmle 0.871 0.874 0.806 | SE/spread 0.962 0.941 0.951 | recode 3e-14
+  xy   cover 0.939 0.926 0.927 | bias/sd -0.023 -0.171 0.209 | spread/tmle 0.871 0.874 0.806 | SE/spread 0.962 0.941 0.951 | recode 2e-01
+
+two continuous cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.956 0.957 0.940 | bias/sd 0.018 -0.101 0.071 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.019 0.988 1.002 
+  raw  cover 0.949 0.948 0.954 | bias/sd 0.006 -0.063 0.046 | spread/tmle 0.878 0.900 0.795 | SE/spread 1.010 0.963 1.001 | recode 2e-14
+  y    cover 0.949 0.948 0.954 | bias/sd 0.006 -0.063 0.046 | spread/tmle 0.878 0.900 0.795 | SE/spread 1.010 0.963 1.001 | recode 6e-02
+  x    cover 0.948 0.951 0.952 | bias/sd 0.006 -0.134 0.114 | spread/tmle 0.877 0.899 0.796 | SE/spread 1.011 0.964 1.001 | recode 2e-14
+  xy   cover 0.948 0.951 0.952 | bias/sd 0.006 -0.134 0.114 | spread/tmle 0.877 0.899 0.796 | SE/spread 1.011 0.964 1.001 | recode 5e-02
+
+strong binary cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.936 0.867 0.885 | bias/sd 0.033 -0.133 0.139 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.943 0.836 0.878 
+  raw  cover 0.896 0.830 0.863 | bias/sd 0.051 0.060 -0.021 | spread/tmle 1.119 1.050 1.046 | SE/spread 0.813 0.736 0.785 | recode 3e-14
+  y    cover 0.909 0.840 0.881 | bias/sd 0.025 -0.035 0.060 | spread/tmle 1.031 1.011 0.987 | SE/spread 0.872 0.756 0.821 | recode 2e+00
+  x    cover 0.917 0.839 0.874 | bias/sd 0.039 -0.158 0.155 | spread/tmle 0.999 0.993 0.979 | SE/spread 0.895 0.768 0.820 | recode 3e-14
+  xy   cover 0.917 0.838 0.874 | bias/sd 0.038 -0.157 0.155 | spread/tmle 1.000 0.991 0.978 | SE/spread 0.895 0.769 0.821 | recode 3e-01
+
+strong binary cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.938 0.900 0.906 | bias/sd 0.008 -0.132 0.157 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.972 0.888 0.919 
+  raw  cover 0.940 0.898 0.917 | bias/sd 0.019 -0.030 0.085 | spread/tmle 0.974 0.953 0.942 | SE/spread 0.957 0.861 0.890 | recode 2e-14
+  y    cover 0.942 0.895 0.917 | bias/sd 0.014 -0.075 0.104 | spread/tmle 0.969 0.943 0.935 | SE/spread 0.962 0.867 0.895 | recode 1e+00
+  x    cover 0.939 0.889 0.916 | bias/sd 0.014 -0.166 0.197 | spread/tmle 0.964 0.951 0.938 | SE/spread 0.966 0.862 0.892 | recode 2e-14
+  xy   cover 0.939 0.889 0.916 | bias/sd 0.015 -0.162 0.196 | spread/tmle 0.963 0.948 0.938 | SE/spread 0.966 0.862 0.892 | recode 3e-01
+
+strong binary cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.946 0.938 0.939 | bias/sd 0.008 -0.025 0.047 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.993 0.956 0.962 
+  raw  cover 0.944 0.933 0.926 | bias/sd 0.015 0.048 -0.004 | spread/tmle 0.966 0.941 0.932 | SE/spread 0.990 0.956 0.948 | recode 1e-14
+  y    cover 0.944 0.935 0.928 | bias/sd 0.013 0.021 0.003 | spread/tmle 0.965 0.938 0.929 | SE/spread 0.990 0.956 0.950 | recode 6e-01
+  x    cover 0.946 0.939 0.929 | bias/sd 0.012 -0.044 0.070 | spread/tmle 0.963 0.941 0.930 | SE/spread 0.993 0.955 0.950 | recode 2e-14
+  xy   cover 0.945 0.939 0.929 | bias/sd 0.012 -0.040 0.068 | spread/tmle 0.963 0.941 0.930 | SE/spread 0.993 0.953 0.949 | recode 3e-01
+
+strong binary cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.948 0.953 0.949 | bias/sd 0.056 0.001 0.062 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.008 1.011 1.001 
+  raw  cover 0.949 0.944 0.940 | bias/sd 0.051 0.049 0.030 | spread/tmle 0.968 0.990 0.936 | SE/spread 1.006 0.975 0.985 | recode 1e-14
+  y    cover 0.949 0.945 0.941 | bias/sd 0.051 0.042 0.032 | spread/tmle 0.968 0.986 0.935 | SE/spread 1.006 0.976 0.986 | recode 3e-01
+  x    cover 0.949 0.945 0.942 | bias/sd 0.049 0.001 0.070 | spread/tmle 0.967 0.984 0.934 | SE/spread 1.006 0.980 0.987 | recode 1e-14
+  xy   cover 0.949 0.946 0.942 | bias/sd 0.049 0.008 0.068 | spread/tmle 0.967 0.983 0.935 | SE/spread 1.006 0.979 0.986 | recode 3e-01
+
+strong continuous cubic 100 folds 1: fits 1000/1000
+  tmle cover 0.912 0.863 0.876 | bias/sd 0.020 -0.262 0.313 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.901 0.791 0.826 
+  raw  cover 0.871 0.836 0.878 | bias/sd 0.006 -0.002 0.126 | spread/tmle 0.989 0.944 0.864 | SE/spread 0.798 0.730 0.805 | recode 4e-14
+  y    cover 0.879 0.835 0.878 | bias/sd 0.009 -0.082 0.264 | spread/tmle 0.960 0.936 0.853 | SE/spread 0.815 0.733 0.805 | recode 3e+00
+  x    cover 0.889 0.821 0.848 | bias/sd 0.008 -0.317 0.412 | spread/tmle 0.930 0.936 0.867 | SE/spread 0.837 0.734 0.785 | recode 4e-14
+  xy   cover 0.890 0.821 0.848 | bias/sd 0.008 -0.316 0.411 | spread/tmle 0.929 0.936 0.867 | SE/spread 0.837 0.734 0.785 | recode 3e-01
+
+strong continuous cubic 300 folds 1: fits 1000/1000
+  tmle cover 0.945 0.895 0.904 | bias/sd 0.044 -0.206 0.187 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.979 0.872 0.895 
+  raw  cover 0.930 0.906 0.902 | bias/sd 0.057 -0.081 0.107 | spread/tmle 0.887 0.866 0.822 | SE/spread 0.956 0.871 0.874 | recode 3e-14
+  y    cover 0.932 0.903 0.900 | bias/sd 0.057 -0.097 0.138 | spread/tmle 0.885 0.870 0.821 | SE/spread 0.958 0.867 0.874 | recode 1e+00
+  x    cover 0.929 0.884 0.897 | bias/sd 0.055 -0.283 0.292 | spread/tmle 0.877 0.880 0.825 | SE/spread 0.968 0.862 0.872 | recode 3e-14
+  xy   cover 0.929 0.884 0.897 | bias/sd 0.055 -0.282 0.290 | spread/tmle 0.877 0.879 0.824 | SE/spread 0.967 0.862 0.873 | recode 6e-01
+
+strong continuous cubic 1000 folds 1: fits 1000/1000
+  tmle cover 0.944 0.934 0.927 | bias/sd -0.024 -0.112 0.127 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.967 0.945 0.962 
+  raw  cover 0.937 0.931 0.927 | bias/sd -0.025 -0.032 0.084 | spread/tmle 0.873 0.870 0.800 | SE/spread 0.958 0.943 0.957 | recode 2e-14
+  y    cover 0.937 0.931 0.927 | bias/sd -0.025 -0.033 0.088 | spread/tmle 0.873 0.870 0.801 | SE/spread 0.958 0.943 0.956 | recode 7e-01
+  x    cover 0.939 0.926 0.927 | bias/sd -0.023 -0.171 0.209 | spread/tmle 0.871 0.874 0.806 | SE/spread 0.962 0.941 0.951 | recode 3e-14
+  xy   cover 0.939 0.926 0.927 | bias/sd -0.023 -0.171 0.209 | spread/tmle 0.871 0.874 0.806 | SE/spread 0.962 0.941 0.951 | recode 2e-01
+
+strong continuous cubic 4000 folds 1: fits 1000/1000
+  tmle cover 0.956 0.957 0.940 | bias/sd 0.018 -0.101 0.071 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.019 0.988 1.002 
+  raw  cover 0.949 0.948 0.954 | bias/sd 0.006 -0.063 0.046 | spread/tmle 0.878 0.900 0.795 | SE/spread 1.010 0.963 1.001 | recode 2e-14
+  y    cover 0.949 0.948 0.954 | bias/sd 0.006 -0.063 0.046 | spread/tmle 0.878 0.900 0.795 | SE/spread 1.010 0.963 1.001 | recode 6e-02
+  x    cover 0.948 0.951 0.952 | bias/sd 0.006 -0.134 0.114 | spread/tmle 0.877 0.899 0.796 | SE/spread 1.011 0.964 1.001 | recode 2e-14
+  xy   cover 0.948 0.951 0.952 | bias/sd 0.006 -0.134 0.114 | spread/tmle 0.877 0.899 0.796 | SE/spread 1.011 0.964 1.001 | recode 5e-02
+
+=== /home/user/w/tmle/.venv/bin/python addform.py 1000 0 trial,strata,score,two,strong binary,continuous linear 100,1000
+
+trial binary linear 100 folds 1: fits 1000/1000
+  tmle cover 0.928 0.932 0.943 | bias/sd 0.016 -0.025 0.076 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.963 0.959 0.982 
+  raw  cover 0.928 0.924 0.941 | bias/sd 0.010 -0.017 0.072 | spread/tmle 1.009 1.009 1.009 | SE/spread 0.953 0.950 0.973 | recode 9e-16
+  y    cover 0.928 0.924 0.941 | bias/sd 0.010 -0.017 0.072 | spread/tmle 1.009 1.009 1.009 | SE/spread 0.953 0.950 0.973 | recode 9e-16
+  x    cover 0.928 0.924 0.941 | bias/sd 0.010 -0.017 0.072 | spread/tmle 1.009 1.009 1.009 | SE/spread 0.953 0.950 0.973 | recode 9e-16
+  xy   cover 0.928 0.924 0.941 | bias/sd 0.010 -0.017 0.072 | spread/tmle 1.009 1.009 1.009 | SE/spread 0.953 0.950 0.973 | recode 9e-16
+
+trial binary linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.956 0.961 0.954 | bias/sd 0.029 -0.031 0.022 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.009 1.014 1.016 
+  raw  cover 0.956 0.961 0.954 | bias/sd 0.027 -0.028 0.021 | spread/tmle 1.001 1.001 1.001 | SE/spread 1.008 1.013 1.015 | recode 8e-16
+  y    cover 0.956 0.961 0.954 | bias/sd 0.027 -0.028 0.021 | spread/tmle 1.001 1.001 1.001 | SE/spread 1.008 1.013 1.015 | recode 8e-16
+  x    cover 0.956 0.961 0.954 | bias/sd 0.027 -0.028 0.021 | spread/tmle 1.001 1.001 1.001 | SE/spread 1.008 1.013 1.015 | recode 8e-16
+  xy   cover 0.956 0.961 0.954 | bias/sd 0.027 -0.028 0.021 | spread/tmle 1.001 1.001 1.001 | SE/spread 1.008 1.013 1.015 | recode 8e-16
+
+trial continuous linear 100 folds 1: fits 1000/1000
+  tmle cover 0.918 0.923 0.946 | bias/sd 0.089 -0.094 0.058 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.934 0.943 1.005 
+  raw  cover 0.914 0.920 0.944 | bias/sd 0.073 -0.077 0.050 | spread/tmle 1.010 1.010 1.009 | SE/spread 0.925 0.932 0.996 | recode 1e-15
+  y    cover 0.914 0.920 0.944 | bias/sd 0.073 -0.077 0.050 | spread/tmle 1.010 1.010 1.009 | SE/spread 0.925 0.932 0.996 | recode 1e-15
+  x    cover 0.914 0.920 0.944 | bias/sd 0.073 -0.077 0.050 | spread/tmle 1.010 1.010 1.009 | SE/spread 0.925 0.932 0.996 | recode 1e-15
+  xy   cover 0.914 0.920 0.944 | bias/sd 0.073 -0.077 0.050 | spread/tmle 1.010 1.010 1.009 | SE/spread 0.925 0.932 0.996 | recode 1e-15
+
+trial continuous linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.939 0.938 0.947 | bias/sd 0.014 -0.015 0.002 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.958 0.965 1.015 
+  raw  cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+  y    cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+  x    cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+  xy   cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+
+strata binary linear 100 folds 1: fits 1000/1000
+  tmle cover 0.932 0.933 0.936 | bias/sd 0.041 -0.046 0.068 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.956 0.952 0.963 
+  raw  cover 0.925 0.920 0.930 | bias/sd 0.032 -0.038 0.070 | spread/tmle 1.016 1.016 1.015 | SE/spread 0.934 0.930 0.941 | recode 4e-15
+  y    cover 0.925 0.920 0.930 | bias/sd 0.032 -0.038 0.070 | spread/tmle 1.016 1.016 1.015 | SE/spread 0.934 0.930 0.941 | recode 4e-15
+  x    cover 0.925 0.920 0.930 | bias/sd 0.032 -0.038 0.070 | spread/tmle 1.016 1.016 1.015 | SE/spread 0.934 0.930 0.941 | recode 4e-15
+  xy   cover 0.925 0.920 0.930 | bias/sd 0.032 -0.038 0.070 | spread/tmle 1.016 1.016 1.015 | SE/spread 0.934 0.930 0.941 | recode 4e-15
+
+strata binary linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.946 0.950 0.944 | bias/sd 0.033 -0.040 0.011 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.981 1.005 0.976 
+  raw  cover 0.947 0.952 0.946 | bias/sd 0.032 -0.038 0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.980 1.004 0.974 | recode 3e-15
+  y    cover 0.947 0.952 0.946 | bias/sd 0.032 -0.038 0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.980 1.004 0.974 | recode 3e-15
+  x    cover 0.947 0.952 0.946 | bias/sd 0.032 -0.038 0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.980 1.004 0.974 | recode 3e-15
+  xy   cover 0.947 0.952 0.946 | bias/sd 0.032 -0.038 0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.980 1.004 0.974 | recode 3e-15
+
+strata continuous linear 100 folds 1: fits 1000/1000
+  tmle cover 0.926 0.930 0.954 | bias/sd 0.114 -0.125 0.055 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.943 0.952 1.010 
+  raw  cover 0.919 0.918 0.950 | bias/sd 0.103 -0.114 0.058 | spread/tmle 1.013 1.014 1.015 | SE/spread 0.923 0.932 0.988 | recode 7e-15
+  y    cover 0.919 0.918 0.950 | bias/sd 0.103 -0.114 0.058 | spread/tmle 1.013 1.014 1.015 | SE/spread 0.923 0.932 0.988 | recode 7e-15
+  x    cover 0.919 0.918 0.950 | bias/sd 0.103 -0.114 0.058 | spread/tmle 1.013 1.014 1.015 | SE/spread 0.923 0.932 0.988 | recode 7e-15
+  xy   cover 0.919 0.918 0.950 | bias/sd 0.103 -0.114 0.058 | spread/tmle 1.013 1.014 1.015 | SE/spread 0.923 0.932 0.988 | recode 7e-15
+
+strata continuous linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.935 0.944 0.948 | bias/sd 0.019 -0.022 -0.002 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.969 0.979 0.992 
+  raw  cover 0.936 0.941 0.948 | bias/sd 0.015 -0.017 -0.006 | spread/tmle 0.999 0.998 1.001 | SE/spread 0.969 0.978 0.990 | recode 6e-15
+  y    cover 0.936 0.941 0.948 | bias/sd 0.015 -0.017 -0.006 | spread/tmle 0.999 0.998 1.001 | SE/spread 0.969 0.978 0.990 | recode 6e-15
+  x    cover 0.936 0.941 0.948 | bias/sd 0.015 -0.017 -0.006 | spread/tmle 0.999 0.998 1.001 | SE/spread 0.969 0.978 0.990 | recode 6e-15
+  xy   cover 0.936 0.941 0.948 | bias/sd 0.015 -0.017 -0.006 | spread/tmle 0.999 0.998 1.001 | SE/spread 0.969 0.978 0.990 | recode 6e-15
+
+score binary linear 100 folds 1: fits 1000/1000
+  tmle cover 0.922 0.922 0.936 | bias/sd -0.055 0.056 0.055 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.952 0.943 0.987 
+  raw  cover 0.920 0.919 0.931 | bias/sd -0.065 0.067 0.051 | spread/tmle 1.003 1.001 1.017 | SE/spread 0.933 0.923 0.965 | recode 3e-15
+  y    cover 0.920 0.919 0.931 | bias/sd -0.065 0.067 0.051 | spread/tmle 1.003 1.001 1.017 | SE/spread 0.933 0.923 0.965 | recode 7e-02
+  x    cover 0.919 0.917 0.933 | bias/sd -0.078 0.081 0.049 | spread/tmle 1.003 1.001 1.015 | SE/spread 0.933 0.922 0.967 | recode 3e-15
+  xy   cover 0.919 0.917 0.933 | bias/sd -0.078 0.081 0.049 | spread/tmle 1.003 1.001 1.015 | SE/spread 0.933 0.922 0.967 | recode 3e-15
+
+score binary linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.944 0.950 0.953 | bias/sd -0.006 0.006 0.010 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.978 0.984 1.001 
+  raw  cover 0.943 0.948 0.955 | bias/sd -0.007 0.007 0.009 | spread/tmle 0.984 0.980 1.000 | SE/spread 0.978 0.984 1.000 | recode 2e-15
+  y    cover 0.943 0.948 0.955 | bias/sd -0.007 0.007 0.009 | spread/tmle 0.984 0.980 1.000 | SE/spread 0.978 0.984 1.000 | recode 2e-15
+  x    cover 0.943 0.949 0.955 | bias/sd -0.011 0.012 0.009 | spread/tmle 0.985 0.980 1.000 | SE/spread 0.978 0.984 1.000 | recode 2e-15
+  xy   cover 0.943 0.949 0.955 | bias/sd -0.011 0.012 0.009 | spread/tmle 0.985 0.980 1.000 | SE/spread 0.978 0.984 1.000 | recode 2e-15
+
+score continuous linear 100 folds 1: fits 1000/1000
+  tmle cover 0.895 0.900 0.935 | bias/sd -0.076 0.078 0.071 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.890 0.895 0.975 
+  raw  cover 0.899 0.897 0.939 | bias/sd -0.102 0.109 0.058 | spread/tmle 0.933 0.929 1.008 | SE/spread 0.879 0.881 0.958 | recode 4e-15
+  y    cover 0.899 0.897 0.939 | bias/sd -0.102 0.109 0.058 | spread/tmle 0.933 0.929 1.008 | SE/spread 0.879 0.881 0.958 | recode 4e-01
+  x    cover 0.889 0.895 0.939 | bias/sd -0.134 0.142 0.056 | spread/tmle 0.939 0.936 1.009 | SE/spread 0.875 0.877 0.957 | recode 5e-15
+  xy   cover 0.889 0.895 0.939 | bias/sd -0.134 0.142 0.056 | spread/tmle 0.939 0.936 1.009 | SE/spread 0.875 0.877 0.957 | recode 8e-02
+
+score continuous linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.941 0.940 0.934 | bias/sd -0.062 0.061 0.001 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.980 0.983 0.973 
+  raw  cover 0.945 0.938 0.935 | bias/sd -0.073 0.073 -0.003 | spread/tmle 0.912 0.906 0.998 | SE/spread 0.983 0.987 0.973 | recode 4e-15
+  y    cover 0.945 0.938 0.935 | bias/sd -0.073 0.073 -0.003 | spread/tmle 0.912 0.906 0.998 | SE/spread 0.983 0.987 0.973 | recode 4e-15
+  x    cover 0.944 0.936 0.935 | bias/sd -0.083 0.083 -0.004 | spread/tmle 0.915 0.909 0.998 | SE/spread 0.980 0.984 0.973 | recode 4e-15
+  xy   cover 0.944 0.936 0.935 | bias/sd -0.083 0.083 -0.004 | spread/tmle 0.915 0.909 0.998 | SE/spread 0.980 0.984 0.973 | recode 4e-15
+
+two binary linear 100 folds 1: fits 1000/1000
+  tmle cover 0.918 0.865 0.898 | bias/sd 0.005 -0.090 0.099 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.922 0.853 0.923 
+  raw  cover 0.916 0.860 0.904 | bias/sd 0.001 -0.070 0.074 | spread/tmle 1.010 1.009 0.994 | SE/spread 0.923 0.831 0.901 | recode 1e-15
+  y    cover 0.916 0.860 0.904 | bias/sd 0.001 -0.070 0.074 | spread/tmle 1.010 1.009 0.993 | SE/spread 0.923 0.831 0.902 | recode 1e-01
+  x    cover 0.918 0.863 0.901 | bias/sd 0.002 -0.083 0.100 | spread/tmle 1.008 1.009 0.993 | SE/spread 0.925 0.831 0.902 | recode 2e-15
+  xy   cover 0.918 0.863 0.901 | bias/sd 0.002 -0.083 0.100 | spread/tmle 1.008 1.009 0.993 | SE/spread 0.925 0.831 0.902 | recode 1e-01
+
+two binary linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.940 0.936 0.939 | bias/sd 0.000 -0.023 0.046 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.991 0.943 0.971 
+  raw  cover 0.942 0.934 0.935 | bias/sd -0.000 -0.019 0.043 | spread/tmle 1.009 0.992 0.961 | SE/spread 0.991 0.938 0.975 | recode 2e-15
+  y    cover 0.942 0.934 0.935 | bias/sd -0.000 -0.019 0.043 | spread/tmle 1.009 0.992 0.961 | SE/spread 0.991 0.938 0.975 | recode 2e-15
+  x    cover 0.942 0.933 0.936 | bias/sd 0.000 -0.022 0.051 | spread/tmle 1.009 0.993 0.962 | SE/spread 0.992 0.937 0.974 | recode 3e-15
+  xy   cover 0.942 0.933 0.936 | bias/sd 0.000 -0.022 0.051 | spread/tmle 1.009 0.993 0.962 | SE/spread 0.992 0.937 0.974 | recode 3e-15
+
+two continuous linear 100 folds 1: fits 1000/1000
+  tmle cover 0.912 0.863 0.876 | bias/sd 0.020 -0.262 0.313 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.901 0.791 0.826 
+  raw  cover 0.910 0.859 0.876 | bias/sd 0.011 -0.229 0.315 | spread/tmle 1.063 0.967 0.873 | SE/spread 0.897 0.792 0.831 | recode 2e-15
+  y    cover 0.910 0.859 0.875 | bias/sd 0.011 -0.229 0.317 | spread/tmle 1.063 0.967 0.873 | SE/spread 0.897 0.792 0.831 | recode 6e-01
+  x    cover 0.913 0.861 0.857 | bias/sd 0.011 -0.248 0.365 | spread/tmle 1.053 0.973 0.885 | SE/spread 0.903 0.788 0.822 | recode 2e-15
+  xy   cover 0.913 0.861 0.857 | bias/sd 0.011 -0.248 0.365 | spread/tmle 1.053 0.973 0.885 | SE/spread 0.903 0.788 0.822 | recode 3e-01
+
+two continuous linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.944 0.934 0.927 | bias/sd -0.024 -0.112 0.127 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.967 0.945 0.962 
+  raw  cover 0.945 0.929 0.936 | bias/sd -0.024 -0.104 0.142 | spread/tmle 1.063 0.974 0.856 | SE/spread 0.965 0.940 0.971 | recode 4e-15
+  y    cover 0.945 0.929 0.936 | bias/sd -0.024 -0.104 0.142 | spread/tmle 1.063 0.974 0.856 | SE/spread 0.965 0.940 0.971 | recode 4e-15
+  x    cover 0.946 0.930 0.934 | bias/sd -0.023 -0.110 0.158 | spread/tmle 1.061 0.976 0.860 | SE/spread 0.966 0.939 0.968 | recode 3e-15
+  xy   cover 0.946 0.930 0.934 | bias/sd -0.023 -0.110 0.158 | spread/tmle 1.061 0.976 0.860 | SE/spread 0.966 0.939 0.968 | recode 3e-15
+
+strong binary linear 100 folds 1: fits 1000/1000
+  tmle cover 0.936 0.867 0.885 | bias/sd 0.033 -0.133 0.139 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.943 0.836 0.878 
+  raw  cover 0.932 0.865 0.897 | bias/sd 0.028 -0.107 0.106 | spread/tmle 1.021 0.991 0.959 | SE/spread 0.942 0.820 0.869 | recode 1e-15
+  y    cover 0.932 0.865 0.897 | bias/sd 0.028 -0.107 0.107 | spread/tmle 1.021 0.990 0.958 | SE/spread 0.942 0.820 0.869 | recode 2e-01
+  x    cover 0.932 0.862 0.897 | bias/sd 0.029 -0.126 0.142 | spread/tmle 1.017 0.993 0.962 | SE/spread 0.945 0.818 0.867 | recode 1e-15
+  xy   cover 0.932 0.862 0.896 | bias/sd 0.029 -0.125 0.142 | spread/tmle 1.017 0.993 0.962 | SE/spread 0.945 0.818 0.866 | recode 2e-01
+
+strong binary linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.946 0.938 0.939 | bias/sd 0.008 -0.025 0.047 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.993 0.956 0.962 
+  raw  cover 0.950 0.937 0.940 | bias/sd 0.008 -0.017 0.043 | spread/tmle 1.021 0.977 0.934 | SE/spread 0.992 0.952 0.967 | recode 3e-15
+  y    cover 0.950 0.937 0.940 | bias/sd 0.008 -0.017 0.043 | spread/tmle 1.021 0.977 0.934 | SE/spread 0.992 0.952 0.967 | recode 3e-15
+  x    cover 0.950 0.937 0.940 | bias/sd 0.008 -0.023 0.054 | spread/tmle 1.021 0.978 0.935 | SE/spread 0.993 0.951 0.966 | recode 2e-15
+  xy   cover 0.950 0.937 0.940 | bias/sd 0.008 -0.023 0.054 | spread/tmle 1.021 0.978 0.935 | SE/spread 0.993 0.951 0.966 | recode 2e-15
+
+strong continuous linear 100 folds 1: fits 1000/1000
+  tmle cover 0.912 0.863 0.876 | bias/sd 0.020 -0.262 0.313 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.901 0.791 0.826 
+  raw  cover 0.910 0.859 0.876 | bias/sd 0.011 -0.229 0.315 | spread/tmle 1.063 0.967 0.873 | SE/spread 0.897 0.792 0.831 | recode 2e-15
+  y    cover 0.910 0.859 0.875 | bias/sd 0.011 -0.229 0.317 | spread/tmle 1.063 0.967 0.873 | SE/spread 0.897 0.792 0.831 | recode 6e-01
+  x    cover 0.913 0.861 0.857 | bias/sd 0.011 -0.248 0.365 | spread/tmle 1.053 0.973 0.885 | SE/spread 0.903 0.788 0.822 | recode 2e-15
+  xy   cover 0.913 0.861 0.857 | bias/sd 0.011 -0.248 0.365 | spread/tmle 1.053 0.973 0.885 | SE/spread 0.903 0.788 0.822 | recode 3e-01
+
+strong continuous linear 1000 folds 1: fits 1000/1000
+  tmle cover 0.944 0.934 0.927 | bias/sd -0.024 -0.112 0.127 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.967 0.945 0.962 
+  raw  cover 0.945 0.929 0.936 | bias/sd -0.024 -0.104 0.142 | spread/tmle 1.063 0.974 0.856 | SE/spread 0.965 0.940 0.971 | recode 4e-15
+  y    cover 0.945 0.929 0.936 | bias/sd -0.024 -0.104 0.142 | spread/tmle 1.063 0.974 0.856 | SE/spread 0.965 0.940 0.971 | recode 4e-15
+  x    cover 0.946 0.930 0.934 | bias/sd -0.023 -0.110 0.158 | spread/tmle 1.061 0.976 0.860 | SE/spread 0.966 0.939 0.968 | recode 3e-15
+  xy   cover 0.946 0.930 0.934 | bias/sd -0.023 -0.110 0.158 | spread/tmle 1.061 0.976 0.860 | SE/spread 0.966 0.939 0.968 | recode 3e-15
+
+=== /home/user/w/tmle/.venv/bin/python addform.py 2000 0 rsite b cubic 300,1000,4000
+
+rsite b cubic 300 folds 1: fits 2000/2000
+  tmle cover 0.947 0.914 | bias/sd 0.051 0.012 | spread/tmle 1.000 1.000 | SE/spread 0.997 0.929 
+  raw  cover 0.885 0.902 | bias/sd 0.020 -0.010 | spread/tmle 8.010 7.786 | SE/spread 0.382 0.399 | recode 3e-11
+  y    cover 0.943 0.913 | bias/sd 0.052 0.002 | spread/tmle 1.007 1.032 | SE/spread 0.984 0.913 | recode 5e+00
+  x    cover 0.943 0.910 | bias/sd 0.050 0.011 | spread/tmle 1.001 1.010 | SE/spread 0.988 0.914 | recode 3e-11
+  xy   cover 0.943 0.910 | bias/sd 0.050 0.011 | spread/tmle 1.001 1.010 | SE/spread 0.988 0.914 | recode 3e-11
+
+rsite b cubic 1000 folds 1: fits 2000/2000
+  tmle cover 0.949 0.933 | bias/sd -0.032 0.026 | spread/tmle 1.000 1.000 | SE/spread 1.018 0.970 
+  raw  cover 0.863 0.862 | bias/sd -0.026 0.038 | spread/tmle 3.640 3.599 | SE/spread 0.344 0.342 | recode 2e-11
+  y    cover 0.946 0.929 | bias/sd -0.030 0.031 | spread/tmle 1.006 1.024 | SE/spread 1.009 0.949 | recode 3e+00
+  x    cover 0.947 0.933 | bias/sd -0.029 0.026 | spread/tmle 1.004 1.006 | SE/spread 1.011 0.962 | recode 2e-11
+  xy   cover 0.947 0.933 | bias/sd -0.029 0.026 | spread/tmle 1.004 1.006 | SE/spread 1.011 0.962 | recode 2e-11
+
+rsite b cubic 4000 folds 1: fits 2000/2000
+  tmle cover 0.946 0.954 | bias/sd 0.018 0.031 | spread/tmle 1.000 1.000 | SE/spread 0.981 1.003 
+  raw  cover 0.945 0.952 | bias/sd 0.014 0.037 | spread/tmle 1.010 1.020 | SE/spread 0.971 0.983 | recode 8e-12
+  y    cover 0.945 0.953 | bias/sd 0.017 0.033 | spread/tmle 1.001 1.001 | SE/spread 0.980 1.001 | recode 2e+00
+  x    cover 0.945 0.953 | bias/sd 0.017 0.032 | spread/tmle 1.001 1.001 | SE/spread 0.980 1.001 | recode 8e-12
+  xy   cover 0.945 0.953 | bias/sd 0.017 0.032 | spread/tmle 1.001 1.001 | SE/spread 0.980 1.001 | recode 8e-12
+
+real	4m44.982s
+user	17m56.727s
+sys	0m3.491s
+
+=== /home/user/w/tmle/.venv/bin/python addform.py 1000 0 trial,strata,score,two,strong continuous tree 1000,4000
+
+trial continuous tree 1000 folds 1: fits 1000/1000
+  tmle cover 0.939 0.938 0.947 | bias/sd 0.014 -0.015 0.002 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.958 0.965 1.015 
+  raw  cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+  y    cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+  x    cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+  xy   cover 0.939 0.938 0.946 | bias/sd 0.009 -0.010 -0.001 | spread/tmle 1.001 1.000 1.001 | SE/spread 0.958 0.965 1.014 | recode 2e-15
+
+trial continuous tree 4000 folds 1: fits 1000/1000
+  tmle cover 0.936 0.928 0.963 | bias/sd 0.062 -0.066 -0.003 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 
+  raw  cover 0.936 0.929 0.963 | bias/sd 0.059 -0.063 -0.004 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 | recode 3e-15
+  y    cover 0.936 0.929 0.963 | bias/sd 0.059 -0.063 -0.004 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 | recode 3e-15
+  x    cover 0.936 0.929 0.963 | bias/sd 0.059 -0.063 -0.004 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 | recode 3e-15
+  xy   cover 0.936 0.929 0.963 | bias/sd 0.059 -0.063 -0.004 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.028 | recode 3e-15
+
+strata continuous tree 1000 folds 1: fits 1000/1000
+  tmle cover 0.935 0.944 0.948 | bias/sd 0.019 -0.022 -0.002 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.969 0.979 0.992 
+  raw  cover 0.935 0.941 0.949 | bias/sd 0.016 -0.019 -0.004 | spread/tmle 1.001 1.001 1.000 | SE/spread 0.965 0.975 0.990 | recode 5e-15
+  y    cover 0.935 0.941 0.949 | bias/sd 0.016 -0.019 -0.004 | spread/tmle 1.001 1.001 1.000 | SE/spread 0.965 0.975 0.990 | recode 5e-15
+  x    cover 0.935 0.941 0.949 | bias/sd 0.016 -0.019 -0.004 | spread/tmle 1.001 1.001 1.000 | SE/spread 0.965 0.975 0.990 | recode 5e-15
+  xy   cover 0.935 0.941 0.949 | bias/sd 0.016 -0.019 -0.004 | spread/tmle 1.001 1.001 1.000 | SE/spread 0.965 0.975 0.990 | recode 5e-15
+
+strata continuous tree 4000 folds 1: fits 1000/1000
+  tmle cover 0.946 0.937 0.946 | bias/sd 0.035 -0.037 0.008 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.983 0.984 1.000 
+  raw  cover 0.946 0.938 0.947 | bias/sd 0.034 -0.036 0.006 | spread/tmle 0.998 0.999 1.003 | SE/spread 0.983 0.984 0.997 | recode 9e-15
+  y    cover 0.946 0.938 0.947 | bias/sd 0.034 -0.036 0.006 | spread/tmle 0.998 0.999 1.003 | SE/spread 0.983 0.984 0.997 | recode 9e-15
+  x    cover 0.946 0.938 0.947 | bias/sd 0.034 -0.036 0.006 | spread/tmle 0.998 0.999 1.003 | SE/spread 0.983 0.984 0.997 | recode 9e-15
+  xy   cover 0.946 0.938 0.947 | bias/sd 0.034 -0.036 0.006 | spread/tmle 0.998 0.999 1.003 | SE/spread 0.983 0.984 0.997 | recode 9e-15
+
+score continuous tree 1000 folds 1: fits 1000/1000
+  tmle cover 0.941 0.940 0.934 | bias/sd -0.062 0.061 0.001 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.980 0.983 0.973 
+  raw  cover 0.940 0.938 0.926 | bias/sd -0.088 0.086 0.003 | spread/tmle 0.921 0.920 1.005 | SE/spread 0.971 0.971 0.957 | recode 1e+00
+  y    cover 0.940 0.938 0.926 | bias/sd -0.088 0.086 0.003 | spread/tmle 0.921 0.920 1.005 | SE/spread 0.971 0.971 0.957 | recode 1e+00
+  x    cover 0.940 0.938 0.926 | bias/sd -0.088 0.086 0.003 | spread/tmle 0.921 0.920 1.005 | SE/spread 0.971 0.971 0.957 | recode 1e+00
+  xy   cover 0.940 0.938 0.926 | bias/sd -0.088 0.086 0.003 | spread/tmle 0.921 0.920 1.005 | SE/spread 0.971 0.971 0.957 | recode 1e+00
+
+score continuous tree 4000 folds 1: fits 1000/1000
+  tmle cover 0.942 0.947 0.946 | bias/sd 0.063 -0.068 0.003 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.978 0.974 0.989 
+  raw  cover 0.938 0.935 0.945 | bias/sd 0.027 -0.029 -0.005 | spread/tmle 0.879 0.873 1.013 | SE/spread 0.956 0.952 0.964 | recode 2e+00
+  y    cover 0.938 0.935 0.945 | bias/sd 0.027 -0.029 -0.005 | spread/tmle 0.879 0.873 1.013 | SE/spread 0.956 0.952 0.964 | recode 2e+00
+  x    cover 0.938 0.935 0.945 | bias/sd 0.027 -0.029 -0.005 | spread/tmle 0.879 0.873 1.013 | SE/spread 0.956 0.952 0.964 | recode 2e+00
+  xy   cover 0.938 0.935 0.945 | bias/sd 0.027 -0.029 -0.005 | spread/tmle 0.879 0.873 1.013 | SE/spread 0.956 0.952 0.964 | recode 2e+00
+
+two continuous tree 1000 folds 1: fits 1000/1000
+  tmle cover 0.944 0.934 0.927 | bias/sd -0.024 -0.112 0.127 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.967 0.945 0.962 
+  raw  cover 0.938 0.927 0.926 | bias/sd -0.038 -0.120 0.153 | spread/tmle 0.915 0.964 0.887 | SE/spread 0.956 0.936 0.946 | recode 5e-01
+  y    cover 0.938 0.927 0.926 | bias/sd -0.038 -0.120 0.153 | spread/tmle 0.915 0.964 0.887 | SE/spread 0.956 0.936 0.946 | recode 5e-01
+  x    cover 0.938 0.927 0.926 | bias/sd -0.038 -0.120 0.153 | spread/tmle 0.915 0.964 0.887 | SE/spread 0.956 0.936 0.946 | recode 5e-01
+  xy   cover 0.938 0.927 0.926 | bias/sd -0.038 -0.120 0.153 | spread/tmle 0.915 0.964 0.887 | SE/spread 0.956 0.936 0.946 | recode 5e-01
+
+two continuous tree 4000 folds 1: fits 1000/1000
+  tmle cover 0.956 0.957 0.940 | bias/sd 0.018 -0.101 0.071 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.019 0.988 1.002 
+  raw  cover 0.942 0.949 0.939 | bias/sd 0.012 -0.095 0.073 | spread/tmle 0.904 0.942 0.845 | SE/spread 0.983 0.959 0.982 | recode 4e-01
+  y    cover 0.942 0.949 0.939 | bias/sd 0.012 -0.095 0.073 | spread/tmle 0.904 0.942 0.845 | SE/spread 0.983 0.959 0.982 | recode 4e-01
+  x    cover 0.942 0.949 0.939 | bias/sd 0.012 -0.095 0.073 | spread/tmle 0.904 0.942 0.845 | SE/spread 0.983 0.959 0.982 | recode 4e-01
+  xy   cover 0.942 0.949 0.939 | bias/sd 0.012 -0.095 0.073 | spread/tmle 0.904 0.942 0.845 | SE/spread 0.983 0.959 0.982 | recode 4e-01
+
+strong continuous tree 1000 folds 1: fits 1000/1000
+  tmle cover 0.944 0.934 0.927 | bias/sd -0.024 -0.112 0.127 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.967 0.945 0.962 
+  raw  cover 0.938 0.927 0.926 | bias/sd -0.038 -0.120 0.153 | spread/tmle 0.915 0.964 0.887 | SE/spread 0.956 0.936 0.946 | recode 5e-01
+  y    cover 0.938 0.927 0.926 | bias/sd -0.038 -0.120 0.153 | spread/tmle 0.915 0.964 0.887 | SE/spread 0.956 0.936 0.946 | recode 5e-01
+  x    cover 0.938 0.927 0.926 | bias/sd -0.038 -0.120 0.153 | spread/tmle 0.915 0.964 0.887 | SE/spread 0.956 0.936 0.946 | recode 5e-01
+  xy   cover 0.938 0.927 0.926 | bias/sd -0.038 -0.120 0.153 | spread/tmle 0.915 0.964 0.887 | SE/spread 0.956 0.936 0.946 | recode 5e-01
+
+strong continuous tree 4000 folds 1: fits 1000/1000
+  tmle cover 0.956 0.957 0.940 | bias/sd 0.018 -0.101 0.071 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.019 0.988 1.002 
+  raw  cover 0.942 0.949 0.939 | bias/sd 0.012 -0.095 0.073 | spread/tmle 0.904 0.942 0.845 | SE/spread 0.983 0.959 0.982 | recode 4e-01
+  y    cover 0.942 0.949 0.939 | bias/sd 0.012 -0.095 0.073 | spread/tmle 0.904 0.942 0.845 | SE/spread 0.983 0.959 0.982 | recode 4e-01
+  x    cover 0.942 0.949 0.939 | bias/sd 0.012 -0.095 0.073 | spread/tmle 0.904 0.942 0.845 | SE/spread 0.983 0.959 0.982 | recode 4e-01
+  xy   cover 0.942 0.949 0.939 | bias/sd 0.012 -0.095 0.073 | spread/tmle 0.904 0.942 0.845 | SE/spread 0.983 0.959 0.982 | recode 4e-01
+
+=== FOLDS=5 /home/user/w/tmle/.venv/bin/python addform.py 1000 0 two,strong,trial continuous cubic,tree 1000,4000
+
+two continuous cubic 1000 folds 5: fits 1000/1000
+  tmle cover 0.943 0.934 0.927 | bias/sd -0.024 -0.084 0.134 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.969 0.943 0.961 
+  raw  cover 0.939 0.936 0.929 | bias/sd -0.023 -0.012 0.099 | spread/tmle 0.885 0.890 0.827 | SE/spread 0.980 0.962 0.966 | recode 1e-14
+  y    cover 0.939 0.935 0.928 | bias/sd -0.023 -0.013 0.102 | spread/tmle 0.884 0.890 0.828 | SE/spread 0.980 0.962 0.965 | recode 8e-01
+  x    cover 0.940 0.938 0.932 | bias/sd -0.022 -0.032 0.114 | spread/tmle 0.888 0.909 0.838 | SE/spread 0.978 0.953 0.959 | recode 1e-14
+  xy   cover 0.940 0.938 0.932 | bias/sd -0.022 -0.032 0.114 | spread/tmle 0.888 0.909 0.838 | SE/spread 0.978 0.953 0.959 | recode 2e-01
+
+two continuous cubic 4000 folds 5: fits 1000/1000
+  tmle cover 0.954 0.958 0.941 | bias/sd 0.019 -0.086 0.073 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.021 0.989 1.002 
+  raw  cover 0.952 0.953 0.957 | bias/sd 0.006 -0.052 0.049 | spread/tmle 0.880 0.912 0.805 | SE/spread 1.021 0.967 1.006 | recode 2e-14
+  y    cover 0.952 0.953 0.957 | bias/sd 0.006 -0.052 0.050 | spread/tmle 0.880 0.912 0.805 | SE/spread 1.021 0.967 1.006 | recode 2e-01
+  x    cover 0.951 0.952 0.953 | bias/sd 0.005 -0.051 0.048 | spread/tmle 0.881 0.917 0.809 | SE/spread 1.020 0.968 1.005 | recode 2e-14
+  xy   cover 0.951 0.952 0.953 | bias/sd 0.005 -0.051 0.048 | spread/tmle 0.881 0.917 0.809 | SE/spread 1.020 0.968 1.005 | recode 6e-02
+
+two continuous tree 1000 folds 5: fits 1000/1000
+  tmle cover 0.943 0.934 0.927 | bias/sd -0.024 -0.084 0.134 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.969 0.943 0.961 
+  raw  cover 0.942 0.936 0.930 | bias/sd -0.034 -0.061 0.137 | spread/tmle 0.926 0.980 0.897 | SE/spread 0.980 0.945 0.964 | recode 4e-01
+  y    cover 0.942 0.936 0.930 | bias/sd -0.034 -0.061 0.137 | spread/tmle 0.926 0.980 0.897 | SE/spread 0.980 0.945 0.964 | recode 4e-01
+  x    cover 0.942 0.936 0.930 | bias/sd -0.034 -0.061 0.137 | spread/tmle 0.926 0.980 0.897 | SE/spread 0.980 0.945 0.964 | recode 4e-01
+  xy   cover 0.942 0.936 0.930 | bias/sd -0.034 -0.061 0.137 | spread/tmle 0.926 0.980 0.897 | SE/spread 0.980 0.945 0.964 | recode 4e-01
+
+two continuous tree 4000 folds 5: fits 1000/1000
+  tmle cover 0.954 0.958 0.941 | bias/sd 0.019 -0.086 0.073 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.021 0.989 1.002 
+  raw  cover 0.950 0.955 0.943 | bias/sd 0.013 -0.055 0.048 | spread/tmle 0.900 0.949 0.858 | SE/spread 1.018 0.981 0.997 | recode 4e-01
+  y    cover 0.950 0.955 0.943 | bias/sd 0.013 -0.055 0.048 | spread/tmle 0.900 0.949 0.858 | SE/spread 1.018 0.981 0.997 | recode 4e-01
+  x    cover 0.950 0.955 0.943 | bias/sd 0.013 -0.055 0.048 | spread/tmle 0.900 0.949 0.858 | SE/spread 1.018 0.981 0.997 | recode 4e-01
+  xy   cover 0.950 0.955 0.943 | bias/sd 0.013 -0.055 0.048 | spread/tmle 0.900 0.949 0.858 | SE/spread 1.018 0.981 0.997 | recode 4e-01
+
+strong continuous cubic 1000 folds 5: fits 1000/1000
+  tmle cover 0.943 0.934 0.927 | bias/sd -0.024 -0.084 0.134 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.969 0.943 0.961 
+  raw  cover 0.939 0.936 0.929 | bias/sd -0.023 -0.012 0.099 | spread/tmle 0.885 0.890 0.827 | SE/spread 0.980 0.962 0.966 | recode 1e-14
+  y    cover 0.939 0.935 0.928 | bias/sd -0.023 -0.013 0.102 | spread/tmle 0.884 0.890 0.828 | SE/spread 0.980 0.962 0.965 | recode 8e-01
+  x    cover 0.940 0.938 0.932 | bias/sd -0.022 -0.032 0.114 | spread/tmle 0.888 0.909 0.838 | SE/spread 0.978 0.953 0.959 | recode 1e-14
+  xy   cover 0.940 0.938 0.932 | bias/sd -0.022 -0.032 0.114 | spread/tmle 0.888 0.909 0.838 | SE/spread 0.978 0.953 0.959 | recode 2e-01
+
+strong continuous cubic 4000 folds 5: fits 1000/1000
+  tmle cover 0.954 0.958 0.941 | bias/sd 0.019 -0.086 0.073 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.021 0.989 1.002 
+  raw  cover 0.952 0.953 0.957 | bias/sd 0.006 -0.052 0.049 | spread/tmle 0.880 0.912 0.805 | SE/spread 1.021 0.967 1.006 | recode 2e-14
+  y    cover 0.952 0.953 0.957 | bias/sd 0.006 -0.052 0.050 | spread/tmle 0.880 0.912 0.805 | SE/spread 1.021 0.967 1.006 | recode 2e-01
+  x    cover 0.951 0.952 0.953 | bias/sd 0.005 -0.051 0.048 | spread/tmle 0.881 0.917 0.809 | SE/spread 1.020 0.968 1.005 | recode 2e-14
+  xy   cover 0.951 0.952 0.953 | bias/sd 0.005 -0.051 0.048 | spread/tmle 0.881 0.917 0.809 | SE/spread 1.020 0.968 1.005 | recode 6e-02
+
+strong continuous tree 1000 folds 5: fits 1000/1000
+  tmle cover 0.943 0.934 0.927 | bias/sd -0.024 -0.084 0.134 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.969 0.943 0.961 
+  raw  cover 0.942 0.936 0.930 | bias/sd -0.034 -0.061 0.137 | spread/tmle 0.926 0.980 0.897 | SE/spread 0.980 0.945 0.964 | recode 4e-01
+  y    cover 0.942 0.936 0.930 | bias/sd -0.034 -0.061 0.137 | spread/tmle 0.926 0.980 0.897 | SE/spread 0.980 0.945 0.964 | recode 4e-01
+  x    cover 0.942 0.936 0.930 | bias/sd -0.034 -0.061 0.137 | spread/tmle 0.926 0.980 0.897 | SE/spread 0.980 0.945 0.964 | recode 4e-01
+  xy   cover 0.942 0.936 0.930 | bias/sd -0.034 -0.061 0.137 | spread/tmle 0.926 0.980 0.897 | SE/spread 0.980 0.945 0.964 | recode 4e-01
+
+strong continuous tree 4000 folds 5: fits 1000/1000
+  tmle cover 0.954 0.958 0.941 | bias/sd 0.019 -0.086 0.073 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.021 0.989 1.002 
+  raw  cover 0.950 0.955 0.943 | bias/sd 0.013 -0.055 0.048 | spread/tmle 0.900 0.949 0.858 | SE/spread 1.018 0.981 0.997 | recode 4e-01
+  y    cover 0.950 0.955 0.943 | bias/sd 0.013 -0.055 0.048 | spread/tmle 0.900 0.949 0.858 | SE/spread 1.018 0.981 0.997 | recode 4e-01
+  x    cover 0.950 0.955 0.943 | bias/sd 0.013 -0.055 0.048 | spread/tmle 0.900 0.949 0.858 | SE/spread 1.018 0.981 0.997 | recode 4e-01
+  xy   cover 0.950 0.955 0.943 | bias/sd 0.013 -0.055 0.048 | spread/tmle 0.900 0.949 0.858 | SE/spread 1.018 0.981 0.997 | recode 4e-01
+
+trial continuous cubic 1000 folds 5: fits 1000/1000
+  tmle cover 0.941 0.941 0.951 | bias/sd -0.017 0.018 -0.010 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.958 0.964 1.016 
+  raw  cover 0.943 0.942 0.953 | bias/sd -0.023 0.025 -0.013 | spread/tmle 1.002 1.002 1.002 | SE/spread 0.957 0.964 1.016 | recode 2e-15
+  y    cover 0.943 0.942 0.953 | bias/sd -0.023 0.025 -0.013 | spread/tmle 1.002 1.002 1.002 | SE/spread 0.957 0.964 1.016 | recode 2e-15
+  x    cover 0.943 0.942 0.953 | bias/sd -0.023 0.025 -0.013 | spread/tmle 1.002 1.002 1.002 | SE/spread 0.957 0.964 1.016 | recode 2e-15
+  xy   cover 0.943 0.942 0.953 | bias/sd -0.023 0.025 -0.013 | spread/tmle 1.002 1.002 1.002 | SE/spread 0.957 0.964 1.016 | recode 2e-15
+
+trial continuous cubic 4000 folds 5: fits 1000/1000
+  tmle cover 0.937 0.930 0.963 | bias/sd 0.046 -0.049 -0.008 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.027 
+  raw  cover 0.937 0.930 0.963 | bias/sd 0.043 -0.046 -0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.961 0.955 1.027 | recode 3e-15
+  y    cover 0.937 0.930 0.963 | bias/sd 0.043 -0.046 -0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.961 0.955 1.027 | recode 3e-15
+  x    cover 0.937 0.930 0.963 | bias/sd 0.043 -0.046 -0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.961 0.955 1.027 | recode 3e-15
+  xy   cover 0.937 0.930 0.963 | bias/sd 0.043 -0.046 -0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.961 0.955 1.027 | recode 3e-15
+
+trial continuous tree 1000 folds 5: fits 1000/1000
+  tmle cover 0.941 0.941 0.951 | bias/sd -0.017 0.018 -0.010 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.958 0.964 1.016 
+  raw  cover 0.943 0.942 0.953 | bias/sd -0.023 0.025 -0.013 | spread/tmle 1.002 1.002 1.002 | SE/spread 0.957 0.964 1.016 | recode 2e-15
+  y    cover 0.943 0.942 0.953 | bias/sd -0.023 0.025 -0.013 | spread/tmle 1.002 1.002 1.002 | SE/spread 0.957 0.964 1.016 | recode 2e-15
+  x    cover 0.943 0.942 0.953 | bias/sd -0.023 0.025 -0.013 | spread/tmle 1.002 1.002 1.002 | SE/spread 0.957 0.964 1.016 | recode 2e-15
+  xy   cover 0.943 0.942 0.953 | bias/sd -0.023 0.025 -0.013 | spread/tmle 1.002 1.002 1.002 | SE/spread 0.957 0.964 1.016 | recode 2e-15
+
+trial continuous tree 4000 folds 5: fits 1000/1000
+  tmle cover 0.937 0.930 0.963 | bias/sd 0.046 -0.049 -0.008 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.961 0.955 1.027 
+  raw  cover 0.937 0.930 0.963 | bias/sd 0.043 -0.046 -0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.961 0.955 1.027 | recode 3e-15
+  y    cover 0.937 0.930 0.963 | bias/sd 0.043 -0.046 -0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.961 0.955 1.027 | recode 3e-15
+  x    cover 0.937 0.930 0.963 | bias/sd 0.043 -0.046 -0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.961 0.955 1.027 | recode 3e-15
+  xy   cover 0.937 0.930 0.963 | bias/sd 0.043 -0.046 -0.010 | spread/tmle 1.000 1.000 1.001 | SE/spread 0.961 0.955 1.027 | recode 3e-15
+
+=== FOLDS=5 /home/user/w/tmle/.venv/bin/python addform.py 2000 0 rsite b cubic 300,1000
+
+rsite b cubic 300 folds 5: fits 2000/2000
+  tmle cover 0.947 0.914 | bias/sd 0.051 0.012 | spread/tmle 1.000 1.000 | SE/spread 0.997 0.929 
+  raw  cover 0.947 0.966 | bias/sd 0.013 -0.023 | spread/tmle 12.793 12.557 | SE/spread 0.615 0.625 | recode 4e-11
+  y    cover 0.946 0.920 | bias/sd 0.057 -0.011 | spread/tmle 1.018 1.100 | SE/spread 0.995 0.923 | recode 3e+00
+  x    cover 0.947 0.915 | bias/sd 0.053 0.008 | spread/tmle 1.006 1.011 | SE/spread 1.000 0.928 | recode 4e-11
+  xy   cover 0.947 0.915 | bias/sd 0.053 0.008 | spread/tmle 1.006 1.011 | SE/spread 1.000 0.928 | recode 4e-11
+
+rsite b cubic 1000 folds 5: fits 2000/2000
+  tmle cover 0.949 0.933 | bias/sd -0.032 0.026 | spread/tmle 1.000 1.000 | SE/spread 1.018 0.970 
+  raw  cover 0.898 0.895 | bias/sd -0.015 0.045 | spread/tmle 4.622 4.788 | SE/spread 0.566 0.547 | recode 1e-11
+  y    cover 0.952 0.930 | bias/sd -0.028 0.028 | spread/tmle 1.009 1.048 | SE/spread 1.016 0.953 | recode 2e+00
+  x    cover 0.951 0.932 | bias/sd -0.028 0.027 | spread/tmle 1.006 1.009 | SE/spread 1.017 0.966 | recode 2e-11
+  xy   cover 0.951 0.932 | bias/sd -0.028 0.027 | spread/tmle 1.006 1.009 | SE/spread 1.017 0.966 | recode 2e-11
+
+=== /home/user/w/tmle/.venv/bin/python addform.py 10000 500000 two continuous cubic 4000
+
+two continuous cubic 4000 folds 1: fits 10000/10000
+  tmle cover 0.951 0.944 0.942 | bias/sd -0.017 -0.057 0.040 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.995 0.984 0.984 
+  raw  cover 0.948 0.944 0.948 | bias/sd -0.007 -0.030 0.025 | spread/tmle 0.874 0.877 0.792 | SE/spread 0.991 0.983 0.988 | recode 2e-14
+  y    cover 0.948 0.944 0.948 | bias/sd -0.007 -0.030 0.025 | spread/tmle 0.874 0.877 0.792 | SE/spread 0.991 0.983 0.988 | recode 2e-01
+  x    cover 0.947 0.945 0.945 | bias/sd -0.007 -0.101 0.090 | spread/tmle 0.874 0.880 0.794 | SE/spread 0.991 0.981 0.985 | recode 2e-14
+  xy   cover 0.947 0.945 0.945 | bias/sd -0.007 -0.101 0.090 | spread/tmle 0.874 0.880 0.794 | SE/spread 0.991 0.981 0.985 | recode 2e-01
+
+=== estclamp.py 1000
+rsite 300 right mechanism 1000/1000 | as fitted rmse [1.   1.08] max [3.4 3.6] | clamped rmse [1.   1.08] max [3.4 3.6] | tmle rmse [1. 1.] max [3.4 3.6]
+rsite 1000 right mechanism 1000/1000 | as fitted rmse [1.01 1.01] max [3.  3.6] | clamped rmse [1.01 1.01] max [3.  3.6] | tmle rmse [1. 1.] max [3.  3.4]
+two 300 right mechanism 973/1000 | as fitted rmse [0.8  1.   0.98] max [4.1 5.3 4.6] | clamped rmse [0.9  1.32 1.19] max [3.9 6.7 5.9] | tmle rmse [1.   1.02 1.03] max [3.  4.7 4.1]
+two 1000 right mechanism 983/1000 | as fitted rmse [0.73 0.94 0.84] max [3.4 4.1 3.6] | clamped rmse [0.81 1.32 1.06] max [4.9 4.7 4.7] | tmle rmse [1.   1.   1.01] max [4.6 3.6 4. ]
+two 1000 wrong mechanism 975/1000 | as fitted rmse [0.94 1.7  2.07] max [3.6 4.3 5.1] | clamped rmse [1.07 1.99 2.06] max [3.5 6.4 5.4] | tmle rmse [1.   2.93 1.  ] max [4.3 5.7 3.8]
+
+=== size4.py
+pilot 3200 pass at 5,600 with known ratios 0.9978 with pilot error 0.9342 size asked for 6400
+pilot 10000 pass at 5,600 with known ratios 0.9978 with pilot error 0.9867 size asked for 4400

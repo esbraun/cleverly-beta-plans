@@ -1,0 +1,1 @@
+8 rmst_regimen[always vs never @ t=2] 1.858529 0.057862 ('always', 'never')

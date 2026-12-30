@@ -1,0 +1,14 @@
+48 {None, 'G12'} {'G12'}
+experimental True experimental False experimental True experimental False 
+55 {None, 'G12'} {'G12'}
+experimental False experimental True experimental False experimental True 
+65 {None, 'G12'} {'G12'}
+experimental False supported False experimental False supported False 
+70 {None, 'G12'} {'G12'}
+supported False experimental False supported False experimental False 
+80 {None, 'G12'} {'G12'}
+supported False experimental False supported False experimental False 
+100 {None, 'G12'} {'G12'}
+supported False experimental False supported False experimental False 
+140 {None, 'G12'} {'G12'}
+supported False experimental False supported False experimental False 

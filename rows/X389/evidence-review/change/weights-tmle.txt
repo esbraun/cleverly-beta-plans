@@ -1,0 +1,8 @@
+str sample 0 {'ipsi'}
+str sample 1 {'ipsi'}
+str target 0 {'ipsi'}
+str target 1 {'tmle', 'ipw', 'gcomp', 'ipsi'}
+Repeated sample 0 {'ipsi'}
+Repeated sample 1 {'ipsi'}
+Repeated target 0 {'ipsi'}
+Repeated target 1 {'tmle', 'ipsi'}

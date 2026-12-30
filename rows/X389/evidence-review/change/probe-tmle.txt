@@ -1,0 +1,10 @@
+tmle False 1 experimental None 0.07995417800956262 0.014732472930297613 0.014731259280862583 0.014333461597556892
+tmle False 2 experimental None 0.3703200701735531 0.02596225087627911 0.025942778913944003 0.011790356474832123
+tmle False 3 experimental None 0.6722692996982732 0.022590145265127887 0.022569491452942497 0.011913587644258304
+<class 'cleverly.exceptions.CapabilityError'> .std_error is not defined here. A sequential g-computation or IPW fit reports no confidence interval, no p-value and no standard error when a regression it reads is fitted by a learner other than cleverly.learners.GLM. That covers a data-adaptive learner, and a parametric scikit-learn model whose sc
+<class 'cleverly.exceptions.MethodConfigurationError'> unsupported tmle option(s): ['n_draws']. Study-design roles belong on the design. cleverly.methods.SHORTCUTS lists the method keywords, and cleverly.methods.ENGINE_ONLY the engine settings that no method object carries.
+tmle True 1 experimental None 0.07384111205422934 0.014139523553495082 0.014068439757919932 0.009574397785376164
+tmle True 2 experimental None 0.39819185749016855 0.0246366727758882 0.02614592463463474 0.027698813862375143
+tmle True 3 experimental None 0.6824295366134288 0.01904596315180324 0.021792557343174652 0.006072239792536385
+<class 'cleverly.exceptions.CapabilityError'> .std_error is not defined here. A sequential g-computation or IPW fit reports no confidence interval, no p-value and no standard error when a regression it reads is fitted by a learner other than cleverly.learners.GLM. That covers a data-adaptive learner, and a parametric scikit-learn model whose sc
+<class 'cleverly.exceptions.MethodConfigurationError'> unsupported tmle option(s): ['n_draws']. Study-design roles belong on the design. cleverly.methods.SHORTCUTS lists the method keywords, and cleverly.methods.ENGINE_ONLY the engine settings that no method object carries.

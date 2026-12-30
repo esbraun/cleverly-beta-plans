@@ -1,0 +1,16 @@
+inside 300 folds 1 fits 1500
+   tmle cover 0.942 0.945 | spread/tmle 1.000 1.000 | largest |b| in tmle sd 3.525 3.270 
+   x cover 0.922 0.923 | spread/tmle 1.327 1.310 | largest |b| in tmle sd 7.797 9.821 | recode 7e-12
+   near cover 0.937 0.939 | spread/tmle 1.017 1.017 | largest |b| in tmle sd 3.523 3.472 | recode 7e-12
+inside 300 folds 5 fits 1200
+   tmle cover 0.947 0.943 | spread/tmle 1.000 1.000 | largest |b| in tmle sd 3.586 3.272 
+   x cover 0.947 0.945 | spread/tmle 1.661 1.581 | largest |b| in tmle sd 8.412 7.451 | recode 6e-12
+   near cover 0.945 0.948 | spread/tmle 1.019 1.023 | largest |b| in tmle sd 3.456 3.501 | recode 7e-12
+inside 1000 folds 5 fits 1000
+   tmle cover 0.945 0.944 | spread/tmle 1.000 1.000 | largest |b| in tmle sd 3.270 3.239 
+   x cover 0.935 0.947 | spread/tmle 1.037 1.030 | largest |b| in tmle sd 4.041 3.518 | recode 2e-12
+   near cover 0.940 0.944 | spread/tmle 1.007 1.006 | largest |b| in tmle sd 3.254 3.389 | recode 2e-12
+inside3 1000 folds 1 fits 2000
+   tmle cover 0.946 0.945 | spread/tmle 1.000 1.000 | largest |b| in tmle sd 3.576 3.366 
+   x cover 0.945 0.941 | spread/tmle 1.040 1.036 | largest |b| in tmle sd 3.742 3.333 | recode 4e-12
+   near cover 0.947 0.944 | spread/tmle 1.004 1.006 | largest |b| in tmle sd 3.483 3.248 | recode 4e-12
