@@ -1,0 +1,76 @@
+registry 250
+npcausal_stratified_incremental 3 stratified_incremental_msm_properties,stratified_alternating_law
+tmle3_stratified_msm 2 canonical_stratified_msm_identity,stratified_alternating_law
+drtmle_stratified 2 stratified_alternating_law
+longitudinal_repeated_crossfit 2 canonical_longitudinal_msm,longitudinal_incremental_common,longitudinal_msm_properties,longitudinal_repeated_crossfit
+drtmle_composite 3 canonical_composite_drtmle,composite_drtmle_properties
+composite_tmle_targets 2 canonical_composite_drtmle,composite_drtmle_properties
+tmle3_msm 0 canonical_point_msm,point_msm_properties
+property-replicates.parquet 46000 ['property', 'cell', 'role', 'replicate', 'n', 'requested_replicates', 'failed_replicates', 'truth', 'estimate', 'std_error', 'covered', 'rejected']
+replicates.parquet 4800 ['implementation', 'scenario', 'replicate', 'n', 'estimand', 'truth', 'estimate', 'inference_estimate', 'std_error', 'ci_lower', 'ci_upper', 'inference_scale', 'covered', 'initial_estimate']
+learned_rule_cvtmle_boundary 3 
+learned_rule_learners 3 
+conditional_projection 2 
+projection_compositions 2 
+projection_evidence 2 projection_evidence
+projection_methods 0 projection_methods
+property-replicates.parquet 133200 ['property', 'cell', 'role', 'replicate', 'n', 'requested_replicates', 'failed_replicates', 'truth', 'estimate', 'std_error', 'covered', 'rejected']
+replicates.parquet 2400 ['implementation', 'scenario', 'replicate', 'n', 'estimand', 'truth', 'estimate', 'inference_estimate', 'std_error', 'ci_lower', 'ci_upper', 'inference_scale', 'covered', 'initial_estimate']
+projection_thin_cells 6 projection_thin_cells,projection_thin_cells_law,projection_thin_cells,projection_thin_cells_law
+outcome_floor_targeting 2 outcome_floor_targeting_law
+replicate_thin_projections 3 replicate_thin_projections,replicate_thin_projections_law,projection_thin_cells,projection_thin_cells_law
+working_model_few_events 2 working_model_few_events,working_model_few_events_law,projection_thin_cells,projection_thin_cells_law
+ep_cate 2 
+ep_crr 2 
+ep_outcome_types 2 
+ep_assessment 2 
+survival_ctmle 3 stratified_incremental_msm_properties,stratified_alternating_law
+survival_dr_tmle 3 stratified_incremental_msm_properties,stratified_alternating_law
+hazard_msm 0 canonical_hazard_msm,hazard_msm_properties,hazard_msm_law
+property-replicates.parquet 153600 ['property', 'cell', 'role', 'replicate', 'n', 'requested_replicates', 'failed_replicates', 'truth', 'estimate', 'std_error', 'covered', 'rejected']
+replicates.parquet 28800 ['implementation', 'scenario', 'replicate', 'n', 'estimand', 'truth', 'estimate', 'inference_estimate', 'std_error', 'ci_lower', 'ci_upper', 'inference_scale', 'covered', 'initial_estimate']
+hazard_multinode 4 canonical_hazard_multinode,hazard_multinode_law
+continuous_survival 3 stratified_incremental_msm_properties,stratified_alternating_law
+continuous_survival_functionals 3 stratified_incremental_msm_properties,stratified_alternating_law
+continuous_survival_variance 3 stratified_incremental_msm_properties,stratified_alternating_law
+continuous_survival_early_interval 3 stratified_incremental_msm_properties,stratified_alternating_law
+continuous_survival_causes 2 stratified_incremental_msm_properties,stratified_alternating_law
+continuous_survival_bootstrap 2 stratified_incremental_msm_properties,stratified_alternating_law
+continuous_survival_bootstrap_cross_fitted 2 stratified_incremental_msm_properties,stratified_alternating_law
+small_sample_wald 3 canonical_composite_drtmle,canonical_stratified_msm_identity,stratified_alternating_law,stratified_incremental_msm_properties
+asymmetric_wald 3 canonical_stratified_msm_identity,stratified_alternating_law,stratified_incremental_msm_properties
+stochastic_categorical_ltmle 2 stochastic_categorical_ltmle_properties
+longitudinal_mtp 2 longitudinal_mtp_properties
+longitudinal_sdr 2 longitudinal_sdr_properties,canonical_crossfit_longitudinal_msm,canonical_longitudinal_msm,crossfit_longitudinal_msm_properties,longitudinal_msm_properties,longitudinal_mtp_properties,stochastic_categorical_ltmle_properties
+npcausal_longitudinal_incremental 3 longitudinal_incremental_common,longitudinal_incremental_common
+longitudinal_incremental_dropout 2 longitudinal_incremental_common,longitudinal_incremental_dropout_properties
+ltmle_msm 2 canonical_longitudinal_msm,longitudinal_msm_properties
+lmtp_ltmle_msm 2 canonical_crossfit_longitudinal_msm,canonical_longitudinal_msm,crossfit_longitudinal_msm_properties,longitudinal_msm_properties
+long_horizon_ltmle 3 canonical_long_horizon_ltmle,long_horizon_primary,canonical_long_horizon_ltmle,long_horizon_primary
+long_horizon_categorical_ltmle 3 canonical_long_horizon_ltmle,long_horizon_primary,canonical_long_horizon_ltmle,long_horizon_primary
+long_horizon_sdr 3 canonical_long_horizon_ltmle,long_horizon_primary,canonical_long_horizon_ltmle,long_horizon_primary
+few_cluster_point_estimands 5 few_cluster_point_estimands
+few_cluster_longitudinal_designs 11 few_cluster_longitudinal_msm,few_cluster_longitudinal_looks
+few_cluster_longitudinal_msm 7 few_cluster_longitudinal_msm,few_cluster_longitudinal_looks
+adaptive_tmle_trial 2 
+in_sample_design_width_longitudinal 3 _design_width_longitudinal_law
+drtmle_foldwise 2 stratified_alternating_law
+drtmle_foldwise_n1500 2 stratified_alternating_law
+multi_arm_drtmle_foldwise 2 stratified_alternating_law
+stratified_drtmle_foldwise 3 stratified_alternating_law
+structural_nested_mean_study 4 
+snmm_near_floor 2 
+snmm_clustered_thin 2 
+snmm_few_rows 2 
+blip_projection 2 blip_projection,blip_projection_laws
+blip_projection_ladder 2 blip_projection,blip_projection_laws
+cumulative_bound_omission 2 few_cluster_longitudinal_looks,few_cluster_longitudinal_msm
+ovb_limit_coverage 2 ovb_limit_coverage
+ovb_limit_default_level 2 ovb_limit_coverage
+ovb_limit_plain 2 ovb_limit_coverage
+default_bands 2 canonical_longitudinal_msm,canonical_point_msm
+band_t_reference 3 canonical_crossfit_longitudinal_msm,canonical_longitudinal_msm,canonical_point_msm,crossfit_longitudinal_msm_properties,longitudinal_msm_properties,longitudinal_mtp_properties,longitudinal_sdr_properties,stochastic_categorical_ltmle_properties
+band_t_reference_held_out 3 canonical_crossfit_longitudinal_msm,canonical_longitudinal_msm,canonical_point_msm,crossfit_longitudinal_msm_properties,longitudinal_msm_properties,longitudinal_mtp_properties,longitudinal_sdr_properties,stochastic_categorical_ltmle_properties
+band_t_reference_stochastic 3 canonical_crossfit_longitudinal_msm,canonical_longitudinal_msm,canonical_point_msm,crossfit_longitudinal_msm_properties,longitudinal_msm_properties,longitudinal_mtp_properties,longitudinal_sdr_properties,stochastic_categorical_ltmle_properties
+structural_nested_mean_repeated 4 
+CPU 50.625

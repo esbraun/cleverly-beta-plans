@@ -21,3 +21,5 @@
 4. A sentence in the docs of the bootstrap counts, and the changed fits named in the PR.
 
 **Also needed.** The rank check alone is not enough: near the limit the raw solve misses by .0014. The second trial (a weighted QR of the design, then the shipped solve in those coordinates, then back to the user's units) is the candidate. It is tried on point fits in one tile only. The longitudinal, blip, hazard and tiled routes are open.
+
+**Corrected on 2026-12-30, after the [second attempt](second.md).** The moves can be much larger than the example above. In a panel of 99 reports at body temperatures 32, 37 and 42 °C with an SD of 1 K, 71 hold a rescued draw. The largest move of a limit is 1.5 standard errors (16 of 60 draws return), and in one report the upper limit goes from -.003 to .073, so the interval now contains 0. The decision stands, because the old interval left out draws by a faulty check, and the more of them it lost, the less it can be trusted. The independent review of the plan may attack this.
