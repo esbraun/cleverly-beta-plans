@@ -1,10 +1,10 @@
 ---
 order: 294
 title: [Audit two-fold single-split coverage](scope.md)
-status: waiting for independent review of the finished change at `962e6322`; every run is read, round 1 is packed and main is merged
+status: waiting for independent review of the repairs at `2787f4b8`; every run is read, round 1 is packed and main is merged
 owner: thread "Prepare two-fold study registration [X310]"
-next: read the repeat review ([request](independent-review-request-2.md)), then open and merge the library PR.
-hold: the library PR waits for the repeat review of the finished change, because the last fixes change when a refit is refused ([request](independent-review-request-2.md))
+next: have the repairs read ([answers](independent-review-2-check.md)), then open and merge the library PR.
+hold: the repeat review found a blocker ([report](independent-review-2.md)); it is repaired, and the library PR waits until the repairs are read ([answers](independent-review-2-check.md))
 ---
 
 ## Log
@@ -34,3 +34,4 @@ hold: the library PR waits for the repeat review of the finished change, because
 - 2026-12-27: repeated two-fold fits of `SequentialDR` and `LongitudinalIPSI` read ([reading](readings/repeat-sdr-ipsi.md)): a clean repair for `LongitudinalIPSI`, not for `SequentialDR`, which withholds 5.8% of its standard errors. The refusal stays as built.
 - 2026-12-30: round 1 read in full with brief 6 ([reading](readings/round-1.md)): `BlipProjection` passes at five folds and is undetermined at two. Stored fits checked on today's main: only `BlipProjection` has a new standard error, and its five-fold pass stands.
 - 2026-12-30: main `fcae02df` merged, round 1 packed, implementation review of the result clean of blockers (1 major, 5 minors, fixed). The major changed when a refit is refused, so the finished change goes to a repeat independent review.
+- 2026-12-30: [repeat independent review](independent-review-2.md) of `962e6322`: 1 blocker, 4 majors, 1 minor, all repaired at `2787f4b8` ([answers](independent-review-2-check.md)). One part of the blocker is answered in text and waits for the reviewer.
