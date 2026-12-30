@@ -1,0 +1,6 @@
+False ['parametric_gformula']
+planned_fits ['CapabilityError']
+estimate ['CapabilityError']
+True ['tmle', 'gcomp', 'ipw', 'parametric_gformula']
+planned_fits ['CapabilityError', 'CapabilityError', 'CapabilityError', 'CapabilityError']
+estimate ['CapabilityError', 'CapabilityError', 'CapabilityError', 'CapabilityError']

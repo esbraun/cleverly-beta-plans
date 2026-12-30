@@ -1,0 +1,16 @@
+RegimeMean None 1 ['ate_regimen[always vs never @ t=1]'] ('KeyError', "'ate_regimen[always vs never @ t=1]'")
+RegimeMean None 1 ['ate_regimen[always vs never @ t=1]'] ('KeyError', "'ate_regimen[always vs never @ t=1]'")
+RegimeMean None 2 [] True
+RegimeMean None 2 [] True
+RegimeMean (2,) 1 ['ate_regimen[always vs never @ t=1]'] ('KeyError', "'ate_regimen[always vs never @ t=1]'")
+RegimeMean (2,) 1 ['ate_regimen[always vs never @ t=1]'] ('KeyError', "'ate_regimen[always vs never @ t=1]'")
+RegimeMean (2,) 2 [] True
+RegimeMean (2,) 2 [] True
+RegimeContrast None 1 [] True
+RegimeContrast None 1 [] True
+RegimeContrast None 2 [] True
+RegimeContrast None 2 [] True
+RegimeContrast (2,) 1 ['ate_regimen[always vs never @ t=1]'] ('KeyError', "'ate_regimen[always vs never @ t=1]'")
+RegimeContrast (2,) 1 ['ate_regimen[always vs never @ t=1]'] ('KeyError', "'ate_regimen[always vs never @ t=1]'")
+RegimeContrast (2,) 2 [] True
+RegimeContrast (2,) 2 [] True

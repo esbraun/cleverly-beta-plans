@@ -1,0 +1,2 @@
+control 1 fail
+control 2 pass

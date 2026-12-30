@@ -1,0 +1,5 @@
+False 1 a735ba30b761 0 []
+['own', 'rmst_regimen[always vs never @ t=2]', 'risk_regimen[never @ t=1]'] [(7, 'experimental', 'supported')]
+['own', 'rmtl_regimen[always vs never @ t=2]', 'risk_regimen[never @ t=1]'] [(7, 'experimental', 'supported')]
+True 1 7099dbc7e26f 0 []
+['(0.4, 1.0)', 'rmtl_regimen[always vs never, relapse @ t=2]', 'cif_regimen[never, relapse @ t=1]'] [(7, 'supported', 'experimental')]
