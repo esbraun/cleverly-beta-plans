@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 1 waiting for independent review.
+- State: plan rev 1 reviewed, rev 2 due.
 - Branches: none created.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: [recommendations](plan.md#9-open-questions-and-recommendations).
-- Next step: independent challenge before code. Build after X334 and X352.
+- Next step: rev 2 answers the [review](independent-plan-review.md) (M1 first). Build after X334 and X352.
 
 ## Log
 
