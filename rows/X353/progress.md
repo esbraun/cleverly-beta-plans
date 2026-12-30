@@ -5,9 +5,9 @@
 - State: building from plan rev 11.
 - Branches: cleverly-tmle `claude/project-thread-qe7h19`, with main `fcae02df` merged. The 358 entries are in `20d12fd2`.
 - Open PRs: none.
-- Running jobs: `measure_six.py` on the old library `3d1c9e1f` (check of the tool; folder and log are on the build machine). `long-horizon-categorical-ltmle` with `reach.py` follows.
+- Running jobs: `measure_six.py` on the old library `3d1c9e1f` (check of the tool; folder and log are on the build machine).
 - Open decisions: none.
-- Next step: the repeat of the independent review on `ad1c3101`. Enter the two results in section 5a. Then send [floor-measure-brief.md](floor-measure-brief.md) and [study-brief.md](study-brief.md) with their commits.
+- Next step: the verdict of the independent review on the change, and its reading of the repaired tool. Enter the result of the tool's check in section 5a. Then send [floor-measure-brief.md](floor-measure-brief.md) and [study-brief.md](study-brief.md) with their commits.
 
 ## What the build found
 

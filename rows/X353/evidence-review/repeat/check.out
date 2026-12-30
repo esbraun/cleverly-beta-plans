@@ -1,0 +1,47 @@
+read experimental experimental ['supported', 'experimental', 'experimental'] True
+read experimental experimental ['supported', 'experimental', 'experimental'] True
+old label
+G62.three_node ('hazard-multinode',) True True
+experimental experimental experimental
+experimental
+old one
+0.000369 0.001891 0.001891 0.01 0.13262
+0.018108 0.001891 0.018108 0.01 0.13262
+old decision
+old thin
+0.0 0.1999999999999999
+old forty
+equal40 40 40.0 influence_curve 40 floor not verified for this version
+{('experimental', 'influence_curve')}
+[]
+unequal40 40 33.404596472474616 unmeasured_estimand_plugin 40 floor not verified for this version
+{('experimental', 'unmeasured_estimand_plugin')}
+['    them, or an earlier study set them and they are not verified for this', '    version. So below 40 clusters cleverly marks it experimental; the', "    estimate's floor reason says why (estimand_floor_reasons). A study at one", '    cluster count does not set that floor. The interval uses a t distribution', '    with the degrees of freedom in the df column. (floor 40 clusters; floor', '    not verified for this version) The numbers are computed as for a validated', '  interval floor for this estimate below 40 clusters, and a study at one', "  cluster count does not set one; the estimate's floor reason says why."]
+old status
+[0, 1, 1] True False
+[0, 0, 0] False True
+old gain
+0.07189 0.0945 0.0612
+old law
+[[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]] 1000000.0
+3 4
+old power
+primary 0.9955
+ValueError b <= 0
+old size
+ValueError alpha < 0
+test_a_trimmed_iterated_mean_is_cut_by_its_clever_weight pass AssertionError  
+test_a_node_that_draws_is_cut_by_its_clever_weight pass AssertionError  
+test_the_unseen_rule_reads_the_former_sum_at_its_limit pass AssertionError  
+test_a_row_whose_study_left_such_visits_out_does_not_support_them pass AssertionError  
+test_a_node_without_an_order_is_cut_by_the_clever_weight pass AssertionError  
+test_a_coefficient_whose_square_is_zero_keeps_its_reach pass ZeroDivisionError float division by zero 
+test_a_report_that_skips_the_rule_for_unseen_histories_turns_the_status_red pass AssertionError  
+test_the_oracle_arm_reads_the_hazards_of_the_law pass AssertionError 
+Arrays are not equal
+
+Mismatched elements: 3 / 4 (75%)
+Mismatch  
+test_the_gain_is_read_by_the_exact_test_of_the_discordant_pairs pass AssertionError  
+test_the_statuses_of_a_cell_add_up pass KeyError "None of ['horizon', 'status'] are in the columns" 
+test_the_sizing_counts_a_lost_fit_against_every_gate pass AssertionError  

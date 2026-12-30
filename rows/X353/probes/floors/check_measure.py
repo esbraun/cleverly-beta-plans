@@ -95,6 +95,31 @@ tried("200 draws in place of 400, sealed again", changed("key.csv", lambda t: t.
 tried("one fit is gone from the timing, sealed again", changed("key.csv", lambda t: t.iloc[:1]), scaled)
 tried("a pilot key holds another key", swapped, scaled)
 tried("a pilot key of another stream", stream, scaled)
+
+
+def unsealed(to):
+    """The files of another key, finished and without a seal: the run must draw the key again and not seal them."""
+    swapped(to)
+    (to / "pilot" / one / m.SEAL).unlink()
+
+
+class Drawn(Exception):
+    pass
+
+
+def resumed(to):
+    def draw(*args, **kw):
+        raise Drawn
+    whole, m.S.key_rows = m.S.key_rows, draw
+    try:
+        m._pilot_key(keys[3], "pilot", "scaled", to, code)
+    except Drawn:
+        return "drawn again"
+    finally:
+        m.S.key_rows = whole
+
+
+tried("a finished pilot key without a seal is drawn again", unsealed, resumed, "drawn again")
 if "--pilots" in sys.argv:
     sys.exit(bool(bad))
 
@@ -150,12 +175,29 @@ def state(to):
     reseal(at(to))
 
 
+def reorder(to):
+    """Two later blocks of a cell change places and the study decides again, so that only the order of the draws is wrong."""
+    gates = m.K.gates_of(table, m.SPEC)
+    files = m.K.key_files(at(to))
+    counts = files.moments[files.moments.block >= 2].groupby("cell").block.nunique()
+    cell = counts[counts >= 2].index[0]
+    pick = files.moments.cell == cell
+    files.moments.loc[pick, "block"] = files.moments.loc[pick, "block"].replace({2: 3, 3: 2})
+    again, _ = m.K.replay(key, files.moments, files.lost, spec=m.SPEC, gates=gates)
+    files.moments.to_parquet(at(to) / "property-moments.parquet", index=False)
+    again.to_csv(at(to) / m.K.LOOKS_FILE, index=False)
+    reseal(at(to))
+    left = m.K.key_differences(key, m.K.key_files(at(to)), spec=m.SPEC, gates=gates)
+    print("the study's own check of the wrong order:", left or "nothing found", file=sys.stderr)
+
+
 LOOKS, MOMENTS = m.K.LOOKS_FILE, "property-moments.parquet"
 flip = lambda t: t.assign(decision=["pass" if d != m.seq.OPEN else d for d in t.decision])
 tried("every decision is a pass, sealed again", file(LOOKS, lambda t: flip(t.assign(C2_pass_bound=0.5))), looks)
 tried("a terminal look is gone, sealed again", file(LOOKS, lambda t: t.iloc[:-1]), looks)
 tried("a terminal look is there twice, sealed again", file(LOOKS, lambda t: pd.concat([t, t.iloc[-1:]])), looks)
 tried("moments of fewer draws, sealed again", file(MOMENTS, lambda t: t.iloc[:-1]), looks)
+tried("two blocks of a cell in the wrong order, decided again and sealed", reorder, looks)
 tried("moments changed, not sealed again", file(MOMENTS, lambda t: t.assign(ps1=t.ps1 * 1.0000001), False), looks)
 tried("a key holds another key", another, looks)
 tried("a key of the pilot's stream, sealed again", state, looks)
