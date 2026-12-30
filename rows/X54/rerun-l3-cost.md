@@ -16,8 +16,8 @@ All 96 ran the guarded fit through `few_cluster_longitudinal_msm.py:230-275`,
 including draw and reading, in 27.0625 CPU seconds versus 12.5454 at pilot rates.
 Early stopping in the two runs used 681 CPU-hours (390 and 291).
 Expect about 700 and reserve 850 once, sharing X385's queue after X380, X353
-and X385 reach one main. The owner decides on the twelve designs left at 40
-(552 hours). Five remeasured designs took 81 and continuous designs 48.
+and X385 reach one main. The owner left the twelve other designs unmeasured
+(552 hours, [decision](#decision)). Five remeasured designs took 81 and continuous designs 48.
 Retain the registered looks, controls, exclusions and seeds.
 
 ## What the hours buy
@@ -31,4 +31,15 @@ run on its own code. So a rerun of the low counts alone restores no floor on tho
 | five in X385's queue | 81 | nothing here, X385's complete run measures them (150) |
 | twelve outside that queue | 552 | the complete run, 966 by X385's price ([order](../X385/probes/rev4/order.csv)) |
 
-Without the complete run the 64 entries of the twelve designs, now 8 to 39, stay at 40. The owner decides on it.
+Without the complete run the 64 entries of the twelve designs, now 8 to 39, stay at 40.
+
+## Decision
+
+The owner decided on 2026-12-30 ("Measure the main designs"):
+
+- Rerun only the two continuous designs, with 60 CPU-hours reserved, on one main that has X380, X353 and
+  X385, in one campaign with X385's queue.
+- Do not measure the twelve other designs. Their 64 working-model entries go to 40, and a fit below that
+  count reads "not measured at this count". It keeps its interval.
+- The five designs in X385's queue are measured there. The cap of that queue goes from 384 to 800 CPU-hours.
+- The registration of S-l3's reruns waits for X385's merge. Nothing starts before it.
