@@ -1,5 +1,7 @@
 # X393 plan rev 2: a refit whose data a declared node bound excludes counts as failed
 
+**Stopped by its [second review](independent-plan-review-2.md). Do not build or amend.** [Scope](scope.md) says what a fresh plan must solve.
+
 2026-12-30. Library anchors at cleverly-tmle `17615947`, under `src/cleverly/`. It replaces [rev 1](plan-rev1.md), dropped after [its review](independent-plan-review.md).
 
 ## The change in short
