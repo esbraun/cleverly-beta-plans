@@ -95,6 +95,12 @@ The row thread chooses the machine when writing the brief. Put the placement, me
 estimated time to a pushed result and any fallback reason at the top. Include queue, setup,
 checkpoint and merge time. Compare feasible options within the following order.
 
+**Rows built on the local machine use Google first** (Eric, 2026-12-30): their Python studies, pilots and
+long smokes go to Google Compute Engine by the [VM guide](study-vm.md), never to the laptop, which the
+builds need. When the launcher refuses the wave because of the monthly cap, or Google cannot start it within
+24 hours, the run goes to cloud runners by step 1 below instead. The cap stays, and going over it needs Eric.
+All other rows follow the order below.
+
 1. **Codex Cloud or Claude Cloud first for Python.** Use the available service with the earlier
    reliable finish. Shard long runs where the driver supports it. Cloud is **too long** when
    its estimate to a pushed result exceeds 24 hours, or when any runner's share would exceed
