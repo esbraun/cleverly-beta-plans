@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: built and reviewed, see [independent-review.md](independent-review.md). The reviewer's commit `cf5ca9e6` waits for an independent reading.
+- State: built and reviewed, see [independent-review.md](independent-review.md). The reviewer's commit was [read and approved](independent-review-fix.md).
 - Branches: `codex/x366` in cleverly-tmle.
 - Open PRs: cleverly-tmle PR 1370.
 - Running jobs: CI on PR 1370.
 - Open decisions: none.
-- Next step: clear the hold once `cf5ca9e6` is read, merge when CI is green, close the row.
+- Next step: merge when CI is green, close the row.
 
 ## Log
 
