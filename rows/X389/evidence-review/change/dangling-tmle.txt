@@ -1,4 +1,0 @@
-RegimeMean 3
-KeyError 'ate_regimen[always vs never @ t=1]'
-RegimeContrast 1
-KeyError 'ate_regimen[always vs never @ t=1]'

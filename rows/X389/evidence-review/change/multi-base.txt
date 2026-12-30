@@ -1,4 +1,0 @@
-False ['parametric_gformula']
-parametric_gformula DataError a scalar odds multiplier names two arms; node 'a' has 3 levels ([
-parametric_gformula DataError a scalar odds multiplier names two arms; node 'a' has 3 levels ([
-True IndexError

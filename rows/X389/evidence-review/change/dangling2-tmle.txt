@@ -1,4 +1,0 @@
-RegimeMean 0
-pass
-RegimeContrast 0
-pass
