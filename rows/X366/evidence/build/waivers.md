@@ -1,2 +1,0 @@
-Docs-waiver: docs/technical-reference/point-treatment-tmle.md: The score and variance formulas are unchanged. The page already links to the projection exception and the CV-TMLE page owns fold refusals.
-Docs-waiver: docs/user-guide/results-assessment.md: The advice to keep interval support and its reason still applies. The rank rule it describes is unchanged. The inference reference defines the new count.

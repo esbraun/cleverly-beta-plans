@@ -1,6 +1,6 @@
 # X366 independent plan review, second round
 
-Scripts and outputs: [evidence-review/repeat](evidence-review/repeat/). The report calls that folder `scratch`.
+Copied from X366's folder, which closed on 2026-12-30. The scripts this row needs are in [probes](probes/), the rest are in this repo's history (`tools/tracker.py --closed`). The report calls that folder `scratch`.
 
 **Amend** · 1 blocker, 2 major, 2 minor
 
@@ -83,5 +83,5 @@ No suite or registered study ran. Only `support_cases.py` and `evidence/descript
 ## Commands
 
 - PowerShell with `New-Item`, `Get-Content`, `Get-ChildItem`, `Get-Command`, `Get-Process`, `Select-Object`, `Select-String`, `ForEach-Object`, `Group-Object`, `Out-Null`, .NET file I/O and `rg`.
-- `git -C plans diff 41817bd6f25176403f640e993d39499c33d699dc 87011f67 -- rows/X366/plan.md`, `git rev-parse HEAD` in both repositories, `git -C tmle ls-files -t tests/canonical`, `git -C tmle archive --format=zip -o ../scratch/base.zip HEAD src`, `python -m zipfile -e scratch/base.zip scratch/trial`, `git -C scratch/trial apply --whitespace=nowarn ../../plans/rows/X366/probes/trial.patch`.
+- `git -C plans diff 41817bd6f25176403f640e993d39499c33d699dc 87011f67 -- the plan of X366`, `git rev-parse HEAD` in both repositories, `git -C tmle ls-files -t tests/canonical`, `git -C tmle archive --format=zip -o ../scratch/base.zip HEAD src`, `python -m zipfile -e scratch/base.zip scratch/trial`, `git -C scratch/trial apply --whitespace=nowarn ../../plans/rows/X366/probes/trial.patch`.
 - Supplied Python 3.13, bytecode disabled, single-thread math, source and checkout first on `PYTHONPATH`. `python -c` checked the import. Run `python -u scratch/<script>.py <mode>` with `base` then `trial` for `routes`, `boot`, `proj`, `sim`, `mixed`, `paired`, `cause`. Use `trial` for `counts`, `guard`, `mutate`, `trace`, `remove`, `extra`, `notice`. Run `python scratch/risk.py`. Run `paired` before `remove`.

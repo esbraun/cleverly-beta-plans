@@ -1,5 +1,5 @@
 from common import *
-exec(open('scratch/proj.py').read().split('def one')[0])
+exec(open(__file__.replace('sim.py', 'proj.py')).read().split('def one')[0])
 for m,h,R in [(1,3,160),(1,1,100),(2,3,60),(30,1,60)]:
  i=np.arange(10*m); f=i//(2*m); A=i%2; N=2*m*(5-h)
  vals=[];stat={}
