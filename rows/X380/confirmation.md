@@ -1,7 +1,7 @@
 # X380: the test of the cap on fresh designs
 
 Written on 2026-12-30 before any of these draws was read. The rule under test is the new root with a cap of
-`d = .04` ([proto.py](probes/proto.py)). It was chosen on seven designs ([sweep.sh](probes/sweep.sh)).
+`d = .04` ([proto.py](probes/proto.py)). It was chosen on six designs ([sweep.sh](probes/sweep.sh)).
 
 **Designs** ([confirm.sh](probes/confirm.sh)): six that the choice did not use, 2,000 draws each, draw numbers from 20,000.
 
