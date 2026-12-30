@@ -1,10 +1,9 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: reviewed, study passed and registered, cleverly-tmle PR 1372 open
+status: reviewed, study passed, every finding repaired, cleverly-tmle PR 1372 merges once its checks are green
 owner: independent review of the build
-next: short check of the repairs `49903b18..2db9771c` of PR 1372, then merge
-hold: the last commits of the finished change wait for their independent reading
+next: merge cleverly-tmle PR 1372, then close the row
 ---
 
 ## Log
@@ -29,3 +28,4 @@ hold: the last commits of the finished change wait for their independent reading
 - 2026-12-30: declared study passed at cleverly-tmle `8b4df75f`: 25 of 25 gated cells and the primary, no failed fit, 789 s on 4 cores. Declared probabilities: SE ratios 0.995 and 0.994 on the binary law, 0.986, 0.961 and 0.981 with three terms and a continuous outcome; coverage 0.945 to 0.951. Four of 28,000 intervals withheld. The new group licenses `T49.drtmle.known.continuous`. The bias of the intercept under a slow mechanism at 1,000 rows, once hidden by an opposing finite-sample bias, shows with the new fit (-0.47 SD).
 - 2026-12-30: X380 reached main during the run. It moves none of 3,900 fits on this study's laws. CI on PR 1372 found that printing the correction check of a declared projection raised an error; fixed at `f723e57d`, with a printed fixture.
 - 2026-12-30: last two readings: [the study repairs](independent-review-study-2.md) (1 blocker, 2 majors, 1 minor) and [the printed check and the new row](independent-review-last.md) (3 majors, 4 minors). The run stands. All repaired at cleverly-tmle `2db9771c`; the whole-study probability is 0.932 with every check counted.
+- 2026-12-30: [closing check of the repairs](independent-review-last-2.md): 1 blocker, 1 major, 2 minors, the study stands, no further reading asked. Repaired at cleverly-tmle `97247dde`: the study page and the design test say that the figure of about 0.93 leaves out verdicts that must also hold when lost fits count against them (the run lost none); the printed rows say what a total correction is and that the totals go through one joint solve; the row's limits state the Student t threshold and the withholding below three; `joint.txt` is marked as superseded. Hold cleared.

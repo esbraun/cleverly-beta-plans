@@ -1,3 +1,4 @@
+SUPERSEDED: history of the declaration. The figure with the limits on lost fits is about 0.932 (design-review.md, "After the last readings").
 dr_glm (intercept) 5000 ratio 1.1616 +- 0.0111 k 0.677 bias [-0.027  0.014] cov 0.9794
 dr_glm W1 5000 ratio 1.0005 +- 0.0101 k 0.713 bias [0.009 0.014] cov 0.9492
 growth (intercept) 2400 1000 [-0.834  0.024] [-1.53   0.047] 0.696
