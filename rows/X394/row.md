@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [Refuse a regimen name that a stored restricted difference would take](scope.md)
-status: plan reviewed, amend then implement; no hold
+status: built by plan rev 2, waiting for independent review of the finished change
 owner: local builds (build)
-next: amend [the plan](plan.md) with the three majors of its [review](independent-plan-review.md), then build the longitudinal part; the rest is [X400](../X400/scope.md)
+next: independent review of branch `codex/x394`, then its findings, then the merge; the rest is [X400](../X400/scope.md)
+hold: the finished change waits for its independent review
 ---
 
 ## Log
@@ -13,3 +14,4 @@ next: amend [the plan](plan.md) with the three majors of its [review](independen
 - 2026-12-30: claimed for the plan.
 - 2026-12-30: reproduced the X389/X390 review finding at fcae02df. Rev 1 covers stored name collisions found during planning. S2 retained.
 - 2026-12-30: independent plan review of rev 1: amend then implement, 0 blockers, 3 majors, 2 minors. The challenge found: refutation reads a level's name as a contrast (truth 2.0 for 1.0), one right report is refused against the stop rule, and one PR is too wide. X400 split off. The rule is unchanged, so there is no second round.
+- 2026-12-30: [built](build-report.md) by plan rev 2: 100 paired reports with 1,956 estimates equal to main bit for bit, 7 mutations caught. T2's sevenfold scaling is checked with clusters only: without them a unit spacing gets another interval method (correlated MOVER) than a spacing of 7 (Wald), on main as well. X334 replaces that method.
