@@ -1,0 +1,108 @@
+gate,probability,wrong_rule
+primary-primary/parts_identity,1.0,Double the reported SE without changing the recorded variance
+primary-primary/floor,1.0,Collapse both endpoints to the point estimate
+primary-primary/ceiling,1.0,Return the entire parameter space
+primary-primary/below,1.0,Move both limits up by five SEs
+primary-primary/above,1.0,Move both limits down by five SEs
+primary-primary/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-rare_tilt/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-rare_tilt/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-rare_tilt/ceiling,0.932,Return the entire parameter space
+contrast_interval-rare_tilt/below,1.0,Move both limits up by five SEs
+contrast_interval-rare_tilt/above,1.0,Move both limits down by five SEs
+contrast_interval-rare_tilt/mover,1.0,Replace the lower MOVER limit by the widened limit
+contrast_interval-rare_tilt/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-rare_tilt_down/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-rare_tilt_down/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-rare_tilt_down/ceiling,1.0,Return the entire parameter space
+contrast_interval-rare_tilt_down/below,1.0,Move both limits up by five SEs
+contrast_interval-rare_tilt_down/above,1.0,Move both limits down by five SEs
+contrast_interval-rare_tilt_down/mover,1.0,Replace the upper MOVER limit by the widened limit
+contrast_interval-rare_tilt_down/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-small_tilt/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-small_tilt/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-small_tilt/ceiling,1.0,Return the entire parameter space
+contrast_interval-small_tilt/below,1.0,Move both limits up by five SEs
+contrast_interval-small_tilt/above,1.0,Move both limits down by five SEs
+contrast_interval-small_tilt/length,1.0,Use MOVER for both lengths
+contrast_interval-small_tilt/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-thin_tilt/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-thin_tilt/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-thin_tilt/ceiling,0.2975,Return the entire parameter space
+contrast_interval-thin_tilt/below,1.0,Move both limits up by five SEs
+contrast_interval-thin_tilt/above,1.0,Move both limits down by five SEs
+contrast_interval-thin_tilt/wald_above,1.0,Use Wald in the candidate arm too
+contrast_interval-thin_tilt/reverse_above,0.999,Reverse the skew correction in the candidate arm too
+contrast_interval-thin_tilt/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-subset_pair/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-subset_pair/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-subset_pair/ceiling,1.0,Return the entire parameter space
+contrast_interval-subset_pair/below,1.0,Move both limits up by five SEs
+contrast_interval-subset_pair/above,1.0,Move both limits down by five SEs
+contrast_interval-subset_pair/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-hidden_side/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-hidden_side/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-hidden_side/none,1.0,Use the full supplement in the no-addition control
+contrast_interval-hidden_side/length,1.0,Multiply the reach by 1.25
+contrast_interval-hidden_side/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-graded_pair/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-graded_pair/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-graded_pair/none,1.0,Use the full supplement in the no-addition control
+contrast_interval-graded_pair/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-empty_side/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-empty_side/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-empty_side/none,1.0,Use the full supplement in the no-addition control
+contrast_interval-empty_side/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-low_correlation/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-low_correlation/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-low_correlation/none,1.0,Use the full supplement in the no-addition control
+contrast_interval-low_correlation/mover,1.0,Replace MOVER by the reported interval
+contrast_interval-low_correlation/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-policy_pair/unflagged,1.0,Flag every fit regardless of its factor
+contrast_interval-policy_pair/length,1.0,Apply twice the baseline SE to every interval
+contrast_interval-policy_pair/parts_identity,1.0,Multiply the excess variance by two and force the flag on every fit
+contrast_interval-policy_pair/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-policy_pair/ceiling,1.0,Return the entire parameter space
+contrast_interval-policy_pair/below,1.0,Move both limits up by five SEs
+contrast_interval-policy_pair/above,1.0,Move both limits down by five SEs
+contrast_interval-policy_pair/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-static_pair/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-static_pair/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-static_pair/ceiling,1.0,Return the entire parameter space
+contrast_interval-static_pair/below,1.0,Move both limits up by five SEs
+contrast_interval-static_pair/above,1.0,Move both limits down by five SEs
+contrast_interval-static_pair/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-two_parts/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-two_parts/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-two_parts/none,1.0,Use the full supplement in the no-addition control
+contrast_interval-two_parts/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-tied_parts/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-tied_parts/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-tied_parts/none,1.0,Use the full supplement in the no-addition control
+contrast_interval-tied_parts/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-two_ways/parts_identity,1.0,Double the reported SE without changing the recorded variance
+contrast_interval-two_ways/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-two_ways/ceiling,1.0,Return the entire parameter space
+contrast_interval-two_ways/below,1.0,Move both limits up by five SEs
+contrast_interval-two_ways/above,1.0,Move both limits down by five SEs
+contrast_interval-two_ways/length,1.0,Multiply the reach by 1.5
+contrast_interval-two_ways/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-two_stochastic/reported,1.0,Collapse the reported interval even on flagged fits
+contrast_interval-two_stochastic/parts_identity,1.0,Multiply the excess variance by two and force the flag on every fit
+contrast_interval-two_stochastic/floor,1.0,Leak the widened limits into the no-addition control
+contrast_interval-two_stochastic/plain,1.0,Use cancellation credit and node SDs in the plain-squares control
+contrast_interval-two_stochastic/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-half_hidden/reported,1.0,Collapse the reported interval even on flagged fits
+contrast_interval-half_hidden/unflagged,1.0,Flag every fit regardless of its factor
+contrast_interval-half_hidden/parts_identity,1.0,Multiply the excess variance by two and force the flag on every fit
+contrast_interval-half_hidden/floor,1.0,Leak the widened limits into the no-addition control
+contrast_interval-half_hidden/failure_bound,1.0,Drop one fit in ten as a numerical failure
+contrast_interval-none_hidden/unflagged,1.0,Flag every fit regardless of its factor
+contrast_interval-none_hidden/length,1.0,Apply twice the baseline SE to every interval
+contrast_interval-none_hidden/flag_share,1.0,Multiply the reach by 1.25
+contrast_interval-none_hidden/parts_identity,1.0,Multiply the excess variance by two and force the flag on every fit
+contrast_interval-none_hidden/floor,1.0,Collapse both endpoints to the point estimate
+contrast_interval-none_hidden/ceiling,1.0,Return the entire parameter space
+contrast_interval-none_hidden/below,1.0,Move both limits up by five SEs
+contrast_interval-none_hidden/above,1.0,Move both limits down by five SEs
+contrast_interval-none_hidden/failure_bound,1.0,Drop one fit in ten as a numerical failure

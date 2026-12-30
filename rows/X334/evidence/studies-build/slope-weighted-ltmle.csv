@@ -1,0 +1,4 @@
+study,group,role,refitted,factor,flags,hours,slope,before,after
+weighted-ltmle,root_n_and_efficiency/dynamic__n_2000,positive,800,1.0,0,,root_n_rate/dynamic__reported_se,True,True
+weighted-ltmle,root_n_and_efficiency/dynamic__n_500,control,800,1.05517112495052,77,0.034722222222222224,root_n_rate/dynamic__reported_se,True,True
+weighted-ltmle,root_n_and_efficiency/dynamic__n_8000,positive,800,1.0,0,,root_n_rate/dynamic__reported_se,True,True

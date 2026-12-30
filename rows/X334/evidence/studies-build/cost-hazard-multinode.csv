@@ -1,0 +1,14 @@
+study,group,gate,keys,required,reason,multiple,scale,label,seconds,hours
+hazard-multinode,base/ate_regimen[policy vs never @ t=1],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",False,skew_t,supported,2.515625,1.6770833333333333
+hazard-multinode,base/ate_regimen[policy vs never @ t=2],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,2.515625,1.6770833333333333
+hazard-multinode,base/ate_regimen[policy vs never @ t=3],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,2.515625,1.6770833333333333
+hazard-multinode,base/ate_regimen[rule vs never @ t=1],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",False,skew_t,supported,2.515625,1.6770833333333333
+hazard-multinode,base/ate_regimen[rule vs never @ t=2],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,2.515625,1.6770833333333333
+hazard-multinode,base/ate_regimen[rule vs never @ t=3],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,2.515625,1.6770833333333333
+hazard-multinode,base/ate_regimen[stay vs never @ t=1],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",False,skew_t,supported,2.515625,1.6770833333333333
+hazard-multinode,base/ate_regimen[stay vs never @ t=2],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,2.515625,1.6770833333333333
+hazard-multinode,base/ate_regimen[stay vs never @ t=3],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,2.515625,1.6770833333333333
+hazard-multinode,four/ate_regimen[policy vs never @ t=1],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",False,skew_t,supported,4.359375,2.90625
+hazard-multinode,four/ate_regimen[policy vs never @ t=2],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,4.359375,2.90625
+hazard-multinode,four/ate_regimen[policy vs never @ t=3],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,4.359375,2.90625
+hazard-multinode,four/ate_regimen[policy vs never @ t=4],performance.se_ratio_interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,4.359375,2.90625

@@ -1,0 +1,175 @@
+gate,probability,wrong_rule
+primary-pricing_ltmle_tau5_tail/failure_bound,1.0,Drop one fit in ten as a numerical failure
+primary-pricing_ltmle_tau5_tail/pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-pricing_ltmle_tau5_tail/pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices]/coverage,0.999,Report an interval a thousandth of the correct width
+primary-pricing_ltmle_tau5_tail/pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices]/se,1.0,Multiply the influence curve SE by 100
+primary-pricing_ltmle_tau5_tail/pricing_ltmle_tau5_tail__ate_regimen[price_down vs natural_prices]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-pricing_ltmle_tau5_tail/pricing_ltmle_tau5_tail__ey_regimen[price_down]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-pricing_ltmle_tau5_tail/pricing_ltmle_tau5_tail__ey_regimen[price_down]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-pricing_ltmle_tau5_tail/pricing_ltmle_tau5_tail__ey_regimen[price_down]/se,1.0,Multiply the influence curve SE by 100
+primary-pricing_ltmle_tau5_tail/pricing_ltmle_tau5_tail__ey_regimen[price_down]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-pricing_sdr_tau5_tail/failure_bound,1.0,Drop one fit in ten as a numerical failure
+primary-pricing_sdr_tau5_tail/pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-pricing_sdr_tau5_tail/pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-pricing_sdr_tau5_tail/pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices]/se,1.0,Multiply the influence curve SE by 100
+primary-pricing_sdr_tau5_tail/pricing_sdr_tau5_tail__ate_regimen[price_down vs natural_prices]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-pricing_sdr_tau5_tail/pricing_sdr_tau5_tail__ey_regimen[price_down]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-pricing_sdr_tau5_tail/pricing_sdr_tau5_tail__ey_regimen[price_down]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-pricing_sdr_tau5_tail/pricing_sdr_tau5_tail__ey_regimen[price_down]/se,1.0,Multiply the influence curve SE by 100
+primary-pricing_sdr_tau5_tail/pricing_sdr_tau5_tail__ey_regimen[price_down]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-pricing_ltmle_tau3_tail/failure_bound,1.0,Drop one fit in ten as a numerical failure
+primary-pricing_ltmle_tau3_tail/pricing_ltmle_tau3_tail__ate_regimen[price_down vs natural_prices]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-pricing_ltmle_tau3_tail/pricing_ltmle_tau3_tail__ate_regimen[price_down vs natural_prices]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-pricing_ltmle_tau3_tail/pricing_ltmle_tau3_tail__ate_regimen[price_down vs natural_prices]/se,1.0,Multiply the influence curve SE by 100
+primary-pricing_ltmle_tau3_tail/pricing_ltmle_tau3_tail__ate_regimen[price_down vs natural_prices]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-pricing_ltmle_tau3_tail/pricing_ltmle_tau3_tail__ey_regimen[price_down]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-pricing_ltmle_tau3_tail/pricing_ltmle_tau3_tail__ey_regimen[price_down]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-pricing_ltmle_tau3_tail/pricing_ltmle_tau3_tail__ey_regimen[price_down]/se,1.0,Multiply the influence curve SE by 100
+primary-pricing_ltmle_tau3_tail/pricing_ltmle_tau3_tail__ey_regimen[price_down]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-pricing_sdr_tau3_tail/failure_bound,1.0,Drop one fit in ten as a numerical failure
+primary-pricing_sdr_tau3_tail/pricing_sdr_tau3_tail__ate_regimen[price_down vs natural_prices]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-pricing_sdr_tau3_tail/pricing_sdr_tau3_tail__ate_regimen[price_down vs natural_prices]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-pricing_sdr_tau3_tail/pricing_sdr_tau3_tail__ate_regimen[price_down vs natural_prices]/se,1.0,Multiply the influence curve SE by 100
+primary-pricing_sdr_tau3_tail/pricing_sdr_tau3_tail__ate_regimen[price_down vs natural_prices]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-pricing_sdr_tau3_tail/pricing_sdr_tau3_tail__ey_regimen[price_down]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-pricing_sdr_tau3_tail/pricing_sdr_tau3_tail__ey_regimen[price_down]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-pricing_sdr_tau3_tail/pricing_sdr_tau3_tail__ey_regimen[price_down]/se,1.0,Multiply the influence curve SE by 100
+primary-pricing_sdr_tau3_tail/pricing_sdr_tau3_tail__ey_regimen[price_down]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-atom_ltmle_tail/failure_bound,1.0,Drop one fit in ten as a numerical failure
+primary-atom_ltmle_tail/atom_ltmle_tail__ate_regimen[p5 vs natural]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-atom_ltmle_tail/atom_ltmle_tail__ate_regimen[p5 vs natural]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-atom_ltmle_tail/atom_ltmle_tail__ate_regimen[p5 vs natural]/se,1.0,Multiply the influence curve SE by 100
+primary-atom_ltmle_tail/atom_ltmle_tail__ate_regimen[p5 vs natural]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-atom_sdr_tail/failure_bound,1.0,Drop one fit in ten as a numerical failure
+primary-atom_sdr_tail/atom_sdr_tail__ate_regimen[p5 vs natural]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-atom_sdr_tail/atom_sdr_tail__ate_regimen[p5 vs natural]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-atom_sdr_tail/atom_sdr_tail__ate_regimen[p5 vs natural]/se,1.0,Multiply the influence curve SE by 100
+primary-atom_sdr_tail/atom_sdr_tail__ate_regimen[p5 vs natural]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-p4_ltmle_tail/failure_bound,1.0,Drop one fit in ten as a numerical failure
+primary-p4_ltmle_tail/p4_ltmle_tail__ate_regimen[p4 vs natural]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-p4_ltmle_tail/p4_ltmle_tail__ate_regimen[p4 vs natural]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-p4_ltmle_tail/p4_ltmle_tail__ate_regimen[p4 vs natural]/se,1.0,Multiply the influence curve SE by 100
+primary-p4_ltmle_tail/p4_ltmle_tail__ate_regimen[p4 vs natural]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-p4_ltmle_tail/p4_ltmle_tail__ey_regimen[p4]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-p4_ltmle_tail/p4_ltmle_tail__ey_regimen[p4]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-p4_ltmle_tail/p4_ltmle_tail__ey_regimen[p4]/se,1.0,Multiply the influence curve SE by 100
+primary-p4_ltmle_tail/p4_ltmle_tail__ey_regimen[p4]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-p4_sdr_tail/failure_bound,1.0,Drop one fit in ten as a numerical failure
+primary-p4_sdr_tail/p4_sdr_tail__ate_regimen[p4 vs natural]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-p4_sdr_tail/p4_sdr_tail__ate_regimen[p4 vs natural]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-p4_sdr_tail/p4_sdr_tail__ate_regimen[p4 vs natural]/se,1.0,Multiply the influence curve SE by 100
+primary-p4_sdr_tail/p4_sdr_tail__ate_regimen[p4 vs natural]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+primary-p4_sdr_tail/p4_sdr_tail__ey_regimen[p4]/bias,1.0,Add one empirical SD of bias to the point estimate
+primary-p4_sdr_tail/p4_sdr_tail__ey_regimen[p4]/coverage,1.0,Report an interval a thousandth of the correct width
+primary-p4_sdr_tail/p4_sdr_tail__ey_regimen[p4]/se,1.0,Multiply the influence curve SE by 100
+primary-p4_sdr_tail/p4_sdr_tail__ey_regimen[p4]/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ey__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ey__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ey__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ey__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ey__option/nominal,1.0,Halve the option SE
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ey__option/wald,1.0,Substitute a tenfold option SE for the curve SE
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ey__option/inflated_se_control,1.0,Use one tenth the option SE on the inflation control
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/nominal,1.0,Halve the option SE
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/wald,1.0,Substitute a tenfold option SE for the curve SE
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/inflated_se_control,1.0,Use one tenth the option SE on the inflation control
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/reported,1.0,Collapse the reported interval even on flagged fits
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/unflagged,1.0,Flag every fit regardless of its factor
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/length,1.0,Apply twice the baseline SE to every interval
+policy_variance-pricing_ltmle_tau5/pricing_ltmle_tau5__ate__option/parts_identity,1.0,Multiply the excess variance by two and force the flag on every fit
+policy_variance-pricing_ltmle_tau5/failure_bound,1.0,Drop one fit in ten as a numerical failure
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ey__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ey__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ey__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ey__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ey__option/nominal,1.0,Halve the option SE
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ey__option/wald,0.9985,Substitute a tenfold option SE for the curve SE
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ey__option/inflated_se_control,1.0,Use one tenth the option SE on the inflation control
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/nominal,1.0,Halve the option SE
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/wald,1.0,Substitute a tenfold option SE for the curve SE
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/inflated_se_control,1.0,Use one tenth the option SE on the inflation control
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/reported,1.0,Collapse the reported interval even on flagged fits
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/supported,1.0,Change every supplied label to experimental
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/length,1.0,Apply twice the baseline SE to every interval
+policy_variance-pricing_sdr_tau5/pricing_sdr_tau5__ate__option/parts_identity,1.0,Multiply the excess variance by two and force the flag on every fit
+policy_variance-pricing_sdr_tau5/failure_bound,1.0,Drop one fit in ten as a numerical failure
+policy_variance-pricing_ltmle_tau2/failure_bound,1.0,Drop one fit in ten as a numerical failure
+policy_variance-pricing_ltmle_tau2/pricing_ltmle_tau2__ate__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-pricing_ltmle_tau2/pricing_ltmle_tau2__ate__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-pricing_ltmle_tau2/pricing_ltmle_tau2__ate__option/clause,0.9995,Multiply the policy-weighted SE by two
+policy_variance-pricing_ltmle_tau2/pricing_ltmle_tau2__ate__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-pricing_ltmle_tau2/pricing_ltmle_tau2__ey__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-pricing_ltmle_tau2/pricing_ltmle_tau2__ey__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-pricing_ltmle_tau2/pricing_ltmle_tau2__ey__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_variance-pricing_ltmle_tau2/pricing_ltmle_tau2__ey__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-pricing_sdr_tau2/failure_bound,1.0,Drop one fit in ten as a numerical failure
+policy_variance-pricing_sdr_tau2/pricing_sdr_tau2__ate__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-pricing_sdr_tau2/pricing_sdr_tau2__ate__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-pricing_sdr_tau2/pricing_sdr_tau2__ate__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_variance-pricing_sdr_tau2/pricing_sdr_tau2__ate__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-pricing_sdr_tau2/pricing_sdr_tau2__ey__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-pricing_sdr_tau2/pricing_sdr_tau2__ey__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-pricing_sdr_tau2/pricing_sdr_tau2__ey__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_variance-pricing_sdr_tau2/pricing_sdr_tau2__ey__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ey__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ey__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ey__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ey__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ate__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ate__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ate__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ate__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ate__option/reported,1.0,Collapse the reported interval even on flagged fits
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ate__option/supported,1.0,Change every supplied label to experimental
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ate__option/length,1.0,Apply twice the baseline SE to every interval
+policy_variance-boundaries_sdr_p4/boundaries_sdr_p4__ate__option/parts_identity,1.0,Multiply the excess variance by two and force the flag on every fit
+policy_variance-boundaries_sdr_p4/failure_bound,1.0,Drop one fit in ten as a numerical failure
+policy_calibration-p4_ltmle/failure_bound,1.0,Drop one fit in ten as a numerical failure
+policy_calibration-p4_ltmle/p4_ltmle__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_calibration-p4_ltmle/p4_ltmle__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_calibration-p4_ltmle/p4_ltmle__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_calibration-p4_ltmle/p4_ltmle__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_calibration-p4_ltmle/p4_ltmle__option/inflated_se_control,1.0,Use one tenth the option SE on the inflation control
+policy_calibration-p4_ltmle/p4_ltmle__option/shrunken_se_control,1.0,Use the unscaled SE on the shrinkage control
+policy_calibration-p4_ltmle/p4_ltmle__option/noise_control,1.0,Omit the prescribed independent perturbation
+policy_calibration-p4_sdr/failure_bound,1.0,Drop one fit in ten as a numerical failure
+policy_calibration-p4_sdr/p4_sdr__option/bias,1.0,Add one empirical SD of bias to the point estimate
+policy_calibration-p4_sdr/p4_sdr__option/coverage,1.0,Report an interval a thousandth of the correct width
+policy_calibration-p4_sdr/p4_sdr__option/clause,1.0,Multiply the policy-weighted SE by two
+policy_calibration-p4_sdr/p4_sdr__option/coverage_floor_control,1.0,Use a tenfold SE on the narrow control
+policy_calibration-p4_sdr/p4_sdr__option/inflated_se_control,1.0,Use one tenth the option SE on the inflation control
+policy_calibration-p4_sdr/p4_sdr__option/shrunken_se_control,1.0,Use the unscaled SE on the shrinkage control
+policy_calibration-p4_sdr/p4_sdr__option/noise_control,1.0,Omit the prescribed independent perturbation
+interval_calibration-p4_twin/failure_bound,1.0,Drop one fit in ten as a numerical failure
+interval_calibration-p4_twin/p4_twin__correctly_specified/se,0.999,Multiply the influence curve SE by 100
+interval_calibration-p4_twin/p4_twin__correctly_specified/coverage,1.0,Report an interval a thousandth of the correct width
+interval_calibration-p4_twin/p4_twin__correctly_specified/shrunken_se_control,1.0,Use the unscaled SE on the shrinkage control
+interval_calibration-p4_twin/p4_twin__correctly_specified/noise_control,1.0,Omit the prescribed independent perturbation
+interval_calibration-p4_sdr_twin/failure_bound,1.0,Drop one fit in ten as a numerical failure
+interval_calibration-p4_sdr_twin/p4_sdr_twin__correctly_specified/se,1.0,Multiply the influence curve SE by 100
+interval_calibration-p4_sdr_twin/p4_sdr_twin__correctly_specified/coverage,1.0,Report an interval a thousandth of the correct width
+interval_calibration-p4_sdr_twin/p4_sdr_twin__correctly_specified/shrunken_se_control,1.0,Use the unscaled SE on the shrinkage control
+interval_calibration-p4_sdr_twin/p4_sdr_twin__correctly_specified/noise_control,1.0,Omit the prescribed independent perturbation
+interval_calibration-p5_twin/failure_bound,1.0,Drop one fit in ten as a numerical failure
+interval_calibration-p5_twin/p5_twin__correctly_specified/se,0.997,Multiply the influence curve SE by 100
+interval_calibration-p5_twin/p5_twin__correctly_specified/coverage,1.0,Report an interval a thousandth of the correct width
+interval_calibration-p5_twin/p5_twin__correctly_specified/shrunken_se_control,1.0,Use the unscaled SE on the shrinkage control
+interval_calibration-p5_twin/p5_twin__correctly_specified/noise_control,1.0,Omit the prescribed independent perturbation
+interval_calibration-p5_sdr_twin/failure_bound,1.0,Drop one fit in ten as a numerical failure
+interval_calibration-p5_sdr_twin/p5_sdr_twin__correctly_specified/se,0.999,Multiply the influence curve SE by 100
+interval_calibration-p5_sdr_twin/p5_sdr_twin__correctly_specified/coverage,1.0,Report an interval a thousandth of the correct width
+interval_calibration-p5_sdr_twin/p5_sdr_twin__correctly_specified/shrunken_se_control,1.0,Use the unscaled SE on the shrinkage control
+interval_calibration-p5_sdr_twin/p5_sdr_twin__correctly_specified/noise_control,1.0,Omit the prescribed independent perturbation
+interval_calibration-up_oracle_tau5_twin/failure_bound,1.0,Drop one fit in ten as a numerical failure
+interval_calibration-up_oracle_tau5_twin/up_oracle_tau5_twin__correctly_specified/se,0.9975,Multiply the influence curve SE by 100
+interval_calibration-up_oracle_tau5_twin/up_oracle_tau5_twin__correctly_specified/coverage,1.0,Report an interval a thousandth of the correct width
+interval_calibration-up_oracle_tau5_twin/up_oracle_tau5_twin__correctly_specified/shrunken_se_control,1.0,Use the unscaled SE on the shrinkage control
+interval_calibration-up_oracle_tau5_twin/up_oracle_tau5_twin__correctly_specified/noise_control,1.0,Omit the prescribed independent perturbation

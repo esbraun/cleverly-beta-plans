@@ -1,0 +1,4 @@
+study,group,role,refitted,factor,flags,hours,slope,before,after
+stochastic-categorical-ltmle,root_n_and_efficiency/mix__n_2000,positive,800,1.0,0,,root_n_rate/mix__reported_se,True,True
+stochastic-categorical-ltmle,root_n_and_efficiency/mix__n_500,control,800,1.0,0,0.03125,root_n_rate/mix__reported_se,True,True
+stochastic-categorical-ltmle,root_n_and_efficiency/mix__n_8000,positive,800,1.0,0,,root_n_rate/mix__reported_se,True,True

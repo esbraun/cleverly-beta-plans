@@ -1,0 +1,8 @@
+study,group,gate,keys,required,reason,multiple,scale,label,seconds,hours
+weighted-ltmle,double_robustness/dynamic__both_correct,robustness_verdicts union SE band,1200,1200,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,0.234375,0.078125
+weighted-ltmle,double_robustness/dynamic__outcome_correct,robustness_verdicts union SE band,1200,1200,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,0.21875,0.07291666666666667
+weighted-ltmle,double_robustness/dynamic__mechanism_correct,robustness_verdicts union SE band,1200,1200,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,0.21875,0.07291666666666667
+weighted-ltmle,root_n_and_efficiency/dynamic__n_2000,apply_shared_verdicts positive SE sanity,800,800,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,0.21875,0.04861111111111111
+weighted-ltmle,root_n_and_efficiency/dynamic__n_8000,apply_shared_verdicts positive SE sanity,800,800,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,0.5625,0.125
+weighted-ltmle,interval_calibration/dynamic__correctly_specified,calibration SE ratio interval,2400,2400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,0.25,0.16666666666666666
+weighted-ltmle,targeting_necessity/dynamic__targeted,necessity verdict uses bias and displacement of point estimates only,3600,3600,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,0.21875,0.21875

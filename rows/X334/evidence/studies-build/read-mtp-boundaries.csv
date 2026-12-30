@@ -1,0 +1,22 @@
+study,group,gate,required,refitted,core_hours,before,after,factor,reason
+mtp-boundaries,boundaries_ltmle/ate_regimen[p1 vs natural],performance.se_ratio_interval,1000,0,10.78125,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,boundaries_ltmle/ate_regimen[p2 vs natural],performance.se_ratio_interval,1000,0,10.78125,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,boundaries_ltmle/ate_regimen[p3 vs natural],performance.se_ratio_interval,1000,0,10.78125,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,boundaries_ltmle/ate_regimen[p4 vs natural],performance.se_ratio_interval,1000,0,10.78125,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,boundaries_sdr/ate_regimen[p1 vs natural],performance.se_ratio_interval,1000,0,6.019965277777778,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,boundaries_sdr/ate_regimen[p2 vs natural],performance.se_ratio_interval,1000,0,6.019965277777778,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,boundaries_sdr/ate_regimen[p3 vs natural],performance.se_ratio_interval,1000,0,6.019965277777778,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,boundaries_sdr/ate_regimen[p4 vs natural],performance.se_ratio_interval,1000,0,6.019965277777778,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,atom_ltmle/ate_regimen[p5 vs natural],performance.se_ratio_interval,1000,0,7.348090277777778,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,atom_sdr/ate_regimen[p5 vs natural],performance.se_ratio_interval,1000,0,5.5859375,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,interval_calibration/p1__correctly_specified,calibration SE ratio interval,26400,0,37.354166666666664,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,interval_calibration/p2__correctly_specified,calibration SE ratio interval,26400,0,36.666666666666664,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,interval_calibration/p3__correctly_specified,calibration SE ratio interval,26400,0,35.979166666666664,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,interval_calibration/p4__correctly_specified,calibration SE ratio interval,26400,0,124.09375,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,interval_calibration/p5__correctly_specified,calibration SE ratio interval,26400,0,36.666666666666664,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,interval_calibration/p4_sdr__correctly_specified,calibration SE ratio interval,3000,0,11.458333333333334,False,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,interval_calibration/p5_sdr__correctly_specified,calibration SE ratio interval,26400,0,39.416666666666664,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+mtp-boundaries,jacobian_necessity/p3__declared,necessity verdict uses bias and displacement of point estimates only,0,0,2.7604166666666665,True,True,1.0,point estimates only
+mtp-boundaries,branch_necessity/p4__declared,necessity verdict uses bias and displacement of point estimates only,0,0,2.7256944444444446,True,True,1.0,point estimates only
+mtp-boundaries,atom_necessity/p5__declared,necessity verdict uses bias and displacement of point estimates only,0,0,2.7734375,True,True,1.0,point estimates only
+mtp-boundaries,ratio_necessity/p2__declared,necessity verdict uses bias and displacement of point estimates only,0,0,1.4366319444444444,True,True,1.0,point estimates only

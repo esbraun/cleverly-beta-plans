@@ -1,0 +1,7 @@
+study,group,gate,required,refitted,core_hours,before,after,factor,reason
+long-horizon-ltmle,binary_k3/ate_regimen[respond vs never],performance.se_ratio_interval,3000,0,6.432291666666667,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+long-horizon-ltmle,binary_k4/ate_regimen[respond vs never],performance.se_ratio_interval,3000,0,9.908854166666666,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+long-horizon-ltmle,binary_k5/ate_regimen[coin vs coinlast],performance.se_ratio_interval,3000,0,43.411458333333336,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+long-horizon-ltmle,binary_k5/ate_regimen[coin vs never],performance.se_ratio_interval,3000,0,43.411458333333336,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+long-horizon-ltmle,binary_k5/ate_regimen[coinlast vs never],performance.se_ratio_interval,3000,0,43.411458333333336,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"
+long-horizon-ltmle,binary_k5/ate_regimen[respond vs never],performance.se_ratio_interval,3000,0,43.411458333333336,True,over budget,,"missing acceleration, effective_df, correlation, shared_rows, no_gap"

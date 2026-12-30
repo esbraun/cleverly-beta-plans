@@ -1,0 +1,89 @@
+study,group,gate,label,required,core_hours
+long-horizon-categorical-ltmle,categorical_k3/ate_regimen[mix vs low],performance.se_ratio_interval,supported,2000.0,10.199652777777779
+long-horizon-categorical-ltmle,categorical_k3/ate_regimen[mix vs mixlast],performance.se_ratio_interval,experimental,2000.0,10.199652777777779
+long-horizon-categorical-ltmle,categorical_k3/ate_regimen[mixlast vs low],performance.se_ratio_interval,supported,2000.0,10.199652777777779
+long-horizon-categorical-ltmle,categorical_k3/ate_regimen[respond vs low],performance.se_ratio_interval,supported,2000.0,10.199652777777779
+long-horizon-categorical-ltmle,categorical_k4/ate_regimen[mix vs low],performance.se_ratio_interval,supported,2000.0,33.255208333333336
+long-horizon-categorical-ltmle,categorical_k4/ate_regimen[mix vs mixlast],performance.se_ratio_interval,experimental,2000.0,33.255208333333336
+long-horizon-categorical-ltmle,categorical_k4/ate_regimen[mixlast vs low],performance.se_ratio_interval,supported,2000.0,33.255208333333336
+long-horizon-categorical-ltmle,categorical_k4/ate_regimen[respond vs low],performance.se_ratio_interval,supported,2000.0,33.255208333333336
+long-horizon-categorical-ltmle,categorical_k5/ate_regimen[mix vs low],performance.se_ratio_interval,supported,2000.0,62.795138888888886
+long-horizon-categorical-ltmle,categorical_k5/ate_regimen[mix vs mixlast],performance.se_ratio_interval,experimental,2000.0,62.795138888888886
+long-horizon-categorical-ltmle,categorical_k5/ate_regimen[mixlast vs low],performance.se_ratio_interval,supported,2000.0,62.795138888888886
+long-horizon-categorical-ltmle,categorical_k5/ate_regimen[respond vs low],performance.se_ratio_interval,supported,2000.0,62.795138888888886
+long-horizon-categorical-ltmle,categorical_k5_crossfit/ate_regimen[mix vs low],performance.se_ratio_interval,supported,2000.0,17.1875
+long-horizon-categorical-ltmle,categorical_k5_crossfit/ate_regimen[mix vs mixlast],performance.se_ratio_interval,experimental,2000.0,17.1875
+long-horizon-categorical-ltmle,categorical_k5_crossfit/ate_regimen[mixlast vs low],performance.se_ratio_interval,supported,2000.0,17.1875
+long-horizon-categorical-ltmle,categorical_k5_crossfit/ate_regimen[respond vs low],performance.se_ratio_interval,supported,2000.0,17.1875
+long-horizon-categorical-ltmle,categorical_k5_mix/ate_regimen[mix vs low],performance.se_ratio_interval,supported,2000.0,30.34722222222222
+long-horizon-ltmle,binary_k3/ate_regimen[respond vs never],performance.se_ratio_interval,supported,3000.0,6.432291666666667
+long-horizon-ltmle,binary_k4/ate_regimen[respond vs never],performance.se_ratio_interval,supported,3000.0,9.908854166666666
+long-horizon-ltmle,binary_k5/ate_regimen[coin vs coinlast],performance.se_ratio_interval,experimental,3000.0,43.411458333333336
+long-horizon-ltmle,binary_k5/ate_regimen[coin vs never],performance.se_ratio_interval,supported,3000.0,43.411458333333336
+long-horizon-ltmle,binary_k5/ate_regimen[coinlast vs never],performance.se_ratio_interval,experimental,3000.0,43.411458333333336
+long-horizon-ltmle,binary_k5/ate_regimen[respond vs never],performance.se_ratio_interval,supported,3000.0,43.411458333333336
+long-horizon-sdr,sdr_binary_k4/ate_regimen[coin vs never],performance.se_ratio_interval,supported,1200.0,3.40625
+long-horizon-sdr,sdr_binary_k4/ate_regimen[respond vs never],performance.se_ratio_interval,supported,1200.0,3.40625
+long-horizon-sdr,sdr_binary_k5/ate_regimen[coin vs never],performance.se_ratio_interval,supported,1200.0,8.546875
+long-horizon-sdr,sdr_binary_k5/ate_regimen[respond vs never],performance.se_ratio_interval,supported,1200.0,8.546875
+long-horizon-sdr,sdr_categorical_k5/ate_regimen[mix vs low],performance.se_ratio_interval,supported,1200.0,26.927083333333332
+long-horizon-sdr,sdr_categorical_k5/ate_regimen[mix vs mixlast],performance.se_ratio_interval,experimental,1200.0,26.927083333333332
+long-horizon-sdr,sdr_categorical_k5/ate_regimen[mixlast vs low],performance.se_ratio_interval,supported,1200.0,26.927083333333332
+long-horizon-sdr,sdr_categorical_k5/ate_regimen[respond vs low],performance.se_ratio_interval,supported,1200.0,26.927083333333332
+long-horizon-sdr,sdr_categorical_k5_crossfit/ate_regimen[mix vs low],performance.se_ratio_interval,supported,1200.0,8.25
+long-horizon-sdr,sdr_categorical_k5_crossfit/ate_regimen[mix vs mixlast],performance.se_ratio_interval,experimental,1200.0,8.25
+long-horizon-sdr,sdr_categorical_k5_crossfit/ate_regimen[mixlast vs low],performance.se_ratio_interval,supported,1200.0,8.25
+long-horizon-sdr,sdr_categorical_k5_crossfit/ate_regimen[respond vs low],performance.se_ratio_interval,supported,1200.0,8.25
+long-horizon-sdr,sdr_categorical_k5_mix/ate_regimen[mix vs low],performance.se_ratio_interval,supported,1200.0,13.755208333333334
+long-horizon-sdr,sdr_policy_k5/ate_regimen[mix vs low],performance.se_ratio_interval,supported,1200.0,11.046875
+long-horizon-sdr,sdr_policy_k5/ate_regimen[taper vs mix],performance.se_ratio_interval,experimental,1200.0,11.046875
+long-horizon-sdr,sdr_policy_k5_mix/ate_regimen[mix vs low],performance.se_ratio_interval,supported,1200.0,19.151041666666668
+long-horizon-sdr,sdr_policy_k5_mix/ate_regimen[taper vs mix],performance.se_ratio_interval,experimental,1200.0,19.151041666666668
+longitudinal-incremental-dropout,survival_folds_1/ate_regimen[odds x0.5 vs natural course @ t=2],performance.se_ratio_interval,supported,1000.0,5.086805555555555
+longitudinal-incremental-dropout,survival_folds_1/ate_regimen[odds x0.5 vs natural course @ t=3],performance.se_ratio_interval,supported,1000.0,5.086805555555555
+longitudinal-incremental-dropout,survival_folds_1/ate_regimen[odds x2 vs natural course @ t=2],performance.se_ratio_interval,supported,1000.0,5.086805555555555
+longitudinal-incremental-dropout,survival_folds_1/ate_regimen[odds x2 vs natural course @ t=3],performance.se_ratio_interval,supported,1000.0,5.086805555555555
+longitudinal-incremental-dropout,survival_folds_5/ate_regimen[odds x0.5 vs natural course @ t=2],performance.se_ratio_interval,supported,1000.0,12.074652777777779
+longitudinal-incremental-dropout,survival_folds_5/ate_regimen[odds x0.5 vs natural course @ t=3],performance.se_ratio_interval,supported,1000.0,12.074652777777779
+longitudinal-incremental-dropout,survival_folds_5/ate_regimen[odds x2 vs natural course @ t=2],performance.se_ratio_interval,supported,1000.0,12.074652777777779
+longitudinal-incremental-dropout,survival_folds_5/ate_regimen[odds x2 vs natural course @ t=3],performance.se_ratio_interval,supported,1000.0,12.074652777777779
+longitudinal-incremental-dropout,interval_calibration/competing_contrast_x2_h3__correctly_specified,calibration SE ratio interval,supported,3000.0,46.2109375
+longitudinal-incremental-dropout,interval_calibration/survival_contrast_x2_h3__correctly_specified,calibration SE ratio interval,supported,3000.0,30.3125
+longitudinal-incremental-dropout,interval_calibration/survival_contrast_x2_h3_in_sample__correctly_specified,calibration SE ratio interval,supported,3000.0,30.3125
+longitudinal-mtp,crossfit_overfitting/cross_fitted_mtp_ltmle,paired SE ratio,experimental,10000.0,17.62152777777778
+longitudinal-mtp,root_n_and_efficiency/up__n_8000,apply_shared_verdicts positive SE sanity,supported,600.0,4.8046875
+longitudinal-repeated-ipsi,repeated_folds_5/ate_regimen[odds x0.5 vs natural course @ t=2],performance.se_ratio_interval,supported,2400.0,7.208333333333333
+longitudinal-repeated-ipsi,repeated_folds_5/ate_regimen[odds x0.5 vs natural course @ t=3],performance.se_ratio_interval,supported,2400.0,7.208333333333333
+longitudinal-repeated-ipsi,repeated_folds_5/ate_regimen[odds x2 vs natural course @ t=2],performance.se_ratio_interval,supported,2400.0,7.208333333333333
+longitudinal-repeated-ipsi,repeated_folds_5/ate_regimen[odds x2 vs natural course @ t=3],performance.se_ratio_interval,supported,2400.0,7.208333333333333
+longitudinal-repeated-ipsi,interval_calibration/ipsi_0.5_vs_1.0_t2__in_sample,calibration SE ratio interval,supported,6800.0,9.621527777777779
+longitudinal-repeated-ipsi,interval_calibration/ipsi_0.5_vs_1.0_t3__crossfit,calibration SE ratio interval,supported,6800.0,20.453125
+longitudinal-repeated-ipsi,interval_calibration/ipsi_0.5_vs_1.0_t3__in_sample,calibration SE ratio interval,supported,6800.0,9.621527777777779
+longitudinal-repeated-ipsi,interval_calibration/ipsi_2.0_vs_1.0_t2__in_sample,calibration SE ratio interval,supported,6800.0,9.621527777777779
+longitudinal-repeated-ipsi,interval_calibration/ipsi_2.0_vs_1.0_t3__crossfit,calibration SE ratio interval,supported,6800.0,20.453125
+longitudinal-repeated-ipsi,interval_calibration/ipsi_2.0_vs_1.0_t3__in_sample,calibration SE ratio interval,supported,6800.0,9.621527777777779
+longitudinal-sdr,interval_calibration/mtp_up__correctly_specified,calibration SE ratio interval,supported,4000.0,23.020833333333332
+mtp-boundaries,atom_ltmle/ate_regimen[p5 vs natural],performance.se_ratio_interval,supported,1000.0,7.348090277777778
+mtp-boundaries,atom_sdr/ate_regimen[p5 vs natural],performance.se_ratio_interval,supported,1000.0,5.5859375
+mtp-boundaries,boundaries_ltmle/ate_regimen[p1 vs natural],performance.se_ratio_interval,supported,1000.0,10.78125
+mtp-boundaries,boundaries_ltmle/ate_regimen[p2 vs natural],performance.se_ratio_interval,supported,1000.0,10.78125
+mtp-boundaries,boundaries_ltmle/ate_regimen[p3 vs natural],performance.se_ratio_interval,supported,1000.0,10.78125
+mtp-boundaries,boundaries_ltmle/ate_regimen[p4 vs natural],performance.se_ratio_interval,supported,1000.0,10.78125
+mtp-boundaries,boundaries_sdr/ate_regimen[p1 vs natural],performance.se_ratio_interval,supported,1000.0,6.019965277777778
+mtp-boundaries,boundaries_sdr/ate_regimen[p2 vs natural],performance.se_ratio_interval,supported,1000.0,6.019965277777778
+mtp-boundaries,boundaries_sdr/ate_regimen[p3 vs natural],performance.se_ratio_interval,supported,1000.0,6.019965277777778
+mtp-boundaries,boundaries_sdr/ate_regimen[p4 vs natural],performance.se_ratio_interval,supported,1000.0,6.019965277777778
+mtp-boundaries,interval_calibration/p1__correctly_specified,calibration SE ratio interval,supported,26400.0,37.354166666666664
+mtp-boundaries,interval_calibration/p2__correctly_specified,calibration SE ratio interval,supported,26400.0,36.666666666666664
+mtp-boundaries,interval_calibration/p3__correctly_specified,calibration SE ratio interval,supported,26400.0,35.979166666666664
+mtp-boundaries,interval_calibration/p4__correctly_specified,calibration SE ratio interval,supported,26400.0,124.09375
+mtp-boundaries,interval_calibration/p4_sdr__correctly_specified,calibration SE ratio interval,supported,3000.0,11.458333333333334
+mtp-boundaries,interval_calibration/p5__correctly_specified,calibration SE ratio interval,supported,26400.0,36.666666666666664
+mtp-boundaries,interval_calibration/p5_sdr__correctly_specified,calibration SE ratio interval,supported,26400.0,39.416666666666664
+stochastic-categorical-ltmle,crossfit_overfitting/cross_fitted_policy_ltmle,paired SE ratio,supported,40000.0,5.729166666666667
+vector-mtp,longitudinal_vector_mixed/ate_regimen[dose up vs natural course],performance.se_ratio_interval,supported,1000.0,5.794270833333333
+vector-mtp,longitudinal_vector_mixed/ate_regimen[flag scaled vs natural course],performance.se_ratio_interval,supported,1000.0,5.794270833333333
+vector-mtp,double_robustness/longitudinal_vector_density__both_correct,robustness_verdicts union SE band,supported,2000.0,10.21701388888889
+vector-mtp,double_robustness/longitudinal_vector_density__outcome_correct,robustness_verdicts union SE band,supported,2000.0,9.166666666666666
+vector-mtp,double_robustness/longitudinal_vector_density__outcome_wrong,robustness_verdicts union SE band,supported,2000.0,8.585069444444445
+vector-mtp,interval_calibration/longitudinal_vector_density__correctly_specified,calibration SE ratio interval,supported,9600.0,47.708333333333336

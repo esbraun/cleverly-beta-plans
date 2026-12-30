@@ -1,0 +1,3 @@
+study,group,gate,keys,required,reason,multiple,scale,label,seconds,hours
+longitudinal-repeated-crossfit,repeat_stability/d_ltmle_dynamic__one_repeat,repeat stability SE ratio interval,400,400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,6.015625,0.6684027777777778
+longitudinal-repeated-crossfit,repeat_stability/d_sdr_dynamic__one_repeat,repeat stability SE ratio interval,400,400,"missing acceleration, effective_df, correlation, shared_rows, no_gap",True,skew_t,supported,6.015625,0.6684027777777778

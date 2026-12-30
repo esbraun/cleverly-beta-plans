@@ -1,0 +1,4 @@
+study,group,role,refitted,factor,flags,hours,slope,before,after
+canonical-ltmle-crossfit,root_n_and_efficiency/dynamic__n_1000,control,800,1.011499159417813,15,0.07291666666666667,root_n_rate/dynamic__reported_se,True,True
+canonical-ltmle-crossfit,root_n_and_efficiency/dynamic__n_2000,positive,800,1.0,0,,root_n_rate/dynamic__reported_se,True,True
+canonical-ltmle-crossfit,root_n_and_efficiency/dynamic__n_8000,positive,800,1.0,0,,root_n_rate/dynamic__reported_se,True,True
