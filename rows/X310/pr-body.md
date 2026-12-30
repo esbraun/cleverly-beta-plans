@@ -21,7 +21,7 @@ Row: X310
 
 Registered here: `five-fold-cvtmle`. The two-fold study is a decision study and has no registry record or manifest: `tests/unit/test_two_fold_package.py` recomputes its excess, shift and coverage at two and five folds from the committed rows (round 1 for all five
 estimators, round 2 for `TMLE` at its present standard error). No other study was rerun. The standard errors of `BlipProjection` changed after its run; `tests/canonical/recorded-before.md` says by how
-much, and five folds still pass.
+much, and five folds still pass. The rows of that refit are in `tests/canonical/two_fold/blip-current-se.parquet`, and a test recomputes the probe from them.
 
 Shared-test edits:
 
@@ -56,9 +56,9 @@ Docs-waiver: docs/user-guide/survival-fitting.md: no example there cross-fits wi
 Docs-waiver: docs/user-guide/survival.md: the drift-corrected estimator is exempt and unchanged
 
 A public `retarget` now refuses nuisances of another fold count, and a repeated `frozen_seeds` entry is refused. On a fit that combines several splits it labels one draw as one split, and refuses a
-draw of two to four folds. `check_model().ltmle` is `None` where its split has two to four folds.
+draw of two to four folds. A draw of a fit on a supplied split plan stays `experimental`. `check_model().ltmle` is `None` where its split has two to four folds.
 
-Two faults of refits on given splits are fixed on the way: the overfit check compared such a `TMLE` fit with itself, and the longitudinal replays (`simulated_confounding`, `random_common_cause` and their
+Two faults of refits on given splits are fixed on the way: the overfit check compared such a `TMLE` fit with itself or was refused, and the longitudinal replays (`simulated_confounding`, `random_common_cause` and their
 previews) redrew the splits from the seeds.
 
 ## Departures to state

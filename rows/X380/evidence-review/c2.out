@@ -1,8 +1,0 @@
-k2_l2_none_survival 11 fits 1975 active 0.016
-   main mean SE/SD [np.float64(0.992), np.float64(1.037), np.float64(1.047), np.float64(1.047), np.float64(0.983), np.float64(1.054)]
-   first mean SE/SD [np.float64(0.994), np.float64(1.035), np.float64(1.038), np.float64(1.037), np.float64(0.942), np.float64(1.013)]
-   guard mean SE/SD [np.float64(0.994), np.float64(1.045), np.float64(1.048), np.float64(1.051), np.float64(0.986), np.float64(1.032)]
-k3_l2_censored_survival 30 fits 1791 active 0.011
-   main mean SE/SD [np.float64(0.989), np.float64(1.004), np.float64(0.999), np.float64(1.022), np.float64(1.005), np.float64(1.032)]
-   first mean SE/SD [np.float64(0.99), np.float64(0.998), np.float64(0.994), np.float64(1.006), np.float64(0.976), np.float64(1.011)]
-   guard mean SE/SD [np.float64(0.994), np.float64(1.008), np.float64(1.003), np.float64(1.024), np.float64(1.009), np.float64(1.033)]

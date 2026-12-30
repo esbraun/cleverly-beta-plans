@@ -1,0 +1,19 @@
+tests\canonical\few_cluster_floor_ltmle 320
+Counter({('few_cluster_reference', True, True): 190, ('few_cluster_candidate', True, True): 128, ('few_cluster_candidate_pooled', True, True): 2})
+affected 2 Counter({('ltmle_cross_fitted', 4): 2})
+rows [8000. 7352.  452.]
+ltmle_cross_fitted__equal40__j4__t_reference 4 LTMLE cross-fits one split of 4 folds. The standard error of one split c diff 2.220446049250313e-16 2.7755575615628914e-17
+tests\canonical\few_cluster_floor_tmle 1472
+Counter({('few_cluster_reference', True, True): 938, ('few_cluster_candidate', True, True): 520, ('few_cluster_candidate_pooled', True, True): 14})
+affected 20 Counter({('drtmle_known', 4): 2, ('tmle_fold_evaluated_estimated', 2): 2, ('tmle_fold_evaluated_estimated', 3): 2, ('tmle_fold_evaluated_estimated', 4): 2, ('tmle_fold_evaluated_known', 2): 2, ('tmle_fold_evaluated_known', 3): 2, ('tmle_fold_evaluated_known', 4): 2, ('tmle_stacked_estimated', 4): 2, ('tmle_stacked_known', 4): 2, ('tmle_stacked_d5_estimated', 4): 1, ('tmle_stacked_d5_known', 4): 1})
+rows [118952. 105316.   7485.]
+drtmle_known__equal10__j4__t_reference 4 allowed diff -0.000590789367553024 -0.0004065260833165385
+tmle_fold_evaluated_estimated__equal10__j4__t_reference 2 TMLE cross-fits one split of 2 folds. The standard error of one split ca diff -3.005884888293564e-05 1.0825821389393031e-05
+tmle_fold_evaluated_estimated__equal10__j6__t_reference 3 TMLE cross-fits one split of 3 folds. The standard error of one split ca diff -1.3877787807814457e-17 5.551115123125783e-17
+tmle_fold_evaluated_estimated__equal10__j8__t_reference 4 TMLE cross-fits one split of 4 folds. The standard error of one split ca diff -8.326672684688674e-17 2.7755575615628914e-17
+tmle_fold_evaluated_known__equal10__j4__t_reference 2 TMLE cross-fits one split of 2 folds. The standard error of one split ca diff 8.494110952106393e-07 8.223938107732032e-07
+tmle_fold_evaluated_known__equal10__j6__t_reference 3 TMLE cross-fits one split of 3 folds. The standard error of one split ca diff -3.469446951953614e-17 2.7755575615628914e-17
+tmle_fold_evaluated_known__equal10__j8__t_reference 4 TMLE cross-fits one split of 4 folds. The standard error of one split ca diff -2.7755575615628914e-17 0.0
+tmle_stacked_d5_known__unequal_informative__j4__t_reference 4 TMLE cross-fits one split of 4 folds. The standard error of one split ca diff 0.0 -1.1102230246251565e-16
+tmle_stacked_estimated__equal10__j4__t_reference 4 TMLE cross-fits one split of 4 folds. The standard error of one split ca diff 0.0 1.1102230246251565e-16
+tmle_stacked_known__equal10__j4__t_reference 4 TMLE cross-fits one split of 4 folds. The standard error of one split ca diff 5.551115123125783e-17 5.551115123125783e-17

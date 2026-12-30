@@ -29,3 +29,18 @@ If text is not enough, the proposal is a row of its own for records without infe
 
 The run of the affected tests found one module from main, `test_estimand_floors.py`, and two few-cluster studies that still fitted one split of 3 or 4 folds. The module fits five, and the studies take the
 same exemption as the older ones (`tests/studies/fold_floor.py`). `test_blip_memory_guard.py` fits five folds.
+
+## The reading of the repairs
+
+[The report](independent-review-3.md) read `2787f4b8`: 1 blocker, 4 majors, 1 minor. Repairs in `563bd64b`, which the next reading covers alone.
+
+| finding | answer | test that fails without it |
+| --- | --- | --- |
+| **Blocker.** `retarget` on one draw of a fit with a supplied split plan drops the plan and reads `supported` | Right, and new with the repair. The copy now holds the draw's own split as a supplied plan of one draw | `test_few_folds.py::test_the_public_retarget_of_one_supplied_split_stays_experimental`, against a fit on that one supplied split |
+| **Major.** The in-sample copy of the overfit check keeps `split_plan` | Right. The copy drops it | `test_few_folds.py::test_the_overfit_gap_of_a_supplied_plan_runs` |
+| **Major.** Results saved at `962e6322` on given splits replay from their seeds | Reproduced by the reviewer, and no defect: the library keeps no compatibility for saved results (`CLAUDE.md` there, "Compatibility"), and `load` warns on another version. Not repaired | none |
+| **Major.** A longitudinal refit on a given in-sample split replays on drawn folds | Right. The replays now decide on the given splits before they look at the seeds, in the surface and in the drift price | `test_simulated_confounding_longitudinal.py::test_the_replays_of_a_given_in_sample_draw_keep_it` (one split, and one beside two of five folds) |
+| **Major.** Draw records show the interval of one split | The reviewer decided that they need not hold X310. [X403](../X403/scope.md) takes them, with `node_fit(t)` and `RepeatFit.inference` | none |
+| **Minor.** No page explains the refusal and the label of one draw | `cv-tmle.md` says both, and why a sweep still runs. Two pages no longer say that sweeps call the public method, and two say that a seed does not draw a given split | none, text |
+| A test of `planned_refits` on given splits is missing | Added to both replay tests | the same tests |
+| The 46 of 21,000 cannot be rebuilt from the repositories | Right. X380 (closed, cleverly-tmle #1371) changes these standard errors, so the 3,000 draws were refitted with it: no split of 21,000 is over ten medians, and the median ratios are 1.0390, 1.0317 and 1.0304. When X380 is on main, that refit goes into the library with its keyed rows, and a test reads the page's numbers from them | with that change |

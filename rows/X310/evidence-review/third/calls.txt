@@ -1,0 +1,44 @@
+TMLE 5 1
+own ((0.07368746916940017, 0.062357609817569756, (-0.050325350279204, 0.19433647729137477), 0.24203401384363954), "Support(label='supported', reason='Row T02.binary covers this configuration. Binary i")
+2 MethodConfigurationError TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+3 MethodConfigurationError TMLE cross-fits one split of 3 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+4 MethodConfigurationError TMLE cross-fits one split of 4 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+private ((0.03527488402996182, 0.062442124002616534, (-0.08806561816547157, 0.15697699197575438), 0.5737430028899555), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ')
+draw ((0.07368746916940017, 0.06179548910225568, (-0.0478579979820561, 0.19199975503508146), 0.23522026659663264), "Support(label='supported', reason='Row T02.binary covers this configuration. Binary i")
+combined ((0.07368746916940017, 0.062357609817569756, (-0.050325350279204, 0.19433647729137477), 0.24203401384363954), "Support(label='supported', reason='Row T02.binary covers this configuration. Binary i")
+TMLE 2 3
+own ((0.04949618638155984, 0.06258608480833962, (-0.07477356055293342, 0.1737659333160531), 0.43102696916186145), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ')
+draw MethodConfigurationError TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+combined ((0.04949618638155984, 0.06258608480833962, (-0.07477356055293342, 0.1737659333160531), 0.43102696916186145), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ')
+draw fields dict_keys(['nuisance', 'fluctuations', 'psi', 'seed', 'inference', 'estimates'])
+copy MethodConfigurationError TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+copy retarget ((0.06324145718668905, 0.06467128665892101, (-0.0636458128018384, 0.18723807827323086), 0.3296644054444353), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ')
+wrong count DataError the nuisances were fitted with 2 fold(s), and this estimator fits these data with 5. Retarget nuisances with the estimator that fitted them.
+LTMLE 5 1
+own ((0.6217460342943095, 0.062499053572892795, (0.4940255484578054, 0.7345498265852671), 0.0), "Support(label='experimental', reason='This estimate was built outside a classified fi")
+2 MethodConfigurationError LTMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, R
+3 MethodConfigurationError LTMLE cross-fits one split of 3 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, R
+4 MethodConfigurationError LTMLE cross-fits one split of 4 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, R
+private ((0.6076101986708122, 0.06404360961155162, (0.47771445732077, 0.723873369888604), 0.0), "Support(label='experimental', reason='This estimate was built outside a classified fi")
+LTMLE 2 3
+own ((0.6210798627105021, 0.0656718832241333, (0.4868039041123462, 0.7390554601147461), 0.0), "Support(label='experimental', reason='This estimate was built outside a classified fi")
+SDR 5 1
+own ((0.6223074762313417, 0.062351781359325786, (0.4948535534782785, 0.7348351057133883), 0.0), "Support(label='experimental', reason='This estimate was built outside a classified fi")
+2 MethodConfigurationError SDR cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Rem
+3 MethodConfigurationError SDR cross-fits one split of 3 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Rem
+4 MethodConfigurationError SDR cross-fits one split of 4 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Rem
+private ((0.6055606451241686, 0.06424353132862808, (0.4754030595756096, 0.7222893088322944), 0.0), "Support(label='experimental', reason='This estimate was built outside a classified fi")
+SDR 2 3
+own ((0.6198580315319113, 0.06585507067264817, (0.485297840681817, 0.7382160461910952), 0.0), "Support(label='experimental', reason='This estimate was built outside a classified fi")
+IPSI 5 1
+own ((0.5770579719932354, 0.03501083919491874, (0.5073868854668878, 0.6437930711965141), 0.0), "Support(label='experimental', reason='This estimate was built outside a classified fi")
+2 MethodConfigurationError IPSI cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+3 MethodConfigurationError IPSI cross-fits one split of 3 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+4 MethodConfigurationError IPSI cross-fits one split of 4 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+private ((0.5719389838006047, 0.03526678494798447, (0.5018588805745784, 0.6392470393577113), 0.0), "Support(label='experimental', reason='This estimate was built outside a classified fi")
+IPSI 2 3
+own ((0.5748514399581427, 0.035115111726576186, (0.505015943892112, 0.6418221325676886), 0.0), "Support(label='experimental', reason='This estimate was built outside a classified fi")
+BRR MethodConfigurationError TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
+drift Delta(1/2) = +0.143 SE (95% half-width 0.115, 39 draws). share 1/4 keeps no PSU of a 2-PSU stratum (strata 1-8); drift reads share 1/2 only. At a rate n^-1/2 the remainder at this n would be about +0.35 SE; this extrapolation overstates it for a faster rate and understa
+{'cluster_variance': 'jackknife'} ((0.06244317612900818, 0.059788193536129255, (-0.06316715741724255, 0.1880535096752589), 0.3101214786320779), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ')
+{'n_bootstrap': 4} ((0.06244317612900818, 0.0574798030081063, (-0.058317408879435484, 0.18320376113745185), 0.29165881429619134), "Support(label='supported', reason='Row T11.stacked covers this configuration. Binary ")

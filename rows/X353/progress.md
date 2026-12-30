@@ -5,9 +5,9 @@
 - State: building from plan rev 11.
 - Branches: cleverly-tmle `claude/project-thread-qe7h19`, with main `fcae02df` merged. The 358 entries are in `20d12fd2`.
 - Open PRs: none.
-- Running jobs: `measure_six.py` on the old library `3d1c9e1f` (check of the tool); the ten partly read studies with `reach.py`. Both on the build machine.
+- Running jobs: `measure_six.py` on the old library `3d1c9e1f` (check of the tool; folder and log are on the build machine).
 - Open decisions: none.
-- Next step: enter the two results in section 5a, ask for the independent review of the change, the tools and the study design, then send [floor-measure-brief.md](floor-measure-brief.md) and [study-brief.md](study-brief.md) with their commits.
+- Next step: the verdict of the independent review on the change, and its reading of the repaired tool. Enter the result of the tool's check in section 5a. Then send [floor-measure-brief.md](floor-measure-brief.md) and [study-brief.md](study-brief.md) with their commits.
 
 ## What the build found
 
@@ -21,7 +21,7 @@
 1. At an iterated-mean node that does not draw, the weight at the plan takes the cumulative numerator through the node before it. A mutation test covers it.
 2. A hazard cell at a follower limit that `_limit_cells` keeps from the shipped list gets no order and no mass either.
 3. The mass reads each horizon's own reported state.
-4. The study: `primary` also runs as a reported property cell with 1,000 fits, so that all its horizons are published (28,600 fits in all). The driver judges the unseen-history rule again on every draw, not on the first 200. The controls are named `binomial`, `one_cut` and `share_cuts`.
+4. The study: `primary` also runs as a reported property cell with 1,000 fits, so that all its horizons are published (32,200 fits in all). The driver judges the unseen-history rule again on every draw, not on the first 200. The controls are named `binomial`, `one_cut` and `share_cuts`.
 
 ## Log
 
@@ -45,3 +45,5 @@ One dated entry per step, newest last.
 - 2026-12-30: [independent review](independent-review-5a.md) of section 5a: 2 blockers, all 9 findings confirmed ([check](independent-review-5a-check.md)). Rev 9 measures on the shipped library.
 - 2026-12-30: rev 10. The change cannot move an end-of-study interval, and only those read `supported` below 40 clusters. The 200 curve entries read 40, not measured, and nothing is measured before the merge. Main `fcae02df` merged, 624 targeted tests pass.
 - 2026-12-30: rev 11 after the second review of section 5a. New tool `measure_six.py`, library marks 358 entries, `outcome-floor-targeting` refitted (604 draws, no gate turns).
+- 2026-12-30: rev 12 after the independent review of the finished change. Library, study and tool repaired; new pilot of the study (24,000 fits); 8,818 neighbouring tests run, 7 failed and pass after two test files followed the floors of rev 11.
+- 2026-12-30: second independent review complete, its two minors written in (`71d6b412`, with main merged; 12,236 static checks pass). The tool for the six floors reproduces the committed run: 39 keys, 314 looks, 3,096 pilot cells, all equal; no damaged record got through.

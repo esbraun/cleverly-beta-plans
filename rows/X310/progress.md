@@ -106,3 +106,6 @@ One dated entry per step, newest last.
   sensitivity replays and the learned-rule placebo that passed splits the same way.
 - 2026-12-30: repeat independent review answered at `2787f4b8` ([answers](independent-review-2-check.md)). Affected modules, the static tier, mypy, the docs build and the docs check pass. Next: the repairs are read, then the PR from
   [pr-body.md](pr-body.md), label `full-ci`. The twins tutorial is still being run again.
+- 2026-12-30: twins tutorial run again, no number changed. Repairs of the third reading at `563bd64b`. The 3,000 `blip:cs` draws are refitted with X380 (project folder `x310-blip-probe`, with the page edit as `x380.patch`);
+  once X380 is on main: merge it, apply the edit, commit the keyed rows, then open the PR.
+- 2026-12-30: the last review clears the hold. X380 merged and its refit committed at `82e9be2a`. Library PR #1373 opened.

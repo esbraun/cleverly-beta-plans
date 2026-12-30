@@ -1,0 +1,78 @@
+src/cleverly/__init__.py
+## collision
+DataError Duplicate parameter 'rmst_regimen[always vs never @ t=2]' for level 'always vs never' and difference 'always' against 'never'. Rename one of these labels.
+## probes/attack
+preview ('up', 'down')
+[('ey_med_ipsi[natural]', 0.4899902, 'experimental'), ('ey_med_ipsi[up]', 0.4836403, 'experimental'), ('ey_med_ipsi[up|natural mediator]', 0.4911458, 'experimental'), ('ey_med_ipsi[down]', 0.4982236, 'experimental'), ('ey_med_ipsi[down|natural mediator]', 0.4979585, 'experimental'), ('de_ipsi[up]', 0.0011556, 'experimental'), ('ie_ipsi[up]', -0.0075056, 'experimental'), ('te_ipsi[up]', -0.00635, 'experimental'), ('de_ipsi[down]', 0.0079683, 'experimental'), ('ie_ipsi[down]', 0.0002651, 'experimental'), ('te_ipsi[down]', 0.0082334, 'experimental')]
+preview ('natural', 'down')
+[('ey_med_ipsi[natural]', 0.4836403, 'experimental'), ('ey_med_ipsi[natural|natural mediator]', 0.4911458, 'experimental'), ('ey_med_ipsi[down]', 0.4982236, 'experimental'), ('ey_med_ipsi[down|natural mediator]', 0.4979585, 'experimental'), ('de_ipsi[natural]', 0.0075056, 'experimental'), ('ie_ipsi[natural]', -0.0075056, 'experimental'), ('te_ipsi[natural]', 0.0, 'experimental'), ('de_ipsi[down]', 0.0143183, 'experimental'), ('ie_ipsi[down]', 0.0002651, 'experimental'), ('te_ipsi[down]', 0.0145833, 'experimental')]
+preview ('x', 'x|natural mediator')
+[('ey_med_ipsi[natural]', 0.4899902, 'experimental'), ('ey_med_ipsi[x]', 0.4836403, 'experimental'), ('ey_med_ipsi[x|natural mediator]', 0.4982236, 'experimental'), ('ey_med_ipsi[x|natural mediator|natural mediator]', 0.4979585, 'experimental'), ('de_ipsi[x]', 0.0082334, 'experimental'), ('ie_ipsi[x]', -0.0145833, 'experimental'), ('te_ipsi[x]', -0.00635, 'experimental'), ('de_ipsi[x|natural mediator]', 0.0079683, 'experimental'), ('ie_ipsi[x|natural mediator]', 0.0002651, 'experimental'), ('te_ipsi[x|natural mediator]', 0.0082334, 'experimental')]
+risk 12 10
+plus lost 18 15
+preview ('c', 'b, c')
+<class 'ValueError'> Duplicate survival parameter 'cif_regimen[a, b, c @ t=0.5]'. Choose distinct arm and cause labels that give unique parameter names.
+risk 12 12
+plus lost 18 17
+preview ('c', 'b vs a, c')
+<class 'ValueError'> Duplicate survival parameter 'rmtl_regimen[a, b vs a, c @ t=1.5]'. Choose distinct arm and cause labels that give unique parameter names.
+risk 12 12
+plus lost 18 18
+preview ('c', 'd')
+stored 25
+<class 'cleverly.exceptions.DataError'> Duplicate parameter 'rmst_regimen[always vs never @ t=2]' for level 'always vs never' and difference 'always' against 'never'. Rename one of these labels.
+<class 'cleverly.exceptions.DataError'> Duplicate parameter 'rmst_regimen[always vs never @ t=2]' for level 'always vs never' and difference 'always' against 'never'. Rename one of these labels.
+safe vs label False 20 2 [30, 30]
+2.531194670565635 2.531194670565635
+safe vs label True 20 2 [30, 30]
+2.516877656938725 2.516877656938725
+(2, (1.0,))
+(2, (7.0,))
+3.40625
+## probes/ordinary
+switch False RegimeMean 6
+switch False RegimeContrast 4
+rmst_regimen[always vs never @ t=2] always never 0.05786230579221974
+ate_regimen[always vs never @ t=1] always never -0.05786230579221974
+switch True RegimeMean 6
+switch True RegimeContrast 4
+rmst_regimen[always vs never @ t=2] always never 0.05786230579221974
+ate_regimen[always vs never @ t=1] always never -0.05786230579221974
+switch vs usual False RegimeMean 6
+switch vs usual False RegimeContrast 4
+rmst_regimen[always vs never @ t=2] always never 0.05786230579221974
+ate_regimen[always vs never @ t=1] always never -0.05786230579221974
+switch vs usual True RegimeMean 6
+switch vs usual True RegimeContrast 4
+rmst_regimen[always vs never @ t=2] always never 0.05786230579221974
+ate_regimen[always vs never @ t=1] always never -0.05786230579221974
+DataError Duplicate parameter 'rmst_regimen[always vs never @ t=2]' for level 'always vs never' and difference 'always' against 'never'. Rename one of these labels.
+## probes/oracle
+24 360
+DataError Duplicate parameter 'rmst_regimen[always vs never @ t=2]' for level 'always vs never' and difference 'always' against 'never'. Rename one of these labels.
+## review-probes/contrast
+## 1 RegimeContrast, colliding label against clean rename, both orders
+DataError Duplicate parameter 'rmst_regimen[always vs never @ t=2]' for level 'always vs never' and difference 'always' against 'never'. Rename one of these labels.
+## review-probes/ipsi
+AttributeError 'types.SimpleNamespace' object has no attribute 'regimens'
+## review-probes/plasmode
+switch | ey_regimen[switch] estimate 0.6222 plasmode truth 1.0
+switch | ate_regimen[switch vs never] estimate 0.2495 plasmode truth 1.0
+switch | ate_regimen[always vs never] estimate 1.397 plasmode truth 2.0
+always vs never | ey_regimen[always vs never] estimate 0.6222 plasmode truth 1.0
+always vs never | ate_regimen[always vs never vs never] estimate 0.2495 plasmode truth 1.0
+always vs never | ate_regimen[always vs never] estimate 1.397 plasmode truth 2.0
+switch vs usual | ey_regimen[switch vs usual] estimate 0.6222 plasmode truth 1.0
+switch vs usual | ate_regimen[switch vs usual vs never] estimate 0.2495 plasmode truth 1.0
+switch vs usual | ate_regimen[always vs never] estimate 1.397 plasmode truth 2.0
+## public refute(), 20 draws, simulated_outcome and plasmode
+switch | ey_regimen[switch] | simulated_outcome | passed None | standardized bias -0.1412 [-0.5795, 0.2971] not shown inside [-0.2, 0.2]; standard-error ratio and coverage withheld (covariate part of the curve); uncensored share by node 0.940, 0.880
+switch | ey_regimen[switch] | plasmode | passed None | standardized bias 0.1441 [-0.2941, 0.5824] not shown inside [-0.2, 0.2]; se_ratio 0.9034 [0.6891, 1.184] not shown inside [0.85, 1.15]; coverage 0.9 [0.683, 0.9877] not shown inside [0.88, 0.99]
+always vs never | ey_regimen[always vs never] | simulated_outcome | passed None | standardized bias -0.1412 [-0.5795, 0.2971] not shown inside [-0.2, 0.2]; standard-error ratio and coverage withheld (covariate part of the curve); uncensored share by node 0.940, 0.880
+always vs never | ey_regimen[always vs never] | plasmode | passed None | standardized bias 0.1441 [-0.2941, 0.5824] not shown inside [-0.2, 0.2]; se_ratio 0.9034 [0.6891, 1.184] not shown inside [0.85, 1.15]; coverage 0.9 [0.683, 0.9877] not shown inside [0.88, 0.99]
+switch vs usual | ey_regimen[switch vs usual] | simulated_outcome | passed None | standardized bias -0.1412 [-0.5795, 0.2971] not shown inside [-0.2, 0.2]; standard-error ratio and coverage withheld (covariate part of the curve); uncensored share by node 0.940, 0.880
+switch vs usual | ey_regimen[switch vs usual] | plasmode | passed None | standardized bias 0.1441 [-0.2941, 0.5824] not shown inside [-0.2, 0.2]; se_ratio 0.9034 [0.6891, 1.184] not shown inside [0.85, 1.15]; coverage 0.9 [0.683, 0.9877] not shown inside [0.88, 0.99]
+## with the smallest fix: sides by role and the fit's reference
+switch [1.0, 1.0, 2.0]
+always vs never [1.0, 1.0, 2.0]
+switch vs usual [1.0, 1.0, 2.0]

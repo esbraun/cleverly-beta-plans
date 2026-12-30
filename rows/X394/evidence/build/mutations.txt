@@ -1,0 +1,9 @@
+src/cleverly/__init__.py
+remove guard test_before_learning killed Failed DID NOT RAISE DataError
+remove guard test_separable_and_causes killed Failed DID NOT RAISE DataError
+remove guard test_final_fold_label killed Failed DID NOT RAISE DataError
+remove guard test_tuned_before_fit killed Failed DID NOT RAISE DataError
+prefer level test_without_restrictions killed AssertionError 
+prefer difference test_generated_truth killed AssertionError 
+prefer difference test_ipsi killed AssertionError 
+all restored

@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: waiting for independent review of the finished change (cleverly-tmle branch `claude/project-thread-qe7h19`)
+status: waiting for independent review of the repaired tool for the six floors; the change and the study are cleared (cleverly-tmle `71d6b412`)
 owner: build thread (claude/project-thread-qe7h19)
-next: the independent review of the change with its tools and study design, then the run of the six floors ([progress](progress.md))
-hold: no launch and no merge until the independent review is checked
+next: the run of the study by its [brief](study-brief.md); the reading of the tool, then the run of the six floors ([progress](progress.md))
+hold: no run of the six floors and no merge until the repaired tool is read independently
 ---
 
 ## Log
@@ -32,3 +32,7 @@ hold: no launch and no merge until the independent review is checked
 - 2026-12-30: [Second review](independent-review-5a-2.md) of section 5a: 4 blockers, 4 majors, all confirmed ([check](independent-review-5a-2-check.md)). An end-of-study interval can move, and the measuring tool could not certify a floor. Plan rev 11: 358 floors read 40, not verified for this version, and the six with a supported label are measured in full before the merge. One that is not cleared reads 40 as well.
 - 2026-12-30: `outcome-floor-targeting` refitted where its intervals move: no gate turns.
 - 2026-12-30: the finished change asks for its independent review, with the design of the study and the tool for the six floors. Held until the review is checked.
+- 2026-12-30: [Independent review](independent-review.md) of the finished change: 7 blockers, 5 majors, 3 minors, all but one confirmed ([check](independent-review-check.md)). The change, the study and the tool for the six floors are repaired (cleverly-tmle `ad1c3101`, plan rev 12). Two rules changed: cells without a weight at the plan are cut by the row's own clever weight, and an estimate that reads an event-free cell is `experimental` under `G45`, `G62` and `G63`. Held until the repeat clears the repairs.
+- 2026-12-30: [Second independent review](independent-review-2.md), unfinished: the study may start (1 minor), the tool has 2 majors, repaired ([check](independent-review-2-check.md)). The verdict on the change is still due.
+- 2026-12-30: The [second independent review](independent-review-2.md) is complete: the study may start, and the change may merge once the tool is settled (0 blockers, 0 majors, 2 minors, both in the text and answered in cleverly-tmle `71d6b412`). The repaired tool reproduces the committed run ([check](independent-review-2-check.md)). The hold stands until the reviewer or a fresh session changes it.
+- 2026-12-30: A session that did not build the change read both verdicts of the [second independent review](independent-review-2.md) and narrowed the hold: the study may start on `71d6b412`. From the reviewed `ad1c3101` that commit differs only by main (X366, X380) and by two texts, in `longitudinal-tmle.md` and the limits of `G62`. The study's code is unchanged, and the tests of its design, the mass, the reach and the variance pass there (390).

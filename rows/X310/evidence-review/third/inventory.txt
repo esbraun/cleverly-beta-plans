@@ -1,0 +1,90 @@
+adaptive-iptw adaptive_iptw 0  
+adaptive-iptw-regime-missing-crossfit adaptive_iptw_regime_missing_crossfit 1 n_folds=10 
+adaptive-iptw-repeats adaptive_iptw_repeats 9 known_arms_repeated=ate,known_arms_repeated=ey0,known_arms_repeated=ey1,n_folds=10,p_correct_repeats=800, 
+band-t-reference band_t_reference 0  
+blip-projection blip_projection 2 n_folds=10 N_LEARNERS='study_super_learner', LEARNED_FOLDS=5, BOOSTER='catboost': classify SuperLearn
+canonical-categorical-ltmle-crossfit categorical_ltmle_crossfit 2 learner_folds=2,n_folds=5 
+canonical-ctmle-oat ctmle3_oat 1 stratify_folds=none 
+canonical-cvtmle tmle3_cvtmle 2 n_folds=10,stratify_folds=none 
+canonical-drtmle drtmle 2 n_folds=10,stratify_folds=none 
+canonical-ltmle-competing-crossfit lmtp_ltmle_competing_crossfit 2 learner_folds=2,outer_folds=5 
+canonical-ltmle-crossfit lmtp_ltmle 2 learner_folds=2,outer_folds=5 
+canonical-ltmle-survival-crossfit lmtp_ltmle_survival 2 learner_folds=2,outer_folds=5 
+canonical-multi-arm-drtmle multi_arm_drtmle 2 n_folds=5,stratify_folds=none 
+canonical-stratified-drtmle drtmle_stratified 1 n_folds=10 
+canonical-stratified-incremental-msm npcausal_stratified_incremental 1  npcausal ipsi cross-fits its nuisances with nsplits = 2; the cleverly fit is in sample.  i
+canonical-stratified-tmle tmle3_stratified 0  
+categorical-incremental categorical_incremental 12 longitudinal_dropout_folds_5=5,longitudinal_folds_5=5 ey_regimen[natural course]
+clustered-cross-fitted-ltmle lmtp_clustered_ltmle 2 learner_folds=2,outer_folds=5 
+clustered-few-cluster-tmle ltmle_few_cluster 0  
+clustered-tmle lmtp_clustered_tmle 2 n_folds=5,stratify_folds=none 
+clustered-unequal-cvtmle clustered_unequal_cvtmle 2 n_folds=5,stratify_folds=none 
+conditional-projection conditional_projection 1  weighted law, n=2000, R=3600, learner ensemble, 5 outer folds, scale difference
+cross-fitted-longitudinal-msm lmtp_ltmle_msm 2 learner_folds=2,outer_folds=5 
+ctmle-derivative ctmle_derivative 3 learner_folds=10,stratify_folds=none Q: glm(Y ~ A + W1 + W2 + W3 + W4, binomial); binary_constant_q: mean(Y) for both arms. bin
+ctmle-oat-per-arm drtmle_oat_per_arm 2 stratify_folds=none per arm a: drtmle(W, A = as.numeric(A == a), Y, a_0 = c(1, 0), adapt_g = TRUE, Qn = list(q
+ctmle-oat-per-arm-parametric-crossfit ctmle_oat_per_arm_parametric_crossfit 4 n_folds=5,repeats=10800,repeats=3,repeats__ate__shipped_curve__shrunken_se_control=below 
+ctmle-oat-per-arm-parametric-extensions ctmle_oat_per_arm_parametric_extensions 2 n_folds_cross_fitted=5,repeats=1 
+ctmle-oat-per-arm-strata-missing drtmle_oat_per_arm_strata_missing 2 stratify_folds=none per arm a: drtmle(W, A = as.numeric(!is.na(A) & DeltaA == 1 & A == a), Y = ifelse(DeltaY =
+deep-ltmle-stack deep_ltmle_stack 1 outer_folds=5 
+default-simultaneous-bands default_bands 1  TMLE() with outcome_learner and treatment_learner LogisticRegression(C=1e6, max_iter=2000)
+drtmle-foldwise drtmle_foldwise 3 cleverly-drtmle-foldwise=0.01,n_folds=10,stratify_folds=none 
+drtmle-foldwise-n1500 drtmle_foldwise_n1500 3 cleverly-drtmle-foldwise=0.01,n_folds=10,stratify_folds=none 
+drtmle-one-wrong drtmle_one_wrong 0  
+eliminated-competing-events eliminated_competing_events 0  
+few-cluster-cross-fitted-ltmle few_cluster_crossfit_ltmle 1 outer_folds=5 
+five-fold-cvtmle five_fold_cvtmle 4 cleverly-five-fold-cvtmle=0.01,n_folds=5,stratify_folds=none TMLE(n_folds=5) with outcome_learner and treatment_learner LogisticRegression(C=1e6, max_i
+fold-evaluated-cvtmle cvtmle_fold 3 cleverly-fold-evaluated-cvtmle=0.01,n_folds=10,stratify_folds=none 
+fold-evaluated-strata fold_evaluated_strata 2 cleverly-fold-evaluated-strata=0.01 TMLE(outcome_learner=<outcome learner>, treatment_learner=<treatment learner>, cross_fit=T
+fold-targeted-cvtmle zepid_cvtmle 4 cleverly-fold-targeted-cvtmle=0.01,n_folds=2,repeats=1,stratify_folds=none 
+full-refit-bootstrap-and-derived-contrasts full_refit_bootstrap 0  
+hazard-mtp hazard_mtp 0  
+hazard-time-varying hazard_time_varying 0  
+hazard-time-varying-multinode hazard_time_varying_multinode 0  
+known-mechanism-sample-weights known_sample_weights 2 ltmle_folds=5,point_cross_fit=5 folds 
+known-score-att known_score_att 1  False, except the stacked cells (5 folds)
+known-treatment-mechanism known_mechanism 0  
+learned-rule-intermediate learned_rule_intermediate 1  TMLE(learned_rule=LearnedRule(), n_folds=10, cv_evaluation=True, targeting_scheme='pooled'
+long-horizon-categorical-ltmle long_horizon_categorical_ltmle 0  
+long-horizon-sdr long_horizon_sdr 0  
+longitudinal-incremental npcausal_longitudinal_incremental 14 ipsi_folds_2=2,ipsi_folds_5=5 ey_regimen[odds x0.5]
+longitudinal-incremental-dropout longitudinal_incremental_dropout 28 dropout_folds_1=1,dropout_folds_5=5,survival_folds_1=1,survival_folds_5=5 ey_regimen[odds x0.5]
+longitudinal-mtp longitudinal_mtp 1 learner_folds=2 
+longitudinal-repeated-crossfit longitudinal_repeated_crossfit 4 cleverly-repeated-longitudinal=0.01,learner_folds=2,outer_folds=5,repeats=3 
+longitudinal-repeated-ipsi ipsi_repeated 20 repeated_folds_1=1,repeated_folds_5=5 ey_regimen[odds x0.5 @ t=1]
+longitudinal-repeated-sdr sdr_repeated 20 repeated_folds_1=1,repeated_folds_5=5 ey_regimen[never @ t=1]
+longitudinal-sdr longitudinal_sdr 1 learner_folds=2 
+mar-attributable-tmle tmle_mar_attributable 0  
+mtp-pricing mtp_pricing 0  
+mtp-pricing-censored mtp_pricing_censored 0  
+mtp-tuning mtp_tuning 0  
+mtp-tuning-extensions mtp_tuning_extensions 0  
+multi-arm-drtmle-foldwise multi_arm_drtmle_foldwise 3 cleverly-drtmle-foldwise=0.01,n_folds=5,stratify_folds=none 
+option-outcome-by-arm option_outcome_by_arm 1  False, except the stacked cells (5 folds)
+option-ratio-trim option_ratio_trim 1  in-sample and 5-fold cross-fitted LTMLE and SDR with ratio_trim=
+option-ratio-trim-hazard option_ratio_trim_hazard 1  in-sample and 5-fold cross-fitted hazard LTMLE, per horizon and one step, with ratio_trim=
+option-treatment-adjustment option_treatment_adjustment 0  
+point-mtp-tuning point_mtp_tuning 0  
+point-shift-learned-density point_shift_learned_density 1  TMLE(cross_fit=True, n_folds=3, q_bounds=(-7.89, 35.91), ratio='density')
+point-survival-curve-crossfit point_survival_curve_crossfit 1 n_folds=5 
+point-treatment-survival-crossfit point_survival_crossfit 1 n_folds=5 
+projection-compositions projection_compositions 4  observational law, n=4000, R=20400, learner spline, stacked, repeats=3, scale difference
+projection-evidence projection_evidence 1  observational law, n=4000, R=2400, band, scale difference, repeats=3
+projection-thin-cells projection_thin_cells 1  one split of 5 folds (the hazard cells in sample), simultaneous=False
+repeated-crossfit-tmle repeated_crossfit 5 cleverly-repeated-cvtmle=0.01,n_folds=5,paired_fold_seed_trials=400,repeats=3,stratify_folds=none 
+replicate-weight-tmle replicate_weight_tmle 13 folds=2,folds=3,folds=5,folds=None cross-fitted, n_folds=5 reduced to min(5, n_h) within strata; a fixed ensemble that the ar
+riesz-direct riesz_direct 1  RieszTMLE (method='riesz_tmle'), n_folds=10, random_state=<fit seed>
+riesz-point riesz_point 1  RieszTMLE (method='riesz_tmle'), n_folds=10, random_state=<fit seed>
+riesz-regimen riesz_regimen 1  RieszLTMLE (method='riesz_tmle'), regimens s11, s00, d, reference s00, n_folds=10, random_
+riesz-weak-overlap riesz_weak_overlap 1  RieszTMLE (method='riesz_tmle'), n_folds=10, random_state=<fit seed>
+separable-effects separable_effects 0  
+snmm-clustered-thin snmm_clustered_thin 1  StructuralNestedMean, id=, n_folds=5, one split, gaussian outcome, simultaneous=False
+stacked-mar-arm-indexed-cvtmle tmle_mar_arm_indexed_cvtmle 5 fold_evaluation=False,n_folds=10,repeats=1,split_plan=None,stratify_folds=none 
+stacked-mar-natural-course-cvtmle tmle_mar_natural_course_cvtmle 5 fold_evaluation=False,n_folds=10,repeats=1,split_plan=None,stratify_folds=none 
+stochastic-categorical-ltmle stochastic_categorical_ltmle 3 learner_folds=2,n_folds=1 none for single learners
+stratified-drtmle-foldwise stratified_drtmle_foldwise 2 cleverly-drtmle-foldwise=0.01,n_folds=10 
+structural-nested-mean structural_nested_mean_study 2 fold_seed=0,n_splits=5 
+structural-nested-mean-repeated structural_nested_mean_repeated 30 cleverly-structural-nested-mean-repeated=0.01,n_folds=2,n_folds=5,outer_folds=2,repeats=1,repeats=11,spli cross_fitted
+survival-ctmle survival_ctmle 1  SurvivalCTMLE, selection_folds=5, penalty=True
+survival-dr-tmle survival_dr_tmle 1 n_folds=10 
+weighted-ltmle-crossfit weighted_lmtp_ltmle 2 learner_folds=2,outer_folds=5 
