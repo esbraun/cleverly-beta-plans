@@ -1,8 +1,0 @@
-2 0.049496 0.062586 -0.074774 0.173766 0.431027 experimental No registered study covers this configuration. Nea
-2 0.063241 0.064671 -0.063646 0.187238 0.329664 experimental No registered study covers this configuration. Nea
-3 0.063573 0.062044 -0.059416 0.186563 0.307829 experimental No registered study covers this configuration. Nea
-3 0.063573 0.06276 -0.059532 0.184006 0.312519 experimental No registered study covers this configuration. Nea
-4 0.06522 0.06254 -0.058824 0.189264 0.299476 experimental No registered study covers this configuration. Nea
-4 0.064399 0.06306 -0.059349 0.185332 0.308711 experimental No registered study covers this configuration. Nea
-5 0.060034 0.062159 -0.063202 0.183269 0.336338 supported Row T05.binary covers this configuration. Binary i
-5 0.060034 0.062634 -0.062768 0.180257 0.33915 supported Row T05.binary covers this configuration. Binary i

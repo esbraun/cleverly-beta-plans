@@ -1,0 +1,68 @@
+src\cleverly\__init__.py
+TMLE strata cluster=0 weighted=0 missing=0 6 early errors
+TMLE strata cluster=0 weighted=0 missing=1 6 early errors
+TMLE strata cluster=0 weighted=1 missing=0 6 early errors
+TMLE strata cluster=0 weighted=1 missing=1 6 early errors
+TMLE strata cluster=1 weighted=0 missing=0 6 early errors
+TMLE strata cluster=1 weighted=0 missing=1 6 early errors
+TMLE strata cluster=1 weighted=1 missing=0 6 early errors
+TMLE strata cluster=1 weighted=1 missing=1 6 early errors
+AdaptiveIPTW strata cluster=0 weighted=0 missing=0 6 early errors
+AdaptiveIPTW strata cluster=0 weighted=0 missing=1 6 early errors
+AdaptiveIPTW strata cluster=0 weighted=1 missing=0 6 early errors
+AdaptiveIPTW strata cluster=0 weighted=1 missing=1 6 early errors
+AdaptiveIPTW strata cluster=1 weighted=0 missing=0 6 early errors
+AdaptiveIPTW strata cluster=1 weighted=0 missing=1 6 early errors
+AdaptiveIPTW strata cluster=1 weighted=1 missing=0 6 early errors
+AdaptiveIPTW strata cluster=1 weighted=1 missing=1 6 early errors
+StructuralNestedMean cluster=0 weighted=0 4 early errors
+StructuralNestedMean cluster=0 weighted=1 4 early errors
+StructuralNestedMean cluster=1 weighted=0 4 early errors
+StructuralNestedMean cluster=1 weighted=1 4 early errors
+BlipProjection cluster=0 weighted=0 4 early errors
+BlipProjection cluster=0 weighted=1 4 early errors
+BlipProjection cluster=1 weighted=0 4 early errors
+BlipProjection cluster=1 weighted=1 4 early errors
+policy fitted=False strata=False plain tuned, fold average 4 early errors
+policy fitted=False strata=False plain tuned [fold 1] 4 early errors
+policy fitted=False strata=False weight tuned, fold average 4 early errors
+policy fitted=False strata=False weight tuned [fold 1] 4 early errors
+policy fitted=False strata=False cluster tuned, fold average 4 early errors
+policy fitted=False strata=False cluster tuned [fold 1] 4 early errors
+policy fitted=False strata=False missing earlier refusal CapabilityError Cross-fitted TMLE with missing outcomes (delta=) has two audited stacked CV-TMLE contracts, the natural-course mean and the arm-indexed means and contrasts, and both apply to a dis
+policy fitted=False strata=True plain tuned, stratum caps, fold average 4 early errors
+policy fitted=False strata=True plain tuned [fold 1] 4 early errors
+policy fitted=False strata=True plain tuned, stratum caps, fold average][S=1 4 early errors
+policy fitted=False strata=True weight tuned, stratum caps, fold average 4 early errors
+policy fitted=False strata=True weight tuned [fold 1] 4 early errors
+policy fitted=False strata=True weight tuned, stratum caps, fold average][S=1 4 early errors
+policy fitted=False strata=True cluster tuned, stratum caps, fold average 4 early errors
+policy fitted=False strata=True cluster tuned [fold 1] 4 early errors
+policy fitted=False strata=True cluster tuned, stratum caps, fold average][S=1 4 early errors
+policy fitted=False strata=True missing earlier refusal CapabilityError Cross-fitted TMLE with missing outcomes (delta=) has two audited stacked CV-TMLE contracts, the natural-course mean and the arm-indexed means and contrasts, and both apply to a dis
+policy fitted=True strata=False plain tuned, fold average 4 early errors
+policy fitted=True strata=False plain tuned [fold 1] 4 early errors
+policy fitted=True strata=False weight tuned, fold average 4 early errors
+policy fitted=True strata=False weight tuned [fold 1] 4 early errors
+policy fitted=True strata=False cluster tuned, fold average 4 early errors
+policy fitted=True strata=False cluster tuned [fold 1] 4 early errors
+policy fitted=True strata=False missing earlier refusal CapabilityError Cross-fitted TMLE with missing outcomes (delta=) has two audited stacked CV-TMLE contracts, the natural-course mean and the arm-indexed means and contrasts, and both apply to a dis
+policy fitted=True strata=True plain tuned, fold average 4 early errors
+policy fitted=True strata=True plain tuned [fold 1] 4 early errors
+policy fitted=True strata=True plain tuned, fold average][S=1 4 early errors
+policy fitted=True strata=True weight tuned, fold average 4 early errors
+policy fitted=True strata=True weight tuned [fold 1] 4 early errors
+policy fitted=True strata=True weight tuned, fold average][S=1 4 early errors
+policy fitted=True strata=True cluster tuned, fold average 4 early errors
+policy fitted=True strata=True cluster tuned [fold 1] 4 early errors
+policy fitted=True strata=True cluster tuned, fold average][S=1 4 early errors
+policy fitted=True strata=True missing earlier refusal CapabilityError Cross-fitted TMLE with missing outcomes (delta=) has two audited stacked CV-TMLE contracts, the natural-course mean and the arm-indexed means and contrasts, and both apply to a dis
+population plain 5 early errors
+population weight 5 early errors
+population cluster 5 early errors
+population missing 5 early errors
+med natural 4 early errors
+med x|natural mediator 4 early errors
+exact b, c 4 early errors
+exact b vs a, c 4 early errors
+early errors 284 unexpected []

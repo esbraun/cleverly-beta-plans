@@ -1,0 +1,50 @@
+== hazard two causes
+   cif_regimen[rule, P @ t=1] 0.262606 se 2.59e-02 influence_curve [experimental] ci (0.215069, 0.316413)
+   cif_regimen[rule, P @ t=2] 0.485719 se 2.94e-02 influence_curve [experimental] ci (0.428576, 0.543238)
+   cif_regimen[rule, Q @ t=1] 0.273555 se 2.63e-02 influence_curve [experimental] ci (0.225195, 0.327904)
+   cif_regimen[rule, Q @ t=2] 0.514156 se 2.94e-02 influence_curve [experimental] ci (0.456639, 0.571301)
+   cif_regimen[ctl, P @ t=1] 0.151386 se 2.10e-02 influence_curve [experimental] ci (0.114632, 0.197298)
+   cif_regimen[ctl, P @ t=2] 0.280021 se 2.59e-02 influence_curve [experimental] ci (0.232244, 0.333359)
+   cif_regimen[ctl, Q @ t=1] 0.182605 se 2.27e-02 influence_curve [experimental] ci (0.142195, 0.231401)
+   cif_regimen[ctl, Q @ t=2] 0.361807 se 2.74e-02 influence_curve [experimental] ci (0.31001, 0.417028)
+   ate_regimen[rule vs ctl, P @ t=1] 0.111220 se 2.05e-02 influence_curve [experimental] ci (0.071281, 0.152859)
+   ate_regimen[rule vs ctl, P @ t=2] 0.205698 se 2.56e-02 influence_curve [experimental] ci (0.154856, 0.254815)
+   ate_regimen[rule vs ctl, Q @ t=1] 0.090950 se 2.18e-02 influence_curve [experimental] ci (0.048245, 0.13444)
+   ate_regimen[rule vs ctl, Q @ t=2] 0.152349 se 2.62e-02 influence_curve [experimental] ci (0.100391, 0.202743)
+  regimen  time     total       support   std_err  excess
+0    rule     1  0.536160  experimental  0.029369     0.0
+1    rule     2  0.999875  experimental  0.000005     0.0
+2     ctl     1  0.333991  experimental  0.026797     0.0
+3     ctl     2  0.641828  experimental  0.023635     0.0
+== hazard any event
+   risk_regimen[rule @ t=1] 0.536160 se 2.94e-02 influence_curve [experimental] ci (0.478372, 0.592993)
+   risk_regimen[rule @ t=2] 1.000000 se 6.51e-03 out_of_range_plugin [experimental] ci withheld
+   risk_regimen[ctl @ t=1] 0.333991 se 2.68e-02 influence_curve [experimental] ci (0.283676, 0.388391)
+   risk_regimen[ctl @ t=2] 0.641892 se 2.36e-02 influence_curve [experimental] ci (0.59437, 0.68678)
+   ate_regimen[rule vs ctl @ t=1] 0.202169 se 2.60e-02 influence_curve [experimental] ci (0.15039, 0.251876)
+   ate_regimen[rule vs ctl @ t=2] 0.358108 se 2.45e-02 out_of_range_plugin [experimental] ci withheld
+== iterated_mean two causes
+   cif_regimen[rule, P @ t=1] 0.262606 se 2.59e-02 influence_curve [experimental] ci (0.215069, 0.316413)
+   cif_regimen[rule, P @ t=2] 0.485786 se 2.94e-02 influence_curve [experimental] ci (0.428642, 0.543304)
+   cif_regimen[rule, Q @ t=1] 0.273555 se 2.63e-02 influence_curve [experimental] ci (0.225195, 0.327904)
+   cif_regimen[rule, Q @ t=2] 0.514214 se 2.94e-02 influence_curve [experimental] ci (0.456696, 0.571358)
+   cif_regimen[ctl, P @ t=1] 0.151386 se 2.10e-02 influence_curve [experimental] ci (0.114632, 0.197298)
+   cif_regimen[ctl, P @ t=2] 0.280060 se 2.59e-02 influence_curve [experimental] ci (0.232283, 0.333397)
+   cif_regimen[ctl, Q @ t=1] 0.182605 se 2.27e-02 influence_curve [experimental] ci (0.142195, 0.231401)
+   cif_regimen[ctl, Q @ t=2] 0.361832 se 2.74e-02 influence_curve [experimental] ci (0.310034, 0.417052)
+   ate_regimen[rule vs ctl, P @ t=1] 0.111220 se 2.05e-02 influence_curve [experimental] ci (0.071281, 0.152859)
+   ate_regimen[rule vs ctl, P @ t=2] 0.205725 se 2.56e-02 influence_curve [experimental] ci (0.154883, 0.254842)
+   ate_regimen[rule vs ctl, Q @ t=1] 0.090950 se 2.18e-02 influence_curve [experimental] ci (0.048245, 0.13444)
+   ate_regimen[rule vs ctl, Q @ t=2] 0.152383 se 2.62e-02 influence_curve [experimental] ci (0.100424, 0.202776)
+  regimen  time     total       support       std_err  excess
+0    rule     1  0.536160  experimental  2.936914e-02     0.0
+1    rule     2  1.000000  experimental  6.014859e-18     0.0
+2     ctl     1  0.333991  experimental  2.679674e-02     0.0
+3     ctl     2  0.641892  experimental  2.363503e-02     0.0
+== iterated_mean any event
+   risk_regimen[rule @ t=1] 0.536160 se 2.94e-02 influence_curve [experimental] ci (0.478372, 0.592993)
+   risk_regimen[rule @ t=2] 1.000000 se 9.26e-03 out_of_range_plugin [experimental] ci withheld
+   risk_regimen[ctl @ t=1] 0.333991 se 2.68e-02 influence_curve [experimental] ci (0.283676, 0.388391)
+   risk_regimen[ctl @ t=2] 0.641891 se 2.36e-02 influence_curve [experimental] ci (0.594369, 0.68678)
+   ate_regimen[rule vs ctl @ t=1] 0.202169 se 2.60e-02 influence_curve [experimental] ci (0.15039, 0.251876)
+   ate_regimen[rule vs ctl @ t=2] 0.358109 se 2.54e-02 out_of_range_plugin [experimental] ci withheld

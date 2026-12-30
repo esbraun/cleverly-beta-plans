@@ -1,24 +1,30 @@
-# X393 A jackknife or replicate refit whose targeting did not converge counts without a warning
+# X393 A declared node bound can make a jackknife or refitted replicate standard error too small
 
-Found by the independent challenge of [X369](../X369/independent-plan-review.md)'s plan, finding 4, and confirmed on cleverly-tmle `3e2fe8ff`.
+Found by the independent challenge of [X369](../X369/independent-plan-review.md)'s plan, finding 4, as "a refit whose targeting did not converge counts without a warning". Two plans were stopped by their reviews. What they showed narrowed the row to node bounds.
 
 ## The finding
 
-`LTMLE(cluster_variance="jackknife")` refits without each cluster. A refit that raises, or that gives no finite estimate, is a failed refit and the interval is withheld. A refit whose targeting stops at its iteration limit has `converged == False` and a finite estimate. It enters the variance like the others, and no warning or record says so.
+With `node_bounds=` and `cluster_variance="jackknife"` or `replicate_variance="refit"`, refits whose event proportion lies outside the bound stay near it. They differ too little, so the standard error is too small. The full fit can converge, and then nothing warns. With a bound of .03 the interval of the regimen's mean covers .733, .424 and .613 in three cells, against 1.000, .871 and 1.000 without the bound ([output](probes/output-bound.txt)). `inference.md`, "Cluster jackknife", documents the limit (cleverly-tmle PR 1375).
 
-Reproduction: [bound.py](../X369/evidence-review/bound.py), with a small `step_bound` and 10 iterations. At seed 370 the full fit converges, 2 refits do not, 0 failures are recorded and no warning is given. The standard error is .07509, and .07355 with 20 iterations.
+**Settled, not to be opened again without new evidence:**
 
-## What X369 already does
+- Refits stopped by a cap on steps do no harm in the settings tried, so a rule on the convergence flag takes sound intervals ([check of the first review](independent-plan-review-check.md)).
+- Refits must keep the fit's own controls and centre. Solving them in full describes another estimate.
+- The full fit keeps its status: with the influence curve such fits cover ([output](probes/output-excluded-indep.txt)).
 
-[X369](../X369/plan.md) rev 3 makes such a refit a failed refit in the jackknife of `LTMLE`, for fitted and static regimens. The interval is then withheld with a warning.
+## What a fresh plan must solve
 
-## What is not known
+[Plan rev 2](plan.md) counts an excluded refit as failed. Its [second review](independent-plan-review-2.md) stopped it. All points are [confirmed](independent-plan-review-2-check.md).
 
-- How often it happens. It was forced by the settings. With default settings none of 1,200 refits in one design and none of 2,808 in the cells of a registered study did it.
-- Which other routes do it. Read from the code and not run: the jackknife of the point TMLE (`src/cleverly/estimators/tmle.py:6284`) and the replicate refits of both estimators.
+1. **Averaged horizons.** `isotonic=True` averages a later excluded level into an earlier one, and the earlier interval stays. The mark must follow the blocks that are averaged.
+2. **The hazard floor.** A hazard regimen with events left, but with a risk below the bound, loses the spread too (38% at seed 412), and `bound_excludes_data` is empty. The global `bounds_pinned` flag names no arm. A criterion per regimen is needed, or a scope that says so.
+3. **The fold record.** `_fold_fluctuations` (`longitudinal/sequential.py`) keeps the failure reason of the first fold only. Repairing the joined reason changes the stored record of fits without a bound. A private mark on bounded refits does not.
+4. **Zero-scale columns.** A custom replicate column with scale 0 does not enter the variance, and must not remove an interval.
+5. **The study gate.** All declared cells, paired counts with both directions of missing intervals, .92 judged on its own, a stop at the first failed cell, and the share of intervals kept beside their coverage. The rule only withholds: it cannot repair an interval.
+6. **The cost.** It takes the contrasts (334, of which 320 cover) and the intervals of fitted policies (437, of which 424 cover). A plan has to say why that is worth it, or find a narrower rule.
 
-## Scope of the plan
+A warning in place of a withheld interval has not been tried. It avoids point 6.
 
-1. For each of these routes, what does a refit that did not converge do?
-2. Take X369's rule unless a route gives a reason against it.
-3. A test per route with a forced case, and one that fails when the flag is ignored.
+## A separate fault: supplied splits
+
+`refit(frozen_folds=(a, b))` with a refit variance gives a point estimate from both splits and a variance from the first alone. Reversing the two moves the shown standard error ([split.py](independent-review-2/split.py), seeds 393 and 396). It is on main today and needs no node bound. [X369](../X369/plan.md)'s build refuses several supplied splits, for `replicate_variance="refit"` too, with a test (its commit 9f9899c2, not yet on main on 2026-12-30). So it needs no row of its own.

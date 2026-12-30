@@ -1,0 +1,28 @@
+any, converged, full, no weights                   fits   56  over 1e-9:    0  over 1e-6:    0  largest 0
+any, converged, full, weights                      fits   81  over 1e-9:    0  over 1e-6:    0  largest 7.9e-15
+any, converged, not full, no weights               fits   39  over 1e-9:    0  over 1e-6:    0  largest 0
+any, converged, not full, weights                  fits   24  over 1e-9:    0  over 1e-6:    0  largest 6.5e-14
+causes, NOT converged, full, no weights            fits   32  over 1e-9:    0  over 1e-6:    0  largest 0
+causes, NOT converged, full, weights               fits   47  over 1e-9:   22  over 1e-6:   19  largest 0.002
+causes, NOT converged, not full, weights           fits    1  over 1e-9:    0  over 1e-6:    0  largest 2e-15
+causes, converged, full, no weights                fits   24  over 1e-9:    0  over 1e-6:    0  largest 0
+causes, converged, full, weights                   fits   34  over 1e-9:    1  over 1e-6:    0  largest 1.5e-09
+causes, converged, not full, no weights            fits   39  over 1e-9:    1  over 1e-6:    1  largest 0.0036
+causes, converged, not full, weights               fits   23  over 1e-9:    0  over 1e-6:    0  largest 1.8e-12
+fits with a moved status or label: 0
+three runs of main, 200 samples, hazard model
+runs 1 and 2 differ by more than 1e-9 in 24, largest 0.0036; where they agree, run 3 departs in 3 of 176
+runs 1 and 3 differ by more than 1e-9 in 24, largest 0.002; where they agree, run 2 departs in 3 of 176
+runs 2 and 3 differ by more than 1e-9 in 17, largest 0.0036; where they agree, run 1 departs in 10 of 183
+iterated mean, two runs of main, 200 samples, seed 77009
+any, NOT converged, full, weights                  fits   19  over 1e-9:    0  over 1e-6:    0  largest 0
+any, converged, full, no weights                   fits   53  over 1e-9:    0  over 1e-6:    0  largest 0
+any, converged, full, weights                      fits   69  over 1e-9:    0  over 1e-6:    0  largest 0
+any, converged, not full, no weights               fits   40  over 1e-9:    0  over 1e-6:    0  largest 0
+any, converged, not full, weights                  fits   19  over 1e-9:    0  over 1e-6:    0  largest 0
+causes, NOT converged, not full, weights           fits    1  over 1e-9:    0  over 1e-6:    0  largest 0
+causes, converged, full, no weights                fits   53  over 1e-9:    0  over 1e-6:    0  largest 0
+causes, converged, full, weights                   fits   88  over 1e-9:    0  over 1e-6:    0  largest 0
+causes, converged, not full, no weights            fits   40  over 1e-9:    0  over 1e-6:    0  largest 0
+causes, converged, not full, weights               fits   18  over 1e-9:    0  over 1e-6:    0  largest 0
+fits with a moved status or label: 0

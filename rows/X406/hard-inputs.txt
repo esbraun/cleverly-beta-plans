@@ -1,0 +1,15 @@
+law n V ev estimand scheme set | fits shown errors | kept share, fewest rows, share of mass in folds without the arm |
+   mean variance over simulated: main D F G | covers: main as reported, then Wald t for main D F G, and with the simulated variance | width over main: D F G
+gwt 100 10 1 ate fold all | 500 500 0 withheld by df<5: 0.046 | 0.67 2.1 0.001 | 0.75 1.42 1.38 1.33 | 0.926 | 0.924 0.978 0.974 0.978 0.960 | 1.350 1.336 1.308 | G at df>=5 covers 0.977
+gwt 100 10 1 ate fold kept<0.6 | 500 84 0 withheld by df<5: 0.119 | 0.56 2.1 0.002 | 0.90 2.11 2.07 1.93 | 0.952 | 0.940 1.000 1.000 1.000 0.940 | 1.513 1.507 1.448 | G at df>=5 covers 1.000
+gwt 100 10 1 ate fold kept<0.75 | 500 329 0 withheld by df<5: 0.000 | 0.68 2.1 0.001 | 0.69 1.22 1.17 1.15 | 0.924 | 0.924 0.979 0.976 0.979 0.970 | 1.317 1.295 1.279 | G at df>=5 covers 0.979
+heavy 60 10 0 ate pooled all | 500 483 17 | | 1.13 | 0.979 | 0.977 0.942 | 
+heavy 60 10 0 ate pooled supported | 500 477 17 | | 1.12 | 0.979 | 0.977 0.941 | 
+heavy 60 10 1 ate fold all | 500 483 17 withheld by df<5: 0.000 | 0.65 0.8 0.032 | 0.58 0.97 1.03 0.95 | 0.888 | 0.867 0.942 0.969 0.946 0.940 | 1.294 1.359 1.281 | G at df>=5 covers 0.946
+heavy 60 10 1 ate fold kept<0.6 | 500 46 17 withheld by df<5: 0.000 | 0.58 0.8 0.022 | 0.74 1.28 1.23 1.24 | 0.935 | 0.891 0.978 1.000 0.978 0.935 | 1.303 1.345 1.285 | G at df>=5 covers 0.978
+heavy 60 10 1 ate fold kept<0.75 | 500 437 17 withheld by df<5: 0.000 | 0.65 0.8 0.033 | 0.56 0.94 1.01 0.93 | 0.883 | 0.865 0.938 0.966 0.943 0.943 | 1.293 1.360 1.281 | G at df>=5 covers 0.943
+skew 60 10 0 ate pooled all | 500 500 0 | | 1.10 | 0.970 | 0.968 0.960 | 
+skew 60 10 0 ate pooled supported | 500 494 0 | | 1.11 | 0.972 | 0.970 0.962 | 
+skew 60 10 1 ate fold all | 500 500 0 withheld by df<5: 0.000 | 0.65 0.8 0.032 | 0.59 1.00 1.02 0.97 | 0.870 | 0.868 0.952 0.974 0.954 0.956 | 1.297 1.320 1.284 | G at df>=5 covers 0.954
+skew 60 10 1 ate fold kept<0.6 | 500 48 0 withheld by df<5: 0.000 | 0.58 0.9 0.021 | 0.50 0.88 0.96 0.85 | 0.812 | 0.812 0.917 0.979 0.938 0.979 | 1.320 1.418 1.297 | G at df>=5 covers 0.938
+skew 60 10 1 ate fold kept<0.75 | 500 452 0 withheld by df<5: 0.000 | 0.65 0.8 0.033 | 0.60 1.01 1.02 0.99 | 0.876 | 0.874 0.956 0.973 0.956 0.954 | 1.295 1.310 1.283 | G at df>=5 covers 0.956

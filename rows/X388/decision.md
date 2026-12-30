@@ -1,0 +1,23 @@
+# X388: may an interval move when a refit is no longer refused?
+
+2026-12-30, by the session that runs the local builds, open to the owner. It answers the question at which the first attempt stopped ([evidence](evidence.md), point 5).
+
+**Yes, in reports that hold such a refit, and only there.** A bootstrap interval, a replicate or fold standard error and a count of dropped fits may move when a refit that the old rank check refused by mistake now counts. Every computation in which the old and the new check decide the same way stays equal bit for bit.
+
+**Why**
+
+- The dropped draws were dropped for the wrong reason. In the example 58 of 60 draws came from samples that passed the old check, so the old interval left out draws by how far their covariate stood from 0. The interval that uses all 60 is the one the page describes.
+- Keeping the old omissions would mean that a refit refuses a sample on which a fit of its own succeeds.
+- Nothing is taken from a user. The example's interval moves by less than .002, and in another example an interval that was withheld comes back.
+- The library keeps no compatibility for numbers that rest on a defect.
+
+**What the first attempt was asked was too strict.** "Results in ordinary units must not change" holds for a fit and for a refit whose rank decision stands. It was not meant for a refit that the defect removed.
+
+**What the plan owes for it**
+
+1. The rule for bit equality, stated for each computation: a fit, a refit, a stratum, a fold. The new solve runs only where the old check refuses and the new one passes.
+2. How often it happens: the share of bootstrap, replicate and fold reports with a rescued refit, by origin and sample size, and the largest move of an interval in standard errors.
+3. The registered studies whose committed rows hold such a refit, counted by a script.
+4. A sentence in the docs of the bootstrap counts, and the changed fits named in the PR.
+
+**Also needed.** The rank check alone is not enough: near the limit the raw solve misses by .0014. The second trial (a weighted QR of the design, then the shipped solve in those coordinates, then back to the user's units) is the candidate. It is tried on point fits in one tile only. The longitudinal, blip, hazard and tiled routes are open.

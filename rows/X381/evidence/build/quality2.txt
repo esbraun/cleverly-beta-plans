@@ -1,0 +1,17 @@
+tmle\src\cleverly\__init__.py
+src\cleverly\__init__.py
+All checks passed!
+ruff check . status 0
+4042 files already formatted
+ruff format --check . status 0
+Success: no issues found in 412 source files
+mypy status 0
+_alternate_log_ratio []
+score_assessment []
+_corrected_scores []
+_SilentScores []
+_Axis []
+_PairLoading []
+IdentifiedEffect.assess_score []
+Corrected []
+Corrected.mapped []

@@ -1,0 +1,113 @@
+== SDR | iterated_mean converged True
+0  rule  1  0.53616  experimental  2.936914e-02  0.0
+1  rule  2  1.00000  experimental  3.931370e-18  0.0
+   P      0.485786 se 2.94e-02 influence_curve [experimental] ci (0.428642, 0.543304)
+   P+Q    1.000000 se 3.99e-18 influence_curve [experimental] ci (1.0, 1.0) boot None
+   dif    0.358108 se 2.36e-02 influence_curve [experimental] ci (0.311784, 0.404432)
+   rmst3  1.463840 se 2.94e-02 influence_curve [experimental] ci (1.406277, 1.521402)
+== bootstrap | hazard converged False
+0  rule  1  0.536160  experimental  0.029369  0.0
+1  rule  2  0.999875  experimental  0.000005  0.0
+   P      0.485719 se 2.94e-02 influence_curve [experimental] ci (0.428576, 0.543238)
+   P+Q    0.999875 se 5.33e-06 influence_curve [experimental] ci (0.999864, 0.999885) boot (0.9998481441183075, 0.9998907785670003)
+   dif    0.358047 se 2.36e-02 influence_curve [experimental] ci (0.311723, 0.40437)
+   rmst3  1.463840 se 2.94e-02 influence_curve [experimental] ci (1.406277, 1.521402)
+== bootstrap | iterated_mean converged True
+0  rule  1  0.53616  experimental  2.936914e-02  0.0
+1  rule  2  1.00000  experimental  6.014859e-18  0.0
+   P      0.485786 se 2.94e-02 influence_curve [experimental] ci (0.428642, 0.543304)
+   P+Q    1.000000 se 5.72e-18 influence_curve [experimental] ci (1.0, 1.0) boot (0.9999999999999998, 1.0000000000000002)
+   dif    0.358108 se 2.36e-02 influence_curve [experimental] ci (0.311784, 0.404432)
+   rmst3  1.463840 se 2.94e-02 influence_curve [experimental] ci (1.406277, 1.521402)
+== full at 1 | hazard: LongitudinalError no unit followed regimen 'rule' through time 2 while remaining in the study, so no unit there can be regressed on or weighted. The regimen is not supported by this sample. All 289 unit(s) that reached time 2 on this regimen had already had the event, so the ri
+== full at 1 | iterated_mean: LongitudinalError no unit followed regimen 'rule' through time 2 while remaining in the study, so no unit there can be regressed on or weighted. The regimen is not supported by this sample. All 289 unit(s) that reached time 2 on this regimen had already had the event, so the ri
+== jackknife | hazard: CapabilityError cluster_variance='jackknife' refits every nuisance with one cluster left out and redoes the targeting. Its variance agrees with the influence-curve variance to first order when each nuisance is a finite-dimensional model fitted by smooth estimating equations: 
+== jackknife | iterated_mean: CapabilityError cluster_variance='jackknife' refits every nuisance with one cluster left out and redoes the targeting. Its variance agrees with the influence-curve variance to first order when each nuisance is a finite-dimensional model fitted by smooth estimating equations: 
+== isotonic | hazard converged False
+0  rule  1  0.536160  experimental  0.029369  0.0
+1  rule  2  0.999875  experimental  0.000005  0.0
+   P      0.485719 se 2.94e-02 influence_curve [experimental] ci (0.428576, 0.543238)
+   P+Q    0.999875 se 5.33e-06 influence_curve [experimental] ci (0.999864, 0.999885) boot None
+   dif    0.358047 se 2.36e-02 influence_curve [experimental] ci (0.311723, 0.40437)
+   rmst3  1.463840 se 2.94e-02 influence_curve [experimental] ci (1.406277, 1.521402)
+== isotonic | iterated_mean converged True
+0  rule  1  0.53616  experimental  2.936914e-02  0.0
+1  rule  2  1.00000  experimental  6.014859e-18  0.0
+   P      0.485786 se 2.94e-02 influence_curve [experimental] ci (0.428642, 0.543304)
+   P+Q    1.000000 se 5.72e-18 influence_curve [experimental] ci (1.0, 1.0) boot None
+   dif    0.358108 se 2.36e-02 influence_curve [experimental] ci (0.311784, 0.404432)
+   rmst3  1.463840 se 2.94e-02 influence_curve [experimental] ci (1.406277, 1.521402)
+== repeats | hazard converged False
+0  rule  1  0.537170  experimental  0.029928  0.0
+1  rule  2  0.999874  experimental  0.000006  0.0
+   P      0.486253 se 2.96e-02 influence_curve [experimental] ci (0.428604, 0.54427)
+   P+Q    0.999874 se 5.69e-06 influence_curve [experimental] ci (0.999863, 0.999885) boot None
+   dif    0.359119 se 2.40e-02 influence_curve [experimental] ci (0.312001, 0.406236)
+   rmst3  1.462830 se 2.99e-02 influence_curve [experimental] ci (1.404173, 1.521487)
+== repeats | iterated_mean converged True
+0  rule  1  0.537148  experimental  2.992244e-02  0.0
+1  rule  2  1.000000  experimental  5.421453e-18  0.0
+   P      0.486332 se 2.96e-02 influence_curve [experimental] ci (0.428684, 0.544346)
+   P+Q    1.000000 se 1.64e-12 influence_curve [experimental] ci (1.0, 1.0) boot None
+   dif    0.359243 se 2.40e-02 influence_curve [experimental] ci (0.312122, 0.406365)
+   rmst3  1.462852 se 2.99e-02 influence_curve [experimental] ci (1.404205, 1.521499)
+== weights+clusters | hazard converged False
+0  rule  1  0.531480  experimental  0.029428  0.0
+1  rule  2  0.999874  experimental  0.000005  0.0
+   P      0.478345 se 3.07e-02 influence_curve [experimental] ci (0.418167, 0.538522)
+   P+Q    0.999874 se 5.16e-06 influence_curve [experimental] ci (0.999863, 0.999884) boot None
+   dif    0.360176 se 4.20e-02 influence_curve [experimental] ci (0.277941, 0.442411)
+   rmst3  1.468520 se 2.94e-02 influence_curve [experimental] ci (1.410842, 1.526199)
+== weights+clusters | iterated_mean converged True
+0  rule  1  0.53148  experimental  2.942842e-02  0.000000e+00
+1  rule  2  1.00000  experimental  8.470813e-18  2.220446e-16
+   P      0.478417 se 3.07e-02 influence_curve [experimental] ci (0.418234, 0.538601)
+   P+Q    1.000000 se 3.41e-12 influence_curve [experimental] ci (1.0, 1.0) boot None
+   dif    0.360239 se 4.20e-02 influence_curve [experimental] ci (0.278004, 0.442474)
+   rmst3  1.468520 se 2.94e-02 influence_curve [experimental] ci (1.410842, 1.526199)
+== rule | hazard converged False
+0  rule  1  0.536160  experimental  0.029369  0.0
+1  rule  2  0.999875  experimental  0.000005  0.0
+   P      0.485719 se 2.94e-02 influence_curve [experimental] ci (0.428576, 0.543238)
+   P+Q    0.999875 se 5.33e-06 influence_curve [experimental] ci (0.999864, 0.999885) boot None
+   dif    0.358047 se 2.36e-02 influence_curve [experimental] ci (0.311723, 0.40437)
+   rmst3  1.463840 se 2.94e-02 influence_curve [experimental] ci (1.406277, 1.521402)
+== rule | iterated_mean converged True
+0  rule  1  0.53616  experimental  2.936914e-02  0.0
+1  rule  2  1.00000  experimental  6.014859e-18  0.0
+   P      0.485786 se 2.94e-02 influence_curve [experimental] ci (0.428642, 0.543304)
+   P+Q    1.000000 se 5.72e-18 influence_curve [experimental] ci (1.0, 1.0) boot None
+   dif    0.358108 se 2.36e-02 influence_curve [experimental] ci (0.311784, 0.404432)
+   rmst3  1.463840 se 2.94e-02 influence_curve [experimental] ci (1.406277, 1.521402)
+== crossfit | hazard converged False
+0  rule  1  0.532946  experimental  0.029568  0.0
+1  rule  2  0.999866  experimental  0.000006  0.0
+   P      0.482708 se 2.95e-02 influence_curve [experimental] ci (0.425371, 0.540504)
+   P+Q    0.999866 se 5.73e-06 influence_curve [experimental] ci (0.999855, 0.999877) boot None
+   dif    0.356967 se 2.38e-02 influence_curve [experimental] ci (0.310383, 0.403551)
+   rmst3  1.467054 se 2.96e-02 influence_curve [experimental] ci (1.409101, 1.525007)
+== crossfit | iterated_mean converged True
+0  rule  1  0.532943  experimental  2.956806e-02  0.0
+1  rule  2  1.000000  experimental  4.304552e-18  0.0
+   P      0.482742 se 2.95e-02 influence_curve [experimental] ci (0.425403, 0.540538)
+   P+Q    1.000000 se 4.91e-12 influence_curve [experimental] ci (1.0, 1.0) boot None
+   dif    0.357023 se 2.38e-02 influence_curve [experimental] ci (0.310439, 0.403607)
+   rmst3  1.467057 se 2.96e-02 influence_curve [experimental] ci (1.409105, 1.52501)
+== static | hazard converged True
+0  one  1  0.509001  experimental  0.028182  0.000000e+00
+1  one  2  1.000000  experimental  0.011961  1.554312e-15
+   P      0.520827 se 2.88e-02 influence_curve [experimental] ci (0.464325, 0.5768)
+   P+Q    1.000000 se 1.20e-02 influence_curve [experimental] ci (0.976556, 1.023444) boot None
+   dif    0.719422 se 2.92e-02 influence_curve [experimental] ci (0.662174, 0.77667)
+   rmst3  1.490999 se 2.82e-02 influence_curve [experimental] ci (1.435763, 1.546236)
+== static | iterated_mean converged True
+0  one  1  0.509001  experimental  2.818248e-02  0.000000e+00
+1  one  2  1.000000  experimental  5.085164e-18  2.220446e-16
+   P      0.520827 se 2.82e-02 influence_curve [experimental] ci (0.465551, 0.575597)
+   P+Q    1.000000 se 1.56e-12 influence_curve [experimental] ci (1.0, 1.0) boot None
+   dif    0.719422 se 2.66e-02 influence_curve [experimental] ci (0.667195, 0.771649)
+   rmst3  1.490999 se 2.82e-02 influence_curve [experimental] ci (1.435763, 1.546236)
+== stochastic | hazard: DataError regimen 'rule' must be a treatment label, a rule d_t(H_t), a known policy Stochastic(q, name, density_kind='known'), a modified treatment policy such as Shift(0.5, cap=4.0), an odds tilt Incremental(2.0), or a sequence of 1 of these; got None
+== stochastic | iterated_mean: DataError regimen 'rule' must be a treatment label, a rule d_t(H_t), a known policy Stochastic(q, name, density_kind='known'), a modified treatment policy such as Shift(0.5, cap=4.0), an odds tilt Incremental(2.0), or a sequence of 1 of these; got None
+== stored rmst | hazard: LongitudinalError no unit followed regimen 'rule' through time 3 while remaining in the study, so no unit there can be regressed on or weighted. The regimen is not supported by this sample. All 134 unit(s) that reached time 3 on this regimen had already had the event, so the ri
+== stored rmst | iterated_mean: LongitudinalError no unit followed regimen 'rule' through time 3 while remaining in the study, so no unit there can be regressed on or weighted. The regimen is not supported by this sample. All 134 unit(s) that reached time 3 on this regimen had already had the event, so the ri

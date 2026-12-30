@@ -1,7 +1,0 @@
-bench BenchmarkResult(W2, cf_y=0.000, cf_d=0.000, rho=-1.000)
-bench BenchmarkResult(W2, cf_y=0.000, cf_d=0.000, rho=-1.000)
-TMLE ((0.06324145718668905, 0.06467128665892101, (-0.0636458128018384, 0.18723807827323086), 0.3296644054444353), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ')
-LTMLE ((0.6210798627105021, 0.0656718832241333, (0.4868039041123462, 0.7390554601147461), 0.0), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ')
-SDR ((0.6198580315319113, 0.06585507067264817, (0.485297840681817, 0.7382160461910952), 0.0), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ')
-IPSI ((0.572972961599112, 0.035064831250479184, (0.5032762118004016, 0.6398878360942396), 0.0), "Support(label='experimental', reason='No registered study covers this configuration. ")
-T05 ((0.060033644740473235, 0.06263368293309184, (-0.06276823113742204, 0.18025705044915333), 0.33915030873900587), "Support(label='supported', reason='Row T05.binary covers this configuration. Binary i")

@@ -1,9 +1,0 @@
-band experimental ((0.04778561855581975, 0.06265382605022078, (-0.07622493902831229, 0.16964927869427196), 0.4481895063289744), 'Support(label=\'experimental\', reason="No registered study covers this configuration. ') False
-loaded ordinary MethodConfigurationError TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
-loaded default MethodConfigurationError TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
-marked drift Delta(1/2) = -0.107 SE (95% half-width 0.153, 40 draws), Delta(1/4) = +0.072 SE (half-width 0.162, 40 draws). At a rate n^-1/2 the remainder at this n would be about -0.26 SE; this extrapolation overstates it for a faster rate and understates it for a slower one. The in
-saved None
-preview MethodConfigurationError TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
-place MethodConfigurationError TMLE cross-fits one split of 2 folds. The standard error of one split cannot see how far the estimate moves with another split (Chernozhukov et al. 2018, Re
-bench BenchmarkResult(W2, cf_y=0.000, cf_d=0.002, rho=1.000)
-sim CapabilityError simulated_confounding needs identification metadata for a backdoor parameter; this result records none

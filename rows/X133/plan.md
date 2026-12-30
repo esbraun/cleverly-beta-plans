@@ -193,7 +193,7 @@ The final check (2.5, step 5) reads evaluation rows. It cannot raise the rejecti
 **Cost of the rule.** `Σ w_v ŝ_v` grows like `√K` relative to quadrature, so power falls fast with `K` (2a.1). The report prints the threshold, and the docs give it by `K` and `n`.
 The test reads the fit's own folds and has no fold setting of its own: a second fit with other folds has other nuisance errors, so a rejection there says nothing about the first fit's interval. The statement names the tested fit's fold count.
 
-**Which fold counts exist, and what the docs advise.** X310 makes the library refuse one split of two to four folds for `TMLE`, because the two-fold interval lost coverage against ten folds with adaptive learners (`rows/X310/readings/round-2-stage-1.md`). A test must
+**Which fold counts exist, and what the docs advise.** X310 makes the library refuse one split of two to four folds for `TMLE`, because the two-fold interval lost coverage against ten folds with adaptive learners (`archive/closed/2026-12-30-X310.md`, reading `readings/round-2-stage-1.md`). A test must
 not steer users to a weaker interval. So the docs advise **five folds**, the smallest count that X310 lets an ordinary fit use and that passed its study, for an analysis that plans to use this test, and never advise two. Two folds stay reachable in one construction, `targeting_scheme="fold"` with `cv_evaluation=True`, which
 `fold-targeted-cvtmle` measured at two folds; there the test has its best power, and the docs say so without recommending it. A fit with several repeats is read at its first draw (2.5).
 

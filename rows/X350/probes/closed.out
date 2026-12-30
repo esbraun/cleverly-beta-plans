@@ -1,0 +1,6 @@
+hazard 4.70s psi gap 8.376674685034446e-05 se ratio [np.float64(1.00164), np.float64(1.00163), np.float64(1.00164), np.float64(1.00163)]
+iterated_mean 0.07s psi gap 2.220446049250313e-16 se ratio [np.float64(1.00164), np.float64(1.00163), np.float64(1.00164), np.float64(1.00163)]
+hazard 2.80s psi gap 8.606442763225974e-05 se ratio [np.float64(1.00042), np.float64(1.00043), np.float64(1.00043), np.float64(1.00043)]
+iterated_mean 0.05s psi gap 2.220446049250313e-16 se ratio [np.float64(1.00042), np.float64(1.00043), np.float64(1.00043), np.float64(1.00043)]
+hazard 3.92s psi gap 0.00012546644516142624 se ratio [np.float64(0.99974), np.float64(0.99972), np.float64(0.99975), np.float64(0.99972)]
+iterated_mean 0.05s psi gap 1.1102230246251565e-16 se ratio [np.float64(0.99974), np.float64(0.99972), np.float64(0.99975), np.float64(0.99972)]

@@ -1,6 +1,6 @@
 # X369 Keep each fold's fitted policy in the jackknife refits
 
-Rev 6, 2026-12-30. It takes out the rule on refits that did not converge (item 5 of section 3 and test T7 of rev 5) and changes nothing else.
+Rev 6, 2026-12-30, with the lines on X393 corrected the same day: its rule for node bounds is dropped, so refits that a bound excludes are a documented limit. Rev 6 takes out the rule on refits that did not converge (item 5 of section 3 and test T7 of rev 5) and changes nothing else.
 
 Code at cleverly-tmle `3e2fe8ff`. `estimator.py`, `regimen.py` and `data.py` are in `src/cleverly/longitudinal/`, and `inference.md` is in `docs/technical-reference/`.
 
@@ -35,8 +35,8 @@ No source gives a jackknife for a fold-average target. Section 2 derives it from
 - A learned regimen stays refused under the jackknife (`estimator.py:8117`). It gives no wrong number today, and its rule comes from the outcome regression that the refits replace.
 - The influence-curve variance, and the coverage of any interval when the best policy is tied: there the second condition of Theorem 1 fails, which `longitudinal-tmle.md`, "Fitted policies", already says.
 - The size of the jackknife on a fold-average target with few clusters per fold, or with clusters of very unequal weight. It is too wide in the examples of 2.3, on main too, for a step that always returns one policy.
-- Refits that did not converge, on every route. They count as on main. [X393](../X393/scope.md) decides which of them withhold an interval, for fitted policies too: only a refit whose data a declared node bound excludes. A check [declared before its draws](probes/open-refits-declared.md) finds no need for a rule of this row: where the full fit converged and some refits did not, the held intervals of a fitted policy cover .965 (316, a cap on steps), .955 (245) and .990 (192, node bounds) ([results](probes/results.md), item 13). X393's rule takes the 437 with node bounds. In 269 of them the fit without the bound shows no interval either. The other 168 are sound intervals that go. One rule for all plans is kept all the same: the cause is the one that harms a fixed plan in the same two designs (silent intervals cover .581 and .885, mostly in other samples).
-- What the check does not show. Grouped afterwards, not declared: in the first of the two node-bound designs the interval covers 67 of 78 (.859) when two or more refits did not converge, and 167 of 167 when one did not. X393's rule takes these. Only one cap on steps was judged (`step_bound=.1, max_iter=5`), one visit, one bound and no contrast. In 741 of the 753 judged samples both folds chose the same arm, so it says little about folds with different policies.
+- Refits that did not converge, on every route. They count as on main. A refit whose data a declared node bound excludes can make the standard error too small. That is a documented limit (cleverly-tmle PR 1375), and no rule withholds the interval; [X393](../X393/scope.md) waits for a fresh plan. A check [declared before its draws](probes/open-refits-declared.md) finds no need for a rule of this row: where the full fit converged and some refits did not, the held intervals of a fitted policy cover .965 (316, a cap on steps), .955 (245) and .990 (192, node bounds) ([results](probes/results.md), item 13). The 437 with node bounds are therefore no evidence for a rule here either. The harm is known for fixed plans in the same two designs, where silent intervals cover .581 and .885.
+- What the check does not show. Grouped afterwards, not declared: in the first of the two node-bound designs the interval covers 67 of 78 (.859) when two or more refits did not converge, and 167 of 167 when one did not. The documented limit covers these. Only one cap on steps was judged (`step_bound=.1, max_iter=5`), one visit, one bound and no contrast. In 741 of the 753 judged samples both folds chose the same arm, so it says little about folds with different policies.
 - A fitted policy that returns doses. Its interval has the influence-curve variance and registered rows. Whether its support reason needs the sentence on ties is a question for the owner of those rows (9.5).
 
 ## 2. The rule and its theory
@@ -132,7 +132,7 @@ Where the target settles, `held` is 1.07 to 1.10 times the SD at 30 clusters, ne
 | `n_jobs` above 1 | covered: T3, equal in every bit |
 | `CausalStudy.estimate(..., cluster_variance="jackknife")` | covered: it builds the same `LTMLE`. T3 |
 | a refit that fails, or takes a status that says its point value is not the estimator's (`refit_withheld`, `cluster_jackknife.py:629`) | unchanged: `jackknife_refit_plugin`. T5 |
-| a refit whose targeting did not converge | unchanged by this row: it counts, as on main. X393's rule for declared node bounds applies here as on every `LTMLE` jackknife |
+| a refit whose targeting did not converge | unchanged by this row: it counts, as on main. With a declared node bound that is a documented limit, here as on every `LTMLE` jackknife |
 | `replicate_variance=` or `replicates=` beside the jackknife | refused as on main, before the check of the folds (`estimator.py:8015`) |
 | a split with one cluster of positive weight in a fold | refused as on main, but after the policies are resolved (`estimator.py:9917`), so the step has run once per fold. Unchanged |
 | the preflight of the band-rank placebo (`estimator.py:8822`, from `src/cleverly/validation/refute.py:6021`) | resolves the policies on other data, outside any jackknife: untouched |
@@ -274,10 +274,10 @@ Shared files with rows being built:
 | --- | --- | --- |
 | X353 | `estimator.py`, `inference.md`; it adds a part to the node variance that `jackknife_estimates` adds to each variance | none in meaning. It does not touch `_jackknife` or `regimen.py` |
 | X345 | `estimator.py`, `tests/unit/test_cluster_jackknife.py`; a constant arm in a refit counts as a failed refit | none in meaning: the held policy does not change which refits run |
-| X393 | `estimator.py` (`_jackknife`), `inference.md`; a refit that a declared node bound excludes counts as failed, and the docs of refits that stop early | none in meaning. Whichever merges second adds one check: with a held fitted policy, a refit excluded in the second fold only is counted |
+| X393 | `inference.md`: the documented limit on refits that a declared node bound excludes (cleverly-tmle PR 1375) | none in meaning |
 | X334 | `estimator.py`, `inference.md`; a record for fold-average contrasts under the influence curve | none: a contrast of a jackknife fit reads the matrix |
 
-The change is about 20 lines in functions that only X393 edits too, so it can merge before or after them.
+The change is about 20 lines in functions that no other open row edits, so it can merge before or after them.
 
 ## 9. Open questions
 

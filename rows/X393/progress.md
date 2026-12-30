@@ -2,11 +2,11 @@
 
 ## Current state
 
-- State: [plan](plan.md) rev 2 waits for its independent challenge.
-- Open PRs: cleverly-tmle #1375, a draft with docs text that the build corrects.
+- State: two plans stopped by review. [Scope](scope.md) lists what a fresh plan must solve.
+- Open PRs: none. cleverly-tmle #1375, the documented limit, merged as 9a4ef451.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the challenge, its check, then the build.
+- Next step: a fresh plan, by a new owner.
 
 ## Log
 
@@ -19,3 +19,4 @@ One dated entry per step, newest last.
 - 2026-12-30: D1 to D5 run (CPU 1.9 hours), all limits met ([output](probes/output-settle.txt)). Added after: working models, the parts of the rule removed one at a time, and the default fits beside the pinned ones. Plan rev 1.
 - 2026-12-30: review findings run again and confirmed. Small rule [declared](probes/declared-small.md), 4,800 fits, then 2,000 more that were not declared (`small2.py`). Raw draws in `probes/settle/draws-small.tar.xz`. Verdict: documented limit.
 - 2026-12-30: PR 1375's review found the failing case. `bound.py` (declared, 4,800 samples), `alpha.py`, `excluded.py` (both not declared), `refit_rule.py` (declared, 1,800 samples). Plan rev 2. Draws of `bound.py` in `probes/settle/draws-bound.tar.xz`.
+- 2026-12-30: second review checked, all scripts run again. Docs text corrected and read in a fresh context.

@@ -1,0 +1,35 @@
+base
+static
+ey_regimen[a] 1.0467337468130804 0.2221468784262143 (0.5668145935300368, 1.526652900096124) unmeasured_estimand_plugin experimental
+ey_regimen[b] 0.1167411584518998 0.16027869977208112 (-0.22951992083431416, 0.4630022377381138) unmeasured_estimand_plugin experimental
+ate_regimen[b vs a] -0.9299925883611808 0.26894671487453053 (-1.5110166414347517, -0.34896853528760985) unmeasured_estimand_plugin experimental
+fixed
+ey_regimen[p, fold average] 1.0584310699443105 0.1710958884782387 (0.6888008752262704, 1.4280612646623505) unmeasured_estimand_plugin experimental
+fit
+ey_regimen[p, fold average] 0.5939423792492953 0.11702987320008677 (0.34111470931801297, 0.8467700491805776) unmeasured_estimand_plugin experimental
+repeats
+ey_regimen[a] 1.0182404379561714 0.21801378015369965 (0.5472503006351489, 1.489230575277194) few_cluster_plugin experimental
+ey_regimen[b] 0.14573218033901014 0.15403612314280574 (-0.18704263206175015, 0.47850699273977043) few_cluster_plugin experimental
+ate_regimen[b vs a] -0.8725082576171616 0.2380008653235224 (-1.3866778672731215, -0.35833864796120174) few_cluster_plugin experimental
+RefutationResult
+keep
+ey_regimen[p, fold average] 0.5939423792492953 0.21474824229493483 (0.13000700756484096, 1.0578777509337496) unmeasured_estimand_plugin experimental
+True None
+ey_regimen[p, fold average] 0.7942204488530837 0.05840908076190972 (0.6680353015222502, 0.9204055961839173) unmeasured_estimand_plugin experimental
+cap note False
+CapabilityError cluster_variance='jackknife' refits every nuisance with one cluster left out and redoes the targeting. Its variance agrees with the influence-curve variance to first order when eac
+AssertionError the fitting step ran in a refit
+   lower_bound  upper_bound  ...  truncated_score_cells  evaluated_score_cells
+0         0.01          1.0  ...                      0                    282
+1         0.25          1.0  ...                    141                    282
+
+[2 rows x 11 columns]
+None unmeasured_estimand_plugin True 0
+None truncated_cumulative_plugin False 0
+   lower_bound  upper_bound  ...  truncated_score_cells  evaluated_score_cells
+0         0.01          1.0  ...                      0                    282
+1         0.25          1.0  ...                    141                    282
+
+[2 rows x 11 columns]
+0.8 trimmed_ratio_plugin False 0
+0.8 trimmed_ratio_plugin False 0

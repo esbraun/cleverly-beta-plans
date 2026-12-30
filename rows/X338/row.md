@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: plan rev 10 ready to build
-owner: local builds (plan)
-next: build from [plan](plan.md) rev 10 on cleverly-tmle main, which holds X380 (PR 1371). The builder first reads the reviewer's sentence in section 5 ([reading](independent-plan-review-repeat.md))
+status: built and reviewed (cleverly-tmle PR 1377), the registered audit and the study are left
+owner: local builds (build)
+next: finish the registered audit ([brief](audit-brief.md)), short reading of the repaired study (cleverly-tmle 05dc4009), then [pilot](pilot-brief.md), declaration and run
+hold: no merge until the registered audit and the study have passed
 ---
 
 ## Log
@@ -27,3 +28,10 @@ next: build from [plan](plan.md) rev 10 on cleverly-tmle main, which holds X380 
 - 2026-12-30: [Rev 10](plan.md) answers all eight [checked findings](independent-plan-review-check.md). The owner decision and amendment reading remain open.
 - 2026-12-30: [reading of the amendment](independent-plan-review-repeat.md): implement once the owner accepts, 0 blockers, 0 majors, 2 minors. The reviewer added one sentence to section 5: a large loss in an ordinary design that the owner has not seen goes to the owner.
 - 2026-12-30: Eric accepts the lost intervals at the default bound (decision card, 17:17Z). The hold is lifted. X380 is merged.
+- 2026-12-30: built from rev 10 ([report](build-report.md)). All 472 compared points, curves and spreads equal main, and 60 mutations fail their checks. The build probes run next, C4 first. One question for the review: the order of the estimated-weight status, which no admitted coefficient reaches.
+- 2026-12-30: [review of the finished change](independent-review.md): the change is right, 0 blockers, 1 major (six planted faults passed the tests), 2 minors, all repaired by the reviewer in tests and in the audit script. The open question is settled: a truncation refusal wins over the estimated-weight status, which shows its interval.
+- 2026-12-30: C4's build probe: reference 1,917 of 2,000, all caught, the interval at the bound 1,679. C4 keeps its size ([review](independent-review.md#c4-from-the-build-probes)).
+- 2026-12-30: [review of the study's design](design-review.md): queue after fixes, 2 blockers, 6 should-fix. The declared run would pass with .994, but its pilot would stop it in three of four cases, and no code judges a run.
+- 2026-12-30: [independent reading of the audit script](audit-script-reading.md): 3 blockers, 4 majors, all in the checkpoints, the forecast and one request key. All [repaired](audit-script-answers.md). The running audit goes on, because no restore was made and the base side had not started.
+- 2026-12-30: the study is repaired after its design review (cleverly-tmle 3b2ab9d2): larger quotas and pilot at the same nulls, a pilot module with rules that decide, a sharded run with a verdict, and tables by reach and by coefficient. [Plan](plan.md) rev 11 records it. A shared test that held the old status of a clipped silent coefficient now reads the new rule (e7f08e4c).
+- 2026-12-30: [independent reading of the study](study-reading.md): 2 blockers, 4 majors, 4 minors, none in a gate, law or quota. All [answered](study-answers.md) in cleverly-tmle 05dc4009. The pilot waits for a short reading of that commit.
