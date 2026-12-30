@@ -1,0 +1,24 @@
+risk_regimen[arm1 @ t=5] G45.mean_model experimental True influence_curve
+risk_regimen[arm0 @ t=5] G45.mean_model supported False influence_curve
+ate_regimen[arm1 vs arm0 @ t=5] G45.mean_model experimental True influence_curve
+risk_regimen[arm1 @ t=5] G45.hazard_model experimental True influence_curve
+risk_regimen[arm0 @ t=5] G45.hazard_model supported False influence_curve
+ate_regimen[arm1 vs arm0 @ t=5] G45.hazard_model experimental True influence_curve
+{'treatment': 'A', 'baseline': ['W1', 'W2'], 'censoring': ['C1', 'C2', 'C3', 'C4', 'C5'], 'time_varying': [[], ['L2'], ['L3'], ['L4'], ['L5']], 'outcome': ['Y1', 'Y2', 'Y3', 'Y4', 'Y5']} ['W1', 'W2', 'A', 'L2', 'L3', 'L4', 'L5', 'C1', 'C2', 'C3', 'C4', 'C5', 'Y1', 'Y2', 'Y3', 'Y4', 'Y5']
+1 risk_regimen[always @ t=5] constant_node_plugin Few events support the predictions near the edge of the outcome range. A group has initial predictions within 0.0005 of  G63.held.cross_fitted experimental False [('experimental', False)] experimental
+1 risk_regimen[never @ t=5] influence_curve Row G63.held.cross_fitted measured only the difference between static arms 1 and 0 at visit 5 and the level of static ar G63.held.cross_fitted experimental False [('experimental', False)] experimental
+1 ate_regimen[always vs never @ t=5] constant_node_plugin Few events support the predictions near the edge of the outcome range. A group has initial predictions within 0.0005 of  G63.held.cross_fitted experimental False [('experimental', False)] experimental
+ vs
+    never @ t=2], ate_regimen[always vs never @ t=3], ate_regimen[always vs
+    never @ t=4], a difference of two proportions, is built from the two
+    proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+2 risk_regimen[always @ t=5] constant_node_plugin No registered study covers this configuration. Nearest row: G63.held.in_sample (hazard-time-varying), differing on split None experimental False [('experimental', False), ('experimental', False)] experimental
+2 risk_regimen[never @ t=5] influence_curve No registered study covers this configuration. Nearest row: G63.held.in_sample (hazard-time-varying), differing on split None experimental False [('experimental', False), ('experimental', False)] experimental
+2 ate_regimen[always vs never @ t=5] constant_node_plugin No registered study covers this configuration. Nearest row: G63.held.in_sample (hazard-time-varying), differing on split None experimental False [('experimental', False), ('experimental', False)] experimental
+ turned back, so it stays inside the possible range of a
+    proportion and need not be centred on the estimate.
+[5] Each row is the median over 2 random splits into folds, and its std. error
+    includes the spread between splits. Rows are combined one at a time, so a
+    difference of two rows need not equal a third.

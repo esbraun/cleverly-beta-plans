@@ -1,10 +1,10 @@
 ---
 order: 294
 title: [Audit two-fold single-split coverage](scope.md)
-status: waiting for independent review of the repairs at `2787f4b8`; every run is read, round 1 is packed and main is merged
+status: waiting for independent review of the last repairs at `563bd64b`; every run is read, round 1 is packed and main is merged
 owner: thread "Prepare two-fold study registration [X310]"
 next: have the repairs read ([answers](independent-review-2-check.md)), then open and merge the library PR.
-hold: the repeat review found a blocker ([report](independent-review-2.md)); it is repaired, and the library PR waits until the repairs are read ([answers](independent-review-2-check.md))
+hold: the reading of the repairs found a blocker ([report](independent-review-3.md)); it is repaired, and the library PR waits until that commit is read ([answers](independent-review-2-check.md))
 ---
 
 ## Log
@@ -36,3 +36,4 @@ hold: the repeat review found a blocker ([report](independent-review-2.md)); it 
 - 2026-12-30: main `fcae02df` merged, round 1 packed, implementation review of the result clean of blockers (1 major, 5 minors, fixed). The major changed when a refit is refused, so the finished change goes to a repeat independent review.
 - 2026-12-30: [repeat independent review](independent-review-2.md) of `962e6322`: 1 blocker, 4 majors, 1 minor, all repaired at `2787f4b8` ([answers](independent-review-2-check.md)). One part of the blocker is answered in text and waits for the reviewer.
 - 2026-12-30: X380 (cleverly-tmle PR 1371) moves some `BlipProjection` standard errors. The library PR of X310 owes a row in `recorded-before.md` that names X380, and a note on its evidence page.
+- 2026-12-30: [reading of the repairs](independent-review-3.md): 1 blocker, 4 majors, 1 minor. Repaired at `563bd64b`, except saved results (no compatibility is kept) and the records of single splits, which X403 takes ([answers](independent-review-2-check.md)).

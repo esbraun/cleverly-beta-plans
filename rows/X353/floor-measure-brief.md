@@ -6,7 +6,7 @@ The result decides whether six floors stay before the merge of X353 ([section 5a
 | --- | --- |
 | code | cleverly-tmle, commit `COMMIT`, with the rows of `few_cluster_longitudinal_designs`. Change no file there |
 | script | `rows/X353/probes/floors/measure_six.py` of cleverly-beta-plans, commit `PLANS_COMMIT` |
-| work | 72 keys of the pilot and about 38 of its step part (400 draws each), then about 88 keys of up to 8,000 draws. COST |
+| work | 72 keys of the pilot and about 38 of its step part (400 draws each), then about 88 keys of up to 8,000 draws. About 30 CPU-hours: 4 for the pilots and 26 for the keys, by the timings of the check and of the committed run |
 | place | one machine with 4 cores and 16 GB, about 8 hours. No shards |
 | results branch | `claude/x353-six-floors` in cleverly-beta-plans |
 | Scratch | `/tmp/x353-six`, `/tmp/x353-six.log` |
