@@ -2,12 +2,11 @@
 
 ## Current state
 
-- State: code reviewed and clean ([implementation-review.md](implementation-review.md)).
-- Branches: cleverly-tmle `claude/project-thread-o6u2nc` is frozen at `5638348d`, the study's pinned commit, until the 8 shards are in. Later work goes on `codex/x335`, the branch of PR 1362.
-- Open PRs: cleverly-tmle 1362 (label full-ci). On its next head, read the 3.11 shard 5/6 of the tests: it timed out in checkout at `a764d66b`.
-- Running jobs: the study in 8 shards, checkpoints on branches `x335-run-1` to `x335-run-8` of this repo, folder `ckpt/x335/`. Merge with `python -m tests.canonical.learned_regimen_fold_covariance.regenerate --merge` at the pinned commit in the locked environment.
-- Open decisions: none. The owner decided on 2026-12-29 to keep the older adaptive three-node study as a record and to measure its law anew: cell U10 of the running study does that.
-- Next step: read the shards, register, then the CI of PR 1362 and the merge.
+- State: code reviewed, study read and registered.
+- Branch: cleverly-tmle `codex/x335`, PR 1362 (label full-ci), head `37d5a41a`. Static tier and docs build pass there.
+- Running jobs: none. The shard branches `x335-run-1` to `x335-run-8` of this repo hold checkpoints of the finished run and may go.
+- Waiting for: the independent reading of the study code (`interval_audit.py`, `red_cells.py`, the failure rules and two test files), then CI.
+- Next step: fix its findings, merge PR 1362 as a merge commit when every job is green, then `python tools/plans.py close-row X335`.
 
 ## Log
 
@@ -26,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-29: repair run merged into the work branch and reviewed; controls piloted. Next: merge main once cleverly-tmle PR 1363 is in (conflict in `longitudinal/_memory_guard.py`: keep both sides).
 - 2026-12-29: pilot read, study declared, design reviewed twice, run command smoked in two shards and merged.
 - 2026-12-29: owner's decision on the older adaptive three-node study: keep it as a record, measure it anew (cell U10). The failure rules, descriptions and row checks of the registration are written, not pushed.
+- 2026-12-30: study read and registered, pushed at `37d5a41a`.

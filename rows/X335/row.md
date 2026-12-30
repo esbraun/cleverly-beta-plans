@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: Check the learned regimen's variance for the covariance between folds
-status: the study is declared at cleverly-tmle `5638348d` and its [design review](design-review.md) is clean; 8 runners take it ([brief](runner-brief-study.md)); cleverly-tmle PR 1362
+status: the study is read and registered on `codex/x335` at cleverly-tmle `37d5a41a` (PR 1362); 17 of 19 cells with a verdict pass
 owner: cloud review thread
-next: merge the 8 shards at the pinned commit, read and register the study, open the owner row for U10's long SE; the owner's answer on the older adaptive study; the pull request does not merge before the study is read
+next: the independent reading of the study code, then green CI, the merge and `close-row`
 ---
 
 ## Log
@@ -25,3 +25,6 @@ next: merge the 8 shards at the pinned commit, read and register the study, open
 - 2026-12-29: the three older studies are [forecast](implementation-review.md#the-older-studies) from refits. Two stand. The adaptive three-node one would read its SE as too long in both gated verdicts (ratio 1.13 and 1.07), so the owner is asked how to treat it. The pages say so at `45ae2b06`.
 - 2026-12-29: the [repair run](build-report-study.md) built the study's registered form. [Reviewed](implementation-review.md#the-repair-run): 0 blockers, 0 majors, 2 minors, fixed. N1 goes to 8,000 study draws.
 - 2026-12-29: the sizing pilot is read (`evidence/pilot/`; the draws are not kept, the sizing driver makes them again from their seeds). Every cell reads as planned except R1, whose interval the omission reach (X340's rule, newer than the plan) withholds in 11% of the fits, with and without the term. Declared with one new cell, U10. [Design review](design-review.md): 1 blocker and 4 should-fix, all fixed, and a clean repeat. main is merged into the work branch.
+- 2026-12-29: the owner decided to keep the older adaptive three-node study as a record. Cell U10 measures its law anew.
+- 2026-12-30: the study ran at `5638348d` in 8 shards, 312,000 draws with no refusal. With no effect the interval covers .9465 (SE ratio 1.006, standardized bias .017); without the added variance .873 (ratio .778). 17 of 19 cells with a verdict pass. The two red ones were forecast before the run, and cleverly-tmle's roadmap holds an owner for each: R1, the rare arm at both nodes, where the package withholds 7,259 of 64,000 intervals (the shown ones cover .940), and U10, adaptive learners at three nodes, SE ratio 1.047 (1.016 to 1.079, limit 1.07) with coverage .958. Open question of U10: why the SE is about 5% too long there; no check has established it. Refits of 12 draws after the merge with main are bit-identical.
+- 2026-12-30: registering it found an old fault in the screen of bounded intervals (`interval_audit.py`): it read the missing `covered` of a withheld interval as a number. Fixed; no other study's row changes.
