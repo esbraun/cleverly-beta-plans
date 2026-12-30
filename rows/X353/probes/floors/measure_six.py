@@ -19,7 +19,7 @@ brief, builds the gates again from both pilots, and replays each key from its mo
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[v] = "1"
-import argparse, dataclasses, hashlib, json, time, warnings
+import argparse, dataclasses, hashlib, json, shutil, time, warnings
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -37,6 +37,8 @@ SIX = {
 }
 FAMILY = {design: family for family, design in SIX}
 RECORD = Path(os.environ.get("X353_RECORD", "tests/canonical/few_cluster_longitudinal_designs"))
+#: The digest of the committed gates, so that a cut or stale copy of the record is refused.
+GATES_SHA256 = "86e6e7b78bc1fc8454ad7fee01f784a0d1d3c06f42bd89ff34207479cc09c155"
 NAMES, FLAGS = list(K.CELL_NAMES), [f.name for f in dataclasses.fields(K.Gate)]
 
 
@@ -70,6 +72,21 @@ def digests(here):
 
 def seal(here, stamp):
     (here / SEAL).write_text(json.dumps({"stamp": stamp, "files": digests(here)}, indent=1))
+
+
+def restart(here, scratch):
+    """Drop what an unsealed key left behind. Nothing says which stream or commit wrote it, so the key is drawn again."""
+    label = here.name
+    for path in (here, scratch / label, *scratch.glob(f"{label}.*")):
+        if path.is_dir():
+            shutil.rmtree(path)
+        elif path.exists():
+            path.unlink()
+
+
+def ids_of(n, gone):
+    """The count and the two id sums of draws 0 to n - 1 without the draws in `gone`."""
+    return [n - len(gone), n * (n - 1) // 2 - int(gone.sum()), (n - 1) * n * (2 * n - 1) // 6 - int((gone**2).sum())]
 
 
 def check_seal(here, stamp):
@@ -122,6 +139,7 @@ def _pilot_key(key, stream, latent, folder, code):
     if (here / SEAL).exists():
         check_seal(here, pilot_stamp(key, stream, latent, code))
         return label
+    restart(here, folder / f"{stream}-scratch")
     everything = {k: 1.0 for k in S.keys(SPEC)}
     order = S.pack(everything, len(everything))
     at = next(i for i, chosen in enumerate(order) if chosen == [key])
@@ -149,9 +167,8 @@ def reconcile(here, key):
         raise ValueError(f"{here}: {len(other)} cells of another key, e.g. {other[:2]}")
     for cell, (fit, estimand) in declared.items():
         gone = lost.loc[(lost.fit == fit) & lost.estimand.isin(["", estimand]), "replicate"].astype(int)
-        want = [n - len(gone), n * (n - 1) // 2 - int(gone.sum()), (n - 1) * n * (2 * n - 1) // 6 - int((gone**2).sum())]
         have = kept.loc[cell].to_numpy(dtype=float) if cell in kept.index else np.zeros(3)
-        if not np.array_equal(want, np.round(have)):
+        if not np.array_equal(ids_of(n, gone), np.round(have)):
             raise ValueError(f"{cell}: the kept and lost draws are not the {n} of the pilot")
 
 
@@ -205,6 +222,8 @@ def whole(table, what):
 
 def committed():
     """The committed gates of the narrowed study."""
+    if hashlib.sha256((RECORD / P.GATES).read_bytes()).hexdigest() != GATES_SHA256:
+        raise ValueError(f"{RECORD / P.GATES} is not the committed table")
     t = pd.read_csv(RECORD / P.GATES, low_memory=False)
     t = t[[S.family_of(f) == FAMILY.get(d) for f, d in zip(t.fit, t.design)]].reset_index(drop=True)
     return whole(t, "the committed gates")
@@ -271,6 +290,8 @@ def _property_key(key, table, folder, code):
     if (here / SEAL).exists():
         check_seal(here, key_stamp(key, gates, code))
         return label
+    if (here / "done").exists():
+        restart(here, folder / "scratch")
     K.run_key(key, spec=SPEC, output=here, scratch=folder / "scratch" / label, gates=gates)
     seal(here, key_stamp(key, gates, code))
     return label
@@ -312,6 +333,28 @@ def run(a):
 # ------------------------------------------------------------------------------------------- reading
 
 
+def reconcile_looks(here, key, files, gates):
+    """Refuse a key in which a look of some cell does not hold the draws 0 to look - 1, kept or lost. The study's own check
+    reads the draws once, at the end of a fit, so blocks in a wrong order could decide an earlier look."""
+    name, sizes, clusters = key
+    ids, blocks = ["present", "rid1", "rid2"], files.moments
+    if other := set(blocks.block) - set(range(len(seq.LOOKS) + 1)):
+        raise ValueError(f"{here}: unknown blocks {sorted(other)}")
+    ran = files.timing.set_index("fit")["replicates"]
+    declared = {K.stem_of(fit, name, e.name, sizes, clusters): e.name for fit in ran.index for e in SPEC.estimands(name)}
+    for index, look in enumerate(seq.LOOKS):
+        kept = blocks[blocks.block <= index + 1].groupby("cell")[ids].sum()
+        for fit, cells in K.stems_by_fit(key, SPEC, gates).items():
+            if ran.get(fit, 0) < look:
+                continue
+            mine = files.lost[(files.lost.fit == fit) & (files.lost.replicate.astype(int) < look)]
+            for cell in cells:
+                gone = mine.loc[mine.estimand.isin(["", declared[cell]]), "replicate"].astype(int)
+                have = kept.loc[cell].to_numpy(dtype=float) if cell in kept.index else np.zeros(3)
+                if not np.array_equal(ids_of(look, gone), np.round(have)):
+                    raise ValueError(f"{cell}: the {look} look does not hold the first {look} draws")
+
+
 def looks_of(folder, table, key, code):
     """The looks of one finished key. Its seal and stamp are checked, and its decisions are replayed from its moments."""
     gates, here = K.gates_of(table, SPEC), folder / "keys" / S.key_label(key)
@@ -330,6 +373,7 @@ def looks_of(folder, table, key, code):
         raise ValueError(f"{here}: a cell has two terminal looks")
     if wrong := K.key_differences(key, files, spec=SPEC, gates=gates):
         raise ValueError(f"{here}: the moments do not give the record: {wrong}")
+    reconcile_looks(here, key, files, gates)
     return files.looks
 
 

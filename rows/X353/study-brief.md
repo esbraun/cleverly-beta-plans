@@ -1,12 +1,12 @@
 # X353 runner brief: the study `thin-node-supplement`
 
-PRIORITY: fix study. Do not start it before the commit below is filled in: the independent review of the change and of this design comes first.
+PRIORITY: fix study.
 
 Read only this brief. The run decides nothing, and you read no verdict.
 
 | item | value |
 | --- | --- |
-| code | cleverly-tmle, commit `COMMIT` (filled in after the independent review) |
+| code | cleverly-tmle, commit `ae3fdb06` |
 | fits | 32,200: 29,800 for the property cells and 2,400 for the primary row |
 | cost | 0.39 CPU-seconds a fit in the smoke of 2026-12-30 (520 fits), so about 3.5 CPU-hours and one hour on 4 cores |
 | machine | one cloud runner with 4 cores and 16 GB. No shards: setup and merge would cost more than they save |
@@ -19,7 +19,7 @@ Read only this brief. The run decides nothing, and you read no verdict.
 
    ```bash
    git fetch origin claude/project-thread-qe7h19
-   git checkout -B YOUR_BRANCH COMMIT
+   git checkout -B YOUR_BRANCH ae3fdb06
    git push -u origin YOUR_BRANCH
    python3.13 -m venv .venv && .venv/bin/pip install -e '.[dev]'
    ```
