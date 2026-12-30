@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: plan rev 4 in review; branch `claude/project-thread-p3th42`
+status: waiting for independent review (plan rev 4 @ `c7daeb495`)
 owner: thread "Rank and plan unconverged DR-TMLE intervals"
-next: a review of the changes of rev 4, then the independent repeat of its theory and study, before any code
+next: the independent repeat, which reads only what rev 4 changed, before any code
 hold: no code until the independent repeat of plan rev 4 is checked
 ---
 
