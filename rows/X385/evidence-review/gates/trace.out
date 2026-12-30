@@ -151,3 +151,15 @@
 157 few-cluster-floor-tmle ran {'Regimen': {'clustered_few_cluster_tmle.py:304'}, 'RegimenMasks': {'clustered_few_cluster_tmle.py:304'}, 'RegimenFit': {'clustered_few_cluster_tmle.py:304'}}
 166 point-treatment-survival ran {'Regimen': {'canonical_point_survival.py:273'}, 'RegimenMasks': {'canonical_point_survival.py:273'}, 'RegimenFit': {'canonical_point_survival.py:273'}}
 172 survival-node-bounds ran {'Regimen': {'canonical_survival_node_bounds.py:244'}, 'RegimenMasks': {'canonical_survival_node_bounds.py:244'}, 'RegimenFit': {'canonical_survival_node_bounds.py:244'}}
+183 known-treatment-mechanism ran 
+201 snmm-few-rows ran {'Regimen': {'snmm_few_rows.py:496'}}
+217 ovb-limit-plain ran 
+236 band-t-reference-held-out ran 
+188 in-sample-design-width-events ran 
+205 parametric-gformula ran {'DynamicRegimen': {'canonical_parametric_gformula.py:221', 'canonical_parametric_gformula.py:232', 'canonical_parametric_gformula.py:429', 'canonical_parametric_gformula.py:214'}, 'Incremental': {'canonical_parametric_gformula.py:215', 'canonical_parametric_gformula.py:226'}, 'Regimen': {'canonical_parametric_gformula.py:429'}, 'RegimenMasks': {'canonical_parametric_gformula.py:429'}, 'RegimenFit': {'canonical_parametric_gformula.py:429'}, 'Stochastic': {'canonical_parametric_gformula.py:157'}, 'Shift': {'canonical_parametric_gformula.py:230', 'canonical_parametric_gformula.py:229'}}
+222 inverse-weight-calibration ran 
+242 replicate-weight-ltmle ran {'Regimen': {'replicate_weight_ltmle.py:541'}, 'RegimenMasks': {'replicate_weight_ltmle.py:541'}, 'RegimenFit': {'replicate_weight_ltmle.py:541'}}
+192 drtmle-foldwise-n1500 ran 
+209 ctmle-oat-per-arm-parametric ran 
+226 refuter-calibration-point ran 
+246 case-control-known-prevalence-small ran 
