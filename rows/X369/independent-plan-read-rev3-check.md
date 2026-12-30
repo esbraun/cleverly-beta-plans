@@ -18,6 +18,8 @@ Read: [independent-plan-read-rev3.md](independent-plan-read-rev3.md): 1 blocker,
 
 ## The choice
 
+Eric chose the first option on 2026-12-30.
+
 | option | for | against |
 | --- | --- | --- |
 | **Hold the policies and warn (recommended)** | right away from a tie, for smooth cuts and for choices independent of the errors. Better than the default at few clusters | near a tie of a switch, coverage falls from about .93 to .96 today to about .87 to .94 |

@@ -275,6 +275,6 @@ The change is about 20 lines in functions that none of them edits, so it can mer
 
 1. *Hold or refuse?* Hold (2.4).
 2. *Give the fold-average target its own small-sample factor?* No (2.3, end). Main has the same width for a constant step.
-3. *Keep today's extra width near a tie, or refuse there?* No (section 1, 2a.3). A refusal would need a test of the tie that no source gives, and the library cannot see what a step reads. A user in the worse case has the label, the note and the guide.
+3. *Keep today's extra width near a tie, or refuse there?* No. Eric chose to hold and warn on 2026-12-30, with the coverages of 2a.3 in view. A refusal would need a test of the tie that no source gives, and the library cannot see what a step reads. A user in the worse case has the label, the note and the guide.
 4. *Let the bootstrap hold the policies too?* A new feature, not this row.
 5. *Does the sentence on ties belong on fitted policies that return doses?* Not in this row. Their rows are registered, and the study of those rows did not look for a tie. To be asked where those rows are kept.
