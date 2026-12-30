@@ -1,0 +1,10 @@
+k3_l2_censored_survival fits 1250
+   main >10 130 max 410.8 cov [0.976  0.9657 0.97   0.9756 0.9719 0.9882] min change 0.0 mean SE/SD [np.float64(1.75), np.float64(1.55), np.float64(1.92), np.float64(3.07), np.float64(1.89), np.float64(3.06)] not oversized: SE/main median 1.0
+   first >10 0 max 4.0 cov [0.9744 0.9584 0.9633 0.9578 0.9584 0.978 ] min change -0.0179 mean SE/SD [np.float64(1.08), np.float64(1.02), np.float64(1.02), np.float64(1.01), np.float64(1.02), np.float64(1.12)] not oversized: SE/main median 0.87
+   one weight >10 0 max 6.0 cov [0.9826 0.9731 0.9758 0.9781 0.9765 0.9873] min change -0.0008 mean SE/SD [np.float64(1.32), np.float64(1.27), np.float64(1.27), np.float64(1.29), np.float64(1.33), np.float64(1.43)] not oversized: SE/main median 1.36
+   by direction >10 0 max 5.8 cov [0.9752 0.9641 0.9675 0.9692 0.9683 0.9873] min change -0.0065 mean SE/SD [np.float64(1.1), np.float64(1.07), np.float64(1.07), np.float64(1.11), np.float64(1.18), np.float64(1.29)] not oversized: SE/main median 0.96
+k3_l3_none_survival fits 950
+   main >10 136 max 2278.9 cov [0.9729 0.9616 0.9719 0.9771 0.9704 0.9745] min change 0.0 mean SE/SD [np.float64(2.46), np.float64(1.38), np.float64(2.13), np.float64(5.62), np.float64(1.78), np.float64(4.28)] not oversized: SE/main median 1.0
+   first >10 0 max 4.9 cov [0.9525 0.9539 0.9618 0.9596 0.9495 0.9502] min change -0.0243 mean SE/SD [np.float64(1.01), np.float64(0.97), np.float64(1.0), np.float64(0.99), np.float64(0.98), np.float64(0.98)] not oversized: SE/main median 0.84
+   one weight >10 0 max 4.6 cov [0.9729 0.9726 0.9809 0.9771 0.9754 0.9745] min change 0.0 mean SE/SD [np.float64(1.32), np.float64(1.28), np.float64(1.31), np.float64(1.31), np.float64(1.34), np.float64(1.36)] not oversized: SE/main median 1.38
+   by direction >10 0 max 5.0 cov [0.965  0.9572 0.9663 0.9738 0.9667 0.9711] min change -0.0079 mean SE/SD [np.float64(1.09), np.float64(1.06), np.float64(1.08), np.float64(1.1), np.float64(1.15), np.float64(1.25)] not oversized: SE/main median 0.96

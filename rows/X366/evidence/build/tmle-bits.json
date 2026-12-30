@@ -1,0 +1,7942 @@
+{
+ "ate plain False False fold": {
+  "estimate": {
+   "ate": [
+    "3ff60dc91abb368e",
+    "3fbdccefb9283b8c",
+    "3ff25edbed9acf29",
+    "3ff9cb085544dd77",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbd7ffd839f7ef9",
+    "3ff26b403b892c00",
+    "3ff9bdbf7e5d8ac2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff60dc91abb368e",
+    "3fbd98c7def3f54f",
+    "3ff26828d48f19fb",
+    "3ff9c1a25e23cdaa",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6d9d9b27efe6c",
+    "3fc132a118513214",
+    "3ff29accca20e520",
+    "3ffb2b0e812b2be4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6cd8abc88dac6",
+    "3fc07369686b0296",
+    "3ff2bdcf2f7d3f76",
+    "3ffaebf20a800166",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff650f1a74f7674",
+    "3fbf79d77572355d",
+    "3ff26ec9ee96d4d8",
+    "3ffa42e87aaa48ce",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6cbaab4a002cb",
+    "3fc119fc7d1f46a1",
+    "3ff292c8ca9ab30a",
+    "3ffb16a7cfa18f54",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot plain False False fold": {
+  "estimate": {
+   "ate": [
+    "3ff60dc91abb368e",
+    "3fbdccefb9283b8c",
+    "3ff25edbed9acf29",
+    "3ff9cb085544dd77",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff4302c87459500",
+    "3ff722b077b977f9",
+    "3ff47a2079979b5e",
+    "3ff45a60807224cc",
+    "3ff43356d38f52fc",
+    "3ff6efa5ab10876d"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbd7ffd839f7ef9",
+    "3ff26b403b892c00",
+    "3ff9bdbf7e5d8ac2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff60dc91abb368e",
+    "3fbd98c7def3f54f",
+    "3ff26828d48f19fb",
+    "3ff9c1a25e23cdaa",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6d9d9b27efe6c",
+    "3fc132a118513214",
+    "3ff29accca20e520",
+    "3ffb2b0e812b2be4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6cd8abc88dac6",
+    "3fc07369686b0296",
+    "3ff2bdcf2f7d3f76",
+    "3ffaebf20a800166",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff650f1a74f7674",
+    "3fbf79d77572355d",
+    "3ff26ec9ee96d4d8",
+    "3ffa42e87aaa48ce",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6cbaab4a002cb",
+    "3fc119fc7d1f46a1",
+    "3ff292c8ca9ab30a",
+    "3ffb16a7cfa18f54",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms plain False False fold": {
+  "estimate": {
+   "att": [
+    "3ff5db14d34582a1",
+    "3fbe3f20f9ef5abf",
+    "3ff22141047cab51",
+    "3ff9a32ebc12b6ec",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5e08618740470",
+    "3fbe9972255b82c1",
+    "3ff21b3d652d48ad",
+    "3ff9b33038bac2a4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff5dd312dde5dc3",
+    "3fbdd840c6cf857d",
+    "3ff22ff5dfb047db",
+    "3ff998390b9a677c",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5dded60ff6ebe",
+    "3fbe49cd6ef9a273",
+    "3ff222847863ddf0",
+    "3ff9a5e9612519b5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5db14d34582a1",
+    "3fbe0a1f54b4a0f9",
+    "3ff227c893ad5d68",
+    "3ff99c8e29288def",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5e08618740470",
+    "3fbe63dd031c9543",
+    "3ff221d7b3ce72b1",
+    "3ff9ac7e7bd7bc88",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff69c02c2fc86e2",
+    "3fc194a9f2206f34",
+    "3ff244fbada76cce",
+    "3ffb06e3957d89bc",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6b846eb20ff15",
+    "3fc17ba10f79d5fc",
+    "3ff267947e6b9228",
+    "3ffb18daeb8c8a0e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff6328666ec61b8",
+    "3fc08667c54583a7",
+    "3ff21e94ef04be76",
+    "3ffa581e97db3e71",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff688484a5e01a8",
+    "3fc049091f72975c",
+    "3ff283ebad29d1e8",
+    "3ffa977245986982",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule plain False False fold": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb534fae8e7d8d7",
+    "4018490ac1477af4",
+    "4019991344362f09",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb51a2714d3a999",
+    "401849de7a4d8548",
+    "401998407de9ac2f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb534fae8e7d8d7",
+    "4018490ac1477af4",
+    "4019991344362f09",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "40190a3b800176da",
+    "3fb83a546f15d1ce",
+    "40184ade565aa370",
+    "4019cab71791f1e7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "401906eda6e69d9a",
+    "3fb754f1da343e76",
+    "40184eccea4d7fd1",
+    "4019c031b28abfdf",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018fd3eb1969bee",
+    "3fb691206e6024bd",
+    "40184b27bac0d175",
+    "4019b08e1653e599",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "40190b4ecf400211",
+    "3fb820fa27950f24",
+    "40184cb98b9812c0",
+    "4019cafc5c78721d",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "ate plain False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcfda81912d4",
+    "3fbe2186fe0203b5",
+    "3ff2239beaeea219",
+    "3ff9a476c87bc880",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcfda81912d4",
+    "3fbdeccea090be3b",
+    "3ff22d39e3435d8b",
+    "3ff99ac0284db68f",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6af3d8ae95d4e",
+    "3fc16065ecc96a79",
+    "3ff26568a1160e53",
+    "3ffb09f3ec1ebd9a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6bd03bd197eae",
+    "3fc09a4e0ddef406",
+    "3ff2a426917ebed8",
+    "3ffae5002893b094",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff66a4235de3e63",
+    "3fbfcb2f4a7a07be",
+    "3ff27e71f439d5af",
+    "3ffa64ec7db2e5d3",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff68e04a3eff4b8",
+    "3fc14e146d445849",
+    "3ff248cf5e66a55d",
+    "3ffae4757bea5ccd",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot plain False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcfda81912d4",
+    "3fbe2186fe0203b5",
+    "3ff2239beaeea219",
+    "3ff9a476c87bc880",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff3da98fa7c09f3",
+    "3ff728ab6fe506e4",
+    "3ff4de61ee1702c4",
+    "3ff471b19af6426a",
+    "3ff3e5ee06853496",
+    "3ff6fcb2b95bf9c8"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcfda81912d4",
+    "3fbdeccea090be3b",
+    "3ff22d39e3435d8b",
+    "3ff99ac0284db68f",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6af3d8ae95d4e",
+    "3fc16065ecc96a79",
+    "3ff26568a1160e53",
+    "3ffb09f3ec1ebd9a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6bd03bd197eae",
+    "3fc09a4e0ddef406",
+    "3ff2a426917ebed8",
+    "3ffae5002893b094",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff66a4235de3e63",
+    "3fbfcb2f4a7a07be",
+    "3ff27e71f439d5af",
+    "3ffa64ec7db2e5d3",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff68e04a3eff4b8",
+    "3fc14e146d445849",
+    "3ff248cf5e66a55d",
+    "3ffae4757bea5ccd",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms plain False False pooled": {
+  "estimate": {
+   "att": [
+    "3ff5db05a48decca",
+    "3fbe1b8aa89dd80d",
+    "3ff225820d117aae",
+    "3ff99ec519b09159",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5df4254c83dd1",
+    "3fbe2d21a79c95ac",
+    "3ff2278c877fd89c",
+    "3ff9a4e4be67ad4c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5db05a48decca",
+    "3fbde6cb53fd0def",
+    "3ff22c0190999380",
+    "3ff9982ca63d1987",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5df4254c83dd1",
+    "3fbdf84ef1a2dff0",
+    "3ff22e0e7b50b70f",
+    "3ff99e4a6acc829c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff6b04d1ed050c4",
+    "3fc15e33df3d9ae5",
+    "3ff266e3937570dc",
+    "3ffb0c4f0b2ed9ae",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6a0dbf2451387",
+    "3fc16a3adc1565ae",
+    "3ff25480c5965020",
+    "3ffaff7179d31260",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "att": [
+    "3ff6b8163639cce6",
+    "3fc0982e7bfe388f",
+    "3ff29fb904009670",
+    "3ffae1975bd26ae3",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6756630945184",
+    "3fc0ec790c01441e",
+    "3ff24708dac6c39a",
+    "3ffab79acb24525d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "att": [
+    "3ff66d6809097074",
+    "3fbfa95559fdf8a1",
+    "3ff285fa42963853",
+    "3ffa644499ade75f",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6466771a9fe82",
+    "3fc00d1a3b9f3461",
+    "3ff2504728c8dca3",
+    "3ffa4dbbf9a6f82b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "att": [
+    "3ff68eeca9c3476e",
+    "3fc14bd5114a24c7",
+    "3ff24a2b441d7914",
+    "3ffae65a1fbfdf66",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff683e06484b0c9",
+    "3fc156a3a496f98b",
+    "3ff23c76ffd116dc",
+    "3ffadd93be1dc6e9",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "rule plain False False pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb55374a3629450",
+    "4018432a05c39049",
+    "401995358224ea51",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb55374a3629450",
+    "4018432a05c39049",
+    "401995358224ea51",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "401903b20f56ead7",
+    "3fb86514a22e06c1",
+    "401842f9bab89714",
+    "4019c5ab4aa056d4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "4018ff3f4aab15f0",
+    "3fb7784c8e62acd7",
+    "401846017e59ed83",
+    "4019b9c35b0766ea",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f694153e06f6",
+    "3fb6b28aa7164366",
+    "4018436f70fcaa26",
+    "4019ab0f6a984ba7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "401904d084bd050e",
+    "3fb84b9452178b6b",
+    "401844e1503dd8b1",
+    "4019c5fa231244f7",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "selector plain False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcfda81912d4",
+    "3f8c0e2aab8f85a6",
+    "working_mechanism_plugin",
+    "experimental"
+   ]
+  }
+ },
+ "ate plain False True fold": {
+  "estimate": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdb3f9ae3c6c81",
+    "3ff261f1ba9e740a",
+    "3ff9c725a8e5cfd1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbd7ffd839f7ef9",
+    "3ff26b403b892c00",
+    "3ff9bdbf7e5d8ac2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbd7ffd839f7ef9",
+    "3ff26b403b892c00",
+    "3ff9bdbf7e5d8ac2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6c454991af844",
+    "3fbf2c74a184c9d9",
+    "3ff2ebfaeb7d15c5",
+    "3ffaab76d2f6fb87",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff61e303b83c5ea",
+    "3fbecb846dac4198",
+    "3ff2521d32ef40b3",
+    "3ff9f7e0d092c2de",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff42e33e5e99e72",
+    "3fbb68ea165c2286",
+    "3ff0cc074611f7ff",
+    "3ff79ebc895baf68",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot plain False True fold": {
+  "estimate": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdb3f9ae3c6c81",
+    "3ff261f1ba9e740a",
+    "3ff9c725a8e5cfd1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff4302c874594fc",
+    "3ff722b077b977fb",
+    "3ff47a2079979b5d",
+    "3ff45a60807224cb",
+    "3ff43356d38f52f8",
+    "3ff6efa5ab10876f"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbd7ffd839f7ef9",
+    "3ff26b403b892c00",
+    "3ff9bdbf7e5d8ac2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbd7ffd839f7ef9",
+    "3ff26b403b892c00",
+    "3ff9bdbf7e5d8ac2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6c454991af844",
+    "3fbf2c74a184c9d9",
+    "3ff2ebfaeb7d15c5",
+    "3ffaab76d2f6fb87",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff61e303b83c5ea",
+    "3fbecb846dac4198",
+    "3ff2521d32ef40b3",
+    "3ff9f7e0d092c2de",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff42e33e5e99e72",
+    "3fbb68ea165c2286",
+    "3ff0cc074611f7ff",
+    "3ff79ebc895baf68",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms plain False True fold": {
+  "estimate": {
+   "att": [
+    "3ff5dd312dde5dc3",
+    "3fbe0cea6cc01518",
+    "3ff2297904c08750",
+    "3ff99ece3ff028d4",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5dded60ff6ebe",
+    "3fbe7f349e2b3fb6",
+    "3ff21befee60f22e",
+    "3ff9ac9416ed2477",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff5dd312dde5dc3",
+    "3fbdd840c6cf857d",
+    "3ff22ff5dfb047db",
+    "3ff998390b9a677c",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5dded60ff6ebe",
+    "3fbe49cd6ef9a273",
+    "3ff222847863ddf0",
+    "3ff9a5e9612519b5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5dd312dde5dc3",
+    "3fbdd840c6cf857d",
+    "3ff22ff5dfb047db",
+    "3ff998390b9a677c",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5dded60ff6ebe",
+    "3fbe49cd6ef9a273",
+    "3ff222847863ddf0",
+    "3ff9a5e9612519b5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff6392623fadb5b",
+    "3fbfabbb9fd049e2",
+    "3ff251495e55aab2",
+    "3ffa3014f2a7ba66",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff638826e819806",
+    "3fc0ed8ca04027ec",
+    "3ff209b8d24362b3",
+    "3ffa715b701ca1e3",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule plain False True fold": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb51a2714d3a999",
+    "401849de7a4d8548",
+    "401998407de9ac2f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb51a2714d3a999",
+    "401849de7a4d8548",
+    "401998407de9ac2f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb51a2714d3a999",
+    "401849de7a4d8548",
+    "401998407de9ac2f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "40190474a1535926",
+    "3fb90ec9dbad86a6",
+    "40183d68e1cb051a",
+    "4019cd8c74589d14",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f86e15241153",
+    "3fb6e10519761f91",
+    "40184387f1e5067e",
+    "4019af1b98f4a390",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "40193e116b94e030",
+    "3fb349d383216c41",
+    "4018a5ba005cda6e",
+    "4019d7630529b918",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "ate plain False True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbe1cce7cbf6028",
+    "3ff22431498d9811",
+    "3ff9a3fd4ab2f1c8",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbde81e61d3bf80",
+    "3ff22dd0203eaee2",
+    "3ff99a459b613060",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbde81e61d3bf80",
+    "3ff22dd0203eaee2",
+    "3ff99a459b613060",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6c945a2873a47",
+    "3fbf7543707e52f4",
+    "3ff2e84d6a760742",
+    "3ffab94a721f1304",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff64db92b7435fd",
+    "3fbf2e7f625e4b62",
+    "3ff275994188014c",
+    "3ffa31b381df0714",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff1c4e079dc021c",
+    "3fd1692c1a55f013",
+    "3fbcfe0295a15e58",
+    "3ffcf542255eb6d4",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot plain False True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbe1cce7cbf6028",
+    "3ff22431498d9811",
+    "3ff9a3fd4ab2f1c8",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff3da98fa7c09f0",
+    "3ff728ab6fe506e8",
+    "3ff4de61ee1702c3",
+    "3ff471b19af6426e",
+    "3ff3e5ee06853493",
+    "3ff6fcb2b95bf9cc"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbde81e61d3bf80",
+    "3ff22dd0203eaee2",
+    "3ff99a459b613060",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbde81e61d3bf80",
+    "3ff22dd0203eaee2",
+    "3ff99a459b613060",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6c945a2873a47",
+    "3fbf7543707e52f4",
+    "3ff2e84d6a760742",
+    "3ffab94a721f1304",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff64db92b7435fd",
+    "3fbf2e7f625e4b62",
+    "3ff275994188014c",
+    "3ffa31b381df0714",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff1c4e079dc021c",
+    "3fd1692c1a55f013",
+    "3fbcfe0295a15e58",
+    "3ffcf542255eb6d4",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms plain False True pooled": {
+  "estimate": {
+   "att": [
+    "3ff5dbce237c3a48",
+    "3fbe289984abc7f2",
+    "3ff224a5748011dd",
+    "3ff9a1d1270bad1f",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5dac50f3d6bea",
+    "3fbe9421b48372f9",
+    "3ff2162c7e34ac00",
+    "3ff9ac858df57391",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff5dbce237c3a48",
+    "3fbdf3c350d40617",
+    "3ff22b27d99a4611",
+    "3ff99b34bc66ffc2",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5dac50f3d6bea",
+    "3fbe5e9aada1e027",
+    "3ff21cc500f4bfa2",
+    "3ff9a5d603b34888",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5dbce237c3a48",
+    "3fbdf3c350d40617",
+    "3ff22b27d99a4611",
+    "3ff99b34bc66ffc2",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5dac50f3d6bea",
+    "3fbe5e9aada1e027",
+    "3ff21cc500f4bfa2",
+    "3ff9a5d603b34888",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff672ebee3d2ea4",
+    "3fbfb685675017c2",
+    "3ff289b37289d38d",
+    "3ffa6bfcb67e3e15",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5d2d3a3504c15",
+    "3fc0fa78f6798141",
+    "3ff1a0b11f614464",
+    "3ffa089a153ec2c9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule plain False True pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb55cda35a2cdba",
+    "401842dc1a7c0523",
+    "4019956b03cabf20",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb55cda35a2cdba",
+    "401842dc1a7c0523",
+    "4019956b03cabf20",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb55cda35a2cdba",
+    "401842dc1a7c0523",
+    "4019956b03cabf20",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "4018fc67c94eac33",
+    "3fb9480869172a30",
+    "401833a2aa20276f",
+    "4019c6f069cdb294",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f1d523d8f294",
+    "3fb71e923878e3a5",
+    "40183b085d6500ac",
+    "4019aa4994899e88",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "401939a15d29da78",
+    "3fb39315bc7ae1bc",
+    "40189ef9b316e617",
+    "4019d53d423b1b45",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "ate plain True False fold": {
+  "estimate": {
+   "ate": [
+    "3ff44f256d4242d2",
+    "3fc11e9a73e1bae8",
+    "3ff00af2e00c8a82",
+    "3ff890a4f1a554e0",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff44f256d4242d2",
+    "3fc0f275e5a4e334",
+    "3ff01e86b0ea75c9",
+    "3ff87d18169d0522",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6dd3057b3153e",
+    "3fc1418420096f12",
+    "3ff29a4a69c273a4",
+    "3ffb329edf961d9c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6dbe75e7e0000",
+    "3fc09e5d894be8c2",
+    "3ff2bf67b251c51c",
+    "3ffb0e6f8924e3ca",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff65323ac739dba",
+    "3fbfa3e516a9cc85",
+    "3ff26b2d87477bbf",
+    "3ffa4d0fe4e1682b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6cd197705a386",
+    "3fc1292e9b17a732",
+    "3ff2904cab585120",
+    "3ffb1c6507a1e07b",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot plain True False fold": {
+  "estimate": {
+   "ate": [
+    "3ff52c14e0f0f31a",
+    "3fbf22ddef8b978c",
+    "3ff15015885c94c1",
+    "3ff90d79aee8438f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff26ecc110d3bc2",
+    "3ff6b5dbfab2fe08",
+    "3ff3cd09f0e36153",
+    "3ff32d6d6713ef40",
+    "3ff27d182ab422d2",
+    "3ff67dff6d29d247"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5243f4abc593a",
+    "3fbeaa2463b2834a",
+    "3ff15ce013777217",
+    "3ff8ee455ce4eeb9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff52c14e0f0f31a",
+    "3fbee222c020c5f0",
+    "3ff15d9dc38a8537",
+    "3ff8ffe63bb7e62c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6f22c59deb094",
+    "3fc1312a45265a05",
+    "3ff2b356111fedab",
+    "3ffb43cc360c067c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6e2e849473528",
+    "3fc08fe168175928",
+    "3ff2c9fce3c0da32",
+    "3ffb1214bc8c6802",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff6776417512410",
+    "3fbf8a5529c3ffca",
+    "3ff292a0e468eb92",
+    "3ffa6e23f2b6f76c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6e46a8c9fa0f8",
+    "3fc1188e768c5ec0",
+    "3ff2abbda44c102d",
+    "3ffb2fcf610b483a",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms plain True False fold": {
+  "estimate": {
+   "att": [
+    "3ff5245a6ea1ff76",
+    "3fbffd3e0331da70",
+    "3ff12d2e0cfeeba4",
+    "3ff9242296721685",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff51217575f2c66",
+    "3fc0574b2cd455a8",
+    "3ff1052123585062",
+    "3ff923e8da891026",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff51314be4cfaae",
+    "3fbf6470d5d28f3c",
+    "3ff134a28a2bcf98",
+    "3ff8f7064c4c1a1d",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff51483789fa500",
+    "3fc005dd506f21c4",
+    "3ff1214d98ce1836",
+    "3ff90a816ed235bc",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5245a6ea1ff76",
+    "3fbfba7aa1d52fa4",
+    "3ff13b61e3c39334",
+    "3ff915dcc848e10f",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff51217575f2c66",
+    "3fc0355d227ff6e1",
+    "3ff112c388816bbb",
+    "3ff9163c5fd000c9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff6bf44ecd3bada",
+    "3fc19df793855b38",
+    "3ff265a823834c29",
+    "3ffb2cd46afde624",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6d8a1529cdf58",
+    "3fc17054a333c507",
+    "3ff28ae7e526167e",
+    "3ffb354cc303abf2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff672c647972f9e",
+    "3fc0a45ceb18aeca",
+    "3ff256932f96f3c9",
+    "3ffaa25961ed24cc",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6b4ccb4ca5fb2",
+    "3fc0596798585513",
+    "3ff2ac596feab3db",
+    "3ffac89738e1c6b4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule plain True False fold": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018c5600cb79d14",
+    "3fb5c71dd8c4dbef",
+    "4018187eff20c351",
+    "401971b1e3bfa9d7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018c372f7d163a3",
+    "3fb59cbfb4e9a018",
+    "4018178fbddd9ed2",
+    "40196e7c8932d31d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018c5600cb79d14",
+    "3fb5c71dd8c4dbef",
+    "4018187eff20c351",
+    "401971b1e3bfa9d7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "40190ccc1fdebe50",
+    "3fb8b46be4645cec",
+    "401849986475e407",
+    "4019d10c074022b7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "401909332a1645be",
+    "3fb7cf050c2ece2f",
+    "40184d42cc1dafdd",
+    "4019c62cb7203af0",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "40190070461d2f60",
+    "3fb705937650ac0c",
+    "40184ab64a8dc848",
+    "4019b747732b7b92",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "40190dfe77541dea",
+    "3fb89aa4ef7b1dff",
+    "40184b9614dd42b0",
+    "4019d16c688e4fd7",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "ate plain True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5199425886cd0",
+    "3fbf9fea9d276000",
+    "3ff12e14cb8859b0",
+    "3ff90c4a4de94c35",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5199425886cd0",
+    "3fbf5e3c18de7468",
+    "3ff13c0860cd642c",
+    "3ff8fe47bcfc3ceb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6cf7324d832fe",
+    "3fc15dc7d96acbf7",
+    "3ff2862f7a7497bc",
+    "3ffb29e046032276",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6e206f4537410",
+    "3fc0b502400db09c",
+    "3ff2c0aeefe9eeb6",
+    "3ffb171f896f860b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff694b8ce2c12d5",
+    "3fbfd5df81c2f15a",
+    "3ff2a71ed6d9f2b8",
+    "3ffa92b11c686158",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6b1014b7412ea",
+    "3fc14a4b78fafac7",
+    "3ff26ca591bea5bd",
+    "3ffb06da716760d7",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot plain True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5199425886cd0",
+    "3fbf9fea9d276000",
+    "3ff12e14cb8859b0",
+    "3ff90c4a4de94c35",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff22a50c1bd7664",
+    "3ff6bc4f53a24737",
+    "3ff457e66cc154a8",
+    "3ff3699fe07b9422",
+    "3ff242437da55239",
+    "3ff68e610f1e3506"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5199425886cd0",
+    "3fbf5e3c18de7468",
+    "3ff13c0860cd642c",
+    "3ff8fe47bcfc3ceb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6cf7324d832fe",
+    "3fc15dc7d96acbf7",
+    "3ff2862f7a7497bc",
+    "3ffb29e046032276",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6e206f4537410",
+    "3fc0b502400db09c",
+    "3ff2c0aeefe9eeb6",
+    "3ffb171f896f860b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff694b8ce2c12d5",
+    "3fbfd5df81c2f15a",
+    "3ff2a71ed6d9f2b8",
+    "3ffa92b11c686158",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6b1014b7412ea",
+    "3fc14a4b78fafac7",
+    "3ff26ca591bea5bd",
+    "3ffb06da716760d7",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms plain True False pooled": {
+  "estimate": {
+   "att": [
+    "3ff50e9eead832b7",
+    "3fbf905c9ff491b2",
+    "3ff124f1d70248d1",
+    "3ff8ff0b75adf94a",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5263e67d9fda2",
+    "3fbfbbb9d5ad863d",
+    "3ff13761ea50ebd9",
+    "3ff91c839f9705a8",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff50e9eead832b7",
+    "3fbf4e86238c9bd7",
+    "3ff133000d1fde5e",
+    "3ff8f0ef2c516594",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5263e67d9fda2",
+    "3fbf79dfda443042",
+    "3ff145478b761dd6",
+    "3ff90e8e9e717e8b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff6cf23f8f585cc",
+    "3fc15de6df7ff8f7",
+    "3ff285a596b89fc0",
+    "3ffb2ab0fdf86eef",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6c0e308a83ac9",
+    "3fc166195ebab4ee",
+    "3ff275a785dc4c64",
+    "3ffb1dd420c2ac4a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "att": [
+    "3ff6e6dda7784898",
+    "3fc0c1cb814b8591",
+    "3ff2c1a7918afed8",
+    "3ffb221ceaafbd82",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6aa602f065b92",
+    "3fc0b4d631cf5192",
+    "3ff289b93a3ccb99",
+    "3ffadef9f9435e68",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "att": [
+    "3ff69f409b8dd89a",
+    "3fbfd4436e8d79d8",
+    "3ff2b1d197d889b3",
+    "3ffa9d55eecfd5fc",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff67af790045119",
+    "3fbfe163e0c5ce75",
+    "3ff28bedffea167c",
+    "3ffa7af58b9cbc30",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "att": [
+    "3ff6b0f5116c9e6d",
+    "3fc14a7e88b8d292",
+    "3ff26c5f6ae1fe6e",
+    "3ffb07b29e728bb2",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6a6b199b05db0",
+    "3fc151e7d4fb4dd9",
+    "3ff2608c06735317",
+    "3ffafe9f567f601c",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "rule plain True False pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018c6d0fc264c09",
+    "3fb616bdc7f6d9af",
+    "4018180e5ca47aad",
+    "4019758f019f4f6c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018c6d0fc264c09",
+    "3fb616bdc7f6d9af",
+    "4018180e5ca47aad",
+    "4019758f019f4f6c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "4019076cfb25dfdb",
+    "3fb8e275ba0de13c",
+    "401842c40efbe5ed",
+    "4019cd417e5a59b5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "40190362bf3ba2d9",
+    "3fb7f4c475bc8811",
+    "401846425d7fef6a",
+    "4019c1a98c145113",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018fb3f4f0eaf71",
+    "3fb7298f9d979d31",
+    "4018446359340ef4",
+    "4019b3527cd0252b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "401908d79f106148",
+    "3fb8c8ac74d4f765",
+    "401844fa3a8e16e9",
+    "4019cdd8dd30cec4",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "selector plain True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5199425886cd0",
+    "3f8eeace45110c63",
+    "working_mechanism_plugin",
+    "experimental"
+   ]
+  }
+ },
+ "ate plain True True fold": {
+  "estimate": {
+   "ate": [
+    "3ff5243f4abc593a",
+    "3fbeea6a366e2943",
+    "3ff14f3f409cc0ae",
+    "3ff8fbebbe9f4a62",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5243f4abc593a",
+    "3fbeaa2463b2834a",
+    "3ff15ce013777217",
+    "3ff8ee455ce4eeb9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5243f4abc593a",
+    "3fbeaa2463b2834a",
+    "3ff15ce013777217",
+    "3ff8ee455ce4eeb9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6d77b8a7ca742",
+    "3fbfa8a5c7d6d6ec",
+    "3ff2ee1e250defc7",
+    "3ffad59c66bcc096",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff649df27da7a98",
+    "3fbedd5a1c659310",
+    "3ff27b319a881fe1",
+    "3ffa28413e332150",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff45b1581cbf33b",
+    "3fbb66d1fe2735ad",
+    "3ff0f90f08dd622b",
+    "3ff7cbe55eb0ae26",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot plain True True fold": {
+  "estimate": {
+   "ate": [
+    "3ff5243f4abc593a",
+    "3fbeea6a366e2943",
+    "3ff14f3f409cc0ae",
+    "3ff8fbebbe9f4a62",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff290fcfa3572be",
+    "3ff6b95971a92c30",
+    "3ff3c81c19e1728b",
+    "3ff337789981d8ee",
+    "3ff29d7972f4c735",
+    "3ff680db3e46fe43"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5243f4abc593a",
+    "3fbeaa2463b2834a",
+    "3ff15ce013777217",
+    "3ff8ee455ce4eeb9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5243f4abc593a",
+    "3fbeaa2463b2834a",
+    "3ff15ce013777217",
+    "3ff8ee455ce4eeb9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6d77b8a7ca742",
+    "3fbfa8a5c7d6d6ec",
+    "3ff2ee1e250defc7",
+    "3ffad59c66bcc096",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff649df27da7a98",
+    "3fbedd5a1c659310",
+    "3ff27b319a881fe1",
+    "3ffa28413e332150",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff45b1581cbf33b",
+    "3fbb66d1fe2735ad",
+    "3ff0f90f08dd622b",
+    "3ff7cbe55eb0ae26",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms plain True True fold": {
+  "estimate": {
+   "att": [
+    "3ff51314be4cfaae",
+    "3fbfa67f2c570ea1",
+    "3ff126a93765adc0",
+    "3ff9050b306dff5f",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff51483789fa500",
+    "3fc02767ec17a1bc",
+    "3ff1136c1c9dcbbc",
+    "3ff91868bda71cbf",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff51314be4cfaae",
+    "3fbf6470d5d28f3c",
+    "3ff134a28a2bcf98",
+    "3ff8f7064c4c1a1d",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff51483789fa500",
+    "3fc005dd506f21c4",
+    "3ff1214d98ce1836",
+    "3ff90a816ed235bc",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff51314be4cfaae",
+    "3fbf6470d5d28f3c",
+    "3ff134a28a2bcf98",
+    "3ff8f7064c4c1a1d",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff51483789fa500",
+    "3fc005dd506f21c4",
+    "3ff1214d98ce1836",
+    "3ff90a816ed235bc",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff67aa578e9444a",
+    "3fbfca9c73af0247",
+    "3ff28e370e6f8742",
+    "3ffa780e88e41673",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff675eb093a5ee3",
+    "3fc144c4a5a4371f",
+    "3ff230c73690c2b0",
+    "3ffac67318786b85",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule plain True True fold": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018c372f7d163a3",
+    "3fb59cbfb4e9a018",
+    "4018178fbddd9ed2",
+    "40196e7c8932d31d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018c372f7d163a3",
+    "3fb59cbfb4e9a018",
+    "4018178fbddd9ed2",
+    "40196e7c8932d31d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018c372f7d163a3",
+    "3fb59cbfb4e9a018",
+    "4018178fbddd9ed2",
+    "40196e7c8932d31d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "40190681ee045f1e",
+    "3fb99a05540eed79",
+    "40183b1c986eb65e",
+    "4019d3b45590472f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018fbdb558a8002",
+    "3fb759ed36f52d40",
+    "4018433026bdeb22",
+    "4019b620c0936268",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "40194679ca91be1e",
+    "3fb3ab5935a60524",
+    "4018ab11d8b916bd",
+    "4019e2cde312f476",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "ate plain True True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff511fc9deeec7f",
+    "3fbfb5563cde7e1e",
+    "3ff123d59078c18f",
+    "3ff906f76508343c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff511fc9deeec7f",
+    "3fbf737b1d411308",
+    "3ff131ce295994cd",
+    "3ff8f8f09e41335d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff511fc9deeec7f",
+    "3fbf737b1d411308",
+    "3ff131ce295994cd",
+    "3ff8f8f09e41335d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6f1046156afc0",
+    "3fbff3a5db0c84f9",
+    "3ff2fefa797b1b49",
+    "3ffaf5c79cb1e524",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff67c07a1ce86f6",
+    "3fbf3c8efc0f6773",
+    "3ff2a1ed88362a96",
+    "3ffa63ddfee355b2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff24e11cde49427",
+    "3fcfb20043b92948",
+    "3fd027afb5efa866",
+    "3ffc7d48525d0e24",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot plain True True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff511fc9deeec7f",
+    "3fbfb5563cde7e1e",
+    "3ff123d59078c18f",
+    "3ff906f76508343c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff24faf4807c72a",
+    "3ff6bf0b4af4a386",
+    "3ff45223aa3ed2c9",
+    "3ff374c031c53843",
+    "3ff265aa265c62d9",
+    "3ff69079ebb3cd78"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff511fc9deeec7f",
+    "3fbf737b1d411308",
+    "3ff131ce295994cd",
+    "3ff8f8f09e41335d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff511fc9deeec7f",
+    "3fbf737b1d411308",
+    "3ff131ce295994cd",
+    "3ff8f8f09e41335d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6f1046156afc0",
+    "3fbff3a5db0c84f9",
+    "3ff2fefa797b1b49",
+    "3ffaf5c79cb1e524",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff67c07a1ce86f6",
+    "3fbf3c8efc0f6773",
+    "3ff2a1ed88362a96",
+    "3ffa63ddfee355b2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff24e11cde49427",
+    "3fcfb20043b92948",
+    "3fd027afb5efa866",
+    "3ffc7d48525d0e24",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms plain True True pooled": {
+  "estimate": {
+   "att": [
+    "3ff4fc8e8d385249",
+    "3fc00210531357a2",
+    "3ff10487aa932e26",
+    "3ff8fb96cea24842",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff52367b6f100ce",
+    "3fc054f110d338c6",
+    "3ff11706c364a6b7",
+    "3ff934b89967a7fa",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff4fc8e8d385249",
+    "3fbfc1587b6de150",
+    "3ff1127985be8d3c",
+    "3ff8ed9656b409aa",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff52367b6f100ce",
+    "3fc0330cfa071d05",
+    "3ff124c80606a32b",
+    "3ff926ed17eb2b7a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff4fc8e8d385249",
+    "3fbfc1587b6de150",
+    "3ff1127985be8d3c",
+    "3ff8ed9656b409aa",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff52367b6f100ce",
+    "3fc0330cfa071d05",
+    "3ff124c80606a32b",
+    "3ff926ed17eb2b7a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff6a1172e602467",
+    "3fbfd2e7b51d5bcb",
+    "3ff2b3adaf89da66",
+    "3ffa9fd4dd07efd2",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff60c06a95e3f7a",
+    "3fc15324ab253499",
+    "3ff1c353ff1ef374",
+    "3ffa589fe86f615e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule plain True True pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018c4d5cad43316",
+    "3fb63596cfeb515d",
+    "401815214d510daf",
+    "40197487baddb4e0",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018c4d5cad43316",
+    "3fb63596cfeb515d",
+    "401815214d510daf",
+    "40197487baddb4e0",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018c4d5cad43316",
+    "3fb63596cfeb515d",
+    "401815214d510daf",
+    "40197487baddb4e0",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "401900a24c9ba840",
+    "3fb9d6f6db131da7",
+    "401833663657b3fd",
+    "4019cf845020b67e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f6cc25984f88",
+    "3fb79c301d60fc8f",
+    "40183c1526ce03d0",
+    "4019b30e8d0b8b82",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "40194bb43e4d0b58",
+    "3fb3fa1c840b867e",
+    "4018add11b78d5c0",
+    "4019ea869c3413dc",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "ate cluster False False fold": {
+  "estimate": {
+   "ate": [
+    "3ff60dc91abb368e",
+    "3fbda62d12ad9dde",
+    "3ff263a65ac88037",
+    "3ff9c62b47cdc90e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdbfb8a6d0c38f",
+    "3ff26508a0becd01",
+    "3ff9b68994b7a015",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff60dc91abb368e",
+    "3fbd98c7def3f54f",
+    "3ff26828d48f19fb",
+    "3ff9c1a25e23cdaa",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6d9d9b27efe6c",
+    "3fc134789338137f",
+    "3ff29a5860704def",
+    "3ffb2b84dc9acbda",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6cd8abc88dac6",
+    "3fc0742a633d4537",
+    "3ff2bd9f8ab1c7d9",
+    "3ffaec225b651a7c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff650f1a74f7674",
+    "3fbf7ac0bd41b5f0",
+    "3ff26ead26846131",
+    "3ffa4305b7e76786",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6cbaab4a002cb",
+    "3fc11bc798ca96f1",
+    "3ff29257712bf6f7",
+    "3ffb171b0f24e7d3",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot cluster False False fold": {
+  "estimate": {
+   "ate": [
+    "3ff60dc91abb368e",
+    "3fbda62d12ad9dde",
+    "3ff263a65ac88037",
+    "3ff9c62b47cdc90e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff4302c87459500",
+    "3ff722b077b977f9",
+    "3ff47a2079979b5e",
+    "3ff45a60807224cc",
+    "3ff43356d38f52fc",
+    "3ff6efa5ab10876d"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdbfb8a6d0c38f",
+    "3ff26508a0becd01",
+    "3ff9b68994b7a015",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff60dc91abb368e",
+    "3fbd98c7def3f54f",
+    "3ff26828d48f19fb",
+    "3ff9c1a25e23cdaa",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6d9d9b27efe6c",
+    "3fc134789338137f",
+    "3ff29a5860704def",
+    "3ffb2b84dc9acbda",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6cd8abc88dac6",
+    "3fc0742a633d4537",
+    "3ff2bd9f8ab1c7d9",
+    "3ffaec225b651a7c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff650f1a74f7674",
+    "3fbf7ac0bd41b5f0",
+    "3ff26ead26846131",
+    "3ffa4305b7e76786",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6cbaab4a002cb",
+    "3fc11bc798ca96f1",
+    "3ff29257712bf6f7",
+    "3ffb171b0f24e7d3",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms cluster False False fold": {
+  "estimate": {
+   "att": [
+    "3ff5db14d34582a1",
+    "3fbe1bad1a5c5e36",
+    "3ff2259f046f4777",
+    "3ff99ec00114c518",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5e08618740470",
+    "3fbe7a8b9cad9525",
+    "3ff21f0c2daf2bf8",
+    "3ff9af53ed16505b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff5dd312dde5dc3",
+    "3fbdf4046eb31a45",
+    "3ff22e01f946c8ec",
+    "3ff98c606275f29a",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5dded60ff6ebe",
+    "3fbebf1b2046666b",
+    "3ff215c331bcec7a",
+    "3ff9a6179041f102",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5db14d34582a1",
+    "3fbe02b2af94aa60",
+    "3ff228b2b493b266",
+    "3ff99ba08750a742",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5e08618740470",
+    "3fbe6cd8f2f16103",
+    "3ff220bc4a58a9fd",
+    "3ff9ad9dd30628c9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff69c02c2fc86e2",
+    "3fc190461d798fb9",
+    "3ff246111b0a3e98",
+    "3ffb05c9332d64e4",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6b846eb20ff15",
+    "3fc184f09935ba3c",
+    "3ff265482d5a41cd",
+    "3ffb1b2fb1c70d2d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff6328666ec61b8",
+    "3fc0806985f63de1",
+    "3ff2200f8ac645d9",
+    "3ffa569d9549e4d5",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff688484a5e01a8",
+    "3fc050aa0fd86aa7",
+    "3ff28209f39d263e",
+    "3ffa99590e8d0493",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule cluster False False fold": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb534fae8e7d8d6",
+    "4018490ac1477af4",
+    "4019991344362f09",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb547bdc2f3375d",
+    "401848e278f49364",
+    "401997ed5f3734bc",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb534fae8e7d8d6",
+    "4018490ac1477af4",
+    "4019991344362f09",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "40190a3b800176da",
+    "3fb83ceca51cdf7c",
+    "40184ac9d8139dae",
+    "4019cacbb4857b38",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "401906eda6e69d9a",
+    "3fb756038d0bcad1",
+    "40184ec47a5a6e3e",
+    "4019c03a2fd71325",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018fd3eb1969bee",
+    "3fb691c7aeeac736",
+    "40184b2292dc61a8",
+    "4019b0934743de86",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "40190b4ecf400211",
+    "3fb82381eb102bc6",
+    "40184ca58f30b474",
+    "4019cb1076446cb1",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "ate cluster False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcfda81912d4",
+    "3fbdfa6b13fdadea",
+    "3ff228716087d352",
+    "3ff99f8f089c3d2f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcfda81912d4",
+    "3fbdeccea090be3b",
+    "3ff22d39e3435d8b",
+    "3ff99ac0284db68f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6af3d8ae95d4e",
+    "3fc162424e735f69",
+    "3ff264f30fd36522",
+    "3ffb0a6b4c2b34d5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6bd03bd197eae",
+    "3fc09b10d0efad1a",
+    "3ff2a3f681955bf2",
+    "3ffae530e9e18e17",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff66a4235de3e63",
+    "3fbfcc1aed271550",
+    "3ff27e54e4927637",
+    "3ffa6509fb6c8e6c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff68e04a3eff4b8",
+    "3fc14fe4ff7102fa",
+    "3ff2485cba130128",
+    "3ffae4e9eedf5174",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot cluster False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcfda81912d4",
+    "3fbdfa6b13fdadea",
+    "3ff228716087d352",
+    "3ff99f8f089c3d2f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff3da98fa7c09f3",
+    "3ff728ab6fe506e4",
+    "3ff4de61ee1702c4",
+    "3ff471b19af6426a",
+    "3ff3e5ee06853496",
+    "3ff6fcb2b95bf9c8"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcfda81912d4",
+    "3fbdeccea090be3b",
+    "3ff22d39e3435d8b",
+    "3ff99ac0284db68f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6af3d8ae95d4e",
+    "3fc162424e735f69",
+    "3ff264f30fd36522",
+    "3ffb0a6b4c2b34d5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6bd03bd197eae",
+    "3fc09b10d0efad1a",
+    "3ff2a3f681955bf2",
+    "3ffae530e9e18e17",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff66a4235de3e63",
+    "3fbfcc1aed271550",
+    "3ff27e54e4927637",
+    "3ffa6509fb6c8e6c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff68e04a3eff4b8",
+    "3fc14fe4ff7102fa",
+    "3ff2485cba130128",
+    "3ffae4e9eedf5174",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms cluster False False pooled": {
+  "estimate": {
+   "att": [
+    "3ff5db05a48decca",
+    "3fbdf88bfe740c74",
+    "3ff229d1b1ca7ab8",
+    "3ff99a64e99cc8fa",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5df4254c83dd1",
+    "3fbe0f57ee644ef2",
+    "3ff22b37fe23ce0c",
+    "3ff9a12b89060f75",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5db05a48decca",
+    "3fbddf60ca6a4926",
+    "3ff22ceb7379df8e",
+    "3ff9973f41cc4c66",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5df4254c83dd1",
+    "3fbe014cfb3baceb",
+    "3ff22cf2e0e1684c",
+    "3ff99f6a2b76bbc1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff6b04d1ed050c4",
+    "3fc159f6d27d3d7b",
+    "3ff267ef635d1924",
+    "3ffb0b3eb18e8a58",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6a0dbf2451387",
+    "3fc173c211185657",
+    "3ff25226bd6d7ec3",
+    "3ffb01d57b0fb44b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "att": [
+    "3ff6b8163639cce6",
+    "3fc0916f15ebd3cd",
+    "3ff2a1634d5c9652",
+    "3ffadfe61a3b1852",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6756630945184",
+    "3fc0f8444220fd7c",
+    "3ff2441ef08179b9",
+    "3ffaba92890cf3fd",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "att": [
+    "3ff66d6809097074",
+    "3fbf9e82037d3488",
+    "3ff2874ffaeb7298",
+    "3ffa62e99a82be05",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6466771a9fe82",
+    "3fc015dfed3bd3d2",
+    "3ff24e1cec1b5f3e",
+    "3ffa4fef9d532d8a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "att": [
+    "3ff68eeca9c3476e",
+    "3fc147bfcbf0a479",
+    "3ff24b2d3b238d9a",
+    "3ffae553c04ddcec",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff683e06484b0c9",
+    "3fc15fcb3165e144",
+    "3ff23a34a2762902",
+    "3ffadfdfc37d8489",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "rule cluster False False pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb55374a3629450",
+    "4018432a05c39049",
+    "401995358224ea51",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb55374a3629450",
+    "4018432a05c39049",
+    "401995358224ea51",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "401903b20f56ead7",
+    "3fb867b16c3a59bb",
+    "401842e51743e58d",
+    "4019c5c01072983c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "4018ff3f4aab15f0",
+    "3fb7795fdff5580a",
+    "401845f90156e370",
+    "4019b9cbe6fdc4c1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f694153e06f6",
+    "3fb6b332df4792dd",
+    "4018436a41498b12",
+    "4019ab14a4373d53",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "401904d084bd050e",
+    "3fb84e208d46362f",
+    "401844cd2f8f5504",
+    "4019c60e64b98b5f",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "selector cluster False False pooled": [
+  "CapabilityError",
+  "C-TMLE with strategy='greedy' has no clustered result. The search"
+ ],
+ "ate cluster False True fold": {
+  "estimate": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdcd4c05439636",
+    "3ff25ed08533b05c",
+    "3ff9bcc1b042bcba",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdbfb8a6d0c38f",
+    "3ff26508a0becd01",
+    "3ff9b68994b7a015",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdbfb8a6d0c38f",
+    "3ff26508a0becd01",
+    "3ff9b68994b7a015",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ate": [
+    "3ff6c454991af844",
+    "3fbf782c988a0859",
+    "3ff2e4f4e5f7eb22",
+    "3ffaa3b44c3e0566",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff61e303b83c5ea",
+    "3fbf1345c3ed9390",
+    "3ff24b64b4bebdf3",
+    "3ff9f0fbc248cde1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "boot cluster False True fold": {
+  "estimate": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdcd4c05439636",
+    "3ff25ed08533b05c",
+    "3ff9bcc1b042bcba",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff4302c874594fc",
+    "3ff722b077b977fb",
+    "3ff47a2079979b5d",
+    "3ff45a60807224cb",
+    "3ff43356d38f52f8",
+    "3ff6efa5ab10876f"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdbfb8a6d0c38f",
+    "3ff26508a0becd01",
+    "3ff9b68994b7a015",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff60dc91abb368b",
+    "3fbdbfb8a6d0c38f",
+    "3ff26508a0becd01",
+    "3ff9b68994b7a015",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ate": [
+    "3ff6c454991af844",
+    "3fbf782c988a0859",
+    "3ff2e4f4e5f7eb22",
+    "3ffaa3b44c3e0566",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff61e303b83c5ea",
+    "3fbf1345c3ed9390",
+    "3ff24b64b4bebdf3",
+    "3ff9f0fbc248cde1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "arms cluster False True fold": [
+  "CapabilityError",
+  "cv_evaluation=True cannot be used with these clusters for att: th"
+ ],
+ "rule cluster False True fold": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb547bdc2f3375d",
+    "401848e278f49364",
+    "401997ed5f3734bc",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb547bdc2f3375d",
+    "401848e278f49364",
+    "401997ed5f3734bc",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018f067ec15e410",
+    "3fb547bdc2f3375d",
+    "401848e278f49364",
+    "401997ed5f3734bc",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "40190474a1535926",
+    "3fb95a1f2d65cc61",
+    "40183cca728ec4f1",
+    "4019cc1ed017ed5b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f86e15241153",
+    "3fb71934ae0f08e8",
+    "4018428b38b0c332",
+    "4019ae50f1975f74",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "ate cluster False True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbe1f2ffc2fcacf",
+    "3ff223e5f445f16a",
+    "3ff996155bec3442",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbe118dd8afa2d9",
+    "3ff22a2c61171af2",
+    "3ff98fceef1b0aba",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbe118dd8afa2d9",
+    "3ff22a2c61171af2",
+    "3ff98fceef1b0aba",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ate": [
+    "3ff6c945a2873a47",
+    "3fbfba5087aa3206",
+    "3ff2e1c254c87ce2",
+    "3ffab0c8f045f7ac",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff64db92b7435fd",
+    "3fbf6927cd1decc9",
+    "3ff2705c8a9b2964",
+    "3ffa2b15cc4d4296",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "boot cluster False True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbe1f2ffc2fcacf",
+    "3ff223e5f445f16a",
+    "3ff996155bec3442",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff3da98fa7c09f0",
+    "3ff728ab6fe506e8",
+    "3ff4de61ee1702c3",
+    "3ff471b19af6426e",
+    "3ff3e5ee06853493",
+    "3ff6fcb2b95bf9cc"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbe118dd8afa2d9",
+    "3ff22a2c61171af2",
+    "3ff98fceef1b0aba",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcfda81912d6",
+    "3fbe118dd8afa2d9",
+    "3ff22a2c61171af2",
+    "3ff98fceef1b0aba",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ate": [
+    "3ff6c945a2873a47",
+    "3fbfba5087aa3206",
+    "3ff2e1c254c87ce2",
+    "3ffab0c8f045f7ac",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff64db92b7435fd",
+    "3fbf6927cd1decc9",
+    "3ff2705c8a9b2964",
+    "3ffa2b15cc4d4296",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "arms cluster False True pooled": [
+  "CapabilityError",
+  "cv_evaluation=True cannot be used with these clusters for att: th"
+ ],
+ "rule cluster False True pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb56428dcdf55c2",
+    "4018431848a074ce",
+    "401993e29c4cb276",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb56428dcdf55c2",
+    "4018431848a074ce",
+    "401993e29c4cb276",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018eb7d727693a2",
+    "3fb56428dcdf55c2",
+    "4018431848a074ce",
+    "401993e29c4cb276",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "4018fc67c94eac33",
+    "3fb9729fdad69392",
+    "401833fca0e15f90",
+    "4019c4d2f1bbf8d6",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f1d523d8f294",
+    "3fb73338a08f5c51",
+    "40183b256c67d7f9",
+    "4019a884db4a0d2f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "ate cluster True False fold": {
+  "estimate": {
+   "ate": [
+    "3ff555a8cf929d80",
+    "3fbc9dd5f6413476",
+    "3ff1cc226a22fccc",
+    "3ff8e350f01f3060",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff553d4f91a6aeb",
+    "3fbcbb1915da88f2",
+    "3ff1cb195c358cf1",
+    "3ff8dc9095ff48e5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff555a8cf929d80",
+    "3fbc90e83fe89b08",
+    "3ff1d28e846efcbc",
+    "3ff8dce2f7f4e4db",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6d9cb43ce256a",
+    "3fc12815dbaa4728",
+    "3ff29d7fcea99980",
+    "3ffb27bd229972d8",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6bd4e5bbe8061",
+    "3fc06afde1aad929",
+    "3ff2afbaa85f4715",
+    "3ffad920be352132",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff65ac680b9e876",
+    "3fbf68ad321b8b4d",
+    "3ff27ad74ffe1bf6",
+    "3ffa4a05543ea606",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6cc343bd6997e",
+    "3fc10f6285476745",
+    "3ff29616723455db",
+    "3ffb13eb6065a8c7",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot cluster True False fold": {
+  "estimate": {
+   "ate": [
+    "3ff555a8cf929d80",
+    "3fbc9dd5f6413476",
+    "3ff1cc226a22fccc",
+    "3ff8e350f01f3060",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff3c6d7064adac3",
+    "3ff66d74fe9b1080",
+    "3ff3e90d71bc9582",
+    "3ff41dc2075b032e",
+    "3ff3c967e7f3625e",
+    "3ff641145f430f80"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff553d4f91a6aeb",
+    "3fbcbb1915da88f2",
+    "3ff1cb195c358cf1",
+    "3ff8dc9095ff48e5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff555a8cf929d80",
+    "3fbc90e83fe89b08",
+    "3ff1d28e846efcbc",
+    "3ff8dce2f7f4e4db",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6d9cb43ce256a",
+    "3fc12815dbaa4728",
+    "3ff29d7fcea99980",
+    "3ffb27bd229972d8",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6bd4e5bbe8061",
+    "3fc06afde1aad929",
+    "3ff2afbaa85f4715",
+    "3ffad920be352132",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff65ac680b9e876",
+    "3fbf68ad321b8b4d",
+    "3ff27ad74ffe1bf6",
+    "3ffa4a05543ea606",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6cc343bd6997e",
+    "3fc10f6285476745",
+    "3ff29616723455db",
+    "3ffb13eb6065a8c7",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms cluster True False fold": {
+  "estimate": {
+   "att": [
+    "3ff52e4e89441e0e",
+    "3fbd18239942323c",
+    "3ff199e8a82de4bb",
+    "3ff8c76d5af84988",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff52c57739f94a8",
+    "3fbdadad9c0a1524",
+    "3ff1857efd8b9ac3",
+    "3ff8d7eb2f60223e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff52b511deccb03",
+    "3fbd0a470e40689f",
+    "3ff198d824d4d357",
+    "3ff8bdca1704c2af",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff52d2d82a8cef5",
+    "3fbddd399028d933",
+    "3ff180c1d1b5e86e",
+    "3ff8d999339bb57c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff52e4e89441e0e",
+    "3fbd00b6d3a62041",
+    "3ff19da5f2c743af",
+    "3ff8c3ac43023283",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff52c57739f94a8",
+    "3fbd9f6e53c2661c",
+    "3ff1874a4a970a6e",
+    "3ff8d61d9cdb60d4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff69f08504709b2",
+    "3fc1870681f0eb29",
+    "3ff24b97a07b2ce2",
+    "3ffb05c17d8261fa",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6b7b73f07005e",
+    "3fc17b7e0e3f3655",
+    "3ff26728301f622b",
+    "3ffb182bd29d7aa9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff637c80645fc39",
+    "3fc07b4277da1d85",
+    "3ff226b953bed926",
+    "3ffa5a4c942552d3",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff68869a5316a44",
+    "3fc0489f48a65537",
+    "3ff2844139466efe",
+    "3ffa979545cd7113",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule cluster True False fold": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018dc26c2374d00",
+    "3fb51fed770044c1",
+    "40183563657d6c85",
+    "401984273015779c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018dcb136150303",
+    "3fb530dcb9e3db0c",
+    "401835de0fbc204f",
+    "401983845c6de5b7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018dc26c2374d00",
+    "3fb51fed770044c1",
+    "40183563657d6c85",
+    "401984273015779c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "401909f1bc6f7da6",
+    "3fb840b0274da688",
+    "40184a5c9dc135a3",
+    "4019caa366d83ae0",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "401906ac53719ee5",
+    "3fb75bdb4d5e0920",
+    "40184e51421848a3",
+    "4019c020c39a85f7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018fd8871c6c4ec",
+    "3fb6970d77fc2120",
+    "40184b3f0ae01a71",
+    "4019b0ff41bf86f1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "40190b2b53ada08d",
+    "3fb8275e87409799",
+    "40184c5de7881dec",
+    "4019cb0e7a9c2983",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "ate cluster True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff52cdcff08007f",
+    "3fbd09d51a9fa43d",
+    "3ff195fd37da9100",
+    "3ff8c851a0191425",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff52cdcff08007f",
+    "3fbcfca234f4ffb8",
+    "3ff19c7d27135c97",
+    "3ff8c1cf9bc7cfae",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6b235c89f8f2a",
+    "3fc157efe24ba9c4",
+    "3ff26aa9102c9bd0",
+    "3ffb09f1922d9d78",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6bd5fe6350aa8",
+    "3fc093b95cb5a3c0",
+    "3ff2a640dcee1844",
+    "3ffae3392eed5d1f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff67144bed46d15",
+    "3fbfbc54b9e43d22",
+    "3ff2876e5e187462",
+    "3ffa69686bdc36fb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff69328b3b0a434",
+    "3fc144aca224615a",
+    "3ff250751eb1bf0b",
+    "3ffae663f984b4d9",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot cluster True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff52cdcff08007f",
+    "3fbd09d51a9fa43d",
+    "3ff195fd37da9100",
+    "3ff8c851a0191425",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff37298d238c750",
+    "3ff659a30ac0588a",
+    "3ff480491b0bda12",
+    "3ff443629e2e73f6",
+    "3ff382418e519aa9",
+    "3ff63622b25f9bdb"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff52cdcff08007f",
+    "3fbcfca234f4ffb8",
+    "3ff19c7d27135c97",
+    "3ff8c1cf9bc7cfae",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6b235c89f8f2a",
+    "3fc157efe24ba9c4",
+    "3ff26aa9102c9bd0",
+    "3ffb09f1922d9d78",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6bd5fe6350aa8",
+    "3fc093b95cb5a3c0",
+    "3ff2a640dcee1844",
+    "3ffae3392eed5d1f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff67144bed46d15",
+    "3fbfbc54b9e43d22",
+    "3ff2876e5e187462",
+    "3ffa69686bdc36fb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff69328b3b0a434",
+    "3fc144aca224615a",
+    "3ff250751eb1bf0b",
+    "3ffae663f984b4d9",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms cluster True False pooled": {
+  "estimate": {
+   "att": [
+    "3ff528da8287efba",
+    "3fbd07b5e306dee4",
+    "3ff196744cf41a37",
+    "3ff8bfc13cdee226",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5318a16f3c3b8",
+    "3fbd1f2d57aa7e73",
+    "3ff19c40272b93e1",
+    "3ff8cb846a7308d4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff528da8287efba",
+    "3fbcf0144b10d6ff",
+    "3ff19a13944da959",
+    "3ff8bc1e4b57b122",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5318a16f3c3b8",
+    "3fbd108fc3a9b0e8",
+    "3ff19ea25b6bcab5",
+    "3ff8c91fdbc05140",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff6afbb0f2acba2",
+    "3fc15164f98751a0",
+    "3ff269b97043b400",
+    "3ffb079c83841fc6",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6a3890e66d721",
+    "3fc169e35397772e",
+    "3ff2575cf3031c33",
+    "3ffb01edc27816a4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "att": [
+    "3ff6ac02702e8986",
+    "3fc08e3d6d55e807",
+    "3ff2962fe876afc2",
+    "3ffad2f03d06af28",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff678ad5c04c15b",
+    "3fc0edb7869dc526",
+    "3ff24a1cd54b8a20",
+    "3ffabb2ae0ba847e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "att": [
+    "3ff66bc2048d0c7a",
+    "3fbf932d2cc7f8fe",
+    "3ff28736b908030b",
+    "3ffa5f6564448f04",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff64d8d603ffaac",
+    "3fc00cbc87635839",
+    "3ff2579babe0459a",
+    "3ffa54c0e5787b74",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "att": [
+    "3ff6911b225850b3",
+    "3fc13e0c3f36a0b8",
+    "3ff24ffc10f32e90",
+    "3ffae42f02dc06fe",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff68896a4f2b64a",
+    "3fc1553404683f1f",
+    "3ff2419f797640e1",
+    "3ffae1d3f2f74225",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "rule cluster True False pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018d903ad5f0666",
+    "3fb53e888fbdb845",
+    "40183148b7961393",
+    "4019821b56364e8a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018d903ad5f0666",
+    "3fb53e888fbdb845",
+    "40183148b7961393",
+    "4019821b56364e8a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "4019043dfccb1775",
+    "3fb86a6f3c091436",
+    "40184355dc23618a",
+    "4019c6667a8d4e51",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "40190031cf6b970e",
+    "3fb77e3cc186e62d",
+    "401846c17bae65e7",
+    "4019badd7012a189",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f7d84dc34584",
+    "3fb6b7ae90630e23",
+    "40184487910a2597",
+    "4019ac747271b32a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "40190590a937fd42",
+    "3fb851055921dbdb",
+    "401845710d563e6d",
+    "4019c6e938561803",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "selector cluster True False pooled": [
+  "CapabilityError",
+  "C-TMLE with strategy='greedy' has no clustered result. The search"
+ ],
+ "ate cluster True True fold": {
+  "estimate": {
+   "ate": [
+    "3ff553d4f91a6aeb",
+    "3fbcc6b2dfacdf08",
+    "3ff1c54188c9b027",
+    "3ff8e268696b25af",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff553d4f91a6aeb",
+    "3fbcbb1915da88f2",
+    "3ff1cb195c358cf1",
+    "3ff8dc9095ff48e5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff553d4f91a6aeb",
+    "3fbcbb1915da88f2",
+    "3ff1cb195c358cf1",
+    "3ff8dc9095ff48e5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ate": [
+    "3ff6a7fc70f6826b",
+    "3fbf6640daf1c806",
+    "3ff2cad14c4de6cd",
+    "3ffa8527959f1e09",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff62baf82150f13",
+    "3fbf0482528ab082",
+    "3ff25ab4fe79038a",
+    "3ff9fcaa05b11a9c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "boot cluster True True fold": {
+  "estimate": {
+   "ate": [
+    "3ff553d4f91a6aeb",
+    "3fbcc6b2dfacdf08",
+    "3ff1c54188c9b027",
+    "3ff8e268696b25af",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff3ce7d2b687f6d",
+    "3ff66f44399f180f",
+    "3ff3e47fa3ae0d6d",
+    "3ff41efbde8fd14b",
+    "3ff3d023c13a83ad",
+    "3ff642d865fdf2c0"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff553d4f91a6aeb",
+    "3fbcbb1915da88f2",
+    "3ff1cb195c358cf1",
+    "3ff8dc9095ff48e5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff553d4f91a6aeb",
+    "3fbcbb1915da88f2",
+    "3ff1cb195c358cf1",
+    "3ff8dc9095ff48e5",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ate": [
+    "3ff6a7fc70f6826b",
+    "3fbf6640daf1c806",
+    "3ff2cad14c4de6cd",
+    "3ffa8527959f1e09",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff62baf82150f13",
+    "3fbf0482528ab082",
+    "3ff25ab4fe79038a",
+    "3ff9fcaa05b11a9c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "arms cluster True True fold": [
+  "CapabilityError",
+  "cv_evaluation=True cannot be used with these clusters for att: th"
+ ],
+ "rule cluster True True fold": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018dcb136150303",
+    "3fb530dcb9e3db0c",
+    "401835de0fbc204f",
+    "401983845c6de5b7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018dcb136150303",
+    "3fb530dcb9e3db0c",
+    "401835de0fbc204f",
+    "401983845c6de5b7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018dcb136150303",
+    "3fb530dcb9e3db0c",
+    "401835de0fbc204f",
+    "401983845c6de5b7",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "401904399e782b64",
+    "3fb9645bb13df2c7",
+    "40183c3ed156e68a",
+    "4019cc346b99703e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f8ee858d36c5",
+    "3fb7202ab2ae1e98",
+    "401842d4d8cde761",
+    "4019af08324c8629",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "ate cluster True True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff52ba67dd74c52",
+    "3fbd313cfbaff0b9",
+    "3ff18fe7c7cec13f",
+    "3ff8c76533dfd765",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff52ba67dd74c52",
+    "3fbd259707920380",
+    "3ff195d173e42488",
+    "3ff8c17b87ca741c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff52ba67dd74c52",
+    "3fbd259707920380",
+    "3ff195d173e42488",
+    "3ff8c17b87ca741c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ate": [
+    "3ff6c733b4d3ca38",
+    "3fbfac65db0ca060",
+    "3ff2e166d1251d87",
+    "3ffaad00988276e9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff6567292f6b272",
+    "3fbf5a92825a08a5",
+    "3ff27ae147a31db9",
+    "3ffa3203de4a472b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "boot cluster True True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff52ba67dd74c52",
+    "3fbd313cfbaff0b9",
+    "3ff18fe7c7cec13f",
+    "3ff8c76533dfd765",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff37a1d4e5732bb",
+    "3ff65b2c52b96e80",
+    "3ff47c82a73f06b3",
+    "3ff44609f8f4cf39",
+    "3ff38968a7efd1ab",
+    "3ff63745ff76a6b7"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff52ba67dd74c52",
+    "3fbd259707920380",
+    "3ff195d173e42488",
+    "3ff8c17b87ca741c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff52ba67dd74c52",
+    "3fbd259707920380",
+    "3ff195d173e42488",
+    "3ff8c17b87ca741c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ate": [
+    "3ff6c733b4d3ca38",
+    "3fbfac65db0ca060",
+    "3ff2e166d1251d87",
+    "3ffaad00988276e9",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff6567292f6b272",
+    "3fbf5a92825a08a5",
+    "3ff27ae147a31db9",
+    "3ffa3203de4a472b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "arms cluster True True pooled": [
+  "CapabilityError",
+  "cv_evaluation=True cannot be used with these clusters for att: th"
+ ],
+ "rule cluster True True pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018d99bcc699f66",
+    "3fb54daf40f0a28e",
+    "401831e5beb69fb4",
+    "40198151da1c9f18",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018d99bcc699f66",
+    "3fb54daf40f0a28e",
+    "401831e5beb69fb4",
+    "40198151da1c9f18",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018d99bcc699f66",
+    "3fb54daf40f0a28e",
+    "401831e5beb69fb4",
+    "40198151da1c9f18",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "CapabilityError",
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "4018fd888e5ef004",
+    "3fb97c3438f97c16",
+    "401834d1f3db91db",
+    "4019c63f28e24e2d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018f35658850c46",
+    "3fb739b8eaa48670",
+    "40183c736fd2686d",
+    "4019aa394137b01f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "CapabilityError"
+ },
+ "ate strata False False fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "boot strata False False fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "arms strata False False fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "rule strata False False fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "ate strata False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcda83c43522",
+    "3fbe547c39c2eba3",
+    "3ff21d282b172b9a",
+    "3ff9ab92ff839548",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff433b8ad834f18",
+    "3fc4f75574d47f26",
+    "3fedf280b2033d46",
+    "3ff96fa6bac39608",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff785fc5a051b26",
+    "3fc626b642fddf1b",
+    "3ff1feb83c7f16ff",
+    "3ffd4433e49a4cef",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcda83c43522",
+    "3fbe1f4e4b1294b4",
+    "3ff2269bf81ab7ad",
+    "3ff9a204dad7104e",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff433b8ad834f18",
+    "3fc4af555bd00cd4",
+    "3fee3340b71eed40",
+    "3ff94f41b4cd88c9",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff785fc5a051b26",
+    "3fc5d7dd08c9a5cb",
+    "3ff21691e06e0e62",
+    "3ffd2b96a6da346a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6b65f4f228b8e",
+    "3fc16a96f825e0f7",
+    "3ff269c20a9f380c",
+    "3ffb14fedc8ab068",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff439b9513547c6",
+    "3fc8e13a9558fcc1",
+    "3fec16537444adc8",
+    "3ffa5fe36fe17842",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff8ecd6c8403cc2",
+    "3fc83f5d91d982b8",
+    "3ff2df999c34ee97",
+    "3fff3dc9f9ee173a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6cfd7666f500a",
+    "3fc0c5f44f1ab0a8",
+    "3ff2ab1bb505ca6b",
+    "3ffb0618f123a2cd",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff574741f6a55c6",
+    "3fc79013729ef309",
+    "3fef297651c5fac7",
+    "3ffb4ab30eec8d38",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff814e5aab7a092",
+    "3fc7cd56e9032960",
+    "3ff221d9d7fbbec2",
+    "3ffe4dd458fc5336",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff68f1f3bf74257",
+    "3fc006ecf1496f68",
+    "3ff29afe17cc2771",
+    "3ffa9073f9610ace",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff574741f6a55c6",
+    "3fc79013729ef30f",
+    "3fef297651c5fac4",
+    "3ffb4ab30eec8d3a",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff785fc5a051b28",
+    "3fc5d7dd08c9a5e0",
+    "3ff21691e06e0e5e",
+    "3ffd2b96a6da3471",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff69781cb1217f6",
+    "3fc153ec099fcc58",
+    "3ff250a1bd71e713",
+    "3ffaf089d0aed456",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff439b9513547c6",
+    "3fc8e13a9558fcbd",
+    "3fec16537444adca",
+    "3ffa5fe36fe17840",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff8ae4cc6a707b0",
+    "3fc806ead5e252f3",
+    "3ff2afbf63d25984",
+    "3ffef11c44e86f46",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot strata False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcda83c43522",
+    "3fbe547c39c2eba3",
+    "3ff21d282b172b9a",
+    "3ff9ab92ff839548",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff433b8ad834f18",
+    "3fc4f75574d47f26",
+    "3fedf280b2033d46",
+    "3ff96fa6bac39608",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff785fc5a051b26",
+    "3fc626b642fddf1b",
+    "3ff1feb83c7f16ff",
+    "3ffd4433e49a4cef",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff3fccb8ec5be0e",
+    "3ff724b5e9faf21c",
+    "3ff4d806815eccb5",
+    "3ff480775e6346cd",
+    "3ff406aba4be5b83",
+    "3ff6f88f2888d5b4"
+   ],
+   "ate[S=0]": [
+    "3ff2e1f6ac4ab0e0",
+    "3ff93515b5f37da0",
+    "3ff59b721c83e98a",
+    "3ff2176ffbdc79bf",
+    "3ff226a07c4b2448",
+    "3ff8eff63da4b8eb"
+   ],
+   "ate[S=1]": [
+    "3ff5271fd5559054",
+    "3ff4a78db0402bb8",
+    "3ff43c642911b8da",
+    "3ff75e987271e893",
+    "3ff4446daccece44",
+    "3ff734090042fb8e"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5dcda83c43522",
+    "3fbe1f4e4b1294b4",
+    "3ff2269bf81ab7ad",
+    "3ff9a204dad7104e",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff433b8ad834f18",
+    "3fc4af555bd00cd4",
+    "3fee3340b71eed40",
+    "3ff94f41b4cd88c9",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff785fc5a051b26",
+    "3fc5d7dd08c9a5cb",
+    "3ff21691e06e0e62",
+    "3ffd2b96a6da346a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6b65f4f228b8e",
+    "3fc16a96f825e0f7",
+    "3ff269c20a9f380c",
+    "3ffb14fedc8ab068",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff439b9513547c6",
+    "3fc8e13a9558fcc1",
+    "3fec16537444adc8",
+    "3ffa5fe36fe17842",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff8ecd6c8403cc2",
+    "3fc83f5d91d982b8",
+    "3ff2df999c34ee97",
+    "3fff3dc9f9ee173a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6cfd7666f500a",
+    "3fc0c5f44f1ab0a8",
+    "3ff2ab1bb505ca6b",
+    "3ffb0618f123a2cd",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff574741f6a55c6",
+    "3fc79013729ef309",
+    "3fef297651c5fac7",
+    "3ffb4ab30eec8d38",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff814e5aab7a092",
+    "3fc7cd56e9032960",
+    "3ff221d9d7fbbec2",
+    "3ffe4dd458fc5336",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff68f1f3bf74257",
+    "3fc006ecf1496f68",
+    "3ff29afe17cc2771",
+    "3ffa9073f9610ace",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff574741f6a55c6",
+    "3fc79013729ef30f",
+    "3fef297651c5fac4",
+    "3ffb4ab30eec8d3a",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff785fc5a051b28",
+    "3fc5d7dd08c9a5e0",
+    "3ff21691e06e0e5e",
+    "3ffd2b96a6da3471",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff69781cb1217f6",
+    "3fc153ec099fcc58",
+    "3ff250a1bd71e713",
+    "3ffaf089d0aed456",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff439b9513547c6",
+    "3fc8e13a9558fcbd",
+    "3fec16537444adca",
+    "3ffa5fe36fe17840",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff8ae4cc6a707b0",
+    "3fc806ead5e252f3",
+    "3ff2afbf63d25984",
+    "3ffef11c44e86f46",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms strata False False pooled": {
+  "estimate": {
+   "att": [
+    "3ff5e3a47d48bf1f",
+    "3fbe62a553d075df",
+    "3ff2250f6e4f8448",
+    "3ff9b1862d4de2f2",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff4387d74576ada",
+    "3fc4fa3b2cee7e37",
+    "3fee139f284775cb",
+    "3ff969dac2321c17",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff77f5b13c87c4d",
+    "3fc6213afd5ce1d3",
+    "3ff1fd8fd43aaf10",
+    "3ffd382f8df63a53",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5d31d04d880fb",
+    "3fbe5f4cc776866d",
+    "3ff214fb071dd934",
+    "3ff9a025735061ac",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff42f7c1db9193a",
+    "3fc4f63b67095f13",
+    "3fee039b5e694701",
+    "3ff95d46952b6a81",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff78987fdf57e96",
+    "3fc6302b60bff592",
+    "3ff20412c6e36c4a",
+    "3ffd473af288d8ab",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5e3a47d48bf1f",
+    "3fbe2d25f51384b4",
+    "3ff22ba725670a0a",
+    "3ff9aad386737840",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff4387d74576ada",
+    "3fc4b2184974feea",
+    "3fee3b89e6f8228e",
+    "3ff955dc26f4a991",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff77f5b13c87c4d",
+    "3fc5d25f9472442a",
+    "3ff2112f78835a12",
+    "3ffd23cbcc4c916f",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5d31d04d880fb",
+    "3fbe2a0426813a8e",
+    "3ff21b8bee90ec33",
+    "3ff9997a67fc5174",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff42f7c1db9193a",
+    "3fc4ae330acf0477",
+    "3fee2b2500ba6984",
+    "3ff9498163ac4340",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff78987fdf57e96",
+    "3fc5e1283635d016",
+    "3ff217bc1ef8f953",
+    "3ffd32c953e333f4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff6bbab7b713f7c",
+    "3fc1859293d21e8b",
+    "3ff268dbcb44314e",
+    "3ffb1ffab3645c15",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff43f1300c5f78f",
+    "3fc8f9883c67e2c7",
+    "3fec23aea080cb7c",
+    "3ffa6b040608142b",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff8ef82fe08f439",
+    "3fc83d3523f39e67",
+    "3ff2e2e05e050b3c",
+    "3fff3e5284d5906b",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6a46f5f6758e2",
+    "3fc176e8a1356741",
+    "3ff254759395047d",
+    "3ffb08ec9c2e31af",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff41aebcf81045d",
+    "3fc9019584887447",
+    "3febd129fa5b9672",
+    "3ffa48dd0d8bf03e",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff8e9943e78ccea",
+    "3fc8458339e34c03",
+    "3ff2dae1adffaa68",
+    "3fff3c80330d9325",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "att": [
+    "3ff6c2b8658efdef",
+    "3fc0ccb2136e7d47",
+    "3ff29c40b7ca4a94",
+    "3ffafd2846fb58ce",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff56c81380b343c",
+    "3fc7ab4d6f8607f2",
+    "3fef1b4b2041d3da",
+    "3ffb4e9919ea0c2e",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff80c910ccd3ec9",
+    "3fc7c2386162311a",
+    "3ff21b5f6eedef1a",
+    "3ffe477d98fcbb0d",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff68969ad21e614",
+    "3fc0f31bd60b50b1",
+    "3ff25928ea6942c2",
+    "3ffacf0fe8346e7e",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff502bd5b1200af",
+    "3fc7dac11580184d",
+    "3fee23ada0c54796",
+    "3ffaea0d9466d4dc",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff7e6f662588ae6",
+    "3fc7f4c3ad63fb4d",
+    "3ff1ea19baa31d3f",
+    "3ffe2efbf61ddd6b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "att": [
+    "3ff67ad0bdec5f36",
+    "3fc01935b8e344fb",
+    "3ff2822845a26dd8",
+    "3ffa813eb699ea64",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff56c81380b343c",
+    "3fc7ab4d6f8607f8",
+    "3fef1b4b2041d3d7",
+    "3ffb4e9919ea0c30",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff77f5b13c87c4c",
+    "3fc5d25f94724449",
+    "3ff2112f78835a08",
+    "3ffd23cbcc4c9177",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff671fc5819ae23",
+    "3fc026e8bb621307",
+    "3ff2755f5a182653",
+    "3ffa803ee9ca166f",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff502bd5b1200b0",
+    "3fc7dac115801859",
+    "3fee23ada0c54792",
+    "3ffaea0d9466d4e1",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff78987fdf57e96",
+    "3fc5e1283635d022",
+    "3ff217bc1ef8f950",
+    "3ffd32c953e333f6",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "att": [
+    "3ff698d72c335a01",
+    "3fc16ea3bc8cc21c",
+    "3ff24be73261c6e2",
+    "3ffaf708829f21fa",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff43f1300c5f78f",
+    "3fc8f9883c67e2bf",
+    "3fec23aea080cb80",
+    "3ffa6b0406081429",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff8add5614b1798",
+    "3fc8067440546d34",
+    "3ff2afaaf4396697",
+    "3ffeed9f39571196",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff68baa613db09a",
+    "3fc15ebc235cbfb8",
+    "3ff241ca63f6ef2a",
+    "3ffaea041b0dbb78",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff41aebcf81045d",
+    "3fc9019584887443",
+    "3febd129fa5b9675",
+    "3ffa48dd0d8bf03d",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff8b10280491bea",
+    "3fc80c79edc7bf5d",
+    "3ff2b14a858f569e",
+    "3ffef45018a7c9af",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "rule strata False False pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018ea2f8584bc93",
+    "3fb54e9e7499b2d0",
+    "401842019011655c",
+    "401993c4777eebda",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018d06f0ba0ec5b",
+    "3fbdc9f89317ec78",
+    "4017e364c0d88e8f",
+    "4019c109c91ebbcc",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "401903efff688ccb",
+    "3fbe76b2d92e2a16",
+    "4018121eba81e92a",
+    "4019f7cd5717a4a8",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018ea2f8584bc93",
+    "3fb54e9e7499b2d0",
+    "401842019011655c",
+    "401993c4777eebda",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018d06f0ba0ec5b",
+    "3fbdc9f89317ec78",
+    "4017e364c0d88e8f",
+    "4019c109c91ebbcc",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "401903efff688ccb",
+    "3fbe76b2d92e2a16",
+    "4018121eba81e92a",
+    "4019f7cd5717a4a8",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "4019041006c7b32e",
+    "3fb842ebda006990",
+    "401844657914156f",
+    "4019c50b270425b8",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018b9dc1e8e731e",
+    "3fc1f11d5cf51cb2",
+    "40179bcf679c74a2",
+    "4019da850fb6e304",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "40194615e587bdd0",
+    "3fc06ace9dc0a096",
+    "401840fe2d9b167c",
+    "401a4df7f65ded17",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "401901a844fa884e",
+    "3fb7702edfd61288",
+    "401848a922440722",
+    "4019bbe25e1cbffa",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018f31b400d1204",
+    "3fc0ed6c79044007",
+    "4017e5be8eccb7f7",
+    "401a038df9a8f673",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "40190f45d2bb78cd",
+    "3fc03cf7790ccfda",
+    "40180d79b608e824",
+    "401a12fa4196c40d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4018fc174b188cf3",
+    "3fb6a96eb2c908b4",
+    "4018493909823bcf",
+    "4019b036fd418edb",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018f31b400d1204",
+    "3fc0ed6c79044008",
+    "4017e5be8eccb7f7",
+    "401a038df9a8f673",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "401903efff688ccb",
+    "3fbe76b2d92e2a15",
+    "4018121eba81e92a",
+    "4019f7cd5717a4a8",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "401905cb24f28bb3",
+    "3fb82a2419022818",
+    "401846e43d6dba49",
+    "4019c5f953f6e228",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018b9dc1e8e731e",
+    "3fc1f11d5cf51cb1",
+    "40179bcf679c74a2",
+    "4019da850fb6e304",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "401948d42896e964",
+    "3fc04ae472a6a02b",
+    "401845b6fde4bb33",
+    "401a4e9e5f6f9c54",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "selector strata False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5dcda83c43526",
+    "3f8c47eda1585952",
+    "working_mechanism_plugin",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff433b8ad834f1b",
+    "3f9b07140b64d69b",
+    "working_mechanism_plugin",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff785fc5a051b26",
+    "3f9d62ffa6b7130e",
+    "working_mechanism_plugin",
+    "experimental"
+   ]
+  }
+ },
+ "ate strata False True fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "boot strata False True fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "arms strata False True fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "rule strata False True fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "ate strata False True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff578d39f257a8e",
+    "3fbe7a3fc88932fa",
+    "3ff1b4765b78dbc3",
+    "3ff943505c0bc053",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff400d42636de65",
+    "3fc5accb30def1f1",
+    "3fed26f54b1413e6",
+    "3ff9688ccd918b7f",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff6f0d3181416b8",
+    "3fc5ae45ff01a488",
+    "3ff1879dee68c6cc",
+    "3ffc7864b236e4ba",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff578d39f257a8e",
+    "3fbe44cfb3e0bb4b",
+    "3ff1be9bc032ab4a",
+    "3ff939203afd29f5",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff400d42636de65",
+    "3fc5625b9426892f",
+    "3fed629cf282c04a",
+    "3ff94acc4e0059ea",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff6f0d3181416b8",
+    "3fc5611a1a23dcb2",
+    "3ff1a4aeb2a87758",
+    "3ffc5ae7dc64d78f",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff578d39f257a8e",
+    "3fbe44cfb3e0bb4b",
+    "3ff1be9bc032ab4a",
+    "3ff939203afd29f5",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff400d42636de65",
+    "3fc5625b9426892f",
+    "3fed629cf282c04a",
+    "3ff94acc4e0059ea",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff6f0d3181416b8",
+    "3fc5611a1a23dcb2",
+    "3ff1a4aeb2a87758",
+    "3ffc5ae7dc64d78f",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": "DataError",
+  "arm": "DataError",
+  "cell": "DataError",
+  "one": "DataError"
+ },
+ "boot strata False True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff578d39f257a8e",
+    "3fbe7a3fc88932fa",
+    "3ff1b4765b78dbc3",
+    "3ff943505c0bc053",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff400d42636de65",
+    "3fc5accb30def1f1",
+    "3fed26f54b1413e6",
+    "3ff9688ccd918b7f",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff6f0d3181416b8",
+    "3fc5ae45ff01a488",
+    "3ff1879dee68c6cc",
+    "3ffc7864b236e4ba",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff44f04cd9e73a7",
+    "3ff6f7e931586b48",
+    "3ff4b657a6fe2cc6",
+    "3ff492d348530933",
+    "3ff4541ab06bfede",
+    "3ff6cc97e091a698"
+   ],
+   "ate[S=0]": [
+    "3ff320165db215d5",
+    "3ff924b7735feb1a",
+    "3ff592571ed1b594",
+    "3ff2254c34586bfa",
+    "3ff2381b5dd8bf1e",
+    "3ff8e0236d0873e3"
+   ],
+   "ate[S=1]": [
+    "3ff58e8c945523c3",
+    "3ff45877ffd6e7bb",
+    "3ff407226c5a4e63",
+    "3ff7764e9fa0b72e",
+    "3ff40d3c0a9d404a",
+    "3ff751b9ab94a5b9"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff578d39f257a8e",
+    "3fbe44cfb3e0bb4b",
+    "3ff1be9bc032ab4a",
+    "3ff939203afd29f5",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff400d42636de65",
+    "3fc5625b9426892f",
+    "3fed629cf282c04a",
+    "3ff94acc4e0059ea",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff6f0d3181416b8",
+    "3fc5611a1a23dcb2",
+    "3ff1a4aeb2a87758",
+    "3ffc5ae7dc64d78f",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff578d39f257a8e",
+    "3fbe44cfb3e0bb4b",
+    "3ff1be9bc032ab4a",
+    "3ff939203afd29f5",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff400d42636de65",
+    "3fc5625b9426892f",
+    "3fed629cf282c04a",
+    "3ff94acc4e0059ea",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff6f0d3181416b8",
+    "3fc5611a1a23dcb2",
+    "3ff1a4aeb2a87758",
+    "3ffc5ae7dc64d78f",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": "DataError",
+  "arm": "DataError",
+  "cell": "DataError",
+  "one": "DataError"
+ },
+ "arms strata False True pooled": [
+  "CapabilityError",
+  "cv_evaluation=True with baseline strata reports the arm means and"
+ ],
+ "rule strata False True pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018e379e3d82ac0",
+    "3fb6267b82773cf5",
+    "40183459ffe9a07f",
+    "40199328e91a01ed",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018de866c429a97",
+    "3fbf60140767eebb",
+    "4017e3c1d0ad933e",
+    "4019dd4805aae4f8",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "4018e86d5b6dbae8",
+    "3fbf465d3432a39c",
+    "4017eddff90db964",
+    "4019e135c919af3d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018e379e3d82ac0",
+    "3fb6267b82773cf5",
+    "40183459ffe9a07f",
+    "40199328e91a01ed",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018de866c429a97",
+    "3fbf60140767eebb",
+    "4017e3c1d0ad933e",
+    "4019dd4805aae4f8",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "4018e86d5b6dbae8",
+    "3fbf465d3432a39c",
+    "4017eddff90db964",
+    "4019e135c919af3d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018e379e3d82ac0",
+    "3fb6267b82773cf5",
+    "40183459ffe9a07f",
+    "40199328e91a01ed",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018de866c429a97",
+    "3fbf60140767eebb",
+    "4017e3c1d0ad933e",
+    "4019dd4805aae4f8",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "4018e86d5b6dbae8",
+    "3fbf465d3432a39c",
+    "4017eddff90db964",
+    "4019e135c919af3d",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "DataError",
+  "arm": "DataError",
+  "cell": "DataError",
+  "one": "DataError"
+ },
+ "ate strata True False fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "boot strata True False fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "arms strata True False fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "rule strata True False fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "ate strata True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff51c65f4cb5948",
+    "3fbfb15907f0f1a6",
+    "3ff12ec03ced2cb7",
+    "3ff9127bc8218a16",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff3c67c3dce4362",
+    "3fc6cbe2bc829d36",
+    "3fec1c79edc8a98e",
+    "3ff98f116ff755f4",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff673997f276290",
+    "3fc659424d9aef9a",
+    "3ff0d7d5ef3a5bcb",
+    "3ffc21bca8b8c584",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff51c65f4cb5948",
+    "3fbf6f8fa69140e2",
+    "3ff13cbedb626d1a",
+    "3ff9046ba5cdd236",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff3c67c3dce4362",
+    "3fc66d78156f5a78",
+    "3fec6d882fa817a2",
+    "3ff96646a6a87125",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff673997f276290",
+    "3fc5fc99a688e370",
+    "3ff1007d78a0d2a7",
+    "3ffbf8c8f1f02462",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6d7a9103a5d34",
+    "3fc164d1c2bbbcf1",
+    "3ff28c7e54b60f62",
+    "3ffb34b4900e5c30",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff4382436d877e5",
+    "3fc8a6100cb28cc2",
+    "3fec315847c88403",
+    "3ffa4fcf637b8fec",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff92d2754abac3b",
+    "3fc85d3779e6a4e8",
+    "3ff31924681e3a53",
+    "3fff82768c37bfd4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6fa08d0a49045",
+    "3fc0b3e4da6de11a",
+    "3ff2d9cf8fe64b03",
+    "3ffb2b823c9eddfe",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff58680d5993636",
+    "3fc74c70d8cebd0f",
+    "3fef718bc33351f4",
+    "3ffb4c4c65c61bae",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff855ae743bfc46",
+    "3fc7d6db0375be66",
+    "3ff2611ec65621f4",
+    "3ffe8cba05fcb292",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff6c0239cb2350c",
+    "3fbffd5b30688069",
+    "3ff2ce102286a889",
+    "3ffabf8b4853b502",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff58680d5993636",
+    "3fc74c70d8cebd11",
+    "3fef718bc33351f2",
+    "3ffb4c4c65c61bae",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff7d20c39821025",
+    "3fc5f8baee704947",
+    "3ff25b0b6077f3d5",
+    "3ffd7d4a6001527f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6bb9b068d03e4",
+    "3fc14d4fb773071e",
+    "3ff276611009256a",
+    "3ffb12d77628116c",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff4382436d877e5",
+    "3fc8a6100cb28cc2",
+    "3fec315847c88403",
+    "3ffa4fcf637b8fec",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff8f3a9e9ea677a",
+    "3fc8224dd7346d47",
+    "3ff2eee7b62f0ef4",
+    "3fff3a486aeb881e",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot strata True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff51c65f4cb5948",
+    "3fbfb15907f0f1a6",
+    "3ff12ec03ced2cb7",
+    "3ff9127bc8218a16",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff3c67c3dce4362",
+    "3fc6cbe2bc829d36",
+    "3fec1c79edc8a98e",
+    "3ff98f116ff755f4",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff673997f276290",
+    "3fc659424d9aef9a",
+    "3ff0d7d5ef3a5bcb",
+    "3ffc21bca8b8c584",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff2592f1fd79ba8",
+    "3ff6d1599bbd5f5e",
+    "3ff4535ac6f852e5",
+    "3ff36b87a594f26d",
+    "3ff26dc29045cef7",
+    "3ff6a1801894fe6e"
+   ],
+   "ate[S=0]": [
+    "3ff1162ce935835f",
+    "3ffa5c9c9a64e305",
+    "3ff5247f980d9f0e",
+    "3ff0927269319830",
+    "3ff09c539931e36d",
+    "3ff9f8673a37f11f"
+   ],
+   "ate[S=1]": [
+    "3ff3aa2b024d4278",
+    "3ff291bda881cce0",
+    "3ff3ac548d5947e2",
+    "3ff6b4c25cd67be1",
+    "3ff2a6c5dc0aa8e5",
+    "3ff67a86ed46b194"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff51c65f4cb5948",
+    "3fbf6f8fa69140e2",
+    "3ff13cbedb626d1a",
+    "3ff9046ba5cdd236",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff3c67c3dce4362",
+    "3fc66d78156f5a78",
+    "3fec6d882fa817a2",
+    "3ff96646a6a87125",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff673997f276290",
+    "3fc5fc99a688e370",
+    "3ff1007d78a0d2a7",
+    "3ffbf8c8f1f02462",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6d7a9103a5d34",
+    "3fc164d1c2bbbcf1",
+    "3ff28c7e54b60f62",
+    "3ffb34b4900e5c30",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff4382436d877e5",
+    "3fc8a6100cb28cc2",
+    "3fec315847c88403",
+    "3ffa4fcf637b8fec",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff92d2754abac3b",
+    "3fc85d3779e6a4e8",
+    "3ff31924681e3a53",
+    "3fff82768c37bfd4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6fa08d0a49045",
+    "3fc0b3e4da6de11a",
+    "3ff2d9cf8fe64b03",
+    "3ffb2b823c9eddfe",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff58680d5993636",
+    "3fc74c70d8cebd0f",
+    "3fef718bc33351f4",
+    "3ffb4c4c65c61bae",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff855ae743bfc46",
+    "3fc7d6db0375be66",
+    "3ff2611ec65621f4",
+    "3ffe8cba05fcb292",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff6c0239cb2350c",
+    "3fbffd5b30688069",
+    "3ff2ce102286a889",
+    "3ffabf8b4853b502",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff58680d5993636",
+    "3fc74c70d8cebd11",
+    "3fef718bc33351f2",
+    "3ffb4c4c65c61bae",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff7d20c39821025",
+    "3fc5f8baee704947",
+    "3ff25b0b6077f3d5",
+    "3ffd7d4a6001527f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6bb9b068d03e4",
+    "3fc14d4fb773071e",
+    "3ff276611009256a",
+    "3ffb12d77628116c",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff4382436d877e5",
+    "3fc8a6100cb28cc2",
+    "3fec315847c88403",
+    "3ffa4fcf637b8fec",
+    "influence_curve",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff8f3a9e9ea677a",
+    "3fc8224dd7346d47",
+    "3ff2eee7b62f0ef4",
+    "3fff3a486aeb881e",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms strata True False pooled": {
+  "estimate": {
+   "att": [
+    "3ff5103200fd3f20",
+    "3fbfb48a1827e65e",
+    "3ff1220c5ef5e16e",
+    "3ff905a010bddad4",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff3cc9190b8748e",
+    "3fc6c58c37c17da3",
+    "3fec2afb9ca51478",
+    "3ff9941af9e0c812",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff659506b01aebc",
+    "3fc6555a6cfc72a4",
+    "3ff0be4ef483c91a",
+    "3ffc04e2f0b8ef6e",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff52b06ae216e16",
+    "3fbfc26789a2775d",
+    "3ff13b5649af3edd",
+    "3ff9242b1a98f409",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff3c3192332eac7",
+    "3fc6d72484ad3595",
+    "3fec10ca7a7848f5",
+    "3ff98d66bc92841f",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff68f063589e134",
+    "3fc6648c7633c192",
+    "3ff0f09008435adb",
+    "3ffc4102e7e12242",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5103200fd3f20",
+    "3fbf726a53954926",
+    "3ff13032bc93d997",
+    "3ff8f76a82b132c4",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff3cc9190b8748e",
+    "3fc666d74e5929b5",
+    "3fec7dc061af1168",
+    "3ff96a7422e9147e",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff659506b01aebc",
+    "3fc5f85ee0afda1e",
+    "3ff0e6be3079e00f",
+    "3ffbdc2ebb97ff9b",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff52b06ae216e16",
+    "3fbf808ae88b66a7",
+    "3ff1493dad76c1b9",
+    "3ff916301c37bcba",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff3c3192332eac7",
+    "3fc6789597797dc6",
+    "3fec603cd1cb9572",
+    "3ff9656cfb27a7be",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff68f063589e134",
+    "3fc607cd97b51750",
+    "3ff119aad425f198",
+    "3ffc17973d4ce213",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff6d6a84016bf08",
+    "3fc17096dab9f976",
+    "3ff288b8d2849f49",
+    "3ffb36461358a672",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff4496cdb53892d",
+    "3fc8abb781bf20d9",
+    "3fec5752e31df60e",
+    "3ffa629a14a21744",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff9193bf11b6b15",
+    "3fc86042fab0a488",
+    "3ff30388c81f3b4a",
+    "3fff72167ac1f5b1",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6c25a3abad3eb",
+    "3fc178cc46bc068c",
+    "3ff271e4e62c4764",
+    "3ffb27554944ca06",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff4144c10c6771e",
+    "3fc8af4508a1e3fc",
+    "3febe4705fa9faac",
+    "3ffa2e1fb6dfb5cc",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff9283101f3c8a0",
+    "3fc86274a9e99df4",
+    "3ff312f5f533f5cd",
+    "3fff833f618c14c3",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "att": [
+    "3ff6fc93435b7e6f",
+    "3fc0bace2ceee6f3",
+    "3ff2da682147c820",
+    "3ffb3106ff96695d",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff5cdfcc89475c0",
+    "3fc76fa150f19341",
+    "3fefed7f44f1fe92",
+    "3ffb9ec315c2b676",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff82039e4e0bb3e",
+    "3fc7d9a67a277258",
+    "3ff229c0ec769906",
+    "3ffe610764de47a3",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6c45f68ce25dc",
+    "3fc0ce02ede60b67",
+    "3ff29d1ba8567558",
+    "3ffb008ec642b31d",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff551bb794afea6",
+    "3fc757f9080b2eb1",
+    "3feef4f05c98411a",
+    "3ffb18ea47850b80",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff80fff8ff2a745",
+    "3fc7e57e3a692fdc",
+    "3ff216d475656e4a",
+    "3ffe561784563be6",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "att": [
+    "3ff6c63778d6418d",
+    "3fc00c935b76ba2c",
+    "3ff2d07c6121ec43",
+    "3ffac7ccde96b594",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff5cdfcc89475c2",
+    "3fc76fa150f19343",
+    "3fefed7f44f1fe94",
+    "3ffb9ec315c2b679",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff7b5794ad1d189",
+    "3fc5f85bc12ee275",
+    "3ff23db7e8ad0343",
+    "3ffd644e680d776a",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6bb66a1329b12",
+    "3fc01904719e6362",
+    "3ff2c235923cb834",
+    "3ffac5f3b4aaebca",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff551bb794afea7",
+    "3fc757f9080b2eb6",
+    "3feef4f05c98411a",
+    "3ffb18ea47850b82",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff7ceb36b836261",
+    "3fc6024f7f0acc7b",
+    "3ff25543b88041aa",
+    "3ffd80b1ca4ce204",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "att": [
+    "3ff6b89999f6626e",
+    "3fc158a80c037175",
+    "3ff270c9b030f382",
+    "3ffb11cb3496dcc6",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=0]": [
+    "3ff4496cdb53892a",
+    "3fc8abb781bf20d9",
+    "3fec5752e31df608",
+    "3ffa629a14a21742",
+    "influence_curve",
+    "experimental"
+   ],
+   "att[S=1]": [
+    "3ff8e08e084c1b8b",
+    "3fc8256ac3789c3f",
+    "3ff2da46b367b9f4",
+    "3fff2968b7867b85",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6ae2dfcd6ef2a",
+    "3fc15f6d7f8292a9",
+    "3ff2641a6642c94b",
+    "3ffb0cb8c1300f2f",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=0]": [
+    "3ff4144c10c6771e",
+    "3fc8af4508a1e3f7",
+    "3febe4705fa9faae",
+    "3ffa2e1fb6dfb5cb",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc[S=1]": [
+    "3ff8f7b26fb9470e",
+    "3fc82684dd0ae0fd",
+    "3ff2f2160131e35c",
+    "3fff4265c0b05df0",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "rule strata True False pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018c7569912a148",
+    "3fb6012d197e4392",
+    "401819420686ffea",
+    "401975612b8a7ccd",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018787f6b760ac8",
+    "3fbee848146761b0",
+    "40177b5f26743889",
+    "40196fc7a700b8e4",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "40191679d45931ea",
+    "3fbf2a3cc2f9ba40",
+    "40181e97ccb1e6b6",
+    "401a14302da3bac6",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018c7569912a148",
+    "3fb6012d197e4392",
+    "401819420686ffea",
+    "401975612b8a7ccd",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018787f6b760ac8",
+    "3fbee848146761b0",
+    "40177b5f26743889",
+    "40196fc7a700b8e4",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "40191679d45931ea",
+    "3fbf2a3cc2f9ba40",
+    "40181e97ccb1e6b6",
+    "401a14302da3bac6",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_learned_rule[learned rule]": [
+    "401908008102566f",
+    "3fb8bfb79a614767",
+    "4018446be0676104",
+    "4019ccc8063fcedc",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018b89015db9b36",
+    "3fc2337582c711bf",
+    "40179646fe448a58",
+    "4019dcd59bac9017",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "40194eaf1cd22758",
+    "3fc0d4aa0f506b6d",
+    "401842c5a9cabffb",
+    "401a5d6e8ca8c8e4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_learned_rule[learned rule]": [
+    "4019061dfa3fab8c",
+    "3fb7ef5c479fa7f8",
+    "4018492771524715",
+    "4019c42933f05822",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018f3cd863c5ee1",
+    "3fc13279bfac1b2b",
+    "4017e211da084368",
+    "401a07f9315e4cf9",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "4019174107b7c936",
+    "3fc0a999f031adc4",
+    "40180e8a90110484",
+    "401a21e1bdc9d670",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_learned_rule[learned rule]": [
+    "4019017c449796c4",
+    "3fb722e0883246f9",
+    "40184ad406b9d0c9",
+    "4019b93ec95ece88",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018f3cd863c5ee1",
+    "3fc13279bfac1b2b",
+    "4017e211da084368",
+    "401a07f9315e4cf9",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "40190d6f54a6664a",
+    "3fbf3e3682cd6e66",
+    "4018154265613cb8",
+    "401a07a360d33e11",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_learned_rule[learned rule]": [
+    "40190a0f4b6c0975",
+    "3fb8a6cd15d7d758",
+    "4018473f94f5b102",
+    "4019ce0752738d0b",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "4018b89015db9b36",
+    "3fc2337582c711be",
+    "40179646fe448a58",
+    "4019dcd59bac9017",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "4019520198b58ac8",
+    "3fc0b4518e185728",
+    "4018481a94d21b52",
+    "401a5e9c5aa73c54",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "selector strata True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff51c65f4cb5942",
+    "3f8f17de828e0d22",
+    "working_mechanism_plugin",
+    "experimental"
+   ],
+   "ate[S=0]": [
+    "3ff3c67c3dce4362",
+    "3f9f8a2ef5115879",
+    "working_mechanism_plugin",
+    "experimental"
+   ],
+   "ate[S=1]": [
+    "3ff673997f276294",
+    "3f9e88d6f8ba3571",
+    "working_mechanism_plugin",
+    "experimental"
+   ]
+  }
+ },
+ "ate strata True True fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "boot strata True True fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "arms strata True True fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "rule strata True True fold": [
+  "CapabilityError",
+  "baseline strata are not combined with targeting_scheme='fold': ea"
+ ],
+ "ate strata True True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff4be9b87f3deea",
+    "3fbfe0cb652bf9db",
+    "3ff0cb14462fa976",
+    "3ff8b5b1e4c15a77",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff3a73e42a710b0",
+    "3fc7865279c35177",
+    "3feb806fcdb094a6",
+    "3ff9978f730b6fa5",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff5d7064a400afb",
+    "3fc5de00ac347540",
+    "3ff05a31303da42c",
+    "3ffb5a8b35ffe691",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff4be9b87f3deea",
+    "3fbf9e9fcd1b3bc1",
+    "3ff0d8859997463e",
+    "3ff8a8392e248418",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff3a73e42a710b0",
+    "3fc724e32fbaa456",
+    "3febc9b8a4659c7a",
+    "3ff972c48b0992f9",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff5d7064a400afb",
+    "3fc58358e8f2f7ee",
+    "3ff084a1387b7035",
+    "3ffb2fff750801b9",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff4be9b87f3deea",
+    "3fbf9e9fcd1b3bc1",
+    "3ff0d8859997463e",
+    "3ff8a8392e248418",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff3a73e42a710b0",
+    "3fc724e32fbaa456",
+    "3febc9b8a4659c7a",
+    "3ff972c48b0992f9",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff5d7064a400afb",
+    "3fc58358e8f2f7ee",
+    "3ff084a1387b7035",
+    "3ffb2fff750801b9",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": "DataError",
+  "arm": "DataError",
+  "cell": "DataError",
+  "one": "DataError"
+ },
+ "boot strata True True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff4be9b87f3deea",
+    "3fbfe0cb652bf9db",
+    "3ff0cb14462fa976",
+    "3ff8b5b1e4c15a77",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff3a73e42a710b0",
+    "3fc7865279c35177",
+    "3feb806fcdb094a6",
+    "3ff9978f730b6fa5",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff5d7064a400afb",
+    "3fc5de00ac347540",
+    "3ff05a31303da42c",
+    "3ffb5a8b35ffe691",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff2c7e1bde82880",
+    "3ff6bf210ff98409",
+    "3ff3fab8d32981e8",
+    "3ff369ca6cc8c732",
+    "3ff2d406649f679a",
+    "3ff689ffa50383e0"
+   ],
+   "ate[S=0]": [
+    "3ff14bd6b083194f",
+    "3ffa6301bec65162",
+    "3ff4da2462c94bb7",
+    "3ff09300a941ac81",
+    "3ff0a0dd836694aa",
+    "3ff9f8bdf179bdc2"
+   ],
+   "ate[S=1]": [
+    "3ff4545e2f428413",
+    "3ff26202c2c05481",
+    "3ff3484be286ed2b",
+    "3ff6b05f4dfbe95a",
+    "3ff273483ebc065b",
+    "3ff683126bae01c1"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff4be9b87f3deea",
+    "3fbf9e9fcd1b3bc1",
+    "3ff0d8859997463e",
+    "3ff8a8392e248418",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff3a73e42a710b0",
+    "3fc724e32fbaa456",
+    "3febc9b8a4659c7a",
+    "3ff972c48b0992f9",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff5d7064a400afb",
+    "3fc58358e8f2f7ee",
+    "3ff084a1387b7035",
+    "3ffb2fff750801b9",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff4be9b87f3deea",
+    "3fbf9e9fcd1b3bc1",
+    "3ff0d8859997463e",
+    "3ff8a8392e248418",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=0]": [
+    "3ff3a73e42a710b0",
+    "3fc724e32fbaa456",
+    "3febc9b8a4659c7a",
+    "3ff972c48b0992f9",
+    "influence_curve",
+    "supported"
+   ],
+   "ate[S=1]": [
+    "3ff5d7064a400afb",
+    "3fc58358e8f2f7ee",
+    "3ff084a1387b7035",
+    "3ffb2fff750801b9",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": "DataError",
+  "arm": "DataError",
+  "cell": "DataError",
+  "one": "DataError"
+ },
+ "arms strata True True pooled": [
+  "CapabilityError",
+  "cv_evaluation=True with baseline strata reports the arm means and"
+ ],
+ "rule strata True True pooled": {
+  "estimate": {
+   "ey_learned_rule[learned rule]": [
+    "4018b7182c12a876",
+    "3fb6aed29cae43eb",
+    "401801c07455a226",
+    "40196aa110bdad91",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "40187733d0ed87e7",
+    "3fc04c5a7fd644f4",
+    "401768834147ec94",
+    "40197ced6e338b31",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "4018f73a2958641a",
+    "3fbf6bbb2851cc1d",
+    "4017fdadb25ef619",
+    "4019f3604ecd814e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ey_learned_rule[learned rule]": [
+    "4018b7182c12a876",
+    "3fb6aed29cae43eb",
+    "401801c07455a226",
+    "40196aa110bdad91",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "40187733d0ed87e7",
+    "3fc04c5a7fd644f4",
+    "401768834147ec94",
+    "40197ced6e338b31",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "4018f73a2958641a",
+    "3fbf6bbb2851cc1d",
+    "4017fdadb25ef619",
+    "4019f3604ecd814e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_learned_rule[learned rule]": [
+    "4018b7182c12a876",
+    "3fb6aed29cae43eb",
+    "401801c07455a226",
+    "40196aa110bdad91",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=0]": [
+    "40187733d0ed87e7",
+    "3fc04c5a7fd644f4",
+    "401768834147ec94",
+    "40197ced6e338b31",
+    "influence_curve",
+    "experimental"
+   ],
+   "ey_learned_rule[learned rule][S=1]": [
+    "4018f73a2958641a",
+    "3fbf6bbb2851cc1d",
+    "4017fdadb25ef619",
+    "4019f3604ecd814e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "DataError",
+  "arm": "DataError",
+  "cell": "DataError",
+  "one": "DataError"
+ },
+ "ate missing False False fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "boot missing False False fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "arms missing False False fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "rule missing False False fold": [
+  "CapabilityError",
+  "a learned rule with missing outcomes (delta=) is refused. Van der"
+ ],
+ "ate missing False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5b15d3d8b6600",
+    "3fc09eed0ebc4142",
+    "3ff193fcf14506ad",
+    "3ff9e66ab28c2f63",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5b15d3d8b6600",
+    "3fc07cf82ad5e323",
+    "3ff19f8cb843778e",
+    "3ff9daaa8c7f2fac",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6eea67ecf83a8",
+    "3fc2d83d2a9a5084",
+    "3ff244f1e0e7a92a",
+    "3ffbb52d675ea828",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6f3835386f5fc",
+    "3fc23b0350c042a4",
+    "3ff27153d5129e2c",
+    "3ffb8e407e5d4d8e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff6758a2e9db566",
+    "3fc175a7132d36c2",
+    "3ff224c1d5b9d595",
+    "3ffadf5fb1107344",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6c3047cf47cf7",
+    "3fc2c7b5012c9a99",
+    "3ff21d8e19844ee7",
+    "3ffb85b7559471e8",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot missing False False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5b15d3d8b6600",
+    "3fc09eed0ebc4142",
+    "3ff193fcf14506ad",
+    "3ff9e66ab28c2f63",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff2baf7190a060d",
+    "3ff6f11c933f32ce",
+    "3ff4bc401de82954",
+    "3ff43d0f7f30f2c8",
+    "3ff2d7ec20b357ce",
+    "3ff6c6bf3da5787e"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5b15d3d8b6600",
+    "3fc07cf82ad5e323",
+    "3ff19f8cb843778e",
+    "3ff9daaa8c7f2fac",
+    "influence_curve",
+    "supported"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff6eea67ecf83a8",
+    "3fc2d83d2a9a5084",
+    "3ff244f1e0e7a92a",
+    "3ffbb52d675ea828",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff6f3835386f5fc",
+    "3fc23b0350c042a4",
+    "3ff27153d5129e2c",
+    "3ffb8e407e5d4d8e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff6758a2e9db566",
+    "3fc175a7132d36c2",
+    "3ff224c1d5b9d595",
+    "3ffadf5fb1107344",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6c3047cf47cf7",
+    "3fc2c7b5012c9a99",
+    "3ff21d8e19844ee7",
+    "3ffb85b7559471e8",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms missing False False pooled": {
+  "estimate": {
+   "att": [
+    "3ff5ae7732600502",
+    "3fc09eb1e3f94a5a",
+    "3ff19452e20039f8",
+    "3ff9e07e3d14bc04",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5b4cd8774ea4e",
+    "3fc0a23b59b12208",
+    "3ff199c7c28cd943",
+    "3ff9e744087e7734",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5ae7732600502",
+    "3fc07ca55449cbbd",
+    "3ff19cba4ced3395",
+    "3ff9d7e5e2f5629f",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5b4cd8774ea4e",
+    "3fc0804ce8dce929",
+    "3ff1a227c24df10a",
+    "3ff9deb437bca5f2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff6f41975eb5b51",
+    "3fc2d6638c6353c4",
+    "3ff24a8c1fdbd7ed",
+    "3ffbbd58412c93fe",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6e016987a19f4",
+    "3fc2e6ae154c8111",
+    "3ff232974854ea2d",
+    "3ffbac76de149751",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "att": [
+    "3ff6e7bf0a8243d8",
+    "3fc25435954d81f5",
+    "3ff25f4d5d8e6722",
+    "3ffb8bb54c46b7b0",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff68c53cbf103cb",
+    "3fc273e46b9be517",
+    "3ff1fa06626e443b",
+    "3ffb40016861e7d0",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "att": [
+    "3ff6785b10c8e48b",
+    "3fc16eedd10d6251",
+    "3ff2297dac6404b2",
+    "3ffae13539496678",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff643d50af9f8f6",
+    "3fc192ec249e4295",
+    "3ff1eae5b7d1be68",
+    "3ffab9d731461e94",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "att": [
+    "3ff6c7f80ee2fae1",
+    "3fc2c5ccc27465f9",
+    "3ff222b8763724ac",
+    "3ffb8cdf9636d6bb",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6b9cfe7e2bc7c",
+    "3fc2d3b59df044c4",
+    "3ff2112eb42aaf7c",
+    "3ffb814e2d1f87e8",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "rule missing False False pooled": [
+  "CapabilityError",
+  "a learned rule with missing outcomes (delta=) is refused. Van der"
+ ],
+ "selector missing False False pooled": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "ate missing False True fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "boot missing False True fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "arms missing False True fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "rule missing False True fold": [
+  "CapabilityError",
+  "a learned rule with missing outcomes (delta=) is refused. Van der"
+ ],
+ "ate missing False True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5b15d3d8b65fe",
+    "3fc09e994ecea64f",
+    "3ff19411ad129bd4",
+    "3ff9e64e1ddf3464",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5b15d3d8b65fe",
+    "3fc07ca5160270af",
+    "3ff19fa663d28c9b",
+    "3ff9da891818de7b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5b15d3d8b65fe",
+    "3fc07ca5160270af",
+    "3ff19fa663d28c9b",
+    "3ff9da891818de7b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6fd2670ad134a",
+    "3fc16f7b31081296",
+    "3ff2ae7050d94895",
+    "3ffb639faf9bcd48",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff645a6ff0f0ba5",
+    "3fc147a3182061aa",
+    "3ff200d7e6c55331",
+    "3ffa9e4851aadf3f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff1026da7df5173",
+    "3fd47d2229059a33",
+    "bfbfdb16388ba1e0",
+    "3ffe2d3084ee59b6",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot missing False True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5b15d3d8b65fe",
+    "3fc09e994ecea64f",
+    "3ff19411ad129bd4",
+    "3ff9e64e1ddf3464",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff2baf7190a060e",
+    "3ff6f11c933f32cb",
+    "3ff4bc401de82958",
+    "3ff43d0f7f30f2cb",
+    "3ff2d7ec20b357cf",
+    "3ff6c6bf3da5787c"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5b15d3d8b65fe",
+    "3fc07ca5160270af",
+    "3ff19fa663d28c9b",
+    "3ff9da891818de7b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff5b15d3d8b65fe",
+    "3fc07ca5160270af",
+    "3ff19fa663d28c9b",
+    "3ff9da891818de7b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff6fd2670ad134a",
+    "3fc16f7b31081296",
+    "3ff2ae7050d94895",
+    "3ffb639faf9bcd48",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff645a6ff0f0ba5",
+    "3fc147a3182061aa",
+    "3ff200d7e6c55331",
+    "3ffa9e4851aadf3f",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff1026da7df5173",
+    "3fd47d2229059a33",
+    "bfbfdb16388ba1e0",
+    "3ffe2d3084ee59b6",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms missing False True pooled": {
+  "estimate": {
+   "att": [
+    "3ff5ae61b480528e",
+    "3fc0b1e23af76214",
+    "3ff18f78ed34b14e",
+    "3ff9e5d6c0d7ad53",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5b03c0cb102cc",
+    "3fc0d0f585389072",
+    "3ff1897172c3b141",
+    "3ff9ed62c0cb610c",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff5ae61b480528e",
+    "3fc08fae5bb3df51",
+    "3ff197ea1c6a4469",
+    "3ff9dd3347195998",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5b03c0cb102cc",
+    "3fc0aea7c2ad1170",
+    "3ff191e9746ac044",
+    "3ff9e4bd2272871e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff5ae61b480528e",
+    "3fc08fae5bb3df51",
+    "3ff197ea1c6a4469",
+    "3ff9dd3347195998",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5b03c0cb102cc",
+    "3fc0aea7c2ad1170",
+    "3ff191e9746ac044",
+    "3ff9e4bd2272871e",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff67e7c4aa6ba72",
+    "3fc18128d2f889a7",
+    "3ff22af05e18813e",
+    "3ffaec70169b23a6",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff58d72da3e49f6",
+    "3fc322128981e971",
+    "3ff0d0105699220e",
+    "3ffa52af6e344116",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule missing False True pooled": [
+  "CapabilityError",
+  "a learned rule with missing outcomes (delta=) is refused. Van der"
+ ],
+ "ate missing True False fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "boot missing True False fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "arms missing True False fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "rule missing True False fold": [
+  "CapabilityError",
+  "a learned rule with missing outcomes (delta=) is refused. Van der"
+ ],
+ "ate missing True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff4d177820c69ac",
+    "3fc16ba27117d699",
+    "3ff07da6aebe760e",
+    "3ff9338d2b21ea7a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff4d177820c69ac",
+    "3fc1413c389752c5",
+    "3ff08f690e1f4f22",
+    "3ff921a8113000d0",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff715ed9de0db8b",
+    "3fc2c4023f3e7e32",
+    "3ff270efd6e68232",
+    "3ffbd87867395799",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff71bf53bac6fc6",
+    "3fc23310fbf3605e",
+    "3ff298b8684903ea",
+    "3ffbc0fce0806a7a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff6a655ccd5c47a",
+    "3fc161b8b52e9a1d",
+    "3ff259a13ec49c97",
+    "3ffb0f0b6b164a41",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6f0b00b40c77e",
+    "3fc2b0365bd5a80c",
+    "3ff250bb2b00e2a6",
+    "3ffbae92528beca0",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot missing True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff4d177820c69ac",
+    "3fc16ba27117d699",
+    "3ff07da6aebe760e",
+    "3ff9338d2b21ea7a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff0c2faad567419",
+    "3ff67d5e61b3540c",
+    "3ff4458dad920814",
+    "3ff336ced73e9b13",
+    "3ff0f210fd47dd6c",
+    "3ff652c85430d4c0"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff4d177820c69ac",
+    "3fc1413c389752c5",
+    "3ff08f690e1f4f22",
+    "3ff921a8113000d0",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ate": [
+    "3ff715ed9de0db8b",
+    "3fc2c4023f3e7e32",
+    "3ff270efd6e68232",
+    "3ffbd87867395799",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ate": [
+    "3ff71bf53bac6fc6",
+    "3fc23310fbf3605e",
+    "3ff298b8684903ea",
+    "3ffbc0fce0806a7a",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff6a655ccd5c47a",
+    "3fc161b8b52e9a1d",
+    "3ff259a13ec49c97",
+    "3ffb0f0b6b164a41",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff6f0b00b40c77e",
+    "3fc2b0365bd5a80c",
+    "3ff250bb2b00e2a6",
+    "3ffbae92528beca0",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms missing True False pooled": {
+  "estimate": {
+   "att": [
+    "3ff4c96ca8000acb",
+    "3fc1669c7ae5e9a1",
+    "3ff076b5a59d161c",
+    "3ff92a1ebaf16d13",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff4da2b37cec3b0",
+    "3fc17686b6b7dc70",
+    "3ff083c65663b38c",
+    "3ff93eb30ef32807",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff4c96ca8000acb",
+    "3fc13bfd4582e09a",
+    "3ff088a71eaa2574",
+    "3ff9180b034385b0",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff4da2b37cec3b0",
+    "3fc14c2e9b8352f1",
+    "3ff09568c7e42a7f",
+    "3ff92cee56370844",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "att": [
+    "3ff716fc8ded3430",
+    "3fc2c25686cf5875",
+    "3ff271f8ea5e6f97",
+    "3ffbdbfcec063ea6",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff7021470c7661c",
+    "3fc2d19a12c98a93",
+    "3ff259cf4503fad0",
+    "3ffbc8b29b725617",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "att": [
+    "3ff71607e15a7d1d",
+    "3fc2452a2d1c8231",
+    "3ff28d180f4ea276",
+    "3ffbc62bc9e03b0e",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6c24cef45bb3c",
+    "3fc23046f9b2de0b",
+    "3ff240977dcb0d94",
+    "3ffb66312be010de",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "att": [
+    "3ff6ae1cb3ec45be",
+    "3fc15f0c8a63d7cd",
+    "3ff261ecfa408029",
+    "3ffb17a67a155fe5",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff67bfa524d9931",
+    "3fc16b0371c33804",
+    "3ff22cec42ca4e50",
+    "3ffae828cf2cf7f8",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "att": [
+    "3ff6f1edcee61048",
+    "3fc2ae92f1c109c8",
+    "3ff251fccf8413f9",
+    "3ffbb1da6dc8377e",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff6e2188f7a4e29",
+    "3fc2bc4e92c8f2c4",
+    "3ff23f3f92920b3e",
+    "3ffba3483112b9a7",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "rule missing True False pooled": [
+  "CapabilityError",
+  "a learned rule with missing outcomes (delta=) is refused. Van der"
+ ],
+ "selector missing True False pooled": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "ate missing True True fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "boot missing True True fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "arms missing True True fold": [
+  "CapabilityError",
+  "Cross-fitted TMLE of arm-indexed means and contrasts with missing"
+ ],
+ "rule missing True True fold": [
+  "CapabilityError",
+  "a learned rule with missing outcomes (delta=) is refused. Van der"
+ ],
+ "ate missing True True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff4cc680b1cf246",
+    "3fc175f826ec6233",
+    "3ff07605ff941b80",
+    "3ff930be6925b2de",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff4cc680b1cf246",
+    "3fc14b78ad33797a",
+    "3ff087cf8e08381e",
+    "3ff91ed2e4013fdb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff4cc680b1cf246",
+    "3fc14b78ad33797a",
+    "3ff087cf8e08381e",
+    "3ff91ed2e4013fdb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff72585b0ccb263",
+    "3fc1986dd9fbab84",
+    "3ff2ca7678834732",
+    "3ffb9eab1933e6ca",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff67a0d0c4fa265",
+    "3fc134f455029259",
+    "3ff23969ab5febef",
+    "3ffad1b2cbf3d146",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff20e1662fe80f0",
+    "3fd171e7c70d9044",
+    "3fc2851c3a9795bc",
+    "3ffd4414cd86c714",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "boot missing True True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff4cc680b1cf246",
+    "3fc175f826ec6233",
+    "3ff07605ff941b80",
+    "3ff930be6925b2de",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "boot": {
+   "ate": [
+    "3ff0e5ed82b34a65",
+    "3ff6756821a5f71d",
+    "3ff43f3e6c43dc9c",
+    "3ff33dd1c178b314",
+    "3ff112eb6dcee572",
+    "3ff64af1cda501ed"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff4cc680b1cf246",
+    "3fc14b78ad33797a",
+    "3ff087cf8e08381e",
+    "3ff91ed2e4013fdb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ate": [
+    "3ff4cc680b1cf246",
+    "3fc14b78ad33797a",
+    "3ff087cf8e08381e",
+    "3ff91ed2e4013fdb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": {
+   "ate": [
+    "3ff72585b0ccb263",
+    "3fc1986dd9fbab84",
+    "3ff2ca7678834732",
+    "3ffb9eab1933e6ca",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ate": [
+    "3ff67a0d0c4fa265",
+    "3fc134f455029259",
+    "3ff23969ab5febef",
+    "3ffad1b2cbf3d146",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ate": [
+    "3ff20e1662fe80f0",
+    "3fd171e7c70d9044",
+    "3fc2851c3a9795bc",
+    "3ffd4414cd86c714",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "arms missing True True pooled": {
+  "estimate": {
+   "att": [
+    "3ff4c3940334ca95",
+    "3fc1b423ad1a4c7a",
+    "3ff05d9a1d99b43a",
+    "3ff938ae9ad5b176",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff4cfa19dc6ecd4",
+    "3fc1e11a3ac4e303",
+    "3ff05ec406ed87dc",
+    "3ff94bc7ae34a90b",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "att": [
+    "3ff4c3940334ca95",
+    "3fc188c680a8aa2b",
+    "3ff06f71c1a0cc31",
+    "3ff926b1e8e5c204",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff4cfa19dc6ecd4",
+    "3fc1b5bfa674d5e9",
+    "3ff0702edbf41974",
+    "3ff93a417d314f48",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "att": [
+    "3ff4c3940334ca95",
+    "3fc188c680a8aa2b",
+    "3ff06f71c1a0cc31",
+    "3ff926b1e8e5c204",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff4cfa19dc6ecd4",
+    "3fc1b5bfa674d5e9",
+    "3ff0702edbf41974",
+    "3ff93a417d314f48",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": "_WeightlessFoldError",
+  "arm": "DataError",
+  "cell": {
+   "att": [
+    "3ff6b0c0a94b602e",
+    "3fc16a586d62193f",
+    "3ff261a8a3712a85",
+    "3ffb1da429195905",
+    "influence_curve",
+    "experimental"
+   ],
+   "atc": [
+    "3ff5c55de61b89c3",
+    "3fc3867da32a82a0",
+    "3ff0ee427db47c1e",
+    "3ffaa45eccfc2af8",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": "DataError"
+ },
+ "rule missing True True pooled": [
+  "CapabilityError",
+  "a learned rule with missing outcomes (delta=) is refused. Van der"
+ ],
+ "par plain True False fold": {
+  "estimate": {
+   "par": [
+    "3fe55142a14ad3c9",
+    "3fb4d5585f98bad0",
+    "3fe000e08539c895",
+    "3fea7f1beeea4613",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "par": [
+    "3fe55142a14ad3c9",
+    "3fb49ca88619836a",
+    "3fe01a0a657f5c3c",
+    "3fea6650062cbbd2",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "par": [
+    "3fe922faaba844ae",
+    "3fb65822991e590b",
+    "3fe393130a4dc8e8",
+    "3feea3aaabd388ff",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "par": [
+    "3feb7b690eb06685",
+    "3fb6d2960affd42a",
+    "3fe5c2460b60e2f9",
+    "3ff08e398a6179f1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "par": [
+    "3fe9b19e34b9c1a0",
+    "3fb52260d5404093",
+    "3fe46a4878c92c78",
+    "3feee6148db9ee60",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "par": [
+    "3fe908472c89d3c7",
+    "3fb62bbaa3bd1f79",
+    "3fe3845db89a0642",
+    "3fee7df02f51ecb5",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "ey_obs plain True False fold": {
+  "estimate": {
+   "ey_obs": [
+    "40163934b61c91db",
+    "3fb76b77a52de05d",
+    "40157d0661ff03ef",
+    "4016f235f8172abb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "same": {
+   "ey_obs": [
+    "40163934b61c91db",
+    "3fb76b77a52de05d",
+    "40157d0661ff03ef",
+    "4016f235f8172abb",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "ey_obs": [
+    "401677530a1f5a54",
+    "3fb7ab9ad0470d01",
+    "4015baee0b248fc3",
+    "401731f34f8c4437",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "ey_obs": [
+    "4016bf64be07b2a0",
+    "3fb5fdc154bca54e",
+    "401610534bf23f69",
+    "40176cb1a647b6ee",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "ey_obs": [
+    "40169e93ffebfc5c",
+    "3fb59746eb8a6262",
+    "4015f2de8a7f2837",
+    "401748afabf5c0d1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "ey_obs": [
+    "4016789c875892c5",
+    "3fb79305dacaf0cd",
+    "4015bcf502b2f008",
+    "4017327b6da4fa80",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "msm plain True False fold": {
+  "estimate": {
+   "msm[one]": [
+    "401324aba14d1717",
+    "3f8e064d61f913dc",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[a]": [
+    "3ff43372ec333557",
+    "3f934ca55166f53c",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[V]": [
+    "3fea63c8f566627b",
+    "3faf76deffe1c6ef",
+    "few_deciding_units_plugin",
+    "experimental"
+   ]
+  },
+  "same": {
+   "msm[one]": [
+    "401324aba14d1717",
+    "3f8e064d61f913dc",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[a]": [
+    "3ff43372ec333557",
+    "3f934ca55166f53c",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[V]": [
+    "3fea63c8f566627b",
+    "3faf76deffe1c6ef",
+    "few_deciding_units_plugin",
+    "experimental"
+   ]
+  },
+  "zero": {
+   "msm[one]": [
+    "4012e87a7872a201",
+    "3f89705e886d6723",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[a]": [
+    "3ff6c222fffcd9d0",
+    "3f9302e197b60762",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[V]": [
+    "3fe9cd6a8af5deb3",
+    "3fb23e113c74a27d",
+    "few_deciding_units_plugin",
+    "experimental"
+   ]
+  },
+  "arm": {
+   "msm[one]": [
+    "4012e8ccbdbf1f2b",
+    "3f84674688b8e0b7",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[a]": [
+    "3ff68d2e1841146e",
+    "3f8fdcb75312ea7e",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[V]": [
+    "3fec3e65fed73d5e",
+    "3fcfe4a969cbe311",
+    "3fd093146c9deb6c",
+    "3ff6d5e9037fe5d4",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "cell": {
+   "msm[one]": [
+    "4012ed16228309d5",
+    "3fb976516f24a869",
+    "401222c372fd1d50",
+    "4013b65a091c97ff",
+    "influence_curve",
+    "experimental"
+   ],
+   "msm[a]": [
+    "3ff6562e6828257a",
+    "3fbf4e73e1d723e3",
+    "3ff27ae1b10c34e8",
+    "3ffa3ebb2f986b83",
+    "influence_curve",
+    "experimental"
+   ],
+   "msm[V]": [
+    "3fec0a524bf64820",
+    "3fce6c1502c38830",
+    "3fd2472066213f90",
+    "3ff64cdb8cdff6fa",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "one": {
+   "msm[one]": [
+    "4012e8bccb14efe8",
+    "3f8959aa2cfe9fbb",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[a]": [
+    "3ff6c0106aea6aa5",
+    "3f92daa78064373a",
+    "few_deciding_units_plugin",
+    "experimental"
+   ],
+   "msm[V]": [
+    "3fea1e1f7998fa50",
+    "3fb147060a6d610c",
+    "few_deciding_units_plugin",
+    "experimental"
+   ]
+  }
+ },
+ "repeats plain True True pooled": {
+  "estimate": {
+   "ate": [
+    "3ff5553868ce9852",
+    "3fc011d32c94f556",
+    "3ff1596ad4a74ada",
+    "3ff95796749c12ff",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff5553868ce9852",
+    "3fbfe0fea1da4cbf",
+    "3ff167d3f7337ebc",
+    "3ff9491fb4dc4351",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "repeats plain True True fold": {
+  "estimate": {
+   "ate": [
+    "3ff55944964f56de",
+    "3fbeee133956ec5c",
+    "3ff183d60c89ed3f",
+    "3ff937533fb42123",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff55944964f56de",
+    "3fbeadc87d2542b7",
+    "3ff19196d467ac50",
+    "3ff9298089f82693",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "repeats plain True False pooled": {
+  "estimate": {
+   "ate": [
+    "3ff553dbe941589e",
+    "3fbfedfda183c0db",
+    "3ff15eb4f99481c7",
+    "3ff94fafd56cae8b",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ },
+ "repeats plain True False fold": {
+  "estimate": {
+   "ate": [
+    "3ff540d03c2cd505",
+    "3fbf71787ddcedea",
+    "3ff15b186a58a28a",
+    "3ff9323f7ddb99e1",
+    "influence_curve",
+    "experimental"
+   ]
+  },
+  "side": {
+   "ate": [
+    "3ff55944964f56de",
+    "3fbeadc87d2542b7",
+    "3ff19196d467ac50",
+    "3ff9298089f82693",
+    "influence_curve",
+    "experimental"
+   ]
+  }
+ }
+}

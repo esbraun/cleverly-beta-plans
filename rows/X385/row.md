@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of a longitudinal mean when one of its treatment levels shows one outcome value](scope.md)
-status: plan rev 3 waits for a session that did not write it to read the answers to the last two blockers
-owner: cloud thread, plan phase
-next: that reading ([answers](independent-plan-review-repeat-check.md)). With both closed, the hold goes and the plan is final. The build waits until X345 is merged
-hold: no build until a session that did not write the plan finds the two blockers of [independent-plan-review-repeat.md](independent-plan-review-repeat.md) closed
+status: plan rev 5 final, independent review closed. X345 is merged (`fcae02df`). Waits for X353 to merge
+owner: free
+next: build after X353 merges. Before it, compare declarations and readers with the [gate list](replay-gates.md). The owner decides whether the floor cap goes from 384 to 800 CPU-hours
+hold: no build until X353 is merged
 ---
 
 ## Log
@@ -17,3 +17,10 @@ hold: no build until a session that did not write the plan finds the two blocker
 - 2026-12-30: [plan rev 2](plan.md) answers each finding. The price for yes/no outcomes is higher than rev 1 said: most intervals that are lost there cover.
 - 2026-12-30: the [second and last round](independent-plan-review-repeat.md) closed blockers 1 and 3 of the first and found 2 blockers, 2 majors and 5 minors. The [check](independent-plan-review-repeat-check.md) confirms all. Blockers: the correction of the floor sums can turn a decision around, and a working-model coefficient can read only some people of a regimen.
 - 2026-12-30: [plan rev 3](plan.md) takes the simplest safe form for both. An entry of the floor table with a flagged draw goes to 40 unless a full new run gives less, and a coefficient is judged on its own rows.
+- 2026-12-30: the [closing check](independent-plan-review-close.md) finds both blockers still open, and the [check of it](independent-plan-review-close-check.md) confirms that. The floor fixes hold. The working-model fix misses a group with a line of its own, and a test by blocks finds it.
+- 2026-12-30: [plan rev 4](plan.md) tests working models by separate groups and puts all 281 reachable entries of the floor table at 40 ([answers](rev4-answers.md)).
+- 2026-12-30: the [independent review](independent-plan-review-rev4.md) of rev 4 finds 1 blocker, 1 major and 4 minors. The blocker: with a centred or scaled group code the exact arithmetic misses 21 of 21 intervals that all fail. A floating-point form catches them. The major: the floor steps do not fit with X353, which lands first.
+- 2026-12-30: the old few-cluster draws come out equal, and X337 changed the fits ([check](draws-check.md)). The replay of section 5 must compare two fits on one library. X337 left no record for `few-cluster-longitudinal-designs`.
+- 2026-12-30: [plan rev 5](plan.md) answers the review of rev 4 ([answers](rev5-answers.md)). The [independent review](independent-plan-review-rev5.md) closes both findings and the minors. It finds 2 majors in section 5: nine floors of one-visit fits are missing, and the replay is far too wide. With the fix the replay costs at most 160 CPU-hours.
+- 2026-12-30: section 5 has both fixes of the review of rev 5, the reviewer compared the text and lifted the review's hold. Only the merges of X345 and X353 hold the build.
+- 2026-12-30: the [gate list](replay-gates.md) of the replay is made and [checked](evidence-review/gates/README.md). 76 of 245 studies have reachable gates, 1,388 cells are closed, none could turn so far, 1,259 wait for fits after the merges (4 to 44 CPU-hours). The floor runs may be split into shards of whole keys. A cap of 800 CPU-hours is proposed, and 384 stays in force until the owner agrees.

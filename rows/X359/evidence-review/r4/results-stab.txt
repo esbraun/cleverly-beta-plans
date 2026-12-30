@@ -1,0 +1,10 @@
+cubic trial largest move 1e-01 SE, median 2e-02
+cubic strata largest move 2e-12 SE, median 7e-13
+cubic score largest move 5e-12 SE, median 1e-12
+cubic two largest move 4e-12 SE, median 2e-12
+cubic msite largest move 2e-12 SE, median 9e-13
+linear trial largest move 1e-01 SE, median 2e-02
+linear strata largest move 2e-12 SE, median 6e-13
+linear score largest move 2e-12 SE, median 9e-13
+linear two largest move 2e-12 SE, median 9e-13
+linear msite largest move 1e-12 SE, median 5e-13

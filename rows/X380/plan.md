@@ -1,253 +1,397 @@
-# X380: a leverage correction that cannot inflate a standard error
+# X380 plan for excessive standard errors after a projection fit
 
-Rev 1, 2026-12-30
+Rev 2, 2026-12-30. Third rule, ready for independent challenge. The first two failed
+([one](confirmation.md), [two](confirmation-2.md)). Rev 1 remains in plans at `76e3a297c3`.
+The [third declaration](confirmation-3.md) and [single reading](results-3.md) are final.
 
-> **Do not build this rule, nor the second one.** This rule failed its declared test ([confirmation.md](confirmation.md)). A second one, which puts the capped variance back and withholds over 10%, failed
-> its own test on other designs ([confirmation-2.md](confirmation-2.md)). What follows is kept as the record of the two causes and of what was tried. A fresh planner writes the next plan.
-
-Code is cited at cleverly-tmle `3447345d`. `pl:` is `src/cleverly/inference/_projection_leverage.py`.
-The prototype of the whole rule is [proto.py](probes/proto.py). Numbers come from [probes/](probes/README.md).
+**Decision.** Keep the estimate and the interval. Check how far the correction can move
+the variance of *any contrast* of the fitted coefficients. When it exceeds a scalar
+leverage benchmark by more than one working variance, mix the whole corrected curve
+toward a conservative multiple of the first-order curve. This trades exact working
+moments for protection against rare, enormous errors. No tuning by the user.
 
 ## 0. Sources read
 
-- The code, tests and documentation of X319, X336 and X337, and the closed rows' logs.
-- No paper is cited. The rule needs one matrix fact, which section 2 proves in full.
+All library locations refer to `3447345d2c14550a38615519bbf6ad4a63f2a50f`.
+Paths below are relative to `src/cleverly/` unless otherwise marked.
+P denotes `inference/_projection_leverage.py`, C `inference/cluster.py`, I `inference/influence.py`.
+
+| Source | Use |
+| --- | --- |
+| `CLAUDE.md:22-48`, `docs/architecture-invariants.md:379-386,980-982` | saved results, mutations, deciding records and stacking |
+| `docs/technical-reference/msm-projections.md:31-46,226-244,282-294` | existing target, derivative, residuals and stacking |
+| `docs/technical-reference/inference.md:804-837,861-924,1048-1075,1082-1096`, `replicate-weights.md:61-66` in the same directory | scope, working moments, limitations and refits |
+| P:1-43,429-443,513-570,1508-1556,1559-1777,2160-2178, C:2572-2636 | correction, working totals, covariance and deciding units |
+| [X319](../../archive/closed/2026-12-25-X319.md), [X313](../../archive/closed/2026-12-29-X313.md), [X54](../X54/progress.md) | correction history, few-cluster evidence and pending registration |
+| [Severity](rank.md), [feasibility](feasibility.md), [studies](studies.md) | scripts, law locators, costs and unavailable rows |
+
+No published source was opened. No claim of a published correction or new limit theorem.
+Section 2 derives the new statements. Existing estimator theory is a premise.
 
 ## 1. Scope
 
-**The defect has two causes, and the scope names only the second.**
+A user can get −.041 with SE 31.304 and interval [−88.20,88.12] for a risk coefficient.
+Draw 33547, `k3_l2_censored_survival`, 12 unequal clusters, cross-fitted estimated
+identity, `few_cluster_estimand_plugin`, `experimental`. [Reproduction](rank.md).
+Two failures of the working approximation matter.
 
-1. **The root.** The correction is `A = (V W^-1)^(1/2)`. That matrix is not symmetric, so it can be hundreds of times
-   larger than its own eigenvalues. In draw 3532 of `k2_l3_none_survival` the worst cluster holds a tenth of its direction and
-   the largest eigenvalue of `A` is 1.05, yet its norm is 494. In draw 5193 of `k2_l2_none_survival` they are 1.98 and 275.
-   No unit sets a direction alone there, so a higher cut on the share of a unit, the first repair of the scope, changes neither draw.
-2. **A unit with almost all the leverage.** In draws 598 and 4485 one cluster has a leverage of almost 1 in a direction, and
-   the eigenvalue itself is 468 and 256. Its fitted score there is what the other clusters leave, and the working variance of those is far
-   too small: a prediction near 1e-5 whose row has the event.
+- A nonsymmetric score map can transfer a large residual into a coefficient nearly
+  orthogonal to it. In draw 3532 its largest eigenvalue was 1.05 and its norm 494.
+  Errors 42 and 56 times first order survived the second rule with zero capped share.
+- The unit can also have almost all the pull in a direction. In 598 the largest
+  eigenvalue was 468. The residual left by other units can dwarf its predicted SD.
+  For a Bernoulli prediction b and an event, squared residual divided by working
+  variance is (1−b)/b, about 100,000 at b = 1e−5. A prediction bound or a change in
+  rounding can matter enormously. See [scope](scope.md) and [failure analysis](confirmation-2.md).
 
-**What ships**
+**S2.** Up to 5.4% of fits in the scope. Nineteen supplied errors above ten medians
+in three designs of 2,000 at raw floors of 30/40/40 clusters, all experimental.
+At 40 clusters the separation warning on draw 51468 said the last iterate was kept.
+It did not flag the 61.12-fold error. Zero jumps among 17,889 supported intervals
+in three further designs of 2,000 at 800 clusters. No activation in 600 point refits.
+The panels had no supported readings at their raw floors. No general clearance of supported fits.
 
-- **R1.** The root becomes the symmetric matrix that solves `A W A = V` in the basis where the pull is the identity.
-- **R2.** The eigenvalues of `A` are held at 5: a unit's fitted score counts for at least 4% of its true variance in every direction.
-  What the cap leaves out is recorded as a direction that the unit sets alone, and the existing 1% rule withholds the interval.
-- **R3.** On a replicate-weight design, the form no longer puts back what the cap took out.
-- They apply to every caller of `correct`: `TMLE(msm=)`, effect-modification projections, calibration coefficients of a score
-  assessment, `LTMLE(msm=)` on means and hazards, `SDR(msm=)`, `IPSI(msm=)` and `BlipProjection`, on rows and on clusters.
+Apply to every P:1559 call, including point treatment. No new refusal text, status,
+label threshold, option or fit change. Existing interval rules can still withhold
+or change a label when the variance changes. Keep the existing point estimate even then.
+Exclude arm-only corrections, the separate structural nested mean correction
+(`longitudinal/_structural_leverage.py:320`), nuisance training, target bounds, and
+new floors. This is no cure for a large first-order error or a weakly identified target.
 
-No estimate changes, and no refusal, option or status is new.
+## 2. Theory and complete rule
 
-**Out of scope**
+### Target and first order
 
-- `StructuralNestedMean` keeps its own root. Its working covariance is one matrix for all rows, so no working variance is tiny where a
-  residual is not. In 360 fits on 8 to 25 unequal weighted clusters the largest norm was 4.5, and at most 2.8 times the eigenvalue
-  ([snmm.py](probes/snmm.py)).
-- X337's limit stays. It is right for the estimates, and it only exposed this defect: the scope counts jumps at the old limit too.
-- Large standard errors that the first-order curve has as well. A log or logit link at 9 clusters gives some (section 2a).
+Keep the caller's target. For example a working mean solves
+$E\sum_a h_a\phi_a(Q_a-m(\phi_a^T\beta))=0$, with $J=E\sum_a h_a m'_a\phi_a\phi_a^T$.
+Use consistency, conditional exchangeability and positivity for the intervention and
+observation laws at each history, the declared design and weights and nonsingular J.
+With known design the point curve is J inverse times the sum of the observed
+$h_A\phi_A(Y-Q_A)/g_A$ and the projection score inside that expectation.
+For a contrast use its gradient. Retain the corresponding cell, node, hazard, score
+or blip estimating equations of the caller. In P:1-17,300-352,2160-2178 the general
+form is $X_i=J^{-1}\sum_k K_k U_{ki}^T\hat r_{ki}+f_i$, including offsets, free
+pieces and the fixed addition. X here is the empirical first-order curve.
 
-**Rejected**
+No extra remainder in the estimate. For example conditioning on W in the point
+score replaces $\hat Q-Q$ by $(1-g/\hat g)(\hat Q-Q)$ in the error of its mean.
+Linearization adds a quadratic link term for smooth nonlinear m and the usual
+Jacobian and empirical-process terms. Existing stacked node remainders and rate
+requirements stay. **No new linear remainder** from a regression on an estimated
+index. No new H1, H2 or known-mechanism exception. Retain every upstream restriction
+and withholding status, including reduced regressions. The change is to a variance only.
 
-| repair | why |
+### What shrinkage to undo
+
+Hold the designs, nuisance values, loadings and pulls fixed. For one solved piece
+and fold let $S_g$ be the true unit score total, $V_g$ its working covariance,
+$V=\sum_g V_g$, $L_g$ its loading on the total score in the fitted residual.
+Unit scores are centred and independent in this calculation. Then
+$\hat S_g=S_g-L_g\sum_h S_h$, so expansion gives
+$W_g=V_g-L_gV_g-V_gL_g^T+L_gVL_g^T$.
+For c put $d=K_k^T J^{-T}c$. Its one contribution before correction is
+$d^T\hat S_g$. The scalar multiplier restoring its second moment is
+$\sqrt{d^TV_gd/(d^TW_gd)}$ for a positive denominator. A zero denominator
+cannot recover positive variance. Choosing that ratio separately for each c
+generally gives no single curve linear in c. It can also diverge.
+
+In one direction, write $p=V_g/V$, pull l. Then
+$W_g/V=p-2lp+l^2=p(1-p)+(l-p)^2$. Hence the largest required variance
+factor for fixed p is $1/(1-p)$, attained at l = p. In the deciding rule
+(C:2617-2636), reciprocal df before rounding is
+$\sum p_g^2+\sum_{g\ne h} u_gu_h$, $u_g=p_g^2/(1-p_g)$.
+For df at least two each p is at most $1/\sqrt2$. Take
+**$K=1/(1-1/\sqrt2)=3.41421356\ldots$**. This is a conservative benchmark.
+Rounding, several pieces, distinct directions, losses, replicate df and folds need
+not obey that scalar argument. K creates no new eligibility test.
+
+### One decision in coefficient space
+
+1. Call the current correction unchanged for one complete coefficient system. Call
+   its result D and its curve Y. Include cluster factors, free and fixed parts and
+   the final replicate map (P:1733-1761). Form X by P:2160 on exactly the same
+   pieces, Jacobian, n and fixed term. No cluster factor or replicate map on X.
+2. B and F are P:1764 applied to Y and X with the same cluster, centring and replicate
+   arguments. T = `D.design.units.total(w) / n**2`. Use `w=None` without a form and
+   `w=D.design.form.weight` otherwise. Use true-score working unit totals, including
+   free and fixed parts, before dropping directions. Do not divide by the unit count.
+3. Choose the **largest** $a\in[0,1]$ with $a(B-KF)\preceq T$.
+   For a positive excess $c^T(B-KF)c$, a is at most the ratio of $c^TTc$ to that
+   excess. Intersect over all contrasts. Thus the whole working variance of an
+   unshrunk score is the allowance for unexplained excess. This allowance and the
+   fallback are design choices checked below. They do not follow from unbiasedness.
+4. At a = 1 return D itself. Otherwise report $Z=aY+(1-a)\sqrt K X$.
+   Mix all columns, rows and additions together, including free and fixed parts.
+   If `D.design.variance` exists replace it by P:1764 of Z. Keep every other
+   design field. Use `Corrected(Z, design)`. Never match the replicate form again.
+   One a per call, including one per split, per separate cause or per joint set of
+   causes as the existing calls group them. Never recompute a on a requested subset.
+
+**Numerics fixed by [guard.py](probes/guard.py).** For finite covariances scale H = B+F+T
+by $s_i=\sqrt{\max(H_{ii},0)}$, replacing zero s by one. Diagonalize symmetrized
+$H_{ij}/(s_i s_j)$ with `scipy.linalg.eigh`. Keep $d>10^{-12}\max(0,d_{max})$.
+Let $U_{ij}=q_{ij}/(s_i\sqrt{d_j})$ on retained columns. Symmetrize
+$A=U^T(B-KF)U$ and $R=U^TTU$. Return one for empty range or largest eigenvalue
+of A at most 1e−12. Else take the largest `eigh(A,R,eigvals_only=True)` value e
+and return `1/max(1,e)`. On `LinAlgError` of that solve bisect [0,1] 52 times.
+Move the upper endpoint to mid if `eigvalsh(mid*A-R)[-1] > 1e-12`, otherwise move
+the lower one. Return the lower endpoint. Keep existing invalid-variance handling
+when a covariance is undefined, e.g. one mass-bearing cluster (C:275-287).
+Return D there, an untested boundary outside the finite-input prototype.
+
+### Guarantees and costs
+
+Write Q for the common linear reporting transform, including scaling. For rows
+it centres and divides by $\sqrt{n(n-1)}$. For clusters it totals, recentres by
+mass, divides by one minus share and uses $\sqrt{(m-1)/m}/n$ on m read clusters.
+Use the equivalent equal-mass formula. Replicate deviations are linear too
+(C:1374-1432, `inference/replicate.py:322-338`). For zero mass the same excluded
+units must have zero curves throughout (C:290-314). Then for every c,
+$\|QZc\|^2\le a c^TBc+(1-a)K c^TFc\le c^T(KF+T)c$.
+The first gap is $a(1-a)\|Q(Y-\sqrt K X)c\|^2$. Hence no readout can borrow
+unbounded variance from a direction to which both its original and working
+variance give little weight. A large T or F can still allow a large error.
+
+Recoding by a nonsingular right map M takes X,Y to XM,YM and B,F,T to their
+congruences. Substitution of Mc for c leaves the feasible interval for a identical.
+Z transforms by M, including changes of units. This proof requires the same model,
+score maps, unit masks and resolved range. If H has a null vector all three PSD
+forms vanish on it, so whitening the quotient loses nothing in exact arithmetic.
+Numerical rank changes are a real limitation (section 2a). The bound applies per system
+before refit or repeated aggregation. Across systems with a common Q the triangle
+inequality bounds the SE of a sum by the sum of the block bounds' square roots.
+
+**Correct working covariance.** In the full-rank solved block let
+$A_g=W_g^{1/2}(W_g^{-1/2}V_gW_g^{-1/2})^{1/2}W_g^{-1/2}$ (P:1508-1538).
+Direct multiplication gives $A_gW_gA_g^T=V_g$. With uncorrelated blocks the
+uncentred corrected score squares therefore sum in expectation to the true
+variance before reporting factors. For replicate matrix L constant by unit,
+independence gives target $\sum_g(LL^T)_{gg}V_g$ in coefficient units before
+division by n². With E the expected corrected form, the same construction taking
+E to that target proves the linear match (P:513-570,595-635). Row-varying
+multipliers use unit means for that calculation only. Loss of rank, estimated
+pulls, robust centring and correlated residuals already limit exactness.
+
+The final expected square is exactly the expectation of
+$a^2\|QYc\|^2+K(1-a)^2\|QXc\|^2+2a(1-a)\sqrt K\langle QYc,QXc\rangle$.
+The random weight stays inside. Even a correct working covariance alone cannot
+evaluate it. In particular a correct law can pay extra on an unrelated coefficient
+(section 2a). Working df and the joint reference remain working approximations.
+
+**Consistency.** For fixed dimension on a common estimable range assume a rate r
+such that $r^2F\to_p\Sigma>0$ (consistent robust first-order variance at that
+rate) and $r\|Q(Y-X)\|_F=o_p(1)$. This last condition is checkable as small
+aggregate perturbation. For example, after normalizing the loaded fitted unit
+scores, a uniformly vanishing correction in operator norm times bounded total
+squared score norm suffices if the reporting operators are uniformly bounded
+in that normalization. Require this across the fixed stack, including centring
+factors and replicate matching. Indeed summing the squared perturbations bounds
+them by the squared maximum times the sum of squares, then apply the operator bound
+and triangle inequality. Small scalar leverage alone need not suffice.
+Since $r\|QX\|_F=O_p(1)$, expansion and Cauchy–Schwarz give
+$r^2(B-F)=o_p(1)$. Thus $r^2(B-KF)$ tends to the negative definite
+$(1-K)\Sigma$. With probability tending to one a = 1 even without T.
+So $r^2\operatorname{cov}_{reported}(Z)\to_p\Sigma$ and SE ratios converge
+to one for fixed contrasts of positive limiting variance. No such claim at
+fixed few clusters, unstable rank, or nonvanishing leverage.
+
+## 2a. Four questions
+
+**1. Can it work at all?** [Feasibility](feasibility.md) preceded the declaration.
+On draw 5193 reaching .30 from 1.967 requires 6.56-fold reduction. Substituting
+the true conditional score variance for the final observed innovation gave .01578,
+the guard .03457. On 33547 main, first order, oracle and guard gave 31.3043,
+.04672, .06381 and .08633. The oracle conditions on histories and generating
+latent effects. Scored copies of the final event share one Bernoulli innovation,
+so use $p(1-p)U^T11^TU$ with fixed loadings. Earlier pseudo-outcomes and fitted
+projection residuals keep their working laws. No oracle for their joint fitted law.
+See [oracle.py](probes/oracle.py) and the source locations in feasibility.
+
+No correction lost up to .023960 coverage in the fresh comparison and the partial
+oracle .049537. On used data, merely shrinking eigenvalues toward first order lost
+up to .0218. Replacing the joint variance by unrelated marginal corrections would
+leave no consistent contrast readout. Withholding, relabelling and refusing are
+unnecessary given the results of the first choice below.
+
+**2. Where can it act?** Test numbers refer to section 4. Every entry preserves
+the upstream decision to compute a correction.
+
+| Route | Disposition |
 | --- | --- |
-| a higher cut or a cap on `W` against `V` with today's root | leaves draws 5193 and 3532 at 1.97 and 1.56 |
-| `(I - P)^(-1/2)` from the pull `P` alone | no jump, but biased with unequal weights, which `test_another_root_is_biased_with_weights` pins |
-| a floor on the working variances (`1/m` for `m` scored rows) | repairs four of the five draws. Draw 1755 stays at .63 against a median of .024. With R1 and R2 it changes almost nothing |
-| R1 without R2 | draw 598 stays at .65, and 10 of 47,000 errors stay over 10 times the median |
-| dropping a capped direction whole | a jump at the threshold. Holding the factor is continuous |
+| Point working fits, continuous dose, conditional difference and log ratio, CDE, DR corrections, assessed scores | covered T4, T5, T8, including free pieces |
+| Iterated means, survival, competing causes, hazards, SDR, IPSI and blips | covered T4–T6, T8 |
+| Rows, unequal clusters, sampling and zero weights, whole and split clusters, pooled or fold-specific equations and repeats | covered T2–T6 |
+| Replicate linearization, cluster jackknife and replicate refit where offered, saved copies, later contrasts and bands | covered T3, T5–T7 |
+| Empty cells, silent cells, singularities, last iterate with warning | covered T2, T4, T8 where a curve exists |
+| Fits already refused, skipped corrections, failed fits, unsupported compositions and percentile bootstrap | untouched T8, no new route in |
+| Structural nested means, arm-only fit and its reference | untouched T1, T8 |
 
-## 2. Theory
+**3. What is hardest?** Three attacks in [feasibility](feasibility.md).
 
-Notation of `inference.md`, "Leverage of a projection coefficient". For one piece and one block, work in the basis where the summed pull is
-the identity (`_Solved.white`, `pl:1305`). It is unique up to a rotation.
+- Concentrated leverage and tiny working spread elsewhere. At feature noise .01,
+  contrast (1,.5), main → guarded SE on rows 3.790 → .195, clusters 3.724 → .0647,
+  crossed folds 3.740 → .0639, JK1 3.214 → .0555. Diagnostic df near one. Recoding
+  and unit changes moved the normalized curve or fraction by at most 2.4e−9.
+- A correct working law, eight independent signs. A disjoint, reportable coefficient
+  with df 3 sees no extreme unit. Nonetheless 64/256 draws activate and its expected
+  uncentred square sum rises from .250000 to .307444. Shared protection costs width.
+- $B=\mathrm{diag}(1,6),F=T=I$. Recode by columns (1,0),(1,e).
+  With e = 1e−4 the weight moves by 7.8e−9. At 1e−7 the second direction falls
+  below the numerical rank cut, giving 1 instead of .38673. This matrix example
+  marks the limit of numerical invariance. Rotations with axis rescaling over
+  seven orders on 600 resolved systems moved a by at most 6.7e−16.
 
-**R1.** Let `V` be the working variance of the unit's true score, and `W` that of its fitted score. Write `V = R R'` and
+**4. What stops it?** Any fresh miss ends this rule. Do not tune on the reading.
+Also stop the build for an unexplained disagreement on a resolved recoding,
+a newly lost ordinary interval, estimate or supported label, a required unsupported
+theorem, a contradicted registered gate outside the pending repair or an open
+blocker after the second challenge. Bring numbers and the least disruptive options
+to the owner. No automatic downgrade.
 
-    A = R (R' W R)^(-1/2) R'.
+**Frozen result.** See [declaration](confirmation-3.md), [log](progress.md) and
+[full tables](results-3.md). The limits in order are at most .005 coverage loss
+per term, 1% of supplied intervals lost per design, zero identity errors above
+ten medians and no increase over thirty. No first-order exception needed.
+Each design had 4,000 draws. Medians include diagnostic errors. Guard coverage
+uses retained intervals, main coverage all supplied. Compare actual refitted
+critical values, holding main's eligibility and critical values for diagnostics.
 
-- *It keeps X319's property.* `A` is symmetric and `A W A = R M^(-1/2) M M^(-1/2) R' = V` with `M = R'WR`. So the expected sum of squares of
-  the corrected scores is `V` under the working covariance, for every combination at once, with unequal weights and units.
-- *It is unique.* If `A` is symmetric, positive definite and `A W A = V`, then `(W^(1/2) A W^(1/2))^2 = W^(1/2) V W^(1/2)`, whose positive
-  root is unique. So the choice of `R` does not matter.
-- *It does not read the coding.* A recoding turns the basis by a rotation `Q`, and `Q A Q'` solves the turned equation. The symmetric root that the
-  documentation rejects was taken in the user's own basis. In this basis the objection falls, and the test of recoding passes.
-- *It is bounded.* If `W >= c V` in the order of symmetric matrices, then `|A| <= c^(-1/2)`. Proof: `M = R'WR >= c (R'R)^2`, and the
-  square root keeps the order, so `M^(1/2) >= c^(1/2) R'R`. For `V` of full rank take `R = V^(1/2)`. Then
-  `A^(-1) = V^(-1/2) M^(1/2) V^(-1/2) >= c^(1/2) I`. Today's root has no such bound.
-- *It equals today's root* where `V`, `P` and the summed variance commute: one term, equal weights with a canonical pull, or one residual a row. So the row-level
-  route (`pl:1657`) keeps its formula.
+| Design number | Fits | a < 1 | Least coverage change | Lost / main | >10 main → guard | >30 main → guard | Guard max / median |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 4000 | 55 | −.000014 | 1 / 19064 | 2 → 0 | 0 → 0 | 5.857 |
+| 2 | 3931 | 958 | +.001937 | 9 / 16555 | 82 → 4 | 32 → 0 | 15.278 |
+| 3 | 3078 | 699 | +.000673 | 5 / 17825 | 247 → 0 | 105 → 0 | 3.610 |
+| 4 | 3133 | 223 | −.000321 | 0 / 37457 | 78 → 0 | 23 → 0 | 3.422 |
+| 5 | 3087 | 434 | 0 | 1 / 36266 | 140 → 0 | 29 → 0 | 5.306 |
+| 6 | 3080 | 415 | −.000657 | 1 / 36361 | 102 → 0 | 28 → 0 | 5.614 |
+| 7 | 4000 | 22 | 0 | 0 / 15720 | 0 → 0 | 0 → 0 | 4.715 |
+| 8 | 4000 | 14 | 0 | 0 / 15676 | 0 → 0 | 0 → 0 | 4.732 |
 
-**R2.** Let `t` be the eigenvalues of `A` and `S = min(1, 5/t)` on its eigenvectors. The unit takes `S A`. The expected variance falls from `V`
-to `S V S`. The two forms that exist today for a dropped direction record the loss: `(I-S)V(I-S)` and `V - S V S` (`own` and `taken`,
-`pl:1534`). An estimate with more than 1% of its working variance in either is withheld (`UNESTIMABLE_SHARE`). So an interval that is shown has
-an expected standard error of at least `sqrt(.99)` of the uncapped one: the cap costs a shown interval at most .5% under the working covariance.
-A unit that sets a direction alone has `t` infinite and `S = 0`, so that case is the limit of the rule and not a branch.
-
-**R3.** `ReplicateForm` (`pl:488`) multiplies the curve by a matrix that takes the expectation `E1` of the form on the corrected totals to its target
-`V_A`, the sum of `A_gg V_g`. After a cap, `E1` is short in that direction, and the form multiplies the direction up again: on a JK1 design
-the standard error is .517 with the old target, .169 with the new one and .520 without a cap ([repl.py](probes/repl.py)). The target becomes the sum of
-`A_gg A_g W_g A_g`, the variance of the capped units. It equals `V_A` where nothing is capped.
-
-**Remainder and estimand.** Neither changes. The curve is multiplied by unit matrices that tend to the identity as the largest leverage tends to
-0, for `A` as for today's root, so the first-order limit is the same. No nuisance is fitted on an estimated index: no linear remainder.
-
-## 2a. Early challenge
-
-**1. Can it work at all?** The five draws of the scope, standard error of `t` (its median is .030 and .024):
-
-| draw | main | no correction | R1 | R1 and R2 | share recorded as lost |
-| --- | --- | --- | --- | --- | --- |
-| 5193 | 1.967 | .018 | .023 | .023 | 0 |
-| 598 | 1.933 | .018 | .651 | .027 | .105 |
-| 4485 | .759 | .010 | .326 | .013 | .079 |
-| 1755 | 1.586 | .025 | .174 | .089 | .600 |
-| 3532 | 1.556 | .007 | .010 | .010 | 0 |
-
-The last three columns of draws 598, 4485 and 1755 are withheld for `t`. On main, 1755 is withheld already, because 1.2 clusters decide it.
-
-Six designs, 2,000 draws each unless stated ([sweep.sh](probes/sweep.sh), [table.py](probes/table.py)), all coefficients together, over the intervals that main shows. A jump is a standard error over 5, 10 or 30 times its
-median. The ratio is the root mean square standard error over the standard deviation of the estimates, the largest of the coefficients.
-
-| design, clusters, fit | rule | jumps over 5 / 10 / 30 | coverage over the coefficients | largest ratio | newly withheld |
-| --- | --- | --- | --- | --- | --- |
-| `k2_l2_none_survival`, 11, cross-fitted identity (8,000 draws) | main | 47 / 27 / 7 | .943 to .956 | 1.55 | |
-| | no correction | 0 / 0 / 0 | .926 to .943 | .98 | |
-| | R1 | 23 / 10 / 0 | .942 to .957 | 1.13 | 0 |
-| | R1 and R2 | 0 / 0 / 0 | .942 to .957 | 1.08 | .24% |
-| `k2_l3_none_survival`, 20, cross-fitted identity | main | 9 / 4 / 2 | .949 to .963 | 1.40 | |
-| | R1 and R2 | 4 / 0 / 0 | .949 to .963 | 1.09 | .38% |
-| `k3_l2_censored_end`, 9, cross-fitted log | main | 45 / 4 / 1 | .967 to .975 | 2.20 | |
-| | no correction | 25 / 0 / 0 | .953 to .961 | 1.04 | |
-| | R1 and R2 | 39 / 0 / 0 | .966 to .975 | 1.22 | .26% |
-| `k2_l3_none_end`, 19, known mechanism, log | both | 0 / 0 / 0 | .938 to .957 | 1.04 | 0 |
-| `k2_l3_censored_end`, 15, known mechanism, logit | both | 0 / 0 / 0 | .948 to .961 | 1.04 | 0 |
-| `k2_l2_none_survival`, 11, in sample | both | 0 / 0 / 0 | .919 to .953 | .99 | 0 |
-
-- The correction is still needed: without it the coverage of a coefficient falls by up to .011 to .017 in each design.
-- The new rule moves the coverage of a coefficient by at most .0015.
-- It can also raise a standard error, because today's root can shrink a score as well. Of about 100,000 shown intervals, 5 grew by over half, to between .9 and 2.5 times the median.
-
-**The cap.** 5 was chosen on these designs. A cap of 10 leaves four errors over 5 times the median in the first design, where 5 leaves none, and one of 3.2 withholds two to
-four times as many intervals (up to 1.0%) for the same coverage. Its test on fresh designs was declared before the draws were read:
-[confirmation.md](confirmation.md).
-
-**It failed.** In `k2_l3_censored_survival` at 10 clusters the coverage of one coefficient falls by .0058 (limit .005), and 4.93% of the shown intervals
-are newly withheld (limit 1%). Two more designs withhold 2.18% and 1.97%. Clauses 3 and 4 pass in every design. So the numbers of the table above, .0015 and
-.38% at most, were too favourable: the six designs that chose the rule are milder than the fresh ones. A cap of 10 fails clause 2 as well.
-
-**2. Which routes reach the code?**
-
-| route | state |
-| --- | --- |
-| rows, one residual a row | R2 alone, T4 |
-| rows, several residuals (regimens, visits, causes) | covered, T1, T5 |
-| clusters, unequal, weighted, `strata=`, folds inside a cluster | covered by the cases of `test_projection_leverage.py`, T1 |
-| canonical pull (`pull=None`, the hazard walk) | covered, T5 |
-| competing causes in one piece | covered, T5 and the confirmation design |
-| replicate weights, linearized | R3, T6 |
-| `replicate_variance="refit"`, `cluster_variance="jackknife"` | the curve is not corrected. The withholding reads the record, so an interval can be withheld: T6 |
-| repeated splits | each split has its own record. The reader of the splits is untouched |
-| contrasts, curve points, joint tests | read `DecidingDesign.lost` through `unestimable_shares`: T3 |
-| a unit without variance in a direction | keeps its score there (factor 1, today 0). It matters only for `ScorePiece.offset` |
-| empty cells, silent rows (X343) | untouched. They read the design, not the root. The share of silent rows divides by the reported variance, which is now smaller where it jumped, so it can rise: section 5 counts it |
-| `StructuralNestedMean` | keeps the old root, moved to its own module |
-| estimates stored in a saved result | untouched |
-
-**3. Which input would break the rule?**
-
-- A unit that holds all of a direction: the limit case, checked by the existing tests of a lone unit. All 192 tests of the correction pass on the
-  prototype, unchanged, and so do 61 more in the files next to them.
-- A unit with almost no variance in a direction (1e-12 of the average): directions under 1e-8 of the average keep their score. The five draws give the same standard
-  errors to three digits for any limit from 1e-6 to 1e-12 ([tol.py](probes/tol.py)). An additive floor on both matrices was tried and fails the exact tests at 1e-10.
-- A working covariance that is badly wrong: the corrected score is at most 5 times the fitted one in the pull's metric. An error of that size
-  can remain. Four errors of 5 to 10 times the median remain in one survival design.
-- Yes/no outcomes at 12 and 25 unequal clusters in point fits, both links, both scales, in sample and out of fold, `LTMLE`, `SDR` and blips
-  ([point.py](probes/point.py), 60 draws each): no error over 2.8 times the first-order one on main or on the new rule. But the registered draws
-  of the few-cluster point study do show the second cause at full size: with `msm_identity` and stacked folds, one draw at 10 clusters has a standard error of 18.3 on main,
-  .116 with the new rule and .027 without a correction ([fcp1.py](probes/fcp1.py)). So main has the defect in point fits too, rarely.
-
-**4. What ends the row?** The row stops with no change if the test of fresh designs fails clause 1 or 2. If only clause 3 or 4 fails, the cap is
-planned again. In the build, a gated study that changes a verdict (section 5) stops it.
+All pass. The guard acted on 2,820 of 28,309 corrected fits in these stress
+designs. Of 194,924 supplied intervals, 17 were lost. The four remaining jumps
+are log-link. RMS SE / empirical SD still reaches 1.296. No new support claim.
 
 ## 3. Code
 
-| | file | change |
-| --- | --- | --- |
-| C1 | `pl:1508` `_unit_roots` | becomes `_unit_maps(variance, pull, total)`, as `transport` in the prototype. New constants `LEAST_SHARE = 0.04` and `_NO_UNIT_VARIANCE = 1e-8`, each with its reason. `M` can be singular: clip its eigenvalues at a tiny positive number before the power, as the prototype does |
-| C2 | `pl:1657` to `pl:1700`, the row route | `fitted` under `LEAST_SHARE` takes the factor `LEAST_SHARE**-0.5` in place of 0. With `s = (fitted / LEAST_SHARE)**0.5` it adds `(1-s)^2 z'z` to `own_lost` and `(1-s^2) z'z` to `taken_lost`. The prototype does **not** hold this change |
-| C3 | `pl:530` `ReplicateForm.__init__` | the target of `matched` in the prototype. `dfs` (`pl:677`) must still give 0 for a combination that the totals do not show: `whole` no longer holds a lost direction, so read it from `unseen_shares` ([dfs.py](probes/dfs.py) gives 38 in place of 0 on the prototype) |
-| C4 | `src/cleverly/longitudinal/_structural_leverage.py:51` | holds the old `_unit_roots` itself, with a line on why its root differs |
-| C5 | `src/cleverly/estimators/_memory.py:157` `_root_storage` | count the live matrices of C1 again |
-| C6 | the module text of `pl` and of `ZERO_VARIANCE`, `lost`, `unestimable_shares` | "one unit alone sets" becomes "one unit sets almost alone" with the 4% |
-
-`ZERO_VARIANCE` stays for the rank decisions of `_solve` and for the structural module.
+- In P:1559-1761 extract `_linear_correct` verbatim with its signature. Retain
+  `correct` and all its keywords as the wrapper implementing section 2. Add private
+  `_guard_fraction(B,F,T)` and `_guard_curve`. Reuse P:429,1764,2160. No new
+  persistent arrays. Keep `_unit_roots` and its other caller intact.
+- P:1215-1244,1263-1302 and I:7206-7245 keep passing the output through. Store the
+  mean shift from the actual first-order curve in the score offset as now. At
+  `effect_curves.py:2787-2889` keep the full risk-difference and calibration block.
+  No per-term calls. Preserve the pieces and sharing in `longitudinal/msm.py:911-928,1209-1268,1585-1599`,
+  `longitudinal/hazard.py:4788,6209`, `longitudinal/blip.py:895`.
+- P:815-891,916-960 retain deciding, unread, lost and silent tests. Silent share
+  uses missing / (missing + reported) with the new denominator, labels above .01
+  and withholds above .10 (`inference/_silent_outcomes.py:52-53,370`). Retain
+  unestimable share > .01 separately. Recompute existing curve-dependent reference
+  and status (C:2518-2570, I:973-989,1047-1104,1294,3617-3696). No clipping df.
+- Keep refit estimates and first-order curves via `keeping`, including guarded
+  linearized diagnostics on replicate refits (P:1263-1281, `longitudinal/estimator.py:7546-7555`).
+  Use Z for ordinary covariance, band scores and gradients (C:1374-1477, P:963-1009,
+  `inference/results.py:1216-1264`). Joint Wald uses that covariance. The reference
+  simulation still uses the original design law (`inference/_joint_reference.py:314-355`).
+  Preserve split-wise combinations before existing median aggregation
+  (`inference/results.py:1651-1687`). Saved results carry their existing curves.
+- Keep the blocked construction. Reuse temporaries only after the linear stage
+  releases them. Account for the extra first-order and mixture buffers, covariance
+  and eigensolve scratch and the largest reporting workspace as a separate peak
+  in `estimators/_memory.py:254-283,316-366,611-632,765-830`. No n by n matrix
+  or new per-unit p by p array. Additional guard algebra O(p³) beside the existing
+  curve and covariance passes. Update the docstrings at P:1-43,513-536,1559-1602.
 
 ## 4. Tests
 
-| | test | fails when |
-| --- | --- | --- |
-| T1 | every case of `test_projection_leverage.py` as it is: unbiased to 1e-10, recoding, equal weights | the new root loses X319's property |
-| T2 | a constructed unit with `V`, `W` close and both nearly singular along slightly turned directions: the norm of the new map is at most the bound of section 2, and that of the old root is over 50 | the old root comes back (mutation: the principal root) |
-| T3 | a unit with a leverage of .9, .97 and .999 in a direction that holds .5%, 5% and 60% of an estimate: factor, both lost forms and the status by hand, and a standard error that is continuous across the cap | the cap is missing, drops the direction, or records nothing (three mutations) |
-| T4 | the same on single rows against the matrix route with a cluster a row | C2 differs from C1 |
-| T5 | the draws 5193, 598, 3532 and one competing-risks draw, refitted: no standard error over 3 times that of the first-order curve, unless it is withheld | either cause returns |
-| T6 | the design of `repl.py`, linearized, refit and jackknife: the capped direction stays capped, the share is recorded, the degrees of freedom of a lost combination are 0. The expectation tests of `test_replicate_projection_leverage.py` as they are | the form undoes the cap (mutation: the old target) |
-| T7 | `test_structural_leverage.py` as it is, to the bit | C4 moved a structural fit |
+In `tests/unit/` use deterministic fitted residuals and explicit reporting matrices.
+Check activation in tests that claim to exercise it. Keep old inactive expectations.
 
-T5 reads a few seconds. The memory guard tests that count root matrices follow C5.
+| ID | Witness | What must fail |
+| --- | --- | --- |
+| T1 | Keep the impulse/residual-maker and replicate moment oracles on `_linear_correct` at 1e−10 (`test_projection_leverage.py:121-198`, `test_replicate_projection_leverage.py:190-221`). Enumerate [all 256](probes/exact.py) on final `correct`. | Reversing a root, omitting a cross term, treating the final map as linear or returning X |
+| T2 | [bounds3.py](probes/bounds3.py), B all 3, F=T=I gives .3867295402 though neither diagonal triggers. Both sides of equality ±1e−7, singular T, null common range, explicit rotations and scales. | Diagonal tests, wrong sign, squared a in the inequality, no bisection or lost range |
+| T3 | [attack.py](probes/attack.py), direct totals for zero-mass units, nonuniform weights, fold crossing and row permutation. Compare all columns, df, offsets and c=(1,.5). | Summing fold roots as independent clusters, factor twice, wrong n or changing a with units |
+| T4 | Draws 33547, 5193 and 33467. On 33467 actual limits [−.46266,.38504] differ from fixed-critical [−.44657,.36895]. Include two causes and a hazard block with nonzero cross-covariance. | Missing last score or a cause, stale reference, per-cause split of a joint solve, changed value |
+| T5 | Nonzero fixed, free and solved terms on stacked point/dose, conditional and calibration, SDR, IPSI and blip fixtures. Hand-combine Z through a cancelling gradient, curve point, covariance, multiplier draw and Wald statistic. | Unscaled additions, wrong loading or mask, re-guarding a subset, lost score shift |
+| T6 | JK1, JKn, BRR, bootstrap weights, unequal scales, zero factor and varying multipliers. Independently sum replicate deviations. Jackknife and refit preserve estimates and X, diagnostic covariance uses Z. | Omitting form weights in T, using unit means in B or F, re-matching Z, guard on a refitted variance |
+| T7 | Two splits, one active. Save and load a public fit. Compute a derived contrast before pooling and after reload. Check results, support, stored curves and band. | Guard after pooling, median of coefficients first, rebuilding the guard on load |
+| T8 | Empty levels, constant leading group with silent share on both sides and at .01/.10, all-one outcome, dropped directions, one positive cluster, separated last iterate, refusal and nonconvergence. Preserve status precedence and warning classes. | Stale denominator, inclusive comparisons, lost masks or manufacturing an interval |
+| T9 | Check projection and blip memory forecasts with large p and small blocks. Validate seeded ordinary fits and paired active public snapshots against the frozen prototype. | Uncharged buffer, retained copy, calling only on clusters or only on panels |
+
+Prototype results in [feasibility](feasibility.md). One of 129 leverage tests fails
+on the whole map (.01516 relative error in weighted clustered folds). It applies
+the residual maker *after* mapping impulses. T1 preserves that test on its actual
+linear subject, plus a separate nonlinear oracle. Another 436 tests passed.
+Run the full unit and design suites, including deciding outputs, silent outcomes,
+replicate fits, band support, joint reference and saved results.
 
 ## 5. Studies
 
-**No study is new.** S-l3 of X54 (`few-cluster-longitudinal-msm`) is the study of these intervals at few clusters. It waits for this row and reads the fixed
-code at every count that the fix can move, with its own gates. A second study of the same intervals would add nothing.
+[Counts, missing files, dispositions and timed smoke](studies.md) are part of this
+plan. Three studies moved in paired samples. The two thin studies and the point
+floor study stand. No sampled change in a gated thin target, no loss or label
+change in 2,618 point refits and no projected failed verdict there. Preserve all
+other registered verdicts per `docs/development/method-benchmarking.md:681-690`.
+Record moved evidence as predating X380. No new study, claim or support upgrade.
 
-**The registered studies of the correction keep their verdicts.** On 100 draws of each of the twelve cells that can move most ([reg2.py](probes/reg2.py)) the root mean
-square standard error of a coefficient moves by at most .03%, one standard error by at most .9%, and nothing is capped. On six draws of each of the 51 cells
-([reg.py](probes/reg.py)) nothing is capped either, at any cap up to a share of .1. No reason to rerun: `projection-thin-cells` and `replicate-thin-projections` each get a
-"Recorded before" row.
+**Rerun only `few-cluster-longitudinal-msm`**, already pending in
+`tests/canonical/reruns-pending.md:30`. The gate uses the very errors at issue.
+Cover the union of both X54 runs, including every floor-bearing count they read,
+with the unchanged registration. Reconcile the 4,738 timing entries against the
+reported 4,680 actual configurations before launch. Use X54's existing exclusions.
 
-**Point fits at few clusters** ([fcp.py](probes/fcp.py), 12 draws of each cell up to 10 clusters): at most 1.25% of the shown standard errors of a group move by over 1%. The new rule newly
-withholds up to .24% in `msm_identity` and .13% in `msm_logit`, and nothing elsewhere. The largest increase of an error is 1.28 times.
-
-**The screen, in the build, before the PR.** For every registered study whose fits reach `correct` (find them by running each study's first two draws with a counter in
-`correct`, not by a text search), refit the first 50 draws of each such cell on both rules, and list per cell: the largest and the mean change of a standard error, each
-interval newly withheld, each one newly shown, and each changed label. A study whose root mean square standard error moves by under .5% in every gated cell, with no more
-than .1% of intervals withheld, stands with a "Recorded before" row. For any other cell, refit all its registered draws and read its gate again. A gate that turns stops the build
-and comes back to this plan.
-
-The confirmation designs are run again on the built code, with the same clauses. It takes about 20 minutes on 4 cores.
+- Panel laws and regimens as `tests/studies/clustered_panel_laws.py:60-68,331-404`
+  and `few_cluster_longitudinal_msm.py:56-86,220-286` there. Equal 40 or unequal
+  10–70 rows per cluster, including step keys. J = 6–20 in sample or 4–20
+  cross-fitted, plus 30 and 39, restricted to registered rerun keys. Three links,
+  known and estimated mechanisms where declared. Retain the 8,000-draw primary.
+- Same shipped t versus paired IID t control for ignored dependence, no new
+  external comparator. Keep the registered sizing, power and multiplicity
+  (`tests/studies/few_cluster_sequential.py:1-28,47-67,388`). Looks 1,000, 2,000,
+  3,000, 5,000, 8,000. All-draw coverage .90, standardized bias ±.25, licensed
+  control ratio .80, shown ratio ceiling 1.20, lost share .01. Heavy tails wait
+  for the final pass. A red count cannot support a floor. Record every miss,
+  diagnose on paired draws, keep raised floors until the owning review clears
+  them. Never discard a jump or rerun for a better reading.
+- No new calibration cells to size. The smoke of 96 guarded fits took 27.06 CPU s.
+  Estimate 2,873 CPU-h at the cap. Reserve 3,200 once under X54. Pack 578 serial
+  shards up to five CPU-h each, four per 14 GB host subject to runner smoke.
+  The planning confirmation cost 7.324 CPU-h and is closed.
 
 ## 6. Plots and assessment
 
-Unchanged. There is no new estimator, engine, target, option, status or result class. Every plot and operation reads the standard error, the interval and the status of an
-estimate, and each already draws a withheld coefficient.
+No new result class, fitted method, engine, target, estimand, option or support key.
+No `KINDS` or plot-matrix entry. Capability of every plot, refutation, validation
+and sensitivity operation stays as shipped. Numeric consumers of a curve, interval,
+band, p-value or status must use the new stored result. Exercise T5 and T7 plus
+`test_projection_composition_operations.py` and `test_projection_refutations.py`.
+No new exemption or refusal.
 
 ## 7. Docs
 
-- `inference.md`, "Leverage of a projection coefficient": the root, its uniqueness and its bound, the cap and what it costs, the replicate target, and why the symmetric root
-  is now right (the text calls it dependent on the coding). The paragraph "A direction that one unit alone sets" and the `few_deciding_units_plugin` row of the status table state the 4%.
-  Say plainly that a rare standard error of several times the usual one can remain at few clusters.
-- `structural-dynamic-effects.md`: one sentence that its root is another one, and why.
-- "Recorded before" notes of the two study pages and of whatever the screen adds. The release notes.
-- No roadmap item exists for this row.
+Update `docs/technical-reference/inference.md:804-924,1048-1096` and
+`replicate-weights.md:61-66` in that directory. Distinguish linear working moments
+from final robust inference, give the bound and counterexample, describe silent
+shares, df, joint tests, numerical rank and possible residual jumps. In
+`msm-projections.md:43-46,88-89` distinguish the estimating curve from reported
+uncertainty. Keep the user responsible for choosing and checking nuisances.
+Add X380 to `tests/canonical/recorded-before.md` and the Recorded before notes
+of `docs/technical-reference/method-evidence/{projection-thin-cells,few-cluster-point-estimands}.md`
+and any other study shown to move. X54 updates `few-cluster-longitudinal-msm.md`
+on registration. No X380 entry to remove from `docs/roadmap.md`.
 
-## 8. Order of work and other rows
+## 8. Order of work and dependencies
 
-1. C1, C4, T1, T2, T7. 2. C2, T3, T4. 3. C3, T6. 4. C5, C6, T5. 5. The confirmation run and the screen. 6. Docs. 7. Independent review of the finished change, then the PR.
+Independent challenge before any library code. Check findings and repeat for a
+changed rule. Build T1–T3 and the wrapper, then T4–T9, evidence notes and docs.
+Review the finished change independently before study launch. After merge X54
+reconciles keys, reruns and repeats its registration reviews under its existing
+hold. Coordinate silent-status tests with X345. No change to X319's thresholds,
+X336's matching equations, X337's prediction bounds or X343's precedence.
 
-- **X54** waits: the registration of S-l3 starts when this row has merged. Section 9 says what it reads again.
-- **X334** (`codex/x334`) changes neither `_projection_leverage.py` nor a caller's use of it. It edits other parts of `influence.py`, `hazard.py`, `estimator.py` and `inference.md`.
-  Whoever merges second takes the other's text.
-- **X345** sets a status in `_msm_estimates` and `_parameter_status` of the longitudinal estimator, before the interval is read. This row edits neither. An interval that both rules
-  withhold carries X345's status, as its plan orders.
-- X319's, X336's and X343's code is on main. No other open row edits the correction.
+## 9. Open questions
 
-## 9. For S-l3 of X54
-
-- **In sample**: nothing is capped and the standard errors move by over 10% in 2 of 11,928 shown intervals. The counts stand unless its first-draw comparison says otherwise.
-- **Cross-fitted, survival and competing risks**: rerun every count. The jumps of X337 go, so 11 clusters of `k2_l2_none_survival` should pass again. About .1% to .4%
-  of the intervals of a coefficient are newly withheld and count as refused fits, so a count that passed narrowly can still fail.
-- **Cross-fitted, end of study**: rerun the cells where the first draws differ by over 1% or lose an interval, `k3_l2_censored_end` for certain.
-- The pass rule of the study does not change, and this plan predicts no count.
-
-## 10. Open questions
-
-None for Eric. The one visible cost is that a few tenths of a percent of intervals at under 20 clusters are now withheld that used to be shown, many of them absurdly wide. That applies the existing 1% rule.
+- **Pay extra width on an orthogonal coefficient?** Yes, retain one equivariant
+  joint curve. Disclose the .2500 → .3074 example and forgo exact unbiasedness.
+- **Clear a count by short replay?** No. Use all pending X54 configurations.
+  Keep S2 unless a supported jump is demonstrated.

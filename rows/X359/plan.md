@@ -1,6 +1,7 @@
 # X359 plan: the doubly robust projection without its alternation
 
-Rev 3, 2026-12-28, after the [plan review](plan-review.md) and its repeat (no blocker, 4 majors, all fixed; its tables say where). Code read at cleverly-tmle `6c3037aeb`. **S2**, statistical ([early challenge](../../guide/early-challenge.md)): it changes the estimate, standard error and interval of every guarded
+Rev 5, 2026-12-30, after the second round of the [independent review](independent-plan-review-repeat.md) and its [check](independent-plan-review-repeat-check.md) (no blocker, 2 confirmed majors). The estimator of rev 4 is unchanged.
+Rev 4, 2026-12-30, after the [independent challenge](independent-plan-review.md) and its [check](independent-plan-review-check.md): 8 confirmed majors, no blocker. The declared form is now one correction term after the ordinary TMLE, in place of a second fluctuation. Code read at cleverly-tmle `3e2fe8ff7`. **S2**, statistical ([early challenge](../../guide/early-challenge.md)): it changes the estimate, standard error and interval of every guarded
 `DRTMLE(effect_modification=)` fit.
 
 ## 0. Sources
@@ -25,14 +26,14 @@ The 2017 paper was not read again. Section 2 needs no theorem of it where an int
 
 **What ships.** The alternation goes, for projections only.
 
-- **Declared probabilities** (`treatment_probabilities=`): the *shift form*. The mechanism is never moved and equation (10) is not solved. `Q̄` is fluctuated once more so that the projection's score equals the mean of a term whose expectation is known to be zero (section 2).
+- **Declared probabilities** (`treatment_probabilities=`): the *corrected form*. The targeting is that of `guard=()`, bit for bit. Then one term `C`, whose expectation is known to be zero, is subtracted: its projected mean from the estimate, and the term itself from the curve (section 2). Nothing moves the mechanism, and equation (10) is not solved.
 - **Estimated mechanism**: the *one-pass form*. Equation (8), one fit of `Q_r`, one convex solve of (9) with its columns held at `ĝ`, one fit of `g_r1` and `g_r2`, one joint convex solve of (8) and (10). Every solve works on the span of its columns. The interval stays withheld (`reduced_regression_plugin`).
 
 **Unchanged, bit for bit:** arm means, `guard=()`, missing outcomes, survival, longitudinal drift, and every other estimator. `solve_with_reduction` stays for arm means.
 
 **Refused.** `update_order="benkeser"` and a `max_outer` other than the default, with `effect_modification=` and a guard: `invalid_declaration`, "A DR-TMLE projection is fitted in one pass, so `update_order=` and `max_outer=` have nothing to set. Leave them out." Refused before any learner. `guard=()` accepts both options today and keeps doing so.
 
-**The guard in force.** With declared probabilities the fit uses `("Q",)` of the guard it was given: a declared mechanism cannot be misspecified by a fit, so `"g"` has nothing to guard against. This must not be silent. The record keeps the declared guard and gains the one in force, and the summary says that equation (10) was left out because the probabilities are declared (section 3.9).
+**The guard in force.** With declared probabilities the fit uses `("Q",)` of the guard it was given: a declaration is a statement of fact, so if it is true `"g"` has nothing to guard against. **If the declared column is wrong, no equation repairs it.** Today's `"g"` guard does repair a simple case (true probability 0.5 ± 0.25 declared as 0.5: a contrast of -0.001 against -0.100). The docs promise no such protection, and `guard=()` never had it. The guard note, the user guide and the PR body say so: leave the column out when the probabilities are not known by design, and the interval is then withheld. This must not be silent. The guard note goes by the declared guard, so `("g",)`, whose guard in force is empty, prints the same caveat and not only the note of an ordinary TMLE. The record keeps the declared guard and gains the one in force, and the summary says that equation (10) was left out because the probabilities are declared (section 3.9).
 `guard=("g",)` is then the ordinary TMLE projection: it runs, and it reads the label that `guard=()` reads.
 
 **Not in scope.** Arm means share E2 with declared probabilities and flexible regressions: [X361](../X361/scope.md). They have their own registered studies, whose cells are calibrated, so they need their own plan.
@@ -55,23 +56,34 @@ Failing fits already read `experimental` with the unsolved equations named. The 
 
 Notation: `φ` the basis, `s(a) = ±1`, `M = P_n φφᵀ`, `D*(Q̄, g)` the curve of `Mβ`: `φ(τ − φᵀβ) + φ s(A)(Y − Q̄(A, W))/g(A | W)`, `τ = Q̄(1, ·) − Q̄(0, ·)`.
 
-**Declared probabilities, the shift form.** Let `g_0` be the declared probabilities and `ḡ` the same truncated by `g_bounds`, which is what the TMLE projection divides by today.
+**Declared probabilities, the corrected form.** Let `g_0` be the declared probabilities. A fit or truncation curve whose `g_bounds` cut one is refused today, so no truncated copy is needed. A direct `estimator.retarget` does not ask, for any estimator; the declared form asks, with the same refusal (section 3.1).
 
-A fit whose declared probabilities leave `g_bounds` is refused today (`CapabilityError`, before any learner), so `ḡ = g_0` in every fit, and the code needs one array. The two symbols stay below because the argument holds for both.
+1. Solve (8) as `guard=()` does: `P_n φ s(A)/g_0 (Y − Q̄¹) = 0`. `β̂_T = M⁻¹ P_n φ τ¹` is the ordinary TMLE.
+2. Fit `Q_r,j,a`, the regression of `φ_j (Y − Q̄¹)` on `g_0(a | W)` in the training rows of arm `a`. Read it at the **nearest value of the index among those rows** (positive weight; a tie takes the smaller), so it is never read where it was not fitted.
+3. `C = Σ_a s(a) Q_r,a/g_0,a · (1{A = a} − g_0,a)`, a vector of `p` columns.
+4. Report `β̂ = β̂_T − M⁻¹ P_n C` and the curve `M⁻¹(D*(Q̄¹, g_0; β̂) − C)`. Its empirical mean is zero up to the residual of step 1.
 
-1. Solve (8) at `ḡ`: `P_n φ s(A)/ḡ (Y − Q̄¹) = 0`.
-2. Fit `Q_r,j,a`, the regression of `φ_j (Y − Q̄¹)` on `g_0(a | W)` in arm `a`. The index is declared, so it is never refitted.
-3. `C = Σ_a s(a) Q_r,a/ḡ_a · (1{A = a} − g_0,a)`, a vector of `p` columns: the truncated probability in the denominator, the declared one in the residual.
-4. Fluctuate `Q̄¹` along the same `p` columns until `P_n φ s(A)/ḡ (Y − Q̄*) = P_n C`. This is the same convex fit with the response `Y − h c`, where `P_n h hᵀ c = P_n C` and `h` is the clever covariate.
-5. Report `β = M⁻¹ P_n φ τ*` and the curve `M⁻¹(D*(Q̄*, ḡ) − C)`. Its empirical mean is zero by step 4.
+*Why it is valid.* `E[1{A = a} − g_0,a | W] = 0`, so `P_0 C = 0` for *every* function `Q_r` of `W`, right or wrong. The nearest training value is still a function of `W` and of the training rows. `P_0 D*(Q̄, g_0)` is zero at the true `β` for every `Q̄`. With (8) solved, plugging in gives exactly
+`M(β̂ − β_0) = (P_n − P_0)(D*(Q̄¹, g_0; β_0) − C)`.
+Suppose that `Q̄¹` and `Q_r` converge in `L_2` to some limits, right or wrong, so that the weighted scores, summed in clusters, converge too, and that they are cross-fitted or in a Donsker class. With folds, the one coefficient vector of (8) still reads every row, so a cross-fitted `Q_r` must also be stable: a vanishing change of that vector may move it only by a vanishing amount in `L_2`. Regressions that are linear in their targets are stable. For trees it is an assumption, which no split and no declared class shows. Then the estimate is asymptotically linear with the reported curve. The interval needs neither `Q̄` nor `Q_r` to be consistent.
+**Both parts of the condition matter in practice.** `P_0 C = 0` needs `Q_r` not to follow the row's own `A` and `Y`. An in-sample tree with 5 rows a leaf, or a function with 100 steps, does follow them, and its interval is too short (section 2a.3). A cross-fitted `Q_r` with no limit fails too. Every text that says that `Q_r` need not be consistent says beside it: converging to some limit, and cross-fitted or in a Donsker class such as a fixed low-degree polynomial.
+*Weights.* A declaration beside weights is the mechanism of the weighted law, and the `"sample"` reading refuses a guard, so the weighted mean of `C` has expectation zero too. Clusters sum `C` with the curve.
 
-*Why it is valid.* `E[1{A = a} − g_0,a | W] = 0`, so `P_0 C = 0` for *every* function `Q_r` of `W`, right or wrong. Where the truncation is inactive, `P_0 D*(Q̄, g_0)` is zero at the true `β` for every `Q̄`. Hence `M(β̂ − β_0) = (P_n − P_0)(D*(Q̄*, g_0) − C)` with no remainder but the one of `M`.
-With `Q̄*` and `Q_r` converging in `L_2` to any limits, and either cross-fitted or in a Donsker class, the estimate is asymptotically linear with the reported curve. The interval needs neither `Q̄` nor `Q_r` to be consistent.
-**The condition matters in practice.** `P_0 C = 0` needs `Q_r` to be a function of `W` that does not follow the row's own `A` and `Y`. An in-sample tree with 5 rows a leaf does follow them, and its interval is too short at every size (section 2a.3). Every text that says that `Q_r` need not be consistent states the condition beside it: cross-fitted, or in a Donsker class such as a fixed polynomial.
-*Weights.* A declaration beside weights is the mechanism of the weighted law, and the `"sample"` reading refuses a guard, so the weighted mean of `C` has expectation zero too.
-This is stronger than what the page says of the shipped fit, whose variance is misstated when `Q_r` is not consistent.
+*What `C` buys.* With two arms and independent rows of equal weight, if `Q_r` is consistent for `E[φ_j(Q̄_0 − Q̄) | g_0]`, `C` is the projection of `D*` on the scores of the mechanism along these columns, and subtracting it can only narrow the interval. With unequal weights or clusters the interval is valid and can be wider even then (7% in a law built to show it). If it is not consistent, the interval is valid and can be a little wider than the TMLE projection's (6% at worst from 1,000 rows, with linear regressions). For a pair out of more arms the interval is valid and can be wider even then, since the arms have different indices.
 
-*What `C` buys.* If `Q_r` is consistent for `E[φ_j(Q̄_0 − Q̄) | g_0]`, `C` is the projection of `D*` on the scores of the mechanism along these columns, and subtracting it can only narrow the interval. If it is not, the interval is valid and can be a little wider than the TMLE projection's (6% at worst in the trials, with linear regressions).
+*Why not a second fluctuation.* Rev 3 fluctuated `Q̄¹` until its score equalled `P_n C`. That target can have no finite solution, the library's separation check does not see it, and each stopping rule would need the term. The two forms are equal to first order. Measured on the same draws they cover alike, and this one is slightly less spread at 100 and 1,000 rows (check, finding 1).
+The price: `β̂` is not the projection of the targeted contrast `τ¹`, so the docs say that it is a TMLE plus one correction. Coefficients of a difference-scale projection have no bounds that the correction could leave.
+
+*Why the nearest training index.* A cubic fitted without a site's arm and read at that site takes any value there. Two trials, 2,000 draws, cubic, [results](evidence/results-rev4-nearest.txt):
+
+| trial | rows | TMLE projection | as fitted | clipped to the range of the index | nearest index |
+| --- | --- | --- | --- | --- | --- |
+| 1% of rows at a 4:1 site, the end of the range | 1,000 | 0.949, 0.933 | **0.863, 0.862**, spread 3.6 | 0.947, 0.933, spread 1.01 | the same |
+| 1% of rows at 0.65, between sites at 0.51 and 0.80 | 300 | 0.941, 0.913 | 0.917, 0.897, spread 6.7 | **0.918, 0.899**, spread 1.41 | 0.937, 0.910, spread 1.02 |
+
+Cross-fitting does not repair the first two columns. Clipping the *value* of `Q_r` to the range of its targets repairs the first trial as well, but that range depends on how the user codes the basis: recoding then moves an estimate by up to 5 standard errors, where the nearest index moves it by 1e-11. That is the fault of X356, and this row must not add to it.
+
+*What it costs.* Where a small site lacks an arm and the outcome fit is weak, a linear regression read directly can do better. With 4% of 1,000 rows at 0.05, the rest between 0.45 and 0.80, a constant outcome fit and a continuous outcome, the first coefficient covers 0.890 for the TMLE projection, 0.838 for the nearest index and 0.922 read directly. With fitted main effects the order is 0.929, 0.958, 0.927. The loss is gone at 4,000 rows, where the site always has the arm. The sparse-arm rule does not see such a site, since it counts the rows that are present. So the record keeps, for each arm, the largest distance between a row's index and the index it was read at, and `correction_check` prints it. It changes no label.
 
 *Linear remainder* ([rule](../../guide/science.md#the-linear-remainder-check)): the term is linear in `g_n − g_0`, which is zero here (H2). The interval ships.
 
@@ -79,65 +91,84 @@ This is stronger than what the page says of the shipped fit, whose variance is m
 The direction depends on `1_a − g_0` of the same rows, so `Q̄*` has no fixed limit, and the expansion above does not apply to it. Repeated, the regressions are fitted on that moved `Q̄`.
 
 *Why not the tilt of the mechanism.* The published form moves `g` along `Q_r/g` until `P_n C = 0`. Both forms have the same curve to first order when `Q_r` is consistent. The tilt was tried with its columns held at `g_0`, which removes E1.
-It fails where a declared probability is near 0 or 1: the tilted value reaches the bound, and some fits at 300 rows end without a finite estimate. Dropping the tilt in such fits (47% of them in law `two` at 1,000 rows) biases the estimate by up to 0.29 standard deviations, because the data choose which fits are dropped. The shift form never divides by an estimated probability.
+It fails where a declared probability is near 0 or 1: the tilted value reaches the bound, and some fits at 300 rows end without a finite estimate. Dropping the tilt in such fits (47% of them in law `two` at 1,000 rows) biases the estimate by up to 0.29 standard deviations, because the data choose which fits are dropped. The corrected form never divides by an estimated probability.
 
-**Estimated mechanism, the one-pass form.** The theorem asks for three equations solved at consistent reduced regressions, not for a route. The columns of (9) are held at `ĝ`, so it is a logistic likelihood with a concave objective. Against columns at `g*` the equation differs by `P_n Q_r(1/g* − 1/ĝ)(1_a − g*)`, a product of two small terms when the mechanism is consistent. When it is wrong and `Q̄` is right, `Q_r` is noise and (9) moves `g` by order one, the mirror of E2. The point stays consistent through `Q̄`, and the interval is withheld.
-`D_A` is reported with the same `ĝ` in its denominator, so the equation solved is the one the curve reads. Equations (8) and (10) are one concave fit on `3p` columns, `p` for (8) and `p` per arm for (10). The point solves (8) at `(Q̄*, g*)`, so it is consistent when either nuisance is, as before.
+**Estimated mechanism, the one-pass form.** The theorem asks for three equations solved at consistent reduced regressions, not for a route. The columns of (9) are held at `ḡ`, the initial `ĝ` at its bounds, so it is a logistic likelihood with a concave objective. Against columns at `g*` the equation differs by `P_n Q_r(1/g* − 1/ḡ)(1_a − g*)`, a product of two small terms when the mechanism is consistent. When it is wrong and `Q̄` is right, `Q_r` is noise and (9) moves `g` by order one, the mirror of E2. The point stays consistent through `Q̄`, and the interval is withheld. `Q_r` is read at its own index here, as today: the tilt is bounded, the first trial above does not break it, and clipping the index raises the error by up to 40% (law `two`, 1,000 rows, [estclamp.py](evidence/estclamp.py)).
+`D_A` is reported with the same `ḡ` in its denominator, so the equation solved is the one the curve reads. Equations (8) and (10) are one concave fit on `p + Kp` columns for `K` arms, `p` for (8) and `p` for each arm for (10), as the code builds them today. The columns of an arm outside the pair are zero in the rows of the pair, and those of the pair are zero in its rows. So they solve the scores that the record and `correction_check` hold for that arm, and do not move the pair. The point solves (8) at `(Q̄*, g*)`, so it is consistent when either nuisance is, as before, provided that the reduced regressions, scaled as the solve scales them, do not follow the row's own `A` and `Y`. An in-sample tree can break the point too. (9) and (10) are solved with their columns held at the values of the one pass.
 E2 is not removed here: with an estimated mechanism no fit knows that `g_r2` is zero, and dropping (10) would drop the protection the guard names. Its effect on the point is small once nothing is refitted on it (section 2a). The interval stays withheld for the reason it is today.
 
-**The span of the columns.** Each solve takes the singular value decomposition of its columns at unit root mean square and keeps the directions above 1e-9 of the largest. A dropped direction changes the fitted values by at most that share, and its score is a combination of the solved ones up to the same share. The coefficients reported are those of least norm.
+**The span of the columns.** Each solve takes the singular value decomposition of its columns at unit root mean square and keeps the directions above 1e-9 of the largest. For `m` columns a dropped direction leaves a score, in the scaled columns, of at most `1e-9 √m` times the root mean square of the residual (both weighted), which is all that the expansion reads. It can still separate fitted values; that is accepted, since a direction this thin is rounding noise. Zero columns drop out. With more than two arms each arm's tilt has its own map. The coefficients reported are those of least norm in the scaled columns.
 
 **Estimand, identification.** Unchanged.
 
 ## 2a. Early challenge
 
-All runs: [results.txt](evidence/results.txt), commands in each block. Laws (all with declared probabilities, in [measure.py](evidence/measure.py)): `trial` 1/2; `strata` 1/3, 1/2, 2/3 by site; `score` a logistic rule; `two` and `strong` two normal modifiers with an interaction the outcome regression omits. Three-term basis, main-effects outcome regression.
+Laws (all with declared probabilities, in [measure.py](evidence/measure.py)): `trial` 1/2; `strata` 1/3, 1/2, 2/3 by site; `score` a logistic rule; `two` and `strong` two normal modifiers with an interaction the outcome regression omits. Three-term basis, main-effects outcome regression. The corrected form: [addform.py](evidence/addform.py), form `n`, numbers in [results-rev4-nearest.txt](evidence/results-rev4-nearest.txt). Earlier runs: [results.txt](evidence/results.txt).
 
-1. **Can it work at all?** [fixed.py](evidence/fixed.py), 1,000 draws a cell, Monte Carlo error 0.007. Law `two`, continuous outcome, cubic regressions, coverage of the three coefficients and spread against the TMLE projection:
+1. **Can it work at all?** Law `two`, continuous outcome, cubic regressions; Monte Carlo error 0.004, and 0.002 at 10,000 draws:
 
-   | rows | TMLE projection | shift form | its spread over the TMLE's |
-   | --- | --- | --- | --- |
-   | 1,000 | 0.944, 0.934, 0.927 | 0.940, 0.930, 0.921 | 0.88, 0.88, 0.81 |
-   | 4,000 | 0.956, 0.957, 0.940 | 0.951, 0.944, 0.954 | 0.88, 0.91, 0.80 |
-   | 16,000 | 0.955, 0.948, 0.933 | 0.950, 0.945, 0.948 | 0.88, 0.90, 0.78 |
+   | rows, draws | TMLE projection | corrected form | its spread over the TMLE's | its SE over its spread |
+   | --- | --- | --- | --- | --- |
+   | 1,000, 4,000 | 0.946, 0.929, 0.928 | 0.938, 0.930, 0.935 | 0.88, 0.88, 0.79 | 0.962, 0.941, 0.958 |
+   | 4,000, 10,000 fresh | 0.951, 0.944, 0.942 | 0.947, 0.946, 0.945 | 0.87, 0.88, 0.80 | 0.991, 0.981, 0.985 |
 
-   The shipped fit on this law at 1,000 rows covers 0.964, 0.907, 0.896 (193 fits with an interval) with a bias of -0.52 standard deviations on the first slope. With guard `("Q",)` that bias is 0.00, which isolates E2.
-   Trees with 40 rows a leaf, where the shipped fit covers 0.45 to 0.80 (40 draws, X356): at 4,000 rows the shift form covers 0.94 to 0.95 in laws `two` and `strong` (`strong` cross-fitted), 0.939, 0.935, 0.945 in `score` and 0.936, 0.929, 0.963 in `trial`, where the TMLE projection reads the same (0.928 on the second).
-   The review reran law `two` on 8,000 fresh draws at 4,000 rows: 0.947, 0.942, 0.945, and its own implementation, written from section 2, agrees.
-   On the registered study's law and cells ([study_law.py](evidence/study_law.py), 2,000 draws at 4,000 rows): SE ratios 0.985 and 1.014 with declared probabilities; with the correct estimated mechanism 1.134 and 1.026 (registered: 1.128 and 0.979); the slow mechanism biased by -0.90, -1.26, -1.48 and -0.54, -0.66, -0.96 standard deviations at 4,000, 16,000 and 64,000 rows, growing as its control requires.
+   Loss of coverage against the TMLE projection over the five laws and both outcomes, 27 different coefficients, 1,000 draws a cell:
 
-   *What it costs.* The shipped fit is narrower than the shift form in law `two` (spread 0.69, 0.71, 0.67 of the TMLE's at 4,000 rows, against 0.88, 0.91, 0.80), because equation (10) recalibrates the wrong `Q̄` by accident. A better outcome regression gets that gain honestly. It is not kept, since its interval has no argument behind it.
+   | rows | cubic: mean, worst | linear: mean, worst |
+   | --- | --- | --- |
+   | 100 | 0.014, 0.037 | 0.004, 0.018 |
+   | 300 | 0.003, 0.016 | not run |
+   | 1,000 | 0.002, 0.012 | 0.000, 0.005 |
+   | 4,000 | 0.001, 0.012 | not run |
+
+   Trees with 40 rows a leaf, four laws, continuous: mean 0.002 and worst 0.008 at 1,000 rows, 0.003 and 0.014 at 4,000. Five folds, laws `two` and `trial`, cubic and trees: at most 0.006.
+   *Bias.* Reading the nearest index adds some, which falls with the sample: law `score`, 1,000 rows, -0.18 and 0.19 standard deviations on the first two coefficients against -0.06 and 0.06 for the TMLE projection; law `two`, 4,000 rows, -0.10 and 0.09 against -0.06 and 0.04.
+   *Other designs* ([own4.py](evidence-review/r4/own4.py), written for the review from section 2, clipped index, which agrees with the nearest within 0.002 on these laws; 1,000 to 2,000 draws): lognormal weights, 100 clusters of 1 to 60 rows, both together, and a constant index lose at most 0.007. The shipped loop covers 0.45 to 0.80 with these trees (40 draws, X356).
+   The shipped fit on law `two` at 1,000 rows covers 0.964, 0.907, 0.896 (193 fits with an interval) with a bias of -0.52 standard deviations on the first slope. With guard `("Q",)` that bias is 0.00, which isolates E2.
+   On the registered study's law (4,000 draws at 4,000 rows, `Q_r` as fitted): coverage 0.955, 0.941 and spread 0.96, 0.95 of the TMLE's. The estimated form there ([study_law.py](evidence/study_law.py), 2,000 draws): SE ratios 1.134 and 1.026 with the correct mechanism (registered: 1.128 and 0.979); the slow mechanism biased by -0.90, -1.26, -1.48 and -0.54, -0.66, -0.96 standard deviations at 4,000, 16,000 and 64,000 rows, growing as its control requires.
+
+   *What it costs.* The shipped fit is narrower in law `two` (spread 0.69, 0.71, 0.67 of the TMLE's at 4,000 rows, against 0.88, 0.89, 0.81), because equation (10) recalibrates the wrong `Q̄` by accident. A better outcome regression gets that gain honestly. It is not kept, since its interval has no argument behind it. So some intervals get wider: at 1,000 rows, in three binary fits that read `supported`, by up to 7.7%. A spline reduction loses the `supported` label and keeps its interval (section 3.10).
 
 2. **Which routes reach the code?**
 
    | route | answer |
    | --- | --- |
    | in sample | covered, run above. A reduced learner that follows single rows needs cross-fitting (2a.3) |
-   | cross-fitted, `reduced_crossfit="foldwise"` and `"pooled"` | covered. `Q_r` is out of fold; slabs keep their role for its targets. Prototype with five folds, pooled: 0.93 to 0.95, within 0.009 of the TMLE projection. Foldwise not run; tested in section 4 |
+   | cross-fitted, `reduced_crossfit="foldwise"` | covered by the argument, `experimental`. Five folds run above with `Q_r` out of fold; the leave-two-out slabs are tested in section 4 |
+   | cross-fitted, `"pooled"` | runs, `experimental`. Its targets come from fits that saw the fold, so there is no argument for a flexible `Q_r` |
    | weights, clusters, `repeats=` | covered; every mean above is weighted, and `C` is summed in clusters with the curve. Tests |
-   | probabilities outside `g_bounds` | refused today, before any learner, also on a truncation curve |
-   | a pair of a multi-arm treatment | covered: `C` sums the two arms; the one-pass form tilts each arm alone, as today |
+   | probabilities outside `g_bounds` | refused today, before any learner, also on a truncation curve; the declared form also asks in a direct `retarget` |
+   | a pair of a multi-arm treatment | covered: `C` sums the two arms; the one-pass form tilts each arm alone, as today. Precision: section 2 |
    | bootstrap, delete-one-cluster, replicate weights, truncation curves, simulated confounding, `retarget` | each refits or retargets through the same entry, tested one by one |
-   | `step_bound=`, `stopping=`, `iterate="best"` | apply to (8) in both forms. The `scaled_var` threshold reads the score column less `C` (section 3.4) |
+   | `step_bound=`, `stopping=`, `iterate="best"` | declared: they set the ordinary solve of (8), as with `guard=()`, and nothing else is solved. Estimated: they set (8), and the joint solve runs to `RULE_TOL` with no step bound |
    | constant probabilities (`trial`), or few values (`strata`) | covered: one to three functions in the span; both in the runs |
    | strata, missing outcomes, log ratio, `one_step`, `evaluation=`, bivariate | refused today, unchanged |
    | estimated weights, replicate design | status unchanged |
    | loaded results | the version warning is the contract |
 
-3. **Which input would break the rule?** Tried: 300 rows with probabilities near 0 and 1 (five binary laws, 15 coefficients: coverage at most 0.013 below the TMLE projection's, and no failed fit; over all sizes and laws the largest loss is 0.021, one slope of law `two` at 1,000 rows, 0.936 against 0.915); exactly collinear columns; trees with 40 rows a leaf; an estimated mechanism that is wrong. For step 4 the target `P_n C` must be attainable, which can fail in a tiny or separated sample. The solve then reports it as an unsolved (8), with today's failure and label.
+3. **Which input would break the rule?** Three did, and each has an answer. Two were found in review.
 
-   **The input that breaks the interval: an in-sample `Q_r` that follows single rows.** Found by the review ([own.py](evidence-review/own.py), [own_cf.py](evidence-review/own_cf.py), confounded law, 2,000 draws, error 0.005):
+   *Extrapolation.* The first trial of section 2, 2,000 draws, cubic, with the nearest index:
 
-   | `Q_r` | rows | TMLE projection | shift form | shift form, `Q_r` cross-fitted |
+   | rows | TMLE projection | corrected form | as fitted |
+   | --- | --- | --- | --- |
+   | 300 | 0.947, 0.914 | 0.943, 0.910 | 0.885, 0.902, spread 8 times |
+   | 1,000 | 0.949, 0.933 | 0.947, 0.933 | **0.863, 0.862**, spread 3.6 times |
+   | 1,000, five folds | 0.949, 0.933 | 0.951, 0.932 | 0.898, 0.895, spread 4.7 times |
+
+   *An in-sample `Q_r` that follows single rows.* The forms differ little here, so these numbers of the second-fluctuation form stand for both ([own.py](evidence-review/own.py), [own_cf.py](evidence-review/own_cf.py), 2,000 draws; the last row [study_forms.py](evidence-check/study_forms.py), corrected form, 4,000 draws):
+
+   | `Q_r` | rows | TMLE projection | in sample | `Q_r` cross-fitted |
    | --- | --- | --- | --- | --- |
    | trees, 5 rows a leaf | 1,000 | 0.946, 0.932, 0.933 | **0.897, 0.898, 0.900** | 0.946, 0.932, 0.933 |
    | the same | 4,000 | 0.944, 0.941, 0.941 | **0.905, 0.891, 0.893** | 0.949, 0.935, 0.941 |
    | the nearest row | 1,000 | 0.946, 0.932, 0.933 | **0.684, 0.660, 0.689** | |
-   | trees, 40 rows a leaf | 1,000 | 0.946, 0.932, 0.933 | 0.943, 0.933, 0.929 | |
+   | a function with 100 steps, registered law | 1,000 | 0.950, 0.938 | **0.927, 0.914** | |
 
-   The shipped loop covers 0.107, 0.153, 0.000 with 5 rows a leaf (150 draws, [ship.py](evidence-review/ship.py)), so the repair is an improvement there too. The fix is cross-fitting, which exists. In sample such a fit already reads `experimental` through the Donsker gate, which reads the reduced learners. A test holds that, and the user guide says it.
-   *Small samples.* At 100 rows with cubic regressions the shift form covers 0.876, 0.782, 0.854 against 0.925, 0.846, 0.864 for the TMLE projection, a loss of up to 0.064. In randomized trials of 100 and 200 rows the loss is at most 0.006. The few-cluster study runs this estimator at 8 clusters, so section 5 probes that cell first.
-   Not simulated: weights, clusters, a pair of three arms. They rest on the argument of section 2 and the tests.
+   The shipped loop covers 0.107, 0.153, 0.000 with 5 rows a leaf, and 0.815, 0.780 with 100 steps. The tree reads `experimental` in sample through the Donsker gate. **The 100 steps read `supported` today**, since the gate admits a spline of any number of knots. Section 3.10 closes that for projections.
+
+   *Small samples.* At 100 rows with cubic regressions the loss is up to 0.037.
+   *A pair of three arms* with a varying index: 0.899, 0.828 against 0.913, 0.846 for the TMLE projection at 1,000 rows, and 0.912, 0.843 against 0.923, 0.871 at 4,000. The TMLE covers too little there too, and a pair reads `experimental`; it stays so, and the limits text says it.
 
    Stability of the point under a change of 1e-12 in the estimated logit ([est.py](evidence/est.py), 60 draws a cell), largest move in SE:
 
@@ -149,128 +180,155 @@ All runs: [results.txt](evidence/results.txt), commands in each block. Laws (all
    | `strong`, trees (change of 1e-6) | 6 | 0.1 | **2.09 to 3.31**, 0.97 to 1.07 |
 
    So the tree case belongs to this row: the loop amplifies it.
-4. **What ends the row?** If the library's point and first-order curve (`_first_order_curves`) do not reproduce the prototype at 1e-8 of a standard error on five draws a law, the build is wrong and stops. Standard errors are not compared: the library's leverage correction adds 0.8% to 1.5% at 1,000 rows. If the pilot of section 5 puts the whole 99% interval of a declared-mechanism SE ratio outside 0.95 to 1.05, the theory above misses something and the row returns to planning.
+4. **What ends the row?** The library's point and first-order curve (`_first_order_curves`) must reproduce a reference at 1e-8 of a standard error, on five draws of each law. The reference starts from the library's own initial `Q̄` and `ĝ` arrays, because a second fit of the outcome GLM alone differs by up to 1.2e-3 SE. For the estimated form it trains `Q_r` on the untruncated `ĝ` and solves the bounded score, not the raw score followed by a clip; it is judged by its score. One draw has an active bound after the tilt, one has not, and one has a raw `ĝ` outside the bounds before it. Standard errors are not compared, because the library adds a leverage correction. If this fails, the build is wrong and stops.
+   If the pilot of section 5 puts the whole 99% interval of a declared-mechanism SE ratio outside 0.95 to 1.05, the theory above misses something and the row returns to planning.
 
 **The rank.** S1 needed an interval that reads `supported` and covers too little. The rule was fixed before the run ([severity-rule.txt](evidence/severity-rule.txt)). Law `strong`, binary, fresh draws, intervals that read `supported`: 0.942, 0.920, 0.932 at 1,000 rows (878 fits) and 0.926, 0.959, 0.967 at 4,000 (338). None is below 0.93 by two Monte Carlo errors. The undercovering cells have a continuous outcome or trees, and read `experimental`. S2.
 
 ## 3. Code
 
-1. `estimators/targeting.py`: `solve_projection_once(...)`, called by the dispatcher in `tmle.py` where `needs_reduction` holds and the group is `effect_modification`. It has the two forms of section 2 and returns the same `(Submodel, Fluctuation)`. `solve_with_reduction` loses its projection branch (the group test and the per-term shapes that only a projection uses).
-2. `fluctuation/_span.py`: `span_basis(columns, weights) -> (reduced columns, back-map)`, the decomposition of section 2. Used by the tilt and by the joint solve. The existing solvers run on the reduced columns.
-3. The tilt of the one-pass form is `solve_bounded_mechanism` on the reduced columns built at `ĝ`, called once.
-4. `solve_submodel` takes the shifted response of step 4. A rule of `stopping=` forms its contributions as `span · w h (Y − h c − Q̄)`, but the solved score is that of `h (Y − Q̄) − C`. `StopContext` gains an optional term `span · w (C − h hᵀc)`, one row by `p` columns, sliced by `StopContext.restrict` (also where it returns early without clusters) and subtracted by `_rule_state`. The contributions are then `span · w (h (Y − Q̄) − C)`. The scores of the record are recomputed against the observed response, and the target is stored.
-5. Records.
+1. **Declared form.** The dispatcher (`tmle.py:10081`) sends an `effect_modification` group with a set of `Q_r` alone to the ordinary branch, so submodel, floor, stopping and step bound are those of `guard=()`. After it, the refit closure of `_reduction` fits `Q_r` once at `Q̄¹`, on the slabs when foldwise. `_solve` and `_solve_rows` (`tmle.py:11031`, `11349`) gain `carry=()`, filled by `_Companion.slabs_of(...).outcome_carry(...)` and read back from `Fluctuation.carried`, so each slab moves by the same clipped steps. A rebuild from `epsilon` would not be exact. It returns the ordinary `Fluctuation` with a reduction record. The bound check of section 2 stands before the dispatcher, where the bounds of the group are resolved (`tmle.py:10062`), for every projection with declared probabilities and a nonempty declared guard, so `("g",)` gets it too.
+2. **Nearest index.** `fit_reduced` reads a declared projection's `Q_r` at the nearest index among the positive-weight rows of arm `a` that trained the fit that predicts, which is the fold's own fit under `"pooled"` and `"foldwise"` alike, for the rows and for each slab. No other caller changes.
+3. **Point and curve.** `effect_modification_coefficients` (`influence.py:7253`), which already takes `corrections`, gains `corrects_point: bool`. It is true when the draw's record has a `point_correction`, and `TargetContext` carries it from `tmle.py:11781` to `targets/base.py:665`. When true, `beta` loses `M⁻¹ P_n w C` right after `model.project`, on the outcome's scale, and every later use of `beta` (the plug-in factor, the leverage pieces) reads the corrected one. This is the one place where a difference-scale projection makes its coefficients, so refits, retargets and cached curves follow. `C` stays a fixed term for the leverage.
+4. **Estimated form.** `solve_projection_once(...)` in `estimators/targeting.py`, called where `needs_reduction` holds: (8), `Q_r` trained and read at the raw `ĝ`, `solve_bounded_mechanism` once, started at the raw `ĝ`, on the reduced columns of `Q_r/ḡ`, where `ḡ` is the initial `ĝ` at its bounds and, with two arms, the lower arm is one minus the bounded upper arm, `g_r1` and `g_r2` once, one joint solve of (8) and (10). Its first solve takes `floor_source(...).at()` and its second `.continued()`. `solve_with_reduction` loses its projection branch, and `targeting.py:1975-1991` its override of `free_basis`.
+5. `fluctuation/_span.py`: `span_basis(columns, weights) -> (reduced columns, back-map)`, used by the tilt and the joint solve. Scores and thresholds of (9) and (10) are recomputed in the original `pK` columns after it, so no record holds a score of a reduced column. A guarded projection with `target_weights=True` and two terms is refused today and stays so.
+6. **Records.**
 
    | field | declared | estimated |
    | --- | --- | --- |
-   | `Fluctuation.mechanism` | `None`: no equation moves the mechanism | the tilt |
-   | `ReductionFluctuation.guard` | the guard in force, `("Q",)`: what the curve subtracts | the declared guard |
-   | new `ReductionFluctuation.shift` | `P_n C`, `p` numbers | `None` |
-   | new `ReductionFluctuation.mechanism_index` | the declared probabilities, for `C` | `ĝ`, for the denominator of `D_A` |
+   | `Fluctuation.mechanism` | `None` | the tilt |
+   | `ReductionFluctuation.guard` | the guard in force, `("Q",)` | the declared guard |
+   | new `ReductionFluctuation.point_correction` | `P_n w C`, `p` numbers, treated minus reference, in outcome units, before `M⁻¹`. The identity row does not scale it again | `None` |
+   | new `ReductionFluctuation.nearest_distance` | one number per arm, over the rows of positive weight | `None` |
+   | new `ReductionFluctuation.mechanism_index` | `None`: `g_0` serves both places | `ḡ`, the array that divided the columns of (9), for the denominator of `D_A`. The residual reads the returned, bounded `g*` |
    | `rounds`, `max_outer`, `trace` | 1, 1, one row | the same |
    | `exit_reason` | `"tolerance"` when every equation is solved, else `"cap"` | the same |
 
-6. `inference/influence.py`, `reduced_correction_parts`: the projection branch reads `mechanism_index` for the denominator and residual that section 2 names. The arm-mean branch does not change.
-7. `validation/score.py`: the `effect_modification` row judges the score minus `shift`. `validation/drtmle.py`: with a shift, the `D*_g` rows report the mean of `C` as `diagnostic`, since it is not zero and need not be; the identity check compares it with `shift`.
-8. `estimators/drtmle.py`: the two refusals; the declared form does not fit `g_r1` and `g_r2`; `_plan_extras` (`:1226`) states the count exactly and not as a bound, and it includes the initial fit of the reduced set that `_nuisances` makes, so the declared form fits `Q_r` twice; the docstring.
-9. The readers of the guard and of the reduced set. Each would otherwise fail or say something false:
+   With declared probabilities the stored score of (10) is an empty array, and the entries of (9) and (10) in the one trace row are missing (`nan`), not zero.
+7. **The set.** `ReducedSet` may hold `qr` alone: `g_r1` and `g_r2` are `None`, together or not at all. That is a full construction and not a partial refit, so `fit_reduced`, its slab branch, `_replace_families`, `__post_init__` and `bounded_gr1` accept it. No placeholder numbers.
+8. **Correction parts.** `reduced_correction_parts` takes `mechanism_index`, passed by `correction_parts` (`tmle.py:12486`), which every reader calls. It enters the denominator of `D_A` only; the residual reads `reported_mechanism`. Without `g_r2` there is no `D*_Q` row and no `gr1_margin`. The arm-mean branch does not change.
+9. **Checks.** The score row of (8) stays as it is, since (8) is solved to zero. `validation/drtmle.py` gets a third state beside solved and unsolved, *subtracted*: the arm rows of `C` report means as `diagnostic`, one identity row for each term and draw compares the signed pair with `point_correction`, and the sentence reads "the estimate subtracts the mean of this term and the curve subtracts the term". `_term_rows` reads the recomputed `pK` scores. It also prints `nearest_distance` as `diagnostic`. Files: `validation/drtmle.py`, `validation/score.py`, `_score_summary.py`, `_summary/vocabulary.py`, `_method_summary.py`.
+10. **Families and guard in force.** `DRTMLE.guard_in_force(data)`: for a projection with declared probabilities the declared guard without `"g"`, else the declared guard. `DRTMLE.reduced_families(data)`: `("qr",)` or `()` for such a projection, else what is fitted today.
 
-   | reader | today | change |
-   | --- | --- | --- |
-   | `ReducedSet.__post_init__` (`estimators/reduced.py`) | refuses a set without `g_r1`, `g_r2` | the pair may be absent, together or not at all, and is `None`. `reduced_correction_parts` and `_term_rows` then give no `D*_Q` row and no `gr1_margin`. No placeholder numbers |
-   | `ReducedFit.guard` (`extra["drtmle"]`): summary header, guard note, `GUARD_SENTENCES["g"]` | would say that the equations for a wrong treatment model were solved | it keeps the declared guard, which `_reduction_configuration_refusal` compares, and gains `guard_in_force`, which the texts read. The note says that equation (10) was left out because the probabilities are declared |
-   | `group_clipping` (`sensitivity/positivity.py:1262`) | gives no clipping count when a reduction record exists, since the mechanism "was targeted" | reads `Fluctuation.mechanism`: not moved means the count is given |
-   | `_in_sample_learners` (`_support.py`) | counts the two `g_r` learners and their fallback | leaves them out when the guard in force does not fit them, for projections only |
-
-10. One method, `DRTMLE.guard_in_force(data)`: `()` or `("Q",)` for a projection with declared probabilities, else the declared guard. These read it in place of `self.guard`; those without `data` today gain the argument:
-
-   | reader | what it decides |
+   | reader of the families | today |
    | --- | --- |
-   | the key in `_support.py`, with its `reduced_crossfit` option | the label |
-   | `_foldwise` | the leave-two-out designs, the three-fold minimum, the one-step refusal |
-   | `_uses_corrections` | `solved_corrections`, which `assessment.py`, `sensitivity/positivity.py` and `_tilt_targeting.py` read |
-   | `_inference_status` | the interval withheld under weights declared estimated |
-   | `validation/_fit_record.py:493` | "guard Q and g" in the fit record |
+   | `_refuse_classifier_regression_slots` (`drtmle.py:1882`) | refuses a fit over a learner it would not train |
+   | learner resolution in `_fit_reduced` (`:1627`), `kept_roles` | resolves all three |
+   | `_plan_extras` (`:1247`) | loops over arms only. It now multiplies `Q_r` and `g_r2` by the number of terms and counts one refit exactly: 12 `Q_r` fits for two arms and three terms in sample |
+   | `_in_sample_learners` (`_support.py`) | counts learners never fitted |
 
-   `_reduction_configuration_refusal` keeps comparing declared guards, and gains `data` for its comparison of `reduced_crossfit`, which reads `_foldwise`. The branches on `self.guard` in `_nuisances` read the guard in force, the refusal of untrainable stratum folds included.
-   The constructor has no data, so with `effect_modification=` set it leaves the three-fold minimum to the fit (`_check_drtmle`), which asks it with the guard in force. `_uses_corrections` changes its signature on `TMLE`, `AdaptiveIPTW` and `DRTMLE`.
+   | reader of the guard in force | what it decides |
+   | --- | --- |
+   | the key in `_support.py`, with `reduced_crossfit`; the default guard in `_support_families/_build.py:75` stays, since the arm-mean rows read it | the label |
+   | `_foldwise` | the leave-two-out designs, the three-fold minimum, the one-step refusal |
+   | the branches on `self.guard` in `_nuisances`, `ReductionSpec(guard=)`, the refit closure | what is fitted, and the refusal of untrainable stratum folds |
+   | `_uses_corrections` (`TMLE`, `AdaptiveIPTW`, `DRTMLE`) | `solved_corrections`, read by `assessment.py`, `sensitivity/positivity.py`, `_tilt_targeting.py` |
+   | `_inference_status` | the interval withheld under weights declared estimated |
+   | `ReducedFit`, which gains `guard_in_force`; `ReducedFit.describe`, the summary header, the guard note, `GUARD_SENTENCES`, `validation/_fit_record.py:493`, `_learner_assessment.py`, `effect_modification.py:280` | the texts: equation (10) was left out because the probabilities are declared |
+
+   `_reduction_configuration_refusal` keeps comparing declared guards, and gains `data` for its comparison of `reduced_crossfit`. The constructor has no data, so with `effect_modification=` set it leaves the three-fold minimum to the fit. `group_clipping` (`sensitivity/positivity.py:1262`) gives its count when the record has a `point_correction`; arm means keep their reading. Two readers of "a reduction record exists" ask instead whether the curve has other terms in its mean, which the declared form has not: `inference/replicate.py:560`, the check of the curve's mean, and `validation/score.py:1126`, the bound on the remaining score.
+   *The label.* For a guarded projection the in-sample reduced outcome learner reads `supported` only when it is linear, a class that declares itself, or a pipeline of `_fixed_basis_transforms()`, which has no splines, that ends in one of these two. Any other reads `experimental`.
+11. `estimators/drtmle.py`: the two refusals of section 1, and the docstring.
 
 ## 4. Tests (`tests/unit/test_drtmle_projection_once.py`)
 
-- *Against the prototype.* The numbers of `fixed.py` and `est.py` on two draws of each law, in sample, at 1e-8 SE.
-- *`P_0 C = 0` for a wrong `Q_r`.* On an exact law with declared probabilities and a deliberately wrong, nonzero `Q_r`: the point is the truth and the curve is the derivative of the estimator. Mutations: a truncated probability in the residual, applied to `reduced_correction_parts` directly since no fit reaches it; the sign of an arm; `C` left out of the curve; `C` left out of the target.
-- *The curve's mean* is below 1e-10 SE on every law, 300 and 1,000 rows.
-- *Collinear columns.* Three terms with cubic regressions, two with linear, a constant probability, three distinct probabilities: solved, and equal to the fit on hand-reduced columns. Mutation: no span step.
-- *Stability.* A change of 1e-12 in the declared or estimated logit moves the estimate by less than 1e-8 SE, for each guard. Mutation: the alternation.
-- *Equation (10) is absent with declared probabilities*: guards `("Q", "g")` and `("Q",)` agree bit for bit, `("g",)` and `guard=()` agree in the same way, and no `g_r` learner is called. "Agree" covers the point, the curve, the interval, its status and the label, in sample, cross-fitted with five folds, and with two (`("Q", "g")` against `("Q",)` with `reduced_crossfit="pooled"`, since the default refuses both), and with weights declared estimated. The summary is rendered at each guard and its text checked for what was solved. With an estimated mechanism (10) is solved, on a law where it is nonzero.
-- *Labels.* An in-sample tree as `reduced_outcome_learner` reads `experimental`; a tree as `reduced_treatment_learner` alone, which is never fitted, does not change the label.
-- *Thresholds.* Under `stopping="scaled_var"` the threshold equals the one computed by hand from the score column less `C`, in sample and on a restricted context. Mutation: `C` left out of the rule. `sample_size` reads no curve and is only run.
-- *Routes*: each row of 2a.2, with the foldwise fit checked against a hand-written leave-two-out computation.
+- *Against the reference* of 2a.4, both forms. Mutations, declared form: `C` left out of both the point and the curve; the sign of an arm; the scale of the outcome.
+- *`P_0 C = 0` for a wrong `Q_r`.* On an exact law with declared probabilities and a deliberately wrong, nonzero `Q_r`: the point is the truth and the curve is the derivative of the estimator. Mutations: `C` left out of the curve alone, and out of the point alone. A change that both share leaves a valid estimator, so this test cannot see it.
+- *The targeting is that of `guard=()`*: the fluctuation agrees bit for bit under each `stopping=`, `step_bound=` and `iterate=`. The curve's mean equals the residual of (8), below 1e-10 SE at the default.
+- *Nearest index.* A small site that lacks one arm, once at the end of the range and once inside it: the point stays within one standard error of `guard=()`. Mutations: as fitted, for the first; clipped to the range, for the second. In the first two trials `nearest_distance` equals the gap computed by hand. An exact recoding of the basis moves a fit with cubic or linear reductions by less than 1e-8 SE. Mutation: values clipped to the range of the targets.
+- *Collinear columns* (estimated form). Three terms with cubic regressions, two with linear, a constant index, three distinct values: solved, equal to the fit on hand-reduced columns, scores recomputed in the original columns. Mutation: no span step.
+- *Stability.* A change of 1e-12 in the declared or estimated logit moves the estimate by less than 1e-8 SE, for each guard, on laws whose index varies. A constant index is left out: noise around one value is a new regressor, and the estimate can move by 0.1 SE between two valid answers. Mutation: the alternation.
+- *Equation (10) is absent with declared probabilities*: guards `("Q", "g")` and `("Q",)` agree bit for bit, and so do `("g",)` and `guard=()`: point, curve, interval, status and label, in sample, cross-fitted with five folds, with two (`("Q", "g")` against `("Q",)` with `reduced_crossfit="pooled"`, since the default refuses both), and with weights declared estimated. The summary is rendered at each guard. With an estimated mechanism (10) is solved, on a law where it is nonzero.
+- *Index.* `ĝ` 0.4, `g*` 0.5, `I` 1, `Q_r` 0.2 give `D_A` 0.25, not 0.20 or 0.30.
+- *Learners.* A binary outcome with the residual slot unset fits under `("Q", "g")`, and with both regression slots unset under `("g",)`. An estimated mechanism keeps both refusals. The planned count equals that of a counting learner.
+- *Labels.* An in-sample tree and a 100-step spline as `reduced_outcome_learner` read `experimental`; a cubic reads `supported`; a tree as `reduced_treatment_learner` alone changes nothing with declared probabilities.
+- *Checks.* Arm means of 0.03 and 0.01 give the identity 0.02. Collinear columns pass through `correction_check`.
+- *Routes*: each row of 2a.2, with the foldwise fit checked against a hand-written leave-two-out computation, on one draw where a prediction touches the outcome floor, and a direct `retarget` at bounds that cut a declared probability refused.
 - *Nothing else moves*: arm means at each guard and update order, stratified, missing-outcome and `guard=()` fits, byte for byte.
-- *Existing tests.* `test_drtmle_projection.py` keeps its exact-law curve tests for the estimated mechanism. Two classes state the old construction and change with the row: `TestTheFiniteSampleWitness` ("equation nine moves the declared mechanism") now asserts that the declared mechanism is not moved and that `C` is not zero, and the record tests of `TestTheCorrectionCheck` read the new fields. The PR body lists each edit.
-  `test_reduction_alternation.py` keeps its arm-mean cases.
+
+*Existing tests that change*; the PR body lists each edit:
+
+| test | change |
+| --- | --- |
+| `test_drtmle_projection.py`, `TestTheKnownMechanism.test_equation_nine_is_solved_per_arm_and_term` | no tilt, a `point_correction` of `p` numbers |
+| the same, `TestTheFiniteSampleWitness` | the declared mechanism is not moved, and `C` is not zero |
+| the same, `TestTheCurve.test_the_rows`, `TestTheCorrectionCheck` | the arm rows of `C` and the identity rows |
+| the same, the six-score test with three arms | keeps its purpose, with an estimated mechanism, and also asserts that the six scores of (10) are solved |
+| `test_projection_basis.py:1319`, `test_projection_fold_rank.py:260-280` | drop the exceptions made for the alternation's raw columns |
+| `test_projection_deciding_outputs.py:235` | the size of the corrections on a declared fit is measured again |
+| `test_projection_methods_design.py` | section 5 |
+
+`test_reduction_alternation.py` keeps its arm-mean cases.
 
 ## 5. Studies
 
-The change moves every guarded projection, so the evidence behind `T49.drtmle.known` and `T49.drtmle` no longer describes the shipped fit. Both registered readings are renewed in this row.
+The change moves every guarded projection, so the evidence behind `T49.drtmle.known` and `T49.drtmle` no longer describes the shipped fit. `projection-methods` renews both. The few-cluster study stands if a paired probe says so.
 
 | study | what runs | size |
 | --- | --- | --- |
-| `projection-methods` | its DR groups and primary at the declared sizes, laws, margins and controls: `dr_known_4k` 5,600, `dr_both_4k` 2,400, `dr_glm_4k` 17,600, `dr_slow_*` 1,000 a rung, primary 2,400. The C-TMLE group is untouched and must reproduce bit for bit | as registered; a rerun keeps its sizes |
-| the same, one new group `dr_known_three_4k` | law `two` of `measure.py`: continuous outcome, basis of three terms, cubic regressions, 4,000 rows. Positive: `interval_calibration` of the three coefficients, one arm each. Control: the interval without `C`, whose SE ratio must lie above 1.07 on the third coefficient (1.235 on 6,000 fresh draws, [k.py](evidence-review/k.py)). It fails if the fit does not subtract `C`, which the registered law cannot see | 5,600, confirmed by a 3,200-draw pilot under X32a's rule. At the ratios of 14,000 prototype draws (0.986, 0.972, 0.979, spread constant at most 0.72) the arms pass with probability 1.000, 0.979 and 0.998, together 0.977 |
-| `few_cluster_point_estimands`, fit `drtmle_known`, option `projection_difference` | reruns on the new code with fix 6, whose row in `reruns-pending.md` gains this change. **Before that is declared**, a probe with the rule below | registered; the probe can move the floor, not the cells |
+| `projection-methods` | its DR groups and primary at the declared sizes, laws, margins and controls: `dr_known_4k` 5,600, `dr_both_4k` 2,400, `dr_glm_4k` 17,600, `dr_slow_*` 1,000 a rung, primary 2,400 | as registered |
+| the same, one new group `dr_known_three_4k` | law `two` of `measure.py`: continuous outcome, basis of three terms, cubic regressions, 4,000 rows, with its own terms, truth and draw. Positive: `interval_calibration` of the three coefficients, one arm each. Control: below | sized alone, by X32a's rule from a pilot of 10,000 draws: at least 5,600, at most 17,600. Planning value 5,600: at the ratios of 2a.1 the three arms pass together with probability 0.987, pilot error counted ([size4.py](evidence/size4.py)). If the rule asks for more than 17,600, the row returns to planning |
 
-*The few-cluster probe.* 14 cells: the seven binary laws and the two coefficients of `projection_difference`, at 20 clusters, the floor from which this fit's projection interval has no few-cluster label (`POINT_ESTIMAND_FLOORS`, `cate_projection`). 2,000 draws a cell, the new fit and `guard=()` on the same draws. A cell passes when the upper 99% limit of the paired loss of coverage is below 0.03; with one draw in twenty discordant that limit is 0.013 above the loss. The count passes when all 14 cells do.
-If it does not, the study's next counts, 30 and 39, are probed in turn. The first that passes becomes that floor, and 40 (`FEW_CLUSTER_THRESHOLD`) does if none passes. The new floor goes into `POINT_ESTIMAND_FLOORS` and into the study's `point-floors-registered.csv`, which a test holds equal, with the reason. Below it the interval is still shown, under the experimental label `few_cluster_estimand_plugin`. The study's cells do not change: every count keeps its gated `t_reference` cells and its controls, and a red below the floor that the run reads is held under `X54-estimand-floor`, as today. That is a stricter label, set before the run and named in the declaration. After the run the floor is the largest of 20, the probe's count and the count that the study's own rule (`kind_floor`) reads, so the run can raise it and never lower it. Seven laws at two fits of about 0.5 s a draw take about 4 CPU hours.
+*The control* reads nothing that the guarded fit recorded. On the same draw it takes the SE of `guard=()`, which is the curve without `C` in the same units and conventions, against the spread of the guarded estimates. It is registered as `inflated_se_control` on the third coefficient, and its whole 99% interval must lie above 1.07. The prototype gives 1.24. If a build leaves `C` out of both the point and the curve, the guarded fit is the TMLE projection and the control is near 1, so red. A design test runs that joint mutation. `d_star_curves` is limited to binary outcomes, since it adds scaled corrections to a curve in outcome units.
 
 *The study's own checks change first*, in the PR and before the declaration. Without this the run stops at its first comparison:
 
 | check | edit |
 | --- | --- |
-| `first_run.py`, `check`: the primary, `dr_known_4k`, `dr_both_4k` and `ctmle_points_4k` must equal the run at `c566a4c2` to 1e-9 | only `ctmle_points_4k` is compared. The docstring says why the others changed. The new and old summary of each dropped group are shown side by side on the study page |
+| `first_run.py`, `check`: the primary, `dr_known_4k`, `dr_both_4k` and `ctmle_points_4k` must equal the run at `c566a4c2` to 1e-9 | only `ctmle_points_4k` is compared, and its fits run under `recorded_limit()`. On main it fails already without that: X337's outcome floor moves 6 of 8 draws by up to 9.3e-9. The docstring says why the others changed, and the study page shows the old and new summary of each side by side |
+| `projection_methods_properties.payloads`, `projection_methods_pilot.py` | on a `pilot` stream the request sets the number of draws; today it is cut to the group's run size, so 10,000 would give 5,600. `requested_replicates` follows. Every other stream keeps the cut, and the keys of the registered groups do not change. The new group's pilot has its own raw folder and summary file, and its size is read from its three arms alone. A design test counts 10,000 distinct seeds |
 | `projection_methods_limit.csv`, `projection_methods_probes.parquet` | the probes of the new code are written as new blocks, before the declaration, beside the old blocks, which keep their numbers and gain the commit they came from |
 | `test_a_probe_replicate_refits_to_its_committed_row` | reads the new blocks |
-| `test_equation_10_moves_the_conservative_ratio` (pinned to 1.12 to 1.16) | reads the new limit fits at 200,000 rows and asserts what it is for: their mean lies above the gate, 1.07, and below the 1.189 of guard `("Q",)`. The one-pass prototype on that construction gives 1.141, 1.135, 1.182, 1.171 ([lim.py](evidence-review/lim.py)). Single fits differ because `g_r2` is noise there too, so no narrower band is stated |
-| `test_the_d_star_reading_adds_back_a_live_correction` (asserts that the mean of `D*` is zero on `dr_known_4k`) | the mean equals `M⁻¹` times the stored `shift` on the outcome's scale, and is not zero |
+| `test_equation_10_moves_the_conservative_ratio` (pinned to 1.12 to 1.16) | reads the new limit fits at 200,000 rows and asserts what it is for: their mean lies above the gate, 1.07, and below the 1.189 of guard `("Q",)`. The one-pass prototype gives 1.141, 1.135, 1.182, 1.171 there ([lim.py](evidence-review/lim.py)). Single fits differ because `g_r2` is noise, so no narrower band is stated |
+| `test_the_d_star_reading_adds_back_a_live_correction` | the mean of `D*` alone equals `M⁻¹` times the stored `point_correction`, and is not zero |
 | `PLANNING_RATIO`, `pooled_ratio()`, `planning_rungs()`, the spread constant, the quotes on the study page | keep reading the old blocks: they are the history of the registered sizes, which stay. The new blocks give the pass probability of the new run |
-| the study docstring and the `d_star_reading` text | describe the shift form for `dr_known_4k`, without equation (10) |
+| the group set, pilot groups and mutations in `test_projection_methods_design.py` | gain the new group |
+| the study docstring and the `d_star_reading` text | describe the corrected form for `dr_known_4k`, without equation (10) |
 
 These are edits of a study whose estimator changed, not of a bar: no margin, gate or size moves.
 
-*The prediction for the registered cells* is in 2a.1: each cell's reading keeps its side of its gate, with a wide margin except the `dr_glm_4k` intercept (1.134 against the bound 1.07, SD 0.0063 at 17,600). The design test computes the joint pass probability from a pilot of the new code before the declaration, and it must reach 0.90.
+*The few-cluster study* (`few_cluster_point_estimands`, fit `drtmle_known`, option `projection_difference`). Changed numbers alone are no reason to rerun it (about 54 CPU hours). Its recorded cells are far from their bars: at 20 clusters coverage 0.935 to 0.956, the lowest lower limit 0.927 against 0.90, the largest upper SE ratio 1.142 against 1.20, and 1.171 as X313's screen reads it for later code. The probe is a copy of the X313 screen (`tests/diagnostics/x313_later_code/run.py`) with its own text. It fits the base and the head on the study's law, sizes and seeds: seven laws, both coefficients, 400 draws at 20 clusters and 200 at 30 and 39, about 1.6 CPU hours.
+It adds the paired change to X313's reading of coverage and SE ratio, not to the first record, and reads the study's own bars. X313 reads the bias only at 8,000 draws. This change moves every point, so the probe reads the study's bias gate at every size: `|b + m|/q + 2.576/√8,000` must be below 0.25, where `b` is the recorded standardized bias, `m` the mean paired change of the estimate in standard deviations of the base, and `q` the spread of the estimates of the head over that of the base. The SE ratio is divided by the same `q`. A cell whose 99% bootstrap end of either reading crosses its bar is refitted with more draws before it is read. The base fits of the same draws stand in for the 100 audit draws. A test moves every head estimate of a cell by 0.25 standard deviations, away from zero on the side of `b`, and the cell must fail. A withheld interval is a miss on both sides, and a lost fit is read by hand. If every cell stands, the study's row in `recorded-before.md` and the page's note gain this change. If one fails, it is refitted with more draws, as the screen does. If it still fails, the row stops and asks the owner for the rerun. `point-floors-registered.csv` is not edited.
+The probe runs before the PR merges. The prototype loses 0.014 of coverage or less from 1,000 rows, but up to 0.037 at 100, and 20 clusters are a small sample. The probe starts at 20 because the interval has a few-cluster label below that.
+
+*The prediction for the registered cells* is in 2a.1: each cell's reading keeps its side of its gate, with a wide margin except the `dr_glm_4k` intercept (1.134 against the bound 1.07, SD 0.0063 at 17,600). The design test computes the joint pass probability from a pilot of the new code before the declaration, and it must reach 0.90. The range 0.95 to 1.05 is a stop for the pilot only; the gates are 0.93 to 1.07 for the SE ratio and 0.92 to 0.98 for coverage.
 *The red-cell reading, declared now*: a red calibration arm means that the interval is not shipped as `supported`, and the row stops. No margin, law or size changes after the run.
-*Trees and cross-fitting*: no study claims them and the label stays `experimental`.
-*Budget*: 7.0 CPU hours for the declared run at the registered seconds a fit, 0.5 for the pilot, about 4 for the few-cluster probe, and the study's own probes, whose cost the first run's manifest gives and the declaration states. It runs in a cloud session.
+*Trees, splines and cross-fitting*: no study claims them and the label stays `experimental`.
+*Budget*: 7.0 CPU hours for the declared run at the registered seconds a fit, up to 1.8 more if the new group needs its largest size, 1.5 for its pilot, about 0.5 for the control's `guard=()` fits, 1.6 for the few-cluster probe and about 0.55 for each law and count that needs 2,000 draws, and the study's own probes, whose cost the first run's manifest gives. It runs in a cloud session.
 
 ## 6. Plots and assessment
 
-No estimand, family or engine is added. The key of a declared fit holds the guard in force, so `T49.drtmle.known` and the new row below both take the option `guard=("Q",)`; without that every declared projection would lose `supported`. A test holds that the default guard and `("Q",)` both match. The limits text of `T49.drtmle.known` changes: the interval no longer needs consistent reduced regressions, on the condition of section 2: cross-fitted, or in a Donsker class. The new group has a continuous outcome, which that row does not cover, so if it passes it licenses one new support row, `T49.drtmle.known.continuous`, in sample and with declared probabilities, with the three-term basis in its limits. `KINDS` in `_capability_sweep_support.py` needs no new kind.
+No estimand, family or engine is added. The key of a declared fit holds the guard in force, so `T49.drtmle.known` and the new row below both take the option `guard=("Q",)`; without that every declared projection would lose `supported`. A test holds that the default guard and `("Q",)` both match. The limits text of `T49.drtmle.known` changes: the interval no longer needs consistent reduced regressions, on the condition of section 2, and the text names low-degree polynomials of the index. It also says that the study has no site or group of rows that lacks an arm, where the interval can cover too little; the new row says the same. The third limits text, "another guard reads `experimental`", is shared with `T49.drtmle` and is split, since it is false for `("Q",)` with declared probabilities. The new group has a continuous outcome, which that row does not cover, so if it passes it licenses one new support row, `T49.drtmle.known.continuous`, in sample and with declared probabilities, with the three-term basis in its limits. `KINDS` in `_capability_sweep_support.py` needs no new kind.
 
 | operation | answer |
 | --- | --- |
 | `curve.plot()`, coefficient and forest plots | unchanged, they read estimates |
-| `score_check`, `correction_check`, `validate()`, `summary()` | the rows of section 3.7; a test renders each for both forms |
+| `score_check`, `correction_check`, `validate()`, `summary()` | the rows of section 3.9; a test renders each for both forms |
 | the learner assessment of reduced regressions | the declared form has no `g_r` slot, and its page says so |
 | truncation curves, simulated confounding, refutations, bootstrap | run through the refit entry; a test each |
 | omitted-variable bound | reads the returned submodel's columns, which stay the projection's own `p`; tested |
 
 ## 7. Docs
 
-`conditional-effects.md` ("The DR-TMLE projection": both forms, why the interval needs no consistent reduction, with its condition, why (10) is absent; the sentence that an inconsistent reduction misstates the variance goes), `dr-tmle/targeting.md` and `dr-tmle/theorem.md` (the projection leaves the alternation; the case-table row for declared probabilities), `dr-tmle/diagnostics.md` (the shifted score row),
-`nuisance-learners.md` (slots not fitted), `user-guide/conditional-effects.md` (`method="drtmle"`; a flexible reduced learner needs cross-fitting), `user-guide/methods-learners.md` and `user-guide/settings.md` (`update_order=`, `max_outer=`), `dr-tmle/supported-estimands.md`, `scope-and-refusals.md` (the two refusals), `evidence.md`, `method-evidence/validation-grid.md` (the new row), `projection-methods.md`, `few-cluster-point-estimands.md`, the support limits, and what `tests.docs_impact` lists. The PR body names the fits whose numbers change.
+`conditional-effects.md` ("The DR-TMLE projection": both forms, why the interval needs no consistent reduction, with its condition, why (10) is absent, that the estimate is a TMLE plus one correction, and that a wrong declaration is not repaired; the sentence that an inconsistent reduction misstates the variance goes), `dr-tmle/targeting.md` and `dr-tmle/theorem.md` (the projection leaves the alternation; the case-table row for declared probabilities), `dr-tmle/diagnostics.md` (the subtracted term),
+`nuisance-learners.md` (slots not fitted), `user-guide/conditional-effects.md` (`method="drtmle"`; a flexible reduced learner needs cross-fitting; leave a doubtful probability column out), `user-guide/methods-learners.md` and `user-guide/settings.md` (`update_order=`, `max_outer=`), `dr-tmle/supported-estimands.md`, `scope-and-refusals.md` (the two refusals), `evidence.md`, `method-evidence/validation-grid.md` (the new row), `projection-methods.md`, `few-cluster-point-estimands.md`, the support limits, and what `tests.docs_impact` lists. The PR body names the fits whose numbers change.
 
 ## 8. Order
 
-1. The span helper and its tests. 2. The declared form, its curve and records. 3. The one-pass form. 4. Routes. 5. The pilot, the declaration, the run. 6. Docs. One PR.
+1. The declared form, its curve and records. 2. The span helper and the one-pass form. 3. Routes, guard in force, label. 4. The few-cluster probe. 5. The study's checks, the pilot, the declaration, the run. 6. Docs. One PR.
 
 | row | how they fit |
 | --- | --- |
-| [X356](../X356/plan.md), same code, plan stage | **build X359 first.** X356 exists for two causes. D2, the alternation reading raw columns, disappears here together with the bars, the stall rule and most of the record mapping of its section 3.4. D1 stays: a tree fitted to `φ_j · residual` depends on the coding, so its canonical basis is still needed as the target of `fit_reduced`, a much smaller change. If X356 is built first, that mapping is written and then deleted. X356 rev 3 states the opposite order; its thread has paused it, and it returns to planning when this plan is final |
-| [X351](../../archive/closed/2026-12-28-X351.md), merged as cleverly-tmle 1349 | no conflict: it clears its flag in the DR loops, and the projection loop goes away. The second to merge drops the flag's line and the sentence that `DRTMLE` projections still read raw steps |
-| [X333](../../archive/closed/2026-12-28-X333.md), cleverly-tmle PR 1344 | its R2 refuses an unidentified update of (8) before any learner, and must keep running for both forms. The span step is for (9) and (10) only and never hides a rank failure of (8). Build on its merge |
-| [X361](../X361/scope.md) | takes E2 to arm means, and can reuse the shift form |
+| [X356](../X356/plan.md), same code, plan stage | **build X359 first.** X356 exists for two causes. D2, the alternation reading raw columns, disappears here together with the bars, the stall rule and most of the record mapping of its section 3.4. D1 stays: a tree fitted to `φ_j · residual` depends on the coding, so its canonical basis is still needed as the target of `fit_reduced`, a much smaller change. With declared probabilities and reductions that are linear in their targets the corrected form no longer depends on the coding at all, so X356 matters there for trees only. If X356 is built first, that mapping is written and then deleted. X356 rev 3 states the opposite order; its thread has paused it, and it returns to planning when this plan is final |
+| X351, merged | this row drops its override of `free_basis` for projections (section 3.4) and the sentence that `DRTMLE` projections read raw steps |
+| X333, merged (cleverly-tmle 1344, 1356) | its refusal of an unidentified update of (8) keeps running before any learner, in both forms. The span step is for (9) and (10) only and never hides a rank failure of (8) |
+| X343, merged (1363) | it withholds a coefficient whose deciding rows show one outcome value, inside the function that section 3.3 changes. It must run in both forms and before the label |
+| X337, merged | each solve takes `floor=` (section 3.4) |
+| X313, merged | gives the screen that section 5 copies |
+| [X361](../X361/scope.md), open | takes E2 to arm means. The corrected form, the nearest index and the label of a spline reduction all apply to it |
 
 ## 9. Settled in review
 
 1. The projection coefficient of `C` is not estimated. That would add up to `2p` coefficients where the sample is small, which is where the form is weakest, for a gain of at most 6%.
 2. `guard=("Q",)` with declared probabilities reads `supported` through the guard in force, on the equality test of section 4. `("g",)` reads what `guard=()` reads, by the same rule.
+3. No linear program or separation rule is added for the declared form: it solves only the ordinary (8), whose separation record exists. The estimated form's joint solve keeps today's record, and its interval is withheld.
