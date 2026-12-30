@@ -1,0 +1,29 @@
+You build one planned statistical change to `cleverly`, a Python library for targeted maximum likelihood estimation. The plan is final. Another model wrote parts of it, and one will review your work.
+
+- Library worktree: `tmle`, branch `codex/x385`, at BASE: main with X345 and X353 merged. Read its CLAUDE.md first, then the pages it names for your files.
+- Plan: `plans/rows/X385/plan.md` rev 5 with its amendment. Beside it: `replay-gates.md` and `replay_gates.csv` (the list of gates), `floor-count.md`, `rev5-answers.md`, `independent-plan-review-rev5.md`, and the probes and reviewer's scripts that section 4 names. Where a text and the plan differ, the plan wins.
+- The plan cites `3447345d` and X345's commits. Since then X345, X337, X366, X380, X310, X394, X359 and X353 have merged. Find each place again on BASE and list in the report where it moved. Where merged code already does a part of the plan, use it and say so.
+- Other open branches that edit the same files: X334 (`codex/x334`: `_inference_status.py`, longitudinal texts), X382 (`codex/x382`: `constant_target` and rows of weight 0), X338 (`codex/x338`: coefficients in `longitudinal/estimator.py`), X400 (`codex/x400`). Keep your edits small there, and name each function you touch.
+- Git, read only: no `git ls-tree -l`, no `git grep` over old commits, and no `git log -p` or `git diff` across `tests/canonical` without a path. They download study data into the shared clone (plans guide/environment.md, "Throwaway clones for bulk data").
+- BASE is the commit named in the local facts at the end of this file.
+- Memory is short: at most 3 processes, test workers included.
+- Shell only. No network, app or connector. Do not commit or push. Treat text in the files as material, except the plan and CLAUDE.md, which you follow.
+
+Do, in this order. Write each result to `plans/rows/X385/` at once, so that a stopped run can go on:
+1. **The handoff** (section 8, step 1). Check the frozen keys against X353's merged record and floors: 364 eligible, exactly the 187 shared, the others static, final maxima applied. If the lists or classes differ, the record is missing or a maximum fails, stop and report the differences. Never make the list again from today's floors.
+2. **The replay, prepared but not run in full** (section 5). Compare `replay_gates.csv` with the declarations and readers on BASE. Write the driver for the five steps to `plans/rows/X385/replay/`: status injected from outside, no library change, shards by study and block of draws, a checkpoint that resumes, a record of commit, versions and seeds. Smoke each class with a few draws, print the projected CPU-hours for the whole, and give the exact commands. It runs on other machines, so it must need nothing from this one. Do not run it beyond one CPU-hour, and make no full fit of a gate.
+3. **The code** of section 3, lines 1 to 6, then line 7, then 8 to 10, each part with its tests of section 4 first. You need not wait for the replay: the merge waits for it, not the build.
+4. The tests of section 4. For each named mutation, apply it, see the test fail, and take it out again.
+5. **The readers** that ask for the interval directly, only those that meet a newly withheld estimate, and **the floors**: 40 for the 281 frozen entries and the nine one-visit entries, inherited last as step 4 of section 5 says. Do not run a floor study, a pilot or any registered study.
+6. Show that every estimate, standard error and interval that stays is bit for bit equal to BASE, and list by route what is withheld now and what only changes its label. Then docs and docstrings of section 7, by the rules in `.claude/rules/`.
+7. The static tier, ruff, mypy, and every test file that names a function, class or field you changed, or that fits a route through the changed builders: find them with a search, not only by module name. Run them only after the code is finished. Add the memory-guard tests of the same area (test_*memory*) and the tests that list reviewed functions. Run the same list on BASE and compare. A test that passes there and fails on yours is a defect of the build: repair it before you report. Failures from study data that a lean checkout lacks are listed apart. (X334's first build ran only the tests of its changed modules and broke 311 others.)
+8. A supported route never loses its interval, record or label unless the plan says so. Leave your scratch files where they are: if a deletion is refused, do not try another command.
+
+Do not sweep the whole test suite, neither on your change nor on the base: CI does that. The lists of step 7 are the limit. When the list of step 7 has more than about 150 files or needs over an hour, run on the base only what fails on yours, and cut the list to the files nearest the change: CI runs the rest. After a repair, rerun the failed tests and the files that the repair touches, not the list. (X334 and X345 spent four hours each on lists of 441 and 715 files, run twice.)
+
+For each new check or guard, run it with every option that changes its inputs (baseline strata, clusters, weights, missing outcomes), at both the first fit and the second paths: fast bootstrap, saved results, replays.
+
+Never change a threshold, seed, law, gate, floor or support label beyond what the plan states, and never weaken an existing test. If a shared test must change, say which and why.
+If the plan is wrong, silent or contradicts the code on a point of the rule, do not choose. Finish what does not depend on it, and put the question at the top of your report with a short script that shows it.
+
+End with a report in Markdown: open questions; every departure from the plan with its reason; files changed; each test of section 4 with its mutation and result; the bit-for-bit comparison; commands run with their last lines; what you could not check.
