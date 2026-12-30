@@ -44,6 +44,16 @@ run oldbound "_REDUCED_SPAN_BOUND: Final = 3e-3" "_REDUCED_SPAN_BOUND: Final = 1
 run onestepraw 's, phi = axis.raw, np.column_stack([np.ones(n), axis.z])' 's, phi = axis.raw, np.column_stack([np.ones(n), axis.raw])' "        beta = axis.back @ beta
 " "" &
 run pairline "_PAIR_OUTSIDE_BOUND: Final = 1e-2" "_PAIR_OUTSIDE_BOUND: Final = np.inf" &
-run pairequation "return _numerator_score_ratio(pooled, at_t[:, None], at_r[:, None], data) <= 1.0" "return True" & wait
+run lostline "_PAIR_ERROR_BOUND: Final = 2e-2" "_PAIR_ERROR_BOUND: Final = np.inf" & wait
+run lostmean "(abs(mean) + 2.0 * error(lost - mean))" "(2.0 * error(lost - mean))" &
+run lostnoise "(abs(mean) + 2.0 * error(lost - mean))" "abs(mean)" &
+run lostrows "                    n=n,
+                    cluster=data.cluster,
+                    inference=inference,  # type: ignore[arg-type]" "                    n=n,
+                    cluster=None,
+                    inference=inference,  # type: ignore[arg-type]" & wait
+run lostdesign "                if data.replicates is None:
+                    return float(item.plugin_std_error)" "                if True:
+                    return float(item.plugin_std_error)" & wait
 F=src/cleverly/study.py
 run curveallrows "np.allclose(score[on], curve[on])" "np.allclose(score, curve)" & wait

@@ -1,13 +1,14 @@
 """Draft of the tests of plan section 4 (all but T7 and T9), run against the prototype and its mutants."""
 import warnings
-import numpy as np, pytest
-from sklearn.linear_model import LogisticRegression
+import numpy as np, pandas as pd, pytest
+from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import FunctionTransformer
-from cleverly import effect_curves as ec
+from cleverly import ReplicateDesign, effect_curves as ec
 from cleverly.exceptions import DataError
 from cleverly.inference.results import smooth_contrast
 from tests.unit import test_score_assessment_tmle as t
+from tests.unit.test_replicate_weights import _jkn
 from tests.unit.test_score_silent_cells import assess, frame, pattern
 SL, IN, RD = "calibration[S]", "calibration[(intercept)]", "risk_difference"
 UNITS = (1e-12, 1e-10, 1e-8, 1e8, 1e10, 1e12)
@@ -212,12 +213,48 @@ def test_t15_scores_whose_difference_the_fit_lost_are_refused(scale, monkeypatch
     wide, close = call(1e-6)[label], call(1e-8)[label]
     assert close.psi * 1e2 == pytest.approx(wide.psi, rel=1e-3) and close.std_error * 1e2 == pytest.approx(wide.std_error, rel=1e-3)
 
-def test_t15_a_small_lost_part_still_has_to_hold_its_equation(monkeypatch):
-    """With a wrong regression, 8% of the clever covariate leaves the paired equation 11 times over its threshold."""
-    monkeypatch.setattr(ec, "_PAIR_OUTSIDE_BOUND", np.inf)
-    call = near("level", LogisticRegression(), 4000, 0, "difference", monkeypatch)
+def columns(x):
+    x = np.asarray(x, float); names, arm = x[:, :-1], x[:, -1:]; both = np.column_stack([names, names**2])
+    return np.column_stack([both, arm, arm * both])
+
+def lost_direction(law, seed, monkeypatch):
+    """Two scores that differ by eps (X + size B).  The fit keeps X and drops B, and B != 0 only on rows with X = 0."""
+    rng = np.random.default_rng(seed); n = 4000; unit = np.arange(n) % 400; kw = dict(cross_fit=True, n_folds=3, q_bounds=(-60., 60.))
+    shared = law in ("cluster", "replicates"); m, at = (400, unit) if shared else (n, np.arange(n))
+    if law == "replicates": at = unit // 2 * 2  # two units of a stratum are alike, and share a noise of opposite signs
+    loud = rng.random(m) < .5; x = np.where(loud, 0., rng.uniform(-1, 1, m))[at]; b = np.where(loud, rng.choice([-1., 1.], m), 0.)[at]
+    size, quiet, wide = dict(noise=(.005, .001, 1.), small=(1e-6, .001, 1.), wrong=(.004, 1., 1.), silent=(.05, 1., 0.), replicates=(.0012, 1., 1.)).get(law, (.003, 1., 1.))
+    noise = rng.normal(size=n)
+    if shared: noise = np.where(b != 0, rng.normal(size=m)[at] * np.where((law == "replicates") & (unit % 2 == 1), -1, 1), noise)
+    a = rng.binomial(1, .5, m)[at]; y = a * (.15 + .1 * x + (.5 * b if law == "wrong" else 0.)) + np.where(b != 0, wide, quiet) * noise
+    d = pd.DataFrame(dict(Y=y, A=a, W=b, S=.15 + .25 * x, unit=unit, wt=1.))
+    if law == "cluster": kw["cluster"] = "unit"
+    if law == "replicates":
+        d["stratum"] = unit % 40 // 2; reps = pd.DataFrame(_jkn(unit % 40, d.stratum.to_numpy()), columns=[f"r{j}" for j in range(40)])
+        d = pd.concat([d, reps], axis=1); kw |= dict(weights="wt", replicates=ReplicateDesign(tuple(reps), "JKn", strata="stratum"))
+    fit = LinearRegression() if law == "wrong" else make_pipeline(FunctionTransformer(columns), LinearRegression())
+    call = pair_of(d, "difference", monkeypatch, outcome_learner=fit, **kw); seen, shipped = [], ec._pair_lost
+    monkeypatch.setattr(ec, "_pair_lost", lambda *a: seen.append(shipped(*a)) or seen[-1])
+    s = d.S.to_numpy()
+    return lambda eps: call(s, s + eps * (x + size * b)), seen
+
+@pytest.mark.parametrize("law, seed", [("noise", 0), ("wrong", 0), ("cluster", 2), ("replicates", 1)])
+def test_t15_a_small_lost_part_that_carries_an_error_is_refused(law, seed, monkeypatch):
+    """Less than 1% of the clever covariate is lost, but it holds the noise, a bias, or an error that units share."""
+    call, seen = lost_direction(law, seed, monkeypatch)
     with pytest.raises(DataError, match="too close"): call(1e-10)
-    call(1e-6)
+    assert seen[-1][0] < ec._PAIR_OUTSIDE_BOUND
+    call(1e-3)
+
+def test_t15_a_lost_part_without_residuals_is_refused(monkeypatch):
+    """The outcome is exact where the lost direction stands, so its error reads as 0."""
+    call, seen = lost_direction("silent", 0, monkeypatch)
+    with pytest.raises(DataError, match="too close"): call(1e-11)
+    assert seen[-1][1] < ec._PAIR_ERROR_BOUND
+
+def test_t15_a_lost_part_that_changes_nothing_is_kept(monkeypatch):
+    call, seen = lost_direction("small", 0, monkeypatch); label = f"{RD}[S - Z]"; close, wide = call(1e-10)[label], call(1e-3)[label]
+    assert 0 < seen[0][1] < ec._PAIR_ERROR_BOUND and close.std_error * 1e7 == pytest.approx(wide.std_error, rel=1e-2)
 
 def test_t16_a_fitted_curve_is_recognised_on_the_rows_that_have_a_weight():
     from cleverly import CausalStudy, ConditionalContrast, PointTreatment

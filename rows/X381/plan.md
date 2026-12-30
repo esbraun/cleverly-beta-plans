@@ -1,10 +1,10 @@
 # X381 plan: the calibration of a score in any unit and at any level
 
-Rev 3, 2026-12-30
+Rev 4, 2026-12-30
 
-Code is cited at cleverly-tmle `fcae02df`, the merge of X345, and `EC` is `src/cleverly/effect_curves.py`. Probes are in [probes/third](probes/third/README.md) and [probes/fourth](probes/fourth/README.md), with commands. They ran on trial patches of the whole path, not on copied functions. The [second trial patch](probes/fourth/prototype.patch) is the design of this revision. The sweep of 2a.3 compares it with `fcae02df`. The other paired probes compare it with `3e2fe8ff`, which differs in these files only in which cells count as constant.
+Code is cited at cleverly-tmle `fcae02df`, the merge of X345, and `EC` is `src/cleverly/effect_curves.py`. Probes are in [probes/third](probes/third/README.md), [probes/fourth](probes/fourth/README.md) and [probes/fifth](probes/fifth/README.md), with commands. They ran on trial patches of the whole path, not on copied functions. The [second trial patch](probes/fourth/prototype.patch) is the design of this revision. The sweep of 2a.3 compares it with `fcae02df`. The other paired probes compare it with `3e2fe8ff`, which differs in these files only in which cells count as constant.
 
-**What this revision changes**, after the [second review](independent-plan-review-repeat.md) and its [check](independent-plan-review-repeat-check.md): a comparison whose difference the fit has lost is refused (1, 2 "When the difference is lost", 3 item 11), the check for a fitted curve reads rows of positive weight (3 item 8), the gate on ordinary fits is stated by rank (2a.4), T8 has a score at a high level and T15 and T16 are new (4), and the comparison of the replay is strict (5).
+**What this revision changes**, after the [closing read of rev 3](independent-plan-read-rev3.md) and its [check](independent-plan-read-rev3-check.md): only the rule that refuses a comparison whose difference the fit has lost. It now also reads the error that the lost part can leave (2 "When the difference is lost", 2a.3 "Uneven noise", 3 item 11, T15).
 
 ## 0. Sources
 
@@ -32,7 +32,7 @@ No external source supplies a premise. The influence curves are those of `docs/t
 | a value above 1e30 in size, or a largest deviation from the mean below 1e-30 | `the score 'S' has values or a spread outside 1e-30 to 1e30, where the arithmetic of its interval leaves the range of a double; put it in other units` | wrong up to about 1e150, then `ValueError` or `OverflowError` |
 | two scores that are equal on every row of positive weight | today's message for equal scores, with "that has a weight" | the targeting step fails |
 | two scores whose losses differ by one amount on every row of positive weight | `the losses of the scores 'S' and 'Z' differ by the same amount on every row, so their risk difference has no spread` | a standard error of 0, `supported` |
-| two scores that differ by about 1e-10 of their spread or less, in a way that the span does not hold | `the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=` | an error down to a tenth of the true one, `supported` |
+| two scores whose difference the span does not hold, mostly at a gap of 1e-9 of their spread or less | `the scores 'S' and 'Z' are too close for one fit to tell them apart, so their risk difference has no valid interval; assess each without compare=` | an error down to a tenth of the true one, `supported` |
 
 The last one is decided in the fit, by the rule of section 2. The limits of 16 roundings and of 30 powers are policy. A score of single precision that was converted to double passes, whatever it lost before.
 
@@ -64,7 +64,20 @@ The fallback also refuses a fit with a numerator more than $10^{-3}$ outside the
 
 **When the difference is lost.** Two scores that nearly agree can each lie within $10^{-10}$ of the span while their difference does not. The span has then dropped the direction of the paired row. The fluctuation leaves its equation unsolved, and the correction reads only the part of the loading that the span holds. Let $L$ be the paired loading, $PL$ its projection on the span, $H$ the clever covariate that a loading gives, and
 $$\delta=\frac{\lVert w\,H(L-PL)\rVert}{\lVert w\,H(L)\rVert}.$$
-The outcome part of the variance misses a share of about $\delta^2$. The unsolved equation is at most of order $\delta\sqrt n$ standard errors, and it reaches that order when an outcome regression is wrong. So a fit that dropped a direction keeps its paired row under two conditions: $\delta\le 10^{-2}$, which bounds the lost variance at about $10^{-4}$, and the paired equation within the `scaled_var` threshold that the fallback already asks of every numerator. Otherwise the call is refused. Both are needed. With right regressions the equation can hold by chance while $\delta=1$. With wrong ones and 4,000 rows, $\delta=.08$ leaves the equation 11 times over its threshold.
+This does not see the noise. When the lost part stands on the rows with the most noise, $\delta=.009$ can hold 99% of the variance. So the rule also reads the lost part in outcome units. Let $D$ map a loading to the row contributions $w\,H(\cdot)\,(Y-\bar Q^*)$, and
+$$U=D(PL),\qquad V=D(L-PL),\qquad \tau=\frac{|P_nV|+2\,\mathrm{SE}(V)}{\mathrm{SE}(\text{pair})}.$$
+This $\tau$ is not the effect of the paragraph above. Both errors come from the variance rule of the row: rows, clusters or the replicate design. SE(pair) is that of the whole first-order curve, $V$ included.
+
+*Why this bounds the damage.* The reported error is that of the curve $\varphi_U$ which reads $U$, and the estimate satisfies
+$$\hat\psi-\psi_0=(P_n-P)\varphi_U-PV+R,$$
+with $R$ the product of the nuisance errors, as for every row. The lost part can therefore do two things.
+
+- *Wrong length.* An SE is a norm on the curves, so SE($\varphi_U$) and SE(pair) differ by at most SE(V). That holds with any covariance between $U$ and $V$.
+- *Shift.* $|PV|\le|P_nV|+|(P_n-P)V|$, and the second term is within 2 SE(V) in 95% of samples.
+
+At $\tau\le.02$, SE(V) is at most .01 of SE(pair). A 95% interval then loses at most .0023 of its coverage by its length and less than .0001 by the shift. This takes the reported error for the true one, the condition of every interval.
+
+**The rule.** A fit that dropped a direction keeps its paired row when $\delta\le10^{-2}$ and $\tau\le2\cdot10^{-2}$. Otherwise the call is refused. $\delta$ is still needed: where every residual of the lost rows is 0, $V$ is 0 and says nothing. $\tau$ replaces the check of the paired equation of rev 3, because $|P_nV|$ is what that equation leaves, and it is now read in standard errors of the row. The rule reads the first-order curves, before the leverage correction and the rules for silent cells. These act on a row that the rule has kept.
 
 A fit that dropped no direction holds the paired loading by algebra, and the rule does not read it. A refusal is preferred to a withheld interval, because the point is not targeted either. The two scores' own rows are not affected, and the message says how to get them. A third targeting direction for such pairs would keep the row ([second review](independent-plan-review-repeat.md), finding 1). It is not built: it changes the columns of every pair, or adds a switch, for scores that agree to ten digits.
 
@@ -136,7 +149,7 @@ A binary score spans the same space in every unit, so its log-ratio results agre
 ### 2a.3 Which input would break the rule?
 
 - **Ordinary results** ([ordinary3.py](probes/third/ordinary3.py)). 2,288 fits on both versions: 1,600 of 240 rows, 640 of 800 rows and 48 of the registered study, one and two scores, both scales, all seven rows. No supported interval is lost and no label or status changes. The largest move is 3e-11 of a standard error, apart from nine fits that settle only after dropping a direction. They read `experimental`, today and after, and move by at most .015. One fit of 240 rows that stops today now settles that way and reads `experimental`.
-- **Two close or redundant scores** ([sweep.py](probes/fourth/sweep.py)). 28 pairs, log-ratio scale: a constant apart by 1e-1 to 1e-8, affine copies, copies with noise of 1e-3 to 1e-11, two binary scores of one split, and three-valued scores with a function of them. 30 draws of each at 240 rows, 20 at 1,000, and 200 more draws of 18 of them, 5,000 fits on both versions. Today six fail. The trial fails in none of the pairs a constant apart, affine, redundant or with noise above 1e-9. It refuses 49 of 50 copies with noise 1e-10, all 50 with 1e-11 and 2 of 50 with 1e-9; 19 of these read `supported` today. One fit loses its label, a binary score whose copy has noise of 1e-8, and 552 gain it, nearly all because the paired row keeps its digits. The truly redundant pairs have today's rank in every draw. With today's fallback in the new coordinate four fail, at a cut of 1e-10 and at one of 1e-9, at different offsets.
+- **Two close or redundant scores** ([sweep.py](probes/fourth/sweep.py)). 28 pairs, log-ratio scale: a constant apart by 1e-1 to 1e-8, affine copies, copies with noise of 1e-3 to 1e-11, two binary scores of one split, and three-valued scores with a function of them. 30 draws of each at 240 rows, 20 at 1,000, and 200 more draws of 18 of them, 5,000 fits on both versions. Today six fail. The trial fails in none of the pairs a constant apart, affine, redundant or with noise above 1e-9. It refuses all 50 copies with noise 1e-10 and with 1e-11, 4 of 50 with 1e-9 and one of 50 each with 1e-7 and 1e-5; 20 of these 106 read `supported` today. The last two and one of the four are one draw of 240 rows, in which the log-ratio rounds settle one direction short at every gap, with $\tau=.0208$. One fit loses its label, a binary score whose copy has noise of 1e-8, and 550 gain it, nearly all because the paired row keeps its digits. The truly redundant pairs have today's rank in every draw. With today's fallback in the new coordinate four fail, at a cut of 1e-10 and at one of 1e-9, at different offsets.
 - **How the pairs a constant apart move.** 1,689 fits have the full span of six directions in both versions. No estimate moves by more than 3.5e-7 of a standard error, and no error of a score's own rows by more than 3e-7. The error of the paired row changes by more than 1e-6 in 123, by at most 2%, because today it loses digits. In 435 fits today drops a direction that the trial keeps. That is another targeted fit, and the estimates move, by .39 of a standard error at most. In the other 620 both have the same lower rank, and no estimate moves by more than 6e-5.
 - **Scores that differ by almost nothing** ([pair_sweep.py](probes/fourth/pair_sweep.py)). A known law with both nuisances right, 1,200 rows, 40 draws, the second score off by a size from 1e-13 to 1e-5 times one of three functions: a sign, a wave, and a nearly constant one. The rule is off, to see what it has to catch. "Error" is the reported error over the true one, the mean over the draws.
 
@@ -146,17 +159,23 @@ A binary score spans the same space in every unit, so its log-ratio results agre
   | | from 3e-11 | below 4e-6 | 1.00 | none |
   | sign, log ratio | up to 1e-11 | .99 to 1 | .17 | all |
   | | 3e-11, 1e-10 | .011 to .11 | 1.00 | all |
-  | | 3e-10 | .005 to .083 | 1.00 | 93% |
-  | | 1e-9 | below .011 | 1.00 | 1 of 40 |
+  | | 3e-10 | .005 to .083 | 1.00 | 38 of 40 |
+  | | 1e-9 | below .011 | 1.00 | 2 of 40 |
   | wave, both scales | up to 3e-11 | .96 to .99 | .28 | all |
   | wave, log ratio | 1e-10, 3e-10 | .018 to .11 | 1.00 | all |
-  | | 1e-9 | below .039 | 1.00 | 10 of 40 |
+  | | 1e-9 | below .039 | 1.00 | 13 of 40 |
   | nearly constant, both scales | up to 3e-10 | .078 to .083 | 1.00 | all but one |
-  | | 1e-9 | below .011 | 1.00 | none, and 2 of 40 on the log ratio |
-  | all three, both scales | from 3e-9 | below .009 | 1.00 | none |
+  | | 1e-9 | below .011 | 1.00 | none, and 7 of 40 on the log ratio |
+  | all three, both scales | from 3e-9 | below .009 | 1.00 | none, but 4 of 40 for the nearly constant one on the log ratio at 3e-9 |
 
-  Nothing lies between .11 and .96. The line at .01 is stricter than the variance needs, because the equation of a wrong regression grows with $\delta\sqrt n$.
-- **Coverage beside the line** ([pair_cover.py](probes/fourth/pair_cover.py)): right and wrong outcome regressions, even and uneven treatment probabilities, both scales, the three functions, 250 draws of 1,200 rows. In every setting that keeps more than ten fits, coverage at sizes from 1e-10 to 3e-9 is within .006 of the coverage of the same draws at 1e-6, .928 to .972. On the log-ratio scale the rule refuses 2,997 of 3,000 fits at 1e-10, 2,989 at 3e-10, 359 at 1e-9 and 4 at 3e-9. On the difference scale it refuses the nearly constant function at 1e-10 and 3e-10, and nothing from 1e-9.
+  Nothing lies between .11 and .96. The line at .01 is stricter than the variance needs here, where the noise is even.
+- **Coverage beside the line** ([pair_cover.py](probes/fourth/pair_cover.py)): right and wrong outcome regressions, even and uneven treatment probabilities, both scales, the three functions, 250 draws of 1,200 rows. In every setting that keeps more than ten fits, coverage at sizes from 1e-10 to 3e-9 is within .005 of the coverage of the same draws at 1e-6, .928 to .972. On the log-ratio scale the rule refuses 2,997 of 3,000 fits at 1e-10, 2,989 at 3e-10, 581 at 1e-9 and 117 at 3e-9. On the difference scale it refuses the nearly constant function at 1e-10 and 3e-10, and nothing from 1e-9.
+- **Uneven noise** ([attack.py](probes/fifth/attack.py), with the laws, limits and all three runs in [laws.md](probes/fifth/laws.md)). The lost direction stands on the rows that carry the noise: heavy tails, 1% or .2% of the rows, one arm, shared in clusters, opposite inside clusters, a negative cross term, heavy weights, a replicate design, rare events, missing outcomes, a wrong regression, a forest without cross-fitting. Nineteen laws, 4,410 draws, and sizes on both sides of the line. Each kept fit is compared with the same draw at a gap of 1e-3, where nothing is lost.
+  - Limits fixed before the draws: the estimate within .04 and the error within 3% in 99% of the kept fits, none beyond .10 and 5%, coverage within .02.
+  - Result: of 1,952 kept fits with a lost part no estimate moves by more than .037, three errors differ by more than 3% and none by more than 3.3%. Coverage differs by one fit of 72 in one law and not at all in the others.
+  - **Two earlier runs did not meet the limits as written.** In the first the comparison fit moved for reasons of its own, equally where nothing was lost. In the second its reference was mostly missing, by a mistake in the design. Coverage held in both. The rule and its two limits were the same in all three runs.
+- **The failures that the reads found**, rerun on this rule: all 60 fits of `bounded.py` at 1e-12 are refused, and at 1e-8, where no direction is dropped, 57 of 60 cover. All 15 with its wrong regression, all 30 of `cubic.py`, all 30 of `omit.py` and all 160 of the sign pair in `probe.py` are refused.
+- **Practical comparisons.** None of these is refused: 1,200 fits of two learners, rounded, recalibrated and binary scores (`ordinary()` of [probe.py](evidence-review/rev3/probe.py)), 603 of which dropped a direction; the 2,288 ordinary fits; the 2,750 pairs a constant apart; and the 204 draws of the study in section 5.
 - **A form that keeps ordinary results bit for bit** exists only as a switch on the size of the score: today's code inside a band, the new one outside. It is rejected. It would leave two estimators and a jump at the band, to save moves in the eleventh digit.
 - **Small samples in other units** ([small_units.py](probes/fourth/small_units.py)): 300 two-score log-ratio fits, `S` times $u$ and `Z` over $u$, ten settings each, both scores' statuses. Of 3,000 none fails; today one does. Six lose `supported`, all at 240 rows and units .01 to 100. Three of them drop a direction. In the other three fewer than 40 rows decide a risk of a rescaled score. It goes the other way more often: the five fits that drop a direction at unit 1 keep it in most other settings. At units from $10^{-12}$ to $10^{-4}$ and from $10^4$ to $10^{12}$, and at two levels, none fails and none loses its label. The slope moves by .001 to .07 of a standard error in the median and .42 at most.
 - **Seed 4 at 240 rows**, which a separate calibration fit lost, keeps its seven intervals.
@@ -188,13 +207,13 @@ Fits whose rank differs between the versions are counted and reported on their o
 8. **Checks that read a score.** The checks for equal scores (`EC:2492`, `study.py:7769`) and for a curve fitted on the same rows (`study.py:7588-7591`) compare the rows of positive weight. Today a value on an excluded row alone turns a refused copy of a fitted curve into an accepted one. The refusal of a missing or infinite value keeps reading every row.
 9. **`_SilentScores.calibration` (`EC:3027`)** builds its design from the raw score. In $z$ the intercept would read both cells of a binary score, and lose its interval when only the other cell is constant.
 10. **`_one_step_estimates` (`EC:2309`)**, the study's auxiliary, solves in $z$ and maps back.
-11. **The lost difference.** After the size of the paired row is known (`EC:2581-2589`) and when `span["rank"] < span["columns"]`, a helper `_pair_holds` applies the two conditions of section 2, with a new constant `_PAIR_OUTSIDE_BOUND` of $10^{-2}$ and the existing `_numerator_score_ratio`. If one fails, the call raises the `DataError` of section 1.
+11. **The lost difference.** After the size of the paired row is known (`EC:2581-2589`) and when `span["rank"] < span["columns"]`, a helper `_pair_lost` returns $\delta$ and $\tau$ of section 2. The constants are `_PAIR_OUTSIDE_BOUND` $=10^{-2}$ and `_PAIR_ERROR_BOUND` $=2\cdot10^{-2}$. The errors of $V$ and of the row are those that `make_estimate` gives for such a curve, by row or cluster, and `linearized_variance` with replicate weights. If one limit is passed, the call raises the `DataError` of section 1.
 
 `_pooled_targeting.py`, the support tables and `_SilentScores.risk` are not edited. The trial patch has switches (`RISK`, `FALL`, `NEGLIGIBLE`, `MASK`) and a conversion of raw arrays in `_target_scores`; none goes into the change.
 
 ## 4. Tests
 
-[test_score_units.py](probes/fourth/test_score_units.py) is a draft of all tests but T7 and T9. All 51 cases pass on the second trial. [mutants.sh](probes/fourth/mutants.sh) puts 24 faults into it, one for each step of the design, and each fails at least one case. The build moves the tests into `tests/unit/test_score_assessment_tmle.py` and `test_score_silent_cells.py`.
+[test_score_units.py](probes/fourth/test_score_units.py) is a draft of all tests but T7 and T9. All 56 cases pass on the trial. [mutants.sh](probes/fourth/mutants.sh) puts 28 faults into it, one for each step of the design, and each fails at least one case. The build moves the tests into `tests/unit/test_score_assessment_tmle.py` and `test_score_silent_cells.py`.
 
 | test | asks for | faults it catches |
 | --- | --- | --- |
@@ -212,7 +231,7 @@ Fits whose rank differs between the versions are counted and reported on their o
 | T12 | two binary scores of one split: rank 4, no failure, and the same line | |
 | T13 | a score at 1e-12 or 1e12 leaves the three rows of the other as they are, difference scale; one log-ratio draw at 1e4 keeps the interval of the smaller score | the plug-in terms in two columns, or not divided by their size |
 | T14 | draw 977 of the study's group `paired_crr_dr_4k` drops two directions and settles, `experimental` | the bound of the distance left at 1e-3 |
-| T15 | two scores 1e-11 apart by a sign are refused on both scales, with right regressions and a draw whose paired equation holds by chance; at 1e-8 the point and error are those at 1e-6, scaled. With a wrong regression and the line on $\delta$ taken away, the equation alone refuses $\delta=.08$ at 4,000 rows | no line on $\delta$; no check of the equation |
+| T15 | two scores 1e-11 apart by a sign are refused on both scales; at 1e-8 the point and error are those at 1e-6, scaled. With less than 1% of the clever covariate lost, four more are refused: the lost part holds the noise (the law of `bounded.py`), the bias of a wrong regression, noise shared in clusters, and noise that is opposite in the two units of a stratum. A lost part whose residuals are 0 is refused by $\delta$ alone. One that changes nothing is kept, with the right error | no line on $\delta$; no line on $\tau$; $\tau$ without its mean, or without its error; errors by row in place of cluster; errors by unit in place of the replicate design |
 | T16 | a copy of a fitted curve that differs from it only on rows of weight 0 is refused | the check on all rows |
 
 `test_a_constant_cell_of_a_binary_score` already fails when item 9 reads $z$ (tried).
@@ -243,7 +262,7 @@ No study is new. The estimator is the same one in better coordinates, and T1 and
 
 The first replay found one fit that settled in the study and failed in the trial, draw 977. It led to the bound of section 2, and T14 keeps it. The refitted draw is in the compared set. No other draw depends on the bound: [bound_draws.py](probes/fourth/bound_draws.py).
 
-**The rule on the lost difference changes no registered draw.** It reads only fits that dropped a direction. Of the 17,200 paired log-ratio draws 204 did, and no difference-scale draw. All 204 pass ([pair_draws.py](probes/fourth/pair_draws.py)): $\delta$ is at most 1.9e-3 and the paired equation at most .04 of its threshold.
+**The rule on the lost difference changes no registered draw.** It reads only fits that dropped a direction. Of the 17,200 paired log-ratio draws 204 did, and no difference-scale draw. All 204 pass ([pair_draws.py](probes/fourth/pair_draws.py)): $\delta$ is at most 1.9e-3 and $\tau$ at most 8.9e-3, .0015 at the 99th percentile. So the replay above, made before $\tau$ was added, holds for this revision.
 
 | study | class | judgement |
 | --- | --- | --- |
@@ -283,6 +302,6 @@ Then `python -m tests.docs_impact --worktree` and `nox -s docs`.
 None that holds the build. Choices a reviewer may attack:
 
 - **1e-8 as the limit of a harmless dropped direction.** Section 2 gives the bound. Any limit below 7e-8 gives the ordinary fits the same labels. For two scores a constant apart it decides from which offset on a dropped direction is reported.
-- **1e-2 as the line of a lost difference.** Section 2 gives both reasons, and 2a.3 the gap it lies in. The draws of the study stay a factor of 5 below it. At .1 the refusals of sizes near 1e-10 become fewer, and the check of the equation decides more of them.
+- **The two limits of a lost difference.** Section 2 derives $\tau\le.02$ from the coverage that it can cost, .0023. The draws of the study stay a factor of 2 below it, and of 5 below the line on $\delta$. A looser $\tau$ of .05 would cost up to .006.
 - **16 roundings as the limit of a constant score.** Below it each value may be off by a sixteenth of the whole spread or more. A larger noise passes and gets an honest, very wide interval in units of 1.
 - **No label for extreme units on the log-ratio scale.** The study measured scores of ordinary size. Under the documented condition the simulations of 2a.1 give .948 to .951 at every unit, so no reason for a label was found.
