@@ -1,0 +1,8 @@
+tmle\src\cleverly\__init__.py
+glm4k_probe 1000 0.1640625
+ladder_probe 100 0.5234375
+slow_1k_x0 400 0.0234375
+slow_1k_x1 400 0.015625
+slow_1k_x2 400 0.0234375
+slow_1k_x3 400 0.09375
+finite probe CPU hours 0.07747395833333334

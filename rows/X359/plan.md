@@ -1,5 +1,7 @@
 # X359 plan: the doubly robust projection without its alternation
 
+Rev 6, 2026-12-30. Specify numerical zeros before column scaling, retain both existing refusals and sharpen the condition for shared coefficients. Both the measure in 2a.4 and the numerical zero rule were settled after seeing numbers.
+
 Rev 5, 2026-12-30, after the second round of the [independent review](independent-plan-review-repeat.md) and its [check](independent-plan-review-repeat-check.md) (no blocker, 2 confirmed majors). The estimator of rev 4 is unchanged.
 Rev 4, 2026-12-30, after the [independent challenge](independent-plan-review.md) and its [check](independent-plan-review-check.md): 8 confirmed majors, no blocker. The declared form is now one correction term after the ordinary TMLE, in place of a second fluctuation. Code read at cleverly-tmle `3e2fe8ff7`. **S2**, statistical ([early challenge](../../guide/early-challenge.md)): it changes the estimate, standard error and interval of every guarded
 `DRTMLE(effect_modification=)` fit.
@@ -65,7 +67,13 @@ Notation: `φ` the basis, `s(a) = ±1`, `M = P_n φφᵀ`, `D*(Q̄, g)` the curv
 
 *Why it is valid.* `E[1{A = a} − g_0,a | W] = 0`, so `P_0 C = 0` for *every* function `Q_r` of `W`, right or wrong. The nearest training value is still a function of `W` and of the training rows. `P_0 D*(Q̄, g_0)` is zero at the true `β` for every `Q̄`. With (8) solved, plugging in gives exactly
 `M(β̂ − β_0) = (P_n − P_0)(D*(Q̄¹, g_0; β_0) − C)`.
-Suppose that `Q̄¹` and `Q_r` converge in `L_2` to some limits, right or wrong, so that the weighted scores, summed in clusters, converge too, and that they are cross-fitted or in a Donsker class. With folds, the one coefficient vector of (8) still reads every row, so a cross-fitted `Q_r` must also be stable: a vanishing change of that vector may move it only by a vanishing amount in `L_2`. Regressions that are linear in their targets are stable. For trees it is an assumption, which no split and no declared class shows. Then the estimate is asymptotically linear with the reported curve. The interval needs neither `Q̄` nor `Q_r` to be consistent.
+Suppose that `Q̄¹` and `Q_r` converge in `L_2` to some limits, right or wrong, so that the weighted scores, summed in clusters, converge too, and that they are cross-fitted or in a Donsker class.
+
+For each fold `k`, arm `a` and term, write `q_{−k,e}` for the cross-fitted `Q_r` at coefficients `e` of (8). With shared estimate `ê` and fixed limit `e_0`, require the following condition from `rows/X356/plan.md` rev 5, section 2. The shared estimate reads treatments and outcomes in the fold, so conditioning on covariates or assuming only convergence of the predictions in `L_2` does not suffice.
+
+`n^{-1/2} Σ_{i in k} w_i (1{A_i = a} − g_0,a(W_i))/g_0,a(W_i) · {q_{−k,ê}(W_i) − q_{−k,e_0}(W_i)} → 0` in probability.
+
+Then the estimate is asymptotically linear with the reported curve. The interval needs neither `Q̄` nor `Q_r` to be consistent.
 **Both parts of the condition matter in practice.** `P_0 C = 0` needs `Q_r` not to follow the row's own `A` and `Y`. An in-sample tree with 5 rows a leaf, or a function with 100 steps, does follow them, and its interval is too short (section 2a.3). A cross-fitted `Q_r` with no limit fails too. Every text that says that `Q_r` need not be consistent says beside it: converging to some limit, and cross-fitted or in a Donsker class such as a fixed low-degree polynomial.
 *Weights.* A declaration beside weights is the mechanism of the weighted law, and the `"sample"` reading refuses a guard, so the weighted mean of `C` has expectation zero too. Clusters sum `C` with the curve.
 
@@ -97,7 +105,19 @@ It fails where a declared probability is near 0 or 1: the tilted value reaches t
 `D_A` is reported with the same `ḡ` in its denominator, so the equation solved is the one the curve reads. Equations (8) and (10) are one concave fit on `p + Kp` columns for `K` arms, `p` for (8) and `p` for each arm for (10), as the code builds them today. The columns of an arm outside the pair are zero in the rows of the pair, and those of the pair are zero in its rows. So they solve the scores that the record and `correction_check` hold for that arm, and do not move the pair. The point solves (8) at `(Q̄*, g*)`, so it is consistent when either nuisance is, as before, provided that the reduced regressions, scaled as the solve scales them, do not follow the row's own `A` and `Y`. An in-sample tree can break the point too. (9) and (10) are solved with their columns held at the values of the one pass.
 E2 is not removed here: with an estimated mechanism no fit knows that `g_r2` is zero, and dropping (10) would drop the protection the guard names. Its effect on the point is small once nothing is refitted on it (section 2a). The interval stays withheld for the reason it is today.
 
-**The span of the columns.** Each solve takes the singular value decomposition of its columns at unit root mean square and keeps the directions above 1e-9 of the largest. For `m` columns a dropped direction leaves a score, in the scaled columns, of at most `1e-9 √m` times the root mean square of the residual (both weighted), which is all that the expansion reads. It can still separate fitted values; that is accepted, since a direction this thin is rounding noise. Zero columns drop out. With more than two arms each arm's tilt has its own map. The coefficients reported are those of least norm in the scaled columns.
+**Numerical zeros before scaling.** Write `R(x) = √(Σ w_i x_i² / Σ w_i)`. In the estimated form compare each observed column `h` with its size `S` before cancellation. Use the term as coded and evaluate the following expressions on the scoring rows. Each extra block orders columns first by term and then by arm.
+
+| Equation | Observed column | Natural size |
+| --- | --- | --- |
+| (8) in the joint solve | `φ_j s(A)/g*_A`, zero outside the pair | `R(h)`. No fitted residual enters. |
+| (9) | `±Q_r,j,a / ḡ_a` | `R(φ_j / ḡ_a)`. The target is `φ_j (Y_scaled − Q̄¹_a)` with unit residual scale. The binary lower arm has a minus sign and uses the complement of the bounded upper probability. Separate margins use positive signs. |
+| (10) | `1_a g_r2,j,a / b_a` | `R(1_a φ_j / (t_a b_a))`. The target is `φ_j (1_a − t_a)/t_a`. Replacing the treatment residual by unit scale leaves its divisor in place. The observed column adds the indicator and a second divisor. |
+
+Here `ḡ` uses the initial probabilities at the active bounds. In (10), `t` is the current probability after any tilt, bounded at the reduced fit's recorded `g_bounds`, and `b` is `g_r1` at the active targeting bounds. These bounds can differ on a truncation sweep. Counterfactual rows use the same coefficient map as observed rows.
+
+Drop `h` if `R(h) ≤ 1e-12 S`, assigning it coefficient zero. An empty tilt leaves the margin and its carried predictions unchanged with zero iterations. By weighted Cauchy–Schwarz the original score against residual `r` satisfies `|P_n hr| ≤ R(h) R(r) ≤ 1e-12 S R(r)`, about `1e-12 √n` standard errors on the natural score scale. The actual standard error can be smaller than this comparison scale. A fitted zero at 1e-16 to 1e-15 of its size would otherwise become a unit column. Multiplying a term and its regression by any nonzero constant scales both sides by its absolute value. Translation can mix terms. Check a signal proportional to the spread at both `0 ± 1` and `98.2 ± 0.9`, including changes of sign and units by factors of 1e-6 and 1e6.
+
+**The span of the columns.** Scale the remaining columns to unit weighted RMS and retain singular values above 1e-9 of the largest. For `m` columns a dropped direction leaves a score, in the scaled columns, of at most `1e-9 √m` times the root mean square of the residual (both weighted), which is all that the expansion reads. It can still separate fitted values; that is accepted, since a direction this thin is rounding noise. With more than two arms each arm's tilt has its own map. The coefficients reported are those of least norm in the scaled columns.
 
 **Estimand, identification.** Unchanged.
 
@@ -139,7 +159,8 @@ Laws (all with declared probabilities, in [measure.py](evidence/measure.py)): `t
    | weights, clusters, `repeats=` | covered; every mean above is weighted, and `C` is summed in clusters with the curve. Tests |
    | probabilities outside `g_bounds` | refused today, before any learner, also on a truncation curve; the declared form also asks in a direct `retarget` |
    | a pair of a multi-arm treatment | covered: `C` sums the two arms; the one-pass form tilts each arm alone, as today. Precision: section 2 |
-   | bootstrap, delete-one-cluster, replicate weights, truncation curves, simulated confounding, `retarget` | each refits or retargets through the same entry, tested one by one |
+   | bootstrap, replicate weights including JK1, truncation curves, `retarget` | each refits or retargets through the same entry, tested one by one |
+   | `simulated_confounding` for a projection coefficient and `cluster_variance="jackknife"` for this fit | both refusals on BASE stay |
    | `step_bound=`, `stopping=`, `iterate="best"` | declared: they set the ordinary solve of (8), as with `guard=()`, and nothing else is solved. Estimated: they set (8), and the joint solve runs to `RULE_TOL` with no step bound |
    | constant probabilities (`trial`), or few values (`strata`) | covered: one to three functions in the span; both in the runs |
    | strata, missing outcomes, log ratio, `one_step`, `evaluation=`, bivariate | refused today, unchanged |
@@ -191,7 +212,7 @@ Laws (all with declared probabilities, in [measure.py](evidence/measure.py)): `t
 2. **Nearest index.** `fit_reduced` reads a declared projection's `Q_r` at the nearest index among the positive-weight rows of arm `a` that trained the fit that predicts, which is the fold's own fit under `"pooled"` and `"foldwise"` alike, for the rows and for each slab. No other caller changes.
 3. **Point and curve.** `effect_modification_coefficients` (`influence.py:7253`), which already takes `corrections`, gains `corrects_point: bool`. It is true when the draw's record has a `point_correction`, and `TargetContext` carries it from `tmle.py:11781` to `targets/base.py:665`. When true, `beta` loses `M⁻¹ P_n w C` right after `model.project`, on the outcome's scale, and every later use of `beta` (the plug-in factor, the leverage pieces) reads the corrected one. This is the one place where a difference-scale projection makes its coefficients, so refits, retargets and cached curves follow. `C` stays a fixed term for the leverage.
 4. **Estimated form.** `solve_projection_once(...)` in `estimators/targeting.py`, called where `needs_reduction` holds: (8), `Q_r` trained and read at the raw `ĝ`, `solve_bounded_mechanism` once, started at the raw `ĝ`, on the reduced columns of `Q_r/ḡ`, where `ḡ` is the initial `ĝ` at its bounds and, with two arms, the lower arm is one minus the bounded upper arm, `g_r1` and `g_r2` once, one joint solve of (8) and (10). Its first solve takes `floor_source(...).at()` and its second `.continued()`. `solve_with_reduction` loses its projection branch, and `targeting.py:1975-1991` its override of `free_basis`.
-5. `fluctuation/_span.py`: `span_basis(columns, weights) -> (reduced columns, back-map)`, used by the tilt and the joint solve. Scores and thresholds of (9) and (10) are recomputed in the original `pK` columns after it, so no record holds a score of a reduced column. A guarded projection with `target_weights=True` and two terms is refused today and stays so.
+5. `fluctuation/_span.py`: `span_basis(columns, weights, sizes) -> (reduced columns, back-map)`, used by the tilt and the joint solve. Scores and thresholds of (9) and (10) are recomputed in the original `pK` columns after it, so no record holds a score of a reduced column. A guarded projection with `target_weights=True` and two terms is refused today and stays so.
 6. **Records.**
 
    | field | declared | estimated |
@@ -305,7 +326,7 @@ No estimand, family or engine is added. The key of a declared fit holds the guar
 | `curve.plot()`, coefficient and forest plots | unchanged, they read estimates |
 | `score_check`, `correction_check`, `validate()`, `summary()` | the rows of section 3.9; a test renders each for both forms |
 | the learner assessment of reduced regressions | the declared form has no `g_r` slot, and its page says so |
-| truncation curves, simulated confounding, refutations, bootstrap | run through the refit entry; a test each |
+| truncation curves, refutations, bootstrap | run through the refit entry. Simulated confounding stays refused for a projection coefficient |
 | omitted-variable bound | reads the returned submodel's columns, which stay the projection's own `p`; tested |
 
 ## 7. Docs
