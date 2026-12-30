@@ -1,11 +1,11 @@
 # X382 — Read a node on positive-weight fitted rows
-Rev 1, 2026-12-30
+Rev 2, 2026-12-30
 
 ## 0. Sources read
 
-Library base fcae02df915bfdb07c1e94d8c87d6d709453331f (main including X345). Code paths below
-start at src/cleverly/longitudinal unless qualified. The [call audit](routes.md) gives all
-sites at this base.
+Build base efd57bf035812820707bffbd26d167c199f5ce4f. Paths start at
+src/cleverly/longitudinal unless qualified. Use routes.md for locations only.
+This revision incorporates both majors and all four minors of independent-plan-review.md.
 
 - docs/technical-reference/longitudinal-tmle.md:52–84, 1585–1617, 3898–3906 give the
   recursion, endpoint policy and SDR transform. estimator.py:9059–9069 gives the tilted law.
@@ -30,7 +30,8 @@ sites at this base.
 Keep every point. In per-regimen iterated-mean LTMLE and SDR, a zero-weight exception can
 currently hide a constant regression. On the ordinary exposed draws LTMLE should regain risk
 and difference intervals with the existing supplement. SDR should withhold both as on
-deletion. Keep the reference, current labels, precedence, warnings, bounds and variance
+deletion. SequentialIPW (both normalizations), SequentialGComputation and IPSI also
+withhold affected intervals, exactly those withheld on deletion. Keep the reference, current labels, precedence, warnings, bounds and variance
 eligibility. A different point in the last digits is possible when a needless solve goes
 away.
 
@@ -49,28 +50,23 @@ intervals. At seed 7 the intercept .340456 (SE .030445) reads only varying b. Th
 is −.137622 (separated_score_plugin). SDR shows 10 of 14 difference intervals. Four keep
 sparse_arm_plugin. At seed 7 it shows an interval
 for the difference −.137621 (SE .040605) whose curve lacks the variance of a at visit
-two. Leave both projections untouched. Leave a follow-up decision to the owner.
+two. Deletion gives the same SDR decisions on all 14 samples. project_sdr_cells
+never reads constant-node status. X401 addresses this separate limitation. Preserve
+both projections, including the pooled LTMLE refusal on all fitted rows.
 
-No change to hazard recursion, IPSI, baselines, Riesz, point estimators, joint training loss,
-propensity fitting, splitting, variance formulas, data validation, public options or
-eligibility. No promise of exact numeric deletion equivalence, new calibration or a
+No change to hazard recursion, point estimators, joint training loss, propensity fitting,
+splitting, variance formulas, data validation, public options or eligibility. No promise of exact numeric deletion equivalence, new calibration or a
 rare-event limit.
 
 ## 2. The rule and its basis
 
-1. Add a private required keyword `positive_nodes: bool` to the shared internal paths in §3.
-   Resolve once per draw before any shared work. True exactly for concrete LTMLE or SDR,
-   iterated_mean, no declared msm and no resolved MSM. Use exact class identity at entry,
-   also in planning. Require a false value in the MSM branch before any cell is prepared,
-   including SDR before projection. Exclude subclasses with their own recursions. In replay
-   use the saved value with the same MSM veto. No inference from support keys, weights being
-   supplied, cell labels or absence of a projection *so far*.
-2. Keep constant_target(target, fitted_on) unchanged. Add a private rows function taking the
-   existing Boolean mask F, observation vector w and explicit scope. Return F unchanged for
-   false or all positive. Otherwise return a fresh F & (w > 0). No mutation, tolerance,
-   rounding, reordering, slicing the panel, or change to prediction or learner rows. Use this
-   mask M only at the opted-in tests in §3. Empty M never qualifies. Run all existing support
-   checks first, even for one class.
+1. Leave constant_target(target, fitted_on) unchanged. Every caller uses the fitted rows
+   with strictly positive observation weight for this fit, including shared regressions
+   and diagnostics. Only msm.py:718 keeps all fitted rows for the pooled refusal.
+   Frequency already selects present rows. No scope flag, stored field or compatibility
+   handling. Loaded steps use fit.obs_weights.
+2. Form M = F & (w > 0) at the decision. Never mutate F, reorder or subset the panel,
+   or change learner or prediction rows. Empty M never qualifies. Keep support checks first.
 3. Read the exact current target on M. Return c only if the nonempty unique set is {0.0} or
    {1.0}, else None. Retain each site's scale. Regression and planning use bound.scale where
    already applied. Ruled and ordinary shortcuts use their input scale, bounded solves the
@@ -94,7 +90,7 @@ rare-event limit.
 6. Take all downstream statuses through existing consumers. Preserve X345's independent
    final-outcome tolerance and nonzero-clever test (sequential.py:5261–5280), priority of
    earlier refusals and statuses, support classification and the separation check for other
-   nodes. No projection may inherit the new mask via a saved fit or diagnostic.
+   nodes. Keep the pooled refusal independent of saved flags.
 
 ### Statistical basis
 
@@ -139,7 +135,7 @@ average still needs each validation mass (estimator.py:9882,
 both reports used constant_node_plugin as on deletion. Repartitioning after deletion changes
 points. Two empty clusters left 175 followers in 57 contributing clusters of 60, bound
 .06266748, identical on deletion. Saved fits, units and contrasts are covered below.
-Unsupported combinations stay refused. Other estimators are untouched. Unconverged solves
+Unsupported combinations stay refused. The additional routes follow §3. Unconverged solves
 retain existing handling unless the zero score is exact.
 
 X366 is compatible. Its point jackknife freezes assignments on deletion. Longitudinal
@@ -170,40 +166,21 @@ introduced losses. Report the input and counts before proceeding.
 
 ## 3. Code
 
-The [18-site ledger](routes.md) is part of this specification. Paths below give the same
-split for implementation.
+Use the locations in routes.md with these decisions overriding its scope.
 
-- At estimator.py:11099,11257,11358 resolve §2 from self and the draw. Pass through
-  _recursion, _run_recursion (:4494), _run_sdr (:5254) and the joint block. Carry it in fold
-  jobs, not global state or a captured full-sample weight vector. Use a separate private
-  mandatory scope argument in shared helpers. Explicitly pass false from every excluded
-  caller. Reject an internal true plus MSM combination as a programming error, never a new
-  public refusal. Do not modify the two-argument endpoint primitive or give it an implicit
-  weighted mode.
-- In sequential.py opt in :4260 (fit), :4904,5002,5148 (three shortcuts including paired
-  equality), :5310,5347 (whole flags and cells), :6288 (horizon planning), :6357 (local
-  training flag). Thread through prepare_node, _single_arm_predictions, untargeted_recursion,
-  untargeted_fold_recursions, fit_regimen and pooled/fold targeting. Use the same scope in
-  estimator.py:10717. Nominal survey planning (:10432–10458) stays an upper bound using the
-  parent, since deleting rows cannot add variation to a constant horizon. Keep bootstrap
-  frequency planning :10831 unchanged.
-- In joint.py:636 and the recursive candidate :558, pass the same scope for training
-  overrides. In sdr.py:324,397 propagate before slicing, including when false on projected
-  fits. In ../validation/longitudinal.py:1835 change only the constant test, preserving masks
-  of ordinary diagnostic reports.
-- File the decision scope with each RegimenFit (sequential.py:1238) and replay recipe
-  (estimator.py:1907,2026). Use a private trailing Boolean field default false for prior
-  records. Set true only for opted-in fits with actual zero weights. Do not add an array.
-  Keep excluded and positive-only records at default and omit a false field from persisted
-  state to preserve old bytes. Read absent as false. Preserve it through replace, copies,
-  pickling, per-draw results, medians and _refit_bound (:15776). A fresh fit, including a
-  fresh replicate, always resolves anew. Retain the original flags on old results. Refit to
-  apply the repair. Verify replay at fitted bounds.
-- Keep msm.py:718 (pooled refusal), ipsi.py:442 (incremental transform),
-  baselines.py:666,667,672 (IPW terms), frequency.py:545 (presence already tested),
-  ../riesz/longitudinal.py:502 (separate targeting) unchanged. Guard their shared upstream
-  regressions and downstream readers too. No changes to status tables, variance or unit
-  grouping.
+- sequential.py:4260,6288,6357 use positive training followers for regression, horizon
+  planning and flags before slicing. Preserve nominal survey planning and the classifier
+  test. At :4904,5002,5148 pass the observation vector separately, including bounded
+  delegation, in-sample, pooled and fold calls. Use M for both sides of the shortcut.
+- At :5310,5347 and ../validation/longitudinal.py:1835 use saved observation weights
+  for the endpoint and boundary rows. Keep diagnostic report masks.
+- joint.py:636, sdr.py:397 and ipsi.py:442 use positive training followers.
+  baselines.py:666,667,672 use positive followers for both event terms and the final
+  term. SequentialGComputation shares the regression and stored tests.
+  ../riesz/longitudinal.py:502 uses positive fitted rows for the endpoint and equality.
+- Comment at msm.py:718 why the refusal retains all fitted rows. Changing it loses
+  estimable coefficients. Leave frequency.py:545 on present rows. No changes to records,
+  recipes, support keys, variance or grouping.
 
 ## 4. Tests
 
@@ -229,16 +206,18 @@ with implementation, without the prototype installed.
   support, node records, counts, constant learners, preflight and planning. Check clinical
   risk, saved components and derived differences in both directions, covariance and band
   membership. Keep the original support error for a missing policy arm with other followers
-  present. Exercise cause-specific, repeated-outcome and per-arm masks. Keep every hazard and
-  excluded-engine output fixed.
+  present. Exercise cause-specific, repeated-outcome and per-arm masks. Keep hazard outputs fixed. Cover both IPW normalizations,
+  g-computation, IPSI and cross-fitted Riesz. Include both regimens affected, competing
+  cause, both horizons, a weightless cluster and a follower of weight 1e-12.
 - Test fold flags before slicing, stitched target differing from pooled pseudo_outcome, joint
   overrides and both stack candidates, repeats with just one affected draw and one zero
   validation fold. Compare deletion on the same split where possible. Verify retained split
   and refit failures, including a replicate with no positive follower. Compare linearized and
   refit diagnostics with w and 1000w.
-- Pin masked MSM samples, cross-fitted and refitted cells, actual all-row MSM refusal text,
-  positive-only controls, unweighted fits and positive replicate columns byte for byte with
-  time fixed. Compare statuses of old saved objects before and after reading. Test new
+- Require equal statuses and coefficients within 1e-12 for masked working models,
+  including cross-fitted and refitted cells. Pin actual all-row MSM refusal text.
+  Compare positive controls including working models, unweighted fits and positive
+  replicate columns bit for bit with time fixed. Test new
   round-trips, validation omissions, summaries and truncation replay. Restoring the old
   global mask must fail the endpoint cases. Forcing the new rule through the MSM path must
   fail its preservation tests. For numerical oracle checks use absolute floor 1e−10 on exact
@@ -260,7 +239,7 @@ draws.
   is L31 below.
 - Unaffected by construction where inputs are unweighted or strictly positive, including
   ordinary boundary_node_ltmle, physically subset jackknives such as few_cluster_floor_ltmle
-  and count bootstrap on present rows. Excluded engines and projections are unaffected.
+  and count bootstrap on present rows. The added routes have no registered replicate refits.
   weighted_ltmle, weighted_lmtp_ltmle and longitudinal_sdr use positive inverse selection
   where weighted (weighted_longitudinal_common.py:80,128,
   weighted_longitudinal_properties_common.py:173,255,
@@ -332,7 +311,7 @@ No new class, method, engine, target family, estimand, support key, option, KIND
 plot matrix row. Existing consumers receive the corrected estimates. Test the current curve
 plot with an omitted SDR interval and restored LTMLE limits, and existing band exclusions.
 Run validate(), nuisance diagnostics, summary and saved replay. No new refutation,
-sensitivity or validation operation. Existing refits inherit the scoped rule. Keep all
+sensitivity or validation operation. Existing refits inherit the same rule. Keep all
 capability refusals.
 
 ## 7. Documentation
@@ -341,21 +320,19 @@ Edit docs/technical-reference/longitudinal-tmle.md at “A node with no event”
 sequentially doubly robust estimator” with the weighted example, MSM limitation and fold
 distinction. Align the status table in docs/technical-reference/inference.md:1813 and the
 boundary invariant in docs/architecture-invariants.md:325–332. Update affected docstrings
-including sequential.py:5283,5445. No X382 entry found in docs/roadmap.md. Remove one on
+including sequential.py:5283,5445. Cover sequential baselines and IPSI on their pages. No X382 entry found in docs/roadmap.md. Remove one on
 delivery if added meanwhile. No validation-grid promotion.
 
 ## 8. Order and dependencies
 
-Independent plan challenge first. Repeat if its fix changes the rule. X345 is merged. No
-dependency on merging X366. Pin preservation fixtures, wire explicit scopes including saved
-consumers, implement positive masks, then run focused tests, study checks, docs and normal
-handoff gates. Independent finished-change review before any launch. No library change in
-this planning step.
+Build on BASE. Merge X353 first and reapply the boundary row change to its rewritten
+boundary_cells, then repeat deletion comparisons before X385. Pin controls, implement
+the masks, test, document and run the checks. No study rerun.
 
 ## 9. Open questions
 
 - Apply the rule to projections now? No. Preserve every coefficient and interval and
-  commission the separate projection analysis.
+  track the separate projection analysis in X401.
 - Physically delete rows or change df? No. That changes folds and finite-sample scaling
   outside this decision.
 - Recalibrate SDR or extend the supplement? No. Require separate theory and evidence for
