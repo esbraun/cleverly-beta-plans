@@ -30,6 +30,7 @@ Today's interval cannot simply come back because of the last line.
 
 **To settle**
 
+0. The shipped supplement for a whole node uses $\hat h_U(1-\hat h_U)$ also with fewer than six units, where $\hat h_U>.5$ and the largest variance is 1/4. With one unit it uses .024. Cap it, or withhold there. Found by the second challenge of X385.
 1. The last law still fails. Such a level appears there in .016 of draws. Decide whether such levels stay withheld, and by what rule.
 2. A contrast needs the bound at its own coefficients. Adding the bounds of its two means is not shown to be enough.
 3. Clusters, and which fits: only those with one residual times one known coefficient at the visit.

@@ -247,3 +247,36 @@ The reach is 1.15 times as long in the median and 4.47 at the 95% point.
 At horizon 2: 252 of the flagged estimates read `experimental` and 42 `supported` (today .290 and .048). Bias -.24 SD. SE over SD .62 today and 1.32 with the rule. Median ratio of the standard errors 4.7. The 300 fits of the check (seed 73) have 74 flagged samples, .257 and .973, 62 of them `experimental`.
 
 **The other eight pilots** were run again with `proto6.py` and give the numbers of section 7 at the gated horizon. [joint6.py](joint6.py): the whole study passes with probability .94 (primary .946, `rare_mid` .990, the others 1.000).
+
+## 11. After the second round of the challenge (plan rev 7), on cleverly-tmle `3447345d`
+
+[proto7.py](proto7.py) adds no cell without a follower, keeps the shipped loading for the cells of X347 and for cells without a follower, and gives the rule for unseen histories (X355) today's variance. `laws7.py` is `evidence-review/laws5.py` with the statuses.
+
+**Statuses.** [cmp.py](cmp.py) `40`: 40 fits of each of five laws, 1,800 estimates, today's form against the rule on the same draw. No status, label or estimate differs, no standard error is smaller, and 512 are larger. These are estimates of the fit. For contrasts built later (`_analytic_variance`) a fresh check forced the cut-off between the two standard errors: with today's variance in both places no status moved, plain, with `id=`, the jackknife, and linearized and refitted replicate weights. With `DECIDE=new`, where X355 reads the new standard error, one estimate changes from `unseen_history_plugin` to `supported` ([flip.py](flip.py)).
+
+**The scripts of the second round** with this prototype: in `threshold.py` every status and number is today's at all eight shares, 0.011 to 0.018. In `limits.py` the fixture gives risk 0, `out_of_range_plugin` and .0094714, as today. In `readers.py` the band and the matrix are as today.
+
+**Clusters.** [cluster_laws.py](cluster_laws.py) `60000 1`, groups of 1 to 500 clusters, 28,792 laws: cuts by row alone miss over .03 in 1,023 laws and at worst .861. With cluster totals 0 laws and at worst .027. The reach is 1.08 times as long in the median and 4.11 at the 95% point. `60000 3`, as in section 10: 24,198 laws, 982 and 0, worst .811 and .025.
+
+**Pilots**, 1,000 fits a cell, the seeds of section 7, 81 for `static_late` and 39 for the new `primary` ([joint7.py](joint7.py)). `light` is the primary of rev 6. "Withheld" is a share of the fits; the other columns hold shown estimates.
+
+| cell | horizon | withheld | flagged | flagged: today | rule | not flagged | all: today | rule | SE over SD today | rule |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `primary` | 3 | 0 | 161 | .950 | .950 | .945 | .946 | .946 | 1.00 | 1.00 |
+| `light` | 3 | .038 | 634 | .926 | .972 | .972 | .942 | .972 | .98 | 1.09 |
+| `rare` | 3 | .084 | 734 | .734 | .963 | .972 | .781 | .965 | .82 | 1.20 |
+| `rare_mid` | 3 | .064 | 755 | .848 | .943 | .867 | .851 | .928 | .91 | 1.22 |
+| `rare_high` | 3 | .078 | 779 | .851 | .982 | .985 | .871 | .983 | .87 | 1.32 |
+| `rare_low` | 3 | .041 | 952 | .974 | .991 | .600 | .972 | .989 | 1.97 | 2.63 |
+| `rare_zero` | 3 | .013 | 986 | 1.000 | 1.000 | | 1.000 | 1.000 | 8.93 | 11.80 |
+| `unequal` | 1 | 0 | 291 | .663 | 1.000 | .873 | .812 | .910 | .79 | 1.18 |
+| `swapped` | 1 | 0 | 202 | .005 | 1.000 | .856 | .684 | .885 | .66 | .96 |
+| `static_late` | 2 | .021 | 294 | .255 | 1.000 | .883 | .695 | .918 | .64 | 1.38 |
+
+- The withheld estimates by reason: `static_late` 21 of 21 for truncated weights (estimates .56 to .61, truth .28). Truncation takes 13 of 38 in `light`, 30 of 84 in `rare`, 34 of 64 in `rare_mid`, 8 of 78 in `rare_high` and 24 of 41 in `rare_low`, and X355 the rest.
+- X355 withholds most samples with an empty path. In 27 samples it shows an estimate with a positive unseen share, and all 27 cover today. On three harder laws, 110 fits each, a fresh check saw 27 more, with coverage of .95 to 1.00. So the cell without a follower of rev 2 to 6 has nothing left to repair.
+- `swapped` covers 24 samples fewer than in section 7, today and with the rule, all without a flagged cell. The library changed between the two runs; the cause was not looked for.
+- Whole study .98. An added standard error ten times as large passes the ceiling of 2 in no resample.
+- Another primary, .01, .1, .2, covers .929 and passes its floor with .91 only. It was dropped for that reason.
+
+**A rule that does not draw** ([rulegap.py](rulegap.py), 300 fits): treat when V is 1, 4% of these are treated, 10% dropout a visit. Every estimate reads `experimental`. By followers left with V = 1 (0, 1, 2, 3 or more) the coverage is .40, .07, .56, .77 at horizon 1, .47, .70, .82, .84 at 2 and .72, .82, .96, .91 at 3. No cell is event-free, because others with the same treatment have events. This is X357's subject.

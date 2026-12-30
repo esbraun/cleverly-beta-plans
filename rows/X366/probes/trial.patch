@@ -1,0 +1,151 @@
+diff --git a/src/cleverly/estimators/ctmle.py b/src/cleverly/estimators/ctmle.py
+index adf31b92..12157d06 100644
+--- a/src/cleverly/estimators/ctmle.py
++++ b/src/cleverly/estimators/ctmle.py
+@@ -412,6 +412,7 @@ from ._oat_stack import (
+ from ._outcome_floor import floor_source
+ from .base import MEAN_GROUP_ESTIMANDS, TMLEConfig, resolve_estimands
+ from .targeting import build_submodel, solve_submodel
++from .tmle import weightless_folds
+ from .tmle import TMLE
+ 
+ if TYPE_CHECKING:
+@@ -3461,6 +3462,9 @@ default="greedy"
+             where="selection fold {fold}",
+             remedy=_SELECTION_SPLIT_REMEDY,
+         )
++        empty = weightless_folds(np.asarray(data.weights), [test for _, test in selection])
++        if empty:
++            raise DataError("C-TMLE scores its candidates in every selection fold: " + "; ".join(empty.values()))
+         for fold, (train, _) in enumerate(selection):
+             train_data = data.subset(train)
+             nested = self._nested_partition(train_data, seed)
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index b2ab6bca..72c639ce 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -8720,6 +8720,7 @@ class TMLE:
+             # The fold-evaluated stratum estimate needs every stratum, and every arm inside
+             # it, in every validation fold of every draw (X28).
+             refuse_empty_stratum_folds(data, folds)
++        self._refuse_folds_without_a_value(data, estimands, folds)
+         # The identification refusal comes before the fold preflights, whose shortfall
+         # messages name the in-sample fit as a remedy that this case does not have.
+         self._refuse_arm_without_respondent(data, estimands)
+@@ -8729,6 +8730,52 @@ class TMLE:
+         self._preflight_projection_rank(data, folds, levels)
+         return tuple(zip(folds, seeds, strict=True))
+ 
++    def _refuse_folds_without_a_value(
++        self, data: CausalData, estimands: Sequence[str], folds: Sequence[Folds]
++    ) -> None:
++        """Refuse a fold average, or a fold's ATT or ATC, that some validation fold cannot supply."""
++        learned = self.learned_rule is not None
++        by_fold = self.cv_evaluation or self.targeting_scheme == "fold"
++        if not self.cross_fit or not (by_fold or learned):
++            return
++        weights = np.asarray(data.weights, dtype=float)
++        stems = [s for s in ("att", "atc") if s in {parameter_stem(e) for e in estimands}]
++        setting = "cv_evaluation=True" if self.cv_evaluation else 'targeting_scheme="fold"'
++        for repeat, draw in enumerate(folds):
++            if draw.is_single:
++                continue
++            tests = [test for _, test in draw]
++            empty = weightless_folds(weights, tests, repeat if len(folds) > 1 else None)
++            if empty and (self.cv_evaluation or learned):
++                needs = (
++                    "a cross-fitted learned rule reports the value of the rule of every fold"
++                    if learned
++                    else "cv_evaluation=True averages one estimate from every validation fold"
++                )
++                raise DataError(
++                    f"{needs}, and "
++                    f"{'; '.join(empty.values())}. Drop the rows of weight 0 before the fit, or "
++                    "use fewer folds (n_folds=)."
++                )
++            if not stems or not by_fold:
++                continue
++            for fold, test in enumerate(tests):
++                if fold in empty:
++                    continue
++                absent = [
++                    data.arm_label(arm)
++                    for arm in data.arm_codes
++                    if arm_share(data.treatment, weights, arm, mask=test) <= 0.0
++                ]
++                if absent:
++                    raise DataError(
++                        f"{setting} reads the arm shares of every validation fold for "
++                        f"{' and '.join(stems)}, and validation fold {fold} holds no row of "
++                        f"positive weight in arm(s) {absent}. Use fewer folds (n_folds=), leave "
++                        f"out {' and '.join(stems)}, or use the pooled update and the stacked "
++                        "report (targeting_scheme=\"pooled\", cv_evaluation=False)."
++                    )
++
+     def _preflight_projection_rank(
+         self, data: CausalData, folds: Sequence[Folds], levels: Sequence[float]
+     ) -> None:
+@@ -9936,6 +9983,7 @@ class TMLE:
+             refusal = fold_evaluated_cluster_refusal(data, self, requested, reference)
+             if refusal is not None:
+                 raise refusal
++        self._refuse_folds_without_a_value(data, requested, (nuisance.folds,))
+         mean_bounds = g_bounds or resolve_g_bounds(
+             self.g_bounds, self._bounds_n(data), for_att=False
+         )
+@@ -10325,9 +10373,11 @@ class TMLE:
+                 estimates.update(fold_evaluated)
+                 continue
+             model = targeted.effect_modification or targeted.msm
+-            left_out: dict[int, str] = {}
+-            if model is not None:
+-                left_out = folds_without_projection(model, data.weights, indices, repeat)
++            left_out = (
++                weightless_folds(data.weights, indices, repeat)
++                if model is None
++                else folds_without_projection(model, data.weights, indices, repeat)
++            )
+             per_fold = [
+                 {}
+                 if fold in left_out
+@@ -10934,6 +10984,10 @@ class TMLE:
+         # therefore correctly keeps the full-sample share above.
+         pieces = []
+         for _, test in nuisance.folds:
++            if not np.any(data.weights[test] > 0.0):
++                # No arm share exists here and no weighted mean reads these rows.
++                pieces.append((test, restrict(submodel, test)))
++                continue
+             fractions = np.array(
+                 [arm_share(data.treatment, data.weights, arm, mask=test) for arm in nuisance.arms],
+                 dtype=float,
+@@ -13051,6 +13105,18 @@ def _carry_cell_status(
+     return out
+ 
+ 
++def weightless_folds(
++    weights: FloatArray, folds: Sequence[IntArray], repeat: int | None = None
++) -> dict[int, str]:
++    """The validation folds that hold no row of positive weight, and a clause that says so."""
++    of = "" if repeat is None else f" of repeat {repeat}"
++    return {
++        fold: f"validation fold {fold}{of} holds no row of positive weight"
++        for fold, test in enumerate(folds)
++        if not np.any(weights[test] > 0.0)
++    }
++
++
+ def _fold_centring(
+     estimator: Any, data: CausalData, names: Iterable[str], reference: float
+ ) -> dict[str, FloatArray]:
+@@ -13212,8 +13278,8 @@ def _average_over_folds(
+         where = "that fold gives" if len(left_out) == 1 else "those folds give"
+         _warn(
+             f"{stems} is omitted from the fold-evaluated report: {'; '.join(left_out)}, so "
+-            f"{where} no reliable coefficients. The reported estimate reads every row "
+-            "and does not use the coefficients of a single fold.",
++            f"{where} no usable estimate. The reported estimate reads every row "
++            "and does not use the estimate of a single fold.",
+             UserWarning,
+             stacklevel=3,
+         )

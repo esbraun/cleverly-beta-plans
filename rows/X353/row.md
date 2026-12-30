@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Bound the error that a node with few followers and no event can hide](scope.md)
-status: waiting for independent review of plan rev 6, commit `78f36550` (short repeat: B1, B3, M1, E1 only)
-owner: thread "Plan fix for event-free thin nodes [X353]"
-next: the short repeat of the challenge, then the implementation (after X337)
+status: building from plan rev 7 (`5d2f32c7`) on cleverly-tmle branch `claude/project-thread-qe7h19`
+owner: build thread (claude/project-thread-qe7h19)
+next: count the flagged fits of the studies not yet replayed ([plan](plan.md), section 8), then the code of section 3
 ---
 
 ## Log
@@ -21,3 +21,6 @@ next: the short repeat of the challenge, then the implementation (after X337)
 - 2026-12-28: [Independent challenge](independent-plan-review.md) of rev 5 and its [check](independent-plan-review-check.md): 0 blockers, 5 majors, 4 minors. The challenge of the plan found four of the majors: the cuts count rows where clusters count (B1), empty paths newly refuse the covariance matrix and leave the band (B3), no gated cell shows what static plans gain (M1), and a wrong order of the cuts passes every check (M2). The check found the fifth: a valid fit with weight-0 rows crashes (E1). No hold. A short repeat is due.
 - 2026-12-28: Plan rev 6 (`78f36550`) answers the challenge: cuts by cluster total, the covariance and band refusal stated and tested, a gated static cell `static_late` with its pilot, a test against the order by inverse chance, and shipped cells kept where only weight-0 rows take a level. Waits for the short repeat.
 - 2026-12-29: X347 landed first (`354385f6`), not after this row as section 8 of the plan assumes. This row's build therefore sets the new `mass` field on the cells that `_limit_cells` in `longitudinal/hazard.py` makes.
+- 2026-12-30: [Second round](independent-plan-review-repeat.md) of the challenge on rev 6 and its [check](independent-plan-review-repeat-check.md): 1 blocker, 3 majors, 2 minors, all confirmed, found by the challenge of the plan. The blocker: the wider standard error lifted a withheld status of the unseen-history rule. The majors: the cells of X347 lack the new fields, the argument for clusters claimed too much, and no gate saw an interval that is far too wide.
+- 2026-12-30: Plan rev 7 (`5d2f32c7`), final. The unseen-history rule keeps today's variance, the cell without a follower is gone because X355 covers it, and the study has a ceiling on width. A fresh check that wrote neither side finds the blocker and the majors closed; its 9 minors are in the text. This replaces the entry of 2026-12-29: `_limit_cells` does not change.
+- 2026-12-30: claimed for the build.
