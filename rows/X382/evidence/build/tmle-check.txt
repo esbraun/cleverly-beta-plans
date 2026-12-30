@@ -1,0 +1,17 @@
+LTMLE [('risk_regimen[a @ t=2]', 'influence_curve', True, 'experimental'), ('risk_regimen[b @ t=2]', 'influence_curve', False, 'experimental'), ('ate_regimen[a vs b @ t=2]', 'influence_curve', True, 'experimental')] [('risk_regimen[a @ t=2]', 'influence_curve', True, 'experimental'), ('risk_regimen[b @ t=2]', 'influence_curve', False, 'experimental'), ('ate_regimen[a vs b @ t=2]', 'influence_curve', True, 'experimental')]
+SDR [('risk_regimen[a @ t=2]', 'constant_node_plugin', False, 'experimental'), ('risk_regimen[b @ t=2]', 'influence_curve', False, 'experimental'), ('ate_regimen[a vs b @ t=2]', 'constant_node_plugin', False, 'experimental')] [('risk_regimen[a @ t=2]', 'constant_node_plugin', False, 'experimental'), ('risk_regimen[b @ t=2]', 'influence_curve', False, 'experimental'), ('ate_regimen[a vs b @ t=2]', 'constant_node_plugin', False, 'experimental')]
+7 2.6758113513825066e-07 2.109375
+11 2.6758113513825066e-07 2.9375
+18 9.908849532003217e-07 3.75
+26 1.0207565978581634e-06 4.5625
+47 1.0207565978581634e-06 5.453125
+67 1.0207565978581634e-06 6.296875
+73 1.2121567037337577e-06 7.15625
+80 1.2121567037337577e-06 8.015625
+95 3.928916058160148e-06 8.859375
+102 3.928916058160148e-06 9.609375
+115 3.928916058160148e-06 10.5
+138 3.928916058160148e-06 11.328125
+144 3.928916058160148e-06 12.1875
+188 3.928916058160148e-06 13.015625
+Counter({('LTMLE', ('influence_curve', 'separated_score_plugin')): 14, ('SDR', ('influence_curve', 'influence_curve')): 10, ('SDR', ('influence_curve', 'sparse_arm_plugin')): 4})

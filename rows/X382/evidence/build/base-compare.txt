@@ -1,0 +1,7 @@
+LTMLE 65
+SDR 130
+IPW Hajek 195
+IPW HT 260
+G-comp 325
+IPSI 347
+native records 558

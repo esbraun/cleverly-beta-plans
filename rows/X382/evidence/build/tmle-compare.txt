@@ -1,0 +1,22 @@
+LTMLE 65
+SDR 130
+IPW Hajek 195
+IPW HT 260
+G-comp 325
+IPSI 347
+native records 558
+control 15 bit-identical 15 max point change 0.0
+cost 80 bit-identical 80 max point change 0.0
+deleted 112 bit-identical 112 max point change 0.0
+masked 112 bit-identical 0 max point change 3.228528555609955e-13
+positive 153 bit-identical 153 max point change 0.0
+projection 56 bit-identical 56 max point change 0.0
+refusal 21 bit-identical 21 max point change 0.0
+unweighted 9 bit-identical 9 max point change 0.0
+LTMLE 21 matched deletion, max point change 3.228528555609955e-13
+SDR 21 matched deletion, max point change 0.0
+IPW Hajek 21 matched deletion, max point change 0.0
+IPW HT 21 matched deletion, max point change 0.0
+G-comp 21 matched deletion, max point change 0.0
+IPSI 7 matched deletion, max point change 0.0
+max difference after deletion 3.928916058160148e-06
