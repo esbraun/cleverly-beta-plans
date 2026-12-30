@@ -31,6 +31,147 @@ SETS = {
     "categorical-crossfit": ("stochastic-categorical-ltmle", "crossfit_overfitting/cross_fitted_policy_ltmle"),
     "mtp-crossfit": ("longitudinal-mtp", "crossfit_overfitting/cross_fitted_mtp_ltmle"),
     "mtp-n8000": ("longitudinal-mtp", "root_n_and_efficiency/up__n_8000"),
+    # The sets of open-2.md.
+    "cat-k3": (
+        "long-horizon-categorical-ltmle",
+        "categorical_k3/ate_regimen[mix vs low]",
+    ),
+    "cat-k4": (
+        "long-horizon-categorical-ltmle",
+        "categorical_k4/ate_regimen[mix vs low]",
+    ),
+    "cat-k5": (
+        "long-horizon-categorical-ltmle",
+        "categorical_k5/ate_regimen[mix vs low]",
+    ),
+    "cat-k5-mix": (
+        "long-horizon-categorical-ltmle",
+        "categorical_k5_mix/ate_regimen[mix vs low]",
+    ),
+    "cat-k5-crossfit": (
+        "long-horizon-categorical-ltmle",
+        "categorical_k5_crossfit/ate_regimen[mix vs low]",
+    ),
+    "bin-k3": (
+        "long-horizon-ltmle",
+        "binary_k3/ate_regimen[respond vs never]",
+    ),
+    "bin-k4": (
+        "long-horizon-ltmle",
+        "binary_k4/ate_regimen[respond vs never]",
+    ),
+    "bin-k5": (
+        "long-horizon-ltmle",
+        "binary_k5/ate_regimen[coin vs coinlast]",
+    ),
+    "sdr-binary-k4": (
+        "long-horizon-sdr",
+        "sdr_binary_k4/ate_regimen[coin vs never]",
+    ),
+    "sdr-binary-k5": (
+        "long-horizon-sdr",
+        "sdr_binary_k5/ate_regimen[coin vs never]",
+    ),
+    "sdr-categorical-k5": (
+        "long-horizon-sdr",
+        "sdr_categorical_k5/ate_regimen[mix vs low]",
+    ),
+    "sdr-categorical-k5-crossfit": (
+        "long-horizon-sdr",
+        "sdr_categorical_k5_crossfit/ate_regimen[mix vs low]",
+    ),
+    "sdr-categorical-k5-mix": (
+        "long-horizon-sdr",
+        "sdr_categorical_k5_mix/ate_regimen[mix vs low]",
+    ),
+    "sdr-policy-k5": (
+        "long-horizon-sdr",
+        "sdr_policy_k5/ate_regimen[mix vs low]",
+    ),
+    "sdr-policy-k5-mix": (
+        "long-horizon-sdr",
+        "sdr_policy_k5_mix/ate_regimen[mix vs low]",
+    ),
+    "dropout-folds1": (
+        "longitudinal-incremental-dropout",
+        "survival_folds_1/ate_regimen[odds x0.5 vs natural course @ t=2]",
+    ),
+    "dropout-folds5": (
+        "longitudinal-incremental-dropout",
+        "survival_folds_5/ate_regimen[odds x0.5 vs natural course @ t=2]",
+    ),
+    "dropout-competing": (
+        "longitudinal-incremental-dropout",
+        "interval_calibration/competing_contrast_x2_h3__correctly_specified",
+    ),
+    "dropout-survival": (
+        "longitudinal-incremental-dropout",
+        "interval_calibration/survival_contrast_x2_h3__correctly_specified",
+    ),
+    "bounds-boundaries-ltmle": (
+        "mtp-boundaries",
+        "boundaries_ltmle/ate_regimen[p1 vs natural]",
+    ),
+    "bounds-boundaries-sdr": (
+        "mtp-boundaries",
+        "boundaries_sdr/ate_regimen[p1 vs natural]",
+    ),
+    "bounds-atom-ltmle": (
+        "mtp-boundaries",
+        "atom_ltmle/ate_regimen[p5 vs natural]",
+    ),
+    "bounds-atom-sdr": (
+        "mtp-boundaries",
+        "atom_sdr/ate_regimen[p5 vs natural]",
+    ),
+    "bounds-p1-calibration": (
+        "mtp-boundaries",
+        "interval_calibration/p1__correctly_specified",
+    ),
+    "bounds-p2-calibration": (
+        "mtp-boundaries",
+        "interval_calibration/p2__correctly_specified",
+    ),
+    "bounds-p3-calibration": (
+        "mtp-boundaries",
+        "interval_calibration/p3__correctly_specified",
+    ),
+    "bounds-p4-calibration": (
+        "mtp-boundaries",
+        "interval_calibration/p4__correctly_specified",
+    ),
+    "bounds-p5-calibration": (
+        "mtp-boundaries",
+        "interval_calibration/p5__correctly_specified",
+    ),
+    "bounds-p4-sdr-calibration": (
+        "mtp-boundaries",
+        "interval_calibration/p4_sdr__correctly_specified",
+    ),
+    "bounds-p5-sdr-calibration": (
+        "mtp-boundaries",
+        "interval_calibration/p5_sdr__correctly_specified",
+    ),
+    "vector-mixed": (
+        "vector-mtp",
+        "longitudinal_vector_mixed/ate_regimen[dose up vs natural course]",
+    ),
+    "vector-calibration": (
+        "vector-mtp",
+        "interval_calibration/longitudinal_vector_density__correctly_specified",
+    ),
+    "vector-both-correct": (
+        "vector-mtp",
+        "double_robustness/longitudinal_vector_density__both_correct",
+    ),
+    "vector-outcome-correct": (
+        "vector-mtp",
+        "double_robustness/longitudinal_vector_density__outcome_correct",
+    ),
+    "vector-outcome-wrong": (
+        "vector-mtp",
+        "double_robustness/longitudinal_vector_density__outcome_wrong",
+    ),
 }
 
 

@@ -8,7 +8,7 @@ Copied on 2026-12-30 at 13:02 UTC from the working files of the running study bu
 
 ## Open groups
 
-`audit.py` starts no group that needs more than 3 core-hours. The table lists every group above that limit with several treatment decisions whose gate needs a refit. Groups in one set come out of the same fits, so a set is paid for once. Core-hours are the seconds of one fit on the laptop, times the keys.
+`audit.py` starts no group that needs more than 3 core-hours. The table lists 14 of the groups above that limit with several treatment decisions whose gate needs a refit; the other 74 are in [open-2.md](open-2.md). Groups in one set come out of the same fits, so a set is paid for once. Core-hours are the seconds of one fit on the laptop, times the keys.
 
 | set | study | groups (number in the file name) | keys | core-hours | seconds per key in a trial |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ It reads no committed study rows. Shard `j` holds draws 125j to 125(j+1)-1; shar
 | `notes/read-longitudinal-repeated-ipsi.csv` | `6828bee98aea51c1999dfe4a5a4372ed4ad63d369bd997529236599612b7f6e5` |
 | `notes/read-longitudinal-sdr.csv` | `0774209d3a25786856879f3ed690b8709a5246e0c3089d29250c591f2f37321c` |
 | `notes/read-stochastic-categorical-ltmle.csv` | `e67a0c328f0c873d9490eb68c84ef61d91ede0418ed5cc8d442c9c72c5f7c2db` |
-| `open_groups.py` | `63d4ec269259bdd0a48108aa972f65e197296c37c8c83bfb1cbcc3e1eb0fba06` |
+| `open_groups.py` | `6125a2ae649bd6ad92e5a48b2d3bb879fe315a8a1b3d55f1e88968fcdde7bf92` |
 | `pilot/boundaries_ltmle_p4-0.ndjson` | `6e0958dc2250dcd715d15d06e34dce4bfe5c69d9e38e430d106faa4dca5e758f` |
 | `pilot/boundaries_ltmle_p4-1.ndjson` | `04a566d8660fda69a7aee64a27271aabfc0ed461374ffb030809fe65ddf4d9e2` |
 | `pilot/boundaries_ltmle_p4-2.ndjson` | `02a5fdffec73dbe8600d5fca65fff9503147c8e83b10d03ba4f77aca2ad90228` |
