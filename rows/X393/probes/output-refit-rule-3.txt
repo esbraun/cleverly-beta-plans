@@ -1,0 +1,10 @@
+mean errors 0 []
+mean  20 0.05 ey_regimen[zero]                 shown  200 | taken    0 cover   -   unbounded   -   (full converged 0 cover   -  ) | kept  200 cover 0.950
+mean  20 0.05 ey_regimen[one]                  shown  200 | taken   85 cover 0.318 unbounded 0.774 (full converged 44 cover 0.432) | kept  115 cover 0.974
+mean  20 0.05 ate_regimen[one vs zero]         shown  200 | taken   85 cover 0.953 unbounded 0.964 (full converged 44 cover 0.977) | kept  115 cover 0.948
+mean  20 0.08 ey_regimen[zero]                 shown  200 | taken    0 cover   -   unbounded   -   (full converged 0 cover   -  ) | kept  200 cover 0.950
+mean  20 0.08 ey_regimen[one]                  shown  200 | taken   13 cover 0.077 unbounded 0.385 (full converged 9 cover 0.111) | kept  187 cover 0.936
+mean  20 0.08 ate_regimen[one vs zero]         shown  200 | taken   13 cover 0.923 unbounded 0.923 (full converged 9 cover 0.889) | kept  187 cover 0.963
+mean  20 0.15 ey_regimen[zero]                 shown  200 | taken    0 cover   -   unbounded   -   (full converged 0 cover   -  ) | kept  200 cover 0.950
+mean  20 0.15 ey_regimen[one]                  shown  200 | taken    0 cover   -   unbounded   -   (full converged 0 cover   -  ) | kept  200 cover 0.965
+mean  20 0.15 ate_regimen[one vs zero]         shown  200 | taken    0 cover   -   unbounded   -   (full converged 0 cover   -  ) | kept  200 cover 0.955

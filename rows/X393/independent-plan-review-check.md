@@ -32,12 +32,14 @@ Two gaps were filled afterwards, not declared (2,000 fits, [output](probes/outpu
 
 The other 211: 178 are the two unrelated estimates of the node-bound samples (ratios .93 and 1.00, coverage .944 and .955), 33 are in groups too small to judge.
 
-So a refit that stops short does not by itself make the standard error wrong. What is wrong is an estimate held away from its value by a bound, and then the full fit says so itself.
+So a refit that a step cap stops short does not make the standard error wrong.
+
+**A first reading of this table was wrong.** It said that no silent case fails, and that the row closes with a documented limit. The review of cleverly-tmle PR 1375 showed the error: at a true risk of .05 the node-bound samples sit just above the bound, so they cover whatever the standard error is. At a risk of .08 they cover .733, and the standard error is a third too short.
 
 ## Verdict
 
-**Close with a documented limit.** The silent case has no shown harm, no rule separates it from a sound one, and the harmful case already warns. The page says what the variance describes, and gives the two failing examples.
+[Plan rev 2](plan.md): a refit whose data a declared node bound excludes counts as failed. All other refits that stop early count, and the docs say so.
 
-**For [X369](../X369/plan.md), rev 5.** Its item 3.5 and test T7 rest on the same reading, that a refit which did not converge makes the standard error wrong. It fails on any flag, so it is wider than the rule above. In these laws it takes every interval that rule takes and 43 more samples under the node bound. In its own design it takes 16 of 26 sound fixed-arm intervals. Advice: drop 3.5, T7, point 2 of its summary and the sentences on them. Its held policies do not depend on them.
+**For [X369](../X369/plan.md), rev 5.** Its item 3.5 and test T7 withhold on any flag. In these laws that takes every interval the smaller rule takes, sound ones included, and in its own design 16 of 26 fixed-arm intervals. Advice: drop both. X393 covers the case that does harm, for `LTMLE` too.
 
-**Limits of this check.** Single laws at 8 to 20 clusters. No hazard with limited controls was drawn for its sampling spread, and no BRR or Fay design.
+**Limits of this check.** Single laws at 8 to 20 clusters, fixed plans only. No BRR or Fay design was drawn.
