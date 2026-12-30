@@ -1,0 +1,12 @@
+cell,seconds,hours
+thin_tilt,0.059375,0.1484375
+rare_tilt,0.0421875,0.10546875
+double_robustness-both_correct,2.215625,1.1078125
+double_robustness-outcome_correct,2.24375,1.121875
+double_robustness-mechanism_correct,5.3390625,2.66953125
+double_robustness-continuation_wrong,2.4765625,1.23828125
+double_robustness-both_wrong,2.6296875,1.31484375
+double_robustness-outcome_correct_untargeted,1.3875,0.69375
+root_n_and_efficiency-n_1000,1.875,0.9375
+root_n_and_efficiency-n_2000,2.3921875,1.19609375
+root_n_and_efficiency-n_8000,5.7703125,2.88515625
