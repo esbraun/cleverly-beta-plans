@@ -3,7 +3,7 @@ priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
 status: reviewed, 1 major and 2 minors repaired (cleverly-tmle bd5f8c44), waits for a second reading of the repairs
 owner: local builds (build)
-next: a second reading of commit bd5f8c44 only, then CI and the merge of PR 1380 ([review](independent-review.md))
+next: a second reading of commit bd5f8c44 only, then CI and the merge of PR 1382, which replaces 1380 ([review](independent-review.md))
 hold: no merge until the repairs of the [review](independent-review.md) are read by someone who did not write them
 ---
 

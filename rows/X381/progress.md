@@ -3,9 +3,9 @@
 ## Current state
 
 - State: built, reviewed and repaired. [Review](independent-review.md).
-- Branches, PRs and running jobs: cleverly-tmle PR 1380 (branch `codex/x381`, head 0d8a2302); the repairs are bd5f8c44 on `claude/project-thread-sm9yay`, one commit on top of that head.
+- Branches, PRs and running jobs: cleverly-tmle PR 1382 (branch `claude/project-thread-sm9yay`, head bd5f8c44), which replaces PR 1380.
 - Open decisions: none.
-- Next step: a second reading of bd5f8c44, then bring it into PR 1380, clear the hold, green CI, merge, close the row.
+- Next step: a second reading of bd5f8c44, then clear the hold, green CI, merge, close the row.
 
 ## Log
 
