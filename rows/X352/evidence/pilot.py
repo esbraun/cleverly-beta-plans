@@ -4,6 +4,7 @@ import numpy as np,pandas as pd
 from pathlib import Path
 sys.path[:0]=[str(Path(__file__).parents[2]/"X334/evidence")]
 from hidden_variance import group
+from ratio_hidden import hidden
 from dataclasses import replace
 from multiprocessing import get_context
 from scipy import stats
@@ -13,6 +14,8 @@ from sklearn.preprocessing import PolynomialFeatures
 from cleverly.estimators import TMLE
 from cleverly.interventions import Static,Rule,Incremental,Stochastic
 from cleverly.longitudinal import LTMLE,DynamicRegimen
+import cleverly.inference.influence as _i
+REC=hasattr(_i,'hidden_variance')  # X334's build
 Z=stats.norm.ppf(.975);K=2*Z*Z+1
 LR=lambda:LogisticRegression(C=1e6,max_iter=500)
 IX=lambda:make_pipeline(PolynomialFeatures(2,interaction_only=True),LR())
@@ -52,7 +55,7 @@ def one(a):
     e=r.ratio(*nm,kind=kind);lab=e.support.label+("" if e.supplies_inference else " withheld")
     p1,p0=e1.psi,e0.psi;I=np.asarray(e1.influence_curve)/s(p1)-np.asarray(e0.influence_curve)/s(p0);est=link(p1)-link(p0);tr=link(t[0])-link(t[1]);v=I.var()/n
     assert abs(e._default_variance()/v-1)<.1 and abs(np.log(e.psi)-est)<1e-9;v=e._default_variance()  # the package adds its leverage multiplier
-    x=replace(e,psi=est,scale="difference",bounds=None,log_psi=None,skew_interval=True,influence_curve=I,variance=v,components=None,transform=None)
+    x=replace(e,psi=est,scale="difference",bounds=None,log_psi=None,skew_interval=True,influence_curve=I,variance=v,components=None,transform=None,**({'_record':None} if REC else {}))
     D=np.asarray(e1.influence_curve)-np.asarray(e0.influence_curve);v1,v0,vd=(np.asarray(u).var() for u in(e1.influence_curve,e0.influence_curve,D));hd=ho=0.;state="both"
     for a in(0,1):
         ga=gh if a else 1-gh;H1=(d[0] if a else 1-d[0])/ga*earlier;H0=(d[1] if a else 1-d[1])/ga*earlier
@@ -64,16 +67,20 @@ def one(a):
             elif sg and y.min()==y.max() and state!="empty": state="constant"
             GA=np.broadcast_to(ga,n);took=u&(A==a);res=np.where(took,Y-pd.Series(np.where(took,Y,np.nan)).groupby(S+S2).transform("mean").to_numpy(float),0.)
             add=n**2*group(np.where(u,abs(H1/s(p1)-H0/s(p0))*GA,0.),GA,np.where(took,Y.astype(float),np.nan),res,n,Q=pred[a]);hd+=add;ho+=add*(sg!=0)
+    if REC:  # the part from the fit's own records
+        R=e1._record,e0._record,1/s(p1),-1/s(p0);old=hd;hd=n**2*hidden(*R)*1.;ho=n**2*hidden(*R,shared=False);DIFF=abs(np.sqrt(1+hd/n**2/v)-np.sqrt(1+old/n**2/v))
+    else: DIFF=0.
     y=replace(x,variance=v+hd/n**2);M=lambda lo,hi:(float(lo>tr),float(hi<tr));sd=np.sqrt(v)
     now=np.log(e.plugin_interval)
     back=lambda z:tuple(2*est-np.array(z._interval_limits(.05,0.))[::-1]);w=replace(x,variance=v+ho/n**2);corr=(v1+v0-vd)/2/np.sqrt(v1*v0)
-    return c,lab,state,*M(*back(y)),*M(*w._interval_limits(.05,0.)),*(M(*y._interval_limits(.05,0.)) if corr>.3 else M(*now)),*M(*now),*M(*x._interval_limits(.05,0.)),*M(*y._interval_limits(.05,0.)),(v1+v0-vd)/2/np.sqrt(v1*v0),np.sqrt(1+hd/n**2/v),np.diff(y._interval_limits(.05,0.))[0]/2/Z/sd,y.interval_scale
+    return c,lab,state,*M(*back(y)),*M(*w._interval_limits(.05,0.)),*(M(*y._interval_limits(.05,0.)) if corr>.3 else M(*now)),*M(*now),*M(*x._interval_limits(.05,0.)),*M(*y._interval_limits(.05,0.)),(v1+v0-vd)/2/np.sqrt(v1*v0),np.sqrt(1+hd/n**2/v),np.diff(y._interval_limits(.05,0.))[0]/2/Z/sd,y.interval_scale,DIFF,np.diff(np.exp(y._interval_limits(.05,0.)))[0]/np.diff(e.plugin_interval)[0]
 if __name__=="__main__":
     names=sys.argv[2:] or list(LAWS);share=float(sys.argv[1]) if len(sys.argv)>1 else 1.
-    with get_context("spawn").Pool(4) as P:D=pd.DataFrame(P.map(one,[(c,i) for c in names for i in range(int(LAWS[c][-1]*share))],chunksize=10),columns="c label state rl rh ol oh sl sh wl wh nl nh al ah r se len scale".split())
+    with get_context("spawn").Pool(4) as P:D=pd.DataFrame(P.map(one,[(c,i) for c in names for i in range(int(LAWS[c][-1]*share))],chunksize=10),columns="c label state rl rh ol oh sl sh wl wh nl nh al ah r se len scale diff width".split())
     for c,g in D.groupby("c",sort=False):
         cov=lambda d,a:1-d[a+"l"].mean()-d[a+"h"].mean();k=g.state!="both"
-        print(c,len(g),g.label.value_counts().to_dict(),g.state.value_counts().to_dict(),list(g.scale.unique()),"r %.3f"%g.r.median(),"| today %.4f (below %.4f above %.4f) | skew-t %.4f | with added %.4f (below %.4f above %.4f) length over Wald median %.3f mean %.3f; over nothing added mean %.3f SD %.3f"%(cov(g,"w"),g.wl.mean(),g.wh.mean(),cov(g,"n"),cov(g,"a"),g.al.mean(),g.ah.mean(),g.len.median(),g.len.mean(),g.se.mean(),g.se.std()))
+        print(c,len(g),g.label.value_counts().to_dict(),g.state.value_counts().to_dict(),list(g.scale.unique()),"r %.3f"%g.r.median(),"| today %.4f (below %.4f above %.4f) | skew-t %.4f | with added %.4f (below %.4f above %.4f) length over Wald median %.3f mean %.3f SD %.3f; over nothing added mean %.3f SD %.3f"%(cov(g,"w"),g.wl.mean(),g.wh.mean(),cov(g,"n"),cov(g,"a"),g.al.mean(),g.ah.mean(),g.len.median(),g.len.mean(),g.len.std(),g.se.mean(),g.se.std()))
         print("    controls: sign of the skew reversed %.4f (below %.4f above %.4f) | shared rows left out %.4f | only where r is over .3 %.4f"%(cov(g,"r"),g.rl.mean(),g.rh.mean(),cov(g,"o"),cov(g,"s")))
+        print("    SE factor from records against cell means: largest difference %.4f, mean %.5f | median length ratio in reported units %.3f"%(g["diff"].max(),g["diff"].mean(),g.width.median()))
         for st in g.state.unique():
             h=g[g.state==st];print("    side:",st,len(h),"today %.3f skew-t %.3f added %.3f"%(cov(h,"w"),cov(h,"n"),cov(h,"a")))

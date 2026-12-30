@@ -1,9 +1,10 @@
 ---
 priority: S1
 title: [Withhold the interval of an estimate that reads a treatment arm whose cost never varies](scope.md)
-status: building from plan rev 8 on cleverly-tmle branch `codex/x345`
-owner: local builds
-next: the build pushes its branch and [report](progress.md), then the PR and one independent review
+status: independent review done at cleverly-tmle `9318aa3d`: merge after fixes; repair asked for
+owner: local builds, until the review thread takes the row to its merge
+next: one repair run on the 3 findings of the [review](independent-review.md) and the CI failures, then the reviewer checks it
+hold: no launch and no merge until the reviewer has checked the repair of the independent review
 ---
 
 ## Log
@@ -23,3 +24,5 @@ next: the build pushes its branch and [report](progress.md), then the PR and one
 - 2026-12-29: the [second round](independent-plan-review-repeat.md), on rev 7, says amend. Its [check](independent-plan-review-repeat-check.md) confirmed 1 blocker, 3 majors and 5 minors, all found by the round. Blocker: the rule also gives intervals back (`att` and `atc` of a yes/no outcome with three or more arms), so "it only withholds" was no reason to skip their coverage. Majors: the study screen does not count the exact events, a dropped arm still supplies the failure message of a fold-targeted fit, and the test of repeated outcomes named engines that refuse them. Plan rev 8 answers all of them and is final. The coverage of the returned intervals is measured and holds. The hold stays until a session that did not write the plan clears it.
 - 2026-12-29: hold cleared by a session that did not write the plan. Plan rev 8 answers the blocker of the second round: it no longer says that the rule only withholds, T3 pins the intervals that come back, the build counts gains apart, and their coverage is measured. Checked by repetition at cleverly-tmle `3447345d`: main withholds all of these intervals when only arm 2 is constant. At `small_200` with 600 of the samples of [returned.py](probes/rev6/returned.py) the plug-in interval covers .943 (`att`) and .937 (`atc`), simulation error .009. At a new law with fresh seeds ([returned_fresh.py](probes/rev6/returned_fresh.py): 400 rows, arm 2 with an event in every row, risks of about .8, strong confounding) it covers .945 and .939 in 2,400 samples, error .005, against .959 and .954 when arm 2 varies.
 - 2026-12-29: steps 1 and 2 of plan section 5 are done as far as a lean checkout allows ([count](study-count.md)): no hit in 2,198,157 registered draws of 71 studies, so no gate is known to change. Three studies were not counted and 13 have gaps, listed there. They stay unresolved in the PR. Claimed for the build.
+- 2026-12-30: built by plan rev 8 on `codex/x345` ([report](build-report-rev-8.md)). Two questions for the review: the diagnostic standard error of a withheld ATT (T1), and simulated confounding of an ATT without an interval (T18). Full CI runs on the pull request.
+- 2026-12-30: the [independent review](independent-review.md) of the finished change at `9318aa3d` found 0 blockers, 1 major and 2 minors. Major: rounding in a weighted targeting curve gives a group the rows above it, so its interval is shown beside a constant arm in 10 of 20 fits. Both questions of the build are answered: no change.

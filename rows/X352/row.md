@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: paused; the independent challenge of the plan is back and its check against plan rev 8 (commit `92c416e3bd43`) waits for a free slot
+status: waiting for independent review of plan rev 9, the second and last round, on its amendments (commit `d906dc4cdb3f`)
 owner: thread "Plan fix for ratios of similar policies [X352]"
-next: check the challenge (branch `claude/x352-independent-plan-review`, commit `d615c8420a6b`) against plan rev 8, close the confirmed findings and the open route of separable plans (log), then the code once X334 is on main
+next: close the checked findings of the last round, then the code once X334 is on main
 ---
 
 ## Log
@@ -22,3 +22,5 @@ next: check the challenge (branch `claude/x352-independent-plan-review`, commit 
 - 2026-12-28: the independent challenge is back, on branch `claude/x352-independent-plan-review` at `d615c8420a6b`, not yet checked. The row is paused, because fewer rows are to be open at once. The check must come from a session that did not write the plan. X334's plan is now rev 10 (`712507b9`), and its rule is the one that plan rev 8 states. The plan's next revision should cite rev 10.
 - 2026-12-28: X334's plan rev 11 (`9e115252`, section 3, item 6) settles two cases that this row shares. The plan's next revision takes them and cites rev 11. The chance to be observed, in the order of the node weights, is the one at the group's own level; where a fit has none there, it is left out for the whole group and the cuts over followers are read at that node too. For the mean over splits of a learned rule, the added variance is the square of the mean of the splits' square roots.
 - 2026-12-28: a gap in plan rev 8, found through X334's plan rev 12 (`8fa8fdea`, section 2, "Separable effects"): the plan does not name ratios of two separable plans, a longitudinal route. X334 forms their groups per hazard factor and level, from the gap of the two covariate numerators. For a ratio the slopes probably multiply the numerators first, but this is **not tested**. It also has to be reconciled with section 2, where the unsloped gap sets the groups and the shared rows are a group of their own. The next revision adds the route with a search and a test, or takes it out of scope with its label, before the code.
+- 2026-12-30: [check of the independent challenge](independent-plan-review-check.md): 3 blockers, 5 majors and 2 minors, all confirmed. One blocker was closed by rev 8, two were open. The session that wrote the plan ran the report's scripts, as the current process asks. Plan rev 9 answers all ten. It follows X334's final plan rev 19 and runs the longitudinal, separable and attributable fits on the records of its build. The gap of the separable plans is closed with a search, package fits and a study cell. New finding: a repeated fit of `paf` reads `supported` and covers .878 at a law with a hidden side (evidence/paf_median.txt), .801 among its `supported` fits. This row repairs it, and it is evidence for X384.
+- 2026-12-30: finding for a new row: the risk ratio of two static arms with a risk of .9 or more and few rows without the outcome covers down to .889 (evidence/static_arms.txt). All 150 package fits of one such law read `experimental`.
