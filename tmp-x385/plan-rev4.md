@@ -13,14 +13,16 @@ You write rev 4 of the plan of one statistical repair to `cleverly`, a Python li
 2. A smooth model must not lose good intervals. Report caught, missed and wrongly withheld for each model, with coverage today.
 3. State which groups are covered and which are not, by which groups the equation identifies, in words a user can follow.
 4. The 1e-9 loading tolerance fails in both directions. Give a computation that separates structural zeros from small loadings, for saturated designs from the live rows directly, and say what happens to a case that stays unresolved.
-5. Rewrite T9 so that each wrong rule named in the closing check fails it.
+5. Try a group of one person or a few people with an indicator of its own, such as a small site: say how often the test withholds there and whether today's interval was good.
+6. Rewrite T9 so that each wrong rule named in the closing check fails it.
 
 **Point 2: few-cluster floors (section 5).** A floor that is too low is the error to avoid; one that is too high costs a label.
 1. A coefficient that can equal a mean or contrast must never have a lower floor than it. Take the maximum over the final entries, after all raises.
 2. A flagged draw in the pilot can switch on a gate. Count the pilot's draws, at every count and in both mechanisms, as draws behind the entry.
 3. Take the simplest rule that satisfies both. Compare at least these two and give the number of entries raised under each: (a) rev 3's rule with the two corrections; (b) every entry of a rule, a stochastic plan or a categorical working model that can be reached goes to 40, and only a full new run gives less. Choose by simplicity and safety first and labels lost second.
 4. Try it out, do not only propose it: a script that applies the chosen rule to the shipped tables and shows that no coefficient lies below a mean or contrast it can equal, that both constructed cases of the closing check are caught, and which entries change. Compute the masks where the data alone give them, and count what needs a fit as flagged.
-5. Order the runs within the 384 CPU-hours with new costs, pilot costs, shared keys and a rule for ties. A run fits in 8 hours on 4 cores and 14 GB.
+5. Refresh `floor-count.md`: the entries that go to 40 under the chosen rule, by kind, and what new runs of them cost, the pilot included. The owner's decision on extra computing is made from that file.
+6. Order the runs within the 384 CPU-hours with new costs, pilot costs, shared keys and a rule for ties. A run fits in 8 hours on 4 cores and 14 GB.
 
 Write each result to a file at once. Then attack your own two rules for the time it took to write them, and keep the three hardest inputs with their numbers in section 2a. Rev 4 is `plan.md` amended in place, still under 400 lines, with only the parts of these two points changed and the log line of revisions at its top updated. Its rules must be exact enough that a builder makes no choice. Give the answers, one paragraph for each finding of the closing check, minors included, in `rev4-answers.md`.
 
