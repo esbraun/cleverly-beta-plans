@@ -47,7 +47,9 @@ def peak():
 
 ROOT = Path.cwd()
 assert Path(cleverly.__file__).resolve().is_relative_to(ROOT / "src")
-LIMIT = float(os.environ.get("X338_CAP_HOURS", "100")) * 3600
+LIMIT = float(os.environ["X338_CAP_HOURS"]) * 3600
+if not 60 < LIMIT <= 100 * 3600:
+    raise ValueError("X338_CAP_HOURS")
 FAMILIES = """blip_projection blip_projection_ladder projection_thin_cells replicate_thin_projections working_model_few_events hazard_msm hazard_multinode ltmle_msm lmtp_ltmle_msm longitudinal_sdr longitudinal_mtp stochastic_categorical_ltmle longitudinal_repeated_crossfit long_horizon_ltmle in_sample_design_width_longitudinal default_bands three""".split()
 CHECK = re.compile(
     r"msm\s*=|MSM\(|['\"]msm['\"]|BlipProjection|msm_fit|_msm_estimates|truncated_cumulative_plugin|bound_ratio|omission_reach"
@@ -63,6 +65,11 @@ def encode(x):
     if isinstance(x, np.ndarray):
         return x.tolist()
     return str(x)
+
+
+def identity(job):
+    """The stored form of a request. A function in a key prints its address, which is no identity."""
+    return re.sub(r" at 0x[0-9a-fA-F]+", "", json.dumps(job, default=encode))
 
 
 def inventory(records):
@@ -861,6 +868,7 @@ def main():
                 return
 
     Thread(target=meter, daemon=True).start()
+    failed = []
     try:
         hashed = hashlib.sha256()
         for path in [
@@ -984,7 +992,7 @@ def main():
                     )
                     if other:
                         prior = json.loads(other[0])
-                        if prior["job"] != json.loads(json.dumps(job, default=encode)):
+                        if identity(prior["job"]) != identity(job):
                             raise ValueError("unmatched IDs")
                         result["comparison"] = {
                             k: json.dumps(prior[k], sort_keys=True)
@@ -1027,12 +1035,15 @@ def main():
                             sys.exit("projected cost exceeds cap")
             except Exception as exc:
                 print("unresolved", family, type(exc).__name__, str(exc)[:240], flush=True)
+                failed.append(family)
     finally:
         delta(db, args.output)
         stop.set()
         db.execute("UPDATE costs SET seconds=? WHERE id=?", (time.process_time(), ident))
         db.commit()
         print("total CPU hours", (spent + time.process_time()) / 3600, "peak bytes", peak())
+    if failed:
+        sys.exit("families left open: " + " ".join(failed))
 
 
 if __name__ == "__main__":

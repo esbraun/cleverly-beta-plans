@@ -1,43 +1,98 @@
-"""Append-only checkpoints of an audit ledger: save FOLDER CHUNKS, or restore FOLDER CHUNKS."""
+"""Append-only checkpoints of one group's ledger.
 
+save FOLDER CHUNKS, or restore FOLDER CHUNKS --lost HOURS, where HOURS is the CPU time that the
+lost machine may have spent after the last checkpoint. Give an upper limit, never zero by habit.
+"""
+
+import argparse
 import gzip
 import json
-from pathlib import Path
+import os
 import sqlite3
 import sys
+from pathlib import Path
 
-mode, folder, chunks = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
-TABLES = {"jobs": 5, "versions": 2}
-chunks.mkdir(parents=True, exist_ok=True)
-folder.mkdir(parents=True, exist_ok=True)
-db = sqlite3.connect(folder / "ledger.sqlite", timeout=60)
-files = sorted(chunks.glob("*.json.gz"))
-if mode == "save":
-    last = json.loads(gzip.decompress(files[-1].read_bytes()))["last"] if files else 0
+SCHEMA = "CREATE TABLE jobs(family,number,side,seconds,data,PRIMARY KEY(family,number,side)); CREATE TABLE costs(id INTEGER PRIMARY KEY,seconds REAL); CREATE TABLE versions(side PRIMARY KEY,digest);"
+
+
+def read(chunks):
+    """Every chunk in order. A gap, a foreign group, a step back or a second source is an error."""
+    files = sorted(chunks.glob("*.json.gz"))
+    if [path.name for path in files] != [f"{i:04d}.json.gz" for i in range(len(files))]:
+        sys.exit(f"{chunks}: a chunk is missing")
+    parts = [json.loads(gzip.decompress(path.read_bytes())) for path in files]
+    last, seconds, count, versions = 0, 0.0, 0, {}
+    for path, part in zip(files, parts, strict=True):
+        # Chunks written before this check name neither their group nor their start.
+        if part.get("group", chunks.name) != chunks.name or part.get("first", last) != last:
+            sys.exit(f"{path}: not the next chunk of group {chunks.name}")
+        count += len(part["jobs"])
+        if part["last"] < last or part["seconds"] < seconds or count != part["last"]:
+            sys.exit(f"{path}: rows or CPU time are out of order")
+        for side, digest in part["versions"]:
+            if versions.setdefault(side, digest) != digest:
+                sys.exit(f"{path}: another source for {side}")
+        last, seconds = part["last"], part["seconds"]
+    return parts, last, seconds, versions
+
+
+def save(folder, chunks):
+    parts, last, _, versions = read(chunks)
+    db = sqlite3.connect(folder / "ledger.sqlite", timeout=60, isolation_level=None)
+    db.execute("BEGIN")
+    if db.execute("SELECT coalesce(max(rowid),0) FROM jobs").fetchone()[0] < last:
+        sys.exit("the ledger is older than its checkpoints")
     rows = db.execute("SELECT rowid,* FROM jobs WHERE rowid>? ORDER BY rowid", (last,)).fetchall()
     out = {
+        "group": chunks.name,
+        "first": last,
         "last": rows[-1][0] if rows else last,
         "jobs": [r[1:] for r in rows],
         "versions": db.execute("SELECT * FROM versions").fetchall(),
         "seconds": db.execute("SELECT coalesce(sum(seconds),0) FROM costs").fetchone()[0],
+        "over_budget": (folder / "over-budget.txt").exists(),
     }
-    path = chunks / f"{len(files):04d}.json.gz"
-    path.write_bytes(gzip.compress(json.dumps(out).encode(), mtime=0))
+    db.execute("ROLLBACK")
+    if any(versions.get(side, digest) != digest for side, digest in out["versions"]):
+        sys.exit("the ledger has another source than its checkpoints")
+    path = chunks / f"{len(parts):04d}.json.gz"
+    temp = path.with_suffix(".partial")
+    temp.write_bytes(gzip.compress(json.dumps(out).encode(), mtime=0))
+    os.replace(temp, path)
+    read(chunks)
     print(path, len(rows), "jobs", round(out["seconds"] / 3600, 2), "CPU hours")
-elif mode == "restore":
-    if db.execute("SELECT count(*) FROM sqlite_master").fetchone()[0]:
+
+
+def restore(folder, chunks, lost):
+    if lost is None or not 0 <= lost < 100:
+        sys.exit("give --lost, the CPU hours spent after the last checkpoint")
+    if (folder / "ledger.sqlite").exists():
         sys.exit("restore needs an empty folder")
-    db.executescript(
-        "CREATE TABLE jobs(family,number,side,seconds,data,PRIMARY KEY(family,number,side)); CREATE TABLE costs(id INTEGER PRIMARY KEY,seconds REAL); CREATE TABLE versions(side PRIMARY KEY,digest);"
-    )
-    for path in files:
-        part = json.loads(gzip.decompress(path.read_bytes()))
-        for table, width in TABLES.items():
-            marks = ",".join("?" * width)
-            db.executemany(f"INSERT OR IGNORE INTO {table} VALUES({marks})", part[table])
-    if files:
-        db.execute("INSERT INTO costs(seconds) VALUES(?)", (part["seconds"],))
+    parts, last, seconds, versions = read(chunks)
+    if not parts:
+        sys.exit("no checkpoint")
+    db = sqlite3.connect(folder / "ledger.sqlite")
+    db.executescript(SCHEMA)
+    for part in parts:
+        db.executemany("INSERT INTO jobs VALUES(?,?,?,?,?)", part["jobs"])
+    db.executemany("INSERT INTO versions VALUES(?,?)", versions.items())
+    db.execute("INSERT INTO costs(seconds) VALUES(?)", (seconds + 3600 * lost,))
     db.commit()
-    print(db.execute("SELECT count(*) FROM jobs").fetchone()[0], "jobs restored")
-else:
-    sys.exit("save or restore")
+    if parts[-1].get("over_budget"):
+        (folder / "over-budget.txt").write_text("restored", encoding="utf8")
+    print(last, "jobs restored,", round(seconds / 3600 + lost, 2), "CPU hours charged")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", choices=["save", "restore"])
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("chunks", type=Path)
+    parser.add_argument("--lost", type=float)
+    args = parser.parse_args()
+    args.folder.mkdir(parents=True, exist_ok=True)
+    args.chunks.mkdir(parents=True, exist_ok=True)
+    if args.mode == "save":
+        save(args.folder, args.chunks)
+    else:
+        restore(args.folder, args.chunks, args.lost)
