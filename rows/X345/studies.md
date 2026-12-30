@@ -1,315 +1,43 @@
-# X345 study screen at the section 5 stop
+# X345: which registered studies the rule touches
 
-## Gated property lost
+Rev 7, 2026-12-29, at cleverly-tmle `3447345d` with its 248 registered studies. No study was run. The studies that a constant level of a mixed regimen touches are in [X385](../X385/studies.md).
 
-The registered **longitudinal-repeated-sdr** study gates correction_necessity. Its 10 committed cells all pass with zero failures. Rev 5 would withhold the rule mean and its contrast at visit 3 on 16 of the 1,000 draws. The control asks for the corrected estimate's public standard error, so the registered reader cannot produce that verdict.
+**Result.** No gated verdict, study reader or few-cluster floor is known to change. This rests on samples of the draws. The build counts the exact events (plan section 5).
 
-Run evidence/gate.py from base with base/src and base first on PYTHONPATH. It draws the unchanged property seeds and reads only that property's committed rows. The first witness is replicate 8, seed 608841307. Of 2,000 rows, keep observed Y3 with A1 = 1, A2 = 1{Y1 > 0} and A3 = 1{Y2 > 0}. Missing visits cannot qualify. The deterministic rule has numerator one and a positive bounded denominator, so these are exactly the nonzero clever rows (longitudinal/sequential.py 4629–4662 and longitudinal/sdr.py 375–395).
+## 1. What was screened
 
-| A3 | Y3 = 0 | Y3 = 1 |
+[expected_point.py](probes/rev6/expected_point.py) draws 30 frames of each fit set of a point-treatment study. [expected.py](../X385/probes/expected.py) fits three draws of each fit set of a longitudinal study. Both turn the frequencies into the chance that every row of an arm has one value. They have known gaps, which the second round of the challenge found:
+
+- the longitudinal one misses a constant node whose followers hold two or more levels, and working models. The second round counted those: no constant among 318 combinations of a continuous outcome, and 15 sampled hits among 2,803 of a yes/no outcome, where today's rule already decides
+- both treat rows as independent. In `few-cluster-point-estimands` about .5 and .4 of 3,000 draws are expected to hold a constant arm. The primary run has one, replicate 1241, and main withholds its estimates
+- the point one does not cut at continuous scores. The second round did so for the targeting-curve study: at most 4.9e-7 expected, and no hit
+
+Constant yes/no arms, regimens and strata do occur, for example in `boundary-node-ltmle`, the `few-cluster` studies, `outcome-floor-targeting` (`near_4000` 5 and `near_20000` 3 of 2,000), `asymmetric-wald`, `small-sample-wald` and one of 10,800 property draws of `canonical-stratified-tmle`. Main decides all of these for the estimates they report, and the answer stays.
+
+## 2. The studies whose masks the build evaluates
+
+| why | studies |
+| --- | --- |
+| a route that is new for a yes/no outcome | direct effect: `cde-tmle`, `learned-rule-intermediate`. `AdaptiveIPTW`: `adaptive-iptw`, `adaptive-iptw-pairing`, `adaptive-iptw-repeats`, `adaptive-iptw-regime-missing-crossfit`. Mediation: `mediation-static`, `mediation-incremental`, `mediation-incremental-slow-g`. ATMLE: `adaptive-tmle-selective`, `adaptive-tmle-trial`. Targeting curve: `targeting-curves`. `assess_score` is not on this list: main already withholds every yes/no row of a constant arm and each calibration coefficient that reads a constant cell (`effect_curves.py:3020-3042`). The plan changes it for a cost only |
+| three or more arms with `att` or `atc`, where intervals can come back | `known-score-att`, property `accuracy_b3` |
+| a cost or another outcome with a repeated value | `outcome-floor-targeting` (the cost sets), `asymmetric-wald`, `small-sample-wald`, `ep-outcome-types`, `working-model-few-events`, `projection-thin-cells`, `replicate-thin-projections` |
+| other continuous outcomes with arms or regimens | the rest of the longitudinal and point classes below with such an outcome. A continuous law gives a constant set of two or more rows with probability 0, so only a set of one row counts |
+| `assess_score` on a cost, with the calibration cells of a two-valued score | `score-assessment`, `score-assessment-compositions` |
+
+In the `st_known` property set of `adaptive-iptw`, the exact expected count is .0055 of 4,400 draws, in the cell V = 2, A = 1. None of the 4,400 has one. The other direct counts so far are 0 as well: 47,600 primary draws of `adaptive-tmle-trial`, and 58,600 primary draws of six further studies.
+
+A two-arm `att` or `atc` reads both arms today, so `band-t-reference`, `default-simultaneous-bands` and `known-treatment-mechanism` keep their answers.
+
+The build's [count](study-count.md) finds no hit in 2,198,157 draws of 71 studies. It names the studies that it could not check.
+
+## 3. Every registration
+
+| class | why it is not affected | registrations |
 | --- | --- | --- |
-| 0 | 210 | 86 |
-| 1 | 30 | 0 |
-
-The pooled node varies. Its treated level does not. SDR is outside supplement reach regardless of count. The same pattern occurs on draws 8, 94, 217, 460, 493, 554, 585, 648, 712, 774, 778, 783, 815, 844, 964 and 965. The affected visit has **16 withheld draws, 0 widened**. The study records no support labels. The label change on the live results was not measured.
-
-The witness substitutes committed estimates and control values for fitting, with synthetic centred curves for the accessor check. The original reader returns ten rows on each witness before the status substitution. With constant_node_plugin on just those two estimates it raises CapabilityError at tests/studies/sdr_repeated_properties.py 731 in all 16 cases. This is fatal under validation/_failures.py 31–35 and evidence/replication.py 407–409. The positive row reads a plug-in diagnostic, but the control reads .std_error directly. Even a hypothetical recorded loss costs the whole group (896–908) and exceeds the bound (989, 10 per 1,000). The actual projected outcome is a stopped run, not a recomputed red p-value. No study was run.
-
-## Other observations before stopping
-
-Counts below refer to draws, not numbers of estimates. Primary dynamic survival and repeated means each have one affected contrast. Only the six widened draws were refitted, to read the coefficient and existing label. wide.py applies h(1−h) sum(C²)/n² with h = 1−.025^(1/m) to committed variances. The mean SE divided by empirical SD stays within the primary sanity band [0.8, 1.2].
-
-| Primary stream | Withheld | Widened | Label changes | Mean SE / SD before → after, level then contrast |
-| --- | --- | --- | --- | --- |
-| canonical-ltmle-survival, 1,600 | 0 | 2 | 2 | 1.010448 → 1.010528, .992257 → .992288 |
-| canonical-ltmle-survival-crossfit, 1,600 | 0 | 2 | 2 | .986981 → .987062, .987668 → .987698 |
-| longitudinal-repeated-outcome, 2,400 | 0 | 2 | 0 | t2 1.008926 → 1.008934, 1.026636 → 1.026639. t3 .964678 → .964700, .962521 → .962530 |
-| longitudinal-sdr, survival, 1,000 | 2 | 0 | unknown | draws 436 and 574, 46 and 50 units. result_rows reads .ci directly at line 630. This study is reporting. |
-| longitudinal-sdr, end of study, both folds settings, 2,000 total | 0 | 0 | 0 | no hit |
-| canonical_ltmle and canonical_ltmle_crossfit, 1,600 each | 0 | 0 | 0 | no hit |
-| canonical_longitudinal_msm, 800 | 0 | 0 | 0 | no hit |
-
-The exploratory sdr.py treats those two primary losses as recordable to test worst-case accounting. Both tables have no red rows under that assumption. The actual harness treats CapabilityError as fatal, so that calculation cannot clear a gate.
-
-## Repeated property screens
-
-The table counts draws with a constant level in the ordinary rule or its reversed control, before selection of the reported horizons and before status precedence. These are candidate draws, not extra lost replicates. The paired correction stream includes 10 draws at visit 2 only, which the gate does not read. The 38,000-draw calibration streams are outside this partial scan.
-
-| Study | Property | Configuration | Draws | Any visit | Visit 3 |
-| --- | --- | --- | --- | --- | --- |
-| longitudinal-repeated-sdr | double_robustness | mechanism_correct | 1000 | 25 | 11 |
-| longitudinal-repeated-sdr | double_robustness | outcome_correct | 1000 | 26 | 15 |
-| longitudinal-repeated-sdr | double_robustness | both_wrong | 1000 | 29 | 11 |
-| longitudinal-repeated-sdr | correction_necessity | paired | 1000 | 26 | 16 |
-| longitudinal-repeated-sdr | rule_necessity | paired | 1000 | 23 | 12 |
-| longitudinal-repeated-sdr | repeated_outcome_necessity | paired | 1000 | 0 | 0 |
-| longitudinal-repeated-sdr | outcome_history_necessity | paired | 1000 | 25 | 14 |
-| longitudinal-repeated-sdr | full_history_necessity | paired | 1000 | 0 | 0 |
-| longitudinal-repeated-sdr | small_sample_calibration | in_sample | 2000 | 56 | 28 |
-| longitudinal-repeated-sdr | small_sample_calibration | continuous | 2000 | 0 | 0 |
-| longitudinal-repeated-outcome | outcome_history_necessity | paired | 1200 | 32 | 18 |
-| longitudinal-repeated-outcome | full_history_necessity | paired | 1200 | 0 | 0 |
-| longitudinal-repeated-outcome | double_robustness | mechanism_correct | 1400 | 43 | 28 |
-| longitudinal-repeated-outcome | double_robustness | outcome_correct | 1400 | 40 | 25 |
-| longitudinal-repeated-outcome | double_robustness | both_wrong | 1400 | 38 | 16 |
-| longitudinal-repeated-outcome | targeting_necessity | targeted | 1600 | 28 | 11 |
-| longitudinal-repeated-outcome | small_sample_calibration | estimated_mechanisms | 2000 | 47 | 17 |
-| longitudinal-repeated-outcome | small_sample_calibration | continuous_gaussian | 2000 | 0 | 0 |
-| longitudinal-repeated-outcome | rule_necessity | paired | 2000 | 59 | 30 |
-| longitudinal-repeated-outcome | repeated_outcome_necessity | paired | 2800 | 0 | 0 |
-| longitudinal-repeated-outcome | interval_calibration | estimated_mechanisms | 8000 | 0 | 0 |
-| longitudinal-repeated-outcome | interval_calibration | crossfit_glm | 8000 | 0 | 0 |
-
-## Registry index at the stop
-
-catalog.py enumerates every registration, including routes outside X345. A dash means this screen makes no finding. It never means zero. The arms.py column counts primary scenario draws with zero constant whole-arm hits in the completed scan. It conditions on Delta, fixed Z or trial S as applicable and stratifies st_ pairing draws by V. This does not clear other strata, modifier or score cells, refits, labels or property streams. Five categorical pairing scenarios could not use the numeric finite-value mask. The register is included to distinguish unfinished counts from studies found unaffected. Section 5 stopped the build before a full route classification, exact law audit or the remaining verdict checks.
-
-| Registration | Primary arm draws screened with zero hits | Scope of other checks |
-| --- | --- | --- |
-| adaptive-iptw | 4400 | — |
-| adaptive-iptw-pairing | 19000 | partial numeric screen only |
-| adaptive-iptw-regime-missing-crossfit | 1000 | — |
-| adaptive-iptw-repeats | 1000 | — |
-| adaptive-tmle-selective | 4800 | — |
-| adaptive-tmle-trial | 47600 | — |
-| asymmetric-wald | — | — |
-| band-t-reference | — | — |
-| band-t-reference-held-out | — | — |
-| band-t-reference-stochastic | — | — |
-| blip-projection | — | — |
-| blip-projection-ladder | — | — |
-| boundary-node-ltmle | — | 0 withheld, 0 widened, 0 label changes. Static or hazard only |
-| calibration-columns | — | — |
-| calibration-slope-warning | — | — |
-| case-control-known-prevalence | — | — |
-| case-control-known-prevalence-small | — | — |
-| categorical-incremental | — | — |
-| canonical-categorical-ltmle | — | — |
-| canonical-categorical-ltmle-crossfit | — | — |
-| clustered-arm-reference | — | — |
-| clustered-in-sample-tmle | — | — |
-| clustered-site-composition | — | — |
-| clustered-unequal-cvtmle | — | — |
-| composite-tmle-targets | — | — |
-| conditional-projection | — | — |
-| continuous-time-survival | — | — |
-| continuous-survival-bootstrap | — | — |
-| continuous-survival-bootstrap-cross-fitted | — | — |
-| continuous-survival-causes | — | — |
-| continuous-survival-early-interval | — | — |
-| continuous-survival-functionals | — | — |
-| continuous-survival-variance | — | — |
-| continuous-time-longitudinal | — | — |
-| canonical-ctmle-oat | — | — |
-| ctmle-derivative | — | — |
-| ctmle-oat-per-arm-parametric | — | — |
-| ctmle-oat-per-arm-parametric-crossfit | — | — |
-| ctmle-oat-per-arm-parametric-extensions | — | — |
-| canonical-ctmle-selector | — | — |
-| canonical-ctmle-sequences | — | — |
-| cumulative-bound-omission | — | — |
-| cumulative-bound-rate | — | — |
-| fold-evaluated-cvtmle | — | — |
-| deep-ltmle-stack | — | — |
-| default-simultaneous-bands | — | — |
-| dose-response | — | — |
-| dose-response-near-floor | — | — |
-| dose-response-npcausal | — | — |
-| canonical-drtmle | — | — |
-| composite-missing-drtmle | — | — |
-| drtmle-foldwise | — | — |
-| drtmle-foldwise-n1500 | — | — |
-| mar-drtmle | — | — |
-| multi-arm-mar-drtmle | — | — |
-| ctmle-oat-per-arm | — | — |
-| ctmle-oat-per-arm-strata-missing | — | — |
-| drtmle-one-wrong | — | — |
-| canonical-stratified-drtmle | — | — |
-| eliminated-competing-events | — | — |
-| ep-assessment | — | — |
-| ep-cate | — | — |
-| ep-crr | — | — |
-| ep-outcome-types | — | — |
-| evalue-limit-coverage | — | — |
-| few-cluster-adaptive-learners | — | — |
-| few-cluster-arm-means | — | — |
-| few-cluster-arm-means-cross-fitted-ltmle | — | — |
-| few-cluster-cross-fitted-ltmle | — | — |
-| few-cluster-floor-cross-fitted-ltmle | — | — |
-| few-cluster-floor-stacked | — | — |
-| few-cluster-floor-tmle | — | — |
-| few-cluster-fold-variance | — | — |
-| few-cluster-longitudinal-designs | — | — |
-| few-cluster-longitudinal-msm | — | — |
-| few-cluster-point-estimands | — | — |
-| fold-evaluated-strata | — | — |
-| full-refit-bootstrap-and-derived-contrasts | — | — |
-| hazard-msm | — | Hazard route excluded. 0 withheld, 0 widened, 0 label changes on that route |
-| hazard-mtp | — | Hazard route excluded. 0 withheld, 0 widened, 0 label changes on that route |
-| hazard-multinode | — | Hazard route excluded. 0 withheld, 0 widened, 0 label changes on that route |
-| hazard-time-varying | — | Hazard route excluded. 0 withheld, 0 widened, 0 label changes on that route |
-| hazard-time-varying-multinode | — | Hazard route excluded. 0 withheld, 0 widened, 0 label changes on that route |
-| in-sample-design-width | — | — |
-| in-sample-design-width-clusters | — | — |
-| in-sample-design-width-events | — | — |
-| in-sample-design-width-longitudinal | — | — |
-| inverse-weight-calibration | — | — |
-| inverse-weight-calibration-families | — | — |
-| inverse-weight-calibration-longitudinal | — | — |
-| longitudinal-repeated-ipsi | — | — |
-| isotonic-binding | — | — |
-| known-treatment-mechanism | — | — |
-| known-treatment-mechanism-drtmle | — | — |
-| known-node-mechanisms | — | — |
-| known-mechanism-sample-weights | — | — |
-| known-score-att | — | — |
-| learned-regimen-ltmle | — | — |
-| learned-regimen-ltmle-three-node | — | — |
-| learned-regimen-ltmle-three-node-adaptive | — | — |
-| learned-rule-arms | — | — |
-| learned-rule-compositions | — | — |
-| learned-rule-contrast | — | — |
-| learned-rule-contrast-comparators | — | — |
-| learned-rule-cvtmle | — | — |
-| learned-rule-cvtmle-boundary | — | — |
-| learned-rule-ep | — | — |
-| learned-rule-ep-declared | — | — |
-| learned-rule-fold-covariance | — | — |
-| learned-rule-in-sample | — | — |
-| learned-rule-intermediate | — | — |
-| learned-rule-learners | — | — |
-| learned-rule-optimal-compositions | — | — |
-| learned-rule-optimal-regret | — | — |
-| learned-rule-optimal-value | — | — |
-| learned-rule-ovb-limits | — | — |
-| learned-rule-split-mean | — | — |
-| learned-rule-stacked | — | — |
-| learned-rule-strata | — | — |
-| learner-assessment-dose | — | — |
-| learner-assessment-families | — | — |
-| learner-assessment-longitudinal | — | — |
-| learner-assessment-point | — | — |
-| learner-assessment-reassignment | — | — |
-| clustered-cross-fitted-ltmle | — | — |
-| clustered-tmle | — | — |
-| canonical-ltmle-crossfit | — | primary above |
-| canonical-ltmle-competing | — | — |
-| canonical-ltmle-competing-crossfit | — | — |
-| cross-fitted-longitudinal-msm | — | — |
-| canonical-ltmle-survival-crossfit | — | primary above |
-| deterministic-regimes | — | — |
-| shift-policies | — | — |
-| long-horizon-categorical-ltmle | — | — |
-| long-horizon-ltmle | — | — |
-| long-horizon-sdr | — | — |
-| longitudinal-calibration | — | — |
-| longitudinal-incremental-dropout | — | — |
-| longitudinal-mtp | — | — |
-| longitudinal-repeated-crossfit | — | — |
-| longitudinal-sdr | — | three primary streams above |
-| canonical-ltmle | — | primary above |
-| clustered-few-cluster-tmle | — | — |
-| longitudinal-msm | — | primary above |
-| longitudinal-repeated-outcome | — | primary and partial properties above |
-| canonical-ltmle-survival | — | primary above |
-| marginal-bound-limit-coverage | — | — |
-| mediation-incremental | 2400 | — |
-| mediation-incremental-slow-g | 400 | — |
-| mediation-static | 2400 | — |
-| missingness-tilt-inference | — | — |
-| mtp-boundaries | — | — |
-| mtp-density-tails | — | — |
-| mtp-policy-variance | — | — |
-| mtp-pricing | — | — |
-| mtp-pricing-censored | — | — |
-| mtp-tuning | — | — |
-| mtp-tuning-extensions | — | — |
-| canonical-multi-arm-ctmle-oat | — | — |
-| canonical-multi-arm-ctmle-selector | — | — |
-| canonical-multi-arm-drtmle | — | — |
-| multi-arm-drtmle-foldwise | — | — |
-| canonical-multi-arm-tmle | — | — |
-| incremental-interventions | — | — |
-| longitudinal-incremental | — | — |
-| canonical-stratified-incremental-msm | — | — |
-| omitted-variable-bound-se | — | — |
-| omitted-variable-bound-plugin-se | — | — |
-| option-markov-order | — | — |
-| option-outcome-by-arm | — | — |
-| option-patience | — | — |
-| option-ratio-trim | — | — |
-| option-ratio-trim-hazard | — | — |
-| option-stopping-ltmle | — | — |
-| option-stopping-point | — | — |
-| option-treatment-adjustment | — | — |
-| outcome-floor-targeting | — | — |
-| ovb-limit-coverage | — | — |
-| ovb-limit-default-level | — | — |
-| ovb-limit-plain | — | — |
-| parametric-gformula | — | — |
-| point-mtp-tuning | — | — |
-| point-shift-learned-density | — | — |
-| point-treatment-survival | — | — |
-| point-treatment-survival-crossfit | — | — |
-| point-survival-curve | — | — |
-| point-survival-curve-crossfit | — | — |
-| point-survival-hazard | — | Hazard route excluded. 0 withheld, 0 widened, 0 label changes on that route |
-| point-treatment-survival-policies | — | — |
-| policy-point-mtp | — | — |
-| projection-compositions | — | — |
-| projection-evidence | — | — |
-| projection-methods | — | — |
-| projection-thin-cells | — | — |
-| refuter-calibration-band | — | — |
-| refuter-calibration-continuous-survival | — | — |
-| refuter-calibration-longitudinal | — | — |
-| refuter-calibration-point | — | — |
-| refuter-sampled | — | — |
-| repeated-crossfit-tmle | — | — |
-| replicate-thin-projections | — | — |
-| replicate-weight-ltmle | — | — |
-| replicate-weight-tmle | — | — |
-| riesz-direct | — | — |
-| riesz-point | — | — |
-| riesz-regimen | — | — |
-| riesz-weak-overlap | — | — |
-| score-assessment | 2000 | — |
-| score-assessment-compositions | 2400 | — |
-| longitudinal-repeated-sdr | — | gated stop above |
-| separable-effects | — | — |
-| sequential-baselines | — | — |
-| small-sample-wald | — | — |
-| snmm-clustered-thin | — | — |
-| snmm-few-rows | — | — |
-| snmm-near-floor | — | — |
-| stochastic-categorical-ltmle | — | — |
-| stochastic-regimes | — | — |
-| stratified-drtmle-foldwise | — | — |
-| structural-nested-mean-repeated | — | — |
-| structural-nested-mean | — | — |
-| survival-calibration-continuous | — | — |
-| survival-calibration-local | — | — |
-| survival-ctmle | — | — |
-| survival-dr-tmle | — | — |
-| survival-node-bounds | — | — |
-| targeting-curves | — | — |
-| canonical-tmle | — | — |
-| canonical-cvtmle | — | — |
-| point-msm | — | — |
-| canonical-stratified-tmle | — | — |
-| canonical-stratified-msm-identity | — | — |
-| cde-tmle | 6400 | — |
-| learned-weighted-tmle | — | — |
-| mar-tmle | — | — |
-| stacked-mar-arm-indexed-cvtmle | — | — |
-| mar-attributable-tmle | — | — |
-| mar-natural-course-tmle | — | — |
-| stacked-mar-natural-course-cvtmle | — | — |
-| weighted-tmle | — | — |
-| two-phase-tmle | — | — |
-| two-phase-tmle-small | — | — |
-| variable-importance | — | — |
-| vector-mtp | — | — |
-| weighted-ltmle-crossfit | — | — |
-| weighted-ltmle | — | — |
-| fold-targeted-cvtmle | — | — |
+| longitudinal (66) | screened. Section 2 for the rest | `band-t-reference-stochastic`, `boundary-node-ltmle`, `canonical-categorical-ltmle`, `canonical-categorical-ltmle-crossfit`, `canonical-ltmle`, `canonical-ltmle-competing`, `canonical-ltmle-competing-crossfit`, `canonical-ltmle-crossfit`, `canonical-ltmle-survival`, `canonical-ltmle-survival-crossfit`, `categorical-incremental`, `clustered-cross-fitted-ltmle`, `cross-fitted-longitudinal-msm`, `cumulative-bound-omission`, `cumulative-bound-rate`, `deep-ltmle-stack`, `eliminated-competing-events`, `few-cluster-arm-means-cross-fitted-ltmle`, `few-cluster-cross-fitted-ltmle`, `few-cluster-floor-cross-fitted-ltmle`, `few-cluster-longitudinal-designs`, `few-cluster-longitudinal-msm`, `full-refit-bootstrap-and-derived-contrasts`, `in-sample-design-width-longitudinal`, `inverse-weight-calibration-longitudinal`, `isotonic-binding`, `known-node-mechanisms`, `learned-regimen-ltmle`, `learned-regimen-ltmle-three-node`, `learned-regimen-ltmle-three-node-adaptive`, `learner-assessment-longitudinal`, `long-horizon-categorical-ltmle`, `long-horizon-ltmle`, `long-horizon-sdr`, `longitudinal-calibration`, `longitudinal-incremental`, `longitudinal-incremental-dropout`, `longitudinal-msm`, `longitudinal-mtp`, `longitudinal-repeated-crossfit`, `longitudinal-repeated-ipsi`, `longitudinal-repeated-outcome`, `longitudinal-repeated-sdr`, `longitudinal-sdr`, `mtp-boundaries`, `mtp-policy-variance`, `mtp-pricing`, `mtp-pricing-censored`, `mtp-tuning`, `mtp-tuning-extensions`, `option-markov-order`, `option-ratio-trim`, `option-stopping-ltmle`, `parametric-gformula`, `point-treatment-survival`, `point-treatment-survival-crossfit`, `point-treatment-survival-policies`, `refuter-calibration-longitudinal`, `replicate-weight-ltmle`, `riesz-regimen`, `separable-effects`, `sequential-baselines`, `stochastic-categorical-ltmle`, `vector-mtp`, `weighted-ltmle`, `weighted-ltmle-crossfit` |
+| point treatment, screened (59) | screened | `adaptive-iptw`, `adaptive-iptw-pairing`, `adaptive-iptw-regime-missing-crossfit`, `adaptive-iptw-repeats`, `adaptive-tmle-selective`, `adaptive-tmle-trial`, `asymmetric-wald`, `canonical-cvtmle`, `canonical-stratified-msm-identity`, `canonical-stratified-tmle`, `canonical-tmle`, `cde-tmle`, `clustered-arm-reference`, `ep-outcome-types`, `few-cluster-point-estimands`, `fold-evaluated-cvtmle`, `fold-evaluated-strata`, `fold-targeted-cvtmle`, `inverse-weight-calibration-families`, `known-score-att`, `learned-rule-fold-covariance`, `learned-rule-intermediate`, `learned-rule-optimal-compositions`, `learned-rule-optimal-regret`, `learned-rule-ovb-limits`, `learned-rule-strata`, `learned-weighted-tmle`, `learner-assessment-families`, `learner-assessment-point`, `learner-assessment-reassignment`, `mar-attributable-tmle`, `mar-natural-course-tmle`, `mar-tmle`, `marginal-bound-limit-coverage`, `mediation-incremental`, `mediation-incremental-slow-g`, `mediation-static`, `missingness-tilt-inference`, `omitted-variable-bound-plugin-se`, `omitted-variable-bound-se`, `option-stopping-point`, `outcome-floor-targeting`, `ovb-limit-default-level`, `ovb-limit-plain`, `point-msm`, `projection-evidence`, `projection-thin-cells`, `refuter-calibration-point`, `refuter-sampled`, `repeated-crossfit-tmle`, `replicate-thin-projections`, `replicate-weight-tmle`, `score-assessment`, `score-assessment-compositions`, `small-sample-wald`, `stacked-mar-arm-indexed-cvtmle`, `stacked-mar-natural-course-cvtmle`, `targeting-curves`, `working-model-few-events` |
+| point treatment, yes/no outcome (82) | main runs the check for each estimate that they report, two-arm `att` and `atc` included | `band-t-reference`, `band-t-reference-held-out`, `blip-projection`, `blip-projection-ladder`, `calibration-slope-warning`, `canonical-ctmle-oat`, `canonical-ctmle-selector`, `canonical-ctmle-sequences`, `canonical-drtmle`, `canonical-multi-arm-ctmle-oat`, `canonical-multi-arm-ctmle-selector`, `canonical-multi-arm-drtmle`, `canonical-multi-arm-tmle`, `canonical-stratified-drtmle`, `canonical-stratified-incremental-msm`, `case-control-known-prevalence`, `case-control-known-prevalence-small`, `clustered-few-cluster-tmle`, `clustered-in-sample-tmle`, `clustered-site-composition`, `clustered-tmle`, `clustered-unequal-cvtmle`, `composite-missing-drtmle`, `composite-tmle-targets`, `conditional-projection`, `ctmle-derivative`, `ctmle-oat-per-arm`, `ctmle-oat-per-arm-parametric`, `ctmle-oat-per-arm-parametric-crossfit`, `ctmle-oat-per-arm-parametric-extensions`, `ctmle-oat-per-arm-strata-missing`, `default-simultaneous-bands`, `deterministic-regimes`, `drtmle-foldwise`, `drtmle-foldwise-n1500`, `drtmle-one-wrong`, `ep-assessment`, `ep-cate`, `ep-crr`, `evalue-limit-coverage`, `few-cluster-adaptive-learners`, `few-cluster-arm-means`, `few-cluster-floor-stacked`, `few-cluster-floor-tmle`, `few-cluster-fold-variance`, `in-sample-design-width`, `in-sample-design-width-clusters`, `in-sample-design-width-events`, `incremental-interventions`, `inverse-weight-calibration`, `known-mechanism-sample-weights`, `known-treatment-mechanism`, `known-treatment-mechanism-drtmle`, `learned-rule-arms`, `learned-rule-compositions`, `learned-rule-contrast`, `learned-rule-contrast-comparators`, `learned-rule-cvtmle`, `learned-rule-cvtmle-boundary`, `learned-rule-ep`, `learned-rule-ep-declared`, `learned-rule-in-sample`, `learned-rule-learners`, `learned-rule-optimal-value`, `learned-rule-split-mean`, `learned-rule-stacked`, `mar-drtmle`, `multi-arm-drtmle-foldwise`, `multi-arm-mar-drtmle`, `option-outcome-by-arm`, `option-patience`, `option-treatment-adjustment`, `ovb-limit-coverage`, `projection-compositions`, `projection-methods`, `riesz-direct`, `riesz-point`, `riesz-weak-overlap`, `stochastic-regimes`, `stratified-drtmle-foldwise`, `variable-importance`, `weighted-tmle` |
+| continuous dose (12) | no arms, but for the case-cohort arms of the two `two-phase` studies, whose yes/no outcome main checks | `dose-response`, `dose-response-near-floor`, `dose-response-npcausal`, `learner-assessment-dose`, `mtp-density-tails`, `point-mtp-tuning`, `point-shift-learned-density`, `policy-point-mtp`, `refuter-calibration-band`, `shift-policies`, `two-phase-tmle`, `two-phase-tmle-small` |
+| time to event outside the longitudinal recursion (17) | no code of plan section 3 is on the route | `calibration-columns`, `continuous-survival-bootstrap`, `continuous-survival-bootstrap-cross-fitted`, `continuous-survival-causes`, `continuous-survival-early-interval`, `continuous-survival-functionals`, `continuous-survival-variance`, `continuous-time-longitudinal`, `continuous-time-survival`, `point-survival-curve`, `point-survival-curve-crossfit`, `refuter-calibration-continuous-survival`, `survival-calibration-continuous`, `survival-calibration-local`, `survival-ctmle`, `survival-dr-tmle`, `survival-node-bounds` |
+| hazard (7) | excluded by the plan's scope | `hazard-msm`, `hazard-mtp`, `hazard-multinode`, `hazard-time-varying`, `hazard-time-varying-multinode`, `option-ratio-trim-hazard`, `point-survival-hazard` |
+| structural nested means (5) | X327's | `snmm-clustered-thin`, `snmm-few-rows`, `snmm-near-floor`, `structural-nested-mean`, `structural-nested-mean-repeated` |

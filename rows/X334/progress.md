@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: merge stopped by a blocker in the rule ([registered-reading.md](registered-reading.md)). Hold set.
+- State: plan final, build not started. The merge was stopped by a blocker in the rule ([registered-reading.md](registered-reading.md)). Hold set.
 - Branches: `codex/x334` in cleverly-tmle, at `d68f6ab2`. `claude/project-thread-8cr0rq` holds the study run and its registration on top.
-- Open PRs: cleverly-tmle 1361.
+- Open PRs: cleverly-tmle 1361. It conflicts with main, and its CI is red at `d68f6ab2`: the hold, the docs check (pages to update or waive in the body), and the missing return type of the study driver. The last is fixed at `f850083a` on the second branch.
 - Running jobs: none. The scan of the registered contrasts is complete.
-- Open decisions: which form the repair takes ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)).
-- Next step: revise the plan's added variance, then challenge, build, rerun the study.
+- Open decisions: none. On 2026-12-29 Eric chose form A ([forms](registered-reading.md#what-the-simplest-safe-forms-would-cost)) and accepted the limit 1.3 although its test on fresh draws failed ([plan](plan.md#how-the-limit-of-the-flag-was-set-and-tested)).
+- Next step: the plan (rev 19) is final. Build from `codex/x334` with main merged first, declare the three studies, review, run ([order](plan.md#8-order-of-work)).
 
 ## Plan review passes
 
@@ -20,3 +20,11 @@ Moved from the log of row.md, 2026-12-29.
 - 2026-12-28: fifth pass: 1 blocker, 1 major, 3 minors, 1 nit ([review](plan-review-5.md)). Two parts of the deciding rows with unlike treatment chances still hid the variance. Plan rev 6 orders the rows by weight. It also takes a finding of X352: two policies with a low correlation fail today too, so MOVER stays only for means that share no row. Over 9,749 laws 90 are under .93, from 2,156 with today's interval.
 - 2026-12-28: sixth pass: 1 blocker, 3 minors, 1 nit ([review](plan-review-6.md)). Two parts of the deciding rows with one treatment chance and unlike risks still hid the variance when the treatment model is constant. Plan rev 7 also orders the rows by the predicted outcome. Over 9,749 laws 27 are under .93, from 2,156 with today's interval.
 - 2026-12-28: seventh pass: no blocker, no major, 3 minors, 1 nit ([review](plan-review-7.md)). Plan rev 8 closes them by text and tests. The plan at commit `3edd4ebb96d7598aec95187cb7f1eb19503eb912` waits for independent review.
+
+## Plan revisions during the build
+
+Moved from the log of row.md, 2026-12-29.
+
+- 2026-12-28: plan rev 11 answers three questions of the build: which chance to be observed orders the units and what to do where a fit has none at the other level, the one repeated-split route that records its two means (the mean over splits of a learned rule), and when the groups with a low r are decided. The first two define cases that rev 10 left open, so the review of the finished change reads them.
+- 2026-12-28: plan rev 12 defines the groups for separable effects, which rev 11 left open: one group per cause's hazard, level and sign, and one trial per unit and visit. The labels stay. Lowest coverage .9395 on the rerun laws, against .442 with nothing added. The review of the finished change reads this definition too.
+- 2026-12-28: plan rev 13 sets the fold weights in the record of a fold-average policy: the estimate's own. The build at `e33d5e535` differs, and its added variance is too small there. The repair is under way. The review reads rev 11 to 13.

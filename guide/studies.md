@@ -84,8 +84,8 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   branch, and open or update the results PR. It never changes code, thresholds, seeds, tests or
   artifacts, and never reruns to change a result;
 - a `Scratch:` line naming every folder the run writes outside the repo (`--output`, `--cache`,
-  the driver's run scratch, logs), and a last step that deletes each one once the results are
-  pushed ([scratch and caches](#scratch-and-caches));
+  the driver's run scratch, logs) and its snapshots in cloud storage, and a last step that deletes
+  each one once the run is finished ([scratch and caches](#scratch-and-caches));
 - the push fallback: when `git push` fails server-side ("commit_refs"), push the files through
   the REST git data API ([environment](environment.md#cloud-sessions)).
 
@@ -180,10 +180,14 @@ someone notices a full disk.
 - **Name it.** Each brief, and the "Running jobs" line of `progress.md`, carries a
   `Scratch: <path>, <path>` line for every folder outside the repo the job writes, on whichever
   machine. A runner that picks a folder at run time adds it to its report.
-- **Delete at the end of the job.** A runner's last step, after its results are pushed and the
-  row thread confirmed receipt, deletes its `Scratch:` folders. A declared run with `--keep-cache`
-  keeps its run scratch for audit until its results PR merges; the row thread (or the local queue
-  thread, for a local job) then deletes it. A subagent deletes its `{SCRATCH}` before it returns,
+- **Delete when the run is finished.** Eric, 2026-12-29: "always delete leftover run files when
+  finished". A run is finished when its results are merged and checked, and nothing still reads its
+  files. The row thread says so, and whoever ran the job then deletes its `Scratch:` folders and its
+  snapshots in cloud storage, without asking again. If that thread has closed, the row thread
+  deletes them, the local queue thread those on the local machine, and the VM operator the
+  snapshots. Delete by exact name, only what this run wrote, and list what is left afterwards. If a
+  permission check blocks the deletion, report it and ask Eric; do not record it as done. A subagent
+  deletes its `{SCRATCH}` before it returns,
   unless its report cites a file there. A throwaway clone goes later, when the run is registered,
   and only after [its checks](environment.md#throwaway-clones-for-bulk-data).
 - **Delete at row close.** `tools/plans.py close-row` prints every `Scratch:` line in the row's

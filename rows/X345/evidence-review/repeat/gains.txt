@@ -1,0 +1,3 @@
+1000 500
+476 ConfidenceInterval(low=np.float64(0.9294192037426702), high=np.float64(0.9690068312064947))
+480 ConfidenceInterval(low=np.float64(0.9388973906117553), high=np.float64(0.9753986879144546))
