@@ -1,9 +1,9 @@
 ---
 priority: S1
 title: [Withhold the interval of an estimate that reads a treatment arm whose cost never varies](scope.md)
-status: reviewed and repaired at cleverly-tmle `904a210b`; merges when CI is green
+status: done; merged as cleverly-tmle PR 1368 (`fcae02df`)
 owner: local builds, until the review thread takes the row to its merge
-next: merge cleverly-tmle PR 1368 and close the row
+next: none
 ---
 
 ## Log
@@ -26,3 +26,4 @@ next: merge cleverly-tmle PR 1368 and close the row
 - 2026-12-30: built by plan rev 8 on `codex/x345` ([report](build-report-rev-8.md)). Two questions for the review: the diagnostic standard error of a withheld ATT (T1), and simulated confounding of an ATT without an interval (T18). Full CI runs on the pull request.
 - 2026-12-30: the [independent review](independent-review.md) of the finished change at `9318aa3d` found 0 blockers, 1 major and 2 minors. Major: rounding in a weighted targeting curve gives a group the rows above it, so its interval is shown beside a constant arm in 10 of 20 fits. Both questions of the build are answered: no change.
 - 2026-12-30: the [repair](repair-report.md) at `904a210b` was checked by the reviewer: all 3 findings are fixed. Hold cleared.
+- 2026-12-30: merged as cleverly-tmle PR 1368 (`fcae02df`), every CI job green. No study was run. The review of the finished change confirmed 0 blockers, 1 major and 2 minors; one repair run fixed them.
