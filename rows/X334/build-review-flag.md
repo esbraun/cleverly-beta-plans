@@ -2,7 +2,7 @@
 
 Head `61b1a14a` of `codex/x334`, against plan rev 19, section 3, item 7 and T14. Merge of main read separately at `5207cf10`.
 
-**Result:** 0 blockers, 0 majors, 4 minors. All go back in one repair run. The study declarations are not part of this reading.
+**Result:** 0 blockers, 1 major, 4 minors. All go back in one repair run. The major was reported from outside this review and confirmed here. The study declarations are not part of this reading.
 
 ## Findings
 
@@ -10,6 +10,12 @@ Head `61b1a14a` of `codex/x334`, against plan rev 19, section 3, item 7 and T14.
 2. `to_dict()["influence_curve_std_err"]` holds the reported SE and not that of the curve, on a policy-weighted fit with an added part. The builder reported it as an open question. The field is to be the SE of the curve on every fit.
 3. The note of the bootstrap speaks of a node with one value also for a difference of two policies.
 4. Two mutations pass the three test files of the flag: no flag on a contrast of a flagged contrast, and none on a transform of one ([script](evidence-review/flag-build/mut19.py)). T14 tests that route on a repeated fit alone. The restricted-mean call passes `reported_inputs`, which are risks and never flagged, so it does nothing.
+
+5. **Major: `AdaptiveIPTW` contrasts of two policies read `supported` without the check** ([X396](../X396/scope.md)). Its targets record neither bounds nor the two means, so the constructor returns before the label for a missing record. Plan section 3, item 6, asks for `experimental` there. This review missed it: it read the routes that hold a record.
+   - **Repair in this row:** the label, for a difference of two regimes that share a row, on a yes/no outcome. The means and static pairs keep theirs. No number changes.
+   - **Not in this row:** the added variance. The records can be formed, but the interval needs its own search. On 400 fits a law ([script](../X396/evidence/aiptw_rule.py)), the normal interval with the added part covers .980, .920 and .978, against .828, .918 and .902 without it. The estimator has no outcome model for the third set of cuts, and its curve is not that of the searches. X396 stays open for it.
+   - **Other routes:** one case of each of the 215 support rows with a yes/no outcome that can hold two policies was fitted ([script](evidence-review/flag-build/record_scan.py), [rows](evidence-review/flag-build/record_scan.jsonl)). Four rows report `supported` differences without a record beside the medians of G44, which the flag covers: `AI.known_regimes.targeted`, `.one_step` and their `.repeated` forms. Eight rows could not be read: `T16.dose_logit`, `T20`, `T48`, `T49.intermediate`, `T50.intermediate`, two of `G65` and `G68`. By the code, `T20` and `T48` take the record that every policy fit of `TMLE` gets. The scan reads one fit a row, so it does not show every option.
+   - **Studies:** none of the three declared studies fits `AdaptiveIPTW`, so no run waits or is repeated.
 
 ## What was checked
 
