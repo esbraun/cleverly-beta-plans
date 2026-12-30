@@ -1,10 +1,9 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: plan rev 4 waits for an independent review of one rule, the refusal of a lost difference; statistical
-owner: plan thread of X381 (claimed 2026-12-30)
-next: the review of that rule in [plan rev 4](plan.md) (section 2, "When the difference is lost") at cleverly-tmle `fcae02df`, then the build
-hold: no build, launch or merge until an independent review finds the blocker of [independent-plan-read-rev3.md](independent-plan-read-rev3.md) repaired
+status: plan rev 4 final, ready to build, local builds; statistical
+owner: local builds (build), queued
+next: the build from [plan rev 4](plan.md) at cleverly-tmle `fcae02df`, with the replay of its section 5, then the independent review of the finished change
 ---
 
 ## Log
@@ -30,3 +29,4 @@ hold: no build, launch or merge until an independent review finds the blocker of
 - 2026-12-30: the [closing read of rev 3](independent-plan-read-rev3.md): not closed, 1 blocker, nothing else. The [check](independent-plan-read-rev3-check.md) confirms it.
 - 2026-12-30: the blocker that the closing read found: the refusal does not see where the noise is. With scores 1e-12 apart and noise a thousand times larger on some rows, 59 of 60 fits read `supported` and 52 miss.
 - 2026-12-30: [plan rev 4](plan.md). The refusal also reads the error that the lost part can leave, in standard errors of the row. It refuses every wrong fit of the closing read and none of 6,442 practical comparisons. If the next read finds this rule wrong too, there is no further round on it: `compare=` is refused for every pair whose gap is so small that a direction was dropped, by a plain threshold on the gap, and the finer rule gets a row of its own.
+- 2026-12-30: the [read of plan rev 4](independent-plan-read-rev4.md): the blocker is closed and the hold can be cleared, 0 blockers, 0 majors, 3 minors. The [check](independent-plan-read-rev4-check.md) reran its scripts and confirms the three. They are wording, and are in the plan. Hold lifted on that finding.

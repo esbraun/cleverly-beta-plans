@@ -2,10 +2,10 @@
 
 ## Current state
 
-- State: [plan rev 4](plan.md) answers the [closing read of rev 3](independent-plan-read-rev3.md) ([check](independent-plan-read-rev3-check.md)). An independent review of one rule is left, the refusal of a lost difference.
+- State: [plan rev 4](plan.md) is final. The [read of it](independent-plan-read-rev4.md) closed the last blocker ([check](independent-plan-read-rev4-check.md)). Ready to build.
 - Branches, PRs and running jobs: none. The trial is [prototype.patch](probes/fourth/prototype.patch), against cleverly-tmle `fcae02df`.
-- Open decisions: none. The fallback, if that review finds the rule wrong, is in the last line of the log in [row.md](row.md).
-- Next step: check that review by running its scripts. With the rule accepted and the hold cleared, the build can start.
+- Open decisions: none.
+- Next step: the build, in the order of section 8 of the plan.
 
 ## Log
 
@@ -20,3 +20,4 @@
 - 2026-12-30: independent review: stop. All nine findings confirmed. Second trial and [probes](probes/fourth/README.md), plan rev 2 on the merge of X345.
 - 2026-12-30: second review: amend. All six findings confirmed. The refusal of a lost difference, its sweep and coverage, the strict replay comparison, plan rev 3.
 - 2026-12-30: closing read of rev 3: one blocker, confirmed. The lost part is read in standard errors, [attacked](probes/fifth/laws.md) in 19 laws, plan rev 4.
+- 2026-12-30: read of rev 4: closed. Three minors of wording written in, hold lifted.
