@@ -12,7 +12,7 @@ for s in sorted(os.listdir(B)):
         if h['error']!=b['error']: st['err']+=1
         key=lambda r:(r.get('property'),r.get('cell'),r.get('scenario'),r.get('estimand'),r.get('implementation'),r.get('band'))
         hr=h['rows'];br=b['rows']; moved=len(hr)!=len(br) or h['error']!=b['error']
-        for x,y in zip(hr,br):
+        for x,y in zip(hr,br):  # rows in one order
             st['rows']+=1; se=num(y.get('std_error')); 
             dif={k for k in set(x)&set(y)-ID if 'seconds' not in k and x[k]!=y[k] and not (isinstance(x[k],float) and isinstance(y[k],float) and (math.isnan(x[k]) and math.isnan(y[k]) or abs(x[k]-y[k])<=1e-9*max(1,abs(y[k]))))}
             if dif:

@@ -26,6 +26,12 @@ intervals change whether they cover (net 5 fewer), none is newly withheld, and t
 **Floors left uncovered.** Of the 470 shipped entries below 40, X385 puts 281 at 40 and X353 measures the 177 static ones. Left: the 12 coefficients of the continuous
 designs in `few-cluster-longitudinal-msm`.
 
+**`few-cluster-longitudinal-msm` moved too.** Same reading at 8 clusters for all designs, and at all five counts for the two continuous designs
+([msmpair.py](evidence/msmpair.py), [reading](evidence/msmpair.out)). All 16,448 matched committed estimates are equal before the merge; their standard errors differ,
+because of X319. After the merge 13,335 of 29,928 estimates differ. At or above the floors 719 of 13,700 move, by at most .0018 standard errors, and no interval changes whether it
+covers. On the continuous designs 30 of 6,000 move, by at most .0003 standard errors, and the standard errors stay within .02%, so X337 gives no doubt about their 12 floors. The study
+is in `reruns-pending.md` already, whose row names X319 alone and says that no estimate moves.
+
 **How the other studies are read.** `reach.py` ranks the committed draws of each cell by estimate and standard error and fits the extremes at the merge, recording how near any
 prediction in targeting comes to 0 or 1. The old limit acts only below .0005. Draws that come below .002, and five others a study, are fitted before the merge too. So far no draw that
 stays above .0005 moved.
@@ -37,3 +43,4 @@ One dated entry per step, newest last.
 - 2026-12-30: row opened.
 - 2026-12-30: cause of the miss found in the screen's archive (`claude/project-thread-shyx50-ckpt` at `38318610`).
 - 2026-12-30: the paired reading of the designs study is done; X353, X385 and the independent-review thread are told.
+- 2026-12-30: the working-model study read; 97 of 127 other studies fitted at the merge.

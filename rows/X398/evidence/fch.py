@@ -12,6 +12,7 @@ def one(w,out,key,a,b):
     if os.path.exists(p): return
     x=D.key_rows(tuple(key),stream="property",replicates=b,first=a,requested=b,spec=spec(w))
     json.dump(x.attrs["lost"],open(p[:-8]+".lost.json","w"),default=str); x.attrs={}
+    if "cell" not in x: x=pd.DataFrame({"cell":pd.Series(dtype=str),"replicate":pd.Series(dtype=int)})  # every draw lost
     x=x[x.cell.str.endswith("__t_reference")]; keep=[c for c in("cell","replicate","n","estimate","std_error","covered","reference_df","withheld","half_width","kind","package_kind","truth","cpu_seconds") if c in x]
     x[keep].to_parquet(p+".tmp"); os.replace(p+".tmp",p)
 if __name__=="__main__":
