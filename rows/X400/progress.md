@@ -7,7 +7,7 @@
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: build, once X394's shared duplicate check exists.
+- Next step: build, with `_check_parameter_names`, on main since PR 1374.
 
 ## Log
 
