@@ -371,3 +371,19 @@ The short simulation cannot establish nominal coverage. I did not derive censori
 - PowerShell with `Get-Content`, `Select-Object`, `Select-String`, `Get-ChildItem`, `Get-Item`, `Get-Command`, `Get-Date`, `Set-Location`, `New-Item`, `Tee-Object`, `Get-Process`, `Stop-Process` for the slow review run, .NET file I/O and `rg`.
 - `git -C tmle rev-parse HEAD`, `git -C tmle --no-optional-locks status --short`, `git -C tmle diff 3e2fe8ff...HEAD`, `git -C tmle diff --stat` on the reviewed range, `git -C tmle archive -o <archive> <revision> src tests/unit`, `tar -xf <archive> -C <copy>`.
 - Python 3.13 with bytecode disabled and the selected source and repository roots first on `PYTHONPATH`. Ran `python -u <script>.py <tree>` and `python -u batch.py <tree> <scripts>` with NumPy, pandas, SciPy, scikit-learn, cleverly and individual test functions using pytest monkeypatches.
+
+
+## Answers, 2026-12-30
+
+All eight findings were reproduced with the review's scripts at `df3c1b3d`. Seven are adopted in cleverly-tmle #1369, one has a row of its own.
+
+| finding | answer |
+| --- | --- |
+| blocker, replay loses sparse support | adopted. `_refit_bound` labels the levels that a contrast holds and the report drops, then removes them again. `_fitted_replay_matches` compares the name, label and evidence of each copy. `loss.py` gives equal labels for the fit and the replay |
+| blocker, a contrast overwrites a level | confirmed, older. [X392](../X392/scope.md), because it changes which fits are admitted |
+| major, replay keys of dropped contrasts | adopted. The study report drops them with the estimates. `dangling.py` passes |
+| major, g-formula with incomplete declarations | adopted. The list and the fit call one check, `_check_gformula_plans` |
+| major, g-formula with a three-arm tilt | adopted, by the same check. The mixed visit, which the fit also always refuses, is added |
+| major, the test misses the report and the hidden rows | adopted. The test reads the report, and a second test replays study reports that drop the levels |
+| minor, a later tilt on a held design | adopted. Identification refuses the plan. With one cause, `available_methods()` itself stopped on it before |
+| minor, the IPSI advice on horizons | adopted in the refusal and on the page |

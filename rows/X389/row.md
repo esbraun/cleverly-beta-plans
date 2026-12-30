@@ -1,12 +1,13 @@
 ---
 priority: S3
 title: [Correct four wrong rows in the list of methods](scope.md)
-status: built on `claude/project-thread-4peqwa`; waiting for independent review
+status: independent review answered in cleverly-tmle #1369; waiting for the second read
 owner: local builds
-next: the independent review of the change, then the merge
+next: the second read of the repairs at `5efe218d`, then the merge
 ---
 
 ## Log
 
 - 2026-12-30: X389 opened.
 - 2026-12-30: opened from the second review of batches E and N ([report](batch-e-n-review.md)) and built.
+- 2026-12-30: the [independent review](../X389/independent-change-review.md) requested changes. Its findings on this change are repaired at `5efe218d`; the older clash of names is [X392](../X392/scope.md).
