@@ -24,6 +24,20 @@ def status(call):
     except Exception as x: return ["error", type(x).__name__, str(x)[:80]]
     return [e.psi, e.plugin_std_error, e.inference, e.support.label]
 fh = open(out, "w")
+def same(x, y):
+    """Bit for bit: every field of the two estimates but the record and, for a function, its status and label."""
+    import dataclasses, pickle
+    f = lambda e: {k: v for k, v in vars(e).items() if k not in ("all_failed", "inference", "support", "reference_df", "small_sample_df", "acceleration", "bootstrap", "design_status")}
+    a, b = f(x), f(y); return a.keys() == b.keys() and all(pickle.dumps(a[k]) == pickle.dumps(b[k]) for k in a)
+SEEN = []
+if which == "proto":
+    import dataclasses, cleverly.longitudinal.estimator as E
+    real = E._with_all_failed
+    def watched(data, estimates, contributors):
+        after = real(data, estimates, contributors)
+        SEEN.append(list(estimates) == list(after) and all(same(estimates[k], after[k]) and (estimates[k].inference, estimates[k].support, estimates[k].reference_df) == (after[k].inference, after[k].support, after[k].reference_df) for k in estimates))
+        return after
+    E._with_all_failed = watched
 for i in range(R):
     g = np.random.default_rng([seed, i]); d, K, cs, static, wt, f = draw(g)
     reg = {"one": 1, "ctl": 0} if static else REG; lab = "one" if static else "rule"
@@ -32,11 +46,12 @@ for i in range(R):
     ends = [c for c in cs if (d.loc[keep, f"{c}{K}"] == 1).any()]
     base = dict(reference="ctl", horizons=list(range(1, K + 1)), n_folds=1, treatment_learner=LogisticRegression(), outcome_learner=T2())
     base.update(dict(survival_model="hazard") if model == "hazard" else dict(pseudo_learner=LinearRegression()))
+    if len(sys.argv) > 6: base["tol"] = float(sys.argv[6])   # a deliberate change of the fit, for control.py
     row = dict(i=i, n=len(d), K=K, declared=cs, static=static, wt=wt, full=full, seen=ends)
     for tag, outcome in (("causes", {c: [f"{c}{k+1}" for k in range(K)] for c in cs}), ("any", [f"E{k+1}" for k in range(K)])):
         try: r = LTMLE(reg, **base).fit(d, outcome=outcome, treatment="A", baseline=["W"], weights="wt")
         except Exception as x: row[tag] = [type(x).__name__, str(x)[:100]]; continue
-        q = {k: status(lambda: e) for k, e in r.estimates.items()}
+        q = {k: status(lambda: e) for k, e in r.estimates.items()}; row[tag + ' converged'] = bool(r.converged)
         if tag == "causes":
             N = [f"cif_regimen[{lab}, {c} @ t={K}]" for c in cs]; D = [f"ate_regimen[{lab} vs ctl, {c} @ t={K}]" for c in cs]
             q["T"] = status(lambda: r.contrast(lambda x: float(x.sum()), N, scale="level")); q["dT"] = status(lambda: r.contrast(lambda x: float(x.sum()), D))
@@ -49,4 +64,10 @@ for i in range(R):
             q["T"] = q[f"risk_regimen[{lab} @ t={K}]"]; q["dT"] = q[f"ate_regimen[{lab} vs ctl @ t={K}]"]
         q["rmst"] = status(lambda: r.rmst(lab, K + 1)); q["drmst"] = status(lambda: r.rmst(lab, K + 1, versus="ctl"))
         row[tag] = q
+        if which == "proto" and tag == "causes":
+            off = dataclasses.replace(r, estimates={k: dataclasses.replace(e, all_failed=()) for k, e in r.estimates.items()}) if any(e.all_failed for e in r.estimates.values()) else r
+            H = [k for k in r.estimates if "ate" not in k and k.startswith("cif")]
+            fs = [lambda x: float(x.sum()), lambda x: float(np.log(x[0] + x[1])), lambda x: float(x[0] - x[-1]), lambda x: float((x ** 2).sum())]
+            row["exact"] = bool(SEEN and all(SEEN) and all(same(r.contrast(h, H), off.contrast(h, H)) for h in fs) and same(r.rmst(lab, K + 1), off.rmst(lab, K + 1)))
+            SEEN.clear()
     fh.write(json.dumps(row) + "\n"); fh.flush()
