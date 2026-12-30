@@ -1,0 +1,6 @@
+5 10 ('supported', 0, 7) ('experimental', 0, 7) ('supported', 0, 7) ('experimental', 0, 7)
+5 100 ('supported', 0, 7) ('experimental', 0, 7) ('supported', 0, 7) ('experimental', 0, 7)
+104 0.1 ('supported', 0, 7) DataError ('supported', 0, 7) DataError
+108 0.01 ('supported', 0, 7) ('experimental', 1, 7) ('supported', 0, 7) DataError
+155 0.1 ('supported', 0, 7) ('experimental', 1, 7) ('supported', 0, 7) ('experimental', 1, 7)
+done
