@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [Repair the ratio of two policies that differ on few rows](scope.md)
-status: waiting for independent review of plan rev 10, its two blockers and the tilted bounds alone (plan commit `11b4980b8db1`)
+status: waiting for a comparison of plan rev 11 with the check of the closing read, by a session that did not write it (plan commit `@@HASH@@`)
 owner: thread "Plan fix for ratios of similar policies [X352]"
-next: the fresh read of the two blockers and of section 2, "Tilted bounds"; then the code once X334 is on main
-hold: no code until a fresh independent read closes the two blockers of [independent-plan-review-repeat.md](independent-plan-review-repeat.md) (slopes of the mediation differences; `par` and `paf` with missing outcomes) in plan rev 10
+next: that comparison; then the code once X334 is on main
+hold: no code until plan rev 11 is compared with [the check](independent-plan-read-rev10-check.md) of the closing read (tilted bounds with few responders)
 ---
 
 ## Log
@@ -27,3 +27,4 @@ hold: no code until a fresh independent read closes the two blockers of [indepen
 - 2026-12-30: finding for a new row: the risk ratio of two static arms with a risk of .9 or more and few rows without the outcome covers down to .889 (evidence/static_arms.txt). All 150 package fits of one such law read `experimental`. Corrected later that day: those fits were in sample. With cross-fitting such fits read `supported` and cover down to .915. The row is [X395](../X395/scope.md).
 - 2026-12-30: the [second and last independent round](independent-plan-review-repeat.md) on rev 9: 2 blockers, 4 majors. The [check](independent-plan-review-repeat-check.md) confirms all six. One blocker is wording. The other is real: with missing outcomes the added part of `par` and `paf` is formed from the wrong residual, and `supported` fits cover .893 today and .997 with the repair. Hold set. Who writes rev 10 is open.
 - 2026-12-30: plan rev 10, limited to the six findings of the second round. The added part of `par` and `paf` with missing outcomes takes two residuals and keeps the treatment chance apart from the chance to be observed (`observed_mean` in evidence/ratio_hidden.py). The tilted bounds are measured and take the same groups with one more factor. The tilted `par`, which reads `targeted`, covers .856 to .885 today at a law with a rare treatment and .994 to .996 with the rule (evidence/paf_tilt.txt). New study cell `paf_missing`, with its gates and controls declared. The hold stays until a fresh read closes the two blockers.
+- 2026-12-30: the [closing read](independent-plan-read-rev10.md) of rev 10 closes both blockers and finds a new one: with few responders of one outcome value the tilted bounds of `par` and `paf` are too short (.885 to .894 of `targeted` ones). The [check](independent-plan-read-rev10-check.md) confirms it and its mirror. Plan rev 11 withholds those bounds by a condition fixed before the draws; the shown ones cover .950 or more at 15 laws. The exact interval is the new row [X399](../X399/scope.md). One study control and the labels of `paf_missing` are corrected.

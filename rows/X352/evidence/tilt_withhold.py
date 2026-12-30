@@ -33,7 +33,6 @@ COL=["law","s","gamma","st","today_l","today_h","slope_l","slope_h","exact_l","e
 if __name__=="__main__":
     N,seed=int(sys.argv[1]),int(sys.argv[2]);ks=sys.argv[3:] or list(LAW)
     with get_context("spawn").Pool(4) as P:D=pd.DataFrame([x for y in P.map(one,[(k,i,seed) for k in ks for i in range(N)],chunksize=10) for x in y],columns=COL)
-    D.to_csv("/tmp/x352/r10/last.csv")
     c=lambda f,a:"%.3f (%.3f, %.3f)"%(1-f[a+"_l"].mean()-f[a+"_h"].mean(),f[a+"_l"].mean(),f[a+"_h"].mean()) if len(f) else "-"
     for (k,s,gm),g in D.groupby(["law","s","gamma"],sort=False):
         f=g.dropna(subset=["ratio"]);print(k,s,"gamma %+g"%gm,len(f),g.st.value_counts().to_dict(),"| all: today",c(f,"today"),"slope",c(f,"slope"),"exact",c(f,"exact"),"length exact/slope %.2f"%f.xlen.mean())
