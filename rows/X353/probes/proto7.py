@@ -106,3 +106,8 @@ def with_unseen(e,sh,var,support):
     if e.node is not None and DECIDE=="old" and est.boundary_loadings is boundary_loadings: var=var-e.node.node_variance+SHIPPED.bound(e.node.gradient)
     return _wu(e,sh,var,support)
 est.with_unseen=with_unseen
+import cleverly.inference.results as _res; _an=_res._analytic_variance
+def _analytic_variance(e):
+    """A contrast built later. It reads SHIPPED of the last fit, so call contrast() right after the fit."""
+    v=_an(e); return v if e.node is None or DECIDE!="old" or est.boundary_loadings is not boundary_loadings else v-e.node.node_variance+SHIPPED.bound(e.node.gradient)
+_res._analytic_variance=_analytic_variance

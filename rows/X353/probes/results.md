@@ -252,7 +252,7 @@ At horizon 2: 252 of the flagged estimates read `experimental` and 42 `supported
 
 [proto7.py](proto7.py) adds no cell without a follower, keeps the shipped loading for the cells of X347 and for cells without a follower, and gives the rule for unseen histories (X355) today's variance. `laws7.py` is `evidence-review/laws5.py` with the statuses.
 
-**Statuses.** [cmp.py](cmp.py) `40`: 40 fits of each of five laws, 1,800 estimates, today's form against the rule on the same draw. No status, label or estimate differs, no standard error is smaller, and 512 are larger. With `DECIDE=new`, where X355 reads the new standard error, one estimate changes from `unseen_history_plugin` to `supported` ([flip.py](flip.py)).
+**Statuses.** [cmp.py](cmp.py) `40`: 40 fits of each of five laws, 1,800 estimates, today's form against the rule on the same draw. No status, label or estimate differs, no standard error is smaller, and 512 are larger. These are estimates of the fit. For contrasts built later (`_analytic_variance`) a fresh check forced the cut-off between the two standard errors: with today's variance in both places no status moved, plain, with `id=`, the jackknife, and linearized and refitted replicate weights. With `DECIDE=new`, where X355 reads the new standard error, one estimate changes from `unseen_history_plugin` to `supported` ([flip.py](flip.py)).
 
 **The scripts of the second round** with this prototype: in `threshold.py` every status and number is today's at all eight shares, 0.011 to 0.018. In `limits.py` the fixture gives risk 0, `out_of_range_plugin` and .0094714, as today. In `readers.py` the band and the matrix are as today.
 
@@ -273,7 +273,8 @@ At horizon 2: 252 of the flagged estimates read `experimental` and 42 `supported
 | `swapped` | 1 | 0 | 202 | .005 | 1.000 | .856 | .684 | .885 | .66 | .96 |
 | `static_late` | 2 | .021 | 294 | .255 | 1.000 | .883 | .695 | .918 | .64 | 1.38 |
 
-- X355 withholds most samples with an empty path. In 27 samples it shows an estimate with a positive unseen share, and all 27 cover today. So the cell without a follower of rev 2 to 6 has nothing left to repair.
+- The withheld estimates by reason: `static_late` 21 of 21 for truncated weights (estimates .56 to .61, truth .28). Truncation takes 13 of 38 in `light`, 30 of 84 in `rare`, 34 of 64 in `rare_mid`, 8 of 78 in `rare_high` and 24 of 41 in `rare_low`, and X355 the rest.
+- X355 withholds most samples with an empty path. In 27 samples it shows an estimate with a positive unseen share, and all 27 cover today. On three harder laws, 110 fits each, a fresh check saw 27 more, with coverage of .95 to 1.00. So the cell without a follower of rev 2 to 6 has nothing left to repair.
 - `swapped` covers 24 samples fewer than in section 7, today and with the rule, all without a flagged cell. The library changed between the two runs; the cause was not looked for.
 - Whole study .98. An added standard error ten times as large passes the ceiling of 2 in no resample.
 - Another primary, .01, .1, .2, covers .929 and passes its floor with .91 only. It was dropped for that reason.
