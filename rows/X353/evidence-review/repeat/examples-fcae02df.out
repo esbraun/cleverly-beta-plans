@@ -1,0 +1,26 @@
+fcae02df gap
+fcae02df treated high risk 19 P(no event) 0.13508517176729928 truth 0.2396
+{} (0.008302110393588124, 1.0) clipped risky 19 0.1962895589384339 influence_curve experimental (0.1850848606869382, 0.20799943634512053) (BoundaryNode(level='risk_regimen[plan @ t=2]', node=2, value=0.0, units=4018, bound=0.0009176671511632595),)
+{'ratio_trim': 0.9} (0.008302110393588124, 1.0) clipped risky 0 0.1962895589384339 trimmed_ratio_plugin experimental - (BoundaryNode(level='risk_regimen[plan @ t=2]', node=2, value=0.0, units=4018, bound=0.0009176671511632595),)
+{'g_bounds': (0.25, 1.0)} (0.25, 1.0) clipped risky 19 0.1962895589384339 influence_curve experimental (0.18549123791815708, 0.20755631349134274) (BoundaryNode(level='risk_regimen[plan @ t=2]', node=2, value=0.0, units=4018, bound=0.0009176671511632595),)
+fcae02df routes353
+replicate
+positive 1609 zero-weight survivors 0
+replicates 0.0002248264506208284 total minus node 0.00022482645062082838
+risk_regimen[plan @ t=2] 0.1763688434574162 0.00023178238412935044 influence_curve (0.14455901634253268, 0.20817867057229975) None experimental node True
+(BoundaryNode(level='risk_regimen[plan @ t=2]', node=2, value=0.0, units=1609, bound=0.002290027360296043),) supplement 6.955933508522058e-06
+zero
+positive 797 zero-weight survivors 2
+risk_regimen[plan @ t=2] 0.1807467410813189 0.0001970146085207718 influence_curve (0.15484694265287954, 0.20990265436457994) None experimental node True
+(BoundaryNode(level='risk_regimen[plan @ t=2]', node=2, value=0.0, units=797, bound=0.004617761231639483),) supplement 1.067948088342012e-05
+working model
+1 [(927, 167), (963, 180)]
+2 [(359, 50), (369, 60), (361, 61), (375, 65)]
+3 [(153, 37), (144, 23), (146, 27), (146, 16), (150, 25), (133, 22), (161, 37), (131, 0)]
+msm_regimen[(intercept)] -2.021238562275075 0.005454886135834224 influence_curve (-2.165996016184649, -1.8764811083655006) G62.msm supported node False
+msm_regimen[dose] -0.020941422523063465 0.0034587310031534845 influence_curve (-0.1362088191297024, 0.09432597408357546) G62.msm supported node False
+msm_regimen[t] 0.6036482546947914 0.0013168368727126752 influence_curve (0.5325245974484337, 0.6747719119411492) G62.msm supported node False
+msm_regimen[dose_W1] -0.04192217340309239 0.0036921808008688302 influence_curve (-0.161016088046516, 0.07717174124033122) G62.msm supported node False
+Row G62.msm covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+[('p111 @ t=3', (3,))]
+passes status and node screen True

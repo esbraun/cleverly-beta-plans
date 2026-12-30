@@ -1,36 +1,78 @@
 # X353 second review
 
-**Unfinished.** The run stopped before it ended. The parts on the change and on the tool carry no verdict and no counts, the list of commands is missing, and more checks of the tool were planned.
+**Partly unfinished.** The parts on the study and on the change are complete. The run that read the tool stopped before it ended, so the part on the tool carries no verdict and no counts, and more checks of the tool were planned. The part on the change comes from a later run.
 
 I reviewed the repairs from `20d12fd2` to `ad1c3101` against plan rev 12 at `74d91740`. Script names below refer to [repeat](evidence-review/repeat/), unless qualified.
 
 ## Change
 
+**Yes, merge once the tool part is settled.** For the change alone I count **0 blockers, 0 majors and 2 minors**, both in the wording of the limits. I reviewed `20d12fd2..ad1c3101` outside `tests/studies/` against plan rev 12, section 2, and compared with main at `fcae02df`. No paired marginal interval that covered on main missed after repair. The price is width.
+
 ### What the cuts protect
 
-For a known population and correct, unbounded mechanism, let group j have target mass μⱼ, hazard dⱼ and positive absolute coefficient cⱼ including observation weight. Its expected follower count is nμⱼ/cⱼ. For a draw this is importance sampling over history **and observed action**. For a modified policy the numerator is the induced density, including all branches reaching the action. Density ratios multiply through the visit. This identity requires overlap and representative counts. It fails if the applied ratio changes.
+**Clever-weight order — no finding.** Consider one event-free cell with the rest known. Group by history and observed action. Under overlap and true, unaltered ratios, a group of target mass μⱼ and common absolute coefficient cⱼ > 0 expects nμⱼ/cⱼ followers. Include observation weight, multiply treatment and retention ratios through the visit and sum all policy branches reaching the action.
 
-With independent units, no event has probability at most exp(−Σmⱼdⱼ). Except on a tail of size α/2, the hidden mean error is therefore approximately bounded by c* log(2/α)/n, where c* is the largest coefficient carrying risk. The cut there contains m carriers with coefficient sum at least mc*. Its reach uses the larger of that sum and the corresponding plug-in mass, times [1−(α/2)^(1/m)]/n. The product with m approaches the log from below. This is an approximation for many heavy units. For a common hazard the whole-cell binomial calculation is exact conditional on the count and known mass. Neither argument proves coverage conditional on seeing a flag.
+Given independent followers with counts mⱼ and hazards dⱼ, the probability of no event is at most exp(−Σmⱼdⱼ). With representative counts, hidden risk Σμⱼdⱼ exceeding C log(2/α)/n therefore makes no event approximately an α/2 tail or rarer. Here C is the largest coefficient carrying risk. Its cut includes m carriers summing to at least mC before rounding. Reach R maximizes the larger of coefficient and plug-in mass sums times h(m)/n, with h(m) = 1 − (α/2)^(1/m). At α = .05, m h(m) reaches 71%, 91% and 98% of log 40 at 5, 20 and 100 units. **Many units at least as heavy as C matter.** A common hazard gives the exact binomial zero-event limit at fixed positive count. Neither result guarantees coverage conditional on a flag.
 
-For a difference the two slopes are +1 and −1. For a ratio A/B they are 1/B and −A/B², or 1/A and −1/B on log scale. `NodeLoadings.bound` uses absolute slopes, so a single affected level retains its reach to first order. That does not bound a finite ratio change near zero or the sum of several hidden errors. Overlapping levels add within unit and visit, then the code sums squares across units and, without clustering, visits. Disjoint errors can add faster than this norm.
+In `audit.py`, 100 of 10,000 rows hold half the mass and all the risk. No event occurs with probability .133 and hides .010. The single cut gives R = .000369 and normal half-width .001891. The new cut gives .018108 for both. A continuous-dose shift also used the fallback order.
 
-`cell_reach` groups ties at nine significant digits and counts a unit at its first positive coefficient. Zero coefficients come last and can still carry mass. All-zero cells add nothing. The second ordering sums coefficients by cluster when multiple rows carry weight. Use the chance of any event in each independent cluster to bound each member's hazard. The same argument then requires many heavy clusters and representative totals. Folds pool rows, repeats combine variances with displacement, and replicate variance changes the sampling term. None supplies extra independent followers. Estimating a small chance too high can bury the risky rows even with cross-fitting.
+`cell_reach` groups ties at nine significant digits and counts each unit at its first nonzero coefficient. Zero coefficients come last in the fallback. Multiple carriers per cluster trigger cuts by cluster totals too. Any member’s hazard is at most the cluster’s probability of any event. The approximation needs many heavy independent clusters. `NodeLoadings.bound` adds contributions using absolute slopes within unit and visit, then sums squares, combining visits before squaring for clusters. Difference slopes are +1 and −1, log risk ratio slopes 1/A and −1/B. This is first-order protection for one contribution. Several errors can add faster than this norm.
 
-### Size of the gap
+### Ordinary fits and main
 
-`gap.py` fits a two-visit drawn plan with 5,000 rows. Half have second treatment chance .01, half .5. The plan assigns .99, first risk is .2 and 19 rare-arm survivors receive treatment. Put .10 second hazard only there. The hidden risk is .8 × .5 × .99 × .10 = .0396, and .9¹⁹ = .135 is the conditional chance of seeing no second event. Without extra truncation R is .03998. With `g_bounds=(.25,1)` R is .00146 and the **shown** interval is [.18542, .20763] for truth .2396. With .90 ratio trimming R is .00076 and the fit withholds inference. These deliberately strong bounds illustrate a real distinction between the two options. There is no universal multiplicative cap. Keep expected rare followers fixed as n grows and cap their weights among the common ones. The missed mass can stay fixed while R shrinks. The warning in `docs/technical-reference/longitudinal-tmle.md` explicitly names both options and the missed stratum. It gives no magnitude. I would include a numerical example and put the qualification alongside the positive claim.
+`ordinary.py` drew 40 panels per size at 500, 2,000 and 5,000 rows, seeds 35300–35339. Treatment chances were .10 then .02 for W = 1 and .10 otherwise, with W fair binary. The plan draws with probabilities .50 and .90. First risk was .20 and second hazard W × A₂ × (.01 + .17 A₁). The hidden increment is .0342 and truth .2342. Outcomes were sampled without forcing or selecting flags. There were 36, 28 and 16 event-free second visits respectively.
 
+The table covers those 80 flags per setting (`summarize.out`). Short means R below .0342. Hits count only shown 95% intervals. The gap is the largest distance from truth to a shown interval, in risk units. Auto uses the default cumulative lower bound .01, .01 or .008302. Low uses .0001 for comparison. The library refuses to clip a declared probability, so the known mechanism uses the low bound.
 
-`width.py` loaded the changed source modules from Git in memory. All 48 ordinary estimates across both algorithms and one or two folds matched both revisions bit for bit in point, variance and available endpoints. The repeated example also matched. The final cut retains the previous one-cut maximum in exact arithmetic, and the variance floor and nonnegative loadings preserve the main calculation for fixed inputs. No narrower interval against main appeared here. Against `20d12fd2` two widths fell by rounding, .19014676250307772 to .1901467625030776 for the clustered difference and .15153349745493316 to .151533497454933 for the bounded mean. This is no practical loss. This argument concerns marginal widths at fixed reference and status, without a claim for every simultaneous critical value.
+| Mechanism and bound | Short | Shown | Hits main → repair | Max gap main → repair |
+| --- | ---: | ---: | ---: | ---: |
+| Known, low | 0 | 75 | 48 → 74 | .0414 → .0072 |
+| Logistic, low | 0 | 75 | 49 → 75 | .0413 → 0 |
+| Logistic, auto | 13 | 75 | 45 → 71 | .0512 → .0170 |
+| Tree, low | 9 | 75 | 48 → 73 | .0783 → .0167 |
+| Tree, auto | 23 | 59 | 46 → 56 | .0783 → .0063 |
+| Two-fold tree, auto | 0 | 55 | 54 → 55 | .0374 → 0 |
+| Tree, auto and .90 trim | 80 | 0 | — | — |
 
+**Estimated mechanism — no finding.** The in-sample tree (minimum leaf 25, one noise covariate) on flagged panels overestimated the .002 treatment path probability for 87 of 92 doubly treated W = 1 survivors. At default bounds 59 ranked behind at least one zero-risk row, versus 11 with two folds. Even at the low bound, R fell short nine times versus zero with known probabilities. At defaults the largest tree deficit in R was .0137. Seven of 23 short cases showed intervals and all seven covered. The three misses had R above .0342. First-visit error matters too. At 2,000 rows, seed 35304, the tree fitted .0128 for the lone such survivor. R was .04175 but the estimate was .1750 and the upper endpoint .22787. Neither default tree showed a flagged interval at 5,000. This is a documented limitation of fitted weights. These small paired checks cannot estimate general coverage.
 
-### Readers and earlier findings
+**Clipping and trimming — minor.** In `gap.py` 5,000 rows have second treatment chances .01 or .50 in equal groups. The plan draws with .50 then .99. The script forces no second event. Under a .10 hazard only for treated survivors in the rare half, the hidden increment is .8 × .5 × .99 × .10 = .0396. Given 19 such followers, the chance of no event is .9¹⁹ = .135. Even auto clips all 19 cumulative chances. It gives R = .03998 and [.15809, .24108] for truth .2396, versus [.18508, .20800] on main. With `g_bounds=(.25, 1)`, R = .00146 and the shown experimental interval is [.18542, .20763], versus [.18549, .20756] on main. A .90 trim gives R = .00076 and withholds inference.
 
-I found four explicit study exclusions in `tests/studies`. The multinode hazard study rejects supplemented targets, both time-varying studies use the same held-cell refusal, and survival node bounds checks both algorithms. I found no other support row using those exclusions. Hazard working models and modified policies have separate studies. I found no newly downgraded estimate whose cited evidence measured the supplemented interval. This is a check of the declared exclusions. It cannot establish how many boundary draws every other study retained.
+On the ordinary 5,000-row panels auto clipped all 45 doubly treated W = 1 survivors across 16 logistic flags. Median R fell from .09492 at the low bound to .03166, and four hits became misses. All 120 fits with trimming withheld intervals. The warning in `docs/technical-reference/longitudinal-tmle.md` names both options, but the earlier claim that the error is at most R is too broad. The **smallest fix** is to state there that the unlike-hazard approximation needs many heavy units and weights unreduced by clipping or trimming. Auto can clip cumulative probabilities.
 
-The test in `longitudinal/estimator.py` uses the row's entire evidence set and the estimate's node record. It runs after target and width labels on the report, stored draws and unprojected estimates, including components and bootstrap support, before bands. Derived support combines parents. In `check.py` G62 kept visit 1 supported and marked visits 2–3, a new difference and a ratio experimental, also after serialization. The frame and summary agreed. In `extra.py` both G45 models downgraded the affected arm and difference while leaving the other arm supported. G63 with five folds withheld the affected estimates under `constant_node_plugin` without a supplement. Repeating that fit matched no supported row. Median estimates omit the node record, so the separate splitting classification matters. I found no supported repeated or working-model route around this rule.
+**Paired comparison.** All 840 pairs were experimental. Each of the 556 shown intervals contained its counterpart on main. Of these, 414 widened and hits rose from 372 to 486. Points and statuses matched. The same totals held against `20d12fd2`. Among the 189 shown flags with auto and no trim, hits rose from 145 to 182 and the median width ratio to main was 1.90, with a maximum of 3.94. Only 9 of 22 shown unflagged intervals there covered on either revision. Settings reuse draws.
 
-`check.py` reruns the earlier finding probes in `evidence-review/build`. The old one-cut example still gives .001891 versus .018108 using the heavy cut. The equality loop found no flip in 199 cases. The tiny coefficient no longer divides by zero. Forty unequal clusters gave 33.405 effective and the documented status. Under `CLAUDE.md` Compatibility I tested only the new round trip. I called the new checks individually. Reverting the two order returns, fallback cut, norm scaling, equality calculation and support pass in memory made each corresponding check fail. See `check.out` and `extra.out`.
+### Other routes and earlier findings
+
+**Working model — minor.** In `routes353.py` (seed 353), only path 111 had no event at visit 3, with 131 observed survivors. All four logit coefficients over eight paths remained supported under `G62.msm`, with identical intervals on main and the repair. The shared G62 limits in `src/cleverly/_support_families/_hazard.py` say an estimate reading such a path is experimental. Working models take no supplement. All four coefficients pass the node and status screen in `canonical_hazard_multinode.refuse_held_cells`. The four losses in `tests/canonical/hazard_multinode/property-failures.csv` concern policy risks. The **smallest fix** is to restrict the shared sentence to supplemented estimates and make the same distinction in the plan’s label rule. I found no basis here to downgrade these coefficients.
+
+**Replicate and zero weights — no finding.** At seed 35300 with 2,000 rows, 40 bootstrap weight columns gave linearized variance .00022483. Adding .00060969 once reproduced .00083452. Enumerating cuts gave .04840 versus .00174 for the whole cell. In the zero-weight fit two survivors had zero observation weight and 810 more had mass but zero coefficient. Only 797 counted and R = .04116. Both intervals widened against main. In `audit.py` all-zero loadings added nothing and one coefficient of 1e−180 retained .195 without division by zero.
+
+Before bands, `src/cleverly/longitudinal/estimator.py` downgrades supplemented estimates when the row’s evidence is a subset of `hazard-multinode`, `hazard-time-varying`, `hazard-time-varying-multinode` and `survival-node-bounds`. It visits stored draws, unprojected estimates, components and bootstrap support. In `audit.py` G62 visit 1 stayed supported. Visits 2–3, a new difference and a ratio were experimental, also after reloading. The earlier `extra.out` shows both G45 algorithms marked the affected arm and difference experimental and kept the other arm supported. G63 with later covariates withheld the affected intervals without a supplement. Repeated fits are outside the supplement by construction. `check.out` records failures under six mutations (two iterated orders, fallback, scaling, equality and labels) and `unmeasured_estimand_plugin` at 33.405 effective clusters out of 40. For the ordinary analytic variance, the fresh equality check found zero flips in 199 cases versus one by subtraction.
+
+`width.py` matched both baselines bit for bit on points, variances and available endpoints for 48 ordinary and 12 repeated estimates. Its bounded example fixes the second action. Two widths fell by less than 2 × 10⁻¹⁶ against `20d12fd2`, none against main. In exact arithmetic the final cut retains the old whole-cell option and the capped variance factor preserves main’s floor at fixed inputs. This does not establish nesting for simultaneous bands.
+
+### Commands and limits
+
+From the workspace root in PowerShell, `replay.ps1` sets the import paths and disables bytecode. It streams changed source modules from Git for the older revisions. Outputs are beside the scripts in [repeat](evidence-review/repeat/).
+
+```powershell
+$e = "plans/rows/X353/evidence-review/repeat"
+git -C tmle diff 20d12fd2..ad1c3101 -- . ':!tests/studies/'
+git -C tmle ls-files -t tests/canonical
+foreach ($r in "20d12fd2","fcae02df","head") {
+    & $e/replay.ps1 ordinary $r 40
+    & $e/replay.ps1 width $r
+}
+foreach ($r in "fcae02df","head") { & $e/replay.ps1 examples $r }
+& $e/replay.ps1 summarize
+& $e/replay.ps1 audit
+Push-Location plans
+../env/Scripts/python.exe tools/plans_check.py
+Pop-Location
+```
+
+The plans check finished with zero errors and five warnings for missing archive commits. I ran no suite or registered study. `git ls-files -t` marks `replicates.parquet` and `property-replicates.parquet` absent (`S`) under `tests/canonical/` for `hazard_multinode`, both `hazard_time_varying` designs and `survival_node_bounds`. Some pilot archives and failure witnesses are absent too. I could check the exclusions and small tables, but could not recount retained boundary draws or independently reconstruct their coverage.
 
 ## Study
 
