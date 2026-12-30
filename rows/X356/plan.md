@@ -2,13 +2,13 @@
 
 Rev 5, 2026-12-30, after the second round of the [independent review](independent-plan-review-repeat.md) and its [check](independent-plan-review-repeat-check.md). The rule of rev 4 is unchanged. The promise is narrower, the condition for the interval is sharper, and the numbers of law `two` in 2a.1 are corrected: rev 4 had measured them at a tenth of the stated SD.
 Rev 4, 2026-12-30, after the [first round](independent-plan-review.md) and its [check](independent-plan-review-check.md): 5 blockers, 5 majors. It replaced the rule of rev 3 (`e9edc62ea`).
-Code read at cleverly-tmle `fcae02df9`. It builds on [X359](../X359/plan.md) rev 5, which is final and being built. **S2 today, S3 once X359 has merged** (what is left hits only reduced learners that the user chooses, whose fits read `experimental` or have no interval), statistical ([early challenge](../../guide/early-challenge.md)): it changes the estimate and standard error of guarded `DRTMLE(effect_modification=)` fits whose reduced learner is not linear in its target.
+Code read at cleverly-tmle `fcae02df9`. It builds on [X359](x359-plan.md) rev 5, which is final and being built. **S2 today, S3 once X359 has merged** (what is left hits only reduced learners that the user chooses, whose fits read `experimental` or have no interval), statistical ([early challenge](../../guide/early-challenge.md)): it changes the estimate and standard error of guarded `DRTMLE(effect_modification=)` fits whose reduced learner is not linear in its target.
 
 ## 0. Sources
 
 | source | locator read | what it gives |
 | --- | --- | --- |
-| [X359 plan](../X359/plan.md) rev 5 | sections 1 to 5 | the two forms this row changes, their argument, and their conditions |
+| [X359 plan](x359-plan.md) rev 5 | sections 1 to 5 | the two forms this row changes, their argument, and their conditions |
 | cleverly-tmle `docs/technical-reference/conditional-effects.md` | "The DR-TMLE projection" | each term is a known-weight mean of an arm regression |
 
 No paper is needed: section 2 uses only that the treatment probabilities are declared, or claims no interval.
@@ -165,7 +165,7 @@ No result class, option, family, estimand, engine or support-key value is added.
 
 | row | how they fit |
 | --- | --- |
-| [X359](../X359/plan.md), final, being built | **lands first.** On today's main the alternation reads the columns too and would hide the gain. X359 needs no edit for this row: its plan, tests and studies use a centred modifier or reductions that are linear in their targets, and its label for trees is `experimental` |
+| [X359](x359-plan.md), merged as cleverly-tmle PR #1372 | **landed first.** On today's main the alternation reads the columns too and would hide the gain. X359 needs no edit for this row: its plan, tests and studies use a centred modifier or reductions that are linear in their targets, and its label for trees is `experimental` |
 | [X388](../X388/scope.md), free | any order, better after this row. It will admit body temperature in kelvin and calendar years, whose origins are 600 SDs away, where the fault is largest |
 | [X361](../X361/scope.md), free | arm means have no basis. No overlap |
 

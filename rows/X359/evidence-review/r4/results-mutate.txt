@@ -1,7 +1,0 @@
-right                        |point - truth| 6e-17  |curve - derivative| 7e-08
-C left out of the curve      |point - truth| 6e-17  |curve - derivative| 4e+00
-C left out of the point      |point - truth| 1e-16  |curve - derivative| 4e+00
-both left out                |point - truth| 1e-16  |curve - derivative| 7e-08
-sign of an arm, shared       |point - truth| 2e-16  |curve - derivative| 6e-08
-scale, shared                |point - truth| 2e-16  |curve - derivative| 8e-08
-sign of an arm, curve only   |point - truth| 6e-17  |curve - derivative| 1e+01

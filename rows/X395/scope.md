@@ -21,7 +21,7 @@ All fits together cover under .93 at 12 of the 21 laws. The `supported` ones cov
 
 **Exact sums** without the package's small-sample steps give a floor of .889 for the plain log Wald interval ([static_arms.py](../X352/evidence/static_arms.py), [output](../X352/evidence/static_arms.txt)). The skew-widened t covers .950 or more on that grid.
 
-**Severity: S2.** The interval is `supported` and covers less than it says. By the letter of the audit's table that is S1. It is ranked S2 because the shortfall is .02 to .035 at the worst laws found, the same size as in [X359](../X359/scope.md), which is S2, and because it needs about 5 rows without the outcome in one arm. A `supported` law under .90 would make it S1.
+**Severity: S2.** The interval is `supported` and covers less than it says. By the letter of the audit's table that is S1. It is ranked S2 because the shortfall is .02 to .035 at the worst laws found, the same size as in [X359](../../archive/closed/2026-12-30-X359.md), which is S2, and because it needs about 5 rows without the outcome in one arm. A `supported` law under .90 would make it S1.
 
 **Questions for the plan.**
 

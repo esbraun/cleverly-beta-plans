@@ -4,7 +4,7 @@ The [review](independent-plan-review.md) read plan rev 3 (`e9edc62ea`) at clever
 
 **Result: all 11 findings confirmed, none disputed.** 5 blockers, 5 majors, 1 minor, all found by the review. Two of the majors (M1, M3) and one blocker (B3) are properties of every projection on main and not of this repair. They still falsify what rev 3 promised.
 
-Six findings have one root: rev 3 chose *axes*, by eigenvectors with rules for ties and signs, and then ran the whole targeting loop in them. Since [X359](../X359/plan.md) removes the loop, neither is needed. [Rev 4](plan.md) drops both. It fits the reduced regressions on the user's columns, made orthonormal in their declared order, and maps the fitted values back at once.
+Six findings have one root: rev 3 chose *axes*, by eigenvectors with rules for ties and signs, and then ran the whole targeting loop in them. Since [X359](x359-plan.md) removes the loop, neither is needed. [Rev 4](plan.md) drops both. It fits the reduced regressions on the user's columns, made orthonormal in their declared order, and maps the fitted values back at once.
 
 | finding | verdict | what the scripts gave | what rev 4 does |
 | --- | --- | --- | --- |
