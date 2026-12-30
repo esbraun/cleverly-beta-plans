@@ -250,13 +250,13 @@ Trace all direct, indirect and uncertain inputs, including reader exceptions, sh
    on, and require equal rows.
 3. *Class B, all others*, including every one-visit rule mean, band, replicate or jackknife design, and any input whose class is uncertain. For a known rule, evaluate the data mask on **all** registered draws, without fits. No flag means no effect. Where the flag needs a fit (learned rules,
    tuned policies, tilts, working-model loadings), fit the first 400 registered draws of the cell.
-4. *Worst case first.* For a class B gate compute, on its committed rows, the verdict when every flagged draw is a miss, and again when every flagged draw is left out. With a sampled mask use the one-sided 99% upper limit of the share (1.1% at 0 of 400). If the verdict holds both times, the gate is closed.
+4. *Worst case first.* For a class B gate compute, on its committed rows, the verdict when every flagged draw is a miss, and again when every flagged draw is left out. With a sampled mask use the one-sided 99% upper limit of the share (1.15% at 0 of 400). If the verdict holds both times, the gate is closed.
    Rows of bias or standard-error gates that can lose a draw take the more adverse of the two.
-5. *Only a gate that could turn* is fitted in full: all its draws on the frozen main, each side with its own stopping rule, as step 3 now says. No committed row is spliced into such a run. Price each such gate and report it before starting.
+5. *Only a gate that could turn* is fitted in full: all its draws on the frozen main, each side with its own stopping rule, as described under the steps. No committed row is spliced into such a run. Price each such gate and report it before starting.
 
 The worst-case step does not mix libraries. It asks whether the *committed* verdict survives the largest loss that the rule can cause.
 
-The reference in step 5 is to the former step 3. For paired fits use identical data, folds, seeds and settings. Inject the status at construction before design inference, contrasts and bands. Run the study's readers and derived calculations on both sides. Record availability, rows and failures by key. For step 5 include controls, linked cells and extra draws through each stop, even for summary-only studies. Report baseline failures separately.
+For paired and full fits use identical data, folds, seeds and settings. Inject the status at construction before design inference, contrasts and bands. Run the study's readers and derived calculations on both sides. Record availability, rows and failures by key. For step 5 include controls, linked cells and extra draws through each stop, even for summary-only studies. Report baseline failures separately.
 
 The screen and flagged pairs have a hard cap of 160 CPU-hours. Stop and report at the cap. A full fit under step 5 is outside it and needs a separate decision.
 
