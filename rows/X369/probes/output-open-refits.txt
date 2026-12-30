@@ -1,0 +1,74 @@
+design setting plan | group: samples, shown, RMS SE / RMS error, coverage
+bound default fitted         | all             800   450 1.24 0.996 sound
+bound default fitted         | no flag         450   450 1.24 0.996 sound
+bound default fitted         | silent          263     0 none shown
+bound default fitted         | full fit open    87     0 none shown
+bound default one            | all             800   799 1.21 0.955 sound
+bound default one            | no flag         800   799 1.21 0.955 sound
+bound limited fitted         | all             800   800 1.44 0.956 sound
+bound limited fitted         | no flag         345   345 1.20 0.994 sound
+bound limited fitted         | silent          245   245 1.94 0.955 sound
+bound limited fitted         | full fit open   210   210 1.43 0.895 UNSOUND
+bound limited one            | all             800   800 1.19 0.921 sound
+bound limited one            | no flag         677   677 1.31 0.994 sound
+bound limited one            | silent           93    93 0.63 0.581 UNSOUND
+bound limited one            | full fit open    30    30 0.72 0.333 not judged
+bound-rare default fitted    | all             800   196 1.01 1.000 sound
+bound-rare default fitted    | no flag         196   196 1.01 1.000 sound
+bound-rare default fitted    | silent          379     0 none shown
+bound-rare default fitted    | full fit open   225     0 none shown
+bound-rare default one       | all             800   784 1.21 0.952 sound
+bound-rare default one       | no flag         800   784 1.21 0.952 sound
+bound-rare limited fitted    | all             800   800 1.29 0.971 sound
+bound-rare limited fitted    | no flag         133   133 0.93 1.000 sound
+bound-rare limited fitted    | silent          192   192 1.60 0.990 sound
+bound-rare limited fitted    | full fit open   475   475 1.34 0.956 sound
+bound-rare limited one       | all             800   800 1.47 0.916 sound
+bound-rare limited one       | no flag         424   424 1.19 0.998 sound
+bound-rare limited one       | silent          191   191 1.57 0.885 UNSOUND
+bound-rare limited one       | full fit open   185   185 3.11 0.762 UNSOUND
+bound-tie default fitted     | all             400   231 1.00 0.978 sound
+bound-tie default fitted     | no flag         231   231 1.00 0.978 sound
+bound-tie default fitted     | silent          123     0 none shown
+bound-tie default fitted     | full fit open    46     0 none shown
+bound-tie default one        | all             400   400 1.19 0.958 sound
+bound-tie default one        | no flag         400   400 1.19 0.958 sound
+bound-tie limited fitted     | all             400   400 1.11 0.922 sound
+bound-tie limited fitted     | no flag         185   185 0.95 0.984 sound
+bound-tie limited fitted     | silent          111   111 1.36 0.946 sound
+bound-tie limited fitted     | full fit open   104   104 1.34 0.788 UNSOUND
+bound-tie limited one        | all             400   400 1.17 0.920 sound
+bound-tie limited one        | no flag         338   338 1.31 0.997 sound
+bound-tie limited one        | silent           46    46 0.53 0.522 not judged
+bound-tie limited one        | full fit open    16    16 0.42 0.438 not judged
+cap default fitted           | all             400   400 0.93 0.925 sound
+cap default fitted           | no flag         400   400 0.93 0.925 sound
+cap default one              | all             400   400 1.13 0.960 sound
+cap default one              | no flag         400   400 1.13 0.960 sound
+cap limited fitted           | all             400   400 1.00 0.940 sound
+cap limited fitted           | no flag         111   111 0.98 0.946 sound
+cap limited fitted           | silent          113   113 1.00 0.938 sound
+cap limited fitted           | full fit open   176   176 1.02 0.938 sound
+cap limited one              | all             400   400 1.13 0.960 sound
+cap limited one              | no flag         396   396 1.14 0.960 sound
+cap limited one              | silent            3     3 0.88 1.000 not judged
+cap limited one              | full fit open     1     1 0.66 1.000 not judged
+cap-apart default fitted     | all            1000  1000 1.09 0.966 sound
+cap-apart default fitted     | no flag        1000  1000 1.09 0.966 sound
+cap-apart default one        | all            1000  1000 1.12 0.963 sound
+cap-apart default one        | no flag        1000  1000 1.12 0.963 sound
+cap-apart limited fitted     | all            1000  1000 1.17 0.977 sound
+cap-apart limited fitted     | no flag         280   280 1.22 0.986 sound
+cap-apart limited fitted     | silent          316   316 1.12 0.965 sound
+cap-apart limited fitted     | full fit open   404   404 1.18 0.980 sound
+cap-apart limited one        | all            1000  1000 1.13 0.963 sound
+cap-apart limited one        | no flag         968   968 1.14 0.964 sound
+cap-apart limited one        | silent           26    26 0.95 0.923 not judged
+cap-apart limited one        | full fit open     6     6 1.00 1.000 not judged
+rare default fitted          | all             400   231 0.98 0.978 sound
+rare default fitted          | no flag         231   231 0.98 0.978 sound
+rare default fitted          | silent          123     0 none shown
+rare default fitted          | full fit open    46     0 none shown
+rare default one             | all             400   400 1.17 0.953 sound
+rare default one             | no flag         400   400 1.17 0.953 sound
+errors {}

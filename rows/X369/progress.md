@@ -23,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-30: Eric chose hold and warn.
 - 2026-12-30: read of rev 4 checked on the library, all findings stand. Plan rev 5, final. Hold lifted.
 - 2026-12-30: hold set for item 3.5 and T7. Check for fitted policies declared, not run.
+- 2026-12-30: the declared check ran: no unsound group, so item 3.5 and T7 go. Plan rev 6. New probes: `open_refits.py`, `read_open_refits.py`, `open_refits_bound.py`. The joined fold solve hides the failure of a later fold, passed on to X393.

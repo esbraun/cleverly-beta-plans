@@ -37,3 +37,18 @@ blip   J=  30 b0=0.3 n=1200 bias +0.0002 SD 0.1070 | ic: mean SE 0.0981 rms 0.09
 10. `modifier.py`: rules that read only an effect modifier, as a switch of the whole group and as a cut for each row. Output: [output-modifier.txt](output-modifier.txt).
 11. `atom.py`: a row-wise cut on tied covariate values. Output: [output-atom.txt](output-atom.txt).
 12. `note.patch`, after `held.patch` and `converge.patch`: the sentence on ties by estimate, and the refusal of several splits. `note_scope.py` ([output](output-note-scope.txt)) and `draws.py` ([main](output-draws-main.txt), [patched](output-draws-patched.txt)) show both.
+13. `open_refits.py`, [declared](open-refits-declared.md) before its draws: does a refit that did not converge make the held interval of a fitted policy wrong? Groups: [output](output-open-refits.txt), made by `read_open_refits.py`. Samples: `open-refits/samples.tar.xz`. Silent intervals of the fitted policy, the full fit converged and at least one refit did not:
+
+    | design | silent | RMS SE / RMS error | coverage | read |
+    | --- | ---: | ---: | ---: | --- |
+    | cap-apart | 316 | 1.12 | .965 | sound |
+    | bound | 245 | 1.94 | .955 | sound |
+    | bound-rare | 192 | 1.60 | .990 | sound |
+    | cap (tie) | 113 | 1.00 | .938 | reported only |
+    | bound-tie (tie) | 111 | 1.36 | .946 | reported only |
+
+    No judged group is unsound, so the declared decision is to take item 3.5 and T7 out. The fixed plan of the same samples agrees with X393: with the node bound its silent intervals cover .581 (93) and .885 (191).
+
+    Not declared, read afterwards. (a) `open_refits_bound.py` ([output](output-open-refits-bound.txt)): in all 437 silent samples of the two bound designs every flagged refit is one whose data the bound excludes in a fold. So X393's rule takes all of them. Without the bound the same samples show an interval in 168 of the 437, and those cover 1.000. The bounded ones cover .990 (105) and 1.000 (63) there, and .929 (140) and .984 (129) where the unbounded fit shows none. (b) In the bound design coverage falls with the number of flagged refits: 1.000 with one (167), .887 with two or three (71), 4 of 7 with four or more.
+
+    A fault of the shipped code met on the way: `_fluctuate_by_fold` (`longitudinal/sequential.py`, `combined = replace(solves[0], ...)`) keeps the `failure` of the first fold only, and `FoldFluctuation` has no `failure`. When only a later fold is excluded, the step says `converged=False` with `failure=None`. A mark that reads `failure` misses it: the first run of (a) missed 179 of the 437. The script therefore also counts a fold that did not converge and took no step.

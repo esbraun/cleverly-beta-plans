@@ -1,10 +1,10 @@
 ---
 priority: S2
 title: [The cluster jackknife refits a fitted policy, so its standard error can be many times too large](scope.md)
-status: plan rev 5, item 3.5 under review; statistical
+status: plan rev 6, waiting for a short independent read of its amendment; statistical
 owner: none
-next: decide with [the declared check](probes/open-refits-declared.md) whether item 3.5 and T7 stay, after X393's larger measurement
-hold: no build until item 3.5 and T7 of [plan](plan.md) are settled ([X393's check](../X393/independent-plan-review-check.md)) and an independent read of that amendment is checked
+next: the independent read of what rev 6 changes in [plan](plan.md) (item 3.5 and T7 out, X393's rule for node bounds in their place), then the build
+hold: no build until that read is checked
 ---
 
 ## Log
@@ -22,3 +22,4 @@ hold: no build until item 3.5 and T7 of [plan](plan.md) are settled ([X393's che
 - 2026-12-30: the [read of rev 4](independent-plan-read-rev4.md) closes the blocker of rev 3 and finds 2 blockers, 4 majors and 2 minors, all [confirmed](independent-plan-read-rev4-check.md) and repaired in [plan](plan.md) rev 5. The majors, found by the challenge of the plan: the weight shortcut, a row-wise cut on tied values, the reach of the sentence on ties, and several splits given to `refit`. The rule that Eric chose is unchanged. No blocker is left: hold lifted, ready to build.
 - 2026-12-30: [X393](../X393/independent-plan-review-check.md) dropped its plan, so its line above is void. Its draws speak against item 3.5 and T7 of this plan: a refit that did not converge does not by itself make the jackknife standard error wrong (742 such intervals, coverage .954 to 1), and 3.5 withholds them. Advice to the build: leave 3.5 and T7 out. The coordinator decides.
 - 2026-12-30: [X393](../X393/independent-plan-review-check.md) finds that withholding an interval for a refit that did not converge mostly takes sound intervals of fixed plans. That speaks against item 3.5 and T7. Hold set. The check for fitted policies is [declared](probes/open-refits-declared.md) and not run.
+- 2026-12-30: the [declared check](probes/open-refits-declared.md) ran. For fitted policies the intervals that item 3.5 would hide are sound: .965, .955 and .990 in 753 cases. [Plan](plan.md) rev 6 takes 3.5 and T7 out and leaves refits that did not converge to [X393](../X393/scope.md). X393's rule for node bounds also takes 168 sound intervals of fitted policies here, a stated cost.

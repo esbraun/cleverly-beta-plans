@@ -26,4 +26,4 @@ At a tie the held interval covers less for another reason (section 1 of the plan
 - *Take a narrower rule to the coordinator* if one kind of setting (the cap or the node bound) is unsound and the other is sound. The plan then keeps neither until that is decided.
 - *Take them out* otherwise, and state the limit in the docs as X393 does.
 
-**Not run yet.** The measurement with more samples in X393 on fixed plans comes first. The plan's text stays as it is until then.
+**Run on 2026-12-30** as declared, all 38 parts, no fit raised. No judged group is unsound: [results](results.md), item 13. Decision: take them out.
