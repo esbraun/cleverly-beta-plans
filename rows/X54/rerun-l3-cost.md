@@ -19,3 +19,16 @@ Expect about 700 and reserve 850 once, sharing X385's queue after X380, X353
 and X385 reach one main. The owner decides on the twelve designs left at 40
 (552 hours). Five remeasured designs took 81 and continuous designs 48.
 Retain the registered looks, controls, exclusions and seeds.
+
+## What the hours buy
+
+[X385](../X385/plan.md), section 5, sets every working-model floor of the designs it touches to 40 until a complete new
+run on its own code. So a rerun of the low counts alone restores no floor on those designs.
+
+| designs | recorded, low counts only | what is needed |
+| --- | ---: | --- |
+| two continuous (`k1_lc_none_end`, `k2_lc_censored_end`) | 48 | this rerun: expect 50, reserve 60 |
+| five in X385's queue | 81 | nothing here, X385's complete run measures them (150) |
+| twelve outside that queue | 552 | the complete run, 966 by X385's price ([order](../X385/probes/rev4/order.csv)) |
+
+Without the complete run the 64 entries of the twelve designs, now 8 to 39, stay at 40. The owner decides on it.
