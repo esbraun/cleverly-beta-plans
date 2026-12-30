@@ -1,6 +1,6 @@
-# How many few-cluster floors rule 2 of plan section 5 raises
+# How many few-cluster floors plan rev 3 raises, and what measuring them again costs
 
-Asked for beside [plan rev 3](plan.md), section 5. It changes no rule and no line of the plan.
+Asked for beside [plan rev 3](plan.md), section 5. It changes no rule.
 
 **214 of the 628 registered entries go to 40 clusters.** Of the 628, 470 have a floor below 40 today, and the new
 check can reach 281 of those: known rules, stochastic plans and working models. An entry is one kind of estimate, for one design, with or
@@ -36,8 +36,37 @@ of the 214, and 0 in 32 (their flag comes in a later draw, count or size law).
   Should rule 1 ("a cell whose flags need the fit counts as flagged") be applied to all working models, 245 of 281 go to 40.
 - A full new run (rule 3) can only lower the count.
 
-## Two figures of the plan to correct after the closing check
+## What measuring them again would cost
 
-- Section 5 says that 95 entries of a rule, 95 of a stochastic plan and 120 of a working model lie below 40. The shipped table
-  has 95, 92 and 94. The plan's figures leave out raises that were already made.
-- It says that at most one in fifty draws of a stochastic plan is flagged. For event outcomes the share at today's floor reaches .45.
+From the committed CPU seconds of the property runs: every key of an entry's design and variant from today's floor up to 39 clusters.
+Lines share keys, so they do not add up. Cloud hours are CPU hours / (4 x shards) x 1.6, plus one. The longest key takes 3.2 hours.
+
+| what is measured | entries | CPU hours | cloud hours, 8 shards | 16 shards |
+| --- | --- | --- | --- | --- |
+| all | 214 | 2,000 | 101 | 51 |
+| one outcome at the end | 62 | 350 | 19 | 10 |
+| survival | 88 | 555 | 29 | 15 |
+| competing events | 64 | 1,095 | 56 | 28 |
+| known rules only | 94 | 1,005 | 51 | 26 |
+| working models only | 63 | 150 | 9 | 5 |
+| end and survival | 150 | 905 | 46 | 24 |
+
+All 281 entries would take 2,080 CPU hours, 105 cloud hours with 8 shards. The pilots, should rev 4 ask for them, are about 430 CPU hours more (157 and 271).
+
+**What a new run would probably give back.** [`rerun_guess.py`](probes/close-check/rerun_guess.py) takes from the committed coverage the flagged draws whose interval covered. It
+is a guess: 600 masks and 100 kept intervals per cell, coverage only, not the other gates ([output](probes/close-check/rerun_guess.out)).
+
+| entries raised to 40 | keep about today's floor | a higher floor below 40 | 40 after all |
+| --- | --- | --- | --- |
+| one outcome at the end, 62 | 55 | 7 | 0 |
+| survival, 88 | 23 | 47 | 18 |
+| competing events, 64 | 9 | 36 | 19 |
+| all, 214 | 87 | 90 | 37 |
+
+The 37 are all means and contrasts of a known rule. So for about 177 of the 214 the raise to 40 is caution and not a measured failure.
+
+## After the closing check
+
+- The two figures of plan section 5 are corrected: 95, 92 and 94 entries, and up to 45% flagged draws of a stochastic plan.
+- The [closing check](independent-plan-review-close.md) screened 125 raises from means and contrasts, with 1,000 draws at one count and one size law. The 151 here read every count, size law and draw up to the deciding look.
+- With the fixes that it proposes the count is 227 to 251 ([check](independent-plan-review-close-check.md), section 1). Rev 4 settles it.
