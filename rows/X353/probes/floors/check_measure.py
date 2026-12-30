@@ -147,7 +147,16 @@ print("union:", len(m.active(m.declare(new))), "active keys; frozen:", len(m.act
 
 # ------------------------------------------------------------------------------------------- keys
 have = [k for k in m.active(table) if (source / "frozen" / "keys" / m.S.key_label(k) / m.SEAL).exists()]
-key, second = [k for k in have if k[0] == "k1_l2_none_end"][:2]
+
+
+def swaps(k):
+    """The key holds a cell with the blocks 2 and 3, so that two of its later blocks can change places."""
+    blocks = m.K.key_files(source / "frozen" / "keys" / m.S.key_label(k)).moments.groupby("cell").block.agg(set)
+    return any({2, 3} <= b for b in blocks)
+
+
+key = next(k for k in have if swaps(k))
+second = next(k for k in have if k != key)
 label, label2 = m.S.key_label(key), m.S.key_label(second)
 at = lambda to: to / "frozen" / "keys" / label
 looks = lambda to: len(m.looks_of(to / "frozen", table, key, code))
@@ -179,8 +188,8 @@ def reorder(to):
     """Two later blocks of a cell change places and the study decides again, so that only the order of the draws is wrong."""
     gates = m.K.gates_of(table, m.SPEC)
     files = m.K.key_files(at(to))
-    counts = files.moments[files.moments.block >= 2].groupby("cell").block.nunique()
-    cell = counts[counts >= 2].index[0]
+    blocks = files.moments.groupby("cell").block.agg(set)
+    cell = next(c for c, b in blocks.items() if {2, 3} <= b)
     pick = files.moments.cell == cell
     files.moments.loc[pick, "block"] = files.moments.loc[pick, "block"].replace({2: 3, 3: 2})
     again, _ = m.K.replay(key, files.moments, files.lost, spec=m.SPEC, gates=gates)

@@ -1,0 +1,35 @@
+76 keys, 72 with a fit
+a sound pilot: as it should be
+a pilot key is missing: refused (run/pilot/k1_l2_none_end__equal40__j9 is not finished)
+no pilot folder: refused (run/pilot/k1_l2_none_end__equal40__j6 is not finished)
+the moments file is gone: refused (run/pilot/k1_l2_none_end__equal40__j9 holds other files than the run sealed)
+the same, sealed again: refused (ltmle_in_sample_known-k1_l2_none_end-ey_regimen[never]__equal40__j9: the kept and lost draws are not the 400 of the pilot)
+one cell's moments are gone, sealed again: refused (ltmle_in_sample_estimated-k1_l2_none_end-ate_regimen[adverse vs always]__equal40__j9: the kept and lost draws are not the 400 of the pilot)
+200 draws in place of 400, sealed again: refused (run/pilot/k1_l2_none_end__equal40__j9: key.csv does not hold 400 draws of ('ltmle_in_sample_known', 'ltmle_in_sample_estimate)
+one fit is gone from the timing, sealed again: refused (run/pilot/k1_l2_none_end__equal40__j9: key.csv does not hold 400 draws of ('ltmle_in_sample_known', 'ltmle_in_sample_estimate)
+a pilot key holds another key: refused (run/pilot/k1_l2_none_end__equal40__j9 has the stamp of another run: {'key': ['k1_l2_none_end', 'equal40', 10], 'stream': 'pil)
+a pilot key of another stream: refused (run/pilot/k1_l2_none_end__equal40__j9 has the stamp of another run: {'key': ['k1_l2_none_end', 'equal40', 9], 'stream': 'prop)
+a finished pilot key without a seal is drawn again: as it should be
+the fresh pilot asks for 2108 gated cells, the record for 2108
+sound gates: as it should be
+a table without the step laws: refused (run/frozen/gates.csv is not the table that its sources give)
+a table with fewer licences: refused (run/frozen/gates.csv is not the table that its sources give)
+an empty fresh pilot: refused (the fresh pilot: 1956 cells have no declared gate, e.g. ['ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[adverse vs always]__equal40__j10)
+a fresh pilot without the step laws of one design: refused (the fresh pilot: 30 cells have no declared gate, e.g. ['ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[adverse vs always]__equal40_step__)
+union: 88 active keys; frozen: 88
+a sound key: as it should be
+every decision is a pass, sealed again: refused (run/frozen/keys/k2_l2_censored_end__equal40__j5: the moments do not give the record: ["C2_pass_bound: 31 rows differ, e.g. [()
+a terminal look is gone, sealed again: refused (run/frozen/keys/k2_l2_censored_end__equal40__j5: the moments do not give the record: ["1 looks differ, e.g. [('ltmle_cross_fi)
+a terminal look is there twice, sealed again: refused (run/frozen/keys/k2_l2_censored_end__equal40__j5: a look is there twice)
+moments of fewer draws, sealed again: refused (run/frozen/keys/k2_l2_censored_end__equal40__j5: the moments do not give the record: ["1 cells whose kept and lost draws miss)
+the study's own check of the wrong order: nothing found
+two blocks of a cell in the wrong order, decided again and sealed: refused (ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[adverse vs always]__equal40__j5: the 2000 look does not hold the first 2000 draws)
+moments changed, not sealed again: refused (run/frozen/keys/k2_l2_censored_end__equal40__j5 holds other files than the run sealed)
+a key holds another key: refused (run/frozen/keys/k2_l2_censored_end__equal40__j5 has the stamp of another run: {'study': 'few-cluster-longitudinal-designs', ')
+a key of the pilot's stream, sealed again: refused (run/frozen/keys/k2_l2_censored_end__equal40__j5: the study's own state has another stamp)
+the run against the record: the same
+only the first look of a cell: ["4 looks of the record were not read, e.g. [('ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[rule vs always]__equal40__j5', 2000), ('ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[rule vs always]__equal40__j5', 3000)]"]
+a cell is gone: ["5 looks of the record were not read, e.g. [('ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[rule vs always]__equal40__j5', 1000), ('ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[rule vs always]__equal40__j5', 2000)]"]
+a bound is missing: ["C2_pass_bound: 314 looks differ, e.g. ('ltmle_cross_fitted_estimated-k2_l2_censored_end-ate_regimen[adverse vs always]__equal40__j5', np.int64(1000))"]
+a pilot cell is gone: ['1 cells are in one table only']
+faults that went through: 0
