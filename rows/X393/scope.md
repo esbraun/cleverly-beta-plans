@@ -8,13 +8,17 @@ Found by the independent challenge of [X369](../X369/independent-plan-review.md)
 
 Reproduction: [bound.py](../X369/evidence-review/bound.py), with a small `step_bound` and 10 iterations. At seed 370 the full fit converges, 2 refits do not, 0 failures are recorded and no warning is given. The standard error is .07509, and .07355 with 20 iterations.
 
+## What X369 already does
+
+[X369](../X369/plan.md) rev 3 makes such a refit a failed refit in the jackknife of `LTMLE`, for fitted and static regimens. The interval is then withheld with a warning.
+
 ## What is not known
 
-- How often it happens. It was forced by the settings. The few fits tried with default settings had none.
-- Which other routes do it. Read from the code and not run: static regimens under the jackknife, and the replicate refits. To check: the jackknife of the point TMLE.
+- How often it happens. It was forced by the settings. With default settings none of 1,200 refits in one design and none of 2,808 in the cells of a registered study did it.
+- Which other routes do it. Read from the code and not run: the jackknife of the point TMLE (`src/cleverly/estimators/tmle.py:6284`) and the replicate refits of both estimators.
 
 ## Scope of the plan
 
-1. Find every resampling route that refits a targeted estimator, and what each does with a refit that did not converge.
-2. Decide one rule for all: count it with a warning that gives the number, or treat it as a failed refit. The full fit's own rule for a targeting that did not converge is the place to start.
+1. For each of these routes, what does a refit that did not converge do?
+2. Take X369's rule unless a route gives a reason against it.
 3. A test per route with a forced case, and one that fails when the flag is ignored.

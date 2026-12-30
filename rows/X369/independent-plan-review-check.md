@@ -12,3 +12,5 @@ Review: [independent-plan-review.md](independent-plan-review.md), 0 blockers, 5 
 | 6 minor: routes and one caller | confirmed | the call at `:8863` serves the band-rank placebo. Vector visits, held baseline decisions and saved results behave as the review says | routes in 2a.2, section 3.4, T2, T3, T5 and T6 |
 
 **Why finding 3 does not change the rule.** Near a tie the folds' choices do not settle, and no variance here estimates the error that this adds. Today's jackknife covers more only because its standard error is up to 1.9 times the true spread. That excess measures the gap between targets, grows against the spread as clusters are added, and still leaves .931 at 300 clusters and a tie. From an effect of about three to four standard errors the held jackknife is right. It covers at least as well as the default interval in every row of the table but for noise.
+
+**Corrected by the [second round](independent-plan-review-repeat-check.md):** in another design the default covers better than the held jackknife at a tie, so the last sentence holds for this table only.

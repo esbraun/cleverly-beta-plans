@@ -10,7 +10,7 @@ def cell(J, h, reps=4000, block=100):
         s = x.reshape(block, V, m, 2).sum(2); tot = s.sum(1, keepdims=True); a = (tot - s).argmax(2)
         pick = lambda z, k: np.take_along_axis(z, k[..., None], 2)[..., 0]
         err = pick(s / m, a).mean(1) - delta * a.mean(1)
-        within = x.reshape(block, V, m, 2).var(axis=2, ddof=0); ic = np.sqrt(pick(within, a).sum(1) / m) / V
+        within = x.reshape(block, V, m, 2).var(axis=2, ddof=0); ic = np.sqrt(pick(within, a).sum(1) / m * J / (J - 1)) / V  # the default's cluster multiplier
         again, held = [], []
         for g in range(J):
             u = s.copy(); u[:, f[g]] -= x[:, g]; n = np.full(V, m); n[f[g]] -= 1
