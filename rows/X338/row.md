@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [Withhold working-model and blip coefficients whose cumulative bound clips](scope.md)
-status: waiting for independent review of plan rev 9
+status: plan rev 9 reviewed, amend then implement (1 blocker, 1 major); one owner decision open
 owner: local builds (plan)
-next: independent challenge of rev 9 before library code
+next: amend the plan once ([challenge](independent-plan-review.md)), then a reading of the amendment by its reviewer
+hold: no library code until the owner has decided on the lost intervals and the reviewer has read the amendment
 ---
 
 ## Log
@@ -23,3 +24,4 @@ next: independent challenge of rev 9 before library code
 - 2026-12-28: X340 is merged. An estimate is withheld when its ratio is under .95 **and** its omission reach is at least .65, so a coefficient needs a reach too or uses the ratio alone (`inf`). See `docs/technical-reference/longitudinal-tmle.md` in cleverly-tmle.
 - 2026-12-30: claimed for the revision of the plan.
 - 2026-12-30: [plan](plan.md) rev 9 applies only the joint rule. [Stored draws](probes/joint.md) show no loss among 600 ordinary intervals. [Sizing](probes/sizing.md) and the [reader inventory](probes/readers.md) are ready for challenge.
+- 2026-12-30: [independent challenge](independent-plan-review.md) of rev 9: amend, 1 blocker, 1 major, 6 minors, all found by the challenge. The joint rule alone stands. Blocker: a registered gate and a second design at the default bound lose 31% and 21% of a term's intervals, above the plan's own 1% stop. Major: the replay can be bounded by a mechanism-only screen.
