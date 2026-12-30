@@ -11,7 +11,11 @@
 | competing risks | 64 | 6 | 40 | 1,317 |
 | total | 281 | 91 | 342 | 3,336 |
 
-These prices use the old stopping points and frozen overhead factors. X353 can make gates harder to pass. For the 14 queued combinations, pricing every property fit at 8,000 draws at its recorded rate gives **585 instead of 226 CPU-hours** for property alone, before overhead, pilots or repeated prefixes ([check](probes/rev5/ledger.py)). The cap stays 384. Unfinished combinations stay at 40.
+These prices cover complete new floor runs only. Regenerate pilots and looks from seed in a fresh record, with no results from earlier runs or the paired replay. The [library comparison](probes/rev5/results.md#replay-check) shows why even unchanged draws cannot fix the new stopping points. Historical CPU seconds measure the earlier library. The queued property allowance of 260.99 hours after overhead depends on old look lengths and resolution. Even the 81.27 pilot allowance assumes old step requests and rates. Both are estimates under the new targeting limit. Keep the frozen overhead factors and queue. X353 can make gates harder to pass. For the 14 queued combinations, pricing every property fit at 8,000 draws at its recorded rate gives **585 instead of 226 CPU-hours** for property alone, before overhead, pilots or repeated prefixes ([check](probes/rev5/ledger.py)). The cap stays 384. Unfinished combinations stay at 40.
+
+## Separate replay cost
+
+Before results, inventory gates by possible dependence on the rule, including indirect and uncertain reads ([section 5](plan.md#5-studies)). For fixed streams let F be the unique flagged fits across affected studies and G the union of all fits feeding gates at risk. Budget two fits per member of F and one per member of G outside F before code when unaffected fits can be shared, plus any other fits needed to establish support. For example, 31 flagged fits in a single 1,000-fit gate would require 1,031 fits with sharing. Count by fit configuration and draw, once across shared cells. Price each pass at measured CPU seconds on the pinned main divided by 3,600, including readers and summaries. Allow separately for divergent stopping paths, finished-code verification and any extra baseline fits for the label checks. No total is known before that inventory and timing. None of this draws on the 384 floor hours.
 
 ## Entries
 

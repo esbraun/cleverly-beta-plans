@@ -12,4 +12,6 @@
 
 **3.4. Confirmed.** Of the 23 stochastic end entries untouched by the screens, 16 are queued and seven are outside. Section 5 records that a validated screen could later return the seven labels without computing new fits. Rule (b) stays.
 
+**Section 5 amendment, 2026-12-30.** The [check](probes/rev5/results.md#replay-check) found different fits on identical draws. Pair each flagged draw on one merged main and compare retained limits to its rule-off fits. Before results, include any gate with a possible or uncertain dependency and rebuild it from all contributing draws on that main. Keep new floor pilots and looks separate. The [342.25 CPU-hours](floor-count.md) estimate covers the unchanged floor queue only.
+
 Ready for independent review of the amendment only. The hold stands.
