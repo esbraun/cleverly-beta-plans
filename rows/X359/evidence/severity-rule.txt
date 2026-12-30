@@ -1,2 +1,0 @@
-Declared 2026-12-28 before the run: law strong, binary, cubic, 1,000 rows, 2,000 fresh draws from seed 10,000; and 4,000 rows, 600 draws.
-S1 if, among the intervals that read supported, some coefficient covers below 0.93 by more than 2 Monte Carlo standard errors at either size. Otherwise S2.

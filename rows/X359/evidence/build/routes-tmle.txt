@@ -1,8 +1,0 @@
-tmle/src/cleverly/__init__.py
-simulated CapabilityError simulated_confounding is defined for a mean or a contrast of means, and a working-model coefficient of a conditional contrast has no derivation of it. X82 in docs/roadmap
-jackknife CapabilityError cluster_variance='jackknife' refits every nuisance with one cluster left out and redoes the targeting. Its variance agrees with the influence-curve variance to first orde
-omitted SensitivityBounds
-floor 0.0004999999999999449 0.9995
-range 0.36219362293806245 0.8905013569107931
-range 0.0020156051875954697 0.9167671984371115
-range 0.06421972104511894 0.905850122232888
