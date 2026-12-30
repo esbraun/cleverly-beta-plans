@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [The cluster jackknife refits a fitted policy, so its standard error can be many times too large](scope.md)
-status: plan rev 5 final, ready to build; statistical
+status: plan rev 5, item 3.5 under review; statistical
 owner: none
-next: build [plan](plan.md) rev 5, then the independent review of the finished change
+next: decide with [the declared check](probes/open-refits-declared.md) whether item 3.5 and T7 stay, after X393's larger measurement
+hold: no build until item 3.5 and T7 of [plan](plan.md) are settled ([X393's check](../X393/independent-plan-review-check.md)) and an independent read of that amendment is checked
 ---
 
 ## Log
@@ -20,3 +21,4 @@ next: build [plan](plan.md) rev 5, then the independent review of the finished c
 - 2026-12-30: Eric chose to hold the policies and warn about ties, knowing that near a tie coverage falls to 87% to 95% from today's 91% to 98%. The label stays `experimental`.
 - 2026-12-30: the [read of rev 4](independent-plan-read-rev4.md) closes the blocker of rev 3 and finds 2 blockers, 4 majors and 2 minors, all [confirmed](independent-plan-read-rev4-check.md) and repaired in [plan](plan.md) rev 5. The majors, found by the challenge of the plan: the weight shortcut, a row-wise cut on tied values, the reach of the sentence on ties, and several splits given to `refit`. The rule that Eric chose is unchanged. No blocker is left: hold lifted, ready to build.
 - 2026-12-30: [X393](../X393/independent-plan-review-check.md) dropped its plan, so its line above is void. Its draws speak against item 3.5 and T7 of this plan: a refit that did not converge does not by itself make the jackknife standard error wrong (742 such intervals, coverage .954 to 1), and 3.5 withholds them. Advice to the build: leave 3.5 and T7 out. The coordinator decides.
+- 2026-12-30: [X393](../X393/independent-plan-review-check.md) finds that withholding an interval for a refit that did not converge mostly takes sound intervals of fixed plans. That speaks against item 3.5 and T7. Hold set. The check for fitted policies is [declared](probes/open-refits-declared.md) and not run.

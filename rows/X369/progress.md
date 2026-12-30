@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: [plan](plan.md) rev 5 is final and ready to build. No hold.
+- State: [plan](plan.md) rev 5, on hold for item 3.5 and T7. The rest of the plan is final.
 - Branches: none in cleverly-tmle. The trial of the rule is [held.patch](probes/held.patch), against `3e2fe8ff`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the build. Start from [held.patch](probes/held.patch), [converge.patch](probes/converge.patch) and [note.patch](probes/note.patch), which apply in this order to `3e2fe8ff`, and from [oracle.py](probes/oracle.py), [note_scope.py](probes/note_scope.py) and [draws.py](probes/draws.py) for T1, T8 and T9.
+- Next step: when X393's larger measurement is in, run [open_refits.py](probes/open_refits.py) as [declared](probes/open-refits-declared.md), then rev 6 and a short read of it. Start from [held.patch](probes/held.patch), [converge.patch](probes/converge.patch) and [note.patch](probes/note.patch), which apply in this order to `3e2fe8ff`, and from [oracle.py](probes/oracle.py), [note_scope.py](probes/note_scope.py) and [draws.py](probes/draws.py) for T1, T8 and T9.
 
 ## Log
 
@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-30: closing read of rev 3 checked, all findings stand. New probe [modifier.py](probes/modifier.py). Plan rev 4.
 - 2026-12-30: Eric chose hold and warn.
 - 2026-12-30: read of rev 4 checked on the library, all findings stand. Plan rev 5, final. Hold lifted.
+- 2026-12-30: hold set for item 3.5 and T7. Check for fitted policies declared, not run.
