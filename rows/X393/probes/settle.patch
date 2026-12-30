@@ -1,0 +1,252 @@
+diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
+index bb5c2c9..a6328e9 100644
+--- a/src/cleverly/estimators/tmle.py
++++ b/src/cleverly/estimators/tmle.py
+@@ -251,6 +251,7 @@ from ..inference.cluster import (
+     unequal_positive_cluster_mass,
+     unmeasured_estimand_status,
+ )
++from ..inference._refit_targeting import UNSETTLED, settle, unsettled
+ from ..inference.cluster_jackknife import (
+     CLUSTER_VARIANCES,
+     ClusterVariance,
+@@ -6354,6 +6355,7 @@ class TMLE:
+         refitter.cluster_variance = "influence_curve"
+         refitter.simultaneous = False
+         refitter.n_jobs = 1
++        settle(refitter)
+         cluster = data.cluster
+ 
+         def one(code: int) -> tuple[int, dict[str, ParameterEstimate] | None, str]:
+@@ -6368,6 +6370,8 @@ class TMLE:
+                     )
+             except Exception as error:  # recorded on the estimate, never ignored
+                 return code, None, f"{type(error).__name__}: {str(error)[:80]}"
++            if unsettled(result):
++                return code, None, UNSETTLED
+             return code, dict(result.estimates), ""
+ 
+         refits = map_parallel(one, [int(code) for code in codes], n_jobs=self.n_jobs)
+@@ -6443,25 +6447,33 @@ class TMLE:
+         refitter.replicate_variance = "linearized"
+         refitter.simultaneous = False
+         refitter.n_jobs = 1
++        changed = settle(refitter)
+ 
+         def one(r: int) -> tuple[int, dict[str, ParameterEstimate] | None, str]:
+             try:
+                 with _suppressed(), not_kept("replicate refit"):
+                     result = refitter.refit(
+-                        data.with_replicate_weights(r),
++                        replace(data, replicates=None)
++                        if r < 0
++                        else data.with_replicate_weights(r),
+                         intermediate_value=intermediate_value,
+                         frozen_folds=(folds,),
+                         frozen_seeds=(seed,),
+                     )
+             except Exception as error:  # recorded on the estimate, never ignored
+                 return r, None, f"{type(error).__name__}: {str(error)[:80]}"
++            if unsettled(result):
++                return r, None, UNSETTLED
+             return r, dict(result.estimates), ""
+ 
+-        refits = map_parallel(one, list(range(rw.n_replicates)), n_jobs=self.n_jobs)
++        centred = changed and rw.mse
++        refits = map_parallel(one, [-1] * centred + list(range(rw.n_replicates)), n_jobs=self.n_jobs)
++        centre = refits.pop(0) if centred else None
+         out = refit_estimates(
+             estimates,
+             refits,
+             rw,
++            centre=centre,
+             support_of=lambda name, status, df: support_for(
+                 classification, status, df, estimand=name
+             ),
+diff --git a/src/cleverly/inference/_refit_targeting.py b/src/cleverly/inference/_refit_targeting.py
+new file mode 100644
+index 0000000..1455898
+--- /dev/null
++++ b/src/cleverly/inference/_refit_targeting.py
+@@ -0,0 +1,70 @@
++"""How the refits of a jackknife or a replicate variance solve their targeting.
++
++A refit moves an estimate by about one unit's influence.  A targeting step that stops early leaves
++an error of the size its stopping rule allows, and that error can be as large as the move.  So every
++refit solves its score equations to the library's default controls, whatever the fit declared.
++"""
++
++from __future__ import annotations
++
++from typing import Any, Final
++
++__all__ = ["SETTLED_CONTROLS", "settle", "unsettled"]
++
++#: The controls every refit takes, the defaults of the estimators.
++SETTLED_CONTROLS: Final[dict[str, Any]] = {
++    "stopping": "relative",
++    "tol": 1e-10,
++    "step_bound": None,
++    "step_search": True,
++    "iterate": "last",
++}
++#: The least iteration budget of a refit.
++SETTLED_ITERATIONS: Final[int] = 20
++#: The least first step of a one-step walk in a refit.
++SETTLED_STEP: Final[float] = 1e-3
++
++
++def settle(refitter: Any) -> bool:
++    """Give ``refitter`` the settled controls; whether any of them differed."""
++    wanted = {
++        **SETTLED_CONTROLS,
++        "max_iter": max(int(refitter.max_iter), SETTLED_ITERATIONS),
++        "step_size": max(float(refitter.step_size), SETTLED_STEP),
++    }
++    changed = False
++    for name, value in wanted.items():
++        if getattr(refitter, name) != value:
++            setattr(refitter, name, value)
++            changed = True
++    # A larger budget than the default is kept, and a full fit under it is not a settled one.
++    return changed
++
++
++def _open(step: Any) -> bool:
++    return not step.converged and getattr(step, "separation", None) is None
++
++
++def unsettled(result: Any) -> bool:
++    """Whether a targeting step of a refit has a finite solution and did not reach it."""
++    from ..longitudinal.estimator import _separated, constant_nodes
++
++    for draw in result.repeats:
++        for step in getattr(draw, "fluctuations", {}).values():
++            if _open(step):
++                return True
++        for fit in getattr(draw, "fits", {}).values():
++            if fit.converged or _separated(fit):
++                continue
++            if fit.hazard is not None:
++                return True
++            constant = set(constant_nodes(fit))
++            if any(
++                s.fluctuation is not None and s.time not in constant and _open(s.fluctuation)
++                for s in fit.steps
++            ):
++                return True
++    return False
++
++
++UNSETTLED: Final[str] = "a targeting step did not converge"
+diff --git a/src/cleverly/inference/replicate.py b/src/cleverly/inference/replicate.py
+index 3237419..bdd16de 100644
+--- a/src/cleverly/inference/replicate.py
++++ b/src/cleverly/inference/replicate.py
+@@ -1002,6 +1002,7 @@ def refit_estimates(
+     refits: Sequence[tuple[int, Mapping[str, Any] | None, str]],
+     rw: ReplicateWeights,
+     *,
++    centre: tuple[int, Mapping[str, Any] | None, str] | None = None,
+     support_of: Callable[[str, str, Any], Any] | None = None,
+     floor: float | None = REPLICATE_DF_FLOOR,
+     weights: FloatArray | None = None,
+@@ -1048,6 +1049,13 @@ def refit_estimates(
+     full = np.array([float(linear[name].inference_value) for name in names])
+     failed: dict[str, list[int]] = {name: [] for name in names}
+     raised: list[tuple[int, str]] = []
++    if centre is not None:
++        for column, name in enumerate(names):
++            item = None if centre[1] is None else centre[1].get(name)
++            if item is None or refit_withheld(item) or not np.isfinite(item.inference_value):
++                failed[name].extend(range(rw.n_replicates))
++                continue
++            full[column] = float(item.inference_value)
+     for row, (code, refit, what) in enumerate(refits):
+         if refit is None:
+             raised.append((int(code), what))
+@@ -1081,7 +1089,7 @@ def refit_estimates(
+             route="refit",
+             covariance=shared,
+             gradient=gradient,
+-            failed_replicates=tuple(failed[name]),
++            failed_replicates=tuple(sorted(set(failed[name]))),
+         )
+         if item.supplies_inference:
+             out[name] = with_refit(item, record, support_of=support_of, floor=floor)
+diff --git a/src/cleverly/longitudinal/estimator.py b/src/cleverly/longitudinal/estimator.py
+index 50bf4ff..4f0a9f2 100644
+--- a/src/cleverly/longitudinal/estimator.py
++++ b/src/cleverly/longitudinal/estimator.py
+@@ -229,6 +229,7 @@ from ..inference.cluster import (
+     influence_variance,
+     unmeasured_estimand_status,
+ )
++from ..inference._refit_targeting import UNSETTLED, settle, unsettled
+ from ..inference.cluster_jackknife import (
+     CLUSTER_VARIANCES,
+     IPSI_JACKKNIFE_CONSTRUCTION,
+@@ -8239,6 +8240,7 @@ class _SequentialEstimator:
+         refitter.replicate_variance = "linearized"
+         refitter.simultaneous = False
+         refitter.n_jobs = 1
++        changed = settle(refitter)
+ 
+         # Each node's followers in the full fit.  A replicate that gives none of them weight
+         # leaves that node's regression with no data under the regimen, and the GLM would
+@@ -8250,14 +8252,16 @@ class _SequentialEstimator:
+         ]
+ 
+         def one(r: int) -> tuple[int, dict[str, ParameterEstimate] | None, str]:
+-            mass = rw.multipliers[:, r] * data.weights
++            mass = data.weights if r < 0 else rw.multipliers[:, r] * data.weights
+             for label, time, rows in followers:
+                 if rows.any() and not np.any(mass[rows] > 0):
+                     return r, None, f"no follower of {label!r} has replicate weight at node {time}"
+             try:
+                 with _suppressed(), not_kept("replicate refit"):
+                     result = refitter.refit(
+-                        data.with_replicate_weights(r),
++                        replace(data, replicates=None)
++                        if r < 0
++                        else data.with_replicate_weights(r),
+                         frozen_folds=(folds,),
+                         frozen_seeds=(seed,),
+                     )
+@@ -8265,13 +8269,18 @@ class _SequentialEstimator:
+                 raise  # a defect in cleverly, never a failed refit
+             except Exception as error:  # recorded on the estimate, never ignored
+                 return r, None, f"{type(error).__name__}: {str(error)[:80]}"
++            if unsettled(result):
++                return r, None, UNSETTLED
+             return r, dict(result.estimates), ""
+ 
+-        refits = map_parallel(one, list(range(rw.n_replicates)), n_jobs=self.n_jobs)
++        centred = changed and rw.mse
++        refits = map_parallel(one, [-1] * centred + list(range(rw.n_replicates)), n_jobs=self.n_jobs)
++        centre = refits.pop(0) if centred else None
+         out = refit_estimates(
+             estimates,
+             refits,
+             rw,
++            centre=centre,
+             support_of=lambda name, status, df: _support_of(
+                 classification, cast(InferenceStatus, status), df, name=name
+             ),
+@@ -8360,6 +8369,7 @@ class _SequentialEstimator:
+         refitter.keep_learners = False
+         refitter.cluster_variance = "influence_curve"
+         refitter.n_jobs = 1
++        settle(refitter)
+         cluster = data.cluster
+ 
+         def one(code: int) -> tuple[int, dict[str, ParameterEstimate] | None, str]:
+@@ -8375,6 +8385,8 @@ class _SequentialEstimator:
+                 raise  # a defect in cleverly, never a failed refit
+             except Exception as error:  # recorded on the estimate, never ignored
+                 return code, None, f"{type(error).__name__}: {str(error)[:80]}"
++            if unsettled(result):
++                return code, None, UNSETTLED
+             return code, dict(result.estimates), ""
+ 
+         refits = map_parallel(one, [int(code) for code in codes], n_jobs=self.n_jobs)
