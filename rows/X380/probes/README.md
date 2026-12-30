@@ -25,3 +25,5 @@ The second rule:
 | `emul.py` | the first look at it, from the shares that the first sweeps stored. Draws already read |
 | `sw2.py`, `tab2.py` | one pass per draw with main, no correction and the second rule, and its tables |
 | `confirm2.sh` | its declared test ([confirmation-2.md](../confirmation-2.md)) |
+| `why2.py` | what the failures of that test share, after the reading |
+| `repl2.py` | the second rule on a replicate-weight design against the linearized clustered error |
