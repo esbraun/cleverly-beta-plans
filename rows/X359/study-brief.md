@@ -15,7 +15,7 @@
 1. **Checkout.** Make it full (`git sparse-checkout disable`), check out the commit, and push it to your branch with an upstream. If your branch holds other commits, use `git checkout -B <your branch> 8b4df75f`. Then fetch the commit of the study's first run, whose files the driver compares: `git fetch --depth 1 origin c566a4c27b2469f46699d5a54c58f54edec32429`. `git show c566a4c2:tests/canonical/projection_methods/manifest.json | head -2` must print.
 2. **Environment.** `uv sync --locked --extra dev` into a venv outside the repository (`UV_PROJECT_ENVIRONMENT`), Python 3.13. Then
    ```bash
-   export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+   export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
    export PYTHONPATH="$PWD/src:$PWD"
    python -m pytest -q tests/unit/test_projection_methods_design.py
    ```
@@ -25,10 +25,12 @@
    O=$HOME/x359-run3; mkdir "$O"
    python -m tests.canonical.projection_methods.regenerate --jobs 4 --output "$O" > "$O.stdout.log" 2>&1; echo "exit $?" >> "$O.stdout.log"
    ```
-   Run it in the background and keep your turn open until it ends. The driver writes checkpoints and copies the artifacts into `tests/canonical/projection_methods/` itself. If the session dies, start it again with a new empty folder: it reads its checkpoints. Do not pass `--fresh`.
+   Run it in the background and keep your turn open until it ends. The driver writes checkpoints and copies the artifacts into `tests/canonical/projection_methods/` itself. If the session dies, start it again with a new empty folder: it reads its checkpoints. Before that, move untracked files the first try left under `tests/canonical/projection_methods/` out of the tree, so that `git status --short` is empty. Do not pass `--fresh`.
    Commit what it wrote under `tests/canonical/projection_methods/` and nothing else, as `Record the third projection-methods run`, and push.
 4. **Withheld intervals.** `python -m tests.studies.projection_methods_rerun --issued --jobs 4` writes `tests/studies/projection_methods_issued.csv`. Commit it alone and push.
 5. **Report** to the thread that owns row X359, in one message: your branch and its two commits, the exit code, the last 30 lines of `$O.stdout.log`, every row of `properties.csv` whose `passed` is false with its numbers, the primary verdict, failed fits, and the wall time. Keep `$O` and the checkpoints until the pull request merges.
+
+Scratch: `$O`, `$O.stdout.log` and the driver's checkpoint folder, which it prints. Delete them once the owner says that the pull request has merged.
 
 Open no pull request. The owner reads and registers the result.
 
