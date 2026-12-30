@@ -183,7 +183,7 @@ R and H are rebuilt in `_check`, from the library's fitted regressions and produ
 
 ## Addition: more E2 draws
 
-Another 4,000 E2 pilot-phase pairs were fitted after this review (IDs 2000 to 5999). With the first 2,000, 3,652 intervals are shown. They cover 3,446 (.944), and the reference 3,458 (.947). This agrees with the rates above.
+Another 4,000 E2 pairs of phase 0, the phase of the build probes, were fitted after this review (IDs 2000 to 5999). The pilot draws in phase 1 and shares none of them. With the first 2,000, 3,652 intervals are shown. They cover 3,446 (.944), and the reference 3,458 (.947). This agrees with the rates above.
 
 ## Not checked
 
