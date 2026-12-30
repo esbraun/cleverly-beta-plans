@@ -1,6 +1,6 @@
 # X353 plan: bound the hidden error of a node with few followers and no event
 
-Rev 8, 2026-12-30. Rev 7 with section 5a added during the build: the few-cluster floors. Four plan reviews ([first](plan-review.md), [second](plan-review-2.md), [third](plan-review-3.md), [fourth](plan-review-4.md)) and the [independent challenge](independent-plan-review.md) with its [second round](independent-plan-review-repeat.md) are answered. The last section of each review, and of the checks ([first](independent-plan-review-check.md), [second](independent-plan-review-repeat-check.md)), says how.
+Rev 10, 2026-12-30. Rev 7 with section 5a added during the build: the few-cluster floors. Rev 9 answered the [independent review](independent-review-5a.md) of that section ([check](independent-review-5a-check.md)); rev 10 narrows it to the entries that the change can reach. Four plan reviews ([first](plan-review.md), [second](plan-review-2.md), [third](plan-review-3.md), [fourth](plan-review-4.md)) and the [independent challenge](independent-plan-review.md) with its [second round](independent-plan-review-repeat.md) are answered. The last section of each review, and of the checks ([first](independent-plan-review-check.md), [second](independent-plan-review-repeat-check.md)), says how.
 
 Code is cited at cleverly-tmle `3447345d` (main). `hazard`, `sequential` and `estimator` are the modules of `src/cleverly/longitudinal/`, and `node_variance` is `src/cleverly/inference/node_variance.py`. Numbers are in [probes/results.md](probes/results.md).
 
@@ -234,12 +234,12 @@ The existing tests that rebuild the shipped formula (`_loading` and its callers,
 - **The gain.** For `rare`, `rare_mid`, `rare_high`, `unequal`, `swapped` and `static_late` the exact 99% McNemar lower end of the paired gain over today's form is above 0. In the pilot every discordant sample is covered by the new form alone (72 to 219 of 1,000 samples).
 - **Negative controls**, each with its coverage's exact 99% upper end under .90 on flagged samples: today's form in `rare`, `rare_mid`, `unequal`, `swapped` and `static_late`; one cut (rev 1) in `unequal`, where it covers .667 (147 flagged samples); and cuts by share (rev 2) in `swapped`, where it covers .000 (56 flagged samples). `rare_high` has no control.
 - **Lost and withheld.** At a treated share of .003 nobody is treated in about .25% of samples, and the fit is refused. The pilot lost 0 to 6 of 1,000. The harness's bound of .01 stands. A withheld estimate is an outcome and no lost fit in the nine gated cells: it is in no leg, and its share is published. In the pilots it is 1.3% to 8.4% at horizon 3 in the cells with a rare level, for unseen histories (X355) or truncated weights, 0 in `unequal` and `swapped` and 2.1% in `static_late`. The page gives the share by status. The share and the count of flagged intervals are the same for today's form and the new one, because no status moves. Both are read off one fit, so the study cannot show that by itself: on the first 200 draws of each cell the driver judges the unseen-history rule again from the shipped loadings, computed by the test helper, and must get the same status. In the primary a withheld estimate counts as lost.
-- **Size.** 2,400 fits a cell. [joint7.py](probes/joint7.py) resamples the pilots of all ten cells with every leg, and carries the pilot's own error: the whole study passes with probability .98. The weakest cell is `rare_mid` (floor .994, control .987). The others pass in every resample.
+- **Size.** 2,400 fits a cell, and 4,000 in `rare_mid` after the implementation review. [joint7.py](probes/joint7.py) resamples the pilots of all ten cells with every leg, and carries the pilot's own error: the whole study passes with probability .98. The weakest cell is `rare_mid` (floor .994, control .987). The others pass in every resample.
 - **Two cells are published and not gated**, 1,000 fits each. `static`: always treated, 30% and .4% treated by W, hazards 0 and .4, horizons 2 and 3. In a pilot of 500 fits (seed 83), over all reported estimates, flagged samples cover .72 and .58 today and .81 and .71 with the rule, and samples without a flagged cell .66 and .44. (For `supported` estimates only: .46 and .39, .47 and .49, .81 and .49.) An estimate that the package withholds counts as neither, and its share is published. The samples without a flagged cell cover too little, so a gate would read X357's subject. For static plans the evidence is `static_late` and the table of 2.2 with known chances. `wrong_treatment_model`: the law of `swapped` with a treatment model without W, to show limit (a).
 - **Published, not gated.** Coverage over all samples of the gated cells, by units in the smallest cell, and the length over the interval with the true hazards. X357 owns samples without a flagged cell.
 - **Red reading.** A failed coverage gate stops the row (2a.4). A failed control or gain means the law no longer shows the defect, and the row stops for a new design.
 - **Comparator.** None: no package has such a supplement.
-- **Cost.** 26,000 fits at about .6 CPU-seconds: about 4 CPU-hours. It runs in the cloud.
+- **Cost.** 28,600 fits (4,000 in `rare_mid`) at .39 CPU-seconds: about 3 CPU-hours. It runs in the cloud.
 
 **Registered studies on the changed path.** Replaying the committed seeds (results, section 8) found flagged cells in `boundary-node-ltmle` and `few-cluster-longitudinal-designs` only.
 
@@ -251,46 +251,53 @@ The existing tests that rebuild the shipped formula (`_loading` and its callers,
 | `hazard-msm`, `separable-effects`, the subject arm of `survival-dr-tmle` | unaffected | they never ask for a supplement |
 | `hazard-time-varying` and its multinode form | unaffected | later covariates are outside the reach |
 | `survival-node-bounds`, `option-ratio-trim-hazard` | unaffected | a constant node is a lost replicate, or only the point estimate is read |
-| `few-cluster-longitudinal-designs` | replayed, floors raised where they turn | rev 7 said that it stands because its gates read lower ends only. That was wrong: section 5a |
+| `few-cluster-longitudinal-designs` | the 200 curve entries read 40, not measured | rev 7 said that it stands because its gates read lower ends only. That was wrong: section 5a |
 | `point-survival`, its policies and cross-fitted forms, `ltmle-survival` and `ltmle-competing` cross-fitted | unaffected | 6 to 8 replayed samples of each scenario: no flagged cell |
-| `few-cluster-floor-cross-fitted-ltmle`, `few-cluster-arm-means-cross-fitted-ltmle`, `few-cluster-cross-fitted-longitudinal-tmle`, `clustered-crossfit-ltmle`, `cluster-mass-concentration` | stands | they read a yes/no outcome at the end of two nodes with 40 rows a cluster. A cell exists only when all followers have one value. Their positive cells gate the lower end of coverage and bias, as in the study above |
+| `few-cluster-floor-cross-fitted-ltmle`, `few-cluster-arm-means-cross-fitted-ltmle`, `few-cluster-cross-fitted-longitudinal-tmle`, `clustered-crossfit-ltmle`, `cluster-mass-concentration` | unaffected | they read a yes/no outcome at the end. A cell exists only when all followers have one value, and then the interval is withheld before and after (section 5a, fact 1) |
 | working models (`few-cluster-longitudinal-msm`, `ltmle-msm` and others) | unaffected | outside the reach of the supplement |
-| `option-stopping-ltmle`, the long-horizon studies, `replicate-weight-ltmle`, the thin-projection studies, `longitudinal-calibration` | not replayed | step 1 of the implementation counts their flagged fits, before any other code. A lower leg can only rise. A flagged row with an upper leg, or a flagged sample that the study counts as lost, comes back to this plan |
+| `option-stopping-ltmle`, the long-horizon studies, `replicate-weight-ltmle`, the thin-projection studies, `longitudinal-calibration` | unaffected | no flagged fit in their first draws ([counts](independent-review-5a-check.md)) |
 
 `boundary-node-ltmle` gets a **Recorded before** note with the numbers above.
 
-## 5a. The few-cluster floors (rev 9)
+## 5a. The few-cluster floors (rev 10)
 
-**The stop rule was met.** Section 2a.4 stops the row if a registered study's gated verdict would turn. The implementation review ([finding 1](implementation-review.md)) shows that this is likely for `few-cluster-longitudinal-designs`. Its second control clause reads the upper bound of the shipped interval's SE ratio against 1.20, and a wider interval can fail it.
+**The question.** `few-cluster-longitudinal-designs` measured from how many clusters a mean or a contrast of `LTMLE` earns its label. Its second control clause reads the upper bound of the shipped interval's SE ratio against 1.20, and this row makes some of those intervals wider. [Finding 1](implementation-review.md) of the implementation review shows that a floor can rise. The estimates do not move, the gate of 1.20 stays as registered, and no threshold, seed, look or law changes.
 
-**Why the row goes on.** The clause guards against intervals that are too wide. The interval that ships today is too short where a cell with few units hides an event. The point estimates do not move. What can turn is the count of clusters from which an estimate carries no few-cluster label. The gate of 1.20 stays as registered. No threshold, seed, look or law changes.
+**What rev 9 had wrong.** It took all 364 entries below 40 as open and wanted 840 CPU-hours before the merge. Two facts make that unnecessary.
 
-**Why rev 8 is replaced.** It cleared a cell from 100 draws and a margin. The [independent review](independent-review-5a.md) built a cell that passes such a screen and fails the registered rule, and showed that replayed fits no longer equal the run's. Both findings hold. The cause of the second is X337 (merge `15be3f69`): the outcome limit of targeting follows the observed outcomes. At the run's commit, and on today's code with the old limit, all compared estimates are equal ([iso.py](probes/floors/iso.py)). A floor has to hold for the library that ships, so it is measured there and not derived from the old sums. The runs of the screen were stopped, and their results were never read.
+1. **An outcome read once at the end is out of reach.** There, a node is flagged only when every follower of the last node holds one value. Each earlier node then regresses that same value, so the estimate is 0 or 1 and its interval is withheld. No code path gives such a cell the new bound (`boundary_cells` in `sequential`). [`endpoint.py`](probes/floors/endpoint.py) reads 48,492 estimates of all end-of-study designs with all their plans, at 6 to 20 clusters: 504 have a flagged node, and the added variance of none differs from the shipped one. On survival and competing-risk curves it differs for most flagged estimates (277 of 279 and 1,019 of 1,027).
+2. **No curve estimate reads `supported` below 40 clusters.** A label there needs a registered row with fewer than 40 clusters. For these panels that is `G06` (one visit, in-sample) and `G07` (two visits with dropout, cross-fitted), both on an outcome at the end. [`supported.py`](probes/floors/supported.py) fits the study's designs at 20 and 39 clusters. Six of the 364 entries carry a supported label: the always and never means and contrast of `G06` and `G07`, and the rule's mean and contrast of `G07`. No working-model coefficient does (4,224 read).
 
-**Two groups of entries.** `LONGITUDINAL_ESTIMAND_FLOORS` has 364 entries below 40 for a mean or a contrast on a yes/no outcome, on 28 designs.
+| entries below 40 | end of study | curves |
+| --- | --- | --- |
+| static plans and policies | 81: stay | 96: read 40, not measured |
+| rules and plans that draw, shared with [X385](../X385/scope.md) | 83: stay in this row | 104: read 40, not measured |
 
-| entries | what happens |
-| --- | --- |
-| 187 *shared* with [X385](../X385/scope.md): `rule_contrast`, `rule_mean`, `stochastic_contrast`, `stochastic_mean` | they read 40, marked as not measured on the shipped code. X385 raises the same 187 and measures them with both changes in. Its reading may replace this 40, also by a lower number |
-| 177 *static*: the four kinds of static plans (169), and the two policy kinds of the continuous designs (8) | measured in full, as below |
+**The rule.** The 200 curve entries read 40 clusters from this row on, marked as not measured on the shipped code. Below 40 their estimates take the status that the package already has for an estimate without a floor study, `unmeasured_estimand_plugin`, with a reason of its own. The interval stays, and it was experimental before. **No supported label moves, so nothing has to be measured before the merge.**
 
-**The measurement.** [`measure.py`](probes/floors/measure.py) runs the study's own driver (`run_key`) on the commit that is to be merged, on the run's streams from draw 0, with its five looks, its gates and its `decide`. It covers every key at or above the lowest static entry of its design: 1,001 keys with both size laws, the step keys and both mechanisms. Two things are narrowed. The dynamic plans leave the fit, which changes no other estimate (`test_estimates_do_not_read_other_regimens`). No cell at or above its entry is deferred, so each one gets a verdict of its own. No old sum enters a verdict.
+**What inherits.** An unmeasured 40 counts in a maximum like any other value: `_model_floor` takes its maximum over the final entries, and an identity coefficient on a curve reads the same status. The end-of-study coefficients inherit nothing new. The special in-sample design of `G06` keeps its value on all three links.
 
-*Check of the tool.* On a one-visit and a two-visit end-of-study key, no change since the run reaches the first 100 draws, and the tool gives the committed sums with a difference of 0.
+**X337 is a second question, and not this row's.** The committed run is from before X337 (merge `15be3f69`), which changed the outcome limit of targeting. A floor has to hold for the library that ships. This row does not show that for the 164 end-of-study entries, and the page says so. What is known is [X398](../X398/scope.md)'s reading of ten paired draws a cell: at or above the shipped floors 17 of 180,528 intervals change whether they cover, and each entry's mean standard error stays within .15%. The six entries with a supported label come first in the queue below. They do not wait for this row, because it does not reach them.
 
-**How a floor rises.** The entry becomes the first ladder count above the highest count with a failed cell, and 40 when that count is the last. It never falls below today's entry. The equal contrasts of a rule and a static plan at an early visit keep their two labels: each key speaks for itself, and the page says so.
+**The measurement, after the merge.** [`measure.py`](probes/floors/measure.py) runs the study's own driver on the merged main, on the run's streams from draw 0, with its five looks, its gates and its `decide`, and with no old sum in a verdict.
 
-**The licence of the first control clause.** The run's pilot decided before the run where that clause gates, and those gates stay. A wider standard error could give a new pilot more licences. So each estimate without one is read a second time with the clause, if its pilot ratio times the old over the new mean standard error is at most .70 at every measured count. For any other estimate one count stays above .70, and no new pilot could license it. The higher of the two floors ships.
+| order | entries | keys | CPU-hours |
+| ---: | --- | ---: | ---: |
+| 1 | the six with a supported label (`--supported`) | 106 | about 30 |
+| 2 | the static entries of X385's 14 frozen combinations, because its coefficients take their maximum over them | with X385 | with X385 |
+| 3 | the other static entries: 96 on curves, the rest at the end | up to 1,001 | 740 on curves, 920 for all |
 
-**What inherits.** `_model_floor` takes its maximum over the final entries, raises included. An identity coefficient is never below a mean or contrast of its design. On one yes/no visit all three links take the higher of the always and never means, in both families.
+The shared 187 are X385's to measure, with both changes in. The floors are rebuilt once, after the runs of both rows. A reading may replace an unmeasured 40 by a lower number. The time is that of the committed run times .54, the measured share without the dynamic plans.
 
-**The rest.** Raises go in `ENTRY_RAISES`, with a mark for the 187 that no one has measured. The page lists each measured raise with its count and the clause that failed. The committed artifacts of the study stay. `recorded-before.md` names X337 beside X340, X355 and this row. [X398](../X398/scope.md) reads what X337 moved elsewhere, and takes this measurement for the 177 entries.
+*How a floor is read.* The entry becomes the first ladder count above the highest count with a failed cell, and 40 when that count is the last. A measured end-of-study entry never falls below today's. The run's pilot licences stay. Each estimate that a new pilot could license is read a second time with the first control clause, and the higher floor ships. Equal contrasts of a rule and a static plan keep their two labels, and the page says so. If a cell that passed in the run fails a lower-end clause (coverage, bias, the ratio of the row-level SE, or lost fits), the reader stops and reports. A measured floor that takes a supported label away goes to the owner of the project first.
 
-**Stop.** The row stops and reports if a cell that passed in the run fails a lower-end clause (coverage, bias, the ratio of the row-level SE, or lost fits). For width alone, 40 is allowed and the page says why.
+*Check of the tool.* On `k2_l2_censored_end` at 30 clusters its first 100 draws give the committed sums, with a difference of 0. The complete key at 39 clusters passes in all 18 cells of the supported entries.
 
-**Decision.** A raised entry takes a supported label from users below that count. No raise ships before the owner of the project has decided on the 187 and on the measured ones.
+**The other way, ready if wanted.** Measure all 177 static entries first and ship the numbers: 920 CPU-hours, two days on the machines at hand, with this row and X385's build waiting. It is not chosen, because it buys no user a supported label.
 
-**Cost.** About 840 CPU-hours: 1,548 for the same configurations by the run's own timing, times .54, the measured share of the time without the dynamic plans. A cheaper way exists and is not used: [`splice.py`](probes/floors/splice.py) and [`settle.py`](probes/floors/settle.py) refit only the draws that this change can touch and put them into the committed sums. It is exact (28,166 refitted estimates equal the run's) and costs 245 CPU-hours, but it answers for the library before X337.
+**The committed study.** Its artifacts stay. `recorded-before.md` names X337 beside X340, X355 and this row. The sentence that no passing cell can fail, there and on the study's page, was wrong and goes.
+
+**Other registered studies.** All 162 were run on their own first draws ([table](independent-review-5a-check.md)). Flagged fits with a shown interval occur in `boundary-node-ltmle` and in this study only. In the few-cluster studies of end-of-study means a rare fit is flagged, and by fact 1 its interval is withheld before and after.
 
 ## 6. Plots and assessment
 

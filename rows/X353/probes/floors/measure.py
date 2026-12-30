@@ -2,6 +2,7 @@
 
     PYTHONPATH=. python measure.py --output FOLDER --shard I/K --jobs 4      one shard, resumable
     PYTHONPATH=. python measure.py --read FOLDER --table cells.csv           verdicts and floors
+    ... --supported                                                          only the six entries that carry a supported label
 
 The study's own driver (`run_key`) runs, on the run's streams, looks and gates. Two things are narrowed: only the four
 kinds of static plans and the two policy kinds are gated, at and above their shipped entry, so the dynamic plans leave the
@@ -18,9 +19,19 @@ from screen import D, K, S, law, shipped
 from tests.studies import few_cluster_sequential as seq
 from tests.studies.few_cluster_longitudinal_record import gates_path
 
+#: The entries below 40 under which an estimate can read `supported` (supported.py).
+SUPPORTED = {("ltmle_in_sample", "k1_l2_none_end"): ("contrast_always_never", "arm_mean_always_never"),
+             ("ltmle_cross_fitted", "k2_l2_censored_end"): ("contrast_always_never", "arm_mean_always_never", "rule_contrast", "rule_mean")}
+ONLY_SUPPORTED = "--supported" in sys.argv
+
+
 def entries():
     f = shipped()
-    f = f[~f.kind.str.contains("rule|stochastic") & (f.ship < 40)]
+    f = f[f.ship < 40]
+    if ONLY_SUPPORTED:
+        f = f[[r.kind in SUPPORTED.get((r.family, r.design), ()) for r in f.itertuples()]]
+    else:
+        f = f[~f.kind.str.contains("rule|stochastic")]
     return {(r.family, r.design, r.kind): int(r.ship) for r in f.itertuples()}
 
 
@@ -33,7 +44,9 @@ def gates():
     for (family, name, _), c in low.items():
         first[family, name] = min(c, first.get((family, name), 99))
     for fit, name, sizes, clusters, e in S.declared_cells(S.S_L2, K.property_keys(S.S_L2, table)):
-        static, family = not ("rule" in e.kind or "stochastic" in e.kind), S.family_of(fit)
+        family = S.family_of(fit)
+        dynamic = "rule" in e.kind or "stochastic" in e.kind
+        static = (family, name, e.kind) in low if ONLY_SUPPORTED else not dynamic
         own[K.stem_of(fit, name, e.name, sizes, clusters)] = (static and clusters >= first.get((family, name), 99),
                                                               clusters < low.get((family, name, e.kind), 99))
 
@@ -57,8 +70,9 @@ def keys():
 _GATES = None
 
 
-def one(key, output, scratch):
-    global _GATES
+def one(key, output, scratch, only_supported):
+    global _GATES, ONLY_SUPPORTED
+    ONLY_SUPPORTED = only_supported
     warnings.simplefilter("ignore")
     _GATES = _GATES or gates()
     label = S.key_label(key).replace("/", "_").replace(":", "_")
@@ -119,6 +133,7 @@ def main():
     p.add_argument("--read", type=Path); p.add_argument("--table", type=Path)
     p.add_argument("--output", type=Path); p.add_argument("--shard", default="1/1"); p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--only", help="design,sizes,clusters of one key"); p.add_argument("--list", action="store_true")
+    p.add_argument("--supported", action="store_true")
     a = p.parse_args()
     if a.read:
         return read(a.read, a.table)
@@ -131,7 +146,7 @@ def main():
         return
     (a.output / "keys").mkdir(parents=True, exist_ok=True)
     start = time.time()
-    jobs = (delayed(one)(key, a.output / "keys", a.output / "scratch") for key in todo)
+    jobs = (delayed(one)(key, a.output / "keys", a.output / "scratch", ONLY_SUPPORTED) for key in todo)
     for n, done in enumerate(Parallel(a.jobs, return_as="generator_unordered")(jobs), 1):
         print(n, "of", len(todo), done, round((time.time() - start) / 60, 1), "min", flush=True)
 

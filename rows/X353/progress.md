@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: building from plan rev 8. No hold.
-- Branches: cleverly-tmle `claude/project-thread-qe7h19`, from main `3e2fe8ff`.
+- State: building from plan rev 10. No hold.
+- Branches: cleverly-tmle `claude/project-thread-qe7h19`, with main `fcae02df` merged (`a5c7146d`).
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: independent review of plan section 5a, then the floor replay (probes/floors), then the independent review of the change.
+- Next step: the 200 curve entries of section 5a in the code; second review of section 5a; then the independent review of the change with the study design.
 
 ## What the build found
 
@@ -42,3 +42,5 @@ One dated entry per step, newest last.
 - 2026-12-30: pilot of the study with the shipped code done: every gate passes, joint chance .92. `rare_mid` gets 4,000 fits instead of 2,400, because it alone is below .98. Implementation review in; plan rev 8 adds section 5a.
 - 2026-12-30: section 5a changed before any replay: step B reads the static entries only; a shared entry of X385 rises where the screen leaves it at risk. The screen script (`probes/floors/screen.py`) reproduces the committed standard errors on 9 configurations tried for timing.
 - 2026-12-30: findings of the implementation review fixed (`1cc8ce36`), 1,367 targeted tests pass. With 4,000 fits for `rare_mid` the pilot gives the study a joint chance of .96. A raise in `ENTRY_RAISES` now also lifts the identity working-model entry (`06f4f26a`), as the review of X385 asked; section 5a gets that sentence together with the findings of its own review. The smoke of the study (two shards of 40 draws and their merge, 520 fits, 0.39 CPU-seconds a fit) found one defect, a sample size named twice, fixed after it. The brief of the run is [study-brief.md](study-brief.md).
+- 2026-12-30: [independent review](independent-review-5a.md) of section 5a: 2 blockers, all 9 findings confirmed ([check](independent-review-5a-check.md)). Rev 9 measures on the shipped library.
+- 2026-12-30: rev 10. The change cannot move an end-of-study interval, and only those read `supported` below 40 clusters. The 200 curve entries read 40, not measured, and nothing is measured before the merge. Main `fcae02df` merged, 624 targeted tests pass.

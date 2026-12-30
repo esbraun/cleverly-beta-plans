@@ -1,6 +1,6 @@
 # X353 runner brief: the static floors on the shipped code
 
-PRIORITY: fix study. Do not start it before the review of [section 5a](plan.md) is cleared and the commit below is filled in.
+Not needed for the merge of X353. It runs on cleverly-tmle main after that merge, in the order of the table in [section 5a](plan.md). `COMMIT` and `PLANS_COMMIT` are filled in then. Part 1 may run earlier on any commit of main with X337, because X353 does not reach its six entries.
 
 Read only this brief. The run decides nothing. Read no verdict and report none.
 
@@ -8,9 +8,10 @@ Read only this brief. The run decides nothing. Read no verdict and report none.
 | --- | --- |
 | code | cleverly-tmle, commit `COMMIT`, with the rows of `few_cluster_longitudinal_designs`. Change no file there |
 | script | `rows/X353/probes/floors/measure.py` of cleverly-beta-plans, commit `PLANS_COMMIT` |
-| work | 1,001 keys, about 840 CPU-hours: 1,548 by the timing of the committed run, times .54 for the share of the static plans |
+| part 1 | add `--supported` to every call: 106 keys, about 30 CPU-hours |
+| part 2 | without it: 1,001 keys, about 920 CPU-hours, by the timing of the committed run times .54 for the share of the static plans |
 | memory | under 1 GB a process |
-| place | Google Compute Engine (Spot), at most three machines at a time: with 64 cores each about 5 hours with the setup. Cloud runners with 4 cores would need 18 shards of 12 hours. The coordinator chooses |
+| place | part 1: one machine with 4 cores, about 8 hours, or two shards of 4 hours. Part 2: Google Compute Engine (Spot), three machines of 8 cores at a time, 12 hours each: 12 shards of about 10 hours, about 2 days and $15 of the month's $50. Or cloud runners with 4 cores: 32 shards of about 7 hours |
 | Scratch | `/tmp/x353-floors`, `/tmp/x353-floors.log` |
 
 ## Steps
