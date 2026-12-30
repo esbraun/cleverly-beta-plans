@@ -9,5 +9,6 @@
 | routes4.py | `python $T/routes4.py` | new | 2a.2 |
 | zw.py | `python $T/zw.py` | new | 2, the line at a high level; rows of weight 0 |
 | replay.py | `python $T/replay.py $OUT/rp k 3 2000` for k = 0, 1, 2: all log-ratio draws and 2,000 of each difference group, 60 minutes on 3 cores. The run used the trial before the bound of plan section 2 changed; draw 977, the one fit that this bound decides, was refitted after it | new | 5 |
+| bound_draws.py | `python $T/bound_draws.py $OUT/rp.0 $OUT/rp.1 $OUT/rp.2`: the 12 draws that dropped two directions, at both bounds; 5 seconds. Only draw 977 differs | new | 5 |
 | replay_gates.py | `python $T/replay_gates.py $OUT/rp gates`, in a tree with the study's rows | base | 5 |
 | test_score_units.py, mutants.sh | `PY=python bash $T/mutants.sh <new tree> $OUT` | new | 4 |

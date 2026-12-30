@@ -78,6 +78,8 @@ No code can repair a contraction that the user does from rounded numbers. No rou
 
 It was worth it. The first full replay found one fit, draw 977 of `paired_crr_dr_4k`, that settles today and failed in the trial. The fallback has a bound on the distance from the span, relative to the length of a column, and centring makes the risk column shorter. The same distance reads up to 2.6 times as large. The bound goes from 1e-3 to 3e-3, and T14 keeps that draw.
 
+**Added after rev 2: the replay stands at the new bound.** It ran before the bound changed, so the question is which other draws the bound can move. None can. Of the 43,400 refits, 43,169 never use the fallback, and 219 pass with one direction dropped, so a larger bound gives the same fit. Only a fit that dropped two directions could now stop at one. There are 12: draw 977, and 11 that give the same rows to the last bit at 1e-3 and at 3e-3 ([bound_draws.py](probes/fourth/bound_draws.py)). No distance but that of draw 977 lies between the two bounds. It is 2.3e-3, and the next largest is 8.5e-4.
+
 ## 8. All rows
 
 **Confirmed**, and useful beyond the count (finding 2). The probes now compare the seven rows and both statuses.
