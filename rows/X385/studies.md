@@ -22,7 +22,7 @@ Rev 6, 2026-12-29, at cleverly-tmle `3447345d` with its 248 registered studies. 
 | --- | --- | --- | --- | --- |
 | `longitudinal-repeated-sdr` | gated | 29, 25, 26, 26, 23 and 25 of 1,000 in its robustness (three), correction, rule and history streams, 56 of 2,000 in `small_sample_calibration` (refit) | 1, 6, 3, 3, 12, 14 and 27 draws, a mean at visit 3 each time (in the last stream also a contrast at the largest share, .119) | labels, and one reader (section 4). No number |
 | `longitudinal-repeated-outcome` | gated | primary 2 of 2,400; properties 28 to 59 of 1,200 to 2,000 (refit) | none | the rule mean and its contrast are wider on those draws, by 15% at most. The mean standard error of a cell moves by .2% at most. The robustness and necessity cells gate on bias. `small_sample_calibration` is reported, not gated. The gated calibration streams have none in 16,000 draws |
-| `canonical-ltmle-survival-crossfit` | gated | primary 2 of 1,600; rate stream at n = 1,000: 3 of 800 (refit) | none; largest $s_2$ .065 | 8% wider at most on 5 draws. The primary `se_ratio` moves in the fifth decimal ([rev 5 count](../X345/evidence/wide.py)) |
+| `canonical-ltmle-survival-crossfit` | gated | primary 2 of 1,600; rate stream at n = 1,000: 3 of 800 (refit) | none; largest $s_2$ .065 | 8% wider at most on 5 draws. The primary `se_ratio` moves in the fifth decimal ([rev 5 count](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/evidence/wide.py)) |
 | `canonical-ltmle-competing-crossfit` | gated | primary 2 of 1,600; robustness 3 of 2,400; null 9 of 1,600 (refit) | none | 6% wider at most. A rejection in the null cell can only be lost |
 | `canonical-ltmle-survival` | reporting | primary 4 of 1,600; rate stream at n = 1,000: 3 of 800 (refit) | none | 13% wider at most |
 | `longitudinal-sdr` | reporting | survival primary 2 of 1,000; competing-risk calibration 91 of 4,000 (refit) | 2 and 25 draws, mean and contrast | labels, and one reader (section 4). The calibration rows read the plug-in |
@@ -85,4 +85,4 @@ Both changed reads return the direct number on the same fit bit for bit when the
 
 ## 5. Every registration
 
-The register is in [X345](../X345/studies.md).
+The register is in [X345](https://github.com/esbraun/cleverly-beta-plans/blob/8fef39ef9ea0cf538f874fcb1f5d1d7edc37ac8a/rows/X345/studies.md).

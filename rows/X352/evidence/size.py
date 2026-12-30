@@ -20,7 +20,9 @@ C={"mediation_rare ratio":(1500,.990,0.,.010,("today",.753)),"mediation_rare dif
  "paf_rare paf":(4000,.9677,.0077,.0245),"paf_rare par":(4000,.9705,.0047,.0248),"paf_hidden paf":(4000,.9995,.0005,0.,("today",.8608)),"paf_hidden par":(4000,.9995,.0005,0.,("today",.8620)),
  "paf_median paf":(1000,1.,0.,0.,("today",.878)),"paf_median par":(1000,1.,0.,0.,("today",.878)),
  "paf_missing paf":(2000,.9950,.0040,.0010,("today",.8790)),"paf_missing par":(2000,.9960,.0020,.0020,("today",.8810)),"paf_missing par, gamma -1":(2000,.9940,.0020,.0040,("today",.8850)),
- "paf_missing par, gamma 1":(2000,.9945,.0050,.0005,("today",.8765)),"paf_missing par, gamma 2":(2000,.9935,.0065,0.,("today",.8560))}
+ "paf_missing par, gamma 1":(2000,.9945,.0050,.0005,("today",.8765)),"paf_missing par, gamma 2":(2000,.9935,.0065,0.,("today",.8560)),
+ "paf_missing_plain paf":(2000,.9520,.0305,.0175),"paf_missing_plain par":(2000,.9580,.0220,.0200),"paf_missing_plain par, gamma -1":(4000,.9565,.0213,.0223),
+ "paf_missing_plain par, gamma 1":(4000,.9548,.0218,.0235),"paf_missing_plain par, gamma 2":(4000,.9525,.0223,.0253)}
 tot=1.
 for c,(m,p,b,a,*W) in C.items():
     g=[ge(p,m,floor),le(b,m,side),le(a,m,side)]
@@ -28,12 +30,16 @@ for c,(m,p,b,a,*W) in C.items():
     q=1-sum(1-x for x in g);tot-=1-q;t=[]
     for nm,w in W: f=le(w,m,floor-1);tot-=1-f;t.append("%s fails its floor %.4f"%(nm,f))
     print(c,"gates %.4f"%q,*t,sep=" | ")
+# tilt_few: the gates read the shown bounds only, about .788 of the fits, 1,577 of the pilot's 2,000
+N,M=int(.788*n),1577;j=np.arange(N+1);f1=j[np.where(j>0,stats.beta.ppf(.005,np.maximum(j,1),N-j+1),0)>=.92].min();s1=j[np.where(j>0,stats.beta.ppf(.005,np.maximum(j,1),N-j+1),0)<=.04].max()
+bb=lambda p,c:stats.betabinom.cdf(c,N,round(p*M)+.5,M-round(p*M)+.5)
+g=1-bb(.977,f1-1)-(1-bb(.023,s1))-(1-bb(0.,s1));w=le(.906,2000,floor-1);tot-=2-g-w;print("tilt_few par, gamma 2, shown | gates %.4f | nothing withheld fails its floor %.4f"%(g,w))
 def paired(p,q,m,mar):
     """The new rule's misses are a part of the control's, so the difference is a rate."""
     d=p-q;s=np.sqrt(d*(1-d));return stats.norm.cdf((d-mar-stats.norm.ppf(.995)*s/np.sqrt(n))/(s*np.sqrt(1/n+1/m)))
 for nm,p,q,m,mar in(("tilt, below: today",.0668,.0085,4000,.03),("tilt, below: reversed sign",.0372,.0085,4000,.01),("paf_rare, paf, above: today",.0630,.0245,4000,.02),
   ("paf_rare, par, above: today",.0650,.0248,4000,.02),("empty_shared, below: follow-up reading only",.0300,.0010,4000,.01),
-  ("paf_missing, paf, above: one residual",.0325,.0010,2000,.01),("paf_missing, par, above: one residual",.0325,.0020,2000,.01),("paf_missing, par, gamma 2, above: nothing added",.0645,0.,2000,.03)):
+  ("paf_missing, paf, above: the full rev 9 record",.0325,.0010,2000,.01),("paf_missing, par, above: the full rev 9 record",.0325,.0020,2000,.01),("paf_missing, par, gamma 2, above: nothing added",.0645,0.,2000,.03)):
     x=paired(p,q,m,mar);tot-=1-x;print("paired, "+nm,"%.4f"%x)
 def length(mean,sd,m,a,b): s=sd*np.sqrt(1/n+1/m);return stats.norm.cdf((b-mean)/s)-stats.norm.cdf((a-mean)/s)
 for nm,*x in(("hidden_side, over nothing added in [1.34, 1.51]",1.426,1.151,4000,1.34,1.51),("large, over today at most 1.03",1.004,0.001,1000,0,1.03),("two_ways, over today at most 1.05",1.026,.016,4000,0,1.05)):
