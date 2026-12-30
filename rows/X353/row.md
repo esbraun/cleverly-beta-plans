@@ -4,7 +4,7 @@ title: [Bound the error that a node with few followers and no event can hide](sc
 status: study run and all gates pass; the tool for the six floors is read and repaired (`5555df3d`), its run is next
 owner: build thread (claude/project-thread-qe7h19)
 next: the run of the six floors by its [brief](floor-measure-brief.md); register the study; one reading of the short diff and the six verdicts, then the merge ([progress](progress.md))
-hold: no run of the six floors and no merge until the repaired tool is read independently
+hold: no merge until the diff `ff246d6b..5555df3d` of the tool and the six verdicts are read independently
 ---
 
 ## Log
@@ -35,3 +35,4 @@ hold: no run of the six floors and no merge until the repaired tool is read inde
 - 2026-12-30: A session that did not build the change read both verdicts of the [second independent review](independent-review-2.md) and narrowed the hold: the study may start on `71d6b412`. From the reviewed `ad1c3101` that commit differs only by main (X366, X380) and by two texts, in `longitudinal-tmle.md` and the limits of `G62`. The study's code is unchanged, and the tests of its design, the mass, the reach and the variance pass there (390).
 - 2026-12-30: The study `thin-node-supplement` ran on `71d6b412` (43 minutes, no error). All 37 gates pass. Results on cleverly-tmle `68569d25`.
 - 2026-12-30: [Third independent review](independent-review-3.md), of the tool for the six floors: 0 blockers, 3 majors, 4 minors, all confirmed and repaired at `5555df3d` ([check](independent-review-3-check.md)). The reviewer asks for the run without another reading once each repair was tried. The short diff and the six verdicts are read once, before the merge.
+- 2026-12-30: A session that did not build the change read the [third review](independent-review-3.md) and the repairs `ff246d6b..5555df3d` of `measure_six.py`, and narrowed the hold: the run of the six floors may start. The review holds the run until its gaps are closed. It does not say in its text that no further reading is needed, so this reading stands for it. The repairs close the three majors and change no draw, look, limit or gate. On `71d6b412`, two short pilot keys (24 draws) and one short property key (40 draws) give the same files with and without the new checks, apart from the run times, and a stale checkpoint is not read.
