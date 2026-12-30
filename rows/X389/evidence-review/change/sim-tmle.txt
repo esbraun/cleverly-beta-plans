@@ -1,4 +1,0 @@
-[('tmle', None), ('gcomp', None), ('ipw', None), ('parametric_gformula', None)]
-<class 'AttributeError'> 'ParameterEstimate' object has no attribute 'se'
-<class 'AttributeError'> 'ParameterEstimate' object has no attribute 'se'
-<class 'AttributeError'> 'ParameterEstimate' object has no attribute 'se'
