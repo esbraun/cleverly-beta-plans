@@ -18,7 +18,7 @@ Read at cleverly-tmle `claude/project-thread-xzw3bv`. Probes and scripts: `evide
 | `ctmle_points_4k` | 2,400 | the first run's rows to the last bit on 25 draws | same rows as the passed run |
 | primary | 2,400 | coverage 0.945 against 0.90 | above 0.9999 |
 
-All together: at least 0.955, by the sum of the misses ([joint.txt](evidence-build-review/joint.txt)). `test_the_third_run_passes_as_a_whole` computes it and requires 0.90.
+(Superseded: see "After the last readings", 0.932.) All together: at least 0.955, by the sum of the misses ([joint.txt](evidence-build-review/joint.txt)). `test_the_third_run_passes_as_a_whole` computes it and requires 0.90.
 
 ## Findings
 
@@ -34,3 +34,12 @@ Checked and in order: both truths recomputed by quadrature or by a least squares
 2. *The probe files could be stale (major).* `projection_methods_rerun.parquet` replaces the summary table. It holds every probe draw with its stream, estimate, standard error and interval status, and its module writes it. Tests count the draws, refit the first draw of each probe and compute the three-term pilot summary again from its rows.
 3. *Withheld draws (major).* The gate reads the plug-in interval of every draw, as the study always has. After the run, `python -m tests.studies.projection_methods_rerun --issued` counts the withheld intervals of each calibration arm by status, with the coverage of the reported ones and the share that is both reported and covers. The study page prints them.
 4. *The diagnosis of the `V` arm (minor)* is now worded as plausible, not proven.
+
+## After the last readings
+
+The study had run and passed when these came. Nothing was drawn again.
+
+1. *The probability still left out checks (blocker).* Added at cleverly-tmle `2db9771c`: the limit of 1% on lost fits in each group, read at the 99% upper limit of a loss rate whose probe lost none; the whole interval of the primary's SE ratio; the SE-ratio check of the six rungs. A calibration arm now reads its measured coverage and the measured error of its ratio, and the shrunken control averages over the error of its ratio. The sum of the misses leaves **0.932**, against the 0.90 the plan asks for. The largest misses are 0.034 (`V`), 0.009 (known intercept) and 0.008 for the lost fits of each of the two larger rungs. `joint.txt` holds the earlier calculation and is kept as history.
+2. *Changed probe files could pass (major).* The three files are pinned by SHA-256. The test also reads the exact draw keys, the interval status of the refitted draws and the count of control errors.
+3. *Which interval (major).* The gates read the interval each fit forms, normal or Student t. With the normal quantile on every draw coverage is 0.946, 0.940 and 0.946, inside the band. The page and the limits of the new row say that the row covers the normal interval.
+4. *Claims beyond the gates (major)* and the minors of both reports are written in: no rate, no "unbiased", 25 gated cells, the target of the second law, and what the printed correction check subtracts.

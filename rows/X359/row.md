@@ -3,7 +3,7 @@ priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
 status: reviewed, study passed and registered, cleverly-tmle PR 1372 open
 owner: independent review of the build
-next: independent reading of the last commits of PR 1372 (`f723e57d`, the new support row, the repairs in `8b4df75f`), then merge
+next: short check of the repairs `49903b18..2db9771c` of PR 1372, then merge
 hold: the last commits of the finished change wait for their independent reading
 ---
 
@@ -28,3 +28,4 @@ hold: the last commits of the finished change wait for their independent reading
 - 2026-12-30: paired few-cluster screen, base `2e70534f` against head `a901e351` (the later fixes do not touch the declared form): 41 of 42 cells pass at the first size. The slope on `equal10_share` at 30 clusters missed the width rule on 200 draws (1.28 against 1.20) and passes on 2,000 (1.10). All 42 stand; no rerun.
 - 2026-12-30: declared study passed at cleverly-tmle `8b4df75f`: 25 of 25 gated cells and the primary, no failed fit, 789 s on 4 cores. Declared probabilities: SE ratios 0.995 and 0.994 on the binary law, 0.986, 0.961 and 0.981 with three terms and a continuous outcome; coverage 0.945 to 0.951. Four of 28,000 intervals withheld. The new group licenses `T49.drtmle.known.continuous`. The bias of the intercept under a slow mechanism at 1,000 rows, once hidden by an opposing finite-sample bias, shows with the new fit (-0.47 SD).
 - 2026-12-30: X380 reached main during the run. It moves none of 3,900 fits on this study's laws. CI on PR 1372 found that printing the correction check of a declared projection raised an error; fixed at `f723e57d`, with a printed fixture.
+- 2026-12-30: last two readings: [the study repairs](independent-review-study-2.md) (1 blocker, 2 majors, 1 minor) and [the printed check and the new row](independent-review-last.md) (3 majors, 4 minors). The run stands. All repaired at cleverly-tmle `2db9771c`; the whole-study probability is 0.932 with every check counted.
