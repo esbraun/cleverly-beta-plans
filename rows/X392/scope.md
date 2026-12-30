@@ -6,6 +6,8 @@ Opened on 2026-12-30 from the third plan attempt of [X381](../X381/decision.md).
 
 **Size.** [jac.py](../X381/probes/third/jac.py): 150 random laws of six cells, known probabilities, constant outcome regressions. Reported over true spread: median 1.000, 5% to 95% range .983 to 1.025, extremes .922 and 1.226. It is off by more than 5% in 4% of the laws.
 
+That is six cells drawn at random, not a bound. The independent review of X381 built a law in which the reported spread is .613 of the true one ([coverage.py](../X381/evidence-review/coverage.py), finding 5 of the [report](../X381/independent-plan-review.md)): S uniform on ±.1, ±1, ±3, known probability .5, and outcome regressions that are wrong by $.42h(|S|)$. The point estimate has no bias to speak of. Coverage of the 95% interval is .73 at 6,000 rows and .81 at 24,000, in 500 draws each, and .77 in the limit. With the regressions fitted it is .95. The unit of the score plays no part. A repair should be judged on this law.
+
 **Where.** `effect_curves.py:2561` (the assessment) and `effect_modification.py:825` (`_newton_log_ratio`, the log-CRR projection). The difference scale has the Gram matrix there and is right.
 
 **Possible repair.** Put the AIPW scores $D_t + D_r$ in place of $\bar Q^*_t+\bar Q^*_r$. Their mean is right when either nuisance is right. To check first: these weights can be negative, so a small sample may give a matrix that is not positive definite. The leverage correction reads the same Jacobian.

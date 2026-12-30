@@ -1,0 +1,29 @@
+1e-12 3.0 -0.3560873684830752 0.163153763558933
+1.0 5.0 -0.6329163115744916 0.6819437035468741
+1000000000000.0 2.0 3.5669815490084584 0.4985185242665579
+1e-12 5.0 -0.6329163115749569 0.6814243363533511
+1.0 5.0 -0.6329163115745369 0.6819437035468772
+1000000000000.0 5.0 -0.6329163115809081 0.6796658837835795
+constant 1.0 [('influence_curve', 18.993359956158567, None, 0.1635, 0.039997, -8.1365e-06, np.float64(0.0)), ('constant_arm_cell_plugin', None, None, -0.492859, 0.047856, 0.0001328222, np.float64(0.0))]
+constant 1e-12 [('influence_curve', 36.41073369033366, None, -0.105042, 0.048884, -0.2675234985, np.float64(0.0)), ('few_deciding_units_plugin', None, None, 0.044076, 0.000474, 0.5368539867, np.float64(0.0))]
+constant 1.0 [('influence_curve', 18.99335995615857, None, 0.1635, 0.039997, -8.1365e-06, np.float64(0.0)), ('constant_arm_cell_plugin', None, None, -0.492859, 0.047856, 0.0001328222, np.float64(0.0))]
+constant 1e-12 [('influence_curve', 18.993359956158564, None, 0.1635, 0.039997, -8.1365e-06, np.float64(0.0)), ('constant_arm_cell_plugin', None, None, -0.492859, 0.047856, 0.0001328222, np.float64(0.0))]
+empty 1.0 [('influence_curve', 18.99148815966023, None, 0.163003, 0.03955, 2.0818e-06, np.float64(0.0)), ('few_deciding_units_plugin', None, None, 0.006012, 0.044157, -1.2036e-06, np.float64(0.0))]
+empty 1e-12 [('influence_curve', 29.081006108935693, None, 0.162392, 0.021942, -0.0006042129, np.float64(0.0)), ('few_deciding_units_plugin', None, None, 0.033707, 0.000409, 0.001219226, np.float64(0.0))]
+empty 1.0 [('influence_curve', 18.99148815966023, None, 0.163003, 0.03955, 2.0818e-06, np.float64(0.0)), ('few_deciding_units_plugin', None, None, 0.006012, 0.044157, -1.2036e-06, np.float64(0.0))]
+empty 1e-12 [('influence_curve', 18.991488159660218, None, 0.163003, 0.03955, 2.0818e-06, np.float64(0.0)), ('few_deciding_units_plugin', None, None, 0.006012, 0.044157, -1.2036e-06, np.float64(0.0))]
+zero 1.0 [('influence_curve', 16.996586637053674, None, 0.163238, 0.04357, 1.00072e-05, np.float64(0.0)), ('influence_curve', 34, None, 0.097687, 0.061183, -7.0205e-05, np.float64(0.0))]
+zero 1e-12 [('influence_curve', 34, None, 0.210442, 0.031227, 0.0471942625, np.float64(0.0)), ('influence_curve', 34, None, 0.003305, 0.000557, -0.0943991697, np.float64(0.0))]
+zero 1.0 [('influence_curve', 16.996586637053678, None, 0.163238, 0.04357, 1.00072e-05, np.float64(0.0)), ('influence_curve', 34, None, 0.097687, 0.061183, -7.0205e-05, np.float64(0.0))]
+zero 1e-12 [('influence_curve', 16.996586637053678, None, 0.163238, 0.04357, 1.00072e-05, np.float64(0.0)), ('influence_curve', 34, None, 0.097687, 0.061183, -7.0205e-05, np.float64(0.0))]
+few 1.0 [('influence_curve', 8, None, 0.163334, 0.040521, -1.1649e-06, np.float64(0.0)), ('influence_curve', 8, None, 0.107747, 0.071903, -5.77289e-05, np.float64(0.0))]
+few 1e-12 [('influence_curve', 8, None, 0.215719, 0.025822, 0.0523087778, np.float64(0.0)), ('influence_curve', 8, None, 0.003161, 0.000579, -0.104624615, np.float64(0.0))]
+few 1.0 [('influence_curve', 8, None, 0.163334, 0.040521, -1.1649e-06, np.float64(0.0)), ('influence_curve', 8, None, 0.107747, 0.071903, -5.77289e-05, np.float64(0.0))]
+few 1e-12 [('influence_curve', 8, None, 0.163334, 0.040521, -1.1649e-06, np.float64(0.0)), ('influence_curve', 8, None, 0.107747, 0.071903, -5.77289e-05, np.float64(0.0))]
+0 supported experimental experimental
+0 supported experimental experimental
+1 supported experimental experimental
+1 supported experimental experimental
+2 supported experimental experimental
+2 supported experimental experimental
+done
