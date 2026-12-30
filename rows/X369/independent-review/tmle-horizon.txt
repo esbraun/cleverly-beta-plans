@@ -1,0 +1,45 @@
+tmle
+LTMLE 0
+risk_regimen[p, fold average @ t=1] 0.346383 0.014727 experimental 1
+risk_regimen[p, fold average @ t=2] 0.604931 0.042452 experimental 1
+ate_regimen[p, fold average vs a @ t=1] 0.017478 0.025635 experimental 1
+ate_regimen[p, fold average vs a @ t=2] 0.043076 0.052194 experimental 1
+rmst_regimen[p, fold average @ t=2] 1.653617 0.014727 experimental 1
+rmtl_regimen[p, fold average @ t=2] 0.346383 0.014727 experimental 1
+rmst_regimen[p, fold average vs a @ t=2] -0.017478 0.025635 experimental 1
+rmtl_regimen[p, fold average vs a @ t=2] 0.017478 0.025635 experimental 1
+rr_regimen[p, fold average vs a @ t=1] 1.053141 0.076269 experimental 1
+rr_regimen[p, fold average vs a @ t=2] 1.076667 0.089564 experimental 1
+LTMLE 1
+risk_regimen[p, fold average @ t=1] 0.346383 0.014727 experimental 1
+risk_regimen[p, fold average @ t=2] 0.701569 0.035498 experimental 1
+ate_regimen[p, fold average vs a @ t=1] 0.017478 0.025635 experimental 1
+ate_regimen[p, fold average vs a @ t=2] 0.139714 0.055622 experimental 1
+rmst_regimen[p, fold average @ t=2] 1.653617 0.014727 experimental 1
+rmtl_regimen[p, fold average @ t=2] 0.346383 0.014727 experimental 1
+rmst_regimen[p, fold average vs a @ t=2] -0.017478 0.025635 experimental 1
+rmtl_regimen[p, fold average vs a @ t=2] 0.017478 0.025635 experimental 1
+rr_regimen[p, fold average vs a @ t=1] 1.053141 0.076269 experimental 1
+rr_regimen[p, fold average vs a @ t=2] 1.248666 0.09103 experimental 1
+SDR 0
+risk_regimen[p, fold average @ t=1] 0.347539 0.014707 experimental 1
+risk_regimen[p, fold average @ t=2] 0.607179 0.043322 experimental 1
+ate_regimen[p, fold average vs a @ t=1] 0.018635 0.025532 experimental 1
+ate_regimen[p, fold average vs a @ t=2] 0.045433 0.05295 experimental 1
+rmst_regimen[p, fold average @ t=2] 1.652461 0.014707 experimental 1
+rmtl_regimen[p, fold average @ t=2] 0.347539 0.014707 experimental 1
+rmst_regimen[p, fold average vs a @ t=2] -0.018635 0.025532 experimental 1
+rmtl_regimen[p, fold average vs a @ t=2] 0.018635 0.025532 experimental 1
+rr_regimen[p, fold average vs a @ t=1] 1.056657 0.075863 experimental 1
+rr_regimen[p, fold average vs a @ t=2] 1.080879 0.090628 experimental 1
+SDR 1
+risk_regimen[p, fold average @ t=1] 0.347539 0.014707 experimental 1
+risk_regimen[p, fold average @ t=2] 0.691898 0.036247 experimental 1
+ate_regimen[p, fold average vs a @ t=1] 0.018635 0.025532 experimental 1
+ate_regimen[p, fold average vs a @ t=2] 0.130152 0.056498 experimental 1
+rmst_regimen[p, fold average @ t=2] 1.652461 0.014707 experimental 1
+rmtl_regimen[p, fold average @ t=2] 0.347539 0.014707 experimental 1
+rmst_regimen[p, fold average vs a @ t=2] -0.018635 0.025532 experimental 1
+rmtl_regimen[p, fold average vs a @ t=2] 0.018635 0.025532 experimental 1
+rr_regimen[p, fold average vs a @ t=1] 1.056657 0.075863 experimental 1
+rr_regimen[p, fold average vs a @ t=2] 1.231692 0.09271 experimental 1

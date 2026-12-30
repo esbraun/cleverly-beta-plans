@@ -14,7 +14,7 @@ One cloud machine, 4 cores, 16 GB. About 33 CPU-hours, 10 to 12 hours of wall ti
    - `CHANGE` at `d897047f9064b7bdec73b36e6ebba5ccb385a5bb` (branch `claude/project-thread-v9m2dt`),
    - `BASE` at `efd57bf035812820707bffbd26d167c199f5ce4f` (main). The two differ by this row alone.
 2. One environment for both: `uv sync --locked --extra dev` in `CHANGE`. Use its `python` everywhere.
-3. A new plans branch `claude/x338-audit`, cut from plans main. The scripts are in `rows/X338/evidence/build/`. Copy `registered_audit.py` once and use that copy to the end, because the ledger refuses a changed source.
+3. A new plans branch `claude/x338-audit`, cut from plans main. The scripts are in `rows/X338/evidence/build/`. Copy `registered_audit.py` once for each side and use that copy to the end of the side, because the ledger refuses a changed source within a side. **The base side needs the script from plans main of 2026-12-30 22:30Z or later:** the first version could not match some requests of `lmtp_ltmle_msm`. A change side that began with the first version keeps it.
 
 ## Run
 
@@ -37,7 +37,15 @@ PYTHONPATH="$PWD/src:$PWD" X338_CAP_HOURS=<cap> python <copy>/registered_audit.p
 When that has ended, the same from the root of `BASE` with `--side base` and the same folder. It refits only the draws that clip.
 
 - The same command resumes. Never delete a ledger.
-- Each family prints its projected CPU-hours after 200 draws. **If a process stops with "projected cost exceeds cap", or the four projections add up to more than 100, stop and report.** Don't raise a cap.
+- `X338_CAP_HOURS` has no default in the new script.
+- A process that ends with "families left open" has unresolved requests. Report it, and let the other groups go on.
+- Each family prints its projected CPU-hours after 200 draws. That line covers one family only. For the whole audit, both sides included, run this at every checkpoint:
+
+  ```bash
+  python rows/X338/evidence/build/audit_status.py <out>
+  ```
+
+  It ends with 0 when every request is screened and paired, 1 while work is open, and 2 when the whole audit is projected over 100 CPU-hours. **On 2, or when a process stops with "projected cost exceeds cap", stop and report.** Don't raise a cap.
 - A line with "unresolved" or "fallback" is a result. Keep it and go on.
 
 ## Checkpoints
@@ -48,13 +56,19 @@ At least hourly, for each group:
 python rows/X338/evidence/build/audit_checkpoint.py save <out>/<group> rows/X338/evidence/audit/<group>
 ```
 
-Then commit and push with `git add -f`. A lost machine starts again from `restore` with the same arguments and an empty output folder.
+Then commit and push with `git add -f`. A lost machine starts again from an empty output folder with
+
+```bash
+python rows/X338/evidence/build/audit_checkpoint.py restore <out>/<group> rows/X338/evidence/audit/<group> --lost <hours>
+```
+
+`--lost` is the CPU time that the group used after its last checkpoint. Estimate it high: the hours since that checkpoint, for one process. It counts against the cap. Report every restore.
 
 Never end your turn while a run is going. Wait in the foreground with commands under 10 minutes.
 
 ## At the end
 
-Push into `rows/X338/evidence/audit/`:
+`audit_status.py` must end with 0. If it does not, report what it prints as open. Push into `rows/X338/evidence/audit/`, with its output:
 
 - each group's `delta.json`, the `change-*-requested.json` files and the printed logs,
 - `run.md`: commands, start and end in UTC, CPU-hours for each group and side, peak memory, versions, draws screened, clipped, paired and unresolved for each family, and the hash of the script. No verdict.

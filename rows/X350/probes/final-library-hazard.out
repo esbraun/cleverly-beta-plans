@@ -1,0 +1,26 @@
+     8  L1 A NUMBER MOVED
+     8  L1 A REPORTED ESTIMATE MOVED
+    60  fits
+    14  fits full=False, causes seen 2+
+    46  fits full=True, causes seen 2+
+    46  full: 1-2
+    41  full: 1-2 shown by main
+    41  full: 1-2 shown by prototype
+    46  full: S
+    41  full: S shown by main
+    46  full: T
+    41  full: T shown by main
+    46  full: dT
+    36  full: dT shown by main
+    46  full: drmst
+    32  full: drmst shown by main
+    30  full: last visit
+    22  full: last visit shown by main
+    22  full: last visit shown by prototype
+    46  full: logT
+    41  full: logT shown by main
+    46  full: rmst
+    37  full: rmst shown by main
+    46  full: seen
+    41  full: seen shown by main
+cases: [('L1', 6), ('L1n', 6), ('L1', 10), ('L1n', 10), ('L1', 14), ('L1n', 14), ('L1', 1), ('L1n', 1), ('L1', 4), ('L1n', 4), ('L1', 15), ('L1n', 15), ('L1', 25), ('L1n', 25), ('L1', 28), ('L1n', 28)]

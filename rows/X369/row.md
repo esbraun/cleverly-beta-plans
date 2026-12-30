@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [The cluster jackknife refits a fitted policy, so its standard error can be many times too large](scope.md)
-status: building plan rev 6 on claude/project-thread-bt78xb; statistical
+status: waiting for the independent read of the repairs at cleverly-tmle `b620886c`; statistical
 owner: build session, branch claude/project-thread-bt78xb
-next: the build of [plan](plan.md) rev 6, with held.patch and note.patch and without converge.patch, then its independent review
+next: the independent read of the repairs, `git diff 75722fa0 b620886c`, then the pull request
+hold: no launch and no merge until the independent review is checked
 ---
 
 ## Log
@@ -25,3 +26,5 @@ next: the build of [plan](plan.md) rev 6, with held.patch and note.patch and wit
 - 2026-12-30: the [declared check](probes/open-refits-declared.md) ran. For fitted policies the intervals that item 3.5 would hide are sound: .965, .955 and .990 in 753 cases. [Plan](plan.md) rev 6 takes 3.5 and T7 out and leaves refits that did not converge to [X393](../X393/scope.md). X393's rule for node bounds also takes 168 sound intervals of fitted policies here, a stated cost.
 - 2026-12-30: the [read of rev 6](independent-plan-read-rev6.md) confirms the decision and all numbers. Its blocker rests on a commit that still held X393's dropped plan; [X393 rev 2](../X393/plan.md) owns the node-bound rule and the test of an exclusion in a later fold only. Its other findings are confirmed by [a run](probes/open_refits_groups.py) and repaired: the limits of the check are in the plan, and progress.md no longer names `converge.patch` as a step. Hold lifted, ready to build.
 - 2026-12-30: claimed for the build of plan rev 6, on cleverly-tmle branch `claude/project-thread-bt78xb`.
+- 2026-12-30: built and pushed, cleverly-tmle `9f9899c2` with main `3896fb6b` merged in ([build report](build-report.md)). A first [review of the change](implementation-review.md) found 6 minors, all repaired. Hold set for the independent review. [X407](../X407/scope.md) opened for an older fault found on the way.
+- 2026-12-30: the [independent review](independent-review.md) of the change: 5 blockers, 1 major, 2 minors, no wrong number in the cluster jackknife. All [confirmed and repaired](independent-review-check.md) in cleverly-tmle `b620886c`. Three blockers were gaps in the tests, one was a claim on the page, one an older hole in the replicate refit. The hold stays until the repairs are read.
