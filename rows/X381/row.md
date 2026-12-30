@@ -1,10 +1,10 @@
 ---
 priority: S1
 title: [A score in extreme units gets a wrong calibration slope and interval](scope.md)
-status: built, main merged in (cleverly-tmle 0d8a2302, branch codex/x381, PR 1380), waits for the review of the change
+status: reviewed, 1 major and 2 minors repaired (cleverly-tmle bd5f8c44), waits for a second reading of the repairs
 owner: local builds (build)
-next: independent review of the change, with the case of a paired standard error of zero, still open after the merge ([merge report](build-report-merge.md)), and the second label loss at the top of the [build report](build-report.md)
-hold: no merge until the finished change is reviewed and the case of a paired standard error of zero is settled
+next: a second reading of commit bd5f8c44 only, then CI and the merge of PR 1380 ([review](independent-review.md))
+hold: no merge until the repairs of the [review](independent-review.md) are read by someone who did not write them
 ---
 
 ## Log
@@ -33,3 +33,4 @@ hold: no merge until the finished change is reviewed and the case of a paired st
 - 2026-12-30: the [read of plan rev 4](independent-plan-read-rev4.md): the blocker is closed and the hold can be cleared, 0 blockers, 0 majors, 3 minors. The [check](independent-plan-read-rev4-check.md) reran its scripts and confirms the three. They are wording, and are in the plan. Hold lifted on that finding.
 - 2026-12-30: built ([report](build-report.md)). The replay of 38,400 fits changes no verdict in 49 cells, and 32 mutations are caught. Two questions are open: 80 identical clusters now raise `ZeroDivisionError` where main answers, and a second pair outside the ordinary set goes from `supported` to `experimental`.
 - 2026-12-30: main merged in ([report](build-report-merge.md)), PR 1380 opened. One clash that git did not show is repaired: a replicate covariance could be mapped back twice. 1,800 replayed fits change no verdict in 49 cells. 80 identical clusters still raise `ZeroDivisionError`.
+- 2026-12-30: the [independent review](independent-review.md) of the finished change: 0 blockers, 1 major, 2 minors, all repaired in bd5f8c44. Identical clusters keep the answer of main. The hold stays until the repairs are read.
