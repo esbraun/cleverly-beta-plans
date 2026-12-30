@@ -2,9 +2,9 @@
 
 Fix, S2. Opened on 2026-12-25 from the review of X54's S-l3 record. Checked against cleverly-tmle `9d282be4` and `482e8188` (X319).
 
-## Decision for revision 9
+## Proposal for revision 10
 
-The [plan](plan.md) applies the joint rule to each coefficient. Withhold for cumulative clipping when its own ratio is below .95 and its reach is at least .65. Undefined reach leaves the ratio alone. The plan-level automatic sparse-weight trigger stays out of this decision. Existing floor eligibility and sparse labels stand. The original report below describes the opening revision, before X340 and the first S-l3 registration.
+The owner has yet to accept the lost intervals. If declined, ship only the documented limit. If accepted, the [plan](plan.md) applies the joint rule to each coefficient. Withhold for cumulative clipping when its own ratio is below .95 and its reach is at least .65. Undefined reach leaves the ratio alone. The plan-level automatic sparse-weight trigger stays out of this decision. Existing floor eligibility and sparse labels stand. The original report below describes the opening revision, before X340 and the first S-l3 registration.
 
 ## Finding at opening
 
@@ -30,4 +30,4 @@ The interval misses by a wide margin, and the library already holds that no inte
 
 - Evaluate each working-model, blip and inner coefficient on every supported fit and replay. Retain its point and diagnostics. Preserve other status rules.
 - A coefficient can keep an interval where a contrast for the same number loses it. On the rare-plan screen the joint rule catches 118 of 120 always terms. State both limits on the method page.
-- Stop above 1% new loss of ordinary intervals or supported labels. Gate coverage on the shown draws and demonstrate the defect on the withheld draws of the declared harmful laws.
+- Stop above 1% loss of ordinary intervals or supported labels when no mean or contrast of the plans read by the coefficient is withheld by the joint rule on that draw. Publish all other losses by design. Gate coverage on the shown draws and demonstrate the defect on the withheld draws of the declared harmful laws.

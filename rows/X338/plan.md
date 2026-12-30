@@ -1,17 +1,23 @@
 # X338 plan for cumulative clipping in working-model and blip coefficients
-Rev 9, 2026-12-30
+Rev 10, 2026-12-30
 
-Changes since rev 8
+Changes since rev 9
 
-- Replace ratio alone plus a separate automatic-bound trigger with each coefficient's own joint rule. Retain the existing floor eligibility check. The [scope](scope.md) now records the decision and the original parity concern.
-- Derive reach through every prefix and the changing inner projection. Specify missing reach, zero probabilities, reference scales, centring and precedence.
-- Rebase on `fcae02df915bfdb07c1e94d8c87d6d709453331f`, including constant outcomes and replay. Add selection counts, mutation controls, a powered study and a registration audit shared with X54.
+- Put the owner's choice first. Quantify default-bound losses on two designs, define the 1% stop by same-draw comparisons and separate truncation from the few-event gate.
+- Keep the joint rule and both cuts. Add five build probes, the cluster and zero-weight limits, contrast counts and the distinct roles of E1 and Mix.
+- Screen registered draws by mechanism, cap the audit at 100 CPU-hours and order the shared changes before one X54 run. See the [review check](independent-plan-review-check.md).
+
+## Owner decision required before any code
+
+**Open.** Accept losing the intervals in section 1? I recommend yes for consistency with the joint rule on the plans. Sections 1–9 implement yes after the answer and review of this amendment.
+**If no**, close with a documented limit only. In the limits of the three method pages and the user guide in section 7, publish the two losses as hypothetical, including the paired coverage and contrast counts. Say “Working-model, blip and inner coefficients can still show intervals when cumulative clipping leaves out first-order variation. A plan contrast can be withheld on the same data. Check overlap and sensitivity to the bound before relying on the interval.”
+Keep all labels, statuses, warnings, tests and study readers unchanged. Ship no library or study code, run docs checks and leave X54 to the other merged changes.
 
 ## 0. Sources read
 
 - [Record](probes/record.md) items 1–10 and derivation, [screens](probes/table.md), [joint counts](probes/joint.md) from `probes/joint.py`. Historical experiments at `3447345d`. Counts below are exploratory unless explicitly attributed to a declared run.
 - [X340 archive](../../archive/closed/2026-12-28-X340.md), its plan sections 2 and 5, final, pilot and run evidence READMEs. The declared run's B1 shown coverage .919 and added-only .917 concern a mean. They motivate a check for coefficients. [X385](../X385/plan.md) section 5 gives the status replay pattern.
-- Library citations below use the full revision above.
+- Library citations use `fcae02df915bfdb07c1e94d8c87d6d709453331f`.
   Bare Python filenames are under `src/cleverly/longitudinal` unless qualified relative to `src/cleverly`. `CLAUDE.md` on scientific changes and compatibility, `docs/roadmap.md:227,366` on extensions and checks, `docs/architecture-invariants.md:10,893,1083` on evidence, plans and weights, `docs/development/contributing.md:152`, `testing-strategy.md:140` and `method-benchmarking.md:633` in that directory on checks and reruns.
 - No external papers opened. No paper-based coverage, paired-score theorem or new asymptotic claim. The calculation below is finite algebra on the fitted equations. The studies measure the decision.
 
@@ -19,6 +25,9 @@ Changes since rev 8
 
 Apply to every currently admitted `LTMLE(msm=)` and `SDR(msm=)` coefficient, each `BlipProjection` coefficient and every `node_fit(t)` coefficient, including reference terms. Keep points, reported curves, plug-in spreads, existing eligibility, support keys and intervals that survive.
 Withholding removes inferential SE, CI, p-value and band membership. Keep `plugin_std_error` and `plugin_interval` as diagnostics. Use the existing `truncated_cumulative_plugin` refusal with the text in section 7.
+
+At the default bound you can lose an interval even when the fit succeeds and the point stays the same. In the review screens, `loss_confounded` lost 31% of `d` intervals and 31% of `V`. With three visits, persistent treatment and eight plans, 21% of `W` slope intervals disappeared. Those withheld intervals covered about as well as the small bound's on the same draws (78/86 versus 79/86). A user can lose useful inference.
+Deleting weight-0 rows can change the underlying fit and hence R and H (up to .015 and .044 in the 12-cluster example). Keep this known limit outside the repair.
 
 No new refusal of a fit or learner. Specifically keep IPSI, SurvivalCTMLE and drift-corrected SurvivalDRTMLE off. Respect the existing unguarded hazard exception (`drift.py:2046`) where admitted.
 Keep current capabilities, including exclusions of other engines, point-treatment fits and all restrictions on survival, folds and refits. Leave unprojected means, plan contrasts, their automatic trigger and F33 alone. No repair of a bound-dependent target or new interval.
@@ -124,14 +133,15 @@ Restoring a point by adding the omitted mean has no justification here and can b
 1. **Can it work?** Record item 4 did the feasibility check before the screens. F at 16,000, same saturated cells, safeguards and .08 bound, truth .210736. The residual scores vanish at either bound. With the law known the unchanged point needs SE .0333613, versus .0254375, R .76249.
    From .865 normal coverage the gain needed for .925 is .060, available .085. Even .25 times .18170 exceeds .65 bounded SE. All first six caught. This checks room to discriminate, not an interval construction.
 2. **Routes.** In-sample, folds, SDR, repeat splits, weights and clusters T1–T3, T8. Survival, policies and trims T3. Prefix, inner and boundary cases T4–T6. Refits, saved copies, bands and functions T7–T10. Existing empty-cell and rank refusals stand. Successful constant, separated or unconverged returns keep their original checks before combination T7. Unsupported engines untouched T10.
-3. **Hardest three inputs.**
+3. **Hard inputs.**
    - E1 dose draw 26, R .947731, H .647501. Truth .109130 outside [.109964,.151344], inside [.108817,.152491] at $10^{-6}$. The one additional draw missed. Shown 49/54 versus 50/54.
    - C8, only retention clipping matters for the severe miss. W covers 19/100 versus 94/100, median R/H .263/5.017. Inner W covers 53/100 versus 92/100 against the blip truth, .502/15.684. All caught. C7 inner W also loses 100/100 despite 95 hits. The rule can hide good intervals.
    - Rare plan, automatic bound. Catches 118/120 `always`, leaves draws 64 and 112. Shown 1/2 at both bounds, 112 misses both. An equal plan contrast can lose inference to T2 or a withheld level. Conversely T2 would remove 44/600 ordinary intervals, all covering, including 17 always and 27 W, across 27/120 fits. This is a thin-cell signal already addressed by floor and sparse labels. Do not import it.
-4. **Stop** for an algebra failure, a needed new theorem, a confirmed selection or discrimination failure on a gated law, a broken registered verdict or unresolved gated input, or over 1% additional lost intervals or supported labels on any ordinary configuration (section 5). Return the counts and ship nothing pending resolution. Do not tune either cut.
+   - Default bound, 4,000 rows. In `loss_confounded` the joint rule hides 219/700 for `d` and 220/700 for `V` (31% each). Hidden coverage .913 versus .973 and .991 versus .995 respectively. Three visits and eight plans lose 86/410 (21%) of `W` slopes and 12/410 dose slopes. The hidden W group gains only one hit at the small bound.
+4. **Stop** for an algebra failure, a needed new theorem, a confirmed selection or discrimination failure on a gated law, a broken registered verdict or unresolved gated input, or breach of the 1% ordinary stop defined in section 5. Return counts and ship nothing pending resolution. Do not tune either cut.
 
 [All terms ever below .95](probes/joint.md), reselected without T2. Of 1,135 shown, 1,072 hit. On matched draws 808/853 (.947) versus 812/853 (.952). Restrict **draws** to R below .95 and H below .65 and it is 72/77 overall, 61/66 (.924) versus 64/66 (.970) paired. Withheld 3,101/3,759 (.825) versus 3,546/3,759 (.943) paired.
-These are plug-in readings before other restrictions, including B's empirical centre. No reference imputed, no independence across terms. N W shows 4/5 at both bounds, folds first 11/14 without reference. No universal .90 floor. The ordinary public check gives 0/600 losses, 23/600 by ratio alone (15 fits).
+These are plug-in readings before other restrictions, including B's empirical centre. No reference imputed, no independence across terms. N W shows 4/5 at both bounds, folds first 11/14 without reference. No universal .90 floor. On the single O law the screen gives 0/600 losses, 23/600 by ratio alone (15 fits).
 Its plans have defined mass, so fallback costs 0. The earlier ordinary fit that would lose inference to T2 at draw 2 reported .180207 [.120854,.239560], with minimum scored probability .009532 and relative SD .147268. All 600 already had experimental labels. This checks interval loss only.
 The supported-label denominator there is zero. No ordinary-user prevalence inferred.
 
@@ -180,7 +190,7 @@ Neither result adds a heterogeneity method. The shared heterogeneity helper refu
 Covariance stays available diagnostically (`inference/results.py:832`, `blip.py:2634`). The blip study's joint Wald reader (`tests/studies/blip_projection_properties.py:142`) forms its own quadratic from covariance. Audit that statistic separately from availability. Never count it as a public test on withheld inputs.
 No new joint API.
 
-**No additional variance claim.** Keep all other variance choices fixed, including replicate weights and X380 when merged. Existing jackknife or replicate failure rules may remove inference if a required refit becomes unavailable. Compare plug-in values on like-for-like variance routes. Report such secondary losses separately and include them in the ordinary stop.
+**No additional variance claim.** Keep all other variance choices fixed, including replicate weights and X380 when merged. Existing jackknife or replicate failure rules may remove inference if a required refit becomes unavailable. Compare plug-in values on like-for-like variance routes. Report such secondary losses separately and apply the section 5 ordinary stop to them.
 
 ## 4. Tests
 
@@ -211,7 +221,7 @@ Keep the controls in tests. Extend the exact blip witnesses listed in `docs/tech
 ### New gated study `msm-cumulative-bound`
 
 One Python study of **selection and coverage**, no new SE calibration claim, external comparator, learner certification or adaptive-rate claim. The control is the pre-rule interval on the same fit. Reconstruct base availability by running the old status path in the study on the same fitted objects, before applying omission.
-Check against a separate pinned-base fit on IDs 0 to 19 of every stream, including the paired reference and term names. If X380 lands first, freeze both sides at the same X380 revision with only X338 toggled. Pair every fit with the same data, split and learner seeds at $(10^{-6},1)$, recording residual clipping even there.
+Check against a separate pinned-base fit on IDs 0 to 19 of every stream, including the paired reference and term names. Freeze both sides at the same revision after section 8 step 2 with only X338 toggled. Pair every fit with the same data, split and learner seeds at $(10^{-6},1)$, recording residual clipping even there.
 This is a small-bound reference, never called an oracle. Record truth, bias, empirical SD, RMS plug-in SE, their ratio, public limits, diagnostic limits, statuses, labels, R, H, signed omission mean, raw zeros, followers, warnings, convergence, empty histories and failures for both.
 Use nominal two-sided 95% on the reported scale. Test real public availability. Preserve every draw.
 
@@ -252,8 +262,12 @@ Publish the all-qualifying and complementary results too, including reference hi
 - S/N/O first 15,000 kept need 13,958 hits and at least 14,813 without a lost reference hit (reference covers, bounded misses is a loss). Bounding this one discordance by .015 bounds net loss too. This gate catches over-withholding and spurious changes without a fitted paired-score approximation.
 - E each require at least 9,000 shown and 4,500 withheld. On first 9,000 shown require 8,174 bounded hits and 8,390 reference hits. Mix requires at least 12,000 withheld and 20,000 shown **and** 20,000 shown with low R. On first 20,000 of each shown set require 18,110 hits. These are .90 lower-limit tests on selected intervals.
   Price against the reference is reported, including selection relative to all draws. No claim every hidden subset misses. Mix hides 99 hits in 104 in the screen.
-- **Ordinary stop throughout**, including pilots, stored-reader audits and X54. Per ordinary configuration count previously public coefficient intervals and separately previously supported coefficient labels, and count losses divided by the corresponding eligible total (zero denominator is unassessed).
-  Stop above .01 on either, never dilute with another configuration. Include ordinary auto fits and registered ordinary designs at their declared settings. Keep deliberate rare, thin, raised-bound and misspecification stress cells separate, publish each cost. No automatic floor raise or label downgrade.
+- **Ordinary stop throughout**, including pilots, registered ordinary designs at declared settings and X54. In each configuration divide chargeable interval losses by all previously public coefficient intervals. Separately divide chargeable supported-label losses by all previously supported coefficient labels. Stop above 1% on either. Report empty denominators as unassessed. Keep the separate availability quotas above.
+  For either loss, including refit effects, charge it only if **no** mean or contrast of the plans read by that coefficient is withheld by the joint rule on that draw. Use nonzero section 2 loadings, matched horizons and the same data, weights, split, seeds and bounds. Read the corresponding unprojected means and pairwise plan differences on the base, including both arms at the relevant blip node. Require an actual joint hit, never T2 alone or an unrelated refusal. Resolve missing comparisons before clearance.
+  A term that reads many plans is rarely chargeable. So a gross loss above 1% of any term's intervals in an ordinary design at the default bound, other than the two designs named in section 1, goes to the owner with its paired coverage before release.
+  Publish eligible counts, gross losses, losses shared with the plans and chargeable losses by design and term. Separate rare, thin, raised-bound and misspecified stress cells. No automatic floor raise or label downgrade.
+  Review screens at default settings give 31% lost for each of `d` and `V` in `loss_confounded`, 21% for the `W` slope with three visits and eight plans. Matched contrasts accounted for all 58 checked losses of `d` and all 20 of `W`. Check the full streams including V before drawing conclusions. Include the three-visit comparison on the 410 review IDs in the capped audit (`review/three.py`, persistence 2.5, 4,000 rows, seed root 4402).
+- State on the evidence page that gated draws use independent unweighted rows. The opening 40-cluster case has no gated coverage stream here. T1–T2 check the calculations, T7 checks floors and X54 supplies separate clustered evidence.
 
 **Sizing and risk.** [Calculation](probes/sizing.md), [script](probes/sizing.py). For a lower gate p use the smallest k with binomial upper tail at p at most .005 (exact two-sided 99% lower endpoint), complement for upper gates. Quotas are counts.
 At the design alternatives in the table, sum failures over every gate, including nested subsets. For pilot h/m integrate the same binomial tail against Beta(h+.5,m−h+.5), using actual eligible counts, no independence assumption across gates.
@@ -261,12 +275,15 @@ At .999 availability, .942 reference or ordinary shown, .86 harmful coverage, .9
 At .92 harmful coverage the control passes with probability below $10^{-41}$, at .88 edge coverage below $10^{-17}$ and at .89 Mix below $10^{-12}$. Conditional on valid fits and deterministic invariants. These are design scenarios, **not pilot results**.
 With the small screens alone E1 shown predicts .4664 pass, its reference .3984, Mix additions .6472 and I8 reference .3236. They cannot authorize launch.
 
+**During the build**, use the section 5 probe scripts for 2,000 fresh pairs each of C2, C3, C4, C9 (G1) and E2, phase 0 below. Record selected counts, both coverages, SE over spread and predictive pass per gate. Investigate C4 reference especially (review 1,090/1,160). Budget about 8 CPU h separately (6.54 before overhead at the rounded pair times). Keep these draws out of the pilot and declaration.
+E1 tests selection near the ratio cut. Only 5/712 shown dose intervals in the review had R below .95. Mix alone tests coverage of the added group kept because reach is low.
+
 Run a disjoint pilot, retain every version and recompute both plug-in and predictive risk from actual counts, using all qualifying pilot draws. Design test must verify each and whole ≥.90 and quantify all gate risks, including quota misses. Recheck ordinary stop and adverse alternatives.
 Require independent design review before declaration. If insufficient, stop for diagnosis before declaring. Do not size away a real shortfall. Pilot shown coverage below .90, failed discrimination or a suspected failure on either side returns to the plan. No law, size, threshold or seed substitution after seeing a red.
-No SE-ratio calibration gate. Distinct equal-length `SeedSequence([338903,phase,cell,id,purpose])` with phase 1 pilot, 2 declared, 3 diagnosis, cell 1-based in table order, purpose 1 data, 2 split, 3 learner. Use same seeds within pair. Verify disjoint registry roots.
+No SE-ratio calibration gate. Distinct equal-length `SeedSequence([338903,phase,cell,id,purpose])` with phase 0 build probes, 1 pilot, 2 declared, 3 diagnosis, cell 1-based in table order, purpose 1 data, 2 split, 3 learner. Use same seeds within pair. Verify disjoint registry roots.
 
 **Red reading.** First reproduce and diagnose on paired fresh seeds, maximum 2 CPU h for triage. Reference failure questions the law or fit, quota failure the placement, missed harmful control the discrimination claim.
-Lost ordinary or sibling availability, hidden good groups in C, selection failure or added-only failure reopen the rule. No red ships. Separate a reference miss on the same selected draws from excess loss at the bound. Check follower counts, censoring and raw zeros. Confirm any narrated undercoverage on ≥3,000 disjoint draws.
+An ordinary stop or failed sibling quota, hidden good groups in C, selection failure or added-only failure reopen the rule. No red ships. Separate a reference miss on the same selected draws from excess loss at the bound. Check follower counts, censoring and raw zeros. Confirm any narrated undercoverage on ≥3,000 disjoint draws.
 Repair confirmed defects here, review and redeclare with fresh seeds for all affected cells. Never buy extra draws on a red, weaken gates, drop cells or turn a defect into a reporting result.
 
 **Budget.** Recorded pair costs give 79.77 pilot + 211.85 declared CPU h, 379.11 with 30% reserve. O uses rare timing. Start with 20 pilot and 28 declared shards as in the sizing table. Use equal contiguous ID blocks per stream and phase (earlier blocks get the remainder one ID each).
@@ -282,24 +299,19 @@ Checkpoint IDs and stop dispatch before 7 h with time for the measured longest f
    Never filter by primary label alone.
 2. **Stands pending check** for all 16 ledger families. In particular include default simultaneous bands, the duration arm of repeated crossfit, `binary_k5_msm`, both hazard and iterated comparisons, every thin-cell kept-fit retry and few-event loss arms including `loss_nodes`.
    Readers `tests/studies/projection_thin_cells.py:51,261–321`, `working_model_few_events.py:212–286`, `longitudinal_repeated_crossfit_properties.py:324` and `default_bands.py:211` illustrate these. Other registrations unaffected after confirming no call or no consumption of inference, diagnostics, warnings or labels.
-   No known rerun reason outside X54.
-3. Regenerate first 20 IDs per listed reader with original law, requested N, streams, draws, folds, weights, refits and retries. Share identical jobs. Instrument actual projections and prefix products. Compare every exposed term, status, support, derived contrast, joint decision, band membership and study row.
-   Budget 9,220 reader slots per build, 17.96 CPU h paired under ledger allowances. Time first IDs and reprice remaining work. For any possible change, expand paired probe to first 200 per affected fit set within two core-hours of additional diagnosis per study. Never call zero observed losses proof.
-   For ordinary configurations and gated readers unresolved by structural equality, replay **all** requested IDs. A deterministic exclusion needs proof no read changes, including E used by derived contrasts and every retry.
-   The full slot scenario costs 4,315.9 CPU h per build before reuse, 8,631.8 paired, separate from new evidence. Counts include shared and derived rows. No claim these are unique fits or measured times. Use the same shard limits.
-4. Reproduce committed verdicts first, account for prior `recorded-before.md` changes. Feed changed rows through the study's own aggregation including original missing-interval penalties and retry semantics. Direct CI readers must handle missing inference explicitly.
-   Never silently shrink a band, drop a miss or claim a displaced accepted sample is the same. Report lost hits, gained hits, denominators, support and margin changes. A study merely moved stands with Recorded before.
-   Rerun only for fix or invalidation under `guide/studies.md`, via pending list with existing sizes, once after interacting changes. A lost or uncomputable gate stops release. Missing artifacts must be recovered for implementation review. Report unresolved nongated cells separately.
+3. **Clear by proof.** Check the resolved lower and upper bounds, raw zeros, masks, follow-up and actual mechanism on every applicable route, including retries. A positive lower bound alone cannot exclude smaller positive products. For `ltmle_msm`, `lmtp_ltmle_msm` and longitudinal `default_bands` verify products against $10^{-8}$, including underflow. For `long_horizon_ltmle` verify the known-law $10^{-6}$ support floor (`tests/long_horizon_design.py:63,203`) covers each requested path.
+   Check known halves in `replicate_thin_projections` (two visits give .25), .4/.6 throughout two or four uncensored visits (.16 or .0256) against the auto cap .01 (`estimator.py:13111`). Verify risk masks in `tests/studies/projection_thin_cells_law.py:215,367,402`, `replicate_thin_projections_law.py:273–294` and `working_model_few_events_law.py:313–350`. A pilot minimum clears at most those IDs.
+4. **Screen everything left.** On every requested ID fit only the mechanism with original streams, learners, folds, repeats, weights and refits. Save ID, seed, raw minimum, zeros and any scored raw versus bounded difference by cell, horizon and prefix step. Include every blip node's own mechanism and observed prefix through handoff. Trace retries to both stopping points. Share identical jobs. Include `blip_censored`, estimated hazards, `loss_nodes` and `loss_confounded`.
+   With no scored clip anywhere, O is absent and R=1 even if E is positive or undefined. E alone cannot withhold a coefficient or derived contrast. Confirm no reader consumes changed diagnostics directly. Flag incomplete masks, unresolved requests or a changed reader outside this proof for review.
+5. **Pair only draws that clip.** Compare base and change at one frozen library revision with only X338 toggled and identical seeds, including all affected retries. Check statuses, warnings, support, terms, contrasts, bands, selection and study rows. For displaced samples follow both original drivers and log IDs separately. Preserve missing-interval penalties. Never silently shrink a band or discard a miss.
+   Reproduce historical verdicts only by aggregating committed rows separately. Never compare new fits to old rows or splice them into a new run (X398 is tracing X337). Aggregate matched outputs with each study's rules, report denominators, lost and gained hits, margins and labels. If a verdict cannot be established from paired differences or common unchanged contributions, stop and report it unresolved.
+6. **Cap the entire registered audit at 100 CPU-hours** including screening and pairs. Meter continuously. At the first 200 IDs of each family (or all if smaller), project total cost including remaining jobs, retries and all blip nodes. Stop and report IDs, costs and unresolved gates if projected over budget then or later, or before exceeding the cap. Estimate 30–60 CPU h screening plus about .3 for `loss_confounded` pairs. Reprice other hits from observed times.
+   Keep X54's already pending regeneration separate. Apply `guide/studies.md` to fixes or invalidations, record mere movement in Recorded before. A lost or uncomputable gate blocks release. Report unresolved nongated cases separately.
 
-**Structural exclusions before full replay.** Verify the resolved bound, treatment encoding, absence of earlier loss, unchanged label inputs and reader on the 20-ID audit before excluding. The auto lower cap is .01 (`estimator.py:13111`).
-No cumulative factor clips on an uncensored two-visit .4/.6 law (minimum .16) or a .5/.5 law (.25), nor on the held baseline four-visit .4/.6 survival law with full follow-up to event or grid end (even $.4^4=.0256$). Hence no O or B, including for derived terms.
-Check the actual risk masks and lack of censoring before applying this argument. Any exception restores the whole affected key to the replay.
+**Few-event gate.** In `tests/studies/working_model_few_events.py:323`, have `before()` return None for `truncated_cumulative_plugin` before resetting inference. Count it as `withheld_before` and continue the original attempt stream. Test truncation alone, combined refusal and a few-event-only loss through `replicate_of` and `gate_table` (395,508).
+Keep the upper limit at 1% on the first 2,000 eligible “today” fits per term (historical 0/2,000 each). Publish the truncation numerator, denominator and share beside the gate on originally public attempts before replacement. Also report first-attempt losses separately so retries cannot hide the cost. This gate measures the few-event rule independently of the ordinary stop.
 
-- `projection-thin-cells` keeps `blip_censored` in the replay. Check the other longitudinal settings by the above exclusions (`tests/studies/projection_thin_cells_law.py:46,215,367,402`).
-- `replicate-thin-projections` JKn uses known halves (`tests/studies/replicate_thin_projections_law.py:273–294`), unaffected when verified.
-- `working-model-few-events` retains `loss_nodes`, `loss_confounded`, `hazard_dose` and `hazard_causes` where estimated mechanisms can move the decision. Check the others as above (`tests/studies/working_model_few_events_law.py:255,313,335,350,433`). On successful exclusions the full ledger falls to 1,306,600 slots, about 3,420.8 paired CPU h before sharing. Do not charge these in addition to the gross figure.
-
-**X54 already pending, fix 7.** `tests/canonical/reruns-pending.md:30`, [X54 progress](../X54/progress.md) lines 5–8, [X380 scope](../X380/scope.md). Wait for X380 before the combined run. Join actual W/V `key.csv` files as `../X54/diag/l3-rerun2/probe.py:23–29` by design, sizes, J and fit.
+**X54 already pending, fix 7.** `tests/canonical/reruns-pending.md:30`, [X54 progress](../X54/progress.md) lines 5–8, [X380 scope](../X380/scope.md). Follow the order in section 8. Join actual W/V `key.csv` files as `../X54/diag/l3-rerun2/probe.py:23–29` by design, sizes, J and fit.
 Deduplicate the 4,680 reported rerun configurations and join the original table, including keys outside those batches. Positive allocations 1,842 + 2,896 = 4,738 (2,577 estimated, 2,161 known) are not that list. Cannot identify the 58 difference locally.
 
 - Touch every estimated configuration, all three links, both fit families, all counts and size patterns including continuous shifts. Check the known categorical keys too. `tests/studies/few_cluster_longitudinal_msm.py:43–78,220,300` and `few_cluster_longitudinal_designs.py:69,233–251`.
@@ -326,7 +338,9 @@ No new result class, fitted method, engine, target family, estimand, option, sup
 
 - `docs/technical-reference/longitudinal-tmle.md:161,234,414`, `msm-projections.md:251,458,499`, `blip-projections.md:154,411` and `inference.md:1804,2622` in that directory.
   Give section 2, the status table, raw-zero convention, undefined reach, existing floor exclusion, cluster centring, separate inner number and reference, no T2 and no interval theorem. Explain that the ratio reads followers, the reach uses residual proxies and even a shown interval may cover about .90 or worse in a thin cell.
-- In the method page's **limits** and new evidence page state plainly “On the rare-plan screen the joint rule caught 118 of 120 always coefficients. A coefficient can keep its interval when the plan contrast for the same number loses it.” State why (T2 or a withheld level), the 44/600 ordinary price avoided, E1's added miss and the C7 inner cost. Distinguish historical screens from declared results.
+- In the method page's **limits** and new evidence page use this text. “At the default bound, the rule withheld 31% of intervals for each of `d` and `V` in `loss_confounded`. With three visits, persistent treatment and eight plans it withheld 21% of `W` slope intervals. These covered about as well as at the small bound (78 of 86 versus 79). You keep the point and diagnostic limits but lose the inferential interval, standard error, p-value and place in simultaneous bands.”
+  “The rare-plan screen caught 118 of 120 always coefficients. In `loss_confounded`, 86 of 92 fits showing `d` lost the corresponding plan contrast, 84 to the automatic sparse-weight trigger alone. That trigger applies to plans. A withheld level can also block a contrast. Thin cells can still give poor coverage even when the bound leaves the score unchanged.”
+  Mark these as exploratory. Include the 44/600 cost avoided on one law, E1's added miss, the C7 inner cost, the weight-0 limit and the cluster and selection limits in section 5. Keep any change to the plan trigger for another row.
 - `docs/user-guide/longitudinal-estimators.md:497,626`. Show how to inspect the bound, support and node fit, try substantively justified smaller bounds and check sparse histories. A zero raw probability needs better overlap or prediction. Users select and validate their learners.
 - `_inference_status.py:1545` keep the shared reason for plans, qualify the sparse-weight clause as plan-only and include this refusal text in the coefficient explanation. “The cumulative bound can leave too much out of this coefficient, including retention before a blip visit.
   A ratio below 0.95 together with reach at least 0.65 withholds inference. The point remains available. The plug-in spread and interval are diagnostics.” Mention inherited statuses and correct any implication that R=0 uniquely identifies a learner zero.
@@ -335,11 +349,11 @@ No new result class, fitted method, engine, target family, estimand, option, sup
 
 ## 8. Order and dependencies
 
-1. Independent early challenge before code. Check each finding with its witness. Repeat the challenge on a rule change. An unresolved blocker after round two stops amendments. X340 and initial S-l3 are already merged.
-2. Rebase and review intervening changes, inventory readers and freeze the base. Coordinate X380 and X54 before the joint replay. Implement sections 2–4 and the study driver. Run targeted unit, static, type, lint, docs and full fast checks in a complete checkout. No new nuisance tracking.
+1. Read the [review](independent-plan-review.md) and [check](independent-plan-review-check.md) and obtain the owner's answer before any code. Repeat the challenge on a rule change. An unresolved blocker after round two stops amendments.
+2. X380 lands first unless it closes without a rule. Rebase X338 on the combined base including X353 and X385 if merged, waiting for neither. Recheck anchors, status precedence and reader inventory. Freeze that base, implement sections 2–4 and the study driver, run build probes and targeted unit, static, type, lint, docs and full fast checks in a complete checkout.
 3. Independent review of the finished change before study launch, with the additional fresh review required by the early-challenge guide when applicable. Resolve defects, repeat review for changes to rule, evidence or public behaviour. Pilot, design review, declaration, run, registration and docs review in that order.
-   Finish registered impact checks before release. Run any necessary regeneration once on the combined code.
+   Finish the registered audit before release. Land X338, then run X54's pending regeneration once on the combined code.
 
 ## 9. Open questions
 
-No unsettled choice of rule. Can the pilot support the conditional gates? Require the measured predictive calculation, especially on E1 and inner Q. Which registered verdicts move? Keep the ledger provisional until original-seed replay, with X54 decided on the combined keys. Neither question licenses changing cuts or dropping a hard cell.
+Will the owner accept the losses? Recommend yes, subject to the ordinary stop and evidence gates. Can the pilot support all conditional gates? Require measured predictive risk, especially C4, E1 and inner Q. Which registered verdicts move? Keep them provisional through the capped audit and decide X54 on the combined keys. Keep the cuts and hard cells fixed.
