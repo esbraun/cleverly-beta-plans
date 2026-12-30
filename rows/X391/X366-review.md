@@ -1,6 +1,6 @@
 # X366 independent plan review
 
-Scripts and outputs: [evidence-review](evidence-review/). The report calls that folder `scratch`.
+Copied from X366's folder, which closed on 2026-12-30. The scripts this row needs are in [probes](probes/), the rest are in this repo's history (`tools/tracker.py --closed`). The report calls that folder `scratch`.
 
 **Amend**
 
