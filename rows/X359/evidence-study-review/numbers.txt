@@ -1,0 +1,48 @@
+extra bias at 2400 (intercept) 0.9999999999961469
+(intercept) 0.696002 0.059309258345067846 0.0790513168169386
+rung fail risk 2.1378395419058254e-29
+rung fail risk 1.147686864583108e-69
+extra bias at 2400 W1 0.9999999999999815
+W1 0.316547 0.0501997140777963 0.06610577137544422
+rung fail risk 1.2661112430386046e-07
+rung fail risk 3.077031203019757e-23
+dr_known_4k [PilotGroup(values=array([0.982498]), noise=array([[5.00050005e-05]])), PilotGroup(values=array([0.991915]), noise=array([[5.00050005e-05]]))] 0.0
+5600 0.9929898527714848
+dr_known_three_4k [PilotGroup(values=array([0.98925532]), noise=array([[5.00050005e-05]])), PilotGroup(values=array([0.97529781]), noise=array([[5.00050005e-05]])), PilotGroup(values=array([0.98439059]), noise=array([[5.00050005e-05]]))] 0.0
+5600 0.9648077198185618
+actual sizing (5600, 0.9648077198185618)
+no pairs (5600, 0.9648077198185618)
+mutated (5600, 0.9648077198185618)
+glm (intercept) 0.9999999965010302
+dr_known_4k(intercept) 0.9999999999999998
+dr_both_4k(intercept) 0.9999999711354899
+growth (intercept) 0.999999999996832
+glm W1 0.9999999999999998
+dr_known_4kW1 0.9999999999999927
+dr_both_4kW1 0.999999988138607
+growth W1 0.9976903401075738
+dr_known_4k 0.9929898527714848
+dr_known_three_4k 0.9648077198185618
+bound 0.9554878684695718 product 0.9558314769422133
+arm averages [np.float64(0.9935243325810519), np.float64(0.9994620365178389)] 0.9929898527714849 0.9929863690988908
+arm averages [np.float64(0.9933069476925868), np.float64(0.9994115273376756)] 0.9927224137085727 0.9927184750302623
+arm averages [np.float64(0.9988554075642985), np.float64(0.9698899621401724), np.float64(0.995899879961957)] 0.9648077198185617 0.9646452496664278
+arm averages [np.float64(0.9989294537731862), np.float64(0.9721281265504558), np.float64(0.9961222645542445)] 0.9673217983491367 0.9671798448778864
+Index(['mode', 'replicate', 'term', 'n', 'sample_seed', 'fold_seed',
+       'estimate', 'truth', 'plugin_std_error', 'version', 'commit'],
+      dtype='str')
+mode          term       
+glm4k_probe   (intercept)    1000
+              W1             1000
+ladder_probe  (intercept)     100
+              W1              100
+slow_1k_x0    (intercept)     400
+              W1              400
+slow_1k_x1    (intercept)     400
+              W1              400
+slow_1k_x2    (intercept)     400
+              W1              400
+slow_1k_x3    (intercept)     400
+              W1              400
+dtype: int64
+pilot V [0.95799776 0.99259786]
