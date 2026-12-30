@@ -1,9 +1,9 @@
 ---
 priority: S2
 title: [A validation fold of weight 0 breaks the fold report of an ordinary fit](scope.md)
-status: reviewed, no hold; PR 1370 at `cf5ca9e6` waits for CI
+status: done; cleverly-tmle PR 1370 merged as `2e70534f`
 owner: the reviewing session, until the merge
-next: merge when every CI job is green, close the row
+next: none; X397 is the follow-up
 ---
 
 ## Log
@@ -21,3 +21,4 @@ next: merge when every CI job is green, close the row
 - 2026-12-30: built from plan rev 3 on `codex/x366` (`0a4e337e`), cleverly-tmle PR 1370. 33 tests, 24 mutations caught, no number moved outside the rule. On hold for the review.
 - 2026-12-30: [independent review](independent-review.md) of the build at `0a4e337e`: 0 blockers, 0 majors, 3 minors, fixed in `cf5ca9e6`. Both open questions of the build are settled without a change of the code.
 - 2026-12-30: [`cf5ca9e6` read independently](independent-review-fix.md): approved, 0 blockers, 0 majors, 1 minor. The removed branch can be reached only by setting `repeats` on a finished estimator past its constructor's check; the fit is refused either way, so nothing changes. Hold cleared.
+- 2026-12-30: cleverly-tmle PR 1370 merged as `2e70534f` with every CI job green. No study was needed. Follow-ups: X391 and X397.
