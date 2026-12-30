@@ -1,9 +1,10 @@
 ---
 priority: S2
 title: [A validation fold of weight 0 breaks the fold report of an ordinary fit](scope.md)
-status: claimed for the build from [plan](plan.md) rev 3 (`9d4a1742`); statistical
-owner: local builds
-next: the build from plan rev 3, then the independent review of the finished change
+status: built, waiting for the independent review of the finished change (cleverly-tmle PR 1370, `0a4e337e`)
+owner: free for the reviewer
+next: the review, with the build report on plans branch `codex/x366-build-report` (`df535f0a`), which it lands
+hold: no merge until the independent review of the finished change is done and its findings are fixed
 ---
 
 ## Log
@@ -18,3 +19,4 @@ next: the build from plan rev 3, then the independent review of the finished cha
 - 2026-12-30: [second review](independent-plan-review-repeat.md): both first blockers closed; 1 new blocker, 2 majors, 2 minors, all [confirmed](independent-plan-review-repeat-check.md). Confirmed majors: R6 refuses more finite `retarget` results than the plan said; a bootstrap that fails for mixed reasons names only one. Plan rev 3 removes the blocker's piece (the interval of a working model with a weightless fold stays withheld, now [X397](../X397/scope.md)) and corrects the rest.
 - 2026-12-30: Hold cleared by a session that did not write the plan. The diff from rev 2 to rev 3 and the trial patch were read: R7 is gone from sections 1 to 9 and from the patch, which no longer touches the leverage correction, so such a working model stays without an interval, as on main. The two majors and two minors have their answers in the text and in T2 and T3.
 - 2026-12-30: claimed for the build, on cleverly-tmle branch `codex/x366`. It starts when the reviews that wait have a place.
+- 2026-12-30: built from plan rev 3 on `codex/x366` (`0a4e337e`), cleverly-tmle PR 1370. 33 tests, 24 mutations caught, no number moved outside the rule. On hold for the review.
