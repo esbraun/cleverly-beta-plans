@@ -1,0 +1,5 @@
+held.patch             equal in every bit: True, largest gap 0.0000, failed refits 0 SE [0.1578 0.2073 0.227 ]
+first fold everywhere  equal in every bit: False, largest gap 1.1759, failed refits 0 SE [0.2214 0.1662 0.2446]
+folds reversed         equal in every bit: False, largest gap 0.4392, failed refits 0 SE [0.1795 0.1429 0.2248]
+visits swapped         equal in every bit: False, largest gap nan, failed refits 20 SE [nan nan nan]
+other regimen's        equal in every bit: False, largest gap 0.7270, failed refits 0 SE [0.3328 0.1578 0.353 ]
