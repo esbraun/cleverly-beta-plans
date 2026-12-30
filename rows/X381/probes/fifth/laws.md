@@ -80,3 +80,4 @@ The law "cluster adds" was weaker than its name in both runs. Treatment was draw
 - (a) and (b) are read where the control holds as many directions at both sizes. The other kept fits are counted, and for them the near copy's own move, in the control's standard error, has the limits of (a).
 - One law more: **cluster adds, treated by cluster**.
 - (a), (b), (c), the 99% and the outer limits are those of the second run.
+- The first start of this run stopped before it gave any result, again at one outcome (76.3, lognormal) outside the bounds of 60. All continuous laws but the positive one now have the bounds ±1,000. Nothing else changed.
