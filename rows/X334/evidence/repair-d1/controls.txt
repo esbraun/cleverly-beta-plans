@@ -1,0 +1,2 @@
+Frozen source detected points 1 (one and several decisions), 2, 3, 5 (four rows).
+Mutations detected point 4 (both functions), 5 (removed experimental_for), 6 (one and three splits).

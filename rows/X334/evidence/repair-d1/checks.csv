@@ -1,0 +1,5 @@
+list,passed,failed,skipped,seconds,note
+repair04,88,2,3,37.56,both failures passed in unitsd1a
+staticd1,12163,16,1,241.09,one failure passed in unitsd1a
+unitsd1a,7598,21,3,2185.02,20 absent files or incomplete records and one known golden mismatch
+methodd1,178,0,32,75.87,"published tables, grid and quoted measurements"

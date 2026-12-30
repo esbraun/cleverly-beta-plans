@@ -1,0 +1,4 @@
+Docs-waiver: docs/development/pull-requests.md: Tier membership and memory accounting change no pull request step or CI profile.
+Docs-waiver: docs/development/testing-strategy.md: Existing tiers and memory budgets apply unchanged to the added cases.
+Docs-waiver: docs/user-guide/data-design.md: The checks and display changes use existing designs and require no new data fields.
+Docs-waiver: docs/user-guide/estimands.md: The compared interventions, targets and their definitions are unchanged.
