@@ -1,0 +1,202 @@
+X356 after X359. cleverly-tmle fcae02df9, numpy 2.6.0, scikit-learn 1.9.1. Columns: constant, age, sex, mapped to age in SDs around 50.
+Commands: after359.py and est356.py with the arguments in each header; GS1=1 fits the design rule at the first coding only.
+
+== trees, in sample
+
+score binary tree n=1000 folds 1: fits 1500/1500 (70s)
+  tmle          cover 0.949 0.946 0.950 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.011 0.986 1.002 | move in SE: med 0.13 0.13 0.12 max 0.87 0.82 0.76
+  user centred  cover 0.939 0.938 0.946 | spread/tmle 1.020 0.990 1.021 | SE/spread 0.980 0.968 0.975 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.939 0.939 0.945 | spread/tmle 1.011 0.991 1.013 | SE/spread 0.983 0.967 0.977 | move in SE: med 0.067 0.0054 0.094 max 0.4 0.22 0.55
+  user raw      cover 0.938 0.940 0.946 | spread/tmle 1.020 1.024 1.021 | SE/spread 0.979 0.979 0.975 | move in SE: med 0.0028 0.17 0.0028 max 0.12 2.1 0.087
+  gs   raw      cover 0.939 0.939 0.945 | spread/tmle 1.011 0.991 1.013 | SE/spread 0.983 0.967 0.977 | move in SE: med 0.067 0.0054 0.094 max 0.4 0.22 0.55
+  user sodium   cover 0.938 0.949 0.945 | spread/tmle 1.020 1.305 1.022 | SE/spread 0.980 0.932 0.975 | move in SE: med 0.0022 0.11 0.0022 max 0.42 11 0.33
+  gs   sodium   cover 0.939 0.939 0.945 | spread/tmle 1.011 0.991 1.013 | SE/spread 0.983 0.967 0.977 | move in SE: med 0.067 0.0054 0.094 max 0.4 0.22 0.55
+  user tempC    cover 0.937 0.945 0.945 | spread/tmle 1.019 1.584 1.023 | SE/spread 0.982 0.835 0.975 | move in SE: med 0.0016 0.083 0.0016 max 0.88 13 0.59
+  gs   tempC    cover 0.939 0.939 0.945 | spread/tmle 1.011 0.991 1.013 | SE/spread 0.983 0.967 0.977 | move in SE: med 0.067 0.0054 0.094 max 0.4 0.22 0.55
+  user tempF    cover 0.938 0.944 0.947 | spread/tmle 1.020 1.642 1.023 | SE/spread 0.981 0.827 0.975 | move in SE: med 0.0014 0.076 0.0015 max 1.3 16 0.87
+  gs   tempF    cover 0.939 0.939 0.945 | spread/tmle 1.011 0.991 1.013 | SE/spread 0.983 0.967 0.977 | move in SE: med 0.067 0.0054 0.094 max 0.4 0.22 0.55
+  user mix      cover 0.944 0.939 0.947 | spread/tmle 1.018 0.990 1.025 | SE/spread 0.984 0.968 0.976 | move in SE: med 0.079 0.04 0.11 max 0.43 0.28 0.6
+  gs   mix      cover 0.939 0.939 0.946 | spread/tmle 1.010 0.991 1.013 | SE/spread 0.984 0.967 0.977 | move in SE: med 0.067 0.041 0.095 max 0.41 0.24 0.56
+
+score continuous tree n=1000 folds 1: fits 1000/1000 (40s)
+  tmle          cover 0.955 0.933 0.951 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.020 0.958 0.988 | move in SE: med 0.17 0.23 0.097 max 0.89 1.2 0.58
+  user centred  cover 0.951 0.926 0.946 | spread/tmle 0.980 0.920 1.002 | SE/spread 0.999 0.944 0.979 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.956 0.926 0.947 | spread/tmle 0.974 0.921 0.999 | SE/spread 1.000 0.944 0.979 | move in SE: med 0.055 0.0033 0.075 max 0.39 0.2 0.52
+  user raw      cover 0.951 0.925 0.947 | spread/tmle 0.979 0.939 1.002 | SE/spread 0.999 0.952 0.980 | move in SE: med 0.003 0.14 0.0027 max 0.082 1.2 0.078
+  gs   raw      cover 0.956 0.926 0.947 | spread/tmle 0.974 0.921 0.999 | SE/spread 1.000 0.944 0.979 | move in SE: med 0.055 0.0033 0.075 max 0.39 0.2 0.52
+  user sodium   cover 0.951 0.935 0.947 | spread/tmle 0.981 1.112 1.003 | SE/spread 0.998 0.922 0.980 | move in SE: med 0.0027 0.11 0.0026 max 0.26 4.9 0.19
+  gs   sodium   cover 0.956 0.926 0.947 | spread/tmle 0.974 0.921 0.999 | SE/spread 1.000 0.944 0.979 | move in SE: med 0.055 0.0033 0.075 max 0.39 0.2 0.52
+  user tempC    cover 0.951 0.930 0.947 | spread/tmle 0.981 1.330 1.003 | SE/spread 1.000 0.843 0.980 | move in SE: med 0.002 0.086 0.0019 max 0.36 9 0.4
+  gs   tempC    cover 0.956 0.926 0.947 | spread/tmle 0.974 0.921 0.999 | SE/spread 1.000 0.944 0.979 | move in SE: med 0.055 0.0033 0.075 max 0.39 0.2 0.52
+  user tempF    cover 0.950 0.931 0.946 | spread/tmle 0.980 1.490 1.003 | SE/spread 1.001 0.785 0.981 | move in SE: med 0.0017 0.074 0.0017 max 0.51 13 0.52
+  gs   tempF    cover 0.956 0.926 0.947 | spread/tmle 0.974 0.921 0.999 | SE/spread 1.000 0.944 0.979 | move in SE: med 0.055 0.0033 0.075 max 0.39 0.2 0.52
+  user mix      cover 0.948 0.926 0.947 | spread/tmle 0.984 0.920 1.013 | SE/spread 0.997 0.944 0.976 | move in SE: med 0.079 0.033 0.11 max 0.45 0.3 0.55
+  gs   mix      cover 0.951 0.931 0.944 | spread/tmle 0.976 0.919 1.001 | SE/spread 0.998 0.945 0.977 | move in SE: med 0.059 0.029 0.079 max 0.35 0.23 0.44
+
+two continuous tree n=1000 folds 1: fits 1000/1000 (43s)
+  tmle          cover 0.953 0.918 0.939 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.976 0.947 0.976 | move in SE: med 0.25 0.12 0.28 max 1.5 0.93 1.7
+  user centred  cover 0.946 0.921 0.940 | spread/tmle 0.910 0.974 0.870 | SE/spread 0.971 0.928 0.978 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.946 0.921 0.939 | spread/tmle 0.910 0.973 0.870 | SE/spread 0.971 0.929 0.978 | move in SE: med 0.00032 0.0015 0.0043 max 0.021 0.21 0.32
+  user raw      cover 0.945 0.924 0.940 | spread/tmle 0.911 1.141 0.870 | SE/spread 0.972 0.934 0.979 | move in SE: med 0.0027 0.094 0.0018 max 0.45 5.2 0.26
+  gs   raw      cover 0.946 0.921 0.939 | spread/tmle 0.910 0.973 0.870 | SE/spread 0.971 0.929 0.978 | move in SE: med 0.00032 0.0015 0.0043 max 0.021 0.21 0.32
+  user sodium   cover 0.947 0.922 0.940 | spread/tmle 0.911 1.713 0.872 | SE/spread 0.976 0.695 0.979 | move in SE: med 0.0015 0.052 0.001 max 1.8 22 0.82
+  gs   sodium   cover 0.946 0.921 0.939 | spread/tmle 0.910 0.973 0.870 | SE/spread 0.971 0.929 0.978 | move in SE: med 0.00032 0.0015 0.0043 max 0.021 0.21 0.32
+  user tempC    cover 0.948 0.922 0.941 | spread/tmle 0.914 2.309 0.870 | SE/spread 0.976 0.540 0.983 | move in SE: med 0.0014 0.05 0.00099 max 3.7 47 1.2
+  gs   tempC    cover 0.946 0.921 0.939 | spread/tmle 0.910 0.973 0.870 | SE/spread 0.971 0.929 0.978 | move in SE: med 0.00032 0.0015 0.0043 max 0.021 0.21 0.32
+  user tempF    cover 0.947 0.922 0.941 | spread/tmle 0.913 2.471 0.871 | SE/spread 0.978 0.507 0.982 | move in SE: med 0.0014 0.048 0.00097 max 1.5 48 1.7
+  gs   tempF    cover 0.946 0.921 0.939 | spread/tmle 0.910 0.973 0.870 | SE/spread 0.971 0.929 0.978 | move in SE: med 0.00032 0.0015 0.0043 max 0.021 0.21 0.32
+  user mix      cover 0.946 0.920 0.940 | spread/tmle 0.911 0.987 0.869 | SE/spread 0.971 0.938 0.979 | move in SE: med 0.0036 0.11 0.016 max 0.083 1.1 0.34
+  gs   mix      cover 0.946 0.918 0.938 | spread/tmle 0.910 0.975 0.869 | SE/spread 0.971 0.927 0.979 | move in SE: med 0.0014 0.023 0.029 max 0.02 0.21 0.38
+
+score binary tree n=4000 folds 1: fits 400/400 (48s)
+  tmle          cover 0.950 0.958 0.953 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.071 1.029 0.999 | move in SE: med 0.16 0.18 0.12 max 0.66 0.95 0.62
+  user centred  cover 0.953 0.960 0.948 | spread/tmle 1.004 0.993 1.031 | SE/spread 1.051 0.997 0.962 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.950 0.960 0.943 | spread/tmle 1.010 0.992 1.034 | SE/spread 1.039 0.998 0.953 | move in SE: med 0.079 0.0051 0.11 max 0.37 0.2 0.52
+  user raw      cover 0.953 0.950 0.948 | spread/tmle 1.003 1.036 1.031 | SE/spread 1.052 1.015 0.962 | move in SE: med 0.0019 0.24 0.0021 max 0.027 1.4 0.03
+  gs   raw      cover 0.950 0.960 0.943 | spread/tmle 1.010 0.992 1.034 | SE/spread 1.039 0.998 0.953 | move in SE: med 0.079 0.0051 0.11 max 0.37 0.2 0.52
+  user sodium   cover 0.953 0.950 0.948 | spread/tmle 1.003 1.505 1.032 | SE/spread 1.053 0.937 0.962 | move in SE: med 0.0038 0.45 0.0038 max 0.12 4.4 0.11
+  gs   sodium   cover 0.950 0.960 0.943 | spread/tmle 1.010 0.992 1.034 | SE/spread 1.039 0.998 0.953 | move in SE: med 0.079 0.0051 0.11 max 0.37 0.2 0.52
+  user tempC    cover 0.953 0.960 0.945 | spread/tmle 1.003 1.944 1.030 | SE/spread 1.053 0.881 0.963 | move in SE: med 0.0032 0.42 0.0033 max 0.15 9.3 0.091
+  gs   tempC    cover 0.950 0.960 0.943 | spread/tmle 1.010 0.992 1.034 | SE/spread 1.039 0.998 0.953 | move in SE: med 0.079 0.0051 0.11 max 0.37 0.2 0.52
+  user tempF    cover 0.953 0.963 0.943 | spread/tmle 1.004 2.325 1.031 | SE/spread 1.052 0.797 0.963 | move in SE: med 0.0025 0.23 0.0025 max 0.22 14 0.11
+  gs   tempF    cover 0.950 0.960 0.943 | spread/tmle 1.010 0.992 1.034 | SE/spread 1.039 0.998 0.953 | move in SE: med 0.079 0.0051 0.11 max 0.37 0.2 0.52
+  user mix      cover 0.955 0.955 0.943 | spread/tmle 1.018 0.985 1.045 | SE/spread 1.041 1.005 0.956 | move in SE: med 0.093 0.047 0.13 max 0.44 0.23 0.62
+  gs   mix      cover 0.953 0.958 0.948 | spread/tmle 1.004 0.985 1.019 | SE/spread 1.044 1.006 0.967 | move in SE: med 0.073 0.053 0.1 max 0.31 0.21 0.44
+
+== rev 3's axes beside the declared order, trees, 400 draws
+
+score binary tree n=1000 folds 1: fits 400/400 (12s)
+  tmle          cover 0.938 0.953 0.958 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.006 0.983 0.994 | move in SE: med 0.13 0.13 0.12 max 0.66 0.62 0.59
+  user centred  cover 0.938 0.950 0.950 | spread/tmle 1.004 0.980 1.014 | SE/spread 0.991 0.976 0.974 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.930 0.950 0.955 | spread/tmle 1.002 0.981 1.007 | SE/spread 0.987 0.975 0.976 | move in SE: med 0.064 0.0055 0.091 max 0.31 0.22 0.43
+  axes centred  cover 0.927 0.950 0.955 | spread/tmle 1.002 0.982 1.005 | SE/spread 0.988 0.974 0.977 | move in SE: med 0.063 0.011 0.088 max 0.31 0.24 0.42
+  user raw      cover 0.938 0.950 0.950 | spread/tmle 1.004 1.004 1.014 | SE/spread 0.991 0.997 0.974 | move in SE: med 0.0032 0.17 0.0028 max 0.073 2.1 0.087
+  gs   raw      cover 0.930 0.950 0.955 | spread/tmle 1.002 0.981 1.007 | SE/spread 0.987 0.975 0.976 | move in SE: med 0.064 0.0055 0.091 max 0.31 0.22 0.43
+  axes raw      cover 0.927 0.950 0.955 | spread/tmle 1.002 0.982 1.005 | SE/spread 0.988 0.974 0.977 | move in SE: med 0.063 0.011 0.088 max 0.31 0.24 0.42
+  user year     cover 0.932 0.953 0.948 | spread/tmle 1.012 2.307 1.020 | SE/spread 0.988 0.590 0.973 | move in SE: med 0.0013 0.065 0.0012 max 2.3 29 1.5
+  gs   year     cover 0.930 0.950 0.955 | spread/tmle 1.002 0.981 1.007 | SE/spread 0.987 0.975 0.976 | move in SE: med 0.064 0.0055 0.091 max 0.31 0.22 0.43
+  axes year     cover 0.927 0.950 0.955 | spread/tmle 1.002 0.982 1.005 | SE/spread 0.988 0.974 0.977 | move in SE: med 0.063 0.011 0.088 max 0.31 0.24 0.42
+  user unit     cover 0.938 0.950 0.950 | spread/tmle 1.004 0.980 1.014 | SE/spread 0.991 0.976 0.974 | move in SE: med 0 0 0 max 6.7e-16 8.9e-16 6e-16
+  gs   unit     cover 0.930 0.950 0.955 | spread/tmle 1.002 0.981 1.007 | SE/spread 0.987 0.975 0.976 | move in SE: med 0.064 0.0055 0.091 max 0.31 0.22 0.43
+  axes unit     cover 0.927 0.950 0.955 | spread/tmle 1.002 0.982 1.005 | SE/spread 0.988 0.974 0.977 | move in SE: med 0.063 0.011 0.088 max 0.31 0.24 0.42
+  user flip     cover 0.932 0.950 0.958 | spread/tmle 0.998 0.980 1.008 | SE/spread 0.992 0.976 0.979 | move in SE: med 0.086 0.0021 0.12 max 0.51 0.03 0.7
+  gs   flip     cover 0.930 0.950 0.955 | spread/tmle 1.002 0.981 1.007 | SE/spread 0.987 0.975 0.976 | move in SE: med 0.064 0.0055 0.091 max 0.31 0.22 0.43
+  axes flip     cover 0.927 0.950 0.955 | spread/tmle 1.002 0.982 1.005 | SE/spread 0.988 0.974 0.977 | move in SE: med 0.063 0.011 0.088 max 0.31 0.24 0.42
+  user mix      cover 0.932 0.950 0.948 | spread/tmle 1.010 0.984 1.018 | SE/spread 0.988 0.972 0.975 | move in SE: med 0.076 0.038 0.11 max 0.39 0.21 0.56
+  gs   mix      cover 0.927 0.948 0.953 | spread/tmle 1.000 0.983 1.005 | SE/spread 0.989 0.973 0.977 | move in SE: med 0.065 0.04 0.091 max 0.35 0.24 0.48
+  axes mix      cover 0.927 0.950 0.955 | spread/tmle 1.002 0.982 1.005 | SE/spread 0.988 0.974 0.977 | move in SE: med 0.063 0.011 0.088 max 0.31 0.24 0.42
+
+score continuous tree n=1000 folds 1: fits 400/400 (11s)
+  tmle          cover 0.950 0.940 0.920 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.979 0.994 0.947 | move in SE: med 0.19 0.23 0.11 max 1.1 1 0.68
+  user centred  cover 0.945 0.943 0.917 | spread/tmle 0.972 0.924 1.003 | SE/spread 0.967 0.981 0.937 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.955 0.945 0.920 | spread/tmle 0.969 0.923 0.999 | SE/spread 0.965 0.982 0.937 | move in SE: med 0.06 0.004 0.081 max 0.31 0.11 0.41
+  axes centred  cover 0.955 0.945 0.920 | spread/tmle 0.969 0.924 0.999 | SE/spread 0.965 0.981 0.938 | move in SE: med 0.062 0.0074 0.085 max 0.31 0.13 0.41
+  user raw      cover 0.943 0.948 0.917 | spread/tmle 0.972 0.941 1.003 | SE/spread 0.967 0.988 0.938 | move in SE: med 0.0029 0.11 0.0021 max 0.072 2.1 0.056
+  gs   raw      cover 0.955 0.945 0.920 | spread/tmle 0.969 0.923 0.999 | SE/spread 0.965 0.982 0.937 | move in SE: med 0.06 0.004 0.081 max 0.31 0.11 0.41
+  axes raw      cover 0.955 0.945 0.920 | spread/tmle 0.969 0.924 0.999 | SE/spread 0.965 0.981 0.938 | move in SE: med 0.062 0.0074 0.085 max 0.31 0.13 0.41
+  user year     cover 0.945 0.948 0.917 | spread/tmle 0.975 1.090 1.000 | SE/spread 0.966 0.992 0.942 | move in SE: med 0.0016 0.066 0.0013 max 0.65 9.3 0.71
+  gs   year     cover 0.955 0.945 0.920 | spread/tmle 0.969 0.923 0.999 | SE/spread 0.965 0.982 0.937 | move in SE: med 0.06 0.004 0.081 max 0.31 0.11 0.41
+  axes year     cover 0.955 0.945 0.920 | spread/tmle 0.969 0.924 0.999 | SE/spread 0.965 0.981 0.938 | move in SE: med 0.062 0.0074 0.085 max 0.31 0.13 0.41
+  user unit     cover 0.945 0.943 0.917 | spread/tmle 0.972 0.924 1.003 | SE/spread 0.967 0.981 0.937 | move in SE: med 0 0 0 max 1.7e-15 1.8e-15 1.2e-15
+  gs   unit     cover 0.955 0.945 0.920 | spread/tmle 0.969 0.923 0.999 | SE/spread 0.965 0.982 0.937 | move in SE: med 0.06 0.004 0.081 max 0.31 0.11 0.41
+  axes unit     cover 0.955 0.945 0.920 | spread/tmle 0.969 0.924 0.999 | SE/spread 0.965 0.981 0.938 | move in SE: med 0.062 0.0074 0.085 max 0.31 0.13 0.41
+  user flip     cover 0.953 0.943 0.917 | spread/tmle 0.962 0.923 1.003 | SE/spread 0.972 0.981 0.937 | move in SE: med 0.086 0.0015 0.12 max 0.37 0.022 0.49
+  gs   flip     cover 0.955 0.945 0.920 | spread/tmle 0.969 0.923 0.999 | SE/spread 0.965 0.982 0.937 | move in SE: med 0.06 0.004 0.081 max 0.31 0.11 0.41
+  axes flip     cover 0.955 0.945 0.920 | spread/tmle 0.969 0.924 0.999 | SE/spread 0.965 0.981 0.938 | move in SE: med 0.062 0.0074 0.085 max 0.31 0.13 0.41
+  user mix      cover 0.940 0.940 0.922 | spread/tmle 0.985 0.920 1.013 | SE/spread 0.957 0.984 0.934 | move in SE: med 0.084 0.028 0.11 max 0.36 0.23 0.47
+  gs   mix      cover 0.950 0.943 0.922 | spread/tmle 0.969 0.920 1.000 | SE/spread 0.965 0.985 0.936 | move in SE: med 0.059 0.032 0.079 max 0.29 0.26 0.38
+  axes mix      cover 0.955 0.945 0.920 | spread/tmle 0.969 0.924 0.999 | SE/spread 0.965 0.981 0.938 | move in SE: med 0.062 0.0074 0.085 max 0.31 0.13 0.41
+
+
+== trees, 5 folds
+
+score continuous tree n=1000 folds 5: fits 600/600 (17s)
+  tmle          cover 0.953 0.935 0.928 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.987 0.974 0.972 | move in SE: med 0.17 0.19 0.12 max 0.99 1.2 0.77
+  user centred  cover 0.950 0.943 0.928 | spread/tmle 0.986 0.932 1.015 | SE/spread 0.986 0.980 0.970 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.948 0.945 0.935 | spread/tmle 0.983 0.933 1.011 | SE/spread 0.985 0.979 0.971 | move in SE: med 0.059 0.0068 0.08 max 0.37 0.082 0.5
+  user sodium   cover 0.947 0.945 0.923 | spread/tmle 0.987 1.092 1.016 | SE/spread 0.986 0.969 0.970 | move in SE: med 0.0057 0.25 0.0052 max 0.15 3 0.18
+  user tempF    cover 0.948 0.942 0.925 | spread/tmle 0.987 1.443 1.018 | SE/spread 0.988 0.876 0.970 | move in SE: med 0.0037 0.16 0.0035 max 0.43 8.6 0.24
+
+two continuous tree n=1000 folds 5: fits 600/600 (15s)
+  tmle          cover 0.935 0.942 0.935 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.980 0.947 0.986 | move in SE: med 0.23 0.11 0.27 max 1.1 0.57 1.4
+  user centred  cover 0.942 0.938 0.938 | spread/tmle 0.928 0.983 0.918 | SE/spread 0.988 0.948 0.967 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.942 0.938 0.937 | spread/tmle 0.928 0.983 0.917 | SE/spread 0.988 0.947 0.968 | move in SE: med 0.00061 0.0042 0.0096 max 0.014 0.097 0.2
+  user sodium   cover 0.942 0.928 0.940 | spread/tmle 0.933 1.866 0.920 | SE/spread 0.991 0.772 0.968 | move in SE: med 0.0025 0.066 0.0015 max 1.3 16 0.7
+  user tempF    cover 0.942 0.935 0.940 | spread/tmle 0.937 2.266 0.917 | SE/spread 0.994 0.661 0.974 | move in SE: med 0.0019 0.053 0.001 max 1.7 29 0.86
+
+== boosting (the settings of the default library), in sample
+
+score continuous hgb n=1000 folds 1: fits 120/120 (103s)
+  tmle          cover 0.958 0.908 0.892 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.043 0.923 0.913 | move in SE: med 0.21 0.34 0.17 max 0.88 1.1 0.62
+  user centred  cover 0.917 0.917 0.875 | spread/tmle 1.004 0.862 1.000 | SE/spread 0.947 0.913 0.872 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.925 0.917 0.883 | spread/tmle 1.003 0.862 1.000 | SE/spread 0.946 0.913 0.871 | move in SE: med 0.032 0.0041 0.043 max 0.2 0.017 0.29
+  user sodium   cover 0.925 0.908 0.875 | spread/tmle 1.003 0.871 0.999 | SE/spread 0.948 0.925 0.873 | move in SE: med 0.0033 0.16 0.0027 max 0.062 0.68 0.023
+  user tempF    cover 0.917 0.908 0.875 | spread/tmle 1.000 0.965 0.998 | SE/spread 0.950 0.936 0.874 | move in SE: med 0.0061 0.34 0.0064 max 0.13 1.4 0.099
+
+two continuous hgb n=1000 folds 1: fits 120/120 (120s)
+  tmle          cover 0.900 0.967 0.908 | spread/tmle 1.000 1.000 1.000 | SE/spread 0.939 0.994 0.936 | move in SE: med 0.35 0.19 0.37 max 1.7 1.2 2.1
+  user centred  cover 0.900 0.917 0.900 | spread/tmle 0.872 0.954 0.861 | SE/spread 0.919 0.943 0.887 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.900 0.917 0.900 | spread/tmle 0.872 0.954 0.861 | SE/spread 0.920 0.943 0.888 | move in SE: med 0.00022 0.0035 0.0043 max 0.0031 0.016 0.022
+  user sodium   cover 0.892 0.958 0.900 | spread/tmle 0.875 1.475 0.861 | SE/spread 0.921 0.986 0.889 | move in SE: med 0.029 0.93 0.02 max 0.25 3.1 0.12
+  user tempF    cover 0.900 0.942 0.908 | spread/tmle 0.890 3.472 0.860 | SE/spread 0.936 1.031 0.905 | move in SE: med 0.078 2.2 0.057 max 0.67 14 0.32
+
+== boosting, 5 folds
+
+two continuous hgb n=1000 folds 5: fits 24/24 (91s)
+  tmle          cover 0.875 1.000 0.958 | spread/tmle 1.000 1.000 1.000 | SE/spread 1.086 1.049 0.990 | move in SE: med 0.32 0.14 0.45 max 1.4 0.59 1.2
+  user centred  cover 0.917 0.958 1.000 | spread/tmle 1.022 0.967 0.802 | SE/spread 0.986 1.064 1.093 | move in SE: med 0 0 0 max 0 0 0
+  gs   centred  cover 0.917 0.958 1.000 | spread/tmle 1.022 0.966 0.801 | SE/spread 0.986 1.065 1.094 | move in SE: med 0.00027 0.0025 0.0041 max 0.00077 0.0072 0.018
+  user tempF    cover 0.917 1.000 1.000 | spread/tmle 1.043 2.763 0.851 | SE/spread 0.991 1.106 1.041 | move in SE: med 0.092 2 0.07 max 0.39 5.6 0.38
+
+== estimated mechanism, one pass
+
+estimated two continuous tree n=1000 draws 400 (16s)
+  user centred  bias/sd 0.057 -0.151 0.270 | spread 1.000 1.000 1.000 | rmse 1.002 1.011 1.036 | move in SD: med 0 0 0 max 0 0 0
+  gs   centred  bias/sd 0.056 -0.152 0.270 | spread 1.006 1.003 1.003 | rmse 1.007 1.014 1.039 | move in SD: med 0.022 0.02 0.02 max 0.32 0.51 0.37
+  user sodium   bias/sd 0.038 -0.143 0.267 | spread 1.003 0.998 0.998 | rmse 1.003 1.008 1.033 | move in SD: med 0.1 0.14 0.082 max 0.8 0.8 0.47
+  gs   sodium   bias/sd 0.056 -0.152 0.270 | spread 1.006 1.003 1.003 | rmse 1.007 1.014 1.039 | move in SD: med 0.022 0.02 0.02 max 0.32 0.51 0.37
+  user tempF    bias/sd 0.038 -0.148 0.268 | spread 1.006 0.991 0.997 | rmse 1.007 1.002 1.033 | move in SD: med 0.11 0.13 0.083 max 0.8 0.63 0.47
+  gs   tempF    bias/sd 0.056 -0.152 0.270 | spread 1.006 1.003 1.003 | rmse 1.007 1.014 1.039 | move in SD: med 0.022 0.02 0.02 max 0.32 0.51 0.37
+
+estimated two continuous hgb n=1000 draws 48 (153s)
+  user centred  bias/sd -0.012 -0.559 1.178 | spread 1.000 1.000 1.000 | rmse 1.000 1.146 1.545 | move in SD: med 0 0 0 max 0 0 0
+  gs   centred  bias/sd -0.010 -0.554 1.177 | spread 0.999 1.005 1.003 | rmse 0.999 1.148 1.546 | move in SD: med 0.022 0.02 0.013 max 0.083 0.073 0.057
+  user sodium   bias/sd -0.036 -0.412 1.233 | spread 1.010 0.831 1.005 | rmse 1.010 0.928 1.591 | move in SD: med 0.15 0.63 0.17 max 0.74 1.8 0.9
+  gs   sodium   bias/sd -0.010 -0.554 1.177 | spread 0.999 1.005 1.003 | rmse 0.999 1.148 1.546 | move in SD: med 0.022 0.02 0.013 max 0.083 0.073 0.057
+  user tempF    bias/sd -0.026 -0.402 1.220 | spread 1.002 0.843 1.007 | rmse 1.002 0.934 1.582 | move in SD: med 0.14 0.64 0.16 max 0.89 1.8 0.9
+  gs   tempF    bias/sd -0.010 -0.554 1.177 | spread 0.999 1.005 1.003 | rmse 0.999 1.148 1.546 | move in SD: med 0.022 0.02 0.013 max 0.083 0.073 0.057
+
+== basis.py
+balanced factor cycled n=600: shift 2, 50, 300 1e-14 2e-13 4e-12 | row order 9e-16 | weights with zeros 2e-15 | another reference level 2.1
+balanced factor sorted n=600: shift 2, 50, 300 2e-14 3e-14 5e-12 | row order 1e-15 | weights with zeros 5e-15 | another reference level 2.1
+balanced factor cycled n=6000: shift 2, 50, 300 1e-13 1e-12 4e-12 | row order 4e-16 | weights with zeros 4e-15 | another reference level 2.1
+balanced factor sorted n=6000: shift 2, 50, 300 9e-14 1e-12 4e-12 | row order 3e-14 | weights with zeros 3e-15 | another reference level 2.1
+balanced factor cycled n=60000: shift 2, 50, 300 5e-14 4e-13 5e-12 | row order 1e-15 | weights with zeros 6e-15 | another reference level 2.1
+balanced factor sorted n=60000: shift 2, 50, 300 4e-14 3e-13 5e-12 | row order 3e-14 | weights with zeros 2e-15 | another reference level 2.1
+near copy, shift 0 rcond 1e-10 change 0e+00
+near copy, shift 100 rcond 1e-14 change 2e-09
+near copy, shift 300 rcond 7e-16 change 1e-08
+two complementary groups, no intercept: rows that load two columns 0
+negative unit: sign of the column -1.0
+
+== rank.py
+standardized             slope per SD 0.794082 SE 0.136093 score_check [True, True, True]
+age, years               slope per SD 0.794082 SE 0.136093 score_check [True, True, True]
+sodium, mmol/L           slope per SD 0.794082 SE 0.136093 score_check [True, True, True]
+temperature, C           slope per SD 0.794082 SE 0.136093 score_check [True, True, True]
+temperature, F           slope per SD 0.794082 SE 0.136093 score_check [True, True, True]
+temperature, K           _UnidentifiedProjectionError: the working model's terms ['(intercept)', 'V'] are collinear across the rows of the modifiers (reciprocal condition
+year of birth            _UnidentifiedProjectionError: the working model's terms ['(intercept)', 'V'] are collinear across the rows of the modifiers (reciprocal condition
+calendar year            _UnidentifiedProjectionError: the working model's terms ['(intercept)', 'V'] are collinear across the rows of the modifiers (reciprocal condition
+gestational age, days    slope per SD 0.794082 SE 0.136093 score_check [True, True, True]
+
+== repeats.py
+0 (1.027356025095745, 0.923296612073861, 0.08666664882735212)
+20 (1.0235544827714627, 0.9232966120704145, 0)
+move of the intercept in SE 0.04386395892444548
+
+== gsinv.py 200 tree; DIG=10; 8 hgb
+tree DIG 0 draws 800 raw,year,unit,neg: max [8.25e-10 9.11e-10 5.28e-15 5.28e-15] above 1e-6: [0 0 0 0]
+tree DIG 10 draws 800 raw,year,unit,neg: max [8.25e-10 9.09e-10 7.83e-14 3.17e-13] above 1e-6: [0 0 0 0]
+cubic DIG 10 draws 800 raw,year,unit,neg: max [9.22e-10 1.02e-09 1.39e-13 2.98e-13] above 1e-6: [0 0 0 0]
+hgb DIG 0 draws 32 raw,year,unit,neg: max [4.83e-10 5.31e-10 2.41e-15 4.53e-15] above 1e-6: [0 0 0 0]
