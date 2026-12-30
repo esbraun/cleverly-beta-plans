@@ -2,6 +2,8 @@
 
 Built from [plan](plan.md) rev 6 on 2026-12-30. cleverly-tmle branch `claude/project-thread-bt78xb`, head `9f9899c2`, merge base with main `3896fb6b`. Read the change with `git diff 3896fb6b...9f9899c2`.
 
+The [independent review](independent-review-check.md) led to repairs after this report, at `b620886c`.
+
 ## What changed
 
 - `LTMLE(cluster_variance="jackknife")`: each refit takes the policies that the folds of the full fit got. The fitting step no longer runs in a refit.
@@ -39,3 +41,5 @@ No study reruns. The fits of `few_cluster_floor_ltmle` have no fitted policy, an
 - Shared tests edited: the spies in `test_fitted_policy.py`, `test_mtp_joint_tuning.py` and `test_mtp_tuned_caps.py` take the optional argument `held`.
 - Name the refusal for `replicate_variance="refit"` and its test, `test_several_supplied_splits_refuse_the_refit`.
 - `tests.docs_impact` lists six pages that the change does not touch. Read each before waiving it: `technical-reference/index.md`, `technical-reference/point-treatment-tmle.md`, `user-guide/estimands.md`, `user-guide/longitudinal-estimators.md`, `user-guide/longitudinal.md`, `user-guide/policies.md`.
+- After the independent review: a cross-fitting split given to `refit` is refused for `replicate_variance="refit"` on `LTMLE` and on `TMLE`. Tests: `test_supplied_splits_refuse_the_refit` (it replaces `test_several_supplied_splits_refuse_the_refit`) and `test_a_cross_fitting_split_given_to_refit_refuses_the_replicate_refit`.
+- One more shared test edited: `test_design_width_longitudinal_sites.py` lists the new step `without_policy_tie`.
