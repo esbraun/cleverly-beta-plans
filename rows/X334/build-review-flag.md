@@ -47,4 +47,6 @@ Minors, repaired in [one patch](evidence-review/repair-d1-review.patch) on `d88a
 
 The new tests fail on `d88a7dde` for each of the three. With the patch 769 tests of the contrast, bootstrap, median and flag modules pass, and so does the static tier (12,261). The patch still needs its independent reading, and goes onto `codex/x334` with the next push there.
 
+**The docs build is red at `d88a7dde`.** Two method pages, `mtp-pricing.md` and `point-modified-treatment-policies.md`, link the ledger of moved results by a relative path that leaves `docs/`. The second commit of the patch gives them the address that the other pages use.
+
 **Not checked here:** the three study declarations of `b1acab7d` and their design. They wait for the larger pilots and the open groups, and get their own review before any run.

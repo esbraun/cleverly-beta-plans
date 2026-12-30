@@ -1,8 +1,8 @@
 From cb34d26753ee3ab88f2464d67b18e58892ca63ff Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 30 Dec 2026 17:30:11 +0000
-Subject: [PATCH] X334: name the lost variance of a transformed difference of
- two means
+Subject: [PATCH 1/2] X334: name the lost variance of a transformed difference
+ of two means
 
 A transform of the difference of two means dropped the part that the plain
 difference adds, and only a repeated fit with one decision said so. One split
@@ -139,6 +139,49 @@ index b4307bf5..2ffd1f40 100644
 +    assert mapped.support.reason.count(_DROPPED_REASON) == 1
 +    assert mapped.psi == plain.psi and not mapped._added
 +    assert mapped.support.label == plain.support.label == "experimental"
+-- 
+2.43.0
+
+
+From cbb76ce7d211a82ea2bca3e48c86f8e78995b06a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 17:39:49 +0000
+Subject: [PATCH 2/2] Link the recorded-before ledger by its address on two
+ method pages
+
+The docs build cannot resolve a relative link out of the docs folder.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Ln1E4a7DGy2P6bmMuyy87F
+---
+ docs/technical-reference/method-evidence/mtp-pricing.md         | 2 +-
+ .../method-evidence/point-modified-treatment-policies.md        | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/docs/technical-reference/method-evidence/mtp-pricing.md b/docs/technical-reference/method-evidence/mtp-pricing.md
+index 94c8ad16..d60d2848 100644
+--- a/docs/technical-reference/method-evidence/mtp-pricing.md
++++ b/docs/technical-reference/method-evidence/mtp-pricing.md
+@@ -1,6 +1,6 @@
+ # Boundary-binding price plans over follow-up lengths
+ 
+-**Recorded before** [X334](../../../tests/canonical/recorded-before.md). X334 adjusts intervals for differences between means that share observations or have correlation above .3. Contrast limits, standard errors and coverage can change. Recomputing the affected gates on the committed draws with the flag left their verdicts unchanged.
++**Recorded before** [X334](https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/recorded-before.md). X334 adjusts intervals for differences between means that share observations or have correlation above .3. Contrast limits, standard errors and coverage can change. Recomputing the affected gates on the committed draws with the flag left their verdicts unchanged.
+ 
+ 
+ This study validates a longitudinal modified treatment policy on a price at 2, 3 and 5 nodes. The
+diff --git a/docs/technical-reference/method-evidence/point-modified-treatment-policies.md b/docs/technical-reference/method-evidence/point-modified-treatment-policies.md
+index f3c82ff2..9c873efd 100644
+--- a/docs/technical-reference/method-evidence/point-modified-treatment-policies.md
++++ b/docs/technical-reference/method-evidence/point-modified-treatment-policies.md
+@@ -1,6 +1,6 @@
+ # Ordinary point modified treatment policies
+ 
+-**Recorded before** [X334](../../../tests/canonical/recorded-before.md). X334 adjusts intervals for differences between means that share observations or have correlation above .3. Contrast limits, standard errors and coverage can change. For one treatment decision the variance adjustment is unchanged by the flag. The earlier review found no reversal of a standard error verdict.
++**Recorded before** [X334](https://github.com/esbraun/cleverly-tmle/blob/main/tests/canonical/recorded-before.md). X334 adjusts intervals for differences between means that share observations or have correlation above .3. Contrast limits, standard errors and coverage can change. For one treatment decision the variance adjustment is unchanged by the flag. The earlier review found no reversal of a standard error verdict.
+ 
+ 
+ This study validates point-treatment TMLE under modified treatment policies beyond the additive
 -- 
 2.43.0
 
