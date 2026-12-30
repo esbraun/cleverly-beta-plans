@@ -4,11 +4,13 @@
 
 Rev 6, 2026-12-29, at cleverly-tmle `3447345d` with its 248 registered studies. The probes and their numbers are in [probes/results.md](probes/results.md). No study was run and no artifact changed. The build confirms the rows marked "refit" with its own code.
 
-**Result.** No gated verdict changes and no study reruns. One reporting study may raise some of its few-cluster floors (section 3). Two study readers need a small change (section 4).
+**Current use (2026-12-30).** Use section 2 as leads only. [Plan section 5](plan.md#5-studies) supersedes the verdicts and reader assumptions below. Before results, include every gate with a possible direct, indirect or uncertain dependency. Pair flagged fits with and without the rule on one main and rebuild each such gate from all its draws on that main. Compare retained limits to the off fits. Keep fresh floor pilots and looks separate.
+
+**Historical projection for the rejected rule.** No gated verdict changes and no study reruns. One reporting study may raise some of its few-cluster floors (section 3). Two study readers need a small change (section 4).
 
 ## 1. What a status changes in a study
 
-- Every row reads its standard error and interval through `reported_inference` (`tests/studies/evidence/schema.py:54`), which gives the plug-in numbers under any status. So a withheld status or a label moves no committed row.
+- Every row reads its standard error and interval through `reported_inference` (`tests/studies/evidence/schema.py:54`), which gives the plug-in numbers under any status. This alone cannot establish row equality across versions or readers.
 - Two things move a row or stop a run: the supplement for a constant level, which widens an interval of an in-reach `LTMLE`, and a reader that asks for `.std_error`, `.ci` or `.pvalue` directly, which raises when the interval is withheld.
 - `few-cluster-longitudinal-designs` counts a withheld interval as a miss. There a status matters.
 
@@ -79,7 +81,7 @@ The means that the rule withholds cover less than the others in all three design
 | `ltmle_repeated_properties.py:986`, `ltmle_survival_properties.py:356`, `ltmle_survival_crossfit_properties.py:449`, `ltmle_competing_properties.py:372` | none withheld in any registered draw | none |
 | `_learned_regimen_k3_law.py:876`, `:929` | less than 2 expected of 7,200, with levels of about 8 units, which the supplement serves | the build refits those draws. If one is withheld, the same change |
 
-Both changed reads return the committed number bit for bit when the interval is shown, and the retained plug-in when it is not. No gate, threshold, seed or count changes.
+Both changed reads return the direct number on the same fit bit for bit when the interval is shown, and the retained plug-in when it is not. No gate, threshold, seed or count changes.
 
 ## 5. Every registration
 
