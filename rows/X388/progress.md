@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: stopped after two failed trials. See [evidence](evidence.md).
+- State: waiting for independent review of [plan rev 1](plan.md), base 32bbb9355048814c6404222b74656a0e146ff5b7.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: bit equality of bootstrap intervals when previously dropped draws return.
-- Next step: owner decision before further planning.
+- Open decisions: none. See the [decision](decision.md).
+- Next step: independent plan challenge before code.
 
 ## Log
 
@@ -15,3 +15,5 @@ One dated entry per step, newest last.
 
 - 2026-12-30: row opened.
 - 2026-12-30: reproduced the refusal. Rank alone failed the oracle and stable projection changed ordinary bootstrap intervals. Stopped before studies and plan.
+- 2026-12-30: reproduced on main and verified the second trial against the four-atom law. Extended to lazy tiles, longitudinal, hazard and blip fits. [Evidence](second.md).
+- 2026-12-30: counted nested decisions and paired the largest changes. Screened committed study rows and failure tables. [Plan rev 1](plan.md) ready for challenge. No study requested.
