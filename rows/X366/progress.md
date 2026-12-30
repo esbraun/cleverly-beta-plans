@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: plan rev 3 answers the second and last review. On hold until a session that did not write the plan finds its blocker gone.
-- Branches: `claude/project-thread-qlh9q0` in this repo.
-- Open PRs: none.
-- Running jobs: none.
+- State: built and reviewed, see [independent-review.md](independent-review.md). The reviewer's commit `cf5ca9e6` waits for an independent reading.
+- Branches: `codex/x366` in cleverly-tmle.
+- Open PRs: cleverly-tmle PR 1370.
+- Running jobs: CI on PR 1370.
 - Open decisions: none.
-- Next step: clear the hold, then build from plan rev 3, in the order of its section 8.
+- Next step: clear the hold once `cf5ca9e6` is read, merge when CI is green, close the row.
 
 ## Log
 
@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-30: plan rev 2 with an updated trial patch. Two null controls (1,392 fits) lost or moved no finite number.
 - 2026-12-30: second review landed with its check; plan rev 3 and the trial patch without R7.
 - 2026-12-30: Implemented rev 3 on codex/x366. The [weight list](evidence/build/weights.txt) has positive minima for all sampled designs. The [null controls](evidence/build/compare.txt) lost or moved no finite number. See the [build report](build-report.md) for the review comparisons, test results and open questions.
+- 2026-12-30: build reviewed, three minors fixed in `cf5ca9e6`.
