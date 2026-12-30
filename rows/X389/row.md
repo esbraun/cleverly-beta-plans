@@ -1,9 +1,9 @@
 ---
 priority: S3
 title: [Correct four wrong rows in the list of methods](scope.md)
-status: independent review answered in cleverly-tmle #1369; waiting for the second read
+status: independent review closed; cleverly-tmle #1369 waits for CI
 owner: local builds
-next: the second read of the repairs at `5efe218d`, then the merge
+next: merge cleverly-tmle #1369 when its CI is green
 ---
 
 ## Log
@@ -11,3 +11,4 @@ next: the second read of the repairs at `5efe218d`, then the merge
 - 2026-12-30: X389 opened.
 - 2026-12-30: opened from the second review of batches E and N ([report](batch-e-n-review.md)) and built.
 - 2026-12-30: the [independent review](../X389/independent-change-review.md) requested changes. Its findings on this change are repaired at `5efe218d`; the older clash of names is [X394](../X394/scope.md).
+- 2026-12-30: the [second reading](../X389/independent-change-review-repeat.md) closed the findings on the code; its three test additions are in `bd66c1b0`, each shown to fail without its check.

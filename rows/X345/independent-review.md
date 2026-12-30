@@ -59,3 +59,13 @@ Two more survive and need an answer in the report rather than a test when no inp
 - Deliberate faults that the module catches: the rows below the cut, the group check, the arms of a stratum in `AdaptiveIPTW`, the warning's names.
 - No threshold, seed, gate or registered artifact moved. The edits of three shared tests follow from the rule.
 - Docs: the rule, its scale, the gap left to X385 and the advice for a cost fixed by design are stated with their conditions.
+
+## Check of the repair
+
+2026-12-30, at `904a210b` ([report](repair-report.md)). **All three findings are fixed, and nothing new was found.** The hold is cleared.
+
+- Finding 1: `group_interval.py` shows the interval in 0 of 20 fits, and `group_rows.py`'s rule is the one in the code.
+- Finding 2: all four places read the fit's scale, and `ate[V=1]` in `stratum_scale.py` is withheld.
+- Finding 3: every change of the table, and both open survivors, now fail a test. So do putting the old group rule back, and the stratum's own scale at each of the four places: 12 of 12 caught.
+- The rule of my own agrees again: 291 point estimates on fresh seeds and 360 longitudinal ones.
+- 705 tests pass over the module, the targeting curves and the marginal bounds. No existing test was edited.

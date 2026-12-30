@@ -1,0 +1,42 @@
+src\cleverly\__init__.py inherit
+    assert fit["ate"].supplies_inference
+E   assert False
+FAILED tests/unit/test_constant_arm_any_outcome.py::test_cost_range - assert ...
+1 failed, 1 warning in 3.22s
+applied ['cleverly.estimators.tmle'] restored src/cleverly/estimators/tmle.py
+src\cleverly\__init__.py msm_reads
+    assert held(fit) == {"msm_regimen[never]"}
+E   AssertionError: assert {'msm_regimen...gimen[never]'} == {'msm_regimen[never]'}
+FAILED tests/unit/test_constant_arm_any_outcome.py::test_regimen_indicators
+1 failed, 1 warning in 4.75s
+applied ['cleverly.longitudinal.estimator'] restored src/cleverly/longitudinal/estimator.py
+src\cleverly\__init__.py score_any
+    assert _failed_group(fit, "regime") is not None
+E   AssertionError: assert None is not None
+FAILED tests/unit/test_constant_arm_any_outcome.py::test_joint_regime_kept - ...
+1 failed in 3.20s
+applied ['cleverly.estimators.tmle'] restored src/cleverly/estimators/tmle.py
+src\cleverly\__init__.py score_cells_level
+    assert _failed_group(fit, "mean", 0) is None
+E   AssertionError: assert 'Targeting did not solve the score equation for mean draw 0 column 0 (h0): the largest score is 9.38e+06 times its thr...aise max_iter (and max_outer on DRTMLE), and read result.diagnostics.score_equations() and the positivity diagnostics.' is None
+FAILED tests/unit/test_constant_arm_any_outcome.py::test_score_fixed_level - ...
+1 failed in 4.56s
+applied ['cleverly.estimators.tmle'] restored src/cleverly/estimators/tmle.py
+src\cleverly\__init__.py score_corr
+    assert corrections and all(row.name.endswith("[1]") for row in corrections)
+E   AssertionError: assert ([ScoreCheckRow(name='mean (D*_g)[0]', kind='correction', score=1000000.0, threshold=7.969064526387993e-06, std_error=0...folds_converged=None, stopping='relative', residual_se=nan, coverage_floor=nan, rule_bound_se=nan, outcome_floor=None)] and False)
+FAILED tests/unit/test_constant_arm_any_outcome.py::test_corrections_by_arm
+1 failed in 4.16s
+applied ['cleverly.estimators.tmle'] restored src/cleverly/estimators/tmle.py
+src\cleverly\__init__.py score_never
+    assert _failed_group(fit, "att") is None
+E   AssertionError: assert 'Targeting did not solve the score equation for att (joint): the largest score is 1.25e+07 times its threshold (att (j...aise max_iter (and max_outer on DRTMLE), and read result.diagnostics.score_equations() and the positivity diagnostics.' is None
+FAILED tests/unit/test_constant_arm_any_outcome.py::test_withheld_att_dropped
+1 failed in 3.44s
+applied ['cleverly.estimators.tmle'] restored src/cleverly/estimators/tmle.py
+src\cleverly\__init__.py trial_refit
+    assert held(refit_trial_effect(varying, data=fixed.data)) == {"ate"}
+E   AssertionError: assert set() == {'ate'}
+FAILED tests/unit/test_constant_arm_any_outcome.py::test_trial_refit_status
+1 failed in 3.76s
+applied ['cleverly.estimators.atmle_result'] restored src/cleverly/estimators/atmle_result.py

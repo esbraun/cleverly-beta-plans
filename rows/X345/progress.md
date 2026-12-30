@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: the [independent review](independent-review.md) is done; its 3 findings wait for one repair run.
-- Branches: cleverly-tmle `codex/x345` at `9318aa3d`, on `3447345d`.
-- Open PRs: the one of that branch, with full CI. It does not merge before the hold is cleared.
+- State: the [independent review](independent-review.md) is done and its 3 findings are repaired and checked.
+- Branches: cleverly-tmle `codex/x345` at `904a210b`, on `3447345d`.
+- Open PRs: the one of that branch, with full CI. The hold is cleared.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: the repair run with the findings and CI's failures, then the reviewer's check of it.
+- Next step: merge when CI is green, then close the row.
 
 ## Log
 
@@ -25,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-29: second round on rev 7: 1 blocker, 3 majors, 5 minors, all confirmed. Plan rev 8, with the coverage of the returned intervals ([returned.py](probes/rev6/returned.py), [returned_refit.py](probes/rev6/returned_refit.py)).
 - 2026-12-30: built. 57 mutations caught, 380 paired refits in 19 studies without a change.
 - 2026-12-30: independent review: 0 blockers, 1 major, 2 minors.
+- 2026-12-30: repair checked at `904a210b`; hold cleared.

@@ -41,7 +41,7 @@ index adf31b92..390bb763 100644
  
      def _preflight_per_arm_design(self, data: CausalData, folds: Folds, seed: int | None) -> None:
 diff --git a/src/cleverly/estimators/tmle.py b/src/cleverly/estimators/tmle.py
-index b2ab6bca..2ea0847d 100644
+index b2ab6bca..11f0ca51 100644
 --- a/src/cleverly/estimators/tmle.py
 +++ b/src/cleverly/estimators/tmle.py
 @@ -205,6 +205,7 @@ from ..exceptions import (
@@ -62,7 +62,7 @@ index b2ab6bca..2ea0847d 100644
          # The identification refusal comes before the fold preflights, whose shortfall
          # messages name the in-sample fit as a remedy that this case does not have.
          self._refuse_arm_without_respondent(data, estimands)
-@@ -8729,6 +8733,71 @@ class TMLE:
+@@ -8729,6 +8733,75 @@ class TMLE:
          self._preflight_projection_rank(data, folds, levels)
          return tuple(zip(folds, seeds, strict=True))
  
@@ -109,8 +109,12 @@ index b2ab6bca..2ea0847d 100644
 +                    for j, arm in enumerate(data.arm_codes)
 +                    if shares[j] <= 0.0 or (shares[largest] >= 1.0 and j != largest)
 +                ]
-+                lacks = "gives no share of its weight to" if data.is_weighted else "holds no row in"
-+                short.append(f"validation fold {fold}{of} {lacks} arm(s) {arms}")
++                short.append(
++                    f"validation fold {fold}{of} gives arm(s) {arms} a share of its weight that is "
++                    "0 or too small to tell from 0"
++                    if data.is_weighted
++                    else f"validation fold {fold}{of} holds no row in arm(s) {arms}"
++                )
 +        if empty and (self.cv_evaluation or learned):
 +            needs = (
 +                "cv_evaluation=True averages one estimate from every validation fold"
@@ -134,7 +138,7 @@ index b2ab6bca..2ea0847d 100644
      def _preflight_projection_rank(
          self, data: CausalData, folds: Sequence[Folds], levels: Sequence[float]
      ) -> None:
-@@ -9936,6 +10005,10 @@ class TMLE:
+@@ -9936,6 +10009,10 @@ class TMLE:
              refusal = fold_evaluated_cluster_refusal(data, self, requested, reference)
              if refusal is not None:
                  raise refusal
@@ -145,7 +149,7 @@ index b2ab6bca..2ea0847d 100644
          mean_bounds = g_bounds or resolve_g_bounds(
              self.g_bounds, self._bounds_n(data), for_att=False
          )
-@@ -10325,9 +10398,11 @@ class TMLE:
+@@ -10325,9 +10402,11 @@ class TMLE:
                  estimates.update(fold_evaluated)
                  continue
              model = targeted.effect_modification or targeted.msm
@@ -160,7 +164,7 @@ index b2ab6bca..2ea0847d 100644
              per_fold = [
                  {}
                  if fold in left_out
-@@ -10934,6 +11009,10 @@ class TMLE:
+@@ -10934,6 +11013,10 @@ class TMLE:
          # therefore correctly keeps the full-sample share above.
          pieces = []
          for _, test in nuisance.folds:
@@ -171,19 +175,7 @@ index b2ab6bca..2ea0847d 100644
              fractions = np.array(
                  [arm_share(data.treatment, data.weights, arm, mask=test) for arm in nuisance.arms],
                  dtype=float,
-@@ -12101,7 +12180,10 @@ class TMLE:
-         block = None
-         if solved is not None:
-             block = np.zeros(data.n, dtype=np.int64)
--            for code, rows in enumerate(solved):
-+            # A fold of weight 0 solved no equation, so it is no block. Its rows keep code 0, where
-+            # their score and pull are 0.
-+            weighted = (rows for rows in solved if np.any(data.weights[rows] > 0.0))
-+            for code, rows in enumerate(weighted):
-                 block[rows] = code
-         leverage = PointLeverage(
-             binary=data.family == "binomial",
-@@ -13051,6 +13133,22 @@ def _carry_cell_status(
+@@ -13051,6 +13134,22 @@ def _carry_cell_status(
      return out
  
  
@@ -206,7 +198,7 @@ index b2ab6bca..2ea0847d 100644
  def _fold_centring(
      estimator: Any, data: CausalData, names: Iterable[str], reference: float
  ) -> dict[str, FloatArray]:
-@@ -13212,8 +13310,8 @@ def _average_over_folds(
+@@ -13212,8 +13311,8 @@ def _average_over_folds(
          where = "that fold gives" if len(left_out) == 1 else "those folds give"
          _warn(
              f"{stems} is omitted from the fold-evaluated report: {'; '.join(left_out)}, so "
@@ -236,7 +228,7 @@ index ee2abac2..c4fc8ecc 100644
      """An estimation-method declaration is invalid or cannot take effect."""
  
 diff --git a/src/cleverly/inference/bootstrap.py b/src/cleverly/inference/bootstrap.py
-index d4d3bbe1..1e1eb723 100644
+index d4d3bbe1..1ba5d4af 100644
 --- a/src/cleverly/inference/bootstrap.py
 +++ b/src/cleverly/inference/bootstrap.py
 @@ -53,7 +53,7 @@ from .._support import UNCLASSIFIED, Support
@@ -277,20 +269,21 @@ index d4d3bbe1..1e1eb723 100644
      _first_success: frozenset[str] | None = None
      _marks: dict[str, _IntervalMarks] = field(default_factory=dict, repr=False)
  
-@@ -227,6 +235,12 @@ class BootstrapResult:
+@@ -227,6 +235,13 @@ class BootstrapResult:
          feature, so the replicates left are a selected set. Above half of the requested ones
          the interval is withheld. Half is a reporting policy, not a calibrated limit.
          """
 +        if self.n_weightless and not any(draw.size for draw in self.draws.values()):
++            other = self.n_failed - self.n_weightless
 +            return (
 +                f"The bootstrap interval is withheld: none of the {self.n_requested} resamples "
 +                f"could be refitted; {self.n_weightless} left a validation fold without a row of "
-+                "positive weight."
++                "positive weight" + (f" and {other} failed for other reasons." if other else ".")
 +            )
          if 2 * self.n_unidentified <= self.n_requested:
              return None
          return (
-@@ -1001,13 +1015,15 @@ def _run_draws(
+@@ -1001,13 +1016,15 @@ def _run_draws(
  ) -> BootstrapResult:
      """Run one refit per draw, drop the replicates that raise, and collect the rest."""
  
@@ -307,7 +300,7 @@ index d4d3bbe1..1e1eb723 100644
          except Exception:
              return None
  
-@@ -1022,11 +1038,12 @@ def _run_draws(
+@@ -1022,11 +1039,12 @@ def _run_draws(
      successes = [
          {name: _pair(value) for name, value in row.items()}
          for row in outcomes
@@ -322,7 +315,7 @@ index d4d3bbe1..1e1eb723 100644
          if n_unidentified == n_failed:
              raise RuntimeError(
                  f"all {n_replicates} bootstrap replicates failed: no resample identified the "
-@@ -1048,6 +1065,13 @@ def _run_draws(
+@@ -1048,6 +1066,16 @@ def _run_draws(
              if n_unidentified
              else ""
          )
@@ -331,12 +324,15 @@ index d4d3bbe1..1e1eb723 100644
 +                f"; in {n_weightless} of them the resample left a validation fold without a row "
 +                "of positive weight"
 +            )
++            other = n_failed - n_weightless - n_unidentified
++            if other:
++                cause += f"; {other} failed for other reasons"
 +        if not successes:
 +            cause += ". No draw is left, so the fit reports no bootstrap interval"
          _warn(
              f"{n_failed} of {n_replicates} bootstrap replicates failed and were dropped{cause}",
              UserWarning,
-@@ -1071,5 +1095,8 @@ def _run_draws(
+@@ -1071,5 +1099,8 @@ def _run_draws(
          resampling=design.resampling,
          std_errors=std_errors,
          n_unidentified=n_unidentified,
