@@ -1,9 +1,11 @@
 ---
 priority: S2
 title: [The alternation of a doubly robust projection is unstable](scope.md)
-status: plan rev 5 final, ready to build
-owner: local builds (build), queued
-next: the build from [plan](plan.md) rev 5, then the independent review of the change
+status: built by plan rev 6, waiting for independent review of the finished change
+owner: independent review of the build
+next: independent review of branch `codex/x359`, with the paired screen, the limit fits and the pilot of the [runner brief](evidence/build/runner-brief.md) beside it; then the declared study and the merge
+hold: the finished change waits for its independent review and its study
+hold: no code until rev 5 is compared with independent-plan-review-repeat.md
 ---
 
 ## Log
@@ -20,4 +22,4 @@ next: the build from [plan](plan.md) rev 5, then the independent review of the c
 - 2026-12-30: plan rev 4: with declared probabilities the fit is the ordinary TMLE minus one term of known mean zero, with its regression read only at indices where it was fitted. No second fluctuation.
 - 2026-12-30: review of rev 4: no blocker, 1 major (clipping the index still extrapolates inside its range; now the nearest training index), 8 minors. All fixed in rev 4, with every number of 2a run again.
 - 2026-12-30: second and last round of the independent review: no blocker. Its check confirmed 2 majors, both found by the review: the few-cluster probe never read the study's bias gate, and the joint solve left the third arm's scores unsolved. Both fixed in rev 5, with 7 minors and a nit. The estimator did not change.
-- 2026-12-30: plan rev 5 compared line by line with the second [independent review](independent-plan-review-repeat.md) and its [check](independent-plan-review-repeat-check.md). Every correction is in, and the estimator is unchanged. The hold is lifted.
+- 2026-12-30: [built](build-report.md) at `fba5e8fa`. Rev 6 settles two things after numbers were seen, for the review to judge: the reference check reads the root mean square of the curve gap, and a fitted column below 1e-12 of its natural size counts as zero. Before the second, rounding noise became directions and four exact-law tests failed.
